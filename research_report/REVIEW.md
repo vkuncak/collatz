@@ -1,3 +1,82 @@
+# Established-results reorganization and continuation review
+
+Date: 6 December 2026. Supporting research snapshot:
+6531cdd72e126a87a701e21d67a2466fd5abde71.
+
+## Editorial allocation and dependencies
+
+The main text now follows the exact arithmetic, rational coverage,
+independent selector totality, actual phase bounds, structured coverage,
+and remaining target-crossing obligations. The former combined hierarchy
+file is split into selectors, actual phases, and appendix call ranks.
+The main finite call-rank proof is self-contained.
+
+Detailed parser catalogues and density proofs remain paired appendices.
+Intrinsic ordinal minimality, artificial copying, mixed-base rewriting,
+historical feature barriers, selected search evidence, and formal scope
+remain available without interrupting the main coverage argument.
+All original result labels needed by the retained proofs are preserved.
+
+## Mathematical review and corrections
+
+Separate reviewing agents cross-checked the rational coverage and
+constraint sections and the structured-family chapter against their
+proof notes. The root reviewed the new phase implementation, retained
+guards, generator residue argument, whole-tail proofs, and report
+integration. Two separate reviewers checked the band-exit proof,
+including hypothetical nontrivial positive cycles.
+
+Corrections incorporated:
+- The distinct-odd inequality explicitly requires an integer target and
+  a nonempty prefix; the descent-or-repeat corollary has the same scope.
+- The generator residue identity is described as a sum of 4^r, whose
+  mean is (4/3)^r.
+- The old reset-family description asserted a one-pair maximal tail too
+  broadly. Its maximality is now restricted to even parameters, and the
+  exact general length q_j=1+floor(v2(3j−1)/2) is supplied. The later
+  j=6(mod32) and j=38(mod512) results retain their hypotheses and remain valid.
+- More copies of the old tail/connector grammar are no longer presented
+  as the principal missing parser change: the infinite 1100 obstruction
+  requires a broader phase language.
+- Local contraction and multiplier-band exit are explicitly distinguished
+  from an original-target crossing. Finite generator enumeration is
+  distinguished from universal image coverage.
+- The source pin was advanced so every newly added repository link exists
+  at the cited commit.
+
+## Exact continuation checks actually rerun
+
+All four new component checkers were run during this integration.
+The generator compares 9,841 residue entries via two independent
+constructions, checks 576 direct inverse-tree controls, and checks 10,923
+indices. The phase component checks 57 budget-boundary certificates,
+22 adversarial rejections, 12 guarded lifts, and 9 stored examples.
+The band checker covers 1,206 cases. The center checker covers 643 cases.
+
+The root independent checker imports no component implementation.
+It reconstructed all 6,561 entries of the eight-step residue certificate,
+replayed 2,731 generator indices and all 9 stored phase certificates
+(268 maximal phases; 8,854 elementary full-phase steps), checked 9
+successful class lifts, and replayed 25 whole-tail boundary cases.
+See the component independent_verification.json and proof_review.json.
+
+These checks support the accompanying paper proofs. They are not new
+Lean declarations, a proof of universal coverage, or a complete
+frontier-interval verification. All 188 historical formal artifact hashes
+remain preserved. The historical Python suites and Lean builds were
+not rerun.
+
+The final build, reference audit, pinned-source comparison, and visual
+PDF inspection are recorded in report_validation.json.
+
+---
+
+## Historical manuscript review
+
+The original review below records the earlier manuscript at its original
+snapshot. It is preserved as historical evidence and is not a claim that
+its complete review was repeated unchanged after this reorganization.
+
 # Manuscript scope and mathematical review
 
 Date: 6 December 2026.  Research snapshot:

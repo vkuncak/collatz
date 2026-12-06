@@ -1,0 +1,214 @@
+# Dependency review for the established-results reorganization
+
+Date: 6 December 2026. This is an editorial audit, not a modification of the
+underlying results. The original section files, the completed research
+components, and their verification records are the evidence for this review.
+
+## Recommended reading order and allocation
+
+The main text should follow the outstanding mathematical obligation:
+**total, sound constructions are established; universal successful coverage
+is not**. Exact ordinals, density calculations, and experiments support that
+story but are not prerequisites for the current rational coverage problem.
+
+| Material | Allocation | Reason and retained dependency |
+|---|---|---|
+| `guarded_descent.tex` | Main text | Parity cylinders, exact affine maps, cutoffs, composition, and target pullback are prerequisites for the selectors, phase parsers, rational centers, and cycle certificates. |
+| First section of `hierarchy_ordinals.tex` | Main text | Independent totality and soundness of every selector; relative completeness; strict finite tiers relative to the unchanged base selector. Keep the frozen base definition visible. |
+| Last section of `hierarchy_ordinals.tex` | Main text | Actual maximal phases, the independent quadratic bound, and retained-target clipping connect the arithmetic to the bounded-call interface. These are constructive dependencies, rather than ordinal motivation alone. |
+| `rational_coverage.tex` | Main text | The decreasing recursion for the rational generator, its exact image characterization, and denominator clearing identify an explicit remaining coverage assertion. State the classical conjugacy provenance. |
+| `structured_families.tex` | Main text | Rational-center transfer and its dichotomy explain the uniform motif/defect certificates, their exceptional centers, and the exact reset reduction. The infinite `1100` obstruction changes the next coverage problem. A compact table can preserve the useful historical parser contracts. |
+| Positive arithmetic part of `rational_constraints.tex` | Main text | Normalized coordinates retain the target; the sixth-power inequality gives a precisely quantified necessary condition. Its hypotheses and the missing lemma must stay next to the result. |
+| `ordinal_calibration.tex` | Appendix, intact | No other original section explicitly references it. Basin rank is conditional on basin membership; artificial copying calibrates ordinal terminology but does not supply an arithmetic coverage argument. |
+| Middle section of `hierarchy_ordinals.tex` | Appendix, with a main-text summary | The exact intrinsic ranks of the full call abstractions are established results, but the selector totality proof does not use their closed forms. Retain the short conclusion: unrestricted positive resets have height `omega^2`; the independently justified quadratic reset restriction has height `omega`. |
+| `families_parsers.tex` and `density.tex` | Paired appendices | The detailed family catalogue, exact tiers, bounded parser contracts, and density proofs remain valuable evidence. The density arguments depend on several specific family definitions, so preserve both files and all labels together. |
+| `rewriting_barriers.tex` | Appendix, intact | Mixed-base administrative work, quotient/lifting, and fixed-feature obstructions do not supply dependencies for the present constructive coverage route. Its countdown, common-center, and resonance results remain useful context for rational-center work and can be cited there. |
+| Finite residue-dependent rational-rank obstruction | Main text briefly, full proof optional appendix | It rules out a precise tempting shortcut. It is not a dependency of the positive rational results and must not be presented as a barrier to arbitrary state-dependent ranks. |
+| `search_evidence.tex` | Appendix | Selected huge inputs and specified compressed periods provide checks and exclusions, not universal coverage or a new complete interval. |
+| `evidence.tex` | Appendix | Preserve formalization boundaries, historical test counts, source provenance, and reproducibility. Extend its evidence map without silently redefining the cycles 1--12 totals. |
+
+This arrangement does not downgrade the correctness of an appended theorem.
+It makes the dependency chain and the unresolved assertion easier to see.
+
+## Cross-references and semantic dependencies that must survive
+
+The original `ordinal_calibration.tex` has no incoming cross-references.
+Moving it intact is therefore straightforward. The selector section of
+`hierarchy_ordinals.tex` proves totality by induction on the tier and by
+strictly decreasing checkpoints. It does not require the later intrinsic
+rank formulas. Preserve the full-carrier and edge definitions alongside
+those formulas if the rank section moves.
+
+There is one explicit external reference in the original
+`rewriting_barriers.tex`: `ord:section`. Replace its literal "Section" with
+"Appendix" or a suitable automatic reference after moving the rank section.
+The semantic quotient/lifting theorem is conditional on a semantic rank;
+it does not establish such a rank for all positive Collatz inputs.
+
+The original `density.tex` references the following labels in
+`families_parsers.tex`:
+
+- `fam:multi-exact` and `fam:adaptive-bit-bound`;
+- `fam:two-sided-bridge` and `fam:three-connector-classes`;
+- `fam:direct-family` and `fam:compact-direct-class`;
+- `fam:uniform-variable-bridge`.
+
+Keep these definitions, their original exact-tier scope, and the source
+audits. In particular, the variable-connector family was already in the
+cycle-11 acceptance domain; its density is not an additional cycle-12 gain.
+The new main-text grammar table may cite the appendix theorems without
+copying their labels or restating an unconditional acceptance claim.
+
+The initial section references `evid:section`, which should remain in the
+evidence appendix. The original `limits_next_steps.tex` uses mostly prose
+rather than cross-references, so an automatic reference audit alone will
+not catch stale claims there.
+
+All exact-tier statements still depend on the **unchanged** frozen base
+`S_0`. Raw-parser gaps, public-selector gaps, and failure to reach one are
+three different assertions. Moving the catalogue must not erase that
+distinction. Likewise, retained-target clipping preserves the full phase
+guard: a pointwise first crossing is not a theorem that every input in the
+guarded residue class crosses at the same time.
+
+## Strongest results to foreground
+
+1. Exact arithmetic certificates compose with residue guards and lower
+   cutoffs while preserving the original descent target. Every selector
+   tier terminates independently of the Collatz conjecture and is sound.
+2. The union of finite tiers equals the first-descent domain. This is a
+   relative completeness theorem, not a proof that the domain contains
+   every positive nonterminal integer.
+3. Actual maximal phases satisfy an independently proved quadratic reset
+   bound. Least target crossings fit the bounded call abstraction, whose
+   ranks are natural-valued. The complete implementation refinement is
+   still open.
+4. The rational generator is total by a decreasing integer argument, and
+   its positive integer image is exactly the convergent basin. Positive
+   rationals with power-of-three denominators clear those denominators
+   using a separate natural rank. These results isolate coverage without
+   assuming it.
+5. Rational-center transfer turns a finite contracting prefix into a
+   quantified exclusion of all sufficiently close positive lifts. Its
+   dichotomy explains why the three negative periodic centers require
+   exponent-dependent arguments. The distinct-odd-checkpoint inequality
+   is an additional exact necessary condition, with explicit endpoint
+   assumptions.
+6. The reset subfamily with `j = 38 (mod 512)` requires an actual `1100`
+   phase above the retained target. This is an infinite obstruction to
+   the old raw tail/connector language even with arbitrarily many stages.
+
+Primary component evidence:
+`collatz_ordinal/rational_bridge/REPORT.md`,
+`collatz_ordinal/counterexample_search/REPORT.md`, and their linked proof
+notes and independent check receipts. These are paper arguments with exact
+executable checks; they add no Lean declarations to the historical totals.
+
+## Stale next-step claims and their replacements
+
+**A larger tail cap is no longer the principal missing grammar change.**
+The weighted successful-word bound
+`K < [90((4/3)^R - 1) + R] B` remains valid under its stated grammar
+hypotheses. But the later `1100` result shows that increasing `R` cannot
+admit every residual word. The next language must also admit and control
+contracting maximal phases before the next tail while the original target
+is still unmet. The obstruction concerns the raw language; it does not
+prove failure of every public selector or divergence of any input.
+
+**Rational reformulation is now established supporting work.** Do not list
+the construction of the generator, denominator-clearing rank,
+rational-center transfer, exact negative-center exits, or sixth-power
+inequality as future tasks. The remaining target is a coverage argument,
+or a new sufficiently strong intermediate lemma, that goes beyond those
+conditional statements. The normalized-coordinate identity by itself does
+not supply monotone progress.
+
+**Ordinal enlargement does not resolve coverage.** Exact ranks can move to
+the appendix without reopening selector totality. Increasing the ordinal
+codomain is not the next arithmetic lemma. The natural generator-index
+rank is defined on the already characterized image; proving its availability
+on every positive integer is the difficult assertion.
+
+**The computational boundary remains unchanged.** The complete local audit
+still covers `2 <= n <= 100000`. Huge selected starts all reaching one do
+not enlarge that interval. The published `n < 2^71` computation is an
+external conservative benchmark, not a computation rerun here. Counts for
+overlapping batches must not be added as distinct tested integers.
+
+**Method comparison is partly completed.** The balanced high/Christoffel
+periods are controls under Knight's theorem. The large-integer engine uses
+the standard affine-polynomial binary-splitting technique described by
+Elsenhans. The three nonbalanced period exclusions are individual exact
+certificates, with no priority or arbitrary-word claim. Hercher's merger
+restriction concerns a least nonterminating start; a smaller preperiodic
+start can enter a nontrivial cycle, so the same merger argument does not
+automatically exclude a minimum on that cycle.
+
+## Source snapshot and bibliography integration
+
+In the manuscript entering this audit, `main.tex` pins every `\source` link to
+`265104e635a9526bdb7bc78ba36749856b317b02`, the cycles 1--12 snapshot.
+That commit predates the new `counterexample_search/` and `rational_bridge/`
+files. Before publication, pin the expanded report to a commit containing
+all cited files, or introduce explicit source bases for the old and new
+snapshots. A current working-tree path alone does not make the old pinned
+web link valid. Update the title, abstract, evidence map, and snapshot
+description to reflect the expanded scope without claiming that the new
+work is a completed Lean cycle.
+
+`search_evidence.tex` uses existing key `barina2025` and requests these
+additional bibliography keys. Metadata is recorded in
+`collatz_ordinal/counterexample_search/sources.json` and was checked against
+the primary publisher/arXiv pages. The new rational sections have their own
+classical-source requirements.
+
+```bibtex
+@article{hercher2023,
+  author = {Hercher, Christian},
+  title = {There Are No {Collatz} $m$-Cycles with $m\leq 91$},
+  journal = {Journal of Integer Sequences},
+  volume = {26},
+  year = {2023},
+  pages = {Article 23.3.5},
+  url = {https://arxiv.org/html/2201.00406v3}
+}
+
+@article{knight2026,
+  author = {Knight, Kevin},
+  title = {{Collatz} high cycles do not exist},
+  journal = {Discrete Mathematics},
+  volume = {349},
+  number = {3},
+  pages = {114812},
+  year = {2026},
+  doi = {10.1016/j.disc.2025.114812},
+  url = {https://doi.org/10.1016/j.disc.2025.114812}
+}
+
+@article{elsenhans2026,
+  author = {Elsenhans, Andreas-Stephan},
+  title = {Numerical verification of the {Collatz} conjecture for billion digit random numbers},
+  journal = {Research in Number Theory},
+  volume = {12},
+  pages = {116},
+  year = {2026},
+  doi = {10.1007/s40993-026-00811-5},
+  url = {https://doi.org/10.1007/s40993-026-00811-5}
+}
+```
+
+## Integration outcome
+
+The integrator implemented the proposed allocation. The former combined
+hierarchy file is split into selectors.tex, actual_phases.tex, and
+call_ranks.tex. The main text includes a self-contained proof of the
+natural call rank, so it does not depend on the appendix's intrinsic-rank
+minimality theorem. The report source pin was advanced to c241fb247f40,
+which contains all newly cited rational and search evidence.
+
+The completed continuation is integrated at research snapshot
+6531cdd72e126a87a701e21d67a2466fd5abde71. It adds exact generator levels
+and search bounds, finite-phase verification, multiplier-band exit, and
+complete-tail classifications. The next-steps section now treats the
+finite phase tool as established, and retains the universal coverage
+and parameterized closure obligations as open.

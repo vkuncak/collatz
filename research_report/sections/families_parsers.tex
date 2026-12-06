@@ -497,12 +497,15 @@ The reset family
  \label{residual:reset-input}
 \end{equation}
 shows why expanding the grammar does not establish universal coverage.
-Its initial phases are $P_2P_{6j-1}$, and its first maximal tail has
-one pair and endpoint $E_j=(3^{6j}-1)/8>n_j$.  For even $j$ this
-endpoint is even, obstructing the old pure-burst parse.  Its maximal
-connector has length $b=\vTwo(j)\le B$, and still ends above $n_j$.
+Its initial phases are $P_2P_{6j-1}$, and the first alternating pair
+has endpoint $E_j=(3^{6j}-1)/8>n_j$.  For even $j$, this pair is the
+maximal tail and its endpoint is even, obstructing the old pure-burst
+parse.  For these even parameters, the maximal connector has length
+$b=\vTwo(j)\le B$ and still ends above $n_j$.
 For $j\equiv6\pmod8$ that endpoint is $1\pmod4$, obstructing cycle~11's
 required second expanding list.  Cycle~12 admits the resulting bare tail.
+The general maximal-tail length and the even-parameter restriction are
+proved in Section~\ref{structured:whole-tails}.
 
 There remains a sharper infinite residual.  If $j\equiv6\pmod{32}$,
 the first connector has length one and ends at
@@ -576,3 +579,10 @@ multi-zero blocks remain obligations.  No input-derived successful
 tail count for arbitrary inputs is established.
 
 \source{NEXT_CYCLE13_NOTES.md}
+
+The bound above is conditional on the stated word language.  The
+infinite obstruction of Proposition~\ref{structured:reset-obstruction}
+shows that increasing its tail count alone cannot cover all reset
+residuals: a maximal $1100$ phase can occur before the next tail.
+Thus the bound remains a valid parser contract, while a coverage
+extension requires a broader guarded language as well.

@@ -1,0 +1,167 @@
+\section{Exact ordinal ranks of the call abstractions}
+\label{ord:section}
+
+\subsection{Carrier, direction, and intrinsic rank}
+
+Resolvers are \(R_r(n)\), with \(r\in\N\) and \(n\in\Pos\).
+Drains are \(D_{r+1}(N,y)\), with \(r\in\N\) and
+\(N,y\in\Pos\).  The full carrier imposes \emph{no} condition
+\(y\ge N\).  It deliberately includes states below their anchors and
+states not reached by the concrete selector.  Level-zero resolvers are
+atomic leaves: their independently finite base computations are not
+expanded into this graph.
+
+The full arbitrary-reset relation has the following parent-to-child
+edges:
+\begin{align}
+ R_{r+1}(n)&\longrightarrow R_r(n)
+       &&\text{inheritance},\label{ord:inherit}\\
+ R_{r+1}(N)&\longrightarrow D_{r+1}(N,y),\quad y\ge1
+       &&\text{setup},\label{ord:setup}\\
+ D_{r+1}(N,y)&\longrightarrow R_r(y)
+       &&\text{source},\label{ord:source}\\
+ D_{r+1}(N,y)&\longrightarrow D_{r+1}(N,z),\quad1\le z<y
+       &&\text{continuation}.\label{ord:cont}
+\end{align}
+The anchor is unchanged on continuation.  The Lean dependency predicate
+takes its arguments in the opposite order, child first and parent
+second; the arrows here display the execution-dependency direction.
+A return to an existing caller is not an edge.  Thus no rank below is
+claimed to decrease at every interpreter return or arithmetic operation.
+\source{collatz_ordinal/call_height/REPORT.md}
+
+For a well-founded graph, its intrinsic rank is
+\begin{equation}
+ \rho(v)=\sup\{\rho(w)+1:v\longrightarrow w\},
+ \qquad\sup\varnothing=0.
+ \label{ord:intrinsic}
+\end{equation}
+Its height is \(\sup_v(\rho(v)+1)\).  A strict ordinal ranking is any
+ordinal-valued function decreasing on each displayed edge.  The intrinsic
+rank is pointwise no larger than every such function, by well-founded
+induction.  The following formulas attain this lower bound.
+
+\subsection{Arbitrary resets: exact height \texorpdfstring{\(\omega^2\)}{omega squared}}
+
+\begin{theorem}[Exact arbitrary-reset ranks]
+\label{ord:unbounded}
+For the full carrier and edges \eqref{ord:inherit}--\eqref{ord:cont},
+\begin{equation}
+ \rho_\infty(R_r(n))=\omega r,
+ \qquad
+ \rho_\infty(D_{r+1}(N,y))=\omega r+y.
+ \label{ord:unbounded-formula}
+\end{equation}
+These are the intrinsic ranks, are pointwise minimal among all strict
+ordinal rankings, and have exact global height \(\omega^2\).  In
+particular, this graph has no strict ranking into \(\omega\).
+\end{theorem}
+
+\begin{proof}
+The formulas strictly orient every edge, and hence establish
+well-foundedness.  To verify \eqref{ord:intrinsic}, start with the
+level-zero leaves.  If every level-\(r\) resolver has rank \(\omega r\),
+the source child of \(D_{r+1}(N,1)\) gives rank \(\omega r+1\).
+For \(y>1\), continuation to current \(y-1\) contributes the successor
+\(\omega r+y\), and all other children contribute no more.
+The next resolver has setup children for \emph{every} positive finite
+\(y\), so
+\[
+ \rho_\infty(R_{r+1}(n))
+ =\sup\bigl(\{\omega r+1\}
+       \cup\{\omega r+y+1:y\ge1\}\bigr)
+ =\omega r+\omega=\omega(r+1).
+\]
+This proves the rank recurrence.  Equivalently, the same source and unit
+continuation edges force the displayed drain lower bounds in every
+strict ranking, and the cofinal setup children force the resolver lower
+bounds.  Every ordinal below \(\omega^2\) occurs: \(\omega r\) at a
+resolver and \(\omega r+k\), \(k\ge1\), at a drain.  This proves
+both the height and the minimal possible ordinal target.
+\end{proof}
+
+The limit rank at a fixed resolver comes from unbounded branching over
+reset values, not from an infinite descending dependency path.  It is a
+property of this abstraction.  In particular, imposing a quantitative
+reset bound changes the theorem rather than contradicting it.
+
+\subsection{Quadratically bounded resets: exact height \texorpdfstring{\(\omega\)}{omega}}
+
+Keep the entire carrier and every other edge, and replace setup by
+\begin{equation}
+ R_{r+1}(N)\longrightarrow D_{r+1}(N,y),
+ \qquad 1\le y\le N^2.
+ \label{ord:bounded-setup}
+\end{equation}
+Drains below their anchors still exist; only setup has changed.
+
+\begin{theorem}[Exact natural ranks for quadratic resets]
+\label{ord:bounded}
+The bounded graph has intrinsic rank
+\begin{align}
+ H(R_0(n))&=0,\label{ord:rank-zero}\\
+ H(R_r(n))&=n^{2^r}+2r-1 \quad(r\ge1),
+       \label{ord:rank-resolver}\\
+ H(D_{r+1}(N,y))&=y^{2^r}+2r \quad(r\ge0).
+       \label{ord:rank-drain}
+\end{align}
+Every value is the attained maximum length of a dependency path from
+that node.  The formulas are pointwise minimal among all strict ordinal
+rankings, and the exact global height is \(\omega\).
+\end{theorem}
+
+\begin{proof}
+First check strict decrease.  Inheritance from level one drops from
+\(n^2+1\) to zero; at higher levels, with \(x=n^{2^r}\), its drop is
+\(x^2-x+2\ge2\).  Setup has drop
+\[
+ N^{2^{r+1}}-y^{2^r}+1\ge1,
+\]
+with equality at \(y=N^2\).  At drain level at least two, the source
+edge drops by exactly one; at level one its drop is \(y\ge1\).
+Continuation drops by
+\(y^{2^r}-z^{2^r}\ge y-z\ge1\).
+
+Every nonzero node also has a child of rank exactly one less.  A resolver
+chooses the maximal permitted setup \(y=n^2\).  A drain above level one
+chooses its source.  A level-one drain at \(y>1\) continues to \(y-1\),
+and at \(y=1\) chooses its rank-zero source.  Iterating these choices
+produces a path of exactly the displayed length.  Explicitly, from
+\(R_r(n)\), alternate maximal setup and source edges until reaching a
+level-one drain with current \(n^{2^r}\), count down to one, then take
+the source edge.  Its length is \(n^{2^r}+2r-1\).
+
+Strict decrease bounds every path by these natural numbers, while the
+attaining paths force at least these values in any ordinal ranking.
+Equivalently, the maximum child rank plus one equals the displayed
+value, proving \eqref{ord:intrinsic}.  The rank-zero resolvers and the
+drains \(D_1(N,y)\), whose ranks are \(y\), attain every natural
+number.  The global height is therefore exactly \(\omega\).
+\end{proof}
+\source{collatz_ordinal/bounded_call_ranks/RESULTS.md}
+
+For example, \(H(R_3(2))=2^8+5=261\), with a witnessing path of
+261 edges.  This measures one longest dependency path in the abstraction;
+it does not measure total call-tree size, integer bit complexity, or
+Collatz stopping time.  The cap is indispensable: the unrestricted
+setup \(R_1(3)\to D_1(3,10)\) has value ten at both endpoints under
+\(H\), and is excluded precisely because \(10>3^2\).
+
+An independent comparison further exposes the role of the abstraction.
+If one instead restricts the \emph{carrier} to \(y\ge N\), restricts
+continuation to \(N\le z<y\), and still allows arbitrary setup
+\(y\ge N\), then the drain formula becomes
+\(\omega r+(y-N+1)\), while resolver ranks remain \(\omega r\) and
+height remains \(\omega^2\).  This anchor-restricted comparison is a
+paper result for a different graph, not the cycle-8 formal relation.
+It should also be distinguished from clipping an actual finite phase,
+as proved in Section~\ref{phase:section}.
+
+Both Theorems~\ref{ord:unbounded} and~\ref{ord:bounded} have internal
+Lean counterparts identifying the formulas with the pinned upstream
+\texttt{wellFoundedRank} and \texttt{wellFoundedHeight}, proving
+pointwise minimality, and constructing set graphs into \(\omega^2\)
+and \(\omega\), respectively.  Their ordinal interpretation does not
+establish a proof-theoretic lower bound for the Collatz conjecture.
+\source{collatz_ordinal/formal_cycle8/FORMAL_RESULTS_CYCLE8.md}
+

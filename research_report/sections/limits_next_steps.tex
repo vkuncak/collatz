@@ -52,76 +52,120 @@ statement into convergence of all its members.
 \source{COUNTEREXAMPLE_BOUNDS.md}
 \source{collatz_ordinal/connector_tail_arithmetic/RESULTS.md}
 
-\subsection{The numerical bound has not advanced}
+\subsection{Exact formulations of the remaining coverage problem}
 
-The recorded exhaustive computation in this project still covers
-$2\le n\le100{,}000$: all $99{,}999$ inputs produced checked
-first-descent certificates, with no unresolved input.  The largest
-first-descent length in that record is $135$ shortcut steps, attained
-at $35{,}655$.  Proposition~\ref{limits:interval} converts the complete
-finite audit into convergence through $100{,}000$.  This is an
-ordinary executable computation, not a Lean-kernel evaluation of
-that entire interval.
-\source{collatz_ordinal/arithmetic/experiment_results.json}
-
-Later structural selectors still report gaps at, for example, $703$
-and $927$, although both inputs are in that earlier verified interval.
-Such a gap measures the grammar's limitations.  It is not evidence
-of divergence.  Exact lower bounds on hierarchy tier, necessary tail
-work, or call-graph height also concern the specified procedures;
-they give no numerical lower bound on the size of a Collatz
-counterexample beyond an independently established interval.
-\source{COUNTEREXAMPLE_BOUNDS.md}
-
-For comparison, the published $n<2^{71}$ benchmark
-\citep{barina2025} is much larger than the local audit.  Our
-infinite classes provide structural exclusions at arbitrarily large
-magnitudes, but no larger complete interval has been recorded here.
-A density for a subset of new acceptance likewise measures neither
-the density of all convergent inputs nor the density of all divergent
-inputs.
-
-\subsection{Four concrete remaining research obligations}
-
-The successful contracts give a precise framework for further work.
-They do not yet close the following gaps.
+The established results give three equivalent universal obligations:
 \begin{enumerate}
-\item \textbf{Coverage beyond the current grammar.}
-Implement and justify repeated even connectors using a proved finite
-budget, retaining the original target and the complete endpoint
-guards at each stage.  The paper estimate stated earlier is a candidate
-budget, not an implemented cycle-13 parser.  Even such a parser would
-need a separate theorem bounding the number of required stages on
-every input; no such universal bound is known here.
-\item \textbf{Concrete refinement of the implementation.}
-Connect the internal parity, phase, and clipped-call definitions to
-the Python certificate format, normalized residues, computed least
-representatives, primitive valuation and bit-length operations,
-source provenance, and interpreter returns.  Current internal
-well-foundedness proves an abstraction of calls.  It does not verify
-the complete executable selector.
-\item \textbf{Comparison with established methods.}
-Determine which named certificates eliminate inputs left by standard
-finite dyadic sieves, and measure the cost of recognizing those
-families.  Positive acceptance gains relative to this repository's
-preceding selector do not alone establish a speed advantage or an
-exclusion new to the literature.
-\item \textbf{A complete frontier-interval certificate.}
-To improve a documented interval $1\le n\le M$, cover every integer
-$M<n\le M'$ with checked descent witnesses and no holes.  Witnesses
-may reach any smaller input; strong induction closes all intermediate
-obligations.  A useful verifier would combine residue classes with
-bounded computation on their remaining gaps and record the exact
-union, all cutoffs, and arithmetic precision conditions.
+\item every integer $N>1$ has a finite guarded first-descent certificate;
+\item every positive integer belongs to $G(\mathcal B)$, for the
+independently total rational generator of Theorem~\ref{rat:coverage};
+\item every actual integer-admissible $(\rho,z)$ path from $N>1$
+eventually satisfies $\rho>1+z/N$.
 \end{enumerate}
-\source{NEXT_CYCLE13_NOTES.md}
-\source{Collatz_Ordinal_Revised_Plan.md}
-\source{COUNTEREXAMPLE_BOUNDS.md}
+Their equivalence is useful because a proposed proof can be checked
+against an exact target.  It does not supply any of these universal
+statements.  The denominator-clearing rank terminates an additional
+rational stage; it does not terminate the integer stage.  Likewise,
+relative completeness of the selector hierarchy means that an existing
+descent witness is eventually accepted, not that every input has one.
 
-The ordinal calculation already gives a concrete methodological
-conclusion.  The unrestricted reset abstraction needs transfinite
-state ranks, while the proved quadratic reset bound yields finite
-ranks.  Therefore the next coverage question is about which guarded
-arithmetic paths the procedure can recognize, and how their reset
-structure is controlled.  Enlarging an ordinal codomain without
-resolving those obligations supplies no missing descent theorem.
+For an aperiodic least counterexample, all its odd states are distinct,
+and every prefix must satisfy
+\[
+ (N-1)2^{6k}<(N+2s-1)3^{6s}.
+\]
+A proof based on this inequality still needs to force a violating
+prefix from integer admissibility.  Merely assuming a typical parity
+frequency would not supply that missing implication.  A nontrivial
+cycle requires a separate integrality exclusion, with the same
+inequality applicable to one primitive period at its minimum.
+\source{collatz_ordinal/rational_bridge/rational_dynamics/REPORT.md}
+
+\subsection{What the counterexample searches establish}
+
+The recorded complete local interval remains $2\le n\le100{,}000$,
+where all $99{,}999$ inputs have checked first-descent certificates.
+The maximum recorded first-descent length is $135$ shortcut steps,
+at $35{,}655$.  Subsequent searches proved convergence for selected
+inputs with millions of digits and checked compressed candidate
+cycles far beyond feasible explicit period enumeration.
+Appendix~\ref{search:evidence} records their precise scope and controls.
+They found no positive counterexample and did not establish a larger
+contiguous verification interval.
+\source{collatz_ordinal/arithmetic/experiment_results.json}
+\source{collatz_ordinal/counterexample_search/REPORT.md}
+
+A failed selector, including gaps at $703$ and $927$ already covered
+by the complete local interval, is evidence about its grammar.
+An excluded first-descent class cannot contain the minimum of a
+counterexample orbit.  A smaller coalescing start can exclude a
+\emph{least nonterminating start}; it need not by itself exclude the
+minimum of a cycle, since that smaller start may be a preperiodic
+entry to the cycle.  These uses of minimality must remain distinct.
+\source{COUNTEREXAMPLE_BOUNDS.md}
+\source{collatz_ordinal/counterexample_search/REPORT.md}
+
+\subsection{Research direction forced by the established results}
+
+The next arithmetic task is to control \emph{successive guarded
+blocks against one original target}.  There are two concrete tests
+for any proposed extension.
+
+First, it must accept the phase shapes actually forced by the
+remaining families.  The infinite obstruction in
+Section~\ref{structured:section} contains a maximal $1100$ phase
+before the next contracting tail.  Permitting more copies of the old
+tail-then-even-connector construction does not admit this phase.
+The previous repeated-connector budget is therefore retained as a
+conditional bound for its stated grammar, in
+Appendix~\ref{fam:families-parsers}; it is not the missing coverage
+argument.  A general extension must use complete maximal phases or
+an equivalently expressive guarded block language.
+
+Second, it must account for growth already accumulated before a
+local contracting block.  The exact composition law
+\[
+ \rho_{PQ}=\rho_P\rho_Q,\qquad z_{PQ}=z_P+\rho_Pz_Q
+\]
+provides this accounting.  A transition between rational centers,
+or a valuation countdown at one center, closes a proof only if the
+resulting finite certificate crosses the original target, or moves
+to a separately proved smaller obligation in a well-founded
+dependency relation.  A finite center diagram without such a
+decrease theorem is not a termination proof.
+\source{collatz_ordinal/rational_bridge/centers/NOTE.md}
+\source{collatz_ordinal/counterexample_search/reset_families/REPORT.md}
+
+The independently total phase verifier of
+Theorem~\ref{phase:budget-complete} now supplies the required finite
+tool: it admits arbitrary maximal phases, retains the original target,
+and reports a checked result or a budget gap.  Its explicit work bound
+does not bound a successful phase count for every input.
+
+The next unresolved proof tasks are:
+\begin{enumerate}
+\item extract parameterized closure rules at actual rational-center
+exits, retaining integer cofactors and congruence conditions, and prove
+an independently decreasing measure for the resulting obligations;
+\item strengthen the multiplier-band exit theorem to control the
+direction of successive excursions and the accumulated offset, so
+that they force $\rho>1+z/N$;
+\item use the exact integrality constraints to target the rational
+generator's integer image, rather than infer coverage from a finite
+index cutoff.  The sparsity theorem already excludes every uniform
+exhaustive cutoff $b\le cX^\alpha$ with
+$\alpha<8/\log_2 26$.
+\end{enumerate}
+Any successful route must add a coverage or progress theorem beyond
+the finite construction results.  The full positive-center tail
+obstructions further show why one local contraction after a long
+negative-center phase does not supply that theorem.
+
+Two distinct validation tasks remain alongside this proof program.
+The internal Lean definitions still need a complete refinement to
+the serialized executable certificates and parser semantics.
+Improving a numerical verification bound requires covering every
+integer in a new frontier interval with no holes; selected huge
+inputs and infinite sparse classes cannot substitute for that
+complete union.  Neither task is discharged by enlarging an
+ordinal codomain.

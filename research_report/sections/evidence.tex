@@ -3,12 +3,12 @@
 
 \subsection{A fixed research snapshot}
 
-This report describes completed cycles 1--12 as preserved at commit
-\href{https://github.com/vkuncak/collatz/commit/265104e635a9526bdb7bc78ba36749856b317b02}{\snapshot}.
-That snapshot includes the cycle-12 research checkpoint and the later
-one-page overview and counterexample-scope clarification.  The report
-is maintained in a separate directory and makes no changes to the
-research code, source reports, receipts, or formal artifacts it cites.
+This report includes the established certificate and internal formal
+results, the structured-counterexample investigation, and the rational
+coverage development, at the source snapshot \snapshot.  Results are
+organized by dependency.  Historical cycle identifiers remain in source
+paths and recorded evidence tables so those records can be located
+without changing their meaning.
 
 The companion \texttt{source\_manifest.json} records hashes of the
 referenced repository sources and formal receipts.
@@ -73,6 +73,54 @@ one should not infer that all $464$ cumulative declarations were
 individually roots of every representation audit.
 \source{collatz_ordinal/formal_cycle11/verification_receipt.json}
 
+\subsection{Additional rational and structured-family evidence}
+
+The structured-counterexample component supplies complete finite
+certificate inventories for its stated motif widths and defects,
+independent finite-exception checks, and exact trajectory and compressed
+cycle records.  Appendix~\ref{search:evidence} states their separate
+quantifiers and limitations.  Its artifact manifest preserves the
+underlying records; these computations do not add to the historical
+Lean declaration totals.
+\source{collatz_ordinal/counterexample_search/verification_summary.json}
+
+The rational component contains paper proofs of the generator image
+theorem, denominator clearing, center transfer, normalized target
+coordinates, the distinct-odd inequality, and the rational-rank
+obstruction.  Its independent checker imports none of the component
+generator code.  The recorded checks include $6{,}494$ reduced-denominator
+steps, $5{,}462$ generator indices, $1{,}024$ integer index
+reconstructions, $4{,}474$ denominator-rank steps, $4{,}094$ periodic
+words, $2{,}644$ no-descent prefixes, and $136$ same-residue witness
+replays.  These are exact finite checks of the accompanying mathematical
+proofs, not proofs of universal coverage and not new Lean results.
+\source{collatz_ordinal/rational_bridge/REPORT.md}
+\source{collatz_ordinal/rational_bridge/verify_independent.py}
+\source{collatz_ordinal/rational_bridge/independent_verification.json}
+
+\subsection{Coverage-continuation validation}
+
+The finite-phase tool, exact generator levels and residue counts,
+multiplier-band exit theorem, and complete positive-center-tail
+classifications are recorded in a separate component.  Its exact checks
+include $9{,}841$ residue-table entries through depth eight, $10{,}923$
+generator indices, $57$ phase-budget boundary certificates and $22$
+adversarial rejections, $1{,}206$ multiplier-band controls, and $643$
+center/tail cases.  These counts are different, potentially overlapping
+kinds of checks.
+
+A further independent checker imports none of the four implementations.
+It reconstructs all $6{,}561$ entries of the eight-step residue table,
+replays $2{,}731$ generator indices, verifies all nine stored phase
+certificates by $8{,}854$ elementary full-phase steps, checks nine
+successful guarded lifts, and replays $25$ whole-tail boundary cases.
+Separate proof reviews check the universal arguments, including
+hypothetical positive cycles in the band-exit proof.  No new Lean
+declaration or contiguous verified interval is asserted.
+\source{collatz_ordinal/coverage_continuation/REPORT.md}
+\source{collatz_ordinal/coverage_continuation/independent_verification.json}
+\source{collatz_ordinal/coverage_continuation/proof_review.json}
+
 \subsection{What is and is not formalized}
 
 The formal environment is Lean 4.36.0 with the pinned
@@ -131,7 +179,8 @@ been connected to those internal definitions.  In particular, the
 closed bit-length clipping formula is not yet formally identified
 with the internal least-crossing definition.  The full family and
 density developments, mixed-base exact-cost results, polynomial
-feature barrier, and proposed repeated-connector budget remain
+feature barrier, rational coverage and center results, and the
+conditional repeated-connector budget remain
 paper proofs with executable support where recorded.  No internal
 theorem discharges universal Collatz coverage.
 

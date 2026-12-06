@@ -1,0 +1,458 @@
+\section{Structured families and rational centers}
+\label{structured:section}
+
+A finite guarded word can certify an infinite family when its inputs
+share a sufficiently long parity prefix.  Rational centers make this
+agreement exact and distinguish families with bounded first-descent
+times from families whose first-descent times grow beyond every fixed bound.
+The resulting transfer theorem supports exhaustive certificates for two
+specified collections of binary patterns.  Bounded phase-and-tail parsers
+provide a complementary source of coverage.  None of these family results
+asserts that every positive integer is covered.
+
+\subsection{Exact prefix agreement and descent transfer}
+\label{structured:transfer-section}
+
+Let $\mathbb Z_{(2)}$ denote the rationals with odd denominator.  For
+$x=p/q$ with $q$ odd, define its parity to be that of $p$, and extend
+$\C$ by the same two formulas as on integers.  This definition is
+independent of the chosen odd-denominator representation and preserves
+$\mathbb Z_{(2)}$.  For a nonzero member of this ring, $\vTwo$ is the
+power of two in its numerator; put $\vTwo(0)=\infty$.  The rational
+extension is continued at one, while every first-descent assertion below
+concerns a positive integer input greater than one.
+
+\begin{lemma}[Exact shadow length]
+\label{structured:shadow}
+Let $x\in\mathbb Z_{(2)}$ and $n\in\mathbb Z$.  If
+$\ell=\vTwo(n-x)<\infty$, their first $\ell$ parity decisions agree,
+and their decisions at time $\ell$ differ.  If $s_k$ counts odd steps
+in the common prefix, then for $0\le k\le\ell$,
+\begin{equation}
+ \C^k(n)-\C^k(x)=\frac{3^{s_k}}{2^k}(n-x),
+ \qquad
+ \vTwo\bigl(\C^k(n)-\C^k(x)\bigr)=\ell-k.
+ \label{structured:shadow-identity}
+\end{equation}
+If $n=x$, the trajectories agree indefinitely.
+\end{lemma}
+\begin{proof}
+A difference of positive two-adic valuation implies equal parity.
+On the same branch the difference is multiplied by $1/2$ or $3/2$,
+so its valuation drops by exactly one.  Induction proves the identities
+until the valuation becomes zero, which means opposite parities.
+\end{proof}
+
+In particular, the residue condition for sharing a length-$k$ prefix
+with $x=p/q$ is $qn\equiv p\pmod{2^k}$.  This is the parity cylinder
+of Lemma~\ref{cert:parity}; no approximation of an integer orbit by an
+ordinary real rational orbit is involved.
+
+Define the center's first \emph{contraction index} by
+\begin{equation}
+ \kappa(x)=\min\{k\ge1:3^{s_k(x)}<2^k\},
+ \label{structured:contraction-index}
+\end{equation}
+with value infinity when the set is empty.  This compares affine
+multipliers, not the rational center with its own iterates.  For $n>1$,
+write $\tau(n)=\min\{k\ge1:\C^k(n)<n\}$, again allowing infinity.
+
+\begin{theorem}[Uniform descent transfer]
+\label{structured:descent-transfer}
+Suppose $\kappa(x)=k<\infty$, and let $\beta_k\ge0$ be the affine
+offset of its length-$k$ prefix.  Put
+\begin{equation}
+ H_x=\max\left(2,
+   \left\lfloor\frac{\beta_k}{2^k-3^{s_k(x)}}\right\rfloor+1\right).
+ \label{structured:center-cutoff}
+\end{equation}
+Every integer $n\ge H_x$ with $\vTwo(n-x)\ge k$ has
+$\tau(n)=k$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{structured:shadow} supplies the common word.  The affine
+identity of Lemma~\ref{cert:parity} and
+\eqref{structured:center-cutoff} give
+$(3^{s_k}n+\beta_k)/2^k<n$.  At each earlier positive time $i<k$,
+the multiplier satisfies $3^{s_i}\ge2^i$ and the offset is
+nonnegative, so $\C^i(n)\ge n$.  Thus the displayed crossing is the
+first one.  In particular, no earlier visit to one interferes with
+stopped execution.
+\end{proof}
+
+\begin{corollary}[A dichotomy for families approaching a center]
+\label{structured:dichotomy}
+Let $n_j>1$ tend to positive infinity in ordinary magnitude, with
+$\vTwo(n_j-x)\to\infty$.  If $\kappa(x)<\infty$, then
+$\tau(n_j)$ is eventually the constant $\kappa(x)$.  If
+$\kappa(x)=\infty$, then $\tau(n_j)\to\infty$, allowing infinite
+values as well as finite unbounded values.
+\end{corollary}
+\begin{proof}
+In the finite case the residue and size conditions of
+Theorem~\ref{structured:descent-transfer} eventually hold.  In the
+infinite case fix any $K$.  For all sufficiently large $j$, the first
+$K$ bits agree with the center.  Every prefix among them has multiplier
+at least one and nonnegative offset, so none descends.  Hence
+$\tau(n_j)>K$.
+\end{proof}
+
+The infinite alternative rules out a common bounded-prefix proof.  It
+does not assert that any particular family member diverges.
+\source{collatz_ordinal/rational_bridge/centers/NOTE.md}
+
+\subsection{A finite decision from an eventual-cycle witness}
+\label{structured:cycle-section}
+
+\begin{proposition}[Deciding contraction from a supplied cycle]
+\label{structured:eventual-cycle}
+Suppose a rational center has a verified preperiod of length $\mu$
+and a period of length $m>0$.  Its finite preperiod and one period
+determine whether $\kappa(x)$ is finite.  If the eventual cycle is
+positive or zero, a contracting cumulative prefix exists.  If it is
+negative, $\kappa(x)=\infty$ exactly when no cumulative prefix
+through the preperiod and first cycle traversal contracts.
+\end{proposition}
+\begin{proof}
+Let $P$ be the preperiod multiplier, $\gamma=3^s/2^m$ the period
+multiplier, and $g_r$ the multiplier of its first $r$ bits.  At time
+$\mu+tm+r$, $0\le r<m$, the cumulative multiplier is
+\[
+ P\gamma^t g_r.
+\]
+If $\gamma<1$, exact integer powers eventually give
+$P\gamma^t<1$, furnishing a finite bound for finding a contracting
+prefix.  If $\gamma>1$, later traversals only enlarge the corresponding
+first-traversal multipliers, which proves the stated finite test.
+The equality $\gamma=1$ is impossible for a nonempty word.
+
+For a cycle point $z$ and its period offset $\beta$, the fixed-point
+identity is $z=\beta/(2^m-3^s)$.  A word with an odd bit has
+$\beta>0$, so a positive cycle has $\gamma<1$ and a negative one
+has $\gamma>1$.  An all-even period fixes only zero and has multiplier
+$2^{-m}<1$.
+\end{proof}
+
+The witness is a hypothesis: eventual periodicity of every rational
+center is not being assumed.  Nor need the first traversal of a positive
+cycle already contract relative to the original center.  For example,
+$-1/9\to1/3\to1$ has preperiod multiplier $9/4$; three subsequent
+$10$ cycles of multiplier $3/4$ are needed for the first cumulative
+contraction, at time eight.
+\source{collatz_ordinal/rational_bridge/centers/NOTE.md}
+\source{collatz_ordinal/rational_bridge/centers/checks.json}
+
+\subsection{Finite certificates for all repetition counts and exponents}
+\label{structured:pattern-section}
+
+The following result combines the preceding symbolic lifting argument
+with an exhaustive finite collection of checked affine certificates and
+finite exceptional inputs.  Its parameter bounds are part of the theorem.
+
+\begin{theorem}[Certified patterned families]
+\label{structured:pattern-exclusions}
+The following positive integers greater than one have first descent:
+\begin{enumerate}
+ \item For every $1\le w\le16$, $1\le a<2^w-1$, and $r\ge1$,
+ \begin{equation}
+  N_r=a\frac{2^{wr}-1}{2^w-1}.
+  \label{structured:motif-family}
+ \end{equation}
+ Thus every nonzero, non-all-ones binary motif of width at most sixteen may be
+ repeated any positive number of times.  Its stated width may include
+ leading zeroes.
+ \item For every integer $1\le c\le65\,535$ with
+ $c\notin\{1,5,17\}$ and every nonnegative exponent $L$ for which
+ $2^L-c>1$, the integer $2^L-c$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Symbolic reduction and finite certificate scope]
+Even motifs and even defects give even positive inputs and descend
+immediately.  For an odd motif let $D=2^w-1$ and $x=-a/D$.
+The identity
+\[
+ DN_r+a=a2^{wr}
+\]
+shows that $\vTwo(N_r-x)=wr$.  A recorded contracting prefix of
+length $k$ therefore applies to every $r\ge r_0$ once
+$wr_0\ge k$ and $N_{r_0}\ge H_x$.  Monotonicity of $N_r$ preserves
+the cutoff for all larger repetitions.  The finite certificate inventory
+covers exactly all $65\,519$ odd pairs $(w,a)$ in the stated range;
+its largest prefix length is $180$ and its largest threshold $r_0$ is
+$12$.  Every earlier positive nonterminal repetition was separately
+replayed, giving $7\,596$ checks with no unresolved case.
+
+For an odd defect, $\vTwo((2^L-c)-(-c))=L$.  A recorded prefix for
+$-c$ therefore applies once $L\ge L_0$, where $L_0\ge k$ and
+$2^{L_0}-c\ge H_{-c}$.  All smaller positive inputs have
+$\bitlen(c)\le L<L_0$ and form a finite obligation.  The inventory
+contains a contracting prefix for exactly $32\,765$ of the $32\,768$
+odd defects in range, with exceptions $1,5,17$.  The largest prefix
+length and largest threshold are both $130$.  All $35\,384$ earlier
+positive nonterminal cases were replayed successfully.
+
+The independent verifier reconstructs every prefix, affine offset,
+cutoff, and first covered family member, checks the exact parameter
+inventories and contiguous shorter-parameter ranges, and replays every
+finite exception.  Inputs equal to one are recorded as terminal.  These
+finite checks, together with Lemma~\ref{cert:parity} and
+Theorem~\ref{structured:descent-transfer}, complete the quantified
+claims.
+\end{proof}
+
+The counts refer to indexed family descriptions and parameterized checks;
+different descriptions may overlap.  The certificates are executable
+mathematical evidence, not new Lean declarations.  The theorem excludes
+a \emph{least} nonterminating input from its covered sets.  It does not
+prove convergence of every member without also settling the smaller
+checkpoint.  No extension to arbitrary motif widths or arbitrary defects
+is asserted.
+\source{collatz_ordinal/counterexample_search/pattern_search/REPORT.md}
+\source{collatz_ordinal/counterexample_search/pattern_search/uniform_motifs_summary.json}
+\source{collatz_ordinal/counterexample_search/pattern_search/fixed_defects_summary.json}
+\source{collatz_ordinal/counterexample_search/pattern_search/verification.json}
+\source{collatz_ordinal/counterexample_search/reset_families/FAMILY_AUDIT.md}
+
+The residual centers have the following periods, each of whose nonempty
+prefixes has multiplier greater than one:
+\begin{center}
+\begin{tabular}{@{}lcr@{}}
+\toprule
+Center & Parity period & Period multiplier\\
+\midrule
+$-1$ & $1$ & $3/2$\\
+$-5$ & $110$ & $9/8$\\
+$-17$ & $11110111000$ & $2187/2048$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Proposition~\ref{structured:eventual-cycle} proves that none has a
+contracting prefix.  More specifically, $2^L-c>1$ shadows $-c$ for
+exactly $L$ steps, so its first descent, if any, is later than $L$.
+These are residuals of the common-prefix method; they are not positive
+cycles or counterexamples, and other certificate methods may still apply.
+
+\subsection{Complete local tails and the accumulated target deficit}
+\label{structured:whole-tails}
+
+The failure of a common bounded prefix can be strengthened for the
+three residual negative centers.  Even the entire first
+input-dependent positive-center tail often fails to compensate for
+the preceding expansion.
+
+For an odd $u>1$ with $M=\vTwo(u-1)\ge2$, its maximal complete
+alternating tail has $q=\lfloor M/2\rfloor$ pairs and endpoint
+\[
+ C^{2q}(u)=1+(3/4)^q(u-1).
+\]
+If $M$ is odd, there is one further matching odd step, which increases
+the value.  A preceding word of length $k_0$ and odd count $s_0$ can
+contract in cumulative slope after $q$ pairs only if
+\begin{equation}
+ 5q>19s_0-12k_0,
+ \label{structured:tail-necessary}
+\end{equation}
+because $3^{12}>2^{19}$.  The offset still imposes an additional
+condition when this necessary inequality holds.
+
+\begin{proposition}[Complete-tail classification in the residual families]
+\label{structured:complete-tails}
+The following statements concern the whole initial block through the
+first maximal alternating tail.
+\begin{enumerate}
+\item For every odd $L\ge3$, the input $2^L-1$ follows
+$1^L0(10)^q$, where
+$q=\lfloor(1+\vTwo(L-1))/2\rfloor$.  Every nonempty prefix remains
+strictly above the original input.
+\item For $2^{3t}-5$ with odd $t>1$, the block is
+$(110)^t00(10)^q$, with
+$q=\lfloor(1+\vTwo(t-1))/2\rfloor$.  Its endpoint is below the
+original input exactly for $t=3,5,7,9,11,13$; for every odd $t\ge15$,
+none of its prefixes descends.  At $t=1$, the input three reaches one
+by $11000$, and no further tail is appended.
+\item For $2^{11t}-17$ with $t\equiv1\pmod4$, the block is
+$(11110111000)^t010$, with just one alternating pair.  It closes
+exactly for $t=1,5,9,13$; for every remaining positive parameter in
+that residue class, none of its prefixes descends.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The exact exits are $3^L-1$, $9^t-5$, and $3^{7t}-17$.
+Their subsequent maximal even runs have lengths one, two, and one,
+respectively, under the stated hypotheses.  Factoring the powers
+minus one gives the first two tail lengths above.  In the third
+case the odd tail entry is $5\pmod8$, forcing one pair.
+
+For the Mersenne case, $q\le(L-1)/2$ gives
+\[
+ \frac{3^{L+q}}{2^{L+1+2q}}
+ \ge\frac{3^{(3L-1)/2}}{2^{2L}}>1.
+\]
+For the defect-five case with odd $t\ge15$, the valuation formula
+implies $5q\le2t-24$: check $q=1,2$ directly; for $q\ge3$, use
+$t\ge2^{2q-1}+1$ and $4^q-22\ge5q$.
+For the defect-seventeen residue class, the necessary condition is
+$5>t-12$, which fails at every allowed $t\ge17$.
+Thus the final cumulative multipliers are above one in all the
+asserted failure ranges.  Earlier pair endpoints have larger
+multipliers, and intermediate odd steps increase them; the preceding
+negative-center prefixes are also expanding.  A nonnegative affine
+offset therefore excludes every earlier descent.  Direct exact
+endpoint comparisons give precisely the listed finite successes.
+\end{proof}
+
+The available tails obey $4^q\le2(L-1)$ and $4^q\le2(t-1)$ in the
+first two cases, while~\eqref{structured:tail-necessary} requires a
+linear budget in the exponent.  The third result is restricted to
+the stated residue class; no general logarithmic bound on
+$\vTwo(3^{7t}-19)$ is assumed.
+
+For the reset family~\eqref{structured:reset-family}, the exact
+Mersenne reduction gives the first maximal tail length
+\[
+ q_j=1+\left\lfloor\frac{\vTwo(3j-1)}2\right\rfloor,\qquad
+ \tau(n_j)>6j+3+2q_j.
+\]
+It equals one for even $j$, including both residual congruence classes
+used below, but $j=3$ already requires two pairs.  This corrects the
+overbroad one-pair maximality statement in the earlier description.
+The conclusions concern finite initial blocks; they do not imply
+divergence or public-selector failure.
+\source{collatz_ordinal/coverage_continuation/centers/NOTE.md}
+
+\subsection{Complementary coverage by bounded phase grammars}
+\label{structured:grammar-summary}
+
+Let $P_a=1^a0$, $a\ge2$, denote an expanding phase with one even step,
+and let $T_q=(10)^q$, $q\ge1$, denote an alternating tail.  The parsers
+assembled from these blocks prove coverage of specified finite languages
+with budgets derived from the original input bit length $B=\bitlen(n)$.
+Their main guarantees are summarized here; the complete guards, exact-tier
+exclusions, and arithmetic proofs are retained in
+Appendix~\ref{fam:families-parsers}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.42\linewidth}p{0.28\linewidth}p{0.23\linewidth}@{}}
+\toprule
+Specified language & Successful-word budget & Detailed result\\
+\midrule
+Named terminal ladders
+ & $K<6B$ & Theorem~\ref{fam:terminal-ladders}\\[3pt]
+At most $R$ pure bursts
+ & $K<18((4/3)^R-1)B$ & Proposition~\ref{parse:finite-burst-bound}\\[3pt]
+Two tails with one maximal even connector of length at most $B$
+ & $K<39B$ & Proposition~\ref{parse:connector-budget}\\[3pt]
+Success at that connector
+ & $K<31B$ & Proposition~\ref{parse:connector-budget}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Completeness in these statements is for the indicated language.  The
+budget makes its recognizer independently finite; it returns a checked
+certificate or a grammar gap.  The positive-connector variant also allows
+a bare second tail, provided its entry exceeds one; the stopped-entry
+guard and the unchanged $39B$ proof are in
+Appendix~\ref{parse:direct-tail}.  A terminal connector retains an extra
+endpoint-parity bit to certify maximality.
+
+The exact-tier results in Theorems~\ref{fam:terminal-ladders},
+\ref{fam:multi-exact}, and~\ref{fam:direct-exact-tier} additionally
+exclude every lower source in the frozen catalog.  Such exclusions are
+needed to turn a raw grammar extension into new public-selector coverage,
+because the public wrapper preserves its fallback.  They do not follow
+from a contracting slope alone.  Connector length and final-tail work
+can be unbounded even at a fixed exact hierarchy tier, as shown in
+Appendix~\ref{fam:variable-bridge}.
+
+Appendix~\ref{dens:section} counts named certified subsets by disjoint
+canonical parity cylinders.  Its uniform-prefix-cover lemma controls the
+infinite union of cutoff exceptions.  Those density results quantify
+proved subsets of coverage; they are not premises of the preceding
+coverage theorems, and do not give densities of entire public selectors
+or of convergent trajectories.
+
+\subsection{The reset center and a structural grammar obstruction}
+\label{structured:reset-section}
+
+The patterned integers
+\begin{equation}
+ n_j=\frac{2^{6j+2}-13}{9}
+     =\bigl((111000)^{j-1}11011\bigr)_2,
+ \qquad j\ge1,
+ \label{structured:reset-family}
+\end{equation}
+have rational center $x=-13/9$, with orbit
+\[
+ -\frac{13}{9}\longrightarrow-\frac53\longrightarrow-2
+ \longrightarrow-1\longrightarrow-1\longrightarrow\cdots.
+\]
+The preperiod $110$ has cumulative multipliers $3/2,9/4,9/8$;
+the subsequent all-odd period only increases them.  Hence
+$\kappa(-13/9)=\infty$.  Since $\vTwo(n_j+13/9)=6j+2$,
+Lemma~\ref{structured:shadow} gives
+\begin{equation}
+ \C^3(n_j)=2^{6j-1}-1,
+ \qquad \C^{6j+2}(n_j)=3^{6j-1}-1,
+ \qquad \tau(n_j)>6j+2.
+ \label{structured:reset-exit}
+\end{equation}
+Convergence of each reset input is therefore equivalent to convergence
+of its displayed Mersenne checkpoint, without a uniform convergence
+theorem for either family.
+
+The intermediate center $-5/3$ has a contracting $10$ prefix.  Composing
+it with the first step from $n_j$ gives $110$, whose multiplier is
+$9/8>1$ and whose endpoint is still above $n_j$.  Thus changing to a
+locally contracting center does not discharge the retained original
+target.
+\source{collatz_ordinal/rational_bridge/centers/NOTE.md}
+
+\begin{proposition}[An infinite $1100$ obstruction]
+\label{structured:reset-obstruction}
+For every positive $j\equiv38\pmod{512}$, the reset input $n_j$ follows
+\[
+ P_2P_{6j-1}T_1\,0\,T_1\,0
+\]
+to the odd checkpoint
+\[
+ Z=\frac{3^{6j+1}+13}{128}>n_j.
+\]
+Its next maximal odd/even phase is exactly $1100$, with endpoint
+\begin{equation}
+ \frac{9Z+5}{16}
+ =\frac{3^{6j+3}+757}{2048}>n_j.
+ \label{structured:reset-further-endpoint}
+\end{equation}
+Consequently, a grammar that insists on one-even-step expanding phases
+and permits additional even connectors only after nonempty tails misses
+this infinite subfamily, irrespective of its allowed number of tails.
+\end{proposition}
+\begin{proof}
+The maximal first two tails and their one-step connectors are established
+for $j\equiv6\pmod{32}$ in Appendix~\ref{residual:next-stages}.
+The stronger residue restriction gives
+\[
+ 3^{229}\equiv2419\pmod{4096},\qquad
+ 3^{3072}\equiv1\pmod{4096},
+\]
+and hence $Z\equiv19\pmod{32}$.  Thus
+$\vTwo(Z+1)=2$ and $\vTwo((9Z+5)/4)=2$, proving that the next full
+phase is $1100$.  Its first even step leaves an even checkpoint, whereas
+a following tail or expanding phase in the stated grammar must begin
+odd.  More tail stages do not remove this obstruction.
+
+The endpoint formula follows by affine composition.  To check its strict
+comparison with the original input, the sufficient inequality
+$9\cdot3^{6j+3}>2^{6j+13}$ holds at $j=2$ and propagates with factors
+$729>64$.  The positive numerator correction in
+\eqref{structured:reset-further-endpoint} only strengthens it.
+\end{proof}
+
+This is a limitation of that raw grammar, not an infinite public-selector
+failure theorem: other sources and recursive fallback may apply.
+It identifies a structural requirement for broader coverage---maximal
+even runs arising before a tail must also be treated---without establishing
+that adding those runs would suffice universally.
+\source{collatz_ordinal/counterexample_search/reset_families/REPORT.md}

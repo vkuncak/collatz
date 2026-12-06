@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "independent_elementary_trajectory_checks": 118,
+  "seed": 20261206,
+  "compared": [
+    "initial integer bit length and residue",
+    "exact stopped shortcut count",
+    "exact odd-step count",
+    "exact ordinary count",
+    "endpoint one"
+  ],
+  "source_sha256": "ff791ff2ecfad9e7438032ad66c5a75bc50d7d92b15ddd95c390bf57bcaece43",
+  "elapsed_seconds": 0.48757309899974643
+}

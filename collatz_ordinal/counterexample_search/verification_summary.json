@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "date": "2026-12-06",
+  "baseline_repository_commit": "e7a099c91d4efbea08123b906bf780581668b5af",
+  "existing_tracked_files_modified": [],
+  "component_manifest_records_verified": 20,
+  "root_independent_receipts": {
+    "uniform_independent_review.json": {
+      "status": "passed",
+      "sha256": "e25936db85312941055315ef24c3facb8d25c2391d4ca1f125e0a7f579256089"
+    },
+    "compressed_independent_review.json": {
+      "status": "passed",
+      "sha256": "49cad2d0276ad35f851fdd2b0d0c9476055e0fc5e825a5521e146143d4d4b56e"
+    },
+    "macro/verification.json": {
+      "status": "passed",
+      "sha256": "ba74dbc725c2679b350696e04b794eea6c7e8f669f77b2b339c5b9552b4dc8c2"
+    },
+    "macro/scaling_replay.json": {
+      "status": "passed",
+      "sha256": "0850aa593ca23982d891bb4d4bf849640844dfddf65f4854de677ea6a7ca4429"
+    }
+  },
+  "large_integer_engine_source_sha256": "ff791ff2ecfad9e7438032ad66c5a75bc50d7d92b15ddd95c390bf57bcaece43",
+  "macro_trajectory_files": {
+    "coalescence_filtered_large_results.jsonl": {
+      "records": 3,
+      "statuses": {
+        "reached_one": 3
+      }
+    },
+    "large_pattern_results.jsonl": {
+      "records": 9,
+      "statuses": {
+        "reached_one": 9
+      }
+    },
+    "negative_cycle_shadow_results.jsonl": {
+      "records": 6,
+      "statuses": {
+        "reached_one": 6
+      }
+    },
+    "odd_exponent_results.jsonl": {
+      "records": 13240,
+      "statuses": {
+        "reached_one": 13240
+      }
+    }
+  },
+  "credential_like_material_found": false,
+  "scope": "Artifact integrity and consistency review. Mathematical verification and exact trajectory computations are documented in the individual receipts; this does not rerun the large experiments."
+}

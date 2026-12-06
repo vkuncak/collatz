@@ -1,0 +1,24 @@
+[
+  {
+    "j": 65542,
+    "u": 0,
+    "independent_elementary_replay": true,
+    "shortcut_steps": 1503225,
+    "odd_steps": 948429,
+    "maximum_bits": 623290,
+    "elapsed_seconds": 18.510554,
+    "matches_phase_endpoint": true,
+    "endpoint_file_sha256": "3aed6a1f89a03ad8caeeae7e249350f4fe78a99b071c9e22ae2d19a925858d8a"
+  },
+  {
+    "j": 131078,
+    "u": 0,
+    "independent_elementary_replay": true,
+    "shortcut_steps": 3012009,
+    "odd_steps": 1900366,
+    "maximum_bits": 1246523,
+    "elapsed_seconds": 70.492794,
+    "matches_phase_endpoint": true,
+    "endpoint_file_sha256": "d2485bdcd305b787d2e7a5ac9be339a3c32d362959e9fd3f3df4c0044e614c3e"
+  }
+]

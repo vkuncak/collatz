@@ -1,0 +1,48 @@
+{
+  "accessed_date": "2026-12-06",
+  "baseline_repository_commit": "e7a099c91d4efbea08123b906bf780581668b5af",
+  "baseline_report_research_snapshot": "265104e635a9526bdb7bc78ba36749856b317b02",
+  "sources": [
+    {
+      "title": "Improved verification limit for the convergence of the Collatz conjecture",
+      "author": "David Barina",
+      "url": "https://doi.org/10.1007/s11227-025-07337-0",
+      "status": "published 2025",
+      "used_for": "Conservative verified range n < 2^71; standard descent and coalescence sieving. This computation was not rerun here."
+    },
+    {
+      "title": "Convergence verification of the Collatz problem",
+      "url": "https://pcbarina.fit.vutbr.cz/",
+      "status": "indexed live primary project page; direct open intermittently failed",
+      "used_for": "Reported current bound 2075*2^60; not used as the formal baseline."
+    },
+    {
+      "title": "Collatz path records 98 and 99",
+      "author": "Robert Goransson",
+      "url": "https://collatz.talonsystems.no/",
+      "status": "primary project report, updated 5 December 2026",
+      "used_for": "Reported first-pass search through 1.5*2^72, with incomplete independent second pass. New main actual-integer searches are above 2^73."
+    },
+    {
+      "title": "There are no Collatz m-Cycles with m <= 91",
+      "author": "Christian Hercher",
+      "url": "https://arxiv.org/html/2201.00406v3",
+      "status": "Journal of Integer Sequences 26 (2023), Article 23.3.5",
+      "used_for": "Lemma 9 / Remark 10 coalescence restriction on a least counterexample; Corollary 29 gives more than 1.375e11 odd cycle terms once the verified range exceeds 3*2^69."
+    },
+    {
+      "title": "Collatz high cycles do not exist",
+      "author": "Kevin Knight",
+      "url": "https://doi.org/10.1016/j.disc.2025.114812",
+      "status": "Discrete Mathematics 349(3), 114812 (2026); publisher abstract and section snippets consulted",
+      "used_for": "Existing exclusion of nontrivial integer high/Christoffel cycles. Balanced compressed examples here are controls, not new literature exclusions."
+    },
+    {
+      "title": "Numerical verification of the Collatz conjecture for billion digit random numbers",
+      "author": "Andreas-Stephan Elsenhans",
+      "url": "https://doi.org/10.1007/s40993-026-00811-5",
+      "status": "Research in Number Theory 12, 116 (24 November 2026)",
+      "used_for": "Standard affine-polynomial binary splitting for large inputs. The new C++ implementation is independently written; no unconditional asymptotic convergence claim is made."
+    }
+  ]
+}

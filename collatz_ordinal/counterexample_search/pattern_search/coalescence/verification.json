@@ -1,0 +1,27 @@
+{
+  "scope": "Certificate validity and classification from the stored clauses; not an independent replay of source-word enumeration.",
+  "families": {
+    "1": {
+      "clauses_checked": 23,
+      "surviving_classes": 438,
+      "period": 1458,
+      "minimum_exponent": 7
+    },
+    "5": {
+      "clauses_checked": 24,
+      "surviving_classes": 672,
+      "period": 1458,
+      "minimum_exponent": 7
+    },
+    "17": {
+      "clauses_checked": 23,
+      "surviving_classes": 673,
+      "period": 1458,
+      "minimum_exponent": 7
+    }
+  },
+  "clauses_checked": 70,
+  "positive_primitive_merger_replays": 140,
+  "even_exponent_controls": 138,
+  "elapsed_seconds": 0.017
+}

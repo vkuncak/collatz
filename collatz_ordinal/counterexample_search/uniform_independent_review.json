@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "search_code_imported": false,
+  "motifs": {
+    "status": "passed",
+    "certified_families": 65519,
+    "elementary_shorter_replays": 7596,
+    "terminal_one_cases": 15,
+    "uncompressed_certificate_sha256": "d5b42ff44a65e1c82f1ccec887df20a866967c55adb2ef7d028f042f1dd8ca2a"
+  },
+  "fixed_defects": {
+    "status": "passed",
+    "certified_families": 32765,
+    "residual_defects": [
+      1,
+      5,
+      17
+    ],
+    "elementary_shorter_replays": 35384,
+    "terminal_one_cases": 15,
+    "uncompressed_certificate_sha256": "693b99049e9442f4ebcf609e3c091a7a2f64448ff3006a30e3897c3c1ec598f5"
+  }
+}

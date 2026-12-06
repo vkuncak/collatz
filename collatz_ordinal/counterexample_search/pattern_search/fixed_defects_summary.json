@@ -1,0 +1,52 @@
+{
+  "scope": "Uniform first-descent exclusion or exact obstruction to this particular prefix method; negative cycles are not positive counterexamples.",
+  "maximum_defect": 65535,
+  "distinct_odd_defects": 32768,
+  "statuses": {
+    "negative_cycle_blocks_uniform_prefix": 3,
+    "uniform_first_descent": 32765
+  },
+  "negative_cycle_counts": [
+    {
+      "cycle": [
+        -1
+      ],
+      "defects": 1
+    },
+    {
+      "cycle": [
+        -5,
+        -7,
+        -10
+      ],
+      "defects": 1
+    },
+    {
+      "cycle": [
+        -17,
+        -25,
+        -37,
+        -55,
+        -82,
+        -41,
+        -61,
+        -91,
+        -136,
+        -68,
+        -34
+      ],
+      "defects": 1
+    }
+  ],
+  "finite_exceptions_checked": 35384,
+  "finite_failures": [],
+  "first_residual_defects": [
+    1,
+    5,
+    17
+  ],
+  "largest_contraction_prefix": 130,
+  "largest_exponent_threshold": 130,
+  "uncompressed_certificate_sha256": "693b99049e9442f4ebcf609e3c091a7a2f64448ff3006a30e3897c3c1ec598f5",
+  "elapsed_seconds": 1.33
+}

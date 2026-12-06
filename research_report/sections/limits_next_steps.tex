@@ -1,0 +1,127 @@
+\section{Counterexamples, unresolved obligations, and next steps}
+\label{limits:section}
+
+\subsection{The exact counterexample consequence}
+
+The quantified distinction between first descent and convergence is
+essential to interpreting every family in this report.  A single
+certificate at $n$ gives an endpoint below $n$.  Convergence of that
+endpoint is an additional obligation.
+
+\begin{proposition}[Closing an interval by strong induction]
+\label{limits:interval}
+If every $n$ with $2\le n\le M$ has a finite first descent, then every
+positive $n\le M$ reaches $1$.  Universal first descent on $n>1$ is
+equivalent to the Collatz conjecture.
+\end{proposition}
+\begin{proof}
+The case $n=1$ is terminal.  Given $n>1$, a descent witness reaches
+some positive $y<n$.  By strong induction, $y$ reaches $1$, and
+concatenating the two finite paths proves the claim at $n$.  The same
+argument applies without the interval restriction.  Conversely, a
+finite path from $n>1$ to $1$ is itself a descent witness.
+\end{proof}
+
+\begin{proposition}[Exclusion of a least counterexample]
+\label{limits:minimum}
+If a positive starting value fails to reach $1$, the least such value
+$m$ satisfies $\C^k(m)\ge m$ for every $k\ge0$.  The same conclusion
+holds for the least starting value with an unbounded orbit, if any,
+and for the minimum on a nontrivial periodic orbit.  Thus no such
+minimum belongs to any valid first-descent class in this report.
+\end{proposition}
+\begin{proof}
+If $\C^k(m)=y<m$, the orbit beginning at $y$ is a tail of the orbit
+beginning at $m$.  Failure to reach $1$ is inherited by this tail,
+contradicting minimality.  Unboundedness is likewise unchanged by
+discarding a finite prefix.  On a periodic orbit, the least value
+cannot have a later smaller iterate by its definition.
+\end{proof}
+
+The proposition does not exclude every member of a first-descent
+class from being a \emph{nonminimal} divergent start.  Such a member
+could hypothetically descend to a smaller divergent input.  As a
+concrete structural consequence, the entire class
+\[
+ n\equiv7{,}571{,}451\pmod{2^{24}},\qquad
+ \C^{24}(n)=\frac{3^{15}n+40{,}690{,}711}{2^{24}}<n
+\]
+contains no least counterexample.  Its cutoff is $17$, below its least
+positive member.  The class's unbounded magnitude does not turn this
+statement into convergence of all its members.
+\source{COUNTEREXAMPLE_BOUNDS.md}
+\source{collatz_ordinal/connector_tail_arithmetic/RESULTS.md}
+
+\subsection{The numerical bound has not advanced}
+
+The recorded exhaustive computation in this project still covers
+$2\le n\le100{,}000$: all $99{,}999$ inputs produced checked
+first-descent certificates, with no unresolved input.  The largest
+first-descent length in that record is $135$ shortcut steps, attained
+at $35{,}655$.  Proposition~\ref{limits:interval} converts the complete
+finite audit into convergence through $100{,}000$.  This is an
+ordinary executable computation, not a Lean-kernel evaluation of
+that entire interval.
+\source{collatz_ordinal/arithmetic/experiment_results.json}
+
+Later structural selectors still report gaps at, for example, $703$
+and $927$, although both inputs are in that earlier verified interval.
+Such a gap measures the grammar's limitations.  It is not evidence
+of divergence.  Exact lower bounds on hierarchy tier, necessary tail
+work, or call-graph height also concern the specified procedures;
+they give no numerical lower bound on the size of a Collatz
+counterexample beyond an independently established interval.
+\source{COUNTEREXAMPLE_BOUNDS.md}
+
+For comparison, the published $n<2^{71}$ benchmark
+\citep{barina2025} is much larger than the local audit.  Our
+infinite classes provide structural exclusions at arbitrarily large
+magnitudes, but no larger complete interval has been recorded here.
+A density for a subset of new acceptance likewise measures neither
+the density of all convergent inputs nor the density of all divergent
+inputs.
+
+\subsection{Four concrete remaining research obligations}
+
+The successful contracts give a precise framework for further work.
+They do not yet close the following gaps.
+\begin{enumerate}
+\item \textbf{Coverage beyond the current grammar.}
+Implement and justify repeated even connectors using a proved finite
+budget, retaining the original target and the complete endpoint
+guards at each stage.  The paper estimate stated earlier is a candidate
+budget, not an implemented cycle-13 parser.  Even such a parser would
+need a separate theorem bounding the number of required stages on
+every input; no such universal bound is known here.
+\item \textbf{Concrete refinement of the implementation.}
+Connect the internal parity, phase, and clipped-call definitions to
+the Python certificate format, normalized residues, computed least
+representatives, primitive valuation and bit-length operations,
+source provenance, and interpreter returns.  Current internal
+well-foundedness proves an abstraction of calls.  It does not verify
+the complete executable selector.
+\item \textbf{Comparison with established methods.}
+Determine which named certificates eliminate inputs left by standard
+finite dyadic sieves, and measure the cost of recognizing those
+families.  Positive acceptance gains relative to this repository's
+preceding selector do not alone establish a speed advantage or an
+exclusion new to the literature.
+\item \textbf{A complete frontier-interval certificate.}
+To improve a documented interval $1\le n\le M$, cover every integer
+$M<n\le M'$ with checked descent witnesses and no holes.  Witnesses
+may reach any smaller input; strong induction closes all intermediate
+obligations.  A useful verifier would combine residue classes with
+bounded computation on their remaining gaps and record the exact
+union, all cutoffs, and arithmetic precision conditions.
+\end{enumerate}
+\source{NEXT_CYCLE13_NOTES.md}
+\source{Collatz_Ordinal_Revised_Plan.md}
+\source{COUNTEREXAMPLE_BOUNDS.md}
+
+The ordinal calculation already gives a concrete methodological
+conclusion.  The unrestricted reset abstraction needs transfinite
+state ranks, while the proved quadratic reset bound yields finite
+ranks.  Therefore the next coverage question is about which guarded
+arithmetic paths the procedure can recognize, and how their reset
+structure is controlled.  Enlarging an ordinal codomain without
+resolving those obligations supplies no missing descent theorem.

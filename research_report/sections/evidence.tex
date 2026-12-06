@@ -1,0 +1,160 @@
+\section{Evidence, formal scope, and reproducibility}
+\label{evid:section}
+
+\subsection{A fixed research snapshot}
+
+This report describes completed cycles 1--12 as preserved at commit
+\href{https://github.com/vkuncak/collatz/commit/265104e635a9526bdb7bc78ba36749856b317b02}{\snapshot}.
+That snapshot includes the cycle-12 research checkpoint and the later
+one-page overview and counterexample-scope clarification.  The report
+is maintained in a separate directory and makes no changes to the
+research code, source reports, receipts, or formal artifacts it cites.
+
+The companion \texttt{source\_manifest.json} records hashes of the
+referenced repository sources and formal receipts.
+\texttt{check\_sources.py} checks those hashes and the artifacts covered
+by the recorded formal receipts.  Hash agreement establishes that
+the referenced evidence is unchanged.  It neither substitutes for
+replaying a theorem prover nor establishes the mathematics on its own.
+
+\subsection{Recorded checks by cycle}
+
+Table~\ref{evid:counts} lists the cumulative component records.  These
+are counts of recorded Python test groups and audited Lean public
+declarations, not a claim that every test and every Lean build was
+rerun when typesetting this report.  A test group may contain many
+finite checks.  A declaration count includes definitions and is not
+a count of independent mathematical discoveries.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}rrrp{8.3cm}@{}}
+\toprule
+Cycle&Python&Lean&Principal completed layer\\
+\midrule
+1&22&92&First descent, arithmetic certificates, rewriting and ordinal calibration\\
+2&22&42&Target-preserving composition; exact internal basin rank and checkpoint interface\\
+3&22&21&Switching geometry, source families and internal affine soundness\\
+4&25&42&Repeated transfer; internal parity evaluation and anchored closure\\
+5&13&22&Recursive families and dependencies; internal dyadic progression guards\\
+6&14&40&Terminal ladders and typed internal call ranks\\
+7&20&31&Sharper families and rank refinements\\
+8&12&65&Two bursts; exact call ranks, minimality and height\\
+9&15&15&Finite burst caps; conditional internal quadratic phase bound\\
+10&21&55&Adaptive families; actual internal maximal phases\\
+11&29&39&Even connectors; actual retained-target clipping\\
+12&31&0&Direct connector tails, arithmetic classes and density review\\
+\midrule
+Total&246&464&378 theorems and 86 definitions in the recorded Lean totals\\
+\bottomrule
+\end{tabular}
+\caption{Recorded evidence through cycle 12.  The two count columns
+measure different kinds of artifacts and should not be combined.}
+\label{evid:counts}
+\end{table}
+\source{CHECKPOINT_CYCLE12.md}
+
+The cycle-12 combined replay has $12$ parser groups, $10$ arithmetic
+groups, and $9$ density groups.  Its independent catalog probe records
+$58$ frozen bank words, $36$ odd bank words, and $65$ symbolic pumped
+windows.  The three component experiment jobs have separate records;
+the independent reviewer did not separately rerun all of those jobs.
+Cycle 12 adds no Lean declaration or new Lean build.  Its integrity
+check preserves all $188$ hashes recorded across formal cycles 1--11.
+\source{collatz_ordinal/cycle12_review/verification_receipt.json}
+
+The cycle-11 formal replay compiled its new modules and the required
+earlier dependencies, and audited $39$ public roots: $34$ theorems and
+$5$ definitions.  It recorded $25$ new hashes and preserved all $163$
+recorded formal hashes from cycles 1--10.  Earlier cycles' representation
+audits used the root sets specified in their respective receipts;
+one should not infer that all $464$ cumulative declarations were
+individually roots of every representation audit.
+\source{collatz_ordinal/formal_cycle11/verification_receipt.json}
+
+\subsection{What is and is not formalized}
+
+The formal environment is Lean 4.36.0 with the pinned
+\texttt{jech-formal} revision
+\begin{center}
+\texttt{d1e620e5f5ba43c73579f1689542a2fde6886944}.
+\end{center}
+The mathematical universes and function graphs are internal sets in
+an explicit ambient \texttt{[ConLeche.SetTheory V]}.  Internal natural
+numbers are members of that universe's $\omega$; internal ordinal
+arithmetic is used for the rank constructions.  The reported kernel
+axioms are \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}.  These statements retain the documented upstream
+bootstrap assumptions and are not a consistency or conservativity
+proof for the ambient set theory.
+
+The representation audits exclude host \texttt{Nat}, \texttt{Int},
+\texttt{Rat}, \texttt{List}, \texttt{Fin}, \texttt{Quotient}, and
+\texttt{ConLeche.SetTheory.vnat} from the audited mathematical roots,
+subject to the auditors' documented bootstrap cuts.  The claim is
+about the internal mathematical representation.  The Lean compiler
+and supporting build scripts are not themselves free of ordinary
+host-language computation.
+\source{collatz_ordinal/formal/FORMAL_RESULTS.md}
+\source{collatz_ordinal/formal_cycle11/FORMAL_RESULTS_CYCLE11.md}
+
+The principal checked layers are:
+\begin{enumerate}
+\item Internal positive carriers, the ordinary and shortcut maps,
+finite histories, first hits, the stopped relation, and the equivalence
+of universal first descent with convergence and stopped well-foundedness.
+The exact ordinary basin rank and height are conditional only on
+membership in that basin, not on universal coverage.
+\item Affine composition and strict endpoint transfer; an internal
+finite parity-word evaluator whose coefficients agree with actual
+iterates under the prescribed guards; and progression-wide parity
+transport.  In particular, $n=m+2^dt$, $t\in\N$, $k\le d$, and
+$\C^k(m)<m$ imply $\C^k(n)<n$ for positive internal inputs.
+\item Anchored transfer dependencies, typed call relations, exact
+ordinal and natural call ranks, minimality, and height for their
+specified full carriers.
+\item Internal factor extraction, actual maximal phases, the quadratic
+endpoint bound, least retained-target crossings, and inclusion of
+original-target clipped setup in the bounded well-founded relation.
+\end{enumerate}
+\source{collatz_ordinal/formal_cycle2/FORMAL_RESULTS_CYCLE2.md}
+\source{collatz_ordinal/formal_cycle4/FORMAL_RESULTS_CYCLE4.md}
+\source{collatz_ordinal/formal_cycle5/FORMAL_RESULTS_CYCLE5.md}
+\source{collatz_ordinal/formal_cycle8/FORMAL_RESULTS_CYCLE8.md}
+\source{collatz_ordinal/formal_cycle10/FORMAL_RESULTS_CYCLE10.md}
+
+The executable certificate serialization, normalized residue and
+least-representative computation, complete parser semantics, source
+priority and provenance, and interpreter return events have not all
+been connected to those internal definitions.  In particular, the
+closed bit-length clipping formula is not yet formally identified
+with the internal least-crossing definition.  The full family and
+density developments, mixed-base exact-cost results, polynomial
+feature barrier, and proposed repeated-connector budget remain
+paper proofs with executable support where recorded.  No internal
+theorem discharges universal Collatz coverage.
+
+\subsection{How to reproduce and audit the report}
+
+From the repository root, run
+\begin{verbatim}
+python3 research_report/check_sources.py
+bash research_report/build.sh
+\end{verbatim}
+The build chooses Tectonic when available, otherwise a complete
+\texttt{latexmk}/pdfLaTeX installation, and writes
+\texttt{research\_report/collatz\_ordinal\_report.pdf}.
+The companion README specifies dependencies and the scope of the
+report validation.  The source manuscript is modular so a reviewer
+can inspect proofs and source links independently of the compiled PDF.
+
+Formal replay is a separate operation.  The latest formal build is
+invoked with the pinned upstream checkout, the matching Lake binary,
+and the research bundle, following
+\texttt{collatz\_ordinal/formal\_cycle11/build.sh}.  Its receipt and
+component reports specify the exact dependency and audit commands.
+Python components retain their own tests and exact experiment records.
+The report validation records document compilation, cross-reference
+checks, source integrity, and visual review; it does not silently
+upgrade recorded finite experiments into universal proofs.

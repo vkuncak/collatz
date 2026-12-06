@@ -1,0 +1,578 @@
+\section{Certified families and complete finite parsers}
+\label{fam:families-parsers}
+
+The constructive results extend a sequence of explicitly specified
+languages of first-descent certificates.  Completeness below always means
+completeness for the stated language.  Each public selector retains its
+predecessor on a grammar gap; eventually that fallback reaches the frozen
+selector $S_3$.  Thus a new word shape alone does not establish new public
+coverage: one must also exclude every inherited source.  All minimum-tier
+statements in this section refer to the unchanged base $S_0$ at the report's
+fixed snapshot.
+
+\subsection{Phase algebra and the sharp terminal threshold}
+\label{fam:phase-algebra}
+
+Write $P_a=1^a0$ for an expanding phase, $a\ge2$, and $T_q=(10)^q$ for a
+nonempty alternating tail.  Words are chronological.  A following odd bit
+guards the single even step of $P_a$ as its full even run.  The original
+input remains $n$, and $B=\bitlen(n)$ throughout a parse.  Direct composition
+gives
+\begin{equation}
+ P_a(x)=\lambda_a(x+1)-\tfrac12,
+ \qquad \lambda_a=\frac{3^a}{2^{a+1}}>1,
+ \qquad T_q(u)=1+(3/4)^q(u-1).
+ \label{fam:phase-tail-actions}
+\end{equation}
+For an actual tail entered above one, its parity guard is equivalent to
+$u=1+4^q d$ for an integer $d\ge1$.  Its endpoint $x=1+3^q d$ therefore
+satisfies
+\begin{equation}
+ 3^q<x,\qquad u<(4/3)^q x,\qquad u^3<x^4.
+ \label{fam:tail-inequalities}
+\end{equation}
+The last inequality follows from $(4/3)^{3q}<3^q<x$.  These strict
+inequalities, including the hypothesis $u>1$, drive the finite budgets.
+
+For a word of length $K$, with $s$ odd steps and offset $c$, the exact
+original-target test is
+\begin{equation}
+ \C^K(n)=\frac{3^s n+c}{2^K}<n,
+ \qquad
+ n\ge L_W:=\max\left(2,\left\lfloor
+       \frac{c}{2^K-3^s}\right\rfloor+1\right),
+ \label{fam:exact-cutoff}
+\end{equation}
+provided $2^K>3^s$.  The named families below have positive offsets, so a
+noncontracting slope cannot produce a strict descent.  Each family means
+the unique compatible dyadic residue class restricted by this exact
+cutoff and any additional guards explicitly stated below.
+
+\begin{theorem}[Terminal ladders]
+\label{fam:terminal-ladders}
+Let
+\[
+ W=P_{a_1}\cdots P_{a_t}P_hT_q,
+ \qquad a_i\ge2,\quad h\ge3,\quad q\ge4,
+\]
+have contracting slope.  Every eligible member has exact frozen minimum
+tier $t+1$.  If $\ell$ counts all phase bits, including $P_h$, every
+successful such word satisfies $\ell<5B$ and $K<6B$.
+\end{theorem}
+
+\begin{proof}
+Let $\Lambda$ be the product of phase multipliers.  The positive offsets
+and original-target descent imply $\Lambda(3/4)^q<1$.  For every $a\ge2$,
+$\lambda_a^3=3^{a-2}(9/8)^{a+1}\ge(9/8)^{a+1}$, hence
+$(9/8)^\ell<(4/3)^{3q}$.  The integer comparison
+$3^{12}>2^{19}$ gives $(9/8)^5>(4/3)^2$, so $2\ell<15q$.
+The final-tail guard and descent give $3^q<n<2^B$, hence $19q<12B$.
+Consequently $\ell<(90/19)B<5B$ and
+$2K=2\ell+4q<19q<12B$.
+
+The tier assertion additionally uses the frozen source audit, not just
+these slope inequalities.  The words avoid $00$ and contain four
+consecutive $10$ pairs.  Every odd-starting word in the 58-word suffix
+bank ends in $00$, while no bank word contains $(10)^4$.  Thus neither
+word can prefix the other.  The entire pumped family is excluded by the
+same two-direction argument: its words end in $00$, and a finite audit
+of periodic and boundary windows excludes $(10)^4$ for every pump
+parameter.  The elementary, interrupted, and two fixed pullback sources
+are excluded by the actual one-even phases and their next odd runs.
+At the terminal phase the only available elementary tail source is
+$10$, and $P_hT_1$ expands for $h\ge3$.  The one-phase alternative of
+$S_0$ therefore does not close the target either.
+
+Induct on the number of phases, strengthening the assertion to say that
+the returned certificate is a prefix of $W$.  Removing an expanding
+initial phase sends $n$ to $y>n$.  The remaining word ends at $z<n<y$,
+so it satisfies its own exact cutoff at $y$; this proves the child
+dependency.  A lower source tier fails, whereas the asserted tier can
+use that child certificate.  If its endpoint is still above $n$, it is
+a proper final-tail checkpoint and inherited $10$ sources continue to
+the retained original target.  The base case is the single terminal
+phase, excluded from $S_0$ and accepted at $S_1$.  This proves both
+minimality and success.  The component reports give the complete
+source-by-source audit used in this induction.
+\end{proof}
+
+The threshold $h\ge3$ is sharp for this exact-tier assertion.  For
+$h=2$ and no preliminary phases, $110(10)^4$ has least positive
+representative $683$, but every member starts with the frozen $S_0$
+source $11010$.  Its action is $(27n+23)/32<n$ on its positive compatible
+class $n\equiv11\pmod{32}$.  The predicted minimum tier one would thus be
+false.  This is a threshold obstruction for this theorem, not a claim
+that every other family must end with a run of at least three.
+
+\source{collatz_ordinal/sharpened_families/RESULTS.md}
+\source{collatz_ordinal/terminal_ladders/REPORT.md}
+\source{collatz_ordinal/terminal_ladder_arithmetic/RESULTS.md}
+
+\subsection{Several pure bursts and a scoped adaptive cap}
+\label{parse:pure-bursts}
+
+A \emph{pure burst} is a nonempty list of expanding phases followed by
+$T_q$, $q\ge1$.  Between consecutive bursts the next expanding phase
+forces the preceding tail to be maximal and to end odd.  At the final
+tail, extending a successful prefix to its maximal compatible tail
+preserves descent.  This observation makes greedy recognition complete
+once a successful-word length bound has been proved.
+
+\begin{proposition}[A supplied finite burst cap]
+\label{parse:finite-burst-bound}
+Every descending word with at most $R\ge1$ pure bursts satisfies
+\begin{equation}
+ K<18\bigl((4/3)^R-1\bigr)B.
+ \label{parse:general-pure-budget}
+\end{equation}
+Charging every executed phase and tail bit to this budget gives a total,
+complete recognizer for the specified finite-cap language.  The bounds
+for one, two, and three bursts are respectively $6B$, $14B$, and
+$(74/3)B$.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the estimate for the actual number $R$ of tails,
+since its right side increases with $R$.
+Let $Q$ be the total tail-pair count and $\ell$ the phase-bit count.
+The preceding multiplier argument gives $2\ell<15Q$, so $K<19Q/2$.
+Write $x_i$ for tail endpoint $i$.  The next expanding list and
+\eqref{fam:tail-inequalities} imply $x_i<x_{i+1}^{4/3}$, while
+$x_R<n$.  Thus
+\[
+ 3^Q<\prod_{i=1}^R x_i
+   <n^{3((4/3)^R-1)},
+ \qquad
+ 19Q<36\bigl((4/3)^R-1\bigr)B.
+\]
+The budget follows.  It also applies to the word obtained by maximizing
+the final tail; every charged prefix fits.  Parsing therefore requires
+no unknown orbit stopping time.  An unsuccessful parse returns a gap.
+\end{proof}
+
+A smaller, named subclass supports stronger conclusions.  Require the
+last odd run in \emph{every} burst to be at least three, every proper
+tail to have exactly one pair, and the final tail to have at least four
+pairs.  Let $M$ be the total number of expanding phases in its $R$
+nonempty lists.  Impose the full exact cutoff
+\eqref{fam:exact-cutoff}.
+
+\begin{theorem}[Exact counts for the phase-delimited subclass]
+\label{fam:multi-exact}
+Every eligible member of this subclass has minimum raw burst count $R$
+and exact frozen minimum tier $M$.  Moreover
+\begin{equation}
+ M+R\le2B-3,\qquad B\ge R+2.
+ \label{fam:adaptive-bit-bound}
+\end{equation}
+Consequently the implemented adaptive cap $\max(3,B)$ covers this entire
+named subclass.
+\end{theorem}
+
+\begin{proof}
+For $h\ge3$,
+$P_hT_1(x)=A_h(x+1)-1/8$ with
+$A_h=3^{h+1}/2^{h+3}\ge81/64>1$.
+Every proper burst therefore ends above its entry and above the original
+target.  Its tail is forced to be maximal by the next expanding run.
+No earlier successful parse is possible, proving the raw burst count.
+The $00$ and four-pair exclusions in
+Theorem~\ref{fam:terminal-ladders} apply to all these words.  Induction
+on $M$ proves the tier statement.  When a first list has one phase,
+the inherited $10$ source first traverses its proper tail; the next
+burst again lies above the original target and has $M-1$ phases.
+The endpoint inequality verifies each child cutoff, and the same
+retained-target continuation handles early child descent in the final
+tail.
+
+Put $\nu=9/8$.  A nonlast phase has multiplier at least $\nu$;
+a nonfinal terminal phase together with its single pair has multiplier
+at least $\nu^2$; the final phase has multiplier at least $27/16$.
+The multiplier before the final tail is at least
+$\nu^{M+R-2}(27/16)$.  Using descent,
+$\nu^6>2$, $(27/16)^6>16$, and
+$(4/3)^{3q}<3^q<n$ gives
+\[
+ 2^{M+R+2}<(4/3)^{6q}<n^2<2^{2B}.
+\]
+Integrality yields the first inequality in
+\eqref{fam:adaptive-bit-bound}; $M\ge R$ then yields the second.
+\end{proof}
+
+The subclass has unbounded required burst counts and tiers.  A uniform
+witness is
+\begin{equation}
+ P_2^t(P_3T_1)^{R-1}P_hT_{2h},
+ \qquad h\ge\max(3,t+2(R-1)).
+ \label{fam:uniform-multi}
+\end{equation}
+Its minimum counts are $R$ and $t+R$.  To check descent without a
+parameter search, set $\mu=81/64$, $\beta_h=(27/32)^h/2$, and
+$\gamma_h=(3/4)^{2h}$.  The exact endpoint is
+\[
+ z=\beta_h\mu^{R-1}\nu^t(n+5)+1
+   -\beta_h\frac{12\mu^{R-1}+56}{17}-\tfrac32\gamma_h.
+\]
+The leading coefficient is below $1/2$ by the stated bound on $h$,
+and compatible inputs are at least seven, so $z<n$.
+Choosing $t+R\ge4$ also excludes the $S_3$ fallback and proves strict
+separation of successive fixed public caps.  The adaptive result does
+\emph{not} establish coverage of the union of all generic finite-cap
+languages: a bound $R\le B$ for every generic descending burst word is
+still missing.  Its finite generic budget can grow exponentially in
+$B$.
+
+\source{collatz_ordinal/multi_burst/REPORT.md}
+\source{collatz_ordinal/multi_burst_arithmetic/RESULTS.md}
+
+\subsection{A maximal even connector: exact guards and the \texorpdfstring{$39B$}{39B} bound}
+\label{parse:even-connector}
+
+Cycle~11 permits a failed first tail to be followed by its full maximal
+even connector $0^b$, with $1\le b\le B$.  The word can finish there or
+continue with a second nonempty expanding list and tail.  Zero connector
+length retains the earlier two-burst cases, and the public wrapper
+retains the entire earlier adaptive selector.  Generic certificates
+carry no minimum-tier claim.
+
+If a word ends immediately after a connector, its $K$ executed parity
+bits do not determine the endpoint's parity.  The class must have depth
+$K+1$, with residue $r$ satisfying
+\begin{equation}
+ 3^s r+c\equiv2^K\pmod{2^{K+1}}.
+ \label{parse:terminal-connector-bit}
+\end{equation}
+This extra bit guards an odd endpoint and therefore maximality; it is
+not an executed step.  For example, $7$ follows $1110100$ to $5$, whereas
+$135$ has the same seven executed bits and ends at the even value $86$.
+A following burst supplies the odd endpoint bit internally.  The
+original-input cap is retained class-wide by the additional cutoff
+$n\ge2^{b-1}$, exactly equivalent to $b\le\bitlen(n)$.
+
+\begin{proposition}[Complete connector budgets]
+\label{parse:connector-budget}
+Successful two-tail words with one intervening connector obey
+$K<39B$.  Successful words ending at the first connector obey $K<31B$.
+Both statements use the full maximal connector and the original input
+bit length.
+\end{proposition}
+
+\begin{proof}
+With $\ell$ phase bits and $Q$ tail pairs, positive offsets and descent
+give
+\[
+ (9/8)^\ell<(4/3)^{3Q}2^{3b},
+ \qquad 2\ell<15Q+36b,
+ \qquad K<19Q/2+19b.
+\]
+For two tails, their endpoints satisfy
+$3^{3Q}<x_1^3x_2^3<2^{3b}n^7$ by
+\eqref{fam:tail-inequalities}.  Hence $19Q<12b+28B$ and
+$K<14B+25b\le39B$.  For terminal-connector success,
+$3^Q<x_1<2^b n$ instead gives $19Q<12b+12B$ and
+$K<6B+25b\le31B$.
+\end{proof}
+
+The compressed program extension is a checked $b$-step even node with
+summary $(b,0,0)$; composition nodes remain acyclic.  The parser returns
+the full connector even if descent occurs inside it, so its maximality
+claim matches its endpoint guard.
+
+\subsubsection{A named bridge with exact tiers}
+
+The fixed bridge
+\begin{equation}
+ A=P_5T_1\,0=111110100,
+ \qquad A(x)=\frac{729x+697}{512}>x
+ \label{fam:fixed-bridge}
+\end{equation}
+provides classes outside every pure-burst raw language:
+\begin{equation}
+ \left(\prod_{i=1}^{t}P_{a_i}\right)
+ A\left(\prod_{j=1}^{u}P_{b_j}\right)P_hT_q,
+ \qquad a_i,b_j\ge2,\quad h\ge3,\quad q\ge4.
+ \label{fam:two-sided-bridge}
+\end{equation}
+With contracting slope and exact cutoff, their frozen minimum tier is
+$t+u+2$.  The first tail ends even, and both that endpoint and the
+one-step connector endpoint exceed $n$.  For $t+u\ge2$, the exact tier
+also excludes $S_3$, establishing whole-class new public coverage.
+
+The source audit must be renewed because $00$ is now present.  It occurs
+only at the end of $A$.  An odd bank prefix would end there, but that
+whole prefix expands, contradicting the bank source's contracting
+slope.  The final four alternating pairs exclude the reverse prefix
+direction.  Pumped words have separated multi-zero blocks and cannot
+prefix this single-block word.  At the $P_5$ child, the compatible
+elementary/bank possibilities are $10$ and $100$; their parent composites
+have slopes $729/256$ and $729/512$, both above one.  The remaining
+direct-source cases fail their parity guards or contraction tests.
+The final group has tier $u+1$ by
+Theorem~\ref{fam:terminal-ladders}.  The bridge adds one level: its $10$
+and even sources stay above the retained target before that group is
+reached.  Each preceding expanding phase adds one more.  The child
+cutoffs and continuation through the final tail are justified exactly
+as in Theorem~\ref{fam:multi-exact}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Before $A$ & After $A$ & Residue modulo $2^{27}$ & Cutoff & Endpoint\\
+\midrule
+empty & $P_2P_2$ & $77\,304\,607$ & $72$ & $74\,380\,114$\\
+$P_2$ & $P_2$ & $112\,449\,563$ & $73$ & $108\,195\,508$\\
+$P_2P_2$ & empty & $128\,776\,443$ & $74$ & $123\,904\,729$\\
+\bottomrule
+\end{tabular}
+\caption{Three complete cycle-11 classes, all with $h=3$, $q=4$,
+seventeen odd steps, and exact tier four.  The endpoint is that of the
+least representative after the displayed 27 steps.}
+\label{fam:three-connector-classes}
+\end{table}
+
+Each row represents the entire eligible residue class.  A greedy final
+tail can be longer than the uniform certificate: the third least
+representative uses five final pairs and 29 steps in the parser.
+
+\source{collatz_ordinal/even_connector/REPORT.md}
+\source{collatz_ordinal/even_connector_arithmetic/RESULTS.md}
+
+\subsection{A direct tail after the connector}
+\label{parse:direct-tail}
+
+Cycle~12 allows the second expanding list to be empty \emph{after a
+positive connector}, followed by a nonempty $T_q$.  It preserves the
+whole cycle-11 public fallback.  A new guard is essential: the bare tail
+must be entered above one.  If its entry is $v=(Mn+c_0)/d$, impose
+\begin{equation}
+ n\ge\left\lfloor\frac{d-c_0}{M}\right\rfloor+1
+ \label{parse:stopped-entry-guard}
+\end{equation}
+along with the affine cutoff and connector cap.  A connector reaching
+one returns immediate success before any tail valuation is evaluated.
+
+This is a mathematical condition on the stopped language.  The input
+$13\,256\,071$ follows $P_3T_1\,0^{24}$ to one in 30 steps, with
+$B=24$.  Appending $T_{1000}$ produces an unrestricted affine word of
+2030 steps, exceeding $39B=936$, entirely because the appended steps
+occur after stopped execution has ended.  Its prefix entry is
+$(81n+73)/2^{30}$, so \eqref{parse:stopped-entry-guard} is exactly
+$n\ge13\,256\,072$.  The guarded long family excludes this input while
+the parser retains its valid 30-step connector certificate.
+
+The $39B$ proof survives the empty list.  Its only affected comparison
+becomes $u_2\ge x_1/2^b$ rather than strict inequality.  Since
+$u_2^3<x_2^4$ remains strict for $u_2>1$, all endpoint estimates in
+Proposition~\ref{parse:connector-budget} still hold.
+
+\begin{theorem}[Direct-tail classes]
+\label{fam:direct-exact-tier}
+For any finite list $a_1,\ldots,a_m\ge2$ and $q\ge1$, consider
+\begin{equation}
+ W=\left(\prod_{i=1}^{m}P_{a_i}\right)A T_q
+ \label{fam:direct-family}
+\end{equation}
+with contracting slope and exact cutoff.  Every eligible member has
+exact frozen minimum tier $m+1$.  For $m\ge3$ the whole class is outside
+the preceding public selector and accepted by cycle~12.  For $m\le2$
+the preceding raw grammar still fails, but $S_3$ already succeeds.
+\end{theorem}
+
+\begin{proof}
+All preliminary phases and $A$ expand.  The first tail has exactly one
+pair, its connector has exactly one even step, and the connector ends
+at $1\pmod4$ above $n$.  Thus the stopped-entry guard is automatic,
+whereas cycle~11 cannot start its required expanding phase there.
+
+For the frozen-base exclusion use the new marker
+$AT_1=11111010010$, present even when $q=1$.
+The audited finite bank has no such substring, no word beginning
+$10010$, and only $100$ of the form one odd bit followed by at least two
+zeros.  Every odd bank word contracts and ends in $00$.  The unique
+$00$ of \eqref{fam:direct-family} occurs at an expanding prefix, so no
+bank word can prefix it; the marker excludes the reverse direction.
+The pumped family has multiple separated multi-zero blocks and avoids
+the marker, as verified by its finite periodic/boundary-window audit.
+The other source cases at the preliminary phases are as before.  At
+$A$, the only one-phase composites that can reach its double-zero
+block are $P_5T_1$ and $A$, both expanding.  These facts exclude $S_0$.
+
+For $m=0$, $S_1$ uses the elementary $10$, then $0$, then enough $10$
+sources to cross the original target.  This proves exact tier one.
+Removing an initial phase sends $n$ to $y>n$, and the supplied suffix
+ends below $n<y$.  Its own cutoff therefore holds.  Induction gives
+minimum child tier $m$; lower root levels fail, while level $m+1$
+continues through final-tail checkpoints if the child's certificate
+has not yet crossed the parent's target.  Finally, every older
+pure-burst parser fails at the even first-tail endpoint, and $S_3$
+fails precisely for $m+1>3$.
+\end{proof}
+
+A compact example uses $P_2^3AT_3$:
+\begin{equation}
+ n\equiv7\,571\,451\pmod{2^{24}},\quad n\ge17,
+ \qquad
+ \C^{24}(n)=\frac{3^{15}n+40\,690\,711}{2^{24}}<n.
+ \label{fam:compact-direct-class}
+\end{equation}
+Its least representative reaches $6\,475\,573$; the earlier connector
+endpoint is $15\,349\,505>n$.  Every member has exact tier four and is
+a strict public gain.  On that least representative the greedy parser
+uses four final pairs, taking 26 steps to $4\,856\,680$.  No global
+minimum-new-input claim follows from this example.
+
+The sufficient uniform family $W_t=P_2^tAT_{t+2}$, $t\ge3$, has
+$K=5t+13$, $s=3t+8$, and exact tier $t+1$.  With $\nu=9/8$,
+\begin{equation}
+ W_t(n)=1+(3/4)^{t+2}
+       \left[\nu^{t+3}(n+5)-\frac{865}{128}\right].
+ \label{fam:uniform-direct-action}
+\end{equation}
+Its multiplier $(6561/8192)(27/32)^t$ is below $1/2$.
+The parity guard gives $\vTwo(n+5)=3t+2$, so compatible inputs exceed
+seven and the displayed action descends.  After only
+$j=\lfloor(t+3)/3\rfloor$ final pairs its multiplier is
+$\nu^r(2187/2048)^j>1$, where $t+3=3j+r$.  Thus an unbounded number
+of final pairs is necessary within this uniform family, a statement
+about certified work distinct from the tier formula.
+
+\source{collatz_ordinal/connector_tails/REPORT.md}
+\source{collatz_ordinal/connector_tail_arithmetic/RESULTS.md}
+\source{collatz_ordinal/cycle12_review/INDEPENDENT_REVIEW.md}
+
+\subsection{Variable connector lengths within the earlier domain}
+\label{fam:variable-bridge}
+
+For $b\ge1$, put
+\[
+ A_{H,b}=P_HT_1\,0^b,
+ \qquad \mu=\frac{3^{H+1}}{2^{H+b+3}}>1,
+ \qquad A_{H,b}(x)=\mu(x+1)-2^{-b-3}.
+\]
+Replacing $A$ in \eqref{fam:two-sided-bridge} by $A_{H,b}$ preserves
+exact tier $t+u+2$, subject to the full exact cutoff, cap $b\le B$,
+and the same terminal conditions $h\ge3$, $q\ge4$.  Here the word has
+one contiguous multi-zero block with $b$ overlapping occurrences of
+$00$.  Every prefix ending inside that block has multiplier at least
+the completed bridge multiplier, hence greater than one.  This replaces
+the single-occurrence bank exclusion; the reverse-prefix and local-source
+arguments then give the same retained-target induction.  The $b$
+elementary even sources are successive checkpoints in one drain loop
+and do not add hierarchy levels.
+
+A fully uniform specialization is
+\begin{equation}
+ P_2^t A_{2b+3,b}P_2^uP_hT_{2h},
+ \qquad b\ge1,\quad h\ge t+u+b+2.
+ \label{fam:uniform-variable-bridge}
+\end{equation}
+Here $\mu=\nu^{b+2}$ and the shifted estimate
+$A_{2b+3,b}(x)+5<\mu(x+5)$ is valid.  It is not implied by $\mu>1$
+alone.  With $\epsilon=2^{-b-3}$, its exact endpoint is
+\[
+ z=\beta_h\mu\nu^{t+u}(n+5)+1
+  -\beta_h\bigl[(4\mu+\epsilon-5)\nu^u+4\bigr]
+  -\tfrac32\gamma_h.
+\]
+The leading coefficient is below $1/2$, the subtracted corrections are
+positive, and compatible inputs exceed seven.  Hence descent follows.
+The final guard gives $n>z>3^{2h}>2^b$, proving the connector cap
+automatically.  After only $h$ final pairs the multiplier is
+$\nu^{t+u+b+2+h}/2>1$.  Thus both the necessary final work and the
+connector length can be unbounded at fixed $t,u$, while the exact tier
+stays $t+u+2$.  These classes were already in the generic cycle-11
+domain; this is a stronger family theorem, not new cycle-12 coverage.
+
+\source{collatz_ordinal/connector_tail_arithmetic/RESULTS.md}
+\source{collatz_ordinal/connector_tails/REPORT.md}
+
+\subsection{An infinite raw residual and a paper bound for further stages}
+\label{residual:next-stages}
+
+The reset family
+\begin{equation}
+ n_j=\frac{2^{6j+2}-13}{9},\qquad j\ge1,
+ \label{residual:reset-input}
+\end{equation}
+shows why expanding the grammar does not establish universal coverage.
+Its initial phases are $P_2P_{6j-1}$, and its first maximal tail has
+one pair and endpoint $E_j=(3^{6j}-1)/8>n_j$.  For even $j$ this
+endpoint is even, obstructing the old pure-burst parse.  Its maximal
+connector has length $b=\vTwo(j)\le B$, and still ends above $n_j$.
+For $j\equiv6\pmod8$ that endpoint is $1\pmod4$, obstructing cycle~11's
+required second expanding list.  Cycle~12 admits the resulting bare tail.
+
+There remains a sharper infinite residual.  If $j\equiv6\pmod{32}$,
+the first connector has length one and ends at
+\[
+ Y=\frac{3^{6j}-1}{16}\equiv13\pmod{16}.
+\]
+The new maximal tail has exactly one pair, ending at
+\begin{equation}
+ X=\frac{3^{6j+1}+13}{64}\equiv2\pmod4,
+ \qquad X/2>n_j.
+ \label{residual:second-connector}
+\end{equation}
+Indeed, writing $j=2k$ gives $k\equiv3\pmod{16}$ and
+$3^{12}\equiv1-16\pmod{256}$, whence $Y\equiv-k\pmod{16}$.
+The stronger inequality $3^{6j+3}>2^{6j+9}$ holds at $j=2$ and
+propagates by the factors $729>64$; it implies the endpoint inequality.
+The next connector consequently has exactly one step and still does
+not close the original target.  This proves an infinite \emph{raw}
+cycle-12 residual.  It proves neither infinite public-selector failure
+nor divergence of any member.
+
+The cap $b\le B$ also remains a genuine grammar restriction, not a
+universal fact about trajectories.  For $a\ge5$, put $k=3^a$ and
+$n=2^a(2^k+1)/3^{a+1}-1$.  The word $P_aT_1$ ends at $2^{k-3}$,
+whose maximal connector reaches one with $b=k-3>B$; at $a=5$,
+$b=240$ and $B=239$.  An older interrupted family already certifies
+these inputs, so this is an admission gap without a public-coverage gap.
+
+\source{collatz_ordinal/terminal_ladder_arithmetic/RESULTS.md}
+\source{collatz_ordinal/even_connector_arithmetic/RESULTS.md}
+\source{collatz_ordinal/connector_tails/REPORT.md}
+
+\begin{proposition}[Paper-only weighted length lemma]
+\label{residual:paper-multi-connector}
+Consider a successful actual word with $R\ge1$ tails, nonterminal tail
+entries above one, and connector lengths $b_1,\ldots,b_R\le B$.
+Set $b_R=0$ if the word ends at its final tail.  Between tails a
+missing connector requires a nonempty expanding list; after a positive
+connector that list may be empty.  With $\tau=4/3$,
+\begin{equation}
+ K<18(\tau^R-1)B+
+       \sum_{j=1}^{R}(18\tau^j+1)b_j
+ \le\bigl[90(\tau^R-1)+R\bigr]B.
+ \label{residual:weighted-budget}
+\end{equation}
+When $b_R=0$, the last bound improves to
+$K<[72\tau^R+R-91]B$.
+\end{proposition}
+
+\begin{proof}
+Put $c=\sum b_j$.  The slope argument gives
+$2\ell<15Q+36c$ and $K<19Q/2+19c$.
+Tail endpoints obey $x_i^3<2^{3b_i}x_{i+1}^4$, and
+$x_R<2^{b_R}n$.  Iterating and summing logarithms gives
+\[
+ \sum_{i=1}^R\log_2x_i
+ <3(\tau^R-1)B+3\sum_{j=1}^R(\tau^j-1)b_j.
+\]
+Since $3^Q<\prod x_i$ and $\log_2 3>19/12$, substitution into the
+slope bound proves the weighted estimate.  Geometric summation with
+$b_j\le B$ gives the two uniform forms.
+\end{proof}
+
+The special cases recover $6B$ and $31B$ for one tail, and $39B$ for
+two tails without a terminal connector.  This independently reviewed
+lemma is a paper result in the handoff notes.  There is no cycle-13
+implementation or new minimum-tier theorem in the frozen snapshot.
+Complete greedy parsing, full guards for each new stage, preservation
+of the public wrapper, and renewed source audits for several separated
+multi-zero blocks remain obligations.  No input-derived successful
+tail count for arbitrary inputs is established.
+
+\source{NEXT_CYCLE13_NOTES.md}

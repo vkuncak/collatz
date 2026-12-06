@@ -1,0 +1,219 @@
+{
+  "status": "passed",
+  "generator_imported": false,
+  "source_sha256": "7bc61973b8ba8341a9fa52b4f8adf9521ef0cf0b483a6fc566494794093a6f94",
+  "independent_log_terms": 260,
+  "necessary_odd_count_at_least": "72057431991",
+  "periods": [
+    {
+      "name": "upper_convergent_1",
+      "shortcut_length": "217976794617",
+      "precision_bits": 376,
+      "slp_nodes": 39,
+      "fixed_point_strictly_above_integer": "110393341975658992675347",
+      "fixed_point_strictly_below_integer": "110393341975658992675348",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_2",
+      "shortcut_length": "8573543875303",
+      "precision_bits": 396,
+      "slp_nodes": 43,
+      "fixed_point_strictly_above_integer": "59184898770081760828441680",
+      "fixed_point_strictly_below_integer": "59184898770081760828441681",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_3",
+      "shortcut_length": "18340740190704",
+      "precision_bits": 404,
+      "slp_nodes": 45,
+      "fixed_point_strictly_above_integer": "647238576842136650776270081",
+      "fixed_point_strictly_below_integer": "647238576842136650776270082",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_4",
+      "shortcut_length": "683381996816440",
+      "precision_bits": 424,
+      "slp_nodes": 49,
+      "fixed_point_strictly_above_integer": "233187463838410587590928588365",
+      "fixed_point_strictly_below_integer": "233187463838410587590928588366",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_5",
+      "shortcut_length": "9115015689657667",
+      "precision_bits": 440,
+      "slp_nodes": 52,
+      "fixed_point_strictly_above_integer": "39005134498741366306262263324615",
+      "fixed_point_strictly_below_integer": "39005134498741366306262263324616",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_6",
+      "shortcut_length": "206745572560704147",
+      "precision_bits": 456,
+      "slp_nodes": 55,
+      "fixed_point_strictly_above_integer": "52470575125878253827928450551530196",
+      "fixed_point_strictly_below_integer": "52470575125878253827928450551530197",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_7",
+      "shortcut_length": "630118245525664765",
+      "precision_bits": 464,
+      "slp_nodes": 57,
+      "fixed_point_strictly_above_integer": "1890602819165932160430740614385809575",
+      "fixed_point_strictly_below_integer": "1890602819165932160430740614385809576",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_8",
+      "shortcut_length": "7354673373747273033",
+      "precision_bits": 476,
+      "slp_nodes": 60,
+      "fixed_point_strictly_above_integer": "124117297113926812633709083602601443307",
+      "fixed_point_strictly_below_integer": "124117297113926812633709083602601443308",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_9",
+      "shortcut_length": "43497921996957973433",
+      "precision_bits": 488,
+      "slp_nodes": 63,
+      "fixed_point_strictly_above_integer": "1955368607219977056598502309413669009751",
+      "fixed_point_strictly_below_integer": "1955368607219977056598502309413669009752",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_10",
+      "shortcut_length": "123139092617126647266",
+      "precision_bits": 492,
+      "slp_nodes": 66,
+      "fixed_point_strictly_above_integer": "16461747324981423889851079611771831694619",
+      "fixed_point_strictly_below_integer": "16461747324981423889851079611771831694620",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_11",
+      "shortcut_length": "325919355854421968365",
+      "precision_bits": 500,
+      "slp_nodes": 68,
+      "fixed_point_strictly_above_integer": "1666513542563594234714425818720973581213722",
+      "fixed_point_strictly_below_integer": "1666513542563594234714425818720973581213723",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_12",
+      "shortcut_length": "49373105075258054570781",
+      "precision_bits": 528,
+      "slp_nodes": 72,
+      "fixed_point_strictly_above_integer": "56303168096672088362864871329868603962438885031",
+      "fixed_point_strictly_below_integer": "56303168096672088362864871329868603962438885032",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_13",
+      "shortcut_length": "2777155680644301964114340",
+      "precision_bits": 552,
+      "slp_nodes": 74,
+      "fixed_point_strictly_above_integer": "6397711106866387809204839720831413873037635790765",
+      "fixed_point_strictly_below_integer": "6397711106866387809204839720831413873037635790766",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_14",
+      "shortcut_length": "272519130235098249773351391",
+      "precision_bits": 576,
+      "slp_nodes": 78,
+      "fixed_point_strictly_above_integer": "48229186490518945088719175588466576625112881504458681",
+      "fixed_point_strictly_below_integer": "48229186490518945088719175588466576625112881504458682",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_15",
+      "shortcut_length": "550543198726409845420360681",
+      "precision_bits": 580,
+      "slp_nodes": 80,
+      "fixed_point_strictly_above_integer": "215272327424335875038656533084198800558968652943268156",
+      "fixed_point_strictly_below_integer": "215272327424335875038656533084198800558968652943268157",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_16",
+      "shortcut_length": "3864812267597295609689840565",
+      "precision_bits": 592,
+      "slp_nodes": 83,
+      "fixed_point_strictly_above_integer": "9316593577563788960816629209533886195133188924709846443",
+      "fixed_point_strictly_below_integer": "9316593577563788960816629209533886195133188924709846444",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_17",
+      "shortcut_length": "17944950872042346761961472173",
+      "precision_bits": 600,
+      "slp_nodes": 86,
+      "fixed_point_strictly_above_integer": "342608365653425093062520937145631341056954517157360619806",
+      "fixed_point_strictly_below_integer": "342608365653425093062520937145631341056954517157360619807",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "upper_convergent_18",
+      "shortcut_length": "139694794708741478486001936819",
+      "precision_bits": 612,
+      "slp_nodes": 90,
+      "fixed_point_strictly_above_integer": "33351874158637986151605487505770852399539586547931525325651",
+      "fixed_point_strictly_below_integer": "33351874158637986151605487505770852399539586547931525325652",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "nonbalanced_prefix_1",
+      "shortcut_length": "217976794617",
+      "precision_bits": 376,
+      "slp_nodes": 63,
+      "fixed_point_strictly_above_integer": "110393341977646416644616",
+      "fixed_point_strictly_below_integer": "110393341977646416644617",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "nonbalanced_prefix_2",
+      "shortcut_length": "217976794617",
+      "precision_bits": 376,
+      "slp_nodes": 63,
+      "fixed_point_strictly_above_integer": "110393341982317320904191",
+      "fixed_point_strictly_below_integer": "110393341982317320904192",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    },
+    {
+      "name": "nonbalanced_prefix_3",
+      "shortcut_length": "217976794617",
+      "precision_bits": 376,
+      "slp_nodes": 63,
+      "fixed_point_strictly_above_integer": "110393341987262984237858",
+      "fixed_point_strictly_below_integer": "110393341987262984237859",
+      "rational_orbit_all_states_above_2pow71": true,
+      "status": "no_integer_fixed_point"
+    }
+  ]
+}

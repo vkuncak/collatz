@@ -1,0 +1,46 @@
+{
+  "REPORT.md": {
+    "bytes": 10886,
+    "sha256": "c121fa9c9dc7249b970455a53b2bdc4d40f85b8250e1190c6ee4fa6001b53460"
+  },
+  "fixed_defect_certificates.json.gz": {
+    "bytes": 334945,
+    "sha256": "d4018ef6e97b22500f5709f227392a05b3a830fa5ddc712b60ed862c2593d403"
+  },
+  "fixed_defects.py": {
+    "bytes": 4639,
+    "sha256": "2a8f2fff5c70ebe98bd1605795a1854a8aaefa3f6016929061b9b11d30ad6ddb"
+  },
+  "fixed_defects_summary.json": {
+    "bytes": 1039,
+    "sha256": "2774f64dd27b8adcb9002f13cfbd15146da6858a578d1917f96d88829887116f"
+  },
+  "results.json": {
+    "bytes": 9259931,
+    "sha256": "1cffce016a78f287b569b394a2fa0608011c98d14f920c113683aed4e49cd9bc"
+  },
+  "search_patterns.py": {
+    "bytes": 11046,
+    "sha256": "f043fe98cded3a7290c43bde00c45c983c51bc59864a2d9140af51f26396f91f"
+  },
+  "uniform_motif_certificates.json.gz": {
+    "bytes": 873538,
+    "sha256": "66616c07e17ce5c9fe0ff7b2b5161184291de35c53fc9d13986195684ec254bd"
+  },
+  "uniform_motifs.py": {
+    "bytes": 6145,
+    "sha256": "862c0ced5334723e91f34c53f27fbf92974b8292b9a0073e236b7abc879fc7ee"
+  },
+  "uniform_motifs_summary.json": {
+    "bytes": 19501,
+    "sha256": "65e229d733278544202fa6fc91b39a389f997122567df96c375a79d69b91284d"
+  },
+  "verification.json": {
+    "bytes": 14623,
+    "sha256": "f2c12f191564efb600716d9f0f057526635d6187c842385f4fd12a5aac4c3076"
+  },
+  "verify_patterns.py": {
+    "bytes": 8130,
+    "sha256": "4eba9a4a781657274a7bbdb42390f2525a3dbf16282967d7dded8196414fb15b"
+  }
+}

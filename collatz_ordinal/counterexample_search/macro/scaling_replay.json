@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "purpose": "Investigate equal total odd-step counts across nearby exponents using independent elementary Python shortcut iteration.",
+  "method": "Construct n=(1<<L)-c, iterate one actual shortcut step until one, and compare exact shortcut and odd-step counts with the GMP polynomial evaluator.",
+  "checks": [
+    {"L":1000,"c":1,"shortcut_steps":7841,"odd_steps":4316},
+    {"L":1000,"c":5,"shortcut_steps":6072,"odd_steps":3200},
+    {"L":1000,"c":17,"shortcut_steps":5465,"odd_steps":2817},
+    {"L":1003,"c":1,"shortcut_steps":8806,"odd_steps":4923},
+    {"L":1003,"c":5,"shortcut_steps":6075,"odd_steps":3200},
+    {"L":1003,"c":17,"shortcut_steps":6075,"odd_steps":3200},
+    {"L":10000,"c":1,"shortcut_steps":86278,"odd_steps":48126},
+    {"L":10000,"c":5,"shortcut_steps":60085,"odd_steps":31600},
+    {"L":10000,"c":17,"shortcut_steps":59077,"odd_steps":30964},
+    {"L":10003,"c":1,"shortcut_steps":86281,"odd_steps":48126},
+    {"L":10003,"c":5,"shortcut_steps":60088,"odd_steps":31600},
+    {"L":10003,"c":17,"shortcut_steps":59080,"odd_steps":30964},
+    {"L":100000,"c":1,"shortcut_steps":863323,"odd_steps":481603},
+    {"L":100000,"c":5,"shortcut_steps":605635,"odd_steps":319020},
+    {"L":100000,"c":17,"shortcut_steps":584975,"odd_steps":305985},
+    {"L":100003,"c":1,"shortcut_steps":863326,"odd_steps":481603},
+    {"L":100003,"c":5,"shortcut_steps":605638,"odd_steps":319020},
+    {"L":100003,"c":17,"shortcut_steps":584978,"odd_steps":305985}
+  ]
+}

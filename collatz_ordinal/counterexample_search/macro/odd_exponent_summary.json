@@ -1,0 +1,76 @@
+{
+  "scope": "All odd exponents 75 through10001 for defects5 and17; Mersenne also requires L not5mod6; additional L10000003 for all3.",
+  "count": 13240,
+  "statuses": {
+    "reached_one": 13240
+  },
+  "all_above_2pow73": true,
+  "shortcut_steps_total": 649586995,
+  "largest_cases": [
+    {
+      "encoding": "defect:10000003:1",
+      "initial_bits": 10000003,
+      "above_2pow73": true,
+      "input_mod_1000000007": "45747201",
+      "status": "reached_one",
+      "shortcut_steps": 86365129,
+      "ordinary_steps": 134546159,
+      "odd_steps": 48181030,
+      "macro_blocks": 124,
+      "long_phases": 70,
+      "descent_observed_by_step": 42212785,
+      "max_checked_checkpoint_bits": 15849630,
+      "final_bits": 1,
+      "elapsed_seconds": 5.99522
+    },
+    {
+      "encoding": "defect:10000003:5",
+      "initial_bits": 10000003,
+      "above_2pow73": true,
+      "input_mod_1000000007": "45747197",
+      "status": "reached_one",
+      "shortcut_steps": 60944914,
+      "ordinary_steps": 93087574,
+      "odd_steps": 32142660,
+      "macro_blocks": 120,
+      "long_phases": 58,
+      "descent_observed_by_step": 15409923,
+      "max_checked_checkpoint_bits": 10536633,
+      "final_bits": 1,
+      "elapsed_seconds": 4.7093
+    },
+    {
+      "encoding": "defect:10000003:17",
+      "initial_bits": 10000003,
+      "above_2pow73": true,
+      "input_mod_1000000007": "45747185",
+      "status": "reached_one",
+      "shortcut_steps": 58656052,
+      "ordinary_steps": 89354601,
+      "odd_steps": 30698549,
+      "macro_blocks": 119,
+      "long_phases": 62,
+      "descent_observed_by_step": 15062395,
+      "max_checked_checkpoint_bits": 10081718,
+      "final_bits": 1,
+      "elapsed_seconds": 4.58632
+    }
+  ],
+  "hardest_small": {
+    "encoding": "defect:9999:1",
+    "initial_bits": 9999,
+    "above_2pow73": true,
+    "input_mod_1000000007": "952805905",
+    "status": "reached_one",
+    "shortcut_steps": 86277,
+    "ordinary_steps": 134403,
+    "odd_steps": 48126,
+    "macro_blocks": 64,
+    "long_phases": 34,
+    "descent_observed_by_step": 42090,
+    "max_checked_checkpoint_bits": 15849,
+    "final_bits": 1,
+    "elapsed_seconds": 0.00247272
+  },
+  "elapsed_seconds": 28.73494776699954
+}

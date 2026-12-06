@@ -1,0 +1,206 @@
+{
+  "output": "/workspace/scratch/bfca78c554f6/collatz/collatz_ordinal/counterexample_search/theory/compressed_period_results.json",
+  "crosschecks": {
+    "all_binary_words_through_length": 12,
+    "words_checked": 8190,
+    "positive_integer_period_words": 12,
+    "positive_integer_cycle_values": [
+      1,
+      2
+    ],
+    "compressed_christoffel_words_checked": 1156,
+    "status": "passed"
+  },
+  "basic_cycle_odd_count_lower_bound": "72057431991",
+  "periods": [
+    {
+      "name": "upper_convergent_1",
+      "shortcut_length": "217976794617",
+      "odd_count": "137528045312",
+      "slp_nodes": 39,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "110393341975658992675348",
+      "last_possible_integer": "110393341975658992675347"
+    },
+    {
+      "name": "upper_convergent_2",
+      "shortcut_length": "8573543875303",
+      "odd_count": "5409303924479",
+      "slp_nodes": 43,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "59184898770081760828441681",
+      "last_possible_integer": "59184898770081760828441680"
+    },
+    {
+      "name": "upper_convergent_3",
+      "shortcut_length": "18340740190704",
+      "odd_count": "11571718688839",
+      "slp_nodes": 45,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "647238576842136650776270082",
+      "last_possible_integer": "647238576842136650776270081"
+    },
+    {
+      "name": "upper_convergent_4",
+      "shortcut_length": "683381996816440",
+      "odd_count": "431166034846567",
+      "slp_nodes": 49,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "233187463838410587590928588366",
+      "last_possible_integer": "233187463838410587590928588365"
+    },
+    {
+      "name": "upper_convergent_5",
+      "shortcut_length": "9115015689657667",
+      "odd_count": "5750934602875680",
+      "slp_nodes": 52,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "39005134498741366306262263324616",
+      "last_possible_integer": "39005134498741366306262263324615"
+    },
+    {
+      "name": "upper_convergent_6",
+      "shortcut_length": "206745572560704147",
+      "odd_count": "130441933147714940",
+      "slp_nodes": 55,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "52470575125878253827928450551530197",
+      "last_possible_integer": "52470575125878253827928450551530196"
+    },
+    {
+      "name": "upper_convergent_7",
+      "shortcut_length": "630118245525664765",
+      "odd_count": "397560349370386783",
+      "slp_nodes": 57,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "1890602819165932160430740614385809576",
+      "last_possible_integer": "1890602819165932160430740614385809575"
+    },
+    {
+      "name": "upper_convergent_8",
+      "shortcut_length": "7354673373747273033",
+      "odd_count": "4640282259296926456",
+      "slp_nodes": 60,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "124117297113926812633709083602601443308",
+      "last_possible_integer": "124117297113926812633709083602601443307"
+    },
+    {
+      "name": "upper_convergent_9",
+      "shortcut_length": "43497921996957973433",
+      "odd_count": "27444133206411171953",
+      "slp_nodes": 63,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "1955368607219977056598502309413669009752",
+      "last_possible_integer": "1955368607219977056598502309413669009751"
+    },
+    {
+      "name": "upper_convergent_10",
+      "shortcut_length": "123139092617126647266",
+      "odd_count": "77692117359936589403",
+      "slp_nodes": 66,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "16461747324981423889851079611771831694620",
+      "last_possible_integer": "16461747324981423889851079611771831694619"
+    },
+    {
+      "name": "upper_convergent_11",
+      "shortcut_length": "325919355854421968365",
+      "odd_count": "205632218873398596256",
+      "slp_nodes": 68,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "1666513542563594234714425818720973581213723",
+      "last_possible_integer": "1666513542563594234714425818720973581213722"
+    },
+    {
+      "name": "upper_convergent_12",
+      "shortcut_length": "49373105075258054570781",
+      "odd_count": "31150961018190238869556",
+      "slp_nodes": 72,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "56303168096672088362864871329868603962438885032",
+      "last_possible_integer": "56303168096672088362864871329868603962438885031"
+    },
+    {
+      "name": "upper_convergent_13",
+      "shortcut_length": "2777155680644301964114340",
+      "odd_count": "1752190149218482586763461",
+      "slp_nodes": 74,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "6397711106866387809204839720831413873037635790766",
+      "last_possible_integer": "6397711106866387809204839720831413873037635790765"
+    },
+    {
+      "name": "upper_convergent_14",
+      "shortcut_length": "272519130235098249773351391",
+      "odd_count": "171940427682738454384974395",
+      "slp_nodes": 78,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "48229186490518945088719175588466576625112881504458682",
+      "last_possible_integer": "48229186490518945088719175588466576625112881504458681"
+    },
+    {
+      "name": "upper_convergent_15",
+      "shortcut_length": "550543198726409845420360681",
+      "odd_count": "347354084702895683704606156",
+      "slp_nodes": 80,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "215272327424335875038656533084198800558968652943268157",
+      "last_possible_integer": "215272327424335875038656533084198800558968652943268156"
+    },
+    {
+      "name": "upper_convergent_16",
+      "shortcut_length": "3864812267597295609689840565",
+      "odd_count": "2438425051595107335801557824",
+      "slp_nodes": 83,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "9316593577563788960816629209533886195133188924709846444",
+      "last_possible_integer": "9316593577563788960816629209533886195133188924709846443"
+    },
+    {
+      "name": "upper_convergent_17",
+      "shortcut_length": "17944950872042346761961472173",
+      "odd_count": "11322003431549588082278945047",
+      "slp_nodes": 86,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "342608365653425093062520937145631341056954517157360619807",
+      "last_possible_integer": "342608365653425093062520937145631341056954517157360619806"
+    },
+    {
+      "name": "upper_convergent_18",
+      "shortcut_length": "139694794708741478486001936819",
+      "odd_count": "88137602400801597322430002552",
+      "slp_nodes": 90,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "33351874158637986151605487505770852399539586547931525325652",
+      "last_possible_integer": "33351874158637986151605487505770852399539586547931525325651"
+    },
+    {
+      "name": "nonbalanced_prefix_1",
+      "shortcut_length": "217976794617",
+      "odd_count": "137528045312",
+      "slp_nodes": 63,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "110393341977646416644617",
+      "last_possible_integer": "110393341977646416644616"
+    },
+    {
+      "name": "nonbalanced_prefix_2",
+      "shortcut_length": "217976794617",
+      "odd_count": "137528045312",
+      "slp_nodes": 63,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "110393341982317320904192",
+      "last_possible_integer": "110393341982317320904191"
+    },
+    {
+      "name": "nonbalanced_prefix_3",
+      "shortcut_length": "217976794617",
+      "odd_count": "137528045312",
+      "slp_nodes": 63,
+      "status": "no_integer_fixed_point",
+      "first_possible_integer": "110393341987262984237859",
+      "last_possible_integer": "110393341987262984237858"
+    }
+  ]
+}

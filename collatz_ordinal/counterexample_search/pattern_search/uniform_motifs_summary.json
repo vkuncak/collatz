@@ -1,0 +1,713 @@
+{
+  "scope": "First descent for every repetition of each certified motif, excluding the terminal integer 1; not an infinite convergence theorem.",
+  "max_width": 16,
+  "prefix_limit": 20000,
+  "finite_exception_limit": 100000,
+  "by_width": {
+    "1": {
+      "all_ones_excluded": 1
+    },
+    "2": {
+      "uniform_first_descent": 1,
+      "all_ones_excluded": 1
+    },
+    "3": {
+      "uniform_first_descent": 3,
+      "all_ones_excluded": 1
+    },
+    "4": {
+      "uniform_first_descent": 7,
+      "all_ones_excluded": 1
+    },
+    "5": {
+      "uniform_first_descent": 15,
+      "all_ones_excluded": 1
+    },
+    "6": {
+      "uniform_first_descent": 31,
+      "all_ones_excluded": 1
+    },
+    "7": {
+      "uniform_first_descent": 63,
+      "all_ones_excluded": 1
+    },
+    "8": {
+      "uniform_first_descent": 127,
+      "all_ones_excluded": 1
+    },
+    "9": {
+      "uniform_first_descent": 255,
+      "all_ones_excluded": 1
+    },
+    "10": {
+      "uniform_first_descent": 511,
+      "all_ones_excluded": 1
+    },
+    "11": {
+      "uniform_first_descent": 1023,
+      "all_ones_excluded": 1
+    },
+    "12": {
+      "uniform_first_descent": 2047,
+      "all_ones_excluded": 1
+    },
+    "13": {
+      "uniform_first_descent": 4095,
+      "all_ones_excluded": 1
+    },
+    "14": {
+      "uniform_first_descent": 8191,
+      "all_ones_excluded": 1
+    },
+    "15": {
+      "uniform_first_descent": 16383,
+      "all_ones_excluded": 1
+    },
+    "16": {
+      "uniform_first_descent": 32767,
+      "all_ones_excluded": 1
+    }
+  },
+  "infinite_families_certified": 65519,
+  "finite_exception_inputs_checked": 7596,
+  "all_ones_motifs_excluded": 16,
+  "residuals": [],
+  "finite_failures": [],
+  "largest_uniform_prefix_steps": 180,
+  "largest_repetition_threshold": 12,
+  "hardest_prefixes": [
+    {
+      "status": "uniform_first_descent",
+      "width": 15,
+      "motif_hex": "0x3a9b",
+      "parity_word": "110111101110111101010110111111111011011101100110011011111011111011100101111101111011101010110000010011111101101111011110010100010001111100111111000100100100110110011001110100101000",
+      "steps": 180,
+      "odd_steps": 113,
+      "offset_hex": "0x154f8fb9b95a7ccde21526dd821b47a113015e5d3aa16f",
+      "cutoff_hex": "0x3",
+      "repetitions_from": 12,
+      "least_covered_input_hex": "0x7536ea6dd4dba9b7536ea6dd4dba9b7536ea6dd4dba9b",
+      "least_endpoint_hex": "0x3ed8cf5b3d271bdcbf4fa9d299a969fb0fe9a57b29660",
+      "shorter_repetitions": [
+        {
+          "repeats": 1,
+          "status": "first_descent",
+          "first_descent_steps": 24
+        },
+        {
+          "repeats": 2,
+          "status": "first_descent",
+          "first_descent_steps": 70
+        },
+        {
+          "repeats": 3,
+          "status": "first_descent",
+          "first_descent_steps": 65
+        },
+        {
+          "repeats": 4,
+          "status": "first_descent",
+          "first_descent_steps": 119
+        },
+        {
+          "repeats": 5,
+          "status": "first_descent",
+          "first_descent_steps": 91
+        },
+        {
+          "repeats": 6,
+          "status": "first_descent",
+          "first_descent_steps": 159
+        },
+        {
+          "repeats": 7,
+          "status": "first_descent",
+          "first_descent_steps": 189
+        },
+        {
+          "repeats": 8,
+          "status": "first_descent",
+          "first_descent_steps": 191
+        },
+        {
+          "repeats": 9,
+          "status": "first_descent",
+          "first_descent_steps": 167
+        },
+        {
+          "repeats": 10,
+          "status": "first_descent",
+          "first_descent_steps": 205
+        },
+        {
+          "repeats": 11,
+          "status": "first_descent",
+          "first_descent_steps": 184
+        }
+      ]
+    },
+    {
+      "status": "uniform_first_descent",
+      "width": 13,
+      "motif_hex": "0xd67",
+      "parity_word": "11101111101111101011100111111011101111010110111101111000110111111101001110011101101111111111101001010010100010111011100100011001000101001101010000",
+      "steps": 146,
+      "odd_steps": 92,
+      "offset_hex": "0x5b9980d98f45bd1564a6a40c33c0652885b49",
+      "cutoff_hex": "0xc",
+      "repetitions_from": 12,
+      "least_covered_input_hex": "0x6b3b59daced676b3b59daced676b3b59daced67",
+      "least_endpoint_hex": "0x5e6d83a23ef703560a9e504ecff19c2252d4202",
+      "shorter_repetitions": [
+        {
+          "repeats": 1,
+          "status": "first_descent",
+          "first_descent_steps": 46
+        },
+        {
+          "repeats": 2,
+          "status": "first_descent",
+          "first_descent_steps": 40
+        },
+        {
+          "repeats": 3,
+          "status": "first_descent",
+          "first_descent_steps": 75
+        },
+        {
+          "repeats": 4,
+          "status": "first_descent",
+          "first_descent_steps": 115
+        },
+        {
+          "repeats": 5,
+          "status": "first_descent",
+          "first_descent_steps": 135
+        },
+        {
+          "repeats": 6,
+          "status": "first_descent",
+          "first_descent_steps": 146
+        },
+        {
+          "repeats": 7,
+          "status": "first_descent",
+          "first_descent_steps": 189
+        },
+        {
+          "repeats": 8,
+          "status": "first_descent",
+          "first_descent_steps": 140
+        },
+        {
+          "repeats": 9,
+          "status": "first_descent",
+          "first_descent_steps": 172
+        },
+        {
+          "repeats": 10,
+          "status": "first_descent",
+          "first_descent_steps": 180
+        },
+        {
+          "repeats": 11,
+          "status": "first_descent",
+          "first_descent_steps": 153
+        }
+      ]
+    },
+    {
+      "status": "uniform_first_descent",
+      "width": 13,
+      "motif_hex": "0x41b",
+      "parity_word": "1101111101111101011100111111011101111010110111101111000110111111101001110011101101111111111101001010010100010111011100100011001000101001101010000",
+      "steps": 145,
+      "odd_steps": 91,
+      "offset_hex": "0x2468241ce1505787651b6fbbe7a340794e647",
+      "cutoff_hex": "0x3",
+      "repetitions_from": 12,
+      "least_covered_input_hex": "0x20d906c83641b20d906c83641b20d906c83641b",
+      "least_endpoint_hex": "0x1348a1230c62cb3ba0df3dfd3e0a0b4aaf25602",
+      "shorter_repetitions": [
+        {
+          "repeats": 1,
+          "status": "first_descent",
+          "first_descent_steps": 24
+        },
+        {
+          "repeats": 2,
+          "status": "first_descent",
+          "first_descent_steps": 37
+        },
+        {
+          "repeats": 3,
+          "status": "first_descent",
+          "first_descent_steps": 59
+        },
+        {
+          "repeats": 4,
+          "status": "first_descent",
+          "first_descent_steps": 116
+        },
+        {
+          "repeats": 5,
+          "status": "first_descent",
+          "first_descent_steps": 113
+        },
+        {
+          "repeats": 6,
+          "status": "first_descent",
+          "first_descent_steps": 108
+        },
+        {
+          "repeats": 7,
+          "status": "first_descent",
+          "first_descent_steps": 151
+        },
+        {
+          "repeats": 8,
+          "status": "first_descent",
+          "first_descent_steps": 135
+        },
+        {
+          "repeats": 9,
+          "status": "first_descent",
+          "first_descent_steps": 159
+        },
+        {
+          "repeats": 10,
+          "status": "first_descent",
+          "first_descent_steps": 176
+        },
+        {
+          "repeats": 11,
+          "status": "first_descent",
+          "first_descent_steps": 156
+        }
+      ]
+    },
+    {
+      "status": "uniform_first_descent",
+      "width": 14,
+      "motif_hex": "0x35bf",
+      "parity_word": "111111011111011011100101111010011011001101111011110101000111100010101111111111110000011101110101111001110010110100010110111100101100010",
+      "steps": 135,
+      "odd_steps": 85,
+      "offset_hex": "0x1443b22afd7a3e521649e99b60eb833e473",
+      "cutoff_hex": "0xf",
+      "repetitions_from": 10,
+      "least_covered_input_hex": "0xd6ff5bfd6ff5bfd6ff5bfd6ff5bfd6ff5bf",
+      "least_endpoint_hex": "0xb14ae8b23c91ff6b9de085f967a5909d897",
+      "shorter_repetitions": [
+        {
+          "repeats": 1,
+          "status": "first_descent",
+          "first_descent_steps": 51
+        },
+        {
+          "repeats": 2,
+          "status": "first_descent",
+          "first_descent_steps": 43
+        },
+        {
+          "repeats": 3,
+          "status": "first_descent",
+          "first_descent_steps": 51
+        },
+        {
+          "repeats": 4,
+          "status": "first_descent",
+          "first_descent_steps": 81
+        },
+        {
+          "repeats": 5,
+          "status": "first_descent",
+          "first_descent_steps": 73
+        },
+        {
+          "repeats": 6,
+          "status": "first_descent",
+          "first_descent_steps": 119
+        },
+        {
+          "repeats": 7,
+          "status": "first_descent",
+          "first_descent_steps": 145
+        },
+        {
+          "repeats": 8,
+          "status": "first_descent",
+          "first_descent_steps": 127
+        },
+        {
+          "repeats": 9,
+          "status": "first_descent",
+          "first_descent_steps": 138
+        }
+      ]
+    },
+    {
+      "status": "uniform_first_descent",
+      "width": 14,
+      "motif_hex": "0x2b7f",
+      "parity_word": "11111110011110110111001011110100110110011011110111101010001111000101011111111111100000111011101011110011100101101000101101111001011000",
+      "steps": 134,
+      "odd_steps": 84,
+      "offset_hex": "0x9fa2f8931a152298b3ce402a35a2ebc511",
+      "cutoff_hex": "0x6",
+      "repetitions_from": 10,
+      "least_covered_input_hex": "0xadfeb7fadfeb7fadfeb7fadfeb7fadfeb7f",
+      "least_endpoint_hex": "0x5fa766ba7a0cd143eabd6eba8ed2902fc89",
+      "shorter_repetitions": [
+        {
+          "repeats": 1,
+          "status": "first_descent",
+          "first_descent_steps": 35
+        },
+        {
+          "repeats": 2,
+          "status": "first_descent",
+          "first_descent_steps": 81
+        },
+        {
+          "repeats": 3,
+          "status": "first_descent",
+          "first_descent_steps": 45
+        },
+        {
+          "repeats": 4,
+          "status": "first_descent",
+          "first_descent_steps": 62
+        },
+        {
+          "repeats": 5,
+          "status": "first_descent",
+          "first_descent_steps": 73
+        },
+        {
+          "repeats": 6,
+          "status": "first_descent",
+          "first_descent_steps": 100
+        },
+        {
+          "repeats": 7,
+          "status": "first_descent",
+          "first_descent_steps": 116
+        },
+        {
+          "repeats": 8,
+          "status": "first_descent",
+          "first_descent_steps": 118
+        },
+        {
+          "repeats": 9,
+          "status": "first_descent",
+          "first_descent_steps": 130
+        }
+      ]
+    },
+    {
+      "status": "uniform_first_descent",
+      "width": 14,
+      "motif_hex": "0x213f",
+      "parity_word": "111111001111011011100101111010011011001101111011110101000111100010101111111111110000011101110101111001110010110100010110111100101100",
+      "steps": 132,
+      "odd_steps": 83,
+      "offset_hex": "0x49f44c876b34c4b76cb0c45d3e9109311b",
+      "cutoff_hex": "0x12",
+      "repetitions_from": 10,
+      "least_covered_input_hex": "0x84fe13f84fe13f84fe13f84fe13f84fe13f",
+      "least_endpoint_hex": "0x617bd152d6bcd939021521f7599e5548b92",
+      "shorter_repetitions": [
+        {
+          "repeats": 1,
+          "status": "first_descent",
+          "first_descent_steps": 27
+        },
+        {
+          "repeats": 2,
+          "status": "first_descent",
+          "first_descent_steps": 54
+        },
+        {
+          "repeats": 3,
+          "status": "first_descent",
+          "first_descent_steps": 45
+        },
+        {
+          "repeats": 4,
+          "status": "first_descent",
+          "first_descent_steps": 65
+        },
+        {
+          "repeats": 5,
+          "status": "first_descent",
+          "first_descent_steps": 73
+        },
+        {
+          "repeats": 6,
+          "status": "first_descent",
+          "first_descent_steps": 92
+        },
+        {
+          "repeats": 7,
+          "status": "first_descent",
+          "first_descent_steps": 104
+        },
+        {
+          "repeats": 8,
+          "status": "first_descent",
+          "first_descent_steps": 135
+        },
+        {
+          "repeats": 9,
+          "status": "first_descent",
+          "first_descent_steps": 127
+        }
+      ]
+    },
+    {
+      "status": "uniform_first_descent",
+      "width": 14,
+      "motif_hex": "0x309f",
+      "parity_word": "111110111110110111001011110100110110011011110111101010001111000101011111111111100000111011101011110011100101101000101101111001011000",
+      "steps": 132,
+      "odd_steps": 83,
+      "offset_hex": "0x2ad75605d7702ef0a38ebde67b88f149fb",
+      "cutoff_hex": "0xb",
+      "repetitions_from": 10,
+      "least_covered_input_hex": "0xc27f09fc27f09fc27f09fc27f09fc27f09f",
+      "least_endpoint_hex": "0x8e90e4cb88bb35eb54704c7970d5f5bb349",
+      "shorter_repetitions": [
+        {
+          "repeats": 1,
+          "status": "first_descent",
+          "first_descent_steps": 43
+        },
+        {
+          "repeats": 2,
+          "status": "first_descent",
+          "first_descent_steps": 70
+        },
+        {
+          "repeats": 3,
+          "status": "first_descent",
+          "first_descent_steps": 78
+        },
+        {
+          "repeats": 4,
+          "status": "first_descent",
+          "first_descent_steps": 62
+        },
+        {
+          "repeats": 5,
+          "status": "first_descent",
+          "first_descent_steps": 73
+        },
+        {
+          "repeats": 6,
+          "status": "first_descent",
+          "first_descent_steps": 99
+        },
+        {
+          "repeats": 7,
+          "status": "first_descent",
+          "first_descent_steps": 123
+        },
+        {
+          "repeats": 8,
+          "status": "first_descent",
+          "first_descent_steps": 130
+        },
+        {
+          "repeats": 9,
+          "status": "first_descent",
+          "first_descent_steps": 138
+        }
+      ]
+    },
+    {
+      "status": "uniform_first_descent",
+      "width": 14,
+      "motif_hex": "0x28ef",
+      "parity_word": "1111011111011011100101111010011011001101111011110101000111100010101111111111110000011101110101111001110010110100010110111100101100",
+      "steps": 130,
+      "odd_steps": 82,
+      "offset_hex": "0x137745c235c6289c02b540609f045469d9",
+      "cutoff_hex": "0xd7",
+      "repetitions_from": 10,
+      "least_covered_input_hex": "0xa3be8efa3be8efa3be8efa3be8efa3be8ef",
+      "least_endpoint_hex": "0xa008796994fab4c2e458f44b31a2dcad492",
+      "shorter_repetitions": [
+        {
+          "repeats": 1,
+          "status": "first_descent",
+          "first_descent_steps": 32
+        },
+        {
+          "repeats": 2,
+          "status": "first_descent",
+          "first_descent_steps": 54
+        },
+        {
+          "repeats": 3,
+          "status": "first_descent",
+          "first_descent_steps": 59
+        },
+        {
+          "repeats": 4,
+          "status": "first_descent",
+          "first_descent_steps": 81
+        },
+        {
+          "repeats": 5,
+          "status": "first_descent",
+          "first_descent_steps": 73
+        },
+        {
+          "repeats": 6,
+          "status": "first_descent",
+          "first_descent_steps": 143
+        },
+        {
+          "repeats": 7,
+          "status": "first_descent",
+          "first_descent_steps": 124
+        },
+        {
+          "repeats": 8,
+          "status": "first_descent",
+          "first_descent_steps": 118
+        },
+        {
+          "repeats": 9,
+          "status": "first_descent",
+          "first_descent_steps": 127
+        }
+      ]
+    },
+    {
+      "status": "uniform_first_descent",
+      "width": 13,
+      "motif_hex": "0x53f",
+      "parity_word": "1111110011001110110101101111101111100001101001110110111111010111011001111110111011111110100011111010011101110100011000010000010",
+      "steps": 127,
+      "odd_steps": 80,
+      "offset_hex": "0x1b898a6def44d54586ee0025b10bf9f01",
+      "cutoff_hex": "0x1b",
+      "repetitions_from": 10,
+      "least_covered_input_hex": "0xa7e53f29f94fca7e53f29f94fca7e53f",
+      "least_endpoint_hex": "0x91db9faae804cf94dd8b473228ca0e74",
+      "shorter_repetitions": [
+        {
+          "repeats": 1,
+          "status": "first_descent",
+          "first_descent_steps": 23
+        },
+        {
+          "repeats": 2,
+          "status": "first_descent",
+          "first_descent_steps": 29
+        },
+        {
+          "repeats": 3,
+          "status": "first_descent",
+          "first_descent_steps": 43
+        },
+        {
+          "repeats": 4,
+          "status": "first_descent",
+          "first_descent_steps": 54
+        },
+        {
+          "repeats": 5,
+          "status": "first_descent",
+          "first_descent_steps": 86
+        },
+        {
+          "repeats": 6,
+          "status": "first_descent",
+          "first_descent_steps": 127
+        },
+        {
+          "repeats": 7,
+          "status": "first_descent",
+          "first_descent_steps": 181
+        },
+        {
+          "repeats": 8,
+          "status": "first_descent",
+          "first_descent_steps": 208
+        },
+        {
+          "repeats": 9,
+          "status": "first_descent",
+          "first_descent_steps": 148
+        }
+      ]
+    },
+    {
+      "status": "uniform_first_descent",
+      "width": 13,
+      "motif_hex": "0x129f",
+      "parity_word": "1111101110011101101011011111011111000011010011101101111110101110110011111101110111111101000111110100111011101000110000100000100",
+      "steps": 127,
+      "odd_steps": 80,
+      "offset_hex": "0x113e5cc673fb2fb8a55e52de9d69cb9a1",
+      "cutoff_hex": "0x11",
+      "repetitions_from": 10,
+      "least_covered_input_hex": "0x253f29f94fca7e53f29f94fca7e53f29f",
+      "least_endpoint_hex": "0x205b99793a064f2bb626f097b864c583e",
+      "shorter_repetitions": [
+        {
+          "repeats": 1,
+          "status": "first_descent",
+          "first_descent_steps": 23
+        },
+        {
+          "repeats": 2,
+          "status": "first_descent",
+          "first_descent_steps": 45
+        },
+        {
+          "repeats": 3,
+          "status": "first_descent",
+          "first_descent_steps": 48
+        },
+        {
+          "repeats": 4,
+          "status": "first_descent",
+          "first_descent_steps": 65
+        },
+        {
+          "repeats": 5,
+          "status": "first_descent",
+          "first_descent_steps": 78
+        },
+        {
+          "repeats": 6,
+          "status": "first_descent",
+          "first_descent_steps": 137
+        },
+        {
+          "repeats": 7,
+          "status": "first_descent",
+          "first_descent_steps": 135
+        },
+        {
+          "repeats": 8,
+          "status": "first_descent",
+          "first_descent_steps": 130
+        },
+        {
+          "repeats": 9,
+          "status": "first_descent",
+          "first_descent_steps": 170
+        }
+      ]
+    }
+  ],
+  "certificate_file": "uniform_motif_certificates.json.gz",
+  "uncompressed_certificate_sha256": "d5b42ff44a65e1c82f1ccec887df20a866967c55adb2ef7d028f042f1dd8ca2a",
+  "elapsed_seconds": 2.165
+}

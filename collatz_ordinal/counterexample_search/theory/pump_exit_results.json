@@ -1,0 +1,52 @@
+{
+  "theorem": "For T=(2^k-3^s)*n-B != 0, initial matching bits with w^infinity equal v2(T).",
+  "word_lengths_through": 8,
+  "word_input_pairs_checked": 67320,
+  "integer_cycle_controls": 8,
+  "explicit_family": "n=2^(3r)-5; after (110)^r, endpoint=9^r-5; next parity=0",
+  "family_direct_checks": [
+    {
+      "r": 1,
+      "n_bit_length": 2,
+      "endpoint_bit_length": 3,
+      "matching_bits": 3,
+      "next_parity": 0
+    },
+    {
+      "r": 2,
+      "n_bit_length": 6,
+      "endpoint_bit_length": 7,
+      "matching_bits": 6,
+      "next_parity": 0
+    },
+    {
+      "r": 3,
+      "n_bit_length": 9,
+      "endpoint_bit_length": 10,
+      "matching_bits": 9,
+      "next_parity": 0
+    },
+    {
+      "r": 10,
+      "n_bit_length": 30,
+      "endpoint_bit_length": 32,
+      "matching_bits": 30,
+      "next_parity": 0
+    },
+    {
+      "r": 100,
+      "n_bit_length": 300,
+      "endpoint_bit_length": 317,
+      "matching_bits": 300,
+      "next_parity": 0
+    },
+    {
+      "r": 1000,
+      "n_bit_length": 3000,
+      "endpoint_bit_length": 3170,
+      "matching_bits": 3000,
+      "next_parity": 0
+    }
+  ],
+  "status": "passed"
+}

@@ -1,5 +1,7 @@
 # Research checkpoints and continuation
 
+Quick orientation: [one-page overview](ONE_PAGE_OVERVIEW.md), [PDF](output/pdf/Collatz_One_Page_Overview.pdf), and [what the results imply about counterexample bounds](COUNTEREXAMPLE_BOUNDS.md).
+
 Completed cycles: **1–12**. Read the current research report, revised plan,
 CHECKPOINT_CYCLE12.md, and NEXT_CYCLE13_NOTES.md. Historical consolidated
 reports/plans through cycle 11 remain alongside earlier checkpoints.

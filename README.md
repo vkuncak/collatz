@@ -1,5 +1,7 @@
 # Collatz and ordinals: verified research through cycle 12
 
+Start with the [one-page overview](ONE_PAGE_OVERVIEW.md) ([PDF](output/pdf/Collatz_One_Page_Overview.pdf)) and the [counterexample-bound clarification](COUNTEREXAMPLE_BOUNDS.md).
+
 The current [research report](Collatz_Ordinal_Research_Report.md) consolidates
 all twelve completed cycles. The [revised plan](Collatz_Ordinal_Revised_Plan.md)
 sets the next proof obligations. The [cycle-12 checkpoint](CHECKPOINT_CYCLE12.md)

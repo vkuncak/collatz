@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-06T12:45:03.808626+00:00",
+  "upstream_repository": "https://github.com/vkuncak/jech-formal",
+  "upstream_revision": "d1e620e5f5ba43c73579f1689542a2fde6886944",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "public_declarations_audited": 40,
+  "theorems": 27,
+  "definitions": 13,
+  "representation_roots_checked": 40,
+  "representation_exclusions": [
+    "Nat",
+    "Int",
+    "Rat",
+    "List",
+    "Fin",
+    "Quotient",
+    "ConLeche.SetTheory.vnat"
+  ],
+  "kernel_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ambient_hypothesis": "Explicit [ConLeche.SetTheory V]; inherited upstream bootstrap assumptions remain in force.",
+  "commands": [
+    "lake build",
+    "lake env lean (five prior and two new modules, warnings as errors)",
+    "lake env lean CollatzCycle6Audit.lean"
+  ],
+  "formalized": [
+    "Internal resolve and drain ranks omega*(2*level+1)+current and omega*(2*level)+current",
+    "All ranks belong to internal omega*omega, identified with omega squared",
+    "Strict rank decrease for inheritance, arbitrary finite setup resets, lower-level source calls, and current-value continuations",
+    "Internal invocation carrier with set-coded kind, level, anchor, and current fields; drain levels positive",
+    "A total internal rank graph from the typed invocation carrier into omega squared",
+    "An internal dependency graph encoding the four call schemes",
+    "Well-foundedness of the typed dependency relation and its internal graph"
+  ],
+  "not_formalized": [
+    "Refinement of every concrete Python interpreter transition to the internal call model",
+    "A rank decreasing on interpreter return events or all small-step machine events",
+    "Concrete selector implementation, source-certificate soundness, or universal coverage",
+    "Optimality of omega squared or an exact intrinsic height theorem for the call relation",
+    "Universal Collatz termination or a proof-theoretic lower bound"
+  ],
+  "sha256": {
+    "CollatzCallRanks.lean": "59864f5ffada0934202e3783ccede27c3d7ad4f2571b88e7ff370a43c2c3d225",
+    "CollatzTypedCalls.lean": "81035d4f9ea06397a27434798e83e4a1eec89b35c73192a4ceedc63e880ef938",
+    "CollatzCycle6Audit.lean": "d4989230e2c559b141ed4e7ae5fdc19008cf30eced6ca808ba4280f06f47d7a6",
+    "build.sh": "d02db7fecabecb7a100f79a648a1fc31a98e7e1fe7b1e859c405563d8d2056a3",
+    "receipt.py": "7013d0f6d9518890b3c08aa6bef61296de38430cb0a8dae99fcc93ecc42912b5",
+    "axiom_audit.log": "b9a1a4de64269c89a522d4ed7b800a4cbb6402f9710473a89c43e00eddf2847e",
+    "upstream_build.log": "d2063b9c0113b0c31a27ac8b07f56ac3fb97b4684a04860f1e140dee3b228382",
+    "CollatzCallRanks.build.log": "284fe11b4100fc6921410cd343b9cdb48b7584c61e4e20d711cce9142aeb0e10",
+    "CollatzTypedCalls.build.log": "eaf6b10148f66b3c300c3cd77b3896e9db6f8a0533b664a98e0ee90f5ae47a1f",
+    "dependency.CollatzFirstDescent.build.log": "c12052901ecb6cbb16c7c72f606d9843789f4b2956a69c358527e0fd8401b385",
+    "dependency.CollatzArithmetic.build.log": "d1109a45f3b7d0748a65185ec2030e6280dfe9f45ea493dccf721562bd9981f3",
+    "dependency.CollatzCalibration.build.log": "fa40c6d60e2ddc4c6b9365d0f23bf8c90bd70c35d9554ff7a8e3a725a30aa49b",
+    "dependency.CollatzBasinRank.build.log": "04681ffe559917ed16c15f3228b4712a37f966a4e566fb14a761a1fd9f6b45a4",
+    "dependency.CollatzCheckpoints.build.log": "b7dbc1c5c60a5c0b39ce58e9ac2d5c053d2e019182c6a7b674530ec639d218f4"
+  },
+  "prior_source_sha256": {
+    "formal/CollatzFirstDescent.lean": "4b971930f568b3e6928a5a1fb4e1023a38d5db9d5be3ad7ac05bc1d191f7232a",
+    "formal/CollatzArithmetic.lean": "40c38da587788204c082ebf442d86a64623c04865e988e29af99f4723d6ab8dc",
+    "formal/CollatzCalibration.lean": "8cacd2ce6a070f85a2e0033aaf02473b2d94c4ca474ad788844835ca686bea10",
+    "formal_cycle2/CollatzBasinRank.lean": "659c396753402597793a8452591fea5b06fd742476b224b0d5b008d9435bb36d",
+    "formal_cycle2/CollatzCheckpoints.lean": "bd3985bf869017bc8c1fe4a97f89d56a7bf783ba038864e58e00a18014b5153a"
+  },
+  "prior_verification_receipts": {
+    "formal": {
+      "receipt_sha256": "62cd7d56d9a3faa0c1654ac637864a65809665ff9b866d8c697920d982f8269a",
+      "recorded_hashes_preserved": 11
+    },
+    "formal_cycle2": {
+      "receipt_sha256": "a93f24813fbc6294a71fce4662fc6fbc6923b029ffe9180df7f77c4d584d2cff",
+      "recorded_hashes_preserved": 12
+    },
+    "formal_cycle3": {
+      "receipt_sha256": "ede0710665104fb963e2d2a9e270c92c0624910cabea0c88b09d49d81adcd992",
+      "recorded_hashes_preserved": 13
+    },
+    "formal_cycle4": {
+      "receipt_sha256": "44ae40165935701d022c3eea73e5f71deacfb0ca90f6d8456905d14a0cd61359",
+      "recorded_hashes_preserved": 14
+    },
+    "formal_cycle5": {
+      "receipt_sha256": "6bf3c76b0bfdaaaccee58f3f4fd31729bcc1c436afb6b037d40af99355ff02fb",
+      "recorded_hashes_preserved": 15
+    }
+  }
+}

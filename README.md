@@ -1,93 +1,96 @@
-# Collatz and ordinals: executed research, cycles 1–5
+# Collatz and ordinals: verified research through cycle 6
 
-**Latest checkpoint:** [Cycle 5](CHECKPOINT_CYCLE5.md) adds an independently
-total adaptive grammar parser, input-derived successful tiers, compressed
-proof programs, and kernel-checked parity guards and descent throughout
-dyadic progressions. Its combined Python replay is `python3 verify_cycle5.py`.
-The [cycle-4 checkpoint](CHECKPOINT_CYCLE4.md) contains the repeated-transfer
-hierarchy and its strict separation theorem. See [research status](RESEARCH_STATUS.md)
-for active continuation tasks. The overview below preserves the cycle-3
-bundle instructions; the checkpoint reports contain the newer results while
-the next consolidated report is prepared.
+The current [research report](Collatz_Ordinal_Research_Report.md) consolidates
+all six completed cycles. The [revised plan](Collatz_Ordinal_Revised_Plan.md)
+sets the next proof obligations. The [cycle-6 checkpoint](CHECKPOINT_CYCLE6.md)
+records the newest sharp grammar and internal call-graph results; the
+[research status](RESEARCH_STATUS.md) identifies active continuation work.
 
-Date: 6 December 2026.
+**Universal Collatz termination remains unproved.** The project establishes
+sound guarded certificates, independently terminating partial selectors,
+strict hierarchy separations, input-derived successful tiers on explicit
+grammars, and internal formal interfaces. Coverage gaps remain explicit.
 
-Read **Collatz_Ordinal_Research_Report.md** for the current results and
-**Collatz_Ordinal_Revised_Plan.md** for the revised milestones and acceptance
-criteria. The historical reports are preserved as
-**Collatz_Ordinal_Cycle1_Report.md** and **Collatz_Ordinal_Cycle2_Report.md**;
-the preceding plan is **Collatz_Ordinal_Cycle2_Plan.md**. The main remaining obligation is
-universal coverage or a justified global progress argument through unresolved
-inputs; the existing bounded certificate machine has now been ranked in
-the natural numbers for any fixed independently total partial selector.
+## Current results
+
+- Original-target recursive transfer with exact source guards and a strict
+  call-dependency rank below omega squared.
+- A frozen hierarchy that is strictly incomplete at every finite level,
+  with relative completeness for inputs already known to have first descent.
+- Arbitrary expanding phase lists followed by contracting ladders, with
+  sharp terminal threshold three and exact minimum tier equal to the
+  preliminary phase count plus one.
+- A total adaptive parser with a proved original-input bit budget and an
+  S_3 fallback preserving earlier successes.
+- Exact natural-density accounting, a finite rational gain over the
+  previous adaptive selector, and a parameter proof of the least newly
+  covered grammar input outside S_3: 23,379,963.
+- Kernel-checked internal parity-word semantics, dyadic class guard
+  transfer, and an actual internal ranked dependency graph.
 
 ## Reproduce the Python evidence
 
-Use Python 3.10 or newer; no third-party packages are required. From the
-directory containing this README:
+Use Python 3.10 or newer; no third-party Python packages are needed.
+Run from the repository root:
 
 ```sh
 python3 verify_research.py
 python3 verify_cycle2.py
 python3 verify_cycle3.py
+python3 verify_cycle4.py
+python3 verify_cycle5.py
+python3 verify_cycle6.py
 ```
 
-The first command replays the original 22 test groups and bounded experiments,
-writing `verification/`. The second runs 22 additional test groups and the
-cycle-2 experiments, writing `verification_cycle2/` with source/result hashes.
-It checks transport certificates, the extended structural selector, exact
-compressed rankings, local expanding-block valuations, and window-frequency
-counterexamples. The third runs 22 additional test groups and four experiment
-replays, writing `verification_cycle3/`. It checks uniform actual-phase
-pullbacks, suffix transfer, polynomial-feature collisions, common-centre
-switching and resonance, and the integrated extended selector. There are
-66 test groups across the three recorded cycles.
-The arithmetic test suite uses its own working directory;
-the original driver handles this automatically. Finite checks do not establish
-universal Collatz coverage. All computations stop at 1 when used as executions;
-unrestricted affine identities are explicitly distinguished in the reports.
+The recorded suites contain 22, 22, 22, 25, 13, and 14 test groups,
+respectively: **118 in total**. Each driver records commands, logs,
+source/result hashes, and exact experiment output. Newer drivers check
+preservation of their recorded prior source dependencies. Finite tests
+support implementations; uniform mathematical claims have separate proofs.
+
+The original arithmetic suite has a special working directory handled by
+its driver. Running component tests directly should follow their component
+report. The historical `package_research.py` belongs to the cycle-3 bundle;
+use the Git checkout for the complete current source collection.
 
 ## Reproduce the Lean results
 
-See `collatz_ordinal/formal/FORMAL_RESULTS.md`,
-`collatz_ordinal/formal_cycle2/FORMAL_RESULTS_CYCLE2.md`,
-`collatz_ordinal/formal_cycle3/FORMAL_RESULTS_CYCLE3.md`, and their build scripts.
-The modules use the pinned Jech formal companion and Lean 4.36.0, without mathlib. The source
-archive contains our new research modules and verification records, rather
-than a second copy of the upstream repository or a bundled Lean toolchain.
-The SetTheory V interface is an explicit hypothesis of the internal theorems.
-The three receipts record 92, 42, and 21 audited public declarations, for
-155 in total. The second cycle identifies the exact internal basin rank and
-height and proves a conditional checkpoint-transfer theorem. The third
-proves internal affine endpoint and original-target composition soundness,
-with a concrete even-family application. General parity-word and residue
-checking, full Python-checker correctness, and universal coverage remain open.
+The modules use Lean 4.36.0 and the Jech companion repository
+https://github.com/vkuncak/jech-formal at revision
+`d1e620e5f5ba43c73579f1689542a2fde6886944`. The external toolchain and upstream
+checkout are not vendored. Each formal directory contains its own report,
+build script, source manifest, audit, and verification receipt. For example:
 
-## Contents
+```sh
+bash collatz_ordinal/formal_cycle6/build.sh /absolute/path/to/jech-formal /absolute/path/to/lake
+```
 
-| Location | Contents |
+Use the documented build script for each cycle when replaying that cycle.
+The six receipts record 92, 42, 21, 42, 22, and 40 audited public declarations:
+**259 total, comprising 205 theorems and 54 definitions**. The mathematical
+objects are internal to V. The explicit SetTheory V hypothesis and the
+upstream bootstrap assumptions remain; the receipts report only propext,
+Classical.choice, and Quot.sound as kernel axioms.
+
+The complete Python checker, concrete interpreter refinement, and universal
+coverage are not yet kernel checked. Read each theorem's formal scope.
+
+## Source map
+
+| Location | Main contents |
 |---|---|
-| `collatz_ordinal/formal/` | Kernel-checked internal dynamics, equivalences, basins, histories, and power-of-two calibration |
-| `collatz_ordinal/formal_cycle2/` | Kernel-checked exact basin rank/height and explicit ordinal checkpoint interface |
-| `collatz_ordinal/formal_cycle3/` | Kernel-checked affine endpoint and composition soundness; actual even-family application |
-| `collatz_ordinal/arithmetic/` | Affine residue certificates, unbounded odd-block family, proofs, exact experiments |
-| `collatz_ordinal/rewriting/` | Rewrite semantics, symbolic all-context checker, exact finite ranks, proofs, peer review |
-| `collatz_ordinal/ordinals/` | Finite Cantor-polynomial implementation, exact copy-rank proofs, bounded-copy control |
-| `collatz_ordinal/integration/` | Annotated checkpoint machine with rank below omega cubed; exposed coverage gaps |
-| `collatz_ordinal/transport/` | Original-target affine composition, new uniform families, extended partial selector |
-| `collatz_ordinal/integration_cycle2/` | Exact work potential, rank below omega squared, natural flattening, combined traces |
-| `collatz_ordinal/obligations/` | Exact expanding-block valuation rank and pointwise collapse; switching remains open |
-| `collatz_ordinal/rewrite_cycle2/` | Semantic quotient, conditional rank lifting, full window-collision traces through order 5 |
-| `collatz_ordinal/switching_families/` | Uniform actual-phase pullbacks, generic suffix transfer, extended selector and density union |
-| `collatz_ordinal/switching_geometry/` | Finite-polynomial-valuation barrier, exact bridge geometry, unresolved-target resets |
-| `collatz_ordinal/switching_barriers/` | Common-centre switching, prefix-free resonance and dictionary counterexamples |
-| `collatz_ordinal/integration_cycle3/` | Full extended-selector traces with the unchanged exact-work and compressed ranks |
-| `verification/` | Combined Python execution receipt and logs |
-| `verification_cycle2/` | Additional Python execution receipt, source/result hashes, and logs |
-| `verification_cycle3/` | New execution receipt, source/result hashes, baseline-preservation and package checks |
+| `collatz_ordinal/arithmetic/`, `transport/` | Exact parity cylinders, affine descent, source composition, earlier families |
+| `collatz_ordinal/rewriting/`, `ordinals/`, `rewrite_cycle2/` | Rewrite ranks, exact work potential, quotient and feature barriers |
+| `collatz_ordinal/switching_families/`, `switching_geometry/`, `switching_barriers/` | Actual-phase pullbacks, suffix bank, resonance, valuation-feature obstructions |
+| `collatz_ordinal/repeated_transfer/` | Frozen recursive hierarchy, original-target witnesses, dependency ranks |
+| `collatz_ordinal/recursive_families/`, `recursive_dependencies/` | Initial hierarchy separation families and exact guard pullbacks |
+| `collatz_ordinal/adaptive_families/`, `adaptive_dependencies/` | Preserved cycle-5 variable-phase theorem, bounded parser, compressed programs |
+| `collatz_ordinal/sharpened_families/`, `sharpened_dependencies/` | Sharp threshold, full base audit, exact densities, minimum new input |
+| `collatz_ordinal/integration*` | Certificate-machine and selector integration with explicit gaps |
+| `collatz_ordinal/formal/`, `formal_cycle2/` through `formal_cycle6/` | Internal Lean sources, scope reports, audits, manifests, receipts |
+| `verification/`, `verification_cycle2/` through `verification_cycle6/` | Combined exact Python replay records |
 
-Paper proofs and executable checkers are explicitly distinguished from
-kernel-checked Lean theorems. No result in this bundle proves universal
-Collatz termination, supplies its proof-theoretic ordinal, or claims a new
-numerical verification record. The derived improvements are relative to the
-attached plan's baseline; priority in the research literature is not claimed.
+The cycle-1, cycle-2, and cycle-3 reports and plans preserve historical
+claims and evidence. Later checkpoint reports record subsequent advances.
+No literature-priority claim, numerical verification record, or Collatz
+proof-theoretic lower bound is claimed.

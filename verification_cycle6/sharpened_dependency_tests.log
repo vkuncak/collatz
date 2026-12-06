@@ -1,0 +1,12 @@
+test_density_composition_counts_against_independent_parameter_enumeration (collatz_ordinal.sharpened_dependencies.test_sharpened.SharpenedDependencyTests.test_density_composition_counts_against_independent_parameter_enumeration) ... ok
+test_density_rational_tails_and_exact_previous_selector_gain (collatz_ordinal.sharpened_dependencies.test_sharpened.SharpenedDependencyTests.test_density_rational_tails_and_exact_previous_selector_gain) ... ok
+test_full_frozen_bank_and_whole_cylinder_exclusion (collatz_ordinal.sharpened_dependencies.test_sharpened.SharpenedDependencyTests.test_full_frozen_bank_and_whole_cylinder_exclusion) ... ok
+test_h_two_is_a_whole_class_counterexample_to_tier_one (collatz_ordinal.sharpened_dependencies.test_sharpened.SharpenedDependencyTests.test_h_two_is_a_whole_class_counterexample_to_tier_one) ... ok
+test_parser_and_compressed_certificate_agree_on_sharp_classes (collatz_ordinal.sharpened_dependencies.test_sharpened.SharpenedDependencyTests.test_parser_and_compressed_certificate_agree_on_sharp_classes) ... ok
+test_preservation_complement_and_total_parser_bound (collatz_ordinal.sharpened_dependencies.test_sharpened.SharpenedDependencyTests.test_preservation_complement_and_total_parser_bound) ... ok
+test_small_threshold_exact_tiers_and_concrete_new_minimum (collatz_ordinal.sharpened_dependencies.test_sharpened.SharpenedDependencyTests.test_small_threshold_exact_tiers_and_concrete_new_minimum) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.671s
+
+OK

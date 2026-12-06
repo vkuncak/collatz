@@ -1,0 +1,534 @@
+{
+  "scope": "partial adaptive grammar with exact frozen-hierarchy tiers and natural-density proofs",
+  "finite_bank_audit": {
+    "bank_size": 58,
+    "odd_bank_size": 36,
+    "every_odd_word_ends_00": true,
+    "no_bank_word_contains_10101010": true,
+    "longest_initial_alternating_prefix": 6,
+    "words": [
+      "1011111010110111011110100111011011111100111100010101000100",
+      "011111010110111011110100111011011111100111100010101000100",
+      "11111010110111011110100111011011111100111100010101000100",
+      "1111010110111011110100111011011111100111100010101000100",
+      "111010110111011110100111011011111100111100010101000100",
+      "11010110111011110100111011011111100111100010101000100",
+      "1010110111011110100111011011111100111100010101000100",
+      "010110111011110100111011011111100111100010101000100",
+      "10110111011110100111011011111100111100010101000100",
+      "0110111011110100111011011111100111100010101000100",
+      "110111011110100111011011111100111100010101000100",
+      "10111011110100111011011111100111100010101000100",
+      "0111011110100111011011111100111100010101000100",
+      "111011110100111011011111100111100010101000100",
+      "11011110100111011011111100111100010101000100",
+      "1011110100111011011111100111100010101000100",
+      "011110100111011011111100111100010101000100",
+      "11110100111011011111100111100010101000100",
+      "1110100111011011111100111100010101000100",
+      "110100111011011111100111100010101000100",
+      "10100111011011111100111100010101000100",
+      "0100111011011111100111100010101000100",
+      "100111011011111100111100010101000100",
+      "00111011011111100111100010101000100",
+      "0111011011111100111100010101000100",
+      "111011011111100111100010101000100",
+      "11011011111100111100010101000100",
+      "1011011111100111100010101000100",
+      "011011111100111100010101000100",
+      "11011111100111100010101000100",
+      "1011111100111100010101000100",
+      "011111100111100010101000100",
+      "11111100111100010101000100",
+      "1111100111100010101000100",
+      "111100111100010101000100",
+      "11100111100010101000100",
+      "1100111100010101000100",
+      "100111100010101000100",
+      "00111100010101000100",
+      "0111100010101000100",
+      "111100010101000100",
+      "11100010101000100",
+      "1100010101000100",
+      "100010101000100",
+      "00010101000100",
+      "0010101000100",
+      "010101000100",
+      "10101000100",
+      "0101000100",
+      "101000100",
+      "01000100",
+      "1000100",
+      "000100",
+      "00100",
+      "0100",
+      "100",
+      "00",
+      "0"
+    ]
+  },
+  "families": [
+    {
+      "status": "recognized",
+      "reason": "sharp guarded phase-list family",
+      "start": 29127,
+      "phase_lengths": [],
+      "final_odd_run": 3,
+      "successful_level": 1,
+      "bit_budget": 30,
+      "consumed_prefix_bits": 0,
+      "phase_reads": 1,
+      "dependency_trace": [],
+      "word": "1110101010101010",
+      "depth": 16,
+      "residue": 29127,
+      "full_word_endpoint": 8749,
+      "original_tier_before_status": "coverage_gap",
+      "original_tier_after_status": "certified",
+      "program_node_count": 4
+    },
+    {
+      "status": "recognized",
+      "reason": "sharp guarded phase-list family",
+      "start": 258907,
+      "phase_lengths": [
+        2
+      ],
+      "final_odd_run": 3,
+      "successful_level": 2,
+      "bit_budget": 36,
+      "consumed_prefix_bits": 3,
+      "phase_reads": 2,
+      "dependency_trace": [
+        [
+          36,
+          33
+        ]
+      ],
+      "word": "1101110101010101010",
+      "depth": 19,
+      "residue": 258907,
+      "full_word_endpoint": 87481,
+      "original_tier_before_status": "coverage_gap",
+      "original_tier_after_status": "certified",
+      "program_node_count": 5
+    },
+    {
+      "status": "recognized",
+      "reason": "sharp guarded phase-list family",
+      "start": 230139,
+      "phase_lengths": [
+        2,
+        2
+      ],
+      "final_odd_run": 3,
+      "successful_level": 3,
+      "bit_budget": 36,
+      "consumed_prefix_bits": 6,
+      "phase_reads": 3,
+      "dependency_trace": [
+        [
+          36,
+          33
+        ],
+        [
+          33,
+          30
+        ]
+      ],
+      "word": "1101101110101010101010",
+      "depth": 22,
+      "residue": 230139,
+      "full_word_endpoint": 87481,
+      "original_tier_before_status": "coverage_gap",
+      "original_tier_after_status": "certified",
+      "program_node_count": 6
+    },
+    {
+      "status": "recognized",
+      "reason": "sharp guarded phase-list family",
+      "start": 26302459,
+      "phase_lengths": [
+        2,
+        2,
+        2
+      ],
+      "final_odd_run": 3,
+      "successful_level": 4,
+      "bit_budget": 50,
+      "consumed_prefix_bits": 9,
+      "phase_reads": 4,
+      "dependency_trace": [
+        [
+          50,
+          47
+        ],
+        [
+          47,
+          44
+        ],
+        [
+          44,
+          41
+        ]
+      ],
+      "word": "1101101101110101010101010",
+      "depth": 25,
+      "residue": 26302459,
+      "full_word_endpoint": 11247742,
+      "original_tier_before_status": "coverage_gap",
+      "original_tier_after_status": "certified",
+      "program_node_count": 6
+    },
+    {
+      "status": "recognized",
+      "reason": "sharp guarded phase-list family",
+      "start": 23379963,
+      "phase_lengths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "final_odd_run": 3,
+      "successful_level": 5,
+      "bit_budget": 50,
+      "consumed_prefix_bits": 12,
+      "phase_reads": 5,
+      "dependency_trace": [
+        [
+          50,
+          47
+        ],
+        [
+          47,
+          44
+        ],
+        [
+          44,
+          41
+        ],
+        [
+          41,
+          38
+        ]
+      ],
+      "word": "1101101101101110101010101010",
+      "depth": 28,
+      "residue": 23379963,
+      "full_word_endpoint": 11247742,
+      "original_tier_before_status": "coverage_gap",
+      "original_tier_after_status": "certified",
+      "program_node_count": 6
+    },
+    {
+      "status": "recognized",
+      "reason": "sharp guarded phase-list family",
+      "start": 33462375,
+      "phase_lengths": [
+        3
+      ],
+      "final_odd_run": 4,
+      "successful_level": 2,
+      "bit_budget": 50,
+      "consumed_prefix_bits": 4,
+      "phase_reads": 2,
+      "dependency_trace": [
+        [
+          50,
+          46
+        ]
+      ],
+      "word": "1110111101010101010101010",
+      "depth": 25,
+      "residue": 33462375,
+      "full_word_endpoint": 14309542,
+      "original_tier_before_status": "coverage_gap",
+      "original_tier_after_status": "certified",
+      "program_node_count": 5
+    },
+    {
+      "status": "recognized",
+      "reason": "sharp guarded phase-list family",
+      "start": 3382425851,
+      "phase_lengths": [
+        2,
+        2
+      ],
+      "final_odd_run": 5,
+      "successful_level": 3,
+      "bit_budget": 64,
+      "consumed_prefix_bits": 6,
+      "phase_reads": 3,
+      "dependency_trace": [
+        [
+          64,
+          61
+        ],
+        [
+          61,
+          58
+        ]
+      ],
+      "word": "11011011111010101010101010101010",
+      "depth": 32,
+      "residue": 3382425851,
+      "full_word_endpoint": 915318550,
+      "original_tier_before_status": "coverage_gap",
+      "original_tier_after_status": "certified",
+      "program_node_count": 6
+    },
+    {
+      "status": "recognized",
+      "reason": "sharp guarded phase-list family",
+      "start": 33669511947133979,
+      "phase_lengths": [
+        2,
+        5
+      ],
+      "final_odd_run": 9,
+      "successful_level": 3,
+      "bit_budget": 110,
+      "consumed_prefix_bits": 9,
+      "phase_reads": 3,
+      "dependency_trace": [
+        [
+          110,
+          107
+        ],
+        [
+          107,
+          101
+        ]
+      ],
+      "word": "1101111101111111110101010101010101010101010101010101010",
+      "depth": 55,
+      "residue": 33669511947133979,
+      "full_word_endpoint": 15585104553612832,
+      "original_tier_before_status": "coverage_gap",
+      "original_tier_after_status": "certified",
+      "program_node_count": 6
+    },
+    {
+      "status": "recognized",
+      "reason": "sharp guarded phase-list family",
+      "start": 189965936505983912103,
+      "phase_lengths": [
+        3,
+        2,
+        4
+      ],
+      "final_odd_run": 11,
+      "successful_level": 4,
+      "bit_budget": 136,
+      "consumed_prefix_bits": 12,
+      "phase_reads": 4,
+      "dependency_trace": [
+        [
+          136,
+          132
+        ],
+        [
+          132,
+          129
+        ],
+        [
+          129,
+          124
+        ]
+      ],
+      "word": "11101101111011111111111010101010101010101010101010101010101010101010",
+      "depth": 68,
+      "residue": 189965936505983912103,
+      "full_word_endpoint": 70425303304371560533,
+      "original_tier_before_status": "coverage_gap",
+      "original_tier_after_status": "certified",
+      "program_node_count": 7
+    }
+  ],
+  "least_new_input_beyond_level_three": {
+    "tier": 3,
+    "least_input": 23379963,
+    "phase_lengths": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "h": 3,
+    "minimum_successful_level": 5,
+    "inspected_h": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "candidate_families_checked": 63,
+    "first_excluded_h": 8,
+    "excluded_input_lower_bound_plus_five": 86093442,
+    "certificate": {
+      "depth": 28,
+      "residue": 23379963,
+      "word": "1101101101101110101010101010",
+      "steps": 28,
+      "odd_steps": 17,
+      "offset": 519986383,
+      "least": 23379963,
+      "lower_bound": 2
+    },
+    "public_selector_status": "certified",
+    "full_word_endpoint": 11247742
+  },
+  "total_raw_grammar_natural_density": {
+    "maximum_h": 32,
+    "minimum_prefix_count": 0,
+    "lower": {
+      "numerator": 18373181455243290280400525098211398093563099938184434825383532663271062446826845268553,
+      "denominator": 1018517988167243043134222844204689080525734196832968125318070224677190649881668353091698688
+    },
+    "upper": {
+      "numerator": 1708705875337625996077248834133660022701368295644949013668832484030191199595419204099205,
+      "denominator": 94722172899553603011482724511036084488893280305466035654580530894978730438995156837527977984
+    },
+    "tail_bound": {
+      "numerator": 1,
+      "denominator": 67959826135886985696471344721307160414000863248384
+    },
+    "outward_rounded_decimal_lower": "0.000018039133003732842056936995888209268835063617327857",
+    "outward_rounded_decimal_upper": "0.000018039133003732842056936995888209268835063617342572"
+  },
+  "increment_beyond_level_three_natural_density": {
+    "maximum_h": 32,
+    "minimum_prefix_count": 3,
+    "lower": {
+      "numerator": 35311627334251761100321467101165526060473824769557441840864085942436590807975881289,
+      "denominator": 1018517988167243043134222844204689080525734196832968125318070224677190649881668353091698688
+    },
+    "upper": {
+      "numerator": 3283981342085413782329896440408393923624065725346913574140421654302577820774922493061,
+      "denominator": 94722172899553603011482724511036084488893280305466035654580530894978730438995156837527977984
+    },
+    "tail_bound": {
+      "numerator": 1,
+      "denominator": 4349428872696767084574166062163658266496055247896576
+    },
+    "outward_rounded_decimal_lower": "3.4669615799120780034551708559134095140160298057088E-8",
+    "outward_rounded_decimal_upper": "3.4669615799120780034551708559134095140160298287004E-8"
+  },
+  "exact_gain_over_cycle_five_public_selector": {
+    "parameter_band": "3<=h<=58 and t>=3, with the exact amplitude budget",
+    "numerator": 124780490216141776211998386712486611885660516430234631275416664972610302485860653751687981042812888390856617581454607585116092239897119690183724333077046089,
+    "denominator": 3599131035634557106248430806148785487095757694641533306480604458089470064537190296255232548883112685719936728506816716098566612844395439751206812144692131084107776,
+    "rounded_decimal_70_significant_digits": "3.466961579912078003455170855913409514016029828540291724480629182989952E-8"
+  },
+  "h_three_density_controls": {
+    "total": {
+      "numerator": 4681,
+      "denominator": 268435456
+    },
+    "beyond_level_three": {
+      "numerator": 9,
+      "denominator": 268435456
+    },
+    "admitted_phase_lists": [
+      [],
+      [
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        2
+      ]
+    ]
+  },
+  "reset_family_still_outside_raw_grammar": [
+    {
+      "j": 1,
+      "start": 27,
+      "phase_lengths_before_one_run": [
+        2,
+        5
+      ],
+      "candidate_terminal_entry": 121,
+      "actual_tail_valuation": 3,
+      "required_tail_valuation": 20,
+      "next_odd_run": 1,
+      "family_status": "coverage_gap",
+      "reason": "initial run2 fails h>=3; the next run fails the tail guard",
+      "parser_status": "coverage_gap"
+    },
+    {
+      "j": 2,
+      "start": 1819,
+      "phase_lengths_before_one_run": [
+        2,
+        11
+      ],
+      "candidate_terminal_entry": 88573,
+      "actual_tail_valuation": 2,
+      "required_tail_valuation": 44,
+      "next_odd_run": 1,
+      "family_status": "coverage_gap",
+      "reason": "initial run2 fails h>=3; the next run fails the tail guard",
+      "parser_status": "coverage_gap"
+    },
+    {
+      "j": 3,
+      "start": 116507,
+      "phase_lengths_before_one_run": [
+        2,
+        17
+      ],
+      "candidate_terminal_entry": 64570081,
+      "actual_tail_valuation": 5,
+      "required_tail_valuation": 68,
+      "next_odd_run": 1,
+      "family_status": "coverage_gap",
+      "reason": "initial run2 fails h>=3; the next run fails the tail guard",
+      "parser_status": "coverage_gap"
+    },
+    {
+      "j": 10,
+      "start": 512409557603043099,
+      "phase_lengths_before_one_run": [
+        2,
+        59
+      ],
+      "candidate_terminal_entry": 7065193045869367252382405533,
+      "actual_tail_valuation": 2,
+      "required_tail_valuation": 236,
+      "next_odd_run": 1,
+      "family_status": "coverage_gap",
+      "reason": "initial run2 fails h>=3; the next run fails the tail guard",
+      "parser_status": "coverage_gap"
+    },
+    {
+      "j": 30,
+      "start": 681109129273728381492598678733470748274995165414934299,
+      "phase_lengths_before_one_run": [
+        2,
+        179
+      ],
+      "candidate_terminal_entry": 12696224674311065389881621286769260291737466900399199454000260957492856223838839669933,
+      "actual_tail_valuation": 2,
+      "required_tail_valuation": 716,
+      "next_odd_run": 1,
+      "family_status": "coverage_gap",
+      "reason": "initial run2 fails h>=3; the next run fails the tail guard",
+      "parser_status": "coverage_gap"
+    }
+  ],
+  "no_universal_coverage_claim": true
+}

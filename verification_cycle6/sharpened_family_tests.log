@@ -1,0 +1,12 @@
+test_boundary_h2_entire_class_is_already_base_covered (collatz_ordinal.sharpened_families.test_families.SharpenedFamilyTests.test_boundary_h2_entire_class_is_already_base_covered) ... ok
+test_complete_bank_premise_and_two_way_prefix_exclusion (collatz_ordinal.sharpened_families.test_families.SharpenedFamilyTests.test_complete_bank_premise_and_two_way_prefix_exclusion) ... ok
+test_exhaustive_parameter_minimum (collatz_ordinal.sharpened_families.test_families.SharpenedFamilyTests.test_exhaustive_parameter_minimum) ... ok
+test_preserved_target_and_claim_tampering (collatz_ordinal.sharpened_families.test_families.SharpenedFamilyTests.test_preserved_target_and_claim_tampering) ... ok
+test_reset_obstruction_survives_sharper_threshold (collatz_ordinal.sharpened_families.test_families.SharpenedFamilyTests.test_reset_obstruction_survives_sharper_threshold) ... ok
+test_sharp_actual_guards_original_target_and_tiers (collatz_ordinal.sharpened_families.test_families.SharpenedFamilyTests.test_sharp_actual_guards_original_target_and_tiers) ... ok
+test_terminal_five_pumped_seed_edge_case (collatz_ordinal.sharpened_families.test_families.SharpenedFamilyTests.test_terminal_five_pumped_seed_edge_case) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.083s
+
+OK

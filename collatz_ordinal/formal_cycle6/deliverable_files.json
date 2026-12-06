@@ -1,0 +1,20 @@
+[
+  "CollatzCallRanks.lean",
+  "CollatzTypedCalls.lean",
+  "CollatzCycle6Audit.lean",
+  "build.sh",
+  "receipt.py",
+  "FORMAL_RESULTS_CYCLE6.md",
+  "verification_receipt.json",
+  "lean_version.txt",
+  "lake_version.txt",
+  "axiom_audit.log",
+  "upstream_build.log",
+  "CollatzCallRanks.build.log",
+  "CollatzTypedCalls.build.log",
+  "dependency.CollatzFirstDescent.build.log",
+  "dependency.CollatzArithmetic.build.log",
+  "dependency.CollatzCalibration.build.log",
+  "dependency.CollatzBasinRank.build.log",
+  "dependency.CollatzCheckpoints.build.log"
+]

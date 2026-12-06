@@ -1,0 +1,6 @@
+{
+  "family_instances": 16,
+  "least_new_input_outside_S3": 23379963,
+  "parameter_families_checked_for_minimum": 63,
+  "output": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/sharpened_families/results.json"
+}

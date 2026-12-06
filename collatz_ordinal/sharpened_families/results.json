@@ -1,0 +1,4535 @@
+{
+  "scope": "Uniform sharp theorem plus exact finite bank and parameter audits; not global Collatz coverage.",
+  "family_instances": 16,
+  "bank_audit": {
+    "bank_size": 58,
+    "odd_bank_size": 36,
+    "every_odd_word_ends_00": true,
+    "no_bank_word_contains_10101010": true,
+    "longest_initial_alternating_prefix": 6,
+    "words": [
+      "1011111010110111011110100111011011111100111100010101000100",
+      "011111010110111011110100111011011111100111100010101000100",
+      "11111010110111011110100111011011111100111100010101000100",
+      "1111010110111011110100111011011111100111100010101000100",
+      "111010110111011110100111011011111100111100010101000100",
+      "11010110111011110100111011011111100111100010101000100",
+      "1010110111011110100111011011111100111100010101000100",
+      "010110111011110100111011011111100111100010101000100",
+      "10110111011110100111011011111100111100010101000100",
+      "0110111011110100111011011111100111100010101000100",
+      "110111011110100111011011111100111100010101000100",
+      "10111011110100111011011111100111100010101000100",
+      "0111011110100111011011111100111100010101000100",
+      "111011110100111011011111100111100010101000100",
+      "11011110100111011011111100111100010101000100",
+      "1011110100111011011111100111100010101000100",
+      "011110100111011011111100111100010101000100",
+      "11110100111011011111100111100010101000100",
+      "1110100111011011111100111100010101000100",
+      "110100111011011111100111100010101000100",
+      "10100111011011111100111100010101000100",
+      "0100111011011111100111100010101000100",
+      "100111011011111100111100010101000100",
+      "00111011011111100111100010101000100",
+      "0111011011111100111100010101000100",
+      "111011011111100111100010101000100",
+      "11011011111100111100010101000100",
+      "1011011111100111100010101000100",
+      "011011111100111100010101000100",
+      "11011111100111100010101000100",
+      "1011111100111100010101000100",
+      "011111100111100010101000100",
+      "11111100111100010101000100",
+      "1111100111100010101000100",
+      "111100111100010101000100",
+      "11100111100010101000100",
+      "1100111100010101000100",
+      "100111100010101000100",
+      "00111100010101000100",
+      "0111100010101000100",
+      "111100010101000100",
+      "11100010101000100",
+      "1100010101000100",
+      "100010101000100",
+      "00010101000100",
+      "0010101000100",
+      "010101000100",
+      "10101000100",
+      "0101000100",
+      "101000100",
+      "01000100",
+      "1000100",
+      "000100",
+      "00100",
+      "0100",
+      "100",
+      "00",
+      "0"
+    ]
+  },
+  "examples": [
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [],
+          "h": 3,
+          "successful_level": 1
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 16,
+            "residue": 29127,
+            "word": "1110101010101010",
+            "steps": 16,
+            "odd_steps": 9,
+            "offset": 67723,
+            "least": 29127,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 29127,
+        "phases": [
+          {
+            "start": 29127,
+            "odd_run": 3,
+            "even_run": 1,
+            "odd_run_endpoint": 98306,
+            "endpoint": 49153,
+            "word": "1110"
+          }
+        ],
+        "tail": {
+          "entry": 49153,
+          "repetitions": 6,
+          "final_even": false,
+          "initial_coefficient": 12,
+          "sources": [
+            {
+              "remaining": 6,
+              "coefficient": 12,
+              "start": 49153,
+              "endpoint": 36865,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 36,
+              "start": 36865,
+              "endpoint": 27649,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 108,
+              "start": 27649,
+              "endpoint": 20737,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 324,
+              "start": 20737,
+              "endpoint": 15553,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 972,
+              "start": 15553,
+              "endpoint": 11665,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 2916,
+              "start": 11665,
+              "endpoint": 8749,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 8749
+        },
+        "endpoint": 8749,
+        "original_target_closed": true,
+        "successful_level": 1,
+        "input_prefix_bit_bound": 30
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 8,
+      "hierarchy_endpoint": 27649
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [
+            2
+          ],
+          "h": 3,
+          "successful_level": 2
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 19,
+            "residue": 258907,
+            "word": "1101110101010101010",
+            "steps": 19,
+            "odd_steps": 11,
+            "offset": 640199,
+            "least": 258907,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 258907,
+        "phases": [
+          {
+            "start": 258907,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 582542,
+            "endpoint": 291271,
+            "word": "110"
+          },
+          {
+            "start": 291271,
+            "odd_run": 3,
+            "even_run": 1,
+            "odd_run_endpoint": 983042,
+            "endpoint": 491521,
+            "word": "1110"
+          }
+        ],
+        "tail": {
+          "entry": 491521,
+          "repetitions": 6,
+          "final_even": false,
+          "initial_coefficient": 120,
+          "sources": [
+            {
+              "remaining": 6,
+              "coefficient": 120,
+              "start": 491521,
+              "endpoint": 368641,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 360,
+              "start": 368641,
+              "endpoint": 276481,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 1080,
+              "start": 276481,
+              "endpoint": 207361,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 3240,
+              "start": 207361,
+              "endpoint": 155521,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 9720,
+              "start": 155521,
+              "endpoint": 116641,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 29160,
+              "start": 116641,
+              "endpoint": 87481,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 87481
+        },
+        "endpoint": 87481,
+        "original_target_closed": true,
+        "successful_level": 2,
+        "input_prefix_bit_bound": 36
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 13,
+      "hierarchy_endpoint": 207361
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [
+            2,
+            2
+          ],
+          "h": 3,
+          "successful_level": 3
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 22,
+            "residue": 230139,
+            "word": "1101101110101010101010",
+            "steps": 22,
+            "odd_steps": 13,
+            "offset": 6007327,
+            "least": 230139,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 230139,
+        "phases": [
+          {
+            "start": 230139,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 517814,
+            "endpoint": 258907,
+            "word": "110"
+          },
+          {
+            "start": 258907,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 582542,
+            "endpoint": 291271,
+            "word": "110"
+          },
+          {
+            "start": 291271,
+            "odd_run": 3,
+            "even_run": 1,
+            "odd_run_endpoint": 983042,
+            "endpoint": 491521,
+            "word": "1110"
+          }
+        ],
+        "tail": {
+          "entry": 491521,
+          "repetitions": 6,
+          "final_even": false,
+          "initial_coefficient": 120,
+          "sources": [
+            {
+              "remaining": 6,
+              "coefficient": 120,
+              "start": 491521,
+              "endpoint": 368641,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 360,
+              "start": 368641,
+              "endpoint": 276481,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 1080,
+              "start": 276481,
+              "endpoint": 207361,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 3240,
+              "start": 207361,
+              "endpoint": 155521,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 9720,
+              "start": 155521,
+              "endpoint": 116641,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 29160,
+              "start": 116641,
+              "endpoint": 87481,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 87481
+        },
+        "endpoint": 87481,
+        "original_target_closed": true,
+        "successful_level": 3,
+        "input_prefix_bit_bound": 36
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 16,
+      "hierarchy_endpoint": 207361
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [
+            2,
+            2,
+            2
+          ],
+          "h": 3,
+          "successful_level": 4
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 25,
+            "residue": 26302459,
+            "word": "1101101101110101010101010",
+            "steps": 25,
+            "odd_steps": 15,
+            "offset": 56030231,
+            "least": 26302459,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 26302459,
+        "phases": [
+          {
+            "start": 26302459,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 59180534,
+            "endpoint": 29590267,
+            "word": "110"
+          },
+          {
+            "start": 29590267,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 66578102,
+            "endpoint": 33289051,
+            "word": "110"
+          },
+          {
+            "start": 33289051,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 74900366,
+            "endpoint": 37450183,
+            "word": "110"
+          },
+          {
+            "start": 37450183,
+            "odd_run": 3,
+            "even_run": 1,
+            "odd_run_endpoint": 126394370,
+            "endpoint": 63197185,
+            "word": "1110"
+          }
+        ],
+        "tail": {
+          "entry": 63197185,
+          "repetitions": 6,
+          "final_even": false,
+          "initial_coefficient": 15429,
+          "sources": [
+            {
+              "remaining": 6,
+              "coefficient": 15429,
+              "start": 63197185,
+              "endpoint": 47397889,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 46287,
+              "start": 47397889,
+              "endpoint": 35548417,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 138861,
+              "start": 35548417,
+              "endpoint": 26661313,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 416583,
+              "start": 26661313,
+              "endpoint": 19995985,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 1249749,
+              "start": 19995985,
+              "endpoint": 14996989,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 3749247,
+              "start": 14996989,
+              "endpoint": 11247742,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 11247742
+        },
+        "endpoint": 11247742,
+        "original_target_closed": true,
+        "successful_level": 4,
+        "input_prefix_bit_bound": 50
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 21,
+      "hierarchy_endpoint": 19995985
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "h": 3,
+          "successful_level": 5
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 28,
+            "residue": 23379963,
+            "word": "1101101101101110101010101010",
+            "steps": 28,
+            "odd_steps": 17,
+            "offset": 519986383,
+            "least": 23379963,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 23379963,
+        "phases": [
+          {
+            "start": 23379963,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 52604918,
+            "endpoint": 26302459,
+            "word": "110"
+          },
+          {
+            "start": 26302459,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 59180534,
+            "endpoint": 29590267,
+            "word": "110"
+          },
+          {
+            "start": 29590267,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 66578102,
+            "endpoint": 33289051,
+            "word": "110"
+          },
+          {
+            "start": 33289051,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 74900366,
+            "endpoint": 37450183,
+            "word": "110"
+          },
+          {
+            "start": 37450183,
+            "odd_run": 3,
+            "even_run": 1,
+            "odd_run_endpoint": 126394370,
+            "endpoint": 63197185,
+            "word": "1110"
+          }
+        ],
+        "tail": {
+          "entry": 63197185,
+          "repetitions": 6,
+          "final_even": false,
+          "initial_coefficient": 15429,
+          "sources": [
+            {
+              "remaining": 6,
+              "coefficient": 15429,
+              "start": 63197185,
+              "endpoint": 47397889,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 46287,
+              "start": 47397889,
+              "endpoint": 35548417,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 138861,
+              "start": 35548417,
+              "endpoint": 26661313,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 416583,
+              "start": 26661313,
+              "endpoint": 19995985,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 1249749,
+              "start": 19995985,
+              "endpoint": 14996989,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 3749247,
+              "start": 14996989,
+              "endpoint": 11247742,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 11247742
+        },
+        "endpoint": 11247742,
+        "original_target_closed": true,
+        "successful_level": 5,
+        "input_prefix_bit_bound": 50
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 24,
+      "hierarchy_endpoint": 19995985
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [],
+          "h": 4,
+          "successful_level": 1
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 21,
+            "residue": 1941807,
+            "word": "111101010101010101010",
+            "steps": 21,
+            "odd_steps": 12,
+            "offset": 2313665,
+            "least": 1941807,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "11110",
+              "steps": 5,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 1941807,
+        "phases": [
+          {
+            "start": 1941807,
+            "odd_run": 4,
+            "even_run": 1,
+            "odd_run_endpoint": 9830402,
+            "endpoint": 4915201,
+            "word": "11110"
+          }
+        ],
+        "tail": {
+          "entry": 4915201,
+          "repetitions": 8,
+          "final_even": false,
+          "initial_coefficient": 75,
+          "sources": [
+            {
+              "remaining": 8,
+              "coefficient": 75,
+              "start": 4915201,
+              "endpoint": 3686401,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 7,
+              "coefficient": 225,
+              "start": 3686401,
+              "endpoint": 2764801,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 6,
+              "coefficient": 675,
+              "start": 2764801,
+              "endpoint": 2073601,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 2025,
+              "start": 2073601,
+              "endpoint": 1555201,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 6075,
+              "start": 1555201,
+              "endpoint": 1166401,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 18225,
+              "start": 1166401,
+              "endpoint": 874801,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 54675,
+              "start": 874801,
+              "endpoint": 656101,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 164025,
+              "start": 656101,
+              "endpoint": 492076,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 492076
+        },
+        "endpoint": 492076,
+        "original_target_closed": true,
+        "successful_level": 1,
+        "input_prefix_bit_bound": 42
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 13,
+      "hierarchy_endpoint": 1555201
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [],
+          "h": 5,
+          "successful_level": 1
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 26,
+            "residue": 53024287,
+            "word": "11111010101010101010101010",
+            "steps": 26,
+            "odd_steps": 15,
+            "offset": 75789067,
+            "least": 53024287,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "111110",
+              "steps": 6,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 53024287,
+        "phases": [
+          {
+            "start": 53024287,
+            "odd_run": 5,
+            "even_run": 1,
+            "odd_run_endpoint": 402653186,
+            "endpoint": 201326593,
+            "word": "111110"
+          }
+        ],
+        "tail": {
+          "entry": 201326593,
+          "repetitions": 10,
+          "final_even": false,
+          "initial_coefficient": 192,
+          "sources": [
+            {
+              "remaining": 10,
+              "coefficient": 192,
+              "start": 201326593,
+              "endpoint": 150994945,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 9,
+              "coefficient": 576,
+              "start": 150994945,
+              "endpoint": 113246209,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 8,
+              "coefficient": 1728,
+              "start": 113246209,
+              "endpoint": 84934657,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 7,
+              "coefficient": 5184,
+              "start": 84934657,
+              "endpoint": 63700993,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 6,
+              "coefficient": 15552,
+              "start": 63700993,
+              "endpoint": 47775745,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 46656,
+              "start": 47775745,
+              "endpoint": 35831809,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 139968,
+              "start": 35831809,
+              "endpoint": 26873857,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 419904,
+              "start": 26873857,
+              "endpoint": 20155393,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 1259712,
+              "start": 20155393,
+              "endpoint": 15116545,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 3779136,
+              "start": 15116545,
+              "endpoint": 11337409,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 11337409
+        },
+        "endpoint": 11337409,
+        "original_target_closed": true,
+        "successful_level": 1,
+        "input_prefix_bit_bound": 52
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 16,
+      "hierarchy_endpoint": 47775745
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [],
+          "h": 6,
+          "successful_level": 1
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 31,
+            "residue": 751177407,
+            "word": "1111110101010101010101010101010",
+            "steps": 31,
+            "odd_steps": 18,
+            "offset": 2432867465,
+            "least": 751177407,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1111110",
+              "steps": 7,
+              "odd_steps": 6,
+              "offset": 665
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 751177407,
+        "phases": [
+          {
+            "start": 751177407,
+            "odd_run": 6,
+            "even_run": 1,
+            "odd_run_endpoint": 8556380162,
+            "endpoint": 4278190081,
+            "word": "1111110"
+          }
+        ],
+        "tail": {
+          "entry": 4278190081,
+          "repetitions": 12,
+          "final_even": false,
+          "initial_coefficient": 255,
+          "sources": [
+            {
+              "remaining": 12,
+              "coefficient": 255,
+              "start": 4278190081,
+              "endpoint": 3208642561,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 11,
+              "coefficient": 765,
+              "start": 3208642561,
+              "endpoint": 2406481921,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 10,
+              "coefficient": 2295,
+              "start": 2406481921,
+              "endpoint": 1804861441,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 9,
+              "coefficient": 6885,
+              "start": 1804861441,
+              "endpoint": 1353646081,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 8,
+              "coefficient": 20655,
+              "start": 1353646081,
+              "endpoint": 1015234561,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 7,
+              "coefficient": 61965,
+              "start": 1015234561,
+              "endpoint": 761425921,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 6,
+              "coefficient": 185895,
+              "start": 761425921,
+              "endpoint": 571069441,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 557685,
+              "start": 571069441,
+              "endpoint": 428302081,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 1673055,
+              "start": 428302081,
+              "endpoint": 321226561,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 5019165,
+              "start": 321226561,
+              "endpoint": 240919921,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 15057495,
+              "start": 240919921,
+              "endpoint": 180689941,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 45172485,
+              "start": 180689941,
+              "endpoint": 135517456,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 135517456
+        },
+        "endpoint": 135517456,
+        "original_target_closed": true,
+        "successful_level": 1,
+        "input_prefix_bit_bound": 60
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 21,
+      "hierarchy_endpoint": 571069441
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [],
+          "h": 7,
+          "successful_level": 1
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 36,
+            "residue": 36292179071,
+            "word": "111111101010101010101010101010101010",
+            "steps": 36,
+            "odd_steps": 21,
+            "offset": 77343169843,
+            "least": 36292179071,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "11111110",
+              "steps": 8,
+              "odd_steps": 7,
+              "offset": 2059
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 36292179071,
+        "phases": [
+          {
+            "start": 36292179071,
+            "odd_run": 7,
+            "even_run": 1,
+            "odd_run_endpoint": 620085903362,
+            "endpoint": 310042951681,
+            "word": "11111110"
+          }
+        ],
+        "tail": {
+          "entry": 310042951681,
+          "repetitions": 14,
+          "final_even": false,
+          "initial_coefficient": 1155,
+          "sources": [
+            {
+              "remaining": 14,
+              "coefficient": 1155,
+              "start": 310042951681,
+              "endpoint": 232532213761,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 13,
+              "coefficient": 3465,
+              "start": 232532213761,
+              "endpoint": 174399160321,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 12,
+              "coefficient": 10395,
+              "start": 174399160321,
+              "endpoint": 130799370241,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 11,
+              "coefficient": 31185,
+              "start": 130799370241,
+              "endpoint": 98099527681,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 10,
+              "coefficient": 93555,
+              "start": 98099527681,
+              "endpoint": 73574645761,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 9,
+              "coefficient": 280665,
+              "start": 73574645761,
+              "endpoint": 55180984321,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 8,
+              "coefficient": 841995,
+              "start": 55180984321,
+              "endpoint": 41385738241,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 7,
+              "coefficient": 2525985,
+              "start": 41385738241,
+              "endpoint": 31039303681,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 6,
+              "coefficient": 7577955,
+              "start": 31039303681,
+              "endpoint": 23279477761,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 22733865,
+              "start": 23279477761,
+              "endpoint": 17459608321,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 68201595,
+              "start": 17459608321,
+              "endpoint": 13094706241,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 204604785,
+              "start": 13094706241,
+              "endpoint": 9821029681,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 613814355,
+              "start": 9821029681,
+              "endpoint": 7365772261,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 1841443065,
+              "start": 7365772261,
+              "endpoint": 5524329196,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 5524329196
+        },
+        "endpoint": 5524329196,
+        "original_target_closed": true,
+        "successful_level": 1,
+        "input_prefix_bit_bound": 72
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 24,
+      "hierarchy_endpoint": 31039303681
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [
+            3
+          ],
+          "h": 4,
+          "successful_level": 2
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 25,
+            "residue": 33462375,
+            "word": "1110111101010101010101010",
+            "steps": 25,
+            "odd_steps": 15,
+            "offset": 47116019,
+            "least": 33462375,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "11110",
+              "steps": 5,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 33462375,
+        "phases": [
+          {
+            "start": 33462375,
+            "odd_run": 3,
+            "even_run": 1,
+            "odd_run_endpoint": 112935518,
+            "endpoint": 56467759,
+            "word": "1110"
+          },
+          {
+            "start": 56467759,
+            "odd_run": 4,
+            "even_run": 1,
+            "odd_run_endpoint": 285868034,
+            "endpoint": 142934017,
+            "word": "11110"
+          }
+        ],
+        "tail": {
+          "entry": 142934017,
+          "repetitions": 8,
+          "final_even": false,
+          "initial_coefficient": 2181,
+          "sources": [
+            {
+              "remaining": 8,
+              "coefficient": 2181,
+              "start": 142934017,
+              "endpoint": 107200513,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 7,
+              "coefficient": 6543,
+              "start": 107200513,
+              "endpoint": 80400385,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 6,
+              "coefficient": 19629,
+              "start": 80400385,
+              "endpoint": 60300289,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 58887,
+              "start": 60300289,
+              "endpoint": 45225217,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 176661,
+              "start": 45225217,
+              "endpoint": 33918913,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 529983,
+              "start": 33918913,
+              "endpoint": 25439185,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 1589949,
+              "start": 25439185,
+              "endpoint": 19079389,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 4769847,
+              "start": 19079389,
+              "endpoint": 14309542,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 14309542
+        },
+        "endpoint": 14309542,
+        "original_target_closed": true,
+        "successful_level": 2,
+        "input_prefix_bit_bound": 50
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 21,
+      "hierarchy_endpoint": 25439185
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [
+            2,
+            3
+          ],
+          "h": 4,
+          "successful_level": 3
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 28,
+            "residue": 268353627,
+            "word": "1101110111101010101010101010",
+            "steps": 28,
+            "odd_steps": 17,
+            "offset": 448672687,
+            "least": 268353627,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "11110",
+              "steps": 5,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 268353627,
+        "phases": [
+          {
+            "start": 268353627,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 603795662,
+            "endpoint": 301897831,
+            "word": "110"
+          },
+          {
+            "start": 301897831,
+            "odd_run": 3,
+            "even_run": 1,
+            "odd_run_endpoint": 1018905182,
+            "endpoint": 509452591,
+            "word": "1110"
+          },
+          {
+            "start": 509452591,
+            "odd_run": 4,
+            "even_run": 1,
+            "odd_run_endpoint": 2579103746,
+            "endpoint": 1289551873,
+            "word": "11110"
+          }
+        ],
+        "tail": {
+          "entry": 1289551873,
+          "repetitions": 8,
+          "final_even": false,
+          "initial_coefficient": 19677,
+          "sources": [
+            {
+              "remaining": 8,
+              "coefficient": 19677,
+              "start": 1289551873,
+              "endpoint": 967163905,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 7,
+              "coefficient": 59031,
+              "start": 967163905,
+              "endpoint": 725372929,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 6,
+              "coefficient": 177093,
+              "start": 725372929,
+              "endpoint": 544029697,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 531279,
+              "start": 544029697,
+              "endpoint": 408022273,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 1593837,
+              "start": 408022273,
+              "endpoint": 306016705,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 4781511,
+              "start": 306016705,
+              "endpoint": 229512529,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 14344533,
+              "start": 229512529,
+              "endpoint": 172134397,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 43033599,
+              "start": 172134397,
+              "endpoint": 129100798,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 129100798
+        },
+        "endpoint": 129100798,
+        "original_target_closed": true,
+        "successful_level": 3,
+        "input_prefix_bit_bound": 56
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 24,
+      "hierarchy_endpoint": 229512529
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [
+            3,
+            2
+          ],
+          "h": 4,
+          "successful_level": 3
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 28,
+            "residue": 19802279,
+            "word": "1110110111101010101010101010",
+            "steps": 28,
+            "odd_steps": 17,
+            "offset": 429540811,
+            "least": 19802279,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "11110",
+              "steps": 5,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 19802279,
+        "phases": [
+          {
+            "start": 19802279,
+            "odd_run": 3,
+            "even_run": 1,
+            "odd_run_endpoint": 66832694,
+            "endpoint": 33416347,
+            "word": "1110"
+          },
+          {
+            "start": 33416347,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 75186782,
+            "endpoint": 37593391,
+            "word": "110"
+          },
+          {
+            "start": 37593391,
+            "odd_run": 4,
+            "even_run": 1,
+            "odd_run_endpoint": 190316546,
+            "endpoint": 95158273,
+            "word": "11110"
+          }
+        ],
+        "tail": {
+          "entry": 95158273,
+          "repetitions": 8,
+          "final_even": false,
+          "initial_coefficient": 1452,
+          "sources": [
+            {
+              "remaining": 8,
+              "coefficient": 1452,
+              "start": 95158273,
+              "endpoint": 71368705,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 7,
+              "coefficient": 4356,
+              "start": 71368705,
+              "endpoint": 53526529,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 6,
+              "coefficient": 13068,
+              "start": 53526529,
+              "endpoint": 40144897,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 39204,
+              "start": 40144897,
+              "endpoint": 30108673,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 117612,
+              "start": 30108673,
+              "endpoint": 22581505,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 352836,
+              "start": 22581505,
+              "endpoint": 16936129,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 1058508,
+              "start": 16936129,
+              "endpoint": 12702097,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 3175524,
+              "start": 12702097,
+              "endpoint": 9526573,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 9526573
+        },
+        "endpoint": 9526573,
+        "original_target_closed": true,
+        "successful_level": 3,
+        "input_prefix_bit_bound": 50
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 24,
+      "hierarchy_endpoint": 16936129
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [
+            2
+          ],
+          "h": 5,
+          "successful_level": 2
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 29,
+            "residue": 47132699,
+            "word": "11011111010101010101010101010",
+            "steps": 29,
+            "odd_steps": 17,
+            "offset": 678057071,
+            "least": 47132699,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "111110",
+              "steps": 6,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 47132699,
+        "phases": [
+          {
+            "start": 47132699,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 106048574,
+            "endpoint": 53024287,
+            "word": "110"
+          },
+          {
+            "start": 53024287,
+            "odd_run": 5,
+            "even_run": 1,
+            "odd_run_endpoint": 402653186,
+            "endpoint": 201326593,
+            "word": "111110"
+          }
+        ],
+        "tail": {
+          "entry": 201326593,
+          "repetitions": 10,
+          "final_even": false,
+          "initial_coefficient": 192,
+          "sources": [
+            {
+              "remaining": 10,
+              "coefficient": 192,
+              "start": 201326593,
+              "endpoint": 150994945,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 9,
+              "coefficient": 576,
+              "start": 150994945,
+              "endpoint": 113246209,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 8,
+              "coefficient": 1728,
+              "start": 113246209,
+              "endpoint": 84934657,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 7,
+              "coefficient": 5184,
+              "start": 84934657,
+              "endpoint": 63700993,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 6,
+              "coefficient": 15552,
+              "start": 63700993,
+              "endpoint": 47775745,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 46656,
+              "start": 47775745,
+              "endpoint": 35831809,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 139968,
+              "start": 35831809,
+              "endpoint": 26873857,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 419904,
+              "start": 26873857,
+              "endpoint": 20155393,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 1259712,
+              "start": 20155393,
+              "endpoint": 15116545,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 3779136,
+              "start": 15116545,
+              "endpoint": 11337409,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 11337409
+        },
+        "endpoint": 11337409,
+        "original_target_closed": true,
+        "successful_level": 2,
+        "input_prefix_bit_bound": 52
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 21,
+      "hierarchy_endpoint": 35831809
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [
+            2,
+            2
+          ],
+          "h": 5,
+          "successful_level": 3
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 32,
+            "residue": 3382425851,
+            "word": "11011011111010101010101010101010",
+            "steps": 32,
+            "odd_steps": 19,
+            "offset": 6070157383,
+            "least": 3382425851,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "111110",
+              "steps": 6,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 3382425851,
+        "phases": [
+          {
+            "start": 3382425851,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 7610458166,
+            "endpoint": 3805229083,
+            "word": "110"
+          },
+          {
+            "start": 3805229083,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 8561765438,
+            "endpoint": 4280882719,
+            "word": "110"
+          },
+          {
+            "start": 4280882719,
+            "odd_run": 5,
+            "even_run": 1,
+            "odd_run_endpoint": 32507953154,
+            "endpoint": 16253976577,
+            "word": "111110"
+          }
+        ],
+        "tail": {
+          "entry": 16253976577,
+          "repetitions": 10,
+          "final_even": false,
+          "initial_coefficient": 15501,
+          "sources": [
+            {
+              "remaining": 10,
+              "coefficient": 15501,
+              "start": 16253976577,
+              "endpoint": 12190482433,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 9,
+              "coefficient": 46503,
+              "start": 12190482433,
+              "endpoint": 9142861825,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 8,
+              "coefficient": 139509,
+              "start": 9142861825,
+              "endpoint": 6857146369,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 7,
+              "coefficient": 418527,
+              "start": 6857146369,
+              "endpoint": 5142859777,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 6,
+              "coefficient": 1255581,
+              "start": 5142859777,
+              "endpoint": 3857144833,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 3766743,
+              "start": 3857144833,
+              "endpoint": 2892858625,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 11300229,
+              "start": 2892858625,
+              "endpoint": 2169643969,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 33900687,
+              "start": 2169643969,
+              "endpoint": 1627232977,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 101702061,
+              "start": 1627232977,
+              "endpoint": 1220424733,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 305106183,
+              "start": 1220424733,
+              "endpoint": 915318550,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 915318550
+        },
+        "endpoint": 915318550,
+        "original_target_closed": true,
+        "successful_level": 3,
+        "input_prefix_bit_bound": 64
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 24,
+      "hierarchy_endpoint": 2892858625
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [
+            2,
+            5,
+            2
+          ],
+          "h": 10,
+          "successful_level": 4
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 63,
+            "residue": 2688322536366427163,
+            "word": "110111110110111111111101010101010101010101010101010101010101010",
+            "steps": 63,
+            "odd_steps": 39,
+            "offset": 15929227119032898263,
+            "least": 2688322536366427163,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "111110",
+              "steps": 6,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "11111111110",
+              "steps": 11,
+              "odd_steps": 10,
+              "offset": 58025
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 2688322536366427163,
+        "phases": [
+          {
+            "start": 2688322536366427163,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 6048725706824461118,
+            "endpoint": 3024362853412230559,
+            "word": "110"
+          },
+          {
+            "start": 3024362853412230559,
+            "odd_run": 5,
+            "even_run": 1,
+            "odd_run_endpoint": 22966255418099125814,
+            "endpoint": 11483127709049562907,
+            "word": "111110"
+          },
+          {
+            "start": 11483127709049562907,
+            "odd_run": 2,
+            "even_run": 1,
+            "odd_run_endpoint": 25837037345361516542,
+            "endpoint": 12918518672680758271,
+            "word": "110"
+          },
+          {
+            "start": 12918518672680758271,
+            "odd_run": 10,
+            "even_run": 1,
+            "odd_run_endpoint": 744946883889771577346,
+            "endpoint": 372473441944885788673,
+            "word": "11111111110"
+          }
+        ],
+        "tail": {
+          "entry": 372473441944885788673,
+          "repetitions": 20,
+          "final_even": false,
+          "initial_coefficient": 338762622,
+          "sources": [
+            {
+              "remaining": 20,
+              "coefficient": 338762622,
+              "start": 372473441944885788673,
+              "endpoint": 279355081458664341505,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 19,
+              "coefficient": 1016287866,
+              "start": 279355081458664341505,
+              "endpoint": 209516311093998256129,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 18,
+              "coefficient": 3048863598,
+              "start": 209516311093998256129,
+              "endpoint": 157137233320498692097,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 17,
+              "coefficient": 9146590794,
+              "start": 157137233320498692097,
+              "endpoint": 117852924990374019073,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 16,
+              "coefficient": 27439772382,
+              "start": 117852924990374019073,
+              "endpoint": 88389693742780514305,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 15,
+              "coefficient": 82319317146,
+              "start": 88389693742780514305,
+              "endpoint": 66292270307085385729,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 14,
+              "coefficient": 246957951438,
+              "start": 66292270307085385729,
+              "endpoint": 49719202730314039297,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 13,
+              "coefficient": 740873854314,
+              "start": 49719202730314039297,
+              "endpoint": 37289402047735529473,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 12,
+              "coefficient": 2222621562942,
+              "start": 37289402047735529473,
+              "endpoint": 27967051535801647105,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 11,
+              "coefficient": 6667864688826,
+              "start": 27967051535801647105,
+              "endpoint": 20975288651851235329,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 10,
+              "coefficient": 20003594066478,
+              "start": 20975288651851235329,
+              "endpoint": 15731466488888426497,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 9,
+              "coefficient": 60010782199434,
+              "start": 15731466488888426497,
+              "endpoint": 11798599866666319873,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 8,
+              "coefficient": 180032346598302,
+              "start": 11798599866666319873,
+              "endpoint": 8848949899999739905,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 7,
+              "coefficient": 540097039794906,
+              "start": 8848949899999739905,
+              "endpoint": 6636712424999804929,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 6,
+              "coefficient": 1620291119384718,
+              "start": 6636712424999804929,
+              "endpoint": 4977534318749853697,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 4860873358154154,
+              "start": 4977534318749853697,
+              "endpoint": 3733150739062390273,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 14582620074462462,
+              "start": 3733150739062390273,
+              "endpoint": 2799863054296792705,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 43747860223387386,
+              "start": 2799863054296792705,
+              "endpoint": 2099897290722594529,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 131243580670162158,
+              "start": 2099897290722594529,
+              "endpoint": 1574922968041945897,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 393730742010486474,
+              "start": 1574922968041945897,
+              "endpoint": 1181192226031459423,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 1181192226031459423
+        },
+        "endpoint": 1181192226031459423,
+        "original_target_closed": true,
+        "successful_level": 4,
+        "input_prefix_bit_bound": 124
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 59,
+      "hierarchy_endpoint": 2099897290722594529
+    },
+    {
+      "family": {
+        "family": "sharpened_phase_list_ladder",
+        "parameters": {
+          "phase_lengths": [
+            7,
+            4
+          ],
+          "h": 19,
+          "successful_level": 3
+        },
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 109,
+            "residue": 532033361813820852718738700320383,
+            "word": "1111111011110111111111111111111101010101010101010101010101010101010101010101010101010101010101010101010101010",
+            "steps": 109,
+            "odd_steps": 68,
+            "offset": 949857191661022740475632344139473,
+            "least": 532033361813820852718738700320383,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "11111110",
+              "steps": 8,
+              "odd_steps": 7,
+              "offset": 2059
+            },
+            {
+              "word": "11110",
+              "steps": 5,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "11111111111111111110",
+              "steps": 20,
+              "odd_steps": 19,
+              "offset": 1161737179
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "checker_accepted": true,
+      "replay": {
+        "original_target": 532033361813820852718738700320383,
+        "phases": [
+          {
+            "start": 532033361813820852718738700320383,
+            "odd_run": 7,
+            "even_run": 1,
+            "odd_run_endpoint": 9090288767865829725749074512505310,
+            "endpoint": 4545144383932914862874537256252655,
+            "word": "11111110"
+          },
+          {
+            "start": 4545144383932914862874537256252655,
+            "odd_run": 4,
+            "even_run": 1,
+            "odd_run_endpoint": 23009793443660381493302344859779070,
+            "endpoint": 11504896721830190746651172429889535,
+            "word": "11110"
+          },
+          {
+            "start": 11504896721830190746651172429889535,
+            "odd_run": 19,
+            "even_run": 1,
+            "odd_run_endpoint": 25504490168758103222069963465944989698,
+            "endpoint": 12752245084379051611034981732972494849,
+            "word": "11111111111111111110"
+          }
+        ],
+        "tail": {
+          "entry": 12752245084379051611034981732972494849,
+          "repetitions": 38,
+          "final_even": false,
+          "initial_coefficient": 168774558405168,
+          "sources": [
+            {
+              "remaining": 38,
+              "coefficient": 168774558405168,
+              "start": 12752245084379051611034981732972494849,
+              "endpoint": 9564183813284288708276236299729371137,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 37,
+              "coefficient": 506323675215504,
+              "start": 9564183813284288708276236299729371137,
+              "endpoint": 7173137859963216531207177224797028353,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 36,
+              "coefficient": 1518971025646512,
+              "start": 7173137859963216531207177224797028353,
+              "endpoint": 5379853394972412398405382918597771265,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 35,
+              "coefficient": 4556913076939536,
+              "start": 5379853394972412398405382918597771265,
+              "endpoint": 4034890046229309298804037188948328449,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 34,
+              "coefficient": 13670739230818608,
+              "start": 4034890046229309298804037188948328449,
+              "endpoint": 3026167534671981974103027891711246337,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 33,
+              "coefficient": 41012217692455824,
+              "start": 3026167534671981974103027891711246337,
+              "endpoint": 2269625651003986480577270918783434753,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 32,
+              "coefficient": 123036653077367472,
+              "start": 2269625651003986480577270918783434753,
+              "endpoint": 1702219238252989860432953189087576065,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 31,
+              "coefficient": 369109959232102416,
+              "start": 1702219238252989860432953189087576065,
+              "endpoint": 1276664428689742395324714891815682049,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 30,
+              "coefficient": 1107329877696307248,
+              "start": 1276664428689742395324714891815682049,
+              "endpoint": 957498321517306796493536168861761537,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 29,
+              "coefficient": 3321989633088921744,
+              "start": 957498321517306796493536168861761537,
+              "endpoint": 718123741137980097370152126646321153,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 28,
+              "coefficient": 9965968899266765232,
+              "start": 718123741137980097370152126646321153,
+              "endpoint": 538592805853485073027614094984740865,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 27,
+              "coefficient": 29897906697800295696,
+              "start": 538592805853485073027614094984740865,
+              "endpoint": 403944604390113804770710571238555649,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 26,
+              "coefficient": 89693720093400887088,
+              "start": 403944604390113804770710571238555649,
+              "endpoint": 302958453292585353578032928428916737,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 25,
+              "coefficient": 269081160280202661264,
+              "start": 302958453292585353578032928428916737,
+              "endpoint": 227218839969439015183524696321687553,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 24,
+              "coefficient": 807243480840607983792,
+              "start": 227218839969439015183524696321687553,
+              "endpoint": 170414129977079261387643522241265665,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 23,
+              "coefficient": 2421730442521823951376,
+              "start": 170414129977079261387643522241265665,
+              "endpoint": 127810597482809446040732641680949249,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 22,
+              "coefficient": 7265191327565471854128,
+              "start": 127810597482809446040732641680949249,
+              "endpoint": 95857948112107084530549481260711937,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 21,
+              "coefficient": 21795573982696415562384,
+              "start": 95857948112107084530549481260711937,
+              "endpoint": 71893461084080313397912110945533953,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 20,
+              "coefficient": 65386721948089246687152,
+              "start": 71893461084080313397912110945533953,
+              "endpoint": 53920095813060235048434083209150465,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 19,
+              "coefficient": 196160165844267740061456,
+              "start": 53920095813060235048434083209150465,
+              "endpoint": 40440071859795176286325562406862849,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 18,
+              "coefficient": 588480497532803220184368,
+              "start": 40440071859795176286325562406862849,
+              "endpoint": 30330053894846382214744171805147137,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 17,
+              "coefficient": 1765441492598409660553104,
+              "start": 30330053894846382214744171805147137,
+              "endpoint": 22747540421134786661058128853860353,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 16,
+              "coefficient": 5296324477795228981659312,
+              "start": 22747540421134786661058128853860353,
+              "endpoint": 17060655315851089995793596640395265,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 15,
+              "coefficient": 15888973433385686944977936,
+              "start": 17060655315851089995793596640395265,
+              "endpoint": 12795491486888317496845197480296449,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 14,
+              "coefficient": 47666920300157060834933808,
+              "start": 12795491486888317496845197480296449,
+              "endpoint": 9596618615166238122633898110222337,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 13,
+              "coefficient": 143000760900471182504801424,
+              "start": 9596618615166238122633898110222337,
+              "endpoint": 7197463961374678591975423582666753,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 12,
+              "coefficient": 429002282701413547514404272,
+              "start": 7197463961374678591975423582666753,
+              "endpoint": 5398097971031008943981567687000065,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 11,
+              "coefficient": 1287006848104240642543212816,
+              "start": 5398097971031008943981567687000065,
+              "endpoint": 4048573478273256707986175765250049,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 10,
+              "coefficient": 3861020544312721927629638448,
+              "start": 4048573478273256707986175765250049,
+              "endpoint": 3036430108704942530989631823937537,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 9,
+              "coefficient": 11583061632938165782888915344,
+              "start": 3036430108704942530989631823937537,
+              "endpoint": 2277322581528706898242223867953153,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 8,
+              "coefficient": 34749184898814497348666746032,
+              "start": 2277322581528706898242223867953153,
+              "endpoint": 1707991936146530173681667900964865,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 7,
+              "coefficient": 104247554696443492046000238096,
+              "start": 1707991936146530173681667900964865,
+              "endpoint": 1280993952109897630261250925723649,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 6,
+              "coefficient": 312742664089330476138000714288,
+              "start": 1280993952109897630261250925723649,
+              "endpoint": 960745464082423222695938194292737,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 5,
+              "coefficient": 938227992267991428414002142864,
+              "start": 960745464082423222695938194292737,
+              "endpoint": 720559098061817417021953645719553,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 4,
+              "coefficient": 2814683976803974285242006428592,
+              "start": 720559098061817417021953645719553,
+              "endpoint": 540419323546363062766465234289665,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 3,
+              "coefficient": 8444051930411922855726019285776,
+              "start": 540419323546363062766465234289665,
+              "endpoint": 405314492659772297074848925717249,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 2,
+              "coefficient": 25332155791235768567178057857328,
+              "start": 405314492659772297074848925717249,
+              "endpoint": 303985869494829222806136694287937,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            },
+            {
+              "remaining": 1,
+              "coefficient": 75996467373707305701534173571984,
+              "start": 303985869494829222806136694287937,
+              "endpoint": 227989402121121917104602520715953,
+              "word": "10",
+              "source_residue": 1,
+              "source_depth": 2,
+              "source_lower_bound": 2
+            }
+          ],
+          "endpoint": 227989402121121917104602520715953
+        },
+        "endpoint": 227989402121121917104602520715953,
+        "original_target_closed": true,
+        "successful_level": 3,
+        "input_prefix_bit_bound": 218
+      },
+      "at_previous_tier": "coverage_gap",
+      "at_proved_tier": "certified",
+      "hierarchy_used_steps": 105,
+      "hierarchy_endpoint": 405314492659772297074848925717249
+    }
+  ],
+  "sharpness_h2": {
+    "h": 2,
+    "least": 683,
+    "whole_word": "11010101010",
+    "base_source_word": "11010",
+    "whole_cylinder_covered_by_base_prefix": true
+  },
+  "original_target_negative_control": {
+    "original_start": 29127,
+    "tail_entry": 49153,
+    "one_source_endpoint": 36865,
+    "source_descends": true,
+    "original_target_closed": false,
+    "composite_checker_accepted": false
+  },
+  "least_family_member": {
+    "tier": 0,
+    "least_input": 29127,
+    "phase_lengths": [],
+    "h": 3,
+    "minimum_successful_level": 1,
+    "inspected_h": [
+      3,
+      4
+    ],
+    "candidate_families_checked": 14,
+    "first_excluded_h": 5,
+    "excluded_input_lower_bound_plus_five": 118098,
+    "certificate": {
+      "depth": 16,
+      "residue": 29127,
+      "word": "1110101010101010",
+      "steps": 16,
+      "odd_steps": 9,
+      "offset": 67723,
+      "least": 29127,
+      "lower_bound": 2
+    }
+  },
+  "least_family_member_outside_S3": {
+    "tier": 3,
+    "least_input": 23379963,
+    "phase_lengths": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "h": 3,
+    "minimum_successful_level": 5,
+    "inspected_h": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "candidate_families_checked": 63,
+    "first_excluded_h": 8,
+    "excluded_input_lower_bound_plus_five": 86093442,
+    "certificate": {
+      "depth": 28,
+      "residue": 23379963,
+      "word": "1101101101101110101010101010",
+      "steps": 28,
+      "odd_steps": 17,
+      "offset": 519986383,
+      "least": 23379963,
+      "lower_bound": 2
+    }
+  },
+  "minimum_new_replay": {
+    "original_target": 23379963,
+    "phases": [
+      {
+        "start": 23379963,
+        "odd_run": 2,
+        "even_run": 1,
+        "odd_run_endpoint": 52604918,
+        "endpoint": 26302459,
+        "word": "110"
+      },
+      {
+        "start": 26302459,
+        "odd_run": 2,
+        "even_run": 1,
+        "odd_run_endpoint": 59180534,
+        "endpoint": 29590267,
+        "word": "110"
+      },
+      {
+        "start": 29590267,
+        "odd_run": 2,
+        "even_run": 1,
+        "odd_run_endpoint": 66578102,
+        "endpoint": 33289051,
+        "word": "110"
+      },
+      {
+        "start": 33289051,
+        "odd_run": 2,
+        "even_run": 1,
+        "odd_run_endpoint": 74900366,
+        "endpoint": 37450183,
+        "word": "110"
+      },
+      {
+        "start": 37450183,
+        "odd_run": 3,
+        "even_run": 1,
+        "odd_run_endpoint": 126394370,
+        "endpoint": 63197185,
+        "word": "1110"
+      }
+    ],
+    "tail": {
+      "entry": 63197185,
+      "repetitions": 6,
+      "final_even": false,
+      "initial_coefficient": 15429,
+      "sources": [
+        {
+          "remaining": 6,
+          "coefficient": 15429,
+          "start": 63197185,
+          "endpoint": 47397889,
+          "word": "10",
+          "source_residue": 1,
+          "source_depth": 2,
+          "source_lower_bound": 2
+        },
+        {
+          "remaining": 5,
+          "coefficient": 46287,
+          "start": 47397889,
+          "endpoint": 35548417,
+          "word": "10",
+          "source_residue": 1,
+          "source_depth": 2,
+          "source_lower_bound": 2
+        },
+        {
+          "remaining": 4,
+          "coefficient": 138861,
+          "start": 35548417,
+          "endpoint": 26661313,
+          "word": "10",
+          "source_residue": 1,
+          "source_depth": 2,
+          "source_lower_bound": 2
+        },
+        {
+          "remaining": 3,
+          "coefficient": 416583,
+          "start": 26661313,
+          "endpoint": 19995985,
+          "word": "10",
+          "source_residue": 1,
+          "source_depth": 2,
+          "source_lower_bound": 2
+        },
+        {
+          "remaining": 2,
+          "coefficient": 1249749,
+          "start": 19995985,
+          "endpoint": 14996989,
+          "word": "10",
+          "source_residue": 1,
+          "source_depth": 2,
+          "source_lower_bound": 2
+        },
+        {
+          "remaining": 1,
+          "coefficient": 3749247,
+          "start": 14996989,
+          "endpoint": 11247742,
+          "word": "10",
+          "source_residue": 1,
+          "source_depth": 2,
+          "source_lower_bound": 2
+        }
+      ],
+      "endpoint": 11247742
+    },
+    "endpoint": 11247742,
+    "original_target_closed": true,
+    "successful_level": 5,
+    "input_prefix_bit_bound": 50
+  },
+  "h3_exact_slice": {
+    "all_phase_lists": [
+      [],
+      [
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        2
+      ]
+    ],
+    "total_density": {
+      "numerator": 4681,
+      "denominator": 268435456
+    },
+    "increment_beyond_S3_density": {
+      "numerator": 9,
+      "denominator": 268435456
+    }
+  },
+  "reset_obstructions": [
+    {
+      "j": 1,
+      "start": 27,
+      "phase_lengths_before_one_run": [
+        2,
+        5
+      ],
+      "candidate_terminal_entry": 121,
+      "actual_tail_valuation": 3,
+      "required_tail_valuation": 20,
+      "next_odd_run": 1,
+      "family_status": "coverage_gap",
+      "reason": "initial run2 fails h>=3; the next run fails the tail guard"
+    },
+    {
+      "j": 2,
+      "start": 1819,
+      "phase_lengths_before_one_run": [
+        2,
+        11
+      ],
+      "candidate_terminal_entry": 88573,
+      "actual_tail_valuation": 2,
+      "required_tail_valuation": 44,
+      "next_odd_run": 1,
+      "family_status": "coverage_gap",
+      "reason": "initial run2 fails h>=3; the next run fails the tail guard"
+    },
+    {
+      "j": 3,
+      "start": 116507,
+      "phase_lengths_before_one_run": [
+        2,
+        17
+      ],
+      "candidate_terminal_entry": 64570081,
+      "actual_tail_valuation": 5,
+      "required_tail_valuation": 68,
+      "next_odd_run": 1,
+      "family_status": "coverage_gap",
+      "reason": "initial run2 fails h>=3; the next run fails the tail guard"
+    },
+    {
+      "j": 10,
+      "start": 512409557603043099,
+      "phase_lengths_before_one_run": [
+        2,
+        59
+      ],
+      "candidate_terminal_entry": 7065193045869367252382405533,
+      "actual_tail_valuation": 2,
+      "required_tail_valuation": 236,
+      "next_odd_run": 1,
+      "family_status": "coverage_gap",
+      "reason": "initial run2 fails h>=3; the next run fails the tail guard"
+    },
+    {
+      "j": 100,
+      "start": 1844229141724885759338847939418293844894420547663305288886958813195845693961292509510980910643157241905865727382800350747731178255738566803505277704050650527582747468178448677193499,
+      "phase_lengths_before_one_run": [
+        2,
+        599
+      ],
+      "candidate_terminal_entry": 3123212839807989981125669986726353904051411505165463592994484997201985160526293946454353359078171809467955097995309985063178181282186508514189927702895105847230823935644671590876149519666434692807283244182215627638856884921116059523766811155948247295146302502410199139615370646650855333,
+      "actual_tail_valuation": 2,
+      "required_tail_valuation": 2396,
+      "next_odd_run": 1,
+      "family_status": "coverage_gap",
+      "reason": "initial run2 fails h>=3; the next run fails the tail guard"
+    }
+  ],
+  "limitations": [
+    "Minimum tiers are relative to the unchanged frozen selector hierarchy.",
+    "The least new input is minimal only in this grammar outside S3, not among all S3 gaps.",
+    "Every reset-index input remains outside the raw sharpened grammar.",
+    "The S3-preserving wrapper may still handle a raw grammar nonmember by fallback."
+  ]
+}

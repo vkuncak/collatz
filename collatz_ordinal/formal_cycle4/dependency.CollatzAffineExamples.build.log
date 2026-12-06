@@ -1,0 +1,2 @@
+'CollatzOrdinal.even_family_via_affine_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.even_family_firstDescent' depends on axioms: [propext, Classical.choice, Quot.sound]

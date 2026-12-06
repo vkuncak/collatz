@@ -1,0 +1,11 @@
+test_nested_family_exact_minimum_tier_and_input_recognition (collatz_ordinal.recursive_families.test_families.RecursiveFamilyTests.test_nested_family_exact_minimum_tier_and_input_recognition) ... ok
+test_odd_ladder_uniform_guards_and_original_target (collatz_ordinal.recursive_families.test_families.RecursiveFamilyTests.test_odd_ladder_uniform_guards_and_original_target) ... ok
+test_recursive_guards_and_tampering_rejected (collatz_ordinal.recursive_families.test_families.RecursiveFamilyTests.test_recursive_guards_and_tampering_rejected) ... ok
+test_reset_prefix_uniform_identity_and_open_target (collatz_ordinal.recursive_families.test_families.RecursiveFamilyTests.test_reset_prefix_uniform_identity_and_open_target) ... ok
+test_seed_ladders_recursive_parameter_and_actual_guards (collatz_ordinal.recursive_families.test_families.RecursiveFamilyTests.test_seed_ladders_recursive_parameter_and_actual_guards) ... ok
+test_unbounded_actual_tail_dependencies_and_old_gaps (collatz_ordinal.recursive_families.test_families.RecursiveFamilyTests.test_unbounded_actual_tail_dependencies_and_old_gaps) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.562s
+
+OK

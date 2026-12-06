@@ -1,0 +1,7 @@
+test_newly_covered_starts_reach_one (collatz_ordinal.integration_cycle4.test_integrated.IntegratedRepeatedTests.test_newly_covered_starts_reach_one) ... ok
+test_remaining_gaps_stay_visible (collatz_ordinal.integration_cycle4.test_integrated.IntegratedRepeatedTests.test_remaining_gaps_stay_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.594s
+
+OK

@@ -1,0 +1,3146 @@
+{
+  "source_selector": "Frozen cycle3 selector; no new seed or family was inserted into level zero.",
+  "arbitrary_orbit_fuel": null,
+  "audit": {
+    "range_inclusive": [
+      2,
+      100000
+    ],
+    "total_inputs": 99999,
+    "minimum_accepting_level_counts": {
+      "0": 93236,
+      "1": 4090,
+      "2": 1601,
+      "3": 619,
+      "gap_through_3": 453
+    },
+    "cumulative_certified": {
+      "0": 93236,
+      "1": 97326,
+      "2": 98927,
+      "3": 99546
+    },
+    "first_gaps": {
+      "0": [
+        159,
+        199,
+        231,
+        239,
+        303,
+        327,
+        359,
+        367,
+        411,
+        415,
+        423,
+        447
+      ],
+      "1": [
+        327,
+        411,
+        447,
+        495,
+        603,
+        667,
+        671,
+        703,
+        743,
+        751,
+        763,
+        795
+      ],
+      "2": [
+        495,
+        667,
+        703,
+        743,
+        763,
+        871,
+        927,
+        991,
+        1055,
+        1115,
+        1307,
+        1407
+      ],
+      "3": [
+        703,
+        927,
+        1055,
+        1407,
+        1583,
+        2111,
+        2151,
+        2215,
+        3227,
+        3323,
+        3399,
+        3567
+      ]
+    },
+    "scope": "Finite input audit only; no asymptotic density or universal coverage claim."
+  },
+  "diagnostics": [
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_1",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 21,
+            "residue": 159,
+            "word": "111110111110001010100",
+            "steps": 21,
+            "odd_steps": 13,
+            "offset": 2355187,
+            "least": 159,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "111110",
+              "steps": 6,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "11111000",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        }
+      },
+      "level": 1,
+      "anchor": 159,
+      "initial_checkpoint": 607,
+      "checkpoints": [
+        159,
+        607,
+        577,
+        433,
+        325,
+        244,
+        122
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 159,
+        "level": 1,
+        "phase": {
+          "start": 159,
+          "odd_run": 5,
+          "even_run": 1,
+          "odd_run_endpoint": 1214,
+          "endpoint": 607,
+          "word": "111110"
+        },
+        "phase_used": "111110",
+        "sources": [
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 607,
+            "endpoint": 577,
+            "certificate": {
+              "depth": 8,
+              "residue": 95,
+              "word": "11111000",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 211,
+              "least": 95,
+              "lower_bound": 2
+            },
+            "used_word": "11111000"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 577,
+            "endpoint": 433,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 433,
+            "endpoint": 325,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 325,
+            "endpoint": 244,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 244,
+            "endpoint": 122,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          }
+        ],
+        "endpoint": 122,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 21,
+            "residue": 159,
+            "word": "111110111110001010100",
+            "steps": 21,
+            "odd_steps": 13,
+            "offset": 2355187,
+            "least": 159,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "111110",
+              "steps": 6,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "11111000",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_1",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 8,
+            "residue": 199,
+            "word": "11101010",
+            "steps": 8,
+            "odd_steps": 5,
+            "offset": 283,
+            "least": 199,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "level": 1,
+      "anchor": 199,
+      "initial_checkpoint": 337,
+      "checkpoints": [
+        199,
+        337,
+        253,
+        190
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 199,
+        "level": 1,
+        "phase": {
+          "start": 199,
+          "odd_run": 3,
+          "even_run": 1,
+          "odd_run_endpoint": 674,
+          "endpoint": 337,
+          "word": "1110"
+        },
+        "phase_used": "1110",
+        "sources": [
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 337,
+            "endpoint": 253,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 253,
+            "endpoint": 190,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          }
+        ],
+        "endpoint": 190,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 8,
+            "residue": 199,
+            "word": "11101010",
+            "steps": 8,
+            "odd_steps": 5,
+            "offset": 283,
+            "least": 199,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_1",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 12,
+            "residue": 231,
+            "word": "111011101000",
+            "steps": 12,
+            "odd_steps": 7,
+            "offset": 2707,
+            "least": 231,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "1110100",
+              "steps": 7,
+              "odd_steps": 4,
+              "offset": 73
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        }
+      },
+      "level": 1,
+      "anchor": 231,
+      "initial_checkpoint": 391,
+      "checkpoints": [
+        231,
+        391,
+        248,
+        124
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 231,
+        "level": 1,
+        "phase": {
+          "start": 231,
+          "odd_run": 3,
+          "even_run": 1,
+          "odd_run_endpoint": 782,
+          "endpoint": 391,
+          "word": "1110"
+        },
+        "phase_used": "1110",
+        "sources": [
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 391,
+            "endpoint": 248,
+            "certificate": {
+              "depth": 7,
+              "residue": 7,
+              "word": "1110100",
+              "steps": 7,
+              "odd_steps": 4,
+              "offset": 73,
+              "least": 7,
+              "lower_bound": 2
+            },
+            "used_word": "1110100"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 248,
+            "endpoint": 124,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          }
+        ],
+        "endpoint": 124,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 12,
+            "residue": 231,
+            "word": "111011101000",
+            "steps": 12,
+            "odd_steps": 7,
+            "offset": 2707,
+            "least": 231,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "1110100",
+              "steps": 7,
+              "odd_steps": 4,
+              "offset": 73
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_1",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 20,
+            "residue": 239,
+            "word": "11110111110001010100",
+            "steps": 20,
+            "odd_steps": 12,
+            "offset": 911873,
+            "least": 239,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "11110",
+              "steps": 5,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "11111000",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        }
+      },
+      "level": 1,
+      "anchor": 239,
+      "initial_checkpoint": 607,
+      "checkpoints": [
+        239,
+        607,
+        577,
+        433,
+        325,
+        244,
+        122
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 239,
+        "level": 1,
+        "phase": {
+          "start": 239,
+          "odd_run": 4,
+          "even_run": 1,
+          "odd_run_endpoint": 1214,
+          "endpoint": 607,
+          "word": "11110"
+        },
+        "phase_used": "11110",
+        "sources": [
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 607,
+            "endpoint": 577,
+            "certificate": {
+              "depth": 8,
+              "residue": 95,
+              "word": "11111000",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 211,
+              "least": 95,
+              "lower_bound": 2
+            },
+            "used_word": "11111000"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 577,
+            "endpoint": 433,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 433,
+            "endpoint": 325,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 325,
+            "endpoint": 244,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 244,
+            "endpoint": 122,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          }
+        ],
+        "endpoint": 122,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 20,
+            "residue": 239,
+            "word": "11110111110001010100",
+            "steps": 20,
+            "odd_steps": 12,
+            "offset": 911873,
+            "least": 239,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "11110",
+              "steps": 5,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "11111000",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_1",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 13,
+            "residue": 303,
+            "word": "1111010101010",
+            "steps": 13,
+            "odd_steps": 8,
+            "offset": 10865,
+            "least": 303,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "11110",
+              "steps": 5,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "level": 1,
+      "anchor": 303,
+      "initial_checkpoint": 769,
+      "checkpoints": [
+        303,
+        769,
+        577,
+        433,
+        325,
+        244
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 303,
+        "level": 1,
+        "phase": {
+          "start": 303,
+          "odd_run": 4,
+          "even_run": 1,
+          "odd_run_endpoint": 1538,
+          "endpoint": 769,
+          "word": "11110"
+        },
+        "phase_used": "11110",
+        "sources": [
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 769,
+            "endpoint": 577,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 577,
+            "endpoint": 433,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 433,
+            "endpoint": 325,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 325,
+            "endpoint": 244,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          }
+        ],
+        "endpoint": 244,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 13,
+            "residue": 303,
+            "word": "1111010101010",
+            "steps": 13,
+            "odd_steps": 8,
+            "offset": 10865,
+            "least": 303,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "11110",
+              "steps": 5,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_2",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 21,
+            "residue": 327,
+            "word": "111010111110110101000",
+            "steps": 21,
+            "odd_steps": 13,
+            "offset": 2944379,
+            "least": 327,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "111110110101000",
+              "steps": 15,
+              "odd_steps": 9,
+              "offset": 23555
+            }
+          ]
+        }
+      },
+      "level": 2,
+      "anchor": 327,
+      "initial_checkpoint": 553,
+      "checkpoints": [
+        327,
+        553,
+        415,
+        250
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 327,
+        "level": 2,
+        "phase": {
+          "start": 327,
+          "odd_run": 3,
+          "even_run": 1,
+          "odd_run_endpoint": 1106,
+          "endpoint": 553,
+          "word": "1110"
+        },
+        "phase_used": "1110",
+        "sources": [
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 553,
+            "endpoint": 415,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 1,
+            "source_name": "repeated_transfer_level_1",
+            "start": 415,
+            "endpoint": 250,
+            "certificate": {
+              "depth": 15,
+              "residue": 415,
+              "word": "111110110101000",
+              "steps": 15,
+              "odd_steps": 9,
+              "offset": 23555,
+              "least": 415,
+              "lower_bound": 2
+            },
+            "used_word": "111110110101000"
+          }
+        ],
+        "endpoint": 250,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 21,
+            "residue": 327,
+            "word": "111010111110110101000",
+            "steps": 21,
+            "odd_steps": 13,
+            "offset": 2944379,
+            "least": 327,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "111110110101000",
+              "steps": 15,
+              "odd_steps": 9,
+              "offset": 23555
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_1",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 16,
+            "residue": 359,
+            "word": "1110111110001010",
+            "steps": 16,
+            "odd_steps": 10,
+            "offset": 100609,
+            "least": 359,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "11111000",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "level": 1,
+      "anchor": 359,
+      "initial_checkpoint": 607,
+      "checkpoints": [
+        359,
+        607,
+        577,
+        433,
+        325
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 359,
+        "level": 1,
+        "phase": {
+          "start": 359,
+          "odd_run": 3,
+          "even_run": 1,
+          "odd_run_endpoint": 1214,
+          "endpoint": 607,
+          "word": "1110"
+        },
+        "phase_used": "1110",
+        "sources": [
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 607,
+            "endpoint": 577,
+            "certificate": {
+              "depth": 8,
+              "residue": 95,
+              "word": "11111000",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 211,
+              "least": 95,
+              "lower_bound": 2
+            },
+            "used_word": "11111000"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 577,
+            "endpoint": 433,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 433,
+            "endpoint": 325,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          }
+        ],
+        "endpoint": 325,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 16,
+            "residue": 359,
+            "word": "1110111110001010",
+            "steps": 16,
+            "odd_steps": 10,
+            "offset": 100609,
+            "least": 359,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "11111000",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_1",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 10,
+            "residue": 367,
+            "word": "1111011000",
+            "steps": 10,
+            "odd_steps": 6,
+            "offset": 745,
+            "least": 367,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "11110",
+              "steps": 5,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "1100",
+              "steps": 4,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        }
+      },
+      "level": 1,
+      "anchor": 367,
+      "initial_checkpoint": 931,
+      "checkpoints": [
+        367,
+        931,
+        524,
+        262
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 367,
+        "level": 1,
+        "phase": {
+          "start": 367,
+          "odd_run": 4,
+          "even_run": 1,
+          "odd_run_endpoint": 1862,
+          "endpoint": 931,
+          "word": "11110"
+        },
+        "phase_used": "11110",
+        "sources": [
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 931,
+            "endpoint": 524,
+            "certificate": {
+              "depth": 4,
+              "residue": 3,
+              "word": "1100",
+              "steps": 4,
+              "odd_steps": 2,
+              "offset": 5,
+              "least": 3,
+              "lower_bound": 2
+            },
+            "used_word": "1100"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 524,
+            "endpoint": 262,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          }
+        ],
+        "endpoint": 262,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 10,
+            "residue": 367,
+            "word": "1111011000",
+            "steps": 10,
+            "odd_steps": 6,
+            "offset": 745,
+            "least": 367,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "11110",
+              "steps": 5,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "1100",
+              "steps": 4,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_2",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 15,
+            "residue": 411,
+            "word": "110111100110100",
+            "steps": 15,
+            "odd_steps": 9,
+            "offset": 36751,
+            "least": 411,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "111100110100",
+              "steps": 12,
+              "odd_steps": 7,
+              "offset": 3227
+            }
+          ]
+        }
+      },
+      "level": 2,
+      "anchor": 411,
+      "initial_checkpoint": 463,
+      "checkpoints": [
+        411,
+        463,
+        248
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 411,
+        "level": 2,
+        "phase": {
+          "start": 411,
+          "odd_run": 2,
+          "even_run": 1,
+          "odd_run_endpoint": 926,
+          "endpoint": 463,
+          "word": "110"
+        },
+        "phase_used": "110",
+        "sources": [
+          {
+            "source_level": 1,
+            "source_name": "repeated_transfer_level_1",
+            "start": 463,
+            "endpoint": 248,
+            "certificate": {
+              "depth": 12,
+              "residue": 463,
+              "word": "111100110100",
+              "steps": 12,
+              "odd_steps": 7,
+              "offset": 3227,
+              "least": 463,
+              "lower_bound": 2
+            },
+            "used_word": "111100110100"
+          }
+        ],
+        "endpoint": 248,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 15,
+            "residue": 411,
+            "word": "110111100110100",
+            "steps": 15,
+            "odd_steps": 9,
+            "offset": 36751,
+            "least": 411,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "111100110100",
+              "steps": 12,
+              "odd_steps": 7,
+              "offset": 3227
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_1",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 15,
+            "residue": 415,
+            "word": "111110110101000",
+            "steps": 15,
+            "odd_steps": 9,
+            "offset": 23555,
+            "least": 415,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "111110",
+              "steps": 6,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "11010",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 23
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        }
+      },
+      "level": 1,
+      "anchor": 415,
+      "initial_checkpoint": 1579,
+      "checkpoints": [
+        415,
+        1579,
+        1333,
+        1000,
+        500,
+        250
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 415,
+        "level": 1,
+        "phase": {
+          "start": 415,
+          "odd_run": 5,
+          "even_run": 1,
+          "odd_run_endpoint": 3158,
+          "endpoint": 1579,
+          "word": "111110"
+        },
+        "phase_used": "111110",
+        "sources": [
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 1579,
+            "endpoint": 1333,
+            "certificate": {
+              "depth": 5,
+              "residue": 11,
+              "word": "11010",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 23,
+              "least": 11,
+              "lower_bound": 2
+            },
+            "used_word": "11010"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 1333,
+            "endpoint": 1000,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 1000,
+            "endpoint": 500,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 500,
+            "endpoint": 250,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          }
+        ],
+        "endpoint": 250,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 15,
+            "residue": 415,
+            "word": "111110110101000",
+            "steps": 15,
+            "odd_steps": 9,
+            "offset": 23555,
+            "least": 415,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "111110",
+              "steps": 6,
+              "odd_steps": 5,
+              "offset": 211
+            },
+            {
+              "word": "11010",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 23
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_1",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 10,
+            "residue": 423,
+            "word": "1110110100",
+            "steps": 10,
+            "odd_steps": 6,
+            "offset": 881,
+            "least": 423,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "11010",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 23
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        }
+      },
+      "level": 1,
+      "anchor": 423,
+      "initial_checkpoint": 715,
+      "checkpoints": [
+        423,
+        715,
+        604,
+        302
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 423,
+        "level": 1,
+        "phase": {
+          "start": 423,
+          "odd_run": 3,
+          "even_run": 1,
+          "odd_run_endpoint": 1430,
+          "endpoint": 715,
+          "word": "1110"
+        },
+        "phase_used": "1110",
+        "sources": [
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 715,
+            "endpoint": 604,
+            "certificate": {
+              "depth": 5,
+              "residue": 11,
+              "word": "11010",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 23,
+              "least": 11,
+              "lower_bound": 2
+            },
+            "used_word": "11010"
+          },
+          {
+            "source_level": 0,
+            "source_name": "cycle2_structural",
+            "start": 604,
+            "endpoint": 302,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          }
+        ],
+        "endpoint": 302,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 10,
+            "residue": 423,
+            "word": "1110110100",
+            "steps": 10,
+            "odd_steps": 6,
+            "offset": 881,
+            "least": 423,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1110",
+              "steps": 4,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "11010",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 23
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_2",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 40,
+            "residue": 447,
+            "word": "1111110111001011110010011111111010100000",
+            "steps": 40,
+            "odd_steps": 25,
+            "offset": 1693014789475,
+            "least": 447,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1111110",
+              "steps": 7,
+              "odd_steps": 6,
+              "offset": 665
+            },
+            {
+              "word": "11100",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "11110010",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 259
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "1111111101010000",
+              "steps": 16,
+              "odd_steps": 10,
+              "offset": 60329
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        }
+      },
+      "level": 2,
+      "anchor": 447,
+      "initial_checkpoint": 2551,
+      "checkpoints": [
+        447,
+        2551,
+        2153,
+        1615,
+        1534,
+        767,
+        692,
+        346
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 447,
+        "level": 2,
+        "phase": {
+          "start": 447,
+          "odd_run": 6,
+          "even_run": 1,
+          "odd_run_endpoint": 5102,
+          "endpoint": 2551,
+          "word": "1111110"
+        },
+        "phase_used": "1111110",
+        "sources": [
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 2551,
+            "endpoint": 2153,
+            "certificate": {
+              "depth": 5,
+              "residue": 23,
+              "word": "11100",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 19,
+              "least": 23,
+              "lower_bound": 2
+            },
+            "used_word": "11100"
+          },
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 2153,
+            "endpoint": 1615,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 1,
+            "source_name": "pullback_1_mod4",
+            "start": 1615,
+            "endpoint": 1534,
+            "certificate": {
+              "depth": 8,
+              "residue": 79,
+              "word": "11110010",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 259,
+              "least": 79,
+              "lower_bound": 2
+            },
+            "used_word": "11110010"
+          },
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 1534,
+            "endpoint": 767,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          },
+          {
+            "source_level": 1,
+            "source_name": "repeated_transfer_level_1",
+            "start": 767,
+            "endpoint": 692,
+            "certificate": {
+              "depth": 16,
+              "residue": 767,
+              "word": "1111111101010000",
+              "steps": 16,
+              "odd_steps": 10,
+              "offset": 60329,
+              "least": 767,
+              "lower_bound": 2
+            },
+            "used_word": "1111111101010000"
+          },
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 692,
+            "endpoint": 346,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          }
+        ],
+        "endpoint": 346,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 40,
+            "residue": 447,
+            "word": "1111110111001011110010011111111010100000",
+            "steps": 40,
+            "odd_steps": 25,
+            "offset": 1693014789475,
+            "least": 447,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1111110",
+              "steps": 7,
+              "odd_steps": 6,
+              "offset": 665
+            },
+            {
+              "word": "11100",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "11110010",
+              "steps": 8,
+              "odd_steps": 5,
+              "offset": 259
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "1111111101010000",
+              "steps": 16,
+              "odd_steps": 10,
+              "offset": 60329
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_3",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 61,
+            "residue": 1819,
+            "word": "1101111111111101001111110111001010101101001011011000011010100",
+            "steps": 61,
+            "odd_steps": 38,
+            "offset": 3135216383838836893,
+            "least": 1819,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "1111111111101001111110111001010101101001011011000011010100",
+              "steps": 58,
+              "odd_steps": 36,
+              "offset": 298092900919230161
+            }
+          ]
+        }
+      },
+      "level": 3,
+      "anchor": 1819,
+      "initial_checkpoint": 2047,
+      "checkpoints": [
+        1819,
+        2047,
+        1067
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 1819,
+        "level": 3,
+        "phase": {
+          "start": 1819,
+          "odd_run": 2,
+          "even_run": 1,
+          "odd_run_endpoint": 4094,
+          "endpoint": 2047,
+          "word": "110"
+        },
+        "phase_used": "110",
+        "sources": [
+          {
+            "source_level": 2,
+            "source_name": "repeated_transfer_level_2",
+            "start": 2047,
+            "endpoint": 1067,
+            "certificate": {
+              "depth": 58,
+              "residue": 2047,
+              "word": "1111111111101001111110111001010101101001011011000011010100",
+              "steps": 58,
+              "odd_steps": 36,
+              "offset": 298092900919230161,
+              "least": 2047,
+              "lower_bound": 2
+            },
+            "used_word": "1111111111101001111110111001010101101001011011000011010100"
+          }
+        ],
+        "endpoint": 1067,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 61,
+            "residue": 1819,
+            "word": "1101111111111101001111110111001010101101001011011000011010100",
+            "steps": 61,
+            "odd_steps": 38,
+            "offset": 3135216383838836893,
+            "least": 1819,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "1111111111101001111110111001010101101001011011000011010100",
+              "steps": 58,
+              "odd_steps": 36,
+              "offset": 298092900919230161
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_2",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 58,
+            "residue": 2047,
+            "word": "1111111111101001111110111001010101101001011011000011010100",
+            "steps": 58,
+            "odd_steps": 36,
+            "offset": 298092900919230161,
+            "least": 2047,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "111111111110",
+              "steps": 12,
+              "odd_steps": 11,
+              "offset": 175099
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "111111011100101010110100",
+              "steps": 24,
+              "odd_steps": 15,
+              "offset": 24983339
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "1101100",
+              "steps": 7,
+              "odd_steps": 4,
+              "offset": 85
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "11010",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 23
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        }
+      },
+      "level": 2,
+      "anchor": 2047,
+      "initial_checkpoint": 88573,
+      "checkpoints": [
+        2047,
+        88573,
+        66430,
+        33215,
+        28409,
+        21307,
+        13484,
+        6742,
+        3371,
+        2845,
+        2134,
+        1067
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 2047,
+        "level": 2,
+        "phase": {
+          "start": 2047,
+          "odd_run": 11,
+          "even_run": 1,
+          "odd_run_endpoint": 177146,
+          "endpoint": 88573,
+          "word": "111111111110"
+        },
+        "phase_used": "111111111110",
+        "sources": [
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 88573,
+            "endpoint": 66430,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 66430,
+            "endpoint": 33215,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          },
+          {
+            "source_level": 1,
+            "source_name": "repeated_transfer_level_1",
+            "start": 33215,
+            "endpoint": 28409,
+            "certificate": {
+              "depth": 24,
+              "residue": 33215,
+              "word": "111111011100101010110100",
+              "steps": 24,
+              "odd_steps": 15,
+              "offset": 24983339,
+              "least": 33215,
+              "lower_bound": 2
+            },
+            "used_word": "111111011100101010110100"
+          },
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 28409,
+            "endpoint": 21307,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 1,
+            "source_name": "pullback_3_mod16",
+            "start": 21307,
+            "endpoint": 13484,
+            "certificate": {
+              "depth": 7,
+              "residue": 59,
+              "word": "1101100",
+              "steps": 7,
+              "odd_steps": 4,
+              "offset": 85,
+              "least": 59,
+              "lower_bound": 2
+            },
+            "used_word": "1101100"
+          },
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 13484,
+            "endpoint": 6742,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          },
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 6742,
+            "endpoint": 3371,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          },
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 3371,
+            "endpoint": 2845,
+            "certificate": {
+              "depth": 5,
+              "residue": 11,
+              "word": "11010",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 23,
+              "least": 11,
+              "lower_bound": 2
+            },
+            "used_word": "11010"
+          },
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 2845,
+            "endpoint": 2134,
+            "certificate": {
+              "depth": 2,
+              "residue": 1,
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1,
+              "least": 5,
+              "lower_bound": 2
+            },
+            "used_word": "10"
+          },
+          {
+            "source_level": 1,
+            "source_name": "cycle2_structural",
+            "start": 2134,
+            "endpoint": 1067,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          }
+        ],
+        "endpoint": 1067,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 58,
+            "residue": 2047,
+            "word": "1111111111101001111110111001010101101001011011000011010100",
+            "steps": 58,
+            "odd_steps": 36,
+            "offset": 298092900919230161,
+            "least": 2047,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "111111111110",
+              "steps": 12,
+              "odd_steps": 11,
+              "offset": 175099
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "111111011100101010110100",
+              "steps": 24,
+              "odd_steps": 15,
+              "offset": 24983339
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "1101100",
+              "steps": 7,
+              "odd_steps": 4,
+              "offset": 85
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "11010",
+              "steps": 5,
+              "odd_steps": 3,
+              "offset": 23
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "certified",
+        "source": "repeated_transfer_level_3",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 109,
+            "residue": 116507,
+            "word": "11011111111111111111010101111101101111000010100100111111011001100110111000101100101010100101111001101000",
+            "steps": 104,
+            "odd_steps": 65,
+            "offset": 26420924421037846134628812840367,
+            "least": 116507,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "1111111111111111101010111110110111100001010010011111101100110011011100010110010101010010111100110100",
+              "steps": 100,
+              "odd_steps": 63,
+              "offset": 2587264756735457332524883044779
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        }
+      },
+      "level": 3,
+      "anchor": 116507,
+      "initial_checkpoint": 131071,
+      "checkpoints": [
+        116507,
+        131071,
+        118346,
+        59173
+      ],
+      "gap_at": null,
+      "witness": {
+        "anchor": 116507,
+        "level": 3,
+        "phase": {
+          "start": 116507,
+          "odd_run": 2,
+          "even_run": 1,
+          "odd_run_endpoint": 262142,
+          "endpoint": 131071,
+          "word": "110"
+        },
+        "phase_used": "110",
+        "sources": [
+          {
+            "source_level": 2,
+            "source_name": "repeated_transfer_level_2",
+            "start": 131071,
+            "endpoint": 118346,
+            "certificate": {
+              "depth": 106,
+              "residue": 131071,
+              "word": "1111111111111111101010111110110111100001010010011111101100110011011100010110010101010010111100110100",
+              "steps": 100,
+              "odd_steps": 63,
+              "offset": 2587264756735457332524883044779,
+              "least": 131071,
+              "lower_bound": 2
+            },
+            "used_word": "1111111111111111101010111110110111100001010010011111101100110011011100010110010101010010111100110100"
+          },
+          {
+            "source_level": 2,
+            "source_name": "cycle2_structural",
+            "start": 118346,
+            "endpoint": 59173,
+            "certificate": {
+              "depth": 1,
+              "residue": 0,
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0,
+              "least": 2,
+              "lower_bound": 2
+            },
+            "used_word": "0"
+          }
+        ],
+        "endpoint": 59173,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 109,
+            "residue": 116507,
+            "word": "11011111111111111111010101111101101111000010100100111111011001100110111000101100101010100101111001101000",
+            "steps": 104,
+            "odd_steps": 65,
+            "offset": 26420924421037846134628812840367,
+            "least": 116507,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "110",
+              "steps": 3,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "1111111111111111101010111110110111100001010010011111101100110011011100010110010101010010111100110100",
+              "steps": 100,
+              "odd_steps": 63,
+              "offset": 2587264756735457332524883044779
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            }
+          ]
+        },
+        "target": "original_start"
+      }
+    },
+    {
+      "selection": {
+        "status": "coverage_gap",
+        "source": "source_gap_at_level_2",
+        "fallback_steps": 0,
+        "transport": null
+      },
+      "level": 3,
+      "anchor": 703,
+      "initial_checkpoint": 4009,
+      "checkpoints": [
+        703,
+        4009,
+        3007,
+        2287
+      ],
+      "gap_at": 2287,
+      "witness": null
+    },
+    {
+      "selection": {
+        "status": "coverage_gap",
+        "source": "source_gap_at_level_2",
+        "fallback_steps": 0,
+        "transport": null
+      },
+      "level": 3,
+      "anchor": 927,
+      "initial_checkpoint": 3523,
+      "checkpoints": [
+        927,
+        3523,
+        1982,
+        991
+      ],
+      "gap_at": 991,
+      "witness": null
+    }
+  ],
+  "unbounded_tail_family": [
+    {
+      "h": 2,
+      "least_input": 683,
+      "input_bits": 10,
+      "base_status": "certified",
+      "minimum_accepting_level": 0,
+      "tail_calls": null,
+      "steps": 5,
+      "endpoint": 577
+    },
+    {
+      "h": 4,
+      "least_input": 1941807,
+      "input_bits": 21,
+      "base_status": "coverage_gap",
+      "minimum_accepting_level": 1,
+      "tail_calls": 4,
+      "steps": 13,
+      "endpoint": 1555201
+    },
+    {
+      "h": 8,
+      "least_input": 1810901181183,
+      "input_bits": 41,
+      "base_status": "coverage_gap",
+      "minimum_accepting_level": 1,
+      "tail_calls": 9,
+      "steps": 27,
+      "endpoint": 1742393327617
+    },
+    {
+      "h": 16,
+      "least_input": 380217006577312128499711,
+      "input_bits": 79,
+      "base_status": "coverage_gap",
+      "minimum_accepting_level": 1,
+      "tail_calls": 21,
+      "steps": 59,
+      "endpoint": 296994371470583780081665
+    },
+    {
+      "h": 59,
+      "least_input": 122435269437333784923912603280315331576488148882930884035963036421167148156788055394484223,
+      "input_bits": 296,
+      "base_status": "coverage_gap",
+      "minimum_accepting_level": 1,
+      "tail_calls": 81,
+      "steps": 222,
+      "endpoint": 113821201219551591151211921808655401018093561787030094856565110464524520805883618271428609
+    },
+    {
+      "h": 60,
+      "least_input": 3222053976473888572946462171818001552672005872823605642421358550368782602573002792295727103,
+      "input_bits": 301,
+      "base_status": "coverage_gap",
+      "minimum_accepting_level": 1,
+      "tail_calls": 83,
+      "steps": 227,
+      "endpoint": 2527337379838231965016648644612569786398975444929352203773414864561517959452653969299472385
+    },
+    {
+      "h": 64,
+      "least_input": 2767416918345199154359660969224531839979282348113209534622874353885650008429730850434668535218175,
+      "input_bits": 321,
+      "base_status": "coverage_gap",
+      "minimum_accepting_level": 1,
+      "tail_calls": 88,
+      "steps": 241,
+      "endpoint": 2607812447781931680553906537723959684128459105728306771582863798989350173447521402011070805049345
+    },
+    {
+      "h": 80,
+      "least_input": 2393400381714351508276680586050930204311214647825371521799141122029117506632647405156589244716394975851707496794320535551,
+      "input_bits": 400,
+      "base_status": "coverage_gap",
+      "minimum_accepting_level": 1,
+      "tail_calls": 111,
+      "steps": 303,
+      "endpoint": 1981920917163954816732450364654333476197249463245322714110978407733765323242714661467899436037891700411008491415054319617
+    },
+    {
+      "h": 128,
+      "least_input": 2510157802053199208162393831894932084759324074278295172734306299818156900177113764184180373601583411082746746179340819224454557728076518797212155810021415689254499478717288400054120522702651391,
+      "input_bits": 640,
+      "base_status": "coverage_gap",
+      "minimum_accepting_level": 1,
+      "tail_calls": 178,
+      "steps": 485,
+      "endpoint": 2507593131597256988601284725115298614870025154036130581256574727079661301082626333942008815587617192937579351496784828043111552447704406711314370542582467278222982727061615316908830128747839489
+    }
+  ],
+  "strict_hierarchy_family": [
+    {
+      "t": 0,
+      "h": 59,
+      "least_input": 122435269437333784923912603280315331576488148882930884035963036421167148156788055394484223,
+      "input_bits": 296,
+      "rejected_level": 0,
+      "minimum_accepting_level": 1,
+      "steps": 222,
+      "endpoint": 113821201219551591151211921808655401018093561787030094856565110464524520805883618271428609
+    },
+    {
+      "t": 1,
+      "h": 59,
+      "least_input": 108831350610963364376811202915835850290211687895938563587522699041037465028256049239541531,
+      "input_bits": 296,
+      "rejected_level": 1,
+      "minimum_accepting_level": 2,
+      "steps": 227,
+      "endpoint": 85365900914663693363408941356491550763570171340272571142423832848393390604412713703571457
+    },
+    {
+      "t": 2,
+      "h": 59,
+      "least_input": 2812786946766837772248426431582136081659923803017638168481540776064541701931787652013011195,
+      "input_bits": 301,
+      "rejected_level": 2,
+      "minimum_accepting_level": 3,
+      "steps": 230,
+      "endpoint": 2482102829278999666871174070800471022108076154888092028304518201424285958009180271130181633
+    },
+    {
+      "t": 3,
+      "h": 59,
+      "least_input": 38714227976405830664548746844239732713501592601187878383292755345024149064176463800605296635,
+      "input_bits": 305,
+      "rejected_level": 3,
+      "minimum_accepting_level": 4,
+      "steps": 233,
+      "endpoint": 38433156754744039269487651012460163092275665908105383885735933730062674469080693632529334273
+    },
+    {
+      "t": 4,
+      "h": 59,
+      "least_input": 440009143711405079101049405375947058479138233584317865356256192000360497965479009765054496763,
+      "input_bits": 308,
+      "rejected_level": 4,
+      "minimum_accepting_level": 5,
+      "steps": 238,
+      "endpoint": 368562327161702653696841445358029212382290472598982445967028827043179777281436321489618993153
+    },
+    {
+      "t": 5,
+      "h": 59,
+      "least_input": 1781735798698924794093525061399421765481480853262006138528721828537355854385530311212358828027,
+      "input_bits": 310,
+      "rejected_level": 5,
+      "minimum_accepting_level": 6,
+      "steps": 241,
+      "endpoint": 1678978242744903347212212029881524988339899119103752734170403923062049038509992983512618106881
+    },
+    {
+      "t": 6,
+      "h": 59,
+      "least_input": 16417008459405364278048561902976931254057875497042983025546652790798619966263808540681555673083,
+      "input_bits": 313,
+      "rejected_level": 6,
+      "minimum_accepting_level": 7,
+      "steps": 246,
+      "endpoint": 13052976922307483752047494283122605724873402157870747144458178806466360129939504695841455603713
+    },
+    {
+      "t": 7,
+      "h": 59,
+      "least_input": 192591816068436164002294974983442170664943488415981493518294936465894861562843431204741556731899,
+      "input_bits": 317,
+      "rejected_level": 7,
+      "minimum_accepting_level": 8,
+      "steps": 249,
+      "endpoint": 172268510665666368014165020302727342503722852708200337161168252972758975369209139131635847921665
+    }
+  ],
+  "reset_family_finite_audit": [
+    {
+      "j": 1,
+      "n": 27,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 0,
+      "steps": 59,
+      "endpoint": 23,
+      "gap_at": null
+    },
+    {
+      "j": 2,
+      "n": 1819,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 3,
+      "steps": 61,
+      "endpoint": 1067,
+      "gap_at": null
+    },
+    {
+      "j": 3,
+      "n": 116507,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 3,
+      "steps": 104,
+      "endpoint": 59173,
+      "gap_at": null
+    },
+    {
+      "j": 4,
+      "n": 7456539,
+      "maximum_level_checked": 4,
+      "status": "coverage_gap",
+      "minimum_accepting_level": null,
+      "steps": null,
+      "endpoint": null,
+      "gap_at": 8388607
+    },
+    {
+      "j": 5,
+      "n": 477218587,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 3,
+      "steps": 124,
+      "endpoint": 368515499,
+      "gap_at": null
+    },
+    {
+      "j": 6,
+      "n": 30541989659,
+      "maximum_level_checked": 4,
+      "status": "coverage_gap",
+      "minimum_accepting_level": null,
+      "steps": null,
+      "endpoint": null,
+      "gap_at": 34359738367
+    },
+    {
+      "j": 7,
+      "n": 1954687338267,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 2,
+      "steps": 123,
+      "endpoint": 1006292988113,
+      "gap_at": null
+    },
+    {
+      "j": 8,
+      "n": 125099989649179,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 4,
+      "steps": 146,
+      "endpoint": 110162387856923,
+      "gap_at": null
+    },
+    {
+      "j": 9,
+      "n": 8006399337547547,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 3,
+      "steps": 214,
+      "endpoint": 7841290845551887,
+      "gap_at": null
+    },
+    {
+      "j": 10,
+      "n": 512409557603043099,
+      "maximum_level_checked": 4,
+      "status": "coverage_gap",
+      "minimum_accepting_level": null,
+      "steps": null,
+      "endpoint": null,
+      "gap_at": 576460752303423487
+    },
+    {
+      "j": 11,
+      "n": 32794211686594758427,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 4,
+      "steps": 249,
+      "endpoint": 29333593301268789073,
+      "gap_at": null
+    },
+    {
+      "j": 12,
+      "n": 2098829547942064539419,
+      "maximum_level_checked": 4,
+      "status": "coverage_gap",
+      "minimum_accepting_level": null,
+      "steps": null,
+      "endpoint": null,
+      "gap_at": 2361183241434822606847
+    },
+    {
+      "j": 13,
+      "n": 134325091068292130522907,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 4,
+      "steps": 248,
+      "endpoint": 80100265441331306694616,
+      "gap_at": null
+    },
+    {
+      "j": 14,
+      "n": 8596805828370696353466139,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 4,
+      "steps": 298,
+      "endpoint": 8437121379937385149523347,
+      "gap_at": null
+    },
+    {
+      "j": 15,
+      "n": 550195573015724566621832987,
+      "maximum_level_checked": 4,
+      "status": "coverage_gap",
+      "minimum_accepting_level": null,
+      "steps": null,
+      "endpoint": null,
+      "gap_at": 618970019642690137449562111
+    },
+    {
+      "j": 16,
+      "n": 35212516673006372263797311259,
+      "maximum_level_checked": 4,
+      "status": "coverage_gap",
+      "minimum_accepting_level": null,
+      "steps": null,
+      "endpoint": null,
+      "gap_at": 39614081257132168796771975167
+    },
+    {
+      "j": 17,
+      "n": 2253601067072407824883027920667,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 4,
+      "steps": 365,
+      "endpoint": 1639899403067735946089409520244,
+      "gap_at": null
+    },
+    {
+      "j": 18,
+      "n": 144230468292634100792513786922779,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 4,
+      "steps": 432,
+      "endpoint": 77818018938865653320404958999270,
+      "gap_at": null
+    },
+    {
+      "j": 19,
+      "n": 9230749970728582450720882363057947,
+      "maximum_level_checked": 4,
+      "status": "coverage_gap",
+      "minimum_accepting_level": null,
+      "steps": null,
+      "endpoint": null,
+      "gap_at": 10384593717069655257060992658440191
+    },
+    {
+      "j": 20,
+      "n": 590767998126629276846136471235708699,
+      "maximum_level_checked": 4,
+      "status": "certified",
+      "minimum_accepting_level": 4,
+      "steps": 466,
+      "endpoint": 582221005195339678213681410402128173,
+      "gap_at": null
+    }
+  ],
+  "summary": {
+    "diagnostic_inputs": 17,
+    "ladder_inputs": 9,
+    "nested_levels": 8,
+    "reset_inputs": 20,
+    "reset_certified_through_4": 13
+  }
+}

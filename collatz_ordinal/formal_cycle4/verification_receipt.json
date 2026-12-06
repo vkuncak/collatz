@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-06T12:22:28.013668+00:00",
+  "upstream_repository": "https://github.com/vkuncak/jech-formal",
+  "upstream_revision": "d1e620e5f5ba43c73579f1689542a2fde6886944",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "public_declarations_audited": 42,
+  "theorems": 30,
+  "definitions": 12,
+  "representation_roots_checked": 20,
+  "representation_exclusions": [
+    "Nat",
+    "Int",
+    "Rat",
+    "List",
+    "Fin",
+    "Quotient",
+    "ConLeche.SetTheory.vnat"
+  ],
+  "kernel_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ambient_hypothesis": "Explicit [ConLeche.SetTheory V]; inherited upstream bootstrap assumptions remain in force.",
+  "commands": [
+    "lake build",
+    "lake env lean (five prior and two new modules, warnings as errors)",
+    "lake env lean CollatzCycle4Audit.lean"
+  ],
+  "formalized": [
+    "Internal finite parity-word graph and total coefficient-history graph into omega x omega",
+    "Finite actual-parity-word construction without any descent or termination search",
+    "Exact actual-iterate affine identity at every finite prefix under all explicit parity guards",
+    "Class-wide descent from parity guards, a lower representative, and the strict affine threshold",
+    "Well-foundedness of fixed-anchor recursive dependencies that strictly decrease the current natural",
+    "Finite partial-selector closure to original-target descent or an explicitly preserved gap",
+    "Original-target correctness after an arbitrary finite initial phase"
+  ],
+  "not_formalized": [
+    "Symbolic residue or valuation guards implying the semantic per-prefix parity guards",
+    "Least eligible residue representative construction",
+    "The complete executable certificate record and acceptance predicate",
+    "Extraction of the noncomputable internal graphs into a verified executable checker",
+    "An internal graph implementation of the specific Python partial selector",
+    "Absence of selector gaps or universal certificate coverage",
+    "Universal Collatz termination"
+  ],
+  "sha256": {
+    "CollatzParityEvaluator.lean": "b4f7e607f1df615b3cfb48157f53ec0576622ad0042b22e58b96c5dc9bb57d1e",
+    "CollatzRecursiveDependencies.lean": "a3ad01a51324110e7659b4788115142ffed8274da5fce27484bb7f244cf88526",
+    "CollatzCycle4Audit.lean": "4a2ccab61c5227a294727f97b71555f9687959a6fb60e2dbd2a4856fcc6a7434",
+    "build.sh": "44928d7295dd9790e52e005e678f9e23b412a781fb3362c7d403ec30408879b8",
+    "receipt.py": "9dbcbbc590caecd595a7ed618b6ae2f16353fcb4cb7e5faa97e5c019211ca915",
+    "axiom_audit.log": "1bef0714e248a047d2705ddc9f679e1813d8d7434e9bbc1503d1a4f2247bb0c4",
+    "upstream_build.log": "f5dea54a5955853600aba9c155147c0c87860221dced8b896e1d76a827783b45",
+    "CollatzParityEvaluator.build.log": "a1c6227f18584182ec43513fb94a7fb656ffeb7dcf5438ffde88d06b4d23a82e",
+    "CollatzRecursiveDependencies.build.log": "1f6dda96504ac3444134755b3f6cef903409fcce75c396e0637567d07e01d3d6",
+    "dependency.CollatzFirstDescent.build.log": "c12052901ecb6cbb16c7c72f606d9843789f4b2956a69c358527e0fd8401b385",
+    "dependency.CollatzArithmetic.build.log": "d1109a45f3b7d0748a65185ec2030e6280dfe9f45ea493dccf721562bd9981f3",
+    "dependency.CollatzAffineSoundness.build.log": "cd6749264edc20501bd9cbe1f33cc1c3b970013ee0dbefda573f37ce5adc5011",
+    "dependency.CollatzAffineTransport.build.log": "389adfd4e68da71cb5f141a8d807ac91656ce54932cd5a278459bd324ebbec95",
+    "dependency.CollatzAffineExamples.build.log": "7bd8de62d2117753deab44a3d959f616b48a7246f88d1c1a232d4a07bb787bf2"
+  },
+  "prior_source_sha256": {
+    "formal/CollatzFirstDescent.lean": "4b971930f568b3e6928a5a1fb4e1023a38d5db9d5be3ad7ac05bc1d191f7232a",
+    "formal/CollatzArithmetic.lean": "40c38da587788204c082ebf442d86a64623c04865e988e29af99f4723d6ab8dc",
+    "formal_cycle3/CollatzAffineSoundness.lean": "62840ff65a4dadbe9cd50fb6e3864c35a268eed6f348574e0dd0c425a05952f0",
+    "formal_cycle3/CollatzAffineTransport.lean": "47cff4109ababe75a73f1c936e014b415eff2ef29eb0608b04a8ea1635fb3994",
+    "formal_cycle3/CollatzAffineExamples.lean": "0eed06181e382f539a67110526aac3105f65ff08841f8dad25098525ff276dd1"
+  },
+  "prior_verification_receipts": {
+    "formal": {
+      "receipt_sha256": "62cd7d56d9a3faa0c1654ac637864a65809665ff9b866d8c697920d982f8269a",
+      "recorded_hashes_preserved": 11
+    },
+    "formal_cycle2": {
+      "receipt_sha256": "a93f24813fbc6294a71fce4662fc6fbc6923b029ffe9180df7f77c4d584d2cff",
+      "recorded_hashes_preserved": 12
+    },
+    "formal_cycle3": {
+      "receipt_sha256": "ede0710665104fb963e2d2a9e270c92c0624910cabea0c88b09d49d81adcd992",
+      "recorded_hashes_preserved": 13
+    }
+  }
+}

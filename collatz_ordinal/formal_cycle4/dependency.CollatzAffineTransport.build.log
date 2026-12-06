@@ -1,0 +1,3 @@
+'CollatzOrdinal.affine_equation_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.composed_affine_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_composed_affine_class_descent' depends on axioms: [propext, Classical.choice, Quot.sound]

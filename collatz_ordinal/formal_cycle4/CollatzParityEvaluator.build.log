@@ -1,0 +1,3 @@
+'CollatzOrdinal.wordAffineHistory_isFunctionFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.parity_word_affine_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.guarded_parity_word_class_descent' depends on axioms: [propext, Classical.choice, Quot.sound]

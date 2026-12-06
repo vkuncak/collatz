@@ -1,0 +1,12 @@
+test_exact_guard_pullback_against_independent_iteration (collatz_ordinal.recursive_dependencies.test_dependencies.RecursiveDependencyTests.test_exact_guard_pullback_against_independent_iteration) ... ok
+test_independent_nested_class_compiler (collatz_ordinal.recursive_dependencies.test_dependencies.RecursiveDependencyTests.test_independent_nested_class_compiler) ... ok
+test_input_derived_recursive_ladder (collatz_ordinal.recursive_dependencies.test_dependencies.RecursiveDependencyTests.test_input_derived_recursive_ladder) ... ok
+test_intersection_and_preserved_source_lower_bound (collatz_ordinal.recursive_dependencies.test_dependencies.RecursiveDependencyTests.test_intersection_and_preserved_source_lower_bound) ... ok
+test_original_target_failures_and_clipping (collatz_ordinal.recursive_dependencies.test_dependencies.RecursiveDependencyTests.test_original_target_failures_and_clipping) ... ok
+test_symbolically_lifted_unbounded_seed_families (collatz_ordinal.recursive_dependencies.test_dependencies.RecursiveDependencyTests.test_symbolically_lifted_unbounded_seed_families) ... ok
+test_typed_dependency_rank_tolerates_growth_and_rejects_cycles (collatz_ordinal.recursive_dependencies.test_dependencies.RecursiveDependencyTests.test_typed_dependency_rank_tolerates_growth_and_rejects_cycles) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.194s
+
+OK

@@ -1,4 +1,11 @@
-# Collatz and ordinals: executed research bundle, cycles 1–3
+# Collatz and ordinals: executed research, cycles 1–4
+
+**Latest checkpoint:** [Cycle 4](CHECKPOINT_CYCLE4.md) proves guarded
+repeated-transfer closure, strict separation of every finite selector tier,
+and internal parity-word soundness. Its combined replay is
+`python3 verify_cycle4.py`. See [research status](RESEARCH_STATUS.md) for the
+active continuation tasks. The overview below preserves the cycle-3 bundle
+instructions; a consolidated report update is in progress.
 
 Date: 6 December 2026.
 

@@ -1,0 +1,21 @@
+[
+  "CollatzParityEvaluator.lean",
+  "CollatzRecursiveDependencies.lean",
+  "CollatzCycle4Audit.lean",
+  "build.sh",
+  "receipt.py",
+  "FORMAL_RESULTS_CYCLE4.md",
+  "verification_receipt.json",
+  "lean_version.txt",
+  "lake_version.txt",
+  "axiom_audit.log",
+  "upstream_build.log",
+  "CollatzParityEvaluator.build.log",
+  "CollatzRecursiveDependencies.build.log",
+  "dependency.CollatzFirstDescent.build.log",
+  "dependency.CollatzArithmetic.build.log",
+  "dependency.CollatzAffineSoundness.build.log",
+  "dependency.CollatzAffineTransport.build.log",
+  "dependency.CollatzAffineExamples.build.log",
+  "PEER_REVIEW_REPEATED_TRANSFER.md"
+]

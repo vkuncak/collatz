@@ -1,0 +1,74 @@
+{
+  "recursive_family_instances": 59,
+  "strict_hierarchy_examples": [
+    {
+      "h": 59,
+      "start_bit_length": 296,
+      "source_calls_before_original_descent": 81,
+      "used_shortcut_steps": 222
+    },
+    {
+      "h": 60,
+      "start_bit_length": 301,
+      "source_calls_before_original_descent": 83,
+      "used_shortcut_steps": 227
+    },
+    {
+      "h": 64,
+      "start_bit_length": 321,
+      "source_calls_before_original_descent": 88,
+      "used_shortcut_steps": 241
+    },
+    {
+      "h": 80,
+      "start_bit_length": 400,
+      "source_calls_before_original_descent": 111,
+      "used_shortcut_steps": 303
+    }
+  ],
+  "seed_endpoints": {
+    "159": 122,
+    "1819": 1067
+  },
+  "reset_prefix_examples": 12,
+  "nested_exact_tier_examples": [
+    {
+      "t": 0,
+      "h": 59,
+      "minimum_successful_tier": 1,
+      "used_shortcut_steps": 222
+    },
+    {
+      "t": 1,
+      "h": 59,
+      "minimum_successful_tier": 2,
+      "used_shortcut_steps": 227
+    },
+    {
+      "t": 2,
+      "h": 59,
+      "minimum_successful_tier": 3,
+      "used_shortcut_steps": 230
+    },
+    {
+      "t": 3,
+      "h": 59,
+      "minimum_successful_tier": 4,
+      "used_shortcut_steps": 233
+    },
+    {
+      "t": 4,
+      "h": 59,
+      "minimum_successful_tier": 5,
+      "used_shortcut_steps": 238
+    },
+    {
+      "t": 3,
+      "h": 64,
+      "minimum_successful_tier": 4,
+      "used_shortcut_steps": 254
+    }
+  ],
+  "family_domain_exact_density": "27055682624684063/53610849964218384384",
+  "output": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/recursive_families/results.json"
+}

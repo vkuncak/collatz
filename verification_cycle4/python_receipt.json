@@ -1,0 +1,183 @@
+{
+  "status": "passed",
+  "python": "3.12.16",
+  "scope": "Cycle-4 exact Python checks and finite replays; internal Lean verification has its own receipt.",
+  "test_groups": 25,
+  "jobs": [
+    {
+      "name": "repeated_transfer_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "collatz_ordinal.repeated_transfer.test_closure"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 10,
+      "log": "verification_cycle4/repeated_transfer_tests.log",
+      "log_sha256": "eee434e5c453f764b6ed88e561c447d8b6528459a6442ab7e9d1e0031509bb70"
+    },
+    {
+      "name": "recursive_family_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "collatz_ordinal.recursive_families.test_families"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 6,
+      "log": "verification_cycle4/recursive_family_tests.log",
+      "log_sha256": "75fcb7e8694090ae1449e266f2e48eac26fcfbabf37be5326692d453ee00d0f9"
+    },
+    {
+      "name": "dependency_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "collatz_ordinal.recursive_dependencies.test_dependencies"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 7,
+      "log": "verification_cycle4/dependency_tests.log",
+      "log_sha256": "1340cc5d6981ae63b0fbd9319a9b1f91ad2d5c0236d2b342be0f645b5af70d93"
+    },
+    {
+      "name": "integration_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "collatz_ordinal.integration_cycle4.test_integrated"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 2,
+      "log": "verification_cycle4/integration_tests.log",
+      "log_sha256": "38d7c6c5154d7306578085d13d61a357f17e441e3e4dd62209989275eacc1210"
+    },
+    {
+      "name": "repeated_transfer_experiments",
+      "arguments": [
+        "-m",
+        "collatz_ordinal.repeated_transfer.experiments"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 0,
+      "log": "verification_cycle4/repeated_transfer_experiments.log",
+      "log_sha256": "c6e2695bea6660bf6676da2c83c9dcb80e4f39dbd6d8ff31c8f11fc1be9ffe8d"
+    },
+    {
+      "name": "recursive_family_experiments",
+      "arguments": [
+        "-m",
+        "collatz_ordinal.recursive_families.experiments"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 0,
+      "log": "verification_cycle4/recursive_family_experiments.log",
+      "log_sha256": "2f1515b0df14013b35c95f48c44b28d6c91260553f5342ad99a2d8637de9009c"
+    },
+    {
+      "name": "dependency_experiments",
+      "arguments": [
+        "-m",
+        "collatz_ordinal.recursive_dependencies.experiments"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 0,
+      "log": "verification_cycle4/dependency_experiments.log",
+      "log_sha256": "c1dacf7189fafe3817d88cdbb4491d30744386c199037ab1d294a2f2141cfb39"
+    },
+    {
+      "name": "integration_experiments",
+      "arguments": [
+        "-m",
+        "collatz_ordinal.integration_cycle4.experiments"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 0,
+      "log": "verification_cycle4/integration_experiments.log",
+      "log_sha256": "d621d9a349ec898e39364fdf8317f2e961df0d867c31bee982fc5eff1d9e0204"
+    }
+  ],
+  "source_sha256": {
+    "collatz_ordinal/arithmetic/certificates.py": "634d2dbfe2430ebcae8d8907fe97821c70654c04576c900088e3063ee6d1747c",
+    "collatz_ordinal/arithmetic/run_experiments.py": "97f109ecd226845fbad88283e2e52ad155b3088931fdb3163f4426101abd1e92",
+    "collatz_ordinal/arithmetic/test_certificates.py": "be81926f465ff5ce8d09489e414d2b8488c465a73107df43b25990dd20e45510",
+    "collatz_ordinal/integration/checkpoint.py": "658ebd16c2e48219a52d9de52804ea3946a7e1b7464510af1f18dfefc388f41b",
+    "collatz_ordinal/integration/test_checkpoint.py": "38bbb7e1922f9fd38470575c0c29ae0b36bffa7cb22c56d288a695152f63e465",
+    "collatz_ordinal/integration_cycle2/__init__.py": "a4faca11b327779e61f37be7481151455c1ae8c3e66bc2f2e6b5c2db769c9a4c",
+    "collatz_ordinal/integration_cycle2/compressed.py": "033731fcca8abf620234e72db40459c32f711da6652bf8423c592d47ef78b9af",
+    "collatz_ordinal/integration_cycle2/experiments.py": "b53c4e5a0022f08ad150444ce0af8e477342b915f3b543055bd055d2e6d45040",
+    "collatz_ordinal/integration_cycle2/test_compressed.py": "efe45fae58011228a33659c36328e69242dd7844b1a41201f7073e14d810468f",
+    "collatz_ordinal/integration_cycle3/__init__.py": "0945d7fa279238a07238b24b083d892755e548e66b866fca15a84b7f7d87a6b5",
+    "collatz_ordinal/integration_cycle3/experiments.py": "1c24474747f87fd70b01567911ebd893ded09fb4f01f0fad95c8adc109aafa98",
+    "collatz_ordinal/integration_cycle3/test_integrated.py": "039a0d09a18cfec3ae10eb74365afb64deb11afbf48381ca43c3bea5b7771e1b",
+    "collatz_ordinal/integration_cycle4/__init__.py": "8981d4e6f488b5a977269de6bda3ffb070cadd9078956f0fbefeab15421d43a9",
+    "collatz_ordinal/integration_cycle4/experiments.py": "82e88421e87a98d15847b85900db7391b038626cf300530d6b46c7577c3c4fc5",
+    "collatz_ordinal/integration_cycle4/test_integrated.py": "f39fb8f638a92eacaac52cdd14b414cb202d02067c099b75002d6c8b7ca9d7cc",
+    "collatz_ordinal/obligations/__init__.py": "842c398f9b2d524add7c1df6d9d905442a57870666e5a88557d49fdcfa11ae22",
+    "collatz_ordinal/obligations/experiments.py": "23129c39e598972e683a0b1dd54e353c1e6bd800fa62f8118cf989b3bcc414c6",
+    "collatz_ordinal/obligations/pumps.py": "1f1fda795e601e23a288882bb8507c53021c2f299b06a790f0b0945e4c3d9031",
+    "collatz_ordinal/obligations/test_pumps.py": "26f15854a6ae5705c35829909a041bd23d05fa7035b02356d19f86e019a2331c",
+    "collatz_ordinal/ordinals/polynomial.py": "d81b5ec9a4cc731e30f5e9ce36497f5f300f8c16ec69da520465cbcce26667c8",
+    "collatz_ordinal/ordinals/test_polynomial.py": "df92b9fea51214d208e93c4bdc641a04893a5cc810eff57523800aaeec188076",
+    "collatz_ordinal/recursive_dependencies/__init__.py": "88141e63e13d793b40e359f8112b7fb753731abf8d4cac3be13e3ac912fc57ef",
+    "collatz_ordinal/recursive_dependencies/dependency.py": "ce877b1dbd90ac2811c561b795612d3fdbbc99b313fe192d74e1eba0ee82f6b7",
+    "collatz_ordinal/recursive_dependencies/experiments.py": "d6c69a2673c33ecd82d49a9e3be255238406baf2c39d1e348164e2e31814e8e1",
+    "collatz_ordinal/recursive_dependencies/guards.py": "7c5c991023ed2e4fe3f2f6a1e23c9d50782b89ade889e5189239ceb971c910fd",
+    "collatz_ordinal/recursive_dependencies/ladder.py": "0c22e4b9b9f761ad71afc9a860b4d1d1644a06a20a2d5e612d43c2495c24e6ee",
+    "collatz_ordinal/recursive_dependencies/test_dependencies.py": "059d0104c2dff91bfcde1c38246edf0e3a8931dd35ac07ece6fe4c0cbffa5a33",
+    "collatz_ordinal/recursive_families/__init__.py": "f621c903f99431c85bec88c4e30a0257dec643b04a55a54c5466b71749740012",
+    "collatz_ordinal/recursive_families/experiments.py": "cfb6149274d7150fa38f89d1a378755c22edb929eaea165314c30e98c485abd2",
+    "collatz_ordinal/recursive_families/families.py": "6fe94a7e5e8d8b18ad7e7f0e46be21df19e22b9cc80c9b934d4d581642c7053d",
+    "collatz_ordinal/recursive_families/test_families.py": "4cdbda83d28827de1d0c31ba681e3f3baa384895df7d96750b349a408cc0fb3f",
+    "collatz_ordinal/repeated_transfer/__init__.py": "0cafba3841f50e4a17b918fe6a084fe0bdf57ae46c57f601b0dafd3a5344172c",
+    "collatz_ordinal/repeated_transfer/closure.py": "6241d9c0668c1b52ea6e30cd376128e2b7b0b8873a1b44be2991791e8dd650ff",
+    "collatz_ordinal/repeated_transfer/experiments.py": "fd9f83d80b640f718f8282b268e1422326f68ec27750f5ba9223b24f22c8e805",
+    "collatz_ordinal/repeated_transfer/test_closure.py": "7d7039da530489103c48aa919694ebad993d2ae1550dc5504437d9ac360b4258",
+    "collatz_ordinal/rewrite_cycle2/__init__.py": "debabfce9dad50214830ec51b95ab96a55b1085ff23c7b13601128f8fbaa5f87",
+    "collatz_ordinal/rewrite_cycle2/quotient.py": "26d8c1d11678c814400583bcfdccca20b5e3f531797253ead650e7cf8527ff9d",
+    "collatz_ordinal/rewrite_cycle2/test_cycle2.py": "9b1ef27d319df508bd9ad973c1bd91f2ce509e647bfd8197e3450edc4811d253",
+    "collatz_ordinal/rewrite_cycle2/window_witnesses.py": "35cb5d694cf0a9d850fac579b1a3d655d061cbb1d000d824d5898276fa6eaaaf",
+    "collatz_ordinal/rewriting/__init__.py": "0117a14af042f506f399540997feaf5b440af654179cc13e647d9b2fb65d3d43",
+    "collatz_ordinal/rewriting/certificate.py": "8df0060fb10c2ddd86590556b09a024b0b1ee4e3c1dbf942214a67fcdf01243d",
+    "collatz_ordinal/rewriting/experiments.py": "f3964f9c22c786f96df3d269f61cde4acfa24dee1c645c4a6e6c93b6e0616c17",
+    "collatz_ordinal/rewriting/rules.py": "b438431900e0a4340dcdddf07c213c325f2fc5508db05b3c4d6f1c8001c09480",
+    "collatz_ordinal/rewriting/test_rewriting.py": "ce278394cbbe8eb06d7c38c1de6b00ece91795ed38f1223ee39657f630cb5f76",
+    "collatz_ordinal/switching_barriers/__init__.py": "c0bace06c5499d1f14e5d89c24728c2d38a339cd1a9d9a7abcc895275bd2f360",
+    "collatz_ordinal/switching_barriers/dictionary.py": "d88cb979451c7b2bc080c70a3e6c680bff50556d607884fe0400d0b5e9b05b02",
+    "collatz_ordinal/switching_barriers/experiments.py": "f512a3ec3e36c005c643213a80762f2bb5bbe46adc98be28997170dfffeb45be",
+    "collatz_ordinal/switching_barriers/test_dictionary.py": "871bfa2d593cf630f0bd26cd2855081c630801f433bc5b6053dbde3a42e7fa86",
+    "collatz_ordinal/switching_families/__init__.py": "4a84a9d099d02a54c20998d60b0e4b7b2251d428714f3b982c8108d67a65df33",
+    "collatz_ordinal/switching_families/experiments.py": "79c323d8ee2cd442f7670b644eb097f04366c9e794d773fe45aa23d055e06acf",
+    "collatz_ordinal/switching_families/families.py": "6b05c93055a014a5151fe73e99615f71d2a1ea843f94d448382819de5988c803",
+    "collatz_ordinal/switching_families/test_families.py": "78bcd717a84c5515df65a6c6e6f645310edc57600a07fbf5c048cc98194d2f0c",
+    "collatz_ordinal/switching_geometry/__init__.py": "10a8ed717040e2f3d9b5ba2f982217e52957d3f14aa1ed3e7d6c2eae27f32053",
+    "collatz_ordinal/switching_geometry/experiments.py": "e40f090d23dc513fa027be1b48f9f1e6f7958a5da7b59baa292a83195db28077",
+    "collatz_ordinal/switching_geometry/geometry.py": "1c0f0bcc56a340ae7b4c302d25d98d91f89f92be9d289af5737dc07b3036308c",
+    "collatz_ordinal/switching_geometry/polynomial_barrier.py": "18d4785a7972377eef597a75da4a71ee99085599406422008b7aeb4e7b9fc384",
+    "collatz_ordinal/switching_geometry/test_geometry.py": "bb98d09d5edb7f90232eba42eff7a995f77a72b73f4882dee8aa04244f00649a",
+    "collatz_ordinal/transport/__init__.py": "7674bd85176420901189e68a9b28586828acbb086c292f8956ec4451dbe8557e",
+    "collatz_ordinal/transport/experiments.py": "569f11c432274efa4e46401269f0a2249b807c55addd3103f3d5fe4532f7bdcb",
+    "collatz_ordinal/transport/test_transport.py": "c37d2433efbc8074dae4e473d9e9d65312b9641a2b425b55869b7a36ea124d3c",
+    "collatz_ordinal/transport/transport.py": "ac5f9a84ab1b24750f0a0c4d770f1791dcdba270299be7cacc2357fe67c9ccd8",
+    "verify_cycle4.py": "3a05e85110b7a830c6564643df973e30dbf02557fbbaaec00382c81ec94b1f5b"
+  },
+  "result_sha256": {
+    "collatz_ordinal/repeated_transfer/results.json": "45eefc3e3b038d8307f0979e53a8f758abfc93951b004135fa74b9fdbb1a13e3",
+    "collatz_ordinal/recursive_families/results.json": "c94f871bbaa420207f02db6588c07a95174f87d35bde5b6fe23426aa7c8f0b01",
+    "collatz_ordinal/recursive_dependencies/results.json": "d2ccbecb728b5e5197153dacc3c0f621da1793e9164c490da3119768263db8f5",
+    "collatz_ordinal/integration_cycle4/results.json": "0375e34f29b1204ab84edc1fdbd2990de01903d3ef50cb280ed1f0f1a08e5d58"
+  },
+  "completed_at_utc": "2026-12-06T12:39:26.702142+00:00"
+}

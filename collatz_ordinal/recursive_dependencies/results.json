@@ -1,0 +1,337 @@
+{
+  "scope": "exact finite witnesses plus separately proved uniform theorems; no orbit-search bound",
+  "seed_lifts": [
+    {
+      "seed": "159",
+      "parameter": 3,
+      "guard": {
+        "depth": 21,
+        "residue": 159,
+        "lower_bound": 159,
+        "least": 159
+      },
+      "steps": 21,
+      "word": "111110111110001010100",
+      "least_endpoint": 122
+    },
+    {
+      "seed": "159",
+      "parameter": 4,
+      "guard": {
+        "depth": 23,
+        "residue": 3145887,
+        "lower_bound": 159,
+        "least": 3145887
+      },
+      "steps": 23,
+      "word": "11111011111000101010100",
+      "least_endpoint": 1793705
+    },
+    {
+      "seed": "159",
+      "parameter": 6,
+      "guard": {
+        "depth": 27,
+        "residue": 99614879,
+        "lower_bound": 159,
+        "least": 99614879
+      },
+      "steps": 27,
+      "word": "111110111110001010101010100",
+      "least_endpoint": 31948790
+    },
+    {
+      "seed": "159",
+      "parameter": 12,
+      "guard": {
+        "depth": 39,
+        "residue": 409530794143,
+        "lower_bound": 159,
+        "least": 409530794143
+      },
+      "steps": 39,
+      "word": "111110111110001010101010101010101010100",
+      "least_endpoint": 23376760988
+    },
+    {
+      "seed": "1819",
+      "parameter": 3,
+      "guard": {
+        "depth": 61,
+        "residue": 1819,
+        "lower_bound": 1819,
+        "least": 1819
+      },
+      "steps": 61,
+      "word": "1101111111111101001111110111001010101101001011011000011010100",
+      "least_endpoint": 1067
+    },
+    {
+      "seed": "1819",
+      "parameter": 4,
+      "guard": {
+        "depth": 63,
+        "residue": 8070450532247930651,
+        "lower_bound": 1819,
+        "least": 8070450532247930651
+      },
+      "steps": 63,
+      "word": "110111111111110100111111011100101010110100101101100001101010100",
+      "least_endpoint": 3545985758891605034
+    },
+    {
+      "seed": "1819",
+      "parameter": 6,
+      "guard": {
+        "depth": 67,
+        "residue": 114139228956077852443,
+        "lower_bound": 1819,
+        "least": 114139228956077852443
+      },
+      "steps": 67,
+      "word": "1101111111111101001111110111001010101101001011011000011010101010100",
+      "least_endpoint": 28209583135468030559
+    },
+    {
+      "seed": "1819",
+      "parameter": 12,
+      "guard": {
+        "depth": 79,
+        "residue": 446451558836432388753179,
+        "lower_bound": 1819,
+        "least": 446451558836432388753179
+      },
+      "steps": 79,
+      "word": "1101111111111101001111110111001010101101001011011000011010101010101010101010100",
+      "least_endpoint": 19638289505559747287156
+    }
+  ],
+  "nested_hierarchy_classes": [
+    {
+      "t": 0,
+      "h": 59,
+      "guard": {
+        "depth": 296,
+        "residue": 122435269437333784923912603280315331576488148882930884035963036421167148156788055394484223,
+        "lower_bound": 33843,
+        "least": 122435269437333784923912603280315331576488148882930884035963036421167148156788055394484223
+      },
+      "steps": 296,
+      "predicted_minimum_tier": 1,
+      "least_endpoint": 2713250615145003336727990199086278212481941460823227399777950086727335584727857094882
+    },
+    {
+      "t": 1,
+      "h": 59,
+      "guard": {
+        "depth": 299,
+        "residue": 108831350610963364376811202915835850290211687895938563587522699041037465028256049239541531,
+        "lower_bound": 30082,
+        "least": 108831350610963364376811202915835850290211687895938563587522699041037465028256049239541531
+      },
+      "steps": 299,
+      "predicted_minimum_tier": 2,
+      "least_endpoint": 2713250615145003336727990199086278212481941460823227399777950086727335584727857094882
+    },
+    {
+      "t": 2,
+      "h": 60,
+      "guard": {
+        "depth": 307,
+        "residue": 121649553560672283620196695793866260124824230719291170915157137226740147188195491594956747003,
+        "lower_bound": 31691,
+        "least": 121649553560672283620196695793866260124824230719291170915157137226740147188195491594956747003
+      },
+      "steps": 307,
+      "predicted_minimum_tier": 3,
+      "least_endpoint": 2878808120286764258358831918601069645109524528374681641675184236415602667993886459814551
+    },
+    {
+      "t": 4,
+      "h": 59,
+      "guard": {
+        "depth": 308,
+        "residue": 440009143711405079101049405375947058479138233584317865356256192000360497965479009765054496763,
+        "lower_bound": 21126,
+        "least": 440009143711405079101049405375947058479138233584317865356256192000360497965479009765054496763
+      },
+      "steps": 308,
+      "predicted_minimum_tier": 5,
+      "least_endpoint": 15619069600017755432891122172925276437049566228951838555820098927802940490906500651113087
+    },
+    {
+      "t": 60,
+      "h": 60,
+      "guard": {
+        "depth": 481,
+        "residue": 1580795248722565028208328617256560988619677140837099136122425110055334667216388000496544392384491077891490691477704112147071210028900272270475259,
+        "lower_bound": 30,
+        "least": 1580795248722565028208328617256560988619677140837099136122425110055334667216388000496544392384491077891490691477704112147071210028900272270475259
+      },
+      "steps": 481,
+      "predicted_minimum_tier": 61,
+      "least_endpoint": 34659646060301150133887676126198564433600050349843966812299259433624587186123338154145750656638837382796552084969521973569629536118625521127142
+    }
+  ],
+  "necessary_tail_calls": [
+    {
+      "h": 6,
+      "least": 751177407,
+      "entry": 4278190081,
+      "checkpoint_after_h_tail_calls": 761425921,
+      "still_above_original_target": true
+    },
+    {
+      "h": 7,
+      "least": 36292179071,
+      "entry": 310042951681,
+      "checkpoint_after_h_tail_calls": 41385738241,
+      "still_above_original_target": true
+    },
+    {
+      "h": 10,
+      "least": 2194941382175743,
+      "entry": 63285690271531009,
+      "checkpoint_after_h_tail_calls": 3563839650004993,
+      "still_above_original_target": true
+    },
+    {
+      "h": 20,
+      "least": 1490116906158104980058362871807,
+      "entry": 2477510635403853075117071023472641,
+      "checkpoint_after_h_tail_calls": 7856711305828642468999609712641,
+      "still_above_original_target": true
+    },
+    {
+      "h": 59,
+      "least": 122435269437333784923912603280315331576488148882930884035963036421167148156788055394484223,
+      "entry": 1500585791385290979025788422569745564878144234727803544660128972129315382406011492843417173852422145,
+      "checkpoint_after_h_tail_calls": 63808034929419291728788664003189139210564685428419609125986585724395948900678040934984712193,
+      "still_above_original_target": true
+    }
+  ],
+  "recursive_ladder_example": {
+    "start": 318767105,
+    "parameter": 12,
+    "odd_unit": 19,
+    "endpoint": 5048690,
+    "trace": [
+      {
+        "source": "10",
+        "before": 318767105,
+        "after": 239075329,
+        "rank_before": 12,
+        "rank_after": 11
+      },
+      {
+        "source": "10",
+        "before": 239075329,
+        "after": 179306497,
+        "rank_before": 11,
+        "rank_after": 10
+      },
+      {
+        "source": "10",
+        "before": 179306497,
+        "after": 134479873,
+        "rank_before": 10,
+        "rank_after": 9
+      },
+      {
+        "source": "10",
+        "before": 134479873,
+        "after": 100859905,
+        "rank_before": 9,
+        "rank_after": 8
+      },
+      {
+        "source": "10",
+        "before": 100859905,
+        "after": 75644929,
+        "rank_before": 8,
+        "rank_after": 7
+      },
+      {
+        "source": "10",
+        "before": 75644929,
+        "after": 56733697,
+        "rank_before": 7,
+        "rank_after": 6
+      },
+      {
+        "source": "10",
+        "before": 56733697,
+        "after": 42550273,
+        "rank_before": 6,
+        "rank_after": 5
+      },
+      {
+        "source": "10",
+        "before": 42550273,
+        "after": 31912705,
+        "rank_before": 5,
+        "rank_after": 4
+      },
+      {
+        "source": "10",
+        "before": 31912705,
+        "after": 23934529,
+        "rank_before": 4,
+        "rank_after": 3
+      },
+      {
+        "source": "10",
+        "before": 23934529,
+        "after": 17950897,
+        "rank_before": 3,
+        "rank_after": 2
+      },
+      {
+        "source": "10",
+        "before": 17950897,
+        "after": 13463173,
+        "rank_before": 2,
+        "rank_after": 1
+      },
+      {
+        "source": "10",
+        "before": 13463173,
+        "after": 10097380,
+        "rank_before": 1,
+        "rank_after": 0
+      },
+      {
+        "source": "0",
+        "before": 10097380,
+        "after": 5048690,
+        "rank_before": 0,
+        "rank_after": null
+      }
+    ]
+  },
+  "symbolic_guard_precision": {
+    "input": 2417851639229258349412511,
+    "input_bit_length": 82,
+    "compiler_depth": 21,
+    "compiler_least": 159,
+    "point_lift_minimum_depth": 82
+  },
+  "original_target_negative_control": {
+    "word": "11101001",
+    "excluded_start": 7,
+    "derived_guard": {
+      "depth": 8,
+      "residue": 7,
+      "lower_bound": 27,
+      "least": 263
+    },
+    "required_input_7_is_rejected": true
+  },
+  "dependency_rank_growth_control": {
+    "resolve_stage": 7,
+    "resolve_argument": 159,
+    "drain_stage": 6,
+    "drain_argument_bit_length": 1001,
+    "rank_decreases": true
+  }
+}

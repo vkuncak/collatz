@@ -1,0 +1,15 @@
+test_all_lifted_guards_survive (collatz_ordinal.repeated_transfer.test_closure.RepeatedTransferTests.test_all_lifted_guards_survive) ... ok
+test_clipping_detects_crossing_inside_a_source (collatz_ordinal.repeated_transfer.test_closure.RepeatedTransferTests.test_clipping_detects_crossing_inside_a_source) ... ok
+test_gaps_and_monotone_inheritance (collatz_ordinal.repeated_transfer.test_closure.RepeatedTransferTests.test_gaps_and_monotone_inheritance) ... ok
+test_invalid_inputs_and_terminal (collatz_ordinal.repeated_transfer.test_closure.RepeatedTransferTests.test_invalid_inputs_and_terminal) ... ok
+test_original_target_and_recursive_examples (collatz_ordinal.repeated_transfer.test_closure.RepeatedTransferTests.test_original_target_and_recursive_examples) ... ok
+test_phase_endpoint_bit_preserves_maximality (collatz_ordinal.repeated_transfer.test_closure.RepeatedTransferTests.test_phase_endpoint_bit_preserves_maximality) ... ok
+test_relative_completeness_finite_witnesses_and_deep_levels (collatz_ordinal.repeated_transfer.test_closure.RepeatedTransferTests.test_relative_completeness_finite_witnesses_and_deep_levels) ... ok
+test_tampered_targets_dependencies_and_guards_are_rejected (collatz_ordinal.repeated_transfer.test_closure.RepeatedTransferTests.test_tampered_targets_dependencies_and_guards_are_rejected) ... ok
+test_typed_dependency_rank_allows_unbounded_resets (collatz_ordinal.repeated_transfer.test_closure.RepeatedTransferTests.test_typed_dependency_rank_allows_unbounded_resets) ... ok
+test_unbounded_ladder_is_not_an_orbit_step_budget (collatz_ordinal.repeated_transfer.test_closure.RepeatedTransferTests.test_unbounded_ladder_is_not_an_orbit_step_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.158s
+
+OK

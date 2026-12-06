@@ -33,10 +33,10 @@
 \newcommand{\C}{C}
 \newcommand{\vTwo}{v_2}
 \DeclareMathOperator{\bitlen}{bitlen}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/6531cdd72e126a87a701e21d67a2466fd5abde71/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/88b54dac1c9619c60c244d29512babdad62b1b58/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{6531cdd72e12}}
+\newcommand{\snapshot}{\texttt{88b54dac1c96}}
 \title{Collatz Descent Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Established results and remaining proof obligations}
@@ -59,12 +59,17 @@ phases and retained-target clipping justify finite ranks for recursive
 calls.  Rational-center shadowing yields a precise dichotomy between
 uniformly bounded and unbounded first-descent lengths in structured
 families, and finite certificate catalogs exclude broad repeated-digit
-families from containing a least counterexample.  An infinite grammar
-obstruction identifies a necessary change to further parser extensions.
-Retained-target rational coordinates, a distinct-odd-state inequality,
-an independently bounded exit from narrow multiplier bands, and an
-obstruction to finite rational-function rankings isolate the
-remaining proof obligations.  Detailed parser and density calculations,
+families from containing a least counterexample.  New common-checkpoint
+certificates reduce further residual classes to strictly smaller inputs.
+Complete one-odd-run inversion and ternary-depth bounds identify limits
+of inverse coverage, including an infinite depth exclusion derived from
+656 explicit first-hit certificates.  Retained-target rational coordinates,
+filtered distinct-state inequalities, and independently bounded exit from
+every fixed positive multiplier band constrain the remaining paths.
+Bounded cumulative multipliers characterize eventual periodicity;
+aperiodic integer paths require unbounded expansion records.  These
+results and the obstruction to finite rational-function rankings isolate
+the remaining proof obligations.  Detailed parser and density calculations,
 abstract ordinal models, rewriting methods, and targeted search records
 are retained in appendices.  Mathematical proofs, exact computations,
 and the existing internal Lean interface are distinguished throughout.
@@ -94,12 +99,14 @@ validation are supplied alongside this document in
 \input{sections/selectors}
 \input{sections/actual_phases}
 \input{sections/structured_families}
+\input{sections/smaller_obligations}
 \input{sections/rational_constraints}
 \input{sections/limits_next_steps}
 
 \appendix
 \input{sections/families_parsers}
 \input{sections/density}
+\input{sections/inverse_density}
 \input{sections/call_ranks}
 \input{sections/ordinal_calibration}
 \input{sections/rewriting_barriers}

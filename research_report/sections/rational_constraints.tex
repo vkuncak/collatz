@@ -4,10 +4,10 @@
 The generator in Section~\ref{rat:section} isolates an image-coverage
 problem.  Forward affine certificates give another exact formulation:
 an integer-admissible rational walk must cross a boundary determined by
-its original target.  A distinctness estimate restricts trajectories
-that fail to cross, while a separate obstruction rules out a fixed
-finite class of rational ranking formulas.  Neither statement establishes
-universal coverage.
+its original target.  Distinctness and arithmetic restrictions force
+quantitative excursions of the cumulative multiplier, while a separate
+obstruction rules out a fixed finite class of rational ranking formulas.
+These results do not establish universal coverage.
 
 \subsection{Normalized coordinates retain the original target}
 
@@ -145,83 +145,312 @@ If $2^k>3^s$, the necessary bound rearranges to
  \label{constraint:count-cutoff}
 \end{equation}
 For a least nonterminating integer with an aperiodic orbit, every prefix
-has distinct states and stays above its original target.  Every prefix
+has distinct states and stays above its original target.  Every nonempty prefix
 must therefore satisfy~\eqref{constraint:integer-bound}.  What remains
 unproved is that every such integer-admissible itinerary must eventually
 violate this necessary condition, or must descend by another criterion.
 An eventual cycle must be addressed separately from an aperiodic orbit.
 \source{collatz_ordinal/rational_bridge/rational_dynamics/REPORT.md}
 
-\subsection{An independently bounded exit from a narrow multiplier band}
-\label{constraint:band-section}
+\subsection{Excluding multiples of three from the comparison product}
+\label{constraint:filtered-section}
 
-A complementary distinctness argument forces departure from a
-specified range of cumulative slopes.  It permits either an upward or
-a downward departure, so it does not itself force original-target
-descent.
+After the first odd step, every subsequent state is coprime to three:
+the odd numerator is one modulo three, and division by two preserves
+nondivisibility by three.  Thus only the initial odd input may be a
+multiple of three.
+
+For odd $N\ge5$, enumerate by $y_0,y_1,\ldots$ the odd integers at
+least $N$ coprime to three, together with $N$ itself if $3\mid N$.
+Explicitly,
+\[
+\begin{array}{c|l}
+N\bmod6&y_i\\\hline
+1&N+6\lfloor i/2\rfloor+4(i\bmod2),\\
+5&N+6\lfloor i/2\rfloor+2(i\bmod2),\\
+3&y_0=N,\quad
+y_i=N+2+6\lfloor(i-1)/2\rfloor+2((i-1)\bmod2)\quad(i\ge1).
+\end{array}
+\]
+Set
+\begin{equation}
+ r_N=\begin{cases}
+ 0,&N\equiv1\pmod6,\\
+ 2,&N\equiv3\pmod6,\\
+ 1,&N\equiv5\pmod6,
+ \end{cases}
+ \qquad L=N-r_N,\qquad d=2L-3>0.
+ \label{constraint:filtered-grid}
+\end{equation}
+The enumeration gives both $y_i\ge N+2i$ and $y_i\ge L+3i$.
+
+\begin{theorem}[Exact filtered product and a ninth-power bound]
+\label{constraint:ninth-power}
+Under the hypotheses of Theorem~\ref{constraint:sixth-power}, with
+$N\ge5$, one has
+\begin{equation}
+ \frac{2^k}{3^s}\le
+ Q_s(N):=\prod_{i=0}^{s-1}\left(1+\frac1{3y_i}\right)
+ \le P_s(N),\qquad Q_s(N)^9<\frac{d+6s}{d}.
+ \label{constraint:filtered-product}
+\end{equation}
+In particular,
+\begin{equation}
+ d\,2^{9k}<(d+6s)3^{9s}.
+ \label{constraint:ninth-integer-bound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The sorted odd input states are termwise at least the $y_i$.
+The product-of-step-ratios argument in
+Theorem~\ref{constraint:sixth-power} therefore gives the first
+inequality.  Since $y_i\ge N+2i$, the exact filtered product is at most
+the unfiltered product $P_s(N)$.
+
+For every real $x>3/2$,
+\[
+ \left(1+\frac1{3x}\right)^9<\frac{2x+3}{2x-3}.
+\]
+Clearing positive denominators proves this by the identity
+\[
+\begin{split}
+ &(2x+3)(3x)^9-(2x-3)(3x+1)^9\\
+ &=19683x^8+113724x^7+122472x^6+71442x^5\\
+ &\quad+26082x^4+6156x^3+918x^2+79x+3>0.
+\end{split}
+\]
+Applying the inequality at $L+3i$ gives the telescoping bound
+\[
+ Q_s(N)^9
+ \le\prod_{i<s}\left(1+\frac1{3(L+3i)}\right)^9
+ <\prod_{i<s}\frac{2L+6i+3}{2L+6i-3}
+ =\frac{d+6s}{d}.
+\]
+Combining the two bounds proves~\eqref{constraint:ninth-integer-bound}.
+\end{proof}
+
+The exact comparison $Q_s(N)\le P_s(N)$ improves or equals the earlier
+product at every finite parameter.  The convenient closed ninth-power
+bound is not uniformly stronger than the closed sixth-power bound for
+small parameters; both tests remain valid.  As in
+Corollary~\ref{constraint:descent-or-repeat}, violation of
+\eqref{constraint:ninth-integer-bound} forces descent or a repeated
+odd input.  The endpoint remains excluded from the distinct-input
+hypothesis, so a primitive cycle at a minimum at least five is allowed.
+
+For $2^k>3^s$, the closed necessary bound is
+\[
+ N<\frac{2r_N+3}{2}
+   +\frac{3s\,3^{9s}}{2^{9k}-3^{9s}}.
+\]
+At $(k,s)=(27,17)$, it permits at most $121,123,125$ in residues
+$1,3,5$ modulo six, respectively; the sixth-power test permitted an odd
+target as large as $131$.  These are restrictions on that count pair,
+not a theorem that every trajectory must realize it.
+\source{collatz_ordinal/retained_target_progress/offset/NOTE.md}
+
+\subsection{Cumulative multiplier records}
+\label{constraint:multiplier-records}
 
 Use the unrestricted odd accelerated orbit
-$X_{j+1}=(3X_j+1)/2^{e_j}$, $e_j=\vTwo(3X_j+1)\ge1$, starting at the
-positive odd integer $X_0=N$.  Put
+$X_{j+1}=U(X_j)=(3X_j+1)/2^{e_j}$, $e_j=\vTwo(3X_j+1)\ge1$, starting at the
+positive odd integer $X_0=N$, and including $U(1)=1$.  Put
 \[
  A_j=\frac{3^j}{2^{E_j}},\qquad
  E_j=\sum_{i<j}e_i,\qquad A_0=1.
 \]
-The exact accumulated map is
+The exact accumulated map has two useful forms:
 \begin{equation}
- X_j=A_j\left(N+\frac13\sum_{i<j}\frac1{A_i}\right).
+ X_j=A_j\left(N+\frac13\sum_{i<j}\frac1{A_i}\right)
+     =N A_j\prod_{i<j}\left(1+\frac1{3X_i}\right).
  \label{constraint:odd-coordinate}
 \end{equation}
-At these checkpoints, $A_j$ is the reciprocal of $\rho$.
+At these checkpoints, $A_j=1/\rho_j$.  Write
+$M_t=\max_{0\le j<t}A_j$ for the running maximum.
 
-\begin{theorem}[Finite multiplier-band exit]
-\label{constraint:band-exit}
-Fix rational numbers $0<m\le1\le M$ with $R=M/m<6$.  Every positive
-odd integer orbit has $A_j\notin[m,M]$ at some positive index bounded
-independently by $J=T+q$, where
-\begin{align*}
- T&=\left\lfloor\frac{3(MN-1)}{6-R}\right\rfloor+2,\\
- B&=\left\lfloor MN+\frac R3(T-1)\right\rfloor,\qquad
- q=\lfloor3B(R-1)\rfloor+1.
-\end{align*}
-For a stopped orbit, it either reaches one or exits this band by the
-same bound.
+\begin{theorem}[Expansion records forced by distinct integer states]
+\label{constraint:multiplier-record-bound}
+Let $N\ge3$ be odd, and suppose the first $t\ge2$ odd states are
+distinct and avoid one.  Then
+\begin{equation}
+ 5\,3^9(3t-2)^9
+ \le(3N+1)^9(6t-7)M_t^9.
+ \label{constraint:global-record-bound}
+\end{equation}
+If additionally $N\ge5$ and all these states remain at least $N$,
+use $L,d$ from~\eqref{constraint:filtered-grid} and put
+$Y=L+3(t-1)$.  The sharper retained-target bound is
+\begin{equation}
+ dY^9<N^9M_t^9\bigl(d+6(t-1)\bigr).
+ \label{constraint:target-record-bound}
+\end{equation}
 \end{theorem}
 \begin{proof}
-While $A_0,\ldots,A_{t-1}$ lie in the band,
-\eqref{constraint:odd-coordinate} gives
-$X_j\le MN+Rj/3$.  If these $t$ positive odd states are distinct, their
-maximum is at least $2t-1$, so
+For the global bound, all postinitial states are at least five and
+coprime to three.  Their sorted values are bounded below by
+$4,7,10,\ldots$.  Separating the initial factor in the product of
+\eqref{constraint:odd-coordinate} and telescoping the ninth-power
+inequality on this grid gives, for $j\ge1$,
 \[
- (6-R)(t-1)\le3(MN-1).
+ \left(\prod_{i<j}\left(1+\frac1{3X_i}\right)\right)^9
+ \le\left(\frac{3N+1}{3N}\right)^9\frac{6j-1}{5}.
 \]
-Thus band residence through the first $T$ states forces a repetition
-$X_u=X_v$, $0\le u<v<T$.  This is a positive cycle of period
-$p=v-u$, whose states are at most $B$.  Its multiplier satisfies
+The case $j=1$ is equality.  Hence every $X_j$, $1\le j<t$, obeys
 \[
- \gamma=\frac{A_v}{A_u}
- =\prod_{i=u}^{v-1}\left(1+\frac1{3X_i}\right)^{-1}
+ X_j^9\le
+ M_t^9\frac{(3N+1)^9(6t-7)}{5\,3^9}.
+\]
+This also bounds $X_0=N$, because $M_t\ge1$ and $(6t-7)/5\ge1$.
+Among the $t-1$ postinitial states, the maximum is at least
+$4+3(t-2)=3t-2$.  This proves~\eqref{constraint:global-record-bound}.
+
+For the retained-target bound, the maximum of the $t$ states is at
+least $Y$.  Since $Y>N$ for $t\ge2$, that maximum occurs at an index
+$j\ge1$.  The same product argument now uses the grid $L+3i$, yielding
+\[
+ X_j^9<N^9 A_j^9\frac{d+6j}{d}
+ \le N^9 M_t^9\frac{d+6(t-1)}d.
+\]
+This proves the strict inequality~\eqref{constraint:target-record-bound}.
+\end{proof}
+
+Consequently an aperiodic positive integer orbit must satisfy
+\[
+ M_t\ge\frac{3t-2}{3N+1}
+          \left(\frac{5\,3^9}{6t-7}\right)^{1/9}
+ \quad(t\ge2).
+\]
+The right side grows as a positive constant times $t^{8/9}$.  If the
+orbit also never descends below an odd original target $N\ge5$, then
+\[
+ M_t>\frac{N-r_N+3(t-1)}N
+       \left(\frac d{d+6(t-1)}\right)^{1/9},\qquad
+ A_j>\left(\frac d{d+6j}\right)^{1/9}\quad(j\ge1).
+\]
+The first inequality forces increasingly large expansion records; the
+second bounds contraction at every checkpoint while the target remains
+unmet.  Neither asserts monotonicity of $A_j$ or a comparable growing
+lower bound for every individual multiplier.  A convenient exact
+upper-cap consequence of~\eqref{constraint:global-record-bound} is
+\[
+ 1280\,3^8t^8<(3N+1)^9 M_t^9\quad(t\ge2),
+\]
+using $3t-2\ge2t$ and $6t-7<6t$.
+\source{collatz_ordinal/retained_target_progress/offset/NOTE.md}
+
+\subsection{An independently bounded exit from any fixed multiplier band}
+\label{constraint:band-section}
+
+An upper multiplier cap alone limits the number of distinct integer
+states.  This gives a finite exit from every fixed positive band, with
+no restriction on the ratio of its boundaries.
+
+\begin{theorem}[Finite upper-cap alternative and multiplier-band exit]
+\label{constraint:band-exit}
+Let $N$ be a positive odd integer and fix rational numbers
+$0<m\le1\le M$.  Set $R=M/m$ and define exact integers
+\begin{align}
+ T&=\left\lfloor\left(\frac{(MN)^6}{64}\right)^{1/5}\right\rfloor+1,
+ &B&=\left\lfloor\bigl((MN)^6T\bigr)^{1/6}\right\rfloor,
+ \label{constraint:band-root-bounds}\\
+ q&=\lfloor3B(R-1)\rfloor+1,
+ &J&=T+q.\nonumber
+\end{align}
+Among the first $T$ odd states, the orbit reaches one, repeats an odd
+state, or has $A_j>M$.  Furthermore some $1\le j<J$ satisfies
+$A_j\notin[m,M]$.  For stopped execution, it reaches one or exits the
+band before $J$.
+\end{theorem}
+\begin{proof}
+Suppose the first $t$ odd states are distinct and avoid one.  Their
+sorted values are at least $3,5,7,\ldots$.  The sixth-power product
+argument, now with lower state bound three, gives
+\[
+ \left(\prod_{i<j}\left(1+\frac1{3X_i}\right)\right)^6\le j+1
+ \quad(0\le j<t).
+\]
+If all $A_j\le M$, then $X_j^6\le(MN)^6t$.  Their maximum is at least
+$2t+1$, so
+\[
+ (2t+1)^6\le(MN)^6t.
+\]
+The definition of $T$ gives $64T^5>(MN)^6$, which contradicts this
+inequality at $t=T$.  This proves the upper-cap alternative, including
+$N=1$, where terminal arrival occurs at index zero.
+
+Assume now that all of the first $T$ multipliers lie in the band.
+If one is reached at an index $u<T$, use its period-one cycle and put $p=1$.
+Otherwise choose the first repeated state $X_u=X_v$ with
+$0\le u<v<T$ and put $p=v-u$.  The distinct preceding states are
+at least three, so the same product bound places every state on this
+cycle at most $MN T^{1/6}$, hence at most $B$.  The terminal cycle
+also has this bound because $B\ge1$.
+
+For either cycle, its multiplier obeys
+\[
+ 0<\gamma=
+ \prod_{i=u}^{u+p-1}\left(1+\frac1{3X_i}\right)^{-1}
  \le\left(1+\frac1{3B}\right)^{-p}<1.
 \]
 Take $r=\lceil q/p\rceil$.  Since $rp\ge q>3B(R-1)$, Bernoulli's
 inequality gives
 \[
- A_{u+rp}\le
- \frac{M}{(1+1/(3B))^{rp}}
+ A_{u+rp}=A_u\gamma^r
+ \le\frac{M}{(1+1/(3B))^{rp}}
  \le\frac{M}{1+rp/(3B)}<m.
 \]
-Moreover $u+rp\le q+v-1<J$, proving the bound.  This argument includes
-hypothetical positive cycles and does not assume their nonexistence.
+For a first repetition, $u+rp\le q+v-1\le q+T-2<J$.
+For the terminal cycle, $p=1$ and $u+q<J$ as well.  An earlier upper
+or lower exit already suffices.  No nonexistence assumption about
+positive cycles has been used.
 \end{proof}
 
-For example, the band $[1,3]$ has the bound $J=39N+2$ odd steps.
-If the distinct states also stay above $N$, odd-integer spacing improves
-the intermediate estimate to
-$(6-R)(t-1)\le3N(M-1)$.  The theorem forces a finite excursion from a
-narrow critical band.  It does not control the direction of that
-excursion or the accumulated offset, and does not exclude residence
-in successively wider bands.
+The roots in~\eqref{constraint:band-root-bounds} can be computed by
+integer bisection after flooring their rational radicands.  The theorem
+supplies a finite upper-cap test and a finite band-exit bound, not a
+general descent test.
+\source{collatz_ordinal/retained_target_progress/bands/NOTE.md}
+
+\begin{corollary}[Bounded cumulative multipliers characterize periodicity]
+\label{constraint:multiplier-periodicity}
+For a positive odd integer orbit, the following are equivalent:
+the orbit is eventually periodic; the sequence $A_j$ is bounded above;
+and $A_j\to0$.
+\end{corollary}
+\begin{proof}
+If the multipliers have a finite upper bound, choose a rational
+$M\ge1$ above it.  The upper-cap alternative in
+Theorem~\ref{constraint:band-exit} then forces a visit to one or a
+repeated state, hence eventual periodicity.  On any positive periodic
+tail, the product identity gives a period multiplier $0<\gamma<1$.
+At each of its finitely many positions, successive visits multiply
+$A_j$ by $\gamma$, so the entire sequence tends to zero.  Convergence
+to zero in turn implies boundedness after adjoining the finite initial
+segment.
+\end{proof}
+
+This equivalence permits hypothetical nontrivial positive cycles; it
+does not identify the eventual cycle with the cycle through one.  Its
+aperiodic alternative is an unbounded running multiplier maximum,
+quantified by Theorem~\ref{constraint:multiplier-record-bound}.
+\source{collatz_ordinal/retained_target_progress/bands/NOTE.md}
+
+For the particular band $[1,3]$, the useful linear bound
+$J=39N+2$ remains a valid alternative.  Indeed,
+\eqref{constraint:odd-coordinate} gives $X_j\le3N+j$ while the
+multipliers remain in that band.  Among $T=3N+1$ distinct positive
+odd states the maximum would be at least $6N+1$, whereas the displayed
+upper bound is $6N$.  A repetition therefore occurs, and the cycle
+argument with $B=6N$ and $q=36N+1$ gives the stated bound.
 \source{collatz_ordinal/coverage_continuation/bands/NOTE.md}
+
+Neither the general band theorem nor the record inequalities control
+the direction of an exit or guarantee that a downward exit overcomes
+the accumulated offset.  An aperiodic surviving path must leave every
+fixed band and achieve increasingly large expansion records; these
+necessary properties still allow visits to successively wider bands.
+Original-target descent remains the strict boundary condition
+\eqref{constraint:target}.
 
 \subsection{An obstruction to finite residue-dependent rational ranks}
 

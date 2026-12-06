@@ -3,7 +3,7 @@
 The report is organized around established results and their dependencies,
 including the structured counterexample search and rational reformulation.
 The current supporting research snapshot is
-[6531cdd72e126a87a701e21d67a2466fd5abde71](https://github.com/vkuncak/collatz/commit/6531cdd72e126a87a701e21d67a2466fd5abde71),
+[88b54dac1c9619c60c244d29512babdad62b1b58](https://github.com/vkuncak/collatz/commit/88b54dac1c9619c60c244d29512babdad62b1b58),
 dated 6 December 2026.
 
 **Read the report:** [collatz_ordinal_report.pdf](collatz_ordinal_report.pdf).
@@ -20,8 +20,12 @@ and bibliography in [references.bib](references.bib).
 5. Actual maximal phases, retained-target clipping, and the natural rank
    needed for their recursive calls, with a complete finite-budget phase verifier.
 6. Rational-center transfer, uniformly certified digit families, and the
-   infinite maximal-phase obstruction to the old grammar and complete-tail classifications.
-7. Rational target coordinates, the distinct-odd-state inequality, finite multiplier-band exit, and
+   infinite maximal-phase obstruction to the old grammar, complete-tail
+   classifications, new smaller coalescing obligations, exact inverse-depth limits,
+   and a complete restricted search for initial-checkpoint mergers.
+7. Rational target coordinates, filtered distinct-state inequalities,
+   expansion records, arbitrary-ratio multiplier-band exit, the equivalence
+   between bounded cumulative multipliers and eventual periodicity, and
    the obstruction to finite rational-function ranking formulas.
 8. Exact remaining proof obligations and the resulting research direction.
 
@@ -39,6 +43,16 @@ generator is total and its positive integer image is exactly the
 terminating basin; universal coverage of the positive integers remains
 unproved. The proposed repeated-tail grammar is explicitly limited by an
 infinite family requiring a maximal 1100 phase before its next tail.
+
+The new common-checkpoint rules exclude further infinite classes from
+containing a least nonterminating input, using a strictly smaller source.
+Their full one-phase inverse template is still incomplete. Ternary
+congruences force growing odd depth even for unrestricted inverse words;
+the strengthened bound uses 656 explicitly stored first-hit paths as
+finite proof dependencies. For a Mersenne initial odd run, a proved logarithmic
+checkpoint window yields a complete linear-candidate scan for one-phase
+mergers; the eight recorded residual scans are explicitly finite results. Multiplier-band exit and increasing expansion
+records constrain possible counterexamples but do not force descent.
 
 Selected inputs with millions of digits were proved convergent by exact
 computation. The complete recorded local interval remains 2 through
@@ -74,7 +88,7 @@ receipt hashes. [check_sources.py](check_sources.py) also validates the
 establishes integrity, not theorem correctness or program refinement.
 
 [REVIEW.md](REVIEW.md) preserves the original manuscript review and records
-the established-results reorganization review.
+the established-results reorganization and retained-target continuation reviews.
 [dependency_review.md](dependency_review.md) explains the allocation.
 [report_validation.json](report_validation.json) records the actual build,
 reference checks, source integrity, and PDF inspection.
@@ -85,5 +99,6 @@ See [the formal instructions](../collatz_ordinal/formal_cycle11/FORMAL_RESULTS_C
 The ambient set-theory assumptions and remaining implementation-refinement
 gap are stated in the evidence appendix.
 
-The report is maintained on research/structured-counterexample-search.
+The report is maintained from main; the current continuation is on
+research/retained-target-progress.
 Its source reorganization does not alter the frozen research receipts.

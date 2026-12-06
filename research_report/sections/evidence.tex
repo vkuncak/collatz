@@ -121,6 +121,59 @@ declaration or contiguous verified interval is asserted.
 \source{collatz_ordinal/coverage_continuation/independent_verification.json}
 \source{collatz_ordinal/coverage_continuation/proof_review.json}
 
+\subsection{Retained-target and smaller-obligation evidence}
+
+The retained-target component contains separate paper proofs and exact
+records for the complete one-odd-run inverse algorithm, symbolic
+coalescing classes, arbitrary ancestor-depth bounds, filtered
+distinct-state inequalities, and arbitrary-ratio multiplier-band exit.
+The inverse algorithm was compared with elementary enumeration from
+every smaller odd source for all $2047$ odd targets through $4095$.
+Its exact residue certificate covers the first sixteen odd parameters
+through $b=31$, with an explicit bound on the uncomputed density tail.
+
+The center checks include $895$ literal complete-phase replays,
+$438$ base-modulus residual lifts, symbolic verification of the large
+new guards, and $64$ complete successor phases.  The offset checker
+verifies the ninth-power polynomial, $3168$ filtered products,
+$10157$ no-descent shortcut prefixes, and $10862$ global multiplier
+record bounds.  The band records include twelve arbitrary-ratio
+and ten retained-target band cases, with exact integer-root checks.
+These are different, potentially overlapping kinds of controls.
+
+The complete forward-checkpoint scan exhausts $8606$ candidate pairs
+for the eight residual exponents $L=2\cdot3^r+1$, $1\le r\le8$,
+and finds no smaller one-phase merger at any initial odd checkpoint.
+The largest input has $13123$ bits.  Controls compare the scan with
+elementary iteration from every smaller odd source for $2\le L\le12$,
+and with a rectangular parameter enumeration at $L=53$, where an
+actual smaller merger is found.  These finite exclusions do not
+extend to all $r$ or to later forward checkpoints.
+
+The finite dependency of Theorem~\ref{smaller:certified-depth} is
+stored in full: $656$ first-hit parity words, totaling $24137$
+shortcut steps and $11863$ odd steps.  Each is replayed from its
+declared integer and rejected if it continues after an earlier
+arrival at one.  The sixteen threshold rows use exact rational
+inequalities.  This finite dependency supports an infinite theorem;
+it does not enlarge the earlier contiguous verification interval.
+
+A root checker imports no component implementation.  It independently
+replays all $656$ first-hit words, recomputes all sixteen thresholds,
+reconstructs the sixteen inverse residue classes and their density
+interval, checks the large merger guards and all $438$ residual
+lifts, recomputes all $8606$ forward-window candidates by direct
+comparison with the original input, and replays all twenty-two band
+records.  Separate agent
+reviews checked the universal mathematical arguments and their
+precise scopes.  None of this adds a Lean declaration or a proof
+of universal coverage.
+\source{collatz_ordinal/retained_target_progress/REPORT.md}
+\source{collatz_ordinal/retained_target_progress/independent_verification.json}
+\source{collatz_ordinal/retained_target_progress/proof_review.json}
+\source{collatz_ordinal/retained_target_progress/ancestry/receipt.json}
+\source{collatz_ordinal/retained_target_progress/generator/window_receipt.json}
+
 \subsection{What is and is not formalized}
 
 The formal environment is Lean 4.36.0 with the pinned

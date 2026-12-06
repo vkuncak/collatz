@@ -1,3 +1,45 @@
+# Dependency update for retained-target proof progress
+
+Date: 6 December 2026. Research snapshot:
+`88b54dac1c9619c60c244d29512babdad62b1b58`.
+
+The current dependency chain is exact affine arithmetic, independently
+sound constructions, concrete smaller-input certificates, and the still
+unproved universal coverage of those certificates. The new work preserves
+this established-results organization.
+
+| New material | Placement and mathematical role |
+|---|---|
+| Common-checkpoint induction and explicit residual-family reductions | Main structured-family section; these are actual smaller proof obligations. Their comparison uses the original input. |
+| Exact one-odd-run inversion and the explicit residual family | Main structured-family section; these prove both completeness of a targeted method and its precise limitation. |
+| Mersenne initial-checkpoint window | Main structured-family section; it identifies which later checkpoints can use that method. The finite eight-input exclusion remains labeled as finite evidence. |
+| General ternary ancestry depth and finite-certificate strengthening | Main structured-family section; arbitrary inverse words are allowed. The 656 stored first-hit paths are explicit dependencies of the strengthened infinite theorem. |
+| Full inverse target/exponent density calculation | Density appendix, with main-text summary. It quantifies the template gap but is not a prerequisite for the concrete reductions or explicit residual theorem. |
+| Filtered ninth-power inequality and running multiplier records | Main rational-constraints section; the exact comparison product uses integer spacing and the absence of multiples of three after an odd step. |
+| Arbitrary positive band exit and periodicity equivalence | Main rational-constraints section; they separate the aperiodic and periodic possibilities without excluding either universally. |
+| Exact finite receipts and cross-reviews | Evidence appendix and component files; no change to historical formalization totals. |
+
+The next proof obligation is universal reduction to a smaller input, by
+an original-target descent or common checkpoint. For the explicit residual
+family, simply extending one inverse phase is insufficient. Later forward
+checkpoints and several inverse odd runs are the remaining constructive
+routes considered here. The multiplier record bound needs additional
+ordered arithmetic to control the accumulated offset and force such a
+reduction; its comparison-product exponent is already optimal under only
+the stated spacing assumptions.
+
+All four equivalent formulations of the remaining task are stated together:
+first descent, positive-integer image coverage of the rational generator,
+original-target crossing in normalized coordinates, and a strictly smaller
+common-checkpoint source. Neither a bounded algorithm nor a finite union
+of new certificates supplies their universal quantifier.
+
+The earlier audit below is preserved as a historical allocation record;
+its references to the former combined hierarchy file and earlier source
+pins describe the manuscript at that time.
+
+---
+
 # Dependency review for the established-results reorganization
 
 Date: 6 December 2026. This is an editorial audit, not a modification of the

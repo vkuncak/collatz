@@ -1,0 +1,11 @@
+test_density_of_disjoint_repeated_three_subfamily (collatz_ordinal.adaptive_families.test_families.AdaptiveFamilyTests.test_density_of_disjoint_repeated_three_subfamily) ... ok
+test_entire_reset_index_family_has_the_proved_obstruction (collatz_ordinal.adaptive_families.test_families.AdaptiveFamilyTests.test_entire_reset_index_family_has_the_proved_obstruction) ... ok
+test_exact_budget_and_independent_symbolic_cost_bound (collatz_ordinal.adaptive_families.test_families.AdaptiveFamilyTests.test_exact_budget_and_independent_symbolic_cost_bound) ... ok
+test_exact_tiers_beyond_repeated_110 (collatz_ordinal.adaptive_families.test_families.AdaptiveFamilyTests.test_exact_tiers_beyond_repeated_110) ... ok
+test_guard_target_and_tier_tampering_rejected (collatz_ordinal.adaptive_families.test_families.AdaptiveFamilyTests.test_guard_target_and_tier_tampering_rejected) ... ok
+test_uniform_variable_phases_and_independent_orbit_replay (collatz_ordinal.adaptive_families.test_families.AdaptiveFamilyTests.test_uniform_variable_phases_and_independent_orbit_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.349s
+
+OK

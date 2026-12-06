@@ -1,11 +1,14 @@
-# Collatz and ordinals: executed research, cycles 1–4
+# Collatz and ordinals: executed research, cycles 1–5
 
-**Latest checkpoint:** [Cycle 4](CHECKPOINT_CYCLE4.md) proves guarded
-repeated-transfer closure, strict separation of every finite selector tier,
-and internal parity-word soundness. Its combined replay is
-`python3 verify_cycle4.py`. See [research status](RESEARCH_STATUS.md) for the
-active continuation tasks. The overview below preserves the cycle-3 bundle
-instructions; a consolidated report update is in progress.
+**Latest checkpoint:** [Cycle 5](CHECKPOINT_CYCLE5.md) adds an independently
+total adaptive grammar parser, input-derived successful tiers, compressed
+proof programs, and kernel-checked parity guards and descent throughout
+dyadic progressions. Its combined Python replay is `python3 verify_cycle5.py`.
+The [cycle-4 checkpoint](CHECKPOINT_CYCLE4.md) contains the repeated-transfer
+hierarchy and its strict separation theorem. See [research status](RESEARCH_STATUS.md)
+for active continuation tasks. The overview below preserves the cycle-3
+bundle instructions; the checkpoint reports contain the newer results while
+the next consolidated report is prepared.
 
 Date: 6 December 2026.
 

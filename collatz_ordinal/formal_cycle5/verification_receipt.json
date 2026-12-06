@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-06T12:40:27.289061+00:00",
+  "upstream_repository": "https://github.com/vkuncak/jech-formal",
+  "upstream_revision": "d1e620e5f5ba43c73579f1689542a2fde6886944",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "public_declarations_audited": 22,
+  "theorems": 21,
+  "definitions": 1,
+  "representation_roots_checked": 22,
+  "representation_exclusions": [
+    "Nat",
+    "Int",
+    "Rat",
+    "List",
+    "Fin",
+    "Quotient",
+    "ConLeche.SetTheory.vnat"
+  ],
+  "kernel_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ambient_hypothesis": "Explicit [ConLeche.SetTheory V]; inherited upstream bootstrap assumptions remain in force.",
+  "commands": [
+    "lake build",
+    "lake env lean (six prior and two new modules, warnings as errors)",
+    "lake env lean CollatzCycle5Audit.lean"
+  ],
+  "formalized": [
+    "Internal half and parity stability under addition of an even increment",
+    "Exact one-step dyadic lift formulas for both shortcut branches",
+    "Finite iteration consumes dyadic depth j+d to d while preserving a nonnegative internal lift",
+    "All actual prefix parities at indices i<d agree on the progression m+2^d*t",
+    "A representative's guarded length-k word transfers to every lift when k<=d",
+    "Actual finite-word affine equation and strict class-wide descent on that progression",
+    "Equivalence between a guarded representative's strict threshold and its actual finite descent",
+    "Any known finite descent extends to all sufficiently deep dyadic lifts"
+  ],
+  "not_formalized": [
+    "Normalized modulo/remainder syntax and its exact equivalence to a progression above a cutoff",
+    "Construction of the least eligible residue representative from encoded depth/residue/lower-bound data",
+    "The complete executable certificate record and acceptance predicate",
+    "A verified executable implementation or extraction of the internal graphs",
+    "The concrete Python selector hierarchy and its universal coverage",
+    "Universal Collatz termination"
+  ],
+  "sha256": {
+    "CollatzDyadicArithmetic.lean": "54765e4a7e7de860f598e663e74723b271eb1a693db8dc80acd0e4a494fdc2c3",
+    "CollatzDyadicProgressions.lean": "f43a1d7330c361f21c232f972e3b057b9c539ff307bb514717943a3108fa4534",
+    "CollatzCycle5Audit.lean": "5e00fc09b6f81db88eb39691aeb8e76b18837f603f797242abe634f233fd815f",
+    "build.sh": "7d2a757684ebbf0c9670038fb10424aa47b841dd36f25adac2e720750360acc7",
+    "receipt.py": "d02681cd2d2f3bd40a7c67845e18a1cd3b99a8b7ec3014c2beb19800b9bd6db4",
+    "axiom_audit.log": "c200577aa1d9d20de42901368742292a01f69cb51996ee5f53ed0c6213fa7a05",
+    "upstream_build.log": "2065cfc13f5e02cf349ede091a8416b450b8b3e10c294dcbc732fa638435e7a8",
+    "CollatzDyadicArithmetic.build.log": "8b65ed81af9c531192e616703a64c010b314d2abc0dbbccab670095962f8f7fa",
+    "CollatzDyadicProgressions.build.log": "74478d7f02cccc4a65bb1ef0b8652887de1fb934398b5d57d94c5e3b71236691",
+    "dependency.CollatzFirstDescent.build.log": "c12052901ecb6cbb16c7c72f606d9843789f4b2956a69c358527e0fd8401b385",
+    "dependency.CollatzArithmetic.build.log": "d1109a45f3b7d0748a65185ec2030e6280dfe9f45ea493dccf721562bd9981f3",
+    "dependency.CollatzAffineSoundness.build.log": "cd6749264edc20501bd9cbe1f33cc1c3b970013ee0dbefda573f37ce5adc5011",
+    "dependency.CollatzAffineTransport.build.log": "389adfd4e68da71cb5f141a8d807ac91656ce54932cd5a278459bd324ebbec95",
+    "dependency.CollatzAffineExamples.build.log": "7bd8de62d2117753deab44a3d959f616b48a7246f88d1c1a232d4a07bb787bf2",
+    "dependency.CollatzParityEvaluator.build.log": "a1c6227f18584182ec43513fb94a7fb656ffeb7dcf5438ffde88d06b4d23a82e"
+  },
+  "prior_source_sha256": {
+    "formal/CollatzFirstDescent.lean": "4b971930f568b3e6928a5a1fb4e1023a38d5db9d5be3ad7ac05bc1d191f7232a",
+    "formal/CollatzArithmetic.lean": "40c38da587788204c082ebf442d86a64623c04865e988e29af99f4723d6ab8dc",
+    "formal_cycle3/CollatzAffineSoundness.lean": "62840ff65a4dadbe9cd50fb6e3864c35a268eed6f348574e0dd0c425a05952f0",
+    "formal_cycle3/CollatzAffineTransport.lean": "47cff4109ababe75a73f1c936e014b415eff2ef29eb0608b04a8ea1635fb3994",
+    "formal_cycle3/CollatzAffineExamples.lean": "0eed06181e382f539a67110526aac3105f65ff08841f8dad25098525ff276dd1",
+    "formal_cycle4/CollatzParityEvaluator.lean": "b4f7e607f1df615b3cfb48157f53ec0576622ad0042b22e58b96c5dc9bb57d1e"
+  },
+  "prior_verification_receipts": {
+    "formal": {
+      "receipt_sha256": "62cd7d56d9a3faa0c1654ac637864a65809665ff9b866d8c697920d982f8269a",
+      "recorded_hashes_preserved": 11
+    },
+    "formal_cycle2": {
+      "receipt_sha256": "a93f24813fbc6294a71fce4662fc6fbc6923b029ffe9180df7f77c4d584d2cff",
+      "recorded_hashes_preserved": 12
+    },
+    "formal_cycle3": {
+      "receipt_sha256": "ede0710665104fb963e2d2a9e270c92c0624910cabea0c88b09d49d81adcd992",
+      "recorded_hashes_preserved": 13
+    },
+    "formal_cycle4": {
+      "receipt_sha256": "44ae40165935701d022c3eea73e5f71deacfb0ca90f6d8456905d14a0cd61359",
+      "recorded_hashes_preserved": 14
+    }
+  }
+}

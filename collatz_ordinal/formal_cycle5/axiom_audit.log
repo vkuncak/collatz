@@ -1,0 +1,29 @@
+'CollatzOrdinal.finite_add_right_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.half_add_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.even_add_two_mul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_add_two_mul_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_add_two_mul_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadic_succ_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.even_add_dyadic_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_dyadic_lift_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.DyadicProgression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_mem_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.iterate_dyadicProgression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_prefix_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_guarded_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_affine_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_firstDescent_on_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.guarded_word_threshold_iff_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_descent_of_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Representation audit passed for 22 roots with the documented bootstrap cuts. Excluded [Nat,
+ Int,
+ Rat,
+ List,
+ Fin,
+ Quotient,
+ ConLeche.SetTheory.vnat].

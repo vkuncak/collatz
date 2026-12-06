@@ -1,0 +1,21 @@
+[
+  "CollatzDyadicArithmetic.lean",
+  "CollatzDyadicProgressions.lean",
+  "CollatzCycle5Audit.lean",
+  "build.sh",
+  "receipt.py",
+  "FORMAL_RESULTS_CYCLE5.md",
+  "verification_receipt.json",
+  "lean_version.txt",
+  "lake_version.txt",
+  "axiom_audit.log",
+  "upstream_build.log",
+  "CollatzDyadicArithmetic.build.log",
+  "CollatzDyadicProgressions.build.log",
+  "dependency.CollatzFirstDescent.build.log",
+  "dependency.CollatzArithmetic.build.log",
+  "dependency.CollatzAffineSoundness.build.log",
+  "dependency.CollatzAffineTransport.build.log",
+  "dependency.CollatzAffineExamples.build.log",
+  "dependency.CollatzParityEvaluator.build.log"
+]

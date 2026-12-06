@@ -1,0 +1,12 @@
+test_compressed_affine_summaries_and_dyadic_guards (collatz_ordinal.adaptive_dependencies.test_adaptive.AdaptiveDependencyTests.test_compressed_affine_summaries_and_dyadic_guards) ... ok
+test_compressed_checker_does_not_expand_repeated_work (collatz_ordinal.adaptive_dependencies.test_adaptive.AdaptiveDependencyTests.test_compressed_checker_does_not_expand_repeated_work) ... ok
+test_explicit_reset_complement_and_preserved_previous_successes (collatz_ordinal.adaptive_dependencies.test_adaptive.AdaptiveDependencyTests.test_explicit_reset_complement_and_preserved_previous_successes) ... ok
+test_new_shapes_and_exact_hierarchy_tiers (collatz_ordinal.adaptive_dependencies.test_adaptive.AdaptiveDependencyTests.test_new_shapes_and_exact_hierarchy_tiers) ... ok
+test_parser_complete_on_general_guarded_phase_lists (collatz_ordinal.adaptive_dependencies.test_adaptive.AdaptiveDependencyTests.test_parser_complete_on_general_guarded_phase_lists) ... ok
+test_parser_totality_bound_on_small_nonmembers (collatz_ordinal.adaptive_dependencies.test_adaptive.AdaptiveDependencyTests.test_parser_totality_bound_on_small_nonmembers) ... ok
+test_program_tampering_and_dependency_cycles_rejected (collatz_ordinal.adaptive_dependencies.test_adaptive.AdaptiveDependencyTests.test_program_tampering_and_dependency_cycles_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.477s
+
+OK

@@ -1,32 +1,45 @@
 # Research checkpoints
 
-This repository records the Collatz and ordinal research program, with
-mathematical proofs, executable evidence, and kernel-checked statements
-explicitly distinguished.
+Completed cycles: **1–5**. The latest complete milestone is
+`CHECKPOINT_CYCLE5.md`, with source, exact experiment output, independent
+review, and verification receipts. `python3 verify_cycle5.py` passed all
+13 new Python test groups; the cycle-5 Lean receipt records 22 audited
+public declarations. Cumulative totals are 104 Python groups and 219 Lean
+declarations. Earlier records and source files are preserved.
 
-The initial checkpoint preserves completed cycles 1–3. Cycle 4 is complete;
-its latest results and precise limits are in `CHECKPOINT_CYCLE4.md` and the
-component reports. The main report and revised plan still preserve the
-cycle-3 overview while the next consolidated update is prepared. Earlier
-reports and exact execution receipts are retained.
-
-The repeated-transfer hierarchy now retains the original input target,
-preserves arithmetic guards, admits local valuation resets, and has an
+The cycle-4 repeated-transfer hierarchy retains the original target,
+preserves arithmetic guards, permits finite valuation resets, and has an
 independently decreasing recursive dependency rank below omega squared.
-It is strictly incomplete at every fixed finite tier. Explicit infinite
-families have input-derived successful tiers; universal coverage is open.
+Every fixed finite tier is strictly incomplete. Cycle 5 supplies a total
+adaptive parser with an input-derived successful tier on a broader,
+explicit variable-phase grammar; it preserves all S_3 successes by fallback.
+Universal coverage remains open.
 
-Cycle 5 is in progress in the active research workspace. Reserved tasks:
+The main report and revised plan currently preserve the cycle-3 overview.
+The latest checkpoint reports are authoritative for cycles 4 and 5. A
+consolidated update will accompany the next verified milestone.
 
-- Broader variable-phase families with directly recoverable successful tiers.
-- A total adaptive grammar parser with a proved input-precision bound.
-- Internal parity stability and descent on dyadic progressions.
+## Active cycle 6 reservations
 
-An hourly continuation task has been configured to resume work from this
-repository after the active run. Completed, reviewed milestones are
-committed and pushed. A continuation should inspect the latest status and
-avoid duplicating work already reserved by an active run.
+The active research session is working in the sibling research workspace.
+To avoid duplication, these tasks are reserved until its next checkpoint:
 
-No checkpoint should be interpreted as a proof of universal Collatz
-termination unless its report explicitly proves universal coverage and
-the required progress premises.
+- Sharpen the variable-phase grammar's terminal threshold from h>=59 to
+  h>=3 using a complete finite suffix-bank exclusion and all other S_0 guards.
+- Implement and independently review the sharpened parser and exact density
+  calculation while preserving the cycle-5 sources.
+- Integrate the now-verified internal call-rank and dependency graphs below
+  omega squared. The formal component has 40 audited new declarations.
+- Publish a consolidated report and revised plan with precise outstanding
+  coverage and implementation-refinement obligations.
+
+An hourly continuation task is configured. A continuation should read the
+latest status, inspect git state, and avoid overlapping an active task.
+Use isolated worktrees if necessary, preserve earlier receipts, and never
+force-push. Use the configured credential helper without reading its
+credential file. Commit and push completed, reviewed milestones.
+
+No checkpoint establishes universal Collatz termination unless it explicitly
+proves universal coverage and all required progress premises. Finite tests,
+a total partial selector, and a decreasing certificate-dependency rank do
+not by themselves prove that every input receives a certificate.

@@ -1,0 +1,42 @@
+{
+  "cycle1_density_partial": "0.8568627488379456290161686",
+  "new_family_increment_partial": "0.04436274883794562901616860",
+  "pumped_increment_partial": "1.980605010551834340058351E-18",
+  "extended_density_partial": "0.9012254976758912600129422",
+  "tail_error_bound": "85819750288489776068067433520417314282649390842281721857/3166189940082864718613269121331309980362851143201109172953918312716374638592",
+  "selector_counts": {
+    "cycle1_structural": 85689,
+    "odd_even_odd": 4437,
+    "pumped_seed": 1,
+    "outside_proved_families": 9872
+  },
+  "first_coverage_gaps": [
+    31,
+    39,
+    47,
+    59,
+    63,
+    71,
+    79,
+    91,
+    103,
+    111,
+    123,
+    127,
+    155,
+    159,
+    167,
+    187,
+    191,
+    199,
+    207,
+    219,
+    223,
+    231,
+    239,
+    251,
+    283
+  ],
+  "checked_disjoint_cylinders": 192,
+  "output": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/transport/results.json"
+}

@@ -1,0 +1,7474 @@
+{
+  "scope": "uniform guarded fixed-tail pullbacks, generic suffix transfer, and one actual phase switch; universal coverage remains open",
+  "structural_selector": "fixed, independently total, nonrecursive downstream grammar; fallback disabled in audit",
+  "direct_subsystem_density": {
+    "scope": "old families plus new direct pullbacks plus finite symbolic suffix closure; excludes the additional actual-phase transfer rule",
+    "h_truncation": 64,
+    "pump_truncation": 64,
+    "stored_cylinders_with_overlaps": 376,
+    "method": "exact least-significant-bit prefix union, NOT addition of overlapping class densities",
+    "cycle2_exact_partial": "834838265998652002087180594168853870081520027985490254121005901338437669692489/926336713898529563388567880069503262826159877325124512315660672063305037119488",
+    "with_pullbacks_exact_partial": "850504266234916776323391139746306251502593929733531843716490080820798153106505/926336713898529563388567880069503262826159877325124512315660672063305037119488",
+    "with_suffixes_exact_partial": "850504364908403943311129327033144648803447233875835308251634692489577872565321/926336713898529563388567880069503262826159877325124512315660672063305037119488",
+    "direct_exact_upper_bound": "5953530554358827603353664137822839603011532740980661817412308799872038074320383/6484356997289706943719975160486522839783119141275871586209624704443135259836416",
+    "tail_bound_on_exact_fraction": "85819750288489776068067433520417314282649390842281721857/3166189940082864718613269121331309980362851143201109172953918312716374638592",
+    "cycle2_rounded_partial": "0.90122549767589126001294220925194122778307371797102",
+    "with_pullbacks_rounded_partial": "0.91813727500395775794251123205853491967782766809750",
+    "direct_rounded_partial": "0.91813738152406614457435112389234109727904589166928",
+    "comparison_warning": "cycle1 finite depth20 sieve already covered15957/16384; this is a structural grammar extension, not an improved finite-sieve record"
+  },
+  "full_selector_finite_audit": {
+    "inclusive_lower": 2,
+    "inclusive_upper": 100000,
+    "fallback_steps": 0,
+    "counts_by_source": {
+      "cycle2_structural": 90127,
+      "suffix_transfer": 12,
+      "pullback_3_mod16": 1285,
+      "phase_transfer": 1407,
+      "pullback_1_mod4": 405,
+      "outside_switching_families": 6763
+    },
+    "first_coverage_gaps": [
+      159,
+      199,
+      231,
+      239,
+      303,
+      327,
+      359,
+      367,
+      411,
+      415,
+      423,
+      447,
+      455,
+      463,
+      487,
+      495,
+      511,
+      543,
+      559,
+      583,
+      603,
+      615,
+      623,
+      639,
+      667,
+      671,
+      679,
+      703,
+      711,
+      743
+    ],
+    "no_density_inference": "only a finite audit is asserted for the full selector including actual-phase transfers"
+  },
+  "pullback_families": [
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 2,
+        "e": 1,
+        "a_residue": 3,
+        "landing_at_least_input": 13
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 5,
+          "residue": 11,
+          "word": "11010",
+          "steps": 5,
+          "odd_steps": 3,
+          "offset": 23,
+          "least": 11,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11",
+            "steps": 2,
+            "odd_steps": 2,
+            "offset": 5
+          },
+          {
+            "word": "0",
+            "steps": 1,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 2,
+        "e": 1,
+        "a_residue": 15,
+        "landing_at_least_input": 67
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 7,
+          "residue": 59,
+          "word": "1101100",
+          "steps": 7,
+          "odd_steps": 4,
+          "offset": 85,
+          "least": 59,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11",
+            "steps": 2,
+            "odd_steps": 2,
+            "offset": 5
+          },
+          {
+            "word": "0",
+            "steps": 1,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 3,
+        "e": 2,
+        "a_residue": 15,
+        "landing_at_least_input": 101
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 7,
+          "residue": 119,
+          "word": "1110010",
+          "steps": 7,
+          "odd_steps": 4,
+          "offset": 89,
+          "least": 119,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111",
+            "steps": 3,
+            "odd_steps": 3,
+            "offset": 19
+          },
+          {
+            "word": "00",
+            "steps": 2,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 3,
+        "e": 1,
+        "a_residue": 5,
+        "landing_at_least_input": 67
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 8,
+          "residue": 39,
+          "word": "11101100",
+          "steps": 8,
+          "odd_steps": 5,
+          "offset": 251,
+          "least": 39,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111",
+            "steps": 3,
+            "odd_steps": 3,
+            "offset": 19
+          },
+          {
+            "word": "0",
+            "steps": 1,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 4,
+        "e": 2,
+        "a_residue": 5,
+        "landing_at_least_input": 101
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 8,
+          "residue": 79,
+          "word": "11110010",
+          "steps": 8,
+          "odd_steps": 5,
+          "offset": 259,
+          "least": 79,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111",
+            "steps": 4,
+            "odd_steps": 4,
+            "offset": 65
+          },
+          {
+            "word": "00",
+            "steps": 2,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 4,
+        "e": 2,
+        "a_residue": 61,
+        "landing_at_least_input": 1235
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 10,
+          "residue": 975,
+          "word": "1111001100",
+          "steps": 10,
+          "odd_steps": 6,
+          "offset": 905,
+          "least": 975,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111",
+            "steps": 4,
+            "odd_steps": 4,
+            "offset": 65
+          },
+          {
+            "word": "00",
+            "steps": 2,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 5,
+        "e": 3,
+        "a_residue": 19,
+        "landing_at_least_input": 577
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 10,
+          "residue": 607,
+          "word": "1111100010",
+          "steps": 10,
+          "odd_steps": 6,
+          "offset": 889,
+          "least": 607,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111",
+            "steps": 5,
+            "odd_steps": 5,
+            "offset": 211
+          },
+          {
+            "word": "000",
+            "steps": 3,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 5,
+        "e": 3,
+        "a_residue": 67,
+        "landing_at_least_input": 2035
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 12,
+          "residue": 2143,
+          "word": "111110001100",
+          "steps": 12,
+          "odd_steps": 7,
+          "offset": 3179,
+          "least": 2143,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111",
+            "steps": 5,
+            "odd_steps": 5,
+            "offset": 211
+          },
+          {
+            "word": "000",
+            "steps": 3,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 6,
+        "e": 4,
+        "a_residue": 57,
+        "landing_at_least_input": 2597
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 12,
+          "residue": 3647,
+          "word": "111111000010",
+          "steps": 12,
+          "odd_steps": 7,
+          "offset": 3019,
+          "least": 3647,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111",
+            "steps": 6,
+            "odd_steps": 6,
+            "offset": 665
+          },
+          {
+            "word": "0000",
+            "steps": 4,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 6,
+        "e": 3,
+        "a_residue": 65,
+        "landing_at_least_input": 5923
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 13,
+          "residue": 4159,
+          "word": "1111110001100",
+          "steps": 13,
+          "odd_steps": 8,
+          "offset": 8545,
+          "least": 4159,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111",
+            "steps": 6,
+            "odd_steps": 6,
+            "offset": 665
+          },
+          {
+            "word": "000",
+            "steps": 3,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 7,
+        "e": 4,
+        "a_residue": 19,
+        "landing_at_least_input": 2597
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 13,
+          "residue": 2431,
+          "word": "1111111000010",
+          "steps": 13,
+          "odd_steps": 8,
+          "offset": 8225,
+          "least": 2431,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111",
+            "steps": 7,
+            "odd_steps": 7,
+            "offset": 2059
+          },
+          {
+            "word": "0000",
+            "steps": 4,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 7,
+        "e": 4,
+        "a_residue": 179,
+        "landing_at_least_input": 24467
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 15,
+          "residue": 22911,
+          "word": "111111100001100",
+          "steps": 15,
+          "odd_steps": 9,
+          "offset": 28771,
+          "least": 22911,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111",
+            "steps": 7,
+            "odd_steps": 7,
+            "offset": 2059
+          },
+          {
+            "word": "0000",
+            "steps": 4,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 8,
+        "e": 5,
+        "a_residue": 1,
+        "landing_at_least_input": 205
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 15,
+          "residue": 255,
+          "word": "111111110000010",
+          "steps": 15,
+          "odd_steps": 9,
+          "offset": 27107,
+          "least": 255,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111",
+            "steps": 8,
+            "odd_steps": 8,
+            "offset": 6305
+          },
+          {
+            "word": "00000",
+            "steps": 5,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 8,
+        "e": 4,
+        "a_residue": 145,
+        "landing_at_least_input": 59459
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 16,
+          "residue": 37119,
+          "word": "1111111100001100",
+          "steps": 16,
+          "odd_steps": 10,
+          "offset": 77225,
+          "least": 37119,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111",
+            "steps": 8,
+            "odd_steps": 8,
+            "offset": 6305
+          },
+          {
+            "word": "0000",
+            "steps": 4,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 9,
+        "e": 5,
+        "a_residue": 43,
+        "landing_at_least_input": 26449
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 16,
+          "residue": 22015,
+          "word": "1111111110000010",
+          "steps": 16,
+          "odd_steps": 10,
+          "offset": 73897,
+          "least": 22015,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111",
+            "steps": 9,
+            "odd_steps": 9,
+            "offset": 19171
+          },
+          {
+            "word": "00000",
+            "steps": 5,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 9,
+        "e": 5,
+        "a_residue": 235,
+        "landing_at_least_input": 144547
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 18,
+          "residue": 120319,
+          "word": "111111111000001100",
+          "steps": 18,
+          "odd_steps": 11,
+          "offset": 254459,
+          "least": 120319,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111",
+            "steps": 9,
+            "odd_steps": 9,
+            "offset": 19171
+          },
+          {
+            "word": "00000",
+            "steps": 5,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 10,
+        "e": 6,
+        "a_residue": 217,
+        "landing_at_least_input": 200213
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 18,
+          "residue": 222207,
+          "word": "111111111100000010",
+          "steps": 18,
+          "odd_steps": 11,
+          "offset": 239611,
+          "least": 222207,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111",
+            "steps": 10,
+            "odd_steps": 10,
+            "offset": 58025
+          },
+          {
+            "word": "000000",
+            "steps": 6,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 10,
+        "e": 6,
+        "a_residue": 89,
+        "landing_at_least_input": 82115
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 20,
+          "residue": 91135,
+          "word": "11111111110000001100",
+          "steps": 20,
+          "odd_steps": 12,
+          "offset": 849905,
+          "least": 91135,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111",
+            "steps": 10,
+            "odd_steps": 10,
+            "offset": 58025
+          },
+          {
+            "word": "000000",
+            "steps": 6,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 11,
+        "e": 7,
+        "a_residue": 179,
+        "landing_at_least_input": 247729
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 20,
+          "residue": 366591,
+          "word": "11111111111000000010",
+          "steps": 20,
+          "odd_steps": 12,
+          "offset": 787441,
+          "least": 366591,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111",
+            "steps": 11,
+            "odd_steps": 11,
+            "offset": 175099
+          },
+          {
+            "word": "0000000",
+            "steps": 7,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 11,
+        "e": 6,
+        "a_residue": 371,
+        "landing_at_least_input": 1026899
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 21,
+          "residue": 759807,
+          "word": "111111111110000001100",
+          "steps": 21,
+          "odd_steps": 13,
+          "offset": 2231251,
+          "least": 759807,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111",
+            "steps": 11,
+            "odd_steps": 11,
+            "offset": 175099
+          },
+          {
+            "word": "000000",
+            "steps": 6,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 12,
+        "e": 7,
+        "a_residue": 401,
+        "landing_at_least_input": 1664905
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 21,
+          "residue": 1642495,
+          "word": "111111111111000000010",
+          "steps": 21,
+          "odd_steps": 13,
+          "offset": 2106323,
+          "least": 1642495,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111",
+            "steps": 12,
+            "odd_steps": 12,
+            "offset": 527345
+          },
+          {
+            "word": "0000000",
+            "steps": 7,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 12,
+        "e": 7,
+        "a_residue": 1681,
+        "landing_at_least_input": 6979315
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 23,
+          "residue": 6885375,
+          "word": "11111111111100000001100",
+          "steps": 23,
+          "odd_steps": 14,
+          "offset": 7367545,
+          "least": 6885375,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111",
+            "steps": 12,
+            "odd_steps": 12,
+            "offset": 527345
+          },
+          {
+            "word": "0000000",
+            "steps": 7,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 13,
+        "e": 8,
+        "a_residue": 859,
+        "landing_at_least_input": 5349701
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 23,
+          "residue": 7036927,
+          "word": "11111111111110000000010",
+          "steps": 23,
+          "odd_steps": 14,
+          "offset": 6855545,
+          "least": 7036927,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111",
+            "steps": 13,
+            "odd_steps": 13,
+            "offset": 1586131
+          },
+          {
+            "word": "00000000",
+            "steps": 8,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 13,
+        "e": 7,
+        "a_residue": 1243,
+        "landing_at_least_input": 15482371
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 24,
+          "residue": 10182655,
+          "word": "111111111111100000001100",
+          "steps": 24,
+          "odd_steps": 15,
+          "offset": 19518059,
+          "least": 10182655,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111",
+            "steps": 13,
+            "odd_steps": 13,
+            "offset": 1586131
+          },
+          {
+            "word": "0000000",
+            "steps": 7,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 14,
+        "e": 8,
+        "a_residue": 969,
+        "landing_at_least_input": 18104285
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 24,
+          "residue": 15876095,
+          "word": "111111111111110000000010",
+          "steps": 24,
+          "odd_steps": 15,
+          "offset": 18494059,
+          "least": 15876095,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111",
+            "steps": 14,
+            "odd_steps": 14,
+            "offset": 4766585
+          },
+          {
+            "word": "00000000",
+            "steps": 8,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 14,
+        "e": 8,
+        "a_residue": 2505,
+        "landing_at_least_input": 46802099
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 26,
+          "residue": 41041919,
+          "word": "11111111111111000000001100",
+          "steps": 26,
+          "odd_steps": 16,
+          "offset": 63870785,
+          "least": 41041919,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111",
+            "steps": 14,
+            "odd_steps": 14,
+            "offset": 4766585
+          },
+          {
+            "word": "00000000",
+            "steps": 8,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 15,
+        "e": 9,
+        "a_residue": 67,
+        "landing_at_least_input": 1877689
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 26,
+          "residue": 2195455,
+          "word": "11111111111111100000000010",
+          "steps": 26,
+          "odd_steps": 16,
+          "offset": 59725633,
+          "least": 2195455,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111",
+            "steps": 15,
+            "odd_steps": 15,
+            "offset": 14316139
+          },
+          {
+            "word": "000000000",
+            "steps": 9,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 15,
+        "e": 8,
+        "a_residue": 835,
+        "landing_at_least_input": 46802099
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 27,
+          "residue": 27361279,
+          "word": "111111111111111000000001100",
+          "steps": 27,
+          "odd_steps": 17,
+          "offset": 170788291,
+          "least": 27361279,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111",
+            "steps": 15,
+            "odd_steps": 15,
+            "offset": 14316139
+          },
+          {
+            "word": "00000000",
+            "steps": 8,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 16,
+        "e": 9,
+        "a_residue": 705,
+        "landing_at_least_input": 59273317
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 27,
+          "residue": 46202879,
+          "word": "111111111111111100000000010",
+          "steps": 27,
+          "odd_steps": 17,
+          "offset": 162497987,
+          "least": 46202879,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111",
+            "steps": 16,
+            "odd_steps": 16,
+            "offset": 42981185
+          },
+          {
+            "word": "000000000",
+            "steps": 9,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 16,
+        "e": 9,
+        "a_residue": 7873,
+        "landing_at_least_input": 661927411
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 29,
+          "residue": 515964927,
+          "word": "11111111111111110000000001100",
+          "steps": 29,
+          "odd_steps": 18,
+          "offset": 554602825,
+          "least": 515964927,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111",
+            "steps": 16,
+            "odd_steps": 16,
+            "offset": 42981185
+          },
+          {
+            "word": "000000000",
+            "steps": 9,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 17,
+        "e": 10,
+        "a_residue": 3819,
+        "landing_at_least_input": 481627229
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 29,
+          "residue": 500563967,
+          "word": "11111111111111111000000000010",
+          "steps": 29,
+          "odd_steps": 18,
+          "offset": 521245001,
+          "least": 500563967,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111",
+            "steps": 17,
+            "odd_steps": 17,
+            "offset": 129009091
+          },
+          {
+            "word": "0000000000",
+            "steps": 10,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 17,
+        "e": 10,
+        "a_residue": 5867,
+        "landing_at_least_input": 739907555
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 31,
+          "residue": 768999423,
+          "word": "1111111111111111100000000001100",
+          "steps": 31,
+          "odd_steps": 19,
+          "offset": 1832170459,
+          "least": 768999423,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111",
+            "steps": 17,
+            "odd_steps": 17,
+            "offset": 129009091
+          },
+          {
+            "word": "0000000000",
+            "steps": 10,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 18,
+        "e": 11,
+        "a_residue": 6393,
+        "landing_at_least_input": 1209364837
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 31,
+          "residue": 1675886591,
+          "word": "1111111111111111110000000000010",
+          "steps": 31,
+          "odd_steps": 19,
+          "offset": 1698345947,
+          "least": 1675886591,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111",
+            "steps": 18,
+            "odd_steps": 18,
+            "offset": 387158345
+          },
+          {
+            "word": "00000000000",
+            "steps": 11,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 18,
+        "e": 10,
+        "a_residue": 7417,
+        "landing_at_least_input": 2806150163
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 32,
+          "residue": 1944322047,
+          "word": "11111111111111111100000000001100",
+          "steps": 32,
+          "odd_steps": 20,
+          "offset": 4826602385,
+          "least": 1944322047,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111",
+            "steps": 18,
+            "odd_steps": 18,
+            "offset": 387158345
+          },
+          {
+            "word": "0000000000",
+            "steps": 10,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 19,
+        "e": 11,
+        "a_residue": 2131,
+        "landing_at_least_input": 1209364837
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 32,
+          "residue": 1117257727,
+          "word": "11111111111111111110000000000010",
+          "steps": 32,
+          "odd_steps": 20,
+          "offset": 4558953361,
+          "least": 1117257727,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111",
+            "steps": 19,
+            "odd_steps": 19,
+            "offset": 1161737179
+          },
+          {
+            "word": "00000000000",
+            "steps": 11,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 19,
+        "e": 11,
+        "a_residue": 22611,
+        "landing_at_least_input": 12831979507
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 34,
+          "residue": 11854675967,
+          "word": "1111111111111111111000000000001100",
+          "steps": 34,
+          "odd_steps": 21,
+          "offset": 15824343731,
+          "least": 11854675967,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111",
+            "steps": 19,
+            "odd_steps": 19,
+            "offset": 1161737179
+          },
+          {
+            "word": "00000000000",
+            "steps": 11,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 20,
+        "e": 12,
+        "a_residue": 5489,
+        "landing_at_least_input": 4672597553
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 34,
+          "residue": 5755633663,
+          "word": "1111111111111111111100000000000010",
+          "steps": 34,
+          "odd_steps": 21,
+          "offset": 14752174771,
+          "least": 5755633663,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111",
+            "steps": 20,
+            "odd_steps": 20,
+            "offset": 3485735825
+          },
+          {
+            "word": "000000000000",
+            "steps": 12,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 20,
+        "e": 11,
+        "a_residue": 7537,
+        "landing_at_least_input": 12831979507
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 35,
+          "residue": 7903117311,
+          "word": "11111111111111111111000000000001100",
+          "steps": 35,
+          "odd_steps": 22,
+          "offset": 42109040665,
+          "least": 7903117311,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111",
+            "steps": 20,
+            "odd_steps": 20,
+            "offset": 3485735825
+          },
+          {
+            "word": "00000000000",
+            "steps": 11,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 21,
+        "e": 12,
+        "a_residue": 7291,
+        "landing_at_least_input": 18619735157
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 35,
+          "residue": 15290335231,
+          "word": "11111111111111111111100000000000010",
+          "steps": 35,
+          "odd_steps": 22,
+          "offset": 39964702745,
+          "least": 15290335231,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111",
+            "steps": 21,
+            "odd_steps": 21,
+            "offset": 10458256051
+          },
+          {
+            "word": "000000000000",
+            "steps": 12,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 21,
+        "e": 12,
+        "a_residue": 48251,
+        "landing_at_least_input": 123223267187
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 37,
+          "residue": 101189681151,
+          "word": "1111111111111111111110000000000001100",
+          "steps": 37,
+          "odd_steps": 23,
+          "offset": 137073977419,
+          "least": 101189681151,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111",
+            "steps": 21,
+            "odd_steps": 21,
+            "offset": 10458256051
+          },
+          {
+            "word": "000000000000",
+            "steps": 12,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 22,
+        "e": 13,
+        "a_residue": 1065,
+        "landing_at_least_input": 4079690977
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 37,
+          "residue": 4466933759,
+          "word": "1111111111111111111111000000000000010",
+          "steps": 37,
+          "odd_steps": 23,
+          "offset": 128490334283,
+          "least": 4466933759,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111",
+            "steps": 22,
+            "odd_steps": 22,
+            "offset": 31376865305
+          },
+          {
+            "word": "0000000000000",
+            "steps": 13,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 22,
+        "e": 13,
+        "a_residue": 17449,
+        "landing_at_least_input": 66841810195
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 39,
+          "residue": 73186410495,
+          "word": "111111111111111111111100000000000001100",
+          "steps": 39,
+          "odd_steps": 24,
+          "offset": 454190479585,
+          "least": 73186410495,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111",
+            "steps": 22,
+            "odd_steps": 22,
+            "offset": 31376865305
+          },
+          {
+            "word": "0000000000000",
+            "steps": 13,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 23,
+        "e": 14,
+        "a_residue": 24931,
+        "landing_at_least_input": 143254613729
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 39,
+          "residue": 209136386047,
+          "word": "111111111111111111111110000000000000010",
+          "steps": 39,
+          "odd_steps": 24,
+          "offset": 419843324129,
+          "least": 209136386047,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111",
+            "steps": 23,
+            "odd_steps": 23,
+            "offset": 94134790219
+          },
+          {
+            "word": "00000000000000",
+            "steps": 14,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 23,
+        "e": 13,
+        "a_residue": 49507,
+        "landing_at_least_input": 568938763939
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 40,
+          "residue": 415294816255,
+          "word": "1111111111111111111111100000000000001100",
+          "steps": 40,
+          "odd_steps": 25,
+          "offset": 1190810495651,
+          "least": 415294816255,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111",
+            "steps": 23,
+            "odd_steps": 23,
+            "offset": 94134790219
+          },
+          {
+            "word": "0000000000000",
+            "steps": 13,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 24,
+        "e": 14,
+        "a_residue": 52001,
+        "landing_at_least_input": 896400044345
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 40,
+          "residue": 872432009215,
+          "word": "1111111111111111111111110000000000000010",
+          "steps": 40,
+          "odd_steps": 25,
+          "offset": 1122116184739,
+          "least": 872432009215,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111",
+            "steps": 24,
+            "odd_steps": 24,
+            "offset": 282412759265
+          },
+          {
+            "word": "00000000000000",
+            "steps": 14,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 24,
+        "e": 14,
+        "a_residue": 215841,
+        "landing_at_least_input": 3720695409155
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 42,
+          "residue": 3621211078655,
+          "word": "111111111111111111111111000000000000001100",
+          "steps": 42,
+          "odd_steps": 26,
+          "offset": 3916104368105,
+          "least": 3621211078655,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111",
+            "steps": 24,
+            "odd_steps": 24,
+            "offset": 282412759265
+          },
+          {
+            "word": "00000000000000",
+            "steps": 14,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 25,
+        "e": 15,
+        "a_residue": 22795,
+        "landing_at_least_input": 589414790413
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 42,
+          "residue": 764873277439,
+          "word": "111111111111111111111111100000000000000010",
+          "steps": 42,
+          "odd_steps": 26,
+          "offset": 3641276792809,
+          "least": 764873277439,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111",
+            "steps": 25,
+            "odd_steps": 25,
+            "offset": 847255055011
+          },
+          {
+            "word": "000000000000000",
+            "steps": 15,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 25,
+        "e": 14,
+        "a_residue": 71947,
+        "landing_at_least_input": 3720695409155
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 43,
+          "residue": 2414140719103,
+          "word": "1111111111111111111111111000000000000001100",
+          "steps": 43,
+          "odd_steps": 27,
+          "offset": 10374074564539,
+          "least": 2414140719103,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111",
+            "steps": 25,
+            "odd_steps": 25,
+            "offset": 847255055011
+          },
+          {
+            "word": "00000000000000",
+            "steps": 14,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 26,
+        "e": 15,
+        "a_residue": 51289,
+        "landing_at_least_input": 3978569228185
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 43,
+          "residue": 3441946525695,
+          "word": "1111111111111111111111111100000000000000010",
+          "steps": 43,
+          "odd_steps": 27,
+          "offset": 9824419413947,
+          "least": 3441946525695,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111",
+            "steps": 26,
+            "odd_steps": 26,
+            "offset": 2541798719465
+          },
+          {
+            "word": "000000000000000",
+            "steps": 15,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 26,
+        "e": 15,
+        "a_residue": 378969,
+        "landing_at_least_input": 29397227511475
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 45,
+          "residue": 25432179081215,
+          "word": "111111111111111111111111110000000000000001100",
+          "steps": 45,
+          "odd_steps": 28,
+          "offset": 33871304752945,
+          "least": 25432179081215,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111",
+            "steps": 26,
+            "odd_steps": 26,
+            "offset": 2541798719465
+          },
+          {
+            "word": "000000000000000",
+            "steps": 15,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 27,
+        "e": 16,
+        "a_residue": 28019,
+        "landing_at_least_input": 3260217528257
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 45,
+          "residue": 3760646520831,
+          "word": "111111111111111111111111111000000000000000010",
+          "steps": 45,
+          "odd_steps": 28,
+          "offset": 31672482823985,
+          "least": 3760646520831,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111",
+            "steps": 27,
+            "odd_steps": 27,
+            "offset": 7625463267259
+          },
+          {
+            "word": "0000000000000000",
+            "steps": 16,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 27,
+        "e": 15,
+        "a_residue": 126323,
+        "landing_at_least_input": 29397227511475
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 46,
+          "residue": 16954786054143,
+          "word": "1111111111111111111111111110000000000000001100",
+          "steps": 46,
+          "odd_steps": 29,
+          "offset": 90619401960851,
+          "least": 16954786054143,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111",
+            "steps": 27,
+            "odd_steps": 27,
+            "offset": 7625463267259
+          },
+          {
+            "word": "000000000000000",
+            "steps": 15,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 28,
+        "e": 16,
+        "a_residue": 96721,
+        "landing_at_least_input": 33762607468205
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 46,
+          "residue": 25963345739775,
+          "word": "1111111111111111111111111111000000000000000010",
+          "steps": 46,
+          "odd_steps": 29,
+          "offset": 86221758102931,
+          "least": 25963345739775,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111",
+            "steps": 28,
+            "odd_steps": 28,
+            "offset": 22876524019505
+          },
+          {
+            "word": "0000000000000000",
+            "steps": 16,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 28,
+        "e": 16,
+        "a_residue": 489937,
+        "landing_at_least_input": 171023362197971
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 48,
+          "residue": 131516462006271,
+          "word": "111111111111111111111111111100000000000000001100",
+          "steps": 48,
+          "odd_steps": 30,
+          "offset": 293849646397625,
+          "least": 131516462006271,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111",
+            "steps": 28,
+            "odd_steps": 28,
+            "offset": 22876524019505
+          },
+          {
+            "word": "0000000000000000",
+            "steps": 16,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 29,
+        "e": 17,
+        "a_residue": 141467,
+        "landing_at_least_input": 74073284871505
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 48,
+          "residue": 75949517307903,
+          "word": "111111111111111111111111111110000000000000000010",
+          "steps": 48,
+          "odd_steps": 30,
+          "offset": 276258265659577,
+          "least": 75949517307903,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111",
+            "steps": 29,
+            "odd_steps": 29,
+            "offset": 68629840493971
+          },
+          {
+            "word": "00000000000000000",
+            "steps": 17,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 29,
+        "e": 17,
+        "a_residue": 927899,
+        "landing_at_least_input": 485855549060803
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 50,
+          "residue": 498161982373887,
+          "word": "11111111111111111111111111111000000000000000001100",
+          "steps": 50,
+          "odd_steps": 31,
+          "offset": 969512285334059,
+          "least": 498161982373887,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111",
+            "steps": 29,
+            "odd_steps": 29,
+            "offset": 68629840493971
+          },
+          {
+            "word": "00000000000000000",
+            "steps": 17,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 30,
+        "e": 18,
+        "a_residue": 527753,
+        "landing_at_least_input": 414503717942609
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 50,
+          "residue": 566670468841471,
+          "word": "11111111111111111111111111111100000000000000000010",
+          "steps": 50,
+          "odd_steps": 31,
+          "offset": 899145151769131,
+          "least": 566670468841471,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111",
+            "steps": 30,
+            "odd_steps": 30,
+            "offset": 205890058352825
+          },
+          {
+            "word": "000000000000000000",
+            "steps": 18,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 30,
+        "e": 17,
+        "a_residue": 1707401,
+        "landing_at_least_input": 2682027624737059
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 51,
+          "residue": 1833307864039423,
+          "word": "111111111111111111111111111111000000000000000001100",
+          "steps": 51,
+          "odd_steps": 32,
+          "offset": 2556697966952065,
+          "least": 1833307864039423,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111",
+            "steps": 30,
+            "odd_steps": 30,
+            "offset": 205890058352825
+          },
+          {
+            "word": "00000000000000000",
+            "steps": 17,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 31,
+        "e": 18,
+        "a_residue": 525443,
+        "landing_at_least_input": 1238068246321205
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 51,
+          "residue": 1128380250456063,
+          "word": "111111111111111111111111111111100000000000000000010",
+          "steps": 51,
+          "odd_steps": 32,
+          "offset": 2415963699822209,
+          "least": 1128380250456063,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111",
+            "steps": 31,
+            "odd_steps": 31,
+            "offset": 617671248800299
+          },
+          {
+            "word": "000000000000000000",
+            "steps": 18,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 31,
+        "e": 18,
+        "a_residue": 3146883,
+        "landing_at_least_input": 7414802209160675
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 53,
+          "residue": 6757879784669183,
+          "word": "11111111111111111111111111111110000000000000000001100",
+          "steps": 53,
+          "odd_steps": 33,
+          "offset": 8373791006309251,
+          "least": 6757879784669183,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111",
+            "steps": 31,
+            "odd_steps": 31,
+            "offset": 617671248800299
+          },
+          {
+            "word": "000000000000000000",
+            "steps": 18,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 32,
+        "e": 19,
+        "a_residue": 786817,
+        "landing_at_least_input": 2780891010154417
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 53,
+          "residue": 3379353282936831,
+          "word": "11111111111111111111111111111111000000000000000000010",
+          "steps": 53,
+          "odd_steps": 33,
+          "offset": 7810847495338883,
+          "least": 3379353282936831,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111",
+            "steps": 32,
+            "odd_steps": 32,
+            "offset": 1853015893884545
+          },
+          {
+            "word": "0000000000000000000",
+            "steps": 19,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 32,
+        "e": 18,
+        "a_residue": 1048961,
+        "landing_at_least_input": 7414802209160675
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 54,
+          "residue": 4505253189779455,
+          "word": "111111111111111111111111111111110000000000000000001100",
+          "steps": 54,
+          "odd_steps": 34,
+          "offset": 22306642579174025,
+          "least": 4505253189779455,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111",
+            "steps": 32,
+            "odd_steps": 32,
+            "offset": 1853015893884545
+          },
+          {
+            "word": "000000000000000000",
+            "steps": 18,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 33,
+        "e": 19,
+        "a_residue": 961323,
+        "landing_at_least_input": 10192971765561781
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 54,
+          "residue": 8257701691785215,
+          "word": "111111111111111111111111111111111000000000000000000010",
+          "steps": 54,
+          "odd_steps": 34,
+          "offset": 21180755557233289,
+          "least": 8257701691785215,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111",
+            "steps": 33,
+            "odd_steps": 33,
+            "offset": 5559051976620931
+          },
+          {
+            "word": "0000000000000000000",
+            "steps": 19,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 33,
+        "e": 19,
+        "a_residue": 6204203,
+        "landing_at_least_input": 65783577431117011
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 56,
+          "residue": 53293697965490175,
+          "word": "11111111111111111111111111111111100000000000000000001100",
+          "steps": 56,
+          "odd_steps": 35,
+          "offset": 72549465926440859,
+          "least": 53293697965490175,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111",
+            "steps": 33,
+            "odd_steps": 33,
+            "offset": 5559051976620931
+          },
+          {
+            "word": "0000000000000000000",
+            "steps": 19,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 34,
+        "e": 20,
+        "a_residue": 2941881,
+        "landing_at_least_input": 46789440131947313
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 56,
+          "residue": 50541130734895103,
+          "word": "11111111111111111111111111111111110000000000000000000010",
+          "steps": 56,
+          "odd_steps": 35,
+          "offset": 68045892068874139,
+          "least": 50541130734895103,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111",
+            "steps": 34,
+            "odd_steps": 34,
+            "offset": 16677164519797385
+          },
+          {
+            "word": "00000000000000000000",
+            "steps": 20,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 34,
+        "e": 20,
+        "a_residue": 5039033,
+        "landing_at_least_input": 80143803531280451
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 58,
+          "residue": 86569927753859071,
+          "word": "1111111111111111111111111111111111000000000000000000001100",
+          "steps": 58,
+          "odd_steps": 36,
+          "offset": 240166473225586385,
+          "least": 86569927753859071,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111",
+            "steps": 34,
+            "odd_steps": 34,
+            "offset": 16677164519797385
+          },
+          {
+            "word": "00000000000000000000",
+            "steps": 20,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 35,
+        "e": 21,
+        "a_residue": 4126355,
+        "landing_at_least_input": 98442037714473217
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 58,
+          "residue": 141780478213488639,
+          "word": "1111111111111111111111111111111111100000000000000000000010",
+          "steps": 58,
+          "odd_steps": 36,
+          "offset": 222152126255711953,
+          "least": 141780478213488639,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111",
+            "steps": 35,
+            "odd_steps": 35,
+            "offset": 50031510739261339
+          },
+          {
+            "word": "000000000000000000000",
+            "steps": 21,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 35,
+        "e": 20,
+        "a_residue": 7272083,
+        "landing_at_least_input": 346978710725945555
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 59,
+          "residue": 249866869270380543,
+          "word": "11111111111111111111111111111111111000000000000000000001100",
+          "steps": 59,
+          "odd_steps": 37,
+          "offset": 630427581748171891,
+          "least": 249866869270380543,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111",
+            "steps": 35,
+            "odd_steps": 35,
+            "offset": 50031510739261339
+          },
+          {
+            "word": "00000000000000000000",
+            "steps": 20,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 36,
+        "e": 21,
+        "a_residue": 6967857,
+        "landing_at_least_input": 498694398506470873
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 59,
+          "residue": 478827487011274751,
+          "word": "11111111111111111111111111111111111100000000000000000000010",
+          "steps": 59,
+          "odd_steps": 37,
+          "offset": 594398887808423027,
+          "least": 478827487011274751,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111",
+            "steps": 36,
+            "odd_steps": 36,
+            "offset": 150094566577522385
+          },
+          {
+            "word": "000000000000000000000",
+            "steps": 21,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 36,
+        "e": 21,
+        "a_residue": 27939377,
+        "landing_at_least_input": 1999640751476462083
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 61,
+          "residue": 1919979367769833471,
+          "word": "1111111111111111111111111111111111110000000000000000000001100",
+          "steps": 61,
+          "odd_steps": 38,
+          "offset": 2071427039576980825,
+          "least": 1919979367769833471,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111",
+            "steps": 36,
+            "odd_steps": 36,
+            "offset": 150094566577522385
+          },
+          {
+            "word": "000000000000000000000",
+            "steps": 21,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 37,
+        "e": 22,
+        "a_residue": 8614075,
+        "landing_at_least_input": 924773058089731481
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 61,
+          "residue": 1183909453129318399,
+          "word": "1111111111111111111111111111111111111000000000000000000000010",
+          "steps": 61,
+          "odd_steps": 38,
+          "offset": 1927312057659555161,
+          "least": 1183909453129318399,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111",
+            "steps": 37,
+            "odd_steps": 37,
+            "offset": 450283768452043891
+          },
+          {
+            "word": "0000000000000000000000",
+            "steps": 22,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 37,
+        "e": 21,
+        "a_residue": 31682747,
+        "landing_at_least_input": 6802669080980433955
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 62,
+          "residue": 4354443590798147583,
+          "word": "11111111111111111111111111111111111110000000000000000000001100",
+          "steps": 62,
+          "odd_steps": 39,
+          "offset": 5493705796826953739,
+          "least": 4354443590798147583,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111",
+            "steps": 37,
+            "odd_steps": 37,
+            "offset": 450283768452043891
+          },
+          {
+            "word": "000000000000000000000",
+            "steps": 21,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 38,
+        "e": 22,
+        "a_residue": 14056169,
+        "landing_at_least_input": 4527044305217710385
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 62,
+          "residue": 3863730314371137535,
+          "word": "11111111111111111111111111111111111111000000000000000000000010",
+          "steps": 62,
+          "odd_steps": 39,
+          "offset": 5205475832992102411,
+          "least": 3863730314371137535,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111",
+            "steps": 38,
+            "odd_steps": 38,
+            "offset": 1350851442795085145
+          },
+          {
+            "word": "0000000000000000000000",
+            "steps": 22,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 38,
+        "e": 22,
+        "a_residue": 22444777,
+        "landing_at_least_input": 7228747740563694563
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 64,
+          "residue": 6169573323584831487,
+          "word": "1111111111111111111111111111111111111100000000000000000000001100",
+          "steps": 64,
+          "odd_steps": 40,
+          "offset": 17922270508190001185,
+          "least": 6169573323584831487,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111",
+            "steps": 38,
+            "odd_steps": 38,
+            "offset": 1350851442795085145
+          },
+          {
+            "word": "0000000000000000000000",
+            "steps": 22,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 39,
+        "e": 23,
+        "a_residue": 6083491,
+        "landing_at_least_input": 2938948011445351237
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 64,
+          "residue": 3344434545985323007,
+          "word": "1111111111111111111111111111111111111110000000000000000000000010",
+          "steps": 64,
+          "odd_steps": 40,
+          "offset": 16769349828216875041,
+          "least": 3344434545985323007,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111",
+            "steps": 39,
+            "odd_steps": 39,
+            "offset": 4052554603263162379
+          },
+          {
+            "word": "00000000000000000000000",
+            "steps": 23,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 39,
+        "e": 22,
+        "a_residue": 52220835,
+        "landing_at_least_input": 50456002706099441411
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 65,
+          "residue": 28708707647335956479,
+          "word": "11111111111111111111111111111111111111100000000000000000000001100",
+          "steps": 65,
+          "odd_steps": 41,
+          "offset": 48002206475436931171,
+          "least": 28708707647335956479,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111",
+            "steps": 39,
+            "odd_steps": 39,
+            "offset": 4052554603263162379
+          },
+          {
+            "word": "0000000000000000000000",
+            "steps": 22,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 40,
+        "e": 23,
+        "a_residue": 13212641,
+        "landing_at_least_input": 19149168623521256305
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 65,
+          "residue": 14527452413129916415,
+          "word": "11111111111111111111111111111111111111110000000000000000000000010",
+          "steps": 65,
+          "odd_steps": 41,
+          "offset": 45696365115490678883,
+          "least": 14527452413129916415,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111",
+            "steps": 40,
+            "odd_steps": 40,
+            "offset": 12157664359545301025
+          },
+          {
+            "word": "00000000000000000000000",
+            "steps": 23,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 40,
+        "e": 23,
+        "a_residue": 29989857,
+        "landing_at_least_input": 43464499541635113907
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 67,
+          "residue": 32974196486839468031,
+          "word": "1111111111111111111111111111111111111111000000000000000000000001100",
+          "steps": 67,
+          "odd_steps": 42,
+          "offset": 155535839420181588265,
+          "least": 32974196486839468031,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111",
+            "steps": 40,
+            "odd_steps": 40,
+            "offset": 12157664359545301025
+          },
+          {
+            "word": "00000000000000000000000",
+            "steps": 23,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 41,
+        "e": 24,
+        "a_residue": 51939659,
+        "landing_at_least_input": 112914740713744522961
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 67,
+          "residue": 114216518026440736767,
+          "word": "1111111111111111111111111111111111111111100000000000000000000000010",
+          "steps": 67,
+          "odd_steps": 42,
+          "offset": 146312470681861695785,
+          "least": 114216518026440736767,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111",
+            "steps": 41,
+            "odd_steps": 41,
+            "offset": 36472994178147530851
+          },
+          {
+            "word": "000000000000000000000000",
+            "steps": 24,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 41,
+        "e": 24,
+        "a_residue": 152602955,
+        "landing_at_least_input": 331752718976769241379
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 69,
+          "residue": 335577446910955356159,
+          "word": "111111111111111111111111111111111111111110000000000000000000000001100",
+          "steps": 69,
+          "odd_steps": 43,
+          "offset": 512724388340423293819,
+          "least": 335577446910955356159,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111",
+            "steps": 41,
+            "odd_steps": 41,
+            "offset": 36472994178147530851
+          },
+          {
+            "word": "000000000000000000000000",
+            "steps": 24,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 42,
+        "e": 25,
+        "a_residue": 123568921,
+        "landing_at_least_input": 402950835939994732309
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 69,
+          "residue": 543461861884935798783,
+          "word": "111111111111111111111111111111111111111111000000000000000000000000010",
+          "steps": 69,
+          "odd_steps": 43,
+          "offset": 475830906790073957243,
+          "least": 543461861884935798783,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111",
+            "steps": 42,
+            "odd_steps": 42,
+            "offset": 109418984733465848105
+          },
+          {
+            "word": "0000000000000000000000000",
+            "steps": 25,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 42,
+        "e": 24,
+        "a_residue": 140346137,
+        "landing_at_least_input": 915320661011501823827
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 70,
+          "residue": 617248838179774005247,
+          "word": "1111111111111111111111111111111111111111110000000000000000000000001100",
+          "steps": 70,
+          "odd_steps": 44,
+          "offset": 1353705744075383665265,
+          "least": 617248838179774005247,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111",
+            "steps": 42,
+            "odd_steps": 42,
+            "offset": 109418984733465848105
+          },
+          {
+            "word": "000000000000000000000000",
+            "steps": 24,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 43,
+        "e": 25,
+        "a_residue": 85928883,
+        "landing_at_least_input": 840626792466044169145
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 70,
+          "residue": 755838448162427633663,
+          "word": "1111111111111111111111111111111111111111111000000000000000000000000010",
+          "steps": 70,
+          "odd_steps": 44,
+          "offset": 1279918780974684992113,
+          "least": 755838448162427633663,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111",
+            "steps": 43,
+            "odd_steps": 43,
+            "offset": 328256958598444055419
+          },
+          {
+            "word": "0000000000000000000000000",
+            "steps": 25,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 43,
+        "e": 25,
+        "a_residue": 18820019,
+        "landing_at_least_input": 184112857676970013891
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 72,
+          "residue": 165542637803721981951,
+          "word": "111111111111111111111111111111111111111111100000000000000000000000001100",
+          "steps": 72,
+          "odd_steps": 45,
+          "offset": 4430052153282760628051,
+          "least": 165542637803721981951,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111",
+            "steps": 43,
+            "odd_steps": 43,
+            "offset": 328256958598444055419
+          },
+          {
+            "word": "0000000000000000000000000",
+            "steps": 25,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 44,
+        "e": 26,
+        "a_residue": 62197393,
+        "landing_at_least_input": 912698847324827701013
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 72,
+          "residue": 1094188109133657407487,
+          "word": "111111111111111111111111111111111111111111110000000000000000000000000010",
+          "steps": 72,
+          "odd_steps": 45,
+          "offset": 4134904274491686868819,
+          "least": 1094188109133657407487,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111",
+            "steps": 44,
+            "odd_steps": 44,
+            "offset": 984770884591425188465
+          },
+          {
+            "word": "00000000000000000000000000",
+            "steps": 26,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 44,
+        "e": 25,
+        "a_residue": 364187281,
+        "landing_at_least_input": 10688335814302156497955
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 73,
+          "residue": 6406850402362008272895,
+          "word": "1111111111111111111111111111111111111111111100000000000000000000000001100",
+          "steps": 73,
+          "odd_steps": 46,
+          "offset": 11814417013116354954745,
+          "least": 6406850402362008272895,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111",
+            "steps": 44,
+            "odd_steps": 44,
+            "offset": 984770884591425188465
+          },
+          {
+            "word": "0000000000000000000000000",
+            "steps": 25,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 45,
+        "e": 26,
+        "a_residue": 199689435,
+        "landing_at_least_input": 8790866064793717564061
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 73,
+          "residue": 7025947383248631889919,
+          "word": "1111111111111111111111111111111111111111111110000000000000000000000000010",
+          "steps": 73,
+          "odd_steps": 46,
+          "offset": 11224121255534207436281,
+          "least": 7025947383248631889919,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111",
+            "steps": 45,
+            "odd_steps": 45,
+            "offset": 2954312671366461609811
+          },
+          {
+            "word": "00000000000000000000000000",
+            "steps": 26,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 45,
+        "e": 26,
+        "a_residue": 333907163,
+        "landing_at_least_input": 14699491477895384961347
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 75,
+          "residue": 11748313866118277103615,
+          "word": "111111111111111111111111111111111111111111111000000000000000000000000001100",
+          "steps": 75,
+          "odd_steps": 47,
+          "offset": 38394730249472267522539,
+          "least": 11748313866118277103615,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111",
+            "steps": 45,
+            "odd_steps": 45,
+            "offset": 2954312671366461609811
+          },
+          {
+            "word": "00000000000000000000000000",
+            "steps": 26,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 46,
+        "e": 27,
+        "a_residue": 402107465,
+        "landing_at_least_input": 26552778331528111521853
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 75,
+          "residue": 28295797336513980661759,
+          "word": "111111111111111111111111111111111111111111111100000000000000000000000000010",
+          "steps": 75,
+          "odd_steps": 47,
+          "offset": 36033547113590561182187,
+          "least": 28295797336513980661759,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111",
+            "steps": 46,
+            "odd_steps": 46,
+            "offset": 8862938049283756918265
+          },
+          {
+            "word": "000000000000000000000000000",
+            "steps": 27,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 46,
+        "e": 27,
+        "a_residue": 1207413833,
+        "landing_at_least_input": 79730407049443118097427
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 77,
+          "residue": 84964195130949723226111,
+          "word": "11111111111111111111111111111111111111111111110000000000000000000000000001100",
+          "steps": 77,
+          "odd_steps": 48,
+          "offset": 126990107272250264401345,
+          "least": 84964195130949723226111,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111",
+            "steps": 46,
+            "odd_steps": 46,
+            "offset": 8862938049283756918265
+          },
+          {
+            "word": "000000000000000000000000000",
+            "steps": 27,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 47,
+        "e": 28,
+        "a_residue": 357732035,
+        "landing_at_least_input": 35433734464895308500749
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 77,
+          "residue": 50346308110140288532479,
+          "word": "11111111111111111111111111111111111111111111111000000000000000000000000000010",
+          "steps": 77,
+          "odd_steps": 48,
+          "offset": 117545374517617206506945,
+          "least": 50346308110140288532479,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111",
+            "steps": 47,
+            "odd_steps": 47,
+            "offset": 26588814218220014932459
+          },
+          {
+            "word": "0000000000000000000000000000",
+            "steps": 28,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 47,
+        "e": 27,
+        "a_residue": 1834127043,
+        "landing_at_least_input": 363344426878323153167155
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 78,
+          "residue": 258130433356404677935103,
+          "word": "111111111111111111111111111111111111111111111110000000000000000000000000001100",
+          "steps": 78,
+          "odd_steps": 49,
+          "offset": 333746657621373038666051,
+          "least": 258130433356404677935103,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111",
+            "steps": 47,
+            "odd_steps": 47,
+            "offset": 26588814218220014932459
+          },
+          {
+            "word": "000000000000000000000000000",
+            "steps": 27,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 48,
+        "e": 28,
+        "a_residue": 477157953,
+        "landing_at_least_input": 141788991900725321651897
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 78,
+          "residue": 134308023707979290247167,
+          "word": "111111111111111111111111111111111111111111111111000000000000000000000000000010",
+          "steps": 78,
+          "odd_steps": 49,
+          "offset": 314857192112106922877251,
+          "least": 134308023707979290247167,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111",
+            "steps": 48,
+            "odd_steps": 48,
+            "offset": 79766442795397533152705
+          },
+          {
+            "word": "0000000000000000000000000000",
+            "steps": 28,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 48,
+        "e": 28,
+        "a_residue": 3161512513,
+        "landing_at_least_input": 939453422669450420285507
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 80,
+          "residue": 889886660967122524438527,
+          "word": "11111111111111111111111111111111111111111111111100000000000000000000000000001100",
+          "steps": 80,
+          "odd_steps": 50,
+          "offset": 1095687303788149415470025,
+          "least": 889886660967122524438527,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111",
+            "steps": 48,
+            "odd_steps": 48,
+            "offset": 79766442795397533152705
+          },
+          {
+            "word": "0000000000000000000000000000",
+            "steps": 28,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 49,
+        "e": 29,
+        "a_residue": 964359019,
+        "landing_at_least_input": 429843489796288955211073
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 80,
+          "residue": 542885864827472134012927,
+          "word": "11111111111111111111111111111111111111111111111110000000000000000000000000000010",
+          "steps": 80,
+          "odd_steps": 50,
+          "offset": 1020129440906660022182857,
+          "least": 542885864827472134012927,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111",
+            "steps": 49,
+            "odd_steps": 49,
+            "offset": 239299328667667576168771
+          },
+          {
+            "word": "00000000000000000000000000000",
+            "steps": 29,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 49,
+        "e": 28,
+        "a_residue": 3917149035,
+        "landing_at_least_input": 3491979601129370735913059
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 81,
+          "residue": 2205158866797587249233919,
+          "word": "111111111111111111111111111111111111111111111111100000000000000000000000000001100",
+          "steps": 81,
+          "odd_steps": 51,
+          "offset": 2909272595268151419710299,
+          "least": 2205158866797587249233919,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111",
+            "steps": 49,
+            "odd_steps": 49,
+            "offset": 239299328667667576168771
+          },
+          {
+            "word": "0000000000000000000000000000",
+            "steps": 28,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 50,
+        "e": 29,
+        "a_residue": 1037280889,
+        "landing_at_least_input": 1387040806718759073571405
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 81,
+          "residue": 1167874456294734205812735,
+          "word": "111111111111111111111111111111111111111111111111110000000000000000000000000000010",
+          "steps": 81,
+          "odd_steps": 51,
+          "offset": 2758156869505172633135963,
+          "least": 1167874456294734205812735,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111111",
+            "steps": 50,
+            "odd_steps": 50,
+            "offset": 717897986565952681927625
+          },
+          {
+            "word": "00000000000000000000000000000",
+            "steps": 29,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 50,
+        "e": 29,
+        "a_residue": 4258506361,
+        "landing_at_least_input": 5694428732869874606192899
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 83,
+          "residue": 4794651915138621729931263,
+          "word": "11111111111111111111111111111111111111111111111111000000000000000000000000000001100",
+          "steps": 83,
+          "odd_steps": 52,
+          "offset": 9483396428130147074114065,
+          "least": 4794651915138621729931263,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111111",
+            "steps": 50,
+            "odd_steps": 50,
+            "offset": 717897986565952681927625
+          },
+          {
+            "word": "00000000000000000000000000000",
+            "steps": 29,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 51,
+        "e": 30,
+        "a_residue": 2672200915,
+        "landing_at_least_input": 5359857323356421363792321
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 83,
+          "residue": 6017261522526549227601919,
+          "word": "11111111111111111111111111111111111111111111111111100000000000000000000000000000010",
+          "steps": 83,
+          "odd_steps": 52,
+          "offset": 8878933521700532207288849,
+          "least": 6017261522526549227601919,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111111",
+            "steps": 51,
+            "odd_steps": 51,
+            "offset": 2153693960823757952625499
+          },
+          {
+            "word": "000000000000000000000000000000",
+            "steps": 30,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 51,
+        "e": 30,
+        "a_residue": 9114651859,
+        "landing_at_least_input": 18282021101809767961656803
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 85,
+          "residue": 20524371357902099324076031,
+          "word": "1111111111111111111111111111111111111111111111111110000000000000000000000000000001100",
+          "steps": 85,
+          "odd_steps": 53,
+          "offset": 31472503843560113320691251,
+          "least": 20524371357902099324076031,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111111",
+            "steps": 51,
+            "odd_steps": 51,
+            "offset": 2153693960823757952625499
+          },
+          {
+            "word": "000000000000000000000000000000",
+            "steps": 30,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 52,
+        "e": 31,
+        "a_residue": 4827786993,
+        "landing_at_least_input": 14525245458593778396605269
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 85,
+          "residue": 21742419702698927380758527,
+          "word": "1111111111111111111111111111111111111111111111111111000000000000000000000000000000010",
+          "steps": 85,
+          "odd_steps": 53,
+          "offset": 29054652211086254412334643,
+          "least": 21742419702698927380758527,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111111",
+            "steps": 52,
+            "odd_steps": 52,
+            "offset": 6461081884723073671561745
+          },
+          {
+            "word": "0000000000000000000000000000000",
+            "steps": 31,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 52,
+        "e": 30,
+        "a_residue": 14491463409,
+        "landing_at_least_input": 87200227920227616483600707
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 86,
+          "residue": 65263749208825577670180863,
+          "word": "11111111111111111111111111111111111111111111111111110000000000000000000000000000001100",
+          "steps": 86,
+          "odd_steps": 54,
+          "offset": 82328253354800246538179225,
+          "least": 65263749208825577670180863,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111111",
+            "steps": 52,
+            "odd_steps": 52,
+            "offset": 6461081884723073671561745
+          },
+          {
+            "word": "000000000000000000000000000000",
+            "steps": 30,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 53,
+        "e": 31,
+        "a_residue": 1609262331,
+        "landing_at_least_input": 14525245458593778396605269
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 86,
+          "residue": 14494946468465951587172351,
+          "word": "11111111111111111111111111111111111111111111111111111000000000000000000000000000000010",
+          "steps": 86,
+          "odd_steps": 54,
+          "offset": 77492550089852528721466009,
+          "least": 14494946468465951587172351,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111111111",
+            "steps": 53,
+            "odd_steps": 53,
+            "offset": 19383245658672820642055731
+          },
+          {
+            "word": "0000000000000000000000000000000",
+            "steps": 31,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 53,
+        "e": 31,
+        "a_residue": 23084098811,
+        "landing_at_least_input": 208357702135393977364572499
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 88,
+          "residue": 207923077606806619540160511,
+          "word": "1111111111111111111111111111111111111111111111111111100000000000000000000000000000001100",
+          "steps": 88,
+          "odd_steps": 55,
+          "offset": 271163276497225719754995659,
+          "least": 207923077606806619540160511,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111111111",
+            "steps": 53,
+            "odd_steps": 53,
+            "offset": 19383245658672820642055731
+          },
+          {
+            "word": "0000000000000000000000000000000",
+            "steps": 31,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 54,
+        "e": 32,
+        "a_residue": 11273839017,
+        "landing_at_least_input": 152636965236897038424278057
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 88,
+          "residue": 203091428783984635677769727,
+          "word": "1111111111111111111111111111111111111111111111111111110000000000000000000000000000000010",
+          "steps": 88,
+          "odd_steps": 55,
+          "offset": 251820463410413250723919819,
+          "least": 203091428783984635677769727,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111111111",
+            "steps": 54,
+            "odd_steps": 54,
+            "offset": 58149736985025661180908185
+          },
+          {
+            "word": "00000000000000000000000000000000",
+            "steps": 32,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 54,
+        "e": 31,
+        "a_residue": 30601191849,
+        "landing_at_least_input": 828621563501154614062067635
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 89,
+          "residue": 551262064832997837993148415,
+          "word": "11111111111111111111111111111111111111111111111111111100000000000000000000000000000001100",
+          "steps": 89,
+          "odd_steps": 56,
+          "offset": 716775764003571618581161825,
+          "least": 551262064832997837993148415,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111111111",
+            "steps": 54,
+            "odd_steps": 54,
+            "offset": 58149736985025661180908185
+          },
+          {
+            "word": "0000000000000000000000000000000",
+            "steps": 31,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 55,
+        "e": 32,
+        "a_residue": 3757946339,
+        "landing_at_least_input": 152636965236897038424278057
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 89,
+          "residue": 135394285855989757118513151,
+          "word": "11111111111111111111111111111111111111111111111111111110000000000000000000000000000000010",
+          "steps": 89,
+          "odd_steps": 56,
+          "offset": 678090137829946680519010145,
+          "least": 135394285855989757118513151,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111111111",
+            "steps": 55,
+            "odd_steps": 55,
+            "offset": 174449210973091382052206539
+          },
+          {
+            "word": "00000000000000000000000000000000",
+            "steps": 32,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 55,
+        "e": 32,
+        "a_residue": 63887488483,
+        "landing_at_least_input": 2594925919364579545420665155
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 91,
+          "residue": 2301789354605405238191980543,
+          "word": "1111111111111111111111111111111111111111111111111111111000000000000000000000000000000001100",
+          "steps": 91,
+          "odd_steps": 57,
+          "offset": 2343755423311185110281811491,
+          "least": 2301789354605405238191980543,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111111111",
+            "steps": 55,
+            "odd_steps": 55,
+            "offset": 174449210973091382052206539
+          },
+          {
+            "word": "00000000000000000000000000000000",
+            "steps": 32,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 56,
+        "e": 33,
+        "a_residue": 28454108321,
+        "landing_at_least_input": 1733585987205090220388258845
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 91,
+          "residue": 2050334586105845273335955455,
+          "word": "1111111111111111111111111111111111111111111111111111111100000000000000000000000000000000010",
+          "steps": 91,
+          "odd_steps": 57,
+          "offset": 2189012918508598966976312867,
+          "least": 2050334586105845273335955455,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111111111111",
+            "steps": 56,
+            "odd_steps": 56,
+            "offset": 523347632955302943175583585
+          },
+          {
+            "word": "000000000000000000000000000000000",
+            "steps": 33,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 56,
+        "e": 32,
+        "a_residue": 67108813985,
+        "landing_at_least_input": 8177300671656425275698121379
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 92,
+          "residue": 4835699674497950891858984959,
+          "word": "11111111111111111111111111111111111111111111111111111111000000000000000000000000000000001100",
+          "steps": 92,
+          "odd_steps": 58,
+          "offset": 6257553745704451832204157545,
+          "least": 4835699674497950891858984959,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111111111111",
+            "steps": 56,
+            "odd_steps": 56,
+            "offset": 523347632955302943175583585
+          },
+          {
+            "word": "00000000000000000000000000000000",
+            "steps": 32,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 57,
+        "e": 33,
+        "a_residue": 32391195019,
+        "landing_at_least_input": 5920367051423974518096351013
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 92,
+          "residue": 4668063162164910915288301567,
+          "word": "11111111111111111111111111111111111111111111111111111111100000000000000000000000000000000010",
+          "steps": 92,
+          "odd_steps": 58,
+          "offset": 5948068736099279545593160297,
+          "least": 4668063162164910915288301567,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111111111111",
+            "steps": 57,
+            "odd_steps": 57,
+            "offset": 1570042898937966423564678691
+          },
+          {
+            "word": "000000000000000000000000000000000",
+            "steps": 33,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 57,
+        "e": 33,
+        "a_residue": 118290540939,
+        "landing_at_least_input": 21620796042244790634501696643
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 94,
+          "residue": 17047463555018713664279543807,
+          "word": "1111111111111111111111111111111111111111111111111111111110000000000000000000000000000000001100",
+          "steps": 94,
+          "odd_steps": 59,
+          "offset": 20320086286868599186577729339,
+          "least": 17047463555018713664279543807,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111111111111",
+            "steps": 57,
+            "odd_steps": 57,
+            "offset": 1570042898937966423564678691
+          },
+          {
+            "word": "000000000000000000000000000000000",
+            "steps": 33,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 58,
+        "e": 34,
+        "a_residue": 30840245721,
+        "landing_at_least_input": 8455333672499272899790046477
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 94,
+          "residue": 8889095624775048559721447423,
+          "word": "1111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000010",
+          "steps": 94,
+          "odd_steps": 59,
+          "offset": 19082146248015564475906172731,
+          "least": 8889095624775048559721447423,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111111111111",
+            "steps": 58,
+            "odd_steps": 58,
+            "offset": 4710128696958014458769891945
+          },
+          {
+            "word": "0000000000000000000000000000000000",
+            "steps": 34,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 58,
+        "e": 34,
+        "a_residue": 133919460825,
+        "landing_at_least_input": 36716105855976741909319668611
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 96,
+          "residue": 38599656567624175157300428799,
+          "word": "111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000001100",
+          "steps": 96,
+          "odd_steps": 60,
+          "offset": 67149959058329735626911511985,
+          "least": 38599656567624175157300428799,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111111111111",
+            "steps": 58,
+            "odd_steps": 58,
+            "offset": 4710128696958014458769891945
+          },
+          {
+            "word": "0000000000000000000000000000000000",
+            "steps": 34,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 59,
+        "e": 35,
+        "a_residue": 130539166195,
+        "landing_at_least_input": 53684018157335207216571861973
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 96,
+          "residue": 75250705949831327767498588159,
+          "word": "111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000010",
+          "steps": 96,
+          "odd_steps": 60,
+          "offset": 62198198902052905655770150321,
+          "least": 75250705949831327767498588159,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111111111111111",
+            "steps": 59,
+            "odd_steps": 59,
+            "offset": 14130386091162273752461387579
+          },
+          {
+            "word": "00000000000000000000000000000000000",
+            "steps": 35,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 59,
+        "e": 34,
+        "a_residue": 44639820275,
+        "landing_at_least_input": 36716105855976741909319668611
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 97,
+          "residue": 25733104378416116771533619199,
+          "word": "1111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000001100",
+          "steps": 97,
+          "odd_steps": 61,
+          "offset": 176691076391875674768117457171,
+          "least": 25733104378416116771533619199,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111111111111111",
+            "steps": 59,
+            "odd_steps": 59,
+            "offset": 14130386091162273752461387579
+          },
+          {
+            "word": "0000000000000000000000000000000000",
+            "steps": 34,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 60,
+        "e": 35,
+        "a_residue": 89326039889,
+        "landing_at_least_input": 110205562524290145235631106241
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 97,
+          "residue": 102985912309397110240695025663,
+          "word": "1111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000010",
+          "steps": 97,
+          "odd_steps": 61,
+          "offset": 166787556079322014825834733843,
+          "least": 102985912309397110240695025663,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111111111111111",
+            "steps": 60,
+            "odd_steps": 60,
+            "offset": 42391158274063282009687586225
+          },
+          {
+            "word": "00000000000000000000000000000000000",
+            "steps": 35,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 60,
+        "e": 35,
+        "a_residue": 158045516625,
+        "landing_at_least_input": 194987879074722552264219972643
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 99,
+          "residue": 182214074823661447834238975999,
+          "word": "111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000001100",
+          "steps": 99,
+          "odd_steps": 62,
+          "offset": 579590830752230382071048151865,
+          "least": 182214074823661447834238975999,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111111111111111",
+            "steps": 60,
+            "odd_steps": 60,
+            "offset": 42391158274063282009687586225
+          },
+          {
+            "word": "00000000000000000000000000000000000",
+            "steps": 35,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 61,
+        "e": 36,
+        "a_residue": 224480530715,
+        "landing_at_least_input": 415427626601482802489318235329
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 99,
+          "residue": 517616862453762653190545735679,
+          "word": "111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000010",
+          "steps": 99,
+          "odd_steps": 62,
+          "offset": 539976749498556977788096717625,
+          "least": 517616862453762653190545735679,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111111111111111",
+            "steps": 61,
+            "odd_steps": 61,
+            "offset": 127173474823342767533669605651
+          },
+          {
+            "word": "000000000000000000000000000000000000",
+            "steps": 36,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 61,
+        "e": 35,
+        "a_residue": 52681838875,
+        "landing_at_least_input": 194987879074722552264219972643
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 100,
+          "residue": 121476049882440965222825983999,
+          "word": "1111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000001100",
+          "steps": 100,
+          "odd_steps": 63,
+          "offset": 1540702085981406595770746202539,
+          "least": 121476049882440965222825983999,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111111111111111",
+            "steps": 61,
+            "odd_steps": 61,
+            "offset": 127173474823342767533669605651
+          },
+          {
+            "word": "00000000000000000000000000000000000",
+            "steps": 35,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 62,
+        "e": 36,
+        "a_residue": 166452812553,
+        "landing_at_least_input": 924121525904077244660851433741
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 100,
+          "residue": 767628108378584902625931558911,
+          "word": "1111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000010",
+          "steps": 100,
+          "odd_steps": 63,
+          "offset": 1461473923474059787204843334059,
+          "least": 767628108378584902625931558911,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111111111111111111",
+            "steps": 62,
+            "odd_steps": 62,
+            "offset": 381520424472334145610222510905
+          },
+          {
+            "word": "000000000000000000000000000000000000",
+            "steps": 36,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 62,
+        "e": 36,
+        "a_residue": 578769672969,
+        "landing_at_least_input": 3213244072765752234432750826595
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 102,
+          "residue": 2669104008720929004870986366975,
+          "word": "111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000001100",
+          "steps": 102,
+          "odd_steps": 64,
+          "offset": 5018247070536294062362881604865,
+          "least": 2669104008720929004870986366975,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "11111111111111111111111111111111111111111111111111111111111111",
+            "steps": 62,
+            "odd_steps": 62,
+            "offset": 381520424472334145610222510905
+          },
+          {
+            "word": "000000000000000000000000000000000000",
+            "steps": 36,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 63,
+        "e": 37,
+        "a_residue": 536520608003,
+        "landing_at_least_input": 4468025219959969854431249654365
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 102,
+          "residue": 4948529173051192840322415591423,
+          "word": "111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000010",
+          "steps": 102,
+          "odd_steps": 64,
+          "offset": 4701334420493071770043987967233,
+          "least": 4948529173051192840322415591423,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111111111111111111",
+            "steps": 63,
+            "odd_steps": 63,
+            "offset": 1144561273421614122849094920619
+          },
+          {
+            "word": "0000000000000000000000000000000000000",
+            "steps": 37,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 63,
+        "e": 37,
+        "a_residue": 811398514947,
+        "landing_at_least_input": 6757147766821644844203149047219
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 104,
+          "residue": 7483830373507651643315822002175,
+          "word": "11111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000001100",
+          "steps": 104,
+          "odd_steps": 65,
+          "offset": 16639304461935674113125370312451,
+          "least": 7483830373507651643315822002175,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "111111111111111111111111111111111111111111111111111111111111111",
+            "steps": 63,
+            "odd_steps": 63,
+            "offset": 1144561273421614122849094920619
+          },
+          {
+            "word": "0000000000000000000000000000000000000",
+            "steps": 37,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_1_mod4",
+      "parameters": {
+        "h": 64,
+        "e": 38,
+        "a_residue": 133027218177,
+        "landing_at_least_input": 1661731973264566179772649978969
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 104,
+          "residue": 2453919048548642292550474924031,
+          "word": "11111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000010",
+          "steps": 104,
+          "odd_steps": 65,
+          "offset": 15371653861735114827739231434499,
+          "least": 2453919048548642292550474924031,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111111111111111111",
+            "steps": 64,
+            "odd_steps": 64,
+            "offset": 3433683820274065740584139537665
+          },
+          {
+            "word": "00000000000000000000000000000000000000",
+            "steps": 38,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "10",
+            "steps": 2,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "family": "pullback_3_mod16",
+      "parameters": {
+        "h": 64,
+        "e": 37,
+        "a_residue": 270466171649,
+        "landing_at_least_input": 6757147766821644844203149047219
+      },
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 105,
+          "residue": 4989220249005101095543881334783,
+          "word": "111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000001100",
+          "steps": 105,
+          "odd_steps": 66,
+          "offset": 43579660384748885680224287892745,
+          "least": 4989220249005101095543881334783,
+          "lower_bound": 2
+        },
+        "blocks": [
+          {
+            "word": "1111111111111111111111111111111111111111111111111111111111111111",
+            "steps": 64,
+            "odd_steps": 64,
+            "offset": 3433683820274065740584139537665
+          },
+          {
+            "word": "0000000000000000000000000000000000000",
+            "steps": 37,
+            "odd_steps": 0,
+            "offset": 0
+          },
+          {
+            "word": "1100",
+            "steps": 4,
+            "odd_steps": 2,
+            "offset": 5
+          }
+        ]
+      }
+    }
+  ],
+  "suffix_transfer_source": {
+    "target": "original_start",
+    "certificate": {
+      "depth": 59,
+      "residue": 27,
+      "word": "11011111010110111011110100111011011111100111100010101000100",
+      "steps": 59,
+      "odd_steps": 37,
+      "offset": 1100931843921811423,
+      "least": 27,
+      "lower_bound": 2
+    },
+    "blocks": [
+      {
+        "word": "110",
+        "steps": 3,
+        "odd_steps": 2,
+        "offset": 5
+      },
+      {
+        "word": "11111010110111011110100111011011111100111100010101000100",
+        "steps": 56,
+        "odd_steps": 35,
+        "offset": 106346764803351611
+      }
+    ]
+  },
+  "suffix_transfers": [
+    {
+      "prefix_steps": 1,
+      "prefix_multiplier": 3,
+      "prefix_denominator": 2,
+      "source_least": 27,
+      "suffix_least": 41,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 58,
+          "residue": 41,
+          "word": "1011111010110111011110100111011011111100111100010101000100",
+          "steps": 58,
+          "odd_steps": 36,
+          "offset": 475418604312406151,
+          "least": 41,
+          "lower_bound": 41
+        },
+        "blocks": [
+          {
+            "word": "1011111010110111011110100111011011111100111100010101000100",
+            "steps": 58,
+            "odd_steps": 36,
+            "offset": 475418604312406151
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 2,
+      "prefix_multiplier": 9,
+      "prefix_denominator": 4,
+      "source_least": 27,
+      "suffix_least": 62,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 57,
+          "residue": 62,
+          "word": "011111010110111011110100111011011111100111100010101000100",
+          "steps": 57,
+          "odd_steps": 35,
+          "offset": 212693529606703222,
+          "least": 62,
+          "lower_bound": 62
+        },
+        "blocks": [
+          {
+            "word": "011111010110111011110100111011011111100111100010101000100",
+            "steps": 57,
+            "odd_steps": 35,
+            "offset": 212693529606703222
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 3,
+      "prefix_multiplier": 9,
+      "prefix_denominator": 8,
+      "source_least": 27,
+      "suffix_least": 31,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 56,
+          "residue": 31,
+          "word": "11111010110111011110100111011011111100111100010101000100",
+          "steps": 56,
+          "odd_steps": 35,
+          "offset": 106346764803351611,
+          "least": 31,
+          "lower_bound": 31
+        },
+        "blocks": [
+          {
+            "word": "11111010110111011110100111011011111100111100010101000100",
+            "steps": 56,
+            "odd_steps": 35,
+            "offset": 106346764803351611
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 4,
+      "prefix_multiplier": 27,
+      "prefix_denominator": 16,
+      "source_least": 27,
+      "suffix_least": 47,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 55,
+          "residue": 47,
+          "word": "1111010110111011110100111011011111100111100010101000100",
+          "steps": 55,
+          "odd_steps": 34,
+          "offset": 44834791551842521,
+          "least": 47,
+          "lower_bound": 47
+        },
+        "blocks": [
+          {
+            "word": "1111010110111011110100111011011111100111100010101000100",
+            "steps": 55,
+            "odd_steps": 34,
+            "offset": 44834791551842521
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 5,
+      "prefix_multiplier": 81,
+      "prefix_denominator": 32,
+      "source_least": 27,
+      "suffix_least": 71,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 54,
+          "residue": 71,
+          "word": "111010110111011110100111011011111100111100010101000100",
+          "steps": 54,
+          "odd_steps": 33,
+          "offset": 19637865492643499,
+          "least": 71,
+          "lower_bound": 71
+        },
+        "blocks": [
+          {
+            "word": "111010110111011110100111011011111100111100010101000100",
+            "steps": 54,
+            "odd_steps": 33,
+            "offset": 19637865492643499
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 6,
+      "prefix_multiplier": 243,
+      "prefix_denominator": 64,
+      "source_least": 27,
+      "suffix_least": 107,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 53,
+          "residue": 107,
+          "word": "11010110111011110100111011011111100111100010101000100",
+          "steps": 53,
+          "odd_steps": 32,
+          "offset": 8892422651895829,
+          "least": 107,
+          "lower_bound": 107
+        },
+        "blocks": [
+          {
+            "word": "11010110111011110100111011011111100111100010101000100",
+            "steps": 53,
+            "odd_steps": 32,
+            "offset": 8892422651895829
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 7,
+      "prefix_multiplier": 729,
+      "prefix_denominator": 128,
+      "source_least": 27,
+      "suffix_least": 161,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 52,
+          "residue": 161,
+          "word": "1010110111011110100111011011111100111100010101000100",
+          "steps": 52,
+          "odd_steps": 31,
+          "offset": 4137374627805941,
+          "least": 161,
+          "lower_bound": 161
+        },
+        "blocks": [
+          {
+            "word": "1010110111011110100111011011111100111100010101000100",
+            "steps": 52,
+            "odd_steps": 31,
+            "offset": 4137374627805941
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 8,
+      "prefix_multiplier": 2187,
+      "prefix_denominator": 256,
+      "source_least": 27,
+      "suffix_least": 242,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 51,
+          "residue": 242,
+          "word": "010110111011110100111011011111100111100010101000100",
+          "steps": 51,
+          "odd_steps": 30,
+          "offset": 1965741747855646,
+          "least": 242,
+          "lower_bound": 242
+        },
+        "blocks": [
+          {
+            "word": "010110111011110100111011011111100111100010101000100",
+            "steps": 51,
+            "odd_steps": 30,
+            "offset": 1965741747855646
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 9,
+      "prefix_multiplier": 2187,
+      "prefix_denominator": 512,
+      "source_least": 27,
+      "suffix_least": 121,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 50,
+          "residue": 121,
+          "word": "10110111011110100111011011111100111100010101000100",
+          "steps": 50,
+          "odd_steps": 30,
+          "offset": 982870873927823,
+          "least": 121,
+          "lower_bound": 121
+        },
+        "blocks": [
+          {
+            "word": "10110111011110100111011011111100111100010101000100",
+            "steps": 50,
+            "odd_steps": 30,
+            "offset": 982870873927823
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 10,
+      "prefix_multiplier": 6561,
+      "prefix_denominator": 1024,
+      "source_least": 27,
+      "suffix_least": 182,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 49,
+          "residue": 182,
+          "word": "0110111011110100111011011111100111100010101000100",
+          "steps": 49,
+          "odd_steps": 29,
+          "offset": 457120248281470,
+          "least": 182,
+          "lower_bound": 182
+        },
+        "blocks": [
+          {
+            "word": "0110111011110100111011011111100111100010101000100",
+            "steps": 49,
+            "odd_steps": 29,
+            "offset": 457120248281470
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 11,
+      "prefix_multiplier": 6561,
+      "prefix_denominator": 2048,
+      "source_least": 27,
+      "suffix_least": 91,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 48,
+          "residue": 91,
+          "word": "110111011110100111011011111100111100010101000100",
+          "steps": 48,
+          "odd_steps": 29,
+          "offset": 228560124140735,
+          "least": 91,
+          "lower_bound": 91
+        },
+        "blocks": [
+          {
+            "word": "110111011110100111011011111100111100010101000100",
+            "steps": 48,
+            "odd_steps": 29,
+            "offset": 228560124140735
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 12,
+      "prefix_multiplier": 19683,
+      "prefix_denominator": 4096,
+      "source_least": 27,
+      "suffix_least": 137,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 47,
+          "residue": 137,
+          "word": "10111011110100111011011111100111100010101000100",
+          "steps": 47,
+          "odd_steps": 28,
+          "offset": 102841665842887,
+          "least": 137,
+          "lower_bound": 137
+        },
+        "blocks": [
+          {
+            "word": "10111011110100111011011111100111100010101000100",
+            "steps": 47,
+            "odd_steps": 28,
+            "offset": 102841665842887
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 13,
+      "prefix_multiplier": 59049,
+      "prefix_denominator": 8192,
+      "source_least": 27,
+      "suffix_least": 206,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 46,
+          "residue": 206,
+          "word": "0111011110100111011011111100111100010101000100",
+          "steps": 46,
+          "odd_steps": 27,
+          "offset": 47608034178950,
+          "least": 206,
+          "lower_bound": 206
+        },
+        "blocks": [
+          {
+            "word": "0111011110100111011011111100111100010101000100",
+            "steps": 46,
+            "odd_steps": 27,
+            "offset": 47608034178950
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 14,
+      "prefix_multiplier": 59049,
+      "prefix_denominator": 16384,
+      "source_least": 27,
+      "suffix_least": 103,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 45,
+          "residue": 103,
+          "word": "111011110100111011011111100111100010101000100",
+          "steps": 45,
+          "odd_steps": 27,
+          "offset": 23804017089475,
+          "least": 103,
+          "lower_bound": 103
+        },
+        "blocks": [
+          {
+            "word": "111011110100111011011111100111100010101000100",
+            "steps": 45,
+            "odd_steps": 27,
+            "offset": 23804017089475
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 15,
+      "prefix_multiplier": 177147,
+      "prefix_denominator": 32768,
+      "source_least": 27,
+      "suffix_least": 155,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 44,
+          "residue": 155,
+          "word": "11011110100111011011111100111100010101000100",
+          "steps": 44,
+          "odd_steps": 26,
+          "offset": 10631075630573,
+          "least": 155,
+          "lower_bound": 155
+        },
+        "blocks": [
+          {
+            "word": "11011110100111011011111100111100010101000100",
+            "steps": 44,
+            "odd_steps": 26,
+            "offset": 10631075630573
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 16,
+      "prefix_multiplier": 531441,
+      "prefix_denominator": 65536,
+      "source_least": 27,
+      "suffix_least": 233,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 43,
+          "residue": 233,
+          "word": "1011110100111011011111100111100010101000100",
+          "steps": 43,
+          "odd_steps": 25,
+          "offset": 4891893510565,
+          "least": 233,
+          "lower_bound": 233
+        },
+        "blocks": [
+          {
+            "word": "1011110100111011011111100111100010101000100",
+            "steps": 43,
+            "odd_steps": 25,
+            "offset": 4891893510565
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 17,
+      "prefix_multiplier": 1594323,
+      "prefix_denominator": 131072,
+      "source_least": 27,
+      "suffix_least": 350,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 42,
+          "residue": 350,
+          "word": "011110100111011011111100111100010101000100",
+          "steps": 42,
+          "odd_steps": 24,
+          "offset": 2304731987042,
+          "least": 350,
+          "lower_bound": 350
+        },
+        "blocks": [
+          {
+            "word": "011110100111011011111100111100010101000100",
+            "steps": 42,
+            "odd_steps": 24,
+            "offset": 2304731987042
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 18,
+      "prefix_multiplier": 1594323,
+      "prefix_denominator": 262144,
+      "source_least": 27,
+      "suffix_least": 175,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 41,
+          "residue": 175,
+          "word": "11110100111011011111100111100010101000100",
+          "steps": 41,
+          "odd_steps": 24,
+          "offset": 1152365993521,
+          "least": 175,
+          "lower_bound": 175
+        },
+        "blocks": [
+          {
+            "word": "11110100111011011111100111100010101000100",
+            "steps": 41,
+            "odd_steps": 24,
+            "offset": 1152365993521
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 19,
+      "prefix_multiplier": 4782969,
+      "prefix_denominator": 524288,
+      "source_least": 27,
+      "suffix_least": 263,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 40,
+          "residue": 263,
+          "word": "1110100111011011111100111100010101000100",
+          "steps": 40,
+          "odd_steps": 23,
+          "offset": 529111407347,
+          "least": 263,
+          "lower_bound": 263
+        },
+        "blocks": [
+          {
+            "word": "1110100111011011111100111100010101000100",
+            "steps": 40,
+            "odd_steps": 23,
+            "offset": 529111407347
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 20,
+      "prefix_multiplier": 14348907,
+      "prefix_denominator": 1048576,
+      "source_least": 27,
+      "suffix_least": 395,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 39,
+          "residue": 395,
+          "word": "110100111011011111100111100010101000100",
+          "steps": 39,
+          "odd_steps": 22,
+          "offset": 248865173869,
+          "least": 395,
+          "lower_bound": 395
+        },
+        "blocks": [
+          {
+            "word": "110100111011011111100111100010101000100",
+            "steps": 39,
+            "odd_steps": 22,
+            "offset": 248865173869
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 21,
+      "prefix_multiplier": 43046721,
+      "prefix_denominator": 2097152,
+      "source_least": 27,
+      "suffix_least": 593,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 38,
+          "residue": 593,
+          "word": "10100111011011111100111100010101000100",
+          "steps": 38,
+          "odd_steps": 21,
+          "offset": 119202410333,
+          "least": 593,
+          "lower_bound": 593
+        },
+        "blocks": [
+          {
+            "word": "10100111011011111100111100010101000100",
+            "steps": 38,
+            "odd_steps": 21,
+            "offset": 119202410333
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 22,
+      "prefix_multiplier": 129140163,
+      "prefix_denominator": 4194304,
+      "source_least": 27,
+      "suffix_least": 890,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 37,
+          "residue": 890,
+          "word": "0100111011011111100111100010101000100",
+          "steps": 37,
+          "odd_steps": 20,
+          "offset": 57857812966,
+          "least": 890,
+          "lower_bound": 890
+        },
+        "blocks": [
+          {
+            "word": "0100111011011111100111100010101000100",
+            "steps": 37,
+            "odd_steps": 20,
+            "offset": 57857812966
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 23,
+      "prefix_multiplier": 129140163,
+      "prefix_denominator": 8388608,
+      "source_least": 27,
+      "suffix_least": 445,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 36,
+          "residue": 445,
+          "word": "100111011011111100111100010101000100",
+          "steps": 36,
+          "odd_steps": 20,
+          "offset": 28928906483,
+          "least": 445,
+          "lower_bound": 445
+        },
+        "blocks": [
+          {
+            "word": "100111011011111100111100010101000100",
+            "steps": 36,
+            "odd_steps": 20,
+            "offset": 28928906483
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 24,
+      "prefix_multiplier": 387420489,
+      "prefix_denominator": 16777216,
+      "source_least": 27,
+      "suffix_least": 668,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 35,
+          "residue": 668,
+          "word": "00111011011111100111100010101000100",
+          "steps": 35,
+          "odd_steps": 19,
+          "offset": 13883322508,
+          "least": 668,
+          "lower_bound": 668
+        },
+        "blocks": [
+          {
+            "word": "00111011011111100111100010101000100",
+            "steps": 35,
+            "odd_steps": 19,
+            "offset": 13883322508
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 25,
+      "prefix_multiplier": 387420489,
+      "prefix_denominator": 33554432,
+      "source_least": 27,
+      "suffix_least": 334,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 34,
+          "residue": 334,
+          "word": "0111011011111100111100010101000100",
+          "steps": 34,
+          "odd_steps": 19,
+          "offset": 6941661254,
+          "least": 334,
+          "lower_bound": 334
+        },
+        "blocks": [
+          {
+            "word": "0111011011111100111100010101000100",
+            "steps": 34,
+            "odd_steps": 19,
+            "offset": 6941661254
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 26,
+      "prefix_multiplier": 387420489,
+      "prefix_denominator": 67108864,
+      "source_least": 27,
+      "suffix_least": 167,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 33,
+          "residue": 167,
+          "word": "111011011111100111100010101000100",
+          "steps": 33,
+          "odd_steps": 19,
+          "offset": 3470830627,
+          "least": 167,
+          "lower_bound": 167
+        },
+        "blocks": [
+          {
+            "word": "111011011111100111100010101000100",
+            "steps": 33,
+            "odd_steps": 19,
+            "offset": 3470830627
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 27,
+      "prefix_multiplier": 1162261467,
+      "prefix_denominator": 134217728,
+      "source_least": 27,
+      "suffix_least": 251,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 32,
+          "residue": 251,
+          "word": "11011011111100111100010101000100",
+          "steps": 32,
+          "odd_steps": 18,
+          "offset": 1541705069,
+          "least": 251,
+          "lower_bound": 251
+        },
+        "blocks": [
+          {
+            "word": "11011011111100111100010101000100",
+            "steps": 32,
+            "odd_steps": 18,
+            "offset": 1541705069
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 28,
+      "prefix_multiplier": 3486784401,
+      "prefix_denominator": 268435456,
+      "source_least": 27,
+      "suffix_least": 377,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 31,
+          "residue": 377,
+          "word": "1011011111100111100010101000100",
+          "steps": 31,
+          "odd_steps": 17,
+          "offset": 706282453,
+          "least": 377,
+          "lower_bound": 377
+        },
+        "blocks": [
+          {
+            "word": "1011011111100111100010101000100",
+            "steps": 31,
+            "odd_steps": 17,
+            "offset": 706282453
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 29,
+      "prefix_multiplier": 10460353203,
+      "prefix_denominator": 536870912,
+      "source_least": 27,
+      "suffix_least": 566,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 30,
+          "residue": 566,
+          "word": "011011111100111100010101000100",
+          "steps": 30,
+          "odd_steps": 16,
+          "offset": 331617866,
+          "least": 566,
+          "lower_bound": 566
+        },
+        "blocks": [
+          {
+            "word": "011011111100111100010101000100",
+            "steps": 30,
+            "odd_steps": 16,
+            "offset": 331617866
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 30,
+      "prefix_multiplier": 10460353203,
+      "prefix_denominator": 1073741824,
+      "source_least": 27,
+      "suffix_least": 283,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 29,
+          "residue": 283,
+          "word": "11011111100111100010101000100",
+          "steps": 29,
+          "odd_steps": 16,
+          "offset": 165808933,
+          "least": 283,
+          "lower_bound": 283
+        },
+        "blocks": [
+          {
+            "word": "11011111100111100010101000100",
+            "steps": 29,
+            "odd_steps": 16,
+            "offset": 165808933
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 31,
+      "prefix_multiplier": 31381059609,
+      "prefix_denominator": 2147483648,
+      "source_least": 27,
+      "suffix_least": 425,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 28,
+          "residue": 425,
+          "word": "1011111100111100010101000100",
+          "steps": 28,
+          "odd_steps": 15,
+          "offset": 75730013,
+          "least": 425,
+          "lower_bound": 425
+        },
+        "blocks": [
+          {
+            "word": "1011111100111100010101000100",
+            "steps": 28,
+            "odd_steps": 15,
+            "offset": 75730013
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 32,
+      "prefix_multiplier": 94143178827,
+      "prefix_denominator": 4294967296,
+      "source_least": 27,
+      "suffix_least": 638,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 27,
+          "residue": 638,
+          "word": "011111100111100010101000100",
+          "steps": 27,
+          "odd_steps": 14,
+          "offset": 35473522,
+          "least": 638,
+          "lower_bound": 638
+        },
+        "blocks": [
+          {
+            "word": "011111100111100010101000100",
+            "steps": 27,
+            "odd_steps": 14,
+            "offset": 35473522
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 33,
+      "prefix_multiplier": 94143178827,
+      "prefix_denominator": 8589934592,
+      "source_least": 27,
+      "suffix_least": 319,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 26,
+          "residue": 319,
+          "word": "11111100111100010101000100",
+          "steps": 26,
+          "odd_steps": 14,
+          "offset": 17736761,
+          "least": 319,
+          "lower_bound": 319
+        },
+        "blocks": [
+          {
+            "word": "11111100111100010101000100",
+            "steps": 26,
+            "odd_steps": 14,
+            "offset": 17736761
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 34,
+      "prefix_multiplier": 282429536481,
+      "prefix_denominator": 17179869184,
+      "source_least": 27,
+      "suffix_least": 479,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 25,
+          "residue": 479,
+          "word": "1111100111100010101000100",
+          "steps": 25,
+          "odd_steps": 13,
+          "offset": 8071219,
+          "least": 479,
+          "lower_bound": 479
+        },
+        "blocks": [
+          {
+            "word": "1111100111100010101000100",
+            "steps": 25,
+            "odd_steps": 13,
+            "offset": 8071219
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 35,
+      "prefix_multiplier": 847288609443,
+      "prefix_denominator": 34359738368,
+      "source_least": 27,
+      "suffix_least": 719,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 24,
+          "residue": 719,
+          "word": "111100111100010101000100",
+          "steps": 24,
+          "odd_steps": 12,
+          "offset": 3769889,
+          "least": 719,
+          "lower_bound": 719
+        },
+        "blocks": [
+          {
+            "word": "111100111100010101000100",
+            "steps": 24,
+            "odd_steps": 12,
+            "offset": 3769889
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 36,
+      "prefix_multiplier": 2541865828329,
+      "prefix_denominator": 68719476736,
+      "source_least": 27,
+      "suffix_least": 1079,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 23,
+          "residue": 1079,
+          "word": "11100111100010101000100",
+          "steps": 23,
+          "odd_steps": 11,
+          "offset": 1796371,
+          "least": 1079,
+          "lower_bound": 1079
+        },
+        "blocks": [
+          {
+            "word": "11100111100010101000100",
+            "steps": 23,
+            "odd_steps": 11,
+            "offset": 1796371
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 37,
+      "prefix_multiplier": 7625597484987,
+      "prefix_denominator": 137438953472,
+      "source_least": 27,
+      "suffix_least": 1619,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 22,
+          "residue": 1619,
+          "word": "1100111100010101000100",
+          "steps": 22,
+          "odd_steps": 10,
+          "offset": 868661,
+          "least": 1619,
+          "lower_bound": 1619
+        },
+        "blocks": [
+          {
+            "word": "1100111100010101000100",
+            "steps": 22,
+            "odd_steps": 10,
+            "offset": 868661
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 38,
+      "prefix_multiplier": 22876792454961,
+      "prefix_denominator": 274877906944,
+      "source_least": 27,
+      "suffix_least": 2429,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 21,
+          "residue": 2429,
+          "word": "100111100010101000100",
+          "steps": 21,
+          "odd_steps": 9,
+          "offset": 424489,
+          "least": 2429,
+          "lower_bound": 2429
+        },
+        "blocks": [
+          {
+            "word": "100111100010101000100",
+            "steps": 21,
+            "odd_steps": 9,
+            "offset": 424489
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 39,
+      "prefix_multiplier": 68630377364883,
+      "prefix_denominator": 549755813888,
+      "source_least": 27,
+      "suffix_least": 3644,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 20,
+          "residue": 3644,
+          "word": "00111100010101000100",
+          "steps": 20,
+          "odd_steps": 8,
+          "offset": 208964,
+          "least": 3644,
+          "lower_bound": 3644
+        },
+        "blocks": [
+          {
+            "word": "00111100010101000100",
+            "steps": 20,
+            "odd_steps": 8,
+            "offset": 208964
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 40,
+      "prefix_multiplier": 68630377364883,
+      "prefix_denominator": 1099511627776,
+      "source_least": 27,
+      "suffix_least": 1822,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 19,
+          "residue": 1822,
+          "word": "0111100010101000100",
+          "steps": 19,
+          "odd_steps": 8,
+          "offset": 104482,
+          "least": 1822,
+          "lower_bound": 1822
+        },
+        "blocks": [
+          {
+            "word": "0111100010101000100",
+            "steps": 19,
+            "odd_steps": 8,
+            "offset": 104482
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 41,
+      "prefix_multiplier": 68630377364883,
+      "prefix_denominator": 2199023255552,
+      "source_least": 27,
+      "suffix_least": 911,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 18,
+          "residue": 911,
+          "word": "111100010101000100",
+          "steps": 18,
+          "odd_steps": 8,
+          "offset": 52241,
+          "least": 911,
+          "lower_bound": 911
+        },
+        "blocks": [
+          {
+            "word": "111100010101000100",
+            "steps": 18,
+            "odd_steps": 8,
+            "offset": 52241
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 42,
+      "prefix_multiplier": 205891132094649,
+      "prefix_denominator": 4398046511104,
+      "source_least": 27,
+      "suffix_least": 1367,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 17,
+          "residue": 1367,
+          "word": "11100010101000100",
+          "steps": 17,
+          "odd_steps": 7,
+          "offset": 25027,
+          "least": 1367,
+          "lower_bound": 1367
+        },
+        "blocks": [
+          {
+            "word": "11100010101000100",
+            "steps": 17,
+            "odd_steps": 7,
+            "offset": 25027
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 43,
+      "prefix_multiplier": 617673396283947,
+      "prefix_denominator": 8796093022208,
+      "source_least": 27,
+      "suffix_least": 2051,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 16,
+          "residue": 2051,
+          "word": "1100010101000100",
+          "steps": 16,
+          "odd_steps": 6,
+          "offset": 12149,
+          "least": 2051,
+          "lower_bound": 2051
+        },
+        "blocks": [
+          {
+            "word": "1100010101000100",
+            "steps": 16,
+            "odd_steps": 6,
+            "offset": 12149
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 44,
+      "prefix_multiplier": 1853020188851841,
+      "prefix_denominator": 17592186044416,
+      "source_least": 27,
+      "suffix_least": 3077,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 15,
+          "residue": 3077,
+          "word": "100010101000100",
+          "steps": 15,
+          "odd_steps": 5,
+          "offset": 5953,
+          "least": 3077,
+          "lower_bound": 3077
+        },
+        "blocks": [
+          {
+            "word": "100010101000100",
+            "steps": 15,
+            "odd_steps": 5,
+            "offset": 5953
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 45,
+      "prefix_multiplier": 5559060566555523,
+      "prefix_denominator": 35184372088832,
+      "source_least": 27,
+      "suffix_least": 4616,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 14,
+          "residue": 4616,
+          "word": "00010101000100",
+          "steps": 14,
+          "odd_steps": 4,
+          "offset": 2936,
+          "least": 4616,
+          "lower_bound": 4616
+        },
+        "blocks": [
+          {
+            "word": "00010101000100",
+            "steps": 14,
+            "odd_steps": 4,
+            "offset": 2936
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 46,
+      "prefix_multiplier": 5559060566555523,
+      "prefix_denominator": 70368744177664,
+      "source_least": 27,
+      "suffix_least": 2308,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 13,
+          "residue": 2308,
+          "word": "0010101000100",
+          "steps": 13,
+          "odd_steps": 4,
+          "offset": 1468,
+          "least": 2308,
+          "lower_bound": 2308
+        },
+        "blocks": [
+          {
+            "word": "0010101000100",
+            "steps": 13,
+            "odd_steps": 4,
+            "offset": 1468
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 47,
+      "prefix_multiplier": 5559060566555523,
+      "prefix_denominator": 140737488355328,
+      "source_least": 27,
+      "suffix_least": 1154,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 12,
+          "residue": 1154,
+          "word": "010101000100",
+          "steps": 12,
+          "odd_steps": 4,
+          "offset": 734,
+          "least": 1154,
+          "lower_bound": 1154
+        },
+        "blocks": [
+          {
+            "word": "010101000100",
+            "steps": 12,
+            "odd_steps": 4,
+            "offset": 734
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 48,
+      "prefix_multiplier": 5559060566555523,
+      "prefix_denominator": 281474976710656,
+      "source_least": 27,
+      "suffix_least": 577,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 11,
+          "residue": 577,
+          "word": "10101000100",
+          "steps": 11,
+          "odd_steps": 4,
+          "offset": 367,
+          "least": 577,
+          "lower_bound": 577
+        },
+        "blocks": [
+          {
+            "word": "10101000100",
+            "steps": 11,
+            "odd_steps": 4,
+            "offset": 367
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 49,
+      "prefix_multiplier": 16677181699666569,
+      "prefix_denominator": 562949953421312,
+      "source_least": 27,
+      "suffix_least": 866,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 10,
+          "residue": 866,
+          "word": "0101000100",
+          "steps": 10,
+          "odd_steps": 3,
+          "offset": 170,
+          "least": 866,
+          "lower_bound": 866
+        },
+        "blocks": [
+          {
+            "word": "0101000100",
+            "steps": 10,
+            "odd_steps": 3,
+            "offset": 170
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 50,
+      "prefix_multiplier": 16677181699666569,
+      "prefix_denominator": 1125899906842624,
+      "source_least": 27,
+      "suffix_least": 433,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 9,
+          "residue": 433,
+          "word": "101000100",
+          "steps": 9,
+          "odd_steps": 3,
+          "offset": 85,
+          "least": 433,
+          "lower_bound": 433
+        },
+        "blocks": [
+          {
+            "word": "101000100",
+            "steps": 9,
+            "odd_steps": 3,
+            "offset": 85
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 51,
+      "prefix_multiplier": 50031545098999707,
+      "prefix_denominator": 2251799813685248,
+      "source_least": 27,
+      "suffix_least": 650,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 8,
+          "residue": 138,
+          "word": "01000100",
+          "steps": 8,
+          "odd_steps": 2,
+          "offset": 38,
+          "least": 650,
+          "lower_bound": 650
+        },
+        "blocks": [
+          {
+            "word": "01000100",
+            "steps": 8,
+            "odd_steps": 2,
+            "offset": 38
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 52,
+      "prefix_multiplier": 50031545098999707,
+      "prefix_denominator": 4503599627370496,
+      "source_least": 27,
+      "suffix_least": 325,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 7,
+          "residue": 69,
+          "word": "1000100",
+          "steps": 7,
+          "odd_steps": 2,
+          "offset": 19,
+          "least": 325,
+          "lower_bound": 325
+        },
+        "blocks": [
+          {
+            "word": "1000100",
+            "steps": 7,
+            "odd_steps": 2,
+            "offset": 19
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 53,
+      "prefix_multiplier": 150094635296999121,
+      "prefix_denominator": 9007199254740992,
+      "source_least": 27,
+      "suffix_least": 488,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 6,
+          "residue": 40,
+          "word": "000100",
+          "steps": 6,
+          "odd_steps": 1,
+          "offset": 8,
+          "least": 488,
+          "lower_bound": 488
+        },
+        "blocks": [
+          {
+            "word": "000100",
+            "steps": 6,
+            "odd_steps": 1,
+            "offset": 8
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 54,
+      "prefix_multiplier": 150094635296999121,
+      "prefix_denominator": 18014398509481984,
+      "source_least": 27,
+      "suffix_least": 244,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 5,
+          "residue": 20,
+          "word": "00100",
+          "steps": 5,
+          "odd_steps": 1,
+          "offset": 4,
+          "least": 244,
+          "lower_bound": 244
+        },
+        "blocks": [
+          {
+            "word": "00100",
+            "steps": 5,
+            "odd_steps": 1,
+            "offset": 4
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 55,
+      "prefix_multiplier": 150094635296999121,
+      "prefix_denominator": 36028797018963968,
+      "source_least": 27,
+      "suffix_least": 122,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 4,
+          "residue": 10,
+          "word": "0100",
+          "steps": 4,
+          "odd_steps": 1,
+          "offset": 2,
+          "least": 122,
+          "lower_bound": 122
+        },
+        "blocks": [
+          {
+            "word": "0100",
+            "steps": 4,
+            "odd_steps": 1,
+            "offset": 2
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 56,
+      "prefix_multiplier": 150094635296999121,
+      "prefix_denominator": 72057594037927936,
+      "source_least": 27,
+      "suffix_least": 61,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 3,
+          "residue": 5,
+          "word": "100",
+          "steps": 3,
+          "odd_steps": 1,
+          "offset": 1,
+          "least": 61,
+          "lower_bound": 61
+        },
+        "blocks": [
+          {
+            "word": "100",
+            "steps": 3,
+            "odd_steps": 1,
+            "offset": 1
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 57,
+      "prefix_multiplier": 450283905890997363,
+      "prefix_denominator": 144115188075855872,
+      "source_least": 27,
+      "suffix_least": 92,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 2,
+          "residue": 0,
+          "word": "00",
+          "steps": 2,
+          "odd_steps": 0,
+          "offset": 0,
+          "least": 92,
+          "lower_bound": 92
+        },
+        "blocks": [
+          {
+            "word": "00",
+            "steps": 2,
+            "odd_steps": 0,
+            "offset": 0
+          }
+        ]
+      }
+    },
+    {
+      "prefix_steps": 58,
+      "prefix_multiplier": 450283905890997363,
+      "prefix_denominator": 288230376151711744,
+      "source_least": 27,
+      "suffix_least": 46,
+      "common_endpoint": 23,
+      "transport": {
+        "target": "original_start",
+        "certificate": {
+          "depth": 1,
+          "residue": 0,
+          "word": "0",
+          "steps": 1,
+          "odd_steps": 0,
+          "offset": 0,
+          "least": 46,
+          "lower_bound": 46
+        },
+        "blocks": [
+          {
+            "word": "0",
+            "steps": 1,
+            "odd_steps": 0,
+            "offset": 0
+          }
+        ]
+      }
+    }
+  ],
+  "requested_examples": {
+    "31": {
+      "selection": {
+        "status": "certified",
+        "source": "suffix_transfer",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 56,
+            "residue": 31,
+            "word": "11111010110111011110100111011011111100111100010101000100",
+            "steps": 56,
+            "odd_steps": 35,
+            "offset": 106346764803351611,
+            "least": 31,
+            "lower_bound": 31
+          },
+          "blocks": [
+            {
+              "word": "11111010110111011110100111011011111100111100010101000100",
+              "steps": 56,
+              "odd_steps": 35,
+              "offset": 106346764803351611
+            }
+          ]
+        }
+      },
+      "actual_phase": {
+        "start": 31,
+        "odd_run": 5,
+        "even_run": 1,
+        "odd_run_endpoint": 242,
+        "endpoint": 121,
+        "word": "111110"
+      },
+      "certified_endpoint": 23
+    },
+    "39": {
+      "selection": {
+        "status": "certified",
+        "source": "pullback_3_mod16",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 8,
+            "residue": 39,
+            "word": "11101100",
+            "steps": 8,
+            "odd_steps": 5,
+            "offset": 251,
+            "least": 39,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "111",
+              "steps": 3,
+              "odd_steps": 3,
+              "offset": 19
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "1100",
+              "steps": 4,
+              "odd_steps": 2,
+              "offset": 5
+            }
+          ]
+        }
+      },
+      "actual_phase": {
+        "start": 39,
+        "odd_run": 3,
+        "even_run": 1,
+        "odd_run_endpoint": 134,
+        "endpoint": 67,
+        "word": "1110"
+      },
+      "certified_endpoint": 38
+    },
+    "47": {
+      "selection": {
+        "status": "certified",
+        "source": "suffix_transfer",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 55,
+            "residue": 47,
+            "word": "1111010110111011110100111011011111100111100010101000100",
+            "steps": 55,
+            "odd_steps": 34,
+            "offset": 44834791551842521,
+            "least": 47,
+            "lower_bound": 47
+          },
+          "blocks": [
+            {
+              "word": "1111010110111011110100111011011111100111100010101000100",
+              "steps": 55,
+              "odd_steps": 34,
+              "offset": 44834791551842521
+            }
+          ]
+        }
+      },
+      "actual_phase": {
+        "start": 47,
+        "odd_run": 4,
+        "even_run": 1,
+        "odd_run_endpoint": 242,
+        "endpoint": 121,
+        "word": "11110"
+      },
+      "certified_endpoint": 23
+    },
+    "59": {
+      "selection": {
+        "status": "certified",
+        "source": "pullback_3_mod16",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 7,
+            "residue": 59,
+            "word": "1101100",
+            "steps": 7,
+            "odd_steps": 4,
+            "offset": 85,
+            "least": 59,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "11",
+              "steps": 2,
+              "odd_steps": 2,
+              "offset": 5
+            },
+            {
+              "word": "0",
+              "steps": 1,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "1100",
+              "steps": 4,
+              "odd_steps": 2,
+              "offset": 5
+            }
+          ]
+        }
+      },
+      "actual_phase": {
+        "start": 59,
+        "odd_run": 2,
+        "even_run": 1,
+        "odd_run_endpoint": 134,
+        "endpoint": 67,
+        "word": "110"
+      },
+      "certified_endpoint": 38
+    },
+    "63": {
+      "selection": {
+        "status": "certified",
+        "source": "phase_transfer",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 57,
+            "residue": 63,
+            "word": "111111000110111011110100111011011111100111100010101000100",
+            "steps": 57,
+            "odd_steps": 35,
+            "offset": 162661984507703515,
+            "least": 63,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "111111",
+              "steps": 6,
+              "odd_steps": 6,
+              "offset": 665
+            },
+            {
+              "word": "000",
+              "steps": 3,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "110111011110100111011011111100111100010101000100",
+              "steps": 48,
+              "odd_steps": 29,
+              "offset": 228560124140735
+            }
+          ]
+        }
+      },
+      "actual_phase": {
+        "start": 63,
+        "odd_run": 6,
+        "even_run": 3,
+        "odd_run_endpoint": 728,
+        "endpoint": 91,
+        "word": "111111000"
+      },
+      "certified_endpoint": 23
+    },
+    "71": {
+      "selection": {
+        "status": "certified",
+        "source": "suffix_transfer",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 54,
+            "residue": 71,
+            "word": "111010110111011110100111011011111100111100010101000100",
+            "steps": 54,
+            "odd_steps": 33,
+            "offset": 19637865492643499,
+            "least": 71,
+            "lower_bound": 71
+          },
+          "blocks": [
+            {
+              "word": "111010110111011110100111011011111100111100010101000100",
+              "steps": 54,
+              "odd_steps": 33,
+              "offset": 19637865492643499
+            }
+          ]
+        }
+      },
+      "actual_phase": {
+        "start": 71,
+        "odd_run": 3,
+        "even_run": 1,
+        "odd_run_endpoint": 242,
+        "endpoint": 121,
+        "word": "1110"
+      },
+      "certified_endpoint": 23
+    },
+    "79": {
+      "selection": {
+        "status": "certified",
+        "source": "pullback_1_mod4",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 8,
+            "residue": 79,
+            "word": "11110010",
+            "steps": 8,
+            "odd_steps": 5,
+            "offset": 259,
+            "least": 79,
+            "lower_bound": 2
+          },
+          "blocks": [
+            {
+              "word": "1111",
+              "steps": 4,
+              "odd_steps": 4,
+              "offset": 65
+            },
+            {
+              "word": "00",
+              "steps": 2,
+              "odd_steps": 0,
+              "offset": 0
+            },
+            {
+              "word": "10",
+              "steps": 2,
+              "odd_steps": 1,
+              "offset": 1
+            }
+          ]
+        }
+      },
+      "actual_phase": {
+        "start": 79,
+        "odd_run": 4,
+        "even_run": 2,
+        "odd_run_endpoint": 404,
+        "endpoint": 101,
+        "word": "111100"
+      },
+      "certified_endpoint": 76
+    },
+    "91": {
+      "selection": {
+        "status": "certified",
+        "source": "suffix_transfer",
+        "fallback_steps": 0,
+        "transport": {
+          "target": "original_start",
+          "certificate": {
+            "depth": 48,
+            "residue": 91,
+            "word": "110111011110100111011011111100111100010101000100",
+            "steps": 48,
+            "odd_steps": 29,
+            "offset": 228560124140735,
+            "least": 91,
+            "lower_bound": 91
+          },
+          "blocks": [
+            {
+              "word": "110111011110100111011011111100111100010101000100",
+              "steps": 48,
+              "odd_steps": 29,
+              "offset": 228560124140735
+            }
+          ]
+        }
+      },
+      "actual_phase": {
+        "start": 91,
+        "odd_run": 2,
+        "even_run": 1,
+        "odd_run_endpoint": 206,
+        "endpoint": 103,
+        "word": "110"
+      },
+      "certified_endpoint": 23
+    }
+  },
+  "negative_original_target_switch": {
+    "phase": {
+      "start": 31,
+      "odd_run": 5,
+      "even_run": 1,
+      "odd_run_endpoint": 242,
+      "endpoint": 121,
+      "word": "111110"
+    },
+    "tail": {
+      "depth": 2,
+      "residue": 1,
+      "word": "10",
+      "steps": 2,
+      "odd_steps": 1,
+      "offset": 1,
+      "least": 5,
+      "lower_bound": 2
+    },
+    "transport": {
+      "target": "original_start",
+      "certificate": {
+        "depth": 8,
+        "residue": 31,
+        "word": "11111010",
+        "steps": 8,
+        "odd_steps": 6,
+        "offset": 697,
+        "least": 31,
+        "lower_bound": 2
+      },
+      "blocks": [
+        {
+          "word": "11111",
+          "steps": 5,
+          "odd_steps": 5,
+          "offset": 211
+        },
+        {
+          "word": "0",
+          "steps": 1,
+          "odd_steps": 0,
+          "offset": 0
+        },
+        {
+          "word": "10",
+          "steps": 2,
+          "odd_steps": 1,
+          "offset": 1
+        }
+      ]
+    },
+    "endpoint": 91,
+    "accepted": false,
+    "reason": "affine slope is not contracting"
+  },
+  "remaining_obligation": "guarded local progress does not bound an unbounded sequence of switches or remove the exposed complement"
+}

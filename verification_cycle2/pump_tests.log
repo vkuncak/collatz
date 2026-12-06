@@ -1,0 +1,9 @@
+test_all_small_expanding_words_against_direct_dynamics (collatz_ordinal.obligations.test_pumps.PumpTests.test_all_small_expanding_words_against_direct_dynamics) ... ok
+test_arbitrarily_long_symbolic_repeat_families (collatz_ordinal.obligations.test_pumps.PumpTests.test_arbitrarily_long_symbolic_repeat_families) ... ok
+test_conventions_and_invalid_blocks (collatz_ordinal.obligations.test_pumps.PumpTests.test_conventions_and_invalid_blocks) ... ok
+test_local_rank_tuple_is_not_a_global_measure (collatz_ordinal.obligations.test_pumps.PumpTests.test_local_rank_tuple_is_not_a_global_measure) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.031s
+
+OK

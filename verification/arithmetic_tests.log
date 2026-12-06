@@ -1,0 +1,13 @@
+test_arbitrarily_long_odd_family (test_certificates.CertificateTests.test_arbitrarily_long_odd_family) ... ok
+test_individual_witness_certificate (test_certificates.CertificateTests.test_individual_witness_certificate) ... ok
+test_parity_residue_bijection_and_affine_identity (test_certificates.CertificateTests.test_parity_residue_bijection_and_affine_identity) ... ok
+test_prefix_cover_matches_independent_input_checks (test_certificates.CertificateTests.test_prefix_cover_matches_independent_input_checks) ... ok
+test_required_positive_controls (test_certificates.CertificateTests.test_required_positive_controls) ... ok
+test_strict_endpoint_and_malformed_certificates (test_certificates.CertificateTests.test_strict_endpoint_and_malformed_certificates) ... ok
+test_total_selector_exposes_coverage_gap (test_certificates.CertificateTests.test_total_selector_exposes_coverage_gap) ... ok
+test_unbounded_depth_obstruction (test_certificates.CertificateTests.test_unbounded_depth_obstruction) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.167s
+
+OK

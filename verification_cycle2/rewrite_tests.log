@@ -1,0 +1,11 @@
+test_all_explicit_window_collisions (collatz_ordinal.rewrite_cycle2.test_cycle2.QuotientAndWindowTests.test_all_explicit_window_collisions) ... ok
+test_exact_canonical_macrostep (collatz_ordinal.rewrite_cycle2.test_cycle2.QuotientAndWindowTests.test_exact_canonical_macrostep) ... ok
+test_invalid_witness_and_terminal_step_rejected (collatz_ordinal.rewrite_cycle2.test_cycle2.QuotientAndWindowTests.test_invalid_witness_and_terminal_step_rejected) ... ok
+test_ordinal_lift_on_an_explicit_closed_arithmetic_domain (collatz_ordinal.rewrite_cycle2.test_cycle2.QuotientAndWindowTests.test_ordinal_lift_on_an_explicit_closed_arithmetic_domain) ... ok
+test_semantic_fibers_have_one_binary_normal_form (collatz_ordinal.rewrite_cycle2.test_cycle2.QuotientAndWindowTests.test_semantic_fibers_have_one_binary_normal_form) ... ok
+test_witnesses_survive_arbitrary_string_contexts (collatz_ordinal.rewrite_cycle2.test_cycle2.QuotientAndWindowTests.test_witnesses_survive_arbitrary_string_contexts) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.173s
+
+OK

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.ir
+.lake/
+collatz_ordinal/formal/lean-*/
+collatz_ordinal/formal/jech-formal/
+repository_auth_session.py
+save_receipts*.json

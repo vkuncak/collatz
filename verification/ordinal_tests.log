@@ -1,0 +1,8 @@
+test_bounded_exact_rank_independently (collatz_ordinal.ordinals.test_polynomial.PolynomialTests.test_bounded_exact_rank_independently) ... ok
+test_comparison_and_normalization (collatz_ordinal.ordinals.test_polynomial.PolynomialTests.test_comparison_and_normalization) ... ok
+test_unbounded_rule_samples_decrease (collatz_ordinal.ordinals.test_polynomial.PolynomialTests.test_unbounded_rule_samples_decrease) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.014s
+
+OK

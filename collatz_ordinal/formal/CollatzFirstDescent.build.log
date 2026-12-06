@@ -1,0 +1,5 @@
+'CollatzOrdinal.firstDescent_iff_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.stopped_wellFounded_iff_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.firstDescent_iff_stopped_wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.firstHit_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.history_isSequence' depends on axioms: [propext, Classical.choice, Quot.sound]

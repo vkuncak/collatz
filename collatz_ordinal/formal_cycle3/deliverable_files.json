@@ -1,0 +1,19 @@
+[
+  "CollatzAffineSoundness.lean",
+  "CollatzAffineTransport.lean",
+  "CollatzAffineExamples.lean",
+  "CollatzCycle3Audit.lean",
+  "build.sh",
+  "receipt.py",
+  "FORMAL_RESULTS_CYCLE3.md",
+  "verification_receipt.json",
+  "lean_version.txt",
+  "lake_version.txt",
+  "axiom_audit.log",
+  "upstream_build.log",
+  "CollatzAffineSoundness.build.log",
+  "CollatzAffineTransport.build.log",
+  "CollatzAffineExamples.build.log",
+  "dependency.CollatzFirstDescent.build.log",
+  "dependency.CollatzArithmetic.build.log"
+]

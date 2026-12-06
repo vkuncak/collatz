@@ -1,0 +1,15 @@
+{
+  "collapse_instances": 10,
+  "complete_block_copies": 38,
+  "shortcut_steps_checked": 104,
+  "zero_copy_instances": 1,
+  "collision_path_edges_checked": 4,
+  "P1_at31_endpoint": 242,
+  "P110_at27_endpoint": 31,
+  "collision_endpoint_features": [
+    0,
+    0,
+    4
+  ],
+  "output": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/obligations/results.json"
+}

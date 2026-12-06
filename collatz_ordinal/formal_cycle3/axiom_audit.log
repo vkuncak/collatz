@@ -1,0 +1,28 @@
+'CollatzOrdinal.affineNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.AffineEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.finite_add_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.affine_threshold_implies_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.affine_threshold_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.finite_mul_lt_implies_right_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.affine_descent_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.affine_equal_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.affine_class_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_affine_class_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_affine_firstDescent_on_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.affine_equation_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.composed_affine_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_affine_equation_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_composed_affine_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_composed_affine_class_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.even_affine_base_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.even_positive_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_even_affine_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.even_family_via_affine_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.even_family_firstDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Representation audit passed for 11 roots with the documented bootstrap cuts. Excluded [Nat,
+ Int,
+ Rat,
+ List,
+ Fin,
+ Quotient,
+ ConLeche.SetTheory.vnat].

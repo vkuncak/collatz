@@ -1,0 +1,481 @@
+{
+  "scope": "Uniform template obstruction and exact local switching geometry; no global termination conclusion.",
+  "summary": {
+    "polynomial_feature_collisions": 5,
+    "collision_arithmetic_steps": 31,
+    "unbounded_reset_family_examples": 5,
+    "largest_reset_budget": 599
+  },
+  "collisions": [
+    {
+      "label": "two_affine_counters",
+      "polynomials": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "residue_bits": 4,
+      "start": 8423,
+      "endpoint": 14215,
+      "word": "1110",
+      "path": [
+        8423,
+        12635,
+        18953,
+        28430,
+        14215
+      ],
+      "common_features": {
+        "bit_length": 14,
+        "residue": 7,
+        "valuations": [
+          3,
+          2
+        ]
+      },
+      "construction": {
+        "degree_sum": 2,
+        "chosen_h": 3,
+        "length": 4,
+        "multiplier": 27,
+        "denominator": 16,
+        "offset": 19,
+        "delta": 11,
+        "precision": 8,
+        "residue": 231,
+        "binary_length": 14,
+        "cleared_polynomial_values": [
+          -8,
+          36
+        ]
+      }
+    },
+    {
+      "label": "nonlinear_counters",
+      "polynomials": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          -2,
+          0,
+          1
+        ],
+        [
+          3,
+          -2,
+          5,
+          1
+        ]
+      ],
+      "residue_bits": 12,
+      "start": 2138855,
+      "endpoint": 3609319,
+      "word": "1110",
+      "path": [
+        2138855,
+        3208283,
+        4812425,
+        7218638,
+        3609319
+      ],
+      "common_features": {
+        "bit_length": 22,
+        "residue": 743,
+        "valuations": [
+          3,
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      "construction": {
+        "degree_sum": 9,
+        "chosen_h": 3,
+        "length": 4,
+        "multiplier": 27,
+        "denominator": 16,
+        "offset": 19,
+        "delta": 11,
+        "precision": 16,
+        "residue": 41703,
+        "binary_length": 22,
+        "cleared_polynomial_values": [
+          -8,
+          36,
+          482,
+          119,
+          21587
+        ]
+      }
+    },
+    {
+      "label": "avoid_nine_centres",
+      "polynomials": [
+        [
+          12512451767147700321078125,
+          37478567647705165985355625,
+          48376617534546745663124500,
+          35215572953462912808242900,
+          15876617417219118785237670,
+          4577044968792597553534590,
+          838802163305719512844420,
+          93430999378353113268260,
+          5661605459935929164885,
+          138629324288005653025
+        ]
+      ],
+      "residue_bits": 8,
+      "start": 1237940177036016259203045375,
+      "endpoint": 1673106296855157259132704767,
+      "word": "11111111111000000",
+      "path": [
+        1237940177036016259203045375,
+        1856910265554024388804568063,
+        2785365398331036583206852095,
+        4178048097496554874810278143,
+        6267072146244832312215417215,
+        9400608219367248468323125823,
+        14100912329050872702484688735,
+        21151368493576309053727033103,
+        31727052740364463580590549655,
+        47590579110546695370885824483,
+        71385868665820043056328736725,
+        107078802998730064584493105088,
+        53539401499365032292246552544,
+        26769700749682516146123276272,
+        13384850374841258073061638136,
+        6692425187420629036530819068,
+        3346212593710314518265409534,
+        1673106296855157259132704767
+      ],
+      "common_features": {
+        "bit_length": 91,
+        "residue": 255,
+        "valuations": [
+          54
+        ]
+      },
+      "construction": {
+        "degree_sum": 9,
+        "chosen_h": 11,
+        "length": 17,
+        "multiplier": 177147,
+        "denominator": 131072,
+        "offset": 175099,
+        "delta": 46075,
+        "precision": 72,
+        "residue": 137750635984303921151,
+        "binary_length": 91,
+        "cleared_polynomial_values": [
+          -474836977620642262738841005137997984302631601666673067268505600
+        ]
+      }
+    },
+    {
+      "label": "precision_256",
+      "polynomials": [
+        [
+          1329227995784915872903807060280344576,
+          1,
+          2
+        ],
+        [
+          -4
+        ]
+      ],
+      "residue_bits": 256,
+      "start": 15747724136275002577605653961181555468044717914527116709366231425076185631031291,
+      "endpoint": 17716189653309377899806360706329249901550307653843006298037010353210708834910203,
+      "word": "110",
+      "path": [
+        15747724136275002577605653961181555468044717914527116709366231425076185631031291,
+        23621586204412503866408480941772333202067076871790675064049347137614278446546937,
+        35432379306618755799612721412658499803100615307686012596074020706421417669820406,
+        17716189653309377899806360706329249901550307653843006298037010353210708834910203
+      ],
+      "common_features": {
+        "bit_length": 264,
+        "residue": 115792089237316195423570985008687907853269984665640564039457584007913129639931,
+        "valuations": [
+          0,
+          2
+        ]
+      },
+      "construction": {
+        "degree_sum": 2,
+        "chosen_h": 2,
+        "length": 3,
+        "multiplier": 9,
+        "denominator": 8,
+        "offset": 5,
+        "delta": 1,
+        "precision": 259,
+        "residue": 926336713898529563388567880069503262826159877325124512315660672063305037119483,
+        "binary_length": 264,
+        "cleared_polynomial_values": [
+          1329227995784915872903807060280344621,
+          -4
+        ]
+      }
+    },
+    {
+      "label": "no_valuation_counters",
+      "polynomials": [],
+      "residue_bits": 8,
+      "start": 34811,
+      "endpoint": 39163,
+      "word": "110",
+      "path": [
+        34811,
+        52217,
+        78326,
+        39163
+      ],
+      "common_features": {
+        "bit_length": 16,
+        "residue": 251,
+        "valuations": []
+      },
+      "construction": {
+        "degree_sum": 0,
+        "chosen_h": 2,
+        "length": 3,
+        "multiplier": 9,
+        "denominator": 8,
+        "offset": 5,
+        "delta": 1,
+        "precision": 11,
+        "residue": 2043,
+        "binary_length": 16,
+        "cleared_polynomial_values": []
+      }
+    }
+  ],
+  "reset_family": [
+    {
+      "parameter_j": 1,
+      "start": 27,
+      "endpoint": 31,
+      "path": [
+        27,
+        41,
+        62,
+        31
+      ],
+      "initial_odd_budget": 2,
+      "following_even_budget": 1,
+      "reset_odd_budget": 5,
+      "initial_110_budget": 1,
+      "original_target_still_unresolved": true,
+      "switch_geometry": {
+        "source_word": "1",
+        "target_word": "1",
+        "bridge": "0",
+        "start": 62,
+        "endpoint": 31,
+        "constant": 1,
+        "constant_valuation": 0,
+        "source_valuation": 0,
+        "target_valuation": 5,
+        "regime": "resonant",
+        "predicted_valuation": null,
+        "resonant_lower_bound": 0
+      }
+    },
+    {
+      "parameter_j": 2,
+      "start": 1819,
+      "endpoint": 2047,
+      "path": [
+        1819,
+        2729,
+        4094,
+        2047
+      ],
+      "initial_odd_budget": 2,
+      "following_even_budget": 1,
+      "reset_odd_budget": 11,
+      "initial_110_budget": 1,
+      "original_target_still_unresolved": true,
+      "switch_geometry": {
+        "source_word": "1",
+        "target_word": "1",
+        "bridge": "0",
+        "start": 4094,
+        "endpoint": 2047,
+        "constant": 1,
+        "constant_valuation": 0,
+        "source_valuation": 0,
+        "target_valuation": 11,
+        "regime": "resonant",
+        "predicted_valuation": null,
+        "resonant_lower_bound": 0
+      }
+    },
+    {
+      "parameter_j": 3,
+      "start": 116507,
+      "endpoint": 131071,
+      "path": [
+        116507,
+        174761,
+        262142,
+        131071
+      ],
+      "initial_odd_budget": 2,
+      "following_even_budget": 1,
+      "reset_odd_budget": 17,
+      "initial_110_budget": 1,
+      "original_target_still_unresolved": true,
+      "switch_geometry": {
+        "source_word": "1",
+        "target_word": "1",
+        "bridge": "0",
+        "start": 262142,
+        "endpoint": 131071,
+        "constant": 1,
+        "constant_valuation": 0,
+        "source_valuation": 0,
+        "target_valuation": 17,
+        "regime": "resonant",
+        "predicted_valuation": null,
+        "resonant_lower_bound": 0
+      }
+    },
+    {
+      "parameter_j": 10,
+      "start": 512409557603043099,
+      "endpoint": 576460752303423487,
+      "path": [
+        512409557603043099,
+        768614336404564649,
+        1152921504606846974,
+        576460752303423487
+      ],
+      "initial_odd_budget": 2,
+      "following_even_budget": 1,
+      "reset_odd_budget": 59,
+      "initial_110_budget": 1,
+      "original_target_still_unresolved": true,
+      "switch_geometry": {
+        "source_word": "1",
+        "target_word": "1",
+        "bridge": "0",
+        "start": 1152921504606846974,
+        "endpoint": 576460752303423487,
+        "constant": 1,
+        "constant_valuation": 0,
+        "source_valuation": 0,
+        "target_valuation": 59,
+        "regime": "resonant",
+        "predicted_valuation": null,
+        "resonant_lower_bound": 0
+      }
+    },
+    {
+      "parameter_j": 100,
+      "start": 1844229141724885759338847939418293844894420547663305288886958813195845693961292509510980910643157241905865727382800350747731178255738566803505277704050650527582747468178448677193499,
+      "endpoint": 2074757784440496479256203931845580575506223116121218449997828664845326405706454073199853524473551897144098943305650394591197575537705887653943437417056981843530590901700754761842687,
+      "path": [
+        1844229141724885759338847939418293844894420547663305288886958813195845693961292509510980910643157241905865727382800350747731178255738566803505277704050650527582747468178448677193499,
+        2766343712587328639008271909127440767341630821494957933330438219793768540941938764266471365964735862858798591074200526121596767383607850205257916556075975791374121202267673015790249,
+        4149515568880992958512407863691161151012446232242436899995657329690652811412908146399707048947103794288197886611300789182395151075411775307886874834113963687061181803401509523685374,
+        2074757784440496479256203931845580575506223116121218449997828664845326405706454073199853524473551897144098943305650394591197575537705887653943437417056981843530590901700754761842687
+      ],
+      "initial_odd_budget": 2,
+      "following_even_budget": 1,
+      "reset_odd_budget": 599,
+      "initial_110_budget": 1,
+      "original_target_still_unresolved": true,
+      "switch_geometry": {
+        "source_word": "1",
+        "target_word": "1",
+        "bridge": "0",
+        "start": 4149515568880992958512407863691161151012446232242436899995657329690652811412908146399707048947103794288197886611300789182395151075411775307886874834113963687061181803401509523685374,
+        "endpoint": 2074757784440496479256203931845580575506223116121218449997828664845326405706454073199853524473551897144098943305650394591197575537705887653943437417056981843530590901700754761842687,
+        "constant": 1,
+        "constant_valuation": 0,
+        "source_valuation": 0,
+        "target_valuation": 599,
+        "regime": "resonant",
+        "predicted_valuation": null,
+        "resonant_lower_bound": 0
+      }
+    }
+  ],
+  "switch_regimes": [
+    {
+      "source_word": "1",
+      "target_word": "11",
+      "bridge": "",
+      "start": 7,
+      "endpoint": 7,
+      "constant": 0,
+      "constant_valuation": null,
+      "source_valuation": 3,
+      "target_valuation": 3,
+      "regime": "coincident transported centres",
+      "predicted_valuation": 3,
+      "resonant_lower_bound": null
+    },
+    {
+      "source_word": "1",
+      "target_word": "110",
+      "bridge": "",
+      "start": 7,
+      "endpoint": 7,
+      "constant": 4,
+      "constant_valuation": 2,
+      "source_valuation": 3,
+      "target_valuation": 2,
+      "regime": "nonresonant",
+      "predicted_valuation": 2,
+      "resonant_lower_bound": null
+    },
+    {
+      "source_word": "1",
+      "target_word": "110",
+      "bridge": "",
+      "start": 3,
+      "endpoint": 3,
+      "constant": 4,
+      "constant_valuation": 2,
+      "source_valuation": 2,
+      "target_valuation": 3,
+      "regime": "resonant",
+      "predicted_valuation": null,
+      "resonant_lower_bound": 3
+    },
+    {
+      "source_word": "1",
+      "target_word": "1",
+      "bridge": "0",
+      "start": 62,
+      "endpoint": 31,
+      "constant": 1,
+      "constant_valuation": 0,
+      "source_valuation": 0,
+      "target_valuation": 5,
+      "regime": "resonant",
+      "predicted_valuation": null,
+      "resonant_lower_bound": 0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+test_all_rule_semantics (collatz_ordinal.rewriting.test_rewriting.RewritingTests.test_all_rule_semantics) ... ok
+test_collision_and_stop_at_one (collatz_ordinal.rewriting.test_rewriting.RewritingTests.test_collision_and_stop_at_one) ... ok
+test_diamond_by_disjoint_redexes (collatz_ordinal.rewriting.test_rewriting.RewritingTests.test_diamond_by_disjoint_redexes) ... ok
+test_long_carry_and_large_contexts (collatz_ordinal.rewriting.test_rewriting.RewritingTests.test_long_carry_and_large_contexts) ... ok
+test_normalization_exact_cost_and_bound (collatz_ordinal.rewriting.test_rewriting.RewritingTests.test_normalization_exact_cost_and_bound) ... ok
+test_symbolic_certificates_and_negative_control (collatz_ordinal.rewriting.test_rewriting.RewritingTests.test_symbolic_certificates_and_negative_control) ... ok
+test_symbolic_deltas_in_arbitrary_contexts (collatz_ordinal.rewriting.test_rewriting.RewritingTests.test_symbolic_deltas_in_arbitrary_contexts) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 10.438s
+
+OK

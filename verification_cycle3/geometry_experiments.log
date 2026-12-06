@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "polynomial_feature_collisions": 5,
+    "collision_arithmetic_steps": 31,
+    "unbounded_reset_family_examples": 5,
+    "largest_reset_budget": 599
+  },
+  "small_collision": {
+    "start": 8423,
+    "endpoint": 14215,
+    "word": "1110",
+    "path": [
+      8423,
+      12635,
+      18953,
+      28430,
+      14215
+    ],
+    "common_features": {
+      "bit_length": 14,
+      "residue": 7,
+      "valuations": [
+        3,
+        2
+      ]
+    }
+  },
+  "output": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/switching_geometry/results.json"
+}

@@ -1,0 +1,11 @@
+test_arbitrarily_long_finite_switching_prefix (collatz_ordinal.switching_barriers.test_dictionary.SwitchingDictionaryTests.test_arbitrarily_long_finite_switching_prefix) ... ok
+test_common_center_arbitrary_switching_exact_bound (collatz_ordinal.switching_barriers.test_dictionary.SwitchingDictionaryTests.test_common_center_arbitrary_switching_exact_bound) ... ok
+test_constructive_unbounded_resets (collatz_ordinal.switching_barriers.test_dictionary.SwitchingDictionaryTests.test_constructive_unbounded_resets) ... ok
+test_invalid_dictionary_and_guard_rejected (collatz_ordinal.switching_barriers.test_dictionary.SwitchingDictionaryTests.test_invalid_dictionary_and_guard_rejected) ... ok
+test_naive_aggregates_increase_and_complete_vector_returns (collatz_ordinal.switching_barriers.test_dictionary.SwitchingDictionaryTests.test_naive_aggregates_increase_and_complete_vector_returns) ... ok
+test_prefix_free_pair_geometry (collatz_ordinal.switching_barriers.test_dictionary.SwitchingDictionaryTests.test_prefix_free_pair_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK

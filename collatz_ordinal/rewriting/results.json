@@ -1,0 +1,650 @@
+{
+  "scope": "Finite regression evidence only; universal mathematical proofs in REPORT.md; no global Collatz conclusion.",
+  "symbolic_certificate": {
+    "natural_template": "d^2+2*d+i+b",
+    "natural_rules": [
+      {
+        "rule": "f0->0f",
+        "delta": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "accepted": true
+      },
+      {
+        "rule": "f1->0t",
+        "delta": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "accepted": true
+      },
+      {
+        "rule": "f2->1f",
+        "delta": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "accepted": true
+      },
+      {
+        "rule": "t0->1t",
+        "delta": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "accepted": true
+      },
+      {
+        "rule": "t1->2f",
+        "delta": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "accepted": true
+      },
+      {
+        "rule": "t2->2t",
+        "delta": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "accepted": true
+      },
+      {
+        "rule": "L0->Lt",
+        "delta": {
+          "constant": -2,
+          "Dp": -2,
+          "Ds": -1,
+          "Bp": -1
+        },
+        "accepted": true
+      },
+      {
+        "rule": "L1->Lff",
+        "delta": {
+          "constant": -1,
+          "Dp": -2,
+          "Ds": 0,
+          "Bp": -1
+        },
+        "accepted": true
+      },
+      {
+        "rule": "L2->Lft",
+        "delta": {
+          "constant": -1,
+          "Dp": -2,
+          "Ds": 0,
+          "Bp": -1
+        },
+        "accepted": true
+      },
+      {
+        "rule": "fR->R",
+        "delta": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": -1,
+          "Bp": 0
+        },
+        "accepted": true
+      },
+      {
+        "rule": "tR->2R",
+        "delta": {
+          "constant": 2,
+          "Dp": 2,
+          "Ds": 1,
+          "Bp": 1
+        },
+        "accepted": false
+      }
+    ],
+    "ordinal_template": "omega^2*d+omega*i+b",
+    "ordinal_rules": [
+      {
+        "rule": "f0->0f",
+        "delta_d": 0,
+        "delta_i": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "delta_b": 0,
+        "accepted": true
+      },
+      {
+        "rule": "f1->0t",
+        "delta_d": 0,
+        "delta_i": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "delta_b": 0,
+        "accepted": true
+      },
+      {
+        "rule": "f2->1f",
+        "delta_d": 0,
+        "delta_i": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "delta_b": 0,
+        "accepted": true
+      },
+      {
+        "rule": "t0->1t",
+        "delta_d": 0,
+        "delta_i": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "delta_b": 0,
+        "accepted": true
+      },
+      {
+        "rule": "t1->2f",
+        "delta_d": 0,
+        "delta_i": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "delta_b": 0,
+        "accepted": true
+      },
+      {
+        "rule": "t2->2t",
+        "delta_d": 0,
+        "delta_i": {
+          "constant": -1,
+          "Dp": 0,
+          "Ds": 0,
+          "Bp": 0
+        },
+        "delta_b": 0,
+        "accepted": true
+      },
+      {
+        "rule": "L0->Lt",
+        "delta_d": -1,
+        "delta_i": {
+          "constant": 0,
+          "Dp": 0,
+          "Ds": 1,
+          "Bp": -1
+        },
+        "delta_b": 1,
+        "accepted": true
+      },
+      {
+        "rule": "L1->Lff",
+        "delta_d": -1,
+        "delta_i": {
+          "constant": 0,
+          "Dp": 0,
+          "Ds": 2,
+          "Bp": -1
+        },
+        "delta_b": 2,
+        "accepted": true
+      },
+      {
+        "rule": "L2->Lft",
+        "delta_d": -1,
+        "delta_i": {
+          "constant": 0,
+          "Dp": 0,
+          "Ds": 2,
+          "Bp": -1
+        },
+        "delta_b": 2,
+        "accepted": true
+      },
+      {
+        "rule": "fR->R",
+        "delta_d": 0,
+        "delta_i": {
+          "constant": 0,
+          "Dp": 0,
+          "Ds": -1,
+          "Bp": 0
+        },
+        "delta_b": -1,
+        "accepted": true
+      },
+      {
+        "rule": "tR->2R",
+        "delta_d": 1,
+        "delta_i": {
+          "constant": 0,
+          "Dp": 0,
+          "Ds": -1,
+          "Bp": 1
+        },
+        "delta_b": -1,
+        "accepted": false
+      }
+    ],
+    "semantics": [
+      {
+        "rule": "f0->0f",
+        "accepted": true,
+        "identity": {
+          "left_affine": [
+            6,
+            0
+          ],
+          "right_affine": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "rule": "f1->0t",
+        "accepted": true,
+        "identity": {
+          "left_affine": [
+            6,
+            1
+          ],
+          "right_affine": [
+            6,
+            1
+          ]
+        }
+      },
+      {
+        "rule": "f2->1f",
+        "accepted": true,
+        "identity": {
+          "left_affine": [
+            6,
+            2
+          ],
+          "right_affine": [
+            6,
+            2
+          ]
+        }
+      },
+      {
+        "rule": "t0->1t",
+        "accepted": true,
+        "identity": {
+          "left_affine": [
+            6,
+            3
+          ],
+          "right_affine": [
+            6,
+            3
+          ]
+        }
+      },
+      {
+        "rule": "t1->2f",
+        "accepted": true,
+        "identity": {
+          "left_affine": [
+            6,
+            4
+          ],
+          "right_affine": [
+            6,
+            4
+          ]
+        }
+      },
+      {
+        "rule": "t2->2t",
+        "accepted": true,
+        "identity": {
+          "left_affine": [
+            6,
+            5
+          ],
+          "right_affine": [
+            6,
+            5
+          ]
+        }
+      },
+      {
+        "rule": "L0->Lt",
+        "accepted": true,
+        "identity": {
+          "starting_at_one": [
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "rule": "L1->Lff",
+        "accepted": true,
+        "identity": {
+          "starting_at_one": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "rule": "L2->Lft",
+        "accepted": true,
+        "identity": {
+          "starting_at_one": [
+            5,
+            5
+          ]
+        }
+      },
+      {
+        "rule": "fR->R",
+        "accepted": true,
+        "identity": {
+          "left_affine": [
+            2,
+            0
+          ],
+          "right_affine": [
+            1,
+            0
+          ],
+          "equation": "left=2*right"
+        }
+      },
+      {
+        "rule": "tR->2R",
+        "accepted": true,
+        "identity": {
+          "left_affine": [
+            2,
+            1
+          ],
+          "right_affine": [
+            3,
+            2
+          ],
+          "equation": "2*right=3*left+1"
+        }
+      }
+    ],
+    "disjoint_redexes": {
+      "accepted": true,
+      "all_lhs_length_two": true,
+      "duplicate_lhs": false,
+      "overlaps": [],
+      "first_symbols": [
+        "L",
+        "f",
+        "t"
+      ],
+      "last_symbols": [
+        "0",
+        "1",
+        "2",
+        "R"
+      ]
+    }
+  },
+  "canonical_words_through_interior_length_5": 3906,
+  "one_step_transitions_checked": 7421,
+  "largest_admin_cost_in_enumeration": {
+    "steps": 23,
+    "word": "L21000R",
+    "integer": 432
+  },
+  "full_rewrite_starts_checked": 200,
+  "schedules": [
+    "leftmost",
+    "rightmost"
+  ],
+  "largest_full_rewrite_cost": {
+    "integer": 171,
+    "steps": 407
+  },
+  "selected_full_runs": [
+    {
+      "integer": 1,
+      "rewrites": 0,
+      "shortcut_steps": 0
+    },
+    {
+      "integer": 2,
+      "rewrites": 1,
+      "shortcut_steps": 1
+    },
+    {
+      "integer": 3,
+      "rewrites": 8,
+      "shortcut_steps": 5
+    },
+    {
+      "integer": 5,
+      "rewrites": 6,
+      "shortcut_steps": 4
+    },
+    {
+      "integer": 27,
+      "rewrites": 367,
+      "shortcut_steps": 70
+    },
+    {
+      "integer": 97,
+      "rewrites": 388,
+      "shortcut_steps": 75
+    },
+    {
+      "integer": 199,
+      "rewrites": 404,
+      "shortcut_steps": 76
+    }
+  ],
+  "count_only_collision": [
+    {
+      "word": "L0R",
+      "decoded": 3,
+      "counts": [
+        1,
+        0,
+        0
+      ],
+      "natural_potential": 3,
+      "exact_ten_rank": 1
+    },
+    {
+      "word": "LtR",
+      "decoded": 3,
+      "counts": [
+        0,
+        0,
+        1
+      ],
+      "natural_potential": 1,
+      "exact_ten_rank": 0
+    },
+    {
+      "word": "L2R",
+      "decoded": 5,
+      "counts": [
+        1,
+        0,
+        0
+      ],
+      "natural_potential": 3,
+      "exact_ten_rank": 1
+    }
+  ],
+  "symbol_frequencies_and_inversions_collision": [
+    {
+      "word": "LttfR",
+      "decoded": 14,
+      "inversions": 0,
+      "frequencies": {
+        "L": 1,
+        "f": 1,
+        "t": 2,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "R": 1
+      }
+    },
+    {
+      "word": "LttR",
+      "decoded": 7,
+      "inversions": 0,
+      "frequencies": {
+        "L": 1,
+        "f": 0,
+        "t": 2,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "R": 1
+      }
+    },
+    {
+      "word": "Lt2R",
+      "decoded": 11,
+      "inversions": 1,
+      "frequencies": {
+        "L": 1,
+        "f": 0,
+        "t": 1,
+        "0": 0,
+        "1": 0,
+        "2": 1,
+        "R": 1
+      }
+    },
+    {
+      "word": "L2tR",
+      "decoded": 11,
+      "inversions": 0,
+      "frequencies": {
+        "L": 1,
+        "f": 0,
+        "t": 1,
+        "0": 0,
+        "1": 0,
+        "2": 1,
+        "R": 1
+      }
+    },
+    {
+      "word": "LfttR",
+      "decoded": 11,
+      "inversions": 0,
+      "frequencies": {
+        "L": 1,
+        "f": 1,
+        "t": 2,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "R": 1
+      }
+    }
+  ],
+  "accepted_natural_templates_in_grid_a_0_3_c_0_6": [
+    {
+      "quadratic": 1,
+      "linear": 2
+    },
+    {
+      "quadratic": 1,
+      "linear": 3
+    },
+    {
+      "quadratic": 1,
+      "linear": 4
+    },
+    {
+      "quadratic": 1,
+      "linear": 5
+    },
+    {
+      "quadratic": 1,
+      "linear": 6
+    },
+    {
+      "quadratic": 2,
+      "linear": 1
+    },
+    {
+      "quadratic": 2,
+      "linear": 2
+    },
+    {
+      "quadratic": 2,
+      "linear": 3
+    },
+    {
+      "quadratic": 2,
+      "linear": 4
+    },
+    {
+      "quadratic": 2,
+      "linear": 5
+    },
+    {
+      "quadratic": 2,
+      "linear": 6
+    },
+    {
+      "quadratic": 3,
+      "linear": 0
+    },
+    {
+      "quadratic": 3,
+      "linear": 1
+    },
+    {
+      "quadratic": 3,
+      "linear": 2
+    },
+    {
+      "quadratic": 3,
+      "linear": 3
+    },
+    {
+      "quadratic": 3,
+      "linear": 4
+    },
+    {
+      "quadratic": 3,
+      "linear": 5
+    },
+    {
+      "quadratic": 3,
+      "linear": 6
+    }
+  ]
+}

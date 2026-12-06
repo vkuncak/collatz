@@ -1,0 +1,19 @@
+{
+  "verified_inputs": 99999,
+  "unresolved_inputs": [],
+  "maximum_first_descent_steps": 135,
+  "maximizing_inputs": [
+    35655
+  ],
+  "prefix_final_level": {
+    "depth": 20,
+    "new_closed_cylinders": 2652,
+    "unresolved_cylinders": 27328,
+    "denominator": 1048576,
+    "covered_density_numerator": 1021248
+  },
+  "closures_using_earlier_prefix": 0,
+  "family_density": 0.8568627488379457,
+  "family_density_error_bound": "1/36893488147419103232",
+  "output_directory": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/arithmetic"
+}

@@ -1,0 +1,10 @@
+test_cost_against_independent_rewrite_schedule (collatz_ordinal.integration_cycle2.test_compressed.CompressedTests.test_cost_against_independent_rewrite_schedule) ... ok
+test_coverage_gap_is_not_success (collatz_ordinal.integration_cycle2.test_compressed.CompressedTests.test_coverage_gap_is_not_success) ... ok
+test_early_one_and_end_budget (collatz_ordinal.integration_cycle2.test_compressed.CompressedTests.test_early_one_and_end_budget) ... ok
+test_exact_decrease_for_different_schedules (collatz_ordinal.integration_cycle2.test_compressed.CompressedTests.test_exact_decrease_for_different_schedules) ... ok
+test_natural_ranker_requires_fixed_valid_selector (collatz_ordinal.integration_cycle2.test_compressed.CompressedTests.test_natural_ranker_requires_fixed_valid_selector) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.373s
+
+OK

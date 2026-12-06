@@ -1,0 +1,19 @@
+[
+  "CollatzBasinRank.lean",
+  "CollatzCheckpoints.lean",
+  "CollatzCycle2Audit.lean",
+  "build.sh",
+  "receipt.py",
+  "FORMAL_RESULTS_CYCLE2.md",
+  "verification_receipt.json",
+  "lean_version.txt",
+  "lake_version.txt",
+  "axiom_audit.log",
+  "upstream_build.log",
+  "CollatzBasinRank.build.log",
+  "CollatzCheckpoints.build.log",
+  "dependency.CollatzFirstDescent.build.log",
+  "dependency.CollatzArithmetic.build.log",
+  "dependency.CollatzCalibration.build.log",
+  "PEER_REVIEW.md"
+]

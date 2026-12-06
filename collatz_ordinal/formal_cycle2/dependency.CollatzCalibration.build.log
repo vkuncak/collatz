@@ -1,0 +1,1 @@
+'CollatzOrdinal.ordinary_power_two_firstHit' depends on axioms: [propext, Classical.choice, Quot.sound]

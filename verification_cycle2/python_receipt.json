@@ -1,0 +1,150 @@
+{
+  "status": "passed",
+  "python": "3.12.16",
+  "scope": "Cycle-2 Python tests and finite exact experiments; separate pinned Lean receipts apply.",
+  "jobs": [
+    {
+      "name": "transport_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "collatz_ordinal.transport.test_transport"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 7,
+      "log": "verification_cycle2/transport_tests.log",
+      "log_sha256": "6a06c388c62a200547ad141a3e37917ff278b0f62c56f88b26976af50508b007"
+    },
+    {
+      "name": "rewrite_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "collatz_ordinal.rewrite_cycle2.test_cycle2"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 6,
+      "log": "verification_cycle2/rewrite_tests.log",
+      "log_sha256": "2a16a851e4fa9a610ea56802a13726e0114199edf6f72a07a8fc2e62ddc5b330"
+    },
+    {
+      "name": "compressed_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "collatz_ordinal.integration_cycle2.test_compressed"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 5,
+      "log": "verification_cycle2/compressed_tests.log",
+      "log_sha256": "bc733870e85ef676ba42718fa327a1f75e98742a3548a7eccc12b39a36614178"
+    },
+    {
+      "name": "pump_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "collatz_ordinal.obligations.test_pumps"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 4,
+      "log": "verification_cycle2/pump_tests.log",
+      "log_sha256": "ba70c3436b4c805d02e26a1993f5c0e98949b78f418c373a59933a1cd4215927"
+    },
+    {
+      "name": "transport_experiments",
+      "arguments": [
+        "-m",
+        "collatz_ordinal.transport.experiments"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 0,
+      "log": "verification_cycle2/transport_experiments.log",
+      "log_sha256": "5e2de133140acc7bac1ca1d6683173e3f16ff2fd287853df2b560b395357f00d"
+    },
+    {
+      "name": "rewrite_witnesses",
+      "arguments": [
+        "-m",
+        "collatz_ordinal.rewrite_cycle2.window_witnesses"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 0,
+      "log": "verification_cycle2/rewrite_witnesses.log",
+      "log_sha256": "2ec177a605e23f91d738b5400dae7fd10cc39fbc416e4cd5fd56e1f98766a371"
+    },
+    {
+      "name": "compressed_experiments",
+      "arguments": [
+        "-m",
+        "collatz_ordinal.integration_cycle2.experiments"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 0,
+      "log": "verification_cycle2/compressed_experiments.log",
+      "log_sha256": "9f49b3c2e9159439bc64fb16ad1e4ae29b1fd778492023d24c56756edd847bf4"
+    },
+    {
+      "name": "pump_experiments",
+      "arguments": [
+        "-m",
+        "collatz_ordinal.obligations.experiments"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "test_groups": 0,
+      "log": "verification_cycle2/pump_experiments.log",
+      "log_sha256": "fe815d8ac91d806004ebe2229b0344c08e7160c6a5e733276690a21ce17052b7"
+    }
+  ],
+  "test_groups": 22,
+  "source_sha256": {
+    "collatz_ordinal/arithmetic/certificates.py": "634d2dbfe2430ebcae8d8907fe97821c70654c04576c900088e3063ee6d1747c",
+    "collatz_ordinal/arithmetic/run_experiments.py": "97f109ecd226845fbad88283e2e52ad155b3088931fdb3163f4426101abd1e92",
+    "collatz_ordinal/arithmetic/test_certificates.py": "be81926f465ff5ce8d09489e414d2b8488c465a73107df43b25990dd20e45510",
+    "collatz_ordinal/integration/checkpoint.py": "658ebd16c2e48219a52d9de52804ea3946a7e1b7464510af1f18dfefc388f41b",
+    "collatz_ordinal/integration/test_checkpoint.py": "38bbb7e1922f9fd38470575c0c29ae0b36bffa7cb22c56d288a695152f63e465",
+    "collatz_ordinal/integration_cycle2/__init__.py": "a4faca11b327779e61f37be7481151455c1ae8c3e66bc2f2e6b5c2db769c9a4c",
+    "collatz_ordinal/integration_cycle2/compressed.py": "033731fcca8abf620234e72db40459c32f711da6652bf8423c592d47ef78b9af",
+    "collatz_ordinal/integration_cycle2/experiments.py": "b53c4e5a0022f08ad150444ce0af8e477342b915f3b543055bd055d2e6d45040",
+    "collatz_ordinal/integration_cycle2/test_compressed.py": "efe45fae58011228a33659c36328e69242dd7844b1a41201f7073e14d810468f",
+    "collatz_ordinal/obligations/__init__.py": "842c398f9b2d524add7c1df6d9d905442a57870666e5a88557d49fdcfa11ae22",
+    "collatz_ordinal/obligations/experiments.py": "23129c39e598972e683a0b1dd54e353c1e6bd800fa62f8118cf989b3bcc414c6",
+    "collatz_ordinal/obligations/pumps.py": "1f1fda795e601e23a288882bb8507c53021c2f299b06a790f0b0945e4c3d9031",
+    "collatz_ordinal/obligations/test_pumps.py": "26f15854a6ae5705c35829909a041bd23d05fa7035b02356d19f86e019a2331c",
+    "collatz_ordinal/ordinals/polynomial.py": "d81b5ec9a4cc731e30f5e9ce36497f5f300f8c16ec69da520465cbcce26667c8",
+    "collatz_ordinal/ordinals/test_polynomial.py": "df92b9fea51214d208e93c4bdc641a04893a5cc810eff57523800aaeec188076",
+    "collatz_ordinal/rewrite_cycle2/__init__.py": "debabfce9dad50214830ec51b95ab96a55b1085ff23c7b13601128f8fbaa5f87",
+    "collatz_ordinal/rewrite_cycle2/quotient.py": "26d8c1d11678c814400583bcfdccca20b5e3f531797253ead650e7cf8527ff9d",
+    "collatz_ordinal/rewrite_cycle2/test_cycle2.py": "9b1ef27d319df508bd9ad973c1bd91f2ce509e647bfd8197e3450edc4811d253",
+    "collatz_ordinal/rewrite_cycle2/window_witnesses.py": "35cb5d694cf0a9d850fac579b1a3d655d061cbb1d000d824d5898276fa6eaaaf",
+    "collatz_ordinal/rewriting/__init__.py": "0117a14af042f506f399540997feaf5b440af654179cc13e647d9b2fb65d3d43",
+    "collatz_ordinal/rewriting/certificate.py": "8df0060fb10c2ddd86590556b09a024b0b1ee4e3c1dbf942214a67fcdf01243d",
+    "collatz_ordinal/rewriting/experiments.py": "f3964f9c22c786f96df3d269f61cde4acfa24dee1c645c4a6e6c93b6e0616c17",
+    "collatz_ordinal/rewriting/rules.py": "b438431900e0a4340dcdddf07c213c325f2fc5508db05b3c4d6f1c8001c09480",
+    "collatz_ordinal/rewriting/test_rewriting.py": "ce278394cbbe8eb06d7c38c1de6b00ece91795ed38f1223ee39657f630cb5f76",
+    "collatz_ordinal/transport/__init__.py": "7674bd85176420901189e68a9b28586828acbb086c292f8956ec4451dbe8557e",
+    "collatz_ordinal/transport/experiments.py": "569f11c432274efa4e46401269f0a2249b807c55addd3103f3d5fe4532f7bdcb",
+    "collatz_ordinal/transport/test_transport.py": "c37d2433efbc8074dae4e473d9e9d65312b9641a2b425b55869b7a36ea124d3c",
+    "collatz_ordinal/transport/transport.py": "ac5f9a84ab1b24750f0a0c4d770f1791dcdba270299be7cacc2357fe67c9ccd8",
+    "verify_cycle2.py": "4a978fc7b562ea9419260246a54a4ee3edb150aa3c542afa3f28ca2cafd2a313"
+  },
+  "result_sha256": {
+    "collatz_ordinal/transport/results.json": "e3d9fdfbac5c187d81c8ee9557ebc219109d32b3607ffd7f6199fbeeb147cc8d",
+    "collatz_ordinal/rewrite_cycle2/witnesses.json": "717342c58e7b76fb62836564f44b5931a7de3fc463c6e8d30b875ad3084e4b1f",
+    "collatz_ordinal/integration_cycle2/results.json": "a5cf311e7f1b21d2d7dbc96a5ca6d1c0c509551e6d69de9565ff19bb9826755d",
+    "collatz_ordinal/obligations/results.json": "0aea7382c9c1fa86a7a51dadea2edba67766795308e831b423a41699420f76ef"
+  },
+  "completed_at_utc": "2026-12-06T11:33:41.855222+00:00"
+}

@@ -1,0 +1,1635 @@
+{
+  "map_convention": "C(n)=n/2 for even n, (3n+1)/2 for odd n; first descent below the original n; n>=2",
+  "claim_scope": "finite verified experiments and symbolic residue families; universal coverage is not claimed",
+  "input_verification": {
+    "inclusive_lower": 2,
+    "inclusive_upper": 100000,
+    "maximum_per_input_steps": 10000,
+    "verified_inputs": 99999,
+    "unresolved_inputs": [],
+    "maximum_first_descent_steps": 135,
+    "maximizing_inputs": [
+      35655
+    ],
+    "first_descent_step_histogram": {
+      "1": 50000,
+      "2": 24999,
+      "4": 6250,
+      "5": 6250,
+      "7": 2345,
+      "8": 2734,
+      "10": 1171,
+      "12": 731,
+      "13": 1038,
+      "15": 527,
+      "16": 724,
+      "18": 374,
+      "20": 287,
+      "21": 383,
+      "23": 209,
+      "24": 296,
+      "26": 160,
+      "27": 234,
+      "29": 119,
+      "31": 85,
+      "32": 129,
+      "34": 84,
+      "35": 112,
+      "37": 60,
+      "39": 51,
+      "40": 74,
+      "42": 41,
+      "43": 80,
+      "45": 37,
+      "46": 53,
+      "48": 24,
+      "50": 20,
+      "51": 29,
+      "53": 24,
+      "54": 33,
+      "56": 17,
+      "58": 17,
+      "59": 23,
+      "61": 8,
+      "62": 15,
+      "64": 13,
+      "65": 16,
+      "67": 16,
+      "69": 12,
+      "70": 20,
+      "72": 12,
+      "73": 9,
+      "75": 5,
+      "77": 3,
+      "78": 7,
+      "80": 4,
+      "81": 4,
+      "83": 2,
+      "86": 3,
+      "88": 1,
+      "89": 4,
+      "91": 1,
+      "92": 2,
+      "96": 1,
+      "100": 1,
+      "105": 3,
+      "108": 1,
+      "110": 1,
+      "111": 1,
+      "116": 1,
+      "119": 1,
+      "121": 1,
+      "123": 1,
+      "124": 2,
+      "126": 1,
+      "127": 1,
+      "129": 1,
+      "135": 1
+    }
+  },
+  "prefix_cover": {
+    "max_depth": 20,
+    "levels": [
+      {
+        "depth": 1,
+        "new_closed_cylinders": 1,
+        "unresolved_cylinders": 1,
+        "denominator": 2,
+        "covered_density_numerator": 1
+      },
+      {
+        "depth": 2,
+        "new_closed_cylinders": 1,
+        "unresolved_cylinders": 1,
+        "denominator": 4,
+        "covered_density_numerator": 3
+      },
+      {
+        "depth": 3,
+        "new_closed_cylinders": 0,
+        "unresolved_cylinders": 2,
+        "denominator": 8,
+        "covered_density_numerator": 6
+      },
+      {
+        "depth": 4,
+        "new_closed_cylinders": 1,
+        "unresolved_cylinders": 3,
+        "denominator": 16,
+        "covered_density_numerator": 13
+      },
+      {
+        "depth": 5,
+        "new_closed_cylinders": 2,
+        "unresolved_cylinders": 4,
+        "denominator": 32,
+        "covered_density_numerator": 28
+      },
+      {
+        "depth": 6,
+        "new_closed_cylinders": 0,
+        "unresolved_cylinders": 8,
+        "denominator": 64,
+        "covered_density_numerator": 56
+      },
+      {
+        "depth": 7,
+        "new_closed_cylinders": 3,
+        "unresolved_cylinders": 13,
+        "denominator": 128,
+        "covered_density_numerator": 115
+      },
+      {
+        "depth": 8,
+        "new_closed_cylinders": 7,
+        "unresolved_cylinders": 19,
+        "denominator": 256,
+        "covered_density_numerator": 237
+      },
+      {
+        "depth": 9,
+        "new_closed_cylinders": 0,
+        "unresolved_cylinders": 38,
+        "denominator": 512,
+        "covered_density_numerator": 474
+      },
+      {
+        "depth": 10,
+        "new_closed_cylinders": 12,
+        "unresolved_cylinders": 64,
+        "denominator": 1024,
+        "covered_density_numerator": 960
+      },
+      {
+        "depth": 11,
+        "new_closed_cylinders": 0,
+        "unresolved_cylinders": 128,
+        "denominator": 2048,
+        "covered_density_numerator": 1920
+      },
+      {
+        "depth": 12,
+        "new_closed_cylinders": 30,
+        "unresolved_cylinders": 226,
+        "denominator": 4096,
+        "covered_density_numerator": 3870
+      },
+      {
+        "depth": 13,
+        "new_closed_cylinders": 85,
+        "unresolved_cylinders": 367,
+        "denominator": 8192,
+        "covered_density_numerator": 7825
+      },
+      {
+        "depth": 14,
+        "new_closed_cylinders": 0,
+        "unresolved_cylinders": 734,
+        "denominator": 16384,
+        "covered_density_numerator": 15650
+      },
+      {
+        "depth": 15,
+        "new_closed_cylinders": 173,
+        "unresolved_cylinders": 1295,
+        "denominator": 32768,
+        "covered_density_numerator": 31473
+      },
+      {
+        "depth": 16,
+        "new_closed_cylinders": 476,
+        "unresolved_cylinders": 2114,
+        "denominator": 65536,
+        "covered_density_numerator": 63422
+      },
+      {
+        "depth": 17,
+        "new_closed_cylinders": 0,
+        "unresolved_cylinders": 4228,
+        "denominator": 131072,
+        "covered_density_numerator": 126844
+      },
+      {
+        "depth": 18,
+        "new_closed_cylinders": 961,
+        "unresolved_cylinders": 7495,
+        "denominator": 262144,
+        "covered_density_numerator": 254649
+      },
+      {
+        "depth": 19,
+        "new_closed_cylinders": 0,
+        "unresolved_cylinders": 14990,
+        "denominator": 524288,
+        "covered_density_numerator": 509298
+      },
+      {
+        "depth": 20,
+        "new_closed_cylinders": 2652,
+        "unresolved_cylinders": 27328,
+        "denominator": 1048576,
+        "covered_density_numerator": 1021248
+      }
+    ],
+    "closures_using_earlier_prefix": 0,
+    "all_odd_cylinder_unresolved": true
+  },
+  "odd_run_family": {
+    "h_lower": 2,
+    "h_upper": 64,
+    "formula": "q=min{q>=1:2^q(2^h-1)>3^h-1}; r=(3^h)^(-1) mod 2^q; n == 2^h*r-1 mod 2^(h+q)",
+    "total_density_including_even_and_1_mod_4_lower": "4344810311510529406887311142253/5070602400912917605986812821504",
+    "total_density_upper": "4344810311510529407024750095725/5070602400912917605986812821504",
+    "density_decimal": 0.8568627488379457,
+    "tail_error_upper": "1/36893488147419103232",
+    "baseline_density_even_1_mod_4_3_mod_16": "13/16",
+    "certificates": [
+      {
+        "h": 2,
+        "q": 2,
+        "inverse_residue": 1,
+        "certificate": {
+          "depth": 4,
+          "residue": 3,
+          "word": "1100",
+          "steps": 4,
+          "odd_steps": 2,
+          "offset": 5,
+          "least": 3,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 9,
+          "denominator": 16,
+          "margin": 16
+        }
+      },
+      {
+        "h": 3,
+        "q": 2,
+        "inverse_residue": 3,
+        "certificate": {
+          "depth": 5,
+          "residue": 23,
+          "word": "11100",
+          "steps": 5,
+          "odd_steps": 3,
+          "offset": 19,
+          "least": 23,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 27,
+          "denominator": 32,
+          "margin": 96
+        }
+      },
+      {
+        "h": 4,
+        "q": 3,
+        "inverse_residue": 1,
+        "certificate": {
+          "depth": 7,
+          "residue": 15,
+          "word": "1111000",
+          "steps": 7,
+          "odd_steps": 4,
+          "offset": 65,
+          "least": 15,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 81,
+          "denominator": 128,
+          "margin": 640
+        }
+      },
+      {
+        "h": 5,
+        "q": 3,
+        "inverse_residue": 3,
+        "certificate": {
+          "depth": 8,
+          "residue": 95,
+          "word": "11111000",
+          "steps": 8,
+          "odd_steps": 5,
+          "offset": 211,
+          "least": 95,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 243,
+          "denominator": 256,
+          "margin": 1024
+        }
+      },
+      {
+        "h": 6,
+        "q": 4,
+        "inverse_residue": 9,
+        "certificate": {
+          "depth": 10,
+          "residue": 575,
+          "word": "1111110000",
+          "steps": 10,
+          "odd_steps": 6,
+          "offset": 665,
+          "least": 575,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 729,
+          "denominator": 1024,
+          "margin": 168960
+        }
+      },
+      {
+        "h": 7,
+        "q": 5,
+        "inverse_residue": 3,
+        "certificate": {
+          "depth": 12,
+          "residue": 383,
+          "word": "111111100000",
+          "steps": 12,
+          "odd_steps": 7,
+          "offset": 2059,
+          "least": 383,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 2187,
+          "denominator": 4096,
+          "margin": 729088
+        }
+      },
+      {
+        "h": 8,
+        "q": 5,
+        "inverse_residue": 1,
+        "certificate": {
+          "depth": 13,
+          "residue": 255,
+          "word": "1111111100000",
+          "steps": 13,
+          "odd_steps": 8,
+          "offset": 6305,
+          "least": 255,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 6561,
+          "denominator": 8192,
+          "margin": 409600
+        }
+      },
+      {
+        "h": 9,
+        "q": 6,
+        "inverse_residue": 11,
+        "certificate": {
+          "depth": 15,
+          "residue": 5631,
+          "word": "111111111000000",
+          "steps": 15,
+          "odd_steps": 9,
+          "offset": 19171,
+          "least": 5631,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 19683,
+          "denominator": 32768,
+          "margin": 73662464
+        }
+      },
+      {
+        "h": 10,
+        "q": 6,
+        "inverse_residue": 25,
+        "certificate": {
+          "depth": 16,
+          "residue": 25599,
+          "word": "1111111111000000",
+          "steps": 16,
+          "odd_steps": 10,
+          "offset": 58025,
+          "least": 25599,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 59049,
+          "denominator": 65536,
+          "margin": 166002688
+        }
+      },
+      {
+        "h": 11,
+        "q": 7,
+        "inverse_residue": 51,
+        "certificate": {
+          "depth": 18,
+          "residue": 104447,
+          "word": "111111111110000000",
+          "steps": 18,
+          "odd_steps": 11,
+          "offset": 175099,
+          "least": 104447,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 177147,
+          "denominator": 262144,
+          "margin": 8877506560
+        }
+      },
+      {
+        "h": 12,
+        "q": 8,
+        "inverse_residue": 17,
+        "certificate": {
+          "depth": 20,
+          "residue": 69631,
+          "word": "11111111111100000000",
+          "steps": 20,
+          "odd_steps": 12,
+          "offset": 527345,
+          "least": 69631,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 531441,
+          "denominator": 1048576,
+          "margin": 36008099840
+        }
+      },
+      {
+        "h": 13,
+        "q": 8,
+        "inverse_residue": 91,
+        "certificate": {
+          "depth": 21,
+          "residue": 745471,
+          "word": "111111111111100000000",
+          "steps": 21,
+          "odd_steps": 13,
+          "offset": 1586131,
+          "least": 745471,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 1594323,
+          "denominator": 2097152,
+          "margin": 374842851328
+        }
+      },
+      {
+        "h": 14,
+        "q": 9,
+        "inverse_residue": 201,
+        "certificate": {
+          "depth": 23,
+          "residue": 3293183,
+          "word": "11111111111111000000000",
+          "steps": 23,
+          "odd_steps": 14,
+          "offset": 4766585,
+          "least": 3293183,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 4782969,
+          "denominator": 8388608,
+          "margin": 11874024292352
+        }
+      },
+      {
+        "h": 15,
+        "q": 9,
+        "inverse_residue": 67,
+        "certificate": {
+          "depth": 24,
+          "residue": 2195455,
+          "word": "111111111111111000000000",
+          "steps": 24,
+          "odd_steps": 15,
+          "offset": 14316139,
+          "least": 2195455,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 14348907,
+          "denominator": 16777216,
+          "margin": 5331228819456
+        }
+      },
+      {
+        "h": 16,
+        "q": 10,
+        "inverse_residue": 193,
+        "certificate": {
+          "depth": 26,
+          "residue": 12648447,
+          "word": "11111111111111110000000000",
+          "steps": 26,
+          "odd_steps": 16,
+          "offset": 42981185,
+          "least": 12648447,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 43046721,
+          "denominator": 67108864,
+          "margin": 304348697460736
+        }
+      },
+      {
+        "h": 17,
+        "q": 10,
+        "inverse_residue": 747,
+        "certificate": {
+          "depth": 27,
+          "residue": 97910783,
+          "word": "111111111111111110000000000",
+          "steps": 27,
+          "odd_steps": 17,
+          "offset": 129009091,
+          "least": 97910783,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 129140163,
+          "denominator": 134217728,
+          "margin": 497148235874304
+        }
+      },
+      {
+        "h": 18,
+        "q": 11,
+        "inverse_residue": 249,
+        "certificate": {
+          "depth": 29,
+          "residue": 65273855,
+          "word": "11111111111111111100000000000",
+          "steps": 29,
+          "odd_steps": 18,
+          "offset": 387158345,
+          "least": 65273855,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 387420489,
+          "denominator": 536870912,
+          "margin": 9755204853432320
+        }
+      },
+      {
+        "h": 19,
+        "q": 12,
+        "inverse_residue": 83,
+        "certificate": {
+          "depth": 31,
+          "residue": 43515903,
+          "word": "1111111111111111111000000000000",
+          "steps": 31,
+          "odd_steps": 19,
+          "offset": 1161737179,
+          "least": 43515903,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 1162261467,
+          "denominator": 2147483648,
+          "margin": 42872831700107264
+        }
+      },
+      {
+        "h": 20,
+        "q": 12,
+        "inverse_residue": 1393,
+        "certificate": {
+          "depth": 32,
+          "residue": 1460666367,
+          "word": "11111111111111111111000000000000",
+          "steps": 32,
+          "odd_steps": 20,
+          "offset": 3485735825,
+          "least": 1460666367,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 3486784401,
+          "denominator": 4294967296,
+          "margin": 1180485569625456640
+        }
+      },
+      {
+        "h": 21,
+        "q": 13,
+        "inverse_residue": 3195,
+        "certificate": {
+          "depth": 34,
+          "residue": 6700400639,
+          "word": "1111111111111111111110000000000000",
+          "steps": 34,
+          "odd_steps": 21,
+          "offset": 10458256051,
+          "least": 6700400639,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 10460353203,
+          "denominator": 17179869184,
+          "margin": 45023449162404855808
+        }
+      },
+      {
+        "h": 22,
+        "q": 13,
+        "inverse_residue": 1065,
+        "certificate": {
+          "depth": 35,
+          "residue": 4466933759,
+          "word": "11111111111111111111110000000000000",
+          "steps": 35,
+          "odd_steps": 22,
+          "offset": 31376865305,
+          "least": 4466933759,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 31381059609,
+          "denominator": 34359738368,
+          "margin": 13305560674416459776
+        }
+      },
+      {
+        "h": 23,
+        "q": 14,
+        "inverse_residue": 8547,
+        "certificate": {
+          "depth": 37,
+          "residue": 71697432575,
+          "word": "1111111111111111111111100000000000000",
+          "steps": 37,
+          "odd_steps": 23,
+          "offset": 94134790219,
+          "least": 71697432575,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 94143178827,
+          "denominator": 137438953472,
+          "margin": 3104195883298147270656
+        }
+      },
+      {
+        "h": 24,
+        "q": 15,
+        "inverse_residue": 2849,
+        "certificate": {
+          "depth": 39,
+          "residue": 47798288383,
+          "word": "111111111111111111111111000000000000000",
+          "steps": 39,
+          "odd_steps": 24,
+          "offset": 282412759265,
+          "least": 47798288383,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 282429536481,
+          "denominator": 549755813888,
+          "margin": 12777738499571230703616
+        }
+      },
+      {
+        "h": 25,
+        "q": 15,
+        "inverse_residue": 22795,
+        "certificate": {
+          "depth": 40,
+          "residue": 764873277439,
+          "word": "1111111111111111111111111000000000000000",
+          "steps": 40,
+          "odd_steps": 25,
+          "offset": 847255055011,
+          "least": 764873277439,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 847288609443,
+          "denominator": 1099511627776,
+          "margin": 192918646677071437234176
+        }
+      },
+      {
+        "h": 26,
+        "q": 16,
+        "inverse_residue": 18521,
+        "certificate": {
+          "depth": 42,
+          "residue": 1242923270143,
+          "word": "111111111111111111111111110000000000000000",
+          "steps": 42,
+          "odd_steps": 26,
+          "offset": 2541798719465,
+          "least": 1242923270143,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 2541865828329,
+          "denominator": 4398046511104,
+          "margin": 2307090164208427713167360
+        }
+      },
+      {
+        "h": 27,
+        "q": 16,
+        "inverse_residue": 28019,
+        "certificate": {
+          "depth": 43,
+          "residue": 3760646520831,
+          "word": "1111111111111111111111111110000000000000000",
+          "steps": 43,
+          "odd_steps": 27,
+          "offset": 7625463267259,
+          "least": 3760646520831,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 7625597484987,
+          "denominator": 8796093022208,
+          "margin": 4401819969690740449083392
+        }
+      },
+      {
+        "h": 28,
+        "q": 17,
+        "inverse_residue": 31185,
+        "certificate": {
+          "depth": 45,
+          "residue": 8371159695359,
+          "word": "111111111111111111111111111100000000000000000",
+          "steps": 45,
+          "odd_steps": 28,
+          "offset": 22876524019505,
+          "least": 8371159695359,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 22876792454961,
+          "denominator": 35184372088832,
+          "margin": 103028714578459316593885184
+        }
+      },
+      {
+        "h": 29,
+        "q": 17,
+        "inverse_residue": 10395,
+        "certificate": {
+          "depth": 46,
+          "residue": 5580773130239,
+          "word": "1111111111111111111111111111100000000000000000",
+          "steps": 46,
+          "odd_steps": 29,
+          "offset": 68629840493971,
+          "least": 5580773130239,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 68630377364883,
+          "denominator": 70368744177664,
+          "margin": 9701430799198785202290688
+        }
+      },
+      {
+        "h": 30,
+        "q": 18,
+        "inverse_residue": 3465,
+        "certificate": {
+          "depth": 48,
+          "residue": 3720515420159,
+          "word": "111111111111111111111111111111000000000000000000",
+          "steps": 48,
+          "odd_steps": 30,
+          "offset": 205890058352825,
+          "least": 3720515420159,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 205891132094649,
+          "denominator": 281474976710656,
+          "margin": 281210859408549963563532288
+        }
+      },
+      {
+        "h": 31,
+        "q": 19,
+        "inverse_residue": 263299,
+        "certificate": {
+          "depth": 50,
+          "residue": 565430297034751,
+          "word": "11111111111111111111111111111110000000000000000000",
+          "steps": 50,
+          "odd_steps": 31,
+          "offset": 617671248800299,
+          "least": 565430297034751,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 617673396283947,
+          "denominator": 1125899906842624,
+          "margin": 287366666826127133834244784128
+        }
+      },
+      {
+        "h": 32,
+        "q": 19,
+        "inverse_residue": 262529,
+        "certificate": {
+          "depth": 51,
+          "residue": 1127553469251583,
+          "word": "111111111111111111111111111111110000000000000000000",
+          "steps": 51,
+          "odd_steps": 32,
+          "offset": 1853015893884545,
+          "least": 1127553469251583,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 1853020188851841,
+          "denominator": 2251799813685248,
+          "margin": 449645349447750931277452148736
+        }
+      },
+      {
+        "h": 33,
+        "q": 20,
+        "inverse_residue": 437035,
+        "certificate": {
+          "depth": 53,
+          "residue": 3754102064414719,
+          "word": "11111111111111111111111111111111100000000000000000000",
+          "steps": 53,
+          "odd_steps": 33,
+          "offset": 5559051976620931,
+          "least": 3754102064414719,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 5559060566555523,
+          "denominator": 9007199254740992,
+          "margin": 12944664567705324657281628897280
+        }
+      },
+      {
+        "h": 34,
+        "q": 20,
+        "inverse_residue": 844729,
+        "certificate": {
+          "depth": 54,
+          "residue": 14512333715931135,
+          "word": "111111111111111111111111111111111100000000000000000000",
+          "steps": 54,
+          "odd_steps": 34,
+          "offset": 16677164519797385,
+          "least": 14512333715931135,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 16677181699666569,
+          "denominator": 18014398509481984,
+          "margin": 19406136594594102728259681648640
+        }
+      },
+      {
+        "h": 35,
+        "q": 21,
+        "inverse_residue": 2029203,
+        "certificate": {
+          "depth": 56,
+          "residue": 69722884175560703,
+          "word": "11111111111111111111111111111111111000000000000000000000",
+          "steps": 56,
+          "odd_steps": 35,
+          "offset": 50031510739261339,
+          "least": 69722884175560703,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 50031545098999707,
+          "denominator": 72057594037927936,
+          "margin": 1535719659014124580891569210523648
+        }
+      },
+      {
+        "h": 36,
+        "q": 22,
+        "inverse_residue": 676401,
+        "certificate": {
+          "depth": 58,
+          "residue": 46481922783707135,
+          "word": "1111111111111111111111111111111111110000000000000000000000",
+          "steps": 58,
+          "odd_steps": 36,
+          "offset": 150094566577522385,
+          "least": 46481922783707135,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 150094635296999121,
+          "denominator": 288230376151711744,
+          "margin": 6420814840078931030956120442142720
+        }
+      },
+      {
+        "h": 37,
+        "q": 22,
+        "inverse_residue": 225467,
+        "certificate": {
+          "depth": 59,
+          "residue": 30987948522471423,
+          "word": "11111111111111111111111111111111111110000000000000000000000",
+          "steps": 59,
+          "odd_steps": 37,
+          "offset": 450283768452043891,
+          "least": 30987948522471423,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 450283905890997363,
+          "denominator": 576460752303423488,
+          "margin": 3909961621356043359810453959081984
+        }
+      },
+      {
+        "h": 38,
+        "q": 23,
+        "inverse_residue": 1473257,
+        "certificate": {
+          "depth": 61,
+          "residue": 404965800550596607,
+          "word": "1111111111111111111111111111111111111100000000000000000000000",
+          "steps": 61,
+          "odd_steps": 38,
+          "offset": 1350851442795085145,
+          "least": 404965800550596607,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 1350851717672992089,
+          "denominator": 2305843009213693952,
+          "margin": 386738812897628525997292205371293696
+        }
+      },
+      {
+        "h": 39,
+        "q": 23,
+        "inverse_residue": 6083491,
+        "certificate": {
+          "depth": 62,
+          "residue": 3344434545985323007,
+          "word": "11111111111111111111111111111111111111100000000000000000000000",
+          "steps": 62,
+          "odd_steps": 39,
+          "offset": 4052554603263162379,
+          "least": 3344434545985323007,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 4052555153018976267,
+          "denominator": 4611686018427387904,
+          "margin": 1869976581998561913920973998999470080
+        }
+      },
+      {
+        "h": 40,
+        "q": 24,
+        "inverse_residue": 4824033,
+        "certificate": {
+          "depth": 64,
+          "residue": 5304080376275140607,
+          "word": "1111111111111111111111111111111111111111000000000000000000000000",
+          "steps": 64,
+          "odd_steps": 40,
+          "offset": 12157664359545301025,
+          "least": 5304080376275140607,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 12157665459056928801,
+          "denominator": 18446744073709551616,
+          "margin": 33357778464830623625319955815915847680
+        }
+      },
+      {
+        "h": 41,
+        "q": 24,
+        "inverse_residue": 1608011,
+        "certificate": {
+          "depth": 65,
+          "residue": 3536053584183427071,
+          "word": "11111111111111111111111111111111111111111000000000000000000000000",
+          "steps": 65,
+          "odd_steps": 41,
+          "offset": 36472994178147530851,
+          "least": 3536053584183427071,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 36472996377170786403,
+          "denominator": 36893488147419103232,
+          "margin": 1486881431306194830476224656475947008
+        }
+      },
+      {
+        "h": 42,
+        "q": 25,
+        "inverse_residue": 22905625,
+        "certificate": {
+          "depth": 67,
+          "residue": 100740004115906559999,
+          "word": "1111111111111111111111111111111111111111110000000000000000000000000",
+          "steps": 67,
+          "odd_steps": 42,
+          "offset": 109418984733465848105,
+          "least": 100740004115906559999,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 109418989131512359209,
+          "denominator": 147573952589676412928,
+          "margin": 3843731175817711165522200310032866738176
+        }
+      },
+      {
+        "h": 43,
+        "q": 26,
+        "inverse_residue": 52374451,
+        "certificate": {
+          "depth": 69,
+          "residue": 460690542983074807807,
+          "word": "111111111111111111111111111111111111111111100000000000000000000000000",
+          "steps": 69,
+          "odd_steps": 43,
+          "offset": 328256958598444055419,
+          "least": 460690542983074807807,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 328256967394537077627,
+          "denominator": 590295810358705651712,
+          "margin": 120718816847819492159226222267562171826176
+        }
+      },
+      {
+        "h": 44,
+        "q": 26,
+        "inverse_residue": 62197393,
+        "certificate": {
+          "depth": 70,
+          "residue": 1094188109133657407487,
+          "word": "1111111111111111111111111111111111111111111100000000000000000000000000",
+          "steps": 70,
+          "odd_steps": 44,
+          "offset": 984770884591425188465,
+          "least": 1094188109133657407487,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 984770902183611232881,
+          "denominator": 1180591620717411303424,
+          "margin": 214264701741692841341996251513563671166976
+        }
+      },
+      {
+        "h": 45,
+        "q": 27,
+        "inverse_residue": 132580571,
+        "certificate": {
+          "depth": 72,
+          "residue": 4664764141813809283071,
+          "word": "111111111111111111111111111111111111111111111000000000000000000000000000",
+          "steps": 72,
+          "odd_steps": 45,
+          "offset": 2954312671366461609811,
+          "least": 4664764141813809283071,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 2954312706550833698643,
+          "denominator": 4722366482869645213696,
+          "margin": 8247553856570485515291147998397694792957952
+        }
+      },
+      {
+        "h": 46,
+        "q": 27,
+        "inverse_residue": 133672009,
+        "certificate": {
+          "depth": 73,
+          "residue": 9406331405035399806975,
+          "word": "1111111111111111111111111111111111111111111111000000000000000000000000000",
+          "steps": 73,
+          "odd_steps": 46,
+          "offset": 8862938049283756918265,
+          "least": 9406331405035399806975,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 8862938119652501095929,
+          "denominator": 9444732965739290427392,
+          "margin": 5472555132033903269401030733896995737436160
+        }
+      },
+      {
+        "h": 47,
+        "q": 28,
+        "inverse_residue": 89296579,
+        "certificate": {
+          "depth": 75,
+          "residue": 12567376247183126822911,
+          "word": "111111111111111111111111111111111111111111111110000000000000000000000000000",
+          "steps": 75,
+          "odd_steps": 47,
+          "offset": 26588814218220014932459,
+          "least": 12567376247183126822911,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 26588814358957503287787,
+          "denominator": 37778931862957161709568,
+          "margin": 140630416922953445412485684803698758917292032
+        }
+      },
+      {
+        "h": 48,
+        "q": 29,
+        "inverse_residue": 208722497,
+        "certificate": {
+          "depth": 77,
+          "residue": 58750159982064966828031,
+          "word": "11111111111111111111111111111111111111111111111100000000000000000000000000000",
+          "steps": 77,
+          "odd_steps": 48,
+          "offset": 79766442795397533152705,
+          "least": 58750159982064966828031,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 79766443076872509863361,
+          "denominator": 151115727451828646838272,
+          "margin": 4191781871634521258196769694442823725965377536
+        }
+      },
+      {
+        "h": 49,
+        "q": 29,
+        "inverse_residue": 427488107,
+        "certificate": {
+          "depth": 78,
+          "residue": 240654409923814840336383,
+          "word": "111111111111111111111111111111111111111111111111100000000000000000000000000000",
+          "steps": 78,
+          "odd_steps": 49,
+          "offset": 239299328667667576168771,
+          "least": 240654409923814840336383,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 239299329230617529590083,
+          "denominator": 302231454903657293676544,
+          "margin": 15144893569096743290394876760666182176359841792
+        }
+      },
+      {
+        "h": 50,
+        "q": 30,
+        "inverse_residue": 500409977,
+        "certificate": {
+          "depth": 80,
+          "residue": 563411546487419618459647,
+          "word": "11111111111111111111111111111111111111111111111111000000000000000000000000000000",
+          "steps": 80,
+          "odd_steps": 50,
+          "offset": 717897986565952681927625,
+          "least": 563411546487419618459647,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 717897987691852588770249,
+          "denominator": 1208925819614629174706176,
+          "margin": 276650750151976307383629208991197634258895110144
+        }
+      },
+      {
+        "h": 51,
+        "q": 30,
+        "inverse_residue": 524717267,
+        "certificate": {
+          "depth": 81,
+          "residue": 1181558244068032528777215,
+          "word": "111111111111111111111111111111111111111111111111111000000000000000000000000000000",
+          "steps": 81,
+          "odd_steps": 51,
+          "offset": 2153693960823757952625499,
+          "least": 1181558244068032528777215,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 2153693963075557766310747,
+          "denominator": 2417851639229258349412352,
+          "margin": 312117679993258449775955199182933843944801304576
+        }
+      },
+      {
+        "h": 52,
+        "q": 31,
+        "inverse_residue": 532819697,
+        "certificate": {
+          "depth": 83,
+          "residue": 2399606588864860585459711,
+          "word": "11111111111111111111111111111111111111111111111111110000000000000000000000000000000",
+          "steps": 83,
+          "odd_steps": 52,
+          "offset": 6461081884723073671561745,
+          "least": 2399606588864860585459711,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 6461081889226673298932241,
+          "denominator": 9671406556917033397649408,
+          "margin": 7703516224985182108588474817960101209430390996992
+        }
+      },
+      {
+        "h": 53,
+        "q": 32,
+        "inverse_residue": 3756745979,
+        "certificate": {
+          "depth": 85,
+          "residue": 33837759582300018382471167,
+          "word": "1111111111111111111111111111111111111111111111111111100000000000000000000000000000000",
+          "steps": 85,
+          "odd_steps": 53,
+          "offset": 19383245658672820642055731,
+          "least": 33837759582300018382471167,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 19383245667680019896796723,
+          "denominator": 38685626227668133590597632,
+          "margin": 653149312754939388941967635682768491040255688835072
+        }
+      },
+      {
+        "h": 54,
+        "q": 32,
+        "inverse_residue": 2683904425,
+        "certificate": {
+          "depth": 86,
+          "residue": 48348923873312101315379199,
+          "word": "11111111111111111111111111111111111111111111111111111100000000000000000000000000000000",
+          "steps": 86,
+          "odd_steps": 54,
+          "offset": 58149736985025661180908185,
+          "least": 48348923873312101315379199,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 58149737003040059690390169,
+          "denominator": 77371252455336267181195264,
+          "margin": 929339587332761559275791073051184340116844545310720
+        }
+      },
+      {
+        "h": 55,
+        "q": 33,
+        "inverse_residue": 8052913635,
+        "certificate": {
+          "depth": 88,
+          "residue": 290136790766662291480903679,
+          "word": "1111111111111111111111111111111111111111111111111111111000000000000000000000000000000000",
+          "steps": 88,
+          "odd_steps": 55,
+          "offset": 174449210973091382052206539,
+          "least": 290136790766662291480903679,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 174449211009120179071170507,
+          "denominator": 309485009821345068724781056,
+          "margin": 39178853305991597191537401577110538554806725595103232
+        }
+      },
+      {
+        "h": 56,
+        "q": 33,
+        "inverse_residue": 2684304545,
+        "certificate": {
+          "depth": 89,
+          "residue": 193424527177774860987269119,
+          "word": "11111111111111111111111111111111111111111111111111111111000000000000000000000000000000000",
+          "steps": 89,
+          "odd_steps": 56,
+          "offset": 523347632955302943175583585,
+          "least": 193424527177774860987269119,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 523347633027360537213511521,
+          "denominator": 618970019642690137449562112,
+          "margin": 18495714918680515362568296315111531132307175840415744
+        }
+      },
+      {
+        "h": 57,
+        "q": 34,
+        "inverse_residue": 6621391243,
+        "certificate": {
+          "depth": 91,
+          "residue": 954243044308770090590928895,
+          "word": "1111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000",
+          "steps": 91,
+          "odd_steps": 57,
+          "offset": 1570042898937966423564678691,
+          "least": 954243044308770090590928895,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 1570042899082081611640534563,
+          "denominator": 2475880078570760549798248448,
+          "margin": 864388827803346781457655561374646501463044428224528384
+        }
+      },
+      {
+        "h": 58,
+        "q": 34,
+        "inverse_residue": 13660376537,
+        "certificate": {
+          "depth": 92,
+          "residue": 3937335467633527460124950527,
+          "word": "11111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000",
+          "steps": 92,
+          "odd_steps": 58,
+          "offset": 4710128696958014458769891945,
+          "least": 3937335467633527460124950527,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 4710128697246244834921603689,
+          "denominator": 4951760157141521099596496896,
+          "margin": 951384117141739507741474459859810925325669151113478144
+        }
+      },
+      {
+        "h": 59,
+        "q": 35,
+        "inverse_residue": 27459951091,
+        "certificate": {
+          "depth": 94,
+          "residue": 15829584064133074572340625407,
+          "word": "1111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000",
+          "steps": 94,
+          "odd_steps": 59,
+          "offset": 14130386091162273752461387579,
+          "least": 15829584064133074572340625407,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 14130386091738734504764811067,
+          "denominator": 19807040628566084398385987584,
+          "margin": 89859080193750937370231641619296935138220071926460579840
+        }
+      },
+      {
+        "h": 60,
+        "q": 36,
+        "inverse_residue": 54966301521,
+        "certificate": {
+          "depth": 96,
+          "residue": 63371831052264941443923050495,
+          "word": "111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000",
+          "steps": 96,
+          "odd_steps": 60,
+          "offset": 42391158274063282009687586225,
+          "least": 63371831052264941443923050495,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 42391158275216203514294433201,
+          "denominator": 79228162514264337593543950336,
+          "margin": 2334428409108525823258936923375992239663414479815285145600
+        }
+      },
+      {
+        "h": 61,
+        "q": 36,
+        "inverse_residue": 18322100507,
+        "certificate": {
+          "depth": 97,
+          "residue": 42247887368176627629282033663,
+          "word": "1111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000",
+          "steps": 97,
+          "odd_steps": 61,
+          "offset": 127173474823342767533669605651,
+          "least": 42247887368176627629282033663,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 127173474825648610542883299603,
+          "denominator": 158456325028528675187087900672,
+          "margin": 1321634331926818335969434671404582066627647383228274180096
+        }
+      },
+      {
+        "h": 62,
+        "q": 37,
+        "inverse_residue": 97733335817,
+        "certificate": {
+          "depth": 99,
+          "residue": 450715458321527552251755757567,
+          "word": "111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000",
+          "steps": 99,
+          "odd_steps": 62,
+          "offset": 381520424472334145610222510905,
+          "least": 450715458321527552251755757567,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 381520424476945831628649898809,
+          "denominator": 633825300114114700748351602688,
+          "margin": 113717707659562577753430962089371595444310614927508124991488
+        }
+      },
+      {
+        "h": 63,
+        "q": 37,
+        "inverse_residue": 124203747587,
+        "certificate": {
+          "depth": 100,
+          "residue": 1145577372366504635832305975295,
+          "word": "1111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000",
+          "steps": 100,
+          "odd_steps": 63,
+          "offset": 1144561273421614122849094920619,
+          "least": 1145577372366504635832305975295,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 1144561273430837494885949696427,
+          "denominator": 1267650600228229401496703205376,
+          "margin": 141008347558918205721938253593265892320903621692791860494336
+        }
+      },
+      {
+        "h": 64,
+        "q": 38,
+        "inverse_residue": 133027218177,
+        "certificate": {
+          "depth": 102,
+          "residue": 2453919048548642292550474924031,
+          "word": "111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000",
+          "steps": 102,
+          "odd_steps": 64,
+          "offset": 3433683820274065740584139537665,
+          "least": 2453919048548642292550474924031,
+          "lower_bound": 2
+        },
+        "check": {
+          "accepted": true,
+          "reason": "verified for every eligible integer in this residue class",
+          "multiplier": 3433683820292512484657849089281,
+          "denominator": 5070602400912917605986812821504,
+          "margin": 4016865685907618547495943655646168005927431557630826012213248
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "output": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/rewriting/results.json",
+  "canonical_words": 3906,
+  "transitions": 7421,
+  "max_admin": {
+    "steps": 23,
+    "word": "L21000R",
+    "integer": 432
+  },
+  "max_full": {
+    "integer": 171,
+    "steps": 407
+  },
+  "selected_full_runs": [
+    {
+      "integer": 1,
+      "rewrites": 0,
+      "shortcut_steps": 0
+    },
+    {
+      "integer": 2,
+      "rewrites": 1,
+      "shortcut_steps": 1
+    },
+    {
+      "integer": 3,
+      "rewrites": 8,
+      "shortcut_steps": 5
+    },
+    {
+      "integer": 5,
+      "rewrites": 6,
+      "shortcut_steps": 4
+    },
+    {
+      "integer": 27,
+      "rewrites": 367,
+      "shortcut_steps": 70
+    },
+    {
+      "integer": 97,
+      "rewrites": 388,
+      "shortcut_steps": 75
+    },
+    {
+      "integer": 199,
+      "rewrites": 404,
+      "shortcut_steps": 76
+    }
+  ]
+}

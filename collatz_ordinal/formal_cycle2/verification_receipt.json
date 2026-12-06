@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-06T11:25:11.467982+00:00",
+  "upstream_repository": "https://github.com/vkuncak/jech-formal",
+  "upstream_revision": "d1e620e5f5ba43c73579f1689542a2fde6886944",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "public_declarations_audited": 42,
+  "representation_roots_checked": 17,
+  "representation_exclusions": [
+    "Nat",
+    "Int",
+    "Rat",
+    "List",
+    "Fin",
+    "Quotient",
+    "ConLeche.SetTheory.vnat"
+  ],
+  "kernel_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ambient_hypothesis": "Explicit [ConLeche.SetTheory V]; inherited upstream bootstrap assumptions remain in force.",
+  "commands": [
+    "lake build",
+    "lake env lean (three prior and two new modules, warnings as errors)",
+    "lake env lean CollatzCycle2Audit.lean"
+  ],
+  "unconditional_results": [
+    "For every positive-preserving H, the stopped relation is well-founded on its internal basin of one",
+    "The least-hitting-time graph satisfies the exact Chapter 2 IsRankFunction equation",
+    "The Chapter 2 generic rank graph equals the least-hitting-time graph on the basin",
+    "The basin height of any such deterministic map is at most internal omega",
+    "The stopped ordinary Collatz basin has exact internal ordinal height omega",
+    "Its rank is zero at one, increases by one along each reversed step, and equals k at 2^k"
+  ],
+  "conditional_results": [
+    "A total internal graph into an ordinal that decreases on every edge proves well-foundedness",
+    "Universal finite checkpoint coverage and universal positive finite progress to lower ranks imply universal termination"
+  ],
+  "not_formalized": [
+    "Expanded multiset root rank omega^omega",
+    "Concrete global checkpoint coverage/progress for Collatz",
+    "Affine or rewrite certificate checker correctness",
+    "Universal Collatz termination"
+  ],
+  "sha256": {
+    "CollatzBasinRank.lean": "659c396753402597793a8452591fea5b06fd742476b224b0d5b008d9435bb36d",
+    "CollatzCheckpoints.lean": "bd3985bf869017bc8c1fe4a97f89d56a7bf783ba038864e58e00a18014b5153a",
+    "CollatzCycle2Audit.lean": "31d30f98389da333bc3318930c5dbe01bf7af6c017bb61b86d343a80e4c722f5",
+    "build.sh": "bffd9d233ddd1395d559cd776cb5d9483f0c889bf8d87b57422ce1225d57205e",
+    "receipt.py": "08ca2d9953b162c7aca117200b9f674448052781a2deb9e81eb21d0f16f9a83e",
+    "axiom_audit.log": "f8af59df0ada08a37489fe6410d62c61f181890dc5a5f62557e8c786ab8b4ebf",
+    "upstream_build.log": "b774720b5dacc297e5f2a91da0f8ab5ad60167667e5ca1a638e035f0fb35a7d0",
+    "CollatzBasinRank.build.log": "04681ffe559917ed16c15f3228b4712a37f966a4e566fb14a761a1fd9f6b45a4",
+    "CollatzCheckpoints.build.log": "b7dbc1c5c60a5c0b39ce58e9ac2d5c053d2e019182c6a7b674530ec639d218f4",
+    "dependency.CollatzFirstDescent.build.log": "c12052901ecb6cbb16c7c72f606d9843789f4b2956a69c358527e0fd8401b385",
+    "dependency.CollatzArithmetic.build.log": "d1109a45f3b7d0748a65185ec2030e6280dfe9f45ea493dccf721562bd9981f3",
+    "dependency.CollatzCalibration.build.log": "fa40c6d60e2ddc4c6b9365d0f23bf8c90bd70c35d9554ff7a8e3a725a30aa49b"
+  },
+  "prior_source_sha256": {
+    "CollatzFirstDescent.lean": "4b971930f568b3e6928a5a1fb4e1023a38d5db9d5be3ad7ac05bc1d191f7232a",
+    "CollatzArithmetic.lean": "40c38da587788204c082ebf442d86a64623c04865e988e29af99f4723d6ab8dc",
+    "CollatzCalibration.lean": "8cacd2ce6a070f85a2e0033aaf02473b2d94c4ca474ad788844835ca686bea10"
+  }
+}

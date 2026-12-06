@@ -1,0 +1,7 @@
+test_previous_gaps_reach_one_under_both_schedules (collatz_ordinal.integration_cycle3.test_integrated.IntegratedSwitchTests.test_previous_gaps_reach_one_under_both_schedules) ... ok
+test_uncovered_inputs_remain_explicit (collatz_ordinal.integration_cycle3.test_integrated.IntegratedSwitchTests.test_uncovered_inputs_remain_explicit) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.371s
+
+OK

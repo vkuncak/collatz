@@ -1,0 +1,12 @@
+test_actual_maximal_phase_and_unbounded_reset (collatz_ordinal.switching_families.test_families.SwitchingFamilyTests.test_actual_maximal_phase_and_unbounded_reset) ... ok
+test_density_handles_overlapping_families (collatz_ordinal.switching_families.test_families.SwitchingFamilyTests.test_density_handles_overlapping_families) ... ok
+test_fixed_tail_pullback_families (collatz_ordinal.switching_families.test_families.SwitchingFamilyTests.test_fixed_tail_pullback_families) ... ok
+test_original_target_controls_a_switch (collatz_ordinal.switching_families.test_families.SwitchingFamilyTests.test_original_target_controls_a_switch) ... ok
+test_requested_inputs_use_uniform_mechanisms (collatz_ordinal.switching_families.test_families.SwitchingFamilyTests.test_requested_inputs_use_uniform_mechanisms) ... ok
+test_selector_is_checked_and_retains_gaps (collatz_ordinal.switching_families.test_families.SwitchingFamilyTests.test_selector_is_checked_and_retains_gaps) ... ok
+test_symbolic_suffix_transfer_cylinders (collatz_ordinal.switching_families.test_families.SwitchingFamilyTests.test_symbolic_suffix_transfer_cylinders) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.312s
+
+OK

@@ -1,0 +1,50 @@
+{
+  "output": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/rewrite_cycle2/witnesses.json",
+  "witnesses": [
+    {
+      "window_order": 1,
+      "start": 14,
+      "endpoint": 11,
+      "shortcut_steps": 2,
+      "rewrite_steps": 4,
+      "initial_word": "LttfR",
+      "final_word": "LfttR"
+    },
+    {
+      "window_order": 2,
+      "start": 38,
+      "endpoint": 44,
+      "shortcut_steps": 3,
+      "rewrite_steps": 11,
+      "initial_word": "LffttfR",
+      "final_word": "LfttffR"
+    },
+    {
+      "window_order": 3,
+      "start": 2683,
+      "endpoint": 3019,
+      "shortcut_steps": 3,
+      "rewrite_steps": 25,
+      "initial_word": "LftffttttfttR",
+      "final_word": "LfttttfftfttR"
+    },
+    {
+      "window_order": 4,
+      "start": 12198,
+      "endpoint": 11582,
+      "shortcut_steps": 8,
+      "rewrite_steps": 68,
+      "initial_word": "LftttttftffttfR",
+      "final_word": "LfttftfftttttfR"
+    },
+    {
+      "window_order": 5,
+      "start": 319911,
+      "endpoint": 316295,
+      "shortcut_steps": 65,
+      "rewrite_steps": 760,
+      "initial_word": "LfftttffffttftfftttR",
+      "final_word": "LffttftfftttfffftttR"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+test_27_and_original_anchor (collatz_ordinal.integration.test_checkpoint.CheckpointTests.test_27_and_original_anchor) ... ok
+test_independent_schedules_and_mixed_words (collatz_ordinal.integration.test_checkpoint.CheckpointTests.test_independent_schedules_and_mixed_words) ... ok
+test_invalid_certificates_and_state_rejected (collatz_ordinal.integration.test_checkpoint.CheckpointTests.test_invalid_certificates_and_state_rejected) ... ok
+test_partial_selector_exposes_gap (collatz_ordinal.integration.test_checkpoint.CheckpointTests.test_partial_selector_exposes_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.058s
+
+OK

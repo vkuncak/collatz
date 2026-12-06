@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "formal_receipts": [
+    {
+      "folder": "formal",
+      "source_and_log_hashes": 11,
+      "prior_dependency_hashes": 0,
+      "audited_public_declarations": 92
+    },
+    {
+      "folder": "formal_cycle2",
+      "source_and_log_hashes": 12,
+      "prior_dependency_hashes": 3,
+      "audited_public_declarations": 42
+    },
+    {
+      "folder": "formal_cycle3",
+      "source_and_log_hashes": 13,
+      "prior_dependency_hashes": 2,
+      "audited_public_declarations": 21
+    }
+  ],
+  "python_hashes_checked": 98,
+  "python_receipts": [
+    {
+      "folder": "verification_cycle2",
+      "test_groups": 22,
+      "status": "passed"
+    },
+    {
+      "folder": "verification_cycle3",
+      "test_groups": 22,
+      "status": "passed"
+    }
+  ],
+  "additional_test_groups": 22,
+  "scope": "Recorded execution hashes verified; this packaging step is not an additional theorem or test replay."
+}

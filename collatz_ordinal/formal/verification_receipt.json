@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-06T11:14:37.190070+00:00",
+  "upstream_repository": "https://github.com/vkuncak/jech-formal",
+  "upstream_revision": "d1e620e5f5ba43c73579f1689542a2fde6886944",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "public_declarations_audited": 92,
+  "representation_roots_checked": 15,
+  "representation_exclusions": [
+    "Nat",
+    "Int",
+    "Rat",
+    "List",
+    "Fin",
+    "Quotient",
+    "ConLeche.SetTheory.vnat"
+  ],
+  "kernel_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ambient_hypothesis": "Explicit [ConLeche.SetTheory V]; inherited upstream bootstrap assumptions remain in force.",
+  "commands": [
+    "lake build",
+    "lake env lean (three new modules with warnings as errors)",
+    "lake env lean CollatzAudit.lean"
+  ],
+  "formalized": [
+    "Internal positive carrier, parity quotient, ordinary and shortcut function graphs",
+    "Internal finite iterations, histories, first hits, and stopped relation",
+    "First descent iff all inputs terminate iff stopped relation is well-founded",
+    "Pointwise ordinary/shortcut basin equality",
+    "Ordinary 3 -> 10, shortcut 3 -> 5, terminal stopped state 1",
+    "For every internal k, the first ordinary hitting time of 2^k is exactly k"
+  ],
+  "not_formalized": [
+    "Exact basin ordinal rank and height",
+    "Expanded multiset root rank omega^omega",
+    "Affine certificate or rewrite certificate checker correctness",
+    "Universal Collatz termination or universal certificate coverage"
+  ],
+  "sha256": {
+    "CollatzFirstDescent.lean": "4b971930f568b3e6928a5a1fb4e1023a38d5db9d5be3ad7ac05bc1d191f7232a",
+    "CollatzArithmetic.lean": "40c38da587788204c082ebf442d86a64623c04865e988e29af99f4723d6ab8dc",
+    "CollatzCalibration.lean": "8cacd2ce6a070f85a2e0033aaf02473b2d94c4ca474ad788844835ca686bea10",
+    "CollatzAudit.lean": "8765e1e455b1cc7048d97d5e0870af119b598fe706b46bf4dcfcc13b1c147974",
+    "build.sh": "e66480a8d8e2420980028c637a5150ec5d8251eae205ecbdf4480f13c63f4e9d",
+    "receipt.py": "0e2a59440fabb9ea3676745cbe596fba5fe58e5822b377c73d849c219b217b5e",
+    "axiom_audit.log": "818fa3497c059ff47dc77c5a2f3db590a37aed8ffd262b454749c56fa2268127",
+    "upstream_build.log": "d2063b9c0113b0c31a27ac8b07f56ac3fb97b4684a04860f1e140dee3b228382",
+    "CollatzFirstDescent.build.log": "c12052901ecb6cbb16c7c72f606d9843789f4b2956a69c358527e0fd8401b385",
+    "CollatzArithmetic.build.log": "d1109a45f3b7d0748a65185ec2030e6280dfe9f45ea493dccf721562bd9981f3",
+    "CollatzCalibration.build.log": "fa40c6d60e2ddc4c6b9365d0f23bf8c90bd70c35d9554ff7a8e3a725a30aa49b"
+  }
+}

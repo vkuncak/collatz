@@ -1,0 +1,89 @@
+{
+  "python": "3.12.16",
+  "scope": "Executed Python tests and bounded experiments; see separate Lean receipts.",
+  "jobs": [
+    {
+      "name": "arithmetic_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "test_certificates"
+      ],
+      "working_directory": "collatz_ordinal/arithmetic",
+      "exit_code": 0,
+      "log": "verification/arithmetic_tests.log"
+    },
+    {
+      "name": "rewriting_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "collatz_ordinal.rewriting.test_rewriting"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "log": "verification/rewriting_tests.log"
+    },
+    {
+      "name": "ordinal_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "collatz_ordinal.ordinals.test_polynomial"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "log": "verification/ordinal_tests.log"
+    },
+    {
+      "name": "integration_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "collatz_ordinal.integration.test_checkpoint"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "log": "verification/integration_tests.log"
+    },
+    {
+      "name": "arithmetic_experiments",
+      "arguments": [
+        "run_experiments.py",
+        "--limit",
+        "100000",
+        "--depth",
+        "20",
+        "--family-max-h",
+        "64"
+      ],
+      "working_directory": "collatz_ordinal/arithmetic",
+      "exit_code": 0,
+      "log": "verification/arithmetic_experiments.log"
+    },
+    {
+      "name": "rewriting_experiments",
+      "arguments": [
+        "-m",
+        "collatz_ordinal.rewriting.experiments"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "log": "verification/rewriting_experiments.log"
+    },
+    {
+      "name": "integration_experiments",
+      "arguments": [
+        "-m",
+        "collatz_ordinal.integration.checkpoint"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "log": "verification/integration_experiments.log"
+    }
+  ]
+}

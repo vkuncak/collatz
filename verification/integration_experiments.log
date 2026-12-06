@@ -1,0 +1,50 @@
+{
+  "known": [
+    {
+      "start": 1,
+      "status": "reached_one",
+      "endpoint": 1
+    },
+    {
+      "start": 2,
+      "status": "reached_one",
+      "endpoint": 1
+    },
+    {
+      "start": 3,
+      "status": "reached_one",
+      "endpoint": 1
+    },
+    {
+      "start": 7,
+      "status": "coverage_gap",
+      "endpoint": 7
+    },
+    {
+      "start": 15,
+      "status": "reached_one",
+      "endpoint": 1
+    },
+    {
+      "start": 23,
+      "status": "reached_one",
+      "endpoint": 1
+    },
+    {
+      "start": 27,
+      "status": "coverage_gap",
+      "endpoint": 27
+    },
+    {
+      "start": 95,
+      "status": "coverage_gap",
+      "endpoint": 91
+    }
+  ],
+  "bounded_search_27": {
+    "start": 27,
+    "status": "reached_one",
+    "endpoint": 1
+  },
+  "trace_file": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/integration/results.json"
+}

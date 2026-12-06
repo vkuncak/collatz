@@ -1,0 +1,4718 @@
+{
+  "scope": "Explicit window-frequency barriers through length5; no claim for all finite window lengths; no global minimality claim.",
+  "witnesses": [
+    {
+      "window_order": 1,
+      "start": 14,
+      "endpoint": 11,
+      "shortcut_steps": 2,
+      "rewrite_steps": 4,
+      "initial_word": "LttfR",
+      "final_word": "LfttR",
+      "arithmetic_trajectory": [
+        14,
+        7,
+        11
+      ],
+      "common_window_profile": {
+        "1": {
+          "L": 1,
+          "R": 1,
+          "f": 1,
+          "t": 2
+        }
+      },
+      "first_distinguishing_window_length": 2,
+      "endpoint_admin_potentials": [
+        0,
+        0
+      ],
+      "endpoint_ten_ranks": [
+        1,
+        0
+      ],
+      "endpoint_inversions": [
+        0,
+        0
+      ],
+      "equal_prefix_and_suffix_of_length_k_minus_one": true,
+      "full_rewrite_trace": [
+        {
+          "rule": "fR->R",
+          "before": "LttfR",
+          "after": "LttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LttR",
+          "after": "Lt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lt2R",
+          "after": "L2tR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2tR",
+          "after": "LfttR"
+        }
+      ]
+    },
+    {
+      "window_order": 2,
+      "start": 38,
+      "endpoint": 44,
+      "shortcut_steps": 3,
+      "rewrite_steps": 11,
+      "initial_word": "LffttfR",
+      "final_word": "LfttffR",
+      "arithmetic_trajectory": [
+        38,
+        19,
+        29,
+        44
+      ],
+      "common_window_profile": {
+        "1": {
+          "L": 1,
+          "R": 1,
+          "f": 3,
+          "t": 2
+        },
+        "2": {
+          "Lf": 1,
+          "fR": 1,
+          "ff": 1,
+          "ft": 1,
+          "tf": 1,
+          "tt": 1
+        }
+      },
+      "first_distinguishing_window_length": 3,
+      "endpoint_admin_potentials": [
+        0,
+        0
+      ],
+      "endpoint_ten_ranks": [
+        1,
+        2
+      ],
+      "endpoint_inversions": [
+        0,
+        0
+      ],
+      "equal_prefix_and_suffix_of_length_k_minus_one": true,
+      "full_rewrite_trace": [
+        {
+          "rule": "fR->R",
+          "before": "LffttfR",
+          "after": "LffttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LffttR",
+          "after": "Lfft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfft2R",
+          "after": "Lff2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lff2tR",
+          "after": "Lf1ftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lf1ftR",
+          "after": "L0tftR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0tftR",
+          "after": "LttftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LttftR",
+          "after": "Lttf2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttf2R",
+          "after": "Ltt1fR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltt1fR",
+          "after": "Lt2ffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lt2ffR",
+          "after": "L2tffR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2tffR",
+          "after": "LfttffR"
+        }
+      ]
+    },
+    {
+      "window_order": 3,
+      "start": 2683,
+      "endpoint": 3019,
+      "shortcut_steps": 3,
+      "rewrite_steps": 25,
+      "initial_word": "LftffttttfttR",
+      "final_word": "LfttttfftfttR",
+      "arithmetic_trajectory": [
+        2683,
+        4025,
+        6038,
+        3019
+      ],
+      "common_window_profile": {
+        "1": {
+          "L": 1,
+          "R": 1,
+          "f": 4,
+          "t": 7
+        },
+        "2": {
+          "Lf": 1,
+          "ff": 1,
+          "ft": 3,
+          "tR": 1,
+          "tf": 2,
+          "tt": 4
+        },
+        "3": {
+          "Lft": 1,
+          "fft": 1,
+          "ftf": 1,
+          "ftt": 2,
+          "tff": 1,
+          "tft": 1,
+          "ttR": 1,
+          "ttf": 1,
+          "ttt": 2
+        }
+      },
+      "first_distinguishing_window_length": 4,
+      "endpoint_admin_potentials": [
+        0,
+        0
+      ],
+      "endpoint_ten_ranks": [
+        0,
+        0
+      ],
+      "endpoint_inversions": [
+        0,
+        0
+      ],
+      "equal_prefix_and_suffix_of_length_k_minus_one": true,
+      "full_rewrite_trace": [
+        {
+          "rule": "tR->2R",
+          "before": "LftffttttfttR",
+          "after": "Lftffttttft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftffttttft2R",
+          "after": "Lftffttttf2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftffttttf2tR",
+          "after": "Lftfftttt1ftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftfftttt1ftR",
+          "after": "Lftffttt2fftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftffttt2fftR",
+          "after": "Lftfftt2tfftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftfftt2tfftR",
+          "after": "Lftfft2ttfftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftfft2ttfftR",
+          "after": "Lftff2tttfftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftff2tttfftR",
+          "after": "Lftf1ftttfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftf1ftttfftR",
+          "after": "Lft0tftttfftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lft0tftttfftR",
+          "after": "Lf1ttftttfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lf1ttftttfftR",
+          "after": "L0tttftttfftR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0tttftttfftR",
+          "after": "LttttftttfftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LttttftttfftR",
+          "after": "Lttttftttff2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttttftttff2R",
+          "after": "Lttttftttf1fR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttttftttf1fR",
+          "after": "Lttttfttt0tfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttttfttt0tfR",
+          "after": "Lttttftt1ttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lttttftt1ttfR",
+          "after": "Lttttft2fttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttttft2fttfR",
+          "after": "Lttttf2tfttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttttf2tfttfR",
+          "after": "Ltttt1ftfttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltttt1ftfttfR",
+          "after": "Lttt2fftfttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttt2fftfttfR",
+          "after": "Ltt2tfftfttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltt2tfftfttfR",
+          "after": "Lt2ttfftfttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lt2ttfftfttfR",
+          "after": "L2tttfftfttfR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2tttfftfttfR",
+          "after": "LfttttfftfttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LfttttfftfttfR",
+          "after": "LfttttfftfttR"
+        }
+      ]
+    },
+    {
+      "window_order": 4,
+      "start": 12198,
+      "endpoint": 11582,
+      "shortcut_steps": 8,
+      "rewrite_steps": 68,
+      "initial_word": "LftttttftffttfR",
+      "final_word": "LfttftfftttttfR",
+      "arithmetic_trajectory": [
+        12198,
+        6099,
+        9149,
+        13724,
+        6862,
+        3431,
+        5147,
+        7721,
+        11582
+      ],
+      "common_window_profile": {
+        "1": {
+          "L": 1,
+          "R": 1,
+          "f": 5,
+          "t": 8
+        },
+        "2": {
+          "Lf": 1,
+          "fR": 1,
+          "ff": 1,
+          "ft": 3,
+          "tf": 3,
+          "tt": 5
+        },
+        "3": {
+          "Lft": 1,
+          "fft": 1,
+          "ftf": 1,
+          "ftt": 2,
+          "tfR": 1,
+          "tff": 1,
+          "tft": 1,
+          "ttf": 2,
+          "ttt": 3
+        },
+        "4": {
+          "Lftt": 1,
+          "fftt": 1,
+          "ftff": 1,
+          "fttf": 1,
+          "fttt": 1,
+          "tfft": 1,
+          "tftf": 1,
+          "ttfR": 1,
+          "ttft": 1,
+          "tttf": 1,
+          "tttt": 2
+        }
+      },
+      "first_distinguishing_window_length": 5,
+      "endpoint_admin_potentials": [
+        0,
+        0
+      ],
+      "endpoint_ten_ranks": [
+        1,
+        1
+      ],
+      "endpoint_inversions": [
+        0,
+        0
+      ],
+      "equal_prefix_and_suffix_of_length_k_minus_one": true,
+      "full_rewrite_trace": [
+        {
+          "rule": "fR->R",
+          "before": "LftttttftffttfR",
+          "after": "LftttttftffttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LftttttftffttR",
+          "after": "Lftttttftfft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftttttftfft2R",
+          "after": "Lftttttftff2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftttttftff2tR",
+          "after": "Lftttttftf1ftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftttttftf1ftR",
+          "after": "Lftttttft0tftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftttttft0tftR",
+          "after": "Lftttttf1ttftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftttttf1ttftR",
+          "after": "Lfttttt0tttftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfttttt0tttftR",
+          "after": "Lftttt1ttttftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftttt1ttttftR",
+          "after": "Lfttt2fttttftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfttt2fttttftR",
+          "after": "Lftt2tfttttftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftt2tfttttftR",
+          "after": "Lft2ttfttttftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lft2ttfttttftR",
+          "after": "Lf2tttfttttftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lf2tttfttttftR",
+          "after": "L1ftttfttttftR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1ftttfttttftR",
+          "after": "LffftttfttttftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LffftttfttttftR",
+          "after": "Lffftttfttttf2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffftttfttttf2R",
+          "after": "Lffftttftttt1fR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffftttftttt1fR",
+          "after": "Lffftttfttt2ffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffftttfttt2ffR",
+          "after": "Lffftttftt2tffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffftttftt2tffR",
+          "after": "Lffftttft2ttffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffftttft2ttffR",
+          "after": "Lffftttf2tttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffftttf2tttffR",
+          "after": "Lfffttt1ftttffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffttt1ftttffR",
+          "after": "Lffftt2fftttffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffftt2fftttffR",
+          "after": "Lffft2tfftttffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffft2tfftttffR",
+          "after": "Lfff2ttfftttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfff2ttfftttffR",
+          "after": "Lff1fttfftttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lff1fttfftttffR",
+          "after": "Lf0tfttfftttffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lf0tfttfftttffR",
+          "after": "L0ftfttfftttffR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0ftfttfftttffR",
+          "after": "LtftfttfftttffR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtftfttfftttffR",
+          "after": "LtftfttfftttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtftfttfftttfR",
+          "after": "LtftfttfftttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtftfttfftttR",
+          "after": "Ltftfttfftt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltftfttfftt2R",
+          "after": "Ltftfttfft2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltftfttfft2tR",
+          "after": "Ltftfttff2ttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltftfttff2ttR",
+          "after": "Ltftfttf1fttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltftfttf1fttR",
+          "after": "Ltftftt0tfttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltftftt0tfttR",
+          "after": "Ltftft1ttfttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltftft1ttfttR",
+          "after": "Ltftf2fttfttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltftf2fttfttR",
+          "after": "Ltft1ffttfttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltft1ffttfttR",
+          "after": "Ltf2fffttfttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltf2fffttfttR",
+          "after": "Lt1ffffttfttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lt1ffffttfttR",
+          "after": "L2fffffttfttR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2fffffttfttR",
+          "after": "LftfffffttfttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LftfffffttfttR",
+          "after": "Lftfffffttft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftfffffttft2R",
+          "after": "Lftfffffttf2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftfffffttf2tR",
+          "after": "Lftffffftt1ftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftffffftt1ftR",
+          "after": "Lftffffft2fftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftffffft2fftR",
+          "after": "Lftfffff2tfftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftfffff2tfftR",
+          "after": "Lftffff1ftfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftffff1ftfftR",
+          "after": "Lftfff0tftfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftfff0tftfftR",
+          "after": "Lftff0ftftfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftff0ftftfftR",
+          "after": "Lftf0fftftfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftf0fftftfftR",
+          "after": "Lft0ffftftfftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lft0ffftftfftR",
+          "after": "Lf1tffftftfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lf1tffftftfftR",
+          "after": "L0ttffftftfftR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0ttffftftfftR",
+          "after": "LtttffftftfftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtttffftftfftR",
+          "after": "Ltttffftftff2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltttffftftff2R",
+          "after": "Ltttffftftf1fR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltttffftftf1fR",
+          "after": "Ltttffftft0tfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltttffftft0tfR",
+          "after": "Ltttffftf1ttfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltttffftf1ttfR",
+          "after": "Ltttffft0tttfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltttffft0tttfR",
+          "after": "Ltttfff1ttttfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltttfff1ttttfR",
+          "after": "Ltttff0tttttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltttff0tttttfR",
+          "after": "Ltttf0ftttttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltttf0ftttttfR",
+          "after": "Lttt0fftttttfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttt0fftttttfR",
+          "after": "Ltt1tfftttttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltt1tfftttttfR",
+          "after": "Lt2ftfftttttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lt2ftfftttttfR",
+          "after": "L2tftfftttttfR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2tftfftttttfR",
+          "after": "LfttftfftttttfR"
+        }
+      ]
+    },
+    {
+      "window_order": 5,
+      "start": 319911,
+      "endpoint": 316295,
+      "shortcut_steps": 65,
+      "rewrite_steps": 760,
+      "initial_word": "LfftttffffttftfftttR",
+      "final_word": "LffttftfftttfffftttR",
+      "arithmetic_trajectory": [
+        319911,
+        479867,
+        719801,
+        1079702,
+        539851,
+        809777,
+        1214666,
+        607333,
+        911000,
+        455500,
+        227750,
+        113875,
+        170813,
+        256220,
+        128110,
+        64055,
+        96083,
+        144125,
+        216188,
+        108094,
+        54047,
+        81071,
+        121607,
+        182411,
+        273617,
+        410426,
+        205213,
+        307820,
+        153910,
+        76955,
+        115433,
+        173150,
+        86575,
+        129863,
+        194795,
+        292193,
+        438290,
+        219145,
+        328718,
+        164359,
+        246539,
+        369809,
+        554714,
+        277357,
+        416036,
+        208018,
+        104009,
+        156014,
+        78007,
+        117011,
+        175517,
+        263276,
+        131638,
+        65819,
+        98729,
+        148094,
+        74047,
+        111071,
+        166607,
+        249911,
+        374867,
+        562301,
+        843452,
+        421726,
+        210863,
+        316295
+      ],
+      "common_window_profile": {
+        "1": {
+          "L": 1,
+          "R": 1,
+          "f": 9,
+          "t": 9
+        },
+        "2": {
+          "Lf": 1,
+          "ff": 5,
+          "ft": 4,
+          "tR": 1,
+          "tf": 3,
+          "tt": 5
+        },
+        "3": {
+          "Lff": 1,
+          "fff": 2,
+          "fft": 3,
+          "ftf": 1,
+          "ftt": 3,
+          "tff": 2,
+          "tft": 1,
+          "ttR": 1,
+          "ttf": 2,
+          "ttt": 2
+        },
+        "4": {
+          "Lfft": 1,
+          "ffff": 1,
+          "ffft": 1,
+          "fftt": 3,
+          "ftff": 1,
+          "fttf": 1,
+          "fttt": 2,
+          "tfff": 1,
+          "tfft": 1,
+          "tftf": 1,
+          "ttff": 1,
+          "ttft": 1,
+          "tttR": 1,
+          "tttf": 1
+        },
+        "5": {
+          "Lfftt": 1,
+          "fffft": 1,
+          "ffftt": 1,
+          "ffttf": 1,
+          "ffttt": 2,
+          "ftfft": 1,
+          "fttft": 1,
+          "ftttR": 1,
+          "ftttf": 1,
+          "tffff": 1,
+          "tfftt": 1,
+          "tftff": 1,
+          "ttfff": 1,
+          "ttftf": 1,
+          "tttff": 1
+        }
+      },
+      "first_distinguishing_window_length": 6,
+      "endpoint_admin_potentials": [
+        0,
+        0
+      ],
+      "endpoint_ten_ranks": [
+        0,
+        0
+      ],
+      "endpoint_inversions": [
+        0,
+        0
+      ],
+      "equal_prefix_and_suffix_of_length_k_minus_one": true,
+      "full_rewrite_trace": [
+        {
+          "rule": "tR->2R",
+          "before": "LfftttffffttftfftttR",
+          "after": "Lfftttffffttftfftt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfftttffffttftfftt2R",
+          "after": "Lfftttffffttftfft2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfftttffffttftfft2tR",
+          "after": "Lfftttffffttftff2ttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfftttffffttftff2ttR",
+          "after": "Lfftttffffttftf1fttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfftttffffttftf1fttR",
+          "after": "Lfftttffffttft0tfttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfftttffffttft0tfttR",
+          "after": "Lfftttffffttf1ttfttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfftttffffttf1ttfttR",
+          "after": "Lfftttfffftt0tttfttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfftttfffftt0tttfttR",
+          "after": "Lfftttfffft1ttttfttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfftttfffft1ttttfttR",
+          "after": "Lfftttffff2fttttfttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfftttffff2fttttfttR",
+          "after": "Lfftttfff1ffttttfttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfftttfff1ffttttfttR",
+          "after": "Lfftttff0tffttttfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfftttff0tffttttfttR",
+          "after": "Lfftttf0ftffttttfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfftttf0ftffttttfttR",
+          "after": "Lffttt0fftffttttfttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lffttt0fftffttttfttR",
+          "after": "Lfftt1tfftffttttfttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfftt1tfftffttttfttR",
+          "after": "Lfft2ftfftffttttfttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfft2ftfftffttttfttR",
+          "after": "Lff2tftfftffttttfttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lff2tftfftffttttfttR",
+          "after": "Lf1ftftfftffttttfttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lf1ftftfftffttttfttR",
+          "after": "L0tftftfftffttttfttR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0tftftfftffttttfttR",
+          "after": "LttftftfftffttttfttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LttftftfftffttttfttR",
+          "after": "Lttftftfftffttttft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttftftfftffttttft2R",
+          "after": "Lttftftfftffttttf2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttftftfftffttttf2tR",
+          "after": "Lttftftfftfftttt1ftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lttftftfftfftttt1ftR",
+          "after": "Lttftftfftffttt2fftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttftftfftffttt2fftR",
+          "after": "Lttftftfftfftt2tfftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttftftfftfftt2tfftR",
+          "after": "Lttftftfftfft2ttfftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttftftfftfft2ttfftR",
+          "after": "Lttftftfftff2tttfftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttftftfftff2tttfftR",
+          "after": "Lttftftfftf1ftttfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttftftfftf1ftttfftR",
+          "after": "Lttftftfft0tftttfftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttftftfft0tftttfftR",
+          "after": "Lttftftff1ttftttfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttftftff1ttftttfftR",
+          "after": "Lttftftf0tttftttfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lttftftf0tttftttfftR",
+          "after": "Lttftft0ftttftttfftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttftft0ftttftttfftR",
+          "after": "Lttftf1tftttftttfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttftf1tftttftttfftR",
+          "after": "Lttft0ttftttftttfftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttft0ttftttftttfftR",
+          "after": "Lttf1tttftttftttfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttf1tttftttftttfftR",
+          "after": "Ltt0ttttftttftttfftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltt0ttttftttftttfftR",
+          "after": "Lt1tttttftttftttfftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lt1tttttftttftttfftR",
+          "after": "L2ftttttftttftttfftR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2ftttttftttftttfftR",
+          "after": "LftftttttftttftttfftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LftftttttftttftttfftR",
+          "after": "Lftftttttftttftttff2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftftttttftttftttff2R",
+          "after": "Lftftttttftttftttf1fR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftftttttftttftttf1fR",
+          "after": "Lftftttttftttfttt0tfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftftttttftttfttt0tfR",
+          "after": "Lftftttttftttftt1ttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftftttttftttftt1ttfR",
+          "after": "Lftftttttftttft2fttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftftttttftttft2fttfR",
+          "after": "Lftftttttftttf2tfttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftftttttftttf2tfttfR",
+          "after": "Lftftttttfttt1ftfttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftftttttfttt1ftfttfR",
+          "after": "Lftftttttftt2fftfttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftftttttftt2fftfttfR",
+          "after": "Lftftttttft2tfftfttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftftttttft2tfftfttfR",
+          "after": "Lftftttttf2ttfftfttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftftttttf2ttfftfttfR",
+          "after": "Lftfttttt1fttfftfttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftfttttt1fttfftfttfR",
+          "after": "Lftftttt2ffttfftfttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftftttt2ffttfftfttfR",
+          "after": "Lftfttt2tffttfftfttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftfttt2tffttfftfttfR",
+          "after": "Lftftt2ttffttfftfttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftftt2ttffttfftfttfR",
+          "after": "Lftft2tttffttfftfttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftft2tttffttfftfttfR",
+          "after": "Lftf2ttttffttfftfttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftf2ttttffttfftfttfR",
+          "after": "Lft1fttttffttfftfttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lft1fttttffttfftfttfR",
+          "after": "Lf2ffttttffttfftfttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lf2ffttttffttfftfttfR",
+          "after": "L1fffttttffttfftfttfR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1fffttttffttfftfttfR",
+          "after": "LfffffttttffttfftfttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LfffffttttffttfftfttfR",
+          "after": "LfffffttttffttfftfttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LfffffttttffttfftfttR",
+          "after": "Lfffffttttffttfftft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfffffttttffttfftft2R",
+          "after": "Lfffffttttffttfftf2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffffttttffttfftf2tR",
+          "after": "Lfffffttttffttfft1ftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffffttttffttfft1ftR",
+          "after": "Lfffffttttffttff2fftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffffttttffttff2fftR",
+          "after": "Lfffffttttffttf1ffftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfffffttttffttf1ffftR",
+          "after": "Lfffffttttfftt0tffftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfffffttttfftt0tffftR",
+          "after": "Lfffffttttfft1ttffftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffffttttfft1ttffftR",
+          "after": "Lfffffttttff2fttffftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffffttttff2fttffftR",
+          "after": "Lfffffttttf1ffttffftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfffffttttf1ffttffftR",
+          "after": "Lffffftttt0tffttffftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lffffftttt0tffttffftR",
+          "after": "Lfffffttt1ttffttffftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffffttt1ttffttffftR",
+          "after": "Lffffftt2fttffttffftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffffftt2fttffttffftR",
+          "after": "Lffffft2tfttffttffftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffffft2tfttffttffftR",
+          "after": "Lfffff2ttfttffttffftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffff2ttfttffttffftR",
+          "after": "Lffff1fttfttffttffftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lffff1fttfttffttffftR",
+          "after": "Lfff0tfttfttffttffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfff0tfttfttffttffftR",
+          "after": "Lff0ftfttfttffttffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lff0ftfttfttffttffftR",
+          "after": "Lf0fftfttfttffttffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lf0fftfttfttffttffftR",
+          "after": "L0ffftfttfttffttffftR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0ffftfttfttffttffftR",
+          "after": "LtffftfttfttffttffftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtffftfttfttffttffftR",
+          "after": "Ltffftfttfttffttfff2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltffftfttfttffttfff2R",
+          "after": "Ltffftfttfttffttff1fR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltffftfttfttffttff1fR",
+          "after": "Ltffftfttfttffttf0tfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltffftfttfttffttf0tfR",
+          "after": "Ltffftfttfttfftt0ftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltffftfttfttfftt0ftfR",
+          "after": "Ltffftfttfttfft1tftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltffftfttfttfft1tftfR",
+          "after": "Ltffftfttfttff2ftftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltffftfttfttff2ftftfR",
+          "after": "Ltffftfttfttf1fftftfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltffftfttfttf1fftftfR",
+          "after": "Ltffftfttftt0tfftftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltffftfttftt0tfftftfR",
+          "after": "Ltffftfttft1ttfftftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltffftfttft1ttfftftfR",
+          "after": "Ltffftfttf2fttfftftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltffftfttf2fttfftftfR",
+          "after": "Ltffftftt1ffttfftftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltffftftt1ffttfftftfR",
+          "after": "Ltffftft2fffttfftftfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltffftft2fffttfftftfR",
+          "after": "Ltffftf2tfffttfftftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltffftf2tfffttfftftfR",
+          "after": "Ltffft1ftfffttfftftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltffft1ftfffttfftftfR",
+          "after": "Ltfff2fftfffttfftftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltfff2fftfffttfftftfR",
+          "after": "Ltff1ffftfffttfftftfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltff1ffftfffttfftftfR",
+          "after": "Ltf0tffftfffttfftftfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltf0tffftfffttfftftfR",
+          "after": "Lt0ftffftfffttfftftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lt0ftffftfffttfftftfR",
+          "after": "L1tftffftfffttfftftfR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1tftffftfffttfftftfR",
+          "after": "LfftftffftfffttfftftfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LfftftffftfffttfftftfR",
+          "after": "LfftftffftfffttfftftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LfftftffftfffttfftftR",
+          "after": "Lfftftffftfffttfftf2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfftftffftfffttfftf2R",
+          "after": "Lfftftffftfffttfft1fR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfftftffftfffttfft1fR",
+          "after": "Lfftftffftfffttff2ffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfftftffftfffttff2ffR",
+          "after": "Lfftftffftfffttf1fffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfftftffftfffttf1fffR",
+          "after": "Lfftftffftffftt0tfffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfftftffftffftt0tfffR",
+          "after": "Lfftftffftffft1ttfffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfftftffftffft1ttfffR",
+          "after": "Lfftftffftfff2fttfffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfftftffftfff2fttfffR",
+          "after": "Lfftftffftff1ffttfffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfftftffftff1ffttfffR",
+          "after": "Lfftftffftf0tffttfffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfftftffftf0tffttfffR",
+          "after": "Lfftftffft0ftffttfffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfftftffft0ftffttfffR",
+          "after": "Lfftftfff1tftffttfffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfftftfff1tftffttfffR",
+          "after": "Lfftftff0ttftffttfffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfftftff0ttftffttfffR",
+          "after": "Lfftftf0fttftffttfffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfftftf0fttftffttfffR",
+          "after": "Lfftft0ffttftffttfffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfftft0ffttftffttfffR",
+          "after": "Lfftf1tffttftffttfffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfftf1tffttftffttfffR",
+          "after": "Lfft0ttffttftffttfffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfft0ttffttftffttfffR",
+          "after": "Lff1tttffttftffttfffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lff1tttffttftffttfffR",
+          "after": "Lf0ttttffttftffttfffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lf0ttttffttftffttfffR",
+          "after": "L0fttttffttftffttfffR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0fttttffttftffttfffR",
+          "after": "LtfttttffttftffttfffR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtfttttffttftffttfffR",
+          "after": "LtfttttffttftffttffR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtfttttffttftffttffR",
+          "after": "LtfttttffttftffttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtfttttffttftffttfR",
+          "after": "LtfttttffttftffttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtfttttffttftffttR",
+          "after": "Ltfttttffttftfft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltfttttffttftfft2R",
+          "after": "Ltfttttffttftff2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltfttttffttftff2tR",
+          "after": "Ltfttttffttftf1ftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltfttttffttftf1ftR",
+          "after": "Ltfttttffttft0tftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltfttttffttft0tftR",
+          "after": "Ltfttttffttf1ttftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltfttttffttf1ttftR",
+          "after": "Ltfttttfftt0tttftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltfttttfftt0tttftR",
+          "after": "Ltfttttfft1ttttftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltfttttfft1ttttftR",
+          "after": "Ltfttttff2fttttftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltfttttff2fttttftR",
+          "after": "Ltfttttf1ffttttftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltfttttf1ffttttftR",
+          "after": "Ltftttt0tffttttftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltftttt0tffttttftR",
+          "after": "Ltfttt1ttffttttftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltfttt1ttffttttftR",
+          "after": "Ltftt2fttffttttftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltftt2fttffttttftR",
+          "after": "Ltft2tfttffttttftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltft2tfttffttttftR",
+          "after": "Ltf2ttfttffttttftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltf2ttfttffttttftR",
+          "after": "Lt1fttfttffttttftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lt1fttfttffttttftR",
+          "after": "L2ffttfttffttttftR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2ffttfttffttttftR",
+          "after": "LftffttfttffttttftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LftffttfttffttttftR",
+          "after": "Lftffttfttffttttf2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftffttfttffttttf2R",
+          "after": "Lftffttfttfftttt1fR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftffttfttfftttt1fR",
+          "after": "Lftffttfttffttt2ffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftffttfttffttt2ffR",
+          "after": "Lftffttfttfftt2tffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftffttfttfftt2tffR",
+          "after": "Lftffttfttfft2ttffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftffttfttfft2ttffR",
+          "after": "Lftffttfttff2tttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftffttfttff2tttffR",
+          "after": "Lftffttfttf1ftttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftffttfttf1ftttffR",
+          "after": "Lftffttftt0tftttffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftffttftt0tftttffR",
+          "after": "Lftffttft1ttftttffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftffttft1ttftttffR",
+          "after": "Lftffttf2fttftttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftffttf2fttftttffR",
+          "after": "Lftfftt1ffttftttffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftfftt1ffttftttffR",
+          "after": "Lftfft2fffttftttffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftfft2fffttftttffR",
+          "after": "Lftff2tfffttftttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftff2tfffttftttffR",
+          "after": "Lftf1ftfffttftttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftf1ftfffttftttffR",
+          "after": "Lft0tftfffttftttffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lft0tftfffttftttffR",
+          "after": "Lf1ttftfffttftttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lf1ttftfffttftttffR",
+          "after": "L0tttftfffttftttffR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0tttftfffttftttffR",
+          "after": "LttttftfffttftttffR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LttttftfffttftttffR",
+          "after": "LttttftfffttftttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LttttftfffttftttfR",
+          "after": "LttttftfffttftttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LttttftfffttftttR",
+          "after": "Lttttftfffttftt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttttftfffttftt2R",
+          "after": "Lttttftfffttft2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttttftfffttft2tR",
+          "after": "Lttttftfffttf2ttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttttftfffttf2ttR",
+          "after": "Lttttftffftt1fttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lttttftffftt1fttR",
+          "after": "Lttttftffft2ffttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttttftffft2ffttR",
+          "after": "Lttttftfff2tffttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttttftfff2tffttR",
+          "after": "Lttttftff1ftffttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttttftff1ftffttR",
+          "after": "Lttttftf0tftffttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lttttftf0tftffttR",
+          "after": "Lttttft0ftftffttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttttft0ftftffttR",
+          "after": "Lttttf1tftftffttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttttf1tftftffttR",
+          "after": "Ltttt0ttftftffttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltttt0ttftftffttR",
+          "after": "Lttt1tttftftffttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lttt1tttftftffttR",
+          "after": "Ltt2ftttftftffttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltt2ftttftftffttR",
+          "after": "Lt2tftttftftffttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lt2tftttftftffttR",
+          "after": "L2ttftttftftffttR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2ttftttftftffttR",
+          "after": "LftttftttftftffttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LftttftttftftffttR",
+          "after": "Lftttftttftftfft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftttftttftftfft2R",
+          "after": "Lftttftttftftff2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftttftttftftff2tR",
+          "after": "Lftttftttftftf1ftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftttftttftftf1ftR",
+          "after": "Lftttftttftft0tftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftttftttftft0tftR",
+          "after": "Lftttftttftf1ttftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftttftttftf1ttftR",
+          "after": "Lftttftttft0tttftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftttftttft0tttftR",
+          "after": "Lftttftttf1ttttftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftttftttf1ttttftR",
+          "after": "Lftttfttt0tttttftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftttfttt0tttttftR",
+          "after": "Lftttftt1ttttttftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftttftt1ttttttftR",
+          "after": "Lftttft2fttttttftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftttft2fttttttftR",
+          "after": "Lftttf2tfttttttftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftttf2tfttttttftR",
+          "after": "Lfttt1ftfttttttftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfttt1ftfttttttftR",
+          "after": "Lftt2fftfttttttftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftt2fftfttttttftR",
+          "after": "Lft2tfftfttttttftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lft2tfftfttttttftR",
+          "after": "Lf2ttfftfttttttftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lf2ttfftfttttttftR",
+          "after": "L1fttfftfttttttftR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1fttfftfttttttftR",
+          "after": "LfffttfftfttttttftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LfffttfftfttttttftR",
+          "after": "Lfffttfftfttttttf2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffttfftfttttttf2R",
+          "after": "Lfffttfftftttttt1fR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffttfftftttttt1fR",
+          "after": "Lfffttfftfttttt2ffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfffttfftfttttt2ffR",
+          "after": "Lfffttfftftttt2tffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfffttfftftttt2tffR",
+          "after": "Lfffttfftfttt2ttffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfffttfftfttt2ttffR",
+          "after": "Lfffttfftftt2tttffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfffttfftftt2tttffR",
+          "after": "Lfffttfftft2ttttffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfffttfftft2ttttffR",
+          "after": "Lfffttfftf2tttttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffttfftf2tttttffR",
+          "after": "Lfffttfft1ftttttffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffttfft1ftttttffR",
+          "after": "Lfffttff2fftttttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffttff2fftttttffR",
+          "after": "Lfffttf1ffftttttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfffttf1ffftttttffR",
+          "after": "Lffftt0tffftttttffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lffftt0tffftttttffR",
+          "after": "Lffft1ttffftttttffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffft1ttffftttttffR",
+          "after": "Lfff2fttffftttttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfff2fttffftttttffR",
+          "after": "Lff1ffttffftttttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lff1ffttffftttttffR",
+          "after": "Lf0tffttffftttttffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lf0tffttffftttttffR",
+          "after": "L0ftffttffftttttffR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0ftffttffftttttffR",
+          "after": "LtftffttffftttttffR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtftffttffftttttffR",
+          "after": "LtftffttffftttttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtftffttffftttttfR",
+          "after": "LtftffttffftttttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtftffttffftttttR",
+          "after": "Ltftffttffftttt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltftffttffftttt2R",
+          "after": "Ltftffttfffttt2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltftffttfffttt2tR",
+          "after": "Ltftffttffftt2ttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltftffttffftt2ttR",
+          "after": "Ltftffttffft2tttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltftffttffft2tttR",
+          "after": "Ltftffttfff2ttttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltftffttfff2ttttR",
+          "after": "Ltftffttff1fttttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltftffttff1fttttR",
+          "after": "Ltftffttf0tfttttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltftffttf0tfttttR",
+          "after": "Ltftfftt0ftfttttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltftfftt0ftfttttR",
+          "after": "Ltftfft1tftfttttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltftfft1tftfttttR",
+          "after": "Ltftff2ftftfttttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltftff2ftftfttttR",
+          "after": "Ltftf1fftftfttttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltftf1fftftfttttR",
+          "after": "Ltft0tfftftfttttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltft0tfftftfttttR",
+          "after": "Ltf1ttfftftfttttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltf1ttfftftfttttR",
+          "after": "Lt0tttfftftfttttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lt0tttfftftfttttR",
+          "after": "L1ttttfftftfttttR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1ttttfftftfttttR",
+          "after": "LffttttfftftfttttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LffttttfftftfttttR",
+          "after": "Lffttttfftftfttt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffttttfftftfttt2R",
+          "after": "Lffttttfftftftt2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffttttfftftftt2tR",
+          "after": "Lffttttfftftft2ttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffttttfftftft2ttR",
+          "after": "Lffttttfftftf2tttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffttttfftftf2tttR",
+          "after": "Lffttttfftft1ftttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffttttfftft1ftttR",
+          "after": "Lffttttfftf2fftttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffttttfftf2fftttR",
+          "after": "Lffttttfft1ffftttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffttttfft1ffftttR",
+          "after": "Lffttttff2fffftttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffttttff2fffftttR",
+          "after": "Lffttttf1ffffftttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lffttttf1ffffftttR",
+          "after": "Lfftttt0tffffftttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfftttt0tffffftttR",
+          "after": "Lffttt1ttffffftttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffttt1ttffffftttR",
+          "after": "Lfftt2fttffffftttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfftt2fttffffftttR",
+          "after": "Lfft2tfttffffftttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfft2tfttffffftttR",
+          "after": "Lff2ttfttffffftttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lff2ttfttffffftttR",
+          "after": "Lf1fttfttffffftttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lf1fttfttffffftttR",
+          "after": "L0tfttfttffffftttR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0tfttfttffffftttR",
+          "after": "LttfttfttffffftttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LttfttfttffffftttR",
+          "after": "Lttfttfttffffftt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttfttfttffffftt2R",
+          "after": "Lttfttfttffffft2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttfttfttffffft2tR",
+          "after": "Lttfttfttfffff2ttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttfttfttfffff2ttR",
+          "after": "Lttfttfttffff1fttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttfttfttffff1fttR",
+          "after": "Lttfttfttfff0tfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lttfttfttfff0tfttR",
+          "after": "Lttfttfttff0ftfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lttfttfttff0ftfttR",
+          "after": "Lttfttfttf0fftfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lttfttfttf0fftfttR",
+          "after": "Lttfttftt0ffftfttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttfttftt0ffftfttR",
+          "after": "Lttfttft1tffftfttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lttfttft1tffftfttR",
+          "after": "Lttfttf2ftffftfttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttfttf2ftffftfttR",
+          "after": "Lttftt1fftffftfttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lttftt1fftffftfttR",
+          "after": "Lttft2ffftffftfttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttft2ffftffftfttR",
+          "after": "Lttf2tffftffftfttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttf2tffftffftfttR",
+          "after": "Ltt1ftffftffftfttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltt1ftffftffftfttR",
+          "after": "Lt2fftffftffftfttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lt2fftffftffftfttR",
+          "after": "L2tfftffftffftfttR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2tfftffftffftfttR",
+          "after": "LfttfftffftffftfttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LfttfftffftffftfttR",
+          "after": "Lfttfftffftffftft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfttfftffftffftft2R",
+          "after": "Lfttfftffftffftf2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfttfftffftffftf2tR",
+          "after": "Lfttfftffftffft1ftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfttfftffftffft1ftR",
+          "after": "Lfttfftffftfff2fftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfttfftffftfff2fftR",
+          "after": "Lfttfftffftff1ffftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfttfftffftff1ffftR",
+          "after": "Lfttfftffftf0tffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfttfftffftf0tffftR",
+          "after": "Lfttfftffft0ftffftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfttfftffft0ftffftR",
+          "after": "Lfttfftfff1tftffftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfttfftfff1tftffftR",
+          "after": "Lfttfftff0ttftffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfttfftff0ttftffftR",
+          "after": "Lfttfftf0fttftffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfttfftf0fttftffftR",
+          "after": "Lfttfft0ffttftffftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfttfft0ffttftffftR",
+          "after": "Lfttff1tffttftffftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfttff1tffttftffftR",
+          "after": "Lfttf0ttffttftffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfttf0ttffttftffftR",
+          "after": "Lftt0fttffttftffftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftt0fttffttftffftR",
+          "after": "Lft1tfttffttftffftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lft1tfttffttftffftR",
+          "after": "Lf2ftfttffttftffftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lf2ftfttffttftffftR",
+          "after": "L1fftfttffttftffftR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1fftfttffttftffftR",
+          "after": "LfffftfttffttftffftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LfffftfttffttftffftR",
+          "after": "Lfffftfttffttftfff2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffftfttffttftfff2R",
+          "after": "Lfffftfttffttftff1fR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfffftfttffttftff1fR",
+          "after": "Lfffftfttffttftf0tfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfffftfttffttftf0tfR",
+          "after": "Lfffftfttffttft0ftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfffftfttffttft0ftfR",
+          "after": "Lfffftfttffttf1tftfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfffftfttffttf1tftfR",
+          "after": "Lfffftfttfftt0ttftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfffftfttfftt0ttftfR",
+          "after": "Lfffftfttfft1tttftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffftfttfft1tttftfR",
+          "after": "Lfffftfttff2ftttftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffftfttff2ftttftfR",
+          "after": "Lfffftfttf1fftttftfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfffftfttf1fftttftfR",
+          "after": "Lfffftftt0tfftttftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfffftftt0tfftttftfR",
+          "after": "Lfffftft1ttfftttftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffftft1ttfftttftfR",
+          "after": "Lfffftf2fttfftttftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffftf2fttfftttftfR",
+          "after": "Lfffft1ffttfftttftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffft1ffttfftttftfR",
+          "after": "Lffff2fffttfftttftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffff2fffttfftttftfR",
+          "after": "Lfff1ffffttfftttftfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfff1ffffttfftttftfR",
+          "after": "Lff0tffffttfftttftfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lff0tffffttfftttftfR",
+          "after": "Lf0ftffffttfftttftfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lf0ftffffttfftttftfR",
+          "after": "L0fftffffttfftttftfR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0fftffffttfftttftfR",
+          "after": "LtfftffffttfftttftfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtfftffffttfftttftfR",
+          "after": "LtfftffffttfftttftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtfftffffttfftttftR",
+          "after": "Ltfftffffttfftttf2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltfftffffttfftttf2R",
+          "after": "Ltfftffffttffttt1fR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltfftffffttffttt1fR",
+          "after": "Ltfftffffttfftt2ffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltfftffffttfftt2ffR",
+          "after": "Ltfftffffttfft2tffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltfftffffttfft2tffR",
+          "after": "Ltfftffffttff2ttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltfftffffttff2ttffR",
+          "after": "Ltfftffffttf1fttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltfftffffttf1fttffR",
+          "after": "Ltfftfffftt0tfttffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltfftfffftt0tfttffR",
+          "after": "Ltfftfffft1ttfttffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltfftfffft1ttfttffR",
+          "after": "Ltfftffff2fttfttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltfftffff2fttfttffR",
+          "after": "Ltfftfff1ffttfttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltfftfff1ffttfttffR",
+          "after": "Ltfftff0tffttfttffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltfftff0tffttfttffR",
+          "after": "Ltfftf0ftffttfttffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltfftf0ftffttfttffR",
+          "after": "Ltfft0fftffttfttffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltfft0fftffttfttffR",
+          "after": "Ltff1tfftffttfttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltff1tfftffttfttffR",
+          "after": "Ltf0ttfftffttfttffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltf0ttfftffttfttffR",
+          "after": "Lt0fttfftffttfttffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lt0fttfftffttfttffR",
+          "after": "L1tfttfftffttfttffR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1tfttfftffttfttffR",
+          "after": "LfftfttfftffttfttffR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LfftfttfftffttfttffR",
+          "after": "LfftfttfftffttfttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LfftfttfftffttfttfR",
+          "after": "LfftfttfftffttfttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LfftfttfftffttfttR",
+          "after": "Lfftfttfftffttft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfftfttfftffttft2R",
+          "after": "Lfftfttfftffttf2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfftfttfftffttf2tR",
+          "after": "Lfftfttfftfftt1ftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfftfttfftfftt1ftR",
+          "after": "Lfftfttfftfft2fftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfftfttfftfft2fftR",
+          "after": "Lfftfttfftff2tfftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfftfttfftff2tfftR",
+          "after": "Lfftfttfftf1ftfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfftfttfftf1ftfftR",
+          "after": "Lfftfttfft0tftfftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfftfttfft0tftfftR",
+          "after": "Lfftfttff1ttftfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfftfttff1ttftfftR",
+          "after": "Lfftfttf0tttftfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfftfttf0tttftfftR",
+          "after": "Lfftftt0ftttftfftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfftftt0ftttftfftR",
+          "after": "Lfftft1tftttftfftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfftft1tftttftfftR",
+          "after": "Lfftf2ftftttftfftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfftf2ftftttftfftR",
+          "after": "Lfft1fftftttftfftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfft1fftftttftfftR",
+          "after": "Lff2ffftftttftfftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lff2ffftftttftfftR",
+          "after": "Lf1fffftftttftfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lf1fffftftttftfftR",
+          "after": "L0tfffftftttftfftR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0tfffftftttftfftR",
+          "after": "LttfffftftttftfftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LttfffftftttftfftR",
+          "after": "Lttfffftftttftff2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttfffftftttftff2R",
+          "after": "Lttfffftftttftf1fR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttfffftftttftf1fR",
+          "after": "Lttfffftftttft0tfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttfffftftttft0tfR",
+          "after": "Lttfffftftttf1ttfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttfffftftttf1ttfR",
+          "after": "Lttfffftfttt0tttfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttfffftfttt0tttfR",
+          "after": "Lttfffftftt1ttttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lttfffftftt1ttttfR",
+          "after": "Lttfffftft2fttttfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttfffftft2fttttfR",
+          "after": "Lttfffftf2tfttttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttfffftf2tfttttfR",
+          "after": "Lttfffft1ftfttttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lttfffft1ftfttttfR",
+          "after": "Lttffff2fftfttttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttffff2fftfttttfR",
+          "after": "Lttfff1ffftfttttfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttfff1ffftfttttfR",
+          "after": "Lttff0tffftfttttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lttff0tffftfttttfR",
+          "after": "Lttf0ftffftfttttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lttf0ftffftfttttfR",
+          "after": "Ltt0fftffftfttttfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltt0fftffftfttttfR",
+          "after": "Lt1tfftffftfttttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lt1tfftffftfttttfR",
+          "after": "L2ftfftffftfttttfR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2ftfftffftfttttfR",
+          "after": "LftftfftffftfttttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LftftfftffftfttttfR",
+          "after": "LftftfftffftfttttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LftftfftffftfttttR",
+          "after": "Lftftfftffftfttt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftftfftffftfttt2R",
+          "after": "Lftftfftffftftt2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftftfftffftftt2tR",
+          "after": "Lftftfftffftft2ttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftftfftffftft2ttR",
+          "after": "Lftftfftffftf2tttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftftfftffftf2tttR",
+          "after": "Lftftfftffft1ftttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftftfftffft1ftttR",
+          "after": "Lftftfftfff2fftttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftftfftfff2fftttR",
+          "after": "Lftftfftff1ffftttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftftfftff1ffftttR",
+          "after": "Lftftfftf0tffftttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftftfftf0tffftttR",
+          "after": "Lftftfft0ftffftttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftftfft0ftffftttR",
+          "after": "Lftftff1tftffftttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftftff1tftffftttR",
+          "after": "Lftftf0ttftffftttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftftf0ttftffftttR",
+          "after": "Lftft0fttftffftttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftft0fttftffftttR",
+          "after": "Lftf1tfttftffftttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftf1tfttftffftttR",
+          "after": "Lft0ttfttftffftttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lft0ttfttftffftttR",
+          "after": "Lf1tttfttftffftttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lf1tttfttftffftttR",
+          "after": "L0ttttfttftffftttR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0ttttfttftffftttR",
+          "after": "LtttttfttftffftttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtttttfttftffftttR",
+          "after": "Ltttttfttftffftt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltttttfttftffftt2R",
+          "after": "Ltttttfttftffft2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltttttfttftffft2tR",
+          "after": "Ltttttfttftfff2ttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltttttfttftfff2ttR",
+          "after": "Ltttttfttftff1fttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltttttfttftff1fttR",
+          "after": "Ltttttfttftf0tfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltttttfttftf0tfttR",
+          "after": "Ltttttfttft0ftfttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltttttfttft0ftfttR",
+          "after": "Ltttttfttf1tftfttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltttttfttf1tftfttR",
+          "after": "Ltttttftt0ttftfttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltttttftt0ttftfttR",
+          "after": "Ltttttft1tttftfttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltttttft1tttftfttR",
+          "after": "Ltttttf2ftttftfttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltttttf2ftttftfttR",
+          "after": "Lttttt1fftttftfttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lttttt1fftttftfttR",
+          "after": "Ltttt2ffftttftfttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltttt2ffftttftfttR",
+          "after": "Lttt2tffftttftfttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttt2tffftttftfttR",
+          "after": "Ltt2ttffftttftfttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltt2ttffftttftfttR",
+          "after": "Lt2tttffftttftfttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lt2tttffftttftfttR",
+          "after": "L2ttttffftttftfttR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2ttttffftttftfttR",
+          "after": "LftttttffftttftfttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LftttttffftttftfttR",
+          "after": "Lftttttffftttftft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftttttffftttftft2R",
+          "after": "Lftttttffftttftf2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftttttffftttftf2tR",
+          "after": "Lftttttffftttft1ftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftttttffftttft1ftR",
+          "after": "Lftttttffftttf2fftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftttttffftttf2fftR",
+          "after": "Lftttttfffttt1ffftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftttttfffttt1ffftR",
+          "after": "Lftttttffftt2fffftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftttttffftt2fffftR",
+          "after": "Lftttttffft2tfffftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftttttffft2tfffftR",
+          "after": "Lftttttfff2ttfffftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftttttfff2ttfffftR",
+          "after": "Lftttttff1fttfffftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftttttff1fttfffftR",
+          "after": "Lftttttf0tfttfffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftttttf0tfttfffftR",
+          "after": "Lfttttt0ftfttfffftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfttttt0ftfttfffftR",
+          "after": "Lftttt1tftfttfffftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftttt1tftfttfffftR",
+          "after": "Lfttt2ftftfttfffftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfttt2ftftfttfffftR",
+          "after": "Lftt2tftftfttfffftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftt2tftftfttfffftR",
+          "after": "Lft2ttftftfttfffftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lft2ttftftfttfffftR",
+          "after": "Lf2tttftftfttfffftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lf2tttftftfttfffftR",
+          "after": "L1ftttftftfttfffftR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1ftttftftfttfffftR",
+          "after": "LffftttftftfttfffftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LffftttftftfttfffftR",
+          "after": "Lffftttftftfttffff2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffftttftftfttffff2R",
+          "after": "Lffftttftftfttfff1fR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lffftttftftfttfff1fR",
+          "after": "Lffftttftftfttff0tfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lffftttftftfttff0tfR",
+          "after": "Lffftttftftfttf0ftfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lffftttftftfttf0ftfR",
+          "after": "Lffftttftftftt0fftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lffftttftftftt0fftfR",
+          "after": "Lffftttftftft1tfftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffftttftftft1tfftfR",
+          "after": "Lffftttftftf2ftfftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffftttftftf2ftfftfR",
+          "after": "Lffftttftft1fftfftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffftttftft1fftfftfR",
+          "after": "Lffftttftf2ffftfftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffftttftf2ffftfftfR",
+          "after": "Lffftttft1fffftfftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffftttft1fffftfftfR",
+          "after": "Lffftttf2ffffftfftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffftttf2ffffftfftfR",
+          "after": "Lfffttt1fffffftfftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffttt1fffffftfftfR",
+          "after": "Lffftt2ffffffftfftfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffftt2ffffffftfftfR",
+          "after": "Lffft2tffffffftfftfR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffft2tffffffftfftfR",
+          "after": "Lfff2ttffffffftfftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfff2ttffffffftfftfR",
+          "after": "Lff1fttffffffftfftfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lff1fttffffffftfftfR",
+          "after": "Lf0tfttffffffftfftfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lf0tfttffffffftfftfR",
+          "after": "L0ftfttffffffftfftfR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0ftfttffffffftfftfR",
+          "after": "LtftfttffffffftfftfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtftfttffffffftfftfR",
+          "after": "LtftfttffffffftfftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtftfttffffffftfftR",
+          "after": "Ltftfttffffffftff2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltftfttffffffftff2R",
+          "after": "Ltftfttffffffftf1fR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltftfttffffffftf1fR",
+          "after": "Ltftfttffffffft0tfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltftfttffffffft0tfR",
+          "after": "Ltftfttfffffff1ttfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltftfttfffffff1ttfR",
+          "after": "Ltftfttffffff0tttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltftfttffffff0tttfR",
+          "after": "Ltftfttfffff0ftttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltftfttfffff0ftttfR",
+          "after": "Ltftfttffff0fftttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltftfttffff0fftttfR",
+          "after": "Ltftfttfff0ffftttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltftfttfff0ffftttfR",
+          "after": "Ltftfttff0fffftttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltftfttff0fffftttfR",
+          "after": "Ltftfttf0ffffftttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltftfttf0ffffftttfR",
+          "after": "Ltftftt0fffffftttfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltftftt0fffffftttfR",
+          "after": "Ltftft1tfffffftttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltftft1tfffffftttfR",
+          "after": "Ltftf2ftfffffftttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltftf2ftfffffftttfR",
+          "after": "Ltft1fftfffffftttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltft1fftfffffftttfR",
+          "after": "Ltf2ffftfffffftttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltf2ffftfffffftttfR",
+          "after": "Lt1fffftfffffftttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lt1fffftfffffftttfR",
+          "after": "L2ffffftfffffftttfR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2ffffftfffffftttfR",
+          "after": "LftffffftfffffftttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LftffffftfffffftttfR",
+          "after": "LftffffftfffffftttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LftffffftfffffftttR",
+          "after": "Lftffffftfffffftt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftffffftfffffftt2R",
+          "after": "Lftffffftfffffft2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftffffftfffffft2tR",
+          "after": "Lftffffftffffff2ttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftffffftffffff2ttR",
+          "after": "Lftffffftfffff1fttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftffffftfffff1fttR",
+          "after": "Lftffffftffff0tfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftffffftffff0tfttR",
+          "after": "Lftffffftfff0ftfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftffffftfff0ftfttR",
+          "after": "Lftffffftff0fftfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftffffftff0fftfttR",
+          "after": "Lftffffftf0ffftfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftffffftf0ffftfttR",
+          "after": "Lftffffft0fffftfttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftffffft0fffftfttR",
+          "after": "Lftfffff1tfffftfttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftfffff1tfffftfttR",
+          "after": "Lftffff0ttfffftfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftffff0ttfffftfttR",
+          "after": "Lftfff0fttfffftfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftfff0fttfffftfttR",
+          "after": "Lftff0ffttfffftfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftff0ffttfffftfttR",
+          "after": "Lftf0fffttfffftfttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftf0fffttfffftfttR",
+          "after": "Lft0ffffttfffftfttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lft0ffffttfffftfttR",
+          "after": "Lf1tffffttfffftfttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lf1tffffttfffftfttR",
+          "after": "L0ttffffttfffftfttR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0ttffffttfffftfttR",
+          "after": "LtttffffttfffftfttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtttffffttfffftfttR",
+          "after": "Ltttffffttfffftft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltttffffttfffftft2R",
+          "after": "Ltttffffttfffftf2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltttffffttfffftf2tR",
+          "after": "Ltttffffttfffft1ftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltttffffttfffft1ftR",
+          "after": "Ltttffffttffff2fftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltttffffttffff2fftR",
+          "after": "Ltttffffttfff1ffftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltttffffttfff1ffftR",
+          "after": "Ltttffffttff0tffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltttffffttff0tffftR",
+          "after": "Ltttffffttf0ftffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltttffffttf0ftffftR",
+          "after": "Ltttfffftt0fftffftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltttfffftt0fftffftR",
+          "after": "Ltttfffft1tfftffftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltttfffft1tfftffftR",
+          "after": "Ltttffff2ftfftffftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltttffff2ftfftffftR",
+          "after": "Ltttfff1fftfftffftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltttfff1fftfftffftR",
+          "after": "Ltttff0tfftfftffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltttff0tfftfftffftR",
+          "after": "Ltttf0ftfftfftffftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltttf0ftfftfftffftR",
+          "after": "Lttt0fftfftfftffftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttt0fftfftfftffftR",
+          "after": "Ltt1tfftfftfftffftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltt1tfftfftfftffftR",
+          "after": "Lt2ftfftfftfftffftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lt2ftfftfftfftffftR",
+          "after": "L2tftfftfftfftffftR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2tftfftfftfftffftR",
+          "after": "LfttftfftfftfftffftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LfttftfftfftfftffftR",
+          "after": "Lfttftfftfftfftfff2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfttftfftfftfftfff2R",
+          "after": "Lfttftfftfftfftff1fR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfttftfftfftfftff1fR",
+          "after": "Lfttftfftfftfftf0tfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfttftfftfftfftf0tfR",
+          "after": "Lfttftfftfftfft0ftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfttftfftfftfft0ftfR",
+          "after": "Lfttftfftfftff1tftfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfttftfftfftff1tftfR",
+          "after": "Lfttftfftfftf0ttftfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfttftfftfftf0ttftfR",
+          "after": "Lfttftfftfft0fttftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfttftfftfft0fttftfR",
+          "after": "Lfttftfftff1tfttftfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfttftfftff1tfttftfR",
+          "after": "Lfttftfftf0ttfttftfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfttftfftf0ttfttftfR",
+          "after": "Lfttftfft0fttfttftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfttftfft0fttfttftfR",
+          "after": "Lfttftff1tfttfttftfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfttftff1tfttfttftfR",
+          "after": "Lfttftf0ttfttfttftfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfttftf0ttfttfttftfR",
+          "after": "Lfttft0fttfttfttftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfttft0fttfttfttftfR",
+          "after": "Lfttf1tfttfttfttftfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfttf1tfttfttfttftfR",
+          "after": "Lftt0ttfttfttfttftfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftt0ttfttfttfttftfR",
+          "after": "Lft1tttfttfttfttftfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lft1tttfttfttfttftfR",
+          "after": "Lf2ftttfttfttfttftfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lf2ftttfttfttfttftfR",
+          "after": "L1fftttfttfttfttftfR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1fftttfttfttfttftfR",
+          "after": "LfffftttfttfttfttftfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LfffftttfttfttfttftfR",
+          "after": "LfffftttfttfttfttftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LfffftttfttfttfttftR",
+          "after": "Lfffftttfttfttfttf2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffftttfttfttfttf2R",
+          "after": "Lfffftttfttfttftt1fR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffftttfttfttftt1fR",
+          "after": "Lfffftttfttfttft2ffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfffftttfttfttft2ffR",
+          "after": "Lfffftttfttfttf2tffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffftttfttfttf2tffR",
+          "after": "Lfffftttfttftt1ftffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffftttfttftt1ftffR",
+          "after": "Lfffftttfttft2fftffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfffftttfttft2fftffR",
+          "after": "Lfffftttfttf2tfftffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffftttfttf2tfftffR",
+          "after": "Lfffftttftt1ftfftffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfffftttftt1ftfftffR",
+          "after": "Lfffftttft2fftfftffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfffftttft2fftfftffR",
+          "after": "Lfffftttf2tfftfftffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfffftttf2tfftfftffR",
+          "after": "Lffffttt1ftfftfftffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffffttt1ftfftfftffR",
+          "after": "Lfffftt2fftfftfftffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfffftt2fftfftfftffR",
+          "after": "Lfffft2tfftfftfftffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfffft2tfftfftfftffR",
+          "after": "Lffff2ttfftfftfftffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffff2ttfftfftfftffR",
+          "after": "Lfff1fttfftfftfftffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfff1fttfftfftfftffR",
+          "after": "Lff0tfttfftfftfftffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lff0tfttfftfftfftffR",
+          "after": "Lf0ftfttfftfftfftffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lf0ftfttfftfftfftffR",
+          "after": "L0fftfttfftfftfftffR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0fftfttfftfftfftffR",
+          "after": "LtfftfttfftfftfftffR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtfftfttfftfftfftffR",
+          "after": "LtfftfttfftfftfftfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtfftfttfftfftfftfR",
+          "after": "LtfftfttfftfftfftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtfftfttfftfftfftR",
+          "after": "Ltfftfttfftfftff2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltfftfttfftfftff2R",
+          "after": "Ltfftfttfftfftf1fR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltfftfttfftfftf1fR",
+          "after": "Ltfftfttfftfft0tfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltfftfttfftfft0tfR",
+          "after": "Ltfftfttfftff1ttfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltfftfttfftff1ttfR",
+          "after": "Ltfftfttfftf0tttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltfftfttfftf0tttfR",
+          "after": "Ltfftfttfft0ftttfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltfftfttfft0ftttfR",
+          "after": "Ltfftfttff1tftttfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltfftfttff1tftttfR",
+          "after": "Ltfftfttf0ttftttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltfftfttf0ttftttfR",
+          "after": "Ltfftftt0fttftttfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltfftftt0fttftttfR",
+          "after": "Ltfftft1tfttftttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltfftft1tfttftttfR",
+          "after": "Ltfftf2ftfttftttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltfftf2ftfttftttfR",
+          "after": "Ltfft1fftfttftttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltfft1fftfttftttfR",
+          "after": "Ltff2ffftfttftttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltff2ffftfttftttfR",
+          "after": "Ltf1fffftfttftttfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltf1fffftfttftttfR",
+          "after": "Lt0tfffftfttftttfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lt0tfffftfttftttfR",
+          "after": "L1ttfffftfttftttfR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1ttfffftfttftttfR",
+          "after": "LffttfffftfttftttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LffttfffftfttftttfR",
+          "after": "LffttfffftfttftttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LffttfffftfttftttR",
+          "after": "Lffttfffftfttftt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffttfffftfttftt2R",
+          "after": "Lffttfffftfttft2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffttfffftfttft2tR",
+          "after": "Lffttfffftfttf2ttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffttfffftfttf2ttR",
+          "after": "Lffttfffftftt1fttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffttfffftftt1fttR",
+          "after": "Lffttfffftft2ffttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffttfffftft2ffttR",
+          "after": "Lffttfffftf2tffttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffttfffftf2tffttR",
+          "after": "Lffttfffft1ftffttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffttfffft1ftffttR",
+          "after": "Lffttffff2fftffttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffttffff2fftffttR",
+          "after": "Lffttfff1ffftffttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lffttfff1ffftffttR",
+          "after": "Lffttff0tffftffttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lffttff0tffftffttR",
+          "after": "Lffttf0ftffftffttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lffttf0ftffftffttR",
+          "after": "Lfftt0fftffftffttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfftt0fftffftffttR",
+          "after": "Lfft1tfftffftffttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfft1tfftffftffttR",
+          "after": "Lff2ftfftffftffttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lff2ftfftffftffttR",
+          "after": "Lf1fftfftffftffttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lf1fftfftffftffttR",
+          "after": "L0tfftfftffftffttR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0tfftfftffftffttR",
+          "after": "LttfftfftffftffttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LttfftfftffftffttR",
+          "after": "Lttfftfftffftfft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lttfftfftffftfft2R",
+          "after": "Lttfftfftffftff2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lttfftfftffftff2tR",
+          "after": "Lttfftfftffftf1ftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttfftfftffftf1ftR",
+          "after": "Lttfftfftffft0tftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttfftfftffft0tftR",
+          "after": "Lttfftfftfff1ttftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttfftfftfff1ttftR",
+          "after": "Lttfftfftff0tttftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lttfftfftff0tttftR",
+          "after": "Lttfftfftf0ftttftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lttfftfftf0ftttftR",
+          "after": "Lttfftfft0fftttftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttfftfft0fftttftR",
+          "after": "Lttfftff1tfftttftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttfftff1tfftttftR",
+          "after": "Lttfftf0ttfftttftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lttfftf0ttfftttftR",
+          "after": "Lttfft0fttfftttftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttfft0fttfftttftR",
+          "after": "Lttff1tfttfftttftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lttff1tfttfftttftR",
+          "after": "Lttf0ttfttfftttftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lttf0ttfttfftttftR",
+          "after": "Ltt0fttfttfftttftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltt0fttfttfftttftR",
+          "after": "Lt1tfttfttfftttftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lt1tfttfttfftttftR",
+          "after": "L2ftfttfttfftttftR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2ftfttfttfftttftR",
+          "after": "LftftfttfttfftttftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LftftfttfttfftttftR",
+          "after": "Lftftfttfttfftttf2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftftfttfttfftttf2R",
+          "after": "Lftftfttfttffttt1fR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftftfttfttffttt1fR",
+          "after": "Lftftfttfttfftt2ffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftftfttfttfftt2ffR",
+          "after": "Lftftfttfttfft2tffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftftfttfttfft2tffR",
+          "after": "Lftftfttfttff2ttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftftfttfttff2ttffR",
+          "after": "Lftftfttfttf1fttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftftfttfttf1fttffR",
+          "after": "Lftftfttftt0tfttffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftftfttftt0tfttffR",
+          "after": "Lftftfttft1ttfttffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftftfttft1ttfttffR",
+          "after": "Lftftfttf2fttfttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftftfttf2fttfttffR",
+          "after": "Lftftftt1ffttfttffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftftftt1ffttfttffR",
+          "after": "Lftftft2fffttfttffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftftft2fffttfttffR",
+          "after": "Lftftf2tfffttfttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftftf2tfffttfttffR",
+          "after": "Lftft1ftfffttfttffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftft1ftfffttfttffR",
+          "after": "Lftf2fftfffttfttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftf2fftfffttfttffR",
+          "after": "Lft1ffftfffttfttffR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lft1ffftfffttfttffR",
+          "after": "Lf2fffftfffttfttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lf2fffftfffttfttffR",
+          "after": "L1ffffftfffttfttffR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1ffffftfffttfttffR",
+          "after": "LffffffftfffttfttffR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LffffffftfffttfttffR",
+          "after": "LffffffftfffttfttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LffffffftfffttfttfR",
+          "after": "LffffffftfffttfttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LffffffftfffttfttR",
+          "after": "Lffffffftfffttft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffffffftfffttft2R",
+          "after": "Lffffffftfffttf2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffffffftfffttf2tR",
+          "after": "Lffffffftffftt1ftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffffffftffftt1ftR",
+          "after": "Lffffffftffft2fftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffffffftffft2fftR",
+          "after": "Lffffffftfff2tfftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffffffftfff2tfftR",
+          "after": "Lffffffftff1ftfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lffffffftff1ftfftR",
+          "after": "Lffffffftf0tftfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lffffffftf0tftfftR",
+          "after": "Lffffffft0ftftfftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lffffffft0ftftfftR",
+          "after": "Lfffffff1tftftfftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfffffff1tftftfftR",
+          "after": "Lffffff0ttftftfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lffffff0ttftftfftR",
+          "after": "Lfffff0fttftftfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfffff0fttftftfftR",
+          "after": "Lffff0ffttftftfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lffff0ffttftftfftR",
+          "after": "Lfff0fffttftftfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfff0fffttftftfftR",
+          "after": "Lff0ffffttftftfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lff0ffffttftftfftR",
+          "after": "Lf0fffffttftftfftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lf0fffffttftftfftR",
+          "after": "L0ffffffttftftfftR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0ffffffttftftfftR",
+          "after": "LtffffffttftftfftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtffffffttftftfftR",
+          "after": "Ltffffffttftftff2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltffffffttftftff2R",
+          "after": "Ltffffffttftftf1fR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltffffffttftftf1fR",
+          "after": "Ltffffffttftft0tfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltffffffttftft0tfR",
+          "after": "Ltffffffttftf1ttfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltffffffttftf1ttfR",
+          "after": "Ltffffffttft0tttfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltffffffttft0tttfR",
+          "after": "Ltffffffttf1ttttfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltffffffttf1ttttfR",
+          "after": "Ltfffffftt0tttttfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltfffffftt0tttttfR",
+          "after": "Ltfffffft1ttttttfR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltfffffft1ttttttfR",
+          "after": "Ltffffff2fttttttfR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltffffff2fttttttfR",
+          "after": "Ltfffff1ffttttttfR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltfffff1ffttttttfR",
+          "after": "Ltffff0tffttttttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltffff0tffttttttfR",
+          "after": "Ltfff0ftffttttttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltfff0ftffttttttfR",
+          "after": "Ltff0fftffttttttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltff0fftffttttttfR",
+          "after": "Ltf0ffftffttttttfR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltf0ffftffttttttfR",
+          "after": "Lt0fffftffttttttfR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lt0fffftffttttttfR",
+          "after": "L1tfffftffttttttfR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1tfffftffttttttfR",
+          "after": "LfftfffftffttttttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LfftfffftffttttttfR",
+          "after": "LfftfffftffttttttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LfftfffftffttttttR",
+          "after": "Lfftfffftffttttt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfftfffftffttttt2R",
+          "after": "Lfftfffftfftttt2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfftfffftfftttt2tR",
+          "after": "Lfftfffftffttt2ttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfftfffftffttt2ttR",
+          "after": "Lfftfffftfftt2tttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfftfffftfftt2tttR",
+          "after": "Lfftfffftfft2ttttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfftfffftfft2ttttR",
+          "after": "Lfftfffftff2tttttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfftfffftff2tttttR",
+          "after": "Lfftfffftf1ftttttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfftfffftf1ftttttR",
+          "after": "Lfftfffft0tftttttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfftfffft0tftttttR",
+          "after": "Lfftffff1ttftttttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfftffff1ttftttttR",
+          "after": "Lfftfff0tttftttttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfftfff0tttftttttR",
+          "after": "Lfftff0ftttftttttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfftff0ftttftttttR",
+          "after": "Lfftf0fftttftttttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfftf0fftttftttttR",
+          "after": "Lfft0ffftttftttttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfft0ffftttftttttR",
+          "after": "Lff1tffftttftttttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lff1tffftttftttttR",
+          "after": "Lf0ttffftttftttttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lf0ttffftttftttttR",
+          "after": "L0fttffftttftttttR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0fttffftttftttttR",
+          "after": "LtfttffftttftttttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtfttffftttftttttR",
+          "after": "Ltfttffftttftttt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltfttffftttftttt2R",
+          "after": "Ltfttffftttfttt2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltfttffftttfttt2tR",
+          "after": "Ltfttffftttftt2ttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltfttffftttftt2ttR",
+          "after": "Ltfttffftttft2tttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltfttffftttft2tttR",
+          "after": "Ltfttffftttf2ttttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltfttffftttf2ttttR",
+          "after": "Ltfttfffttt1fttttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltfttfffttt1fttttR",
+          "after": "Ltfttffftt2ffttttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltfttffftt2ffttttR",
+          "after": "Ltfttffft2tffttttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltfttffft2tffttttR",
+          "after": "Ltfttfff2ttffttttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltfttfff2ttffttttR",
+          "after": "Ltfttff1fttffttttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltfttff1fttffttttR",
+          "after": "Ltfttf0tfttffttttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltfttf0tfttffttttR",
+          "after": "Ltftt0ftfttffttttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltftt0ftfttffttttR",
+          "after": "Ltft1tftfttffttttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltft1tftfttffttttR",
+          "after": "Ltf2ftftfttffttttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltf2ftftfttffttttR",
+          "after": "Lt1fftftfttffttttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lt1fftftfttffttttR",
+          "after": "L2ffftftfttffttttR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2ffftftfttffttttR",
+          "after": "LftffftftfttffttttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LftffftftfttffttttR",
+          "after": "Lftffftftfttffttt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftffftftfttffttt2R",
+          "after": "Lftffftftfttfftt2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftffftftfttfftt2tR",
+          "after": "Lftffftftfttfft2ttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lftffftftfttfft2ttR",
+          "after": "Lftffftftfttff2tttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftffftftfttff2tttR",
+          "after": "Lftffftftfttf1ftttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftffftftfttf1ftttR",
+          "after": "Lftffftftftt0tftttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lftffftftftt0tftttR",
+          "after": "Lftffftftft1ttftttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftffftftft1ttftttR",
+          "after": "Lftffftftf2fttftttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftffftftf2fttftttR",
+          "after": "Lftffftft1ffttftttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftffftft1ffttftttR",
+          "after": "Lftffftf2fffttftttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftffftf2fffttftttR",
+          "after": "Lftffft1ffffttftttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftffft1ffffttftttR",
+          "after": "Lftfff2fffffttftttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lftfff2fffffttftttR",
+          "after": "Lftff1ffffffttftttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lftff1ffffffttftttR",
+          "after": "Lftf0tffffffttftttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lftf0tffffffttftttR",
+          "after": "Lft0ftffffffttftttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lft0ftffffffttftttR",
+          "after": "Lf1tftffffffttftttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lf1tftffffffttftttR",
+          "after": "L0ttftffffffttftttR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0ttftffffffttftttR",
+          "after": "LtttftffffffttftttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtttftffffffttftttR",
+          "after": "Ltttftffffffttftt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltttftffffffttftt2R",
+          "after": "Ltttftffffffttft2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltttftffffffttft2tR",
+          "after": "Ltttftffffffttf2ttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltttftffffffttf2ttR",
+          "after": "Ltttftfffffftt1fttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltttftfffffftt1fttR",
+          "after": "Ltttftfffffft2ffttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltttftfffffft2ffttR",
+          "after": "Ltttftffffff2tffttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltttftffffff2tffttR",
+          "after": "Ltttftfffff1ftffttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltttftfffff1ftffttR",
+          "after": "Ltttftffff0tftffttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltttftffff0tftffttR",
+          "after": "Ltttftfff0ftftffttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltttftfff0ftftffttR",
+          "after": "Ltttftff0fftftffttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltttftff0fftftffttR",
+          "after": "Ltttftf0ffftftffttR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Ltttftf0ffftftffttR",
+          "after": "Ltttft0fffftftffttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Ltttft0fffftftffttR",
+          "after": "Ltttf1tfffftftffttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltttf1tfffftftffttR",
+          "after": "Lttt0ttfffftftffttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lttt0ttfffftftffttR",
+          "after": "Ltt1tttfffftftffttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltt1tttfffftftffttR",
+          "after": "Lt2ftttfffftftffttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lt2ftttfffftftffttR",
+          "after": "L2tftttfffftftffttR"
+        },
+        {
+          "rule": "L2->Lft",
+          "before": "L2tftttfffftftffttR",
+          "after": "LfttftttfffftftffttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LfttftttfffftftffttR",
+          "after": "Lfttftttfffftftfft2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfttftttfffftftfft2R",
+          "after": "Lfttftttfffftftff2tR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfttftttfffftftff2tR",
+          "after": "Lfttftttfffftftf1ftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfttftttfffftftf1ftR",
+          "after": "Lfttftttfffftft0tftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfttftttfffftft0tftR",
+          "after": "Lfttftttfffftf1ttftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfttftttfffftf1ttftR",
+          "after": "Lfttftttfffft0tttftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfttftttfffft0tttftR",
+          "after": "Lfttftttffff1ttttftR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfttftttffff1ttttftR",
+          "after": "Lfttftttfff0tttttftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfttftttfff0tttttftR",
+          "after": "Lfttftttff0ftttttftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfttftttff0ftttttftR",
+          "after": "Lfttftttf0fftttttftR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lfttftttf0fftttttftR",
+          "after": "Lfttfttt0ffftttttftR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lfttfttt0ffftttttftR",
+          "after": "Lfttftt1tffftttttftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lfttftt1tffftttttftR",
+          "after": "Lfttft2ftffftttttftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lfttft2ftffftttttftR",
+          "after": "Lfttf2tftffftttttftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lfttf2tftffftttttftR",
+          "after": "Lftt1ftftffftttttftR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lftt1ftftffftttttftR",
+          "after": "Lft2fftftffftttttftR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lft2fftftffftttttftR",
+          "after": "Lf2tfftftffftttttftR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lf2tfftftffftttttftR",
+          "after": "L1ftfftftffftttttftR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1ftfftftffftttttftR",
+          "after": "LffftfftftffftttttftR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LffftfftftffftttttftR",
+          "after": "Lffftfftftffftttttf2R"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffftfftftffftttttf2R",
+          "after": "Lffftfftftfffttttt1fR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Lffftfftftfffttttt1fR",
+          "after": "Lffftfftftffftttt2ffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffftfftftffftttt2ffR",
+          "after": "Lffftfftftfffttt2tffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffftfftftfffttt2tffR",
+          "after": "Lffftfftftffftt2ttffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffftfftftffftt2ttffR",
+          "after": "Lffftfftftffft2tttffR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Lffftfftftffft2tttffR",
+          "after": "Lffftfftftfff2ttttffR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Lffftfftftfff2ttttffR",
+          "after": "Lffftfftftff1fttttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lffftfftftff1fttttffR",
+          "after": "Lffftfftftf0tfttttffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lffftfftftf0tfttttffR",
+          "after": "Lffftfftft0ftfttttffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lffftfftft0ftfttttffR",
+          "after": "Lffftfftf1tftfttttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lffftfftf1tftfttttffR",
+          "after": "Lffftfft0ttftfttttffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lffftfft0ttftfttttffR",
+          "after": "Lffftff1tttftfttttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lffftff1tttftfttttffR",
+          "after": "Lffftf0ttttftfttttffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lffftf0ttttftfttttffR",
+          "after": "Lffft0fttttftfttttffR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lffft0fttttftfttttffR",
+          "after": "Lfff1tfttttftfttttffR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Lfff1tfttttftfttttffR",
+          "after": "Lff0ttfttttftfttttffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lff0ttfttttftfttttffR",
+          "after": "Lf0fttfttttftfttttffR"
+        },
+        {
+          "rule": "f0->0f",
+          "before": "Lf0fttfttttftfttttffR",
+          "after": "L0ffttfttttftfttttffR"
+        },
+        {
+          "rule": "L0->Lt",
+          "before": "L0ffttfttttftfttttffR",
+          "after": "LtffttfttttftfttttffR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtffttfttttftfttttffR",
+          "after": "LtffttfttttftfttttfR"
+        },
+        {
+          "rule": "fR->R",
+          "before": "LtffttfttttftfttttfR",
+          "after": "LtffttfttttftfttttR"
+        },
+        {
+          "rule": "tR->2R",
+          "before": "LtffttfttttftfttttR",
+          "after": "Ltffttfttttftfttt2R"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltffttfttttftfttt2R",
+          "after": "Ltffttfttttftftt2tR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltffttfttttftftt2tR",
+          "after": "Ltffttfttttftft2ttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltffttfttttftft2ttR",
+          "after": "Ltffttfttttftf2tttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltffttfttttftf2tttR",
+          "after": "Ltffttfttttft1ftttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltffttfttttft1ftttR",
+          "after": "Ltffttfttttf2fftttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltffttfttttf2fftttR",
+          "after": "Ltffttftttt1ffftttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltffttftttt1ffftttR",
+          "after": "Ltffttfttt2fffftttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltffttfttt2fffftttR",
+          "after": "Ltffttftt2tfffftttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltffttftt2tfffftttR",
+          "after": "Ltffttft2ttfffftttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltffttft2ttfffftttR",
+          "after": "Ltffttf2tttfffftttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltffttf2tttfffftttR",
+          "after": "Ltfftt1ftttfffftttR"
+        },
+        {
+          "rule": "t1->2f",
+          "before": "Ltfftt1ftttfffftttR",
+          "after": "Ltfft2fftttfffftttR"
+        },
+        {
+          "rule": "t2->2t",
+          "before": "Ltfft2fftttfffftttR",
+          "after": "Ltff2tfftttfffftttR"
+        },
+        {
+          "rule": "f2->1f",
+          "before": "Ltff2tfftttfffftttR",
+          "after": "Ltf1ftfftttfffftttR"
+        },
+        {
+          "rule": "f1->0t",
+          "before": "Ltf1ftfftttfffftttR",
+          "after": "Lt0tftfftttfffftttR"
+        },
+        {
+          "rule": "t0->1t",
+          "before": "Lt0tftfftttfffftttR",
+          "after": "L1ttftfftttfffftttR"
+        },
+        {
+          "rule": "L1->Lff",
+          "before": "L1ttftfftttfffftttR",
+          "after": "LffttftfftttfffftttR"
+        }
+      ]
+    }
+  ]
+}

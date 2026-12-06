@@ -1,0 +1,1047 @@
+{
+  "format_version": 1,
+  "positive_controls": [
+    {
+      "depth": 1,
+      "residue": 0,
+      "word": "0",
+      "steps": 1,
+      "odd_steps": 0,
+      "offset": 0,
+      "least": 2,
+      "lower_bound": 2
+    },
+    {
+      "depth": 2,
+      "residue": 1,
+      "word": "10",
+      "steps": 2,
+      "odd_steps": 1,
+      "offset": 1,
+      "least": 5,
+      "lower_bound": 2
+    },
+    {
+      "depth": 4,
+      "residue": 3,
+      "word": "1100",
+      "steps": 4,
+      "odd_steps": 2,
+      "offset": 5,
+      "least": 3,
+      "lower_bound": 2
+    }
+  ],
+  "strict_endpoint_negative_control": {
+    "depth": 2,
+    "residue": 1,
+    "word": "10",
+    "steps": 2,
+    "odd_steps": 1,
+    "offset": 1,
+    "least": 1,
+    "lower_bound": 1
+  },
+  "prefix_cover_sample": [
+    {
+      "depth": 1,
+      "residue": 0,
+      "word": "0",
+      "steps": 1,
+      "odd_steps": 0,
+      "offset": 0,
+      "least": 2,
+      "lower_bound": 2
+    },
+    {
+      "depth": 2,
+      "residue": 1,
+      "word": "10",
+      "steps": 2,
+      "odd_steps": 1,
+      "offset": 1,
+      "least": 5,
+      "lower_bound": 2
+    },
+    {
+      "depth": 4,
+      "residue": 3,
+      "word": "1100",
+      "steps": 4,
+      "odd_steps": 2,
+      "offset": 5,
+      "least": 3,
+      "lower_bound": 2
+    },
+    {
+      "depth": 5,
+      "residue": 11,
+      "word": "11010",
+      "steps": 5,
+      "odd_steps": 3,
+      "offset": 23,
+      "least": 11,
+      "lower_bound": 2
+    },
+    {
+      "depth": 5,
+      "residue": 23,
+      "word": "11100",
+      "steps": 5,
+      "odd_steps": 3,
+      "offset": 19,
+      "least": 23,
+      "lower_bound": 2
+    },
+    {
+      "depth": 7,
+      "residue": 59,
+      "word": "1101100",
+      "steps": 7,
+      "odd_steps": 4,
+      "offset": 85,
+      "least": 59,
+      "lower_bound": 2
+    },
+    {
+      "depth": 7,
+      "residue": 7,
+      "word": "1110100",
+      "steps": 7,
+      "odd_steps": 4,
+      "offset": 73,
+      "least": 7,
+      "lower_bound": 2
+    },
+    {
+      "depth": 7,
+      "residue": 15,
+      "word": "1111000",
+      "steps": 7,
+      "odd_steps": 4,
+      "offset": 65,
+      "least": 15,
+      "lower_bound": 2
+    },
+    {
+      "depth": 8,
+      "residue": 219,
+      "word": "11011100",
+      "steps": 8,
+      "odd_steps": 5,
+      "offset": 287,
+      "least": 219,
+      "lower_bound": 2
+    },
+    {
+      "depth": 8,
+      "residue": 123,
+      "word": "11011010",
+      "steps": 8,
+      "odd_steps": 5,
+      "offset": 319,
+      "least": 123,
+      "lower_bound": 2
+    },
+    {
+      "depth": 8,
+      "residue": 199,
+      "word": "11101010",
+      "steps": 8,
+      "odd_steps": 5,
+      "offset": 283,
+      "least": 199,
+      "lower_bound": 2
+    },
+    {
+      "depth": 8,
+      "residue": 39,
+      "word": "11101100",
+      "steps": 8,
+      "odd_steps": 5,
+      "offset": 251,
+      "least": 39,
+      "lower_bound": 2
+    },
+    {
+      "depth": 8,
+      "residue": 79,
+      "word": "11110010",
+      "steps": 8,
+      "odd_steps": 5,
+      "offset": 259,
+      "least": 79,
+      "lower_bound": 2
+    },
+    {
+      "depth": 8,
+      "residue": 175,
+      "word": "11110100",
+      "steps": 8,
+      "odd_steps": 5,
+      "offset": 227,
+      "least": 175,
+      "lower_bound": 2
+    },
+    {
+      "depth": 8,
+      "residue": 95,
+      "word": "11111000",
+      "steps": 8,
+      "odd_steps": 5,
+      "offset": 211,
+      "least": 95,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 923,
+      "word": "1101111000",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 925,
+      "least": 923,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 347,
+      "word": "1101110100",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 989,
+      "least": 347,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 507,
+      "word": "1101101100",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 1085,
+      "least": 507,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 583,
+      "word": "1110101100",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 977,
+      "least": 583,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 423,
+      "word": "1110110100",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 881,
+      "least": 423,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 999,
+      "word": "1110111000",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 817,
+      "least": 999,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 975,
+      "word": "1111001100",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 905,
+      "least": 975,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 815,
+      "word": "1111010100",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 809,
+      "least": 815,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 367,
+      "word": "1111011000",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 745,
+      "least": 367,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 287,
+      "word": "1111101000",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 697,
+      "least": 287,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 735,
+      "word": "1111100100",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 761,
+      "least": 735,
+      "lower_bound": 2
+    },
+    {
+      "depth": 10,
+      "residue": 575,
+      "word": "1111110000",
+      "steps": 10,
+      "odd_steps": 6,
+      "offset": 665,
+      "least": 575,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 2587,
+      "word": "110111110000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2903,
+      "least": 2587,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 2203,
+      "word": "110111101000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 3031,
+      "least": 2203,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 1435,
+      "word": "110111100100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 3287,
+      "least": 1435,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 3675,
+      "word": "110111011000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 3223,
+      "least": 3675,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 2907,
+      "word": "110111010100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 3479,
+      "least": 2907,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 1787,
+      "word": "110110111000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 3511,
+      "least": 1787,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 1019,
+      "word": "110110110100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 3767,
+      "least": 1019,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 3143,
+      "word": "111010110100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 3443,
+      "least": 3143,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 3911,
+      "word": "111010111000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 3187,
+      "least": 3911,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 1703,
+      "word": "111011011000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2899,
+      "least": 1703,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 935,
+      "word": "111011010100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 3155,
+      "least": 935,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 615,
+      "word": "111011110000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2579,
+      "least": 615,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 231,
+      "word": "111011101000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2707,
+      "least": 231,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 3559,
+      "word": "111011100100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2963,
+      "least": 3559,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 1231,
+      "word": "111100111000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2971,
+      "least": 1231,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 463,
+      "word": "111100110100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 3227,
+      "least": 463,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 3119,
+      "word": "111101011000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2683,
+      "least": 3119,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 2351,
+      "word": "111101010100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2939,
+      "least": 2351,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 1647,
+      "word": "111101101000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2491,
+      "least": 1647,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 879,
+      "word": "111101100100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2747,
+      "least": 879,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 2031,
+      "word": "111101110000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2363,
+      "least": 2031,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 2591,
+      "word": "111110101000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2347,
+      "least": 2591,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 1823,
+      "word": "111110100100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2603,
+      "least": 1823,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 2975,
+      "word": "111110110000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2219,
+      "least": 2975,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 3295,
+      "word": "111110010100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2795,
+      "least": 3295,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 4063,
+      "word": "111110011000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2539,
+      "least": 4063,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 1087,
+      "word": "111111000100",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2507,
+      "least": 1087,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 1855,
+      "word": "111111001000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2251,
+      "least": 1855,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 2239,
+      "word": "111111010000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2123,
+      "least": 2239,
+      "lower_bound": 2
+    },
+    {
+      "depth": 12,
+      "residue": 383,
+      "word": "111111100000",
+      "steps": 12,
+      "odd_steps": 7,
+      "offset": 2059,
+      "least": 383,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 2075,
+      "word": "1101111101000",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 9221,
+      "least": 2075,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 539,
+      "word": "1101111100010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10757,
+      "least": 539,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 1563,
+      "word": "1101111100100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 9733,
+      "least": 1563,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 2331,
+      "word": "1101111110000",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 8965,
+      "least": 2331,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 4251,
+      "word": "1101111010010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 11141,
+      "least": 4251,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 5275,
+      "word": "1101111010100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10117,
+      "least": 5275,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 5787,
+      "word": "1101111011000",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 9605,
+      "least": 5787,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 4507,
+      "word": "1101111001100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10885,
+      "least": 4507,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 3483,
+      "word": "1101111001010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 11909,
+      "least": 3483,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 7259,
+      "word": "1101110111000",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10181,
+      "least": 7259,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 6747,
+      "word": "1101110110100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10693,
+      "least": 6747,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 5723,
+      "word": "1101110110010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 11717,
+      "least": 5723,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 4955,
+      "word": "1101110101010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 12485,
+      "least": 4955,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 5979,
+      "word": "1101110101100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 11461,
+      "least": 5979,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 5371,
+      "word": "1101101111000",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 11045,
+      "least": 5371,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 4859,
+      "word": "1101101110100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 11557,
+      "least": 4859,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 3835,
+      "word": "1101101110010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 12581,
+      "least": 3835,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 3067,
+      "word": "1101101101010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 13349,
+      "least": 3067,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 4091,
+      "word": "1101101101100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 12325,
+      "least": 4091,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 6215,
+      "word": "1110101101100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 11353,
+      "least": 6215,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 5191,
+      "word": "1110101101010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 12377,
+      "least": 5191,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 7495,
+      "word": "1110101111000",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10073,
+      "least": 7495,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 6983,
+      "word": "1110101110100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10585,
+      "least": 6983,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 5959,
+      "word": "1110101110010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 11609,
+      "least": 5959,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 1191,
+      "word": "1110110111000",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 9209,
+      "least": 1191,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 679,
+      "word": "1110110110100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 9721,
+      "least": 679,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 7847,
+      "word": "1110110110010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10745,
+      "least": 7847,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 7079,
+      "word": "1110110101010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 11513,
+      "least": 7079,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 8103,
+      "word": "1110110101100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10489,
+      "least": 8103,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 4199,
+      "word": "1110111101000",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 8249,
+      "least": 4199,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 2663,
+      "word": "1110111100010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 9785,
+      "least": 2663,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 3687,
+      "word": "1110111100100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 8761,
+      "least": 3687,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 4455,
+      "word": "1110111110000",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 7993,
+      "least": 4455,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 6375,
+      "word": "1110111010010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10169,
+      "least": 6375,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 7399,
+      "word": "1110111010100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 9145,
+      "least": 7399,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 7911,
+      "word": "1110111011000",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 8633,
+      "least": 7911,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 6631,
+      "word": "1110111001100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 9913,
+      "least": 6631,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 5607,
+      "word": "1110111001010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10937,
+      "least": 5607,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 207,
+      "word": "1111001110100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 9937,
+      "least": 207,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 7375,
+      "word": "1111001110010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10961,
+      "least": 7375,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 719,
+      "word": "1111001111000",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 9425,
+      "least": 719,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 6607,
+      "word": "1111001101010",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 11729,
+      "least": 6607,
+      "lower_bound": 2
+    },
+    {
+      "depth": 13,
+      "residue": 7631,
+      "word": "1111001101100",
+      "steps": 13,
+      "odd_steps": 8,
+      "offset": 10705,
+      "least": 7631,
+      "lower_bound": 2
+    }
+  ]
+}

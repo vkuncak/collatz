@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-06T12:00:09.084562+00:00",
+  "upstream_repository": "https://github.com/vkuncak/jech-formal",
+  "upstream_revision": "d1e620e5f5ba43c73579f1689542a2fde6886944",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "public_declarations_audited": 21,
+  "representation_roots_checked": 11,
+  "representation_exclusions": [
+    "Nat",
+    "Int",
+    "Rat",
+    "List",
+    "Fin",
+    "Quotient",
+    "ConLeche.SetTheory.vnat"
+  ],
+  "kernel_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ambient_hypothesis": "Explicit [ConLeche.SetTheory V]; inherited upstream bootstrap assumptions remain in force.",
+  "commands": [
+    "lake build",
+    "lake env lean (two prior and three new modules, warnings as errors)",
+    "lake env lean CollatzCycle3Audit.lean"
+  ],
+  "formalized": [
+    "Internal affine threshold A*m+b<d*m implies multiplier A<denominator d",
+    "The strict threshold propagates from internal m to every internal n>=m",
+    "If d*x=A*n+b and m<=n, the threshold proves x<n",
+    "Class-wide affine endpoint soundness with explicit eligibility/lower-bound/identity hypotheses",
+    "Exact original-target affine composition: (d*e)*y=(U*A)*n+(U*b+d*c)",
+    "Composed class-wide descent for actual internal shortcut iterates at k+j, under explicit block identities",
+    "Concrete positive-even-input first descent through the new affine theorem"
+  ],
+  "not_formalized": [
+    "General internal parity-word affine evaluator and exact residue correspondence",
+    "Internal least eligible residue representative construction",
+    "Full certificate encoding and acceptance predicate corresponding to the Python checker",
+    "General joint parity/residue guard checking for composed blocks",
+    "Completeness or universal certificate coverage",
+    "Universal Collatz termination"
+  ],
+  "sha256": {
+    "CollatzAffineSoundness.lean": "62840ff65a4dadbe9cd50fb6e3864c35a268eed6f348574e0dd0c425a05952f0",
+    "CollatzAffineTransport.lean": "47cff4109ababe75a73f1c936e014b415eff2ef29eb0608b04a8ea1635fb3994",
+    "CollatzAffineExamples.lean": "0eed06181e382f539a67110526aac3105f65ff08841f8dad25098525ff276dd1",
+    "CollatzCycle3Audit.lean": "2821632212e58a412ec75c8f3d174aabcfc119cad23d789f4ad7121e3637cbc2",
+    "build.sh": "5cf8c22c56a2f9260706db9d3309a6d3ac2383067d262bcab5149fdd9426262b",
+    "receipt.py": "2c4e50064ad54e6cd4d021f7aaccbd625001c667a7b6c17802507ff84840c055",
+    "axiom_audit.log": "16a00b8cb1a3ff7ad34fffc2efd22057423849b457e24a09f8b894bba5b1f095",
+    "upstream_build.log": "1bc5e5bb0df5660eabeb9b8cc9dddc0f95e783aac9bfa9e5807f9059d0ed91dd",
+    "CollatzAffineSoundness.build.log": "cd6749264edc20501bd9cbe1f33cc1c3b970013ee0dbefda573f37ce5adc5011",
+    "CollatzAffineTransport.build.log": "389adfd4e68da71cb5f141a8d807ac91656ce54932cd5a278459bd324ebbec95",
+    "CollatzAffineExamples.build.log": "7bd8de62d2117753deab44a3d959f616b48a7246f88d1c1a232d4a07bb787bf2",
+    "dependency.CollatzFirstDescent.build.log": "c12052901ecb6cbb16c7c72f606d9843789f4b2956a69c358527e0fd8401b385",
+    "dependency.CollatzArithmetic.build.log": "d1109a45f3b7d0748a65185ec2030e6280dfe9f45ea493dccf721562bd9981f3"
+  },
+  "prior_source_sha256": {
+    "CollatzFirstDescent.lean": "4b971930f568b3e6928a5a1fb4e1023a38d5db9d5be3ad7ac05bc1d191f7232a",
+    "CollatzArithmetic.lean": "40c38da587788204c082ebf442d86a64623c04865e988e29af99f4723d6ab8dc"
+  }
+}

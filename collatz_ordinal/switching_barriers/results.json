@@ -1,0 +1,906 @@
+{
+  "scope": "Restricted expanding-block dictionaries; no global Collatz termination or infinite positive execution is asserted.",
+  "common_center_exact_bound_examples": [
+    {
+      "dictionary": [
+        "1",
+        "11",
+        "111"
+      ],
+      "start": 1073741823,
+      "initial_rank": 30,
+      "endpoint": 205891132094648,
+      "final_rank": 0,
+      "events": [
+        {
+          "word": "111",
+          "start": 1073741823,
+          "endpoint": 3623878655,
+          "rank_before": 30,
+          "rank_after": 27,
+          "shortcut_steps": 3
+        },
+        {
+          "word": "1",
+          "start": 3623878655,
+          "endpoint": 5435817983,
+          "rank_before": 27,
+          "rank_after": 26,
+          "shortcut_steps": 1
+        },
+        {
+          "word": "11",
+          "start": 5435817983,
+          "endpoint": 12230590463,
+          "rank_before": 26,
+          "rank_after": 24,
+          "shortcut_steps": 2
+        },
+        {
+          "word": "111",
+          "start": 12230590463,
+          "endpoint": 41278242815,
+          "rank_before": 24,
+          "rank_after": 21,
+          "shortcut_steps": 3
+        },
+        {
+          "word": "1",
+          "start": 41278242815,
+          "endpoint": 61917364223,
+          "rank_before": 21,
+          "rank_after": 20,
+          "shortcut_steps": 1
+        },
+        {
+          "word": "11",
+          "start": 61917364223,
+          "endpoint": 139314069503,
+          "rank_before": 20,
+          "rank_after": 18,
+          "shortcut_steps": 2
+        },
+        {
+          "word": "111",
+          "start": 139314069503,
+          "endpoint": 470184984575,
+          "rank_before": 18,
+          "rank_after": 15,
+          "shortcut_steps": 3
+        },
+        {
+          "word": "1",
+          "start": 470184984575,
+          "endpoint": 705277476863,
+          "rank_before": 15,
+          "rank_after": 14,
+          "shortcut_steps": 1
+        },
+        {
+          "word": "11",
+          "start": 705277476863,
+          "endpoint": 1586874322943,
+          "rank_before": 14,
+          "rank_after": 12,
+          "shortcut_steps": 2
+        },
+        {
+          "word": "111",
+          "start": 1586874322943,
+          "endpoint": 5355700839935,
+          "rank_before": 12,
+          "rank_after": 9,
+          "shortcut_steps": 3
+        },
+        {
+          "word": "1",
+          "start": 5355700839935,
+          "endpoint": 8033551259903,
+          "rank_before": 9,
+          "rank_after": 8,
+          "shortcut_steps": 1
+        },
+        {
+          "word": "11",
+          "start": 8033551259903,
+          "endpoint": 18075490334783,
+          "rank_before": 8,
+          "rank_after": 6,
+          "shortcut_steps": 2
+        },
+        {
+          "word": "111",
+          "start": 18075490334783,
+          "endpoint": 61004779879895,
+          "rank_before": 6,
+          "rank_after": 3,
+          "shortcut_steps": 3
+        },
+        {
+          "word": "1",
+          "start": 61004779879895,
+          "endpoint": 91507169819843,
+          "rank_before": 3,
+          "rank_after": 2,
+          "shortcut_steps": 1
+        },
+        {
+          "word": "11",
+          "start": 91507169819843,
+          "endpoint": 205891132094648,
+          "rank_before": 2,
+          "rank_after": 0,
+          "shortcut_steps": 2
+        }
+      ]
+    },
+    {
+      "dictionary": [
+        "110",
+        "110110",
+        "110110110"
+      ],
+      "start": 68719476731,
+      "initial_rank": 36,
+      "endpoint": 282429536476,
+      "final_rank": 0,
+      "events": [
+        {
+          "word": "110110110",
+          "start": 68719476731,
+          "endpoint": 97844723707,
+          "rank_before": 36,
+          "rank_after": 27,
+          "shortcut_steps": 9
+        },
+        {
+          "word": "110",
+          "start": 97844723707,
+          "endpoint": 110075314171,
+          "rank_before": 27,
+          "rank_after": 24,
+          "shortcut_steps": 3
+        },
+        {
+          "word": "110110",
+          "start": 110075314171,
+          "endpoint": 139314069499,
+          "rank_before": 24,
+          "rank_after": 18,
+          "shortcut_steps": 6
+        },
+        {
+          "word": "110110110",
+          "start": 139314069499,
+          "endpoint": 198359290363,
+          "rank_before": 18,
+          "rank_after": 9,
+          "shortcut_steps": 9
+        },
+        {
+          "word": "110",
+          "start": 198359290363,
+          "endpoint": 223154201659,
+          "rank_before": 9,
+          "rank_after": 6,
+          "shortcut_steps": 3
+        },
+        {
+          "word": "110110",
+          "start": 223154201659,
+          "endpoint": 282429536476,
+          "rank_before": 6,
+          "rank_after": 0,
+          "shortcut_steps": 6
+        }
+      ]
+    }
+  ],
+  "unbounded_reset_family_samples": [
+    {
+      "prefix": "110101110",
+      "start": 747,
+      "first": {
+        "word": "110",
+        "start": 747,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 841,
+        "defect_before": 752,
+        "defect_after": 846,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      "second": {
+        "word": "101",
+        "start": 841,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 947,
+        "defect_before": 848,
+        "defect_after": 954,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      "guard": {
+        "first": "110",
+        "second": "101",
+        "boundary": 841,
+        "coupling": 2,
+        "coupling_valuation": 1,
+        "first_residual_valuation": 1,
+        "second_valuation": 4,
+        "odd_unit": 423,
+        "unit_modulus": 4,
+        "unit_residue": 3
+      },
+      "repeat_vector_before": [
+        1,
+        0
+      ],
+      "repeat_vector_after_first": [
+        0,
+        1
+      ],
+      "valuation_vector_before": [
+        4,
+        1
+      ],
+      "valuation_vector_after_first": [
+        1,
+        4
+      ]
+    },
+    {
+      "prefix": "110101101110",
+      "start": 4203,
+      "first": {
+        "word": "110",
+        "start": 4203,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 4729,
+        "defect_before": 4208,
+        "defect_after": 4734,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      "second": {
+        "word": "101",
+        "start": 4729,
+        "repeats": 2,
+        "shortcut_steps": 6,
+        "endpoint": 5987,
+        "defect_before": 4736,
+        "defect_after": 5994,
+        "valuation_before": 7,
+        "valuation_after": 1
+      },
+      "guard": {
+        "first": "110",
+        "second": "101",
+        "boundary": 4729,
+        "coupling": 2,
+        "coupling_valuation": 1,
+        "first_residual_valuation": 1,
+        "second_valuation": 7,
+        "odd_unit": 2367,
+        "unit_modulus": 4,
+        "unit_residue": 3
+      },
+      "repeat_vector_before": [
+        1,
+        0
+      ],
+      "repeat_vector_after_first": [
+        0,
+        2
+      ],
+      "valuation_vector_before": [
+        4,
+        1
+      ],
+      "valuation_vector_after_first": [
+        1,
+        7
+      ]
+    },
+    {
+      "prefix": "110101101101110",
+      "start": 48235,
+      "first": {
+        "word": "110",
+        "start": 48235,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 54265,
+        "defect_before": 48240,
+        "defect_after": 54270,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      "second": {
+        "word": "101",
+        "start": 54265,
+        "repeats": 3,
+        "shortcut_steps": 9,
+        "endpoint": 77267,
+        "defect_before": 54272,
+        "defect_after": 77274,
+        "valuation_before": 10,
+        "valuation_after": 1
+      },
+      "guard": {
+        "first": "110",
+        "second": "101",
+        "boundary": 54265,
+        "coupling": 2,
+        "coupling_valuation": 1,
+        "first_residual_valuation": 1,
+        "second_valuation": 10,
+        "odd_unit": 27135,
+        "unit_modulus": 4,
+        "unit_residue": 3
+      },
+      "repeat_vector_before": [
+        1,
+        0
+      ],
+      "repeat_vector_after_first": [
+        0,
+        3
+      ],
+      "valuation_vector_before": [
+        4,
+        1
+      ],
+      "valuation_vector_after_first": [
+        1,
+        10
+      ]
+    },
+    {
+      "prefix": "110101101101101101101101101101101110",
+      "start": 70628351083,
+      "first": {
+        "word": "110",
+        "start": 70628351083,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 79456894969,
+        "defect_before": 70628351088,
+        "defect_after": 79456894974,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      "second": {
+        "word": "101",
+        "start": 79456894969,
+        "repeats": 10,
+        "shortcut_steps": 30,
+        "endpoint": 258022045667,
+        "defect_before": 79456894976,
+        "defect_after": 258022045674,
+        "valuation_before": 31,
+        "valuation_after": 1
+      },
+      "guard": {
+        "first": "110",
+        "second": "101",
+        "boundary": 79456894969,
+        "coupling": 2,
+        "coupling_valuation": 1,
+        "first_residual_valuation": 1,
+        "second_valuation": 31,
+        "odd_unit": 39728447487,
+        "unit_modulus": 4,
+        "unit_residue": 3
+      },
+      "repeat_vector_before": [
+        1,
+        0
+      ],
+      "repeat_vector_after_first": [
+        0,
+        10
+      ],
+      "valuation_vector_before": [
+        4,
+        1
+      ],
+      "valuation_vector_after_first": [
+        1,
+        31
+      ]
+    },
+    {
+      "prefix": "110101101101101101101101101101101101101101101101101101101101101101101101101101101101101101101101101101101101101101101101101110",
+      "start": 87433663722741132973228197742884887659,
+      "first": {
+        "word": "110",
+        "start": 87433663722741132973228197742884887659,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 98362871688083774594881722460745498617,
+        "defect_before": 87433663722741132973228197742884887664,
+        "defect_after": 98362871688083774594881722460745498622,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      "second": {
+        "word": "101",
+        "start": 98362871688083774594881722460745498617,
+        "repeats": 40,
+        "shortcut_steps": 120,
+        "endpoint": 10937853376661598325390157555272364022467,
+        "defect_before": 98362871688083774594881722460745498624,
+        "defect_after": 10937853376661598325390157555272364022474,
+        "valuation_before": 121,
+        "valuation_after": 1
+      },
+      "guard": {
+        "first": "110",
+        "second": "101",
+        "boundary": 98362871688083774594881722460745498617,
+        "coupling": 2,
+        "coupling_valuation": 1,
+        "first_residual_valuation": 1,
+        "second_valuation": 121,
+        "odd_unit": 49181435844041887297440861230372749311,
+        "unit_modulus": 4,
+        "unit_residue": 3
+      },
+      "repeat_vector_before": [
+        1,
+        0
+      ],
+      "repeat_vector_after_first": [
+        0,
+        40
+      ],
+      "valuation_vector_before": [
+        4,
+        1
+      ],
+      "valuation_vector_after_first": [
+        1,
+        121
+      ]
+    }
+  ],
+  "valuation_vector_collision": {
+    "dictionary": [
+      "110",
+      "101",
+      "011",
+      "111"
+    ],
+    "phase_words": [
+      "110",
+      "101"
+    ],
+    "states": [
+      4331,
+      4873,
+      5483
+    ],
+    "valuation_vectors": [
+      [
+        4,
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        4,
+        0,
+        1
+      ],
+      [
+        4,
+        1,
+        0,
+        2
+      ]
+    ],
+    "repeat_vectors": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bit_lengths": [
+      13,
+      13,
+      13
+    ],
+    "residues_mod_64": [
+      43,
+      9,
+      43
+    ],
+    "phases": [
+      {
+        "word": "110",
+        "start": 4331,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 4873,
+        "defect_before": 4336,
+        "defect_after": 4878,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 4873,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 5483,
+        "defect_before": 4880,
+        "defect_after": 5490,
+        "valuation_before": 4,
+        "valuation_after": 1
+      }
+    ],
+    "guards": [
+      {
+        "first": "110",
+        "second": "101",
+        "boundary": 4873,
+        "coupling": 2,
+        "coupling_valuation": 1,
+        "first_residual_valuation": 1,
+        "second_valuation": 4,
+        "odd_unit": 2439,
+        "unit_modulus": 4,
+        "unit_residue": 3
+      },
+      {
+        "first": "101",
+        "second": "110",
+        "boundary": 5483,
+        "coupling": -2,
+        "coupling_valuation": 1,
+        "first_residual_valuation": 1,
+        "second_valuation": 4,
+        "odd_unit": 2745,
+        "unit_modulus": 4,
+        "unit_residue": 1
+      }
+    ]
+  },
+  "prefix_free_pair_geometry": [
+    {
+      "first": "110",
+      "second": "101",
+      "coupling": 2,
+      "valuation": 1
+    },
+    {
+      "first": "110",
+      "second": "011",
+      "coupling": 5,
+      "valuation": 0
+    },
+    {
+      "first": "110",
+      "second": "111",
+      "coupling": -76,
+      "valuation": 2
+    },
+    {
+      "first": "101",
+      "second": "011",
+      "coupling": 3,
+      "valuation": 0
+    },
+    {
+      "first": "101",
+      "second": "111",
+      "coupling": -114,
+      "valuation": 1
+    },
+    {
+      "first": "011",
+      "second": "111",
+      "coupling": -171,
+      "valuation": 0
+    }
+  ],
+  "long_finite_alternation": {
+    "start": 533349626300571694723307,
+    "endpoint": 9008915923976189349273707,
+    "phases": [
+      {
+        "word": "110",
+        "start": 533349626300571694723307,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 600018329588143156563721,
+        "defect_before": 533349626300571694723312,
+        "defect_after": 600018329588143156563726,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 600018329588143156563721,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 675020620786661051134187,
+        "defect_before": 600018329588143156563728,
+        "defect_after": 675020620786661051134194,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "110",
+        "start": 675020620786661051134187,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 759398198384993682525961,
+        "defect_before": 675020620786661051134192,
+        "defect_after": 759398198384993682525966,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 759398198384993682525961,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 854322973183117892841707,
+        "defect_before": 759398198384993682525968,
+        "defect_after": 854322973183117892841714,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "110",
+        "start": 854322973183117892841707,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 961113344831007629446921,
+        "defect_before": 854322973183117892841712,
+        "defect_after": 961113344831007629446926,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 961113344831007629446921,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 1081252512934883583127787,
+        "defect_before": 961113344831007629446928,
+        "defect_after": 1081252512934883583127794,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "110",
+        "start": 1081252512934883583127787,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 1216409077051744031018761,
+        "defect_before": 1081252512934883583127792,
+        "defect_after": 1216409077051744031018766,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 1216409077051744031018761,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 1368460211683212034896107,
+        "defect_before": 1216409077051744031018768,
+        "defect_after": 1368460211683212034896114,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "110",
+        "start": 1368460211683212034896107,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 1539517738143613539258121,
+        "defect_before": 1368460211683212034896112,
+        "defect_after": 1539517738143613539258126,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 1539517738143613539258121,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 1731957455411565231665387,
+        "defect_before": 1539517738143613539258128,
+        "defect_after": 1731957455411565231665394,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "110",
+        "start": 1731957455411565231665387,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 1948452137338010885623561,
+        "defect_before": 1731957455411565231665392,
+        "defect_after": 1948452137338010885623566,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 1948452137338010885623561,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 2192008654505262246326507,
+        "defect_before": 1948452137338010885623568,
+        "defect_after": 2192008654505262246326514,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "110",
+        "start": 2192008654505262246326507,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 2466009736318420027117321,
+        "defect_before": 2192008654505262246326512,
+        "defect_after": 2466009736318420027117326,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 2466009736318420027117321,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 2774260953358222530506987,
+        "defect_before": 2466009736318420027117328,
+        "defect_after": 2774260953358222530506994,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "110",
+        "start": 2774260953358222530506987,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 3121043572528000346820361,
+        "defect_before": 2774260953358222530506992,
+        "defect_after": 3121043572528000346820366,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 3121043572528000346820361,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 3511174019094000390172907,
+        "defect_before": 3121043572528000346820368,
+        "defect_after": 3511174019094000390172914,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "110",
+        "start": 3511174019094000390172907,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 3950070771480750438944521,
+        "defect_before": 3511174019094000390172912,
+        "defect_after": 3950070771480750438944526,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 3950070771480750438944521,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 4443829617915844243812587,
+        "defect_before": 3950070771480750438944528,
+        "defect_after": 4443829617915844243812594,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "110",
+        "start": 4443829617915844243812587,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 4999308320155324774289161,
+        "defect_before": 4443829617915844243812592,
+        "defect_after": 4999308320155324774289166,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 4999308320155324774289161,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 5624221860174740371075307,
+        "defect_before": 4999308320155324774289168,
+        "defect_after": 5624221860174740371075314,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "110",
+        "start": 5624221860174740371075307,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 6327249592696582917459721,
+        "defect_before": 5624221860174740371075312,
+        "defect_after": 6327249592696582917459726,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 6327249592696582917459721,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 7118155791783655782142187,
+        "defect_before": 6327249592696582917459728,
+        "defect_after": 7118155791783655782142194,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "110",
+        "start": 7118155791783655782142187,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 8007925265756612754909961,
+        "defect_before": 7118155791783655782142192,
+        "defect_after": 8007925265756612754909966,
+        "valuation_before": 4,
+        "valuation_after": 1
+      },
+      {
+        "word": "101",
+        "start": 8007925265756612754909961,
+        "repeats": 1,
+        "shortcut_steps": 3,
+        "endpoint": 9008915923976189349273707,
+        "defect_before": 8007925265756612754909968,
+        "defect_after": 9008915923976189349273714,
+        "valuation_before": 4,
+        "valuation_after": 1
+      }
+    ],
+    "phase_count": 24,
+    "shortcut_steps": 72,
+    "initial_vector": [
+      4,
+      1
+    ],
+    "final_vector": [
+      4,
+      1
+    ]
+  }
+}

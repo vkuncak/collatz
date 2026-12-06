@@ -1,0 +1,17 @@
+[
+  "CollatzFirstDescent.lean",
+  "CollatzArithmetic.lean",
+  "CollatzCalibration.lean",
+  "CollatzAudit.lean",
+  "build.sh",
+  "receipt.py",
+  "FORMAL_RESULTS.md",
+  "verification_receipt.json",
+  "lean_version.txt",
+  "lake_version.txt",
+  "axiom_audit.log",
+  "upstream_build.log",
+  "CollatzFirstDescent.build.log",
+  "CollatzArithmetic.build.log",
+  "CollatzCalibration.build.log"
+]

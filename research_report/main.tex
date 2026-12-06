@@ -35,10 +35,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/88b54dac1c9619c60c244d29512babdad62b1b58/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{88b54dac1c96}}
+\newcommand{\snapshot}{\texttt{ac6d2b5cce04}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Established results and remaining proof obligations}
@@ -57,17 +57,23 @@ mergers.  Independently terminating selectors and a bounded maximal-
 phase verifier provide sound construction tools.  A total rational
 generator gives an equivalent image-coverage problem.
 
-The constructive results include uniform digit-family certificates
-and new smaller-source reductions inside previously residual classes.
-Complete one-odd-run inversion, a restricted forward-checkpoint
-window, and ternary-depth bounds identify what broader inverse
-constructions must address.  Rational target scores, filtered
-integer-spacing inequalities, and multiplier-band exit constrain
-forward paths above their original targets; bounded cumulative multipliers characterize
-eventual periodicity.  The main text closes with the most promising
-extensions: parameterized mergers through later checkpoints or
-several inverse phases, a coverage argument for those reductions,
-and additional ordered arithmetic controlling the forward offset.
+The arithmetic continuation retains multiplier, ordered offset, and
+integer divisibility in one reduction test.  It proves a uniform
+six-phase merger for an infinite Mersenne exponent class, with an exact
+congruence guard and a positive affine source margin.  A complete
+two-phase inverse decision, a proportional one-run delay, and arbitrary-
+word checkpoint depth bounds identify the parameters that further
+constructions must allow to grow.  The new exponent class contains
+only one member of the designated residual family; reduction of an
+infinite subfamily of that family remains open.
+
+Rational target scores, filtered integer-spacing inequalities, and
+multiplier-band exit constrain forward paths above their original
+targets; bounded cumulative multipliers characterize eventual
+periodicity.  The main text closes with an arithmetic search program
+for variable inverse parameters and controlled offsets, explaining
+where rational approximation, fixed-dimensional unit equations, and
+polynomial positivity certificates could add information.
 
 Detailed parser and density calculations, intrinsic ordinal models,
 rewriting and ranking obstructions, search evidence, and formalization
@@ -88,6 +94,7 @@ validation are supplied alongside this document in
 \begingroup
 \small
 \setlength{\parskip}{0pt}
+\setcounter{tocdepth}{2}
 \tableofcontents
 \endgroup
 \newpage
@@ -100,6 +107,7 @@ validation are supplied alongside this document in
 \input{sections/structured_families}
 \input{sections/smaller_obligations}
 \input{sections/rational_constraints}
+\input{sections/arithmetic_reductions}
 \input{sections/limits_next_steps}
 
 \appendix
@@ -112,6 +120,7 @@ validation are supplied alongside this document in
 \input{sections/rational_rank_obstruction}
 \input{sections/search_evidence}
 \input{sections/evidence}
+\input{sections/arithmetic_supplement}
 
 \clearpage
 \phantomsection

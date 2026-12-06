@@ -4,7 +4,7 @@ The report is organized around established results and their dependencies,
 with reduction certificates as the common goal of forward descent,
 inverse ancestry, and mergers at later checkpoints.
 The current supporting research snapshot is
-[88b54dac1c9619c60c244d29512babdad62b1b58](https://github.com/vkuncak/collatz/commit/88b54dac1c9619c60c244d29512babdad62b1b58),
+[ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7](https://github.com/vkuncak/collatz/commit/ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7),
 dated 6 December 2026.
 
 **Read the report:** [collatz_ordinal_report.pdf](collatz_ordinal_report.pdf).
@@ -28,13 +28,18 @@ and bibliography in [references.bib](references.bib).
 7. Rational target coordinates, filtered distinct-state inequalities,
    expansion records, arbitrary-ratio multiplier-band exit, the equivalence
    between bounded cumulative multipliers and eventual periodicity.
-8. The most promising proof directions: later-checkpoint and multi-phase
-   inverse reductions, their coverage, and ordered forward arithmetic.
+8. Arithmetic reduction data, a positive uniform six-phase Mersenne merger,
+   a complete two-phase inverse decision, arbitrary-word checkpoint-depth bounds,
+   a proportional one-run delay, and exact two-phase template obstructions.
+9. The most promising proof directions: growing inverse parameters with
+   controlled offsets and integer cofactors, their coverage, and ordered
+   forward arithmetic. The roles of rational approximation, unit equations,
+   and polynomial positivity are stated with their hypotheses.
 
 The appendices preserve the detailed family/parser catalogue, subset
 density proofs, intrinsic call ranks, abstract ordinal calibration,
 mixed-base rewriting and ranking obstructions, targeted search evidence,
-and formalization/reproducibility records. Their placement reflects their
+formalization/reproducibility records, and the longer arithmetic proofs. Their placement reflects their
 role in the current proof strategy, not a withdrawal of their results.
 
 ## Shared definitions
@@ -52,8 +57,11 @@ formula for all the constructions, always compared with the original N.
 
 The **target score** D_N(w) uses those same inverse coefficients and
 crosses one precisely when an actual forward word descends below N.
-These definitions replace repeated local explanations and keep finite
-construction, source reduction, and universal coverage distinct.
+The **integer reduction data** (A,B,D) give the exact source (AN+B)/D.
+Their **reduction margin** (D-A)N-B is a polynomial inequality certificate
+only after integer admissibility and the remaining guards have been proved.
+These definitions keep finite construction, source reduction, and universal
+coverage distinct.
 
 ## Scientific scope
 
@@ -74,6 +82,17 @@ checkpoint window yields a complete linear-candidate scan for one-phase
 mergers; the eight recorded residual scans are explicitly finite results. Multiplier-band exit and increasing expansion
 records constrain possible counterexamples but do not force descent.
 
+The arithmetic continuation supplies a six-phase reduction for every
+Mersenne exponent L congruent to 19 modulo 3,188,646. Its explicit smaller
+source has a positive affine margin. This exponent class intersects the
+special residual exponents L_r=2*3^r+1 only at r=2; a reduction for an
+infinite subfamily of those residual inputs remains open. The new checkpoint
+depth strengthening uses a separate, fully stored set of 1,313 first-hit
+paths. The complete two-phase search returns sixteen finite gaps for r=1,...,8
+at the original and first full-phase endpoints; it makes no claim that two
+phases suffice. The one-run delay and fixed-template obstructions are
+proved uniformly, not extrapolated from those searches.
+
 Selected inputs with millions of digits were proved convergent by exact
 computation. The complete recorded local interval remains 2 through
 100,000; these selected computations do not enlarge a contiguous
@@ -82,8 +101,11 @@ verification bound. No literature-priority claim is made.
 Ordinary proofs, finite exact checks, and the existing internal Lean
 development are distinguished. The 464 audited Lean declarations and
 246 Python test groups are historical cumulative counts through cycle 12.
-The rational and structured-search work adds no Lean declaration.
+The rational, structured-search, and arithmetic-reduction work adds no Lean declaration.
 Compiling this report does not replay all historical research tests.
+The five new arithmetic component checkers were run during this revision;
+their exact receipts and ordinary-proof reviews are stored in
+[arithmetic_reductions/](../collatz_ordinal/arithmetic_reductions/).
 
 ## Build
 
@@ -108,7 +130,7 @@ receipt hashes. [check_sources.py](check_sources.py) also validates the
 establishes integrity, not theorem correctness or program refinement.
 
 [REVIEW.md](REVIEW.md) preserves the original manuscript review and records
-the established-results, retained-target, and definitions-and-directions reviews.
+the established-results, retained-target, definitions-and-directions, and arithmetic-reduction reviews.
 [dependency_review.md](dependency_review.md) explains the allocation.
 [report_validation.json](report_validation.json) records the actual build,
 reference checks, source integrity, and PDF inspection.
@@ -119,6 +141,8 @@ See [the formal instructions](../collatz_ordinal/formal_cycle11/FORMAL_RESULTS_C
 The ambient set-theory assumptions and remaining implementation-refinement
 gap are stated in the evidence appendix.
 
-The report is maintained from main; the current editorial pass is on
-report/reduction-definitions, based on the merged proof-progress report.
-Its source reorganization does not alter the frozen research receipts.
+The report is maintained from `main`; this research continuation is on
+`research/arithmetic-reductions`, based on merged main at `bf557f5fc9e5`.
+Earlier research receipts and formal artifacts remain unchanged. The new
+component's artifact manifest records its own notes, scripts, exact receipts,
+and proof review.

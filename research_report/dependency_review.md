@@ -1,3 +1,34 @@
+# Dependency update: arithmetic reductions and the next construction
+
+Date: 6 December 2026. Research snapshot: `ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7`.
+
+The new main section follows the rational forward constraints and precedes
+the final research program. Its proofs reuse the exact word maps and integer
+inverse admissibility; the positive family and the restrictions then guide
+the next construction. The report remains organized by mathematical result,
+not by experiment chronology.
+
+| Material | Placement and dependency |
+|---|---|
+| Integer reduction data and polynomial source margin | New main section; specializes the existing inverse source map while retaining ordered offsets and integer guards. |
+| Uniform six-phase Mersenne merger | New main section, full proof; exact exponent order, fixed prefix, and shared long phase. It covers only r=2 of the designated residual family. |
+| Complete two-phase minimum-source decision | New main section, full proof; independent intermediate bound and all final odd depths are necessary for completeness. |
+| Arbitrary-word checkpoint depth | New main section; its basic lift is proved there. The finite strengthening uses 1,313 stored paths and the appendix lift proof. |
+| Proportional delay and short-template obstructions | Statements and delay proof in the main section; longer classification and cancellation arguments in the arithmetic appendix. |
+| Exact experiments and scope | Evidence appendix and component receipts; sixteen complete large two-phase gaps are finite, while theorem quantifiers come from ordinary proofs. |
+| Approximation, unit equations, and polynomial methods | Final main section; their hypotheses and the missing offset/cofactor control are stated before the next unproved milestone. |
+
+The next milestone remains a uniform reduction for an infinite subfamily of
+N_r. The established obstructions require growing inverse information or
+later checkpoints; they do not preclude all reductions. Universal coverage
+still requires an exact union of guarded classes. The longer arithmetic
+proofs are placed after the earlier evidence appendix, preserving all existing
+appendix labels and dependencies.
+
+Earlier allocation audits below are preserved as historical records.
+
+---
+
 # Dependency update: definitions and the current proof direction
 
 Date: 6 December 2026. Manuscript baseline: `3e905ea19d7e`.

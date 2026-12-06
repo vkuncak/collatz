@@ -1,0 +1,412 @@
+\section{Arithmetic reduction certificates at later checkpoints}
+\label{arith:section}
+
+The source test~\eqref{red:source-map} combines a ratio of powers of
+two and three, an ordered affine offset, and an integer guard.  Keeping
+these three parts together gives a uniform new merger class and a
+complete two-phase inverse decision.  It also yields restrictions on
+the phase lengths and checkpoints that further constructions must use.
+
+\subsection{Integer reduction data and polynomial margins}
+
+For chronological words $P,Q$, write
+\[
+ F_P(N)=\frac{3^pN+\beta_P}{2^k},\qquad
+ \Inv_Q(Y)=\frac{2^\ell Y-\beta_Q}{3^q},
+\]
+and define their \emph{integer reduction data}
+\begin{equation}
+ A=2^\ell3^p,\qquad D=2^k3^q,\qquad
+ B=2^\ell\beta_P-2^k\beta_Q.
+ \label{arith:reduction-data}
+\end{equation}
+These data need not be reduced by a common divisor.
+
+\begin{proposition}[Exact integer reduction test]
+\label{arith:integer-test}
+Suppose $P$ is actual at $N>1$.  The candidate source and its
+\emph{reduction margin} are
+\begin{equation}
+ m=\frac{AN+B}{D},\qquad
+ \mathcal M_{P,Q}(N)=(D-A)N-B=D(N-m).
+ \label{arith:integer-margin}
+\end{equation}
+They give a reduction certificate using $Q$ exactly when
+\[
+ D\mid AN+B,\qquad 0<AN+B<DN,
+\]
+and any additional guards of the specified word $Q$ hold at $m$.
+After integrality, strict reduction is equivalent to
+$\mathcal M_{P,Q}(N)\ge D$.
+\end{proposition}
+\begin{proof}
+Substitution in~\eqref{red:source-map} gives
+\eqref{arith:integer-margin}.  Divisibility and positivity give the
+actual inverse path by Lemma~\ref{cert:inverse}; the upper inequality
+is $m<N$.  The final assertion uses the integrality of $N-m$.
+\end{proof}
+
+The margin is a polynomial in the displayed power variables and $N$.
+For fixed words it is affine, so a positive coefficient expansion can
+already be a complete inequality certificate.  It does not supply the
+divisibility guard.  Likewise, an estimate for the ratio $A/D$ leaves
+the ordered offset $B$ to be controlled.
+\source{collatz_ordinal/arithmetic_reductions/REPORT.md}
+
+\subsection{A uniform six-phase merger}
+
+Let the fixed five-phase word be
+\begin{equation}
+ w_*=1^4 0\,1^3 0^2\,10\,1^6 0\,10^2,
+ \qquad
+ F_{w_*}(x)=\frac{3^{15}x+26438939}{2^{22}}.
+ \label{arith:fixed-prefix}
+\end{equation}
+The affine data follow by the recurrence of Lemma~\ref{cert:parity}.
+
+\begin{theorem}[Uniform smaller-source merger]
+\label{arith:uniform}
+For every positive exponent
+\begin{equation}
+ L\equiv19\pmod{2\cdot3^{13}},\qquad
+ N_L=2^L-1,
+ \label{arith:uniform-guard}
+\end{equation}
+the number
+\begin{equation}
+ m_L=\frac{2^{22}N_L-6016777}{3^{14}}
+ \label{arith:uniform-source}
+\end{equation}
+is a positive integer below $N_L$.  Put
+\[
+ D_L=2+\vTwo(L+1),\qquad
+ W_L=\frac{3^{L+1}-1}{2^{D_L}}.
+\]
+There are actual complete-phase paths
+\begin{equation}
+ N_L\xrightarrow{\,1^L0\,1\,0^{D_L-2}\,}W_L,
+ \qquad
+ m_L\xrightarrow{\,w_*1^L0^{D_L}\,}W_L.
+ \label{arith:uniform-paths}
+\end{equation}
+Thus $\C^{L+D_L}(N_L)=\C^{L+D_L+22}(m_L)$: the original path has
+two full phases and the smaller-source path has six.
+\end{theorem}
+\begin{proof}
+Inverting~\eqref{arith:fixed-prefix} at $3\cdot2^L-1=3N_L+2$
+gives~\eqref{arith:uniform-source}.  Its integer condition is
+$2^L\equiv2^{19}\pmod{3^{14}}$.  The order of two modulo $3^{14}$
+is $2\cdot3^{13}$: an exponent giving one is even, and
+$v_3(4^t-1)=1+v_3(t)$ determines its least possible value.
+Hence~\eqref{arith:uniform-guard} is the exact guard.  Its positive
+exponents are odd and at least $19$, so $m_L>0$, while
+\begin{equation}
+ 3^{14}(N_L-m_L)=588665N_L+6016777>0
+ \label{arith:uniform-margin}
+\end{equation}
+proves the strict source comparison.  Lemma~\ref{cert:inverse}
+now gives the actual word $w_*$ ending at $3\cdot2^L-1$.
+Its displayed phase boundaries and odd endpoint make all five phases
+complete.
+
+Since $L$ is odd, $\vTwo(3^L-1)=1$ and $3^L+1\equiv4\pmod8$.
+The first phase of $N_L$ therefore ends at $(3^L-1)/2$, whose next
+odd run has length one.  The identity
+$\vTwo(3^{L+1}-1)=2+\vTwo(L+1)=D_L$ gives its following even
+length $D_L-2\ge1$.  From $3\cdot2^L-1$, the odd run has length
+$L$ and ends at $3^{L+1}-1$, followed by exactly $D_L$ even steps.
+These are precisely the two paths in~\eqref{arith:uniform-paths}.
+\end{proof}
+
+At $L=19$, the source $459759$ is below $N_L=524287$, and the common
+checkpoint is $217924025$.  The exponent modulus is $3188646$,
+a multiple of the earlier coalescence catalogue's period $1458$;
+the entire new class lies in that catalogue's retained residue $19$.
+This is an infinite family of smaller obligations.  Among the special
+residual exponents $L_r=2\cdot3^r+1$, however, its intersection is
+exactly $r=2$: the congruence reduces to
+$3^r\equiv9\pmod{3^{13}}$.  It does not cover an infinite subfamily
+of those $L_r$.
+\source{collatz_ordinal/arithmetic_reductions/UNIFORM_MERGER.md}
+
+\subsection{Complete inversion through two full phases}
+
+The inverse $\Inv_{a,b}$ of Section~\ref{smaller:section}
+can be used with a source bound independent of its endpoint.
+
+\begin{theorem}[Complete two-phase minimum-source decision]
+\label{arith:two-phase}
+For integers $N>1$ and odd $Y>1$, the existence and least value of a
+positive source $m<N$ with an actual word $1^a0^b1^c0^d$,
+$a,b,c,d\ge1$, are decidable by $O((\log N)^2)$ integer candidate
+tests.  The intermediate odd checkpoint may exceed $N$.
+Writing $a_0=\lfloor\log_2N\rfloor$, every such intermediate satisfies
+\begin{equation}
+ Z\le M(N):=
+ \left\lfloor\frac{N3^{a_0}-2^{a_0}}{2^{a_0+1}}\right\rfloor.
+ \label{arith:intermediate-bound}
+\end{equation}
+The complexity statement counts integer tests, not bit operations.
+\end{theorem}
+\begin{proof}
+For a one-phase source $x=\Inv_{a,b}(Y)<X$, one has
+\begin{equation}
+ a\le A_X:=\lfloor\log_2X\rfloor,\qquad
+ 2^bY\le\left\lfloor\frac{X3^{A_X}}{2^{A_X}}\right\rfloor-1.
+ \label{arith:phase-cutoffs}
+\end{equation}
+Indeed $2^a\le x+1\le X$, and
+$2^a(2^bY+1)\le X3^a$.  For each bounded $b$, the least source
+uses $a=\min(A_X,v_3(2^bY+1))$, since the inverse decreases with
+$a$.  To enumerate every source, retain every smaller admissible
+depth as well, stopping when its source reaches $X$.
+
+The first phase from $m<N$ has $a\le a_0$, $b\ge1$, and
+\[
+ Z=\frac{3^a(m+1)/2^a-1}{2^b},
+\]
+which proves~\eqref{arith:intermediate-bound}.  Enumerate all last-phase
+sources $Z<M(N)+1$ of $Y$ using~\eqref{arith:phase-cutoffs}; at each,
+find the least first-phase source below $N$.  Every possible two-phase
+source occurs, and the inverse identities prove every returned path.
+
+Let $C,D$ be the resulting outer caps on $c,d$.  Both are
+$O(\log N)$.  If $3\mid Y$ there are no candidates.  Otherwise
+$3^c\mid2^dY+1$ selects one residue for $d$ modulo $2\cdot3^{c-1}$,
+because two generates the units modulo $3^c$.  Thus
+\[
+ \#\{(c,d)\}\le
+ \sum_{c=1}^{C}\left(\frac{D}{2\cdot3^{c-1}}+1\right)
+ < C+\frac{3D}{4}.
+\]
+There are $O(\log N)$ intermediate candidates and $O(\log N)$
+inner even exponents at each, proving the stated count.
+\end{proof}
+
+The implementation lifts the unique ternary exponent class until the
+finite interval contains at most one candidate, then checks its exact
+valuation.  It retains all last-phase odd depths.  Both precautions
+matter: with bound $N=32$, the least source of $Y=91$ is $31$ through
+$Z=121>N$; with bound $N=110$, the least source of $Y=31$ is $109$
+through $Z=41$, although choosing only the greatest last odd depth
+would retain the unusable smaller intermediate $27$.
+
+Independent forward enumeration checks $16383$ small decisions.
+Complete searches for $r=1,\ldots,8$, both at $Y=N_r$ and at its first
+complete-phase endpoint, return no two-phase source below $N_r$.
+These sixteen finite exclusions concern only their supplied endpoints
+and the stated inverse language.
+\source{collatz_ordinal/arithmetic_reductions/TWO_PHASE.md}
+
+\subsection{Ternary depth at an initial odd checkpoint}
+
+The direct-ancestry lift of Proposition~\ref{smaller:ternary-depth}
+extends to every checkpoint inside the initial odd run, with no bound
+on the number of inverse phases.
+
+\begin{theorem}[Checkpoint ternary-depth bound]
+\label{arith:checkpoint-depth}
+Let $N>1$ be odd, suppose its first $p\ge1$ shortcut steps are odd,
+and let $N\equiv1\pmod{3^S}$ with $S\in\N$.  If $m<N$ is positive
+and reaches $Y_p=\C^p(N)$ by an actual word $Q$ with $s$ odd steps,
+then
+\begin{equation}
+ s>p+S.
+ \label{arith:checkpoint-basic-bound}
+\end{equation}
+The checkpoint $Y_p$ may be even.
+\end{theorem}
+\begin{proof}
+Put $k=|Q|$.  An arbitrary $j$-bit affine word from a positive $x$
+has value at most $(3/2)^j(x+1)-1$, the all-odd value.  Since
+$m<N$ and $Y_p=(3/2)^p(N+1)-1$, necessarily $k>p$.
+Suppose $s\le p+S$, and put
+\[
+ \alpha=2^{k-p}3^{p-s},\qquad
+ m_1=m-\alpha(N-1),\qquad
+ \eta_p=2(3/2)^p-1.
+\]
+The ternary hypothesis makes $m_1$ integral, and oddness of $N$ gives
+$m_1\equiv m\pmod{2^{k-p+1}}$.  Therefore the first $h=k-p+1$
+bits of $Q$ are actual from $m_1$, including if it is nonpositive,
+while affine substitution gives $F_Q(m_1)=\eta_p$.
+
+If $m_1\le0$, its actual prefix remains nonpositive.  The remaining
+$p-1$ formal affine bits have value at most their all-odd value from
+zero, $(3/2)^{p-1}-1<\eta_p$.  Hence $m_1\ge1$.  Now
+$m=m_1+\alpha(N-1)<N$ forces $\alpha<1$, and
+\[
+ m_1=\alpha\bigl(2-(2/3)^p\bigr)-\beta_Q/3^s<2\alpha<2.
+\]
+Thus $m_1=1$.  Its actual prefix ends at one or two.  The largest
+possible value after the formal suffix is $\eta_p$, attained only
+from two with an all-odd suffix.  Consequently
+$Q=(10)^t1^p$, $k=2t+p$, and $s=t+p$ for some $t\ge0$.
+But then $\alpha=(4/3)^t\ge1$, a contradiction.
+\end{proof}
+
+Only the initial $h$ bits of the lifted word were asserted to be an
+integer path.  Treating its whole suffix as actual would not justify
+this argument.
+
+\begin{theorem}[Finite certificates strengthen the checkpoint bound]
+\label{arith:checkpoint-strength}
+Fix an integer $R\ge1$, put $c_R=(3/2)^R$ and $K_R=\lceil2c_R\rceil-1$, and
+supply first-hit paths to one for every $1\le a\le K_R$, with lengths
+$k_a$ and odd counts $h_a$.  Set
+\[
+ H_R=\max h_a,\qquad \mu_R=\min 2^{k_a-2h_a}.
+\]
+Under the hypotheses of Theorem~\ref{arith:checkpoint-depth}, if
+$S\ge\max(1,H_R)$ and
+\begin{equation}
+ \mu_R4^S>c_R3^S+\frac{\max(c_R-2,0)}2,
+ \label{arith:strength-test}
+\end{equation}
+then every smaller merger at $Y_p$ uses at least $p+S+R+1$ odd steps.
+The test persists for every larger $S$.
+\end{theorem}
+\begin{proof}
+The full lift and the use of the finite first-hit dependencies are
+given in Appendix~\ref{arith:strength-proof}.
+\end{proof}
+
+For $R=16$, all $1313$ required paths are checked, with
+$H_{16}=66$ and $\mu_{16}=2^{-17}$.  Test~\eqref{arith:strength-test}
+holds at $S=66$.  Since $v_3(N_r-1)=r+1$, a smaller merger at an
+initial odd checkpoint of $N_r$ therefore needs
+\begin{equation}
+ s(Q)\ge p+r+2\quad(r\ge1),\qquad
+ s(Q)\ge p+r+18\quad(r\ge65).
+ \label{arith:residual-depth}
+\end{equation}
+Thus a uniformly bounded surplus $s(Q)-p$ cannot cover these residual
+inputs at initial odd checkpoints.  The finite paths are dependencies
+of the strengthened theorem; no unspecified convergence is assumed.
+\source{collatz_ordinal/arithmetic_reductions/POLYNOMIAL.md}
+
+\subsection{A proportional delay for one-odd-run mergers}
+
+\begin{theorem}[No early one-odd-run merger after a Mersenne ascent]
+\label{arith:delay}
+Let $L\ge2$, $N=2^L-1$, and $Y=\C^{L+t}(N)$.  No positive source
+$m<N$ reaches $Y$ by a word $1^a0^b$, $a\ge1$, $b\ge0$, if $t=0$
+or if $t\ge1$ and
+\begin{equation}
+ 3^L-1\ge2^{L+1}3^{t-1}.
+ \label{arith:delay-test}
+\end{equation}
+Initial even steps on the source path are also allowed in this
+exclusion.  The sufficient condition $L\ge3t-1$ covers at least the
+first $\lfloor(L+1)/3\rfloor$ steps after the initial ascent.
+\end{theorem}
+\begin{proof}
+For $t\ge1$, the actual suffix from $E=3^L-1$ has the form
+\begin{equation}
+ Y=\frac{3^{L+j}+\gamma}{2^t},\qquad
+ -1\le\gamma\le3^{t-1}-2^t,
+ \label{arith:small-offset}
+\end{equation}
+where $j$ counts its odd steps and $\gamma$ is odd.  Its first step
+is even, giving $\gamma=-1$.  Later even steps preserve $\gamma$;
+an odd step sends it to $3\gamma+2^t$.  These updates prove both
+bounds by induction.
+
+A putative inverse satisfies
+$m+1=2^a(2^bY+1)/3^a<2^L$, so $a\le L-1$.
+For $t=0$, or for $b\ge t\ge1$, one has $2^bY+1\ge3^L$, giving
+$m+1\ge3\cdot2^{L-1}>2^L$.  For $0\le b<t$, divisibility gives
+\[
+ 3^a\mid3^{L+j}+\gamma+2^{t-b},\qquad
+ 1\le\gamma+2^{t-b}\le3^{t-1}.
+\]
+Since $a<L+j$, this forces $a\le t-1$; for $t=1$ it is already
+impossible.  Otherwise
+\[
+ m+1>(2/3)^{t-1}Y
+ \ge\frac{3^L-1}{2\,3^{t-1}}\ge2^L,
+\]
+again a contradiction.  At $L=3t-1$, condition
+\eqref{arith:delay-test} is $9^t-8^t\ge3^{1-t}$, and increasing
+$L$ preserves it.  Initial even steps can be removed to obtain a
+still smaller odd source.  All-even paths are excluded as well,
+since the same bounds give $Y>N$.
+\end{proof}
+
+The exact guaranteed delay is $L\log_3(3/2)+O(1)$.  Its decisive
+constraint is the small positive integer in
+\eqref{arith:small-offset}, which bounds an inverse odd depth through
+ternary divisibility.  The affine multiplier alone does not supply it.
+\source{collatz_ordinal/arithmetic_reductions/RATIONAL_FAMILIES.md}
+
+\subsection{Two restrictions on short inverse templates}
+
+\begin{proposition}[Collapse at the first completed Mersenne phase]
+\label{arith:first-checkpoint}
+For odd $L\ge3$, put $N=2^L-1$ and $Y=(3^L-1)/2$.
+The smaller one-full-phase predecessors of $Y$ are exactly
+\[
+ Z_c=2^c3^{L-c}-1,\qquad c=2,\ldots,L,
+\]
+with final even length one.  A source below $N$ reaches $Y$ through
+two full phases if and only if it reaches one of the initial odd
+checkpoints $3^p2^{L-p}-1$, $0\le p\le L-2$, through one full phase.
+\end{proposition}
+\begin{proof}
+The predecessor classification is proved in
+Appendix~\ref{arith:first-checkpoint-proof}.  The first full-phase
+endpoint of any $m<N$ is below $3^{L-1}<Y$, so the classification
+applies.  Put $p=L-c$; conversely, the remaining $L-p$ odd steps
+and one even step give the second phase.
+\end{proof}
+
+For $L=L_r$, the previous window therefore restricts this entire
+two-phase search to $p=1,\ldots,r$, with $p=0$ excluded by
+Theorem~\ref{smaller:explicit-obstruction}.  Moving to the first completed phase
+does not bypass that window.
+\source{collatz_ordinal/arithmetic_reductions/TWO_PHASE.md}
+
+At the second completed phase of $N_r$, let
+\begin{equation}
+ W_r=\frac{3^{L_r+1}-1}{2^D},\qquad
+ D=\begin{cases}5,&r\text{ odd},\\4,&r\text{ even}.
+ \end{cases}
+ \label{arith:second-checkpoint}
+\end{equation}
+No smaller one-odd-run source reaches this checkpoint, including
+incomplete final even runs.  Appendix~\ref{arith:second-one-run-proof}
+gives the short valuation argument, which also covers $r=1$ outside
+the general delay window.
+
+\begin{theorem}[A fixed two-phase template with one long run]
+\label{arith:one-long}
+Fix a parity of $r$, positive integers $a,b,d$, and an integer $u$,
+all independent of $r$.  For all sufficiently large $r$ of that
+parity, neither word
+\[
+ 1^{L_r+u}0^b1^a0^d,
+ \qquad
+ 1^a0^b1^{L_r+u}0^d
+\]
+takes a positive source below $N_r$ to $W_r$.
+More generally, in the resonant last-phase case
+$1^a0^b1^{L_r+1-K}0^D$, where $K\in\N$ and $L_r+1-K\ge1$,
+every possible smaller source requires
+\begin{equation}
+ a\ge K+r+2,
+ \qquad a+(L_r+1-K)\ge L_r+r+3.
+ \label{arith:resonant-depth}
+\end{equation}
+Here $a,b,K$ may vary with $r$.
+\end{theorem}
+\begin{proof}
+Appendix~\ref{arith:one-long-proof} gives the exact offset and its
+valuation cutoff for each orientation, classifies every zero-offset
+cancellation, and proves~\eqref{arith:resonant-depth}.
+\end{proof}
+
+The restriction is on two-phase templates with the stated fixed
+parameters.  The six-phase construction of Theorem~\ref{arith:uniform}
+uses a different inverse language; both results retain the complete
+ordered offset and the original source comparison.
+\source{collatz_ordinal/arithmetic_reductions/RATIONAL_FAMILIES.md}

@@ -1,3 +1,64 @@
+# Arithmetic-reduction research and report review
+
+Date: 6 December 2026. Branch base: `bf557f5fc9e5644986e253bc37ea4d3aecf46c24`
+(merged `main`). Supporting research snapshot: `ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7`.
+
+## Established results and scope
+
+The continuation follows the recommended arithmetic direction: exact affine
+multipliers, ordered offsets, divisibility, and polynomial source margins.
+The new main section presents a uniform six-phase merger for an infinite
+Mersenne exponent class; a complete two-phase minimum-source decision;
+arbitrary-word initial-checkpoint depth bounds; a proportional one-run delay;
+and precise obstructions to short inverse templates. Longer auxiliary proofs
+are preserved in a separate appendix. The main text still ends with the most
+promising mathematical directions.
+
+The positive family has exponent guard L=19 modulo 3,188,646 and source
+(4194304N-6016777)/4782969. Its original-source margin is positive and its
+paths have fully proved maximal phase boundaries. Its intersection with
+L_r=2*3^r+1 is exactly r=2. The report does not turn that fact into coverage of
+an infinite subfamily of the designated residual inputs.
+
+The universal checkpoint bound allows arbitrary inverse phase counts. Its
+stronger form uses all 1,313 first-hit paths as explicit finite dependencies,
+with maximum odd count 66 and minimum coefficient 2^-17. The two-phase
+algorithm permits intermediate values above the original input and retains
+all final odd depths. Its quadratic claim counts integer candidate tests,
+not bit operations. Sixteen large-input gap decisions remain finite results.
+
+## Mathematical review and validation performed
+
+Root and collaborating agents reviewed the ordinary proofs. Independent
+source-to-report review checked every new theorem and prompted two explicit
+integer hypotheses: integer R>=1 in the strengthening and K in N in the
+resonant template. The arbitrary-word lift distinguishes an actual lifted
+prefix from its formal suffix. The stronger resonant exclusion is retained:
+a<=K+r+1 is impossible, so a+c>=L+r+3 is necessary in that branch.
+
+All five new component checkers were run and their JSON outputs archived.
+The independent checker compares the production two-phase algorithm with its
+own elementary forward enumeration, compares source margins with Fraction
+inversion, reconstructs the 1,313 auxiliary paths, and exhausts all smaller
+starts for N=127 and N=524287. The unique merger in the second finite scan
+is 459759. The fixed 22-bit prefix was also replayed at the next exponent
+in the new congruence class, using 3,188,665-bit inputs; the later long phase
+is established symbolically rather than replayed millions of times.
+
+The report explains the hypotheses needed for a rational-approximation
+cutoff, fixed-dimensional unit equations, and polynomial positivity methods.
+No application of a general transcendence or unit-equation theorem is claimed
+for the new results, which were proved by exact arithmetic. No new Lean
+result, external peer review, or universal Collatz coverage is asserted.
+
+The source manifest preserves all earlier listed hashes and pins the new
+component plus its catalogue dependency to the research commit. All historical
+research and formalization receipts remain unchanged. The final build,
+references, exact integrity checks, and visual review are recorded in
+`report_validation.json`; no full historical Python or Lean replay is claimed.
+
+---
+
 # Definitions and proof-direction editorial review
 
 Date: 6 December 2026. Manuscript baseline:

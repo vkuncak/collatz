@@ -174,6 +174,68 @@ of universal coverage.
 \source{collatz_ordinal/retained_target_progress/ancestry/receipt.json}
 \source{collatz_ordinal/retained_target_progress/generator/window_receipt.json}
 
+\subsection{Arithmetic reductions and independent exact controls}
+
+The arithmetic component separates ordinary proofs from exact finite
+checks. Its universal results are the six-phase exponent class,
+checkpoint odd-depth bounds, proportional one-run delay, and the
+two-phase template obstructions. Its complete two-phase decision has
+an independently proved intermediate bound and preserves every
+admissible final odd depth.
+
+The decision is checked against independent elementary forward
+enumeration in $16383$ cases, with explicit controls requiring an
+intermediate value above the original target and a nonmaximal final
+odd depth. The sixteen complete decisions for $1\le r\le8$, at the
+original and first full-phase endpoints, all return gaps in that
+specified two-phase language. They are finite exclusions only; the
+largest original input has $13123$ bits.
+
+Polynomial controls cover $50800$ parameter tuples, $762$ integral
+phase candidates, $3048$ source comparisons, and $756$ checkpoint
+margin identities. A separate Fraction evaluator checks $125$ inverse
+expansions and $110$ prefix identities. The stronger universal
+checkpoint theorem uses $1313$ first-hit parity words, stored in full,
+whose maximum odd count is $66$ and minimum coefficient is $2^{-17}$.
+An independent elementary implementation reconstructs every path and
+the exact threshold inequality. These are finite proof dependencies,
+not statistical evidence for the strengthened statement.
+
+The suffix-offset checker enumerates $4095$ words and checks $3158$
+later checkpoints, with $14713$ inverse even-length candidates. The
+two-phase template checks cover $21041$ cases beyond their proved
+cutoffs; all $167$ integral sources are at least the original input.
+Separate controls retain genuine reductions outside the excluded
+language or window.
+
+The uniform-family checker verifies the exact $22$-bit prefix map,
+exponent order, congruence guard, and positive source margin. It
+replays both complete paths at $L=19$, and the fixed prefix at
+$L=3188665$ using exact integers with $3188665$ bits. The latter
+control does not replay the subsequent millions of odd steps; the
+shared long-phase identity is proved symbolically.
+
+A complete finite ancestry scan classifies every smaller positive
+source for each of $N=127$ and $N=524287$, against every target state
+before its first descent. There are respectively zero and one
+smaller sources meeting these target sets. The unique second source,
+$459759$, meets the original trajectory at $871696100$, reached in
+$43$ and $21$ steps respectively; two more even steps give the
+odd checkpoint $217924025$. This finite witness led to the uniform
+construction; the infinite exponent class follows from its proof.
+
+Independent agent reviews checked the mathematical arguments,
+including their integer guards and the unique intersection $r=2$
+with the designated residual family. They are research reviews,
+not external peer review or formal kernel verification. No new Lean
+declaration, full historical replay, or universal coverage is claimed.
+\source{collatz_ordinal/arithmetic_reductions/REPORT.md}
+\source{collatz_ordinal/arithmetic_reductions/polynomial_checks.json}
+\source{collatz_ordinal/arithmetic_reductions/uniform_checks.json}
+\source{collatz_ordinal/arithmetic_reductions/rational_checks.json}
+\source{collatz_ordinal/arithmetic_reductions/independent_verification.json}
+\source{collatz_ordinal/arithmetic_reductions/proof_review.json}
+
 \subsection{What is and is not formalized}
 
 The formal environment is Lean 4.36.0 with the pinned
@@ -233,7 +295,7 @@ closed bit-length clipping formula is not yet formally identified
 with the internal least-crossing definition.  The full family and
 density developments, mixed-base exact-cost results, polynomial
 feature barrier, rational coverage and center results, and the
-conditional repeated-connector budget remain
+conditional repeated-connector budget, and new arithmetic reductions remain
 paper proofs with executable support where recorded.  No internal
 theorem discharges universal Collatz coverage.
 

@@ -1,123 +1,166 @@
 \section{Most promising proof directions}
 \label{limits:section}
 
-The leading constructive task is to cover input families left outside
-the proved reduction classes by strictly smaller obligations.
-The established tools
-already supply exact affine composition, full guard pullback, a total
-finite-phase verifier, and complete inversion in the one-odd-run
-template.  The next result must add a reduction for inputs outside
-that template, or an arithmetic reason why a path with no forward
-descent must eventually admit one.
+The leading task is an arithmetic construction of smaller sources for
+the inputs still outside the proved reduction classes. The new
+six-phase theorem supplies an infinite guarded Mersenne class, while
+the delay and depth theorems specify limitations that the next
+construction must respect. The recommended program is to solve the
+ordered affine equation together with its integer congruences, then
+certify the source margin. Approximation or polynomial methods are
+useful insofar as they discharge a quantified part of that program.
 
-\subsection{First priority: later checkpoints and several inverse phases}
+\subsection{First priority: variable inverse parameters and exact offsets}
 
-At a later actual checkpoint $Y=F_P(N)$, seek a source word $Q$ whose
-inverse gives
+For an actual forward word $P$ and a proposed source word $Q$, retain
+the integer reduction data of Proposition~\ref{arith:integer-test}:
 \begin{equation}
- m=\Inv_Q(F_P(N))
-   =\frac{\rho_Q}{\rho_P}(N+z_P)-z_Q,
- \qquad m\in\Pos,\quad m<N.
+ m=\Inv_Q(F_P(N))=\frac{AN+B}{D},\qquad
+ D\mid AN+B,\qquad 0<AN+B<DN.
  \label{limits:candidate-reduction}
 \end{equation}
-This is the source test of~\eqref{red:source-map}.  The construction
-must prove integrality, every source and forward guard, and smallness
-relative to the original $N$.  Being smaller than the later checkpoint
-$Y$ is insufficient; intermediate inverse sources may exceed $N$.
-Finite auxiliary dependencies must be supplied
-as checked certificates or as separately proved smaller obligations.
+Here $B$ retains the order of every parity bit. The forward word and
+all additional guards must be proved, and the comparison is always
+with the original $N$. Intermediate values may exceed $N$.
 
-The useful algorithmic extension is a complete inverse search for a
-specified number of full phases, with parameter cutoffs and cofactor
-constraints that can be checked symbolically on the compact input
-families.  The existing finite-phase verifier already handles concrete
-budgeted executions; the additional goal is a uniform symbolic
-description of the inverse candidates at a supplied checkpoint.
-A fixed budget should give a checked reduction or a gap within that
-stated language; two inverse phases are not asserted to suffice.
+Theorem~\ref{arith:uniform} gives a useful model for this construction:
+a fixed inverse prefix selects an exact exponent congruence, a shared
+large numerator supplies a variable long phase, and an affine
+polynomial proves strict source reduction. Its exponent class
+$L\equiv19\pmod{3188646}$ contains only $r=2$ among
+$L_r=2\cdot3^r+1$. Thus it does not yet prove reduction for an
+infinite subfamily of the designated residual inputs
+$N_r=2^{L_r}-1$.
 
-The residual family $N_r=2^{L_r}-1$, $L_r=2\cdot3^r+1$, is the concrete
-test.  It has no smaller one-phase direct predecessor, the next full
-phase after its initial Mersenne phase still ends above $N_r$, and
-direct ancestors require at least $r+18$ odd steps when $r\ge53$.
-The initial-checkpoint restriction of
-Theorem~\ref{smaller:forward-window} further limits one-phase mergers.
-These results motivate looking beyond the initial window or allowing
-several inverse phases while retaining the original target.
+The new restrictions narrow the next search. At an initial odd
+checkpoint $\C^p(N_r)$, any smaller source needs at least $p+r+2$
+odd steps, or $p+r+18$ when $r\ge65$, regardless of its number of
+phases. A bounded surplus of inverse odd steps cannot cover all $r$.
+For a Mersenne ascent, a source with only one odd run is excluded
+through a further window proportional to $L$. At the first full
+endpoint, two inverse phases reduce to the already restricted
+initial-checkpoint problem. At the second residual checkpoint,
+two-phase templates with one odd length $L+u$ and all other lengths
+fixed eventually fail. In the resonant final-even-length branch,
+any possible two-phase reduction needs at least $L+r+3$ odd steps.
+These are restrictions on specified languages, not a prohibition on
+all smaller-source constructions.
 
-\paragraph{Candidate reduction lemma, not yet proved.}
-Construct parameter-dependent finite words $P_r,Q_r$ satisfying
-\eqref{limits:candidate-reduction} for every $r\ge1$.
-A first milestone is a proof on an explicitly described infinite
-subfamily, with symbolic residue guards and integer cofactors.
-A construction valid for every $r\ge1$ would give a certificate family $\mathcal F_{\rm res}$
-with $\{N_r:r\ge1\}\subseteq\Cov(\mathcal F_{\rm res})$;
-finite samples alone do not.
-The number of phases and odd steps may depend on $r$.
-\source{collatz_ordinal/retained_target_progress/centers/NOTE.md}
-\source{collatz_ordinal/retained_target_progress/generator/NOTE.md}
-\source{collatz_ordinal/retained_target_progress/ancestry/NOTE.md}
-\source{collatz_ordinal/retained_target_progress/generator/FORWARD_WINDOW.md}
+\paragraph{The next construction to seek.}
+Allow two or more run lengths, or the prefix itself, to vary with
+$r$. Use exact valuation conditions to describe admissible integer
+cofactors before bounding their ordinary sizes. Alternatively choose
+later checkpoints beyond the one-run delay and derive their ordered
+offsets symbolically. The complete two-phase decision supplies finite
+controls and reliable gaps at chosen checkpoints; it does not assert
+that two phases suffice.
 
-\subsection{Assembling reductions into a coverage theorem}
+\paragraph{First unproved milestone.}
+Construct parameter-dependent words $P_r,Q_r$ satisfying
+\eqref{limits:candidate-reduction} on an explicitly described infinite
+subfamily of $\{N_r:r\ge1\}$, with all cutoffs and finite exceptions
+settled. A construction for every $r\ge1$ would establish
+$\{N_r:r\ge1\}\subseteq\Cov(\mathcal F_{\rm res})$ for the resulting
+certificate family. Its number of phases and odd steps may depend
+on $r$. Neither the new Mersenne congruence class nor the sixteen
+recorded two-phase gaps proves this milestone.
+\source{collatz_ordinal/arithmetic_reductions/REPORT.md}
+\source{collatz_ordinal/arithmetic_reductions/UNIFORM_MERGER.md}
+\source{collatz_ordinal/arithmetic_reductions/RATIONAL_FAMILIES.md}
+
+\subsection{Where rational approximation and polynomial certificates help}
+
+Writing the candidate as $m=RN+\Delta$ separates its slope from its
+ordered offset. If $R=e^{-\Lambda}<1$, $0<\Lambda\le1$, and an
+effective logarithmic-form estimate gives
+$\Lambda\ge cH^{-\kappa}$, with $c,\kappa>0$ and $H\ge1$, then
+$1-R\ge cH^{-\kappa}/2$.
+Together with a proved upper bound $\Delta\le B_0$, $B_0\ge0$, this
+gives the sufficient cutoff
+\[
+ N>2B_0H^\kappa/c.
+\]
+Integrality and positivity remain necessary. This is a precise
+potential use of approximation: it bounds the source margin after
+the actual offset and admissible parameter class are controlled.
+The theorems established in Section~\ref{arith:section} use exact
+arithmetic and do not claim a new application of a transcendence bound.
+
+For a fixed number of phases, shifting to $u=x+1$ yields a bounded
+sum of products of powers of two and three. If the endpoint families
+also have prescribed unit forms, fixed-dimensional unit-equation
+results can constrain nondegenerate solutions
+\citep{evertse2002}. Vanishing subsums require separate classification;
+the explicit cancellation analysis behind
+Theorem~\ref{arith:one-long} illustrates that obligation. The number
+of terms, coefficients, and finite-rank multiplicative group containing
+the unknown units must remain fixed to use such a theorem.
+An unrestricted smaller source or unbounded phase
+count cannot silently be substituted into those hypotheses.
+
+The useful polynomial measure is a certificate on proved arithmetic
+states or selected transitions. For example, one may seek a
+nonnegative $V$ with a uniform decrease $V(s)-V(T(s))\ge1$ on the
+relevant guards. Polynomial positivity and sum-of-squares methods
+offer systematic searches for such inequalities
+\citep{parrilo2003,chatterjee2016}; any numerical output needs exact
+reconstruction and checking. A positive real quantity that merely
+decreases strictly does not prove termination. Moreover, real
+relaxations can contain rational cycles excluded by integer guards.
+The present source margins are already affine positive expressions,
+so they require no optimization solver.
+
+Fixed finite residue-dependent rational ranks, including polynomial
+functions of a fixed finite window of ordinary iterates, are subject
+to the obstruction in Appendix~\ref{rw:section}. Arithmetic state
+with increasing information, or a rank on a separately justified
+selected-transition relation, is a materially different proposal;
+its domain and progress property must be proved.
+
+\subsection{Coverage and the complementary forward problem}
 
 The four equivalent global targets remain: every $N>1$ has a finite
 guarded first descent; $\Pos\subseteq G(\mathcal B)$; every actual
 integer-admissible rational path from $N>1$ crosses $\rho>1+z/N$; and
 there is a valid certificate family $\mathcal F$ with
-$\Cov(\mathcal F)=\Pos\setminus\{1\}$.  Their equivalence follows
+$\Cov(\mathcal F)=\Pos\setminus\{1\}$. Their equivalence follows
 from Theorem~\ref{rat:coverage}, \eqref{constraint:target}, and
-Proposition~\ref{red:induction}.
-It specifies the completion criterion, not a new intermediate theorem.
+Proposition~\ref{red:induction}. It specifies the completion criterion.
 
-The constructive route is to supply certificate families $\mathcal F_i$
-and prove $\mathcal C_i\subseteq\Cov(\mathcal F_i)$ for explicitly
-guarded input classes, then prove
-$\bigcup_i\mathcal C_i=\Pos\setminus\{1\}$.
-Their residue conditions, cutoffs, and
-remaining gaps must be accounted for exactly.  The current reduction
-classes give valid branches of this argument; their union has not been
-proved to be such a cover.  Each branch may use a different finite
-word length or inverse depth, provided its source is strictly below
-the original input.  This lets strong induction close the smaller
-obligations without assuming their termination in advance.
+The constructive route supplies families $\mathcal F_i$ and explicitly
+guarded classes $\mathcal C_i\subseteq\Cov(\mathcal F_i)$, then proves
+$\bigcup_i\mathcal C_i=\Pos\setminus\{1\}$. Every residue gap,
+cutoff, and exceptional input must be accounted for. Different inputs
+may use different finite word lengths or inverse depths. Strong
+induction closes each smaller obligation once its strict reduction
+has been proved, without assuming its convergence in advance.
 
-\subsection{Complementary priority: ordered forward arithmetic}
+The complementary forward route still requires ordered arithmetic.
+An aperiodic path has increasingly large expansion records, at least
+of order $t^{8/9}$ after $t$ distinct odd checkpoints, with a constant
+depending on the original input. The missing implication is that a
+sufficiently large record forces either original-target descent or a
+guarded smaller-source merger. Establishing it requires information
+about valuations, residues, and integer cofactors that the sorted
+comparison product discards. A return to a lower multiplier band
+cannot be assumed.
 
-The filtered product inequalities and multiplier-band theorem constrain
-a path with no forward descent but do not force it to cross the
-original target.
-An aperiodic path must have increasingly large expansion records,
-of order at least $t^{8/9}$ after $t$ distinct odd checkpoints, with
-a constant depending on the original input.
-An eventually periodic path instead has
-bounded cumulative multipliers tending to zero.  Neither behavior
-alone contradicts the exact offset-sensitive target test.
-
-\paragraph{Candidate record-reduction lemma, not yet proved.}
-For each odd original target $N>1$, find an explicit finite threshold
-$H(N)$ such that an actual prefix with no forward descent and a new
-expansion record $A_j>H(N)$ admits a finite guarded continuation that either
-crosses $\rho>1+z/N$ or supplies a reduction to some $m<N$.
-The proved record bound would make this lemma applicable to an
-aperiodic least counterexample.  Establishing it requires information
-about the order of valuations, residues, and integer cofactors that
-the sorted comparison product discards.  A return to a lower band
-cannot be assumed as a premise of the required continuation.
-
-Periodic obligations must also be covered.  A common-checkpoint
-reduction can address them through the same strict smaller-source
-principle.  A separate cycle approach would instead need a uniform
-integer exclusion for nontrivial fixed points, using the exact affine
-cycle condition rather than selected candidate periods.
-The bounded-multiplier characterization establishes eventual
-periodicity, not that the eventual cycle is the one through $1$.
+Periodic obligations remain separate. A cycle with $k$ shortcut steps,
+$s$ odd steps, and minimum $M$ gives the controlled positive form
+\[
+ 0<k\log2-s\log3\le s/(3M).
+\]
+Continued fractions and effective cycle bounds use this identity
+together with their quantitative hypotheses
+\citep{simons2005,hercher2023,herchercorr2026}.
+Exclusion of selected periods is not a uniform cycle exclusion.
+Likewise, the bounded-multiplier characterization proves eventual
+periodicity without identifying the eventual cycle.
 \source{collatz_ordinal/retained_target_progress/offset/NOTE.md}
 \source{collatz_ordinal/retained_target_progress/bands/NOTE.md}
 
-The first priority remains a parameterized construction of guarded
-reductions at later checkpoints, with enough inverse phases to handle
-a residual class beyond the complete one-odd-run language.
-Extending such constructions to a certificate family $\mathcal F$
-with $\Cov(\mathcal F)=\Pos\setminus\{1\}$ would
-close the strong-induction proof.
+The most promising next result is therefore a parameterized merger
+whose growing inverse depth, ordered offset, and exact integer
+cofactors are controlled together. An infinite residual subfamily
+is the next concrete test; a complete union of guarded reduction
+classes remains the final coverage obligation.

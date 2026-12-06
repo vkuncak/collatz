@@ -1,4 +1,4 @@
-# Collatz and ordinals: revised plan after cycle 7
+# Collatz and ordinals: revised plan after cycle 8
 
 Date: 6 December 2026. The operative goal remains a sound universal
 progress argument for Collatz. The plan now builds on an independently
@@ -9,9 +9,9 @@ internal well-founded call graph and exact residue/cutoff certificate interface.
 
 Retain the ordinal viewpoint as a way to organize genuine recursive
 dependencies and resets. Increase ordinal complexity only when a proved
-dependency requires it. The present call structure fits below omega
-squared; the certificate interpreter for each fixed total partial
-selector also has a natural flattening. Neither strict syntactic tiers
+dependency requires it. The unrestricted reset abstraction has exact height omega squared;
+retaining the actual quadratic reset bound gives a natural-valued
+intrinsic rank. The fixed-selector interpreter also has a natural flattening. Neither strict syntactic tiers
 nor a complicated trajectory establish a large proof-theoretic ordinal.
 
 The missing theorem is coverage or another independently justified
@@ -58,45 +58,52 @@ Success on a class never upgrades its complement to a theorem.
    classes now have a least representative and a full internal mathematical
    certificate soundness theorem, including the exact affine cutoff.
 
+6. Exact intrinsic ranks and pointwise minimality now distinguish two
+   formally checked graphs: arbitrary setup resets have heightomega²;
+   adding only y<=n² to setup gives heightomega and an explicit natural
+   formula. The actual phase inclusion, including clipped checkpoints,
+   has an independent arithmetic proof and executable checks.
+
 The full statements and verification counts are in
 [the research report](Collatz_Ordinal_Research_Report.md).
 
-## 4. Next ordinal milestone: identify the cost of the reset abstraction
+## 4. Next coverage milestone: continue after an insufficient tail
 
-The current formal call relation deliberately permits arbitrary positive
-setup resets. Determine its exact intrinsic rank, rather than only an
-upper ranking. Candidate values for the unchanged graph are
+The one-burst generalized grammar is complete for its stated language,
+but stops when its first maximal contracting tail remains above the
+original input. The next extension permits at most two such bursts.
+Each burst consists of a nonempty list of expanding one-even phases
+1^a0 with a>=2, followed by a compatible alternating tail(10)^q,q>=1.
+The first tail may fail the original target. A second burst may close it.
 
-- Resolve(r,n): omega*r.
-- Drain(r+1,N,y): omega*r+y.
-
-Prove that these values equal the well-founded relation's intrinsic rank,
-that every ordinal-valued strict ranking dominates them, and that the
-successor-rank supremum is omega squared. Preserve the existing relation:
-its drain states and continuations have all positive currents, without
-an anchor lower-bound condition.
-
-Then incorporate the actual arithmetic reset bound. A maximal odd/even
-phase from an odd input n>1 has a candidate bound y<=n². Restricting the
-setup edge by this bound makes every node finitely branching. Derive an
-explicit natural-valued rank and, if possible, its exact intrinsic form.
-Compare the two models precisely: a lower bound for an abstraction with
-arbitrarily large resets must not be reported as a lower bound for the
-concrete Collatz certificate interpreter.
+A reviewed candidate bound gives total word length K<14B, whereB is the
+original input bit length. If ell counts all expanding-phase bits andQ
+all terminal pairs, global descent gives2ell<15Q. For one tail, entryu
+and endpointx satisfyu³<x⁴. Across two bursts this gives3^(3Q)<n^7;
+combined with3^12>2^19 it gives19Q<28B and thereforeK<14B.
 
 Acceptance criteria:
 
-- Prove the phase-growth bound for actual maximal phases.
-- Keep all four call schemes and their typing assumptions explicit.
-- Check every edge of the bounded model using exact integer or symbolic
-  arithmetic, without materializing huge rank values unnecessarily.
-- Separate a paper exactness argument from kernel-checked intrinsic-rank
-  and graph theorems; preserve all prior formal modules.
-- Explain why any natural rank obtained still permits coverage gaps and
-  supplies no Collatz-wide successful tier.
+- Prove this bound with exact inequalities, including positive tail
+  coefficients, the complete word, and every actual phase guard.
+- Prove greedy recognition complete: a nonfinal tail must be maximal to
+  leave a next odd run of at least two, and taking the final maximal
+  tail preserves any shorter-tail descent.
+- Use the original-input14B budget to make every parse independently
+  finite, with at most two bursts and explicit gaps.
+- Keep the exact final cutoff and original target. A fixed class may
+  contain lifts that already close the target in its first burst;
+  record that distinction rather than requiring universal first-tail
+  failure without proof.
+- Preserve the entire previous public selector as fallback and exhibit
+  a concrete strict gain, with a uniform certificate class.
+- Reassess reset-family coverage and identify exact remaining blockers,
+  including an even tail endpoint that ends this one-even-phase language.
+- Do not reuse the previous exact minimum-tier theorem for the new grammar
+  without a separate complete frozen-base exclusion and dependency proof.
 
-This work is active in the current session in new cycle-8 directories.
-Its conclusions will be published as a separate verified checkpoint.
+This work is active in new cycle9 directories. Its results will be recorded
+as a separate checkpoint after review and exact replay.
 
 ## 5. Next formal implementation milestone
 
@@ -105,7 +112,11 @@ least eligible class representative, and class-wide certificate
 soundness from representative guards. Its exact cutoff theorem is the
 subtraction-free internal form of floor(b/(D-A))+1.
 
-The next implementation bridge remains distinct: identify the executable
+A focused arithmetic bridge can first formalize the conditional quadratic
+phase bound from its internal closed-phase identities. It must not claim
+to extract maximal-run parameters or verify a concrete implementation.
+
+The broader implementation bridge remains distinct: identify the executable
 checker and compiler with those mathematical predicates. Quotient,
 remainder, and least representative currently use internal division,
 leastness, and classical choice. No extracted executable is claimed.

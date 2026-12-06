@@ -1,0 +1,11 @@
+test_actual_phase_bound_including_clipped_even_checkpoints (collatz_ordinal.bounded_call_ranks.test_ranks.BoundedRankTests.test_actual_phase_bound_including_clipped_even_checkpoints) ... ok
+test_all_four_edges_against_integer_values (collatz_ordinal.bounded_call_ranks.test_ranks.BoundedRankTests.test_all_four_edges_against_integer_values) ... ok
+test_exactness_against_independent_successor_recursion (collatz_ordinal.bounded_call_ranks.test_ranks.BoundedRankTests.test_exactness_against_independent_successor_recursion) ... ok
+test_full_positive_carrier_is_not_anchor_clipped (collatz_ordinal.bounded_call_ranks.test_ranks.BoundedRankTests.test_full_positive_carrier_is_not_anchor_clipped) ... ok
+test_invalid_edges_returns_and_unbounded_setups_are_rejected (collatz_ordinal.bounded_call_ranks.test_ranks.BoundedRankTests.test_invalid_edges_returns_and_unbounded_setups_are_rejected) ... ok
+test_symbolic_large_levels_do_not_expand_powers (collatz_ordinal.bounded_call_ranks.test_ranks.BoundedRankTests.test_symbolic_large_levels_do_not_expand_powers) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.218s
+
+OK

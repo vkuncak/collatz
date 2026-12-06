@@ -1,7 +1,7 @@
-# Collatz from the viewpoint of ordinals: research through cycle 7
+# Collatz from the viewpoint of ordinals: research through cycle 8
 
 Date: 6 December 2026. This report consolidates the executed research in
-cycles 1–7. Previous reports, source files, and execution receipts remain
+cycles 1–8. Previous reports, source files, and execution receipts remain
 available. Statements below distinguish paper proofs, executable checks,
 and kernel-checked internal theorems.
 
@@ -14,6 +14,15 @@ finite valuation resets, and make recursive dependencies decrease without
 assuming Collatz. The call relation has an internal, kernel-checked rank
 below omega squared. An adaptive parser derives successful recursive tiers
 directly from its input on a proved grammar.
+
+The ordinal accounting is now exact. The full call abstraction that
+allows arbitrary positive setup resets has intrinsic height omega
+squared. Restricting setup to the quantitative bound y<=n², which actual
+phases satisfy, gives exact natural-valued ranks and intrinsic height
+omega. Both abstract rank equalities and minimality theorems are kernel
+checked. The larger height comes from permitting arbitrary resets at a
+fixed input; it is not a necessity theorem for the concrete selector or
+for Collatz.
 
 **Universal coverage remains unproved.** A selector that always returns a
 certificate or a gap is total, but it does not establish that every input
@@ -450,8 +459,8 @@ hypothesis. The reported kernel axioms are propext, Classical.choice,
 and Quot.sound. The documented upstream bootstrap boundary remains part
 of the assumptions. These facts are recorded in each receipt.
 
-Through cycle 7 there are 290 audited public declarations: 229 theorems
-and 61 definitions. Important interfaces now include:
+Through cycle 8 there are 355 audited public declarations: 287 theorems
+and 68 definitions. Important interfaces now include:
 
 - Internal terminating-basin rank and height exactly omega; conditional
   checkpoint transfer; finite arithmetic and affine composition soundness.
@@ -472,6 +481,9 @@ and 61 definitions. Important interfaces now include:
 - The exact affine cutoff: if D=A+delta with delta positive and Dx=An+b,
   then x<n exactly when succ(quotient(delta,b))<=n. This is the internal
   subtraction-free version of floor(b/(D-A))+1.
+- Exact intrinsic ranks, pointwise minimality, and intrinsic heights for
+  the full arbitrary-reset relation and its quadratic-setup subrelation:
+  omega squared for the former, omega for the latter.
 
 The last graph permits arbitrary positive setup resets and even unused
 drain states. This structural overapproximation strengthens its
@@ -484,16 +496,109 @@ internal leastness; executable extraction is not claimed.
 [Cycle-5 guard theorem](collatz_ordinal/formal_cycle5/FORMAL_RESULTS_CYCLE5.md)
 [Cycle-6 graph theorem](collatz_ordinal/formal_cycle6/FORMAL_RESULTS_CYCLE6.md)
 [Cycle-7 certificate theorem](collatz_ordinal/formal_cycle7/FORMAL_RESULTS_CYCLE7.md)
+[Cycle-8 intrinsic ranks](collatz_ordinal/formal_cycle8/FORMAL_RESULTS_CYCLE8.md)
 
 ## 8. Ordinal interpretation and barriers that remain in force
 
-The constructed dependency rank shows how finite resets can be absorbed
-by a decreasing ordinal stage. It does not show that large ordinals are
-necessary for Collatz. The earlier terminating basin has intrinsic height
-omega, and for each fixed independently total partial selector the
-certificate-execution machine already has a natural-valued flattening.
-Strict separation of syntactic selector tiers is not a proof-theoretic
-lower bound and does not establish optimality of omega squared.
+### The exact cost of permitting arbitrary setup resets
+
+The original formal carrier has positive resolver inputs and positive
+drain anchors and currents. Its continuation rule permits every positive
+smaller current, without imposing an anchor cutoff. Its setup rule permits
+every positive current independently of the resolver's input.
+
+For precisely this unchanged relation, cycle 8 proves the exact intrinsic
+rank
+
+\[
+\rho_\infty(R(r,n))=\omega r,
+\qquad
+\rho_\infty(D(r+1,N,y))=\omega r+y.
+\]
+
+Level-zero resolvers are leaves. A drain's current countdown supplies its
+finite term. A resolver at the next level has setup children of
+arbitrarily large finite current, so their successor ranks have supremum
+omega*r+omega. That cofinality is why the resolve rank is a limit ordinal.
+
+The formulas equal the internal well-founded rank and are pointwise
+minimal among all ordinal-valued strict rankings. Their range is exactly
+omega squared, also the successor-rank supremum. Thus omega squared is
+the least ordinal target for this entire unbounded-reset abstraction.
+The earlier sufficient rank with coefficients 2r and 2r+1 was not sharp.
+
+### Retaining an arithmetic reset bound changes the intrinsic height
+
+Only the setup rule is now restricted by y<=n². The carrier and the
+other three dependency schemes remain unchanged. The exact intrinsic
+rank becomes an ordinary natural number:
+
+\[
+\begin{aligned}
+H(R(0,n))&=0,\\
+H(R(r,n))&=n^{2^r}+2r-1\quad(r\ge1),\\
+H(D(r+1,N,y))&=y^{2^r}+2r\quad(r\ge0).
+\end{aligned}
+\]
+
+At a resolver the maximal setup y=n² is attained. Above the first drain
+level, the source child attains the largest child rank; the first drain
+level is simply the finite countdown. These facts prove the successor
+equations and pointwise minimality. An explicit longest path repeatedly
+takes the maximal setup and the next lower source, then counts down in
+the last drain. Every edge on that path decreases H by exactly one.
+
+The rank range and intrinsic height of this bounded relation are exactly
+omega. The result is also kernel checked, not merely a numerical bound.
+For example H(R(3,2))=261 is an attained dependency-path length in this
+bounded abstraction. It is not a Collatz stopping time or a total runtime.
+
+The paper proof generalizes: for any strictly increasing positive setup
+cap g, replace n^(2^r) by the r-fold iterate g^r(n). The height remains
+omega. The generic-cap theorem and an anchor-clipped comparison have
+separate paper and executable evidence; they are not among the formal
+cycle-8 rank theorems.
+
+### Why the quadratic cap is relevant to actual phases
+
+Write an active odd input as n+1=2^h a. After the maximal odd run its
+value is 3^h a-1. Every checkpoint after at least one subsequent even
+step satisfies
+
+\[
+y\le\frac{3^h a-1}{2}
+<\frac{(n+1)^2}{2}\le n^2\qquad(n\ge3).
+\]
+
+This includes a setup clipped during the even run at its first crossing
+below the original target. Internal odd steps increase and cannot be
+that crossing. The source and continuing-drain edges already match the
+ranked schemes. Thus the ordinary arithmetic proof places the actual
+logical call dependencies inside the quadratic abstraction.
+
+This phase inclusion and complete Python transition refinement are not
+yet kernel-checked in cycle 8. They must be distinguished from the
+verified exact abstract graph theorems. The executable arithmetic module
+checks full and clipped phases and verifies edges symbolically, including
+levels too large to materialize their rank integers. Its optional integer
+display limit is not selector fuel or a mathematical termination premise.
+[Arithmetic inclusion and symbolic ranks](collatz_ordinal/bounded_call_ranks/RESULTS.md)
+[Model comparison and exactness proofs](collatz_ordinal/call_height/REPORT.md)
+
+For the stated logical hierarchy semantics, finite heights are unbounded:
+the earlier ladder families require more than h source calls and at least
+h continuing-drain edges. Together with the natural upper rank, this
+gives global logical height omega. This does not describe physical stack
+depth in an iterative implementation, and later direct family recognizers
+may bypass those hierarchy calls.
+
+These results calibrate the ordinal viewpoint. Large finite phase sizes
+do not by themselves require a transfinite intrinsic rank when an
+input-dependent reset bound is retained. Conversely the full arbitrary-
+reset abstraction really does require omega squared. Neither statement
+determines the proof-theoretic strength of universal Collatz termination.
+The terminating basin's earlier intrinsic height omega and fixed-selector
+natural flattening remain consistent with this distinction.
 
 Several negative results prevent reintroducing a missing premise:
 
@@ -526,20 +631,21 @@ No claim of priority in the research literature is made.
 | 5 | 13 | 22 |
 | 6 | 14 | 40 |
 | 7 | 20 | 31 |
-| Total | 138 | 290 |
+| 8 | 12 | 65 |
+| Total | 150 | 355 |
 
 Every completed cycle has exact commands, execution logs, source/result
-hashes, and its own formal receipt. The cycle-7 replay preserved the
-previous recorded Python artifacts; its formal replay preserved all 79
-hashes recorded by formal cycles 1–6. Reproduction instructions are in
+hashes, and its own formal receipt. The cycle-8 replay preserved the
+previous recorded Python artifacts; its formal replay preserved all 98
+hashes recorded by formal cycles 1–7. Reproduction instructions are in
 [README.md](README.md). Tests support the implementations; parameter-wide
 claims rely on the written proofs and, where specified, the Lean kernel.
 
-The next ordinal step distinguishes the exact intrinsic height of the
-unbounded-reset abstraction from the rank needed when actual phase-growth
-bounds are imposed. The next coverage step must move beyond a terminal
-ladder that fails to close its original target. Concrete checker/compiler
-refinement also remains open. These are scoped advances; the principal
-missing theorem is still universal coverage or another independently
-justified global progress argument. The complete revised priorities and
-acceptance criteria are in [the revised plan](Collatz_Ordinal_Revised_Plan.md).
+The next coverage step moves beyond a first terminal ladder that fails
+to close its original target: an at-most-two-burst grammar is being
+developed with a proposed proof-derived 14B full-word bound. Formal
+arithmetic phase inclusion and concrete checker/compiler refinement
+remain separate tasks. The principal missing theorem is still universal
+coverage or another independently justified global progress argument.
+The complete revised priorities and acceptance criteria are in
+[the revised plan](Collatz_Ordinal_Revised_Plan.md).

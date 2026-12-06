@@ -1,9 +1,9 @@
-# Collatz and ordinals: verified research through cycle 7
+# Collatz and ordinals: verified research through cycle 8
 
 The current [research report](Collatz_Ordinal_Research_Report.md) consolidates
-all seven completed cycles. The [revised plan](Collatz_Ordinal_Revised_Plan.md)
-sets the next proof obligations. The [cycle-7 checkpoint](CHECKPOINT_CYCLE7.md)
-records generalized terminal ladders and the internal certificate theorem; the
+all eight completed cycles. The [revised plan](Collatz_Ordinal_Revised_Plan.md)
+sets the next proof obligations. The [cycle-8 checkpoint](CHECKPOINT_CYCLE8.md)
+records exact intrinsic call heights with and without a quantitative reset cap; the
 [research status](RESEARCH_STATUS.md) identifies active continuation work.
 
 **Universal Collatz termination remains unproved.** The project establishes
@@ -13,8 +13,10 @@ grammars, and internal formal interfaces. Coverage gaps remain explicit.
 
 ## Current results
 
-- Original-target recursive transfer with exact source guards and a strict
-  call-dependency rank below omega squared.
+- Original-target recursive transfer with exact source guards. The full
+  arbitrary-reset graph has exact height omega squared; adding the actual
+  quadratic setup bound yields an exact natural rank and height omega.
+  Both abstract intrinsic-rank calculations are kernel checked.
 - A frozen hierarchy that is strictly incomplete at every finite level,
   with relative completeness for inputs already known to have first descent.
 - Arbitrary expanding phase lists followed by contracting ladders, with
@@ -43,10 +45,11 @@ python3 verify_cycle4.py
 python3 verify_cycle5.py
 python3 verify_cycle6.py
 python3 verify_cycle7.py
+python3 verify_cycle8.py
 ```
 
-The recorded suites contain 22, 22, 22, 25, 13, 14, and 20 test groups,
-respectively: **138 in total**. Each driver records commands, logs,
+The recorded suites contain 22, 22, 22, 25, 13, 14, 20, and 12 test groups,
+respectively: **150 in total**. Each driver records commands, logs,
 source/result hashes, and exact experiment output. Newer drivers check
 preservation of their recorded prior source dependencies. Finite tests
 support implementations; uniform mathematical claims have separate proofs.
@@ -65,12 +68,12 @@ checkout are not vendored. Each formal directory contains its own report,
 build script, source manifest, audit, and verification receipt. For example:
 
 ```sh
-bash collatz_ordinal/formal_cycle7/build.sh /absolute/path/to/jech-formal /absolute/path/to/lake
+bash collatz_ordinal/formal_cycle8/build.sh /absolute/path/to/jech-formal /absolute/path/to/lake
 ```
 
 Use the documented build script for each cycle when replaying that cycle.
-The seven receipts record 92, 42, 21, 42, 22, 40, and31 audited public declarations:
-**290 total, comprising 229 theorems and61 definitions**. The mathematical
+The eight receipts record 92, 42, 21, 42, 22, 40, 31, and 65 audited public declarations:
+**355 total, comprising 287 theorems and 68 definitions**. The mathematical
 objects are internal to V. The explicit SetTheory V hypothesis and the
 upstream bootstrap assumptions remain; the receipts report only propext,
 Classical.choice, and Quot.sound as kernel axioms.
@@ -90,9 +93,10 @@ coverage are not yet kernel checked. Read each theorem's formal scope.
 | `collatz_ordinal/adaptive_families/`, `adaptive_dependencies/` | Preserved cycle-5 variable-phase theorem, bounded parser, compressed programs |
 | `collatz_ordinal/sharpened_families/`, `sharpened_dependencies/` | Sharp threshold, full base audit, exact densities, minimum new input |
 | `collatz_ordinal/terminal_ladders/`, `terminal_ladder_arithmetic/` | General exact-cutoff tails, logarithmic parser bound, exact densities, independent minimum proof |
+| `collatz_ordinal/call_height/`, `bounded_call_ranks/` | Exact full/capped call heights, generic cap theorem, symbolic edge checks, actual phase bound |
 | `collatz_ordinal/integration*` | Certificate-machine and selector integration with explicit gaps |
-| `collatz_ordinal/formal/`, `formal_cycle2/` through `formal_cycle7/` | Internal Lean sources, scope reports, audits, manifests, receipts |
-| `verification/`, `verification_cycle2/` through `verification_cycle7/` | Combined exact Python replay records |
+| `collatz_ordinal/formal/`, `formal_cycle2/` through `formal_cycle8/` | Internal Lean sources, scope reports, audits, manifests, receipts |
+| `verification/`, `verification_cycle2/` through `verification_cycle8/` | Combined exact Python replay records |
 
 The cycle-1, cycle-2, and cycle-3 reports and plans preserve historical
 claims and evidence. Later checkpoint reports record subsequent advances.

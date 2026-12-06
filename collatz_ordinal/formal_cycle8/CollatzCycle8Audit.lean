@@ -1,0 +1,138 @@
+import CollatzBoundedCallHeight
+import Jech.Foundations.AxiomAudit
+
+set_option warningAsError true
+
+#print axioms CollatzOrdinal.sharpCallRank
+#print axioms CollatzOrdinal.sharpCallRank_resolve
+#print axioms CollatzOrdinal.sharpCallRank_drain
+#print axioms CollatzOrdinal.sharpCallRank_drain_successor
+#print axioms CollatzOrdinal.sharpCallRank_mem_target
+#print axioms CollatzOrdinal.sharpCallRank_ordinal
+#print axioms CollatzOrdinal.callDependency_sharp_rank_decreases
+#print axioms CollatzOrdinal.sharpCallRankGraph
+#print axioms CollatzOrdinal.sharpCallRankGraph_isFunctionFrom
+#print axioms CollatzOrdinal.sharpCallRankGraph_value
+#print axioms CollatzOrdinal.callDependency_sharp_graph_decreases
+#print axioms CollatzOrdinal.ordinal_subset_then_mem
+#print axioms CollatzOrdinal.sharpCallRank_least_bound
+#print axioms CollatzOrdinal.sharpCallRank_pointwise_minimal
+#print axioms CollatzOrdinal.wellFoundedRank_bounded_by_ranking
+#print axioms CollatzOrdinal.callDependency_rank_value
+#print axioms CollatzOrdinal.callDependency_rank_eq_sharp_graph
+#print axioms CollatzOrdinal.sharpCallRankGraph_isRankFunction
+#print axioms CollatzOrdinal.callDependency_rank_resolve
+#print axioms CollatzOrdinal.callDependency_rank_drain
+#print axioms CollatzOrdinal.sharpCallRankGraph_range
+#print axioms CollatzOrdinal.sharpCallRank_successor_sup
+#print axioms CollatzOrdinal.callDependency_height_eq_target
+#print axioms CollatzOrdinal.callDependency_height_eq_omega_squared
+#print axioms CollatzOrdinal.callDependency_minimal_ordinal_target
+#print axioms CollatzOrdinal.callDependency_no_smaller_ordinal_target
+#print axioms CollatzOrdinal.omega_mem_callRankTarget
+#print axioms CollatzOrdinal.callDependency_no_natural_ranking
+#print axioms CollatzOrdinal.finite_power_strict_base
+#print axioms CollatzOrdinal.square_power_two_level
+#print axioms CollatzOrdinal.boundedResolveRank
+#print axioms CollatzOrdinal.boundedDrainRank
+#print axioms CollatzOrdinal.boundedResolveRank_zero
+#print axioms CollatzOrdinal.boundedResolveRank_successor
+#print axioms CollatzOrdinal.boundedDrainRank_successor
+#print axioms CollatzOrdinal.boundedDrainRank_one
+#print axioms CollatzOrdinal.boundedResolveRank_mem_omega
+#print axioms CollatzOrdinal.boundedDrainRank_mem_omega
+#print axioms CollatzOrdinal.bounded_source_successor
+#print axioms CollatzOrdinal.bounded_setup_max_successor
+#print axioms CollatzOrdinal.bounded_source_rank_decreases
+#print axioms CollatzOrdinal.bounded_setup_rank_decreases
+#print axioms CollatzOrdinal.bounded_continuation_rank_decreases
+#print axioms CollatzOrdinal.bounded_inherit_rank_decreases
+#print axioms CollatzOrdinal.BoundedCallDependency
+#print axioms CollatzOrdinal.boundedCallDependency_subrelation
+#print axioms CollatzOrdinal.boundedCallRank
+#print axioms CollatzOrdinal.boundedCallRank_resolve
+#print axioms CollatzOrdinal.boundedCallRank_drain
+#print axioms CollatzOrdinal.boundedCallRank_mem_omega
+#print axioms CollatzOrdinal.boundedCallDependency_rank_decreases
+#print axioms CollatzOrdinal.boundedCallRankGraph
+#print axioms CollatzOrdinal.boundedCallRankGraph_isFunctionFrom
+#print axioms CollatzOrdinal.boundedCallRankGraph_value
+#print axioms CollatzOrdinal.boundedCallDependency_wellFounded
+#print axioms CollatzOrdinal.boundedCallRank_least_bound
+#print axioms CollatzOrdinal.boundedCallRank_pointwise_minimal
+#print axioms CollatzOrdinal.boundedCallDependency_rank_value
+#print axioms CollatzOrdinal.boundedCallDependency_rank_eq_graph
+#print axioms CollatzOrdinal.boundedCallRankGraph_isRankFunction
+#print axioms CollatzOrdinal.boundedCallDependency_rank_resolve_zero
+#print axioms CollatzOrdinal.boundedCallDependency_rank_resolve_successor
+#print axioms CollatzOrdinal.boundedCallDependency_rank_drain_successor
+#print axioms CollatzOrdinal.boundedCallRankGraph_range
+#print axioms CollatzOrdinal.boundedCallDependency_height_eq_omega
+
+#audit_set_representations [
+  CollatzOrdinal.sharpCallRank,
+  CollatzOrdinal.sharpCallRank_resolve,
+  CollatzOrdinal.sharpCallRank_drain,
+  CollatzOrdinal.sharpCallRank_drain_successor,
+  CollatzOrdinal.sharpCallRank_mem_target,
+  CollatzOrdinal.sharpCallRank_ordinal,
+  CollatzOrdinal.callDependency_sharp_rank_decreases,
+  CollatzOrdinal.sharpCallRankGraph,
+  CollatzOrdinal.sharpCallRankGraph_isFunctionFrom,
+  CollatzOrdinal.sharpCallRankGraph_value,
+  CollatzOrdinal.callDependency_sharp_graph_decreases,
+  CollatzOrdinal.ordinal_subset_then_mem,
+  CollatzOrdinal.sharpCallRank_least_bound,
+  CollatzOrdinal.sharpCallRank_pointwise_minimal,
+  CollatzOrdinal.wellFoundedRank_bounded_by_ranking,
+  CollatzOrdinal.callDependency_rank_value,
+  CollatzOrdinal.callDependency_rank_eq_sharp_graph,
+  CollatzOrdinal.sharpCallRankGraph_isRankFunction,
+  CollatzOrdinal.callDependency_rank_resolve,
+  CollatzOrdinal.callDependency_rank_drain,
+  CollatzOrdinal.sharpCallRankGraph_range,
+  CollatzOrdinal.sharpCallRank_successor_sup,
+  CollatzOrdinal.callDependency_height_eq_target,
+  CollatzOrdinal.callDependency_height_eq_omega_squared,
+  CollatzOrdinal.callDependency_minimal_ordinal_target,
+  CollatzOrdinal.callDependency_no_smaller_ordinal_target,
+  CollatzOrdinal.omega_mem_callRankTarget,
+  CollatzOrdinal.callDependency_no_natural_ranking,
+  CollatzOrdinal.finite_power_strict_base,
+  CollatzOrdinal.square_power_two_level,
+  CollatzOrdinal.boundedResolveRank,
+  CollatzOrdinal.boundedDrainRank,
+  CollatzOrdinal.boundedResolveRank_zero,
+  CollatzOrdinal.boundedResolveRank_successor,
+  CollatzOrdinal.boundedDrainRank_successor,
+  CollatzOrdinal.boundedDrainRank_one,
+  CollatzOrdinal.boundedResolveRank_mem_omega,
+  CollatzOrdinal.boundedDrainRank_mem_omega,
+  CollatzOrdinal.bounded_source_successor,
+  CollatzOrdinal.bounded_setup_max_successor,
+  CollatzOrdinal.bounded_source_rank_decreases,
+  CollatzOrdinal.bounded_setup_rank_decreases,
+  CollatzOrdinal.bounded_continuation_rank_decreases,
+  CollatzOrdinal.bounded_inherit_rank_decreases,
+  CollatzOrdinal.BoundedCallDependency,
+  CollatzOrdinal.boundedCallDependency_subrelation,
+  CollatzOrdinal.boundedCallRank,
+  CollatzOrdinal.boundedCallRank_resolve,
+  CollatzOrdinal.boundedCallRank_drain,
+  CollatzOrdinal.boundedCallRank_mem_omega,
+  CollatzOrdinal.boundedCallDependency_rank_decreases,
+  CollatzOrdinal.boundedCallRankGraph,
+  CollatzOrdinal.boundedCallRankGraph_isFunctionFrom,
+  CollatzOrdinal.boundedCallRankGraph_value,
+  CollatzOrdinal.boundedCallDependency_wellFounded,
+  CollatzOrdinal.boundedCallRank_least_bound,
+  CollatzOrdinal.boundedCallRank_pointwise_minimal,
+  CollatzOrdinal.boundedCallDependency_rank_value,
+  CollatzOrdinal.boundedCallDependency_rank_eq_graph,
+  CollatzOrdinal.boundedCallRankGraph_isRankFunction,
+  CollatzOrdinal.boundedCallDependency_rank_resolve_zero,
+  CollatzOrdinal.boundedCallDependency_rank_resolve_successor,
+  CollatzOrdinal.boundedCallDependency_rank_drain_successor,
+  CollatzOrdinal.boundedCallRankGraph_range,
+  CollatzOrdinal.boundedCallDependency_height_eq_omega
+] excluding [Nat, Int, Rat, List, Fin, Quotient, ConLeche.SetTheory.vnat]

@@ -1,0 +1,1055 @@
+{
+  "scope": "Dependency heights for a precisely bounded abstract graph; not runtime, return-event monotonicity, or universal Collatz coverage.",
+  "carrier": "All positive currents and anchors; only setup is restricted by y<=N^2.",
+  "graph_height": "omega",
+  "unbounded_setup_graph_height_for_comparison": "omega^2",
+  "rank_growth": [
+    {
+      "call": {
+        "kind": "resolve",
+        "level": 0,
+        "current": 27,
+        "anchor": null
+      },
+      "exact": {
+        "base": 0,
+        "exponent_level": 0,
+        "offset": 0,
+        "expression": "0",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 0,
+        "value": 0
+      },
+      "upper": {
+        "base": 54,
+        "exponent_level": 0,
+        "offset": 0,
+        "expression": "54",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 6,
+        "value": 54
+      }
+    },
+    {
+      "call": {
+        "kind": "resolve",
+        "level": 1,
+        "current": 27,
+        "anchor": null
+      },
+      "exact": {
+        "base": 27,
+        "exponent_level": 1,
+        "offset": 1,
+        "expression": "27^(2^1)+1",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 10,
+        "value": 730
+      },
+      "upper": {
+        "base": 54,
+        "exponent_level": 1,
+        "offset": 0,
+        "expression": "54^(2^1)",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 12,
+        "value": 2916
+      }
+    },
+    {
+      "call": {
+        "kind": "resolve",
+        "level": 2,
+        "current": 27,
+        "anchor": null
+      },
+      "exact": {
+        "base": 27,
+        "exponent_level": 2,
+        "offset": 3,
+        "expression": "27^(2^2)+3",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 20,
+        "value": 531444
+      },
+      "upper": {
+        "base": 54,
+        "exponent_level": 2,
+        "offset": 0,
+        "expression": "54^(2^2)",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 24,
+        "value": 8503056
+      }
+    },
+    {
+      "call": {
+        "kind": "resolve",
+        "level": 3,
+        "current": 27,
+        "anchor": null
+      },
+      "exact": {
+        "base": 27,
+        "exponent_level": 3,
+        "offset": 5,
+        "expression": "27^(2^3)+5",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 39,
+        "value": 282429536486
+      },
+      "upper": {
+        "base": 54,
+        "exponent_level": 3,
+        "offset": 0,
+        "expression": "54^(2^3)",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 47,
+        "value": 72301961339136
+      }
+    },
+    {
+      "call": {
+        "kind": "resolve",
+        "level": 8,
+        "current": 27,
+        "anchor": null
+      },
+      "exact": {
+        "base": 27,
+        "exponent_level": 8,
+        "offset": 15,
+        "expression": "27^(2^8)+15",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 1218,
+        "value": 2686108954928641314190633784939906982710931137238560964988969297962497210286689594799252661955029524708752334042198022343386050625922569572620709103866970725564702215737507613647292672550965289435823970081306760131201844102295514642549634754814325608060487429787897405791814012846032665556104802181654156615592575768923243012002494767899457088698234772347258423925776
+      },
+      "upper": {
+        "base": 54,
+        "exponent_level": 8,
+        "offset": 0,
+        "expression": "54^(2^8)",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 1474,
+        "value": 311030167810251381378688299275471156721857232524409776087589513476995187198699809323639401286060625010488681582729122501586224679801296053711185626856537648399354093251077520982356028940856378879128602771714905299707497688804882013670286703513833326477087493649186256773476988251595873119071855246303499750027554036504299514832977243870553291848048580180740681277569675341095722987485209208440505149615010758472017940025380403100399989524791296
+      }
+    },
+    {
+      "call": {
+        "kind": "resolve",
+        "level": 16,
+        "current": 27,
+        "anchor": null
+      },
+      "exact": {
+        "base": 27,
+        "exponent_level": 16,
+        "offset": 31,
+        "expression": "27^(2^16)+31",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 311617
+      },
+      "upper": {
+        "base": 54,
+        "exponent_level": 16,
+        "offset": 0,
+        "expression": "54^(2^16)",
+        "numeric_materialization": "evaluated",
+        "value_bit_length": 377153
+      }
+    },
+    {
+      "call": {
+        "kind": "resolve",
+        "level": 64,
+        "current": 27,
+        "anchor": null
+      },
+      "exact": {
+        "base": 27,
+        "exponent_level": 64,
+        "offset": 127,
+        "expression": "27^(2^64)+127",
+        "numeric_materialization": "not_requested_beyond_display_budget"
+      },
+      "upper": {
+        "base": 54,
+        "exponent_level": 64,
+        "offset": 0,
+        "expression": "54^(2^64)",
+        "numeric_materialization": "not_requested_beyond_display_budget"
+      }
+    },
+    {
+      "call": {
+        "kind": "resolve",
+        "level": 1000,
+        "current": 27,
+        "anchor": null
+      },
+      "exact": {
+        "base": 27,
+        "exponent_level": 1000,
+        "offset": 1999,
+        "expression": "27^(2^1000)+1999",
+        "numeric_materialization": "not_requested_beyond_display_budget"
+      },
+      "upper": {
+        "base": 54,
+        "exponent_level": 1000,
+        "offset": 0,
+        "expression": "54^(2^1000)",
+        "numeric_materialization": "not_requested_beyond_display_budget"
+      }
+    },
+    {
+      "call": {
+        "kind": "resolve",
+        "level": 1000000,
+        "current": 27,
+        "anchor": null
+      },
+      "exact": {
+        "base": 27,
+        "exponent_level": 1000000,
+        "offset": 1999999,
+        "expression": "27^(2^1000000)+1999999",
+        "numeric_materialization": "not_requested_beyond_display_budget"
+      },
+      "upper": {
+        "base": 54,
+        "exponent_level": 1000000,
+        "offset": 0,
+        "expression": "54^(2^1000000)",
+        "numeric_materialization": "not_requested_beyond_display_budget"
+      }
+    }
+  ],
+  "large_symbolic_edges": [
+    {
+      "parent": {
+        "kind": "resolve",
+        "level": 1000000,
+        "current": 27,
+        "anchor": null
+      },
+      "child": {
+        "kind": "resolve",
+        "level": 999999,
+        "current": 27,
+        "anchor": null
+      },
+      "parent_rank": {
+        "base": 27,
+        "exponent_level": 1000000,
+        "offset": 1999999,
+        "expression": "27^(2^1000000)+1999999"
+      },
+      "child_rank": {
+        "base": 27,
+        "exponent_level": 999999,
+        "offset": 1999997,
+        "expression": "27^(2^999999)+1999997"
+      },
+      "check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "inherit",
+          "exact_margin_lower_bound": 2,
+          "upper_margin_lower_bound": 2862,
+          "exact_drop_is_one": false
+        }
+      }
+    },
+    {
+      "parent": {
+        "kind": "resolve",
+        "level": 1000000,
+        "current": 27,
+        "anchor": null
+      },
+      "child": {
+        "kind": "drain",
+        "level": 1000000,
+        "current": 729,
+        "anchor": 27
+      },
+      "parent_rank": {
+        "base": 27,
+        "exponent_level": 1000000,
+        "offset": 1999999,
+        "expression": "27^(2^1000000)+1999999"
+      },
+      "child_rank": {
+        "base": 729,
+        "exponent_level": 999999,
+        "offset": 1999998,
+        "expression": "729^(2^999999)+1999998"
+      },
+      "check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "setup",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 729,
+          "exact_drop_is_one": true
+        }
+      }
+    },
+    {
+      "parent": {
+        "kind": "drain",
+        "level": 1000000,
+        "current": 729,
+        "anchor": 27
+      },
+      "child": {
+        "kind": "resolve",
+        "level": 999999,
+        "current": 729,
+        "anchor": null
+      },
+      "parent_rank": {
+        "base": 729,
+        "exponent_level": 999999,
+        "offset": 1999998,
+        "expression": "729^(2^999999)+1999998"
+      },
+      "child_rank": {
+        "base": 729,
+        "exponent_level": 999999,
+        "offset": 1999997,
+        "expression": "729^(2^999999)+1999997"
+      },
+      "check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "source",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 729,
+          "exact_drop_is_one": true
+        }
+      }
+    },
+    {
+      "parent": {
+        "kind": "drain",
+        "level": 1000000,
+        "current": 729,
+        "anchor": 27
+      },
+      "child": {
+        "kind": "drain",
+        "level": 1000000,
+        "current": 728,
+        "anchor": 27
+      },
+      "parent_rank": {
+        "base": 729,
+        "exponent_level": 999999,
+        "offset": 1999998,
+        "expression": "729^(2^999999)+1999998"
+      },
+      "child_rank": {
+        "base": 728,
+        "exponent_level": 999999,
+        "offset": 1999998,
+        "expression": "728^(2^999999)+1999998"
+      },
+      "check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "continue",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 3,
+          "exact_drop_is_one": false
+        }
+      }
+    }
+  ],
+  "attained_maximal_path": {
+    "start": {
+      "kind": "resolve",
+      "level": 3,
+      "current": 2,
+      "anchor": null
+    },
+    "exact_rank": 261,
+    "edge_count": 261,
+    "every_exact_drop_is_one": true,
+    "first_states": [
+      {
+        "kind": "resolve",
+        "level": 3,
+        "current": 2,
+        "anchor": null
+      },
+      {
+        "kind": "drain",
+        "level": 3,
+        "current": 4,
+        "anchor": 2
+      },
+      {
+        "kind": "resolve",
+        "level": 2,
+        "current": 4,
+        "anchor": null
+      },
+      {
+        "kind": "drain",
+        "level": 2,
+        "current": 16,
+        "anchor": 4
+      },
+      {
+        "kind": "resolve",
+        "level": 1,
+        "current": 16,
+        "anchor": null
+      },
+      {
+        "kind": "drain",
+        "level": 1,
+        "current": 256,
+        "anchor": 16
+      },
+      {
+        "kind": "drain",
+        "level": 1,
+        "current": 255,
+        "anchor": 16
+      },
+      {
+        "kind": "drain",
+        "level": 1,
+        "current": 254,
+        "anchor": 16
+      }
+    ],
+    "last_states": [
+      {
+        "kind": "drain",
+        "level": 1,
+        "current": 4,
+        "anchor": 16
+      },
+      {
+        "kind": "drain",
+        "level": 1,
+        "current": 3,
+        "anchor": 16
+      },
+      {
+        "kind": "drain",
+        "level": 1,
+        "current": 2,
+        "anchor": 16
+      },
+      {
+        "kind": "drain",
+        "level": 1,
+        "current": 1,
+        "anchor": 16
+      },
+      {
+        "kind": "resolve",
+        "level": 0,
+        "current": 1,
+        "anchor": null
+      }
+    ]
+  },
+  "actual_phase_bounds": [
+    {
+      "phase": {
+        "start": 3,
+        "odd_run": 2,
+        "odd_coefficient": 1,
+        "even_run": 3,
+        "endpoint": 1,
+        "post_even_checkpoints": [
+          4,
+          2,
+          1
+        ],
+        "clipped_setup_checkpoint": 2,
+        "clipped_prefix_steps": 4,
+        "quadratic_cap": 9,
+        "facts": {
+          "input_decomposition": true,
+          "positive_odd_coefficient": true,
+          "at_least_one_even_step": true,
+          "halving_bound": true,
+          "odd_value_below_square": true,
+          "square_comparison": true,
+          "positive_endpoint": true,
+          "strict_quadratic_bound": true,
+          "every_post_even_checkpoint_bounded": true,
+          "clipped_checkpoint_bounded": true
+        },
+        "would_require_a_continuing_drain": false
+      },
+      "parent": {
+        "kind": "resolve",
+        "level": 3,
+        "current": 3,
+        "anchor": null
+      },
+      "child": {
+        "kind": "drain",
+        "level": 3,
+        "current": 2,
+        "anchor": 3
+      },
+      "edge_check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "setup",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 9,
+          "exact_drop_is_one": false
+        }
+      },
+      "parent_exact_rank": {
+        "base": 3,
+        "exponent_level": 3,
+        "offset": 5,
+        "expression": "3^(2^3)+5"
+      },
+      "child_exact_rank": {
+        "base": 2,
+        "exponent_level": 2,
+        "offset": 4,
+        "expression": "2^(2^2)+4"
+      }
+    },
+    {
+      "phase": {
+        "start": 7,
+        "odd_run": 3,
+        "odd_coefficient": 1,
+        "even_run": 1,
+        "endpoint": 13,
+        "post_even_checkpoints": [
+          13
+        ],
+        "clipped_setup_checkpoint": 13,
+        "clipped_prefix_steps": 4,
+        "quadratic_cap": 49,
+        "facts": {
+          "input_decomposition": true,
+          "positive_odd_coefficient": true,
+          "at_least_one_even_step": true,
+          "halving_bound": true,
+          "odd_value_below_square": true,
+          "square_comparison": true,
+          "positive_endpoint": true,
+          "strict_quadratic_bound": true,
+          "every_post_even_checkpoint_bounded": true,
+          "clipped_checkpoint_bounded": true
+        },
+        "would_require_a_continuing_drain": true
+      },
+      "parent": {
+        "kind": "resolve",
+        "level": 3,
+        "current": 7,
+        "anchor": null
+      },
+      "child": {
+        "kind": "drain",
+        "level": 3,
+        "current": 13,
+        "anchor": 7
+      },
+      "edge_check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "setup",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 49,
+          "exact_drop_is_one": false
+        }
+      },
+      "parent_exact_rank": {
+        "base": 7,
+        "exponent_level": 3,
+        "offset": 5,
+        "expression": "7^(2^3)+5"
+      },
+      "child_exact_rank": {
+        "base": 13,
+        "exponent_level": 2,
+        "offset": 4,
+        "expression": "13^(2^2)+4"
+      }
+    },
+    {
+      "phase": {
+        "start": 15,
+        "odd_run": 4,
+        "odd_coefficient": 1,
+        "even_run": 4,
+        "endpoint": 5,
+        "post_even_checkpoints": [
+          40,
+          20,
+          10,
+          5
+        ],
+        "clipped_setup_checkpoint": 10,
+        "clipped_prefix_steps": 7,
+        "quadratic_cap": 225,
+        "facts": {
+          "input_decomposition": true,
+          "positive_odd_coefficient": true,
+          "at_least_one_even_step": true,
+          "halving_bound": true,
+          "odd_value_below_square": true,
+          "square_comparison": true,
+          "positive_endpoint": true,
+          "strict_quadratic_bound": true,
+          "every_post_even_checkpoint_bounded": true,
+          "clipped_checkpoint_bounded": true
+        },
+        "would_require_a_continuing_drain": false
+      },
+      "parent": {
+        "kind": "resolve",
+        "level": 3,
+        "current": 15,
+        "anchor": null
+      },
+      "child": {
+        "kind": "drain",
+        "level": 3,
+        "current": 10,
+        "anchor": 15
+      },
+      "edge_check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "setup",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 225,
+          "exact_drop_is_one": false
+        }
+      },
+      "parent_exact_rank": {
+        "base": 15,
+        "exponent_level": 3,
+        "offset": 5,
+        "expression": "15^(2^3)+5"
+      },
+      "child_exact_rank": {
+        "base": 10,
+        "exponent_level": 2,
+        "offset": 4,
+        "expression": "10^(2^2)+4"
+      }
+    },
+    {
+      "phase": {
+        "start": 27,
+        "odd_run": 2,
+        "odd_coefficient": 7,
+        "even_run": 1,
+        "endpoint": 31,
+        "post_even_checkpoints": [
+          31
+        ],
+        "clipped_setup_checkpoint": 31,
+        "clipped_prefix_steps": 3,
+        "quadratic_cap": 729,
+        "facts": {
+          "input_decomposition": true,
+          "positive_odd_coefficient": true,
+          "at_least_one_even_step": true,
+          "halving_bound": true,
+          "odd_value_below_square": true,
+          "square_comparison": true,
+          "positive_endpoint": true,
+          "strict_quadratic_bound": true,
+          "every_post_even_checkpoint_bounded": true,
+          "clipped_checkpoint_bounded": true
+        },
+        "would_require_a_continuing_drain": true
+      },
+      "parent": {
+        "kind": "resolve",
+        "level": 3,
+        "current": 27,
+        "anchor": null
+      },
+      "child": {
+        "kind": "drain",
+        "level": 3,
+        "current": 31,
+        "anchor": 27
+      },
+      "edge_check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "setup",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 729,
+          "exact_drop_is_one": false
+        }
+      },
+      "parent_exact_rank": {
+        "base": 27,
+        "exponent_level": 3,
+        "offset": 5,
+        "expression": "27^(2^3)+5"
+      },
+      "child_exact_rank": {
+        "base": 31,
+        "exponent_level": 2,
+        "offset": 4,
+        "expression": "31^(2^2)+4"
+      }
+    },
+    {
+      "phase": {
+        "start": 31,
+        "odd_run": 5,
+        "odd_coefficient": 1,
+        "even_run": 1,
+        "endpoint": 121,
+        "post_even_checkpoints": [
+          121
+        ],
+        "clipped_setup_checkpoint": 121,
+        "clipped_prefix_steps": 6,
+        "quadratic_cap": 961,
+        "facts": {
+          "input_decomposition": true,
+          "positive_odd_coefficient": true,
+          "at_least_one_even_step": true,
+          "halving_bound": true,
+          "odd_value_below_square": true,
+          "square_comparison": true,
+          "positive_endpoint": true,
+          "strict_quadratic_bound": true,
+          "every_post_even_checkpoint_bounded": true,
+          "clipped_checkpoint_bounded": true
+        },
+        "would_require_a_continuing_drain": true
+      },
+      "parent": {
+        "kind": "resolve",
+        "level": 3,
+        "current": 31,
+        "anchor": null
+      },
+      "child": {
+        "kind": "drain",
+        "level": 3,
+        "current": 121,
+        "anchor": 31
+      },
+      "edge_check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "setup",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 961,
+          "exact_drop_is_one": false
+        }
+      },
+      "parent_exact_rank": {
+        "base": 31,
+        "exponent_level": 3,
+        "offset": 5,
+        "expression": "31^(2^3)+5"
+      },
+      "child_exact_rank": {
+        "base": 121,
+        "exponent_level": 2,
+        "offset": 4,
+        "expression": "121^(2^2)+4"
+      }
+    },
+    {
+      "phase": {
+        "start": 303,
+        "odd_run": 4,
+        "odd_coefficient": 19,
+        "even_run": 1,
+        "endpoint": 769,
+        "post_even_checkpoints": [
+          769
+        ],
+        "clipped_setup_checkpoint": 769,
+        "clipped_prefix_steps": 5,
+        "quadratic_cap": 91809,
+        "facts": {
+          "input_decomposition": true,
+          "positive_odd_coefficient": true,
+          "at_least_one_even_step": true,
+          "halving_bound": true,
+          "odd_value_below_square": true,
+          "square_comparison": true,
+          "positive_endpoint": true,
+          "strict_quadratic_bound": true,
+          "every_post_even_checkpoint_bounded": true,
+          "clipped_checkpoint_bounded": true
+        },
+        "would_require_a_continuing_drain": true
+      },
+      "parent": {
+        "kind": "resolve",
+        "level": 3,
+        "current": 303,
+        "anchor": null
+      },
+      "child": {
+        "kind": "drain",
+        "level": 3,
+        "current": 769,
+        "anchor": 303
+      },
+      "edge_check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "setup",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 91809,
+          "exact_drop_is_one": false
+        }
+      },
+      "parent_exact_rank": {
+        "base": 303,
+        "exponent_level": 3,
+        "offset": 5,
+        "expression": "303^(2^3)+5"
+      },
+      "child_exact_rank": {
+        "base": 769,
+        "exponent_level": 2,
+        "offset": 4,
+        "expression": "769^(2^2)+4"
+      }
+    },
+    {
+      "phase": {
+        "start": 1819,
+        "odd_run": 2,
+        "odd_coefficient": 455,
+        "even_run": 1,
+        "endpoint": 2047,
+        "post_even_checkpoints": [
+          2047
+        ],
+        "clipped_setup_checkpoint": 2047,
+        "clipped_prefix_steps": 3,
+        "quadratic_cap": 3308761,
+        "facts": {
+          "input_decomposition": true,
+          "positive_odd_coefficient": true,
+          "at_least_one_even_step": true,
+          "halving_bound": true,
+          "odd_value_below_square": true,
+          "square_comparison": true,
+          "positive_endpoint": true,
+          "strict_quadratic_bound": true,
+          "every_post_even_checkpoint_bounded": true,
+          "clipped_checkpoint_bounded": true
+        },
+        "would_require_a_continuing_drain": true
+      },
+      "parent": {
+        "kind": "resolve",
+        "level": 3,
+        "current": 1819,
+        "anchor": null
+      },
+      "child": {
+        "kind": "drain",
+        "level": 3,
+        "current": 2047,
+        "anchor": 1819
+      },
+      "edge_check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "setup",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 3308761,
+          "exact_drop_is_one": false
+        }
+      },
+      "parent_exact_rank": {
+        "base": 1819,
+        "exponent_level": 3,
+        "offset": 5,
+        "expression": "1819^(2^3)+5"
+      },
+      "child_exact_rank": {
+        "base": 2047,
+        "exponent_level": 2,
+        "offset": 4,
+        "expression": "2047^(2^2)+4"
+      }
+    },
+    {
+      "phase": {
+        "start": 305147,
+        "odd_run": 2,
+        "odd_coefficient": 76287,
+        "even_run": 1,
+        "endpoint": 343291,
+        "post_even_checkpoints": [
+          343291
+        ],
+        "clipped_setup_checkpoint": 343291,
+        "clipped_prefix_steps": 3,
+        "quadratic_cap": 93114691609,
+        "facts": {
+          "input_decomposition": true,
+          "positive_odd_coefficient": true,
+          "at_least_one_even_step": true,
+          "halving_bound": true,
+          "odd_value_below_square": true,
+          "square_comparison": true,
+          "positive_endpoint": true,
+          "strict_quadratic_bound": true,
+          "every_post_even_checkpoint_bounded": true,
+          "clipped_checkpoint_bounded": true
+        },
+        "would_require_a_continuing_drain": true
+      },
+      "parent": {
+        "kind": "resolve",
+        "level": 3,
+        "current": 305147,
+        "anchor": null
+      },
+      "child": {
+        "kind": "drain",
+        "level": 3,
+        "current": 343291,
+        "anchor": 305147
+      },
+      "edge_check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "setup",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 93114691609,
+          "exact_drop_is_one": false
+        }
+      },
+      "parent_exact_rank": {
+        "base": 305147,
+        "exponent_level": 3,
+        "offset": 5,
+        "expression": "305147^(2^3)+5"
+      },
+      "child_exact_rank": {
+        "base": 343291,
+        "exponent_level": 2,
+        "offset": 4,
+        "expression": "343291^(2^2)+4"
+      }
+    },
+    {
+      "phase": {
+        "start": 9223372036854775807,
+        "odd_run": 63,
+        "odd_coefficient": 1,
+        "even_run": 1,
+        "endpoint": 572280636715418747442974848213,
+        "post_even_checkpoints": [
+          572280636715418747442974848213
+        ],
+        "clipped_setup_checkpoint": 572280636715418747442974848213,
+        "clipped_prefix_steps": 64,
+        "quadratic_cap": 85070591730234615847396907784232501249,
+        "facts": {
+          "input_decomposition": true,
+          "positive_odd_coefficient": true,
+          "at_least_one_even_step": true,
+          "halving_bound": true,
+          "odd_value_below_square": true,
+          "square_comparison": true,
+          "positive_endpoint": true,
+          "strict_quadratic_bound": true,
+          "every_post_even_checkpoint_bounded": true,
+          "clipped_checkpoint_bounded": true
+        },
+        "would_require_a_continuing_drain": true
+      },
+      "parent": {
+        "kind": "resolve",
+        "level": 3,
+        "current": 9223372036854775807,
+        "anchor": null
+      },
+      "child": {
+        "kind": "drain",
+        "level": 3,
+        "current": 572280636715418747442974848213,
+        "anchor": 9223372036854775807
+      },
+      "edge_check": {
+        "accepted": true,
+        "reason": "the typed edge and both symbolic strict decreases are verified",
+        "proof": {
+          "rule": "setup",
+          "exact_margin_lower_bound": 1,
+          "upper_margin_lower_bound": 85070591730234615847396907784232501249,
+          "exact_drop_is_one": false
+        }
+      },
+      "parent_exact_rank": {
+        "base": 9223372036854775807,
+        "exponent_level": 3,
+        "offset": 5,
+        "expression": "9223372036854775807^(2^3)+5"
+      },
+      "child_exact_rank": {
+        "base": 572280636715418747442974848213,
+        "exponent_level": 2,
+        "offset": 4,
+        "expression": "572280636715418747442974848213^(2^2)+4"
+      }
+    }
+  ],
+  "unbounded_setup_negative_control": {
+    "parent": {
+      "kind": "resolve",
+      "level": 1,
+      "current": 3,
+      "anchor": null
+    },
+    "child": {
+      "kind": "drain",
+      "level": 1,
+      "current": 10,
+      "anchor": 3
+    },
+    "parent_exact_rank": 10,
+    "child_exact_rank": 10,
+    "bounded_checker": {
+      "accepted": false,
+      "reason": "setup violates the quadratic cap",
+      "proof": null
+    },
+    "reason": "This is a valid unbounded setup but violates the quadratic cap and does not decrease the bounded-model rank."
+  },
+  "formal_boundary": "The bounded/unbounded intrinsic rank theorems are formalized in formal_cycle8. The concrete Collatz phase-growth and clipped-setup inclusion are paper/integer-code results here."
+}

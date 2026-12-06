@@ -1,41 +1,43 @@
 # Research checkpoints
 
-Completed cycles: **1–7**. The current report and revised plan are up to
-date; the preceding consolidated cycle-6 report and plan are preserved.
-Read `CHECKPOINT_CYCLE7.md` for the latest verified milestone.
+Completed cycles: **1–8**. Read the current research report, revised plan,
+and `CHECKPOINT_CYCLE8.md`. Historical consolidated reports/plans through
+cycle7 are preserved alongside earlier component checkpoints.
 
-Totals: **138 Python test groups; 290 audited Lean public declarations**.
-Cycle7 adds20 test groups and31 declarations. Combined Python replays,
-formal rebuilds, source/result hashes, and independent reviews all passed.
+Totals: **150 Python test groups;355 audited Lean public declarations**.
+Cycle8 adds12 groups and65 declarations. Exact source/result hashes,
+combined replays, independent reviews, and formal audits passed.
 
-The current generalized terminal grammar uses arbitrary q>=4, h>=3, and
-exact affine cutoffs. Its complete recognizer has a5B pre-tail budget and
-full accepted length below6B, whereB is input bit length. It retains every
-previous public acceptance and adds the proved least new input305,147,
-at exact frozen tier4. The internal certificate theorem now handles
-normalized residue/cutoff classes from their least representative.
-Universal coverage and Collatz termination remain open.
+The ordinal distinction is now precise and kernel checked: the unchanged
+arbitrary-reset call abstraction has intrinsic heightomega²; its subrelation
+with setupy<=n² has exact natural ranks and intrinsic heightomega. Actual
+maximal phases and clipped setup points satisfy that bound by the separate
+arithmetic proof/checker. Full Python refinement remains unformalized.
 
-## Active cycle8 reservations
+The current public certificate selector uses generalized terminal ladders
+with an exact cutoff and a5B parser budget, retaining S_3. Its least new
+input relative to cycle6 is305,147. Neither the ranks nor the partial
+selector prove universal Collatz coverage.
 
-The current session is working in the sibling research workspace. Reserved:
+## Active cycle9 reservations
 
-- Exact intrinsic rank and height of the unchanged full typed dependency
-  graph with arbitrary positive setup resets: proposed heightomega².
-- Actual maximal-phase growth bound y<=n² and a bounded-setup graph with
-  an explicit, and potentially exact, natural-number rank.
-- Independent model comparison: arbitrary setup versus bounded setup,
-  plus the distinction from concrete Python execution and return events.
-- Kernel checking of exact intrinsic ranks and the bounded relation where
-  feasible, with new manifests and preserved prior modules.
+The active session is working in the sibling research workspace:
 
-These results are still being checked. They must not be confused with a
-proof-theoretic lower bound for Collatz or a universally successful tier.
-A continuation should inspect active work before duplicating it. Use an
-isolated worktree for genuinely concurrent edits.
+- `two_burst/`: allow at most two expanding-phase/alternating-tail bursts,
+  with exact final descent and a reviewed14B full-word recognition bound.
+- `two_burst_arithmetic/`: independent guards/parameter classes, concrete
+  strict gains, and precisely scoped reset-family complements.
+- `formal_cycle9/`: a conditional internal quadratic phase-bound theorem
+  from explicit closed-phase arithmetic identities, plus parser review.
 
-An hourly continuation is configured. Continue from verified milestones,
-preserve receipts, and commit/push completed reviews. Never force-push.
-Use the configured credential helper without inspecting its credential
-file or including credentials in artifacts. Keep the original-target,
-guard, reset, and independent-termination contracts explicit.
+The second burst may continue after the first tail fails the original
+input target. Do not assume the old exact minimum-tier theorem applies
+without a new proof. A raw even tail endpoint can still end this language.
+These new tasks are not yet part of the verified checkpoint.
+
+An hourly continuation is enabled. Inspect active reservations before
+starting duplicate work; use an isolated worktree for concurrent edits.
+Preserve earlier sources/receipts, never force-push, and use the configured
+credential helper without inspecting or copying its credential file.
+Commit and push completed, reviewed milestones. Universal coverage remains
+the principal open obligation.

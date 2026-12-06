@@ -1,0 +1,121 @@
+{
+  "scope": "exact ranks of explicitly distinguished dependency graphs; no Collatz coverage claim",
+  "formal_unrestricted_model": {
+    "resolver_rank": "omega*r",
+    "drain_rank": "omega*r+y at drain level r+1",
+    "anchor_does_not_bound_current": true,
+    "exact_height": "omega^2"
+  },
+  "cofinal_witness": {
+    "resolver": {
+      "kind": "resolve",
+      "level": 2,
+      "current": 159,
+      "anchor": null
+    },
+    "threshold": "omega + 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "child": {
+      "kind": "drain",
+      "level": 2,
+      "current": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001,
+      "anchor": 159
+    },
+    "child_rank": "omega + 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+    "unrestricted_edge": true,
+    "quadratic_setup_edge": false
+  },
+  "anchor_model_negative_control": {
+    "state": {
+      "kind": "drain",
+      "level": 1,
+      "current": 159,
+      "anchor": 159
+    },
+    "full_exact_rank": "159",
+    "anchor_clipped_exact_rank": "1",
+    "scope": "different relations, not contradictory rank formulas"
+  },
+  "quadratic_setup_exact_ranks": [
+    {
+      "level": 0,
+      "input": 2,
+      "exact_rank": 0,
+      "attained_path_length": 0,
+      "earlier_valid_upper_rank": 4
+    },
+    {
+      "level": 1,
+      "input": 2,
+      "exact_rank": 5,
+      "attained_path_length": 5,
+      "earlier_valid_upper_rank": 16
+    },
+    {
+      "level": 2,
+      "input": 2,
+      "exact_rank": 19,
+      "attained_path_length": 19,
+      "earlier_valid_upper_rank": 256
+    },
+    {
+      "level": 3,
+      "input": 2,
+      "exact_rank": 261,
+      "attained_path_length": 261,
+      "earlier_valid_upper_rank": 65536
+    },
+    {
+      "level": 1,
+      "input": 3,
+      "exact_rank": 10,
+      "attained_path_length": 10,
+      "earlier_valid_upper_rank": 36
+    },
+    {
+      "level": 2,
+      "input": 3,
+      "exact_rank": 84,
+      "attained_path_length": 84,
+      "earlier_valid_upper_rank": 1296
+    },
+    {
+      "level": 3,
+      "input": 1,
+      "exact_rank": 6,
+      "attained_path_length": 6,
+      "earlier_valid_upper_rank": 256
+    }
+  ],
+  "quadratic_setup_exact_height": "omega",
+  "generic_increasing_cap_formula": {
+    "resolver_level_zero": "0",
+    "resolver_positive_level": "g^r(n)+2r-1",
+    "drain_level_r_plus_one": "g^r(y)+2r, r>=0"
+  },
+  "uniform_numeric_truncation_controls": [
+    {
+      "uniform_setup_cap": 1,
+      "rank_of_level_two_resolver": 4,
+      "closed_formula": 4
+    },
+    {
+      "uniform_setup_cap": 2,
+      "rank_of_level_two_resolver": 6,
+      "closed_formula": 6
+    },
+    {
+      "uniform_setup_cap": 4,
+      "rank_of_level_two_resolver": 10,
+      "closed_formula": 10
+    },
+    {
+      "uniform_setup_cap": 8,
+      "rank_of_level_two_resolver": 18,
+      "closed_formula": 18
+    }
+  ],
+  "finite_truncations_do_not_establish_transfinite_exactness": true,
+  "formal_audit_receipt": "../formal_cycle8/verification_receipt.json",
+  "actual_phase_inclusion_source": "../bounded_call_ranks/RESULTS.md",
+  "six_test_groups_passed": true
+}

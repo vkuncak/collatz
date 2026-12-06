@@ -1,0 +1,6 @@
+{
+  "symbolic_edges": 4,
+  "actual_phase_examples": 9,
+  "maximal_path_edges": 261,
+  "output": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/bounded_call_ranks/results.json"
+}

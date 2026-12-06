@@ -1,0 +1,11 @@
+test_anchor_clipped_graph_is_a_different_model (collatz_ordinal.call_height.test_height.CallHeightTests.test_anchor_clipped_graph_is_a_different_model) ... ok
+test_full_drain_rank_satisfies_exact_successor_recurrence (collatz_ordinal.call_height.test_height.CallHeightTests.test_full_drain_rank_satisfies_exact_successor_recurrence) ... ok
+test_numeric_truncations_do_not_establish_transfinite_height (collatz_ordinal.call_height.test_height.CallHeightTests.test_numeric_truncations_do_not_establish_transfinite_height) ... ok
+test_quadratic_exact_ranks_and_attained_maximal_paths (collatz_ordinal.call_height.test_height.CallHeightTests.test_quadratic_exact_ranks_and_attained_maximal_paths) ... ok
+test_resolver_rank_has_constructive_unbounded_cofinal_witnesses (collatz_ordinal.call_height.test_height.CallHeightTests.test_resolver_rank_has_constructive_unbounded_cofinal_witnesses) ... ok
+test_strictly_increasing_caps_exact_against_successor_oracle (collatz_ordinal.call_height.test_height.CallHeightTests.test_strictly_increasing_caps_exact_against_successor_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.027s
+
+OK

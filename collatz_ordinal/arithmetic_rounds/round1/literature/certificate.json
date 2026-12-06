@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "arithmetic": "exact integers and fractions only; no floating point",
+  "script_sha256": "52e7222e00f153ead167f31fc0f80863fe9f5d1bdf9dee1396bc27dc8558c349",
+  "inverse_controls": {
+    "words": 4094,
+    "general_cofactor_instances": 85974,
+    "general_cofactor_integral_instances_replayed": 1806,
+    "general_cofactor_necessity_budget_instances": 825,
+    "max_word_length": 11,
+    "general_K_range": [
+      1,
+      7
+    ],
+    "L_values_per_t": "t,t+1,t+2"
+  },
+  "auxiliary_controls": {
+    "all_odd_prefix_steps": 2080,
+    "uniform_family_multiplier_interval": "7/8 < 2^22/3^14 < 8/9",
+    "ess_uniform_height_counterexamples": [
+      {
+        "T": 1,
+        "height_numerator_bits": 2
+      },
+      {
+        "T": 10,
+        "height_numerator_bits": 11
+      },
+      {
+        "T": 100,
+        "height_numerator_bits": 101
+      },
+      {
+        "T": 1000,
+        "height_numerator_bits": 1001
+      }
+    ]
+  }
+}

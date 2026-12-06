@@ -1,0 +1,15 @@
+{
+  "scope": "Small exact arithmetic checks; theorem proofs are in NOTE.md.",
+  "shadowing_cases": 272,
+  "uniform_transfer_lifts": 55,
+  "cycle_checks": {
+    "period_words_checked": 510,
+    "positive_centers": 397,
+    "negative_centers": 105,
+    "zero_words": 8,
+    "blocking_negative_phases": 51
+  },
+  "eventual_cycle_decisions": 4,
+  "defect_exit_checks": 441,
+  "reset_lifts": 90
+}

@@ -1,0 +1,72 @@
+{
+  "baseline_commit": "81238f7aa16df516d59e3ba9b572fc840c5093a7",
+  "date": "2026-12-06",
+  "files": {
+    ".gitignore": {
+      "bytes": 14,
+      "sha256": "8aa5efb7d6e0df77f24b80fd2a9a48b4b37f79719bf85ba6bf0d2935d7eb97f7"
+    },
+    "REPORT.md": {
+      "bytes": 17325,
+      "sha256": "492558a8414a9b0a3bc2a2fc136feff6ab81daaaff131a4f23b6cf95863ddfce"
+    },
+    "centers/NOTE.md": {
+      "bytes": 14533,
+      "sha256": "3308d4d11f42d25f960f1550c5d83fbf2870377f177d1005119666a20ca790bb"
+    },
+    "centers/check_centers.py": {
+      "bytes": 9222,
+      "sha256": "064995bd87c6b262a4fb0a7dbe78fc8c67a15fa64acf78af9482afd95572c94f"
+    },
+    "centers/checks.json": {
+      "bytes": 392,
+      "sha256": "912e8fa86c8660f250118d028e16942d0162b77f3d0e157ee6f765db0aeb65d5"
+    },
+    "conjugacy/NOTE.md": {
+      "bytes": 20459,
+      "sha256": "b701a67cdd0ed908d4e2ad99ecc5435d5cc4689a53bb5a50eef7cb70cefd9a2f"
+    },
+    "conjugacy/check_conjugacy.py": {
+      "bytes": 10401,
+      "sha256": "d5fa12854133f722c312e15f29da04bf9306552fb79a1199d0ff2c4801f8c127"
+    },
+    "conjugacy/checks.json": {
+      "bytes": 2590,
+      "sha256": "8a3242c58eca39060084c38d128a4e9cef8884610d0562dd76b7ac0b756870e1"
+    },
+    "independent_verification.json": {
+      "bytes": 911,
+      "sha256": "32d814adb9433c0fac280722bbfdd82c7297477d75de7d68bd08eccd6f79319f"
+    },
+    "proof_review.json": {
+      "bytes": 1477,
+      "sha256": "3fdea11b0dd195897c57f060e3f3e700ae96687b53702bd5d3486ae1c231c0d1"
+    },
+    "provenance.json": {
+      "bytes": 2466,
+      "sha256": "1818680e4c498e61555dbff429eb7ac4e4114d9a6169e460ccea1cb2d97dff7d"
+    },
+    "rational_dynamics/REPORT.md": {
+      "bytes": 17761,
+      "sha256": "09e6bccace47633ecd769ee8025a0329124e65ecce3e0c48ebf9dcadb7294702"
+    },
+    "rational_dynamics/check_rational_dynamics.py": {
+      "bytes": 7457,
+      "sha256": "b531b0a57bcf3bc92b9d82e2b0758f3aee13d3fa8449bf63a4a05a744d83078c"
+    },
+    "rational_dynamics/file_manifest.json": {
+      "bytes": 396,
+      "sha256": "3d21908359660c77b97dbb66dd7fc91d52ed6bd1522260db3526c79b24dc6c30"
+    },
+    "rational_dynamics/verification.json": {
+      "bytes": 46006,
+      "sha256": "f784e65969d58475d5a2c407df643f40600d59f813fd215ac244a9803c7f53cf"
+    },
+    "verify_independent.py": {
+      "bytes": 7105,
+      "sha256": "d8c9cc4e2fd674f4390240f35e16275b5015b5374fce66ebff3c5bdd633f00ef"
+    }
+  },
+  "schema": 1,
+  "scope": "All versioned files of this new component except the manifest itself. Prior research components are unchanged."
+}

@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "arithmetic": "exact integer and Fraction only; no floating point",
+  "rational_code_count": 1703,
+  "inverse_series_modulus_bits": 64,
+  "positive_integer_denominator_three_checks": 1024,
+  "positive_integer_images_among_a_over_3_minus1000_to1000": 40,
+  "total_rational_generator_indices_checked": 6667,
+  "generator_examples": [
+    {
+      "b": 1,
+      "G_b": "1",
+      "first_hit_one": 0
+    },
+    {
+      "b": 2,
+      "G_b": "2",
+      "first_hit_one": 1
+    },
+    {
+      "b": 5,
+      "G_b": "7/3",
+      "first_hit_one": 3
+    },
+    {
+      "b": 7,
+      "G_b": "11/9",
+      "first_hit_one": 4
+    },
+    {
+      "b": 11,
+      "G_b": "13/27",
+      "first_hit_one": 5
+    },
+    {
+      "b": 13,
+      "G_b": "5",
+      "first_hit_one": 4
+    },
+    {
+      "b": 19,
+      "G_b": "-1/81",
+      "first_hit_one": 6
+    },
+    {
+      "b": 23,
+      "G_b": "3",
+      "first_hit_one": 5
+    },
+    {
+      "b": 1595,
+      "G_b": "7",
+      "first_hit_one": 11
+    }
+  ],
+  "ternary_denominator_clearing_traces": 4088,
+  "maximum_clearing_steps_in_checks": 28,
+  "integer_examples": [
+    {
+      "n": 1,
+      "first_hit_one": 0,
+      "Q_n": "-1/3"
+    },
+    {
+      "n": 2,
+      "first_hit_one": 1,
+      "Q_n": "-2/3"
+    },
+    {
+      "n": 3,
+      "first_hit_one": 5,
+      "Q_n": "-23/3"
+    },
+    {
+      "n": 7,
+      "first_hit_one": 11,
+      "Q_n": "-1595/3"
+    },
+    {
+      "n": 27,
+      "first_hit_one": 70,
+      "Q_n": "-946891009738223808271/3"
+    },
+    {
+      "n": 703,
+      "first_hit_one": 108,
+      "Q_n": "-253028647363828104650056810726339/3"
+    }
+  ],
+  "rational_cycle_example": {
+    "parity_code": "-1/5",
+    "Phi": "5/7",
+    "cycle": [
+      "5/7",
+      "11/7",
+      "20/7",
+      "10/7"
+    ]
+  },
+  "convergent_extension_word_checks": 2046,
+  "maximum_word_length": 10,
+  "largest_even_tail": 19683,
+  "largest_constructed_start_bits": 19678,
+  "extension_examples": [
+    {
+      "prefix": "1",
+      "n": "5",
+      "tail_even_steps": 3,
+      "total_steps": 4
+    },
+    {
+      "prefix": "11",
+      "n": "227",
+      "tail_even_steps": 9,
+      "total_steps": 11
+    },
+    {
+      "prefix": "110",
+      "n": "227",
+      "tail_even_steps": 8,
+      "total_steps": 11
+    },
+    {
+      "prefix": "1110",
+      "n": "151",
+      "tail_even_steps": 8,
+      "total_steps": 12
+    },
+    {
+      "prefix": "11010",
+      "n": "75",
+      "tail_even_steps": 6,
+      "total_steps": 11
+    }
+  ],
+  "scope": "finite checks of proved identities; no universal Collatz or rational-periodicity proof"
+}

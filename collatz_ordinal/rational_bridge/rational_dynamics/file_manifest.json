@@ -1,0 +1,14 @@
+{
+  "REPORT.md": {
+    "bytes": 17761,
+    "sha256": "09e6bccace47633ecd769ee8025a0329124e65ecce3e0c48ebf9dcadb7294702"
+  },
+  "check_rational_dynamics.py": {
+    "bytes": 7457,
+    "sha256": "b531b0a57bcf3bc92b9d82e2b0758f3aee13d3fa8449bf63a4a05a744d83078c"
+  },
+  "verification.json": {
+    "bytes": 46006,
+    "sha256": "f784e65969d58475d5a2c407df643f40600d59f813fd215ac244a9803c7f53cf"
+  }
+}

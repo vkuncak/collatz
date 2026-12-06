@@ -1,0 +1,40 @@
+'CollatzOrdinal.finiteQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.finiteRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.finiteDivision_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.HasFiniteRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.finiteRemainder_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.sameRemainder_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.progression_hasFiniteRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.finiteRemainder_dyadic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.eligibleResidueClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.mem_eligibleResidueClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.eligibleResidueClass_subset_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.eligibleResidueClass_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.leastEligibleResidue_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.leastEligibleResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.leastEligibleResidue_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.leastEligibleResidue_mem_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.leastEligibleResidue_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.leastEligibleResidue_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.eligibleDyadicClass_iff_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.eligibleDyadicClass_guarded_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.eligibleDyadicClass_affine_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.eligibleDyadicClass_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.eligibleDyadicClass_descent_of_representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzOrdinal.ValidDyadicCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.validDyadicCertificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.finite_add_lt_iff_right_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.finiteQuotient_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.affineStrictCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.affineStrictCutoff_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.affine_threshold_iff_exact_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.affine_exact_cutoff_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Representation audit passed for 31 roots with the documented bootstrap cuts. Excluded [Nat,
+ Int,
+ Rat,
+ List,
+ Fin,
+ Quotient,
+ ConLeche.SetTheory.vnat].

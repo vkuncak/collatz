@@ -1,7 +1,7 @@
-# Collatz from the viewpoint of ordinals: research through cycle 6
+# Collatz from the viewpoint of ordinals: research through cycle 7
 
 Date: 6 December 2026. This report consolidates the executed research in
-cycles 1–6. Previous reports, source files, and execution receipts remain
+cycles 1–7. Previous reports, source files, and execution receipts remain
 available. Statements below distinguish paper proofs, executable checks,
 and kernel-checked internal theorems.
 
@@ -23,12 +23,14 @@ arbitrarily high levels, while an explicit reset family remains outside
 that grammar. These distinctions are part of the results, not omitted
 premises.
 
-The newest arithmetic improvement replaces a conservative terminal-run
-threshold of 59 by the sharp threshold 3. Its proof uses a complete audit
-of the finite source bank and a two-way parity-prefix incompatibility
-argument. It yields the least new grammar input outside the retained
-level-three selector, 23,379,963, with exact minimum level five, and a
-rigorously quantified density gain. [Cycle-6 arithmetic proof](collatz_ordinal/sharpened_families/RESULTS.md)
+The newest arithmetic improvement permits an arbitrary contracting
+terminal ladder with an exact original-target cutoff. Its complete
+recognizer has a proved input-size bound: every accepted word has fewer
+than six times the input's bit length in shortcut steps. The least newly
+covered input relative to the preceding public selector is 305,147,
+certified at exact frozen tier four. The new internal certificate theorem
+also connects normalized residue/cutoff classes to class-wide descent.
+[Cycle-7 arithmetic and parser proof](collatz_ordinal/terminal_ladders/REPORT.md)
 
 ## 1. Conventions and the four obligations
 
@@ -318,6 +320,127 @@ a density theorem. The separate integrated S_3 machine replay recorded
 10,226 events across 34 schedules, with 30 runs reaching one and four
 explicit gaps. [Cycle-4 evidence](CHECKPOINT_CYCLE4.md)
 
+## 6A. General terminal ladders and a logarithmic witness bound
+
+Cycle 7 removes the sufficient amplitude restriction and the choice q=2h.
+The new words are
+
+\[
+W=\left(\prod_i1^{a_i}0\right)1^h0(10)^q,
+\qquad a_i\ge2,\quad h\ge3,\quad q\ge4.
+\]
+
+Their affine map is (An+b)/2^k. If D=2^k-A>0, its exact cutoff is
+
+\[
+L=\max(2,\lfloor b/D\rfloor+1).
+\]
+
+Every eligible member of the exact residue class above this cutoff has
+strict descent below its original input. This is the maximal descending
+tail of that class; a noncontracting word has no positive descent. The
+compressed constructor and an independent flat constructor agree on the
+word, residue, cutoff, least member, and affine summary.
+
+### A bound follows from the syntax and actual descent
+
+Let m=t+1 count all expanding phases, including the terminal h phase.
+Let s be their odd-step total and ell=s+m their total length. Put
+Lambda=3^s/2^(s+m). The positive affine offsets imply that the tail entry
+u exceeds Lambda*n. Its guard is u=1+4^q b with b>=1, so the endpoint is
+z=1+3^q b. If z<n, then
+
+\[
+\Lambda<(4/3)^q,\qquad 3^q<n.
+\]
+
+Each phase satisfies lambda_a^3>= (9/8)^(a+1). Thus
+(9/8)^ell<(4/3)^(3q). The exact comparison 3^12>2^19 yields, for
+B=bitlength(n),
+
+\[
+2\ell<15q,\qquad19q<12B,
+\qquad\boxed{\ell<5B},\qquad\boxed{k=\ell+2q<6B}.
+\]
+
+The phase count also gives t+1<2B. These are bounds on this specified
+language, not universal Collatz bounds.
+
+The parser spends a fixed 5B budget on expanding phases. At a possible
+tail entry it computes q_max=floor(v_2(u-1)/2), the largest compatible
+number of 10 pairs, and tests its exact endpoint against n. The endpoints
+decrease with q, so this maximal-tail test is complete for every compatible
+shorter tail. A positive tail marks an odd-run-one delimiter, which cannot
+be skipped as another permitted preliminary phase. Every continuing
+iteration consumes at least three budget units; recognition is total on
+all inputs and complete on the admitted language.
+
+### Exact tiers and preservation
+
+The complete frozen-base exclusion uses h>=3, q>=4, and the parity
+patterns, so it survives removal of the old multiplier budget. Hereditary
+success now follows from the actual final inequality: an endpoint below
+the first input is below every expanding-prefix checkpoint. The source
+induction retains the original target and proves exact minimum tier t+1
+on the entire cutoff class.
+
+Every cycle-6 class is included with q=2h. The new public selector retains
+the same S_3 fallback, so its entire accepted set contains the preceding
+public accepted set. For this extended language the exact least newly
+covered input is
+
+\[
+\boxed{305{,}147},\qquad
+\mathbf a=(2,2,2),\quad h=4,\quad q=5.
+\]
+
+Its expanding checkpoints are 343291, 386203, 434479, and 1099777. The
+five known-source endpoints are 824833, 618625, 463969, 347977, and
+260983. The first four source endpoints remain above the original
+305147; the fifth closes it. The full certificate uses 24 shortcut steps
+and has exact tier four. Its maximal tail is only five pairs, so the
+previous requirement of eight pairs fails.
+
+Minimality follows from checking 7,582 contracting parameter classes
+with q=4,...,11 and excluding all q>=12 by n>3^q>=531441. Independent
+composition counts confirm the enumerated classes. The raw language's
+least member is 303, already accepted at tier one.
+[Independent minimum proof](collatz_ordinal/terminal_ladder_arithmetic/RESULTS.md)
+
+### Density with nested cylinders and cutoff exceptions
+
+For a fixed preliminary list and final h, all longer-tail cylinders are
+nested inside the first contracting one. The exact cutoff removes only
+finitely many points from that group's cylinder. The union of all such
+finite exceptions is not assumed negligible: the uniform no-00 prefix
+bound proves its upper natural density is zero.
+
+Counting the resulting disjoint groups gives rigorous rational intervals
+around the following scoped quantities:
+
+| Quantity | Natural density, rounded |
+|---|---:|
+| Entire generalized raw grammar | 0.0004513453034365605 |
+| Its accepted portion outside S_3 | 9.069968726582341e-7 |
+| Gain over the full cycle-6 public selector | 8.723272568591133e-7 |
+
+The sums use ordered compositions and a proved generating-function tail;
+they do not sample positive inputs. No density of S_3 itself is needed.
+Density-zero cutoff exceptions are not thereby declared resolved.
+[Exact density proof and intervals](collatz_ordinal/terminal_ladders/DENSITY.md)
+
+The raw reset-family complement also survives, with a fresh proof. If
+n_j=(2^(6j+2)-13)/9, even the maximal compatible tail after its first two
+phases satisfies
+
+\[
+z>\frac19(6561/16)^j>\frac49\,64^j>n_j.
+\]
+
+This remains an original-target failure even when four or more tail
+sources are available. The old failure of q=2h alone would not have
+established this result after that restriction was removed.
+
 ## 7. What is actually kernel checked
 
 The formal developments use the pinned Jech companion and Lean 4.36.0.
@@ -327,8 +450,8 @@ hypothesis. The reported kernel axioms are propext, Classical.choice,
 and Quot.sound. The documented upstream bootstrap boundary remains part
 of the assumptions. These facts are recorded in each receipt.
 
-Through cycle 6 there are 259 audited public declarations: 205 theorems
-and 54 definitions. Important interfaces now include:
+Through cycle 7 there are 290 audited public declarations: 229 theorems
+and 61 definitions. Important interfaces now include:
 
 - Internal terminating-basin rank and height exactly omega; conditional
   checkpoint transfer; finite arithmetic and affine composition soundness.
@@ -342,14 +465,25 @@ and 54 definitions. Important interfaces now include:
 - An actual internal total rank graph on typed resolve/drain invocations
   into omega squared, an internal dependency graph containing all four
   call schemes, and well-foundedness of that graph.
+- Normalized internal quotient/remainder, the least eligible member of a
+  residue/cutoff class, and equality of that class with its dyadic
+  progression. A valid finite certificate checked at that least member
+  proves actual nonzero finite descent for every class member.
+- The exact affine cutoff: if D=A+delta with delta positive and Dx=An+b,
+  then x<n exactly when succ(quotient(delta,b))<=n. This is the internal
+  subtraction-free version of floor(b/(D-A))+1.
 
 The last graph permits arbitrary positive setup resets and even unused
 drain states. This structural overapproximation strengthens its
 independence from arithmetic coverage. It does not identify every
-concrete Python transition with an internal edge. The exact executable
-residue representation and complete checker acceptance predicate also
-remain to be formally refined. [Cycle-5 guard theorem](collatz_ordinal/formal_cycle5/FORMAL_RESULTS_CYCLE5.md)
+concrete Python transition with an internal edge. The cycle-7 mathematical
+certificate predicate now uses normalized residue/cutoff data, but the
+Python serialization, compressed compiler, parser, and checker are not
+yet refined to it. The least representative is choice-defined using
+internal leastness; executable extraction is not claimed.
+[Cycle-5 guard theorem](collatz_ordinal/formal_cycle5/FORMAL_RESULTS_CYCLE5.md)
 [Cycle-6 graph theorem](collatz_ordinal/formal_cycle6/FORMAL_RESULTS_CYCLE6.md)
+[Cycle-7 certificate theorem](collatz_ordinal/formal_cycle7/FORMAL_RESULTS_CYCLE7.md)
 
 ## 8. Ordinal interpretation and barriers that remain in force
 
@@ -371,10 +505,11 @@ Several negative results prevent reintroducing a missing premise:
   segment on which all these features agree. A rank depending only on
   those features cannot decrease at every shortcut step. This does not
   exclude history-dependent or checkpoint-based ranks.
-- The reset family n_j=(2^(6j+2)-13)/9 remains outside the sharpened raw
-  grammar for every j>=1. Its candidate tail has valuation
-  2+v_2(3j-1), below the required 4(6j-1). Some members are accepted by
-  S_3; family nonmembership is not evidence of divergence.
+- The reset family n_j=(2^(6j+2)-13)/9 remains outside both the sharpened
+  and generalized raw grammars for every j>=1. In the newer grammar its
+  maximal terminal tail still remains above the original input, as
+  proved in Section 6A. Some members are accepted by S_3; family
+  nonmembership is not evidence of divergence.
 
 The earlier proofs and their precise hypotheses are preserved in the
 [cycle-3 report](Collatz_Ordinal_Cycle3_Report.md) and component reports.
@@ -390,20 +525,21 @@ No claim of priority in the research literature is made.
 | 4 | 25 | 42 |
 | 5 | 13 | 22 |
 | 6 | 14 | 40 |
-| Total | 118 | 259 |
+| 7 | 20 | 31 |
+| Total | 138 | 290 |
 
 Every completed cycle has exact commands, execution logs, source/result
-hashes, and its own formal receipt. The cycle-6 replay preserved the
-previous recorded Python artifacts; its formal replay preserved all 65
-hashes recorded by formal cycles 1–5. Reproduction instructions are in
+hashes, and its own formal receipt. The cycle-7 replay preserved the
+previous recorded Python artifacts; its formal replay preserved all 79
+hashes recorded by formal cycles 1–6. Reproduction instructions are in
 [README.md](README.md). Tests support the implementations; parameter-wide
 claims rely on the written proofs and, where specified, the Lean kernel.
 
-The next planned arithmetic step is to replace the fixed tail length 2h
-by an independently justified variable terminal ladder, using actual
-original-target descent and a proved input-size bound. The next formal
-step connects normalized dyadic residue/cutoff data to the already
-checked progression interface. Both are scoped advances; the principal
-open obligation remains universal coverage or another independently
-justified global progress theorem. The complete revised priorities and
+The next ordinal step distinguishes the exact intrinsic height of the
+unbounded-reset abstraction from the rank needed when actual phase-growth
+bounds are imposed. The next coverage step must move beyond a terminal
+ladder that fails to close its original target. Concrete checker/compiler
+refinement also remains open. These are scoped advances; the principal
+missing theorem is still universal coverage or another independently
+justified global progress argument. The complete revised priorities and
 acceptance criteria are in [the revised plan](Collatz_Ordinal_Revised_Plan.md).

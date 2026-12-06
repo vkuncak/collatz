@@ -1,0 +1,12 @@
+test_actual_guards_full_replay_and_input_derived_bounds (collatz_ordinal.terminal_ladder_arithmetic.test_arithmetic.TerminalArithmeticTests.test_actual_guards_full_replay_and_input_derived_bounds) ... ok
+test_fresh_reset_obstruction_for_arbitrarily_long_admissible_tails (collatz_ordinal.terminal_ladder_arithmetic.test_arithmetic.TerminalArithmeticTests.test_fresh_reset_obstruction_for_arbitrarily_long_admissible_tails) ... ok
+test_global_grammar_minima_and_new_public_acceptance (collatz_ordinal.terminal_ladder_arithmetic.test_arithmetic.TerminalArithmeticTests.test_global_grammar_minima_and_new_public_acceptance) ... ok
+test_independent_flat_and_compressed_certificates_agree (collatz_ordinal.terminal_ladder_arithmetic.test_arithmetic.TerminalArithmeticTests.test_independent_flat_and_compressed_certificates_agree) ... ok
+test_maximal_tail_parser_and_exact_frozen_tier (collatz_ordinal.terminal_ladder_arithmetic.test_arithmetic.TerminalArithmeticTests.test_maximal_tail_parser_and_exact_frozen_tier) ... ok
+test_original_target_is_not_a_local_source_target (collatz_ordinal.terminal_ladder_arithmetic.test_arithmetic.TerminalArithmeticTests.test_original_target_is_not_a_local_source_target) ... ok
+test_parameter_enumeration_against_ordered_composition_counts (collatz_ordinal.terminal_ladder_arithmetic.test_arithmetic.TerminalArithmeticTests.test_parameter_enumeration_against_ordered_composition_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.495s
+
+OK

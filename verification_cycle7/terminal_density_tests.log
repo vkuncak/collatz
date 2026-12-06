@@ -1,0 +1,11 @@
+test_canonical_groups_are_prefix_free_and_larger_tails_are_nested (collatz_ordinal.terminal_ladders.test_density.TerminalDensityTests.test_canonical_groups_are_prefix_free_and_larger_tails_are_nested) ... ok
+test_composition_formula_and_finite_density_against_explicit_groups (collatz_ordinal.terminal_ladders.test_density.TerminalDensityTests.test_composition_formula_and_finite_density_against_explicit_groups) ... ok
+test_intervals_outward_rounding_and_gain_over_cycle_six (collatz_ordinal.terminal_ladders.test_density.TerminalDensityTests.test_intervals_outward_rounding_and_gain_over_cycle_six) ... ok
+test_minimal_tail_exact_comparison_and_independent_bounds (collatz_ordinal.terminal_ladders.test_density.TerminalDensityTests.test_minimal_tail_exact_comparison_and_independent_bounds) ... ok
+test_previous_grammar_containment_and_small_tail_scope (collatz_ordinal.terminal_ladders.test_density.TerminalDensityTests.test_previous_grammar_containment_and_small_tail_scope) ... ok
+test_weight_generating_function_and_rational_tail (collatz_ordinal.terminal_ladders.test_density.TerminalDensityTests.test_weight_generating_function_and_rational_tail) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.175s
+
+OK

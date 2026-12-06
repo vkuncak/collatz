@@ -1,45 +1,41 @@
 # Research checkpoints
 
-Completed cycles: **1–6**. Read the current consolidated
-`Collatz_Ordinal_Research_Report.md`, `Collatz_Ordinal_Revised_Plan.md`, and
-`CHECKPOINT_CYCLE6.md`. The report and plan now replace the old cycle-3
-overview; historical files remain preserved.
+Completed cycles: **1–7**. The current report and revised plan are up to
+date; the preceding consolidated cycle-6 report and plan are preserved.
+Read `CHECKPOINT_CYCLE7.md` for the latest verified milestone.
 
-Current totals are **118 Python test groups** and **259 audited Lean public
-declarations**. The cycle-6 combined replay passed 14 new groups and both
-experiment jobs. Independent reviews cover its finite-bank separation,
-parser bound, exact density accounting, and minimum-input parameter proof.
-The formal component adds the actual internal ranked dependency graph.
+Totals: **138 Python test groups; 290 audited Lean public declarations**.
+Cycle7 adds20 test groups and31 declarations. Combined Python replays,
+formal rebuilds, source/result hashes, and independent reviews all passed.
 
-The hierarchy remains strictly incomplete at every finite level. The sharp
-adaptive grammar has h>=3, exact minimum tier t+1, a finite input-derived
-parser, and an S_3 fallback. Its least new grammar input outside S_3 is
-23,379,963. Universal coverage and Collatz termination remain open.
+The current generalized terminal grammar uses arbitrary q>=4, h>=3, and
+exact affine cutoffs. Its complete recognizer has a5B pre-tail budget and
+full accepted length below6B, whereB is input bit length. It retains every
+previous public acceptance and adds the proved least new input305,147,
+at exact frozen tier4. The internal certificate theorem now handles
+normalized residue/cutoff classes from their least representative.
+Universal coverage and Collatz termination remain open.
 
-## Active cycle 7 reservations
+## Active cycle8 reservations
 
-The current session is working in the sibling research workspace. These
-scoped tasks are reserved until its next checkpoint:
+The current session is working in the sibling research workspace. Reserved:
 
-- General terminal ladders with arbitrary q>=4 and exact affine cutoff,
-  removing the conservative q=2h condition and multiplier budget.
-- A complete recognizer for this larger language using a proved 5*bitlength(n)
-  pre-tail budget; accepted full words have length below6*bitlength(n).
-- Exact coverage accounting for nested tail cylinders and cutoff exceptions.
-- A finite parameter proof of the least new language input outside S_3 and
-  a fresh all-index reset obstruction for the larger language.
-- Internal normalized residue/cutoff representation and its bridge to the
-  already-checked dyadic progression theorem.
+- Exact intrinsic rank and height of the unchanged full typed dependency
+  graph with arbitrary positive setup resets: proposed heightomega².
+- Actual maximal-phase growth bound y<=n² and a bounded-setup graph with
+  an explicit, and potentially exact, natural-number rank.
+- Independent model comparison: arbitrary setup versus bounded setup,
+  plus the distinction from concrete Python execution and return events.
+- Kernel checking of exact intrinsic ranks and the bounded relation where
+  feasible, with new manifests and preserved prior modules.
 
-These tasks are in progress, not yet part of the verified checkpoint. A
-continuation should inspect current work before duplicating them. Use
-isolated worktrees if genuinely concurrent edits are needed.
+These results are still being checked. They must not be confused with a
+proof-theoretic lower bound for Collatz or a universally successful tier.
+A continuation should inspect active work before duplicating it. Use an
+isolated worktree for genuinely concurrent edits.
 
-An hourly continuation task is configured. Continue from verified results,
-preserve earlier receipts, and commit and push reviewed milestones. Never
-force-push. Use the configured credential helper without reading or copying
-its credential file into any source artifact.
-
-A decreasing proof dependency rank and a total partial selector do not
-supply universal coverage. Keep original-target descent, exact guards,
-reset control, and independent termination explicit in every extension.
+An hourly continuation is configured. Continue from verified milestones,
+preserve receipts, and commit/push completed reviews. Never force-push.
+Use the configured credential helper without inspecting its credential
+file or including credentials in artifacts. Keep the original-target,
+guard, reset, and independent-termination contracts explicit.

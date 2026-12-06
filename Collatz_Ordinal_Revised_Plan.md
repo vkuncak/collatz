@@ -1,9 +1,9 @@
-# Collatz and ordinals: revised plan after cycle 6
+# Collatz and ordinals: revised plan after cycle 7
 
 Date: 6 December 2026. The operative goal remains a sound universal
 progress argument for Collatz. The plan now builds on an independently
 total recursive certificate hierarchy, a sharp adaptive grammar, and an
-internal well-founded call graph. Earlier plans are preserved as history.
+internal well-founded call graph and exact residue/cutoff certificate interface. Earlier plans are preserved as history.
 
 ## 1. Governing decision
 
@@ -43,9 +43,10 @@ Success on a class never upgrades its complement to a theorem.
    finite tier. Their union equals the first-descent set, without a
    universal membership theorem.
 3. Variable preliminary odd-run lists followed by a terminal contracting
-   ladder have exact minimum tier t+1. The terminal threshold is now the
-   sharp h>=3. An input-derived precision bound makes recognition total;
-   the public wrapper retains all S_3 acceptances.
+   ladder have exact minimum tier t+1. The sharp terminal threshold is
+   h>=3. Cycle 7 permits arbitrary q>=4 with an exact affine cutoff; its
+   complete parser has pre-tail budget5B and full accepted length below6B,
+   where B is the input bit length. The wrapper retains all prior successes.
 4. Exact combinatorial counting proves natural-density statements for
    these grammars and an exact finite rational gain over the previous
    public selector. A finite parameter proof gives the least new grammar
@@ -53,67 +54,77 @@ Success on a class never upgrades its complement to a theorem.
 5. Internal Lean developments construct actual finite-word coefficient
    graphs, transfer representative guards to dyadic progressions, and
    prove a total internal call-rank graph below omega squared and the
-   well-foundedness of its dependency graph.
+   well-foundedness of its dependency graph. Normalized residue/cutoff
+   classes now have a least representative and a full internal mathematical
+   certificate soundness theorem, including the exact affine cutoff.
 
 The full statements and verification counts are in
 [the research report](Collatz_Ordinal_Research_Report.md).
 
-## 4. Next arithmetic milestone: arbitrary terminal ladders
+## 4. Next ordinal milestone: identify the cost of the reset abstraction
 
-The current tail length 2h and amplitude budget are sufficient conditions.
-Investigate the broader word
+The current formal call relation deliberately permits arbitrary positive
+setup resets. Determine its exact intrinsic rank, rather than only an
+upper ranking. Candidate values for the unchanged graph are
 
-\[
-\left(\prod_i1^{a_i}0\right)1^h0(10)^q,
-\qquad a_i\ge2,\quad h\ge3,\quad q\ge4,
-\]
+- Resolve(r,n): omega*r.
+- Drain(r+1,N,y): omega*r+y.
 
-using its exact contracting affine slope and original-target cutoff.
-The four-pair condition retains the finite-bank separator. The cutoff
-must be derived from the exact offset, not guessed from a sample.
+Prove that these values equal the well-founded relation's intrinsic rank,
+that every ordinal-valued strict ranking dominates them, and that the
+successor-rank supremum is omega squared. Preserve the existing relation:
+its drain states and continuations have all positive currents, without
+an anchor lower-bound condition.
 
-Acceptance criteria:
-
-- Prove strict original-target descent on every admitted cutoff class,
-  and independently check its actual maximal-phase guards.
-- Reprove every base exclusion and the exact-tier induction. The old
-  amplitude budget must not be silently retained in a proof that has
-  removed it from the algorithm.
-- Derive a parser bound from the original input and the language's
-  semantics. Testing a maximal finite alternating tail must be proved
-  complete for the allowed shorter tails.
-- Preserve the previous public selector's entire acceptance set and
-  exhibit a specific strict gain.
-- If calculating density, handle nested tail cylinders, cutoff
-  exceptions, and natural-density existence explicitly.
-- Revisit the reset family. Its previous valuation obstruction depended
-  on q=2h, so a new exact-descent argument is required.
-
-This work is active in the current session. Its results belong in a new
-cycle, leaving all cycle-6 files and receipts unchanged.
-
-## 5. Next formal milestone: connect the executable guard interface
-
-The kernel already proves descent on progressions n=m+2^d t, and proves
-parity stability from a representative. The next bridge should relate
-that interface to normalized residue and lower-cutoff records.
+Then incorporate the actual arithmetic reset bound. A maximal odd/even
+phase from an odd input n>1 has a candidate bound y<=n². Restricting the
+setup edge by this bound makes every node finitely branching. Derive an
+explicit natural-valued rank and, if possible, its exact intrinsic form.
+Compare the two models precisely: a lower bound for an abstraction with
+arbitrarily large resets must not be reported as a lower bound for the
+concrete Collatz certificate interpreter.
 
 Acceptance criteria:
 
-- Construct the least eligible internal representative and prove it has
-  the specified normalized residue, lies above the cutoff, and is least.
-- Prove equivalence between the encoded class and the representative's
-  nonnegative dyadic progression.
-- Transfer the existing finite-word and strict-threshold theorem through
-  this equivalence.
-- Keep arithmetic and index objects internal to V; record all ambient
-  hypotheses, kernel axioms, representation audits, and source hashes.
-- State exactly which wire-format checks and executable implementation
-  refinements remain outside the formal theorem.
+- Prove the phase-growth bound for actual maximal phases.
+- Keep all four call schemes and their typing assumptions explicit.
+- Check every edge of the bounded model using exact integer or symbolic
+  arithmetic, without materializing huge rank values unnecessarily.
+- Separate a paper exactness argument from kernel-checked intrinsic-rank
+  and graph theorems; preserve all prior formal modules.
+- Explain why any natural rank obtained still permits coverage gaps and
+  supplies no Collatz-wide successful tier.
 
-The full Python interpreter-to-internal-call refinement is a separate
-milestone. Formalizing a broad structural overapproximation does not by
-itself verify every concrete transition.
+This work is active in the current session in new cycle-8 directories.
+Its conclusions will be published as a separate verified checkpoint.
+
+## 5. Next formal implementation milestone
+
+Cycle 7 completed the internal normalized residue/cutoff bridge, the
+least eligible class representative, and class-wide certificate
+soundness from representative guards. Its exact cutoff theorem is the
+subtraction-free internal form of floor(b/(D-A))+1.
+
+The next implementation bridge remains distinct: identify the executable
+checker and compiler with those mathematical predicates. Quotient,
+remainder, and least representative currently use internal division,
+leastness, and classical choice. No extracted executable is claimed.
+
+Acceptance criteria:
+
+- Specify the serialization and finite acyclic proof-program record.
+- Prove its arithmetic summaries and residue guard agree with the actual
+  represented parity word, including intermediate integrality.
+- Connect the executable least-representative calculation to the internal
+  mathematical leastness specification.
+- Preserve lower bounds, maximal-phase endpoint bits, and retained targets
+  when certifying recursive source provenance.
+- Audit any concrete interpreter-to-call-graph refinement separately from
+  a structural well-foundedness theorem about a larger graph.
+
+Keep mathematical objects internal to V, record ambient assumptions and
+kernel axioms, and state exactly which computational interfaces remain
+outside each completed theorem.
 
 ## 6. Coverage frontier after the next local extensions
 

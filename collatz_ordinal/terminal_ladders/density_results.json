@@ -1,0 +1,405 @@
+{
+  "scope": "natural-density intervals for exact-cutoff grammar and S3-preserving wrappers",
+  "method": "exact parameter-composition sums; no input or orbit sampling",
+  "total_raw_grammar_density": {
+    "label": "terminal_ladder_natural_density",
+    "parameters": {
+      "maximum_total_odd": 256,
+      "minimum_prefix_count": 0,
+      "omitted_tail_q_lower_bound": 52
+    },
+    "lower": {
+      "numerator": 144130104018858721812288608933371071091523642023244845281483432416656060840008975766670892515987908275131239898042263362094857586759509991913116345394492327812550094915487461180974664364204859135070593137433148861029035905020125139312466565160228709397143367418373476043183069932955423107745,
+      "denominator": 319334449525555169865019634085894170570792201669673206640407558789953902699034250525593274478821712174294791495070799239035590078142974985718267487725573027251200907672173708242806035431098077949224537079127027838932929672819339262222216842951687065201139345100120966662777359236855041588461568
+    },
+    "upper": {
+      "numerator": 144130104018858721812288608933371071091523642023244845281483595650290947446452916966039253641721733763472486323735062117644673509479762970752164372039662226286042691243923817445330984947942760230633031380713072599182764190919604021856517092167269041123140992010279513176882221647736811448993,
+      "denominator": 319334449525555169865019634085894170570792201669673206640407558789953902699034250525593274478821712174294791495070799239035590078142974985718267487725573027251200907672173708242806035431098077949224537079127027838932929672819339262222216842951687065201139345100120966662777359236855041588461568
+    },
+    "width": {
+      "numerator": 139008452377144732764939786789661303114218850808529137991604824430036072629766435941001769154109609521811665540548899435521,
+      "denominator": 271942652322184754529069161754863937192751676276240344678115398758606622648756348282451201159797394262471336696958208519857448620878186106577674229128492724195241610667721328144244801536
+    },
+    "outward_rounded_decimal_lower": "0.000451345303436560532800231045895506049037188141150285264571824",
+    "outward_rounded_decimal_upper": "0.000451345303436560532800231045895506049037188141150285264571825"
+  },
+  "increment_beyond_frozen_level_three": {
+    "label": "terminal_ladder_natural_density",
+    "parameters": {
+      "maximum_total_odd": 256,
+      "minimum_prefix_count": 3,
+      "omitted_tail_q_lower_bound": 52
+    },
+    "lower": {
+      "numerator": 17677938662824538174284342658079649261573915845702045292261072345033952378851677213150130010655790011213874911444688275611537817386354120562634443602581523372802028219246067760069162763007155630233567176733810771123682291372887933887534165927910787642472662932814245887399971975757457,
+      "denominator": 19490628022799998160706764775750376621752453715190015053735812914425897381532852204931230131764020518450609832462817336366918339730406188093155974592625306839062555399912946059741579310980107296705599186958436757747371195850789749891492727230937931225655477606208555094163657179983828221952
+    },
+    "upper": {
+      "numerator": 17677938662824538174284342658079649261573915845702045292264024342192636667840775870708744118978733593774031626085869474067410262414077262183149971763206134076878206033850311545448224245535748938292707861049561244100539313571218419710207180378148268219686649331577938264771783947353745,
+      "denominator": 19490628022799998160706764775750376621752453715190015053735812914425897381532852204931230131764020518450609832462817336366918339730406188093155974592625306839062555399912946059741579310980107296705599186958436757747371195850789749891492727230937931225655477606208555094163657179983828221952
+    },
+    "width": {
+      "numerator": 5148461199153508620923695807024492707934031511427005110800178682593928615917275405222287746448504056363395020020329608723,
+      "denominator": 33992831540273094316133645219357992149093959534530043084764424844825827831094543535306400144974674282808917087119776064982181077609773263322209278641061590524405201333465166018030600192
+    },
+    "outward_rounded_decimal_lower": "9.06996872658234057204817536081951028011343332644715678742288E-7",
+    "outward_rounded_decimal_upper": "9.06996872658234057204817536081951028011343332644715678742441E-7"
+  },
+  "gain_over_cycle_six_public_selector": {
+    "label": "gain_over_cycle_six_public_selector",
+    "parameters": {
+      "maximum_total_odd": 256,
+      "previous_maximum_h": 58,
+      "minimum_prefix_count": 3
+    },
+    "lower": {
+      "numerator": 1581205165215915118681109488939763033453565480667791570829186289603683969484908179312254337507175797168731792627599355590649968834952351142989779038267738464082252195214356611520059044988116043110511759911001428976778226777269642998772675553735614068043518603952251131922845473081653933,
+      "denominator": 1812628406120399828945729124144785025822978195512671399997430601041608456482555255058604402254053908215906714419042012282123405594927775492663505637114153536032817652191903983555966875921149978593620724387134618470505521214123446739908823632477227603985959417377395623757220117738496024641536
+    },
+    "upper": {
+      "numerator": 17002206077590485147108704182147989607027585813632167428273772315477866756568756499629157309549738002678877502573299027121814469988650214368546361603433841746840012067994107759256633343747416748578839662620858462312998623691177938348651231046730895376933189748132827052849582512963217,
+      "denominator": 19490628022799998160706764775750376621752453715190015053735812914425897381532852204931230131764020518450609832462817336366918339730406188093155974592625306839062555399912946059741579310980107296705599186958436757747371195850789749891492727230937931225655477606208555094163657179983828221952
+    },
+    "width": {
+      "numerator": 478806891521276301745903710587274580818092451161466901846804646131911491869469805172433162375265808686955874367631175345383,
+      "denominator": 3161333333245397771400429005400293269865738236711294006883091510568801988291792548783495213482644708301229289102139174043342840217708913488965462913618727918769683724012260439676845817856
+    },
+    "outward_rounded_decimal_lower": "8.72327256859113277170265827522816932871183034359312761497482E-7",
+    "outward_rounded_decimal_upper": "8.72327256859113277170265827522816932871183034359312761497634E-7"
+  },
+  "finite_coefficient_controls": [
+    {
+      "total_phase_odd": 3,
+      "terms": [
+        {
+          "phase_count": 1,
+          "prefix_count": 0,
+          "composition_count": 1,
+          "minimal_tail_pairs": 4,
+          "depth": 12,
+          "density_numerator": 1,
+          "density_denominator": 4096
+        }
+      ]
+    },
+    {
+      "total_phase_odd": 4,
+      "terms": [
+        {
+          "phase_count": 1,
+          "prefix_count": 0,
+          "composition_count": 1,
+          "minimal_tail_pairs": 4,
+          "depth": 13,
+          "density_numerator": 1,
+          "density_denominator": 8192
+        }
+      ]
+    },
+    {
+      "total_phase_odd": 5,
+      "terms": [
+        {
+          "phase_count": 1,
+          "prefix_count": 0,
+          "composition_count": 1,
+          "minimal_tail_pairs": 5,
+          "depth": 16,
+          "density_numerator": 1,
+          "density_denominator": 65536
+        },
+        {
+          "phase_count": 2,
+          "prefix_count": 1,
+          "composition_count": 1,
+          "minimal_tail_pairs": 4,
+          "depth": 15,
+          "density_numerator": 1,
+          "density_denominator": 32768
+        }
+      ]
+    },
+    {
+      "total_phase_odd": 6,
+      "terms": [
+        {
+          "phase_count": 1,
+          "prefix_count": 0,
+          "composition_count": 1,
+          "minimal_tail_pairs": 7,
+          "depth": 21,
+          "density_numerator": 1,
+          "density_denominator": 2097152
+        },
+        {
+          "phase_count": 2,
+          "prefix_count": 1,
+          "composition_count": 2,
+          "minimal_tail_pairs": 4,
+          "depth": 16,
+          "density_numerator": 1,
+          "density_denominator": 32768
+        }
+      ]
+    },
+    {
+      "total_phase_odd": 7,
+      "terms": [
+        {
+          "phase_count": 1,
+          "prefix_count": 0,
+          "composition_count": 1,
+          "minimal_tail_pairs": 8,
+          "depth": 24,
+          "density_numerator": 1,
+          "density_denominator": 16777216
+        },
+        {
+          "phase_count": 2,
+          "prefix_count": 1,
+          "composition_count": 3,
+          "minimal_tail_pairs": 6,
+          "depth": 21,
+          "density_numerator": 3,
+          "density_denominator": 2097152
+        },
+        {
+          "phase_count": 3,
+          "prefix_count": 2,
+          "composition_count": 1,
+          "minimal_tail_pairs": 4,
+          "depth": 18,
+          "density_numerator": 1,
+          "density_denominator": 262144
+        }
+      ]
+    },
+    {
+      "total_phase_odd": 8,
+      "terms": [
+        {
+          "phase_count": 1,
+          "prefix_count": 0,
+          "composition_count": 1,
+          "minimal_tail_pairs": 9,
+          "depth": 27,
+          "density_numerator": 1,
+          "density_denominator": 134217728
+        },
+        {
+          "phase_count": 2,
+          "prefix_count": 1,
+          "composition_count": 4,
+          "minimal_tail_pairs": 7,
+          "depth": 24,
+          "density_numerator": 1,
+          "density_denominator": 4194304
+        },
+        {
+          "phase_count": 3,
+          "prefix_count": 2,
+          "composition_count": 3,
+          "minimal_tail_pairs": 5,
+          "depth": 21,
+          "density_numerator": 3,
+          "density_denominator": 2097152
+        }
+      ]
+    },
+    {
+      "total_phase_odd": 9,
+      "terms": [
+        {
+          "phase_count": 1,
+          "prefix_count": 0,
+          "composition_count": 1,
+          "minimal_tail_pairs": 11,
+          "depth": 32,
+          "density_numerator": 1,
+          "density_denominator": 4294967296
+        },
+        {
+          "phase_count": 2,
+          "prefix_count": 1,
+          "composition_count": 5,
+          "minimal_tail_pairs": 8,
+          "depth": 27,
+          "density_numerator": 5,
+          "density_denominator": 134217728
+        },
+        {
+          "phase_count": 3,
+          "prefix_count": 2,
+          "composition_count": 6,
+          "minimal_tail_pairs": 6,
+          "depth": 24,
+          "density_numerator": 3,
+          "density_denominator": 8388608
+        },
+        {
+          "phase_count": 4,
+          "prefix_count": 3,
+          "composition_count": 1,
+          "minimal_tail_pairs": 4,
+          "depth": 21,
+          "density_numerator": 1,
+          "density_denominator": 2097152
+        }
+      ]
+    },
+    {
+      "total_phase_odd": 10,
+      "terms": [
+        {
+          "phase_count": 1,
+          "prefix_count": 0,
+          "composition_count": 1,
+          "minimal_tail_pairs": 12,
+          "depth": 35,
+          "density_numerator": 1,
+          "density_denominator": 34359738368
+        },
+        {
+          "phase_count": 2,
+          "prefix_count": 1,
+          "composition_count": 6,
+          "minimal_tail_pairs": 10,
+          "depth": 32,
+          "density_numerator": 3,
+          "density_denominator": 2147483648
+        },
+        {
+          "phase_count": 3,
+          "prefix_count": 2,
+          "composition_count": 10,
+          "minimal_tail_pairs": 7,
+          "depth": 27,
+          "density_numerator": 5,
+          "density_denominator": 67108864
+        },
+        {
+          "phase_count": 4,
+          "prefix_count": 3,
+          "composition_count": 4,
+          "minimal_tail_pairs": 5,
+          "depth": 24,
+          "density_numerator": 1,
+          "density_denominator": 4194304
+        }
+      ]
+    },
+    {
+      "total_phase_odd": 11,
+      "terms": [
+        {
+          "phase_count": 1,
+          "prefix_count": 0,
+          "composition_count": 1,
+          "minimal_tail_pairs": 14,
+          "depth": 40,
+          "density_numerator": 1,
+          "density_denominator": 1099511627776
+        },
+        {
+          "phase_count": 2,
+          "prefix_count": 1,
+          "composition_count": 7,
+          "minimal_tail_pairs": 11,
+          "depth": 35,
+          "density_numerator": 7,
+          "density_denominator": 34359738368
+        },
+        {
+          "phase_count": 3,
+          "prefix_count": 2,
+          "composition_count": 15,
+          "minimal_tail_pairs": 9,
+          "depth": 32,
+          "density_numerator": 15,
+          "density_denominator": 4294967296
+        },
+        {
+          "phase_count": 4,
+          "prefix_count": 3,
+          "composition_count": 10,
+          "minimal_tail_pairs": 6,
+          "depth": 27,
+          "density_numerator": 5,
+          "density_denominator": 67108864
+        },
+        {
+          "phase_count": 5,
+          "prefix_count": 4,
+          "composition_count": 1,
+          "minimal_tail_pairs": 4,
+          "depth": 24,
+          "density_numerator": 1,
+          "density_denominator": 16777216
+        }
+      ]
+    },
+    {
+      "total_phase_odd": 12,
+      "terms": [
+        {
+          "phase_count": 1,
+          "prefix_count": 0,
+          "composition_count": 1,
+          "minimal_tail_pairs": 15,
+          "depth": 43,
+          "density_numerator": 1,
+          "density_denominator": 8796093022208
+        },
+        {
+          "phase_count": 2,
+          "prefix_count": 1,
+          "composition_count": 8,
+          "minimal_tail_pairs": 13,
+          "depth": 40,
+          "density_numerator": 1,
+          "density_denominator": 137438953472
+        },
+        {
+          "phase_count": 3,
+          "prefix_count": 2,
+          "composition_count": 21,
+          "minimal_tail_pairs": 10,
+          "depth": 35,
+          "density_numerator": 21,
+          "density_denominator": 34359738368
+        },
+        {
+          "phase_count": 4,
+          "prefix_count": 3,
+          "composition_count": 20,
+          "minimal_tail_pairs": 8,
+          "depth": 32,
+          "density_numerator": 5,
+          "density_denominator": 1073741824
+        },
+        {
+          "phase_count": 5,
+          "prefix_count": 4,
+          "composition_count": 5,
+          "minimal_tail_pairs": 5,
+          "depth": 27,
+          "density_numerator": 5,
+          "density_denominator": 134217728
+        }
+      ]
+    }
+  ],
+  "global_cutoff_exception_density": 0,
+  "global_cutoff_exception_scope": "proved density zero; not asserted finite or empty",
+  "natural_density_justification": "disjoint canonical cylinders and uniform no00 prefix tail",
+  "tail_bounds": {
+    "total_phase_odd_cutoff": 256,
+    "minimum_omitted_q": 52,
+    "total_numerator": 139008452377144732764939786789661303114218850808529137991604824430036072629766435941001769154109609521811665540548899435521,
+    "total_denominator": 271942652322184754529069161754863937192751676276240344678115398758606622648756348282451201159797394262471336696958208519857448620878186106577674229128492724195241610667721328144244801536,
+    "level_three_increment_numerator": 5148461199153508620923695807024492707934031511427005110800178682593928615917275405222287746448504056363395020020329608723,
+    "level_three_increment_denominator": 33992831540273094316133645219357992149093959534530043084764424844825827831094543535306400144974674282808917087119776064982181077609773263322209278641061590524405201333465166018030600192
+  },
+  "six_test_groups_passed": true,
+  "no_universal_coverage_claim": true
+}

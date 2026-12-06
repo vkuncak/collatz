@@ -1,0 +1,1977 @@
+{
+  "scope": "Exact finite witnesses for a parameter-uniform terminal-ladder theorem; no universal coverage claim.",
+  "bound_control": {
+    "three_to_twelve": 531441,
+    "two_to_nineteen": 524288,
+    "pre_tail_bound": "ell < 5*bit_length(n)",
+    "full_word_bound": "k < 6*bit_length(n)",
+    "successful_tier_bound": "t+1 < 2*bit_length(n)"
+  },
+  "family_examples": [
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [],
+        "final_odd_run": 3,
+        "tail_pairs": 4,
+        "successful_level": 1,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 3,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 4,
+              "children": [
+                1
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                0,
+                2
+              ]
+            }
+          ],
+          "root": 3,
+          "depth": 12,
+          "residue": 455,
+          "lower_bound": 3,
+          "least": 455,
+          "steps": 12,
+          "odd_steps": 7,
+          "offset": 4339
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 455,
+        "phase_lengths": [],
+        "final_odd_run": 3,
+        "tail_pairs": 4,
+        "tail_entry": 769,
+        "endpoint": 244,
+        "successful_level": 1,
+        "bit_budget": 45,
+        "consumed_bits": 4,
+        "phase_reads": 1,
+        "dependency_trace": [],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [],
+          "final_odd_run": 3,
+          "tail_pairs": 4,
+          "successful_level": 1,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 3,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 4,
+                "children": [
+                  1
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  0,
+                  2
+                ]
+              }
+            ],
+            "root": 3,
+            "depth": 12,
+            "residue": 455,
+            "lower_bound": 3,
+            "least": 455,
+            "steps": 12,
+            "odd_steps": 7,
+            "offset": 4339
+          }
+        }
+      },
+      "input_bit_length": 9,
+      "full_recognized_word": "111010101010",
+      "word_length_bound": 54,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "certified",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 1,
+      "hierarchy_used_steps": 8,
+      "hierarchy_endpoint": 433
+    },
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [],
+        "final_odd_run": 4,
+        "tail_pairs": 4,
+        "successful_level": 1,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 4,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 4,
+              "children": [
+                1
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                0,
+                2
+              ]
+            }
+          ],
+          "root": 3,
+          "depth": 13,
+          "residue": 303,
+          "lower_bound": 7,
+          "least": 303,
+          "steps": 13,
+          "odd_steps": 8,
+          "offset": 10865
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 303,
+        "phase_lengths": [],
+        "final_odd_run": 4,
+        "tail_pairs": 4,
+        "tail_entry": 769,
+        "endpoint": 244,
+        "successful_level": 1,
+        "bit_budget": 45,
+        "consumed_bits": 5,
+        "phase_reads": 1,
+        "dependency_trace": [],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [],
+          "final_odd_run": 4,
+          "tail_pairs": 4,
+          "successful_level": 1,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 4,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 4,
+                "children": [
+                  1
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  0,
+                  2
+                ]
+              }
+            ],
+            "root": 3,
+            "depth": 13,
+            "residue": 303,
+            "lower_bound": 7,
+            "least": 303,
+            "steps": 13,
+            "odd_steps": 8,
+            "offset": 10865
+          }
+        }
+      },
+      "input_bit_length": 9,
+      "full_recognized_word": "1111010101010",
+      "word_length_bound": 54,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "certified",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 1,
+      "hierarchy_used_steps": 13,
+      "hierarchy_endpoint": 244
+    },
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [],
+        "final_odd_run": 5,
+        "tail_pairs": 6,
+        "successful_level": 1,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 5,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 6,
+              "children": [
+                1
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                0,
+                2
+              ]
+            }
+          ],
+          "root": 3,
+          "depth": 18,
+          "residue": 71199,
+          "lower_bound": 5,
+          "least": 71199,
+          "steps": 18,
+          "odd_steps": 11,
+          "offset": 369307
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 71199,
+        "phase_lengths": [],
+        "final_odd_run": 5,
+        "tail_pairs": 6,
+        "tail_entry": 270337,
+        "endpoint": 48115,
+        "successful_level": 1,
+        "bit_budget": 85,
+        "consumed_bits": 6,
+        "phase_reads": 1,
+        "dependency_trace": [],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [],
+          "final_odd_run": 5,
+          "tail_pairs": 6,
+          "successful_level": 1,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 5,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 6,
+                "children": [
+                  1
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  0,
+                  2
+                ]
+              }
+            ],
+            "root": 3,
+            "depth": 18,
+            "residue": 71199,
+            "lower_bound": 5,
+            "least": 71199,
+            "steps": 18,
+            "odd_steps": 11,
+            "offset": 369307
+          }
+        }
+      },
+      "input_bit_length": 17,
+      "full_recognized_word": "111110101010101010",
+      "word_length_bound": 102,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "certified",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 1,
+      "hierarchy_used_steps": 16,
+      "hierarchy_endpoint": 64153
+    },
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [
+          2
+        ],
+        "final_odd_run": 3,
+        "tail_pairs": 4,
+        "successful_level": 2,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 2,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 3,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 4,
+              "children": [
+                2
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                0,
+                1,
+                3
+              ]
+            }
+          ],
+          "root": 4,
+          "depth": 15,
+          "residue": 29531,
+          "lower_bound": 4,
+          "least": 29531,
+          "steps": 15,
+          "odd_steps": 9,
+          "offset": 45647
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 29531,
+        "phase_lengths": [
+          2
+        ],
+        "final_odd_run": 3,
+        "tail_pairs": 4,
+        "tail_entry": 56065,
+        "endpoint": 17740,
+        "successful_level": 2,
+        "bit_budget": 75,
+        "consumed_bits": 7,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            75,
+            72
+          ]
+        ],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [
+            2
+          ],
+          "final_odd_run": 3,
+          "tail_pairs": 4,
+          "successful_level": 2,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 2,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 3,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 4,
+                "children": [
+                  2
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  0,
+                  1,
+                  3
+                ]
+              }
+            ],
+            "root": 4,
+            "depth": 15,
+            "residue": 29531,
+            "lower_bound": 4,
+            "least": 29531,
+            "steps": 15,
+            "odd_steps": 9,
+            "offset": 45647
+          }
+        }
+      },
+      "input_bit_length": 15,
+      "full_recognized_word": "110111010101010",
+      "word_length_bound": 90,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "certified",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 2,
+      "hierarchy_used_steps": 13,
+      "hierarchy_endpoint": 23653
+    },
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [
+          2
+        ],
+        "final_odd_run": 5,
+        "tail_pairs": 6,
+        "successful_level": 2,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 2,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 5,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 6,
+              "children": [
+                2
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                0,
+                1,
+                3
+              ]
+            }
+          ],
+          "root": 4,
+          "depth": 21,
+          "residue": 995355,
+          "lower_bound": 8,
+          "least": 995355,
+          "steps": 21,
+          "odd_steps": 13,
+          "offset": 3840191
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 995355,
+        "phase_lengths": [
+          2
+        ],
+        "final_odd_run": 5,
+        "tail_pairs": 6,
+        "tail_entry": 4251649,
+        "endpoint": 756703,
+        "successful_level": 2,
+        "bit_budget": 100,
+        "consumed_bits": 9,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            100,
+            97
+          ]
+        ],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [
+            2
+          ],
+          "final_odd_run": 5,
+          "tail_pairs": 6,
+          "successful_level": 2,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 2,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 5,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 6,
+                "children": [
+                  2
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  0,
+                  1,
+                  3
+                ]
+              }
+            ],
+            "root": 4,
+            "depth": 21,
+            "residue": 995355,
+            "lower_bound": 8,
+            "least": 995355,
+            "steps": 21,
+            "odd_steps": 13,
+            "offset": 3840191
+          }
+        }
+      },
+      "input_bit_length": 20,
+      "full_recognized_word": "110111110101010101010",
+      "word_length_bound": 120,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "certified",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 2,
+      "hierarchy_used_steps": 21,
+      "hierarchy_endpoint": 756703
+    },
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [
+          2,
+          2,
+          2
+        ],
+        "final_odd_run": 4,
+        "tail_pairs": 5,
+        "successful_level": 4,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 2,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 3,
+              "children": [
+                0
+              ]
+            },
+            {
+              "kind": "phase",
+              "parameter": 4,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 5,
+              "children": [
+                3
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                1,
+                2,
+                4
+              ]
+            }
+          ],
+          "root": 5,
+          "depth": 24,
+          "residue": 305147,
+          "lower_bound": 18,
+          "least": 305147,
+          "steps": 24,
+          "odd_steps": 15,
+          "offset": 42238999
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 305147,
+        "phase_lengths": [
+          2,
+          2,
+          2
+        ],
+        "final_odd_run": 4,
+        "tail_pairs": 5,
+        "tail_entry": 1099777,
+        "endpoint": 260983,
+        "successful_level": 4,
+        "bit_budget": 95,
+        "consumed_bits": 14,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            95,
+            92
+          ],
+          [
+            92,
+            89
+          ],
+          [
+            89,
+            86
+          ]
+        ],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [
+            2,
+            2,
+            2
+          ],
+          "final_odd_run": 4,
+          "tail_pairs": 5,
+          "successful_level": 4,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 2,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 3,
+                "children": [
+                  0
+                ]
+              },
+              {
+                "kind": "phase",
+                "parameter": 4,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 5,
+                "children": [
+                  3
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  1,
+                  2,
+                  4
+                ]
+              }
+            ],
+            "root": 5,
+            "depth": 24,
+            "residue": 305147,
+            "lower_bound": 18,
+            "least": 305147,
+            "steps": 24,
+            "odd_steps": 15,
+            "offset": 42238999
+          }
+        }
+      },
+      "input_bit_length": 19,
+      "full_recognized_word": "110110110111101010101010",
+      "word_length_bound": 114,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "coverage_gap",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 4,
+      "hierarchy_used_steps": 24,
+      "hierarchy_endpoint": 260983
+    },
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [
+          2,
+          2,
+          2
+        ],
+        "final_odd_run": 3,
+        "tail_pairs": 4,
+        "successful_level": 4,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 2,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 3,
+              "children": [
+                0
+              ]
+            },
+            {
+              "kind": "phase",
+              "parameter": 3,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 4,
+              "children": [
+                3
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                1,
+                2,
+                4
+              ]
+            }
+          ],
+          "root": 5,
+          "depth": 21,
+          "residue": 1136635,
+          "lower_bound": 10,
+          "least": 1136635,
+          "steps": 21,
+          "odd_steps": 13,
+          "offset": 4594463
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 1136635,
+        "phase_lengths": [
+          2,
+          2,
+          2
+        ],
+        "final_odd_run": 3,
+        "tail_pairs": 5,
+        "tail_entry": 2731009,
+        "endpoint": 648082,
+        "successful_level": 4,
+        "bit_budget": 105,
+        "consumed_bits": 13,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            105,
+            102
+          ],
+          [
+            102,
+            99
+          ],
+          [
+            99,
+            96
+          ]
+        ],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [
+            2,
+            2,
+            2
+          ],
+          "final_odd_run": 3,
+          "tail_pairs": 5,
+          "successful_level": 4,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 2,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 3,
+                "children": [
+                  0
+                ]
+              },
+              {
+                "kind": "phase",
+                "parameter": 3,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 5,
+                "children": [
+                  3
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  1,
+                  2,
+                  4
+                ]
+              }
+            ],
+            "root": 5,
+            "depth": 23,
+            "residue": 1136635,
+            "lower_bound": 5,
+            "least": 1136635,
+            "steps": 23,
+            "odd_steps": 14,
+            "offset": 15880541
+          }
+        }
+      },
+      "input_bit_length": 21,
+      "full_recognized_word": "11011011011101010101010",
+      "word_length_bound": 126,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "coverage_gap",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 4,
+      "hierarchy_used_steps": 21,
+      "hierarchy_endpoint": 864109
+    },
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "final_odd_run": 3,
+        "tail_pairs": 4,
+        "successful_level": 5,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 2,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 4,
+              "children": [
+                0
+              ]
+            },
+            {
+              "kind": "phase",
+              "parameter": 3,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 4,
+              "children": [
+                3
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                1,
+                2,
+                4
+              ]
+            }
+          ],
+          "root": 5,
+          "depth": 24,
+          "residue": 6602747,
+          "lower_bound": 19,
+          "least": 6602747,
+          "steps": 24,
+          "odd_steps": 15,
+          "offset": 44727319
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 6602747,
+        "phase_lengths": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "final_odd_run": 3,
+        "tail_pairs": 4,
+        "tail_entry": 17847553,
+        "endpoint": 5647078,
+        "successful_level": 5,
+        "bit_budget": 115,
+        "consumed_bits": 16,
+        "phase_reads": 5,
+        "dependency_trace": [
+          [
+            115,
+            112
+          ],
+          [
+            112,
+            109
+          ],
+          [
+            109,
+            106
+          ],
+          [
+            106,
+            103
+          ]
+        ],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "final_odd_run": 3,
+          "tail_pairs": 4,
+          "successful_level": 5,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 2,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 4,
+                "children": [
+                  0
+                ]
+              },
+              {
+                "kind": "phase",
+                "parameter": 3,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 4,
+                "children": [
+                  3
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  1,
+                  2,
+                  4
+                ]
+              }
+            ],
+            "root": 5,
+            "depth": 24,
+            "residue": 6602747,
+            "lower_bound": 19,
+            "least": 6602747,
+            "steps": 24,
+            "odd_steps": 15,
+            "offset": 44727319
+          }
+        }
+      },
+      "input_bit_length": 23,
+      "full_recognized_word": "110110110110111010101010",
+      "word_length_bound": 138,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "coverage_gap",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 5,
+      "hierarchy_used_steps": 24,
+      "hierarchy_endpoint": 5647078
+    },
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [
+          3
+        ],
+        "final_odd_run": 3,
+        "tail_pairs": 4,
+        "successful_level": 2,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 3,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 4,
+              "children": [
+                1
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                0,
+                0,
+                2
+              ]
+            }
+          ],
+          "root": 3,
+          "depth": 16,
+          "residue": 19687,
+          "lower_bound": 18,
+          "least": 19687,
+          "steps": 16,
+          "odd_steps": 10,
+          "offset": 110977
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 19687,
+        "phase_lengths": [
+          3
+        ],
+        "final_odd_run": 3,
+        "tail_pairs": 4,
+        "tail_entry": 56065,
+        "endpoint": 17740,
+        "successful_level": 2,
+        "bit_budget": 75,
+        "consumed_bits": 8,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            75,
+            71
+          ]
+        ],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [
+            3
+          ],
+          "final_odd_run": 3,
+          "tail_pairs": 4,
+          "successful_level": 2,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 3,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 4,
+                "children": [
+                  1
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  0,
+                  0,
+                  2
+                ]
+              }
+            ],
+            "root": 3,
+            "depth": 16,
+            "residue": 19687,
+            "lower_bound": 18,
+            "least": 19687,
+            "steps": 16,
+            "odd_steps": 10,
+            "offset": 110977
+          }
+        }
+      },
+      "input_bit_length": 15,
+      "full_recognized_word": "1110111010101010",
+      "word_length_bound": 90,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "certified",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 2,
+      "hierarchy_used_steps": 16,
+      "hierarchy_endpoint": 17740
+    },
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [
+          2,
+          3,
+          2
+        ],
+        "final_odd_run": 5,
+        "tail_pairs": 8,
+        "successful_level": 4,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 2,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 3,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 5,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 8,
+              "children": [
+                3
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                0,
+                1,
+                0,
+                2,
+                4
+              ]
+            }
+          ],
+          "root": 5,
+          "depth": 32,
+          "residue": 1527181915,
+          "lower_bound": 13,
+          "least": 1527181915,
+          "steps": 32,
+          "odd_steps": 20,
+          "offset": 10421084533
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 1527181915,
+        "phase_lengths": [
+          2,
+          3,
+          2
+        ],
+        "final_odd_run": 5,
+        "tail_pairs": 8,
+        "tail_entry": 12384141313,
+        "endpoint": 1239812488,
+        "successful_level": 4,
+        "bit_budget": 155,
+        "consumed_bits": 16,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            155,
+            152
+          ],
+          [
+            152,
+            148
+          ],
+          [
+            148,
+            145
+          ]
+        ],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [
+            2,
+            3,
+            2
+          ],
+          "final_odd_run": 5,
+          "tail_pairs": 8,
+          "successful_level": 4,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 2,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 3,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 5,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 8,
+                "children": [
+                  3
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  0,
+                  1,
+                  0,
+                  2,
+                  4
+                ]
+              }
+            ],
+            "root": 5,
+            "depth": 32,
+            "residue": 1527181915,
+            "lower_bound": 13,
+            "least": 1527181915,
+            "steps": 32,
+            "odd_steps": 20,
+            "offset": 10421084533
+          }
+        }
+      },
+      "input_bit_length": 31,
+      "full_recognized_word": "11011101101111101010101010101010",
+      "word_length_bound": 186,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "coverage_gap",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 4,
+      "hierarchy_used_steps": 32,
+      "hierarchy_endpoint": 1239812488
+    },
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "final_odd_run": 3,
+        "tail_pairs": 8,
+        "successful_level": 11,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 2,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 10,
+              "children": [
+                0
+              ]
+            },
+            {
+              "kind": "phase",
+              "parameter": 3,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 8,
+              "children": [
+                3
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                1,
+                2,
+                4
+              ]
+            }
+          ],
+          "root": 5,
+          "depth": 50,
+          "residue": 1070662332448763,
+          "lower_bound": 7,
+          "least": 1070662332448763,
+          "steps": 50,
+          "odd_steps": 31,
+          "offset": 3284350634103511
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 1070662332448763,
+        "phase_lengths": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "final_odd_run": 3,
+        "tail_pairs": 9,
+        "tail_entry": 5867073511882753,
+        "endpoint": 440527374017290,
+        "successful_level": 11,
+        "bit_budget": 250,
+        "consumed_bits": 34,
+        "phase_reads": 11,
+        "dependency_trace": [
+          [
+            250,
+            247
+          ],
+          [
+            247,
+            244
+          ],
+          [
+            244,
+            241
+          ],
+          [
+            241,
+            238
+          ],
+          [
+            238,
+            235
+          ],
+          [
+            235,
+            232
+          ],
+          [
+            232,
+            229
+          ],
+          [
+            229,
+            226
+          ],
+          [
+            226,
+            223
+          ],
+          [
+            223,
+            220
+          ]
+        ],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "final_odd_run": 3,
+          "tail_pairs": 9,
+          "successful_level": 11,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 2,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 10,
+                "children": [
+                  0
+                ]
+              },
+              {
+                "kind": "phase",
+                "parameter": 3,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 9,
+                "children": [
+                  3
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  1,
+                  2,
+                  4
+                ]
+              }
+            ],
+            "root": 5,
+            "depth": 52,
+            "residue": 1070662332448763,
+            "lower_bound": 5,
+            "least": 1070662332448763,
+            "steps": 52,
+            "odd_steps": 32,
+            "offset": 10978951809153157
+          }
+        }
+      },
+      "input_bit_length": 50,
+      "full_recognized_word": "1101101101101101101101101101101110101010101010101010",
+      "word_length_bound": 300,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "coverage_gap",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 11,
+      "hierarchy_used_steps": 46,
+      "hierarchy_endpoint": 1044213034707649
+    },
+    {
+      "input_family": {
+        "family": "terminal_ladder",
+        "phase_lengths": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "final_odd_run": 8,
+        "tail_pairs": 19,
+        "successful_level": 6,
+        "program": {
+          "nodes": [
+            {
+              "kind": "phase",
+              "parameter": 3,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 5,
+              "children": [
+                0
+              ]
+            },
+            {
+              "kind": "phase",
+              "parameter": 8,
+              "children": []
+            },
+            {
+              "kind": "phase",
+              "parameter": 1,
+              "children": []
+            },
+            {
+              "kind": "repeat",
+              "parameter": 19,
+              "children": [
+                3
+              ]
+            },
+            {
+              "kind": "sequence",
+              "parameter": null,
+              "children": [
+                1,
+                2,
+                4
+              ]
+            }
+          ],
+          "root": 5,
+          "depth": 67,
+          "residue": 108214494201333392103,
+          "lower_bound": 9,
+          "least": 108214494201333392103,
+          "steps": 67,
+          "odd_steps": 42,
+          "offset": 329819125613692381697
+        }
+      },
+      "recognition": {
+        "status": "recognized",
+        "reason": "the maximal guarded terminal tail closes the original target",
+        "start": 108214494201333392103,
+        "phase_lengths": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "final_odd_run": 8,
+        "tail_pairs": 19,
+        "tail_entry": 18975988923142634471425,
+        "endpoint": 80235843501532175983,
+        "successful_level": 6,
+        "bit_budget": 335,
+        "consumed_bits": 29,
+        "phase_reads": 6,
+        "dependency_trace": [
+          [
+            335,
+            331
+          ],
+          [
+            331,
+            327
+          ],
+          [
+            327,
+            323
+          ],
+          [
+            323,
+            319
+          ],
+          [
+            319,
+            315
+          ]
+        ],
+        "family": {
+          "family": "terminal_ladder",
+          "phase_lengths": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "final_odd_run": 8,
+          "tail_pairs": 19,
+          "successful_level": 6,
+          "program": {
+            "nodes": [
+              {
+                "kind": "phase",
+                "parameter": 3,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 5,
+                "children": [
+                  0
+                ]
+              },
+              {
+                "kind": "phase",
+                "parameter": 8,
+                "children": []
+              },
+              {
+                "kind": "phase",
+                "parameter": 1,
+                "children": []
+              },
+              {
+                "kind": "repeat",
+                "parameter": 19,
+                "children": [
+                  3
+                ]
+              },
+              {
+                "kind": "sequence",
+                "parameter": null,
+                "children": [
+                  1,
+                  2,
+                  4
+                ]
+              }
+            ],
+            "root": 5,
+            "depth": 67,
+            "residue": 108214494201333392103,
+            "lower_bound": 9,
+            "least": 108214494201333392103,
+            "steps": 67,
+            "odd_steps": 42,
+            "offset": 329819125613692381697
+          }
+        }
+      },
+      "input_bit_length": 67,
+      "full_recognized_word": "1110111011101110111011111111010101010101010101010101010101010101010",
+      "word_length_bound": 402,
+      "previous_raw_status": "coverage_gap",
+      "previous_public_status": "coverage_gap",
+      "previous_frozen_tier_status": "coverage_gap",
+      "minimum_frozen_tier": 6,
+      "hierarchy_used_steps": 65,
+      "hierarchy_endpoint": 106981124668709567977
+    }
+  ],
+  "fresh_reset_obstruction": [
+    {
+      "j": 1,
+      "start_bits": 5,
+      "terminal_odd_run": 5,
+      "available_pairs": 1,
+      "tail_entry_bits": 7,
+      "endpoint_bits": 7,
+      "endpoint_above_original": true,
+      "raw_grammar_status": "coverage_gap",
+      "start": 27,
+      "tail_entry": 121,
+      "endpoint": 91
+    },
+    {
+      "j": 2,
+      "start_bits": 11,
+      "terminal_odd_run": 11,
+      "available_pairs": 1,
+      "tail_entry_bits": 17,
+      "endpoint_bits": 17,
+      "endpoint_above_original": true,
+      "raw_grammar_status": "coverage_gap",
+      "start": 1819,
+      "tail_entry": 88573,
+      "endpoint": 66430
+    },
+    {
+      "j": 3,
+      "start_bits": 17,
+      "terminal_odd_run": 17,
+      "available_pairs": 2,
+      "tail_entry_bits": 26,
+      "endpoint_bits": 26,
+      "endpoint_above_original": true,
+      "raw_grammar_status": "coverage_gap",
+      "start": 116507,
+      "tail_entry": 64570081,
+      "endpoint": 36320671
+    },
+    {
+      "j": 4,
+      "start_bits": 23,
+      "terminal_odd_run": 23,
+      "available_pairs": 1,
+      "tail_entry_bits": 36,
+      "endpoint_bits": 36,
+      "endpoint_above_original": true,
+      "raw_grammar_status": "coverage_gap",
+      "start": 7456539,
+      "tail_entry": 47071589413,
+      "endpoint": 35303692060
+    },
+    {
+      "j": 10,
+      "start_bits": 59,
+      "terminal_odd_run": 59,
+      "available_pairs": 1,
+      "tail_entry_bits": 93,
+      "endpoint_bits": 93,
+      "endpoint_above_original": true,
+      "raw_grammar_status": "coverage_gap",
+      "start": 512409557603043099,
+      "tail_entry": 7065193045869367252382405533,
+      "endpoint": 5298894784402025439286804150
+    },
+    {
+      "j": 21,
+      "start_bits": 125,
+      "terminal_odd_run": 125,
+      "available_pairs": 1,
+      "tail_entry_bits": 198,
+      "endpoint_bits": 197,
+      "endpoint_above_original": true,
+      "raw_grammar_status": "coverage_gap",
+      "start": 37809151880104273718152734159085356827,
+      "tail_entry": 218336751439603392065201349285417012327374288745848909427721,
+      "endpoint": 163752563579702544048901011964062759245530716559386682070791
+    },
+    {
+      "j": 43,
+      "start_bits": 257,
+      "terminal_odd_run": 257,
+      "available_pairs": 4,
+      "tail_entry_bits": 407,
+      "endpoint_bits": 405,
+      "endpoint_above_original": true,
+      "raw_grammar_status": "coverage_gap",
+      "start": 205852603088562125197459528904334058405813306072249891625702371569623341582107,
+      "tail_entry": 208512678565717099147409680184491954671328276212793706987407236645054108944649653911502653731164414282717498310823349153281,
+      "endpoint": 65974714702433925902110094120874407532724962395454258851484320969724151658268054557936386532126240456641083449908950318031
+    },
+    {
+      "j": 100,
+      "start_bits": 599,
+      "terminal_odd_run": 599,
+      "available_pairs": 1,
+      "tail_entry_bits": 949,
+      "endpoint_bits": 948,
+      "endpoint_above_original": true,
+      "raw_grammar_status": "coverage_gap"
+    },
+    {
+      "j": 1000,
+      "start_bits": 5999,
+      "terminal_odd_run": 5999,
+      "available_pairs": 1,
+      "tail_entry_bits": 9508,
+      "endpoint_bits": 9507,
+      "endpoint_above_original": true,
+      "raw_grammar_status": "coverage_gap"
+    }
+  ],
+  "public_selector_preservation": [
+    {
+      "input": 1,
+      "old_public": "terminal",
+      "new_public": "terminal"
+    },
+    {
+      "input": 2,
+      "old_public": "certified",
+      "new_public": "certified"
+    },
+    {
+      "input": 27,
+      "old_public": "certified",
+      "new_public": "certified"
+    },
+    {
+      "input": 159,
+      "old_public": "certified",
+      "new_public": "certified"
+    },
+    {
+      "input": 327,
+      "old_public": "certified",
+      "new_public": "certified"
+    },
+    {
+      "input": 1819,
+      "old_public": "certified",
+      "new_public": "certified"
+    },
+    {
+      "input": 116507,
+      "old_public": "certified",
+      "new_public": "certified"
+    },
+    {
+      "input": 23379963,
+      "old_public": "certified",
+      "new_public": "certified"
+    },
+    {
+      "input": 703,
+      "old_public": "coverage_gap",
+      "new_public": "coverage_gap"
+    }
+  ],
+  "minimum_input_proofs": "../terminal_ladder_arithmetic/RESULTS.md",
+  "natural_density_proof": "DENSITY.md"
+}

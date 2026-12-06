@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-06T13:00:31.867455+00:00",
+  "upstream_repository": "https://github.com/vkuncak/jech-formal",
+  "upstream_revision": "d1e620e5f5ba43c73579f1689542a2fde6886944",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "public_declarations_audited": 31,
+  "theorems": 24,
+  "definitions": 7,
+  "representation_roots_checked": 31,
+  "representation_exclusions": [
+    "Nat",
+    "Int",
+    "Rat",
+    "List",
+    "Fin",
+    "Quotient",
+    "ConLeche.SetTheory.vnat"
+  ],
+  "kernel_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ambient_hypothesis": "Explicit [ConLeche.SetTheory V]; inherited upstream bootstrap assumptions remain in force.",
+  "commands": [
+    "lake build",
+    "lake env lean (eight prior and three new modules, warnings as errors)",
+    "lake env lean CollatzCycle7Audit.lean"
+  ],
+  "formalized": [
+    "Internal normalized finite quotient/remainder functions and their unique division specification",
+    "Equal normalized dyadic residues above a representative iff membership in its nonnegative dyadic progression",
+    "Internal cutoff residue class, nonemptiness, least eligible representative, and its exact progression characterization",
+    "Parity guards and actual affine iterate equation on the entire encoded cutoff class from the least representative",
+    "Valid internal dyadic certificates imply nonzero finite actual shortcut descent for every eligible input",
+    "Exact affine threshold iff successor of the internal quotient b/delta is at most the input, for denominator A+delta",
+    "Actual affine endpoint descent iff the exact strict cutoff holds"
+  ],
+  "not_formalized": [
+    "Refinement of the concrete Python certificate serialization, checker, compressed program compiler, or residue arithmetic",
+    "A verified executable implementation or extraction of the choice-defined internal quotient/remainder and least representative",
+    "Derivation of a parity word's normalized residue by an internal modular inverse algorithm",
+    "The full terminal-ladder parser, sharp input-bit budgets, grammar minimum-tier theorem, or finite minimum enumeration",
+    "Concrete selector hierarchy refinement or universal coverage",
+    "Universal Collatz termination"
+  ],
+  "sha256": {
+    "CollatzResidues.lean": "ae0144ce9aa6bd2a40c5694d0f769aa5d2b07eefc0e1a3d021227814c27ac94f",
+    "CollatzResidueCertificates.lean": "6d3e63832e8275ca8fe9aca5c21c89ece6a8b48fa85c9ba42abd323a85c22a0c",
+    "CollatzExactCutoff.lean": "5c8d09a84f56ac2eedac96e3cc3d58eee0e194cf55bd19f6324765518ab7459e",
+    "CollatzCycle7Audit.lean": "e38c6035e2ffe3893c81328b112fe44482c4ef9b0dc98251f3693e31032df458",
+    "build.sh": "2a58da81f5feed8c77223716ee927111f1883ba7b27cd80a7d05fd1639cc0856",
+    "receipt.py": "e8fbef180a5073381a123be31cc5c887f9b9e99ca1252309cdcc32c8b65e5b12",
+    "axiom_audit.log": "7bac0865671c54c6dabc14acb246cd14d8f1d2978b0efb647f0a142d2ff65d86",
+    "upstream_build.log": "edd6d449476003395258239f5deb244b4d6b456c39d1e48de1edf7936b839645",
+    "CollatzResidues.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CollatzResidueCertificates.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CollatzExactCutoff.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dependency.CollatzFirstDescent.build.log": "c12052901ecb6cbb16c7c72f606d9843789f4b2956a69c358527e0fd8401b385",
+    "dependency.CollatzArithmetic.build.log": "d1109a45f3b7d0748a65185ec2030e6280dfe9f45ea493dccf721562bd9981f3",
+    "dependency.CollatzAffineSoundness.build.log": "cd6749264edc20501bd9cbe1f33cc1c3b970013ee0dbefda573f37ce5adc5011",
+    "dependency.CollatzAffineTransport.build.log": "389adfd4e68da71cb5f141a8d807ac91656ce54932cd5a278459bd324ebbec95",
+    "dependency.CollatzAffineExamples.build.log": "7bd8de62d2117753deab44a3d959f616b48a7246f88d1c1a232d4a07bb787bf2",
+    "dependency.CollatzParityEvaluator.build.log": "a1c6227f18584182ec43513fb94a7fb656ffeb7dcf5438ffde88d06b4d23a82e",
+    "dependency.CollatzDyadicArithmetic.build.log": "8b65ed81af9c531192e616703a64c010b314d2abc0dbbccab670095962f8f7fa",
+    "dependency.CollatzDyadicProgressions.build.log": "74478d7f02cccc4a65bb1ef0b8652887de1fb934398b5d57d94c5e3b71236691"
+  },
+  "prior_source_sha256": {
+    "formal/CollatzFirstDescent.lean": "4b971930f568b3e6928a5a1fb4e1023a38d5db9d5be3ad7ac05bc1d191f7232a",
+    "formal/CollatzArithmetic.lean": "40c38da587788204c082ebf442d86a64623c04865e988e29af99f4723d6ab8dc",
+    "formal_cycle3/CollatzAffineSoundness.lean": "62840ff65a4dadbe9cd50fb6e3864c35a268eed6f348574e0dd0c425a05952f0",
+    "formal_cycle3/CollatzAffineTransport.lean": "47cff4109ababe75a73f1c936e014b415eff2ef29eb0608b04a8ea1635fb3994",
+    "formal_cycle3/CollatzAffineExamples.lean": "0eed06181e382f539a67110526aac3105f65ff08841f8dad25098525ff276dd1",
+    "formal_cycle4/CollatzParityEvaluator.lean": "b4f7e607f1df615b3cfb48157f53ec0576622ad0042b22e58b96c5dc9bb57d1e",
+    "formal_cycle5/CollatzDyadicArithmetic.lean": "54765e4a7e7de860f598e663e74723b271eb1a693db8dc80acd0e4a494fdc2c3",
+    "formal_cycle5/CollatzDyadicProgressions.lean": "f43a1d7330c361f21c232f972e3b057b9c539ff307bb514717943a3108fa4534"
+  },
+  "prior_verification_receipts": {
+    "formal": {
+      "receipt_sha256": "62cd7d56d9a3faa0c1654ac637864a65809665ff9b866d8c697920d982f8269a",
+      "recorded_hashes_preserved": 11
+    },
+    "formal_cycle2": {
+      "receipt_sha256": "a93f24813fbc6294a71fce4662fc6fbc6923b029ffe9180df7f77c4d584d2cff",
+      "recorded_hashes_preserved": 12
+    },
+    "formal_cycle3": {
+      "receipt_sha256": "ede0710665104fb963e2d2a9e270c92c0624910cabea0c88b09d49d81adcd992",
+      "recorded_hashes_preserved": 13
+    },
+    "formal_cycle4": {
+      "receipt_sha256": "44ae40165935701d022c3eea73e5f71deacfb0ca90f6d8456905d14a0cd61359",
+      "recorded_hashes_preserved": 14
+    },
+    "formal_cycle5": {
+      "receipt_sha256": "6bf3c76b0bfdaaaccee58f3f4fd31729bcc1c436afb6b037d40af99355ff02fb",
+      "recorded_hashes_preserved": 15
+    },
+    "formal_cycle6": {
+      "receipt_sha256": "e41106447672f7fdf547b916ebbe03ae0f7d2ac056d930deaebc884b46e15b64",
+      "recorded_hashes_preserved": 14
+    }
+  }
+}

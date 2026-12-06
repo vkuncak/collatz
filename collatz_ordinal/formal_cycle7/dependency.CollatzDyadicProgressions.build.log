@@ -1,0 +1,4 @@
+'CollatzOrdinal.iterate_dyadicProgression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_guarded_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_firstDescent_on_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.dyadicProgression_descent_of_representative' depends on axioms: [propext, Classical.choice, Quot.sound]

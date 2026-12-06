@@ -1,0 +1,12 @@
+test_exact_frozen_tiers_and_strict_public_gain (collatz_ordinal.terminal_ladders.test_terminal.TerminalLadderTests.test_exact_frozen_tiers_and_strict_public_gain) ... ok
+test_exact_program_semantics_and_residue_lifts (collatz_ordinal.terminal_ladders.test_terminal.TerminalLadderTests.test_exact_program_semantics_and_residue_lifts) ... ok
+test_full_previous_grammar_preservation_on_independent_samples (collatz_ordinal.terminal_ladders.test_terminal.TerminalLadderTests.test_full_previous_grammar_preservation_on_independent_samples) ... ok
+test_guards_cutoffs_and_tier_metadata_reject_tampering (collatz_ordinal.terminal_ladders.test_terminal.TerminalLadderTests.test_guards_cutoffs_and_tier_metadata_reject_tampering) ... ok
+test_original_target_failure_despite_a_long_local_descent (collatz_ordinal.terminal_ladders.test_terminal.TerminalLadderTests.test_original_target_failure_despite_a_long_local_descent) ... ok
+test_parameter_completeness_against_independent_flat_words (collatz_ordinal.terminal_ladders.test_terminal.TerminalLadderTests.test_parameter_completeness_against_independent_flat_words) ... ok
+test_tight_input_bounds_and_parser_totality (collatz_ordinal.terminal_ladders.test_terminal.TerminalLadderTests.test_tight_input_bounds_and_parser_totality) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.108s
+
+OK

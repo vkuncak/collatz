@@ -23,14 +23,26 @@ Apply an audited effective logarithmic-form bound to the source inequality;
 implement compressed residual decisions; examine whether repeating a fixed
 prefix block can overcome the fixed-prefix obstruction.
 
-## Round 3: follow the new uniform obstructions — in progress
+## Round 3: follow the new uniform obstructions — completed
 
 Derive the exact ternary-tail condition left by the compressed solver,
 including the uniform exclusion of the deficit K=2. Apply the audited
 logarithmic bound to a first coefficient contraction and its ordered offset.
 Investigate how variable run lengths interact with the pumping obstruction.
 
-## Rounds 4–5: adapt to the preceding results
+## Round 4: uniform logarithmic bounds and coupled precision — in progress
+
+Transfer the p-adic height bound across all deficits K. Prove the quadratic
+precision reduction and the incompatibility of K=1 and K=3 at the same r.
+
+## Round 5: boundary deficits and the approximation frontier — in progress
+
+Reduce each fixed boundary band K=r-j to finitely many exponent multipliers,
+derive uniform residue and spacing restrictions, and audit whether known
+additive p-adic-logarithm approximation results apply to the remaining
+iterated-logarithm center.
+
+## Completion standard
 
 The remaining rounds will pursue the strongest mathematically justified
 extensions from the preceding round. They are not promised successful

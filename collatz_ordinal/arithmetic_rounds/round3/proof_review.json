@@ -1,0 +1,46 @@
+{
+  "external_dependencies": [
+    "Rhin universal logarithmic-form bound",
+    "Yu1994 introductory p-adic valuation bound, printed pages241\u2013242"
+  ],
+  "global_coverage_proved": false,
+  "independent_review": [
+    "rightmost polynomial odd-run and analytic positivity proof checked by approximation researcher",
+    "corrected Yu introductory theorem and specialized constant checked from original rendered pages by two reviewers"
+  ],
+  "no_claims": [
+    "a coefficient crossing exists for every input",
+    "all two-phase deficits fail",
+    "general analytic cutoffs implemented numerically",
+    "universal residual coverage"
+  ],
+  "review_kind": "ordinary mathematical proof review, primary theorem audit, and exact controls; not Lean replay",
+  "root_reviewed": [
+    "three_adic/NOTE.md",
+    "bounded_runs/BOUNDED_RUNS.md",
+    "bounded_runs/SOURCES.md",
+    "polynomial_thresholds/RESULTS.md"
+  ],
+  "source_correction": "Preliminary Yu formula corrected before commit; final exact majorant418755617984000 and safeC=10^15 verified",
+  "source_sha256": {
+    "RESULTS.md": "4f4bca79e42fc8f277546e38afd7bdeb1cb978cb552419104dec4d0a43e734ed",
+    "bounded_runs/BOUNDED_RUNS.md": "aded6c3005c5a872656923b3ee183745ee88bcaf95df6a780cafcba3de6e5341",
+    "bounded_runs/SOURCES.md": "6872b77dee4b2e8b74d742dba6b6a25d6b52f44c308f81735b7e7e3416d30578",
+    "bounded_runs/bounded_runs.py": "389ba39191a2a615b0ebe548c1177c8ec2542389478756df2f6f52d163f1389c",
+    "bounded_runs/receipt.json": "4c61a667a2390cba17b407babcb2a049bc0b102685cb7dbeefad3c64ebe2a797",
+    "polynomial_thresholds/RESULTS.md": "fe6952f924fadfc0a42da5d74071211cb40cebf4ecdd192c9c1d180f046814e7",
+    "polynomial_thresholds/receipt.json": "18e5f975441be256397e04518e4d66433443276d8f62b4e2c412eec3d53bbe55",
+    "polynomial_thresholds/thresholds.py": "9f58b462fbb4c44f85c55de65d0ec8ab4a2190f1aa5ffb30209688f2488e5b41",
+    "three_adic/NOTE.md": "d4a03bd76d7d70e752b0214ef44ed0c3b6be56d2ebd38bd4b6d7e61e2d324790",
+    "three_adic/receipt.json": "7e74981ae8666536e8edb5f4e4d2cc0813d013d56ba79dcd1d240f6501ab3695",
+    "three_adic/verify_centers.py": "d99f78de3a1db21f45276b699940aca31c230d40ae8f8aef1902d6e2664c4d57"
+  },
+  "status": "reviewed",
+  "uniform_claims": [
+    "fixed-center tail criterion and K=2 exclusion",
+    "fixed polynomial-in-3^r phase parameterizations eventually fail",
+    "fixed-unit Yu lower even-run bound",
+    "first coefficient-crossing polynomial exceptional threshold",
+    "exact upper Stern\u2013Brocot threshold envelope"
+  ]
+}

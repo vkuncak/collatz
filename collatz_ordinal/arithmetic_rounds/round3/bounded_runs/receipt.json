@@ -1,0 +1,177 @@
+{
+  "status": "passed",
+  "uniform_proof": "BOUNDED_RUNS.md",
+  "yu_coefficient_integer_majorant": 418755617984000,
+  "safe_yu_coefficient": 1000000000000000,
+  "polynomial_residue_controls": 1746,
+  "constant_term_controls": [
+    {
+      "constant_term": -10,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": -9,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": -8,
+      "exclusion_from_r": 2
+    },
+    {
+      "constant_term": -7,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": -6,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": -5,
+      "exclusion_from_r": 3
+    },
+    {
+      "constant_term": -4,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": -3,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": -2,
+      "exclusion_from_r": 2
+    },
+    {
+      "constant_term": -1,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": 0,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": 1,
+      "exclusion_from_r": 2
+    },
+    {
+      "constant_term": 2,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": 3,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": 4,
+      "exclusion_from_r": 4
+    },
+    {
+      "constant_term": 5,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": 6,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": 7,
+      "exclusion_from_r": 2
+    },
+    {
+      "constant_term": 8,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": 9,
+      "exclusion_from_r": 1
+    },
+    {
+      "constant_term": 10,
+      "exclusion_from_r": 2
+    }
+  ],
+  "worked_cancellation_controls": [
+    {
+      "r": 1,
+      "t": 3,
+      "numerator_bit_length": 18,
+      "numerator_valuation": 2,
+      "first_odd_length_required": 3,
+      "maximum_integral_first_odd_length": 1
+    },
+    {
+      "r": 2,
+      "t": 9,
+      "numerator_bit_length": 48,
+      "numerator_valuation": 3,
+      "first_odd_length_required": 9,
+      "maximum_integral_first_odd_length": 2
+    },
+    {
+      "r": 3,
+      "t": 27,
+      "numerator_bit_length": 138,
+      "numerator_valuation": 4,
+      "first_odd_length_required": 27,
+      "maximum_integral_first_odd_length": 3
+    },
+    {
+      "r": 4,
+      "t": 81,
+      "numerator_bit_length": 408,
+      "numerator_valuation": 5,
+      "first_odd_length_required": 81,
+      "maximum_integral_first_odd_length": 4
+    },
+    {
+      "r": 5,
+      "t": 243,
+      "numerator_bit_length": 1218,
+      "numerator_valuation": 6,
+      "first_odd_length_required": 243,
+      "maximum_integral_first_odd_length": 5
+    },
+    {
+      "r": 6,
+      "t": 729,
+      "numerator_bit_length": 3648,
+      "numerator_valuation": 7,
+      "first_odd_length_required": 729,
+      "maximum_integral_first_odd_length": 6
+    },
+    {
+      "r": 7,
+      "t": 2187,
+      "numerator_bit_length": 10938,
+      "numerator_valuation": 8,
+      "first_odd_length_required": 2187,
+      "maximum_integral_first_odd_length": 7
+    },
+    {
+      "r": 8,
+      "t": 6561,
+      "numerator_bit_length": 32808,
+      "numerator_valuation": 9,
+      "first_odd_length_required": 6561,
+      "maximum_integral_first_odd_length": 8
+    },
+    {
+      "r": 9,
+      "t": 19683,
+      "numerator_bit_length": 98418,
+      "numerator_valuation": 10,
+      "first_odd_length_required": 19683,
+      "maximum_integral_first_odd_length": 9
+    },
+    {
+      "r": 10,
+      "t": 59049,
+      "numerator_bit_length": 295248,
+      "numerator_valuation": 11,
+      "first_odd_length_required": 59049,
+      "maximum_integral_first_odd_length": 10
+    }
+  ],
+  "general_analytic_cutoff_implemented": false,
+  "finite_checks_are_not_the_uniform_proofs": true
+}

@@ -1,0 +1,3 @@
+'CollatzOrdinal.callRankGraph_isFunctionFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.callDependency_rank_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.callDependencyGraph_wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]

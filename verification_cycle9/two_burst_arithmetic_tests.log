@@ -1,0 +1,12 @@
+test_bank_pump_and_disjoint_density (collatz_ordinal.two_burst_arithmetic.test_arithmetic.ArithmeticTests.test_bank_pump_and_disjoint_density) ... ok
+test_delayed_terminal_exact_tier_and_strict_new_cylinder (collatz_ordinal.two_burst_arithmetic.test_arithmetic.ArithmeticTests.test_delayed_terminal_exact_tier_and_strict_new_cylinder) ... ok
+test_independent_flat_compressed_and_direct_parity (collatz_ordinal.two_burst_arithmetic.test_arithmetic.ArithmeticTests.test_independent_flat_compressed_and_direct_parity) ... ok
+test_original_target_cutoff_and_changed_guard_negative_controls (collatz_ordinal.two_burst_arithmetic.test_arithmetic.ArithmeticTests.test_original_target_cutoff_and_changed_guard_negative_controls) ... ok
+test_reset_uniform_raw_obstruction_and_public_scope (collatz_ordinal.two_burst_arithmetic.test_arithmetic.ArithmeticTests.test_reset_uniform_raw_obstruction_and_public_scope) ... ok
+test_uniform_exact_frozen_tier_and_clipped_prefix (collatz_ordinal.two_burst_arithmetic.test_arithmetic.ArithmeticTests.test_uniform_exact_frozen_tier_and_clipped_prefix) ... ok
+test_uniform_formula_and_maximal_parser_extension (collatz_ordinal.two_burst_arithmetic.test_arithmetic.ArithmeticTests.test_uniform_formula_and_maximal_parser_extension) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.058s
+
+OK

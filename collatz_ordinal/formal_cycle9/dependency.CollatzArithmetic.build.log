@@ -1,0 +1,8 @@
+'CollatzOrdinal.half_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.ordinaryGraph_isFunctionFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcutGraph_isFunctionFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.ordinary_firstDescent_iff_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_firstDescent_iff_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.ordinary_shortcut_basin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.ordinary_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.shortcut_three' depends on axioms: [propext, Classical.choice, Quot.sound]

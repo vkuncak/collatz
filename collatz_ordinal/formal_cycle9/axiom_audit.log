@@ -1,0 +1,22 @@
+'CollatzOrdinal.finite_square_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.finite_square_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.three_lt_square_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.three_power_lt_square_two_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.positive_phase_factor_lt_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.finite_double_eq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.finite_successor_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.successor_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.ordinal_successor_lt_cancel' depends on axioms: [propext]
+'CollatzOrdinal.closedPhase_endpoint_lt_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.closedPhase_endpoint_lt_square_from_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.closedPhase_endpoint_from_exact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.closedPhase_reduced_endpoint_lt_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.closedPhase_setup_isBoundedCallDependency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.closedPhase_setup_rank_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Representation audit passed for 15 roots with the documented bootstrap cuts. Excluded [Nat,
+ Int,
+ Rat,
+ List,
+ Fin,
+ Quotient,
+ ConLeche.SetTheory.vnat].

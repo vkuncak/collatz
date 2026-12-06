@@ -1,0 +1,13 @@
+test_compressed_programs_match_independent_parity_and_affine_checks (collatz_ordinal.two_burst.test_two_burst.TwoBurstTests.test_compressed_programs_match_independent_parity_and_affine_checks) ... ok
+test_explicit_reset_obstruction_and_other_raw_gaps (collatz_ordinal.two_burst.test_two_burst.TwoBurstTests.test_explicit_reset_obstruction_and_other_raw_gaps) ... ok
+test_first_failure_is_separate_from_full_class_soundness (collatz_ordinal.two_burst.test_two_burst.TwoBurstTests.test_first_failure_is_separate_from_full_class_soundness) ... ok
+test_invalid_programs_and_tampered_original_target_data (collatz_ordinal.two_burst.test_two_burst.TwoBurstTests.test_invalid_programs_and_tampered_original_target_data) ... ok
+test_maximal_final_tail_and_successful_word_bounds (collatz_ordinal.two_burst.test_two_burst.TwoBurstTests.test_maximal_final_tail_and_successful_word_bounds) ... ok
+test_previous_public_successes_and_bounded_nonmember_parsing (collatz_ordinal.two_burst.test_two_burst.TwoBurstTests.test_previous_public_successes_and_bounded_nonmember_parsing) ... ok
+test_uniform_v_families_and_pumped_seed_edge (collatz_ordinal.two_burst.test_two_burst.TwoBurstTests.test_uniform_v_families_and_pumped_seed_edge) ... ok
+test_uniform_whole_class_new_coverage_and_exact_special_tier (collatz_ordinal.two_burst.test_two_burst.TwoBurstTests.test_uniform_whole_class_new_coverage_and_exact_special_tier) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.042s
+
+OK

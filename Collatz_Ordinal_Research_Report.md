@@ -1,7 +1,7 @@
-# Collatz from the viewpoint of ordinals: research through cycle 8
+# Collatz from the viewpoint of ordinals: research through cycle 9
 
 Date: 6 December 2026. This report consolidates the executed research in
-cycles 1–8. Previous reports, source files, and execution receipts remain
+cycles 1–9. Previous reports, source files, and execution receipts remain
 available. Statements below distinguish paper proofs, executable checks,
 and kernel-checked internal theorems.
 
@@ -32,14 +32,21 @@ arbitrarily high levels, while an explicit reset family remains outside
 that grammar. These distinctions are part of the results, not omitted
 premises.
 
-The newest arithmetic improvement permits an arbitrary contracting
-terminal ladder with an exact original-target cutoff. Its complete
-recognizer has a proved input-size bound: every accepted word has fewer
-than six times the input's bit length in shortcut steps. The least newly
-covered input relative to the preceding public selector is 305,147,
-certified at exact frozen tier four. The new internal certificate theorem
-also connects normalized residue/cutoff classes to class-wide descent.
-[Cycle-7 arithmetic and parser proof](collatz_ordinal/terminal_ladders/REPORT.md)
+The newest arithmetic improvement continues through a second expanding
+burst after a first contracting tail fails to close the original target.
+Its complete recognizer has a proved input-size bound: every successful
+two-burst word has fewer than fourteen times the original input's bit
+length in shortcut steps. Every input congruent to 9,709,639 modulo 2^24
+is newly covered relative to the previous public selector; a separate
+uniform family supplies arbitrarily high frozen tiers. These are entire
+guarded classes, not extrapolations from finite sample runs.
+
+The new internal phase theorem proves the quadratic setup bound from
+explicit closed-phase arithmetic identities and then composes it with
+the natural call rank. Deriving those identities from a constructed
+maximal phase remains a separate formal obligation.
+[Cycle-9 parser and coverage](collatz_ordinal/two_burst/REPORT.md)
+[Cycle-9 conditional phase theorem](collatz_ordinal/formal_cycle9/FORMAL_RESULTS_CYCLE9.md)
 
 ## 1. Conventions and the four obligations
 
@@ -450,6 +457,161 @@ This remains an original-target failure even when four or more tail
 sources are available. The old failure of q=2h alone would not have
 established this result after that restriction was removed.
 
+## 6B. Continuing beyond a failed first tail
+
+Write P_a=1^a0 for a maximal odd run followed by exactly one even step,
+and T_q=(10)^q for an alternating contracting tail. A burst consists of
+a nonempty list of P_a phases, each a>=2, followed by T_q with q>=1.
+Cycle 9 admits at most two bursts and retains the original input n as
+the target through both of them. Its public wrapper retains the entire
+cycle-7 selector as fallback.
+
+The full word has affine action (3^s n+b)/2^k. It is admitted only if
+delta=2^k-3^s>0, with the exact strict cutoff
+
+\[
+L=\max(2,\lfloor b/\delta\rfloor+1).
+\]
+
+The parity cylinder and cutoff prove class-wide final descent. A fixed
+two-burst word can contain lifts that already descend in its first
+burst; the parser returns that earlier success. Uniform first-tail
+failure is claimed only for the separately proved families below.
+
+### A complete parser with a proved 14B budget
+
+Let ell count all expanding-phase bits, Q all alternating tail pairs,
+and B be the bit length of the original input. Each phase multiplier
+lambda_a=3^a/2^(a+1) satisfies lambda_a^3>=(9/8)^(a+1).
+All affine offsets are positive, so final descent forces the total
+multiplier below one. Combining these facts with 3^12>2^19 gives
+
+\[
+2\ell<15Q.
+\]
+
+At a tail entry u=1+4^q b with b>=1, its endpoint is x=1+3^q b.
+The inequalities u<(4/3)^q x and (4/3)^(3q)<3^q<x imply u^3<x^4.
+The expanding phases strictly increase the value before that tail.
+For two bursts with endpoints x_1 and x_2<n, this yields
+
+\[
+3^{3Q}<x_1^3x_2^3<x_2^7<n^7.
+\]
+
+Raising to the fourth power and again using 3^12>2^19 gives
+19Q<28B. Therefore the entire word length satisfies
+
+\[
+2k=2\ell+4Q<19Q<28B,\qquad k<14B.
+\]
+
+For one burst the same argument gives k<6B. The implemented recognizer
+charges every phase and every tail pair to a finite 14B budget. Every
+continuing operation strictly reduces the remaining budget; a failed
+parse returns an explicit gap. This termination argument does not
+assume that the input has a successful burst decomposition.
+
+Greedy maximal tails preserve completeness for this language. A
+nonfinal shorter tail would leave a value congruent to one modulo four,
+whose next odd run has length one and cannot start the required next
+burst. A final maximal tail only decreases further, preserving a
+shorter successful descent and satisfying the same proved word bound.
+An even maximal-tail endpoint cannot start another admitted burst.
+[Parser proof and independent review](collatz_ordinal/formal_cycle9/PEER_REVIEW_TWO_BURST.md)
+
+### A complete new residue class
+
+The word
+
+\[
+P_3T_1P_2P_2P_3T_4
+\]
+
+has 24 bits, 15 odd steps, affine offset 42,601,555, strict cutoff 18,
+and residue 9,709,639 modulo 2^24. Its least member therefore has
+
+\[
+C^{24}(9{,}709{,}639)=8{,}304{,}283<9{,}709{,}639.
+\]
+
+The first burst maps n to (81n+73)/64, which exceeds n for every
+positive n. Its maximal tail has just one pair. Thus the previous raw
+terminal-ladder recognizer always fails on this entire cylinder.
+The second group has exact frozen minimum tier three. A separate
+base-exclusion and retained-target proof gives exact minimum tier four
+for the whole class, so S_3 also fails. Every member is a new public
+success, not merely the displayed least member.
+
+This single cylinder has natural density 2^-24. The maximal-tail parser
+can return a longer word on some lifts; the uniform 24-bit certificate
+remains valid. No claim that 9,709,639 is the globally least new input
+is made.
+
+### Uniform new classes and unbounded required second-tail work
+
+For h>=max(3,t), let
+
+\[
+V_{t,h}=(110)^t\,1^h0\;10\;110\;(10)^{2h}.
+\]
+
+Every member of its guarded cylinder descends below its original input.
+Its first maximal tail has exactly one pair and remains above that
+input. Put alpha_h=(27/64)(27/32)^h and
+alpha=alpha_h(9/8)^t. The exact full endpoint is
+
+\[
+z=\alpha(n+5)+1-4\alpha_h-(33/64)(3/4)^{2h}.
+\]
+
+The parameter condition gives alpha<1/2, hence
+z<(n+7)/2<=n; the guards exclude n<7. A new frozen-base exclusion
+and source induction prove exact minimum tier t+1 on the entire class.
+The proof checks the h=5 pumped-seed discrepancy at bit 13, where
+reusing the earlier terminal-ladder comparison would have been wrong.
+For h>=8, even h pairs of the second tail still remain above the
+original target. The required second-tail work is therefore unbounded.
+
+The classes with t>=3 and h>=t are all new public successes. They are
+prefix-disjoint and have lengths 3t+5h+6, giving exact density
+
+\[
+\sum_{t\ge3}\sum_{h\ge t}2^{-(3t+5h+6)}
+=\frac1{7905\cdot2^{17}}.
+\]
+
+Natural-density existence is justified as well as the formal sum:
+every class member exceeds 3^(2h), so at most O((log X)^2) parameter
+cylinders contribute below X. Their floor-count errors are o(X), and
+the convergent remaining cylinder mass tends to zero. This family
+starts with 110 and is disjoint from the preceding 1110 cylinder.
+Consequently the lower natural density of all new public successes is
+at least
+
+\[
+2^{-24}+\frac1{7905\cdot2^{17}}
+=\frac{8033}{132623892480}.
+\]
+
+This is a rigorous lower bound; existence of a natural density for the
+entire two-burst accepted set or its full gain is not asserted.
+[Independent arithmetic and density proof](collatz_ordinal/two_burst_arithmetic/RESULTS.md)
+
+### An obstruction that more bursts alone cannot remove
+
+For the earlier reset family n_j=(2^(6j+2)-13)/9, the first maximal
+tail remains above the original target for every j. If v_2(3j-1) is
+even, its endpoint is even and cannot begin another admitted P_a phase.
+This excludes those inputs from every finite pure-burst grammar, not
+only from the two-burst parser. In particular it holds for every even j.
+For even j the endpoint is (3^(6j)-1)/8 and has exact valuation v_2(j).
+An explicit even connector is necessary to continue this language.
+
+This is a raw-language obstruction. Some members, including j=2
+(n=1819), are accepted by the S_3 fallback. It is neither a universal
+public-gap theorem nor evidence of a divergent Collatz trajectory.
+
 ## 7. What is actually kernel checked
 
 The formal developments use the pinned Jech companion and Lean 4.36.0.
@@ -459,7 +621,7 @@ hypothesis. The reported kernel axioms are propext, Classical.choice,
 and Quot.sound. The documented upstream bootstrap boundary remains part
 of the assumptions. These facts are recorded in each receipt.
 
-Through cycle 8 there are 355 audited public declarations: 287 theorems
+Through cycle 9 there are 370 audited public declarations: 302 theorems
 and 68 definitions. Important interfaces now include:
 
 - Internal terminating-basin rank and height exactly omega; conditional
@@ -484,6 +646,10 @@ and 68 definitions. Important interfaces now include:
 - Exact intrinsic ranks, pointwise minimality, and intrinsic heights for
   the full arbitrary-reset relation and its quadratic-setup subrelation:
   omega squared for the former, omega for the latter.
+- The internal arithmetic implication from positive h,a, n>=2,
+  n+1=2^h*a, and 2y+1<=3^h*a to y<n², together with exact first-even
+  and reduced-endpoint interfaces. These supplied identities imply an
+  actual bounded setup edge and strict decrease of the natural call rank.
 
 The last graph permits arbitrary positive setup resets and even unused
 drain states. This structural overapproximation strengthens its
@@ -497,6 +663,7 @@ internal leastness; executable extraction is not claimed.
 [Cycle-6 graph theorem](collatz_ordinal/formal_cycle6/FORMAL_RESULTS_CYCLE6.md)
 [Cycle-7 certificate theorem](collatz_ordinal/formal_cycle7/FORMAL_RESULTS_CYCLE7.md)
 [Cycle-8 intrinsic ranks](collatz_ordinal/formal_cycle8/FORMAL_RESULTS_CYCLE8.md)
+[Cycle-9 conditional phase inclusion](collatz_ordinal/formal_cycle9/FORMAL_RESULTS_CYCLE9.md)
 
 ## 8. Ordinal interpretation and barriers that remain in force
 
@@ -576,9 +743,12 @@ that crossing. The source and continuing-drain edges already match the
 ranked schemes. Thus the ordinary arithmetic proof places the actual
 logical call dependencies inside the quadratic abstraction.
 
-This phase inclusion and complete Python transition refinement are not
-yet kernel-checked in cycle 8. They must be distinguished from the
-verified exact abstract graph theorems. The executable arithmetic module
+Cycle 9 kernel-checks the quadratic conclusion from the displayed
+closed-phase identities and its composition with the natural rank.
+Extraction of those identities from a constructed maximal phase and
+complete Python transition refinement remain outside that theorem.
+They must be distinguished from the verified abstract graph and
+conditional arithmetic theorems. The executable arithmetic module
 checks full and clipped phases and verifies edges symbolically, including
 levels too large to materialize their rank integers. Its optional integer
 display limit is not selector fuel or a mathematical termination premise.
@@ -632,20 +802,22 @@ No claim of priority in the research literature is made.
 | 6 | 14 | 40 |
 | 7 | 20 | 31 |
 | 8 | 12 | 65 |
-| Total | 150 | 355 |
+| 9 | 15 | 15 |
+| Total | 165 | 370 |
 
 Every completed cycle has exact commands, execution logs, source/result
-hashes, and its own formal receipt. The cycle-8 replay preserved the
-previous recorded Python artifacts; its formal replay preserved all 98
-hashes recorded by formal cycles 1–7. Reproduction instructions are in
+hashes, and its own formal receipt. The cycle-9 replay preserved the
+previous recorded Python artifacts; its formal replay preserved all 120
+hashes recorded by formal cycles 1–8. Reproduction instructions are in
 [README.md](README.md). Tests support the implementations; parameter-wide
 claims rely on the written proofs and, where specified, the Lean kernel.
 
-The next coverage step moves beyond a first terminal ladder that fails
-to close its original target: an at-most-two-burst grammar is being
-developed with a proposed proof-derived 14B full-word bound. Formal
-arithmetic phase inclusion and concrete checker/compiler refinement
-remain separate tasks. The principal missing theorem is still universal
-coverage or another independently justified global progress argument.
+The next coverage work studies a parameterized finite burst count with
+a proved input-derived recognition bound, while keeping the infinite
+even-connector obstruction explicit. The next formal task constructs
+actual guarded phases to discharge the closed-phase identities, followed
+by concrete checker/compiler refinement as a separate obligation.
+The principal missing theorem is still universal coverage or another
+independently justified global progress argument.
 The complete revised priorities and acceptance criteria are in
 [the revised plan](Collatz_Ordinal_Revised_Plan.md).

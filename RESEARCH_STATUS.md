@@ -1,43 +1,46 @@
 # Research checkpoints
 
-Completed cycles: **1–8**. Read the current research report, revised plan,
-and `CHECKPOINT_CYCLE8.md`. Historical consolidated reports/plans through
-cycle7 are preserved alongside earlier component checkpoints.
+Completed cycles: **1–9**. Read the current research report, revised plan,
+and `CHECKPOINT_CYCLE9.md`. Historical consolidated reports/plans through
+cycle 8 are preserved alongside earlier component checkpoints.
 
-Totals: **150 Python test groups;355 audited Lean public declarations**.
-Cycle8 adds12 groups and65 declarations. Exact source/result hashes,
+Totals: **165 Python test groups; 370 audited Lean public declarations**.
+Cycle 9 adds 15 groups and 15 theorems. Exact source/result hashes,
 combined replays, independent reviews, and formal audits passed.
 
-The ordinal distinction is now precise and kernel checked: the unchanged
-arbitrary-reset call abstraction has intrinsic heightomega²; its subrelation
-with setupy<=n² has exact natural ranks and intrinsic heightomega. Actual
-maximal phases and clipped setup points satisfy that bound by the separate
-arithmetic proof/checker. Full Python refinement remains unformalized.
+The ordinal distinction is precise and kernel checked: the unchanged
+arbitrary-reset abstraction has intrinsic height omega²; its subrelation
+with setup y<=n² has exact natural ranks and intrinsic height omega.
+Cycle 9 proves the conditional arithmetic implication from supplied
+closed-phase identities to this bounded setup and its rank decrease.
+Actual internal phase construction and full Python refinement remain open.
 
-The current public certificate selector uses generalized terminal ladders
-with an exact cutoff and a5B parser budget, retaining S_3. Its least new
-input relative to cycle6 is305,147. Neither the ranks nor the partial
-selector prove universal Collatz coverage.
+The current public selector permits at most two expanding-phase/tail
+bursts with a complete 14B budget and retains the entire cycle-7 fallback.
+Every input congruent to 9,709,639 modulo 2^24 is newly accepted and has
+exact frozen tier four. A disjoint infinite family has unbounded frozen
+tiers and required second-tail work. Their union supplies a rigorous
+strict-gain lower-density bound, not a density assertion for the full
+new domain. Universal Collatz coverage remains unproved.
 
-## Active cycle9 reservations
+## Active cycle-10 reservations
 
 The active session is working in the sibling research workspace:
 
-- `two_burst/`: allow at most two expanding-phase/alternating-tail bursts,
-  with exact final descent and a reviewed14B full-word recognition bound.
-- `two_burst_arithmetic/`: independent guards/parameter classes, concrete
-  strict gains, and precisely scoped reset-family complements.
-- `formal_cycle9/`: a conditional internal quadratic phase-bound theorem
-  from explicit closed-phase arithmetic identities, plus parser review.
+- `multi_burst/`: a supplied finite burst count R, a proved rational
+  full-word bound 18*((4/3)^R-1)*B, and independently total recognition.
+- `multi_burst_arithmetic/`: independent parameter families separating
+  burst counts and frozen tiers, with original-target and base audits.
+- `formal_cycle10/`: construct odd/even factorization and actual guarded
+  phases internally, aiming to discharge cycle 9's phase identities.
 
-The second burst may continue after the first tail fails the original
-input target. Do not assume the old exact minimum-tier theorem applies
-without a new proof. A raw even tail endpoint can still end this language.
-These new tasks are not yet part of the verified checkpoint.
+These are reserved tasks, not completed cycle-9 results. The even-endpoint
+reset obstruction applies to EVERY pure-burst count, so a larger R cannot
+by itself prove coverage. A new even connector needs a new bound proof.
 
 An hourly continuation is enabled. Inspect active reservations before
 starting duplicate work; use an isolated worktree for concurrent edits.
 Preserve earlier sources/receipts, never force-push, and use the configured
 credential helper without inspecting or copying its credential file.
-Commit and push completed, reviewed milestones. Universal coverage remains
-the principal open obligation.
+Commit and push completed, reviewed milestones. The latest current
+report, plan, and status take precedence over historical plans.

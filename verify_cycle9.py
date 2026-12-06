@@ -1,0 +1,87 @@
+"""Replay cycle 9 and verify preservation of recorded cycle-8 sources."""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import platform
+import re
+import subprocess
+import sys
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main() -> int:
+    root = Path(__file__).resolve().parent
+    output = root / "verification_cycle9"
+    output.mkdir(exist_ok=True)
+    previous = root / "verification_cycle8" / "python_receipt.json"
+    baseline = json.loads(previous.read_text())
+    preserved = {}
+    for field in ("source_sha256", "result_sha256"):
+        for name, expected in baseline[field].items():
+            actual = sha256(root / name)
+            if actual != expected:
+                raise AssertionError("previous recorded artifact changed: " + name)
+            preserved[name] = actual
+    preservation = {
+        "status": "passed", "previous_receipt": str(previous.relative_to(root)),
+        "previous_receipt_sha256": sha256(previous),
+        "recorded_artifacts_preserved": len(preserved), "sha256": preserved,
+    }
+    (output / "baseline_preservation.json").write_text(json.dumps(preservation, indent=2) + "\n")
+    jobs = [
+        ("two_burst_tests", ["-m", "unittest", "-v", "collatz_ordinal.two_burst.test_two_burst"]),
+        ("two_burst_arithmetic_tests", ["-m", "unittest", "-v", "collatz_ordinal.two_burst_arithmetic.test_arithmetic"]),
+        ("two_burst_experiments", ["-m", "collatz_ordinal.two_burst.experiments"]),
+        ("two_burst_arithmetic_experiments", ["-m", "collatz_ordinal.two_burst_arithmetic.experiments"]),
+    ]
+    receipt = {
+        "status": "running", "python": platform.python_version(),
+        "scope": "Cycle-9 exact Python checks and finite replays; internal Lean verification has its own receipt.",
+        "test_groups": 0, "jobs": [],
+    }
+    target = output / "python_receipt.json"
+    for label, arguments in jobs:
+        result = subprocess.run([sys.executable, *arguments], cwd=root, text=True, capture_output=True)
+        combined = result.stdout + result.stderr
+        log = output / (label + ".log")
+        log.write_text(combined)
+        count = re.search(r"Ran (\d+) tests? in", combined)
+        groups = int(count.group(1)) if count else 0
+        receipt["test_groups"] += groups
+        receipt["jobs"].append({
+            "name": label, "arguments": arguments, "working_directory": ".",
+            "exit_code": result.returncode, "test_groups": groups,
+            "log": str(log.relative_to(root)), "log_sha256": sha256(log),
+        })
+        print(label + ": " + ("PASS" if result.returncode == 0 else "FAIL"), flush=True)
+        if result.returncode:
+            print(combined)
+            receipt["status"] = "failed"
+            target.write_text(json.dumps(receipt, indent=2) + "\n")
+            return result.returncode
+    sources = [root / name for name in baseline["source_sha256"]]
+    sources.append(Path(__file__))
+    folders = ("two_burst", "two_burst_arithmetic")
+    for folder in folders:
+        sources.extend((root / "collatz_ordinal" / folder).glob("*.py"))
+    receipt["source_sha256"] = {str(path.relative_to(root)): sha256(path) for path in sorted(set(sources))}
+    receipt["result_sha256"] = {
+        str(path.relative_to(root)): sha256(path)
+        for path in (root / "collatz_ordinal" / folder / "results.json" for folder in folders)
+    }
+    receipt["baseline_preservation_sha256"] = sha256(output / "baseline_preservation.json")
+    receipt["status"] = "passed"
+    receipt["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
+    target.write_text(json.dumps(receipt, indent=2) + "\n")
+    print(f"Cycle 9: {receipt['test_groups']} test groups and all experiment jobs passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

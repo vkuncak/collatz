@@ -1,0 +1,12 @@
+{
+  "output": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/two_burst_arithmetic/results.json",
+  "uniform_lift_audits": 18,
+  "fixed_class_lift_audits": 3,
+  "reset_audits": 13,
+  "finite_reset_raw_successes": 0,
+  "new_public_density_lower_bound": {
+    "numerator": 8033,
+    "denominator": 132623892480,
+    "rounded_decimal_50_significant_digits": "6.0569780073461466239721695129664769133459835547122E-8"
+  }
+}

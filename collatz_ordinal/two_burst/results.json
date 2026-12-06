@@ -1,0 +1,1456 @@
+{
+  "scope": "Exact guarded partial selector; no universal Collatz coverage claim.",
+  "successful_word_bounds": {
+    "one_burst": "K < 6*bit_length(n)",
+    "two_bursts": "K < 14*bit_length(n)"
+  },
+  "new_entire_cylinder": {
+    "program": {
+      "nodes": [
+        {
+          "kind": "phase",
+          "parameter": 3,
+          "children": []
+        },
+        {
+          "kind": "phase",
+          "parameter": 1,
+          "children": []
+        },
+        {
+          "kind": "phase",
+          "parameter": 2,
+          "children": []
+        },
+        {
+          "kind": "repeat",
+          "parameter": 2,
+          "children": [
+            2
+          ]
+        },
+        {
+          "kind": "repeat",
+          "parameter": 4,
+          "children": [
+            1
+          ]
+        },
+        {
+          "kind": "sequence",
+          "parameter": null,
+          "children": [
+            0,
+            1,
+            3,
+            0,
+            4
+          ]
+        }
+      ],
+      "root": 5,
+      "depth": 24,
+      "residue": 9709639,
+      "lower_bound": 18,
+      "least": 9709639,
+      "steps": 24,
+      "odd_steps": 15,
+      "offset": 42601555
+    },
+    "first_failure_condition": {
+      "kind": "automatic_for_every_positive_input"
+    },
+    "minimum_frozen_tier": 4,
+    "least_endpoint": 8304283,
+    "density": {
+      "numerator": 1,
+      "denominator": 16777216,
+      "decimal_approximation": 5.960464477539063e-08
+    },
+    "sample_lifts": [
+      {
+        "lift": 0,
+        "input": 9709639,
+        "previous_public_status": "coverage_gap",
+        "new_public_status": "certified",
+        "frozen_tier_statuses": [
+          "coverage_gap",
+          "coverage_gap",
+          "coverage_gap",
+          "coverage_gap",
+          "certified"
+        ],
+        "recognition": {
+          "status": "recognized",
+          "reason": "a maximal terminal tail closes the original target",
+          "start": 9709639,
+          "bursts": [
+            {
+              "phase_lengths": [
+                3
+              ],
+              "tail_pairs": 1
+            },
+            {
+              "phase_lengths": [
+                2,
+                2,
+                3
+              ],
+              "tail_pairs": 4
+            }
+          ],
+          "tail_records": [
+            {
+              "start": 9709639,
+              "tail_entry": 16385017,
+              "tail_pairs": 1,
+              "endpoint": 12288763,
+              "below_original_target": false,
+              "endpoint_is_odd": true
+            },
+            {
+              "start": 12288763,
+              "tail_entry": 26245633,
+              "tail_pairs": 4,
+              "endpoint": 8304283,
+              "below_original_target": true,
+              "endpoint_is_odd": true
+            }
+          ],
+          "endpoint": 8304283,
+          "bit_budget": 336,
+          "consumed_bits": 24,
+          "phase_reads": 4,
+          "dependency_trace": [
+            [
+              336,
+              332
+            ],
+            [
+              332,
+              330
+            ],
+            [
+              330,
+              327
+            ],
+            [
+              327,
+              324
+            ],
+            [
+              324,
+              320
+            ],
+            [
+              320,
+              312
+            ]
+          ]
+        }
+      },
+      {
+        "lift": 1,
+        "input": 26486855,
+        "previous_public_status": "coverage_gap",
+        "new_public_status": "certified",
+        "frozen_tier_statuses": [
+          "coverage_gap",
+          "coverage_gap",
+          "coverage_gap",
+          "coverage_gap",
+          "certified"
+        ],
+        "recognition": {
+          "status": "recognized",
+          "reason": "a maximal terminal tail closes the original target",
+          "start": 26486855,
+          "bursts": [
+            {
+              "phase_lengths": [
+                3
+              ],
+              "tail_pairs": 1
+            },
+            {
+              "phase_lengths": [
+                2,
+                2,
+                3
+              ],
+              "tail_pairs": 4
+            }
+          ],
+          "tail_records": [
+            {
+              "start": 26486855,
+              "tail_entry": 44696569,
+              "tail_pairs": 1,
+              "endpoint": 33522427,
+              "below_original_target": false,
+              "endpoint_is_odd": true
+            },
+            {
+              "start": 33522427,
+              "tail_entry": 71595265,
+              "tail_pairs": 4,
+              "endpoint": 22653190,
+              "below_original_target": true,
+              "endpoint_is_odd": false
+            }
+          ],
+          "endpoint": 22653190,
+          "bit_budget": 350,
+          "consumed_bits": 24,
+          "phase_reads": 4,
+          "dependency_trace": [
+            [
+              350,
+              346
+            ],
+            [
+              346,
+              344
+            ],
+            [
+              344,
+              341
+            ],
+            [
+              341,
+              338
+            ],
+            [
+              338,
+              334
+            ],
+            [
+              334,
+              326
+            ]
+          ]
+        }
+      },
+      {
+        "lift": 2,
+        "input": 43264071,
+        "previous_public_status": "coverage_gap",
+        "new_public_status": "certified",
+        "frozen_tier_statuses": [
+          "coverage_gap",
+          "coverage_gap",
+          "coverage_gap",
+          "coverage_gap",
+          "certified"
+        ],
+        "recognition": {
+          "status": "recognized",
+          "reason": "a maximal terminal tail closes the original target",
+          "start": 43264071,
+          "bursts": [
+            {
+              "phase_lengths": [
+                3
+              ],
+              "tail_pairs": 1
+            },
+            {
+              "phase_lengths": [
+                2,
+                2,
+                3
+              ],
+              "tail_pairs": 6
+            }
+          ],
+          "tail_records": [
+            {
+              "start": 43264071,
+              "tail_entry": 73008121,
+              "tail_pairs": 1,
+              "endpoint": 54756091,
+              "below_original_target": false,
+              "endpoint_is_odd": true
+            },
+            {
+              "start": 54756091,
+              "tail_entry": 116944897,
+              "tail_pairs": 6,
+              "endpoint": 20813680,
+              "below_original_target": true,
+              "endpoint_is_odd": false
+            }
+          ],
+          "endpoint": 20813680,
+          "bit_budget": 364,
+          "consumed_bits": 28,
+          "phase_reads": 4,
+          "dependency_trace": [
+            [
+              364,
+              360
+            ],
+            [
+              360,
+              358
+            ],
+            [
+              358,
+              355
+            ],
+            [
+              355,
+              352
+            ],
+            [
+              352,
+              348
+            ],
+            [
+              348,
+              336
+            ]
+          ]
+        }
+      },
+      {
+        "lift": 7,
+        "input": 127150151,
+        "previous_public_status": "coverage_gap",
+        "new_public_status": "certified",
+        "frozen_tier_statuses": [
+          "coverage_gap",
+          "coverage_gap",
+          "coverage_gap",
+          "coverage_gap",
+          "certified"
+        ],
+        "recognition": {
+          "status": "recognized",
+          "reason": "a maximal terminal tail closes the original target",
+          "start": 127150151,
+          "bursts": [
+            {
+              "phase_lengths": [
+                3
+              ],
+              "tail_pairs": 1
+            },
+            {
+              "phase_lengths": [
+                2,
+                2,
+                3
+              ],
+              "tail_pairs": 4
+            }
+          ],
+          "tail_records": [
+            {
+              "start": 127150151,
+              "tail_entry": 214565881,
+              "tail_pairs": 1,
+              "endpoint": 160924411,
+              "below_original_target": false,
+              "endpoint_is_odd": true
+            },
+            {
+              "start": 160924411,
+              "tail_entry": 343693057,
+              "tail_pairs": 4,
+              "endpoint": 108746632,
+              "below_original_target": true,
+              "endpoint_is_odd": false
+            }
+          ],
+          "endpoint": 108746632,
+          "bit_budget": 378,
+          "consumed_bits": 24,
+          "phase_reads": 4,
+          "dependency_trace": [
+            [
+              378,
+              374
+            ],
+            [
+              374,
+              372
+            ],
+            [
+              372,
+              369
+            ],
+            [
+              369,
+              366
+            ],
+            [
+              366,
+              362
+            ],
+            [
+              362,
+              354
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "uniform_V_family_samples": [
+    {
+      "t": 0,
+      "h": 3,
+      "minimum_frozen_tier_by_theorem": 1,
+      "input": 1070151,
+      "program_steps": 21,
+      "program_nodes": 5,
+      "program_endpoint": 271189,
+      "first_tail_endpoint": 1354411,
+      "after_h_final_pairs": 642817,
+      "after_h_final_pairs_above_original": false,
+      "recognition": {
+        "status": "recognized",
+        "reason": "a maximal terminal tail closes the original target",
+        "start": 1070151,
+        "bursts": [
+          {
+            "phase_lengths": [
+              3
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2
+            ],
+            "tail_pairs": 7
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 1070151,
+            "tail_entry": 1805881,
+            "tail_pairs": 1,
+            "endpoint": 1354411,
+            "below_original_target": false,
+            "endpoint_is_odd": true
+          },
+          {
+            "start": 1354411,
+            "tail_entry": 1523713,
+            "tail_pairs": 7,
+            "endpoint": 203392,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "endpoint": 203392,
+        "bit_budget": 294,
+        "consumed_bits": 23,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            294,
+            290
+          ],
+          [
+            290,
+            288
+          ],
+          [
+            288,
+            285
+          ],
+          [
+            285,
+            271
+          ]
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "h": 3,
+      "minimum_frozen_tier_by_theorem": 2,
+      "input": 4679515,
+      "program_steps": 24,
+      "program_nodes": 5,
+      "program_endpoint": 1334071,
+      "first_tail_endpoint": 6662827,
+      "after_h_final_pairs": 3162241,
+      "after_h_final_pairs_above_original": false,
+      "recognition": {
+        "status": "recognized",
+        "reason": "a maximal terminal tail closes the original target",
+        "start": 4679515,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              3
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2
+            ],
+            "tail_pairs": 6
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 4679515,
+            "tail_entry": 8883769,
+            "tail_pairs": 1,
+            "endpoint": 6662827,
+            "below_original_target": false,
+            "endpoint_is_odd": true
+          },
+          {
+            "start": 6662827,
+            "tail_entry": 7495681,
+            "tail_pairs": 6,
+            "endpoint": 1334071,
+            "below_original_target": true,
+            "endpoint_is_odd": true
+          }
+        ],
+        "endpoint": 1334071,
+        "bit_budget": 322,
+        "consumed_bits": 24,
+        "phase_reads": 3,
+        "dependency_trace": [
+          [
+            322,
+            319
+          ],
+          [
+            319,
+            315
+          ],
+          [
+            315,
+            313
+          ],
+          [
+            313,
+            310
+          ],
+          [
+            310,
+            298
+          ]
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "h": 5,
+      "minimum_frozen_tier_by_theorem": 3,
+      "input": 67008346363,
+      "program_steps": 37,
+      "program_nodes": 6,
+      "program_endpoint": 15299832097,
+      "first_tail_endpoint": 241502431915,
+      "after_h_final_pairs": 64473366529,
+      "after_h_final_pairs_above_original": false,
+      "recognition": {
+        "status": "recognized",
+        "reason": "a maximal terminal tail closes the original target",
+        "start": 67008346363,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              2,
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2
+            ],
+            "tail_pairs": 12
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 67008346363,
+            "tail_entry": 322003242553,
+            "tail_pairs": 1,
+            "endpoint": 241502431915,
+            "below_original_target": false,
+            "endpoint_is_odd": true
+          },
+          {
+            "start": 241502431915,
+            "tail_entry": 271690235905,
+            "tail_pairs": 12,
+            "endpoint": 8606155555,
+            "below_original_target": true,
+            "endpoint_is_odd": true
+          }
+        ],
+        "endpoint": 8606155555,
+        "bit_budget": 504,
+        "consumed_bits": 41,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            504,
+            501
+          ],
+          [
+            501,
+            498
+          ],
+          [
+            498,
+            492
+          ],
+          [
+            492,
+            490
+          ],
+          [
+            490,
+            487
+          ],
+          [
+            487,
+            463
+          ]
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "h": 3,
+      "minimum_frozen_tier_by_theorem": 4,
+      "input": 878598139,
+      "program_steps": 30,
+      "program_nodes": 6,
+      "program_endpoint": 317010025,
+      "first_tail_endpoint": 1583262379,
+      "after_h_final_pairs": 751431169,
+      "after_h_final_pairs_above_original": false,
+      "recognition": {
+        "status": "recognized",
+        "reason": "a maximal terminal tail closes the original target",
+        "start": 878598139,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              2,
+              2,
+              3
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2
+            ],
+            "tail_pairs": 7
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 878598139,
+            "tail_entry": 2111016505,
+            "tail_pairs": 1,
+            "endpoint": 1583262379,
+            "below_original_target": false,
+            "endpoint_is_odd": true
+          },
+          {
+            "start": 1583262379,
+            "tail_entry": 1781170177,
+            "tail_pairs": 7,
+            "endpoint": 237757519,
+            "below_original_target": true,
+            "endpoint_is_odd": true
+          }
+        ],
+        "endpoint": 237757519,
+        "bit_budget": 420,
+        "consumed_bits": 32,
+        "phase_reads": 5,
+        "dependency_trace": [
+          [
+            420,
+            417
+          ],
+          [
+            417,
+            414
+          ],
+          [
+            414,
+            411
+          ],
+          [
+            411,
+            407
+          ],
+          [
+            407,
+            405
+          ],
+          [
+            405,
+            402
+          ],
+          [
+            402,
+            388
+          ]
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "h": 8,
+      "minimum_frozen_tier_by_theorem": 4,
+      "input": 28825969687087099,
+      "program_steps": 55,
+      "program_nodes": 6,
+      "program_endpoint": 4447700857063441,
+      "first_tail_endpoint": 394459875321227947,
+      "after_h_final_pairs": 44426843982397441,
+      "after_h_final_pairs_above_original": true,
+      "recognition": {
+        "status": "recognized",
+        "reason": "a maximal terminal tail closes the original target",
+        "start": 28825969687087099,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              2,
+              2,
+              8
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2
+            ],
+            "tail_pairs": 18
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 28825969687087099,
+            "tail_entry": 525946500428303929,
+            "tail_pairs": 1,
+            "endpoint": 394459875321227947,
+            "below_original_target": false,
+            "endpoint_is_odd": true
+          },
+          {
+            "start": 394459875321227947,
+            "tail_entry": 443767359736381441,
+            "tail_pairs": 18,
+            "endpoint": 2501831732098186,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "endpoint": 2501831732098186,
+        "bit_budget": 770,
+        "consumed_bits": 59,
+        "phase_reads": 5,
+        "dependency_trace": [
+          [
+            770,
+            767
+          ],
+          [
+            767,
+            764
+          ],
+          [
+            764,
+            761
+          ],
+          [
+            761,
+            752
+          ],
+          [
+            752,
+            750
+          ],
+          [
+            750,
+            747
+          ],
+          [
+            747,
+            711
+          ]
+        ]
+      }
+    },
+    {
+      "t": 12,
+      "h": 12,
+      "minimum_frozen_tier_by_theorem": 13,
+      "input": 3507928958574657586232326881275,
+      "program_steps": 102,
+      "program_nodes": 6,
+      "program_endpoint": 791826950424716580666981940957,
+      "first_tail_endpoint": 701467307819896525543833535687339,
+      "after_h_final_pairs": 24997416047871281690030276345857,
+      "after_h_final_pairs_above_original": true,
+      "recognition": {
+        "status": "recognized",
+        "reason": "a maximal terminal tail closes the original target",
+        "start": 3507928958574657586232326881275,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              12
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2
+            ],
+            "tail_pairs": 25
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 3507928958574657586232326881275,
+            "tail_entry": 935289743759862034058444714249785,
+            "tail_pairs": 1,
+            "endpoint": 701467307819896525543833535687339,
+            "below_original_target": false,
+            "endpoint_is_odd": true
+          },
+          {
+            "start": 701467307819896525543833535687339,
+            "tail_entry": 789150721297383591236812727648257,
+            "tail_pairs": 25,
+            "endpoint": 593870212818537435500236455718,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "endpoint": 593870212818537435500236455718,
+        "bit_budget": 1428,
+        "consumed_bits": 104,
+        "phase_reads": 14,
+        "dependency_trace": [
+          [
+            1428,
+            1425
+          ],
+          [
+            1425,
+            1422
+          ],
+          [
+            1422,
+            1419
+          ],
+          [
+            1419,
+            1416
+          ],
+          [
+            1416,
+            1413
+          ],
+          [
+            1413,
+            1410
+          ],
+          [
+            1410,
+            1407
+          ],
+          [
+            1407,
+            1404
+          ],
+          [
+            1404,
+            1401
+          ],
+          [
+            1401,
+            1398
+          ],
+          [
+            1398,
+            1395
+          ],
+          [
+            1395,
+            1392
+          ],
+          [
+            1392,
+            1379
+          ],
+          [
+            1379,
+            1377
+          ],
+          [
+            1377,
+            1374
+          ],
+          [
+            1374,
+            1324
+          ]
+        ]
+      }
+    }
+  ],
+  "proven_disjoint_gain_subunion": {
+    "fixed_cylinder_density": {
+      "numerator": 1,
+      "denominator": 16777216,
+      "decimal_approximation": 5.960464477539063e-08
+    },
+    "V_t_ge_3_h_ge_t_density": {
+      "numerator": 1,
+      "denominator": 1036124160,
+      "decimal_approximation": 9.651352980708413e-10
+    },
+    "total_density_lower_bound": {
+      "numerator": 8033,
+      "denominator": 132623892480,
+      "decimal_approximation": 6.056978007346146e-08
+    },
+    "scope": "Lower bound for new public coverage; not its entire density."
+  },
+  "first_failure_negative_control": {
+    "class": {
+      "family": "at_most_two_bursts",
+      "bursts": [
+        {
+          "phase_lengths": [
+            2
+          ],
+          "tail_pairs": 1
+        },
+        {
+          "phase_lengths": [
+            2
+          ],
+          "tail_pairs": 2
+        }
+      ],
+      "program": {
+        "nodes": [
+          {
+            "kind": "phase",
+            "parameter": 2,
+            "children": []
+          },
+          {
+            "kind": "phase",
+            "parameter": 1,
+            "children": []
+          },
+          {
+            "kind": "repeat",
+            "parameter": 2,
+            "children": [
+              1
+            ]
+          },
+          {
+            "kind": "sequence",
+            "parameter": null,
+            "children": [
+              0,
+              1,
+              0,
+              2
+            ]
+          }
+        ],
+        "root": 3,
+        "depth": 12,
+        "residue": 3691,
+        "lower_bound": 3,
+        "least": 3691,
+        "steps": 12,
+        "odd_steps": 7,
+        "offset": 5095
+      }
+    },
+    "additional_first_failure_condition": {
+      "kind": "upper_bound_on_original_input",
+      "maximum_original_input": 4
+    },
+    "least_replay": {
+      "original_target": 3691,
+      "bursts": [
+        {
+          "start": 3691,
+          "phases": [
+            {
+              "before": 3691,
+              "odd_run": 2,
+              "after": 4153
+            }
+          ],
+          "tail_entry": 4153,
+          "tail_pairs": 1,
+          "maximal_tail": true,
+          "endpoint": 3115,
+          "below_original_target": true
+        },
+        {
+          "start": 3115,
+          "phases": [
+            {
+              "before": 3115,
+              "odd_run": 2,
+              "after": 3505
+            }
+          ],
+          "tail_entry": 3505,
+          "tail_pairs": 2,
+          "maximal_tail": true,
+          "endpoint": 1972,
+          "below_original_target": true
+        }
+      ],
+      "endpoint": 1972,
+      "earliest_tail_below_original": 1,
+      "genuine_two_burst_trace": false
+    },
+    "least_recognition": {
+      "status": "recognized",
+      "reason": "a maximal terminal tail closes the original target",
+      "start": 3691,
+      "bursts": [
+        {
+          "phase_lengths": [
+            2
+          ],
+          "tail_pairs": 1
+        }
+      ],
+      "tail_records": [
+        {
+          "start": 3691,
+          "tail_entry": 4153,
+          "tail_pairs": 1,
+          "endpoint": 3115,
+          "below_original_target": true,
+          "endpoint_is_odd": true
+        }
+      ],
+      "endpoint": 3115,
+      "bit_budget": 168,
+      "consumed_bits": 5,
+      "phase_reads": 1,
+      "dependency_trace": [
+        [
+          168,
+          165
+        ],
+        [
+          165,
+          163
+        ]
+      ]
+    }
+  },
+  "infinite_raw_complement_samples": [
+    {
+      "j": 2,
+      "recognition": {
+        "status": "coverage_gap",
+        "reason": "the first maximal tail ends even, so a second burst cannot start",
+        "start": 1819,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              11
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 1819,
+            "tail_entry": 88573,
+            "tail_pairs": 1,
+            "endpoint": 66430,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "endpoint": null,
+        "bit_budget": 154,
+        "consumed_bits": 17,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            154,
+            151
+          ],
+          [
+            151,
+            139
+          ],
+          [
+            139,
+            137
+          ]
+        ]
+      }
+    },
+    {
+      "j": 4,
+      "recognition": {
+        "status": "coverage_gap",
+        "reason": "the first maximal tail ends even, so a second burst cannot start",
+        "start": 7456539,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              23
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 7456539,
+            "tail_entry": 47071589413,
+            "tail_pairs": 1,
+            "endpoint": 35303692060,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "endpoint": null,
+        "bit_budget": 322,
+        "consumed_bits": 29,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            322,
+            319
+          ],
+          [
+            319,
+            295
+          ],
+          [
+            295,
+            293
+          ]
+        ]
+      }
+    },
+    {
+      "j": 6,
+      "recognition": {
+        "status": "coverage_gap",
+        "reason": "the first maximal tail ends even, so a second burst cannot start",
+        "start": 30541989659,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              35
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 30541989659,
+            "tail_entry": 25015772549499853,
+            "tail_pairs": 1,
+            "endpoint": 18761829412124890,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "endpoint": null,
+        "bit_budget": 490,
+        "consumed_bits": 41,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            490,
+            487
+          ],
+          [
+            487,
+            451
+          ],
+          [
+            451,
+            449
+          ]
+        ]
+      }
+    },
+    {
+      "j": 10,
+      "recognition": {
+        "status": "coverage_gap",
+        "reason": "the first maximal tail ends even, so a second burst cannot start",
+        "start": 512409557603043099,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              59
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 512409557603043099,
+            "tail_entry": 7065193045869367252382405533,
+            "tail_pairs": 1,
+            "endpoint": 5298894784402025439286804150,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "endpoint": null,
+        "bit_budget": 826,
+        "consumed_bits": 65,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            826,
+            823
+          ],
+          [
+            823,
+            763
+          ],
+          [
+            763,
+            761
+          ]
+        ]
+      }
+    },
+    {
+      "j": 30,
+      "recognition": {
+        "status": "coverage_gap",
+        "reason": "the first maximal tail ends even, so a second burst cannot start",
+        "start": 681109129273728381492598678733470748274995165414934299,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              179
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 681109129273728381492598678733470748274995165414934299,
+            "tail_entry": 12696224674311065389881621286769260291737466900399199454000260957492856223838839669933,
+            "tail_pairs": 1,
+            "endpoint": 9522168505733299042411215965076945218803100175299399590500195718119642167879129752450,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "endpoint": null,
+        "bit_budget": 2506,
+        "consumed_bits": 185,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            2506,
+            2503
+          ],
+          [
+            2503,
+            2323
+          ],
+          [
+            2323,
+            2321
+          ]
+        ]
+      }
+    }
+  ],
+  "other_raw_gaps": [
+    {
+      "status": "coverage_gap",
+      "reason": "two maximal bursts did not cross the original target",
+      "start": 703,
+      "bursts": [
+        {
+          "phase_lengths": [
+            6
+          ],
+          "tail_pairs": 1
+        },
+        {
+          "phase_lengths": [
+            6,
+            2
+          ],
+          "tail_pairs": 1
+        }
+      ],
+      "tail_records": [
+        {
+          "start": 703,
+          "tail_entry": 4009,
+          "tail_pairs": 1,
+          "endpoint": 3007,
+          "below_original_target": false,
+          "endpoint_is_odd": true
+        },
+        {
+          "start": 3007,
+          "tail_entry": 19273,
+          "tail_pairs": 1,
+          "endpoint": 14455,
+          "below_original_target": false,
+          "endpoint_is_odd": true
+        }
+      ],
+      "endpoint": null,
+      "bit_budget": 140,
+      "consumed_bits": 21,
+      "phase_reads": 3,
+      "dependency_trace": [
+        [
+          140,
+          133
+        ],
+        [
+          133,
+          131
+        ],
+        [
+          131,
+          124
+        ],
+        [
+          124,
+          121
+        ],
+        [
+          121,
+          119
+        ]
+      ]
+    },
+    {
+      "status": "coverage_gap",
+      "reason": "a second consecutive even step ends the admitted burst language",
+      "start": 927,
+      "bursts": [],
+      "tail_records": [],
+      "endpoint": null,
+      "bit_budget": 140,
+      "consumed_bits": 6,
+      "phase_reads": 2,
+      "dependency_trace": [
+        [
+          140,
+          134
+        ]
+      ]
+    }
+  ],
+  "preserved_prior_successes": [
+    {
+      "input": 1,
+      "previous_status": "terminal",
+      "new_status": "terminal",
+      "new_source": "one"
+    },
+    {
+      "input": 159,
+      "previous_status": "certified",
+      "new_status": "certified",
+      "new_source": "repeated_transfer_level_1"
+    },
+    {
+      "input": 327,
+      "previous_status": "certified",
+      "new_status": "certified",
+      "new_source": "repeated_transfer_level_2"
+    },
+    {
+      "input": 1819,
+      "previous_status": "certified",
+      "new_status": "certified",
+      "new_source": "repeated_transfer_level_3"
+    },
+    {
+      "input": 116507,
+      "previous_status": "certified",
+      "new_status": "certified",
+      "new_source": "repeated_transfer_level_3"
+    },
+    {
+      "input": 303,
+      "previous_status": "certified",
+      "new_status": "certified",
+      "new_source": "two_burst_1"
+    },
+    {
+      "input": 305147,
+      "previous_status": "certified",
+      "new_status": "certified",
+      "new_source": "two_burst_1"
+    },
+    {
+      "input": 23379963,
+      "previous_status": "certified",
+      "new_status": "certified",
+      "new_source": "two_burst_1"
+    }
+  ],
+  "fixed_finite_scan_negative_control": {
+    "first": 2,
+    "last": 5000,
+    "raw_accepted": 198,
+    "genuine_two_burst_accepted": 0,
+    "new_vs_previous_public": 0
+  }
+}

@@ -24,11 +24,23 @@ adaptive selector as fallback. Named bridge families have exact frozen
 tier t+u+2 and strict new complete classes. A named strict-gain subset
 has natural density approximately 2.664177719825044e-8.
 
-## Ready for the next run
+## Active continuation reservation
+
+As of 6 December 2026 at 16:22 Europe/Zurich, the live session is
+implementing cycle 12 in new directories only: connector_tails,
+connector_tail_arithmetic, connector_tail_density, and cycle12_review.
+The parser, arithmetic, and independent review tasks are assigned to
+separate agents; the root handles density and checkpoint integration.
+Do not duplicate edits in those directories while this reservation is
+active. All cycle-11 artifacts remain frozen. This reservation will be
+cleared by the next completed checkpoint or an explicit handoff.
+
+## Next run after the active reservation
 
 All cycle-11 implementations and receipts are complete and frozen.
-No cycle-12 implementation is reserved or included in this checkpoint.
-Read-only next-family probes are explicitly marked in NEXT_CYCLE12_NOTES.md.
+No cycle-12 implementation is included in the completed cycle-11 checkpoint.
+Initial next-family probes are marked in NEXT_CYCLE12_NOTES.md; the active
+reservation above records the subsequent live continuation.
 
 The concrete next tasks are:
 

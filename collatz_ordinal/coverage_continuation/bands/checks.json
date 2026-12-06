@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "scope": "finite exact checks; mathematical proof in NOTE.md",
+  "odd_start_range": [
+    1,
+    401
+  ],
+  "bands": [
+    [
+      "1",
+      "3"
+    ],
+    [
+      "1/2",
+      "2"
+    ],
+    [
+      "3/4",
+      "9/4"
+    ],
+    [
+      "1",
+      "1"
+    ],
+    [
+      "1/2",
+      "5/2"
+    ],
+    [
+      "1/3",
+      "5/3"
+    ]
+  ],
+  "cases": 1206,
+  "coordinate_checks": 4216,
+  "distinct_state_bound_checks": 3002,
+  "invalid_inputs_rejected": 6,
+  "maximum_observed_odd_exit_indices": {
+    "(Fraction(1, 1), Fraction(3, 1))": 8,
+    "(Fraction(1, 2), Fraction(2, 1))": 11,
+    "(Fraction(3, 4), Fraction(9, 4))": 9,
+    "(Fraction(1, 1), Fraction(1, 1))": 1,
+    "(Fraction(1, 2), Fraction(5, 2))": 16,
+    "(Fraction(1, 3), Fraction(5, 3))": 15
+  },
+  "positive_cycle_ratio_checks": 1,
+  "new_lean_results": false,
+  "source_sha256": {
+    "NOTE.md": "30765ed40d67d97a8fd09297c29cf0bbedc4d2975ef050cc894c783fe40168bd",
+    "check_bands.py": "3af3473f2ec4d76b7502010e97a2094d6e6c29939b3e1928ecd58199097c744e"
+  }
+}

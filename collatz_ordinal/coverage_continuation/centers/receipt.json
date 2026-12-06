@@ -1,0 +1,190 @@
+{
+  "arithmetic": "Python arbitrary-precision integers; no floating point",
+  "counts": {
+    "defect_seventeen_parameters_1_mod_4_through_257": 65,
+    "maximal_tail_lemma_inputs": 256,
+    "odd_defect_five_parameters_1_through_255": 128,
+    "odd_mersenne_exponents_3_through_255": 127,
+    "reset_parameters_1_through_64": 64,
+    "verified_negative_center_periods": 3
+  },
+  "date": "2026-12-06",
+  "defect_five_exact_closing_parameters": [
+    {
+      "block_steps": 5,
+      "endpoint": 1,
+      "first_descent_step_within_block": 4,
+      "original_input": 3,
+      "parameter_t": 1,
+      "tail_pairs": null
+    },
+    {
+      "block_steps": 13,
+      "endpoint": 136,
+      "first_descent_step_within_block": 10,
+      "original_input": 507,
+      "parameter_t": 3,
+      "tail_pairs": 1
+    },
+    {
+      "block_steps": 19,
+      "endpoint": 11071,
+      "first_descent_step_within_block": 16,
+      "original_input": 32763,
+      "parameter_t": 5,
+      "tail_pairs": 1
+    },
+    {
+      "block_steps": 25,
+      "endpoint": 896806,
+      "first_descent_step_within_block": 23,
+      "original_input": 2097147,
+      "parameter_t": 7,
+      "tail_pairs": 1
+    },
+    {
+      "block_steps": 33,
+      "endpoint": 54481006,
+      "first_descent_step_within_block": 29,
+      "original_input": 134217723,
+      "parameter_t": 9,
+      "tail_pairs": 2
+    },
+    {
+      "block_steps": 37,
+      "endpoint": 5883948676,
+      "first_descent_step_within_block": 35,
+      "original_input": 8589934587,
+      "parameter_t": 11,
+      "tail_pairs": 1
+    },
+    {
+      "block_steps": 43,
+      "endpoint": 476599842811,
+      "first_descent_step_within_block": 43,
+      "original_input": 549755813883,
+      "parameter_t": 13,
+      "tail_pairs": 1
+    }
+  ],
+  "defect_seventeen_1_mod_4_exact_closing_parameters": [
+    {
+      "block_steps": 14,
+      "endpoint": 814,
+      "first_descent_step_within_block": 12,
+      "original_input": 2031,
+      "parameter_t": 1,
+      "tail_pairs": 1
+    },
+    {
+      "block_steps": 58,
+      "endpoint": 18761829412124884,
+      "first_descent_step_within_block": 56,
+      "original_input": 36028797018963951,
+      "parameter_t": 5,
+      "tail_pairs": 1
+    },
+    {
+      "block_steps": 102,
+      "endpoint": 429210477536564060582231136154,
+      "first_descent_step_within_block": 100,
+      "original_input": 633825300114114700748351602671,
+      "parameter_t": 9,
+      "tail_pairs": 1
+    },
+    {
+      "block_steps": 146,
+      "endpoint": 9818959014098676479127822164411318257546624,
+      "first_descent_step_within_block": 146,
+      "original_input": 11150372599265311570767859136324180752990191,
+      "parameter_t": 13,
+      "tail_pairs": 1
+    }
+  ],
+  "negative_centers": [
+    {
+      "center": -1,
+      "period": "1"
+    },
+    {
+      "center": -5,
+      "period": "110"
+    },
+    {
+      "center": -17,
+      "period": "11110111000"
+    }
+  ],
+  "reset_examples_with_more_than_one_pair": [
+    {
+      "parameter_j": 3,
+      "tail_pairs": 2
+    },
+    {
+      "parameter_j": 7,
+      "tail_pairs": 2
+    },
+    {
+      "parameter_j": 11,
+      "tail_pairs": 3
+    },
+    {
+      "parameter_j": 15,
+      "tail_pairs": 2
+    },
+    {
+      "parameter_j": 19,
+      "tail_pairs": 2
+    },
+    {
+      "parameter_j": 23,
+      "tail_pairs": 2
+    },
+    {
+      "parameter_j": 27,
+      "tail_pairs": 3
+    },
+    {
+      "parameter_j": 31,
+      "tail_pairs": 2
+    },
+    {
+      "parameter_j": 35,
+      "tail_pairs": 2
+    },
+    {
+      "parameter_j": 39,
+      "tail_pairs": 2
+    },
+    {
+      "parameter_j": 43,
+      "tail_pairs": 4
+    },
+    {
+      "parameter_j": 47,
+      "tail_pairs": 2
+    },
+    {
+      "parameter_j": 51,
+      "tail_pairs": 2
+    },
+    {
+      "parameter_j": 55,
+      "tail_pairs": 2
+    },
+    {
+      "parameter_j": 59,
+      "tail_pairs": 3
+    },
+    {
+      "parameter_j": 63,
+      "tail_pairs": 2
+    }
+  ],
+  "scope": "Elementary replay of specified prefixes only; universal claims use NOTE.md proofs.",
+  "source_sha256": {
+    "NOTE.md": "322b9f3657dde90f3bd0bb042edfe13fdde5b11011b3cb749ee075f8f7486f16",
+    "check_tails.py": "abbac940736af702b541c7bef7ae3f0834d8873635d18329d7ddeed19ecffcb4"
+  },
+  "status": "all exact checks passed"
+}

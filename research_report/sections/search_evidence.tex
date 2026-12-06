@@ -1,0 +1,264 @@
+\section{Structured searches and exact computational evidence}
+\label{search:evidence}
+
+The structured-counterexample investigation produced no positive
+counterexample.  It supplied uniform first-descent certificates for
+specified infinite families, exact convergence checks for selected huge
+integers, and exclusions of specified compressed candidate periods.  These
+are three different kinds of evidence.  None enlarges the complete local
+verification interval, and none supplies universal certificate coverage.
+The new arguments and computations are not new Lean declarations.
+\source{collatz_ordinal/counterexample_search/REPORT.md}
+
+\subsection{Scope, external benchmarks, and family certificates}
+
+The conservative external benchmark is the published verification of all
+positive integers below $2^{71}$ \citep{barina2025}; that computation was
+not rerun here.  The project's complete recorded local interval remains
+$2\le n\le100{,}000$.  The later selected-input experiments extend far
+beyond the external benchmark in magnitude without covering an enlarged
+contiguous interval.
+
+The uniform family inventories certify first descent for every positive
+nonterminal instance obtained by repeating a nonzero binary motif of
+specified width at most sixteen, apart from the all-one motifs.
+Even motifs descend immediately; the
+nontrivial inventory contains $65{,}519$ odd motif/width descriptions.
+These descriptions can overlap and include leading zeroes in the specified
+width.  A second inventory handles every positive nonterminal instance
+$2^L-c$ for $32{,}765$ of the $32{,}768$ odd defects
+$1\le c\le65{,}535$.  The three exceptions to this particular
+uniform-prefix argument are $c=1,5,17$.
+
+The mechanism is the rational-center transfer developed in the main text:
+a common contracting parity prefix handles all sufficiently large
+parameters, and a finite replay handles the remaining positive
+nonterminal instances.  The independent inventory review checks
+completeness of both parameter catalogues and all $42{,}980$ finite
+exceptions.  This establishes the quantified first-descent statements;
+it does not convert them into separate convergence theorems for every
+member without a further argument about the smaller endpoints.
+\source{collatz_ordinal/counterexample_search/pattern_search/REPORT.md}
+\source{collatz_ordinal/counterexample_search/verify_uniform_independent.py}
+\source{collatz_ordinal/counterexample_search/uniform_independent_review.json}
+
+For the remaining defects, the finite coalescence catalogue contains
+$70$ exact merger clauses.  For $L\ge7$, their common effective modulus
+is $1458$; respectively $438$, $672$, and $673$ exponent classes survive
+for defects $1$, $5$, and $17$.  A surviving class has merely escaped
+this finite catalogue.  It need not escape every possible merger.
+The verification includes parity guards, integrality congruences, strict
+size inequalities, symbolic coefficients, and positive trajectory replays.
+\source{collatz_ordinal/counterexample_search/pattern_search/coalescence/REPORT.md}
+\source{collatz_ordinal/counterexample_search/pattern_search/coalescence/verification.json}
+
+A merger with a smaller positive start excludes a \emph{least
+nonterminating start}.  Hercher's initial-even-run restriction is an
+established example \citep[Lemma~9 and Remark~10]{hercher2023}.
+A smaller start outside a hypothetical nontrivial cycle can enter that
+cycle, so the same merger argument does not automatically exclude a
+minimum \emph{on} that cycle.  First descent below a proposed cycle
+minimum would, of course, exclude it.
+
+\subsection{Actual-integer experiments and exact stopping counts}
+
+All computations here use the shortcut map and stop on reaching one.
+The batches in Table~\ref{search:batches} overlap; their sizes should not
+be summed as numbers of distinct tested inputs or disjoint trajectories.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\toprule
+Batch & Recorded scope & Completed outcome\\
+\midrule
+Pattern exploration & $10{,}869$ distinct starts at least $2^{71}$
+ & All have first descent; the $56$ hardest samples were independently
+   replayed to one.\\[4pt]
+Reset exploration & $901$ distinct starts, $900$ above $2^{71}$
+ & All have first descent; the two largest were independently followed
+   to one.\\[4pt]
+Targeted odd exponents & $13{,}240$ starts above $2^{73}$
+ & All reach one.\\[4pt]
+Critical-slope prefixes & Six starts above $2^{73}$, with $1{,}000$,
+ $10{,}000$, or $100{,}000$ forced expanding steps
+ & All reach one; the predicted prefix endpoints agree with independent
+   calculations.\\[4pt]
+Additional large patterns & Million-digit decimal strings, million-bit
+ lifts, and ten-million-bit negative-center lifts
+ & Every tested start reaches one.\\
+\bottomrule
+\end{tabular}
+\caption{Selected-input computations.  Uniform family certificates are
+separate from these finite batches.}
+\label{search:batches}
+\end{table}
+\source{collatz_ordinal/counterexample_search/REPORT.md}
+
+The targeted odd-exponent batch contains every odd $75\le L\le10{,}001$
+for defects five and seventeen, and the same range excluding
+$L\equiv5\pmod6$ for the Mersenne family.  It also contains
+$L=10{,}000{,}003$ for all three defects.  Its $649{,}586{,}995$
+shortcut steps count each trajectory separately, including shared tails.
+The stronger $70$-clause coalescence filter was analyzed separately.
+\source{collatz_ordinal/counterexample_search/macro/odd_exponent_summary.json}
+\source{collatz_ordinal/counterexample_search/macro/odd_exponent_results.jsonl}
+
+Table~\ref{search:huge} records complete convergence of several compactly
+specified huge inputs.  The first three pass the stored coalescence
+catalogue.  The final two are, respectively, one million decimal nines
+and one million decimal ones.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Input & Binary digits & Shortcut steps & Ordinary steps\\
+\midrule
+$2^{10{,}000{,}005}-1$ & $10{,}000{,}005$ & $86{,}365{,}131$ & $134{,}546{,}161$\\
+$2^{10{,}000{,}001}-5$ & $10{,}000{,}001$ & $60{,}944{,}912$ & $93{,}087{,}572$\\
+$2^{10{,}000{,}001}-17$ & $10{,}000{,}001$ & $58{,}656{,}050$ & $89{,}354{,}599$\\
+$10^{1{,}000{,}000}-1$ & $3{,}321{,}929$ & $19{,}835{,}304$ & $30{,}254{,}084$\\
+$(10^{1{,}000{,}000}-1)/9$ & $3{,}321{,}925$ & $15{,}995{,}420$ & $23{,}991{,}505$\\
+\bottomrule
+\end{tabular}
+\caption{Exact stopped trajectory lengths to one.  Ordinary steps count
+an odd $3n+1$ step and its following division by two separately.}
+\label{search:huge}
+\end{table}
+\source{collatz_ordinal/counterexample_search/macro/coalescence_filtered_large_results.jsonl}
+\source{collatz_ordinal/counterexample_search/macro/large_pattern_results.jsonl}
+
+The large-integer engine uses GMP and exact affine parity polynomials,
+composed by binary splitting, following the standard approach described
+by Elsenhans \citep{elsenhans2026}.  This is an independently written
+implementation, not a claim of a new computational method or an
+unconditional asymptotic stopping-time bound.  Long maximal odd and even
+runs also admit exact closed formulas.
+
+Each polynomial macro consumes fewer than $\bitlen(n)-1$ shortcut steps.
+Every shortcut step is at least half its positive input, so every
+intermediate value of such a macro is greater than one.  Small final
+values are then replayed one step at a time.  Thus a macro cannot silently
+pass the first visit to one, and the recorded shortcut and odd-step counts
+give the exact stopped ordinary count by addition.  Time, size, and step
+limits produce explicit unresolved statuses; none remains in the
+completed batches reported here.
+
+The macro implementation agrees with elementary Python trajectories on
+$118$ varied starts.  Two large reset trajectories also agree with an
+independent GMP maximal-phase engine.  Further elementary replays through
+$100{,}003$-bit inputs check the correlated stopping counts seen in
+related exponents.  A field named
+\texttt{descent\_observed\_by\_step} is only an upper bound on first
+descent, and \texttt{max\_checked\_checkpoint\_bits} is not asserted to
+be the full orbit peak.
+\source{collatz_ordinal/counterexample_search/macro/verification.json}
+\source{collatz_ordinal/counterexample_search/verification_summary.json}
+
+For the reset input
+\[
+ n_j=\frac{2^{6j+2}-13}{9},\qquad j=131{,}078,
+\]
+the independently checked first descent occurs at exactly $3{,}012{,}009$
+shortcut steps.  The input has $786{,}467$ bits and $236{,}751$ decimal
+digits; it reaches one after $6{,}821{,}803$ shortcut steps.  Its full peak
+has $1{,}246{,}523$ bits.  The first descent and peak come from the
+independent phase/elementary checks.  The identity
+$\C^3(n_j)=2^{6j-1}-1$ identifies this reset family with a Mersenne
+subsequence, so it should not be counted as a wholly separate unresolved
+search direction.  The infinite \texttt{1100} grammar obstruction derived
+from this family is a structural result, not an inference from a long
+trajectory.
+\source{collatz_ordinal/counterexample_search/reset_families/REPORT.md}
+\source{collatz_ordinal/counterexample_search/reset_families/summary.json}
+
+\subsection{Compressed candidate periods and existing cycle exclusions}
+
+For a nonempty parity word of length $k$ with $s$ odd symbols, write
+\[
+ F_w(n)=\frac{An+B}{D},\qquad A=3^s,\quad D=2^k.
+\]
+Its only possible periodic starting value is
+\[
+ \xi_w=\frac{B}{D-A}.
+\]
+When $B>0$, an expanding word $A>D$ has a negative fixed point.
+For $A<D$, a positive integer fixed point exists exactly when
+$(D-A)\mid B$; integrality and the parity-cylinder lemma force the
+asserted parities.  The all-zero word has fixed point zero.  A separate
+modular obstruction is any $m>1$ with $A\equiv D\pmod m$ but
+$B\not\equiv0\pmod m$.
+\source{collatz_ordinal/counterexample_search/theory/RESULTS.md}
+
+The compressed-period computation excluded $21$ specified words by
+placing each positive rational fixed point strictly between consecutive
+integers.  Eighteen are balanced high/Christoffel controls, with shortcut
+lengths ranging from $217{,}976{,}794{,}617$ to
+\[
+ 139{,}694{,}794{,}708{,}741{,}478{,}486{,}001{,}936{,}819.
+\]
+Knight's published theorem already excludes nontrivial integer
+high/Christoffel cycles \citep{knight2026}.  These eighteen cases are
+therefore controls, not new literature exclusions.
+
+The other three are deliberate nonbalanced perturbations of the smallest
+control, retaining its $137{,}528{,}045{,}312$ odd symbols.  They have one,
+two, and three cyclic occurrences of $00$, respectively, so they are
+neither rotations of the balanced control nor rotations of each other.
+Their individual arithmetic certificates exclude those three exact
+words; they do not exclude every nonbalanced word with the same length
+or odd count, and no priority claim is made.
+
+For example, the smallest balanced control has
+\[
+ 110393341975658992675347
+ <\xi_w<
+ 110393341975658992675348.
+\]
+For all $21$ words, certified lower bounds also place every state of the
+positive rational cycle above $2^{71}$.  Their exclusion is by
+nonintegrality, not by a small cycle minimum.  Twelve balanced controls
+also have additional modular obstructions of the form stated above.
+
+The calculation uses concatenation/repetition grammars and exact outward
+dyadic intervals, with no floating-point rounding assumptions.  An
+independent checker imports no generator code, uses a different powering
+order and higher precision, and verifies all $21$ exclusions and their
+rational-orbit lower bounds.
+\source{collatz_ordinal/counterexample_search/theory/compressed_period_results.json}
+\source{collatz_ordinal/counterexample_search/verify_compressed_independent.py}
+\source{collatz_ordinal/counterexample_search/compressed_independent_review.json}
+
+An auxiliary Farey calculation gives the necessary lower bound
+$72{,}057{,}431{,}991$ on the odd-term count at the conservative empirical
+floor.
+This is weaker than the published restriction of more than
+$1.375\cdot10^{11}$ odd terms in Hercher's Corollary~29, under its
+verified-range hypothesis \citep{hercher2023}.  It is retained as a
+validation calculation, not an improved general cycle bound.
+
+Finally, finite expansion is not a periodicity certificate.  For a fixed
+word, put $T=(D-A)n-B$.  If $T\ne0$, the exact initial agreement with the
+infinite repetition of that word has length $\vTwo(|T|)$; a stopped
+trajectory may reach one earlier.  The component replayed this identity
+on $67{,}320$ word/input pairs.  It explains how an arbitrarily long
+expanding prefix can have a precisely forced exit, after which a separate
+argument is required.
+\source{collatz_ordinal/counterexample_search/theory/RESULTS.md}
+
+\subsection{Reproducibility boundary}
+
+The component includes the generators, exact inventory certificates,
+independent checkers, trajectory records, and source metadata.  Its
+manifest and integrity review check the recorded artifacts and completed
+batch statuses.  These records support the particular quantified family
+results and finite exclusions stated here.  They do not supply a
+complete new frontier interval, a universal successful stage count,
+or universal selector coverage.
+\source{collatz_ordinal/counterexample_search/artifact_manifest.json}
+\source{collatz_ordinal/counterexample_search/verification_summary.json}
+\source{collatz_ordinal/counterexample_search/sources.json}

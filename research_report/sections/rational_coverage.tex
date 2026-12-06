@@ -1,0 +1,344 @@
+\section{A total rational generator and its coverage obligation}
+\label{rat:section}
+
+The affine certificates of Section~\ref{cert:section} describe finite
+forward trajectories.  A complementary construction enumerates rational
+values with certified trajectories to $1$.  Its defining recursion is
+independently total; coverage of all positive integers remains the exact
+unproved obligation.  This distinction is the same one that separates
+selector totality from universal acceptance in Theorems~\ref{hier:totality}
+and~\ref{hier:relative}.
+
+\subsection{A decreasing recursion with automatic parity guards}
+
+Write
+\[
+ \mathcal B=\{b\in\Pos:3\nmid b\},\qquad
+ \mathbb Z[1/3]=\{a/3^m:a\in\mathbb Z,\ m\in\N\}.
+\]
+Extend $\C$ to rationals with odd denominator: the parity of $a/d$, with
+$d$ odd, is the parity of $a$, and the two branches are still $x/2$ and
+$(3x+1)/2$.  Cancelling an odd common factor does not change this parity.
+Define
+\begin{equation}
+ \begin{aligned}
+ G(1)&=1,\\
+ G(b)&=2G(b/2) &&(b\text{ even}),\\
+ G(b)&=\frac{2G((b+3)/2)-1}{3}
+       &&(b>1\text{ odd}).
+ \end{aligned}
+ \label{rat:generator}
+\end{equation}
+The unary $G$ here is a rational-valued generator, distinct from the
+three-parameter guarded-cylinder notation in Section~\ref{cert:section}.
+For $b>1$ in $\mathcal B$, let $H(b)=b/2$ when $b$ is even and
+$H(b)=(b+3)/2$ when $b$ is odd.
+
+\begin{theorem}[Totality and soundness of the rational generator]
+\label{rat:total}
+Equation~\eqref{rat:generator} defines a total function
+$G:\mathcal B\to\mathbb Z[1/3]$.  Its values have the prescribed parity,
+and, for $b>1$,
+\begin{equation}
+ G(b)\bmod2=b\bmod2,
+ \qquad \C(G(b))=G(H(b)).
+ \label{rat:intertwining}
+\end{equation}
+Every $G(b)$ therefore reaches $1$ by a finite actual rational trajectory.
+\end{theorem}
+\begin{proof}
+Both child arguments remain in $\mathcal B$.  An even argument is halved;
+an odd argument other than $1$ is at least $5$, so $(b+3)/2<b$.
+Well-founded recursion on $b$ proves totality, and the constructors
+preserve $\mathbb Z[1/3]$.
+
+For any $y=u/v$ with $v$ odd, $2y$ has even numerator, whereas
+$(2y-1)/3=(2u-v)/(3v)$ has odd numerator.  Reduction cancels only odd
+factors.  Their legitimate Collatz branches return $y$ in both cases.
+This proves~\eqref{rat:intertwining}; the base value has odd parity.
+Following the strictly decreasing $H$-arguments ends at $b=1$ and
+therefore at $G(1)=1$.
+\end{proof}
+
+The outputs need not be integers or positive.  For example,
+$G(5)=7/3$, $G(19)=-1/81$, $G(13)=5$, and $G(23)=3$.
+The relevance to integer Collatz is an exact image statement.
+
+\begin{theorem}[Exact image of the positive integer terminating basin]
+\label{rat:coverage}
+For every $n\in\Pos$,
+\begin{equation}
+ \bigl(\exists t\in\N\;\C^t(n)=1\bigr)
+ \quad\Longleftrightarrow\quad
+ \bigl(\exists b\in\mathcal B\;G(b)=n\bigr).
+ \label{rat:image}
+\end{equation}
+Consequently, the positive integer Collatz conjecture is equivalent to
+$\Pos\subseteq G(\mathcal B)$.
+\end{theorem}
+\begin{proof}
+A positive integer in the image follows the trajectory supplied by
+Theorem~\ref{rat:total}, and all its subsequent states remain positive
+integers.
+
+Conversely, take a finite integer trajectory up to its first visit to $1$.
+Assign index $1$ to that last state and reconstruct indices backwards.
+At an even predecessor use $b_{\rm parent}=2b_{\rm child}$; at an odd
+predecessor use $b_{\rm parent}=2b_{\rm child}-3$.  In the latter case the
+predecessor is an integer greater than $1$, so its child is greater than
+$2$.  The inductive identity $G(b_{\rm child})=\text{child}$ excludes
+indices $1,2$, because $G(1)=1$ and $G(2)=2$.  A positive index not
+divisible by $3$ is then at least $4$, giving $b_{\rm parent}\ge5$.
+Both backwards rules preserve nondivisibility by $3$, and
+\eqref{rat:generator} verifies the identity at the predecessor.
+\end{proof}
+
+This proof transforms a supplied terminating trajectory into an index.
+It does not supply an independently total inverse procedure that finds
+an index for an arbitrary positive integer.  Enumerating $\mathcal B$
+and computing $G$ semidecides membership in the terminating basin.
+\source{collatz_ordinal/rational_bridge/conjugacy/NOTE.md}
+
+\subsection{Exact generator levels and sparse integer outputs}
+\label{rat:levels-section}
+
+The generator's independent totality can be quantified exactly, and
+its inverse branches admit a useful integrality pruning rule.
+
+\begin{theorem}[Exact index depth]
+\label{rat:exact-depth}
+Let $h(b)$ be the first time the index recursion reaches one.  Then
+\[
+ h(b)=\min\{h\ge0:2^h\ge b,\quad 2^h\equiv b\pmod3\}.
+\]
+It is either $\lceil\log_2b\rceil$ or that value plus one.  For $h\ge2$,
+the complete depth level is
+\begin{equation}
+ \{b:h(b)=h\}
+ =\{2^h-3P:0\le P<2^{h-2}\}.
+ \label{rat:level}
+\end{equation}
+These $2^{h-2}$ indices realize all length-$(h-2)$ parity prefixes
+followed by $00$.  Their rational values first reach one at time $h$.
+\end{theorem}
+\begin{proof}
+Temporarily extend $H$ at one by its odd formula.  If its first $h$
+parities encode $P_h=\sum_{j<h}\epsilon_j2^j$, direct iteration gives
+\[
+ 2^hH^h(b)=b+3P_h,\qquad 0\le P_h<2^h.
+\]
+A hit at one implies the stated size and congruence conditions.
+Conversely, these conditions imply $0<H^h(b)<4$ and
+$H^h(b)\equiv1\pmod3$, so $H^h(b)=1$.  Powers of two alternate
+nonzero residues modulo three.  At depth $h\ge2$, the preceding
+possible time is $h-2$, giving $2^{h-2}<b\le2^h$ and
+\eqref{rat:level}.  The last indices are $4,2,1$, with rational values
+$4,2,1$.  An earlier rational visit to one could only continue around
+$1,2$, and could not later visit four.  Thus the rational first-hit
+time is also exactly $h$.  Equal generator outputs therefore have the
+same first-hit time and parity word, which recover the same $P$ and
+$b$; in particular, $G$ is injective.
+\end{proof}
+
+For a reduced noninteger $y=a/3^m$, $m>0$, the inverse constructors
+$2y$ and $(2y-1)/3$ have reduced denominator exponents $m$ and $m+1$.
+Their numerators remain nonzero modulo three.  Therefore a nonintegral
+inverse branch can never return to an integer.  At an integer target
+$y>0$, doubling is always integral, and the odd predecessor is integral
+exactly when $y\equiv2\pmod3$.  Entire nonintegral subtrees may be
+discarded when seeking integer outputs.
+
+Let $F_r(y)$ count integral inverse words of length $r$ ending at the
+positive integer $y$.  Then
+\[
+ F_0(y)=1,\qquad
+ F_{r+1}(y)=F_r(2y)+
+ \mathbf1_{y\equiv2\ (3)}F_r((2y-1)/3),
+\]
+where the second term is evaluated only when its indicator is one.
+This count depends only on $y\bmod3^r$.  Independently, a chronological
+word $w$ of length $r$ and odd count $s$ gives the exact congruence
+\[
+ y\equiv\beta(w)(2^r)^{-1}\pmod{3^s}.
+\]
+Integrality of the resulting predecessor is sufficient: the preceding
+denominator argument forces all intermediate inverse states to be
+integers, and the permitted constructors preserve positivity.
+
+The exact sum over all residues is
+$\sum_{y\bmod3^r}F_r(y)=4^r$, since a word with $s$ odd bits admits
+$3^{r-s}$ residues.  Complete residue tables, independently reconstructed
+by the recurrence and these congruences, give the maxima
+\[
+ (M_0,\ldots,M_8)=(1,2,3,5,7,10,14,20,26),
+ \qquad M_r=\max_yF_r(y).
+\]
+The two constructions agree on all $9{,}841$ entries through depth
+eight.  This is a finite exact certificate for these constants.
+
+An integer first-hit path of length at least three ends in $8,4,2,1$,
+so its last three bits are zero.  Therefore $b>5\cdot2^{h-3}$ and
+$h=\lceil\log_2b\rceil$ for every integer output, with the smaller
+cases checked directly.  An index requiring the extra depth in
+Theorem~\ref{rat:exact-depth} may consequently be pruned before
+evaluating $G$.
+
+\begin{theorem}[A necessary cost of exhaustive index coverage]
+\label{rat:sparse-indices}
+Put $I(B)=\#\{b\in\mathcal B:b\le B,\ G(b)\in\mathbb Z\}$ for $B\ge1$.
+Then
+\begin{equation}
+ I(B)<3B^\delta,\qquad \delta=\frac{\log_2 26}{8}<1.
+ \label{rat:index-sparsity}
+\end{equation}
+Consequently, for any fixed $c>0$ and $\alpha<8/\log_2 26$, a cutoff
+$b\le cX^\alpha$ cannot cover every integer $1\le n\le X$ for all
+sufficiently large positive integers $X$.
+\end{theorem}
+\begin{proof}
+Block decomposition gives $M_{r+s}\le M_rM_s$, so
+$F_{8q+r}(y)\le26^qM_r$ for $0\le r<8$.
+The number of integer outputs at exact depth $h\ge2$ is
+$F_{h-2}(4)$.  Let $K=\lceil\log_2B\rceil$, write $L=\max(K-1,0)=8q+r$, and put
+$S_r=\sum_{j<r}M_j$.  Integer outputs at indices at most $B$ have depth at most $K$,
+hence
+\[
+ I(B)\le
+ 2+62\frac{26^q-1}{25}+26^qS_r.
+\]
+The eight exact integer comparisons
+$(25S_r+62)^8<75^8\,26^r$ give an upper bound
+$3\cdot26^{L/8}\le3B^\delta$.
+If all integers through $X$ occurred, injectivity would require
+$X\le I(B)$, contradicting this estimate for $B\le cX^\alpha$
+and $\alpha\delta<1$ at sufficiently large $X$.
+\end{proof}
+
+This is a restriction on exhaustive \emph{index} search, not a bound
+on the magnitude of the outputs and not an obstruction to all targeted
+inversion algorithms.  The exponent threshold is approximately $1.702$.
+Integer outputs are sparse among indices; that remains compatible
+with every positive integer occurring at some sufficiently large index.
+No theorem here supplies such an index for an arbitrary requested
+integer.
+\source{collatz_ordinal/coverage_continuation/generator/NOTE.md}
+\source{collatz_ordinal/coverage_continuation/generator/residue_certificate.json}
+
+\subsection{An independently terminating denominator-clearing stage}
+
+The positive part of $\mathbb Z[1/3]$ is a rational enlargement whose
+additional denominator obligation can be discharged without assuming
+integer Collatz.
+
+\begin{theorem}[Natural rank for denominator clearing]
+\label{rat:denominator-clear}
+Every positive element of $\mathbb Z[1/3]$ reaches a positive integer
+under $\C$.  Represent its value as $a/3^m$, with $a\in\Pos$ and
+$m\in\N$, without requiring lowest terms.  Stop this stage at $m=0$.
+While $m>0$, the representation transitions are
+\begin{equation}
+ (a,m)\longmapsto
+ \begin{cases}
+  (a/2,m),&a\text{ even},\\
+  ((a+3^{m-1})/2,m-1),&a\text{ odd},
+ \end{cases}
+ \label{rat:clearing-steps}
+\end{equation}
+and the natural rank $W(a,m)=a+3^m$ strictly decreases.
+\end{theorem}
+\begin{proof}
+The displayed updates are exactly the two rational Collatz branches;
+their numerators are positive integers.  An even update lowers $W$ by
+$a/2$.  An odd update satisfies
+\[
+ W\bigl((a+3^{m-1})/2,m-1\bigr)
+ =\frac{a+3^m}{2}<a+3^m.
+\]
+An infinite sequence with $m>0$ would give an infinite strictly
+decreasing sequence of positive integer ranks.  Thus $m=0$ is reached.
+\end{proof}
+
+It follows that integer Collatz is equivalent to convergence to $1$ of
+every positive element of $\mathbb Z[1/3]$.  The rank above applies only
+to the denominator-clearing stage, not to the resulting integer orbit.
+The corresponding claim for all positive rationals of odd denominator
+would be false: for example,
+\[
+ \frac{19}{5}\longmapsto\frac{31}{5}\longmapsto\frac{49}{5}
+ \longmapsto\frac{76}{5}\longmapsto\frac{38}{5}
+ \longmapsto\frac{19}{5}
+\]
+is a rational cycle.  Integer admissibility and the denominator class
+cannot be discarded.
+\source{collatz_ordinal/rational_bridge/conjugacy/NOTE.md}
+
+\subsection{The classical parity conjugacy and the precise rational target}
+
+For the \emph{unrestricted} map on the $2$-adic integers $\mathbb Z_2$,
+define the parity code and binary shift by
+\[
+ Q(x)=\sum_{j\ge0}(\C^j(x)\bmod2)2^j,
+ \qquad S(q)=\frac{q-(q\bmod2)}2.
+\]
+The sum is $2$-adic, rather than an ordinary real series.
+Lemma~\ref{cert:parity} gives compatible bijections at every finite
+precision, hence a bijection $Q:\mathbb Z_2\to\mathbb Z_2$ satisfying
+$Q\circ\C=S\circ Q$.  Writing $\Phi=Q^{-1}$, its classical explicit
+inverse is
+\begin{equation}
+ \Phi\left(\sum_i2^{d_i}\right)
+   =-\sum_i\frac{2^{d_i}}{3^{i+1}},\qquad d_0<d_1<\cdots.
+ \label{rat:inverse-series}
+\end{equation}
+Indeed, rearranging~\eqref{cert:affine} gives the finite sum plus
+$2^k\C^k(x)/3^s$, whose $2$-adic valuation is at least $k$.
+This conjugacy and the denominator-three reformulation below are
+classical; see \citet{bernstein1996}.
+
+\begin{proposition}[Exact denominator-three criterion]
+\label{rat:denominator-three}
+For a positive integer $n$, the following conditions are equivalent:
+\[
+ \exists t\;\C^t(n)=1;\qquad
+ 3Q(n)\in\mathbb Z;\qquad
+ Q(n)\text{ has reduced denominator exactly }3.
+\]
+When they hold, $Q(n)<0$, and the unique index in
+Theorem~\ref{rat:coverage} is $b=-3Q(n)$.  For all $b\in\mathcal B$,
+\begin{equation}
+ Q(G(b))=-b/3,\qquad G(b)=\Phi(-b/3).
+ \label{rat:classical-generator}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The continuing orbit of $1$ has parity $10\,10\cdots$, so $Q(1)=-1/3$.
+If the first hit occurs at time $t$ and the first $t$ bits encode the
+integer $P$, then $Q(n)=P-2^t/3$, of reduced denominator $3$.
+For $t\ge2$, the two states preceding the first $1$ are $4,2$, so the
+last two bits are zero and $P<2^{t-2}$.  Thus $Q(n)<0$; the cases
+$n=1,2$ give $-1/3,-2/3$ directly.
+
+Conversely, for $q=a/3$ with $a\in\mathbb Z$, the shift updates $a$ to
+$a/2$ when even and $(a-3)/2$ when odd.  Every integer numerator enters
+the invariant set $\{-3,-2,-1,0\}$: above $0$ it strictly decreases,
+and below $-3$ it strictly increases, until it enters that interval.
+The corresponding $\Phi$-images are $-1,2,1,0$.  Conjugacy and positivity
+of an integer orbit exclude $-1,0$, proving convergence to $1$.
+Finally, induction on the decreasing $H$-arguments in
+\eqref{rat:intertwining} gives $Q(G(b))=-b/3$.  Injectivity of $Q$
+proves uniqueness of the index and the remaining identities.
+\end{proof}
+
+Here $\mathbb Z$ means the \emph{ordinary} integers: membership of
+$3Q(n)$ in $\mathbb Z_2$ is automatic and gives no termination result.
+On the specified positive integer image, $-3Q(n)$ is a natural rank
+that follows $H$ and strictly decreases until $1$.  Proving that it has
+an ordinary integer value for every positive input is precisely the
+coverage obligation, not a consequence of its conditional rank law.
+
+Rationality of $Q(n)$ alone gives only eventual periodicity: an
+odd-denominator rational has an eventually periodic binary expansion,
+and the conjugacy transfers repetition of its shifted tails to the
+orbit.  Such a statement would still allow a nontrivial integer cycle.
+The denominator-three target selects the required basin.
+\source{collatz_ordinal/rational_bridge/conjugacy/NOTE.md}

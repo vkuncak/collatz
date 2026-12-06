@@ -1,0 +1,244 @@
+\section{Actual phases, retained-target clipping, and the internal bridge}
+\label{phase:section}
+
+\subsection{Canonical maximal phases and the quadratic bound}
+
+For odd \(n>1\), write its unique factorization
+\[
+ n+1=2^h a,\qquad h\ge1,\quad a\ge1\text{ odd}.
+\]
+The actual shortcut identities are
+\begin{equation}
+ \C^i(n)=3^i2^{h-i}a-1\quad(0\le i\le h),
+ \qquad x=\C^h(n)=3^h a-1.
+ \label{phase:odd}
+\end{equation}
+Every iterate before \(h\) is odd and \(x\) is positive even.  Now
+write \(x=2^e y\), with \(e\ge1\) and \(y\) positive odd.  The
+following actual even run satisfies
+\begin{equation}
+ \C^{h+j}(n)=x/2^j\quad(0\le j\le e),
+ \qquad L=h+e,\qquad \C^L(n)=y.
+ \label{phase:even}
+\end{equation}
+Thus both run lengths are maximal.  Extracting either factorization is
+independently finite: halve an even positive number, which strictly
+decreases, until its odd part is reached.
+
+\begin{lemma}[Closed-phase arithmetic bound]
+\label{phase:conditional}
+If \(h,a>0\), \(n\ge2\), \(y\ge0\), and
+\[
+ n+1=2^h a,\qquad 2y+1\le3^h a,
+\]
+then \(y<n^2\).  Oddness of \(a\) and maximality of \(h\) are not
+needed for this implication.
+\end{lemma}
+
+\begin{proof}
+Since \(3^h<4^h\) and \(a\le a^2\),
+\[
+ 2y+1\le3^h a<4^h a^2=(n+1)^2
+ =n^2+2n+1\le2n^2+1.
+\]
+Cancel one and divide by two.  The last weak inequality uses \(n\ge2\).
+\end{proof}
+\source{collatz_ordinal/formal_cycle9/FORMAL_RESULTS_CYCLE9.md}
+
+\begin{proposition}[Actual phase bound]
+\label{phase:square}
+For every odd \(n>1\), the maximal phase has a positive finite length,
+a positive odd endpoint, and
+\begin{equation}
+ 1\le y\le \C^{h+1}(n)<n^2.
+ \label{phase:square-bound}
+\end{equation}
+Every checkpoint after at least one even step obeys the same upper bound.
+\end{proposition}
+
+\begin{proof}
+The parity guards and actual identities
+\eqref{phase:odd}--\eqref{phase:even} give the stated phase.  Its first
+halved checkpoint \(v=x/2\) satisfies \(2v+1=3^h a\), so
+Lemma~\ref{phase:conditional} gives \(v<n^2\).  All subsequent
+even-run values are positive and no larger than \(v\).
+\end{proof}
+
+The internal formal development derives the factorizations, guards,
+actual finite iterates, and bound inside the set universe, without
+assuming an external phase routine.  This
+does not assert \(y<n\): the phase
+\(7\to11\to17\to26\to13\) ends above its input.
+\source{collatz_ordinal/formal_cycle10/FORMAL_RESULTS_CYCLE10.md}
+
+\subsection{Clipping at a retained target}
+
+Fix \(1\le N\le n\), retaining the phase input \(n\) and target
+\(N\) as separate arguments.  Within the already finite maximal phase,
+form
+\[
+ X(n,N)=\{k:1\le k\le L,\ \C^k(n)<N\}.
+\]
+Let \(k\) be its least element when it is nonempty, and let \(k=L\)
+otherwise.  Define the selected endpoint \(z=\C^k(n)\).
+
+\begin{theorem}[Least-crossing phase clipping]
+\label{phase:clipping}
+For odd \(n>1\) and \(1\le N\le n\), this construction satisfies
+\begin{gather}
+ 1\le k\le L,\qquad
+ \C^i(n)\ge N\quad(0\le i<k),\label{phase:least}\\
+ k=h+j\quad\text{for some }1\le j\le e,\qquad
+ y\le z\le\C^{h+1}(n)<n^2,\label{phase:clip-bound}\\
+ z<N\quad\Longleftrightarrow\quad y<N.
+ \label{phase:success}
+\end{gather}
+The full maximal odd/even guards remain valid, and no iterate before
+the selected endpoint is terminal one.
+\end{theorem}
+
+\begin{proof}
+Leastness gives \eqref{phase:least}; in the empty case it follows from
+the absence of a crossing in the entire phase.  Every positive odd
+shortcut step increases its input, so all odd-run checkpoints, including
+\(x\), are at least \(n\ge N\).  A crossing can therefore occur
+only after a positive number of even steps.  The fallback endpoint also
+has this form because \(e\ge1\).  The even run decreases, yielding
+\eqref{phase:clip-bound} from Proposition~\ref{phase:square}.
+If \(z<N\), then \(y\le z<N\).  Conversely, if \(y<N\), time
+\(L\) belongs to \(X(n,N)\), and the selected least crossing is below
+\(N\).  The odd-run values are at least \(n>1\), and every intermediate
+even-run value is even; hence neither run visits one before its full
+endpoint.  Choosing a prefix does not alter any full-phase guard.
+\end{proof}
+\source{collatz_ordinal/formal_cycle11/FORMAL_RESULTS_CYCLE11.md}
+
+There is also a closed executable formula.  Since \(x\ge N>0\), put
+\begin{equation}
+ j_* =\operatorname{bitlength}\!\left(\left\lfloor x/N\right\rfloor\right),
+ \qquad j=\min(j_*,e).
+ \label{phase:bitlength}
+\end{equation}
+Then \(k=h+j\) and \(z=x/2^j\).  Indeed, \(j_*\) is the least
+positive integer with
+\[
+ N2^{j_*-1}\le x<N2^{j_*},
+\]
+so a strict crossing is available exactly when \(j_*\le e\).
+Equality with the target is correctly excluded: if \(x/N=2^r\),
+the threshold is \(r+1\).  For \(N=1\), the threshold lies beyond
+the available run and no positive value crosses.
+
+Clipping retains the guard for the \emph{full} maximal phase, of depth
+\(h+e+1\).  For example, input three has full phase word \(11000\),
+but its first descent uses \(1100\) and ends at two; the full guard
+depth remains six.  The own-input certificate uses depth
+\(\max(\operatorname{bitlength}(n),h+e+1)\) and the shorter word.
+It proves class-wide descent and full-phase compatibility; minimality of
+the selected crossing is a pointwise assertion at the represented input,
+not an assertion that every lift has the same first-crossing time.
+\source{collatz_ordinal/phase_clipping/REPORT.md}
+
+\subsection{A natural rank for the required call relation}
+
+A resolver $R_r(n)$ has tier $r$ and input $n$; a drain
+$D_{r+1}(N,y)$ retains target $N$ and current value $y$.  The call
+schemes are inheritance $R_{r+1}(n)\to R_r(n)$, setup
+$R_{r+1}(N)\to D_{r+1}(N,y)$ with $1\le y\le N^2$, source
+$D_{r+1}(N,y)\to R_r(y)$, and continuation
+$D_{r+1}(N,y)\to D_{r+1}(N,z)$ with $1\le z<y$.
+Level-zero resolvers are leaves of this abstraction, since their
+base computations are already independently finite.
+
+\begin{proposition}[Finite rank for phase calls]
+\label{phase:call-rank}
+Every displayed call strictly decreases the natural-valued function
+\[
+ H(R_0(n))=0,\qquad
+ H(R_r(n))=n^{2^r}+2r-1\quad(r\ge1),\qquad
+ H(D_{r+1}(N,y))=y^{2^r}+2r.
+\]
+Consequently every dependency path is finite.  Both full and clipped
+actual phase setups at $N=n$ belong to this relation.
+\end{proposition}
+\begin{proof}
+Inheritance strictly lowers the tier formula.  Setup drops by
+$N^{2^{r+1}}-y^{2^r}+1\ge1$.  Source drops by one when $r\ge1$,
+and by $y$ when $r=0$.  Continuation drops by
+$y^{2^r}-z^{2^r}\ge1$.  The actual endpoint bounds follow from
+Proposition~\ref{phase:square} and Theorem~\ref{phase:clipping}.
+\end{proof}
+
+This is the quantitative result needed for actual calls.  Its exact
+intrinsic-rank minimality, and the different height $\omega^2$ of
+the arbitrary-reset graph, are proved in Appendix~\ref{ord:section}.
+A long rank value measures a dependency-path bound; it is not a
+Collatz stopping-time estimate or a bound on the total number of calls.
+\source{collatz_ordinal/bounded_call_ranks/RESULTS.md}
+
+The internal Lean developments construct maximal phases and least
+target crossings inside an explicit ambient set universe, and prove
+that their setup relations are subrelations of this bounded
+well-founded graph.  The internal least-crossing construction and
+the executable bit-length formula have not yet been connected by a
+complete program-refinement theorem.  Source selection, serialized
+certificates, and interpreter returns likewise retain the boundary
+described in Appendix~\ref{evid:section}.  No exact intrinsic height
+for the narrower clipped relation or universal coverage follows.
+\source{collatz_ordinal/formal_cycle10/FORMAL_RESULTS_CYCLE10.md}
+\source{collatz_ordinal/formal_cycle11/FORMAL_RESULTS_CYCLE11.md}
+
+\subsection{A complete verifier for a bounded number of maximal phases}
+\label{phase:bounded-verifier}
+
+The phase construction can be composed without the older
+one-even-step expanding-block restriction.  Fix an original input and
+target $N\ge2$ and a finite phase budget $P\in\N$.  At every checkpoint
+at least $N$, consume the next full maximal odd/even phase, unless its
+even run first crosses below $N$, in which case use the least crossing.
+An even initial input has an empty odd run and is handled by the same
+rule.  The target is never reset to a later checkpoint.
+
+\begin{theorem}[Finite-budget maximal-phase completeness]
+\label{phase:budget-complete}
+This procedure terminates independently for every $(N,P)$.  It returns
+a checked first-descent certificate exactly when first descent occurs
+within the first $P$ maximal phases; otherwise it returns an explicit
+gap for that finite phase budget.  Its composed affine map and full
+pulled-back maximality guards are sound.  For $B=\bitlen(N)$, the
+number of consumed shortcut steps is at most
+\[
+ 3(2^P-1)(B-1)+2P.
+\]
+\end{theorem}
+\begin{proof}
+Every maximal phase is finite by factor extraction, and the outer
+loop has at most $P$ iterations.  Odd steps increase positive inputs;
+even steps decrease them.  Consequently a phase crosses the retained
+target if and only if its full endpoint does, and clipping locates the
+first crossing exactly.  Induction over the finite phase list proves
+the equivalence.  Pullback~\eqref{cert:pullback} preserves each full
+phase guard through the already consumed prefix, and affine
+composition~\eqref{cert:compose} preserves the exact endpoint.
+For the work bound, a phase at an input of bit length $B_i$ has
+$h\le B_i$, peak below $3^{B_i}<2^{2B_i}$, and
+$e\le2B_i-1$.  Its length is at most $3B_i-1$ and its next
+checkpoint has bit length at most $2B_i-1$.  Thus
+$B_i\le2^i(B-1)+1$; summing the length bounds proves the formula.
+\end{proof}
+
+The executable synthesis and independent verifier use different
+arithmetic routes: closed phase formulas and modular inverses in the
+former, elementary shortcut steps and per-bit coefficient updates in
+the latter.  A successful record also gives descent for every input
+$n\ge N$ in its final residue class, since its positive affine slope is
+below one and its endpoint is below $N$ at $n=N$.  First-crossing
+minimality and a returned gap remain pointwise assertions at $N$.
+
+For the reset input $n_{38}$ of~\eqref{structured:reset-family}, budgets
+four and five both return gaps; the fifth phase is exactly $1100$.
+Budget $122$ still gives a gap, while budget $123$ certifies the first
+descent at shortcut step $745$.  Thus the earlier grammar obstruction
+is removed at the finite-tool level.  No theorem bounds the required
+phase count for every input.
+\source{collatz_ordinal/coverage_continuation/phases/REPORT.md}

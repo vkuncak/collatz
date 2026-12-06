@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "imports_research_implementations": false,
+  "residue_table_entries_reconstructed": 6561,
+  "exact_eight_step_maximum": 26,
+  "generator_indices_replayed": 2731,
+  "integral_indices_checked": 86,
+  "phase_certificate_files": 9,
+  "maximal_phases_replayed": 268,
+  "full_phase_shortcut_steps_replayed": 8854,
+  "positive_class_lift_checks": 9,
+  "certificate_summaries": [
+    {
+      "file": "clip_5.json",
+      "status": "descent",
+      "steps": 2
+    },
+    {
+      "file": "clip_power_two_257.json",
+      "status": "descent",
+      "steps": 1
+    },
+    {
+      "file": "reset_38_budget_122_gap.json",
+      "status": "gap",
+      "steps": 737
+    },
+    {
+      "file": "reset_38_budget_123_descent.json",
+      "status": "descent",
+      "steps": 745
+    },
+    {
+      "file": "reset_38_budget_4_gap.json",
+      "status": "gap",
+      "steps": 237
+    },
+    {
+      "file": "reset_38_budget_5_gap.json",
+      "status": "gap",
+      "steps": 241
+    },
+    {
+      "file": "reset_550_budget_4_gap.json",
+      "status": "gap",
+      "steps": 3309
+    },
+    {
+      "file": "reset_550_budget_5_gap.json",
+      "status": "gap",
+      "steps": 3313
+    },
+    {
+      "file": "target_27_budget_3_gap.json",
+      "status": "gap",
+      "steps": 11
+    }
+  ],
+  "whole_tail_boundary_cases": 25,
+  "whole_tail_shortcut_steps": 2262,
+  "scope": "finite independent reconstruction and replay; no universal coverage or Lean claim",
+  "checker_sha256": "e5ea336c8e815d69f9676f630730a2c7fc44d6aeef230bedbbeaad40d8bb9c18"
+}

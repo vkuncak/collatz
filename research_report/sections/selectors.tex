@@ -1,0 +1,236 @@
+\section{Total partial selectors and the frozen hierarchy}
+\label{hier:section}
+
+The hierarchy separates two obligations: producing a certificate must
+terminate independently of Collatz convergence, while producing a
+\emph{successful} certificate requires a coverage argument.  A selector is
+therefore a total procedure with three possible outcomes: terminal input
+one, a checked first-descent certificate, or an explicit coverage gap.
+Its acceptance set consists only of the successful nonterminal inputs.
+Throughout this section, executions use the shortcut map \(\C\), stop at
+one, and retain the original input as the descent target.
+\source{collatz_ordinal/repeated_transfer/RESULTS.md}
+
+\subsection{The fixed base and the retained-target extension}
+
+\begin{definition}[Frozen base selector]
+\label{hier:base}
+Let \(S_0\) be precisely the cycle-3 switching selector with its bounded
+fallback disabled: the function
+\texttt{select\_certificate(n, fallback\_steps=0)} in
+\texttt{collatz\_ordinal/switching\_families/families.py}.
+Its direct source grammar contains the preceding elementary, interrupted
+odd-run, and pumped families; the two fixed-tail phase pullbacks with tails
+\(10\) and \(1100\); and the 58 proper suffix certificates obtained from
+the fixed certificate containing 27.  It tries the applicable direct
+sources in their recorded order, then one actual maximal odd/even phase
+followed by a direct-source lookup.  This last composition is accepted
+only if its endpoint is below the original input.  A phase reaching one
+also succeeds.  All other inputs receive a gap.
+\end{definition}
+
+This definition fixes both the catalog and its priority rules.  The
+catalog is finite at each input: parameterized families use parameters
+read from that input, and the suffix bank is finite.  The source reports
+give the exact guards and constructors.  Later family recognizers are
+not inserted into \(S_0\); doing so would change the minimum-tier claims
+below.  In particular, \(S_0\) already certifies every even input and every
+input congruent to one modulo four above one.
+\source{collatz_ordinal/transport/RESULTS.md}
+\source{collatz_ordinal/switching_families/RESULTS.md}
+\source{collatz_ordinal/switching_families/families.py}
+
+For \(r\ge1\), define \(S_r(n)\) by first inheriting a successful result
+of \(S_{r-1}(n)\).  If inheritance fails, the remaining input is odd and
+greater than one.  Compute its actual maximal odd run and the following
+maximal even run, clipping at the first value below \(N=n\), if there is
+one.  If this phase does not close the target, let \(y\ge N\) be its
+endpoint and enter a drain with the \emph{unchanged} anchor \(N\).
+
+The drain asks \(S_{r-1}(y)\) for a source.  A gap is returned as a gap.
+An accepted source supplies a finite actual word descending below its own
+start \(y\).  Replay that already supplied word only until its first
+value below \(N\), if any.  Otherwise its endpoint \(z\) satisfies
+\begin{equation}
+  N\le z<y,
+  \label{hier:continuation}
+\end{equation}
+and the drain continues from \(z\) with the same anchor.  This is a
+finite-word replay, not a search whose termination assumes eventual
+descent.  Checking only the source's final endpoint would be insufficient:
+the source \(13\to20\to10\to5\to8\) crosses a retained target seven at
+five although its final endpoint is eight.
+
+\begin{theorem}[Independent totality and soundness]
+\label{hier:totality}
+Every \(S_r\) terminates on every positive input.  Every accepted result
+certifies descent below the original input on a nonempty guarded dyadic
+class containing that input.  Neither conclusion assumes universal
+Collatz convergence or universal selector coverage.
+\end{theorem}
+
+\begin{proof}
+Induct on \(r\).  The base consists of independently finite arithmetic,
+finite catalog checks, and one finite phase construction.  At a higher
+level, every recursive source invocation has smaller level.  Each
+successful continuation at the same level satisfies
+\eqref{hier:continuation}; from an initial \(y_0\ge N\), at most
+\(y_0-N+1\) source lookups occur before closure or a gap.  All local
+replays have a supplied finite length.  These observations prove totality
+by induction on the level and the positive current checkpoint.  The
+implementation uses an explicit stack, so a host-language recursion limit
+is not a mathematical premise.
+
+For soundness, each source is checked at its actual entry checkpoint,
+and clipping preserves a genuine prefix of the deterministic orbit.
+The accumulated endpoint is compared with \(N\), not with the last source
+entry.  To lift the resulting point proof to a class, choose a depth
+\(D\) at least the input's bit length, every used parity-prefix length,
+and \(p+d\) for each source entered after \(p\) steps with guard depth
+\(d\).  Retain also the full initial phase length plus one bit, even if
+the returned word was clipped.  On the class
+\(n=N+q2^D\), \(q\ge0\), a prefix with \(s\) odd steps has checkpoint
+\[
+  y(n)=y(N)+3^s q2^{D-p}.
+\]
+Thus source residues and their lower bounds persist.  If the composed
+word has affine map \((A n+B)/2^K\), the strict point inequality and
+\(B\ge0\) imply \(A<2^K\).  The margin
+\((2^K-A)n-B\) is then increasing in \(n\), so it remains positive on
+the entire class.  The independent transport checker recomputes these
+conditions.
+\end{proof}
+
+The symbolic guard compiler can produce coarser classes than this
+conservative point lift by pulling every source residue and lower bound
+back through the entire accumulated prefix.  Sound transport and
+deterministic source provenance are separate claims: the public strict
+witness checker also checks that the declared source was supplied by the
+claimed lower tier.  Its explicitly requested arithmetic-only mode does
+not assert that provenance.
+\source{collatz_ordinal/recursive_dependencies/REPORT.md}
+\source{collatz_ordinal/repeated_transfer/closure.py}
+
+\subsection{Relative completeness and strict finite tiers}
+
+Set
+\[
+ A_r=\{n>1:S_r(n)\text{ returns a checked certificate}\}.
+\]
+These are acceptance sets, not function domains.  Inheritance gives
+\(A_r\subseteq A_{r+1}\).
+
+\begin{theorem}[Completeness relative to a finite descent witness]
+\label{hier:relative}
+If \(n>1\) has a first-descent witness of at most \(T\ge1\) shortcut
+steps, then \(n\in A_T\).  Consequently
+\begin{equation}
+ \bigcup_{r\ge0}A_r
+ =\{n>1:\exists k\ge1,\ \C^k(n)<n\}.
+ \label{hier:union}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Induct on the available witness length \(T\).  If inheritance succeeds,
+there is nothing to prove.  Otherwise the initial phase consumes a
+positive number of actual steps.  If it contains the known crossing,
+clipping closes the target.  If it ends earlier, its checkpoint
+\(y\ge n\) has a descent witness to the same endpoint in at most
+\(T-1\) remaining steps.  The induction hypothesis, together with
+inheritance, supplies the requested source at tier \(T-1\).
+
+Any such source follows the same deterministic orbit.  If its word
+contains the original crossing, clipping finds it.  Otherwise it removes
+a positive prefix of the known remaining segment and leaves a shorter
+witness, still of length at most \(T-1\), for the next source request.
+Hence no source gap can occur before the target closes.  The independent
+drain totality and the finite remaining witness force closure.  This also
+covers the initial case \(T=1\): a phase that does not close would have
+to leave a positive shorter witness, which is impossible.  The reverse
+inclusion in \eqref{hier:union} follows from certificate soundness.
+\end{proof}
+
+\begin{theorem}[Separation for the frozen hierarchy]
+\label{hier:strict}
+For \(t\ge0\) and \(h\ge\max(59,t)\), every positive member of the
+exact parity cylinder of
+\[
+ W_{t,h}=(110)^t1^h0(10)^{2h}
+\]
+belongs to \(A_{t+1}\setminus A_t\).  Its minimum successful tier is
+therefore \(t+1\), and \(A_r\subsetneq A_{r+1}\) for every finite
+\(r\).
+\end{theorem}
+
+\begin{proof}[Proof with the frozen-catalog exclusions made explicit]
+Write \(U=110\).  Its affine map is \(F_U(x)=(9x+5)/8>x\).
+For \(t=0\), the initial phase has \(h\) odd steps and one even step,
+after which the tail consists of available \(10\) sources.  With
+\(q=(3/4)^{2h}\), its full endpoint is
+\[
+ z=1+\tfrac12(27/32)^h(n+1)-\tfrac32q
+   <\frac{n+3}{2}\le n.
+\]
+The catalog exclusions are essential.  The long initial odd run excludes
+the elementary and pumped sources.  The initial and next even runs each
+have length one, excluding the older odd-run and interrupted-run families;
+both pullbacks also fail their one-even-step slope tests.  Every
+odd-starting suffix in the 27 bank ends in \(00\) within at most 58
+bits, so it matches neither the initial \(h\ge59\) ones nor the
+alternating tail.  The only applicable tail source in the one-phase
+alternative is \(10\), whose endpoint is still above \(n\).
+Thus \(S_0\) fails, whereas repeated \(10\) sources let \(S_1\)
+close.  More precisely, with \(n=2^h a-1\), the checkpoint after
+\(h\) tail sources satisfies
+\[
+ y_h-n=
+ \frac{(9^h-2\cdot8^h)a+4^{h+1}-3^{h+1}}{2\cdot4^h}>0
+ \qquad(h\ge6).
+\]
+The tail checkpoints decrease, while their intervening odd steps
+increase.  Closure therefore takes more than \(h\) and at most
+\(2h\) source calls.
+
+For \(t>0\), the leading \(U\) blocks are actual increasing maximal
+phases.  The full endpoint has the form
+\[
+ z=\alpha(n+5)+1-
+       \left(2(3/2)^h+\tfrac32\right)q,
+ \qquad
+ \alpha=\tfrac12(9/8)^t(27/32)^h<\tfrac12,
+\]
+where \(t\le h\).  Since a compatible input begins with \(1101\),
+it is at least 11, and \(z<(n+7)/2\le n\).
+The finite direct grammar is empty here as well: its short alternatives
+require \(1100\), \(11010\), or \(1101100\); the pumped alternative
+requires its fixed seed after the \(t\) leading blocks, whereas the
+present seed begins with at least 59 ones; and the suffix-bank
+\(00\) obstruction persists.  The actual phase lands in
+\(W_{t-1,h}\), whose direct grammar is also empty, excluding the
+base's one-phase alternative.
+
+Induct on \(t\).  At any tier \(r\le t\), inheritance fails and the
+first phase requests a source at tier \(r-1\le t-1\) from that child
+class, so the source request fails.  At tier \(t+1\), the child source
+at tier \(t\) succeeds by induction and returns a prefix ending in the
+guarded alternating tail.  If it has not yet crossed the parent's
+target, the remaining proper tail checkpoints are one modulo four and
+at least five, so further inherited \(10\) sources apply.  The full
+endpoint bound forces closure.  The detailed catalog audit, including
+the uniquely determined pumped parameter, is recorded in the component
+proof.
+\end{proof}
+\source{collatz_ordinal/recursive_families/RESULTS.md}
+
+Equation \eqref{hier:union} does not make an increasing-tier search
+independently total.  A successful tier bound for every input remains
+missing.  Nor does strictness produce one input missed by \emph{all}
+tiers: each displayed separating class already has an explicit descent
+proof.  Pointwise first descent also differs from pointwise convergence
+unless convergence of the smaller endpoint is supplied.  Universal first
+descent would imply universal convergence by strong induction on the
+input.  The hierarchy theorem and its strictness proof are ordinary
+mathematical and executable results; the internal Lean developments
+establish their separately stated semantic and dependency interfaces.
+

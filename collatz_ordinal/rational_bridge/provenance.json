@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-06",
+  "baseline_commit": "81238f7aa16df516d59e3ba9b572fc840c5093a7",
+  "scope": "New rational reformulation and proof component; earlier research files are unchanged.",
+  "formal_status": "Ordinary mathematical proofs with exact arithmetic checks; no new Lean declarations.",
+  "priority_status": "No literature-priority claim. Classical formulations are attributed below; further lemmas are proved explicitly for this research component.",
+  "unproved": [
+    "Every positive integer is in the image of the total rational generator G.",
+    "Every odd-denominator rational has an eventually periodic Collatz orbit.",
+    "Every hypothetical least aperiodic integer counterexample must violate the distinct-odd-checkpoint necessary bound.",
+    "All nontrivial positive integer cycles are excluded."
+  ],
+  "primary_sources": [
+    {
+      "authors": "Daniel J. Bernstein",
+      "title": "A non-iterative 2-adic statement of the 3N+1 conjecture",
+      "publication": "Proceedings of the American Mathematical Society 121 (1994), 405-408",
+      "url": "https://cr.yp.to/papers/231.pdf",
+      "access": "Indexed primary author-hosted text; direct PDF retrieval through the web reader failed.",
+      "use": "Explicit inverse conjugacy series and the equivalence involving ordinary integrality of 3Q."
+    },
+    {
+      "authors": "Daniel J. Bernstein and Jeffrey C. Lagarias",
+      "title": "The 3x+1 Conjugacy Map",
+      "publication": "Canadian Journal of Mathematics 48 (1996), 1154-1169",
+      "url": "https://websites.umich.edu/lagarias/doc/bernstein.pdf",
+      "doi": "https://doi.org/10.4153/CJM-1996-060-x",
+      "access": "Author-hosted full PDF and publisher metadata read.",
+      "use": "Parity encoding, inverse series, conjugacy with the binary shift, denominator-three formulation on page 2, and the Periodicity Conjecture on page 3."
+    },
+    {
+      "authors": "Lorenz Halbeisen and Norbert Hungerbuhler",
+      "title": "Optimal bounds for the length of rational Collatz cycles",
+      "publication": "Acta Arithmetica 78 (1997), 227-239",
+      "url": "https://people.math.ethz.ch/~halorenz/publications/pdf/collatz.pdf",
+      "doi": "https://doi.org/10.4064/aa-78-3-227-239",
+      "access": "Author-hosted full PDF read.",
+      "use": "Odd-denominator rational extension and the exact rational-cycle/affine-word correspondence. Its historical numerical cycle bounds are not used as current bounds."
+    }
+  ]
+}

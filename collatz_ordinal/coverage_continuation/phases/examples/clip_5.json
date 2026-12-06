@@ -1,0 +1,56 @@
+{
+  "affine": {
+    "A": 3,
+    "B": 1,
+    "k": 2
+  },
+  "consumed_steps": 2,
+  "endpoint": 4,
+  "gap_reason": null,
+  "guard": {
+    "bits": 5,
+    "residue": 5
+  },
+  "phase_budget": 1,
+  "phases": [
+    {
+      "endpoint": 4,
+      "full_affine": {
+        "A": 3,
+        "B": 1,
+        "k": 4
+      },
+      "full_endpoint": 1,
+      "full_even_steps": 3,
+      "input": 5,
+      "odd_steps": 1,
+      "original_guard": {
+        "bits": 5,
+        "residue": 5
+      },
+      "peak": 8,
+      "phase_guard": {
+        "bits": 5,
+        "residue": 5
+      },
+      "used_affine": {
+        "A": 3,
+        "B": 1,
+        "k": 2
+      },
+      "used_even_steps": 1
+    }
+  ],
+  "rho": {
+    "den": 3,
+    "num": 4
+  },
+  "schema": "retained-maximal-phases-v1",
+  "start": 5,
+  "status": "descent",
+  "target": 5,
+  "z": {
+    "den": 3,
+    "num": 1
+  }
+}

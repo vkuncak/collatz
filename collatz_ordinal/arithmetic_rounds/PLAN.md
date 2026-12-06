@@ -30,7 +30,7 @@ including the uniform exclusion of the deficit K=2. Apply the audited
 logarithmic bound to a first coefficient contraction and its ordered offset.
 Investigate how variable run lengths interact with the pumping obstruction.
 
-## Round 4: uniform logarithmic bounds and coupled precision — in progress
+## Round 4: uniform logarithmic bounds and coupled precision — completed
 
 Transfer the p-adic height bound across all deficits K. Prove the quadratic
 precision reduction and the incompatibility of K=1 and K=3 at the same r.

@@ -1,0 +1,33 @@
+{
+  "global_coverage_proved": false,
+  "independent_review": [
+    "original Yu formula, exponent-one height refinement, and specialized majorant independently checked",
+    "quadratic coefficient valuations and K1/K3 signed contradiction independently checked"
+  ],
+  "no_claims": [
+    "quadratic preliminary filter guarantees a source",
+    "all exponential-size even runs fail",
+    "universal residual coverage"
+  ],
+  "review_kind": "ordinary mathematical proof review with original source audit and exact controls; not Lean replay",
+  "root_reviewed": [
+    "uniform_yu/UNIFORM_YU.md",
+    "three_adic_precision/NOTE.md"
+  ],
+  "source_sha256": {
+    "RESULTS.md": "bc105ca4b1dc7348e0fe4bb24c85ef99f62d43c5af1330b660868ac319cc63b6",
+    "three_adic_precision/NOTE.md": "f3d0a232daae5400704e12a7b6ea648e5e26467d819a6c0e2b0dad1c3d3f28b9",
+    "three_adic_precision/receipt.json": "d8eba92474cfd754e8b7b4bbde243074bbb8dce1db5a0b787f544fc6b9331973",
+    "three_adic_precision/verify_precision.py": "cab161b7584450b03958af2eaf226a7d13948a95cf6c13f7695a36ca3fb3dd97",
+    "uniform_yu/UNIFORM_YU.md": "510175feb206f0f2ae633d41bfce59b4427ee01ed73f5c9417f33cc819c05653",
+    "uniform_yu/receipt.json": "c03c2d7b8d09f732b095a6cdc9a4502da572c796a32fb2a6d3dfd7027238ef16",
+    "uniform_yu/uniform_yu.py": "bb54f3f752109a14e295d5e800bc118f03700bbb61afbf8e237a38481aa67075"
+  },
+  "status": "reviewed",
+  "uniform_claims": [
+    "superpolynomial first even-run lower growth over all deficits",
+    "effective cutoff for each polynomial even-run budget",
+    "exact quadratic necessary-depth reduction",
+    "K1 and K3 cannot both admit sources at the same r"
+  ]
+}

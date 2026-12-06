@@ -1,0 +1,58 @@
+{
+  "schema": "one-odd-run-inverse-barrier-checks-v1",
+  "status": "all_exact_checks_passed",
+  "arithmetic": "unbounded integers, exact Fraction bounds; decimals are display only",
+  "target_limit": 4095,
+  "odd_targets_compared_with_all_smaller_starts": 2047,
+  "small_target_decisions_sha256": "8c78cf617e3010da0e83935e69a13f24fde50f17f02936c34ab352f764538daf",
+  "small_target_counts": [
+    {
+      "mod3": 0,
+      "covered": false,
+      "count": 683
+    },
+    {
+      "mod3": 1,
+      "covered": false,
+      "count": 452
+    },
+    {
+      "mod3": 1,
+      "covered": true,
+      "count": 230
+    },
+    {
+      "mod3": 2,
+      "covered": true,
+      "count": 682
+    }
+  ],
+  "target_density_classes_checked": 16,
+  "mersenne_exponent_limit": 501,
+  "mersenne_finite_bound_checks": 500,
+  "explicit_family_controls": [
+    {
+      "r": 1,
+      "L": 7
+    },
+    {
+      "r": 2,
+      "L": 19
+    },
+    {
+      "r": 3,
+      "L": 55
+    },
+    {
+      "r": 4,
+      "L": 163
+    },
+    {
+      "r": 5,
+      "L": 487
+    }
+  ],
+  "certificate_sha256": "4a210f6c6b8f095b6d12b586fc3fbaa876478ca623b3d13982ae2b6c3d09bc62",
+  "checker_sha256": "fe6c577006bd2546d5db5369bfd96dc10381dbf7696a44943d2d33b477e688c7",
+  "scope": "complete small-target inversion checks and exact finite density certificates; no universal Collatz or infinite-union density assumption"
+}

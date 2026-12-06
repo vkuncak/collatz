@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "scope": "exact finite algebra and trajectory controls; paper proofs in NOTE.md; no universal coverage or new formalization",
+  "polynomial_coefficients_ascending": [
+    3,
+    79,
+    918,
+    6156,
+    26082,
+    71442,
+    122472,
+    113724,
+    19683,
+    0,
+    0
+  ],
+  "admissible_list_cases": 99,
+  "filtered_product_cases": 3168,
+  "first_descent_control_starts": 2046,
+  "no_descent_shortcut_prefixes": 10157,
+  "ninth_power_stronger_finite_controls": 5924,
+  "sixth_power_stronger_finite_controls": 4233,
+  "global_running_maximum_prefixes": 10862,
+  "retained_target_running_maximum_prefixes": 1334,
+  "upper_cap_alternative_cases": 21,
+  "invalid_target_rejections": 8,
+  "count_pair_comparisons": [
+    {
+      "shortcut_steps": 2,
+      "odd_inputs": 1,
+      "residue_bounds": {
+        "1": {
+          "largest_target_at_least_five_permitted_by_exact_product": null,
+          "largest_residue_integer_permitted_by_ninth_power": 1
+        },
+        "3": {
+          "largest_target_at_least_five_permitted_by_exact_product": null,
+          "largest_residue_integer_permitted_by_ninth_power": 3
+        },
+        "5": {
+          "largest_target_at_least_five_permitted_by_exact_product": null,
+          "largest_residue_integer_permitted_by_ninth_power": -1
+        }
+      }
+    },
+    {
+      "shortcut_steps": 8,
+      "odd_inputs": 5,
+      "residue_bounds": {
+        "1": {
+          "largest_target_at_least_five_permitted_by_exact_product": 25,
+          "largest_residue_integer_permitted_by_ninth_power": 25
+        },
+        "3": {
+          "largest_target_at_least_five_permitted_by_exact_product": 27,
+          "largest_residue_integer_permitted_by_ninth_power": 27
+        },
+        "5": {
+          "largest_target_at_least_five_permitted_by_exact_product": 23,
+          "largest_residue_integer_permitted_by_ninth_power": 23
+        }
+      }
+    },
+    {
+      "shortcut_steps": 27,
+      "odd_inputs": 17,
+      "residue_bounds": {
+        "1": {
+          "largest_target_at_least_five_permitted_by_exact_product": 121,
+          "largest_residue_integer_permitted_by_ninth_power": 121
+        },
+        "3": {
+          "largest_target_at_least_five_permitted_by_exact_product": 123,
+          "largest_residue_integer_permitted_by_ninth_power": 123
+        },
+        "5": {
+          "largest_target_at_least_five_permitted_by_exact_product": 119,
+          "largest_residue_integer_permitted_by_ninth_power": 125
+        }
+      }
+    },
+    {
+      "shortcut_steps": 65,
+      "odd_inputs": 41,
+      "residue_bounds": {
+        "1": {
+          "largest_target_at_least_five_permitted_by_exact_product": 1129,
+          "largest_residue_integer_permitted_by_ninth_power": 1129
+        },
+        "3": {
+          "largest_target_at_least_five_permitted_by_exact_product": 1131,
+          "largest_residue_integer_permitted_by_ninth_power": 1131
+        },
+        "5": {
+          "largest_target_at_least_five_permitted_by_exact_product": 1133,
+          "largest_residue_integer_permitted_by_ninth_power": 1133
+        }
+      }
+    },
+    {
+      "shortcut_steps": 485,
+      "odd_inputs": 306,
+      "residue_bounds": {
+        "1": {
+          "largest_target_at_least_five_permitted_by_exact_product": 99319,
+          "largest_residue_integer_permitted_by_ninth_power": 99319
+        },
+        "3": {
+          "largest_target_at_least_five_permitted_by_exact_product": 99321,
+          "largest_residue_integer_permitted_by_ninth_power": 99321
+        },
+        "5": {
+          "largest_target_at_least_five_permitted_by_exact_product": 99323,
+          "largest_residue_integer_permitted_by_ninth_power": 99323
+        }
+      }
+    }
+  ],
+  "sha256": {
+    "NOTE.md": "30fc01dcf593bee20a8f8bcc8bff0e71519403dee18bbfddd75f547cc344c97e",
+    "check_offset.py": "537ac722038c7e1f9ed32fd38788de46cb1ae2fe7e1a0b1a8f1b2eafcbda3ba1"
+  }
+}

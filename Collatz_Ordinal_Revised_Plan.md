@@ -1,4 +1,4 @@
-# Collatz and ordinals: revised plan after cycle 11
+# Collatz and ordinals: revised plan after cycle 12
 
 Date: 6 December 2026. The operative goal remains a sound universal
 progress argument for Collatz. The plan now builds on an independently
@@ -95,70 +95,69 @@ Success on a class never upgrades its complement to a theorem.
     in an actual phase, proves its guard and endpoint bounds, and
     yields a well-founded clipped-reset interface. Concrete executable
     refinement remains separate.
+15. A bare tail after a maximal even connector has the same complete
+    39B bound, with an essential entry>1 guard excluding unstopped
+    repetitions at terminal one.
+16. Arbitrary preliminary phase lists followed by the expanding
+    fixed bridge and a direct tail have exact tier m+1 and prove
+    strict new public classes for m>=3. Their broad named gain
+    subset has density approximately 9.27940813569e-8.
+17. Uniform named bridges admit unbounded connector lengths at a
+    fixed frozen tier, while their class-wide input bounds ensure
+    b<=B. An infinite residual j congruent to 6 modulo 32 requires
+    another connector and still remains above the original target.
 
 The full statements and verification counts are in
 [the research report](Collatz_Ordinal_Research_Report.md).
 
-## 4. Next coverage milestone: direct tails and variable connectors
+## 4. Next coverage milestone: multiple guarded connectors
 
-Cycle 11 implements and proves complete the guarded even-connector
-grammar. Its full bound is K<39B; immediate connector success has the
-stronger K<31B bound. Ending at the connector requires an extra endpoint
-parity bit. The public wrapper retains every earlier adaptive success.
-The fixed bridge A=P_5 T_1 0 supplies three new 27-bit cylinders and a
-named strict-gain subset of density approximately 2.664177719825044e-8.
+Cycle 12 completes the direct post-connector tail and variable-bridge
+tasks from the previous plan. Its new generic parser has a complete
+39B bound and retains all cycle-11 public successes. The exact
+entry>1 guard is mandatory for an empty expanding list; otherwise
+formal repetitions at terminal 1 invalidate a full-word bound.
 
-Two precise successor questions are ready for investigation.
+The new reset residual identifies the next structural task. For
+j congruent to 6 modulo 32, the first admitted connector is followed
+by a one-pair tail that ends at an even value X above the original
+input. Its next connector has one step, and X/2 still exceeds that
+input. A grammar permitting several guarded connectors is therefore
+a concrete successor question.
 
-### An alternating tail immediately after the connector
-
-The current grammar requires a nonempty expanding-phase list after
-the connector. It therefore rejects every residual reset member with
-j congruent to 6 modulo 8 at that stage: the connector ends above the
-original input at an odd value congruent to 1 modulo 4.
-
-Allow an empty second phase list followed by a nonempty alternating
-tail. Check whether the existing length proof still covers this case;
-the relevant phase endpoint comparison should weaken from a strict
-increase to equality without losing the final strict bound. Prove
-greedy completeness and preserve all endpoint and cutoff guards.
-
-The family P_2^t A T_(t+2), t>=3, is a concrete candidate for strict
-public gain. A contracting affine word is insufficient to prove a
-minimum frozen tier or exclusion from the current fallback; redo that
-audit before adding claims to the completed results. Removing the
-syntax obstruction for the reset family does not prove its descent.
-
-### Unbounded connector lengths at fixed hierarchy tiers
-
-Investigate A_(H,b)=P_H T_1 0^b, where b>=1 and the full affine
-multiplier 3^(H+1)/2^(H+b+3) exceeds one. The proposed specialization
-H=2b+3 has multiplier (9/8)^(b+2). Test the family
+An independently reviewed paper lemma gives, for a supplied finite
+number R of tails and individual caps b_j<=B,
 
 \[
-P_2^t A_{2b+3,b} P_2^u P_h T_{2h},
-\qquad h\ge t+u+b+2.
+K<
+18((4/3)^R-1)B+
+\sum_{j=1}^{R}(18(4/3)^j+1)b_j
+\le[90((4/3)^R-1)+R]B.
 \]
 
-The current generic parser can represent these words, but a uniform
-coverage and exact-tier theorem requires a complete proof. The frozen
-bank exclusion must account for every possible stopping position
-inside the longer zero block. Prove b<=B for the admitted members
-instead of assuming universal connector admissibility. Establish
-unbounded necessary tail work with the retained original target.
+A missing final connector has b_R=0 and permits a sharper bound.
+The proof handles empty expanding lists when the following tail
+starts above one. It is not yet an implemented parser or a universal
+bound on the necessary number of tails.
 
-Acceptance criteria for both directions:
+Acceptance criteria:
 
-- Give exact language, original-target cutoff, and endpoint precision.
-- Prove an independent finite recognition bound and complete parsing.
-- Preserve all previous public successes through the existing fallback.
-- Prove new class-wide coverage and audit the frozen base before
-  asserting minimum tiers or strict public gains.
-- State the new residual grammar obstruction explicitly.
-- Keep completed cycle-11 files and receipts frozen; use new components.
+- Specify exact source language, full connector maximality, original
+  cutoff, per-connector cap, and nonterminal-entry guards.
+- Prove complete greedy parsing under a supplied cap R using the
+  ceiling of the exact rational length bound.
+- Preserve the entire cycle-12 public selector as fallback.
+- Prove class-wide new successes and audit all frozen sources again.
+  Multiple separated zero blocks may permit a bank source to skip
+  several bridges while descending locally; exact tiers cannot be
+  inherited from a single-block argument.
+- Only then derive a successful input-based tail cap on a named
+  subclass, with its scope stated explicitly.
+- Record the remaining raw and public gaps separately.
 
-The [next-cycle notes](NEXT_CYCLE12_NOTES.md) separate paper candidates
-and finite probes from completed cycle-11 results.
+The [cycle-13 notes](NEXT_CYCLE13_NOTES.md) give the complete weighted
+length derivation, special-case checks, and unresolved coverage tasks.
+The next formal bridge remains independent of this grammar work.
 
 ## 5. Next formal implementation milestone
 
@@ -213,12 +212,11 @@ outside each completed theorem.
 
 ## 6. Coverage frontier after the next local extensions
 
-The explicit reset family remains a useful stress test. Even-j
-connectors obey the cap, but their endpoints still exceed the original
-input. The subfamily j congruent to 6 modulo 8 has an odd-run-one
-endpoint, giving an exact residual obstruction to the current grammar.
-If a successor grammar still excludes it, identify the next obstruction
-and prove the corresponding statement. Do not repeatedly
+The explicit reset family remains a useful stress test. The old
+odd-run-one obstruction is now admitted. Its subfamily j congruent
+to 6 modulo 32 still needs a further connector, and even that endpoint
+remains above the original input. If a successor grammar still
+excludes it, identify and prove the next obstruction. Do not repeatedly
 add isolated successful inputs to a seed bank and mistake that for a
 uniform theorem.
 

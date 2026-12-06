@@ -1,0 +1,20 @@
+{
+  "scope": "Exhaustive finite catalogue and symbolic pumped-window premises; no orbit coverage claim.",
+  "bank_word_count": 58,
+  "odd_bank_word_count": 36,
+  "largest_bank_word_length": 58,
+  "bank_words_sha256": "1d4ccf7306db9101807bf03a625a2e9557637499baec46155d64964e39e69509",
+  "marker": "11111010010",
+  "marker_width": 11,
+  "bank_contains_marker": false,
+  "all_odd_bank_words_end_00": true,
+  "all_odd_bank_words_have_contracting_slope": true,
+  "pumped_window_count": 65,
+  "pumped_windows_contain_marker": false,
+  "seed_separate_multiple_zero_blocks": 5,
+  "bridge_child_prefix": "10010",
+  "child_prefix_comparable_bank_words": [
+    "100"
+  ],
+  "reproduction": "python3 -m collatz_ordinal.cycle12_review.catalogue_probe"
+}

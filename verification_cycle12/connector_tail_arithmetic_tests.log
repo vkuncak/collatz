@@ -1,0 +1,15 @@
+test_arbitrary_preliminary_lists_and_exact_tiers (collatz_ordinal.connector_tail_arithmetic.test_arithmetic.ConnectorTailArithmeticTests.test_arbitrary_preliminary_lists_and_exact_tiers) ... ok
+test_compact_whole_class_and_independent_compressed_check (collatz_ordinal.connector_tail_arithmetic.test_arithmetic.ConnectorTailArithmeticTests.test_compact_whole_class_and_independent_compressed_check) ... ok
+test_fallback_boundary_is_distinct_from_raw_gap (collatz_ordinal.connector_tail_arithmetic.test_arithmetic.ConnectorTailArithmeticTests.test_fallback_boundary_is_distinct_from_raw_gap) ... ok
+test_fresh_marker_audit_does_not_require_four_pairs (collatz_ordinal.connector_tail_arithmetic.test_arithmetic.ConnectorTailArithmeticTests.test_fresh_marker_audit_does_not_require_four_pairs) ... ok
+test_parameter_validation_and_forged_certificate_rejection (collatz_ordinal.connector_tail_arithmetic.test_arithmetic.ConnectorTailArithmeticTests.test_parameter_validation_and_forged_certificate_rejection) ... ok
+test_uniform_direct_density_counts_disjoint_words (collatz_ordinal.connector_tail_arithmetic.test_arithmetic.ConnectorTailArithmeticTests.test_uniform_direct_density_counts_disjoint_words) ... ok
+test_uniform_direct_tail_formula_and_unbounded_required_work (collatz_ordinal.connector_tail_arithmetic.test_arithmetic.ConnectorTailArithmeticTests.test_uniform_direct_tail_formula_and_unbounded_required_work) ... ok
+test_variable_b_one_preserves_the_frozen_ladder (collatz_ordinal.connector_tail_arithmetic.test_arithmetic.ConnectorTailArithmeticTests.test_variable_b_one_preserves_the_frozen_ladder) ... ok
+test_variable_bridge_flat_compressed_and_tier_agreement (collatz_ordinal.connector_tail_arithmetic.test_arithmetic.ConnectorTailArithmeticTests.test_variable_bridge_flat_compressed_and_tier_agreement) ... ok
+test_variable_density_is_scoped_to_the_existing_domain (collatz_ordinal.connector_tail_arithmetic.test_arithmetic.ConnectorTailArithmeticTests.test_variable_density_is_scoped_to_the_existing_domain) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.089s
+
+OK

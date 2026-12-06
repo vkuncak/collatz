@@ -22,12 +22,18 @@ helper. A fresh noninteractive remote-ref query succeeded and found
 research/ordinal-collatz at
 160faed9b479688492019a9ba69818b8644a3000, matching the clean local
 cycle-10 checkpoint. No new token was required or copied into artifacts.
+The completed cycle-11 checkpoint
+b4d77b2efe35b5643e8eb72a5e4a9b7c98615cb4 was then pushed successfully;
+a fresh remote-ref query exactly matched the local commit, with a clean
+working tree. Live write access is therefore verified too.
 
 Research resumed from the recorded cycle-10 sources. The scheduled run's
 closed clipping formula was independently implemented, proved, and tested
 locally; unseen code or test receipts from that run were not assumed.
-The completed result is documented in CHECKPOINT_CYCLE11.md and its
-component verification records.
+The first completed result is documented in CHECKPOINT_CYCLE11.md.
+Further analysis completed CHECKPOINT_CYCLE12.md, with a broader direct-tail
+grammar, strict whole-class gains, and a precise further residual.
+Each checkpoint has its own verification records.
 
 ## Remaining scheduling limitation
 

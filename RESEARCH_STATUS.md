@@ -1,73 +1,70 @@
 # Research checkpoints and continuation
 
-Completed cycles: **1–11**. Read the current research report, revised plan,
-CHECKPOINT_CYCLE11.md, and NEXT_CYCLE12_NOTES.md. Historical consolidated
-reports and plans through cycle 10 remain alongside earlier checkpoints.
+Completed cycles: **1–12**. Read the current research report, revised plan,
+CHECKPOINT_CYCLE12.md, and NEXT_CYCLE13_NOTES.md. Historical consolidated
+reports/plans through cycle 11 remain alongside earlier checkpoints.
 
-Totals: **215 Python test groups; 464 audited Lean declarations**, comprising
-378 theorems and 86 definitions. Cycle 11 adds 29 groups, four experiment
-jobs, and 39 declarations. Combined replays, independent reviews,
-source/result hashes, and formal axiom/representation audits passed.
+Totals: **246 Python test groups; 464 audited Lean declarations**, comprising
+378 theorems and 86 definitions. Cycle 12 adds 31 groups and three
+experiment jobs, with a complete independent review. It adds no Lean
+declarations. All 188 recorded formal artifacts from cycles 1–11 remain
+unchanged; the last full formal replay remains cycle 11.
 
 The ordinal distinction remains precise: arbitrary positive setup
 resets have intrinsic height omega squared; retaining setup y<=n²
 gives exact natural ranks and height omega. Actual internal maximal
-phases and their retained-target clipped endpoints now supply that
-bound. The clipped-reset interface is internally well founded.
+phases and their retained-target clipped endpoints supply that bound.
 Concrete Python refinement and universal coverage remain open.
 
 The current public API is
-collatz_ordinal.even_connector.parser.select_certificate.
-It permits a maximal even connector capped by original input bit length,
-with complete full length K<39B, and retains the entire cycle-10
-adaptive selector as fallback. Named bridge families have exact frozen
-tier t+u+2 and strict new complete classes. A named strict-gain subset
-has natural density approximately 2.664177719825044e-8.
+collatz_ordinal.connector_tails.parser.select_certificate.
+It allows a direct tail after a maximal even connector, uses the complete
+39B bound and exact nonterminal-entry guard, and preserves the entire
+cycle-11 public fallback. General named preliminary phase lists have
+exact tier m+1; m>=3 gives whole-class strict public gain with subset
+density approximately 9.279408135690534e-8.
 
-## Active continuation reservation
+## Ready for the next run
 
-As of 6 December 2026 at 16:22 Europe/Zurich, the live session is
-implementing cycle 12 in new directories only: connector_tails,
-connector_tail_arithmetic, connector_tail_density, and cycle12_review.
-The parser, arithmetic, and independent review tasks are assigned to
-separate agents; the root handles density and checkpoint integration.
-Do not duplicate edits in those directories while this reservation is
-active. All cycle-11 artifacts remain frozen. This reservation will be
-cleared by the next completed checkpoint or an explicit handoff.
-
-## Next run after the active reservation
-
-All cycle-11 implementations and receipts are complete and frozen.
-No cycle-12 implementation is included in the completed cycle-11 checkpoint.
-Initial next-family probes are marked in NEXT_CYCLE12_NOTES.md; the active
-reservation above records the subsequent live continuation.
+All cycle-12 implementations and receipts are complete and frozen.
+The earlier active reservation is cleared. No cycle-13 implementation
+is reserved or included in this checkpoint.
 
 The concrete next tasks are:
 
-1. Permit an immediate alternating tail after the connector, with a
-   complete 39B proof and fresh frozen-base exclusion for candidate
-   P_2^t (P_5 T_1 0) T_(t+2) families.
-2. Prove exact tiers and uniform coverage for named bridges with
-   arbitrarily long admitted connectors, including class-wide b<=B.
+1. Implement complete recognition for a supplied finite number R of
+   tails and maximal connectors, using the reviewed bound
+   K<[90((4/3)^R-1)+R]B and all entry>1/endpoint/cap guards.
+2. Prove uniform new coverage beyond the cycle-12 wrapper and perform
+   a fresh frozen-source audit for multiple separated zero blocks.
+   Investigate repeated expanding bridges without assuming their tiers.
 3. Refine the executable division/bit-length clipping formula to the
    internal least-crossing specification, preserving full guards.
 4. Continue concrete serialization/compiler/interpreter refinement
-   as a separate interface, with explicit coverage limitations.
+   with explicit scope and without a universal coverage premise.
 
-Use new component directories and preserve completed sources and receipts.
-Before edits, inspect current Git state and active reservations; use an
-isolated worktree for genuinely concurrent editing of the checkout.
+The reset family j congruent to 6 modulo 32 needs another one-step
+connector, and even its endpoint stays above the original target.
+This is an infinite raw grammar gap; an infinite public gap is not claimed.
+
+NEXT_CYCLE13_NOTES.md contains the full weighted bound, independent
+reviews, exact special-case checks, and unresolved proof obligations.
+Use new component directories and preserve all completed artifacts.
+Inspect current Git state and reservations before edits; use an isolated
+worktree for genuinely concurrent work.
 
 ## Git and scheduled-run handoff
 
 The previous scheduled run could not access the authenticated checkout
-and did not push. Current live-session noninteractive Git access works.
-The retained report does not prove a GitHub outage or token problem.
-Future scheduled environment/credential handoff remains unverified.
+and did not push. Current live-session read and write access works;
+the cycle-11 checkpoint b4d77b2efe35b5643e8eb72a5e4a9b7c98615cb4
+was pushed and verified against the remote. The retained failure report
+does not establish a GitHub outage or token problem. Future scheduled
+environment/credential handoff remains unverified.
 See RESUMPTION_2026-12-06.md for the evidence and its limits.
 
-An hourly continuation remains enabled. Commit and push reviewed
-milestones to research/ordinal-collatz, using the configured credential
-helper without inspecting or copying its credential file. The existing
-user authorization covers these checkpoints. Never force-push; verify
-the exact remote commit before reporting a successful push.
+An hourly continuation remains enabled. Push reviewed milestones to
+research/ordinal-collatz, using the configured credential helper without
+inspecting or copying its credential file. Existing user authorization
+covers these checkpoints. Never force-push; verify the exact remote
+commit before reporting a successful push.

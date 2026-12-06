@@ -1,7 +1,7 @@
-# Collatz from the viewpoint of ordinals: research through cycle 11
+# Collatz from the viewpoint of ordinals: research through cycle 12
 
 Date: 6 December 2026. This report consolidates the executed research in
-cycles 1–11. Previous reports, source files, and execution receipts remain
+cycles 1–12. Previous reports, source files, and execution receipts remain
 available. Statements below distinguish paper proofs, executable checks,
 and kernel-checked internal theorems.
 
@@ -32,14 +32,15 @@ arbitrarily high levels, while an explicit reset family remains outside
 that grammar. These distinctions are part of the results, not omitted
 premises.
 
-The newest arithmetic extension admits a maximal even connector after
-an insufficient first tail, subject to the explicit bound b<=B on its
-length, where B is the original input's bit length. Its complete
-recognition bound is K<39B. It preserves the entire earlier adaptive
-selector and proves new whole congruence classes outside that selector.
-The exact density of a named strict-gain subset is approximately
-2.664177719825044e-8. This is a subset theorem, not universal coverage
-or an asserted density for the entire selector.
+The newest arithmetic extension allows an alternating tail immediately
+after a maximal even connector. Its complete recognition bound remains
+K<39B, where B is the original input's bit length, and the full earlier
+public selector is retained as fallback. Arbitrary preliminary expanding
+phases yield whole new classes with exact frozen tier m+1. A named
+strict-gain subset has natural density approximately 9.27940813569e-8.
+An infinite raw reset obstruction now explicitly requires a further
+connector whose endpoint still exceeds the original target. Universal
+coverage and a density for the entire selector remain unproved.
 
 The internal phase theorem now includes original-target clipping. Lean
 constructs the least crossing of any positive retained target N<=n when
@@ -49,7 +50,7 @@ maximality guards retained. For N=n, its setup edge decreases the
 verified natural call rank. An independent executable clipping formula
 uses integer division and bit length. Identifying that implementation
 with the internal definitions remains a separate refinement obligation.
-[Even-connector coverage](collatz_ordinal/even_connector/REPORT.md)
+[Direct post-connector tails](collatz_ordinal/connector_tails/REPORT.md)
 [Internal clipping theorem](collatz_ordinal/formal_cycle11/FORMAL_RESULTS_CYCLE11.md)
 
 ## 1. Conventions and the four obligations
@@ -966,6 +967,160 @@ specification and rank consequences. Equivalence of the Python bit-length
 implementation with that internal definition is still open.
 [Executable clipping specification](collatz_ordinal/phase_clipping/REPORT.md)
 
+## 6E. Direct post-connector tails and longer guarded bridges
+
+### The second expanding list may be empty
+
+The new grammar admits an alternating tail immediately after a positive
+maximal even connector. It retains the original target, at most two
+tails, the cap b<=B, and the full cycle-11 public fallback.
+
+The complete bound remains K<39B. At the second tail, removing the
+expanding list changes v<u_2 to v=u_2. The strict tail inequality
+u_2^3<x_2^4 still gives the same v^3<x_2^4 estimate.
+
+This extension exposes a necessary stopped-execution condition. A bare
+tail must start above 1. If the connector prefix is v=(A n+c)/d,
+the class requires n>=floor((d-c)/A)+1, in addition to its full
+descent cutoff and cap. The operational parser returns immediate
+success if a connector reaches 1.
+
+Without this guard, input 13,256,071 follows P_3 T_1 0^24 to 1,
+then an unrestricted affine word could append T_1000 after execution
+has stopped. Its 2030 formal steps exceed 39B=936. The new lower
+bound 13,256,072 excludes that input from the longer family, while
+the parser retains its valid 30-step connector certificate.
+[Full grammar and complete bound](collatz_ordinal/connector_tails/REPORT.md)
+
+### Arbitrary preliminary phases and exact tier m+1
+
+With A=P_5 T_1 0, consider
+
+\[
+\left(\prod_{i=1}^{m}P_{a_i}\right)A T_q,
+\qquad a_i\ge2,\ q\ge1,
+\]
+
+with contracting slope and full affine cutoff. Its connector endpoint
+still exceeds the original input and immediately enters a tail. The
+exact frozen minimum tier is m+1.
+
+A fresh catalog argument permits q>=1. The marker 11111010010,
+consisting of A and one final pair, occurs in none of the 58 frozen
+bank words or in any pumped word. A compatible bank prefix would
+end at the unique 00 block, but the full prefix through that block
+expands. The marker excludes the reverse prefix direction. The
+bridge child beginning 10010 has only the short compatible bank
+source 100, whose parent composite still expands. All other direct
+families and both actual pullbacks are separately checked.
+
+For m>=3 the S_3 fallback fails. The old adaptive raw parser fails
+at the even first-tail endpoint; the cycle-11 raw parser fails at
+the odd-run-one connector endpoint. These are therefore strict new
+whole-class public successes.
+
+The class P_2^3 A T_3 has
+
+\[
+n\equiv7{,}571{,}451\pmod{2^{24}},\qquad n\ge17,
+\]
+
+and endpoint map
+
+\[
+C^{24}(n)=\frac{3^{15}n+40{,}690{,}711}{2^{24}}<n.
+\]
+
+Its least member reaches 6,475,573. The greedy parser takes an extra
+maximal final pair there and reaches 4,856,680 in 26 steps. Every
+positive member exceeds the cutoff. No global minimum-new-input
+theorem is claimed.
+
+The uniform P_2^t A T_(t+2) family, t>=3, has length 5t+13,
+exact tier t+1, and multiplier (6561/8192)(27/32)^t<1.
+It demonstrates unbounded required frozen tiers within the new domain.
+[Independent arithmetic and catalog proof](collatz_ordinal/connector_tail_arithmetic/RESULTS.md)
+
+### Exact density of a broad strict-gain subset
+
+Put S=sum a_i. For S>=2m and m>=1, there are
+binomial(S-m-1,m-1) preliminary lists. The least contracting q>=1
+satisfies 3^(S+6+q)<2^(S+m+9+2q) and has an independent bound
+q<=2S+2. Distinct lists yield disjoint canonical cylinders.
+Longer tails within one list are nested; differences from its
+canonical admitted class are confined to finitely many cutoff exceptions.
+
+When S>L, the first L bits lie in the preliminary list and avoid 00.
+Their union has density at most (3/4)^floor(L/2), which tends to
+zero. This establishes natural-density existence and controls the
+infinite union of finite exceptions. A prefix moment J_3=1/576
+and 5q>S+6 yield a rigorous bound on the omitted infinite sum.
+
+For m>=3, exact rational counting through S=256 gives
+
+\[
+D_{\mathrm{new}}=
+9.27940813569053382473075217894136205\ldots\times10^{-8},
+\]
+
+with enclosure width approximately 1.664e-67. This is a subset
+density and a lower bound for the lower natural density of the whole
+public gain. The P_2-only subdensity 6.73181977403992529e-8 and
+the uniform-tail subdensity 1/(31*2^23) are already included.
+[Exact counts and enclosures](collatz_ordinal/connector_tail_density/DENSITY.md)
+
+### Unbounded connector lengths within already admitted classes
+
+A separate theorem extends the proved named classes already covered
+by cycle 11. Put A_(H,b)=P_H T_1 0^b and H=2b+3. Its multiplier
+is (9/8)^(b+2)>1. For
+
+\[
+P_2^t A_{2b+3,b}P_2^uP_hT_{2h},
+\qquad b\ge1,\quad h\ge t+u+b+2,
+\]
+
+uniform shifted arithmetic proves contraction and more than h necessary
+final pairs. The exact frozen tier is t+u+2, independent of b.
+The final tail implies n>3^(2h), hence b<=B. Connector lengths and
+required tail work can therefore be unbounded at a fixed tier.
+
+The source audit now considers every possible stop within the one
+contiguous multi-zero block. All such composite prefixes still expand.
+This result strengthens analysis of the existing cycle-11 domain;
+its uniform-family density is not added to the new direct-tail gain.
+
+### A further infinite residual and the next finite-bound lemma
+
+For the reset family n_j=(2^(6j+2)-13)/9, take j congruent to 6
+modulo 32. Its first connector ends at Y=(3^(6j)-1)/16, with
+Y congruent to 13 modulo 16. The newly admitted direct tail has
+exactly one pair and ends at
+
+\[
+X=(3^{6j+1}+13)/64\equiv2\pmod4.
+\]
+
+Both X and X/2 exceed n_j. Thus another one-step maximal connector
+is needed, and even it does not close the target. This is a proved
+infinite raw grammar gap, without an infinite public-gap or divergence
+claim.
+
+A separately reviewed next-step lemma supplies a finite bound for R
+tails with connectors b_j<=B:
+
+\[
+K<18((4/3)^R-1)B+
+\sum_{j=1}^{R}\bigl(18(4/3)^j+1\bigr)b_j
+\le \bigl[90((4/3)^R-1)+R\bigr]B.
+\]
+
+Set b_R=0 for final-tail success; including it allows a terminal
+connector. Continued tail entries must remain above one. This is
+a paper lemma with two independent reviews, not an implemented
+cycle-13 parser or a successful input-derived tail-count theorem.
+[Precise handoff](NEXT_CYCLE13_NOTES.md)
+
 ## 7. What is actually kernel checked
 
 The formal developments use the pinned Jech companion and Lean 4.36.0.
@@ -975,8 +1130,9 @@ hypothesis. The reported kernel axioms are propext, Classical.choice,
 and Quot.sound. The documented upstream bootstrap boundary remains part
 of the assumptions. These facts are recorded in each receipt.
 
-Through cycle 11 there are 464 audited public declarations: 378 theorems
-and 86 definitions. Important interfaces now include:
+Through cycle 12 there are 464 audited public declarations: 378 theorems
+and 86 definitions. Cycle 12 adds no Lean declarations; the latest
+full formal replay is cycle 11. Important interfaces now include:
 
 - Internal terminating-basin rank and height exactly omega; conditional
   checkpoint transfer; finite arithmetic and affine composition soundness.
@@ -1155,11 +1311,11 @@ Several negative results prevent reintroducing a missing premise:
   segment on which all these features agree. A rank depending only on
   those features cannot decrease at every shortcut step. This does not
   exclude history-dependent or checkpoint-based ranks.
-- The reset family n_j=(2^(6j+2)-13)/9 remains outside both the sharpened
-  and generalized raw grammars for every j>=1. In the newer grammar its
-  maximal terminal tail still remains above the original input, as
-  proved in Section 6A. Some members are accepted by S_3; family
-  nonmembership is not evidence of divergence.
+- The reset family n_j=(2^(6j+2)-13)/9 lies outside the cycle-6
+  sharpened and cycle-7 terminal raw grammars for every j>=1, as proved
+  in Section 6A. The later connector extensions have the more specific
+  residuals in Sections 6D–6E. Some members are accepted by S_3;
+  grammar nonmembership is not evidence of divergence.
 
 The earlier proofs and their precise hypotheses are preserved in the
 [cycle-3 report](Collatz_Ordinal_Cycle3_Report.md) and component reports.
@@ -1180,25 +1336,28 @@ No claim of priority in the research literature is made.
 | 9 | 15 | 15 |
 | 10 | 21 | 55 |
 | 11 | 29 | 39 |
-| Total | 215 | 464 |
+| 12 | 31 | 0 |
+| Total | 246 | 464 |
 
-Every completed cycle has exact commands, execution logs, source/result
-hashes, and its own formal receipt. The cycle-11 replay passed all
-29 new Python groups and four experiment jobs while preserving the
-previous recorded Python artifacts. Its full pinned Lean replay audited
-39 new public roots and preserved all 163 recorded hashes from formal
-cycles 1–10. Reproduction instructions are in
-[README.md](README.md). Tests support the implementations; parameter-wide
-claims rely on the written proofs and, where specified, the Lean kernel.
+Every completed cycle records exact commands, execution logs, and
+source/result hashes. Formal cycles 1–11 also have their own kernel
+and representation audits. The cycle-12 replay passes 31 new Python
+groups and three experiment jobs, preserves the recorded cycle-11
+Python dependencies, and checks preservation of all 188 recorded
+formal artifacts. It does not rerun Lean or add formal declarations.
+The last full pinned formal replay, cycle 11, audited 39 new roots.
 
-The next coverage work tests two specific connector extensions:
-an immediate alternating tail after a connector, and named expanding
-bridge families with unbounded connector length. Both require fresh
-coverage proofs; finite probes do not establish exact tiers. The next
-formal obligations include refinement of the executable clipping formula
-and concrete checker/compiler semantics. The principal missing theorem
-is still universal coverage or another independently justified global
-progress argument. [Next-cycle handoff](NEXT_CYCLE12_NOTES.md) records the
-precise candidates without adding them to the completed verification count.
+Reproduction instructions are in [README.md](README.md).
+Tests support implementations; parameter-wide claims rely on the
+written proofs and, where specified, the Lean kernel.
+
+The next coverage task implements the reviewed finite-R multi-connector
+bound and then proves new uniform public gains with a fresh frozen-source
+audit. No successful tail-count bound for arbitrary inputs has been
+proved. Formal implementation work still includes refinement of closed
+clipping and the concrete checker/compiler. Universal coverage or another
+independently justified global progress argument remains the principal
+missing theorem. [Next-cycle handoff](NEXT_CYCLE13_NOTES.md).
+
 The complete revised priorities and acceptance criteria are in
 [the revised plan](Collatz_Ordinal_Revised_Plan.md).

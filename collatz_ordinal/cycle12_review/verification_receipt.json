@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-06T15:29:07.367287+00:00",
+  "scope": "Independent paper/code review plus finite executable checks; no new Lean refinement or universal coverage claim.",
+  "test_groups_rerun": 31,
+  "test_groups_by_component": {
+    "connector_tails": 12,
+    "connector_tail_arithmetic": 10,
+    "connector_tail_density": 9
+  },
+  "independent_catalogue_probe": {
+    "frozen_bank_words": 58,
+    "odd_bank_words": 36,
+    "symbolic_pumped_windows": 65
+  },
+  "component_experiments_independently_rerun_by_reviewer": false,
+  "formal_cycle11_receipt_sha256": "6c8bff1f82f458f773ef63ce72f51b2657cc65d0f2787ec29b33d88f45e6ce49",
+  "formal_cycle11_recorded_hashes_preserved": 25,
+  "earlier_formal_recorded_hashes_preserved": 163,
+  "reviewed_component_sha256": {
+    "connector_tails/program.py": "854384d50631bfe58536a70b43a49a58f95b42b338b86d6ec5f8dfaffa3491a1",
+    "connector_tails/parser.py": "10249dde3d5706d9d52f0e0a0a1432fc777eead4105a38027f59a542e8f650d3",
+    "connector_tails/test_connector_tails.py": "53b682a9f215032fe7ca5a29a7e73d6d44195e4d3aaf319e64c3254e2c1d89ab",
+    "connector_tails/experiments.py": "cce492b74345c4ffba5389902a0ec5a2f5006a5b91dfcd0b90023da38882e456",
+    "connector_tails/results.json": "08850c0223f8cefe74e45aa9eeba7cf001229ddd263ef434282d758a680603f5",
+    "connector_tails/REPORT.md": "7ed3e95c0f8f6dd363e5b0169956e525cf55a459631e73e88fe820bf7b5ea531",
+    "connector_tail_arithmetic/arithmetic.py": "a78048c977e74aa7451ab887ab4ee624fd7064f71413559ce3a9620760a97ef9",
+    "connector_tail_arithmetic/test_arithmetic.py": "15d8cf7e10ce368183957b55f550e4602561eb450e95b0ab7030acf1bcdb4ad4",
+    "connector_tail_arithmetic/experiments.py": "21c87a2f0adc7c1f5249cb3f6accef6fa6593c3134176f14234717b92c697598",
+    "connector_tail_arithmetic/results.json": "1845a6dba02557534e54bbac4ae25dc81738617689893b9deae31d3bfdfcfa2f",
+    "connector_tail_arithmetic/RESULTS.md": "23b227f4598fe10eebc582dc778e278ae130f89cffb1e8b6c5dec06d41bc2be1",
+    "connector_tail_density/density.py": "eb9f6337a86c97fc26ea330db19df80db6291240fa5cde59bcd89b99f7d5ec55",
+    "connector_tail_density/test_density.py": "881f1c4ad219b7cfcb8aa4d5fde5e9918b9069bf27ac3dec6d92b29fe4b3acfe",
+    "connector_tail_density/experiments.py": "b6bbe141c17d03a025cbb205c16f8b3f100f26421f51891d2f167a48e3c59117",
+    "connector_tail_density/results.json": "9e0f6c11b8696e17936b44855fbf172a04a186f453ef1520725324e66361b057",
+    "connector_tail_density/DENSITY.md": "36b012b308dddf6d2f979879f6ac0b7a3a7d2afd09644f4b581e6141774572cc"
+  },
+  "sha256": {
+    "INDEPENDENT_REVIEW.md": "e6626e08f7fe6e0fd5468d95b1769ba6fa84c6231e04651e6f17d3759cb71b24",
+    "catalogue_probe.py": "897f615aa5efd34b3ffcb7038a823cc0b7bd5cd211dc0d4a975ff04a993b1e73",
+    "catalogue_probe_results.json": "bd634d35233b75556a04ff0190a2cc3d0c074988c0bcf822238b6108ed7ead99",
+    "test_replay.log": "8bbf39cb0b9a0567a750926e732537a3d8ee1fc15e9754dce78bc0559be2b648"
+  }
+}

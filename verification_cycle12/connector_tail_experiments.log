@@ -1,0 +1,8 @@
+Strict class: n = 7,571,451 mod 2^24, cutoff 17.
+Exact strict-class lift audits: 3
+Arbitrary-phase named classes: 3
+Uniform tier/work audits: 5
+Stopped-one guard: long cutoff 13,256,072; earlier connector proof uses 30 steps.
+Finite reset audits: 8
+Uniform raw residual audits: 4
+Earlier public results preserved: 15

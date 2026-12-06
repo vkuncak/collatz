@@ -1,0 +1,14 @@
+test_cutoffs_against_independent_affine_words (collatz_ordinal.connector_tail_density.test_density.DirectTailDensityTests.test_cutoffs_against_independent_affine_words) ... ok
+test_general_bad_parameters (collatz_ordinal.connector_tail_density.test_density.DirectTailDensityTests.test_general_bad_parameters) ... ok
+test_general_exact_finite_sums_and_density_enclosures (collatz_ordinal.connector_tail_density.test_density.DirectTailDensityTests.test_general_exact_finite_sums_and_density_enclosures) ... ok
+test_general_phase_counts_by_literal_composition_enumeration (collatz_ordinal.connector_tail_density.test_density.DirectTailDensityTests.test_general_phase_counts_by_literal_composition_enumeration) ... ok
+test_general_tail_minimality_and_uniform_bound (collatz_ordinal.connector_tail_density.test_density.DirectTailDensityTests.test_general_tail_minimality_and_uniform_bound) ... ok
+test_geometric_subunion_and_initial_new_class (collatz_ordinal.connector_tail_density.test_density.DirectTailDensityTests.test_geometric_subunion_and_initial_new_class) ... ok
+test_group_disjointness_and_same_group_cylinder_nesting (collatz_ordinal.connector_tail_density.test_density.DirectTailDensityTests.test_group_disjointness_and_same_group_cylinder_nesting) ... ok
+test_invalid_parameters (collatz_ordinal.connector_tail_density.test_density.DirectTailDensityTests.test_invalid_parameters) ... ok
+test_omitted_tail_and_rigorous_interval_refinement (collatz_ordinal.connector_tail_density.test_density.DirectTailDensityTests.test_omitted_tail_and_rigorous_interval_refinement) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.053s
+
+OK

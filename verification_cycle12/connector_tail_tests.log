@@ -1,0 +1,17 @@
+test_arbitrary_preliminary_phases_use_the_same_named_tier (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_arbitrary_preliminary_phases_use_the_same_named_tier) ... ok
+test_compressed_words_match_independent_flat_and_stopped_replay (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_compressed_words_match_independent_flat_and_stopped_replay) ... ok
+test_entire_new_class_and_exact_named_tier (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_entire_new_class_and_exact_named_tier) ... ok
+test_finite_generated_family_completeness_and_earlier_success (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_finite_generated_family_completeness_and_earlier_success) ... ok
+test_finite_reset_residuals_are_not_silently_accepted (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_finite_reset_residuals_are_not_silently_accepted) ... ok
+test_malformed_grammar_and_mutated_guards_are_rejected (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_malformed_grammar_and_mutated_guards_are_rejected) ... ok
+test_original_bit_cap_and_entire_prior_public_fallback (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_original_bit_cap_and_entire_prior_public_fallback) ... ok
+test_raw_preservation_and_natural_budget (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_raw_preservation_and_natural_budget) ... ok
+test_stopped_one_is_excluded_from_a_long_bare_tail_family (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_stopped_one_is_excluded_from_a_long_bare_tail_family) ... ok
+test_terminal_connector_keeps_the_endpoint_guard (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_terminal_connector_keeps_the_endpoint_guard) ... ok
+test_uniform_reset_subclass_requires_another_connector (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_uniform_reset_subclass_requires_another_connector) ... ok
+test_uniform_tiers_and_unbounded_needed_tail_work (collatz_ordinal.connector_tails.test_connector_tails.ConnectorTailTests.test_uniform_tiers_and_unbounded_needed_tail_work) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.129s
+
+OK

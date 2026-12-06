@@ -1,10 +1,10 @@
-# Collatz and ordinals: verified research through cycle 11
+# Collatz and ordinals: verified research through cycle 12
 
 The current [research report](Collatz_Ordinal_Research_Report.md) consolidates
-all eleven completed cycles. The [revised plan](Collatz_Ordinal_Revised_Plan.md)
-sets the next proof obligations. The [cycle-11 checkpoint](CHECKPOINT_CYCLE11.md)
-records guarded even connectors, strict new complete classes, exact subset
-densities, and actual retained-target phase clipping; the
+all twelve completed cycles. The [revised plan](Collatz_Ordinal_Revised_Plan.md)
+sets the next proof obligations. The [cycle-12 checkpoint](CHECKPOINT_CYCLE12.md)
+records direct post-connector tails, strict new complete classes, exact
+subset densities, and an infinite residual requiring another connector; the
 [research status](RESEARCH_STATUS.md) identifies active continuation work.
 
 **Universal Collatz termination remains unproved.** The project establishes
@@ -55,6 +55,15 @@ grammars, and internal formal interfaces. Coverage gaps remain explicit.
 - An independent closed clipping adapter using integer division and bit
   length. Its formula has an arithmetic proof and finite execution checks;
   equivalence with the internal Lean definition remains separate.
+- A direct tail after the connector, with the complete 39B bound and
+  an essential nonterminal-entry guard. Arbitrary preliminary phase
+  lists yield exact frozen tier m+1; m>=3 gives strict new public gain.
+- A whole new class n congruent to 7,571,451 modulo 2^24, with cutoff 17
+  and a uniform 24-step certificate. The broad named new subset has
+  natural density approximately 9.279408135690534e-8.
+- Named bridges with unbounded connector lengths and necessary tail work
+  at a fixed hierarchy tier. These strengthen the proved cycle-11 domain.
+  A further infinite raw reset obstruction remains explicit.
 
 ## Reproduce the Python evidence
 
@@ -73,10 +82,11 @@ python3 verify_cycle8.py
 python3 verify_cycle9.py
 python3 verify_cycle10.py
 python3 verify_cycle11.py
+python3 verify_cycle12.py
 ```
 
-The recorded suites contain 22, 22, 22, 25, 13, 14, 20, 12, 15, 21, and
-29 test groups, respectively: **215 in total**. Each driver records commands, logs,
+The recorded suites contain 22, 22, 22, 25, 13, 14, 20, 12, 15, 21, 29,
+and 31 test groups, respectively: **246 in total**. Each driver records commands, logs,
 source/result hashes, and exact experiment output. Newer drivers check
 preservation of their recorded prior source dependencies. Finite tests
 support implementations; uniform mathematical claims have separate proofs.
@@ -89,21 +99,22 @@ use the Git checkout for the complete current source collection.
 ## Use the current selectors
 
 ~~~python
-from collatz_ordinal.even_connector.parser import select_certificate
-from collatz_ordinal.multi_burst.parser import select_adaptive
+from collatz_ordinal.even_connector.parser import select_certificate as previous
+from collatz_ordinal.connector_tails.parser import select_certificate
 from collatz_ordinal.phase_clipping.clipping import clip_odd_even_phase
 
-old = select_adaptive(77304607)
-new = select_certificate(77304607)
+old = previous(7571451)
+new = select_certificate(7571451)
 print(old.status, new.status)  # coverage_gap certified
 clipped = clip_odd_even_phase(15, 4)  # Retained target 4 stays open.
 print(clipped)
 ~~~
 
 The newest wrapper returns a certificate, terminal result, or explicit gap
-and retains the full earlier adaptive fallback. It permits at most two
-expanding-list/tail bursts with a maximal even connector of length at most
-the original input bit length. The earlier multi-burst APIs remain available.
+and retains the entire earlier public selector as fallback. It permits at
+most two tails with a maximal even connector capped by the original input
+bit length. A second expanding list may be empty when its tail starts
+above one. Earlier fixed/adaptive multi-burst APIs remain available.
 
 The clipping adapter is separate from the frozen hierarchy and from
 the connector parser, which retains its full maximal connector output.
@@ -124,8 +135,9 @@ bash collatz_ordinal/formal_cycle11/build.sh /absolute/path/to/jech-formal /abso
 Use the documented build script for each cycle when replaying that cycle.
 The eleven receipts record 92, 42, 21, 42, 22, 40, 31, 65, 15, 55, and
 39 audited public declarations: **464 total, comprising 378 theorems and
-86 definitions**. The mathematical
-objects are internal to V. The explicit SetTheory V hypothesis and the
+86 definitions**. Cycle 12 adds no Lean declarations and preserves
+all 188 recorded earlier formal artifacts by hash; it does not claim a
+new Lean build. The mathematical objects are internal to V. The explicit SetTheory V hypothesis and the
 upstream bootstrap assumptions remain; the receipts report only propext,
 Classical.choice, and Quot.sound as kernel axioms.
 
@@ -149,9 +161,11 @@ coverage are not yet kernel checked. Read each theorem's formal scope.
 | `collatz_ordinal/multi_burst/`, `multi_burst_arithmetic/`, `multi_burst_density/` | Finite/adaptive burst counts, exact named tiers, strict count hierarchy, exact subset densities |
 | `collatz_ordinal/even_connector/`, `even_connector_arithmetic/`, `even_connector_density/` | Guarded maximal connectors, complete 39B parser, strict whole-class gains, exact tiers and densities |
 | `collatz_ordinal/phase_clipping/` | Closed retained-target clipping with the complete maximal-run guard |
+| `collatz_ordinal/connector_tails/`, `connector_tail_arithmetic/`, `connector_tail_density/` | Direct post-connector tails, nonterminal-entry guard, strict gain and exact densities, variable bridge theorem |
+| `collatz_ordinal/cycle12_review/` | Independent source-catalog, implementation, and proof review |
 | `collatz_ordinal/integration*` | Certificate-machine and selector integration with explicit gaps |
 | `collatz_ordinal/formal/`, `formal_cycle2/` through `formal_cycle11/` | Internal Lean sources, scope reports, audits, manifests, receipts |
-| `verification/`, `verification_cycle2/` through `verification_cycle11/` | Combined exact Python replay records |
+| `verification/`, `verification_cycle2/` through `verification_cycle12/` | Combined exact Python replay records |
 
 The cycle-1, cycle-2, and cycle-3 reports and plans preserve historical
 claims and evidence. Later checkpoint reports record subsequent advances.

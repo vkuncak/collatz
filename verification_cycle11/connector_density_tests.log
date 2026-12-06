@@ -1,0 +1,10 @@
+test_invalid_parameters (collatz_ordinal.even_connector_density.test_density.ConnectorDensityTests.test_invalid_parameters) ... ok
+test_moment_and_rigorous_interval_refinement (collatz_ordinal.even_connector_density.test_density.ConnectorDensityTests.test_moment_and_rigorous_interval_refinement) ... ok
+test_phase_groups_and_splits_match_literal_small_enumeration (collatz_ordinal.even_connector_density.test_density.ConnectorDensityTests.test_phase_groups_and_splits_match_literal_small_enumeration) ... ok
+test_tail_minimality_and_exact_bounds (collatz_ordinal.even_connector_density.test_density.ConnectorDensityTests.test_tail_minimality_and_exact_bounds) ... ok
+test_uniform_prefix_cover_bounds_literal_binary_words (collatz_ordinal.even_connector_density.test_density.ConnectorDensityTests.test_uniform_prefix_cover_bounds_literal_binary_words) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK

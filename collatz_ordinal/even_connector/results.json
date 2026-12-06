@@ -1,0 +1,2728 @@
+{
+  "scope": "Proved guarded classes and exact finite implementation audits; no universal coverage claim.",
+  "fixed_classes": [
+    {
+      "family": "at_most_two_bursts_with_even_connector",
+      "bursts": [
+        {
+          "phase_lengths": [
+            5
+          ],
+          "tail_pairs": 1
+        },
+        {
+          "phase_lengths": [
+            2,
+            2,
+            3
+          ],
+          "tail_pairs": 4
+        }
+      ],
+      "connector_length": 1,
+      "program": {
+        "nodes": [
+          {
+            "kind": "phase",
+            "parameter": 5,
+            "children": []
+          },
+          {
+            "kind": "phase",
+            "parameter": 1,
+            "children": []
+          },
+          {
+            "kind": "even",
+            "parameter": 1,
+            "children": []
+          },
+          {
+            "kind": "phase",
+            "parameter": 2,
+            "children": []
+          },
+          {
+            "kind": "repeat",
+            "parameter": 2,
+            "children": [
+              3
+            ]
+          },
+          {
+            "kind": "phase",
+            "parameter": 3,
+            "children": []
+          },
+          {
+            "kind": "repeat",
+            "parameter": 4,
+            "children": [
+              1
+            ]
+          },
+          {
+            "kind": "sequence",
+            "parameter": null,
+            "children": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "root": 7,
+        "depth": 27,
+        "residue": 77304607,
+        "lower_bound": 72,
+        "least": 77304607,
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 360830051,
+        "endpoint_parity": null
+      }
+    },
+    {
+      "family": "at_most_two_bursts_with_even_connector",
+      "bursts": [
+        {
+          "phase_lengths": [
+            2,
+            5
+          ],
+          "tail_pairs": 1
+        },
+        {
+          "phase_lengths": [
+            2,
+            3
+          ],
+          "tail_pairs": 4
+        }
+      ],
+      "connector_length": 1,
+      "program": {
+        "nodes": [
+          {
+            "kind": "phase",
+            "parameter": 2,
+            "children": []
+          },
+          {
+            "kind": "phase",
+            "parameter": 5,
+            "children": []
+          },
+          {
+            "kind": "phase",
+            "parameter": 1,
+            "children": []
+          },
+          {
+            "kind": "even",
+            "parameter": 1,
+            "children": []
+          },
+          {
+            "kind": "phase",
+            "parameter": 3,
+            "children": []
+          },
+          {
+            "kind": "repeat",
+            "parameter": 4,
+            "children": [
+              2
+            ]
+          },
+          {
+            "kind": "sequence",
+            "parameter": null,
+            "children": [
+              0,
+              1,
+              2,
+              3,
+              0,
+              4,
+              5
+            ]
+          }
+        ],
+        "root": 6,
+        "depth": 27,
+        "residue": 112449563,
+        "lower_bound": 73,
+        "least": 112449563,
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 368467055,
+        "endpoint_parity": null
+      }
+    },
+    {
+      "family": "at_most_two_bursts_with_even_connector",
+      "bursts": [
+        {
+          "phase_lengths": [
+            2,
+            2,
+            5
+          ],
+          "tail_pairs": 1
+        },
+        {
+          "phase_lengths": [
+            3
+          ],
+          "tail_pairs": 4
+        }
+      ],
+      "connector_length": 1,
+      "program": {
+        "nodes": [
+          {
+            "kind": "phase",
+            "parameter": 2,
+            "children": []
+          },
+          {
+            "kind": "repeat",
+            "parameter": 2,
+            "children": [
+              0
+            ]
+          },
+          {
+            "kind": "phase",
+            "parameter": 5,
+            "children": []
+          },
+          {
+            "kind": "phase",
+            "parameter": 1,
+            "children": []
+          },
+          {
+            "kind": "even",
+            "parameter": 1,
+            "children": []
+          },
+          {
+            "kind": "phase",
+            "parameter": 3,
+            "children": []
+          },
+          {
+            "kind": "repeat",
+            "parameter": 4,
+            "children": [
+              3
+            ]
+          },
+          {
+            "kind": "sequence",
+            "parameter": null,
+            "children": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "root": 7,
+        "depth": 27,
+        "residue": 128776443,
+        "lower_bound": 74,
+        "least": 128776443,
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 375255503,
+        "endpoint_parity": null
+      }
+    }
+  ],
+  "fixed_class_lift_audits": [
+    {
+      "first_preliminary_count": 0,
+      "lift": 0,
+      "input": 77304607,
+      "uniform_certificate": {
+        "depth": 27,
+        "residue": 77304607,
+        "word": "111110100110110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 360830051,
+        "least": 77304607,
+        "lower_bound": 72
+      },
+      "uniform_endpoint": 74380114,
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 77304607,
+        "bursts": [
+          {
+            "phase_lengths": [
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2,
+              2,
+              3
+            ],
+            "tail_pairs": 4
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 77304607,
+            "tail_entry": 293515933,
+            "tail_pairs": 1,
+            "endpoint": 220136950,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 110068475,
+            "tail_entry": 235077889,
+            "tail_pairs": 4,
+            "endpoint": 74380114,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 220136950,
+          "length": 1,
+          "endpoint": 110068475,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 74380114,
+        "bit_budget": 1053,
+        "consumed_steps": 27,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1053,
+            1047
+          ],
+          [
+            1047,
+            1045
+          ],
+          [
+            1045,
+            1044
+          ],
+          [
+            1044,
+            1041
+          ],
+          [
+            1041,
+            1038
+          ],
+          [
+            1038,
+            1034
+          ],
+          [
+            1034,
+            1026
+          ]
+        ]
+      },
+      "tier_statuses": [
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "certified"
+      ],
+      "previous_public": "coverage_gap",
+      "new_public": "certified"
+    },
+    {
+      "first_preliminary_count": 0,
+      "lift": 1,
+      "input": 211522335,
+      "uniform_certificate": {
+        "depth": 27,
+        "residue": 77304607,
+        "word": "111110100110110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 360830051,
+        "least": 77304607,
+        "lower_bound": 72
+      },
+      "uniform_endpoint": 203520277,
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 211522335,
+        "bursts": [
+          {
+            "phase_lengths": [
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2,
+              2,
+              3
+            ],
+            "tail_pairs": 5
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 211522335,
+            "tail_entry": 803123869,
+            "tail_pairs": 1,
+            "endpoint": 602342902,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 301171451,
+            "tail_entry": 643224577,
+            "tail_pairs": 5,
+            "endpoint": 152640208,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 602342902,
+          "length": 1,
+          "endpoint": 301171451,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 152640208,
+        "bit_budget": 1092,
+        "consumed_steps": 29,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1092,
+            1086
+          ],
+          [
+            1086,
+            1084
+          ],
+          [
+            1084,
+            1083
+          ],
+          [
+            1083,
+            1080
+          ],
+          [
+            1080,
+            1077
+          ],
+          [
+            1077,
+            1073
+          ],
+          [
+            1073,
+            1063
+          ]
+        ]
+      },
+      "tier_statuses": [
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "certified"
+      ],
+      "previous_public": "coverage_gap",
+      "new_public": "certified"
+    },
+    {
+      "first_preliminary_count": 0,
+      "lift": 3,
+      "input": 479957791,
+      "uniform_certificate": {
+        "depth": 27,
+        "residue": 77304607,
+        "word": "111110100110110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 360830051,
+        "least": 77304607,
+        "lower_bound": 72
+      },
+      "uniform_endpoint": 461800603,
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 479957791,
+        "bursts": [
+          {
+            "phase_lengths": [
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2,
+              2,
+              3
+            ],
+            "tail_pairs": 4
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 479957791,
+            "tail_entry": 1822339741,
+            "tail_pairs": 1,
+            "endpoint": 1366754806,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 683377403,
+            "tail_entry": 1459517953,
+            "tail_pairs": 4,
+            "endpoint": 461800603,
+            "below_original_target": true,
+            "endpoint_is_odd": true
+          }
+        ],
+        "connector": {
+          "before": 1366754806,
+          "length": 1,
+          "endpoint": 683377403,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 461800603,
+        "bit_budget": 1131,
+        "consumed_steps": 27,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1131,
+            1125
+          ],
+          [
+            1125,
+            1123
+          ],
+          [
+            1123,
+            1122
+          ],
+          [
+            1122,
+            1119
+          ],
+          [
+            1119,
+            1116
+          ],
+          [
+            1116,
+            1112
+          ],
+          [
+            1112,
+            1104
+          ]
+        ]
+      },
+      "tier_statuses": [
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "certified"
+      ],
+      "previous_public": "coverage_gap",
+      "new_public": "certified"
+    },
+    {
+      "first_preliminary_count": 1,
+      "lift": 0,
+      "input": 112449563,
+      "uniform_certificate": {
+        "depth": 27,
+        "residue": 112449563,
+        "word": "110111110100110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 368467055,
+        "least": 112449563,
+        "lower_bound": 73
+      },
+      "uniform_endpoint": 108195508,
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 112449563,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2,
+              3
+            ],
+            "tail_pairs": 4
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 112449563,
+            "tail_entry": 480326557,
+            "tail_pairs": 1,
+            "endpoint": 360244918,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 180122459,
+            "tail_entry": 341951233,
+            "tail_pairs": 4,
+            "endpoint": 108195508,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 360244918,
+          "length": 1,
+          "endpoint": 180122459,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 108195508,
+        "bit_budget": 1053,
+        "consumed_steps": 27,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1053,
+            1050
+          ],
+          [
+            1050,
+            1044
+          ],
+          [
+            1044,
+            1042
+          ],
+          [
+            1042,
+            1041
+          ],
+          [
+            1041,
+            1038
+          ],
+          [
+            1038,
+            1034
+          ],
+          [
+            1034,
+            1026
+          ]
+        ]
+      },
+      "tier_statuses": [
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "certified"
+      ],
+      "previous_public": "coverage_gap",
+      "new_public": "certified"
+    },
+    {
+      "first_preliminary_count": 1,
+      "lift": 1,
+      "input": 246667291,
+      "uniform_certificate": {
+        "depth": 27,
+        "residue": 112449563,
+        "word": "110111110100110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 368467055,
+        "least": 112449563,
+        "lower_bound": 73
+      },
+      "uniform_endpoint": 237335671,
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 246667291,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2,
+              3
+            ],
+            "tail_pairs": 4
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 246667291,
+            "tail_entry": 1053635485,
+            "tail_pairs": 1,
+            "endpoint": 790226614,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 395113307,
+            "tail_entry": 750097921,
+            "tail_pairs": 4,
+            "endpoint": 237335671,
+            "below_original_target": true,
+            "endpoint_is_odd": true
+          }
+        ],
+        "connector": {
+          "before": 790226614,
+          "length": 1,
+          "endpoint": 395113307,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 237335671,
+        "bit_budget": 1092,
+        "consumed_steps": 27,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1092,
+            1089
+          ],
+          [
+            1089,
+            1083
+          ],
+          [
+            1083,
+            1081
+          ],
+          [
+            1081,
+            1080
+          ],
+          [
+            1080,
+            1077
+          ],
+          [
+            1077,
+            1073
+          ],
+          [
+            1073,
+            1065
+          ]
+        ]
+      },
+      "tier_statuses": [
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "certified"
+      ],
+      "previous_public": "coverage_gap",
+      "new_public": "certified"
+    },
+    {
+      "first_preliminary_count": 1,
+      "lift": 3,
+      "input": 515102747,
+      "uniform_certificate": {
+        "depth": 27,
+        "residue": 112449563,
+        "word": "110111110100110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 368467055,
+        "least": 112449563,
+        "lower_bound": 73
+      },
+      "uniform_endpoint": 495615997,
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 515102747,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2,
+              3
+            ],
+            "tail_pairs": 5
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 515102747,
+            "tail_entry": 2200253341,
+            "tail_pairs": 1,
+            "endpoint": 1650190006,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 825095003,
+            "tail_entry": 1566391297,
+            "tail_pairs": 5,
+            "endpoint": 371711998,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 1650190006,
+          "length": 1,
+          "endpoint": 825095003,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 371711998,
+        "bit_budget": 1131,
+        "consumed_steps": 29,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1131,
+            1128
+          ],
+          [
+            1128,
+            1122
+          ],
+          [
+            1122,
+            1120
+          ],
+          [
+            1120,
+            1119
+          ],
+          [
+            1119,
+            1116
+          ],
+          [
+            1116,
+            1112
+          ],
+          [
+            1112,
+            1102
+          ]
+        ]
+      },
+      "tier_statuses": [
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "certified"
+      ],
+      "previous_public": "coverage_gap",
+      "new_public": "certified"
+    },
+    {
+      "first_preliminary_count": 2,
+      "lift": 0,
+      "input": 128776443,
+      "uniform_certificate": {
+        "depth": 27,
+        "residue": 128776443,
+        "word": "110110111110100111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 375255503,
+        "least": 128776443,
+        "lower_bound": 74
+      },
+      "uniform_endpoint": 123904729,
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 128776443,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              2,
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              3
+            ],
+            "tail_pairs": 5
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 128776443,
+            "tail_entry": 618824893,
+            "tail_pairs": 1,
+            "endpoint": 464118670,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 232059335,
+            "tail_entry": 391600129,
+            "tail_pairs": 5,
+            "endpoint": 92928547,
+            "below_original_target": true,
+            "endpoint_is_odd": true
+          }
+        ],
+        "connector": {
+          "before": 464118670,
+          "length": 1,
+          "endpoint": 232059335,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 92928547,
+        "bit_budget": 1053,
+        "consumed_steps": 29,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1053,
+            1050
+          ],
+          [
+            1050,
+            1047
+          ],
+          [
+            1047,
+            1041
+          ],
+          [
+            1041,
+            1039
+          ],
+          [
+            1039,
+            1038
+          ],
+          [
+            1038,
+            1034
+          ],
+          [
+            1034,
+            1024
+          ]
+        ]
+      },
+      "tier_statuses": [
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "certified"
+      ],
+      "previous_public": "coverage_gap",
+      "new_public": "certified"
+    },
+    {
+      "first_preliminary_count": 2,
+      "lift": 1,
+      "input": 262994171,
+      "uniform_certificate": {
+        "depth": 27,
+        "residue": 128776443,
+        "word": "110110111110100111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 375255503,
+        "least": 128776443,
+        "lower_bound": 74
+      },
+      "uniform_endpoint": 253044892,
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 262994171,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              2,
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              3
+            ],
+            "tail_pairs": 4
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 262994171,
+            "tail_entry": 1263797437,
+            "tail_pairs": 1,
+            "endpoint": 947848078,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 473924039,
+            "tail_entry": 799746817,
+            "tail_pairs": 4,
+            "endpoint": 253044892,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 947848078,
+          "length": 1,
+          "endpoint": 473924039,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 253044892,
+        "bit_budget": 1092,
+        "consumed_steps": 27,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1092,
+            1089
+          ],
+          [
+            1089,
+            1086
+          ],
+          [
+            1086,
+            1080
+          ],
+          [
+            1080,
+            1078
+          ],
+          [
+            1078,
+            1077
+          ],
+          [
+            1077,
+            1073
+          ],
+          [
+            1073,
+            1065
+          ]
+        ]
+      },
+      "tier_statuses": [
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "certified"
+      ],
+      "previous_public": "coverage_gap",
+      "new_public": "certified"
+    },
+    {
+      "first_preliminary_count": 2,
+      "lift": 3,
+      "input": 531429627,
+      "uniform_certificate": {
+        "depth": 27,
+        "residue": 128776443,
+        "word": "110110111110100111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 375255503,
+        "least": 128776443,
+        "lower_bound": 74
+      },
+      "uniform_endpoint": 511325218,
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 531429627,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              2,
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              3
+            ],
+            "tail_pairs": 4
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 531429627,
+            "tail_entry": 2553742525,
+            "tail_pairs": 1,
+            "endpoint": 1915306894,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 957653447,
+            "tail_entry": 1616040193,
+            "tail_pairs": 4,
+            "endpoint": 511325218,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 1915306894,
+          "length": 1,
+          "endpoint": 957653447,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 511325218,
+        "bit_budget": 1131,
+        "consumed_steps": 27,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1131,
+            1128
+          ],
+          [
+            1128,
+            1125
+          ],
+          [
+            1125,
+            1119
+          ],
+          [
+            1119,
+            1117
+          ],
+          [
+            1117,
+            1116
+          ],
+          [
+            1116,
+            1112
+          ],
+          [
+            1112,
+            1104
+          ]
+        ]
+      },
+      "tier_statuses": [
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "coverage_gap",
+        "certified"
+      ],
+      "previous_public": "coverage_gap",
+      "new_public": "certified"
+    }
+  ],
+  "uniform_family_audits": [
+    {
+      "t": 0,
+      "s": 0,
+      "h": 3,
+      "input": 11987743,
+      "full_endpoint": 5126329,
+      "after_h_final_pairs": 12151297,
+      "minimum_frozen_tier": 2,
+      "neighboring_tier_statuses": [
+        "coverage_gap",
+        "certified"
+      ],
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 11987743,
+        "bursts": [
+          {
+            "phase_lengths": [
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              3
+            ],
+            "tail_pairs": 7
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 11987743,
+            "tail_entry": 45515965,
+            "tail_pairs": 1,
+            "endpoint": 34136974,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 17068487,
+            "tail_entry": 28803073,
+            "tail_pairs": 7,
+            "endpoint": 3844747,
+            "below_original_target": true,
+            "endpoint_is_odd": true
+          }
+        ],
+        "connector": {
+          "before": 34136974,
+          "length": 1,
+          "endpoint": 17068487,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 3844747,
+        "bit_budget": 936,
+        "consumed_steps": 27,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            936,
+            930
+          ],
+          [
+            930,
+            928
+          ],
+          [
+            928,
+            927
+          ],
+          [
+            927,
+            923
+          ],
+          [
+            923,
+            909
+          ]
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "s": 1,
+      "h": 5,
+      "input": 754152626203,
+      "full_endpoint": 290576704159,
+      "after_h_final_pairs": 1224487839745,
+      "minimum_frozen_tier": 4,
+      "neighboring_tier_statuses": [
+        "coverage_gap",
+        "certified"
+      ],
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 754152626203,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2,
+              5
+            ],
+            "tail_pairs": 10
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 754152626203,
+            "tail_entry": 3221351159197,
+            "tail_pairs": 1,
+            "endpoint": 2416013369398,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 1208006684699,
+            "tail_entry": 5159981678593,
+            "tail_pairs": 10,
+            "endpoint": 290576704159,
+            "below_original_target": true,
+            "endpoint_is_odd": true
+          }
+        ],
+        "connector": {
+          "before": 2416013369398,
+          "length": 1,
+          "endpoint": 1208006684699,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 290576704159,
+        "bit_budget": 1560,
+        "consumed_steps": 41,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1560,
+            1557
+          ],
+          [
+            1557,
+            1551
+          ],
+          [
+            1551,
+            1549
+          ],
+          [
+            1549,
+            1548
+          ],
+          [
+            1548,
+            1545
+          ],
+          [
+            1545,
+            1539
+          ],
+          [
+            1539,
+            1519
+          ]
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "s": 0,
+      "h": 5,
+      "input": 1030254819579,
+      "full_endpoint": 396959500657,
+      "after_h_final_pairs": 1672784068609,
+      "minimum_frozen_tier": 4,
+      "neighboring_tier_statuses": [
+        "coverage_gap",
+        "certified"
+      ],
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 1030254819579,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              2,
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              5
+            ],
+            "tail_pairs": 12
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 1030254819579,
+            "tail_entry": 4950807034621,
+            "tail_pairs": 1,
+            "endpoint": 3713105275966,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 1856552637983,
+            "tail_entry": 7049098297345,
+            "tail_pairs": 12,
+            "endpoint": 223289719120,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 3713105275966,
+          "length": 1,
+          "endpoint": 1856552637983,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 223289719120,
+        "bit_budget": 1560,
+        "consumed_steps": 45,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1560,
+            1557
+          ],
+          [
+            1557,
+            1554
+          ],
+          [
+            1554,
+            1548
+          ],
+          [
+            1548,
+            1546
+          ],
+          [
+            1546,
+            1545
+          ],
+          [
+            1545,
+            1539
+          ],
+          [
+            1539,
+            1515
+          ]
+        ]
+      }
+    },
+    {
+      "t": 0,
+      "s": 2,
+      "h": 5,
+      "input": 2092805100319,
+      "full_endpoint": 806362515181,
+      "after_h_final_pairs": 3398005002241,
+      "minimum_frozen_tier": 4,
+      "neighboring_tier_statuses": [
+        "coverage_gap",
+        "certified"
+      ],
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 2092805100319,
+        "bursts": [
+          {
+            "phase_lengths": [
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2,
+              2,
+              5
+            ],
+            "tail_pairs": 11
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 2092805100319,
+            "tail_entry": 7946119365277,
+            "tail_pairs": 1,
+            "endpoint": 5959589523958,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 2979794761979,
+            "tail_entry": 14319165112321,
+            "tail_pairs": 11,
+            "endpoint": 604771886386,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 5959589523958,
+          "length": 1,
+          "endpoint": 2979794761979,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 604771886386,
+        "bit_budget": 1599,
+        "consumed_steps": 43,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            1599,
+            1593
+          ],
+          [
+            1593,
+            1591
+          ],
+          [
+            1591,
+            1590
+          ],
+          [
+            1590,
+            1587
+          ],
+          [
+            1587,
+            1584
+          ],
+          [
+            1584,
+            1578
+          ],
+          [
+            1578,
+            1556
+          ]
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "s": 2,
+      "h": 8,
+      "input": 6374343209905784827,
+      "full_endpoint": 2100563979138604963,
+      "after_h_final_pairs": 20981948016587046913,
+      "minimum_frozen_tier": 7,
+      "neighboring_tier_statuses": [
+        "coverage_gap",
+        "certified"
+      ],
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 6374343209905784827,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              2,
+              2,
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2,
+              2,
+              8
+            ],
+            "tail_pairs": 16
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 6374343209905784827,
+            "tail_entry": 34460320330968629917,
+            "tail_pairs": 1,
+            "endpoint": 25845240248226472438,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 12922620124113236219,
+            "tail_entry": 209582829631923290113,
+            "tail_pairs": 16,
+            "endpoint": 2100563979138604963,
+            "below_original_target": true,
+            "endpoint_is_odd": true
+          }
+        ],
+        "connector": {
+          "before": 25845240248226472438,
+          "length": 1,
+          "endpoint": 12922620124113236219,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 2100563979138604963,
+        "bit_budget": 2457,
+        "consumed_steps": 65,
+        "phase_reads": 7,
+        "dependency_trace": [
+          [
+            2457,
+            2454
+          ],
+          [
+            2454,
+            2451
+          ],
+          [
+            2451,
+            2448
+          ],
+          [
+            2448,
+            2442
+          ],
+          [
+            2442,
+            2440
+          ],
+          [
+            2440,
+            2439
+          ],
+          [
+            2439,
+            2436
+          ],
+          [
+            2436,
+            2433
+          ],
+          [
+            2433,
+            2424
+          ],
+          [
+            2424,
+            2392
+          ]
+        ]
+      }
+    },
+    {
+      "t": 12,
+      "s": 0,
+      "h": 15,
+      "input": 662957520172104955882588701454237691,
+      "full_endpoint": 151687687313332457831100031274672812,
+      "after_h_final_pairs": 11350928266115269461985392441899876353,
+      "minimum_frozen_tier": 14,
+      "neighboring_tier_statuses": [
+        "coverage_gap",
+        "certified"
+      ],
+      "parser": {
+        "status": "recognized",
+        "reason": "tail_2 closes the original target",
+        "start": 662957520172104955882588701454237691,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              5
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              15
+            ],
+            "tail_pairs": 30
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 662957520172104955882588701454237691,
+            "tail_entry": 10345280494743428070875916758734864381,
+            "tail_pairs": 1,
+            "endpoint": 7758960371057571053156937569051148286,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 3879480185528785526578468784525574143,
+            "tail_entry": 849400335548328999997260693230598488065,
+            "tail_pairs": 30,
+            "endpoint": 151687687313332457831100031274672812,
+            "below_original_target": true,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 7758960371057571053156937569051148286,
+          "length": 1,
+          "endpoint": 3879480185528785526578468784525574143,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": 151687687313332457831100031274672812,
+        "bit_budget": 4641,
+        "consumed_steps": 121,
+        "phase_reads": 14,
+        "dependency_trace": [
+          [
+            4641,
+            4638
+          ],
+          [
+            4638,
+            4635
+          ],
+          [
+            4635,
+            4632
+          ],
+          [
+            4632,
+            4629
+          ],
+          [
+            4629,
+            4626
+          ],
+          [
+            4626,
+            4623
+          ],
+          [
+            4623,
+            4620
+          ],
+          [
+            4620,
+            4617
+          ],
+          [
+            4617,
+            4614
+          ],
+          [
+            4614,
+            4611
+          ],
+          [
+            4611,
+            4608
+          ],
+          [
+            4608,
+            4605
+          ],
+          [
+            4605,
+            4599
+          ],
+          [
+            4599,
+            4597
+          ],
+          [
+            4597,
+            4596
+          ],
+          [
+            4596,
+            4580
+          ],
+          [
+            4580,
+            4520
+          ]
+        ]
+      }
+    }
+  ],
+  "terminal_endpoint_guard_control": {
+    "program": {
+      "family": "at_most_two_bursts_with_even_connector",
+      "bursts": [
+        {
+          "phase_lengths": [
+            3
+          ],
+          "tail_pairs": 1
+        }
+      ],
+      "connector_length": 1,
+      "program": {
+        "nodes": [
+          {
+            "kind": "phase",
+            "parameter": 3,
+            "children": []
+          },
+          {
+            "kind": "phase",
+            "parameter": 1,
+            "children": []
+          },
+          {
+            "kind": "even",
+            "parameter": 1,
+            "children": []
+          },
+          {
+            "kind": "sequence",
+            "parameter": null,
+            "children": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "root": 3,
+        "depth": 8,
+        "residue": 7,
+        "lower_bound": 2,
+        "least": 7,
+        "steps": 7,
+        "odd_steps": 4,
+        "offset": 73,
+        "endpoint_parity": 1
+      }
+    },
+    "accepted_input": 7,
+    "accepted_endpoint": 5,
+    "same_seven_bit_word_other_lift": 135,
+    "coarse_lift_endpoint_after_seven_steps": 86,
+    "actual_parse_at_other_lift": {
+      "status": "recognized",
+      "reason": "connector closes the original target",
+      "start": 135,
+      "bursts": [
+        {
+          "phase_lengths": [
+            3
+          ],
+          "tail_pairs": 1
+        }
+      ],
+      "tail_records": [
+        {
+          "start": 135,
+          "tail_entry": 229,
+          "tail_pairs": 1,
+          "endpoint": 172,
+          "below_original_target": false,
+          "endpoint_is_odd": false
+        }
+      ],
+      "connector": {
+        "before": 172,
+        "length": 2,
+        "endpoint": 43,
+        "endpoint_is_odd": true,
+        "below_original_target": true
+      },
+      "endpoint": 43,
+      "bit_budget": 312,
+      "consumed_steps": 8,
+      "phase_reads": 1,
+      "dependency_trace": [
+        [
+          312,
+          308
+        ],
+        [
+          308,
+          306
+        ],
+        [
+          306,
+          304
+        ]
+      ]
+    }
+  },
+  "immediate_connector_examples": [
+    {
+      "a": 3,
+      "input": 13256071,
+      "bit_length": 24,
+      "actual_connector_length": 24,
+      "first_tail_endpoint": 16777216,
+      "actual_full_connector_endpoint": 1,
+      "parser": {
+        "status": "recognized",
+        "reason": "connector closes the original target",
+        "start": 13256071,
+        "bursts": [
+          {
+            "phase_lengths": [
+              3
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 13256071,
+            "tail_entry": 22369621,
+            "tail_pairs": 1,
+            "endpoint": 16777216,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 16777216,
+          "length": 24,
+          "endpoint": 1,
+          "endpoint_is_odd": true,
+          "below_original_target": true
+        },
+        "endpoint": 1,
+        "bit_budget": 936,
+        "consumed_steps": 30,
+        "phase_reads": 1,
+        "dependency_trace": [
+          [
+            936,
+            932
+          ],
+          [
+            932,
+            930
+          ],
+          [
+            930,
+            906
+          ]
+        ]
+      },
+      "previous_public": "certified",
+      "new_public": "certified"
+    },
+    {
+      "a": 4,
+      "input": 159200107932790673212335,
+      "bit_length": 78,
+      "actual_connector_length": 78,
+      "first_tail_endpoint": 302231454903657293676544,
+      "actual_full_connector_endpoint": 1,
+      "parser": {
+        "status": "recognized",
+        "reason": "connector closes the original target",
+        "start": 159200107932790673212335,
+        "bursts": [
+          {
+            "phase_lengths": [
+              4
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 159200107932790673212335,
+            "tail_entry": 402975273204876391568725,
+            "tail_pairs": 1,
+            "endpoint": 302231454903657293676544,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 302231454903657293676544,
+          "length": 78,
+          "endpoint": 1,
+          "endpoint_is_odd": true,
+          "below_original_target": true
+        },
+        "endpoint": 1,
+        "bit_budget": 3042,
+        "consumed_steps": 85,
+        "phase_reads": 1,
+        "dependency_trace": [
+          [
+            3042,
+            3037
+          ],
+          [
+            3037,
+            3035
+          ],
+          [
+            3035,
+            2957
+          ]
+        ]
+      },
+      "previous_public": "certified",
+      "new_public": "certified"
+    }
+  ],
+  "connector_cap_negative_controls": [
+    {
+      "a": 5,
+      "input": 620456582418746760457234787640860274419527952812288687625694358752963871,
+      "bit_length": 239,
+      "actual_connector_length": 240,
+      "first_tail_endpoint": 1766847064778384329583297500742918515827483896875618958121606201292619776,
+      "actual_full_connector_endpoint": 1,
+      "parser": {
+        "status": "coverage_gap",
+        "reason": "the maximal even connector exceeds the original bit-length guard",
+        "start": 620456582418746760457234787640860274419527952812288687625694358752963871,
+        "bursts": [
+          {
+            "phase_lengths": [
+              5
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 620456582418746760457234787640860274419527952812288687625694358752963871,
+            "tail_entry": 2355796086371179106111063334323891354436645195834158610828808268390159701,
+            "tail_pairs": 1,
+            "endpoint": 1766847064778384329583297500742918515827483896875618958121606201292619776,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": null,
+        "endpoint": null,
+        "bit_budget": 9321,
+        "consumed_steps": 8,
+        "phase_reads": 1,
+        "dependency_trace": [
+          [
+            9321,
+            9315
+          ],
+          [
+            9315,
+            9313
+          ]
+        ]
+      },
+      "previous_public": "certified",
+      "new_public": "certified"
+    },
+    {
+      "a": 6,
+      "input": 82641469299188806495081374440373197647227549318015986090415054218204117578014039320519401437446145316020788016410688514403242340839605404960264928058145656521065820692681221635413101344093747496259931873180342909651135,
+      "bit_length": 724,
+      "actual_connector_length": 726,
+      "first_tail_endpoint": 353001744838527187118638605275578482918919238981447190585425241357836728795149812488234240124403749621362233187285499572265412108234798868453319136060868263303849511435339515071579009061587940965469669934854316295716864,
+      "actual_full_connector_endpoint": 1,
+      "parser": {
+        "status": "coverage_gap",
+        "reason": "the maximal even connector exceeds the original bit-length guard",
+        "start": 82641469299188806495081374440373197647227549318015986090415054218204117578014039320519401437446145316020788016410688514403242340839605404960264928058145656521065820692681221635413101344093747496259931873180342909651135,
+        "bursts": [
+          {
+            "phase_lengths": [
+              6
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 82641469299188806495081374440373197647227549318015986090415054218204117578014039320519401437446145316020788016410688514403242340839605404960264928058145656521065820692681221635413101344093747496259931873180342909651135,
+            "tail_entry": 470668993118036249491518140367437977225225651975262920780566988477115638393533083317645653499204999495149644249713999429687216144313065157937758848081157684405132681913786020095438678748783921287292893246472421727622485,
+            "tail_pairs": 1,
+            "endpoint": 353001744838527187118638605275578482918919238981447190585425241357836728795149812488234240124403749621362233187285499572265412108234798868453319136060868263303849511435339515071579009061587940965469669934854316295716864,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": null,
+        "endpoint": null,
+        "bit_budget": 28236,
+        "consumed_steps": 9,
+        "phase_reads": 1,
+        "dependency_trace": [
+          [
+            28236,
+            28229
+          ],
+          [
+            28229,
+            28227
+          ]
+        ]
+      },
+      "previous_public": "certified",
+      "new_public": "certified"
+    }
+  ],
+  "reset_audits": [
+    {
+      "j": 2,
+      "input": 1819,
+      "parser": {
+        "status": "coverage_gap",
+        "reason": "an extra even step occurs before the required alternating tail",
+        "start": 1819,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              11
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 1819,
+            "tail_entry": 88573,
+            "tail_pairs": 1,
+            "endpoint": 66430,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 66430,
+          "length": 1,
+          "endpoint": 33215,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": null,
+        "bit_budget": 429,
+        "consumed_steps": 25,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            429,
+            426
+          ],
+          [
+            426,
+            414
+          ],
+          [
+            414,
+            412
+          ],
+          [
+            412,
+            411
+          ],
+          [
+            411,
+            404
+          ]
+        ]
+      },
+      "uniform_next_run_one_obstruction": false,
+      "previous_public": "certified",
+      "new_public": "certified"
+    },
+    {
+      "j": 4,
+      "input": 7456539,
+      "parser": {
+        "status": "coverage_gap",
+        "reason": "the second maximal tail still lies above the original target",
+        "start": 7456539,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              23
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              3
+            ],
+            "tail_pairs": 3
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 7456539,
+            "tail_entry": 47071589413,
+            "tail_pairs": 1,
+            "endpoint": 35303692060,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 8825923015,
+            "tail_entry": 14893745089,
+            "tail_pairs": 3,
+            "endpoint": 6283298710,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 35303692060,
+          "length": 2,
+          "endpoint": 8825923015,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": null,
+        "bit_budget": 897,
+        "consumed_steps": 41,
+        "phase_reads": 3,
+        "dependency_trace": [
+          [
+            897,
+            894
+          ],
+          [
+            894,
+            870
+          ],
+          [
+            870,
+            868
+          ],
+          [
+            868,
+            866
+          ],
+          [
+            866,
+            862
+          ],
+          [
+            862,
+            856
+          ]
+        ]
+      },
+      "uniform_next_run_one_obstruction": false,
+      "previous_public": "coverage_gap",
+      "new_public": "coverage_gap"
+    },
+    {
+      "j": 6,
+      "input": 30541989659,
+      "parser": {
+        "status": "coverage_gap",
+        "reason": "the first tail or connector endpoint cannot begin the next expanding burst",
+        "start": 30541989659,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              35
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 30541989659,
+            "tail_entry": 25015772549499853,
+            "tail_pairs": 1,
+            "endpoint": 18761829412124890,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 18761829412124890,
+          "length": 1,
+          "endpoint": 9380914706062445,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": null,
+        "bit_budget": 1365,
+        "consumed_steps": 42,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            1365,
+            1362
+          ],
+          [
+            1362,
+            1326
+          ],
+          [
+            1326,
+            1324
+          ],
+          [
+            1324,
+            1323
+          ]
+        ]
+      },
+      "uniform_next_run_one_obstruction": true,
+      "previous_public": "coverage_gap",
+      "new_public": "coverage_gap"
+    },
+    {
+      "j": 8,
+      "input": 125099989649179,
+      "parser": {
+        "status": "coverage_gap",
+        "reason": "an extra even step occurs before the required alternating tail",
+        "start": 125099989649179,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              47
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 125099989649179,
+            "tail_entry": 13294407179478751643893,
+            "tail_pairs": 1,
+            "endpoint": 9970805384609063732920,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 9970805384609063732920,
+          "length": 3,
+          "endpoint": 1246350673076132966615,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": null,
+        "bit_budget": 1833,
+        "consumed_steps": 56,
+        "phase_reads": 3,
+        "dependency_trace": [
+          [
+            1833,
+            1830
+          ],
+          [
+            1830,
+            1782
+          ],
+          [
+            1782,
+            1780
+          ],
+          [
+            1780,
+            1777
+          ]
+        ]
+      },
+      "uniform_next_run_one_obstruction": false,
+      "previous_public": "coverage_gap",
+      "new_public": "coverage_gap"
+    },
+    {
+      "j": 10,
+      "input": 512409557603043099,
+      "parser": {
+        "status": "coverage_gap",
+        "reason": "the second maximal tail still lies above the original target",
+        "start": 512409557603043099,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              59
+            ],
+            "tail_pairs": 1
+          },
+          {
+            "phase_lengths": [
+              2,
+              3
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 512409557603043099,
+            "tail_entry": 7065193045869367252382405533,
+            "tail_pairs": 1,
+            "endpoint": 5298894784402025439286804150,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          },
+          {
+            "start": 2649447392201012719643402075,
+            "tail_entry": 5029810283631610084948021129,
+            "tail_pairs": 1,
+            "endpoint": 3772357712723707563711015847,
+            "below_original_target": false,
+            "endpoint_is_odd": true
+          }
+        ],
+        "connector": {
+          "before": 5298894784402025439286804150,
+          "length": 1,
+          "endpoint": 2649447392201012719643402075,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": null,
+        "bit_budget": 2301,
+        "consumed_steps": 75,
+        "phase_reads": 4,
+        "dependency_trace": [
+          [
+            2301,
+            2298
+          ],
+          [
+            2298,
+            2238
+          ],
+          [
+            2238,
+            2236
+          ],
+          [
+            2236,
+            2235
+          ],
+          [
+            2235,
+            2232
+          ],
+          [
+            2232,
+            2228
+          ],
+          [
+            2228,
+            2226
+          ]
+        ]
+      },
+      "uniform_next_run_one_obstruction": false,
+      "previous_public": "coverage_gap",
+      "new_public": "coverage_gap"
+    },
+    {
+      "j": 14,
+      "input": 8596805828370696353466139,
+      "parser": {
+        "status": "coverage_gap",
+        "reason": "the first tail or connector endpoint cannot begin the next expanding burst",
+        "start": 8596805828370696353466139,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              83
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 8596805828370696353466139,
+            "tail_entry": 1995419197093669964767123337786174517613,
+            "tail_pairs": 1,
+            "endpoint": 1496564397820252473575342503339630888210,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 1496564397820252473575342503339630888210,
+          "length": 1,
+          "endpoint": 748282198910126236787671251669815444105,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": null,
+        "bit_budget": 3237,
+        "consumed_steps": 90,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            3237,
+            3234
+          ],
+          [
+            3234,
+            3150
+          ],
+          [
+            3150,
+            3148
+          ],
+          [
+            3148,
+            3147
+          ]
+        ]
+      },
+      "uniform_next_run_one_obstruction": true
+    },
+    {
+      "j": 22,
+      "input": 2419785720326673517961774986181462837019,
+      "parser": {
+        "status": "coverage_gap",
+        "reason": "the first tail or connector endpoint cannot begin the next expanding burst",
+        "start": 2419785720326673517961774986181462837019,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              131
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 2419785720326673517961774986181462837019,
+            "tail_entry": 159167491799470872815531783629069001986655856495723854972808973,
+            "tail_pairs": 1,
+            "endpoint": 119375618849603154611648837721801751489991892371792891229606730,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 119375618849603154611648837721801751489991892371792891229606730,
+          "length": 1,
+          "endpoint": 59687809424801577305824418860900875744995946185896445614803365,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": null,
+        "bit_budget": 5109,
+        "consumed_steps": 138,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            5109,
+            5106
+          ],
+          [
+            5106,
+            4974
+          ],
+          [
+            4974,
+            4972
+          ],
+          [
+            4972,
+            4971
+          ]
+        ]
+      },
+      "uniform_next_run_one_obstruction": true
+    },
+    {
+      "j": 30,
+      "input": 681109129273728381492598678733470748274995165414934299,
+      "parser": {
+        "status": "coverage_gap",
+        "reason": "the first tail or connector endpoint cannot begin the next expanding burst",
+        "start": 681109129273728381492598678733470748274995165414934299,
+        "bursts": [
+          {
+            "phase_lengths": [
+              2,
+              179
+            ],
+            "tail_pairs": 1
+          }
+        ],
+        "tail_records": [
+          {
+            "start": 681109129273728381492598678733470748274995165414934299,
+            "tail_entry": 12696224674311065389881621286769260291737466900399199454000260957492856223838839669933,
+            "tail_pairs": 1,
+            "endpoint": 9522168505733299042411215965076945218803100175299399590500195718119642167879129752450,
+            "below_original_target": false,
+            "endpoint_is_odd": false
+          }
+        ],
+        "connector": {
+          "before": 9522168505733299042411215965076945218803100175299399590500195718119642167879129752450,
+          "length": 1,
+          "endpoint": 4761084252866649521205607982538472609401550087649699795250097859059821083939564876225,
+          "endpoint_is_odd": true,
+          "below_original_target": false
+        },
+        "endpoint": null,
+        "bit_budget": 6981,
+        "consumed_steps": 186,
+        "phase_reads": 2,
+        "dependency_trace": [
+          [
+            6981,
+            6978
+          ],
+          [
+            6978,
+            6798
+          ],
+          [
+            6798,
+            6796
+          ],
+          [
+            6796,
+            6795
+          ]
+        ]
+      },
+      "uniform_next_run_one_obstruction": true
+    }
+  ],
+  "preservation_audits": [
+    {
+      "input": 1,
+      "previous_status": "terminal",
+      "new_status": "terminal"
+    },
+    {
+      "input": 159,
+      "previous_status": "certified",
+      "new_status": "certified"
+    },
+    {
+      "input": 327,
+      "previous_status": "certified",
+      "new_status": "certified"
+    },
+    {
+      "input": 1819,
+      "previous_status": "certified",
+      "new_status": "certified"
+    },
+    {
+      "input": 116507,
+      "previous_status": "certified",
+      "new_status": "certified"
+    },
+    {
+      "input": 303,
+      "previous_status": "certified",
+      "new_status": "certified"
+    },
+    {
+      "input": 305147,
+      "previous_status": "certified",
+      "new_status": "certified"
+    },
+    {
+      "input": 23379963,
+      "previous_status": "certified",
+      "new_status": "certified"
+    },
+    {
+      "input": 9709639,
+      "previous_status": "certified",
+      "new_status": "certified"
+    },
+    {
+      "input": 878598139,
+      "previous_status": "certified",
+      "new_status": "certified"
+    },
+    {
+      "input": 10444635,
+      "previous_status": "certified",
+      "new_status": "certified"
+    },
+    {
+      "input": 46435143,
+      "previous_status": "certified",
+      "new_status": "certified"
+    }
+  ],
+  "strict_fixed_class_density_lower_bound": {
+    "numerator": 3,
+    "denominator": 134217728
+  },
+  "reproduction": "python -m collatz_ordinal.even_connector.experiments"
+}

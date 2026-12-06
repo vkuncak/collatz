@@ -1,0 +1,16 @@
+{
+  "fixed_class_lift_audits": 9,
+  "uniform_lift_audits": 14,
+  "reset_audits": 8,
+  "long_connector_cap_exceptions": 3,
+  "three_cylinder_density": {
+    "numerator": 3,
+    "denominator": 134217728,
+    "rounded_decimal_50_digits": "2.2351741790771484375E-8"
+  },
+  "uniform_density": {
+    "numerator": 383,
+    "denominator": 270552740659200,
+    "rounded_decimal_50_digits": "1.4156204777923261137155684538204908781982116059580E-12"
+  }
+}

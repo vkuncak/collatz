@@ -1,0 +1,226 @@
+{
+  "scope": "Exact phase/even-run clipping for the stated finite targets; no global coverage claim.",
+  "phase_pair_domain": {
+    "odd_start_minimum": 3,
+    "odd_start_maximum": 2047,
+    "targets": "all integers from1 through the phase start"
+  },
+  "even_pair_domain": {
+    "even_start_minimum": 2,
+    "even_start_maximum": 2048,
+    "targets": "all integers from1 through the even start"
+  },
+  "phase_pairs_checked": 1048575,
+  "even_pairs_checked": 1049600,
+  "total_pairs_checked": 2098175,
+  "counterexamples": 0,
+  "terminal_convention": "Start1 is excluded from phase execution; the stopped map does not continue through1.",
+  "examples": [
+    {
+      "start": 3,
+      "target": 3,
+      "odd_steps": 2,
+      "odd_cofactor": 1,
+      "odd_endpoint": 8,
+      "even": {
+        "start": 8,
+        "target": 3,
+        "maximal_even_steps": 3,
+        "threshold_steps": 2,
+        "used_steps": 2,
+        "endpoint": 2,
+        "full_endpoint": 1,
+        "crossed": true,
+        "guard_depth": 4
+      },
+      "crossed": true,
+      "endpoint": 2,
+      "used_steps": 4,
+      "full_steps": 5,
+      "guard_depth": 6,
+      "certificate": {
+        "depth": 6,
+        "residue": 3,
+        "word": "1100",
+        "steps": 4,
+        "odd_steps": 2,
+        "offset": 5,
+        "least": 3,
+        "lower_bound": 2
+      }
+    },
+    {
+      "start": 7,
+      "target": 7,
+      "odd_steps": 3,
+      "odd_cofactor": 1,
+      "odd_endpoint": 26,
+      "even": {
+        "start": 26,
+        "target": 7,
+        "maximal_even_steps": 1,
+        "threshold_steps": 2,
+        "used_steps": 1,
+        "endpoint": 13,
+        "full_endpoint": 13,
+        "crossed": false,
+        "guard_depth": 2
+      },
+      "crossed": false,
+      "endpoint": 13,
+      "used_steps": 4,
+      "full_steps": 4,
+      "guard_depth": 5,
+      "certificate": null
+    },
+    {
+      "start": 15,
+      "target": 15,
+      "odd_steps": 4,
+      "odd_cofactor": 1,
+      "odd_endpoint": 80,
+      "even": {
+        "start": 80,
+        "target": 15,
+        "maximal_even_steps": 4,
+        "threshold_steps": 3,
+        "used_steps": 3,
+        "endpoint": 10,
+        "full_endpoint": 5,
+        "crossed": true,
+        "guard_depth": 5
+      },
+      "crossed": true,
+      "endpoint": 10,
+      "used_steps": 7,
+      "full_steps": 8,
+      "guard_depth": 9,
+      "certificate": {
+        "depth": 9,
+        "residue": 15,
+        "word": "1111000",
+        "steps": 7,
+        "odd_steps": 4,
+        "offset": 65,
+        "least": 15,
+        "lower_bound": 2
+      }
+    },
+    {
+      "start": 15,
+      "target": 4,
+      "odd_steps": 4,
+      "odd_cofactor": 1,
+      "odd_endpoint": 80,
+      "even": {
+        "start": 80,
+        "target": 4,
+        "maximal_even_steps": 4,
+        "threshold_steps": 5,
+        "used_steps": 4,
+        "endpoint": 5,
+        "full_endpoint": 5,
+        "crossed": false,
+        "guard_depth": 5
+      },
+      "crossed": false,
+      "endpoint": 5,
+      "used_steps": 8,
+      "full_steps": 8,
+      "guard_depth": 9
+    },
+    {
+      "start": 23,
+      "target": 23,
+      "odd_steps": 3,
+      "odd_cofactor": 3,
+      "odd_endpoint": 80,
+      "even": {
+        "start": 80,
+        "target": 23,
+        "maximal_even_steps": 4,
+        "threshold_steps": 2,
+        "used_steps": 2,
+        "endpoint": 20,
+        "full_endpoint": 5,
+        "crossed": true,
+        "guard_depth": 5
+      },
+      "crossed": true,
+      "endpoint": 20,
+      "used_steps": 5,
+      "full_steps": 7,
+      "guard_depth": 8,
+      "certificate": {
+        "depth": 8,
+        "residue": 23,
+        "word": "11100",
+        "steps": 5,
+        "odd_steps": 3,
+        "offset": 19,
+        "least": 23,
+        "lower_bound": 2
+      }
+    },
+    {
+      "start": 95,
+      "target": 95,
+      "odd_steps": 5,
+      "odd_cofactor": 3,
+      "odd_endpoint": 728,
+      "even": {
+        "start": 728,
+        "target": 95,
+        "maximal_even_steps": 3,
+        "threshold_steps": 3,
+        "used_steps": 3,
+        "endpoint": 91,
+        "full_endpoint": 91,
+        "crossed": true,
+        "guard_depth": 4
+      },
+      "crossed": true,
+      "endpoint": 91,
+      "used_steps": 8,
+      "full_steps": 8,
+      "guard_depth": 9,
+      "certificate": {
+        "depth": 9,
+        "residue": 95,
+        "word": "11111000",
+        "steps": 8,
+        "odd_steps": 5,
+        "offset": 211,
+        "least": 95,
+        "lower_bound": 2
+      }
+    },
+    {
+      "start": 159,
+      "target": 159,
+      "odd_steps": 5,
+      "odd_cofactor": 5,
+      "odd_endpoint": 1214,
+      "even": {
+        "start": 1214,
+        "target": 159,
+        "maximal_even_steps": 1,
+        "threshold_steps": 3,
+        "used_steps": 1,
+        "endpoint": 607,
+        "full_endpoint": 607,
+        "crossed": false,
+        "guard_depth": 2
+      },
+      "crossed": false,
+      "endpoint": 607,
+      "used_steps": 6,
+      "full_steps": 6,
+      "guard_depth": 7,
+      "certificate": null
+    }
+  ],
+  "background_provenance": "The closed formula was recovered from the scheduled-run report; these code and receipts were independently recreated in the authenticated workspace.",
+  "formal_scope": "The companion internal Lean theorem constructs least crossings; executable bit_length/division refinement is not claimed.",
+  "reproduction": "python -m collatz_ordinal.phase_clipping.experiments"
+}

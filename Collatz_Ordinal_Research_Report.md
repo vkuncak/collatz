@@ -1,7 +1,7 @@
-# Collatz from the viewpoint of ordinals: research through cycle 10
+# Collatz from the viewpoint of ordinals: research through cycle 11
 
 Date: 6 December 2026. This report consolidates the executed research in
-cycles 1–10. Previous reports, source files, and execution receipts remain
+cycles 1–11. Previous reports, source files, and execution receipts remain
 available. Statements below distinguish paper proofs, executable checks,
 and kernel-checked internal theorems.
 
@@ -32,24 +32,25 @@ arbitrarily high levels, while an explicit reset family remains outside
 that grammar. These distinctions are part of the results, not omitted
 premises.
 
-The newest arithmetic improvement permits any supplied finite number
-R of expanding bursts and contracting tails, with the proved complete
-recognition bound K<18((4/3)^R-1)B, where B is the original input's bit
-length. A separate adaptive selector chooses R=max(3,B), independently
-of trajectory success. It accepts a proved subclass requiring
-arbitrarily many bursts and arbitrarily high frozen hierarchy tiers.
-Every fixed public burst cap is strictly weaker than the next cap.
-These statements concern precisely specified accepted sets; they do
-not make the adaptive parser universally successful.
+The newest arithmetic extension admits a maximal even connector after
+an insufficient first tail, subject to the explicit bound b<=B on its
+length, where B is the original input's bit length. Its complete
+recognition bound is K<39B. It preserves the entire earlier adaptive
+selector and proves new whole congruence classes outside that selector.
+The exact density of a named strict-gain subset is approximately
+2.664177719825044e-8. This is a subset theorem, not universal coverage
+or an asserted density for the entire selector.
 
-The new internal phase theorem also closes the conditional boundary
-from cycle 9. Lean now constructs the actual maximal odd and even runs,
-derives every parity guard and the phase equations, and proves that
-their positive odd endpoint is below n². Actual maximal-phase setup
-edges therefore decrease the previously verified natural call rank.
-Concrete Python refinement and original-target clipping remain separate.
-[Cycle-10 parser and coverage](collatz_ordinal/multi_burst/REPORT.md)
-[Actual internal phases](collatz_ordinal/formal_cycle10/FORMAL_RESULTS_CYCLE10.md)
+The internal phase theorem now includes original-target clipping. Lean
+constructs the least crossing of any positive retained target N<=n when
+the actual maximal phase crosses it, and otherwise keeps the full phase.
+The selected endpoint remains positive and below n², with the full
+maximality guards retained. For N=n, its setup edge decreases the
+verified natural call rank. An independent executable clipping formula
+uses integer division and bit length. Identifying that implementation
+with the internal definitions remains a separate refinement obligation.
+[Even-connector coverage](collatz_ordinal/even_connector/REPORT.md)
+[Internal clipping theorem](collatz_ordinal/formal_cycle11/FORMAL_RESULTS_CYCLE11.md)
 
 ## 1. Conventions and the four obligations
 
@@ -752,7 +753,218 @@ not being asserted. No orbit sampling estimates these numbers.
 
 The even-endpoint reset obstruction from Section 6B survives every
 finite pure-burst count and the adaptive selector's raw grammar.
-A guarded even connector is the next structural coverage question.
+Cycle 11 adds a guarded connector, as described in Section 6D.
+
+## 6D. A guarded even connector and exact original-target clipping
+
+### A complete extension with an explicit connector cap
+
+Write P_a=1^a0 for an expanding one-even phase (a>=2), and
+T_q=(10)^q for a nonempty alternating tail. The new grammar permits
+at most two nonempty expanding-phase lists, each followed by a tail.
+After the first tail, it may take a full maximal even connector 0^b,
+with 1<=b<=B and B=bitlength(n) for the retained original input n.
+It may succeed at that connector's endpoint, or continue from its odd
+endpoint into a second expanding list and tail. A missing connector
+retains the earlier at-most-two-burst language.
+
+The connector cap is part of the admitted grammar. It is not a theorem
+about every Collatz trajectory. The public wrapper retains the entire
+cycle-10 adaptive selector as fallback. Generic connector certificates
+carry no unsupported minimum-tier annotation.
+
+Let ell count all expanding-phase bits, Q all tail pairs, and b all
+connector bits. Positive offsets and final original-target descent give
+
+\[
+(9/8)^\ell<(4/3)^{3Q}2^{3b}.
+\]
+
+The integer comparisons (9/8)^5>(4/3)^2 and (9/8)^6>2 imply
+2ell<15Q+36b. The actual two-tail endpoint inequalities give
+19Q<12b+28B. Thus
+
+\[
+K=\ell+2Q+b<14B+25b\le39B.
+\]
+
+If the connector itself closes the target, the sharper one-tail
+calculation gives K<6B+25b<=31B. Greedy recognition is complete for
+the stated grammar; every operation consumes the independently supplied
+finite budget. Exhaustion or syntax failure returns a gap. It does not
+search for an assumed eventual descent.
+[Complete parser proof](collatz_ordinal/even_connector/REPORT.md)
+
+### The endpoint bit is distinct from executed length
+
+If the returned word ends at the maximal connector, its K chronological
+parity tests do not determine the endpoint's oddness. Its guard therefore
+has depth K+1. In affine notation the extra bit enforces
+
+\[
+3^s r+\beta\equiv2^K\pmod{2^{K+1}}.
+\]
+
+A following expanding phase already supplies that endpoint bit. The
+budget counts K executed steps; guard depth is recorded separately.
+The full connector cap is transported class-wide by the lower bound
+n>=2^(b-1), equivalent to b<=bitlength(n).
+
+For example, 7 has the word 1110100 and reaches 5. The input 135 has
+the same seven chronological parity bits but ends at 86, whose next
+step is even. A seven-bit class cannot claim the same maximal connector;
+the eighth guard bit excludes this mismatch.
+
+### New complete classes and an exact frozen tier theorem
+
+The fixed bridge
+
+\[
+A=P_5T_1\,0=111110100,\qquad
+A(x)=\frac{729x+697}{512}>x
+\]
+
+contains the new even connector. Consider
+
+\[
+\left(\prod_{i=1}^tP_{a_i}\right)
+A
+\left(\prod_{j=1}^uP_{b_j}\right)P_hT_q,
+\quad a_i,b_j\ge2,\ h\ge3,\ q\ge4,
+\]
+
+with contracting affine slope and its full exact cutoff. Its first
+maximal tail ends even above the original input, and its connector
+still ends above that input. Every member lies outside the previous
+raw pure-burst grammars, regardless of their burst cap.
+
+A fresh frozen-base audit proves the exact minimum hierarchy tier
+
+\[
+M=t+u+2.
+\]
+
+The earlier no-00 argument does not apply here. The new proof uses the
+unique 00 block: a compatible suffix-bank prefix would have to end
+there, but every such complete bridge prefix expands, whereas each
+bank certificate contracts. The final four alternating pairs exclude
+the reverse prefix direction. The pumped source has separated 00
+blocks. All other base families and both actual pullbacks are checked
+separately. The hierarchy then resolves the first tail, even connector,
+and final block while retaining the original target.
+
+When t+u>=2, M>=4 excludes the S_3 fallback too. These are strict
+public gains over the entire cycle-10 adaptive selector. Three
+depth-27 cylinders already supply explicit examples:
+
+| Preliminary list before A | Preliminary list after A | Residue modulo 2^27 | Exact cutoff | Endpoint after 27 steps at the least member |
+|---|---|---:|---:|---:|
+| Empty | (2,2) | 77,304,607 | 72 | 74,380,114 |
+| (2) | (2) | 112,449,563 | 73 | 108,195,508 |
+| (2,2) | Empty | 128,776,443 | 74 | 123,904,729 |
+
+All three have exact frozen tier four and 17 odd steps. Every member
+of each cylinder exceeds its displayed cutoff. The parser may retain
+a longer maximal final tail; the uniform 27-step certificates remain
+valid. No least-new-input theorem is claimed.
+
+The simpler uniform subfamily P_2^t A P_2^u P_h T_(2h), with
+h>=t+u+3, contracts for every admitted member and still needs more
+than h final tail pairs to close the original target. It gives unbounded
+necessary tail work even at a fixed tier.
+[Independent arithmetic and complete base audit](collatz_ordinal/even_connector_arithmetic/RESULTS.md)
+
+### Density of the named new subset
+
+Put m=t+u+1 and let S count regular phase odd steps, excluding A.
+For S>=2m+1 the exact number of phase groups is
+
+\[
+m\binom{S-m-2}{m-1}.
+\]
+
+Let q_0 be the least q>=4 for which
+3^(S+6+q)<2^(S+m+9+2q). The independent bound q_0<=2S
+makes its computation finite. Distinct canonical groups have disjoint
+cylinders; longer final tails in one group give nested cylinders.
+
+A new uniform prefix estimate replaces the old no-00 estimate.
+A word with at most one overlapping 00 occurrence has a length-k
+prefix in a union of cylinders of density at most
+
+\[
+\left(1+\frac{\lfloor k/2\rfloor}{3}\right)
+(3/4)^{\lfloor k/2\rfloor}.
+\]
+
+This tends to zero, proving natural-density existence and controlling
+the infinitely many finite-cutoff exceptions. Exact rational sums
+through S=256, with explicit infinite-tail bounds, give
+
+\[
+D_{\mathrm{all}}\approx7.21449225871633405\times10^{-7},
+\qquad
+D_{\mathrm{new}}\approx2.66417771982504398\times10^{-8}.
+\]
+
+The new subset uses m>=3, hence exact tier m+1>=4. Its density is a
+rigorous lower bound for the lower natural density of the full public
+gain. The simpler uniform subfamily is already included and must not
+be counted again. These values come from exact combinatorial counting,
+not trajectory samples.
+[Density proof and rational enclosures](collatz_ordinal/even_connector_density/DENSITY.md)
+
+### Residual reset obstructions remain explicit
+
+For even j>=2 in the earlier family
+n_j=(2^(6j+2)-13)/9, the first failed tail ends at
+E_j=(3^(6j)-1)/8. Its maximal connector has b=v_2(j)<=B=6j-1,
+but its odd endpoint Y_j=E_j/2^b still exceeds n_j.
+
+When j is congruent to 6 modulo 8, b=1 and Y_j is congruent to 1
+modulo 4. The next odd run has length one, so the required second
+expanding phase cannot start. This proves an infinite raw grammar
+gap. It does not prove an infinite public gap or a divergent orbit.
+
+There are also actual connectors longer than B. For a>=5, put
+k=3^a, b=k-3, and n=2^a(2^k+1)/3^(a+1)-1. This is an integer;
+its P_a T_1 tail ends at 2^b, whose full connector reaches 1.
+Nevertheless b>B. The new raw grammar rejects it, while an unchanged
+older interrupted family certifies it. The admission cap is therefore
+genuinely restrictive and the fallback matters.
+
+### Closed clipping without replaying the unused even suffix
+
+For a retained target N>=1 and an even checkpoint x>=N, let b=v_2(x).
+The first possible strict crossing index is exactly
+
+\[
+j_*=\operatorname{bitlength}(\lfloor x/N\rfloor).
+\]
+
+Indeed N2^(j_*-1)<=x<N2^j_*. A crossing exists in this even run
+if and only if j_*<=b; the selected endpoint is
+x/2^min(j_*,b). Equality with N does not count as descent.
+For an odd phase start n>1, put h=v_2(n+1), a=(n+1)/2^h,
+and x=3^h a-1 before applying this formula. Odd steps increase,
+so they cannot cross any N<=n.
+
+The returned record keeps the original target, full maximal run,
+used prefix, endpoint, and full endpoint guard separately. The phase
+at 15 ends at 5 and therefore leaves a retained target 4 open.
+The phase at 3 has full word 11000 but first descends along 1100;
+the complete phase guard still has depth six. General-target records
+are pointwise; successful own-input certificates lift to infinite
+guarded classes without claiming identical first-crossing indices
+for every lift.
+
+An exhaustive local comparison checks 2,098,175 odd-phase/even-run
+and retained-target pairs with zero mismatches. This is finite
+implementation evidence. The formula has a uniform arithmetic proof,
+and the independent internal Lean construction proves the least-crossing
+specification and rank consequences. Equivalence of the Python bit-length
+implementation with that internal definition is still open.
+[Executable clipping specification](collatz_ordinal/phase_clipping/REPORT.md)
 
 ## 7. What is actually kernel checked
 
@@ -763,8 +975,8 @@ hypothesis. The reported kernel axioms are propext, Classical.choice,
 and Quot.sound. The documented upstream bootstrap boundary remains part
 of the assumptions. These facts are recorded in each receipt.
 
-Through cycle 10 there are 425 audited public declarations: 344 theorems
-and 81 definitions. Important interfaces now include:
+Through cycle 11 there are 464 audited public declarations: 378 theorems
+and 86 definitions. Important interfaces now include:
 
 - Internal terminating-basin rank and height exactly omega; conditional
   checkpoint transfer; finite arithmetic and affine composition soundness.
@@ -797,6 +1009,12 @@ and 81 definitions. Important interfaces now include:
   runs with every parity guard and finite iterate identity; the bound
   0<maximalPhaseEndpoint(n)<n² for positive odd n>1; and a well-founded
   four-scheme call interface whose setups use these actual phases.
+- The least positive crossing of any retained positive target N<=n
+  within the actual phase, or its full endpoint when no crossing exists;
+  no earlier crossing or terminal visit; retained complete phase guards;
+  and fullEndpoint<=clippedEndpoint<=firstEven<n². For N=n, a
+  four-scheme clipped-reset interface is a well-founded subrelation
+  of the bounded call graph and its natural rank strictly decreases.
 
 The full abstract graph permits arbitrary positive setup resets and even unused
 drain states. This structural overapproximation strengthens its
@@ -808,14 +1026,17 @@ yet refined to it. The least representative is choice-defined using
 internal leastness. The canonical factorization likewise selects
 internally proved unique witnesses with classical choice. Executable
 extraction is not claimed. The actual-phase interface still overapproximates
-source and continuation choices and does not formalize Python returns,
-certificate selection, or clipping.
+source and continuation choices and does not formalize Python returns
+or certificate selection. Mathematical phase clipping is now formalized;
+the concrete bit-length computation, compiler, serialization, and
+connector coverage remain separate.
 [Cycle-5 guard theorem](collatz_ordinal/formal_cycle5/FORMAL_RESULTS_CYCLE5.md)
 [Cycle-6 graph theorem](collatz_ordinal/formal_cycle6/FORMAL_RESULTS_CYCLE6.md)
 [Cycle-7 certificate theorem](collatz_ordinal/formal_cycle7/FORMAL_RESULTS_CYCLE7.md)
 [Cycle-8 intrinsic ranks](collatz_ordinal/formal_cycle8/FORMAL_RESULTS_CYCLE8.md)
 [Cycle-9 conditional phase inclusion](collatz_ordinal/formal_cycle9/FORMAL_RESULTS_CYCLE9.md)
 [Cycle-10 actual maximal phases](collatz_ordinal/formal_cycle10/FORMAL_RESULTS_CYCLE10.md)
+[Cycle-11 retained-target clipping](collatz_ordinal/formal_cycle11/FORMAL_RESULTS_CYCLE11.md)
 
 ## 8. Ordinal interpretation and barriers that remain in force
 
@@ -898,10 +1119,11 @@ logical call dependencies inside the quadratic abstraction.
 Cycle 9 kernel-checks the quadratic conclusion from the displayed
 closed-phase identities. Cycle 10 derives those identities from
 actual internal maximal odd and even runs and proves the full-phase
-setup belongs to the bounded call graph. Complete Python transition
-refinement and the actual clipping interface remain separate. They
-must be distinguished from the verified abstract graph and internal
-phase theorems. The executable arithmetic module
+setup belongs to the bounded call graph. Cycle 11 constructs the least
+retained-target crossing within that actual phase and transfers the
+same natural rank to its clipped setup interface. Complete Python
+transition refinement remains separate from the verified abstract graph
+and internal phase/clipping theorems. The executable arithmetic module
 checks full and clipped phases and verifies edges symbolically, including
 levels too large to materialize their rank integers. Its optional integer
 display limit is not selector fuel or a mathematical termination premise.
@@ -957,21 +1179,26 @@ No claim of priority in the research literature is made.
 | 8 | 12 | 65 |
 | 9 | 15 | 15 |
 | 10 | 21 | 55 |
-| Total | 186 | 425 |
+| 11 | 29 | 39 |
+| Total | 215 | 464 |
 
 Every completed cycle has exact commands, execution logs, source/result
-hashes, and its own formal receipt. The cycle-10 replay preserved the
-previous recorded Python artifacts; its formal replay preserved all 139
-hashes recorded by formal cycles 1–9. Reproduction instructions are in
+hashes, and its own formal receipt. The cycle-11 replay passed all
+29 new Python groups and four experiment jobs while preserving the
+previous recorded Python artifacts. Its full pinned Lean replay audited
+39 new public roots and preserved all 163 recorded hashes from formal
+cycles 1–10. Reproduction instructions are in
 [README.md](README.md). Tests support the implementations; parameter-wide
 claims rely on the written proofs and, where specified, the Lean kernel.
 
-The next coverage work studies a guarded even connector after an
-insufficient tail, with a separate complete recognition-bound proof.
-An input-relative connector bound is a candidate admission condition,
-not a universal Collatz hypothesis. Concrete checker/compiler refinement
-and the clipping interface remain the next formal obligations.
-The principal missing theorem is still universal coverage or another
-independently justified global progress argument.
+The next coverage work tests two specific connector extensions:
+an immediate alternating tail after a connector, and named expanding
+bridge families with unbounded connector length. Both require fresh
+coverage proofs; finite probes do not establish exact tiers. The next
+formal obligations include refinement of the executable clipping formula
+and concrete checker/compiler semantics. The principal missing theorem
+is still universal coverage or another independently justified global
+progress argument. [Next-cycle handoff](NEXT_CYCLE12_NOTES.md) records the
+precise candidates without adding them to the completed verification count.
 The complete revised priorities and acceptance criteria are in
 [the revised plan](Collatz_Ordinal_Revised_Plan.md).

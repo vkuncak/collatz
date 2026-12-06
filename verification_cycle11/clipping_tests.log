@@ -1,0 +1,12 @@
+test_closed_phase_matches_independent_iteration_all_small_targets (collatz_ordinal.phase_clipping.test_clipping.PhaseClippingTests.test_closed_phase_matches_independent_iteration_all_small_targets) ... ok
+test_even_threshold_matches_direct_run_for_all_small_targets (collatz_ordinal.phase_clipping.test_clipping.PhaseClippingTests.test_even_threshold_matches_direct_run_for_all_small_targets) ... ok
+test_full_guard_depth_survives_clipping_and_class_lifts (collatz_ordinal.phase_clipping.test_clipping.PhaseClippingTests.test_full_guard_depth_survives_clipping_and_class_lifts) ... ok
+test_large_closed_inputs_need_no_linear_run_replay (collatz_ordinal.phase_clipping.test_clipping.PhaseClippingTests.test_large_closed_inputs_need_no_linear_run_replay) ... ok
+test_malformed_records_and_changed_targets_are_rejected (collatz_ordinal.phase_clipping.test_clipping.PhaseClippingTests.test_malformed_records_and_changed_targets_are_rejected) ... ok
+test_original_anchor_can_remain_open_after_local_descent (collatz_ordinal.phase_clipping.test_clipping.PhaseClippingTests.test_original_anchor_can_remain_open_after_local_descent) ... ok
+test_strict_threshold_boundaries_and_unreachable_target_one (collatz_ordinal.phase_clipping.test_clipping.PhaseClippingTests.test_strict_threshold_boundaries_and_unreachable_target_one) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.137s
+
+OK

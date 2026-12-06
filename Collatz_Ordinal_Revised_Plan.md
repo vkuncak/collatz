@@ -1,4 +1,4 @@
-# Collatz and ordinals: revised plan after cycle 10
+# Collatz and ordinals: revised plan after cycle 11
 
 Date: 6 December 2026. The operative goal remains a sound universal
 progress argument for Collatz. The plan now builds on an independently
@@ -84,58 +84,81 @@ Success on a class never upgrades its complement to a theorem.
     iterate identities, and endpoint<n², closing the conditional phase
     assumptions and yielding an internally well-founded actual-reset
     call interface.
+12. A maximal even connector with the explicit cap b<=B has a complete
+    K<39B parser preserving the entire earlier adaptive selector.
+    A named family has exact frozen tier t+u+2 and supplies strict
+    new whole classes and a rigorous positive-density gain subset.
+13. Closed integer arithmetic locates the first strict crossing in an
+    even run without replaying its unused suffix, while retaining
+    the original target and complete phase guard.
+14. Internal Lean now constructs the least retained-target crossing
+    in an actual phase, proves its guard and endpoint bounds, and
+    yields a well-founded clipped-reset interface. Concrete executable
+    refinement remains separate.
 
 The full statements and verification counts are in
 [the research report](Collatz_Ordinal_Research_Report.md).
 
-## 4. Next coverage milestone: an actual even connector
+## 4. Next coverage milestone: direct tails and variable connectors
 
-Cycle 10 completes the finite burst hierarchy and the separate
-input-derived cap R(n)=max(3,bit_length(n)). Every fixed public cap is
-strictly weaker than its successor. The broad named subclass has
-minimum burst count R, exact frozen tier M, and M+R<=2B-3; the adaptive
-selector covers all of it. Exact density sums quantify new subsets.
-The persistent even-endpoint obstruction survives every pure-burst cap.
+Cycle 11 implements and proves complete the guarded even-connector
+grammar. Its full bound is K<39B; immediate connector success has the
+stronger K<31B bound. Ending at the connector requires an extra endpoint
+parity bit. The public wrapper retains every earlier adaptive success.
+The fixed bridge A=P_5 T_1 0 supplies three new 27-bit cylinders and a
+named strict-gain subset of density approximately 2.664177719825044e-8.
 
-The next grammar should permit a maximal even connector 0^b after a
-failed first tail, with the explicit admission guard 1<=b<=B, where B
-is the ORIGINAL input bit length. It may then start a second burst or
-stop if the connector has already crossed the original target.
-This admits the connector required by every even-j reset example,
-but success after that connector is not yet proved for those examples.
+Two precise successor questions are ready for investigation.
 
-An independently reviewed preliminary length lemma gives
+### An alternating tail immediately after the connector
+
+The current grammar requires a nonempty expanding-phase list after
+the connector. It therefore rejects every residual reset member with
+j congruent to 6 modulo 8 at that stage: the connector ends above the
+original input at an odd value congruent to 1 modulo 4.
+
+Allow an empty second phase list followed by a nonempty alternating
+tail. Check whether the existing length proof still covers this case;
+the relevant phase endpoint comparison should weaken from a strict
+increase to equality without losing the final strict bound. Prove
+greedy completeness and preserve all endpoint and cutoff guards.
+
+The family P_2^t A T_(t+2), t>=3, is a concrete candidate for strict
+public gain. A contracting affine word is insufficient to prove a
+minimum frozen tier or exclusion from the current fallback; redo that
+audit before adding claims to the completed results. Removing the
+syntax obstruction for the reset family does not prove its descent.
+
+### Unbounded connector lengths at fixed hierarchy tiers
+
+Investigate A_(H,b)=P_H T_1 0^b, where b>=1 and the full affine
+multiplier 3^(H+1)/2^(H+b+3) exceeds one. The proposed specialization
+H=2b+3 has multiplier (9/8)^(b+2). Test the family
 
 \[
-K<14B+25b\le39B.
+P_2^t A_{2b+3,b} P_2^u P_h T_{2h},
+\qquad h\ge t+u+b+2.
 \]
 
-The slope argument gives 2ell<15Q+36b. Two-tail endpoint comparison
-gives 19Q<12b+28B. Their combination bounds the full word, including
-all b even bits. If the connector itself closes the target, the
-one-tail estimate gives K<6B+25b<=31B. Thus 39B covers both branches.
-This is a scoped algebraic lemma, not a completed parser or coverage
-extension. The exact proof and remaining obligations are recorded in
-[NEXT_CYCLE11_NOTES.md](NEXT_CYCLE11_NOTES.md).
+The current generic parser can represent these words, but a uniform
+coverage and exact-tier theorem requires a complete proof. The frozen
+bank exclusion must account for every possible stopping position
+inside the longer zero block. Prove b<=B for the admitted members
+instead of assuming universal connector admissibility. Establish
+unbounded necessary tail work with the retained original target.
 
-Acceptance criteria:
+Acceptance criteria for both directions:
 
-- Specify whether a connector is absent or is the full maximal even
-  run, preserving its endpoint bit and the original target.
-- Enforce b<=B as an explicit grammar guard; do not assert it universally
-  for all possible trajectories or all later connectors.
-- Prove greedy phase/tail/connector recognition complete for the stated
-  language, including success immediately after the connector.
-- Implement the proved finite 39B budget with explicit gap outcomes and
-  preserve the entire cycle-10 adaptive selector as fallback.
-- Exhibit a uniform new class or a precisely checked example outside
-  the previous public domain. An unproved raw gap is insufficient.
-- Redo frozen-base exclusions: the connector introduces 00, so the
-  earlier no-00 bank argument does not apply unchanged.
-- Do not infer universal coverage from removal of one language blocker.
+- Give exact language, original-target cutoff, and endpoint precision.
+- Prove an independent finite recognition bound and complete parsing.
+- Preserve all previous public successes through the existing fallback.
+- Prove new class-wide coverage and audit the frozen base before
+  asserting minimum tiers or strict public gains.
+- State the new residual grammar obstruction explicitly.
+- Keep completed cycle-11 files and receipts frozen; use new components.
 
-No cycle-11 implementation is part of the cycle-10 checkpoint. These
-are the concrete next tasks for a resumed or scheduled research run.
+The [next-cycle notes](NEXT_CYCLE12_NOTES.md) separate paper candidates
+and finite probes from completed cycle-11 results.
 
 ## 5. Next formal implementation milestone
 
@@ -151,13 +174,21 @@ The canonical full phase satisfies endpoint<n² and its setup edge
 strictly decreases the natural call rank. A four-scheme actual-reset
 interface is now internally well founded.
 
-The next focused bridge is original-target clipping within that actual
-phase. Construct the least positive crossing when it exists, otherwise
-retain the full endpoint. Prove that a crossing cannot occur during the
-increasing odd run and that the chosen even checkpoint is at most the
-first even value, hence below n². Preserve the full maximal-run guard
-even when the returned descent word is shorter. This remains distinct
-from a concrete Python refinement.
+Cycle 11 completes the mathematical original-target clipping bridge.
+For every positive N<=n, it selects the least positive crossing in the
+actual phase if one exists, otherwise the full endpoint. It proves
+that no odd step crosses N, that the selected even checkpoint is at
+most the first even value, and hence that it is below n². Full maximal
+guards survive clipping. For N=n, its setup belongs to the bounded
+call graph and decreases the natural rank.
+
+The next focused bridge is the executable closed formula
+j=bitlength(floor(x/N)). Prove its equality with the mathematical
+least-crossing specification, including strict equality boundaries,
+N=1, absence of a crossing within the available maximal even run,
+and the full guard retained after clipping. Distinguish a pointwise
+record for a fixed retained target from a certificate lifted to a
+dyadic class. Do not assert that all lifts share a first-crossing index.
 
 The broader implementation bridge remains distinct: identify the executable
 checker and compiler with those mathematical predicates. Quotient,
@@ -182,16 +213,18 @@ outside each completed theorem.
 
 ## 6. Coverage frontier after the next local extensions
 
-The explicit reset family is a useful stress test because it creates
-unbounded new expanding phases while the original target remains open.
-If the next grammar still excludes it, identify the exact obstruction
-and design a successor grammar around that obstruction. Do not repeatedly
+The explicit reset family remains a useful stress test. Even-j
+connectors obey the cap, but their endpoints still exceed the original
+input. The subfamily j congruent to 6 modulo 8 has an odd-run-one
+endpoint, giving an exact residual obstruction to the current grammar.
+If a successor grammar still excludes it, identify the next obstruction
+and prove the corresponding statement. Do not repeatedly
 add isolated successful inputs to a seed bank and mistake that for a
 uniform theorem.
 
-Candidate directions include a guarded even connector after an
-insufficient terminal ladder, recursive grammar substitution with exact
-target pullbacks, or a progress theorem for the residual language. Each
+Further directions include multiple guarded connectors, recursive
+grammar substitution with exact target pullbacks, or a progress theorem
+for the residual language. Each
 requires a separately proved finite recognition bound or an independently
 well-founded dependency rule. A grammar that simply follows an orbit
 until a useful pattern appears has an unresolved termination premise.
@@ -232,7 +265,11 @@ research branch. The user's authorization already covers these research
 checkpoints. Use the configured credential helper without inspecting or
 copying credentials into source artifacts. Do not force-push.
 
-An hourly continuation is configured. Before continuing, inspect the
-latest status and any active reservations to avoid duplicate work. Use an
+An hourly continuation is configured. A prior scheduled environment
+could not access the authenticated checkout; live Git access in this
+session works. Future workspace and credential handoff remains unverified.
+Do not infer a GitHub outage or promise persistence from that fact.
+Before continuing, inspect the latest status and any active reservations
+to avoid duplicate work. Use an
 isolated worktree for genuinely concurrent edits. Keep the report, plan,
 and status current so the next run starts from a concrete verified result.

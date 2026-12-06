@@ -1,0 +1,13 @@
+test_connector_cap_is_a_real_original_input_guard (collatz_ordinal.even_connector.test_connector.EvenConnectorTests.test_connector_cap_is_a_real_original_input_guard) ... ok
+test_earlier_success_and_no_connector_conservativity (collatz_ordinal.even_connector.test_connector.EvenConnectorTests.test_earlier_success_and_no_connector_conservativity) ... ok
+test_extended_programs_match_flat_affine_and_actual_guards (collatz_ordinal.even_connector.test_connector.EvenConnectorTests.test_extended_programs_match_flat_affine_and_actual_guards) ... ok
+test_malformed_programs_and_changed_guards_are_rejected (collatz_ordinal.even_connector.test_connector.EvenConnectorTests.test_malformed_programs_and_changed_guards_are_rejected) ... ok
+test_public_fallback_preserves_prior_adaptive_successes (collatz_ordinal.even_connector.test_connector.EvenConnectorTests.test_public_fallback_preserves_prior_adaptive_successes) ... ok
+test_reset_connectors_remaining_gaps_and_natural_budget (collatz_ordinal.even_connector.test_connector.EvenConnectorTests.test_reset_connectors_remaining_gaps_and_natural_budget) ... ok
+test_terminal_connector_requires_the_extra_endpoint_bit (collatz_ordinal.even_connector.test_connector.EvenConnectorTests.test_terminal_connector_requires_the_extra_endpoint_bit) ... ok
+test_three_entire_new_cylinders_and_exact_named_tiers (collatz_ordinal.even_connector.test_connector.EvenConnectorTests.test_three_entire_new_cylinders_and_exact_named_tiers) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.046s
+
+OK

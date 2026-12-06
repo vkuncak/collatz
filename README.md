@@ -1,10 +1,10 @@
-# Collatz and ordinals: verified research through cycle 10
+# Collatz and ordinals: verified research through cycle 11
 
 The current [research report](Collatz_Ordinal_Research_Report.md) consolidates
-all ten completed cycles. The [revised plan](Collatz_Ordinal_Revised_Plan.md)
-sets the next proof obligations. The [cycle-10 checkpoint](CHECKPOINT_CYCLE10.md)
-records adaptive burst coverage, exact density bounds for named subsets,
-and actual internal maximal phases; the
+all eleven completed cycles. The [revised plan](Collatz_Ordinal_Revised_Plan.md)
+sets the next proof obligations. The [cycle-11 checkpoint](CHECKPOINT_CYCLE11.md)
+records guarded even connectors, strict new complete classes, exact subset
+densities, and actual retained-target phase clipping; the
 [research status](RESEARCH_STATUS.md) identifies active continuation work.
 
 **Universal Collatz termination remains unproved.** The project establishes
@@ -43,9 +43,18 @@ grammars, and internal formal interfaces. Coverage gaps remain explicit.
   with minimum bursts R, exact frozen tier M, and M+R<=2B-3. Exact density
   sums quantify strict gains beyond cap two and beyond fixed three.
 - Actual internal maximal odd/even phases, all guards and iterate identities,
-  and endpoint<n² are now kernel checked. Their actual setup edges decrease
-  the natural call rank; an actual-reset dependency interface is well founded.
-  Concrete Python refinement and original-target clipping remain separate.
+  and endpoint<n² are kernel checked. The least crossing of any retained
+  target N<=n is now constructed internally, with full guards and the same
+  endpoint bound. Original-target clipped setup decreases the natural rank.
+- A maximal even connector capped by original bit length, with complete
+  word bound K<39B and the full earlier adaptive selector as fallback.
+  Three new complete 27-bit cylinders have exact frozen tier four.
+- Exact density of a named strict new connector subset, approximately
+  2.664177719825044e-8, proved by combinatorial counting and infinite-tail
+  bounds. No density for the full public selector is asserted.
+- An independent closed clipping adapter using integer division and bit
+  length. Its formula has an arithmetic proof and finite execution checks;
+  equivalence with the internal Lean definition remains separate.
 
 ## Reproduce the Python evidence
 
@@ -63,10 +72,11 @@ python3 verify_cycle7.py
 python3 verify_cycle8.py
 python3 verify_cycle9.py
 python3 verify_cycle10.py
+python3 verify_cycle11.py
 ```
 
-The recorded suites contain 22, 22, 22, 25, 13, 14, 20, 12, 15, and 21 test groups,
-respectively: **186 in total**. Each driver records commands, logs,
+The recorded suites contain 22, 22, 22, 25, 13, 14, 20, 12, 15, 21, and
+29 test groups, respectively: **215 in total**. Each driver records commands, logs,
 source/result hashes, and exact experiment output. Newer drivers check
 preservation of their recorded prior source dependencies. Finite tests
 support implementations; uniform mathematical claims have separate proofs.
@@ -78,18 +88,26 @@ use the Git checkout for the complete current source collection.
 
 ## Use the current selectors
 
-```python
-from collatz_ordinal.multi_burst.parser import select_certificate, select_adaptive
+~~~python
+from collatz_ordinal.even_connector.parser import select_certificate
+from collatz_ordinal.multi_burst.parser import select_adaptive
+from collatz_ordinal.phase_clipping.clipping import clip_odd_even_phase
 
-fixed = select_certificate(10444635)  # Default: at most three bursts.
-adaptive = select_adaptive(10444635)  # Cap derived from original bit length.
-print(fixed.status, adaptive.status)  # certified certified
-```
+old = select_adaptive(77304607)
+new = select_certificate(77304607)
+print(old.status, new.status)  # coverage_gap certified
+clipped = clip_odd_even_phase(15, 4)  # Retained target 4 stays open.
+print(clipped)
+~~~
 
-Both return a certificate, terminal result, or explicit coverage gap.
-The adaptive accepted set is not proved to include the union of all
-possible generic fixed-cap languages. The current named subclass and
-its complete input-bound theorem are described in the component reports.
+The newest wrapper returns a certificate, terminal result, or explicit gap
+and retains the full earlier adaptive fallback. It permits at most two
+expanding-list/tail bursts with a maximal even connector of length at most
+the original input bit length. The earlier multi-burst APIs remain available.
+
+The clipping adapter is separate from the frozen hierarchy and from
+the connector parser, which retains its full maximal connector output.
+The complete arithmetic and formal scopes are in the component reports.
 
 ## Reproduce the Lean results
 
@@ -100,12 +118,13 @@ checkout are not vendored. Each formal directory contains its own report,
 build script, source manifest, audit, and verification receipt. For example:
 
 ```sh
-bash collatz_ordinal/formal_cycle10/build.sh /absolute/path/to/jech-formal /absolute/path/to/lake
+bash collatz_ordinal/formal_cycle11/build.sh /absolute/path/to/jech-formal /absolute/path/to/lake
 ```
 
 Use the documented build script for each cycle when replaying that cycle.
-The ten receipts record 92, 42, 21, 42, 22, 40, 31, 65, 15, and 55 audited public declarations:
-**425 total, comprising 344 theorems and 81 definitions**. The mathematical
+The eleven receipts record 92, 42, 21, 42, 22, 40, 31, 65, 15, 55, and
+39 audited public declarations: **464 total, comprising 378 theorems and
+86 definitions**. The mathematical
 objects are internal to V. The explicit SetTheory V hypothesis and the
 upstream bootstrap assumptions remain; the receipts report only propext,
 Classical.choice, and Quot.sound as kernel axioms.
@@ -128,9 +147,11 @@ coverage are not yet kernel checked. Read each theorem's formal scope.
 | `collatz_ordinal/call_height/`, `bounded_call_ranks/` | Exact full/capped call heights, generic cap theorem, symbolic edge checks, actual phase bound |
 | `collatz_ordinal/two_burst/`, `two_burst_arithmetic/` | Two-burst grammar, complete 14B parser, uniform strict gains, exact special-family tiers, remaining even-connector obstruction |
 | `collatz_ordinal/multi_burst/`, `multi_burst_arithmetic/`, `multi_burst_density/` | Finite/adaptive burst counts, exact named tiers, strict count hierarchy, exact subset densities |
+| `collatz_ordinal/even_connector/`, `even_connector_arithmetic/`, `even_connector_density/` | Guarded maximal connectors, complete 39B parser, strict whole-class gains, exact tiers and densities |
+| `collatz_ordinal/phase_clipping/` | Closed retained-target clipping with the complete maximal-run guard |
 | `collatz_ordinal/integration*` | Certificate-machine and selector integration with explicit gaps |
-| `collatz_ordinal/formal/`, `formal_cycle2/` through `formal_cycle10/` | Internal Lean sources, scope reports, audits, manifests, receipts |
-| `verification/`, `verification_cycle2/` through `verification_cycle10/` | Combined exact Python replay records |
+| `collatz_ordinal/formal/`, `formal_cycle2/` through `formal_cycle11/` | Internal Lean sources, scope reports, audits, manifests, receipts |
+| `verification/`, `verification_cycle2/` through `verification_cycle11/` | Combined exact Python replay records |
 
 The cycle-1, cycle-2, and cycle-3 reports and plans preserve historical
 claims and evidence. Later checkpoint reports record subsequent advances.

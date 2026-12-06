@@ -1,0 +1,71 @@
+ℹ [1573/1768] Replayed Jech.Chapter01.Audit
+info: Jech/Chapter01/Audit.lean:14:0: Jech.Chapter01.ordered_pair_eq_iff.{u} {V : Type u} [ConLeche.SetTheory V] {a b c d : V} :
+  ConLeche.SetTheory.kpair a b = ConLeche.SetTheory.kpair c d ↔ a = c ∧ b = d
+info: Jech/Chapter01/Audit.lean:15:0: Jech.Chapter01.Formula : Nat → Type
+info: Jech/Chapter01/Audit.lean:16:0: Jech.Foundations.replacement_for_functional_relation.{u} {V : Type u} [ConLeche.SetTheory V] :
+  Jech.Foundations.PartialReplacement
+info: Jech/Chapter01/Audit.lean:17:0: Jech.Chapter01.choice_function_exists.{u} {V : Type u} [ConLeche.SetTheory V] (A : V)
+  (hA : ∀ (x : V), ConLeche.SetTheory.Mem x A → ∃ y, ConLeche.SetTheory.Mem y x) :
+  ∃ f,
+    Jech.Chapter01.IsFunction f ∧
+      Jech.Chapter01.dom f = A ∧
+        ∀ (x : V), ConLeche.SetTheory.Mem x A → ConLeche.SetTheory.Mem (Jech.Chapter01.value f x) x
+info: Jech/Chapter01/Audit.lean:18:0: Jech.Chapter01.quotient_isPartition.{u} {V : Type u} [ConLeche.SetTheory V] {R A : V}
+  (hR : Jech.Chapter01.IsEquivalenceOn R A) : Jech.Chapter01.IsPartition (Jech.Chapter01.quotient R A) A
+info: Jech/Chapter01/Audit.lean:19:0: Jech.Chapter01.finiteSet_iff_tFinite.{u} {V : Type u} [ConLeche.SetTheory V] {S : V} :
+  Jech.Chapter01.FiniteSet S ↔ Jech.Chapter01.TFinite S
+info: Jech/Chapter01/Audit.lean:21:0: 'Jech.Chapter01.russell_no_set' does not depend on any axioms
+info: Jech/Chapter01/Audit.lean:22:0: 'Jech.Chapter01.ordered_pair_eq_iff' depends on axioms: [propext]
+info: Jech/Chapter01/Audit.lean:23:0: 'Jech.Foundations.replacement_for_functional_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:24:0: 'Jech.Chapter01.choice_function_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:25:0: 'Jech.Chapter01.quotient_isPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:26:0: 'Jech.Chapter01.omega_subset_has_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:27:0: 'Jech.Chapter01.finiteSet_tFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:28:0: 'Jech.Chapter01.infiniteSet_not_tFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:29:0: 'Jech.Chapter01.separation_from_replacement' depends on axioms: [propext]
+info: Jech/Chapter01/Audit.lean:30:0: 'Jech.Chapter01.union_of_weak_union' depends on axioms: [propext]
+info: Jech/Chapter01/Audit.lean:31:0: 'Jech.Chapter01.power_of_weak_power' does not depend on any axioms
+info: Jech/Chapter01/Audit.lean:32:0: 'Jech.Chapter01.replacement_of_weak_replacement' depends on axioms: [propext]
+info: Jech/Chapter01/Audit.lean:34:0: Jech audit passed: 304 public mathematical declarations; kernel axioms [propext,
+ Classical.choice,
+ Quot.sound]; 178 retain documented universe-bootstrap paths; zero universe paths survive the bootstrap cut. Report: verification/audit-report.json
+ℹ [1766/1768] Replayed Jech.Audit
+info: Jech/Audit.lean:16:0: Jech audit passed: 10254 public mathematical declarations; kernel axioms [propext,
+ Classical.choice,
+ Quot.sound]; 9254 retain documented universe-bootstrap paths; zero universe paths survive the bootstrap cut. Report: verification/overall-audit-report.json
+info: Jech/Audit.lean:18:0: Finite-fragment audit passed: 4 roots; no ConLeche or full-foundation dependencies in types or bodies. Report: verification/finite-fragment-audit.json
+info: Jech/Audit.lean:25:0: Representation audit passed for 8 roots with the documented bootstrap cuts. Excluded [Jech.Chapter05.InternalField,
+ Jech.Chapter05.FieldEmbedding,
+ Jech.Chapter05.FieldPolynomial,
+ Jech.Chapter05.FieldLaws,
+ Lean.Grind.Field,
+ Jech.Chapter03.finiteSequenceList,
+ Jech.Chapter04.naturalValue,
+ ConLeche.SetTheory.vnat,
+ Nat,
+ Int,
+ List,
+ Fin,
+ Quotient].
+info: Jech/Audit.lean:46:0: Representation audit passed for 47 roots with the documented bootstrap cuts. Excluded [Nat,
+ Int,
+ Rat,
+ List,
+ Fin,
+ Quotient,
+ ConLeche.SetTheory.vnat].
+info: Jech/Audit.lean:96:0: Representation audit passed for 28 roots with the documented bootstrap cuts. Excluded [Nat,
+ Int,
+ Rat,
+ List,
+ Fin,
+ Quotient,
+ ConLeche.SetTheory.vnat].
+info: Jech/Audit.lean:127:0: Representation audit passed for 5 roots with the documented bootstrap cuts. Excluded [Nat,
+ Int,
+ Rat,
+ List,
+ Fin,
+ Quotient,
+ ConLeche].
+Build completed successfully (1768 jobs).

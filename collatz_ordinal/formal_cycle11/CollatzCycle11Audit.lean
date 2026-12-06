@@ -1,0 +1,86 @@
+import CollatzClippedPhase
+import Jech.Foundations.AxiomAudit
+
+set_option warningAsError true
+
+#print axioms CollatzOrdinal.odd_shortcut_increases
+#print axioms CollatzOrdinal.guarded_odd_prefix_above_start
+#print axioms CollatzOrdinal.oddRun_prefix_above_start
+#print axioms CollatzOrdinal.oddRun_no_target_crossing
+#print axioms CollatzOrdinal.guarded_even_prefix_le_first
+#print axioms CollatzOrdinal.phase_target_crossing_in_even_run
+#print axioms CollatzOrdinal.phase_target_crossing_le_first_even
+#print axioms CollatzOrdinal.guarded_even_endpoint_le_prefix
+#print axioms CollatzOrdinal.maximalPhaseEndpoint_le_crossing
+#print axioms CollatzOrdinal.maximalPhase_no_earlier_one
+#print axioms CollatzOrdinal.phaseCrossingTimes
+#print axioms CollatzOrdinal.mem_phaseCrossingTimes
+#print axioms CollatzOrdinal.phaseCrossingTimes_least_exists
+#print axioms CollatzOrdinal.clippedPhaseLength
+#print axioms CollatzOrdinal.clippedPhaseEndpoint
+#print axioms CollatzOrdinal.clippedPhaseLength_least
+#print axioms CollatzOrdinal.clippedPhaseLength_eq_full_of_no_crossing
+#print axioms CollatzOrdinal.clippedPhaseLength_bounds
+#print axioms CollatzOrdinal.clippedPhaseEndpoint_positive
+#print axioms CollatzOrdinal.clippedPhase_advance
+#print axioms CollatzOrdinal.clippedPhase_hits_of_crossing
+#print axioms CollatzOrdinal.clippedPhase_no_earlier_crossing
+#print axioms CollatzOrdinal.clippedPhase_even_run_position
+#print axioms CollatzOrdinal.clippedPhaseEndpoint_le_first_even
+#print axioms CollatzOrdinal.maximalPhaseEndpoint_le_clipped
+#print axioms CollatzOrdinal.clippedPhase_success_iff_full_phase
+#print axioms CollatzOrdinal.maximalPhase_first_even_lt_square
+#print axioms CollatzOrdinal.clippedPhaseEndpoint_lt_square
+#print axioms CollatzOrdinal.clippedPhase_full_guards_retained
+#print axioms CollatzOrdinal.clippedPhase_no_earlier_one
+#print axioms CollatzOrdinal.clippedPhaseGraph
+#print axioms CollatzOrdinal.clippedPhaseGraph_isFunctionFrom
+#print axioms CollatzOrdinal.clippedPhaseGraph_value
+#print axioms CollatzOrdinal.clippedPhase_setup_isBoundedCallDependency
+#print axioms CollatzOrdinal.clippedPhase_setup_rank_decreases
+#print axioms CollatzOrdinal.ClippedPhaseCallDependency
+#print axioms CollatzOrdinal.clippedPhaseCallDependency_subrelation
+#print axioms CollatzOrdinal.clippedPhaseCallDependency_rank_decreases
+#print axioms CollatzOrdinal.clippedPhaseCallDependency_wellFounded
+
+#audit_set_representations [
+  CollatzOrdinal.odd_shortcut_increases,
+  CollatzOrdinal.guarded_odd_prefix_above_start,
+  CollatzOrdinal.oddRun_prefix_above_start,
+  CollatzOrdinal.oddRun_no_target_crossing,
+  CollatzOrdinal.guarded_even_prefix_le_first,
+  CollatzOrdinal.phase_target_crossing_in_even_run,
+  CollatzOrdinal.phase_target_crossing_le_first_even,
+  CollatzOrdinal.guarded_even_endpoint_le_prefix,
+  CollatzOrdinal.maximalPhaseEndpoint_le_crossing,
+  CollatzOrdinal.maximalPhase_no_earlier_one,
+  CollatzOrdinal.phaseCrossingTimes,
+  CollatzOrdinal.mem_phaseCrossingTimes,
+  CollatzOrdinal.phaseCrossingTimes_least_exists,
+  CollatzOrdinal.clippedPhaseLength,
+  CollatzOrdinal.clippedPhaseEndpoint,
+  CollatzOrdinal.clippedPhaseLength_least,
+  CollatzOrdinal.clippedPhaseLength_eq_full_of_no_crossing,
+  CollatzOrdinal.clippedPhaseLength_bounds,
+  CollatzOrdinal.clippedPhaseEndpoint_positive,
+  CollatzOrdinal.clippedPhase_advance,
+  CollatzOrdinal.clippedPhase_hits_of_crossing,
+  CollatzOrdinal.clippedPhase_no_earlier_crossing,
+  CollatzOrdinal.clippedPhase_even_run_position,
+  CollatzOrdinal.clippedPhaseEndpoint_le_first_even,
+  CollatzOrdinal.maximalPhaseEndpoint_le_clipped,
+  CollatzOrdinal.clippedPhase_success_iff_full_phase,
+  CollatzOrdinal.maximalPhase_first_even_lt_square,
+  CollatzOrdinal.clippedPhaseEndpoint_lt_square,
+  CollatzOrdinal.clippedPhase_full_guards_retained,
+  CollatzOrdinal.clippedPhase_no_earlier_one,
+  CollatzOrdinal.clippedPhaseGraph,
+  CollatzOrdinal.clippedPhaseGraph_isFunctionFrom,
+  CollatzOrdinal.clippedPhaseGraph_value,
+  CollatzOrdinal.clippedPhase_setup_isBoundedCallDependency,
+  CollatzOrdinal.clippedPhase_setup_rank_decreases,
+  CollatzOrdinal.ClippedPhaseCallDependency,
+  CollatzOrdinal.clippedPhaseCallDependency_subrelation,
+  CollatzOrdinal.clippedPhaseCallDependency_rank_decreases,
+  CollatzOrdinal.clippedPhaseCallDependency_wellFounded
+] excluding [Nat, Int, Rat, List, Fin, Quotient, ConLeche.SetTheory.vnat]

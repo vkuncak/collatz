@@ -1,0 +1,3 @@
+'CollatzOrdinal.callRankTarget_eq_omega_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.setup_call_rank_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.source_call_rank_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]

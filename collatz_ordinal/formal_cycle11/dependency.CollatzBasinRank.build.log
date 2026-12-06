@@ -1,0 +1,7 @@
+'CollatzOrdinal.basin_wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.hittingTimeGraph_isRankFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.basin_rank_eq_hittingTimeGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.ordinary_basin_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.ordinary_basin_rank_power_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.ordinaryBasinHeight_eq_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzOrdinal.ordinaryBasinRank_successor' depends on axioms: [propext, Classical.choice, Quot.sound]

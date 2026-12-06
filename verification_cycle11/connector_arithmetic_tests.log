@@ -1,0 +1,14 @@
+test_connector_cap_is_a_real_guard_not_a_universal_assumption (collatz_ordinal.even_connector_arithmetic.test_arithmetic.ConnectorArithmeticTests.test_connector_cap_is_a_real_guard_not_a_universal_assumption) ... ok
+test_even_reset_connector_and_uniform_remaining_one_run_gap (collatz_ordinal.even_connector_arithmetic.test_arithmetic.ConnectorArithmeticTests.test_even_reset_connector_and_uniform_remaining_one_run_gap) ... ok
+test_flat_and_compressed_programs_agree_with_full_guards (collatz_ordinal.even_connector_arithmetic.test_arithmetic.ConnectorArithmeticTests.test_flat_and_compressed_programs_agree_with_full_guards) ... ok
+test_general_preliminary_lists_inherit_exact_tier_proof (collatz_ordinal.even_connector_arithmetic.test_arithmetic.ConnectorArithmeticTests.test_general_preliminary_lists_inherit_exact_tier_proof) ... ok
+test_invalid_and_tampered_records_are_rejected (collatz_ordinal.even_connector_arithmetic.test_arithmetic.ConnectorArithmeticTests.test_invalid_and_tampered_records_are_rejected) ... ok
+test_maximal_even_endpoint_requires_an_extra_residue_bit (collatz_ordinal.even_connector_arithmetic.test_arithmetic.ConnectorArithmeticTests.test_maximal_even_endpoint_requires_an_extra_residue_bit) ... ok
+test_new_single_zero_block_bank_and_pump_exclusion (collatz_ordinal.even_connector_arithmetic.test_arithmetic.ConnectorArithmeticTests.test_new_single_zero_block_bank_and_pump_exclusion) ... ok
+test_three_whole_new_cylinders_and_exact_special_tier (collatz_ordinal.even_connector_arithmetic.test_arithmetic.ConnectorArithmeticTests.test_three_whole_new_cylinders_and_exact_special_tier) ... ok
+test_uniform_closed_endpoint_and_unbounded_final_tail_work (collatz_ordinal.even_connector_arithmetic.test_arithmetic.ConnectorArithmeticTests.test_uniform_closed_endpoint_and_unbounded_final_tail_work) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.059s
+
+OK

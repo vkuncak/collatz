@@ -1,0 +1,878 @@
+{
+  "scope": "Named-family proofs, exact finite implementation checks, and precisely scoped raw obstructions; no universal Collatz coverage.",
+  "fixed_class_lift_audits": 9,
+  "fixed_class_records": [
+    {
+      "first_prefix": [],
+      "second_prefix": [
+        2,
+        2
+      ],
+      "lift": 0,
+      "input": 77304607,
+      "certificate": {
+        "depth": 27,
+        "residue": 77304607,
+        "word": "111110100110110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 360830051,
+        "least": 77304607,
+        "lower_bound": 72
+      },
+      "full_endpoint": 74380114,
+      "first_tail_endpoint": 220136950,
+      "connector_endpoint": 110068475,
+      "minimum_frozen_tier": 4,
+      "tier3_status": "coverage_gap",
+      "tier4_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "certified",
+      "maximal_parser_steps": 27,
+      "maximal_parser_endpoint": 74380114,
+      "bank_exclusion": {
+        "single_00_position_one_based": 8,
+        "prefix_ending_00_steps": 9,
+        "prefix_ending_00_multiplier": 729,
+        "prefix_ending_00_denominator": 512,
+        "compatible_odd_bank_words": []
+      }
+    },
+    {
+      "first_prefix": [],
+      "second_prefix": [
+        2,
+        2
+      ],
+      "lift": 1,
+      "input": 211522335,
+      "certificate": {
+        "depth": 27,
+        "residue": 77304607,
+        "word": "111110100110110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 360830051,
+        "least": 77304607,
+        "lower_bound": 72
+      },
+      "full_endpoint": 203520277,
+      "first_tail_endpoint": 602342902,
+      "connector_endpoint": 301171451,
+      "minimum_frozen_tier": 4,
+      "tier3_status": "coverage_gap",
+      "tier4_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "certified",
+      "maximal_parser_steps": 29,
+      "maximal_parser_endpoint": 152640208,
+      "bank_exclusion": {
+        "single_00_position_one_based": 8,
+        "prefix_ending_00_steps": 9,
+        "prefix_ending_00_multiplier": 729,
+        "prefix_ending_00_denominator": 512,
+        "compatible_odd_bank_words": []
+      }
+    },
+    {
+      "first_prefix": [],
+      "second_prefix": [
+        2,
+        2
+      ],
+      "lift": 3,
+      "input": 479957791,
+      "certificate": {
+        "depth": 27,
+        "residue": 77304607,
+        "word": "111110100110110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 360830051,
+        "least": 77304607,
+        "lower_bound": 72
+      },
+      "full_endpoint": 461800603,
+      "first_tail_endpoint": 1366754806,
+      "connector_endpoint": 683377403,
+      "minimum_frozen_tier": 4,
+      "tier3_status": "coverage_gap",
+      "tier4_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "certified",
+      "maximal_parser_steps": 27,
+      "maximal_parser_endpoint": 461800603,
+      "bank_exclusion": {
+        "single_00_position_one_based": 8,
+        "prefix_ending_00_steps": 9,
+        "prefix_ending_00_multiplier": 729,
+        "prefix_ending_00_denominator": 512,
+        "compatible_odd_bank_words": []
+      }
+    },
+    {
+      "first_prefix": [
+        2
+      ],
+      "second_prefix": [
+        2
+      ],
+      "lift": 0,
+      "input": 112449563,
+      "certificate": {
+        "depth": 27,
+        "residue": 112449563,
+        "word": "110111110100110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 368467055,
+        "least": 112449563,
+        "lower_bound": 73
+      },
+      "full_endpoint": 108195508,
+      "first_tail_endpoint": 360244918,
+      "connector_endpoint": 180122459,
+      "minimum_frozen_tier": 4,
+      "tier3_status": "coverage_gap",
+      "tier4_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "certified",
+      "maximal_parser_steps": 27,
+      "maximal_parser_endpoint": 108195508,
+      "bank_exclusion": {
+        "single_00_position_one_based": 11,
+        "prefix_ending_00_steps": 12,
+        "prefix_ending_00_multiplier": 6561,
+        "prefix_ending_00_denominator": 4096,
+        "compatible_odd_bank_words": []
+      }
+    },
+    {
+      "first_prefix": [
+        2
+      ],
+      "second_prefix": [
+        2
+      ],
+      "lift": 1,
+      "input": 246667291,
+      "certificate": {
+        "depth": 27,
+        "residue": 112449563,
+        "word": "110111110100110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 368467055,
+        "least": 112449563,
+        "lower_bound": 73
+      },
+      "full_endpoint": 237335671,
+      "first_tail_endpoint": 790226614,
+      "connector_endpoint": 395113307,
+      "minimum_frozen_tier": 4,
+      "tier3_status": "coverage_gap",
+      "tier4_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "certified",
+      "maximal_parser_steps": 27,
+      "maximal_parser_endpoint": 237335671,
+      "bank_exclusion": {
+        "single_00_position_one_based": 11,
+        "prefix_ending_00_steps": 12,
+        "prefix_ending_00_multiplier": 6561,
+        "prefix_ending_00_denominator": 4096,
+        "compatible_odd_bank_words": []
+      }
+    },
+    {
+      "first_prefix": [
+        2
+      ],
+      "second_prefix": [
+        2
+      ],
+      "lift": 3,
+      "input": 515102747,
+      "certificate": {
+        "depth": 27,
+        "residue": 112449563,
+        "word": "110111110100110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 368467055,
+        "least": 112449563,
+        "lower_bound": 73
+      },
+      "full_endpoint": 495615997,
+      "first_tail_endpoint": 1650190006,
+      "connector_endpoint": 825095003,
+      "minimum_frozen_tier": 4,
+      "tier3_status": "coverage_gap",
+      "tier4_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "certified",
+      "maximal_parser_steps": 29,
+      "maximal_parser_endpoint": 371711998,
+      "bank_exclusion": {
+        "single_00_position_one_based": 11,
+        "prefix_ending_00_steps": 12,
+        "prefix_ending_00_multiplier": 6561,
+        "prefix_ending_00_denominator": 4096,
+        "compatible_odd_bank_words": []
+      }
+    },
+    {
+      "first_prefix": [
+        2,
+        2
+      ],
+      "second_prefix": [],
+      "lift": 0,
+      "input": 128776443,
+      "certificate": {
+        "depth": 27,
+        "residue": 128776443,
+        "word": "110110111110100111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 375255503,
+        "least": 128776443,
+        "lower_bound": 74
+      },
+      "full_endpoint": 123904729,
+      "first_tail_endpoint": 464118670,
+      "connector_endpoint": 232059335,
+      "minimum_frozen_tier": 4,
+      "tier3_status": "coverage_gap",
+      "tier4_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "certified",
+      "maximal_parser_steps": 29,
+      "maximal_parser_endpoint": 92928547,
+      "bank_exclusion": {
+        "single_00_position_one_based": 14,
+        "prefix_ending_00_steps": 15,
+        "prefix_ending_00_multiplier": 59049,
+        "prefix_ending_00_denominator": 32768,
+        "compatible_odd_bank_words": []
+      }
+    },
+    {
+      "first_prefix": [
+        2,
+        2
+      ],
+      "second_prefix": [],
+      "lift": 1,
+      "input": 262994171,
+      "certificate": {
+        "depth": 27,
+        "residue": 128776443,
+        "word": "110110111110100111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 375255503,
+        "least": 128776443,
+        "lower_bound": 74
+      },
+      "full_endpoint": 253044892,
+      "first_tail_endpoint": 947848078,
+      "connector_endpoint": 473924039,
+      "minimum_frozen_tier": 4,
+      "tier3_status": "coverage_gap",
+      "tier4_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "certified",
+      "maximal_parser_steps": 27,
+      "maximal_parser_endpoint": 253044892,
+      "bank_exclusion": {
+        "single_00_position_one_based": 14,
+        "prefix_ending_00_steps": 15,
+        "prefix_ending_00_multiplier": 59049,
+        "prefix_ending_00_denominator": 32768,
+        "compatible_odd_bank_words": []
+      }
+    },
+    {
+      "first_prefix": [
+        2,
+        2
+      ],
+      "second_prefix": [],
+      "lift": 3,
+      "input": 531429627,
+      "certificate": {
+        "depth": 27,
+        "residue": 128776443,
+        "word": "110110111110100111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 375255503,
+        "least": 128776443,
+        "lower_bound": 74
+      },
+      "full_endpoint": 511325218,
+      "first_tail_endpoint": 1915306894,
+      "connector_endpoint": 957653447,
+      "minimum_frozen_tier": 4,
+      "tier3_status": "coverage_gap",
+      "tier4_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "certified",
+      "maximal_parser_steps": 27,
+      "maximal_parser_endpoint": 511325218,
+      "bank_exclusion": {
+        "single_00_position_one_based": 14,
+        "prefix_ending_00_steps": 15,
+        "prefix_ending_00_multiplier": 59049,
+        "prefix_ending_00_denominator": 32768,
+        "compatible_odd_bank_words": []
+      }
+    }
+  ],
+  "uniform_parameters": [
+    [
+      0,
+      0,
+      3
+    ],
+    [
+      1,
+      0,
+      4
+    ],
+    [
+      0,
+      2,
+      5
+    ],
+    [
+      2,
+      0,
+      5
+    ],
+    [
+      3,
+      2,
+      8
+    ],
+    [
+      4,
+      4,
+      11
+    ],
+    [
+      12,
+      0,
+      15
+    ]
+  ],
+  "uniform_lift_audits": 14,
+  "uniform_records": [
+    {
+      "t": 0,
+      "s": 0,
+      "h": 3,
+      "lift": 0,
+      "input": 11987743,
+      "certificate_depth": 25,
+      "full_endpoint": 5126329,
+      "after_h_final_pairs": 12151297,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 2,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "certified",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 0,
+      "s": 0,
+      "h": 3,
+      "lift": 1,
+      "input": 45542175,
+      "certificate_depth": 25,
+      "full_endpoint": 19475236,
+      "after_h_final_pairs": 46163521,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 2,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "certified",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 1,
+      "s": 0,
+      "h": 4,
+      "lift": 0,
+      "input": 5654517787,
+      "certificate_depth": 33,
+      "full_endpoint": 2295254314,
+      "after_h_final_pairs": 7254137089,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 3,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "certified",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 1,
+      "s": 0,
+      "h": 4,
+      "lift": 1,
+      "input": 14244452379,
+      "certificate_depth": 33,
+      "full_endpoint": 5782038715,
+      "after_h_final_pairs": 18274097665,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 3,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "certified",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 0,
+      "s": 2,
+      "h": 5,
+      "lift": 0,
+      "input": 2092805100319,
+      "certificate_depth": 41,
+      "full_endpoint": 806362515181,
+      "after_h_final_pairs": 3398005002241,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 4,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 0,
+      "s": 2,
+      "h": 5,
+      "lift": 1,
+      "input": 4291828355871,
+      "certificate_depth": 41,
+      "full_endpoint": 1653651124624,
+      "after_h_final_pairs": 6968472228865,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 4,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 2,
+      "s": 0,
+      "h": 5,
+      "lift": 0,
+      "input": 1030254819579,
+      "certificate_depth": 41,
+      "full_endpoint": 396959500657,
+      "after_h_final_pairs": 1672784068609,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 4,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 2,
+      "s": 0,
+      "h": 5,
+      "lift": 1,
+      "input": 3229278075131,
+      "certificate_depth": 41,
+      "full_endpoint": 1244248110100,
+      "after_h_final_pairs": 5243251295233,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 4,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 3,
+      "s": 2,
+      "h": 8,
+      "lift": 0,
+      "input": 6374343209905784827,
+      "certificate_depth": 65,
+      "full_endpoint": 2100563979138604963,
+      "after_h_final_pairs": 20981948016587046913,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 7,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 3,
+      "s": 2,
+      "h": 8,
+      "lift": 1,
+      "input": 43267831357324888059,
+      "certificate_depth": 65,
+      "full_endpoint": 14258229438195533764,
+      "after_h_final_pairs": 142421479113181298689,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 7,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 4,
+      "s": 4,
+      "h": 11,
+      "lift": 0,
+      "input": 569863592190132128387317755,
+      "certificate_depth": 89,
+      "full_endpoint": 160609158578922459226715116,
+      "after_h_final_pairs": 3802738043908216263467335681,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 10,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 4,
+      "s": 4,
+      "h": 11,
+      "lift": 1,
+      "input": 1188833611832822265836879867,
+      "certificate_depth": 89,
+      "full_endpoint": 335058369588042638297885623,
+      "after_h_final_pairs": 7933166578020545591985045505,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 10,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 12,
+      "s": 0,
+      "h": 15,
+      "lift": 0,
+      "input": 662957520172104955882588701454237691,
+      "certificate_depth": 121,
+      "full_endpoint": 151687687313332457831100031274672812,
+      "after_h_final_pairs": 11350928266115269461985392441899876353,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 14,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_raw_status": "recognized"
+    },
+    {
+      "t": 12,
+      "s": 0,
+      "h": 15,
+      "lift": 1,
+      "input": 3321413511741936701690202822014926843,
+      "certificate_depth": 121,
+      "full_endpoint": 759954475026690166950784023893534119,
+      "after_h_final_pairs": 56868087874018609817779107220187774977,
+      "after_h_final_pairs_above_original": true,
+      "minimum_frozen_tier": 14,
+      "lower_tier_status": "coverage_gap",
+      "minimum_tier_status": "certified",
+      "previous_public_status": "coverage_gap",
+      "new_raw_status": "recognized"
+    }
+  ],
+  "fresh_catalog_audit": {
+    "bank_size": 58,
+    "odd_bank_size": 36,
+    "odd_bank_words_end_00": true,
+    "odd_bank_words_contract": true,
+    "bank_avoids_four_pairs": true,
+    "pure_odd_even_bank_words": [
+      "100"
+    ],
+    "seed_separated_multi_zero_blocks": 5,
+    "all_pumped_words_have_at_least_two_separated_multi_zero_blocks": true,
+    "all_pumped_words_avoid_four_pairs": true
+  },
+  "three_cylinder_strict_gain_density": {
+    "numerator": 3,
+    "denominator": 134217728,
+    "rounded_decimal_50_digits": "2.2351741790771484375E-8"
+  },
+  "uniform_strict_gain_density": {
+    "numerator": 383,
+    "denominator": 270552740659200,
+    "rounded_decimal_50_digits": "1.4156204777923261137155684538204908781982116059580E-12"
+  },
+  "density_scope": "The two displayed subfamilies are disjoint, but both lie inside the broader exact-cutoff density counted by even_connector_density.",
+  "immediate_connector_control": {
+    "certificate": {
+      "depth": 8,
+      "residue": 7,
+      "word": "1110100",
+      "steps": 7,
+      "odd_steps": 4,
+      "offset": 73,
+      "least": 7,
+      "lower_bound": 2
+    },
+    "replay": {
+      "original_target": 7,
+      "bursts": [
+        {
+          "start": 7,
+          "phase_lengths": [
+            3
+          ],
+          "tail_entry": 13,
+          "tail_pairs": 1,
+          "maximal_tail_pairs": 1,
+          "endpoint": 10,
+          "below_original_target": false
+        }
+      ],
+      "connector": {
+        "before": 10,
+        "length": 1,
+        "endpoint": 5,
+        "below_original_target": true
+      },
+      "endpoint": 5,
+      "input_bit_length": 3,
+      "phase_bits": 4,
+      "tail_pairs": 1,
+      "full_word_length": 7,
+      "precise_length_bound": 43,
+      "complete_length_budget": 117
+    },
+    "excluded_missing_endpoint_bit_lift": 135
+  },
+  "reset_audits": 8,
+  "reset_records": [
+    {
+      "j": 2,
+      "original_start": 1819,
+      "first_phase_lengths": [
+        2,
+        11
+      ],
+      "first_tail_pairs": 1,
+      "first_tail_endpoint": 66430,
+      "connector_length": 1,
+      "connector_endpoint": 33215,
+      "connector_within_original_bit_budget": true,
+      "connector_endpoint_above_original": true,
+      "next_odd_run": 6,
+      "raw_status_proved": "not_decided_by_this_lemma",
+      "finite_new_raw_status": "coverage_gap",
+      "finite_new_raw_reason": "an extra even step occurs before the required alternating tail",
+      "previous_public_status": "certified",
+      "new_public_status": "certified"
+    },
+    {
+      "j": 4,
+      "original_start": 7456539,
+      "first_phase_lengths": [
+        2,
+        23
+      ],
+      "first_tail_pairs": 1,
+      "first_tail_endpoint": 35303692060,
+      "connector_length": 2,
+      "connector_endpoint": 8825923015,
+      "connector_within_original_bit_budget": true,
+      "connector_endpoint_above_original": true,
+      "next_odd_run": 3,
+      "raw_status_proved": "not_decided_by_this_lemma",
+      "finite_new_raw_status": "coverage_gap",
+      "finite_new_raw_reason": "the second maximal tail still lies above the original target",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "coverage_gap"
+    },
+    {
+      "j": 6,
+      "original_start": 30541989659,
+      "first_phase_lengths": [
+        2,
+        35
+      ],
+      "first_tail_pairs": 1,
+      "first_tail_endpoint": 18761829412124890,
+      "connector_length": 1,
+      "connector_endpoint": 9380914706062445,
+      "connector_within_original_bit_budget": true,
+      "connector_endpoint_above_original": true,
+      "next_odd_run": 1,
+      "raw_status_proved": "coverage_gap_second_run_one",
+      "finite_new_raw_status": "coverage_gap",
+      "finite_new_raw_reason": "the first tail or connector endpoint cannot begin the next expanding burst",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "coverage_gap"
+    },
+    {
+      "j": 8,
+      "original_start": 125099989649179,
+      "first_phase_lengths": [
+        2,
+        47
+      ],
+      "first_tail_pairs": 1,
+      "first_tail_endpoint": 9970805384609063732920,
+      "connector_length": 3,
+      "connector_endpoint": 1246350673076132966615,
+      "connector_within_original_bit_budget": true,
+      "connector_endpoint_above_original": true,
+      "next_odd_run": 3,
+      "raw_status_proved": "not_decided_by_this_lemma",
+      "finite_new_raw_status": "coverage_gap",
+      "finite_new_raw_reason": "an extra even step occurs before the required alternating tail",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "coverage_gap"
+    },
+    {
+      "j": 10,
+      "original_start": 512409557603043099,
+      "first_phase_lengths": [
+        2,
+        59
+      ],
+      "first_tail_pairs": 1,
+      "first_tail_endpoint": 5298894784402025439286804150,
+      "connector_length": 1,
+      "connector_endpoint": 2649447392201012719643402075,
+      "connector_within_original_bit_budget": true,
+      "connector_endpoint_above_original": true,
+      "next_odd_run": 2,
+      "raw_status_proved": "not_decided_by_this_lemma",
+      "finite_new_raw_status": "coverage_gap",
+      "finite_new_raw_reason": "the second maximal tail still lies above the original target",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "coverage_gap"
+    },
+    {
+      "j": 14,
+      "original_start": 8596805828370696353466139,
+      "first_phase_lengths": [
+        2,
+        83
+      ],
+      "first_tail_pairs": 1,
+      "first_tail_endpoint": 1496564397820252473575342503339630888210,
+      "connector_length": 1,
+      "connector_endpoint": 748282198910126236787671251669815444105,
+      "connector_within_original_bit_budget": true,
+      "connector_endpoint_above_original": true,
+      "next_odd_run": 1,
+      "raw_status_proved": "coverage_gap_second_run_one",
+      "finite_new_raw_status": "coverage_gap",
+      "finite_new_raw_reason": "the first tail or connector endpoint cannot begin the next expanding burst",
+      "previous_public_status": "coverage_gap",
+      "new_public_status": "coverage_gap"
+    },
+    {
+      "j": 22,
+      "original_start": 2419785720326673517961774986181462837019,
+      "first_phase_lengths": [
+        2,
+        131
+      ],
+      "first_tail_pairs": 1,
+      "first_tail_endpoint": 119375618849603154611648837721801751489991892371792891229606730,
+      "connector_length": 1,
+      "connector_endpoint": 59687809424801577305824418860900875744995946185896445614803365,
+      "connector_within_original_bit_budget": true,
+      "connector_endpoint_above_original": true,
+      "next_odd_run": 1,
+      "raw_status_proved": "coverage_gap_second_run_one",
+      "finite_new_raw_status": "coverage_gap",
+      "finite_new_raw_reason": "the first tail or connector endpoint cannot begin the next expanding burst",
+      "public_status": "not_evaluated_in_this_bounded_audit"
+    },
+    {
+      "j": 30,
+      "original_start": 681109129273728381492598678733470748274995165414934299,
+      "first_phase_lengths": [
+        2,
+        179
+      ],
+      "first_tail_pairs": 1,
+      "first_tail_endpoint": 9522168505733299042411215965076945218803100175299399590500195718119642167879129752450,
+      "connector_length": 1,
+      "connector_endpoint": 4761084252866649521205607982538472609401550087649699795250097859059821083939564876225,
+      "connector_within_original_bit_budget": true,
+      "connector_endpoint_above_original": true,
+      "next_odd_run": 1,
+      "raw_status_proved": "coverage_gap_second_run_one",
+      "finite_new_raw_status": "coverage_gap",
+      "finite_new_raw_reason": "the first tail or connector endpoint cannot begin the next expanding burst",
+      "public_status": "not_evaluated_in_this_bounded_audit"
+    }
+  ],
+  "connector_cap_exceptions": [
+    {
+      "a": 5,
+      "k": 243,
+      "original_start": 620456582418746760457234787640860274419527952812288687625694358752963871,
+      "original_bit_length": 239,
+      "phase_odd_run": 5,
+      "first_tail_pairs": 1,
+      "first_tail_endpoint": 1766847064778384329583297500742918515827483896875618958121606201292619776,
+      "connector_length": 240,
+      "maximal_connector_endpoint": 1,
+      "connector_exceeds_original_bit_budget": true,
+      "full_descent_steps": 248,
+      "scope": "raw connector-cap exclusion; old interrupted-family fallback accepts",
+      "new_raw_status": "coverage_gap",
+      "previous_public_status": "certified",
+      "new_public_status": "certified"
+    },
+    {
+      "a": 6,
+      "k": 729,
+      "original_start": 82641469299188806495081374440373197647227549318015986090415054218204117578014039320519401437446145316020788016410688514403242340839605404960264928058145656521065820692681221635413101344093747496259931873180342909651135,
+      "original_bit_length": 724,
+      "phase_odd_run": 6,
+      "first_tail_pairs": 1,
+      "first_tail_endpoint": 353001744838527187118638605275578482918919238981447190585425241357836728795149812488234240124403749621362233187285499572265412108234798868453319136060868263303849511435339515071579009061587940965469669934854316295716864,
+      "connector_length": 726,
+      "maximal_connector_endpoint": 1,
+      "connector_exceeds_original_bit_budget": true,
+      "full_descent_steps": 735,
+      "scope": "raw connector-cap exclusion; old interrupted-family fallback accepts",
+      "new_raw_status": "coverage_gap",
+      "previous_public_status": "certified",
+      "new_public_status": "certified"
+    },
+    {
+      "a": 7,
+      "k": 2187,
+      "original_start": 439380166423212280391737939724729264400930374958672034306582938147341504807670011888850587589481550956512830174128038931899096233532027318093678366165322770352557132437840005365034654941692096961247968293134088272254937851337100697004137205860903989639230824602233334950320920644840311950911090321565833092488226723487323860156125702894686328520815596806241239715424163054423284955673933699617337694656667319390410342136130358816324815262439990306668934848400124544115859941295116889119365382322590452363782700160907237758161251383793995919972338752604030586559659040689261780559950183617159361990414922682519850552146701958666010708343414709448594052952191,
+      "original_bit_length": 2182,
+      "phase_odd_run": 7,
+      "first_tail_pairs": 1,
+      "first_tail_endpoint": 2815208273342476339502141232943309280990726748148288297935049469906941028362424753908934282397059038892266287863724671320498017957230108626965452891026057320588991548754558862499992549875431492346433515596926516752211569572873747727582172077786514722678704531460207920516655820655075475302663733984173272382632085481250324068832364000675817384204171026021239036887595638476632004486500663089052102162736713166523908451909327425970612414977410914455131720254251188607367340893395763583507965110760269490194119429448937877862593721024484772686463393120932660818767502896447506388919758940148615794940539363007824940891244640186335640876407367098332251544354816,
+      "connector_length": 2184,
+      "maximal_connector_endpoint": 1,
+      "connector_exceeds_original_bit_budget": true,
+      "full_descent_steps": 2194,
+      "scope": "raw connector-cap exclusion; old interrupted-family fallback accepts",
+      "new_raw_status": "coverage_gap",
+      "previous_public_status": "certified",
+      "new_public_status": "certified"
+    }
+  ],
+  "reproduction": "python -m collatz_ordinal.even_connector_arithmetic.experiments"
+}

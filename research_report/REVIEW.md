@@ -1,3 +1,74 @@
+# Five-round arithmetic and approximation review
+
+Date: 6 December 2026. Starting unmerged commit: `b20286b1cd877aade9d7944b9287964e57697125`.
+Supporting research snapshot: `82747425c59ef01e9f4b9f083c48d2807825104b`.
+The branch remains `research/arithmetic-reductions`; no merge is performed.
+
+## Established results and editorial allocation
+
+Five dependent research rounds were completed. The main text groups their
+results by dependencies: anchors and word descriptions; complete two-phase
+classification; ternary precision and Yu growth; algebraic targets and the
+uniform deficit restriction; real approximation and forward thresholds.
+The final section states the missing actual crossing and coverage events.
+The older fixed-one-long-run theorem is retained with its existing proof
+in the arithmetic appendix; the literature audit has a separate appendix.
+
+The strongest inverse result excludes K=r for every r, using an algebraic
+root of degree at most four and height O(r), Yu's theorem, the full
+exponential depth required by the source comparison, and 63 exact finite
+cases. The variable-degree extension gives 3^(7K-6r)<10^21(r+1)^3 and
+excludes each fixed band for r>=max(14j,128). Neither excludes all remaining
+deficits or arbitrary longer inverse words. No infinite positive residual
+subfamily or Collatz proof was obtained.
+
+## Mathematical and literature review
+
+The root reviewed the new source proofs, and the main classifications and
+external-theorem transfers received independent mathematical cross-review.
+The precise Rhin H>=2 statement was checked in Siefken's primary research
+application; the full original Rhin proof was inaccessible. Yu's original
+printed pages 241–242 were read as images by independent reviewers. A
+preliminary mismatched constant transcription was corrected before any
+research commit. The retained source formula, complex-log normalization,
+height refinement, local field degree, algebraic height, nonvanishing, and
+integer coefficient majorants were all checked explicitly.
+
+The unit-equation citation now states a solution-count theorem, not a
+height bound. The six-phase construction is explicitly identified as
+nonresonant. The failed additive Padé substitutions retain their actual
+hypotheses. The algebraic-root transfer is distinguished from the weaker
+rational-truncation route; only the former retains the exponential
+depth needed to close the boundary.
+
+The source-to-LaTeX review restored explicit integer domains in the Rhin
+bound, handled the constant-odd-polynomial case before the analytic proof,
+listed residue precision ranges, and retained the fixed-anchor scope of
+the polynomial-word obstruction. The new algebraic theorem and all table
+values agree with the frozen sources.
+
+## Exact evidence and preservation
+
+Fifteen component checkers were executed during these five rounds. Their
+receipts separate finite controls from uniform arguments and the published
+external input. All 65 component artifacts are frozen in an artifact
+manifest, with the earlier two-phase implementation as an explicit
+dependency. Root also checked the nested source hashes.
+
+Every one of the 142 previously manifested source hashes is preserved.
+All 188 historical formal-artifact hashes and 464 audited Lean declarations
+remain historical evidence; no Lean replay or new declaration is claimed.
+No old research artifact outside the new component was edited. The final
+PDF build, references, pinned-source checks, and visual review are recorded
+in report_validation.json.
+
+---
+
+# Earlier reviews (historical snapshots)
+
+The following records retain their original conclusions and scopes.
+Their statements about what was new apply to their own snapshots.
+
 # Arithmetic-reduction research and report review
 
 Date: 6 December 2026. Branch base: `bf557f5fc9e5644986e253bc37ea4d3aecf46c24`

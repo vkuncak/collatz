@@ -35,10 +35,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/82747425c59ef01e9f4b9f083c48d2807825104b/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{ac6d2b5cce04}}
+\newcommand{\snapshot}{\texttt{82747425c59e}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Established results and remaining proof obligations}
@@ -58,22 +58,22 @@ phase verifier provide sound construction tools.  A total rational
 generator gives an equivalent image-coverage problem.
 
 The arithmetic continuation retains multiplier, ordered offset, and
-integer divisibility in one reduction test.  It proves a uniform
-six-phase merger for an infinite Mersenne exponent class, with an exact
-congruence guard and a positive affine source margin.  A complete
-two-phase inverse decision, a proportional one-run delay, and arbitrary-
-word checkpoint depth bounds identify the parameters that further
-constructions must allow to grow.  The new exponent class contains
-only one member of the designated residual family; reduction of an
-infinite subfamily of that family remains open.
+integer divisibility in one reduction test. A uniform six-phase merger
+covers an infinite Mersenne exponent class, but only one member of the
+designated residual family. Fixed-prefix, repeated-block, and polynomial
+phase descriptions meet new uniform obstructions. Every two-phase
+source at the second residual checkpoint has a classified deficit and
+an exact real slope test coupled to a ternary congruence. Fixed ternary
+centers, effective $3$-adic logarithm bounds, and boundary residue
+certificates substantially restrict this remaining equation.
 
-Rational target scores, filtered integer-spacing inequalities, and
-multiplier-band exit constrain forward paths above their original
-targets; bounded cumulative multipliers characterize eventual
-periodicity.  The main text closes with an arithmetic search program
-for variable inverse parameters and controlled offsets, explaining
-where rational approximation, fixed-dimensional unit equations, and
-polynomial positivity certificates could add information.
+Real approximation now supplies two proved conditional tools: an exact
+cofactor source criterion and a polynomial exceptional-size bound at a
+first coefficient crossing. Continued-fraction records sharpen the
+latter for finite budgets. The main text ends with the missing actual
+crossing and arithmetic coverage statements, while the literature audit
+distinguishes usable logarithm estimates from inapplicable hypotheses
+and solution-count theorems that do not bound heights.
 
 Detailed parser and density calculations, intrinsic ordinal models,
 rewriting and ranking obstructions, search evidence, and formalization
@@ -97,6 +97,7 @@ validation are supplied alongside this document in
 \setcounter{tocdepth}{2}
 \tableofcontents
 \endgroup
+\setcounter{tocdepth}{2}
 \newpage
 
 \input{sections/introduction}
@@ -108,9 +109,11 @@ validation are supplied alongside this document in
 \input{sections/smaller_obligations}
 \input{sections/rational_constraints}
 \input{sections/arithmetic_reductions}
+\input{sections/arithmetic_approximation}
 \input{sections/limits_next_steps}
 
 \appendix
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
 \input{sections/families_parsers}
 \input{sections/density}
 \input{sections/inverse_density}
@@ -121,6 +124,7 @@ validation are supplied alongside this document in
 \input{sections/search_evidence}
 \input{sections/evidence}
 \input{sections/arithmetic_supplement}
+\input{sections/approximation_audit}
 
 \clearpage
 \phantomsection

@@ -4,7 +4,7 @@ The report is organized around established results and their dependencies,
 with reduction certificates as the common goal of forward descent,
 inverse ancestry, and mergers at later checkpoints.
 The current supporting research snapshot is
-[ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7](https://github.com/vkuncak/collatz/commit/ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7),
+[82747425c59ef01e9f4b9f083c48d2807825104b](https://github.com/vkuncak/collatz/commit/82747425c59ef01e9f4b9f083c48d2807825104b),
 dated 6 December 2026.
 
 **Read the report:** [collatz_ordinal_report.pdf](collatz_ordinal_report.pdf).
@@ -31,15 +31,19 @@ and bibliography in [references.bib](references.bib).
 8. Arithmetic reduction data, a positive uniform six-phase Mersenne merger,
    a complete two-phase inverse decision, arbitrary-word checkpoint-depth bounds,
    a proportional one-run delay, and exact two-phase template obstructions.
-9. The most promising proof directions: growing inverse parameters with
-   controlled offsets and integer cofactors, their coverage, and ordered
-   forward arithmetic. The roles of rational approximation, unit equations,
-   and polynomial positivity are stated with their hypotheses.
+9. Arithmetic depth and effective approximation: complete residual phase
+   classification, fixed-word and polynomial-family obstructions, real and
+   ternary logarithm estimates, algebraic-root exclusion of K=r, the
+   uniform degree restriction, and conditional forward crossing thresholds.
+10. The most promising proof directions: an actual coefficient crossing
+   within the proved budget and integral inverse constructions with
+   controlled degree, height, and original-source margin.
 
 The appendices preserve the detailed family/parser catalogue, subset
 density proofs, intrinsic call ranks, abstract ordinal calibration,
 mixed-base rewriting and ranking obstructions, targeted search evidence,
-formalization/reproducibility records, and the longer arithmetic proofs. Their placement reflects their
+formalization/reproducibility records, longer arithmetic proofs, and an
+audited account of approximation theorems and their transfer limits. Their placement reflects their
 role in the current proof strategy, not a withdrawal of their results.
 
 ## Shared definitions
@@ -93,6 +97,24 @@ at the original and first full-phase endpoints; it makes no claim that two
 phases suffice. The one-run delay and fixed-template obstructions are
 proved uniformly, not extrapolated from those searches.
 
+The five further rounds prove that the complete maximal-deficit branch
+K=r is impossible for every residual index. The argument applies Yu's
+theorem to a quartic Hensel root, with all degree and height hypotheses
+checked, and completes the small range with 63 exact modular cases.
+Uniformly over the remaining deficits, 3^(7K-6r)<10^21(r+1)^3 is necessary.
+Every fixed band K=r-j is excluded for r>=max(14j,128). The source
+congruences also force the first even length to exceed every polynomial
+bound in r eventually. These exclusions concern two complete inverse
+phases at the stated checkpoint, not all Collatz trajectories.
+
+On the forward side, a first actual coefficient crossing gives descent
+above a polynomial exceptional threshold derived from Rhin. An exact
+continued-fraction envelope supplies much sharper finite-budget bounds.
+Occurrence of the crossing remains unproved uniformly. The report now
+separates these concrete approximation applications from the earlier
+nonresonant six-phase construction and from inapplicable unit-equation
+or additive-logarithm transfers.
+
 Selected inputs with millions of digits were proved convergent by exact
 computation. The complete recorded local interval remains 2 through
 100,000; these selected computations do not enlarge a contiguous
@@ -103,9 +125,11 @@ development are distinguished. The 464 audited Lean declarations and
 246 Python test groups are historical cumulative counts through cycle 12.
 The rational, structured-search, and arithmetic-reduction work adds no Lean declaration.
 Compiling this report does not replay all historical research tests.
-The five new arithmetic component checkers were run during this revision;
-their exact receipts and ordinary-proof reviews are stored in
-[arithmetic_reductions/](../collatz_ordinal/arithmetic_reductions/).
+The earlier arithmetic component retains its historical receipts. The
+five further rounds contain fifteen newly run component checkers, exact
+receipts, and independent ordinary-proof reviews in
+[arithmetic_rounds/](../collatz_ordinal/arithmetic_rounds/).
+No original research source outside that new component was changed.
 
 ## Build
 
@@ -130,7 +154,7 @@ receipt hashes. [check_sources.py](check_sources.py) also validates the
 establishes integrity, not theorem correctness or program refinement.
 
 [REVIEW.md](REVIEW.md) preserves the original manuscript review and records
-the established-results, retained-target, definitions-and-directions, and arithmetic-reduction reviews.
+the established-results, retained-target, definitions-and-directions, arithmetic-reduction, and five-round approximation reviews.
 [dependency_review.md](dependency_review.md) explains the allocation.
 [report_validation.json](report_validation.json) records the actual build,
 reference checks, source integrity, and PDF inspection.

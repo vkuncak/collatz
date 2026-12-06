@@ -1,3 +1,31 @@
+# Dependency update: effective approximation and algebraic targets
+
+Date: 6 December 2026. Research snapshot: `82747425c59ef01e9f4b9f083c48d2807825104b`.
+
+The report remains organized by results, not the five research rounds.
+
+| Result | Required inputs and placement |
+|---|---|
+| Anchor depth and fixed-word uniqueness | Exact integer realization and the orbit of one; new main section. |
+| Pump and polynomial-parameter obstructions | Fixed shadows and nonzero restricted analytic numerator; main statements with source proofs. |
+| Complete residual two-phase classification | Original-source bound, multiplicative orders, integer cofactors; precedes all deficit estimates. |
+| Ternary centers and polynomial precision | Exact divisibility plus controlled series valuations; no ordinary irrationality estimate substituted. |
+| Uniform even-run growth | Yu applied to rational units with the variable height retained. |
+| Complete K=r exclusion and degree restriction | Algebraic Hensel target, local completion Q3, checked heights and degree, original Yu theorem, full source depth; finite 63-case completion only for K=r. |
+| Forward threshold and exact envelope | First actual coefficient crossing, ordered offset, Rhin for the symbolic polynomial bound, certified Stern–Brocot comparisons for finite budgets. |
+| Literature transfer limits | Separate appendix; explains inapplicable substitutions without making them dependencies of the successful algebraic transfer. |
+| Remaining proof objectives | Final main section: actual bounded crossing or a covered infinite residual merger family. |
+
+The superseded fixed-one-long-run statement moved into the existing
+arithmetic appendix, beside its full proof. All labels were preserved.
+The main text retains the newer complete variable-parameter classification.
+The source manifest preserves all earlier sources and adds the frozen
+five-round component.
+
+---
+
+# Earlier allocation audits (historical snapshots)
+
 # Dependency update: arithmetic reductions and the next construction
 
 Date: 6 December 2026. Research snapshot: `ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7`.

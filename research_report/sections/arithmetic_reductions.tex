@@ -339,7 +339,7 @@ constraint is the small positive integer in
 ternary divisibility.  The affine multiplier alone does not supply it.
 \source{collatz_ordinal/arithmetic_reductions/RATIONAL_FAMILIES.md}
 
-\subsection{Two restrictions on short inverse templates}
+\subsection{The first two Mersenne phase endpoints}
 
 \begin{proposition}[Collapse at the first completed Mersenne phase]
 \label{arith:first-checkpoint}
@@ -378,35 +378,6 @@ incomplete final even runs.  Appendix~\ref{arith:second-one-run-proof}
 gives the short valuation argument, which also covers $r=1$ outside
 the general delay window.
 
-\begin{theorem}[A fixed two-phase template with one long run]
-\label{arith:one-long}
-Fix a parity of $r$, positive integers $a,b,d$, and an integer $u$,
-all independent of $r$.  For all sufficiently large $r$ of that
-parity, neither word
-\[
- 1^{L_r+u}0^b1^a0^d,
- \qquad
- 1^a0^b1^{L_r+u}0^d
-\]
-takes a positive source below $N_r$ to $W_r$.
-More generally, in the resonant last-phase case
-$1^a0^b1^{L_r+1-K}0^D$, where $K\in\N$ and $L_r+1-K\ge1$,
-every possible smaller source requires
-\begin{equation}
- a\ge K+r+2,
- \qquad a+(L_r+1-K)\ge L_r+r+3.
- \label{arith:resonant-depth}
-\end{equation}
-Here $a,b,K$ may vary with $r$.
-\end{theorem}
-\begin{proof}
-Appendix~\ref{arith:one-long-proof} gives the exact offset and its
-valuation cutoff for each orientation, classifies every zero-offset
-cancellation, and proves~\eqref{arith:resonant-depth}.
-\end{proof}
-
-The restriction is on two-phase templates with the stated fixed
-parameters.  The six-phase construction of Theorem~\ref{arith:uniform}
-uses a different inverse language; both results retain the complete
-ordered offset and the original source comparison.
-\source{collatz_ordinal/arithmetic_reductions/RATIONAL_FAMILIES.md}
+The complete variable-parameter classification is now given by
+Theorem~\ref{approx:two-phase-classification}. The earlier fixed-template
+restriction and its proofs are retained in Appendix~\ref{arith:one-long-proof}.

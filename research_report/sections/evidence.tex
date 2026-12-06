@@ -236,6 +236,34 @@ declaration, full historical replay, or universal coverage is claimed.
 \source{collatz_ordinal/arithmetic_reductions/independent_verification.json}
 \source{collatz_ordinal/arithmetic_reductions/proof_review.json}
 
+\subsection{Five arithmetic rounds and approximation certificates}
+
+The further arithmetic component records five dependent rounds and
+fifteen exact component checkers. Uniform proofs include the anchor-depth
+and fixed-description obstructions, complete residual two-phase
+classification, the $K=2$ and $K=r$ exclusions, the variable-degree
+bound, and the conditional polynomial crossing theorem. Published Rhin
+and Yu estimates are explicit external inputs, with inspected statements
+and specialization details. They are not proved by the finite controls.
+
+The compressed two-phase algorithm gives 36 complete finite-parameter
+gaps over 864 deficit classes, including $r=128$, without expanding the
+original integers. The complete $K=r$ theorem instead combines a
+uniform algebraic-root upper bound for $r\ge64$ with all 63 smaller
+modular exclusions. The general algebraic-band checker has 576
+independently reconstructed phase/polynomial/Hensel cases. The forward
+checker verifies 4\,404 formal first-crossing words, all 20\,000 initial
+threshold values, certified large continued-fraction records, and eight
+actual residual first crossings.
+
+Component proof reviews distinguish these finite checks from ordinary
+proofs, and an artifact manifest freezes 65 files. The older research
+artifacts and formal receipts are preserved. No new Lean result or
+contiguous empirical Collatz bound is claimed.
+\source{collatz_ordinal/arithmetic_rounds/README.md}
+\source{collatz_ordinal/arithmetic_rounds/artifact_manifest.json}
+\source{collatz_ordinal/arithmetic_rounds/round5/proof_review.json}
+
 \subsection{What is and is not formalized}
 
 The formal environment is Lean 4.36.0 with the pinned

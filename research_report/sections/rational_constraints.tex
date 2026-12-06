@@ -1,44 +1,22 @@
 \section{Rational target coordinates and quantitative constraints}
 \label{constraint:section}
 
-The generator in Section~\ref{rat:section} isolates an image-coverage
-problem.  Forward affine certificates give another exact formulation:
-an integer-admissible rational walk must cross a boundary determined by
-its original target.  Distinctness and arithmetic restrictions force
-quantitative excursions of the cumulative multiplier, while a separate
-obstruction rules out a fixed finite class of rational ranking formulas.
-These results do not establish universal coverage.
+The forward-descent case of the reduction test~\eqref{red:source-map}
+is a strict boundary crossing in the word coordinates
+\eqref{constraint:coordinates}.  Integer admissibility and distinctness
+then constrain the cumulative multiplier.  Throughout this section,
+the boundary remains tied to the original input.
 
-\subsection{Normalized coordinates retain the original target}
+\subsection{A target score for admissible words}
 
-For a chronological parity word $w$ with length $k$, odd count $s$, and
-offset $\beta$ from~\eqref{cert:affine}, put
-\begin{equation}
- \rho_w=\frac{2^k}{3^s},\qquad z_w=\frac{\beta}{3^s}.
- \label{constraint:coordinates}
-\end{equation}
-If its odd positions are $d_0<\cdots<d_{s-1}$, then
-$z_w=\sum_{j<s}2^{d_j}/3^{j+1}$.  For a compatible input $n$,
+Fix an original target $N\in\Pos$, $N>1$.  Define the
+\emph{target score} of a parity word $w$ by
 \[
- F_w(n)=\frac{n+z_w}{\rho_w}.
+ D_N(w)=\rho_w-\frac{z_w}{N}.
 \]
-Starting at $(\rho,z)=(1,0)$, appending a bit gives
-\begin{equation}
- T_0(\rho,z)=(2\rho,z),\qquad
- T_1(\rho,z)=\left(\frac{2\rho}{3},z+\frac{\rho}{3}\right).
- \label{constraint:updates}
-\end{equation}
-Composition of words $P,Q$ is
-\begin{equation}
- \rho_{PQ}=\rho_P\rho_Q,\qquad
- z_{PQ}=z_P+\rho_Pz_Q.
- \label{constraint:composition}
-\end{equation}
-These identities follow directly from~\eqref{cert:compose}; no offset
-or parity guard is lost in the change of coordinates.
-
-For a fixed original target $N>1$, define
-$D_k=\rho_k-z_k/N$ along the actual orbit.  Then
+Along the actual orbit from $N$, write $\rho_k,z_k,D_k$ for the
+coordinates and score of its length-$k$ prefix.  Taking the inverse
+word to be empty in~\eqref{red:source-map} gives
 \begin{equation}
  \C^k(N)<N
  \quad\Longleftrightarrow\quad
@@ -46,7 +24,15 @@ $D_k=\rho_k-z_k/N$ along the actual orbit.  Then
  \quad\Longleftrightarrow\quad D_k>1,
  \label{constraint:target}
 \end{equation}
-and
+The composition law~\eqref{constraint:composition}, starting at
+$(\rho,z)=(1,0)$, gives the one-bit updates
+\begin{equation}
+ \mathcal T_0(\rho,z)=(2\rho,z),\qquad
+ \mathcal T_1(\rho,z)=\left(\frac{2\rho}{3},z+\frac{\rho}{3}\right).
+ \label{constraint:updates}
+\end{equation}
+If the odd positions of $w$ are $d_0<\cdots<d_{s-1}$, these updates
+give $z_w=\sum_{j<s}2^{d_j}/3^{j+1}$.  For the target score they give
 \[
  D_0=1,\qquad
  D_{k+1}-D_k=
@@ -58,14 +44,11 @@ and
 Thus first descent is a strict crossing of $D=1$ by a weighted rational
 parity walk.  Its weights change by factors $2$ and $2/3$.
 
-The relevant walks must retain integer admissibility:
-$(N+z_k)/\rho_k$ is the positive integer reached by the prescribed
-branches at every time.  An actual orbit trapped in $D_k\le1$ never
-reaches $1$.  Conversely, if any nonterminating positive integer exists,
-the least such integer never descends below itself and gives a trapped
-orbit.  Therefore universal boundary crossing is equivalent to integer
-Collatz, by strong induction on the original target.  The coordinate
-identities do not prove that crossing must occur.
+An integer-admissible walk has actual positive integer checkpoints
+$(N+z_k)/\rho_k$ at every time.  An infinite such walk with $D_k\le1$
+never reaches one; conversely, a least nonterminating input supplies
+such a walk.  Universal boundary crossing is therefore equivalent
+to integer Collatz by strong induction on the original input.
 \source{collatz_ordinal/rational_bridge/rational_dynamics/REPORT.md}
 
 \subsection{Distinct odd checkpoints force a sixth-power inequality}
@@ -144,12 +127,9 @@ If $2^k>3^s$, the necessary bound rearranges to
  N<1+\frac{2s\,3^{6s}}{2^{6k}-3^{6s}}.
  \label{constraint:count-cutoff}
 \end{equation}
-For a least nonterminating integer with an aperiodic orbit, every prefix
-has distinct states and stays above its original target.  Every nonempty prefix
-must therefore satisfy~\eqref{constraint:integer-bound}.  What remains
-unproved is that every such integer-admissible itinerary must eventually
-violate this necessary condition, or must descend by another criterion.
-An eventual cycle must be addressed separately from an aperiodic orbit.
+For an aperiodic least nonterminating input, every nonempty prefix
+has distinct states, stays at least at its original target, and must
+satisfy~\eqref{constraint:integer-bound}.
 \source{collatz_ordinal/rational_bridge/rational_dynamics/REPORT.md}
 
 \subsection{Excluding multiples of three from the comparison product}
@@ -229,14 +209,12 @@ Applying the inequality at $L+3i$ gives the telescoping bound
 Combining the two bounds proves~\eqref{constraint:ninth-integer-bound}.
 \end{proof}
 
-The exact comparison $Q_s(N)\le P_s(N)$ improves or equals the earlier
-product at every finite parameter.  The convenient closed ninth-power
-bound is not uniformly stronger than the closed sixth-power bound for
-small parameters; both tests remain valid.  As in
-Corollary~\ref{constraint:descent-or-repeat}, violation of
-\eqref{constraint:ninth-integer-bound} forces descent or a repeated
-odd input.  The endpoint remains excluded from the distinct-input
-hypothesis, so a primitive cycle at a minimum at least five is allowed.
+Although $Q_s(N)\le P_s(N)$, the two closed power bounds are not
+uniformly ordered for small parameters.  Both remain valid; violating
+\eqref{constraint:ninth-integer-bound} forces descent or a repeated odd
+input as in Corollary~\ref{constraint:descent-or-repeat}.  Excluding the
+endpoint from distinctness again allows a primitive cycle at a minimum
+at least five.
 
 For $2^k>3^s$, the closed necessary bound is
 \[
@@ -245,8 +223,7 @@ For $2^k>3^s$, the closed necessary bound is
 \]
 At $(k,s)=(27,17)$, it permits at most $121,123,125$ in residues
 $1,3,5$ modulo six, respectively; the sixth-power test permitted an odd
-target as large as $131$.  These are restrictions on that count pair,
-not a theorem that every trajectory must realize it.
+target as large as $131$.  This comparison concerns the specified count pair.
 \source{collatz_ordinal/retained_target_progress/offset/NOTE.md}
 
 \subsection{Cumulative multiplier records}
@@ -265,7 +242,8 @@ The exact accumulated map has two useful forms:
      =N A_j\prod_{i<j}\left(1+\frac1{3X_i}\right).
  \label{constraint:odd-coordinate}
 \end{equation}
-At these checkpoints, $A_j=1/\rho_j$.  Write
+The $j$th odd checkpoint occurs after $E_j$ shortcut steps, so
+$A_j=1/\rho_{E_j}$.  Write
 $M_t=\max_{0\le j<t}A_j$ for the running maximum.
 
 \begin{theorem}[Expansion records forced by distinct integer states]
@@ -327,10 +305,9 @@ orbit also never descends below an odd original target $N\ge5$, then
        \left(\frac d{d+6(t-1)}\right)^{1/9},\qquad
  A_j>\left(\frac d{d+6j}\right)^{1/9}\quad(j\ge1).
 \]
-The first inequality forces increasingly large expansion records; the
-second bounds contraction at every checkpoint while the target remains
-unmet.  Neither asserts monotonicity of $A_j$ or a comparable growing
-lower bound for every individual multiplier.  A convenient exact
+The first inequality controls expansion records, the second contraction
+at each checkpoint before descent.  Neither requires $A_j$ to be
+monotone or to grow pointwise.  A convenient exact
 upper-cap consequence of~\eqref{constraint:global-record-bound} is
 \[
  1280\,3^8t^8<(3N+1)^9 M_t^9\quad(t\ge2),
@@ -406,9 +383,7 @@ positive cycles has been used.
 \end{proof}
 
 The roots in~\eqref{constraint:band-root-bounds} can be computed by
-integer bisection after flooring their rational radicands.  The theorem
-supplies a finite upper-cap test and a finite band-exit bound, not a
-general descent test.
+integer bisection after flooring their rational radicands.
 \source{collatz_ordinal/retained_target_progress/bands/NOTE.md}
 
 \begin{corollary}[Bounded cumulative multipliers characterize periodicity]
@@ -429,10 +404,9 @@ to zero in turn implies boundedness after adjoining the finite initial
 segment.
 \end{proof}
 
-This equivalence permits hypothetical nontrivial positive cycles; it
-does not identify the eventual cycle with the cycle through one.  Its
-aperiodic alternative is an unbounded running multiplier maximum,
-quantified by Theorem~\ref{constraint:multiplier-record-bound}.
+The eventual cycle may be nontrivial; the aperiodic case has the
+unbounded expansion records quantified by
+Theorem~\ref{constraint:multiplier-record-bound}.
 \source{collatz_ordinal/retained_target_progress/bands/NOTE.md}
 
 For the particular band $[1,3]$, the useful linear bound
@@ -444,80 +418,10 @@ upper bound is $6N$.  A repetition therefore occurs, and the cycle
 argument with $B=6N$ and $q=36N+1$ gives the stated bound.
 \source{collatz_ordinal/coverage_continuation/bands/NOTE.md}
 
-Neither the general band theorem nor the record inequalities control
-the direction of an exit or guarantee that a downward exit overcomes
-the accumulated offset.  An aperiodic surviving path must leave every
-fixed band and achieve increasingly large expansion records; these
-necessary properties still allow visits to successively wider bands.
-Original-target descent remains the strict boundary condition
-\eqref{constraint:target}.
-
-\subsection{An obstruction to finite residue-dependent rational ranks}
-
-\begin{theorem}[No fixed finite rational formula ranks every step]
-\label{constraint:rational-rank}
-Fix a modulus $M\ge1$ and a finite tuple length $d\ge1$.  On each residue
-class modulo $M$, prescribe $d$ real rational functions of the current
-integer, defined wherever the proposed rank is used.  The resulting
-tuple cannot strictly decrease lexicographically on every nonterminal
-shortcut step.  The same statement holds for the odd accelerated map
-\[
- U(n)=\frac{3n+1}{2^{\vTwo(3n+1)}}
-\]
-on positive odd inputs $n>1$.
-\end{theorem}
-\begin{proof}
-We first construct arbitrarily large expanding and contracting paths
-whose endpoints are both $-1\pmod M$ and odd.  Put $L=2M=2^e q$, where
-$q$ is odd and $e\ge1$.  For expansion take
-\[
- n_+=2Lt-1,\qquad m_+=3Lt-1.
-\]
-Both are $-1\pmod L$, and
-$\C(n_+)=U(n_+)=m_+>n_+$.
-
-For contraction put $a=e$ and choose $b\ge1$ with
-$2^b\equiv1\pmod q$ and $2^{a+b}>3^a$.  A sufficiently large multiple
-of a multiplicative period of $2$ modulo $q$ suffices; for $q=1$, use
-period $1$.  The Chinese remainder theorem gives arbitrarily large
-positive odd $u$ satisfying
-\[
- u\equiv0\pmod q,\qquad
- 3^a u\equiv1-2^b\pmod{2^{b+e}}.
-\]
-Then
-\[
- n_-=2^a u-1,\qquad m_-=\frac{3^a u-1}{2^b}
-\]
-are both $-1\pmod L$.  Their actual shortcut word is $1^a0^b$:
-the first $a$ states are odd, $3^a u-1$ has valuation exactly $b$,
-and the endpoint is odd.  Thus $U^a(n_-)=m_-$.  Moreover,
-\[
- m_-<n_-\quad\Longleftrightarrow\quad
- (2^{a+b}-3^a)u>2^b-1,
-\]
-which holds for all sufficiently large choices of $u$.  The entire
-path stays above $1$ once both endpoints do, since its odd part expands
-and its even part contracts to the endpoint.
-
-On the residue class $-1\pmod M$, a nonconstant rational function is
-eventually strictly monotone: the numerator of its derivative has fixed
-sign beyond its finitely many roots and poles.  If increasing, the
-expanding pair contradicts strict rank decrease.  If decreasing, the
-contracting path contradicts the strict decrease required between its
-endpoints.  A constant function gives equal endpoint ranks.  For a tuple,
-apply this argument to its first nonconstant coordinate on the chosen
-residue class; earlier coordinates agree at both endpoints.  If every
-coordinate is constant, the endpoint tuples agree.  The constructions
-are also actual $U$-paths, proving the accelerated version.
-\end{proof}
-
-The obstruction concerns a fixed finite collection of rational formulas
-in the current integer.  It leaves open ranks using unbounded digit or
-valuation information, history, retained targets, or selected certificate
-checkpoints.  In particular, it does not contradict the conditional
-index rank in Proposition~\ref{rat:denominator-three}, the
-denominator-clearing rank in Theorem~\ref{rat:denominator-clear}, or the
-natural ranks for independently bounded call relations.  Those ranks
-have different domains, state variables, or transition obligations.
-\source{collatz_ordinal/rational_bridge/rational_dynamics/REPORT.md}
+Band exit and the record bounds leave the direction of an exit
+undetermined and permit expanding excursions through successively
+larger bands.  Descent still requires the strict target test
+\eqref{constraint:target}, including its accumulated offset.
+The separate obstruction to finite residue-dependent rational ranks
+appears in Appendix~\ref{constraint:rank-appendix},
+Theorem~\ref{constraint:rational-rank}.

@@ -11,7 +11,7 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Descent Certificates and Rational Coverage},
+  pdftitle={Collatz Reduction Certificates and Rational Coverage},
   pdfauthor={Collatz Ordinal Research Project},
   pdfsubject={Established results, dependencies, and the remaining coverage problem}
 }
@@ -33,11 +33,13 @@
 \newcommand{\C}{C}
 \newcommand{\vTwo}{v_2}
 \DeclareMathOperator{\bitlen}{bitlen}
+\DeclareMathOperator{\Inv}{Inv}
+\DeclareMathOperator{\Cov}{Cov}
 \newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/88b54dac1c9619c60c244d29512babdad62b1b58/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
 \newcommand{\snapshot}{\texttt{88b54dac1c96}}
-\title{Collatz Descent Certificates\\and Rational Coverage}
+\title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Established results and remaining proof obligations}
 \date{6 December 2026\\[3pt]\small Research snapshot \snapshot}
@@ -45,36 +47,33 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We organize the established results around the unresolved coverage
-problem for finite Collatz descent certificates.  Exact affine parity
-maps and guard pullback provide the common arithmetic foundation.
-An independently total rational recursion enumerates exactly the
-terminating positive integers in its integer image; universal coverage
-is therefore equivalent to the Collatz conjecture.  Exact index levels
-and integer-output sparsity constrain exhaustive generator searches.  Positive rational
-inputs with power-of-three denominators reach integers by an elementary
-natural-valued rank.  For the certificate hierarchy, independent
-totality and relative completeness are proved, while actual maximal
-phases and retained-target clipping justify finite ranks for recursive
-calls.  Rational-center shadowing yields a precise dichotomy between
-uniformly bounded and unbounded first-descent lengths in structured
-families, and finite certificate catalogs exclude broad repeated-digit
-families from containing a least counterexample.  New common-checkpoint
-certificates reduce further residual classes to strictly smaller inputs.
-Complete one-odd-run inversion and ternary-depth bounds identify limits
-of inverse coverage, including an infinite depth exclusion derived from
-656 explicit first-hit certificates.  Retained-target rational coordinates,
-filtered distinct-state inequalities, and independently bounded exit from
-every fixed positive multiplier band constrain the remaining paths.
-Bounded cumulative multipliers characterize eventual periodicity;
-aperiodic integer paths require unbounded expansion records.  These
-results and the obstruction to finite rational-function rankings isolate
-the remaining proof obligations.  Detailed parser and density calculations,
-abstract ordinal models, rewriting methods, and targeted search records
-are retained in appendices.  Mathematical proofs, exact computations,
+We study Collatz through finite reduction certificates: a strictly
+smaller positive input whose trajectory joins that of the original
+input.  Universal coverage by these certificates would prove
+convergence by strong induction.  Exact affine word maps, their
+integer-admissible inverses, and guard pullback give a single source
+test for forward descent, direct ancestry, and later-checkpoint
+mergers.  Independently terminating selectors and a bounded maximal-
+phase verifier provide sound construction tools.  A total rational
+generator gives an equivalent image-coverage problem.
+
+The constructive results include uniform digit-family certificates
+and new smaller-source reductions inside previously residual classes.
+Complete one-odd-run inversion, a restricted forward-checkpoint
+window, and ternary-depth bounds identify what broader inverse
+constructions must address.  Rational target scores, filtered
+integer-spacing inequalities, and multiplier-band exit constrain
+forward paths above their original targets; bounded cumulative multipliers characterize
+eventual periodicity.  The main text closes with the most promising
+extensions: parameterized mergers through later checkpoints or
+several inverse phases, a coverage argument for those reductions,
+and additional ordered arithmetic controlling the forward offset.
+
+Detailed parser and density calculations, intrinsic ordinal models,
+rewriting and ranking obstructions, search evidence, and formalization
+records appear in appendices.  Ordinary proofs, exact finite checks,
 and the existing internal Lean interface are distinguished throughout.
-No universal coverage theorem or new contiguous verification bound is
-claimed.
+Universal reduction coverage remains open.
 \end{abstract}
 
 \vfill
@@ -110,6 +109,7 @@ validation are supplied alongside this document in
 \input{sections/call_ranks}
 \input{sections/ordinal_calibration}
 \input{sections/rewriting_barriers}
+\input{sections/rational_rank_obstruction}
 \input{sections/search_evidence}
 \input{sections/evidence}
 

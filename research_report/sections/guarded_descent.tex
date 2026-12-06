@@ -1,5 +1,64 @@
-\section{Exact affine descent and compositional guards}
+\section{Reduction certificates and exact affine arithmetic}
 \label{cert:section}
+
+\subsection{The reduction being sought}
+
+\begin{definition}[Reduction certificate and coverage]
+\label{red:certificate}
+A \emph{reduction certificate} for an integer $N>1$ consists of a
+positive integer $m<N$ and finite parity paths $P,Q$ under unrestricted
+$\C$, with a common checkpoint $Y$:
+\[
+ N\xrightarrow{P}Y\xleftarrow{Q}m,
+ \qquad \C^{|P|}(N)=Y=\C^{|Q|}(m).
+\]
+The input $N$ is the \emph{original target}; $m$ is the \emph{smaller
+source}.  Empty paths are allowed.  Thus $Q$ empty gives forward
+descent, $P$ empty gives a smaller direct ancestor, and a nonempty $P$
+allows a merger at a later checkpoint.
+
+For a family $\mathcal F$ of valid reduction certificates, its
+\emph{coverage} is
+\[
+ \Cov(\mathcal F)=\{N>1:\mathcal F\text{ supplies a certificate for }N\}.
+\]
+The family is \emph{complete} if its coverage is all integers $N>1$.
+\end{definition}
+
+\begin{proposition}[Strong-induction closure]
+\label{red:induction}
+\label{smaller:coalescence}
+\label{limits:interval}
+A reduction certificate transfers convergence from $m$ to $N$.
+If every $2\le N\le M$ has one, every positive integer at most $M$
+reaches one.  Universal reduction coverage, universal first descent,
+and the Collatz conjecture are equivalent.
+\end{proposition}
+\begin{proof}
+The two paths have the same future after $Y$.  Strong induction on
+$N$ therefore closes each certificate using $m<N$.  Conversely, a
+path from $N>1$ to one is a forward-descent certificate with $m=1$.
+\end{proof}
+
+\begin{proposition}[Minimality distinguishes the two exclusions]
+\label{limits:minimum}
+A least nonterminating start, or a least start with an unbounded
+orbit, has no reduction certificate.  A minimum on a nontrivial
+cycle has no forward-descent certificate; it may have a smaller
+preperiodic source that merges into the cycle.
+\end{proposition}
+\begin{proof}
+A common future transfers nontermination or unboundedness to the
+smaller source, contradicting leastness.  A cycle minimum cannot
+have a smaller forward iterate, but its minimality is only among
+states on that cycle.
+\end{proof}
+
+The task is to construct a complete family, with every path and strict
+source comparison checked.  A procedure that always returns either
+a certificate or a gap proves its own totality, not completeness.
+\source{collatz_ordinal/retained_target_progress/REPORT.md}
+\source{COUNTEREXAMPLE_BOUNDS.md}
 
 \subsection{Parity cylinders and the exact endpoint test}
 
@@ -30,12 +89,42 @@ use positive representatives at every step; a residue equal to zero
 does not require a zero input to the stopped map.
 \end{proof}
 
-A guarded cylinder has depth $\ell$, normalized residue $r$, lower
-bound $L\ge2$, and domain
+\begin{definition}[Inverse word map]
+\label{cert:inverse-map}
+For a parity word $w$, put
+\begin{equation}
+ \rho_w=\frac{2^{|w|}}{3^{s(w)}},\qquad
+ z_w=\frac{\beta(w)}{3^{s(w)}},\qquad
+ \Inv_w(Y)=\rho_wY-z_w.
+ \label{constraint:coordinates}
+\end{equation}
+Thus $F_w(x)=(x+z_w)/\rho_w$ and $\Inv_w=F_w^{-1}$ as rational
+affine maps.  The \emph{integer domain} of $\Inv_w$ consists of
+positive integer endpoints whose inverse value is a positive integer.
+\end{definition}
+
+\begin{lemma}[Inverse admissibility]
+\label{cert:inverse}
+For $Y\in\Pos$, the value $m=\Inv_w(Y)$ follows the unrestricted word $w$
+to $Y$ if and only if $m\in\Pos$.
+\end{lemma}
+\begin{proof}
+The forward implication is \eqref{cert:affine}.  Conversely, integer
+inversion gives $3^{s(w)}m+\beta(w)\equiv0\pmod{2^{|w|}}$.
+Its unique solution is the parity residue of Lemma~\ref{cert:parity},
+so the actual positive-integer path has exactly the required parities
+and endpoint.
+\end{proof}
+
+A \emph{guarded word} pairs a parity word with a source domain on
+which it is actual and all additional stated guards hold.  These
+additional guards remain part of its inverse domain.  The checker's
+dyadic guard has depth $\ell$, normalized residue $r$, lower bound
+$L\ge2$, and domain
 \[
- G(\ell,r,L)=\{n\in\Pos:n\equiv r\pmod{2^\ell},\ n\ge L\}.
+ \Gamma(\ell,r,L)=\{n\in\Pos:n\equiv r\pmod{2^\ell},\ n\ge L\}.
 \]
-Let $m$ be its \emph{least} member.  A certificate records these data,
+Let $m$ be its \emph{least} member.  A guarded descent certificate records these data,
 a nonempty word of length $k\le\ell$, and its recomputed affine data.
 The checker verifies parity compatibility, the least representative,
 and the two strict conditions
@@ -72,13 +161,13 @@ stopped execution, it additionally excludes such an earlier visit.
 
 \subsection{Composition retains the initial target}
 
-Suppose consecutive guarded blocks have maps
+Suppose consecutive guarded words $P,Q$ have maps
 \[
- F(n)=\frac{An+b}{2^k},\qquad G(y)=\frac{My+c}{2^j}.
+ F_P(n)=\frac{An+b}{2^k},\qquad F_Q(y)=\frac{My+c}{2^j}.
 \]
 Their composition is
 \begin{equation}
- G(F(n))=\frac{MAn+Mb+2^kc}{2^{k+j}}.
+ F_{PQ}(n)=F_Q(F_P(n))=\frac{MAn+Mb+2^kc}{2^{k+j}}.
  \label{cert:compose}
 \end{equation}
 For blocks numbered $1,\ldots,r$, this gives total length $K=\sum k_j$,
@@ -91,6 +180,25 @@ total odd count $S=\sum s_j$, and offset
 After checking compatibility of the complete word, the endpoint test
 is $(2^K-3^S)n>\beta_{\rm total}$ in the \emph{original} variable.
 No assumption that the individual blocks contract is required.
+
+In inverse coordinates, the same composition reads
+\begin{equation}
+ \rho_{PQ}=\rho_P\rho_Q,\qquad z_{PQ}=z_P+\rho_Pz_Q,
+ \qquad \Inv_{PQ}=\Inv_P\circ\Inv_Q.
+ \label{constraint:composition}
+\end{equation}
+It also gives one source test for both forward and inverse reductions.
+For a guarded forward word $P$ valid at $N$, the candidate source is
+\begin{equation}
+ m=\Inv_Q(F_P(N))
+   =\frac{\rho_Q}{\rho_P}(N+z_P)-z_Q.
+ \label{red:source-map}
+\end{equation}
+By Lemma~\ref{cert:inverse}, this gives a reduction certificate using
+the specified guarded word $Q$ exactly when $m$ is an integer with
+$0<m<N$ and satisfies its additional source guards.
+Intermediate values on either path may exceed $N$;
+only this source comparison closes the reduction.
 
 Two short controls exhibit separate failure modes.  Starting from $7$,
 the prefix $1110$ ends at $13$.  The local certificate $10$ sends $13$

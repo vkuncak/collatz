@@ -237,6 +237,25 @@ conditional repeated-connector budget remain
 paper proofs with executable support where recorded.  No internal
 theorem discharges universal Collatz coverage.
 
+\subsection{Separate validation and frontier obligations}
+
+A complete refinement theorem must connect accepted executable
+certificates, guards, and return events to the internal definitions
+listed above.  Exact test receipts and source provenance make that
+comparison auditable; they do not replace the missing refinement
+proofs.  This obligation concerns the relation between implementations
+and formal statements, separately from the mathematical construction
+of a complete reduction family.
+
+Extending a verified interval $1\le n\le M$ to $1\le n\le M'$ requires
+coverage of every $M<n\le M'$.  A collection of guarded certificates
+can supply that coverage, provided its union, cutoffs, and remaining
+individual cases leave no holes.  Proposition~\ref{limits:interval}
+then closes the enlarged interval by strong induction.  Selected huge
+inputs and sparse infinite classes do not by themselves supply this
+complete frontier cover.
+\source{COUNTEREXAMPLE_BOUNDS.md}
+
 \subsection{How to reproduce and audit the report}
 
 From the repository root, run

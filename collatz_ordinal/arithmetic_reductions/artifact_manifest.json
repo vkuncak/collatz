@@ -1,0 +1,32 @@
+{
+  "artifacts_sha256": {
+    "POLYNOMIAL.md": "3cb26e354af3c73863ffe58a93d56b5587ef60a4587e95c0e9d961eef72f023a",
+    "RATIONAL_FAMILIES.md": "51ff2478c2b608cafc8f2fa73eaed29b8dbc66b9f198e9c2199ac55b9bda5fb2",
+    "REPORT.md": "3664bd10258b5ca732057a535f095a93b90e46c655c911a8ea88d17504114795",
+    "TWO_PHASE.md": "31366e744a36a9a8b3df87b155a219c863b162616734cd71d0e6afde06ce4aa0",
+    "UNIFORM_MERGER.md": "9987da4d922e012cfa9830a90978b748176818bf318c6c7faf6c2f62d5e00c06",
+    "independent_verification.json": "aec3460da7cd5857d4a74fbe1e093d10d7f8a9831cf8430f0a288aefd75da6c7",
+    "polynomial_certificates.py": "4e9b90c482ed817829d74b4c093cacd263196209cdbfc0703fee28a940483782",
+    "polynomial_checks.json": "536bd3dc08563a600fabdd8ab73d189b4465dce2e08701c128633cd3f5378094",
+    "proof_review.json": "e8a2c322237f3a2efc890d85cf9d0c13566da3cc0c63e51abe95e72c5324a63f",
+    "rational_checks.json": "4725cca14d2806f8ebc1fc1d1198434b13ff6d7136e3f1a673255c439899cb61",
+    "rational_families.py": "a258481a9915c33e1e6d5bda25d35207498af87eb4dbe3575cf67a40dffb1bde",
+    "two_phase.py": "fb47bc1147313a8ccb53b6db3d9e3118d9829fec0575f9ce0a01252a7f22ac97",
+    "two_phase_checks.json": "f73b386d3a0467ba51e8e209e82207ed84c53017663d7a55ce1342cf404cd2e6",
+    "uniform_checks.json": "98e752aefd91c2b208c0cbd0f37f7141ea97764c4edd96a7454917137a1de5f2",
+    "uniform_merger.py": "b15ca5c8354fa73c15b3c1026752aedd8389727dc2a6127dad47c41a1649952c",
+    "verify_independent.py": "4d08421056ce41e397cf2d01c363a7da2860ff590a4ffba62170e2a760809e61"
+  },
+  "external_dependencies_sha256": {
+    "collatz_ordinal/counterexample_search/pattern_search/coalescence/coalescence_filters.json": "7ef6152a141a79883e9886b9e5a57ba99fd655a5b96850302af231ff5a37a731"
+  },
+  "reproduction_commands": [
+    "python3 collatz_ordinal/arithmetic_reductions/two_phase.py --self-check",
+    "python3 collatz_ordinal/arithmetic_reductions/polynomial_certificates.py --include-auxiliary",
+    "python3 collatz_ordinal/arithmetic_reductions/rational_families.py",
+    "python3 collatz_ordinal/arithmetic_reductions/uniform_merger.py",
+    "python3 collatz_ordinal/arithmetic_reductions/verify_independent.py --large-searches"
+  ],
+  "schema_version": 1,
+  "scope": "Integrity of arithmetic-reduction notes, code, exact receipts and proof review; does not by itself establish mathematical correctness."
+}

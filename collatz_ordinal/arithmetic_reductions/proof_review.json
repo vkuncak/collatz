@@ -1,0 +1,94 @@
+{
+  "baseline_commit": "bf557f5fc9e5644986e253bc37ea4d3aecf46c24",
+  "finite_dependency": {
+    "canonical_records_sha256": "d087798827fa3e208e2ea1fb4dff37fa071606feda3279e6b5c492e8cfb094b9",
+    "independent_receipt": "independent_verification.json",
+    "maximum_odd_count": 66,
+    "minimum_coefficient": [
+      1,
+      131072
+    ],
+    "receipt": "polynomial_checks.json",
+    "starts_inclusive": [
+      1,
+      1313
+    ]
+  },
+  "infinite_subfamily_of_designated_residual_family_proved": false,
+  "new_lean_declarations": 0,
+  "precision_corrections": [
+    "Evenness in the first-checkpoint valuation proof made explicit",
+    "Resonant exclusion retains the stronger a<=K+r+1 scope",
+    "Report theorem parameters R and K explicitly restricted to integers"
+  ],
+  "reviewed_at_utc": "2026-12-06T21:38:32.145251+00:00",
+  "reviewed_notes_sha256": {
+    "POLYNOMIAL.md": "3cb26e354af3c73863ffe58a93d56b5587ef60a4587e95c0e9d961eef72f023a",
+    "RATIONAL_FAMILIES.md": "51ff2478c2b608cafc8f2fa73eaed29b8dbc66b9f198e9c2199ac55b9bda5fb2",
+    "REPORT.md": "3664bd10258b5ca732057a535f095a93b90e46c655c911a8ea88d17504114795",
+    "TWO_PHASE.md": "31366e744a36a9a8b3df87b155a219c863b162616734cd71d0e6afde06ce4aa0",
+    "UNIFORM_MERGER.md": "9987da4d922e012cfa9830a90978b748176818bf318c6c7faf6c2f62d5e00c06"
+  },
+  "reviews": [
+    {
+      "checks": [
+        "Exact source data and integer margin",
+        "Two-phase intermediate cutoff, complete final-depth enumeration, and candidate-count scope",
+        "Fixed prefix affine coefficients, exponent guard, common checkpoint, and original-source comparison",
+        "Checkpoint lift actual-prefix/formal-suffix distinction and finite-strengthening dependency",
+        "One-run offset delay and both fixed two-phase orientations",
+        "No inference of infinite residual-family coverage from the single r=2 intersection"
+      ],
+      "files": [
+        "TWO_PHASE.md",
+        "POLYNOMIAL.md",
+        "RATIONAL_FAMILIES.md",
+        "UNIFORM_MERGER.md",
+        "REPORT.md"
+      ],
+      "reviewer": "root"
+    },
+    {
+      "checks": [
+        "Arbitrary-word lift and auxiliary finite dependencies",
+        "Uniform map, guard, complete phase boundaries, strict margin, and unique residual intersection"
+      ],
+      "files": [
+        "POLYNOMIAL.md",
+        "UNIFORM_MERGER.md"
+      ],
+      "result": "passed",
+      "reviewer": "rational_heights"
+    },
+    {
+      "checks": [
+        "Basic and strengthened checkpoint proofs",
+        "Long-run cancellation and strengthened resonant total depth",
+        "Uniform exponent guard and shared long phase"
+      ],
+      "files": [
+        "POLYNOMIAL.md",
+        "RATIONAL_FAMILIES.md",
+        "UNIFORM_MERGER.md"
+      ],
+      "result": "passed",
+      "reviewer": "diophantine_tools"
+    },
+    {
+      "checks": [
+        "Suffix offset bound and proportional delay",
+        "Fixed-template valuation cutoffs",
+        "Stronger resonant exclusion a<=K+r+1 and total depth L+r+3"
+      ],
+      "files": [
+        "RATIONAL_FAMILIES.md"
+      ],
+      "result": "passed",
+      "reviewer": "polynomial_measures"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Ordinary mathematical proof review by collaborating agents and root; exact finite controls are separate. Not external peer review or Lean kernel verification.",
+  "status": "passed",
+  "universal_collatz_coverage_proved": false
+}

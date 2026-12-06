@@ -1,0 +1,46 @@
+{
+  "complete_decisions_compared": 16383,
+  "decision_sha256": "0e812d0865a7ee4b4c69c274d7846bc6775a5ccf0d0b9359b15851886c717f4a",
+  "endpoints_tested_per_target": 129,
+  "first_mersenne_checkpoint_classification_exponents": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+  ],
+  "intermediate_above_original_target_control": {
+    "first_even": 1,
+    "first_odd": 5,
+    "intermediate": 121,
+    "second_even": 1,
+    "second_odd": 1,
+    "source": 31
+  },
+  "nonmaximal_final_odd_depth_control": {
+    "first_even": 2,
+    "first_odd": 1,
+    "intermediate": 41,
+    "second_even": 1,
+    "second_odd": 1,
+    "source": 109
+  },
+  "original_targets_tested": 127,
+  "scope": "independent finite forward enumeration plus exact family controls; no universal coverage assertion",
+  "source_limit_exclusive": 128,
+  "status": "passed"
+}

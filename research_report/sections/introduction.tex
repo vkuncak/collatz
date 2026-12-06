@@ -1,0 +1,133 @@
+\section{Problem, contributions, and interpretation}
+\label{intro:section}
+
+The Collatz conjecture asks whether every positive integer reaches $1$
+under the map
+\begin{equation}
+ \C(n)=\begin{cases}n/2,& n\equiv0\pmod2,\\
+                    (3n+1)/2,& n\equiv1\pmod2.
+       \end{cases}
+ \label{intro:map}
+\end{equation}
+This report investigates an intermediate object: a finite proof that an
+iterate starting at $n>1$ becomes smaller than $n$.  We call this a
+\emph{first-descent certificate}; a certificate may record any positive
+time at which strict descent holds, unless leastness is explicitly
+required.  Such proofs can be combined by strong induction.  Their
+construction also exposes a second termination question: does a
+procedure attempting to find a proof itself terminate, whether or not
+it succeeds?  The main call-rank analysis addresses this second question;
+preliminary calibration also distinguishes the stopped arithmetic
+relation from expanded models.
+
+The main distinction is between \emph{termination of certificate
+construction} and \emph{coverage by certificates}.  On nonterminal
+inputs, every fixed selector considered here returns a checked
+certificate or an explicit coverage gap.  Independent termination of that computation does not establish
+that every input is accepted.  Large values in a ranking function also
+do not by themselves make a descent argument more effective: they must
+strictly decrease on the specified dependency relation.
+
+\subsection{What the completed work establishes}
+
+The results fall into four connected parts.
+\begin{enumerate}
+\item \textbf{Guarded arithmetic and a hierarchy of proofs.}
+Parity words give exact affine maps on dyadic residue classes.  An exact
+guard compiler transports source certificates through earlier prefixes
+and retains the initial target.  A hierarchy with a frozen base is
+independently total and relatively complete for all inputs that do have
+first descent.  Explicit families show strict separation at every finite
+tier of that particular hierarchy.
+\item \textbf{Exact calibration of recursive dependencies.}
+Allowing every positive setup reset yields intrinsic height $\omega^2$.
+Restricting the setup reset by $y\le n^2$ yields exact natural-valued
+heights and global height $\omega$.  Actual maximal phases, including
+least target-crossing prefixes, satisfy the required bound.  The
+corresponding internal set-theoretic constructions have Lean proofs.
+\item \textbf{Independently bounded language extensions.}
+Finite bursts, input-derived caps on a named subclass, and one even
+connector are handled by proved parsing bounds.  The latest extension
+allows a direct contracting tail after the connector.  Exact dyadic
+classes witness added acceptance and exact tiers; tail estimates
+establish natural densities for specified subfamilies.
+\item \textbf{Positive local measures and precise obstructions.}
+Mixed-base normalization has an exact natural work budget.  Repetition
+of a fixed expanding block has an exact valuation countdown.  Certain
+bounded-window and finite polynomial-valuation features nevertheless
+fail to distinguish the endpoints of actual finite trajectories, preventing
+strict decrease for any ranking based solely on those features.
+\end{enumerate}
+
+The four design obligations are used together throughout: preserve the
+\emph{original target}; preserve \emph{every parity, residue, maximal-run,
+and lower-cutoff guard}; justify each \emph{reset bound independently};
+and prove \emph{construction termination without a universal Collatz
+coverage premise}.  The report supplies a coherent account of completed
+cycles 1--12.  It does not promote the later proposed multi-connector
+parser to an implemented result.
+\source{Collatz_Ordinal_Research_Report.md}
+\source{Collatz_Ordinal_Revised_Plan.md}
+
+\subsection{Relation to established Collatz work}
+
+Stopping times, parity sequences, and affine residue-class arguments are
+classical parts of the subject; Lagarias gives a broad survey
+\citep{lagarias1985}.  Terras and Everett proved that the set of positive
+integers with finite first descent has natural density one
+\citep{terras1976,everett1977}.  Therefore a positive density for one
+explicit new parser subfamily is not an improvement of the general
+density-one theorem.  Its role here is to quantify acceptance added to
+a specified algorithm and to make that addition reproducibly checkable.
+
+Tao's theorem states, in a different and substantially stronger
+almost-all direction, that for every function tending to infinity,
+almost every starting integer in logarithmic density has an orbit
+minimum below that function \citep{tao2022}.  It does not establish
+convergence to $1$ for every positive integer.  Our finitely specified
+certificate languages neither replace that theorem nor establish its
+universal counterpart.
+
+Published verification methods already use dyadic sieves and descent
+below previously checked inputs.  A conservative published reference
+point is Barina's verification of every positive input below $2^{71}$
+\citep{barina2025}.  We do not present this as the latest live record,
+reproduce that computation, or claim a larger verified interval.  Nor
+have we compared the new language-specific classes with all classes
+removed by existing sieves.  ``New'' in the component reports means
+new relative to the preceding selector in this repository; a literature
+novelty claim would require a separate comparison.
+
+The ordinal terminology is standard set-theoretic terminology
+\citep{jech2003}.  The formal developments use a pinned version of the
+\texttt{jech-formal} project \citep{jechformal}.  The exact ordinal heights
+below belong to explicitly defined call relations.  They are not
+proof-theoretic ordinals of the Collatz conjecture and do not demonstrate
+that a proof of Collatz requires transfinite methods.
+
+\subsection{Conventions and proof status}
+
+We use $\N=\{0,1,\ldots\}$ and $\Pos=\N\setminus\{0\}$.
+Actual executions stop on first reaching $1$.  Affine identities may
+use the unrestricted map \eqref{intro:map}, which sends $1$ to $2$;
+whenever a proposed word would continue through $1$, that distinction
+must be checked explicitly.  For $x\ne0$, $\vTwo(x)$ is the exponent of
+$2$ dividing $|x|$.  For $x\ge1$,
+$\bitlen(x)=\lfloor\log_2x\rfloor+1$.  All proof computations use
+integer comparisons; displayed logarithms explain scale rather than
+prescribe floating-point decisions.
+
+Chronological parity words use $0$ for an even step and $1$ for an odd
+step.  The notation $P_a=1^a0$ and $T_q=(10)^q$ describes phase and
+tail blocks, not arbitrary permissible transitions without their
+guards.  A \emph{raw parser} recognizes its stated grammar.  A
+\emph{public selector} may then use earlier selectors as fallbacks.
+Failure of the former alone is not failure of the latter.
+
+Unless a statement is expressly attributed to the internal Lean
+development, its proof is an ordinary mathematical proof accompanied,
+where stated, by exact executable checks.  Section~\ref{evid:section}
+records the formal boundary and the evidence counts.  A repository
+source link specifies the fixed research snapshot supporting a
+statement; such a link is provenance, not a claim that the entire
+associated implementation has been verified in Lean.

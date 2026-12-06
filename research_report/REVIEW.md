@@ -1,0 +1,126 @@
+# Manuscript scope and mathematical review
+
+Date: 6 December 2026.  Research snapshot:
+`265104e635a9526bdb7bc78ba36749856b317b02`.
+
+## Result and scope of this review
+
+The manuscript was compared with the repository reports and selected exact
+records supporting its main statements.  No unresolved mathematical scope
+issue was found in the reviewed statements after the clarifications below.
+This is a manuscript review, not an external peer review or a new formal
+verification of the research code.
+
+The reviewing agent authored `sections/rewriting_barriers.tex` and checked
+that section against its primary sources.  It independently reviewed the
+other sections after their authors had written them.  The review covered
+the arithmetic arguments, theorem hypotheses, original-target conditions,
+ordinal carriers and transition directions, distinction between raw and
+public acceptance, density arguments, and the boundary between paper
+proofs and the recorded internal Lean results.
+
+## Main findings
+
+| Layer | Checks and interpretation retained in the manuscript |
+| --- | --- |
+| Affine certificates | The chronological offset recurrence, parity-residue bijection, least-member test, exact cutoff, composition formula, and pullback of every source guard agree. A point sample cannot replace the least member of a claimed class. |
+| Ordinary basin and copying | The hitting-time rank is restricted to the terminating ordinary-map basin. The multiset copying ranks belong to the stated artificial transition system. Its unrestricted-copy root has rank `omega^omega`; this is not a necessary ordinal for ordinary Collatz trajectories. |
+| Frozen hierarchy | Relative completeness is conditional on an existing finite descent witness. The union is the first-descent domain. Strictness is relative to the unchanged `S_0` catalog and does not exhibit an input outside all tiers. The explicit source exclusions and retained-target continuation are necessary to the tier proofs. |
+| Call ranks | The exact `omega^2` and natural-rank formulas use the full stated positive carrier, including drains below their anchors. Only setup is restricted in the quadratic-reset relation. These are dependency ranks, not per-Collatz-step ranks, runtimes, or proof-theoretic lower bounds. |
+| Actual phases | The quadratic endpoint inequality is independently justified. Least-crossing clipping retains the full maximal-phase guard. Its pointwise first-crossing claim is not promoted to identical first-crossing times on every class lift. |
+| Family parsers | The `6B`, finite-burst, `31B`, and `39B` inequalities were checked algebraically. The adaptive cap covers the named phase-delimited subclass. Generic finite-cap union coverage is not claimed. The second bare tail has its essential entry-above-one guard; a terminal connector has an extra endpoint-parity bit. |
+| Exact family tiers | The terminal threshold, single fixed bridge, direct-tail bridge, and variable-connector statements preserve their source audits and exact cutoffs. The variable-connector family belongs to the earlier cycle-11 domain and is not counted as new cycle-12 coverage. |
+| Densities | The composition counts, canonical-tail comparisons, generating-function moments, and exact remainder inequalities were checked. Uniform prefix covers control the infinite union of cutoff exceptions. The numbers are densities of named subsets, not asserted densities of entire public selectors or convergence sets. Nested subfamilies are not added twice. |
+| Finite-feature barriers | Mixed-base subsystem ranks do not rank the odd arithmetic rule. The substring exclusion is specifically through order five. The polynomial-valuation theorem excludes the stated fixed finite feature template for strict stepwise ranks; it does not exclude checkpoint, history-dependent, or input-dependent schemes. |
+| Counterexample consequences | A first-descent class excludes a least nonterminating or least divergent start, and the minimum of a nontrivial cycle. It does not establish convergence for every class member. No improved contiguous numerical verification interval is claimed. |
+
+The paper-only repeated-connector bound retains the number of tails as its
+parameter and is explicitly distinguished from a completed cycle-13 parser.
+The infinite reset residual is a raw-grammar residual, not an infinite
+public-selector failure set or a family of divergent trajectories.
+
+## Independent finite checks performed for this review
+
+An independent integer affine recurrence reconstructed the three displayed
+cycle-11 classes.  It reproduced their 27-step lengths, seventeen odd
+steps, residues `77304607`, `112449563`, and `128776443` modulo `2^27`,
+cutoffs `72`, `73`, and `74`, and least-representative endpoints
+`74380114`, `108195508`, and `123904729`.
+
+The same recurrence reconstructed the compact cycle-12 class with word
+`P_2^3 A T_3`: depth 24, fifteen odd steps, offset `40690711`, residue
+`7571451`, cutoff 17, and least-representative endpoint `6475573`.
+A direct parity replay also confirmed that `13256071` follows
+`P_3 T_1 0^24` to one in 30 steps, the control demonstrating why a later
+bare tail must be excluded from stopped execution.
+
+The approximate density entries and their stated width bounds were compared
+with the stored rational interval records in `multi_burst_density`,
+`even_connector_density`, and `connector_tail_density`.  The new broad
+direct-tail subset agrees with the recorded value
+`9.279408135690533824730752178941362056...e-8` and width less than
+`1.7e-67`.  These checks inspect exact stored intervals; they are not a new
+execution of all density experiment jobs.
+
+The recorded exhaustive interval metadata agrees with the manuscript:
+99,999 verified starts from 2 through 100,000, no unresolved input, and
+maximum first-descent length 135 at 35,655.  The cumulative evidence totals
+and latest receipt metadata were compared with `CHECKPOINT_CYCLE12.md` and
+the cycle-11 and cycle-12 receipts: 246 Python groups and 464 audited Lean
+declarations, including 378 theorems and 86 definitions.  Cycle 12 adds no
+Lean declaration.
+
+## Clarifications incorporated during review
+
+- The introduction now describes feature collisions on actual finite
+  trajectories.  The strongest substring witness decreases its integer
+  endpoint, while the uniform polynomial construction is expanding.
+- The polynomial-feature corollary permits distinguished feature values
+  at polynomial zeros.  Its endpoint evaluations are proved nonzero, and
+  the universal template is consequently unambiguous even at intermediate
+  roots.
+- A phase-equation spacing typo was corrected.  Section pointers were
+  aligned with the final manuscript order.
+- The established rewriting and parity/conjugacy frameworks receive
+  explicit citations.  The report integrator separately verified their
+  primary bibliographic sources.
+
+## Source map
+
+The primary repository sources used in the review include:
+
+- `arithmetic/RESULTS.md`, `transport/RESULTS.md`, and
+  `recursive_dependencies/REPORT.md` for affine certificates and guard
+  transport;
+- `ordinals/RESULTS.md` and `formal_cycle2/FORMAL_RESULTS_CYCLE2.md` for
+  basin and copying calibration and conditional checkpoint transfer;
+- `repeated_transfer/RESULTS.md`, `recursive_families/RESULTS.md`,
+  `bounded_call_ranks/RESULTS.md`, and the formal cycle-8 through cycle-11
+  reports for hierarchy, intrinsic ranks, and internal phase interfaces;
+- the terminal-ladder, multi-burst, even-connector, connector-tail, and
+  corresponding arithmetic and density reports for grammar-specific
+  proofs and counts;
+- `rewriting/REPORT.md`, `rewrite_cycle2/REPORT.md`,
+  `obligations/RESULTS.md`, `switching_barriers/REPORT.md`, and
+  `switching_geometry/RESULTS.md` for exact local work and feature barriers;
+- `COUNTEREXAMPLE_BOUNDS.md`, `CHECKPOINT_CYCLE12.md`, the selected JSON
+  records, and formal/review receipts for interpretation and evidence.
+
+Component paths in this list are relative to `collatz_ordinal/` unless
+they name a repository-root document.  The manuscript's source links and
+companion manifest identify the exact files.
+
+## Limits of this review
+
+The complete historical Python suite and Lean builds were not rerun for
+this manuscript review.  Recorded replay results remain historical
+evidence at the pinned snapshot.  Hash validation, LaTeX compilation,
+cross-reference checking, and PDF inspection are separate report-validation
+operations and must be reported according to what the integrator actually
+executes.
+
+This review does not prove the ambient set theory consistent, remove its
+documented bootstrap assumptions, establish a Python-to-internal-Lean
+refinement, or certify literature novelty.  It does not establish universal
+first descent, universal selector coverage, a new numerical counterexample
+lower bound, or the absence of counterexamples to Collatz.

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "validated_at_utc": "2026-12-06T17:30:58.603741+00:00",
+  "research_snapshot": "265104e635a9526bdb7bc78ba36749856b317b02",
+  "build": {
+    "command": "bash research_report/build.sh",
+    "compiler": "Tectonic 0.17.0",
+    "pdf": "collatz_ordinal_report.pdf",
+    "pdf_sha256": "7d10da2df410853bc068b8c2e40ea3fef462ef172177d7dcb1d0c28e0d67a773",
+    "pages": 44,
+    "pdf_bytes": 289031,
+    "tex_warnings": 0,
+    "overfull_boxes": 0,
+    "underfull_boxes": 0,
+    "unresolved_markers": false,
+    "replacement_characters": false,
+    "uri_links": 93,
+    "pinned_source_links": 81,
+    "text_blocks_outside_body_margin_by_over_5pt": []
+  },
+  "references": {
+    "labels": 132,
+    "explicit_label_references": 57,
+    "duplicate_labels": [],
+    "unresolved_label_references": [],
+    "bibliography_entries": 9,
+    "cited_bibliography_entries": 9,
+    "unresolved_bibliography_keys": []
+  },
+  "source_integrity": {
+    "command": "python3 research_report/check_sources.py",
+    "source_and_receipt_hashes": 61,
+    "cited_source_paths": 51,
+    "each_source_compared_with_git_snapshot": true,
+    "formal_receipts": 11,
+    "preserved_recorded_formal_artifact_hashes": 188,
+    "recorded_lean_declarations": 464
+  },
+  "review": {
+    "record": "REVIEW.md",
+    "independent_source_and_scope_review": true,
+    "all_44_pages_rendered": true,
+    "initial_full_document_page_overviews_reviewed": true,
+    "final_detail_pages_reviewed": [
+      19,
+      30,
+      41,
+      44
+    ],
+    "layout_corrections": "Moved the long formal revision to its own line; split the decimal enclosure without oversized alignment; fixed a math bookmark and bibliography spacing.",
+    "full_historical_python_replay_performed": false,
+    "new_lean_replay_performed": false,
+    "scope": "Manuscript review, finite example reconstruction, source integrity and document validation; not external peer review or an implementation refinement."
+  },
+  "report_inputs_sha256": {
+    ".gitignore": "bf35426f8360d8bcff21a86142e8c45ac20348f2d5f3f5912c0d9172dfb2258f",
+    "README.md": "7368ba425a9c85204078bd2899de8961ca051e49e6e9d32b42bc6043507e32f3",
+    "REVIEW.md": "b757d048d70a760bee9640b0d4f830b3824146786fb44f3dc76f2779df419c40",
+    "build.sh": "1c79cdaa7c7d8710f5e48ebf7c63418e0018c5d4baccc757fa593c15963e1d5b",
+    "check_sources.py": "9f040cc2d2c596ff5afa5dd7e4ddf24a42aa1368b2d59348fdda07e0f5602ac3",
+    "main.tex": "dbeed6e1760b065098659f0b7431f5a8ea67159c61898c50463b563c15d42b79",
+    "references.bib": "8150cc1e377e739da787399eced578d79b6948b87a6b3e5db2bbb48298016a63",
+    "sections/density.tex": "fb3bda9aa6ac5123df4a50110a301dba323a185d97204a78fd0bc2e38d3d192f",
+    "sections/evidence.tex": "30b1aa126110eaab3eeb65358737d05708bbb30696ebd72362dbc8446fe78585",
+    "sections/families_parsers.tex": "527d489286e77903f36f6a799474b837428661b05dc3df0e9dce511aca60f1a9",
+    "sections/guarded_descent.tex": "0f0b32e6c2826fd53aef723d6fbb7ef3dab89f03da947d36980e3ed237c919ee",
+    "sections/hierarchy_ordinals.tex": "62d96fa5d91c43182a4fcfe87e9fc9f04e644d6d792ee3c139ae8b241b132b72",
+    "sections/introduction.tex": "47d9183162ba5aaede55ec9acd722281c3c06b84ada8358cdd7a2da32ceaf725",
+    "sections/limits_next_steps.tex": "969a798abfd2f59c2579d31e82abc4ea1c375a6c0f6847b87f3e89b1264efa6d",
+    "sections/ordinal_calibration.tex": "97fe4102d69d50a2ca020338a442f4f89f174c6c0983ccbd1a762c03a18ec85a",
+    "sections/rewriting_barriers.tex": "42dd310e3ecf4c137ac2b55a999f73dfaa297192d337ae7e50e594fadb05d4ec",
+    "source_manifest.json": "2078654dc80b89c8fd4ec1413cdbed6ba017023ea8e795f1672d1d3fd37ea9f5"
+  }
+}

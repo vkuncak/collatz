@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs,longtable,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx,xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\hypersetup{
+  colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Guarded Collatz Descent, Recursive Certificates, and Ordinal Calibration},
+  pdfauthor={Collatz Ordinal Research Project},
+  pdfsubject={Research report for completed cycles 1--12; no universal coverage claim}
+}
+\urlstyle{tt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\setlist{itemsep=3pt,topsep=5pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Pos}{\mathbb{N}_{>0}}
+\newcommand{\C}{C}
+\newcommand{\vTwo}{v_2}
+\DeclareMathOperator{\bitlen}{bitlen}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/265104e635a9526bdb7bc78ba36749856b317b02/}
+\newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
+  \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
+\newcommand{\snapshot}{\texttt{265104e635a9}}
+\title{Guarded Collatz Descent, Recursive Certificates,\\and Ordinal Calibration}
+\author{Collatz Ordinal Research Project\\[3pt]
+  \small Working research report for completed cycles 1--12}
+\date{6 December 2026\\[3pt]\small Research snapshot \snapshot; draft for review}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study finite certificates for first descent under the shortcut Collatz
+map, with particular attention to the well-founded structure of the
+procedures that construct them.  Exact affine parity certificates compose
+while retaining the original target, residue conditions, and lower
+cutoffs.  A frozen hierarchy of total selectors is relatively complete
+for the first-descent domain, while explicit dyadic families separate
+every finite tier.  The full recursive call abstraction with arbitrary
+positive resets has exact intrinsic height $\omega^2$.  An independently
+proved quadratic reset bound reduces its height to $\omega$ and yields
+exact natural-valued ranks.  Internal set-theoretic Lean developments
+connect actual maximal phases and their least target crossings to that
+bounded relation.  Separately, bounded parsers recognize increasingly
+expressive families of expanding phases, contracting tails, and even
+connectors; exact rational estimates establish natural densities for
+specified subsets of the added acceptance.  Mixed-base normalization
+admits an exact finite work budget, and several finite-feature ranking
+templates have explicit obstructions.  We distinguish paper proofs,
+executable checks, and the internal Lean interface throughout.  Universal
+certificate coverage, a concrete implementation refinement, and a new
+numerical lower bound on a counterexample remain unproved.  The report
+consolidates the repository's results without claiming literature priority.
+\end{abstract}
+
+\vfill
+\noindent\small
+\textbf{Reproducibility.} All repository source links are fixed to the
+research snapshot above.  Build instructions, source hashes, and report
+validation are supplied alongside this document in
+\texttt{research\_report/} in the
+\href{https://github.com/vkuncak/collatz}{project repository}.
+\normalsize
+\newpage
+\tableofcontents
+\newpage
+
+\input{sections/introduction}
+\input{sections/guarded_descent}
+\input{sections/ordinal_calibration}
+\input{sections/hierarchy_ordinals}
+\input{sections/families_parsers}
+\input{sections/density}
+\input{sections/rewriting_barriers}
+\input{sections/limits_next_steps}
+
+\appendix
+\input{sections/evidence}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\end{document}

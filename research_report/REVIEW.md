@@ -1,3 +1,76 @@
+# Definitions and proof-direction editorial review
+
+Date: 6 December 2026. Manuscript baseline:
+`3e905ea19d7ed17bcafff5a1530b63d9677c8a41`.
+The editorial branch starts from merged main at
+`14a133ac8eb1e8fc78ffb4d1c726f569fdd401e4`, whose tree is identical
+to that manuscript baseline.
+Supporting research remains pinned to
+`88b54dac1c9619c60c244d29512babdad62b1b58`.
+
+## Purpose and mathematical organization
+
+This pass makes the current constructive direction explicit through shared
+objects: reduction certificates, their coverage, inverse word maps, and the
+original-target score. A guarded word is distinguished from a successful
+descent certificate. The report title now reflects the broader reduction
+criterion, whose special cases include both descent and inverse ancestry.
+
+The induction and minimality results now appear before their applications.
+The common-checkpoint and interval formulations share a single induction
+proposition, with their existing labels retained. The least-start versus
+cycle-minimum distinction is proved once in this foundation.
+
+The normalized affine coefficients now sit beside the forward and inverse
+word maps. Positive integer inversion enforces the parity word; additional
+source guards still restrict the domain. Chronological concatenation has
+inverse order Inv_P composed with Inv_Q. Applying an inverse at a forward
+checkpoint gives one exact source formula, tested for integrality,
+positivity, and comparison with the original input. Intermediate states
+need not lie below that input.
+
+The one-odd-run inverse proof, concrete family reductions, checkpoint scan,
+and ternary lift reuse this notation. Numeric checkpoint indices use p;
+P and Q denote words. Guard domains use Gamma, leaving G for the rational
+generator. Coordinate updates use calligraphic T, leaving T_q for the
+alternating-tail blocks. The existing target score is explicitly defined
+as D_N(w), with D_k its actual-prefix specialization.
+
+Independent review prompted two precision corrections. The exact source
+test now explicitly characterizes a certificate using the specified
+guarded rule; an underlying actual-path certificate can exist outside a
+narrower optional guard. The cumulative-multiplier link now reads
+A_j = 1/rho_(E_j), since the jth odd checkpoint occurs after E_j shortcut
+steps. This removes the earlier implicit reindexing. The review confirmed
+the unrestricted-path convention, inverse composition order, original-source
+comparison, and the unchanged finite scope of the window exclusions.
+
+## Allocation and preservation
+
+The full rational-rank obstruction moves intact to the rewriting/feature-
+barrier appendix, with its theorem label preserved and a short main-text
+reference. Numeric counterexample interpretation and search scope belong
+to the search appendix. Implementation-refinement and verification-frontier
+tasks belong to the evidence appendix.
+
+The final main section is now the mathematical research program. It
+prioritizes parameterized later-checkpoint and several-phase inverse
+reductions, states the coverage obligation, and identifies the complementary
+need for ordered forward arithmetic. Proposed constructions remain marked
+as unproved; the report does not assert that two inverse phases suffice.
+The last paragraph states the leading constructive goal and the theorem
+needed to close it, rather than returning to validation qualifications.
+
+This is a reorganization and compact reformulation of the established
+arguments. Frozen research sources, executable implementations, finite
+receipts, and historical Lean artifacts are unchanged. No research test
+suite or Lean build is claimed to have been rerun during this editorial
+pass. Mathematical scope review, preservation checks, source integrity,
+reference auditing, compilation, and PDF inspection are recorded separately
+in report_validation.json.
+
+---
+
 # Retained-target proof progress and manuscript integration review
 
 Date: 6 December 2026. Supporting research snapshot:

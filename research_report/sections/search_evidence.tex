@@ -15,9 +15,20 @@ The new arguments and computations are not new Lean declarations.
 The conservative external benchmark is the published verification of all
 positive integers below $2^{71}$ \citep{barina2025}; that computation was
 not rerun here.  The project's complete recorded local interval remains
-$2\le n\le100{,}000$.  The later selected-input experiments extend far
+$2\le n\le100{,}000$: all $99{,}999$ inputs have checked first-descent
+certificates.  The largest recorded first-descent length is $135$
+shortcut steps, attained at $35{,}655$.  Strong induction closes this
+finite interval by Proposition~\ref{limits:interval}.
+The later selected-input experiments extend far
 beyond the external benchmark in magnitude without covering an enlarged
 contiguous interval.
+\source{collatz_ordinal/arithmetic/experiment_results.json}
+
+The structural selectors can leave gaps inside an already verified
+interval.  The cycle-12 selector gaps at $703$ and $927$, for example,
+are limitations of that certificate language; both inputs belong to
+the earlier complete numerical audit.
+\source{COUNTEREXAMPLE_BOUNDS.md}
 
 The uniform family inventories certify first descent for every positive
 nonterminal instance obtained by repeating a nonzero binary motif of
@@ -35,14 +46,27 @@ a common contracting parity prefix handles all sufficiently large
 parameters, and a finite replay handles the remaining positive
 nonterminal instances.  The independent inventory review checks
 completeness of both parameter catalogues and all $42{,}980$ finite
-exceptions.  This establishes the quantified first-descent statements;
-it does not convert them into separate convergence theorems for every
-member without a further argument about the smaller endpoints.
+exceptions.  This establishes the quantified first-descent statements.
 \source{collatz_ordinal/counterexample_search/pattern_search/REPORT.md}
 \source{collatz_ordinal/counterexample_search/verify_uniform_independent.py}
 \source{collatz_ordinal/counterexample_search/uniform_independent_review.json}
 
-For the remaining defects, the finite coalescence catalogue contains
+The distinction between first descent and convergence applies equally
+to an explicit arithmetic class.  For example,
+\[
+ n\equiv7{,}571{,}451\pmod{2^{24}}
+ \quad\Longrightarrow\quad
+ \C^{24}(n)=\frac{3^{15}n+40{,}690{,}711}{2^{24}}<n.
+\]
+Its cutoff $17$ is below the least positive representative.
+By Proposition~\ref{limits:minimum}, this class contains neither a least
+nonterminating start nor a minimum on a nontrivial cycle.  Convergence
+of every member still requires closure of its smaller endpoint;
+the class certificate alone does not supply that closure.
+\source{COUNTEREXAMPLE_BOUNDS.md}
+\source{collatz_ordinal/connector_tail_arithmetic/RESULTS.md}
+
+For the remaining defects, the earlier finite coalescence catalogue contains
 $70$ exact merger clauses.  For $L\ge7$, their common effective modulus
 is $1458$; respectively $438$, $672$, and $673$ exponent classes survive
 for defects $1$, $5$, and $17$.  A surviving class has merely escaped
@@ -106,7 +130,7 @@ The stronger $70$-clause coalescence filter was analyzed separately.
 \source{collatz_ordinal/counterexample_search/macro/odd_exponent_results.jsonl}
 
 Table~\ref{search:huge} records complete convergence of several compactly
-specified huge inputs.  The first three pass the stored coalescence
+specified huge inputs.  The first three pass the stored $70$-clause coalescence
 catalogue.  The final two are, respectively, one million decimal nines
 and one million decimal ones.
 

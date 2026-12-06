@@ -9,11 +9,13 @@ under the shortcut map
        \end{cases}
  \label{intro:map}
 \end{equation}
-A finite path from $n>1$ to a positive value below $n$ is a
-\emph{first-descent certificate}.  The certificate need not use the
-least such time unless leastness is explicitly asserted.  Universal
-first descent implies convergence by strong induction, so a complete
-certificate language would settle the conjecture.
+The constructive goal is a \emph{reduction certificate}: a smaller
+positive input whose trajectory joins the trajectory of the original
+input.  Forward descent is the special case in which the smaller
+input is itself a later checkpoint.  Definition~\ref{red:certificate}
+and Proposition~\ref{red:induction} give the precise certificate and
+strong-induction principle.  A first-descent certificate need not use
+the least descent time unless leastness is explicitly asserted.
 
 The work establishes exact certificate arithmetic, independently
 terminating procedures for constructing some certificates, and
@@ -25,12 +27,20 @@ Likewise, a total rational generator can enumerate exactly the
 terminating integers without proving that it enumerates every positive
 integer.
 
+The current direction is to construct parameterized smaller sources
+for the structured residual families, then prove coverage of the
+remaining inputs.  Exact inverse word maps keep the original source
+comparison visible.  Later checkpoints and paths with several inverse
+odd runs are the leading extensions; forward multiplier constraints
+describe paths that have not crossed below their original targets.
+
 \subsection{The dependency structure of the main results}
 
 The main text follows mathematical dependencies rather than the order
-of the experiments.  The foundational result is the exact affine map
-of a parity word, together with its unique dyadic guard
-(Section~\ref{cert:section}).  It supports three complementary lines.
+of the experiments.  Section~\ref{cert:section} defines reduction
+certificates and coverage, proves their induction principle, and
+develops exact forward and inverse word maps with their guards.
+The source test~\eqref{red:source-map} then supports three complementary lines.
 \begin{enumerate}
 \item \textbf{An exact rational coverage problem.}
 Section~\ref{rat:section} gives a decreasing recursion on positive
@@ -60,9 +70,8 @@ in rational coordinates, proves filtered distinct-state inequalities,
 forces finite exit from every fixed positive multiplier band,
 and characterizes eventual periodicity by bounded cumulative
 multipliers.  Aperiodic paths must have increasingly large expansion
-records.  A separate result rules out a broad finite ranking template.
-Section~\ref{limits:section} states the exact missing
-obligations and the resulting research direction.
+records.  Section~\ref{limits:section} ends the main text with the
+precise coverage obligation and the most promising proof directions.
 \end{enumerate}
 
 Four conditions recur in these arguments: retain the \emph{original
@@ -77,8 +86,9 @@ Appendices~\ref{fam:families-parsers} and~\ref{dens:section}.
 Exact intrinsic call ranks and abstract ordinal calibration appear in
 Appendices~\ref{ord:section} and~\ref{cal:section}; only the finite
 rank needed by actual phase calls is used in the main argument.
-Mixed-base rewriting and the earlier finite-feature obstructions are
-in Appendix~\ref{rw:section}.  Targeted trajectory and compressed
+Mixed-base rewriting, finite-feature obstructions, and the independent
+obstruction to finite rational-function rankings are in
+Appendix~\ref{rw:section}.  Targeted trajectory and compressed
 cycle evidence, followed by the formalization and reproducibility
 boundary, complete the report.
 

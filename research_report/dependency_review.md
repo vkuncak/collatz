@@ -1,3 +1,33 @@
+# Dependency update: definitions and the current proof direction
+
+Date: 6 December 2026. Manuscript baseline: `3e905ea19d7e`.
+
+The main text now has a single constructive goal: complete coverage by
+reduction certificates. Forward descent, direct ancestry, and later mergers
+are specializations of the same definition. The exact inverse word map
+expresses their common source test while preserving the original input.
+
+| Material | Current location and reason |
+|---|---|
+| Reduction certificate, coverage, strong induction, and minimality | Beginning of the affine-arithmetic section; these foundations are used throughout the later constructions. |
+| Inverse word map and integer admissibility | Beside the forward affine map and parity-cylinder lemma; this is the common arithmetic for direct and later-checkpoint inversions. |
+| Normalized coefficients and chronological composition | Affine-arithmetic section; the source test and later target-score argument use the same definitions. |
+| Target score | Forward-constraints section; it packages the exact original-target crossing without introducing another margin or rank. |
+| Full finite rational-rank obstruction | Rewriting/feature-barrier appendix; it is a limitation of a separate template, not a dependency of the active constructive reductions. |
+| Search interpretations and numerical frontier scope | Search/evidence appendices; these do not interrupt the final mathematical priorities. |
+| Most promising proof directions | Final section before appendices; leading with later-checkpoint and several-phase inverse certificates, followed by their universal coverage and the complementary ordered-arithmetic problem. |
+
+All earlier source/result labels needed by the revised proofs are retained.
+The moved rank proof is preserved rather than summarized away. The four
+equivalent global coverage formulations remain available together, while
+the final section distinguishes a forward prefix above N from an input
+outside a particular certificate family's coverage.
+
+The preceding research snapshot and its sources remain unchanged. The
+historical allocation audits below describe the earlier manuscript states.
+
+---
+
 # Dependency update for retained-target proof progress
 
 Date: 6 December 2026. Research snapshot:

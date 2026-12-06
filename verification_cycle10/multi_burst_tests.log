@@ -1,0 +1,13 @@
+test_R_two_conservativity_and_raw_monotonicity (collatz_ordinal.multi_burst.test_multi_burst.MultiBurstTests.test_R_two_conservativity_and_raw_monotonicity) ... ok
+test_exact_rational_budgets_and_natural_dependency_edges (collatz_ordinal.multi_burst.test_multi_burst.MultiBurstTests.test_exact_rational_budgets_and_natural_dependency_edges) ... ok
+test_input_derived_adaptive_cap_accepts_unbounded_uniform_burst_family (collatz_ordinal.multi_burst.test_multi_burst.MultiBurstTests.test_input_derived_adaptive_cap_accepts_unbounded_uniform_burst_family) ... ok
+test_named_general_phase_lists_have_exact_tier_and_input_bounds (collatz_ordinal.multi_burst.test_multi_burst.MultiBurstTests.test_named_general_phase_lists_have_exact_tier_and_input_bounds) ... ok
+test_persistent_raw_obstruction_and_preserved_public_coverage (collatz_ordinal.multi_burst.test_multi_burst.MultiBurstTests.test_persistent_raw_obstruction_and_preserved_public_coverage) ... ok
+test_rejects_changed_original_cutoff_and_malformed_structure (collatz_ordinal.multi_burst.test_multi_burst.MultiBurstTests.test_rejects_changed_original_cutoff_and_malformed_structure) ... ok
+test_shared_programs_match_flat_guards_and_actual_parity (collatz_ordinal.multi_burst.test_multi_burst.MultiBurstTests.test_shared_programs_match_flat_guards_and_actual_parity) ... ok
+test_strict_new_entire_cylinder_and_exact_named_tier (collatz_ordinal.multi_burst.test_multi_burst.MultiBurstTests.test_strict_new_entire_cylinder_and_exact_named_tier) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.101s
+
+OK

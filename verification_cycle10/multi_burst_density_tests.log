@@ -1,0 +1,10 @@
+test_composition_count_against_literal_small_phase_lists (collatz_ordinal.multi_burst_density.test_density.MultiBurstDensityTests.test_composition_count_against_literal_small_phase_lists) ... ok
+test_invalid_inputs_are_not_silently_counted (collatz_ordinal.multi_burst_density.test_density.MultiBurstDensityTests.test_invalid_inputs_are_not_silently_counted) ... ok
+test_one_burst_specialization_matches_previous_independent_count (collatz_ordinal.multi_burst_density.test_density.MultiBurstDensityTests.test_one_burst_specialization_matches_previous_independent_count) ... ok
+test_rigorous_intervals_refine_and_contain_later_partial_sums (collatz_ordinal.multi_burst_density.test_density.MultiBurstDensityTests.test_rigorous_intervals_refine_and_contain_later_partial_sums) ... ok
+test_tail_threshold_is_minimal_and_satisfies_proved_bounds (collatz_ordinal.multi_burst_density.test_density.MultiBurstDensityTests.test_tail_threshold_is_minimal_and_satisfies_proved_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.025s
+
+OK

@@ -1,0 +1,18 @@
+{
+  "output": "/workspace/scratch/a96b3860d2c1/collatz_ordinal/multi_burst_arithmetic/results.json",
+  "named_subclass_lift_audits": 14,
+  "uniform_ladder_lift_audits": 18,
+  "fixed_class_lift_audits": 3,
+  "reset_audits": 13,
+  "finite_adaptive_reset_raw_successes": 0,
+  "default_three_gain_lower_bound": {
+    "numerator": 15811,
+    "denominator": 2121982279680,
+    "rounded_decimal_50_significant_digits": "7.4510518543935892779490828589500316255534471853257E-9"
+  },
+  "adaptive_gain_lower_bound": {
+    "numerator": 1,
+    "denominator": 543219174604800,
+    "rounded_decimal_50_significant_digits": "1.8408775808171992822951383414678590323106651924965E-15"
+  }
+}

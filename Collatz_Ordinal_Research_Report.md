@@ -1,7 +1,7 @@
-# Collatz from the viewpoint of ordinals: research through cycle 9
+# Collatz from the viewpoint of ordinals: research through cycle 10
 
 Date: 6 December 2026. This report consolidates the executed research in
-cycles 1–9. Previous reports, source files, and execution receipts remain
+cycles 1–10. Previous reports, source files, and execution receipts remain
 available. Statements below distinguish paper proofs, executable checks,
 and kernel-checked internal theorems.
 
@@ -32,21 +32,24 @@ arbitrarily high levels, while an explicit reset family remains outside
 that grammar. These distinctions are part of the results, not omitted
 premises.
 
-The newest arithmetic improvement continues through a second expanding
-burst after a first contracting tail fails to close the original target.
-Its complete recognizer has a proved input-size bound: every successful
-two-burst word has fewer than fourteen times the original input's bit
-length in shortcut steps. Every input congruent to 9,709,639 modulo 2^24
-is newly covered relative to the previous public selector; a separate
-uniform family supplies arbitrarily high frozen tiers. These are entire
-guarded classes, not extrapolations from finite sample runs.
+The newest arithmetic improvement permits any supplied finite number
+R of expanding bursts and contracting tails, with the proved complete
+recognition bound K<18((4/3)^R-1)B, where B is the original input's bit
+length. A separate adaptive selector chooses R=max(3,B), independently
+of trajectory success. It accepts a proved subclass requiring
+arbitrarily many bursts and arbitrarily high frozen hierarchy tiers.
+Every fixed public burst cap is strictly weaker than the next cap.
+These statements concern precisely specified accepted sets; they do
+not make the adaptive parser universally successful.
 
-The new internal phase theorem proves the quadratic setup bound from
-explicit closed-phase arithmetic identities and then composes it with
-the natural call rank. Deriving those identities from a constructed
-maximal phase remains a separate formal obligation.
-[Cycle-9 parser and coverage](collatz_ordinal/two_burst/REPORT.md)
-[Cycle-9 conditional phase theorem](collatz_ordinal/formal_cycle9/FORMAL_RESULTS_CYCLE9.md)
+The new internal phase theorem also closes the conditional boundary
+from cycle 9. Lean now constructs the actual maximal odd and even runs,
+derives every parity guard and the phase equations, and proves that
+their positive odd endpoint is below n². Actual maximal-phase setup
+edges therefore decrease the previously verified natural call rank.
+Concrete Python refinement and original-target clipping remain separate.
+[Cycle-10 parser and coverage](collatz_ordinal/multi_burst/REPORT.md)
+[Actual internal phases](collatz_ordinal/formal_cycle10/FORMAL_RESULTS_CYCLE10.md)
 
 ## 1. Conventions and the four obligations
 
@@ -612,6 +615,145 @@ This is a raw-language obstruction. Some members, including j=2
 (n=1819), are accepted by the S_3 fallback. It is neither a universal
 public-gap theorem nor evidence of a divergent Collatz trajectory.
 
+## 6C. Finite burst counts and an input-derived adaptive selector
+
+### The complete bound for any supplied finite count
+
+The two-burst language extends to any fixed positive count R. The
+same syntax, exact full-word cutoff, maximal-tail guards, and original
+target are retained. Let x_i be successive tail endpoints and suppose
+the last endpoint is below n. Each preceding burst start is below its
+tail entry, so the earlier tail inequality gives
+
+\[
+x_{i-1}^3<x_i^4,\qquad
+3^Q<\prod_{i=1}^R x_i
+<n^{3((4/3)^R-1)}.
+\]
+
+Combining this with 2ell<15Q and 3^12>2^19 yields
+
+\[
+\boxed{K<18\big((4/3)^R-1\big)B.}
+\]
+
+The implementation computes the rational right side with integers,
+uses its floor as a finite parity budget, and checks strictness by
+cross multiplication. It never searches for a supposedly successful
+R. Greedy recognition remains complete for the stated finite-count
+language, and its first successful tail gives the minimum raw burst
+count. The earlier public selector is retained as a common fallback.
+
+### A broad subclass with exact counts and a bounded successful tier
+
+Consider R nonempty phase lists. Every phase has run length at least
+two, and each list's last run is at least three. Each nonfinal tail
+has one 10 pair; the final tail has q>=4 pairs. Impose the full exact
+affine cutoff. Write M for the total number of expanding phases.
+
+Every proper burst has multiplier at least 81/64>1, so every proper
+tail remains above the original input. A complete frozen-base audit
+and induction across preliminary phases and failed single-pair tails
+prove, on every admitted class member,
+
+\[
+\text{minimum raw bursts}=R,\qquad
+\text{minimum frozen tier}=M.
+\]
+
+These metadata belong to the proved named subclass. Generic burst
+certificates do not carry an unsupported tier claim.
+
+There is also an original-input bound on both quantities. Each extra
+phase beyond the R terminal phases contributes a multiplier at least
+9/8. Cubing the necessary contraction inequality and using
+(81/64)^3>2 and (9/8)^6>2 gives
+
+\[
+n>2^{(M+R)/2+1},\qquad
+\boxed{M+R\le2B-3.}
+\]
+
+Since M>=R, this implies B>=R+2. Consequently the separate adaptive
+recognizer with cap R(n)=max(3,B) accepts the entire named subclass.
+It uses the same independently finite budget, which grows exponentially
+in B. This is not an efficiency claim or a general stopping-time bound.
+
+The adaptive public selector preserves the fixed-three selector and
+has a strict gain over it. It is not proved to contain the union of all
+generic fixed-R languages: a successful generic word with R>B is not
+covered by the named-subclass bound.
+
+### Strictness at every fixed count
+
+Let Q=P_3T_1. For every fixed positive cap r, set
+t=max(0,3-r) and q=r+t+2. The full exact-cutoff class for
+
+\[
+Q^rP_2^tP_3T_q
+\]
+
+contracts, since 81/64<4/3, 9/8<4/3, and 27/16<(4/3)^2.
+It has minimum raw burst count r+1 and exact frozen tier r+t+1>=4.
+It is therefore outside the public cap-r selector, including the
+common cycle-7/S_3 fallback, and inside cap r+1. The adaptive selector
+also accepts it by the proved input bound.
+
+Thus the public fixed-cap accepted sets strictly increase at every
+finite count, and the adaptive set is not contained in any fixed-cap
+set. This does not assert the reverse inclusion for all large caps.
+
+As a concrete new class above cycle 9, phase lists ((2,3),(3),(3))
+with final q=4 give
+
+\[
+n\equiv10{,}444{,}635\pmod{2^{27}},\qquad n\ge79.
+\]
+
+Every member has minimum three bursts and exact frozen tier four.
+The least member reaches 10,049,509 after 27 shortcut steps. Two other
+placements of the preliminary P_2 give distinct 27-bit classes, with
+least members 57,393,223 and 46,435,143. These are certified examples;
+no global least-new-input theorem is claimed.
+[Independent arithmetic and family proofs](collatz_ordinal/multi_burst_arithmetic/RESULTS.md)
+
+### Exact densities for proved new subsets
+
+Let S be the total odd steps in the expanding phases. There are
+
+\[
+\binom{M-1}{R-1}\binom{S-M-R-1}{M-1}
+\]
+
+groups with these parameters, provided M>=R and S>=2M+R. Their first
+contracting final-tail length is the least q>=4 satisfying
+
+\[
+3^{S+R-1+q}<2^{S+M+2R-2+2q}.
+\]
+
+Canonical cylinders are disjoint across the phase groups and burst
+counts. The uniform no-00 prefix estimate proves natural-density
+existence and makes all cutoff exceptions negligible. Exact parameter
+sums with rigorously bounded infinite tails give:
+
+| Proved subset | Natural density, approximately | Consequence |
+|---|---:|---|
+| R=2, M>=4 | 3.1587563046196673e-7 | A stronger lower bound for the cycle-9 gain over the one-burst public selector |
+| R=3, M>=4 | 2.8886411399834086e-8 | Strict new fixed-three coverage above cycle 9 |
+| All R>=4 | 5.3244501422175414e-10 | Strict adaptive coverage above the fixed-three public selector |
+
+The recorded rational enclosures use S<=256, with explicitly bounded
+infinite remainders. These values are densities of the proved subsets,
+and hence lower bounds on the corresponding lower natural densities
+of public gains. The complete generic accepted sets' densities are
+not being asserted. No orbit sampling estimates these numbers.
+[Exact counting, tail bounds, and receipts](collatz_ordinal/multi_burst_density/DENSITY.md)
+
+The even-endpoint reset obstruction from Section 6B survives every
+finite pure-burst count and the adaptive selector's raw grammar.
+A guarded even connector is the next structural coverage question.
+
 ## 7. What is actually kernel checked
 
 The formal developments use the pinned Jech companion and Lean 4.36.0.
@@ -621,8 +763,8 @@ hypothesis. The reported kernel axioms are propext, Classical.choice,
 and Quot.sound. The documented upstream bootstrap boundary remains part
 of the assumptions. These facts are recorded in each receipt.
 
-Through cycle 9 there are 370 audited public declarations: 302 theorems
-and 68 definitions. Important interfaces now include:
+Through cycle 10 there are 425 audited public declarations: 344 theorems
+and 81 definitions. Important interfaces now include:
 
 - Internal terminating-basin rank and height exactly omega; conditional
   checkpoint transfer; finite arithmetic and affine composition soundness.
@@ -650,20 +792,30 @@ and 68 definitions. Important interfaces now include:
   n+1=2^h*a, and 2y+1<=3^h*a to y<n², together with exact first-even
   and reduced-endpoint interfaces. These supplied identities imply an
   actual bounded setup edge and strict decrease of the natural call rank.
+- Canonical internal powers-of-two/odd-cofactor factorization, proved
+  by independently decreasing halving; actual maximal odd and even
+  runs with every parity guard and finite iterate identity; the bound
+  0<maximalPhaseEndpoint(n)<n² for positive odd n>1; and a well-founded
+  four-scheme call interface whose setups use these actual phases.
 
-The last graph permits arbitrary positive setup resets and even unused
+The full abstract graph permits arbitrary positive setup resets and even unused
 drain states. This structural overapproximation strengthens its
 independence from arithmetic coverage. It does not identify every
 concrete Python transition with an internal edge. The cycle-7 mathematical
 certificate predicate now uses normalized residue/cutoff data, but the
 Python serialization, compressed compiler, parser, and checker are not
 yet refined to it. The least representative is choice-defined using
-internal leastness; executable extraction is not claimed.
+internal leastness. The canonical factorization likewise selects
+internally proved unique witnesses with classical choice. Executable
+extraction is not claimed. The actual-phase interface still overapproximates
+source and continuation choices and does not formalize Python returns,
+certificate selection, or clipping.
 [Cycle-5 guard theorem](collatz_ordinal/formal_cycle5/FORMAL_RESULTS_CYCLE5.md)
 [Cycle-6 graph theorem](collatz_ordinal/formal_cycle6/FORMAL_RESULTS_CYCLE6.md)
 [Cycle-7 certificate theorem](collatz_ordinal/formal_cycle7/FORMAL_RESULTS_CYCLE7.md)
 [Cycle-8 intrinsic ranks](collatz_ordinal/formal_cycle8/FORMAL_RESULTS_CYCLE8.md)
 [Cycle-9 conditional phase inclusion](collatz_ordinal/formal_cycle9/FORMAL_RESULTS_CYCLE9.md)
+[Cycle-10 actual maximal phases](collatz_ordinal/formal_cycle10/FORMAL_RESULTS_CYCLE10.md)
 
 ## 8. Ordinal interpretation and barriers that remain in force
 
@@ -744,11 +896,12 @@ ranked schemes. Thus the ordinary arithmetic proof places the actual
 logical call dependencies inside the quadratic abstraction.
 
 Cycle 9 kernel-checks the quadratic conclusion from the displayed
-closed-phase identities and its composition with the natural rank.
-Extraction of those identities from a constructed maximal phase and
-complete Python transition refinement remain outside that theorem.
-They must be distinguished from the verified abstract graph and
-conditional arithmetic theorems. The executable arithmetic module
+closed-phase identities. Cycle 10 derives those identities from
+actual internal maximal odd and even runs and proves the full-phase
+setup belongs to the bounded call graph. Complete Python transition
+refinement and the actual clipping interface remain separate. They
+must be distinguished from the verified abstract graph and internal
+phase theorems. The executable arithmetic module
 checks full and clipped phases and verifies edges symbolically, including
 levels too large to materialize their rank integers. Its optional integer
 display limit is not selector fuel or a mathematical termination premise.
@@ -803,20 +956,21 @@ No claim of priority in the research literature is made.
 | 7 | 20 | 31 |
 | 8 | 12 | 65 |
 | 9 | 15 | 15 |
-| Total | 165 | 370 |
+| 10 | 21 | 55 |
+| Total | 186 | 425 |
 
 Every completed cycle has exact commands, execution logs, source/result
-hashes, and its own formal receipt. The cycle-9 replay preserved the
-previous recorded Python artifacts; its formal replay preserved all 120
-hashes recorded by formal cycles 1–8. Reproduction instructions are in
+hashes, and its own formal receipt. The cycle-10 replay preserved the
+previous recorded Python artifacts; its formal replay preserved all 139
+hashes recorded by formal cycles 1–9. Reproduction instructions are in
 [README.md](README.md). Tests support the implementations; parameter-wide
 claims rely on the written proofs and, where specified, the Lean kernel.
 
-The next coverage work studies a parameterized finite burst count with
-a proved input-derived recognition bound, while keeping the infinite
-even-connector obstruction explicit. The next formal task constructs
-actual guarded phases to discharge the closed-phase identities, followed
-by concrete checker/compiler refinement as a separate obligation.
+The next coverage work studies a guarded even connector after an
+insufficient tail, with a separate complete recognition-bound proof.
+An input-relative connector bound is a candidate admission condition,
+not a universal Collatz hypothesis. Concrete checker/compiler refinement
+and the clipping interface remain the next formal obligations.
 The principal missing theorem is still universal coverage or another
 independently justified global progress argument.
 The complete revised priorities and acceptance criteria are in

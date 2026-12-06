@@ -1,0 +1,1810 @@
+{
+  "scope": "uniform exact-tier/burst-count subclass; no global Collatz coverage or generic tier assignment",
+  "named_subclass_lift_audits": 14,
+  "named_subclass_records": [
+    {
+      "phase_lists": [
+        [
+          3
+        ]
+      ],
+      "final_pairs": 4,
+      "lift": 0,
+      "input": 455,
+      "minimum_bursts": 1,
+      "minimum_frozen_tier": 1,
+      "full_word_depth": 12,
+      "full_word_endpoint": 244,
+      "proper_tail_endpoints": [],
+      "maximal_parser_depth": 12,
+      "maximal_parser_endpoint": 244,
+      "maximal_final_pairs": 4,
+      "adaptive_cap": 9,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 2,
+      "phase_and_burst_bound": 15,
+      "previous_cap_raw_status": "no_positive_previous_cap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ]
+      ],
+      "final_pairs": 4,
+      "lift": 1,
+      "input": 4551,
+      "minimum_bursts": 1,
+      "minimum_frozen_tier": 1,
+      "full_word_depth": 12,
+      "full_word_endpoint": 2431,
+      "proper_tail_endpoints": [],
+      "maximal_parser_depth": 12,
+      "maximal_parser_endpoint": 2431,
+      "maximal_final_pairs": 4,
+      "adaptive_cap": 13,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 2,
+      "phase_and_burst_bound": 23,
+      "previous_cap_raw_status": "no_positive_previous_cap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "final_pairs": 4,
+      "lift": 0,
+      "input": 49223,
+      "minimum_bursts": 2,
+      "minimum_frozen_tier": 3,
+      "full_word_depth": 21,
+      "full_word_endpoint": 37423,
+      "proper_tail_endpoints": [
+        62299
+      ],
+      "maximal_parser_depth": 21,
+      "maximal_parser_endpoint": 37423,
+      "maximal_final_pairs": 4,
+      "adaptive_cap": 16,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 5,
+      "phase_and_burst_bound": 29,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "final_pairs": 4,
+      "lift": 1,
+      "input": 2146375,
+      "minimum_bursts": 2,
+      "minimum_frozen_tier": 3,
+      "full_word_depth": 21,
+      "full_word_endpoint": 1631746,
+      "proper_tail_endpoints": [
+        2716507
+      ],
+      "maximal_parser_depth": 21,
+      "maximal_parser_endpoint": 1631746,
+      "maximal_final_pairs": 4,
+      "adaptive_cap": 22,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 5,
+      "phase_and_burst_bound": 41,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "final_pairs": 4,
+      "lift": 0,
+      "input": 46435143,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 27,
+      "full_word_endpoint": 44678467,
+      "proper_tail_endpoints": [
+        58769479,
+        74380123
+      ],
+      "maximal_parser_depth": 27,
+      "maximal_parser_endpoint": 44678467,
+      "maximal_final_pairs": 4,
+      "adaptive_cap": 26,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 7,
+      "phase_and_burst_bound": 49,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "final_pairs": 4,
+      "lift": 1,
+      "input": 180652871,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 27,
+      "full_word_endpoint": 173818630,
+      "proper_tail_endpoints": [
+        228638791,
+        289370971
+      ],
+      "maximal_parser_depth": 27,
+      "maximal_parser_endpoint": 173818630,
+      "maximal_final_pairs": 4,
+      "adaptive_cap": 28,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 7,
+      "phase_and_burst_bound": 53,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "final_pairs": 8,
+      "lift": 0,
+      "input": 631963679,
+      "minimum_bursts": 2,
+      "minimum_frozen_tier": 3,
+      "full_word_depth": 31,
+      "full_word_endpoint": 342031492,
+      "proper_tail_endpoints": [
+        1799615323
+      ],
+      "maximal_parser_depth": 31,
+      "maximal_parser_endpoint": 342031492,
+      "maximal_final_pairs": 8,
+      "adaptive_cap": 30,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 5,
+      "phase_and_burst_bound": 57,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "final_pairs": 8,
+      "lift": 1,
+      "input": 2779447327,
+      "minimum_bursts": 2,
+      "minimum_frozen_tier": 3,
+      "full_word_depth": 31,
+      "full_word_endpoint": 1504292959,
+      "proper_tail_endpoints": [
+        7914910555
+      ],
+      "maximal_parser_depth": 31,
+      "maximal_parser_endpoint": 1504292959,
+      "maximal_final_pairs": 8,
+      "adaptive_cap": 32,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 5,
+      "phase_and_burst_bound": 61,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "final_pairs": 10,
+      "lift": 0,
+      "input": 202939204894747,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 6,
+      "full_word_depth": 48,
+      "full_word_endpoint": 148444395059386,
+      "proper_tail_endpoints": [
+        650138732087131,
+        925685811897499
+      ],
+      "maximal_parser_depth": 48,
+      "maximal_parser_endpoint": 148444395059386,
+      "maximal_final_pairs": 10,
+      "adaptive_cap": 48,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 9,
+      "phase_and_burst_bound": 93,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "final_pairs": 10,
+      "lift": 1,
+      "input": 484414181605403,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 6,
+      "full_word_depth": 48,
+      "full_word_endpoint": 354335527154035,
+      "proper_tail_endpoints": [
+        1551875705816923,
+        2209604276446363
+      ],
+      "maximal_parser_depth": 48,
+      "maximal_parser_endpoint": 354335527154035,
+      "maximal_final_pairs": 10,
+      "adaptive_cap": 49,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 9,
+      "phase_and_burst_bound": 95,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "final_pairs": 12,
+      "lift": 0,
+      "input": 173434682027867,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 5,
+      "full_word_depth": 50,
+      "full_word_endpoint": 95146991691292,
+      "proper_tail_endpoints": [
+        246941178121711,
+        791104037918239
+      ],
+      "maximal_parser_depth": 50,
+      "maximal_parser_endpoint": 95146991691292,
+      "maximal_final_pairs": 12,
+      "adaptive_cap": 48,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 8,
+      "phase_and_burst_bound": 93,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "final_pairs": 12,
+      "lift": 1,
+      "input": 1299334588870491,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 5,
+      "full_word_depth": 50,
+      "full_word_endpoint": 712820387975239,
+      "proper_tail_endpoints": [
+        1850029131419119,
+        5926777896113695
+      ],
+      "maximal_parser_depth": 50,
+      "maximal_parser_endpoint": 712820387975239,
+      "maximal_final_pairs": 12,
+      "adaptive_cap": 51,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 8,
+      "phase_and_burst_bound": 99,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          2,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3
+        ]
+      ],
+      "final_pairs": 14,
+      "lift": 0,
+      "input": 10254643011401979,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 6,
+      "full_word_depth": 57,
+      "full_word_endpoint": 3560038613203285,
+      "proper_tail_endpoints": [
+        36958399364030491,
+        118400419056349639
+      ],
+      "maximal_parser_depth": 59,
+      "maximal_parser_endpoint": 2670028959902464,
+      "maximal_final_pairs": 15,
+      "adaptive_cap": 54,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 9,
+      "phase_and_burst_bound": 105,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          2,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3
+        ]
+      ],
+      "final_pairs": 14,
+      "lift": 1,
+      "input": 154369831087257851,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 6,
+      "full_word_depth": 57,
+      "full_word_endpoint": 53591583712202992,
+      "proper_tail_endpoints": [
+        556358896232390683,
+        1782358749111677383
+      ],
+      "maximal_parser_depth": 57,
+      "maximal_parser_endpoint": 53591583712202992,
+      "maximal_final_pairs": 14,
+      "adaptive_cap": 58,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 9,
+      "phase_and_burst_bound": 113,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    }
+  ],
+  "uniform_ladder_lift_audits": 18,
+  "uniform_ladder_records": [
+    {
+      "phase_lists": [
+        [
+          3
+        ]
+      ],
+      "final_pairs": 6,
+      "lift": 0,
+      "input": 29127,
+      "minimum_bursts": 1,
+      "minimum_frozen_tier": 1,
+      "full_word_depth": 16,
+      "full_word_endpoint": 8749,
+      "proper_tail_endpoints": [],
+      "maximal_parser_depth": 18,
+      "maximal_parser_endpoint": 6562,
+      "maximal_final_pairs": 7,
+      "adaptive_cap": 15,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 2,
+      "phase_and_burst_bound": 27,
+      "previous_cap_raw_status": "no_positive_previous_cap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 0,
+      "R": 1,
+      "h": 3,
+      "after_h_final_pairs": 20737,
+      "after_h_final_pairs_above_original": false
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ]
+      ],
+      "final_pairs": 6,
+      "lift": 1,
+      "input": 94663,
+      "minimum_bursts": 1,
+      "minimum_frozen_tier": 1,
+      "full_word_depth": 16,
+      "full_word_endpoint": 28432,
+      "proper_tail_endpoints": [],
+      "maximal_parser_depth": 16,
+      "maximal_parser_endpoint": 28432,
+      "maximal_final_pairs": 6,
+      "adaptive_cap": 17,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 2,
+      "phase_and_burst_bound": 31,
+      "previous_cap_raw_status": "no_positive_previous_cap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 0,
+      "R": 1,
+      "h": 3,
+      "after_h_final_pairs": 67393,
+      "after_h_final_pairs_above_original": false
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          2,
+          2,
+          3
+        ]
+      ],
+      "final_pairs": 6,
+      "lift": 0,
+      "input": 26302459,
+      "minimum_bursts": 1,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 25,
+      "full_word_endpoint": 11247742,
+      "proper_tail_endpoints": [],
+      "maximal_parser_depth": 25,
+      "maximal_parser_endpoint": 11247742,
+      "maximal_final_pairs": 6,
+      "adaptive_cap": 25,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 5,
+      "phase_and_burst_bound": 47,
+      "previous_cap_raw_status": "no_positive_previous_cap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 3,
+      "R": 1,
+      "h": 3,
+      "after_h_final_pairs": 26661313,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          2,
+          2,
+          3
+        ]
+      ],
+      "final_pairs": 6,
+      "lift": 1,
+      "input": 59856891,
+      "minimum_bursts": 1,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 25,
+      "full_word_endpoint": 25596649,
+      "proper_tail_endpoints": [],
+      "maximal_parser_depth": 27,
+      "maximal_parser_endpoint": 19197487,
+      "maximal_final_pairs": 7,
+      "adaptive_cap": 26,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 5,
+      "phase_and_burst_bound": 49,
+      "previous_cap_raw_status": "no_positive_previous_cap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 3,
+      "R": 1,
+      "h": 3,
+      "after_h_final_pairs": 60673537,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "final_pairs": 6,
+      "lift": 0,
+      "input": 3337031,
+      "minimum_bursts": 2,
+      "minimum_frozen_tier": 2,
+      "full_word_depth": 22,
+      "full_word_endpoint": 1268461,
+      "proper_tail_endpoints": [
+        4223431
+      ],
+      "maximal_parser_depth": 24,
+      "maximal_parser_endpoint": 951346,
+      "maximal_final_pairs": 7,
+      "adaptive_cap": 22,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 4,
+      "phase_and_burst_bound": 41,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 0,
+      "R": 2,
+      "h": 3,
+      "after_h_final_pairs": 3006721,
+      "after_h_final_pairs_above_original": false
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "final_pairs": 6,
+      "lift": 1,
+      "input": 7531335,
+      "minimum_bursts": 2,
+      "minimum_frozen_tier": 2,
+      "full_word_depth": 22,
+      "full_word_endpoint": 2862784,
+      "proper_tail_endpoints": [
+        9531847
+      ],
+      "maximal_parser_depth": 22,
+      "maximal_parser_endpoint": 2862784,
+      "maximal_final_pairs": 6,
+      "adaptive_cap": 23,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 4,
+      "phase_and_burst_bound": 43,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 0,
+      "R": 2,
+      "h": 3,
+      "after_h_final_pairs": 6785857,
+      "after_h_final_pairs_above_original": false
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "final_pairs": 8,
+      "lift": 0,
+      "input": 6508143355,
+      "minimum_bursts": 2,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 33,
+      "full_word_endpoint": 2641753846,
+      "proper_tail_endpoints": [
+        10424787247
+      ],
+      "maximal_parser_depth": 33,
+      "maximal_parser_endpoint": 2641753846,
+      "maximal_final_pairs": 8,
+      "adaptive_cap": 33,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 6,
+      "phase_and_burst_bound": 63,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 2,
+      "R": 2,
+      "h": 4,
+      "after_h_final_pairs": 8349246721,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "final_pairs": 8,
+      "lift": 1,
+      "input": 15098077947,
+      "minimum_bursts": 2,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 33,
+      "full_word_endpoint": 6128538247,
+      "proper_tail_endpoints": [
+        24184201519
+      ],
+      "maximal_parser_depth": 33,
+      "maximal_parser_endpoint": 6128538247,
+      "maximal_final_pairs": 8,
+      "adaptive_cap": 34,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 6,
+      "phase_and_burst_bound": 65,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "certified",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 2,
+      "R": 2,
+      "h": 4,
+      "after_h_final_pairs": 19369207297,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "final_pairs": 10,
+      "lift": 0,
+      "input": 686002233179,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 41,
+      "full_word_endpoint": 264318204349,
+      "proper_tail_endpoints": [
+        976749273415,
+        1236198299167
+      ],
+      "maximal_parser_depth": 43,
+      "maximal_parser_endpoint": 198238653262,
+      "maximal_final_pairs": 11,
+      "adaptive_cap": 40,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 7,
+      "phase_and_burst_bound": 77,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 1,
+      "R": 3,
+      "h": 5,
+      "after_h_final_pairs": 1113834737665,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "final_pairs": 10,
+      "lift": 1,
+      "input": 2885025488731,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 41,
+      "full_word_endpoint": 1111606813792,
+      "proper_tail_endpoints": [
+        4107780432199,
+        5198909609503
+      ],
+      "maximal_parser_depth": 41,
+      "maximal_parser_endpoint": 1111606813792,
+      "maximal_final_pairs": 10,
+      "adaptive_cap": 42,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 7,
+      "phase_and_burst_bound": 81,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 1,
+      "R": 3,
+      "h": 5,
+      "after_h_final_pairs": 4684301964289,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "final_pairs": 12,
+      "lift": 0,
+      "input": 513603315387207,
+      "minimum_bursts": 4,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 49,
+      "full_word_endpoint": 187843284132040,
+      "proper_tail_endpoints": [
+        650029196036935,
+        822693201234247,
+        1041221082812095
+      ],
+      "maximal_parser_depth": 49,
+      "maximal_parser_endpoint": 187843284132040,
+      "maximal_final_pairs": 12,
+      "adaptive_cap": 49,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 8,
+      "phase_and_burst_bound": 95,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 0,
+      "R": 4,
+      "h": 6,
+      "after_h_final_pairs": 1055426737729537,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "final_pairs": 12,
+      "lift": 1,
+      "input": 1076553268808519,
+      "minimum_bursts": 4,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 49,
+      "full_word_endpoint": 393734416226689,
+      "proper_tail_endpoints": [
+        1362512730835783,
+        1724430174964039,
+        2182481940188863
+      ],
+      "maximal_parser_depth": 55,
+      "maximal_parser_endpoint": 166106706845635,
+      "maximal_final_pairs": 15,
+      "adaptive_cap": 50,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 8,
+      "phase_and_burst_bound": 97,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 0,
+      "R": 4,
+      "h": 6,
+      "after_h_final_pairs": 2212258119155713,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          10
+        ]
+      ],
+      "final_pairs": 20,
+      "lift": 0,
+      "input": 934384550049891781174011,
+      "minimum_bursts": 5,
+      "minimum_frozen_tier": 7,
+      "full_word_depth": 81,
+      "full_word_endpoint": 277433394724336312756387,
+      "proper_tail_endpoints": [
+        1496703377167319330147143,
+        1894265211727388527217479,
+        2397429408592476104759623,
+        3034246595249852570086399
+      ],
+      "maximal_parser_depth": 81,
+      "maximal_parser_endpoint": 277433394724336312756387,
+      "maximal_final_pairs": 20,
+      "adaptive_cap": 80,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 12,
+      "phase_and_burst_bound": 157,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 2,
+      "R": 5,
+      "h": 10,
+      "after_h_final_pairs": 4926586382605389989412865,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          10
+        ]
+      ],
+      "final_pairs": 20,
+      "lift": 1,
+      "input": 3352236189279150130586363,
+      "minimum_bursts": 5,
+      "minimum_frozen_tier": 7,
+      "full_word_depth": 81,
+      "full_word_endpoint": 995331382416188901526636,
+      "proper_tail_endpoints": [
+        5369634188930787111029575,
+        6795943270365527437396807,
+        8601115701556370662955335,
+        10885787059782281620302847
+      ],
+      "maximal_parser_depth": 81,
+      "maximal_parser_endpoint": 995331382416188901526636,
+      "maximal_final_pairs": 20,
+      "adaptive_cap": 82,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 12,
+      "phase_and_burst_bound": 161,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 2,
+      "R": 5,
+      "h": 10,
+      "after_h_final_pairs": 17674822599001468163850241,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          22
+        ]
+      ],
+      "final_pairs": 44,
+      "lift": 0,
+      "input": 170398616859456977739010132213882639761573363342592839,
+      "minimum_bursts": 12,
+      "minimum_frozen_tier": 12,
+      "full_word_depth": 177,
+      "full_word_endpoint": 27070411144876703399339098795832020824690769054905334,
+      "proper_tail_endpoints": [
+        215660749462750237450934698583195215948241287980469063,
+        272945636038793269273839227894356445184492880100281159,
+        345446820611597731424702772803794875936623801376918343,
+        437206132336553378834389446829802889857289498617662279,
+        553339011238450370087274143643969282475632021687978823,
+        700319686098663749641706338049398623133221777448848199,
+        886342102718621308140284584093770132402983812083698503,
+        1121776723753255093115047676743677823822526387168430919,
+        1419748666000213477223732215878717245775384958760045383,
+        1796869405406520182111286085721501514184471588430682439,
+        2274162841217627105484596452241275353889721854107582463
+      ],
+      "maximal_parser_depth": 177,
+      "maximal_parser_endpoint": 27070411144876703399339098795832020824690769054905334,
+      "maximal_final_pairs": 44,
+      "adaptive_cap": 177,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 24,
+      "phase_and_burst_bound": 351,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 0,
+      "R": 12,
+      "h": 22,
+      "after_h_final_pairs": 15175641456763382252649586153548877356504830781362798593,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          22
+        ]
+      ],
+      "final_pairs": 44,
+      "lift": 1,
+      "input": 361960559467693085033803510607671287713915753615543111,
+      "minimum_bursts": 12,
+      "minimum_frozen_tier": 12,
+      "full_word_depth": 177,
+      "full_word_endpoint": 57502938366581240485711092047362191356477516121542383,
+      "proper_tail_endpoints": [
+        458106333076299060745907568112833973512924625669671751,
+        579790827799690998756539265892805497727295229363178311,
+        733797766433983920301245008395581958061108024662772551,
+        928712798143010899131263213750658415671089843713821511,
+        1175402135149748169213005004903177057333723083450305351,
+        1487618327298900026660209459330583463187993277491792711,
+        1882766945487670346241827596965269695597303991825550151,
+        2382876915382832781962313052409169458490337864654211911,
+        3015828596031397739671052456955355095901833859952986951,
+        3816908066852237764271175765834121293250758479002999111,
+        4830774272109863420405706828633809761770491199988170751
+      ],
+      "maximal_parser_depth": 177,
+      "maximal_parser_endpoint": 57502938366581240485711092047362191356477516121542383,
+      "maximal_final_pairs": 44,
+      "adaptive_cap": 178,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 24,
+      "phase_and_burst_bound": 353,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 0,
+      "R": 12,
+      "h": 22,
+      "after_h_final_pairs": 32236081332172707936091421194357552966030690787228909569,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          38
+        ]
+      ],
+      "final_pairs": 76,
+      "lift": 0,
+      "input": 20021875449446257990127111858758788441681329026744532102110432301871852526920968037158570823,
+      "minimum_bursts": 20,
+      "minimum_frozen_tier": 20,
+      "full_word_depth": 305,
+      "full_word_endpoint": 1381638653011523643534072650073056128527326852074169415524712949933790614251351289939988677,
+      "proper_tail_endpoints": [
+        25340186115705420268754625946241591621502932049473548441733515882056563354384350172028816199,
+        32071173052689672527642573463212014395964648375114959746568981038227837995392693186473970503,
+        40590078394810366792797632039377705719892758099754870929251366626507107462918877314131118919,
+        51371817968431870472134503049837408801739271970002258519833760886673057882756704100697197383,
+        65017457116296586066295230422450470514701266087034108439164603622195588882863953627444890439,
+        82287719162812866740154901003413876745168789891402543493317701459341292179874691309734939463,
+        104145394565435034468008546582445687755604249706306344108730215909478822915153906188883282759,
+        131809014996878715498573316768407823565686628534543966762611679510434135251991662520305404743,
+        166820784605424624302881854035016151700322139239032207933930406880393202428301947877261527879,
+        211132555516240540133334846513067316995720207474400138166380671207997646823319652782159121223,
+        267214640575241933606251915118100823072708387584787674866825536997622021760763935552420137799,
+        338193529478040572220412580071346354201396553036996901003326070262615371290966855933531736903,
+        428026185745645099216459671652797729536142512437449202832334557676122579290129927040876104519,
+        541720641334332078695831771935572126444180367303646647334673424558842639414070688911108819783,
+        685615186688764037099412086355958472530915777368677788032946052957285215508433215653122100039,
+        867731720652966984453943421794259941796940280732232825479197348274064100877860788560982657863,
+        1098222958951411339699522143208360238836752542801732169747109143909362377673542560522493676359,
+        1389938432422879976807207712498080927277764936983442277336185010260286759243077303161281059143,
+        1759140828535207470646622261130383673585921248369669132253609153610675429667019711813496340479
+      ],
+      "maximal_parser_depth": 307,
+      "maximal_parser_endpoint": 1036228989758642732650554487554792096395495139055627061643534712450342960688513467454991508,
+      "maximal_final_pairs": 77,
+      "adaptive_cap": 304,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 40,
+      "phase_and_burst_bound": 605,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 0,
+      "R": 20,
+      "h": 38,
+      "after_h_final_pairs": 77279884754880004206360234810485422439474579899866091118400338260275078944202794975115004084225,
+      "after_h_final_pairs_above_original": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          38
+        ]
+      ],
+      "final_pairs": 76,
+      "lift": 1,
+      "input": 85207026692149812750717373887858889595328317624054492122466926681212054119347742635027286855,
+      "minimum_bursts": 20,
+      "minimum_frozen_tier": 20,
+      "full_word_depth": 305,
+      "full_word_endpoint": 5879834877771888244776791782247684434328160950084203386880281405607764617220109151959408126,
+      "proper_tail_endpoints": [
+        107840143157252106762626676326821407144087401992943966592497204080909005994799486772456409927,
+        136485181183397197621449387226133343416735618147319707718629273914900460712168100446390143815,
+        172739057435237078239646880708075012761806016717701505081390174798545895588837752127462525767,
+        218622869566471927147053083396157438026660739908340967368634439979409649104622780036319759175,
+        276694569295066032795489058673261757502492498946494036825927963098940337148038205983467195207,
+        350191564264067947756790839883346911839092068979156515357815078297096364202985854447825668935,
+        443211198521710996379688406727360935296350899801744964749734708469762585944403972035529362247,
+        560939173129040479793043139764316183734444107561583471011382990407043272835886277107466849095,
+        709938640991441857238070223764212670038905823632629080498781597233914142182918569464137730887,
+        898516092504793600566932626951581660517990183035046180006270458999172586200256314478049315655,
+        1137184429576379400717524105985595539093081325403730321570436049670827804409699398011281165127,
+        1439249043682605179033116446638019354164681052464096188237583125364641439956025800608027724615,
+        1821549570910797179713788002776243245114674457024871738238191143039624322444345153894535088967,
+        2305398675683977680575262941013682857098259859672103293707710665409524533093624335397770971975,
+        2917770198912534251978067159720442366014985134897505731098821310908929487196618299487803886407,
+        3692802907998676162659741249021184869487715561354655690921945721619113882233220035289251793735,
+        4673703680435824518366235018292437100445390007339486108823087553924191007201419107162959301447,
+        5915156220551590406057266195026365705251196728039037106479220185435304243489296057503120365895,
+        7486369591635606607666227528080244095708545858924406337887763047191556933166140322777386713087
+      ],
+      "maximal_parser_depth": 305,
+      "maximal_parser_endpoint": 5879834877771888244776791782247684434328160950084203386880281405607764617220109151959408126,
+      "maximal_final_pairs": 76,
+      "adaptive_cap": 306,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 40,
+      "phase_and_burst_bound": 609,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true,
+      "t": 0,
+      "R": 20,
+      "h": 38,
+      "after_h_final_pairs": 328879740546854537361311387038996611423335440028781986453448356695897977100085674083530833920001,
+      "after_h_final_pairs_above_original": true
+    }
+  ],
+  "fixed_default_three_gain_family": {
+    "family": "expanding_burst_boundaries_then_terminal_tail",
+    "phase_lists": [
+      [
+        3
+      ],
+      [
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "final_pairs": 4,
+    "minimum_bursts": 3,
+    "minimum_frozen_tier": 4,
+    "flat": {
+      "bursts": [
+        {
+          "phase_lengths": [
+            3
+          ],
+          "tail_pairs": 1
+        },
+        {
+          "phase_lengths": [
+            3
+          ],
+          "tail_pairs": 1
+        },
+        {
+          "phase_lengths": [
+            2,
+            3
+          ],
+          "tail_pairs": 4
+        }
+      ],
+      "certificate": {
+        "depth": 27,
+        "residue": 46435143,
+        "word": "111010111010110111010101010",
+        "steps": 27,
+        "odd_steps": 17,
+        "offset": 395314667,
+        "least": 46435143,
+        "lower_bound": 78
+      }
+    }
+  },
+  "fixed_class_lift_records": [
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "final_pairs": 4,
+      "lift": 0,
+      "input": 46435143,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 27,
+      "full_word_endpoint": 44678467,
+      "proper_tail_endpoints": [
+        58769479,
+        74380123
+      ],
+      "maximal_parser_depth": 27,
+      "maximal_parser_endpoint": 44678467,
+      "maximal_final_pairs": 4,
+      "adaptive_cap": 26,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 7,
+      "phase_and_burst_bound": 49,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "final_pairs": 4,
+      "lift": 1,
+      "input": 180652871,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 27,
+      "full_word_endpoint": 173818630,
+      "proper_tail_endpoints": [
+        228638791,
+        289370971
+      ],
+      "maximal_parser_depth": 27,
+      "maximal_parser_endpoint": 173818630,
+      "maximal_final_pairs": 4,
+      "adaptive_cap": 28,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 7,
+      "phase_and_burst_bound": 53,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    },
+    {
+      "phase_lists": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "final_pairs": 4,
+      "lift": 3,
+      "input": 449088327,
+      "minimum_bursts": 3,
+      "minimum_frozen_tier": 4,
+      "full_word_depth": 27,
+      "full_word_endpoint": 432098956,
+      "proper_tail_endpoints": [
+        568377415,
+        719352667
+      ],
+      "maximal_parser_depth": 27,
+      "maximal_parser_endpoint": 432098956,
+      "maximal_final_pairs": 4,
+      "adaptive_cap": 29,
+      "adaptive_status": "recognized",
+      "phase_and_burst_count": 7,
+      "phase_and_burst_bound": 55,
+      "previous_cap_raw_status": "coverage_gap",
+      "cycle9_public_status": "coverage_gap",
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified",
+      "compressed_flat_agreement": true
+    }
+  ],
+  "catalog_audit": {
+    "bank_size": 58,
+    "odd_bank_size": 36,
+    "odd_bank_words_end_00": true,
+    "bank_avoids_four_pairs": true,
+    "every_pumped_word_ends_00": true,
+    "every_pumped_word_avoids_four_pairs": true,
+    "checked_periodic_boundary": "1101101101111101011011101111010011101101111110011110001010100010000"
+  },
+  "W_fixed_R_strict_gain_densities": {
+    "2": {
+      "numerator": 1,
+      "denominator": 8288993280,
+      "rounded_decimal_50_significant_digits": "1.2064191225885515496521189120809614168247944339026E-10"
+    },
+    "3": {
+      "numerator": 1,
+      "denominator": 2121982279680,
+      "rounded_decimal_50_significant_digits": "4.7125746976115294908285895003162555344718532574320E-13"
+    },
+    "4": {
+      "numerator": 1,
+      "denominator": 543227463598080,
+      "rounded_decimal_50_significant_digits": "1.8408494912545037073549177735610373181530676786844E-15"
+    },
+    "5": {
+      "numerator": 1,
+      "denominator": 35600955054363770880,
+      "rounded_decimal_50_significant_digits": "2.8089134082862910573652920128800007906388361796331E-20"
+    },
+    "6": {
+      "numerator": 1,
+      "denominator": 2333144190442784088391680,
+      "rounded_decimal_50_significant_digits": "4.2860617191868454854817077833251965189191225885515E-25"
+    }
+  },
+  "fixed27_bit_gain_density": {
+    "numerator": 1,
+    "denominator": 134217728,
+    "rounded_decimal_50_significant_digits": "7.450580596923828125E-9"
+  },
+  "disjoint_default_three_gain_lower_bound": {
+    "numerator": 15811,
+    "denominator": 2121982279680,
+    "rounded_decimal_50_significant_digits": "7.4510518543935892779490828589500316255534471853257E-9"
+  },
+  "W_adaptive_gain_over_fixed_three_lower_bound": {
+    "numerator": 1,
+    "denominator": 543219174604800,
+    "rounded_decimal_50_significant_digits": "1.8408775808171992822951383414678590323106651924965E-15"
+  },
+  "density_scope": "exact specified subunion densities; lower bounds on full public gains",
+  "reset_audits": 13,
+  "reset_records": [
+    {
+      "j": 1,
+      "input": 27,
+      "uniform_raw_obstruction": false,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_cap": 5,
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified"
+    },
+    {
+      "j": 2,
+      "input": 1819,
+      "uniform_raw_obstruction": true,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_cap": 11,
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified"
+    },
+    {
+      "j": 3,
+      "input": 116507,
+      "uniform_raw_obstruction": false,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a second consecutive even step ends the admitted burst language",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a second consecutive even step ends the admitted burst language",
+      "adaptive_cap": 17,
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified"
+    },
+    {
+      "j": 4,
+      "input": 7456539,
+      "uniform_raw_obstruction": true,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_cap": 23,
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "coverage_gap"
+    },
+    {
+      "j": 5,
+      "input": 477218587,
+      "uniform_raw_obstruction": false,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a second consecutive even step ends the admitted burst language",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a second consecutive even step ends the admitted burst language",
+      "adaptive_cap": 29,
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified"
+    },
+    {
+      "j": 6,
+      "input": 30541989659,
+      "uniform_raw_obstruction": true,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_cap": 35,
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "coverage_gap"
+    },
+    {
+      "j": 7,
+      "input": 1954687338267,
+      "uniform_raw_obstruction": true,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_cap": 41,
+      "default_three_public_status": "certified",
+      "adaptive_public_status": "certified"
+    },
+    {
+      "j": 8,
+      "input": 125099989649179,
+      "uniform_raw_obstruction": true,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_cap": 47,
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "coverage_gap"
+    },
+    {
+      "j": 10,
+      "input": 512409557603043099,
+      "uniform_raw_obstruction": true,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_cap": 59,
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "coverage_gap"
+    },
+    {
+      "j": 11,
+      "input": 32794211686594758427,
+      "uniform_raw_obstruction": false,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a second consecutive even step ends the admitted burst language",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a second consecutive even step ends the admitted burst language",
+      "adaptive_cap": 65,
+      "default_three_public_status": "coverage_gap",
+      "adaptive_public_status": "coverage_gap"
+    },
+    {
+      "j": 30,
+      "input": 681109129273728381492598678733470748274995165414934299,
+      "uniform_raw_obstruction": true,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a failed maximal tail ends even, so another burst cannot start",
+      "adaptive_cap": 179,
+      "public_status": "not_evaluated_in_this_bounded_audit"
+    },
+    {
+      "j": 43,
+      "input": 205852603088562125197459528904334058405813306072249891625702371569623341582107,
+      "uniform_raw_obstruction": false,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a second consecutive even step ends the admitted burst language",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a second consecutive even step ends the admitted burst language",
+      "adaptive_cap": 257,
+      "public_status": "not_evaluated_in_this_bounded_audit"
+    },
+    {
+      "j": 171,
+      "input": 319589890642189494707432033918048841532084796256410057374986810947080312543112823347037293017613397370880202453104699302504515144558962884431728765581287332227142921644205307157870612624437500656805480803706676922378934546386600678175845529850359532734845352328153419093239548335075051208596189030443065132827,
+      "uniform_raw_obstruction": false,
+      "default_three_raw_status": "coverage_gap",
+      "default_three_raw_reason": "a second consecutive even step ends the admitted burst language",
+      "adaptive_raw_status": "coverage_gap",
+      "adaptive_raw_reason": "a second consecutive even step ends the admitted burst language",
+      "adaptive_cap": 1025,
+      "public_status": "not_evaluated_in_this_bounded_audit"
+    }
+  ],
+  "finite_default_three_reset_raw_successes": 0,
+  "finite_adaptive_reset_raw_successes": 0,
+  "reproduction": "python -m collatz_ordinal.multi_burst_arithmetic.experiments"
+}

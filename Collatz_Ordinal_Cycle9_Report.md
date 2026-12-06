@@ -1,0 +1,823 @@
+# Collatz from the viewpoint of ordinals: research through cycle 9
+
+Date: 6 December 2026. This report consolidates the executed research in
+cycles 1–9. Previous reports, source files, and execution receipts remain
+available. Statements below distinguish paper proofs, executable checks,
+and kernel-checked internal theorems.
+
+## Outcome and exact scope
+
+The four original structural obligations have now been met for an explicit
+recursive certificate system and growing infinite families: retain the
+original descent target, preserve every arithmetic guard, accommodate
+finite valuation resets, and make recursive dependencies decrease without
+assuming Collatz. The call relation has an internal, kernel-checked rank
+below omega squared. An adaptive parser derives successful recursive tiers
+directly from its input on a proved grammar.
+
+The ordinal accounting is now exact. The full call abstraction that
+allows arbitrary positive setup resets has intrinsic height omega
+squared. Restricting setup to the quantitative bound y<=n², which actual
+phases satisfy, gives exact natural-valued ranks and intrinsic height
+omega. Both abstract rank equalities and minimality theorems are kernel
+checked. The larger height comes from permitting arbitrary resets at a
+fixed input; it is not a necessity theorem for the concrete selector or
+for Collatz.
+
+**Universal coverage remains unproved.** A selector that always returns a
+certificate or a gap is total, but it does not establish that every input
+gets a certificate. The frozen hierarchy is strictly incomplete at every
+fixed finite level. The adaptive grammar covers classes requiring
+arbitrarily high levels, while an explicit reset family remains outside
+that grammar. These distinctions are part of the results, not omitted
+premises.
+
+The newest arithmetic improvement continues through a second expanding
+burst after a first contracting tail fails to close the original target.
+Its complete recognizer has a proved input-size bound: every successful
+two-burst word has fewer than fourteen times the original input's bit
+length in shortcut steps. Every input congruent to 9,709,639 modulo 2^24
+is newly covered relative to the previous public selector; a separate
+uniform family supplies arbitrarily high frozen tiers. These are entire
+guarded classes, not extrapolations from finite sample runs.
+
+The new internal phase theorem proves the quadratic setup bound from
+explicit closed-phase arithmetic identities and then composes it with
+the natural call rank. Deriving those identities from a constructed
+maximal phase remains a separate formal obligation.
+[Cycle-9 parser and coverage](collatz_ordinal/two_burst/REPORT.md)
+[Cycle-9 conditional phase theorem](collatz_ordinal/formal_cycle9/FORMAL_RESULTS_CYCLE9.md)
+
+## 1. Conventions and the four obligations
+
+We use the shortcut map
+
+\[
+C(n)=\begin{cases}n/2&n\text{ even},\\(3n+1)/2&n\text{ odd}.\end{cases}
+\]
+
+Executions stop at 1. A first-descent certificate for n>1 supplies a
+positive finite number of actual steps reaching an integer below n.
+Unrestricted affine word identities are used with the explicit convention
+that an earlier visit to 1 has already supplied descent. Universal
+first descent would imply universal termination by strong induction on n.
+No argument below assumes universal first descent.
+
+| Obligation | Established contract | Remaining global question |
+|---|---|---|
+| Original target | A recursive drain retains its initial n; it may compose several locally descending sources before closing n | Does a suitable source chain exist for every input? |
+| Guards | Residues, least eligible inputs, lower bounds, actual parity words, and maximal-phase endpoint bits are retained and independently checked | Complete formal refinement of the executable record format |
+| Resets | A new finite phase size or valuation may be arbitrarily large when a higher rank component decreases | Coverage through arbitrary sequences of unresolved resets |
+| Dependencies | Source lookup decreases a tier; continuing drains decrease their integer checkpoint; grammar parsing consumes a proved finite budget | A universally successful input-derived tier or another coverage theorem |
+
+The mechanism succeeds because these are separate obligations. A smaller
+source endpoint is sufficient for the local drain counter, while the
+original target is a distinct condition that must still be checked.
+
+## 2. The guarded recursive selector hierarchy
+
+### The base is fixed
+
+S_0 is the unchanged cycle-3 structural selector with its bounded fallback
+disabled. It includes the earlier elementary and pumped families, two
+actual-phase pullbacks, 58 proper suffix certificates from the 27-source
+word, and one actual maximal phase followed by a lookup in a finite direct
+source grammar. Every hierarchy comparison in this report uses exactly
+that base. Adding the new direct families to S_0 would change the
+comparison and invalidate the stated meaning of minimum tier.
+
+For r>0, S_r first inherits any S_(r-1) certificate for n. Otherwise it
+computes the actual maximal odd run and subsequent maximal even run in
+closed arithmetic. The resulting checkpoint may be larger than n. A drain
+then repeatedly asks the lower selector S_(r-1) for a source at its current
+checkpoint y, keeping n unchanged.
+
+A supplied finite source word is replayed only for its known finite
+length, and is clipped at its first visit below n. If it ends at z with
+n<=z<y, the drain continues. If the source selector reports a gap, the
+drain reports a gap. No loop searches indefinitely for an assumed descent.
+[Implementation and proof](collatz_ordinal/repeated_transfer/RESULTS.md)
+
+### Why each tier is independently total
+
+The typed call ranks are
+
+\[
+\rho(R(r,n))=\omega(2r+1)+n,
+\qquad
+\rho(D(r,N,y))=\omega(2r)+y.
+\]
+
+All ranks are below omega squared. Inheritance lowers the tier; setup
+lowers the ordinal stage even if the new finite y is arbitrarily large;
+a source lookup lowers the tier; a continuing drain lowers its current
+integer. These are ranks of recursive dependencies. Returning from a
+function is not required to lower the same displayed rank.
+
+For a fixed tier and initial drain value y_0>=n, a direct finite bound is
+y_0-n+1 source calls before success or a gap. The ordinal formulation
+organizes both levels of dependence without requiring a uniform bound on
+the setup reset. A stack implementation avoids using the host language's
+recursion limit as a mathematical bound.
+
+### The hierarchy is strictly incomplete at every fixed level
+
+Let A_r be the accepted input set of S_r. The selector functions themselves
+are total. The accepted sets satisfy A_r subset A_(r+1).
+
+Cycle 4 constructed entire guarded classes with exact minimum tier t+1
+for every finite t, using
+
+\[
+(110)^t1^h0(10)^{2h},\qquad h\ge\max(59,t).
+\]
+
+Thus every fixed finite tier misses inputs that a later tier certifies.
+Cycle 6 substantially broadens the separating classes below.
+
+There is also relative completeness: if n has a supplied T-step witness
+to first descent, S_T accepts n. The proof inducts on a known finite
+witness and uses clipping to avoid skipping an earlier crossing of the
+original target. Consequently the union of all A_r equals the set of
+inputs with first descent. This equality supplies no terminating search
+for a successful tier on an arbitrary input, and that union has not been
+proved to contain every integer greater than one.
+
+## 3. Exact guards survive recursive transport
+
+A parity word of length k has a unique cylinder modulo 2^k and an affine
+action
+
+\[
+F(n)=\frac{3^s n+b}{2^k}.
+\]
+
+An accepted certificate also carries a lower bound and its least eligible
+representative. It must prove strict descent there with a contracting
+slope. Monotonicity then proves descent on the entire guarded class.
+
+For a prefix with action (An+b)/2^k, pulling back a source condition
+x congruent to c modulo 2^d gives
+
+\[
+n\equiv A^{-1}(2^kc-b)\pmod{2^{k+d}},
+\]
+
+and a source lower bound x>=u gives
+
+\[
+n\ge\left\lceil\frac{2^ku-b}{A}\right\rceil.
+\]
+
+The compiler intersects these guards exactly. A public witness checker
+also verifies that the supplied source actually comes from the claimed
+lower-level selector; arithmetic validity alone does not establish
+membership in that specific hierarchy.
+
+Preserving a word's k parity tests and preserving the parity at its
+endpoint are different requirements. Exact maximality of an even run
+needs the additional endpoint bit. A regression example uses n=3: a
+depth-five class can preserve the clipped descent word while allowing the
+full maximal phase to change at another class member; depth six preserves
+the required phase. This is why recursive class lifting retains the full
+phase's endpoint precision even when the returned word is clipped earlier.
+[Guard compiler](collatz_ordinal/recursive_dependencies/REPORT.md)
+
+## 4. Arbitrary expanding phase lists and the sharp threshold
+
+For a finite list a=(a_1,...,a_t), with a_i>=2, put
+
+\[
+A=\sum_i a_i,\qquad
+\Lambda=\frac{3^A}{2^{A+t}},\qquad
+W_{\mathbf a,h}=\left(\prod_i1^{a_i}0\right)1^h0(10)^{2h}.
+\]
+
+The sharpened parameter conditions are
+
+\[
+\boxed{h\ge3,\qquad 3^{A+3h}<2^{A+t+5h}.}
+\]
+
+Every positive input in the word's exact cylinder has descent below its
+original value and has exact minimum frozen-hierarchy tier t+1. The
+returned hierarchy certificate is a prefix of the displayed word.
+
+### Original-target closure
+
+A phase P_a=1^a0 acts as
+
+\[
+F_a(x)=\lambda_a x+\lambda_a-\tfrac12,
+\qquad\lambda_a=3^a/2^{a+1}>1.
+\]
+
+Although different phases have different fixed-point shifts, the common
+bound
+
+\[
+F_a(x)+5\le\lambda_a(x+5)
+\]
+
+holds for every a>=2. Thus the checkpoint x before the final h phase
+satisfies x+5<=Lambda(n+5).
+
+The terminal tail begins at u=1+4^(2h)b with b>=1. Its guarded source
+10 transforms (r,b) into (r-1,3b). The finite r counter decreases while b
+can grow. The complete endpoint is
+
+\[
+z=\tfrac12(27/32)^h(x+1)+1-\tfrac32(3/4)^{2h}.
+\]
+
+The exact amplitude inequality gives z<(n+7)/2<=n. Every family input is
+at least seven, as its initial parity guards show. This proves descent
+below the retained n, not merely below the enlarged checkpoint u.
+
+### Why three suffices, and two does not
+
+The complete frozen-bank audit gives 58 suffix words, 36 beginning odd.
+Every odd-starting bank word ends in 00; no bank word contains 10101010.
+Every new family word avoids 00 and contains that alternating block.
+Neither word can therefore be a prefix of the other. Since intersecting
+parity cylinders must have prefix-compatible words, their entire
+cylinders are disjoint. This argument also excludes bank words longer
+than a new short family word.
+
+The other base patterns are excluded by the actual next odd-run length
+and even-run length. At a terminal h>=3 phase, one following 10 source
+still has expanding composite slope 3^(h+1)/2^(h+3)>1. The pumped seed's
+small edge case h=5 is separated by the prefixes 1111101011 and 1111101010.
+These exclusions cover the whole unchanged S_0 grammar.
+
+At h=2 the family instead has prefix 11010, an existing base certificate
+with endpoint (27n+23)/32<n for the eligible inputs. The entire h=2
+terminal class is already accepted at level zero. Thus three is sharp
+for this exact minimum-tier statement.
+
+The induction on t now has both parts: lower tiers cannot start the
+necessary source drain, while tier t+1 obtains a suffix certificate.
+If that suffix has not yet crossed the parent's original target, a proper
+remaining tail checkpoint is still 1 modulo 4 and supports another known
+10 source. The proved final endpoint ensures success within the finite
+tail. [Full theorem and base exclusion](collatz_ordinal/sharpened_families/RESULTS.md)
+
+## 5. Adaptive selection without searching levels
+
+For an admitted input, the terminal guard and amplitude inequality imply
+
+\[
+n+5>2\cdot9^h,\qquad t<2h,\qquad
+A+t<6h<2\operatorname{bitlength}(n+5).
+\]
+
+The parser initializes the last quantity as a budget from the original
+input. It computes each actual phase by valuation and closed arithmetic,
+checks its one-even-step guard, and consumes a_i+1 budget units. Every
+continuing edge decreases the remaining natural budget by at least three.
+The first subsequent odd run of length one delimits the final phase.
+Every admitted input is found within the proved budget; other inputs
+return explicit gaps.
+
+The successful level t+1 is strictly below bitlength(n) on this grammar.
+The public selector tries the parser and otherwise returns the unchanged
+S_3 result. Its accepted set is exactly A_3 union G, where G is the
+sharpened grammar. It preserves all earlier adaptive successes and accepts
+explicit classes requiring arbitrarily high original tiers. This does not
+assert that it contains every higher tier's whole accepted set.
+
+The same families have acyclic compressed programs with phase,
+composition, and repetition nodes. Every dependency points to an earlier
+node. Exact affine summaries and odd-multiplier divisibility prove all
+intermediate guards without expanding the full parity word. Six nodes
+can represent a checked 6,401-step example. The large exact integers still
+carry their ordinary bit cost; structural compression does not imply
+constant-cost checking. [Parser, compiler, and density proof](collatz_ordinal/sharpened_dependencies/REPORT.md)
+
+## 6. Coverage accounting and finite evidence
+
+The least sharpened-grammar input outside A_3 is
+
+\[
+23{,}379{,}963,
+\qquad \mathbf a=(2,2,2,2),\quad h=3.
+\]
+
+Its exact tier is five. The hierarchy reaches 19,995,985 in 24 shortcut
+steps; the complete displayed 28-step family word ends at 11,247,742.
+Minimality within this grammar follows from enumerating 63 parameter
+families with h=3,...,7 and using n+5>2*9^h to exclude all h>=8 from
+improving the candidate. This is not the least general S_3 gap; that is
+already 703 in the recorded finite audit.
+
+Distinct grammar words are prefix-free. Every omitted word beyond a
+length cutoff K has a no-00 prefix of length K. A finite union of such
+prefix cylinders has density at most (3/4)^floor(K/2), tending to zero.
+This proves existence of the grammar's natural density and justifies the
+countable cylinder sum.
+
+Exact ordered-composition counts and rational remainder bounds give
+
+\[
+d(G)\approx1.8039133003732842\times10^{-5},
+\qquad
+d(G\setminus A_3)\approx3.4669615799120780\times10^{-8}.
+\]
+
+The latter set consists exactly of classes with t>=3. The gain over the
+cycle-5 public selector is a finite exact rational sum, restricted to
+3<=h<=58 and t>=3. No density of A_3 itself is assumed. Exact fractions
+and outward-rounded enclosures are recorded in the component results.
+
+The earlier hierarchy audit on n=2,...,100000 accepted cumulatively
+93,236, 97,326, 98,927, and 99,546 inputs at tiers zero through three.
+Its 453 remaining tier-three gaps are finite experimental outcomes, not
+a density theorem. The separate integrated S_3 machine replay recorded
+10,226 events across 34 schedules, with 30 runs reaching one and four
+explicit gaps. [Cycle-4 evidence](CHECKPOINT_CYCLE4.md)
+
+## 6A. General terminal ladders and a logarithmic witness bound
+
+Cycle 7 removes the sufficient amplitude restriction and the choice q=2h.
+The new words are
+
+\[
+W=\left(\prod_i1^{a_i}0\right)1^h0(10)^q,
+\qquad a_i\ge2,\quad h\ge3,\quad q\ge4.
+\]
+
+Their affine map is (An+b)/2^k. If D=2^k-A>0, its exact cutoff is
+
+\[
+L=\max(2,\lfloor b/D\rfloor+1).
+\]
+
+Every eligible member of the exact residue class above this cutoff has
+strict descent below its original input. This is the maximal descending
+tail of that class; a noncontracting word has no positive descent. The
+compressed constructor and an independent flat constructor agree on the
+word, residue, cutoff, least member, and affine summary.
+
+### A bound follows from the syntax and actual descent
+
+Let m=t+1 count all expanding phases, including the terminal h phase.
+Let s be their odd-step total and ell=s+m their total length. Put
+Lambda=3^s/2^(s+m). The positive affine offsets imply that the tail entry
+u exceeds Lambda*n. Its guard is u=1+4^q b with b>=1, so the endpoint is
+z=1+3^q b. If z<n, then
+
+\[
+\Lambda<(4/3)^q,\qquad 3^q<n.
+\]
+
+Each phase satisfies lambda_a^3>= (9/8)^(a+1). Thus
+(9/8)^ell<(4/3)^(3q). The exact comparison 3^12>2^19 yields, for
+B=bitlength(n),
+
+\[
+2\ell<15q,\qquad19q<12B,
+\qquad\boxed{\ell<5B},\qquad\boxed{k=\ell+2q<6B}.
+\]
+
+The phase count also gives t+1<2B. These are bounds on this specified
+language, not universal Collatz bounds.
+
+The parser spends a fixed 5B budget on expanding phases. At a possible
+tail entry it computes q_max=floor(v_2(u-1)/2), the largest compatible
+number of 10 pairs, and tests its exact endpoint against n. The endpoints
+decrease with q, so this maximal-tail test is complete for every compatible
+shorter tail. A positive tail marks an odd-run-one delimiter, which cannot
+be skipped as another permitted preliminary phase. Every continuing
+iteration consumes at least three budget units; recognition is total on
+all inputs and complete on the admitted language.
+
+### Exact tiers and preservation
+
+The complete frozen-base exclusion uses h>=3, q>=4, and the parity
+patterns, so it survives removal of the old multiplier budget. Hereditary
+success now follows from the actual final inequality: an endpoint below
+the first input is below every expanding-prefix checkpoint. The source
+induction retains the original target and proves exact minimum tier t+1
+on the entire cutoff class.
+
+Every cycle-6 class is included with q=2h. The new public selector retains
+the same S_3 fallback, so its entire accepted set contains the preceding
+public accepted set. For this extended language the exact least newly
+covered input is
+
+\[
+\boxed{305{,}147},\qquad
+\mathbf a=(2,2,2),\quad h=4,\quad q=5.
+\]
+
+Its expanding checkpoints are 343291, 386203, 434479, and 1099777. The
+five known-source endpoints are 824833, 618625, 463969, 347977, and
+260983. The first four source endpoints remain above the original
+305147; the fifth closes it. The full certificate uses 24 shortcut steps
+and has exact tier four. Its maximal tail is only five pairs, so the
+previous requirement of eight pairs fails.
+
+Minimality follows from checking 7,582 contracting parameter classes
+with q=4,...,11 and excluding all q>=12 by n>3^q>=531441. Independent
+composition counts confirm the enumerated classes. The raw language's
+least member is 303, already accepted at tier one.
+[Independent minimum proof](collatz_ordinal/terminal_ladder_arithmetic/RESULTS.md)
+
+### Density with nested cylinders and cutoff exceptions
+
+For a fixed preliminary list and final h, all longer-tail cylinders are
+nested inside the first contracting one. The exact cutoff removes only
+finitely many points from that group's cylinder. The union of all such
+finite exceptions is not assumed negligible: the uniform no-00 prefix
+bound proves its upper natural density is zero.
+
+Counting the resulting disjoint groups gives rigorous rational intervals
+around the following scoped quantities:
+
+| Quantity | Natural density, rounded |
+|---|---:|
+| Entire generalized raw grammar | 0.0004513453034365605 |
+| Its accepted portion outside S_3 | 9.069968726582341e-7 |
+| Gain over the full cycle-6 public selector | 8.723272568591133e-7 |
+
+The sums use ordered compositions and a proved generating-function tail;
+they do not sample positive inputs. No density of S_3 itself is needed.
+Density-zero cutoff exceptions are not thereby declared resolved.
+[Exact density proof and intervals](collatz_ordinal/terminal_ladders/DENSITY.md)
+
+The raw reset-family complement also survives, with a fresh proof. If
+n_j=(2^(6j+2)-13)/9, even the maximal compatible tail after its first two
+phases satisfies
+
+\[
+z>\frac19(6561/16)^j>\frac49\,64^j>n_j.
+\]
+
+This remains an original-target failure even when four or more tail
+sources are available. The old failure of q=2h alone would not have
+established this result after that restriction was removed.
+
+## 6B. Continuing beyond a failed first tail
+
+Write P_a=1^a0 for a maximal odd run followed by exactly one even step,
+and T_q=(10)^q for an alternating contracting tail. A burst consists of
+a nonempty list of P_a phases, each a>=2, followed by T_q with q>=1.
+Cycle 9 admits at most two bursts and retains the original input n as
+the target through both of them. Its public wrapper retains the entire
+cycle-7 selector as fallback.
+
+The full word has affine action (3^s n+b)/2^k. It is admitted only if
+delta=2^k-3^s>0, with the exact strict cutoff
+
+\[
+L=\max(2,\lfloor b/\delta\rfloor+1).
+\]
+
+The parity cylinder and cutoff prove class-wide final descent. A fixed
+two-burst word can contain lifts that already descend in its first
+burst; the parser returns that earlier success. Uniform first-tail
+failure is claimed only for the separately proved families below.
+
+### A complete parser with a proved 14B budget
+
+Let ell count all expanding-phase bits, Q all alternating tail pairs,
+and B be the bit length of the original input. Each phase multiplier
+lambda_a=3^a/2^(a+1) satisfies lambda_a^3>=(9/8)^(a+1).
+All affine offsets are positive, so final descent forces the total
+multiplier below one. Combining these facts with 3^12>2^19 gives
+
+\[
+2\ell<15Q.
+\]
+
+At a tail entry u=1+4^q b with b>=1, its endpoint is x=1+3^q b.
+The inequalities u<(4/3)^q x and (4/3)^(3q)<3^q<x imply u^3<x^4.
+The expanding phases strictly increase the value before that tail.
+For two bursts with endpoints x_1 and x_2<n, this yields
+
+\[
+3^{3Q}<x_1^3x_2^3<x_2^7<n^7.
+\]
+
+Raising to the fourth power and again using 3^12>2^19 gives
+19Q<28B. Therefore the entire word length satisfies
+
+\[
+2k=2\ell+4Q<19Q<28B,\qquad k<14B.
+\]
+
+For one burst the same argument gives k<6B. The implemented recognizer
+charges every phase and every tail pair to a finite 14B budget. Every
+continuing operation strictly reduces the remaining budget; a failed
+parse returns an explicit gap. This termination argument does not
+assume that the input has a successful burst decomposition.
+
+Greedy maximal tails preserve completeness for this language. A
+nonfinal shorter tail would leave a value congruent to one modulo four,
+whose next odd run has length one and cannot start the required next
+burst. A final maximal tail only decreases further, preserving a
+shorter successful descent and satisfying the same proved word bound.
+An even maximal-tail endpoint cannot start another admitted burst.
+[Parser proof and independent review](collatz_ordinal/formal_cycle9/PEER_REVIEW_TWO_BURST.md)
+
+### A complete new residue class
+
+The word
+
+\[
+P_3T_1P_2P_2P_3T_4
+\]
+
+has 24 bits, 15 odd steps, affine offset 42,601,555, strict cutoff 18,
+and residue 9,709,639 modulo 2^24. Its least member therefore has
+
+\[
+C^{24}(9{,}709{,}639)=8{,}304{,}283<9{,}709{,}639.
+\]
+
+The first burst maps n to (81n+73)/64, which exceeds n for every
+positive n. Its maximal tail has just one pair. Thus the previous raw
+terminal-ladder recognizer always fails on this entire cylinder.
+The second group has exact frozen minimum tier three. A separate
+base-exclusion and retained-target proof gives exact minimum tier four
+for the whole class, so S_3 also fails. Every member is a new public
+success, not merely the displayed least member.
+
+This single cylinder has natural density 2^-24. The maximal-tail parser
+can return a longer word on some lifts; the uniform 24-bit certificate
+remains valid. No claim that 9,709,639 is the globally least new input
+is made.
+
+### Uniform new classes and unbounded required second-tail work
+
+For h>=max(3,t), let
+
+\[
+V_{t,h}=(110)^t\,1^h0\;10\;110\;(10)^{2h}.
+\]
+
+Every member of its guarded cylinder descends below its original input.
+Its first maximal tail has exactly one pair and remains above that
+input. Put alpha_h=(27/64)(27/32)^h and
+alpha=alpha_h(9/8)^t. The exact full endpoint is
+
+\[
+z=\alpha(n+5)+1-4\alpha_h-(33/64)(3/4)^{2h}.
+\]
+
+The parameter condition gives alpha<1/2, hence
+z<(n+7)/2<=n; the guards exclude n<7. A new frozen-base exclusion
+and source induction prove exact minimum tier t+1 on the entire class.
+The proof checks the h=5 pumped-seed discrepancy at bit 13, where
+reusing the earlier terminal-ladder comparison would have been wrong.
+For h>=8, even h pairs of the second tail still remain above the
+original target. The required second-tail work is therefore unbounded.
+
+The classes with t>=3 and h>=t are all new public successes. They are
+prefix-disjoint and have lengths 3t+5h+6, giving exact density
+
+\[
+\sum_{t\ge3}\sum_{h\ge t}2^{-(3t+5h+6)}
+=\frac1{7905\cdot2^{17}}.
+\]
+
+Natural-density existence is justified as well as the formal sum:
+every class member exceeds 3^(2h), so at most O((log X)^2) parameter
+cylinders contribute below X. Their floor-count errors are o(X), and
+the convergent remaining cylinder mass tends to zero. This family
+starts with 110 and is disjoint from the preceding 1110 cylinder.
+Consequently the lower natural density of all new public successes is
+at least
+
+\[
+2^{-24}+\frac1{7905\cdot2^{17}}
+=\frac{8033}{132623892480}.
+\]
+
+This is a rigorous lower bound; existence of a natural density for the
+entire two-burst accepted set or its full gain is not asserted.
+[Independent arithmetic and density proof](collatz_ordinal/two_burst_arithmetic/RESULTS.md)
+
+### An obstruction that more bursts alone cannot remove
+
+For the earlier reset family n_j=(2^(6j+2)-13)/9, the first maximal
+tail remains above the original target for every j. If v_2(3j-1) is
+even, its endpoint is even and cannot begin another admitted P_a phase.
+This excludes those inputs from every finite pure-burst grammar, not
+only from the two-burst parser. In particular it holds for every even j.
+For even j the endpoint is (3^(6j)-1)/8 and has exact valuation v_2(j).
+An explicit even connector is necessary to continue this language.
+
+This is a raw-language obstruction. Some members, including j=2
+(n=1819), are accepted by the S_3 fallback. It is neither a universal
+public-gap theorem nor evidence of a divergent Collatz trajectory.
+
+## 7. What is actually kernel checked
+
+The formal developments use the pinned Jech companion and Lean 4.36.0.
+Their mathematical states, naturals, finite words, functions, and ordinals
+are internal to the set universe V, with an explicit SetTheory V
+hypothesis. The reported kernel axioms are propext, Classical.choice,
+and Quot.sound. The documented upstream bootstrap boundary remains part
+of the assumptions. These facts are recorded in each receipt.
+
+Through cycle 9 there are 370 audited public declarations: 302 theorems
+and 68 definitions. Important interfaces now include:
+
+- Internal terminating-basin rank and height exactly omega; conditional
+  checkpoint transfer; finite arithmetic and affine composition soundness.
+- A constructed internal finite parity-word evaluator and coefficient
+  graph, with actual guarded execution semantics.
+- Fixed-anchor selector drains returning original-target descent or a
+  reachable unresolved gap.
+- Dyadic progression guard transfer: if m>0, C^k(m)<m, k<=d, and
+  n=m+2^d q, then C^k(n)<n. All k prefix parity tests transfer; preserving
+  endpoint parity requires the extra bit k<d.
+- An actual internal total rank graph on typed resolve/drain invocations
+  into omega squared, an internal dependency graph containing all four
+  call schemes, and well-foundedness of that graph.
+- Normalized internal quotient/remainder, the least eligible member of a
+  residue/cutoff class, and equality of that class with its dyadic
+  progression. A valid finite certificate checked at that least member
+  proves actual nonzero finite descent for every class member.
+- The exact affine cutoff: if D=A+delta with delta positive and Dx=An+b,
+  then x<n exactly when succ(quotient(delta,b))<=n. This is the internal
+  subtraction-free version of floor(b/(D-A))+1.
+- Exact intrinsic ranks, pointwise minimality, and intrinsic heights for
+  the full arbitrary-reset relation and its quadratic-setup subrelation:
+  omega squared for the former, omega for the latter.
+- The internal arithmetic implication from positive h,a, n>=2,
+  n+1=2^h*a, and 2y+1<=3^h*a to y<n², together with exact first-even
+  and reduced-endpoint interfaces. These supplied identities imply an
+  actual bounded setup edge and strict decrease of the natural call rank.
+
+The last graph permits arbitrary positive setup resets and even unused
+drain states. This structural overapproximation strengthens its
+independence from arithmetic coverage. It does not identify every
+concrete Python transition with an internal edge. The cycle-7 mathematical
+certificate predicate now uses normalized residue/cutoff data, but the
+Python serialization, compressed compiler, parser, and checker are not
+yet refined to it. The least representative is choice-defined using
+internal leastness; executable extraction is not claimed.
+[Cycle-5 guard theorem](collatz_ordinal/formal_cycle5/FORMAL_RESULTS_CYCLE5.md)
+[Cycle-6 graph theorem](collatz_ordinal/formal_cycle6/FORMAL_RESULTS_CYCLE6.md)
+[Cycle-7 certificate theorem](collatz_ordinal/formal_cycle7/FORMAL_RESULTS_CYCLE7.md)
+[Cycle-8 intrinsic ranks](collatz_ordinal/formal_cycle8/FORMAL_RESULTS_CYCLE8.md)
+[Cycle-9 conditional phase inclusion](collatz_ordinal/formal_cycle9/FORMAL_RESULTS_CYCLE9.md)
+
+## 8. Ordinal interpretation and barriers that remain in force
+
+### The exact cost of permitting arbitrary setup resets
+
+The original formal carrier has positive resolver inputs and positive
+drain anchors and currents. Its continuation rule permits every positive
+smaller current, without imposing an anchor cutoff. Its setup rule permits
+every positive current independently of the resolver's input.
+
+For precisely this unchanged relation, cycle 8 proves the exact intrinsic
+rank
+
+\[
+\rho_\infty(R(r,n))=\omega r,
+\qquad
+\rho_\infty(D(r+1,N,y))=\omega r+y.
+\]
+
+Level-zero resolvers are leaves. A drain's current countdown supplies its
+finite term. A resolver at the next level has setup children of
+arbitrarily large finite current, so their successor ranks have supremum
+omega*r+omega. That cofinality is why the resolve rank is a limit ordinal.
+
+The formulas equal the internal well-founded rank and are pointwise
+minimal among all ordinal-valued strict rankings. Their range is exactly
+omega squared, also the successor-rank supremum. Thus omega squared is
+the least ordinal target for this entire unbounded-reset abstraction.
+The earlier sufficient rank with coefficients 2r and 2r+1 was not sharp.
+
+### Retaining an arithmetic reset bound changes the intrinsic height
+
+Only the setup rule is now restricted by y<=n². The carrier and the
+other three dependency schemes remain unchanged. The exact intrinsic
+rank becomes an ordinary natural number:
+
+\[
+\begin{aligned}
+H(R(0,n))&=0,\\
+H(R(r,n))&=n^{2^r}+2r-1\quad(r\ge1),\\
+H(D(r+1,N,y))&=y^{2^r}+2r\quad(r\ge0).
+\end{aligned}
+\]
+
+At a resolver the maximal setup y=n² is attained. Above the first drain
+level, the source child attains the largest child rank; the first drain
+level is simply the finite countdown. These facts prove the successor
+equations and pointwise minimality. An explicit longest path repeatedly
+takes the maximal setup and the next lower source, then counts down in
+the last drain. Every edge on that path decreases H by exactly one.
+
+The rank range and intrinsic height of this bounded relation are exactly
+omega. The result is also kernel checked, not merely a numerical bound.
+For example H(R(3,2))=261 is an attained dependency-path length in this
+bounded abstraction. It is not a Collatz stopping time or a total runtime.
+
+The paper proof generalizes: for any strictly increasing positive setup
+cap g, replace n^(2^r) by the r-fold iterate g^r(n). The height remains
+omega. The generic-cap theorem and an anchor-clipped comparison have
+separate paper and executable evidence; they are not among the formal
+cycle-8 rank theorems.
+
+### Why the quadratic cap is relevant to actual phases
+
+Write an active odd input as n+1=2^h a. After the maximal odd run its
+value is 3^h a-1. Every checkpoint after at least one subsequent even
+step satisfies
+
+\[
+y\le\frac{3^h a-1}{2}
+<\frac{(n+1)^2}{2}\le n^2\qquad(n\ge3).
+\]
+
+This includes a setup clipped during the even run at its first crossing
+below the original target. Internal odd steps increase and cannot be
+that crossing. The source and continuing-drain edges already match the
+ranked schemes. Thus the ordinary arithmetic proof places the actual
+logical call dependencies inside the quadratic abstraction.
+
+Cycle 9 kernel-checks the quadratic conclusion from the displayed
+closed-phase identities and its composition with the natural rank.
+Extraction of those identities from a constructed maximal phase and
+complete Python transition refinement remain outside that theorem.
+They must be distinguished from the verified abstract graph and
+conditional arithmetic theorems. The executable arithmetic module
+checks full and clipped phases and verifies edges symbolically, including
+levels too large to materialize their rank integers. Its optional integer
+display limit is not selector fuel or a mathematical termination premise.
+[Arithmetic inclusion and symbolic ranks](collatz_ordinal/bounded_call_ranks/RESULTS.md)
+[Model comparison and exactness proofs](collatz_ordinal/call_height/REPORT.md)
+
+For the stated logical hierarchy semantics, finite heights are unbounded:
+the earlier ladder families require more than h source calls and at least
+h continuing-drain edges. Together with the natural upper rank, this
+gives global logical height omega. This does not describe physical stack
+depth in an iterative implementation, and later direct family recognizers
+may bypass those hierarchy calls.
+
+These results calibrate the ordinal viewpoint. Large finite phase sizes
+do not by themselves require a transfinite intrinsic rank when an
+input-dependent reset bound is retained. Conversely the full arbitrary-
+reset abstraction really does require omega squared. Neither statement
+determines the proof-theoretic strength of universal Collatz termination.
+The terminating basin's earlier intrinsic height omega and fixed-selector
+natural flattening remain consistent with this distinction.
+
+Several negative results prevent reintroducing a missing premise:
+
+- A common fixed-point shift yields a shared valuation countdown for a
+  compatible dictionary of expanding blocks. Distinct centres can reset
+  that valuation at equal-valuation cancellation; arbitrary resets occur.
+- Every fixed finite feature list of polynomial valuations, together
+  with fixed dyadic residue and bit length, admits an increasing actual
+  segment on which all these features agree. A rank depending only on
+  those features cannot decrease at every shortcut step. This does not
+  exclude history-dependent or checkpoint-based ranks.
+- The reset family n_j=(2^(6j+2)-13)/9 remains outside both the sharpened
+  and generalized raw grammars for every j>=1. In the newer grammar its
+  maximal terminal tail still remains above the original input, as
+  proved in Section 6A. Some members are accepted by S_3; family
+  nonmembership is not evidence of divergence.
+
+The earlier proofs and their precise hypotheses are preserved in the
+[cycle-3 report](Collatz_Ordinal_Cycle3_Report.md) and component reports.
+No claim of priority in the research literature is made.
+
+## 9. Verification, next work, and handoff
+
+| Cycle | New Python test groups | New audited Lean declarations |
+|---|---:|---:|
+| 1 | 22 | 92 |
+| 2 | 22 | 42 |
+| 3 | 22 | 21 |
+| 4 | 25 | 42 |
+| 5 | 13 | 22 |
+| 6 | 14 | 40 |
+| 7 | 20 | 31 |
+| 8 | 12 | 65 |
+| 9 | 15 | 15 |
+| Total | 165 | 370 |
+
+Every completed cycle has exact commands, execution logs, source/result
+hashes, and its own formal receipt. The cycle-9 replay preserved the
+previous recorded Python artifacts; its formal replay preserved all 120
+hashes recorded by formal cycles 1–8. Reproduction instructions are in
+[README.md](README.md). Tests support the implementations; parameter-wide
+claims rely on the written proofs and, where specified, the Lean kernel.
+
+The next coverage work studies a parameterized finite burst count with
+a proved input-derived recognition bound, while keeping the infinite
+even-connector obstruction explicit. The next formal task constructs
+actual guarded phases to discharge the closed-phase identities, followed
+by concrete checker/compiler refinement as a separate obligation.
+The principal missing theorem is still universal coverage or another
+independently justified global progress argument.
+The complete revised priorities and acceptance criteria are in
+[the revised plan](Collatz_Ordinal_Revised_Plan.md).

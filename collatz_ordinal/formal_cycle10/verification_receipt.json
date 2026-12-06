@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-06T13:28:44.511716+00:00",
+  "upstream_repository": "https://github.com/vkuncak/jech-formal",
+  "upstream_revision": "d1e620e5f5ba43c73579f1689542a2fde6886944",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "public_declarations_audited": 55,
+  "theorems": 42,
+  "definitions": 13,
+  "representation_roots_checked": 55,
+  "representation_exclusions": [
+    "Nat",
+    "Int",
+    "Rat",
+    "List",
+    "Fin",
+    "Quotient",
+    "ConLeche.SetTheory.vnat"
+  ],
+  "kernel_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ambient_hypothesis": "Explicit [ConLeche.SetTheory V]; inherited upstream bootstrap assumptions remain in force.",
+  "commands": [
+    "lake build",
+    "lake env lean (thirteen prior and three new modules, warnings as errors)",
+    "lake env lean CollatzCycle10Audit.lean"
+  ],
+  "formalized": [
+    "Every positive internal finite ordinal has a unique power-of-two times odd-cofactor factorization, constructed by decreasing halving",
+    "From n+1=2^h*a, derive every actual odd-prefix guard and C^h(n)+1=3^h*a; odd a gives an even endpoint",
+    "From x=2^e*b, derive every actual even-prefix guard and C^e(x)=b; odd b gives the maximal even run",
+    "Total internal functions for odd/even run lengths, their actual endpoints, and the complete maximal phase",
+    "For every positive odd n, the maximal phase has a positive finite length, all actual guards, and a positive odd endpoint",
+    "For every positive odd n greater than one, its actual maximal phase endpoint is strictly below n*n",
+    "An internal maximal-phase function graph on the positive odd inputs greater than one",
+    "Actual maximal-phase setup calls satisfy the bounded dependency relation and strictly decrease the Cycle8 natural rank",
+    "The four-scheme call dependency interface with actual phase resets is a subrelation of the bounded graph, has a natural-valued ranking, and is internally well founded"
+  ],
+  "not_formalized": [
+    "A concrete Python valuation/parser/interpreter refinement or executable extraction",
+    "Return events, certificate production, or all selector source/continuation decisions",
+    "The arbitrary-burst grammar, exact input bit-length budget, minimum tier, or coverage claims",
+    "A decrease of the original Collatz input across every maximal phase",
+    "Universal selector coverage or Collatz termination"
+  ],
+  "sha256": {
+    "CollatzTwoAdicFactors.lean": "86817d0ccaa076646ce5e575c254c339d696c2a581956b506d848ed8aaf55e7d",
+    "CollatzPhaseRuns.lean": "c008d6aa088064d28c267ba3a1f63979322139cf4769ed5eefddc1ac208b3b1a",
+    "CollatzActualPhase.lean": "77bbc4cc27d06719a1dcda9abe373b4b05b775eda6a4e7181c40b159dbf80478",
+    "CollatzCycle10Audit.lean": "c71aa12587c74e47d429fdc92d87a5de6e1ae71305384775765cd41d41788fb3",
+    "build.sh": "7c7917af3d4e4496af0a4b7ce04ad9bb97f263cad03838dde36ae11cce2657d1",
+    "receipt.py": "c7ebca13c8b7966c0254e31714d2976aa7e51719e526c413d6be7f5d2c244894",
+    "axiom_audit.log": "9a69e3af65faae17e7fdfdcc04b57ea820b07b75f25d81258e0e25c5e130cd0a",
+    "upstream_build.log": "b578965dcf82d60fab3bd4bf3a9c62831efc727b33a23afe3c243ad768bc2842",
+    "CollatzTwoAdicFactors.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CollatzPhaseRuns.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CollatzActualPhase.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dependency.CollatzFirstDescent.build.log": "c12052901ecb6cbb16c7c72f606d9843789f4b2956a69c358527e0fd8401b385",
+    "dependency.CollatzArithmetic.build.log": "d1109a45f3b7d0748a65185ec2030e6280dfe9f45ea493dccf721562bd9981f3",
+    "dependency.CollatzCalibration.build.log": "fa40c6d60e2ddc4c6b9365d0f23bf8c90bd70c35d9554ff7a8e3a725a30aa49b",
+    "dependency.CollatzBasinRank.build.log": "04681ffe559917ed16c15f3228b4712a37f966a4e566fb14a761a1fd9f6b45a4",
+    "dependency.CollatzCheckpoints.build.log": "b7dbc1c5c60a5c0b39ce58e9ac2d5c053d2e019182c6a7b674530ec639d218f4",
+    "dependency.CollatzAffineSoundness.build.log": "cd6749264edc20501bd9cbe1f33cc1c3b970013ee0dbefda573f37ce5adc5011",
+    "dependency.CollatzCallRanks.build.log": "284fe11b4100fc6921410cd343b9cdb48b7584c61e4e20d711cce9142aeb0e10",
+    "dependency.CollatzTypedCalls.build.log": "eaf6b10148f66b3c300c3cd77b3896e9db6f8a0533b664a98e0ee90f5ae47a1f",
+    "dependency.CollatzSharpCallRanks.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dependency.CollatzCallRankMinimality.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dependency.CollatzCallHeight.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dependency.CollatzBoundedCallRanks.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dependency.CollatzPhaseSquareBound.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "prior_source_sha256": {
+    "formal/CollatzFirstDescent.lean": "4b971930f568b3e6928a5a1fb4e1023a38d5db9d5be3ad7ac05bc1d191f7232a",
+    "formal/CollatzArithmetic.lean": "40c38da587788204c082ebf442d86a64623c04865e988e29af99f4723d6ab8dc",
+    "formal/CollatzCalibration.lean": "8cacd2ce6a070f85a2e0033aaf02473b2d94c4ca474ad788844835ca686bea10",
+    "formal_cycle2/CollatzBasinRank.lean": "659c396753402597793a8452591fea5b06fd742476b224b0d5b008d9435bb36d",
+    "formal_cycle2/CollatzCheckpoints.lean": "bd3985bf869017bc8c1fe4a97f89d56a7bf783ba038864e58e00a18014b5153a",
+    "formal_cycle3/CollatzAffineSoundness.lean": "62840ff65a4dadbe9cd50fb6e3864c35a268eed6f348574e0dd0c425a05952f0",
+    "formal_cycle6/CollatzCallRanks.lean": "59864f5ffada0934202e3783ccede27c3d7ad4f2571b88e7ff370a43c2c3d225",
+    "formal_cycle6/CollatzTypedCalls.lean": "81035d4f9ea06397a27434798e83e4a1eec89b35c73192a4ceedc63e880ef938",
+    "formal_cycle8/CollatzSharpCallRanks.lean": "560cab34bc5d357940d16262eee35e7ac3bb1c54964b2f9b33f78fa9e583c3a9",
+    "formal_cycle8/CollatzCallRankMinimality.lean": "5cc6d4bfe198085e6878d86e60a5e7026ba6e5ee49b75f66642f7a59d1f15a39",
+    "formal_cycle8/CollatzCallHeight.lean": "167b4acd398703b2c1b0a9969996f4c0e725f68de7bf869416be097daf014d85",
+    "formal_cycle8/CollatzBoundedCallRanks.lean": "cc9f9de0e7c5bd07d1aa6cfbc5f191eb4a8617b2db9985f531b308e3b40c6b62",
+    "formal_cycle9/CollatzPhaseSquareBound.lean": "27bc47ed7a7afec03516a285f688def98214cd086926ea276530114221296591"
+  },
+  "prior_verification_receipts": {
+    "formal": {
+      "receipt_sha256": "62cd7d56d9a3faa0c1654ac637864a65809665ff9b866d8c697920d982f8269a",
+      "recorded_hashes_preserved": 11
+    },
+    "formal_cycle2": {
+      "receipt_sha256": "a93f24813fbc6294a71fce4662fc6fbc6923b029ffe9180df7f77c4d584d2cff",
+      "recorded_hashes_preserved": 12
+    },
+    "formal_cycle3": {
+      "receipt_sha256": "ede0710665104fb963e2d2a9e270c92c0624910cabea0c88b09d49d81adcd992",
+      "recorded_hashes_preserved": 13
+    },
+    "formal_cycle4": {
+      "receipt_sha256": "44ae40165935701d022c3eea73e5f71deacfb0ca90f6d8456905d14a0cd61359",
+      "recorded_hashes_preserved": 14
+    },
+    "formal_cycle5": {
+      "receipt_sha256": "6bf3c76b0bfdaaaccee58f3f4fd31729bcc1c436afb6b037d40af99355ff02fb",
+      "recorded_hashes_preserved": 15
+    },
+    "formal_cycle6": {
+      "receipt_sha256": "e41106447672f7fdf547b916ebbe03ae0f7d2ac056d930deaebc884b46e15b64",
+      "recorded_hashes_preserved": 14
+    },
+    "formal_cycle7": {
+      "receipt_sha256": "d3685290b4ee7955f7ba10e697cf2b7490d0bef1c4d2f97b6ae82bb56b76c948",
+      "recorded_hashes_preserved": 19
+    },
+    "formal_cycle8": {
+      "receipt_sha256": "7f9202dd9698008d3541561520fc1934c4c47201db7a6988860134fed08b8e38",
+      "recorded_hashes_preserved": 22
+    },
+    "formal_cycle9": {
+      "receipt_sha256": "53c986774ce2a7ef59f65342da19fefab4a3523580a087f0d6fd3006304e9896",
+      "recorded_hashes_preserved": 19
+    }
+  }
+}

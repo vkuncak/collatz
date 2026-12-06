@@ -1,4 +1,4 @@
-# Collatz and ordinals: revised plan after cycle 9
+# Collatz and ordinals: revised plan after cycle 10
 
 Date: 6 December 2026. The operative goal remains a sound universal
 progress argument for Collatz. The plan now builds on an independently
@@ -73,57 +73,69 @@ Success on a class never upgrades its complement to a theorem.
    This formalizes the arithmetic implication without claiming a
    maximal-phase extractor or Python implementation refinement.
 
+9. Arbitrary supplied finite burst counts have complete recognition
+   bound K<18((4/3)^R-1)B. Every successive fixed public cap is strictly
+   stronger, and an input-derived cap accepts a named subclass with
+   unbounded burst count and exact frozen tier bounded by M+R<=2B-3.
+10. Exact composition formulas and rigorous infinite tails quantify
+    named new subsets for fixed three bursts and adaptive counts,
+    without asserting densities for entire generic accepted sets.
+11. Actual internal maximal odd/even phases now have constructed guards,
+    iterate identities, and endpoint<n², closing the conditional phase
+    assumptions and yielding an internally well-founded actual-reset
+    call interface.
+
 The full statements and verification counts are in
 [the research report](Collatz_Ordinal_Research_Report.md).
 
-## 4. Next coverage milestone: a proved finite burst hierarchy
+## 4. Next coverage milestone: an actual even connector
 
-Cycle 9 completes the two-burst milestone. Its first-failure condition,
-full-word cutoff, maximal-tail completeness, 14B budget, strict coverage
-classes, and remaining reset obstruction are proved and separately checked.
-The next extension makes the finite burst count R an explicit parameter.
+Cycle 10 completes the finite burst hierarchy and the separate
+input-derived cap R(n)=max(3,bit_length(n)). Every fixed public cap is
+strictly weaker than its successor. The broad named subclass has
+minimum burst count R, exact frozen tier M, and M+R<=2B-3; the adaptive
+selector covers all of it. Exact density sums quantify new subsets.
+The persistent even-endpoint obstruction survives every pure-burst cap.
 
-The candidate general budget is
+The next grammar should permit a maximal even connector 0^b after a
+failed first tail, with the explicit admission guard 1<=b<=B, where B
+is the ORIGINAL input bit length. It may then start a second burst or
+stop if the connector has already crossed the original target.
+This admits the connector required by every even-j reset example,
+but success after that connector is not yet proved for those examples.
+
+An independently reviewed preliminary length lemma gives
 
 \[
-K<18\big((4/3)^R-1\big)B.
+K<14B+25b\le39B.
 \]
 
-The backward inequalities between consecutive burst endpoints are
-x_(i-1)^3<x_i^4. Summing their geometric exponents bounds the product
-of the tail endpoints; the earlier 2ell<15Q estimate then gives the
-displayed length bound. This must be checked with exact rational
-arithmetic, actual guards, and the original input retained throughout.
-For R=1 and 2 it recovers the proved 6B and 14B bounds.
-
-A candidate separating family repeats an expanding P_3T_1 burst before
-a final P_hT_(2h) tail, with optional initial P_2 phases. Each prefinal
-burst has multiplier 81/64>1. The proposed condition
-h>=max(3,t+2(R-1)) makes the complete slope contract. Separate proofs
-are needed for the exact minimum burst count, the frozen-tier count,
-and strict public gain when the S_3 fallback is retained.
+The slope argument gives 2ell<15Q+36b. Two-tail endpoint comparison
+gives 19Q<12b+28B. Their combination bounds the full word, including
+all b even bits. If the connector itself closes the target, the
+one-tail estimate gives K<6B+25b<=31B. Thus 39B covers both branches.
+This is a scoped algebraic lemma, not a completed parser or coverage
+extension. The exact proof and remaining obligations are recorded in
+[NEXT_CYCLE11_NOTES.md](NEXT_CYCLE11_NOTES.md).
 
 Acceptance criteria:
 
-- Derive an exact integer budget from the rational bound and prove
-  complete greedy recognition for each supplied finite R.
-- Keep the constructor's class-wide descent separate from the number
-  of bursts actually needed by an individual member.
-- Prove all claimed special-family tier separations against the frozen
-  base, including original-target clipping and every exceptional seed.
-- Preserve the earlier public selector at the chosen default burst
-  count and give a complete new guarded class outside it.
-- Keep the distinction between a finite supplied R and an independently
-  computed universally successful R(n). The latter is not known.
+- Specify whether a connector is absent or is the full maximal even
+  run, preserving its endpoint bit and the original target.
+- Enforce b<=B as an explicit grammar guard; do not assert it universally
+  for all possible trajectories or all later connectors.
+- Prove greedy phase/tail/connector recognition complete for the stated
+  language, including success immediately after the connector.
+- Implement the proved finite 39B budget with explicit gap outcomes and
+  preserve the entire cycle-10 adaptive selector as fallback.
+- Exhibit a uniform new class or a precisely checked example outside
+  the previous public domain. An unproved raw gap is insufficient.
+- Redo frozen-base exclusions: the connector introduces 00, so the
+  earlier no-00 bank argument does not apply unchanged.
+- Do not infer universal coverage from removal of one language blocker.
 
-An even maximal-tail endpoint excludes an infinite reset subfamily
-from EVERY pure-burst grammar, irrespective of R. Raising the count
-therefore cannot solve coverage. An even connector requires a new
-recognition-bound argument; the 14B proof cannot simply be reused after
-introducing a new arbitrary contracting segment.
-
-This work is reserved in new cycle 10 directories, together with the
-formal phase-construction task below. It is not part of cycle 9's receipt.
+No cycle-11 implementation is part of the cycle-10 checkpoint. These
+are the concrete next tasks for a resumed or scheduled research run.
 
 ## 5. Next formal implementation milestone
 
@@ -132,13 +144,20 @@ least eligible class representative, and class-wide certificate
 soundness from representative guards. Its exact cutoff theorem is the
 subtraction-free internal form of floor(b/(D-A))+1.
 
-Cycle 9 completed the conditional quadratic phase bound and its setup-rank
-composition. The next focused bridge derives its hypotheses from actual
-internal execution: construct the odd cofactor and maximal power of two
-of n+1 by independent finite descent; prove the corresponding odd guards
-and closed endpoint formula; then include the first even step and, if
-feasible, the maximal even suffix. This should discharge phase equations
-instead of assuming them. It remains distinct from Python extraction.
+Cycle 10 completed actual internal phase construction. Independently
+finite halving supplies unique powers-of-two/odd-cofactor factorizations;
+actual odd and even execution derives all guards and endpoint identities.
+The canonical full phase satisfies endpoint<n² and its setup edge
+strictly decreases the natural call rank. A four-scheme actual-reset
+interface is now internally well founded.
+
+The next focused bridge is original-target clipping within that actual
+phase. Construct the least positive crossing when it exists, otherwise
+retain the full endpoint. Prove that a crossing cannot occur during the
+increasing odd run and that the chosen even checkpoint is at most the
+first even value, hence below n². Preserve the full maximal-run guard
+even when the returned descent word is shorter. This remains distinct
+from a concrete Python refinement.
 
 The broader implementation bridge remains distinct: identify the executable
 checker and compiler with those mathematical predicates. Quotient,

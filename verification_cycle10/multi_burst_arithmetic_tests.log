@@ -1,0 +1,13 @@
+test_exact_general_budget_and_catalog_premises (collatz_ordinal.multi_burst_arithmetic.test_arithmetic.ArithmeticTests.test_exact_general_budget_and_catalog_premises) ... ok
+test_fixed_three_burst_new_class_and_delayed_helper (collatz_ordinal.multi_burst_arithmetic.test_arithmetic.ArithmeticTests.test_fixed_three_burst_new_class_and_delayed_helper) ... ok
+test_general_subclass_compressed_and_actual_parity (collatz_ordinal.multi_burst_arithmetic.test_arithmetic.ArithmeticTests.test_general_subclass_compressed_and_actual_parity) ... ok
+test_general_subclass_exact_minimum_burst_and_frozen_tier (collatz_ordinal.multi_burst_arithmetic.test_arithmetic.ArithmeticTests.test_general_subclass_exact_minimum_burst_and_frozen_tier) ... ok
+test_generic_carrier_does_not_claim_minimum_tier_or_count (collatz_ordinal.multi_burst_arithmetic.test_arithmetic.ArithmeticTests.test_generic_carrier_does_not_claim_minimum_tier_or_count) ... ok
+test_strict_density_formulas_and_uniform_reset_complement (collatz_ordinal.multi_burst_arithmetic.test_arithmetic.ArithmeticTests.test_strict_density_formulas_and_uniform_reset_complement) ... ok
+test_uniform_affine_formula_and_input_derived_cap (collatz_ordinal.multi_burst_arithmetic.test_arithmetic.ArithmeticTests.test_uniform_affine_formula_and_input_derived_cap) ... ok
+test_uniform_exact_tiers_and_strict_adaptive_gain (collatz_ordinal.multi_burst_arithmetic.test_arithmetic.ArithmeticTests.test_uniform_exact_tiers_and_strict_adaptive_gain) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.073s
+
+OK

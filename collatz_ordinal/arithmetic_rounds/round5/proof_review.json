@@ -1,0 +1,46 @@
+{
+  "external_dependency": "Yu1994 introductory theorem, original rendered pages241\u2013242 independently inspected",
+  "finite_only_claims": [
+    "recorded implementation controls",
+    "precision64 residue certificate and its63 exceptional cases",
+    "selected r<=200 quartic evaluations"
+  ],
+  "global_coverage_proved": false,
+  "independent_review": [
+    "boundary residue and spacing proofs plus independent precision64 recomputation",
+    "quartic reformulation, rational tails, exact index gap, and approximation exponents",
+    "degree4 Yu transfer including local degree, heights, nonvanishing, exact constant and all63 small cases",
+    "growing-degree Yu transfer and explicit fixed-band cutoff"
+  ],
+  "review_kind": "ordinary mathematical proof review, independently verified external theorem specialization, exact finite completion; not Lean replay",
+  "root_reviewed": [
+    "boundary_deficits/NOTE.md",
+    "padic_approximation_audit/RESULTS.md",
+    "algebraic_boundary/RESULTS.md",
+    "algebraic_bands/RESULTS.md"
+  ],
+  "source_sha256": {
+    "RESULTS.md": "cf610979a487b8d9b45de5f1dd2ebb74148db93951fb94982ac32e87057fabb3",
+    "algebraic_bands/RESULTS.md": "52c246b49690a69fd61e03f92afc39af7cbf2bec52f1f801ffad924526858f6e",
+    "algebraic_bands/receipt.json": "6fd8aa1cc345d6976c38400c6cd6dbe80eae6090409b15fc2f6e660a29a30473",
+    "algebraic_bands/verify_bands.py": "cc4cf343e8c14edd23acd6b4cd20b1b67898b7a9c598791144435bafb88cf397",
+    "algebraic_boundary/RESULTS.md": "5ef0821b5a6feebda24767fbd5fe53fc3574adbc3bcc82e5be62fc83a9f9d1a5",
+    "algebraic_boundary/receipt.json": "2029792a227dcb64450c8e25b682398bebcf0d8de6546bf0d0d61da74b0d9700",
+    "algebraic_boundary/verify_boundary.py": "22ad6282d372f9b191e4f2d1b34cead2b99c15cabcba69d0226f1cbb9a8e2021",
+    "boundary_deficits/NOTE.md": "5bc8563f69f74247519d75b77832f251e0572add6988da443cb2078980dc1bc1",
+    "boundary_deficits/receipt.json": "b11011c21044688c80f0f80cdfd564b2c27312eea4e812d38fb16fdd0745d2ce",
+    "boundary_deficits/verify_boundary.py": "0b94a1c6b07a51d67eb9b82a1338958f94b627709003c2a98658b890d42c08f4",
+    "padic_approximation_audit/RESULTS.md": "c06c4954a3f07e085dee1ba31fbdd7075515501ed31e56219e7cb26e7c9bf59e",
+    "padic_approximation_audit/SOURCES.md": "d208a27513e050225cf090d30c5ea5931739d4b24b002916ebc597b7cbb40953",
+    "padic_approximation_audit/receipt.json": "b41bb4013e7db659514153f1eb0776637505be1f352350c4aed92c322b81cee0",
+    "padic_approximation_audit/verify_audit.py": "9135e41f354036b43dccf5db7c3afdcc68c3b54cad1f00f9af0c3805c5604cad"
+  },
+  "status": "reviewed",
+  "uniform_claims": [
+    "complete exclusion of K=r for every r",
+    "3^(7K-6r)<10^21(r+1)^3 for all possible two-phase sources",
+    "each fixed band K=r-j excluded for r>=max(14j,128)",
+    "boundary residue and spacing restrictions",
+    "exact rational truncation errors and quantitative transfer limits"
+  ]
+}

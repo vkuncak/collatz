@@ -35,18 +35,19 @@ Investigate how variable run lengths interact with the pumping obstruction.
 Transfer the p-adic height bound across all deficits K. Prove the quadratic
 precision reduction and the incompatibility of K=1 and K=3 at the same r.
 
-## Round 5: boundary deficits and the approximation frontier — in progress
+## Round 5: boundary deficits and the approximation frontier — completed
 
 Reduce each fixed boundary band K=r-j to finitely many exponent multipliers,
 derive uniform residue and spacing restrictions, and audit whether known
-additive p-adic-logarithm approximation results apply to the remaining
-iterated-logarithm center.
+additive p-adic-logarithm approximation results apply. Retaining the full
+algebraic root instead closes K=r for every r and gives the uniform
+3^(7K-6r)<10^21(r+1)^3 restriction.
 
 ## Completion standard
 
-The remaining rounds will pursue the strongest mathematically justified
-extensions from the preceding round. They are not promised successful
-coverage theorems. Approximation bounds, polynomial inequalities, integer
+All five rounds are complete. Each followed the strongest mathematically
+justified extensions from the preceding round. No positive infinite
+residual coverage theorem emerged. Approximation bounds, polynomial inequalities, integer
 admissibility, and universal coverage will remain distinct obligations.
 
 ## Status of the global problem

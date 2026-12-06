@@ -1,0 +1,459 @@
+{
+  "conclusion": "All boundary deficits K=r are excluded, using the proved Yu specialization and the finite checks below.",
+  "external_dependency": "Yu1994 introductory bound on printed pp.241-242, with verified hypotheses in RESULTS.md.",
+  "coefficient_integer_majorant": 9271564363505664000,
+  "safe_constant": 10000000000000000000000000,
+  "large_r_cutoff": 64,
+  "cutoff_left": "2289122546861674989771899392854",
+  "cutoff_right": "42250000000000000000000000000",
+  "monotonicity_polynomial": "3(r+1)^2-(r+2)^2=2r^2+2r-1>0 for r>=1",
+  "small_r_range": [
+    1,
+    63
+  ],
+  "small_r_exclusions": 63,
+  "rows": [
+    {
+      "r": 1,
+      "h0": 4,
+      "required_valuation": 5,
+      "observed_valuation": 1,
+      "nonzero_residue_modulo_3_to_required_valuation": "150"
+    },
+    {
+      "r": 2,
+      "h0": 7,
+      "required_valuation": 9,
+      "observed_valuation": 3,
+      "nonzero_residue_modulo_3_to_required_valuation": "6669"
+    },
+    {
+      "r": 3,
+      "h0": 10,
+      "required_valuation": 13,
+      "observed_valuation": 3,
+      "nonzero_residue_modulo_3_to_required_valuation": "1435698"
+    },
+    {
+      "r": 4,
+      "h0": 12,
+      "required_valuation": 16,
+      "observed_valuation": 6,
+      "nonzero_residue_modulo_3_to_required_valuation": "25646220"
+    },
+    {
+      "r": 5,
+      "h0": 15,
+      "required_valuation": 20,
+      "observed_valuation": 5,
+      "nonzero_residue_modulo_3_to_required_valuation": "3333527217"
+    },
+    {
+      "r": 6,
+      "h0": 18,
+      "required_valuation": 24,
+      "observed_valuation": 7,
+      "nonzero_residue_modulo_3_to_required_valuation": "243139418820"
+    },
+    {
+      "r": 7,
+      "h0": 20,
+      "required_valuation": 27,
+      "observed_valuation": 7,
+      "nonzero_residue_modulo_3_to_required_valuation": "6263705124900"
+    },
+    {
+      "r": 8,
+      "h0": 23,
+      "required_valuation": 31,
+      "observed_valuation": 9,
+      "nonzero_residue_modulo_3_to_required_valuation": "208367341300512"
+    },
+    {
+      "r": 9,
+      "h0": 26,
+      "required_valuation": 35,
+      "observed_valuation": 9,
+      "nonzero_residue_modulo_3_to_required_valuation": "44147411560422576"
+    },
+    {
+      "r": 10,
+      "h0": 29,
+      "required_valuation": 39,
+      "observed_valuation": 12,
+      "nonzero_residue_modulo_3_to_required_valuation": "1237872468882114693"
+    },
+    {
+      "r": 11,
+      "h0": 31,
+      "required_valuation": 42,
+      "observed_valuation": 11,
+      "nonzero_residue_modulo_3_to_required_valuation": "1707717669239391273"
+    },
+    {
+      "r": 12,
+      "h0": 34,
+      "required_valuation": 46,
+      "observed_valuation": 13,
+      "nonzero_residue_modulo_3_to_required_valuation": "7171869198341810864655"
+    },
+    {
+      "r": 13,
+      "h0": 37,
+      "required_valuation": 50,
+      "observed_valuation": 13,
+      "nonzero_residue_modulo_3_to_required_valuation": "340857308094793732466433"
+    },
+    {
+      "r": 14,
+      "h0": 39,
+      "required_valuation": 53,
+      "observed_valuation": 15,
+      "nonzero_residue_modulo_3_to_required_valuation": "14915599298549610821875422"
+    },
+    {
+      "r": 15,
+      "h0": 42,
+      "required_valuation": 57,
+      "observed_valuation": 15,
+      "nonzero_residue_modulo_3_to_required_valuation": "518328111652478691628951314"
+    },
+    {
+      "r": 16,
+      "h0": 45,
+      "required_valuation": 61,
+      "observed_valuation": 19,
+      "nonzero_residue_modulo_3_to_required_valuation": "32315907256825254523796028762"
+    },
+    {
+      "r": 17,
+      "h0": 48,
+      "required_valuation": 65,
+      "observed_valuation": 17,
+      "nonzero_residue_modulo_3_to_required_valuation": "2469917018275420533263070904611"
+    },
+    {
+      "r": 18,
+      "h0": 50,
+      "required_valuation": 68,
+      "observed_valuation": 19,
+      "nonzero_residue_modulo_3_to_required_valuation": "11725125069163660783782931283976"
+    },
+    {
+      "r": 19,
+      "h0": 53,
+      "required_valuation": 72,
+      "observed_valuation": 19,
+      "nonzero_residue_modulo_3_to_required_valuation": "14186729527416682294370610388473090"
+    },
+    {
+      "r": 20,
+      "h0": 56,
+      "required_valuation": 76,
+      "observed_valuation": 21,
+      "nonzero_residue_modulo_3_to_required_valuation": "1152190482301806927555058332828121134"
+    },
+    {
+      "r": 21,
+      "h0": 58,
+      "required_valuation": 79,
+      "observed_valuation": 21,
+      "nonzero_residue_modulo_3_to_required_valuation": "39983195550807220706653608408837543363"
+    },
+    {
+      "r": 22,
+      "h0": 61,
+      "required_valuation": 83,
+      "observed_valuation": 24,
+      "nonzero_residue_modulo_3_to_required_valuation": "1374003714489241103161291594542863515428"
+    },
+    {
+      "r": 23,
+      "h0": 64,
+      "required_valuation": 87,
+      "observed_valuation": 23,
+      "nonzero_residue_modulo_3_to_required_valuation": "28828852840116349708980027315968754265989"
+    },
+    {
+      "r": 24,
+      "h0": 67,
+      "required_valuation": 91,
+      "observed_valuation": 25,
+      "nonzero_residue_modulo_3_to_required_valuation": "16144275589651045318292533312762736037476565"
+    },
+    {
+      "r": 25,
+      "h0": 69,
+      "required_valuation": 94,
+      "observed_valuation": 25,
+      "nonzero_residue_modulo_3_to_required_valuation": "5883204206197780154877392549058505038479262"
+    },
+    {
+      "r": 26,
+      "h0": 72,
+      "required_valuation": 98,
+      "observed_valuation": 27,
+      "nonzero_residue_modulo_3_to_required_valuation": "6073763184301155621735896659464577990755875478"
+    },
+    {
+      "r": 27,
+      "h0": 75,
+      "required_valuation": 102,
+      "observed_valuation": 27,
+      "nonzero_residue_modulo_3_to_required_valuation": "3741863920725590067965080236795263110411684301994"
+    },
+    {
+      "r": 28,
+      "h0": 77,
+      "required_valuation": 105,
+      "observed_valuation": 30,
+      "nonzero_residue_modulo_3_to_required_valuation": "85137956759886140068290070003003742011471863581523"
+    },
+    {
+      "r": 29,
+      "h0": 80,
+      "required_valuation": 109,
+      "observed_valuation": 29,
+      "nonzero_residue_modulo_3_to_required_valuation": "1708945501537201229868761858538511342575562083776427"
+    },
+    {
+      "r": 30,
+      "h0": 83,
+      "required_valuation": 113,
+      "observed_valuation": 31,
+      "nonzero_residue_modulo_3_to_required_valuation": "20551774898091390204659426450010155875629096893067372"
+    },
+    {
+      "r": 31,
+      "h0": 85,
+      "required_valuation": 116,
+      "observed_valuation": 31,
+      "nonzero_residue_modulo_3_to_required_valuation": "4009294225900481838475806061829793309966575962171079160"
+    },
+    {
+      "r": 32,
+      "h0": 88,
+      "required_valuation": 120,
+      "observed_valuation": 33,
+      "nonzero_residue_modulo_3_to_required_valuation": "256236459513178496823301688574708191376209185919262602745"
+    },
+    {
+      "r": 33,
+      "h0": 91,
+      "required_valuation": 124,
+      "observed_valuation": 33,
+      "nonzero_residue_modulo_3_to_required_valuation": "61993483175009753337312560555088030183754097310731710650120"
+    },
+    {
+      "r": 34,
+      "h0": 94,
+      "required_valuation": 128,
+      "observed_valuation": 37,
+      "nonzero_residue_modulo_3_to_required_valuation": "9345637010869246045472126025376862323743039859806405330393909"
+    },
+    {
+      "r": 35,
+      "h0": 96,
+      "required_valuation": 131,
+      "observed_valuation": 35,
+      "nonzero_residue_modulo_3_to_required_valuation": "236338972309083212424831774906568054896287644480259886294029832"
+    },
+    {
+      "r": 36,
+      "h0": 99,
+      "required_valuation": 135,
+      "observed_valuation": 37,
+      "nonzero_residue_modulo_3_to_required_valuation": "25755165084219347898571513287889581997199400020162105135126617599"
+    },
+    {
+      "r": 37,
+      "h0": 102,
+      "required_valuation": 139,
+      "observed_valuation": 37,
+      "nonzero_residue_modulo_3_to_required_valuation": "771363331545347334598389373361679370831564844505454590778480760910"
+    },
+    {
+      "r": 38,
+      "h0": 104,
+      "required_valuation": 142,
+      "observed_valuation": 39,
+      "nonzero_residue_modulo_3_to_required_valuation": "31370230483757528732630308197318523818644540533628877112468682009733"
+    },
+    {
+      "r": 39,
+      "h0": 107,
+      "required_valuation": 146,
+      "observed_valuation": 39,
+      "nonzero_residue_modulo_3_to_required_valuation": "440325193440477033193475111478195326947511525963487859615675927000875"
+    },
+    {
+      "r": 40,
+      "h0": 110,
+      "required_valuation": 150,
+      "observed_valuation": 42,
+      "nonzero_residue_modulo_3_to_required_valuation": "353100236384217645979890873288187323339200511221649013339459411435156836"
+    },
+    {
+      "r": 41,
+      "h0": 113,
+      "required_valuation": 154,
+      "observed_valuation": 41,
+      "nonzero_residue_modulo_3_to_required_valuation": "29084406216068788217346348640203640967649066126835724337319049619405795141"
+    },
+    {
+      "r": 42,
+      "h0": 115,
+      "required_valuation": 157,
+      "observed_valuation": 43,
+      "nonzero_residue_modulo_3_to_required_valuation": "6899269446242632992241439241950232506499167654558619135508337254888603239"
+    },
+    {
+      "r": 43,
+      "h0": 118,
+      "required_valuation": 161,
+      "observed_valuation": 43,
+      "nonzero_residue_modulo_3_to_required_valuation": "40858463133759196968316875707107502103674501316215952283713157432824280566696"
+    },
+    {
+      "r": 44,
+      "h0": 121,
+      "required_valuation": 165,
+      "observed_valuation": 45,
+      "nonzero_residue_modulo_3_to_required_valuation": "3758017094735527009154212675540582394167649486433561645005794102555347958583679"
+    },
+    {
+      "r": 45,
+      "h0": 123,
+      "required_valuation": 168,
+      "observed_valuation": 45,
+      "nonzero_residue_modulo_3_to_required_valuation": "141980742779293601223844673724582008608058282263403720096286455480337631700728836"
+    },
+    {
+      "r": 46,
+      "h0": 126,
+      "required_valuation": 172,
+      "observed_valuation": 48,
+      "nonzero_residue_modulo_3_to_required_valuation": "1900814552155999342711757398357109438607792732018737188348115517299214630356487927"
+    },
+    {
+      "r": 47,
+      "h0": 129,
+      "required_valuation": 176,
+      "observed_valuation": 47,
+      "nonzero_residue_modulo_3_to_required_valuation": "633557957694524467269943993015467421513769318188778587130434886802195414745412810631"
+    },
+    {
+      "r": 48,
+      "h0": 132,
+      "required_valuation": 180,
+      "observed_valuation": 49,
+      "nonzero_residue_modulo_3_to_required_valuation": "13434432685571869164654630108325764338549283035436892665199891642167878188139205768927"
+    },
+    {
+      "r": 49,
+      "h0": 134,
+      "required_valuation": 183,
+      "observed_valuation": 49,
+      "nonzero_residue_modulo_3_to_required_valuation": "218195224679338932966589399324872357640943315464794426008468996588617450535971785903933"
+    },
+    {
+      "r": 50,
+      "h0": 137,
+      "required_valuation": 187,
+      "observed_valuation": 51,
+      "nonzero_residue_modulo_3_to_required_valuation": "18987899502502629043508968777234721398640083752282478921607758114445623954539081579587328"
+    },
+    {
+      "r": 51,
+      "h0": 140,
+      "required_valuation": 191,
+      "observed_valuation": 51,
+      "nonzero_residue_modulo_3_to_required_valuation": "3612541927274651678758307936102246384162932005077887305255503564007400209645426210631406646"
+    },
+    {
+      "r": 52,
+      "h0": 142,
+      "required_valuation": 194,
+      "observed_valuation": 57,
+      "nonzero_residue_modulo_3_to_required_valuation": "149244516274728810942996416304458326735611540027655854738840822891999714075643294286072954826"
+    },
+    {
+      "r": 53,
+      "h0": 145,
+      "required_valuation": 198,
+      "observed_valuation": 53,
+      "nonzero_residue_modulo_3_to_required_valuation": "3787528478271510967268880138530431770127036926052459201243108116893218276861494128752046658372"
+    },
+    {
+      "r": 54,
+      "h0": 148,
+      "required_valuation": 202,
+      "observed_valuation": 55,
+      "nonzero_residue_modulo_3_to_required_valuation": "1344553155787331618963241822061771720810526276816487819693117939962509351148607198530540165082393"
+    },
+    {
+      "r": 55,
+      "h0": 151,
+      "required_valuation": 206,
+      "observed_valuation": 55,
+      "nonzero_residue_modulo_3_to_required_valuation": "107553796701966232288786500449215705028632910690743768263286312981545140307512753766394990352289078"
+    },
+    {
+      "r": 56,
+      "h0": 153,
+      "required_valuation": 209,
+      "observed_valuation": 57,
+      "nonzero_residue_modulo_3_to_required_valuation": "5033062238761576661120467203144350060469636110410161521062505788982666809495950789003977114886224424"
+    },
+    {
+      "r": 57,
+      "h0": 156,
+      "required_valuation": 213,
+      "observed_valuation": 57,
+      "nonzero_residue_modulo_3_to_required_valuation": "168466725117009434940810016648059444143882741131166605375795775374594979436287624481770498332404136836"
+    },
+    {
+      "r": 58,
+      "h0": 159,
+      "required_valuation": 217,
+      "observed_valuation": 60,
+      "nonzero_residue_modulo_3_to_required_valuation": "25019789907274974986833769327675305874491771627226398132717139446997556206690509349803412709756632364240"
+    },
+    {
+      "r": 59,
+      "h0": 161,
+      "required_valuation": 220,
+      "observed_valuation": 59,
+      "nonzero_residue_modulo_3_to_required_valuation": "843100554687501901571306851540860940899248015208640739907079350165222042792447352343626731461307907935480"
+    },
+    {
+      "r": 60,
+      "h0": 164,
+      "required_valuation": 224,
+      "observed_valuation": 61,
+      "nonzero_residue_modulo_3_to_required_valuation": "27545951030963890805660218602304530160927215013391122045289821919740936265227674225398645350389045589889103"
+    },
+    {
+      "r": 61,
+      "h0": 167,
+      "required_valuation": 228,
+      "observed_valuation": 61,
+      "nonzero_residue_modulo_3_to_required_valuation": "4016311223082229399913705426272888146652682091466429971154983233676931378750243250231770380390725734669334841"
+    },
+    {
+      "r": 62,
+      "h0": 169,
+      "required_valuation": 231,
+      "observed_valuation": 63,
+      "nonzero_residue_modulo_3_to_required_valuation": "139571360033792937133439133715950155291249058502983426005270506295210927750129470590326112904055673700232020512"
+    },
+    {
+      "r": 63,
+      "h0": 172,
+      "required_valuation": 235,
+      "observed_valuation": 63,
+      "nonzero_residue_modulo_3_to_required_valuation": "11276302472557378176357557244589329255971629488355816507670394008836476182196099682378949351938390513465503049014"
+    }
+  ],
+  "checker_sha256": "22ad6282d372f9b191e4f2d1b34cead2b99c15cabcba69d0226f1cbb9a8e2021"
+}

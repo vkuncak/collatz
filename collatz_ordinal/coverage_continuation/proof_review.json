@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "date": "2026-12-06",
+  "scope": "independent agent mathematical review and root exact finite reconstruction; not external peer review or Lean formalization",
+  "generator": {
+    "exact_depth_and_image_scope_reviewed": true,
+    "hereditary_integrality_reviewed": true,
+    "two_residue_table_constructions_compared": true,
+    "root_eight_step_table_reconstruction": true,
+    "latex_integration_reviewed": true
+  },
+  "phases": {
+    "root_source_review": true,
+    "independent_verifier_imports_generator": false,
+    "pointwise_vs_guarded_class_scope_explicit": true,
+    "root_stored_certificate_replay": true,
+    "full_maximality_guards_retained": true
+  },
+  "bands": {
+    "independent_mathematical_reviews": 2,
+    "finite_bound_including_positive_cycles_reviewed": true,
+    "direction_of_exit_not_claimed": true
+  },
+  "centers": {
+    "independent_mathematical_review": true,
+    "root_boundary_replays": true,
+    "terminal_case_handled": true,
+    "reset_maximality_scope_corrected": true
+  },
+  "new_lean_results": false,
+  "universal_coverage_proved": false,
+  "new_contiguous_verification_bound": false
+}

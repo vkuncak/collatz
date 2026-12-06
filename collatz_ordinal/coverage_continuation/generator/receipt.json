@@ -1,0 +1,319 @@
+{
+  "schema": "collatz-g-level-checks-v1",
+  "status": "all_exact_checks_passed",
+  "arithmetic": "Python unbounded integers and fractions.Fraction",
+  "scope": "finite verification of the accompanying unconditional proofs; no image-coverage proof",
+  "maximum_residue_length": 8,
+  "independently_equal_residue_entries": 9841,
+  "direct_fraction_preimage_cases": 576,
+  "index_limit": 16384,
+  "indices_checked": 10923,
+  "integer_outputs_within_index_limit": 156,
+  "complete_levels_checked_through": 14,
+  "integer_outputs_have_exact_ceiling_log_depth": true,
+  "mandatory_final_three_even_steps_checked": true,
+  "both_coarse_and_sharper_cutoff_bounds_checked": true,
+  "level_records": [
+    {
+      "depth": 0,
+      "index_count": 1,
+      "positive_rational_count": 1,
+      "negative_rational_count": 0,
+      "integer_count": 1
+    },
+    {
+      "depth": 1,
+      "index_count": 1,
+      "positive_rational_count": 1,
+      "negative_rational_count": 0,
+      "integer_count": 1
+    },
+    {
+      "depth": 2,
+      "index_count": 1,
+      "positive_rational_count": 1,
+      "negative_rational_count": 0,
+      "integer_count": 1
+    },
+    {
+      "depth": 3,
+      "index_count": 2,
+      "positive_rational_count": 2,
+      "negative_rational_count": 0,
+      "integer_count": 1
+    },
+    {
+      "depth": 4,
+      "index_count": 4,
+      "positive_rational_count": 4,
+      "negative_rational_count": 0,
+      "integer_count": 2
+    },
+    {
+      "depth": 5,
+      "index_count": 8,
+      "positive_rational_count": 8,
+      "negative_rational_count": 0,
+      "integer_count": 3
+    },
+    {
+      "depth": 6,
+      "index_count": 16,
+      "positive_rational_count": 15,
+      "negative_rational_count": 1,
+      "integer_count": 4
+    },
+    {
+      "depth": 7,
+      "index_count": 32,
+      "positive_rational_count": 30,
+      "negative_rational_count": 2,
+      "integer_count": 5
+    },
+    {
+      "depth": 8,
+      "index_count": 64,
+      "positive_rational_count": 59,
+      "negative_rational_count": 5,
+      "integer_count": 6
+    },
+    {
+      "depth": 9,
+      "index_count": 128,
+      "positive_rational_count": 115,
+      "negative_rational_count": 13,
+      "integer_count": 8
+    },
+    {
+      "depth": 10,
+      "index_count": 256,
+      "positive_rational_count": 224,
+      "negative_rational_count": 32,
+      "integer_count": 12
+    },
+    {
+      "depth": 11,
+      "index_count": 512,
+      "positive_rational_count": 433,
+      "negative_rational_count": 79,
+      "integer_count": 18
+    },
+    {
+      "depth": 12,
+      "index_count": 1024,
+      "positive_rational_count": 851,
+      "negative_rational_count": 173,
+      "integer_count": 24
+    },
+    {
+      "depth": 13,
+      "index_count": 2048,
+      "positive_rational_count": 1668,
+      "negative_rational_count": 380,
+      "integer_count": 31
+    },
+    {
+      "depth": 14,
+      "index_count": 4096,
+      "positive_rational_count": 3283,
+      "negative_rational_count": 813,
+      "integer_count": 39
+    }
+  ],
+  "residue_table_records": [
+    {
+      "length": 0,
+      "modulus": 1,
+      "sum": 1,
+      "maximum": 1,
+      "maximizing_residues": [
+        0
+      ],
+      "counts_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+      "histogram": {
+        "1": 1
+      }
+    },
+    {
+      "length": 1,
+      "modulus": 3,
+      "sum": 4,
+      "maximum": 2,
+      "maximizing_residues": [
+        2
+      ],
+      "counts_sha256": "1725b035cada5eb4ac5484a20a15c2525db0606b736ec83326bcff3806262ef9",
+      "histogram": {
+        "1": 2,
+        "2": 1
+      }
+    },
+    {
+      "length": 2,
+      "modulus": 9,
+      "sum": 16,
+      "maximum": 3,
+      "maximizing_residues": [
+        8
+      ],
+      "counts_sha256": "752f4e3251294e6424293769c2c844482c6231fdcb838bef37070a31b0bef6b7",
+      "histogram": {
+        "1": 3,
+        "2": 5,
+        "3": 1
+      }
+    },
+    {
+      "length": 3,
+      "modulus": 27,
+      "sum": 64,
+      "maximum": 5,
+      "maximizing_residues": [
+        26
+      ],
+      "counts_sha256": "597a1b42ec32525667ca1919c5e44d865881cc10324f5f3249d03cda06fd9c8c",
+      "histogram": {
+        "1": 9,
+        "2": 6,
+        "3": 6,
+        "4": 5,
+        "5": 1
+      }
+    },
+    {
+      "length": 4,
+      "modulus": 81,
+      "sum": 256,
+      "maximum": 7,
+      "maximizing_residues": [
+        80
+      ],
+      "counts_sha256": "68a484647c3f310663a6518ea338b8128811644fa2bad0e4cf48740ff0e9282c",
+      "histogram": {
+        "1": 27,
+        "3": 18,
+        "4": 15,
+        "5": 12,
+        "6": 8,
+        "7": 1
+      }
+    },
+    {
+      "length": 5,
+      "modulus": 243,
+      "sum": 1024,
+      "maximum": 10,
+      "maximizing_residues": [
+        20,
+        101,
+        182,
+        242
+      ],
+      "counts_sha256": "5178578338e857e07bbc518eab18f41363bdad51ec824812a00b2682858b30a0",
+      "histogram": {
+        "1": 81,
+        "3": 27,
+        "5": 54,
+        "6": 33,
+        "7": 12,
+        "8": 18,
+        "9": 14,
+        "10": 4
+      }
+    },
+    {
+      "length": 6,
+      "modulus": 729,
+      "sum": 4096,
+      "maximum": 14,
+      "maximizing_residues": [
+        182,
+        425,
+        668
+      ],
+      "counts_sha256": "c265f5bbd886cd674c15e1b2f9fba9e24fc6dc3483694febbf1819d2652469af",
+      "histogram": {
+        "1": 243,
+        "5": 81,
+        "6": 81,
+        "7": 54,
+        "8": 81,
+        "9": 78,
+        "10": 39,
+        "11": 36,
+        "12": 23,
+        "13": 10,
+        "14": 3
+      }
+    },
+    {
+      "length": 7,
+      "modulus": 2187,
+      "sum": 16384,
+      "maximum": 20,
+      "maximizing_residues": [
+        182,
+        911,
+        1640
+      ],
+      "counts_sha256": "ca1ec9dc188be7850175d43da62cb358cc83e18d5881f2a6b7b1449ad9091058",
+      "histogram": {
+        "1": 729,
+        "6": 162,
+        "7": 81,
+        "8": 162,
+        "9": 189,
+        "10": 135,
+        "11": 189,
+        "12": 96,
+        "13": 138,
+        "14": 99,
+        "15": 72,
+        "16": 63,
+        "17": 41,
+        "18": 19,
+        "19": 9,
+        "20": 3
+      }
+    },
+    {
+      "length": 8,
+      "modulus": 6561,
+      "sum": 65536,
+      "maximum": 26,
+      "maximizing_residues": [
+        1367,
+        1640,
+        3554,
+        3827,
+        5741,
+        6014
+      ],
+      "counts_sha256": "438886fa387b86aec0aa8ee69f7a1689df76fd5126c2893d9305fe528b7c227c",
+      "histogram": {
+        "1": 2187,
+        "8": 243,
+        "9": 243,
+        "10": 405,
+        "11": 405,
+        "12": 243,
+        "13": 405,
+        "14": 324,
+        "15": 324,
+        "16": 270,
+        "17": 474,
+        "18": 219,
+        "19": 297,
+        "20": 180,
+        "21": 135,
+        "22": 99,
+        "23": 59,
+        "24": 28,
+        "25": 15,
+        "26": 6
+      }
+    }
+  ],
+  "certificate_sha256": "05cd43d0fc47f602eb351d714bef2ccfbe9bf2657efe4ac937ff024e0b009d22",
+  "checker_sha256": "155a059f5d53ec3cde84b6e22d54818f4e242d1dd4ceceeb6f7cf76866947f21"
+}

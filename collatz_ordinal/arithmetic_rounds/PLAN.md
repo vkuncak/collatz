@@ -17,7 +17,7 @@ Audit the primary approximation and unit-equation results. Classify fixed
 prefix rules at power-of-three cofactors. Reduce two-phase mergers at the
 second residual checkpoint to their exact remaining arithmetic case.
 
-## Round 2: follow the classified cases — completing review
+## Round 2: follow the classified cases — completed
 
 Apply an audited effective logarithmic-form bound to the source inequality;
 implement compressed residual decisions; examine whether repeating a fixed

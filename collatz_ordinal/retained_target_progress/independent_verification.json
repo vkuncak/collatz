@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "imports_component_implementations": false,
+  "first_hit_certificates_replayed": 656,
+  "first_hit_shortcut_steps": 24137,
+  "first_hit_odd_steps": 11863,
+  "ancestry_thresholds_recomputed": 16,
+  "inverse_residue_classes_reconstructed": 16,
+  "mersenne_discrete_log_guards_checked": 5,
+  "new_large_pattern_rules_checked": 4,
+  "small_guard_lift_phase_steps": 106,
+  "old_residual_finer_lifts_checked": 438,
+  "forward_window_inputs_checked": 8,
+  "forward_window_candidate_pairs_recomputed": 8606,
+  "forward_window_positive_control_steps": 8,
+  "band_cases_replayed": 22,
+  "band_odd_steps_replayed": 230,
+  "filtered_running_maximum_controls": 167,
+  "scope": "independent exact reconstruction of finite proof dependencies and stored arithmetic certificates; no universal coverage or new Lean replay",
+  "checker_sha256": "f5e0e0473898f513d7d38d4f2d68c666f1489e3b75a4d934c29bed9ed4670744"
+}

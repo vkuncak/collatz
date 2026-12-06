@@ -54,13 +54,15 @@ statement into convergence of all its members.
 
 \subsection{Exact formulations of the remaining coverage problem}
 
-The established results give three equivalent universal obligations:
+The established results give four equivalent universal obligations:
 \begin{enumerate}
 \item every integer $N>1$ has a finite guarded first-descent certificate;
 \item every positive integer belongs to $G(\mathcal B)$, for the
 independently total rational generator of Theorem~\ref{rat:coverage};
 \item every actual integer-admissible $(\rho,z)$ path from $N>1$
 eventually satisfies $\rho>1+z/N$.
+\item every $N>1$ has a finite common-checkpoint certificate
+$\C^u(m)=\C^v(N)$ with a strictly smaller positive $m<N$.
 \end{enumerate}
 Their equivalence is useful because a proposed proof can be checked
 against an exact target.  It does not supply any of these universal
@@ -68,11 +70,15 @@ statements.  The denominator-clearing rank terminates an additional
 rational stage; it does not terminate the integer stage.  Likewise,
 relative completeness of the selector hierarchy means that an existing
 descent witness is eventually accepted, not that every input has one.
+The fourth formulation is equivalent by
+Proposition~\ref{smaller:coalescence}; if Collatz holds, choose the
+common checkpoint and smaller input to be one.
 
 For an aperiodic least counterexample, all its odd states are distinct,
-and every prefix must satisfy
+and every nonempty prefix must satisfy both the sixth-power test and, for
+$d=2(N-r_N)-3$ from Theorem~\ref{constraint:ninth-power},
 \[
- (N-1)2^{6k}<(N+2s-1)3^{6s}.
+ d\,2^{9k}<(d+6s)3^{9s}.
 \]
 A proof based on this inequality still needs to force a violating
 prefix from integer admissibility.  Merely assuming a typical parity
@@ -80,6 +86,7 @@ frequency would not supply that missing implication.  A nontrivial
 cycle requires a separate integrality exclusion, with the same
 inequality applicable to one primitive period at its minimum.
 \source{collatz_ordinal/rational_bridge/rational_dynamics/REPORT.md}
+\source{collatz_ordinal/retained_target_progress/offset/NOTE.md}
 
 \subsection{What the counterexample searches establish}
 
@@ -107,9 +114,10 @@ entry to the cycle.  These uses of minimality must remain distinct.
 
 \subsection{Research direction forced by the established results}
 
-The next arithmetic task is to control \emph{successive guarded
-blocks against one original target}.  There are two concrete tests
-for any proposed extension.
+The remaining arithmetic task is to control \emph{successive guarded
+blocks against one original target}, or to produce a strictly smaller
+coalescing obligation.  Several intermediate tasks are now settled,
+and their limitations determine what a further extension must add.
 
 First, it must accept the phase shapes actually forced by the
 remaining families.  The infinite obstruction in
@@ -142,24 +150,75 @@ tool: it admits arbitrary maximal phases, retains the original target,
 and reports a checked result or a budget gap.  Its explicit work bound
 does not bound a successful phase count for every input.
 
-The next unresolved proof tasks are:
+The multiplier analysis also goes beyond a narrow-band argument.
+Theorem~\ref{constraint:band-exit} forces exit from every fixed
+positive band, and Corollary~\ref{constraint:multiplier-periodicity}
+identifies bounded cumulative multipliers exactly with eventual
+periodicity.  An aperiodic orbit must instead have expansion records
+of order at least $t^{8/9}$ by
+Theorem~\ref{constraint:multiplier-record-bound}.
+These alternatives are not contradictions: an aperiodic path may
+make ever larger upward excursions, while a hypothetical positive
+cycle has multipliers tending to zero and a compensating affine
+offset.  A downward multiplier crossing alone is still insufficient.
+\source{collatz_ordinal/retained_target_progress/bands/NOTE.md}
+\source{collatz_ordinal/retained_target_progress/offset/NOTE.md}
+
+On the inverse side, Section~\ref{smaller:section} constructs new
+strictly smaller obligations in every named residual family,
+including an infinite intersection with the $1100$ obstruction.
+Its one-odd-run inverse algorithm is complete for its template,
+yet the full unbounded template leaves a positive-density gap.
+The explicit family
+\[
+ N_r=2^{2\cdot3^r+1}-1
+\]
+has no smaller one-phase predecessor, and its complete first
+successor phase still lies above $N_r$.  Arbitrary inverse words
+require growing odd depth: at least $r+2$ odd steps, and at least
+$r+18$ for $r\ge53$ by the finite-certificate strengthening.
+These are limits on direct ancestry, not on coalescence at a later
+forward checkpoint.
+For a merger with an initial odd checkpoint of a Mersenne input,
+Theorem~\ref{smaller:forward-window} gives a separate restriction:
+only $O(\log L)$ of its $L-1$ initial odd checkpoints can admit a
+smaller source through one complete phase.  For $N_r$, the necessary
+window is exactly the first $r$ checkpoints.  Exact finite checks
+exclude every one-phase merger in that window for $1\le r\le8$;
+no such exclusion for all $r$ is claimed.
+\source{collatz_ordinal/retained_target_progress/centers/NOTE.md}
+\source{collatz_ordinal/retained_target_progress/generator/NOTE.md}
+\source{collatz_ordinal/retained_target_progress/ancestry/NOTE.md}
+\source{collatz_ordinal/retained_target_progress/generator/FORWARD_WINDOW.md}
+
+The next unresolved proof tasks are therefore:
 \begin{enumerate}
-\item extract parameterized closure rules at actual rational-center
-exits, retaining integer cofactors and congruence conditions, and prove
-an independently decreasing measure for the resulting obligations;
-\item strengthen the multiplier-band exit theorem to control the
-direction of successive excursions and the accumulated offset, so
-that they force $\rho>1+z/N$;
-\item use the exact integrality constraints to target the rational
-generator's integer image, rather than infer coverage from a finite
-index cutoff.  The sparsity theorem already excludes every uniform
-exhaustive cutoff $b\le cX^\alpha$ with
-$\alpha<8/\log_2 26$.
+\item produce parameterized mergers at later actual checkpoints,
+or with more than one inverse odd run, retaining the integer
+cofactors and proving that the source is below the \emph{original}
+input.  The family $N_r$ gives a concrete residual test, with proved
+forward endpoints, inverse-depth requirements, and a sharply
+restricted initial-checkpoint window;
+\item show that every surviving obligation eventually receives such
+a smaller-source certificate or an original-target descent.
+The new classes supply valid branches of this strong-induction
+argument; their union has not been proved to cover every input;
+\item use ordered arithmetic information beyond the distinct-state
+comparison product to control the required expanding excursions and
+the accumulated offset.  The product's exponent $1/9$ is already
+optimal using only its stated spacing and nondivisibility constraints;
+\item address both aperiodic paths and nontrivial integer cycles.
+The periodicity equivalence and the rational fixed-point divisibility
+condition describe these separate possibilities but exclude neither
+one universally.
 \end{enumerate}
-Any successful route must add a coverage or progress theorem beyond
-the finite construction results.  The full positive-center tail
-obstructions further show why one local contraction after a long
-negative-center phase does not supply that theorem.
+The rational generator remains an equivalent global target for the
+same coverage theorem.  Its sparsity bound already excludes every
+uniform exhaustive cutoff $b\le cX^\alpha$ with
+$\alpha<8/\log_2 26$; the targeted inverse obstructions now also
+exclude completeness of the specified bounded source languages.
+Neither a finite center diagram nor additional finite testing supplies
+the missing universal reduction.
 
 Two distinct validation tasks remain alongside this proof program.
 The internal Lean definitions still need a complete refinement to

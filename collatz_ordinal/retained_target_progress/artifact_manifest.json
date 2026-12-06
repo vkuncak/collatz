@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "baseline": "0a26e0951d5f428eea06b09563b333f4b0f678c8",
+  "scope": "Hashes of this new research component, excluding this manifest itself. Prior components are unchanged. Hash integrity is separate from correctness.",
+  "files_sha256": {
+    "REPORT.md": "817448508cccbe398b2df80ca2d0c3e9ae2c2e05127c6ab5a64bafe29b650faf",
+    "ancestry/NOTE.md": "958c6d72b9d2ed0bcccd21668322a073f72efd2c16f1bdc81831792994782f7c",
+    "ancestry/check_ancestry.py": "44def7bd361b26dd645b38d9ed74f64c12ca2ec93f67614e4ef691601f55048c",
+    "ancestry/receipt.json": "ad34112c89d97b84c98d10b295d899da0caa01181f31046a70764b42104c1bfd",
+    "bands/NOTE.md": "ab1ad858e4676cf9537f15efc0d8d3aef92e55ff83d4ab5a6c7063e048510022",
+    "bands/check_bands.py": "a9f6e6f779193e92101ccbced21032d14554d56391f430e60280e9ac1d6f3bed",
+    "bands/receipt.json": "03f7dee187f6e368dbb8e83a78b09a950f803e8a2eeebca8a9b375dead9bb0d1",
+    "centers/NOTE.md": "6ffb087b4292a906488043e70733b0ba876a75a73e28f1f055415bd546060b8f",
+    "centers/check_progress.py": "1d344182d2377c7d8a5dd531a42c190a7b2507cc8e8a5e633a7553a2cdcaab61",
+    "centers/receipt.json": "e2075d9fb0110200cf53a48128b083734ad23c284f4624d1649bda846815aed7",
+    "generator/FORWARD_WINDOW.md": "2b147d063ac9fc1f37eadf5c3419c96e898ebb8802e20047eb216a032486c1b7",
+    "generator/NOTE.md": "39f200f817fa7caa66ae39ab81b523f1094ba1788a0d82e22c8bf0c21113bb37",
+    "generator/check_forward_window.py": "efadaf8f903b8973510f19bfdf59fdc25df89fb0ad7e3c6331049b95065ca191",
+    "generator/check_inverse_barrier.py": "fe6c577006bd2546d5db5369bfd96dc10381dbf7696a44943d2d33b477e688c7",
+    "generator/class_certificate.json": "4a210f6c6b8f095b6d12b586fc3fbaa876478ca623b3d13982ae2b6c3d09bc62",
+    "generator/receipt.json": "3607aa89acad138a336d55bc36d96484bedd9939a1ca25777c89a8b6c4d7c9fd",
+    "generator/window_receipt.json": "3671b1602ed8e3beb0b7a1d97aed3685b00c5125733efcad2d0831b8f900b25f",
+    "independent_verification.json": "a5ab5e996b3330fddf367adce4d3c64856be15ba8f90ee69a853b1aceb07a94f",
+    "offset/NOTE.md": "30fc01dcf593bee20a8f8bcc8bff0e71519403dee18bbfddd75f547cc344c97e",
+    "offset/check_offset.py": "537ac722038c7e1f9ed32fd38788de46cb1ae2fe7e1a0b1a8f1b2eafcbda3ba1",
+    "offset/receipt.json": "bd0cfe5621b5f713340c2b28aa8f5c8fb627f65f2b1367c9c30b18d47bf700db",
+    "proof_review.json": "ccf33ece23a0531116bbe533ed17f30ff3bdf52eab0c7a48be79d6e4ba02fd9e",
+    "verify_independent.py": "f5e0e0473898f513d7d38d4f2d68c666f1489e3b75a4d934c29bed9ed4670744"
+  },
+  "checked_internal_source_hashes": 14
+}

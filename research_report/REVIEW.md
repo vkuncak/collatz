@@ -1,3 +1,96 @@
+# Retained-target proof progress and manuscript integration review
+
+Date: 6 December 2026. Supporting research snapshot:
+`88b54dac1c9619c60c244d29512babdad62b1b58`.
+Baseline: merged `main` at `0a26e0951d5f428eea06b09563b333f4b0f678c8`.
+
+## Established results and exact remaining gap
+
+The new main-text results have two purposes. Common-checkpoint certificates
+supply genuine new branches of strong induction on the original positive
+input. Universal multiplier constraints and complete inverse-template
+exclusions identify the arithmetic still needed to make those branches
+cover every input. The report does not claim a completed Collatz proof.
+
+The following statements were checked in their component proofs and again
+for their role in the report:
+
+| Result | Scope preserved in the manuscript |
+|---|---|
+| New Mersenne, defect-five, defect-seventeen, and reset reductions | Every source is strictly below the original input, even when the common checkpoint is later. A smaller obligation is not independently settled by its certificate. |
+| Complete one-odd-run inversion | Positive even runs are complete maximal phases; zero even length is an interrupted prefix. The finite algorithm is complete only for that specified template. |
+| Infinite inverse-template coverage gap | Target density is measured among all positive integer positions. The exponent union has a separately proved lower-density bound; its natural density is not asserted. Infinite-union errors are explicitly controlled. |
+| Explicit residual family | Every member lacks a smaller direct one-phase ancestor, and its next complete forward phase remains above the original input. This does not make it a counterexample. |
+| Initial-checkpoint window | A one-phase smaller merger must lie within a proved logarithmic window. The eight empty scans cover every initial odd checkpoint of their specified inputs, not every family parameter or later checkpoint. Candidate count is distinguished from bit complexity. |
+| Arbitrary inverse-depth theorem | The wordwise lift preserves parity and proves positivity. The strengthened theorem retains oddness of the target, its ternary congruence, and the explicit finite first-hit dependencies. It concerns direct ancestry. |
+| Filtered ninth-power bound | Distinct odd inputs and the initial target exceptions are explicit. The exact product improves the old product; the closed estimate need not dominate it for every small parameter. |
+| Multiplier records and arbitrary-band exit | The growth bound concerns the running maximum. Bounded multipliers characterize eventual periodicity, including hypothetical positive nontrivial cycles; neither this equivalence nor band exit forces descent. |
+
+The common-checkpoint criterion excludes a least nonterminating start in
+its certified class. It need not exclude a minimum on a nontrivial cycle,
+because a smaller preperiodic source could enter that cycle. This distinction
+is maintained in both the constructive section and the remaining-obligations
+section.
+
+A separate final integration review compared the new theorem sections,
+density appendix, remaining obligations, and evidence counts with the
+frozen notes. It prompted two precision fixes: the strengthened ancestry
+theorem now explicitly takes integer parameters R and S, and the strict
+prefix inequalities in the final section explicitly exclude the empty
+prefix. All reviewed references resolved and the recorded counts agreed.
+
+## Dependency allocation
+
+The new `smaller_obligations.tex` stays in the structured-family main
+section. It proves the common-checkpoint reduction, concrete new guards,
+the complete inverse decision, the explicit residual, the forward window,
+and the general and certificate-strengthened ancestry bounds.
+
+The full inverse-density arithmetic is in `inverse_density.tex`, within
+the density appendix. The main argument retains its quantitative conclusion
+and a reference; its constructive reductions and explicit residual do not
+depend on the detailed density calculation.
+
+The new filtered-product and multiplier theorems are in
+`rational_constraints.tex`. The old sixth-power argument and rational-rank
+obstruction remain intact. The final section now identifies the open
+universal reduction, rather than treating proved tools as future tasks.
+
+## Verification actually performed
+
+All new component checkers were run during this research round. Separate
+collaborating agents cross-reviewed the mathematical arguments. The record
+`collatz_ordinal/retained_target_progress/proof_review.json` states those
+reviews and their limits; they are not external peer review or Lean proofs.
+
+The root independent checker imports none of the component implementations.
+It replayed all 656 first-hit words, totaling 24,137 shortcut steps and
+11,863 odd steps; recomputed all sixteen strengthened ancestry thresholds;
+reconstructed the sixteen inverse residue classes and their rational density
+interval; checked the large symbolic merger guards and all 438 residual
+lifts; recomputed all 8,606 forward-window pairs by direct comparison with
+the original input; replayed the positive window control and all twenty-two
+band records; and checked 167 filtered running-maximum controls.
+
+An additional read-only ancestry verification replayed the stored first-hit
+certificates and thresholds. The component manifest freezes all 23 other
+new component files, and fourteen internal source hashes were checked.
+The 100 prior source hashes and all 188 historical formal-artifact hashes
+are preserved. The report now manifests 124 sources, each compared directly
+with the pinned git snapshot. Historical Python suites and Lean builds were
+not rerun, and no new Lean declaration or contiguous verification interval
+is asserted.
+
+The completed LaTeX build, reference audit, and actual PDF inspection are
+recorded separately in `report_validation.json`.
+
+---
+
+# Previous report reviews (historical records)
+
+The records below retain their original snapshots and scopes. Their
+historical test counts are not claims of a fresh replay in this round.
+
 # Established-results reorganization and continuation review
 
 Date: 6 December 2026. Supporting research snapshot:

@@ -1,0 +1,482 @@
+\subsection{Smaller coalescing obligations and their arithmetic limits}
+\label{smaller:section}
+
+First descent is one way to reduce the original input to a smaller
+obligation.  An independently checked trajectory from a smaller input
+can also join a later checkpoint of the original trajectory.
+
+\begin{proposition}[Reduction by a common checkpoint]
+\label{smaller:coalescence}
+Suppose $0<m<n$ and
+$\C^u(m)=\C^v(n)$ for finite $u,v\in\N$.  If $m$ reaches one, so does
+$n$.  Hence $n$ cannot be a least nonterminating positive integer.
+If every $n>1$ has such a certificate, strong induction proves integer
+Collatz and therefore the image coverage in Theorem~\ref{rat:coverage}.
+\end{proposition}
+\begin{proof}
+Both trajectories have the same future after their common checkpoint.
+For strong induction, the certificate for $n$ uses only the termination
+of the strictly smaller $m$.
+\end{proof}
+
+A certificate of this form does not itself settle its smaller input.
+It also does not exclude a minimum \emph{on} a nontrivial cycle: $m$
+could be a smaller preperiodic entry into that cycle.
+
+\subsubsection{A complete targeted inversion for one odd run}
+
+For an odd target $N>1$, consider smaller ancestors with chronological
+word $1^a0^b$, where $a\ge1$ and $b\ge0$.  When $b\ge1$, this is a
+complete maximal odd/even phase.  When $b=0$, it ends inside the
+initial maximal odd run and is only an odd-run prefix.  Extra initial
+even steps do not change existence or the least source: the odd part
+of an even source is still smaller and follows the remaining word.
+
+\begin{theorem}[Exact finite inversion in the one-odd-run template]
+\label{smaller:inverse-decision}
+A smaller ancestor of $N$ in this template exists exactly when
+\begin{equation}
+ 3^a\mid 2^bN+1,\qquad 3^a>2^{a+b},
+ \qquad
+ m=2^a\frac{2^bN+1}{3^a}-1.
+ \label{smaller:inverse}
+\end{equation}
+Every witness satisfies
+\begin{equation}
+ a\le\lfloor\log_2N\rfloor,\qquad b<a.
+ \label{smaller:inverse-cutoff}
+\end{equation}
+The exact least source is obtained by testing
+$0\le b<\lfloor\log_2N\rfloor$, setting
+$a=v_3(2^bN+1)$, retaining the candidates satisfying
+\eqref{smaller:inverse}, and taking their minimum.  An empty list
+certifies absence in this entire template.
+\end{theorem}
+\begin{proof}
+The affine endpoint is
+\[
+ N=\frac{3^a m+(3^a-2^a)}{2^{a+b}}.
+\]
+An expanding multiplier implies $N>m$.  If instead
+$3^a<2^{a+b}$, its offset is less than $2^{a+b}$, so
+\[
+ N-m=
+ \frac{(3^a-2^{a+b})m+(3^a-2^a)}{2^{a+b}}<1.
+\]
+Integrality gives $N\le m$.  Equality of the two powers is impossible.
+Thus strict growth between these integer endpoints requires the
+expanding multiplier in \eqref{smaller:inverse}.
+
+Conversely, divisibility gives the positive integer
+$t=(2^bN+1)/3^a$.  For $b\ge1$, $t$ is odd, so $m=2^at-1$ has
+exactly $a$ odd steps, ending at $2^bN$, and then exactly $b$ even
+steps.  For $b=0$, $t$ is even, so its first $a$ odd steps are valid
+but do not exhaust the odd run.  The expansion gives $m<N$.
+
+Now $2^a\le m+1\le N$, while
+$2^{a+b}<3^a<4^a$ proves $b<a$.  For fixed $b$, the candidate
+$m+1=(2/3)^a(2^bN+1)$ decreases as $a$ increases.  Its largest
+admissible integer exponent is $v_3(2^bN+1)$, and increasing $a$
+preserves the strict multiplier condition.  This proves the algorithm.
+\end{proof}
+
+The algorithm uses $O(\log N)$ integer candidate tests; this is not a
+unit-cost bit-complexity claim.  Its completeness concerns only the
+stated template, not arbitrary multi-phase ancestors.
+For $N\equiv2\pmod3$, $a=1,b=0$ already gives the smaller source
+$(2N-1)/3$.  For $N\equiv1\pmod3$, every witness has odd $b\ge1$,
+so the prefix exception disappears.
+
+A multiple of three has no smaller ancestor at all.  An odd step
+produces a value not divisible by three, and all subsequent branches
+preserve that property.  A trajectory ending at a multiple of three
+therefore contains only even steps and starts at $2^kN\ge N$.
+This leaves open coalescence at a later checkpoint on its forward orbit.
+\source{collatz_ordinal/retained_target_progress/generator/NOTE.md}
+
+\subsubsection{Explicit new obligations inside the residual families}
+
+For each $b\ge1$, let
+\begin{equation}
+ A_b=\min\{a\ge1:3^a>2^{a+b}\}.
+ \label{smaller:threshold}
+\end{equation}
+For $N=2^L-1$, only odd $b$ are possible, and the minimum exponent
+$A_b$ gives the full guard
+\begin{equation}
+ 2^{L+b}\equiv2^b-1\pmod{3^{A_b}}.
+ \label{smaller:mersenne-guard}
+\end{equation}
+Larger choices of $a$ for the same $b$ give subsets of this guard.
+Since two has order $2\cdot3^{a-1}$ modulo $3^a$, each such guard is
+one odd exponent class.  The order follows from
+$v_3(4^t-1)=1+v_3(t)$ by elementary factorization.
+
+Here are three concrete classes beyond the earlier fixed-defect
+catalog.  In the table, $n=2^L-c$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$c$ & Residue of $L$ & Modulus & Common checkpoint\\
+\midrule
+1  & $20\,795\,329$  & $28\,697\,814$  & $n$\\
+5  & $150\,859\,871$ & $258\,280\,326$ & $\C(n)$\\
+17 & $152\,993\,511$ & $258\,280\,326$ & $\C(n)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row, the smaller source and its word are
+\begin{equation}
+ m=\frac{33554432n-42981185}{43046721},
+ \qquad \C^{25}(m)=n
+ \quad\text{along }1^{16}0^9.
+ \label{smaller:mersenne-new}
+\end{equation}
+For either of the other rows, they are
+\begin{equation}
+ m=\frac{268435456n-297767241}{387420489},
+ \qquad \C^{29}(m)=\C(n)
+ \quad\text{along }1^{19}0^{10}.
+ \label{smaller:defects-new}
+\end{equation}
+All the stated positive exponent representatives give positive inputs.
+
+These are symbolic certificates: the first row is checked by
+$2^{L+9}\equiv511\pmod{3^{16}}$ and $3^{16}>2^{25}$.
+For $c=5,17$, write
+$\C(n)=3\cdot2^{L-1}-d$, where $d=(3c-1)/2=7,25$.
+The corresponding guards are
+\[
+ 2^{L+9}\equiv2389,\ 8533\pmod{3^{18}},
+\]
+respectively.  They imply the inverse divisibility for $a=19,b=10$.
+Substitution of the checkpoint in \eqref{smaller:inverse} gives
+\eqref{smaller:defects-new}.  In each displayed source formula the
+coefficient of the \emph{original} $n$ is less than one and the
+constant is negative.  Positivity and the actual phase follow from
+Theorem~\ref{smaller:inverse-decision}, so $0<m<n$.
+The large starts need not be materialized.
+
+The same mechanism supplies a new obligation inside the reset family
+\eqref{structured:reset-family}.  If
+\begin{equation}
+ j\equiv158860\pmod{177147},
+ \label{smaller:reset-guard}
+\end{equation}
+then
+\begin{equation}
+ m=\frac{131072n_j-103419}{177147}<n_j,\qquad
+ \C^{20}(m)=\C^3(n_j)=2^{6j-1}-1,
+ \label{smaller:reset-source}
+\end{equation}
+with actual complete phase $1^{13}0^7$ from $m$.
+Indeed, its Mersenne guard is
+$L\equiv953159\pmod{1062882}$; substituting $L=6j-1$ gives
+\eqref{smaller:reset-guard}, and substitution of
+$\C^3(n_j)=(9n_j+5)/8$ gives \eqref{smaller:reset-source}.
+The coefficient and constant again prove the comparison with $n_j$.
+
+In particular,
+\[
+ j\equiv76332070\pmod{90699264}
+\]
+implies both \eqref{smaller:reset-guard} and
+$j\equiv38\pmod{512}$.  Thus an infinite subfamily has the raw
+$1100$ obstruction of Proposition~\ref{structured:reset-obstruction}
+and a strictly smaller coalescing obligation simultaneously.
+This establishes an alternative dependency; it does not turn the
+failed grammar into a successful parse or settle the smaller input.
+\source{collatz_ordinal/retained_target_progress/centers/NOTE.md}
+\source{collatz_ordinal/retained_target_progress/centers/receipt.json}
+
+\subsubsection{An explicit residual after every single-phase rule}
+
+\begin{theorem}[An infinite obstruction to all smaller one-phase ancestors]
+\label{smaller:explicit-obstruction}
+For every $r\ge1$, let $D=3^r$, $L=2D+1$, and $N=2^L-1$.
+No smaller positive integer reaches $N$ with a word $1^a0^b$,
+regardless of the lengths.  For these targets, the next complete
+forward phase after the initial Mersenne phase still ends above $N$.
+\end{theorem}
+\begin{proof}
+The case $b=0$ is impossible because $N+1=2^L$ has no factor of three.
+For $b\ge1$, Theorem~\ref{smaller:inverse-decision} gives
+$a<L$, $b<a$, and odd $b$, hence $1\le b\le2D-1$.
+Also $v_3(N-1)=r+1$.  If $D\nmid b$, the unequal valuations of
+$2^b+1$ and $2^b(N-1)$ give
+\[
+ v_3(2^bN+1)=1+v_3(b)\le r.
+\]
+The only remaining multiple of $D$ in the range is $b=D$.  With
+$X=2^D$,
+\[
+ 2^bN+1=2X^3-X+1=(X+1)(2X^2-2X+1).
+\]
+The second factor is $2\pmod3$, giving the same valuation formula.
+Thus every possible choice satisfies
+\[
+ 3^a\le3^{1+v_3(b)}\le3b<2^{b+1}\le2^{a+b},
+\]
+contrary to the necessary expanding slope.
+
+More generally, if $L\ge7$ and $L\equiv3\pmod4$, put
+$h=v_2(L+1)$.  The first two complete phases have word
+$1^L0\,1\,0^h$ and endpoint
+\begin{equation}
+ W_L=\frac{3^{L+1}-1}{2^{h+2}}.
+ \label{smaller:successor-endpoint}
+\end{equation}
+The first phase ends at $(3^L-1)/2\equiv1\pmod4$; its next odd
+run therefore has length one.  The identity
+$v_2(3^{L+1}-1)=h+2$ proves maximality of the following even run.
+For $s=L+1\ge8$, $3^s>2s\,2^s$, while $2^h\le s$.
+The final cumulative multiplier is therefore greater than one.
+All earlier prefixes also have expanding multipliers, since each odd
+run increases it and the following halvings end above one.
+Their nonnegative offsets give
+$\tau(2^L-1)>L+h+2$.  The exponents $L=2\cdot3^r+1$ satisfy these
+hypotheses; here $h=3$ for odd $r$ and $h=2$ for even $r$.
+\end{proof}
+
+The explicit family also survives the earlier finite coalescence
+catalog: its exponent residues modulo $1458$ are $7,19,55,163,487$
+for $r=1,\ldots,5$, and $1$ thereafter, all recorded residuals.
+The theorem excludes the entire single-phase inverse language on
+this family, but not a merger with a later checkpoint, an inverse
+path with several odd runs, or a later first descent.
+\source{collatz_ordinal/retained_target_progress/centers/NOTE.md}
+
+\subsubsection{A short window for mergers into the initial odd run}
+
+A forward checkpoint can have a smaller coalescing source even when the
+original input has no smaller ancestor.  For a Mersenne input, however,
+most of its initial odd checkpoints cannot admit a single-phase merger.
+
+\begin{theorem}[Necessary window for a smaller one-phase merger]
+\label{smaller:forward-window}
+Let $L\ge2$, $n=2^L-1$, and
+\[
+ Y_P=\C^P(n)=3^P2^{L-P}-1,\qquad
+ d_P=2\cdot3^{P-1},\qquad 1\le P<L.
+\]
+If $0<m<n$ reaches $Y_P$ along one complete maximal phase $1^a0^b$,
+with $a,b\ge1$, then
+\begin{equation}
+ a\ge P+A_b,\qquad d_P\mid b,\qquad a\le L-1.
+ \label{smaller:forward-constraints}
+\end{equation}
+In particular,
+\begin{equation}
+ P+A_{d_P}\le L-1,\qquad L\ge P+2\cdot3^{P-1}+2.
+ \label{smaller:forward-cutoff}
+\end{equation}
+Thus only $O(\log L)$ initial odd checkpoints can admit such a merger.
+\end{theorem}
+\begin{proof}
+If $a\le P$, monotonicity on the shared odd branches gives
+\[
+ 2^bY_P=\C^a(m)<\C^a(n)\le Y_P,
+\]
+which is impossible.  Hence $a>P$, and $z=\C^P(m)<Y_P$ reaches
+$Y_P$ along $1^{a-P}0^b$.  The integer-endpoint expansion criterion
+in Theorem~\ref{smaller:inverse-decision} gives
+$3^{a-P}>2^{a-P+b}$, so $a\ge P+A_b$.
+
+The inverse divisibility $3^a\mid2^bY_P+1$, together with
+$Y_P\equiv-1\pmod{3^P}$, gives $2^b\equiv1\pmod{3^P}$.
+The order of two modulo $3^P$ is $d_P$, proving $d_P\mid b$.
+Finally $m=2^at-1$ for a positive odd integer $t$, so
+$2^a\le m+1\le n<2^L$ and $a\le L-1$.
+Since $A_b$ increases with $b$ and $A_b>b$, both cutoffs follow.
+\end{proof}
+
+The interrupted odd-run prefix $b=0$ is also impossible.  The same
+comparison first gives $a>P$; cancellation of the shared odd steps
+would then require
+\[
+ 3^{a-P}(m+1)=2^{a-P}(n+1)=2^{L+a-P},
+\]
+contradicting divisibility by three.  Extra initial even steps add no
+new existence case, because their source has a smaller odd part.
+
+The window gives a complete finite decision for this merger template.
+For each $P$ with $P+A_{d_P}\le L-1$,
+put $Q=L-1-P$ and
+\[
+ B_P=\lfloor\log_2(3^Q)\rfloor-Q.
+\]
+This cutoff is computed by integer bit length.  Test precisely the
+positive multiples $b$ of $d_P$ with $b\le B_P$, equivalently
+$3^Q>2^{Q+b}$.  For each pair set
+\[
+ a=v_3(2^bY_P+1),\qquad q=a-P,
+\]
+and retain it if $q\ge1$ and $3^q>2^{q+b}$.  Its source is
+\begin{equation}
+ m=2^a\frac{2^bY_P+1}{3^a}-1.
+ \label{smaller:forward-source}
+\end{equation}
+Divisibility makes this a positive integer with the actual maximal
+phase $1^a0^b$.  The comparison retains the original input:
+\[
+ m+1=\frac{2^{q+b}}{3^q}(n+1)
+       -\left(\frac23\right)^a(2^b-1)<n+1.
+\]
+Conversely every merger satisfies the cutoffs.  For fixed $(P,b)$,
+the valuation supplies the largest allowed $a$, hence the least source;
+increasing $a$ preserves the required expansion.  Thus the scan
+decides existence and finds the least source within the whole template.
+
+Write $\sigma=\log_2(3/2)<3/5$.  Across all initial odd checkpoints,
+the number of candidate pairs is bounded by
+\[
+ \sum_{\text{surviving }P}\left\lfloor\frac{B_P}{d_P}\right\rfloor
+ <\sigma L\sum_{P\ge1}\frac1{2\cdot3^{P-1}}
+ =\frac{3\sigma L}{4}<\frac{9L}{20}.
+\]
+This is an $O(L)$ count of integer candidate tests, not a unit-cost
+bit-complexity assertion.
+
+For the residual exponents $L=2\cdot3^r+1$, $r\ge1$, the necessary
+window is exactly $P=1,\ldots,r$.  Indeed, $P=r+1$ fails the simpler
+cutoff, while for $d=2\cdot3^{r-1}$ one has $A_d\le2d$ because
+$9>8$, and $r+A_d\le r+2d\le L-1$.  Monotonicity gives every
+smaller $P$.  Exact exhaustion for $r=1,\ldots,8$, up to $L=13123$,
+rejects all $8606$ candidate pairs.  Thus these eight inputs have no
+smaller one-phase merger at any initial odd checkpoint.  This finite
+result excludes neither other exponents, later checkpoints, nor
+inverse paths with several odd runs.  Independent elementary checks
+include the nonempty control $L=53$, $P=1$, $a=5$, $b=2$.
+\source{collatz_ordinal/retained_target_progress/generator/FORWARD_WINDOW.md}
+\source{collatz_ordinal/retained_target_progress/generator/window_receipt.json}
+
+\subsubsection{A ternary-depth barrier for arbitrary inverse words}
+
+The inverse obstruction is not confined to one phase.  The following
+bound allows any number of phases and any finite number of even steps.
+
+\begin{proposition}[Necessary odd depth of a smaller ancestor]
+\label{smaller:ternary-depth}
+Let $N>1$ be an integer.  If $0<m<N$ and $\C^k(m)=N$, and this
+word uses $s$ odd steps, then
+\[
+ s>v_3(N-1).
+\]
+Equivalently, $N\equiv1\pmod{3^S}$ excludes every smaller ancestor
+whose connecting word contains at most $S$ odd steps.
+\end{proposition}
+\begin{proof}
+Suppose $s\le v_3(N-1)$, and write the word's affine identity as
+$3^s m+\beta=2^kN$, with $\beta\ge0$.
+Then
+\[
+ m_1=m-\frac{2^k(N-1)}{3^s}
+     =\frac{2^k-\beta}{3^s}
+\]
+is an integer and is congruent to $m$ modulo $2^k$.
+The first $k$ parity decisions consequently agree, including for
+integer starting values that might be nonpositive.  Its affine
+endpoint is one, so $m_1$ actually reaches one
+along the word.  Nonpositive integers remain nonpositive under
+$\C$, so $m_1\ge1$.  Consequently
+\[
+ \frac{2^k}{3^s}=m_1+\frac{\beta}{3^s}\ge1,
+ \qquad
+ m=m_1+\frac{2^k}{3^s}(N-1)\ge N,
+\]
+a contradiction.
+\end{proof}
+
+For the explicit family in Theorem~\ref{smaller:explicit-obstruction},
+$v_3(N-1)=r+1$.  Any smaller ancestor, even with many phases, therefore
+requires at least $r+2$ odd steps.  More generally, for any fixed
+budget $S\ge1$, the entire exponent class
+\[
+ L>1,\qquad L\equiv1\pmod{2\cdot3^{S-1}}
+\]
+has no smaller ancestor with at most $S$ odd steps.  This follows
+from $v_3(2^L-2)=1+v_3(L-1)$ for odd $L>1$.
+These are restrictions on ancestors of the target itself, not on
+coalescence at later forward checkpoints.
+\source{collatz_ordinal/retained_target_progress/ancestry/NOTE.md}
+
+\begin{theorem}[Finite certificates strengthen the ternary-depth bound]
+\label{smaller:certified-depth}
+Fix an integer $R\ge1$, put $c=(3/2)^R$ and $K=\lfloor c\rfloor$, and supply
+verified first-hit paths to one for all integers $1\le a\le K$.
+If their shortcut lengths and odd counts are $k_a,h_a$, put
+\[
+ \mu=\min_{1\le a\le K}2^{k_a-2h_a}>0.
+\]
+Let $N>1$ be odd and $S\ge R$ an integer with $N\equiv1\pmod{3^S}$.
+If
+\begin{equation}
+ \mu4^S>c3^S+\frac{\max(c-2,0)}2,
+ \label{smaller:depth-test}
+\end{equation}
+then every smaller direct ancestor of $N$ uses at least $S+R+1$
+odd steps.  Once the test holds, it holds for every larger $S$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{smaller:ternary-depth} excludes at most $S$ odd
+steps.  Suppose a smaller source $m<N$ instead uses $S+r$ odd
+steps with $1\le r\le R$.  Cut its word after the $r$th odd step,
+at an integer $Y$, leaving exactly $S$ odd steps in the suffix.
+Since an odd step multiplies $x+1$ by $3/2$ and an even step
+does not increase it,
+\[
+ Y+1\le(3/2)^r(m+1)\le cN.
+\]
+The wordwise lift in the preceding proof gives an auxiliary
+positive integer $a$ reaching one along the suffix and
+$Y=a+\alpha(N-1)$ with $\alpha\ge a\ge1$.
+Thus
+\[
+ \alpha\le c+\frac{c-2}{N-1}
+ \le c+\frac{\max(c-2,0)}{2\,3^S}.
+\]
+The correction is smaller than $2^{-R-1}$, whereas
+$\lceil c\rceil-c\ge2^{-R}$ because $c=3^R/2^R$ has exact
+denominator $2^R$.  Hence $a\le K$, including when $a$ is even.
+
+The suffix from $a$ first follows its supplied first-hit path,
+then consists of $S-h_a$ copies of the return word $10$.
+If $h_a>S$ it is impossible.  Otherwise
+\[
+ \alpha=
+ \frac{2^{k_a+2(S-h_a)}}{3^S}
+ =2^{k_a-2h_a}(4/3)^S\ge\mu(4/3)^S.
+\]
+This contradicts the upper bound by \eqref{smaller:depth-test}.
+After division by $3^S$, the test's left side increases with $S$
+and the right side is nonincreasing.
+The auxiliary continuation at one is unrestricted arithmetic,
+not a proposed stopped execution.
+\end{proof}
+
+The stored first-hit certificates for $1\le a\le656$ give
+$\mu=1/8192$ for $R=16$, attained at $a=327$ with
+$(k_a,h_a)=(91,52)$.  The exact test first passes at $S=54$.
+Consequently every odd $N>1$ congruent to one modulo $3^S$,
+with $S\ge54$, requires at least $S+17$ odd steps in any
+smaller direct ancestor.  For the explicit family
+$N=2^{2\cdot3^r+1}-1$ and $r\ge53$, this is at least $r+18$
+odd steps.  The finite paths are genuine dependencies of this
+infinite exclusion; no unverified convergence premise is used.
+\source{collatz_ordinal/retained_target_progress/ancestry/NOTE.md}
+\source{collatz_ordinal/retained_target_progress/ancestry/receipt.json}
+
+\paragraph{Quantitative scope of the residual.}
+The entire one-odd-run inverse language remains incomplete, even with
+unbounded run lengths.  Appendix~\ref{dens:inverse-template} proves
+that its covered odd targets congruent to one modulo three have
+natural density at most $79/1404$, leaving density at least
+$155/1404$ in that ambient residue class; these densities are measured
+among all positive integers.  A separate argument gives lower density
+greater than $73/2340$ for the odd Mersenne exponents without such an
+ancestor, measured among all exponent positions.  Its counting proof
+controls the infinite union explicitly.  The detailed density
+certificate is supplementary to the explicit obstruction and
+smaller-input constructions used here.
+\source{collatz_ordinal/retained_target_progress/generator/NOTE.md}

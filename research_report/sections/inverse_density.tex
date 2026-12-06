@@ -1,0 +1,95 @@
+\subsection{Density limits of the complete one-phase inverse template}
+\label{dens:inverse-template}
+
+
+The obstruction is not restricted to the explicit sparse exponent
+family.  Put $\sigma=\log_2(3/2)$.  For odd $N\equiv1\pmod3$,
+the complete inverse coverage condition is
+\[
+ N\equiv-2^{-b}\pmod{3^{A_b}}
+ \quad\text{for some odd }b\ge1.
+\]
+Here $A_1=2$, $A_3=6$, and
+$A_{b+2}\ge A_b+3$: multiply the failed inequality at $A_b-1$
+by $(3/2)^3<4$.
+
+\begin{theorem}[Quantified limits of unbounded one-phase coverage]
+\label{smaller:density-obstruction}
+Let $\mathcal C_1$ be the odd targets $N>1$, $N\equiv1\pmod3$,
+having a smaller ancestor in the one-odd-run template.  Its natural
+density exists and satisfies
+\begin{equation}
+ d(\mathcal C_1)\le\frac{79}{1404}.
+ \label{smaller:target-density}
+\end{equation}
+Consequently the targets in that odd residue class without such an
+ancestor have natural density at least $155/1404$.
+
+Let $\mathcal U_{\rm odd}$ instead denote the odd exponents $L\ge3$
+whose Mersenne target has no such ancestor.  Measured among all
+positive exponent positions,
+\begin{equation}
+ \underline d(\mathcal U_{\rm odd})
+ \ge\frac{155}{468}-\frac{\sigma}{2}
+ >\frac{73}{2340}.
+ \label{smaller:exponent-density}
+\end{equation}
+No existence of a natural density for this exponent union is asserted.
+For every integer $X\ge1$, a finite version is
+\[
+ \#(\mathcal U_{\rm odd}\cap[1,X])
+ \ge\frac{73X}{2340}-2.
+\]
+\end{theorem}
+\begin{proof}
+For targets, each odd residue cylinder has density
+$1/(2\cdot3^{A_b})$.  Finite unions have rational densities because
+their ternary cylinders are disjoint or nested.  For $N\le X$,
+positivity and the expanding multiplier force
+$b<\sigma a\le\sigma\log_2X$.  Thus only $O(\log X)$ rules are
+active.  Counting a cylinder by $X/(2\cdot3^{A_b})+1$ makes the
+total rounding error $O(\log X/X)$ after normalization.
+The tail density is uniformly bounded by a geometric series.
+This proves existence of the infinite union's density, and
+\[
+ d(\mathcal C_1)
+ \le\frac1{18}+
+ \frac1{2\cdot3^6}\sum_{j\ge0}27^{-j}
+ =\frac{79}{1404}.
+\]
+Subtract from the density $1/6$ of the ambient odd residue class.
+
+For Mersenne exponents, each odd $b$ gives one odd class modulo
+$q_b=2\cdot3^{A_b-1}$.  Their density sum is at most
+$1/6+1/468=79/468$.  This sum alone does not bound their infinite
+union.  For $L\le X$, the source cutoff instead gives
+$A_b\le L-1$ and $b<\sigma(X-1)$, leaving at most
+$\sigma X/2+O(1)$ active odd parameters.  Counting each class by
+$X/q_b+1$ bounds covered exponents by
+$(79/468+\sigma/2)X+O(1)$.  Subtract from the $X/2+O(1)$ odd
+positions to obtain \eqref{smaller:exponent-density}.
+Finally, $3^5<2^8$ gives $\sigma<3/5$.
+There are at most $3X/10+1/5$ active odd parameters and at least
+$X/2-1$ relevant odd exponents; these bounds give the stated finite
+inequality with a rounding allowance of two.
+\end{proof}
+
+The residue computation also gives arbitrarily narrow rational bounds
+for $d(\mathcal C_1)$ by removing contained cylinders and bounding the
+uncomputed tail.  The checked prefix through $b=31$ gives
+\[
+\begin{gathered}
+0.0562668412891911266637844526437<d(\mathcal C_1),\\
+d(\mathcal C_1)<0.0562668412891911266637844529745.
+\end{gathered}
+\]
+The exact rational endpoints are recorded in the certificate.
+
+These conclusions distinguish a productive extension from a complete
+proof method.  The targeted algorithm and explicit guards create
+strictly smaller obligations on new infinite classes.  Increasing the
+lengths inside one inverse phase cannot cover all residuals, so further
+progress requires a broader certificate language and a proof that its
+smaller obligations are available.
+\source{collatz_ordinal/retained_target_progress/generator/NOTE.md}
+\source{collatz_ordinal/retained_target_progress/generator/class_certificate.json}

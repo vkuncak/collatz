@@ -1,0 +1,4533 @@
+{
+  "arbitrary_inverse_word_checks": {
+    "S_range": [
+      0,
+      6
+    ],
+    "inverse_prefixes_replayed": 26964,
+    "maximum_word_length": 16,
+    "q_range": [
+      1,
+      12
+    ],
+    "target_modulus_cases": 84
+  },
+  "arithmetic": "arbitrary-precision integers and exact rational numbers",
+  "date": "2026-12-06",
+  "even_cut_and_auxiliary_control": {
+    "R": 9,
+    "S": 9,
+    "cut_checkpoint": 7791968258,
+    "lifted_auxiliary": 2,
+    "source": 202686975,
+    "strengthened_threshold_test_fails": true,
+    "suffix_inverse_coefficient": {
+      "denominator": 19683,
+      "numerator": 524288
+    },
+    "target": 292528747,
+    "word": "1111111110101010101010101010"
+  },
+  "first_hit_certificates": [
+    {
+      "first_hit_word": "",
+      "odd_steps": 0,
+      "shortcut_steps": 0,
+      "source": 1
+    },
+    {
+      "first_hit_word": "0",
+      "odd_steps": 0,
+      "shortcut_steps": 1,
+      "source": 2
+    },
+    {
+      "first_hit_word": "11000",
+      "odd_steps": 2,
+      "shortcut_steps": 5,
+      "source": 3
+    },
+    {
+      "first_hit_word": "00",
+      "odd_steps": 0,
+      "shortcut_steps": 2,
+      "source": 4
+    },
+    {
+      "first_hit_word": "1000",
+      "odd_steps": 1,
+      "shortcut_steps": 4,
+      "source": 5
+    },
+    {
+      "first_hit_word": "011000",
+      "odd_steps": 2,
+      "shortcut_steps": 6,
+      "source": 6
+    },
+    {
+      "first_hit_word": "11101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 11,
+      "source": 7
+    },
+    {
+      "first_hit_word": "000",
+      "odd_steps": 0,
+      "shortcut_steps": 3,
+      "source": 8
+    },
+    {
+      "first_hit_word": "1011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 13,
+      "source": 9
+    },
+    {
+      "first_hit_word": "01000",
+      "odd_steps": 1,
+      "shortcut_steps": 5,
+      "source": 10
+    },
+    {
+      "first_hit_word": "1101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 10,
+      "source": 11
+    },
+    {
+      "first_hit_word": "0011000",
+      "odd_steps": 2,
+      "shortcut_steps": 7,
+      "source": 12
+    },
+    {
+      "first_hit_word": "1001000",
+      "odd_steps": 2,
+      "shortcut_steps": 7,
+      "source": 13
+    },
+    {
+      "first_hit_word": "011101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 12,
+      "source": 14
+    },
+    {
+      "first_hit_word": "111100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 12,
+      "source": 15
+    },
+    {
+      "first_hit_word": "0000",
+      "odd_steps": 0,
+      "shortcut_steps": 4,
+      "source": 16
+    },
+    {
+      "first_hit_word": "101001000",
+      "odd_steps": 3,
+      "shortcut_steps": 9,
+      "source": 17
+    },
+    {
+      "first_hit_word": "01011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 14,
+      "source": 18
+    },
+    {
+      "first_hit_word": "11001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 14,
+      "source": 19
+    },
+    {
+      "first_hit_word": "001000",
+      "odd_steps": 1,
+      "shortcut_steps": 6,
+      "source": 20
+    },
+    {
+      "first_hit_word": "100000",
+      "odd_steps": 1,
+      "shortcut_steps": 6,
+      "source": 21
+    },
+    {
+      "first_hit_word": "01101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 11,
+      "source": 22
+    },
+    {
+      "first_hit_word": "11100001000",
+      "odd_steps": 4,
+      "shortcut_steps": 11,
+      "source": 23
+    },
+    {
+      "first_hit_word": "00011000",
+      "odd_steps": 2,
+      "shortcut_steps": 8,
+      "source": 24
+    },
+    {
+      "first_hit_word": "1011001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 16,
+      "source": 25
+    },
+    {
+      "first_hit_word": "01001000",
+      "odd_steps": 2,
+      "shortcut_steps": 8,
+      "source": 26
+    },
+    {
+      "first_hit_word": "1101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 70,
+      "source": 27
+    },
+    {
+      "first_hit_word": "0011101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 13,
+      "source": 28
+    },
+    {
+      "first_hit_word": "1001101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 13,
+      "source": 29
+    },
+    {
+      "first_hit_word": "0111100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 13,
+      "source": 30
+    },
+    {
+      "first_hit_word": "1111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 67,
+      "source": 31
+    },
+    {
+      "first_hit_word": "00000",
+      "odd_steps": 0,
+      "shortcut_steps": 5,
+      "source": 32
+    },
+    {
+      "first_hit_word": "101011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 18,
+      "source": 33
+    },
+    {
+      "first_hit_word": "0101001000",
+      "odd_steps": 3,
+      "shortcut_steps": 10,
+      "source": 34
+    },
+    {
+      "first_hit_word": "1100001000",
+      "odd_steps": 3,
+      "shortcut_steps": 10,
+      "source": 35
+    },
+    {
+      "first_hit_word": "001011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 15,
+      "source": 36
+    },
+    {
+      "first_hit_word": "100011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 15,
+      "source": 37
+    },
+    {
+      "first_hit_word": "011001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 15,
+      "source": 38
+    },
+    {
+      "first_hit_word": "11101100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 23,
+      "source": 39
+    },
+    {
+      "first_hit_word": "0001000",
+      "odd_steps": 1,
+      "shortcut_steps": 7,
+      "source": 40
+    },
+    {
+      "first_hit_word": "101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 69,
+      "source": 41
+    },
+    {
+      "first_hit_word": "0100000",
+      "odd_steps": 1,
+      "shortcut_steps": 7,
+      "source": 42
+    },
+    {
+      "first_hit_word": "11010100011101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 20,
+      "source": 43
+    },
+    {
+      "first_hit_word": "001101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 12,
+      "source": 44
+    },
+    {
+      "first_hit_word": "100101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 12,
+      "source": 45
+    },
+    {
+      "first_hit_word": "011100001000",
+      "odd_steps": 4,
+      "shortcut_steps": 12,
+      "source": 46
+    },
+    {
+      "first_hit_word": "111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 38,
+      "shortcut_steps": 66,
+      "source": 47
+    },
+    {
+      "first_hit_word": "000011000",
+      "odd_steps": 2,
+      "shortcut_steps": 9,
+      "source": 48
+    },
+    {
+      "first_hit_word": "10100011101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 17,
+      "source": 49
+    },
+    {
+      "first_hit_word": "01011001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 17,
+      "source": 50
+    },
+    {
+      "first_hit_word": "11001001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 17,
+      "source": 51
+    },
+    {
+      "first_hit_word": "001001000",
+      "odd_steps": 2,
+      "shortcut_steps": 9,
+      "source": 52
+    },
+    {
+      "first_hit_word": "100001000",
+      "odd_steps": 2,
+      "shortcut_steps": 9,
+      "source": 53
+    },
+    {
+      "first_hit_word": "01101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 71,
+      "source": 54
+    },
+    {
+      "first_hit_word": "11100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 71,
+      "source": 55
+    },
+    {
+      "first_hit_word": "00011101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 14,
+      "source": 56
+    },
+    {
+      "first_hit_word": "1011010100011101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 22,
+      "source": 57
+    },
+    {
+      "first_hit_word": "01001101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 14,
+      "source": 58
+    },
+    {
+      "first_hit_word": "1101100011001101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 22,
+      "source": 59
+    },
+    {
+      "first_hit_word": "00111100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 14,
+      "source": 60
+    },
+    {
+      "first_hit_word": "10011100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 14,
+      "source": 61
+    },
+    {
+      "first_hit_word": "01111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 68,
+      "source": 62
+    },
+    {
+      "first_hit_word": "11111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 68,
+      "source": 63
+    },
+    {
+      "first_hit_word": "000000",
+      "odd_steps": 0,
+      "shortcut_steps": 6,
+      "source": 64
+    },
+    {
+      "first_hit_word": "1010100011101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 19,
+      "source": 65
+    },
+    {
+      "first_hit_word": "0101011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 19,
+      "source": 66
+    },
+    {
+      "first_hit_word": "1100011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 19,
+      "source": 67
+    },
+    {
+      "first_hit_word": "00101001000",
+      "odd_steps": 3,
+      "shortcut_steps": 11,
+      "source": 68
+    },
+    {
+      "first_hit_word": "10001001000",
+      "odd_steps": 3,
+      "shortcut_steps": 11,
+      "source": 69
+    },
+    {
+      "first_hit_word": "01100001000",
+      "odd_steps": 3,
+      "shortcut_steps": 11,
+      "source": 70
+    },
+    {
+      "first_hit_word": "11101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 37,
+      "shortcut_steps": 65,
+      "source": 71
+    },
+    {
+      "first_hit_word": "0001011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 16,
+      "source": 72
+    },
+    {
+      "first_hit_word": "1011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 73,
+      "source": 73
+    },
+    {
+      "first_hit_word": "0100011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 16,
+      "source": 74
+    },
+    {
+      "first_hit_word": "11010000000",
+      "odd_steps": 3,
+      "shortcut_steps": 11,
+      "source": 75
+    },
+    {
+      "first_hit_word": "0011001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 16,
+      "source": 76
+    },
+    {
+      "first_hit_word": "1001001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 16,
+      "source": 77
+    },
+    {
+      "first_hit_word": "011101100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 24,
+      "source": 78
+    },
+    {
+      "first_hit_word": "111100100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 24,
+      "source": 79
+    },
+    {
+      "first_hit_word": "00001000",
+      "odd_steps": 1,
+      "shortcut_steps": 8,
+      "source": 80
+    },
+    {
+      "first_hit_word": "1010011100001000",
+      "odd_steps": 6,
+      "shortcut_steps": 16,
+      "source": 81
+    },
+    {
+      "first_hit_word": "0101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 70,
+      "source": 82
+    },
+    {
+      "first_hit_word": "1100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 70,
+      "source": 83
+    },
+    {
+      "first_hit_word": "00100000",
+      "odd_steps": 1,
+      "shortcut_steps": 8,
+      "source": 84
+    },
+    {
+      "first_hit_word": "10000000",
+      "odd_steps": 1,
+      "shortcut_steps": 8,
+      "source": 85
+    },
+    {
+      "first_hit_word": "011010100011101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 21,
+      "source": 86
+    },
+    {
+      "first_hit_word": "111000100011101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 21,
+      "source": 87
+    },
+    {
+      "first_hit_word": "0001101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 13,
+      "source": 88
+    },
+    {
+      "first_hit_word": "101100011001101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 21,
+      "source": 89
+    },
+    {
+      "first_hit_word": "0100101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 13,
+      "source": 90
+    },
+    {
+      "first_hit_word": "11011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 33,
+      "shortcut_steps": 59,
+      "source": 91
+    },
+    {
+      "first_hit_word": "0011100001000",
+      "odd_steps": 4,
+      "shortcut_steps": 13,
+      "source": 92
+    },
+    {
+      "first_hit_word": "1001100001000",
+      "odd_steps": 4,
+      "shortcut_steps": 13,
+      "source": 93
+    },
+    {
+      "first_hit_word": "0111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 38,
+      "shortcut_steps": 67,
+      "source": 94
+    },
+    {
+      "first_hit_word": "1111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 38,
+      "shortcut_steps": 67,
+      "source": 95
+    },
+    {
+      "first_hit_word": "0000011000",
+      "odd_steps": 2,
+      "shortcut_steps": 10,
+      "source": 96
+    },
+    {
+      "first_hit_word": "101011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 75,
+      "source": 97
+    },
+    {
+      "first_hit_word": "010100011101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 18,
+      "source": 98
+    },
+    {
+      "first_hit_word": "110000011101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 18,
+      "source": 99
+    },
+    {
+      "first_hit_word": "001011001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 18,
+      "source": 100
+    },
+    {
+      "first_hit_word": "100011001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 18,
+      "source": 101
+    },
+    {
+      "first_hit_word": "011001001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 18,
+      "source": 102
+    },
+    {
+      "first_hit_word": "11101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 31,
+      "shortcut_steps": 56,
+      "source": 103
+    },
+    {
+      "first_hit_word": "0001001000",
+      "odd_steps": 2,
+      "shortcut_steps": 10,
+      "source": 104
+    },
+    {
+      "first_hit_word": "10111100100011001101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 26,
+      "source": 105
+    },
+    {
+      "first_hit_word": "0100001000",
+      "odd_steps": 2,
+      "shortcut_steps": 10,
+      "source": 106
+    },
+    {
+      "first_hit_word": "1101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 36,
+      "shortcut_steps": 64,
+      "source": 107
+    },
+    {
+      "first_hit_word": "001101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 72,
+      "source": 108
+    },
+    {
+      "first_hit_word": "100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 72,
+      "source": 109
+    },
+    {
+      "first_hit_word": "011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 72,
+      "source": 110
+    },
+    {
+      "first_hit_word": "111101101111110011110001010100010011100001000",
+      "odd_steps": 24,
+      "shortcut_steps": 45,
+      "source": 111
+    },
+    {
+      "first_hit_word": "000011101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 15,
+      "source": 112
+    },
+    {
+      "first_hit_word": "1010000000",
+      "odd_steps": 2,
+      "shortcut_steps": 10,
+      "source": 113
+    },
+    {
+      "first_hit_word": "01011010100011101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 23,
+      "source": 114
+    },
+    {
+      "first_hit_word": "11001010100011101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 23,
+      "source": 115
+    },
+    {
+      "first_hit_word": "001001101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 15,
+      "source": 116
+    },
+    {
+      "first_hit_word": "100001101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 15,
+      "source": 117
+    },
+    {
+      "first_hit_word": "01101100011001101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 23,
+      "source": 118
+    },
+    {
+      "first_hit_word": "11100100011001101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 23,
+      "source": 119
+    },
+    {
+      "first_hit_word": "000111100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 15,
+      "source": 120
+    },
+    {
+      "first_hit_word": "1011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 34,
+      "shortcut_steps": 61,
+      "source": 121
+    },
+    {
+      "first_hit_word": "010011100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 15,
+      "source": 122
+    },
+    {
+      "first_hit_word": "1101101001101100011001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 31,
+      "source": 123
+    },
+    {
+      "first_hit_word": "001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 69,
+      "source": 124
+    },
+    {
+      "first_hit_word": "100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 69,
+      "source": 125
+    },
+    {
+      "first_hit_word": "011111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 69,
+      "source": 126
+    },
+    {
+      "first_hit_word": "1111111010001001001001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 31,
+      "source": 127
+    },
+    {
+      "first_hit_word": "0000000",
+      "odd_steps": 0,
+      "shortcut_steps": 7,
+      "source": 128
+    },
+    {
+      "first_hit_word": "10101011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 77,
+      "source": 129
+    },
+    {
+      "first_hit_word": "01010100011101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 20,
+      "source": 130
+    },
+    {
+      "first_hit_word": "11000100011101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 20,
+      "source": 131
+    },
+    {
+      "first_hit_word": "00101011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 20,
+      "source": 132
+    },
+    {
+      "first_hit_word": "10001011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 20,
+      "source": 133
+    },
+    {
+      "first_hit_word": "01100011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 20,
+      "source": 134
+    },
+    {
+      "first_hit_word": "1110100011010100011101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 28,
+      "source": 135
+    },
+    {
+      "first_hit_word": "000101001000",
+      "odd_steps": 3,
+      "shortcut_steps": 12,
+      "source": 136
+    },
+    {
+      "first_hit_word": "1011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 32,
+      "shortcut_steps": 58,
+      "source": 137
+    },
+    {
+      "first_hit_word": "010001001000",
+      "odd_steps": 3,
+      "shortcut_steps": 12,
+      "source": 138
+    },
+    {
+      "first_hit_word": "1101001101100011001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 28,
+      "source": 139
+    },
+    {
+      "first_hit_word": "001100001000",
+      "odd_steps": 3,
+      "shortcut_steps": 12,
+      "source": 140
+    },
+    {
+      "first_hit_word": "100100001000",
+      "odd_steps": 3,
+      "shortcut_steps": 12,
+      "source": 141
+    },
+    {
+      "first_hit_word": "011101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 37,
+      "shortcut_steps": 66,
+      "source": 142
+    },
+    {
+      "first_hit_word": "111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 37,
+      "shortcut_steps": 66,
+      "source": 143
+    },
+    {
+      "first_hit_word": "00001011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 17,
+      "source": 144
+    },
+    {
+      "first_hit_word": "10100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 74,
+      "source": 145
+    },
+    {
+      "first_hit_word": "01011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 74,
+      "source": 146
+    },
+    {
+      "first_hit_word": "11001100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 74,
+      "source": 147
+    },
+    {
+      "first_hit_word": "00100011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 17,
+      "source": 148
+    },
+    {
+      "first_hit_word": "10000011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 17,
+      "source": 149
+    },
+    {
+      "first_hit_word": "011010000000",
+      "odd_steps": 3,
+      "shortcut_steps": 12,
+      "source": 150
+    },
+    {
+      "first_hit_word": "111000000000",
+      "odd_steps": 3,
+      "shortcut_steps": 12,
+      "source": 151
+    },
+    {
+      "first_hit_word": "00011001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 17,
+      "source": 152
+    },
+    {
+      "first_hit_word": "1011001010100011101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 25,
+      "source": 153
+    },
+    {
+      "first_hit_word": "01001001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 17,
+      "source": 154
+    },
+    {
+      "first_hit_word": "1101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 30,
+      "shortcut_steps": 55,
+      "source": 155
+    },
+    {
+      "first_hit_word": "0011101100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 25,
+      "source": 156
+    },
+    {
+      "first_hit_word": "1001101100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 25,
+      "source": 157
+    },
+    {
+      "first_hit_word": "0111100100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 25,
+      "source": 158
+    },
+    {
+      "first_hit_word": "111110111110001010100010011100001000",
+      "odd_steps": 18,
+      "shortcut_steps": 36,
+      "source": 159
+    },
+    {
+      "first_hit_word": "000001000",
+      "odd_steps": 1,
+      "shortcut_steps": 9,
+      "source": 160
+    },
+    {
+      "first_hit_word": "101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 35,
+      "shortcut_steps": 63,
+      "source": 161
+    },
+    {
+      "first_hit_word": "01010011100001000",
+      "odd_steps": 6,
+      "shortcut_steps": 17,
+      "source": 162
+    },
+    {
+      "first_hit_word": "11000011100001000",
+      "odd_steps": 6,
+      "shortcut_steps": 17,
+      "source": 163
+    },
+    {
+      "first_hit_word": "00101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 71,
+      "source": 164
+    },
+    {
+      "first_hit_word": "10001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 71,
+      "source": 165
+    },
+    {
+      "first_hit_word": "01100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 71,
+      "source": 166
+    },
+    {
+      "first_hit_word": "11101101111110011110001010100010011100001000",
+      "odd_steps": 23,
+      "shortcut_steps": 44,
+      "source": 167
+    },
+    {
+      "first_hit_word": "000100000",
+      "odd_steps": 1,
+      "shortcut_steps": 9,
+      "source": 168
+    },
+    {
+      "first_hit_word": "101111111010001001001001101001000",
+      "odd_steps": 16,
+      "shortcut_steps": 33,
+      "source": 169
+    },
+    {
+      "first_hit_word": "010000000",
+      "odd_steps": 1,
+      "shortcut_steps": 9,
+      "source": 170
+    },
+    {
+      "first_hit_word": "1101010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 45,
+      "shortcut_steps": 79,
+      "source": 171
+    },
+    {
+      "first_hit_word": "0011010100011101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 22,
+      "source": 172
+    },
+    {
+      "first_hit_word": "1001010100011101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 22,
+      "source": 173
+    },
+    {
+      "first_hit_word": "0111000100011101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 22,
+      "source": 174
+    },
+    {
+      "first_hit_word": "1111010011101101111110011110001010100010011100001000",
+      "odd_steps": 28,
+      "shortcut_steps": 52,
+      "source": 175
+    },
+    {
+      "first_hit_word": "00001101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 14,
+      "source": 176
+    },
+    {
+      "first_hit_word": "1010001011001101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 22,
+      "source": 177
+    },
+    {
+      "first_hit_word": "0101100011001101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 22,
+      "source": 178
+    },
+    {
+      "first_hit_word": "1100100011001101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 22,
+      "source": 179
+    },
+    {
+      "first_hit_word": "00100101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 14,
+      "source": 180
+    },
+    {
+      "first_hit_word": "10000101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 14,
+      "source": 181
+    },
+    {
+      "first_hit_word": "011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 33,
+      "shortcut_steps": 60,
+      "source": 182
+    },
+    {
+      "first_hit_word": "111001101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 33,
+      "shortcut_steps": 60,
+      "source": 183
+    },
+    {
+      "first_hit_word": "00011100001000",
+      "odd_steps": 4,
+      "shortcut_steps": 14,
+      "source": 184
+    },
+    {
+      "first_hit_word": "101101001101100011001101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 30,
+      "source": 185
+    },
+    {
+      "first_hit_word": "01001100001000",
+      "odd_steps": 4,
+      "shortcut_steps": 14,
+      "source": 186
+    },
+    {
+      "first_hit_word": "110110011100100011001101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 30,
+      "source": 187
+    },
+    {
+      "first_hit_word": "00111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 38,
+      "shortcut_steps": 68,
+      "source": 188
+    },
+    {
+      "first_hit_word": "10011101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 38,
+      "shortcut_steps": 68,
+      "source": 189
+    },
+    {
+      "first_hit_word": "01111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 38,
+      "shortcut_steps": 68,
+      "source": 190
+    },
+    {
+      "first_hit_word": "111111010001001001001101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 30,
+      "source": 191
+    },
+    {
+      "first_hit_word": "00000011000",
+      "odd_steps": 2,
+      "shortcut_steps": 11,
+      "source": 192
+    },
+    {
+      "first_hit_word": "1010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 76,
+      "source": 193
+    },
+    {
+      "first_hit_word": "0101011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 76,
+      "source": 194
+    },
+    {
+      "first_hit_word": "1100011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 76,
+      "source": 195
+    },
+    {
+      "first_hit_word": "0010100011101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 19,
+      "source": 196
+    },
+    {
+      "first_hit_word": "1000100011101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 19,
+      "source": 197
+    },
+    {
+      "first_hit_word": "0110000011101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 19,
+      "source": 198
+    },
+    {
+      "first_hit_word": "1110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 76,
+      "source": 199
+    },
+    {
+      "first_hit_word": "0001011001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 19,
+      "source": 200
+    },
+    {
+      "first_hit_word": "10111000000000",
+      "odd_steps": 4,
+      "shortcut_steps": 14,
+      "source": 201
+    },
+    {
+      "first_hit_word": "0100011001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 19,
+      "source": 202
+    },
+    {
+      "first_hit_word": "110100011010100011101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 27,
+      "source": 203
+    },
+    {
+      "first_hit_word": "0011001001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 19,
+      "source": 204
+    },
+    {
+      "first_hit_word": "1001001001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 19,
+      "source": 205
+    },
+    {
+      "first_hit_word": "011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 31,
+      "shortcut_steps": 57,
+      "source": 206
+    },
+    {
+      "first_hit_word": "111100111010011101101111110011110001010100010011100001000",
+      "odd_steps": 31,
+      "shortcut_steps": 57,
+      "source": 207
+    },
+    {
+      "first_hit_word": "00001001000",
+      "odd_steps": 2,
+      "shortcut_steps": 11,
+      "source": 208
+    },
+    {
+      "first_hit_word": "101001101100011001101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 27,
+      "source": 209
+    },
+    {
+      "first_hit_word": "010111100100011001101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 27,
+      "source": 210
+    },
+    {
+      "first_hit_word": "110011100100011001101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 27,
+      "source": 211
+    },
+    {
+      "first_hit_word": "00100001000",
+      "odd_steps": 2,
+      "shortcut_steps": 11,
+      "source": 212
+    },
+    {
+      "first_hit_word": "10000001000",
+      "odd_steps": 2,
+      "shortcut_steps": 11,
+      "source": 213
+    },
+    {
+      "first_hit_word": "01101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 36,
+      "shortcut_steps": 65,
+      "source": 214
+    },
+    {
+      "first_hit_word": "11100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 36,
+      "shortcut_steps": 65,
+      "source": 215
+    },
+    {
+      "first_hit_word": "0001101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 73,
+      "source": 216
+    },
+    {
+      "first_hit_word": "1011000011100001000",
+      "odd_steps": 7,
+      "shortcut_steps": 19,
+      "source": 217
+    },
+    {
+      "first_hit_word": "0100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 73,
+      "source": 218
+    },
+    {
+      "first_hit_word": "11011100101001101100011001101001000",
+      "odd_steps": 17,
+      "shortcut_steps": 35,
+      "source": 219
+    },
+    {
+      "first_hit_word": "0011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 73,
+      "source": 220
+    },
+    {
+      "first_hit_word": "1001100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 73,
+      "source": 221
+    },
+    {
+      "first_hit_word": "0111101101111110011110001010100010011100001000",
+      "odd_steps": 24,
+      "shortcut_steps": 46,
+      "source": 222
+    },
+    {
+      "first_hit_word": "1111100101111110011110001010100010011100001000",
+      "odd_steps": 24,
+      "shortcut_steps": 46,
+      "source": 223
+    },
+    {
+      "first_hit_word": "0000011101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 16,
+      "source": 224
+    },
+    {
+      "first_hit_word": "10101111111010001001001001101001000",
+      "odd_steps": 17,
+      "shortcut_steps": 35,
+      "source": 225
+    },
+    {
+      "first_hit_word": "01010000000",
+      "odd_steps": 2,
+      "shortcut_steps": 11,
+      "source": 226
+    },
+    {
+      "first_hit_word": "11000000000",
+      "odd_steps": 2,
+      "shortcut_steps": 11,
+      "source": 227
+    },
+    {
+      "first_hit_word": "001011010100011101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 24,
+      "source": 228
+    },
+    {
+      "first_hit_word": "100011010100011101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 24,
+      "source": 229
+    },
+    {
+      "first_hit_word": "011001010100011101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 24,
+      "source": 230
+    },
+    {
+      "first_hit_word": "111011101000001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 46,
+      "shortcut_steps": 81,
+      "source": 231
+    },
+    {
+      "first_hit_word": "0001001101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 16,
+      "source": 232
+    },
+    {
+      "first_hit_word": "101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 29,
+      "shortcut_steps": 54,
+      "source": 233
+    },
+    {
+      "first_hit_word": "0100001101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 16,
+      "source": 234
+    },
+    {
+      "first_hit_word": "110101110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 46,
+      "shortcut_steps": 81,
+      "source": 235
+    },
+    {
+      "first_hit_word": "001101100011001101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 24,
+      "source": 236
+    },
+    {
+      "first_hit_word": "100101100011001101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 24,
+      "source": 237
+    },
+    {
+      "first_hit_word": "011100100011001101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 24,
+      "source": 238
+    },
+    {
+      "first_hit_word": "11110111110001010100010011100001000",
+      "odd_steps": 17,
+      "shortcut_steps": 35,
+      "source": 239
+    },
+    {
+      "first_hit_word": "0000111100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 16,
+      "source": 240
+    },
+    {
+      "first_hit_word": "1010000101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 16,
+      "source": 241
+    },
+    {
+      "first_hit_word": "01011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 34,
+      "shortcut_steps": 62,
+      "source": 242
+    },
+    {
+      "first_hit_word": "11001011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 34,
+      "shortcut_steps": 62,
+      "source": 243
+    },
+    {
+      "first_hit_word": "0010011100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 16,
+      "source": 244
+    },
+    {
+      "first_hit_word": "1000011100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 16,
+      "source": 245
+    },
+    {
+      "first_hit_word": "01101101001101100011001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 32,
+      "source": 246
+    },
+    {
+      "first_hit_word": "11100101001101100011001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 32,
+      "source": 247
+    },
+    {
+      "first_hit_word": "0001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 70,
+      "source": 248
+    },
+    {
+      "first_hit_word": "10110110011100100011001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 32,
+      "source": 249
+    },
+    {
+      "first_hit_word": "0100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 70,
+      "source": 250
+    },
+    {
+      "first_hit_word": "1101101111110011110001010100010011100001000",
+      "odd_steps": 22,
+      "shortcut_steps": 43,
+      "source": 251
+    },
+    {
+      "first_hit_word": "0011111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 70,
+      "source": 252
+    },
+    {
+      "first_hit_word": "1001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 70,
+      "source": 253
+    },
+    {
+      "first_hit_word": "01111111010001001001001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 32,
+      "source": 254
+    },
+    {
+      "first_hit_word": "11111111000001001001001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 32,
+      "source": 255
+    },
+    {
+      "first_hit_word": "00000000",
+      "odd_steps": 0,
+      "shortcut_steps": 8,
+      "source": 256
+    },
+    {
+      "first_hit_word": "101010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 78,
+      "source": 257
+    },
+    {
+      "first_hit_word": "010101011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 78,
+      "source": 258
+    },
+    {
+      "first_hit_word": "110001011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 78,
+      "source": 259
+    },
+    {
+      "first_hit_word": "001010100011101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 21,
+      "source": 260
+    },
+    {
+      "first_hit_word": "100010100011101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 21,
+      "source": 261
+    },
+    {
+      "first_hit_word": "011000100011101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 21,
+      "source": 262
+    },
+    {
+      "first_hit_word": "111010011101101111110011110001010100010011100001000",
+      "odd_steps": 27,
+      "shortcut_steps": 51,
+      "source": 263
+    },
+    {
+      "first_hit_word": "000101011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 21,
+      "source": 264
+    },
+    {
+      "first_hit_word": "101110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 78,
+      "source": 265
+    },
+    {
+      "first_hit_word": "010001011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 21,
+      "source": 266
+    },
+    {
+      "first_hit_word": "1101001010000000",
+      "odd_steps": 5,
+      "shortcut_steps": 16,
+      "source": 267
+    },
+    {
+      "first_hit_word": "001100011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 21,
+      "source": 268
+    },
+    {
+      "first_hit_word": "100100011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 21,
+      "source": 269
+    },
+    {
+      "first_hit_word": "01110100011010100011101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 29,
+      "source": 270
+    },
+    {
+      "first_hit_word": "11110000011010100011101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 29,
+      "source": 271
+    },
+    {
+      "first_hit_word": "0000101001000",
+      "odd_steps": 3,
+      "shortcut_steps": 13,
+      "source": 272
+    },
+    {
+      "first_hit_word": "101001001001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 21,
+      "source": 273
+    },
+    {
+      "first_hit_word": "01011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 32,
+      "shortcut_steps": 59,
+      "source": 274
+    },
+    {
+      "first_hit_word": "11001101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 32,
+      "shortcut_steps": 59,
+      "source": 275
+    },
+    {
+      "first_hit_word": "0010001001000",
+      "odd_steps": 3,
+      "shortcut_steps": 13,
+      "source": 276
+    },
+    {
+      "first_hit_word": "1000001001000",
+      "odd_steps": 3,
+      "shortcut_steps": 13,
+      "source": 277
+    },
+    {
+      "first_hit_word": "01101001101100011001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 29,
+      "source": 278
+    },
+    {
+      "first_hit_word": "11100001101100011001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 29,
+      "source": 279
+    },
+    {
+      "first_hit_word": "0001100001000",
+      "odd_steps": 3,
+      "shortcut_steps": 13,
+      "source": 280
+    },
+    {
+      "first_hit_word": "10110011100100011001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 29,
+      "source": 281
+    },
+    {
+      "first_hit_word": "0100100001000",
+      "odd_steps": 3,
+      "shortcut_steps": 13,
+      "source": 282
+    },
+    {
+      "first_hit_word": "1101111110011110001010100010011100001000",
+      "odd_steps": 20,
+      "shortcut_steps": 40,
+      "source": 283
+    },
+    {
+      "first_hit_word": "0011101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 37,
+      "shortcut_steps": 67,
+      "source": 284
+    },
+    {
+      "first_hit_word": "1001101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 37,
+      "shortcut_steps": 67,
+      "source": 285
+    },
+    {
+      "first_hit_word": "0111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 37,
+      "shortcut_steps": 67,
+      "source": 286
+    },
+    {
+      "first_hit_word": "11111010001001001001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 29,
+      "source": 287
+    },
+    {
+      "first_hit_word": "000001011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 18,
+      "source": 288
+    },
+    {
+      "first_hit_word": "101011000011100001000",
+      "odd_steps": 8,
+      "shortcut_steps": 21,
+      "source": 289
+    },
+    {
+      "first_hit_word": "010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 75,
+      "source": 290
+    },
+    {
+      "first_hit_word": "110000101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 75,
+      "source": 291
+    },
+    {
+      "first_hit_word": "001011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 75,
+      "source": 292
+    },
+    {
+      "first_hit_word": "100011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 75,
+      "source": 293
+    },
+    {
+      "first_hit_word": "011001100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 75,
+      "source": 294
+    },
+    {
+      "first_hit_word": "1110110010110011100100011001101001000",
+      "odd_steps": 18,
+      "shortcut_steps": 37,
+      "source": 295
+    },
+    {
+      "first_hit_word": "000100011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 18,
+      "source": 296
+    },
+    {
+      "first_hit_word": "101111100101111110011110001010100010011100001000",
+      "odd_steps": 25,
+      "shortcut_steps": 48,
+      "source": 297
+    },
+    {
+      "first_hit_word": "010000011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 18,
+      "source": 298
+    },
+    {
+      "first_hit_word": "110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 75,
+      "source": 299
+    },
+    {
+      "first_hit_word": "0011010000000",
+      "odd_steps": 3,
+      "shortcut_steps": 13,
+      "source": 300
+    },
+    {
+      "first_hit_word": "1001010000000",
+      "odd_steps": 3,
+      "shortcut_steps": 13,
+      "source": 301
+    },
+    {
+      "first_hit_word": "0111000000000",
+      "odd_steps": 3,
+      "shortcut_steps": 13,
+      "source": 302
+    },
+    {
+      "first_hit_word": "11110101010100010011100001000",
+      "odd_steps": 13,
+      "shortcut_steps": 29,
+      "source": 303
+    },
+    {
+      "first_hit_word": "000011001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 18,
+      "source": 304
+    },
+    {
+      "first_hit_word": "10100011010100011101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 26,
+      "source": 305
+    },
+    {
+      "first_hit_word": "01011001010100011101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 26,
+      "source": 306
+    },
+    {
+      "first_hit_word": "11001001010100011101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 26,
+      "source": 307
+    },
+    {
+      "first_hit_word": "001001001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 18,
+      "source": 308
+    },
+    {
+      "first_hit_word": "100001001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 18,
+      "source": 309
+    },
+    {
+      "first_hit_word": "01101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 30,
+      "shortcut_steps": 56,
+      "source": 310
+    },
+    {
+      "first_hit_word": "11100111010011101101111110011110001010100010011100001000",
+      "odd_steps": 30,
+      "shortcut_steps": 56,
+      "source": 311
+    },
+    {
+      "first_hit_word": "00011101100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 26,
+      "source": 312
+    },
+    {
+      "first_hit_word": "10110101110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 47,
+      "shortcut_steps": 83,
+      "source": 313
+    },
+    {
+      "first_hit_word": "01001101100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 26,
+      "source": 314
+    },
+    {
+      "first_hit_word": "11011000001011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 26,
+      "source": 315
+    },
+    {
+      "first_hit_word": "00111100100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 26,
+      "source": 316
+    },
+    {
+      "first_hit_word": "10011100100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 26,
+      "source": 317
+    },
+    {
+      "first_hit_word": "0111110111110001010100010011100001000",
+      "odd_steps": 18,
+      "shortcut_steps": 37,
+      "source": 318
+    },
+    {
+      "first_hit_word": "1111110011110001010100010011100001000",
+      "odd_steps": 18,
+      "shortcut_steps": 37,
+      "source": 319
+    },
+    {
+      "first_hit_word": "0000001000",
+      "odd_steps": 1,
+      "shortcut_steps": 10,
+      "source": 320
+    },
+    {
+      "first_hit_word": "101010000101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 18,
+      "source": 321
+    },
+    {
+      "first_hit_word": "0101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 35,
+      "shortcut_steps": 64,
+      "source": 322
+    },
+    {
+      "first_hit_word": "1100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 35,
+      "shortcut_steps": 64,
+      "source": 323
+    },
+    {
+      "first_hit_word": "001010011100001000",
+      "odd_steps": 6,
+      "shortcut_steps": 18,
+      "source": 324
+    },
+    {
+      "first_hit_word": "100010011100001000",
+      "odd_steps": 6,
+      "shortcut_steps": 18,
+      "source": 325
+    },
+    {
+      "first_hit_word": "011000011100001000",
+      "odd_steps": 6,
+      "shortcut_steps": 18,
+      "source": 326
+    },
+    {
+      "first_hit_word": "1110101111101101010000100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 52,
+      "shortcut_steps": 91,
+      "source": 327
+    },
+    {
+      "first_hit_word": "000101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 72,
+      "source": 328
+    },
+    {
+      "first_hit_word": "1011100101001101100011001101001000",
+      "odd_steps": 16,
+      "shortcut_steps": 34,
+      "source": 329
+    },
+    {
+      "first_hit_word": "010001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 72,
+      "source": 330
+    },
+    {
+      "first_hit_word": "110100001100001000",
+      "odd_steps": 6,
+      "shortcut_steps": 18,
+      "source": 331
+    },
+    {
+      "first_hit_word": "001100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 72,
+      "source": 332
+    },
+    {
+      "first_hit_word": "100100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 72,
+      "source": 333
+    },
+    {
+      "first_hit_word": "011101101111110011110001010100010011100001000",
+      "odd_steps": 23,
+      "shortcut_steps": 45,
+      "source": 334
+    },
+    {
+      "first_hit_word": "111100101111110011110001010100010011100001000",
+      "odd_steps": 23,
+      "shortcut_steps": 45,
+      "source": 335
+    },
+    {
+      "first_hit_word": "0000100000",
+      "odd_steps": 1,
+      "shortcut_steps": 10,
+      "source": 336
+    },
+    {
+      "first_hit_word": "101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 72,
+      "source": 337
+    },
+    {
+      "first_hit_word": "0101111111010001001001001101001000",
+      "odd_steps": 16,
+      "shortcut_steps": 34,
+      "source": 338
+    },
+    {
+      "first_hit_word": "1100111111010001001001001101001000",
+      "odd_steps": 16,
+      "shortcut_steps": 34,
+      "source": 339
+    },
+    {
+      "first_hit_word": "0010000000",
+      "odd_steps": 1,
+      "shortcut_steps": 10,
+      "source": 340
+    },
+    {
+      "first_hit_word": "1000000000",
+      "odd_steps": 1,
+      "shortcut_steps": 10,
+      "source": 341
+    },
+    {
+      "first_hit_word": "01101010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 45,
+      "shortcut_steps": 80,
+      "source": 342
+    },
+    {
+      "first_hit_word": "11100010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 45,
+      "shortcut_steps": 80,
+      "source": 343
+    },
+    {
+      "first_hit_word": "00011010100011101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 23,
+      "source": 344
+    },
+    {
+      "first_hit_word": "10110001011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 45,
+      "shortcut_steps": 80,
+      "source": 345
+    },
+    {
+      "first_hit_word": "01001010100011101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 23,
+      "source": 346
+    },
+    {
+      "first_hit_word": "11011101000001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 45,
+      "shortcut_steps": 80,
+      "source": 347
+    },
+    {
+      "first_hit_word": "00111000100011101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 23,
+      "source": 348
+    },
+    {
+      "first_hit_word": "10011000100011101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 23,
+      "source": 349
+    },
+    {
+      "first_hit_word": "01111010011101101111110011110001010100010011100001000",
+      "odd_steps": 28,
+      "shortcut_steps": 53,
+      "source": 350
+    },
+    {
+      "first_hit_word": "11111000011101101111110011110001010100010011100001000",
+      "odd_steps": 28,
+      "shortcut_steps": 53,
+      "source": 351
+    },
+    {
+      "first_hit_word": "000001101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 15,
+      "source": 352
+    },
+    {
+      "first_hit_word": "10101110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 45,
+      "shortcut_steps": 80,
+      "source": 353
+    },
+    {
+      "first_hit_word": "01010001011001101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 23,
+      "source": 354
+    },
+    {
+      "first_hit_word": "11000001011001101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 23,
+      "source": 355
+    },
+    {
+      "first_hit_word": "00101100011001101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 23,
+      "source": 356
+    },
+    {
+      "first_hit_word": "10001100011001101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 23,
+      "source": 357
+    },
+    {
+      "first_hit_word": "01100100011001101001000",
+      "odd_steps": 9,
+      "shortcut_steps": 23,
+      "source": 358
+    },
+    {
+      "first_hit_word": "1110111110001010100010011100001000",
+      "odd_steps": 16,
+      "shortcut_steps": 34,
+      "source": 359
+    },
+    {
+      "first_hit_word": "000100101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 15,
+      "source": 360
+    },
+    {
+      "first_hit_word": "1011110000011010100011101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 31,
+      "source": 361
+    },
+    {
+      "first_hit_word": "010000101001000",
+      "odd_steps": 4,
+      "shortcut_steps": 15,
+      "source": 362
+    },
+    {
+      "first_hit_word": "1101011001001010100011101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 31,
+      "source": 363
+    },
+    {
+      "first_hit_word": "0011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 33,
+      "shortcut_steps": 61,
+      "source": 364
+    },
+    {
+      "first_hit_word": "1001011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 33,
+      "shortcut_steps": 61,
+      "source": 365
+    },
+    {
+      "first_hit_word": "0111001101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 33,
+      "shortcut_steps": 61,
+      "source": 366
+    },
+    {
+      "first_hit_word": "1111011000011000100011101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 31,
+      "source": 367
+    },
+    {
+      "first_hit_word": "000011100001000",
+      "odd_steps": 4,
+      "shortcut_steps": 15,
+      "source": 368
+    },
+    {
+      "first_hit_word": "101000001001000",
+      "odd_steps": 4,
+      "shortcut_steps": 15,
+      "source": 369
+    },
+    {
+      "first_hit_word": "0101101001101100011001101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 31,
+      "source": 370
+    },
+    {
+      "first_hit_word": "1100101001101100011001101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 31,
+      "source": 371
+    },
+    {
+      "first_hit_word": "001001100001000",
+      "odd_steps": 4,
+      "shortcut_steps": 15,
+      "source": 372
+    },
+    {
+      "first_hit_word": "100001100001000",
+      "odd_steps": 4,
+      "shortcut_steps": 15,
+      "source": 373
+    },
+    {
+      "first_hit_word": "0110110011100100011001101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 31,
+      "source": 374
+    },
+    {
+      "first_hit_word": "1110010011100100011001101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 31,
+      "source": 375
+    },
+    {
+      "first_hit_word": "000111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 38,
+      "shortcut_steps": 69,
+      "source": 376
+    },
+    {
+      "first_hit_word": "101101111110011110001010100010011100001000",
+      "odd_steps": 21,
+      "shortcut_steps": 42,
+      "source": 377
+    },
+    {
+      "first_hit_word": "010011101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 38,
+      "shortcut_steps": 69,
+      "source": 378
+    },
+    {
+      "first_hit_word": "110110101011110000011010100011101001000",
+      "odd_steps": 19,
+      "shortcut_steps": 39,
+      "source": 379
+    },
+    {
+      "first_hit_word": "001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 38,
+      "shortcut_steps": 69,
+      "source": 380
+    },
+    {
+      "first_hit_word": "100111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 38,
+      "shortcut_steps": 69,
+      "source": 381
+    },
+    {
+      "first_hit_word": "0111111010001001001001101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 31,
+      "source": 382
+    },
+    {
+      "first_hit_word": "1111111000001001001001101001000",
+      "odd_steps": 14,
+      "shortcut_steps": 31,
+      "source": 383
+    },
+    {
+      "first_hit_word": "000000011000",
+      "odd_steps": 2,
+      "shortcut_steps": 12,
+      "source": 384
+    },
+    {
+      "first_hit_word": "10101011000011100001000",
+      "odd_steps": 9,
+      "shortcut_steps": 23,
+      "source": 385
+    },
+    {
+      "first_hit_word": "01010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 77,
+      "source": 386
+    },
+    {
+      "first_hit_word": "11000100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 77,
+      "source": 387
+    },
+    {
+      "first_hit_word": "00101011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 77,
+      "source": 388
+    },
+    {
+      "first_hit_word": "10001011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 77,
+      "source": 389
+    },
+    {
+      "first_hit_word": "01100011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 77,
+      "source": 390
+    },
+    {
+      "first_hit_word": "11101000001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 77,
+      "source": 391
+    },
+    {
+      "first_hit_word": "00010100011101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 392
+    },
+    {
+      "first_hit_word": "101110110010110011100100011001101001000",
+      "odd_steps": 19,
+      "shortcut_steps": 39,
+      "source": 393
+    },
+    {
+      "first_hit_word": "01000100011101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 394
+    },
+    {
+      "first_hit_word": "11010011101101111110011110001010100010011100001000",
+      "odd_steps": 26,
+      "shortcut_steps": 50,
+      "source": 395
+    },
+    {
+      "first_hit_word": "00110000011101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 396
+    },
+    {
+      "first_hit_word": "10010000011101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 397
+    },
+    {
+      "first_hit_word": "01110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 77,
+      "source": 398
+    },
+    {
+      "first_hit_word": "11110001001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 43,
+      "shortcut_steps": 77,
+      "source": 399
+    },
+    {
+      "first_hit_word": "00001011001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 400
+    },
+    {
+      "first_hit_word": "101001010000000",
+      "odd_steps": 4,
+      "shortcut_steps": 15,
+      "source": 401
+    },
+    {
+      "first_hit_word": "010111000000000",
+      "odd_steps": 4,
+      "shortcut_steps": 15,
+      "source": 402
+    },
+    {
+      "first_hit_word": "110011000000000",
+      "odd_steps": 4,
+      "shortcut_steps": 15,
+      "source": 403
+    },
+    {
+      "first_hit_word": "00100011001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 404
+    },
+    {
+      "first_hit_word": "10000011001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 405
+    },
+    {
+      "first_hit_word": "0110100011010100011101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 28,
+      "source": 406
+    },
+    {
+      "first_hit_word": "1110000011010100011101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 28,
+      "source": 407
+    },
+    {
+      "first_hit_word": "00011001001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 408
+    },
+    {
+      "first_hit_word": "1011001001010100011101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 28,
+      "source": 409
+    },
+    {
+      "first_hit_word": "01001001001101001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 410
+    },
+    {
+      "first_hit_word": "1101111001101000001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 48,
+      "shortcut_steps": 85,
+      "source": 411
+    },
+    {
+      "first_hit_word": "0011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 31,
+      "shortcut_steps": 58,
+      "source": 412
+    },
+    {
+      "first_hit_word": "1001101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 31,
+      "shortcut_steps": 58,
+      "source": 413
+    },
+    {
+      "first_hit_word": "0111100111010011101101111110011110001010100010011100001000",
+      "odd_steps": 31,
+      "shortcut_steps": 58,
+      "source": 414
+    },
+    {
+      "first_hit_word": "1111101101010000100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 48,
+      "shortcut_steps": 85,
+      "source": 415
+    },
+    {
+      "first_hit_word": "000001001000",
+      "odd_steps": 2,
+      "shortcut_steps": 12,
+      "source": 416
+    },
+    {
+      "first_hit_word": "1010110101110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 48,
+      "shortcut_steps": 85,
+      "source": 417
+    },
+    {
+      "first_hit_word": "0101001101100011001101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 28,
+      "source": 418
+    },
+    {
+      "first_hit_word": "1100001101100011001101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 28,
+      "source": 419
+    },
+    {
+      "first_hit_word": "0010111100100011001101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 28,
+      "source": 420
+    },
+    {
+      "first_hit_word": "1000111100100011001101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 28,
+      "source": 421
+    },
+    {
+      "first_hit_word": "0110011100100011001101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 28,
+      "source": 422
+    },
+    {
+      "first_hit_word": "11101101000111000000000",
+      "odd_steps": 9,
+      "shortcut_steps": 23,
+      "source": 423
+    },
+    {
+      "first_hit_word": "000100001000",
+      "odd_steps": 2,
+      "shortcut_steps": 12,
+      "source": 424
+    },
+    {
+      "first_hit_word": "101111110011110001010100010011100001000",
+      "odd_steps": 19,
+      "shortcut_steps": 39,
+      "source": 425
+    },
+    {
+      "first_hit_word": "010000001000",
+      "odd_steps": 2,
+      "shortcut_steps": 12,
+      "source": 426
+    },
+    {
+      "first_hit_word": "110101011110000011010100011101001000",
+      "odd_steps": 17,
+      "shortcut_steps": 36,
+      "source": 427
+    },
+    {
+      "first_hit_word": "001101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 36,
+      "shortcut_steps": 66,
+      "source": 428
+    },
+    {
+      "first_hit_word": "100101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 36,
+      "shortcut_steps": 66,
+      "source": 429
+    },
+    {
+      "first_hit_word": "011100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 36,
+      "shortcut_steps": 66,
+      "source": 430
+    },
+    {
+      "first_hit_word": "1111010001001001001101001000",
+      "odd_steps": 12,
+      "shortcut_steps": 28,
+      "source": 431
+    },
+    {
+      "first_hit_word": "00001101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 74,
+      "source": 432
+    },
+    {
+      "first_hit_word": "10100010011100001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 433
+    },
+    {
+      "first_hit_word": "01011000011100001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 434
+    },
+    {
+      "first_hit_word": "11001000011100001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 435
+    },
+    {
+      "first_hit_word": "00100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 74,
+      "source": 436
+    },
+    {
+      "first_hit_word": "10000101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 74,
+      "source": 437
+    },
+    {
+      "first_hit_word": "011011100101001101100011001101001000",
+      "odd_steps": 17,
+      "shortcut_steps": 36,
+      "source": 438
+    },
+    {
+      "first_hit_word": "111001100101001101100011001101001000",
+      "odd_steps": 17,
+      "shortcut_steps": 36,
+      "source": 439
+    },
+    {
+      "first_hit_word": "00011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 74,
+      "source": 440
+    },
+    {
+      "first_hit_word": "10110100001100001000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 441
+    },
+    {
+      "first_hit_word": "01001100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 74,
+      "source": 442
+    },
+    {
+      "first_hit_word": "110110010110011100100011001101001000",
+      "odd_steps": 17,
+      "shortcut_steps": 36,
+      "source": 443
+    },
+    {
+      "first_hit_word": "00111101101111110011110001010100010011100001000",
+      "odd_steps": 24,
+      "shortcut_steps": 47,
+      "source": 444
+    },
+    {
+      "first_hit_word": "10011101101111110011110001010100010011100001000",
+      "odd_steps": 24,
+      "shortcut_steps": 47,
+      "source": 445
+    },
+    {
+      "first_hit_word": "01111100101111110011110001010100010011100001000",
+      "odd_steps": 24,
+      "shortcut_steps": 47,
+      "source": 446
+    },
+    {
+      "first_hit_word": "111111011100101111001001111111101010000001001010100011101001000",
+      "odd_steps": 34,
+      "shortcut_steps": 63,
+      "source": 447
+    },
+    {
+      "first_hit_word": "00000011101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 448
+    },
+    {
+      "first_hit_word": "10101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 41,
+      "shortcut_steps": 74,
+      "source": 449
+    },
+    {
+      "first_hit_word": "010101111111010001001001001101001000",
+      "odd_steps": 17,
+      "shortcut_steps": 36,
+      "source": 450
+    },
+    {
+      "first_hit_word": "110001111111010001001001001101001000",
+      "odd_steps": 17,
+      "shortcut_steps": 36,
+      "source": 451
+    },
+    {
+      "first_hit_word": "001010000000",
+      "odd_steps": 2,
+      "shortcut_steps": 12,
+      "source": 452
+    },
+    {
+      "first_hit_word": "100010000000",
+      "odd_steps": 2,
+      "shortcut_steps": 12,
+      "source": 453
+    },
+    {
+      "first_hit_word": "011000000000",
+      "odd_steps": 2,
+      "shortcut_steps": 12,
+      "source": 454
+    },
+    {
+      "first_hit_word": "1110101010100010011100001000",
+      "odd_steps": 12,
+      "shortcut_steps": 28,
+      "source": 455
+    },
+    {
+      "first_hit_word": "0001011010100011101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 456
+    },
+    {
+      "first_hit_word": "1011100010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 46,
+      "shortcut_steps": 82,
+      "source": 457
+    },
+    {
+      "first_hit_word": "0100011010100011101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 458
+    },
+    {
+      "first_hit_word": "1101000101011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 46,
+      "shortcut_steps": 82,
+      "source": 459
+    },
+    {
+      "first_hit_word": "0011001010100011101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 460
+    },
+    {
+      "first_hit_word": "1001001010100011101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 461
+    },
+    {
+      "first_hit_word": "0111011101000001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 46,
+      "shortcut_steps": 82,
+      "source": 462
+    },
+    {
+      "first_hit_word": "1111001101000001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 46,
+      "shortcut_steps": 82,
+      "source": 463
+    },
+    {
+      "first_hit_word": "00001001101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 464
+    },
+    {
+      "first_hit_word": "1010011000100011101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 465
+    },
+    {
+      "first_hit_word": "0101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 29,
+      "shortcut_steps": 55,
+      "source": 466
+    },
+    {
+      "first_hit_word": "1100111010011101101111110011110001010100010011100001000",
+      "odd_steps": 29,
+      "shortcut_steps": 55,
+      "source": 467
+    },
+    {
+      "first_hit_word": "00100001101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 468
+    },
+    {
+      "first_hit_word": "10000001101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 469
+    },
+    {
+      "first_hit_word": "0110101110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 46,
+      "shortcut_steps": 82,
+      "source": 470
+    },
+    {
+      "first_hit_word": "1110001110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 46,
+      "shortcut_steps": 82,
+      "source": 471
+    },
+    {
+      "first_hit_word": "0001101100011001101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 472
+    },
+    {
+      "first_hit_word": "1011000001011001101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 473
+    },
+    {
+      "first_hit_word": "0100101100011001101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 474
+    },
+    {
+      "first_hit_word": "11011100001010000000",
+      "odd_steps": 7,
+      "shortcut_steps": 20,
+      "source": 475
+    },
+    {
+      "first_hit_word": "0011100100011001101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 476
+    },
+    {
+      "first_hit_word": "1001100100011001101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 477
+    },
+    {
+      "first_hit_word": "011110111110001010100010011100001000",
+      "odd_steps": 17,
+      "shortcut_steps": 36,
+      "source": 478
+    },
+    {
+      "first_hit_word": "111110011110001010100010011100001000",
+      "odd_steps": 17,
+      "shortcut_steps": 36,
+      "source": 479
+    },
+    {
+      "first_hit_word": "00000111100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 480
+    },
+    {
+      "first_hit_word": "101011110000011010100011101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 33,
+      "source": 481
+    },
+    {
+      "first_hit_word": "01010000101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 482
+    },
+    {
+      "first_hit_word": "11000000101001000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 483
+    },
+    {
+      "first_hit_word": "001011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 34,
+      "shortcut_steps": 63,
+      "source": 484
+    },
+    {
+      "first_hit_word": "100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 34,
+      "shortcut_steps": 63,
+      "source": 485
+    },
+    {
+      "first_hit_word": "011001011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 34,
+      "shortcut_steps": 63,
+      "source": 486
+    },
+    {
+      "first_hit_word": "111011100111001101000001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 51,
+      "shortcut_steps": 90,
+      "source": 487
+    },
+    {
+      "first_hit_word": "00010011100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 488
+    },
+    {
+      "first_hit_word": "101111011000011000100011101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 33,
+      "source": 489
+    },
+    {
+      "first_hit_word": "01000011100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 490
+    },
+    {
+      "first_hit_word": "110101111101101010000100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 51,
+      "shortcut_steps": 90,
+      "source": 491
+    },
+    {
+      "first_hit_word": "001101101001101100011001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 33,
+      "source": 492
+    },
+    {
+      "first_hit_word": "100101101001101100011001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 33,
+      "source": 493
+    },
+    {
+      "first_hit_word": "011100101001101100011001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 33,
+      "source": 494
+    },
+    {
+      "first_hit_word": "111101110111010110110100010011110111110001010100010011100001000",
+      "odd_steps": 34,
+      "shortcut_steps": 63,
+      "source": 495
+    },
+    {
+      "first_hit_word": "00001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 71,
+      "source": 496
+    },
+    {
+      "first_hit_word": "10100001100001000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 497
+    },
+    {
+      "first_hit_word": "010110110011100100011001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 33,
+      "source": 498
+    },
+    {
+      "first_hit_word": "110010110011100100011001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 33,
+      "source": 499
+    },
+    {
+      "first_hit_word": "00100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 71,
+      "source": 500
+    },
+    {
+      "first_hit_word": "10000111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 71,
+      "source": 501
+    },
+    {
+      "first_hit_word": "01101101111110011110001010100010011100001000",
+      "odd_steps": 22,
+      "shortcut_steps": 44,
+      "source": 502
+    },
+    {
+      "first_hit_word": "11100101111110011110001010100010011100001000",
+      "odd_steps": 22,
+      "shortcut_steps": 44,
+      "source": 503
+    },
+    {
+      "first_hit_word": "00011111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 71,
+      "source": 504
+    },
+    {
+      "first_hit_word": "10110110101011110000011010100011101001000",
+      "odd_steps": 20,
+      "shortcut_steps": 41,
+      "source": 505
+    },
+    {
+      "first_hit_word": "01001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 39,
+      "shortcut_steps": 71,
+      "source": 506
+    },
+    {
+      "first_hit_word": "1101101100010000101001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 507
+    },
+    {
+      "first_hit_word": "001111111010001001001001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 33,
+      "source": 508
+    },
+    {
+      "first_hit_word": "100111111010001001001001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 33,
+      "source": 509
+    },
+    {
+      "first_hit_word": "011111111000001001001001101001000",
+      "odd_steps": 15,
+      "shortcut_steps": 33,
+      "source": 510
+    },
+    {
+      "first_hit_word": "11111111101010000001001010100011101001000",
+      "odd_steps": 20,
+      "shortcut_steps": 41,
+      "source": 511
+    },
+    {
+      "first_hit_word": "000000000",
+      "odd_steps": 0,
+      "shortcut_steps": 9,
+      "source": 512
+    },
+    {
+      "first_hit_word": "1010101011000011100001000",
+      "odd_steps": 10,
+      "shortcut_steps": 25,
+      "source": 513
+    },
+    {
+      "first_hit_word": "0101010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 79,
+      "source": 514
+    },
+    {
+      "first_hit_word": "1100010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 79,
+      "source": 515
+    },
+    {
+      "first_hit_word": "0010101011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 79,
+      "source": 516
+    },
+    {
+      "first_hit_word": "1000101011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 79,
+      "source": 517
+    },
+    {
+      "first_hit_word": "0110001011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 79,
+      "source": 518
+    },
+    {
+      "first_hit_word": "11101001011100101001101100011001101001000",
+      "odd_steps": 20,
+      "shortcut_steps": 41,
+      "source": 519
+    },
+    {
+      "first_hit_word": "0001010100011101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 520
+    },
+    {
+      "first_hit_word": "1011101000001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 79,
+      "source": 521
+    },
+    {
+      "first_hit_word": "0100010100011101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 522
+    },
+    {
+      "first_hit_word": "1101001001100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 79,
+      "source": 523
+    },
+    {
+      "first_hit_word": "0011000100011101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 524
+    },
+    {
+      "first_hit_word": "1001000100011101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 525
+    },
+    {
+      "first_hit_word": "0111010011101101111110011110001010100010011100001000",
+      "odd_steps": 27,
+      "shortcut_steps": 52,
+      "source": 526
+    },
+    {
+      "first_hit_word": "1111000011101101111110011110001010100010011100001000",
+      "odd_steps": 27,
+      "shortcut_steps": 52,
+      "source": 527
+    },
+    {
+      "first_hit_word": "0000101011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 528
+    },
+    {
+      "first_hit_word": "1010010000011101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 529
+    },
+    {
+      "first_hit_word": "0101110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 79,
+      "source": 530
+    },
+    {
+      "first_hit_word": "1100110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 44,
+      "shortcut_steps": 79,
+      "source": 531
+    },
+    {
+      "first_hit_word": "0010001011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 532
+    },
+    {
+      "first_hit_word": "1000001011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 533
+    },
+    {
+      "first_hit_word": "01101001010000000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 534
+    },
+    {
+      "first_hit_word": "11100001010000000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 535
+    },
+    {
+      "first_hit_word": "0001100011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 536
+    },
+    {
+      "first_hit_word": "10110011000000000",
+      "odd_steps": 5,
+      "shortcut_steps": 17,
+      "source": 537
+    },
+    {
+      "first_hit_word": "0100100011001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 538
+    },
+    {
+      "first_hit_word": "110111110001010100010011100001000",
+      "odd_steps": 15,
+      "shortcut_steps": 33,
+      "source": 539
+    },
+    {
+      "first_hit_word": "001110100011010100011101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 540
+    },
+    {
+      "first_hit_word": "100110100011010100011101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 541
+    },
+    {
+      "first_hit_word": "011110000011010100011101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 542
+    },
+    {
+      "first_hit_word": "111110101001000100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 49,
+      "shortcut_steps": 87,
+      "source": 543
+    },
+    {
+      "first_hit_word": "00000101001000",
+      "odd_steps": 3,
+      "shortcut_steps": 14,
+      "source": 544
+    },
+    {
+      "first_hit_word": "101011001001010100011101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 545
+    },
+    {
+      "first_hit_word": "0101001001001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 546
+    },
+    {
+      "first_hit_word": "1100001001001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 547
+    },
+    {
+      "first_hit_word": "001011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 32,
+      "shortcut_steps": 60,
+      "source": 548
+    },
+    {
+      "first_hit_word": "100011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 32,
+      "shortcut_steps": 60,
+      "source": 549
+    },
+    {
+      "first_hit_word": "011001101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 32,
+      "shortcut_steps": 60,
+      "source": 550
+    },
+    {
+      "first_hit_word": "111011000011000100011101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 551
+    },
+    {
+      "first_hit_word": "00010001001000",
+      "odd_steps": 3,
+      "shortcut_steps": 14,
+      "source": 552
+    },
+    {
+      "first_hit_word": "101111101101010000100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 49,
+      "shortcut_steps": 87,
+      "source": 553
+    },
+    {
+      "first_hit_word": "01000001001000",
+      "odd_steps": 3,
+      "shortcut_steps": 14,
+      "source": 554
+    },
+    {
+      "first_hit_word": "1101010000001101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 555
+    },
+    {
+      "first_hit_word": "001101001101100011001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 556
+    },
+    {
+      "first_hit_word": "100101001101100011001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 557
+    },
+    {
+      "first_hit_word": "011100001101100011001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 558
+    },
+    {
+      "first_hit_word": "111101011101100010110110101011110000011010100011101001000",
+      "odd_steps": 30,
+      "shortcut_steps": 57,
+      "source": 559
+    },
+    {
+      "first_hit_word": "00001100001000",
+      "odd_steps": 3,
+      "shortcut_steps": 14,
+      "source": 560
+    },
+    {
+      "first_hit_word": "101000111100100011001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 561
+    },
+    {
+      "first_hit_word": "010110011100100011001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 562
+    },
+    {
+      "first_hit_word": "110010011100100011001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 563
+    },
+    {
+      "first_hit_word": "00100100001000",
+      "odd_steps": 3,
+      "shortcut_steps": 14,
+      "source": 564
+    },
+    {
+      "first_hit_word": "10000100001000",
+      "odd_steps": 3,
+      "shortcut_steps": 14,
+      "source": 565
+    },
+    {
+      "first_hit_word": "01101111110011110001010100010011100001000",
+      "odd_steps": 20,
+      "shortcut_steps": 41,
+      "source": 566
+    },
+    {
+      "first_hit_word": "11100111110011110001010100010011100001000",
+      "odd_steps": 20,
+      "shortcut_steps": 41,
+      "source": 567
+    },
+    {
+      "first_hit_word": "00011101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 37,
+      "shortcut_steps": 68,
+      "source": 568
+    },
+    {
+      "first_hit_word": "10110101011110000011010100011101001000",
+      "odd_steps": 18,
+      "shortcut_steps": 38,
+      "source": 569
+    },
+    {
+      "first_hit_word": "01001101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 37,
+      "shortcut_steps": 68,
+      "source": 570
+    },
+    {
+      "first_hit_word": "1101100010000101001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 571
+    },
+    {
+      "first_hit_word": "00111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 37,
+      "shortcut_steps": 68,
+      "source": 572
+    },
+    {
+      "first_hit_word": "10011100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 37,
+      "shortcut_steps": 68,
+      "source": 573
+    },
+    {
+      "first_hit_word": "011111010001001001001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 574
+    },
+    {
+      "first_hit_word": "111111000001001001001101001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 575
+    },
+    {
+      "first_hit_word": "0000001011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 576
+    },
+    {
+      "first_hit_word": "1010100010011100001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 577
+    },
+    {
+      "first_hit_word": "0101011000011100001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 578
+    },
+    {
+      "first_hit_word": "1100011000011100001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 579
+    },
+    {
+      "first_hit_word": "0010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 76,
+      "source": 580
+    },
+    {
+      "first_hit_word": "1000100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 76,
+      "source": 581
+    },
+    {
+      "first_hit_word": "0110000101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 76,
+      "source": 582
+    },
+    {
+      "first_hit_word": "1110101100000001001000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 583
+    },
+    {
+      "first_hit_word": "0001011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 76,
+      "source": 584
+    },
+    {
+      "first_hit_word": "10111001100101001101100011001101001000",
+      "odd_steps": 18,
+      "shortcut_steps": 38,
+      "source": 585
+    },
+    {
+      "first_hit_word": "0100011100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 76,
+      "source": 586
+    },
+    {
+      "first_hit_word": "1101000001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 76,
+      "source": 587
+    },
+    {
+      "first_hit_word": "0011001100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 76,
+      "source": 588
+    },
+    {
+      "first_hit_word": "1001001100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 76,
+      "source": 589
+    },
+    {
+      "first_hit_word": "01110110010110011100100011001101001000",
+      "odd_steps": 18,
+      "shortcut_steps": 38,
+      "source": 590
+    },
+    {
+      "first_hit_word": "11110010010110011100100011001101001000",
+      "odd_steps": 18,
+      "shortcut_steps": 38,
+      "source": 591
+    },
+    {
+      "first_hit_word": "0000100011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 592
+    },
+    {
+      "first_hit_word": "1010011101101111110011110001010100010011100001000",
+      "odd_steps": 25,
+      "shortcut_steps": 49,
+      "source": 593
+    },
+    {
+      "first_hit_word": "0101111100101111110011110001010100010011100001000",
+      "odd_steps": 25,
+      "shortcut_steps": 49,
+      "source": 594
+    },
+    {
+      "first_hit_word": "1100111100101111110011110001010100010011100001000",
+      "odd_steps": 25,
+      "shortcut_steps": 49,
+      "source": 595
+    },
+    {
+      "first_hit_word": "0010000011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 596
+    },
+    {
+      "first_hit_word": "1000000011101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 597
+    },
+    {
+      "first_hit_word": "0110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 76,
+      "source": 598
+    },
+    {
+      "first_hit_word": "1110001001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 42,
+      "shortcut_steps": 76,
+      "source": 599
+    },
+    {
+      "first_hit_word": "00011010000000",
+      "odd_steps": 3,
+      "shortcut_steps": 14,
+      "source": 600
+    },
+    {
+      "first_hit_word": "10110001111111010001001001001101001000",
+      "odd_steps": 18,
+      "shortcut_steps": 38,
+      "source": 601
+    },
+    {
+      "first_hit_word": "01001010000000",
+      "odd_steps": 3,
+      "shortcut_steps": 14,
+      "source": 602
+    },
+    {
+      "first_hit_word": "1101110110110100101011001001010100011101001000",
+      "odd_steps": 23,
+      "shortcut_steps": 46,
+      "source": 603
+    },
+    {
+      "first_hit_word": "00111000000000",
+      "odd_steps": 3,
+      "shortcut_steps": 14,
+      "source": 604
+    },
+    {
+      "first_hit_word": "10011000000000",
+      "odd_steps": 3,
+      "shortcut_steps": 14,
+      "source": 605
+    },
+    {
+      "first_hit_word": "011110101010100010011100001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 606
+    },
+    {
+      "first_hit_word": "111110001010100010011100001000",
+      "odd_steps": 13,
+      "shortcut_steps": 30,
+      "source": 607
+    },
+    {
+      "first_hit_word": "0000011001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 608
+    },
+    {
+      "first_hit_word": "101011100010100101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 47,
+      "shortcut_steps": 84,
+      "source": 609
+    },
+    {
+      "first_hit_word": "010100011010100011101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 610
+    },
+    {
+      "first_hit_word": "110000011010100011101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 611
+    },
+    {
+      "first_hit_word": "001011001010100011101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 612
+    },
+    {
+      "first_hit_word": "100011001010100011101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 613
+    },
+    {
+      "first_hit_word": "011001001010100011101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 614
+    },
+    {
+      "first_hit_word": "1110111100001011100101001101100011001101001000",
+      "odd_steps": 23,
+      "shortcut_steps": 46,
+      "source": 615
+    },
+    {
+      "first_hit_word": "0001001001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 616
+    },
+    {
+      "first_hit_word": "101111001101000001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 47,
+      "shortcut_steps": 84,
+      "source": 617
+    },
+    {
+      "first_hit_word": "0100001001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 618
+    },
+    {
+      "first_hit_word": "110101101001001100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 47,
+      "shortcut_steps": 84,
+      "source": 619
+    },
+    {
+      "first_hit_word": "001101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 30,
+      "shortcut_steps": 57,
+      "source": 620
+    },
+    {
+      "first_hit_word": "100101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 30,
+      "shortcut_steps": 57,
+      "source": 621
+    },
+    {
+      "first_hit_word": "011100111010011101101111110011110001010100010011100001000",
+      "odd_steps": 30,
+      "shortcut_steps": 57,
+      "source": 622
+    },
+    {
+      "first_hit_word": "111101101010000100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 47,
+      "shortcut_steps": 84,
+      "source": 623
+    },
+    {
+      "first_hit_word": "000011101100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 624
+    },
+    {
+      "first_hit_word": "1010000001101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 625
+    },
+    {
+      "first_hit_word": "010110101110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 47,
+      "shortcut_steps": 84,
+      "source": 626
+    },
+    {
+      "first_hit_word": "110010101110101001111100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 47,
+      "shortcut_steps": 84,
+      "source": 627
+    },
+    {
+      "first_hit_word": "001001101100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 628
+    },
+    {
+      "first_hit_word": "100001101100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 629
+    },
+    {
+      "first_hit_word": "011011000001011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 630
+    },
+    {
+      "first_hit_word": "111001000001011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 631
+    },
+    {
+      "first_hit_word": "000111100100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 632
+    },
+    {
+      "first_hit_word": "1011011100001010000000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 633
+    },
+    {
+      "first_hit_word": "010011100100011001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 634
+    },
+    {
+      "first_hit_word": "1101101000111000000000",
+      "odd_steps": 8,
+      "shortcut_steps": 22,
+      "source": 635
+    },
+    {
+      "first_hit_word": "00111110111110001010100010011100001000",
+      "odd_steps": 18,
+      "shortcut_steps": 38,
+      "source": 636
+    },
+    {
+      "first_hit_word": "10011110111110001010100010011100001000",
+      "odd_steps": 18,
+      "shortcut_steps": 38,
+      "source": 637
+    },
+    {
+      "first_hit_word": "01111110011110001010100010011100001000",
+      "odd_steps": 18,
+      "shortcut_steps": 38,
+      "source": 638
+    },
+    {
+      "first_hit_word": "111111101101110100100001001011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 47,
+      "shortcut_steps": 84,
+      "source": 639
+    },
+    {
+      "first_hit_word": "00000001000",
+      "odd_steps": 1,
+      "shortcut_steps": 11,
+      "source": 640
+    },
+    {
+      "first_hit_word": "10101011110000011010100011101001000",
+      "odd_steps": 16,
+      "shortcut_steps": 35,
+      "source": 641
+    },
+    {
+      "first_hit_word": "0101010000101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 642
+    },
+    {
+      "first_hit_word": "1100010000101001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 643
+    },
+    {
+      "first_hit_word": "00101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 35,
+      "shortcut_steps": 65,
+      "source": 644
+    },
+    {
+      "first_hit_word": "10001011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 35,
+      "shortcut_steps": 65,
+      "source": 645
+    },
+    {
+      "first_hit_word": "01100011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 35,
+      "shortcut_steps": 65,
+      "source": 646
+    },
+    {
+      "first_hit_word": "111010001001001001101001000",
+      "odd_steps": 11,
+      "shortcut_steps": 27,
+      "source": 647
+    },
+    {
+      "first_hit_word": "0001010011100001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 648
+    },
+    {
+      "first_hit_word": "10111011100111001101000001111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 52,
+      "shortcut_steps": 92,
+      "source": 649
+    },
+    {
+      "first_hit_word": "0100010011100001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 650
+    },
+    {
+      "first_hit_word": "11010011001101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 35,
+      "shortcut_steps": 65,
+      "source": 651
+    },
+    {
+      "first_hit_word": "0011000011100001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 652
+    },
+    {
+      "first_hit_word": "1001000011100001000",
+      "odd_steps": 6,
+      "shortcut_steps": 19,
+      "source": 653
+    },
+    {
+      "first_hit_word": "01110101111101101010000100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 52,
+      "shortcut_steps": 92,
+      "source": 654
+    },
+    {
+      "first_hit_word": "11110001111101101010000100111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 52,
+      "shortcut_steps": 92,
+      "source": 655
+    },
+    {
+      "first_hit_word": "0000101111101011011101111010011101101111110011110001010100010011100001000",
+      "odd_steps": 40,
+      "shortcut_steps": 73,
+      "source": 656
+    }
+  ],
+  "first_hit_summary": {
+    "canonical_certificates_sha256": "ef42dc3b5cd95ad2a04f36d7750c0170d6b19379ca5df475a8695d96fc7b37d7",
+    "certificates": 656,
+    "maximum_odd_steps": 52,
+    "maximum_shortcut_steps": 92,
+    "total_odd_steps": 11863,
+    "total_shortcut_steps": 24137
+  },
+  "materialized_astronomical_mersenne_inputs": false,
+  "scope": "Finite first-hit proof dependencies and infinite ancestor-depth bounds; no new verification-interval claim.",
+  "source_sha256": {
+    "NOTE.md": "958c6d72b9d2ed0bcccd21668322a073f72efd2c16f1bdc81831792994782f7c",
+    "check_ancestry.py": "44def7bd361b26dd645b38d9ed74f64c12ca2ec93f67614e4ef691601f55048c"
+  },
+  "status": "all exact checks passed",
+  "suffix_lift_checks": {
+    "first_hit_plus_cycle_lifts": 2624,
+    "maximum_constructed_integer_bits": 108,
+    "terminal_cycle_counts": [
+      0,
+      1,
+      3,
+      7
+    ]
+  },
+  "threshold_guard_example": {
+    "R1_test_fails_at_S1": true,
+    "R1_test_passes_at_S2": true,
+    "odd_steps": 2,
+    "source": 27,
+    "target": 31,
+    "ternary_depth": 1,
+    "word": "110"
+  },
+  "thresholds": [
+    {
+      "K": 1,
+      "R": 1,
+      "admissible_auxiliaries_checked_at_threshold": 1,
+      "c": {
+        "denominator": 2,
+        "numerator": 3
+      },
+      "ceiling_gap": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "least_passing_S_at_least_R": 2,
+      "mu": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        1
+      ],
+      "passing_margin": {
+        "denominator": 2,
+        "numerator": 5
+      },
+      "previous_margin": {
+        "denominator": 2,
+        "numerator": -1
+      }
+    },
+    {
+      "K": 2,
+      "R": 2,
+      "admissible_auxiliaries_checked_at_threshold": 2,
+      "c": {
+        "denominator": 4,
+        "numerator": 9
+      },
+      "ceiling_gap": {
+        "denominator": 4,
+        "numerator": 3
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 72,
+        "numerator": 1
+      },
+      "least_passing_S_at_least_R": 3,
+      "mu": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        1
+      ],
+      "passing_margin": {
+        "denominator": 8,
+        "numerator": 25
+      },
+      "previous_margin": {
+        "denominator": 8,
+        "numerator": -35
+      }
+    },
+    {
+      "K": 3,
+      "R": 3,
+      "admissible_auxiliaries_checked_at_threshold": 3,
+      "c": {
+        "denominator": 8,
+        "numerator": 27
+      },
+      "ceiling_gap": {
+        "denominator": 8,
+        "numerator": 5
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 432,
+        "numerator": 11
+      },
+      "least_passing_S_at_least_R": 5,
+      "mu": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        1
+      ],
+      "passing_margin": {
+        "denominator": 16,
+        "numerator": 3251
+      },
+      "previous_margin": {
+        "denominator": 16,
+        "numerator": -289
+      }
+    },
+    {
+      "K": 5,
+      "R": 4,
+      "admissible_auxiliaries_checked_at_threshold": 5,
+      "c": {
+        "denominator": 16,
+        "numerator": 81
+      },
+      "ceiling_gap": {
+        "denominator": 16,
+        "numerator": 15
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 2592,
+        "numerator": 49
+      },
+      "least_passing_S_at_least_R": 6,
+      "mu": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        1
+      ],
+      "passing_margin": {
+        "denominator": 32,
+        "numerator": 12925
+      },
+      "previous_margin": {
+        "denominator": 32,
+        "numerator": -6647
+      }
+    },
+    {
+      "K": 7,
+      "R": 5,
+      "admissible_auxiliaries_checked_at_threshold": 7,
+      "c": {
+        "denominator": 32,
+        "numerator": 243
+      },
+      "ceiling_gap": {
+        "denominator": 32,
+        "numerator": 13
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 15552,
+        "numerator": 179
+      },
+      "least_passing_S_at_least_R": 8,
+      "mu": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        1
+      ],
+      "passing_margin": {
+        "denominator": 64,
+        "numerator": 1005479
+      },
+      "previous_margin": {
+        "denominator": 64,
+        "numerator": -14485
+      }
+    },
+    {
+      "K": 11,
+      "R": 6,
+      "admissible_auxiliaries_checked_at_threshold": 11,
+      "c": {
+        "denominator": 64,
+        "numerator": 729
+      },
+      "ceiling_gap": {
+        "denominator": 64,
+        "numerator": 39
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 93312,
+        "numerator": 601
+      },
+      "least_passing_S_at_least_R": 9,
+      "mu": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        1
+      ],
+      "passing_margin": {
+        "denominator": 128,
+        "numerator": 4856017
+      },
+      "previous_margin": {
+        "denominator": 128,
+        "numerator": -1177931
+      }
+    },
+    {
+      "K": 17,
+      "R": 7,
+      "admissible_auxiliaries_checked_at_threshold": 17,
+      "c": {
+        "denominator": 128,
+        "numerator": 2187
+      },
+      "ceiling_gap": {
+        "denominator": 128,
+        "numerator": 117
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 559872,
+        "numerator": 1931
+      },
+      "least_passing_S_at_least_R": 10,
+      "mu": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        1
+      ],
+      "passing_margin": {
+        "denominator": 256,
+        "numerator": 10153199
+      },
+      "previous_margin": {
+        "denominator": 256,
+        "numerator": -18986509
+      }
+    },
+    {
+      "K": 25,
+      "R": 8,
+      "admissible_auxiliaries_checked_at_threshold": 25,
+      "c": {
+        "denominator": 256,
+        "numerator": 6561
+      },
+      "ceiling_gap": {
+        "denominator": 256,
+        "numerator": 95
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 3359232,
+        "numerator": 6049
+      },
+      "least_passing_S_at_least_R": 12,
+      "mu": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        1
+      ],
+      "passing_margin": {
+        "denominator": 512,
+        "numerator": 1616359741
+      },
+      "previous_margin": {
+        "denominator": 512,
+        "numerator": -177045335
+      }
+    },
+    {
+      "K": 38,
+      "R": 9,
+      "admissible_auxiliaries_checked_at_threshold": 38,
+      "c": {
+        "denominator": 512,
+        "numerator": 19683
+      },
+      "ceiling_gap": {
+        "denominator": 512,
+        "numerator": 285
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 20155392,
+        "numerator": 18659
+      },
+      "least_passing_S_at_least_R": 42,
+      "mu": {
+        "denominator": 4096,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        27
+      ],
+      "passing_margin": {
+        "denominator": 1024,
+        "numerator": 528315352307401166184551
+      },
+      "previous_margin": {
+        "denominator": 1024,
+        "numerator": -226870155769076002852981
+      }
+    },
+    {
+      "K": 57,
+      "R": 10,
+      "admissible_auxiliaries_checked_at_threshold": 57,
+      "c": {
+        "denominator": 1024,
+        "numerator": 59049
+      },
+      "ceiling_gap": {
+        "denominator": 1024,
+        "numerator": 343
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 120932352,
+        "numerator": 57001
+      },
+      "least_passing_S_at_least_R": 44,
+      "mu": {
+        "denominator": 4096,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        27
+      ],
+      "passing_margin": {
+        "denominator": 2048,
+        "numerator": 38443030904592414981553189
+      },
+      "previous_margin": {
+        "denominator": 2048,
+        "numerator": -80865107691906203052815
+      }
+    },
+    {
+      "K": 86,
+      "R": 11,
+      "admissible_auxiliaries_checked_at_threshold": 86,
+      "c": {
+        "denominator": 2048,
+        "numerator": 177147
+      },
+      "ceiling_gap": {
+        "denominator": 2048,
+        "numerator": 1029
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 725594112,
+        "numerator": 173051
+      },
+      "least_passing_S_at_least_R": 45,
+      "mu": {
+        "denominator": 4096,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        27
+      ],
+      "passing_margin": {
+        "denominator": 4096,
+        "numerator": 191244773230659200471928131
+      },
+      "previous_margin": {
+        "denominator": 4096,
+        "numerator": -39413412196895289417733009
+      }
+    },
+    {
+      "K": 129,
+      "R": 12,
+      "admissible_auxiliaries_checked_at_threshold": 129,
+      "c": {
+        "denominator": 4096,
+        "numerator": 531441
+      },
+      "ceiling_gap": {
+        "denominator": 4096,
+        "numerator": 1039
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 4353564672,
+        "numerator": 523249
+      },
+      "least_passing_S_at_least_R": 46,
+      "mu": {
+        "denominator": 4096,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        27
+      ],
+      "passing_margin": {
+        "denominator": 8192,
+        "numerator": 483262919790552529349263165
+      },
+      "previous_margin": {
+        "denominator": 8192,
+        "numerator": -664205719593402673483343927
+      }
+    },
+    {
+      "K": 194,
+      "R": 13,
+      "admissible_auxiliaries_checked_at_threshold": 194,
+      "c": {
+        "denominator": 8192,
+        "numerator": 1594323
+      },
+      "ceiling_gap": {
+        "denominator": 8192,
+        "numerator": 3117
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 26121388032,
+        "numerator": 1577939
+      },
+      "least_passing_S_at_least_R": 48,
+      "mu": {
+        "denominator": 4096,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        27
+      ],
+      "passing_margin": {
+        "denominator": 16384,
+        "numerator": 62565700405760129288407624199
+      },
+      "previous_margin": {
+        "denominator": 16384,
+        "numerator": -5554154036168069435046494005
+      }
+    },
+    {
+      "K": 291,
+      "R": 14,
+      "admissible_auxiliaries_checked_at_threshold": 291,
+      "c": {
+        "denominator": 16384,
+        "numerator": 4782969
+      },
+      "ceiling_gap": {
+        "denominator": 16384,
+        "numerator": 1159
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 156728328192,
+        "numerator": 4750201
+      },
+      "least_passing_S_at_least_R": 49,
+      "mu": {
+        "denominator": 4096,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        27
+      ],
+      "passing_margin": {
+        "denominator": 32768,
+        "numerator": 246178653594783813221502267697
+      },
+      "previous_margin": {
+        "denominator": 32768,
+        "numerator": -129215548839776962508952945131
+      }
+    },
+    {
+      "K": 437,
+      "R": 15,
+      "admissible_auxiliaries_checked_at_threshold": 437,
+      "c": {
+        "denominator": 32768,
+        "numerator": 14348907
+      },
+      "ceiling_gap": {
+        "denominator": 32768,
+        "numerator": 3477
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 940369969152,
+        "numerator": 14283371
+      },
+      "least_passing_S_at_least_R": 53,
+      "mu": {
+        "denominator": 8192,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        327
+      ],
+      "passing_margin": {
+        "denominator": 65536,
+        "numerator": 92780328429466431051740474405619
+      },
+      "previous_margin": {
+        "denominator": 65536,
+        "numerator": -23159649466582310779945854816417
+      }
+    },
+    {
+      "K": 656,
+      "R": 16,
+      "admissible_auxiliaries_checked_at_threshold": 656,
+      "c": {
+        "denominator": 65536,
+        "numerator": 43046721
+      },
+      "ceiling_gap": {
+        "denominator": 65536,
+        "numerator": 10431
+      },
+      "largest_ceiling_correction_S_equals_R": {
+        "denominator": 5642219814912,
+        "numerator": 42915649
+      },
+      "least_passing_S_at_least_R": 54,
+      "mu": {
+        "denominator": 8192,
+        "numerator": 1
+      },
+      "mu_witnesses": [
+        327
+      ],
+      "passing_margin": {
+        "denominator": 131072,
+        "numerator": 185985848548344425899352314132749
+      },
+      "previous_margin": {
+        "denominator": 131072,
+        "numerator": -370696122028454160411090618001191
+      }
+    }
+  ]
+}

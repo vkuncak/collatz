@@ -1,0 +1,807 @@
+{
+  "cycle_bernoulli_checks": [
+    {
+      "B": 1,
+      "q": 1,
+      "ratio": "1"
+    },
+    {
+      "B": 1,
+      "q": 16,
+      "ratio": "6"
+    },
+    {
+      "B": 3,
+      "q": 568,
+      "ratio": "64"
+    },
+    {
+      "B": 17,
+      "q": 281,
+      "ratio": "13/2"
+    }
+  ],
+  "exact_floor_root_boundary_checks": 36,
+  "growth_envelope_checks": [
+    {
+      "distinct_nonterminal_prefixes_checked": 2,
+      "largest_cumulative_multiplier": "3/2",
+      "retained_target_prefixes_checked": 2,
+      "start": 3,
+      "stop": "one"
+    },
+    {
+      "distinct_nonterminal_prefixes_checked": 1,
+      "largest_cumulative_multiplier": "1",
+      "retained_target_prefixes_checked": 1,
+      "start": 5,
+      "stop": "one"
+    },
+    {
+      "distinct_nonterminal_prefixes_checked": 5,
+      "largest_cumulative_multiplier": "9/4",
+      "retained_target_prefixes_checked": 4,
+      "start": 7,
+      "stop": "one"
+    },
+    {
+      "distinct_nonterminal_prefixes_checked": 41,
+      "largest_cumulative_multiplier": "1853020188851841/17592186044416",
+      "retained_target_prefixes_checked": 37,
+      "start": 27,
+      "stop": "one"
+    },
+    {
+      "distinct_nonterminal_prefixes_checked": 39,
+      "largest_cumulative_multiplier": "205891132094649/2199023255552",
+      "retained_target_prefixes_checked": 35,
+      "start": 31,
+      "stop": "one"
+    },
+    {
+      "distinct_nonterminal_prefixes_checked": 62,
+      "largest_cumulative_multiplier": "16677181699666569/140737488355328",
+      "retained_target_prefixes_checked": 51,
+      "start": 703,
+      "stop": "one"
+    },
+    {
+      "distinct_nonterminal_prefixes_checked": 41,
+      "largest_cumulative_multiplier": "729/128",
+      "retained_target_prefixes_checked": 23,
+      "start": 927,
+      "stop": "one"
+    }
+  ],
+  "invalid_inputs_rejected": [
+    "even start",
+    "zero start",
+    "boolean start",
+    "zero lower boundary",
+    "lower boundary above initial multiplier",
+    "upper cap below initial multiplier",
+    "floating upper boundary",
+    "terminal retained target",
+    "negative radicand",
+    "zero root degree"
+  ],
+  "no_general_descent_claim": true,
+  "no_new_contiguous_verification_bound": true,
+  "no_previous_implementation_imports": true,
+  "polynomial_identity_coefficients": [
+    1,
+    17,
+    117,
+    405,
+    675,
+    243,
+    0,
+    0
+  ],
+  "retained_target_band_checks": [
+    {
+      "bounds": {
+        "B": 3,
+        "J": 48,
+        "T": 2,
+        "U": 3,
+        "q": 46
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 1,
+      "lower": "1/6",
+      "multiplier": "3/2",
+      "ratio": "6",
+      "retained_target": true,
+      "start": 3,
+      "state": 5,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 5,
+        "J": 948,
+        "T": 2,
+        "U": 5,
+        "q": 946
+      },
+      "event": "descent",
+      "first_one_index": 1,
+      "first_repeat": null,
+      "index": 1,
+      "lower": "1/64",
+      "multiplier": "3/16",
+      "ratio": "64",
+      "retained_target": true,
+      "start": 5,
+      "state": 1,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 5,
+        "J": 18,
+        "T": 2,
+        "U": 5,
+        "q": 16
+      },
+      "event": "descent",
+      "first_one_index": 1,
+      "first_repeat": null,
+      "index": 1,
+      "lower": "1/2",
+      "multiplier": "3/16",
+      "ratio": "2",
+      "retained_target": true,
+      "start": 5,
+      "state": 1,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 26,
+        "J": 402,
+        "T": 11,
+        "U": 26,
+        "q": 391
+      },
+      "event": "descent",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 4,
+      "lower": "1/2",
+      "multiplier": "81/128",
+      "ratio": "6",
+      "retained_target": true,
+      "start": 7,
+      "state": 5,
+      "upper": "3"
+    },
+    {
+      "bounds": {
+        "B": 143,
+        "J": 27088,
+        "T": 60,
+        "U": 143,
+        "q": 27028
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 6,
+      "lower": "1/16",
+      "multiplier": "729/128",
+      "ratio": "64",
+      "retained_target": true,
+      "start": 27,
+      "state": 161,
+      "upper": "4"
+    },
+    {
+      "bounds": {
+        "B": 757,
+        "J": 36335998097,
+        "T": 367,
+        "U": 757,
+        "q": 36335997730
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 16,
+      "lower": "1/1000000",
+      "multiplier": "43046721/2097152",
+      "ratio": "16000000",
+      "retained_target": true,
+      "start": 27,
+      "state": 593,
+      "upper": "16"
+    },
+    {
+      "bounds": {
+        "B": 378,
+        "J": 579650,
+        "T": 175,
+        "U": 378,
+        "q": 579475
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 12,
+      "lower": "1/64",
+      "multiplier": "531441/65536",
+      "ratio": "512",
+      "retained_target": true,
+      "start": 31,
+      "state": 263,
+      "upper": "8"
+    },
+    {
+      "bounds": {
+        "B": 45004,
+        "J": 69013285,
+        "T": 22152,
+        "U": 45004,
+        "q": 68991133
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 12,
+      "lower": "1/16",
+      "multiplier": "531441/16384",
+      "ratio": "512",
+      "retained_target": true,
+      "start": 703,
+      "state": 22841,
+      "upper": "32"
+    },
+    {
+      "bounds": {
+        "B": 14695131733,
+        "J": 44085395198963262170207,
+        "T": 7347565405,
+        "U": 14695131733,
+        "q": 44085395198955914604802
+      },
+      "event": "descent",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 23,
+      "lower": "1/1000000",
+      "multiplier": "94143178827/137438953472",
+      "ratio": "1000000000000",
+      "retained_target": true,
+      "start": 927,
+      "state": 637,
+      "upper": "1000000"
+    },
+    {
+      "bounds": {
+        "B": 691797,
+        "J": 828361375,
+        "T": 280365,
+        "U": 691797,
+        "q": 828081010
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 4,
+      "lower": "1/100",
+      "multiplier": "81/16",
+      "ratio": "400",
+      "retained_target": true,
+      "start": 131071,
+      "state": 663551,
+      "upper": "4"
+    }
+  ],
+  "retained_target_cap_event_checks": [
+    {
+      "bounds": {
+        "B": 3,
+        "T": 2,
+        "U": 3
+      },
+      "event": "upper_exit",
+      "index": 1,
+      "retained_target": true,
+      "start": 3,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 5,
+        "T": 2,
+        "U": 5
+      },
+      "event": "descent",
+      "index": 1,
+      "retained_target": true,
+      "start": 5,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 5,
+        "T": 2,
+        "U": 5
+      },
+      "event": "descent",
+      "index": 1,
+      "retained_target": true,
+      "start": 5,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 26,
+        "T": 11,
+        "U": 26
+      },
+      "event": "descent",
+      "index": 4,
+      "retained_target": true,
+      "start": 7,
+      "upper": "3"
+    },
+    {
+      "bounds": {
+        "B": 143,
+        "T": 60,
+        "U": 143
+      },
+      "event": "upper_exit",
+      "index": 6,
+      "retained_target": true,
+      "start": 27,
+      "upper": "4"
+    },
+    {
+      "bounds": {
+        "B": 757,
+        "T": 367,
+        "U": 757
+      },
+      "event": "upper_exit",
+      "index": 16,
+      "retained_target": true,
+      "start": 27,
+      "upper": "16"
+    },
+    {
+      "bounds": {
+        "B": 378,
+        "T": 175,
+        "U": 378
+      },
+      "event": "upper_exit",
+      "index": 12,
+      "retained_target": true,
+      "start": 31,
+      "upper": "8"
+    },
+    {
+      "bounds": {
+        "B": 45004,
+        "T": 22152,
+        "U": 45004
+      },
+      "event": "upper_exit",
+      "index": 12,
+      "retained_target": true,
+      "start": 703,
+      "upper": "32"
+    },
+    {
+      "bounds": {
+        "B": 14695131733,
+        "T": 7347565405,
+        "U": 14695131733
+      },
+      "event": "descent",
+      "index": 23,
+      "retained_target": true,
+      "start": 927,
+      "upper": "1000000"
+    },
+    {
+      "bounds": {
+        "B": 691797,
+        "T": 280365,
+        "U": 691797
+      },
+      "event": "upper_exit",
+      "index": 4,
+      "retained_target": true,
+      "start": 131071,
+      "upper": "4"
+    }
+  ],
+  "scope": "purposeful finite controls; universal theorems proved in NOTE.md",
+  "source_sha256": {
+    "NOTE.md": "ab1ad858e4676cf9537f15efc0d8d3aef92e55ff83d4ab5a6c7063e048510022",
+    "check_bands.py": "a9f6e6f779193e92101ccbced21032d14554d56391f430e60280e9ac1d6f3bed"
+  },
+  "status": "all exact checks passed",
+  "unconditional_band_checks": [
+    {
+      "bounds": {
+        "B": 1,
+        "J": 2,
+        "T": 1,
+        "q": 1
+      },
+      "event": "lower_exit",
+      "first_one_index": 0,
+      "first_repeat": [
+        0,
+        1
+      ],
+      "index": 1,
+      "lower": "1",
+      "multiplier": "3/4",
+      "ratio": "1",
+      "retained_target": false,
+      "start": 1,
+      "state": 1,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 2,
+        "J": 1197,
+        "T": 2,
+        "q": 1195
+      },
+      "event": "lower_exit",
+      "first_one_index": 0,
+      "first_repeat": [
+        0,
+        1
+      ],
+      "index": 17,
+      "lower": "1/100",
+      "multiplier": "129140163/17179869184",
+      "ratio": "200",
+      "retained_target": false,
+      "start": 1,
+      "state": 1,
+      "upper": "2"
+    },
+    {
+      "bounds": {
+        "B": 3,
+        "J": 48,
+        "T": 2,
+        "q": 46
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 1,
+      "lower": "1/6",
+      "multiplier": "3/2",
+      "ratio": "6",
+      "retained_target": false,
+      "start": 3,
+      "state": 5,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 6,
+        "J": 1139,
+        "T": 4,
+        "q": 1135
+      },
+      "event": "lower_exit",
+      "first_one_index": 1,
+      "first_repeat": [
+        1,
+        2
+      ],
+      "index": 10,
+      "lower": "1/64",
+      "multiplier": "59049/4194304",
+      "ratio": "64",
+      "retained_target": false,
+      "start": 5,
+      "state": 1,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 6,
+        "J": 23,
+        "T": 4,
+        "q": 19
+      },
+      "event": "lower_exit",
+      "first_one_index": 1,
+      "first_repeat": null,
+      "index": 1,
+      "lower": "1/2",
+      "multiplier": "3/16",
+      "ratio": "2",
+      "retained_target": false,
+      "start": 5,
+      "state": 1,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 33,
+        "J": 513,
+        "T": 17,
+        "q": 496
+      },
+      "event": "lower_exit",
+      "first_one_index": 5,
+      "first_repeat": null,
+      "index": 5,
+      "lower": "1/2",
+      "multiplier": "243/2048",
+      "ratio": "6",
+      "retained_target": false,
+      "start": 7,
+      "state": 1,
+      "upper": "3"
+    },
+    {
+      "bounds": {
+        "B": 239,
+        "J": 45292,
+        "T": 120,
+        "q": 45172
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 6,
+      "lower": "1/16",
+      "multiplier": "729/128",
+      "ratio": "64",
+      "retained_target": false,
+      "start": 27,
+      "state": 161,
+      "upper": "4"
+    },
+    {
+      "bounds": {
+        "B": 1265,
+        "J": 60719996839,
+        "T": 633,
+        "q": 60719996206
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 16,
+      "lower": "1/1000000",
+      "multiplier": "43046721/2097152",
+      "ratio": "16000000",
+      "retained_target": false,
+      "start": 27,
+      "state": 593,
+      "upper": "16"
+    },
+    {
+      "bounds": {
+        "B": 650,
+        "J": 996777,
+        "T": 326,
+        "q": 996451
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 12,
+      "lower": "1/64",
+      "multiplier": "531441/65536",
+      "ratio": "512",
+      "retained_target": false,
+      "start": 31,
+      "state": 263,
+      "upper": "8"
+    },
+    {
+      "bounds": {
+        "B": 145318,
+        "J": 222845155,
+        "T": 72660,
+        "q": 222772495
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 12,
+      "lower": "1/16",
+      "multiplier": "531441/16384",
+      "ratio": "512",
+      "retained_target": false,
+      "start": 703,
+      "state": 22841,
+      "upper": "32"
+    },
+    {
+      "bounds": {
+        "B": 50152164559,
+        "J": 150456493676874619588604,
+        "T": 25076082280,
+        "q": 150456493676849543506324
+      },
+      "event": "lower_exit",
+      "first_one_index": 41,
+      "first_repeat": [
+        41,
+        42
+      ],
+      "index": 65,
+      "lower": "1/1000000",
+      "multiplier": "10301051460877537453973547267843/10633823966279326983230456482242756608",
+      "ratio": "1000000000000",
+      "retained_target": false,
+      "start": 927,
+      "state": 1,
+      "upper": "1000000"
+    },
+    {
+      "bounds": {
+        "B": 6357317,
+        "J": 7612887109,
+        "T": 3178659,
+        "q": 7609708450
+      },
+      "event": "upper_exit",
+      "first_one_index": null,
+      "first_repeat": null,
+      "index": 4,
+      "lower": "1/100",
+      "multiplier": "81/16",
+      "ratio": "400",
+      "retained_target": false,
+      "start": 131071,
+      "state": 663551,
+      "upper": "4"
+    }
+  ],
+  "upper_cap_event_checks": [
+    {
+      "bounds": {
+        "B": 1,
+        "T": 1
+      },
+      "event": "one",
+      "index": 0,
+      "retained_target": false,
+      "start": 1,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 2,
+        "T": 2
+      },
+      "event": "one",
+      "index": 0,
+      "retained_target": false,
+      "start": 1,
+      "upper": "2"
+    },
+    {
+      "bounds": {
+        "B": 3,
+        "T": 2
+      },
+      "event": "upper_exit",
+      "index": 1,
+      "retained_target": false,
+      "start": 3,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 6,
+        "T": 4
+      },
+      "event": "one",
+      "index": 1,
+      "retained_target": false,
+      "start": 5,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 6,
+        "T": 4
+      },
+      "event": "one",
+      "index": 1,
+      "retained_target": false,
+      "start": 5,
+      "upper": "1"
+    },
+    {
+      "bounds": {
+        "B": 33,
+        "T": 17
+      },
+      "event": "one",
+      "index": 5,
+      "retained_target": false,
+      "start": 7,
+      "upper": "3"
+    },
+    {
+      "bounds": {
+        "B": 239,
+        "T": 120
+      },
+      "event": "upper_exit",
+      "index": 6,
+      "retained_target": false,
+      "start": 27,
+      "upper": "4"
+    },
+    {
+      "bounds": {
+        "B": 1265,
+        "T": 633
+      },
+      "event": "upper_exit",
+      "index": 16,
+      "retained_target": false,
+      "start": 27,
+      "upper": "16"
+    },
+    {
+      "bounds": {
+        "B": 650,
+        "T": 326
+      },
+      "event": "upper_exit",
+      "index": 12,
+      "retained_target": false,
+      "start": 31,
+      "upper": "8"
+    },
+    {
+      "bounds": {
+        "B": 145318,
+        "T": 72660
+      },
+      "event": "upper_exit",
+      "index": 12,
+      "retained_target": false,
+      "start": 703,
+      "upper": "32"
+    },
+    {
+      "bounds": {
+        "B": 50152164559,
+        "T": 25076082280
+      },
+      "event": "one",
+      "index": 41,
+      "retained_target": false,
+      "start": 927,
+      "upper": "1000000"
+    },
+    {
+      "bounds": {
+        "B": 6357317,
+        "T": 3178659
+      },
+      "event": "upper_exit",
+      "index": 4,
+      "retained_target": false,
+      "start": 131071,
+      "upper": "4"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "date": "2026-12-06",
+  "baseline": "0a26e0951d5f428eea06b09563b333f4b0f678c8",
+  "review_kind": "mathematical cross-review by collaborating agents and root integration review; not external peer review or Lean formalization",
+  "components": [
+    {
+      "component": "generator",
+      "reviewers": [
+        "root",
+        "families_and_density"
+      ],
+      "claims_checked": [
+        "exact complete inverse decision for one odd run",
+        "strict slope necessity from integer endpoints",
+        "complete finite cutoff and least-source choice",
+        "natural density of the infinite target union with controlled rounding error",
+        "separate lower-density bound for uncovered Mersenne exponents"
+      ],
+      "scope_checks": [
+        "b=0 is an interrupted odd-run prefix, not a complete maximal phase",
+        "density denominators count all positive positions",
+        "no natural-density existence claim for the exponent union"
+      ]
+    },
+    {
+      "component": "centers",
+      "reviewers": [
+        "root",
+        "hierarchy_and_phases"
+      ],
+      "claims_checked": [
+        "new symbolic Mersenne, defect-five, defect-seventeen and reset guards",
+        "comparison against original input at every common checkpoint",
+        "all 438 old residual classes admit a strictly finer removable lift",
+        "explicit infinite residual excludes every one-phase smaller predecessor",
+        "complete first successor phase remains above the original residual input"
+      ],
+      "scope_checks": [
+        "no full old residual class is claimed removed",
+        "smaller obligations still need convergence by induction",
+        "least nonterminating input and minimum on a nontrivial cycle are distinct"
+      ]
+    },
+    {
+      "component": "ancestry",
+      "reviewers": [
+        "root",
+        "families_and_density",
+        "rewriting_barriers"
+      ],
+      "claims_checked": [
+        "wordwise lift to one preserves actual parity modulo 2^k",
+        "nonpositive auxiliary input cannot reach one",
+        "arbitrary inverse words require more than v3(N-1) odd steps",
+        "finite first-hit certificates imply the stated strengthened depth inequality",
+        "R=16, mu=1/8192 and S>=54 imply at least S+17 odd steps"
+      ],
+      "scope_checks": [
+        "oddness of N and S>=R retained in the strengthened theorem",
+        "all small first-hit paths are explicit finite proof dependencies",
+        "threshold is first satisfying a sufficient test, not optimal inverse depth",
+        "restrictions concern direct ancestry, not automatic bounds on later mergers"
+      ]
+    },
+    {
+      "component": "offset",
+      "reviewers": [
+        "root",
+        "rewriting_barriers"
+      ],
+      "claims_checked": [
+        "ordered exclusion of multiples of three after the first odd step",
+        "positive ninth-power polynomial and telescoping grid bound",
+        "exact filtered product always improves the unfiltered product",
+        "global and retained-target running-maximum inequalities",
+        "comparison product exponent 1/9 is optimal under only its stated spacing assumptions"
+      ],
+      "scope_checks": [
+        "odd input states must be distinct; endpoint may repeat",
+        "closed ninth-power estimate need not dominate the sixth-power estimate for every small parameter",
+        "growth bound concerns running maxima, not each individual multiplier",
+        "comparison-product optimality does not establish actual-orbit optimality"
+      ]
+    },
+    {
+      "component": "bands",
+      "reviewers": [
+        "root",
+        "families_and_density"
+      ],
+      "claims_checked": [
+        "every fixed positive multiplier band has an independent exit bound",
+        "integer root bounds and distinct-state envelope",
+        "hypothetical positive periodic tails also exit the lower boundary",
+        "eventual periodicity iff bounded cumulative multipliers iff cumulative multipliers tend to zero"
+      ],
+      "scope_checks": [
+        "unrestricted arithmetic at one separated from stopped execution",
+        "band exit need not be downward or an original-target crossing",
+        "nontrivial positive cycles remain unexcluded"
+      ]
+    },
+    {
+      "component": "generator/forward_window",
+      "reviewers": [
+        "root",
+        "hierarchy_and_phases",
+        "families_and_density"
+      ],
+      "claims_checked": [
+        "shared odd prefix forces a>P and residual expanding slope",
+        "ternary order forces 2*3^(P-1) to divide b",
+        "positivity and original-input comparison give a<=L-1",
+        "necessary O(log L) checkpoint window and complete valuation scan",
+        "fewer than 9L/20 integer candidate tests",
+        "exact necessary P=1,...,r window for L=2*3^r+1"
+      ],
+      "independent_finite_review": {
+        "inputs": 8,
+        "candidate_pairs_recomputed": 8606,
+        "source_comparison": "direct m<n with exact power cutoff, independent of implementation cutoff",
+        "smaller_mergers": 0,
+        "positive_control": {
+          "L": 53,
+          "P": 1,
+          "a": 5,
+          "b": 2
+        }
+      },
+      "scope_checks": [
+        "eight empty scans are finite results, not a theorem for every r",
+        "all initial odd checkpoints covered for those eight inputs",
+        "later checkpoints and paths with several odd runs remain outside this template",
+        "candidate count is not a unit-cost bit-complexity statement"
+      ]
+    }
+  ],
+  "independent_executable_verification": "independent_verification.json",
+  "historical_components_modified": false,
+  "new_lean_declarations": 0,
+  "historical_lean_replay_performed": false,
+  "universal_coverage_proved": false,
+  "new_contiguous_verification_interval": false,
+  "literature_novelty_claimed": false
+}

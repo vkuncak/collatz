@@ -1,0 +1,230 @@
+\section{Exact affine descent and compositional guards}
+\label{cert:section}
+
+\subsection{Parity cylinders and the exact endpoint test}
+
+For a binary word $w$ of length $k$, let $s(w)$ count its $1$'s.
+Define the nonnegative offset $\beta(w)$ by scanning chronologically,
+starting with $(k,s,\beta)=(0,0,0)$ and applying
+\[
+ (k,s,\beta)\mapsto(k+1,s,\beta)\quad\text{for }0,
+ \qquad
+ (k,s,\beta)\mapsto(k+1,s+1,3\beta+2^k)\quad\text{for }1.
+\]
+
+\begin{lemma}[Unique parity cylinder]\label{cert:parity}
+For every word $w$ of length $k$, exactly one residue $r_w$ modulo
+$2^k$ realizes $w$ as the first $k$ parities.  On that residue,
+\begin{equation}
+ \C^k(n)=F_w(n)=\frac{3^{s(w)}n+\beta(w)}{2^k}.
+ \label{cert:affine}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The empty word has the unique residue modulo $1$.  At length $k$, the
+two lifts of a valid residue modulo $2^{k+1}$ differ by $2^k$, so their
+$k$th affine values differ by the odd integer $3^s$.  Exactly one lift
+has the desired next parity.  Applying that branch gives the stated
+recurrence for the offset.  Induction proves all assertions.  One can
+use positive representatives at every step; a residue equal to zero
+does not require a zero input to the stopped map.
+\end{proof}
+
+A guarded cylinder has depth $\ell$, normalized residue $r$, lower
+bound $L\ge2$, and domain
+\[
+ G(\ell,r,L)=\{n\in\Pos:n\equiv r\pmod{2^\ell},\ n\ge L\}.
+\]
+Let $m$ be its \emph{least} member.  A certificate records these data,
+a nonempty word of length $k\le\ell$, and its recomputed affine data.
+The checker verifies parity compatibility, the least representative,
+and the two strict conditions
+\begin{equation}
+ \Delta=2^k-3^s>0,\qquad \Delta m>\beta.
+ \label{cert:inequality}
+\end{equation}
+Checking the least member is necessary: an arbitrary larger sample
+could omit a failing initial point of the claimed class.
+
+\begin{theorem}[Soundness and pointwise completeness]
+\label{cert:sound-complete}
+An accepted certificate proves $\C^k(n)<n$ for every member of its
+guarded cylinder.  Conversely, for a fixed $n>1$, such a certificate
+containing $n$ exists if and only if $n$ has a finite first descent.
+\end{theorem}
+\begin{proof}
+For soundness, $n\ge m$ and \eqref{cert:inequality} imply
+$\Delta n\ge\Delta m>\beta$; substitute
+\eqref{cert:affine}.  Conversely, a supplied witness
+$\C^k(n)<n$ yields $\Delta n>\beta\ge0$ and hence $\Delta>0$.
+Take its parity word and choose $\ell\ge k$ with $2^\ell>n$.
+The cylinder of residue $n$ modulo $2^\ell$, with lower bound $2$,
+then has least member exactly $n$, so both checks pass.  This
+construction uses a given finite witness; it does not establish a
+witness for every input.
+\end{proof}
+
+If the unrestricted identity visits $1$ before its final point, the
+stopped execution has already settled the original obligation.
+Where a parser claims to consume its \emph{entire} word as actual
+stopped execution, it additionally excludes such an earlier visit.
+\source{collatz_ordinal/arithmetic/RESULTS.md}
+
+\subsection{Composition retains the initial target}
+
+Suppose consecutive guarded blocks have maps
+\[
+ F(n)=\frac{An+b}{2^k},\qquad G(y)=\frac{My+c}{2^j}.
+\]
+Their composition is
+\begin{equation}
+ G(F(n))=\frac{MAn+Mb+2^kc}{2^{k+j}}.
+ \label{cert:compose}
+\end{equation}
+For blocks numbered $1,\ldots,r$, this gives total length $K=\sum k_j$,
+total odd count $S=\sum s_j$, and offset
+\begin{equation}
+ \beta_{\rm total}=\sum_{j=1}^r b_j\,
+  2^{\sum_{i<j}k_i}3^{\sum_{i>j}s_i}.
+ \label{cert:total-offset}
+\end{equation}
+After checking compatibility of the complete word, the endpoint test
+is $(2^K-3^S)n>\beta_{\rm total}$ in the \emph{original} variable.
+No assumption that the individual blocks contract is required.
+
+Two short controls exhibit separate failure modes.  Starting from $7$,
+the prefix $1110$ ends at $13$.  The local certificate $10$ sends $13$
+to $10$, which is smaller than $13$ but remains above the initial $7$.
+The composite map is $(81n+73)/64$ and does not close the target.
+Appending one even step gives $(81n+73)/128$ and does close it.
+Separately, the word $11101001$ contracts in slope but sends $7$ to
+$8$:
+\[
+ F(n)=\frac{243n+347}{256},\qquad
+ (256-243)7-347=-256.
+\]
+Contraction of the slope alone therefore cannot replace the strict
+endpoint test, even on a positive integer satisfying every parity bit.
+\source{collatz_ordinal/transport/RESULTS.md}
+
+\subsection{Exact symbolic pullback of all source guards}
+
+Let $P$ be a length-$k$ prefix with map $(An+b)/2^k$, $A=3^s$.
+Suppose the next source is available exactly when its input $y$ obeys
+$y\equiv r\pmod{2^m}$ and $y\ge u$.  Its preimage, including the
+parity prefix, is
+\begin{equation}
+ \begin{split}
+ n&\equiv A^{-1}(2^kr-b)\pmod{2^{k+m}},\\
+ n&\ge\max\left(1,\left\lceil\frac{2^ku-b}{A}\right\rceil\right).
+ \end{split}
+ \label{cert:pullback}
+\end{equation}
+The inverse exists because $A$ is odd.  To justify parity as well as
+integrality, reduce the congruence modulo $2^k$: its unique solution
+equals the valid parity residue from Lemma~\ref{cert:parity}.
+Dividing the congruence by $2^k$ then supplies the endpoint residue.
+The lower inequality is equivalent to $F_P(n)\ge u$ because the
+slope is positive.  Each implication reverses, proving exactness.
+
+Two dyadic guards either disagree modulo the smaller modulus and have
+empty intersection, or combine into the finer residue with the larger
+lower cutoff.  Pulling each source through the \emph{whole accumulated
+prefix} and intersecting the results preserves the full path's
+conditions in the original variable.  If only a prefix of a source
+word is used, its original source guard is retained; shorter
+consumption alone does not justify weaker hypotheses.
+
+Once the full accumulated map is $(A'n+b')/2^K$, the exact strict
+threshold is
+\begin{equation}
+ n\ge\left\lfloor\frac{b'}{2^K-A'}\right\rfloor+1,
+ \qquad 2^K>A'.
+ \label{cert:cutoff}
+\end{equation}
+The compiler may refine a class by this cutoff, but it checks that a
+specifically requested input remains in the result.  For example,
+$11101001$ has cutoff $27$ and parity residue $7$ modulo $256$;
+its first admitted member is $263$.  This is a valid infinite class
+and is not a certificate for the excluded input $7$.
+
+The compiler preserves a sound proof path.  It does not assert that
+a deterministic selector follows the same priority choices at every
+member of the compiled class.  Exact hierarchy tiers require the
+additional exclusion analysis supplied later.
+\source{collatz_ordinal/recursive_dependencies/REPORT.md}
+
+\subsection{Uniform examples and a recursive tail grammar}
+
+For $h\ge2$, define
+\[
+ q_h=\min\{q\ge1:2^q(2^h-1)>3^h-1\},\qquad
+ r_h=(3^h)^{-1}\pmod{2^{q_h}},\quad 1\le r_h<2^{q_h}.
+\]
+The inequality holds at $q=h$, so this definition is independently
+total with $1\le q_h\le h$.  Every positive input
+\[
+ n\equiv2^hr_h-1\pmod{2^{h+q_h}}
+\]
+has $h$ odd steps followed by at least $q_h$ even steps, and
+\begin{equation}
+ \C^{h+q_h}(n)=\frac{3^hn+(3^h-2^h)}{2^{h+q_h}}<n.
+ \label{cert:long-odd}
+\end{equation}
+Indeed, write $n=2^ha-1$ with positive odd $a\equiv r_h$ modulo
+$2^{q_h}$.  The odd steps reach $3^ha-1$, which is divisible by
+$2^{q_h}$.  With $\delta=2^{h+q_h}-3^h$, the defining inequality gives
+$\delta>2^{q_h}-1$; since $a\ge1$, this proves the final strict
+descent.  Admissibility at $q=h$ follows from
+$4^h-3^h\ge4^{h-1}\ge2^h>2^h-1$.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$h$&$q_h$&Residue class&Certified steps\\
+\midrule
+2&2&$3\pmod{16}$&4\\
+3&2&$23\pmod{32}$&5\\
+4&3&$15\pmod{128}$&7\\
+5&3&$95\pmod{256}$&8\\
+6&4&$575\pmod{1024}$&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are symbolic classes with unbounded possible odd-run length,
+not the output of an unbounded orbit search.
+\source{collatz_ordinal/arithmetic/RESULTS.md}
+
+A simple recursive source grammar is obtained from
+$y=1+4^tb$, where $t\ge0$ and $b$ is positive odd.  For $t>0$, the
+source $10$ applies and sends
+\[
+ 1+4^tb\longmapsto1+4^{t-1}(3b).
+\]
+The input-derived parameter drops by one.  At $t=0$ the source $0$
+applies.  Thus
+\begin{equation}
+ L_t=(10)^t0,\qquad
+ F_{L_t}(y)=\frac{1+3^tb}{2}<y,
+ \qquad y\equiv1+4^t\pmod{2\cdot4^t}.
+ \label{cert:tail-grammar}
+\end{equation}
+The least positive class member is $1+4^t$, including $2$ at $t=0$.
+Recognizing $t=\vTwo(y-1)/2$ requires an even valuation and $y>1$;
+outside this grammar the selector reports a gap or tries a separate
+source.  The parameter is not a guessed upper bound on total stopping
+time.
+
+If a fixed prefix $P$ and a checked seed $n_0$ with $F_P(n_0)>1$
+yield a contracting descent via $P L_{t_0}$, then all tails $P L_t$ with $t\ge t_0$ give
+guarded classes above $n_0$.  The rational endpoint
+\[
+ z_t(n)=\frac{1+(3/4)^t(F_P(n)-1)}2
+\]
+decreases in $t$ whenever $F_P(n)>1$.  The original seed test and
+the contracting slope extend to every $n\ge n_0$, and
+\eqref{cert:pullback} separately supplies the parity and lower
+guards.  This lifting fact constructs infinite classes.  By itself it
+does not show that all appended calls are necessary before the target
+is crossed; the later separation families address that stronger claim.
+\source{collatz_ordinal/recursive_dependencies/REPORT.md}

@@ -1,0 +1,169 @@
+\section{Ordinal calibration: the basin and artificial copying}
+\label{cal:section}
+
+Before assigning ordinals to certificate construction, it is useful to
+calibrate what intrinsic rank measures.  For parent-to-child transitions,
+the rank equation is
+\[
+ \rho(v)=\sup\{\rho(w)+1:v\longrightarrow w\},\qquad
+ \sup\varnothing=0.
+\]
+The height of a graph is \(\sup_v(\rho(v)+1)\).  These quantities
+depend on the carrier and transition relation.  Expanding a computation
+with additional copying choices can change them without changing any
+underlying arithmetic fact.
+
+\subsection{Exact rank on the stopped ordinary Collatz basin}
+
+In this subsection use the \emph{ordinary} map
+\[
+ T(n)=\begin{cases}
+ n/2,&n\text{ even},\\
+ 3n+1,&n\text{ odd}.
+ \end{cases}
+\]
+Its odd branch differs from the shortcut map \(\C\).  Define the
+terminating basin and least ordinary hitting time by
+\[
+ B_T=\{n\in\Pos:\exists k\in\N,\ T^k(n)=1\},\qquad
+ \tau(n)=\min\{k\in\N:T^k(n)=1\}\quad(n\in B_T).
+\]
+The stopped relation on this carrier has the single outgoing edge
+\(n\to T(n)\) for \(n\ne1\), and none at one.
+
+\begin{proposition}[Exact basin rank]
+\label{cal:basin}
+The stopped ordinary relation on \(B_T\) is well founded, its intrinsic
+rank is exactly \(\tau\), and its height is \(\omega\).
+\end{proposition}
+\begin{proof}
+For \(n\in B_T\setminus\{1\}\), the successor stays in \(B_T\) and
+\(\tau(n)=\tau(T(n))+1\), while \(\tau(1)=0\).
+These equations prove well-foundedness and the full rank equation by
+induction on \(\tau(n)\).  All ranks are finite, and
+\(\tau(2^k)=k\) for every \(k\in\N\), so they are unbounded in
+\(\omega\).
+\end{proof}
+
+This is unconditional \emph{on the specified basin}.  It neither proves
+\(B_T=\Pos\) nor supplies an independently justified global stopping
+procedure.  The times count ordinary steps, not shortcut steps.
+Cycle 2 proves the result internally: its set-coded hitting-time graph
+equals the upstream \texttt{wellFoundedRank}, and
+\texttt{ordinaryBasinHeight\_eq\_omega} has no universal convergence
+hypothesis.  The noncomputable definition selecting a least hit has a
+default value outside the basin; the rank theorem never extends its
+carrier using that default.
+\source{collatz_ordinal/formal_cycle2/FORMAL_RESULTS_CYCLE2.md}
+
+More generally, every state of a finitely branching well-founded relation
+has a natural intrinsic rank.  Well-founded induction gives natural
+ranks to its finitely many children, whose maximum plus one is again
+natural; a leaf has rank zero.  Global height can still be \(\omega\)
+when finite ranks are unbounded.  A larger ordinal interpretation may
+help prove well-foundedness, but its range need not be the intrinsic
+rank range.  Neither quantity alone determines proof-theoretic strength.
+
+\subsection{Exact ranks introduced by finite multiset copying}
+
+Consider an independent countdown system.  A state \(M\) is a finite
+multiset of natural labels.  One move erases an occurrence of zero, or
+replaces one occurrence of \(k>0\) by an arbitrary finite number of
+occurrences of \(k-1\), including none.  If \(m_k\) is the multiplicity
+of \(k\), define the Cantor polynomial
+\[
+ P(M)=\omega^K m_K+\cdots+\omega m_1+m_0,
+ \qquad P(\varnothing)=0.
+\]
+
+\begin{proposition}[Unbounded finite copying]
+\label{cal:copying}
+The countdown-copying system has exact intrinsic rank \(P(M)\).
+A new root with a transition to every finite multiset has rank
+\(\omega^\omega\).
+\end{proposition}
+\begin{proof}
+Every move lowers the highest changed coefficient, so \(P\) strictly
+decreases.  For exactness, induct on \(P\).  Every child rank plus one
+is at most \(P\).  If \(m_0>0\), erasing one zero attains its immediate
+predecessor.  Otherwise, let \(k>0\) be the least occupied label and
+write \(P=A+\omega^k m_k\), where \(A\) uses larger exponents.
+Replacing one such occurrence by \(t\) copies gives rank
+\[
+ A+\omega^k(m_k-1)+\omega^{k-1}t.
+\]
+The supremum of these child ranks plus one, over \(t\in\N\), equals
+\(P\), including when \(k=1\).  The empty multiset is a leaf.
+Every ordinal below \(\omega^\omega\) is a finite Cantor polynomial
+of this form; hence the additional root has rank
+\(\sup_M(P(M)+1)=\omega^\omega\).
+\end{proof}
+
+On multisets of elements of \(B_T\), one may replace the countdown
+label by \(\tau(n)\): erase an occurrence of one, or replace
+\(n\ne1\) by finitely many copies of \(T(n)\).  The same proof gives
+rank \(\sum_k\omega^k m_k\) in descending exponent order, where
+\(m_k\) counts entries with hitting time \(k\).  Powers of two realize
+every label.  An occurrence of one now takes one erasure step; it is
+not the leaf of the original stopped arithmetic relation.
+
+If this expanded system is instead placed on \emph{all} positive
+integers, its well-foundedness is equivalent to Collatz termination.
+Convergence supplies the rank above.  A nonterminating trajectory
+supplies an infinite branch by always choosing one replacement copy.
+Thus the expansion packages the missing coverage problem rather than
+resolving it.
+
+\begin{proposition}[Fixed copy cap]
+\label{cal:copy-cap}
+Restrict every replacement to at most a fixed \(c\in\N\) copies.
+Define
+\[
+ w_0=1,\qquad w_{k+1}=1+cw_k,
+ \qquad W(M)=\sum_{k\ge0}m_k w_k.
+\]
+Then \(W(M)\) is the exact natural intrinsic rank of each multiset
+state.  Here \(w_k=1\) for \(c=0\), \(w_k=k+1\) for \(c=1\),
+and \(w_k=(c^{k+1}-1)/(c-1)\) for \(c\ge2\).
+\end{proposition}
+\begin{proof}
+Erasure of zero lowers \(W\) by one.  Replacing \(k>0\) by
+\(t\le c\) copies lowers it by
+\(w_k-tw_{k-1}\ge1\), with equality for \(t=c\).
+Every nonempty state therefore has a child of rank one less, and
+iterating these choices attains a path of length \(W\).  All other
+paths have length at most \(W\), proving the rank equation and
+minimality.
+\end{proof}
+
+The cap theorem concerns multiset states.  A separate root permitted to
+choose any finite initial multiset would have rank \(\omega\), because
+arbitrarily many zero occurrences give unbounded natural ranks.  These
+copying theorems are paper proofs with executable checks, not internal
+Lean theorems in the recorded development.  In particular,
+\(\omega^\omega\) is the rank of the specified artificial choice root,
+not a necessary ordinal for ordinary Collatz trajectories.
+\source{collatz_ordinal/ordinals/RESULTS.md}
+
+\subsection{The conditional checkpoint-transfer interface}
+
+The earlier formal development also states exactly what a global ordinal
+certificate would need.  Let \(H\) be the ordinary or shortcut map,
+\(K\) a checkpoint set, and \(\rho:K\to\alpha\) a total function
+graph into an ordinal.  Suppose every positive input reaches one or
+some checkpoint in finitely many steps.  Suppose also that every
+checkpoint reaches one, or reaches a checkpoint of smaller \(\rho\)
+after a \emph{positive} finite number of steps.  Then every positive
+input reaches one: well-founded induction on \(\rho\) proves
+termination from each checkpoint, and finite coverage transfers this
+to every input.
+
+The internal theorem \texttt{checkpoint\_transfer\_from\_ordinal}
+proves this implication with all three premises visible: a total rank
+graph, universal finite coverage, and universal finite progress.
+The basin and checkpoint theorems use internal finite ordinals under
+the explicit \texttt{[ConLeche.SetTheory V]} hypothesis and the
+documented upstream bootstrap.  They neither choose a universally
+covering \(K\) nor discharge the progress premise for a proposed global
+Collatz certificate.
+\source{collatz_ordinal/formal_cycle2/FORMAL_RESULTS_CYCLE2.md}

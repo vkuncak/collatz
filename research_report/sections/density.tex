@@ -1,0 +1,347 @@
+\section{Natural densities of certified subsets}
+\label{dens:section}
+
+The counting results quantify specified accepted families.  They count
+symbolic parity classes with exact integer arithmetic, rather than
+sampling starting values or trajectories.  If a named set $U$ lies in a
+new public gain $G$, its natural density supplies
+$\underline d(G)\ge d(U)$.  This does not assert that $d(G)$ exists,
+nor that $G$ equals $U$.  The distinction is particularly relevant to
+the adaptive and connector selectors, whose full accepted densities
+have not been determined.
+
+\subsection{Canonical tails and infinitely many cutoff exceptions}
+\label{dens:canonical-lemma}
+
+For a fixed structural phase group $g$, let $q_0(g)$ be the least
+permitted final-tail length making the full slope strictly less than
+one.  Let $C_g$ be its parity cylinder, of depth $K_g$, and let $U_g$
+be the union of all accepted exact-cutoff classes in that group.
+Longer tails extend the chronological word and therefore have nested
+\emph{parity cylinders}.  Shorter tails have noncontracting slope and
+positive offset.  If $L_g$ is the canonical affine cutoff, then
+\begin{equation}
+ C_g\cap[L_g,\infty)\subseteq U_g\subseteq C_g.
+ \label{dens:canonical-sandwich}
+\end{equation}
+The accepted sets for different tail lengths need not themselves be
+nested: a longer tail can recover inputs below the canonical cutoff.
+Equation~\eqref{dens:canonical-sandwich} gives only a finite exception
+set per group.  Its infinite union requires a separate argument.
+
+\begin{lemma}[A uniform prefix cover]
+\label{dens:prefix-cover}
+Suppose the canonical cylinders are pairwise disjoint.  Suppose also
+that there are increasing finite sets of groups $F_k$ and finite unions
+of residue classes $V_k$ such that every $C_g$ with $g\notin F_k$ is
+contained in $V_k$, and $d(V_k)\to0$.  Then the actual named union
+$U=\bigcup_g U_g$ has natural density
+\begin{equation}
+ d(U)=\sum_g 2^{-K_g}.
+ \label{dens:canonical-sum}
+\end{equation}
+Moreover $\bigcup_g(C_g\setminus U_g)$ has upper natural density zero.
+\end{lemma}
+
+\begin{proof}
+Finite unions of disjoint cylinders have density equal to their weight
+sum.  All groups omitted from $F_k$ lie in $V_k$, bounding their upper
+natural density by $d(V_k)$.  This proves existence and the stated sum
+for $\bigcup C_g$.  Within $F_k$, the exceptions in
+\eqref{dens:canonical-sandwich} form a finite set.  Every other exception
+lies in $V_k$.  Their union therefore has upper density at most $d(V_k)$
+for every $k$, which tends to zero.
+\end{proof}
+
+Two elementary covers suffice here.  A length-$k$ word avoiding $00$
+has at most three choices for each disjoint pair of bits, so the union
+of all such parity cylinders has density at most
+\begin{equation}
+ (3/4)^{\lfloor k/2\rfloor}.
+ \label{dens:no-double-zero}
+\end{equation}
+For words with at most one overlapping occurrence of $00$, put
+$p=\lfloor k/2\rfloor$.  At most one disjoint pair can equal $00$,
+giving the bound
+\begin{equation}
+ (3^p+p3^{p-1})/4^p
+   =\left(1+\frac p3\right)(3/4)^p.
+ \label{dens:one-double-zero}
+\end{equation}
+These are finite residue covers on the positive integers; no
+probabilistic independence assumption about an orbit is being made.
+
+\subsection{Terminal ladders and phase-delimited bursts}
+\label{dens:bursts}
+
+For the named pure-burst subclass of Theorem~\ref{fam:multi-exact}, let
+$S$ be the total expanding-phase odd-step count, $M$ its phase count,
+and $R$ its burst count.  Necessarily $M\ge R$ and $S\ge2M+R$.
+Choosing the $R-1$ cuts between phases and distributing the excess
+above the minimum run lengths gives
+\begin{equation}
+ N(S,M,R)=\binom{M-1}{R-1}
+             \binom{S-M-R-1}{M-1}.
+ \label{dens:burst-compositions}
+\end{equation}
+The canonical tail is the least $q\ge4$ with
+\begin{equation}
+ 3^{S+R-1+q}<2^{S+M+2(R-1)+2q},
+ \qquad K_0=S+M+2(R-1)+2q.
+ \label{dens:burst-canonical}
+\end{equation}
+It satisfies $q_0\le2S$, since the slope at $q=2S$ is
+$2^{-M}(27/32)^S(3/4)^{R-1}<1$.  Thus its computation is a finite
+integer comparison, independent of any successful hierarchy search.
+
+The alternating delimiters distinguish successive lists: a proper tail
+has one pair followed by a run of at least two, while the final tail
+has at least four pairs.  Distinct groups, including those with
+different $R$, therefore have prefix-incomparable canonical words.
+They all avoid $00$, so Lemma~\ref{dens:prefix-cover} applies using
+\eqref{dens:no-double-zero}.  For a phase floor $M_0$ the density is
+\begin{equation}
+ D^{\mathrm{pure}}_{R,M_0}
+ =\sum_{S\ge3R}
+   \sum_{M=\max(R,M_0)}^{\lfloor(S-R)/2\rfloor}
+       N(S,M,R)2^{-K_0(S,M,R)}.
+ \label{dens:burst-density}
+\end{equation}
+An empty range contributes zero.  The case $R=1$ recovers the terminal
+ladder count $\binom{S-M-2}{M-1}$ and exact tier $M$.
+
+For rigorous remainder control, the contraction comparison
+$3^{12}>2^{19}$ gives
+$5q>7S-12M-5(R-1)\ge S+R+5$.  For omitted $S>L$ and
+$R\ge R_0$, put
+\[
+ Q_{L,R_0}=\max\left(4,
+       \left\lfloor\frac{L+R_0+6}{5}\right\rfloor+1\right).
+\]
+The generating function for a phase list with its last run at least
+three is
+\[
+ F(z)=\frac{z^3}{16(1-z/2-z^2/8)},\qquad F(4/3)=4/3.
+\]
+The $R-1$ proper tails contribute $4^{-(R-1)}$.
+For $R_0\le R\le R_1$, the exact prefix moment at $4/3$ is
+$J=6/3^{R_0}-6/3^{R_1+1}$; for unbounded $R_1$ it is $6/3^{R_0}$.
+Nonnegative coefficients give
+\begin{equation}
+ 0\le D-D^{S\le L}
+   \le J(3/4)^{L+1}4^{-Q_{L,R_0}}.
+ \label{dens:pure-remainder}
+\end{equation}
+Ignoring a phase floor only enlarges this bound.  Thus the infinite
+sum over $R\ge4$, used for the adaptive gain, has both a density proof
+and an exact numerical enclosure.
+
+\source{collatz_ordinal/terminal_ladders/DENSITY.md}
+\source{collatz_ordinal/multi_burst_density/DENSITY.md}
+
+\subsection{The two-sided connector family}
+\label{dens:bridge}
+
+For \eqref{fam:two-sided-bridge}, let $m=t+u+1$ count regular phases,
+including the terminal $P_h$ but excluding the fixed bridge $A$, and
+let $S$ be their total odd-step count.  Then $S\ge2m+1$.
+There are $m$ choices for the split around $A$, giving
+\begin{equation}
+ N_{11}(S,m)=m\binom{S-m-2}{m-1}.
+ \label{dens:connector-composition}
+\end{equation}
+Define $q_{11}(S,m)$ as the least $q\ge4$ with
+$3^{S+6+q}<2^{S+m+9+2q}$.  It satisfies $q_{11}\le2S$.
+For $m\ge m_0$ the density is
+\begin{equation}
+ D^{11}_{m_0}=
+ \sum_{S\ge3}\sum_{m=m_0}^{\lfloor(S-1)/2\rfloor}
+ N_{11}(S,m)2^{-S-m-9-2q_{11}(S,m)}.
+ \label{dens:connector-density}
+\end{equation}
+The exact tier is $m+1$, so $m_0=3$ specifies the strict new public
+subset.  The unique $00$ locates $A$; its preceding one-odd-run
+delimiter and the final four pairs distinguish it from regular phases.
+Distinct groups have disjoint cylinders.  Every word has exactly one
+$00$, so \eqref{dens:one-double-zero} proves density existence and
+controls all cutoff exceptions.  The earlier zero-occurrence cover
+would not apply unchanged.
+
+For the exact tail bound use
+\[
+ P(z)=\frac{z^2}{8(1-z/2)},\qquad
+ H(z)=\frac{z^3}{16(1-z/2)},\qquad
+ P(4/3)=2/3,\quad H(4/3)=4/9.
+\]
+The bridge has weight $2^{-9}$.  With $r=m_0-1$, the prefix moment is
+\[
+ J^{11}_{m_0}
+ =2^{-9}H(4/3)\sum_{p\ge r}(p+1)(2/3)^p
+ =\frac{r+3}{384}(2/3)^r.
+\]
+Contraction gives $5q>S+12$.  Consequently, with
+$Q^{11}_L=\max(4,\lfloor(L+13)/5\rfloor+1)$,
+\begin{equation}
+ 0\le D^{11}_{m_0}-(D^{11}_{m_0})^{S\le L}
+ \le J^{11}_{m_0}(3/4)^{L+1}4^{-Q^{11}_L}.
+ \label{dens:connector-remainder}
+\end{equation}
+In particular $J^{11}_1=1/128$ and $J^{11}_3=5/864$.
+At $S=7,m=3$, the three classes of
+Table~\ref{fam:three-connector-classes} contribute $3/2^{27}$.
+
+\source{collatz_ordinal/even_connector_density/DENSITY.md}
+\source{collatz_ordinal/even_connector_density/results.json}
+
+\subsection{Direct post-connector tails}
+\label{dens:direct}
+
+For \eqref{fam:direct-family}, put $S=\sum_i a_i$.  The preliminary
+list count is
+\[
+ N_{12}(S,m)=\binom{S-m-1}{m-1}\quad(m\ge1,S\ge2m),
+\]
+with the separate empty-list case $N_{12}(0,0)=1$.  All other
+zero-length-list counts vanish.  Let $q_{12}(S,m)$ be the least
+$q\ge1$ with $3^{S+6+q}<2^{S+m+9+2q}$.  The test $q=2S+2$
+has slope $(6561/8192)2^{-m}(27/32)^S<1$, proving a finite search bound.
+The natural density for a floor $m_0$ is
+\begin{equation}
+ D^{12}_{m_0}=
+ \sum_{S\ge0}\sum_{m=m_0}^{\lfloor S/2\rfloor}
+ N_{12}(S,m)2^{-S-m-9-2q_{12}(S,m)},
+ \label{dens:direct-density}
+\end{equation}
+where zero counts are omitted.
+
+To check disjointness, two different lists first disagree at an odd-run
+length.  If one list ends earlier, its $A$ begins with run five and then
+run one.  A continuing preliminary list either already mismatches run
+five or must continue with a run of at least two, again giving
+incompatible parity tests.  For groups with $S>L$, the first $L$ bits
+lie within the preliminary list and avoid $00$.
+Equation~\eqref{dens:no-double-zero}, now applied to that prefix, proves
+existence of \eqref{dens:direct-density} and density zero of all cutoff
+exceptions.  The fixed bridge's double zero lies after the controlled
+prefix and causes no difficulty.
+
+Contraction yields $5q>7S-12m+6\ge S+6$.  Put
+\[
+ Q^{12}_L=\max(1,\lfloor(L+7)/5\rfloor+1),
+ \qquad J^{12}_{m_0}=\frac3{512}(2/3)^{m_0}.
+\]
+The latter is the prefix moment
+$2^{-9}\sum_{m\ge m_0}P(4/3)^m$.  Therefore
+\begin{equation}
+ 0\le D^{12}_{m_0}-(D^{12}_{m_0})^{S\le L}
+ \le J^{12}_{m_0}(3/4)^{L+1}4^{-Q^{12}_L}.
+ \label{dens:direct-remainder}
+\end{equation}
+Here $J^{12}_3=1/576$.  The finite sums can be placed over the common
+denominator $2^{6L+13}$, using $q_{12}\le2S+2$ and $m\le S/2$.
+
+The $P_2$-only specialization has $S=2k$, $m=k$ and
+$q_0(k)\le k+2$.  Its canonical depths
+$L_k=3k+9+2q_0(k)$ satisfy $q_0(k+1)\ge q_0(k)$, since adding $P_2$
+multiplies the slope by $9/8$.  Thus
+\begin{equation}
+ D^{P_2}_3=\sum_{k\ge3}2^{-L_k},\qquad
+ 0\le D^{P_2}_3-\sum_{k=3}^{K}2^{-L_k}
+       \le\frac87\,2^{-L_{K+1}}.
+ \label{dens:p2-remainder}
+\end{equation}
+The separate existence proof uses the common prefix $P_2^{K+1}$ for
+all omitted groups, of density $2^{-3(K+1)}$.
+Its first canonical class is \eqref{fam:compact-direct-class},
+contributing $2^{-24}$.  The sufficient uniform choice $q=k+2$ gives
+the smaller subunion
+\begin{equation}
+ \sum_{k\ge3}2^{-5k-13}=\frac1{31\cdot2^{23}}.
+ \label{dens:uniform-direct-closed-form}
+\end{equation}
+These sets are contained in the broad $D^{12}_3$ family.  Their
+densities must not be added to it.
+
+\source{collatz_ordinal/connector_tail_density/DENSITY.md}
+\source{collatz_ordinal/connector_tail_density/results.json}
+
+\subsection{Computed enclosures and their interpretation}
+\label{dens:numerical-scope}
+
+Table~\ref{dens:results-table} reports abbreviated values from the
+stored exact rational enclosures.  For the phase-sum computations the
+truncation is $S\le256$; the $P_2$ row uses $k\le256$.
+The displayed inequalities bound the widths of the underlying rational
+intervals, not the rounding error of the abbreviated decimal column.
+For example, a short outward enclosure for the newest broad subset is
+\[
+\begin{gathered}
+ 9.27940813569053382473075217894136205\cdot10^{-8}
+   <D^{12}_3,\\
+ D^{12}_3<
+ 9.27940813569053382473075217894136206\cdot10^{-8}.
+\end{gathered}
+\]
+The exact remainder proof gives a much narrower stored interval.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{0.46\linewidth}rr@{}}
+\toprule
+Certified named subset & Approximate density & Stored width below\\
+\midrule
+Two pure bursts, $M\ge4$ & $3.15875630461967\cdot10^{-7}$ & $4.3\cdot10^{-65}$\\
+Three pure bursts, $M\ge4$ & $2.88864113998341\cdot10^{-8}$ & $3.6\cdot10^{-66}$\\
+At least four pure bursts & $5.32445014221754\cdot10^{-10}$ & $1.8\cdot10^{-66}$\\
+Two-sided connector, $m\ge3$ & $2.66417771982504\cdot10^{-8}$ & $1.4\cdot10^{-67}$\\
+Direct tail, $m\ge3$ & $9.27940813569053\cdot10^{-8}$ & $1.7\cdot10^{-67}$\\
+Direct tail with only $P_2$, $k\ge3$ & $6.73181977403993\cdot10^{-8}$ & $10^{-280}$\\
+\bottomrule
+\end{tabular}
+\caption{Exact counts of proved subsets.  The final row is contained
+in the preceding row; the rows are not an instruction to sum densities.}
+\label{dens:results-table}
+\end{table}
+
+The two- and three-burst rows measure named strict gains beyond the
+preceding one- and two-burst public selectors.  The at-least-four row
+lies beyond the fixed-three public selector and is included in the
+adaptive one by \eqref{fam:adaptive-bit-bound}.  The connector and
+direct-tail rows use their exact-tier exclusions of $S_3$ as well as
+their raw grammar separations.  The all-named two-sided connector
+density, including tiers at most three, is approximately
+$7.21449225871633\cdot10^{-7}$; that larger number is not the new-gain
+density.
+
+The variable-connector family
+\eqref{fam:uniform-variable-bridge} admits a separate closed-form count.
+Writing $k=t+u$, its depth is $3k+3b+5h+7$, with $k+1$ splits,
+$b\ge1$, and $h\ge k+b+2$.  Distinct tuples have incompatible phase
+delimiters.  Summing the geometric series gives
+\begin{equation}
+ D_{\rm all}^{\rm var}=\frac{16}{31\cdot255^3},\qquad
+ D_{k\ge2}^{\rm var}=
+ \frac{383}{31\cdot255^3\cdot2^{19}}
+ =\frac{383}{269495894016000}.
+ \label{dens:variable-closed-form}
+\end{equation}
+For density existence, the sufficient endpoint estimate bounds the
+affine cutoff by seven, and the cap cutoff $2^{b-1}$ is below the
+cylinder modulus.  Each class has a uniform $O(1)$ counting error.
+An eligible input at most $X$ must have $3^{2h}<X$, leaving only
+$O((\log X)^4)$ active tuples.  Summing the errors and dividing by
+$X$ tends to zero; finite partial sums and the convergent geometric
+tail prove the asserted natural densities.  These classes are already
+in the cycle-11 domain, including the additional $b>1$ cases, so
+\eqref{dens:variable-closed-form} supplies no additional cycle-12 gain.
+
+All these densities concern first descent to a smaller checkpoint.
+They do not determine a density of convergent trajectories.  A
+positive-density certified subset, an infinite complement to a raw
+grammar, and a uniform numerical lower bound for a hypothetical
+diverging counterexample are different statements; the counting
+results establish the first of these.
+
+\source{collatz_ordinal/multi_burst_density/results.json}
+\source{collatz_ordinal/connector_tail_arithmetic/RESULTS.md}

@@ -1,0 +1,523 @@
+\section{Mixed-base rewriting, local progress, and finite-feature barriers}
+\label{rw:section}
+
+The early cycles separate administrative work from arithmetic progress.
+They give exact natural-valued costs for mixed-base normalization and for
+repetition of each fixed expanding parity block.  They also identify precise
+information losses that no enlargement of an ordinal codomain can repair.
+These results are paper proofs with executable checks; the results in this
+section are not asserted to have Lean-kernel proofs.
+
+\subsection{An exact finite budget for mixed-base rewriting}
+\label{rw:subsystem}
+
+The mixed-base simulation uses the established rewriting approach of
+Yolcu, Aaronson, and Heule~\citep{yolcu2023}.
+A \emph{canonical word} is $LwR$, with
+$w\in\{f,t,0,1,2\}^{*}$.  Decode it from the initial value $1$, reading
+left to right, by $f(x)=2x$, $t(x)=2x+1$, and $j(x)=3x+j$
+for $j\in\{0,1,2\}$.  Write $N(w)$ for the decoded integer, and $B(n)$
+for the usual binary representation of $n$ with the leading $1$ replaced
+by $L$ and an ending marker $R$.  The nine administrative rules are
+\[
+\begin{array}{lll}
+ f0\longrightarrow0f,& f1\longrightarrow0t,& f2\longrightarrow1f,\\
+ t0\longrightarrow1t,& t1\longrightarrow2f,& t2\longrightarrow2t,\\
+ L0\longrightarrow Lt,& L1\longrightarrow Lff,& L2\longrightarrow Lft.
+\end{array}
+\]
+Each preserves $N$: the adjacent rules express the six affine identities
+with values $6x,6x+1,\ldots,6x+5$, and the leading rules preserve
+$3,4,5$.  The two dynamic rules
+\[
+ fR\longrightarrow R,\qquad tR\longrightarrow2R
+\]
+perform respectively $2x\mapsto x$ and $2x+1\mapsto3x+2$, hence one
+shortcut step.  Neither applies to $LR$, the unique representation of $1$.
+\source{collatz_ordinal/rewriting/REPORT.md}
+
+There is already a natural certificate for the ten-rule subsystem that
+omits the odd dynamic rule.  For an arbitrary string, let $d,b$ count
+ternary and binary digits, and let $i$ count binary-before-ternary pairs.
+Markers contribute to none of these counts.  Then
+\begin{equation}
+ R_0=d^2+2d+i+b
+ \label{rw:context-rank}
+\end{equation}
+strictly decreases at every subsystem step, in every surrounding context.
+For a redex in $p\,\_\,s$, put $D_p=d(p)$, $D_s=d(s)$, and $B_p=b(p)$.
+The identity $i(uv)=i(u)+i(v)+b(u)d(v)$ gives
+\[
+\begin{array}{lc}
+\text{rule type}&R_0(\text{after})-R_0(\text{before})\\ \hline
+\text{adjacent conversion}&-1\\
+L0\longrightarrow Lt&-2D_p-D_s-B_p-2\\
+L1\longrightarrow Lff\text{ or }L2\longrightarrow Lft&-2D_p-B_p-1\\
+fR\longrightarrow R&-D_s-1\\
+tR\longrightarrow2R&2D_p+D_s+B_p+2.
+\end{array}
+\]
+The final row displays the excluded arithmetic difficulty.  Thus
+$\omega^2d+\omega i+b$ is also a certificate for the subsystem, but
+transfinite values are unnecessary for its termination.
+
+Canonical words admit a sharper, representation-sensitive budget.  If
+$x_j$ is the decoded prefix immediately before ternary position $j$, set
+\begin{equation}
+ A(w)=\sum_{j\text{ ternary}}\bitlen(x_j),\qquad
+ D(w)=A(w)+\vTwo(N(w)).
+ \label{rw:exact-budgets}
+\end{equation}
+These are finite scans of the supplied word; no trajectory search occurs.
+
+\begin{theorem}[Exact subsystem work]\label{rw:exact-work}
+Every administrative step decreases $A$ by exactly one.  The even dynamic
+rule leaves $A$ unchanged.  Every step of the ten-rule subsystem decreases
+$D$ by exactly one, and every maximal subsystem derivation from a canonical
+word $w$ has exactly $D(w)$ steps.
+\end{theorem}
+\begin{proof}
+For an adjacent conversion, the ternary digit's prefix changes from
+$2x+e$ to $x$, where $x\ge1$ and $e\in\{0,1\}$.  Since
+$\bitlen(2x+e)=\bitlen(x)+1$, its contribution drops by one.
+All later prefix values are preserved by the affine identity.  A leading
+conversion removes the contribution $\bitlen(1)=1$.  A trailing even
+deletion changes no ternary prefix, and decreases $\vTwo(N)$ by one.
+
+An administratively normal canonical word has no ternary digit: its
+leftmost such digit would have $L$ or a binary digit immediately before
+it, providing a redex.  It is therefore binary.  It admits no even
+deletion precisely when its value is odd, equivalently when $D=0$.
+Thus a maximal derivation cannot stop before spending its full budget.
+\end{proof}
+
+In particular, administrative normalization always reaches $B(N(w))$ in
+exactly $A(w)$ steps.  If $w$ initially has counts $d,b,i$, then
+\begin{equation}
+ i+\frac{d(d+1)}2\ \le\ A(w)\ \le\ i+d^2
+ \ \le\ d(b+d)\ \le\ (b+d)^2.
+ \label{rw:quadratic}
+\end{equation}
+Indeed, exactly $d$ leading conversions occur.  Each conversion produces
+one or two binary digits and increases the inversion count by that number
+times the remaining number of ternary digits; each adjacent conversion
+decreases it by one.  Summing those changes proves the bounds.
+\source{collatz_ordinal/rewriting/REPORT.md}
+
+For an odd dynamic step at integer $n>1$, the newly inserted ternary digit
+has prefix $(n-1)/2$.  Consequently
+\begin{equation}
+ D(\text{after})-D(\text{before})
+   =\bitlen(n)-1+\vTwo(\C(n))\ \ge1.
+ \label{rw:odd-replenishment}
+\end{equation}
+This budget replenishment remains to be controlled by arithmetic progress.
+For the canonical block consisting of one dynamic step followed by
+administrative normalization, the exact cost is
+\[
+ c(n)=\begin{cases}1,&n\text{ even},\\
+ \bitlen(n),&n>1\text{ odd}.
+ \end{cases}
+\]
+Thus, \emph{conditional on a finite stopped trajectory}
+$n_0,\ldots,n_t=1$, the rewrite cost from a representation $w$ of $n_0$ is
+$A(w)+\sum_{j<t}c(n_j)$.  The rule system has the diamond property: distinct
+redexes cannot overlap because the possible first symbols of a left side,
+$\{L,f,t\}$, are disjoint from its possible last symbols,
+$\{0,1,2,R\}$.  Disjoint reductions commute, so induction on any known
+normalizing path gives the same cost for every maximal reduction.  The
+conditional trajectory sum is not an independently total rank for unknown
+Collatz inputs.  Its restriction to a supplied finite certificate is a
+finite, computable cost.
+\source{collatz_ordinal/rewrite_cycle2/REPORT.md}
+
+\subsection{The semantic quotient and ordinal lifting}
+\label{rw:quotient}
+
+\begin{proposition}[Semantic quotient]\label{rw:semantic-quotient}
+Two canonical words are equivalent under administrative rewriting and its
+inverse exactly when they have the same decoded integer.  A function
+invariant on administrative edges therefore factors uniquely as
+$F(w)=\rho(N(w))$.
+\end{proposition}
+\begin{proof}
+Every word normalizes to its unique binary representation.  Equal values
+therefore have a common administrative normal form, while every
+administrative edge preserves value.  For the factorization take
+$\rho(n)=F(B(n))$.
+\end{proof}
+Each fiber of $N$ is finite independently of Collatz: an interior of length
+$m$ has value at least $2^m$, so $m\le\bitlen(n)-1$ for a representation
+of $n$.  Neither this finiteness nor the quotient asserts finiteness of the
+arithmetic orbit.
+
+\begin{proposition}[Restriction and lifting]\label{rw:lift}
+Let an arithmetic domain contain $1$ and be closed under the relevant
+nonterminal shortcut successors.  If a well-ordered potential $F$ on all
+its canonical representations is weakly decreasing administratively and
+strictly decreasing dynamically, then
+$\rho(n)=F(B(n))$ satisfies $\rho(\C(n))<\rho(n)$ for every $n>1$
+in the domain.  Conversely, from any independently defined ordinal-valued
+$\rho$ with that inequality one obtains the full rewrite rank
+\begin{equation}
+ F(w)=\omega\cdot\rho(N(w))+A(w).
+ \label{rw:ordinal-lift}
+\end{equation}
+If $\rho(n)<\alpha$ throughout the domain, then $F(w)<\omega\cdot\alpha$.
+\end{proposition}
+\begin{proof}
+From $B(n)$, perform its dynamic rule and then normalize administratively.
+The first move is strict and the subsequent moves are weak, proving the
+restriction.  For the converse, an administrative move decreases the
+finite summand $A$ without changing $\rho$.  A dynamic move decreases the
+ordinal coordinate, and for $\beta<\gamma$ and $j\in\N$,
+\[
+ \omega\cdot\beta+j<\omega\cdot(\beta+1)\le\omega\cdot\gamma.
+\]
+The same comparison gives the asserted range bound.
+\end{proof}
+The multiplication in~\eqref{rw:ordinal-lift} is \emph{left}
+multiplication by $\omega$.  The formula supplies no unknown all-integer
+$\rho$; taking a stopping-time function without proving its totality would
+leave precisely the original problem open.
+\source{collatz_ordinal/rewrite_cycle2/REPORT.md}
+
+This also locates the role of large ordinals.  The full finite-rule string
+relation is finitely branching.  If it terminates from a given word, its
+derivation tree has finite height by K\"onig's lemma, so that state's exact
+derivation rank is natural.  Under global termination the height over all
+words is $\omega$, since $Lf^kR$ realizes arbitrarily long finite paths.
+An ordinal certificate may still be useful as a description or proof
+device.  A larger intrinsic height must come from a different abstraction,
+such as the reset call relations of Section~\ref{ord:section}.
+\source{collatz_ordinal/rewriting/REPORT.md}
+
+\subsection{Collisions in counts and bounded substring statistics}
+\label{bar:local-features}
+
+The elementary obstruction used throughout is exact: if the endpoints of
+a nonempty legal path have the same chosen feature vector, no function
+of only that vector can strictly decrease along the path into any strict
+well-order.  The ordinal's size cannot recover information discarded by
+the features.
+
+For the counts $(d,i,b)$, the legal path $L0R\to LtR\to L2R$ has equal
+endpoint features.  Even all individual symbol counts together with $i$
+fail, as witnessed by
+\[
+ LttfR\longrightarrow LttR\longrightarrow Lt2R
+ \longrightarrow L2tR\longrightarrow LfttR.
+\]
+Its endpoint values are $14$ and $11$, and both words contain one $f$,
+two $t$'s, and no ternary digits.
+\source{collatz_ordinal/rewriting/REPORT.md}
+
+Let $H_k(w)$ record every contiguous substring count of lengths
+$1,\ldots,k$, including markers and overlapping occurrences.  The checked
+witnesses include
+\[
+\begin{array}{rrrr}
+ k&\text{start}&\text{endpoint}&\text{shortcut steps}\\ \hline
+ 1&14&11&2\\
+ 2&38&44&3\\
+ 3&2683&3019&3\\
+ 4&12198&11582&8\\
+ 5&319911&316295&65.
+\end{array}
+\]
+For each row, the binary endpoint words have equal $H_k$.  The last pair is
+\[
+ \mathtt{LfftttffffttftfftttR},\qquad
+ \mathtt{LffttftfftttfffftttR}.
+\]
+The stored witness expands its $65$ shortcut steps into $760$ checked
+elementary rewrites.  At both endpoints $A=d=i=D=0$; the bit lengths and
+the binary symbol counts also agree.  Hence no function of $H_5$, even
+supplemented with $A,D,i,d,b$ and bit length, can be weak on all
+administrative edges and strict on all dynamic edges.  This also excludes
+strict arithmetic ranks using just the corresponding endpoint features.
+\source{collatz_ordinal/rewrite_cycle2/REPORT.md}
+\source{collatz_ordinal/rewrite_cycle2/witnesses.json}
+
+The witnesses preserve their respective $H_k$ in every surrounding string
+context: the two endpoints have equal prefixes and suffixes of length
+$k-1$, which determine the boundary-crossing counts.  This extension does
+not enlarge the excluded window order.  In particular, the computation
+proves neither that every finite window order fails nor that order six
+succeeds.
+
+\subsection{Exact progress for an expanding block and a positive switching theorem}
+\label{bar:local-countdowns}
+
+Let $P$ be a nonempty chronological parity word with length $k$, $s$ odd
+bits, and affine action
+\[
+ F_P(n)=\frac{An+b}{d},\qquad A=3^s>d=2^k,\qquad b\ge0.
+\]
+Define the positive odd number $\delta=A-d$ and the positive defect
+$E_P(n)=\delta n+b$ for $n>1$.  The parity-residue bijection gives
+compatibility exactly when $d\mid An+b$, equivalently $d\mid E_P(n)$.
+
+\begin{proposition}[Exact local countdown]\label{bar:countdown}
+At a compatible input,
+\[
+ E_P(F_P(n))=\frac{A}{d}E_P(n),\qquad
+ \vTwo(E_P(F_P(n)))=\vTwo(E_P(n))-k.
+\]
+The exact number of consecutive complete $P$ copies is
+$t=\lfloor\vTwo(E_P(n))/k\rfloor$, and their endpoint is
+\[
+ n_t=\frac{A^t(E_P(n)/d^t)-b}{\delta}.
+\]
+\end{proposition}
+\begin{proof}
+Substitute the affine action into the definition of $E_P$.  Since $A$ is
+odd, every compatible copy removes exactly $k$ valuation units.  Divisibility
+continues precisely while that many remain.  Iteration and solving for
+$n_t$ give the endpoint formula.  No compatible expanding block starting
+above $1$ can pass through $1$: unrestricted continuation from $1$ remains
+in $\{1,2\}$, whereas the block endpoint is strictly larger than its start.
+Thus these are valid blocks for the stopped dynamics.
+\end{proof}
+For $P=1$ this is $\vTwo(n+1)$, the exact initial odd-run length.  For
+$P=110$ it is $\lfloor\vTwo(n+5)/3\rfloor$.  The result proves finite
+repetition of each fixed expanding block, even though its integer values
+increase.  It does not bound changes between blocks.
+\source{collatz_ordinal/obligations/RESULTS.md}
+
+For two expanding blocks use subscripts $P,Q$ on these parameters, and put
+\begin{equation}
+ K_{PQ}=\delta_Pb_Q-\delta_Qb_P,\qquad
+ \delta_PE_Q(n)=\delta_QE_P(n)+K_{PQ}.
+ \label{bar:coupling}
+\end{equation}
+Their affine fixed points $\eta_P=-b_P/\delta_P$ and
+$\eta_Q=-b_Q/\delta_Q$ coincide exactly when $K_{PQ}=0$.
+
+\begin{theorem}[Common fixed point]\label{bar:common-center}
+For any nonempty dictionary of expanding blocks sharing one fixed point,
+fix a reference block $R$.  Then $V(n)=\vTwo(E_R(n))$ decreases by exactly
+$k_P$ whenever any compatible dictionary block $P$ is applied.  Every
+dictionary execution therefore uses at most $V(n)$ shortcut steps from
+its starting input.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{bar:coupling} with zero coupling shows that all defect
+valuations agree, since both $\delta$'s are odd.  Apply the local countdown
+identity before and after the chosen block.
+\end{proof}
+This is an arbitrary-switching theorem with a natural rank.  Exhausting
+the dictionary need not reach $1$: the dictionary may simply cease to
+offer a block.  For example, the common-center dictionary
+$\{1,11,111\}$ can use exactly $30$ steps from $2^{30}-1$ and end at
+$3^{30}-1$.  Coverage is a separate obligation.
+\source{collatz_ordinal/switching_barriers/REPORT.md}
+
+\subsection{Resonant changes of center and unbounded resets}
+\label{bar:resonance}
+
+When $K_{PQ}\ne0$, let $c_{PQ}=\vTwo(K_{PQ})$, taking the valuation of the
+absolute value for a signed nonzero integer.  If $r=\vTwo(E_P(n))$ differs
+from $c_{PQ}$, the unequal-valuation rule in~\eqref{bar:coupling} gives
+\begin{equation}
+ \vTwo(E_Q(n))=\min(r,c_{PQ}).
+ \label{bar:nonresonant}
+\end{equation}
+At equality, write $E_P(n)=2^{c_{PQ}}u$ with $u$ odd.  Then
+\begin{equation}
+ \vTwo(E_Q(n))=c_{PQ}+
+ \vTwo\!\left(\delta_Qu+K_{PQ}/2^{c_{PQ}}\right).
+ \label{bar:resonant}
+\end{equation}
+The final cancellation depth has no bound from $c_{PQ}$ alone.
+
+A dictionary is prefix-free when no distinct word is a prefix of another.
+For distinct prefix-free $P,Q$, the first differing parity bit implies
+\begin{equation}
+ c_{PQ}=\text{length of the common initial prefix of }P,Q
+       <\min(k_P,k_Q).
+ \label{bar:prefix-coupling}
+\end{equation}
+Indeed, their compatible dyadic residues agree through that prefix and
+differ at the next bit.  These are also their fixed-point residues, and
+their difference has numerator $K_{PQ}$ with odd denominator.
+
+\begin{proposition}[Every maximal cross-block switch is resonant]
+\label{bar:forced-resonance}
+If a maximal $P$ phase ends at $x$ and distinct prefix-free $Q$ applies
+there, then $\vTwo(E_P(x))=c_{PQ}$.
+\end{proposition}
+\begin{proof}
+Maximality gives $r<k_P$, whereas $Q$ compatibility requires
+$\vTwo(E_Q(x))\ge k_Q$.  If $r\ne c_{PQ}$, then
+\eqref{bar:nonresonant} and~\eqref{bar:prefix-coupling} give a value
+strictly below $k_Q$, a contradiction.
+\end{proof}
+The exact guard at this boundary is
+\[
+ u\equiv -(K_{PQ}/2^{c_{PQ}})\delta_Q^{-1}
+       \pmod{2^{k_Q-c_{PQ}}}.
+\]
+Thus excluding resonance would exclude every switch to a distinct block
+in this particular maximal-phase calculus.
+
+For every $t\ge1$, the parity word $PQ^tP$ has a positive lift.  At its
+first boundary $Q$ prevents a second $P$, and at its final boundary $P$
+prevents another $Q$.  It realizes exactly one maximal $P$ copy followed
+by exactly $t$ maximal $Q$ copies.  At the start, the complete valuation
+vector for a finite prefix-free dictionary is fixed:
+\[
+ \vTwo(E_P)=k_P+c_{PQ},\qquad
+ \vTwo(E_R)=c_{PR}\quad(R\ne P),
+\]
+while the next $Q$ valuation is $tk_Q+c_{PQ}$.  Resets are therefore
+unbounded even with the incoming vector fixed.
+
+There is also an exact collision.  A positive lift of $PQPQ$ has one-copy
+maximal $P$ and $Q$ phases, and both the initial state and the state after
+these two phases begin with parity prefix $PQ$.  The displayed formulas
+give identical complete dictionary valuation vectors at those states.
+Hence no ordinal function of that vector alone, even with the current
+block label added, can decrease at every maximal-phase transition.
+For the dictionary $[110,101,011,111]$, the explicit example
+\[
+ 4331\xrightarrow{110}4873\xrightarrow{101}5483
+\]
+has endpoint vector $(4,1,0,2)$ at both ends.  Both endpoints also have bit
+length $13$ and residue $43$ modulo $64$.  This particular supplementary
+feature collision makes no claim for all moduli.
+\source{collatz_ordinal/switching_barriers/REPORT.md}
+
+More generally, an actual bridge $G(n)=(Mn+c)/2^j$ with $M$ odd satisfies
+\[
+ \delta_P2^jE_Q(G(n))=\delta_QM E_P(n)+J,
+ \quad
+ J=\delta_P(\delta_Qc+2^jb_Q)-\delta_QMb_P.
+\]
+Writing $u=\vTwo(E_P(n))$, the new valuation is $u-j$ if $J=0$;
+otherwise it is $\min(u,\vTwo(J))-j$ off resonance, and at least
+$u+1-j$ when $u=\vTwo(J)$.  Compatibility ensures these predictions are
+nonnegative.  This identity extends the same reset geometry across a
+finite connecting segment.
+
+A reset can occur while the original descent target is still unmet.
+For every $j\ge1$,
+\[
+ n_j=\frac{2^{6j+2}-13}{9}
+ \xrightarrow{110}m_j=2^{6j-1}-1,
+ \qquad m_j-n_j=\frac{2^{6j-1}+4}{9}>0.
+\]
+The initial odd-run length is exactly $2$, the next even-run length is
+exactly $1$, and $\vTwo(m_j+1)=6j-1$.  Both odd steps increase, so the
+entire bridge stays above $n_j$.  The unbounded new local countdown is
+therefore not merely a phenomenon after a first-descent obligation has
+already succeeded.
+\source{collatz_ordinal/switching_geometry/RESULTS.md}
+
+\subsection{A uniform obstruction for finite polynomial-valuation features}
+\label{bar:polynomial}
+
+Rational periodic points and parity constraints belong to the classical
+$2$-adic conjugacy framework of Bernstein and Lagarias~\citep{bernstein1996};
+the construction below is proved directly by finite integer arithmetic.
+
+\begin{theorem}[Constructive finite-feature collision]
+\label{bar:polynomial-collision}
+Fix nonzero polynomials $f_1,\ldots,f_s\in\mathbb Z[X]$ and an integer
+$r\ge0$.  There exist $1<n<m$ and a nonempty actual shortcut segment
+from $n$ to $m$, avoiding $1$, such that
+\[
+ \bitlen(n)=\bitlen(m),\qquad n\equiv m\pmod{2^r},\qquad
+ \vTwo(f_i(n))=\vTwo(f_i(m))\quad(1\le i\le s).
+\]
+All polynomial values displayed here are nonzero.  The construction has
+explicit finite bounds from its input list.
+\end{theorem}
+\begin{proof}
+For $h\ge2$, put
+\[
+ A_h=3^h,\quad k_h=\bitlen(A_h)-1,\quad d_h=2^{k_h},\quad
+ b_h=3^h-2^h,\quad \delta_h=A_h-d_h.
+\]
+Then $h<k_h$, $d_h<A_h<2d_h$, and $\delta_h$ is positive odd.  The block
+$P_h=1^h0^{k_h-h}$ has affine action $(A_hn+b_h)/d_h$ and rational fixed
+point $\eta_h=-b_h/\delta_h$.  These fixed points are distinct, since
+\[
+ \eta_h+1=\frac{2^h-2^{k_h}}{\delta_h},\qquad
+ \vTwo(\eta_h+1)=h,
+\]
+where the rational valuation is the numerator valuation minus the
+denominator valuation.  With $D_f=\sum_i\deg(f_i)$, at most $D_f$ rational
+points are roots of any of the polynomials.  Among $h=2,\ldots,D_f+2$
+choose one for which every $f_i(\eta_h)\ne0$.
+
+Suppress $h$ from the parameters and, with $e_i=\deg(f_i)$, compute
+the nonzero integers
+\[
+ J_i=\delta^{e_i}f_i(-b/\delta).
+\]
+Choose
+\[
+ M=k+\max\left(r,1,1+\max_i\vTwo(J_i)\right),\qquad
+ a\equiv-b\delta^{-1}\pmod{2^M},
+\]
+with the inner maximum taken as $-1$ for an empty list.  The inverse
+exists because $\delta$ is odd.  For any positive $n\equiv a\pmod{2^M}$,
+the defect $E(n)=\delta n+b$ has valuation at least $M$.  Thus $P_h$ is
+compatible and its endpoint $m=(An+b)/d$ has
+$\vTwo(E(m))\ge M-k$.  For either endpoint $x$,
+\[
+ \delta^{e_i}f_i(x)\equiv J_i\pmod{E(x)},
+\]
+because $\delta x\equiv-b\pmod{E(x)}$.  The modulus has valuation
+strictly larger than $\vTwo(J_i)$, so
+$\vTwo(f_i(x))=\vTwo(J_i)$; in particular $f_i(x)\ne0$.
+Both defects are also divisible by $2^r$, yielding
+$n\equiv m\equiv-b\delta^{-1}\pmod{2^r}$.
+
+It remains to enforce the bit-length equality.  Set
+\[
+ L=\bitlen(A2^M+b)+1,\qquad X=2^{L-1},
+\]
+so $X>A2^M+b$.  Choose the least $n\ge X$ in the residue class $a$;
+then $X\le n<X+2^M$.  Since $2d-A$ is a positive integer,
+\[
+ An+b<A(X+2^M)+b<AX+(2d-A)X=2dX.
+\]
+The expanding action gives $X\le n<m<2X$, proving the common bit length.
+The block cannot pass through $1$, since its endpoint exceeds its start.
+All choices above have bounded finite constructions.
+\end{proof}
+\source{collatz_ordinal/switching_geometry/RESULTS.md}
+\source{collatz_ordinal/switching_barriers/REPORT.md}
+
+For example, $f_1(n)=n+1$, $f_2(n)=n+5$, and $r=4$ admit
+\[
+ 8423\longrightarrow12635\longrightarrow18953
+ \longrightarrow28430\longrightarrow14215.
+\]
+The endpoints have bit length $14$, residue $7$ modulo $16$, and valuation
+vector $(3,2)$.
+
+\begin{corollary}\label{bar:no-fixed-valuation-rank}
+No function of a fixed finite list of polynomial valuations, a fixed
+dyadic residue, and bit length can strictly rank every nonterminal
+shortcut step into any strict well-order, even allowing distinguished
+feature values at polynomial zeros.  The same obstruction applies
+to canonical-word lifts that are weak on administrative steps and strict
+on dynamic steps.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{bar:polynomial-collision}.  The nonempty segment would
+strictly decrease the rank while its endpoint features force equal values.
+For a canonical-word lift, normalize each dynamic step to binary.
+\end{proof}
+
+This quantifies over arbitrary combinations of the stated features and
+arbitrary ordinal codomains, but not over arbitrary ranking languages.
+History, the original target, unbounded families of counters, and checkpoint
+progress lie outside the excluded template.  Its constructed block also
+need not belong to a previously fixed expanding dictionary.  The positive
+local results and the negative feature results therefore motivate the
+target-preserving certificate hierarchy without proving global coverage
+or a universal obstruction to ordinal methods.

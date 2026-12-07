@@ -1,0 +1,729 @@
+{
+  "complete_finite_ancestry_experiments": [
+    {
+      "cached_states": 207,
+      "elementary_new_steps": 206,
+      "first_descent_endpoint": 77,
+      "first_descent_steps": 15,
+      "maximum_source_stop_distance": 75,
+      "maximum_uncached_chain": 59,
+      "original": 127,
+      "scope": "All smaller integer starts and all actual paths to the listed pre-first-descent target states; finite range only.",
+      "smaller_sources": [],
+      "source_classification_sha256": "93cef34a3a6d7a86aec4cab2f3a1b367b0151486598ccf80b1e6fd36d87ed010",
+      "source_range_inclusive": [
+        1,
+        126
+      ],
+      "step_cap": 10000,
+      "target_states_before_first_descent": 15,
+      "target_word_to_first_descent": "111111101000100"
+    },
+    {
+      "cached_states": 833079,
+      "elementary_new_steps": 833078,
+      "first_descent_endpoint": 364028,
+      "first_descent_steps": 56,
+      "maximum_source_stop_distance": 295,
+      "maximum_uncached_chain": 167,
+      "original": 524287,
+      "scope": "All smaller integer starts and all actual paths to the listed pre-first-descent target states; finite range only.",
+      "smaller_sources": [
+        {
+          "extra_even_steps": 2,
+          "first_common_checkpoint": 871696100,
+          "next_odd_checkpoint": 217924025,
+          "source": 459759,
+          "source_steps": 43,
+          "source_word": "1111011100101111110100111111111111111111100",
+          "source_word_to_next_odd": "111101110010111111010011111111111111111110000",
+          "target_steps": 21,
+          "target_word": "111111111111111111101",
+          "target_word_to_next_odd": "11111111111111111110100"
+        }
+      ],
+      "source_classification_sha256": "a537cea7a0a04733d92df59c7382a00cf9e3bb361b27085bdad36c05b1df0f46",
+      "source_range_inclusive": [
+        1,
+        524286
+      ],
+      "step_cap": 10000,
+      "target_states_before_first_descent": 56,
+      "target_word_to_first_descent": "11111111111111111110100101101000011001010100101011010100"
+    }
+  ],
+  "finite_first_hit_dependencies": {
+    "R": 16,
+    "canonical_path_records_sha256": "d087798827fa3e208e2ea1fb4dff37fa071606feda3279e6b5c492e8cfb094b9",
+    "first_usable_S": 66,
+    "integer_starts": [
+      1,
+      1313
+    ],
+    "largest_first_hit_length": 115,
+    "maximum_odd_count": 66,
+    "minimum_attainers": [
+      871,
+      1161
+    ],
+    "minimum_mu": [
+      1,
+      131072
+    ],
+    "step_cap": 10000,
+    "strict_inequality_gap": [
+      2783958941276788795724495935193349110829,
+      131072
+    ]
+  },
+  "large_two_phase_searches": {
+    "cases": [
+      {
+        "L": 7,
+        "cutoffs": {
+          "first_odd_max": 6,
+          "intermediate_max": {
+            "binary_sha256": "2a4267f2bdc3d20dd7dfd760c66ca6fb434521a0c80966048ec9c6947e8d0129",
+            "bit_length": 10
+          },
+          "second_even_max": 7,
+          "second_odd_max": 9
+        },
+        "endpoint": {
+          "binary_sha256": "620bfdaa346b088fb49998d92f19a7eaf6bfc2fb0aee015753966da1028cb731",
+          "bit_length": 7
+        },
+        "endpoint_kind": "original",
+        "original": {
+          "binary_sha256": "620bfdaa346b088fb49998d92f19a7eaf6bfc2fb0aee015753966da1028cb731",
+          "bit_length": 7
+        },
+        "outcome": "gap",
+        "r": 1,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 4,
+          "congruence_lift_levels": 1,
+          "empty_exponent_classes": 3,
+          "even_exponents_tested": 4,
+          "intermediate_candidates": 3,
+          "single_exponent_valuation_checks": 1
+        }
+      },
+      {
+        "L": 7,
+        "cutoffs": {
+          "first_odd_max": 6,
+          "intermediate_max": {
+            "binary_sha256": "2a4267f2bdc3d20dd7dfd760c66ca6fb434521a0c80966048ec9c6947e8d0129",
+            "bit_length": 10
+          },
+          "second_even_max": 4,
+          "second_odd_max": 9
+        },
+        "endpoint": {
+          "binary_sha256": "4690c1afef542a5a08725617add3af9a2751d9fb02cf0514d4a7977370b9c50a",
+          "bit_length": 11
+        },
+        "endpoint_kind": "first_full_phase_checkpoint",
+        "original": {
+          "binary_sha256": "620bfdaa346b088fb49998d92f19a7eaf6bfc2fb0aee015753966da1028cb731",
+          "bit_length": 7
+        },
+        "outcome": "gap",
+        "r": 1,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 6,
+          "congruence_lift_levels": 2,
+          "empty_exponent_classes": 4,
+          "even_exponents_tested": 2,
+          "intermediate_candidates": 5,
+          "single_exponent_valuation_checks": 3
+        }
+      },
+      {
+        "L": 19,
+        "cutoffs": {
+          "first_odd_max": 18,
+          "intermediate_max": {
+            "binary_sha256": "11a8ba75e4c85063e3a0e6c209c1bf970785cb39d1f812fc3dffe2c8e7337ae9",
+            "bit_length": 29
+          },
+          "second_even_max": 25,
+          "second_odd_max": 28
+        },
+        "endpoint": {
+          "binary_sha256": "eb33031edd5cb9a2ad36da8509c78f6c310a5942e519f9620dd112a4ec58d0ed",
+          "bit_length": 19
+        },
+        "endpoint_kind": "original",
+        "original": {
+          "binary_sha256": "eb33031edd5cb9a2ad36da8509c78f6c310a5942e519f9620dd112a4ec58d0ed",
+          "bit_length": 19
+        },
+        "outcome": "gap",
+        "r": 2,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 9,
+          "congruence_lift_levels": 4,
+          "empty_exponent_classes": 5,
+          "even_exponents_tested": 13,
+          "immediate_phase_exclusions": 3,
+          "intermediate_candidates": 8,
+          "single_exponent_valuation_checks": 4
+        }
+      },
+      {
+        "L": 19,
+        "cutoffs": {
+          "first_odd_max": 18,
+          "intermediate_max": {
+            "binary_sha256": "11a8ba75e4c85063e3a0e6c209c1bf970785cb39d1f812fc3dffe2c8e7337ae9",
+            "bit_length": 29
+          },
+          "second_even_max": 15,
+          "second_odd_max": 28
+        },
+        "endpoint": {
+          "binary_sha256": "dc71b5629cd618fac175f321af4b63d31007e42e3d10609f39a9148c4b663ae2",
+          "bit_length": 30
+        },
+        "endpoint_kind": "first_full_phase_checkpoint",
+        "original": {
+          "binary_sha256": "eb33031edd5cb9a2ad36da8509c78f6c310a5942e519f9620dd112a4ec58d0ed",
+          "bit_length": 19
+        },
+        "outcome": "gap",
+        "r": 2,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 18,
+          "congruence_lift_levels": 15,
+          "empty_exponent_classes": 15,
+          "even_exponents_tested": 4,
+          "intermediate_candidates": 17,
+          "single_exponent_valuation_checks": 9
+        }
+      },
+      {
+        "L": 55,
+        "cutoffs": {
+          "first_odd_max": 54,
+          "intermediate_max": {
+            "binary_sha256": "f78085bb8e1b4c47fbe7d453e6fd4e663777352c74ba798ce239c1e44f3ad099",
+            "bit_length": 86
+          },
+          "second_even_max": 80,
+          "second_odd_max": 85
+        },
+        "endpoint": {
+          "binary_sha256": "59d45ce69a84a01fc3a01463d253693b9fc81989950867ef99c94843de19431f",
+          "bit_length": 55
+        },
+        "endpoint_kind": "original",
+        "original": {
+          "binary_sha256": "59d45ce69a84a01fc3a01463d253693b9fc81989950867ef99c94843de19431f",
+          "bit_length": 55
+        },
+        "outcome": "gap",
+        "r": 3,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 25,
+          "congruence_lift_levels": 31,
+          "empty_exponent_classes": 16,
+          "even_exponents_tested": 42,
+          "immediate_phase_exclusions": 7,
+          "intermediate_candidates": 24,
+          "single_exponent_valuation_checks": 12
+        }
+      },
+      {
+        "L": 55,
+        "cutoffs": {
+          "first_odd_max": 54,
+          "intermediate_max": {
+            "binary_sha256": "f78085bb8e1b4c47fbe7d453e6fd4e663777352c74ba798ce239c1e44f3ad099",
+            "bit_length": 86
+          },
+          "second_even_max": 49,
+          "second_odd_max": 85
+        },
+        "endpoint": {
+          "binary_sha256": "30f96b13750fdbced99a7ac127b6b2d3e2e03f2422b238cdc1442c2a03aa46ba",
+          "bit_length": 87
+        },
+        "endpoint_kind": "first_full_phase_checkpoint",
+        "original": {
+          "binary_sha256": "59d45ce69a84a01fc3a01463d253693b9fc81989950867ef99c94843de19431f",
+          "bit_length": 55
+        },
+        "outcome": "gap",
+        "r": 3,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 54,
+          "congruence_lift_levels": 84,
+          "empty_exponent_classes": 49,
+          "even_exponents_tested": 12,
+          "intermediate_candidates": 53,
+          "single_exponent_valuation_checks": 34
+        }
+      },
+      {
+        "L": 163,
+        "cutoffs": {
+          "first_odd_max": 162,
+          "intermediate_max": {
+            "binary_sha256": "a4e77ffeeae25c566c19cb956269b5db48936fc446cbe8a19a742436af02edfa",
+            "bit_length": 257
+          },
+          "second_even_max": 243,
+          "second_odd_max": 256
+        },
+        "endpoint": {
+          "binary_sha256": "bab6c01420371b210a8c5f1d9e9fc13b6ee40e10cdbdf9914ef4a4b50a50e4dc",
+          "bit_length": 163
+        },
+        "endpoint_kind": "original",
+        "original": {
+          "binary_sha256": "bab6c01420371b210a8c5f1d9e9fc13b6ee40e10cdbdf9914ef4a4b50a50e4dc",
+          "bit_length": 163
+        },
+        "outcome": "gap",
+        "r": 4,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 72,
+          "congruence_lift_levels": 131,
+          "empty_exponent_classes": 46,
+          "even_exponents_tested": 127,
+          "immediate_phase_exclusions": 24,
+          "intermediate_candidates": 71,
+          "single_exponent_valuation_checks": 37
+        }
+      },
+      {
+        "L": 163,
+        "cutoffs": {
+          "first_odd_max": 162,
+          "intermediate_max": {
+            "binary_sha256": "a4e77ffeeae25c566c19cb956269b5db48936fc446cbe8a19a742436af02edfa",
+            "bit_length": 257
+          },
+          "second_even_max": 149,
+          "second_odd_max": 256
+        },
+        "endpoint": {
+          "binary_sha256": "a9f80a69baf8807ebe0327e5b80f7fea04cf80f4f41458a401325a74957cac6e",
+          "bit_length": 258
+        },
+        "endpoint_kind": "first_full_phase_checkpoint",
+        "original": {
+          "binary_sha256": "bab6c01420371b210a8c5f1d9e9fc13b6ee40e10cdbdf9914ef4a4b50a50e4dc",
+          "bit_length": 163
+        },
+        "outcome": "gap",
+        "r": 4,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 162,
+          "congruence_lift_levels": 399,
+          "empty_exponent_classes": 157,
+          "even_exponents_tested": 33,
+          "intermediate_candidates": 161,
+          "single_exponent_valuation_checks": 110
+        }
+      },
+      {
+        "L": 487,
+        "cutoffs": {
+          "first_odd_max": 486,
+          "intermediate_max": {
+            "binary_sha256": "921ddbce1423515ea44927a1ea8c2347b46ec44a6ad00a8955b7d78ba6172b27",
+            "bit_length": 771
+          },
+          "second_even_max": 733,
+          "second_odd_max": 770
+        },
+        "endpoint": {
+          "binary_sha256": "25470e265b009c9b5646b6d9f6c755b22e1e6927382c12657135ea12777e7092",
+          "bit_length": 487
+        },
+        "endpoint_kind": "original",
+        "original": {
+          "binary_sha256": "25470e265b009c9b5646b6d9f6c755b22e1e6927382c12657135ea12777e7092",
+          "bit_length": 487
+        },
+        "outcome": "gap",
+        "r": 5,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 214,
+          "congruence_lift_levels": 531,
+          "empty_exponent_classes": 141,
+          "even_exponents_tested": 384,
+          "immediate_phase_exclusions": 70,
+          "intermediate_candidates": 213,
+          "single_exponent_valuation_checks": 111
+        }
+      },
+      {
+        "L": 487,
+        "cutoffs": {
+          "first_odd_max": 486,
+          "intermediate_max": {
+            "binary_sha256": "921ddbce1423515ea44927a1ea8c2347b46ec44a6ad00a8955b7d78ba6172b27",
+            "bit_length": 771
+          },
+          "second_even_max": 449,
+          "second_odd_max": 770
+        },
+        "endpoint": {
+          "binary_sha256": "6cbac11bd5bc2d56e727036510caaa79248e716357cd7bbc7bdbde6e4aac634d",
+          "bit_length": 771
+        },
+        "endpoint_kind": "first_full_phase_checkpoint",
+        "original": {
+          "binary_sha256": "25470e265b009c9b5646b6d9f6c755b22e1e6927382c12657135ea12777e7092",
+          "bit_length": 487
+        },
+        "outcome": "gap",
+        "r": 5,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 486,
+          "congruence_lift_levels": 1670,
+          "empty_exponent_classes": 480,
+          "even_exponents_tested": 97,
+          "intermediate_candidates": 485,
+          "single_exponent_valuation_checks": 341
+        }
+      },
+      {
+        "L": 1459,
+        "cutoffs": {
+          "first_odd_max": 1458,
+          "intermediate_max": {
+            "binary_sha256": "c72cf373f213f7dec0de3afbc8e363dd3a46e5a96027db5ca193657c17a33292",
+            "bit_length": 2311
+          },
+          "second_even_max": 2203,
+          "second_odd_max": 2310
+        },
+        "endpoint": {
+          "binary_sha256": "75ca6118564ae83efeb07388938b65ee83abbbf2bb69cfcca18992c064c2d562",
+          "bit_length": 1459
+        },
+        "endpoint_kind": "original",
+        "original": {
+          "binary_sha256": "75ca6118564ae83efeb07388938b65ee83abbbf2bb69cfcca18992c064c2d562",
+          "bit_length": 1459
+        },
+        "outcome": "gap",
+        "r": 6,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 640,
+          "congruence_lift_levels": 2020,
+          "empty_exponent_classes": 423,
+          "even_exponents_tested": 1151,
+          "immediate_phase_exclusions": 214,
+          "intermediate_candidates": 639,
+          "single_exponent_valuation_checks": 365
+        }
+      },
+      {
+        "L": 1459,
+        "cutoffs": {
+          "first_odd_max": 1458,
+          "intermediate_max": {
+            "binary_sha256": "c72cf373f213f7dec0de3afbc8e363dd3a46e5a96027db5ca193657c17a33292",
+            "bit_length": 2311
+          },
+          "second_even_max": 1350,
+          "second_odd_max": 2310
+        },
+        "endpoint": {
+          "binary_sha256": "27acbfcf9488d07b6dde8d09bc5ab3c69c7b1cd2dec1d8e950c40de452627253",
+          "bit_length": 2312
+        },
+        "endpoint_kind": "first_full_phase_checkpoint",
+        "original": {
+          "binary_sha256": "75ca6118564ae83efeb07388938b65ee83abbbf2bb69cfcca18992c064c2d562",
+          "bit_length": 1459
+        },
+        "outcome": "gap",
+        "r": 6,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 1458,
+          "congruence_lift_levels": 6459,
+          "empty_exponent_classes": 1452,
+          "even_exponents_tested": 288,
+          "intermediate_candidates": 1457,
+          "single_exponent_valuation_checks": 1035
+        }
+      },
+      {
+        "L": 4375,
+        "cutoffs": {
+          "first_odd_max": 4374,
+          "intermediate_max": {
+            "binary_sha256": "336c78dc7a2057f3e66531d395c97a3333418128631704eeec793669fe2639de",
+            "bit_length": 6933
+          },
+          "second_even_max": 6612,
+          "second_odd_max": 6932
+        },
+        "endpoint": {
+          "binary_sha256": "596082c997615297d2c9f70b3a20fe49c194235051591daeec2d566972330dcc",
+          "bit_length": 4375
+        },
+        "endpoint_kind": "original",
+        "original": {
+          "binary_sha256": "596082c997615297d2c9f70b3a20fe49c194235051591daeec2d566972330dcc",
+          "bit_length": 4375
+        },
+        "outcome": "gap",
+        "r": 7,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 1919,
+          "congruence_lift_levels": 7348,
+          "empty_exponent_classes": 1278,
+          "even_exponents_tested": 3453,
+          "immediate_phase_exclusions": 638,
+          "intermediate_candidates": 1918,
+          "single_exponent_valuation_checks": 1074
+        }
+      },
+      {
+        "L": 4375,
+        "cutoffs": {
+          "first_odd_max": 4374,
+          "intermediate_max": {
+            "binary_sha256": "336c78dc7a2057f3e66531d395c97a3333418128631704eeec793669fe2639de",
+            "bit_length": 6933
+          },
+          "second_even_max": 4054,
+          "second_odd_max": 6932
+        },
+        "endpoint": {
+          "binary_sha256": "c944484932b184d262ac2203d9289553f0f4602bddb3a772ab46bc4148dbf6af",
+          "bit_length": 6934
+        },
+        "endpoint_kind": "first_full_phase_checkpoint",
+        "original": {
+          "binary_sha256": "596082c997615297d2c9f70b3a20fe49c194235051591daeec2d566972330dcc",
+          "bit_length": 4375
+        },
+        "outcome": "gap",
+        "r": 7,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 4374,
+          "congruence_lift_levels": 23747,
+          "empty_exponent_classes": 4367,
+          "even_exponents_tested": 864,
+          "intermediate_candidates": 4373,
+          "single_exponent_valuation_checks": 3119
+        }
+      },
+      {
+        "L": 13123,
+        "cutoffs": {
+          "first_odd_max": 13122,
+          "intermediate_max": {
+            "binary_sha256": "2a62f86136a8fd70450dece99c5fc20ff6e5c92db326558e30ea12f924c6a61c",
+            "bit_length": 20798
+          },
+          "second_even_max": 19840,
+          "second_odd_max": 20797
+        },
+        "endpoint": {
+          "binary_sha256": "7d5ee51c885cc04f9ec89d620319ace2b8ddc8a94e2e13b47532eade6f5082e3",
+          "bit_length": 13123
+        },
+        "endpoint_kind": "original",
+        "original": {
+          "binary_sha256": "7d5ee51c885cc04f9ec89d620319ace2b8ddc8a94e2e13b47532eade6f5082e3",
+          "bit_length": 13123
+        },
+        "outcome": "gap",
+        "r": 8,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 5757,
+          "congruence_lift_levels": 25885,
+          "empty_exponent_classes": 3834,
+          "even_exponents_tested": 10362,
+          "immediate_phase_exclusions": 1920,
+          "intermediate_candidates": 5756,
+          "single_exponent_valuation_checks": 3249
+        }
+      },
+      {
+        "L": 13123,
+        "cutoffs": {
+          "first_odd_max": 13122,
+          "intermediate_max": {
+            "binary_sha256": "2a62f86136a8fd70450dece99c5fc20ff6e5c92db326558e30ea12f924c6a61c",
+            "bit_length": 20798
+          },
+          "second_even_max": 12164,
+          "second_odd_max": 20797
+        },
+        "endpoint": {
+          "binary_sha256": "eb6e98edd543691e85d31c3d5fac86ff915069012408392e2824458bf3520c61",
+          "bit_length": 20799
+        },
+        "endpoint_kind": "first_full_phase_checkpoint",
+        "original": {
+          "binary_sha256": "7d5ee51c885cc04f9ec89d620319ace2b8ddc8a94e2e13b47532eade6f5082e3",
+          "bit_length": 13123
+        },
+        "outcome": "gap",
+        "r": 8,
+        "search_complete": true,
+        "stats": {
+          "bounded_phase_calls": 13122,
+          "congruence_lift_levels": 84367,
+          "empty_exponent_classes": 13113,
+          "even_exponents_tested": 2594,
+          "intermediate_candidates": 13121,
+          "single_exponent_valuation_checks": 9373
+        }
+      }
+    ],
+    "cases_sha256": "ba270e1807ac3dac7b757229229c5979c6731ba5e6fcce3571dbbc0399076b16",
+    "scope": "Complete exactly-two-full-phase exclusion at sixteen specified endpoints; no all-inverse-word or universal-family assertion."
+  },
+  "new_lean_proof_claimed": false,
+  "polynomial_fraction_checks": {
+    "fraction_expansion_comparisons": 125,
+    "initial_prefix_identity_comparisons": 110,
+    "integral_cases_replayed_by_elementary_steps": 5,
+    "phase_parameter_tuples": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        3,
+        1,
+        2
+      ],
+      [
+        4,
+        1,
+        3,
+        2
+      ],
+      [
+        3,
+        5,
+        4,
+        6
+      ],
+      [
+        7,
+        2,
+        5,
+        1
+      ]
+    ]
+  },
+  "reviewed_source_sha256": {
+    "POLYNOMIAL.md": "3cb26e354af3c73863ffe58a93d56b5587ef60a4587e95c0e9d961eef72f023a",
+    "RATIONAL_FAMILIES.md": "51ff2478c2b608cafc8f2fa73eaed29b8dbc66b9f198e9c2199ac55b9bda5fb2",
+    "TWO_PHASE.md": "31366e744a36a9a8b3df87b155a219c863b162616734cd71d0e6afde06ce4aa0",
+    "UNIFORM_MERGER.md": "9987da4d922e012cfa9830a90978b748176818bf318c6c7faf6c2f62d5e00c06",
+    "polynomial_certificates.py": "4e9b90c482ed817829d74b4c093cacd263196209cdbfc0703fee28a940483782",
+    "rational_families.py": "a258481a9915c33e1e6d5bda25d35207498af87eb4dbe3575cf67a40dffb1bde",
+    "two_phase.py": "fb47bc1147313a8ccb53b6db3d9e3118d9829fec0575f9ce0a01252a7f22ac97",
+    "uniform_merger.py": "b15ca5c8354fa73c15b3c1026752aedd8389727dc2a6127dad47c41a1649952c"
+  },
+  "status": "passed",
+  "two_phase_forward_comparison": {
+    "complete_decisions": 16383,
+    "controls": [
+      {
+        "endpoint": 91,
+        "original": 32,
+        "source_middle_a_b_c_d": [
+          31,
+          121,
+          5,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "endpoint": 31,
+        "original": 110,
+        "source_middle_a_b_c_d": [
+          109,
+          41,
+          1,
+          2,
+          1,
+          1
+        ]
+      }
+    ],
+    "decision_sha256": "430f487f5061a779d63abac30b2871245e0710b0400b800040ebeb4cbe4c4440",
+    "endpoints_per_target": 129,
+    "found_decisions": 1196,
+    "original_target_range": [
+      2,
+      128
+    ],
+    "source_limit_exclusive": 128
+  },
+  "uniform_family": {
+    "affine_offset": [
+      26438939,
+      4194304
+    ],
+    "affine_scale": [
+      14348907,
+      4194304
+    ],
+    "base_original": 524287,
+    "base_source": 459759,
+    "common_checkpoint": 217924025,
+    "fixed_word": "1111011100101111110100",
+    "guard": {
+      "modulus": 3188646,
+      "residue": 19
+    },
+    "length": 22,
+    "odd_count": 15,
+    "old_catalogue_sha256": "7ef6152a141a79883e9886b9e5a57ba99fd655a5b96850302af231ff5a37a731",
+    "old_minimal_period": 1458,
+    "old_retained_residue": 19,
+    "positive_margin": {
+      "coefficient": 588665,
+      "constant": 6016777,
+      "denominator": 4782969
+    },
+    "scope": "Exact identities/order and L=19 paths; the all-exponent assertion has the proof in UNIFORM_MERGER.md.",
+    "source_word": "111101110010111111010011111111111111111110000",
+    "special_residual_hits_in_checked_range": [
+      2
+    ],
+    "special_residual_r_range_checked": [
+      1,
+      64
+    ],
+    "target_word": "11111111111111111110100"
+  },
+  "universal_coverage_claimed": false
+}

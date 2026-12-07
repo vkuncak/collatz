@@ -1,0 +1,106 @@
+{
+  "first_two_phase_residual_checks": [
+    {
+      "L": 7,
+      "covered_by_general_window": false,
+      "d": 5,
+      "one_run_b_candidates": 3,
+      "r": 1,
+      "steps_after_initial_odd_run": 5
+    },
+    {
+      "L": 19,
+      "covered_by_general_window": true,
+      "d": 4,
+      "one_run_b_candidates": 2,
+      "r": 2,
+      "steps_after_initial_odd_run": 4
+    },
+    {
+      "L": 55,
+      "covered_by_general_window": true,
+      "d": 5,
+      "one_run_b_candidates": 3,
+      "r": 3,
+      "steps_after_initial_odd_run": 5
+    },
+    {
+      "L": 163,
+      "covered_by_general_window": true,
+      "d": 4,
+      "one_run_b_candidates": 2,
+      "r": 4,
+      "steps_after_initial_odd_run": 4
+    },
+    {
+      "L": 487,
+      "covered_by_general_window": true,
+      "d": 5,
+      "one_run_b_candidates": 3,
+      "r": 5,
+      "steps_after_initial_odd_run": 5
+    },
+    {
+      "L": 1459,
+      "covered_by_general_window": true,
+      "d": 4,
+      "one_run_b_candidates": 2,
+      "r": 6,
+      "steps_after_initial_odd_run": 4
+    },
+    {
+      "L": 4375,
+      "covered_by_general_window": true,
+      "d": 5,
+      "one_run_b_candidates": 3,
+      "r": 7,
+      "steps_after_initial_odd_run": 5
+    },
+    {
+      "L": 13123,
+      "covered_by_general_window": true,
+      "d": 4,
+      "one_run_b_candidates": 2,
+      "r": 8,
+      "steps_after_initial_odd_run": 4
+    }
+  ],
+  "mersenne_window_checks": {
+    "L_max": 128,
+    "L_min": 2,
+    "checkpoints": 3158,
+    "one_run_b_candidates": 14713,
+    "smaller_sources": 0
+  },
+  "nonempty_control": {
+    "L": 4,
+    "checkpoint": 20,
+    "t": 2,
+    "witnesses": [
+      {
+        "a": 1,
+        "b": 0,
+        "source": 13
+      }
+    ]
+  },
+  "scope": "Finite independent checks; the uniform proofs are in RATIONAL_FAMILIES.md.",
+  "status": "passed",
+  "suffix_offset_inventory": {
+    "maximum_suffix_length": 12,
+    "words_checked": 4095
+  },
+  "two_phase_template_checks": {
+    "exact_reconstructions_of_original_target": 6,
+    "first_even_length_max": 6,
+    "integral_sources_at_least_original_target": 167,
+    "last_even_length_max": 7,
+    "r_max": 6,
+    "r_min": 1,
+    "short_odd_length_max": 6,
+    "smaller_sources": 0,
+    "template_instances_beyond_proved_cutoffs": 21041,
+    "u_max": 2,
+    "u_min": -4
+  }
+}

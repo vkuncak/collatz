@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "independent_full_integer_witness": {
+    "r": 7,
+    "q": 164,
+    "odd": 102,
+    "positive_excess": 40,
+    "word_sha256": "af2ef8829fa083011e51394a32e4545a1f0dfb8c9fcfc7c7139248d367861340"
+  },
+  "exact_consecutive_index_polynomial_controls": 14,
+  "finite_unbounded_r_scope": {
+    "r_min": 1,
+    "q_min": 1,
+    "q_max": 8192
+  },
+  "production_source_sha256": "6bf7b7df0b7fab001f64f30357350152da6e246332ce5a11fe46a36a7bcbc25d",
+  "verifier_source_sha256": "80540ba61fa1f40203afd6f45ae64450464e470fa2cbb820bd0766f07e705d2e"
+}

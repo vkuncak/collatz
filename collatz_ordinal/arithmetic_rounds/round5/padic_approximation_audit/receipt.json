@@ -1,0 +1,2230 @@
+{
+  "scope": "Exact finite controls; no uniform boundary exclusion.",
+  "yu_integer_majorant": 418755617984000,
+  "yu_majorant_below_10_to_15": true,
+  "formal_coefficients_checked": 16,
+  "first_four_logarithm_coefficients": [
+    "1",
+    "7/2",
+    "55/3",
+    "455/4"
+  ],
+  "boundary": {
+    "r_range": [
+      1,
+      200
+    ],
+    "logarithm_precision": 820,
+    "independent_logarithm_series_agree": true,
+    "formal_root_and_logarithmic_isometry_checks": 200,
+    "truncation_tail_checks": 599,
+    "indices_passing_necessary_boundary_valuation": [],
+    "maximum_numerator_valuation_excess": [
+      52,
+      5
+    ],
+    "rows": [
+      {
+        "r": 1,
+        "h0": 4,
+        "inverse_numerator_valuation": 1,
+        "required_valuation": 5,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 2,
+        "h0": 7,
+        "inverse_numerator_valuation": 3,
+        "required_valuation": 9,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 3,
+        "h0": 10,
+        "inverse_numerator_valuation": 3,
+        "required_valuation": 13,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 4,
+        "h0": 12,
+        "inverse_numerator_valuation": 6,
+        "required_valuation": 16,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 5,
+        "h0": 15,
+        "inverse_numerator_valuation": 5,
+        "required_valuation": 20,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 6,
+        "h0": 18,
+        "inverse_numerator_valuation": 7,
+        "required_valuation": 24,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 7,
+        "h0": 20,
+        "inverse_numerator_valuation": 7,
+        "required_valuation": 27,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 8,
+        "h0": 23,
+        "inverse_numerator_valuation": 9,
+        "required_valuation": 31,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 9,
+        "h0": 26,
+        "inverse_numerator_valuation": 9,
+        "required_valuation": 35,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 10,
+        "h0": 29,
+        "inverse_numerator_valuation": 12,
+        "required_valuation": 39,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 11,
+        "h0": 31,
+        "inverse_numerator_valuation": 11,
+        "required_valuation": 42,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 12,
+        "h0": 34,
+        "inverse_numerator_valuation": 13,
+        "required_valuation": 46,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 13,
+        "h0": 37,
+        "inverse_numerator_valuation": 13,
+        "required_valuation": 50,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 14,
+        "h0": 39,
+        "inverse_numerator_valuation": 15,
+        "required_valuation": 53,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 15,
+        "h0": 42,
+        "inverse_numerator_valuation": 15,
+        "required_valuation": 57,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 16,
+        "h0": 45,
+        "inverse_numerator_valuation": 19,
+        "required_valuation": 61,
+        "rational_truncation_errors": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "r": 17,
+        "h0": 48,
+        "inverse_numerator_valuation": 17,
+        "required_valuation": 65,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 18,
+        "h0": 50,
+        "inverse_numerator_valuation": 19,
+        "required_valuation": 68,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 19,
+        "h0": 53,
+        "inverse_numerator_valuation": 19,
+        "required_valuation": 72,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 20,
+        "h0": 56,
+        "inverse_numerator_valuation": 21,
+        "required_valuation": 76,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 21,
+        "h0": 58,
+        "inverse_numerator_valuation": 21,
+        "required_valuation": 79,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 22,
+        "h0": 61,
+        "inverse_numerator_valuation": 24,
+        "required_valuation": 83,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 23,
+        "h0": 64,
+        "inverse_numerator_valuation": 23,
+        "required_valuation": 87,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 24,
+        "h0": 67,
+        "inverse_numerator_valuation": 25,
+        "required_valuation": 91,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 25,
+        "h0": 69,
+        "inverse_numerator_valuation": 25,
+        "required_valuation": 94,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 26,
+        "h0": 72,
+        "inverse_numerator_valuation": 27,
+        "required_valuation": 98,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 27,
+        "h0": 75,
+        "inverse_numerator_valuation": 27,
+        "required_valuation": 102,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 28,
+        "h0": 77,
+        "inverse_numerator_valuation": 30,
+        "required_valuation": 105,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 29,
+        "h0": 80,
+        "inverse_numerator_valuation": 29,
+        "required_valuation": 109,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 30,
+        "h0": 83,
+        "inverse_numerator_valuation": 31,
+        "required_valuation": 113,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 31,
+        "h0": 85,
+        "inverse_numerator_valuation": 31,
+        "required_valuation": 116,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 32,
+        "h0": 88,
+        "inverse_numerator_valuation": 33,
+        "required_valuation": 120,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 33,
+        "h0": 91,
+        "inverse_numerator_valuation": 33,
+        "required_valuation": 124,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 34,
+        "h0": 94,
+        "inverse_numerator_valuation": 37,
+        "required_valuation": 128,
+        "rational_truncation_errors": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "r": 35,
+        "h0": 96,
+        "inverse_numerator_valuation": 35,
+        "required_valuation": 131,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 36,
+        "h0": 99,
+        "inverse_numerator_valuation": 37,
+        "required_valuation": 135,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 37,
+        "h0": 102,
+        "inverse_numerator_valuation": 37,
+        "required_valuation": 139,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 38,
+        "h0": 104,
+        "inverse_numerator_valuation": 39,
+        "required_valuation": 142,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 39,
+        "h0": 107,
+        "inverse_numerator_valuation": 39,
+        "required_valuation": 146,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 40,
+        "h0": 110,
+        "inverse_numerator_valuation": 42,
+        "required_valuation": 150,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 41,
+        "h0": 113,
+        "inverse_numerator_valuation": 41,
+        "required_valuation": 154,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 42,
+        "h0": 115,
+        "inverse_numerator_valuation": 43,
+        "required_valuation": 157,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 43,
+        "h0": 118,
+        "inverse_numerator_valuation": 43,
+        "required_valuation": 161,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 44,
+        "h0": 121,
+        "inverse_numerator_valuation": 45,
+        "required_valuation": 165,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 45,
+        "h0": 123,
+        "inverse_numerator_valuation": 45,
+        "required_valuation": 168,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 46,
+        "h0": 126,
+        "inverse_numerator_valuation": 48,
+        "required_valuation": 172,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 47,
+        "h0": 129,
+        "inverse_numerator_valuation": 47,
+        "required_valuation": 176,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 48,
+        "h0": 132,
+        "inverse_numerator_valuation": 49,
+        "required_valuation": 180,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 49,
+        "h0": 134,
+        "inverse_numerator_valuation": 49,
+        "required_valuation": 183,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 50,
+        "h0": 137,
+        "inverse_numerator_valuation": 51,
+        "required_valuation": 187,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 51,
+        "h0": 140,
+        "inverse_numerator_valuation": 51,
+        "required_valuation": 191,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 52,
+        "h0": 142,
+        "inverse_numerator_valuation": 57,
+        "required_valuation": 194,
+        "rational_truncation_errors": [
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "r": 53,
+        "h0": 145,
+        "inverse_numerator_valuation": 53,
+        "required_valuation": 198,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 54,
+        "h0": 148,
+        "inverse_numerator_valuation": 55,
+        "required_valuation": 202,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 55,
+        "h0": 151,
+        "inverse_numerator_valuation": 55,
+        "required_valuation": 206,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 56,
+        "h0": 153,
+        "inverse_numerator_valuation": 57,
+        "required_valuation": 209,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 57,
+        "h0": 156,
+        "inverse_numerator_valuation": 57,
+        "required_valuation": 213,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 58,
+        "h0": 159,
+        "inverse_numerator_valuation": 60,
+        "required_valuation": 217,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 59,
+        "h0": 161,
+        "inverse_numerator_valuation": 59,
+        "required_valuation": 220,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 60,
+        "h0": 164,
+        "inverse_numerator_valuation": 61,
+        "required_valuation": 224,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 61,
+        "h0": 167,
+        "inverse_numerator_valuation": 61,
+        "required_valuation": 228,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 62,
+        "h0": 169,
+        "inverse_numerator_valuation": 63,
+        "required_valuation": 231,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 63,
+        "h0": 172,
+        "inverse_numerator_valuation": 63,
+        "required_valuation": 235,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 64,
+        "h0": 175,
+        "inverse_numerator_valuation": 66,
+        "required_valuation": 239,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 65,
+        "h0": 178,
+        "inverse_numerator_valuation": 65,
+        "required_valuation": 243,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 66,
+        "h0": 180,
+        "inverse_numerator_valuation": 67,
+        "required_valuation": 246,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 67,
+        "h0": 183,
+        "inverse_numerator_valuation": 67,
+        "required_valuation": 250,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 68,
+        "h0": 186,
+        "inverse_numerator_valuation": 69,
+        "required_valuation": 254,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 69,
+        "h0": 188,
+        "inverse_numerator_valuation": 69,
+        "required_valuation": 257,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 70,
+        "h0": 191,
+        "inverse_numerator_valuation": 73,
+        "required_valuation": 261,
+        "rational_truncation_errors": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "r": 71,
+        "h0": 194,
+        "inverse_numerator_valuation": 71,
+        "required_valuation": 265,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 72,
+        "h0": 197,
+        "inverse_numerator_valuation": 73,
+        "required_valuation": 269,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 73,
+        "h0": 199,
+        "inverse_numerator_valuation": 73,
+        "required_valuation": 272,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 74,
+        "h0": 202,
+        "inverse_numerator_valuation": 75,
+        "required_valuation": 276,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 75,
+        "h0": 205,
+        "inverse_numerator_valuation": 75,
+        "required_valuation": 280,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 76,
+        "h0": 207,
+        "inverse_numerator_valuation": 78,
+        "required_valuation": 283,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 77,
+        "h0": 210,
+        "inverse_numerator_valuation": 77,
+        "required_valuation": 287,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 78,
+        "h0": 213,
+        "inverse_numerator_valuation": 79,
+        "required_valuation": 291,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 79,
+        "h0": 216,
+        "inverse_numerator_valuation": 79,
+        "required_valuation": 295,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 80,
+        "h0": 218,
+        "inverse_numerator_valuation": 81,
+        "required_valuation": 298,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 81,
+        "h0": 221,
+        "inverse_numerator_valuation": 81,
+        "required_valuation": 302,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 82,
+        "h0": 224,
+        "inverse_numerator_valuation": 84,
+        "required_valuation": 306,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 83,
+        "h0": 226,
+        "inverse_numerator_valuation": 83,
+        "required_valuation": 309,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 84,
+        "h0": 229,
+        "inverse_numerator_valuation": 85,
+        "required_valuation": 313,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 85,
+        "h0": 232,
+        "inverse_numerator_valuation": 85,
+        "required_valuation": 317,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 86,
+        "h0": 235,
+        "inverse_numerator_valuation": 87,
+        "required_valuation": 321,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 87,
+        "h0": 237,
+        "inverse_numerator_valuation": 87,
+        "required_valuation": 324,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 88,
+        "h0": 240,
+        "inverse_numerator_valuation": 91,
+        "required_valuation": 328,
+        "rational_truncation_errors": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "r": 89,
+        "h0": 243,
+        "inverse_numerator_valuation": 89,
+        "required_valuation": 332,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 90,
+        "h0": 245,
+        "inverse_numerator_valuation": 91,
+        "required_valuation": 335,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 91,
+        "h0": 248,
+        "inverse_numerator_valuation": 91,
+        "required_valuation": 339,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 92,
+        "h0": 251,
+        "inverse_numerator_valuation": 93,
+        "required_valuation": 343,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 93,
+        "h0": 253,
+        "inverse_numerator_valuation": 93,
+        "required_valuation": 346,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 94,
+        "h0": 256,
+        "inverse_numerator_valuation": 96,
+        "required_valuation": 350,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 95,
+        "h0": 259,
+        "inverse_numerator_valuation": 95,
+        "required_valuation": 354,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 96,
+        "h0": 262,
+        "inverse_numerator_valuation": 97,
+        "required_valuation": 358,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 97,
+        "h0": 264,
+        "inverse_numerator_valuation": 97,
+        "required_valuation": 361,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 98,
+        "h0": 267,
+        "inverse_numerator_valuation": 99,
+        "required_valuation": 365,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 99,
+        "h0": 270,
+        "inverse_numerator_valuation": 99,
+        "required_valuation": 369,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 100,
+        "h0": 272,
+        "inverse_numerator_valuation": 102,
+        "required_valuation": 372,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 101,
+        "h0": 275,
+        "inverse_numerator_valuation": 101,
+        "required_valuation": 376,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 102,
+        "h0": 278,
+        "inverse_numerator_valuation": 103,
+        "required_valuation": 380,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 103,
+        "h0": 281,
+        "inverse_numerator_valuation": 103,
+        "required_valuation": 384,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 104,
+        "h0": 283,
+        "inverse_numerator_valuation": 105,
+        "required_valuation": 387,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 105,
+        "h0": 286,
+        "inverse_numerator_valuation": 105,
+        "required_valuation": 391,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 106,
+        "h0": 289,
+        "inverse_numerator_valuation": 110,
+        "required_valuation": 395,
+        "rational_truncation_errors": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "r": 107,
+        "h0": 291,
+        "inverse_numerator_valuation": 107,
+        "required_valuation": 398,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 108,
+        "h0": 294,
+        "inverse_numerator_valuation": 109,
+        "required_valuation": 402,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 109,
+        "h0": 297,
+        "inverse_numerator_valuation": 109,
+        "required_valuation": 406,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 110,
+        "h0": 300,
+        "inverse_numerator_valuation": 111,
+        "required_valuation": 410,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 111,
+        "h0": 302,
+        "inverse_numerator_valuation": 111,
+        "required_valuation": 413,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 112,
+        "h0": 305,
+        "inverse_numerator_valuation": 114,
+        "required_valuation": 417,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 113,
+        "h0": 308,
+        "inverse_numerator_valuation": 113,
+        "required_valuation": 421,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 114,
+        "h0": 310,
+        "inverse_numerator_valuation": 115,
+        "required_valuation": 424,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 115,
+        "h0": 313,
+        "inverse_numerator_valuation": 115,
+        "required_valuation": 428,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 116,
+        "h0": 316,
+        "inverse_numerator_valuation": 117,
+        "required_valuation": 432,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 117,
+        "h0": 319,
+        "inverse_numerator_valuation": 117,
+        "required_valuation": 436,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 118,
+        "h0": 321,
+        "inverse_numerator_valuation": 120,
+        "required_valuation": 439,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 119,
+        "h0": 324,
+        "inverse_numerator_valuation": 119,
+        "required_valuation": 443,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 120,
+        "h0": 327,
+        "inverse_numerator_valuation": 121,
+        "required_valuation": 447,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 121,
+        "h0": 329,
+        "inverse_numerator_valuation": 121,
+        "required_valuation": 450,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 122,
+        "h0": 332,
+        "inverse_numerator_valuation": 123,
+        "required_valuation": 454,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 123,
+        "h0": 335,
+        "inverse_numerator_valuation": 123,
+        "required_valuation": 458,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 124,
+        "h0": 337,
+        "inverse_numerator_valuation": 127,
+        "required_valuation": 461,
+        "rational_truncation_errors": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "r": 125,
+        "h0": 340,
+        "inverse_numerator_valuation": 125,
+        "required_valuation": 465,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 126,
+        "h0": 343,
+        "inverse_numerator_valuation": 127,
+        "required_valuation": 469,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 127,
+        "h0": 346,
+        "inverse_numerator_valuation": 127,
+        "required_valuation": 473,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 128,
+        "h0": 348,
+        "inverse_numerator_valuation": 129,
+        "required_valuation": 476,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 129,
+        "h0": 351,
+        "inverse_numerator_valuation": 129,
+        "required_valuation": 480,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 130,
+        "h0": 354,
+        "inverse_numerator_valuation": 132,
+        "required_valuation": 484,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 131,
+        "h0": 356,
+        "inverse_numerator_valuation": 131,
+        "required_valuation": 487,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 132,
+        "h0": 359,
+        "inverse_numerator_valuation": 133,
+        "required_valuation": 491,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 133,
+        "h0": 362,
+        "inverse_numerator_valuation": 133,
+        "required_valuation": 495,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 134,
+        "h0": 365,
+        "inverse_numerator_valuation": 135,
+        "required_valuation": 499,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 135,
+        "h0": 367,
+        "inverse_numerator_valuation": 135,
+        "required_valuation": 502,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 136,
+        "h0": 370,
+        "inverse_numerator_valuation": 138,
+        "required_valuation": 506,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 137,
+        "h0": 373,
+        "inverse_numerator_valuation": 137,
+        "required_valuation": 510,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 138,
+        "h0": 375,
+        "inverse_numerator_valuation": 139,
+        "required_valuation": 513,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 139,
+        "h0": 378,
+        "inverse_numerator_valuation": 139,
+        "required_valuation": 517,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 140,
+        "h0": 381,
+        "inverse_numerator_valuation": 141,
+        "required_valuation": 521,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 141,
+        "h0": 384,
+        "inverse_numerator_valuation": 141,
+        "required_valuation": 525,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 142,
+        "h0": 386,
+        "inverse_numerator_valuation": 145,
+        "required_valuation": 528,
+        "rational_truncation_errors": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "r": 143,
+        "h0": 389,
+        "inverse_numerator_valuation": 143,
+        "required_valuation": 532,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 144,
+        "h0": 392,
+        "inverse_numerator_valuation": 145,
+        "required_valuation": 536,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 145,
+        "h0": 394,
+        "inverse_numerator_valuation": 145,
+        "required_valuation": 539,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 146,
+        "h0": 397,
+        "inverse_numerator_valuation": 147,
+        "required_valuation": 543,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 147,
+        "h0": 400,
+        "inverse_numerator_valuation": 147,
+        "required_valuation": 547,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 148,
+        "h0": 403,
+        "inverse_numerator_valuation": 150,
+        "required_valuation": 551,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 149,
+        "h0": 405,
+        "inverse_numerator_valuation": 149,
+        "required_valuation": 554,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 150,
+        "h0": 408,
+        "inverse_numerator_valuation": 151,
+        "required_valuation": 558,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 151,
+        "h0": 411,
+        "inverse_numerator_valuation": 151,
+        "required_valuation": 562,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 152,
+        "h0": 413,
+        "inverse_numerator_valuation": 153,
+        "required_valuation": 565,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 153,
+        "h0": 416,
+        "inverse_numerator_valuation": 153,
+        "required_valuation": 569,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 154,
+        "h0": 419,
+        "inverse_numerator_valuation": 156,
+        "required_valuation": 573,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 155,
+        "h0": 421,
+        "inverse_numerator_valuation": 155,
+        "required_valuation": 576,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 156,
+        "h0": 424,
+        "inverse_numerator_valuation": 157,
+        "required_valuation": 580,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 157,
+        "h0": 427,
+        "inverse_numerator_valuation": 157,
+        "required_valuation": 584,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 158,
+        "h0": 430,
+        "inverse_numerator_valuation": 159,
+        "required_valuation": 588,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 159,
+        "h0": 432,
+        "inverse_numerator_valuation": 159,
+        "required_valuation": 591,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 160,
+        "h0": 435,
+        "inverse_numerator_valuation": 164,
+        "required_valuation": 595,
+        "rational_truncation_errors": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "r": 161,
+        "h0": 438,
+        "inverse_numerator_valuation": 161,
+        "required_valuation": 599,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 162,
+        "h0": 440,
+        "inverse_numerator_valuation": 163,
+        "required_valuation": 602,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 163,
+        "h0": 443,
+        "inverse_numerator_valuation": 163,
+        "required_valuation": 606,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 164,
+        "h0": 446,
+        "inverse_numerator_valuation": 165,
+        "required_valuation": 610,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 165,
+        "h0": 449,
+        "inverse_numerator_valuation": 165,
+        "required_valuation": 614,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 166,
+        "h0": 451,
+        "inverse_numerator_valuation": 168,
+        "required_valuation": 617,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 167,
+        "h0": 454,
+        "inverse_numerator_valuation": 167,
+        "required_valuation": 621,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 168,
+        "h0": 457,
+        "inverse_numerator_valuation": 169,
+        "required_valuation": 625,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 169,
+        "h0": 459,
+        "inverse_numerator_valuation": 169,
+        "required_valuation": 628,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 170,
+        "h0": 462,
+        "inverse_numerator_valuation": 171,
+        "required_valuation": 632,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 171,
+        "h0": 465,
+        "inverse_numerator_valuation": 171,
+        "required_valuation": 636,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 172,
+        "h0": 468,
+        "inverse_numerator_valuation": 174,
+        "required_valuation": 640,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 173,
+        "h0": 470,
+        "inverse_numerator_valuation": 173,
+        "required_valuation": 643,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 174,
+        "h0": 473,
+        "inverse_numerator_valuation": 175,
+        "required_valuation": 647,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 175,
+        "h0": 476,
+        "inverse_numerator_valuation": 175,
+        "required_valuation": 651,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 176,
+        "h0": 478,
+        "inverse_numerator_valuation": 177,
+        "required_valuation": 654,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 177,
+        "h0": 481,
+        "inverse_numerator_valuation": 177,
+        "required_valuation": 658,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 178,
+        "h0": 484,
+        "inverse_numerator_valuation": 181,
+        "required_valuation": 662,
+        "rational_truncation_errors": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "r": 179,
+        "h0": 487,
+        "inverse_numerator_valuation": 179,
+        "required_valuation": 666,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 180,
+        "h0": 489,
+        "inverse_numerator_valuation": 181,
+        "required_valuation": 669,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 181,
+        "h0": 492,
+        "inverse_numerator_valuation": 181,
+        "required_valuation": 673,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 182,
+        "h0": 495,
+        "inverse_numerator_valuation": 183,
+        "required_valuation": 677,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 183,
+        "h0": 497,
+        "inverse_numerator_valuation": 183,
+        "required_valuation": 680,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 184,
+        "h0": 500,
+        "inverse_numerator_valuation": 186,
+        "required_valuation": 684,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 185,
+        "h0": 503,
+        "inverse_numerator_valuation": 185,
+        "required_valuation": 688,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 186,
+        "h0": 505,
+        "inverse_numerator_valuation": 187,
+        "required_valuation": 691,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 187,
+        "h0": 508,
+        "inverse_numerator_valuation": 187,
+        "required_valuation": 695,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 188,
+        "h0": 511,
+        "inverse_numerator_valuation": 189,
+        "required_valuation": 699,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 189,
+        "h0": 514,
+        "inverse_numerator_valuation": 189,
+        "required_valuation": 703,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 190,
+        "h0": 516,
+        "inverse_numerator_valuation": 192,
+        "required_valuation": 706,
+        "rational_truncation_errors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "r": 191,
+        "h0": 519,
+        "inverse_numerator_valuation": 191,
+        "required_valuation": 710,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 192,
+        "h0": 522,
+        "inverse_numerator_valuation": 193,
+        "required_valuation": 714,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 193,
+        "h0": 524,
+        "inverse_numerator_valuation": 193,
+        "required_valuation": 717,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 194,
+        "h0": 527,
+        "inverse_numerator_valuation": 195,
+        "required_valuation": 721,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 195,
+        "h0": 530,
+        "inverse_numerator_valuation": 195,
+        "required_valuation": 725,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 196,
+        "h0": 533,
+        "inverse_numerator_valuation": 199,
+        "required_valuation": 729,
+        "rational_truncation_errors": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "r": 197,
+        "h0": 535,
+        "inverse_numerator_valuation": 197,
+        "required_valuation": 732,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 198,
+        "h0": 538,
+        "inverse_numerator_valuation": 199,
+        "required_valuation": 736,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "r": 199,
+        "h0": 541,
+        "inverse_numerator_valuation": 199,
+        "required_valuation": 740,
+        "rational_truncation_errors": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "r": 200,
+        "h0": 543,
+        "inverse_numerator_valuation": 201,
+        "required_valuation": 743,
+        "rational_truncation_errors": [
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "checker_sha256": "9135e41f354036b43dccf5db7c3afdcc68c3b54cad1f00f9af0c3805c5604cad"
+}

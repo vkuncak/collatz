@@ -1,3 +1,320 @@
+# Rational-tail approximation review
+
+Date: 7 December 2026. Starting unmerged commit:
+`9fcc6f13b8e6c853f19e198d641147dfb785e16c`.
+Supporting research snapshot: `5aa9ecca337797b289f2be1b7ca39d30a1261b7a`.
+The continuation remains on `research/arithmetic-reductions`; no merge is performed.
+
+## Established results and precise remaining gap
+
+Cancellation lowers the simple Padé height from degree about 2N to 3N/2.
+This removes both old multiplier restrictions and gives irrationality of
+the Thue–Morse product at every binary parameter 2^p/3^s. The associated
+binary code has a rational seed exactly when its two code words commute.
+
+A finite catalogue of 41 integer polynomial pairs supplies intermediate
+approximation scales. Exact initial errors and a polynomial identity
+modulo two control the entire 2-adic error, including valuation one.
+Its intervals cover every L>=2241. The actual residual checkpoint therefore
+disagrees with the designated word within 4L for every r>=7; exact small
+exceptions prove the same for every remaining index.
+
+Arbitrary prefix replacements retain exact approximation error, with a
+height cost depending on the prefix length. The all-(r,d) deadline is
+4(L_r+d), with 11,256 boundary pairs as explicit finite dependencies.
+It forces logarithmic Hamming separation and excludes infinite edits
+whose successive endpoint ratios have limsup greater than four.
+
+Periodic rational approximants handle all injective uniform binary
+codings of v_2(n+1) mod k. A general eventual-periodic seed height also
+proves the rational factor-complexity bound and the Sturmian exclusion.
+The finite 8L low-complexity criterion forces a positive cycle, then uses
+the existing first-crossing threshold at its minimum to obtain actual
+descent by 5L+6. No new cycle assumption is made.
+
+The sufficient odd-count condition remains open uniformly. Relative to
+the designated pattern it requires a net 1→0 correction at least
+A_W(4L)-floor(17L/8), which is at least (41L-8)/56. The new mismatch
+bound gives only one unsigned disagreement at 4L. The report explicitly
+retains this distinction and does not claim general Collatz coverage.
+
+## Review, checks, and preservation
+
+The ordinary proofs received independent component and source-to-report
+reviews. The reviews checked exact parity guards, both signs of rational
+approximants, equality with an approximant, unbounded parameter ranges,
+interval endpoints, and all height costs. The report states m>=0 in the
+catalogue lift separately from m>=1 in the cancelled family. A generic
+ranking-function sentence was clarified to allow strict decrease in a
+proved well-founded range as well as a uniform positive real decrement.
+
+All four new exact checkers were executed by root. The three independently
+authored components were also executed by their authors. The 41 catalogue
+entries received a separate independent convolution and critical-valuation
+audit. Full counts and frozen source hashes are in the component receipts
+and artifact manifest. All 327 earlier report-source hashes are unchanged;
+the 188 historical formal hashes and 464 audited declarations retain their
+previous scope. No historical Lean replay or new formal declaration is
+claimed. The final build, reference checks, and PDF review are recorded in
+report_validation.json.
+
+The literature audit distinguishes reciprocal-integer real
+specializations and integer-prime-power p-adic specializations from the
+rational arguments used here. Direct proofs supply the latter. Relevant
+published Sturmian work and overlapping public working notes are credited;
+no novelty or unreviewed transcendence claim is adopted.
+
+---
+
+# Cumulative parity and nonperiodic approximation review
+
+Date: 7 December 2026. Starting unmerged commit:
+`b1412ee05e4b3199c421bb469f24bd1335dcdeaf`.
+Supporting research snapshot: `b9ef319c262605e12373cb88a48b3b6de9c648a2`.
+The continuation remains on `research/arithmetic-reductions`; no merge is performed.
+
+## Established results and remaining statement
+
+The new main section defines positive odd excess and separates a proved
+all-index fixed-window certificate from the still unproved growing endpoint.
+The exact scan covers all r=1,...,4095 through q=8192; the elementary
+E_+(q)<=q inequality extends the result to every larger index. All stored
+4L tails through r=12 pass the same excess bound. An independently replayed
+r7,q164 witness refutes three stronger proposed estimates.
+
+Yu's original prime-two theorem now gives a signed repetition bound after
+an arbitrary actual prefix. Before first crossing, short contracting words
+cannot be at an affine fixed point. Iteration gives a cumulative bound on
+repeated-block descriptions and an effective structural descent criterion.
+The first 3^r-3 tail steps cannot cross even if every bit were even, yielding
+an unconditional lower bound on the number of actual constant runs. The
+height of the late all-odd target is proved to grow with the prefix length.
+
+The Thue–Morse code 0→110,1→1110 is expanding at every prefix and contains
+no fourth power. Its exact 2-adic seed is nevertheless irrational: explicit
+Padé approximants have error valuation 21N+1 and height below 243^(2N),
+contradicting rationality because 2^21>243^2. The proof generalizes to the
+stated paired-block class. Its finite version bounds agreement with an
+actual residual checkpoint by fewer than 21L_r+45 bits. A mismatch does
+not imply descent. The final main section states the remaining endpoint
+bound and the missing coverage needed for a broader approximation method.
+
+## Review, exact checks, and preservation
+
+The approximation proof received independent review by rational_heights,
+diophantine_tools and polynomial_measures. Root reviewed all component
+notes. The arithmetic and search proofs received reciprocal review,
+including the original Yu statement and all height/nonvanishing conditions.
+The source-to-LaTeX review corrected domain, fixed-point, powered-product,
+cutoff and overlapping-count wording; no new theorem formula was changed.
+
+Five component drivers ran. Root independently reran the arithmetic,
+symbolic, Padé and complete-integer control drivers; rational_heights ran
+the complete 33,546,240-bit modular scan and the 6,377,328-bit stored-tail
+audit. These audits overlap. The Padé controls check exact errors through
+10,764 bits and parity guards through 4,096 bits. The finite computations
+control formulas and certify their declared finite windows; the infinite
+claims rest on the written proofs and the checked published input.
+
+The component freezes 17 artifacts plus its manifest and 18 older
+dependencies. All 309 earlier manifested source hashes are preserved.
+The 188 historical formal-artifact hashes and 464 audited declarations
+retain their historical scope. No new Lean declaration or replay is claimed.
+The build, source pin, references and PDF review are recorded separately in
+report_validation.json.
+
+---
+
+# Actual parity continuation review
+
+Date: 7 December 2026. Starting unmerged commit:
+`5ff0e254668bd54e5710990de82f6b942b3b8e3d`.
+Supporting research snapshot: `913515f4a13fe7ecf6e7b5128e917eefeb3d035f`.
+The continuation remains on `research/arithmetic-reductions`; no merge is performed.
+
+## Established results and remaining claim
+
+The new main section normalizes every residual trajectory at the actual
+checkpoint H_r, reached after L_r+6 steps with L_r+2 odd steps. On either
+index-parity branch its parameter map is a bijective 2-adic isometry, so
+every finite tail word has one exact parameter class. The proof includes
+the maximal initial guards, modular evaluator, and the distinction between
+an infinite 2-adic branch and an ordinary nonnegative parameter.
+
+The conditional count A_r(4L_r)<=floor(17L_r/8) implies first actual descent
+by 5L_r+6. The coefficient comparison and finite threshold exceptions are
+fully checked. The count itself remains an open all-index statement. Exact
+traces verify it for r=1,...,12 and disprove the narrower half-balance
+condition at 3L_r for six of those indices. The largest new first descent
+is at step 4,044,912 from an input of 1,062,883 binary digits.
+
+A separate uniform theorem bounds consecutive repetitions of any expanding
+word by 2*10^16*(r+1). The original prime-two specialization of Yu retains
+the variable word height and checks nonvanishing explicitly. This theorem
+does not imply a balance bound for irregular tails.
+
+## Review and exact checks
+
+Root, rational_heights and diophantine_tools independently reviewed the
+checkpoint and classifier proofs. Root and polynomial_measures reviewed
+the forward bounds, including the original rendered Yu statement.
+The source-to-LaTeX review checked all new theorem hypotheses, the new
+large-input table, the failed trial condition and the final open targets.
+The classical parity-coding source was checked at its publisher; the
+family-specific statement is proved independently.
+
+Three component validation drivers were executed. The original eight
+actual traces have independent elementary replays and match prior parity
+hashes. Every index has an independent 256-step replay from its exact
+canonical checkpoint. The four new larger cases use exact GMP phases,
+certified rational logarithm bounds, exact crossing powers and stored
+checkpoint values. Root additionally checked all twelve crossing powers,
+descent endpoints, preceding steps and tail-count margins, and compared
+all eight overlapping cases between the independent implementations.
+
+The component freezes 100 artifacts plus its manifest. No earlier research
+source was changed; all 208 previously manifested hashes are preserved.
+The 188 historical formal-artifact hashes and 464 audited Lean declarations
+retain their previous scope. No new Lean declaration or replay is claimed.
+The completed build, references, source pin and PDF review are recorded in
+report_validation.json.
+
+---
+
+# Earlier report reviews (historical snapshots)
+
+# Five-round arithmetic and approximation review
+
+Date: 6 December 2026. Starting unmerged commit: `b20286b1cd877aade9d7944b9287964e57697125`.
+Supporting research snapshot: `82747425c59ef01e9f4b9f083c48d2807825104b`.
+The branch remains `research/arithmetic-reductions`; no merge is performed.
+
+## Established results and editorial allocation
+
+Five dependent research rounds were completed. The main text groups their
+results by dependencies: anchors and word descriptions; complete two-phase
+classification; ternary precision and Yu growth; algebraic targets and the
+uniform deficit restriction; real approximation and forward thresholds.
+The final section states the missing actual crossing and coverage events.
+The older fixed-one-long-run theorem is retained with its existing proof
+in the arithmetic appendix; the literature audit has a separate appendix.
+
+The strongest inverse result excludes K=r for every r, using an algebraic
+root of degree at most four and height O(r), Yu's theorem, the full
+exponential depth required by the source comparison, and 63 exact finite
+cases. The variable-degree extension gives 3^(7K-6r)<10^21(r+1)^3 and
+excludes each fixed band for r>=max(14j,128). Neither excludes all remaining
+deficits or arbitrary longer inverse words. No infinite positive residual
+subfamily or Collatz proof was obtained.
+
+## Mathematical and literature review
+
+The root reviewed the new source proofs, and the main classifications and
+external-theorem transfers received independent mathematical cross-review.
+The precise Rhin H>=2 statement was checked in Siefken's primary research
+application; the full original Rhin proof was inaccessible. Yu's original
+printed pages 241–242 were read as images by independent reviewers. A
+preliminary mismatched constant transcription was corrected before any
+research commit. The retained source formula, complex-log normalization,
+height refinement, local field degree, algebraic height, nonvanishing, and
+integer coefficient majorants were all checked explicitly.
+
+The unit-equation citation now states a solution-count theorem, not a
+height bound. The six-phase construction is explicitly identified as
+nonresonant. The failed additive Padé substitutions retain their actual
+hypotheses. The algebraic-root transfer is distinguished from the weaker
+rational-truncation route; only the former retains the exponential
+depth needed to close the boundary.
+
+The source-to-LaTeX review restored explicit integer domains in the Rhin
+bound, handled the constant-odd-polynomial case before the analytic proof,
+listed residue precision ranges, and retained the fixed-anchor scope of
+the polynomial-word obstruction. The new algebraic theorem and all table
+values agree with the frozen sources.
+
+## Exact evidence and preservation
+
+Fifteen component checkers were executed during these five rounds. Their
+receipts separate finite controls from uniform arguments and the published
+external input. All 65 component artifacts are frozen in an artifact
+manifest, with the earlier two-phase implementation as an explicit
+dependency. Root also checked the nested source hashes.
+
+Every one of the 142 previously manifested source hashes is preserved.
+All 188 historical formal-artifact hashes and 464 audited Lean declarations
+remain historical evidence; no Lean replay or new declaration is claimed.
+No old research artifact outside the new component was edited. The final
+PDF build, references, pinned-source checks, and visual review are recorded
+in report_validation.json.
+
+---
+
+# Earlier reviews (historical snapshots)
+
+The following records retain their original conclusions and scopes.
+Their statements about what was new apply to their own snapshots.
+
+# Arithmetic-reduction research and report review
+
+Date: 6 December 2026. Branch base: `bf557f5fc9e5644986e253bc37ea4d3aecf46c24`
+(merged `main`). Supporting research snapshot: `ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7`.
+
+## Established results and scope
+
+The continuation follows the recommended arithmetic direction: exact affine
+multipliers, ordered offsets, divisibility, and polynomial source margins.
+The new main section presents a uniform six-phase merger for an infinite
+Mersenne exponent class; a complete two-phase minimum-source decision;
+arbitrary-word initial-checkpoint depth bounds; a proportional one-run delay;
+and precise obstructions to short inverse templates. Longer auxiliary proofs
+are preserved in a separate appendix. The main text still ends with the most
+promising mathematical directions.
+
+The positive family has exponent guard L=19 modulo 3,188,646 and source
+(4194304N-6016777)/4782969. Its original-source margin is positive and its
+paths have fully proved maximal phase boundaries. Its intersection with
+L_r=2*3^r+1 is exactly r=2. The report does not turn that fact into coverage of
+an infinite subfamily of the designated residual inputs.
+
+The universal checkpoint bound allows arbitrary inverse phase counts. Its
+stronger form uses all 1,313 first-hit paths as explicit finite dependencies,
+with maximum odd count 66 and minimum coefficient 2^-17. The two-phase
+algorithm permits intermediate values above the original input and retains
+all final odd depths. Its quadratic claim counts integer candidate tests,
+not bit operations. Sixteen large-input gap decisions remain finite results.
+
+## Mathematical review and validation performed
+
+Root and collaborating agents reviewed the ordinary proofs. Independent
+source-to-report review checked every new theorem and prompted two explicit
+integer hypotheses: integer R>=1 in the strengthening and K in N in the
+resonant template. The arbitrary-word lift distinguishes an actual lifted
+prefix from its formal suffix. The stronger resonant exclusion is retained:
+a<=K+r+1 is impossible, so a+c>=L+r+3 is necessary in that branch.
+
+All five new component checkers were run and their JSON outputs archived.
+The independent checker compares the production two-phase algorithm with its
+own elementary forward enumeration, compares source margins with Fraction
+inversion, reconstructs the 1,313 auxiliary paths, and exhausts all smaller
+starts for N=127 and N=524287. The unique merger in the second finite scan
+is 459759. The fixed 22-bit prefix was also replayed at the next exponent
+in the new congruence class, using 3,188,665-bit inputs; the later long phase
+is established symbolically rather than replayed millions of times.
+
+The report explains the hypotheses needed for a rational-approximation
+cutoff, fixed-dimensional unit equations, and polynomial positivity methods.
+No application of a general transcendence or unit-equation theorem is claimed
+for the new results, which were proved by exact arithmetic. No new Lean
+result, external peer review, or universal Collatz coverage is asserted.
+
+The source manifest preserves all earlier listed hashes and pins the new
+component plus its catalogue dependency to the research commit. All historical
+research and formalization receipts remain unchanged. The final build,
+references, exact integrity checks, and visual review are recorded in
+`report_validation.json`; no full historical Python or Lean replay is claimed.
+
+---
+
 # Definitions and proof-direction editorial review
 
 Date: 6 December 2026. Manuscript baseline:

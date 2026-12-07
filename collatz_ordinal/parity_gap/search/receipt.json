@@ -1,0 +1,447 @@
+{
+  "scope": "exact finite prefixes only; the growing 4L diagonal remains unproved",
+  "formula_controls": {
+    "adjacent_and_same_parity_polynomial_controls": 768
+  },
+  "stored_full_4L_prefixes": {
+    "cases": [
+      {
+        "r": 1,
+        "L": 7,
+        "q_cap": 28,
+        "odd_at_cap": 11,
+        "maximum_positive_excess": 0,
+        "maximum_odd_run": 2,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 1,
+          "q": 1,
+          "odd": 0,
+          "positive_excess": 0,
+          "ratio_numerator": 0,
+          "ratio_denominator": 1
+        },
+        "phase_trace_uncompressed_sha256": "01d4ac58b340c9b2452bcba1af5908d19968bbd19ec05ad7d5d887e9ab9f41eb"
+      },
+      {
+        "r": 2,
+        "L": 19,
+        "q_cap": 76,
+        "odd_at_cap": 34,
+        "maximum_positive_excess": 2,
+        "maximum_odd_run": 7,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 2,
+          "q": 2,
+          "odd": 2,
+          "positive_excess": 2,
+          "ratio_numerator": 4,
+          "ratio_denominator": 4
+        },
+        "phase_trace_uncompressed_sha256": "7d2c4f0546d954f0c76de7a8fa948ae4a155b451ecab2854fc5bebd9e88716dc"
+      },
+      {
+        "r": 3,
+        "L": 55,
+        "q_cap": 220,
+        "odd_at_cap": 108,
+        "maximum_positive_excess": 2,
+        "maximum_odd_run": 10,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 3,
+          "q": 1,
+          "odd": 1,
+          "positive_excess": 1,
+          "ratio_numerator": 1,
+          "ratio_denominator": 3
+        },
+        "phase_trace_uncompressed_sha256": "bffd8f3498f27381704d7562be311b73a7652193079c25251e472f9d218baf9c"
+      },
+      {
+        "r": 4,
+        "L": 163,
+        "q_cap": 652,
+        "odd_at_cap": 328,
+        "maximum_positive_excess": 17,
+        "maximum_odd_run": 8,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 4,
+          "q": 631,
+          "odd": 324,
+          "positive_excess": 17,
+          "ratio_numerator": 289,
+          "ratio_denominator": 2524
+        },
+        "phase_trace_uncompressed_sha256": "289b5664db38c96693cedc2d5b3421e3893a8185a514f46c23245ea9aa913837"
+      },
+      {
+        "r": 5,
+        "L": 487,
+        "q_cap": 1948,
+        "odd_at_cap": 987,
+        "maximum_positive_excess": 34,
+        "maximum_odd_run": 9,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 5,
+          "q": 523,
+          "odd": 273,
+          "positive_excess": 23,
+          "ratio_numerator": 529,
+          "ratio_denominator": 2615
+        },
+        "phase_trace_uncompressed_sha256": "130b03747acc623e17b339747aba25d5c26be3c8e08fbb3801e06903342bf6c6"
+      },
+      {
+        "r": 6,
+        "L": 1459,
+        "q_cap": 5836,
+        "odd_at_cap": 2971,
+        "maximum_positive_excess": 139,
+        "maximum_odd_run": 13,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 6,
+          "q": 681,
+          "odd": 371,
+          "positive_excess": 61,
+          "ratio_numerator": 3721,
+          "ratio_denominator": 4086
+        },
+        "phase_trace_uncompressed_sha256": "5bd56d488c86081a53cced06e7f686402b76ddbb17901d3b76162c84bcc4f22c"
+      },
+      {
+        "r": 7,
+        "L": 4375,
+        "q_cap": 17500,
+        "odd_at_cap": 8798,
+        "maximum_positive_excess": 121,
+        "maximum_odd_run": 13,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 7,
+          "q": 164,
+          "odd": 102,
+          "positive_excess": 40,
+          "ratio_numerator": 1600,
+          "ratio_denominator": 1148
+        },
+        "phase_trace_uncompressed_sha256": "352ca201f211bd59bab0b4d9a31295276e700434365ca9ca62ff0230893ec831"
+      },
+      {
+        "r": 8,
+        "L": 13123,
+        "q_cap": 52492,
+        "odd_at_cap": 26179,
+        "maximum_positive_excess": 54,
+        "maximum_odd_run": 17,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 8,
+          "q": 9,
+          "odd": 5,
+          "positive_excess": 1,
+          "ratio_numerator": 1,
+          "ratio_denominator": 72
+        },
+        "phase_trace_uncompressed_sha256": "41b209c897deba448e89328d2cd8c28681140016b34c076cf602c92f4b3e4224"
+      },
+      {
+        "r": 9,
+        "L": 39367,
+        "q_cap": 157468,
+        "odd_at_cap": 78726,
+        "maximum_positive_excess": 321,
+        "maximum_odd_run": 15,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 9,
+          "q": 34604,
+          "odd": 17404,
+          "positive_excess": 204,
+          "ratio_numerator": 41616,
+          "ratio_denominator": 311436
+        },
+        "phase_trace_uncompressed_sha256": "e3fb139bd807aac4ceec3dfa468f46288ede81938a872616f97a67c0e8cd3ca0"
+      },
+      {
+        "r": 10,
+        "L": 118099,
+        "q_cap": 472396,
+        "odd_at_cap": 236080,
+        "maximum_positive_excess": 207,
+        "maximum_odd_run": 18,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 10,
+          "q": 131,
+          "odd": 81,
+          "positive_excess": 31,
+          "ratio_numerator": 961,
+          "ratio_denominator": 1310
+        },
+        "phase_trace_uncompressed_sha256": "d119716970310d1ec69bcf11ea7b1236d3de695259d62105bf92bf0bcfc336d7"
+      },
+      {
+        "r": 11,
+        "L": 354295,
+        "q_cap": 1417180,
+        "odd_at_cap": 709137,
+        "maximum_positive_excess": 1718,
+        "maximum_odd_run": 22,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 11,
+          "q": 8435,
+          "odd": 4319,
+          "positive_excess": 203,
+          "ratio_numerator": 41209,
+          "ratio_denominator": 92785
+        },
+        "phase_trace_uncompressed_sha256": "96b30077b430bb5171f9fa50ff45be1a3914c852d5b8cc32dca8fdb1a4c95e6f"
+      },
+      {
+        "r": 12,
+        "L": 1062883,
+        "q_cap": 4251532,
+        "odd_at_cap": 2123480,
+        "maximum_positive_excess": 45,
+        "maximum_odd_run": 21,
+        "maximum_E_positive_squared_over_rq": {
+          "r": 12,
+          "q": 12,
+          "odd": 10,
+          "positive_excess": 8,
+          "ratio_numerator": 64,
+          "ratio_denominator": 144
+        },
+        "phase_trace_uncompressed_sha256": "a01feea3e82227281923c25ef968eda5eeb3dd366f7fc2c8da825caae8acedd1"
+      }
+    ],
+    "parity_bits_audited": 6377328
+  },
+  "modular_prefix_scan": {
+    "q_cap": 8192,
+    "ordinary_indices_first": 1,
+    "ordinary_indices_last": 4095,
+    "covers_all_ordinary_r_for_this_q_cap": true,
+    "trivial_remaining_range_starts_at_r": 4096,
+    "parity_bits_audited": 33546240,
+    "maximal_runs_processed": 16795810,
+    "independent_controls": 104,
+    "checkpoint_residues_sha256": "7a3f20612267deb157be2b8684970cd887027fc0fd7a4e433fe04516b14d830a",
+    "parity_words_lsb_first_sha256": "bc9112787b938b9188b81b6f94005236ea2d238d3bc8c1220482f4c44b60146a",
+    "maximum_E_positive_squared_over_rq": {
+      "r": 7,
+      "q": 164,
+      "odd": 102,
+      "positive_excess": 40,
+      "ratio_numerator": 1600,
+      "ratio_denominator": 1148,
+      "word_sha256": "af2ef8829fa083011e51394a32e4545a1f0dfb8c9fcfc7c7139248d367861340",
+      "word": "11011111101001110101110101101100111110001001110110101110111010000111010000111011111101101111111101000101011001110100111010001101110011001011100110010111111011101011"
+    },
+    "failed_indices_for_E_positive_squared_le_2rq": [],
+    "blocks": [
+      {
+        "first_r": 1,
+        "last_r": 255,
+        "maximum": {
+          "r": 7,
+          "q": 164,
+          "odd": 102,
+          "positive_excess": 40,
+          "ratio_numerator": 1600,
+          "ratio_denominator": 1148,
+          "word_sha256": "af2ef8829fa083011e51394a32e4545a1f0dfb8c9fcfc7c7139248d367861340",
+          "word": "11011111101001110101110101101100111110001001110110101110111010000111010000111011111101101111111101000101011001110100111010001101110011001011100110010111111011101011"
+        }
+      },
+      {
+        "first_r": 256,
+        "last_r": 510,
+        "maximum": {
+          "r": 267,
+          "q": 161,
+          "odd": 99,
+          "positive_excess": 37,
+          "ratio_numerator": 1369,
+          "ratio_denominator": 42987
+        }
+      },
+      {
+        "first_r": 511,
+        "last_r": 765,
+        "maximum": {
+          "r": 524,
+          "q": 7806,
+          "odd": 4072,
+          "positive_excess": 338,
+          "ratio_numerator": 114244,
+          "ratio_denominator": 4090344
+        }
+      },
+      {
+        "first_r": 766,
+        "last_r": 1020,
+        "maximum": {
+          "r": 854,
+          "q": 2156,
+          "odd": 1171,
+          "positive_excess": 186,
+          "ratio_numerator": 34596,
+          "ratio_denominator": 1841224
+        }
+      },
+      {
+        "first_r": 1021,
+        "last_r": 1275,
+        "maximum": {
+          "r": 1039,
+          "q": 48,
+          "odd": 36,
+          "positive_excess": 24,
+          "ratio_numerator": 576,
+          "ratio_denominator": 49872
+        }
+      },
+      {
+        "first_r": 1276,
+        "last_r": 1530,
+        "maximum": {
+          "r": 1473,
+          "q": 4789,
+          "odd": 2540,
+          "positive_excess": 291,
+          "ratio_numerator": 84681,
+          "ratio_denominator": 7054197
+        }
+      },
+      {
+        "first_r": 1531,
+        "last_r": 1785,
+        "maximum": {
+          "r": 1631,
+          "q": 35,
+          "odd": 28,
+          "positive_excess": 21,
+          "ratio_numerator": 441,
+          "ratio_denominator": 57085
+        }
+      },
+      {
+        "first_r": 1786,
+        "last_r": 2040,
+        "maximum": {
+          "r": 1926,
+          "q": 697,
+          "odd": 401,
+          "positive_excess": 105,
+          "ratio_numerator": 11025,
+          "ratio_denominator": 1342422
+        }
+      },
+      {
+        "first_r": 2041,
+        "last_r": 2295,
+        "maximum": {
+          "r": 2220,
+          "q": 48,
+          "odd": 37,
+          "positive_excess": 26,
+          "ratio_numerator": 676,
+          "ratio_denominator": 106560
+        }
+      },
+      {
+        "first_r": 2296,
+        "last_r": 2550,
+        "maximum": {
+          "r": 2353,
+          "q": 8047,
+          "odd": 4181,
+          "positive_excess": 315,
+          "ratio_numerator": 99225,
+          "ratio_denominator": 18934591
+        }
+      },
+      {
+        "first_r": 2551,
+        "last_r": 2805,
+        "maximum": {
+          "r": 2738,
+          "q": 220,
+          "odd": 136,
+          "positive_excess": 52,
+          "ratio_numerator": 2704,
+          "ratio_denominator": 602360
+        }
+      },
+      {
+        "first_r": 2806,
+        "last_r": 3060,
+        "maximum": {
+          "r": 2973,
+          "q": 844,
+          "odd": 481,
+          "positive_excess": 118,
+          "ratio_numerator": 13924,
+          "ratio_denominator": 2509212
+        }
+      },
+      {
+        "first_r": 3061,
+        "last_r": 3315,
+        "maximum": {
+          "r": 3307,
+          "q": 2482,
+          "odd": 1342,
+          "positive_excess": 202,
+          "ratio_numerator": 40804,
+          "ratio_denominator": 8207974
+        }
+      },
+      {
+        "first_r": 3316,
+        "last_r": 3570,
+        "maximum": {
+          "r": 3322,
+          "q": 14,
+          "odd": 14,
+          "positive_excess": 14,
+          "ratio_numerator": 196,
+          "ratio_denominator": 46508
+        }
+      },
+      {
+        "first_r": 3571,
+        "last_r": 3825,
+        "maximum": {
+          "r": 3574,
+          "q": 72,
+          "odd": 51,
+          "positive_excess": 30,
+          "ratio_numerator": 900,
+          "ratio_denominator": 257328
+        }
+      },
+      {
+        "first_r": 3826,
+        "last_r": 4080,
+        "maximum": {
+          "r": 3970,
+          "q": 2737,
+          "odd": 1469,
+          "positive_excess": 201,
+          "ratio_numerator": 40401,
+          "ratio_denominator": 10865890
+        }
+      },
+      {
+        "first_r": 4081,
+        "last_r": 4095,
+        "maximum": {
+          "r": 4095,
+          "q": 26,
+          "odd": 20,
+          "positive_excess": 14,
+          "ratio_numerator": 196,
+          "ratio_denominator": 106470
+        }
+      }
+    ]
+  },
+  "source_sha256": "6bf7b7df0b7fab001f64f30357350152da6e246332ce5a11fe46a36a7bcbc25d"
+}

@@ -1,3 +1,141 @@
+# Dependency update: rational approximation of structured tails
+
+Date: 7 December 2026. Research snapshot: `5aa9ecca337797b289f2be1b7ca39d30a1261b7a`.
+
+The strengthened report keeps its established-results organization. The
+new section follows the cumulative-parity results; the main text still
+ends with the remaining signed balance and coverage requirements.
+
+| Result | Dependencies and role |
+|---|---|
+| Unrestricted product irrationality | Exact product identity, a cancelled rational approximant, and contradictory ordinary-height/2-adic-precision growth; all binary multiplier parameters. |
+| Binary coding classification | Product irrationality, finite-cylinder injectivity, and elementary word commutation. No expansion hypothesis. |
+| Actual 4L mismatch | Forty-one explicit Padé polynomial certificates, full error parity identity, dyadic interval covering, checkpoint height, and six small exceptions. |
+| Prefix replacement and Hamming separation | Exact affine transport with the last edit position in the height, the same catalogue, and 11,256 finite boundary pairs. |
+| Infinite lacunary edits | Rational-target height version of the prefix theorem; eventual consecutive defect ratio at most four under rationality. |
+| Valuation-substitution codes | Exact periodic prefix agreement and periodic rational seed height; all injective equal-length binary codes. |
+| Factor-complexity lower bound | Exact eventual-periodic seed height and repeated-factor pigeonhole argument; rationality only. |
+| Finite low-complexity descent | Repetition forces equality with a rational periodic-tail seed; the existing first-crossing threshold excludes a large positive cycle minimum. |
+| Remaining signed balance | The established mismatch count is unsigned and logarithmic; the sufficient odd-count condition requires a signed linear correction. |
+
+The two old paired-block and finite-overlap statements are strengthened
+in place, preserving their labels. The original example proof remains a
+short entry to the general result. All earlier research files remain
+unchanged. The bibliography distinguishes published specialization
+results from direct proofs at the present rational arguments and credits
+overlapping public working notes without adopting transcendence claims.
+
+---
+
+# Dependency update: cumulative parity and nonperiodic approximants
+
+Date: 7 December 2026. Research snapshot: `b9ef319c262605e12373cb88a48b3b6de9c648a2`.
+
+The new main section follows canonical actual parity and precedes the
+final proof directions. Results are grouped by their logical purpose.
+
+| Result | Dependencies and use |
+|---|---|
+| All-index bounded-prefix excess | Exact checkpoint cubic recurrence, exhaustive smaller-index scan, E_+(q)<=q for the rest; finite q scope only. |
+| Sufficient growing endpoint | L_r>=128r for r>=6 and the existing balance-to-descent theorem; the endpoint premise remains unproved. |
+| Cumulative description bounds | Signed affine repetition identity, original Yu bound with actual prefix height, and short-word fixed-point exclusion before crossing. |
+| Actual run-count growth | The coefficient cannot cross in the first 3^r-3 tail bits; the description bound applies without a new dynamical premise. |
+| Symbolic expanding word | Thue–Morse cube-freeness and its two-block code; demonstrates the limitation of local repetition restrictions. |
+| Nonperiodic irrational seed | Exact paired affine maps, product functional identity, explicit Padé approximants, and contradictory precision/height growth. |
+| Finite agreement bound | Exact approximation error and ordinary checkpoint size; gives a mismatch, not descent. |
+| Final priorities | The growing odd-excess endpoint, or controlled rational approximants for a justified larger class of actual bad prefixes. |
+
+The entire-tail Morse–Hedlund complement and detailed implementation
+controls remain in the source component; they are not dependencies of
+the active Padé or cumulative-excess results. Earlier labels and sources
+are preserved. The main text still ends with the most promising open
+statements and their precise missing hypotheses.
+
+---
+
+# Dependency update: actual parity and the linear tail target
+
+Date: 7 December 2026. Research snapshot: `913515f4a13fe7ecf6e7b5128e917eefeb3d035f`.
+
+The new actual-parity section follows the arithmetic approximation results
+and precedes the final proof directions. Its order is the actual checkpoint,
+exact parameter coding, conditional balance-to-descent theorem, repetition
+restriction, and finite trajectory evidence.
+
+| Result | Dependencies and purpose |
+|---|---|
+| Canonical actual checkpoint | Two initial maximal phases and exact powers of two; retains the original multiplier. |
+| Exact tail-word parameter class | Two elementary lifting identities and finite parity coding; gives a modular evaluator without constructing the residual integer. |
+| Linear descent criterion | Actual odd count in the 4L tail, the exact comparison 3^25<2^40, earlier first-crossing threshold, and explicit small exceptions. |
+| Uniform expanding-word repetition bound | Rational fixed point, actual integer endpoint, checked original Yu theorem at two; all word-height dependence retained. |
+| Large actual prefixes | Exact GMP phase engine, certified logarithm enclosure, independent small replays, and stored run encodings/checkpoint values; finite evidence only. |
+| Final proof direction | Prove the actual 4L count bound or another bounded crossing. Fixed-precision word frequencies do not provide this growing-length estimate. |
+
+The stricter half-balance trial is retained with its conditional proof and
+its explicit failures. No earlier result or source was removed, and the
+main text still ends with the most promising unresolved statement.
+
+---
+
+# Dependency update: effective approximation and algebraic targets
+
+Date: 6 December 2026. Research snapshot: `82747425c59ef01e9f4b9f083c48d2807825104b`.
+
+The report remains organized by results, not the five research rounds.
+
+| Result | Required inputs and placement |
+|---|---|
+| Anchor depth and fixed-word uniqueness | Exact integer realization and the orbit of one; new main section. |
+| Pump and polynomial-parameter obstructions | Fixed shadows and nonzero restricted analytic numerator; main statements with source proofs. |
+| Complete residual two-phase classification | Original-source bound, multiplicative orders, integer cofactors; precedes all deficit estimates. |
+| Ternary centers and polynomial precision | Exact divisibility plus controlled series valuations; no ordinary irrationality estimate substituted. |
+| Uniform even-run growth | Yu applied to rational units with the variable height retained. |
+| Complete K=r exclusion and degree restriction | Algebraic Hensel target, local completion Q3, checked heights and degree, original Yu theorem, full source depth; finite 63-case completion only for K=r. |
+| Forward threshold and exact envelope | First actual coefficient crossing, ordered offset, Rhin for the symbolic polynomial bound, certified Stern–Brocot comparisons for finite budgets. |
+| Literature transfer limits | Separate appendix; explains inapplicable substitutions without making them dependencies of the successful algebraic transfer. |
+| Remaining proof objectives | Final main section: actual bounded crossing or a covered infinite residual merger family. |
+
+The superseded fixed-one-long-run statement moved into the existing
+arithmetic appendix, beside its full proof. All labels were preserved.
+The main text retains the newer complete variable-parameter classification.
+The source manifest preserves all earlier sources and adds the frozen
+five-round component.
+
+---
+
+# Earlier allocation audits (historical snapshots)
+
+# Dependency update: arithmetic reductions and the next construction
+
+Date: 6 December 2026. Research snapshot: `ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7`.
+
+The new main section follows the rational forward constraints and precedes
+the final research program. Its proofs reuse the exact word maps and integer
+inverse admissibility; the positive family and the restrictions then guide
+the next construction. The report remains organized by mathematical result,
+not by experiment chronology.
+
+| Material | Placement and dependency |
+|---|---|
+| Integer reduction data and polynomial source margin | New main section; specializes the existing inverse source map while retaining ordered offsets and integer guards. |
+| Uniform six-phase Mersenne merger | New main section, full proof; exact exponent order, fixed prefix, and shared long phase. It covers only r=2 of the designated residual family. |
+| Complete two-phase minimum-source decision | New main section, full proof; independent intermediate bound and all final odd depths are necessary for completeness. |
+| Arbitrary-word checkpoint depth | New main section; its basic lift is proved there. The finite strengthening uses 1,313 stored paths and the appendix lift proof. |
+| Proportional delay and short-template obstructions | Statements and delay proof in the main section; longer classification and cancellation arguments in the arithmetic appendix. |
+| Exact experiments and scope | Evidence appendix and component receipts; sixteen complete large two-phase gaps are finite, while theorem quantifiers come from ordinary proofs. |
+| Approximation, unit equations, and polynomial methods | Final main section; their hypotheses and the missing offset/cofactor control are stated before the next unproved milestone. |
+
+The next milestone remains a uniform reduction for an infinite subfamily of
+N_r. The established obstructions require growing inverse information or
+later checkpoints; they do not preclude all reductions. Universal coverage
+still requires an exact union of guarded classes. The longer arithmetic
+proofs are placed after the earlier evidence appendix, preserving all existing
+appendix labels and dependencies.
+
+Earlier allocation audits below are preserved as historical records.
+
+---
+
 # Dependency update: definitions and the current proof direction
 
 Date: 6 December 2026. Manuscript baseline: `3e905ea19d7e`.

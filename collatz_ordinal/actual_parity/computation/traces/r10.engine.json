@@ -1,0 +1,64 @@
+{
+  "r": 10,
+  "L": 118099,
+  "status": "complete",
+  "recorded_steps": 590507,
+  "recorded_odds": 354181,
+  "maximal_phases": 118374,
+  "max_state_bits": 187184,
+  "max_odd_run_after_initial": 18,
+  "max_even_run": 19,
+  "exact_power_fallbacks": 0,
+  "crossing_power_check": true,
+  "crossing_state_below_start": true,
+  "start_exceeds_coarse_tau": true,
+  "crossing": {
+    "found": true,
+    "step": 448733,
+    "odds": 283119,
+    "state_bits": 118099,
+    "phase": 82883,
+    "even_used": 4
+  },
+  "descent": {
+    "found": true,
+    "step": 448733,
+    "odds": 283119,
+    "state_bits": 118099,
+    "phase": 82883,
+    "even_used": 4
+  },
+  "canonical": {
+    "found": true,
+    "step": 118105,
+    "odds": 118101,
+    "state_bits": 187180,
+    "phase": 3,
+    "even_used": 1
+  },
+  "tail3L": {
+    "found": true,
+    "step": 472402,
+    "odds": 294996,
+    "state_bits": 113255,
+    "phase": 88862,
+    "even_used": 0
+  },
+  "tail4L": {
+    "found": true,
+    "step": 590501,
+    "odds": 354181,
+    "state_bits": 88962,
+    "phase": 118374,
+    "even_used": 1
+  },
+  "engine_source_sha256": "7f4d63fa1acc5383e21b3dd119aa47a3b6ea6a0e091ace74adb7ded80426de26",
+  "logarithm_certificate": {
+    "atanh_series_terms": 80,
+    "denominator": 18446744073709551616,
+    "strict_lower_numerator": 29237397617229858719,
+    "strict_upper_numerator": 29237397617229858720,
+    "definition": "lower/2^64 < log_2(3) < upper/2^64",
+    "certified_with_exact_fraction_remainders": true
+  }
+}

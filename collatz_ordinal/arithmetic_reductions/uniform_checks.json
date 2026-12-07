@@ -1,0 +1,115 @@
+{
+  "affine_data": {
+    "beta": 26438939,
+    "length": 22,
+    "odd_count": 15
+  },
+  "base_common_checkpoint": {
+    "D": 4,
+    "common_checkpoint": 217924025,
+    "original_odd_count": 20,
+    "original_steps": 23,
+    "original_word": "11111111111111111110100",
+    "source_odd_count": 34,
+    "source_steps": 45,
+    "source_word": "111101110010111111010011111111111111111110000"
+  },
+  "fixed_phases": [
+    [
+      4,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "fixed_prefix_controls": [
+    {
+      "exponent": 19,
+      "fixed_phase_endpoints": [
+        1163767,
+        981929,
+        736447,
+        4194301,
+        1572863
+      ],
+      "fixed_prefix_complete_phases": 5,
+      "fixed_prefix_steps_replayed": 22,
+      "intermediate": 1572863,
+      "intermediate_binary_sha256": "39543bc1150143820824d7b5e9ac5dbeffd8535dcbca1fdbe1d5090fa0421a7f",
+      "long_phase_even_run_length_from_formula": 4,
+      "long_phase_odd_run_length_verified": 19,
+      "mersenne_bit_length": 19,
+      "original": 524287,
+      "smaller_source": 459759,
+      "source_binary_sha256": "1bdd38a8f92e25956b28e393435d26ce4e8d54b2e773b1423f451f31db4b96ee",
+      "source_bit_length": 19
+    },
+    {
+      "exponent": 3188665,
+      "fixed_prefix_complete_phases": 5,
+      "fixed_prefix_steps_replayed": 22,
+      "intermediate_binary_sha256": "68e9901525c588fbe40ad4920e5c73dcb719e56b5db5e5986859dfe64caeccea",
+      "long_phase_even_run_length_from_formula": 3,
+      "long_phase_odd_run_length_verified": 3188665,
+      "mersenne_bit_length": 3188665,
+      "source_binary_sha256": "2f9536601646342fe05705358c2d762778bef2ad7052d2751b7dd77321fb9bdc",
+      "source_bit_length": 3188665
+    }
+  ],
+  "fixed_word": "1111011100101111110100",
+  "guard": {
+    "exponent_modulus": 3188646,
+    "exponent_residue": 19,
+    "positive_exponent_minimum": 19,
+    "power_residue": 524288,
+    "target_power_modulus": 4782969
+  },
+  "new_lean_proof_claimed": false,
+  "old_catalogue": {
+    "minimal_period": 1458,
+    "new_period_is_multiple": true,
+    "path": "counterexample_search/pattern_search/coalescence/coalescence_filters.json",
+    "retained_residue": 19,
+    "sha256": "7ef6152a141a79883e9886b9e5a57ba99fd655a5b96850302af231ff5a37a731",
+    "whole_new_class_in_old_surviving_residue": true
+  },
+  "positive_margin_numerator": {
+    "coefficient_of_N": 588665,
+    "constant": 6016777
+  },
+  "scope": "Uniform theorem in UNIFORM_MERGER.md; exact symbolic identities and explicitly scoped finite controls here.",
+  "source_formula_in_N": {
+    "denominator": 4782969,
+    "numerator_coefficient": 4194304,
+    "numerator_constant": -6016777
+  },
+  "special_residual_family": {
+    "finite_guard_check_r_range": [
+      1,
+      64
+    ],
+    "observed_r_in_class": [
+      2
+    ],
+    "proof": "For r!=2, v3(3^r-9)=min(r,2)<13.",
+    "proved_all_r_intersection": [
+      2
+    ]
+  },
+  "status": "passed",
+  "universal_collatz_coverage_claimed": false
+}

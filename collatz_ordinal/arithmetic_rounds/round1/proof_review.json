@@ -1,0 +1,43 @@
+{
+  "finite_only_claims": [
+    "bounded backward word searches",
+    "enumerated algebra and parity controls"
+  ],
+  "global_coverage_proved": false,
+  "reciprocal_review": [
+    "prefix depth/classifier reviewed by independent phase researcher",
+    "two-phase classification reviewed by independent prefix researcher"
+  ],
+  "review_kind": "ordinary mathematical proof review and exact finite controls; not Lean replay",
+  "root_reviewed": [
+    "prefixes/PREFIXES.md",
+    "variable_phases/NOTE.md",
+    "literature/ELEMENTARY_COFACTOR.md",
+    "literature/LITERATURE_AUDIT.md"
+  ],
+  "source_sha256": {
+    "RESULTS.md": "21020a2b5958f05f9a00b72fd77092ce71bb0e38fdd59da591bee24362a975fd",
+    "literature/ELEMENTARY_COFACTOR.md": "b962468a46fbdf48edb525671b12c5bf949bd4137feb105ddbe5d8821637f1fd",
+    "literature/LITERATURE_AUDIT.md": "ef966d118d48c37bea5956527aac11acc53ef7b0ac57b7bf627465b87afa2f56",
+    "literature/SOURCES.md": "ed51e544581670b7b84b6d766d329c258a42238b0b8d0821c5f1b4bc954fc7ba",
+    "literature/certificate.json": "b5edbc6ba77f8962bf60e4323d7f705960089204b14f9687aba28a3968ef6d1e",
+    "literature/check_certificates.py": "52e7222e00f153ead167f31fc0f80863fe9f5d1bdf9dee1396bc27dc8558c349",
+    "prefixes/PREFIXES.md": "51ec0e083826fab1689fe5a9aa3dbdbc7b71120623da47d9656396db93f203da",
+    "prefixes/checks.json": "e773c88b45b172b9c7504350784f4afd2fc5f211cf9a7a4b5981253e351b6ba0",
+    "prefixes/prefixes.py": "d925ebd36be685e7be565e1ae37bb4f8f51a2bbb7a0ff8ef41d634ce860f3551",
+    "prefixes/search_r3_k1_depth44.json": "1305037a0156daf5b08b34868ae464d30c48dfae068911670a93cff42921be53",
+    "prefixes/search_r3_k1_depth64.json": "7f2066cdf452fcc4ffd5f55c0861f92e631633646369e9f8a05c90b65ddc2826",
+    "prefixes/search_r3_k2_depth44.json": "b45143c1f985c5736dc4d10aff5bae1233e987dc8c78b3bc7b296463759db25c",
+    "prefixes/search_r3_k2_depth64.json": "813e8016d75c28ef081c6127e1577473e38a87d8b9e2687822a877f0bfed8f74",
+    "variable_phases/NOTE.md": "ad02786405c64b1dfd2d17ea9edf26312bf8404691e4ff1bdddc593d7489b1ec",
+    "variable_phases/receipt.json": "58c7de9f4bc304a644e495c0c3c3e0e785b751c032d307fd1370fbc1c09c262c",
+    "variable_phases/verify_classification.py": "6cb3de016422755881b20db104ff42034d8b46b1731a39aa1537baa4ef8f0179"
+  },
+  "status": "reviewed",
+  "uniform_claims": [
+    "anchor odd-depth bound",
+    "at most one residual index per fixed word and anchor",
+    "complete necessary two-phase classification and exact source criterion",
+    "short-prefix cofactor source criterion"
+  ]
+}

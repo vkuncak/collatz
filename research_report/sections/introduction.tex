@@ -27,12 +27,21 @@ Likewise, a total rational generator can enumerate exactly the
 terminating integers without proving that it enumerates every positive
 integer.
 
-The current direction is to construct parameterized smaller sources
-for the structured residual families, then prove coverage of the
-remaining inputs.  Exact inverse word maps keep the original source
-comparison visible.  Later checkpoints and paths with several inverse
-odd runs are the leading extensions; forward multiplier constraints
-describe paths that have not crossed below their original targets.
+The current direction combines exact smaller-source constructions with a
+quantitative forward crossing problem. The positive six-phase family
+remains valid, while uniform arithmetic obstructions constrain its
+extensions. Effective real approximation now controls the offset at a
+first coefficient crossing; effective $3$-adic approximation forces
+substantial inverse run growth. An exact common checkpoint now isolates
+the actual residual tail. Its finite words have a complete parameter
+classifier, and an explicit tail odd-count bound implies descent in
+linear time in the input bit length. Cumulative description bounds now
+restrict the actual tails. Rational approximants classify binary
+Thue--Morse codes, exclude further structured words, and force the
+actual tail to depart from the designated expanding pattern within
+the $4L_r$ budget. A finite low-complexity criterion also forces descent.
+The missing event is still actual balance or another bounded crossing,
+or a family of integral mergers with proved coverage.
 
 \subsection{The dependency structure of the main results}
 
@@ -70,7 +79,23 @@ in rational coordinates, proves filtered distinct-state inequalities,
 forces finite exit from every fixed positive multiplier band,
 and characterizes eventual periodicity by bounded cumulative
 multipliers.  Aperiodic paths must have increasingly large expansion
-records.  Section~\ref{limits:section} ends the main text with the
+records.  Section~\ref{arith:section} gives the integer reduction test,
+a complete two-phase inverse decision, the uniform six-phase family,
+and restrictions on later constructions. Section~\ref{approx:section}
+classifies residual inverse parameters, derives ternary and logarithmic
+obstructions, and proves the conditional polynomial crossing bound.
+Section~\ref{parity:section} normalizes the actual residual tail,
+classifies its parameter residues, proves the linear tail-balance
+criterion and an effective repetition restriction, and records exact
+larger trajectories.
+Section~\ref{gap:section} proves an all-index bounded-prefix excess
+certificate, cumulative arithmetic restrictions, and a nonperiodic
+paired-block exclusion using explicit rational approximants.
+Section~\ref{tails:section} strengthens this to all binary code pairs,
+a $4L_r$ disagreement deadline, uniform prefix-replacement bounds,
+and rational-height complexity theorems, while distinguishing signed
+odd-count control from unsigned disagreement.
+Section~\ref{limits:section} ends the main text with the
 precise coverage obligation and the most promising proof directions.
 \end{enumerate}
 
@@ -89,8 +114,10 @@ rank needed by actual phase calls is used in the main argument.
 Mixed-base rewriting, finite-feature obstructions, and the independent
 obstruction to finite rational-function rankings are in
 Appendix~\ref{rw:section}.  Targeted trajectory and compressed
-cycle evidence, followed by the formalization and reproducibility
-boundary, complete the report.
+cycle evidence and the formalization and reproducibility boundary
+retain their own appendices.  Appendix~\ref{arith:supplement} supplies
+the longer arithmetic proofs. Appendix~\ref{audit:section} records the
+external approximation hypotheses and their transfer limits.
 
 \subsection{Relation to established Collatz work}
 
@@ -100,6 +127,15 @@ its role in reformulating Collatz are also established literature
 \citep{bernstein1996}.  The elementary recursion and proofs here make
 the exact coverage obligation explicit; the report makes no literature
 priority claim.
+
+Continued fractions and effective bounds for logarithmic forms have
+been used to exclude bounded classes of Collatz cycles
+\citep{simons2005,hercher2023,herchercorr2026}.  Cycle closure supplies
+a positive logarithmic form with an explicit upper bound; the
+quantitative approximation hypotheses must be established separately
+for an arbitrary trajectory.  The arithmetic program below therefore
+retains the ordered offset and divisibility conditions before applying
+any approximation or real positivity bound.
 
 Terras and Everett proved that the set with finite first descent has
 natural density one \citep{terras1976,everett1977}.  The positive

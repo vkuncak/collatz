@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "Exact finite controls for separately supplied ordinary proofs",
+  "counts": {
+    "prefix_period_height_and_guard_cases": 1922,
+    "commutation_cases": 3844,
+    "commuting_rational_guard_cases": 106,
+    "repeated_factor_agreement_cases": 3772,
+    "rational_equality_cases": 2869,
+    "exact_quadratic_mechanical_complexity_cases": 360,
+    "residual_height_cases": 8,
+    "stored_small_descent_cases": 3
+  },
+  "checker_sha256": "d13ffc6326c44b37677d04d237002c8cdc8e87a51b745105fa3a4bc32bcc90cd",
+  "results_sha256": "dd6bce4d7ab47eee028a0b546ce940b6cef999577224f81b650258971762421e",
+  "dependencies": {
+    "collatz_ordinal/actual_parity/computation/receipt.json": "72a1b8572813d42706d4ebd7876efb73a9c1162fdf7a896cfe11ea3e32872db4"
+  },
+  "universal_residual_descent_proved": false,
+  "transcendence_claimed": false
+}

@@ -1,0 +1,305 @@
+\section{Cumulative parity constraints and nonperiodic exclusions}
+\label{gap:section}
+
+The remaining forward estimate concerns accumulated odd steps. Local
+repetition restrictions can be strengthened, but they do not force this
+estimate. An explicit nonperiodic expanding word demonstrates the
+limitation. Rational approximation nevertheless excludes the
+paired-block class specified below from rational starting values. These results
+separate the symbolic and arithmetic parts of the remaining problem.
+
+\subsection{Odd excess and an all-index bounded-prefix certificate}
+
+\begin{definition}[Odd excess]
+For the actual canonical tail, define
+\[
+ E_r(q)=2A_r(q)-q,\qquad E_r^+(q)=\max\{E_r(q),0\}.
+\]
+The sufficient bound~\eqref{parity:balance-target} is equivalently
+$E_r(4L_r)\le L_r/4$.
+\end{definition}
+
+\begin{proposition}[Certified finite window]
+\label{gap:finite-excess}
+For every ordinary integer $r\ge1$ and every $1\le q\le8192$,
+\begin{equation}
+ (E_r^+(q))^2\le2rq.
+ \label{gap:excess}
+\end{equation}
+\end{proposition}
+\begin{proof}[Finite certificate and its uniform extension]
+For any binary word, $E_r^+(q)\le q$. Thus the conclusion follows
+without computing a trajectory whenever $2r\ge q$. In particular,
+all $r\ge4096$ are covered throughout this window.
+
+The exact modular certificate checks every $1\le r\le4095$ through
+every $q\le8192$, a total of $33\,546\,240$ parity bits. It uses
+\[
+ X_1=729,\qquad X_{r+1}=X_r^3,\qquad
+ H_r=(27X_r+c_r)/64,
+\]
+with $X_r$ retained modulo $2^{8198}$. These identities follow from
+$X_r=9^{3^r}$, so every consecutive ordinary index is included.
+Run compression is exact: where the excess is positive, $E(q)^2/q$
+increases during an odd run and decreases during an even run. Checking
+every odd-run endpoint, including a truncated endpoint, covers every
+prefix. Independent checkpoint and elementary-step controls are stored.
+
+The largest ratio in this computed rectangle is
+\[
+ \frac{(E_7^+(164))^2}{7\cdot164}
+ =\frac{1600}{1148}=\frac{400}{287}<2.
+\]
+The extension outside the rectangle uses the elementary constant-two
+bound, not a claim that this smaller maximum remains valid there.
+\end{proof}
+
+The same inequality passes every stored prefix $q\le4L_r$ for
+$r=1,\ldots,12$, covering $6\,377\,328$ tail bits.
+An independent complete-integer replay gives $A_7(164)=102$, hence
+$E_7(164)=40$. This refutes the stronger proposed bounds
+$E_r^+(q)\le2\sqrt q$, $(E_r^+(q))^2\le rq$, and
+$(E_r^+(q))^2\le(r+2)q$.
+
+\begin{corollary}[A sufficient endpoint extension]
+\label{gap:endpoint}
+If
+\begin{equation}
+ (E_r^+(4L_r))^2\le8rL_r\qquad(r\ge6),
+ \label{gap:endpoint-target}
+\end{equation}
+then every residual $N_r$ has a first actual descent by $5L_r+6$.
+\end{corollary}
+\begin{proof}
+For $r\ge6$, $L_r\ge128r$: this holds at $L_6=1459$ and is
+preserved by $L_{r+1}=3L_r-2$. Therefore
+$\sqrt{8rL_r}\le L_r/4$. Apply Theorem~\ref{parity:balance}; the
+five smaller indices already have exact descents.
+\end{proof}
+
+Condition~\eqref{gap:endpoint-target} remains unproved. A fixed
+$8192$-step window does not cover the growing $4L_r$ endpoint.
+The checkpoint polynomial itself is exact:
+\begin{equation}
+ H_{r+2}=\frac{(64H_r-c_r)^9+c_r3^{24}}{64\,3^{24}}.
+ \label{gap:polynomial}
+\end{equation}
+It has coefficients in $\mathbb Z[1/3]$, but no corresponding
+odd-count bound follows from this recurrence alone.
+\source{collatz_ordinal/parity_gap/search/RESULTS.md}
+\source{collatz_ordinal/parity_gap/search/receipt.json}
+\source{collatz_ordinal/parity_gap/search/controls.json}
+
+\subsection{Cumulative restrictions on repeated-block descriptions}
+
+Let $P$ be an actual tail prefix of length $q$, odd count $a$ and
+offset $\beta_P$, and let $y=\C^q(H_r)$. For a nonempty word $V$
+of length $p$, odd count $s$ and offset $\beta_V$, put
+\[
+ D=3^s-2^p,\qquad
+ B=D(c_r3^a+64\beta_P)+64\,2^q\beta_V.
+\]
+Both $D$ and $B$ are odd, of either sign, and
+\begin{equation}
+ D3^{L_r+2+a}+B=2^{q+6}(Dy+\beta_V).
+ \label{gap:late-identity}
+\end{equation}
+If $Dy+\beta_V\ne0$, the exact number of initial copies of $V$
+at $y$ is $\lfloor v_2(Dy+\beta_V)/p\rfloor$. This follows by
+iterating its affine map and using integer endpoint admissibility.
+
+\begin{proposition}[Late repetitions and accumulated description]
+\label{gap:description}
+If the continuation begins with $V^k$, $k\ge1$, and
+$Dy+\beta_V\ne0$, then
+\begin{equation}
+ q+kp+6<2\cdot10^{16}(q+p)(r+1+\log(q+1)).
+ \label{gap:late-bound}
+\end{equation}
+Suppose the first $Q\ge1$ actual tail bits have a description
+$V_1^{k_1}\cdots V_J^{k_J}$ with $J\ge1$, $k_i\ge1$ and
+$1\le|V_i|\le\lfloor L_r/2\rfloor$.
+Put $S=\sum_i|V_i|$. If no global coefficient crossing has occurred
+through these bits, then
+\begin{equation}
+ Q<S[2\cdot10^{16}(r+1+\log(Q+1))]^J.
+ \label{gap:description-bound}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The bounds $|D|<3^p$, $\beta_P<3^q$, and $\beta_V<3^p$ give
+$\max(|D|,|B|)<157\,3^{q+p}<2^{2(q+p)+8}$. Apply the original
+prime-two bound of \citet{yu1994} to the units $(3,-D/B)$ and
+exponents $(L_r+2+a,1)$. The heights $2$ and $2(q+p)+8$, with
+auxiliary height two, give the integer majorant
+\[
+ 20(22000\cdot41^6\cdot8)(q+p)(r+1+\log(q+1))
+ <2\cdot10^{16}(q+p)(r+1+\log(q+1)).
+\]
+The powered product differs from one by the stated hypothesis, so
+\eqref{gap:late-identity} proves~\eqref{gap:late-bound}.
+
+Before a global crossing, every current value is at least $N_r$.
+An expanding word has no positive fixed point. Any positive fixed
+point of a contracting word of length
+$p\le\lfloor L_r/2\rfloor$ is less than $3^p<N_r$.
+Hence every block in the description meets the
+nonvanishing condition. If $q_i$ is the length through block $i$
+and $U=2\cdot10^{16}(r+1+\log(Q+1))$, then
+$q_i+6<U(q_{i-1}+|V_i|)$. Iteration gives $Q<U^JS$.
+\end{proof}
+
+There is an unconditional consequence for the actual family. For
+$r\ge2$, no crossing can occur in its first $Q_r=3^r-3$ tail bits,
+since even an all-even continuation has
+\[
+ 3^{L_r+2}=27\,9^{3^r}>16\,8^{3^r}=2^{L_r+6+Q_r}.
+\]
+Every repeated-block description of that actual prefix therefore obeys
+\begin{equation}
+ 3^r-3<S[6\cdot10^{16}(r+1)]^J.
+ \label{gap:actual-complexity}
+\end{equation}
+In particular, its number of maximal constant runs satisfies the same
+bound with $S=J$, and grows at least on the scale $r/\log r$.
+
+Conversely, fix integers $C\ge1,d\ge0,J\ge1$. If the actual $4L_r$
+tail has at most $J$ repeated blocks with total base length at most
+$C(r+1)^d$, then the effective condition
+\[
+ 8\cdot3^r\ge C10^{17J}(r+1)^{d+J}
+\]
+forces a crossing by $5L_r+6$. Its odd count is less than $4L_r$,
+so the earlier first-crossing threshold gives actual descent.
+The displayed condition also implies
+$S\le C(r+1)^d<3^r=\lfloor L_r/2\rfloor$, so the base-length
+hypothesis of Proposition~\ref{gap:description} is automatic.
+There is no proof that these short descriptions exist for the actual tails.
+
+The limitation of the local arithmetic is explicit. For $V=1$, its
+second logarithmic base is $-1/B$ with
+\[
+ B=c_r3^a+64\beta_P+64\,2^q>2^{q+6},\qquad
+ h(-1/B)>(q+6)\log2.
+\]
+The late-run target height really grows with the preceding prefix.
+Reapplying the initial repetition bound with a constant independent
+of $q$ would therefore be unjustified.
+\source{collatz_ordinal/parity_gap/arithmetic/RESULTS.md}
+\source{collatz_ordinal/parity_gap/arithmetic/SOURCES.md}
+
+\subsection{A nonperiodic expanding word and its rational obstruction}
+
+Let $t_n$ be the parity of the binary digit sum of $n$, and replace
+its zeroes by $A=110$ and ones by $B=1110$. Denote the resulting
+word by $W$. The underlying Thue--Morse sequence and its product
+identity are classical \citep{allouche1999}; the required elementary
+proofs and this encoding are given in the source.
+
+Every prefix of $W$ has at least two-thirds odd bits, so its coefficient
+is strictly expanding. Its limiting odd density is $5/7$. Yet it
+contains no fourth power of any nonempty block. To see the last fact,
+a putative fourth power with no zero contains four consecutive ones,
+which this code forbids. If its base has $z\ge1$ zeroes, its first
+$3z$ consecutive zero gaps form a cube of a length-$z$ gap word.
+The gaps are exactly $3+t_n$, contradicting cube-freeness of
+Thue--Morse. Thus even very strong local repetition restrictions
+do not force balance in a binary word. Every finite prefix of $W$
+still occurs in an actual residual parameter class by
+Theorem~\ref{parity:isometry}.
+\source{collatz_ordinal/parity_gap/symbolic/SYMBOLIC.md}
+
+\begin{theorem}[Pad\'e exclusion of an aperiodic expanding word]
+\label{gap:pade}
+The unique $2$-adic seed with itinerary $W$ is
+\begin{equation}
+ \xi=-\frac{269}{115}-\frac2{27}P(128/243),\qquad
+ P(z)=\prod_{j\ge0}(1-z^{2^j}).
+ \label{gap:seed}
+\end{equation}
+It is irrational. Consequently $W$ is not the infinite parity
+itinerary of any integer of either sign.
+\end{theorem}
+\begin{proof}
+The identities $t_{2n}=t_n$ and $t_{2n+1}=1-t_n$ group $W$ into
+seven-bit words $AB$ or $BA$. Their maps are
+\[
+ F_{AB}(x)=\frac{243x+287}{128},\qquad
+ F_{BA}(x)=\frac{243x+251}{128}.
+\]
+Thus their offsets are $269+18(-1)^{t_n}$. Inverse substitution
+and $P(z)=\sum_{n\ge0}(-1)^{t_n}z^n$ prove~\eqref{gap:seed}.
+
+Set $\lambda=128/243$ and $R(z)=(1-2z)/(1-z)$. Every coefficient
+of $P-R$ is zero or two, with the first nonzero one at degree three.
+Therefore
+\[
+ v_2(P(z)-R(z))=3v_2(z)+1\qquad(v_2(z)>0).
+\]
+For $N=2^m$, let
+\[
+ Q_m=\left[\prod_{j<m}(1-\lambda^{2^j})\right]
+ R(\lambda^N)=\frac{U_m}{D_m},
+\]
+where
+\[
+ \begin{split}
+ U_m&=\left[\prod_{j<m}(243^{2^j}-128^{2^j})\right]
+       (243^N-2\cdot128^N),\\
+ D_m&=243^{N-1}(243^N-128^N).
+ \end{split}
+\]
+The functional product identity gives the exact error
+\begin{equation}
+ v_2(P(\lambda)-Q_m)=21N+1.
+ \label{gap:pade-error}
+\end{equation}
+For $m\ge1$, the odd integers satisfy $0<U_m<D_m<243^{2N}$.
+If $P(\lambda)=a/b$ were rational in lowest terms, $b$ would be
+odd and $aD_m-bU_m$ a nonzero integer. Consequently
+\[
+ 2^{21N+1}\le|aD_m-bU_m|<(|a|+|b|)243^{2N},
+\]
+impossible as $N\to\infty$, since $2^{21}>243^2$.
+Equation~\eqref{gap:seed} now gives the result.
+\end{proof}
+
+\begin{corollary}[Paired-block family]
+\label{gap:paired-blocks}
+Let $U,V$ be nonempty binary words, with combined length $p$ and
+odd count $s$. Let $\beta_0,\beta_1$ be the offsets of $UV,VU$.
+If $\beta_0\ne\beta_1$, then the Thue--Morse word coded by
+$0\mapsto U$, $1\mapsto V$ has an irrational $2$-adic seed.
+No multiplier restriction is necessary.
+\end{corollary}
+\begin{proof}
+The seed is
+\[
+ -\frac{\beta_0+\beta_1}{2(3^s-2^p)}
+ -\frac{\beta_0-\beta_1}{2\,3^s}P(2^p/3^s).
+\]
+The cancelled approximants in
+Theorem~\ref{tails:universal-product} prove the product value
+irrational for every $0\le s\le p$. The assumed offset difference
+makes its coefficient nonzero. Theorem~\ref{tails:classification}
+also classifies the complementary commuting case.
+\end{proof}
+
+\begin{proposition}[Finite agreement bound]
+\label{gap:overlap}
+The actual tail at $H_r$ disagrees with the particular word $W$
+among its first $4L_r$ bits, for every $r\ge1$.
+\end{proposition}
+\begin{proof}
+Apply the finite-catalogue height bound in
+Theorem~\ref{tails:four-length}. Its interval covering treats every
+$r\ge7$ and its six exact exceptions cover the smaller indices.
+\end{proof}
+
+This exclusion uses both the ordinary height and the $2$-adic
+precision of a nonperiodic word. It proves a mismatch, not a
+coefficient crossing. The full residual odd-count estimate and
+coverage of all possible imbalanced tails remain open.
+\source{collatz_ordinal/parity_gap/approximants/RESULTS.md}
+\source{collatz_ordinal/parity_gap/approximants/receipt.json}
+\source{collatz_ordinal/rational_tail_progress/pade/RESULTS.md}

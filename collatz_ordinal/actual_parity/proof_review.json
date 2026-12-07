@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-07",
+  "executed_component_drivers": [
+    "structure/structure.py",
+    "forward_bounds/verify_forward.py",
+    "computation/trajectories.py"
+  ],
+  "finite_computation_scope": {
+    "all_recorded_first_crossings_are_first_descents": true,
+    "four_L_count_condition_passes": 12,
+    "historical_first_crossing_parity_hash_matches": 8,
+    "independent_full_elementary_replays_r": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "largest_first_descent_time": 4044912,
+    "largest_input_bits": 1062883,
+    "new_larger_indices": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "r_range": [
+      1,
+      12
+    ],
+    "three_L_half_balance_failures": [
+      4,
+      6,
+      7,
+      8,
+      9,
+      11
+    ]
+  },
+  "finite_dependencies": {
+    "large_L_base": 163,
+    "large_L_propagation": "3*(2^163-1)>2^44*163^15 and164^15<2*163^15",
+    "r1": "Explicit127 trajectory has first descent at15",
+    "r2_r3_threshold_comparisons": 296
+  },
+  "historical_Lean_replay_performed": false,
+  "independent_reviews": {
+    "forward_bounds": "Root and polynomial_measures independently checked the coefficient comparison, finite exceptions, threshold propagation, direct endpoint bound, and refined offset.",
+    "prime_two_Yu_specialization": "Root and polynomial_measures checked heights, local/global degree, last-unit-exponent refinement, nonvanishing, and uniform coefficient. Original rendered Yu pages241-242 were reexamined.",
+    "source_to_LaTeX": "diophantine_tools reviewed the new actual_parity section, final proof directions, new table and margins; root applied the direct PUMPS source citation.",
+    "structure": "Root, rational_heights and diophantine_tools independently checked guards, valuations, inverse limits, classifier, modular precision, phase frequencies, and the nonnegative-integer distinction."
+  },
+  "new_Lean_declarations": 0,
+  "open_claims": [
+    "The4L odd-count condition for every residual index",
+    "Any all-index actual coefficient-crossing bound",
+    "Universal residual reduction and universal Collatz coverage"
+  ],
+  "root_additional_exact_checks": {
+    "descent_endpoint_and_previous_step_comparisons": 12,
+    "independent_component_tail_count_agreements": 8,
+    "power_crossing_comparisons": 12,
+    "trace_reader_example": "r12 canonical first128 bits extracted and length checked"
+  },
+  "root_reviewed_notes": [
+    "structure/STRUCTURE.md",
+    "forward_bounds/FORWARD_BOUNDS.md",
+    "forward_bounds/PUMPS.md",
+    "computation/RESULTS.md"
+  ],
+  "scope": "Ordinary mathematical proofs, checked published inputs, and exact finite evidence; no Lean replay or universal parity-count theorem.",
+  "source_sha256": {
+    "README.md": "c857827c18a07e5426019647aeba15af8c59fb8a333a36a7aceb19e2a4412286",
+    "computation/PREFIXES.md": "bd46ac828e7cafe56344c5e5d8a36878e3b9c3b212a02feee5cbf18d3e185796",
+    "computation/RESULTS.md": "9804b2b807e741c4958c3fa361f1006f059ec6ddb80bb0054987a0b3c69c8e62",
+    "computation/phase_engine.cpp": "7f4d63fa1acc5383e21b3dd119aa47a3b6ea6a0e091ace74adb7ded80426de26",
+    "computation/read_trace.py": "f8ef6b2d46713fd4708686e0a1f32dfe4bf534cd28ebb8302450f1d52c8dd058",
+    "computation/trajectories.py": "093b1c8f3ca115d1fde3d0324ee8fb6920036c01b723c3345251b2ed382bf364",
+    "forward_bounds/FORWARD_BOUNDS.md": "47b66fccd93517003995313676d22bf06fc7e7a99f7a072df428055bcb9ae1cc",
+    "forward_bounds/PUMPS.md": "cdf343eac02bbda8e535326ebebbf4054d89277046e667b28a6a1da1686ac779",
+    "forward_bounds/verify_forward.py": "bb7b85f62e4ab30a800ef4c7ee6fed11d48adc73ebd55a8459c63cd37c8fd3bd",
+    "structure/STRUCTURE.md": "767b2628941c7bac08d04775123bd359bde30792dfced5dbba757c660bd9861f",
+    "structure/structure.py": "37232c80d70bd0334e1008205b197d63b19a80ec820a49d8198ed7e943bff8e3"
+  },
+  "starting_commit": "5ff0e254668bd54e5710990de82f6b942b3b8e3d",
+  "status": "reviewed",
+  "uniform_established_results": [
+    "Canonical actual word and checkpoint for every residual index",
+    "Exact parameter isometry and unique class for every finite actual tail word",
+    "Conditional first-descent deadline5L+6 from the4L odd-count criterion",
+    "Uniform repetition bound k<2*10^16*(r+1) for any expanding word"
+  ]
+}

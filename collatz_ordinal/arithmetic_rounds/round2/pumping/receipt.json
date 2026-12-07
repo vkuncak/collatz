@@ -1,0 +1,1108 @@
+{
+  "status": "passed",
+  "uniform_proof": "PUMPING.md",
+  "single_pump_families_checked": 2058,
+  "direct_single_pump_inverse_checks": 61740,
+  "single_pump_certificate_kinds": {
+    "bounded total odd count": 357,
+    "forward expanding pump": 714,
+    "forward contracting pump": 595,
+    "nonintegral suffix shadow": 392
+  },
+  "finite_single_pump_ranges": {
+    "prefix_suffix_length": [
+      0,
+      2
+    ],
+    "pump_length": [
+      1,
+      3
+    ],
+    "k": [
+      1,
+      2,
+      3
+    ],
+    "t": [
+      0,
+      4
+    ],
+    "r": [
+      1,
+      6
+    ]
+  },
+  "positive_repeated_prefix_control": {
+    "prefix": "",
+    "pump": "1111011100101111110100",
+    "suffix": "",
+    "anchor_index": 1,
+    "kind": "forward expanding pump",
+    "shadow": 5,
+    "block_constant": 77211954,
+    "constant_valuation": 4,
+    "large_index_threshold": 3,
+    "large_index_exponent_bound": 0,
+    "residual_index_bound": 2
+  },
+  "five_variable_odd_runs_fixed_even_lengths": {
+    "fixed_words": [
+      "",
+      "0",
+      "00",
+      "0",
+      "0",
+      "00"
+    ],
+    "pumps": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "anchor_index": 1,
+    "residual_index_bound": 4,
+    "certificate": {
+      "kind": "rightmost odd pump",
+      "pump_index": 5,
+      "pump": "1",
+      "suffix": "00",
+      "shadow": 20,
+      "block_constant": 21,
+      "constant_valuation": 1,
+      "large_index_threshold": 1,
+      "large_index_exponent_bound": 1,
+      "branches": [
+        {
+          "exponent": 0,
+          "certificate": {
+            "kind": "rightmost odd pump",
+            "pump_index": 4,
+            "pump": "1",
+            "suffix": "000",
+            "shadow": 40,
+            "block_constant": 41,
+            "constant_valuation": 0,
+            "large_index_threshold": 1,
+            "large_index_exponent_bound": 0,
+            "branches": [
+              {
+                "exponent": 0,
+                "certificate": {
+                  "kind": "rightmost odd pump",
+                  "pump_index": 3,
+                  "pump": "1",
+                  "suffix": "0000",
+                  "shadow": 80,
+                  "block_constant": 81,
+                  "constant_valuation": 4,
+                  "large_index_threshold": 3,
+                  "large_index_exponent_bound": 4,
+                  "branches": [
+                    {
+                      "exponent": 0,
+                      "certificate": {
+                        "kind": "rightmost odd pump",
+                        "pump_index": 2,
+                        "pump": "1",
+                        "suffix": "000000",
+                        "shadow": 320,
+                        "block_constant": 321,
+                        "constant_valuation": 1,
+                        "large_index_threshold": 1,
+                        "large_index_exponent_bound": 1,
+                        "branches": [
+                          {
+                            "exponent": 0,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "0000000",
+                              "shadow": 640,
+                              "block_constant": 641,
+                              "constant_valuation": 0,
+                              "large_index_threshold": 1,
+                              "large_index_exponent_bound": 0,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "0000000",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "0000000",
+                                      "length": 7,
+                                      "odd_count": 0,
+                                      "beta": 0,
+                                      "anchor_index": 1,
+                                      "odd_excess": -1,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 0
+                            }
+                          },
+                          {
+                            "exponent": 1,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "01000000",
+                              "shadow": 426,
+                              "block_constant": 427,
+                              "constant_valuation": 0,
+                              "large_index_threshold": 1,
+                              "large_index_exponent_bound": 0,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "01000000",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "01000000",
+                                      "length": 8,
+                                      "odd_count": 1,
+                                      "beta": 2,
+                                      "anchor_index": 1,
+                                      "odd_excess": 0,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 0
+                            }
+                          }
+                        ],
+                        "residual_index_bound": 0
+                      }
+                    },
+                    {
+                      "exponent": 1,
+                      "certificate": {
+                        "kind": "rightmost odd pump",
+                        "pump_index": 2,
+                        "pump": "1",
+                        "suffix": "0010000",
+                        "shadow": 212,
+                        "block_constant": 213,
+                        "constant_valuation": 1,
+                        "large_index_threshold": 1,
+                        "large_index_exponent_bound": 1,
+                        "branches": [
+                          {
+                            "exponent": 0,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "00010000",
+                              "shadow": 424,
+                              "block_constant": 425,
+                              "constant_valuation": 0,
+                              "large_index_threshold": 1,
+                              "large_index_exponent_bound": 0,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "00010000",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "00010000",
+                                      "length": 8,
+                                      "odd_count": 1,
+                                      "beta": 8,
+                                      "anchor_index": 1,
+                                      "odd_excess": 0,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 0
+                            }
+                          },
+                          {
+                            "exponent": 1,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "010010000",
+                              "shadow": 282,
+                              "block_constant": 283,
+                              "constant_valuation": 0,
+                              "large_index_threshold": 1,
+                              "large_index_exponent_bound": 0,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "010010000",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "010010000",
+                                      "length": 9,
+                                      "odd_count": 2,
+                                      "beta": 22,
+                                      "anchor_index": 1,
+                                      "odd_excess": 1,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 0
+                            }
+                          }
+                        ],
+                        "residual_index_bound": 0
+                      }
+                    },
+                    {
+                      "exponent": 2,
+                      "certificate": {
+                        "kind": "rightmost odd pump",
+                        "pump_index": 2,
+                        "pump": "1",
+                        "suffix": "00110000",
+                        "shadow": 140,
+                        "block_constant": 141,
+                        "constant_valuation": 1,
+                        "large_index_threshold": 2,
+                        "large_index_exponent_bound": 1,
+                        "branches": [
+                          {
+                            "exponent": 0,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "000110000",
+                              "shadow": 280,
+                              "block_constant": 281,
+                              "constant_valuation": 0,
+                              "large_index_threshold": 1,
+                              "large_index_exponent_bound": 0,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "000110000",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "000110000",
+                                      "length": 9,
+                                      "odd_count": 2,
+                                      "beta": 40,
+                                      "anchor_index": 1,
+                                      "odd_excess": 1,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 0
+                            }
+                          },
+                          {
+                            "exponent": 1,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "0100110000",
+                              "shadow": 186,
+                              "block_constant": 187,
+                              "constant_valuation": 0,
+                              "large_index_threshold": 2,
+                              "large_index_exponent_bound": 0,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "0100110000",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "0100110000",
+                                      "length": 10,
+                                      "odd_count": 3,
+                                      "beta": 98,
+                                      "anchor_index": 1,
+                                      "odd_excess": 2,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 1
+                            }
+                          }
+                        ],
+                        "residual_index_bound": 1
+                      }
+                    },
+                    {
+                      "exponent": 3,
+                      "certificate": {
+                        "kind": "rightmost odd pump",
+                        "pump_index": 2,
+                        "pump": "1",
+                        "suffix": "001110000",
+                        "shadow": 92,
+                        "block_constant": 93,
+                        "constant_valuation": 1,
+                        "large_index_threshold": 3,
+                        "large_index_exponent_bound": 1,
+                        "branches": [
+                          {
+                            "exponent": 0,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "0001110000",
+                              "shadow": 184,
+                              "block_constant": 185,
+                              "constant_valuation": 0,
+                              "large_index_threshold": 2,
+                              "large_index_exponent_bound": 0,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "0001110000",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "0001110000",
+                                      "length": 10,
+                                      "odd_count": 3,
+                                      "beta": 152,
+                                      "anchor_index": 1,
+                                      "odd_excess": 2,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 1
+                            }
+                          },
+                          {
+                            "exponent": 1,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "01001110000",
+                              "shadow": 122,
+                              "block_constant": 123,
+                              "constant_valuation": 1,
+                              "large_index_threshold": 4,
+                              "large_index_exponent_bound": 1,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "01001110000",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "01001110000",
+                                      "length": 11,
+                                      "odd_count": 4,
+                                      "beta": 358,
+                                      "anchor_index": 1,
+                                      "odd_excess": 3,
+                                      "residual_hit": null,
+                                      "cancelled_offset": 802,
+                                      "limiting_difference": -3294,
+                                      "valuation_candidate": 2,
+                                      "reason": "valuation candidate violates anchor depth"
+                                    }
+                                  }
+                                },
+                                {
+                                  "exponent": 1,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "101001110000",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "101001110000",
+                                      "length": 12,
+                                      "odd_count": 5,
+                                      "beta": 797,
+                                      "anchor_index": 1,
+                                      "odd_excess": 4,
+                                      "residual_hit": null,
+                                      "cancelled_offset": 1631,
+                                      "limiting_difference": -6561,
+                                      "valuation_candidate": 7,
+                                      "reason": "valuation candidate violates anchor depth"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 3
+                            }
+                          }
+                        ],
+                        "residual_index_bound": 3
+                      }
+                    },
+                    {
+                      "exponent": 4,
+                      "certificate": {
+                        "kind": "rightmost odd pump",
+                        "pump_index": 2,
+                        "pump": "1",
+                        "suffix": "0011110000",
+                        "shadow": 60,
+                        "block_constant": 61,
+                        "constant_valuation": 0,
+                        "large_index_threshold": 3,
+                        "large_index_exponent_bound": 0,
+                        "branches": [
+                          {
+                            "exponent": 0,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "00011110000",
+                              "shadow": 120,
+                              "block_constant": 121,
+                              "constant_valuation": 0,
+                              "large_index_threshold": 3,
+                              "large_index_exponent_bound": 0,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "00011110000",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "00011110000",
+                                      "length": 11,
+                                      "odd_count": 4,
+                                      "beta": 520,
+                                      "anchor_index": 1,
+                                      "odd_excess": 3,
+                                      "residual_hit": null,
+                                      "cancelled_offset": 856,
+                                      "limiting_difference": -3240,
+                                      "valuation_candidate": 3,
+                                      "reason": "valuation candidate violates anchor depth"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 2
+                            }
+                          }
+                        ],
+                        "residual_index_bound": 2
+                      }
+                    }
+                  ],
+                  "residual_index_bound": 3
+                }
+              }
+            ],
+            "residual_index_bound": 3
+          }
+        },
+        {
+          "exponent": 1,
+          "certificate": {
+            "kind": "rightmost odd pump",
+            "pump_index": 4,
+            "pump": "1",
+            "suffix": "0100",
+            "shadow": 26,
+            "block_constant": 27,
+            "constant_valuation": 3,
+            "large_index_threshold": 3,
+            "large_index_exponent_bound": 3,
+            "branches": [
+              {
+                "exponent": 0,
+                "certificate": {
+                  "kind": "rightmost odd pump",
+                  "pump_index": 3,
+                  "pump": "1",
+                  "suffix": "00100",
+                  "shadow": 52,
+                  "block_constant": 53,
+                  "constant_valuation": 0,
+                  "large_index_threshold": 1,
+                  "large_index_exponent_bound": 0,
+                  "branches": [
+                    {
+                      "exponent": 0,
+                      "certificate": {
+                        "kind": "rightmost odd pump",
+                        "pump_index": 2,
+                        "pump": "1",
+                        "suffix": "0000100",
+                        "shadow": 208,
+                        "block_constant": 209,
+                        "constant_valuation": 0,
+                        "large_index_threshold": 1,
+                        "large_index_exponent_bound": 0,
+                        "branches": [
+                          {
+                            "exponent": 0,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "00000100",
+                              "shadow": 416,
+                              "block_constant": 417,
+                              "constant_valuation": 1,
+                              "large_index_threshold": 1,
+                              "large_index_exponent_bound": 1,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "00000100",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "00000100",
+                                      "length": 8,
+                                      "odd_count": 1,
+                                      "beta": 32,
+                                      "anchor_index": 1,
+                                      "odd_excess": 0,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                },
+                                {
+                                  "exponent": 1,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "100000100",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "100000100",
+                                      "length": 9,
+                                      "odd_count": 2,
+                                      "beta": 67,
+                                      "anchor_index": 1,
+                                      "odd_excess": 1,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 0
+                            }
+                          }
+                        ],
+                        "residual_index_bound": 0
+                      }
+                    }
+                  ],
+                  "residual_index_bound": 0
+                }
+              },
+              {
+                "exponent": 1,
+                "certificate": {
+                  "kind": "rightmost odd pump",
+                  "pump_index": 3,
+                  "pump": "1",
+                  "suffix": "010100",
+                  "shadow": 34,
+                  "block_constant": 35,
+                  "constant_valuation": 0,
+                  "large_index_threshold": 1,
+                  "large_index_exponent_bound": 0,
+                  "branches": [
+                    {
+                      "exponent": 0,
+                      "certificate": {
+                        "kind": "rightmost odd pump",
+                        "pump_index": 2,
+                        "pump": "1",
+                        "suffix": "00010100",
+                        "shadow": 136,
+                        "block_constant": 137,
+                        "constant_valuation": 0,
+                        "large_index_threshold": 1,
+                        "large_index_exponent_bound": 0,
+                        "branches": [
+                          {
+                            "exponent": 0,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "000010100",
+                              "shadow": 272,
+                              "block_constant": 273,
+                              "constant_valuation": 1,
+                              "large_index_threshold": 2,
+                              "large_index_exponent_bound": 1,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "000010100",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "000010100",
+                                      "length": 9,
+                                      "odd_count": 2,
+                                      "beta": 112,
+                                      "anchor_index": 1,
+                                      "odd_excess": 1,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                },
+                                {
+                                  "exponent": 1,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "1000010100",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "1000010100",
+                                      "length": 10,
+                                      "odd_count": 3,
+                                      "beta": 233,
+                                      "anchor_index": 1,
+                                      "odd_excess": 2,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 1
+                            }
+                          }
+                        ],
+                        "residual_index_bound": 1
+                      }
+                    }
+                  ],
+                  "residual_index_bound": 1
+                }
+              },
+              {
+                "exponent": 2,
+                "certificate": {
+                  "kind": "rightmost odd pump",
+                  "pump_index": 3,
+                  "pump": "1",
+                  "suffix": "0110100",
+                  "shadow": 22,
+                  "block_constant": 23,
+                  "constant_valuation": 0,
+                  "large_index_threshold": 2,
+                  "large_index_exponent_bound": 0,
+                  "branches": [
+                    {
+                      "exponent": 0,
+                      "certificate": {
+                        "kind": "rightmost odd pump",
+                        "pump_index": 2,
+                        "pump": "1",
+                        "suffix": "000110100",
+                        "shadow": 88,
+                        "block_constant": 89,
+                        "constant_valuation": 0,
+                        "large_index_threshold": 2,
+                        "large_index_exponent_bound": 0,
+                        "branches": [
+                          {
+                            "exponent": 0,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "0000110100",
+                              "shadow": 176,
+                              "block_constant": 177,
+                              "constant_valuation": 1,
+                              "large_index_threshold": 3,
+                              "large_index_exponent_bound": 1,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "0000110100",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "0000110100",
+                                      "length": 10,
+                                      "odd_count": 3,
+                                      "beta": 368,
+                                      "anchor_index": 1,
+                                      "odd_excess": 2,
+                                      "residual_hit": null,
+                                      "reason": "anchor depth excludes every r >= 1"
+                                    }
+                                  }
+                                },
+                                {
+                                  "exponent": 1,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "10000110100",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "10000110100",
+                                      "length": 11,
+                                      "odd_count": 4,
+                                      "beta": 763,
+                                      "anchor_index": 1,
+                                      "odd_excess": 3,
+                                      "residual_hit": null,
+                                      "cancelled_offset": 937,
+                                      "limiting_difference": -3159,
+                                      "valuation_candidate": 4,
+                                      "reason": "valuation candidate violates anchor depth"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 2
+                            }
+                          }
+                        ],
+                        "residual_index_bound": 2
+                      }
+                    }
+                  ],
+                  "residual_index_bound": 2
+                }
+              },
+              {
+                "exponent": 3,
+                "certificate": {
+                  "kind": "rightmost odd pump",
+                  "pump_index": 3,
+                  "pump": "1",
+                  "suffix": "01110100",
+                  "shadow": 14,
+                  "block_constant": 15,
+                  "constant_valuation": 1,
+                  "large_index_threshold": 4,
+                  "large_index_exponent_bound": 1,
+                  "branches": [
+                    {
+                      "exponent": 0,
+                      "certificate": {
+                        "kind": "rightmost odd pump",
+                        "pump_index": 2,
+                        "pump": "1",
+                        "suffix": "0001110100",
+                        "shadow": 56,
+                        "block_constant": 57,
+                        "constant_valuation": 1,
+                        "large_index_threshold": 4,
+                        "large_index_exponent_bound": 1,
+                        "branches": [
+                          {
+                            "exponent": 0,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "00001110100",
+                              "shadow": 112,
+                              "block_constant": 113,
+                              "constant_valuation": 0,
+                              "large_index_threshold": 3,
+                              "large_index_exponent_bound": 0,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "00001110100",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "00001110100",
+                                      "length": 11,
+                                      "odd_count": 4,
+                                      "beta": 1168,
+                                      "anchor_index": 1,
+                                      "odd_excess": 3,
+                                      "residual_hit": null,
+                                      "cancelled_offset": 1072,
+                                      "limiting_difference": -3024,
+                                      "valuation_candidate": 2,
+                                      "reason": "valuation candidate violates anchor depth"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 2
+                            }
+                          },
+                          {
+                            "exponent": 1,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "010001110100",
+                              "shadow": 74,
+                              "block_constant": 75,
+                              "constant_valuation": 1,
+                              "large_index_threshold": 5,
+                              "large_index_exponent_bound": 1,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "010001110100",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "010001110100",
+                                      "length": 12,
+                                      "odd_count": 5,
+                                      "beta": 2498,
+                                      "anchor_index": 1,
+                                      "odd_excess": 4,
+                                      "residual_hit": null,
+                                      "cancelled_offset": 2198,
+                                      "limiting_difference": -5994,
+                                      "valuation_candidate": 3,
+                                      "reason": "valuation candidate violates anchor depth"
+                                    }
+                                  }
+                                },
+                                {
+                                  "exponent": 1,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "1010001110100",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "1010001110100",
+                                      "length": 13,
+                                      "odd_count": 6,
+                                      "beta": 5239,
+                                      "anchor_index": 1,
+                                      "odd_excess": 5,
+                                      "residual_hit": null,
+                                      "cancelled_offset": 4477,
+                                      "limiting_difference": -11907,
+                                      "valuation_candidate": 4,
+                                      "reason": "valuation candidate violates anchor depth"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 4
+                            }
+                          }
+                        ],
+                        "residual_index_bound": 4
+                      }
+                    },
+                    {
+                      "exponent": 1,
+                      "certificate": {
+                        "kind": "rightmost odd pump",
+                        "pump_index": 2,
+                        "pump": "1",
+                        "suffix": "00101110100",
+                        "shadow": 36,
+                        "block_constant": 37,
+                        "constant_valuation": 0,
+                        "large_index_threshold": 4,
+                        "large_index_exponent_bound": 0,
+                        "branches": [
+                          {
+                            "exponent": 0,
+                            "certificate": {
+                              "kind": "rightmost odd pump",
+                              "pump_index": 1,
+                              "pump": "1",
+                              "suffix": "000101110100",
+                              "shadow": 72,
+                              "block_constant": 73,
+                              "constant_valuation": 0,
+                              "large_index_threshold": 4,
+                              "large_index_exponent_bound": 0,
+                              "branches": [
+                                {
+                                  "exponent": 0,
+                                  "certificate": {
+                                    "kind": "fixed word",
+                                    "word": "000101110100",
+                                    "residual_index_bound": 0,
+                                    "classification": {
+                                      "word": "000101110100",
+                                      "length": 12,
+                                      "odd_count": 5,
+                                      "beta": 2984,
+                                      "anchor_index": 1,
+                                      "odd_excess": 4,
+                                      "residual_hit": null,
+                                      "cancelled_offset": 2360,
+                                      "limiting_difference": -5832,
+                                      "valuation_candidate": 5,
+                                      "reason": "valuation candidate violates anchor depth"
+                                    }
+                                  }
+                                }
+                              ],
+                              "residual_index_bound": 3
+                            }
+                          }
+                        ],
+                        "residual_index_bound": 3
+                      }
+                    }
+                  ],
+                  "residual_index_bound": 4
+                }
+              }
+            ],
+            "residual_index_bound": 4
+          }
+        }
+      ],
+      "residual_index_bound": 4
+    }
+  },
+  "two_pump_control": {
+    "fixed_words": [
+      "",
+      "0",
+      ""
+    ],
+    "pumps": [
+      "1",
+      "1"
+    ],
+    "anchor_index": 1,
+    "residual_index_bound": 0,
+    "certificate": {
+      "kind": "rightmost odd pump",
+      "pump_index": 2,
+      "pump": "1",
+      "suffix": "",
+      "shadow": 5,
+      "block_constant": 6,
+      "constant_valuation": 1,
+      "large_index_threshold": 1,
+      "large_index_exponent_bound": 1,
+      "branches": [
+        {
+          "exponent": 0,
+          "certificate": {
+            "kind": "rightmost odd pump",
+            "pump_index": 1,
+            "pump": "1",
+            "suffix": "0",
+            "shadow": 10,
+            "block_constant": 11,
+            "constant_valuation": 0,
+            "large_index_threshold": 1,
+            "large_index_exponent_bound": 0,
+            "branches": [
+              {
+                "exponent": 0,
+                "certificate": {
+                  "kind": "fixed word",
+                  "word": "0",
+                  "residual_index_bound": 0,
+                  "classification": {
+                    "word": "0",
+                    "length": 1,
+                    "odd_count": 0,
+                    "beta": 0,
+                    "anchor_index": 1,
+                    "odd_excess": -1,
+                    "residual_hit": null,
+                    "reason": "anchor depth excludes every r >= 1"
+                  }
+                }
+              }
+            ],
+            "residual_index_bound": 0
+          }
+        },
+        {
+          "exponent": 1,
+          "certificate": {
+            "kind": "rightmost odd pump",
+            "pump_index": 1,
+            "pump": "1",
+            "suffix": "01",
+            "shadow": 6,
+            "block_constant": 7,
+            "constant_valuation": 0,
+            "large_index_threshold": 1,
+            "large_index_exponent_bound": 0,
+            "branches": [
+              {
+                "exponent": 0,
+                "certificate": {
+                  "kind": "fixed word",
+                  "word": "01",
+                  "residual_index_bound": 0,
+                  "classification": {
+                    "word": "01",
+                    "length": 2,
+                    "odd_count": 1,
+                    "beta": 2,
+                    "anchor_index": 1,
+                    "odd_excess": 0,
+                    "residual_hit": null,
+                    "reason": "anchor depth excludes every r >= 1"
+                  }
+                }
+              }
+            ],
+            "residual_index_bound": 0
+          }
+        }
+      ],
+      "residual_index_bound": 0
+    }
+  },
+  "direct_two_pump_inverse_checks": 294,
+  "finite_controls_are_not_the_uniform_proof": true
+}

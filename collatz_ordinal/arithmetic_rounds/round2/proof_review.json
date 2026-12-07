@@ -1,0 +1,38 @@
+{
+  "external_dependency": "Rhin universal height>=2 logarithmic-form bound, statement in Siefken Proposition31; original full proof not inspected",
+  "finite_only_claims": [
+    "36 selected residual decisions",
+    "126 exact finite power gaps completing the external-theorem proof",
+    "enumerated implementation controls"
+  ],
+  "global_coverage_proved": false,
+  "independent_review": [
+    "pumping proof reviewed by independent phase researcher",
+    "Rhin statement checked in primary research application by root and approximation researcher"
+  ],
+  "review_kind": "ordinary mathematical proof review and exact finite controls; not Lean replay",
+  "root_reviewed": [
+    "approximation/RHIN_TRANSFER.md",
+    "two_phase/NOTE.md",
+    "pumping/PUMPING.md"
+  ],
+  "source_sha256": {
+    "RESULTS.md": "ac2dee969e7402f4a89c818f886916fb44f054a284093c5fe61ce796f97a53cc",
+    "approximation/RHIN_TRANSFER.md": "3e885b695bc81752ca53bf467e8dd92ccd7c50984e5a73f7fbf336aa7234a225",
+    "approximation/certificate.json": "aa6ed691eb73c3864dd124c0a94ba7d3c1a12a4c46c36f25a3f1ac1c984a2089",
+    "approximation/check_certificates.py": "bafa8d323bbc7988ebe0cdf1fc22e1dfe54c5046614fb6dc826215c1ab888cc6",
+    "pumping/PUMPING.md": "503e0a82d2bd67c03e3c9e42c6ae670632bad5ad289e7f47bbcdd6380865af11",
+    "pumping/pumping.py": "7aea3ac3af6410bd7f4739b30a7fd5a27108f4bb7ddb08b2f07d5e4c37de63a7",
+    "pumping/receipt.json": "da0809dc0372c2b4c27ac20de2d20999fb79704befd735442f9b448d964685ac",
+    "two_phase/NOTE.md": "d7a36cc06faf41d540c88b1ceca553f75640f66a71d46a85bd15a6089c6ca1ba",
+    "two_phase/receipt.json": "b4a50a63b054c1cc9787166aea0fc3e09a54995d7eae516d8ba6f6bbe575bab9",
+    "two_phase/resonant_two_phase.py": "088922d53e18968b7c2976381c4441fc67da0664d2c2985dd7e485c036569ede"
+  },
+  "status": "reviewed",
+  "uniform_claims": [
+    "cofactor source criterion for every t<=L",
+    "single-pump eventual exclusion",
+    "bounded expressions of odd-containing pumps at anchor k=1",
+    "complete finite decision algorithm for each supplied r"
+  ]
+}

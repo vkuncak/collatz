@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "starting_commit": "9fcc6f13b8e6c853f19e198d641147dfb785e16c",
+  "ordinary_proof_reviews": {
+    "pade": "Root and diophantine_tools independently reviewed cancellation, all binary parameters, target height, exact catalogue errors including valuation one, and interval coverage. The reviewer separately verified all 41 polynomial pairs and 82 critical-valuation evaluations.",
+    "substitutions": "Root and polynomial_measures independently reviewed exact periodic approximation, parity guards, all-k injective uniform coding, and shift/prefix heights without an equal odd-count or expansion premise.",
+    "coverage": "Root and rational_heights independently reviewed prefix seed transport, the L+d height cost, all boundary quantifiers, Hamming indexing, arbitrary rational heights, lacunary-defect exclusion, and the signed gap. rational_heights separately replayed all 11,256 boundary pairs and matched hashes and slacks.",
+    "structure": "diophantine_tools independently reviewed exact eventual-periodic height, factor complexity, every Sturmian intercept, the finite 8L descent criterion with its old first-crossing dependency, and the complete TM commutation classification.",
+    "source_to_report": "diophantine_tools reviewed cancellation, catalogue, complexity, and strengthened older statements; polynomial_measures reviewed prefix defects, substitutions, and final directions. Root integrated precise integer parameters, catalogue m>=0, signed-count scope, and ranking-range wording."
+  },
+  "executed_by_root": [
+    "collatz_ordinal/rational_tail_progress/pade/verify_pade.py",
+    "collatz_ordinal/rational_tail_progress/substitutions/verify_substitutions.py",
+    "collatz_ordinal/rational_tail_progress/coverage/verify_coverage.py",
+    "collatz_ordinal/rational_tail_progress/structure/verify_structure.py"
+  ],
+  "agent_authored_components_also_executed_by_authors": [
+    "pade",
+    "substitutions",
+    "coverage"
+  ],
+  "earlier_research_artifacts_changed": false,
+  "new_lean_declarations": 0,
+  "historical_lean_replay_performed": false,
+  "universal_odd_count_bound_proved": false,
+  "universal_Collatz_coverage_proved": false,
+  "transcendence_claimed": false,
+  "novelty_claimed": false
+}

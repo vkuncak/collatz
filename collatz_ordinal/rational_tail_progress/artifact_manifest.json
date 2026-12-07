@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "starting_commit": "9fcc6f13b8e6c853f19e198d641147dfb785e16c",
+  "scope": "Rational approximation of structured parity tails; ordinary proofs, exact finite certificates, and explicit remaining signed-count gap. Earlier research dependencies frozen.",
+  "artifacts_sha256": {
+    "README.md": "40be5bbcfe05024dba9d1b508618f0c10d2ea24a1e8fa2ae41483cdfb92d7ce3",
+    "coverage/COVERAGE.md": "86348aebc98663d15cc2655493b1fa5cf60848d4493d7b2ff93e868928436483",
+    "coverage/receipt.json": "f23a89d632a32d9bf79ba458435276b2d3ac79b74e49c003fe8fa342d3ef20d4",
+    "coverage/verify_coverage.py": "1d5d6e0c1713b7cf61ff6f745593f91f2544e6c93d0f446c70452782250d3dc7",
+    "pade/RESULTS.md": "87bf4168c544da4a66801cc2ff0952af26a3610a34ea7f0878d3e9c17a3671fc",
+    "pade/generate_catalogue.py": "1d3c579f2387f39891f45dadd318e8efe06804164b6c8e0d6e85443d789f6cf6",
+    "pade/pade_catalogue.json": "2e382fc3ac562f538817048f97f9a15b26fb7def2b4b07aa8b188c44e3526f2c",
+    "pade/receipt.json": "484351ddf2b8db8f1a82c79d40ed11b17a4ef20438aa88863d293c2cb711c1df",
+    "pade/verify_pade.py": "c8500fdd71d4ace533ff5e03e06fbf0c9037a7166a75680c6437f1823dd41849",
+    "proof_review.json": "bbae01c2dce237da04a3475b9ae626ae5f3e5d2877aa75497c625da5d66e89f9",
+    "structure/RESULTS.md": "dd6bce4d7ab47eee028a0b546ce940b6cef999577224f81b650258971762421e",
+    "structure/SOURCES.md": "7e535bd1914cfa9fd0a5a19367389a4dad66be01bfcb36ca0e132401161c80fa",
+    "structure/receipt.json": "7abe9edc834ca482aa0e4ae62a23c1f68df0120507ef6f617a52c74315fd40f8",
+    "structure/verify_structure.py": "d13ffc6326c44b37677d04d237002c8cdc8e87a51b745105fa3a4bc32bcc90cd",
+    "substitutions/RESULTS.md": "23b0a05d8f67846e395d3e8bd76d624779c340e58c9d4536d8ac582d33749c82",
+    "substitutions/SOURCES.md": "0c1ebef2a0c3b831e55b271a46bb058990115feaadd7a02a47dd3e5950affabe",
+    "substitutions/receipt.json": "e9da4132a0f7211322fdee37e8de23eec7065b46a34b50fa2aa04724aa244447",
+    "substitutions/verify_substitutions.py": "e6fe17e861f391a8879202408e68f5b86c9136cadc39ddd16f52774a159dd843"
+  },
+  "dependencies_sha256": {
+    "collatz_ordinal/actual_parity/structure/STRUCTURE.md": "767b2628941c7bac08d04775123bd359bde30792dfced5dbba757c660bd9861f",
+    "collatz_ordinal/actual_parity/forward_bounds/FORWARD_BOUNDS.md": "47b66fccd93517003995313676d22bf06fc7e7a99f7a072df428055bcb9ae1cc",
+    "collatz_ordinal/actual_parity/computation/receipt.json": "72a1b8572813d42706d4ebd7876efb73a9c1162fdf7a896cfe11ea3e32872db4",
+    "collatz_ordinal/arithmetic_rounds/round2/approximation/RHIN_TRANSFER.md": "3e885b695bc81752ca53bf467e8dd92ccd7c50984e5a73f7fbf336aa7234a225",
+    "collatz_ordinal/arithmetic_rounds/round3/polynomial_thresholds/RESULTS.md": "fe6952f924fadfc0a42da5d74071211cb40cebf4ecdd192c9c1d180f046814e7",
+    "collatz_ordinal/parity_gap/approximants/RESULTS.md": "05a4c835224c0f5ef4ab152a35d57fae46dc911cf571b71247561a100a32f119",
+    "collatz_ordinal/parity_gap/symbolic/SYMBOLIC.md": "5e2134070f95b3b4be1d8c7a6c05824c7a4634f1c94e3f55aa4aa3aac69b4bf0",
+    "collatz_ordinal/parity_gap/search/RESULTS.md": "9be77b441af8dda57db7b337f8bc2f7af01136623545381f10b405b087358780"
+  }
+}

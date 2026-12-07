@@ -1,0 +1,1288 @@
+{
+  "status": "passed",
+  "uniform_proof": "UNIFORM_YU.md",
+  "yu_integer_majorant": 418755617984000,
+  "uniform_coefficient_C0": 1000000000000000,
+  "generated_shadow_controls": 136,
+  "shadow_control_ranges": {
+    "r": [
+      1,
+      16
+    ],
+    "K": "1 through r"
+  },
+  "shadow_controls": [
+    {
+      "r": 1,
+      "K": 1,
+      "constructed_even_exponent": 40,
+      "inverse_congruence_precision": 4,
+      "shadow_valuation": 3,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 2,
+      "K": 1,
+      "constructed_even_exponent": 4,
+      "inverse_congruence_precision": 5,
+      "shadow_valuation": 4,
+      "within_original_even_length_bound": true,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 2,
+      "K": 2,
+      "constructed_even_exponent": 402,
+      "inverse_congruence_precision": 6,
+      "shadow_valuation": 5,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 3,
+      "K": 1,
+      "constructed_even_exponent": 58,
+      "inverse_congruence_precision": 6,
+      "shadow_valuation": 5,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 3,
+      "K": 2,
+      "constructed_even_exponent": 1212,
+      "inverse_congruence_precision": 7,
+      "shadow_valuation": 6,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 3,
+      "K": 3,
+      "constructed_even_exponent": 198,
+      "inverse_congruence_precision": 8,
+      "shadow_valuation": 7,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 4,
+      "K": 1,
+      "constructed_even_exponent": 706,
+      "inverse_congruence_precision": 7,
+      "shadow_valuation": 6,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 4,
+      "K": 2,
+      "constructed_even_exponent": 3642,
+      "inverse_congruence_precision": 8,
+      "shadow_valuation": 7,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 4,
+      "K": 3,
+      "constructed_even_exponent": 10404,
+      "inverse_congruence_precision": 9,
+      "shadow_valuation": 8,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 4,
+      "K": 4,
+      "constructed_even_exponent": 1026,
+      "inverse_congruence_precision": 10,
+      "shadow_valuation": 9,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 5,
+      "K": 1,
+      "constructed_even_exponent": 2650,
+      "inverse_congruence_precision": 8,
+      "shadow_valuation": 7,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 5,
+      "K": 2,
+      "constructed_even_exponent": 10932,
+      "inverse_congruence_precision": 9,
+      "shadow_valuation": 8,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 5,
+      "K": 3,
+      "constructed_even_exponent": 1656,
+      "inverse_congruence_precision": 10,
+      "shadow_valuation": 9,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 5,
+      "K": 4,
+      "constructed_even_exponent": 106002,
+      "inverse_congruence_precision": 11,
+      "shadow_valuation": 10,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 5,
+      "K": 5,
+      "constructed_even_exponent": 244296,
+      "inverse_congruence_precision": 12,
+      "shadow_valuation": 11,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 6,
+      "K": 1,
+      "constructed_even_exponent": 12856,
+      "inverse_congruence_precision": 9,
+      "shadow_valuation": 8,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 6,
+      "K": 2,
+      "constructed_even_exponent": 32802,
+      "inverse_congruence_precision": 10,
+      "shadow_valuation": 9,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 6,
+      "K": 3,
+      "constructed_even_exponent": 93510,
+      "inverse_congruence_precision": 11,
+      "shadow_valuation": 10,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 6,
+      "K": 4,
+      "constructed_even_exponent": 302832,
+      "inverse_congruence_precision": 12,
+      "shadow_valuation": 11,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 6,
+      "K": 5,
+      "constructed_even_exponent": 716688,
+      "inverse_congruence_precision": 13,
+      "shadow_valuation": 12,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 6,
+      "K": 6,
+      "constructed_even_exponent": 1665522,
+      "inverse_congruence_precision": 14,
+      "shadow_valuation": 13,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 7,
+      "K": 1,
+      "constructed_even_exponent": 4108,
+      "inverse_congruence_precision": 10,
+      "shadow_valuation": 9,
+      "within_original_even_length_bound": true,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 7,
+      "K": 2,
+      "constructed_even_exponent": 98412,
+      "inverse_congruence_precision": 11,
+      "shadow_valuation": 10,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 7,
+      "K": 3,
+      "constructed_even_exponent": 14778,
+      "inverse_congruence_precision": 12,
+      "shadow_valuation": 11,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 7,
+      "K": 4,
+      "constructed_even_exponent": 539028,
+      "inverse_congruence_precision": 13,
+      "shadow_valuation": 12,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 7,
+      "K": 5,
+      "constructed_even_exponent": 2133864,
+      "inverse_congruence_precision": 14,
+      "shadow_valuation": 13,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 7,
+      "K": 6,
+      "constructed_even_exponent": 602640,
+      "inverse_congruence_precision": 15,
+      "shadow_valuation": 14,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 7,
+      "K": 7,
+      "constructed_even_exponent": 9407016,
+      "inverse_congruence_precision": 16,
+      "shadow_valuation": 15,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 8,
+      "K": 1,
+      "constructed_even_exponent": 56596,
+      "inverse_congruence_precision": 11,
+      "shadow_valuation": 10,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 8,
+      "K": 2,
+      "constructed_even_exponent": 295242,
+      "inverse_congruence_precision": 12,
+      "shadow_valuation": 11,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 8,
+      "K": 3,
+      "constructed_even_exponent": 132876,
+      "inverse_congruence_precision": 13,
+      "shadow_valuation": 12,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 8,
+      "K": 4,
+      "constructed_even_exponent": 2310498,
+      "inverse_congruence_precision": 14,
+      "shadow_valuation": 13,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 8,
+      "K": 5,
+      "constructed_even_exponent": 8100,
+      "inverse_congruence_precision": 15,
+      "shadow_valuation": 14,
+      "within_original_even_length_bound": true,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 8,
+      "K": 6,
+      "constructed_even_exponent": 16545870,
+      "inverse_congruence_precision": 16,
+      "shadow_valuation": 15,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 8,
+      "K": 7,
+      "constructed_even_exponent": 18972954,
+      "inverse_congruence_precision": 17,
+      "shadow_valuation": 16,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 8,
+      "K": 8,
+      "constructed_even_exponent": 176731470,
+      "inverse_congruence_precision": 18,
+      "shadow_valuation": 17,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 9,
+      "K": 1,
+      "constructed_even_exponent": 214060,
+      "inverse_congruence_precision": 12,
+      "shadow_valuation": 11,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 9,
+      "K": 2,
+      "constructed_even_exponent": 885732,
+      "inverse_congruence_precision": 13,
+      "shadow_valuation": 12,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 9,
+      "K": 3,
+      "constructed_even_exponent": 1550052,
+      "inverse_congruence_precision": 14,
+      "shadow_valuation": 13,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 9,
+      "K": 4,
+      "constructed_even_exponent": 4436262,
+      "inverse_congruence_precision": 15,
+      "shadow_valuation": 14,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 9,
+      "K": 5,
+      "constructed_even_exponent": 3196746,
+      "inverse_congruence_precision": 16,
+      "shadow_valuation": 15,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 9,
+      "K": 6,
+      "constructed_even_exponent": 6979932,
+      "inverse_congruence_precision": 17,
+      "shadow_valuation": 16,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 9,
+      "K": 7,
+      "constructed_even_exponent": 133764210,
+      "inverse_congruence_precision": 18,
+      "shadow_valuation": 17,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 9,
+      "K": 8,
+      "constructed_even_exponent": 90638028,
+      "inverse_congruence_precision": 19,
+      "shadow_valuation": 18,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 9,
+      "K": 9,
+      "constructed_even_exponent": 1341265230,
+      "inverse_congruence_precision": 20,
+      "shadow_valuation": 19,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 10,
+      "K": 1,
+      "constructed_even_exponent": 686452,
+      "inverse_congruence_precision": 13,
+      "shadow_valuation": 12,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 10,
+      "K": 2,
+      "constructed_even_exponent": 2657202,
+      "inverse_congruence_precision": 14,
+      "shadow_valuation": 13,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 10,
+      "K": 3,
+      "constructed_even_exponent": 2612934,
+      "inverse_congruence_precision": 15,
+      "shadow_valuation": 14,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 10,
+      "K": 4,
+      "constructed_even_exponent": 1247616,
+      "inverse_congruence_precision": 16,
+      "shadow_valuation": 15,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 10,
+      "K": 5,
+      "constructed_even_exponent": 12762684,
+      "inverse_congruence_precision": 17,
+      "shadow_valuation": 16,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 10,
+      "K": 6,
+      "constructed_even_exponent": 64375560,
+      "inverse_congruence_precision": 18,
+      "shadow_valuation": 17,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 10,
+      "K": 7,
+      "constructed_even_exponent": 219857652,
+      "inverse_congruence_precision": 19,
+      "shadow_valuation": 18,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 10,
+      "K": 8,
+      "constructed_even_exponent": 607198680,
+      "inverse_congruence_precision": 20,
+      "shadow_valuation": 19,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 10,
+      "K": 9,
+      "constructed_even_exponent": 6765152076,
+      "inverse_congruence_precision": 21,
+      "shadow_valuation": 20,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 10,
+      "K": 10,
+      "constructed_even_exponent": 2399318334,
+      "inverse_congruence_precision": 22,
+      "shadow_valuation": 21,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 11,
+      "K": 1,
+      "constructed_even_exponent": 1040746,
+      "inverse_congruence_precision": 14,
+      "shadow_valuation": 13,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 11,
+      "K": 2,
+      "constructed_even_exponent": 7971612,
+      "inverse_congruence_precision": 15,
+      "shadow_valuation": 14,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 11,
+      "K": 3,
+      "constructed_even_exponent": 15367518,
+      "inverse_congruence_precision": 16,
+      "shadow_valuation": 15,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 11,
+      "K": 4,
+      "constructed_even_exponent": 49077306,
+      "inverse_congruence_precision": 17,
+      "shadow_valuation": 16,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 11,
+      "K": 5,
+      "constructed_even_exponent": 213647382,
+      "inverse_congruence_precision": 18,
+      "shadow_valuation": 17,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 11,
+      "K": 6,
+      "constructed_even_exponent": 494842770,
+      "inverse_congruence_precision": 19,
+      "shadow_valuation": 18,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 11,
+      "K": 7,
+      "constructed_even_exponent": 478137978,
+      "inverse_congruence_precision": 20,
+      "shadow_valuation": 19,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 11,
+      "K": 8,
+      "constructed_even_exponent": 2156880636,
+      "inverse_congruence_precision": 21,
+      "shadow_valuation": 20,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 11,
+      "K": 9,
+      "constructed_even_exponent": 9089675010,
+      "inverse_congruence_precision": 22,
+      "shadow_valuation": 21,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 11,
+      "K": 10,
+      "constructed_even_exponent": 58187868750,
+      "inverse_congruence_precision": 23,
+      "shadow_valuation": 22,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 11,
+      "K": 11,
+      "constructed_even_exponent": 69847881120,
+      "inverse_congruence_precision": 24,
+      "shadow_valuation": 23,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 1,
+      "constructed_even_exponent": 2103628,
+      "inverse_congruence_precision": 15,
+      "shadow_valuation": 14,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 2,
+      "constructed_even_exponent": 23914842,
+      "inverse_congruence_precision": 16,
+      "shadow_valuation": 15,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 3,
+      "constructed_even_exponent": 53631270,
+      "inverse_congruence_precision": 17,
+      "shadow_valuation": 16,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 4,
+      "constructed_even_exponent": 106472934,
+      "inverse_congruence_precision": 18,
+      "shadow_valuation": 17,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 5,
+      "constructed_even_exponent": 41460498,
+      "inverse_congruence_precision": 19,
+      "shadow_valuation": 18,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 6,
+      "constructed_even_exponent": 1786244400,
+      "inverse_congruence_precision": 20,
+      "shadow_valuation": 19,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 7,
+      "constructed_even_exponent": 3577501890,
+      "inverse_congruence_precision": 21,
+      "shadow_valuation": 20,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 8,
+      "constructed_even_exponent": 6805926504,
+      "inverse_congruence_precision": 22,
+      "shadow_valuation": 21,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 9,
+      "constructed_even_exponent": 36983950218,
+      "inverse_congruence_precision": 23,
+      "shadow_valuation": 22,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 10,
+      "constructed_even_exponent": 162791400780,
+      "inverse_congruence_precision": 24,
+      "shadow_valuation": 23,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 11,
+      "constructed_even_exponent": 132610000338,
+      "inverse_congruence_precision": 25,
+      "shadow_valuation": 24,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 12,
+      "K": 12,
+      "constructed_even_exponent": 795155133078,
+      "inverse_congruence_precision": 26,
+      "shadow_valuation": 25,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 1,
+      "constructed_even_exponent": 24424150,
+      "inverse_congruence_precision": 16,
+      "shadow_valuation": 15,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 2,
+      "constructed_even_exponent": 71744532,
+      "inverse_congruence_precision": 17,
+      "shadow_valuation": 16,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 3,
+      "constructed_even_exponent": 254515968,
+      "inverse_congruence_precision": 18,
+      "shadow_valuation": 17,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 4,
+      "constructed_even_exponent": 20379492,
+      "inverse_congruence_precision": 19,
+      "shadow_valuation": 18,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 5,
+      "constructed_even_exponent": 1849422780,
+      "inverse_congruence_precision": 20,
+      "shadow_valuation": 19,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 6,
+      "constructed_even_exponent": 3335926356,
+      "inverse_congruence_precision": 21,
+      "shadow_valuation": 20,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 7,
+      "constructed_even_exponent": 19849162428,
+      "inverse_congruence_precision": 22,
+      "shadow_valuation": 21,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 8,
+      "constructed_even_exponent": 20753064108,
+      "inverse_congruence_precision": 23,
+      "shadow_valuation": 22,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 9,
+      "constructed_even_exponent": 120666775842,
+      "inverse_congruence_precision": 24,
+      "shadow_valuation": 23,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 10,
+      "constructed_even_exponent": 100029281562,
+      "inverse_congruence_precision": 25,
+      "shadow_valuation": 24,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 11,
+      "constructed_even_exponent": 1450614503916,
+      "inverse_congruence_precision": 26,
+      "shadow_valuation": 25,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 12,
+      "constructed_even_exponent": 1924873279002,
+      "inverse_congruence_precision": 27,
+      "shadow_valuation": 26,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 13,
+      "K": 13,
+      "constructed_even_exponent": 9948048330528,
+      "inverse_congruence_precision": 28,
+      "shadow_valuation": 27,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 1,
+      "constructed_even_exponent": 33990088,
+      "inverse_congruence_precision": 17,
+      "shadow_valuation": 16,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 2,
+      "constructed_even_exponent": 215233602,
+      "inverse_congruence_precision": 18,
+      "shadow_valuation": 17,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 3,
+      "constructed_even_exponent": 340609410,
+      "inverse_congruence_precision": 19,
+      "shadow_valuation": 18,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 4,
+      "constructed_even_exponent": 536940144,
+      "inverse_congruence_precision": 20,
+      "shadow_valuation": 19,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 5,
+      "constructed_even_exponent": 299740824,
+      "inverse_congruence_precision": 21,
+      "shadow_valuation": 20,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 6,
+      "constructed_even_exponent": 14958541026,
+      "inverse_congruence_precision": 22,
+      "shadow_valuation": 21,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 7,
+      "constructed_even_exponent": 47743437636,
+      "inverse_congruence_precision": 23,
+      "shadow_valuation": 22,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 8,
+      "constructed_even_exponent": 62594476920,
+      "inverse_congruence_precision": 24,
+      "shadow_valuation": 23,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 9,
+      "constructed_even_exponent": 371715252714,
+      "inverse_congruence_precision": 25,
+      "shadow_valuation": 24,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 10,
+      "constructed_even_exponent": 1606320142794,
+      "inverse_congruence_precision": 26,
+      "shadow_valuation": 25,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 11,
+      "constructed_even_exponent": 320896357992,
+      "inverse_congruence_precision": 27,
+      "shadow_valuation": 26,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 12,
+      "constructed_even_exponent": 5314027716774,
+      "inverse_congruence_precision": 28,
+      "shadow_valuation": 27,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 13,
+      "constructed_even_exponent": 30282974957160,
+      "inverse_congruence_precision": 29,
+      "shadow_valuation": 28,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 14,
+      "K": 14,
+      "constructed_even_exponent": 9838340839134,
+      "inverse_congruence_precision": 30,
+      "shadow_valuation": 29,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 1,
+      "constructed_even_exponent": 148781344,
+      "inverse_congruence_precision": 18,
+      "shadow_valuation": 17,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 2,
+      "constructed_even_exponent": 645700812,
+      "inverse_congruence_precision": 19,
+      "shadow_valuation": 18,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 3,
+      "constructed_even_exponent": 1373730714,
+      "inverse_congruence_precision": 20,
+      "shadow_valuation": 19,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 4,
+      "constructed_even_exponent": 4411145034,
+      "inverse_congruence_precision": 21,
+      "shadow_valuation": 20,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 5,
+      "constructed_even_exponent": 2624263758,
+      "inverse_congruence_precision": 22,
+      "shadow_valuation": 21,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 6,
+      "constructed_even_exponent": 49826385036,
+      "inverse_congruence_precision": 23,
+      "shadow_valuation": 22,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 7,
+      "constructed_even_exponent": 68664144042,
+      "inverse_congruence_precision": 24,
+      "shadow_valuation": 23,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 8,
+      "constructed_even_exponent": 188118715356,
+      "inverse_congruence_precision": 25,
+      "shadow_valuation": 24,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 9,
+      "constructed_even_exponent": 1124860683330,
+      "inverse_congruence_precision": 26,
+      "shadow_valuation": 25,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 10,
+      "constructed_even_exponent": 4430615507604,
+      "inverse_congruence_precision": 27,
+      "shadow_valuation": 26,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 11,
+      "constructed_even_exponent": 7099205233536,
+      "inverse_congruence_precision": 28,
+      "shadow_valuation": 27,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 12,
+      "constructed_even_exponent": 230296060116,
+      "inverse_congruence_precision": 29,
+      "shadow_valuation": 28,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 13,
+      "constructed_even_exponent": 45534169927134,
+      "inverse_congruence_precision": 30,
+      "shadow_valuation": 29,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 14,
+      "constructed_even_exponent": 375867020118510,
+      "inverse_congruence_precision": 31,
+      "shadow_valuation": 30,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 15,
+      "K": 15,
+      "constructed_even_exponent": 174895058443428,
+      "inverse_congruence_precision": 32,
+      "shadow_valuation": 31,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 1,
+      "constructed_even_exponent": 234874786,
+      "inverse_congruence_precision": 19,
+      "shadow_valuation": 18,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 2,
+      "constructed_even_exponent": 1937102442,
+      "inverse_congruence_precision": 20,
+      "shadow_valuation": 19,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 3,
+      "constructed_even_exponent": 2148571692,
+      "inverse_congruence_precision": 21,
+      "shadow_valuation": 20,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 4,
+      "constructed_even_exponent": 2086622100,
+      "inverse_congruence_precision": 22,
+      "shadow_valuation": 21,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 5,
+      "constructed_even_exponent": 51439245372,
+      "inverse_congruence_precision": 23,
+      "shadow_valuation": 22,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 6,
+      "constructed_even_exponent": 28905678630,
+      "inverse_congruence_precision": 24,
+      "shadow_valuation": 23,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 7,
+      "constructed_even_exponent": 319712620914,
+      "inverse_congruence_precision": 25,
+      "shadow_valuation": 24,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 8,
+      "constructed_even_exponent": 1129550503626,
+      "inverse_congruence_precision": 26,
+      "shadow_valuation": 25,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 9,
+      "constructed_even_exponent": 5078874194064,
+      "inverse_congruence_precision": 27,
+      "shadow_valuation": 26,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 10,
+      "constructed_even_exponent": 12903501602034,
+      "inverse_congruence_precision": 28,
+      "shadow_valuation": 27,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 11,
+      "constructed_even_exponent": 42685326830142,
+      "inverse_congruence_precision": 29,
+      "shadow_valuation": 28,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 12,
+      "constructed_even_exponent": 30732686000064,
+      "inverse_congruence_precision": 30,
+      "shadow_valuation": 29,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 13,
+      "constructed_even_exponent": 228548509566822,
+      "inverse_congruence_precision": 31,
+      "shadow_valuation": 30,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 14,
+      "constructed_even_exponent": 1062170793767340,
+      "inverse_congruence_precision": 32,
+      "shadow_valuation": 31,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 15,
+      "constructed_even_exponent": 1822024115200620,
+      "inverse_congruence_precision": 33,
+      "shadow_valuation": 32,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    },
+    {
+      "r": 16,
+      "K": 16,
+      "constructed_even_exponent": 6027294286315314,
+      "inverse_congruence_precision": 34,
+      "shadow_valuation": 33,
+      "within_original_even_length_bound": false,
+      "smaller_source_claimed": false
+    }
+  ],
+  "polynomial_cutoff_certificates": [
+    {
+      "polynomial_coefficient": 1,
+      "polynomial_degree": 0,
+      "coefficient_bit_length": 1,
+      "binary_exponent": 53,
+      "excluded_from_residual_index": 9007199254740992,
+      "integer_right_side_at_threshold": 9000000000000000,
+      "scope": "all deficits K and every r at or above the threshold"
+    },
+    {
+      "polynomial_coefficient": 1,
+      "polynomial_degree": 1,
+      "coefficient_bit_length": 1,
+      "binary_exponent": 62,
+      "excluded_from_residual_index": 4611686018427387904,
+      "integer_right_side_at_threshold": 4225000000000000000,
+      "scope": "all deficits K and every r at or above the threshold"
+    },
+    {
+      "polynomial_coefficient": 1,
+      "polynomial_degree": 2,
+      "coefficient_bit_length": 1,
+      "binary_exponent": 64,
+      "excluded_from_residual_index": 18446744073709551616,
+      "integer_right_side_at_threshold": 17161000000000000000,
+      "scope": "all deficits K and every r at or above the threshold"
+    },
+    {
+      "polynomial_coefficient": 10,
+      "polynomial_degree": 3,
+      "coefficient_bit_length": 4,
+      "binary_exponent": 66,
+      "excluded_from_residual_index": 73786976294838206464,
+      "integer_right_side_at_threshold": 41616000000000000000,
+      "scope": "all deficits K and every r at or above the threshold"
+    },
+    {
+      "polynomial_coefficient": 1000000,
+      "polynomial_degree": 10,
+      "coefficient_bit_length": 20,
+      "binary_exponent": 69,
+      "excluded_from_residual_index": 590295810358705651712,
+      "integer_right_side_at_threshold": 506944000000000000000,
+      "scope": "all deficits K and every r at or above the threshold"
+    }
+  ],
+  "finite_controls_are_not_the_uniform_theorem": true
+}

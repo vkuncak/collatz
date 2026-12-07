@@ -1,123 +1,296 @@
 \section{Most promising proof directions}
 \label{limits:section}
 
-The leading constructive task is to cover input families left outside
-the proved reduction classes by strictly smaller obligations.
-The established tools
-already supply exact affine composition, full guard pullback, a total
-finite-phase verifier, and complete inversion in the one-odd-run
-template.  The next result must add a reduction for inputs outside
-that template, or an arithmetic reason why a path with no forward
-descent must eventually admit one.
+Effective approximation supplies uniform inverse exclusions and a
+completed conditional forward argument. The actual parity continuation
+now identifies a common checkpoint, classifies every finite tail word,
+and reduces a concrete linear-time descent target to an odd-step count.
+Cumulative arithmetic now bounds repeated-block descriptions, while
+explicit rational approximants classify binary Thue--Morse codes,
+exclude other substitution patterns, and force actual disagreements
+within a linear budget. The recommended next work is to turn these
+height restrictions into signed control of actual prefixes, sufficient
+for the growing-endpoint odd-count bound. Inverse certificates that
+escape the proved template obstructions remain a complementary route.
 
-\subsection{First priority: later checkpoints and several inverse phases}
+\subsection{First priority: control the actual canonical tail}
 
-At a later actual checkpoint $Y=F_P(N)$, seek a source word $Q$ whose
-inverse gives
+With the canonical checkpoint and odd-count function of
+Section~\ref{parity:section}, a concrete sufficient target is
 \begin{equation}
- m=\Inv_Q(F_P(N))
-   =\frac{\rho_Q}{\rho_P}(N+z_P)-z_Q,
- \qquad m\in\Pos,\quad m<N.
+ A_r(4L_r)\le\left\lfloor\frac{17L_r}{8}\right\rfloor,
+ \qquad L_r=2\cdot3^r+1.
+ \label{limits:balance-target}
+\end{equation}
+Theorem~\ref{parity:balance} already proves actual descent by
+$5L_r+6$ from this statement. Exact trajectories verify it for
+$r=1,\ldots,12$, including an input with 1\,062\,883 binary
+digits. This is a finite test of the proposed uniform statement.
+The stricter half-balance trial at $3L_r$ fails in six of these
+twelve cases and should not be used as a premise.
+
+An explicit stronger sufficient target is
+\begin{equation}
+ \bigl(E_r^+(4L_r)\bigr)^2\le8rL_r\qquad(r\ge6).
+ \label{limits:excess-target}
+\end{equation}
+Corollary~\ref{gap:endpoint} converts this directly to descent; the
+smaller indices are already handled. The bounded-prefix certificate
+proves $(E_r^+(q))^2\le2rq$ for every $r$ when $q\le8192$.
+It also passes all stored $4L_r$ prefixes through $r=12$.
+These are distinct scopes. Proving the growing endpoint is the
+remaining statement; its square-root form is a proposed bound,
+not a probabilistic law assumed for the actual sequence.
+
+The exact parameter classifier changes how this target should be
+approached. Every finite tail word occurs in one parameter class,
+so a fixed list of forbidden words cannot provide the desired
+restriction. Two parameters on the same parity branch share exactly
+$v_2(u-v)$ tail bits. In a bit-by-bit lift, choosing a desired next
+bit changes the index $r$ and therefore also the initial growth.
+The missing estimate must couple the ordinary size of the parameter
+to the imbalance of its actual tail at a length proportional to
+$L_r$. Binomial counts on a complete residue system at fixed
+precision do not supply that estimate.
+
+The new arithmetic identifies two concrete requirements for further
+progress. First, a late all-odd run has target height greater than
+$(q+6)\log2$ after a prefix of length $q$. These late-run logarithmic bounds
+therefore cannot be summed with a height independent of the prefix.
+The repeated-description theorem does force descent beyond an explicit
+cutoff for a fixed number of polynomial-length base words, but no such description is
+proved for the actual tails.
+
+Second, rational approximation now excludes several broad structured
+classes. Every noncommuting binary Thue--Morse coding has an irrational
+seed, as do the injective uniform valuation-substitution codes and all
+Sturmian words. For the designated $110/1110$ word $W$, the finite
+catalogue forces a mismatch by $4L_r$. After every prefix of length
+$d$, another mismatch occurs by $4(L_r+d)$. Even infinitely edited
+patterns are excluded when successive defect endpoints have limiting
+upper ratio greater than four. These results have proved height
+budgets; they do not depend on assuming typical random parity.
+
+The remaining obstacle can be stated as a signed count. Let
+$D_{10}(Q)$ count positions where $W$ has a one and the actual tail
+has a zero, and let $D_{01}(Q)$ count the reverse. Then
+\begin{equation}
+ A_r(Q)=A_W(Q)-D_{10}(Q)+D_{01}(Q).
+ \label{limits:signed-defects}
+\end{equation}
+Paired blocks of $W$ have seven bits and five ones, giving
+$A_W(Q)\ge(5Q-1)/7$. Thus the sufficient count at $Q=4L_r$
+is equivalent to
+\begin{equation}
+ D_{10}(4L_r)-D_{01}(4L_r)
+ \ge A_W(4L_r)-\left\lfloor\frac{17L_r}{8}\right\rfloor
+ \ge\frac{41L_r-8}{56}.
+ \label{limits:signed-target}
+\end{equation}
+The first inequality is the required condition; the final expression
+is only a lower bound on its required right-hand side. The Hamming
+theorem counts both kinds of changes together and guarantees only
+one by this horizon. It therefore supplies neither the necessary
+direction nor the linear number of corrections.
+
+The most useful next approximation argument would construct a
+certificate for an \emph{arbitrary actual prefix violating}
+\eqref{limits:balance-target}, with enough precision compared with
+its ordinary height to force an impossibility or a crossing. A
+candidate construction must pay for the positions of its defects:
+even a single late $0\to1$ edit has an exact rational translation
+whose logarithmic height grows linearly with its position. Counting
+edits alone does not control that height. An alternative is to prove
+a signed inequality such as the first inequality in
+\eqref{limits:signed-target} directly from the residual exponent.
+
+Theorem~\ref{tails:finite-complexity} gives a second finite target:
+at most $4L_r$ distinct length-$(4L_r-1)$ factors in the first
+$8L_r$ actual bits forces descent by $5L_r+6$. Its proof handles
+the periodic equality alternative using the existing cycle-minimum
+threshold. No such complexity bound has been proved for all actual
+residual tails; highly irregular imbalanced words remain uncovered.
+
+The broader sufficient crossing target remains available if the
+linear count in \eqref{limits:balance-target} is too strong.
+
+For an actual prefix of $N_r=2^{L_r}-1$, let $t$ count all shortcut
+steps and $s$ count odd steps. The concrete target is
+\begin{equation}
+ \text{the first prefix with }2^t>3^s\text{ has }
+ s\le S_r=2^{\lfloor(10L_r-133)/143\rfloor},
+ \qquad L_r=2\cdot3^r+1,
+ \label{limits:crossing-target}
+\end{equation}
+for all sufficiently large $r$, together with verified treatment of
+all smaller exceptions. Theorem~\ref{approx:crossing} already supplies
+strict original-target descent once this event is established. A fixed
+polynomial bound in $L_r$ would be more than sufficient eventually;
+such a bound is a research target, not an assumption.
+
+This formulation removes one ambiguity from the forward program.
+Finding $3^s/2^t<1$ in a freely selected word is insufficient: the word
+must be the actual itinerary of $N_r$. Nor may a trajectory be assumed
+to return to a lower multiplier band. The unresolved statement concerns
+the distribution of its actual parity bits. The polynomial threshold
+controls the ordered offset conditional on that distribution.
+
+The finite controls are encouraging only at their stated scope. The
+twelve recorded first coefficient crossings are actual descents.
+For $r=3$, the exact continued-fraction
+envelope permits $397\,573\,378$ odd steps. The large difference
+between observed counts and certified budgets does not prove a uniform
+bound. A useful next lemma must derive a quantitative parity or
+valuation constraint from the special exponent $2\cdot3^r+1$.
+\source{collatz_ordinal/arithmetic_rounds/round3/polynomial_thresholds/RESULTS.md}
+\source{collatz_ordinal/actual_parity/structure/STRUCTURE.md}
+\source{collatz_ordinal/actual_parity/forward_bounds/FORWARD_BOUNDS.md}
+\source{collatz_ordinal/actual_parity/computation/RESULTS.md}
+\source{collatz_ordinal/parity_gap/search/RESULTS.md}
+\source{collatz_ordinal/parity_gap/arithmetic/RESULTS.md}
+\source{collatz_ordinal/parity_gap/approximants/RESULTS.md}
+\source{collatz_ordinal/rational_tail_progress/coverage/COVERAGE.md}
+\source{collatz_ordinal/rational_tail_progress/structure/RESULTS.md}
+
+\subsection{Complementary construction: grow the arithmetic information}
+
+For an actual forward word $P$ and a proposed source word $Q$, retain
+all integer reduction data:
+\begin{equation}
+ m=\Inv_Q(F_P(N))=\frac{AN+B}{D},\qquad
+ D\mid AN+B,\qquad 0<AN+B<DN.
  \label{limits:candidate-reduction}
 \end{equation}
-This is the source test of~\eqref{red:source-map}.  The construction
-must prove integrality, every source and forward guard, and smallness
-relative to the original $N$.  Being smaller than the later checkpoint
-$Y$ is insufficient; intermediate inverse sources may exceed $N$.
-Finite auxiliary dependencies must be supplied
-as checked certificates or as separately proved smaller obligations.
+The offset $B$ retains the order of every parity bit. The comparison
+is with the original $N$; intermediate states may be larger.
+The six-phase theorem remains a positive infinite Mersenne exponent
+class, but its intersection with the designated residual family is
+only $r=2$.
 
-The useful algorithmic extension is a complete inverse search for a
-specified number of full phases, with parameter cutoffs and cofactor
-constraints that can be checked symbolically on the compact input
-families.  The existing finite-phase verifier already handles concrete
-budgeted executions; the additional goal is a uniform symbolic
-description of the inverse candidates at a supplied checkpoint.
-A fixed budget should give a checked reduction or a gap within that
-stated language; two inverse phases are not asserted to suffice.
+Theorems~\ref{approx:anchor-depth} and~\ref{approx:word-families}
+show why the next construction needs more than a larger fixed-prefix
+catalogue. Fixed source-word/anchor-index pairs $(Q,k)$ cover at most one
+residual index each; a single
+fixed pump eventually fails; bounded expressions of odd-containing
+pumps at the first anchor eventually fail; and, at a fixed anchor index $k$, any fixed finite-phase
+parameterization by polynomials in $3^r$ eventually fails. The last
+result allows variable even runs, but it does not cover arbitrary
+parameter functions or unbounded phase counts.
 
-The residual family $N_r=2^{L_r}-1$, $L_r=2\cdot3^r+1$, is the concrete
-test.  It has no smaller one-phase direct predecessor, the next full
-phase after its initial Mersenne phase still ends above $N_r$, and
-direct ancestors require at least $r+18$ odd steps when $r\ge53$.
-The initial-checkpoint restriction of
-Theorem~\ref{smaller:forward-window} further limits one-phase mergers.
-These results motivate looking beyond the initial window or allowing
-several inverse phases while retaining the original target.
+At the second checkpoint, all two-phase possibilities are reduced to
+$1\le K\le r$, an exact ternary exponent class, and the strict slope
+condition~\eqref{approx:exact-slope}. The case $K=2$ is impossible;
+$K=1$ and $K=3$ cannot both succeed; and the first even length must
+grow faster than every polynomial in $r$. The complete $K=r$ branch is now excluded. The algebraic-root
+bound gives $3^{7K-6r}<10^{21}(r+1)^3$, excluding every fixed
+boundary band eventually. These results narrow this construction
+without proving that every remaining deficit fails.
 
-\paragraph{Candidate reduction lemma, not yet proved.}
-Construct parameter-dependent finite words $P_r,Q_r$ satisfying
-\eqref{limits:candidate-reduction} for every $r\ge1$.
-A first milestone is a proof on an explicitly described infinite
-subfamily, with symbolic residue guards and integer cofactors.
-A construction valid for every $r\ge1$ would give a certificate family $\mathcal F_{\rm res}$
-with $\{N_r:r\ge1\}\subseteq\Cov(\mathcal F_{\rm res})$;
-finite samples alone do not.
-The number of phases and odd steps may depend on $r$.
-\source{collatz_ordinal/retained_target_progress/centers/NOTE.md}
-\source{collatz_ordinal/retained_target_progress/generator/NOTE.md}
-\source{collatz_ordinal/retained_target_progress/ancestry/NOTE.md}
-\source{collatz_ordinal/retained_target_progress/generator/FORWARD_WINDOW.md}
+The successful algebraic method should be tested on the remaining
+deficits while retaining both the polynomial degree and the algebraic
+height. The present degree grows as $3^{r-K}$, which explains the
+limit of its uniform bound; replacing that cost by an uncontrolled
+constant would invalidate the argument.
 
-\subsection{Assembling reductions into a coverage theorem}
+A constructive advance should either use a number of inverse
+phases that grows with the input, use parameter functions outside the
+excluded descriptions, or move to later checkpoints with a new exact
+offset identity. For any proposed family, the first positive milestone
+is still a reduction on an explicitly described infinite subfamily of
+$\{N_r:r\ge1\}$, with every guard and finite exception proved.
+Neither the fixed six-phase class nor the complete decisions at 36
+selected residual indices proves that milestone.
+\source{collatz_ordinal/arithmetic_rounds/round1/prefixes/PREFIXES.md}
+\source{collatz_ordinal/arithmetic_rounds/round4/uniform_yu/UNIFORM_YU.md}
+\source{collatz_ordinal/arithmetic_rounds/round5/algebraic_bands/RESULTS.md}
 
-The four equivalent global targets remain: every $N>1$ has a finite
-guarded first descent; $\Pos\subseteq G(\mathcal B)$; every actual
-integer-admissible rational path from $N>1$ crosses $\rho>1+z/N$; and
-there is a valid certificate family $\mathcal F$ with
-$\Cov(\mathcal F)=\Pos\setminus\{1\}$.  Their equivalence follows
-from Theorem~\ref{rat:coverage}, \eqref{constraint:target}, and
-Proposition~\ref{red:induction}.
-It specifies the completion criterion, not a new intermediate theorem.
+\subsection{What approximation and polynomial methods now justify}
 
-The constructive route is to supply certificate families $\mathcal F_i$
-and prove $\mathcal C_i\subseteq\Cov(\mathcal F_i)$ for explicitly
-guarded input classes, then prove
-$\bigcup_i\mathcal C_i=\Pos\setminus\{1\}$.
-Their residue conditions, cutoffs, and
-remaining gaps must be accounted for exactly.  The current reduction
-classes give valid branches of this argument; their union has not been
-proved to be such a cover.  Each branch may use a different finite
-word length or inverse depth, provided its source is strictly below
-the original input.  This lets strong induction close the smaller
-obligations without assuming their termination in advance.
+There are now concrete transfers of external approximation results.
+Rhin's real logarithmic estimate proves the exact cofactor source test
+of Theorem~\ref{approx:cofactor} and the polynomial crossing threshold
+of Theorem~\ref{approx:crossing}. Yu's $3$-adic estimate proves the
+uniform run-growth bound of Theorem~\ref{approx:yu}. Its algebraic
+version, applied to a Hensel root of the actual inverse polynomial,
+proves Theorem~\ref{approx:algebraic-bands}. Both degree and height
+are accounted for. These are established applications;
+none supplies the missing actual trajectory or congruence coverage.
+The explicit Pad\'e constructions of Section~\ref{tails:section}
+are further successful transfers: a functional product identity,
+cancellation, and a checked polynomial catalogue give exact
+precision exceeding the corresponding height bounds. Their general
+binary classification and finite disagreement deadlines are proved
+directly. Related real and $p$-adic specialization theorems are
+credited with their actual hypotheses; they are not silently applied
+at new rational arguments. These constructions are independent of
+the unsuccessful additive-logarithm substitutions discussed next.
+The elementary short-prefix budget already suffices for a proposed
+$O(r)$-length cofactor construction, and the old six-phase margin is
+uniformly far from a close-power situation.
 
-\subsection{Complementary priority: ordered forward arithmetic}
+The rational-truncation route to the boundary has a different form. It contains
+an additive rational term or a logarithm of a logarithm. Yu's theorem
+cannot be applied with that latter quantity silently treated as
+algebraic. The audited explicit Pad\'e theorem of
+\citet{palojarvi2022} has a required hypothesis that fails at
+$\log_3 4$ in the direct encodings examined. Moreover, the natural
+rational truncations demand approximation exponents below two, so a
+generic exponent-two estimate would not close the argument. The successful algebraic-root transfer retains the full required
+depth and bypasses that loss of precision. Any further application
+must likewise specify admissible inputs and a quantitatively
+contradictory upper bound.
 
-The filtered product inequalities and multiplier-band theorem constrain
-a path with no forward descent but do not force it to cross the
-original target.
-An aperiodic path must have increasingly large expansion records,
-of order at least $t^{8/9}$ after $t$ distinct odd checkpoints, with
-a constant depending on the original input.
-An eventually periodic path instead has
-bounded cumulative multipliers tending to zero.  Neither behavior
-alone contradicts the exact offset-sensitive target test.
+Likewise, the Evertse--Schlickewei--Schmidt theorem
+\citep{evertse2002} bounds the \emph{number} of nondegenerate unit
+solutions, not their heights. A fixed phase count does not ensure
+fixed unit endpoints or remove vanishing subsums. It is therefore not
+an exponent cutoff or an existence theorem for these mergers.
+Appendix~\ref{audit:section} records the corrected literature scope.
 
-\paragraph{Candidate record-reduction lemma, not yet proved.}
-For each odd original target $N>1$, find an explicit finite threshold
-$H(N)$ such that an actual prefix with no forward descent and a new
-expansion record $A_j>H(N)$ admits a finite guarded continuation that either
-crosses $\rho>1+z/N$ or supplies a reduction to some $m<N$.
-The proved record bound would make this lemma applicable to an
-aperiodic least counterexample.  Establishing it requires information
-about the order of valuations, residues, and integer cofactors that
-the sorted comparison product discards.  A return to a lower band
-cannot be assumed as a premise of the required continuation.
+Polynomial expressions are useful when their domain and progress
+statement are proved. The source margin in
+\eqref{limits:candidate-reduction} is affine; the ternary correction
+\eqref{approx:quadratic} is an exact finite-precision polynomial; and
+\eqref{approx:polynomial-threshold} is a polynomial exceptional-size
+bound. None is by itself a global decreasing rank. A proposed
+nonnegative ranking function on selected transitions must decrease
+strictly in a proved well-founded range, or have a uniform positive
+real decrease, together with a separately justified transition relation.
+Sum-of-squares tools can search for such inequalities
+\citep{parrilo2003,chatterjee2016}, but numerical positivity cannot
+replace integer guards or coverage. Fixed finite-feature rational and
+polynomial rankings remain subject to Appendix~\ref{rw:section}.
+\source{collatz_ordinal/arithmetic_rounds/round1/literature/LITERATURE_AUDIT.md}
 
-Periodic obligations must also be covered.  A common-checkpoint
-reduction can address them through the same strict smaller-source
-principle.  A separate cycle approach would instead need a uniform
-integer exclusion for nontrivial fixed points, using the exact affine
-cycle condition rather than selected candidate periods.
-The bounded-multiplier characterization establishes eventual
-periodicity, not that the eventual cycle is the one through $1$.
-\source{collatz_ordinal/retained_target_progress/offset/NOTE.md}
-\source{collatz_ordinal/retained_target_progress/bands/NOTE.md}
+\subsection{Completion criterion and the next decisive statement}
 
-The first priority remains a parameterized construction of guarded
-reductions at later checkpoints, with enough inverse phases to handle
-a residual class beyond the complete one-odd-run language.
-Extending such constructions to a certificate family $\mathcal F$
-with $\Cov(\mathcal F)=\Pos\setminus\{1\}$ would
-close the strong-induction proof.
+The global targets remain equivalent: every $N>1$ has a finite guarded
+first descent; $\Pos\subseteq G(\mathcal B)$; every actual
+integer-admissible rational path crosses $\rho>1+z/N$; and a valid
+certificate family covers $\Pos\setminus\{1\}$. Their equivalence
+follows from Theorem~\ref{rat:coverage}, \eqref{constraint:target}, and
+Proposition~\ref{red:induction}. Reduction of the residual Mersenne
+family would be a significant intermediate result, not this full
+coverage theorem.
+
+Periodic and aperiodic obligations also remain distinct. A cycle
+supplies the positive form
+$0<k\log2-s\log3\le s/(3M)$ because its endpoints agree.
+A nonperiodic prefix retains an endpoint-ratio term. Existing cycle
+exclusions \citep{simons2005,hercher2023,herchercorr2026} do not
+remove it. The earlier multiplier-band results force growing expansion
+records on aperiodic paths, but do not yet force the crossing in
+\eqref{limits:crossing-target} or a smaller-source merger.
+
+The next forward objective is \eqref{limits:excess-target}, the weaker
+\eqref{limits:balance-target}, or another proved crossing within
+\eqref{limits:crossing-target}. Whole-prefix rational approximation
+now has several proved structured classes and a $4L_r$ deadline.
+The missing step is a height-versus-precision certificate for arbitrary
+bad actual prefixes, or enough signed corrections to establish
+\eqref{limits:balance-target}. Merely enlarging a list of excluded
+infinite patterns does not supply that implication. The complementary
+inverse objective is an infinite residual reduction family outside the
+excluded descriptions. Either result must establish its actual integer
+itineraries and finite exceptions; the available approximation estimates
+then supply the stated reduction.

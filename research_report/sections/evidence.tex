@@ -174,6 +174,120 @@ of universal coverage.
 \source{collatz_ordinal/retained_target_progress/ancestry/receipt.json}
 \source{collatz_ordinal/retained_target_progress/generator/window_receipt.json}
 
+\subsection{Arithmetic reductions and independent exact controls}
+
+The arithmetic component separates ordinary proofs from exact finite
+checks. Its universal results are the six-phase exponent class,
+checkpoint odd-depth bounds, proportional one-run delay, and the
+two-phase template obstructions. Its complete two-phase decision has
+an independently proved intermediate bound and preserves every
+admissible final odd depth.
+
+The decision is checked against independent elementary forward
+enumeration in $16383$ cases, with explicit controls requiring an
+intermediate value above the original target and a nonmaximal final
+odd depth. The sixteen complete decisions for $1\le r\le8$, at the
+original and first full-phase endpoints, all return gaps in that
+specified two-phase language. They are finite exclusions only; the
+largest original input has $13123$ bits.
+
+Polynomial controls cover $50800$ parameter tuples, $762$ integral
+phase candidates, $3048$ source comparisons, and $756$ checkpoint
+margin identities. A separate Fraction evaluator checks $125$ inverse
+expansions and $110$ prefix identities. The stronger universal
+checkpoint theorem uses $1313$ first-hit parity words, stored in full,
+whose maximum odd count is $66$ and minimum coefficient is $2^{-17}$.
+An independent elementary implementation reconstructs every path and
+the exact threshold inequality. These are finite proof dependencies,
+not statistical evidence for the strengthened statement.
+
+The suffix-offset checker enumerates $4095$ words and checks $3158$
+later checkpoints, with $14713$ inverse even-length candidates. The
+two-phase template checks cover $21041$ cases beyond their proved
+cutoffs; all $167$ integral sources are at least the original input.
+Separate controls retain genuine reductions outside the excluded
+language or window.
+
+The uniform-family checker verifies the exact $22$-bit prefix map,
+exponent order, congruence guard, and positive source margin. It
+replays both complete paths at $L=19$, and the fixed prefix at
+$L=3188665$ using exact integers with $3188665$ bits. The latter
+control does not replay the subsequent millions of odd steps; the
+shared long-phase identity is proved symbolically.
+
+A complete finite ancestry scan classifies every smaller positive
+source for each of $N=127$ and $N=524287$, against every target state
+before its first descent. There are respectively zero and one
+smaller sources meeting these target sets. The unique second source,
+$459759$, meets the original trajectory at $871696100$, reached in
+$43$ and $21$ steps respectively; two more even steps give the
+odd checkpoint $217924025$. This finite witness led to the uniform
+construction; the infinite exponent class follows from its proof.
+
+Independent agent reviews checked the mathematical arguments,
+including their integer guards and the unique intersection $r=2$
+with the designated residual family. They are research reviews,
+not external peer review or formal kernel verification. No new Lean
+declaration, full historical replay, or universal coverage is claimed.
+\source{collatz_ordinal/arithmetic_reductions/REPORT.md}
+\source{collatz_ordinal/arithmetic_reductions/polynomial_checks.json}
+\source{collatz_ordinal/arithmetic_reductions/uniform_checks.json}
+\source{collatz_ordinal/arithmetic_reductions/rational_checks.json}
+\source{collatz_ordinal/arithmetic_reductions/independent_verification.json}
+\source{collatz_ordinal/arithmetic_reductions/proof_review.json}
+
+\subsection{Five arithmetic rounds and approximation certificates}
+
+The further arithmetic component records five dependent rounds and
+fifteen exact component checkers. Uniform proofs include the anchor-depth
+and fixed-description obstructions, complete residual two-phase
+classification, the $K=2$ and $K=r$ exclusions, the variable-degree
+bound, and the conditional polynomial crossing theorem. Published Rhin
+and Yu estimates are explicit external inputs, with inspected statements
+and specialization details. They are not proved by the finite controls.
+
+The compressed two-phase algorithm gives 36 complete finite-parameter
+gaps over 864 deficit classes, including $r=128$, without expanding the
+original integers. The complete $K=r$ theorem instead combines a
+uniform algebraic-root upper bound for $r\ge64$ with all 63 smaller
+modular exclusions. The general algebraic-band checker has 576
+independently reconstructed phase/polynomial/Hensel cases. The forward
+checker verifies 4\,404 formal first-crossing words, all 20\,000 initial
+threshold values, certified large continued-fraction records, and eight
+actual residual first crossings.
+
+Component proof reviews distinguish these finite checks from ordinary
+proofs, and an artifact manifest freezes 65 files. The older research
+artifacts and formal receipts are preserved. No new Lean result or
+contiguous empirical Collatz bound is claimed.
+\source{collatz_ordinal/arithmetic_rounds/README.md}
+\source{collatz_ordinal/arithmetic_rounds/artifact_manifest.json}
+\source{collatz_ordinal/arithmetic_rounds/round5/proof_review.json}
+
+\subsection{Actual parity continuation}
+
+The subsequent component proves the canonical residual checkpoint,
+its exact $2$-adic parameter classifier, the conditional linear-time
+tail-balance criterion, and a uniform expanding-word repetition bound.
+Its three validation drivers separate ordinary proofs and the external
+Yu/Rhin inputs from finite exact checks. The classifier checks all
+16\,380 parameter-word cases through length twelve and independent
+128-bit lifts. The forward checker supplies the finite threshold
+exceptions and 320 modular repetition controls.
+
+Actual maximal-phase traces are stored for $r=1,\ldots,12$ through
+the $4L_r$ canonical-tail checkpoint. All twelve first coefficient
+crossings are also first actual descents; the four new largest cases
+are listed in Section~\ref{parity:section}. The original eight cases
+have independent elementary replays and match the previously stored
+parity hashes. The large engine uses exact integers and certified
+rational logarithm enclosures, with exact power checks at the crossings.
+These finite results do not prove the proposed tail balance uniformly.
+No earlier research test or Lean build is silently counted as rerun.
+\source{collatz_ordinal/actual_parity/README.md}
+\source{collatz_ordinal/actual_parity/proof_review.json}
+\source{collatz_ordinal/actual_parity/artifact_manifest.json}
+
 \subsection{What is and is not formalized}
 
 The formal environment is Lean 4.36.0 with the pinned
@@ -233,9 +347,85 @@ closed bit-length clipping formula is not yet formally identified
 with the internal least-crossing definition.  The full family and
 density developments, mixed-base exact-cost results, polynomial
 feature barrier, rational coverage and center results, and the
-conditional repeated-connector budget remain
+conditional repeated-connector budget, and new arithmetic reductions remain
 paper proofs with executable support where recorded.  No internal
 theorem discharges universal Collatz coverage.
+
+\subsection{Cumulative parity and explicit Pad\'e controls}
+
+The cumulative-parity component has four proof and computation areas.
+The arithmetic checker compares affine integrality with actual parity
+guards in $32\,258$ cases, checks $65\,520$ signed late-prefix
+identities, and includes $144$ genuine affine fixed-point cases after
+crossing. It verifies $53\,074$ pre-crossing nonvanishing controls and
+$9\,720$ modular cases through $r=128$. Its effective cutoffs and
+forced no-crossing window have exact integer controls.
+
+The symbolic checker tests every possible cube period in a $2048$-bit
+Thue--Morse prefix and every possible fourth-power period in its
+$7168$-bit encoding. It checks the seed identity, exact parameter
+lifts, and $2206$ finite complexity controls. These samples support
+the formulas; the infinite power exclusion has its own proof.
+The Pad\'e checker verifies exact errors through $10\,764$ bits,
+parity guards through $4096$ bits, four paired-block examples, and
+the finite overlap inequalities at ten residual indices.
+
+The exact modular scan covers $33\,546\,240$ parity bits for every
+$r=1,\ldots,4095$ through $8192$ tail steps. Its ordinary-index
+extension to all larger $r$ uses $E_r^+(q)\le q$, not extrapolation.
+A separate audit of the stored $4L_r$ tails through $r=12$ covers
+$6\,377\,328$ bits; the two audit scopes overlap. An independent
+complete-integer replay certifies the $r=7,q=164$ counterexample
+to three stronger estimates. The growing $4L_r$ excess bound is
+not proved.
+
+All five drivers ran, and the root reviewer reran four independent
+control drivers. Ordinary proofs and the source-to-report transfer
+received independent review. The component freezes $17$ artifacts
+plus its manifest and $18$ older dependencies. No earlier research
+artifact changes, new Lean declaration, or historical Lean replay
+is claimed.
+\source{collatz_ordinal/parity_gap/proof_review.json}
+\source{collatz_ordinal/parity_gap/artifact_manifest.json}
+\source{collatz_ordinal/parity_gap/arithmetic/receipt.json}
+\source{collatz_ordinal/parity_gap/symbolic/receipt.json}
+
+\subsection{Rational-tail approximation certificates}
+
+Four further exact drivers support Section~\ref{tails:section}.
+The Pad\'e certificate contains $41$ polynomial pairs and checks their
+full modulo-two identity, not just a finite numerical error. Its
+controls include $540$ cancelled binary parameter cases, $246$ modular
+errors, $97\,760$ interval selections, and the six small residual
+exceptions. An independent reviewer separately verified all catalogue
+entries and $82$ evaluations at the smallest valuation.
+
+The prefix-replacement certificate covers every one of $11\,256$
+small boundary pairs, using $53\,760$ complete-integer parity bits.
+It also checks $1023$ complete prefix replacements, $54$ transported
+errors, $38$ cleared-numerator height bounds, six rational-target
+height bounds, and $1170$ single-defect noncancellation cases.
+These overlapping controls have the scopes stated in their receipt.
+
+The substitution driver checks $310$ ordered binary pairs, $77$
+control prefixes, $56$ vector and $189$ scalar functional identities
+or errors, $200$ shifted-prefix cases, and $18$ complete-integer
+overlap cases. The structure driver checks $1922$ prefix/period
+height and guard cases, $3844$ commutation cases, $3772$ repeated-factor
+agreements, and $360$ exact quadratic mechanical-word complexity
+cases. Its finite descent proof uses the existing first-crossing
+threshold and recorded small descents; it does not introduce a new
+unproved cycle assumption.
+
+All four drivers were executed by the root reviewer; the three
+agent-authored components were also run by their authors.
+The ordinary proofs received independent cross-review,
+including denominator parity, nonzero-error and equality cases,
+finite interval coverage, and the signed-count limitation. The source
+manifest retains every earlier research hash. No new Lean declaration,
+historical Lean replay, or uniform growing-endpoint proof is claimed.
+\source{collatz_ordinal/rational_tail_progress/proof_review.json}
+\source{collatz_ordinal/rational_tail_progress/artifact_manifest.json}
 
 \subsection{Separate validation and frontier obligations}
 

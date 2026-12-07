@@ -1,0 +1,1353 @@
+{
+  "status": "passed",
+  "parameter_values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    48,
+    64,
+    96,
+    128
+  ],
+  "complete_two_phase_decisions": 36,
+  "total_K_classes": 864,
+  "found_parameters": [],
+  "local_algebra_checks": {
+    "status": "passed",
+    "local_integer_sources_checked": 3866,
+    "local_odd_L_range": [
+      3,
+      31
+    ],
+    "local_even_length_range": [
+      1,
+      23
+    ],
+    "local_smaller_sources": 0,
+    "additional_signed_slope_controls": [
+      {
+        "L": 2449,
+        "K": 1,
+        "a": 9,
+        "b": 4,
+        "source_smaller": false
+      },
+      {
+        "L": 2449,
+        "K": 1,
+        "a": 10,
+        "b": 4,
+        "source_smaller": true
+      },
+      {
+        "L": 2449,
+        "K": 1,
+        "a": 11,
+        "b": 4,
+        "source_smaller": true
+      }
+    ],
+    "residual_valuation_and_threshold_cases": 128,
+    "exact_surplus_thresholds": [
+      {
+        "r": 1,
+        "minimum_surplus_h": 4
+      },
+      {
+        "r": 2,
+        "minimum_surplus_h": 7
+      },
+      {
+        "r": 3,
+        "minimum_surplus_h": 10
+      },
+      {
+        "r": 4,
+        "minimum_surplus_h": 12
+      },
+      {
+        "r": 5,
+        "minimum_surplus_h": 15
+      },
+      {
+        "r": 6,
+        "minimum_surplus_h": 18
+      },
+      {
+        "r": 7,
+        "minimum_surplus_h": 20
+      },
+      {
+        "r": 8,
+        "minimum_surplus_h": 23
+      },
+      {
+        "r": 9,
+        "minimum_surplus_h": 26
+      },
+      {
+        "r": 10,
+        "minimum_surplus_h": 29
+      },
+      {
+        "r": 11,
+        "minimum_surplus_h": 31
+      },
+      {
+        "r": 12,
+        "minimum_surplus_h": 34
+      },
+      {
+        "r": 13,
+        "minimum_surplus_h": 37
+      },
+      {
+        "r": 14,
+        "minimum_surplus_h": 39
+      },
+      {
+        "r": 15,
+        "minimum_surplus_h": 42
+      },
+      {
+        "r": 16,
+        "minimum_surplus_h": 45
+      },
+      {
+        "r": 17,
+        "minimum_surplus_h": 48
+      },
+      {
+        "r": 18,
+        "minimum_surplus_h": 50
+      },
+      {
+        "r": 19,
+        "minimum_surplus_h": 53
+      },
+      {
+        "r": 20,
+        "minimum_surplus_h": 56
+      },
+      {
+        "r": 21,
+        "minimum_surplus_h": 58
+      },
+      {
+        "r": 22,
+        "minimum_surplus_h": 61
+      },
+      {
+        "r": 23,
+        "minimum_surplus_h": 64
+      },
+      {
+        "r": 24,
+        "minimum_surplus_h": 67
+      },
+      {
+        "r": 25,
+        "minimum_surplus_h": 69
+      },
+      {
+        "r": 26,
+        "minimum_surplus_h": 72
+      },
+      {
+        "r": 27,
+        "minimum_surplus_h": 75
+      },
+      {
+        "r": 28,
+        "minimum_surplus_h": 77
+      },
+      {
+        "r": 29,
+        "minimum_surplus_h": 80
+      },
+      {
+        "r": 30,
+        "minimum_surplus_h": 83
+      },
+      {
+        "r": 31,
+        "minimum_surplus_h": 85
+      },
+      {
+        "r": 32,
+        "minimum_surplus_h": 88
+      },
+      {
+        "r": 33,
+        "minimum_surplus_h": 91
+      },
+      {
+        "r": 34,
+        "minimum_surplus_h": 94
+      },
+      {
+        "r": 35,
+        "minimum_surplus_h": 96
+      },
+      {
+        "r": 36,
+        "minimum_surplus_h": 99
+      },
+      {
+        "r": 37,
+        "minimum_surplus_h": 102
+      },
+      {
+        "r": 38,
+        "minimum_surplus_h": 104
+      },
+      {
+        "r": 39,
+        "minimum_surplus_h": 107
+      },
+      {
+        "r": 40,
+        "minimum_surplus_h": 110
+      },
+      {
+        "r": 41,
+        "minimum_surplus_h": 113
+      },
+      {
+        "r": 42,
+        "minimum_surplus_h": 115
+      },
+      {
+        "r": 43,
+        "minimum_surplus_h": 118
+      },
+      {
+        "r": 44,
+        "minimum_surplus_h": 121
+      },
+      {
+        "r": 45,
+        "minimum_surplus_h": 123
+      },
+      {
+        "r": 46,
+        "minimum_surplus_h": 126
+      },
+      {
+        "r": 47,
+        "minimum_surplus_h": 129
+      },
+      {
+        "r": 48,
+        "minimum_surplus_h": 132
+      },
+      {
+        "r": 49,
+        "minimum_surplus_h": 134
+      },
+      {
+        "r": 50,
+        "minimum_surplus_h": 137
+      },
+      {
+        "r": 51,
+        "minimum_surplus_h": 140
+      },
+      {
+        "r": 52,
+        "minimum_surplus_h": 142
+      },
+      {
+        "r": 53,
+        "minimum_surplus_h": 145
+      },
+      {
+        "r": 54,
+        "minimum_surplus_h": 148
+      },
+      {
+        "r": 55,
+        "minimum_surplus_h": 151
+      },
+      {
+        "r": 56,
+        "minimum_surplus_h": 153
+      },
+      {
+        "r": 57,
+        "minimum_surplus_h": 156
+      },
+      {
+        "r": 58,
+        "minimum_surplus_h": 159
+      },
+      {
+        "r": 59,
+        "minimum_surplus_h": 161
+      },
+      {
+        "r": 60,
+        "minimum_surplus_h": 164
+      },
+      {
+        "r": 61,
+        "minimum_surplus_h": 167
+      },
+      {
+        "r": 62,
+        "minimum_surplus_h": 169
+      },
+      {
+        "r": 63,
+        "minimum_surplus_h": 172
+      },
+      {
+        "r": 64,
+        "minimum_surplus_h": 175
+      },
+      {
+        "r": 65,
+        "minimum_surplus_h": 178
+      },
+      {
+        "r": 66,
+        "minimum_surplus_h": 180
+      },
+      {
+        "r": 67,
+        "minimum_surplus_h": 183
+      },
+      {
+        "r": 68,
+        "minimum_surplus_h": 186
+      },
+      {
+        "r": 69,
+        "minimum_surplus_h": 188
+      },
+      {
+        "r": 70,
+        "minimum_surplus_h": 191
+      },
+      {
+        "r": 71,
+        "minimum_surplus_h": 194
+      },
+      {
+        "r": 72,
+        "minimum_surplus_h": 197
+      },
+      {
+        "r": 73,
+        "minimum_surplus_h": 199
+      },
+      {
+        "r": 74,
+        "minimum_surplus_h": 202
+      },
+      {
+        "r": 75,
+        "minimum_surplus_h": 205
+      },
+      {
+        "r": 76,
+        "minimum_surplus_h": 207
+      },
+      {
+        "r": 77,
+        "minimum_surplus_h": 210
+      },
+      {
+        "r": 78,
+        "minimum_surplus_h": 213
+      },
+      {
+        "r": 79,
+        "minimum_surplus_h": 216
+      },
+      {
+        "r": 80,
+        "minimum_surplus_h": 218
+      },
+      {
+        "r": 81,
+        "minimum_surplus_h": 221
+      },
+      {
+        "r": 82,
+        "minimum_surplus_h": 224
+      },
+      {
+        "r": 83,
+        "minimum_surplus_h": 226
+      },
+      {
+        "r": 84,
+        "minimum_surplus_h": 229
+      },
+      {
+        "r": 85,
+        "minimum_surplus_h": 232
+      },
+      {
+        "r": 86,
+        "minimum_surplus_h": 235
+      },
+      {
+        "r": 87,
+        "minimum_surplus_h": 237
+      },
+      {
+        "r": 88,
+        "minimum_surplus_h": 240
+      },
+      {
+        "r": 89,
+        "minimum_surplus_h": 243
+      },
+      {
+        "r": 90,
+        "minimum_surplus_h": 245
+      },
+      {
+        "r": 91,
+        "minimum_surplus_h": 248
+      },
+      {
+        "r": 92,
+        "minimum_surplus_h": 251
+      },
+      {
+        "r": 93,
+        "minimum_surplus_h": 253
+      },
+      {
+        "r": 94,
+        "minimum_surplus_h": 256
+      },
+      {
+        "r": 95,
+        "minimum_surplus_h": 259
+      },
+      {
+        "r": 96,
+        "minimum_surplus_h": 262
+      },
+      {
+        "r": 97,
+        "minimum_surplus_h": 264
+      },
+      {
+        "r": 98,
+        "minimum_surplus_h": 267
+      },
+      {
+        "r": 99,
+        "minimum_surplus_h": 270
+      },
+      {
+        "r": 100,
+        "minimum_surplus_h": 272
+      },
+      {
+        "r": 101,
+        "minimum_surplus_h": 275
+      },
+      {
+        "r": 102,
+        "minimum_surplus_h": 278
+      },
+      {
+        "r": 103,
+        "minimum_surplus_h": 281
+      },
+      {
+        "r": 104,
+        "minimum_surplus_h": 283
+      },
+      {
+        "r": 105,
+        "minimum_surplus_h": 286
+      },
+      {
+        "r": 106,
+        "minimum_surplus_h": 289
+      },
+      {
+        "r": 107,
+        "minimum_surplus_h": 291
+      },
+      {
+        "r": 108,
+        "minimum_surplus_h": 294
+      },
+      {
+        "r": 109,
+        "minimum_surplus_h": 297
+      },
+      {
+        "r": 110,
+        "minimum_surplus_h": 300
+      },
+      {
+        "r": 111,
+        "minimum_surplus_h": 302
+      },
+      {
+        "r": 112,
+        "minimum_surplus_h": 305
+      },
+      {
+        "r": 113,
+        "minimum_surplus_h": 308
+      },
+      {
+        "r": 114,
+        "minimum_surplus_h": 310
+      },
+      {
+        "r": 115,
+        "minimum_surplus_h": 313
+      },
+      {
+        "r": 116,
+        "minimum_surplus_h": 316
+      },
+      {
+        "r": 117,
+        "minimum_surplus_h": 319
+      },
+      {
+        "r": 118,
+        "minimum_surplus_h": 321
+      },
+      {
+        "r": 119,
+        "minimum_surplus_h": 324
+      },
+      {
+        "r": 120,
+        "minimum_surplus_h": 327
+      },
+      {
+        "r": 121,
+        "minimum_surplus_h": 329
+      },
+      {
+        "r": 122,
+        "minimum_surplus_h": 332
+      },
+      {
+        "r": 123,
+        "minimum_surplus_h": 335
+      },
+      {
+        "r": 124,
+        "minimum_surplus_h": 337
+      },
+      {
+        "r": 125,
+        "minimum_surplus_h": 340
+      },
+      {
+        "r": 126,
+        "minimum_surplus_h": 343
+      },
+      {
+        "r": 127,
+        "minimum_surplus_h": 346
+      },
+      {
+        "r": 128,
+        "minimum_surplus_h": 348
+      }
+    ],
+    "uniform_no_two_phase_solution_claimed": false,
+    "new_lean_proof_claimed": false
+  },
+  "exponent_lifting_controls": {
+    "bounded_classes_compared_with_plain_enumeration": 816,
+    "nonempty_classes": 200,
+    "exact_valuation_comparisons": 200,
+    "positive_general_L_control": {
+      "L": 2449,
+      "K": 1,
+      "a": 11,
+      "b": 4,
+      "c": 2449
+    },
+    "stats": {
+      "additional_valuation_digits": 311,
+      "empty_bounded_exponent_classes": 480,
+      "single_exponent_precision_checks": 181,
+      "single_exponents_rejected": 136,
+      "ternary_lift_levels": 399,
+      "valuations_capped_at_source_odd_bound": 2
+    }
+  },
+  "decisions": [
+    {
+      "r": 1,
+      "L": 7,
+      "D": 5,
+      "minimum_surplus_h": 4,
+      "K_classes": 1,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 1,
+        "single_exponents_rejected": 1,
+        "ternary_lift_levels": 1
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 2,
+      "L": 19,
+      "D": 4,
+      "minimum_surplus_h": 7,
+      "K_classes": 2,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 2,
+        "single_exponents_rejected": 2,
+        "ternary_lift_levels": 3
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 3,
+      "L": 55,
+      "D": 5,
+      "minimum_surplus_h": 10,
+      "K_classes": 3,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 3,
+        "single_exponents_rejected": 3,
+        "ternary_lift_levels": 6
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 4,
+      "L": 163,
+      "D": 4,
+      "minimum_surplus_h": 12,
+      "K_classes": 4,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 4,
+        "single_exponents_rejected": 4,
+        "ternary_lift_levels": 10
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 5,
+      "L": 487,
+      "D": 5,
+      "minimum_surplus_h": 15,
+      "K_classes": 5,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 5,
+        "single_exponents_rejected": 5,
+        "ternary_lift_levels": 15
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 6,
+      "L": 1459,
+      "D": 4,
+      "minimum_surplus_h": 18,
+      "K_classes": 6,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 6,
+        "single_exponents_rejected": 6,
+        "ternary_lift_levels": 21
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 7,
+      "L": 4375,
+      "D": 5,
+      "minimum_surplus_h": 20,
+      "K_classes": 7,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 7,
+        "single_exponents_rejected": 7,
+        "ternary_lift_levels": 28
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 8,
+      "L": 13123,
+      "D": 4,
+      "minimum_surplus_h": 23,
+      "K_classes": 8,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 8,
+        "single_exponents_rejected": 8,
+        "ternary_lift_levels": 36
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 9,
+      "L": 39367,
+      "D": 5,
+      "minimum_surplus_h": 26,
+      "K_classes": 9,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 9,
+        "single_exponents_rejected": 9,
+        "ternary_lift_levels": 45
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 10,
+      "L": 118099,
+      "D": 4,
+      "minimum_surplus_h": 29,
+      "K_classes": 10,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 10,
+        "single_exponents_rejected": 10,
+        "ternary_lift_levels": 55
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 11,
+      "L": 354295,
+      "D": 5,
+      "minimum_surplus_h": 31,
+      "K_classes": 11,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 11,
+        "single_exponents_rejected": 11,
+        "ternary_lift_levels": 66
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 12,
+      "L": 1062883,
+      "D": 4,
+      "minimum_surplus_h": 34,
+      "K_classes": 12,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 12,
+        "single_exponents_rejected": 12,
+        "ternary_lift_levels": 78
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 13,
+      "L": 3188647,
+      "D": 5,
+      "minimum_surplus_h": 37,
+      "K_classes": 13,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 13,
+        "single_exponents_rejected": 13,
+        "ternary_lift_levels": 91
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 14,
+      "L": 9565939,
+      "D": 4,
+      "minimum_surplus_h": 39,
+      "K_classes": 14,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 14,
+        "single_exponents_rejected": 14,
+        "ternary_lift_levels": 105
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 15,
+      "L": 28697815,
+      "D": 5,
+      "minimum_surplus_h": 42,
+      "K_classes": 15,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 15,
+        "single_exponents_rejected": 15,
+        "ternary_lift_levels": 120
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 16,
+      "L": 86093443,
+      "D": 4,
+      "minimum_surplus_h": 45,
+      "K_classes": 16,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 16,
+        "single_exponents_rejected": 16,
+        "ternary_lift_levels": 136
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 17,
+      "L": 258280327,
+      "D": 5,
+      "minimum_surplus_h": 48,
+      "K_classes": 17,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 17,
+        "single_exponents_rejected": 17,
+        "ternary_lift_levels": 153
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 18,
+      "L": 774840979,
+      "D": 4,
+      "minimum_surplus_h": 50,
+      "K_classes": 18,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 18,
+        "single_exponents_rejected": 18,
+        "ternary_lift_levels": 171
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 19,
+      "L": 2324522935,
+      "D": 5,
+      "minimum_surplus_h": 53,
+      "K_classes": 19,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 19,
+        "single_exponents_rejected": 19,
+        "ternary_lift_levels": 190
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 20,
+      "L": 6973568803,
+      "D": 4,
+      "minimum_surplus_h": 56,
+      "K_classes": 20,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 20,
+        "single_exponents_rejected": 20,
+        "ternary_lift_levels": 210
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 21,
+      "L": 20920706407,
+      "D": 5,
+      "minimum_surplus_h": 58,
+      "K_classes": 21,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 21,
+        "single_exponents_rejected": 21,
+        "ternary_lift_levels": 231
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 22,
+      "L": 62762119219,
+      "D": 4,
+      "minimum_surplus_h": 61,
+      "K_classes": 22,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 22,
+        "single_exponents_rejected": 22,
+        "ternary_lift_levels": 253
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 23,
+      "L": 188286357655,
+      "D": 5,
+      "minimum_surplus_h": 64,
+      "K_classes": 23,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 23,
+        "single_exponents_rejected": 23,
+        "ternary_lift_levels": 276
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 24,
+      "L": 564859072963,
+      "D": 4,
+      "minimum_surplus_h": 67,
+      "K_classes": 24,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 24,
+        "single_exponents_rejected": 24,
+        "ternary_lift_levels": 300
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 25,
+      "L": 1694577218887,
+      "D": 5,
+      "minimum_surplus_h": 69,
+      "K_classes": 25,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 25,
+        "single_exponents_rejected": 25,
+        "ternary_lift_levels": 325
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 26,
+      "L": 5083731656659,
+      "D": 4,
+      "minimum_surplus_h": 72,
+      "K_classes": 26,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 26,
+        "single_exponents_rejected": 26,
+        "ternary_lift_levels": 351
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 27,
+      "L": 15251194969975,
+      "D": 5,
+      "minimum_surplus_h": 75,
+      "K_classes": 27,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 27,
+        "single_exponents_rejected": 27,
+        "ternary_lift_levels": 378
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 28,
+      "L": 45753584909923,
+      "D": 4,
+      "minimum_surplus_h": 77,
+      "K_classes": 28,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 28,
+        "single_exponents_rejected": 28,
+        "ternary_lift_levels": 406
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 29,
+      "L": 137260754729767,
+      "D": 5,
+      "minimum_surplus_h": 80,
+      "K_classes": 29,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 29,
+        "single_exponents_rejected": 29,
+        "ternary_lift_levels": 435
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 30,
+      "L": 411782264189299,
+      "D": 4,
+      "minimum_surplus_h": 83,
+      "K_classes": 30,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 30,
+        "single_exponents_rejected": 30,
+        "ternary_lift_levels": 465
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 31,
+      "L": 1235346792567895,
+      "D": 5,
+      "minimum_surplus_h": 85,
+      "K_classes": 31,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 31,
+        "single_exponents_rejected": 31,
+        "ternary_lift_levels": 496
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 32,
+      "L": 3706040377703683,
+      "D": 4,
+      "minimum_surplus_h": 88,
+      "K_classes": 32,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 32,
+        "single_exponents_rejected": 32,
+        "ternary_lift_levels": 528
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 48,
+      "L": 159532886153745019726723,
+      "D": 4,
+      "minimum_surplus_h": 132,
+      "K_classes": 48,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 48,
+        "single_exponents_rejected": 48,
+        "ternary_lift_levels": 1176
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 64,
+      "L": 6867367640585024969315698178563,
+      "D": 4,
+      "minimum_surplus_h": 175,
+      "K_classes": 64,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 64,
+        "single_exponents_rejected": 64,
+        "ternary_lift_levels": 2080
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 96,
+      "L": 12725370882271884716949657525077068461780432643,
+      "D": 4,
+      "minimum_surplus_h": 262,
+      "K_classes": 96,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 96,
+        "single_exponents_rejected": 96,
+        "ternary_lift_levels": 4656
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    },
+    {
+      "r": 128,
+      "L": 23580369155477166343041745722825037331356423184551682218193923,
+      "D": 4,
+      "minimum_surplus_h": 348,
+      "K_classes": 128,
+      "status": "gap",
+      "search_complete": true,
+      "surviving_required_depth_classes": [],
+      "witness_parameters": [],
+      "stats": {
+        "single_exponent_precision_checks": 128,
+        "single_exponents_rejected": 128,
+        "ternary_lift_levels": 8256
+      },
+      "scope": "All two complete inverse phases at W_r, by the proved nonresonant exclusion and complete resonant exponent lifting."
+    }
+  ],
+  "uniform_no_solution_claimed": false,
+  "universal_collatz_coverage_claimed": false,
+  "new_lean_proof_claimed": false,
+  "previous_complete_search_comparison": {
+    "production_module_sha256": "fb47bc1147313a8ccb53b6db3d9e3118d9829fec0575f9ce0a01252a7f22ac97",
+    "cases": [
+      {
+        "r": 1,
+        "status": "gap",
+        "complete": true,
+        "prior_stats": {
+          "bounded_phase_calls": 5,
+          "empty_exponent_classes": 2,
+          "even_exponents_tested": 4,
+          "immediate_phase_exclusions": 2,
+          "intermediate_candidates": 4
+        }
+      },
+      {
+        "r": 2,
+        "status": "gap",
+        "complete": true,
+        "prior_stats": {
+          "bounded_phase_calls": 16,
+          "congruence_lift_levels": 9,
+          "empty_exponent_classes": 13,
+          "even_exponents_tested": 9,
+          "immediate_phase_exclusions": 1,
+          "intermediate_candidates": 15,
+          "single_exponent_valuation_checks": 9
+        }
+      },
+      {
+        "r": 3,
+        "status": "gap",
+        "complete": true,
+        "prior_stats": {
+          "bounded_phase_calls": 53,
+          "congruence_lift_levels": 78,
+          "empty_exponent_classes": 50,
+          "even_exponents_tested": 26,
+          "immediate_phase_exclusions": 2,
+          "intermediate_candidates": 52,
+          "single_exponent_valuation_checks": 35
+        }
+      },
+      {
+        "r": 4,
+        "status": "gap",
+        "complete": true,
+        "prior_stats": {
+          "bounded_phase_calls": 160,
+          "congruence_lift_levels": 393,
+          "empty_exponent_classes": 157,
+          "even_exponents_tested": 76,
+          "immediate_phase_exclusions": 1,
+          "intermediate_candidates": 159,
+          "single_exponent_valuation_checks": 111
+        }
+      },
+      {
+        "r": 5,
+        "status": "gap",
+        "complete": true,
+        "prior_stats": {
+          "bounded_phase_calls": 485,
+          "congruence_lift_levels": 1664,
+          "empty_exponent_classes": 479,
+          "even_exponents_tested": 230,
+          "immediate_phase_exclusions": 2,
+          "intermediate_candidates": 484,
+          "single_exponent_valuation_checks": 342
+        }
+      },
+      {
+        "r": 6,
+        "status": "gap",
+        "complete": true,
+        "prior_stats": {
+          "bounded_phase_calls": 1456,
+          "congruence_lift_levels": 6453,
+          "empty_exponent_classes": 1451,
+          "even_exponents_tested": 684,
+          "immediate_phase_exclusions": 1,
+          "intermediate_candidates": 1455,
+          "single_exponent_valuation_checks": 1035
+        }
+      },
+      {
+        "r": 7,
+        "status": "gap",
+        "complete": true,
+        "prior_stats": {
+          "bounded_phase_calls": 4373,
+          "congruence_lift_levels": 23741,
+          "empty_exponent_classes": 4366,
+          "even_exponents_tested": 2052,
+          "immediate_phase_exclusions": 2,
+          "intermediate_candidates": 4372,
+          "single_exponent_valuation_checks": 3118
+        }
+      },
+      {
+        "r": 8,
+        "status": "gap",
+        "complete": true,
+        "prior_stats": {
+          "bounded_phase_calls": 13120,
+          "congruence_lift_levels": 84359,
+          "empty_exponent_classes": 13114,
+          "even_exponents_tested": 6155,
+          "immediate_phase_exclusions": 1,
+          "intermediate_candidates": 13119,
+          "single_exponent_valuation_checks": 9374
+        }
+      }
+    ]
+  },
+  "source_sha256": {
+    "NOTE.md": "d7a36cc06faf41d540c88b1ceca553f75640f66a71d46a85bd15a6089c6ca1ba",
+    "resonant_two_phase.py": "088922d53e18968b7c2976381c4441fc67da0664d2c2985dd7e485c036569ede"
+  }
+}

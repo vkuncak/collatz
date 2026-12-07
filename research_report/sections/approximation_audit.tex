@@ -1,0 +1,151 @@
+\section{Approximation: source audit and transfer limits}
+\label{audit:section}
+
+This appendix records why the external theorems used in
+Section~\ref{approx:section} apply to their specific conclusions, and
+why several superficially similar transfers do not yet follow.
+All new results remain ordinary mathematical arguments with exact
+finite controls. None adds a Lean declaration or a universal coverage
+theorem.
+
+\subsection{Cycle closure is an additional hypothesis}
+
+For an actual prefix from $N$ to $Y$ with $s$ odd steps and $t$
+total steps, the exact logarithmic identity is
+\[
+ t\log2-s\log3
+ =\sum_{\text{odd inputs }x}\log\left(1+\frac1{3x}\right)
+  -\log(Y/N).
+\]
+A cycle removes the endpoint term and gives a small positive form.
+An arbitrary long no-descent prefix does not: the first $L$ steps of
+$2^L-1$ are all odd and have form $-L\log(3/2)$. Likewise,
+a polynomial lower bound for the form and an empirical lower bound
+on the minimum merely constrain the period; they do not alone exclude
+arbitrarily long cycles.
+
+The inspected Simons--de Weger author version is dated 2010 and
+excludes cycles with at most 75 local minima, using additional
+structure at fixed numbers of minima \citep{simons2005}. The parameter
+counts local minima, not odd iterates. Hercher's theorem and its
+correction concern the same periodic problem
+\citep{hercher2023,herchercorr2026}. The correction repairs a convexity
+estimate in Theorem 21. None supplies the missing endpoint estimate
+for an aperiodic merger.
+
+\subsection{The real logarithmic estimate and its actual uses}
+
+The coefficient-height threshold $H\ge2$ in
+\eqref{approx:rhin} is stated explicitly in Siefken's Proposition 31
+\citep{siefken2015}, with attribution to Rhin's 1987 proposition
+\citep{rhin1987}. That primary research application was inspected;
+the full original chapter was inaccessible. The two uses here keep
+the actual height rather than importing a cycle-specific normalization.
+The 126 small power-gap cases complete the large-exponent deduction;
+they do not verify the external theorem itself.
+
+The earlier successful merger has inverse slope
+\[
+ \frac78<\frac{2^{22}}{3^{14}}<\frac89
+\]
+and a negative affine offset. Its source margin is therefore already
+larger than $N/9$ once the source is positive. That construction
+does not demonstrate a benefit from close rational approximation.
+The cofactor converse and the first-crossing polynomial threshold
+are the actual new applications.
+
+\subsection{The original Yu bound and the varying height}
+
+The introductory theorem on printed pages 241--242 of
+\citet{yu1994} gives
+\[
+ v_{\mathfrak p}(\alpha_1^{b_1}\cdots\alpha_n^{b_n}-1)
+ <\Phi\log(dB),\quad B=\max(|b_1|,\ldots,|b_n|,3),
+\]
+\[
+ \Phi=22000\left(\frac{9.5(n+1)d}{\sqrt{\log p}}\right)^{2(n+1)}
+ (p^f-1)\left(\prod_i h_i\right)\log(10ndh').
+\]
+The ordered heights dominate logarithmic height,
+$|\log\alpha_i|/(10d)$ for the principal complex logarithm, and
+$\log p$. If the last exponent has minimal $p$-adic valuation,
+$h'$ can be replaced by $\max(h_{n-1},1)$.
+
+For $(\alpha_1,\alpha_2)=(2,1-4(3/2)^K)$ and $(b_1,b_2)=(b,1)$,
+take $d=f=1$, $p=3$, $h_1=2$, $h_2=2(K+1)$ and $h'=2$.
+The product is negative and cannot equal one. The coefficient is
+less than
+\[
+ 22000\cdot29^6\cdot32(K+1)
+ =418755617984000(K+1)<10^{15}(K+1).
+\]
+Both original pages were inspected as rendered images by independent
+reviewers. A preliminary mismatched constant transcription was corrected
+before any research commit. The retained receipts use the displayed
+source formula and this integer majorant.
+
+\subsection{Unit equations do not supply a height cutoff}
+
+The Evertse--Schlickewei--Schmidt theorem fixes coefficients and a
+finite-rank multiplicative group. It bounds the number of
+nondegenerate solution tuples by
+\[
+ \exp\bigl((6n)^{3n}(r+1)\bigr)
+\]
+\citep{evertse2002}. This is a count, not an effective upper bound
+for their exponents. If $n$ coordinates vary independently in the
+rational $\{2,3\}$-unit group, the product group has rank $2n$;
+it does not retain rank two merely because two primes are involved.
+
+A fixed phase count yields a bounded sum of unit monomials only after
+the endpoint forms are controlled. The source plus one in the known
+positive family is generally not an $S$-unit; neither is $W_r+1$
+automatically one. Vanishing subsums and noninjective exponent
+parameterizations require separate treatment. An exhaustive exponent
+search therefore needs additional effective information.
+
+\subsection{The boundary requires more than a generic irrationality measure}
+
+For the maximal deficit, put $x=3^{r-1}$ and
+$\lambda=\log_3 4$. The exact first inverse numerator is
+\[
+ E=(12x/2^r)4^{4x}-4^x+1.
+\]
+Its moving correction matters. A hypothetical source at even $r\ge2$
+forces
+\[
+ v_3(\lambda-12/2^r)=r+1,
+\]
+not the full inverse depth. The next natural rational corrections are
+\[
+ R_2=12/2^r+168\,3^r/4^r,\qquad
+ R_3=R_2+3520\,3^{2r}/8^r.
+\]
+Their increased precision is accompanied by increased ordinary height.
+The first two demand asymptotic exponent $\log_2 3$, and the third
+roughly $\log3/(2\log(3/2))$, all below two. Thus a generic
+exponent-two lower bound would not contradict these requirements.
+One needs information adapted to the denominators or the exact
+recursion, or a different reduction.
+
+The explicit additive-logarithm theorem of
+\citet{palojarvi2022} has a required parameter $f>1$.
+For $\log_3(1+3)$ its parameters give
+$f=\tfrac12e^{-1.03883}<1$; the reciprocal encoding
+$-\log_3(1-3/4)$ has the same obstruction. These inspected
+encodings therefore fail its hypotheses. This does not assert that
+all approximation literature has been exhausted.
+
+Theorem~\ref{approx:algebraic-bands} resolves the maximal-deficit
+branch by retaining the algebraic root of the full inverse polynomial.
+Its height grows only linearly, its degree is at most four, and the
+full source inequality demands exponential inverse depth. Yu's
+quadratic upper bound then gives a contradiction. The limitation of
+the rational truncations is therefore a limitation of that encoding,
+not of the completed algebraic-root transfer.
+
+The full audit and exact arithmetic controls record both the useful
+transfers and the limitations of the attempted applications.
+\source{collatz_ordinal/arithmetic_rounds/round1/literature/LITERATURE_AUDIT.md}
+\source{collatz_ordinal/arithmetic_rounds/round3/bounded_runs/SOURCES.md}
+\source{collatz_ordinal/arithmetic_rounds/round5/padic_approximation_audit/RESULTS.md}

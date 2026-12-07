@@ -1,0 +1,235 @@
+\section{Actual parity tails and a linear descent target}
+\label{parity:section}
+
+The coefficient-crossing criterion can now be attached to a common
+actual checkpoint of the residual family. This gives both an exact
+parameter-to-word classifier and a more concrete sufficient target:
+a bound on the number of odd steps in a tail of length $4L_r$.
+The classifier and the implication from that bound to descent are
+proved; the bound for every residual index remains open.
+
+\subsection{A common checkpoint with the initial growth retained}
+
+\begin{definition}[Canonical residual tail]
+For $L=L_r=2\cdot3^r+1$, put
+\[
+ c_r=\begin{cases}29&r\text{ odd},\\13&r\text{ even},\end{cases}
+ \qquad H_r=\frac{3^{L+2}+c_r}{64}.
+\]
+The \emph{canonical tail} is the actual shortcut itinerary starting
+at $H_r$, and $A_r(q)$ counts its odd steps among the first $q$ steps.
+The $1,2$ cycle is continued when these finite counts are taken.
+\end{definition}
+
+\begin{theorem}[Exact initial word and tail crossing]
+\label{parity:checkpoint}
+The actual words from $N_r$ through $H_r$ are
+\[
+ 1^L010001\quad(r\text{ odd}),\qquad
+ 1^L010010\quad(r\text{ even}).
+\]
+Both have length $L+6$ and odd count $L+2$.
+No coefficient crossing has occurred before this checkpoint.
+At a subsequent tail length $q$, the original coefficient is below
+one precisely when
+\begin{equation}
+ 2^{L+6+q}>3^{L+2+A_r(q)}.
+ \label{parity:crossing}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The first complete phase is $1^L0$. The second has one odd step and
+$D_r-2$ even steps, where $D_r=5$ for odd $r$ and $D_r=4$ for
+even $r$. Its endpoint is $W_r$ from
+\eqref{arith:second-checkpoint}. One further odd step in the odd
+branch, or the actual word $10$ in the even branch, gives the
+displayed formulas. The even branch uses $W_r\equiv1\pmod4$.
+Among prefixes of either six-bit suffix the multiplier is at least
+$3/32$. Since $L\ge7$,
+$(3/32)(3/2)^L\ge6561/4096>1$; the earlier all-odd multipliers
+also exceed one. The common multiplier at $H_r$ is
+$(9/64)(3/2)^L$, which gives \eqref{parity:crossing}.
+\end{proof}
+
+The normalization removes the known long initial word without
+discarding its accumulated growth. A contracting tail relative to
+$H_r$ is insufficient until it has paid that initial multiplier.
+\source{collatz_ordinal/actual_parity/structure/STRUCTURE.md}
+
+\subsection{Every finite tail word has an exact parameter class}
+
+Write $r=2u+\epsilon$, $\epsilon\in\{0,1\}$. The checkpoint maps are
+\[
+ \mathcal H_0(u)=\frac{3\,9^{9^u+1}+13}{64},\qquad
+ \mathcal H_1(u)=\frac{3\,9^{3\cdot9^u+1}+29}{64}.
+\]
+The auxiliary even value $u=0$ is used only to represent a residue
+class; every such class has positive admissible representatives.
+
+\begin{theorem}[Actual parity parameterization]
+\label{parity:isometry}
+For distinct nonnegative integers $u,v$,
+\[
+ v_2(\mathcal H_\epsilon(u)-\mathcal H_\epsilon(v))=v_2(u-v).
+\]
+Each map extends to a bijective isometry of $\mathbb Z_2$.
+For every binary word $w$ of length $q$ there is exactly one
+$u_w\pmod{2^q}$ whose canonical tail starts with $w$.
+Equivalently, on each parity branch of $r$, the actual word occurs
+on one class modulo $2^{q+1}$. Two distinct parameters on the
+same branch share exactly $v_2(u-v)$ initial tail bits.
+\end{theorem}
+\begin{proof}
+Apply $v_2(9^a-9^b)=3+v_2(a-b)$ twice to the nested powers.
+The numerator difference has valuation $6+v_2(u-v)$; division
+by 64 proves the identity. It gives compatible injections, hence
+permutations, on each finite residue ring. Their inverse limits give
+the claimed bijection on $\mathbb Z_2$.
+
+If two states differ with valuation $d$, their parities agree for
+exactly $d$ steps: while parities agree, the difference is multiplied
+by $1/2$ or $3/2$, lowering its valuation by one. At time $d$ their
+parities differ. Therefore parity coding also permutes the finite
+residue rings, and composition with $\mathcal H_\epsilon$ proves
+the word classifier. General parity coding is classical
+\citep{bernstein1996}; the checkpoint identity supplies its application
+to this family.
+\end{proof}
+
+The classifier is constructive. If $u_q$ realizes the first $q$
+desired bits and
+$\eta_q=\C^q(\mathcal H_\epsilon(u_q))\bmod2$, then
+\[
+ u_{q+1}=u_q+2^q(w_q\mathbin{\mathrm{xor}}\eta_q),\qquad u_0=0.
+\]
+Only $\mathcal H_\epsilon(u_q)\bmod2^{q+1}$ is needed.
+Reducing the outer exponent modulo the order of nine evaluates this
+using integers of size proportional to $q$, without constructing
+$N_r$ or $L_r$.
+
+Thus every finite all-odd tail occurs for infinitely many positive
+indices. The compatible all-odd parameter residues converge to the
+unique $2$-adic solution of $\mathcal H_\epsilon(u)=-1$.
+That parameter is not a nonnegative integer, because the checkpoint
+is positive for every such integer. Finite word solvability therefore
+does not construct an integer counterexample.
+
+Across a complete set of $2^q$ parameter residues, the exact number
+of words with $a$ odd bits is $\binom qa$. This statement has fixed
+$q$; it gives no bound for every integer parameter at the growing
+length $q=4L_r$. Choosing a child in the lift also changes $r$ and
+the initial growth that a tail must overcome.
+\source{collatz_ordinal/actual_parity/structure/STRUCTURE.md}
+
+\subsection{A sufficient odd-count bound for actual descent}
+
+\begin{theorem}[Linear tail-balance criterion]
+\label{parity:balance}
+If the actual canonical tail satisfies
+\begin{equation}
+ A_r(4L_r)\le\left\lfloor\frac{17L_r}{8}\right\rfloor,
+ \label{parity:balance-target}
+\end{equation}
+then $N_r$ has a first actual descent by shortcut time $5L_r+6$.
+The result holds for every $r\ge1$, with the smallest parameter
+handled by its explicit trajectory.
+\end{theorem}
+\begin{proof}
+Put $L=L_r$. At time $5L+6$ the odd count is at most
+$25L/8+2$. The integer inequality $3^{25}<2^{40}$ gives
+\[
+ 3^{25L/8+2}<9\,2^{5L}<2^{5L+6},
+\]
+so a first coefficient crossing has occurred. Its odd count is
+at most $4L$, since $25L/8+2\le4L$ for $L\ge7$.
+
+For $L\ge163$, the exact bound
+\[
+ 3(2^L-1)>2^{44}L^{15}
+\]
+makes $N_r$ larger than the polynomial threshold
+$2^{14}(4L)^{15}/3$ in Theorem~\ref{approx:crossing}.
+The displayed inequality is checked at 163, and propagates because
+$(164/163)^{15}<2$ and $(1+1/L)^{15}$ decreases.
+For $r=2,3$, all exact thresholds $\tau(s)$ with
+$1\le s\le4L_r$ are checked directly and are smaller than $N_r$.
+Finally $N_1=127$ first descends at time 15, with nine odd steps.
+\end{proof}
+
+This replaces the general large crossing budget by a concrete,
+stronger sufficient statement: at most $17/32$ of the first $4L_r$
+actual tail steps are odd. That statement is a proposed uniform
+target, not a proved distribution theorem.
+
+A stricter-looking trial condition, at most half odd steps in a
+tail of length $3L_r$, also implies descent directly from the ordered
+offset bound. It is not a uniform target: it already fails for
+$r=4,6,7,8$. The source retains its valid conditional proof and
+the counterexamples to using it as an all-parameter premise.
+\source{collatz_ordinal/actual_parity/forward_bounds/FORWARD_BOUNDS.md}
+
+\subsection{An effective limit on repeated expanding words}
+
+\begin{proposition}[Uniform repetition restriction]
+\label{parity:repetition}
+Let $V$ be any nonempty word of length $p$ and odd count $a$ with
+$3^a>2^p$. If the actual canonical tail starts with $V^k$, then
+\[
+ k<2\cdot10^{16}(r+1).
+\]
+The word $V$ may depend on $r$; the displayed constant is independent
+of its length and content.
+\end{proposition}
+\begin{proof}[Arithmetic mechanism]
+Let $\beta$ be the offset of $V$ and $D=3^a-2^p>0$.
+Its rational fixed point is $-\beta/D$. Repetition forces
+\[
+ v_2(H_r+\beta/D)\ge kp.
+\]
+Writing $c=c_r$ and $B=cD+64\beta$, the numerator is
+$D3^{L_r+2}+B$. Here $D,B$ are positive odd integers and
+$B<93\cdot3^p$.
+Yu's theorem at the prime two applies to the rational units
+$(3,-D/B)$ and exponents $(L_r+2,1)$. The product is not one,
+as its real value is negative. Heights $2$ and $2p+7$ suffice,
+with auxiliary height two. An integer majorant for the bound is
+\[
+ 22000\cdot41^6\cdot16\,(2p+7)(r+1).
+\]
+Dividing by $p$ and using $(2p+7)/p\le9$ proves the stated
+constant. The full specialization and finite controls are recorded
+in the source. This restriction does not imply a cumulative
+odd-count bound for nonrepetitive tails.
+\end{proof}
+\source{collatz_ordinal/actual_parity/forward_bounds/PUMPS.md}
+
+\subsection{Exact trajectories and finite evidence}
+
+The computation component stores complete run-length encodings of
+actual prefixes, checks the canonical checkpoint, and records first
+coefficient crossings separately from first actual descents.
+The larger inputs are evaluated with exact integer arithmetic;
+the original eight cases also have an independent elementary replay.
+All twelve tested first coefficient crossings are first actual descents.
+The larger new cases are:
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & $L_r$ & First descent time & Odd steps & $A_r(4L_r)$\\
+\midrule
+9 & 39\,367 & 151\,442 & 95\,549 & 78\,726\\
+10 & 118\,099 & 448\,733 & 283\,119 & 236\,080\\
+11 & 354\,295 & 1\,357\,031 & 856\,191 & 709\,137\\
+12 & 1\,062\,883 & 4\,044\,912 & 2\,552\,055 & 2\,123\,480\\
+\bottomrule
+\end{tabular}
+\end{center}
+The inequality $8A_r(4L_r)\le17L_r$ holds in every tested case
+$r=1,\ldots,12$. For $r=12$ its integer margin is
+$17L_r-8A_r(4L_r)=1\,081\,171$. The half-balance condition at
+$3L_r$ fails at $r=4,6,7,8,9,11$.
+These are exact finite results. They neither prove the uniform
+balance target nor establish convergence after the recorded first
+descent for every member of the family.
+\source{collatz_ordinal/actual_parity/computation/RESULTS.md}

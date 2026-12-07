@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "component": "residual-carry-reconciliation",
+  "scope": "Integrity of reviewed sources and exact finite receipts; hashes are not mathematical proofs.",
+  "files_sha256": {
+    "README.md": "c6c6d985f754eeed6b84200f76168656ba61df0c5d67c7f5f826723f2c2b68d2",
+    "RECONCILIATION.md": "a0a8504d149028ed91de94d4c35558a4e5d2ce7b2f9e247c28ae8ff822eb9f0b",
+    "ROOT_REVIEW.md": "ad40ef57f41d29b2bfa4920b10ecb1612fd7bbd67b93f07b459cefe6faacb20d",
+    "SOURCE_CONDITIONED_EXTREMA.md": "81544e637606fa9ee53b5a5cbaadeacffd837c594ed2edbf9fd3cfb89384b5dc",
+    "extrema_report.tex": "04119d4509dbbf4d6df106b4c61bef2c63e93fd9580a35ee66ed668ab26e4b8e",
+    "proof_review.json": "40cf5c4799f6e9f70f433af77caeed54f5c4b41db4f78719ca5a88eb892f897d",
+    "rotation_appendix.tex": "e3b22cdec3b4bfa437eff713316463708651ef8d4c771b3a632ca60354a4bf5a",
+    "source_conditioned_extrema_receipt.json": "4671dfebe2b0a6fd4aeeaf8f5075c7bf1e98f5e8150a0545e65f9e74483400d9",
+    "verify_source_conditioned_extrema.py": "501757c246fcdab72ef9716bd08fa854af5b172dd5524c269fe24b6f4ffc10f6"
+  }
+}

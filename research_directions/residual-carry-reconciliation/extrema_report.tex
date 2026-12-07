@@ -1,0 +1,132 @@
+\subsection{The discrete offset set and its exact interval hull}
+\label{residualexact:extrema}
+
+Keep the residual notation of Section~\ref{carryprune:section}:
+the prescribed odd source is $z$, the original target is $N$, and
+\[
+ A=L+2,\qquad T_0=L+6+b,\qquad
+ U_i=\lfloor(A+i)\kappa\rfloor-T_0,\qquad \kappa=\log_2 3.
+\]
+Throughout, $\Gamma_0>1$ and $1\le n\le3L-2$.
+An actual surviving word has positive valuations, cumulative totals
+$S_i\le U_i$, and the complete source congruence
+\begin{equation}
+ B_n\equiv2^s-3^nz\pmod{2^{s+1}}.
+ \label{residualexact:fullfilter}
+\end{equation}
+The barriers alone define a larger, formal completion class. Keeping
+this distinction explicit allows each proposed exclusion to be assessed.
+
+Suppose $h$ source bits are known, with $1\le h\le s$. They specify
+\[
+ 0=S_0<S_1<\cdots<S_p<h,\qquad S_{p+1}\ge h,\qquad p<n.
+\]
+The last inequality censors the next valuation; it does not determine it.
+These are exactly the observed odd positions in the parity cylinder.
+
+\begin{proposition}[Exact extrema after a source cylinder]
+\label{residualexact:censoredextrema}
+Assume the known positions satisfy their barriers. The positive
+$n$-part compositions of $s$ with this prefix, censoring condition,
+and all $S_i\le U_i$ form a nonempty class precisely when
+\begin{equation}
+ s\le U_n,\qquad h+n-p-1\le s,\qquad h\le U_{p+1}.
+ \label{residualexact:feasible}
+\end{equation}
+For $p<i<n$ define
+\[
+ L_i=h+i-p-1,\qquad V_i=\min(U_i,s-n+i).
+\]
+The exact minimum $B_-$ and maximum $B_+$ of $B_n$ keep the known
+summands through $i=p$ and substitute $L_i$ and $V_i$, respectively,
+in all the remaining summands. Both bounds are attained in this
+formal class. Consequently its endpoint interval hull is
+\begin{equation}
+ \left[\frac{3^nz+B_-}{2^s},
+       \frac{3^nz+B_+}{2^s}\right].
+ \label{residualexact:hull}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Positivity and censoring give $S_i\ge h+i-p-1$ for $i>p$.
+The barriers and the positive remaining parts give
+$S_i\le\min(U_i,s-n+i)$. These imply the feasibility conditions.
+Conversely, $U_i$ has increments one or two, so the stated lower
+profile satisfies every barrier under \eqref{residualexact:feasible}.
+The upper profile also has increments at least one; it starts at or
+above $h$ and ends at $s$. Both join the known prefix with positive
+increments. Each summand of $B_n$ increases with its own cumulative
+position, which proves attainment of both extrema. If $p=n-1$,
+there are no unknown interior summands and the same statement applies.
+\end{proof}
+
+The relevant arithmetic question is membership in the discrete set
+inside this hull. In particular, an odd integer inside
+\eqref{residualexact:hull} need not be a valid endpoint.
+
+\begin{theorem}[An interval obstruction with thirteen steps left]
+\label{residualexact:thirteen}
+Fix an actual surviving prefix of $p$ odd steps, retain
+$h=S_p+1$, and take $s=U_n$. If $n-p\ge13$, the exact interval
+\eqref{residualexact:hull} has width
+\[
+ W>\frac{2251651}{1062882}>2.
+\]
+It therefore contains an odd integer above $N$, and its intersection
+with the permitted carry lattice is nonempty. No claim of attainment
+by an actual word is part of this statement.
+\end{theorem}
+\begin{proof}
+Put $m=n-p$, $u=U_n-S_p$, $\Gamma=\Gamma_n$, and
+$\Lambda=3^m2^{-u}=\Gamma/\Gamma_p$.
+Here $1<\Gamma<2$ and $0<\Lambda<\Gamma$.
+At this last noncrossing total the terminal feasibility line does not
+cut the intermediate barriers. The tail's extremal offsets are
+\begin{align*}
+ F_-&=\Lambda\bigl(1-(2/3)^m\bigr),\\
+ F_+&=\frac{\Lambda}{3}
+       +\frac{\Gamma}{3}
+         \sum_{j=1}^{m-1}2^{-\{(A+p+j)\kappa\}}.
+\end{align*}
+The known prefix contributes the same amount to both endpoints.
+For any real $x$, the twelve-term lower rotation estimate proved in
+Appendix~\ref{residualexact:rotationappendix} gives
+\[
+ \sum_{j=0}^{11}2^{-\{x+j\kappa\}}
+ \ge\frac{2960239}{354294}>8.
+\]
+Subtracting the two extremal offsets, retaining twelve positive
+summands, and using $\Lambda<\Gamma$ yields
+\[
+ W>\frac{\Gamma}{3}
+       \left(\frac{2960239}{354294}-2\right)
+   >\frac{2251651}{1062882}>2.
+\]
+Any interval wider than two contains an odd integer. Moreover,
+$\lambda z>\Gamma_nN>N$ and the lower offset is positive, so this
+integer gives a nonnegative carry at an endpoint above the original
+target. The full source congruence has not been imposed.
+\end{proof}
+
+\begin{corollary}[An arbitrary censored cylinder]
+\label{residualexact:fourteen}
+For any nonempty class in Proposition~\ref{residualexact:censoredextrema}
+with $s=U_n$ and $n-p\ge14$, the endpoint interval hull has width
+greater than two, including when $h>S_p+1$ specifies additional even
+inputs before the next unknown odd position.
+\end{corollary}
+\begin{proof}
+Restrict to the subclass with $S_{p+1}=U_{p+1}$. It is feasible and
+respects $S_{p+1}\ge h$. There are at least thirteen steps left.
+The calculation in the preceding proof uses only the fixed prefix
+positions and $\Gamma_{p+1}>1$, so it applies to this subclass even
+if its new checkpoint is only formal. Its interval is contained in
+the hull of the full class.
+\end{proof}
+
+These results limit a specific relaxation. They do not limit arithmetic
+tests that distinguish holes in the offset set. They direct attention
+to the exact bridge problem below rather than to
+further sharpening of a real interval that is already optimal in its
+stated formal class.
+\source{research_directions/residual-carry-reconciliation/SOURCE_CONDITIONED_EXTREMA.md}

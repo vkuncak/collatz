@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "b9ef319c262605e12373cb88a48b3b6de9c648a2",
-  "scope": "Integrity of all cited sources, cumulative parity and Pad\u00e9 continuation, earlier research components, exact finite dependencies, and historical formal receipts. No Lean replay or growing-window parity theorem.",
+  "research_snapshot": "5aa9ecca337797b289f2be1b7ca39d30a1261b7a",
+  "scope": "Integrity of all cited sources, rational-tail approximation certificates, all earlier research components and exact finite dependencies, and historical formal receipts. No Lean replay, transcendence claim, or uniform growing-endpoint theorem.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -290,6 +290,25 @@
     "collatz_ordinal/rational_bridge/independent_verification.json": "32d814adb9433c0fac280722bbfdd82c7297477d75de7d68bd08eccd6f79319f",
     "collatz_ordinal/rational_bridge/rational_dynamics/REPORT.md": "09e6bccace47633ecd769ee8025a0329124e65ecce3e0c48ebf9dcadb7294702",
     "collatz_ordinal/rational_bridge/verify_independent.py": "d8c9cc4e2fd674f4390240f35e16275b5015b5374fce66ebff3c5bdd633f00ef",
+    "collatz_ordinal/rational_tail_progress/README.md": "40be5bbcfe05024dba9d1b508618f0c10d2ea24a1e8fa2ae41483cdfb92d7ce3",
+    "collatz_ordinal/rational_tail_progress/artifact_manifest.json": "40c76f4283ab009004262e75b02420d116e003037b5225e42b3a5950be6e4eab",
+    "collatz_ordinal/rational_tail_progress/coverage/COVERAGE.md": "86348aebc98663d15cc2655493b1fa5cf60848d4493d7b2ff93e868928436483",
+    "collatz_ordinal/rational_tail_progress/coverage/receipt.json": "f23a89d632a32d9bf79ba458435276b2d3ac79b74e49c003fe8fa342d3ef20d4",
+    "collatz_ordinal/rational_tail_progress/coverage/verify_coverage.py": "1d5d6e0c1713b7cf61ff6f745593f91f2544e6c93d0f446c70452782250d3dc7",
+    "collatz_ordinal/rational_tail_progress/pade/RESULTS.md": "87bf4168c544da4a66801cc2ff0952af26a3610a34ea7f0878d3e9c17a3671fc",
+    "collatz_ordinal/rational_tail_progress/pade/generate_catalogue.py": "1d3c579f2387f39891f45dadd318e8efe06804164b6c8e0d6e85443d789f6cf6",
+    "collatz_ordinal/rational_tail_progress/pade/pade_catalogue.json": "2e382fc3ac562f538817048f97f9a15b26fb7def2b4b07aa8b188c44e3526f2c",
+    "collatz_ordinal/rational_tail_progress/pade/receipt.json": "484351ddf2b8db8f1a82c79d40ed11b17a4ef20438aa88863d293c2cb711c1df",
+    "collatz_ordinal/rational_tail_progress/pade/verify_pade.py": "c8500fdd71d4ace533ff5e03e06fbf0c9037a7166a75680c6437f1823dd41849",
+    "collatz_ordinal/rational_tail_progress/proof_review.json": "bbae01c2dce237da04a3475b9ae626ae5f3e5d2877aa75497c625da5d66e89f9",
+    "collatz_ordinal/rational_tail_progress/structure/RESULTS.md": "dd6bce4d7ab47eee028a0b546ce940b6cef999577224f81b650258971762421e",
+    "collatz_ordinal/rational_tail_progress/structure/SOURCES.md": "7e535bd1914cfa9fd0a5a19367389a4dad66be01bfcb36ca0e132401161c80fa",
+    "collatz_ordinal/rational_tail_progress/structure/receipt.json": "7abe9edc834ca482aa0e4ae62a23c1f68df0120507ef6f617a52c74315fd40f8",
+    "collatz_ordinal/rational_tail_progress/structure/verify_structure.py": "d13ffc6326c44b37677d04d237002c8cdc8e87a51b745105fa3a4bc32bcc90cd",
+    "collatz_ordinal/rational_tail_progress/substitutions/RESULTS.md": "23b0a05d8f67846e395d3e8bd76d624779c340e58c9d4536d8ac582d33749c82",
+    "collatz_ordinal/rational_tail_progress/substitutions/SOURCES.md": "0c1ebef2a0c3b831e55b271a46bb058990115feaadd7a02a47dd3e5950affabe",
+    "collatz_ordinal/rational_tail_progress/substitutions/receipt.json": "e9da4132a0f7211322fdee37e8de23eec7065b46a34b50fa2aa04724aa244447",
+    "collatz_ordinal/rational_tail_progress/substitutions/verify_substitutions.py": "e6fe17e861f391a8879202408e68f5b86c9136cadc39ddd16f52774a159dd843",
     "collatz_ordinal/recursive_dependencies/REPORT.md": "496ffe027d24d17498c1cea6cf680244abd80d1587c0560c73b1ac448cd4f654",
     "collatz_ordinal/recursive_families/RESULTS.md": "9ab3e07b04292e6dbd5d861e3f493b085e61ae47d9a859147fb498a7eab09fef",
     "collatz_ordinal/repeated_transfer/RESULTS.md": "d2bcefea99e2898f16bf75399ecf0a7c82c0fb9e32c31aea55697230cb5efe18",
@@ -390,5 +409,15 @@
       "q_max": 8192
     },
     "all_index_growing_endpoint_proved": false
+  },
+  "rational_tail_progress": {
+    "artifact_manifest": "collatz_ordinal/rational_tail_progress/artifact_manifest.json",
+    "frozen_artifacts": 18,
+    "validation_drivers": 4,
+    "starting_commit": "9fcc6f13b8e6c853f19e198d641147dfb785e16c",
+    "all_index_four_L_pattern_disagreement_proved": true,
+    "all_index_prefix_replacement_deadline_proved": true,
+    "all_index_growing_endpoint_proved": false,
+    "transcendence_claimed": false
   }
 }

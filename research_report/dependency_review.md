@@ -1,3 +1,32 @@
+# Dependency update: rational approximation of structured tails
+
+Date: 7 December 2026. Research snapshot: `5aa9ecca337797b289f2be1b7ca39d30a1261b7a`.
+
+The strengthened report keeps its established-results organization. The
+new section follows the cumulative-parity results; the main text still
+ends with the remaining signed balance and coverage requirements.
+
+| Result | Dependencies and role |
+|---|---|
+| Unrestricted product irrationality | Exact product identity, a cancelled rational approximant, and contradictory ordinary-height/2-adic-precision growth; all binary multiplier parameters. |
+| Binary coding classification | Product irrationality, finite-cylinder injectivity, and elementary word commutation. No expansion hypothesis. |
+| Actual 4L mismatch | Forty-one explicit Padé polynomial certificates, full error parity identity, dyadic interval covering, checkpoint height, and six small exceptions. |
+| Prefix replacement and Hamming separation | Exact affine transport with the last edit position in the height, the same catalogue, and 11,256 finite boundary pairs. |
+| Infinite lacunary edits | Rational-target height version of the prefix theorem; eventual consecutive defect ratio at most four under rationality. |
+| Valuation-substitution codes | Exact periodic prefix agreement and periodic rational seed height; all injective equal-length binary codes. |
+| Factor-complexity lower bound | Exact eventual-periodic seed height and repeated-factor pigeonhole argument; rationality only. |
+| Finite low-complexity descent | Repetition forces equality with a rational periodic-tail seed; the existing first-crossing threshold excludes a large positive cycle minimum. |
+| Remaining signed balance | The established mismatch count is unsigned and logarithmic; the sufficient odd-count condition requires a signed linear correction. |
+
+The two old paired-block and finite-overlap statements are strengthened
+in place, preserving their labels. The original example proof remains a
+short entry to the general result. All earlier research files remain
+unchanged. The bibliography distinguishes published specialization
+results from direct proofs at the present rational arguments and credits
+overlapping public working notes without adopting transcendence claims.
+
+---
+
 # Dependency update: cumulative parity and nonperiodic approximants
 
 Date: 7 December 2026. Research snapshot: `b9ef319c262605e12373cb88a48b3b6de9c648a2`.

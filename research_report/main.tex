@@ -35,10 +35,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/b9ef319c262605e12373cb88a48b3b6de9c648a2/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/5aa9ecca337797b289f2be1b7ca39d30a1261b7a/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{b9ef319c2626}}
+\newcommand{\snapshot}{\texttt{5aa9ecca3377}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Established results and remaining proof obligations}
@@ -75,11 +75,15 @@ an exact parameter-to-parity classifier. An explicit odd-count bound
 in its next $4L$ steps implies descent by time $5L+6$; exact
 trajectories verify that bound at twelve indices, without proving it
 uniformly. Cumulative arithmetic bounds constrain actual tail
-descriptions. Explicit Pad\'e approximants exclude a nonperiodic
-paired-block family by proving its $2$-adic seeds irrational. An
-odd-excess bound is certified for every index through 8192 steps;
-its growing endpoint remains open. The main text ends with the
-missing balance and coverage statements.
+descriptions. Cancelled Pad\'e approximants classify every binary
+Thue--Morse coding, and a finite polynomial catalogue forces departure
+from the designated expanding pattern within $4L$ bits. Prefix
+replacement bounds force infinitely many defects. Rational periodic
+approximants exclude further substitution codes and all Sturmian words;
+a finite low-complexity condition implies actual descent. An odd-excess
+bound is certified for every index through 8192 steps; its growing
+endpoint and the required signed balance remain open. The main text
+ends with these missing balance and coverage statements.
 
 Detailed parser and density calculations, intrinsic ordinal models,
 rewriting and ranking obstructions, search evidence, and formalization
@@ -118,6 +122,7 @@ validation are supplied alongside this document in
 \input{sections/arithmetic_approximation}
 \input{sections/actual_parity}
 \input{sections/parity_gap}
+\input{sections/rational_tails}
 \input{sections/limits_next_steps}
 
 \appendix

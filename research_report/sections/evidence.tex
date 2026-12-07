@@ -390,6 +390,43 @@ is claimed.
 \source{collatz_ordinal/parity_gap/arithmetic/receipt.json}
 \source{collatz_ordinal/parity_gap/symbolic/receipt.json}
 
+\subsection{Rational-tail approximation certificates}
+
+Four further exact drivers support Section~\ref{tails:section}.
+The Pad\'e certificate contains $41$ polynomial pairs and checks their
+full modulo-two identity, not just a finite numerical error. Its
+controls include $540$ cancelled binary parameter cases, $246$ modular
+errors, $97\,760$ interval selections, and the six small residual
+exceptions. An independent reviewer separately verified all catalogue
+entries and $82$ evaluations at the smallest valuation.
+
+The prefix-replacement certificate covers every one of $11\,256$
+small boundary pairs, using $53\,760$ complete-integer parity bits.
+It also checks $1023$ complete prefix replacements, $54$ transported
+errors, $38$ cleared-numerator height bounds, six rational-target
+height bounds, and $1170$ single-defect noncancellation cases.
+These overlapping controls have the scopes stated in their receipt.
+
+The substitution driver checks $310$ ordered binary pairs, $77$
+control prefixes, $56$ vector and $189$ scalar functional identities
+or errors, $200$ shifted-prefix cases, and $18$ complete-integer
+overlap cases. The structure driver checks $1922$ prefix/period
+height and guard cases, $3844$ commutation cases, $3772$ repeated-factor
+agreements, and $360$ exact quadratic mechanical-word complexity
+cases. Its finite descent proof uses the existing first-crossing
+threshold and recorded small descents; it does not introduce a new
+unproved cycle assumption.
+
+All four drivers were executed by the root reviewer; the three
+agent-authored components were also run by their authors.
+The ordinary proofs received independent cross-review,
+including denominator parity, nonzero-error and equality cases,
+finite interval coverage, and the signed-count limitation. The source
+manifest retains every earlier research hash. No new Lean declaration,
+historical Lean replay, or uniform growing-endpoint proof is claimed.
+\source{collatz_ordinal/rational_tail_progress/proof_review.json}
+\source{collatz_ordinal/rational_tail_progress/artifact_manifest.json}
+
 \subsection{Separate validation and frontier obligations}
 
 A complete refinement theorem must connect accepted executable

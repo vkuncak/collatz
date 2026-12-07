@@ -1,0 +1,433 @@
+\section{Rational approximation of structured parity tails}
+\label{tails:section}
+
+The useful comparison is between the ordinary height of a rational
+approximant and its exact $2$-adic precision. It now gives three types
+of result: a complete classification for binary Thue--Morse codes,
+finite disagreement bounds at the actual residual checkpoint, and a
+complexity condition that forces actual descent. The conclusions
+concern specified classes of words. They do not yet bound the odd
+count of every actual tail.
+
+\begin{definition}[Rational approximation certificate]
+\label{tails:certificate}
+For a proposed parity word with seed $\xi\in\mathbb Z_2$ and a
+rational target $h/k\in\mathbb Z_2$ with $k$ odd, a certificate
+consists of integers $u,v,e$, with $v$ odd and $e\ge0$, such that
+\[
+ v_2(\xi-u/v)=e,\qquad |hv-ku|<2^e.
+\]
+It certifies disagreement of the two parity words within $e+1$ bits.
+\end{definition}
+Indeed, agreement through $e+1$ bits would give
+$v_2(h/k-u/v)=e$. The cleared integer would then be nonzero,
+divisible by $2^e$, and smaller in absolute value than $2^e$.
+If the cleared integer is zero, the target equals the approximant
+and the exact error itself already gives disagreement. Thus equality
+with an approximant needs no separate nonvanishing assumption.
+
+\subsection{Cancellation and a complete binary classification}
+
+Write $P(z)=\prod_{j\ge0}(1-z^{2^j})$ as in
+\eqref{gap:seed}. Let $a=2^p$, $b=3^s$, where $p\ge1$ and
+$0\le s\le p$, and put $M=\max(a,b)$. For $N=2^m$, $m\ge1$,
+the approximants from Section~\ref{gap:section} have the cancellation
+\begin{equation}
+ \left[\prod_{j<m}(1-z^{2^j})\right]\frac{1-2z^N}{1-z^N}
+ =\left[\prod_{j<m-1}(1-z^{2^j})\right]
+       \frac{1-2z^N}{1+z^{N/2}}.
+ \label{tails:cancellation}
+\end{equation}
+At $z=a/b$, write the right side as $U_m/D_m$, with
+\[
+ \begin{aligned}
+ U_m&=\left[\prod_{j<m-1}(b^{2^j}-a^{2^j})\right](b^N-2a^N),\\
+ D_m&=b^{N-1}(b^{N/2}+a^{N/2}).
+ \end{aligned}
+\]
+Both integers are odd. They need not be relatively prime, and
+$U_m$ may be negative. Their bounds and error are
+\begin{equation}
+ |U_m|,D_m<2M^{3N/2-1},\qquad
+ v_2\bigl(P(a/b)-U_m/D_m\bigr)=3pN+1.
+ \label{tails:cancelled-height}
+\end{equation}
+The product factors are $2$-adic units, so the exact error follows
+from $v_2(P(z)-(1-2z)/(1-z))=3v_2(z)+1$.
+
+\begin{theorem}[All binary multiplier parameters]
+\label{tails:universal-product}
+For integers $p\ge1$ and $0\le s\le p$, the $2$-adic value
+$P(2^p/3^s)$ is irrational.
+\end{theorem}
+\begin{proof}
+If it equalled $h/k$ in lowest terms, $k$ would be odd and
+$hD_m-kU_m$ a nonzero integer of valuation $3pN+1$. Thus
+\[
+ 2^{3pN+1}<2(|h|+|k|)M^{3N/2-1}.
+\]
+This is impossible for unbounded dyadic $N$, since
+$M\le3^p<4^p$. No ordinary convergence of the infinite product
+or inequality $a<b$ is used.
+\end{proof}
+
+\begin{theorem}[Binary Thue--Morse rationality classification]
+\label{tails:classification}
+For two nonempty binary code words $U,V$, the following are
+equivalent: their Thue--Morse coding has a rational seed; $UV=VU$;
+$U,V$ are powers of a common nonempty word; the coded word is
+periodic; the coded word is eventually periodic.
+\end{theorem}
+\begin{proof}
+Let $p,s$ be the combined length and odd count, and let
+$\beta_0,\beta_1$ be the offsets of $UV,VU$. The seed is
+\begin{equation}
+ -\frac{\beta_0+\beta_1}{2(3^s-2^p)}
+ -\frac{\beta_0-\beta_1}{2\,3^s}P(2^p/3^s).
+ \label{tails:general-seed}
+\end{equation}
+The two offsets agree exactly when $UV=VU$: equal offsets give
+the same finite parity cylinder, and that cylinder has a unique
+word. If they differ, Theorem~\ref{tails:universal-product} proves
+irrationality. Commuting nonempty words are powers of a common
+word, by successive prefix cancellation, and their coding is
+periodic. Finally every eventually periodic parity word has a
+rational seed, as calculated in~\eqref{tails:eventual-seed} below.
+\end{proof}
+
+This removes both multiplier restrictions from the paired-block
+exclusion. Irrationality is preserved by finite shifts, arbitrary
+finite prefixes, and finite modifications, because each induces an
+invertible affine map over $\mathbb Q$ on the seed.
+\source{collatz_ordinal/rational_tail_progress/pade/RESULTS.md}
+\source{collatz_ordinal/rational_tail_progress/structure/RESULTS.md}
+
+\subsection{A finite Pad\'e catalogue reaches the \texorpdfstring{$4L$}{4L} budget}
+
+The certificate supplies integer polynomials $A_d,B_d$ for each
+$d=40,\ldots,80$, with
+\begin{equation}
+ \begin{gathered}
+ \deg A_d,\deg B_d\le d,\qquad A_d(0)=B_d(0)\text{ odd},\\
+ \|A_d\|_1,\|B_d\|_1\le311254<2^{19},\\
+ B_d(z)P(z)-A_d(z)=c_dz^{2d}+O(z^{2d+1}),\quad v_2(c_d)=1,\\
+ B_d(z)\equiv(1-z)A_d(z)\pmod2.
+ \end{gathered}
+ \label{tails:catalogue}
+\end{equation}
+These are finite polynomial checks. The last identity also controls
+the infinite error tail: $P(z)\equiv1/(1-z)\pmod2$, so every
+error coefficient is even. Hence
+\[
+ v_2\bigl(P(z)-A_d(z)/B_d(z)\bigr)=2d\,v_2(z)+1
+ \quad\text{for every }v_2(z)\ge1.
+\]
+In particular the leading error cannot cancel when $v_2(z)=1$.
+
+For $N=2^m$ with $m\ge0$, lift by the product identity:
+\[
+ Q_{d,N}=\left[\prod_{j<m}(1-(a/b)^{2^j})\right]
+       \frac{A_d((a/b)^N)}{B_d((a/b)^N)}=U/D.
+\]
+Homogenizing the polynomials to degree $d$ gives odd integers $U,D$
+with
+\begin{equation}
+ \max(|U|,|D|)\le311254M^{(d+1)N-1},\qquad
+ v_2(P(a/b)-U/D)=2dpN+1.
+ \label{tails:catalogue-height}
+\end{equation}
+
+\begin{theorem}[Four-length disagreement]
+\label{tails:four-length}
+For $L\ge2241$ and an integer $1\le|H|<3^{L+2}/32$, the
+parity itinerary of $H$ disagrees with the word
+$W$ coded by $0\mapsto110$, $1\mapsto1110$ among its first
+$4L$ bits. Consequently the same conclusion holds for the actual
+checkpoint $H_r$ and $L=L_r$ for every $r\ge1$.
+\end{theorem}
+\begin{proof}
+For $a=128,b=243$, the lifted seed approximant and its error are
+\[
+ \xi_{d,N}=-\frac{7263D+230U}{3105D},\qquad
+ e:=v_2(\xi-\xi_{d,N})=14dN+2.
+\]
+The integer obtained by clearing the difference from $H$ satisfies
+\begin{equation}
+ I=3105DH+7263D+230U,\qquad
+ |I|<2^{28}3^{L-3+5(d+1)N}.
+ \label{tails:integer-height}
+\end{equation}
+Using $3^5<2^8$, the two integer conditions
+\begin{equation}
+ 8L\le(30d-40)N-106,\qquad14dN+3\le4L
+ \label{tails:selection}
+\end{equation}
+give $|I|<2^e$ and $e+1\le4L$. Agreement with $W$ through
+$e+1$ bits would force $v_2(I)=e$, a contradiction. If $I=0$,
+the target equals the approximant and already differs from $W$
+at bit $e$; that case is included.
+
+For dyadic $N\ge16$, both inequalities hold throughout
+\begin{equation}
+ \frac{7dN}{2}+1\le L\le\frac{(15d-20)N}{4}-14.
+ \label{tails:intervals}
+\end{equation}
+These integer intervals cover all $L\ge2241$. The first lower
+endpoint is $2241$; adjacent $d$ intervals leave no missing
+integer because $(d-34)N\ge56$; and the last upper endpoint
+at $N$ is $295N-14$, exceeding the next scale's first lower
+endpoint $280N+1$ minus one. This proves the general statement.
+
+For $r\ge7$, $L_r\ge4375$ and the required height bound holds.
+For $r=1,\ldots,6$, exact complete-integer comparisons find the
+first mismatches at zero-based positions $0,4,1,0,0,1$.
+\end{proof}
+
+There is also an explicit height bound for every noncommuting pair.
+In~\eqref{tails:general-seed}, put $a=2^p,b=3^s$,
+$\Delta=\beta_0-\beta_1$, $\nu=v_2(\Delta)$, and for an odd
+denominator rational target $h/k$ define
+\[
+ C_{h,k}=2b|b-a||h|
+   +|k|\bigl[b(\beta_0+\beta_1)+|b-a||\Delta|\bigr],\qquad
+ \mathcal B=\bitlen(C_{h,k})+18.
+\]
+The same catalogue proves disagreement within
+\begin{equation}
+ \max\{80p,6\mathcal B\}+\nu+1\quad\text{bits}.
+ \label{tails:general-height-bound}
+\end{equation}
+The source gives the exact odd-denominator representation and scale
+selection. This is linear in the logarithmic height of the rational
+target for each fixed code pair.
+\source{collatz_ordinal/rational_tail_progress/pade/pade_catalogue.json}
+\source{collatz_ordinal/rational_tail_progress/pade/verify_pade.py}
+\source{collatz_ordinal/rational_tail_progress/pade/receipt.json}
+
+\subsection{Prefix replacements and infinitely many forced defects}
+
+\begin{theorem}[Uniform replacement deadline]
+\label{tails:replacements}
+For every $r\ge1$, $d\ge0$, and binary word $P_0$ of length
+$d$, the actual tail at $H_r$ disagrees with $P_0W[d:]$ among
+its first $4(L_r+d)$ bits.
+\end{theorem}
+\begin{proof}
+Let $Z=W[:d]$ and let $a_Z,a_{P_0}$ and
+$\beta_Z,\beta_{P_0}$ be the odd counts and offsets. The new
+seed is
+\begin{equation}
+ \xi_{P_0}=3^{a_Z-a_{P_0}}\xi
+              +\frac{\beta_Z-\beta_{P_0}}{3^{a_{P_0}}}.
+ \label{tails:replacement-seed}
+\end{equation}
+The multiplier is a $2$-adic unit, so the seed approximants retain
+the exact error $14d' N+2$, with $d'$ the catalogue degree.
+Clearing denominators increases the height bound by at most $3^d$.
+For $H_r\ge308$, the resulting coefficient bound is
+$3^d(3105H_r+10598)$; the parenthesis is less than $2^{14}H_r$.
+Thus~\eqref{tails:integer-height}--\eqref{tails:selection} apply
+with $L_r+d$ in place of $L$. This proves the claim when
+$L_r+d\ge2241$.
+
+The remaining $11\,256$ pairs $(r,d)$ have $r\le6$ and
+$d<2241-L_r$. The exact certificate finds an actual mismatch
+with $W$ after position $d-1$ and before $4(L_r+d)$ in every
+case. Only $P_0$ equal to the actual initial $d$ bits could match
+through that prefix; all other choices already fail there.
+Hence this finite check covers every one of the $2^d$ replacements.
+\end{proof}
+
+Call a zero-based disagreement position plus one a \emph{defect
+endpoint}. If $d_j$ is the $j$th such endpoint, with $d_0=0$,
+Theorem~\ref{tails:replacements} gives
+$d_{j+1}\le4(L_r+d_j)$. Therefore
+\begin{corollary}[Hamming separation]
+\label{tails:hamming}
+For every $Q\ge0$,
+\begin{equation}
+ \operatorname{Ham}\bigl(\text{actual tail}[:Q],W[:Q]\bigr)
+ \ge\left\lfloor\log_4\left(1+\frac{3Q}{4L_r}\right)\right\rfloor.
+ \label{tails:hamming-bound}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Iteration gives $d_j\le(4L_r/3)(4^j-1)$. Count the endpoints
+whose displayed upper bounds do not exceed $Q$.
+\end{proof}
+
+For any fixed rational target, the same height calculation gives a
+constant $B$ such that successive defects satisfy
+$d_{j+1}\le4(B+d_j)$ eventually. Consequently any infinite
+modification of $W$ whose defect endpoints satisfy
+\begin{equation}
+ \limsup_{j\to\infty}d_{j+1}/d_j>4
+ \label{tails:lacunary}
+\end{equation}
+has an irrational seed. This includes infinitely many edits, not just
+a finite prefix change. It does not exclude all edits of zero density.
+
+The separation is unsigned and only logarithmic. To reach the
+desired odd-count bound at $4L_r$, one would need a number of
+$1\to0$ corrections exceeding the number of $0\to1$ corrections
+by an amount proportional to $L_r$. The present theorem does not
+give that signed estimate.
+\source{collatz_ordinal/rational_tail_progress/coverage/COVERAGE.md}
+\source{collatz_ordinal/rational_tail_progress/coverage/receipt.json}
+
+\subsection{A second family from periodic rational approximants}
+
+\begin{theorem}[Valuation-substitution codes]
+\label{tails:ruler}
+Fix $k\ge2$, and put $u_n=v_2(n+1)\bmod k$. Replace its $k$
+symbols by pairwise distinct binary words $A_0,\ldots,A_{k-1}$
+of a common length $p$. The coded parity word has an irrational
+$2$-adic seed, without any assumption on the odd counts of its
+blocks. This persists under finite prefixes and shifts.
+\end{theorem}
+\begin{proof}
+The control is the fixed point of the primitive substitution
+$j\mapsto0\,(j+1\bmod k)$. For $N=2^m$, periodically repeating
+its first $N$ symbols agrees for exactly $2N-1$ symbols: the
+next comparison is between $m$ and $m+1$ modulo $k$.
+After coding, the exact agreement is
+\[
+ e_m=p(2N-1)+\delta_m,\qquad0\le\delta_m<p,
+\]
+where $\delta_m$ is the common-prefix length of those two distinct
+code blocks. The periodic seed is
+$-\beta_m/(3^{s_m}-2^{pN})$, with both integers smaller in
+absolute value than $3^{pN}$. A fixed rational target would force
+$2^{e_m}<K3^{pN}$ for a fixed $K$, impossible because
+$(4/3)^{pN}\to\infty$.
+\end{proof}
+
+For a prefix of length $t$ followed by the code beginning at
+control index $h$, the actual checkpoint $H_r$ disagrees within
+fewer than
+\begin{equation}
+ t+16\bigl[L_r+2+t+p(h+1)\bigr]\quad\text{bits}.
+ \label{tails:ruler-budget}
+\end{equation}
+The proof rotates the periodic approximant and pulls it back through
+the prefix, retaining both the added height and the exact error.
+The case $k=2$ includes period doubling. Uniformly expanding
+examples exist for every $k$: take $p=k+2$ and let $A_j$ be all
+ones except at zero-based position $j+2$. Each block and each
+nonempty concatenated prefix expands; irrationality is therefore
+an arithmetic exclusion beyond coefficient contraction.
+\source{collatz_ordinal/rational_tail_progress/substitutions/RESULTS.md}
+\source{collatz_ordinal/rational_tail_progress/substitutions/receipt.json}
+
+\subsection{Rational height and factor complexity}
+
+Let $U$ have length $u$ and $a$ odd bits, and let $V$ have length
+$p\ge1$ and $s$ odd bits. The eventually periodic word
+$UV^\infty$ has seed
+\begin{equation}
+ \eta_{U,V}=\frac ZD,\quad
+ D=3^a(2^p-3^s),\quad
+ Z=2^u\beta_V-\beta_U(2^p-3^s),\quad
+ \max(|Z|,|D|)<3^{u+p}.
+ \label{tails:eventual-seed}
+\end{equation}
+The height bound follows from $0\le\beta_X\le3^{|X|}-2^{|X|}$.
+For $2^p-3^s\ge0$, $Z$ is a difference of two nonnegative
+terms of the stated size. Otherwise
+$Z\le(2^u+\beta_U)(3^p-2^p)<3^{u+p}$.
+
+For a rational target $x=A/B$ with $B>0$ odd, agreement through
+$q$ parity bits makes $AD-BZ$ divisible by $2^q$. Hence either
+$x=\eta_{U,V}$ or
+\begin{equation}
+ 2^q<(|A|+B)3^{u+p}.
+ \label{tails:agreement-height}
+\end{equation}
+Equality of seeds is retained as a genuine periodic alternative.
+
+\begin{theorem}[Factor complexity of a rational parity word]
+\label{tails:complexity}
+Let $p_w(n)$ count distinct length-$n$ factors. If $w$ is not
+eventually periodic and its seed is $A/B$ as above, then
+\begin{equation}
+ p_w(n)>\frac{n-\log_2(|A|+B)}{\log_2(3/2)},\qquad
+ \liminf_{n\to\infty}\frac{p_w(n)}n
+ \ge\frac{\log2}{\log(3/2)}.
+ \label{tails:complexity-bound}
+\end{equation}
+Every Sturmian word therefore has an irrational seed.
+\end{theorem}
+\begin{proof}
+Among the factors beginning at $0,\ldots,p_w(n)$, two coincide
+at $i<j\le p_w(n)$. Set $U=w[:i]$, $V=w[i:j]$. The word
+agrees with $UV^\infty$ for $j+n$ bits, including when the
+two factors overlap. Its seed is unequal to that periodic-tail
+seed. Inequality~\eqref{tails:agreement-height} gives
+$2^{j+n}<(|A|+B)3^j$, which rearranges to the first assertion.
+Sturmian words are not eventually periodic and have $p_w(n)=n+1$.
+\end{proof}
+
+The same argument directly includes all lower and upper mechanical
+words of irrational slope and arbitrary intercept. Their irrational
+one-frequency excludes eventual periodicity; the $n$ phase
+thresholds give at most $n+1$ length-$n$ factors.
+
+\begin{theorem}[Finite low-complexity descent criterion]
+\label{tails:finite-complexity}
+If the first $8L_r$ actual tail bits at $H_r$ contain at most
+$4L_r$ distinct factors of length $4L_r-1$, then $N_r$ descends
+below itself by $5L_r+6$. In particular this holds if that prefix
+is a prefix of a lower or upper mechanical word.
+\end{theorem}
+\begin{proof}
+Put $L=L_r$ and $n=4L-1$. Equal factors occur at $i<j\le4L$,
+giving the preceding approximation through $j+n$ bits. Since
+\[
+ (H_r+1)(3/2)^{4L}
+ <\frac{3^{5L+2}}{2^{4L+5}}<2^{4L-1},
+\]
+inequality~\eqref{tails:agreement-height} cannot hold. Thus the
+actual seed equals the eventually periodic approximant and reaches
+a positive cycle by tail time $i$, of period $j-i\le4L$.
+
+For $r\ge4$, the proved first-crossing threshold gives
+$N_r>(2^{14}/3)(4L)^{15}$. If the cycle minimum were at least
+$N_r$, its first coefficient crossing, within at most $4L$ odd
+steps, would descend below that minimum, a contradiction. A
+crossing exists because a positive cycle with positive affine
+offset has multiplier less than one. Thus its minimum is below
+$N_r$ and occurs by tail time $j\le4L$. The three smaller
+indices already have recorded descents within the same budget.
+\end{proof}
+
+This is a conditional theorem about an actual finite prefix. It does
+not assert that every residual tail has low factor complexity.
+\source{collatz_ordinal/rational_tail_progress/structure/RESULTS.md}
+\source{collatz_ordinal/rational_tail_progress/structure/receipt.json}
+
+\subsection{Literature scope and the remaining transfer}
+
+Pad\'e approximation and intermediate scales are established methods
+for Thue--Morse values \citep{bugeaud2011,bugeaudyao2017}. The cited
+real theorem specializes at reciprocal integer bases, and the cited
+$p$-adic specialization theorems use integer prime powers. The present
+rational arguments $2^p/3^s$ are treated by the displayed exact
+certificates and height bounds, rather than an unstated extension
+of those theorems.
+
+Collatz conjugacy on Sturmian words has direct published precedent
+\citep{lopezstoll2009}. A public working note contains the same
+factor-complexity threshold and a further transcendence claim
+\citep{lyapunov2026}; we credit the overlapping rational argument
+and do not use that stronger claim. Another public note studies
+Thue--Morse codes for fully accelerated odd valuations
+\citep{sodelin2026}; its normalization differs from the binary
+shortcut codes here. No novelty assertion is made.
+
+The successful transfer is explicit: structured words supply
+rational approximants with enough precision relative to their
+height. The unproved transfer is from an arbitrary excessive
+odd-count prefix to such a certificate, or to sufficiently many
+\emph{signed} corrections. The next section states that remaining
+objective together with the exact descent conditions it would imply.
+\source{collatz_ordinal/rational_tail_progress/structure/SOURCES.md}

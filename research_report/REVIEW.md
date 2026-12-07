@@ -1,3 +1,71 @@
+# Rational-tail approximation review
+
+Date: 7 December 2026. Starting unmerged commit:
+`9fcc6f13b8e6c853f19e198d641147dfb785e16c`.
+Supporting research snapshot: `5aa9ecca337797b289f2be1b7ca39d30a1261b7a`.
+The continuation remains on `research/arithmetic-reductions`; no merge is performed.
+
+## Established results and precise remaining gap
+
+Cancellation lowers the simple Padé height from degree about 2N to 3N/2.
+This removes both old multiplier restrictions and gives irrationality of
+the Thue–Morse product at every binary parameter 2^p/3^s. The associated
+binary code has a rational seed exactly when its two code words commute.
+
+A finite catalogue of 41 integer polynomial pairs supplies intermediate
+approximation scales. Exact initial errors and a polynomial identity
+modulo two control the entire 2-adic error, including valuation one.
+Its intervals cover every L>=2241. The actual residual checkpoint therefore
+disagrees with the designated word within 4L for every r>=7; exact small
+exceptions prove the same for every remaining index.
+
+Arbitrary prefix replacements retain exact approximation error, with a
+height cost depending on the prefix length. The all-(r,d) deadline is
+4(L_r+d), with 11,256 boundary pairs as explicit finite dependencies.
+It forces logarithmic Hamming separation and excludes infinite edits
+whose successive endpoint ratios have limsup greater than four.
+
+Periodic rational approximants handle all injective uniform binary
+codings of v_2(n+1) mod k. A general eventual-periodic seed height also
+proves the rational factor-complexity bound and the Sturmian exclusion.
+The finite 8L low-complexity criterion forces a positive cycle, then uses
+the existing first-crossing threshold at its minimum to obtain actual
+descent by 5L+6. No new cycle assumption is made.
+
+The sufficient odd-count condition remains open uniformly. Relative to
+the designated pattern it requires a net 1→0 correction at least
+A_W(4L)-floor(17L/8), which is at least (41L-8)/56. The new mismatch
+bound gives only one unsigned disagreement at 4L. The report explicitly
+retains this distinction and does not claim general Collatz coverage.
+
+## Review, checks, and preservation
+
+The ordinary proofs received independent component and source-to-report
+reviews. The reviews checked exact parity guards, both signs of rational
+approximants, equality with an approximant, unbounded parameter ranges,
+interval endpoints, and all height costs. The report states m>=0 in the
+catalogue lift separately from m>=1 in the cancelled family. A generic
+ranking-function sentence was clarified to allow strict decrease in a
+proved well-founded range as well as a uniform positive real decrement.
+
+All four new exact checkers were executed by root. The three independently
+authored components were also executed by their authors. The 41 catalogue
+entries received a separate independent convolution and critical-valuation
+audit. Full counts and frozen source hashes are in the component receipts
+and artifact manifest. All 327 earlier report-source hashes are unchanged;
+the 188 historical formal hashes and 464 audited declarations retain their
+previous scope. No historical Lean replay or new formal declaration is
+claimed. The final build, reference checks, and PDF review are recorded in
+report_validation.json.
+
+The literature audit distinguishes reciprocal-integer real
+specializations and integer-prime-power p-adic specializations from the
+rational arguments used here. Direct proofs supply the latter. Relevant
+published Sturmian work and overlapping public working notes are credited;
+no novelty or unreviewed transcendence claim is adopted.
+
+---
+
 # Cumulative parity and nonperiodic approximation review
 
 Date: 7 December 2026. Starting unmerged commit:

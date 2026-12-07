@@ -268,12 +268,9 @@ Equation~\eqref{gap:seed} now gives the result.
 \label{gap:paired-blocks}
 Let $U,V$ be nonempty binary words, with combined length $p$ and
 odd count $s$. Let $\beta_0,\beta_1$ be the offsets of $UV,VU$.
-If
-\[
- \beta_0\ne\beta_1,\qquad 2^p<3^s,\qquad2^{3p}>3^{2s},
-\]
-then the Thue--Morse word coded by $0\mapsto U$, $1\mapsto V$
-has an irrational $2$-adic seed.
+If $\beta_0\ne\beta_1$, then the Thue--Morse word coded by
+$0\mapsto U$, $1\mapsto V$ has an irrational $2$-adic seed.
+No multiplier restriction is necessary.
 \end{corollary}
 \begin{proof}
 The seed is
@@ -281,36 +278,22 @@ The seed is
  -\frac{\beta_0+\beta_1}{2(3^s-2^p)}
  -\frac{\beta_0-\beta_1}{2\,3^s}P(2^p/3^s).
 \]
-In the preceding proof substitute $128\mapsto2^p$ and
-$243\mapsto3^s$. The error is $3pN+1$ and, for sufficiently large
-$N$, the numerator and denominator are smaller than $3^{2sN}$.
-The last hypothesis makes their growth incompatible with rationality;
-the first makes the coefficient of $P$ nonzero.
+The cancelled approximants in
+Theorem~\ref{tails:universal-product} prove the product value
+irrational for every $0\le s\le p$. The assumed offset difference
+makes its coefficient nonzero. Theorem~\ref{tails:classification}
+also classifies the complementary commuting case.
 \end{proof}
 
 \begin{proposition}[Finite agreement bound]
 \label{gap:overlap}
 The actual tail at $H_r$ disagrees with the particular word $W$
-within fewer than $21L_r+45$ bits.
+among its first $4L_r$ bits, for every $r\ge1$.
 \end{proposition}
 \begin{proof}
-Let $N$ be the least power of two at least
-$\max\{8,(L_r+2)/2\}$, and set
-$\xi_m=-269/115-(2/27)Q_m$.
-Equation~\eqref{gap:pade-error} gives
-$v_2(\xi-\xi_m)=21N+2$.
-Agreement through $21N+3$ bits would force this same valuation
-for the positive integer
-\[
- I=3105D_mH_r+7263D_m+230U_m.
-\]
-But $H_r<3^{L_r+2}/32$ and $3^{12}<2^{20}$ give
-\[
- 0<I<2^9\,3^{L_r+2+10N}
- \le2^9\,3^{12N}<2^{20N+9}\le2^{21N+2},
-\]
-a contradiction. The chosen $N<L_r+2$, including $L_1=7,N=8$,
-gives the stated bound.
+Apply the finite-catalogue height bound in
+Theorem~\ref{tails:four-length}. Its interval covering treats every
+$r\ge7$ and its six exact exceptions cover the smaller indices.
 \end{proof}
 
 This exclusion uses both the ordinary height and the $2$-adic
@@ -319,3 +302,4 @@ coefficient crossing. The full residual odd-count estimate and
 coverage of all possible imbalanced tails remain open.
 \source{collatz_ordinal/parity_gap/approximants/RESULTS.md}
 \source{collatz_ordinal/parity_gap/approximants/receipt.json}
+\source{collatz_ordinal/rational_tail_progress/pade/RESULTS.md}

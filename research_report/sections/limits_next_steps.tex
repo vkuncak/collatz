@@ -6,11 +6,12 @@ completed conditional forward argument. The actual parity continuation
 now identifies a common checkpoint, classifies every finite tail word,
 and reduces a concrete linear-time descent target to an odd-step count.
 Cumulative arithmetic now bounds repeated-block descriptions, while
-explicit rational approximants exclude a nonperiodic paired-block
-family. The recommended next work is to extend control of the actual
-odd excess to the growing endpoint, using arithmetic restrictions on
-whole prefixes. Inverse certificates that escape the proved template
-obstructions remain a complementary route.
+explicit rational approximants classify binary Thue--Morse codes,
+exclude other substitution patterns, and force actual disagreements
+within a linear budget. The recommended next work is to turn these
+height restrictions into signed control of actual prefixes, sufficient
+for the growing-endpoint odd-count bound. Inverse certificates that
+escape the proved template obstructions remain a complementary route.
 
 \subsection{First priority: control the actual canonical tail}
 
@@ -60,15 +61,55 @@ The repeated-description theorem does force descent beyond an explicit
 cutoff for a fixed number of polynomial-length base words, but no such description is
 proved for the actual tails.
 
-Second, the explicit Thue--Morse encoding keeps expanding while
-avoiding every fourth power. Theorem~\ref{gap:pade} nevertheless
-rejects it by comparing the height of rational approximants with
-their exact $2$-adic precision. This gives a concrete nonperiodic
-arithmetic method. The next useful extension would construct such
-approximants for a broader, explicitly specified class of imbalanced
-actual prefixes, with all coefficient heights accounted for.
-Coverage of every possible bad prefix would still need a proof.
-A mismatch with one excluded pattern is not itself descent.
+Second, rational approximation now excludes several broad structured
+classes. Every noncommuting binary Thue--Morse coding has an irrational
+seed, as do the injective uniform valuation-substitution codes and all
+Sturmian words. For the designated $110/1110$ word $W$, the finite
+catalogue forces a mismatch by $4L_r$. After every prefix of length
+$d$, another mismatch occurs by $4(L_r+d)$. Even infinitely edited
+patterns are excluded when successive defect endpoints have limiting
+upper ratio greater than four. These results have proved height
+budgets; they do not depend on assuming typical random parity.
+
+The remaining obstacle can be stated as a signed count. Let
+$D_{10}(Q)$ count positions where $W$ has a one and the actual tail
+has a zero, and let $D_{01}(Q)$ count the reverse. Then
+\begin{equation}
+ A_r(Q)=A_W(Q)-D_{10}(Q)+D_{01}(Q).
+ \label{limits:signed-defects}
+\end{equation}
+Paired blocks of $W$ have seven bits and five ones, giving
+$A_W(Q)\ge(5Q-1)/7$. Thus the sufficient count at $Q=4L_r$
+is equivalent to
+\begin{equation}
+ D_{10}(4L_r)-D_{01}(4L_r)
+ \ge A_W(4L_r)-\left\lfloor\frac{17L_r}{8}\right\rfloor
+ \ge\frac{41L_r-8}{56}.
+ \label{limits:signed-target}
+\end{equation}
+The first inequality is the required condition; the final expression
+is only a lower bound on its required right-hand side. The Hamming
+theorem counts both kinds of changes together and guarantees only
+one by this horizon. It therefore supplies neither the necessary
+direction nor the linear number of corrections.
+
+The most useful next approximation argument would construct a
+certificate for an \emph{arbitrary actual prefix violating}
+\eqref{limits:balance-target}, with enough precision compared with
+its ordinary height to force an impossibility or a crossing. A
+candidate construction must pay for the positions of its defects:
+even a single late $0\to1$ edit has an exact rational translation
+whose logarithmic height grows linearly with its position. Counting
+edits alone does not control that height. An alternative is to prove
+a signed inequality such as the first inequality in
+\eqref{limits:signed-target} directly from the residual exponent.
+
+Theorem~\ref{tails:finite-complexity} gives a second finite target:
+at most $4L_r$ distinct length-$(4L_r-1)$ factors in the first
+$8L_r$ actual bits forces descent by $5L_r+6$. Its proof handles
+the periodic equality alternative using the existing cycle-minimum
+threshold. No such complexity bound has been proved for all actual
+residual tails; highly irregular imbalanced words remain uncovered.
 
 The broader sufficient crossing target remains available if the
 linear count in \eqref{limits:balance-target} is too strong.
@@ -108,6 +149,8 @@ valuation constraint from the special exponent $2\cdot3^r+1$.
 \source{collatz_ordinal/parity_gap/search/RESULTS.md}
 \source{collatz_ordinal/parity_gap/arithmetic/RESULTS.md}
 \source{collatz_ordinal/parity_gap/approximants/RESULTS.md}
+\source{collatz_ordinal/rational_tail_progress/coverage/COVERAGE.md}
+\source{collatz_ordinal/rational_tail_progress/structure/RESULTS.md}
 
 \subsection{Complementary construction: grow the arithmetic information}
 
@@ -172,12 +215,15 @@ version, applied to a Hensel root of the actual inverse polynomial,
 proves Theorem~\ref{approx:algebraic-bands}. Both degree and height
 are accounted for. These are established applications;
 none supplies the missing actual trajectory or congruence coverage.
-The explicit Pad\'e construction of Theorem~\ref{gap:pade} is a
-further successful transfer: a functional product identity yields
-approximants whose precision exceeds their height growth. Its
-paired-block hypotheses are proved and its conclusion is irrationality
-of the particular $2$-adic seeds. It is independent of the unsuccessful
-additive-logarithm substitutions discussed next.
+The explicit Pad\'e constructions of Section~\ref{tails:section}
+are further successful transfers: a functional product identity,
+cancellation, and a checked polynomial catalogue give exact
+precision exceeding the corresponding height bounds. Their general
+binary classification and finite disagreement deadlines are proved
+directly. Related real and $p$-adic specialization theorems are
+credited with their actual hypotheses; they are not silently applied
+at new rational arguments. These constructions are independent of
+the unsuccessful additive-logarithm substitutions discussed next.
 The elementary short-prefix budget already suffices for a proposed
 $O(r)$-length cofactor construction, and the old six-phase margin is
 uniformly far from a close-power situation.
@@ -207,8 +253,9 @@ statement are proved. The source margin in
 \eqref{approx:quadratic} is an exact finite-precision polynomial; and
 \eqref{approx:polynomial-threshold} is a polynomial exceptional-size
 bound. None is by itself a global decreasing rank. A proposed
-nonnegative ranking function on selected transitions must have a
-uniform decrease and a separately justified transition relation.
+nonnegative ranking function on selected transitions must decrease
+strictly in a proved well-founded range, or have a uniform positive
+real decrease, together with a separately justified transition relation.
 Sum-of-squares tools can search for such inequalities
 \citep{parrilo2003,chatterjee2016}, but numerical positivity cannot
 replace integer guards or coverage. Fixed finite-feature rational and
@@ -238,9 +285,11 @@ records on aperiodic paths, but do not yet force the crossing in
 The next forward objective is \eqref{limits:excess-target}, the weaker
 \eqref{limits:balance-target}, or another proved crossing within
 \eqref{limits:crossing-target}. Whole-prefix rational approximation
-is now a proved method for some nonperiodic exclusions; extending it
-requires a justified class of actual words and a uniform
-height-versus-precision margin. The complementary
+now has several proved structured classes and a $4L_r$ deadline.
+The missing step is a height-versus-precision certificate for arbitrary
+bad actual prefixes, or enough signed corrections to establish
+\eqref{limits:balance-target}. Merely enlarging a list of excluded
+infinite patterns does not supply that implication. The complementary
 inverse objective is an infinite residual reduction family outside the
 excluded descriptions. Either result must establish its actual integer
 itineraries and finite exceptions; the available approximation estimates

@@ -4,7 +4,7 @@ The report is organized around established results and their dependencies,
 with reduction certificates as the common goal of forward descent,
 inverse ancestry, and mergers at later checkpoints.
 The current supporting research snapshot is
-[b9ef319c262605e12373cb88a48b3b6de9c648a2](https://github.com/vkuncak/collatz/commit/b9ef319c262605e12373cb88a48b3b6de9c648a2),
+[5aa9ecca337797b289f2be1b7ca39d30a1261b7a](https://github.com/vkuncak/collatz/commit/5aa9ecca337797b289f2be1b7ca39d30a1261b7a),
 dated 7 December 2026.
 
 **Read the report:** [collatz_ordinal_report.pdf](collatz_ordinal_report.pdf).
@@ -42,9 +42,13 @@ and bibliography in [references.bib](references.bib).
     every index, late-repetition and actual-complexity bounds, an expanding
     fourth-power-free word, and explicit Padé exclusion of a nonperiodic
     paired-block family.
-12. The most promising proof directions: extend odd-excess control to the
-    growing endpoint, with rational approximation of whole prefixes and
-    integral inverse constructions as complementary routes.
+12. Rational approximation of structured tails: a complete binary
+    Thue–Morse classification, a finite Padé catalogue reaching the `4L`
+    budget, prefix replacements and infinite defects, primitive
+    substitution codes, and rational-height factor-complexity theorems.
+13. The most promising proof directions: signed odd-count control at the
+    growing endpoint, with certificates for arbitrary bad actual prefixes
+    and integral inverse constructions as complementary routes.
 
 The appendices preserve the detailed family/parser catalogue, subset
 density proofs, intrinsic call ranks, abstract ordinal calibration,
@@ -143,13 +147,31 @@ and an unconditional growing run count in the actual residual tails.
 The late-run target height is proved to grow with the preceding prefix,
 which limits direct summation of the local logarithmic estimates.
 
-A separate explicit Padé construction excludes a family of nonperiodic
-Thue–Morse block patterns from rational 2-adic starting values. The
-example `0→110, 1→1110` keeps expanding while avoiding every fourth
-power; its seed is nevertheless irrational. A finite version forces an
-actual residual checkpoint to depart from it before `21L_r+45` bits.
-This proves exclusion of the stated patterns, not descent after a
-mismatch or a uniform classification of imbalanced actual tails.
+Cancelled Padé approximants now classify every nonempty binary
+Thue–Morse code pair: its seed is rational exactly when the two code
+words commute. A catalogue of 41 explicit polynomial pairs forces the
+actual residual checkpoint to depart from the expanding `110/1110`
+pattern within `4L_r` bits, for every index. After any prefix of length
+`d`, another disagreement occurs by `4(L_r+d)`. This gives uniform
+Hamming separation and excludes infinite edits whose consecutive
+defect-position ratios have limsup greater than four.
+
+Periodic rational approximants also exclude all injective uniform binary
+codings of `v_2(n+1) mod k`, for every `k>=2`. A general rational-height
+argument forces factor-complexity slope at least `log(2)/log(3/2)` for
+any non-eventually-periodic rational-seed word; every Sturmian seed is
+therefore irrational. If an actual residual tail has at most `4L_r`
+length-`(4L_r-1)` factors within its first `8L_r` bits, descent follows
+by `5L_r+6`. This complexity premise has not been proved uniformly.
+
+The remaining signed gap is explicit. Relative to the designated pattern,
+the sufficient odd-count criterion needs net `1→0` corrections of at
+least `A_W(4L_r)-floor(17L_r/8)`, a quantity at least `(41L_r-8)/56`.
+The new theorem guarantees one unsigned mismatch by that horizon.
+It does not supply the required count or direction, and does not classify
+arbitrary imbalanced actual tails. The literature audit credits
+overlapping work and retains the hypotheses of published approximation
+theorems; no priority or transcendence claim is made.
 
 Selected inputs with millions of digits were proved convergent by exact
 computation. The complete recorded local interval remains 2 through
@@ -181,6 +203,13 @@ frozen artifacts plus their manifest. Its 33,546,240-bit modular scan
 and 6,377,328-bit stored-tail audit have overlapping scopes. All 309
 previously manifested source hashes are preserved; the component adds
 no formal declaration and replays no historical Lean suite.
+
+The [rational-tail component](../collatz_ordinal/rational_tail_progress/)
+adds four exact standard-library checkers and independently reviewed
+ordinary proofs. Its finite catalogue and 11,256 prefix-boundary cases
+are explicit proof certificates; other controls test identities at their
+declared finite scopes. All 327 previously manifested source hashes are
+preserved. No older research artifact or historical formal count changes.
 
 ## Build
 

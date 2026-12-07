@@ -1,0 +1,306 @@
+\subsection{Quantitative comparison of finite initial segments}
+
+Fix a compact interval \(K=[\mu_-,\mu_+]\subset(\log_2 3,\infty)\).
+We use the real offset and perpetuity notation of the preceding subsection:
+\[
+ F_m=2^{-s}B_m,\qquad
+ G_m=\sum_{j=1}^m3^{j-1}2^{-S_j},\qquad
+ F_\mu=\sum_{j\ge1}3^{j-1}2^{-(A_1+\cdots+A_j)},
+\]
+where the \(A_i\) are independent positive geometric variables of mean
+\(\mu\). Reversal preserves the uniform composition law, so \(F_m\)
+and \(G_m\) have the same distribution. Put
+\(\phi_\mu(\tau)=\mathbb E\exp(2\pi i\tau F_\mu)\).
+
+\begin{lemma}[A finite-sampling comparison]
+\label{realoffset:prefix}
+There are constants \(c_K,C_K>0\) such that, whenever \(s/m\in K\)
+and \(1\le J\le c_Km\), the first \(J\) parts of a uniform positive
+composition of \(s\) into \(m\) parts satisfy
+\[
+ d_{\mathrm{TV}}\bigl((a_1,\ldots,a_J),
+       \operatorname{Geom}(s/m)^J\bigr)
+ \le C_K\frac{J^2}{m}+e^{-J}.
+\]
+\end{lemma}
+
+\begin{proof}
+A composition is a uniform choice of \(m-1\) separator positions
+among \(M=s-1\) positions. Sampling the first \(T\) position labels
+without replacement can be coupled with sampling with replacement,
+with failure probability at most \(T(T-1)/(2M)\): before the first
+collision the two samples can agree. Their separator indicators in
+the second sample are independent Bernoulli variables with parameter
+\(p'=(m-1)/(s-1)\).
+
+Set \(p=m/s\). Since
+\[
+ |p'-p|=\frac{s-m}{s(s-1)}=O_K(m^{-1}),
+\]
+these \(T\) indicators can further be coupled with independent
+Bernoulli variables of parameter \(p\), with failure probability
+at most \(T|p'-p|\). Choose \(T=\lceil4\mu_+J\rceil\), taking
+\(c_K\) small enough that \(T\le M\). Exponential Markov gives
+\[
+ \Pr(\operatorname{Bin}(T,p)<J)
+ \le2^J(1-p/2)^T\le2^Je^{-pT/2}\le e^{-J}.
+\]
+If the couplings succeed and at least \(J\) successes occur, the first
+\(J\) gaps agree. Their Bernoulli-sample law is
+\(\operatorname{Geom}(s/m)^J\). Summing the failure bounds proves
+the assertion.
+\end{proof}
+
+The exact counting formula behind the limiting comparison is
+\[
+ \Pr(a_1=b_1,\ldots,a_J=b_J)
+ =\frac{\binom{s-B-1}{m-J-1}}{\binom{s-1}{m-1}},
+ \qquad B=b_1+\cdots+b_J,
+\]
+with the probability zero for incompatible parts. For fixed positive
+\(b_1,\ldots,b_J\), as \(s/m\to\mu\) its factorial ratio tends to
+\(\mu^{-J}(1-\mu^{-1})^{B-J}\).
+
+\subsection{The real characteristic profile}
+
+\begin{theorem}[Uniform real-offset approximation]
+\label{realoffset:profile}
+For every fixed \(T<\infty\), uniformly over \(s/m\in K\) and
+\(|\tau|\le T\),
+\begin{equation}
+ \left|\mathbb E_{m,s}e^{2\pi i\tau F_m}
+             -\phi_{s/m}(\tau)\right|
+ \le C_{K,T}\frac{\log^2(m+1)}m.
+ \label{realoffset:profile-rate}
+\end{equation}
+The law of \(F_\mu\) is weakly continuous in \(\mu\in K\), and
+\(\phi_\mu\) is uniformly H\"older continuous in \(\tau\), with
+the exponent \(\theta\) from Lemma~\ref{realoffset:moment}.
+In particular, if \(s_m/m\to\mu>\log_2 3\), then
+\(F_m\) converges in distribution to \(F_\mu\).
+\end{theorem}
+
+\begin{proof}
+Use \(G_m\), which has the same law as \(F_m\). Truncate it and
+the independent series defining \(F_{s/m}\) after \(J\) terms.
+The inequality
+\[
+ |e^{2\pi ix}-e^{2\pi iy}|\le C_\theta|x-y|^\theta
+\]
+and Lemma~\ref{realoffset:tail} bound each truncation error by
+\(C_{K,T}\rho^J\), for a fixed \(\rho<1\). The two truncated
+sums have characteristic functions differing by at most twice the
+bound in Lemma~\ref{realoffset:prefix}. Choose
+\(J=\lceil C_K\log(m+1)\rceil\), with \(C_K\) large enough
+that \(e^{-J}\) and \(\rho^J\) are at most \(1/m\).
+The permitted range for \(J\) holds for all sufficiently large \(m\);
+enlarging the final constant covers the remaining cases. This proves
+\eqref{realoffset:profile-rate}.
+
+Every fixed finite vector of geometric variables depends continuously
+in distribution on its mean. The uniform tail bound transfers that
+continuity to \(F_\mu\). The same exponential inequality and the
+uniform fractional moment prove the asserted H\"older estimate.
+These statements and \eqref{realoffset:profile-rate} imply the final
+convergence assertion.
+\end{proof}
+
+\subsection{Non-atomicity and the exact moment boundary}
+
+Random affine recursions and perpetuities are classical background
+\citep{vervaat1979,diaconisfreedman1999}. The following elementary
+arguments give the properties needed here for this particular recursion;
+no general tail asymptotic or literature-priority assertion is used.
+
+\begin{proposition}[The real limiting law has no atoms]
+\label{realoffset:nonatomic}
+The positive, almost surely finite variable \(F_\mu\) satisfies
+\[
+ F_\mu\overset d=2^{-A}(1+3F_\mu'),
+\]
+where \(A\) has the positive geometric law of mean \(\mu\), and
+\(F_\mu'\) is an independent copy. Its law is non-atomic.
+\end{proposition}
+
+\begin{proof}
+Separating the first term of the series gives the recursion. If the
+law had any atom, its maximal atom mass \(M>0\) would be attained:
+only finitely many atoms can have mass at least half its positive
+supremum. Let \(x>0\) be an atom of mass \(M\). The recursion gives
+\[
+ M=\sum_{a\ge1}\Pr(A=a)
+       \Pr\left(F_\mu'=\frac{2^ax-1}{3}\right)\le M.
+\]
+Every weight is positive. Equality forces all the infinitely many
+distinct preimages \((2^ax-1)/3\) to have mass \(M\), which is
+impossible.
+\end{proof}
+
+\begin{proposition}[Exact positive-moment criterion]
+\label{realoffset:moment-threshold}
+For \(t>0\), put
+\[
+ R_\mu(t)=\mathbb E(3\,2^{-A})^t
+         =\frac{3^t}{1+\mu(2^t-1)}.
+\]
+Then
+\[
+ \mathbb EF_\mu^t<\infty\quad\Longleftrightarrow\quad R_\mu(t)<1.
+\]
+In particular,
+\[
+ \mathbb EF_\mu=
+ \begin{cases}
+  1/(\mu-2),&\mu>2,\\
+  +\infty,&\log_2 3<\mu\le2.
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+If \(0<t\le1\), subadditivity bounds the moment by
+\(3^{-t}\sum_{j\ge1}R_\mu(t)^j\). If \(t\ge1\), Minkowski's
+inequality bounds its \(L^t\) norm by
+\(3^{-1}\sum_{j\ge1}R_\mu(t)^{j/t}\). Both sums converge when
+\(R_\mu(t)<1\). Conversely, if the positive moment is finite,
+strict positivity in the recursion gives
+\[
+ \mathbb EF_\mu^t>
+ \mathbb E(3\,2^{-A}F_\mu')^t
+ =R_\mu(t)\,\mathbb EF_\mu^t,
+\]
+so \(R_\mu(t)<1\). Finally,
+\(\mathbb E2^{-A}=1/(\mu+1)\); summing the nonnegative expectations
+of the defining series proves the displayed first-moment formula.
+\end{proof}
+
+Thus mean two is a genuine first-moment boundary: \(F_2\) is finite
+almost surely and has infinite mean. No absolute continuity or
+pointwise decay of \(\phi_\mu(\tau)\) at large real frequencies
+is claimed.
+
+\subsection{Deep primitive characters retain the real profile}
+
+\begin{proposition}[A structured resonance profile]
+\label{realoffset:resonance}
+Interpret \(F_m\) modulo \(3^k\). For any integer \(\ell\) with
+\(3\nmid\ell\), the primitive frequency
+\(\xi=2^s\ell\pmod{3^k}\) satisfies the exact identity
+\begin{equation}
+ \exp\left(\frac{2\pi i\xi[F_m]_{3^k}}{3^k}\right)
+ =\exp\left(\frac{2\pi i\ell B_m}{3^k}\right)
+ =e^{2\pi i\tau_{m,s,k,\ell}F_m},
+ \qquad \tau_{m,s,k,\ell}=\ell\frac{2^s}{3^k}.
+ \label{realoffset:character-identity}
+\end{equation}
+Suppose \(h_m=2^{s_m}/3^{k_m}\to0\), with \(s_m/m\in K\).
+For every \(|\tau|\le T\), choose \(3\nmid\ell_m\) such that
+\(|\ell_mh_m-\tau|\le2h_m\). Then
+\[
+ \mathbb E\exp\left(\frac{2\pi i\xi_m[F_m]_{3^{k_m}}}{3^{k_m}}\right)
+ =\phi_{s_m/m}(\tau)
+ +O_{K,T}\left(\frac{\log^2(m+1)}m+h_m^\theta\right).
+\]
+\end{proposition}
+
+\begin{proof}
+The modular inverse of \(2^s\) cancels against the frequency, giving
+\eqref{realoffset:character-identity}. This is an equality of characters,
+not an identification of real and \(3\)-adic limits. Round \(\tau/h_m\)
+to an integer and, if necessary, change it by one to avoid a multiple of
+three. Theorem~\ref{realoffset:profile} and its H\"older estimate give
+the conclusion. The approximating frequencies lie in a bounded real
+\(\tau\)-range for all sufficiently large \(m\).
+\end{proof}
+
+\subsection{An exact resonance of the residual source}
+
+Let
+\[
+ L=L_r=2\cdot3^r+1,\qquad
+ H_r=(3^{L+2}+c_r)/64,\qquad b=v_2(H_r),\qquad y_0=H_r/2^b,
+\]
+and put \(m=\lfloor17L/8\rfloor\), \(k=L+m+2\).
+For a uniform positive composition of \(s\) into \(m\) parts, define
+the positive real affine endpoint
+\[
+ Y_{r,m,s}=\frac{3^my_0+B_m}{2^s}.
+\]
+This is a dyadic rational and can be reduced modulo \(3^k\), but it
+need not be an integer-admissible endpoint.
+
+\begin{theorem}[Residual-source resonance]
+\label{realoffset:residual-resonance}
+Restrict to totals \(s\le4L\) with \(s/m\in K\), and put
+\[
+ h_r=\frac{2^{s+b+6}}{3^k},\qquad
+ \Gamma_r=\frac{3^m}{2^s}.
+\]
+Then \(h_r\to0\) and \(\Gamma_r\to0\) uniformly over these totals.
+For \(|\tau|\le T\), choose \(3\nmid\ell_r\) with
+\(|\ell_rh_r-\tau|\le2h_r\), and set
+\(\xi_r=2^{s+b+6}\ell_r\pmod{3^k}\). As \(r\to\infty\),
+\begin{equation}
+ \mathbb E\exp\left(\frac{2\pi i\xi_r[Y_{r,m,s}]_{3^k}}{3^k}\right)
+ =\phi_{s/m}(\tau)
+ +O_{K,T}\left(
+    \frac{\log^2(m+1)}m+h_r^\theta+\Gamma_r\right).
+ \label{realoffset:source-profile}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The constant-run estimate of Lemma~\ref{p173effrun:run}, applied to
+the initial even run when it is nonempty, gives \(b=O(r)\).
+Since \(m\ge17L/8-1\),
+\[
+ h_r\le\frac{2^{b+6}}3
+       \left(\frac{2^{32}}{3^{25}}\right)^{L/8}\longrightarrow0.
+\]
+Here \(2^{32}<3^{25}\) and \(r=o(L)\). Also
+\(\Gamma_r\le(3/2^{\mu_-})^m\to0\).
+
+Write \(\tau_r=\ell_rh_r\). The source formula gives, exactly,
+\begin{align*}
+ \exp\left(\frac{2\pi i\xi_r[Y_{r,m,s}]_{3^k}}{3^k}\right)
+ &=\exp\left(
+ \frac{2\pi i\ell_r(3^{L+2+m}+c_r3^m+2^{b+6}B_m)}{3^k}
+ \right)\\
+ &=\exp\left(\frac{2\pi ic_r\ell_r}{3^{L+2}}\right)
+        e^{2\pi i\tau_rF_m}\\
+ &=\exp\left(\frac{2\pi ic_r\tau_r\Gamma_r}{2^{b+6}}\right)
+        e^{2\pi i\tau_rF_m}.
+\end{align*}
+The leading source power contributes the integer \(\ell_r\) and
+cancels from the character. The remaining source phase differs from
+one by \(O_T(\Gamma_r)\), because \(c_r\in\{13,29\}\) and
+\(\tau_r\) is bounded for large \(r\). Apply
+Theorem~\ref{realoffset:profile} and its H\"older estimate to obtain
+\eqref{realoffset:source-profile}.
+\end{proof}
+
+For \(\tau=0\), these primitive coefficients tend to one. General
+\(\tau\) identifies the real fluctuation profile at frequencies
+adapted to the exact source formula. The dyadic admissibility filter
+still selects at most one composition; this averaged profile does not
+control that selected composition or prove residual descent.
+
+\subsection{A mean-free support bound at the same depth}
+
+Any law on positive \(m\)-part compositions with total at most \(4L\)
+has support size at most \(\binom{4L}{m}\le2^{4L}\). This remains
+a support bound after mapping to offsets or affine endpoints modulo
+\(3^k\), even when the total varies. At \(k=L+m+2\), with
+\(j=\lfloor L/2\rfloor\), the support argument of
+Proposition~\ref{passage:tv-obstruction} gives distance at least
+\[
+ 1-\frac{2^{4L}}{3^{k-j}}
+ \ge1-\frac13\left(\frac{2^{32}}{3^{21}}\right)^{L/8}
+ \longrightarrow1
+\]
+from smoothing uniformly within cosets of \(3^j\mathbb Z/3^k\mathbb Z\).
+Indeed \(k-j\ge21L/8+1\) and \(2^{32}<3^{21}\).
+This bound applies to every mean, while the supercritical real profile
+gives more detailed information about the surviving resonances.
+
+\source{research_directions/source-conditioned-offsets/REAL_RESONANCE_PROFILE.md}

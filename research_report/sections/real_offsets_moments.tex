@@ -1,0 +1,122 @@
+% Appendix fragment.  The parent supplies a section heading and may
+% append the companion real_profile_appendix.tex after this material.
+
+\subsection{Uniform fractional moments of real offsets}
+
+Here offsets are positive real dyadic numbers, not their residue
+classes.  For $a\in\mathcal C_{m,u}$, reversal preserves the
+uniform composition law and identifies the law of $F_m$ with
+\[
+ G_m=\sum_{j=1}^m3^{j-1}2^{-S_j},\qquad
+ S_j=a_1+\cdots+a_j.
+\]
+For independent positive geometric variables $A_i$ of mean $\mu$,
+write $T_j=A_1+\cdots+A_j$ and define
+\[
+ F_\mu=\sum_{j=1}^{\infty}3^{j-1}2^{-T_j}.
+\]
+The next lemma also proves that this infinite sum is finite.
+
+\begin{lemma}[Uniform real fractional moments]
+\label{realoffset:moment}
+Fix a compact interval $K\subset(\log_2 3,\infty)$.
+There exist $\theta\in(0,1)$ and $C_K<\infty$ such that
+\[
+ \mathbb E_{\mathcal C_{m,u}}F_m^\theta\le C_K
+ \quad(u/m\in K),\qquad
+ \mathbb EF_\mu^\theta\le C_K\quad(\mu\in K).
+\]
+The infinite sum defining $F_\mu$ converges almost surely.
+\end{lemma}
+\begin{proof}
+For a positive geometric variable of mean $\mu$, put
+\[
+ b_\mu(\theta)=\mathbb E2^{-\theta A_1}
+ =\frac{2^{-\theta}}{\mu-(\mu-1)2^{-\theta}},\qquad
+ r_\mu(\theta)=3^\theta b_\mu(\theta).
+\]
+At zero $r_\mu(0)=1$, and
+\[
+ \left.\frac{d}{d\theta}\log r_\mu(\theta)\right|_{\theta=0}
+ =\log3-\mu\log2<0
+\]
+uniformly on $K$.  Choose a sufficiently small fixed $\theta>0$
+such that $r_\mu(\theta)\le r_0<1$ for all $\mu\in K$.
+Subadditivity of $x^\theta$ bounds the independent infinite-sum
+moment by $3^{-\theta}\sum_{j\ge1}r_0^j$.  Monotone
+convergence gives a finite moment and almost-sure convergence.
+
+For the fixed-total law take $\mu=u/m$ and condition the
+independent variables on $T_m=u$.  This gives exactly
+$\mathcal C_{m,u}$.  The negative-binomial formula and Stirling's
+bounds give, uniformly on $K$,
+\begin{equation}
+ \Pr_\mu(T_m=u)\ge c_Km^{-1/2},\qquad
+ \sup_v\Pr_\mu(T_l=v)\le C_Kl^{-1/2}\quad(l\ge1).
+ \label{realoffset:local-masses}
+\end{equation}
+Indeed the mass is
+$\binom{v-1}{l-1}\mu^{-l}(1-\mu^{-1})^{v-l}$.
+The ratio of consecutive masses is
+$(1-\mu^{-1})v/(v-l+1)$, so a mode lies at
+$v=\mu l+O_K(1)$.  Stirling's inequalities at the mean and
+at a mode give \eqref{realoffset:local-masses}; bounded $l$
+are absorbed in the constants.
+
+For any nonnegative function $X$ of the first $j<m$ letters,
+independence of the remaining letters gives
+\begin{equation}
+ \mathbb E_\mu(X\mid T_m=u)
+ \le\frac{\sup_v\Pr_\mu(T_{m-j}=v)}{\Pr_\mu(T_m=u)}
+       \mathbb E_\mu X
+ \le C_K\sqrt{\frac m{m-j}}\,\mathbb E_\mu X.
+ \label{realoffset:prefix-ratio}
+\end{equation}
+For all $j\le m$, the cruder factor $C_K\sqrt m$ is valid.
+Subadditivity and \eqref{realoffset:prefix-ratio}, split at
+$j=m/2$, yield
+\[
+ \mathbb E(G_m^\theta\mid T_m=u)
+ \le C_K\sum_{j\le m/2}r_0^j
+      +C_K\sqrt m\sum_{j>m/2}r_0^j\le C_K.
+\]
+Reversal gives the desired bound for $F_m$.  The split removes
+the square-root loss that would result from conditioning the
+whole sum at once.
+\end{proof}
+
+\begin{lemma}[Uniform tails after truncation]
+\label{realoffset:tail}
+With $\theta$ as in Lemma~\ref{realoffset:moment}, there is a
+number $\rho\in(0,1)$ such that, uniformly for $u/m\in K$,
+$0\le J\le m$, and $\mu\in K$,
+\begin{align*}
+ \mathbb E_{\mathcal C_{m,u}}
+ \left(\sum_{j=J+1}^m3^{j-1}2^{-S_j}\right)^\theta
+ &\le C_K\rho^J,\\
+ \mathbb E
+ \left(\sum_{j>J}3^{j-1}2^{-T_j}\right)^\theta
+ &\le C_K\rho^J.
+\end{align*}
+Consequently the probability that either displayed tail exceeds
+$R>0$ is at most $C_K\rho^JR^{-\theta}$; in particular
+$\Pr_{\mathcal C_{m,u}}(F_m\ge R)\le C_KR^{-\theta}$.
+\end{lemma}
+\begin{proof}
+For the independent sum, subadditivity gives a constant multiple
+of $r_0^J$.  For the conditional sum, the preceding termwise
+bounds give
+\[
+ C_K\sum_{J<j\le m/2}r_0^j
+ +C_K\sqrt m\sum_{j>\max\{J,m/2\}}r_0^j.
+\]
+Take $\rho=\sqrt{r_0}$.  If $J\le m/2$, the second term is
+at most $C_K\sqrt m\,r_0^{m/2}\le C_Kr_0^{m/4}
+\le C_K\rho^J$.  If $J>m/2$, it is at most
+$C_K\sqrt{2J}\,r_0^J\le C_K\rho^J$.
+The first term is at most $C_Kr_0^J$ in both cases.
+Markov's inequality proves the probability bounds, using reversal
+for the final assertion.
+\end{proof}
+
+\source{research_directions/source-conditioned-offsets/PARTIAL_SOURCE_CONDITIONING.md}

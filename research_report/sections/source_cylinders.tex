@@ -1,0 +1,97 @@
+\section{Source cylinders and the distribution of integer representatives}
+\label{sourcecyl:section}
+
+The full source filter of Proposition~\ref{passage:source-filter}
+selects at most one word.  Retaining only part of that arithmetic
+information leaves an ensemble whose law can be determined exactly.
+This section identifies that law and transfers the offset estimates
+to the ordinary size of the corresponding integer sources.  It also
+shows where the remaining division budget prevents deeper cancellation.
+The real limiting offset law supplies a positive description of those
+resonances.  None of these averaged statements identifies the actual
+completion selected by every digit of a prescribed source.
+
+\input{sections/source_cylinders_core}
+\input{sections/source_logarithmic_precision}
+\input{sections/source_equidistribution}
+\input{sections/exact_source_descent}
+
+\subsection{Real offset profiles and integer endpoint windows}
+
+The same exact factorization has a real interpretation.  For independent
+positive geometric variables $A_i$ of mean $\mu>\kappa$, define
+\[
+ F_\mu=\sum_{j\ge1}3^{j-1}2^{-(A_1+\cdots+A_j)},\qquad
+ \phi_\mu(\tau)=\mathbb E e^{2\pi i\tau F_\mu}.
+\]
+Appendix~\ref{realoffset:appendix} proves almost-sure convergence and
+uniform positive fractional moments.  If the adjusted cylinder mean
+$u/m$ lies in a fixed compact interval $K\subset(\kappa,\infty)$,
+Theorem~\ref{realoffset:profile} and the exact translation give
+\begin{equation}
+ \mathbb E\bigl[e^{2\pi i\tau(F_n-\Delta)}\mid E_h(z)\bigr]
+ =\phi_{u/m}(\tau)
+  +O_{K,T}\!\left(\frac{\log^2(m+1)}m\right),
+ \qquad |\tau|\le T.
+ \label{sourcecyl:real-profile}
+\end{equation}
+There is again no cost from the probability of the cylinder.
+
+This limiting law has no atoms and satisfies the random affine recursion
+$F_\mu\overset d=2^{-A}(1+3F_\mu')$, with an independent copy on the
+right.  It is finite almost surely, but its mean is infinite when
+$\kappa<\mu\le2$.  The exact positive-moment criterion and its short
+proof appear in Proposition~\ref{realoffset:moment-threshold}.
+This is a concrete instance of classical random affine recursion theory
+\citep{vervaat1979,diaconisfreedman1999}; all properties used here are
+proved in the appendix.
+
+At a deeper modulus, a primitive frequency can cancel the dyadic
+denominator and expose this real law.  For example,
+\[
+ \chi_{k,2^u\ell}(F_m)
+ =\exp\!\left(2\pi i\ell\frac{2^u}{3^k}F_m\right).
+\]
+Proposition~\ref{realoffset:resonance} gives a quantitative profile
+as the real frequency varies.  Theorem~\ref{realoffset:residual-resonance}
+specializes it to $k=L_r+m+2$: an explicit frequency cancels the leading
+power of three in the residual source exactly.  Deep uniformization
+therefore fails, while a structured real profile remains available.
+\source{research_directions/source-conditioned-offsets/REAL_RESONANCE_PROFILE.md}
+
+For a different useful class of tests, Subsection~\ref{sourceinterval:subsection}
+uses Fourier summation to control modular progressions containing as
+many as $3^{(1-\varepsilon)k}$ residues.  Applied after a partial source
+filter, this bounds the joint event that a formal endpoint is an integer
+in a sufficiently short integer interval.  Integrality is essential:
+the modular image of a real interval of dyadic rationals is not an
+interval of the same cardinality.  This provides a source-dependent
+class of bad-event tests, while the bound still falls short of excluding
+one surviving integer word.
+\source{research_directions/source-conditioned-offsets/INTERVAL_NONCONCENTRATION.md}
+
+\subsection{The arithmetic precision still needed}
+
+The new results retain source information, including exponentially rare
+dyadic cylinders, and control the ordinary size of exact integer source
+representatives.  Their distinction from a pointwise certificate is
+quantitative.  If a remaining fiber has size
+\[
+ M_0=\binom{u-1}{m-1},
+\]
+a probability bound $C_A m^{-A}$ gives only the count bound
+$C_A M_0m^{-A}$.  On a compact mean interval inside $(1,\infty)$,
+$M_0$ is exponential in $m$.  No fixed choice of $A$ makes this upper
+bound smaller than one as $m$ grows.  Choosing $A$ with $m$ would require
+control of the corresponding constants, which the present argument
+does not supply.
+
+The next decisive statement must therefore use more arithmetic than
+an averaged source distribution: for example, an incompatibility between
+the exact residual source and all words of deficient cumulative
+valuation, or a source-dependent estimate with sufficient precision
+to eliminate the final word.  The explicit cylinder law, source
+coordinates, and real resonance profile specify the objects available
+for that task.  Actual path guards and the original descent target
+remain part of its hypotheses.
+\source{research_directions/source-conditioned-offsets/README.md}

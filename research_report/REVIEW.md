@@ -1,3 +1,54 @@
+# Review: source-conditioned offsets and integer representatives
+
+Date: 7 December 2026. Base: main after merged PR #10,
+`e46fe75db528d572a436bb15ef6d7ce01d91e9d9`.
+The supporting source commit is recorded in main.tex and source_manifest.json.
+
+The revision proves the exact composition law left by a partial dyadic
+source filter, its offset translation and rational restart, conditional
+Fourier bounds, and the stronger full-conductor theorem for logarithmic
+source precision. An exact modular/real phase identity transfers the
+estimates to circular interval equidistribution of least positive integer
+source representatives. General source cylinders give a wrapped coordinate;
+logarithmic precision also retains the unwrapped statement.
+
+A separate elementary counting corollary gives exponential ensemble descent,
+including after a small linear amount of source precision. Its proof does
+not use Fourier analysis, and it compares the endpoint with its assigned
+least source rather than the original residual target.
+
+The supporting real analysis proves uniform fractional moments, exponential
+truncation tails, a quantitative limiting perpetuity law, non-atomicity and
+the exact positive-moment criterion. Deep ternary resonances have an explicit
+real profile, including a residual-source specialization. Modular progression
+bounds give joint integer-admissibility and endpoint-window estimates.
+
+Independent assistant proof passes reviewed each component and its transfer
+to the manuscript. Particular checks include the strict censoring boundary,
+terminal oddness bit, modular division by three, logarithmic pair erasure,
+fixed damping constants, conditional normalization, real moment tails and
+integer-versus-real endpoint windows. The root reviewed the integrated
+arguments and ran all three exact finite drivers. Review records and
+precise finite counts are in the new component. This is ordinary mathematical
+review, not external peer review, a literature-priority claim or a new Lean
+formalization.
+
+The main text introduces the source coordinates and states the distributional
+consequences; longer real and discrepancy proofs are in the final appendix.
+The conclusion identifies the remaining count precision needed to exclude
+one prescribed source. Arbitrary fixed inverse-power discrepancy does not
+supply that precision on an exponential-size composition ensemble. Neither
+actual all-index residual descent nor universal coverage is claimed.
+
+All 435 earlier frozen research-source hashes and 188 historical formal
+artifact hashes are preserved. Earlier labeled statements are retained.
+The new component is frozen before the report links are pinned. The actual
+build, reference audit, PDF inspection and preservation results are recorded
+in report_validation.json. Historical research and Lean suites were not
+replayed in this continuation.
+
+---
+
 # Review: conditioned Syracuse offsets and source restrictions
 
 Date: 7 December 2026. Base: main after PR #9.

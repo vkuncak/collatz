@@ -1,0 +1,274 @@
+% Main-section fragment.  The parent supplies the section heading,
+% label sourcecyl:section, introduction, and concluding limits.
+% Dependencies: passage:source-filter, passage:all-conductors,
+% passage:atoms, and realoffset:moment.
+
+\subsection{An exact suffix law after prescribing source bits}
+
+Let $z$ be a positive odd integer, with actual Syracuse data
+\[
+ z_0=z,\qquad \alpha_i=v_2(3z_{i-1}+1),\qquad
+ z_i=\frac{3z_{i-1}+1}{2^{\alpha_i}},\qquad
+ T_j=\sum_{i=1}^j\alpha_i,\quad T_0=0.
+\]
+For a formal word $a\in\mathcal C_{n,s}$ retain the notation
+$S_j,B_j,F_j$ of Section~\ref{passage:section}, with $B_0=0$.
+Proposition~\ref{passage:source-filter} assigns to it the unique
+exact-source residue
+\[
+ r_{n,s}(a)\equiv3^{-n}(2^s-B_n(a))\pmod{2^{s+1}}.
+\]
+For $1\le h\le s$ retain only the first $h$ source bits:
+\begin{equation}
+ E_h(z)=\{a:r_{n,s}(a)\equiv z\pmod{2^h}\}
+       =\{a:3^nz+B_n(a)\equiv0\pmod{2^h}\}.
+ \label{sourcecyl:filter}
+\end{equation}
+The equality uses $h\le s$.  Define
+\begin{equation}
+ p=\max\{j:T_j<h\},\qquad c=h-T_p,\qquad
+ m=n-p,\qquad u=s-h+1.
+ \label{sourcecyl:cut}
+\end{equation}
+The strict inequality $T_p<h$ matters: the next valuation is
+known only to be at least $c$, and a checkpoint exactly at time $h$
+lies outside the prescribed parity inputs.
+
+\begin{theorem}[Exact partial-source factorization]
+\label{sourcecyl:factorization}
+The event $E_h(z)$ is empty if $p\ge n$ or $u<m$.
+Otherwise it consists exactly of the words
+\begin{equation}
+ a=(\alpha_1,\ldots,\alpha_p,
+        b_1+c-1,b_2,\ldots,b_m),\qquad
+ b\in\mathcal C_{m,u}.
+ \label{sourcecyl:form}
+\end{equation}
+Consequently the adjusted suffix $b$, conditional on $E_h(z)$,
+is uniform on $\mathcal C_{m,u}$, and
+\begin{equation}
+ \Pr_{\mathcal C_{n,s}}(E_h(z))
+ =\frac{\binom{s-h}{m-1}}{\binom{s-1}{n-1}}.
+ \label{sourcecyl:mass}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose \eqref{sourcecyl:filter} holds.  For any formal checkpoint
+$S_j<h$, necessarily $j<n$, and the final numerator satisfies
+\[
+ 3^nz+B_n\equiv
+ 3^{n-j}(3^jz+B_j)+3^{n-j-1}2^{S_j}
+ \pmod{2^{S_j+1}}.
+\]
+All later terms have exponent at least $S_j+1$.  Therefore
+$v_2(3^jz+B_j)=S_j$.  Induction using
+$B_j=3B_{j-1}+2^{S_{j-1}}$ identifies all these completed
+valuations with the actual $\alpha_i$.
+
+Let $j$ be the last formal checkpoint with $S_j<h$; it exists
+because $S_0=0<h\le S_n$.  The later offset terms now vanish
+modulo $2^h$, so the same expansion gives
+$2^{h-S_j}\mid3z_j+1$.  Thus the next actual checkpoint is not
+before $h$, proving $j=p$ and $a_{p+1}\ge c$.
+Conversely, these prefix equalities and this last inequality make
+the final numerator divisible by $2^h$, by the same expansion.
+Subtracting $c-1$ from the first remaining part leaves the positive
+total $s-T_p-(c-1)=u$.  This proves the bijection, the empty cases,
+and the count in \eqref{sourcecyl:mass}.
+\end{proof}
+
+\begin{proposition}[Offset translation and rational restart]
+\label{sourcecyl:translation}
+Suppose the fiber is nonempty, and let $B_p$ be the numerator of
+its fixed actual prefix.  Under \eqref{sourcecyl:form}, put
+\begin{equation}
+ \Delta=3^{m-1}2^{-s}
+       \bigl(3B_p+2^{T_p}-2^{h-1}\bigr).
+ \label{sourcecyl:delta}
+\end{equation}
+Then the exact equality of dyadic rationals
+\begin{equation}
+ F_n(a)=F_m(b)+\Delta
+ \label{sourcecyl:translated}
+\end{equation}
+holds.  In particular, $\Delta\in3^{m-1}\mathbb Z[1/2]$.
+If $c$ is odd then $\Delta\in3^m\mathbb Z[1/2]$; if $c$ is
+even then $v_3(\Delta)=m-1$.
+
+There is also an exact rational restart:
+\begin{equation}
+ \zeta=\frac{2^{1-c}(3z_p+1)-1}{3},\qquad
+ \operatorname{Aff}_a(z)=\operatorname{Aff}_b(\zeta),
+ \label{sourcecyl:restart}
+\end{equation}
+where $\operatorname{Aff}_a(z)=3^n2^{-s}z+F_n(a)$.
+The number $\zeta$ is positive, is odd as a $2$-adic rational,
+and has denominator at most three.  It is an ordinary odd
+integer exactly when $c$ is odd.
+\end{proposition}
+\begin{proof}
+Write $t=s-T_p=u+c-1$.  Affine composition gives
+\[
+ F_n=3^m2^{-t}F_p+F_m(a_{p+1},\ldots,a_n).
+\]
+Increasing the first suffix part by $c-1$ changes only its first
+forward-offset term.  Hence
+\[
+ F_m(a_{p+1},\ldots,a_n)
+ =F_m(b)+3^{m-1}2^{-u}(2^{1-c}-1).
+\]
+Substituting $F_p=2^{-T_p}B_p$ yields
+\eqref{sourcecyl:delta}--\eqref{sourcecyl:translated}.
+Modulo three the bracket in \eqref{sourcecyl:delta} is
+$2^{T_p}(1-2^{c-1})$, proving the phase distinction.
+
+For the restart, $3\zeta+1=2^{1-c}(3z_p+1)$ makes the first
+adjusted step equal to the original censored step; later steps
+are identical.  The quantity $2^{1-c}(3z_p+1)$ is a positive
+even integer, since $\alpha_{p+1}\ge c$.  Modulo three it is
+$(-1)^{c-1}$, proving all the claims about $\zeta$.
+\end{proof}
+
+\subsection{Fourier depth that survives the source filter}
+
+\begin{corollary}[Uniform decay after a partial source filter]
+\label{sourcecyl:fourier}
+Fix a compact interval $K\subset(\kappa,\infty)$.  Suppose
+$E_h(z)$ is nonempty and its adjusted mean $u/m$ belongs to $K$.
+For every $A>0$, uniformly in $n,s,h,z$, one has
+\begin{equation}
+ \left|\mathbb E\bigl[\chi_{k,\xi}(F_n)\mid E_h(z)\bigr]\right|
+ \le C_{A,K}k^{-A}
+ \qquad(1\le k\le m,\ 3\nmid\xi).
+ \label{sourcecyl:fourier-bound}
+\end{equation}
+In the same range,
+\[
+ \sup_{x\bmod3^k}
+ \Pr([F_n]_{3^k}=x\mid E_h(z))\ll_{A,K}k^{-A}.
+\]
+For every fixed $D\ge0$, any set of at most $k^D$ residues has
+conditional probability $O_{A,D,K}(k^{-A})$ for every $A>0$.
+The same statements hold for the formal endpoint
+$\operatorname{Aff}_a(z)$.
+\end{corollary}
+\begin{proof}
+The adjusted suffix has exactly the uniform composition law.
+Apply Corollaries~\ref{passage:all-conductors}
+and~\ref{passage:atoms}.  Translation by $\Delta$ changes a
+Fourier coefficient only by a unit-modulus factor and permutes
+residues.  The endpoint is another fixed dyadic translation.
+No division by the probability in \eqref{sourcecyl:mass} occurs.
+\end{proof}
+
+The conditional law agrees with the suffix law modulo $3^{m-1}$;
+at conductor $3^m$ it may be translated.  Thus censoring costs
+no extra digit in Fourier magnitudes or concentration.  The
+probability of the source cylinder may be exponentially small.
+
+\begin{corollary}[A uniform linear amount of source information]
+\label{sourcecyl:linear}
+Fix $[\mu_-,\mu_+]\subset(\kappa,\infty)$ and
+\[
+ 0\le\delta<\min\{1,\mu_- -\kappa\}.
+\]
+If $s/n\in[\mu_-,\mu_+]$ and $h-1\le\delta n$, then every
+odd source cylinder $E_h(z)$ is nonempty.  Uniformly over these
+cylinders, all conclusions of Corollary~\ref{sourcecyl:fourier}
+hold for
+\[
+ 1\le k\le\lfloor(1-\delta)n\rfloor,
+\]
+with constants depending only on the displayed fixed parameters
+and the requested exponent.
+\end{corollary}
+\begin{proof}
+Positive valuations give $p\le T_p\le h-1\le\delta n$, so
+\[
+ m\ge(1-\delta)n,\qquad
+ u\ge(\mu_- -\delta)n>\kappa n>n\ge m.
+\]
+Thus every fiber is nonempty.  Also $h\le n\le s$, and
+\[
+ \mu_- -\delta\le\frac um\le\frac{\mu_+}{1-\delta}.
+\]
+This fixed interval lies strictly above $\kappa$, so the preceding
+corollary applies.
+\end{proof}
+
+\subsection{The remaining division total limits deeper conductors}
+
+\begin{proposition}[An explicit high-conductor obstruction]
+\label{sourcecyl:barrier}
+For each compact $K\subset(\kappa,\infty)$ there are
+$\theta\in(0,1)$ and $C_K<\infty$ such that, whenever
+$u/m\in K$, every $k\ge1$ satisfies
+\begin{equation}
+ \left|\mathbb E_{\mathcal C_{m,u}}
+       \chi_{k,2^u}(F_m)\right|
+ \ge1-C_K\left(\frac{2^u}{3^k}\right)^\theta.
+ \label{sourcecyl:barrier-bound}
+\end{equation}
+The frequency $2^u\bmod3^k$ is primitive.  The same lower bound
+holds for the magnitude of the conditional full-offset coefficient
+under the partial filter with adjusted parameters $(m,u)$.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{realoffset:moment} gives
+$\mathbb E_{\mathcal C_{m,u}}F_m^\theta\le C_K$ for the
+positive real offset.  Cancellation of the modular dyadic
+denominator gives the exact identity
+\[
+ \chi_{k,2^u}(F_m)
+ =\exp\!\left(2\pi i\frac{B_m}{3^k}\right)
+ =\exp\!\left(2\pi i\frac{2^u}{3^k}F_m\right).
+\]
+Apply $|e^{2\pi ix}-1|\le2\pi|x|^\theta$ and the triangle
+inequality.  The conditional statement follows from the fixed
+translation in \eqref{sourcecyl:translated}.
+\end{proof}
+
+If $u\le(\kappa-\eta)k$ for fixed $\eta>0$, the magnitude
+in \eqref{sourcecyl:barrier-bound} tends to one exponentially.
+The translation phase need not converge.  This range has $k>m$
+and therefore does not contradict Corollary~\ref{sourcecyl:fourier}.
+The intermediate conductors $m<k$ with $3^k$ comparable to or
+smaller than $2^u$ are not classified by these estimates.
+
+\begin{example}[Failure at the full conductor with both means two]
+\label{sourcecyl:finite-counterexample}
+Take $z=1$, $n=4q$, $s=8q$, and $h=2q+1$.
+The actual valuations from one are all two, so
+$p=q$, $c=1$, $m=3q$, and $u=6q=2m$.  Both the original and
+adjusted means are two, yet at the full conductor
+\[
+ \left|\mathbb E[\chi_{4q,2^{6q}}(F_{4q})\mid E_{2q+1}(1)]\right|
+ \ge1-C\left(\frac{64}{81}\right)^{\theta q}\longrightarrow1.
+\]
+There is also a finite bound with explicit constants.  Independent
+$\operatorname{Geom}(2)$ letters satisfy $\mathbb EF_m=m/3$ and
+\[
+ \Pr(S_m=2m)=\tfrac12\binom{2m}{m}4^{-m}
+ \ge\frac1{4\sqrt m}.
+\]
+The central binomial inequality follows by induction, using
+$(2m+1)^2>4m(m+1)$.  Conditioning the nonnegative offset and
+using $|e^{2\pi ix}-1|\le2\pi|x|$ therefore give
+\begin{equation}
+ \left|\mathbb E[\chi_{4q,2^{6q}}(F_{4q})\mid E_{2q+1}(1)]\right|
+ \ge1-\frac{8\pi}{3}m^{3/2}\left(\frac{64}{81}\right)^q.
+ \label{sourcecyl:finite-bound}
+\end{equation}
+At $q=100$, one has $(n,s,h,m,u)=(400,800,201,300,600)$.
+The exact rational inequality
+\[
+ \frac{32}{3}\,300^2\left(\frac{64}{81}\right)^{100}
+ <\frac1{10000}
+\]
+is verified by the companion checker.  Since $\pi<4$ and
+$\sqrt{300}<300$, the primitive coefficient at
+$2^{600}\bmod3^{400}$ has magnitude strictly greater than
+$9999/10000$, although 300 adjusted suffix letters remain.
+\end{example}
+
+\source{research_directions/source-conditioned-offsets/PARTIAL_SOURCE_CONDITIONING.md}

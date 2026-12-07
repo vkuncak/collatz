@@ -1,0 +1,121 @@
+% Standalone main-section subsection, to follow sourcecyl:linear.
+
+\subsection{Logarithmic source precision preserves every conductor}
+
+The loss of Fourier depth in Corollary~\ref{sourcecyl:fourier}
+can be avoided when only logarithmically many source bits are
+prescribed.  The proof retains the original word length and
+removes just the pair cancellations affected by the source event.
+
+\begin{theorem}[Every conductor after logarithmic source precision]
+\label{sourcecyl:logarithmic}
+Fix a compact interval $K=[\mu_-,\mu_+]\subset(\kappa,\infty)$
+and $D\ge0$.  Suppose $s/n\in K$, $1\le h\le s$, and
+$h-1\le D\log(n+1)$.  Whenever $E_h(z)$ is nonempty, for every
+$A>0$, uniformly over all odd sources $z$,
+\begin{equation}
+ \left|\mathbb E[\chi_{k,\xi}(F_n)\mid E_h(z)]\right|
+ \le C_{A,K,D}k^{-A}
+ \qquad(1\le k\le n,\ 3\nmid\xi).
+ \label{sourcecyl:logarithmic-bound}
+\end{equation}
+In particular the full conductor $3^n$ is retained.
+The atom and polynomial-sized residue-set bounds hold throughout
+the same range.  For sufficiently large $n$, depending only on
+$K,D$, every odd cylinder satisfying these conditions is nonempty.
+\end{theorem}
+\begin{proof}
+Put $H=h-1$ and use the source cut $(p,c,m,u)$ from
+\eqref{sourcecyl:cut}.  Set
+\[
+ \delta_0=\tfrac12\min\{1,\mu_--1\},\qquad
+ c_K=\delta_0/\mu_+\in(0,1).
+\]
+When $H\le\delta_0n$, all fibers are nonempty, since
+$p\le H<n$ and $u\ge(\mu_--\delta_0)n>n\ge m$.
+Writing $(x)_{\downarrow j}$ for the falling factorial,
+\eqref{sourcecyl:mass} gives
+\begin{equation}
+ \Pr_{\mathcal C_{n,s}}(E_h(z))
+ =\frac{(n-1)_{\downarrow p}
+             (s-n)_{\downarrow(H-p)}}{(s-1)_{\downarrow H}}
+ \ge c_K^H.
+ \label{sourcecyl:log-mass}
+\end{equation}
+Indeed every numerator factor is at least $\delta_0n$ and
+every denominator factor is at most $\mu_+n$.
+
+Take independent $\operatorname{Geom}(\mu)$ letters with
+$\mu=s/n$, and define
+\[
+ E^*=\{a_1=\alpha_1,\ldots,a_p=\alpha_p,
+                          a_{p+1}\ge c\}.
+\]
+On $S_n=s$ this is precisely $E_h(z)$.  The negative-binomial
+mass at its mean and \eqref{sourcecyl:log-mass} imply
+\[
+ \Pr_\mu(E^*,S_n=s)\ge c'_K n^{-1/2}c_K^H.
+\]
+
+Modulo $3^k$, $F_n$ is the offset of its final $k$ chronological
+letters.  Reverse that suffix and pair consecutive letters as in
+Appendix~\ref{tiltrenewal:appendix}.  Condition on all outside
+letters, all suffix pair totals, and its unpaired final letter if
+$k$ is odd.  The total event $S_n=s$ is measurable in these
+variables.  The source event can involve at most $p+1$ letters
+in a terminal block of the reversed suffix, touching at most
+$\lceil(p+1)/2\rceil\le H/2+1$ pairs.  Reveal those splits as
+well.  The remaining pair splits are still independent and uniform.
+
+Let $D_{k,\xi}$ be the product from
+\eqref{tiltrenewal:eq-5}, with $\lambda=\varepsilon^3$ fixed
+by $K$.  Delete its touched-pair factors to obtain $D_{\rm free}$.
+Each deleted factor was at least $e^{-\lambda}$, so
+\[
+ D_{\rm free}\le e^{\lambda(H/2+1)}D_{k,\xi}.
+\]
+Conditional split factorization, followed by the nonnegative
+damping estimate in Lemma~\ref{passage:damping}, gives for
+every $B>0$
+\begin{equation}
+ \left|\mathbb E_\mu[
+   \chi_{k,\xi}(F_n)1_{E^*}1_{\{S_n=s\}}]\right|
+ \le\mathbb E_\mu D_{\rm free}
+ \le C_{B,K}e^{\lambda(H/2+1)}k^{-B}.
+ \label{sourcecyl:split-erasure}
+\end{equation}
+The unpaired letter contributes only a fixed phase and can only
+reduce the number of touched pairs.
+
+For $k\ge n/2$, division by the joint-event probability yields
+\[
+ \left|\mathbb E[\chi_{k,\xi}(F_n)\mid E_h(z)]\right|
+ \le C_{B,K}\sqrt n\,
+ e^{(\lambda/2+\log(1/c_K))H}k^{-B}.
+\]
+Because $H\le D\log(n+1)$ and $n\le2k$, this prefactor costs
+only a fixed power of $k$.  Increasing $B$ proves
+\eqref{sourcecyl:logarithmic-bound} in this range.
+
+For $k<n/2$ and sufficiently large $n$, choose a fixed
+$0<\delta_1<\min\{1/2,\mu_--\kappa\}$ with
+$H/n\le\delta_1$.  Then $m\ge n-H\ge n/2$ and
+\[
+ \frac um\in
+ \left[\mu_--\delta_1,\frac{\mu_+}{1-\delta_1}\right]
+ \Subset(\kappa,\infty).
+\]
+Corollary~\ref{sourcecyl:fourier} proves the assertion for these
+smaller conductors.  The finitely many remaining $n$ are absorbed
+into the constant on nonempty fibers.  Finally, grouping Fourier
+inversion by conductors, as in Corollary~\ref{passage:atoms},
+gives the atom and finite-set assertions.
+\end{proof}
+
+The proof uses a nonnegative majorant after deleting the affected
+pair factors.  It does not obtain the conclusion by dividing an
+unconditional oscillating Fourier average by the cylinder probability.
+The result is compatible with Example~\ref{sourcecyl:finite-counterexample},
+where the prescribed source precision is linear in the word length.
+
+\source{research_directions/source-conditioned-offsets/LOGARITHMIC_SOURCE_PRECISION.md}

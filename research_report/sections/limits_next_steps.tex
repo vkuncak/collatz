@@ -4,10 +4,11 @@
 The strongest next objective is a bound on the \emph{actual} residual
 parity sequence.  There is a complete implication from such a bound
 to descent, and the approximation results identify what an obstruction
-would have to evade.  The fixed-total Fourier theorem now controls a
-random affine ensemble while retaining its drift, and the exact source
-filter identifies the arithmetic information that this averaging does
-not supply.  Inverse certificates remain a complementary construction
+would have to evade.  The fixed-total Fourier theorem now survives
+partial source restrictions and controls the ordinary size of exact
+integer source representatives.  Its additive error remains too large
+to eliminate the last word selected by a prescribed source.
+Inverse certificates remain a complementary construction
 problem.  These routes have different missing premises and should be
 assessed separately.
 
@@ -117,7 +118,7 @@ unless it is proved to be this input's actual itinerary.
 \source{collatz_ordinal/parity_gap/search/RESULTS.md}
 \source{collatz_ordinal/rational_tail_progress/coverage/COVERAGE.md}
 
-\subsection{Next arithmetic task: control a bad event under the source filter}
+\subsection{Next arithmetic task: reach single-source precision for a bad event}
 
 Theorem~\ref{passage:fixed-sum} and
 Corollary~\ref{passage:bridge-fourier} are established ensemble estimates,
@@ -126,6 +127,33 @@ proved uniformly on every compact interval of means above $\log_2 3$.
 The bridge construction preserves cancellation while placing real
 affine descent in a bounded final window.  Repeating that analytic
 extension is no longer the immediate task.
+
+Section~\ref{sourcecyl:section} now supplies the first transfer to source
+arithmetic.  Specifying $h$ binary source digits forces an actual prefix
+and censors the next valuation.  After subtracting that information,
+the remaining law is exactly uniform on $\mathcal C_{m,u}$, with
+$m=n-p$ and $u=s-h+1$.  The conditional offset is a deterministic
+translate of its smaller offset.  Whenever $u/m$ stays in a fixed
+compact interval above $\log_2 3$, this gives Fourier and interval
+estimates without a loss from the rarity of the source cylinder.
+If $h-1\le D\log(n+1)$, the stronger argument in
+Theorem~\ref{sourcecyl:logarithmic} retains every original conductor.
+
+Theorem~\ref{sourcecyl:source-equidistribution} goes further: it controls
+the ordinary size of the least positive integer source representatives.
+For general partial source information this statement applies to an
+explicitly wrapped coordinate; logarithmic source precision also gives
+the unwrapped estimate.  These transfers are established, but their
+additive discrepancy $C_A m^{-A}$ corresponds to a count error of order
+$C_A m^{-A}\binom{u-1}{m-1}$.  For every fixed $A$ this still exceeds
+one eventually on a compact supercritical mean interval.  Thus the
+next improvement must address arithmetic precision, rather than merely
+another fixed power of decay.  Corollary~\ref{sourcecyl:ensemble-descent}
+already gives an exponential bound for endpoint non-descent among the
+assigned representatives by elementary counting, even after a small
+linear amount of source information.  It compares each endpoint with
+its own representative; it does not select the residual word or
+compare its endpoint with the original $N_r$.
 
 For the actual odd checkpoint $y_0=H_r/2^{v_2(H_r)}$, a word with
 $m$ valuations and total $s$ must instead satisfy
@@ -140,18 +168,30 @@ The desired event is failure of the cumulative bound
 \eqref{passage:valuation-target}, or persistent avoidance of the original
 $N_r$ along an admissible prefix.  Its finite path guards must be retained.
 
-Two boundaries of the available analytic estimate are now proved.
+Several boundaries of the available analytic estimates are proved.
 At mean $8/5>\log_2 3$, full conditional fine-scale smoothing can fail
 maximally even though primitive Fourier decay holds.  At means at most
 $21/20$, an explicit primitive coefficient remains bounded away from
 zero.  Thus one cannot cover all possible bad sums by silently extending
-the present theorem to every positive composition.  Moderate means,
-the extreme lower tail, and the exact-source restriction require their
-own justified estimates.  An estimate on a source-dependent majorant
-of the bad event, rather than on the entire single-source distribution,
-would be a concrete next advance.
+the present theorem to every positive composition.  Partial source
+information can also exhaust the division budget needed for deeper
+cancellation, even when hundreds of valuations remain free.  The real
+offset law in Appendix~\ref{realoffset:appendix} describes a family of
+these resonances, including the residual source's exact leading-term
+cancellation.  A successful argument should use that profile where it
+applies, and prove a separate estimate for the extreme lower tail.
+
+A concrete next target is a source-dependent majorant of failure of
+\eqref{passage:valuation-target}, evaluated using both the exact dyadic
+congruence and the real offset constraint.  Its count bound must be
+strictly below one on each remaining source fiber, or it must give a
+direct incompatibility for the specified residual source.  An additive
+ensemble estimate with a potentially exponential count error does not
+meet this target, even when it gives a density-one descent statement.
 \source{research_directions/first-passage-offsets/README.md}
 \source{research_directions/first-passage-offsets/SOURCE_FILTER.md}
+\source{research_directions/source-conditioned-offsets/README.md}
+\source{research_directions/source-conditioned-offsets/REAL_SOURCE_EQUIDISTRIBUTION.md}
 
 \subsection{Alternative certificate route: derive finite arithmetic coordinates}
 
@@ -260,9 +300,9 @@ The separate continuation branches keep the obligations visible:
 inverse constructions seek new infinite coverage; actual-parity work
 seeks the growing-endpoint estimate; structured-word approximation
 seeks an actual finite-coordinate or precision-versus-height
-certificate for the relevant bad prefixes; and the first-passage branch
-seeks a source-dependent bad-event estimate using the now-established
-fixed-total offset analysis.
+certificate for the relevant bad prefixes; and the source-conditioned
+continuation seeks single-source bad-event control using the established
+offset and source-distribution analysis.
 Shared background can be developed further whenever it helps explain
 or prove one of these interfaces.
 
@@ -282,9 +322,10 @@ The decisive actual-family advance remains a proof of
 \eqref{limits:balance-target}, or another actual crossing within
 \eqref{limits:crossing-target}.  The complementary milestone is an
 infinite residual reduction family outside the excluded inverse
-descriptions.  The present branch has supplied a drift-preserving
-ensemble theorem, a controlled passage subensemble, and exact limitations
-on their transfer.  Its next arithmetic task is the source-dependent
-bad-event estimate just stated, with actual parity guards retained.
+descriptions.  The present continuation supplies exact conditional
+source laws, equidistribution of integer representatives, and a real
+profile for the resonant offset regime.  Its next arithmetic task is
+the source-dependent bad-event estimate just stated, at precision
+sufficient to exclude one word and with actual parity guards retained.
 Each direction has a downstream implication available in the report.
 What remains is to establish its premise for the actual integer inputs.

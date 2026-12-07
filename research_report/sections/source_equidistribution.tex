@@ -1,0 +1,197 @@
+% Main-section fragment. Dependencies: passage:source-filter,
+% passage:all-conductors, realoffset:moment, sourcecyl:factorization,
+% sourcecyl:translation, sourcecyl:logarithmic, and realsource:fejer
+% in source_equidistribution_appendix.tex.
+
+\subsection{Ordinary size of exact source representatives}
+\label{realsource:subsection}
+
+The source filter also has a consequence for ordinary size.  For a
+uniform word $b\in\mathcal C_{m,u}$, let $R=R_{m,u}(b)$ be the least
+positive odd representative of
+\[
+ R\equiv3^{-m}\bigl(2^u-B_m(b)\bigr)\pmod{2^{u+1}}.
+\]
+Every word is the actual first $m$ Syracuse valuations of this positive
+integer, by Proposition~\ref{passage:source-filter}.  Distinct words have
+distinct representatives, because an integer has a unique actual
+valuation sequence.  Thus the following
+statement concerns exact integer sources, indexed by their valuation
+words.  It does not assert typicality for a prescribed source.
+
+\begin{theorem}[Real-size equidistribution of exact sources]
+\label{sourcecyl:source-equidistribution}
+For every compact interval $K\subset(\kappa,\infty)$ and every $A>0$,
+\begin{equation}
+ \sup_{I\subset\mathbb R/\mathbb Z\ \mathrm{interval}}
+ \left|\Pr_{\mathcal C_{m,u}}
+       \left(\frac{R_{m,u}}{2^{u+1}}\in I\right)-|I|\right|
+ \le C_{A,K}m^{-A},\qquad \frac um\in K.
+ \label{realsource:discrepancy}
+\end{equation}
+Here $|I|$ is normalized circular length.  In particular the assertion
+holds for every ordinary interval within one source period.
+\end{theorem}
+\begin{proof}
+Put $M=3^m$, $P=2^{u+1}$, and
+\[
+ Y=\frac{3^mR+B_m}{2^u}.
+\]
+The defining congruence makes $Y$ a positive odd integer.  As real
+numbers $R/P=(Y-F_m)/(2M)$, while modulo $M$ one has
+$Y\equiv F_m$.  Write $\overline2=(M+1)/2$.  Oddness of $Y$ gives
+the exact identity
+\[
+ e^{2\pi itY/(2M)}=(-1)^t\chi_{m,t\overline2}(F_m)
+ \qquad(t\in\mathbb Z).
+\]
+Consequently, if $\nu_{m,u}$ is the law of $R/P$ and
+$\widehat\nu(t)=\int e^{2\pi itx}\,d\nu(x)$, then
+\begin{equation}
+ \widehat\nu_{m,u}(t)
+ =(-1)^t\mathbb E\left[
+   \chi_{m,t\overline2}(F_m)e^{-\pi itF_m/M}\right].
+ \label{realsource:crt}
+\end{equation}
+This formula keeps the modular character separate from the positive
+real offset in its final factor.
+
+Lemma~\ref{realoffset:moment} supplies $\theta\in(0,1)$ with
+$\mathbb EF_m^\theta\le C_K$.  Thus, for $0<|t|<3^m$,
+Corollary~\ref{passage:all-conductors} implies
+\begin{equation}
+ |\widehat\nu_{m,u}(t)|
+ \le C_{B,K}\bigl(m-v_3(t)\bigr)^{-B}
+       +C_K\left(\frac{|t|}{3^m}\right)^\theta
+ \qquad(B>0).
+ \label{realsource:fourier}
+\end{equation}
+Indeed the first character in \eqref{realsource:crt} has conductor
+$3^{m-v_3(t)}$, and replacing its last factor by one costs at most
+$C_K(|t|/3^m)^\theta$.  For every fixed $\varepsilon>0$ this proves
+\[
+ \max_{1\le|t|\le3^{(1-\varepsilon)m}}
+ |\widehat\nu_{m,u}(t)|\ll_{B,K,\varepsilon}m^{-B}.
+\]
+Apply the elementary Fej\'er discrepancy bound of
+Lemma~\ref{realsource:fejer} with
+$H=\lfloor m^{2A+4}\rfloor$ and $B>3A+5$.  For sufficiently
+large $m$, $H\le3^{m/2}$, so that lemma gives
+$O_{A,K}(m^{-A})$.  The finitely many remaining values of $m$
+are absorbed into the constant.
+\end{proof}
+
+Equivalently, the number of words whose least source representative
+lies in a given normalized interval is
+\[
+ |I|\binom{u-1}{m-1}
+ +O_{A,K}\left(m^{-A}\binom{u-1}{m-1}\right).
+\]
+The error is additive.  A prescribed source can select a single word,
+of probability $\binom{u-1}{m-1}^{-1}$; this is consistent with
+\eqref{realsource:discrepancy}.  In particular the theorem does not
+yet transfer an ensemble first-passage statement to an actual
+residual source.
+
+\begin{corollary}[Exact wrapped source law after a partial filter]
+\label{sourcecyl:wrapped-source}
+Use the nonempty partial-source fiber and adjusted word $b$ of
+Theorem~\ref{sourcecyl:factorization}.  Let $R_a=R_{n,s}(a)$ and
+$R_b=R_{m,u}(b)$ be the least positive exact-source representatives,
+and put
+\[
+ P=2^{s+1},\qquad C=2^s\Delta
+ =3^{m-1}\bigl(3B_p+2^{T_p}-2^{h-1}\bigr),\qquad
+ \lambda\equiv3^{-m}C\pmod P.
+\]
+The inverse in the definition of $\lambda$ is taken modulo $P$.
+Then the following identity holds on the circle:
+\begin{equation}
+ \left\{\frac{3^pR_a}{P}\right\}
+ \equiv\frac{R_b}{2^{u+1}}-\frac{\lambda}{P}\pmod1.
+ \label{realsource:wrapped-identity}
+\end{equation}
+If $u/m\in K\subset(\kappa,\infty)$, the conditional law of this
+wrapped source coordinate has circular-interval discrepancy
+$O_{A,K}(m^{-A})$ for every $A>0$.  For every ordinary interval
+$J\subset[0,1)$ one also has the upper bound
+\begin{equation}
+ \Pr\left(R_a/P\in J\mid E_h(z)\right)
+ \le\min\{1,3^p|J|\}+C_{A,K}m^{-A}.
+ \label{realsource:unwrapped-upper}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Equation~\eqref{sourcecyl:translated} gives the integer identity
+$B_n(a)=2^{h-1}B_m(b)+C$.  Subtracting the exact-source
+congruences, all taken modulo $P$, gives
+\[
+ 3^pR_a+\lambda\equiv2^{h-1}R_b\pmod P.
+\]
+Since $s=u+h-1$, division by $P$ proves
+\eqref{realsource:wrapped-identity}.  Conditional on the fiber,
+$b$ is uniform, so Theorem~\ref{sourcecyl:source-equidistribution}
+and invariance of circular-interval discrepancy under translation
+prove the stated discrepancy.  The image of $J$ under multiplication
+by $3^p$ is a circular interval of length $\min\{1,3^p|J|\}$,
+which proves \eqref{realsource:unwrapped-upper}.
+\end{proof}
+
+When $p>0$, multiplication by $3^p$ on the circle is not injective.
+Thus the wrapped conclusion does not establish equidistribution
+of the unwrapped coordinate $R_a/P$; the distribution among these
+branches remains uncontrolled.  When $p=0$, the identity is a
+translation and the unwrapped conclusion does follow.  Modular
+division in $\lambda$ is essential: replacing it by a real rational
+quotient can give an incorrect circle translation.
+
+\begin{corollary}[Unwrapped sources after logarithmic source precision]
+\label{sourcecyl:unwrapped-source}
+Fix a compact interval $K\subset(\kappa,\infty)$ and $D\ge0$.
+If $s/n\in K$, $1\le h\le s$, and
+$h-1\le D\log(n+1)$, then, uniformly over nonempty odd source
+fibers and every $A>0$,
+\begin{equation}
+ \sup_{I\subset\mathbb R/\mathbb Z\ \mathrm{interval}}
+ \left|\Pr\left(R_{n,s}/2^{s+1}\in I\mid E_h(z)\right)-|I|\right|
+ \le C_{A,K,D}n^{-A}.
+ \label{realsource:conditional-discrepancy}
+\end{equation}
+For all sufficiently large $n$, every odd source fiber in this
+range is nonempty.  Equivalently its source count in any normalized
+interval differs from
+$|I|\binom{s-h}{m-1}$ by at most
+$C_{A,K,D}n^{-A}\binom{s-h}{m-1}$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{sourcecyl:logarithmic} supplies conditional Fourier
+decay at every conductor $3^k$ with $k\le n$.  The exact-source
+identity \eqref{realsource:crt} holds with $(m,u)$ replaced by
+$(n,s)$ and expectation conditional on $E_h(z)$.
+Write $F_n=F_m(b)+\Delta$ and factor out the deterministic
+unit-modulus term $e^{-\pi it\Delta/3^n}$.  Replacing the remaining
+factor $e^{-\pi itF_m(b)/3^n}$ by one costs
+\[
+ C\left(\frac{|t|}{3^n}\right)^\theta
+    \mathbb E_{\mathcal C_{m,u}}F_m^\theta.
+\]
+Here $p\le h-1=O_D(\log n)$, so $m=n-O_D(\log n)$ and
+$u=s-O_D(\log n)$.  For sufficiently large $n$ the adjusted
+mean $u/m$ stays in a fixed compact interval above $\kappa$;
+the fiber is nonempty and Lemma~\ref{realoffset:moment} bounds
+the displayed expectation uniformly.  Consequently
+\eqref{realsource:fourier} holds conditionally with $n$ in place
+of $m$ and constants depending also on $D$.  The same Fej\'er
+argument proves \eqref{realsource:conditional-discrepancy}.
+The finitely many smaller $n$ with a nonempty fiber are absorbed
+in the constant.  The count follows from
+Theorem~\ref{sourcecyl:factorization}.
+\end{proof}
+
+The logarithmic-precision conclusion controls the unwrapped source
+coordinate because it retains Fourier decay through conductor $3^n$.
+It still has an additive error above the scale of a single admissible
+word.  Neither conditional source-distribution theorem selects the
+actual completion of the prescribed integer $z$.
+
+\source{research_directions/source-conditioned-offsets/REAL_SOURCE_EQUIDISTRIBUTION.md}

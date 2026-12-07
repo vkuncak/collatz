@@ -1,23 +1,23 @@
 {
-  "schema_version": 11,
+  "schema_version": 12,
   "status": "passed",
-  "validated_at_utc": "2026-12-07T15:57:42.367268+00:00",
+  "validated_at_utc": "2026-12-07T16:05:19.851754+00:00",
   "client_review_date": "2026-12-07",
-  "branch_base": "414e3d2091256d04c2d472742b7e3b8c0ae123d6",
-  "manuscript_baseline": "414e3d2091256d04c2d472742b7e3b8c0ae123d6",
-  "research_snapshot": "911b06c25ff5c149b244d0bcf107932c1bffbcd8",
-  "revision_scope": "Exact guarded residual prefix barriers, fixed-total formal offset maximum, twelve-term cap, short suffix carry decoding, backward lifting, and a sharp joint source/ternary precision threshold. Remaining actual carries are not excluded.",
+  "branch_base": "60e11ff3c384222774d65bd69008c41762bb7b33",
+  "manuscript_baseline": "60e11ff3c384222774d65bd69008c41762bb7b33",
+  "research_snapshot": "6336fa6a44a2dae83914087a0b3d2f08871cc276",
+  "revision_scope": "Fixed-form barrier for raw chronological sums; exact fixed-periodic-center cancellation and local products; published S-unit applications to shifted transitions; a short proof of a related defined prime-support assertion; and an exact Pad\u00e9 specialization audit. The remaining finite carry and global quantitative approximation goals are stated explicitly.",
   "previous_validation_record": {
-    "report_commit": "414e3d2091256d04c2d472742b7e3b8c0ae123d6",
+    "report_commit": "60e11ff3c384222774d65bd69008c41762bb7b33",
     "path": "research_report/report_validation.json",
     "historical_research_and_Lean_suites_replayed_this_revision": false
   },
   "build": {
     "command": "bash research_report/build.sh",
     "compiler": "Tectonic 0.17.0",
-    "pages": 247,
-    "pdf_bytes": 1325109,
-    "pdf_sha256": "e3fc72537012c609c818ecefe937b79064155c1e0c2ce31d74cda573d3972627",
+    "pages": 258,
+    "pdf_bytes": 1374776,
+    "pdf_sha256": "cab5365f08315d90ee823ada8c5169c19135f49450f720b8abbc4f35ad28e97b",
     "log_warnings": [],
     "pdf": "collatz_ordinal_report.pdf",
     "section_and_theorem_locations": {
@@ -29,185 +29,221 @@
         "number": "3.3",
         "page": "15"
       },
-      "carryprune:section": {
-        "number": "24",
-        "page": "130"
-      },
-      "carryprune:range": {
-        "number": "24.1",
-        "page": "130"
-      },
-      "carryprune:source": {
-        "number": "24.2",
-        "page": "130"
-      },
-      "carryprune:residual-source": {
-        "number": "24.3",
-        "page": "130"
-      },
-      "carryprune:budget": {
-        "number": "24.1",
-        "page": "131"
-      },
-      "carryprune:barrier-definition": {
-        "number": "24.4",
-        "page": "131"
-      },
-      "carryprune:barrier": {
-        "number": "24.2",
-        "page": "131"
-      },
-      "carryprune:barrier-condition": {
-        "number": "24.5",
-        "page": "131"
-      },
-      "carryprune:deficiency": {
-        "number": "24.6",
-        "page": "131"
-      },
-      "carryprune:fixed-maximum": {
-        "number": "24.7",
-        "page": "132"
-      },
-      "carryprune:formal-maximum": {
-        "number": "24.3",
-        "page": "132"
-      },
-      "carryprune:rotation-sum": {
-        "number": "24.8",
-        "page": "132"
-      },
-      "carryprune:twelve": {
-        "number": "24.4",
-        "page": "132"
-      },
-      "carryprune:twelve-value": {
-        "number": "24.9",
-        "page": "132"
-      },
-      "carryprune:remainder": {
-        "number": "24.10",
-        "page": "133"
-      },
-      "carryprune:cap": {
-        "number": "24.5",
-        "page": "133"
-      },
-      "carryprune:cap-formula": {
-        "number": "24.11",
-        "page": "133"
-      },
-      "carryprune:carry-lattice": {
-        "number": "24.12",
-        "page": "133"
-      },
-      "carryprune:carry-window": {
-        "number": "24.13",
-        "page": "133"
-      },
-      "carryprune:closed-window": {
-        "number": "24.14",
-        "page": "133"
-      },
-      "carrylift:decoding": {
-        "number": "24.5",
-        "page": "134"
-      },
-      "carrylift:suffix": {
-        "number": "24.6",
-        "page": "135"
-      },
-      "carrylift:carryresidue": {
-        "number": "24.15",
-        "page": "135"
-      },
-      "carrylift:backward": {
-        "number": "24.7",
-        "page": "135"
-      },
-      "carrylift:prefixtest": {
-        "number": "24.16",
-        "page": "136"
-      },
-      "carrylift:precision": {
-        "number": "24.6",
-        "page": "136"
-      },
-      "carrylift:crt": {
-        "number": "24.8",
-        "page": "136"
-      },
-      "carrylift:grid": {
-        "number": "24.17",
-        "page": "136"
-      },
-      "carrylift:spacing": {
-        "number": "24.18",
-        "page": "136"
-      },
-      "carrylift:budget": {
-        "number": "24.19",
-        "page": "136"
-      },
-      "carrylift:retainedspacing": {
-        "number": "24.20",
-        "page": "136"
-      },
-      "limits:section": {
+      "chrono:section": {
         "number": "26",
         "page": "144"
       },
-      "limits:balance-target": {
-        "number": "26.1",
-        "page": "144"
-      },
-      "limits:excess-target": {
+      "chrono:setup": {
         "number": "26.2",
         "page": "144"
       },
-      "limits:signed-defects": {
+      "chrono:basic": {
+        "number": "26.1",
+        "page": "144"
+      },
+      "chrono:tail": {
+        "number": "26.2",
+        "page": "144"
+      },
+      "chrono:sharp-tail": {
         "number": "26.3",
         "page": "144"
       },
-      "limits:signed-target": {
+      "chrono:fixed-forms": {
+        "number": "26.3",
+        "page": "145"
+      },
+      "chrono:all-fixed-forms": {
+        "number": "26.1",
+        "page": "145"
+      },
+      "chrono:fixed-product": {
         "number": "26.4",
         "page": "145"
       },
-      "limits:crossing-target": {
+      "chrono:periodic-centers": {
+        "number": "26.4",
+        "page": "145"
+      },
+      "chrono:center": {
         "number": "26.5",
         "page": "145"
       },
-      "limits:candidate-reduction": {
+      "chrono:completed": {
+        "number": "26.6",
+        "page": "145"
+      },
+      "chrono:center-errors": {
+        "number": "26.7",
+        "page": "146"
+      },
+      "chrono:center-height": {
+        "number": "26.2",
+        "page": "146"
+      },
+      "chrono:reduction": {
+        "number": "26.8",
+        "page": "146"
+      },
+      "chrono:reduced-height": {
+        "number": "26.9",
+        "page": "146"
+      },
+      "chrono:repeat": {
+        "number": "26.10",
+        "page": "146"
+      },
+      "chrono:changed-product": {
+        "number": "26.5",
+        "page": "146"
+      },
+      "chrono:product": {
+        "number": "26.11",
+        "page": "146"
+      },
+      "chrono:ones-endpoint": {
+        "number": "26.12",
+        "page": "147"
+      },
+      "chrono:algebraic-target": {
+        "number": "26.3",
+        "page": "147"
+      },
+      "chrono:subspace-condition": {
+        "number": "26.13",
+        "page": "147"
+      },
+      "sunits:section": {
+        "number": "26.6",
+        "page": "147"
+      },
+      "sunits:external": {
+        "number": "26.4",
+        "page": "148"
+      },
+      "sunits:exit-definition": {
+        "number": "26.5",
+        "page": "148"
+      },
+      "sunits:exit": {
+        "number": "26.6",
+        "page": "148"
+      },
+      "sunits:exit-count": {
+        "number": "26.14",
+        "page": "148"
+      },
+      "sunits:three-terms": {
+        "number": "26.15",
+        "page": "148"
+      },
+      "sunits:escape": {
         "number": "26.7",
         "page": "148"
       },
-      "limits:orbit-code-program": {
+      "sunits:prime-count": {
+        "number": "26.16",
+        "page": "149"
+      },
+      "chrono:positive-center-units": {
         "number": "26.8",
+        "page": "149"
+      },
+      "chrono:center-unit-count": {
+        "number": "26.17",
+        "page": "149"
+      },
+      "chrono:center-prime-escape": {
+        "number": "26.18",
+        "page": "149"
+      },
+      "chrono:center-unit-equation": {
+        "number": "26.19",
+        "page": "149"
+      },
+      "sunits:wave-comparison": {
+        "number": "26.7",
         "page": "150"
       },
-      "carrylift:appendix": {
-        "number": "P",
-        "page": "241"
+      "limits:section": {
+        "number": "27",
+        "page": "151"
       },
-      "carrylift:sharpness": {
-        "number": "P.1",
-        "page": "241"
+      "limits:balance-target": {
+        "number": "27.1",
+        "page": "151"
       },
-      "carrylift:countermodel": {
-        "number": "P.1",
-        "page": "241"
+      "limits:excess-target": {
+        "number": "27.2",
+        "page": "151"
       },
-      "carrylift:sharpformula": {
-        "number": "P.1",
-        "page": "241"
+      "limits:signed-defects": {
+        "number": "27.3",
+        "page": "152"
+      },
+      "limits:signed-target": {
+        "number": "27.4",
+        "page": "152"
+      },
+      "limits:crossing-target": {
+        "number": "27.5",
+        "page": "152"
+      },
+      "limits:candidate-reduction": {
+        "number": "27.7",
+        "page": "156"
+      },
+      "limits:orbit-code-program": {
+        "number": "27.8",
+        "page": "157"
+      },
+      "padeeval:appendix": {
+        "number": "Q",
+        "page": "251"
+      },
+      "chrono:pade-setup": {
+        "number": "Q.1",
+        "page": "251"
+      },
+      "chrono:pade-counterexample": {
+        "number": "Q.1",
+        "page": "251"
+      },
+      "chrono:pade-errors": {
+        "number": "Q.1",
+        "page": "251"
+      },
+      "chrono:pade-error": {
+        "number": "Q.2",
+        "page": "252"
+      },
+      "chrono:pade-specialization": {
+        "number": "Q.2",
+        "page": "252"
+      },
+      "chrono:pade-dyadic": {
+        "number": "Q.3",
+        "page": "252"
+      },
+      "chrono:pade-real": {
+        "number": "Q.4",
+        "page": "252"
+      },
+      "chrono:pade-height": {
+        "number": "Q.3",
+        "page": "252"
+      },
+      "chrono:pade-height-bound": {
+        "number": "Q.5",
+        "page": "252"
       }
     }
   },
   "references": {
-    "current_labels": 721,
-    "explicit_label_references": 754,
-    "bibliography_entries": 53,
-    "cited_bibliography_entries": 53,
+    "current_labels": 765,
+    "explicit_label_references": 778,
+    "bibliography_entries": 56,
+    "cited_bibliography_entries": 56,
     "duplicate_labels": [],
     "unresolved_label_references": [],
     "unresolved_bibliography_keys": [],
@@ -215,21 +251,21 @@
   },
   "source_integrity": {
     "command": "python3 research_report/check_sources.py",
-    "source_hashes_verified": 513,
-    "earlier_listed_source_hashes_preserved": 499,
-    "snapshot_hashes_verified": 513,
-    "cited_source_paths": 219,
-    "new_component_artifact_hashes_verified": 13,
-    "compiled_repository_source_links_pinned": 309,
-    "compiled_unique_source_links_pinned": 219,
+    "source_hashes_verified": 529,
+    "earlier_listed_source_hashes_preserved": 513,
+    "snapshot_hashes_verified": 529,
+    "cited_source_paths": 223,
+    "new_component_artifact_hashes_verified": 15,
+    "compiled_repository_source_links_pinned": 314,
+    "compiled_unique_source_links_pinned": 223,
     "each_source_compared_with_git_snapshot": true
   },
   "proof_preservation": {
     "all_earlier_frozen_research_artifacts_unchanged": true,
-    "earlier_result_labels_preserved": 686,
-    "earlier_labeled_statement_blocks": 208,
-    "earlier_labeled_statement_blocks_unchanged": 208,
-    "current_labeled_statement_blocks": 217,
+    "earlier_result_labels_preserved": 721,
+    "earlier_labeled_statement_blocks": 217,
+    "earlier_labeled_statement_blocks_unchanged": 217,
+    "current_labeled_statement_blocks": 225,
     "missing_old_labels": [],
     "changed_old_statements": [],
     "statement_block_types": [
@@ -241,54 +277,261 @@
     ]
   },
   "component_validation": {
-    "artifact_manifest": "research_directions/residual-carry-lifting/artifact_manifest.json",
+    "artifact_manifest": "research_directions/chronological-approximants/artifact_manifest.json",
     "root_executed_production_drivers": [
-      "verify_beatty_carry_pruning.py",
-      "verify_carry_precision.py"
+      "verify_series_approximants.py",
+      "verify_shifted_units.py"
     ],
-    "independent_review_driver": "verify_beatty_review.py",
     "receipt_statuses": {
-      "beatty_carry_pruning_receipt.json": "passed",
-      "carry_precision_receipt.json": "passed",
-      "beatty_review_receipt.json": "passed"
+      "series_approximants_receipt.json": "passed",
+      "shifted_units_receipt.json": "passed"
     },
-    "pruning_exact_assertions": 88828,
-    "precision_counts": {
-      "words": 637,
-      "suffix_residues": 15360,
-      "source_grid_equivalences": 33198,
-      "crt_lattice_checks": 197859,
-      "backward_exact_lifts": 2560,
-      "actual_carry_recoveries": 7658,
-      "sharp_countermodels": 670
-    },
-    "independent_review_counts": {
-      "formal_classes": 239,
-      "formal_words": 2477
+    "finite_controls": {
+      "series_approximants_receipt.json": {
+        "status": "passed",
+        "scope": "Exact finite identities. Does not test existence of an infinite nonrepeating orbit, asymptotic claims, or the Subspace Theorem.",
+        "periodic_centers": {
+          "starts": {
+            "positive_odd_below": 400
+          },
+          "positions": "0 through 15",
+          "reference_blocks": {
+            "length": "1 through 3",
+            "valuations": "1 through 3",
+            "count": 39
+          },
+          "cancellation_and_precision_cases": 122049,
+          "six_form_product_cases": 107387,
+          "actual_periodic_block_cases": 5301,
+          "exact_agreement_cases": 244098,
+          "positive_center_unit_reduction_cases": 16000
+        },
+        "pade_counterexample": {
+          "formal_order": 7,
+          "pade_value": "-43/63",
+          "real_and_dyadic_series_value": "67/9",
+          "pade_error": "512/63",
+          "pade_error_v2": 9,
+          "raw_error": "1024/729",
+          "raw_error_v2": 10,
+          "scope": "A positive valuation code with eventual ones, not a positive integer divergent orbit.",
+          "actual_positive_source_control": {
+            "source": 263,
+            "states": [
+              263,
+              395,
+              593,
+              445,
+              167,
+              251,
+              377,
+              283
+            ],
+            "valuations": [
+              1,
+              1,
+              2,
+              3,
+              1,
+              1,
+              2
+            ],
+            "dyadic_series_value": -789,
+            "pade_error": "-49664/63",
+            "pade_error_v2": 9,
+            "raw_error": "-579584/729",
+            "raw_error_v2": 11,
+            "scope": "Dyadic precision only. This source reaches the known cycle, so its infinite real series diverges."
+          }
+        }
+      },
+      "shifted_units_receipt.json": {
+        "status": "passed",
+        "scope": "Finite exact mapping, nondegeneracy, inverse mapping, plateau and numerator controls. The external S-unit finiteness theorem is not computationally verified.",
+        "bounds": {
+          "odd_sources_below": 8192,
+          "orbit_starts_below": 256,
+          "orbit_horizon": 80,
+          "stop_at_first_repetition": true
+        },
+        "counts": {
+          "actual_transitions": 4096,
+          "nondegenerate_exits": 2048,
+          "degenerate_one_steps": 2048,
+          "plateau_invariants": 1163,
+          "wave_unit_identities": 2048,
+          "shifted_numerator_identities": 2119
+        },
+        "sample_smooth_exits_below_bound": {
+          "(2, 3)": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              5,
+              4,
+              1
+            ],
+            [
+              53,
+              5,
+              5
+            ]
+          ],
+          "(2, 3, 5)": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              5,
+              4,
+              1
+            ],
+            [
+              9,
+              2,
+              7
+            ],
+            [
+              29,
+              3,
+              11
+            ],
+            [
+              53,
+              5,
+              5
+            ],
+            [
+              149,
+              6,
+              7
+            ]
+          ],
+          "(2, 3, 5, 7)": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              5,
+              4,
+              1
+            ],
+            [
+              9,
+              2,
+              7
+            ],
+            [
+              13,
+              3,
+              5
+            ],
+            [
+              17,
+              2,
+              13
+            ],
+            [
+              29,
+              3,
+              11
+            ],
+            [
+              41,
+              2,
+              31
+            ],
+            [
+              53,
+              5,
+              5
+            ],
+            [
+              69,
+              4,
+              13
+            ],
+            [
+              125,
+              3,
+              47
+            ],
+            [
+              149,
+              6,
+              7
+            ],
+            [
+              293,
+              4,
+              55
+            ],
+            [
+              629,
+              5,
+              59
+            ],
+            [
+              1749,
+              7,
+              41
+            ],
+            [
+              2645,
+              8,
+              31
+            ]
+          ]
+        },
+        "script_sha256": "d0d1f181b7c84d1dfefa0df02a6c45dfe8185b31b1b08c09579847ebc3188b84"
+      }
     },
     "finite_controls_do_not_prove_infinite_statements": true,
     "overlapping_check_counts_are_not_disjoint_tested_inputs": true,
-    "candidate_window_counts_are_not_actual_survivor_counts": true,
+    "real_proxy_used_in_local_product_controls": "11/7; not an infinite real limit",
+    "actual_source_263_scope": "Exact dyadic precision control only; this source reaches1 and its infinite real series diverges.",
     "established_claims": [
-      "guarded_source_integer_barrier_equivalence_in_stated_budget",
-      "fixed_total_formal_offset_maximum",
-      "twelve_step_offset_cap",
-      "short_suffix_carry_recovery",
-      "exact_backward_suffix_lift",
-      "sharp_joint_source_and_ternary_lifting_threshold"
+      "all_fixed_two_variable_forms_barrier_at_three_places",
+      "periodic_center_reduced_denominator_precision_and_product",
+      "fixed_prime_escape_at_shifted_exit_endpoints",
+      "positive_nontrivial_center_prime_escape_at_all_transitions",
+      "unit_equation_simplification_for_wave_minimum_prime_sets",
+      "pade_specialization_counterexample_and_explicit_bounds"
     ],
     "open_claims": [
-      "actual_source_exclusion_of_remaining_carries",
-      "uniform_residual_descent",
+      "algebraicity_or_transcendence_of_actual_real_limit",
+      "useful_reduced_height_error_product_bound_for_actual_words",
+      "nonrepeating_positive_orbit_nonexistence",
+      "additional_positive_cycle_exclusion",
       "universal_Collatz_convergence"
     ],
+    "external_proof_inputs": {
+      "ESS_Theorem_1_1": "Published theorem with checked group rank, fixed coefficients and nondegeneracy; not reproved or computationally tested.",
+      "Subspace_Theorem_Bilu_2_3": "Used only for the explicitly conditional algebraic-target restriction."
+    },
+    "published_source_comparison": "The exact prime set in Verger-Gaugry Conjecture3.2 is treated by the classical two-unit equation; no broader Collatz or density assertion is claimed.",
     "new_Lean_declarations": 0,
-    "literature_priority_established": false
+    "literature_priority_established": false,
+    "uniform_actual_residual_descent_proved": false,
+    "nonrepeating_positive_orbit_nonexistence_proved": false,
+    "additional_positive_cycles_excluded": false,
+    "universal_Collatz_coverage_proved": false
   },
   "review": {
-    "ordinary_proof_review": "research_directions/residual-carry-lifting/proof_review.json",
+    "ordinary_proof_review": "research_directions/chronological-approximants/proof_review.json",
     "dependency_record": "research_report/dependency_review.md",
-    "transcription_review_sha256": "001e4d56ed2fb362a7579045f8562effdf1ea2703b2a2dc418bd6ef27f1f1311",
+    "transcription_review_sha256": {
+      "chronological_approximants": "d4ee8ba0466a8c373a9009529fb1a3210fb3396be73b1c367c3253857e871288",
+      "unit_equations": "8b9d81a881b7d3cab7df7a8140c25d7b30e4221c5f2665cc9c50968bfa56dd48",
+      "pade_specialization": "0102cbcd7152cb7f8f04a55230363ffb6cff22dab84df004eccd6b5fce66c51b"
+    },
     "all_pages_rendered": true,
     "full_document_overviews_reviewed": true,
     "overview_page_ranges": {
@@ -298,22 +541,22 @@
           64
         ]
       ],
-      "carry_precision": [
+      "residual_carries": [
         [
           65,
           128
         ]
       ],
-      "residual_carries": [
+      "chronological_arithmetic": [
         [
           129,
           192
         ]
       ],
-      "chronological_arithmetic": [
+      "carry_precision": [
         [
           193,
-          247
+          258
         ]
       ]
     },
@@ -321,70 +564,75 @@
       "root": [
         [
           1,
-          2
+          1
         ],
         [
           5,
           5
         ],
         [
-          12,
-          12
-        ]
-      ],
-      "carry_precision": [
-        [
-          134,
-          138
-        ],
-        [
-          241,
-          244
+          9,
+          9
         ]
       ],
       "residual_carries": [
         [
-          129,
-          133
-        ],
-        [
-          135,
-          135
-        ],
-        [
-          150,
-          152
+          148,
+          151
         ]
       ],
       "chronological_arithmetic": [
         [
-          241,
-          244
+          144,
+          147
+        ],
+        [
+          157,
+          159
+        ]
+      ],
+      "carry_precision": [
+        [
+          249,
+          254
+        ],
+        [
+          258,
+          258
         ]
       ]
     },
-    "visual_review_method": "Every final page received overview inspection; root pages1\u201364 were compared pixelwise to the reviewed preceding render, and the only changed pages5\u20136 were reinspected. New mathematics also received detailed inspection.",
-    "layout_review": "Passed. Removed the final source-only page; clarified reverse suffix indexing. No clipping, formula overlap, missing glyphs or unresolved markers remain in inspected renders.",
+    "layout_review": "Passed: every final page received actual visual overview inspection, with detailed inspection of changed mathematics and front matter. No clipping, formula overlap, missing glyphs or unresolved markers were observed.",
+    "nonblocking_layout_notes": [
+      "The long source path on page147 has a short final continuation line; it is legible and fully inside the text area."
+    ],
     "review_receipt_sha256": {
-      "root": "0755b1f1d026a0a16d9b876a0f9298d9373e52e62972ef4882db4a3c65fae9da",
-      "residual_carries": "0e18e5c0c4ce1c28a7138922107b1f7e36ead87c3851c1c88e7e3eb4d53545fc",
-      "carry_precision": "0ce7c1638a8827204130f8b4f08b4614faba106d853e59d1035b10d54e61cab1",
-      "chronological_arithmetic": "3459b7e8bfd5439ee1ccfe2923f76d7644e635cf165e1505d0f4f603e83ab683"
+      "root": "06a8cb5dae4a6aa69b4fdb9ea21c0552cec93f4d80bafecc58bb1c79e4ba7774",
+      "residual_carries": "a01b0ceac7f6138ef75f1b90f2bcd55a2349deef63978975fb12bfbbd5fe8876",
+      "carry_precision": "74c757ae008e8430d2714bb1a471c51b828cb0f4e48372eefcf8bb76121fb115",
+      "chronological_arithmetic": "3382cf2799c22c7f6ac220c63d4840c994d90498d840ab4263846869e212cefd"
     },
     "pdf_changed_after_final_visual_review": false,
+    "integration_corrections": [
+      "Restored sum commands and prose articles after an overly broad notation substitution; token-specific regeneration was rechecked against the reviewed drafts.",
+      "Used the report\u2019s existing calligraphic product notation.",
+      "Made the eventual reduced regime and wave-minimum valuation-one step explicit, and enlarged any hypothetical finite prime set by2,3 before applying the unit theorem.",
+      "Retained the exit-only c=1 scope, all-transition fixed c>1 scope, and fixed-center/infinite-index power-saving quantifiers.",
+      "Shortened front matter to remove two sparse continuation pages."
+    ],
     "full_historical_python_replay_performed": false,
     "historical_Lean_replay_performed": false,
     "external_peer_review_or_formal_verification_claimed": false
   },
   "report_inputs_sha256": {
     ".gitignore": "bf35426f8360d8bcff21a86142e8c45ac20348f2d5f3f5912c0d9172dfb2258f",
-    "README.md": "c4e809c05f933b19fcb7f2d4b91bec023d734622881b5df010d7458c183011cc",
-    "REVIEW.md": "f1f594252e048f70ac952600e81b27fcda3b658082769dd44cd014183b045f54",
+    "README.md": "62453f0005d9fa0ac98d6cb31dba890a6ca510c1b72b0795853d8fe14034e53e",
+    "REVIEW.md": "a96e9041fdabff85585d6858ed1d4f1389265ebb986aca9c5a7df669c97ea09d",
     "build.sh": "1c79cdaa7c7d8710f5e48ebf7c63418e0018c5d4baccc757fa593c15963e1d5b",
     "check_sources.py": "9f040cc2d2c596ff5afa5dd7e4ddf24a42aa1368b2d59348fdda07e0f5602ac3",
-    "dependency_review.md": "a88f837ac89bcd77684884c178354eedee9538e86d122f2f09a4e919bb3cbe59",
-    "main.tex": "9eb1f5a4265094632731676ffec1598efb6a7f310bd1665fd57c577f6c5bef1a",
-    "references.bib": "2c877f8d6817d844e7c5f42e488aba9b07550e0da31d0510abe32b08d6878e4b",
+    "dependency_review.md": "ed0407868ea1260e10deb641e7a2f86cdbbc0dcd3e43c6a3161d6929ac1033ed",
+    "main.tex": "13b4268a3226a62d826b3455038dd263a085a0908eff625323eaef1e7f028472",
+    "references.bib": "d5aff4557ec19a7a59b42e47aa481f3f1e456784295c625186baf3205a46a824",
     "sections/actual_parity.tex": "24c1a72d8126dbbed04c52e8634b146df7cfb38bce320ae36c3e3606e57c05fa",
     "sections/actual_phases.tex": "2f847c7e7baa845a8681604a71ca8b8889ca367bf7cb2507e53bcb9e7bca2dcc",
     "sections/affine_completions_background.tex": "f62202f0249ee62ca2aca8cdca9dd490287d5332b27b718dc8bf03692c3a7911",
@@ -401,6 +649,8 @@
     "sections/carry_lifting.tex": "de6c6b75085aa3beccdcfab62f47397f7c7a34b1c1dd0595e8d7997cda816a9c",
     "sections/carry_lifting_appendix.tex": "f2a7537a5bc2ad22f3ad05d73d0ed13f6fc5d493452023044d86d7d5ee0315e3",
     "sections/carry_precision_appendix.tex": "8c1e1cb417649ec14682b55f5088ffc0fc02076cfe4895b21c322ecd482b332a",
+    "sections/chronological_approximants.tex": "5f07f1ab3216a64d7674e5140954a1af63b832874fa10d6674a6d6faa902bbec",
+    "sections/chronological_series.tex": "d4666a00b1a9fcdf2eb452ac2ae6986ae1bd7259cba35272c8615276b4995b0f",
     "sections/conditional_obstructions.tex": "24eb9b02f7c6e47da86b398e489524bbeaf111be56d62b6ae93afb9a7f5ddc62",
     "sections/conductor_corollary.tex": "77fbee2c290397352ffc570e8d3311b18299895d547f3a8fe7ec706509c25550",
     "sections/deep_conductors.tex": "a2627a4099f792a3cdce486e254ea602d201d4b9b717585d2c00f55d8ffc2eba",
@@ -412,14 +662,16 @@
     "sections/forward_two_completions.tex": "b792d432e4264e2575c3af426f795e5504639c6bdc560d9f57362a7bc6c0739f",
     "sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
     "sections/height_selection_and_debt.tex": "d1f13482206e6f9209b4326fdb9b0f56492d5e897c929d6e4d03bafbf665bfa5",
-    "sections/introduction.tex": "a19969019e6fd5e73563702533e387c9522080332e5f6555cd67d87dabd8e6c0",
+    "sections/introduction.tex": "8034b07c10be4f3f91bd4082f245acd3d16da7d385f956dfe2484421f51554d1",
     "sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
-    "sections/limits_next_steps.tex": "a8852097da5989df6acd2fb6e3752a68b28d4cd55bb0769e1272636a50052470",
+    "sections/limits_next_steps.tex": "aa776146c84daa4eb207406f7b7a62b40e27ae0e85d5456adc3196292a0fc551",
     "sections/orbit_code_separation.tex": "de5e963b1d172173a89ecf19d2080b51ddd9167a3c4739c433701af4d68448a2",
     "sections/orbit_codes.tex": "b5d45b8a49377aaaead0bf41e8418be94084569b6db55a0f904680956717e0a5",
     "sections/orbit_sparsity_appendix.tex": "6663db85206f85d6f712024d1ea8aa3d4f4d8f67aafc754b0ee42058576e8fe4",
     "sections/orbit_sparsity_proof.tex": "36a67c5bdd1c78cd8907b59442ae37504d52152fb30e7d3c973d93f93373ce0a",
     "sections/ordinal_calibration.tex": "97fe4102d69d50a2ca020338a442f4f89f174c6c0983ccbd1a762c03a18ec85a",
+    "sections/pade_specialization.tex": "3382ed1addd2f8c7cb585242a9c98f1df623cd6c3265aa5c6fd176f15314aa52",
+    "sections/pade_specialization_appendix.tex": "34630c5d28ddfe7afe70a08fca1e7344c055c947fbad3e977d514c6e5d41de33",
     "sections/paired_bridges.tex": "859cb1a695bac5001ba57a991048679ed77ff0b787aab22e7828151403360d50",
     "sections/paper173_algebra.tex": "2bc55d76d529b7dd9497767f8d59a5e83a91fce9722c1236f02075443492a56d",
     "sections/paper173_application.tex": "9572340e776ea9fb413de5111d8b7dbd513a4a0affd649cc4a6bff1a3a4267c9",
@@ -433,6 +685,7 @@
     "sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928",
     "sections/paper19_scope.tex": "2791bec057cf2203c32b2aa4d998a6a4319531250fdec96dc12e194a5b418384",
     "sections/parity_gap.tex": "416d792d8142efff65924ae1a671498dbdde1bed27004e06bf449f6a888cc9fa",
+    "sections/positive_center_units.tex": "bae769265d8d791b3599f64492d7fbb5a369506e439b3f7bd31f3a366dd45273",
     "sections/rational_constraints.tex": "96cd17fc3b78af71dfaec1b36460fe8865eed3eb0b97578f15ef38f8a1f38be3",
     "sections/rational_coverage.tex": "4b3d75f5ca49c27be9c62311450c8c4e6d653bb1180e871b3bd6cc163fb6a4d4",
     "sections/rational_rank_obstruction.tex": "c02ecfbc90fd892e9fc8743b9634fe2d3806d01c6a992f1737cd19cd99d201f0",
@@ -447,6 +700,7 @@
     "sections/rstation_review.tex": "68625eee94673f9ab3820eed52d2635e3f064fe56a995b443fb311ec60626d27",
     "sections/search_evidence.tex": "4ec13979b785a050ffaa0f0b032f5c93e36ecd9fac95a7ff80840065aa1bd747",
     "sections/selectors.tex": "152bdbd011a41b7ea0e48ffbc276c79628f252c31823ba1e8dd7858844be4240",
+    "sections/shifted_state_units.tex": "45867c03f6dc28e1d345753465f91bc488bbc9ae2fccf9aa590d178bfa81669b",
     "sections/smaller_obligations.tex": "cd3840a6f4bcb620e30ca4426e960568b40768238a711808c431b6a47cf1fe73",
     "sections/source_arithmetic_appendix.tex": "f67919d6be048a18736b6df12ac0ba3598e347826ddac13c8156a859518c3d37",
     "sections/source_cylinders.tex": "f113de0f6c4deee916fc32376eb45aee244fc80b4c5364d8aeb9a237396f489c",
@@ -460,6 +714,6 @@
     "sections/structured_families.tex": "f0dbb38e332d28b8bcd9ee40d00e31075dcc8a32c3d294ad1e2bd23d31710e9e",
     "sections/structured_word_obstruction.tex": "28d97f2d8638e7a965ff500a7037c31eaeaffbec2d7a36697c2cf1ec543fa752",
     "sections/tao_uniform_renewal.tex": "0e5edbb89bb524800771ec5d6c648cae4fb8440195c995f176ef33e385447020",
-    "source_manifest.json": "dc50b543c9b79912ba22b7339b868a6b197abe6ea4a5f0cfc103895fca2d0e29"
+    "source_manifest.json": "30c270a23e47d4460830a273da17d98305470697c4d24bf012c809477c86ae71"
   }
 }

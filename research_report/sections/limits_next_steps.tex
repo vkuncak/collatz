@@ -362,82 +362,84 @@ sufficient to exclude one word and with actual parity guards retained.
 Each direction has a downstream implication available in the report.
 What remains is to establish its premise for the actual integer inputs.
 
-\subsection{Arithmetic milestones for source words and rational series}
+\subsection{Next milestones for actual source words and shifted numerators}
 \label{limits:orbit-code-program}
 
-The orbit-code continuation adds a global formulation with a
-different quantifier structure.  Proposition~\ref{forward:converse}
-identifies a nonrepeating positive orbit with a positive valuation
-code whose chronological series has a finite real value and a
-negative odd integer dyadic value.  This uses the existing Bernstein
-identity and the reciprocal-summability consequence of classical
-orbit sparsity \citep{garciatal1999}.  It is an exact reformulation
-of the divergent-orbit obstruction; possible additional cycles
-remain separate.
+The finite residual task now has a narrower exact interface.
+For $r\ge4$ and $n\le3L-2$, Section~\ref{carryprune:section}
+makes survival under the full source filter equivalent to
+$\Gamma_0>1$ and the integer prefix barriers $S_i\le U_i$.
+The exact maximum $\mathcal M_{r,n,s}$ reduces the permitted carry
+interval, with the simpler bound
+$F_n<\Gamma_n(n/4+5/27)$.  The interval is not proved empty.
 
-The direct approximation test now has a precise limitation.
-For the raw sums $Q_n$, positivity forces
+The immediate pointwise objective is to exclude every remaining
+carry at $n=\lfloor17L/8\rfloor$ and the deficient totals.
+For a proposed suffix of length $k$ with $3^k$ at least the carry
+count, Proposition~\ref{carrylift:suffix} leaves at most one
+integer candidate.  Its predecessor is reconstructed by
+Proposition~\ref{carrylift:backward}, and
+\eqref{carrylift:prefixtest} gives the offset demanded of the
+missing prefix.  A useful theorem must rule out that prefix match
+for the prescribed residual source, retaining every original-target
+guard, or give a source-dependent count strictly below one.
+For a formal word, the source-precision budget remains
+\eqref{carrylift:budget}; the countermodel in
+Appendix~\ref{carrylift:appendix} shows that a mere residue match
+does not close it.  Away from coefficient crossing, the larger
+target cost in Theorem~\ref{height:debt} must also be retained.
+
+The chronological task supplies an independent global formulation.
+Proposition~\ref{forward:converse} identifies a nonrepeating
+positive orbit with an actual positive valuation code having the
+specified finite real and negative odd integer dyadic limits.
+Possible additional cycles remain a separate question.  The two limits alone do not exclude this code:
+Proposition~\ref{chrono:all-fixed-forms} now rules out \emph{every}
+fixed independent rank-two form system on the raw sums at the
+three natural places.
+
+Fixed periodic completion changes the approximants and exposes the
+quantity that a useful estimate must control:
 \[
- (\alpha-Q_n)|Q_n+y_0|_2\ge3^{-n-1},
+ \mathcal P_n(c)
+ =\frac{h_n|\alpha-R_n(c)|}{y_0+R_n(c)},\qquad
+ H(R_n(c))\asymp_c d3^{n-v_n}.
 \]
-and the six forms in \eqref{forward:six-forms} have product at
-least $1/3$.  Algebraicity of $\alpha$ alone would therefore
-not make those forms satisfy a small-product hypothesis.
-The next approximation task is to find different forms,
-different approximants, or further arithmetic restrictions from
-the prescribed source, with proved height and local-error
-bounds that imply an actual descent criterion.  The estimate in
-\eqref{forward:future-minimum} does not already provide such
-bounds in the prefix length: its future minimum is unknown.
+Theorem~\ref{sunits:exit} and
+Corollary~\ref{chrono:positive-center-units} give an unconditional
+restriction on these shifted numerators: for $c=1$, sufficiently late
+exit pairs cannot both use a fixed finite prime set; for each fixed
+$c>1$, the same holds for every sufficiently late adjacent odd pair.
+This removes that
+arithmetic model.  It gives neither an upper bound for $h_n$ nor
+a useful rate for the real error relative to the reduced height.
+The future-minimum estimate has no known rate in the prefix index.
 
-The inverse-code results should be used with their direction
-of composition retained.  Theorem~\ref{orbit:integer-diagonal}
-classifies integer-valued outer codes; Example~\ref{orbit:five}
-shows why a chronological forward word cannot simply be
-substituted.  Reversing finite actual segments produces changing
-terminal roots.  A fixed-root inverse probability law would need
-a separate forward arithmetic relation and root/depth uniformity
-before it could be applied to that sequence.  Auditing a
-stationary or quotient theorem without this transfer would not
-establish the required source-specific conclusion.
+The next series objective is a quantitative relation among the
+changing shifted cofactor, the real defect, and the full actual
+source code.  A certified positive power saving in the displayed
+product at infinitely many indices for one fixed center would prove
+transcendence of $\alpha$ by
+Proposition~\ref{chrono:algebraic-target}; it would become an orbit
+contradiction only with an independently proved algebraicity
+statement.  An alternative obstruction must have hypotheses valid
+for the unrestricted real target.  Moving centers or higher-order
+Pad\'e pairs also need proved denominator, height, and specialized
+error control; Appendix~\ref{padeeval:appendix} states those
+requirements and gives an actual-source precision counterexample.
 
-Section~\ref{carryprune:section} now sharpens the finite milestone.
-For $r\ge4$ and $n\le3L-2$, the full source filter makes original-target
-survival equivalent to the exact barriers $S_i\le U_i$, together
-with the normalization screen.  The fixed-total maximum
-$\mathcal M_{r,n,s}$ reduces the permitted carry interval, and
-\eqref{carryprune:cap-formula} improves its leading upper width by
-a quarter near crossing.  The remaining interval is not proved empty.
+Inverse-code methods retain a different composition order.
+Theorem~\ref{orbit:integer-diagonal} concerns outer codes;
+Example~\ref{orbit:five} prevents an unproved replacement by a
+chronological forward word.  Reversing actual segments changes the
+terminal root, so a fixed-root inverse probability law still needs
+a source-specific forward transfer with uniform root and depth
+control.  It is not a premise of either new argument.
 
-For a proposed terminal suffix of length $k$ with $3^k$ at least
-the number of carries, Proposition~\ref{carrylift:suffix} leaves
-at most one candidate.  Proposition~\ref{carrylift:backward} then
-reconstructs its predecessor, and \eqref{carrylift:prefixtest}
-tests the offset demanded of the missing prefix.  The next pointwise
-objective is to rule out that prefix match for the prescribed source
-at $n=\lfloor17L/8\rfloor$.  A residue match for a formal word is
-insufficient: its full lifting budget is
-\eqref{carrylift:budget}, and the countermodel in
-Appendix~\ref{carrylift:appendix} attains the first nonzero spacing.
-
-The most immediate finite milestone remains the original-target
-carry exclusion.  For the residual source formula, retain the
-exact height selector, every actual path guard, and the permitted
-integer carries from \eqref{carryprune:carry-window} in its stated
-range, or Proposition~\ref{sourcecarry:guarded-window} more generally.
-Near coefficient crossing there are only $O(L)$ carries to
-exclude, but their offsets still contain the full ordered
-valuation word.  A useful next theorem must show that no
-deficient-total surviving actual word realizes any permitted carry, or
-derive a source-dependent count strictly below one.  Away from
-crossing, its hypotheses must also account for the larger
-original-target cost in Theorem~\ref{height:debt}.
-
-This keeps two concrete avenues available: an arithmetic
-exclusion for the residual family's selected words, and a global
-restriction on the chronological series using information beyond
-its two limits.  The first has the established balance and
-crossing implications ready to apply; the second has an exact
-converse against which a proposed arithmetic obstruction can be
-tested.  The next result should supply one of these missing
-restrictions for actual integer inputs.
+The strongest immediate finite goal is therefore the residual
+prefix-match exclusion.  The complementary global goal is an
+effective arithmetic restriction on the chronological approximants
+that goes beyond fixed prime support and its two limits.  Both
+goals retain exact converse or descent implications already proved
+in the report; the missing estimates must hold for the actual
+integer source.

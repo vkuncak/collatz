@@ -1,3 +1,15 @@
+# Review: chronological approximants and shifted-state primes
+
+Date: 7 December 2026. Branch: research/chronological-approximants.
+Supporting source commit: `6336fa6a44a2dae83914087a0b3d2f08871cc276`.
+
+Independent ordinary reviews checked the raw fixed-form barrier, periodic-center cancellation and local products, all S-unit nondegeneracy and rank calculations, and the Padé specialization bounds. Primary ESS, Bilu, Mahler, rStation 168 and Verger-Gaugry sources were inspected for their stated roles. Two exact production drivers passed. The S-unit theorem is a published deep input, not computationally verified; the Subspace-Theorem consequence is explicitly conditional on algebraicity. No orbit exclusion, cycle exclusion, effective descent rate or new formal verification is claimed.
+
+Final compilation, source/reference checks and rendered review are recorded in
+`report_validation.json`.
+
+---
+
 # Review: residual carry pruning and finite source lifting
 
 Date: 7 December 2026. Branch: research/residual-carry-lifting.

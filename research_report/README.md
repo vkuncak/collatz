@@ -10,11 +10,43 @@ in [references.bib](references.bib).
 
 This continuation includes merged main at
 2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672, after PR #11.
-This report adds research/residual-carry-lifting after the orbit-code
-branch at 414e3d2091256d04c2d472742b7e3b8c0ae123d6.
-Merge its unmerged predecessors first: source-height, then orbit-code.
+This report adds research/chronological-approximants after the carry
+branch at 60e11ff3c384222774d65bd69008c41762bb7b33.
+Merge unmerged predecessors in order: source-height, orbit-code, carry,
+then this chronological-approximant branch. The two new directions have
+separate source components and PRs; this stacking keeps the report linear.
 The current supporting research snapshot is recorded in main.tex and
 [source_manifest.json](source_manifest.json).
+
+## Chronological approximants and prime factors
+
+The new chapter proves a raw-sum barrier for every fixed independent pair
+of forms at each of infinity, two and three. It then computes the exact
+reduced height, dyadic precision and local product for fixed periodic-tail
+approximants. A classical unit-equation theorem gives an unconditional
+restriction on the shifted numerators: along a nonrepeating positive
+orbit, sufficiently late adjacent plateau cofactors cannot both use one
+fixed finite prime set. For every fixed positive rational center above
+one, the corresponding conclusion holds at every odd transition.
+
+The background is attributed to Mahler, rStation paper 168, the published
+ESS theorem and the Subspace Theorem. A short two-unit argument also
+removes the wave-height assumption for the prime-set assertion called
+Conjecture 3.2 in Verger-Gaugry's paper, using exactly its defined set.
+No Collatz conclusion or priority claim is inferred. The conditional
+approximation result explicitly assumes algebraicity of the real limit.
+
+The new appendix audits Padé specialization. Its concrete actual-source
+control at 263 loses dyadic precision; generic height and error bounds
+identify what additional structure must be proved. The appendix does
+not claim that every Padé strategy fails.
+
+Proofs, primary-source roles, ordinary reviews, and two exact drivers are
+in [chronological-approximants/](../research_directions/chronological-approximants/README.md).
+All 513 prior frozen research-source hashes and every prior labeled
+statement are preserved. Build and rendered-review details are recorded
+in `report_validation.json`. The final main section states the remaining
+source-prefix and quantitative approximation objectives.
 
 ## Residual carry pruning and exact source precision
 
@@ -49,7 +81,7 @@ applications.
 | Constructing smaller-source certificates | Can a finite construction produce an integral source smaller than the original target? | Termination ranks, rational image coverage, selectors and phases, rational-center families, height and approximation background, inverse arithmetic. |
 | Controlling actual parity | What forces the specified residual trajectory to descend? | A proof of density-one first descent and its limits, rational target coordinates, the actual checkpoint and parity classifier, balance and cumulative constraints. |
 | Structured words and approximation | Which proposed parity patterns are incompatible with a rational input? | Word complexity, mechanical words, substitutions and formal Padé approximation, the expanding paired-block example, finite disagreement and complexity bounds. |
-| Literature and proof program | What can be reused, and what is still missing? | The rStation comparison and finite local-complexity audit, fixed-total and source-conditioned Syracuse offsets, integer-source distributions and their limitations, orbit sparsity and real/p-adic coding, followed by exact actual-family and global arithmetic objectives. |
+| Literature and proof program | What can be reused, and what is still missing? | The rStation comparison and finite local-complexity audit, fixed-total and source-conditioned Syracuse offsets, integer-source distributions and their limitations, orbit sparsity and real/p-adic coding, exact carry lifting, chronological approximants and shifted-state prime restrictions, followed by the remaining arithmetic objectives. |
 
 The introduction has a notation table and reading routes. The last main
 section is the proof program. Appendices retain detailed parser catalogs,

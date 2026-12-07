@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "911b06c25ff5c149b244d0bcf107932c1bffbcd8",
-  "scope": "Integrity of all 499 earlier frozen sources plus reviewed residual carry pruning and exact source-lifting criteria. Ordinary mathematical proofs and finite controls; no uniform residual descent or historical formal replay.",
+  "research_snapshot": "6336fa6a44a2dae83914087a0b3d2f08871cc276",
+  "scope": "Integrity of all 513 earlier frozen sources plus reviewed chronological approximation formulas, shifted-state unit-equation applications and a Pad\u00e9 specialization audit. Imported deep theorems are explicitly scoped; no Collatz proof or historical formal replay.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -515,7 +515,23 @@
     "research_directions/residual-carry-lifting/proof_review.json": "374c2f705761d22f7b5c8cc3c94dcf3939a44f61ab48eab22c0036aee6ea7182",
     "research_directions/residual-carry-lifting/verify_beatty_carry_pruning.py": "964625b8085f004abc2fb282c1ab9574f6f257017b5ab4d4542e1c29d072179d",
     "research_directions/residual-carry-lifting/verify_beatty_review.py": "00885589e076594fc5081d3fa36d7f27c70576572156fd42c3eb0c8baaefff48",
-    "research_directions/residual-carry-lifting/verify_carry_precision.py": "0124b468dcfbf34c04736009ad406567452ba4ff09659e94480ca8b97077df96"
+    "research_directions/residual-carry-lifting/verify_carry_precision.py": "0124b468dcfbf34c04736009ad406567452ba4ff09659e94480ca8b97077df96",
+    "research_directions/chronological-approximants/ARITHMETIC_APPROXIMATION_EXTENSIONS.md": "c522670634a84eb1df73cd32632b66e672a301ec3c0afcc36be350151e8a0866",
+    "research_directions/chronological-approximants/FIXED_FORMS_REVIEW.md": "67745fe7e275afec5bda92af649a5eded78ab305f73765d90e1f8e5284f6a51a",
+    "research_directions/chronological-approximants/PADE_AUDIT.md": "7aeb1dfbecc686a72ac5971cfb80d00793b29f66f9ca93bafee7b422f11a76d7",
+    "research_directions/chronological-approximants/PADE_REVIEW.md": "59142a5c5c54acede26b4bcf2c073d02e82b585257b6c63ab86c1c59da340fcd",
+    "research_directions/chronological-approximants/README.md": "864ee63ff3818b9081f3e16e473c28498857c421c98953969a4dc5744d19c5ed",
+    "research_directions/chronological-approximants/ROOT_REVIEW.md": "5ad9defdc3261a995522c154cf53afebce10d29bb04f796fd6dc5a4142e004a7",
+    "research_directions/chronological-approximants/SECOND_S_UNIT_REVIEW.md": "52ac0e0446b7a944d900b1d85c2c91d742a20eeea62a2543cb219f34ba4b1e3d",
+    "research_directions/chronological-approximants/SHIFTED_STATE_S_UNITS.md": "5d790ce03db9d15a63cb02f6cac0ffacbcd79c1d55fa9cda8712667f27883a58",
+    "research_directions/chronological-approximants/SOURCES.md": "26289d2924ec9d66a9e5f20adba233f00da7a570d5e41e82f89bae03b5cbaafc",
+    "research_directions/chronological-approximants/S_UNIT_REVIEW.md": "607e1308f4313ac0215c7e91d50e7bc34357bfdf2bdd2e004386dd3f37cac1a6",
+    "research_directions/chronological-approximants/artifact_manifest.json": "631a3a22ddc98d925defe39a84ae2a703ae9cdc58b4e25d9cb24b2338fbdb307",
+    "research_directions/chronological-approximants/proof_review.json": "d114c99889ad63059a2ca5b2c3ebefac3ddf64ab23b04302f42230b08a6ffc8b",
+    "research_directions/chronological-approximants/series_approximants_receipt.json": "a709619fb5a9559d8ae80195cad03539694bcce9bdfc9c31419e5b6660b88eee",
+    "research_directions/chronological-approximants/shifted_units_receipt.json": "be89f142b9d2cdfda87224b0d3435999877572135d9b0a19f158ca043a77b3ea",
+    "research_directions/chronological-approximants/verify_series_approximants.py": "366711fa9c2bf43dfc681e3a14517c54ad014074202473d85f9156f64772cbb3",
+    "research_directions/chronological-approximants/verify_shifted_units.py": "d0d1f181b7c84d1dfefa0df02a6c45dfe8185b31b1b08c09579847ebc3188b84"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",

@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "scope": "Exact finite identities. Does not test existence of an infinite nonrepeating orbit, asymptotic claims, or the Subspace Theorem.",
+  "periodic_centers": {
+    "starts": {
+      "positive_odd_below": 400
+    },
+    "positions": "0 through 15",
+    "reference_blocks": {
+      "length": "1 through 3",
+      "valuations": "1 through 3",
+      "count": 39
+    },
+    "cancellation_and_precision_cases": 122049,
+    "six_form_product_cases": 107387,
+    "actual_periodic_block_cases": 5301,
+    "exact_agreement_cases": 244098,
+    "positive_center_unit_reduction_cases": 16000
+  },
+  "pade_counterexample": {
+    "formal_order": 7,
+    "pade_value": "-43/63",
+    "real_and_dyadic_series_value": "67/9",
+    "pade_error": "512/63",
+    "pade_error_v2": 9,
+    "raw_error": "1024/729",
+    "raw_error_v2": 10,
+    "scope": "A positive valuation code with eventual ones, not a positive integer divergent orbit.",
+    "actual_positive_source_control": {
+      "source": 263,
+      "states": [
+        263,
+        395,
+        593,
+        445,
+        167,
+        251,
+        377,
+        283
+      ],
+      "valuations": [
+        1,
+        1,
+        2,
+        3,
+        1,
+        1,
+        2
+      ],
+      "dyadic_series_value": -789,
+      "pade_error": "-49664/63",
+      "pade_error_v2": 9,
+      "raw_error": "-579584/729",
+      "raw_error_v2": 11,
+      "scope": "Dyadic precision only. This source reaches the known cycle, so its infinite real series diverges."
+    }
+  }
+}

@@ -1,3 +1,15 @@
+# Chronological continuation: dependency review
+
+Date: 7 December 2026. Branch: research/chronological-approximants.
+Supporting source commit: `6336fa6a44a2dae83914087a0b3d2f08871cc276`.
+
+The new series chapter uses the existing actual chronological identities and orbit-sparsity convergence theorem. Fixed-form and periodic-center identities are elementary deductions. The unconditional finite-prime restrictions use ESS Theorem 1.1 with fixed coefficients, a product group of rank 2|S|+1, checked nondegeneracy, and an injective transition map. The conditional power-saving exclusion uses the Subspace Theorem only under algebraicity of the real limit. The Padé appendix uses finite convolution and determinant bounds. Mahler and rStation 168 supply attributed context; no survivor-map theorem or Bennett–Billerey assertion is imported. The carry chapter is a report-stack predecessor, not a proof dependency of the unit equations. All 513 prior frozen sources and all earlier labeled statements are retained.
+
+Final compilation, source/reference checks and rendered review are recorded in
+`report_validation.json`.
+
+---
+
 # Residual carry continuation: dependency review
 
 Date: 7 December 2026. Branch: research/residual-carry-lifting.

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "component": "approximation-benchmark",
+  "scope": "Integrity of ordinary proofs and exact finite controls; hashes are not mathematical proofs.",
+  "files_sha256": {
+    "CONTROL_AUDIT.md": "8214b2bca4d8c36d08672f4e80fbdf1a63fcd61531796d8054648e213387a823",
+    "README.md": "9b27e52ff307f4baa59388943b4b82ed85d82fdf92527e6f615519a3c02df07a",
+    "REVIEW.md": "e87992320283feff76e3cea645fc26f42e650f03728118499e06e8464395862d",
+    "benchmark_comparison_receipt.json": "7f5a048845168b2a9a1c9b50aa4ccb03823622c1357dba3ac32ad102fbff7a6f",
+    "benchmark_receipt.json": "346f61c245b9917c820ddfb091d193cc33e208a0796ef3b72b48e6e2dbf7b855",
+    "benchmark_records.json": "c96f9af357b3938215eb5e0339125a88ae8aa3f8d88e2bcc765208e7908e4afe",
+    "build_benchmark.py": "c23ed5eb417a8aece94fe98f9dd6445aa5b2c338d6693fdda7aca0a9806ff3c5",
+    "check_controls.py": "3d668ff5fcae10009647ef3e8de972ddde27117ec58b7f5e25d0a4d41c32e000",
+    "compare_benchmark.py": "b5c3e0b2cd932c588dd31fd7d162d32aea4c55fcd3159868917c4822f40b355f",
+    "control_receipt.json": "241e6ece3a4986b8227449c6d85f4ef5fc6b53455391cec31fccfc33637c7af3",
+    "proof_review.json": "419c5134d8956faa7594a7f07600add7594f839f9f799b281e380f6d3463f8ab"
+  }
+}

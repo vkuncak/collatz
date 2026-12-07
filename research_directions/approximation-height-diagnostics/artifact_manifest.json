@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "component": "approximation-height-diagnostics",
+  "scope": "Integrity of ordinary proofs and exact finite controls; hashes are not mathematical proofs.",
+  "files_sha256": {
+    "APPROXIMATION_CHANGES.md": "37102eaefed4bb4fce068acb9783f2e2abbbdb1eb65a37c7ca8a401783089155",
+    "APPROXIMATION_REVIEW.md": "0cbef23f2d2dbf4223197ebb1ec3022602c3db1b02927714267da22579455144",
+    "MANUSCRIPT_REVIEW.md": "df5a38a507a936e3b6ae549ec0a29330eba6edd51ca2000d790c0764faec67f9",
+    "README.md": "34b52e924f8f34ee8207c0ab3b0eab79f517a1de3e3b99239429d28dc6ca1608",
+    "ROOT_REVIEW.md": "e3f911b8021f717d78c3abf06b16d1740ad236121343dc00b283ad412d269af5",
+    "approximation_changes_receipt.json": "3738dce4f6efee686e924466a22c1954f935d95bbaad74dd3fcfb5f7c2d35528",
+    "proof_review.json": "3ee7083208fea45768250245ef63f07eb2c91b2272561aa14df28231d7925a03",
+    "verify_approximation_changes.py": "46e7bd081cf9b2ba1945e055c694c2dd29eab9aa6ae8875c4721b6996421d5c2"
+  }
+}

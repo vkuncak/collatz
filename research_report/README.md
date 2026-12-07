@@ -8,13 +8,42 @@ The LaTeX entry point is [main.tex](main.tex); chapter sources are in
 [sections/](sections/), and published and manuscript sources are recorded
 in [references.bib](references.bib).
 
-This continuation starts from merged main
-`3fecd2c5b21ea98dc9d45d02ca678e6a75ae9999`, including PR #16.
-The branch `research/trajectory-bridges` targets `main` directly. It
-connects the existing directions and adds a common-trajectory reading route;
-its PR is the only new merge required for this continuation.
-The supporting research snapshot is fixed in `main.tex` and
-[source_manifest.json](source_manifest.json).
+This continuation starts from PR #17 at
+`26c321103b81bb3ec3edb2148248a322162c15f3` on
+`research/finite-phase-units`. Merge PR #17 first if it is pending, then
+this phase-dictionary continuation. Residual block-arithmetic certificates
+are kept on a separate continuation branch. The source snapshot is fixed
+in `main.tex` and [source_manifest.json](source_manifest.json).
+
+## Finite phase dictionaries and source height
+
+A fixed finite dictionary of reduced centers `u/d>=1` with odd numerator
+and denominator can now vary with the actual phase. The shifted-state unit
+equation has exactly one degeneracy: `2^a c'=3c-1`. A published theorem
+bounds all distinct smooth transitions outside that degeneracy. The zero
+edges form a functional anchor graph and consume dyadic precision exactly.
+
+On a nonrepeating positive orbit, infinitely many states escape every
+center in the dictionary over every fixed finite prime set. A separate
+source-height budget bounds any actual labeled prefix in terms of its
+number of nonzero phase defects. Combined with the unit-equation count,
+it bounds the length of a wholly smooth distinct-state prefix by a huge
+constant times the logarithm of its starting value, and gives a logarithmic
+count of simultaneous escape states.
+
+The explicit binary family `((10)^(3k)0111)_2` has fixed initial precision
+but an unbounded resonant reset into the earlier `(1,2)` shadow family.
+It shows why the source-height dependence is necessary. Neither this
+family nor exit from its periodic prefix is claimed to settle termination.
+A residual survivor must eventually escape any fixed dictionary/prime
+model, but no result forces it to admit such a model.
+
+Proofs, primary-source scope, exact controls, and independent reviews are
+in [phase-dictionary-units/](../research_directions/phase-dictionary-units/README.md).
+The two new drivers passed 452,124 and 906,020 overlapping exact assertions.
+The deep unit theorem and the real logarithmic bound are mathematical
+inputs/proofs, not conclusions inferred from finite tests. No historical
+Lean replay or new proof-assistant declaration is claimed.
 
 ## One trajectory in the different approaches
 
@@ -371,13 +400,12 @@ branches and their concrete entry points:
 - research/source-height-gap
 - research/orbit-code-separation
 
-They inherit the common exposition. The source-conditioned continuation
-was merged in PR #11. Merge the source-height branch first, then this
-orbit-code branch. This PR targets research/source-height-gap while the
-parent is unmerged; it can be retargeted to main after that merge.
-Their component notes preserve the distinction between pointwise source
-arithmetic, composition ensembles, and inverse paths. The current component
-is [orbit-code-separation/](../research_directions/orbit-code-separation/README.md).
+These are historical direction names; their component notes remain in the
+repository after integration. The current merge order is stated at the top
+of this README. The current phase-dictionary and residual block-arithmetic
+continuations remain separate, while sharing the expository report.
+Pointwise source arithmetic, composition ensembles, and inverse paths keep
+their different hypotheses and completion criteria.
 
 ## Build and verify
 

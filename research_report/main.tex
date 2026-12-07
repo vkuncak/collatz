@@ -36,10 +36,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/8fba8d779b66948be807599c34426549449409cd/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/e1dc7e1965c587f6f192928d0ec67b13d9de6403/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{8fba8d779b66}}
+\newcommand{\snapshot}{\texttt{e1dc7e1965c5}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
@@ -75,10 +75,11 @@ Classical orbit sparsity supports an exact chronological real/dyadic
 reformulation. Every fixed independent rank-two system at the three
 natural places has a raw-sum approximation barrier. Periodic completion
 gives exact reduced-height and local-error products. A published
-unit-equation theorem forces escape from every fixed finite prime set
-for adjacent plateau cofactors and for adjacent states shifted by a
-fixed rational center greater than one. These unconditional restrictions
-do not supply a sufficient real-error or cofactor growth rate.
+unit-equation theorem restricts fixed prime support for shifted states.
+For a finite dictionary of periodic centers, nonzero smooth transitions
+are bounded in number; zero-defect phases consume dyadic precision.
+Source height then bounds wholly smooth prefixes. These restrictions
+do not supply the required real-error or cofactor growth rate.
 
 A common-trajectory comparison identifies slack with endpoint height
 within the linear budget and tracks persistent source errors through
@@ -156,6 +157,7 @@ validation are supplied alongside this document in
 \input{sections/orbit_codes}
 \input{sections/chronological_series}
 \input{sections/trajectory_bridges}
+\input{sections/finite_phase_units}
 \input{sections/limits_next_steps}
 
 \clearpage

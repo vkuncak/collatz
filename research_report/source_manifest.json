@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "8fba8d779b66948be807599c34426549449409cd",
-  "scope": "Integrity of all 570 earlier frozen sources and the reviewed common-trajectory bridges, exact controls, and expository figure. No uniform descent, entire-family termination, or new historical formal replay.",
+  "research_snapshot": "e1dc7e1965c587f6f192928d0ec67b13d9de6403",
+  "scope": "Finite phase dictionaries, exact unit-equation degeneracies, actual source-height budgets, simultaneous prime escape, and explicit resonant-reset controls. No unrestricted cofactor or real-error estimate is inferred. All 593 prior frozen sources are preserved; no historical formal replay.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -595,7 +595,21 @@
     "research_directions/trajectory-bridges/trajectory_comparison.png": "559b05b28ac38c07710dfc3fb6e44549d6cca7ede551a922247f1a1a306f1033",
     "research_directions/trajectory-bridges/verify_comparative_trace.py": "594192d3b10068607b81fde7fb2a8d0d7a397bee028ac05698c56e0bae5e314d",
     "research_directions/trajectory-bridges/verify_cross_coordinate.py": "126360406423cf9e28d9ff9bf57e1f20b012a181fe7f3ea9f855b1980867b189",
-    "research_directions/trajectory-bridges/verify_global_bridges.py": "5a495e92dde46ba3c8f8e3fac3c84ee20c4fa740583e65c1376872dfd71dbcd7"
+    "research_directions/trajectory-bridges/verify_global_bridges.py": "5a495e92dde46ba3c8f8e3fac3c84ee20c4fa740583e65c1376872dfd71dbcd7",
+    "research_directions/phase-dictionary-units/CROSS_REVIEW_OF_FINITE_CENTERS.md": "66f71a1bbbc22e619af0d8c49d8def1e79fe0019bbbd9ec65e72b9d82d3743c7",
+    "research_directions/phase-dictionary-units/FINITE_CENTER_ESCAPE.md": "f3ff8286cc8632915d7fdfea165936cd8554ae3e8106e1abb205a845b9deca99",
+    "research_directions/phase-dictionary-units/FINITE_CENTER_INDEPENDENT_REVIEW.md": "cde7f26a9c091727327849b654eb81815bf8c225a5900b2bd76e071eb0629867",
+    "research_directions/phase-dictionary-units/PHASE_MANUSCRIPT_REVIEW.md": "ea691932a0b3aee3a39eb147252ad710a27e87d4e3c45f521e9530bbfb86849b",
+    "research_directions/phase-dictionary-units/README.md": "bf10da099f76670dfe8387c5843a3e6d910d55e45337023bea87429a1c20784e",
+    "research_directions/phase-dictionary-units/RESET_BUDGET_AND_SOURCE_HEIGHT.md": "fff814ae36a571ad530c07fc3515eb2f70d2cc96033fae010d51188734d12931",
+    "research_directions/phase-dictionary-units/ROOT_REVIEW.md": "28171448b4ef1d8695101e7b935aa69ff2a6869eb3bc3f8a9d5acf2dae007181",
+    "research_directions/phase-dictionary-units/SOURCES.md": "833980936d20bbc864a238c070794e9f4f19cd5b158afbcf46764e0243d1352f",
+    "research_directions/phase-dictionary-units/artifact_manifest.json": "3c73000ab11265aec79d6b7a98ea568ebd3955b767e6381833603e471054031e",
+    "research_directions/phase-dictionary-units/finite_centers_receipt.json": "b3c5cbfa0196c98d36629f51aa7011a4f177a467c9841d16c0589a2ba860c5bc",
+    "research_directions/phase-dictionary-units/proof_review.json": "60ca4d397ff6c75ed7eef8b119cfda7cbb15887dd49670eca1b0be47486ffdff",
+    "research_directions/phase-dictionary-units/reset_budget_receipt.json": "b25a2cab07f758c9a136cafe3bc56f988a847e986fcaf5e9af2020799c214a0f",
+    "research_directions/phase-dictionary-units/verify_finite_centers.py": "b1d43af4f576c0370216c33841bdd677b42ebbb58e53d970a5f7174b7ec535a7",
+    "research_directions/phase-dictionary-units/verify_reset_budget.py": "ce7cf426d3c2245aa3f06b90cb480bc0d8944cbd8abe9d473791528a320937b7"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -784,5 +798,26 @@
     "universal_Collatz_coverage_proved": false,
     "new_Lean_declarations": 0,
     "previous_source_hashes_preserved": 570
+  },
+  "phase_dictionary_units": {
+    "artifact_manifest": "research_directions/phase-dictionary-units/artifact_manifest.json",
+    "frozen_artifacts": 13,
+    "baseline_report": "26c321103b81bb3ec3edb2148248a322162c15f3",
+    "previous_source_hashes_preserved": 593,
+    "finite_dictionary_nonzero_smooth_transition_bound": true,
+    "actual_zero_phase_precision_budget": true,
+    "source_height_bound_for_actual_labeled_prefixes": true,
+    "simultaneous_dictionary_prime_escape_on_nonrepeating_orbits": true,
+    "effective_entire_covered_prefix_length_bound": true,
+    "effective_last_exception_index_claimed": false,
+    "fixed_dictionary_or_prime_support_for_arbitrary_bad_words_proved": false,
+    "reset_family_full_termination_claimed": false,
+    "real_logarithmic_budget_proved_analytically_not_sampled": true,
+    "finite_checks": [
+      452124,
+      906020
+    ],
+    "uniform_residual_descent_proved": false,
+    "new_Lean_declarations": 0
   }
 }

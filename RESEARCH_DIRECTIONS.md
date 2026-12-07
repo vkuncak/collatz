@@ -1,16 +1,19 @@
 # Research directions and branch boundaries
 
-The common expository revision was merged into main in PR #8, and the
-finite-complexity audit and structured-parity continuation in PR #9.
-The first-passage offset analysis was merged in PR #10 and the source-conditioned
-continuation in PR #11. The current source-height work starts from main at
-`2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672`.
+The integrated foundation through PR #16 is on `main`. The common-trajectory
+comparison is PR #17, with report commit
+`26c321103b81bb3ec3edb2148248a322162c15f3`.
 
-The source-height and orbit-code continuations are separate, stacked branches.
-Merge source height first; orbit-code separation then adds the literature
-reconstruction, chronological real/dyadic equivalence and its approximation
-barrier. The latter branch starts from the source-height report commit
-`a4a0c1ea9ccebd1fc66b1132eead3e958451e510`.
+The current global continuation is `research/finite-phase-units`, based on
+PR #17. It extends fixed-center unit equations to finite phase dictionaries
+and derives source-height budgets. The residual short-certificate and
+block-congruence work is kept on a separate continuation branch.
+Merge PR #17 first if pending, then the phase-dictionary branch; the separate
+residual branch will be stacked after it to preserve report integration.
+
+The table below records the enduring direction boundaries. Historical
+branch names may be removed after their commits have been integrated; the
+component entry points remain the source of the mathematical results.
 
 | Branch | Entry point | Next decisive result |
 |---|---|---|
@@ -40,12 +43,10 @@ of those arguments is claimed.
 
 ## Integration order
 
-The common exposition, paper 173 continuation, first-passage results, and
-source-conditioned results are already merged. Merge research/source-height-gap
-onto main first. The separate research/orbit-code-separation continuation is
-stacked after it. The inverse and actual-parity research briefs remain
-independently reviewable. Future established results should remain in their
-own component directories until report integration.
+The current order is stated above. Shared source snapshots and report
+integration are recorded separately from the mathematical direction of
+each branch. New established results stay in their own component directories
+and cite their precise dependencies when entering the report.
 
 When a result becomes a dependency of another branch, record its
 precise theorem and supporting commit. Do not treat a proposed lemma,
@@ -54,6 +55,4 @@ premise. Keep source-specific balance, structured-word restrictions,
 and universal reduction coverage as distinct conclusions.
 
 Branches can be deleted once their commits are reachable from main.
-The source-height and orbit-code branches should be retained until their work is
-merged or deliberately abandoned; the same rule applies to any
-unmerged inverse or actual-parity notes.
+Retain any unmerged continuation until it is merged or deliberately abandoned.

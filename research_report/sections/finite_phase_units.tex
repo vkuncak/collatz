@@ -1,0 +1,303 @@
+\section{Finite phase dictionaries and source height}
+\label{phaseunits:section}
+
+The family in Section~\ref{trajectory:shadow} explains why a fixed-center
+prime restriction cannot simply be applied after changing the center.
+We now allow a \emph{fixed finite dictionary} of centers and classify the
+additional degeneracies. The published unit-equation theorem bounds
+transitions that change the completed approximant. The remaining
+transitions follow explicit rational anchors and consume the source's
+dyadic precision. Combining the two statements gives a source-height
+bound for a wholly smooth finite prefix and simultaneous prime escape
+along a nonrepeating orbit. Neither statement assumes that arbitrary
+actual trajectories have such a finite arithmetic description.
+
+\subsection{The equation for two different centers}
+
+Fix a nonempty finite set $\mathcal C$ of reduced rationals $c=u/d\ge1$,
+where $u,d$ are positive odd integers, and put $m=|\mathcal C|$.
+Positive convergent periodic centers satisfy these hypotheses, including
+the all-one center $1$. Let $\mathcal S$ be a finite prime set containing
+two, and write $s=|\mathcal S|$. Define
+\[
+ Z_c(y)=dy+u.
+\]
+A positive odd state $y$ is \emph{covered by $\mathcal C$ over
+$\mathcal S$} if at least one $Z_c(y)$ is $\mathcal S$-smooth.
+At an uncovered state, every one of these shifted numerators contains
+a prime outside $\mathcal S$. The centers are fixed before the path;
+the choice of a center at each state may vary freely.
+
+For an actual odd transition $2^a y'=3y+1$ and two centers
+$c=u/d$, $c'=u'/d'$, direct substitution gives
+\begin{equation}
+ 3d'Z_c(y)+du'2^a-d2^a Z_{c'}(y')=d'(3u-d).
+ \label{phaseunits:equation}
+\end{equation}
+The right side is positive. Define its phase defect by
+\begin{equation}
+ \delta(c,a,c')=1-3c+2^a c'.
+ \label{phaseunits:defect}
+\end{equation}
+In the chronological coordinates of Section~\ref{trajectory:dictionary},
+the same defect changes the completed approximant:
+\begin{equation}
+ R_{i+1}(c')-R_i(c)=\frac{t_i}{3}\delta(c,a,c').
+ \label{phaseunits:completion}
+\end{equation}
+Thus a zero defect means both that the approximant is unchanged and
+that the negative rational anchors follow $-c\mapsto-c'$.
+
+\begin{theorem}[Finitely many nonzero smooth transitions]
+\label{phaseunits:finite}
+Put
+\begin{equation}
+ A_s=\exp\!\bigl(18^9(2s+2)\bigr),\qquad E=m^2A_s.
+ \label{phaseunits:exception-count}
+\end{equation}
+There are at most $E$ distinct labeled actual positive odd transitions
+$(y,a,y',c,c')$ for which $Z_c(y)$ and $Z_{c'}(y')$ are both
+$\mathcal S$-smooth and $\delta(c,a,c')\ne0$.
+\end{theorem}
+\begin{proof}
+Fix the ordered pair of centers. Divide~\eqref{phaseunits:equation}
+by $d'(3u-d)$. Its variable triple
+\[
+ (Z_c(y),2^a,2^aZ_{c'}(y'))
+ \in U_{\mathcal S}\times\langle2\rangle\times U_{\mathcal S}
+\]
+lies in a group of rank $2s+1$. The three coefficients are fixed and
+nonzero; primes from $u,d,u',d'$ remain in those coefficients and need
+not be added to $\mathcal S$. All singleton terms are nonzero.
+Before normalization, the three pair subsums are
+\[
+ \begin{aligned}
+ 3d'Z_c(y)+du'2^a&>0,\\
+ du'2^a-d2^aZ_{c'}(y')&=-dd'2^a y'<0,\\
+ 3d'Z_c(y)-d2^aZ_{c'}(y')&=d'(3u-d)-du'2^a.
+ \end{aligned}
+\]
+Only the last can vanish, precisely when $2^a c'=3c-1$, or
+$\delta=0$. Every remaining solution is nondegenerate. The
+Evertse--Schlickewei--Schmidt theorem
+\citep[Theorem~1.1]{evertse2002}, with dimension three and rank
+$2s+1$, gives at most $A_s$ such solutions. The triple uniquely
+determines $(y,a,y')$ for the chosen pair. Sum over the $m^2$ pairs.
+\end{proof}
+
+This is a count of distinct transitions, not a bound on their largest
+state or on the last time they occur in an arbitrary orbit. Repeated
+traversal of a positive cycle repeats solutions. This distinction is
+essential when applying the theorem below.
+\source{research_directions/phase-dictionary-units/FINITE_CENTER_ESCAPE.md}
+
+\subsection{The zero-defect graph and its exact budget}
+
+Draw a directed edge $c\xrightarrow{a}c'$ within $\mathcal C$ when
+$2^a c'=3c-1$. Since the centers have odd numerator and denominator,
+\begin{equation}
+ a=v_2(3c-1),\qquad c'=\frac{3c-1}{2^a}.
+ \label{phaseunits:graph}
+\end{equation}
+Each vertex therefore has at most one outgoing edge. A path longer
+than $m$ edges has entered a cycle after at most $m-1$ transient
+edges. This uses a finite explicit graph; it does not assume that
+arbitrary rational two-adic numbers have periodic Collatz itineraries.
+
+\begin{proposition}[Dyadic budget along a phase path]
+\label{phaseunits:zero-budget}
+Suppose an actual positive odd path follows only zero-defect edges.
+If its initial precision is $e=v_2(Z_c(y))$, its total valuation is at
+most $e-1$, and it contains at most $e$ states.
+\end{proposition}
+\begin{proof}
+At a zero edge,
+\[
+ y'+c'=\frac{3}{2^a}(y+c),\qquad
+ v_2(Z_{c'}(y'))=v_2(Z_c(y))-a.
+\]
+The odd denominators do not affect these valuations. Every shifted
+numerator is a positive even integer, so its valuation remains at
+least one. Sum the decreases, using $a\ge1$ for the state count.
+\end{proof}
+
+For $\mathcal C=\{5,7\}$ the graph is
+$5\xrightarrow{1}7\xrightarrow{2}5$. The actual family
+$2^{3k+1}-5$ follows $k$ circuits, consuming exactly $3k$ of its
+$3k+1$ initial precision bits. Its phase-adjusted approximant is the
+single rational number $5$ throughout. Long finite smooth intervals
+are therefore required controls for the theorem, not exceptions to it.
+
+\begin{corollary}[Simultaneous escape from a finite dictionary]
+\label{phaseunits:escape}
+On a nonrepeating positive odd orbit, infinitely many states are
+uncovered by $\mathcal C$ over $\mathcal S$. After finitely many
+exceptional transitions, every interval of covered states follows the
+zero-defect graph and obeys Proposition~\ref{phaseunits:zero-budget}.
+\end{corollary}
+\begin{proof}
+Nonrepetition makes all starting states distinct. By
+Theorem~\ref{phaseunits:finite}, after some index no nonzero
+smooth/smooth transition occurs for any ordered center pair. Choose
+a smooth center at each state of a subsequent covered interval.
+Every edge has zero defect. An infinite covered tail would therefore
+subtract at least one from a fixed positive dyadic valuation forever,
+contrary to Proposition~\ref{phaseunits:zero-budget}.
+\end{proof}
+
+Equivalently, with $P^+(z)$ denoting the largest prime factor,
+\[
+ \limsup_{n\to\infty}\min_{c\in\mathcal C}P^+(Z_c(y_n))=\infty.
+\]
+This is a simultaneous subsequence conclusion, not convergence of the
+minimum along every index. Late long covered intervals must follow a
+periodic rational anchor after the graph's finite transient.
+\source{research_directions/phase-dictionary-units/FINITE_CENTER_ESCAPE.md}
+
+\subsection{Source height bounds the number of states between defects}
+
+The next bound does not require smoothness or nonrepetition. It applies
+to any finite actual path with arbitrary labels from $\mathcal C$.
+
+\begin{proposition}[Source height and changes of approximant]
+\label{phaseunits:height-budget}
+Let $y_0,\ldots,y_n$ be a positive odd path, labeled by
+$c_i\in\mathcal C$. Let $q$ count its nonzero phase defects, and put
+\[
+ U=\max_{u/d\in\mathcal C}u,\qquad
+ H=\log_2\!\bigl(U(y_0+1)\bigr),\qquad \kappa=\log_2 3.
+\]
+Then
+\begin{equation}
+ n+1\le H\frac{\kappa^{q+1}-1}{\kappa-1}.
+ \label{phaseunits:real-budget}
+\end{equation}
+The weaker bound using only an integer height is
+\begin{equation}
+ n+1\le\lfloor H\rfloor(2^{q+1}-1).
+ \label{phaseunits:integer-budget}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The actual recurrence gives
+$y_{i+1}+1\le(3/2)(y_i+1)$. Since $d\le u\le U$,
+\[
+ e_i:=v_2(Z_{c_i}(y_i))
+ \le\log_2 Z_{c_i}(y_i)
+ \le H+(\kappa-1)i.
+\]
+A zero-defect run starting at $i$ has at most $e_i-1$ edges. If a
+nonzero edge follows it, the next run starts by $\kappa i+H$.
+Starting at zero and iterating through the $q$ nonzero edges gives
+$i_q\le H(\kappa^q-1)/(\kappa-1)$. The final zero run satisfies
+$n+1\le\kappa i_q+H$, proving~\eqref{phaseunits:real-budget}.
+For~\eqref{phaseunits:integer-budget}, use instead
+$e_i\le\lfloor H\rfloor+i$ and the recurrence
+$i_{j+1}\le2i_j+\lfloor H\rfloor$.
+\end{proof}
+
+\begin{corollary}[Finite covered prefixes and an escape count]
+\label{phaseunits:finite-prefix}
+Suppose the starting states $y_0,\ldots,y_{n-1}$ are distinct, and
+let $v_n$ count uncovered states among $y_0,\ldots,y_n$. With $E$
+from~\eqref{phaseunits:exception-count},
+\begin{equation}
+ v_n\ge\frac12\left[
+ \log_\kappa\!\left(1+\frac{(\kappa-1)(n+1)}H\right)-E-1
+ \right].
+ \label{phaseunits:escape-count}
+\end{equation}
+In particular, a wholly covered prefix contains at most
+$H(\kappa^{E+1}-1)/(\kappa-1)$ states.
+\end{corollary}
+\begin{proof}
+Choose a smooth center at every covered state and any center elsewhere.
+At most $2v_n$ edges meet uncovered states. The remaining nonzero
+edges are distinct smooth/smooth exceptions, numbering at most $E$.
+Thus $q\le E+2v_n$; substitute in~\eqref{phaseunits:real-budget}
+and solve for $v_n$.
+\end{proof}
+
+The covered-prefix bound is an explicit
+$O_{\mathcal C,\mathcal S}(\log(y_0+1))$ bound with an enormous
+constant. It does not bound the last exceptional index of an arbitrary
+partly uncovered orbit. The escape count grows logarithmically and
+does not imply positive density or a useful rate for prime sizes.
+The real height $H$ in~\eqref{phaseunits:real-budget} cannot silently
+be replaced by its floor.
+\source{research_directions/phase-dictionary-units/FINITE_CENTER_ESCAPE.md}
+
+\subsection{A resonant reset that the bound must permit}
+
+The valuation-vector obstruction in Section~\ref{bar:resonance}
+already shows that a center change can reset dyadic precision without
+a bound from the incoming vector alone. The following explicit family
+connects that obstruction to the positive shadows above. For $k\ge0$,
+put
+\begin{equation}
+ z_k=\frac{2^{6k+5}-11}{3}
+     =\bigl((10)^{3k}0111\bigr)_2.
+ \label{phaseunits:reset-source}
+\end{equation}
+It is a positive odd integer, and $v_2(z_k+1)=3$. Its next actual
+valuation is one, with endpoint
+\[
+ x_k=2^{6k+4}-5.
+\]
+At this endpoint the center change $1\to5$ gives
+\[
+ v_2(x_k+1)=2,\qquad v_2(x_k+5)=6k+4,
+ \qquad v_2(5-1)=2.
+\]
+The switch occurs exactly at resonance, and its precision gain is
+unbounded although the incoming precision and center difference are
+fixed. The subsequent actual prefix is $(1,2)^{2k+1}$, by
+Section~\ref{trajectory:shadow}; all displayed states remain at least
+$z_k$. Label the initial state by $1$ and the following states by
+the alternating centers $5,7$. There is one nonzero phase defect,
+then a long zero-defect run. The source height grows with $k$, as
+required by Proposition~\ref{phaseunits:height-budget}.
+
+For the formulas, $3z_k+1=2(2^{6k+4}-5)$ proves the first valuation;
+$z_k+1=8(2^{6k+2}-1)/3$ proves its precision. The binary expression
+follows by summing the powers represented by the repeated $10$ pairs.
+At $k=0$ the example starts $7\mapsto11\mapsto17\mapsto13$.
+No assertion about termination of every member is needed.
+\source{research_directions/phase-dictionary-units/README.md}
+
+\subsection{What a residual survivor must escape}
+
+The exceptional transitions in Theorem~\ref{phaseunits:finite} also
+have a finite maximum starting state $M_{\mathcal C,\mathcal S}$;
+take zero if the exceptional set is empty. Above that state, a wholly
+covered path has only zero defects, even if nonrepetition is not assumed.
+For the residual family, survival keeps every odd state above
+$N_r=2^L-1$, while its normalized checkpoint obeys
+\[
+ z+1\le\frac{3^{L+2}+93}{64}<3^L.
+\]
+Consequently $H<\log_2 U+\kappa L$. Since $17/8>\kappa$, the
+objective $n=\lfloor17L/8\rfloor$ eventually has $n+1>H$.
+For all sufficiently large $r$ with $N_r>M_{\mathcal C,\mathcal S}$,
+a surviving objective prefix must therefore contain an uncovered state:
+otherwise its zero-defect budget would give $n+1\le H$.
+
+This is a necessary arithmetic property of a hypothetical residual
+survivor, not an exclusion of that survivor. The transition \emph{count}
+does not provide an effective bound for $M_{\mathcal C,\mathcal S}$.
+More fundamentally, no result forces every shifted numerator of a bad
+word into one fixed prime set or supplies a fixed finite dictionary for
+an unrestricted approximation construction. The new primes may keep
+appearing. The reduced cofactor and real-error problem therefore remains.
+A finite dictionary also remains different from a fixed number of terms
+in a sparse expression.
+
+The formal J71 near-word fails actualness before these theorems apply;
+its frozen source precision from Section~\ref{trajectory:trace} must
+still be checked first. The finite controls verify the equation and all
+subsum cases, rational-center transport, the integer source-height
+budget and the exact identities underlying the real bound,
+the periodic shadows and resonant resets, and a repeated positive-cycle
+control. They do not computationally verify the deep unit theorem.
+\source{research_directions/phase-dictionary-units/FINITE_CENTER_ESCAPE.md}
+\source{research_directions/phase-dictionary-units/finite_centers_receipt.json}

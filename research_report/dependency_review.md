@@ -724,3 +724,22 @@ root-replayed integer equalities after the earlier independent 23,340-check
 replays. No historical Python or Lean suite is claimed to have been rerun.
 The final source/reference/build and visual checks are recorded in
 `report_validation.json`.
+
+
+## Finite phase dictionaries (continuation after PR #17)
+
+The new main section depends on the chronological completion and source
+identity, the previously stated ESS theorem, and elementary actual-orbit
+height growth. Its three-term equation proves the new nondegeneracy cases
+for distinct centers; it does not reuse a fixed-center conclusion without
+checking that change. Odd rational centers and positivity are explicit.
+
+The finite phase graph and dyadic countdown require no general rational
+periodicity conjecture. The source-height budget needs neither smoothness
+nor nonrepetition. Distinct starting states enter only the ESS counting
+consequences. The residual corollary retains every original-target guard
+and the unknown maximum exceptional state; count and height are not equated.
+The reset family illustrates the existing resonance obstruction and is
+kept as a positive finite-survival control. Universal residual descent,
+unrestricted cofactor control, and the real approximation estimate remain
+open. All earlier labeled statements and frozen research sources are preserved.

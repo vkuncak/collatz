@@ -1,3 +1,62 @@
+# Cumulative parity and nonperiodic approximation review
+
+Date: 7 December 2026. Starting unmerged commit:
+`b1412ee05e4b3199c421bb469f24bd1335dcdeaf`.
+Supporting research snapshot: `b9ef319c262605e12373cb88a48b3b6de9c648a2`.
+The continuation remains on `research/arithmetic-reductions`; no merge is performed.
+
+## Established results and remaining statement
+
+The new main section defines positive odd excess and separates a proved
+all-index fixed-window certificate from the still unproved growing endpoint.
+The exact scan covers all r=1,...,4095 through q=8192; the elementary
+E_+(q)<=q inequality extends the result to every larger index. All stored
+4L tails through r=12 pass the same excess bound. An independently replayed
+r7,q164 witness refutes three stronger proposed estimates.
+
+Yu's original prime-two theorem now gives a signed repetition bound after
+an arbitrary actual prefix. Before first crossing, short contracting words
+cannot be at an affine fixed point. Iteration gives a cumulative bound on
+repeated-block descriptions and an effective structural descent criterion.
+The first 3^r-3 tail steps cannot cross even if every bit were even, yielding
+an unconditional lower bound on the number of actual constant runs. The
+height of the late all-odd target is proved to grow with the prefix length.
+
+The Thue–Morse code 0→110,1→1110 is expanding at every prefix and contains
+no fourth power. Its exact 2-adic seed is nevertheless irrational: explicit
+Padé approximants have error valuation 21N+1 and height below 243^(2N),
+contradicting rationality because 2^21>243^2. The proof generalizes to the
+stated paired-block class. Its finite version bounds agreement with an
+actual residual checkpoint by fewer than 21L_r+45 bits. A mismatch does
+not imply descent. The final main section states the remaining endpoint
+bound and the missing coverage needed for a broader approximation method.
+
+## Review, exact checks, and preservation
+
+The approximation proof received independent review by rational_heights,
+diophantine_tools and polynomial_measures. Root reviewed all component
+notes. The arithmetic and search proofs received reciprocal review,
+including the original Yu statement and all height/nonvanishing conditions.
+The source-to-LaTeX review corrected domain, fixed-point, powered-product,
+cutoff and overlapping-count wording; no new theorem formula was changed.
+
+Five component drivers ran. Root independently reran the arithmetic,
+symbolic, Padé and complete-integer control drivers; rational_heights ran
+the complete 33,546,240-bit modular scan and the 6,377,328-bit stored-tail
+audit. These audits overlap. The Padé controls check exact errors through
+10,764 bits and parity guards through 4,096 bits. The finite computations
+control formulas and certify their declared finite windows; the infinite
+claims rest on the written proofs and the checked published input.
+
+The component freezes 17 artifacts plus its manifest and 18 older
+dependencies. All 309 earlier manifested source hashes are preserved.
+The 188 historical formal-artifact hashes and 464 audited declarations
+retain their historical scope. No new Lean declaration or replay is claimed.
+The build, source pin, references and PDF review are recorded separately in
+report_validation.json.
+
+---
+
 # Actual parity continuation review
 
 Date: 7 December 2026. Starting unmerged commit:

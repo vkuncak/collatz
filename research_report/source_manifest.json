@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "913515f4a13fe7ecf6e7b5128e917eefeb3d035f",
-  "scope": "Integrity of cited sources, actual parity continuation, previous arithmetic rounds, exact finite dependencies, and historical formal receipts. No Lean replay or universal parity theorem.",
+  "research_snapshot": "b9ef319c262605e12373cb88a48b3b6de9c648a2",
+  "scope": "Integrity of all cited sources, cumulative parity and Pad\u00e9 continuation, earlier research components, exact finite dependencies, and historical formal receipts. No Lean replay or growing-window parity theorem.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -264,6 +264,24 @@
     "collatz_ordinal/multi_burst_density/results.json": "0fe49abb36bc65b2a56944eb41af7ef168cef4f5be0dd6b0e6102feffa4e0f7b",
     "collatz_ordinal/obligations/RESULTS.md": "36b66ba481b6661e123f75c8224aadffa9542ad0b022d75f2f44217d3dc99394",
     "collatz_ordinal/ordinals/RESULTS.md": "b7cbd37fead1c613fa18a5c508b3b37f662ab15f491f522cd13f3e60264d9555",
+    "collatz_ordinal/parity_gap/README.md": "23d0dd454c27de66f945c5df991e0f95673e44e6aeae5987e40bec3967d2987a",
+    "collatz_ordinal/parity_gap/approximants/RESULTS.md": "05a4c835224c0f5ef4ab152a35d57fae46dc911cf571b71247561a100a32f119",
+    "collatz_ordinal/parity_gap/approximants/receipt.json": "c37ace982d2c377ed65ac83f95d9907a17298ff7e5c52663e31e2a4feed333ed",
+    "collatz_ordinal/parity_gap/approximants/verify_approximants.py": "054eaa0dd15e313840cfea4aa1cf984fa229d9f3bc9fdc29e0755b84e0ed7140",
+    "collatz_ordinal/parity_gap/arithmetic/RESULTS.md": "f90ee23614ec04a7a3c7c16d6554ffe4b227f73eee9ed794b01659125359a07b",
+    "collatz_ordinal/parity_gap/arithmetic/SOURCES.md": "8fe71ec90f9aac35929af3e6353b5968298d9116242d584a14efb8b7cb828fac",
+    "collatz_ordinal/parity_gap/arithmetic/receipt.json": "b043c0469630ba44471d3a572a029e34bd340893fd5fe80e5b6c44cccdf718aa",
+    "collatz_ordinal/parity_gap/arithmetic/verify_arithmetic.py": "35536587cd11ed62c42e306b50aa60add7b2f2b0b56913a39aea67754c677880",
+    "collatz_ordinal/parity_gap/artifact_manifest.json": "67424d5f701e36f7303456fdbe77b395d257a19eac5a532491b8fa72f50348ec",
+    "collatz_ordinal/parity_gap/proof_review.json": "714b8c906073beafd12892ecd7746e577704bbdba11e36ca2041f100d45b91b6",
+    "collatz_ordinal/parity_gap/search/RESULTS.md": "9be77b441af8dda57db7b337f8bc2f7af01136623545381f10b405b087358780",
+    "collatz_ordinal/parity_gap/search/controls.json": "e9162a6390acbae1a679757f39bc1f76c51d27f232b2bd3ea0107b7fac7e3b74",
+    "collatz_ordinal/parity_gap/search/receipt.json": "8bd1a78faedf9c12714ab1a446bd78db57aec62d80083d89e22286b88dd2d30a",
+    "collatz_ordinal/parity_gap/search/search.py": "6bf7b7df0b7fab001f64f30357350152da6e246332ce5a11fe46a36a7bcbc25d",
+    "collatz_ordinal/parity_gap/search/verify_controls.py": "80540ba61fa1f40203afd6f45ae64450464e470fa2cbb820bd0766f07e705d2e",
+    "collatz_ordinal/parity_gap/symbolic/SYMBOLIC.md": "5e2134070f95b3b4be1d8c7a6c05824c7a4634f1c94e3f55aa4aa3aac69b4bf0",
+    "collatz_ordinal/parity_gap/symbolic/receipt.json": "0a11fe955b25afc3b85f63f06c12eeb7e49132883fbea1964b18f390b6f336e8",
+    "collatz_ordinal/parity_gap/symbolic/verify_symbolic.py": "768ec3434b0d84e7c844538dc52de3446b749c3242410f8ee34f2ee2caf29181",
     "collatz_ordinal/phase_clipping/REPORT.md": "a4ecae07aa3ddfdf5a9fa0331aeeb9cb3a965ad5ab4c9b937c348292b706769b",
     "collatz_ordinal/rational_bridge/REPORT.md": "492558a8414a9b0a3bc2a2fc136feff6ab81daaaff131a4f23b6cf95863ddfce",
     "collatz_ordinal/rational_bridge/centers/NOTE.md": "3308d4d11f42d25f960f1550c5d83fbf2870377f177d1005119666a20ca790bb",
@@ -360,5 +378,17 @@
     "largest_input_bits": 1062883,
     "starting_commit": "5ff0e254668bd54e5710990de82f6b942b3b8e3d",
     "all_index_tail_balance_proved": false
+  },
+  "parity_gap": {
+    "artifact_manifest": "collatz_ordinal/parity_gap/artifact_manifest.json",
+    "frozen_artifacts": 17,
+    "validation_drivers": 5,
+    "starting_commit": "b1412ee05e4b3199c421bb469f24bd1335dcdeaf",
+    "uniform_finite_window": {
+      "r_min": 1,
+      "q_min": 1,
+      "q_max": 8192
+    },
+    "all_index_growing_endpoint_proved": false
   }
 }

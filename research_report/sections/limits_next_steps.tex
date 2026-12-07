@@ -5,10 +5,12 @@ Effective approximation supplies uniform inverse exclusions and a
 completed conditional forward argument. The actual parity continuation
 now identifies a common checkpoint, classifies every finite tail word,
 and reduces a concrete linear-time descent target to an odd-step count.
-The recommended next work is to prove that count, or another sufficient
-actual crossing bound, for the designated residual family. Inverse
-certificates that escape the proved template obstructions remain a
-complementary route.
+Cumulative arithmetic now bounds repeated-block descriptions, while
+explicit rational approximants exclude a nonperiodic paired-block
+family. The recommended next work is to extend control of the actual
+odd excess to the growing endpoint, using arithmetic restrictions on
+whole prefixes. Inverse certificates that escape the proved template
+obstructions remain a complementary route.
 
 \subsection{First priority: control the actual canonical tail}
 
@@ -26,6 +28,19 @@ digits. This is a finite test of the proposed uniform statement.
 The stricter half-balance trial at $3L_r$ fails in six of these
 twelve cases and should not be used as a premise.
 
+An explicit stronger sufficient target is
+\begin{equation}
+ \bigl(E_r^+(4L_r)\bigr)^2\le8rL_r\qquad(r\ge6).
+ \label{limits:excess-target}
+\end{equation}
+Corollary~\ref{gap:endpoint} converts this directly to descent; the
+smaller indices are already handled. The bounded-prefix certificate
+proves $(E_r^+(q))^2\le2rq$ for every $r$ when $q\le8192$.
+It also passes all stored $4L_r$ prefixes through $r=12$.
+These are distinct scopes. Proving the growing endpoint is the
+remaining statement; its square-root form is a proposed bound,
+not a probabilistic law assumed for the actual sequence.
+
 The exact parameter classifier changes how this target should be
 approached. Every finite tail word occurs in one parameter class,
 so a fixed list of forbidden words cannot provide the desired
@@ -36,6 +51,24 @@ The missing estimate must couple the ordinary size of the parameter
 to the imbalance of its actual tail at a length proportional to
 $L_r$. Binomial counts on a complete residue system at fixed
 precision do not supply that estimate.
+
+The new arithmetic identifies two concrete requirements for further
+progress. First, a late all-odd run has target height greater than
+$(q+6)\log2$ after a prefix of length $q$. These late-run logarithmic bounds
+therefore cannot be summed with a height independent of the prefix.
+The repeated-description theorem does force descent beyond an explicit
+cutoff for a fixed number of polynomial-length base words, but no such description is
+proved for the actual tails.
+
+Second, the explicit Thue--Morse encoding keeps expanding while
+avoiding every fourth power. Theorem~\ref{gap:pade} nevertheless
+rejects it by comparing the height of rational approximants with
+their exact $2$-adic precision. This gives a concrete nonperiodic
+arithmetic method. The next useful extension would construct such
+approximants for a broader, explicitly specified class of imbalanced
+actual prefixes, with all coefficient heights accounted for.
+Coverage of every possible bad prefix would still need a proof.
+A mismatch with one excluded pattern is not itself descent.
 
 The broader sufficient crossing target remains available if the
 linear count in \eqref{limits:balance-target} is too strong.
@@ -72,6 +105,9 @@ valuation constraint from the special exponent $2\cdot3^r+1$.
 \source{collatz_ordinal/actual_parity/structure/STRUCTURE.md}
 \source{collatz_ordinal/actual_parity/forward_bounds/FORWARD_BOUNDS.md}
 \source{collatz_ordinal/actual_parity/computation/RESULTS.md}
+\source{collatz_ordinal/parity_gap/search/RESULTS.md}
+\source{collatz_ordinal/parity_gap/arithmetic/RESULTS.md}
+\source{collatz_ordinal/parity_gap/approximants/RESULTS.md}
 
 \subsection{Complementary construction: grow the arithmetic information}
 
@@ -136,6 +172,12 @@ version, applied to a Hensel root of the actual inverse polynomial,
 proves Theorem~\ref{approx:algebraic-bands}. Both degree and height
 are accounted for. These are established applications;
 none supplies the missing actual trajectory or congruence coverage.
+The explicit Pad\'e construction of Theorem~\ref{gap:pade} is a
+further successful transfer: a functional product identity yields
+approximants whose precision exceeds their height growth. Its
+paired-block hypotheses are proved and its conclusion is irrationality
+of the particular $2$-adic seeds. It is independent of the unsuccessful
+additive-logarithm substitutions discussed next.
 The elementary short-prefix budget already suffices for a proposed
 $O(r)$-length cofactor construction, and the old six-phase margin is
 uniformly far from a close-power situation.
@@ -193,8 +235,12 @@ remove it. The earlier multiplier-band results force growing expansion
 records on aperiodic paths, but do not yet force the crossing in
 \eqref{limits:crossing-target} or a smaller-source merger.
 
-The next forward objective is \eqref{limits:balance-target}, or another
-proved crossing within \eqref{limits:crossing-target}. The complementary
+The next forward objective is \eqref{limits:excess-target}, the weaker
+\eqref{limits:balance-target}, or another proved crossing within
+\eqref{limits:crossing-target}. Whole-prefix rational approximation
+is now a proved method for some nonperiodic exclusions; extending it
+requires a justified class of actual words and a uniform
+height-versus-precision margin. The complementary
 inverse objective is an infinite residual reduction family outside the
 excluded descriptions. Either result must establish its actual integer
 itineraries and finite exceptions; the available approximation estimates

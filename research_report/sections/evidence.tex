@@ -351,6 +351,45 @@ conditional repeated-connector budget, and new arithmetic reductions remain
 paper proofs with executable support where recorded.  No internal
 theorem discharges universal Collatz coverage.
 
+\subsection{Cumulative parity and explicit Pad\'e controls}
+
+The cumulative-parity component has four proof and computation areas.
+The arithmetic checker compares affine integrality with actual parity
+guards in $32\,258$ cases, checks $65\,520$ signed late-prefix
+identities, and includes $144$ genuine affine fixed-point cases after
+crossing. It verifies $53\,074$ pre-crossing nonvanishing controls and
+$9\,720$ modular cases through $r=128$. Its effective cutoffs and
+forced no-crossing window have exact integer controls.
+
+The symbolic checker tests every possible cube period in a $2048$-bit
+Thue--Morse prefix and every possible fourth-power period in its
+$7168$-bit encoding. It checks the seed identity, exact parameter
+lifts, and $2206$ finite complexity controls. These samples support
+the formulas; the infinite power exclusion has its own proof.
+The Pad\'e checker verifies exact errors through $10\,764$ bits,
+parity guards through $4096$ bits, four paired-block examples, and
+the finite overlap inequalities at ten residual indices.
+
+The exact modular scan covers $33\,546\,240$ parity bits for every
+$r=1,\ldots,4095$ through $8192$ tail steps. Its ordinary-index
+extension to all larger $r$ uses $E_r^+(q)\le q$, not extrapolation.
+A separate audit of the stored $4L_r$ tails through $r=12$ covers
+$6\,377\,328$ bits; the two audit scopes overlap. An independent
+complete-integer replay certifies the $r=7,q=164$ counterexample
+to three stronger estimates. The growing $4L_r$ excess bound is
+not proved.
+
+All five drivers ran, and the root reviewer reran four independent
+control drivers. Ordinary proofs and the source-to-report transfer
+received independent review. The component freezes $17$ artifacts
+plus its manifest and $18$ older dependencies. No earlier research
+artifact changes, new Lean declaration, or historical Lean replay
+is claimed.
+\source{collatz_ordinal/parity_gap/proof_review.json}
+\source{collatz_ordinal/parity_gap/artifact_manifest.json}
+\source{collatz_ordinal/parity_gap/arithmetic/receipt.json}
+\source{collatz_ordinal/parity_gap/symbolic/receipt.json}
+
 \subsection{Separate validation and frontier obligations}
 
 A complete refinement theorem must connect accepted executable

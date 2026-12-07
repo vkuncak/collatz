@@ -35,10 +35,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/913515f4a13fe7ecf6e7b5128e917eefeb3d035f/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/b9ef319c262605e12373cb88a48b3b6de9c648a2/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{913515f4a13f}}
+\newcommand{\snapshot}{\texttt{b9ef319c2626}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Established results and remaining proof obligations}
@@ -74,10 +74,12 @@ latter for finite budgets. A common actual residual checkpoint gives
 an exact parameter-to-parity classifier. An explicit odd-count bound
 in its next $4L$ steps implies descent by time $5L+6$; exact
 trajectories verify that bound at twelve indices, without proving it
-uniformly. A $2$-adic logarithm estimate also bounds repetitions of
-arbitrary expanding words. The main text ends with the missing actual
-balance and coverage statements; a literature audit records the
-external hypotheses and their limits.
+uniformly. Cumulative arithmetic bounds constrain actual tail
+descriptions. Explicit Pad\'e approximants exclude a nonperiodic
+paired-block family by proving its $2$-adic seeds irrational. An
+odd-excess bound is certified for every index through 8192 steps;
+its growing endpoint remains open. The main text ends with the
+missing balance and coverage statements.
 
 Detailed parser and density calculations, intrinsic ordinal models,
 rewriting and ranking obstructions, search evidence, and formalization
@@ -115,6 +117,7 @@ validation are supplied alongside this document in
 \input{sections/arithmetic_reductions}
 \input{sections/arithmetic_approximation}
 \input{sections/actual_parity}
+\input{sections/parity_gap}
 \input{sections/limits_next_steps}
 
 \appendix

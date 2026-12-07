@@ -1,3 +1,29 @@
+# Dependency update: cumulative parity and nonperiodic approximants
+
+Date: 7 December 2026. Research snapshot: `b9ef319c262605e12373cb88a48b3b6de9c648a2`.
+
+The new main section follows canonical actual parity and precedes the
+final proof directions. Results are grouped by their logical purpose.
+
+| Result | Dependencies and use |
+|---|---|
+| All-index bounded-prefix excess | Exact checkpoint cubic recurrence, exhaustive smaller-index scan, E_+(q)<=q for the rest; finite q scope only. |
+| Sufficient growing endpoint | L_r>=128r for r>=6 and the existing balance-to-descent theorem; the endpoint premise remains unproved. |
+| Cumulative description bounds | Signed affine repetition identity, original Yu bound with actual prefix height, and short-word fixed-point exclusion before crossing. |
+| Actual run-count growth | The coefficient cannot cross in the first 3^r-3 tail bits; the description bound applies without a new dynamical premise. |
+| Symbolic expanding word | Thue–Morse cube-freeness and its two-block code; demonstrates the limitation of local repetition restrictions. |
+| Nonperiodic irrational seed | Exact paired affine maps, product functional identity, explicit Padé approximants, and contradictory precision/height growth. |
+| Finite agreement bound | Exact approximation error and ordinary checkpoint size; gives a mismatch, not descent. |
+| Final priorities | The growing odd-excess endpoint, or controlled rational approximants for a justified larger class of actual bad prefixes. |
+
+The entire-tail Morse–Hedlund complement and detailed implementation
+controls remain in the source component; they are not dependencies of
+the active Padé or cumulative-excess results. Earlier labels and sources
+are preserved. The main text still ends with the most promising open
+statements and their precise missing hypotheses.
+
+---
+
 # Dependency update: actual parity and the linear tail target
 
 Date: 7 December 2026. Research snapshot: `913515f4a13fe7ecf6e7b5128e917eefeb3d035f`.

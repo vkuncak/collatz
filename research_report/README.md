@@ -4,7 +4,7 @@ The report is organized around established results and their dependencies,
 with reduction certificates as the common goal of forward descent,
 inverse ancestry, and mergers at later checkpoints.
 The current supporting research snapshot is
-[913515f4a13fe7ecf6e7b5128e917eefeb3d035f](https://github.com/vkuncak/collatz/commit/913515f4a13fe7ecf6e7b5128e917eefeb3d035f),
+[b9ef319c262605e12373cb88a48b3b6de9c648a2](https://github.com/vkuncak/collatz/commit/b9ef319c262605e12373cb88a48b3b6de9c648a2),
 dated 7 December 2026.
 
 **Read the report:** [collatz_ordinal_report.pdf](collatz_ordinal_report.pdf).
@@ -38,9 +38,13 @@ and bibliography in [references.bib](references.bib).
 10. Actual parity tails: a common residual checkpoint, exact parameter
     classes for every finite tail word, a sufficient linear-time descent
     criterion, a uniform repetition bound, and exact trajectories through r=12.
-11. The most promising proof directions: prove the actual tail odd-count
-    bound or another bounded coefficient crossing, with integral inverse
-    constructions as a complementary route.
+11. Cumulative parity constraints: a bounded-prefix odd-excess certificate for
+    every index, late-repetition and actual-complexity bounds, an expanding
+    fourth-power-free word, and explicit Padé exclusion of a nonperiodic
+    paired-block family.
+12. The most promising proof directions: extend odd-excess control to the
+    growing endpoint, with rational approximation of whole prefixes and
+    integral inverse constructions as complementary routes.
 
 The appendices preserve the detailed family/parser catalogue, subset
 density proofs, intrinsic call ranks, abstract ordinal calibration,
@@ -131,6 +135,22 @@ The first descent for r=12 occurs at step 4,044,912 from an input with
 1,062,883 binary digits. The complete compressed parity prefixes and
 an extraction command are stored with the exact computation receipts.
 
+The cumulative-parity continuation proves an all-index bound
+`E_r^+(q)^2 <= 2rq` for `q<=8192`, using all 4,095 smaller indices
+and an elementary inequality for the rest. The proposed extension to
+`q=4L_r` is still open. It also proves a cumulative description bound
+and an unconditional growing run count in the actual residual tails.
+The late-run target height is proved to grow with the preceding prefix,
+which limits direct summation of the local logarithmic estimates.
+
+A separate explicit Padé construction excludes a family of nonperiodic
+Thue–Morse block patterns from rational 2-adic starting values. The
+example `0→110, 1→1110` keeps expanding while avoiding every fourth
+power; its seed is nevertheless irrational. A finite version forces an
+actual residual checkpoint to depart from it before `21L_r+45` bits.
+This proves exclusion of the stated patterns, not descent after a
+mismatch or a uniform classification of imbalanced actual tails.
+
 Selected inputs with millions of digits were proved convergent by exact
 computation. The complete recorded local interval remains 2 through
 100,000; these selected computations do not enlarge a contiguous
@@ -154,6 +174,13 @@ bit-by-bit replays and match their prior hashes. The four larger cases
 have stored phase encodings and checkpoint values, certified logarithm
 enclosures, and exact power comparisons. This continuation changes no
 older research source and adds no formal declaration.
+
+The [cumulative parity component](../collatz_ordinal/parity_gap/)
+adds five exact drivers, independent ordinary-proof reviews, and 17
+frozen artifacts plus their manifest. Its 33,546,240-bit modular scan
+and 6,377,328-bit stored-tail audit have overlapping scopes. All 309
+previously manifested source hashes are preserved; the component adds
+no formal declaration and replays no historical Lean suite.
 
 ## Build
 

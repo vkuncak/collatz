@@ -1,0 +1,132 @@
+\section{Block order and fixed-modulus saturation}
+\label{blockmod:section}
+
+This appendix records a limitation of a broad congruence strategy.
+The finite family below has fixed ends, total, source-prefix cylinder,
+and original coefficient barriers. Its endpoint interval is extremely
+narrow while its numerators cover many coprime residues. Its real
+position does not coincide with the retained $J=71$ cell. The construction
+therefore supplies a control on proposed generic selectors, not another
+near-completion of that candidate.
+
+\subsection{Separated switches and their precision}
+
+For two nonempty valuation blocks $A,B$, let their lengths, totals, and numerators
+be $(\ell_A,s_A,C_A)$ and $(\ell_B,s_B,C_B)$. Put
+$d_A=3^{\ell_A}-2^{s_A}$ and $c_A=C_A/d_A$, and similarly for $B$.
+Composition gives
+\begin{equation}
+ C_{AB}-C_{BA}=d_BC_A-d_AC_B=d_Ad_B(c_A-c_B).
+ \label{blockmod:commutator}
+\end{equation}
+Both $d_A,d_B$ are odd. Thus the valuation of the numerator difference
+is the valuation of the center difference. A fixed preceding prefix
+adds its total valuation to that precision; a following suffix multiplies
+the numerator difference by a power of three. This is consistent with
+the finite parity isometry and the persistent-error lemma of
+Section~\ref{trajectory:trace}.
+
+Now suppose a feasible formal word has $q$ consecutive pair slots after
+a fixed $p$-step prefix of total $t$. In each slot choose $(1,2)$ or
+$(2,1)$ independently, with both choices satisfying the barriers.
+Each slot has length two and total three, so later cumulative positions
+do not change. For residual Beatty barriers, starting slack at least one
+is sufficient: each pair gains at least three barrier units, and its
+first position permits either valuation.
+
+For a full length $n$ and total $s$, switching pair $j$, indexed from
+zero, from $(1,2)$ to $(2,1)$ changes the numerator by
+\begin{equation}
+ \Delta_j=2^{t+3j+1}3^{n-p-2j-2}.
+ \label{blockmod:increment}
+\end{equation}
+Different switches add. If two patterns first differ at pair $j_0$,
+their numerator difference has valuation exactly $t+3j_0+1$: all later
+switch contributions have larger valuation. Consequently later switches
+cannot repair that first differing source bit.
+
+\subsection{Saturation modulo a fixed coprime integer}
+
+\begin{lemma}[Growth under unit translations]
+\label{blockmod:subset-growth}
+Let $b_1,\ldots,b_q$ be units modulo $M$. Their subset sums occupy all
+of $\mathbb Z/M\mathbb Z$ if $q\ge M-1$.
+\end{lemma}
+\begin{proof}
+Start with $A_0=\{0\}$ and put
+$A_{j+1}=A_j\cup(A_j+b_{j+1})$. A proper nonempty set whose size does
+not increase would be invariant under translation by the unit
+$b_{j+1}$. That translation generates the whole additive cyclic group,
+so the set would be the whole group, a contradiction. Size therefore
+increases by at least one until it reaches $M$.
+\end{proof}
+
+\begin{proposition}[Coprime residues in a narrow formal interval]
+\label{blockmod:saturation}
+In the switch family above, every numerator residue modulo $M$ occurs
+whenever $\gcd(M,6)=1$ and $q\ge M-1$. With
+$\Lambda=3^{n-p}/2^{s-t}$, the exact endpoint diameter is
+\begin{equation}
+ 2\Lambda\bigl(1-(8/9)^q\bigr)<2\Lambda.
+ \label{blockmod:diameter}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each $\Delta_j$ is a unit modulo $M$, so apply
+Lemma~\ref{blockmod:subset-growth}. After division by $2^s$, the first
+increment is $2\Lambda/9$ and successive increments have ratio $8/9$.
+Their geometric sum is~\eqref{blockmod:diameter}. No equidistribution
+or full dyadic source condition has been assumed.
+\end{proof}
+
+\subsection{A finite control and the missing carry-cell condition}
+
+At $r=4$, take the actual first sixteen valuations, then $160$ switchable
+pairs, then valuation $89$, and then the fixed nine-step J71 suffix.
+The length and total are
+\[
+ 16+320+1+9=346,\qquad 51+480+89+19=639.
+\]
+The upper switch envelope satisfies every coefficient barrier, so all
+$2^{160}$ words do. Valuation $89$ is placed \emph{after} the pair
+slots; putting it immediately after the known prefix would violate a
+barrier. The diameter obeys the exact integer comparison
+\[
+ 2\Lambda=2\frac{3^{330}}{2^{588}}<5.565\cdot10^{-20}.
+\]
+Every modulus at most $161$ coprime to six is covered. Exact finite
+controls also give full residue coverage modulo
+$385=5\cdot7\cdot11$, $5005=5\cdot7\cdot11\cdot13$, and
+$85085=5\cdot7\cdot11\cdot13\cdot17$; the last is reached after
+$26$ pairs. These larger-modulus facts are finite computations, not a
+general improvement of the sufficient threshold $q\ge M-1$.
+
+The receipt reconstructs words whose numerator matches the required
+J71 numerator modulo each tested modulus. They preserve the initial
+$52$-bit source cylinder and the fixed suffix residue modulo $3^9$.
+Nevertheless, for the entire family,
+\[
+ -141.298557262205<X-Y_{71}<-141.298557262204.
+\]
+There is therefore no assertion of saturation in J71's required real
+cell. In fact, fixing even two of these low pair slots already puts
+that class's sharp upper endpoint below $Y_{71}$.
+
+The original zero-carry endpoint is $Y_0=Y_{71}-142$. The narrow family
+lies between $0.701442737795$ and $0.701442737796$ above it. With the
+fixed J71 suffix, the prefix-16 lower interval already excludes $Y_0$,
+and $Y_0$ fails that suffix's congruence. Without fixing a suffix, the
+broader prefix-16 interval \emph{does} retain $Y_0$: its lower endpoint
+is approximately $Y_0-0.108304958127$. These are different relaxed
+classes. The construction does not supply a new integer endpoint
+retained by the complete fixed-suffix test.
+
+Fixed coprime congruences and a narrow \emph{unspecified} real interval
+can thus coexist with many formal words. Whether a modulus excludes a
+particular prescribed carry cell remains a joint arithmetic and real
+question. The source-conditioned loss budget in
+Section~\ref{blockcert:section} is effective precisely because it
+keeps that real position and exposes more actual source information.
+\source{research_directions/separated-block-arithmetic/SEPARATED_BLOCK_ARITHMETIC.md}
+\source{research_directions/separated-block-arithmetic/separated_blocks_receipt.json}
+\source{research_directions/separated-block-arithmetic/J0_SCOPE_REVIEW.json}

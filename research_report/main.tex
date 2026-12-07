@@ -36,10 +36,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/e1dc7e1965c587f6f192928d0ec67b13d9de6403/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/b90f53d004034a8230f8d911063778c5db43605c/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{e1dc7e1965c5}}
+\newcommand{\snapshot}{\texttt{b90f53d00403}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
@@ -66,10 +66,10 @@ dyadic precision with rational height.
 Source-conditioned laws, moments, and integer-source distributions describe
 offset ensembles but leave a zero-or-one-word selection problem at the
 actual source's height. Correction products, prefix barriers, and terminal
-carries retain the original descent target. Exact extrema and a
-bounded-suffix theorem show that interval relaxations still retain many
-candidates. Parameter precision and slack occupation isolate the remaining
-discrete middle-source match.
+carries retain the original descent target. Exact extrema exclude a
+retained high carry after a short additional source prefix, while a
+bounded-suffix theorem leaves many interior candidates. Parameter
+precision and slack occupation isolate the discrete middle-source match.
 
 Classical orbit sparsity supports an exact chronological real/dyadic
 reformulation. Every fixed independent rank-two system at the three
@@ -154,6 +154,7 @@ validation are supplied alongside this document in
 \input{sections/source_height_gap}
 \input{sections/residual_carry_pruning}
 \input{sections/residual_bridge_problem}
+\input{sections/separated_block_certificates}
 \input{sections/orbit_codes}
 \input{sections/chronological_series}
 \input{sections/trajectory_bridges}
@@ -187,6 +188,7 @@ validation are supplied alongside this document in
 \input{sections/residual_extrema_appendix}
 \input{sections/residual_parameter_appendix}
 \input{sections/residual_slack_appendix}
+\input{sections/separated_block_moduli}
 
 \clearpage
 \phantomsection

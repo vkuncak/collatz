@@ -743,3 +743,23 @@ The reset family illustrates the existing resonance obstruction and is
 kept as a positive finite-survival control. Universal residual descent,
 unrestricted cofactor control, and the real approximation estimate remain
 open. All earlier labeled statements and frozen research sources are preserved.
+
+
+## Short residual carry certificates and the modular appendix
+
+The new residual subsection uses the earlier sharp source-conditioned
+extrema, actual source filter, original-target barriers, and recorded J71
+bridge. Its headroom identity is a reformulation: exposing coordinates
+subtracts an exact nonnegative loss. The defect's center-dependent term
+cancels only at fixed length and total. The p19 fixed-suffix exclusion and
+p32 endpoint-only exclusion retain those different classes explicitly.
+Their preceding nonexclusions and terminal oddness bits are certified.
+
+The modular-saturation lemma is proved directly for unit increments.
+Its concrete interval is far below J71 and has no newly admissible integer
+endpoint in the fixed-suffix class. The J0 distinction is recorded in an
+independent exact receipt. Because this construction supplies a limitation
+rather than a carry-cell exclusion, its full development is in an appendix.
+The finite phase-unit theorem is not a mathematical dependency; its branch
+is inherited only to keep the report integration ordered. Earlier frozen
+sources and labeled statements remain unchanged.

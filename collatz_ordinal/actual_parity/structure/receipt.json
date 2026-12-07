@@ -1,0 +1,296 @@
+{
+  "status": "passed",
+  "scope": "Exact actual-tail parameter classification; no uniform crossing claim.",
+  "counts": {
+    "direct_initial_trajectories": 8,
+    "direct_initial_steps": 19736,
+    "independent_base_three_controls": 1536,
+    "H_isometry_controls": 4352,
+    "W_valuation_controls": 768,
+    "complete_parameter_word_controls": 16380,
+    "independent_128_bit_word_lifts": 12,
+    "maximal_phase_class_controls": 33
+  },
+  "actual_checkpoint_examples": [
+    {
+      "r": 1,
+      "L": 7,
+      "steps": 13,
+      "odd_steps": 9
+    },
+    {
+      "r": 2,
+      "L": 19,
+      "steps": 25,
+      "odd_steps": 21
+    },
+    {
+      "r": 3,
+      "L": 55,
+      "steps": 61,
+      "odd_steps": 57
+    },
+    {
+      "r": 4,
+      "L": 163,
+      "steps": 169,
+      "odd_steps": 165
+    },
+    {
+      "r": 5,
+      "L": 487,
+      "steps": 493,
+      "odd_steps": 489
+    },
+    {
+      "r": 6,
+      "L": 1459,
+      "steps": 1465,
+      "odd_steps": 1461
+    },
+    {
+      "r": 7,
+      "L": 4375,
+      "steps": 4381,
+      "odd_steps": 4377
+    },
+    {
+      "r": 8,
+      "L": 13123,
+      "steps": 13129,
+      "odd_steps": 13125
+    }
+  ],
+  "parity_permutation_hashes": [
+    {
+      "odd_branch": false,
+      "q": 1,
+      "parity_permutation_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+    },
+    {
+      "odd_branch": false,
+      "q": 2,
+      "parity_permutation_sha256": "62653b4eefb74250f50747d8501ae7a3255a0d7e563994ac72576358ff038556"
+    },
+    {
+      "odd_branch": false,
+      "q": 3,
+      "parity_permutation_sha256": "3992eedfc8e31c1a679af8e45649757d8d2a21e505bde66a39daaacbea004167"
+    },
+    {
+      "odd_branch": false,
+      "q": 4,
+      "parity_permutation_sha256": "cdb9de0cac6fe525297605c1bfd5ce4b7b135d69cd8657d705b0608deec62f9b"
+    },
+    {
+      "odd_branch": false,
+      "q": 5,
+      "parity_permutation_sha256": "ad0025549be3fbaab3f19fa50038781ff106810a307b758a56b670346984b40b"
+    },
+    {
+      "odd_branch": false,
+      "q": 6,
+      "parity_permutation_sha256": "86d8c8c9f79b7f962e6ed59cf0ae12fbfe36d6916269940dff2afd43e04ccaa9"
+    },
+    {
+      "odd_branch": false,
+      "q": 7,
+      "parity_permutation_sha256": "360e9ad2e6c75d2a5766e64a3c51cf07b94e70020ce37f815356d0d035b7591c"
+    },
+    {
+      "odd_branch": false,
+      "q": 8,
+      "parity_permutation_sha256": "12d9b4e8284129fade31c2ea1cfdc263ec3d5ae4193979141f83034b4b4c1a99"
+    },
+    {
+      "odd_branch": false,
+      "q": 9,
+      "parity_permutation_sha256": "b2c04146a8703cc33da983e0e020c55dea778ccff1495f1a0953667cfbdcfee4"
+    },
+    {
+      "odd_branch": false,
+      "q": 10,
+      "parity_permutation_sha256": "b863332bff7391b9e6d3a58a80b9ba11da93a70a8a0746c406a8ef6a8fc8539b"
+    },
+    {
+      "odd_branch": false,
+      "q": 11,
+      "parity_permutation_sha256": "343967de24c76fd24cf01be9b78fce71bbe6b54e61f20266c58c44b0d5911568"
+    },
+    {
+      "odd_branch": false,
+      "q": 12,
+      "parity_permutation_sha256": "a4388e50cc66bfb4667835587d9db8345f9adf9edcd331541db194a1dce1eafc"
+    },
+    {
+      "odd_branch": true,
+      "q": 1,
+      "parity_permutation_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+    },
+    {
+      "odd_branch": true,
+      "q": 2,
+      "parity_permutation_sha256": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8"
+    },
+    {
+      "odd_branch": true,
+      "q": 3,
+      "parity_permutation_sha256": "13974cc6b5780ffb6762c125201c11aecb54a8a0a3aaba29c90bfbbaa96a5227"
+    },
+    {
+      "odd_branch": true,
+      "q": 4,
+      "parity_permutation_sha256": "d986fab0917a0320ec1e6e7d7ba0b72a1c44d431fb746ce7066fe69b83426d5e"
+    },
+    {
+      "odd_branch": true,
+      "q": 5,
+      "parity_permutation_sha256": "fbb45018ab5bd5017928cc67113dfcab3d01435a9ce46dc7c5732ae516cd4dfd"
+    },
+    {
+      "odd_branch": true,
+      "q": 6,
+      "parity_permutation_sha256": "7c4db1fcde63d7876d1c0d486e55d5c5173894e7533ac53a9dadd63c1e10aaad"
+    },
+    {
+      "odd_branch": true,
+      "q": 7,
+      "parity_permutation_sha256": "afc897f115f19da9155f4946e9b5da3cee0399eb7c295e3f8a49e98879e4119f"
+    },
+    {
+      "odd_branch": true,
+      "q": 8,
+      "parity_permutation_sha256": "cefe0b19b0f4a74bdc38e19bf4695fad8ee89d94911d0c07db514d89a0cfe105"
+    },
+    {
+      "odd_branch": true,
+      "q": 9,
+      "parity_permutation_sha256": "f584b2fd774fb33ef87e36e852e0d5e382e1dfb49bfd121ae831dd6cbf970b8f"
+    },
+    {
+      "odd_branch": true,
+      "q": 10,
+      "parity_permutation_sha256": "1d9cd862dbb63c28596799bfe702ef3a5d0363de33386fd07a28d1f2d0e8d603"
+    },
+    {
+      "odd_branch": true,
+      "q": 11,
+      "parity_permutation_sha256": "d52a73ef45650d1ef70a79f67aaae9a7791c7c322bd889ef69050fdecc346057"
+    },
+    {
+      "odd_branch": true,
+      "q": 12,
+      "parity_permutation_sha256": "a9d413613373bb9328a78a3ef6daeaac95b70e034fe44afc70596db10932fc00"
+    }
+  ],
+  "independent_lift_examples": [
+    {
+      "odd_branch": false,
+      "pattern": "all_zero",
+      "bits": 128,
+      "u": 123331078163041187176426653888431162932
+    },
+    {
+      "odd_branch": false,
+      "pattern": "all_one",
+      "bits": 128,
+      "u": 38770626237714992145638226372013278845
+    },
+    {
+      "odd_branch": false,
+      "pattern": "alternating_01",
+      "bits": 128,
+      "u": 111272820360487974419543883906123194346
+    },
+    {
+      "odd_branch": false,
+      "pattern": "alternating_10",
+      "bits": 128,
+      "u": 292288656286494643684832747770998986627
+    },
+    {
+      "odd_branch": false,
+      "pattern": "runs_111000",
+      "bits": 128,
+      "u": 238537967417823000489750947075949865669
+    },
+    {
+      "odd_branch": false,
+      "pattern": "hash_bits",
+      "bits": 128,
+      "u": 72327515066146308523479916956366055868
+    },
+    {
+      "odd_branch": true,
+      "pattern": "all_zero",
+      "bits": 128,
+      "u": 110697073334035548338373843046304877132
+    },
+    {
+      "odd_branch": true,
+      "pattern": "all_one",
+      "bits": 128,
+      "u": 339738819950546014197193196460146981767
+    },
+    {
+      "odd_branch": true,
+      "pattern": "alternating_01",
+      "bits": 128,
+      "u": 74671552863930881393823608308198212190
+    },
+    {
+      "odd_branch": true,
+      "pattern": "alternating_10",
+      "bits": 128,
+      "u": 196704268317951519987404121181392958569
+    },
+    {
+      "odd_branch": true,
+      "pattern": "runs_111000",
+      "bits": 128,
+      "u": 93009176863039175515340065079953964191
+    },
+    {
+      "odd_branch": true,
+      "pattern": "hash_bits",
+      "bits": 128,
+      "u": 246043027412545625132800668379154676388
+    }
+  ],
+  "all_one_tail_classes_modulo_2_to_q_plus_1": [
+    {
+      "q": 4,
+      "even_r": 26,
+      "odd_r": 15
+    },
+    {
+      "q": 8,
+      "even_r": 250,
+      "odd_r": 271
+    },
+    {
+      "q": 16,
+      "even_r": 36090,
+      "odd_r": 63247
+    },
+    {
+      "q": 32,
+      "even_r": 6837669114,
+      "odd_r": 1933637391
+    },
+    {
+      "q": 64,
+      "even_r": 16454904919163309306,
+      "odd_r": 16582619958693918479
+    },
+    {
+      "q": 128,
+      "even_r": 77541252475429984291276452744026557690,
+      "odd_r": 679477639901092028394386392920293963535
+    }
+  ],
+  "sha256": {
+    "STRUCTURE.md": "767b2628941c7bac08d04775123bd359bde30792dfced5dbba757c660bd9861f",
+    "structure.py": "37232c80d70bd0334e1008205b197d63b19a80ec820a49d8198ed7e943bff8e3"
+  }
+}

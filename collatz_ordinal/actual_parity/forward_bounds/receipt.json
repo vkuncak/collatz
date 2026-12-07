@@ -1,0 +1,165 @@
+{
+  "scope": "Conditional forward reduction, uniform repetition bound, and exact finite controls; no all-r parity-balance theorem.",
+  "four_L_power_comparison": {
+    "three_power_25": 847288609443,
+    "two_power_40": 1099511627776
+  },
+  "Rhin_large_L_base": 163,
+  "Rhin_base_margin": "35049239352637273729232630108416105773084560064509",
+  "Rhin_monotonicity_margin": "1377026704157072635423719630608790",
+  "finite_crossing_budgets": [
+    {
+      "r": 2,
+      "L": 19,
+      "odd_count_budget": 76,
+      "maximizing_odd_count": 41,
+      "maximum_threshold_numerator": "498464283821334080841",
+      "maximum_threshold_denominator": "420491770248316829"
+    },
+    {
+      "r": 3,
+      "L": 55,
+      "odd_count_budget": 220,
+      "maximizing_odd_count": 200,
+      "maximum_threshold_numerator": "17707599258391651289252088135718641788615563510226299731638330782606166060086812199625646602933400",
+      "maximum_threshold_denominator": "1384390614238990960596391235414387496104612641187100268805239238684974821277885758485561823071"
+    }
+  ],
+  "actual_controls": [
+    {
+      "r": 1,
+      "L": 7,
+      "tail_odds_at_3L": 8,
+      "half_balance_limit_at_3L": 10,
+      "tail_odds_at_4L": 11,
+      "four_L_limit": 14,
+      "first_coefficient_crossing": {
+        "t": 15,
+        "odd_count": 9,
+        "tail_length": 2
+      },
+      "tail_sha256": "9028f6a7edf6d8b8017ab6bc4f8949a3b71f1cf90eddccaf2bb6b975560b0771"
+    },
+    {
+      "r": 2,
+      "L": 19,
+      "tail_odds_at_3L": 25,
+      "half_balance_limit_at_3L": 28,
+      "tail_odds_at_4L": 34,
+      "four_L_limit": 40,
+      "first_coefficient_crossing": {
+        "t": 56,
+        "odd_count": 35,
+        "tail_length": 31
+      },
+      "tail_sha256": "a167a29911aaafbb055bfa02e924a8843ad31c3c662be029906852fb0c28cb3c"
+    },
+    {
+      "r": 3,
+      "L": 55,
+      "tail_odds_at_3L": 78,
+      "half_balance_limit_at_3L": 82,
+      "tail_odds_at_4L": 108,
+      "four_L_limit": 116,
+      "first_coefficient_crossing": {
+        "t": 135,
+        "odd_count": 85,
+        "tail_length": 74
+      },
+      "tail_sha256": "36e61165bc1d0c2880cfd55b52f08b63cdc22f98066369e0068f034544dbdbc5"
+    },
+    {
+      "r": 4,
+      "L": 163,
+      "tail_odds_at_3L": 248,
+      "half_balance_limit_at_3L": 244,
+      "tail_odds_at_4L": 328,
+      "four_L_limit": 346,
+      "first_coefficient_crossing": {
+        "t": 604,
+        "odd_count": 381,
+        "tail_length": 435
+      },
+      "tail_sha256": "a48b8c6382cec43fe7a33a534f2da02c170f047bd6f60343791db709a91e2982"
+    },
+    {
+      "r": 5,
+      "L": 487,
+      "tail_odds_at_3L": 728,
+      "half_balance_limit_at_3L": 730,
+      "tail_odds_at_4L": 987,
+      "four_L_limit": 1034,
+      "first_coefficient_crossing": {
+        "t": 1823,
+        "odd_count": 1150,
+        "tail_length": 1330
+      },
+      "tail_sha256": "4700b7585cc1cb53fca6194d39642ead9973d5f7358e7dd306050ebd337eb240"
+    },
+    {
+      "r": 6,
+      "L": 1459,
+      "tail_odds_at_3L": 2230,
+      "half_balance_limit_at_3L": 2188,
+      "tail_odds_at_4L": 2971,
+      "four_L_limit": 3100,
+      "first_coefficient_crossing": {
+        "t": 5870,
+        "odd_count": 3703,
+        "tail_length": 4405
+      },
+      "tail_sha256": "80400aded98b1575853f74dbf40bd1d31ad9cafe80bb228a4e59d59ba1f3ba9a"
+    },
+    {
+      "r": 7,
+      "L": 4375,
+      "tail_odds_at_3L": 6599,
+      "half_balance_limit_at_3L": 6562,
+      "tail_odds_at_4L": 8798,
+      "four_L_limit": 9296,
+      "first_coefficient_crossing": {
+        "t": 17075,
+        "odd_count": 10773,
+        "tail_length": 12694
+      },
+      "tail_sha256": "f0f5d068600a56cbad86dd7b7727dc45f824e8a7e04b9deddc768825f72c5e96"
+    },
+    {
+      "r": 8,
+      "L": 13123,
+      "tail_odds_at_3L": 19698,
+      "half_balance_limit_at_3L": 19684,
+      "tail_odds_at_4L": 26179,
+      "four_L_limit": 27886,
+      "first_coefficient_crossing": {
+        "t": 50085,
+        "odd_count": 31600,
+        "tail_length": 36956
+      },
+      "tail_sha256": "c9eb3e56e1a931379352840ece9773238429865b649af451b588761e188e446b"
+    }
+  ],
+  "pump_Yu_integer_majorant": 1672036692832000,
+  "uniform_repetition_majorant": 15048330235488000,
+  "repetition_controls": {
+    "checks": 320,
+    "r_range": [
+      1,
+      64
+    ],
+    "words": [
+      "110",
+      "1110",
+      "11110",
+      "111010",
+      "1110110"
+    ],
+    "largest_repetition_control": {
+      "r": 34,
+      "word": "110",
+      "copies": 2,
+      "exact_valuation": 7
+    }
+  },
+  "checker_sha256": "bb7b85f62e4ab30a800ef4c7ee6fed11d48adc73ebd55a8459c63cd37c8fd3bd"
+}

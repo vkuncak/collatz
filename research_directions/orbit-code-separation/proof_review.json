@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "client_review_date": "2026-12-07",
+  "base_commit": "a4a0c1ea9ccebd1fc66b1132eead3e958451e510",
+  "review_type": "Independent assistant ordinary mathematical reviews, root integration review, and exact finite arithmetic controls; not external peer review or formal verification.",
+  "components": [
+    {
+      "result": "Uniform translated-interval sparsity and reciprocal tails",
+      "proof": "UNIFORM_ORBIT_SPARSITY.md",
+      "reviews": [
+        "ORBIT_CODE_REVIEW.md",
+        "ORBIT_CODE_SECOND_REVIEW.md",
+        "INTEGRATION_REVIEW.md",
+        "ROOT_REVIEW.md"
+      ]
+    },
+    {
+      "result": "Positive integer inverse paths, nonperiodic gap and exact cycle diagonal",
+      "proof": "INTEGER_CODE_GAP_RECONSTRUCTION.md",
+      "reviews": [
+        "ORBIT_CODE_REVIEW.md",
+        "ORBIT_CODE_SECOND_REVIEW.md",
+        "INTEGRATION_REVIEW.md",
+        "ROOT_REVIEW.md"
+      ]
+    },
+    {
+      "result": "Chronological real/dyadic reformulation and exact small-product barrier",
+      "proof": "FORWARD_TWO_COMPLETIONS.md",
+      "reviews": [
+        "FORWARD_SERIES_REVIEW.md",
+        "INTEGRATION_REVIEW.md",
+        "ROOT_REVIEW.md"
+      ]
+    },
+    {
+      "result": "Scope of classical background and unaudited conditioning",
+      "proof": "SOURCES_19_SCOPE.md",
+      "sources": "SOURCES.md",
+      "reviews": [
+        "INTEGRATION_REVIEW.md",
+        "ROOT_REVIEW.md"
+      ]
+    }
+  ],
+  "root_executed_exact_drivers": [
+    "check_orbit_code_interfaces.py"
+  ],
+  "finite_receipt": "orbit_code_interface_receipt.json",
+  "finite_driver_semantic_review": "FINITE_INTERFACE_REVIEW.md",
+  "established_claims": [
+    "orbit_uniform_sparsity",
+    "orbit_reciprocal_tail",
+    "outer_integer_inverse_path",
+    "outer_nonperiodic_gap",
+    "outer_periodic_diagonal",
+    "forward_real_dyadic_limits_under_nonrepetition",
+    "forward_series_converse",
+    "forward_small_product_barrier_for_specified_forms"
+  ],
+  "open_claims": [
+    "actual_residual_descent",
+    "guarded_source_carry_exclusion",
+    "nonrepeating_positive_orbit_nonexistence",
+    "additional_positive_cycle_exclusion",
+    "effective_forward_approximation",
+    "inverse_to_actual_forward_transfer"
+  ],
+  "external_conditioning_claims_imported": false,
+  "Brofferio_boundary_theorem_used_as_proof_input": false,
+  "historical_Lean_replayed": false,
+  "new_Lean_proof": false,
+  "literature_priority_established": false,
+  "new_verified_Collatz_interval": false,
+  "universal_Collatz_coverage_proved": false
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "component": "residual-parameter-cylinders",
+  "scope": "Integrity of reviewed sources and exact finite receipts; hashes are not mathematical proofs.",
+  "files_sha256": {
+    "BOUNDED_SUFFIX_FRONTIER_REVIEW.md": "af04f5f6a888a71f4a684276950b71ab9003b51ffcd28efb7951198c9e32d594",
+    "PARAMETER_CYLINDERS_AND_CARRY_PRECISION.md": "e0fb978a55e968a4ca55e1ce5eecef99cdcd62d8c600986141b1d86756ed408d",
+    "README.md": "db46c91e87c960b698a7e8c0170678ba925fd1e41d14b4a356e3207251ad1091",
+    "ROOT_EXTREMA_REVIEW.md": "2ae3d9a3c1c27525a1f8148463d95b4355d8432fd83b4b80fbad4ca4578efa71",
+    "frontier_review_receipt.json": "c93856326703f202be293a6e61cc9e30f6bf387d2170afa14ae6493b5964e268",
+    "parameter_cylinders.tex": "0055ead0186de02c72a4db1be3049d63f10805cc4771f04e4b392671a223bfff",
+    "receipt.json": "9e7696fa37c729b185529f0add11af4f4a41a685a2122cd6a23f9904220fb22d",
+    "verify_frontier_review.py": "c51166451b1989d78ea4bb64ea34338009b06481eaddb572ec25d678bc061ced",
+    "verify_parameter_cylinders.py": "56bb78cf9730e06d0631007ebf1d2fc8fb6a541f996f554b3ca2b4774205a82d"
+  }
+}

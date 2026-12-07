@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "scope": "Finite exact controls, not an asymptotic or specified-source descent proof.",
+  "ranges": {
+    "max_total": 16,
+    "max_length": 8,
+    "polynomial_moments_through_degree": 3,
+    "critical_lengths": {
+      "min": 1,
+      "max": 64
+    }
+  },
+  "checks": {
+    "compositions_enumerated": 39202,
+    "exact_mean_parameter_cases": 100,
+    "polynomial_moment_identities": 400,
+    "critical_specializations_and_bounds": 64
+  },
+  "finite_resonance": {
+    "source": 1,
+    "length": 240,
+    "total": 480,
+    "source_precision": 121,
+    "free_length": 180,
+    "adjusted_total": 360,
+    "primitive_frequency": "2^360 modulo 3^240",
+    "magnitude_strict_lower_bound": "9999/10000",
+    "exact_inequality": "112*10000*64^60 < 81^60"
+  },
+  "proof_sha256": "a2d4692e36a33bdaa3deeaf15c3e49c1b5f3563a4a0117c577e0d54e68aac725",
+  "limitations": [
+    "The Gaussian-window and phase-diagram conclusions use written proofs.",
+    "The check does not establish a new Collatz verification interval.",
+    "The 240-letter resonance is a Fourier obstruction, not a Collatz counterexample."
+  ]
+}

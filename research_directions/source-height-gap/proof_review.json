@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "client_review_date": "2026-12-07",
+  "base_commit": "2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672",
+  "review_type": "Independent assistant ordinary mathematical reviews, root integration review, and exact finite arithmetic controls; not external peer review or formal verification.",
+  "components": [
+    {
+      "result": "Exact source-height selection and original-target debt",
+      "proof": "HEIGHT_SELECTION_AND_TARGET_DEBT.md",
+      "reviews": [
+        "HEIGHT_TAIL_REVIEW.md",
+        "FIRST_BRANCH_INTEGRATION_REVIEW.md",
+        "INTEGRATION_REVIEW.md"
+      ],
+      "checks": [
+        "height_debt_boundary_receipt.json"
+      ]
+    },
+    {
+      "result": "Exact first moment, critical window, polynomial moments and finite resonance",
+      "proof": "EXACT_REAL_MEAN.md",
+      "reviews": [
+        "EXACT_REAL_MEAN_REVIEW.md",
+        "EXACT_REAL_MEAN_SECOND_REVIEW.md",
+        "INTEGRATION_REVIEW.md"
+      ],
+      "checks": [
+        "real_mean_receipt.json"
+      ]
+    },
+    {
+      "result": "Finite lower tails, real support and exact terminal carries",
+      "proof": "SMALL_TAIL_AND_CARRY.md",
+      "reviews": [
+        "HEIGHT_TAIL_REVIEW.md",
+        "FIRST_BRANCH_INTEGRATION_REVIEW.md",
+        "INTEGRATION_REVIEW.md"
+      ],
+      "checks": [
+        "small_tail_receipt.json"
+      ],
+      "review_scope_note": "HEIGHT_TAIL_REVIEW does not cover the later full-support count; root and final integration review cover that proof."
+    },
+    {
+      "result": "No Haar periodization at and above mean two",
+      "proof": "NON_HAAR_PERIODIZATION.md",
+      "reviews": [
+        "HEIGHT_TAIL_REVIEW.md",
+        "DEEP_CONDUCTOR_REVIEW.md",
+        "INTEGRATION_REVIEW.md"
+      ]
+    },
+    {
+      "result": "Logarithmic conductor extension and budget-boundary resonances",
+      "proof": "DEEP_CONDUCTORS.md",
+      "reviews": [
+        "DEEP_CONDUCTORS_REVIEW.md",
+        "DEEP_CONDUCTOR_REVIEW.md",
+        "FIRST_BRANCH_INTEGRATION_REVIEW.md",
+        "INTEGRATION_REVIEW.md"
+      ]
+    }
+  ],
+  "root_executed_exact_drivers": [
+    "check_height_debt_boundaries.py",
+    "verify_real_mean.py",
+    "verify_small_tail.py"
+  ],
+  "diagnostic_only": [
+    "probe_deep_characters.py",
+    "deep_character_probe.json",
+    "deep_character_negative_scans.json"
+  ],
+  "integration_corrections": [
+    "Corrected theorem-type and Example references",
+    "Qualified strict source descent in mean-two height example to k>=4; k=2 starts at one",
+    "Split long display for layout without changing formulae"
+  ],
+  "uniform_actual_residual_descent_proved": false,
+  "fixed_linear_slack_fourier_extension_proved": false,
+  "universal_Collatz_coverage_proved": false,
+  "new_Lean_proof": false,
+  "literature_priority_established": false
+}

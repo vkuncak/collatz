@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "scope": "Finite exact identities only; no uniform theorem or actual residual descent inferred.",
+  "finite_lower_tail_count_cases": 1113,
+  "word_reversal_cases": 9893,
+  "lower_tail_ranges": {
+    "n": [
+      2,
+      7
+    ],
+    "s_max": 14,
+    "q": "0 through s-n",
+    "x": [
+      "1/2",
+      "3/4",
+      "1"
+    ]
+  },
+  "greedy_rational_seed_count": 519,
+  "greedy_prefix_checks": 66432,
+  "greedy_depth": 128,
+  "exact_terminal_carry_cases": 1911,
+  "carry_ranges": {
+    "n": [
+      1,
+      5
+    ],
+    "s_max": 10,
+    "source_period_lifts": [
+      0,
+      1,
+      2
+    ]
+  },
+  "source_sha256": {
+    "SMALL_TAIL_AND_CARRY.md": "5ca37a53b4ddcbdc6d30c4affaee347a578914680c05a754718193da11e9d2f8",
+    "verify_small_tail.py": "53b9b87d843a6961d5d491aae02be8473f38b8438f8456ee82b0b37dd17b216f"
+  }
+}

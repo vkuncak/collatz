@@ -28,6 +28,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Pos}{\mathbb{N}_{>0}}
 \newcommand{\C}{C}
@@ -41,55 +42,45 @@
 \newcommand{\snapshot}{\texttt{5aa9ecca3377}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
-  \small Established results and remaining proof obligations}
+  \small Foundations, established results, and remaining proof obligations}
 \date{7 December 2026\\[3pt]\small Research snapshot \snapshot}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-We study Collatz through finite reduction certificates: a strictly
-smaller positive input whose trajectory joins that of the original
-input.  Universal coverage by these certificates would prove
-convergence by strong induction.  Exact affine word maps, their
-integer-admissible inverses, and guard pullback give a single source
-test for forward descent, direct ancestry, and later-checkpoint
-mergers.  Independently terminating selectors and a bounded maximal-
-phase verifier provide sound construction tools.  A total rational
-generator gives an equivalent image-coverage problem.
+We study Collatz through finite reduction certificates: a smaller
+positive input whose trajectory joins that of the original input.
+Universal coverage by such certificates would prove convergence by
+strong induction.  Exact affine word maps and their integer-admissible
+inverses give one arithmetic test for forward descent and smaller-source
+mergers.  Terminating certificate constructors, a rational image
+characterization of the basin of one, and infinite structured families
+provide unconditional results without assuming universal coverage.
 
-The arithmetic continuation retains multiplier, ordered offset, and
-integer divisibility in one reduction test. A uniform six-phase merger
-covers an infinite Mersenne exponent class, but only one member of the
-designated residual family. Fixed-prefix, repeated-block, and polynomial
-phase descriptions meet new uniform obstructions. Every two-phase
-source at the second residual checkpoint has a classified deficit and
-an exact real slope test coupled to a ternary congruence. Fixed ternary
-centers, effective $3$-adic logarithm bounds, and boundary residue
-certificates substantially restrict this remaining equation.
+The report separates three research directions.  Constructive inverse
+arithmetic produces valid infinite families and quantitative
+obstructions to several fixed descriptions.  Actual-parity analysis
+isolates a residual checkpoint and reduces a linear-time descent target
+to an explicit odd-count inequality.  Rational approximation of
+structured words excludes broad symbolic classes and forces finite
+disagreements with a designated expanding pattern.  Real logarithmic
+forms control the offset at a first multiplier crossing; $3$-adic
+logarithmic forms constrain inverse integrality.  Explicit Pad\'e and
+periodic approximants compare two-adic precision with ordinary height.
+The remaining forward gap is signed control of the actual parities;
+the remaining constructive gap is coverage by integral reductions.
 
-Real approximation now supplies two proved conditional tools: an exact
-cofactor source criterion and a polynomial exceptional-size bound at a
-first coefficient crossing. Continued-fraction records sharpen the
-latter for finite budgets. A common actual residual checkpoint gives
-an exact parameter-to-parity classifier. An explicit odd-count bound
-in its next $4L$ steps implies descent by time $5L+6$; exact
-trajectories verify that bound at twelve indices, without proving it
-uniformly. Cumulative arithmetic bounds constrain actual tail
-descriptions. Cancelled Pad\'e approximants classify every binary
-Thue--Morse coding, and a finite polynomial catalogue forces departure
-from the designated expanding pattern within $4L$ bits. Prefix
-replacement bounds force infinitely many defects. Rational periodic
-approximants exclude further substitution codes and all Sturmian words;
-a finite low-complexity condition implies actual descent. An odd-excess
-bound is certified for every index through 8192 steps; its growing
-endpoint and the required signed balance remain open. The main text
-ends with these missing balance and coverage statements.
-
-Detailed parser and density calculations, intrinsic ordinal models,
-rewriting and ranking obstructions, search evidence, and formalization
-records appear in appendices.  Ordinary proofs, exact finite checks,
-and the existing internal Lean interface are distinguished throughout.
-Universal reduction coverage remains open.
+Background chapters develop two-adic parity coding, well-founded
+recursion, rational height, Hensel lifting, continued fractions,
+parity-counting densities, word complexity, and formal approximation.
+Short arguments are proved, and deeper published inputs are stated
+with their hypotheses.  A separate review of selected rStation
+manuscripts records their versions, scope, and relation to these
+directions without treating unaudited claims as dependencies.
+Parser catalogs, longer arithmetic proofs, ranking obstructions, and
+the evidence and formalization records remain in appendices.
+The main text ends with the most promising precise proof obligations.
+The Collatz conjecture and universal reduction coverage remain open.
 \end{abstract}
 
 \vfill
@@ -111,20 +102,45 @@ validation are supplied alongside this document in
 \newpage
 
 \input{sections/introduction}
+\clearpage
+\part{Shared foundations}
+\label{part:foundations}
+\input{sections/background_dyadic}
 \input{sections/guarded_descent}
+\clearpage
+\part{Constructing smaller-source certificates}
+\label{part:certificates}
+\input{sections/background_termination}
 \input{sections/rational_coverage}
 \input{sections/selectors}
 \input{sections/actual_phases}
 \input{sections/structured_families}
 \input{sections/smaller_obligations}
-\input{sections/rational_constraints}
+\input{sections/background_approximation}
 \input{sections/arithmetic_reductions}
 \input{sections/arithmetic_approximation}
+\clearpage
+\part{Controlling the actual parity sequence}
+\label{part:actual-parity}
+\input{sections/background_density}
+\input{sections/rational_constraints}
 \input{sections/actual_parity}
 \input{sections/parity_gap}
+\clearpage
+\part{Structured words and rational approximation}
+\label{part:structured-words}
+\input{sections/background_words}
+\input{sections/structured_word_obstruction}
 \input{sections/rational_tails}
+\clearpage
+\part{Literature connections and the proof program}
+\label{part:program}
+\input{sections/rstation_review}
 \input{sections/limits_next_steps}
 
+\clearpage
+\part*{Appendices}
+\addcontentsline{toc}{part}{Appendices}
 \appendix
 \addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
 \input{sections/families_parsers}

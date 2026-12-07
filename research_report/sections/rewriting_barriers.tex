@@ -1,12 +1,17 @@
 \section{Mixed-base rewriting, local progress, and finite-feature barriers}
 \label{rw:section}
 
-The early cycles separate administrative work from arithmetic progress.
-They give exact natural-valued costs for mixed-base normalization and for
+Mixed-base rewriting separates administrative work from arithmetic progress.
+The results give exact natural-valued costs for mixed-base normalization and for
 repetition of each fixed expanding parity block.  They also identify precise
 information losses that no enlargement of an ordinal codomain can repair.
 These results are paper proofs with executable checks; the results in this
 section are not asserted to have Lean-kernel proofs.
+The rank criteria in Section~\ref{bgtermination:section} provide the
+common interpretation: a decreasing expression proves termination
+only on the stated transitions.  The restrictions below are useful
+because they specify which information has been discarded by a
+candidate measure.
 
 \subsection{An exact finite budget for mixed-base rewriting}
 \label{rw:subsystem}

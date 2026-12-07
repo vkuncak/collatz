@@ -1,0 +1,131 @@
+\section{An expanding structured word and its arithmetic exclusion}
+\label{bgapplication:section}
+
+The background tools now have a concrete application. We construct a
+word whose every nonempty prefix expands and whose repetitions are strongly
+restricted. Its symbolic properties show the limits of local word
+conditions. Its rational approximants then exclude that entire word
+from every integer trajectory. These are distinct conclusions; the
+second uses the arithmetic of its $2$-adic seed.
+
+\subsection{An expanding block coding with bounded powers}
+
+
+Let $t$ be the Thue--Morse word from
+\eqref{bgwords:thue-morse}. Replace its zeroes by $A=110$ and
+ones by $B=1110$, and denote the resulting word by $W$.
+This is a nonuniform block coding: both the length and the odd count
+depend on the control letter.
+
+Every prefix consists of complete blocks followed by a possible run of
+ones. Each complete block has at least two-thirds odd bits, so every
+nonempty prefix has a strictly expanding coefficient. Aligned pairs
+of control letters are $01$ or $10$; their images have seven bits and
+five ones. Thus the limiting odd density is $5/7$. Yet $W$
+contains no fourth power of any nonempty block. To see the last fact,
+a putative fourth power with no zero contains four consecutive ones,
+which this code forbids. If its base has $z\ge1$ zeroes, its first
+$3z$ consecutive zero gaps form a cube of a length-$z$ gap word.
+The successive gaps form consecutive values $3+t_n$, contradicting
+Lemma~\ref{bgwords:cube-free}. Thus even very strong local repetition restrictions
+do not force balance in a binary word. Every finite prefix of $W$
+still occurs in an actual residual parameter class by
+Theorem~\ref{parity:isometry}.
+\source{collatz_ordinal/parity_gap/symbolic/SYMBOLIC.md}
+
+\subsection{The seed and an exact rational approximation}
+
+\begin{theorem}[Pad\'e exclusion of an aperiodic expanding word]
+\label{gap:pade}
+The unique $2$-adic seed with itinerary $W$ is
+\begin{equation}
+ \xi=-\frac{269}{115}-\frac2{27}P(128/243),\qquad
+ P(z)=\prod_{j\ge0}(1-z^{2^j}).
+ \label{gap:seed}
+\end{equation}
+It is irrational. Consequently $W$ is not the infinite parity
+itinerary of any integer of either sign.
+\end{theorem}
+\begin{proof}
+The identities $t_{2n}=t_n$ and $t_{2n+1}=1-t_n$ group $W$ into
+seven-bit words $AB$ or $BA$. Their maps are
+\[
+ F_{AB}(x)=\frac{243x+287}{128},\qquad
+ F_{BA}(x)=\frac{243x+251}{128}.
+\]
+Thus their offsets are $269+18(-1)^{t_n}$. Inverse substitution
+and $P(z)=\sum_{n\ge0}(-1)^{t_n}z^n$ prove~\eqref{gap:seed}.
+
+Set $\lambda=128/243$ and use the explicit approximant
+$R(z)=(1-2z)/(1-z)$ from \eqref{bgwords:pade-example}.
+Lemma~\ref{bgwords:pade-error} supplies its exact error, including
+the control of every later coefficient that prevents cancellation.
+For $N=2^m$, let
+\[
+ Q_m=\left[\prod_{j<m}(1-\lambda^{2^j})\right]
+ R(\lambda^N)=\frac{U_m}{D_m},
+\]
+where
+\[
+ \begin{split}
+ U_m&=\left[\prod_{j<m}(243^{2^j}-128^{2^j})\right]
+       (243^N-2\cdot128^N),\\
+ D_m&=243^{N-1}(243^N-128^N).
+ \end{split}
+\]
+The functional product identity~\eqref{bgwords:mahler} gives the exact error
+\begin{equation}
+ v_2(P(\lambda)-Q_m)=21N+1.
+ \label{gap:pade-error}
+\end{equation}
+For $m\ge1$, the odd integers satisfy $0<U_m<D_m<243^{2N}$.
+If $P(\lambda)=a/b$ were rational in lowest terms, $b$ would be
+odd and $aD_m-bU_m$ a nonzero integer. Consequently
+\[
+ 2^{21N+1}\le|aD_m-bU_m|<(|a|+|b|)243^{2N},
+\]
+impossible as $N\to\infty$, since $2^{21}>243^2$.
+Equation~\eqref{gap:seed} now gives the result.
+\end{proof}
+
+\subsection{General codes and finite agreement}
+
+\begin{corollary}[Paired-block family]
+\label{gap:paired-blocks}
+Let $U,V$ be nonempty binary words, with combined length $p$ and
+odd count $s$. Let $\beta_0,\beta_1$ be the offsets of $UV,VU$.
+If $\beta_0\ne\beta_1$, then the Thue--Morse word coded by
+$0\mapsto U$, $1\mapsto V$ has an irrational $2$-adic seed.
+No multiplier restriction is necessary.
+\end{corollary}
+\begin{proof}
+The seed is
+\[
+ -\frac{\beta_0+\beta_1}{2(3^s-2^p)}
+ -\frac{\beta_0-\beta_1}{2\,3^s}P(2^p/3^s).
+\]
+The cancelled approximants in
+Theorem~\ref{tails:universal-product} prove the product value
+irrational for every $0\le s\le p$. The assumed offset difference
+makes its coefficient nonzero. Theorem~\ref{tails:classification}
+also classifies the complementary commuting case.
+\end{proof}
+
+\begin{proposition}[Finite agreement bound]
+\label{gap:overlap}
+The actual tail at $H_r$ disagrees with the particular word $W$
+among its first $4L_r$ bits, for every $r\ge1$.
+\end{proposition}
+\begin{proof}
+Apply the finite-catalogue height bound in
+Theorem~\ref{tails:four-length}. Its interval covering treats every
+$r\ge7$ and its six exact exceptions cover the smaller indices.
+\end{proof}
+
+This exclusion uses both the ordinary height and the $2$-adic
+precision of a nonperiodic word. It proves a mismatch, not a
+coefficient crossing. The full residual odd-count estimate and
+coverage of all possible imbalanced tails remain open.
+\source{collatz_ordinal/parity_gap/approximants/RESULTS.md}
+\source{collatz_ordinal/parity_gap/approximants/receipt.json}
+\source{collatz_ordinal/rational_tail_progress/pade/RESULTS.md}

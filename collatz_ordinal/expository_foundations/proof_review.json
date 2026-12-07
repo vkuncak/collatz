@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "starting_commit": "93b82bca7f1807dd99fbf640a0cddbb70168fb26",
+  "scope": "Ordinary written-proof and source-scope review for exposition; finite controls are not general proofs.",
+  "ordinary_proof_reviews": {
+    "dyadic": "Root and polynomial_measures reviewed denominator dynamics, finite cylinders, isometry, inverse series, rational binary expansions, and the distinction between rational codes and rational states.",
+    "approximation": "Root and polynomial_measures reviewed cleared integer heights, continued fractions, simple Hensel lifting, exact root-distance valuations, global versus local degrees, and the stated applicability limits of logarithmic forms.",
+    "words": "Root and rational_heights reviewed one-sided Morse-Hedlund, all mechanical intercepts, word commutation, Thue-Morse products, formal Pade normalization, and exact nonarchimedean errors.",
+    "counting_and_ranks": "Root authored and rational_heights independently reviewed the fixed-length density argument and arbitrary bounded-reset rank. polynomial_measures reviewed the direct polynomial positivity implication; a final clarification requires the same rank and positive decrement on every enabled branch.",
+    "literature_and_final_directions": "Root and polynomial_measures reviewed the selected rStation claims, map conventions, audit-status distinctions, elementary positive-rational complexity bound, signed correction requirement, and final proof obligations."
+  },
+  "executed_by_root": [
+    "collatz_ordinal/expository_foundations/dyadic/verify_dyadic.py",
+    "collatz_ordinal/expository_foundations/approximation/verify_examples.py",
+    "collatz_ordinal/expository_foundations/words/verify_words.py",
+    "collatz_ordinal/expository_foundations/counting_and_ranks/verify_counting_ranks.py"
+  ],
+  "agent_authored_components_also_executed_by_authors": [
+    "dyadic",
+    "approximation",
+    "words"
+  ],
+  "earlier_research_source_hashes_preserved": 346,
+  "old_result_labels_preserved": 345,
+  "old_labeled_statement_blocks_unchanged": 99,
+  "new_lean_declarations": 0,
+  "historical_lean_replay_performed": false,
+  "new_external_deep_theorem_imported": false,
+  "universal_odd_count_bound_proved": false,
+  "universal_Collatz_coverage_proved": false,
+  "transcendence_claimed": false,
+  "novelty_claimed": false
+}

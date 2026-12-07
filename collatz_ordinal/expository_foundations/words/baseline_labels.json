@@ -1,0 +1,60 @@
+{
+  "baseline": "93b82bc",
+  "labels": {
+    "actual_parity.tex": [
+      "parity:section",
+      "parity:checkpoint",
+      "parity:crossing",
+      "parity:isometry",
+      "parity:balance",
+      "parity:balance-target",
+      "parity:repetition"
+    ],
+    "parity_gap.tex": [
+      "gap:section",
+      "gap:finite-excess",
+      "gap:excess",
+      "gap:endpoint",
+      "gap:endpoint-target",
+      "gap:polynomial",
+      "gap:late-identity",
+      "gap:description",
+      "gap:late-bound",
+      "gap:description-bound",
+      "gap:actual-complexity",
+      "gap:pade",
+      "gap:seed",
+      "gap:pade-error",
+      "gap:paired-blocks",
+      "gap:overlap"
+    ],
+    "rational_tails.tex": [
+      "tails:section",
+      "tails:certificate",
+      "tails:cancellation",
+      "tails:cancelled-height",
+      "tails:universal-product",
+      "tails:classification",
+      "tails:general-seed",
+      "tails:catalogue",
+      "tails:catalogue-height",
+      "tails:four-length",
+      "tails:integer-height",
+      "tails:selection",
+      "tails:intervals",
+      "tails:general-height-bound",
+      "tails:replacements",
+      "tails:replacement-seed",
+      "tails:hamming",
+      "tails:hamming-bound",
+      "tails:lacunary",
+      "tails:ruler",
+      "tails:ruler-budget",
+      "tails:eventual-seed",
+      "tails:agreement-height",
+      "tails:complexity",
+      "tails:complexity-bound",
+      "tails:finite-complexity"
+    ]
+  }
+}

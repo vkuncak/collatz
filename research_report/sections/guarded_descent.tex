@@ -1,6 +1,13 @@
 \section{Reduction certificates and exact affine arithmetic}
 \label{cert:section}
 
+Every construction in the paper must answer two questions.  Does the
+proposed finite word describe the actual integer path?  Does its endpoint,
+or a smaller source reaching that endpoint, reduce the original
+obligation?  The first question is a congruence problem.  The second is
+an exact inequality with an ordered affine offset.  This section gives
+the common test and explains why neither question can be omitted.
+
 \subsection{The reduction being sought}
 
 \begin{definition}[Reduction certificate and coverage]
@@ -39,6 +46,14 @@ The two paths have the same future after $Y$.  Strong induction on
 $N$ therefore closes each certificate using $m<N$.  Conversely, a
 path from $N>1$ to one is a forward-descent certificate with $m=1$.
 \end{proof}
+
+For a small example, $3\mapsto5$ gives a certificate for the target
+$N=5$ with smaller source $m=3$, empty forward path, and checkpoint
+$Y=5$.  It transfers a previously established convergence result for
+three to five.  The certificate need not itself display a descent from
+five.  Conversely, $3\mapsto5\mapsto8\mapsto4\mapsto2$ is a
+forward-descent certificate for three.  These examples illustrate what
+the strong-induction premise asks us to construct.
 
 \begin{proposition}[Minimality distinguishes the two exclusions]
 \label{limits:minimum}
@@ -80,13 +95,11 @@ $2^k$ realizes $w$ as the first $k$ parities.  On that residue,
 \end{equation}
 \end{lemma}
 \begin{proof}
-The empty word has the unique residue modulo $1$.  At length $k$, the
-two lifts of a valid residue modulo $2^{k+1}$ differ by $2^k$, so their
-$k$th affine values differ by the odd integer $3^s$.  Exactly one lift
-has the desired next parity.  Applying that branch gives the stated
-recurrence for the offset.  Induction proves all assertions.  One can
-use positive representatives at every step; a residue equal to zero
-does not require a zero input to the stopped map.
+Proposition~\ref{bgdyadic:cylinders} proves the unique-cylinder
+statement on $\mathbb Z_2$.  Restricting to positive integers gives
+the present claim.  The displayed scan computes its affine map by
+composition with $x/2$ or $(3x+1)/2$.  Every residue has positive
+representatives, so a zero residue does not require a zero input.
 \end{proof}
 
 \begin{definition}[Inverse word map]

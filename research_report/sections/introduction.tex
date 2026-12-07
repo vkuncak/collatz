@@ -1,4 +1,4 @@
-\section{Problem, established results, and dependencies}
+\section{The problem, the proof strategy, and a reading guide}
 \label{intro:section}
 
 The Collatz conjecture asks whether every positive integer reaches $1$
@@ -9,179 +9,192 @@ under the shortcut map
        \end{cases}
  \label{intro:map}
 \end{equation}
-The constructive goal is a \emph{reduction certificate}: a smaller
-positive input whose trajectory joins the trajectory of the original
-input.  Forward descent is the special case in which the smaller
-input is itself a later checkpoint.  Definition~\ref{red:certificate}
-and Proposition~\ref{red:induction} give the precise certificate and
-strong-induction principle.  A first-descent certificate need not use
-the least descent time unless leastness is explicitly asserted.
+The word \emph{shortcut} means that the mandatory halving after an odd
+$3n+1$ step is performed immediately.  This changes the time count but
+not convergence to one.
 
-The work establishes exact certificate arithmetic, independently
-terminating procedures for constructing some certificates, and
-structural restrictions on inputs those procedures do not yet cover.
-The distinction between \emph{total construction} and \emph{universal
-coverage} is essential: a procedure can always return either a checked
-certificate or a gap without proving that the gap case never occurs.
-Likewise, a total rational generator can enumerate exactly the
-terminating integers without proving that it enumerates every positive
-integer.
+The central constructive question is slightly more flexible than
+finding a smaller iterate.  Given $N>1$, can we find a smaller positive
+integer $m<N$ whose trajectory eventually joins the trajectory of $N$?
+If so, convergence of $m$ implies convergence of $N$, even when the
+observed trajectory from $N$ first rises far above its starting point.
+Such a pair of finite paths is a \emph{reduction certificate}.
+Universal coverage by these certificates would prove the conjecture
+by strong induction.  Definition~\ref{red:certificate} and
+Proposition~\ref{red:induction} state this precisely.
 
-The current direction combines exact smaller-source constructions with a
-quantitative forward crossing problem. The positive six-phase family
-remains valid, while uniform arithmetic obstructions constrain its
-extensions. Effective real approximation now controls the offset at a
-first coefficient crossing; effective $3$-adic approximation forces
-substantial inverse run growth. An exact common checkpoint now isolates
-the actual residual tail. Its finite words have a complete parameter
-classifier, and an explicit tail odd-count bound implies descent in
-linear time in the input bit length. Cumulative description bounds now
-restrict the actual tails. Rational approximants classify binary
-Thue--Morse codes, exclude further structured words, and force the
-actual tail to depart from the designated expanding pattern within
-the $4L_r$ budget. A finite low-complexity criterion also forces descent.
-The missing event is still actual balance or another bounded crossing,
-or a family of integral mergers with proved coverage.
+The report establishes tools for this task and identifies their
+remaining premises.  It does not prove universal coverage.  A
+certificate constructor can always terminate with either a valid
+certificate or a reported gap; proving that it terminates is different
+from proving that the gap outcome never occurs.  Likewise, an exact
+description of the basin of one does not establish that the basin
+contains every positive integer.
 
-\subsection{The dependency structure of the main results}
+\subsection{Three research directions with a common arithmetic core}
 
-The main text follows mathematical dependencies rather than the order
-of the experiments.  Section~\ref{cert:section} defines reduction
-certificates and coverage, proves their induction principle, and
-develops exact forward and inverse word maps with their guards.
-The source test~\eqref{red:source-map} then supports three complementary lines.
-\begin{enumerate}
-\item \textbf{An exact rational coverage problem.}
-Section~\ref{rat:section} gives a decreasing recursion on positive
-integer indices, with rational output $G(b)$, whose positive integer
-image is precisely the basin of $1$.  Denominator clearing on positive
-$\mathbb Z[1/3]$ is independently proved.  The classical parity
-conjugacy identifies the exact ordinary-rational condition still
-needed for arbitrary positive integers.
-\item \textbf{Sound and total certificate construction.}
-Section~\ref{hier:section} proves totality and relative completeness
-of the frozen selector hierarchy, including strict finite tiers.
-Section~\ref{phase:section} proves actual phase and retained-target
-clipping bounds, supplies the natural call rank they require, and proves
-completeness of an executable verifier for every finite phase budget.
-These results justify the procedures without assuming Collatz.
-\item \textbf{Structured coverage and constraints on its extension.}
-Section~\ref{structured:section} proves rational-center transfer and
-first-descent results for digit-pattern families, and records an
-infinite obstruction to the proposed grammar extension.
-Section~\ref{smaller:section} gives new strictly smaller coalescing
-obligations, a complete targeted inverse procedure for one odd run,
-and quantitative limits of that inverse language.  Ternary-depth
-bounds also constrain arbitrary inverse words, using finite
-first-hit certificates as explicit dependencies.
-Section~\ref{constraint:section} expresses the remaining target test
-in rational coordinates, proves filtered distinct-state inequalities,
-forces finite exit from every fixed positive multiplier band,
-and characterizes eventual periodicity by bounded cumulative
-multipliers.  Aperiodic paths must have increasingly large expansion
-records.  Section~\ref{arith:section} gives the integer reduction test,
-a complete two-phase inverse decision, the uniform six-phase family,
-and restrictions on later constructions. Section~\ref{approx:section}
-classifies residual inverse parameters, derives ternary and logarithmic
-obstructions, and proves the conditional polynomial crossing bound.
-Section~\ref{parity:section} normalizes the actual residual tail,
-classifies its parameter residues, proves the linear tail-balance
-criterion and an effective repetition restriction, and records exact
-larger trajectories.
-Section~\ref{gap:section} proves an all-index bounded-prefix excess
-certificate, cumulative arithmetic restrictions, and a nonperiodic
-paired-block exclusion using explicit rational approximants.
-Section~\ref{tails:section} strengthens this to all binary code pairs,
-a $4L_r$ disagreement deadline, uniform prefix-replacement bounds,
-and rational-height complexity theorems, while distinguishing signed
-odd-count control from unsigned disagreement.
-Section~\ref{limits:section} ends the main text with the
-precise coverage obligation and the most promising proof directions.
-\end{enumerate}
+A finite chronological parity word $w$ gives an affine map
+\[
+ F_w(x)=\frac{3^{s(w)}x+\beta(w)}{2^{|w|}},
+\]
+where $s(w)$ counts odd steps and $\beta(w)$ retains their order.
+The word is actual only on its specified parity class.  For a forward
+word $P$ from $N$ and a proposed word $Q$ from a smaller source, the
+common arithmetic core is
+\[
+ m=F_Q^{-1}(F_P(N)),\qquad m\in\mathbb Z,\qquad 0<m<N,
+\]
+together with the required path guards.  The three directions emphasize
+different parts of this test.
 
-Four conditions recur in these arguments: retain the \emph{original
-target}; preserve \emph{all parity, residue, maximal-run, and cutoff
-guards}; justify \emph{reset bounds independently}; and establish
-\emph{construction termination without a coverage premise}.
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.35\textwidth}>{\raggedright\arraybackslash}p{.35\textwidth}}
+\toprule
+Direction & Established foundation & Missing implication\\
+\midrule
+Constructive certificates
+& Exact inverses, terminating selectors, structured infinite coverage,
+  and bounds on inverse congruences.
+& Construct integral smaller sources outside the excluded fixed
+  descriptions, and prove the intended coverage.\\[4pt]
+Actual parity balance
+& A common residual checkpoint, an exact parameter classifier, and
+  sufficient odd-count and crossing bounds for descent.
+& Prove those bounds for the actual sequence at a length growing
+  with the specified input.\\[4pt]
+Structured-word approximation
+& Explicit height and precision bounds, irrationality exclusions,
+  finite mismatch deadlines, and a finite complexity criterion.
+& Convert restrictions on structured words into signed control or
+  another descent certificate for arbitrary bad actual prefixes.\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-The appendices retain results useful for checking or reusing this
-foundation without making them prerequisites for the coverage problem.
-The detailed parser catalog and its subset densities appear in
-Appendices~\ref{fam:families-parsers} and~\ref{dens:section}.
-Exact intrinsic call ranks and abstract ordinal calibration appear in
-Appendices~\ref{ord:section} and~\ref{cal:section}; only the finite
-rank needed by actual phase calls is used in the main argument.
-Mixed-base rewriting, finite-feature obstructions, and the independent
-obstruction to finite rational-function rankings are in
-Appendix~\ref{rw:section}.  Targeted trajectory and compressed
-cycle evidence and the formalization and reproducibility boundary
-retain their own appendices.  Appendix~\ref{arith:supplement} supplies
-the longer arithmetic proofs. Appendix~\ref{audit:section} records the
-external approximation hypotheses and their transfer limits.
+Each direction has its own part of the paper and its own continuation
+branch in the repository.  The exposition and the shared background are
+kept together; a result proved in one direction is a dependency of
+another only where the relevant theorem is explicitly cited.
 
-\subsection{Relation to established Collatz work}
+\subsection{How to read the paper}
 
-Parity sequences, stopping times, and affine residue-class arguments
-are classical \citep{lagarias1985}.  The rational parity conjugacy and
-its role in reformulating Collatz are also established literature
-\citep{bernstein1996}.  The elementary recursion and proofs here make
-the exact coverage obligation explicit; the report makes no literature
-priority claim.
+Part~\ref{part:foundations} starts from ordinary congruences and builds
+the two-adic parity correspondence.  It then proves the finite affine
+and inverse identities that all three directions use.  No prior
+knowledge of $p$-adic numbers is needed for these chapters.
 
-Continued fractions and effective bounds for logarithmic forms have
-been used to exclude bounded classes of Collatz cycles
-\citep{simons2005,hercher2023,herchercorr2026}.  Cycle closure supplies
-a positive logarithmic form with an explicit upper bound; the
-quantitative approximation hypotheses must be established separately
-for an arbitrary trajectory.  The arithmetic program below therefore
-retains the ordered offset and divisibility conditions before applying
-any approximation or real positivity bound.
+Part~\ref{part:certificates} begins with elementary well-founded
+recursion, explains the rational generator and certificate selectors,
+and develops actual phase bounds and structured families.  Its
+approximation background introduces height, continued fractions,
+logarithmic forms, and Hensel lifting before the arithmetic inverse
+arguments.  A reader interested primarily in the current forward gap
+can first read the source test in Section~\ref{cert:section}, then the
+background in Section~\ref{bgapprox:section} and the crossing theorem
+in Section~\ref{approx:section}.
 
-Terras and Everett proved that the set with finite first descent has
-natural density one \citep{terras1976,everett1977}.  The positive
-densities computed here concern specified subsets added to a specified
-parser and do not improve that general theorem.  Tao's theorem gives
-almost-all orbit minima below every function tending to infinity,
-in logarithmic density \citep{tao2022}; it likewise does not establish
-convergence of every positive integer to $1$.
+Part~\ref{part:actual-parity} opens with a proof of density-one first
+descent and explains why that theorem does not settle the prescribed
+residual family.  It then introduces rational trajectory coordinates
+and the actual residual tail.  The decisive sufficient target is
+\[
+ A_r(4L_r)\le\left\lfloor\frac{17L_r}{8}\right\rfloor,
+ \qquad L_r=2\cdot3^r+1,
+\]
+where $A_r(q)$ counts odd steps in the first $q$ bits after the
+canonical checkpoint.  Section~\ref{parity:section} supplies the
+definitions and proves the implication to descent.  The bounded-prefix
+and cumulative-description results in Section~\ref{gap:section}
+constrain the task without proving this growing-endpoint inequality.
 
-Published verification already uses dyadic sieves and descent into
-previously checked intervals.  We retain $n<2^{71}$ as a conservative
-published benchmark \citep{barina2025}, not as a claim about the latest
-live record.  The targeted searches reported here include much larger
-individual inputs and prove infinite structural exclusions, but do
-not cover a larger contiguous interval.  New acceptance relative to
-a preceding repository selector is not a claim of a new exclusion or
-speed advantage over all existing methods.
+Part~\ref{part:structured-words} develops the vocabulary of factors,
+periodicity, substitutions, and formal Pad\'e approximation before
+applying it.  Its examples explain how an expanding infinite word can
+be incompatible with a rational initial value.  The subsequent
+quantitative results force actual disagreements and restrict
+complexity.  An unsigned disagreement count, however, does not
+determine how many odd steps have been removed; the final section
+makes that distinction explicit.
 
-The ordinal terminology is standard \citep{jech2003}; the internal
-formal developments use a pinned \texttt{jech-formal} revision
-\citep{jechformal}.  Their ordinal heights belong to explicitly
-specified call relations.  They are not proof-theoretic ordinals of
-the Collatz conjecture or a lower bound on the methods needed to prove it.
+Part~\ref{part:program} compares the relevant rStation manuscripts
+with these results, recording the extent of the present audit.
+Section~\ref{limits:section} then ends the main text with the most
+promising directions and their exact completion criteria.
 
-\subsection{Conventions and proof status}
+The appendices preserve the detailed parser catalogs and their subset
+densities, intrinsic ordinal calculations, rewriting and finite-feature
+barriers, computational evidence, and longer arithmetic proofs.  They
+support reuse and verification without interrupting the main argument.
+Appendix~\ref{evid:section} states the formalization boundary;
+Appendix~\ref{audit:section} records the transfer conditions for the
+external approximation theorems.
+
+\subsection{Notation that carries across the directions}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.71\textwidth}}
+\toprule
+Notation & Meaning\\
+\midrule
+$N,m,Y$ & Original target, smaller source, and common checkpoint.\\
+$w,\ |w|,\ s(w)$ & Chronological binary parity word, its length,
+and its number of odd steps.\\
+$F_w,\ \beta(w)$ & Affine forward map and its ordered nonnegative offset.\\
+$\Inv_w,\rho_w,z_w$ & Inverse map $\rho_wY-z_w$ and its two
+rational coordinates; see \eqref{constraint:coordinates}.\\
+$Q,\Phi$ & Parity encoding and its inverse on $\mathbb Z_2$.
+An ordinary binary expansion is not a Collatz parity sequence.\\
+$G$ & The separately defined rational generator of
+Section~\ref{rat:section}; it is not the parity conjugacy.\\
+$H(a/b),\ v_p(x)$ & Ordinary rational height and $p$-adic valuation;
+Section~\ref{bgapprox:section} fixes the normalizations.\\
+$L_r,N_r,H_r,A_r$ & Residual exponent, Mersenne input, canonical
+checkpoint, and tail odd-count function, defined in
+Section~\ref{parity:section}.\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 We use $\N=\{0,1,\ldots\}$ and $\Pos=\N\setminus\{0\}$.
-Actual integer executions stop on first reaching $1$.  Affine
-identities may use the unrestricted map~\eqref{intro:map}, which sends
-$1$ to $2$; any claim to consume a full word as a stopped execution
-must exclude an earlier visit to $1$.  For a nonzero rational with
-odd denominator, $\vTwo(x)$ is its two-adic valuation; on nonzero
-integers it is the exponent of $2$ dividing $|x|$.
-For $x\ge1$, $\bitlen(x)=\lfloor\log_2x\rfloor+1$.
-Proof computations use exact integer or rational comparisons.
+Actual integer executions stop on first reaching one.  Affine and
+two-adic identities use the unrestricted map, for which $1\mapsto2
+\mapsto1$.  A claim to consume an entire word as a stopped execution
+must therefore exclude an earlier visit to one.  For $x\ge1$,
+$\bitlen(x)=\lfloor\log_2x\rfloor+1$.  All certified arithmetic
+comparisons use exact integers or rationals.
 
-Chronological parity words use $0$ for an even step and $1$ for an
-odd step.  The notation $P_a=1^a0$ and $T_q=(10)^q$ describes blocks
-together with their required guards.  A \emph{raw parser} recognizes
-its stated grammar; a \emph{public selector} may also use earlier
-selectors as fallbacks.  Failure of the raw parser alone does not
-establish failure of the public selector.
+The bit $0$ denotes an even shortcut step and $1$ an odd shortcut
+step.  The blocks $P_a=1^a0$ and $T_q=(10)^q$ include the stated guards
+when used as certificates.  A raw parser recognizes its own grammar;
+a public selector can also accept through an earlier fallback.
+Rejecting an input in the raw grammar does not establish rejection by
+the public selector.
 
-Unless expressly attributed to an internal Lean theorem, a result is
-an ordinary mathematical proof with exact executable support where
-recorded.  Appendix~\ref{evid:section} distinguishes those layers and
-the remaining implementation-refinement gap.  Fixed-snapshot source
-links provide provenance; they are not claims that every linked
-implementation has been verified in Lean.
+\subsection{Published background and proof status}
+
+Affine parity arithmetic and stopping times are classical
+\citep{lagarias1985,terras1976,everett1977}; so is the two-adic
+conjugacy \citep{bernstein1996}.  The background chapters give
+self-contained proofs of the short facts used here.  The longer
+logarithmic-form inputs are stated and attributed rather than
+presented as new results.  Existing cycle exclusions use closure
+hypotheses that must be checked anew for nonperiodic prefixes
+\citep{simons2005,hercher2023,herchercorr2026}.
+
+The retained contiguous verification benchmark is the published bound
+$n<2^{71}$ \citep{barina2025}.  It is a conservative benchmark, not a
+claim about the latest live record.  Checks of much larger individual
+inputs and proofs for infinite digit-pattern families do not verify a
+larger contiguous interval.
+
+Unless expressly attributed to an internal Lean theorem, a result in
+this report is an ordinary mathematical proof, with exact finite
+checks where recorded.  The pinned \texttt{jech-formal} development
+supports the specified formal interfaces \citep{jechformal}; it does
+not certify every linked implementation.  Source links identify the
+research snapshot and provenance.  The present exposition makes no
+literature-priority claim, and the rStation review does not promote a
+manuscript claim to a theorem dependency merely because it appears
+in the site's catalog.

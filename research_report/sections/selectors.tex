@@ -1,4 +1,4 @@
-\section{Total partial selectors and the frozen hierarchy}
+\section{Certificate constructors: termination and increasing coverage}
 \label{hier:section}
 
 The hierarchy separates two obligations: producing a certificate must
@@ -9,9 +9,20 @@ one, a checked first-descent certificate, or an explicit coverage gap.
 Its acceptance set consists only of the successful nonterminal inputs.
 Throughout this section, executions use the shortcut map \(\C\), stop at
 one, and retain the original input as the descent target.
+In the language of Section~\ref{bgtermination:section}, totality is a
+property of the construction's call graph; coverage is a property of
+its successful outputs.  The hierarchy increases the available
+construction depth without identifying these two properties.
 \source{collatz_ordinal/repeated_transfer/RESULTS.md}
 
 \subsection{The fixed base and the retained-target extension}
+
+The base selector is fixed explicitly because comparisons between
+levels would lose their meaning if a new family were silently inserted
+at level zero.  Its detailed grammar is implementation data; the
+mathematical mechanism used at every later level is simpler: apply an
+already justified local descent repeatedly, retaining the original
+target until that target is crossed.
 
 \begin{definition}[Frozen base selector]
 \label{hier:base}

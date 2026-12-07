@@ -1,0 +1,140 @@
+\section{Background: what a termination argument must measure}
+\label{bgtermination:section}
+
+There are two different computations in this report.  One is the
+Collatz trajectory whose convergence is in question.  The other is a
+procedure that tries to construct a finite certificate for that
+trajectory.  The latter can terminate by reporting a gap.  Its
+termination is therefore a useful unconditional theorem, but says
+nothing by itself about whether every input has a successful certificate.
+This section develops the elementary order theory used to keep those
+two obligations separate.  The ordinal terminology is standard
+\citep{jech2003}; the examples below provide the proofs needed here.
+
+\subsection{Ranks, induction, and the chosen transition relation}
+
+Write $x\longrightarrow y$ when a computation at $x$ makes a recursive
+call whose state is $y$.  This convention concerns calls, not returns to
+an existing caller.  A \emph{strict rank} into the natural numbers is a
+function $R$ such that $R(y)<R(x)$ on every such edge.
+
+\begin{proposition}[Natural ranks and terminating recursion]
+\label{bgtermination:natural}
+A natural-valued strict rank rules out an infinite chain of calls.
+If the nonrecursive work at each call is finite and each call has only
+finitely many immediate subcalls, evaluation terminates.
+\end{proposition}
+\begin{proof}
+Along a chain starting at $x$, the nonnegative integer $R$ can decrease
+at most $R(x)$ times.  For evaluation, use strong induction on $R(x)$:
+each subcall has smaller rank and hence finishes; there are finitely
+many of them and finitely much remaining local work.
+\end{proof}
+
+The second assertion includes its finiteness hypotheses.  Ruling out
+an infinite branch does not make an instruction to enumerate infinitely
+many immediate children into a terminating algorithm.  In this report,
+the catalogs and integer loops used at each call have separate finite
+bounds.  The rank then justifies their recursive composition.
+
+The same proof works with any well-founded order: every nonempty set
+of possible rank values must have a minimal member.  If an infinite
+strictly descending chain existed, its values would be a nonempty set
+without a minimal member.  Well-founded induction proves a property at
+a state after proving it at all its children.  In particular, the
+induction variable need not be the current Collatz value; the state can
+also retain the original target and the number of available construction
+levels.
+
+\subsection{Why resets change the appropriate rank}
+
+Consider states $(a,b)\in\N^2$ with either of the transitions
+\[
+ (a,b)\longrightarrow(a,b')\quad(b'<b),\qquad
+ (a,b)\longrightarrow(a',b')\quad(a'<a).
+\]
+The second transition may reset $b'$ to any natural number.  The
+lexicographic order, which compares $a$ first, is well founded: choose
+the least first coordinate in a nonempty set and then the least second
+coordinate among those states.  In ordinal notation its rank is
+$\omega a+b$.  Here $\omega$ is the order type of the natural numbers;
+all values $\omega a+b'$ lie below $\omega(a+1)$, however large the
+finite $b'$ is.
+
+This example has no natural strict rank on its full transition graph.
+Indeed, the chains $(0,j)\longrightarrow(0,j-1)\longrightarrow\cdots
+\longrightarrow(0,0)$ imply $R(0,j)\ge j$.  A state $(1,0)$ that can
+call every $(0,j)$ would require $R(1,0)>j$ for every $j$.  This is an
+obstruction created by the permitted reset relation, not by the
+arithmetic problem to which one might apply it.
+
+If reset sizes have an independent bound, a natural rank often returns.
+For example, suppose the carrier satisfies $0\le b\le f(a)$, where
+$f\colon\N\to\N$ is any specified function.  Then
+\begin{equation}
+ R_f(a,b)=\sum_{i=0}^{a-1}\bigl(f(i)+1\bigr)+b
+ \label{bgtermination:bounded-rank}
+\end{equation}
+strictly decreases on both kinds of transitions within that carrier.
+At a reset to $a'<a$, the largest possible child rank is
+$\sum_{i=0}^{a'-1}(f(i)+1)+f(a')$, which is smaller than
+$\sum_{i=0}^{a-1}(f(i)+1)$, the smallest possible parent rank.
+No monotonicity of $f$ is needed.
+
+The selector application has a more specialized state space, but the
+principle is the same.  The actual maximal-phase estimate
+$y<n^2$ in Section~\ref{phase:section} supplies a proved reset bound.
+The natural call rank there uses this information.  By contrast,
+Appendix~\ref{ord:section} deliberately allows all positive reset
+values and computes the resulting intrinsic ordinal ranks.  Changing
+the allowed resets changes the graph whose termination is being proved.
+
+\subsection{Three questions to ask of a proposed measure}
+
+A useful measure must specify its \emph{domain}, its \emph{transitions},
+and a \emph{well-founded decrease}.  These requirements explain the
+different roles of polynomial expressions in the paper.  A polynomial
+can bound a reset, certify positivity in an inverse-source inequality,
+or give a strict rank.  Only the last role is a termination proof, and
+only if it covers every transition under consideration.
+
+For example, strict decrease in the nonnegative reals is insufficient:
+$1,1/2,1/4,\ldots$ is an infinite decreasing sequence.  A real measure
+bounded below does suffice if every step decreases it by at least a
+fixed $\varepsilon>0$.  Also, a cycle cannot admit a strict rank into
+any ordered set: following its edges gives $R(x)>R(x)$.
+
+These observations help interpret the finite-feature obstructions of
+Appendix~\ref{rw:section}.  They exclude specified choices of features
+or transition relations.  They do not exclude all polynomial methods,
+all ordinal methods, or a rank using richer information.  Conversely,
+computing a rank on the already terminating basin does not prove that
+the basin is all positive integers.  Coverage remains the separate
+induction premise of Proposition~\ref{red:induction}.
+
+\subsection{What a polynomial positivity certificate would prove}
+
+Suppose a branch has a polynomial transition $T$ on a guard domain
+$g_1(x),\ldots,g_m(x)\ge0$.  An exact identity
+\[
+ R(x)-R(T(x))-\varepsilon
+   =\sigma_0(x)+\sum_{i=1}^m\sigma_i(x)g_i(x),
+ \qquad \varepsilon>0,
+\]
+with every $\sigma_i$ a sum of squares of real polynomials, proves
+$R(x)-R(T(x))\ge\varepsilon$ on that domain: every term on the right
+is nonnegative.  If the same $R$ and $\varepsilon>0$ work on every
+enabled branch, and $R$ is bounded below on reachable states, the
+real-decrement argument proves termination there.
+Thus checking a proposed symbolic identity is elementary; discovering
+one of a useful degree can be the hard part.
+
+Semidefinite methods search for polynomial positivity certificates of
+this kind \citep{parrilo2003}; polynomial ranking-supermartingale
+methods extend the approach to probabilistic programs
+\citep{chatterjee2016}.  The latter's probabilistic hypotheses are
+separate from the deterministic trajectories here.  For Collatz, the
+branch guards must encode the actual integer parities, any denominators
+cleared must have a proved sign, and the chosen transitions must cover
+the intended executions.  A numerical fit to sample trajectories does
+not establish those conditions.

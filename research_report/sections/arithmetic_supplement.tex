@@ -1,6 +1,14 @@
 \section{Auxiliary proofs for arithmetic reductions}
 \label{arith:supplement}
 
+These auxiliary arguments separate two uses of arithmetic lifting.
+The checkpoint proof changes the original input to a small integer
+while preserving a certified parity prefix. The endpoint proofs
+instead clear denominators and compare the valuation of a fixed
+offset with a growing required inverse depth. The latter is the
+nonzero-integer principle of Lemma~\ref{bgapprox:integer-bound};
+every zero-offset case is treated separately.
+
 \subsection{Finite certificates in the checkpoint lift}
 \label{arith:strength-proof}
 
@@ -9,6 +17,10 @@ Theorem~\ref{arith:checkpoint-depth} excludes $s\le p+S$.
 Suppose $s=p+S+r$ with $1\le r\le R$, and cut the source word
 just after its $r$th odd step.  Let $x$ be that value and $v$ the
 remaining word.  Its odd count is $p+S$, so $|v|>p$ because $S\ge1$.
+This cut removes exactly the odd steps exceeding the previous depth
+bound. It makes the remaining word suitable for the same lift used
+in Theorem~\ref{arith:checkpoint-depth}, while the removed prefix
+introduces only the finite factor $(3/2)^R$.
 An odd step multiplies $x+1$ by $3/2$, while an even step does not
 increase it.  Hence
 \begin{equation}
@@ -37,6 +49,8 @@ so~\eqref{arith:strength-cut} implies
 
 The actual prefix contains at least $S+1$ odd bits: the whole suffix
 $v$ has $p+S$, and its last $p-1$ positions can remove at most $p-1$.
+This is where the supplied finite first-hit paths enter: the bounded
+lifted source has no freedom to avoid its already verified path to one.
 Since $S\ge h_a$, the actual prefix must already have reached one
 along the supplied first-hit path.  It ends at one or two.  Equality
 with $\eta_p$ forces endpoint two and an all-odd formal suffix.
@@ -86,6 +100,8 @@ For $d\ge2$, write
 \]
 If $d$ is even, this is not divisible by three.  For odd $d\ge3$,
 put $t=v_3(2^{d-1}-1)=1+v_3(d-1)$.
+The equality follows from Lemma~\ref{bgapprox:unit-powers}, because
+$d-1$ is even.
 The bound $d-1<L\log_2 3<2\cdot3^{L-1}$ implies $t<L$:
 otherwise the even number $d-1$ would be a positive multiple of
 $2\cdot3^{L-1}$.  Thus the two numerator terms have unequal
@@ -105,6 +121,10 @@ which proves the logarithmic bound used above.
 Let $L=L_r$ and $W_r=(3^{L+1}-1)/2^D$ as in
 \eqref{arith:second-checkpoint}.  A putative smaller source
 $m=\Inv_{a,b}(W_r)$, $a\ge1$, $b\ge0$, has $a\le L-1$.
+The final even length is tested on either side of the known forward
+length $D$: an exponent at least $D$ already makes the source too
+large in ordinary size, and a smaller exponent leaves an explicit
+small remainder to which ternary divisibility applies.
 If $b\ge D$, its numerator is at least $3^{L+1}$, making
 $m+1>2^L$.  Otherwise integrality forces
 \[
@@ -155,6 +175,12 @@ The restriction is on two-phase templates with the stated fixed
 parameters.  The six-phase construction of Theorem~\ref{arith:uniform}
 uses a different inverse language; both results retain the complete
 ordered offset and the original source comparison.
+Keeping a parameter fixed matters here. A nonzero \emph{fixed}
+integer has a fixed ternary valuation and therefore cannot absorb
+arbitrarily many inverse odd steps. A varying offset can have varying
+valuation, so the same argument would not establish a uniform
+exclusion for all two-phase words. The resonant inequality stated
+separately is valid even when its three displayed parameters vary.
 \source{collatz_ordinal/arithmetic_reductions/RATIONAL_FAMILIES.md}
 
 
@@ -180,6 +206,9 @@ If $\Xi\ne0$, integrality requires
  \label{arith:long-first-cutoff}
 \end{equation}
 This excludes every sufficiently large $L$.
+It is an exact divisibility cutoff, not an asymptotic comparison of
+the leading powers. The argument cannot be used when $\Xi=0$,
+because zero is divisible by every power of three.
 
 If $\Xi=0$, its sign forces $d<D$.  Put $e=D-d$.
 Comparison of powers of two gives $e=a+b$, leaving

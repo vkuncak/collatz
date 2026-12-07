@@ -1,0 +1,365 @@
+\section{Heights, congruences, and effective approximation}
+\label{bgapprox:section}
+
+The inverse formula for a parity word has a rational value before its
+integer guard is checked. This makes two different questions relevant:
+is its value a positive number below the original input, and is that
+value an integer realizing the proposed path? Ordinary inequalities
+answer the first question. Divisibility, conveniently expressed by
+$p$-adic precision, answers the second. This section develops the small
+amount of approximation theory needed to keep both questions visible.
+The elementary arguments are proved here; the two deep logarithmic
+estimates used later are identified with their hypotheses.
+
+\subsection{Rational height and clearing denominators}
+\label{bgapprox:height}
+
+Write a rational number as $x=a/b$, where $a,b$ are coprime integers
+and $b>0$. Its \emph{height} and \emph{logarithmic height} are
+\[
+ H(x)=\max(|a|,b),\qquad \mathrm h(x)=\log H(x).
+\]
+Height measures the numerator and denominator needed to describe a
+number, rather than its ordinary size. For instance $1000/1001$ is
+less than one but has height $1001$. An unreduced representation
+$A/B$ still gives the useful upper bound $H(x)\le\max(|A|,|B|)$.
+Cancellation may improve an estimate, but it is never required for
+such an upper bound. The normalization agrees with the algebraic
+height defined below \citep[Chapter~3]{waldschmidt1992}.
+
+If $x=a/b$ and $y=c/d$ are distinct rationals, the integer
+$ad-bc$ is nonzero. Consequently
+\[
+ |x-y|=\frac{|ad-bc|}{bd}\ge\frac1{bd}.
+\]
+This is the simplest example of a \emph{height versus precision}
+argument: two rational descriptions of bounded size cannot be
+arbitrarily close unless they represent exactly the same number.
+
+\begin{lemma}[A nonzero integer cannot be too small and too divisible]
+\label{bgapprox:integer-bound}
+Let $p$ be prime. If $I\in\mathbb Z\setminus\{0\}$ and $p^e\mid I$
+with integer $e\ge0$, then $p^e\le|I|$. In particular, for
+integers $a,b,M$ with $p\nmid b$, either $M=a/b$, or
+\begin{equation}
+ p^{v_p(M-a/b)}=p^{v_p(bM-a)}
+ \le |bM-a|\le |b|\,|M|+|a|.
+ \label{bgapprox:cleared-bound}
+\end{equation}
+For reduced rationals $x=a/b$, $y=c/d$ with $p\nmid bd$ and
+$x\ne y$, one similarly has
+\[
+ p^{v_p(x-y)}\le2H(x)H(y).
+\]
+\end{lemma}
+\begin{proof}
+Write $I=p^eJ$, where $J$ is a nonzero integer, so $|J|\ge1$.
+The first specialization clears the denominator $b$, which changes
+no $p$-adic valuation. The second clears $bd$ and uses
+$|ad-bc|\le|a|d+|c|b\le2H(x)H(y)$.
+\end{proof}
+
+The equality alternative is essential. An argument deriving
+$|bM-a|<p^e$ and $p^e\mid bM-a$ proves $bM-a=0$; it becomes a
+contradiction only after equality has been excluded separately.
+For an inverse source $m=(AN+B)/D$, denominator clearing likewise
+leaves two exact tests: $D\mid AN+B$ and $0<AN+B<DN$.
+Section~\ref{arith:section} keeps these as separate parts of one
+certificate.
+
+\subsection{Precision at a prime is a congruence}
+\label{bgapprox:valuation}
+
+For a nonzero rational $x$, write $x=p^ku/v$ with $p\nmid uv$.
+Define $v_p(x)=k$, $|x|_p=p^{-k}$, and $v_p(0)=+\infty$.
+Thus a large valuation means a small $p$-adic distance. Factoring
+out the smaller power of $p$ proves
+\[
+ v_p(x+y)\ge\min(v_p(x),v_p(y)),
+\]
+with equality if the two valuations differ. This last clause often
+determines an inverse numerator exactly: terms of unequal valuation
+cannot cancel their lowest nonzero digit.
+
+The field $\mathbb Q_p$ is the completion of $\mathbb Q$ for this
+distance; $\mathbb Z_p$ consists of elements of nonnegative valuation.
+An element of $\mathbb Z_p$ can equivalently be specified by compatible
+residues modulo $p,p^2,p^3,\ldots$. The statement
+$x\equiv y\pmod{p^e}$ means $v_p(x-y)\ge e$ and records the first
+$e$ base-$p$ digits. The sequence $1+3^k$ tends to $1$ in
+$\mathbb Q_3$ while tending to infinity in the real numbers.
+Conversely, $1+3^{-k}$ tends to $1$ over the reals while its
+$3$-adic distance from $1$ grows. Neither kind of closeness implies
+the other.
+
+\begin{lemma}[Two power valuations used in the report]
+\label{bgapprox:unit-powers}
+For every positive integer $n$,
+\[
+ v_3(4^n-1)=1+v_3(n),\qquad
+ v_2(9^n-1)=3+v_2(n).
+\]
+Consequently the order of two modulo $3^a$ is $2\cdot3^{a-1}$
+for every integer $a\ge1$.
+\end{lemma}
+\begin{proof}
+If $v_3(z)\ge1$, then
+$(1+z)^3-1=3z(1+z+z^2/3)$ has valuation $v_3(z)+1$.
+Cubing repeatedly starts from $4-1=3$. Raising a unit congruent to
+one to an exponent coprime to three does not change the valuation of
+its difference from one: the geometric-sum quotient is congruent to
+that exponent modulo three. This proves the first identity.
+The same argument uses
+$(1+z)^2-1=2z(1+z/2)$ for $v_2(z)\ge3$, starting from $9-1=8$,
+and then odd exponents. Finally $2^t\equiv1\pmod3$ requires $t$
+even, and the first identity applied to $4^{t/2}$ proves the order.
+\end{proof}
+
+The logarithm used for the ternary centers is the convergent series
+\begin{equation}
+ \log_3(1+u)=\sum_{j\ge1}\frac{(-1)^{j+1}u^j}{j},
+ \qquad u\in3\mathbb Z_3.
+ \label{bgapprox:padic-log}
+\end{equation}
+Here the subscript denotes the $3$-adic logarithm, not the real
+base-three logarithm. For $u\ne0$, its first term has strictly
+smaller valuation than every later term: if $v_3(u)=k\ge1$, then
+$jk-v_3(j)>k$ for $j\ge2$. Hence
+\[
+ v_3(\log_3(1+u))=v_3(u).
+\]
+The same comparison proves convergence. Multiplication of convergent
+series gives the usual logarithm identity on $1+3\mathbb Z_3$.
+In particular $v_3(\log_3 4)=1$. These elementary facts explain why
+an exponent congruence can be rewritten as proximity to a ternary
+logarithmic center in Section~\ref{approx:section}.
+
+\subsection{Continued fractions organize real near-equalities}
+\label{bgapprox:continued-fractions}
+
+For a real irrational $\alpha$, successively remove the integer part
+and invert the positive remainder. This gives
+$\alpha=[a_0;a_1,a_2,\ldots]$, where $a_0\in\mathbb Z$ and
+$a_i\ge1$ for $i\ge1$. Truncation gives the \emph{convergents}
+$p_n/q_n$, computed without expanding nested fractions by
+\[
+ p_n=a_np_{n-1}+p_{n-2},\qquad
+ q_n=a_nq_{n-1}+q_{n-2},
+\]
+starting from $(p_{-2},p_{-1})=(0,1)$ and
+$(q_{-2},q_{-1})=(1,0)$. The relevant elementary identities are
+developed in \citet{poorten1986}; here is their short derivation.
+
+\begin{lemma}[Determinant and approximation error]
+\label{bgapprox:cf-determinant}
+For $n\ge0$,
+\[
+ p_nq_{n-1}-p_{n-1}q_n=(-1)^{n+1},\qquad
+ \left|\alpha-\frac{p_n}{q_n}\right|
+ <\frac1{q_nq_{n+1}}.
+\]
+The convergents are reduced and alternate around $\alpha$.
+\end{lemma}
+\begin{proof}
+Substitute the recurrence into the determinant: each new determinant
+is the negative of the preceding one, whose initial value is $-1$.
+If $\alpha_{n+1}=[a_{n+1};a_{n+2},\ldots]$, induction also gives
+\[
+ \alpha=\frac{p_n\alpha_{n+1}+p_{n-1}}
+                    {q_n\alpha_{n+1}+q_{n-1}}.
+\]
+Subtract $p_n/q_n$ and use the determinant identity. The absolute
+error is $1/[q_n(q_n\alpha_{n+1}+q_{n-1})]$. Since
+$\alpha_{n+1}>a_{n+1}$, the claimed bound follows; the determinant
+gives the alternating sign and coprimality as well.
+\end{proof}
+
+For the Collatz multiplier, set $\alpha=\log3/\log2$. It is
+irrational, since a positive rational value $t/s$ would give the
+impossible equality $2^t=3^s$. A rational
+$t/s$ close to $\alpha$ means that $2^t$ and $3^s$ are close
+\emph{relative to their sizes}, because
+\[
+ t\log2-s\log3=(\log2)s(t/s-\alpha).
+\]
+The first convergents are $1,2,3/2,8/5,19/12,65/41$.
+The upper approximant $8/5$ gives $2^8-3^5=13$, while the lower
+approximant $19/12$ gives $2^{19}-3^{12}=-7153$.
+The signs are exact integer comparisons. A good approximant does
+not specify the order of the parity bits, their affine offset, or
+whether that word is actual at a given integer.
+
+One-sided searches also use \emph{Stern--Brocot neighbors}: reduced
+fractions $a/b<c/d$ with positive denominators and $bc-ad=1$.
+Any fraction $u/v$ with $v>0$ strictly between them has
+\[
+ v=b(cv-du)+d(bu-av)\ge b+d,
+\]
+since both parentheses are positive integers. Replacing one endpoint
+by the mediant $(a+c)/(b+d)$ preserves the determinant. Once
+$b+d>S$, no denominator at most $S$ lies between the neighbors.
+This is the finite-budget fact behind the exact envelope in
+Proposition~\ref{approx:envelope}; it is stronger information than
+a decimal approximation to $\log_2 3$.
+
+\subsection{Hensel lifting: from a residue to an algebraic target}
+\label{bgapprox:hensel}
+
+An integer guard can force an expression $F(x)$ to be highly
+divisible. If $F$ has a simple root, this is precisely an
+approximation problem for that root. The following standard form
+of Hensel's lemma is enough here \citep[Theorem~2.1]{conradhensel}.
+
+\begin{lemma}[Simple-root lifting and exact distance]
+\label{bgapprox:hensel-lemma}
+Let $F\in\mathbb Z_p[X]$ and let $a_1$ satisfy
+$F(a_1)\equiv0\pmod p$, $F'(a_1)\not\equiv0\pmod p$.
+There is exactly one $\xi\in\mathbb Z_p$ with
+$\xi\equiv a_1\pmod p$ and $F(\xi)=0$. For every
+$x\equiv a_1\pmod p$,
+\begin{equation}
+ v_p(F(x))=v_p(x-\xi).
+ \label{bgapprox:hensel-distance}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $F(a_n)\equiv0\pmod{p^n}$. Seek
+$a_{n+1}=a_n+t_np^n$ with $0\le t_n<p$. The binomial theorem gives
+\[
+ F(a_n+t_np^n)\equiv F(a_n)+t_np^nF'(a_n)\pmod{p^{n+1}}.
+\]
+The derivative is a unit, so exactly one digit $t_n$ makes this
+zero. These compatible residues define $\xi\in\mathbb Z_p$;
+polynomial continuity gives $F(\xi)=0$. Every other root in the
+same residue class must choose the same digit at every stage,
+proving uniqueness. Finally $F(x)-F(\xi)=(x-\xi)G(x,\xi)$,
+where the polynomial difference quotient satisfies
+$G(x,\xi)\equiv F'(a_1)\pmod p$. It is a unit, proving the
+valuation identity, including the case $x=\xi$.
+\end{proof}
+
+For an explicit example take $F(X)=6X^4-X+1$ and $p=3$.
+Its simple root modulo three is $1$. The successive lifted residues
+modulo $3,9,27,81,243$ are
+\[
+ 1,\quad7,\quad16,\quad43,\quad205.
+\]
+For example $F(7)=14400$ is divisible by $9$, and the next digit
+is one because $F(7)/9+F'(7)\equiv0\pmod3$.
+The limiting root is algebraic of degree at most four, although
+these residues do not converge to a real root. This is the first
+member of the quartic family used to exclude the maximal inverse
+deficit in Theorem~\ref{approx:algebraic-bands}.
+
+\subsection{An algebraic target has a degree and a height}
+\label{bgapprox:algebraic-height}
+
+For an algebraic number $\xi$, let
+$f(X)=c\prod_{i=1}^{d}(X-\xi_i)$ be its primitive irreducible
+integer polynomial, with $c>0$. The \emph{absolute logarithmic
+height} is
+\begin{equation}
+ \mathrm h(\xi)=\frac1d\left(\log c+
+                 \sum_{i=1}^{d}\log\max(1,|\xi_i|)\right).
+ \label{bgapprox:algebraic-height-definition}
+\end{equation}
+This is the normalized logarithm of its Mahler measure
+\citep[Chapter~3, Lemma~3.9]{waldschmidt1992}. For $\xi=a/b$ it
+recovers $\log\max(|a|,b)$. The degree $d$ is a separate parameter:
+a height estimate does not by itself control algebraic complexity.
+
+The particular inverse polynomials permit a short height proof,
+without a general height-comparison theorem.
+
+\begin{lemma}[Height of the inverse polynomial's roots]
+\label{bgapprox:root-height}
+Let $P(X)=cX^D-BX^u+B$, where $D>u\ge1$ and $c>2B>0$
+are integers. Every root $\xi$ has degree at most $D$, and
+\[
+ \mathrm h(\xi)\le\log c,\qquad
+ |\operatorname{Log}\xi_i|\le\log c+\pi
+\]
+for every complex conjugate, with the principal complex logarithm.
+\end{lemma}
+\begin{proof}
+If a root $z$ had $|z|\ge1$, then
+$c|z|^D=B|z^u-1|\le2B|z|^u$, contradicting $c>2B$.
+Thus all conjugates lie inside the unit disk. By Gauss's lemma the
+primitive minimal polynomial divides $P$ in $\mathbb Z[X]$;
+its positive leading coefficient $c_f$ is at most $c$.
+Formula~\eqref{bgapprox:algebraic-height-definition} gives
+$\mathrm h(\xi)=\log c_f/d\le\log c$. Its nonzero integer
+constant coefficient also gives $\prod_i|\xi_i|\ge1/c_f$.
+Since the other factors are below one, each $|\xi_i|\ge1/c$.
+Combining $|\log|\xi_i||\le\log c$ with the principal argument
+bound $|\arg\xi_i|\le\pi$ proves the last assertion.
+\end{proof}
+
+For the inverse problem, $c=4\cdot3^K$, $B=2^K$ and
+$D=u+3^{r-K+1}$. Therefore height grows only linearly in $K$,
+whereas degree can grow exponentially in $r-K$. At the boundary
+$K=r$ the degree is at most four. This is the reason that boundary
+is particularly favorable to an algebraic logarithmic estimate.
+Although the chosen root lies in $\mathbb Q_3$, it need not be
+rational: its global field degree and its local degree are different.
+The completion of $\mathbb Q(\xi)\subset\mathbb Q_3$ at this
+embedding is $\mathbb Q_3$, since it contains the dense subfield
+$\mathbb Q$. Its local ramification and residue degrees are both one.
+
+\subsection{What the deep logarithmic bounds add}
+\label{bgapprox:logarithmic-forms}
+
+For positive integers $t,s$ with $2^t>3^s$, nonzero-integer spacing
+gives only $2^t-3^s\ge1$. Thus the positive logarithmic form
+$\Lambda=t\log2-s\log3$ is bounded below by
+$\log(1+3^{-s})$, of exponential scale in $-s$.
+Rhin's estimate instead bounds it below by a power of the
+\emph{exponent size}. The universal form used in this report is
+\eqref{approx:rhin}: integer coefficients, coefficient height
+$H=\max(|u_1|,|u_2|)\ge2$, and exponent $13.3$.
+It is explicitly stated in Siefken's Proposition~31 with attribution
+to Rhin \citep{siefken2015,rhin1987}; the original chapter's proof
+was not available for inspection. No asymptotic improvement is
+needed here. With $u_0=0$, $u_1=t$, $u_2=-s$, it gives
+\[
+ 2^t-3^s=3^s(e^\Lambda-1)>3^sH^{-13.3}.
+\]
+The factor $3^s$ cancels the corresponding scale in the affine
+offset. This is why the first coefficient crossing has only a
+polynomial exceptional-size threshold in Theorem~\ref{approx:crossing}.
+This improvement over elementary denominator estimates is a basic
+purpose of effective logarithmic-form theory
+\citep[Chapter~1]{waldschmidt1992}.
+
+Yu's theorem supplies the parallel quantitative information for a
+product that is close to one at a prime \citep[pp.~241--242]{yu1994}.
+Its inputs are nonzero algebraic numbers $\alpha_i$, integer
+exponents $b_i$ not all zero, the field degree
+$d=[\mathbb Q(\alpha_1,\ldots,\alpha_n):\mathbb Q]$, and a chosen
+prime above $p$. The product must differ from one. Ordered bounds
+$h_1\le\cdots\le h_n$ must each dominate
+\[
+ \mathrm h(\alpha_i),\qquad
+ |\operatorname{Log}\alpha_i|/(10d),\qquad \log p.
+\]
+The conclusion is an explicit upper bound for the prime-ideal
+valuation of $\alpha_1^{b_1}\cdots\alpha_n^{b_n}-1$, proportional
+to $\log(dB)$, where $B=\max(3,|b_1|,\ldots,|b_n|)$, with a
+coefficient depending on the degrees and heights. The full coefficient
+is displayed in Appendix~\ref{audit:section}; the report uses the
+case in which the local degrees are one. If the last exponent has
+minimal $p$-adic valuation, an auxiliary height can be replaced by
+$\max(h_{n-1},1)$. A final exponent $1$ or $-1$ ensures this condition.
+
+For fixed rational bases, clearing denominators gives a valuation
+bound linear in the exponent size; Yu replaces that dependence by
+a logarithm. If a base varies, its height must still be included.
+The bound for $(2,1-4(3/2)^K)$ consequently grows with $K$.
+For the algebraic root $\xi$ above, the exact identity
+\eqref{bgapprox:hensel-distance} transfers the full inverse
+divisibility to $v_3(4^x/\xi-1)$. The root's controlled degree and
+height make Yu applicable. Replacing $\xi$ by a few rational digits
+would change both its height and the precision retained; it would
+not justify the same conclusion.
+
+\source{collatz_ordinal/expository_foundations/approximation/RESULTS.md}

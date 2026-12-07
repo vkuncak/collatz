@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "scope": "Finite controls only; infinite statements use the written proofs.",
+  "parity_lengths": [
+    1,
+    12
+  ],
+  "affine_words": 8190,
+  "good_word_endpoint_controls": 6367,
+  "exact_counting_distributions": 12,
+  "reset_bound_lists": 4,
+  "reset_transitions": 1814,
+  "script_sha256": "a7db1ced93b35653f22fc8dd3db8e69f4184f46e8e8c79ecc7bb55cc8068b3d0"
+}

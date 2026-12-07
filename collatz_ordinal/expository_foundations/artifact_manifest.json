@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "starting_commit": "93b82bca7f1807dd99fbf640a0cddbb70168fb26",
+  "scope": "Expository background and selected literature review. No new uniform Collatz coverage or formal verification claim.",
+  "artifacts_sha256": {
+    "README.md": "d07fb45a9a6851a68c9b66f01ac282e32b7708efde95a73b8838a48626984d75",
+    "approximation/RESULTS.md": "154bc00b4ea105574b6fee374b462bab1d19150620299c1537f60e9dd4a293b5",
+    "approximation/SOURCES.md": "e5da5e02b6dcd72a9ae576989c70f00da17d654f6e6bf82c8b00553d232d0387",
+    "approximation/receipt.json": "830aa5870e3095d1fa7a5069e2612f9406370078606f1c0d0bf17ab1ff1cec62",
+    "approximation/references_fragment.bib": "7827dfdecd4b7f6d7bf2bada1a7f090cfcac8bad489e86c3c74e0a4a3e82b098",
+    "approximation/verify_examples.py": "6c9c8d3ef6f24f57dcdfcef309b8e1cc9ce4e8e37c8f8d7d930b9fbaed1f331d",
+    "counting_and_ranks/FOUNDATIONS.md": "b9cf3d23f6ea9d529d635b22d473bbfb6ccccec5c3e4e6dd5d86c32a2fc7b837",
+    "counting_and_ranks/receipt.json": "8fb6f1dea9c7bbe3efbeec0147326ec722d974d71be770e8adc6677c58a83671",
+    "counting_and_ranks/verify_counting_ranks.py": "a7db1ced93b35653f22fc8dd3db8e69f4184f46e8e8c79ecc7bb55cc8068b3d0",
+    "dyadic/.gitignore": "0cf256cc9234b415f912f5b0e9f8c9364688466041611047cd3f599c35f4efa6",
+    "dyadic/FOUNDATIONS.md": "8c802df75e893fb21c3246158980a77e864d1953a379754526917bbac101df0a",
+    "dyadic/SOURCES.md": "99a967001a3f204ac9f7f67fc99c8c8ad373694b92f62c3b349fc61f99c2c748",
+    "dyadic/receipt.json": "9cb4e27ae99aa7836cce7c3d31eb8bb69b76fc90fdaac44682ca6328a1e37a5e",
+    "dyadic/references.bib": "571516c377523dca9901b0bd563f4c6a3d7d4a07c6e0c7b882097d6e9a38ce03",
+    "dyadic/verify_dyadic.py": "ccd0bc34f1b69591d2fb67d68e93951a6b1d62787a17f07ebbe223e45d3129ff",
+    "literature/RSTATION_REVIEW.md": "9dfd360bc397f87fd5f4e5059218942e9a999dbf5a13a21edddeae7bfae0f8a3",
+    "proof_review.json": "f6a0a7866bfc83a272fc1c094a9fa4709e1928f7c83c92c0a74bec96e4c7a019",
+    "words/NOTES.md": "57542e1de9aa6eb35c4c371529256d41cc35e840cd9dff2d8e122e6566940974",
+    "words/SOURCES.md": "8efbba1d394aa9e05e607a9b9ddc8df7a9e353e1b22e8ed0efd8cfe3771b9cdf",
+    "words/baseline_labels.json": "37ff3f25d1597cd2ceaab4078d73f78d39b0c38c4fc529c886ee908d3eb5ffeb",
+    "words/receipt.json": "69e564766d0e98a343b234a6048a7c441823f77a0ab888d6278b04183b2d99cc",
+    "words/references_additions.bib": "d78b38d2e8868afbe98cbc75c2b5dbd41100114eef797212b1ea330028d30616",
+    "words/verify_words.py": "4ee5a9011c1ccc128d890c2d029d00ee60713949eef56d0574765872ac20258c"
+  },
+  "dependencies_sha256": {
+    "collatz_ordinal/rational_tail_progress/pade/pade_catalogue.json": "2e382fc3ac562f538817048f97f9a15b26fb7def2b4b07aa8b188c44e3526f2c"
+  }
+}

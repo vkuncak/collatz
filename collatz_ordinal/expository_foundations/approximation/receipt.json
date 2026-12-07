@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "scope": "Exact expository examples and preservation of existing statements; no external-theorem verification",
+  "base_commit": "93b82bca7f1807dd99fbf640a0cddbb70168fb26",
+  "cleared_nonzero_integer_controls": 2262,
+  "zero_equality_alternatives_retained": 78,
+  "power_valuation_identities_checked": 1024,
+  "multiplicative_orders_checked": 8,
+  "hensel_example_residues_mod_3_through_3_to_8": [
+    1,
+    7,
+    16,
+    43,
+    205,
+    448,
+    1906,
+    6280
+  ],
+  "independent_exhaustive_root_residue_controls": 56,
+  "exact_root_distance_valuation_controls": 328,
+  "continued_fraction_partial_quotients": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    1,
+    5
+  ],
+  "continued_fraction_convergents": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      65,
+      41
+    ],
+    [
+      84,
+      53
+    ],
+    [
+      485,
+      306
+    ]
+  ],
+  "exact_threshold_envelope_budgets_checked": 200,
+  "worked_reduction_certificate_controls": 32,
+  "statement_and_label_preservation": [
+    {
+      "path": "research_report/sections/arithmetic_reductions.tex",
+      "unchanged_statement_count": 7,
+      "retained_label_count": 23
+    },
+    {
+      "path": "research_report/sections/arithmetic_approximation.tex",
+      "unchanged_statement_count": 13,
+      "retained_label_count": 21
+    },
+    {
+      "path": "research_report/sections/arithmetic_supplement.tex",
+      "unchanged_statement_count": 1,
+      "retained_label_count": 13
+    },
+    {
+      "path": "research_report/sections/approximation_audit.tex",
+      "unchanged_statement_count": 0,
+      "retained_label_count": 1
+    }
+  ],
+  "sha256": {
+    "collatz_ordinal/expository_foundations/approximation/RESULTS.md": "154bc00b4ea105574b6fee374b462bab1d19150620299c1537f60e9dd4a293b5",
+    "collatz_ordinal/expository_foundations/approximation/SOURCES.md": "e5da5e02b6dcd72a9ae576989c70f00da17d654f6e6bf82c8b00553d232d0387",
+    "collatz_ordinal/expository_foundations/approximation/references_fragment.bib": "7827dfdecd4b7f6d7bf2bada1a7f090cfcac8bad489e86c3c74e0a4a3e82b098",
+    "collatz_ordinal/expository_foundations/approximation/verify_examples.py": "6c9c8d3ef6f24f57dcdfcef309b8e1cc9ce4e8e37c8f8d7d930b9fbaed1f331d",
+    "research_report/sections/background_approximation.tex": "65549f43c65640860bb35b43130596ca84978064c3a4004a40a2a939960cbed1",
+    "research_report/sections/arithmetic_reductions.tex": "fb1aa866237fda50d30846b7eb734d5f65d4c93095ba9900296793058b07aef7",
+    "research_report/sections/arithmetic_approximation.tex": "dc7b2252023531bb8faca756497349a8538a86c5162477fabb1081f515aa0ede",
+    "research_report/sections/arithmetic_supplement.tex": "ed27fdd66cda40194bec18c606347c37748a3ce108371b10a3aee32bcf7e566b",
+    "research_report/sections/approximation_audit.tex": "8582ff468f412428fc5ba49d1074af12d438e6a7835ead320c7654a4c448a602"
+  }
+}

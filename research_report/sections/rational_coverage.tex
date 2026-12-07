@@ -9,6 +9,13 @@ unproved obligation.  This distinction is the same one that separates
 selector totality from universal acceptance in Theorems~\ref{hier:totality}
 and~\ref{hier:relative}.
 
+The input to this construction is an \emph{index}, not the integer whose
+Collatz orbit we wish to settle.  Decreasing the index builds a finite
+inverse path to $1$; the question is whether every requested positive
+integer appears somewhere in that enumeration.  The dyadic background
+in Section~\ref{bgdyadic:section} will also identify these indices with
+a particular rational class of parity codes.
+
 \subsection{A decreasing recursion with automatic parity guards}
 
 Write
@@ -16,9 +23,11 @@ Write
  \mathcal B=\{b\in\Pos:3\nmid b\},\qquad
  \mathbb Z[1/3]=\{a/3^m:a\in\mathbb Z,\ m\in\N\}.
 \]
-Extend $\C$ to rationals with odd denominator: the parity of $a/d$, with
-$d$ odd, is the parity of $a$, and the two branches are still $x/2$ and
-$(3x+1)/2$.  Cancelling an odd common factor does not change this parity.
+Use the rational parity of Section~\ref{bgdyadic:section}: the parity of
+$a/d$, with $d$ odd, is the parity of $a$, and the two branches are still
+$x/2$ and $(3x+1)/2$.  Cancelling an odd common factor does not change
+this parity.  The two inverse constructors $2y$ and $(2y-1)/3$ therefore
+build legitimate even and odd predecessors, respectively.
 Define
 \begin{equation}
  \begin{aligned}
@@ -62,7 +71,16 @@ therefore at $G(1)=1$.
 
 The outputs need not be integers or positive.  For example,
 $G(5)=7/3$, $G(19)=-1/81$, $G(13)=5$, and $G(23)=3$.
-The relevance to integer Collatz is an exact image statement.
+The index $23$ gives a small example of the distinction between the
+decreasing index path and the generated state path:
+\[
+\begin{array}{c|rrrrrr}
+ \text{index}&23&13&8&4&2&1\\
+ \text{generated value}&3&5&8&4&2&1.
+\end{array}
+\]
+The first row decreases at every step, although the second initially
+increases.  The relevance to integer Collatz is an exact image statement.
 
 \begin{theorem}[Exact image of the positive integer terminating basin]
 \label{rat:coverage}
@@ -103,7 +121,10 @@ and computing $G$ semidecides membership in the terminating basin.
 \label{rat:levels-section}
 
 The generator's independent totality can be quantified exactly, and
-its inverse branches admit a useful integrality pruning rule.
+its inverse branches admit a useful integrality pruning rule.  A
+\emph{depth level} consists of indices requiring the same number of
+index steps to reach $1$; it is not a level set of the sizes of the
+generated rational values.
 
 \begin{theorem}[Exact index depth]
 \label{rat:exact-depth}
@@ -228,7 +249,10 @@ integer.
 
 The positive part of $\mathbb Z[1/3]$ is a rational enlargement whose
 additional denominator obligation can be discharged without assuming
-integer Collatz.
+integer Collatz.  Lemma~\ref{bgdyadic:denominators} already shows that
+an odd step removes one factor of three.  To conclude termination of
+this stage, one must also control the intervening even steps.  The
+following integer rank does both at once.
 
 \begin{theorem}[Natural rank for denominator clearing]
 \label{rat:denominator-clear}
@@ -262,38 +286,35 @@ It follows that integer Collatz is equivalent to convergence to $1$ of
 every positive element of $\mathbb Z[1/3]$.  The rank above applies only
 to the denominator-clearing stage, not to the resulting integer orbit.
 The corresponding claim for all positive rationals of odd denominator
-would be false: for example,
-\[
- \frac{19}{5}\longmapsto\frac{31}{5}\longmapsto\frac{49}{5}
- \longmapsto\frac{76}{5}\longmapsto\frac{38}{5}
- \longmapsto\frac{19}{5}
-\]
-is a rational cycle.  Integer admissibility and the denominator class
-cannot be discarded.
+would be false: the cycle $1/5,4/5,2/5$ in
+\eqref{bgdyadic:fifths-cycle} never reaches an integer.  Its denominator
+five is invariant, exactly as Lemma~\ref{bgdyadic:denominators}
+predicts.  Integer admissibility and the denominator class cannot be
+discarded.
 \source{collatz_ordinal/rational_bridge/conjugacy/NOTE.md}
 
 \subsection{The classical parity conjugacy and the precise rational target}
 
-For the \emph{unrestricted} map on the $2$-adic integers $\mathbb Z_2$,
-define the parity code and binary shift by
+Recall from Section~\ref{bgdyadic:section} the parity code and binary
+shift for the \emph{unrestricted} map on $\mathbb Z_2$:
 \[
  Q(x)=\sum_{j\ge0}(\C^j(x)\bmod2)2^j,
  \qquad S(q)=\frac{q-(q\bmod2)}2.
 \]
 The sum is $2$-adic, rather than an ordinary real series.
-Lemma~\ref{cert:parity} gives compatible bijections at every finite
-precision, hence a bijection $Q:\mathbb Z_2\to\mathbb Z_2$ satisfying
-$Q\circ\C=S\circ Q$.  Writing $\Phi=Q^{-1}$, its classical explicit
-inverse is
+Theorem~\ref{bgdyadic:conjugacy} proves that $Q$ is an isometric
+bijection satisfying $Q\circ\C=S\circ Q$.  Its inverse $\Phi$ is
 \begin{equation}
  \Phi\left(\sum_i2^{d_i}\right)
    =-\sum_i\frac{2^{d_i}}{3^{i+1}},\qquad d_0<d_1<\cdots.
  \label{rat:inverse-series}
 \end{equation}
-Indeed, rearranging~\eqref{cert:affine} gives the finite sum plus
-$2^k\C^k(x)/3^s$, whose $2$-adic valuation is at least $k$.
-This conjugacy and the denominator-three reformulation below are
-classical; see \citet{bernstein1996}.
+Equation~\eqref{bgdyadic:inverse-series} established this formula by
+finite affine inversion and a vanishing dyadic remainder.  We now use
+the conjugacy to distinguish \emph{rationality of a parity code} from
+the more specific denominator condition that selects the basin of $1$.
+The conjugacy and this denominator-three reformulation are classical;
+see \citet[p.~1155]{bernstein1996}.
 
 \begin{proposition}[Exact denominator-three criterion]
 \label{rat:denominator-three}
@@ -329,6 +350,13 @@ Finally, induction on the decreasing $H$-arguments in
 proves uniqueness of the index and the remaining identities.
 \end{proof}
 
+For example, the trajectory $5,8,4,2,1$ has the four-bit prefix $1000$
+before entering the parity cycle $10$.  Hence
+$Q(5)=1-16/3=-13/3$, which recovers $G(13)=5$.  Similarly,
+$Q(3)=-23/3$ recovers the index path displayed above.  These examples
+compute an index from a known finite trajectory; they do not supply
+the missing inverse search for an arbitrary positive integer.
+
 Here $\mathbb Z$ means the \emph{ordinary} integers: membership of
 $3Q(n)$ in $\mathbb Z_2$ is automatic and gives no termination result.
 On the specified positive integer image, $-3Q(n)$ is a natural rank
@@ -336,9 +364,8 @@ that follows $H$ and strictly decreases until $1$.  Proving that it has
 an ordinary integer value for every positive input is precisely the
 coverage obligation, not a consequence of its conditional rank law.
 
-Rationality of $Q(n)$ alone gives only eventual periodicity: an
-odd-denominator rational has an eventually periodic binary expansion,
-and the conjugacy transfers repetition of its shifted tails to the
-orbit.  Such a statement would still allow a nontrivial integer cycle.
+Rationality of $Q(n)$ alone gives only eventual periodicity, by
+Proposition~\ref{bgdyadic:orbit-rationality}.  Such a statement would
+still allow a nontrivial integer cycle.
 The denominator-three target selects the required basin.
 \source{collatz_ordinal/rational_bridge/conjugacy/NOTE.md}

@@ -7,6 +7,12 @@ forward descent can be certified once an actual coefficient crossing
 occurs within an explicit budget. The results below give uniform
 restrictions and effective conditional bounds on these two sides.
 They do not establish universal residual coverage.
+The tools of Section~\ref{bgapprox:section} enter at different points:
+valuation identities control integer inverse guards, Hensel lifting
+turns a full numerator into approximation to an algebraic root, and
+real logarithmic separation bounds the offset that a coefficient
+crossing must overcome. An estimate becomes a reduction certificate
+only when the original source comparison is also retained.
 
 \subsection{Anchors, shadows, and the cost of a fixed prefix}
 
@@ -21,6 +27,13 @@ $\beta_Q$, its \emph{shadow at anchor $k$} is
 $\Inv_Q(2\cdot3^k-1)$. A shadow is initially a rational number;
 integrality makes the whole lifted word an actual integer itinerary.
 \end{definition}
+
+The shadow replaces the large factor $2^{L_r}$ by $2$, or
+equivalently replaces $N_r$ by $1$. Since the inverse is affine,
+the change in the source is an explicit rational multiple of $N_r-1$.
+When this change is integral, the small shadow has a fully checkable
+orbit. This is a way to exploit the residue $N_r\equiv1\pmod{3^{r+1}}$,
+without expanding the enormous integer $N_r$.
 
 \begin{theorem}[Anchor depth and uniqueness]
 \label{approx:anchor-depth}
@@ -87,6 +100,9 @@ $D=p-q$. Its inverse iterates satisfy
 \[
  D\Inv_U^j(Z)+\beta_U=(q/p)^j(DZ+\beta_U).
 \]
+The affine translation $DZ+\beta_U$ moves the fixed point to zero,
+so repetition becomes multiplication by $(q/p)^j$. Its valuation
+therefore changes by an exactly known amount at each repetition.
 For a fixed suffix, the difference between its actual inverse and its
 shadow has valuation $r+k+1-s(\text{suffix})$. A nonzero shadow
 constant therefore bounds the pump multiplicity. A forward-contracting
@@ -118,6 +134,12 @@ the separate polynomial parameterization hypothesis.
 \source{collatz_ordinal/arithmetic_rounds/round3/bounded_runs/BOUNDED_RUNS.md}
 
 \subsection{Complete two-phase classification at the second checkpoint}
+
+The previous exclusions concern chosen descriptions of inverse words.
+Here every two-phase word is allowed. The first step is to use size
+and divisibility together to eliminate the final even length; the
+remaining freedom is measured by how far the second odd run falls
+short of $L_r+1$.
 
 Use $W_r$ and $D$ from \eqref{arith:second-checkpoint}. Suppose
 \[
@@ -165,8 +187,18 @@ hence $K\le r$. Write
  m+1=R2^{L_r}-H,\qquad
  R=2^{h+b+1}/3^h,\quad H=(2/3)^{K+h}(2^b-1)>0.
 \]
-Integer spacing of $(m+1)/2^a$ proves the necessity of $R<1$;
-sufficiency is immediate. Finally
+To justify removing the offset from the source test, put
+$u=(m+1)/2^a$ and $v=(2^b-1)/3^K$, both positive integers.
+The inverse equation is $3^hu=2^{b+c}-v$. Since
+$u<2^{L_r-a}=2^{c-h-1}$, integer spacing gives
+$u\le2^{c-h-1}-1$, hence
+\[
+ 2^{c-h-1}(2^{b+h+1}-3^h)\le v-3^h<0.
+\]
+The last inequality uses $b<a=K+h$. Thus $R<1$ is necessary;
+it is sufficient directly from $m+1=R2^{L_r}-H$.
+This argument is specific to the integer resonant branch; a general
+affine inverse does not permit its offset to be discarded. Finally
 \[
  \Xi_0=2^{b+2}3^K-2^K(2^b-1)>0
 \]
@@ -203,6 +235,13 @@ The subscript zero denotes the constant center at $4^{3^r}=1$.
 It is not substitution of $r=0$ in the first formula.
 \end{definition}
 
+Both logarithm arguments lie in $1+3\mathbb Z_3$ because $K\ge1$.
+To see the origin of the centers, the intermediate checkpoint is
+$Z=A_K4^{3^r}-1$, so its inverse guard is
+$4^y(1-A_K4^{3^r})\equiv1\pmod{3^a}$.
+Taking the convergent logarithm of~\eqref{bgapprox:padic-log}
+preserves this valuation. Dividing by $\lambda$, whose valuation is
+one, removes exactly one ternary digit of precision.
 The inverse congruence is exactly
 $y\equiv Y_{r,K}\pmod{3^{a-1}}$, while the ordinary-size condition
 is \eqref{approx:exact-slope}. Thus real contraction and ternary
@@ -245,6 +284,10 @@ $m\in\{-1,1,3\}$ with $m\equiv6\pmod9$, impossible.
 The only rational constant center is $Y_{0,2}$. Irrationality of the
 others alone does not bound their zero digits. There is, however, a
 quantitative consequence of a verified theorem of Yu \citep{yu1994}.
+The distinction is quantitative: an irrational center may still have
+very long blocks of zero digits at unspecified positions. Excluding
+the required block needs an explicit upper bound on its precision,
+with the center's changing height included.
 
 \begin{theorem}[Uniform growth of the first even run]
 \label{approx:yu}
@@ -273,6 +316,15 @@ $K+1\le2+\log b/\log3<2+\log b$. Consequently
 $r/C_0<(\log b)^2+2\log b$, which proves the claim.
 \end{proof}
 
+For the height estimate, the rational expression
+$\alpha_K=(2^K-4\cdot3^K)/2^K$ has numerator and denominator
+bounded by $4\cdot3^K$, giving
+$\mathrm h(\alpha_K)<\log4+K\log3<2(K+1)$.
+It is negative, so $\alpha_K2^b\ne1$; this verifies the
+nonvanishing hypothesis rather than assuming it from the desired
+valuation bound. The complex-logarithm condition and the original
+constant are checked in Appendix~\ref{audit:section}.
+
 The constant is deliberately conservative. This is an effective
 growth obstruction, not a proof that the remaining exponential-size
 runs cannot occur. The source audit and integer majorant for the
@@ -292,6 +344,8 @@ $\mathbb Z_3$, with $A=A_K$, one has
  \label{approx:quadratic}
 \end{equation}
 where the remainder has \emph{exactly} the displayed valuation.
+The notation $O_3(3^e)$ means an element of $3^e\mathbb Z_3$;
+it is a precision statement, not an ordinary absolute-value bound.
 The $n$th Taylor coefficient has valuation
 $K+n-1-v_3(n!)$. Since $h_0(r)\le3r+1$, the quadratic expression
 determines the complete preliminary congruence modulo
@@ -350,6 +404,13 @@ motivate retaining an algebraic target for the full inverse equation.
 
 \subsection{Algebraic targets exclude the outermost branch}
 
+The rational truncations preserve only part of the inverse equation.
+Instead retain its complete polynomial and use its exact $3$-adic
+root as the target. Lemma~\ref{bgapprox:hensel-lemma} converts
+divisibility of the polynomial value into distance from that root
+with no loss of digits. The cost is its algebraic degree and height,
+which must be carried into Yu's constant.
+
 \begin{theorem}[Algebraic degree versus required inverse depth]
 \label{approx:algebraic-bands}
 No smaller two-complete-phase source at $W_r$ has $K=r$, for any
@@ -370,7 +431,8 @@ $u<(9/5)3^j$. For $z=4^x$, the actual inverse numerator is
  F(X)=A_KX^{u+3^{j+1}}-X^u+1.
 \]
 Modulo three, $F(1)=0$ and $F'(1)=-u\ne0$. Hence there is a
-unique Hensel root $\xi\in1+3\mathbb Z_3$. Its algebraic degree
+unique Hensel root $\xi\in1+3\mathbb Z_3$, by
+Lemma~\ref{bgapprox:hensel-lemma}. Its algebraic degree
 satisfies $d\le u+3^{j+1}<5\cdot3^j$, and its chosen completion
 is $\mathbb Q_3$, so the local ramification and residue degrees are
 one. Clearing the power-of-two denominator gives the integer polynomial
@@ -380,9 +442,17 @@ one. Clearing the power-of-two denominator gives the integer polynomial
 Its coefficient sum is less than $6\cdot3^K$, which bounds the
 root's logarithmic height by $2(K+1)$. Principal complex logarithms
 satisfy the normalized height condition as well.
+More explicitly, its leading coefficient $4\cdot3^K$ exceeds twice
+$2^K$, so Lemma~\ref{bgapprox:root-height} gives
+$\mathrm h(\xi)\le\log(4\cdot3^K)<2(K+1)$ and
+$|\operatorname{Log}\xi|\le\log(4\cdot3^K)+\pi$ at every complex
+embedding. This also verifies the logarithmic condition for the
+chosen $h_2$ below.
 
-Because $z,\xi\equiv1\pmod3$, the difference quotient
-$F(z)/(z-\xi)$ is a ternary unit. Thus
+Because $z,\xi\equiv1\pmod3$, the polynomial difference quotient
+$F(z)/(z-\xi)$ is congruent to $F'(1)=-u$ modulo three, hence
+is a ternary unit. Since $\xi$ is itself a unit, the exact-distance
+identity~\eqref{bgapprox:hensel-distance} gives
 \[
  v_3(E)=v_3(4^x/\xi-1).
 \]
@@ -424,6 +494,15 @@ with more phases are not excluded by this result.
 
 \subsection{An exact cofactor test from real approximation}
 
+The next result concerns a different use of approximation. Once an
+inverse word is integral, can a negative offset make its source
+smaller even though its leading multiplier is at least one?
+The short-word condition limits that offset. A uniform separation
+between powers of two and three then makes the multiplier test exact.
+Continued fractions locate near-equalities, as explained in
+Section~\ref{bgapprox:continued-fractions}; the logarithmic bound
+controls all of them at once.
+
 \begin{theorem}[Short cofactor inverse words]
 \label{approx:cofactor}
 Let $N=2^L-1$, $Y=3^k2^L-1$, $k\ge0$, and let $Q$ have
@@ -447,8 +526,23 @@ For $b\ge128$, the contrary would give
 $(2b)^{-14}<a\log2-b\log3<2^{-b}$, contradicting
 $2^b>(2b)^{14}$. The remaining 126 exponents are checked exactly;
 the sole positive-gap exception at $b=1$ is handled separately.
-The separation dominates the largest permitted negative offset in an
-expanding cofactor inverse. Full details retain the parity guards.
+Here is the comparison that makes this separation useful. Write
+$b=s-k$ and $\Delta=2^t-3^b$. The same chronological offset bound
+gives
+\[
+ \Inv_Q(Y)-N\ge
+ \frac{\Delta\,2^L}{3^b}+1-2^{t-s}.
+\]
+If $b\ge2$ and $\Delta>0$, the power-gap estimate makes the first
+term greater than $2^{L-b}\ge2^{t-s}$, since $L\ge t$ and
+$b\le s$. The source cannot then be smaller. The cases $b\le1$
+are elementary; the exception $b=1,t=2$ still has a positive
+right-hand side because $L\ge2$.
+Conversely, a contracting multiplier makes the inverse less than
+$2^L$, hence at most $N$ by integrality. Equality would force
+$Q=1^t$, since the first $t\le L$ parities of $N$ are odd, and
+then $3^k=3^t/2^t$, impossible for $t\ge1$. Thus the comparison
+is strict. Positive integer inversion retains all parity guards.
 \end{proof}
 
 The exact universal statement in \eqref{approx:rhin} was checked in
@@ -467,6 +561,13 @@ congruence coverage and a proved common future checkpoint.
 \source{collatz_ordinal/arithmetic_rounds/round2/approximation/RHIN_TRANSFER.md}
 
 \subsection{Forward coefficient crossings and polynomial thresholds}
+
+A multiplier below one does not by itself imply descent: the ordered
+offset is positive. At the \emph{first} multiplier crossing, however,
+every earlier prefix still has multiplier at least one. This bounds
+how late each odd step can occur, and therefore bounds each individual
+contribution to the offset. The case of an initial even step already
+gives immediate descent; the nontrivial case below has $s\ge1$.
 
 \begin{definition}[First coefficient crossing and its threshold]
 A word is a \emph{first coefficient-crossing word} when its full
@@ -500,13 +601,19 @@ The theorem does not assert that a crossing occurs.
 \end{theorem}
 \begin{proof}
 The final bit is even, so $2^{t-1}\le3^s<2^t$. Before the
-$j$th odd step, its position $i_j$ satisfies
-$2^{i_j}\le3^{j-1}$. Summing the exact offset terms gives
+$j$th odd step, its zero-based position $i_j$ satisfies
+$2^{i_j}\le3^{j-1}$. Its exact contribution to $\beta_Q$ is
+$2^{i_j}3^{s-j}$: the factor $2^{i_j}$ places its added one
+over the final denominator, and the later $s-j$ odd steps multiply
+it by three. Each contribution is at most $3^{s-1}$, giving
 $\beta_Q\le s3^{s-1}$. Thus $N>\tau(s)$ is sufficient for
 $\beta_Q<(2^t-3^s)N$. Every earlier multiplier was at least one.
 Apply \eqref{approx:rhin} to the positive form
 $t_s\log2-s\log3$, whose coefficient height is $t_s\ge2$;
 $e^x-1>x$ gives \eqref{approx:polynomial-threshold}.
+In particular $\tau(s)<2^{13.3}s^{14.3}/3$. Raising the resulting
+sufficient inequality to the tenth power gives the exact integer
+budget~\eqref{approx:crossing-budget}, avoiding rounded logarithms.
 \end{proof}
 
 The coarse offset can be sharpened to the exact formal maximum
@@ -532,12 +639,26 @@ with $q$ the unique maximizer.
 \end{proposition}
 \begin{proof}
 The terminal lower and upper neighbors have denominator sum exceeding
-$S$ and determinant one. Write $(t_s,s)=a(p,q)+b(p_\ell,q_\ell)$.
-The positive approximation error and denominator bound force
-$a\ge1$, $b\le0$. Hence $s\le aq$ and the positive error is at
-least $a(p-q\log_2 3)$. The inequality
-$e^{a\delta}-1\ge a(e^\delta-1)$ proves the assertion, strictly
-unless $a=1,b=0$.
+$S$ and determinant one, by the neighbor argument of
+Section~\ref{bgapprox:continued-fractions}. Thus there are unique
+integers $a,b$ with $(t_s,s)=a(p,q)+b(p_\ell,q_\ell)$.
+The neighbor width gives $0<p-q\log_2 3<1/q_\ell\le1$, so
+$p=t_q$, as required when identifying the last expression below.
+They cannot both be positive, because then $s\ge q+q_\ell>S$.
+They cannot both be nonpositive, because $s>0$. Finally $a\le0$
+and $b\ge0$ would give a nonpositive approximation error. Hence
+$a\ge1$ and $b\le0$.
+
+Put $\delta=(p-q\log_2 3)\log2>0$. We have $s\le aq$ and
+$(t_s-s\log_2 3)\log2\ge a\delta$, so
+\[
+ \tau(s)=\frac{s}{3(e^{(t_s-s\log_2 3)\log2}-1)}
+ \le\frac{aq}{3(e^{a\delta}-1)}
+ \le\frac{q}{3(e^\delta-1)}=\tau(q).
+\]
+The last inequality follows from
+$e^{a\delta}-1\ge a(e^\delta-1)$ for integers $a\ge1$.
+Equality throughout forces $a=1,b=0$, hence $s=q$.
 \end{proof}
 
 Certified rational logarithm and exponential intervals give the

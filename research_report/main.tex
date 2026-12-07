@@ -36,10 +36,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/9111b0446b2f3d84064ee1a0650543e021d7fe3c/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/6b841c194a65b54f111aac397d88a3688feb5f83/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{9111b0446b2f}}
+\newcommand{\snapshot}{\texttt{6b841c194a65}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
@@ -48,14 +48,12 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study Collatz through finite reduction certificates: a smaller
-positive input whose trajectory joins that of the original input.
-Universal coverage by such certificates would prove convergence by
-strong induction.  Exact affine word maps and their integer-admissible
-inverses give one arithmetic test for forward descent and smaller-source
-mergers.  Terminating certificate constructors, a rational image
-characterization of the basin of one, and infinite structured families
-provide unconditional results without assuming universal coverage.
+We study finite Collatz reduction certificates: smaller positive inputs
+whose trajectories join the original trajectory.  Universal coverage
+would prove convergence by strong induction.  Exact affine maps and
+integer-admissible inverses test descent and smaller-source mergers.
+Terminating constructors, a rational image characterization of the basin
+of one, and infinite structured families provide unconditional results.
 
 The report separates complementary research directions.  Constructive inverse
 arithmetic produces valid infinite families and quantitative
@@ -70,11 +68,9 @@ periodic approximants compare two-adic precision with ordinary height.
 The remaining forward gap is signed control of the actual parities;
 the remaining constructive gap is coverage by integral reductions.
 
-Background chapters develop two-adic parity coding, well-founded
-recursion, rational height, Hensel lifting, continued fractions,
-parity-counting densities, word complexity, and formal approximation.
-Short arguments are proved, and deeper published inputs are stated
-with their hypotheses.  A separate review of selected rStation
+Background develops two-adic parity coding, termination, rational
+approximation, parity densities, and word complexity, with short proofs
+and explicit hypotheses for deeper published inputs.  A separate review of selected rStation
 manuscripts records their versions, scope, and relation to these
 directions without treating unaudited claims as dependencies.
 Paper~173's finite local-complexity theorem is reconstructed using fixed-form
@@ -87,9 +83,11 @@ offsets with prescribed total valuation.  Partial source information
 leaves an explicit smaller composition ensemble; logarithmic source
 precision preserves every original Fourier conductor.  An exact phase
 identity then gives real-size equidistribution of the corresponding
-integer sources.  A limiting random affine series describes the deep
-resonances where cancellation fails.  These averaged estimates still
-lack the precision to exclude one prescribed exceptional source.
+integer sources.  Ordinary source height makes the remaining selection
+a zero-or-one-word event.  Exact correction products retain the cost
+of descent below the original target.  Binomial-tail moment formulas,
+finite real-tail identities, and deep Fourier resonances delimit the
+ensemble estimates available for that arithmetic problem.
 Parser catalogs, longer arithmetic proofs, ranking obstructions, and
 the evidence and formalization records remain in appendices.
 The main text ends with the most promising precise proof obligations.
@@ -152,6 +150,7 @@ validation are supplied alongside this document in
 \input{sections/paper173_descent}
 \input{sections/first_passage_offsets}
 \input{sections/source_cylinders}
+\input{sections/source_height_gap}
 \input{sections/limits_next_steps}
 
 \clearpage
@@ -174,6 +173,7 @@ validation are supplied alongside this document in
 \input{sections/paper173_proof}
 \input{sections/tao_uniform_renewal}
 \input{sections/source_arithmetic_appendix}
+\input{sections/source_gap_appendix}
 
 \clearpage
 \phantomsection

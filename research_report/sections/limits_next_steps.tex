@@ -8,6 +8,10 @@ would have to evade.  The fixed-total Fourier theorem now survives
 partial source restrictions and controls the ordinary size of exact
 integer source representatives.  Its additive error remains too large
 to eliminate the last word selected by a prescribed source.
+Section~\ref{sourcegap:section} now identifies that selection exactly
+by ordinary height and measures the remaining original-target cost.
+Its apparent extra drift range is already covered by the balance
+criterion, so the next step must use more of the ordered arithmetic.
 Inverse certificates remain a complementary construction
 problem.  These routes have different missing premises and should be
 assessed separately.
@@ -188,6 +192,34 @@ strictly below one on each remaining source fiber, or it must give a
 direct incompatibility for the specified residual source.  An additive
 ensemble estimate with a potentially exponential count error does not
 meet this target, even when it gives a density-one descent statement.
+The new exact tests make this objective more concrete.  At
+$h=\bitlen(y_0)$, Proposition~\ref{height:selection} shows that
+$E_h(y_0)$ together with $R_{n,s}<2^h$ is already the full source
+selector.  Its mass, when nonzero, is one reciprocal composition
+count; the discrepancy lower bound in Corollary~\ref{height:granularity}
+prevents a uniform size theorem from excluding every such point.
+The estimate must distinguish \emph{bad} selected words.
+
+At a censored restart, the exact endpoint inequality is
+$F_m<N-3^m2^{-u}\zeta$.  A mean above $\kappa$ by itself need
+not make its right-hand side positive.  The no-descent product in
+Theorem~\ref{height:debt} retains this original-target cost.
+In the coefficient-crossing region, the same path guards leave
+only $O(L)$ exact terminal carries
+(Proposition~\ref{sourcecarry:guarded-window}).  Excluding those
+ordered offsets, using the residual source formula, is a focused
+arithmetic task.  Far from crossing the window can grow much larger;
+that region requires its own estimate.
+
+The auxiliary analytic target is now also delimited.  Primitive
+cancellation is established through $m+D\log(m+1)$ conductor digits,
+while resonances occur at the division-budget boundary.  The interval
+$m<k\le(u-\varepsilon m)/\kappa$ for a compact supercritical mean
+range and fixed $\varepsilon>0$ remains open.  The existing stopped
+renewal proof does not control its truncated final boundary.
+A proof there would improve a useful ensemble input, but would still
+need the bad-word arithmetic above to imply actual residual descent.
+\source{research_directions/source-height-gap/README.md}
 \source{research_directions/first-passage-offsets/README.md}
 \source{research_directions/first-passage-offsets/SOURCE_FILTER.md}
 \source{research_directions/source-conditioned-offsets/README.md}

@@ -1,3 +1,34 @@
+# Dependency update: source height and Fourier boundaries
+
+Date: 7 December 2026. Baseline: merged PR #11,
+`2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672`.
+Branch: `research/source-height-gap`.
+
+| Result | Dependencies and placement |
+|---|---|
+| Exact height selector and discrepancy floor | Source injectivity, binary source length, and exact smaller-composition cardinality; new main chapter. |
+| Original-target debt | Exact censored restart and actual correction product; includes the rational first-input factor and all target guards. |
+| Residual threshold comparison | Explicit checkpoint formula and the existing balance product; establishes that the apparent new margin is the old margin. |
+| Exact first moment and transition | Reversal, formal generating functions, binomial tails, and Stirling; full proof in new appendix. |
+| Polynomial moments | Triangular generating-function recurrence; ensemble quantities only. |
+| Finite real tails | Last-part shift bijection, exact composition ratios, and existing fractional moments. |
+| Full real support and approximate completions | Attributed fair greedy construction from paper19/v2 §9.1, biased probabilities, and finite falling-factorial prefix counts. |
+| Exact terminal carry and guarded window | Exact source filter plus the actual product bound; O(L) applies near coefficient crossing only. |
+| Logarithmic conductor extension | Padded all-one prefix and the already merged logarithmic-source theorem. |
+| Boundary nondecay | Real profile, analytic nonvanishing, or non-Haar periodization; mean and subsequence quantifiers remain distinct. |
+| Near-budget polynomial resonance | Exact finite lower tails and a positive Fejer kernel; requires means above two. |
+
+This branch depends only on merged main. The separate orbit-sparsity and
+integer-code reconstruction is stacked after it, not imported as a proof
+input here. The main text ends with the sharpened exact bad-word and
+terminal-carry objectives. Longer ensemble calculations are in the appendix.
+All 458 earlier source hashes and all earlier labeled mathematical statements
+are preserved. Independent assistant reviews and exact finite controls have
+their recorded scope; neither formal verification nor uniform residual descent
+is claimed.
+
+---
+
 # Dependency update: source cylinders and integer representatives
 
 Date: 7 December 2026. Baseline: merged PR #10,

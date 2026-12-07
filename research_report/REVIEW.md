@@ -1,3 +1,40 @@
+# Review: source height, target debt, and real/Fourier boundaries
+
+Date: 7 December 2026. Base: main after merged PR #11,
+`2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672`.
+The supporting source commit is recorded in main.tex and source_manifest.json.
+
+The main new arithmetic statements identify ordinary-height source selection
+exactly and retain the original target in the censored correction product.
+The cutoff comparison explicitly establishes that it reproduces the existing
+balance margin. The r=2 example distinguishes source contraction from the
+required original-target descent. Exact terminal carries give a bounded
+integer window near coefficient crossing, with every actual guard retained.
+
+The new appendix proves an exact first-moment formula, square-root growth at
+mean two, the Gaussian transition window, polynomial moment recurrences,
+finite lower-tail identities, quantitative support bounds, non-Haar
+periodization at and above mean two, and the positive and negative Fourier
+range results. The fair greedy support construction is attributed to paper 19,
+version 2, Section 9.1; its broader claims are not proof dependencies here.
+
+Independent assistant mathematical reviews covered the arguments and their
+transcription. The root read all derivations and ran the three exact arithmetic
+drivers in the production worktree. Integration corrected theorem-type labels,
+qualified the k=2 height example (it starts at one), and retained every mean,
+source, endpoint, and subsequence restriction. Numerical Fourier scans remain
+diagnostic; they do not certify the asymptotic theorems.
+
+All 458 previous research-source hashes and the 179 earlier labeled mathematical
+statement blocks are preserved. The recorded 188 historical formal artifact
+hashes and 464 audited declarations retain their earlier scope. No historical
+Lean replay, new formal proof, literature priority, or all-index residual
+descent is claimed. The actual build and visual inspection are recorded in
+report_validation.json. The orbit/inverse-code literature direction remains
+on a separate stacked branch.
+
+---
+
 # Review: source-conditioned offsets and integer representatives
 
 Date: 7 December 2026. Base: main after merged PR #10,

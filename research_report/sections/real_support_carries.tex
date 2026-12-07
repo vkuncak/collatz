@@ -1,0 +1,196 @@
+% Compact integration fragment (approximately 3--4 report pages).
+% Dependencies: realtail:fixed-threshold, passage:source-filter,
+% realoffset:moment; bibliography key rstationjoint2026.
+
+\subsection{Real support and approximate terminal carries}
+
+For fair branches, \citet[Section~9.1, (B10)--(B11)]{rstationjoint2026}
+gives a direct support construction. We include its short proof,
+track biased probabilities, and transfer it to finite compositions.
+The paper's separate synchronization, orbit sparsity, and
+conditional-fiber claims are not inputs here.
+
+\begin{proposition}[Quantitative real support]
+\label{realsupport:limiting}
+Put $p_\mu=1/\mu$, $q_\mu=1-p_\mu$, and
+\[
+ \rho=\frac{3^{1/3}}2<1,\qquad
+ d_\mu=\min\{q_\mu,p_\mu^{1/3}q_\mu^{2/3}\},\qquad
+ \gamma_\mu=\frac{\log(1/d_\mu)}{\log(1/\rho)}.
+\]
+For every compact $K\Subset(\kappa,\infty)$ there is $c_K>0$
+such that
+\[
+ \Pr(|F_\mu-x|\le\varepsilon)
+ \ge c_K\varepsilon^{\gamma_\mu}
+ \qquad(\mu\in K,\ x\in[0,2],\ 0<\varepsilon\le1).
+\]
+The support of $F_\mu$ is all of $[0,\infty)$.
+At $\mu=2$, the exponent is
+$\log2/(\log2-\tfrac13\log3)\approx2.12008$.
+\end{proposition}
+\begin{proof}
+For $x\in[0,1]$, choose inverse branches of
+$f_0(t)=t/2$ and $f_1(t)=(3t+1)/2$ by
+\[
+ x\longmapsto
+ \begin{cases}
+  2x,&x<1/2,\\
+  (2x-1)/3,&x\ge1/2.
+ \end{cases}
+\]
+The states stay in $[0,1]$. A gap of two between one positions
+leaves the state at most $1/9$, so the following gap is at least
+four. Pairing these gaps shows that a prefix of length $\ell$
+has at most $\ell/3+1$ ones. Its affine slope is therefore at
+most $3\rho^\ell$, and its image of $[0,1]$ contains $x$.
+
+A prefix with $j$ ones has probability
+$p_\mu^jq_\mu^{\ell-j}$. The one-count bound makes this at
+least $\min(1,p_\mu/q_\mu)d_\mu^\ell$.
+There is a uniform positive probability that the independent
+remaining perpetuity lies in $[0,1]$, by its fractional moment
+and a fixed sufficiently long initial zero run. Choose
+$\ell=\lceil\log(3/\varepsilon)/\log(1/\rho)\rceil$.
+This proves the bound on $[0,1]$. For $x\in[0,2]$, one inverse
+step enters $[0,1]$, changing only the constant.
+Finally the images $f_1^j([0,1])$ overlap successively and cover
+$[0,\infty)$, proving the support assertion.
+\end{proof}
+
+\begin{proposition}[Finite approximate completions]
+\label{realsupport:finite}
+Fix $K\Subset(\kappa,\infty)$. There are
+$\delta,c,\gamma_*>0$ such that, for all sufficiently large
+$n$, uniformly over $s/n\in K$, $x\in[0,2]$, and
+\[
+ 9\rho^{\lfloor\delta n\rfloor}\le\varepsilon\le1,
+\]
+one has
+\[
+ \Pr_{\mathcal C_{n,s}}(|F_n-x|\le\varepsilon)
+ \ge c\varepsilon^{\gamma_*}.
+\]
+On every polynomial range $n^{-D}\le\varepsilon\le1$, the
+sharper exponent $\gamma_{s/n}$ is valid, with a constant
+depending also on $D$.
+\end{proposition}
+\begin{proof}
+In the reversed representation, encode a composition by a binary
+word of length $s$ with ones at $S_1,\ldots,S_n=s$.
+A prefix $w$ of length $\ell<s$ with $j$ ones has probability
+\begin{equation}
+ \Pr(w)=\frac{\binom{s-\ell-1}{n-j-1}}{\binom{s-1}{n-1}}
+ =\frac{(n-1)_{\downarrow j}(s-n)_{\downarrow(\ell-j)}}
+        {(s-1)_{\downarrow\ell}}.
+ \label{realsupport:prefix-mass}
+\end{equation}
+Its remaining law is exactly $\mathcal C_{n-j,s-\ell}$,
+and $G_n=D_w+C_wG_{n-j}$.
+
+Write $K=[\mu_-,\mu_+]$ and choose
+$0<\delta<\tfrac12\min\{1,\mu_--1,\mu_--\kappa\}$.
+For $\ell\le\delta n$, every such prefix is feasible,
+\eqref{realsupport:prefix-mass} is at least $a_K^\ell$ for a
+fixed $a_K>0$, and its remaining mean lies in
+\[
+ [\mu_--\delta,\mu_+/(1-\delta)]\Subset(\kappa,\infty).
+\]
+Lemma~\ref{realtail:fixed-threshold} gives a uniform positive
+conditional probability that the remaining offset is at most one.
+The preceding inverse construction for $x\in[0,2]$ has slope
+$C_w\le9\rho^\ell$. Take
+$\ell=\lceil\log(9/\varepsilon)/\log(1/\rho)\rceil$;
+the stated range permits this length and gives the first bound.
+
+For $\ell=O_D(\log n)$, the numerator falling factorials also
+give the sharper estimate, with $p=n/s$ and $q=1-p$,
+\[
+ \Pr(w)\ge p^jq^{\ell-j}\exp(-C_K\ell^2/n).
+\]
+The selected prefix has $j\le\ell/3+2$. Thus its probability
+is at least a constant times $d_{s/n}^\ell$, proving the
+polynomial-range assertion with $\gamma_{s/n}$.
+\end{proof}
+
+These are lower bounds on approximate completions. They do not
+give a local limit theorem at the dyadic atom spacing $2^{-s}$.
+In particular, full real support supplies no forbidden open
+interval with which to exclude the residual source.
+
+\subsection{The exact integer carry still to be excluded}
+
+Fix a positive odd source $z$, put $\lambda=3^n/2^s$, and let
+$Y_*$ be the least positive odd integer strictly larger than
+$\lambda z$. Since $\lambda z$ has odd numerator over $2^s$,
+\[
+ \delta_z=Y_*-\lambda z\in(0,2).
+\]
+
+\begin{proposition}[The exact terminal carry lattice]
+\label{sourcecarry:lattice}
+A word $a\in\mathcal C_{n,s}$ is the actual first $n$
+Syracuse valuations of $z$ if and only if
+\begin{equation}
+ F_n(a)=\delta_z+2J\qquad\text{for some integer }J\ge0.
+ \label{sourcecarry:exact}
+\end{equation}
+Its endpoint is then $Y_*+2J$.
+\end{proposition}
+\begin{proof}
+The displayed equality is exactly the condition that
+$\lambda z+F_n$ be odd integral. Multiplication by $2^s$
+gives $B_n\equiv2^s-3^nz\pmod{2^{s+1}}$.
+Proposition~\ref{passage:source-filter} proves sufficiency for
+every intermediate exact valuation as well as necessity.
+Positivity of $F_n$ and $0<\delta_z<2$ force $J\ge0$.
+\end{proof}
+
+For the residual source, this phase is determined by
+\[
+ z=\frac{3^{L+2}+c_r}{2^{b+6}},\qquad
+ \lambda z=\frac{3^{L+n+2}+c_r3^n}{2^{s+b+6}}.
+\]
+Proposition~\ref{realsupport:finite} supplies approximate
+completions near every resulting $\delta_z$: their formal
+endpoints lie within $\varepsilon$ of $Y_*$. If
+$\lambda z\ge N$, those endpoints also remain above $N$.
+The exact equality \eqref{sourcecarry:exact} and the earlier
+path guards have not thereby been established.
+
+\begin{proposition}[Carry window under the actual path guards]
+\label{sourcecarry:guarded-window}
+Suppose the word is actual and all starting odd checkpoints
+$y_0=z,y_1,\ldots,y_{n-1}$ are at least $N>0$. Put
+\[
+ U=\lambda z\left[\left(1+\frac1{3N}\right)^n-1\right].
+\]
+Then $0<F_n\le U$ and its carry satisfies
+\[
+ 0\le J\le\left\lfloor\frac{U-\delta_z}{2}\right\rfloor.
+\]
+If the endpoint also avoids descent below $N$, then
+\[
+ J\ge\max\left\{0,\left\lceil\frac{N-Y_*}{2}\right\rceil\right\}.
+\]
+For $N=2^L-1$, $n=O(L)$, and $\lambda z=O(N)$, the
+upper bound leaves only $O(L)$ possible integer carries.
+\end{proposition}
+\begin{proof}
+The exact multiplicative identity gives
+\[
+ \lambda z+F_n
+ =\lambda z\prod_{j=0}^{n-1}\left(1+\frac1{3y_j}\right)
+ \le\lambda z\left(1+\frac1{3N}\right)^n.
+\]
+Substitute \eqref{sourcecarry:exact}; the endpoint condition
+gives the lower bound. Finally
+$(1+1/(3N))^n-1\le e^{n/(3N)}-1=O(L/N)$ under the
+stated scaling, so $U=O(L)$.
+\end{proof}
+
+This window is a necessary condition on an actual word. Its
+integer lattice is essential: non-atomicity of the limiting real
+law does not exclude any one of the finite dyadic offsets selected
+by the source. The remaining task is an arithmetic exclusion of
+the permitted ordered offsets, retaining the actual path guards.

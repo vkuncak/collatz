@@ -1,0 +1,241 @@
+% Integration fragment.  Dependencies: sourcecyl:logarithmic,
+% sourcecyl:translation, passage:all-conductors, realoffset:profile,
+% realtail:polynomial, and realtail:compact-harmonics.
+
+\subsection{Beyond the word-length conductor}
+
+The offset law on $\mathcal C_{m,u}$ is already controlled at
+every conductor $3^k$ with $k\le m$.  The division total suggests
+a further scale $k\approx u/\kappa$.  The results below separate
+a positive extension from genuine resonances at that later scale.
+
+\begin{corollary}[Logarithmically many additional conductor digits]
+\label{depth:log-extension}
+Fix $K\Subset(\kappa,\infty)$ and $D\ge0$.  For every $A>0$,
+uniformly for $u/m\in K$ and $3\nmid\xi$,
+\[
+ \left|\mathbb E_{\mathcal C_{m,u}}\chi_{k,\xi}(F_m)\right|
+ \le C_{A,K,D}k^{-A}
+ \qquad\bigl(1\le k\le m+D\log(m+1)\bigr).
+\]
+The same estimate holds for the translated full-offset law after
+any partial source cylinder with adjusted parameters $(m,u)$.
+\end{corollary}
+\begin{proof}
+The existing all-conductor theorem covers $k\le m$.  If
+$d=k-m>0$, prepend $d$ valuations equal to one.  The source
+$z=2^{d+1}-1$ has these first $d$ actual valuations, so its
+$(d+1)$-bit source cylinder has $p=d,c=1$ and adjusted law
+$\mathcal C_{m,u}$.  The padded length is $k$, its total is
+$u+d$, and
+\[
+ F_k(1,\ldots,1,b)
+ =F_m(b)+3^m2^{-(u+d)}(3^d-2^d).
+\]
+For large $m$, the padded means remain in a fixed supercritical
+compact interval, and $d\le D\log(k+1)$.
+Theorem~\ref{sourcecyl:logarithmic} therefore applies at the
+full padded conductor.  Remove the deterministic phase and
+absorb finitely many smaller $m$ into the constant.  The last
+assertion follows from Proposition~\ref{sourcecyl:translation}.
+\end{proof}
+
+\subsubsection{Constant resonances at the inside boundary}
+
+For any integer $\ell$, cancellation of the dyadic denominator
+gives the exact modular-to-real identity
+\begin{equation}
+ \chi_{k,2^u\ell}(F_m)
+ =\exp\!\left(2\pi i\ell\frac{2^u}{3^k}F_m\right).
+ \label{depth:real-character}
+\end{equation}
+
+\begin{proposition}[A boundary resonance at every length]
+\label{depth:boundary-all-lengths}
+Fix a compact interval $K\subset[2,\infty)$.  There are
+$c>0$ and $C<\infty$ such that, for every sufficiently large
+$m$ and every $u/m\in K$, some exponent $j$ and primitive
+frequency $\xi\bmod3^j$ satisfy
+\[
+ \left\lfloor\frac u\kappa\right\rfloor-C
+ \le j\le\left\lfloor\frac u\kappa\right\rfloor,
+ \qquad j>m,\qquad
+ \left|\mathbb E\chi_{j,\xi}(F_m)\right|\ge c.
+\]
+\end{proposition}
+\begin{proof}
+Put $k=\lfloor u/\kappa\rfloor$ and
+$t=2^u/3^k\in[1,3)$.  The compact harmonic bound in
+Corollary~\ref{realtail:compact-harmonics} supplies a fixed
+$L$ and $c>0$ with
+\[
+ \max_{1\le\ell\le L}|\phi_{u/m}(\ell t)|\ge2c.
+\]
+The finite real-profile approximation in
+Theorem~\ref{realoffset:profile}, uniformly up to frequency
+$3L$, makes the corresponding coefficient in
+\eqref{depth:real-character} at least $c$ for large $m$.
+Write $\ell=3^v\ell_0$ with $3\nmid\ell_0$.  Reduce to
+$j=k-v$ and $\xi=2^u\ell_0\bmod3^j$.
+The loss is at most $\lfloor\log_3L\rfloor$; since
+$u/m\ge2>\kappa$, the resulting $j$ exceeds $m$ eventually.
+\end{proof}
+
+The compact harmonic input uses the fact that no positive
+periodization of $F_\mu$ is Haar for $\mu\ge2$.  Its constants
+are nonnumeric.  For rational means below two one still obtains
+nondecay at the exact boundary on a positive-density subsequence.
+
+\begin{proposition}[Exact boundary nondecay on a subsequence]
+\label{depth:boundary-subsequence}
+Fix rational $\mu=a/b>\kappa$, with $a,b$ positive integers.
+For $m=bN$, $u=aN$, and $k_N=\lfloor aN/\kappa\rfloor$,
+there are $c>0$ and a positive-density set of indices $N$ for
+which
+\[
+ \left|\mathbb E_{\mathcal C_{bN,aN}}
+       \chi_{k_N,2^{aN}}(F_{bN})\right|\ge c.
+\]
+\end{proposition}
+\begin{proof}
+The characteristic function of a probability law supported on
+$[0,\infty)$ cannot vanish on an open interval.  Indeed its
+transform $f(z)=\mathbb Ee^{2\pi izF_\mu}$ is holomorphic in
+the upper half-plane and continuous at the real boundary.
+If it vanished on an interval, reflection across that interval
+would extend it holomorphically with an interval of zeros.
+The identity theorem would then contradict $f(i)>0$.
+
+Choose an interval $I\subset(1,3)$ on which
+$|\phi_\mu(t)|\ge2c>0$.  Irrational rotation gives
+equidistribution of $\{aN/\kappa\}$, and hence
+\[
+ \frac{2^{aN}}{3^{\lfloor aN/\kappa\rfloor}}
+ =3^{\{aN/\kappa\}}\in I
+\]
+on a positive-density set of indices.  Apply
+Theorem~\ref{realoffset:profile} and
+\eqref{depth:real-character}.  The frequency $2^{aN}$ is
+already primitive, so no conductor reduction is needed.
+\end{proof}
+
+\subsubsection{A polynomial obstruction in a logarithmic band}
+
+\begin{theorem}[Near-budget primitive resonances]
+\label{depth:near-budget}
+Fix $K=[\mu_-,\mu_+]\Subset(2,\infty)$ and $D>0$, and put
+\[
+ \beta=-\log_2(1-1/\mu_-)\in(0,1),\qquad
+ \sigma=\frac{\beta}{1-\beta}.
+\]
+There are $c,C>0$ such that, for all sufficiently large $m$,
+all $u/m\in K$, and every integer $k$ with
+\[
+ 1\le\tau=2^u/3^k\le m^D,
+\]
+some exponent $j$ and primitive frequency $\xi\bmod3^j$ obey
+\begin{equation}
+ k-\sigma\log_3\tau-C\le j\le k,\qquad j>m,
+ \qquad
+ \left|\mathbb E\chi_{j,\xi}(F_m)\right|
+ \ge c\tau^{-\sigma}.
+ \label{depth:near-budget-bound}
+\end{equation}
+The same magnitude bound holds after any exact partial source
+cylinder with these adjusted parameters.
+\end{theorem}
+\begin{proof}
+The finite lower-tail estimate in
+Theorem~\ref{realtail:polynomial} gives, for every fixed
+$E>0$ and large $m$,
+\[
+ \Pr(F_m\le\varepsilon)\ge c_{K,E}\varepsilon^\beta
+ \qquad(m^{-E}\le\varepsilon\le1).
+\]
+For the normalized Fej\'er kernel
+\[
+ K_H(x)=\frac1{H+1}
+ \left(\frac{\sin\pi(H+1)x}{\sin\pi x}\right)^2,
+\]
+one has $K_H(x)\ge4(H+1)/\pi^2$ when
+$0\le x\le1/(2(H+1))$.  Therefore
+\[
+ \mathbb EK_H(\tau F_m)
+ \ge a_{K,E}(H+1)^{1-\beta}\tau^{-\beta}
+\]
+provided $[2(H+1)\tau]^{-1}\ge m^{-E}$.
+Take $E=D/(1-\beta)+1$ and
+$H=\lceil L\tau^\sigma\rceil$.  For fixed sufficiently large
+$L=L(K,D)$, the scale condition holds for all sufficiently
+large $m$, and the expectation is at least two because
+$\sigma(1-\beta)=\beta$.
+
+Expand the kernel into its Fourier series:
+\[
+ 1+2\sum_{\ell=1}^H
+ \left(1-\frac{\ell}{H+1}\right)
+ \Re\mathbb E e^{2\pi i\ell\tau F_m}\ge2.
+\]
+Twice the sum of the weights equals $H$, so some
+$1\le\ell\le H$ has coefficient magnitude at least $1/H$.
+Write $\ell=3^v\ell_0$, with $3\nmid\ell_0$, and use
+\eqref{depth:real-character}.  The resulting primitive
+conductor is $j=k-v$, with
+\[
+ v\le\log_3H\le\sigma\log_3\tau+\log_3(L+1),
+ \qquad H^{-1}\ge(L+1)^{-1}\tau^{-\sigma}.
+\]
+Moreover
+\[
+ j\ge\frac{\mu_-}{\kappa}m
+       -D(1+\sigma)\log_3m-C>m
+\]
+eventually.  This proves \eqref{depth:near-budget-bound}.
+The cylinder conclusion follows by its exact offset translation.
+\end{proof}
+
+These resonances rule out a uniform arbitrary-polynomial upper
+bound throughout the resulting logarithmic band below the division
+budget.  They do not guarantee a primitive witness at every
+prescribed conductor without the displayed reduction.
+Nor do they settle a fixed positive linear slack
+$m<k\le(u-\epsilon m)/\kappa$.
+
+\begin{example}[Word-length slack without a compact mean bound]
+\label{depth:unbounded-mean}
+Take $m\ge4$, $u=m^3$, and
+$k=\lfloor(u-m)/\kappa\rfloor$.  Then
+$m\le u-\kappa k<m+\kappa$, but
+\[
+ \left|\mathbb E\chi_{k,2^u}(F_m)-1\right|
+ \le\frac8m+12\pi(3/8)^m\longrightarrow0.
+\]
+Indeed the exact composition-part tail and
+$1-\prod(1-x_i)\le\sum x_i$ give
+\[
+ \Pr(a_m<3m)
+ =1-\prod_{i=0}^{3m-2}\frac{u-m-i}{u-1-i}
+ \le\frac{(3m-1)(m-1)}{u-3m+1}\le\frac4m.
+\]
+On its complement, the universal offset bound gives
+\[
+ F_m=2^{-a_m}(3F_{m-1}+1)
+ \le2(3/2)^m2^{-3m}.
+\]
+Since $\tau=2^u/3^k\in[2^m,3\cdot2^m)$, one has
+$\tau F_m\le6(3/8)^m$ there.  Apply
+$|e^{2\pi ix}-1|\le\min\{2,2\pi|x|\}$ and
+\eqref{depth:real-character}.  The example has unbounded mean
+$u/m=m^2$ and vanishing relative division-budget slack; it does
+not refute either a compact-mean theorem or a theorem requiring
+a fixed positive fractional slack in $u$.
+\end{example}
+
+The earlier renewal induction cannot be transferred to that slack
+by changing the modulus alone.  Its triangle-height bound becomes
+approximately $\kappa(k-2j)$ at paired coordinate $j$, whereas
+only $m/2-j$ pairs remain.  The extra $k-m$ survives near the
+truncated boundary and prevents the old uniform top-crossing
+estimate from closing.  An additional restriction or a different
+stopped argument is needed.  This limitation of the present proof
+is not a disproof of decay in the remaining linear-slack regime.

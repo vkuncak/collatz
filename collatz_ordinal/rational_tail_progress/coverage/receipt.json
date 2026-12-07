@@ -1,0 +1,238 @@
+{
+  "status": "passed",
+  "scope": "Exact finite certificate and controls; uniform theorems are proved in COVERAGE.md.",
+  "catalogue": {
+    "entries": 41,
+    "maximum_norm": 311254,
+    "all_formal_error_and_mod2_identities": true,
+    "sha256": "2e382fc3ac562f538817048f97f9a15b26fb7def2b4b07aa8b188c44e3526f2c"
+  },
+  "all_prefix_replacements_through_length": 9,
+  "replacement_controls": 1023,
+  "transported_errors": [
+    {
+      "degree": 40,
+      "N": 1,
+      "exact_seed_error": 562,
+      "prefixes": 18
+    },
+    {
+      "degree": 53,
+      "N": 2,
+      "exact_seed_error": 1486,
+      "prefixes": 18
+    },
+    {
+      "degree": 80,
+      "N": 4,
+      "exact_seed_error": 4482,
+      "prefixes": 18
+    }
+  ],
+  "small_boundary": [
+    {
+      "r": 1,
+      "L": 7,
+      "prefix_lengths": 2234,
+      "actual_bits": 8960,
+      "longest_agreement_after_d": 4,
+      "minimum_deadline_slack": 27,
+      "actual_word_sha256": "4452c76d60be4fcb5b815521ee7c78b52c93eaf07b4b3830d0dfbbb473e2a980"
+    },
+    {
+      "r": 2,
+      "L": 19,
+      "prefix_lengths": 2222,
+      "actual_bits": 8960,
+      "longest_agreement_after_d": 4,
+      "minimum_deadline_slack": 71,
+      "actual_word_sha256": "fc3a07e936b4da64046494e73f86fb1313aa0c6e5954ce31546064564e27452c"
+    },
+    {
+      "r": 3,
+      "L": 55,
+      "prefix_lengths": 2186,
+      "actual_bits": 8960,
+      "longest_agreement_after_d": 8,
+      "minimum_deadline_slack": 218,
+      "actual_word_sha256": "5e5e88d9147a5b5809d24f59aad15681ba40a4acd2372a93d2ab028728338363"
+    },
+    {
+      "r": 4,
+      "L": 163,
+      "prefix_lengths": 2078,
+      "actual_bits": 8960,
+      "longest_agreement_after_d": 7,
+      "minimum_deadline_slack": 651,
+      "actual_word_sha256": "702b6c17c24fe8af9f53f063a6b39b6c5b819c0efaf89ea7c006b096a77ee839"
+    },
+    {
+      "r": 5,
+      "L": 487,
+      "prefix_lengths": 1754,
+      "actual_bits": 8960,
+      "longest_agreement_after_d": 9,
+      "minimum_deadline_slack": 1947,
+      "actual_word_sha256": "265dacae9f88dec5177844c02b13a86356d57fd69448f6019e58b69735a0805a"
+    },
+    {
+      "r": 6,
+      "L": 1459,
+      "prefix_lengths": 782,
+      "actual_bits": 8960,
+      "longest_agreement_after_d": 10,
+      "minimum_deadline_slack": 5834,
+      "actual_word_sha256": "d1835fcbce493d1fd7631a4ab59e989bdd8a274796582fa3f9fb99c0cd2cf331"
+    }
+  ],
+  "small_boundary_pairs": 11256,
+  "actual_bits_generated": 53760,
+  "transferred_integer_heights": [
+    {
+      "r": 7,
+      "prefix_length": 0,
+      "degree": 75,
+      "N": 16,
+      "seed_error": 16802,
+      "prefixes": 1
+    },
+    {
+      "r": 7,
+      "prefix_length": 1,
+      "degree": 75,
+      "N": 16,
+      "seed_error": 16802,
+      "prefixes": 2
+    },
+    {
+      "r": 7,
+      "prefix_length": 16,
+      "degree": 75,
+      "N": 16,
+      "seed_error": 16802,
+      "prefixes": 4
+    },
+    {
+      "r": 7,
+      "prefix_length": 64,
+      "degree": 76,
+      "N": 16,
+      "seed_error": 17026,
+      "prefixes": 4
+    },
+    {
+      "r": 7,
+      "prefix_length": 256,
+      "degree": 79,
+      "N": 16,
+      "seed_error": 17698,
+      "prefixes": 4
+    },
+    {
+      "r": 7,
+      "prefix_length": 1024,
+      "degree": 47,
+      "N": 32,
+      "seed_error": 21058,
+      "prefixes": 4
+    },
+    {
+      "r": 8,
+      "prefix_length": 0,
+      "degree": 57,
+      "N": 64,
+      "seed_error": 51074,
+      "prefixes": 1
+    },
+    {
+      "r": 8,
+      "prefix_length": 1,
+      "degree": 57,
+      "N": 64,
+      "seed_error": 51074,
+      "prefixes": 2
+    },
+    {
+      "r": 8,
+      "prefix_length": 16,
+      "degree": 57,
+      "N": 64,
+      "seed_error": 51074,
+      "prefixes": 4
+    },
+    {
+      "r": 8,
+      "prefix_length": 64,
+      "degree": 57,
+      "N": 64,
+      "seed_error": 51074,
+      "prefixes": 4
+    },
+    {
+      "r": 8,
+      "prefix_length": 256,
+      "degree": 58,
+      "N": 64,
+      "seed_error": 51970,
+      "prefixes": 4
+    },
+    {
+      "r": 8,
+      "prefix_length": 1024,
+      "degree": 61,
+      "N": 64,
+      "seed_error": 54658,
+      "prefixes": 4
+    }
+  ],
+  "rational_height_controls": [
+    {
+      "target": "0",
+      "height_budget": 1,
+      "prefix_length": 2240,
+      "degree": 40,
+      "N": 16
+    },
+    {
+      "target": "1",
+      "height_budget": 1,
+      "prefix_length": 2240,
+      "degree": 40,
+      "N": 16
+    },
+    {
+      "target": "-1",
+      "height_budget": 1,
+      "prefix_length": 2240,
+      "degree": 40,
+      "N": 16
+    },
+    {
+      "target": "7/3",
+      "height_budget": 3,
+      "prefix_length": 2238,
+      "degree": 40,
+      "N": 16
+    },
+    {
+      "target": "-269/115",
+      "height_budget": 6,
+      "prefix_length": 2235,
+      "degree": 40,
+      "N": 16
+    },
+    {
+      "target": "1001/127",
+      "height_budget": 7,
+      "prefix_length": 2234,
+      "degree": 40,
+      "N": 16
+    }
+  ],
+  "single_defect_no_cancellation_controls": 1170,
+  "hamming_lower_bound_finite_controls": 53760,
+  "source_hashes": {
+    "COVERAGE.md": "86348aebc98663d15cc2655493b1fa5cf60848d4493d7b2ff93e868928436483",
+    "verify_coverage.py": "1d5d6e0c1713b7cf61ff6f745593f91f2544e6c93d0f446c70452782250d3dc7"
+  }
+}

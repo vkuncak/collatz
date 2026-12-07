@@ -1,0 +1,1012 @@
+{
+  "status": "passed",
+  "scope": "Finite exact controls of short carry certificates, extremal loss/center identities, block commutators, and fixed-modulus saturation in a narrow but non-J71-near formal interval. No uniform Collatz or infinite-orbit conclusion.",
+  "driver_sha256": "0a3aaff0bde590fd56e5c1ec64d377619395603779625d73e9f0e387c3ca42ff",
+  "input_path": "research_directions/trajectory-bridges/comparative_trace_receipt.json",
+  "input_sha256": "ff90fcd7b82d65b245b21fbc674a04174aba781989ed57e856e030d07bb646ac",
+  "certificate_path": "r4_j71_short_certificates.json",
+  "certificate_sha256": "dd98b460e9c3947c73d007faa654a429ff43eb391a15e24125fedd41d7908376",
+  "actual_forward_replay_odd_steps": 32,
+  "canonical_shortcut_prefix_steps": 170,
+  "fixed_suffix_backward_control_steps": 9,
+  "first_fixed_suffix_exclusion_prefix": 19,
+  "first_endpoint_only_exclusion_prefix": 32,
+  "small_extremal_classes": 585,
+  "small_extremal_word_comparisons": 1394,
+  "block_commutator_pairs": 1521,
+  "nonzero_block_commutators": 1464,
+  "generic_saturation_sequences": 3839,
+  "modular_family": {
+    "prefix_length": 16,
+    "prefix_total": 51,
+    "switchable_pairs": 160,
+    "buffer_valuation": 89,
+    "suffix": [
+      2,
+      2,
+      4,
+      1,
+      1,
+      2,
+      3,
+      2,
+      2
+    ],
+    "total_odd_steps": 346,
+    "total_divisions": 639,
+    "preserved_source_bits": 52,
+    "preserved_suffix_ternary_conductor": 19683,
+    "real_width": {
+      "numerator": "28184741413147566508703043887112242241939484158965023278109823588317330744389061217136998625270805014942208949463007396434350464250491244550257134918900826025",
+      "denominator": "506532662216918085755909163048237445191949002959281848144001138878253517018177263964807989373425756138696031080481053366991595590260226478013534525648677207893210669360535830528"
+    },
+    "strict_width_upper_bound": {
+      "numerator": "28184741597483696656312069157964177063996161347113995004333705075399690053307637022705338727754760094738346354479627852222290139603798760436551093970029428649",
+      "denominator": "506532662216918085755909163048237445191949002959281848144001138878253517018177263964807989373425756138696031080481053366991595590260226478013534525648677207893210669360535830528"
+    },
+    "strict_width_upper_enclosure": {
+      "places": 24,
+      "lower_scaled": "55642",
+      "upper_scaled": "55643"
+    },
+    "endpoint_minus_Y_low": {
+      "places": 12,
+      "lower_scaled": "-141298557262205",
+      "upper_scaled": "-141298557262204"
+    },
+    "endpoint_minus_Y_high": {
+      "places": 12,
+      "lower_scaled": "-141298557262205",
+      "upper_scaled": "-141298557262204"
+    },
+    "original_zero_carry_endpoint": "22058905633630625559373681329974072510627341517733",
+    "endpoint_minus_zero_carry_low": {
+      "places": 12,
+      "lower_scaled": "701442737795",
+      "upper_scaled": "701442737796"
+    },
+    "endpoint_minus_zero_carry_high": {
+      "places": 12,
+      "lower_scaled": "701442737795",
+      "upper_scaled": "701442737796"
+    },
+    "zero_carry_is_in_original_window": true,
+    "zero_carry_already_below_sharp_prefix16_fixed_suffix_interval": true,
+    "zero_carry_retained_by_prefix16_interval_without_fixed_suffix": true,
+    "prefix16_unfixed_suffix_lower_minus_zero_carry": {
+      "places": 12,
+      "lower_scaled": "-108304958128",
+      "upper_scaled": "-108304958127"
+    },
+    "zero_carry_does_not_satisfy_fixed_J71_suffix_congruence": true,
+    "all_moduli_coprime_to6_through": 161,
+    "additional_verified_moduli": [
+      385,
+      5005,
+      85085
+    ],
+    "modular_witnesses": [
+      {
+        "modulus": 5,
+        "full_residue_coverage_after_pairs": 3,
+        "target_matching_switch_indices": [
+          0
+        ],
+        "source_bits_matched_exactly": 61,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 7,
+        "full_residue_coverage_after_pairs": 3,
+        "target_matching_switch_indices": [
+          0,
+          2
+        ],
+        "source_bits_matched_exactly": 58,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 11,
+        "full_residue_coverage_after_pairs": 4,
+        "target_matching_switch_indices": [
+          0
+        ],
+        "source_bits_matched_exactly": 61,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 13,
+        "full_residue_coverage_after_pairs": 4,
+        "target_matching_switch_indices": [
+          0,
+          3
+        ],
+        "source_bits_matched_exactly": 67,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 17,
+        "full_residue_coverage_after_pairs": 16,
+        "target_matching_switch_indices": [
+          0,
+          2,
+          4
+        ],
+        "source_bits_matched_exactly": 58,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 19,
+        "full_residue_coverage_after_pairs": 5,
+        "target_matching_switch_indices": [
+          1
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 23,
+        "full_residue_coverage_after_pairs": 6,
+        "target_matching_switch_indices": [
+          1
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 25,
+        "full_residue_coverage_after_pairs": 5,
+        "target_matching_switch_indices": [
+          1,
+          2
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 29,
+        "full_residue_coverage_after_pairs": 11,
+        "target_matching_switch_indices": [
+          3,
+          7
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 31,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          0,
+          3,
+          6
+        ],
+        "source_bits_matched_exactly": 67,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 35,
+        "full_residue_coverage_after_pairs": 7,
+        "target_matching_switch_indices": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "source_bits_matched_exactly": 58,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 37,
+        "full_residue_coverage_after_pairs": 7,
+        "target_matching_switch_indices": [
+          0
+        ],
+        "source_bits_matched_exactly": 61,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 41,
+        "full_residue_coverage_after_pairs": 7,
+        "target_matching_switch_indices": [
+          1,
+          2
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 43,
+        "full_residue_coverage_after_pairs": 7,
+        "target_matching_switch_indices": [
+          3,
+          5
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 47,
+        "full_residue_coverage_after_pairs": 6,
+        "target_matching_switch_indices": [
+          1,
+          3,
+          4
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 49,
+        "full_residue_coverage_after_pairs": 7,
+        "target_matching_switch_indices": [
+          0,
+          2
+        ],
+        "source_bits_matched_exactly": 58,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 53,
+        "full_residue_coverage_after_pairs": 7,
+        "target_matching_switch_indices": [
+          0,
+          2
+        ],
+        "source_bits_matched_exactly": 58,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 55,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          0
+        ],
+        "source_bits_matched_exactly": 61,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 59,
+        "full_residue_coverage_after_pairs": 7,
+        "target_matching_switch_indices": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 61,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          1,
+          2,
+          5,
+          6
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 65,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          1,
+          3,
+          4
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 67,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "source_bits_matched_exactly": 55,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 71,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          0,
+          1
+        ],
+        "source_bits_matched_exactly": 55,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 73,
+        "full_residue_coverage_after_pairs": 15,
+        "target_matching_switch_indices": [
+          0,
+          1,
+          6
+        ],
+        "source_bits_matched_exactly": 55,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 77,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          3,
+          5
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 79,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          1
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 83,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          1,
+          2,
+          4
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 85,
+        "full_residue_coverage_after_pairs": 19,
+        "target_matching_switch_indices": [
+          0,
+          2,
+          4
+        ],
+        "source_bits_matched_exactly": 58,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 89,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          0,
+          1,
+          2
+        ],
+        "source_bits_matched_exactly": 55,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 91,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          5,
+          6
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 95,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          5,
+          6
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 97,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          2,
+          3,
+          6
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 101,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 103,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          2,
+          4
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 107,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 109,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 113,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "source_bits_matched_exactly": 58,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 115,
+        "full_residue_coverage_after_pairs": 8,
+        "target_matching_switch_indices": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 119,
+        "full_residue_coverage_after_pairs": 18,
+        "target_matching_switch_indices": [
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "source_bits_matched_exactly": 58,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 121,
+        "full_residue_coverage_after_pairs": 10,
+        "target_matching_switch_indices": [
+          0
+        ],
+        "source_bits_matched_exactly": 61,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 125,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          0,
+          2,
+          4
+        ],
+        "source_bits_matched_exactly": 58,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 127,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          2,
+          5,
+          6
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 131,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8
+        ],
+        "source_bits_matched_exactly": 55,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 133,
+        "full_residue_coverage_after_pairs": 12,
+        "target_matching_switch_indices": [
+          5,
+          6
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 137,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          0,
+          5,
+          6
+        ],
+        "source_bits_matched_exactly": 61,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 139,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          0,
+          3,
+          5,
+          6
+        ],
+        "source_bits_matched_exactly": 68,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 143,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          1,
+          3,
+          4
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 145,
+        "full_residue_coverage_after_pairs": 31,
+        "target_matching_switch_indices": [
+          3,
+          7
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 149,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 151,
+        "full_residue_coverage_after_pairs": 10,
+        "target_matching_switch_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "source_bits_matched_exactly": 55,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 155,
+        "full_residue_coverage_after_pairs": 10,
+        "target_matching_switch_indices": [
+          2,
+          4,
+          5,
+          7,
+          8
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 157,
+        "full_residue_coverage_after_pairs": 9,
+        "target_matching_switch_indices": [
+          3,
+          7
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 161,
+        "full_residue_coverage_after_pairs": 10,
+        "target_matching_switch_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "source_bits_matched_exactly": 55,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 385,
+        "full_residue_coverage_after_pairs": 11,
+        "target_matching_switch_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9
+        ],
+        "source_bits_matched_exactly": 55,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 5005,
+        "full_residue_coverage_after_pairs": 15,
+        "target_matching_switch_indices": [
+          0,
+          3,
+          5,
+          8,
+          10
+        ],
+        "source_bits_matched_exactly": 68,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      },
+      {
+        "modulus": 85085,
+        "full_residue_coverage_after_pairs": 26,
+        "target_matching_switch_indices": [
+          1,
+          2,
+          4,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          15,
+          16
+        ],
+        "source_bits_matched_exactly": 52,
+        "endpoint_minus_Y": {
+          "places": 12,
+          "lower_scaled": "-141298557262205",
+          "upper_scaled": "-141298557262204"
+        }
+      }
+    ],
+    "not_near_the_J71_candidate": true,
+    "does_not_prove_saturation_inside_a_specified_carry_cell": true
+  },
+  "actual_shadow_control_k_range": [
+    1,
+    40
+  ],
+  "actual_shadow_transitions": 1640,
+  "entire_shadow_family_termination_claimed": false,
+  "counts": {
+    "actual_prefix": 67,
+    "actual_prefix_guard": 33,
+    "actual_prefix_identity": 33,
+    "actual_shadow": 3280,
+    "actual_shadow_exit": 40,
+    "all_switches_guard_envelope": 1,
+    "canonical_prefix": 1,
+    "canonical_prefix_guard": 170,
+    "carry_zero_already_excluded": 1,
+    "carry_zero_location": 3,
+    "carry_zero_unfixed_suffix_lower": 1,
+    "carry_zero_unfixed_suffix_upper": 1,
+    "carry_zero_wrong_suffix": 1,
+    "center_loss_identity": 16,
+    "commutator": 1521,
+    "commutator_center": 1521,
+    "commutator_first_bit": 1464,
+    "commuting_word": 57,
+    "exact_loss_budget": 4,
+    "extremal_guards": 53,
+    "extremal_prefix": 53,
+    "extremal_shape": 106,
+    "extremal_suffix": 20,
+    "first_exclusion": 53,
+    "fixed_suffix_residue": 56,
+    "generic_subset_growth": 14467,
+    "generic_subset_size": 3839,
+    "generic_threshold": 27,
+    "lower_interval_nonexclusion": 53,
+    "minimal_guards": 53,
+    "minimal_shape": 53,
+    "modular_saturation": 56,
+    "modular_unit": 530,
+    "not_J71_near": 1,
+    "not_actual_candidate": 56,
+    "numerator_reconstruction": 53,
+    "rational_enclosure": 121,
+    "reported_decimal_width_bound": 1,
+    "retained_source_bits": 56,
+    "saturation_guard": 1,
+    "saturation_shape": 2,
+    "saturation_width_bound": 1,
+    "saturation_width_identity": 1,
+    "shadow_source_height": 40,
+    "small_extrema_attainment": 585,
+    "small_extrema_maximum": 585,
+    "small_loss_identity": 1394,
+    "source": 4,
+    "source_precision": 33,
+    "subset_backtrack": 235,
+    "subset_growth": 530,
+    "suffix": 22,
+    "switch_numerator": 56,
+    "switched_ends": 56,
+    "switched_guards": 56,
+    "switched_real_interval": 56,
+    "switched_shape": 56,
+    "target_residue": 56,
+    "theorem_threshold": 53
+  },
+  "total_checks": 31744
+}

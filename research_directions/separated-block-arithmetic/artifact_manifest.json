@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "component": "separated-block-arithmetic",
+  "scope": "Integrity of reviewed ordinary proofs and exact finite controls; hashes are not mathematical proofs.",
+  "files_sha256": {
+    "BLOCK_MANUSCRIPT_REVIEW.md": "d3630e5880de693272ce1eea4c0868ed127ea9f78d251562d81bc5b82c0147b5",
+    "CROSS_REVIEW_OF_BLOCKS.md": "09a274abaa00bf1ac4e0f523fb40deeb8c2da5f443f19cd6d14c0f1cd8d1b89c",
+    "J0_SCOPE_REVIEW.json": "fd1fbf5756c8a0afd251ee6bb9ec45f197746b8426c722572a2151c7970e46b3",
+    "README.md": "9f179d51cee4cec97fa89e3bb058521c724625e959d8cd09af6365f0b2459b06",
+    "ROOT_REVIEW.md": "3da824641fac06d5774893df2eae90642c28bff31140340404f0f0530937e4dc",
+    "SEPARATED_BLOCK_ARITHMETIC.md": "8e8804dc4187cabc6c784068d4a26b6f8c4062c70f980a9cc6b0fe93ec20f5b3",
+    "proof_review.json": "32248bac58016598025aedb74b1ec17dc546a2e469eaa128f6723682465ab359",
+    "r4_j71_short_certificates.json": "dd98b460e9c3947c73d007faa654a429ff43eb391a15e24125fedd41d7908376",
+    "separated_blocks_receipt.json": "23eecfc45f1a657da5d8fcad391920257f81b307115f88471f7620227375d075",
+    "verify_separated_blocks.py": "0a3aaff0bde590fd56e5c1ec64d377619395603779625d73e9f0e387c3ca42ff"
+  }
+}

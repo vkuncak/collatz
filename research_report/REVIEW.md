@@ -1,3 +1,40 @@
+# Review: approximation changes and arithmetic in prescribed carry cells
+
+Date: 7 December 2026. Report branch: `research/interior-block-phase-defects`.
+Manuscript baseline: merged main at
+`e052e090202fe574bff31b10838dfa46971a454c`.
+The separate approximation branch is the ordered predecessor; the report
+source snapshot is recorded in `source_manifest.json`.
+
+Ordinary independent reviews checked the exact common benchmark, the
+reduced determinant and intrinsic cofactor formulas, the two-parameter
+reset family, the same-cell switch theorem and its growing modulus budget,
+the infinite residual progression, and twelve finite source-prefix cuts.
+The actual/formal distinction, source/target distinction, terminal oddness,
+candidate suffix guards, and full-source limitation remain explicit.
+
+The new reset extends an existing one-parameter control. Its cofactor
+parameter and primitive determinant account are the added result. It does
+not claim residual-family membership or a nonterminating orbit. The new
+switch theorem supplies a limitation of the specified relaxed selector,
+including its real cell; it does not impose the missing complete source
+condition. The first-cut table is scoped to the specified nested interval
+and feasibility test at complete odd checkpoints.
+
+The production benchmark, approximation, block and cut drivers pass 5,599,
+340,660, 94,662 and 34,401 overlapping exact assertions. Independent checks
+and proof reviews have separate receipts and explicitly stated scopes.
+Review found and resolved a ternary-valuation wording ambiguity for centers
+with denominator divisible by three and a scratch-only reviewer path.
+
+All earlier labeled mathematical statements and frozen research artifacts
+are preserved. No imported deep theorem or historical Lean suite was
+replayed. Final compilation and actual rendered inspection are recorded
+in `report_validation.json`. The main text ends with updated source-specific
+objectives rather than treating the two obstructions as descent progress.
+
+---
+
 # Review: tree approximation and the subsequent proof plan
 
 Date: 7 December 2026. Branch: `docs/approximation-research-plan`.

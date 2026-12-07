@@ -1,0 +1,214 @@
+\section{Arithmetic inside a prescribed interior carry cell}
+\label{cellround:section}
+
+The remaining source condition is stronger than simultaneous closeness
+to the required real endpoint and agreement modulo a small auxiliary
+integer. The switch construction in Appendix~\ref{blockmod:section}
+previously occupied an unrelated interval. This section places the
+switches inside the \emph{prescribed} retained carry cell. It then
+measures, on the shared controls, how additional actual source bits
+defeat those formal models. These are complementary conclusions: a
+uniform obstruction for a specified relaxation, and finite certificates
+using more of the actual source.
+
+\subsection{Reserve the switches before selecting a completion}
+
+Use the residual data and original-target barriers of
+Section~\ref{residualreconcile:section}. Fix an actual surviving prefix
+of length $p$, total $t$, and endpoint $x$. Put
+\[
+ n=\lfloor17L/8\rfloor,\quad s=U_n,\quad m=n-p,\quad u=s-t,
+ \quad\Lambda=3^m/2^u,\quad\Gamma=\Gamma_n\in(1,2).
+\]
+Let $A=\mathcal B(m,u)/2^u$ be the sharp maximum offset after that
+prefix. Fix a suffix depth $k\ge1$ and write
+\[
+ a=1+\Lambda,\qquad c=\Gamma(7k-1)/3,
+ \qquad W=A-c-a.
+\]
+The endpoints under discussion are odd $Y\ge N$, not divisible by
+three, in the predeclared central band
+\begin{equation}
+ a+W/3\le Y-\Lambda x\le a+2W/3.
+ \label{cellround:band}
+\end{equation}
+The bounded inverse construction of Theorem~\ref{bridgefront:bulk}
+gives a fixed candidate suffix $V$ of length $k$, total $v$, and
+starting integer $Z$, with $2^vY=3^kZ+B(V)$ and $2k\le v\le5k$.
+Its intermediate states are positive odd integers at least $N$ and
+its reverse coefficient guards hold. A formal word ending near $Y$
+can retain $V$ without having the same integer suffix start $Z$;
+these two assertions must not be confused.
+
+\begin{theorem}[Switches in the prescribed carry cell]
+\label{cellround:saturation}
+Assume the residual hypotheses above, including $r\ge4$ and
+$\Gamma_0>1$. Suppose
+\begin{equation}
+ U_p-t\ge1,\qquad q\ge1,\qquad
+ m\ge2q+7k+1,\qquad W>\max(12\Lambda,2\Gamma q).
+ \label{cellround:budget}
+\end{equation}
+For every $Y$ in~\eqref{cellround:band}, there are $2^q$ distinct
+formal valuation words retaining the actual prefix, the candidate
+suffix $V$, length $n$, total $s$, and all coefficient barriers.
+Every formal checkpoint evaluated from the full specified source $z$
+is above the original target $N$. Their endpoints satisfy
+\begin{equation}
+ 0\le X-Y<\frac\Gamma6+
+       2\Lambda\bigl(1-(8/9)^q\bigr).
+ \label{cellround:radius}
+\end{equation}
+For each integer $1\le M\le q+1$ with $\gcd(M,6)=1$, their affine numerators
+cover every residue modulo $M$. Thus one matches
+$2^sY-3^nz$ modulo $M$. If $\Lambda\le1/12$, all these endpoints
+lie in $[Y,Y+1/2)$. The complete observed prefix congruence modulo
+$2^{t+1}$ and the candidate suffix congruence modulo $3^k$ are
+retained; the complete source congruence modulo $2^{s+1}$ is not
+asserted.
+\end{theorem}
+
+\begin{proof}
+Immediately after the actual prefix reserve $q$ pair slots, each
+chosen as $(1,2)$ or $(2,1)$. Initial slack at least one and
+$U_{i+2}-U_i\ge3$ make both choices feasible. All patterns end
+these slots at total $t+3q$. First fix the base choice $(1,2)^q$.
+The remaining middle has length $\ell=m-2q-k$ and total $u-3q-v$.
+Since $u\ge\lfloor m\log_2 3\rfloor$ and
+$3^{2q+7k}>2^{3q+11k}$, its total is at least its length.
+The suffix bound $v\ge2k\ge U_n-U_{n-k}$ supplies its terminal
+barrier. Thus the fixed-data extrema are feasible.
+
+Put $\rho=(8/9)^q$. The pair numerator is $5(9^q-8^q)$,
+the minimal middle numerator is $3^\ell-2^\ell$, and the suffix
+offset $F_V=B(V)/2^v$ is less than one. Hence the minimum offset
+after the original prefix is
+\[
+ G_-=5\Lambda(1-\rho)
+       +\Lambda\rho(1-(2/3)^\ell)+F_V<1+5\Lambda.
+\]
+The lower edge of~\eqref{cellround:band} exceeds this by
+$W/3-4\Lambda>0$. For the maximum, reserving the slots changes
+at most the first $2q$ noninitial coordinates; fixing the suffix
+changes only the last $7k-1$. These sets are disjoint. Each original
+summand is less than $\Gamma/3$, so
+\[
+ G_+>A-\Gamma(2q+7k-1)/3
+      =A-c-2\Gamma q/3>A-c-W/3.
+\]
+Thus the two extrema bracket this same $Y$.
+
+Apply Proposition~\ref{paramcarry:small-step} only to the free
+middle, preserving the slots and suffix. Each unit coordinate
+decrease changes the endpoint by less than $\Gamma/6$. Stop at
+equality or just before crossing below $Y$, giving a base endpoint
+$0\le X_0-Y<\Gamma/6$.
+
+Switching slot $j$, starting at zero, adds exactly
+\[
+ \Delta_j=2^{t+3j+1}3^{n-p-2j-2}
+\]
+to the full numerator. The additions are independent and their total
+normalized diameter is $2\Lambda(1-(8/9)^q)$. This proves
+\eqref{cellround:radius}. Each $\Delta_j$ is a unit modulo $M$.
+Adjoining a unit to a proper nonempty subset-sum set increases its
+size: otherwise that set would be invariant under a generator of
+the cyclic additive group. After $M-1$ slots all residues occur.
+
+The prefix remains fixed. Each increment is also divisible by
+$2^{t+1}$ and $3^k$, so the stated source and suffix congruences
+remain fixed. The first differing slot of two patterns determines
+the exact dyadic valuation $t+3j+1$ of their numerator difference;
+later slots cannot cancel it. This proves distinctness and shows
+that at most one pattern can satisfy the complete source congruence.
+Finally, each formal coefficient relative to the original $N$
+is greater than one because $S_i\le U_i$; its affine offset is
+positive. This proves the formal height guards without assigning
+integer actualness to those states.
+\end{proof}
+
+The conclusion concerns each modulus individually. A finite list of
+congruences can be imposed together by taking their least common
+multiple, provided that combined modulus satisfies the same budget.
+It is not a simultaneous assertion for an unbounded collection of
+moduli. Exact equality $X=Y$ and the missing dyadic source bits
+remain possible ways to distinguish the required word.
+
+\subsection{A growing budget on an infinite residual class}
+
+At the critical total every noninitial summand of the unrestricted
+maximum exceeds $\Gamma/6$. Consequently
+\[
+ A>\Lambda/3+\Gamma(m-1)/6,\qquad
+ \frac{W}{2\Gamma}>\frac{m-14k-9}{12},
+\]
+where the second inequality uses $\Gamma>1$ and $\Lambda<\Gamma$.
+If $\Lambda\le1/12$ and $m\ge14k+12$, the sufficient range
+\begin{equation}
+ 1\le M-1\le\left\lfloor\frac{m-14k-9}{12}\right\rfloor,
+ \qquad\gcd(M,6)=1,
+ \label{cellround:linear-modulus}
+\end{equation}
+satisfies all reservation and width conditions. This is a sufficient
+linear budget, not an optimal bound or an obstruction to larger moduli.
+
+One certified infinite residual class is $r=4+2^{54}j$ for
+$j\ge0$. Writing $r=2v$, the checkpoint isometry preserves $H$
+modulo $2^{53}$ and hence $b=1$ and $z$ modulo $2^{52}$.
+It preserves the complete sixteen-step prefix of total $51$.
+Its coefficient guards improve as $L$ increases, and
+$\Gamma_p\ge3^{181}/2^{221}>24$, so
+$\Lambda=\Gamma/\Gamma_p<1/12$ throughout. For fixed $k=9$,
+the remaining length grows without bound. The large step of this
+progression is a source-precision cost; no density or practical
+enumeration claim follows.
+\source{research_directions/interior-block-phase-defects/INTERIOR_BLOCKS.md}
+
+\subsection{How many additional actual bits exclude the sample cells?}
+\label{cellround:precision}
+
+The benchmark fixes $p=16$, $k=9$, and the first, lower median,
+and last admissible endpoints in the central third. For $r=4$ their
+carry indices are $19,26,35$; for $r=5$ they are $70,103,137$.
+The theorem's sharper width budget allows every coprime modulus
+$M\le29$ and $M\le112$, respectively. Exact controls construct
+33 selected cell/modulus families, including boundary cases $29$
+and $109$. All 99 saved sample words lie strictly inside their
+prescribed half-unit cells and fail the complete source condition.
+
+Now retain the same endpoints and expose additional \emph{actual}
+prefix valuations. Recompute the exact lower and upper interval at
+each cut, with either no suffix fixed or the selected depth-nine
+suffix. The table records the first exclusion by this interval or
+its feasibility guards, starting at prefix 16. Each entry is
+\emph{odd-prefix length / complete source bits}.
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$r$ & $J$ & No fixed suffix & Fixed suffix & Reason with fixed suffix\\
+\midrule
+4&19&216/436&216/436&Actual prefix becomes infeasible\\
+4&26&216/436&207/416&Upper interval falls below $Y$\\
+4&35&191/382&162/332&Upper interval falls below $Y$\\
+5&70&661/1331&661/1331&Actual prefix becomes infeasible\\
+5&103&571/1164&546/1113&Upper interval falls below $Y$\\
+5&137&419/850&390/782&Upper interval falls below $Y$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each preceding cut the interval still contains the same $Y$;
+nestedness then retains it at every earlier tested prefix. In the
+infeasible cases the original coefficient barrier fails exactly
+when the actual trajectory first descends below its original $N$.
+The first-exclusion assertion is restricted to complete odd-prefix
+cuts in this specified test; it is not a minimum over censored binary
+cylinders or every possible arithmetic argument. These twelve finite
+certificates do not establish a uniform precision cost or a new
+residual-family theorem.
+
+The comparison isolates the needed input. A formal word can satisfy
+all the listed real and small-modulus tests in the correct cell,
+while a sufficiently deep actual prefix excludes that same cell.
+The remaining task is an estimate that uses the prescribed source
+bits without merely replaying a linearly long prefix for each input.
+\source{research_directions/interior-block-phase-defects/cell_precision_receipt.json}

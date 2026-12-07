@@ -8,48 +8,62 @@ The LaTeX entry point is [main.tex](main.tex); chapter sources are in
 [sections/](sections/), and published and manuscript sources are recorded
 in [references.bib](references.bib).
 
-This planning and exposition revision is on
-`docs/approximation-research-plan`, based directly on `main` at
-`b9315c1901743ca78f9b036f2690071509a0a28c`. PRs #18 and #19 are already
-merged, so this revision has no unmerged predecessor. The frozen source
-snapshot is recorded in `main.tex` and [source_manifest.json](source_manifest.json).
+This revision integrates two separate research continuations after merged PR
+#20, based on main at `e052e090202fe574bff31b10838dfa46971a454c`.
+Merge `research/approximation-height-diagnostics` first, followed by
+`research/interior-block-phase-defects`. The latter contains the combined
+report and PDF; the frozen source snapshot is recorded in `main.tex` and
+[source_manifest.json](source_manifest.json).
 
-## Current subsequent-steps plan
+## Established results and current next task
 
-The final main section ends with a staged plan, after its precise descent
-criteria and known limitations. It keeps the actual residual middle-source
-exclusion as the primary finite objective, with two separate investigations
-to be reconciled on the same inputs:
+The shared exact benchmark is complete: 79 prefix records, six interior
+carry cells selected before approximation scores, and ten labelled phase
+controls. It retains the normalized source and original target separately,
+full terminal oddness, reduced rational heights, certified reconstruction
+minima or bounds, and both real and arithmetic carry conditions.
 
-1. Freeze a common exact record for actual prefixes, rational completions,
-   source precision, and retained carry cells, including shadows and resets.
-2. Study reduced heights and partial cancellation at changes of approximant,
-   while a separate branch seeks an arithmetic relation between separated
-   interior blocks. The first uniform milestone is a specified interior
-   subband that passes the existing interval and bounded-suffix tests.
-3. Transfer any new approximation estimate to that exact middle problem,
-   then extend successful exclusions to other cells and deficient totals.
-   Each direction has explicit continuation and stop criteria.
+The approximation branch proves the primitive determinant and intrinsic
+source-cofactor formulas. Its two-parameter actual reset family has only
+two completed rationals of heights 1 and 11, with nonzero determinant 8,
+while new precision and outgoing cofactor vary independently at the exact
+source-size cost. It refutes bounds based on those completion data alone;
+it is not asserted to have the residual source form.
 
-New background makes the continued-fraction comparison precise. The least
-compatible generator index always completes the observed shortcut prefix
-at one of 1, 2, 4. Once source precision resolves the input, integrality of
-that approximant is exactly a hit already attained by that time. Minimum
-rational height for the source, for its parity code, and minimum compatible
-tree index are therefore kept separate. Short proofs and exact examples
-are included, along with Wang--Guy--Davenport rational reconstruction and
-an attributed inverse-tree counting calibration from Applegate--Lagarias.
+The block branch proves modular saturation inside every prescribed central
+carry cell under explicit reservation conditions. The auxiliary modulus may
+grow linearly with the remaining length, including on a certified infinite
+residual parameter progression. The formal words retain the observed
+actual prefix cylinder and candidate suffix, but not the full source bits.
+This repairs the previous construction's wrong-cell limitation and leaves
+exact source matching as the distinguishing condition.
 
-The plan's scale check also explains why the short J71 certificate does
-not automatically extend to the interior: each exposed coordinate removes
-less than Gamma/3 of upper headroom. A linear interior band needs an
-aggregate bound or a discrete arithmetic exclusion.
+For the six predeclared cells, twelve exact certificates measure the first
+exclusion by the existing sharp interval/feasibility test as a complete
+actual odd prefix grows. The cuts range from 162 to 661. Some cells remain
+until the actual trajectory first descends. These are finite costs for a
+specified test, not a uniform theorem or a minimum over binary cylinders.
 
-Supporting notes, finite interface checks, and review are in
-[tree-approximation-plan/](../research_directions/tree-approximation-plan/README.md).
-The future benchmark and two research branches are proposed work. This
-revision does not claim that they have been completed or that a remaining
-uniform descent or coverage gap has been closed.
+The main text ends with the next source-dependent targets: specialize the
+intrinsic cofactor equation to the actual residual source, and determine
+whether the unverified source bits permit a pattern in the ordered block
+family. Any estimate must add an exclusion beyond the existing identities
+and must account for the same source, horizon, total, and carry cell.
+The small-modulus relaxation is no longer a proposed exclusion route
+within the theorem's budget. Universal residual descent and Collatz
+coverage remain open.
+
+Supporting components:
+
+- [Shared benchmark](../research_directions/approximation-benchmark/README.md)
+- [Approximation changes](../research_directions/approximation-height-diagnostics/README.md)
+- [Interior blocks and source precision](../research_directions/interior-block-phase-defects/README.md)
+
+All 254 earlier labeled mathematical statements and all 626 prior frozen
+research sources are retained. Production checks and independent ordinary
+reviews are recorded alongside the components; the final PDF, reference,
+source, preservation and visual-review audit is in `report_validation.json`.
+No historical Lean replay or external peer review is claimed.
 
 ## Short source-conditioned carry exclusions
 

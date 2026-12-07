@@ -40,10 +40,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/3edee9d6dfe9a41ba414c170f4922c874183953c/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/cf3019338266c720037660da2b5e70965ac04706/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{3edee9d6dfe9}}
+\newcommand{\snapshot}{\texttt{cf3019338266}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
@@ -85,12 +85,12 @@ are bounded in number; zero-defect phases consume dyadic precision.
 Source height then bounds wholly smooth prefixes. These restrictions
 do not supply the required real-error or cofactor growth rate.
 
-A common-trajectory comparison identifies slack with endpoint height
-within the linear budget and tracks persistent source errors through
-approximation coordinates. Center defects connect periodic anchors,
-word commutation, and unit equations. Worked actual and formal examples
-explain which restrictions combine and why fixed and changing phase
-centers require different hypotheses.
+A common exact benchmark compares actual and formal prefixes in these
+coordinates. A two-parameter reset keeps completion heights and determinant
+fixed while precision and cofactor vary with source size. A switch theorem
+realizes auxiliary modular tests inside prescribed interior carry cells;
+additional actual source bits exclude the same finite sample cells.
+These results identify source information absent from the relaxations.
 
 Background develops parity coding, termination, approximation, densities,
 and word complexity, with proofs of short facts and explicit hypotheses
@@ -164,6 +164,8 @@ validation are supplied alongside this document in
 \input{sections/chronological_series}
 \input{sections/trajectory_bridges}
 \input{sections/finite_phase_units}
+\input{sections/approximation_height_round}
+\input{sections/interior_cell_arithmetic}
 \input{sections/limits_next_steps}
 
 \clearpage

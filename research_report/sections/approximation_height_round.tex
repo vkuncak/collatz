@@ -1,0 +1,176 @@
+\section{Approximation changes with the source height retained}
+\label{heightdiag:section}
+
+The continued-fraction comparison becomes useful only after specifying
+the rationals being compared and the cost of their source. The shared
+benchmark now records the same finite prefixes in the tree, address,
+phase, and carry coordinates. It also supplies two sharp controls:
+adjacent reduced completions obey an exact determinant identity, while
+a two-parameter actual family shows that bounded completion heights
+and bounded determinant do not bound either the new precision or its
+cofactor independently of source size.
+
+\subsection{A common finite record and certified reconstruction}
+\label{heightdiag:benchmark}
+
+There are 79 selected prefix records, including $3,5,7,27$, the
+actual $r=4$ cuts $16,18,19,31,32$, its rejected formal J71 word,
+the actual $r=5$ survivor at checkpoint 660, shadows, resets, and
+a repeated positive cycle. Every record retains its source $z$,
+original target $N$, ordered numerator, and complete odd-source
+precision $S_n+1$. The fixed positive-center dictionary is
+$\{1,5,7,5/3\}$. Ten labelled controls separately count visits,
+distinct rational completions, and distinct labelled state edges.
+
+Source and address reconstruction remain separate. At precision $k$,
+extended Euclid uses the strict symmetric budget
+$H_0=\lfloor\sqrt{(2^k-1)/2}\rfloor$. If it finds a candidate in
+that window, uniqueness proves that its height is the minimum.
+Otherwise the record gives a certified lower bound $H_0+1$ and
+an explicit upper witness, without calling that witness optimal.
+An independent continued-fraction computation checks these decisions.
+No finite reconstruction identifies an unknown infinite address.
+
+The formal J71 word fails at odd checkpoint 17: its claimed terminal
+odd bit is wrong at shortcut position 52. Its source precision stays
+52 at the final nominal precision 640. The actual $r=5$ checkpoint
+660 remains admitted at full precision 1328, while its next odd
+checkpoint descends. These controls prevent a favorable approximation
+score from discarding the actual source or accepting a formal one.
+\source{research_directions/approximation-benchmark/README.md}
+\source{research_directions/approximation-benchmark/benchmark_receipt.json}
+
+\subsection{Reduced determinants at a phase change}
+
+Let $y_i$ be an actual positive odd trajectory from $z$, with
+$2^{a_{i+1}}y_{i+1}=3y_i+1$. For selected reduced centers
+$c_i=u_i/d_i\ge1$ with odd positive numerator and denominator, set
+\[
+ Z_i=d_i y_i+u_i,\quad \tau_i=\min\{i,v_3(Z_i)\},\quad
+ R_i=\frac{B_i+c_i2^{S_i}}{3^i}=\frac{P_i}{D_i}
+ \quad\text{in lowest terms}.
+\]
+The source completion is $-R_i$; thus its source error is $z+R_i$.
+Put $a=a_{i+1}$ and define the integer defect
+\[
+ \Delta_i=d_i d_{i+1}-3u_i d_{i+1}+2^a u_{i+1}d_i.
+\]
+
+\begin{proposition}[The primitive determinant and cancellation budget]
+\label{heightdiag:determinant}
+The reduced denominator is $D_i=d_i3^{i-\tau_i}$ and
+\begin{equation}
+ P_{i+1}D_i-P_iD_{i+1}
+ =2^{S_i}3^{i-\tau_i-\tau_{i+1}}\Delta_i.
+ \label{heightdiag:cross-determinant}
+\end{equation}
+In particular the completions agree exactly when $\Delta_i=0$.
+If $\Delta_i\ne0$, then
+\begin{equation}
+ \tau_i+\tau_{i+1}\le i+v_3(\Delta_i),\qquad
+ 2^{S_i+v_2(\Delta_i)}\le2H(R_i)H(R_{i+1}).
+ \label{heightdiag:cancellation-budget}
+\end{equation}
+If $h_i$ is the cofactor of $Z_i$ after removing all powers of two
+and three, then $\gcd(h_i,h_{i+1})$ divides the part of
+$|\Delta_i|$ coprime to six whenever $\Delta_i\ne0$.
+\end{proposition}
+
+\begin{proof}
+The unreduced numerator is $d_iB_i+u_i2^{S_i}$, coprime to
+$d_i$. Its valuation at three is determined by
+$2^{S_i}Z_i=d_i3^iz+d_iB_i+u_i2^{S_i}$, giving the stated
+denominator. The completion difference is
+$2^{S_i}\Delta_i/(3^{i+1}d_i d_{i+1})$; multiply by the reduced
+denominators to obtain~\eqref{heightdiag:cross-determinant}.
+The determinant is an integer. Its three-adic valuation is therefore
+nonnegative, proving the first inequality. Its exact two-adic valuation
+is $S_i+v_2(\Delta_i)$ and its absolute size is at most
+$2H(R_i)H(R_{i+1})$, proving the second.
+Finally
+$2^ad_iZ_{i+1}-3d_{i+1}Z_i=\Delta_i$; a common cofactor divides
+both terms on the left and hence the right.
+\end{proof}
+
+The determinant replaces the unimodular identity familiar from ordinary
+continued fractions with explicit dyadic scale and ternary cancellation.
+It is an exact constraint, not a best-approximation theorem. In
+particular, neither the cancellation budget nor a bounded gcd implies
+growth of every outgoing cofactor.
+
+There is also an intrinsic source account. Put $E_i=v_2(z+R_i)$
+and $v_i=v_3(Z_i)$. Removing the exact power of two from the
+cleared source error gives the positive odd integer
+\begin{equation}
+ C_i=3^{v_i-\tau_i}h_i,\qquad
+ 2^{E_i}C_i=P_i+zD_i,\qquad \gcd(C_i,D_i)=1.
+ \label{heightdiag:intrinsic-cost}
+\end{equation}
+These follow by dividing $2^{S_i}Z_i$ by $3^{\tau_i}$ and then
+by its full power of two. Both $E_i$ and $C_i$ are fixed along a
+zero-defect plateau. Precision and cofactor therefore consume the
+same cleared numerator size, with the source $z$ still present.
+
+\subsection{Independent precision and cofactor parameters at a reset}
+
+\begin{proposition}[A reset with fixed completed rationals]
+\label{heightdiag:reset-family}
+For $j\ge0$ and positive $h\equiv1\pmod{18}$, define
+\begin{equation}
+ z_{j,h}=\frac{2^{6j+5}h-11}{3}.
+ \label{heightdiag:two-parameter-source}
+\end{equation}
+This is a positive odd integer with actual initial valuation word
+$(1)(1,2)^{2j+1}$. All shortcut states of this prefix stay at least
+$z_{j,h}$. Choose center 1 initially, then centers $5,7,5,7,\ldots$.
+There are exactly two completed rationals,
+\[
+ R_0=1,\qquad R_i=11/3\quad(1\le i\le4j+3),
+\]
+of heights 1 and 11, with primitive determinant 8. Their source
+precisions are 3 and $6j+5$, respectively. The incoming cofactor
+away from two and three is $(2^{6j+2}h-1)/3$; the outgoing cofactor
+is $h$ throughout the subsequent zero-defect run. The exact source
+cost is
+\begin{equation}
+ 3z_{j,h}+11=2^{6j+5}h.
+ \label{heightdiag:reset-cost}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The congruence on $h$ makes~\eqref{heightdiag:two-parameter-source}
+an odd integer and gives
+$z+1=8(2^{6j+2}h-1)/3$, whose remaining factor is odd and not
+divisible by three. The first valuation is one and its endpoint is
+$y_1=2^{6j+4}h-5$. After $\ell$ complete $(1,2)$ pairs,
+\[
+ y_{1+2\ell}=2^{6j+4-3\ell}9^\ell h-5
+ \qquad(0\le\ell\le2j+1).
+\]
+At each preceding pair the power of two in the first term is at
+least four. Direct substitution gives valuations one and two.
+Each pair maps $y$ to $(9y+5)/8>y$, and its intervening shortcut
+states are no smaller than its input. The first step also increases
+the input, proving the retained-target assertion.
+
+The initial center defect is $1+2\cdot5-3\cdot1=8$.
+The later defects are zero since
+$1+2\cdot7-3\cdot5=1+4\cdot5-3\cdot7=0$.
+Thus $R_1=(1+2\cdot5)/3=11/3$ and it stays fixed.
+Now $z+11/3=2^{6j+5}h/3$, giving its precision, and the explicit
+shifted states have only powers of two and three multiplying $h$.
+This proves the cofactor statements and~\eqref{heightdiag:reset-cost}.
+\end{proof}
+
+Taking $h=1$ gives unbounded reset precision with fixed completions
+and determinant. Taking $h=19^b$ lets the outgoing cofactor grow
+while every post-reset shift is supported on the same prime set
+$\{2,3,19\}$. The incoming cofactor is not asserted to have fixed
+prime support. These are finite surviving prefixes, not a residual
+source family or infinite nonterminating trajectories. Their length
+and precision are paid for by the exact source size. A useful
+approximation estimate must therefore include source height and
+additional bad-prefix structure; bounded completion data alone
+cannot supply it.
+\source{research_directions/approximation-height-diagnostics/APPROXIMATION_CHANGES.md}

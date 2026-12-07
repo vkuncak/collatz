@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "client_review_date": "2026-12-07",
+  "baseline": "b9315c1901743ca78f9b036f2690071509a0a28c",
+  "scope": "Expository interfaces and a staged subsequent-steps plan. New elementary tree/reconstruction identities and a literature-derived counting calibration; no remaining uniform descent or coverage gap closed.",
+  "reviews": {
+    "root": {
+      "status": "passed",
+      "scope": "Read the supporting notes, primary reconstruction and inverse-tree sources, all new TeX, and the existing dependencies. Checked the finite-hit proof, denominator/sign conventions, central-band loss scale, source versus original target, and future-work boundaries."
+    },
+    "cf_collatz_algebra": {
+      "status": "passed",
+      "scope": "Independently reviewed the three-anchor and finite-hit proofs, full S_n+1 terminal oddness, signs of completion centers, rational reconstruction, and exact production checker. Additional 384 ephemeral odd-checkpoint controls passed; those are not included in the production receipt."
+    },
+    "tree_measures": {
+      "status": "passed",
+      "scope": "Independently reviewed reconstruction and tree formulas, inverse-tree transfer, interior-band target and loss cap, and plan dependencies. Requested explicit normalized-source/original-target and center hypotheses; both incorporated."
+    },
+    "cf_literature": {
+      "status": "passed",
+      "scope": "Verified primary literature hypotheses and bibliography, reconstruction and anchor proofs, and the historical Applegate-Lagarias conversion. Requested convergent terminology, first-hit/index-depth disambiguation, explicit integer path scope and two-adic terminology; all incorporated."
+    }
+  },
+  "established_interfaces": [
+    "Least compatible index is nondecreasing and bounded exactly on the terminating basin.",
+    "Only terminal anchors 1, 2, 4 occur; index increments are 0, 2^k, 3*2^k.",
+    "Exact reduced denominator and dyadic error; integrality after 2^k>=N is exactly a first hit by time k.",
+    "Full odd-checkpoint precision S_n+1 gives anchors 1 and 7/3; positive-center unit hypotheses do not transfer to their negative centers.",
+    "Minimal rational height is bounded exactly for a rational two-adic target; 2H^2<2^k gives unique bounded-height recovery.",
+    "Published inverse-tree growth bound implies the stated asymptotic generator-index calibration.",
+    "Each exposed-coordinate upper-loss contribution is strictly below Gamma/3; feasible central-band loss cannot be supplied by sublinear exposure alone."
+  ],
+  "production_receipts": {
+    "interface_checks.json": {
+      "sha256": "d87ef51b74c13c3af2403aab5835fccf74cfead3baef34a163543fed4b28bf2a",
+      "driver": "verify_interfaces.py",
+      "driver_sha256": "40784a1cd28df0989c53750c9a6398320b70ee947ff0f9d2566f0247d2ea64ea",
+      "status": "passed",
+      "total_checks": 55156
+    }
+  },
+  "claims": {
+    "future_research_benchmark_completed": false,
+    "future_direction_branches_created": false,
+    "uniform_residual_descent_proved": false,
+    "universal_coverage_proved": false,
+    "new_stopping_time_bound": false,
+    "new_classical_best_approximation_theorem": false,
+    "source_rationality_implies_code_rationality": false,
+    "published_tree_computation_replayed": false,
+    "historical_Lean_replayed": false,
+    "external_peer_review_or_formal_verification_claimed": false
+  },
+  "supporting_notes_sha256": {
+    "LITERATURE.md": "ce8b7b07f8566a53cfdd3fec904e094e1d29bbc0132b386546698d9e145d5639",
+    "PLAN.md": "9b820bc15ff60e32109ec74e4da673671847f31991404e0a34e5d2c4545af93d",
+    "README.md": "47a414cf73180bdbd453e2b26f5f8cda7076073684382031fd8b3a6d7fa5221d",
+    "TREE_APPROXIMATION.md": "3b48ef027d4aa00dc617cbf973a04c54a6205158564e3a2032258d0c930c3075"
+  }
+}

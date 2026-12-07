@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "component": "tree-approximation-plan",
+  "scope": "Expository interfaces and a staged subsequent-steps plan. New elementary tree/reconstruction identities and a literature-derived counting calibration; no remaining uniform descent or coverage gap closed.",
+  "files_sha256": {
+    "LITERATURE.md": "ce8b7b07f8566a53cfdd3fec904e094e1d29bbc0132b386546698d9e145d5639",
+    "PLAN.md": "9b820bc15ff60e32109ec74e4da673671847f31991404e0a34e5d2c4545af93d",
+    "README.md": "47a414cf73180bdbd453e2b26f5f8cda7076073684382031fd8b3a6d7fa5221d",
+    "TREE_APPROXIMATION.md": "3b48ef027d4aa00dc617cbf973a04c54a6205158564e3a2032258d0c930c3075",
+    "interface_checks.json": "d87ef51b74c13c3af2403aab5835fccf74cfead3baef34a163543fed4b28bf2a",
+    "proof_review.json": "3af006bf2a79fb5d6cbe7bd4413c75835e80cde1df788a1d46f13e09140d5352",
+    "verify_interfaces.py": "40784a1cd28df0989c53750c9a6398320b70ee947ff0f9d2566f0247d2ea64ea"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "date": "2026-12-07",
+  "base_commit": "414e3d2091256d04c2d472742b7e3b8c0ae123d6",
+  "review_type": "Independent assistant ordinary mathematical reviews and exact finite controls; not external peer review or formal verification.",
+  "established_claims": [
+    "guarded_source_integer_barrier_equivalence_in_stated_budget",
+    "fixed_total_formal_offset_maximum",
+    "twelve_step_offset_cap",
+    "short_suffix_carry_recovery",
+    "exact_backward_suffix_lift",
+    "sharp_joint_source_and_ternary_lifting_threshold"
+  ],
+  "open_claims": [
+    "actual_source_exclusion_of_remaining_carries",
+    "uniform_residual_descent",
+    "universal_Collatz_convergence"
+  ],
+  "historical_formal_artifacts_replayed": false,
+  "new_Lean_declarations": 0,
+  "literature_priority_established": false
+}

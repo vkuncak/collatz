@@ -1,0 +1,358 @@
+\section{Pruning the guarded residual carry window}
+\label{carryprune:section}
+
+The exact terminal-carry window can be reduced by retaining the integer
+division bound at every prefix.  For the residual family and the linear
+horizon below, the resulting upper width is at most three quarters of
+the previous width asymptotically.  A sharper, exactly computable
+fixed-total bound removes further candidates.  Neither bound excludes
+all the remaining carries or proves the uniform tail-balance target.
+The argument uses the established first-crossing theorem and exact
+source filter; its additional ingredient is a finite arithmetic bound
+for the rounding factors in the prefix constraints.
+
+\subsection{Exact source and original-target guards}
+
+Put
+\[
+ L=2\cdot3^r+1,\quad N=2^L-1,\quad
+ c=\begin{cases}29&r\text{ odd},\\13&r\text{ even},\end{cases}
+ \quad H=\frac{3^{L+2}+c}{64},\quad b=v_2(H),\quad z=H/2^b.
+\]
+Throughout this section assume
+\begin{equation}
+ r\ge4,\qquad 1\le n\le3L-2,
+ \qquad T_0=L+6+b,\qquad \kappa=\log_2 3.
+ \label{carryprune:range}
+\end{equation}
+This includes $n=\lfloor17L/8\rfloor$.  Theorem~\ref{parity:checkpoint}
+gives the actual initial word from $N$ to $H$; normalizing to $z$ adds
+$b$ even steps.  For a positive composition $a=(a_1,\ldots,a_n)$ of
+$s$, write
+\[
+ S_i=\sum_{j=1}^i a_j,\quad S_0=0,\quad
+ B_n=\sum_{i=0}^{n-1}3^{n-1-i}2^{S_i},\quad
+ F_n=B_n/2^s,\quad \lambda=3^n/2^s.
+\]
+The full exact-source condition remains
+\begin{equation}
+ B_n\equiv2^s-3^nz\pmod{2^{s+1}},
+ \label{carryprune:source}
+\end{equation}
+or, displaying the special source,
+\begin{equation}
+ 2^{b+6}B_n\equiv
+ 2^{s+b+6}-3^{L+n+2}-c3^n\pmod{2^{s+b+7}}.
+ \label{carryprune:residual-source}
+\end{equation}
+The extra bit is retained: this condition supplies every exact
+intermediate Syracuse valuation, not merely an integral endpoint.
+The descent target is always $N$.  If $z<N$, normalization has already
+descended.  Otherwise survival through the word means
+$y_0=z,y_1,\ldots,y_n\ge N$.  These checkpoint guards also cover every
+intermediate shortcut state: after its initial odd step, each block
+decreases to its terminal odd checkpoint.
+
+\begin{lemma}[No offset exception within the linear budget]
+\label{carryprune:budget}
+For $L\ge163$, every actual first coefficient crossing with at most
+$4L$ odd inputs is an actual descent below $N=2^L-1$.
+\end{lemma}
+\begin{proof}
+The exact base inequalities
+\[
+ 3(2^{163}-1)>2^{44}163^{15},\qquad
+ 164^{15}<2\cdot163^{15}
+\]
+give $N>2^{44}L^{15}/3$ for every integer $L\ge163$ by induction:
+the ratio of successive values of $2^L-1$ is greater than two,
+whereas $((L+1)/L)^{15}<2$.  For an odd count $K\le4L$,
+Theorem~\ref{approx:crossing} gives
+\[
+ \tau(K)<\frac{2^{14}K^{15}}3
+ \le\frac{2^{44}L^{15}}3<N.
+\]
+Its first-crossing descent conclusion applies.
+\end{proof}
+
+Define the coefficients relative to the original input, and their
+integer division barriers, by
+\begin{equation}
+ \Gamma_i=\frac{3^{L+i+2}}{2^{T_0+S_i}},\qquad
+ U_i=\lfloor(L+i+2)\kappa\rfloor-T_0.
+ \label{carryprune:barrier-definition}
+\end{equation}
+
+\begin{proposition}[Exact guarded-source equivalence]
+\label{carryprune:barrier}
+In~\eqref{carryprune:range}, a composition satisfying
+\eqref{carryprune:source} survives above $N$ through its endpoint
+if and only if
+\begin{equation}
+ \Gamma_0>1,\qquad S_i\le U_i\quad(1\le i\le n).
+ \label{carryprune:barrier-condition}
+\end{equation}
+Equivalently, $2^{T_0+S_i}<3^{L+i+2}$ for $0\le i\le n$.
+\end{proposition}
+\begin{proof}
+A first coefficient crossing anywhere in this actual prefix has at
+most $L+n+2\le4L$ odd inputs.  Lemma~\ref{carryprune:budget} would
+make it an actual descent, so a surviving path has no such crossing.
+Equality between the displayed positive powers of two and three is
+impossible; taking integer floors gives
+\eqref{carryprune:barrier-condition}.
+
+Conversely, the known initial word has not crossed.  Normalization
+decreases its coefficient to $\Gamma_0$.  Within each subsequent
+Syracuse block the odd step multiplies the coefficient by $3/2$,
+and the remaining even steps decrease it to $\Gamma_i$.
+Thus~\eqref{carryprune:barrier-condition} keeps every intermediate
+coefficient above one.  Its affine offset from $N$ is nonnegative,
+so every actual state is at least $N$.
+\end{proof}
+
+The screen $\Gamma_0>1$ is essential.  In this range it is equivalent
+to $z\ge N$: if normalization crosses, its first crossing descends by
+Lemma~\ref{carryprune:budget}, and its remaining even steps decrease
+further.  For $n=\lfloor17L/8\rfloor$, put $K=L+n+2$.  A surviving
+deficient total $s=4L-b-d$ must therefore satisfy
+\begin{equation}
+ d\ge d_{\min}(r):=5L+6-\lfloor K\kappa\rfloor.
+ \label{carryprune:deficiency}
+\end{equation}
+The normalization exponent cancels.  This exact cutoff is a consequence
+of the existing first-crossing theorem; it does not establish that the
+actual word reaches the cutoff.
+
+\subsection{The exact maximum allowed by the prefix barriers}
+
+Assume $\Gamma_0>1$ and $n\le s\le U_n$.  Set
+\begin{equation}
+ V_i=\min\{U_i,s-n+i\}\quad(1\le i\le n),\qquad
+ \mathcal M_{r,n,s}=\frac{1}{2^s}
+ \left(3^{n-1}+\sum_{i=1}^{n-1}3^{n-1-i}2^{V_i}\right).
+ \label{carryprune:fixed-maximum}
+\end{equation}
+
+\begin{proposition}[Sharp formal bound at a fixed total]
+\label{carryprune:formal-maximum}
+Every exact-source surviving word of total $s$ satisfies
+$F_n\le\mathcal M_{r,n,s}$.  Moreover,
+$\mathcal M_{r,n,s}$ is the exact maximum over formal positive
+compositions of $s$ satisfying the prefix barriers.  Attainment by
+the prescribed-source word is not asserted.
+\end{proposition}
+\begin{proof}
+The guards give $S_i\le U_i$, and positivity of the remaining
+$n-i$ parts gives $S_i\le s-n+i$.  Every summand in $B_n$ increases
+with its own $S_i$, proving the bound.  For formal sharpness, take
+$S_0=0$ and $S_i=V_i$.  The increments of $U_i$ are one or two;
+both sequences in the minimum have increments at least one.
+Their minimum does too.  Also $U_0\ge0$ implies $U_i\ge i$,
+and $s-n+i\ge i$.  Hence these are positive composition sums,
+with $V_n=s$, attaining every upper summand.  The source congruence
+has not been assumed for this maximizing word.
+\end{proof}
+
+No numerical logarithms are needed to evaluate this bound:
+$\lfloor k\kappa\rfloor=\operatorname{bitlength}(3^k)-1$.
+Put
+\[
+ \Gamma=\Gamma_n,\qquad
+ \eta=\frac{2^{T_0}}{3^{L+2}}=\Gamma_0^{-1}\in(0,1),
+ \qquad f(x)=2^{-\{x\}}.
+\]
+Dropping only the terminal-total part of the minimum gives
+\begin{equation}
+ F_n\le\mathcal M_{r,n,s}
+ \le\frac{\Gamma}{3}
+ \left(\eta+\sum_{i=1}^{n-1}f((L+i+2)\kappa)\right).
+ \label{carryprune:rotation-sum}
+\end{equation}
+The first term uses the known initial residual prefix, namely $S_0=0$,
+instead of the much larger permitted value $U_0$.
+
+\subsection{A finite arithmetic bound for the rounding factors}
+
+\begin{lemma}[Twelve-step rotation bound]
+\label{carryprune:twelve}
+For every real $x$,
+\begin{equation}
+ \sum_{j=0}^{11}f(x+j\kappa)
+ \le R_{12}:=\frac{2349463}{262144}<9.
+ \label{carryprune:twelve-value}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Between the twelve discontinuities $x=\{-t\kappa\}$,
+$0\le t\le11$, the sum decreases exponentially.  Its maximum
+therefore occurs at one of them, with value
+$W_t=\sum_{j=0}^{11}f((j-t)\kappa)$.
+Exact powers give
+\[
+ \bigl(\lfloor u\kappa\rfloor\bigr)_{u=0}^{12}
+ =(0,1,3,4,6,7,9,11,12,14,15,17,19).
+\]
+Thus $\lfloor u\kappa\rfloor+\lfloor(12-u)\kappa\rfloor=18$
+for $1\le u\le11$.  With $u=t+1$, the ratio of the two terms in
+\[
+ W_{t+1}-W_t=f(-u\kappa)-f((12-u)\kappa)
+\]
+is $3^{12}/2^{19}>1$.  The values increase with $t$, and their
+maximum is
+\[
+ W_{11}=1+\sum_{u=1}^{11}\frac{3^u}{2^{\lceil u\kappa\rceil}}
+ =\frac{2349463}{262144}
+ =9-\frac{9833}{262144}.
+\]
+\end{proof}
+
+For a remainder of length $t$, let
+$R_t=\max_x\sum_{j=0}^{t-1}f(x+j\kappa)$, with $R_0=0$.
+The same finite breakpoint calculation gives
+\begin{align*}
+ (R_0,\ldots,R_5)
+   &=\left(0,1,\frac74,\frac{23}9,\frac{119}{36},\frac{319}{81}\right),\\
+ (R_6,\ldots,R_{11})
+   &=\left(\frac{1213}{256},\frac{5581}{1024},\frac{14501}{2304},
+      \frac{64565}{9216},\frac{159181}{20736},\frac{695773}{82944}\right).
+\end{align*}
+In particular, exact subtraction yields
+\begin{equation}
+ \max_{0\le t\le11}\left(1+R_t-\frac34(t+1)\right)=\frac59,
+ \label{carryprune:remainder}
+\end{equation}
+attained at $t=3,4$.
+
+\begin{theorem}[Improved guarded offset cap]
+\label{carryprune:cap}
+Write $n-1=12q+t$, $0\le t\le11$.  Every exact-source surviving
+word in~\eqref{carryprune:range} satisfies
+\begin{equation}
+ F_n\le\mathcal M_{r,n,s}
+ \le\frac{\Gamma}{3}(\eta+qR_{12}+R_t)
+ <\Gamma\left(\frac n4+\frac5{27}\right).
+ \label{carryprune:cap-formula}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Partition the sum in~\eqref{carryprune:rotation-sum} into
+twelve-term blocks and a remainder.  Apply
+Lemma~\ref{carryprune:twelve} and the definition of $R_t$.
+Since $\eta<1$, $R_{12}<9$, and~\eqref{carryprune:remainder} holds,
+\[
+ \eta+qR_{12}+R_t<1+9q+R_t\le\frac34 n+\frac59.
+\]
+Multiplication by $\Gamma/3$ proves the strict final bound.
+\end{proof}
+
+\subsection{Which terminal carries are removed}
+
+Let $Y_*$ be the least positive odd integer strictly exceeding
+$\lambda z$, and put $\delta=Y_*-\lambda z\in(0,2)$.
+The exact-source condition is precisely
+\begin{equation}
+ F_n=\delta+2J,\qquad J\in\mathbb Z_{\ge0},\qquad
+ \lambda z=\frac{3^{L+n+2}+c3^n}{2^{s+b+6}}.
+ \label{carryprune:carry-lattice}
+\end{equation}
+Thus the new exact upper window is
+\begin{equation}
+ 0\le J\le
+ \left\lfloor\frac{\mathcal M_{r,n,s}-\delta}{2}\right\rfloor,
+ \label{carryprune:carry-window}
+\end{equation}
+and a negative upper endpoint means the window is empty.
+The simpler strict cap gives
+\begin{equation}
+ J\le
+ \left\lceil
+ \frac{\Gamma(n/4+5/27)-\delta}{2}
+ \right\rceil-1.
+ \label{carryprune:closed-window}
+\end{equation}
+The ceiling-minus-one retains the strict boundary in
+Theorem~\ref{carryprune:cap}.  No endpoint guard has been dropped:
+a survivor has $\Gamma>1$, and
+\[
+ \lambda z=\Gamma(N+1)\left(1+\frac{c}{3^{L+2}}\right)>N.
+\]
+Hence its lower carry bound from endpoint avoidance is zero.
+Candidates with an earlier coefficient crossing have already been
+excluded by Lemma~\ref{carryprune:budget}.
+
+The previous guard-based cap was
+\[
+ C_{\rm old}=\lambda z
+ \left[\left(1+\frac1{3N}\right)^n-1\right].
+\]
+For $n$ proportional to $L$ and $\Gamma$ bounded above and below,
+this is $\Gamma n/3+o(1)$, whereas
+\eqref{carryprune:cap-formula} is at most $\Gamma n/4+O(1)$.
+The candidate carry counts are consequently at most
+$\Gamma n/8+O(1)$ instead of $\Gamma n/6+O(1)$.
+The exact twelve-block constant further improves the ratio $3/4$
+to $R_{12}/12\simeq0.74687417$; the fixed-total maximum can be
+smaller still.
+
+At the last noncrossing total $s=U_n$, with
+$n=\lfloor17L/8\rfloor$, exact integer controls give:
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$r$ & $L$ & $n$ & $s$ & Old candidates & New candidates & Removed\\
+\midrule
+4 & 163 & 346 & 639 & 109 & 79 & 30\\
+5 & 487 & 1034 & 1919 & 321 & 231 & 90\\
+6 & 1459 & 3100 & 5764 & 522 & 376 & 146\\
+7 & 4375 & 9296 & 17290 & 1770 & 1277 & 493\\
+\bottomrule
+\end{tabular}
+\end{center}
+These count integers in the respective permitted carry windows,
+not actual surviving source words: all four trajectories are already
+known to descend before this objective.  The source phase is exact.
+The old floors are certified by the elementary enclosure
+\[
+ \frac{\lambda zn}{3N}\le C_{\rm old}
+ \le\frac{\lambda zn}{3N-n};
+\]
+both endpoints give the same floored carry bound in every displayed
+case.  The finite controls contain $88\,828$ exact assertions,
+including $831$ exhaustive small formal classes and the actual
+residual prefixes for $r=1,\ldots,7$.  They verify the formulas and
+their boundary conventions; the universal claims rest on the proofs.
+
+For coefficient depth $e=U_n-s\ge0$, setting $K=L+n+2$ gives
+\[
+ \Gamma=2^{e+\{K\kappa\}},\qquad
+ \lambda z=\Gamma(N+1)\left(1+\frac{c}{3^{L+2}}\right).
+\]
+Both the coefficient and the carry phase at fixed depth are independent
+of $b$; the exact composition total still contains $b$.  At $e=0$,
+$1<\Gamma<2$, giving the final noncrossing $O(L)$ window.
+There is no claim that the actual word selects this total.
+
+The remaining lower carries cannot be discarded without a further
+arithmetic argument.  For example, the actual $r=5$ prefix with
+$n=660$ and $s=1327$ has every state above the original target,
+$\lambda z/N\simeq1.0881770663$, and carry $J=0$.
+It satisfies the new caps and precedes the fixed objective $n=1034$.
+It therefore rules out an unqualified exclusion of zero carry in
+every near-crossing residual prefix, while saying nothing against
+the fixed-horizon target.
+
+The next local criterion is now precise: at
+$n=\lfloor17L/8\rfloor$, exclude the joint set satisfying the full
+source congruence~\eqref{carryprune:source}, every barrier in
+\eqref{carryprune:barrier-condition}, the deficient-total restriction
+\eqref{carryprune:deficiency}, and the reduced carry window
+\eqref{carryprune:carry-window}.  Formal sharpness of
+$\mathcal M_{r,n,s}$ does not establish that its maximizer belongs
+to the prescribed source.  Conversely, the arithmetic rounding bound
+alone does not prove that this remaining joint set is empty.
+
+\source{research_directions/residual-carry-lifting/BEATTY_CARRY_PRUNING.md}
+\input{sections/carry_lifting}
+\source{research_directions/residual-carry-lifting/CARRY_PRECISION_AND_FINITE_LIFTING.md}

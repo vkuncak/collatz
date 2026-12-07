@@ -401,10 +401,30 @@ before it could be applied to that sequence.  Auditing a
 stationary or quotient theorem without this transfer would not
 establish the required source-specific conclusion.
 
+Section~\ref{carryprune:section} now sharpens the finite milestone.
+For $r\ge4$ and $n\le3L-2$, the full source filter makes original-target
+survival equivalent to the exact barriers $S_i\le U_i$, together
+with the normalization screen.  The fixed-total maximum
+$\mathcal M_{r,n,s}$ reduces the permitted carry interval, and
+\eqref{carryprune:cap-formula} improves its leading upper width by
+a quarter near crossing.  The remaining interval is not proved empty.
+
+For a proposed terminal suffix of length $k$ with $3^k$ at least
+the number of carries, Proposition~\ref{carrylift:suffix} leaves
+at most one candidate.  Proposition~\ref{carrylift:backward} then
+reconstructs its predecessor, and \eqref{carrylift:prefixtest}
+tests the offset demanded of the missing prefix.  The next pointwise
+objective is to rule out that prefix match for the prescribed source
+at $n=\lfloor17L/8\rfloor$.  A residue match for a formal word is
+insufficient: its full lifting budget is
+\eqref{carrylift:budget}, and the countermodel in
+Appendix~\ref{carrylift:appendix} attains the first nonzero spacing.
+
 The most immediate finite milestone remains the original-target
 carry exclusion.  For the residual source formula, retain the
 exact height selector, every actual path guard, and the permitted
-integer carries from Proposition~\ref{sourcecarry:guarded-window}.
+integer carries from \eqref{carryprune:carry-window} in its stated
+range, or Proposition~\ref{sourcecarry:guarded-window} more generally.
 Near coefficient crossing there are only $O(L)$ carries to
 exclude, but their offsets still contain the full ordered
 valuation word.  A useful next theorem must show that no
@@ -421,5 +441,3 @@ crossing implications ready to apply; the second has an exact
 converse against which a proposed arithmetic obstruction can be
 tested.  The next result should supply one of these missing
 restrictions for actual integer inputs.
-\source{research_directions/orbit-code-separation/README.md}
-\source{research_directions/orbit-code-separation/FORWARD_TWO_COMPLETIONS.md}

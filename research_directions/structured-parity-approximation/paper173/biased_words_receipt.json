@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "scope": "Finite controls for the independently proved combinatorial obstruction; no source-height match, residual trajectory, or deep-theorem verification.",
+  "orders": [
+    1,
+    12
+  ],
+  "K_range": [
+    2,
+    32
+  ],
+  "de_bruijn_edges_checked": 8190,
+  "coded_word_controls": 196,
+  "cycle_sha256": {
+    "1": "938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4",
+    "2": "a5c3dd48facf21ed5f916d0ae979091fead570e6aea6c1d8038d1f68b26fa51f",
+    "3": "9e7ec8be64c2434fc99b0e0f146226c17725e05e75b684ddc2e6d873b99e6de2",
+    "4": "c5dc2e6ff56d92a5b1d156bf02510963ebacf18838ba24693acd62b6c33c37d2",
+    "5": "34ef8632eb5d87192da747632ab3788473e628f27cec6b8c93171b6f9e7cd512",
+    "6": "d79c74c22b7e7afe89e7e673c0c5ab8f20eccae739a63a4846d16da9e3d3890f",
+    "7": "4d736e16cf82db57555bbcd1206106a2fe72a7974c44fc1507533f6afc6a0e25",
+    "8": "567354cb9e22ea05a7d2e921664c3f6da46731ad9db242fe986de3aaad8b7a96",
+    "9": "ede021f9a22a00aa2940d4261b6581a581a8722f29b95a7d090e6f0776a6e2a7",
+    "10": "f1cf68fae7149fbaeec11b83fa20077b2ad62bffb2025588708fc98a7b24093d",
+    "11": "faacc9be2b34573cc98e7d6dfab3671cea08cc243d7b5edfe161afbee44267ae",
+    "12": "3ce44da10c423a5f4bf0b18c85936f7204f0a1fb23387549c09ab94b4da0c8de"
+  },
+  "positive_integer_cylinder_fixtures": [
+    {
+      "m": 2,
+      "K": 2,
+      "n": 6,
+      "window_length": 12,
+      "ones": 10,
+      "factor_count": 5,
+      "aligned_factor_count": 3,
+      "realizing_positive_integer": "3867",
+      "realizing_integer_log2_floor": 11,
+      "word_sha256": "04e60b8ad4f348e0cf16e59840615b80bfc2942e766b28bb18122c0cc8c0627d"
+    },
+    {
+      "m": 4,
+      "K": 4,
+      "n": 12,
+      "window_length": 48,
+      "ones": 40,
+      "factor_count": 35,
+      "aligned_factor_count": 13,
+      "realizing_positive_integer": "62485010598939",
+      "realizing_integer_log2_floor": 45,
+      "word_sha256": "5bde94e6a364210fe410058a57af14cb6874f7c35bbea130a252a4daefd22f71"
+    },
+    {
+      "m": 6,
+      "K": 8,
+      "n": 18,
+      "window_length": 144,
+      "ones": 119,
+      "factor_count": 127,
+      "aligned_factor_count": 43,
+      "realizing_positive_integer": "31252209227480979559824386917508420570139",
+      "realizing_integer_log2_floor": 134,
+      "word_sha256": "059d0d0f27684c6af771f0e3037513713d54d720a8a17a3fbd3825bc7d5b54b8"
+    }
+  ],
+  "sha256": {
+    "BIASED_WORDS.md": "e8a7001e6cc6cdbd20bd46bd2f92d3705a12a499c08dd9e391a62806da767723",
+    "verify_biased_words.py": "ff1d536a514cfb94f565d8b7501e8abc2e433e462b0ba7b50d876074c47b38de"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "scope": "Exact finite controls of the explicitly non-Collatz affine countermodels. Infinite claims and field nonmembership use written proofs.",
+  "simple_scales": [
+    1,
+    32
+  ],
+  "simple_groups_per_scale": 12,
+  "simple_recurrence_controls": 384,
+  "checkpoint_indices": [
+    1,
+    6
+  ],
+  "checkpoint_scales": [
+    7,
+    19,
+    55,
+    163,
+    487,
+    1459
+  ],
+  "checkpoint_groups_per_scale": 8,
+  "checkpoint_recurrence_controls": 48,
+  "integer_sqrt_height_controls": 64,
+  "not_actual_collatz": "Every inverse slope is 2^k/3^k, but its integer offset -u_j differs from the unique all-odd offset 2^k/3^k-1.",
+  "hashes": {
+    "NEXT_INTERFACE.md": "bbb537776f483fe9c59e302c1e79263f4c5425984ad29b2723cb23901fd3658e",
+    "verify_next_interface.py": "d20444cde9532c53e102c94b04de0c57b3c43190a89f9d49b3ec634b96835cb9"
+  }
+}

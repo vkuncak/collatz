@@ -1,0 +1,39 @@
+\section{Proof audit of the finite local-complexity theorem}
+\label{p173proof:section}
+
+This appendix reconstructs the argument of
+\citet[Sections~3--8]{rstationcomplexity2026} in ordinary mathematics.
+The imported deep inputs are the finite-rank unit-equation theorem
+of \citet[Theorem~1.1]{evertse2002} and Schlickewei's Subspace Theorem
+in the rational \(S\)-integer formulation stated by
+\citet[Theorems~2.3 and~2.3\(^{\prime}\)]{bilu2008}.  The needed
+normalization and their application hypotheses are checked below.
+Their general published proofs are not reproved here.
+
+The proof is qualitative.  Fix \(A,\eta,b\) as in
+Theorem~\ref{p173:finite} and negate its conclusion.  For integers
+\(K_i\to\infty\), choose counterexamples \(x_i\) with
+\(|x_i|\to\infty\).  Set
+\[
+ n_i=\lfloor\log_2|x_i|\rfloor,\quad T_i=K_i n_i,\quad
+ w_i=w_{x_i}(T_i).
+\]
+Then \(p_{w_i}(n_i)\le An_i\), the reduced odd denominator is at most
+\(|x_i|^b\), and every observed state through time \(T_i\) has
+magnitude at least \(|x_i|^\eta\).
+All subsequences below retain these properties.  The geometry selects
+a scale \(k_i\) between \(\lceil n_i/2\rceil\) and \(n_i-1\).
+Writing \(k\to\infty\) refers to these retained scales; no consecutive
+integer sequence of scales is assumed.
+
+\input{sections/paper173_geometry}
+\input{sections/paper173_algebra}
+\input{sections/paper173_subspace}
+
+The contradiction eliminates the negation for the fixed
+\((A,\eta,b)\), proving the existence and source uniformity of
+\(K,X_0\) in Theorem~\ref{p173:finite}.  No numerical value of either
+constant follows from this reconstruction.
+
+\source{research_directions/structured-parity-approximation/paper173/algebra/AUDIT.md}
+\source{research_directions/structured-parity-approximation/paper173/subspace/SUBSPACE_AUDIT.md}

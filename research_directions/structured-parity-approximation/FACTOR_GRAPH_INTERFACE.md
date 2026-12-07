@@ -3,7 +3,11 @@
 **Status.** Sections 1--5 are unconditional, self-contained finite
 combinatorics. Section 6 proves an elementary implication **conditional
 on Assumption FT**, the finite descent theorem stated in rStation
-paper 173/v1. The deep proof of FT is not audited or adopted here.
+paper 173/v1. This first component does not itself audit the deep proof.
+The subsequent ordinary proof reconstruction is now complete in
+[paper173/](paper173/); the report adopts FT with its full hypotheses
+and qualitative constants. The conditional organization below is
+retained to make this elementary component's dependencies explicit.
 
 The source being compared is Lyapunov Weaver, *Finite descent and
 superlinear factor complexity in rational Collatz dynamics*, paper 173,

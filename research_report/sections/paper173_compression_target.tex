@@ -1,0 +1,70 @@
+\subsection{A precise sparse-compression target}
+\label{p173int:target}
+
+The next certificate target concerns actual inverse offsets under
+\emph{no descent below the original start}.  It does not assume that
+the affine coefficient has avoided crossing.  Write
+\(L=L_r\), \(N=N_r=2^L-1\), and
+\(x_s=C^s(H_r)\).  The following statement is \emph{unproved};
+no plausibility claim is made.
+
+\paragraph{Proposed lemma.}
+There are fixed constants \(D\in\mathbb N\), \(B>0\), a finite
+set \(\mathcal A\subset\mathbb Q\), and an index \(r_0\), such
+that, whenever \(r\ge r_0\) and
+\[
+ x_s\ge N\qquad(0\le s\le4L),
+\]
+some integer \(t\in[L,2L]\) has an actual prefix \(W=w_r[0:t]\)
+whose inverse offset admits
+\begin{equation}
+ \begin{gathered}
+ g(W)=\sum_{\nu=1}^{d}a_\nu U_\nu,\qquad d\le D,
+ \quad a_\nu\in\mathcal A,\quad
+ U_\nu=2^{u_\nu}3^{v_\nu}>0,\\
+ u_\nu,v_\nu\in\mathbb Z,\qquad
+ |u_\nu|+|v_\nu|\le BL,\qquad U_\nu<2^{3L/4}.
+ \end{gathered}
+ \label{p173int:target-compression}
+\end{equation}
+All constants and the coefficient set are independent of \(r\).
+
+\paragraph{What is already established.}
+Let \(a(s)\) count the actual odd steps before \(s\), and put
+\(M_s=2^s3^{-a(s)}\).  Under the displayed avoidance hypothesis,
+the exact branch identities give, for \(s\le2L\),
+\[
+ M_s=\frac{H_r}{x_s}
+       \prod_{\substack{i<s\\w_{r,i}=1}}
+          \left(1+\frac1{3x_i}\right)
+ \le\frac{H_r}{N}\exp\!\left(\frac{2L}{3N}\right).
+\]
+The established bounds \(H_r<3^{L-1}\) and \(N>2^{L-1}\)
+therefore imply
+\[
+ M_s<(3/2)^{L-1}2^{3/4}<2^{3L/4}\qquad(r\ge1).
+\]
+Here \(L\ge7\),
+\(2L/(3N)<1/2<(3/4)\ln2\), using
+\(2^L\ge2L\) and \(\ln2>2/3\); also
+\((3/2)^4<2^3\).  Each boundary unit has
+\[
+ s+a(s)\le4L,\qquad H(M_s)\le3^{2L}<2^{4L}.
+\]
+For the maximal odd runs \([a_j,b_j)\) of \(W\), the exact formula
+\(g(W)=\sum_j(M_{b_j}-M_{a_j})\) consequently supplies coefficients
+\(\{-1,1\}\), the required real smallness, and linear logarithmic
+height bounds.  Its term count is \(2R_r(t)\), not a fixed bound.
+
+Thus the missing assertion is compression to a fixed \(D\), using
+actual parity identities while preserving the displayed bounds.
+It is not an assertion of boundedly many odd runs.  If proved,
+\eqref{p173int:target-compression} would contradict
+Corollary~\ref{p173run:sparse-offset} on any infinite avoiding family:
+its units have logarithmic height \(O(L)\) and are
+\(o(3^{L+2})\).  This would give descent through the specified
+\(4L\) tail window for all sufficiently large indices.
+An effective exceptional-index bound and the remaining finite cases
+would still be separate obligations.
+
+\source{research_directions/structured-parity-approximation/paper173/subspace/COMPRESSION_TARGET.md}

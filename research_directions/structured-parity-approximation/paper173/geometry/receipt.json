@@ -1,0 +1,189 @@
+{
+  "anchors_and_transport": {
+    "all_nonempty_period_words_max_length": 8,
+    "anchor_sign_counts": {
+      "negative": 105,
+      "positive": 397,
+      "zero": 8
+    },
+    "examples": {
+      "0": "0",
+      "1": "-1",
+      "10": "1",
+      "100": "1/5",
+      "110": "-5"
+    },
+    "period_words": 510,
+    "rotation_checks": 3586,
+    "transport_cases": 17850,
+    "transport_endpoint": "-5/7",
+    "transport_period_max_length": 5,
+    "transport_prefix_max_length": 2
+  },
+  "checker_sha256": "0c3733bcd947eecedafcf4430756af2798c0d998e81e9d6556556e3f93a0d5e5",
+  "finite_factor_boundaries": {
+    "all_nonempty_binary_words_max_length": 10,
+    "canonical_initial_one_lengths": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "canonical_prefix_cases": 12240,
+    "canonical_tail_max_length": 7,
+    "finite_order_boundary_cases": 94206,
+    "general_prefix_cases": 188412
+  },
+  "periodic_phase_agreement": {
+    "agreeing_pairs": 210,
+    "maximum_period": 6,
+    "pairs": 15876
+  },
+  "rational_agreement_bound": {
+    "constructed_same_prefix_rational_pairs": 1488,
+    "maximum_matching_length": 12
+  },
+  "residual_heights": {
+    "large_integers_serialized": false,
+    "rows": [
+      {
+        "L": 7,
+        "c": 29,
+        "max_K_H_within_4L": 3,
+        "max_K_H_within_8L": 7,
+        "max_K_direct_within_5L_plus_6": 6,
+        "n_H": 8,
+        "n_N": 6,
+        "r": 1
+      },
+      {
+        "L": 19,
+        "c": 13,
+        "max_K_H_within_4L": 2,
+        "max_K_H_within_8L": 5,
+        "max_K_direct_within_5L_plus_6": 5,
+        "n_H": 27,
+        "n_N": 18,
+        "r": 2
+      },
+      {
+        "L": 55,
+        "c": 29,
+        "max_K_H_within_4L": 2,
+        "max_K_H_within_8L": 5,
+        "max_K_direct_within_5L_plus_6": 5,
+        "n_H": 84,
+        "n_N": 54,
+        "r": 3
+      },
+      {
+        "L": 163,
+        "c": 13,
+        "max_K_H_within_4L": 2,
+        "max_K_H_within_8L": 5,
+        "max_K_direct_within_5L_plus_6": 5,
+        "n_H": 255,
+        "n_N": 162,
+        "r": 4
+      },
+      {
+        "L": 487,
+        "c": 29,
+        "max_K_H_within_4L": 2,
+        "max_K_H_within_8L": 5,
+        "max_K_direct_within_5L_plus_6": 5,
+        "n_H": 769,
+        "n_N": 486,
+        "r": 5
+      },
+      {
+        "L": 1459,
+        "c": 13,
+        "max_K_H_within_4L": 2,
+        "max_K_H_within_8L": 5,
+        "max_K_direct_within_5L_plus_6": 5,
+        "n_H": 2309,
+        "n_N": 1458,
+        "r": 6
+      },
+      {
+        "L": 4375,
+        "c": 29,
+        "max_K_H_within_4L": 2,
+        "max_K_H_within_8L": 5,
+        "max_K_direct_within_5L_plus_6": 5,
+        "n_H": 6931,
+        "n_N": 4374,
+        "r": 7
+      },
+      {
+        "L": 13123,
+        "c": 13,
+        "max_K_H_within_4L": 2,
+        "max_K_H_within_8L": 5,
+        "max_K_direct_within_5L_plus_6": 5,
+        "n_H": 20796,
+        "n_N": 13122,
+        "r": 8
+      },
+      {
+        "L": 39367,
+        "c": 29,
+        "max_K_H_within_4L": 2,
+        "max_K_H_within_8L": 5,
+        "max_K_direct_within_5L_plus_6": 5,
+        "n_H": 62392,
+        "n_N": 39366,
+        "r": 9
+      },
+      {
+        "L": 118099,
+        "c": 13,
+        "max_K_H_within_4L": 2,
+        "max_K_H_within_8L": 5,
+        "max_K_direct_within_5L_plus_6": 5,
+        "n_H": 187179,
+        "n_N": 118098,
+        "r": 10
+      },
+      {
+        "L": 354295,
+        "c": 29,
+        "max_K_H_within_4L": 2,
+        "max_K_H_within_8L": 5,
+        "max_K_direct_within_5L_plus_6": 5,
+        "n_H": 561541,
+        "n_N": 354294,
+        "r": 11
+      },
+      {
+        "L": 1062883,
+        "c": 13,
+        "max_K_H_within_4L": 2,
+        "max_K_H_within_8L": 5,
+        "max_K_direct_within_5L_plus_6": 5,
+        "n_H": 1684626,
+        "n_N": 1062882,
+        "r": 12
+      }
+    ],
+    "trajectory_steps_per_r": 6
+  },
+  "schema": 1,
+  "scope": "Finite controls only; no FT verification, no uniform actual factor-count claim, and no long-trajectory replay.",
+  "slope_and_offset_identities": {
+    "offset_cases": 2656,
+    "signed_rational_starts": [
+      "127",
+      "308",
+      "-127",
+      "-1",
+      "1/5",
+      "-5/7",
+      "13/9",
+      "-37/15"
+    ],
+    "slope_cases": 320
+  },
+  "status": "passed_exact_finite_controls"
+}

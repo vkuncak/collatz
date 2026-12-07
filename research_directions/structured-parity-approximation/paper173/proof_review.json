@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "status": "passed_ordinary_mathematical_review",
+  "review_date": "2026-12-07",
+  "source": {
+    "url": "https://rstation.ai/problems/collatz/papers/173/v1",
+    "version": 1,
+    "markdown_bytes": 44237,
+    "markdown_sha256": "1c6b24689501b879337606c115ec71cc7e56e4e380d8d1856752e0fa5c1aacf1"
+  },
+  "attribution": "Finite local-complexity descent theorem and superlinear rational complexity consequence credited to Lyapunov Weaver. No novelty claim for classical method applications.",
+  "formal_verification": false,
+  "effective_FT_constants_computed": false,
+  "published_deep_proofs_reproved": false,
+  "components": [
+    {
+      "component": "Finite geometry and actual-family transfer",
+      "author": "rational_heights",
+      "independent_reviewers": [
+        "polynomial_measures",
+        "root"
+      ],
+      "result": "passed",
+      "checks": [
+        "terminal factor retained",
+        "absolute periodic phase",
+        "every fixed group inside finite horizon",
+        "odd denominator and common clearer",
+        "strict real-size gap",
+        "n+6 prefix overhead",
+        "K and A quantifier order",
+        "actual target exponent and exact height scales"
+      ]
+    },
+    {
+      "component": "Stabilized units and persistent basis",
+      "author": "diophantine_tools",
+      "independent_reviewers": [
+        "polynomial_measures",
+        "root"
+      ],
+      "result": "passed",
+      "checks": [
+        "finite-rank unit-equation hypotheses",
+        "field used only for bookkeeping",
+        "nonvanishing on every infinite restriction",
+        "fixed rational forms at infinity",
+        "weighted determinant inequality",
+        "cutoff-independent greatest monomial and cost"
+      ]
+    },
+    {
+      "component": "Final shifted forms",
+      "author": "polynomial_measures",
+      "independent_reviewers": [
+        "diophantine_tools",
+        "root"
+      ],
+      "result": "passed",
+      "checks": [
+        "cutoff after fixed cost",
+        "free Laurent subgroup",
+        "independent triangular row block",
+        "complete S-norm product",
+        "projective height",
+        "persistent-basis contradiction"
+      ]
+    },
+    {
+      "component": "Short-unit inverse offsets",
+      "author": "diophantine_tools",
+      "independent_reviewers": [
+        "polynomial_measures",
+        "root"
+      ],
+      "result": "passed",
+      "checks": [
+        "one fixed-form Subspace-Theorem application",
+        "relative leading-unit valuation",
+        "actual signed offset identity",
+        "all fixed linear horizons",
+        "broader sparse-offset exclusion",
+        "prior effective result acknowledged"
+      ]
+    },
+    {
+      "component": "Effective all-prefix odd runs",
+      "author": "rational_heights",
+      "independent_reviewers": [
+        "diophantine_tools",
+        "root"
+      ],
+      "result": "passed",
+      "checks": [
+        "original Yu introductory statement at two",
+        "negative/dependent bases",
+        "nonvanishing",
+        "principal logarithms",
+        "cofactor constant93",
+        "exact K0 and conservative2e16",
+        "clipped final run",
+        "odd-run conversion",
+        "polynomial fixed-run deadline",
+        "existing early-window result distinguished"
+      ]
+    },
+    {
+      "component": "Abstract interface and exact-H countermodel",
+      "author": "polynomial_measures",
+      "independent_reviewers": [
+        "diophantine_tools",
+        "root"
+      ],
+      "result": "passed",
+      "checks": [
+        "all abstract application assumptions",
+        "fixed list before cutoff",
+        "signed artificial recurrence",
+        "exact checkpoint",
+        "height and real gap",
+        "failure of actual parity guards",
+        "height versus fixed-field membership"
+      ]
+    },
+    {
+      "component": "High-density high-complexity words",
+      "author": "root",
+      "independent_reviewers": [
+        "diophantine_tools"
+      ],
+      "result": "passed",
+      "checks": [
+        "de Bruijn existence proof",
+        "aligned injective code",
+        "fixed A before K",
+        "no identification with residual-height cylinder"
+      ]
+    },
+    {
+      "component": "Precise compression target",
+      "author": "polynomial_measures",
+      "independent_reviewers": [
+        "root",
+        "diophantine_tools"
+      ],
+      "result": "side conditions and implication passed; compression premise unproved",
+      "checks": [
+        "no descent suffices without no crossing",
+        "natural unit bounds for every r>=1",
+        "linear exponent and height bounds",
+        "fixed term count explicitly absent",
+        "eventual descent versus effective exceptions"
+      ]
+    }
+  ],
+  "primary_statement_checks": [
+    "ESS Theorem1.1",
+    "Bilu Theorems2.3 and2.3-prime",
+    "Yu1994 printed pages241-242"
+  ],
+  "finite_driver_execution": {
+    "root_drivers": 7,
+    "scope": "Exact finite interfaces, not proofs by finite sampling. Receipt hashes are frozen separately."
+  },
+  "claims_not_made": [
+    "uniform actual factor-count bound",
+    "uniform4L odd-count balance",
+    "uniform residual descent",
+    "explicit FT K or X0",
+    "transcendence",
+    "universal Collatz coverage",
+    "new Lean proof or historical Lean replay"
+  ]
+}

@@ -8,9 +8,9 @@ The LaTeX entry point is [main.tex](main.tex); chapter sources are in
 [sections/](sections/), and published and manuscript sources are recorded
 in [references.bib](references.bib).
 
-This revision starts from merged main at
-93b82bca7f1807dd99fbf640a0cddbb70168fb26.
-The common exposition is maintained on docs/expository-foundations.
+This continuation includes merged main at
+eae9d9f78382eb7172c7b44b17863ab80697eb20, after PR #8.
+It is maintained on research/structured-parity-approximation.
 The current supporting research snapshot is recorded in main.tex and
 [source_manifest.json](source_manifest.json).
 
@@ -25,13 +25,14 @@ applications.
 | Constructing smaller-source certificates | Can a finite construction produce an integral source smaller than the original target? | Termination ranks, rational image coverage, selectors and phases, rational-center families, height and approximation background, inverse arithmetic. |
 | Controlling actual parity | What forces the specified residual trajectory to descend? | A proof of density-one first descent and its limits, rational target coordinates, the actual checkpoint and parity classifier, balance and cumulative constraints. |
 | Structured words and approximation | Which proposed parity patterns are incompatible with a rational input? | Word complexity, mechanical words, substitutions and formal Padé approximation, the expanding paired-block example, finite disagreement and complexity bounds. |
-| Literature and proof program | What can be reused, and what is still missing? | A dedicated rStation comparison followed by the most promising exact proof objectives. |
+| Literature and proof program | What can be reused, and what is still missing? | A dedicated rStation comparison, the audited finite local-complexity theorem and actual-family consequences, followed by exact proof objectives. |
 
 The introduction has a notation table and reading routes. The last main
 section is the proof program. Appendices retain detailed parser catalogs,
 subset density calculations, exact ordinal models, rewriting and ranking
 obstructions, computation and formalization evidence, longer arithmetic
-proofs, and the external approximation audit.
+proofs, the external approximation audit, a short-unit illustration of
+the Subspace Theorem, and the full proof reconstruction of paper 173.
 
 ## Background proved in the exposition
 
@@ -92,9 +93,21 @@ and all Sturmian words. A finite complexity premise also forces actual
 descent. These conclusions do not yet supply the signed count required
 by the sufficient odd-count inequality.
 
-The current recommendation is to seek a height-versus-precision
-certificate for every bad actual prefix, or another source-dependent
-proof of the required parity balance. The complementary inverse
+Paper 173's finite local-complexity theorem is now reconstructed with
+its exact rational and finite-window hypotheses. The report gives the
+direct transfer at N_r, the alternative transfer at H_r, and the
+all-length superlinear-complexity consequence. A stronger all-prefix
+odd-run inequality and a polynomial deadline for each fixed number of
+odd runs follow from the existing Yu estimate. These improve the
+run-count statement already present in the report; they do not control
+relative run lengths.
+
+The current structured-word target is to obtain a fixed finite
+arithmetic description from actual parity guards and a no-descent
+assumption, or a quantitatively controlled replacement. The exact-H
+countermodel proves that uniform coefficient heights alone cannot
+supply this description. A source-dependent signed balance proof
+remains a separate sufficient route. The complementary inverse
 objective is an infinite residual reduction family outside the
 descriptions already excluded. The report gives exact formulations
 and explains the dependencies for either route.
@@ -104,15 +117,18 @@ and explains the dependencies for either route.
 The selected review covers post 6 and papers 1, 15, 16, 84, 173, 170, 32,
 recording dates, versions, clock conventions, and audit status. It
 credits the elementary rational complexity overlap already proved here.
-The stronger external automatic/substitution and superlinear-complexity
-claims are compared as literature, not assumed in our theorems.
+Paper 173's finite-descent and superlinear-complexity arguments have
+now passed ordinary proof reconstruction and component cross-review.
+The other stronger automatic/substitution claims retain their separate
+literature status; this audit does not automatically validate them.
 
 Paper 16's body contains stale pending-review language, while its
 appended reviewer report accepts the new extensions. This discrepancy
 is recorded explicitly. Platform review status is separate from our
-independent proof audit. The first literature continuations are the
-finite complexity and finite mechanical-word interfaces; published
-primary sources must be checked when transferring their deep inputs.
+independent proof audit. The finite complexity audit is complete. Its exact imported statements
+were checked in ESS, Bilu, and the original Yu paper where used.
+The finite mechanical-word interface remains a separate literature
+task. None of the qualitative constants is treated as a computed bound.
 
 ## Separate research branches
 
@@ -125,9 +141,10 @@ branches and their concrete entry points:
 
 They inherit the common exposition and remain independent of each
 other. Their direction notes state what is established, what is
-conditional, and what next result would make progress. The structural
-branch starts with a separately proved finite factor-graph interface;
-its deeper external arithmetic theorem remains an audit task.
+conditional, and what next result would make progress. The structured
+branch includes the finite factor graph, the completed arithmetic
+audit, actual-run refinements, and the remaining finite-coordinate
+obligation. No sibling continuation is a dependency of these results.
 
 ## Build and verify
 
@@ -141,7 +158,7 @@ installation. Packages are listed in main.tex. There are no external
 fonts, shell-escape steps, or bibliography services. Build intermediates
 are kept in the ignored build directory; the PDF is tracked.
 
-The four new exposition checkers are:
+The four earlier exposition checkers are retained:
 
     python3 collatz_ordinal/expository_foundations/dyadic/verify_dyadic.py
     python3 collatz_ordinal/expository_foundations/approximation/verify_examples.py
@@ -149,7 +166,10 @@ The four new exposition checkers are:
     python3 collatz_ordinal/expository_foundations/counting_and_ranks/verify_counting_ranks.py
 
 They check finite examples and algebraic interfaces, not the general
-theorems by sampling. All earlier research artifacts remain unchanged.
+theorems by sampling. The seven current component drivers and their
+finite scopes are listed in
+[the paper 173 component](../research_directions/structured-parity-approximation/paper173/README.md).
+All 370 previously frozen research-source hashes remain unchanged.
 The historical 11 formal receipts, 188 artifact hashes, and 464 audited
 Lean declarations retain their original scope. No new Lean declaration
 or replay of the historical Lean suite is claimed.
@@ -157,8 +177,8 @@ or replay of the historical Lean suite is claimed.
 ## Provenance and review
 
 All repository source links are pinned to the supporting research
-snapshot. The source manifest preserves the 346 earlier source hashes
-and adds the expository foundation files.
+snapshot. The source manifest preserves the 370 earlier source hashes and adds
+the structured-approximation component and its audit records.
 [REVIEW.md](REVIEW.md) records this revision's review before the
 historical reviews.
 [dependency_review.md](dependency_review.md) explains the allocation

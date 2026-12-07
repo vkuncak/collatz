@@ -1,0 +1,429 @@
+{
+  "checker_sha256": "c0b3dc9ef13e9dcb780c2499a78a4ba4123f1f6450bcfa3354d209d7f9889fa0",
+  "constants_and_deadlines": {
+    "20K0": 16720366928320000,
+    "C": 20000000000000000,
+    "K0": 836018346416000,
+    "deadline_identity_m_through": 64,
+    "direct_deadline_checks": [
+      {
+        "R": 0,
+        "deadline_bit_length": 62,
+        "r0": 50
+      },
+      {
+        "R": 1,
+        "deadline_bit_length": 191,
+        "r0": 200
+      },
+      {
+        "R": 2,
+        "deadline_bit_length": 323,
+        "r0": 450
+      },
+      {
+        "R": 3,
+        "deadline_bit_length": 458,
+        "r0": 800
+      },
+      {
+        "R": 4,
+        "deadline_bit_length": 595,
+        "r0": 1250
+      },
+      {
+        "R": 5,
+        "deadline_bit_length": 733,
+        "r0": 1800
+      },
+      {
+        "R": 6,
+        "deadline_bit_length": 871,
+        "r0": 2450
+      },
+      {
+        "R": 7,
+        "deadline_bit_length": 1011,
+        "r0": 3200
+      }
+    ],
+    "propagation_controls": 1088,
+    "rational_lower_bound_exp4": "643/15",
+    "rational_lower_bound_exp5": "16289/144"
+  },
+  "external_input": {
+    "printed_pages_inspected_separately": [
+      241,
+      242
+    ],
+    "url": "https://www.numdam.org/article/CM_1994__91_3_241_0.pdf"
+  },
+  "formal_cofactors": {
+    "binary_words": 2047,
+    "cofactor_cases": 4094,
+    "max_word_length": 10
+  },
+  "maximal_run_formulas": {
+    "even_starts": 2048,
+    "longest_run": 12,
+    "odd_starts": 2048,
+    "positive_starts": 4096
+  },
+  "schema": 1,
+  "scope": "No empirical verification of Yu or an all-index parity balance claim. Only small exact algebra and boundary controls.",
+  "short_actual_prefixes": {
+    "clipped_run_boundaries": 1915,
+    "moving_cofactor_identities": 1542,
+    "rows": [
+      {
+        "L": 7,
+        "counts": [
+          {
+            "T": 1,
+            "constant_runs": 1,
+            "odd_runs": 0
+          },
+          {
+            "T": 2,
+            "constant_runs": 1,
+            "odd_runs": 0
+          },
+          {
+            "T": 3,
+            "constant_runs": 2,
+            "odd_runs": 1
+          },
+          {
+            "T": 4,
+            "constant_runs": 3,
+            "odd_runs": 1
+          },
+          {
+            "T": 8,
+            "constant_runs": 5,
+            "odd_runs": 2
+          },
+          {
+            "T": 16,
+            "constant_runs": 11,
+            "odd_runs": 5
+          },
+          {
+            "T": 32,
+            "constant_runs": 25,
+            "odd_runs": 12
+          },
+          {
+            "T": 64,
+            "constant_runs": 57,
+            "odd_runs": 28
+          },
+          {
+            "T": 128,
+            "constant_runs": 121,
+            "odd_runs": 60
+          },
+          {
+            "T": 256,
+            "constant_runs": 249,
+            "odd_runs": 124
+          }
+        ],
+        "longest_remaining_run_checked": 3,
+        "prefix_bits": 256,
+        "r": 1
+      },
+      {
+        "L": 19,
+        "counts": [
+          {
+            "T": 1,
+            "constant_runs": 1,
+            "odd_runs": 1
+          },
+          {
+            "T": 2,
+            "constant_runs": 1,
+            "odd_runs": 1
+          },
+          {
+            "T": 3,
+            "constant_runs": 2,
+            "odd_runs": 1
+          },
+          {
+            "T": 4,
+            "constant_runs": 3,
+            "odd_runs": 2
+          },
+          {
+            "T": 8,
+            "constant_runs": 4,
+            "odd_runs": 2
+          },
+          {
+            "T": 16,
+            "constant_runs": 10,
+            "odd_runs": 5
+          },
+          {
+            "T": 32,
+            "constant_runs": 22,
+            "odd_runs": 11
+          },
+          {
+            "T": 64,
+            "constant_runs": 36,
+            "odd_runs": 18
+          },
+          {
+            "T": 128,
+            "constant_runs": 89,
+            "odd_runs": 45
+          },
+          {
+            "T": 256,
+            "constant_runs": 217,
+            "odd_runs": 109
+          }
+        ],
+        "longest_remaining_run_checked": 7,
+        "prefix_bits": 256,
+        "r": 2
+      },
+      {
+        "L": 55,
+        "counts": [
+          {
+            "T": 1,
+            "constant_runs": 1,
+            "odd_runs": 1
+          },
+          {
+            "T": 2,
+            "constant_runs": 2,
+            "odd_runs": 1
+          },
+          {
+            "T": 3,
+            "constant_runs": 3,
+            "odd_runs": 2
+          },
+          {
+            "T": 4,
+            "constant_runs": 3,
+            "odd_runs": 2
+          },
+          {
+            "T": 8,
+            "constant_runs": 4,
+            "odd_runs": 2
+          },
+          {
+            "T": 16,
+            "constant_runs": 8,
+            "odd_runs": 4
+          },
+          {
+            "T": 32,
+            "constant_runs": 14,
+            "odd_runs": 7
+          },
+          {
+            "T": 64,
+            "constant_runs": 33,
+            "odd_runs": 17
+          },
+          {
+            "T": 128,
+            "constant_runs": 58,
+            "odd_runs": 29
+          },
+          {
+            "T": 256,
+            "constant_runs": 127,
+            "odd_runs": 64
+          }
+        ],
+        "longest_remaining_run_checked": 10,
+        "prefix_bits": 256,
+        "r": 3
+      },
+      {
+        "L": 163,
+        "counts": [
+          {
+            "T": 1,
+            "constant_runs": 1,
+            "odd_runs": 0
+          },
+          {
+            "T": 2,
+            "constant_runs": 2,
+            "odd_runs": 1
+          },
+          {
+            "T": 3,
+            "constant_runs": 3,
+            "odd_runs": 1
+          },
+          {
+            "T": 4,
+            "constant_runs": 3,
+            "odd_runs": 1
+          },
+          {
+            "T": 8,
+            "constant_runs": 5,
+            "odd_runs": 2
+          },
+          {
+            "T": 16,
+            "constant_runs": 9,
+            "odd_runs": 4
+          },
+          {
+            "T": 32,
+            "constant_runs": 18,
+            "odd_runs": 9
+          },
+          {
+            "T": 64,
+            "constant_runs": 38,
+            "odd_runs": 19
+          },
+          {
+            "T": 128,
+            "constant_runs": 69,
+            "odd_runs": 34
+          },
+          {
+            "T": 256,
+            "constant_runs": 127,
+            "odd_runs": 63
+          }
+        ],
+        "longest_remaining_run_checked": 9,
+        "prefix_bits": 256,
+        "r": 4
+      },
+      {
+        "L": 487,
+        "counts": [
+          {
+            "T": 1,
+            "constant_runs": 1,
+            "odd_runs": 0
+          },
+          {
+            "T": 2,
+            "constant_runs": 2,
+            "odd_runs": 1
+          },
+          {
+            "T": 3,
+            "constant_runs": 2,
+            "odd_runs": 1
+          },
+          {
+            "T": 4,
+            "constant_runs": 3,
+            "odd_runs": 1
+          },
+          {
+            "T": 8,
+            "constant_runs": 5,
+            "odd_runs": 2
+          },
+          {
+            "T": 16,
+            "constant_runs": 10,
+            "odd_runs": 5
+          },
+          {
+            "T": 32,
+            "constant_runs": 18,
+            "odd_runs": 9
+          },
+          {
+            "T": 64,
+            "constant_runs": 35,
+            "odd_runs": 17
+          },
+          {
+            "T": 128,
+            "constant_runs": 68,
+            "odd_runs": 34
+          },
+          {
+            "T": 256,
+            "constant_runs": 127,
+            "odd_runs": 63
+          }
+        ],
+        "longest_remaining_run_checked": 10,
+        "prefix_bits": 256,
+        "r": 5
+      },
+      {
+        "L": 1459,
+        "counts": [
+          {
+            "T": 1,
+            "constant_runs": 1,
+            "odd_runs": 1
+          },
+          {
+            "T": 2,
+            "constant_runs": 2,
+            "odd_runs": 1
+          },
+          {
+            "T": 3,
+            "constant_runs": 3,
+            "odd_runs": 2
+          },
+          {
+            "T": 4,
+            "constant_runs": 4,
+            "odd_runs": 2
+          },
+          {
+            "T": 8,
+            "constant_runs": 7,
+            "odd_runs": 4
+          },
+          {
+            "T": 16,
+            "constant_runs": 10,
+            "odd_runs": 5
+          },
+          {
+            "T": 32,
+            "constant_runs": 16,
+            "odd_runs": 8
+          },
+          {
+            "T": 64,
+            "constant_runs": 30,
+            "odd_runs": 15
+          },
+          {
+            "T": 128,
+            "constant_runs": 59,
+            "odd_runs": 30
+          },
+          {
+            "T": 256,
+            "constant_runs": 124,
+            "odd_runs": 62
+          }
+        ],
+        "longest_remaining_run_checked": 8,
+        "prefix_bits": 256,
+        "r": 6
+      }
+    ]
+  },
+  "status": "passed_exact_finite_controls"
+}

@@ -18,6 +18,11 @@ process.  The mathematical status used here is narrower and explicit:
 conclusion have been checked against our problem, while the complete
 external proof has not been independently audited.  A site's acceptance
 status does not replace that distinction.
+For Paper~173, the subsequent audit is now complete at the level of
+ordinary mathematics: Section~\ref{p173:section} and
+Appendix~\ref{p173proof:section} supply the reconstruction using the
+named published inputs.  This does not change the audit status of
+the other manuscripts.
 
 \subsection{Conventions and the comparison being made}
 
@@ -160,9 +165,11 @@ The constants are qualitative; an acceptance report is appended on
 the platform.  This is stronger in scope than our
 explicit finite criterion, Theorem~\ref{tails:finite-complexity}.
 Its proof introduces finite factor graphs, changing denominator
-clearers, and Subspace-Theorem arguments.  \emph{Status: statement
-compared, deep proof not independently audited.}  Even if established,
-the finite theorem still needs a source-specific upper factor count
+clearers, and Subspace-Theorem arguments.  \emph{Status: ordinary
+proof audit completed, with the arithmetic applications reconstructed
+in Appendix~\ref{p173proof:section}.}  The imported classical theorems
+retain their stated hypotheses, and no numerical \(K,X_0\) is obtained.
+The finite theorem still needs a source-specific upper factor count
 to produce descent for our residual family.
 
 \paragraph{Paper 170, version 1: measure rigidity and parity bias.}
@@ -228,12 +235,13 @@ theorem.  Our finite complexity criterion does this explicitly.
 
 \subsection{What to take forward from the literature review}
 
-The most relevant new audit target is paper 173's finite theorem:
-its hypotheses have the same form as a usable local complexity
-criterion.  Paper 84 offers a more specialized finite realization
-bound with explicit constants.  A careful continuation should first
-reproduce their elementary state-collision and height interfaces,
-then verify the deep inputs or cycle classifications actually needed.
+Paper 173's finite theorem now has a checked route through its
+arithmetic hypotheses.  The next section explains exactly what it
+would require of the actual residual tails, and extracts a shorter
+source-specific consequence of its method.  Paper 84 remains a
+more specialized finite-realization audit target with explicit
+constants; its state-collision and cycle arguments still need
+independent verification.
 The classical Subspace-Theorem background is described by
 \citet{bilu2008}; a theorem limiting exceptional subspaces is not
 automatically an explicit height cutoff.

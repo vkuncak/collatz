@@ -129,7 +129,7 @@ def main():
             "url": "https://rstation.ai/problems/collatz/papers/173",
             "version": 1,
             "sections_compared": [1, 3, 9],
-            "deep_theorem_audit": "not performed",
+            "deep_theorem_audit": "Separate ordinary proof audit in paper173/proof_review.json; not verified by this checker.",
         },
         "sha256": {
             filename: sha256((ROOT / filename).read_bytes()).hexdigest()

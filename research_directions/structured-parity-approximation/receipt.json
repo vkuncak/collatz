@@ -60,11 +60,11 @@
       3,
       9
     ],
-    "deep_theorem_audit": "not performed"
+    "deep_theorem_audit": "Separate ordinary proof audit in paper173/proof_review.json; not verified by this checker."
   },
   "sha256": {
-    "README.md": "0f877306c05bc30235cb63bb06aaeae03d1192b299f646fd2fa49dbef91800d2",
-    "FACTOR_GRAPH_INTERFACE.md": "6d77a12e8791045bcd09c0d765ea179991782f4371cb007396a60a0f7347a4ec",
-    "verify_factor_graph.py": "2f4ed7f59ed626623ff02b1f46b6fe476b3ef3bf1fabbcd2c6e7e2b003a15cc7"
+    "README.md": "3906d4c8982988a35996c5af863b06482e89bc9708d46c82ae2e1aad100726f3",
+    "FACTOR_GRAPH_INTERFACE.md": "7e08a0c80741d1d60ffbf4d27c82d6d3b9ffece815e42516b6bb6d34cd0e120c",
+    "verify_factor_graph.py": "d1f62eb68ca5fdc915efdfaf5fd1bdd150ee4e2931e248342a6485f3819e3b11"
   }
 }

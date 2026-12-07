@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "base_commit": "60e11ff3c384222774d65bd69008c41762bb7b33",
+  "scope": "Reviewed written proofs, scoped imported theorems, and finite exact controls. No uniform residual descent or Collatz proof.",
+  "files_sha256": {
+    "ARITHMETIC_APPROXIMATION_EXTENSIONS.md": "c522670634a84eb1df73cd32632b66e672a301ec3c0afcc36be350151e8a0866",
+    "FIXED_FORMS_REVIEW.md": "67745fe7e275afec5bda92af649a5eded78ab305f73765d90e1f8e5284f6a51a",
+    "PADE_AUDIT.md": "7aeb1dfbecc686a72ac5971cfb80d00793b29f66f9ca93bafee7b422f11a76d7",
+    "PADE_REVIEW.md": "59142a5c5c54acede26b4bcf2c073d02e82b585257b6c63ab86c1c59da340fcd",
+    "README.md": "864ee63ff3818b9081f3e16e473c28498857c421c98953969a4dc5744d19c5ed",
+    "ROOT_REVIEW.md": "5ad9defdc3261a995522c154cf53afebce10d29bb04f796fd6dc5a4142e004a7",
+    "SECOND_S_UNIT_REVIEW.md": "52ac0e0446b7a944d900b1d85c2c91d742a20eeea62a2543cb219f34ba4b1e3d",
+    "SHIFTED_STATE_S_UNITS.md": "5d790ce03db9d15a63cb02f6cac0ffacbcd79c1d55fa9cda8712667f27883a58",
+    "SOURCES.md": "26289d2924ec9d66a9e5f20adba233f00da7a570d5e41e82f89bae03b5cbaafc",
+    "S_UNIT_REVIEW.md": "607e1308f4313ac0215c7e91d50e7bc34357bfdf2bdd2e004386dd3f37cac1a6",
+    "proof_review.json": "d114c99889ad63059a2ca5b2c3ebefac3ddf64ab23b04302f42230b08a6ffc8b",
+    "series_approximants_receipt.json": "a709619fb5a9559d8ae80195cad03539694bcce9bdfc9c31419e5b6660b88eee",
+    "shifted_units_receipt.json": "be89f142b9d2cdfda87224b0d3435999877572135d9b0a19f158ca043a77b3ea",
+    "verify_series_approximants.py": "366711fa9c2bf43dfc681e3a14517c54ad014074202473d85f9156f64772cbb3",
+    "verify_shifted_units.py": "d0d1f181b7c84d1dfefa0df02a6c45dfe8185b31b1b08c09579847ebc3188b84"
+  }
+}

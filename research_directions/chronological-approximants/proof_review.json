@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "date": "2026-12-07",
+  "base_commit": "60e11ff3c384222774d65bd69008c41762bb7b33",
+  "review_type": "Independent assistant ordinary mathematical reviews and exact finite controls; not external peer review or formal verification.",
+  "established_claims": [
+    "all_fixed_two_variable_forms_barrier_at_three_places",
+    "periodic_center_reduced_denominator_precision_and_product",
+    "fixed_prime_escape_at_shifted_exit_endpoints",
+    "positive_nontrivial_center_prime_escape_at_all_transitions",
+    "unit_equation_simplification_for_wave_minimum_prime_sets",
+    "pade_specialization_counterexample_and_explicit_bounds"
+  ],
+  "open_claims": [
+    "algebraicity_or_transcendence_of_actual_real_limit",
+    "useful_reduced_height_error_product_bound_for_actual_words",
+    "nonrepeating_positive_orbit_nonexistence",
+    "additional_positive_cycle_exclusion",
+    "universal_Collatz_convergence"
+  ],
+  "historical_formal_artifacts_replayed": false,
+  "new_Lean_declarations": 0,
+  "literature_priority_established": false
+}

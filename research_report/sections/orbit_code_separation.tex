@@ -1,0 +1,238 @@
+% Separate-direction main fragment for research/orbit-code-separation.
+% Bibliography keys: garciatal1999, rstationjoint2026.
+% Full elementary sparsity proof: orbit_sparsity_proof.tex.
+
+\subsection{Uniform orbit sparsity and correction products}
+\label{orbit:subsection}
+
+Uniform sparsity of Collatz orbit sets has classical published
+background.  Equation~(6) and Corollary~1 of
+\citet{garciatal1999} imply a uniform power times logarithm
+bound for the number of points of any infinite orbit in a
+translated interval.  Their proof uses a theorem of Heppner.
+The following elementary specialization gives convenient
+explicit constants and also covers finite and eventually
+periodic orbit sets.  It is a self-contained reconstruction
+of the sparsity phenomenon, with no priority claim.
+
+\begin{theorem}[Uniform sparsity of one orbit set]
+\label{orbit:sparsity}
+Let $\mathcal O$ be a subset of the distinct values in one
+positive forward orbit of the shortcut map $C$.  Put
+\[
+ \theta=\frac{39}{40},\qquad
+ C_{\rm orb}=\frac{6}{1-3^{3/5}/2^{39/40}}+3.
+\]
+For every real $b\ge0$ and $M\ge1$,
+\begin{equation}
+ \#\bigl(\mathcal O\cap[b,b+M)\bigr)
+ \le C_{\rm orb}M^\theta.
+ \label{orbit:interval-bound}
+\end{equation}
+The constant is independent of the orbit and the interval's
+location.  No assertion about random actual parities is used.
+\end{theorem}
+
+The elementary proof is given in
+Subsection~\ref{orbit:sparsity-proof}.  It separates words with
+at most $3/5$ odd inputs from the remaining words.  Equal odd
+counts give one common endpoint interval, while the remaining
+parity classes have an exponentially small count.  A union of
+arbitrarily many unrelated orbit sets is not covered.
+
+\begin{corollary}[Uniform reciprocal tails]
+\label{orbit:reciprocal}
+Set
+\[
+ B_{\rm orb}=\frac{C_{\rm orb}}{3(1-2^{-1/40})}.
+\]
+For every $N\ge1$ and every orbit set in
+Theorem~\ref{orbit:sparsity},
+\begin{equation}
+ \sum_{\substack{x\in\mathcal O\ {
+m odd}\\x\ge N}}
+       \log\left(1+\frac1{3x}\right)
+ \le B_{\rm orb}N^{-1/40}.
+ \label{orbit:reciprocal-bound}
+\end{equation}
+\end{corollary}
+\begin{proof}
+The shell $[2^jN,2^{j+1}N)$ contains at most
+$C_{\rm orb}(2^jN)^{39/40}$ points, each contributing at most
+$1/(3\cdot2^jN)$.  Sum this geometric series over $j\ge0$.
+\end{proof}
+
+For an actual forward segment with shortcut length $T$ and
+$m$ odd inputs, all distinct and at least $N$, this gives
+\begin{equation}
+ \frac{C^T(x_0)}{x_0}
+ \le\frac{3^m}{2^T}
+ \exp\!\left(\min\left\{\frac{m}{3N},
+                 B_{\rm orb}N^{-1/40}\right\}\right).
+ \label{orbit:forward-product}
+\end{equation}
+Indeed the exact correction product is over those odd inputs.
+Repeated visits cannot be counted only once.  Under no descent
+below $N$, the resulting necessary condition is
+\[
+ T-\kappa m\le\log_2(x_0/N)
+ +\frac{\min\{m/(3N),B_{\rm orb}N^{-1/40}\}}{\log2}.
+\]
+This supplies a bound independent of the time horizon before
+the first repetition.  At the current horizons
+$m=O(\log N)$, the older $m/N$ correction is smaller.
+Neither bound forces the actual division count to cross its
+required threshold.
+
+\subsection{The real and ternary values of an outer code}
+\label{orbit:outer-codes}
+
+Section~9 of \citet{rstationjoint2026} states a separation
+theorem for integer-valued inverse codes.  The proof below
+reconstructs it using Corollary~\ref{orbit:reciprocal}; no
+canonical trace or inverse probability law is imported.
+The order of composition is essential.
+
+For a sequence $e=(e_1,e_2,\ldots)$ of positive integers, put
+\[
+ d_j=e_1+\cdots+e_j,\qquad
+ A_j=\frac{3^j}{2^{d_j}},\qquad
+ R_j=\sum_{i=1}^j\frac{3^{i-1}}{2^{d_i}},
+ \qquad f_e(x)=\frac{3x+1}{2^e}.
+\]
+Then
+\begin{equation}
+ f_{e_1}\circ\cdots\circ f_{e_j}(x)=A_jx+R_j.
+ \label{orbit:outer-order}
+\end{equation}
+The first listed map is outermost, in the opposite order from
+chronological forward application.  The series always has a
+$3$-adic limit $Z(e)$, since its $i$th term has valuation
+$i-1$.  Its increasing real partial sums have a possibly
+infinite limit $R(e)$.
+
+\begin{lemma}[Integer roots give exact inverse paths]
+\label{orbit:integer-path}
+If $Z(e)=a$ for a positive odd integer $a$, then
+\[
+ x_0=a,\qquad x_j=\frac{a-R_j}{A_j}
+\]
+are positive odd integers not divisible by three, and
+\begin{equation}
+ x_j=\frac{2^{e_j}x_{j-1}-1}{3},\qquad
+ U(x_j)=x_{j-1},\qquad a=R_j+A_jx_j.
+ \label{orbit:inverse-path}
+\end{equation}
+Here $U$ is the Syracuse map.  Consequently $R(e)$ is finite
+and at most $a$.
+\end{lemma}
+\begin{proof}
+The ternary tail gives $a-R_j\in3^j\mathbb Z_3$.
+Multiplication by $2^{d_j}$ clears all dyadic denominators,
+so $x_j$ has denominator dividing $3^j$.  Its ternary
+integrality therefore makes it an ordinary integer.
+The displayed recurrence proves positivity and oddness
+inductively.  Also $x_j$ is the ternary value of the shifted
+code $(e_{j+1},e_{j+2},\ldots)$, hence is a ternary unit.
+Finally $3x_j+1=2^{e_j}x_{j-1}$ and the oddness of
+$x_{j-1}$ give the exact valuation $e_j$.
+The last identity in \eqref{orbit:inverse-path} bounds the
+increasing real partial sums strictly below $a$.
+\end{proof}
+
+\begin{theorem}[Uniform integer-code gap away from a cycle]
+\label{orbit:integer-gap}
+Suppose $Z(e)=a$ is a positive odd integer which is not itself
+periodic under $U$.  Then
+\begin{equation}
+ R(e)\le\bigl(1-e^{-B_{\rm orb}}\bigr)a.
+ \label{orbit:integer-gap-bound}
+\end{equation}
+The same constant works for every such integer root and code.
+An integer which eventually reaches a cycle but is not on it
+is included in this statement.
+\end{theorem}
+\begin{proof}
+Multiplying \eqref{orbit:inverse-path} gives
+\begin{equation}
+ \frac{a-R_j}{a}=
+ \frac{A_jx_j}{a}=
+ \prod_{i=1}^j\left(1+\frac1{3x_i}\right)^{-1}.
+ \label{orbit:inverse-product}
+\end{equation}
+The inverse states cannot repeat: a repeated state would lie
+on a cycle and its forward image $a$ would lie on the same
+cycle.  Each finite list $x_j,x_{j-1},\ldots,x_1$ consists
+of distinct values in one forward orbit, the orbit starting
+at $x_j$.  Corollary~\ref{orbit:reciprocal}, with $N=1$,
+bounds the logarithm of the reciprocal product by
+$B_{\rm orb}$, uniformly in $j$.  Thus
+$a-R_j\ge ae^{-B_{\rm orb}}$.  Take the real limit.
+It is unnecessary for the whole infinite inverse path to be
+contained in one forward orbit.
+\end{proof}
+
+\begin{theorem}[Exact positive odd integer diagonal]
+\label{orbit:integer-diagonal}
+For a positive odd integer $a$, the equality
+$R(e)=Z(e)=a$ holds exactly when $a$ is on a positive
+Syracuse cycle and $e$ follows that cycle backwards, using
+each predecessor's exact forward valuation.
+\end{theorem}
+\begin{proof}
+The preceding theorem excludes nonperiodic roots.  On a
+cycle $\mathcal C$, each point has a unique predecessor
+within $\mathcal C$.  If the inverse path never leaves it,
+each circuit multiplies the residual product in
+\eqref{orbit:inverse-product} by
+\[
+ \rho=\prod_{x\in\mathcal C}\frac{3x}{3x+1}\in(0,1).
+\]
+Thus $R_j\to a$.  Conversely, the reversed cycle code has
+$a=R_j+A_jx_j$ with bounded $x_j$; the residual tends to
+zero both in the real metric and in the ternary metric.
+
+If the inverse path first leaves the cycle at a finite index,
+it can never return: every forward image of a cycle point
+stays on that cycle.  Its later states cannot repeat either.
+The finite initial part contributes some finite logarithmic
+sum $B_{\rm prefix}$, and every later finite part contributes
+at most $B_{\rm orb}$.  Formula~\eqref{orbit:inverse-product}
+then gives the strictly positive residual bound
+$a-R_j\ge ae^{-B_{\rm prefix}-B_{\rm orb}}$.
+This excludes diagonal equality after an exit.
+\end{proof}
+
+There is no uniform positive gap over exiting codes at a
+periodic root.  Every odd ternary unit has arbitrarily large
+odd ternary-unit predecessors: choose $e$ with
+$2^ex\equiv4$ or $7\pmod9$ and use $(2^ex-1)/3$.
+Hence one may take arbitrarily many cycle circuits before an
+exit and continue indefinitely.  The eventual gap is at most
+the residual after those circuits and tends to zero.
+The theorem characterizes diagonal codes without excluding
+any additional positive cycles.
+
+\begin{example}[Forward order does not give the root]
+\label{orbit:five}
+The actual chronological Syracuse valuations of $5$ are
+$(4,2,2,\ldots)$.  Using this same list as an outer code gives
+\[
+ R=Z=\frac1{16}+
+       \frac{3/64}{1-3/4}=\frac14,
+\]
+both over the reals and over $\mathbb Q_3$.
+It does not give the source $5$.
+\end{example}
+
+Reversing a finite actual segment does give an inverse prefix,
+but its root is the terminal value $y_n$:
+\[
+ y_n=F_n+\frac{3^n}{2^{S_n}}y_0.
+\]
+That root changes with $n$.  The integer-code theorem therefore
+does not identify the actual forward word of a prescribed
+source with an integer-rooted infinite outer code.  Its
+deterministic forward consequence remains the correction
+bound \eqref{orbit:forward-product}, with the division count
+still to be controlled.

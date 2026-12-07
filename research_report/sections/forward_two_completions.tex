@@ -1,0 +1,189 @@
+% Main integration fragment for research/orbit-code-separation.
+% Dependencies: orbit:reciprocal, orbit:reciprocal-bound,
+% bgdyadic:inverse-series. Bibliography: garciatal1999, bernstein1996.
+
+\subsection{A chronological forward series in two completions}
+\label{forward:two-completions}
+
+The outer codes above run backwards from a fixed root.  A
+different series follows the chronological valuations of an
+actual forward orbit.  Its dyadic value is the classical
+Bernstein inverse series \eqref{bgdyadic:inverse-series}
+\citep{bernstein1996}.  For a nonrepeating positive orbit,
+classical orbit sparsity \citep{garciatal1999} also implies
+real convergence.  We give the deduction using the explicit
+constant $B_{\rm orb}$ from Corollary~\ref{orbit:reciprocal}.
+
+Let $y_0,y_1,\ldots$ be a nonrepeating orbit of positive odd
+integers under $U$, and set
+\[
+ a_i=v_2(3y_{i-1}+1),\qquad
+ S_n=\sum_{i=1}^na_i,\quad S_0=0,
+\]
+\[
+ P_n=\prod_{i=0}^{n-1}\left(1+\frac1{3y_i}\right),
+ \qquad
+ Q_n=\sum_{i=1}^n\frac{2^{S_{i-1}}}{3^i}.
+\]
+The term ``nonrepeating'' excludes an eventually periodic
+orbit, even when its starting point is not itself periodic.
+
+\begin{proposition}[Real convergence and an exact dyadic error]
+\label{forward:real-limit}
+The real limits $P_\infty$ and $\alpha=\lim_nQ_n$ exist,
+with
+\[
+ 1<P_\infty\le e^{B_{\rm orb}},\qquad
+ 0<\alpha=y_0(P_\infty-1)<\infty.
+\]
+At every finite depth,
+\begin{equation}
+ \frac{2^{S_n}}{3^n}y_n
+ =y_0P_n=y_0+Q_n,
+ \qquad |Q_n+y_0|_2=2^{-S_n}.
+ \label{forward:finite-identity}
+\end{equation}
+Thus $Q_n\to\alpha>0$ in $\mathbb R$ and
+$Q_n\to-y_0$ in $\mathbb Q_2$.  If
+$M_n=\min_{i\ge n}y_i$, then $M_n\to\infty$ and
+\begin{align}
+ 0<\log(P_\infty/P_n)
+ &\le B_{\rm orb}M_n^{-1/40},\notag\\
+ 0<\alpha-Q_n
+ &\le y_0P_\infty B_{\rm orb}M_n^{-1/40}.
+ \label{forward:future-minimum}
+\end{align}
+\end{proposition}
+\begin{proof}
+Multiplying the Syracuse ratios gives the first equality in
+\eqref{forward:finite-identity}.  Alternatively, multiply the
+$i$th recurrence by $2^{S_i}/3^i$ and telescope to obtain
+the second.  The odd inputs are distinct, so
+\eqref{orbit:reciprocal-bound} bounds the sum of all their
+logarithmic correction factors by $B_{\rm orb}$.  The
+increasing product therefore has the asserted finite limit.
+Oddness of $y_n$ gives the exact dyadic error.
+
+Each bounded set contains only finitely many distinct
+positive integers, so $y_n\to\infty$ and $M_n\to\infty$.
+Apply \eqref{orbit:reciprocal-bound} to the future orbit
+tail to obtain the first inequality in
+\eqref{forward:future-minimum}.  The second follows from
+\[
+ \alpha-Q_n=y_0P_\infty(1-P_n/P_\infty)
+ \le y_0P_\infty\log(P_\infty/P_n).
+\]
+\end{proof}
+
+In particular,
+\[
+ \frac{2^{S_n}}{3^n}\longrightarrow0,\qquad
+ S_n-\kappa n=\log_2\frac{y_0P_n}{y_n}
+ \longrightarrow-\infty.
+\]
+This is a necessary coefficient pattern of a hypothetical
+nonrepeating positive orbit, not a contradiction.  Nor does
+\eqref{forward:future-minimum} provide a known rate in $n$:
+its parameter is the minimum of an unknown future tail.
+Convergence of one rational sequence to different values in
+different completions is consistent.
+
+\begin{proposition}[An exact reformulation of a nonrepeating orbit]
+\label{forward:converse}
+There is an infinite nonrepeating positive odd orbit if and
+only if there is a sequence of positive integers $a_i$ such
+that the series
+\begin{equation}
+ \sum_{i\ge1}\frac{2^{S_{i-1}}}{3^i},
+ \qquad S_j=a_1+\cdots+a_j,
+ \label{forward:series}
+\end{equation}
+has a negative odd integer value $-y_0$ in $\mathbb Q_2$
+and a finite value in $\mathbb R$.
+\end{proposition}
+\begin{proof}
+The forward implication is Proposition~\ref{forward:real-limit}.
+Conversely, the dyadic series always converges because
+$S_i\ge i$.  Its tail after $n$ has exact valuation $S_n$:
+the first omitted term has that valuation, and every later
+term has a strictly larger valuation.  Clearing the ternary
+denominator of the finite sum shows that
+\[
+ y_n=\frac{3^n}{2^{S_n}}(y_0+Q_n)
+\]
+is an ordinary odd integer.  It is positive in the real
+metric.  The finite sums give
+$2^{a_{n+1}}y_{n+1}=3y_n+1$, so these are the actual
+Syracuse valuations of $y_0$.
+If the orbit repeated, each circuit of its eventual positive
+cycle would multiply $P_n$ by a fixed factor greater than
+one.  Then \eqref{forward:finite-identity} would make $Q_n$
+diverge in $\mathbb R$, contradicting the finite real sum.
+\end{proof}
+
+This isolates the divergent-orbit part of the conjecture;
+additional positive cycles are a separate obstruction.
+The reformulation supplies no test deciding whether such a
+code exists for a prescribed source.
+
+\begin{proposition}[Positivity prevents the direct small-product test]
+\label{forward:approximation-barrier}
+Under Proposition~\ref{forward:real-limit}, for every $n\ge1$,
+\begin{equation}
+ (\alpha-Q_n)|Q_n+y_0|_2\ge3^{-n-1}.
+ \label{forward:error-product}
+\end{equation}
+The reduced denominator of $Q_n$ is exactly $3^n$.
+Consequently, for the ordinary rational height $H(Q_n)$,
+\[
+ (\alpha-Q_n)|Q_n+y_0|_2\ge\frac1{3H(Q_n)},
+ \qquad
+ (\alpha-Q_n)|Q_n+y_0|_2|Q_n+y_0|_3\ge\frac13.
+\]
+\end{proposition}
+\begin{proof}
+The first omitted positive real summand gives
+$\alpha-Q_n\ge2^{S_n}/3^{n+1}$.  Multiply by the exact
+dyadic error in \eqref{forward:finite-identity}.
+Write $Q_n=B_n/3^n$, where
+\[
+ B_n=\sum_{i=1}^n3^{n-i}2^{S_{i-1}}.
+\]
+Only the last summand is nonzero modulo three, so $3\nmid B_n$.
+Thus the denominator is reduced,
+$H(Q_n)=\max\{B_n,3^n\}\ge3^n$, and
+$|Q_n+y_0|_3=3^n$.  These identities prove the remaining
+bounds.  Also $H(Q_n)$ is comparable to $3^n$, since $Q_n$
+has a finite positive real limit.
+\end{proof}
+
+The obstruction can be expressed in the usual language of
+linear forms without invoking an approximation theorem.
+Put $q=3^n$ and $B=B_n$.  Consider the two forms at each
+of the three places:
+\[
+ \begin{array}{c|c}
+ \text{place}&\text{forms evaluated at }(B,q)\\\hline
+ \infty&(B-\alpha q,\ q)\\
+ 2&(B+y_0q,\ q)\\
+ 3&(B,\ q).
+ \end{array}
+\]
+Their six absolute values have product exactly
+\begin{equation}
+ q(\alpha-Q_n)2^{-S_n}\ge\frac13.
+ \label{forward:six-forms}
+\end{equation}
+At the primitive vector $(B,q)$, the local maximum norms are
+$H=\max\{B,q\}$, $1$, and $1$.  Dividing each form by its
+local maximum therefore gives a normalized product at least
+$1/(3H^2)$, which cannot be at most $H^{-2-\varepsilon}$
+eventually for any fixed $\varepsilon>0$.
+These particular forms cannot satisfy the corresponding small-product
+hypothesis, even if one independently proves that $\alpha$
+is algebraic.  At present its algebraicity is itself unknown.
+The conclusion concerns these raw partial sums and these
+forms; it does not exclude different approximants, other
+forms, or arithmetic information tied to the prescribed
+source.  Such additional structure is needed beyond the
+two-completion convergence alone.

@@ -8,7 +8,9 @@ continuation in PR #11. The current source-height work starts from main at
 
 The source-height and orbit-code continuations are separate, stacked branches.
 Merge source height first; orbit-code separation then adds the literature
-reconstruction and its distinct forward/inverse interface.
+reconstruction, chronological real/dyadic equivalence and its approximation
+barrier. The latter branch starts from the source-height report commit
+`a4a0c1ea9ccebd1fc66b1132eead3e958451e510`.
 
 | Branch | Entry point | Next decisive result |
 |---|---|---|
@@ -17,9 +19,8 @@ reconstruction and its distinct forward/inverse interface.
 | [research/structured-parity-approximation](https://github.com/vkuncak/collatz/tree/research/structured-parity-approximation) | research_directions/structured-parity-approximation/README.md | An approximation certificate covering arbitrary bad prefixes, or a proved actual finite-complexity premise. |
 | [research/first-passage-offsets](https://github.com/vkuncak/collatz/tree/research/first-passage-offsets) | research_directions/first-passage-offsets/README.md | A source-dependent bound on a bad event under exact dyadic admissibility, using drift-preserving offset estimates where applicable. |
 | [research/source-conditioned-offsets](https://github.com/vkuncak/collatz/tree/research/source-conditioned-offsets) | research_directions/source-conditioned-offsets/README.md | An exact arithmetic incompatibility or a source-dependent count bound fine enough to exclude one bad residual word; the partial-source laws and ordinary-source estimates are established. |
-
 | [research/source-height-gap](https://github.com/vkuncak/collatz/tree/research/source-height-gap) | research_directions/source-height-gap/README.md | Exclude the exact height-selected bad word, or the finite terminal-carry window under actual no-descent guards; positive linear-slack Fourier extension remains an auxiliary open input. |
-| [research/orbit-code-separation](https://github.com/vkuncak/collatz/tree/research/orbit-code-separation) | Separate continuation after source height | Translate the checked orbit-sparsity and integer-code separation facts into a forward source-specific statement with all moving-root dependencies retained. |
+| [research/orbit-code-separation](https://github.com/vkuncak/collatz/tree/research/orbit-code-separation) | research_directions/orbit-code-separation/README.md | Add source arithmetic to the exact chronological real/dyadic formulation, or prove the forward and moving-root transfer needed by inverse-code laws; the natural six-form test is obstructed. |
 
 ## Shared foundation
 

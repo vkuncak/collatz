@@ -1,3 +1,46 @@
+# Review: orbit sparsity, integer codes, and chronological series
+
+Date: 7 December 2026. Branch: research/orbit-code-separation.
+Base: source-height continuation at
+`a4a0c1ea9ccebd1fc66b1132eead3e958451e510`.
+Supporting source commit: `a3eb2400f17301c3f196ad8accb87434492f5255`.
+
+The new chapter gives expository context for rational affine maps across
+completions, with the elementary random multiplier calculation and precise
+scope of Brofferio's background theorem. It reconstructs classical uniform
+orbit sparsity from finite parity coding, with explicit constants, and
+attributes the published Garcia--Tal antecedent. The complete primary paper
+was inspected; its separate Heppner input is not needed by the supplied proof.
+
+The reciprocal orbit bound supports the integer outer-code gap and exact
+cycle-diagonal characterization stated in paper 19. Composition order,
+periodic roots, delayed exits, and distinctness restrictions are retained.
+A separate chronological series combines the existing Bernstein identity
+with real convergence under nonrepetition. Its converse is exact. Positivity
+gives a lower bound for the direct real/dyadic error product and for all six
+specified linear forms, including the correctly normalized height version.
+This prevents that particular small-product argument, not all rational
+approximation approaches.
+
+Independent assistant reviews checked the notes, TeX and classical source
+scope. The root read the derivations and executed the production exact
+driver: 55,459 controls passed. Finite-tail checks use Q_33, never an assumed
+infinite real limit. The additional background fragment received a reciprocal
+review. The component records distinguish ordinary mathematical review from
+external peer review and formal verification.
+
+All 483 earlier frozen research-source hashes and the 200 earlier labeled
+theorem, lemma, proposition, corollary and definition blocks are preserved.
+The 188 historical formal artifact hashes and 464 audited declarations
+retain their original scope; no historical Lean replay is claimed.
+No divergent-orbit exclusion, additional-cycle exclusion, uniform residual
+descent, new verification interval, or priority claim is made. The report's
+final main subsection gives the next concrete arithmetic milestones.
+The actual build, reference audit and visual inspection are recorded in
+report_validation.json.
+
+---
+
 # Review: source height, target debt, and real/Fourier boundaries
 
 Date: 7 December 2026. Base: main after merged PR #11,

@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "date": "2026-12-07",
+  "baseline_report": "e052e090202fe574bff31b10838dfa46971a454c",
+  "ordered_predecessor": "8070cca",
+  "scope": "Shared exact benchmark, source-aware approximation obstruction, prescribed-cell modular saturation, and twelve finite actual-prefix exclusion certificates; updated source-selection objectives.",
+  "production_receipts": {
+    "interior_blocks_receipt.json": {
+      "driver": "check_interior_blocks.py",
+      "driver_sha256": "e06e882f2a43f0e3f4de2f68ecaeecc21d75dee419df27ae5205d3ded1c85530",
+      "sha256": "29ca0f95c026934984d2f53e231e67fe2a807530d4f16c2c2da3e932a950d7b0",
+      "total_checks": 94662
+    },
+    "cell_precision_receipt.json": {
+      "driver": "verify_cell_precision.py",
+      "driver_sha256": "4e968eeb5696073767dc905ed78298c533d5aac0b0605dbc67c765a314ef92ea",
+      "sha256": "40f96d924037c24c471cb335572fe22af62212f49b78f574b768538f545e670e",
+      "total_checks": 34401
+    },
+    "shared_benchmark_comparison.json": {
+      "driver": "compare_shared_benchmark.py",
+      "driver_sha256": "1da9699793c6f5c839ebb33b6ad568056a0c5c18e20922cb410f0207ddf19e2f",
+      "sha256": "33333968b426608a757332a4c63baab574b6789b6d5150572242231c9a99b9e4",
+      "total_checks": 402
+    },
+    "cell_precision_independent_review.json": {
+      "driver": "review_cell_precision.py",
+      "driver_sha256": "ed759565d6ab13481248f18aa556adbaeef725009e6745f98feeef809d733335",
+      "sha256": "0885439c8498c6768c6266101b47491ceecb9164c04e3d403e9684f4864df1c8",
+      "total_checks": 40327
+    },
+    "block_comparison_receipt.json": {
+      "driver": "check_block_receipt.py",
+      "driver_sha256": "9f9a3c461713d2515bf0c8adffbb97acca0ba41150f39f2625183ac4e6ff8aa3",
+      "sha256": "7cc513c44f76aa433053027fbfc22735bae1365a99945cfad965f342353c34cd",
+      "total_checks": 92535
+    },
+    "../approximation-benchmark/benchmark_receipt.json": {
+      "driver": "../approximation-benchmark/build_benchmark.py",
+      "driver_sha256": "c23ed5eb417a8aece94fe98f9dd6445aa5b2c338d6693fdda7aca0a9806ff3c5",
+      "sha256": "346f61c245b9917c820ddfb091d193cc33e208a0796ef3b72b48e6e2dbf7b855",
+      "total_checks": 5599
+    },
+    "../approximation-benchmark/control_receipt.json": {
+      "driver": "../approximation-benchmark/check_controls.py",
+      "driver_sha256": "3d668ff5fcae10009647ef3e8de972ddde27117ec58b7f5e25d0a4d41c32e000",
+      "sha256": "241e6ece3a4986b8227449c6d85f4ef5fc6b53455391cec31fccfc33637c7af3",
+      "total_checks": 11490
+    },
+    "../approximation-benchmark/benchmark_comparison_receipt.json": {
+      "driver": "../approximation-benchmark/compare_benchmark.py",
+      "driver_sha256": "b5c3e0b2cd932c588dd31fd7d162d32aea4c55fcd3159868917c4822f40b355f",
+      "sha256": "7f5a048845168b2a9a1c9b50aa4ccb03823622c1357dba3ac32ad102fbff7a6f",
+      "total_checks": 6930
+    },
+    "../approximation-height-diagnostics/approximation_changes_receipt.json": {
+      "driver": "../approximation-height-diagnostics/verify_approximation_changes.py",
+      "driver_sha256": "46e7bd081cf9b2ba1945e055c694c2dd29eab9aa6ae8875c4721b6996421d5c2",
+      "sha256": "3738dce4f6efee686e924466a22c1954f935d95bbaad74dd3fcfb5f7c2d35528",
+      "total_checks": 340660
+    }
+  },
+  "review_artifacts_sha256": {
+    "ROOT_REVIEW.md": "6f48d38107bda054f1a2e0b22eb217f90dc06323cc9b6418747e27e56337834b",
+    "BLOCK_THEOREM_REVIEW.md": "cffc4358a0eac284c0d3d605396da63124fc3ab713ad08db9dbf495f27f18c48",
+    "CELL_PRECISION_REVIEW.md": "83beac6fb2b7ff5618d988d10a41eff7ed21782370c2ec237f23fd3bd5af8f7b"
+  },
+  "inherited_approximation_review": "../approximation-height-diagnostics/proof_review.json",
+  "root_replayed_after_integration": [
+    "check_interior_blocks.py",
+    "verify_cell_precision.py",
+    "check_block_receipt.py",
+    "../approximation-height-diagnostics/verify_approximation_changes.py",
+    "../approximation-benchmark/compare_benchmark.py"
+  ],
+  "counts_are_overlapping_assertions_not_distinct_inputs": true,
+  "historical_Lean_replay_performed": false,
+  "external_peer_review_claimed": false,
+  "new_Lean_declarations": 0,
+  "claims": {
+    "same_prescribed_carry_cell_formal_saturation": true,
+    "explicit_linearly_growing_auxiliary_modulus_budget": true,
+    "certified_infinite_residual_parameter_class": true,
+    "twelve_finite_first_odd_prefix_exclusions_for_declared_test": true,
+    "formal_witnesses_asserted_full_source_compatible": false,
+    "uniform_source_precision_cost_proved": false,
+    "uniform_residual_descent_proved": false,
+    "universal_Collatz_coverage_proved": false
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "status": "rejected",
+  "r": 4,
+  "n": 346,
+  "s": 639,
+  "p": 16,
+  "J": 73,
+  "depth_limit": 9,
+  "known_prefix_valuations": [
+    4,
+    3,
+    3,
+    1,
+    4,
+    4,
+    5,
+    3,
+    3,
+    2,
+    2,
+    6,
+    5,
+    2,
+    3,
+    1
+  ],
+  "source": "41476018459686942716312886954895524528467134183545302398730595465039785643077",
+  "known_prefix_endpoint": "792879803956922289055288197024718867445250439937537400333938596274057",
+  "terminal_candidate": "22058905633630625559373681329974072510627341517879",
+  "required_middle_numerator": "148017257364883393252414445933162794557666307364281788832470353912157016593334117897551289234110341659267731167529696874915046003323463582710660283789723266664850221134810920761231",
+  "counts": {
+    "nodes": 9,
+    "ternary_reject": 3,
+    "last_interval_reject": 1
+  },
+  "complete_rejection_tree": [
+    {
+      "reverse_valuations": [],
+      "m": 330,
+      "u": 588,
+      "reason": "branch",
+      "w_start": 583,
+      "w_stop_exclusive": 588,
+      "w_step": 2
+    },
+    {
+      "reverse_valuations": [
+        1
+      ],
+      "m": 329,
+      "u": 587,
+      "reason": "remaining_endpoint_divisible_by_three"
+    },
+    {
+      "reverse_valuations": [
+        3
+      ],
+      "m": 329,
+      "u": 585,
+      "reason": "branch",
+      "w_start": 581,
+      "w_stop_exclusive": 585,
+      "w_step": 2
+    },
+    {
+      "reverse_valuations": [
+        3,
+        2
+      ],
+      "m": 328,
+      "u": 583,
+      "reason": "branch",
+      "w_start": 581,
+      "w_stop_exclusive": 583,
+      "w_step": 2
+    },
+    {
+      "reverse_valuations": [
+        3,
+        2,
+        2
+      ],
+      "m": 327,
+      "u": 581,
+      "reason": "remaining_endpoint_divisible_by_three"
+    },
+    {
+      "reverse_valuations": [
+        3,
+        4
+      ],
+      "m": 328,
+      "u": 581,
+      "reason": "branch",
+      "w_start": 580,
+      "w_stop_exclusive": 581,
+      "w_step": 2
+    },
+    {
+      "reverse_valuations": [
+        3,
+        4,
+        1
+      ],
+      "m": 327,
+      "u": 580,
+      "reason": "empty_last_sum_interval"
+    },
+    {
+      "reverse_valuations": [
+        5
+      ],
+      "m": 329,
+      "u": 583,
+      "reason": "branch",
+      "w_start": 582,
+      "w_stop_exclusive": 583,
+      "w_step": 2
+    },
+    {
+      "reverse_valuations": [
+        5,
+        1
+      ],
+      "m": 328,
+      "u": 582,
+      "reason": "remaining_endpoint_divisible_by_three"
+    }
+  ]
+}

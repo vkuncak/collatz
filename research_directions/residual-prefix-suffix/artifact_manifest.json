@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "component": "residual-prefix-suffix",
+  "scope": "Integrity of reviewed sources and exact finite receipts; hashes are not mathematical proofs.",
+  "files_sha256": {
+    "PARAMETER_PATH_CROSS_REVIEW.md": "13a52ee49d59472550ffa4658fccf595d92bee6271cd083f78e7aabfaade81ac",
+    "PREFIX_SUFFIX_BRIDGES.md": "247d002b5da1d905275cd8ec68cdd98ea97a1bde9240f48bc0c0fdc2bb1d46a5",
+    "README.md": "9e4b6729acc13976f6191497b2235d0dea15cbcf5aece231a573794f202a6038",
+    "SLACK_PROFILE_CROSS_REVIEW.md": "0737b750786417a6bafba85c49d24bc9552db567763cdf7138a67b4183d2ad1b",
+    "parameter_path_cross_review_receipt.json": "0437e01268885e0fa62e317d38036570d48b6a5e2f3c0ae73a29be2cd443be5c",
+    "prefix_suffix_frontier.tex": "696b781de78374154b3f7db324a19338c72b6c25e5b8f42cda1f3d1f3fff91f2",
+    "prefix_suffix_receipt.json": "5c7a2faea79f297de6911b9764e5c83384d7d326ba9901631206db01cb93f7c6",
+    "r4_J71_bridge_witness.json": "85f39bea2e6f0755a81e398f8e36313d6924470ecce8f3dbb351a16548ba38a5",
+    "r4_J73_rejection_certificate.json": "482fd69f1f1d6f9cc0e5bb76dc85fabfdff52155aed4112c8831a3fbad11ef7c",
+    "verify_parameter_path_review.py": "21ba022d06b369d70455c2ecc825ad81b2b8dc79293894006a8e84e5d4f3ac9b",
+    "verify_prefix_suffix.py": "697e477eb0cbfa28b08ab3a5790c8d391657ec72d44b3b46e8a46dbbbf0980ee"
+  }
+}

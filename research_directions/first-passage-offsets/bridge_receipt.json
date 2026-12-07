@@ -1,0 +1,21 @@
+{
+  "scope": "finite exact controls; uniform statements have written proofs",
+  "cyclic_bridge": {
+    "parameter_cases": 24,
+    "words": 13870
+  },
+  "buffered_passage": {
+    "n": 10,
+    "total": 19,
+    "bridge_words": 9724
+  },
+  "nonvacuous_buffer_controls": 1000,
+  "inverse_offset_injectivity": 2046,
+  "generic_no_descent_prefixes": 126,
+  "full_passage_breaks_pair_measurability": {
+    "(1, 3)": 2,
+    "(2, 2)": 1,
+    "(3, 1)": 1
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "scope": "Exact finite controls for self-contained all-parameter written proofs; numerical Fourier averages are illustrative only.",
+  "proof_sha256": "58c0c4f881e3360bfca8f8a2c6f81579c0af564fca659f6d4a3346611747df7e",
+  "moment_controls": {
+    "weak_compositions": 1715,
+    "exact_moment_equalities_or_bounds": 1155
+  },
+  "modular_and_tv_controls": {
+    "exact_modular_offset_checks": 461,
+    "exact_tv_lower_bound_checks": 135,
+    "positive_support_lower_bounds": 69
+  },
+  "entropy_controls": {
+    "rho": "16777216/20503125",
+    "exact_entropy_parameter_cases": 100,
+    "mean_above_drift_threshold": "2^8 > 3^5",
+    "entropy_below_log3": "8^8 < 5^5*3^8"
+  },
+  "low_mean_controls": [
+    {
+      "m": 1,
+      "s": 1,
+      "compositions": 1,
+      "mean_inverse_offset": 0.3333333333333333,
+      "mean_excess_over_lower_endpoint": 0.0,
+      "illustrative_fourier_real": -0.4999999999999998,
+      "illustrative_fourier_imag": 0.8660254037844387,
+      "illustrative_fourier_magnitude": 1.0
+    },
+    {
+      "m": 10,
+      "s": 10,
+      "compositions": 1,
+      "mean_inverse_offset": 0.9826584700841674,
+      "mean_excess_over_lower_endpoint": 0.0,
+      "illustrative_fourier_real": 0.9940697248384625,
+      "illustrative_fourier_imag": -0.108744573012098,
+      "illustrative_fourier_magnitude": 1.0
+    },
+    {
+      "m": 20,
+      "s": 21,
+      "compositions": 20,
+      "mean_inverse_offset": 1.0993684698143744,
+      "mean_excess_over_lower_endpoint": 0.09966919847419611,
+      "illustrative_fourier_real": 0.7009463535874764,
+      "illustrative_fourier_imag": 0.18375758348731497,
+      "illustrative_fourier_magnitude": 0.7246327622297222
+    },
+    {
+      "m": 40,
+      "s": 42,
+      "compositions": 820,
+      "mean_inverse_offset": 1.1073166928911193,
+      "mean_excess_over_lower_endpoint": 0.10731678332884619,
+      "illustrative_fourier_real": 0.7128846098881476,
+      "illustrative_fourier_imag": 0.15768701536609553,
+      "illustrative_fourier_magnitude": 0.7301161974853342
+    },
+    {
+      "m": 60,
+      "s": 63,
+      "compositions": 37820,
+      "mean_inverse_offset": 1.1103120040017467,
+      "mean_excess_over_lower_endpoint": 0.110312004028944,
+      "illustrative_fourier_real": 0.7174464472073794,
+      "illustrative_fourier_imag": 0.14942638528685384,
+      "illustrative_fourier_magnitude": 0.7328421721151057
+    }
+  ],
+  "proved_uniform_fourier_lower_bound": "1 - 4*pi/17 > 1/17"
+}

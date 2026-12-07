@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "scope": "Exact finite identity audit only; not a proof of asymptotic decay.",
+  "renewal": [
+    {
+      "mean": "8/5",
+      "mark_probability": "75/256",
+      "renewal_potential_equalities": 259,
+      "first_passage_equalities": 854
+    },
+    {
+      "mean": "32/17",
+      "mark_probability": "4335/16384",
+      "renewal_potential_equalities": 259,
+      "first_passage_equalities": 854
+    },
+    {
+      "mean": "2",
+      "mark_probability": "1/4",
+      "renewal_potential_equalities": 259,
+      "first_passage_equalities": 854
+    },
+    {
+      "mean": "3",
+      "mark_probability": "4/27",
+      "renewal_potential_equalities": 259,
+      "first_passage_equalities": 854
+    }
+  ],
+  "compositions": {
+    "positive_compositions_checked": 2509,
+    "independent_identities_per_composition": 6
+  }
+}

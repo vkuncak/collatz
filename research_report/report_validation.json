@@ -1,42 +1,74 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "status": "passed",
-  "validated_at_utc": "2026-12-07T09:28:37.813765+00:00",
-  "branch_base": "93b82bca7f1807dd99fbf640a0cddbb70168fb26",
-  "manuscript_baseline": "93b82bca7f1807dd99fbf640a0cddbb70168fb26",
-  "research_snapshot": "ba9bf6b654e48e3e3bd63c5e18afddc06eae365c",
-  "revision_scope": "Global expository organization, five background chapters with short proofs and worked examples, selected rStation literature review, explicit final proof obligations, and independent continuation branches.",
+  "validated_at_utc": "2026-12-07T10:44:21.468859+00:00",
+  "client_review_date": "2026-12-07",
+  "branch_base": "eae9d9f78382eb7172c7b44b17863ab80697eb20",
+  "manuscript_baseline": "eae9d9f78382eb7172c7b44b17863ab80697eb20",
+  "research_snapshot": "de4d47567d3422ca8ea80809d81079299e699bd7",
+  "revision_scope": "Ordinary paper173 audit, exact residual transfer, effective all-prefix odd-run refinement, sparse inverse-offset exclusion, countermodels and explicitly unproved compression target.",
   "previous_validation_record": {
-    "report_commit": "93b82bca7f1807dd99fbf640a0cddbb70168fb26",
+    "report_commit": "eae9d9f78382eb7172c7b44b17863ab80697eb20",
     "path": "research_report/report_validation.json",
     "historical_research_and_Lean_suites_replayed_this_revision": false
   },
   "build": {
     "command": "bash research_report/build.sh",
     "compiler": "Tectonic 0.17.0",
-    "pages": 148,
+    "pages": 177,
     "pdf": "collatz_ordinal_report.pdf",
-    "pdf_bytes": 808410,
-    "pdf_sha256": "059996bf9e4793e245c2c86bf2c55a21acbdf27de9a70b2e5e058e8c33b14d13",
+    "pdf_bytes": 952495,
+    "pdf_sha256": "65df21d1ed8e2c3efca57caf8bd81e38c05eee809e0b51ec7388274e9fca130a",
     "log_warnings": [],
-    "background_section_start_pages": [
-      8,
-      18,
-      44,
-      64,
-      79
-    ],
-    "rstation_review_start_page": 92,
-    "final_directions_start_page": 95,
-    "appendix_start_page": 99,
-    "expository_evidence_start_page": 130,
-    "references_start_page": 145
+    "section_and_theorem_locations": {
+      "p173:section": {
+        "number": "20",
+        "page": 97
+      },
+      "p173:finite": {
+        "number": "20.1",
+        "page": 97
+      },
+      "p173effrun:count": {
+        "number": "20.7",
+        "page": 103
+      },
+      "p173effrun:first-runs": {
+        "number": "20.8",
+        "page": 103
+      },
+      "p173int:countermodel": {
+        "number": "20.10",
+        "page": 105
+      },
+      "p173int:target": {
+        "number": "21.3",
+        "page": 109
+      },
+      "limits:section": {
+        "number": "21",
+        "page": 107
+      },
+      "evid:paper173": {
+        "number": "G.3",
+        "page": 143
+      },
+      "p173run:section": {
+        "number": "J",
+        "page": 158
+      },
+      "p173proof:section": {
+        "number": "K",
+        "page": 160
+      }
+    },
+    "references_start_page": 173
   },
   "references": {
-    "current_labels": 406,
-    "explicit_label_references": 378,
-    "bibliography_entries": 46,
-    "cited_bibliography_entries": 46,
+    "current_labels": 494,
+    "explicit_label_references": 469,
+    "bibliography_entries": 48,
+    "cited_bibliography_entries": 48,
     "duplicate_labels": [],
     "unresolved_label_references": [],
     "unresolved_bibliography_keys": [],
@@ -44,69 +76,49 @@
   },
   "source_integrity": {
     "command": "python3 research_report/check_sources.py",
-    "source_hashes_verified": 370,
-    "cited_source_paths": 173,
+    "source_hashes_verified": 412,
+    "cited_source_paths": 182,
     "each_source_compared_with_git_snapshot": true,
-    "earlier_listed_source_hashes_preserved": 346,
+    "earlier_listed_source_hashes_preserved": 370,
     "formal_receipts": 11,
     "historical_formal_artifact_hashes_verified": 188,
     "historical_audited_declarations": 464,
-    "new_component_artifact_hashes_verified": 23,
-    "new_component_external_dependencies_verified": 1,
-    "nested_receipt_hashes_verified": 21
+    "new_component_artifact_hashes_verified": 41,
+    "nested_receipt_hashes_verified": 16
   },
   "proof_preservation": {
-    "all_earlier_research_artifacts_unchanged": true,
-    "earlier_result_labels_preserved": 345,
-    "earlier_labeled_statement_blocks_unchanged": 99,
-    "earlier_statement_internal_labels_preserved": 167,
+    "all_earlier_frozen_research_artifacts_unchanged": true,
+    "earlier_result_labels_preserved": 406,
+    "earlier_labeled_statement_blocks_unchanged": 117,
     "missing_old_labels": [],
     "changed_old_statements": []
   },
-  "expository_validation": {
-    "artifact_manifest": "collatz_ordinal/expository_foundations/artifact_manifest.json",
-    "executed_new_component_drivers_by_root": 4,
-    "agent_authored_components_also_executed_by_authors": 3,
-    "dyadic": {
-      "denominator_checks": 6663,
-      "finite_cylinder_checks": 2046,
-      "inverse_series_checks": 2046,
-      "isometry_pair_checks": 32640
-    },
-    "approximation": {
-      "cleared_nonzero_integer_controls": 2262,
-      "zero_equality_alternatives_retained": 78,
-      "power_valuation_identities_checked": 1024,
-      "multiplicative_orders_checked": 8,
-      "independent_exhaustive_root_residue_controls": 56,
-      "exact_root_distance_valuation_controls": 328,
-      "exact_threshold_envelope_budgets_checked": 200,
-      "worked_reduction_certificate_controls": 32
-    },
-    "words": {
-      "eventually_periodic_morse_hedlund_controls": 450,
-      "rational_mechanical_controls": 432,
-      "commutation_controls": 3844,
-      "thue_morse_product_coefficients": 4096,
-      "exact_pade_error_controls": 192,
-      "catalogue_entries_with_type_d_minus_1_over_d": 41
-    },
-    "counting_and_ranks": {
-      "affine_words": 8190,
-      "good_word_endpoint_controls": 6367,
-      "exact_counting_distributions": 12,
-      "reset_bound_lists": 4,
-      "reset_transitions": 1814
+  "component_validation": {
+    "artifact_manifest": "research_directions/structured-parity-approximation/paper173/artifact_manifest.json",
+    "root_executed_drivers": 7,
+    "receipt_statuses": {
+      "receipt.json": "passed",
+      "paper173/geometry/receipt.json": "passed_exact_finite_controls",
+      "paper173/subspace/receipt.json": "passed",
+      "paper173/subspace/next_interface_receipt.json": "passed",
+      "paper173/short_units/sparse_runs_receipt.json": "passed",
+      "paper173/effective_runs/effective_runs_receipt.json": "passed_exact_finite_controls",
+      "paper173/biased_words_receipt.json": "passed"
     },
     "finite_controls_do_not_prove_infinite_statements": true,
-    "selected_rstation_contributions": 8,
-    "new_external_deep_theorem_imported": false,
+    "finite_theorem_audit": "ordinary mathematical reconstruction and cross-review passed",
+    "deep_published_statements_inspected": true,
+    "deep_published_proofs_reproved": false,
+    "effective_FT_constants_computed": false,
+    "all_prefix_odd_run_refinement_proved": true,
+    "sparse_inverse_offset_exclusion_proved": true,
+    "conditional_compression_target_proved": false,
     "all_index_growing_endpoint_proved": false,
     "universal_Collatz_coverage_proved": false,
     "transcendence_claimed": false
   },
   "review": {
-    "ordinary_proof_review": "collatz_ordinal/expository_foundations/proof_review.json",
+    "ordinary_proof_review": "research_directions/structured-parity-approximation/paper173/proof_review.json",
     "dependency_record": "research_report/dependency_review.md",
     "all_pages_rendered": true,
     "full_document_overviews_reviewed": true,
@@ -114,177 +126,92 @@
       "root": [
         [
           1,
-          20
-        ]
-      ],
-      "rational_heights": [
-        [
-          21,
-          40
-        ],
-        [
-          61,
-          80
-        ],
-        [
-          101,
-          120
-        ],
-        [
-          141,
-          148
+          48
         ]
       ],
       "polynomial_measures": [
         [
-          41,
-          60
-        ],
+          49,
+          112
+        ]
+      ],
+      "rational_heights": [
         [
-          81,
-          100
-        ],
+          113,
+          156
+        ]
+      ],
+      "diophantine_tools": [
         [
-          121,
-          140
+          157,
+          177
         ]
       ]
     },
-    "detail_pages_reviewed": [
-      19,
-      64,
-      66,
-      79,
-      82,
-      92,
-      94,
-      95,
-      98,
-      130
-    ],
-    "layout_review": "passed; no clipping, overlaps, margin overflow, broken glyphs, or unexpected blank pages observed",
-    "final_layout_adjustment": "Clarified that the same polynomial rank and positive decrement must cover every enabled branch; updated frozen source snapshot.",
-    "changed_render_pages_after_final_adjustment": [
+    "detail_page_ranges": {
+      "root": [
+        [
+          1,
+          1
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          94,
+          96
+        ]
+      ],
+      "polynomial_measures": [
+        [
+          97,
+          112
+        ]
+      ],
+      "rational_heights": [
+        [
+          143,
+          144
+        ],
+        [
+          158,
+          165
+        ]
+      ],
+      "diophantine_tools": [
+        [
+          166,
+          177
+        ]
+      ]
+    },
+    "layout_review": "Passed: no clipping, overlap, broken references or glyphs observed. K.8 has a legible separate equation-tag line; the final contents page is a normal short continuation.",
+    "changed_render_pages_after_final_pin": [
       1,
-      2,
-      3,
-      19,
-      20,
-      21,
-      22,
-      23,
-      24,
-      25,
-      26,
-      27,
-      28,
-      29,
-      30,
-      31,
-      32,
-      33,
-      34,
-      35,
-      36,
-      37,
-      38,
-      39,
-      40,
-      41,
-      42,
-      43,
-      44,
-      45,
-      46,
-      47,
-      48,
-      49,
-      50,
-      51,
-      52,
-      53,
-      54,
-      55,
-      56,
-      57,
-      58,
-      59,
-      60,
-      61,
-      62,
-      63,
-      130
+      143
     ],
-    "changed_render_pages_re_reviewed": true,
     "all_other_pages_pixel_identical_to_reviewed_render": true,
+    "final_changed_pages_re_reviewed": true,
+    "new_lean_declarations": 0,
+    "full_historical_python_replay_performed": false,
+    "historical_Lean_replay_performed": false,
     "final_reflow_reviewers": {
       "root": [
         1,
-        2,
-        3,
-        19,
-        20,
-        130
-      ],
-      "rational_heights": [
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-        47,
-        48,
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63
+        143
       ]
-    },
-    "new_lean_declarations": 0,
-    "full_historical_python_replay_performed": false,
-    "historical_Lean_replay_performed": false
+    }
   },
   "report_inputs_sha256": {
     ".gitignore": "bf35426f8360d8bcff21a86142e8c45ac20348f2d5f3f5912c0d9172dfb2258f",
-    "README.md": "06ee0245247485644f49bd70301b8dad7cc1eee32bb59f8c6b5bdc93a98c8695",
-    "REVIEW.md": "997bb0a4c71fbc376ede0eb0e0bfe768b7a7150e91d386bf94500ffb3471d5f2",
+    "README.md": "7a5898c32b33d2f4ae7d8232408bbff72a86bd885cacc06f060a14ffcd8b1e28",
+    "REVIEW.md": "94f463211a008d87e18a6394aa6aaa720d83e1a13c4765682ae929d393190887",
     "build.sh": "1c79cdaa7c7d8710f5e48ebf7c63418e0018c5d4baccc757fa593c15963e1d5b",
     "check_sources.py": "9f040cc2d2c596ff5afa5dd7e4ddf24a42aa1368b2d59348fdda07e0f5602ac3",
-    "dependency_review.md": "474c3e0ad393ee564c9dd49d8993ed189fb812bb03ef36d8fa60b2b50f63bb00",
-    "main.tex": "9e4a82efc492843c0fee7e6129a09bd15de3df0e4a532b8df284f6a7a8b031ec",
-    "references.bib": "21e1b7ae584279d44ae3f6d37c0016c68163c22e14cd3c45c0547f32106d5617",
+    "dependency_review.md": "799fd0129d5208ae17cd091cbdd489eaa33a6988cdde58c77030d02b49bba30c",
+    "main.tex": "17cd83ca0da503052526a2a59abdb2101a9cfbbd0986fd321d58e5775fe0e02f",
+    "references.bib": "582c8148c10b8cbca480e3bbdf169ea8628a8497766423fc62423e3aa368045a",
     "sections/actual_parity.tex": "f4024f33324b6b563370a6840dc625cf11ea407ec2a70e2fc30dd4adb1aa7dc0",
     "sections/actual_phases.tex": "2f847c7e7baa845a8681604a71ca8b8889ca367bf7cb2507e53bcb9e7bca2dcc",
     "sections/approximation_audit.tex": "8582ff468f412428fc5ba49d1074af12d438e6a7835ead320c7654a4c448a602",
@@ -298,25 +225,35 @@
     "sections/background_words.tex": "35f41029a8e527fc8a688bac8b741faa667d1972ea8c3f6a02893ba45b4874b6",
     "sections/call_ranks.tex": "4d5c4e783ee261406a6742bc215695437991b9b8d806a7001a9a384fbcc6e03b",
     "sections/density.tex": "57752a35cb8b5a1d9b7c02785114ee57088e43f8bbd7271107735b99646efeef",
-    "sections/evidence.tex": "11292e7effe09711a238db916af50ed7fdb6d2a23502c1cc6afcbadcdc8897a0",
+    "sections/evidence.tex": "678f60be276ed89a1509968d17bea9ae20b8de88ec12ae8e86b9166257a7fc5d",
     "sections/families_parsers.tex": "14686d15f6e0e67c2f8e4dc8e6d2d3810c5f63f4b3f495a99199086ef536b5e5",
     "sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
-    "sections/introduction.tex": "f6240ea49b3b53dc087d20638020ad951e83c9839216abc17cf68c48cb8e525a",
+    "sections/introduction.tex": "595b792cba133ad7d1480bd5dfbe573d667c244eccde53b63c8fc69c277300b4",
     "sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
-    "sections/limits_next_steps.tex": "3fc8ec566c17127d0430485adde5754f1233a97bf01b2b6e18efdb6d9f2b1181",
+    "sections/limits_next_steps.tex": "2c0fb9c9626e960c3e505e776dd69cf9cf81aa60fb6bc64444552a33e2260b3d",
     "sections/ordinal_calibration.tex": "97fe4102d69d50a2ca020338a442f4f89f174c6c0983ccbd1a762c03a18ec85a",
+    "sections/paper173_algebra.tex": "2bc55d76d529b7dd9497767f8d59a5e83a91fce9722c1236f02075443492a56d",
+    "sections/paper173_application.tex": "9572340e776ea9fb413de5111d8b7dbd513a4a0affd649cc4a6bff1a3a4267c9",
+    "sections/paper173_compression_target.tex": "fc31e45c4462d674e1b91fbe1187c530e0c2084adc6e2677f72aaed00329dc56",
+    "sections/paper173_descent.tex": "fcae192f714b7f7013822178b9149fc91c1fb6dbe7fd19b753b6009d13d1b14e",
+    "sections/paper173_effective_runs.tex": "7c3b658b7a76afa7ec2503b59e080ca4165572683b6271957ad17bbace6d5b7d",
+    "sections/paper173_geometry.tex": "0075bb36886138657c7eb60abc912f5da47d6ffa756583dcd3ef75e10dc6c194",
+    "sections/paper173_interface.tex": "6948c6d20aec5df552d5f913d23eee39b277fd080ba9a0e8436cf359c6084201",
+    "sections/paper173_proof.tex": "ec2c6a5ff6f55413e8ba583503db53822f2e19318226fc51e9df626d80f960a6",
+    "sections/paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
+    "sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928",
     "sections/parity_gap.tex": "416d792d8142efff65924ae1a671498dbdde1bed27004e06bf449f6a888cc9fa",
     "sections/rational_constraints.tex": "96cd17fc3b78af71dfaec1b36460fe8865eed3eb0b97578f15ef38f8a1f38be3",
     "sections/rational_coverage.tex": "4b3d75f5ca49c27be9c62311450c8c4e6d653bb1180e871b3bd6cc163fb6a4d4",
     "sections/rational_rank_obstruction.tex": "c02ecfbc90fd892e9fc8743b9634fe2d3806d01c6a992f1737cd19cd99d201f0",
     "sections/rational_tails.tex": "ea8a0f109aa5587bf180a05582121089800cc49bf752b2b025975253fc7de2e2",
     "sections/rewriting_barriers.tex": "6860cbefaf1f9b51c6d9c683443d4fb5f804bf502d38a2904f2d89736999d4db",
-    "sections/rstation_review.tex": "d49439d3c4c8dd425c63f9a899722a040615be926b8f2427227f8f708a95bf35",
+    "sections/rstation_review.tex": "8ed8de9065ecee6ddb75b4c2d63a989d581d0d6d32bd1336d157449b70c4cc01",
     "sections/search_evidence.tex": "4ec13979b785a050ffaa0f0b032f5c93e36ecd9fac95a7ff80840065aa1bd747",
     "sections/selectors.tex": "152bdbd011a41b7ea0e48ffbc276c79628f252c31823ba1e8dd7858844be4240",
     "sections/smaller_obligations.tex": "cd3840a6f4bcb620e30ca4426e960568b40768238a711808c431b6a47cf1fe73",
     "sections/structured_families.tex": "f0dbb38e332d28b8bcd9ee40d00e31075dcc8a32c3d294ad1e2bd23d31710e9e",
     "sections/structured_word_obstruction.tex": "28d97f2d8638e7a965ff500a7037c31eaeaffbec2d7a36697c2cf1ec543fa752",
-    "source_manifest.json": "af686cdbf4c8b1222ca3dd3e4103668d971371f8e95798ce47cf94c621a4be33"
+    "source_manifest.json": "c582f61015717293126ff9dc929dcb3b8f1a384d4b0767997f47981f4b670ab7"
   }
 }

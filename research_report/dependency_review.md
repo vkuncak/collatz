@@ -1,3 +1,65 @@
+# Expository allocation and dependency review
+
+Date: 7 December 2026. Baseline: merged main at
+93b82bca7f1807dd99fbf640a0cddbb70168fb26.
+Common branch: docs/expository-foundations.
+
+The new organization has shared foundations followed by three research
+directions, then a dedicated literature comparison and the final proof
+program. Background results are proved before their main uses. Forward
+references in introductory motivation are not proof dependencies.
+
+| Material | Placement and dependency |
+|---|---|
+| Rational parity, Q/Phi, cylinders and rational digits | First background chapter. Supplies exact finite agreement and periodicity distinctions. The denominator-clearing theorem is only advertised here and proved later. |
+| Reduction certificates and guarded maps | Shared core. The finite-cylinder statement now reuses the background proof. Strong induction remains the global closure principle. |
+| Natural and lexicographic ranks | Before the rational recursion and selector hierarchy. Clarifies the role of bounded resets without making coverage a premise of totality. |
+| Rational generator, selectors, phases and structured sources | Constructive part. Keeps the original target, actual guards and independent phase bounds. |
+| Height, continued fractions, Hensel lifting and algebraic targets | Before inverse approximation applications. Short statements have full proofs; Rhin and Yu remain explicitly attributed deep inputs. |
+| Inverse arithmetic and approximation | Constructive part, with longer proofs and transfer audits retained in appendices. The crossing theorem is also cited by the actual-parity direction. |
+| Density and fixed-precision parity counts | Before forward constraints. Proves density-one first descent and explains the gap to a prescribed sparse family and growing diagonal horizon. |
+| Rational coordinates, actual checkpoint and cumulative bounds | Actual-parity part. Its endpoint hypotheses remain unproved uniformly. |
+| Factors, mechanical words, substitutions and formal approximation | Before the structured-word application. Separates word-combinatorial balance from odd-count balance. |
+| Expanding paired-block example | Extracted from the old cumulative-gap section into its own section. All original gap labels survive. |
+| General structured-tail approximation | Uses the shared height, conjugacy and word lemmas. Explicit deadlines remain independent of the stronger external literature claims. |
+| Selected rStation comparison | Separate main section after the mathematical applications, with versions, domains and audit status. No unaudited statement becomes a theorem premise. |
+| Most promising directions | Final main section. Prioritizes source-dependent balance and an infinite inverse reduction family, with exact sufficient inequalities retained. |
+
+## What moved and what stayed
+
+The paired-block construction moved from the cumulative arithmetic chapter
+to the structured-word part, where its prerequisites are now developed.
+The rational-trajectory constraints moved to the actual-parity part.
+The established parser, density, ordinal, rewriting, formal evidence and
+arithmetic appendices retain their results and labels.
+
+The old factor-complexity theorem has its original statement; explanatory
+proof references now point to the new background. The recorded Padé
+catalogue is identified more precisely as type [d-1/d], using its
+existing exact coefficients. This is a verified description of the
+existing certificate, not a changed precision or coverage theorem.
+
+All original 345 result/equation labels are preserved. All 99 labeled
+theorem/lemma/proposition/corollary/definition blocks retain their
+statement text. The earlier 346 research source hashes remain unchanged.
+Detailed source and build counts are recorded in report_validation.json.
+
+## Remaining proof premises
+
+The expository revision does not establish the actual odd-count bound
+at 4L_r, the stronger excess endpoint, universal occurrence of a bounded
+coefficient crossing, or an infinite residual source family. A general
+rational-periodicity or automatic-word theorem is not silently assumed.
+Finite exact checks retain their finite scope.
+
+The Git branch map is in ../RESEARCH_DIRECTIONS.md. The common exposition
+is shared, while inverse certificates, actual parity, and structured
+approximation each have independent continuation notes and review gates.
+
+---
+
+# Earlier allocation reviews (historical records)
+
 # Dependency update: rational approximation of structured tails
 
 Date: 7 December 2026. Research snapshot: `5aa9ecca337797b289f2be1b7ca39d30a1261b7a`.

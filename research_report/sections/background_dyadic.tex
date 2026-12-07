@@ -1,0 +1,319 @@
+\section{Background: rational parity and the dyadic conjugacy}
+\label{bgdyadic:section}
+
+A parity word records which branch of $\C$ is used at each time.  To
+interpret an infinite word as a number, one needs a notion of convergence
+in which agreement of more initial bits means greater accuracy.  The
+$2$-adic integers provide exactly that setting.  This section develops
+the necessary classical theory from finite residues; it does not add an
+assumption about the eventual behavior of integer Collatz orbits.
+The conjugacy and its explicit inverse are due to the classical work
+described by Bernstein and Lagarias~\citep[pp.~1154--1155]{bernstein1996}.
+
+\subsection{Parity of a rational number and its denominator}
+
+An odd denominator is invertible modulo every power of two.  Thus the
+rationals on which parity is defined naturally are
+\[
+ \mathcal R=\left\{\frac ab:a\in\mathbb Z,\quad b\in\Pos
+                  \text{ odd}\right\}.
+\]
+For $a/b\in\mathcal R$, declare its parity to be $a\bmod2$.  This is
+independent of the chosen odd-denominator representation: cancelling an
+odd factor preserves numerator parity.  The shortcut map extends to
+$\mathcal R$ by the same formulas,
+\[
+ \C(x)=\begin{cases}x/2,&x\equiv0\pmod2,\\
+                    (3x+1)/2,&x\equiv1\pmod2.
+       \end{cases}
+\]
+Both numerators are even before division by two, so the result again
+has odd denominator.  For example, $1/5$ is odd and $4/5$ is even, even
+though neither is an ordinary integer.
+
+\begin{lemma}[The reduced denominator under one step]
+\label{bgdyadic:denominators}
+Write $x=a/b\in\mathcal R$ in lowest terms, with $b>0$.
+An even step leaves the reduced denominator equal to $b$.
+An odd step changes it to $b/\gcd(b,3)$.  Consequently the factor of
+the denominator coprime to $6$ is invariant along the entire orbit.
+\end{lemma}
+\begin{proof}
+If $a$ is even, $\gcd(a/2,b)=1$.  If $a$ is odd, put
+$c=(3a+b)/2\in\mathbb Z$.  Since $b$ is odd and $\gcd(a,b)=1$,
+\[
+ \gcd(c,b)=\gcd(3a+b,b)=\gcd(3a,b)=\gcd(3,b).
+\]
+Reducing $c/b$ gives the claimed denominator.  Thus each odd step
+removes exactly one factor of three while such a factor is present,
+and no step removes any other odd prime factor.
+\end{proof}
+
+This calculation explains the role of $\mathbb Z[1/3]$: it is precisely
+the subclass of $\mathcal R$ whose reduced denominators have no
+permanent prime factor.  For positive inputs, Theorem~\ref{rat:denominator-clear}
+will prove that the removable factors do in fact clear in finite time.
+For example,
+\[
+ \frac19\longmapsto\frac23\longmapsto\frac13\longmapsto1.
+\]
+In contrast, the exact cycle
+\begin{equation}
+ \frac15\longmapsto\frac45\longmapsto\frac25\longmapsto\frac15
+ \label{bgdyadic:fifths-cycle}
+\end{equation}
+retains denominator five.  Extending the state space to rational numbers
+therefore introduces positive cycles outside the basin of $1$.
+
+\subsection{Dyadic distance and compatible residues}
+\label{bgdyadic:completion}
+
+For a nonzero rational $x$, let $v_2(x)$ be the exponent of two in its
+numerator minus that in its denominator, and put $v_2(0)=+\infty$.
+The $2$-adic absolute value and distance are
+\[
+ |x|_2=2^{-v_2(x)},\qquad d_2(x,y)=|x-y|_2.
+\]
+Divisibility gives $v_2(x+y)\ge\min(v_2(x),v_2(y))$, hence the strong
+triangle inequality
+$d_2(x,z)\le\max(d_2(x,y),d_2(y,z))$.  In this metric two integers
+are close when their difference is divisible by a large power of two.
+For example, $d_2(1,17)=1/16$, and $2^k$ tends to zero.  These assertions
+concern dyadic distance; their ordinary real sizes behave differently.
+
+One can construct $\mathbb Z_2$ without first knowing any infinite
+series.  Its elements are compatible lists of residues
+\begin{equation}
+ (r_k)_{k\ge1},\qquad r_k\in\mathbb Z/2^k\mathbb Z,
+ \qquad r_{k+1}\equiv r_k\pmod{2^k}.
+ \label{bgdyadic:compatible-residues}
+\end{equation}
+Addition and multiplication are performed at each precision.  Choosing
+the representative $0\le r_k<2^k$, compatibility says that passing
+from $r_k$ to $r_{k+1}$ adds either zero or $2^k$.  Each element therefore
+has a unique expansion
+\begin{equation}
+ x=\sum_{j\ge0}b_j2^j,\qquad b_j\in\{0,1\}.
+ \label{bgdyadic:binary-expansion}
+\end{equation}
+The first $k$ digits give $r_k$.  When writing a digit stream below,
+the digit at position zero is on the \emph{left}; thus $1100\cdots$
+represents the ordinary integer three, not six.
+
+Agreement modulo $2^k$ defines distance at most $2^{-k}$ on these
+lists.  A Cauchy sequence eventually has a fixed residue at each
+precision, and those eventual residues are compatible.  This proves
+completeness.  Truncating~\eqref{bgdyadic:binary-expansion} gives
+ordinary nonnegative integers converging to $x$, so $\mathbb Z_2$ is
+also the completion of the integers for $d_2$.  Allowing finitely many
+negative powers of two gives the field $\mathbb Q_2$.
+
+For $a/b\in\mathcal R$, the residues $ab^{-1}\bmod2^k$ are compatible
+and embed $a/b$ into $\mathbb Z_2$.  Conversely, a reduced rational with
+even denominator has negative $v_2$ and is not in $\mathbb Z_2$.  Thus
+\[
+ \mathcal R=\mathbb Q\cap\mathbb Z_2.
+\]
+As a first infinite expansion, $-1$ has residues $2^k-1$ and digits
+$1111\cdots$.  The identity $1+2+4+\cdots=-1$ is valid in $\mathbb Z_2$;
+it is not a convergent real series.  More generally, a geometric series
+with ratio $u$ converges dyadically whenever $v_2(u)>0$.
+
+\subsection{Finite parity cylinders determine one residue}
+
+The residue modulo two makes $\C$ well defined on all of $\mathbb Z_2$.
+For a finite chronological word $w=\epsilon_0\cdots\epsilon_{k-1}$,
+write $s=\sum_{j<k}\epsilon_j$ and let its formal affine composition be
+\[
+ F_w(x)=\frac{3^s x+\beta(w)}{2^k}.
+\]
+Here $\beta(\varnothing)=0$, and appending a zero leaves $\beta$
+unchanged, while appending a one changes it to $3\beta+2^k$.
+A \emph{parity cylinder} is the set of initial states whose actual
+first $k$ parities are exactly $w$.
+
+\begin{proposition}[Finite parity cylinders]
+\label{bgdyadic:cylinders}
+Every length-$k$ binary word is realized by exactly one residue class
+modulo $2^k$ in $\mathbb Z_2$.  Its cylinder is
+\begin{equation}
+ x\equiv-3^{-s}\beta(w)\pmod{2^k}.
+ \label{bgdyadic:cylinder-residue}
+\end{equation}
+On this entire cylinder, $\C^k(x)=F_w(x)$.
+\end{proposition}
+\begin{proof}
+For any terminal value $y\in\mathbb Z_2$, the inverse constructors
+$I_0(y)=2y$ and $I_1(y)=(2y-1)/3$ have the prescribed even and odd
+parities and are mapped back to $y$ by $\C$.  Applying them backwards
+through $w$ produces exactly the states
+\[
+ x=\frac{2^k y-\beta(w)}{3^s},\qquad y\in\mathbb Z_2.
+\]
+Since $3^s$ is invertible in $\mathbb Z_2$, this image is precisely
+the residue class~\eqref{bgdyadic:cylinder-residue}.  Every state
+following $w$ has this form by affine inversion.
+\end{proof}
+
+For example, $w=110$ has $F_w(x)=(9x+5)/8$, so its cylinder is
+$x\equiv3\pmod8$.  The integer three follows $3,5,8,4$, with the
+specified three input parities.  The word $100$ has cylinder
+$x\equiv5\pmod8$; both the integer five and the rational $1/5$ lie
+in it.  A finite word determines a residue, not a unique ordinary
+integer and not a termination conclusion.  Lemma~\ref{cert:parity}
+uses this fact in the report's finite certificate notation.
+
+\subsection{The parity code, its inverse, and the shift}
+
+Now encode an entire actual itinerary as a dyadic integer:
+\begin{equation}
+ Q(x)=\sum_{j\ge0}\epsilon_j(x)2^j,
+ \qquad \epsilon_j(x)=\C^j(x)\bmod2,
+ \qquad S(q)=\frac{q-(q\bmod2)}2.
+ \label{bgdyadic:parity-code}
+\end{equation}
+The digits of $Q(x)$ are the parities of successive states.  They are
+generally different from the binary digits of $x$ itself.  The map
+$S$ simply removes the first binary digit of its argument.
+
+\begin{theorem}[Parity conjugacy and exact distance]
+\label{bgdyadic:conjugacy}
+The map $Q:\mathbb Z_2\to\mathbb Z_2$ is a bijection, with inverse
+$\Phi$.  Both are isometries, and
+\begin{equation}
+ Q\circ\C=S\circ Q,\qquad \C\circ\Phi=\Phi\circ S,
+ \qquad v_2(Q(x)-Q(y))=v_2(x-y).
+ \label{bgdyadic:conjugacy-equations}
+\end{equation}
+In particular, distinct states agree in their first $k$ parity bits
+exactly when they agree modulo $2^k$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{bgdyadic:cylinders} gives a bijection between length-$k$
+words and residues modulo $2^k$.  Extending a word preserves its earlier
+cylinder, so the residues associated to all prefixes of an infinite
+word form a compatible list.  That list is its unique initial state.
+This proves bijectivity and equivalence of agreement at every precision.
+If $v_2(x-y)=h<\infty$, the codes agree modulo $2^h$ and disagree
+modulo $2^{h+1}$, proving the isometry.  Removing the first parity of
+an orbit gives the code of its next state, proving conjugacy.
+\end{proof}
+
+The explicit inverse takes a particularly simple form.  If the ones
+of a code occur at positions $d_0<d_1<\cdots$, then
+\begin{equation}
+ \Phi\left(\sum_i2^{d_i}\right)
+       =-\sum_i\frac{2^{d_i}}{3^{i+1}}.
+ \label{bgdyadic:inverse-series}
+\end{equation}
+The sequence of positions can be finite, including empty.  To prove
+the formula, invert a length-$k$ actual prefix with $s$ odd steps:
+\[
+ x=-\sum_{d_i<k}\frac{2^{d_i}}{3^{i+1}}
+       +\frac{2^k}{3^s}\C^k(x).
+\]
+The last term has valuation at least $k$, since $\C^k(x)\in\mathbb Z_2$.
+Taking dyadic limits proves~\eqref{bgdyadic:inverse-series} without
+assuming that the orbit is bounded in ordinary size.  These are
+equations (1.5)--(1.6) of~\citet[p.~1155]{bernstein1996}, with the
+index of the ones starting at zero here.
+
+For the repeating parity words $10$ and $100$, dyadic geometric sums
+give
+\begin{align*}
+ Q(1)&=1+4+4^2+\cdots=-\frac13,
+ &\Phi(-1/3)&=-\frac{1/3}{1-4/3}=1,\\
+ Q(1/5)&=1+8+8^2+\cdots=-\frac17,
+ &\Phi(-1/7)&=-\frac{1/3}{1-8/3}=\frac15.
+\end{align*}
+The first codes the cycle $1,2$; the second codes
+\eqref{bgdyadic:fifths-cycle}.  Thus a particularly simple rational
+code need not describe the cycle relevant to integer Collatz.
+
+\subsection{Rational binary expansions and periodic orbits}
+
+The following elementary characterization concerns the digits of a
+number, before any Collatz coding is applied.  It is the $p=2$ case
+of~\citet[Theorem~3.1, pp.~3--5]{conradpadicexpansion}.
+
+\begin{proposition}[Rationality of a binary expansion]
+\label{bgdyadic:binary-rationality}
+An element $q\in\mathbb Z_2$ is an ordinary rational number if and
+only if its binary digit sequence is eventually periodic.
+\end{proposition}
+\begin{proof}
+Suppose the first $d$ digits encode $P$ and the subsequent repeating
+block of length $p\ge1$ encodes $B$.  Summing geometrically gives
+\begin{equation}
+ q=P+\frac{2^dB}{1-2^p},
+ \label{bgdyadic:periodic-fraction}
+\end{equation}
+an odd-denominator rational.  This includes an eventually zero tail.
+
+Conversely, write $q=a/b$ with $b>0$ odd.  Binary shifting keeps the
+denominator $b$ in a possibly unreduced representation.  If its current
+numerator is $a_j$, its next digit is $\epsilon_j=a_j\bmod2$ and
+\[
+ a_{j+1}=\frac{a_j-b\epsilon_j}{2},\qquad
+ |a_{j+1}|\le\frac{|a_j|+b}{2}.
+\]
+Here the absolute values are ordinary real ones.  Starting with
+$M=\max(|a|,b)$, all integer numerators stay in the finite interval
+$[-M,M]$.  The deterministic recurrence therefore repeats a numerator,
+after which the digits repeat as well.
+\end{proof}
+
+For example, in the left-to-right convention of
+\eqref{bgdyadic:binary-expansion}, $-1/3$ has digits $(10)^\infty$,
+whereas $1/3$ has digits $1(10)^\infty$.  The latter is the identity
+$1/3=1+2/(1-4)$.  The ordinary binary expansion of the integer one is
+$1000\cdots$, while its Collatz parity code is $(10)^\infty$.
+
+\begin{proposition}[What rationality of the code means]
+\label{bgdyadic:orbit-rationality}
+For $x\in\mathbb Z_2$, $Q(x)$ is rational if and only if the actual
+orbit of $x$ is eventually periodic.  Whenever these conditions hold,
+$x$ itself is rational.  In particular,
+\begin{equation}
+ \Phi(\mathbb Q\cap\mathbb Z_2)\subseteq\mathbb Q\cap\mathbb Z_2.
+ \label{bgdyadic:rational-image}
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{bgdyadic:binary-rationality}, rationality of $Q(x)$
+is equivalent to repetition of its shifted tails.  The conjugacy and
+injectivity of $Q$ make that equivalent to repetition of orbit states.
+For rationality of $x$, let $y$ be a state on the periodic tail, whose
+period word has length $p\ge1$, odd count $s$, and offset $\beta$.
+Its affine fixed-point equation gives
+\[
+ y=\frac{\beta}{2^p-3^s}.
+\]
+The denominator is nonzero by unique factorization.  Recovering $x$
+from $y$ by finitely many rational inverse branches proves the claim.
+\end{proof}
+
+The fixed-point expression in this proof is the rational-cycle
+parametrization in~\citet[p.~34, equation~(1.2)]{lagarias1990cycles}.
+It assigns a rational periodic state to every repeated finite word;
+it does not assert that every rational state has such an itinerary.
+
+The converse to~\eqref{bgdyadic:rational-image} is not a theorem used
+in this report.  The assertion that $Q(x)$ is rational for every
+$x\in\mathbb Q\cap\mathbb Z_2$ is the classical \emph{Periodicity
+Conjecture}~\citep[p.~1155]{bernstein1996}.  A rational starting state
+has an eventually periodic \emph{binary expansion}; this does not
+prove eventual periodicity of its \emph{parity itinerary}.  For a
+positive integer, even proving eventual periodicity of the itinerary
+would still leave the question of which positive cycle is reached.
+Proposition~\ref{rat:denominator-three} identifies the stronger,
+specific target $3Q(n)\in\mathbb Z$ that selects the basin of $1$.
+
+The practical value of the dyadic description is exact precision:
+agreement of $k$ parity bits is the congruence of two starting values
+modulo $2^k$.  Later rational approximation arguments combine that
+congruence with an ordinary bound on numerator and denominator size.
+Neither the existence of the conjugacy nor density of ordinary integers
+in $\mathbb Z_2$ supplies a bound for a given positive integer's next
+descent.
+\source{collatz_ordinal/expository_foundations/dyadic/FOUNDATIONS.md}

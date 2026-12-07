@@ -13,14 +13,13 @@ asserts that every positive integer is covered.
 \subsection{Exact prefix agreement and descent transfer}
 \label{structured:transfer-section}
 
-Let $\mathbb Z_{(2)}$ denote the rationals with odd denominator.  For
-$x=p/q$ with $q$ odd, define its parity to be that of $p$, and extend
-$\C$ by the same two formulas as on integers.  This definition is
-independent of the chosen odd-denominator representation and preserves
-$\mathbb Z_{(2)}$.  For a nonzero member of this ring, $\vTwo$ is the
-power of two in its numerator; put $\vTwo(0)=\infty$.  The rational
-extension is continued at one, while every first-descent assertion below
-concerns a positive integer input greater than one.
+Use the odd-denominator rationals
+$\mathbb Z_{(2)}=\mathcal R$ and their unrestricted Collatz extension
+from Section~\ref{bgdyadic:section}.  We call a chosen rational $x$
+a \emph{center} when nearby inputs are organized by the valuation
+$v_2(n-x)$.  The comparison is exact in the dyadic metric: it specifies
+the length of the common parity prefix.  First-descent conclusions
+still concern positive integer inputs greater than one.
 
 \begin{lemma}[Exact shadow length]
 \label{structured:shadow}
@@ -42,6 +41,15 @@ On the same branch the difference is multiplied by $1/2$ or $3/2$,
 so its valuation drops by exactly one.  Induction proves the identities
 until the valuation becomes zero, which means opposite parities.
 \end{proof}
+
+For example, $x=1/5$ has parity $(100)^\infty$.  Its first two bits
+$10$ give $(3n+1)/4<n$ for every integer $n>1$ in that cylinder,
+namely $n\equiv1\pmod4$.  In contrast, $x=-1$ is fixed and has
+all-one parity.  The Mersenne integer $2^L-1$ agrees with it for
+exactly $L$ bits, giving
+$\C^L(2^L-1)=3^L-1$.  Thus rational centers explain both uniform
+short descents and long initial growth.  The next theorem says
+exactly when a center supplies the former.
 
 In particular, the residue condition for sharing a length-$k$ prefix
 with $x=p/q$ is $qn\equiv p\pmod{2^k}$.  This is the parity cylinder

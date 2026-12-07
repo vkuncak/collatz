@@ -1,0 +1,204 @@
+{
+  "binary_digit_convention": "least significant digit first",
+  "binary_expansion_examples": [
+    {
+      "period": "1",
+      "prefix": "",
+      "value": "-1"
+    },
+    {
+      "period": "10",
+      "prefix": "",
+      "value": "-1/3"
+    },
+    {
+      "period": "10",
+      "prefix": "1",
+      "value": "1/3"
+    },
+    {
+      "period": "0110",
+      "prefix": "1",
+      "value": "1/5"
+    },
+    {
+      "period": "0",
+      "prefix": "11",
+      "value": "3"
+    },
+    {
+      "period": "10",
+      "prefix": "101",
+      "value": "7/3"
+    },
+    {
+      "period": "111100101110110101100111111000011010001001010011000000",
+      "prefix": "",
+      "value": "-1/81"
+    }
+  ],
+  "denominator_checks": 6663,
+  "denominator_clearing_example": [
+    "1/9",
+    "2/3",
+    "1/3",
+    "1"
+  ],
+  "denominator_range": {
+    "numerators": [
+      -128,
+      128
+    ],
+    "positive_odd_denominators": [
+      1,
+      63
+    ],
+    "reduced_only": true
+  },
+  "finite_cylinder_checks": 2046,
+  "finite_levels": [
+    {
+      "bits": 1,
+      "classes": 2,
+      "forward_codes_sha256": "463f2998327eb3a694145e6014444480b2235be84aa6cfd57871cc64f1cd816c"
+    },
+    {
+      "bits": 2,
+      "classes": 4,
+      "forward_codes_sha256": "f2f991d74dfbb2edf7f4475dcb7d82989de00a71e44bb11d4a6fbb49442577b6"
+    },
+    {
+      "bits": 3,
+      "classes": 8,
+      "forward_codes_sha256": "79d05194d6835c6ef93cde4d711ec40a3a33144772b9a03d2a650203ba8d4b37"
+    },
+    {
+      "bits": 4,
+      "classes": 16,
+      "forward_codes_sha256": "d3ac386c9d83e44ed0a9d6773ce8ba305a4f6331c2f24ba5c1d1c9a06ef66131"
+    },
+    {
+      "bits": 5,
+      "classes": 32,
+      "forward_codes_sha256": "cad2c3344905c017d073c1a1d3f980285db7060cb4968fb85c7020dbdf49be72"
+    },
+    {
+      "bits": 6,
+      "classes": 64,
+      "forward_codes_sha256": "f9f4c9b379ae2755c63d053ec36fce762e16032d6ecdbaa08141f4fe82ce5c72"
+    },
+    {
+      "bits": 7,
+      "classes": 128,
+      "forward_codes_sha256": "e27bd89cba44bebd92074c26c7405b0f761925ea018672e0f02344c58be24429"
+    },
+    {
+      "bits": 8,
+      "classes": 256,
+      "forward_codes_sha256": "5c29fc9b1ca652737338e5a5cc59d3caf33fd2a94c26cf26701235a77cd58417"
+    },
+    {
+      "bits": 9,
+      "classes": 512,
+      "forward_codes_sha256": "750e5999a7426b679bea0a27283de485b865d92f3b355c0661870949a14953a2"
+    },
+    {
+      "bits": 10,
+      "classes": 1024,
+      "forward_codes_sha256": "6bba3c5063e141495bd045102faa484f6ad6dba940af45b7cc0b7ca57d5dea21"
+    }
+  ],
+  "inverse_series_checks": 2046,
+  "isometry_pair_checks": 32640,
+  "periodic_orbit_examples": [
+    {
+      "code": "-1/3",
+      "source": "1",
+      "states": [
+        "1",
+        "2"
+      ],
+      "word": "10"
+    },
+    {
+      "code": "-1/7",
+      "source": "1/5",
+      "states": [
+        "1/5",
+        "4/5",
+        "2/5"
+      ],
+      "word": "100"
+    },
+    {
+      "code": "-1",
+      "source": "-1",
+      "states": [
+        "-1"
+      ],
+      "word": "1"
+    },
+    {
+      "code": "0",
+      "source": "0",
+      "states": [
+        "0"
+      ],
+      "word": "0"
+    }
+  ],
+  "scope": "Finite controls for classical exposition; no universal orbit or rationality claim.",
+  "source_sha256": "ccd0bc34f1b69591d2fb67d68e93951a6b1d62787a17f07ebbe223e45d3129ff",
+  "status": "passed",
+  "target_score_example": [
+    {
+      "rho": "1",
+      "score": "1",
+      "state": "3",
+      "step": 0,
+      "z": "0"
+    },
+    {
+      "rho": "2/3",
+      "score": "5/9",
+      "state": "5",
+      "step": 1,
+      "z": "1/3"
+    },
+    {
+      "rho": "4/9",
+      "score": "7/27",
+      "state": "8",
+      "step": 2,
+      "z": "5/9"
+    },
+    {
+      "rho": "8/9",
+      "score": "19/27",
+      "state": "4",
+      "step": 3,
+      "z": "5/9"
+    },
+    {
+      "rho": "16/9",
+      "score": "43/27",
+      "state": "2",
+      "step": 4,
+      "z": "5/9"
+    }
+  ],
+  "terminating_codes": [
+    {
+      "Q": "-23/3",
+      "first_hit": 5,
+      "generator_index": 23,
+      "input": 3
+    },
+    {
+      "Q": "-13/3",
+      "first_hit": 4,
+      "generator_index": 13,
+      "input": 5
+    }
+  ]
+}

@@ -2,7 +2,11 @@
 \label{tails:section}
 
 The useful comparison is between the ordinary height of a rational
-approximant and its exact $2$-adic precision. It now gives three types
+approximant and its exact $2$-adic precision, as developed in
+Section~\ref{bgapprox:section}. The formal coefficient constructions
+come from Section~\ref{bgwords:section}, and
+Section~\ref{bgapplication:section} gives the first worked example.
+Together they give three types
 of result: a complete classification for binary Thue--Morse codes,
 finite disagreement bounds at the actual residual checkpoint, and a
 complexity condition that forces actual descent. The conclusions
@@ -20,8 +24,10 @@ consists of integers $u,v,e$, with $v$ odd and $e\ge0$, such that
 It certifies disagreement of the two parity words within $e+1$ bits.
 \end{definition}
 Indeed, agreement through $e+1$ bits would give
-$v_2(h/k-u/v)=e$. The cleared integer would then be nonzero,
-divisible by $2^e$, and smaller in absolute value than $2^e$.
+$v_2(h/k-u/v)=e$, by Theorem~\ref{bgdyadic:conjugacy}.
+The cleared integer would then be nonzero, divisible by $2^e$,
+and smaller in absolute value than $2^e$, contrary to
+Lemma~\ref{bgapprox:integer-bound}.
 If the cleared integer is zero, the target equals the approximant
 and the exact error itself already gives disagreement. Thus equality
 with an approximant needs no separate nonvanishing assumption.
@@ -29,9 +35,9 @@ with an approximant needs no separate nonvanishing assumption.
 \subsection{Cancellation and a complete binary classification}
 
 Write $P(z)=\prod_{j\ge0}(1-z^{2^j})$ as in
-\eqref{gap:seed}. Let $a=2^p$, $b=3^s$, where $p\ge1$ and
+\eqref{bgwords:product}. Let $a=2^p$, $b=3^s$, where $p\ge1$ and
 $0\le s\le p$, and put $M=\max(a,b)$. For $N=2^m$, $m\ge1$,
-the approximants from Section~\ref{gap:section} have the cancellation
+the approximants from Section~\ref{bgapplication:section} have the cancellation
 \begin{equation}
  \left[\prod_{j<m}(1-z^{2^j})\right]\frac{1-2z^N}{1-z^N}
  =\left[\prod_{j<m-1}(1-z^{2^j})\right]
@@ -53,7 +59,7 @@ $U_m$ may be negative. Their bounds and error are
  \label{tails:cancelled-height}
 \end{equation}
 The product factors are $2$-adic units, so the exact error follows
-from $v_2(P(z)-(1-2z)/(1-z))=3v_2(z)+1$.
+from Lemma~\ref{bgwords:pade-error}.
 
 \begin{theorem}[All binary multiplier parameters]
 \label{tails:universal-product}
@@ -89,9 +95,9 @@ $\beta_0,\beta_1$ be the offsets of $UV,VU$. The seed is
 The two offsets agree exactly when $UV=VU$: equal offsets give
 the same finite parity cylinder, and that cylinder has a unique
 word. If they differ, Theorem~\ref{tails:universal-product} proves
-irrationality. Commuting nonempty words are powers of a common
-word, by successive prefix cancellation, and their coding is
-periodic. Finally every eventually periodic parity word has a
+irrationality. Lemma~\ref{bgwords:commutation} identifies commuting
+nonempty words as powers of one word, so their coding is periodic.
+Finally every eventually periodic parity word has a
 rational seed, as calculated in~\eqref{tails:eventual-seed} below.
 \end{proof}
 
@@ -104,11 +110,13 @@ invertible affine map over $\mathbb Q$ on the seed.
 
 \subsection{A finite Pad\'e catalogue reaches the \texorpdfstring{$4L$}{4L} budget}
 
-The certificate supplies integer polynomials $A_d,B_d$ for each
+The coefficient-matching construction from
+\eqref{bgwords:pade-definition} supplies integer polynomials
+$A_d,B_d$ of type $[d-1/d]$ for each
 $d=40,\ldots,80$, with
 \begin{equation}
  \begin{gathered}
- \deg A_d,\deg B_d\le d,\qquad A_d(0)=B_d(0)\text{ odd},\\
+ \deg A_d\le d-1,\quad\deg B_d\le d,\qquad A_d(0)=B_d(0)\text{ odd},\\
  \|A_d\|_1,\|B_d\|_1\le311254<2^{19},\\
  B_d(z)P(z)-A_d(z)=c_dz^{2d}+O(z^{2d+1}),\quad v_2(c_d)=1,\\
  B_d(z)\equiv(1-z)A_d(z)\pmod2.
@@ -364,13 +372,14 @@ agrees with $UV^\infty$ for $j+n$ bits, including when the
 two factors overlap. Its seed is unequal to that periodic-tail
 seed. Inequality~\eqref{tails:agreement-height} gives
 $2^{j+n}<(|A|+B)3^j$, which rearranges to the first assertion.
-Sturmian words are not eventually periodic and have $p_w(n)=n+1$.
+Sturmian words have $p_w(n)=n+1$ by definition and are not
+eventually periodic by Theorem~\ref{bgwords:morse-hedlund}.
 \end{proof}
 
-The same argument directly includes all lower and upper mechanical
-words of irrational slope and arbitrary intercept. Their irrational
-one-frequency excludes eventual periodicity; the $n$ phase
-thresholds give at most $n+1$ length-$n$ factors.
+Proposition~\ref{bgwords:mechanical} makes the scope explicit:
+this includes every lower and upper mechanical word of irrational
+slope, with arbitrary intercept. Rational slopes instead give
+periodic words and belong to the retained equality alternative.
 
 \begin{theorem}[Finite low-complexity descent criterion]
 \label{tails:finite-complexity}

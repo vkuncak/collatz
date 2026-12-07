@@ -7,6 +7,14 @@ is a strict boundary crossing in the word coordinates
 then constrain the cumulative multiplier.  Throughout this section,
 the boundary remains tied to the original input.
 
+There are two different uses of rational numbers here.  The dyadic
+code $Q(N)$ records the entire parity itinerary.  The ordinary rational
+pair $(\rho_w,z_w)$ instead summarizes a \emph{finite} affine map:
+$F_w(x)=(x+z_w)/\rho_w$.  Its multiplier $1/\rho_w$ records the
+multiplicative effect of the steps, while $z_w/\rho_w$ records the
+accumulated additions.  Both are needed to compare the resulting
+state with the original target.
+
 \subsection{A target score for admissible words}
 
 Fix an original target $N\in\Pos$, $N>1$.  Define the
@@ -44,6 +52,28 @@ give $z_w=\sum_{j<s}2^{d_j}/3^{j+1}$.  For the target score they give
 Thus first descent is a strict crossing of $D=1$ by a weighted rational
 parity walk.  Its weights change by factors $2$ and $2/3$.
 
+For example, the actual prefix $3,5,8,4,2$ gives
+\[
+\begin{array}{c|ccccc}
+ k&0&1&2&3&4\\\hline
+ \C^k(3)&3&5&8&4&2\\
+ \rho_k&1&2/3&4/9&8/9&16/9\\
+ z_k&0&1/3&5/9&5/9&5/9\\
+ D_k&1&5/9&7/27&19/27&43/27.
+\end{array}
+\]
+The score first exceeds one exactly when the state first falls below
+three.  In general, $\rho_k>1$ alone only says that the coefficient of
+the initial value contracts; the positive offset must still be paid
+for.  Even the familiar period $1,2,1$ has affine map $(3x+1)/4$,
+with coefficient $3/4<1$ but no strict decrease at its fixed point.
+
+The sum defining $z_w$ is also the negative of the finite inverse-series
+approximation in~\eqref{bgdyadic:inverse-series}.  Along an actual orbit,
+the negatives of these partial sums converge dyadically to the starting
+state, whereas the ordinary size of $z_w$ affects the descent boundary.
+These are distinct consequences of the same exact identity.
+
 An integer-admissible walk has actual positive integer checkpoints
 $(N+z_k)/\rho_k$ at every time.  An infinite such walk with $D_k\le1$
 never reaches one; conversely, a least nonterminating input supplies
@@ -52,6 +82,13 @@ to integer Collatz by strong induction on the original input.
 \source{collatz_ordinal/rational_bridge/rational_dynamics/REPORT.md}
 
 \subsection{Distinct odd checkpoints force a sixth-power inequality}
+
+The score identity keeps the order of all parity bits.  A coarser
+necessary condition can forget their order and retain their count,
+provided the actual odd states are distinct.  Distinct positive odd
+integers cannot all be small: after sorting them, successive values
+are separated by at least two.  This elementary spacing fact controls
+the entire accumulated contribution of the $+1$ terms.
 
 \begin{theorem}[Exact distinct-odd product bound]
 \label{constraint:sixth-power}
@@ -163,6 +200,9 @@ Set
  \label{constraint:filtered-grid}
 \end{equation}
 The enumeration gives both $y_i\ge N+2i$ and $y_i\ge L+3i$.
+The first comparison retains the previous bound.  The second uses
+the missing multiples of three to increase the spacing of the
+comparison grid; a ninth power now makes its product telescope.
 
 \begin{theorem}[Exact filtered product and a ninth-power bound]
 \label{constraint:ninth-power}
@@ -228,6 +268,13 @@ target as large as $131$.  This comparison concerns the specified count pair.
 
 \subsection{Cumulative multiplier records}
 \label{constraint:multiplier-records}
+
+It is useful to observe only odd states when discussing repeated
+growth and contraction.  The index $j$ in the next formulas counts
+odd checkpoints, while $E_j$ counts all shortcut steps elapsed before
+that checkpoint.  A record bound concerns the largest multiplier
+seen so far, and does not assert that the multipliers increase at
+every checkpoint.
 
 Use the unrestricted odd accelerated orbit
 $X_{j+1}=U(X_j)=(3X_j+1)/2^{e_j}$, $e_j=\vTwo(3X_j+1)\ge1$, starting at the
@@ -321,6 +368,12 @@ using $3t-2\ge2t$ and $6t-7<6t$.
 An upper multiplier cap alone limits the number of distinct integer
 states.  This gives a finite exit from every fixed positive band, with
 no restriction on the ratio of its boundaries.
+There are two reasons an orbit cannot remain in such a band: distinct
+integer states eventually violate the upper cap, while a positive
+periodic orbit repeatedly multiplies its cumulative coefficient by
+a fixed number below one and eventually violates the lower cap.
+The proof must include both possibilities because nontrivial positive
+integer cycles have not been excluded.
 
 \begin{theorem}[Finite upper-cap alternative and multiplier-band exit]
 \label{constraint:band-exit}

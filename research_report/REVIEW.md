@@ -1,3 +1,89 @@
+# Global expository revision and literature review
+
+Date: 7 December 2026. Baseline: merged main at
+93b82bca7f1807dd99fbf640a0cddbb70168fb26.
+Branch: docs/expository-foundations.
+Earlier research snapshot: 5aa9ecca337797b289f2be1b7ca39d30a1261b7a.
+
+## Purpose and organization
+
+The manuscript now has a reader guide, a common notation table, five
+background chapters, three distinct research parts, a dedicated rStation
+review, and a final section organized by exact remaining premises.
+The expanding paired-block example has its own section, after the
+necessary word and approximation background. Detailed historical
+catalogs and longer proofs remain in appendices.
+
+Motivation and worked examples were added throughout the core sections:
+a smaller-source certificate, finite parity cylinders, rational cycles,
+a rational generator index path, a retained-target score table, maximal
+phase growth, rational centers, inverse integer spacing, logarithmic
+centers, Hensel roots, and the two-adic error of a formal approximant.
+The original theorem statements and labels are preserved.
+
+## Mathematical and source review
+
+The new dyadic, approximation and symbolic-word components were authored
+independently and cross-reviewed. The root density and rank chapters
+received an independent read-only mathematical review. The review
+checked:
+
+- Denominator reduction, rational codes versus rational states, and
+  eventual periodicity versus the basin of one.
+- Hensel uniqueness and exact valuation transfer; global algebraic
+  degree versus a local Q3 embedding; height and complex-log bounds.
+- Continued-fraction determinants and finite denominator envelopes.
+- One-sided Morse–Hedlund, every mechanical intercept and endpoint
+  convention, commutation, cube-freeness, formal products, and exact
+  Padé errors.
+- The fixed-k density limit, coarse finite exceptional count, and
+  arbitrary nonmonotone bounded resets.
+- The signed correction requirement and its precise sufficient
+  right-hand side, periodic equality alternatives, and the separation
+  between residual-family and universal coverage.
+
+Short background results have proofs rather than unsupported citations.
+The source notes identify original papers, author expositions, and
+metadata-only access. The original Rhin proof remains uninspected;
+the report retains its existing transparent use of the explicit
+statement in Siefken. No newly discovered deep theorem is imported.
+
+The rStation review compares post 6 and seven papers with dates,
+versions, time conventions and audit status. The positive-rational
+linear complexity interface is independently reproduced. Two readers
+verified that paper 16's appended reviewer report accepts its newest
+extensions despite stale pending-review language in its body.
+The stronger automatic/substitution and superlinear complexity claims
+remain literature statements awaiting our independent deep audit.
+
+## Verification and scope
+
+Root executed all four new exposition drivers. They check exact finite
+examples and arithmetic interfaces; general claims rest on written
+proofs. All earlier 346 research source hashes are preserved. The
+historical formal receipts and 464 audited declarations retain their
+existing scope. There is no new Lean declaration or historical Lean
+replay claim.
+
+The final build, static reference audit, complete old-label preservation,
+source snapshot comparison, and rendered PDF inspection are recorded
+in report_validation.json. All 99 labeled original formal-statement
+blocks retain their text. The catalogue's [d-1/d] type is checked
+against all 41 frozen coefficient pairs.
+
+## Separate continuation branches
+
+The common exposition is prepared for review on its own branch.
+Independent inverse, actual-parity, and structured-approximation branches
+inherit it. The first two contain quantitative research briefs; the
+structured branch additionally records the independently checked finite
+factor-graph interface from the literature comparison. Their unmerged
+notes are not dependencies of this report.
+
+---
+
+# Historical revision reviews
+
 # Rational-tail approximation review
 
 Date: 7 December 2026. Starting unmerged commit:

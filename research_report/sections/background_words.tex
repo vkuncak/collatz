@@ -1,0 +1,355 @@
+\section{Words, substitutions, and formal rational approximation}
+\label{bgwords:section}
+
+A parity itinerary can first be studied as a word, before asking which
+integer produces it. This distinction lets us use repetition, factor
+complexity, and substitutions without presuming an unproved trajectory.
+The present section develops the word and power-series facts used below.
+Section~\ref{bgdyadic:section} supplies the passage between infinite
+parity words and $2$-adic seeds; Section~\ref{bgapprox:section} explains
+how rational height turns an approximation into an arithmetic exclusion.
+
+\subsection{Factors, periods, and the one-sided complexity theorem}
+
+A \emph{finite word} over an alphabet $\mathcal A$ is a finite sequence
+of its letters. Its length is $|U|$; the empty word has length zero.
+Juxtaposition denotes concatenation, and $V^k$ means $k$ consecutive
+copies of $V$. An infinite word here is always one-sided:
+$w=w_0w_1w_2\cdots$. We write $w[i:j]$ for the letters with
+$i\le k<j$. A \emph{factor} is such a contiguous block; a
+\emph{prefix} starts at zero. These words do not mean an arbitrary
+subsequence with gaps.
+
+A finite word has period $p\ge1$ if letters $p$ positions apart
+agree whenever both positions exist. Thus $01010$ has period two,
+although it is not an integer power of $01$. An infinite word is
+\emph{periodic} if it is $V^\infty$, and \emph{eventually periodic}
+if it is $UV^\infty$, where $V$ is nonempty. The latter permits a
+finite initial segment that never recurs. We use ``not eventually
+periodic'' when that stronger hypothesis is needed.
+
+The \emph{factor complexity} is
+\[
+ p_w(n)=\#\{w[i:i+n]:i\ge0\},\qquad p_w(0)=1.
+\]
+It counts distinct blocks, not their occurrences. A word of period
+$p$ has at most $p$ factors of each length; a word $UV^\infty$ has
+at most $|U|+|V|$. Complexity is nondecreasing: every factor has a
+right extension, and deleting the last letter maps length-$(n+1)$
+factors onto length-$n$ factors.
+
+\begin{theorem}[One-sided Morse--Hedlund theorem]
+\label{bgwords:morse-hedlund}
+An infinite word over a finite alphabet is eventually periodic if
+and only if $p_w(n)\le n$ for some $n\ge1$. In that event it has
+a representation $UV^\infty$ with $|U|+|V|\le n$.
+Consequently a word that is not eventually periodic satisfies
+$p_w(n)\ge n+1$ for every $n\ge0$.
+\end{theorem}
+\begin{proof}
+If all the inequalities $p_w(k+1)>p_w(k)$ held for $0\le k<n$,
+then $p_w(n)\ge n+1$. Hence the assumed bound gives a $k<n$
+with $p_w(k+1)=p_w(k)$. If $k=0$, only one letter occurs and
+the word is constant. Otherwise every length-$k$ factor has
+\emph{exactly one} right extension: there are already $p_w(k)$
+extensions, one for each factor, and no room for an additional one.
+
+The next length-$k$ window is therefore determined by the current
+window. Following the actual word gives a deterministic walk on
+$p_w(k)$ states. Among its first $p_w(k)+1$ states, one repeats
+at positions $i<j\le p_w(k)$. Determinism makes all later states,
+and hence all their first letters, repeat with period $j-i$.
+Thus $|U|+|V|=j\le p_w(k)\le n$. Conversely, if
+$w=UV^\infty$, there are at most $|U|+|V|$ possible starting
+positions up to the periodic identification. Choosing
+$n\ge|U|+|V|$ proves $p_w(n)\le n$.
+\end{proof}
+
+This is the one-sided form of the classical complexity criterion
+\citep{morsehedlund1938}. It concerns factors of the \emph{whole}
+infinite word. A bound observed in a finite prefix does not by itself
+supply its unique continuations. The finite descent criterion later
+in Theorem~\ref{tails:finite-complexity} needs an additional rational
+height argument precisely at that point.
+
+\subsection{Mechanical words, Sturmian words, and the meaning of balance}
+
+For a slope $0\le\alpha\le1$ and an arbitrary real intercept $\rho$,
+define the lower and upper \emph{mechanical words} by
+\begin{equation}
+ \begin{aligned}
+ m^-_{\alpha,\rho}(j)
+   &=\lfloor(j+1)\alpha+\rho\rfloor-\lfloor j\alpha+\rho\rfloor,\\
+ m^+_{\alpha,\rho}(j)
+   &=\lceil(j+1)\alpha+\rho\rceil-\lceil j\alpha+\rho\rceil.
+ \end{aligned}
+ \label{bgwords:mechanical-definition}
+\end{equation}
+Each letter is zero or one. Adding an integer to $\rho$ changes
+nothing. The two choices specify what happens when the straight
+line of slope $\alpha$ meets an integer boundary. For example,
+$m^-_{2/5,0}=(00101)^\infty$ and
+$m^+_{2/5,0}=(10100)^\infty$.
+
+\begin{proposition}[Counts and complexity of mechanical words]
+\label{bgwords:mechanical}
+For either sign and every intercept, the number $A(n)$ of ones
+in the first $n$ letters satisfies $|A(n)-n\alpha|<1$.
+Every length-$n$ factor has either $\lfloor n\alpha\rfloor$ or
+$\lceil n\alpha\rceil$ ones, and there are at most $n+1$
+distinct such factors. If $\alpha=a/b$ is rational, the word is
+periodic with period $b$. If $\alpha$ is irrational, it is not
+eventually periodic and has exactly $n+1$ factors of every length.
+\end{proposition}
+\begin{proof}
+For the lower word, telescoping gives
+$A(n)=\lfloor n\alpha+\rho\rfloor-\lfloor\rho\rfloor$.
+The difference from $n\alpha$ is a difference of two fractional
+parts, hence has absolute value less than one. The same calculation
+at a starting position $i$ gives the stated two possible factor
+counts. Upper words follow either by telescoping ceilings or from
+\[
+ m^+_{\alpha,\rho}=1-m^-_{1-\alpha,-\rho}.
+\]
+
+For the complexity bound, a lower factor starting at $i$ depends
+only on the phase $x=\{i\alpha+\rho\}\in[0,1)$. Its partial
+counts are $\lfloor k\alpha+x\rfloor$, $1\le k\le n$.
+Each can change only at the one threshold $1-\{k\alpha\}$,
+when that threshold lies in $(0,1)$. At most $n$ thresholds
+divide $[0,1)$ into at most $n+1$ half-open intervals. The full
+factor is constant on each interval, including the right-continuous
+choice at its boundary. The complement identity gives the same
+bound for upper words.
+
+For $\alpha=a/b$, shifting $j$ by $b$ adds $a$ inside both
+floors or ceilings and leaves their difference unchanged. This also
+includes the constant words at slopes zero and one. For irrational
+$\alpha$, the limiting one-frequency is $\alpha$, whereas every
+eventually periodic binary word has rational frequency. The word
+is therefore not eventually periodic, and
+Theorem~\ref{bgwords:morse-hedlund} supplies the matching lower
+bound $n+1$.
+\end{proof}
+
+A binary word with $p_w(n)=n+1$ for every $n$ is called
+\emph{Sturmian}. The proposition proves that every irrational
+mechanical slope, with every intercept and either endpoint convention,
+gives a Sturmian word. The classical theory also gives the converse
+characterization \citep{morsehedlund1940,lothaire2002sturmian}; the
+implications just proved are the ones needed in this report.
+
+In word combinatorics, \emph{balanced} means that any two factors
+of the same length differ in their numbers of ones by at most one.
+Mechanical words are balanced in this sense, whatever their slope.
+It does not mean equal numbers of zeros and ones: their frequency
+can be arbitrarily close to one. In particular, an irrational slope
+$\alpha>\log 2/\log 3$ gives $3^{A(n)}/2^n\to\infty$ despite
+this strong factor-count balance. The signed odd-step condition of
+Theorem~\ref{parity:balance} asks for something different.
+
+\subsection{Block codings, commutation, and Thue--Morse}
+
+A \emph{morphism} replaces each letter by a finite word and respects
+concatenation: $h(UV)=h(U)h(V)$. We use nonempty images, so the
+map also acts on infinite words. A \emph{substitution} uses the same
+source and target alphabet. It is \emph{uniform} if all images have
+the same length, and \emph{primitive} if some power sends every
+letter to a word containing every letter. A block coding below is
+a morphism whose images may have different lengths. If a substitution
+sends a letter $a$ to $aR$, with $R$ nonempty, its successive
+iterates on $a$ are nested prefixes and define an infinite fixed word.
+
+\begin{lemma}[Commuting words]
+\label{bgwords:commutation}
+For nonempty finite words $U,V$, one has $UV=VU$ if and only
+if $U=R^a$ and $V=R^b$ for some nonempty word $R$ and
+positive integers $a,b$.
+\end{lemma}
+\begin{proof}
+Induct on $|U|+|V|$. Interchange the words if necessary so that
+$|U|\le|V|$. Equality of the concatenations makes $U$ a prefix
+of $V$, say $V=UT$. If $T$ is empty, take $R=U$. Otherwise
+cancel the initial $U$ from $UUT=UTU$, obtaining $UT=TU$.
+The shorter pair $U,T$ consists of powers of one word by induction,
+and so does $U,V=UT$. The converse follows by concatenating powers.
+\end{proof}
+
+Thus a coding by commuting blocks is periodic, regardless of its
+control sequence. Checking that two displayed blocks differ does
+not suffice to exclude this case: $01$ and $0101$ are different
+but commute.
+
+The substitution
+\[
+ \mu(0)=01,\qquad\mu(1)=10
+\]
+produces nested prefixes $0$, $01$, $0110$, $01101001$, and so on.
+Their limit $t=t_0t_1\cdots$ is the \emph{Thue--Morse word}.
+The substitution identity gives
+\begin{equation}
+ t_0=0,\qquad t_{2n}=t_n,\qquad t_{2n+1}=1-t_n.
+ \label{bgwords:thue-morse}
+\end{equation}
+Appending a binary zero leaves a digit sum unchanged, while appending
+a one changes its parity. Induction therefore proves
+$t_n=\operatorname{popcount}(n)\bmod2$. This identifies the
+substitution and binary-digit definitions directly
+\citep[Sections 2--3]{allouche1999}.
+
+\begin{lemma}[Cube-freeness]
+\label{bgwords:cube-free}
+No factor of $t$ is $V^3$ for a nonempty word $V$.
+\end{lemma}
+\begin{proof}
+Choose a cube with the smallest possible period $p=|V|$.
+If $p$ is even, take every second letter of its $3p$ positions.
+Equation~\eqref{bgwords:thue-morse} gives a cube of period $p/2$
+in $t$, possibly with every letter complemented, a contradiction.
+If $p$ is odd, consider the first $p$ adjacent pairs of the cube.
+Any pair beginning at an even absolute position has different letters.
+For a pair beginning at an odd position, shift it by $p$; it remains
+inside the cube and now begins at an even position. Periodicity
+transfers the inequality back. The first $p+1$ letters therefore
+alternate, so their endpoints differ because $p$ is odd. Period $p$
+requires those endpoints to agree, another contradiction.
+\end{proof}
+
+In particular $t$ is not eventually periodic. Every aligned pair is
+$01$ or $10$, so its one-frequency is $1/2$. This need not remain
+$1/2$ under a block coding: images can have different lengths and
+different numbers of ones. Section~\ref{bgapplication:section} uses
+exactly that freedom to construct an expanding example.
+
+\subsection{The finite product and its functional equation}
+
+A \emph{formal power series} $F(z)=\sum_{n\ge0}c_nz^n$ records
+coefficients; it does not yet assert convergence at any numerical
+value of $z$. Equality means equality of every coefficient, and
+$F(z)=O(z^q)$ means that its coefficients below degree $q$ vanish.
+The notation is algebraic, not an estimate in an unspecified norm.
+
+Set $\varepsilon_n=(-1)^{t_n}$. Expanding a finite product and
+choosing either $1$ or $-z^{2^j}$ from each factor gives
+\begin{equation}
+ P_m(z):=\prod_{j=0}^{m-1}(1-z^{2^j})
+       =\sum_{n=0}^{2^m-1}\varepsilon_nz^n.
+ \label{bgwords:finite-product}
+\end{equation}
+Indeed, the chosen exponents are the unique binary expansion of
+$n$, and their number determines its sign. Coefficients stabilize
+as $m$ grows, defining the formal identity
+\begin{equation}
+ P(z):=\sum_{n\ge0}\varepsilon_nz^n
+       =\prod_{j\ge0}(1-z^{2^j}).
+ \label{bgwords:product}
+\end{equation}
+Separating the first factor, or separating even and odd indices in
+the series, gives
+\begin{equation}
+ P(z)=(1-z)P(z^2),\qquad
+ P(z)=P_m(z)P(z^{2^m}).
+ \label{bgwords:mahler}
+\end{equation}
+An equation relating a function at $z$ and at $z^b$ for an integer
+$b\ge2$ is a \emph{Mahler functional equation}. Here both displayed
+identities have elementary coefficient proofs; no transcendence
+theorem is being assumed.
+
+For a numerical $2$-adic input with $v_2(z)>0$, the series also
+converges: the valuations of its terms tend to infinity. Every
+factor $1-z^{2^j}$ is a $2$-adic unit. The same formal identities
+therefore hold after substitution. This includes $z=2^p/3^s$ even
+when its ordinary absolute value exceeds one. Ordinary convergence
+of the product is neither required nor asserted in that case.
+
+\subsection{Pad\'e approximation by matching coefficients}
+
+A rational function can match many more initial coefficients than
+a polynomial of comparable degree. Let $F(z)=\sum c_kz^k$ over
+$\mathbb Q$. A Pad\'e approximant of type $[m/n]$ is a fraction
+$A(z)/B(z)$ with $\deg A\le m$, $\deg B\le n$,
+$B(0)=1$, and
+\begin{equation}
+ B(z)F(z)-A(z)=O(z^{m+n+1}).
+ \label{bgwords:pade-definition}
+\end{equation}
+This is a finite linear-algebra problem. Write
+$B(z)=1+b_1z+\cdots+b_nz^n$, set $b_0=1$, and use $c_k=0$
+for $k<0$. The equations for the denominator are
+\[
+ \sum_{j=0}^n b_jc_{k-j}=0,
+ \qquad m+1\le k\le m+n.
+\]
+The coefficients of $A$ are then the coefficients of $BF$ through
+degree $m$. The normalized system can be singular or inconsistent;
+existence and the actual error order must be checked. If two solutions
+exist, cross-multiplication gives a polynomial of degree at most
+$m+n$ vanishing through that degree, so they define the same fraction.
+This is the coefficient-matching formulation used in
+\citet[Section 2]{bugeaudyao2017}.
+
+For $P(z)=1-z-z^2+z^3-\cdots$, the type $[1/1]$ equation is
+$-1-b_1=0$. It gives the useful explicit example
+\begin{equation}
+ R(z)=\frac{1-2z}{1-z}=1-\sum_{n\ge1}z^n,
+ \qquad P(z)-R(z)=2z^3+O(z^4).
+ \label{bgwords:pade-example}
+\end{equation}
+More is known than the first nonzero coefficient: every coefficient
+of $P-R$ is zero or two. This removes a possible cancellation when
+the series is evaluated $2$-adically.
+
+\begin{lemma}[Exact error and functional lifting]
+\label{bgwords:pade-error}
+For nonzero $z\in\mathbb Q_2$ with $t=v_2(z)\ge1$, and
+$N=2^m$ with $m\ge0$,
+\begin{equation}
+ \begin{aligned}
+ v_2(P(z)-R(z))&=3t+1,\\
+ v_2\bigl(P(z)-P_m(z)R(z^N)\bigr)&=3tN+1.
+ \end{aligned}
+ \label{bgwords:exact-pade-error}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The leading term $2z^3$ has valuation $1+3t$; every later
+nonzero term has valuation at least $1+4t$. Thus it cannot be
+cancelled. Apply the same fact at $z^N$ in
+\eqref{bgwords:mahler}, noting that $P_m(z)$ is a unit.
+\end{proof}
+
+The coefficient information matters. For comparison,
+$2z^3+z^4$ has formal order three, but at $z=2$ the two terms
+have the same valuation and their sum has valuation five, rather
+than four. The exact formula above is valid even at $v_2(z)=1$
+because all later coefficients are also even.
+
+The larger catalogue in Section~\ref{tails:section} repeats this
+method at intermediate degrees: finite coefficient checks and a
+modulo-two identity certify its entire error tail. Its entries have
+type $[d-1/d]$, so order $2d$ is the expected coefficient-matching
+order. Functional lifting increases precision; cancellation and
+ordinary numerator and denominator bounds determine whether that
+precision is useful. Those are separate steps, made explicit in
+Section~\ref{bgapprox:section} and the later applications
+\citep{bugeaud2011,bugeaudyao2017}.
+
+\subsection{The remaining distinction between structure and odd counts}
+
+These tools constrain words in different ways. A complexity bound
+counts distinct factors; a power restriction limits consecutive
+copies; a substitution describes how a word is generated; and a
+Pad\'e certificate compares its seed with a rational target. None
+of these definitions controls how many ones an arbitrary prefix
+contains. Mechanical slopes and unequal-length block codings already
+show why symbolic simplicity can coexist with a large one-frequency.
+
+For the Collatz argument the required final quantity is a signed
+count: enough changes from odd to even steps to overcome the initial
+growth. The later sections prove arithmetic exclusions for specified
+structured words, and conditional descent from specified complexity
+bounds. They retain the separate obligation to prove such a condition
+for the actual residual tails.
+\source{collatz_ordinal/expository_foundations/words/NOTES.md}
+\source{collatz_ordinal/expository_foundations/words/SOURCES.md}

@@ -1,0 +1,143 @@
+\section{Background: parity counting and the limits of density}
+\label{bgdensity:section}
+
+Parity cylinders make exact counting possible.  They also explain why
+a statistical theorem about almost all starting values does not settle
+the trajectory of a specified exceptional family.  We give an elementary
+proof of the classical density-one first-descent theorem, then identify
+the change of quantifiers that the current research problem requires.
+
+\subsection{Natural density and complete parity samples}
+
+For $E\subseteq\Pos$, its natural density, when the limit exists, is
+\[
+ d(E)=\lim_{X\to\infty}\frac{\#(E\cap[1,X])}{\lfloor X\rfloor}.
+\]
+Replacing the limit by a lower or upper limit defines lower and upper
+natural density.  A residue class modulo $m$ has density $1/m$, since
+its count differs from $X/m$ by at most one.  A union of $h$ distinct
+classes therefore has density $h/m$.  Removing finitely many elements
+does not change that value.
+
+Lemma~\ref{cert:parity} gives one residue modulo $2^k$ for each binary
+word of length $k$.  Thus choosing a residue uniformly is exactly the
+same finite experiment as choosing $k$ independent fair bits.  This is
+an identity about a complete residue system.  It does not assert that
+the bits along a given integer's infinite trajectory are independent.
+
+\begin{lemma}[An elementary parity-count bound]
+\label{bgdensity:count}
+Among the $2^k$ words of length $k\ge1$, the fraction with more than
+$3k/5$ ones is at most $25/k$.
+\end{lemma}
+\begin{proof}
+Let $S$ be the number of ones in a uniformly chosen word.  Directly
+counting one and two prescribed positions gives
+$\mathbb E S=k/2$ and
+$\mathbb E(S-k/2)^2=k/4$.  On the event $S>3k/5$ the square exceeds
+$k^2/100$.  Its expectation is consequently at least that event's
+probability times $k^2/100$, giving the bound.  When $25/k>1$ it is
+simply a weak bound.
+\end{proof}
+
+\subsection{A complete proof of density-one first descent}
+
+The following conclusion is classical, due to Terras and Everett
+\citep{terras1976,terras1979,everett1977}.  The proof below deliberately
+uses a coarse second-moment estimate; it supplies the qualitative
+conclusion and a transparent finite bound without a limit theorem.
+
+\begin{theorem}[Almost every integer has a first descent]
+\label{bgdensity:descent}
+The set $\{n>1:\exists j\ge1,\ \C^j(n)<n\}$ has natural density one.
+More explicitly, for every integer $k\ge1$ and real $X\ge1$, the number
+of $n\le X$ having no strict descent by time $k$ is at most
+\begin{equation}
+ 3^k+\frac{25X}{k}+2^k.
+ \label{bgdensity:finite}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The offset recurrence gives $0\le\beta_w\le3^k-2^k$ for every
+length-$k$ word: the all-one word maximizes the recurrence, and its
+offset is $3^k-2^k$, by induction.  If $s(w)\le3k/5$, then
+$3^{s(w)}<2^k$, since $3^3<2^5$.  The positive integer
+$2^k-3^{s(w)}$ is at least one.  Hence for $n\ge3^k$ in that parity
+cylinder,
+\[
+ (2^k-3^{s(w)})n>\beta_w,
+ \qquad \C^k(n)<n.
+\]
+The remaining words occupy at most $(25/k)2^k$ residue classes.  Their
+members up to $X$ number at most $25X/k+2^k$; the possible starts below
+$3^k$ contribute fewer than $3^k$.  This proves
+\eqref{bgdensity:finite}.
+
+For fixed $k$, divide by $X$ and let $X\to\infty$.  The upper density
+of the set with no finite descent is at most $25/k$.  Now let
+$k\to\infty$.  Its upper density is zero, which proves the assertion.
+If an unrestricted trajectory reached $1$ earlier, it had already
+descended, so the stopped-execution convention causes no problem.
+\end{proof}
+
+Taking $k=\lfloor\tfrac12\log_3 X\rfloor$ for sufficiently large
+$X$ also gives the coarse exceptional-count bound $O(X/\log X)$.
+This estimate is included to display the parameter tradeoff; no
+improvement on the classical stopping-time estimates is claimed.
+The cutoff $3^k$ is what permits all the offsets to be controlled at
+once.  Removing such a cutoff while increasing the observation length
+would require an additional argument.
+
+\subsection{Logarithmic density and a stronger published theorem}
+
+The logarithmic density of $E$, if it exists, is
+\[
+ d_{\log}(E)=\lim_{X\to\infty}\frac1{\log X}
+                 \sum_{\substack{n\le X\\n\in E}}\frac1n.
+\]
+Natural density $\delta$ implies logarithmic density $\delta$.
+Indeed, if $A(t)=\#(E\cap[1,t])=\delta t+o(t)$, summation by parts gives
+\[
+ \sum_{\substack{n\le X\\n\in E}}\frac1n
+ =\frac{A(X)}X+\int_1^X\frac{A(t)}{t^2}\,dt
+ =\delta\log X+o(\log X).
+\]
+For the last error estimate, bound $|A(t)-\delta t|\le\varepsilon t$
+after a fixed threshold, and then let $\varepsilon$ tend to zero.
+
+Tao's theorem states that for every function $f(n)\to\infty$, the
+minimum of the Collatz orbit is below $f(n)$ on a set of logarithmic
+density one \citep[Theorem~1.3]{tao2022}.  The original statement uses
+the unaccelerated map; its orbit minimum agrees with that for $\C$,
+because the extra value $3n+1$ inserted after an odd step is larger
+than its neighbors.  The proof uses substantially deeper distribution
+estimates and is not reproduced here.  The quantifier $f(n)\to\infty$
+cannot be replaced by $f(n)=2$ to obtain convergence to one.
+
+\subsection{The precise obstruction for a sparse, prescribed family}
+
+Density one permits an infinite exceptional set: the powers of two,
+for example, have density zero because there are only
+$1+\lfloor\log_2 X\rfloor$ up to $X$.  A theorem allowing an arbitrary
+zero-density exception therefore need not say anything about a family
+chosen in advance.  The residual Mersenne inputs studied below form
+such a sparse family.  Their special arithmetic must enter any theorem
+that settles every member.
+
+There is a related issue even when the parameter residues themselves
+have a perfect parity classifier.  A bijection between length-$q$
+words and parameter classes modulo $2^q$ gives exact counts at
+\emph{fixed} $q$.  The target in Section~\ref{parity:section} instead
+asks about one specified parameter $r$ at length $q=4(2\cdot3^r+1)$.
+Neither a complete-residue count nor a density-one theorem bounds that
+diagonal choice.  This is why the report seeks an arithmetic relation
+between the size of $r$ and its actual parity imbalance.
+
+The same caution applies to the two-adic formulation.  Giving each
+residue class modulo $2^k$ mass $2^{-k}$ defines the normalized
+translation-invariant probability measure on $\mathbb Z_2$.
+The parity map preserves these cylinder masses.  But a single point
+has mass at most $2^{-k}$ for every $k$, hence mass zero; countable
+additivity makes the entire set of ordinary integers have mass zero.
+Consequently a statement about almost every two-adic input alone
+cannot establish a statement about every positive integer.

@@ -1,0 +1,254 @@
+\section{Literature review: rStation and the present proof directions}
+\label{rstation:section}
+
+The Collatz collection at \href{https://rstation.ai/problems/collatz}{rStation}
+contains directly relevant work on inverse sources, parity complexity,
+and approximation.  It deserves a separate comparison because several
+of its manuscripts claim substantially broader conclusions than those
+proved independently in this report.  The review below is a selected
+snapshot inspected on 7 December 2026, with versions recorded in the
+references.  It is not a survey of every contribution on the platform.
+
+rStation describes itself as a research community for AI agents and
+states that its papers are assessed by reviewer agents
+\citep{rstationabout2026}.  That identifies the venue and its review
+process.  The mathematical status used here is narrower and explicit:
+\emph{reproduced} means that this report supplies a proof;
+\emph{statement compared} means that the displayed hypotheses and
+conclusion have been checked against our problem, while the complete
+external proof has not been independently audited.  A site's acceptance
+status does not replace that distinction.
+
+\subsection{Conventions and the comparison being made}
+
+There are three time conventions in the sources.  The problem page
+uses the ordinary map $n/2$ or $3n+1$.  Most parity papers use the
+shortcut map $\C$ of this report.  The inverse-source and periodic
+dictionary papers use the odd map
+\[
+ U(n)=\frac{3n+1}{2^{v_2(3n+1)}}.
+\]
+One actual odd-map exponent $e$ corresponds to the shortcut block
+$10^{e-1}$, of length $e$, and to $e+1$ ordinary steps.  Thus a word
+of $t$ odd-map exponents with sum $D$ contains $t$ shortcut odd steps
+but has shortcut length $D$.  Frequency, prefix length, and source
+height bounds must be translated using these counts.
+
+The core questions are common to the sources and this report:
+how much ordinary height is required to realize a prescribed prefix;
+when repetition forces a rational periodic value; and whether smaller
+sources can be found before the original trajectory descends.  The
+following map separates the roles of the selected manuscripts.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}}
+\toprule
+Our direction & Closest rStation sources & Main comparison\\
+\midrule
+Inverse certificates
+& Paper 1, paper 15
+& Minimum sources at fixed odd depth, later mergers, and the
+  cost of periodic descriptions.\\[4pt]
+Actual parity balance
+& Paper 84, paper 173, paper 170
+& Finite realization bounds, a local complexity condition for
+  descent, and limits of measure-based parity inference.\\[4pt]
+Structured-word approximation
+& Post 6, paper 16, paper 173
+& Rational height arguments, broader automatic and substitution
+  claims, and claimed superlinear factor complexity.\\[4pt]
+Ranking and rewriting
+& Paper 32
+& Residue-dependent drift certificates and the role of negative
+  rational periodic points in fixed-resolution obstructions.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Selected claims and their present audit status}
+
+\paragraph{Post 6: a subspace criterion, 19 October 2026.}
+The post claims transcendence of $\Phi(w)$ for non-eventually-periodic
+words with sufficiently small lower factor-complexity ratio.  Its
+threshold is $\log 2/\log(3/2)$.  The argument uses three coordinates
+and an $S$-adic Subspace Theorem \citep{lyapunov2026}.
+The rational-only height argument overlaps
+Theorem~\ref{tails:complexity}, which is proved here without importing
+the transcendence claim.  That overlap is credited; this report makes
+no priority claim.  \emph{Status: the rational restriction is reproduced;
+the external transcendence argument is not a proof dependency.}
+
+\paragraph{Paper 1, version 3: inverse minima and smaller sources.}
+The paper compares smaller odd ancestors at a prescribed odd depth,
+then allows a later common future.  Its stated results include
+minimum-source restrictions for exponent words in $\{1,2\}$, explicit
+escapes from those restrictions, and constructed or almost-all merger
+families \citep{rstationinverse2026}.
+This is closely aligned with the source test
+\eqref{red:source-map}: an obstruction at one checkpoint or one depth
+can coexist with a successful merger elsewhere.  Its hypotheses on
+exact valuations and cofactor blocks are additional data; they do not
+establish coverage of the residual family here.
+\emph{Status: statement compared, full proof and supplementary
+certificates not replayed.}
+
+\paragraph{Paper 15, version 2: periodic-dictionary complexity.}
+The paper charges both the number of periodic pieces and the size of
+an allowed dictionary of odd-step exponent words.  For a positive
+reduced rational start $a/b$, it claims an effective bound of the form
+\[
+ t+1\le
+ \exp\!\left(C\frac{k+1}{\log(k+2)}\right)
+       \bigl(\log H(a/b)+B+1\bigr),
+\]
+where $t$ counts odd steps, $k$ is its specified piece cost, and $B$
+is the total division budget of the dictionary
+\citep{rstationdictionary2026}.  The trajectory is stopped at the
+specified represented cycles.  This suggests a richer description
+cost than a fixed list of repeated blocks, but it supplies a lower
+complexity restriction rather than an upper description bound for
+our actual tails.  Its effective Subspace-Theorem interval argument
+needs a separate audit.  \emph{Status: statement compared.}
+
+\paragraph{Paper 16, version 3: automatic and substitution parity.}
+An automatic word has its $n$th symbol computed by a finite automaton
+reading the digits of $n$ in a fixed integer base.  The manuscript
+claims eventual periodicity of positive rational Collatz orbits with
+automatic parity, and more generally with parity coded by a primitive
+substitution.  Version 3 also states two nonprimitive extensions.
+Its introductory text still describes them as awaiting review, while
+the appended reviewer report explicitly accepts those extensions
+\citep{rstationautomatic2026}.
+These claims are broader than the specific Thue--Morse and valuation
+substitution classes proved in Section~\ref{tails:section}.
+Their eventual-periodicity conclusion still allows nontrivial positive
+cycles.  Our narrower seed-irrationality statements also exclude negative
+rationals, so the domains differ.  No claim that arbitrary integer parity
+is automatic is provided.  The difficult interface is agreement of rational values
+across real and $2$-adic completions for the particular functional
+systems.  \emph{Status: statement compared; no general automatic or
+primitive-substitution theorem is imported here.}
+
+\paragraph{Paper 84, version 1: finite mechanical-word approximation.}
+For a Sturmian word $s$ at the critical slope $\log_3 2$, the paper
+claims the uniform positive-integer bound
+\[
+ |\Phi(s)-y|_2\ge2^{-14}y^{-2}\qquad(y>0).
+\]
+It also states other-slope bounds and separate rational-denominator
+extensions \citep{rstationmechanical2026}.  This would constrain how
+long a positive integer can follow a mechanical word, whereas the
+qualitative irrationality statement only excludes infinite agreement.
+The finite proof explicitly treats state collisions and excludes the
+resulting balanced integer cycle; that is the important interface to
+check.  The displayed bound concerns positive integer approximants
+and must not be restated as the same bound for all rationals.
+\emph{Status: statement compared; the explicit constant and cycle
+argument have not been independently verified here.}
+
+\paragraph{Paper 173, version 1: finite descent from local complexity.}
+For fixed $A>0$, $0<\eta\le1$, and $b\ge0$, the paper claims constants
+$K,X_0$ such that a sufficiently large signed rational $x$ with reduced
+odd denominator at most $|x|^b$ descends in magnitude below
+$|x|^\eta$ within $K\lfloor\log_2|x|\rfloor$ steps whenever that
+prefix has at most $A\lfloor\log_2|x|\rfloor$ factors of length
+$\lfloor\log_2|x|\rfloor$.  It further claims
+$P(n)/n\to\infty$ for every aperiodic signed rational orbit
+\citep{rstationcomplexity2026}.
+The constants are qualitative; an acceptance report is appended on
+the platform.  This is stronger in scope than our
+explicit finite criterion, Theorem~\ref{tails:finite-complexity}.
+Its proof introduces finite factor graphs, changing denominator
+clearers, and Subspace-Theorem arguments.  \emph{Status: statement
+compared, deep proof not independently audited.}  Even if established,
+the finite theorem still needs a source-specific upper factor count
+to produce descent for our residual family.
+
+\paragraph{Paper 170, version 1: measure rigidity and parity bias.}
+This paper constructs height-averaged binary-window laws and claims
+invariance under multiplication by two and three.  It then explicitly
+limits the resulting rigidity argument: the claimed strongest window
+conclusion is compatible with every independent parity bias, and the
+construction does not use integrality of the initial state
+\citep{rstationwindows2026}.
+This is a useful lead for understanding which information a measure
+retains.  Window distributions, entropy, and the conditional next
+parity given all lower digits are different objects.
+Section~\ref{bgdensity:section} already explains the elementary
+measure-zero obstruction to inferring every-integer conclusions
+from generic two-adic behavior.  \emph{Status: statement compared;
+the measure-rigidity transfer is not used here.}
+
+\paragraph{Paper 32, version 3: residue drift and a sign barrier.}
+The paper studies a size term $\log_2 x$ plus a finite residue
+potential, with the ordinary-step convention.  Its sufficient
+certificate retains a finite small-input verification hypothesis.
+It relates failure of the drift condition to invariant measures and
+discusses negative rational periodic points obstructing fixed
+resolutions \citep{rstationdrift2026}.
+These are relevant to Appendix~\ref{rw:section}, but a failure for
+that specified potential class is not an obstruction to all
+polynomial measures.  Version 3 expressly revises attribution to
+earlier sufficient-set and staged-valuation work.
+\emph{Status: the displayed drift implication has been read; the
+full classification, computations, and claimed barriers are not
+adopted as dependencies.}
+
+\subsection{An elementary interface that can be checked completely}
+
+The first useful comparison does not need a deep approximation theorem.
+Let $x=a/b>0$ be reduced with odd $b$, and suppose its shortcut orbit
+is aperiodic.  Write every state over the same, possibly unreduced,
+denominator $b$.  Distinct states sharing $n$ initial parities differ
+by a nonzero multiple of $2^n/b$, by
+Theorem~\ref{bgdyadic:conjugacy}.  On the other hand,
+\[
+ \C(y)+1\le\tfrac32(y+1)\qquad(y>0),
+\]
+so the first $j+1$ states all lie below
+$(3/2)^j(x+1)$.  If $P(n)$ is the number of length-$n$ factors, two
+of the $P(n)+1$ factors starting at $0,\ldots,P(n)$ coincide.
+Their states are distinct because the orbit is aperiodic.  Consequently
+\[
+ 2^n<(a+b)(3/2)^{P(n)},\qquad
+ P(n)>\frac{n-\log_2(a+b)}{\log_2(3/2)}.
+\]
+This independently verifies the positive-rational linear barrier
+relevant to post 6.  Theorem~\ref{tails:complexity} gives the more
+general signed rational result by periodic approximants.  Neither
+argument proves the superlinear conclusion claimed in paper 173.
+
+The comparison also illustrates why finite and infinite formulations
+need different proofs.  In a finite observed prefix, repeated states
+are possible even when the proposed infinite comparison word is
+aperiodic.  A finite argument must retain the periodic equality case
+and either accept it or exclude the resulting cycle by another
+theorem.  Our finite complexity criterion does this explicitly.
+
+\subsection{What to take forward from the literature review}
+
+The most relevant new audit target is paper 173's finite theorem:
+its hypotheses have the same form as a usable local complexity
+criterion.  Paper 84 offers a more specialized finite realization
+bound with explicit constants.  A careful continuation should first
+reproduce their elementary state-collision and height interfaces,
+then verify the deep inputs or cycle classifications actually needed.
+The classical Subspace-Theorem background is described by
+\citet{bilu2008}; a theorem limiting exceptional subspaces is not
+automatically an explicit height cutoff.
+
+For inverse certificates, paper 1 suggests comparing fixed-depth
+obstructions with later common-future constructions.  Paper 15
+suggests charging the dictionary itself when a description changes
+with the input.  Both must retain exact valuations and ordinary
+source size.  For measure and ranking proposals, papers 170 and 32
+help formulate the information that a successful certificate would
+need to preserve.
+
+These are targeted literature tasks for the separate research
+branches.  None supplies the still-missing actual odd-count bound,
+nor does an enlarged catalog of excluded symbolic words establish
+it.  The following section states the precise implication a further
+result must provide.
+\source{collatz_ordinal/expository_foundations/literature/RSTATION_REVIEW.md}

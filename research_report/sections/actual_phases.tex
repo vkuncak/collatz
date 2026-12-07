@@ -1,6 +1,14 @@
 \section{Actual phases, retained-target clipping, and the internal bridge}
 \label{phase:section}
 
+A maximal phase consists of all consecutive odd shortcut steps and
+then all consecutive even steps.  Grouping an orbit this way gives
+finite operations whose lengths can be read directly from valuations.
+The purpose of the size bound below is to control a constructor's
+reset after a phase.  It does not assert that every phase descends.
+For example, the phase $27\mapsto41\mapsto62\mapsto31$ ends above
+its starting value, while still obeying the quadratic bound.
+
 \subsection{Canonical maximal phases and the quadratic bound}
 
 For odd \(n>1\), write its unique factorization
@@ -140,6 +148,12 @@ not an assertion that every lift has the same first-crossing time.
 \source{collatz_ordinal/phase_clipping/REPORT.md}
 
 \subsection{A natural rank for the required call relation}
+
+The bounded-reset example in Section~\ref{bgtermination:section}
+explains the role of the preceding arithmetic: a proved reset bound
+can turn an abstract lexicographic termination argument into a
+natural-valued rank.  Here the state also remembers the original
+target, so the rank must orient precisely the calls defined below.
 
 A resolver $R_r(n)$ has tier $r$ and input $n$; a drain
 $D_{r+1}(N,y)$ retains target $N$ and current value $y$.  The call

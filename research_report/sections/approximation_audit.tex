@@ -7,6 +7,11 @@ why several superficially similar transfers do not yet follow.
 All new results remain ordinary mathematical arguments with exact
 finite controls. None adds a Lean declaration or a universal coverage
 theorem.
+Section~\ref{bgapprox:section} gives the underlying definitions and
+elementary proofs. The purpose here is to specify the additional
+input of each external theorem: the object being approximated, the
+parameters on which its constant depends, and the nonvanishing or
+closure condition that permits its use.
 
 \subsection{Cycle closure is an additional hypothesis}
 
@@ -17,6 +22,11 @@ total steps, the exact logarithmic identity is
  =\sum_{\text{odd inputs }x}\log\left(1+\frac1{3x}\right)
   -\log(Y/N).
 \]
+Indeed each odd step has ratio
+$\C(x)/x=(3/2)(1+1/(3x))$, and each even step has ratio $1/2$.
+Multiplying these ratios telescopes to $Y/N$; taking ordinary
+logarithms gives the displayed identity. Thus the endpoint term is
+forced by the actual orbit rather than an error that can be dropped.
 A cycle removes the endpoint term and gives a small positive form.
 An arbitrary long no-descent prefix does not: the first $L$ steps of
 $2^L-1$ are all odd and have form $-L\log(3/2)$. Likewise,
@@ -56,6 +66,18 @@ are the actual new applications.
 
 \subsection{The original Yu bound and the varying height}
 
+For clarity, let $K=\mathbb Q(\alpha_1,\ldots,\alpha_n)$,
+$d=[K:\mathbb Q]$, and let $\mathfrak p$ be a prime of $K$
+above the rational prime $p$, with ramification index $e$ and
+residue degree $f$. The bases are nonzero algebraic numbers, $n\ge2$;
+the exponents are integers not all zero; and
+$\alpha_1^{b_1}\cdots\alpha_n^{b_n}\ne1$ is required.
+The notation $v_{\mathfrak p}$ below counts powers of the prime ideal.
+In every application here the chosen completion is $\mathbb Q_p$,
+so $e=f=1$ and this is exactly the ordinary normalized $v_p$.
+The global degree $d$ can nevertheless exceed one, as explained in
+Section~\ref{bgapprox:algebraic-height}.
+
 The introductory theorem on printed pages 241--242 of
 \citet{yu1994} gives
 \[
@@ -70,6 +92,11 @@ The ordered heights dominate logarithmic height,
 $|\log\alpha_i|/(10d)$ for the principal complex logarithm, and
 $\log p$. If the last exponent has minimal $p$-adic valuation,
 $h'$ can be replaced by $\max(h_{n-1},1)$.
+No multiplicative-independence hypothesis is imposed on these bases;
+the product's nonvanishing must instead be established in each
+application. The expression remains a product of powers of algebraic
+numbers. Substituting a new logarithmic constant as a base without
+proving it algebraic would leave the theorem's domain.
 
 For $(\alpha_1,\alpha_2)=(2,1-4(3/2)^K)$ and $(b_1,b_2)=(b,1)$,
 take $d=f=1$, $p=3$, $h_1=2$, $h_2=2(K+1)$ and $h'=2$.
@@ -80,9 +107,9 @@ less than
  =418755617984000(K+1)<10^{15}(K+1).
 \]
 Both original pages were inspected as rendered images by independent
-reviewers. A preliminary mismatched constant transcription was corrected
-before any research commit. The retained receipts use the displayed
-source formula and this integer majorant.
+reviewers. The retained receipts use this source formula and its exact
+integer majorant. The factor $K+1$ records the varying height and
+cannot be absorbed into a uniform constant when $K$ varies.
 
 \subsection{Unit equations do not supply a height cutoff}
 
@@ -96,6 +123,10 @@ nondegenerate solution tuples by
 for their exponents. If $n$ coordinates vary independently in the
 rational $\{2,3\}$-unit group, the product group has rank $2n$;
 it does not retain rank two merely because two primes are involved.
+Here ``nondegenerate'' means that no nonempty proper subsum in the
+equation vanishes. A bound on how many solutions exist does not
+identify the largest exponent among them, so it does not turn a
+finite search interval into an exhaustive search.
 
 A fixed phase count yields a bounded sum of unit monomials only after
 the endpoint forms are controlled. The source plus one in the known
@@ -122,9 +153,15 @@ not the full inverse depth. The next natural rational corrections are
  R_3=R_2+3520\,3^{2r}/8^r.
 \]
 Their increased precision is accompanied by increased ordinary height.
+The meaningful comparison is between the number of certified ternary
+digits and the logarithm of the rational numerator and denominator,
+as in Lemma~\ref{bgapprox:integer-bound}. More digits alone need not
+improve that comparison.
 The first two demand asymptotic exponent $\log_2 3$, and the third
 roughly $\log3/(2\log(3/2))$, all below two. Thus a generic
 exponent-two lower bound would not contradict these requirements.
+This remains so even if such a lower bound were supplied for the
+particular logarithm; no unproved approximation measure is assumed.
 One needs information adapted to the denominators or the exact
 recursion, or a different reduction.
 

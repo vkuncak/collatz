@@ -6,6 +6,10 @@ two and three, an ordered affine offset, and an integer guard.  Keeping
 these three parts together gives a uniform new merger class and a
 complete two-phase inverse decision.  It also yields restrictions on
 the phase lengths and checkpoints that further constructions must use.
+The guiding question is whether a proposed backward word produces an
+\emph{integer} smaller source. Section~\ref{bgapprox:section} explains
+why ordinary size and prime-power divisibility supply complementary
+information about this same rational expression.
 
 \subsection{Integer reduction data and polynomial margins}
 
@@ -21,6 +25,10 @@ and define their \emph{integer reduction data}
  \label{arith:reduction-data}
 \end{equation}
 These data need not be reduced by a common divisor.
+Indeed, substitution before any cancellation gives
+$\Inv_Q(F_P(N))=(AN+B)/D$, with $D>0$. The difference of offsets
+in $B$ records the order of both words. The ratio $A/D$ records
+only their lengths and odd counts, so it cannot recover $B$.
 
 \begin{proposition}[Exact integer reduction test]
 \label{arith:integer-test}
@@ -46,6 +54,14 @@ actual inverse path by Lemma~\ref{cert:inverse}; the upper inequality
 is $m<N$.  The final assertion uses the integrality of $N-m$.
 \end{proof}
 
+For a small example, take $P=100$ and $Q=1$. Then
+$(A,D,B)=(6,24,-6)$ and $m=(N-1)/4$. The word $P$ is actual
+when $N\equiv5\pmod8$; its source $m$ is then a positive odd
+integer, and both paths end at $(3N+1)/8$. At $N=5$ these are
+$5\to8\to4\to2$ and $1\to2$. The general margin
+$18N+6>0$ proves the inequality, while the residue condition proves
+the guards. They are different parts of the certificate.
+
 The margin is a polynomial in the displayed power variables and $N$.
 For fixed words it is affine, so a positive coefficient expansion can
 already be a complete inequality certificate.  It does not supply the
@@ -63,6 +79,11 @@ Let the fixed five-phase word be
  \label{arith:fixed-prefix}
 \end{equation}
 The affine data follow by the recurrence of Lemma~\ref{cert:parity}.
+The construction inverts this short word at $3\cdot2^L-1$.
+That endpoint was chosen because its next $L$ odd steps lead to
+$3^{L+1}-1$, also reached from the original Mersenne input after
+its second odd run. The long common expression therefore supplies
+the merger; the fixed prefix supplies the smaller source.
 
 \begin{theorem}[Uniform smaller-source merger]
 \label{arith:uniform}
@@ -98,6 +119,7 @@ gives~\eqref{arith:uniform-source}.  Its integer condition is
 $2^L\equiv2^{19}\pmod{3^{14}}$.  The order of two modulo $3^{14}$
 is $2\cdot3^{13}$: an exponent giving one is even, and
 $v_3(4^t-1)=1+v_3(t)$ determines its least possible value.
+These are the power valuations of Lemma~\ref{bgapprox:unit-powers}.
 Hence~\eqref{arith:uniform-guard} is the exact guard.  Its positive
 exponents are odd and at least $19$, so $m_L>0$, while
 \begin{equation}
@@ -133,6 +155,11 @@ of those $L_r$.
 
 The inverse $\Inv_{a,b}$ of Section~\ref{smaller:section}
 can be used with a source bound independent of its endpoint.
+There are four phase lengths to consider, but two reductions make
+the search small. A bound on the original source bounds the
+intermediate checkpoint, even if that checkpoint exceeds the source
+bound; divisibility then puts the final even exponent in a sparse
+residue class. Discarding large intermediates would lose valid paths.
 
 \begin{theorem}[Complete two-phase minimum-source decision]
 \label{arith:two-phase}
@@ -203,6 +230,11 @@ and the stated inverse language.
 The direct-ancestry lift of Proposition~\ref{smaller:ternary-depth}
 extends to every checkpoint inside the initial odd run, with no bound
 on the number of inverse phases.
+The proof compares the source with a simpler rational inverse obtained
+by replacing $N$ by $1$. Under a hypothetical shallow inverse, ternary
+divisibility makes that replacement integral, and a power of two
+preserves a long initial parity segment. The contradiction comes from
+the explicitly known orbit of one.
 
 \begin{theorem}[Checkpoint ternary-depth bound]
 \label{arith:checkpoint-depth}
@@ -230,6 +262,9 @@ The ternary hypothesis makes $m_1$ integral, and oddness of $N$ gives
 $m_1\equiv m\pmod{2^{k-p+1}}$.  Therefore the first $h=k-p+1$
 bits of $Q$ are actual from $m_1$, including if it is nonpositive,
 while affine substitution gives $F_Q(m_1)=\eta_p$.
+Here the congruence is used through the parity-cylinder property of
+Lemma~\ref{cert:parity}; it asserts an actual \emph{prefix}, not an
+actual continuation through the remaining formal affine maps.
 
 If $m_1\le0$, its actual prefix remains nonpositive.  The remaining
 $p-1$ formal affine bits have value at most their all-odd value from
@@ -271,6 +306,12 @@ The full lift and the use of the finite first-hit dependencies are
 given in Appendix~\ref{arith:strength-proof}.
 \end{proof}
 
+The finite dependencies have a specific role: allowing $R$ additional
+odd steps makes the lifted starting point lie in a finite interval
+$1\le a\le K_R$. Supplying the actual paths from those points replaces
+the single orbit $1\leftrightarrow2$ used above. The inequalities then
+exclude the proposed extra depth uniformly in $N$ and $p$.
+
 For $R=16$, all $1313$ required paths are checked, with
 $H_{16}=66$ and $\mu_{16}=2^{-17}$.  Test~\eqref{arith:strength-test}
 holds at $S=66$.  Since $v_3(N_r-1)=r+1$, a smaller merger at an
@@ -286,6 +327,12 @@ of the strengthened theorem; no unspecified convergence is assumed.
 \source{collatz_ordinal/arithmetic_reductions/POLYNOMIAL.md}
 
 \subsection{A proportional delay for one-odd-run mergers}
+
+After the initial ascent, the checkpoint is a large power of three
+plus a small controlled offset. Clearing the inverse denominator
+forces a power of three to divide that offset. Lemma~\ref{bgapprox:integer-bound}
+then bounds how many odd inverse steps are possible; ordinary size
+excludes the remaining shallow sources.
 
 \begin{theorem}[No early one-odd-run merger after a Mersenne ascent]
 \label{arith:delay}

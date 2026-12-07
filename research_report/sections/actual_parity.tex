@@ -6,7 +6,10 @@ actual checkpoint of the residual family. This gives both an exact
 parameter-to-word classifier and a more concrete sufficient target:
 a bound on the number of odd steps in a tail of length $4L_r$.
 The classifier and the implication from that bound to descent are
-proved; the bound for every residual index remains open.
+proved; the bound for every residual index remains open. The words
+here are actual itineraries, so the $2$-adic coding of
+Section~\ref{bgdyadic:section} is used together with the ordinary
+size of the same positive integer.
 
 \subsection{A common checkpoint with the initial growth retained}
 
@@ -86,14 +89,12 @@ by 64 proves the identity. It gives compatible injections, hence
 permutations, on each finite residue ring. Their inverse limits give
 the claimed bijection on $\mathbb Z_2$.
 
-If two states differ with valuation $d$, their parities agree for
-exactly $d$ steps: while parities agree, the difference is multiplied
-by $1/2$ or $3/2$, lowering its valuation by one. At time $d$ their
-parities differ. Therefore parity coding also permutes the finite
-residue rings, and composition with $\mathcal H_\epsilon$ proves
-the word classifier. General parity coding is classical
-\citep{bernstein1996}; the checkpoint identity supplies its application
-to this family.
+The parity-distance identity of Theorem~\ref{bgdyadic:conjugacy}
+says that two seeds of difference valuation $d$ share exactly $d$
+initial parity bits. Composition with $\mathcal H_\epsilon$ therefore
+proves the word classifier. The general coding is classical
+\citep{bernstein1996}; the nested-power checkpoint identity is what
+applies it to this particular residual family.
 \end{proof}
 
 The classifier is constructive. If $u_q$ realizes the first $q$

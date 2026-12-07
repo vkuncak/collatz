@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "scope": "Finite exact arithmetic audit; the analytic theorems are proved in the note.",
+  "counts": {
+    "original_compositions": 4095,
+    "partial_word_checks": 47437,
+    "nonempty_fibers": 16299,
+    "source_residues_including_empty": 10563,
+    "full_source_singletons": 4095,
+    "censor_odd_checks": 30141,
+    "censor_even_checks": 17296
+  },
+  "censor_singleton_examples": [
+    {
+      "n": 1,
+      "s": 2,
+      "h": 2,
+      "source": "1",
+      "adjusted_mean": 1
+    },
+    {
+      "n": 3,
+      "s": 6,
+      "h": 4,
+      "source": "5",
+      "adjusted_mean": 1
+    },
+    {
+      "n": 5,
+      "s": 10,
+      "h": 6,
+      "source": "21",
+      "adjusted_mean": 1
+    },
+    {
+      "n": 7,
+      "s": 14,
+      "h": 8,
+      "source": "85",
+      "adjusted_mean": 1
+    },
+    {
+      "n": 9,
+      "s": 18,
+      "h": 10,
+      "source": "341",
+      "adjusted_mean": 1
+    },
+    {
+      "n": 11,
+      "s": 22,
+      "h": 12,
+      "source": "1365",
+      "adjusted_mean": 1
+    },
+    {
+      "n": 13,
+      "s": 26,
+      "h": 14,
+      "source": "5461",
+      "adjusted_mean": 1
+    },
+    {
+      "n": 15,
+      "s": 30,
+      "h": 16,
+      "source": "21845",
+      "adjusted_mean": 1
+    },
+    {
+      "n": 17,
+      "s": 34,
+      "h": 18,
+      "source": "87381",
+      "adjusted_mean": 1
+    },
+    {
+      "n": 19,
+      "s": 38,
+      "h": 20,
+      "source": "349525",
+      "adjusted_mean": 1
+    }
+  ],
+  "finite_full_conductor_obstruction": {
+    "q": 100,
+    "source": 1,
+    "n": 400,
+    "s": 800,
+    "h": 201,
+    "free_length": 300,
+    "adjusted_total": 600,
+    "original_mean": 2,
+    "adjusted_mean": 2,
+    "primitive_frequency": "2^600 mod 3^400",
+    "coefficient_strict_lower_bound": "9999/10000",
+    "verified_exact_inequality": "(32/3)*300^2*(64/81)^100 < 1/10000"
+  }
+}

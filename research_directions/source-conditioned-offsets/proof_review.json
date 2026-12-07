@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "client_review_date": "2026-12-07",
+  "base_commit": "e46fe75db528d572a436bb15ef6d7ce01d91e9d9",
+  "review_type": "Independent assistant mathematical cross-review, root integration review, and finite exact arithmetic controls; not external peer review or formal verification.",
+  "components": [
+    {
+      "result": "Exact source cylinder, offset translation, rational restart and conductor boundary",
+      "proof": "PARTIAL_SOURCE_CONDITIONING.md",
+      "reviews": [
+        "PARTIAL_SOURCE_REVIEW.md",
+        "CROSS_REVIEW.md",
+        "INTEGRATION_REVIEW.md"
+      ],
+      "checks": [
+        "partial_conditioning_receipt.json"
+      ]
+    },
+    {
+      "result": "Every original conductor after logarithmic source precision",
+      "proof": "LOGARITHMIC_SOURCE_PRECISION.md",
+      "reviews": [
+        "LOG_SOURCE_REVIEW.md",
+        "CROSS_REVIEW.md",
+        "INTEGRATION_REVIEW.md"
+      ],
+      "specific_obligations": [
+        "Prefix event defined on independent geometric space",
+        "Exact cylinder mass including censored endpoint",
+        "Touched pair factors deleted after suffix reversal",
+        "Damping parameter fixed independently of requested decay order",
+        "Small conductors handled by exact smaller-composition law"
+      ]
+    },
+    {
+      "result": "Uniform fractional moments, real profile and residual resonance",
+      "proof": "REAL_RESONANCE_PROFILE.md",
+      "supporting_proof": "PARTIAL_SOURCE_CONDITIONING.md",
+      "reviews": [
+        "REAL_PROFILE_REVIEW.md",
+        "INTEGRATION_REVIEW.md"
+      ],
+      "checks": [
+        "real_profile_receipt.json"
+      ],
+      "specific_obligations": [
+        "No square-root loss in fractional moments",
+        "Uniform exponential truncation tail",
+        "Quantitative finite-sampling comparison",
+        "Exact positive-moment criterion and infinite mean at geometric mean two",
+        "Residual leading-term phase cancellation and initial even-run bound"
+      ]
+    },
+    {
+      "result": "Ordinary-size exact-source equidistribution, wrapped and logarithmically conditioned unwrapped forms",
+      "proof": "REAL_SOURCE_EQUIDISTRIBUTION.md",
+      "reviews": [
+        "CROSS_REVIEW.md",
+        "INTEGRATION_REVIEW.md",
+        "LOG_SOURCE_REVIEW.md"
+      ],
+      "checks": [
+        "source_equidistribution_receipt.json"
+      ],
+      "specific_obligations": [
+        "Terminal oddness and exact CRT phase",
+        "Character conductor reduction",
+        "Elementary Fejer discrepancy proof",
+        "Modular inverse in wrapped translation",
+        "Deterministic Delta phase removed before real moment bound",
+        "Additive count error does not exclude one source"
+      ]
+    },
+    {
+      "result": "Modular progressions and joint integer endpoint windows",
+      "proof": "INTERVAL_NONCONCENTRATION.md",
+      "reviews": [
+        "INTEGRATION_REVIEW.md"
+      ],
+      "specific_obligations": [
+        "Nonunit progression steps",
+        "Fourier l1 norm and conductor split",
+        "Endpoint integrality required",
+        "No division by full-source atom probability"
+      ]
+    },
+    {
+      "result": "Exponential ensemble descent with logarithmic and small-linear source precision",
+      "proof": "EXACT_SOURCE_DESCENT.md",
+      "reviews": [
+        "EXACT_SOURCE_DESCENT_REVIEW.md"
+      ],
+      "specific_obligations": [
+        "Injective actual-source map",
+        "Termwise geometric offset bound",
+        "Exact binomial-mode entropy lower bound",
+        "Explicit finite-n constants",
+        "Conditioning applies to assigned representatives, not fixed cylinder label",
+        "Independent of Fourier and no classical density-priority claim"
+      ]
+    },
+    {
+      "result": "Supplementary hypergeometric fibers and parameter-class limits",
+      "proof": "EXACT_FIBERS_AND_LIMITS.md",
+      "reviews": [
+        "INTEGRATION_REVIEW.md"
+      ],
+      "checks": [
+        "source_equidistribution_receipt.json"
+      ]
+    }
+  ],
+  "root_finite_commands_executed": [
+    "python3 research_directions/source-conditioned-offsets/verify_partial_conditioning.py",
+    "python3 research_directions/source-conditioned-offsets/verify_real_profile.py",
+    "python3 research_directions/source-conditioned-offsets/verify_source_equidistribution.py"
+  ],
+  "review_resolutions": [
+    "Corrected sourcewindow:appendix to sourceinterval:subsection",
+    "Updated closing proof program to state single-word precision target",
+    "Added parameter-isometry source reference",
+    "Separated elementary ensemble descent from the analytic distribution theorem"
+  ],
+  "not_claimed": [
+    "Actual all-index residual descent",
+    "Universal Collatz coverage",
+    "Absolute continuity or precise heavy-tail asymptotics for the real law",
+    "Full distributional mixing after exact-source conditioning",
+    "Computed uniform discrepancy constants",
+    "Literature priority",
+    "New Lean declarations or historical Lean replay"
+  ]
+}

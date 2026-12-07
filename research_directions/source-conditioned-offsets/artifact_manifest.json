@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "base_commit": "e46fe75db528d572a436bb15ef6d7ce01d91e9d9",
+  "scope": "Written source-cylinder, integer-source distribution, real-profile and elementary ensemble-descent proofs, assistant cross-review, and three finite exact arithmetic controls. No specified-source or universal Collatz proof.",
+  "files_sha256": {
+    "CROSS_REVIEW.md": "4ab567389b6570d2b87c505744684e6d6dd67042767c005b732649a7154c0b62",
+    "EXACT_FIBERS_AND_LIMITS.md": "4cbffd1a03699c08c3a070ec50971565225be46c7478adbfa69e9a2bdd08dbb0",
+    "EXACT_SOURCE_DESCENT.md": "b4428a18597de2edb259a8720ae9564be31967921feef522f125726deb84abee",
+    "EXACT_SOURCE_DESCENT_REVIEW.md": "4475729d992ac3e853abc509fa7262014a070a52db2af6b9ea619f5b947db45d",
+    "INTEGRATION_REVIEW.md": "26b60c2bb31338b975fecde603710f614635249d4cfd842566551ba400a5f4ed",
+    "INTERVAL_NONCONCENTRATION.md": "dfa65426d74d132c576979252fab2108a4e861ad9f145f3743ff4e9773afd0e0",
+    "LOGARITHMIC_SOURCE_PRECISION.md": "65c6c006dfc21509b852f548cee96ca0ed6c1c48138aa1f960346db400f5847d",
+    "LOG_SOURCE_REVIEW.md": "0e89d330c551e80c92f0838298a9b2b5ede01c68ef2c12615a5bd8f9d97e0c7e",
+    "PARTIAL_SOURCE_CONDITIONING.md": "9c3da8ca7f2b3cda771accef137e1fb784126a5c7ce5b88f7cc0c16a350d8da0",
+    "PARTIAL_SOURCE_REVIEW.md": "6d59eadb2a727e9a2f9ef9ae58d141b9d9106811ea572064327883e6c39b63f2",
+    "README.md": "89703b704cbb14e7b25067f4cd7b53f0d30198d1d0f1760ebc8aa073597e4239",
+    "REAL_PROFILE_REVIEW.md": "77623acf759d34293c450f17b5e4999c226319f4d6b3ac9bc1521665d7d4a163",
+    "REAL_RESONANCE_PROFILE.md": "b42b309dbd50c3956d7ce8f13d175d0b54a68d0b6065433c11aaf80a8e7703c5",
+    "REAL_SOURCE_EQUIDISTRIBUTION.md": "df7a47e765bf0e746a4ff9b811a6b8e14c3832e0869273e9d194e2e9c8836eab",
+    "SOURCES.md": "9f5d6bd5f240e5430233f557779e5963616a737e3b231c39057fcf58d1fbe444",
+    "partial_conditioning_receipt.json": "8c8162e6b55ea330d87e8bfbb4d8d83b93024c4a27876f3cf877acaefae428e2",
+    "proof_review.json": "fdb3516c35c2c30e25f59767e75c763c72ffc37fa1520d5340a9fbebf75eb048",
+    "real_profile_receipt.json": "647526413c876d662a78a2645d693715505b0e6b5db229a94d901aed7107d6b9",
+    "source_equidistribution_receipt.json": "8f04a370d5785539bc1272031710619be1a46eb12589abebd6e9862f796f8c43",
+    "verify_partial_conditioning.py": "87c18a84eac5de1d3e14013b13635be2a35e89fe0f1091a7b8b39b1ace01d0b9",
+    "verify_real_profile.py": "8049ad29581ac544bd2dfa64477c788f36b9539821aca75700fa8e256e67dc8e",
+    "verify_source_equidistribution.py": "06811acf8d19ac0c81b64fccf12cc74c2a3a9018caa46f5b0c49d82ec7377aa6"
+  }
+}

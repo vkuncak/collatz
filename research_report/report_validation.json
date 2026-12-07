@@ -1,23 +1,23 @@
 {
-  "schema_version": 9,
+  "schema_version": 10,
   "status": "passed",
-  "validated_at_utc": "2026-12-07T15:09:23.923673+00:00",
+  "validated_at_utc": "2026-12-07T15:15:49.236270+00:00",
   "client_review_date": "2026-12-07",
-  "branch_base": "2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672",
-  "manuscript_baseline": "2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672",
-  "research_snapshot": "6b841c194a65b54f111aac397d88a3688feb5f83",
-  "revision_scope": "Exact source-height selection, original-target debt and terminal carries; exact mean and polynomial-moment formulae; real lower tails and support; logarithmic conductor extension and explicit boundary resonances. The separate orbit/inverse-code direction is not part of this revision.",
+  "branch_base": "a4a0c1ea9ccebd1fc66b1132eead3e958451e510",
+  "manuscript_baseline": "a4a0c1ea9ccebd1fc66b1132eead3e958451e510",
+  "research_snapshot": "a3eb2400f17301c3f196ad8accb87434492f5255",
+  "revision_scope": "Separate orbit-code direction: expository rational-affinity context, classical uniform orbit sparsity reconstruction, reciprocal tails, integer outer-code separation, chronological real/dyadic equivalence, and an exact six-form approximation barrier. Fixed-root inverse conditioning is not imported as a forward theorem.",
   "previous_validation_record": {
-    "report_commit": "2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672",
+    "report_commit": "a4a0c1ea9ccebd1fc66b1132eead3e958451e510",
     "path": "research_report/report_validation.json",
     "historical_research_and_Lean_suites_replayed_this_revision": false
   },
   "build": {
     "command": "bash research_report/build.sh",
     "compiler": "Tectonic 0.17.0",
-    "pages": 229,
-    "pdf_bytes": 1233667,
-    "pdf_sha256": "714e57a50d3c6e50c700ba52dec89bb22b010514ca40e3666db167f7a48cb756",
+    "pages": 239,
+    "pdf_bytes": 1283948,
+    "pdf_sha256": "a2bb376a98462d46cc5f65f985264b20334767894751a686e72eb5e58f744854",
     "log_warnings": [],
     "pdf": "collatz_ordinal_report.pdf",
     "section_and_theorem_locations": {
@@ -25,490 +25,170 @@
         "number": "3.2",
         "page": "13"
       },
-      "limits:interval@cref": {
-        "number": "[proposition][2][3]3.2",
-        "page": "[1][13][]13"
-      },
       "limits:minimum": {
         "number": "3.3",
         "page": "14"
       },
-      "limits:minimum@cref": {
-        "number": "[proposition][3][3]3.3",
-        "page": "[1][14][]14"
-      },
-      "sourcegap:section": {
-        "number": "23",
-        "page": "124"
-      },
-      "sourcegap:section@cref": {
-        "number": "[section][23][]23",
-        "page": "[1][124][]124"
-      },
-      "height:subsection": {
-        "number": "23.1",
-        "page": "125"
-      },
-      "height:subsection@cref": {
-        "number": "[subsection][1][23]23.1",
-        "page": "[1][125][]125"
-      },
-      "height:selection": {
-        "number": "23.1",
-        "page": "125"
-      },
-      "height:selection@cref": {
-        "number": "[proposition][1][23]23.1",
-        "page": "[1][125][]125"
-      },
-      "height:exact-mass": {
-        "number": "23.1",
-        "page": "125"
-      },
-      "height:exact-mass@cref": {
-        "number": "[equation][1][23]23.1",
-        "page": "[1][125][]125"
-      },
-      "height:granularity": {
-        "number": "23.2",
-        "page": "125"
-      },
-      "height:granularity@cref": {
-        "number": "[corollary][2][23]23.2",
-        "page": "[1][125][]125"
-      },
-      "height:mean-two": {
-        "number": "23.3",
-        "page": "125"
-      },
-      "height:mean-two@cref": {
-        "number": "[example][3][23]23.3",
-        "page": "[1][125][]125"
-      },
-      "height:debt-subsection": {
-        "number": "23.2",
-        "page": "126"
-      },
-      "height:debt-subsection@cref": {
-        "number": "[subsection][2][23]23.2",
-        "page": "[1][125][]126"
-      },
-      "height:debt": {
-        "number": "23.4",
-        "page": "126"
-      },
-      "height:debt@cref": {
-        "number": "[theorem][4][23]23.4",
-        "page": "[1][126][]126"
-      },
-      "height:endpoint-bound": {
-        "number": "23.2",
-        "page": "126"
-      },
-      "height:endpoint-bound@cref": {
-        "number": "[equation][2][23]23.2",
-        "page": "[1][126][]126"
-      },
-      "height:debt-bound": {
-        "number": "23.3",
-        "page": "126"
-      },
-      "height:debt-bound@cref": {
-        "number": "[equation][3][23]23.3",
-        "page": "[1][126][]126"
-      },
-      "height:gap-test": {
-        "number": "23.4",
-        "page": "126"
-      },
-      "height:gap-test@cref": {
-        "number": "[equation][4][23]23.4",
-        "page": "[1][126][]126"
-      },
-      "height:residual-example": {
-        "number": "23.5",
-        "page": "127"
-      },
-      "height:residual-example@cref": {
-        "number": "[example][5][23]23.5",
-        "page": "[1][126][]127"
-      },
-      "height:residual-subsection": {
-        "number": "23.3",
-        "page": "127"
-      },
-      "height:residual-subsection@cref": {
-        "number": "[subsection][3][23]23.3",
-        "page": "[1][127][]127"
-      },
-      "height:residual-height": {
-        "number": "23.5",
-        "page": "127"
-      },
-      "height:residual-height@cref": {
-        "number": "[equation][5][23]23.5",
-        "page": "[1][127][]127"
-      },
-      "height:residual-count": {
-        "number": "23.6",
-        "page": "127"
-      },
-      "height:residual-count@cref": {
-        "number": "[equation][6][23]23.6",
-        "page": "[1][127][]127"
-      },
-      "height:cutoff-drift": {
-        "number": "23.7",
-        "page": "127"
-      },
-      "height:cutoff-drift@cref": {
-        "number": "[equation][7][23]23.7",
-        "page": "[1][127][]127"
-      },
-      "height:uncensored-survival": {
-        "number": "23.8",
-        "page": "127"
-      },
-      "height:uncensored-survival@cref": {
-        "number": "[equation][8][23]23.8",
-        "page": "[1][127][]127"
-      },
-      "limits:section": {
+      "orbit:section": {
         "number": "24",
         "page": "129"
       },
-      "limits:section@cref": {
-        "number": "[section][24][]24",
-        "page": "[1][129][]129"
-      },
-      "limits:balance-target": {
+      "affinebg:completions": {
         "number": "24.1",
         "page": "129"
       },
-      "limits:balance-target@cref": {
-        "number": "[equation][1][24]24.1",
-        "page": "[1][129][]129"
-      },
-      "limits:excess-target": {
+      "orbit:subsection": {
         "number": "24.2",
-        "page": "129"
+        "page": "130"
       },
-      "limits:excess-target@cref": {
-        "number": "[equation][2][24]24.2",
-        "page": "[1][129][]129"
+      "orbit:sparsity": {
+        "number": "24.1",
+        "page": "130"
       },
-      "limits:signed-defects": {
+      "orbit:interval-bound": {
+        "number": "24.1",
+        "page": "130"
+      },
+      "orbit:reciprocal": {
+        "number": "24.2",
+        "page": "131"
+      },
+      "orbit:reciprocal-bound": {
+        "number": "24.2",
+        "page": "131"
+      },
+      "orbit:forward-product": {
         "number": "24.3",
-        "page": "130"
+        "page": "131"
       },
-      "limits:signed-defects@cref": {
-        "number": "[equation][3][24]24.3",
-        "page": "[1][130][]130"
+      "orbit:outer-codes": {
+        "number": "24.3",
+        "page": "131"
       },
-      "limits:signed-target": {
+      "orbit:outer-order": {
         "number": "24.4",
-        "page": "130"
+        "page": "131"
       },
-      "limits:signed-target@cref": {
-        "number": "[equation][4][24]24.4",
-        "page": "[1][130][]130"
+      "orbit:integer-path": {
+        "number": "24.3",
+        "page": "131"
       },
-      "limits:crossing-target": {
+      "orbit:inverse-path": {
         "number": "24.5",
-        "page": "130"
+        "page": "131"
       },
-      "limits:crossing-target@cref": {
-        "number": "[equation][5][24]24.5",
-        "page": "[1][130][]130"
+      "orbit:integer-gap": {
+        "number": "24.4",
+        "page": "132"
       },
-      "limits:candidate-reduction": {
+      "orbit:integer-gap-bound": {
+        "number": "24.6",
+        "page": "132"
+      },
+      "orbit:inverse-product": {
         "number": "24.7",
+        "page": "132"
+      },
+      "orbit:integer-diagonal": {
+        "number": "24.5",
+        "page": "132"
+      },
+      "orbit:five": {
+        "number": "24.6",
+        "page": "133"
+      },
+      "forward:two-completions": {
+        "number": "24.4",
+        "page": "133"
+      },
+      "forward:real-limit": {
+        "number": "24.7",
+        "page": "133"
+      },
+      "forward:finite-identity": {
+        "number": "24.8",
+        "page": "133"
+      },
+      "forward:future-minimum": {
+        "number": "24.9",
+        "page": "133"
+      },
+      "forward:converse": {
+        "number": "24.8",
         "page": "134"
       },
-      "limits:candidate-reduction@cref": {
-        "number": "[equation][7][24]24.7",
-        "page": "[1][133][]134"
-      },
-      "sourcegap:appendix": {
-        "number": "N",
-        "page": "214"
-      },
-      "sourcegap:appendix@cref": {
-        "number": "[appendix][14][2147483647]N",
-        "page": "[1][213][]214"
-      },
-      "realmean:subsection": {
-        "number": "N.1",
-        "page": "214"
-      },
-      "realmean:subsection@cref": {
-        "number": "[subappendix][1][2147483647,14]N.1",
-        "page": "[1][214][]214"
-      },
-      "realmean:exact": {
-        "number": "N.1",
-        "page": "214"
-      },
-      "realmean:exact@cref": {
-        "number": "[theorem][1][2147483647,14]N.1",
-        "page": "[1][214][]214"
-      },
-      "realmean:formula": {
-        "number": "N.1",
-        "page": "214"
-      },
-      "realmean:formula@cref": {
-        "number": "[equation][1][2147483647,14]N.1",
-        "page": "[1][214][]214"
-      },
-      "realmean:critical": {
-        "number": "N.2",
-        "page": "214"
-      },
-      "realmean:critical@cref": {
-        "number": "[corollary][2][2147483647,14]N.2",
-        "page": "[1][214][]214"
-      },
-      "realmean:critical-growth": {
-        "number": "N.2",
-        "page": "214"
-      },
-      "realmean:critical-growth@cref": {
-        "number": "[equation][2][2147483647,14]N.2",
-        "page": "[1][214][]214"
-      },
-      "realmean:regimes": {
-        "number": "N.3",
-        "page": "215"
-      },
-      "realmean:regimes@cref": {
-        "number": "[proposition][3][2147483647,14]N.3",
-        "page": "[1][214][]215"
-      },
-      "realmean:subcritical-first-moment": {
-        "number": "N.3",
-        "page": "215"
-      },
-      "realmean:subcritical-first-moment@cref": {
-        "number": "[equation][3][2147483647,14]N.3",
-        "page": "[1][215][]215"
-      },
-      "realmean:finite-mean": {
-        "number": "N.4",
-        "page": "215"
-      },
-      "realmean:finite-mean@cref": {
-        "number": "[equation][4][2147483647,14]N.4",
-        "page": "[1][215][]215"
-      },
-      "realmean:critical-window": {
-        "number": "N.5",
-        "page": "215"
-      },
-      "realmean:critical-window@cref": {
-        "number": "[equation][5][2147483647,14]N.5",
-        "page": "[1][215][]215"
-      },
-      "realmean:finite-resonance": {
-        "number": "N.4",
-        "page": "215"
-      },
-      "realmean:finite-resonance@cref": {
-        "number": "[corollary][4][2147483647,14]N.4",
-        "page": "[1][215][]215"
-      },
-      "realmean:polynomial-recursion": {
-        "number": "N.6",
-        "page": "216"
-      },
-      "realmean:polynomial-recursion@cref": {
-        "number": "[equation][6][2147483647,14]N.6",
-        "page": "[1][216][]216"
-      },
-      "realtail:scaling": {
-        "number": "N.5",
-        "page": "216"
-      },
-      "realtail:scaling@cref": {
-        "number": "[proposition][5][2147483647,14]N.5",
-        "page": "[1][216][]216"
-      },
-      "realtail:finite-identity": {
-        "number": "N.6",
-        "page": "217"
-      },
-      "realtail:finite-identity@cref": {
-        "number": "[proposition][6][2147483647,14]N.6",
-        "page": "[1][217][]217"
-      },
-      "realtail:finite-law": {
-        "number": "N.7",
-        "page": "217"
-      },
-      "realtail:finite-law@cref": {
-        "number": "[equation][7][2147483647,14]N.7",
-        "page": "[1][217][]217"
-      },
-      "realtail:fixed-threshold": {
-        "number": "N.7",
-        "page": "217"
-      },
-      "realtail:fixed-threshold@cref": {
-        "number": "[lemma][7][2147483647,14]N.7",
-        "page": "[1][217][]217"
-      },
-      "realtail:polynomial": {
-        "number": "N.8",
-        "page": "217"
-      },
-      "realtail:polynomial@cref": {
-        "number": "[theorem][8][2147483647,14]N.8",
-        "page": "[1][217][]217"
-      },
-      "realtail:polynomial-bound": {
-        "number": "N.8",
-        "page": "217"
-      },
-      "realtail:polynomial-bound@cref": {
-        "number": "[equation][8][2147483647,14]N.8",
-        "page": "[1][217][]217"
-      },
-      "realtail:nonhaar": {
-        "number": "N.9",
-        "page": "218"
-      },
-      "realtail:nonhaar@cref": {
-        "number": "[proposition][9][2147483647,14]N.9",
-        "page": "[1][218][]218"
-      },
-      "realtail:binary-character": {
-        "number": "N.9",
-        "page": "218"
-      },
-      "realtail:binary-character@cref": {
-        "number": "[equation][9][2147483647,14]N.9",
-        "page": "[1][218][]218"
-      },
-      "realtail:compact-harmonics": {
-        "number": "N.10",
-        "page": "219"
-      },
-      "realtail:compact-harmonics@cref": {
-        "number": "[corollary][10][2147483647,14]N.10",
-        "page": "[1][218][]219"
-      },
-      "realsupport:limiting": {
-        "number": "N.11",
-        "page": "219"
-      },
-      "realsupport:limiting@cref": {
-        "number": "[proposition][11][2147483647,14]N.11",
-        "page": "[1][219][]219"
-      },
-      "realsupport:finite": {
-        "number": "N.12",
-        "page": "220"
-      },
-      "realsupport:finite@cref": {
-        "number": "[proposition][12][2147483647,14]N.12",
-        "page": "[1][219][]220"
-      },
-      "realsupport:prefix-mass": {
-        "number": "N.10",
-        "page": "220"
-      },
-      "realsupport:prefix-mass@cref": {
-        "number": "[equation][10][2147483647,14]N.10",
-        "page": "[1][220][]220"
-      },
-      "sourcecarry:lattice": {
-        "number": "N.13",
-        "page": "220"
-      },
-      "sourcecarry:lattice@cref": {
-        "number": "[proposition][13][2147483647,14]N.13",
-        "page": "[1][220][]220"
-      },
-      "sourcecarry:exact": {
-        "number": "N.11",
-        "page": "220"
-      },
-      "sourcecarry:exact@cref": {
-        "number": "[equation][11][2147483647,14]N.11",
-        "page": "[1][220][]220"
-      },
-      "sourcecarry:guarded-window": {
-        "number": "N.14",
-        "page": "221"
-      },
-      "sourcecarry:guarded-window@cref": {
-        "number": "[proposition][14][2147483647,14]N.14",
-        "page": "[1][221][]221"
-      },
-      "depth:log-extension": {
-        "number": "N.15",
-        "page": "221"
-      },
-      "depth:log-extension@cref": {
-        "number": "[corollary][15][2147483647,14]N.15",
-        "page": "[1][221][]221"
-      },
-      "depth:real-character": {
-        "number": "N.12",
-        "page": "222"
-      },
-      "depth:real-character@cref": {
-        "number": "[equation][12][2147483647,14]N.12",
-        "page": "[1][222][]222"
-      },
-      "depth:boundary-all-lengths": {
-        "number": "N.16",
-        "page": "222"
-      },
-      "depth:boundary-all-lengths@cref": {
-        "number": "[proposition][16][2147483647,14]N.16",
-        "page": "[1][222][]222"
-      },
-      "depth:boundary-subsequence": {
-        "number": "N.17",
-        "page": "222"
-      },
-      "depth:boundary-subsequence@cref": {
-        "number": "[proposition][17][2147483647,14]N.17",
-        "page": "[1][222][]222"
-      },
-      "depth:near-budget": {
-        "number": "N.18",
-        "page": "223"
-      },
-      "depth:near-budget@cref": {
-        "number": "[theorem][18][2147483647,14]N.18",
-        "page": "[1][223][]223"
-      },
-      "depth:near-budget-bound": {
-        "number": "N.13",
-        "page": "223"
-      },
-      "depth:near-budget-bound@cref": {
-        "number": "[equation][13][2147483647,14]N.13",
-        "page": "[1][223][]223"
-      },
-      "depth:unbounded-mean": {
-        "number": "N.19",
-        "page": "224"
-      },
-      "depth:unbounded-mean@cref": {
-        "number": "[example][19][2147483647,14]N.19",
-        "page": "[1][224][]224"
+      "forward:series": {
+        "number": "24.10",
+        "page": "134"
+      },
+      "forward:approximation-barrier": {
+        "number": "24.9",
+        "page": "134"
+      },
+      "forward:error-product": {
+        "number": "24.11",
+        "page": "134"
+      },
+      "forward:six-forms": {
+        "number": "24.12",
+        "page": "135"
+      },
+      "orbit:paper19-scope": {
+        "number": "24.5",
+        "page": "135"
+      },
+      "limits:section": {
+        "number": "25",
+        "page": "136"
+      },
+      "limits:balance-target": {
+        "number": "25.1",
+        "page": "136"
+      },
+      "limits:excess-target": {
+        "number": "25.2",
+        "page": "136"
+      },
+      "limits:signed-defects": {
+        "number": "25.3",
+        "page": "137"
+      },
+      "limits:signed-target": {
+        "number": "25.4",
+        "page": "137"
+      },
+      "limits:crossing-target": {
+        "number": "25.5",
+        "page": "137"
+      },
+      "limits:candidate-reduction": {
+        "number": "25.7",
+        "page": "141"
+      },
+      "limits:orbit-code-program": {
+        "number": "25.8",
+        "page": "142"
+      },
+      "evid:orbit-code-separation": {
+        "number": "G.19",
+        "page": "185"
+      },
+      "orbit:appendix": {
+        "number": "O",
+        "page": "232"
+      },
+      "orbit:sparsity-proof": {
+        "number": "O.1",
+        "page": "233"
       }
     },
-    "references_start_page": 225
+    "references_start_page": 235
   },
   "references": {
-    "current_labels": 655,
-    "explicit_label_references": 682,
-    "bibliography_entries": 51,
-    "cited_bibliography_entries": 51,
+    "current_labels": 686,
+    "explicit_label_references": 717,
+    "bibliography_entries": 53,
+    "cited_bibliography_entries": 53,
     "duplicate_labels": [],
     "unresolved_label_references": [],
     "unresolved_bibliography_keys": [],
@@ -516,13 +196,13 @@
   },
   "source_integrity": {
     "command": "python3 research_report/check_sources.py",
-    "source_hashes_verified": 483,
-    "earlier_listed_source_hashes_preserved": 458,
-    "snapshot_hashes_verified": 483,
-    "cited_source_paths": 210,
-    "new_component_artifact_hashes_verified": 24,
-    "compiled_repository_source_links_pinned": 298,
-    "compiled_unique_source_links_pinned": 210,
+    "source_hashes_verified": 499,
+    "earlier_listed_source_hashes_preserved": 483,
+    "snapshot_hashes_verified": 499,
+    "cited_source_paths": 218,
+    "new_component_artifact_hashes_verified": 15,
+    "compiled_repository_source_links_pinned": 308,
+    "compiled_unique_source_links_pinned": 218,
     "each_source_compared_with_git_snapshot": true,
     "formal_receipts": 11,
     "historical_formal_artifact_hashes_verified": 188,
@@ -530,10 +210,10 @@
   },
   "proof_preservation": {
     "all_earlier_frozen_research_artifacts_unchanged": true,
-    "earlier_result_labels_preserved": 603,
-    "earlier_labeled_statement_blocks": 179,
-    "earlier_labeled_statement_blocks_unchanged": 179,
-    "current_labeled_statement_blocks": 200,
+    "earlier_result_labels_preserved": 655,
+    "earlier_labeled_statement_blocks": 200,
+    "earlier_labeled_statement_blocks_unchanged": 200,
+    "current_labeled_statement_blocks": 208,
     "missing_old_labels": [],
     "changed_old_statements": [],
     "statement_block_types": [
@@ -545,139 +225,168 @@
     ]
   },
   "component_validation": {
-    "artifact_manifest": "research_directions/source-height-gap/artifact_manifest.json",
-    "root_executed_drivers": 3,
+    "artifact_manifest": "research_directions/orbit-code-separation/artifact_manifest.json",
+    "root_executed_drivers": 1,
     "receipt_statuses": {
-      "height_debt_boundary_receipt.json": "passed",
-      "real_mean_receipt.json": "passed",
-      "small_tail_receipt.json": "passed"
+      "orbit_code_interface_receipt.json": "passed"
     },
     "finite_controls": {
-      "height_debt_boundary_receipt.json": {
-        "status": "passed",
-        "residual_example": {
-          "r": 2,
-          "L": 19,
-          "N": 524287,
-          "y0": 163443019,
-          "actual_valuations": [
+      "status": "passed",
+      "date": "2026-12-07",
+      "arithmetic": "exact integers and fractions.Fraction; no floating-point mathematical checks",
+      "driver": "check_orbit_code_interfaces.py",
+      "driver_sha256": "758ff706420f070b493deaf196f9f9f9708f0808dcfb1ec24b4eb4367c70c220",
+      "python_version": "3.12.16",
+      "elapsed_seconds": 0.288577,
+      "ranges": {
+        "sparsity_and_affine_interfaces": {
+          "binary_word_lengths": [
+            0,
+            10
+          ],
+          "binary_word_count": 2047,
+          "full_forward_trajectory_sources": [
             1,
+            127
+          ],
+          "trajectory_count": 127,
+          "distinct_orbit_size_range": [
             2,
-            5
+            76
           ],
-          "odd_endpoints": [
-            245164529,
-            183873397,
-            17238131
+          "synchronous_depths": [
+            0,
+            12
           ],
-          "total": 8,
-          "offset_numerator": 23
+          "maximum_observed_fiber": 7,
+          "trajectory_cap": 10000,
+          "all_sample_trajectories_closed": true
         },
-        "mean_two_height_examples": 50,
-        "example_even_k_range": [
-          2,
-          100
-        ],
-        "scope": "Exact boundary identities only; no uniform residual descent is claimed."
-      },
-      "real_mean_receipt.json": {
-        "status": "passed",
-        "scope": "Finite exact controls, not an asymptotic or specified-source descent proof.",
-        "ranges": {
-          "max_total": 16,
-          "max_length": 8,
-          "polynomial_moments_through_degree": 3,
-          "critical_lengths": {
-            "min": 1,
-            "max": 64
-          }
-        },
-        "checks": {
-          "compositions_enumerated": 39202,
-          "exact_mean_parameter_cases": 100,
-          "polynomial_moment_identities": 400,
-          "critical_specializations_and_bounds": 64
-        },
-        "finite_resonance": {
-          "source": 1,
-          "length": 240,
-          "total": 480,
-          "source_precision": 121,
-          "free_length": 180,
-          "adjusted_total": 360,
-          "primitive_frequency": "2^360 modulo 3^240",
-          "magnitude_strict_lower_bound": "9999/10000",
-          "exact_inequality": "112*10000*64^60 < 81^60"
-        },
-        "proof_sha256": "a2d4692e36a33bdaa3deeaf15c3e49c1b5f3563a4a0117c577e0d54e68aac725",
-        "limitations": [
-          "The Gaussian-window and phase-diagram conclusions use written proofs.",
-          "The check does not establish a new Collatz verification interval.",
-          "The 240-letter resonance is a Fourier obstruction, not a Collatz counterexample."
-        ]
-      },
-      "small_tail_receipt.json": {
-        "status": "passed",
-        "scope": "Finite exact identities only; no uniform theorem or actual residual descent inferred.",
-        "finite_lower_tail_count_cases": 1113,
-        "word_reversal_cases": 9893,
-        "lower_tail_ranges": {
-          "n": [
-            2,
-            7
-          ],
-          "s_max": 14,
-          "q": "0 through s-n",
-          "x": [
-            "1/2",
-            "3/4",
-            "1"
-          ]
-        },
-        "greedy_rational_seed_count": 519,
-        "greedy_prefix_checks": 66432,
-        "greedy_depth": 128,
-        "exact_terminal_carry_cases": 1911,
-        "carry_ranges": {
-          "n": [
+        "inverse_interfaces": {
+          "roots": [
             1,
-            5
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            25,
+            29,
+            31,
+            35
           ],
-          "s_max": 10,
-          "source_period_lifts": [
+          "deterministic_predecessor_strategies_per_root": 4,
+          "ordinary_path_length": 12,
+          "predecessor_exponent_search": [
+            1,
+            20
+          ],
+          "pure_cycle_length": 32,
+          "delayed_exit_circuit_counts": [
             0,
             1,
-            2
-          ]
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "steps_after_each_exit": 12,
+          "path_count": 56,
+          "positive_length_prefix_count": 762
         },
-        "source_sha256": {
-          "SMALL_TAIL_AND_CARRY.md": "5ca37a53b4ddcbdc6d30c4affaee347a578914680c05a754718193da11e9d2f8",
-          "verify_small_tail.py": "53b9b87d843a6961d5d491aae02be8473f38b8438f8456ee82b0b37dd17b216f"
+        "source_five_ordering": {
+          "source": 5,
+          "prefix_lengths": [
+            1,
+            32
+          ],
+          "actual_valuations": "4 followed by twos",
+          "verified_outer_prefix_formula": "(1/4)*(1-(3/4)^n)"
+        },
+        "forward_interfaces": {
+          "odd_source_range": [
+            1,
+            255
+          ],
+          "source_count": 128,
+          "normalized_identity_depths": [
+            1,
+            33
+          ],
+          "omitted_term_and_product_depths": [
+            1,
+            32
+          ],
+          "finite_tail_endpoint": 33,
+          "repeated_states_permitted_for_finite_identities": true
         }
-      }
+      },
+      "check_counts": {
+        "affine_offset_bound": 2047,
+        "delayed_exit_cycle_prefix": 7,
+        "delayed_exit_exact_gap": 7,
+        "delayed_exit_first_state": 7,
+        "delayed_exit_no_return_in_finite_sample": 7,
+        "exact_sparsity_base_inequalities": 2,
+        "finite_affine_endpoint_identity": 2047,
+        "finite_parity_cylinder_bit": 18434,
+        "forward_exact_dyadic_error": 4224,
+        "forward_exact_reduced_denominator": 4224,
+        "forward_finite_six_form_normalization": 4096,
+        "forward_finite_tail_product_lower_bound": 4096,
+        "forward_first_omitted_error_product": 4096,
+        "forward_normalized_series_and_product": 4224,
+        "inverse_affine_identity": 762,
+        "inverse_exact_finite_ternary_tail": 762,
+        "inverse_exact_root_tail_valuation": 762,
+        "inverse_exact_valuation": 762,
+        "inverse_positive_odd_unit": 762,
+        "inverse_positive_real_gap": 762,
+        "inverse_predecessor_integrality": 762,
+        "inverse_rational_correction_product": 762,
+        "pure_cycle_one_prefix": 33,
+        "pure_cycle_one_states": 33,
+        "single_orbit_synchronous_multiplicity": 1651,
+        "source_five_chronological_valuations": 32,
+        "source_five_outer_order_closed_form": 32,
+        "source_five_outer_value_is_not_source": 32,
+        "source_five_ternary_error": 32
+      },
+      "total_checks": 55459,
+      "scope": [
+        "Written proofs remain primary.",
+        "The trajectory samples are finite and are explicitly closed before full-orbit multiplicity is checked.",
+        "Inverse tail checks are finite rational divisibility identities, not tests of an infinite code theorem.",
+        "Forward tail comparisons use the finite endpoint 33, not an assumed real infinite limit.",
+        "No test of divergent-orbit existence, a general convergence claim, or the Collatz conjecture is made."
+      ]
     },
     "finite_controls_do_not_prove_infinite_statements": true,
     "overlapping_check_counts_are_not_disjoint_tested_inputs": true,
-    "fourier_binary64_scans_diagnostic_only": true,
-    "fourier_scan_replayed_by_root": false,
+    "forward_finite_tail_target": "Q_33; no infinite real limit assumed in tests",
     "ordinary_proof_review": "Independent assistant proof reviews and root integration review passed; no external peer review or formal verification.",
-    "source_height_selector_proved": true,
-    "original_target_product_proved": true,
-    "exact_mean_and_critical_window_proved": true,
-    "finite_lower_tail_identity_proved": true,
-    "full_support_and_exact_carry_interface_proved": true,
-    "non_Haar_periodization_proved_for_mean_at_least_two": true,
-    "logarithmic_conductor_extension_proved": true,
-    "division_budget_boundary_obstructions_proved": true,
-    "fixed_linear_slack_compact_mean_fourier_extension_proved": false,
+    "uniform_orbit_sparsity_reconstructed": true,
+    "reciprocal_tails_for_distinct_states_proved": true,
+    "integer_code_separation_reconstructed": true,
+    "positive_cycle_diagonal_characterization_proved": true,
+    "chronological_real_dyadic_equivalence_proved": true,
+    "specified_six_form_product_barrier_proved": true,
+    "random_affinity_theorem_used_as_proof_input": false,
+    "fixed_root_inverse_conditioning_imported": false,
+    "moving_root_forward_transfer_proved": false,
+    "nonrepeating_positive_orbit_nonexistence_proved": false,
+    "additional_positive_cycles_excluded": false,
     "uniform_actual_residual_descent_proved": false,
-    "conditional_compression_target_proved": false,
     "universal_Collatz_coverage_proved": false,
     "literature_priority_established": false
   },
   "review": {
-    "ordinary_proof_review": "research_directions/source-height-gap/proof_review.json",
+    "ordinary_proof_review": "research_directions/orbit-code-separation/proof_review.json",
     "dependency_record": "research_report/dependency_review.md",
+    "transcription_review_sha256": "c60d75274ff6268a6e16e13717267c4d31856664f53e48959b8d995e591557a7",
     "all_pages_rendered": true,
     "full_document_overviews_reviewed": true,
     "overview_page_ranges": {
@@ -702,7 +411,7 @@
       "proof_strategy": [
         [
           193,
-          229
+          239
         ]
       ]
     },
@@ -713,73 +422,73 @@
           2
         ],
         [
-          95,
-          95
+          5,
+          5
         ],
         [
-          129,
+          95,
+          96
+        ],
+        [
+          135,
           135
         ]
       ],
       "conditional_offsets": [
         [
-          214,
-          216
-        ],
-        [
-          221,
-          224
+          129,
+          135
         ]
       ],
       "source_arithmetic": [
         [
-          124,
-          129
+          136,
+          143
         ],
         [
-          175,
-          177
+          184,
+          186
         ]
       ],
       "proof_strategy": [
         [
-          216,
-          221
-        ],
-        [
-          225,
-          229
+          232,
+          239
         ]
       ]
     },
-    "layout_review": "Passed: all pages received visual overview inspection; new and changed mathematics received detail inspection. The final abstract fits its page, and no clipping, formula overlap, missing glyphs, unresolved markers or problematic page breaks were observed.",
+    "layout_review": "Passed: all pages received visual overview inspection; new and changed mathematics received detail inspection. No clipping, formula overlap, missing glyphs or unresolved markers were observed.",
+    "nonblocking_layout_notes": [
+      "Page 143 is a short final page of the closing program before the explicit appendix page break; content is complete and legible."
+    ],
     "review_receipt_sha256": {
-      "root": "a305ecea9a578d54a0fe1181b40cdcfdb2b51ba19682dd10a954154a78ed5634",
-      "conditional_offsets": "21d9ac22cf3cd94b899e6d98c59c4aa75901da4b99b493e1729263e0234a302f",
-      "source_arithmetic": "23bf6d1d980af73d5f7227f0db052ab81c00b7490b378051a37f17f867e229e1",
-      "proof_strategy": "3da02c54101b7fe3bcd359942a06bc83f66c39a76d1bdc1e2ce2858a63eb3884"
+      "root": "0c51e8a9bed693c7074cfa85bdb556cbe155456c418da2da2883de16727591f3",
+      "conditional_offsets": "619de23c3ad8fde0b34887921bced29064bbaae3b8d91fe5ebc31428289c9c6e",
+      "source_arithmetic": "9be1c40f6328a3dc40515007457f1d1d5f917c85564e3e9cb55bbf2f68103699",
+      "proof_strategy": "509569d7d38eb28d8a1c21172e174f7be4f31bf5c06620f8175eed8c4ae95013"
     },
     "pdf_changed_after_visual_review": false,
     "new_lean_declarations": 0,
     "full_historical_python_replay_performed": false,
     "historical_Lean_replay_performed": false,
     "integration_corrections": [
-      "Corrected theorem-type and Example references",
-      "Qualified strict source descent in the height example to k>=4; k=2 starts at one",
-      "Shortened the abstract and section heading and split a long display without changing mathematics"
+      "Added the explicitly normalized six-form lower bound without changing any prior theorem statement",
+      "Reworded the evidence introduction to avoid an underfull line",
+      "Retained the full forward/inverse order and repetition qualifications"
     ]
   },
   "report_inputs_sha256": {
     ".gitignore": "bf35426f8360d8bcff21a86142e8c45ac20348f2d5f3f5912c0d9172dfb2258f",
-    "README.md": "08a0c05c4f7a26d4540786ba5cde023dd966407d51236859b08eea78d8f70c48",
-    "REVIEW.md": "5a628627f315f4c17cbab6a467ecb98a36878f1ec62aa3c5a06569af75a55a67",
+    "README.md": "073df9a7c073a65c1765370ff7766bb71982f802d1c6f001a0f6e8249088cf19",
+    "REVIEW.md": "e56bd4a33c6fc01a7ed4ff4da6a3aae4a6bd4d2b21c7ac62f55e352a4661ff16",
     "build.sh": "1c79cdaa7c7d8710f5e48ebf7c63418e0018c5d4baccc757fa593c15963e1d5b",
     "check_sources.py": "9f040cc2d2c596ff5afa5dd7e4ddf24a42aa1368b2d59348fdda07e0f5602ac3",
-    "dependency_review.md": "598be10d5ac52bee382cbe2ab656cc5c6ea5967a397e49d6178a62ae9d566cee",
-    "main.tex": "ed32e012b378f15fd442a5b745df53f54391900c0406a5e4fc97c73cd5386579",
-    "references.bib": "7a75ae965a69f97842ad24df0388c60a5bed14d6cee4ceec102b17764e0bedb9",
+    "dependency_review.md": "f48621f6c26ca519ed83c4a50d35dfa136c640cb5de0fe58054fa6c8d0b75825",
+    "main.tex": "affbcc41b6a806007e637e22b36f71894191fa554b6fd99782dc95c6d8fc3880",
+    "references.bib": "2c877f8d6817d844e7c5f42e488aba9b07550e0da31d0510abe32b08d6878e4b",
     "sections/actual_parity.tex": "24c1a72d8126dbbed04c52e8634b146df7cfb38bce320ae36c3e3606e57c05fa",
     "sections/actual_phases.tex": "2f847c7e7baa845a8681604a71ca8b8889ca367bf7cb2507e53bcb9e7bca2dcc",
+    "sections/affine_completions_background.tex": "f62202f0249ee62ca2aca8cdca9dd490287d5332b27b718dc8bf03692c3a7911",
     "sections/approximation_audit.tex": "8582ff468f412428fc5ba49d1074af12d438e6a7835ead320c7654a4c448a602",
     "sections/arithmetic_approximation.tex": "dc7b2252023531bb8faca756497349a8538a86c5162477fabb1081f515aa0ede",
     "sections/arithmetic_reductions.tex": "fb1aa866237fda50d30846b7eb734d5f65d4c93095ba9900296793058b07aef7",
@@ -794,15 +503,20 @@
     "sections/conductor_corollary.tex": "77fbee2c290397352ffc570e8d3311b18299895d547f3a8fe7ec706509c25550",
     "sections/deep_conductors.tex": "a2627a4099f792a3cdce486e254ea602d201d4b9b717585d2c00f55d8ffc2eba",
     "sections/density.tex": "57752a35cb8b5a1d9b7c02785114ee57088e43f8bbd7271107735b99646efeef",
-    "sections/evidence.tex": "3a23c2d4bafb561c89184803d581da6e0c526cb609cf932443574ee00179988f",
+    "sections/evidence.tex": "cd0880bc2e17984bd7b26689a46730179b26606887256524c205a40218591508",
     "sections/exact_source_descent.tex": "39d1e04a3f9f7c5deb37a891b44fbe6bc1fdced879a6f17fdcf54a3ad48b4abe",
     "sections/families_parsers.tex": "14686d15f6e0e67c2f8e4dc8e6d2d3810c5f63f4b3f495a99199086ef536b5e5",
     "sections/first_passage_offsets.tex": "3a03eeace0718e8cc2cf3cfe6c4c34265e50499ff8b191867b3b1a02bd52664f",
+    "sections/forward_two_completions.tex": "b792d432e4264e2575c3af426f795e5504639c6bdc560d9f57362a7bc6c0739f",
     "sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
     "sections/height_selection_and_debt.tex": "d1f13482206e6f9209b4326fdb9b0f56492d5e897c929d6e4d03bafbf665bfa5",
     "sections/introduction.tex": "84f7e27307e2f3d1b62670549124891f0534fc4bb3fc5ef3eae5543739a048a8",
     "sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
-    "sections/limits_next_steps.tex": "aa72950400b8326a14274bc4bcca6ae6f2e909faced2691ddbfe446fbf8c6523",
+    "sections/limits_next_steps.tex": "7053bcb9af52362a26eed246184de03205f8d21b7df10a9d023356fdd9844748",
+    "sections/orbit_code_separation.tex": "de5e963b1d172173a89ecf19d2080b51ddd9167a3c4739c433701af4d68448a2",
+    "sections/orbit_codes.tex": "b5d45b8a49377aaaead0bf41e8418be94084569b6db55a0f904680956717e0a5",
+    "sections/orbit_sparsity_appendix.tex": "6663db85206f85d6f712024d1ea8aa3d4f4d8f67aafc754b0ee42058576e8fe4",
+    "sections/orbit_sparsity_proof.tex": "36a67c5bdd1c78cd8907b59442ae37504d52152fb30e7d3c973d93f93373ce0a",
     "sections/ordinal_calibration.tex": "97fe4102d69d50a2ca020338a442f4f89f174c6c0983ccbd1a762c03a18ec85a",
     "sections/paired_bridges.tex": "859cb1a695bac5001ba57a991048679ed77ff0b787aab22e7828151403360d50",
     "sections/paper173_algebra.tex": "2bc55d76d529b7dd9497767f8d59a5e83a91fce9722c1236f02075443492a56d",
@@ -815,6 +529,7 @@
     "sections/paper173_proof.tex": "ec2c6a5ff6f55413e8ba583503db53822f2e19318226fc51e9df626d80f960a6",
     "sections/paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
     "sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928",
+    "sections/paper19_scope.tex": "2791bec057cf2203c32b2aa4d998a6a4319531250fdec96dc12e194a5b418384",
     "sections/parity_gap.tex": "416d792d8142efff65924ae1a671498dbdde1bed27004e06bf449f6a888cc9fa",
     "sections/rational_constraints.tex": "96cd17fc3b78af71dfaec1b36460fe8865eed3eb0b97578f15ef38f8a1f38be3",
     "sections/rational_coverage.tex": "4b3d75f5ca49c27be9c62311450c8c4e6d653bb1180e871b3bd6cc163fb6a4d4",
@@ -826,7 +541,7 @@
     "sections/real_offsets_profile.tex": "d4e05fc70374534961158abfe844538d9189159b3a3273b87b3f6c48591dbf06",
     "sections/real_support_carries.tex": "3cbcb52b13b4f43acde92b7b43d41098c1b1bd5a8bbd1fcdd91c9bab799ff727",
     "sections/rewriting_barriers.tex": "6860cbefaf1f9b51c6d9c683443d4fb5f804bf502d38a2904f2d89736999d4db",
-    "sections/rstation_review.tex": "03fa3592b611bf6f5487b595f8c9b93658710c40165a3058b18899f22dd5cd5a",
+    "sections/rstation_review.tex": "68625eee94673f9ab3820eed52d2635e3f064fe56a995b443fb311ec60626d27",
     "sections/search_evidence.tex": "4ec13979b785a050ffaa0f0b032f5c93e36ecd9fac95a7ff80840065aa1bd747",
     "sections/selectors.tex": "152bdbd011a41b7ea0e48ffbc276c79628f252c31823ba1e8dd7858844be4240",
     "sections/smaller_obligations.tex": "cd3840a6f4bcb620e30ca4426e960568b40768238a711808c431b6a47cf1fe73",
@@ -842,6 +557,6 @@
     "sections/structured_families.tex": "f0dbb38e332d28b8bcd9ee40d00e31075dcc8a32c3d294ad1e2bd23d31710e9e",
     "sections/structured_word_obstruction.tex": "28d97f2d8638e7a965ff500a7037c31eaeaffbec2d7a36697c2cf1ec543fa752",
     "sections/tao_uniform_renewal.tex": "0e5edbb89bb524800771ec5d6c648cae4fb8440195c995f176ef33e385447020",
-    "source_manifest.json": "0a2a227817fe9f60e6538b3058234b87df6aa25c37a74acbf6b6688059e3f8d3"
+    "source_manifest.json": "34dfbaed8f8d97439d79e41434df02f75f5442fa1114dbbaa8673faa7c109ba0"
   }
 }

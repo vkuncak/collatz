@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "date": "2026-12-07",
+  "arithmetic": "exact integers and fractions.Fraction; no floating-point mathematical checks",
+  "driver": "check_orbit_code_interfaces.py",
+  "driver_sha256": "758ff706420f070b493deaf196f9f9f9708f0808dcfb1ec24b4eb4367c70c220",
+  "python_version": "3.12.16",
+  "elapsed_seconds": 0.288577,
+  "ranges": {
+    "sparsity_and_affine_interfaces": {
+      "binary_word_lengths": [
+        0,
+        10
+      ],
+      "binary_word_count": 2047,
+      "full_forward_trajectory_sources": [
+        1,
+        127
+      ],
+      "trajectory_count": 127,
+      "distinct_orbit_size_range": [
+        2,
+        76
+      ],
+      "synchronous_depths": [
+        0,
+        12
+      ],
+      "maximum_observed_fiber": 7,
+      "trajectory_cap": 10000,
+      "all_sample_trajectories_closed": true
+    },
+    "inverse_interfaces": {
+      "roots": [
+        1,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        25,
+        29,
+        31,
+        35
+      ],
+      "deterministic_predecessor_strategies_per_root": 4,
+      "ordinary_path_length": 12,
+      "predecessor_exponent_search": [
+        1,
+        20
+      ],
+      "pure_cycle_length": 32,
+      "delayed_exit_circuit_counts": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "steps_after_each_exit": 12,
+      "path_count": 56,
+      "positive_length_prefix_count": 762
+    },
+    "source_five_ordering": {
+      "source": 5,
+      "prefix_lengths": [
+        1,
+        32
+      ],
+      "actual_valuations": "4 followed by twos",
+      "verified_outer_prefix_formula": "(1/4)*(1-(3/4)^n)"
+    },
+    "forward_interfaces": {
+      "odd_source_range": [
+        1,
+        255
+      ],
+      "source_count": 128,
+      "normalized_identity_depths": [
+        1,
+        33
+      ],
+      "omitted_term_and_product_depths": [
+        1,
+        32
+      ],
+      "finite_tail_endpoint": 33,
+      "repeated_states_permitted_for_finite_identities": true
+    }
+  },
+  "check_counts": {
+    "affine_offset_bound": 2047,
+    "delayed_exit_cycle_prefix": 7,
+    "delayed_exit_exact_gap": 7,
+    "delayed_exit_first_state": 7,
+    "delayed_exit_no_return_in_finite_sample": 7,
+    "exact_sparsity_base_inequalities": 2,
+    "finite_affine_endpoint_identity": 2047,
+    "finite_parity_cylinder_bit": 18434,
+    "forward_exact_dyadic_error": 4224,
+    "forward_exact_reduced_denominator": 4224,
+    "forward_finite_six_form_normalization": 4096,
+    "forward_finite_tail_product_lower_bound": 4096,
+    "forward_first_omitted_error_product": 4096,
+    "forward_normalized_series_and_product": 4224,
+    "inverse_affine_identity": 762,
+    "inverse_exact_finite_ternary_tail": 762,
+    "inverse_exact_root_tail_valuation": 762,
+    "inverse_exact_valuation": 762,
+    "inverse_positive_odd_unit": 762,
+    "inverse_positive_real_gap": 762,
+    "inverse_predecessor_integrality": 762,
+    "inverse_rational_correction_product": 762,
+    "pure_cycle_one_prefix": 33,
+    "pure_cycle_one_states": 33,
+    "single_orbit_synchronous_multiplicity": 1651,
+    "source_five_chronological_valuations": 32,
+    "source_five_outer_order_closed_form": 32,
+    "source_five_outer_value_is_not_source": 32,
+    "source_five_ternary_error": 32
+  },
+  "total_checks": 55459,
+  "scope": [
+    "Written proofs remain primary.",
+    "The trajectory samples are finite and are explicitly closed before full-orbit multiplicity is checked.",
+    "Inverse tail checks are finite rational divisibility identities, not tests of an infinite code theorem.",
+    "Forward tail comparisons use the finite endpoint 33, not an assumed real infinite limit.",
+    "No test of divergent-orbit existence, a general convergence claim, or the Collatz conjecture is made."
+  ]
+}

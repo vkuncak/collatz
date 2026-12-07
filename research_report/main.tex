@@ -36,10 +36,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/6b841c194a65b54f111aac397d88a3688feb5f83/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/a3eb2400f17301c3f196ad8accb87434492f5255/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{6b841c194a65}}
+\newcommand{\snapshot}{\texttt{a3eb2400f173}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
@@ -49,48 +49,48 @@
 \maketitle
 \begin{abstract}
 We study finite Collatz reduction certificates: smaller positive inputs
-whose trajectories join the original trajectory.  Universal coverage
-would prove convergence by strong induction.  Exact affine maps and
-integer-admissible inverses test descent and smaller-source mergers.
-Terminating constructors, a rational image characterization of the basin
-of one, and infinite structured families provide unconditional results.
+whose trajectories join the original trajectory. Universal coverage would
+prove convergence by strong induction. Exact affine maps and guarded
+inverses test descent and smaller-source mergers. Terminating constructors,
+a rational image characterization of the basin of one, and infinite
+structured families provide unconditional results.
 
-The report separates complementary research directions.  Constructive inverse
-arithmetic produces valid infinite families and quantitative
-obstructions to several fixed descriptions.  Actual-parity analysis
-isolates a residual checkpoint and reduces a linear-time descent target
-to an explicit odd-count inequality.  Rational approximation of
-structured words excludes broad symbolic classes and forces finite
-disagreements with a designated expanding pattern.  Real logarithmic
-forms control the offset at a first multiplier crossing; $3$-adic
-logarithmic forms constrain inverse integrality.  Explicit Pad\'e and
-periodic approximants compare two-adic precision with ordinary height.
-The remaining forward gap is signed control of the actual parities;
-the remaining constructive gap is coverage by integral reductions.
+The report separates complementary directions. Constructive inverse
+arithmetic gives valid infinite families and quantitative obstructions to
+fixed descriptions. Actual-parity analysis isolates a residual checkpoint
+and reduces a linear-time descent target to an odd-count inequality.
+Rational approximation excludes broad symbolic classes and forces finite
+disagreements with a designated expanding pattern. Real and $3$-adic
+logarithmic forms control offsets and inverse integrality; explicit
+periodic and Pad\'e approximants compare two-adic precision with height.
+The remaining forward problem is signed control of actual parities;
+the constructive problem is coverage by integral reductions.
 
-Background develops two-adic parity coding, termination, rational
-approximation, parity densities, and word complexity, with short proofs
-and explicit hypotheses for deeper published inputs.  A separate review of selected rStation
-manuscripts records their versions, scope, and relation to these
-directions without treating unaudited claims as dependencies.
-Paper~173's finite local-complexity theorem is reconstructed using fixed-form
-Subspace-Theorem arguments.  For the explicit residual checkpoints,
-the existing logarithmic-form bound gives a stronger all-prefix
-odd-run inequality.  A short unit-sum argument explains the related
-qualitative obstruction and the need to control actual affine offsets.
-An extension of Tao's nonnegative renewal estimate controls Syracuse
-offsets with prescribed total valuation.  Partial source information
-leaves an explicit smaller composition ensemble; logarithmic source
-precision preserves every original Fourier conductor.  An exact phase
-identity then gives real-size equidistribution of the corresponding
-integer sources.  Ordinary source height makes the remaining selection
-a zero-or-one-word event.  Exact correction products retain the cost
-of descent below the original target.  Binomial-tail moment formulas,
-finite real-tail identities, and deep Fourier resonances delimit the
-ensemble estimates available for that arithmetic problem.
-Parser catalogs, longer arithmetic proofs, ranking obstructions, and
-the evidence and formalization records remain in appendices.
-The main text ends with the most promising precise proof obligations.
+Background develops parity coding, termination, approximation, densities,
+and word complexity, with short proofs and explicit hypotheses for deeper
+published inputs. Paper~173's finite local-complexity theorem is
+reconstructed using fixed-form Subspace-Theorem arguments. Existing
+logarithmic-form bounds give all-prefix odd-run restrictions, while a
+unit-sum argument identifies the need to control ordered affine offsets.
+An extension of Tao's nonnegative renewal estimate controls offsets with
+prescribed total valuation. Partial source information leaves an explicit
+smaller composition ensemble; logarithmic precision preserves every
+original Fourier conductor. Integer-source equidistribution, exact
+moment formulas, real-tail identities, and deep resonances delimit the
+available ensemble estimates. Ordinary height makes the actual-source
+selection a zero-or-one-word event. Correction products and exact terminal
+carries retain the original descent target.
+
+A self-contained reconstruction of classical orbit sparsity bounds the
+correction product before repetition and proves the integer outer-code
+separation stated in paper~19. A different chronological series gives an
+exact real/dyadic reformulation of nonrepeating positive orbits. Its first
+omitted term obstructs the most direct small-product approximation test.
+Random affine theory and fixed-root conditioning are distinguished from
+the required arithmetic statement for an actual forward source.
+
+Longer proofs, catalogs, and evidence records remain in appendices.
+The main text ends with precise promising proof obligations.
 The Collatz conjecture and universal reduction coverage remain open.
 \end{abstract}
 
@@ -151,6 +151,7 @@ validation are supplied alongside this document in
 \input{sections/first_passage_offsets}
 \input{sections/source_cylinders}
 \input{sections/source_height_gap}
+\input{sections/orbit_codes}
 \input{sections/limits_next_steps}
 
 \clearpage
@@ -174,6 +175,7 @@ validation are supplied alongside this document in
 \input{sections/tao_uniform_renewal}
 \input{sections/source_arithmetic_appendix}
 \input{sections/source_gap_appendix}
+\input{sections/orbit_sparsity_appendix}
 
 \clearpage
 \phantomsection

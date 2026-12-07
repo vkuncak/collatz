@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "6b841c194a65b54f111aac397d88a3688feb5f83",
-  "scope": "Integrity of all 458 earlier frozen research sources and historical formal receipts, plus source-height selection, original-target debt, exact real moments, lower tails/carries, and Fourier boundaries. Internal mathematical review and finite controls; no all-index residual descent, universal coverage, priority claim, or historical Lean replay.",
+  "research_snapshot": "a3eb2400f17301c3f196ad8accb87434492f5255",
+  "scope": "Integrity of all 483 earlier frozen research sources and historical formal receipts, plus self-contained orbit sparsity, integer outer-code separation, and chronological real/dyadic series with an exact approximation barrier. Internal mathematical review and finite controls; no all-index residual descent, universal coverage, priority claim, or historical Lean replay.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -485,7 +485,23 @@
     "research_directions/source-height-gap/real_mean_receipt.json": "8f0f8e2222da027ab0cec677370c1dc3e7887e89b208600f24acfd403dab8d20",
     "research_directions/source-height-gap/small_tail_receipt.json": "96d41f67bc257fb610236d2e6392b6cb95c884769df6cf6c96d8e2c12b29a093",
     "research_directions/source-height-gap/verify_real_mean.py": "5b2428a7c17c5d9db64db94fb6c177aacd405cc247efbe2ae11d937250b6f826",
-    "research_directions/source-height-gap/verify_small_tail.py": "53b9b87d843a6961d5d491aae02be8473f38b8438f8456ee82b0b37dd17b216f"
+    "research_directions/source-height-gap/verify_small_tail.py": "53b9b87d843a6961d5d491aae02be8473f38b8438f8456ee82b0b37dd17b216f",
+    "research_directions/orbit-code-separation/FINITE_INTERFACE_REVIEW.md": "54d22c042ce4bb3aa845570ff17487d830ad98fff08994b5323dbaf5d6857b9e",
+    "research_directions/orbit-code-separation/FORWARD_SERIES_REVIEW.md": "ac93fa4a2504d590b1d0515e722b21a4f2aecb4e04720368ca6593fe5e9d2789",
+    "research_directions/orbit-code-separation/FORWARD_TWO_COMPLETIONS.md": "329e721ff6e240152d8e62acfadcae9b28cc3af37ad4f41dc29b28b18e69ceec",
+    "research_directions/orbit-code-separation/INTEGER_CODE_GAP_RECONSTRUCTION.md": "e8b3925ef9a751ef763dc68c70d81e4ee49b755c3622c8ffdc45de7bc647ba32",
+    "research_directions/orbit-code-separation/INTEGRATION_REVIEW.md": "47d4e2d7d7f94a420a156ae05dda8b4e746c18f4a5168ec48e4f75ec0085595b",
+    "research_directions/orbit-code-separation/ORBIT_CODE_REVIEW.md": "68387be6be0c3a9673d08d5c24aaea49e419c763328935bbe03e5b040a4a275e",
+    "research_directions/orbit-code-separation/ORBIT_CODE_SECOND_REVIEW.md": "46ef3325b7dfffb2da8c4572efd0ad49746448327511308cda8a2610ce7edf27",
+    "research_directions/orbit-code-separation/README.md": "febd1413ccb20c373651079b068c633d76b98934a114194761611b161abaca6c",
+    "research_directions/orbit-code-separation/ROOT_REVIEW.md": "21eaeaa92dd1a7fde523eaff2db457839252b8f11154acfc10db9d22e8a2dca1",
+    "research_directions/orbit-code-separation/SOURCES.md": "8b9775e7eeda7cb4cab75acb1af26126cdd6ad48a397f250e2f5d732dc263516",
+    "research_directions/orbit-code-separation/SOURCES_19_SCOPE.md": "a773da8470c7e0d7d8e10cbbcf4f7e630fcecc488822e345e35f428e1bbc9a0f",
+    "research_directions/orbit-code-separation/UNIFORM_ORBIT_SPARSITY.md": "979853797787e52e6d406e8304bec4628fb0bf34c87ceee838ffc5c1e3d6b572",
+    "research_directions/orbit-code-separation/artifact_manifest.json": "0df5a8c71d511f211845b8bd97cff6b0664dc2ff72557f006e8af0ced92e030d",
+    "research_directions/orbit-code-separation/check_orbit_code_interfaces.py": "758ff706420f070b493deaf196f9f9f9708f0808dcfb1ec24b4eb4367c70c220",
+    "research_directions/orbit-code-separation/orbit_code_interface_receipt.json": "d69e2bd4d3075063f52753ca53df2fd1c9b1ed8d3cba29e96c9ccccbd8183788",
+    "research_directions/orbit-code-separation/proof_review.json": "9986e41ee443fceff37ddab4bf6ba5bab7b92dd571d972fafe774dd594ce3508"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -637,5 +653,22 @@
     "new_Lean_proof": false,
     "literature_priority_established": false,
     "previous_source_hashes_preserved": 458
+  },
+  "orbit_code_separation": {
+    "artifact_manifest": "research_directions/orbit-code-separation/artifact_manifest.json",
+    "frozen_artifacts": 15,
+    "validation_drivers": 1,
+    "branch_base": "a4a0c1ea9ccebd1fc66b1132eead3e958451e510",
+    "uniform_orbit_sparsity_proved": true,
+    "classical_sparsity_attribution": "Garcia--Tal (1999), equation (6) and Corollary 1",
+    "integer_code_separation_reconstructed": true,
+    "forward_real_dyadic_equivalence_proved": true,
+    "specified_six_form_approximation_barrier_proved": true,
+    "fixed_root_conditioning_imported": false,
+    "moving_root_forward_transfer_proved": false,
+    "all_index_growing_endpoint_proved": false,
+    "new_Lean_proof": false,
+    "literature_priority_established": false,
+    "previous_source_hashes_preserved": 483
   }
 }

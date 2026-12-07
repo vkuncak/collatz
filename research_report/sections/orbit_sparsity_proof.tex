@@ -1,0 +1,114 @@
+% Appendix integration fragment for research/orbit-code-separation.
+% Theorem orbit:sparsity and its constants are stated in the main fragment.
+
+\subsection{An elementary proof of uniform orbit sparsity}
+\label{orbit:sparsity-proof}
+
+We prove Theorem~\ref{orbit:sparsity}.  The argument uses
+only the affine formula for finite parity words and their
+dyadic residue classes.  It does not import the Heppner input
+used in \citet{garciatal1999}, or the orbit estimate cited
+by \citet{rstationjoint2026}.
+
+\paragraph{Synchronous multiplicity.}
+For each integer $k\ge0$, the restriction of $C^k$ to one
+orbit set has fibers of size at most $k+1$.
+On an orbit which never repeats it is injective.  Otherwise
+the trajectory has a finite preperiod followed by a cycle.
+A preperiodic target has at most one predecessor at distance
+$k$ in this orbit.  For a cyclic target, at most $k$
+preperiodic values can map to it in $k$ steps: they are among
+the last $k$ positions before cycle entry.  The map $C^k$
+permutes the cycle itself and contributes one further value.
+Passing to a subset cannot increase a fiber.
+
+\paragraph{One endpoint interval at each odd count.}
+A binary word $w$ of length $k$ and odd count $j$ gives
+\[
+ C_w(x)=\frac{3^j}{2^k}x+F_w,
+ \qquad 0\le F_w\le\left(\frac32\right)^j-1.
+\]
+Indeed the $\ell$th odd input has at least $j-\ell+1$
+divisions remaining, so its contribution is at most
+$3^{j-\ell}/2^{j-\ell+1}$.  Summing these bounds gives
+the displayed geometric series, including the empty case
+$j=0$.  Hence all endpoints starting in $[b,b+M)$ with
+this odd count lie in one interval of length at most
+\[
+ \frac{M3^j}{2^k}+\left(\frac32\right)^j-1.
+\]
+There are at most $M3^j/2^k+(3/2)^j$ integer endpoints.
+The common slope is what makes the bound independent of $b$.
+
+\paragraph{Words below the odd-count threshold.}
+Take $k=\lfloor\log_2M\rfloor$ and
+$t=\lfloor3k/5\rfloor$, so $1\le M/2^k<2$.
+Synchronous multiplicity and the preceding endpoint bound
+give
+\begin{align*}
+ \#\{x\in\mathcal O\cap[b,b+M):j(x)\le t\}
+ &\le(k+1)\sum_{j=0}^t
+        \left[\frac{M3^j}{2^k}+\left(\frac32\right)^j\right]\\
+ &\le6(k+1)3^t
+ \le6(k+1)\alpha^k,
+ \qquad \alpha=3^{3/5}.
+\end{align*}
+Here $j(x)$ is the odd count in the next $k$ steps.
+The middle inequality follows by summing the two geometric
+series and also holds for $k=t=0$.
+
+\paragraph{Words above the threshold.}
+Each binary word of length $k$ determines exactly one residue
+class modulo $2^k$.  For completeness, this follows inductively:
+on a length-$k$ cylinder with odd count $j$, shifting the
+source by $2^k$ shifts its $k$th endpoint by the odd integer
+$3^j$.  Thus the two lifts modulo $2^{k+1}$ have opposite
+next parity, proving the bijection at the next length.
+Each class has fewer than three representatives in an
+interval of length $M<2^{k+1}$.  With $v=3/2$, the number
+of words with $j>3k/5$ is at most
+\[
+ v^{-3k/5}\sum_{j=0}^k\binom{k}{j}v^j
+ =\left[\frac52\left(\frac23\right)^{3/5}\right]^k
+ =\beta^k,\qquad \beta^5=\frac{3125}{108}.
+\]
+Their inputs therefore contribute at most $3\beta^k$,
+even before restriction to $\mathcal O$.
+
+\paragraph{An explicit power and constant.}
+Combining both groups gives
+\[
+ \#(\mathcal O\cap[b,b+M))
+ \le6(k+1)\alpha^k+3\beta^k.
+\]
+The exact integer inequalities
+\[
+ 3^{24}<2^{39},\qquad
+ 3125^8<2^{39}108^8
+\]
+show $\alpha,\beta<\tau=2^{39/40}$.
+For $r_0=\alpha/\tau<1$,
+\[
+ (k+1)r_0^k\le\sum_{j=0}^kr_0^j\le\frac1{1-r_0}.
+\]
+It follows that
+\[
+ \#(\mathcal O\cap[b,b+M))
+ \le\left(\frac6{1-r_0}+3\right)\tau^k
+ \le C_{\rm orb}M^{39/40},
+\]
+as required.  These choices are convenient rather than
+optimal.  The proof applies to every $M\ge1$ with no
+asymptotic cutoff.
+
+\paragraph{Censored restarts.}
+For the restart in Theorem~\ref{height:debt}, handle the
+artificial first input separately.  If its later actual odd
+inputs are distinct and at least $N$, the same argument gives
+\[
+ u-\kappa m\le\log_2(\zeta/N)+\frac1{\log2}
+ \left[\frac1{2N-1}+
+   \min\left\{\frac{m-1}{3N},B_{\rm orb}N^{-1/40}\right\}\right].
+\]
+This improves only the correction term when the horizon is
+long enough.  The original target debt remains present.

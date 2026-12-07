@@ -1,3 +1,46 @@
+# Orbit-code continuation: dependency review
+
+Date: 7 December 2026. Base: source-height report at
+`a4a0c1ea9ccebd1fc66b1132eead3e958451e510`.
+
+The new main chapter has four layers. The completion background explains
+random outer affine products and gives their drift calculation; Brofferio's
+boundary classification is contextual only. The orbit-sparsity theorem then
+uses only finite affine parity identities and dyadic cylinders. Its complete
+counting proof is in the final appendix. Reciprocal tails follow by dyadic
+shells, uniformly for subsets of one orbit's distinct states.
+
+The inverse-code reconstruction uses that reciprocal bound on each finite
+predecessor chain and exact ternary denominator cancellation. It distinguishes
+roots not themselves on a cycle from nonrepeating forward trajectories.
+The integer diagonal describes whatever positive cycles exist and does not
+exclude further cycles. The source-5 example fixes the direction of coding.
+
+The chronological construction uses the existing Bernstein inverse series,
+the reciprocal bound under nonrepetition, and exact positive rational sums.
+Its converse reconstructs ordinary odd states by cancellation, not just a
+rational trajectory. The error-product barrier is a direct first-omitted-term
+calculation; the six-form product includes the real height factor and ternary
+denominator. Its normalized version cannot beat H^(-2-epsilon) eventually.
+Neither algebraicity of the real target nor a useful prefix-length rate is
+assumed. Different forms or further arithmetic remain outside this obstruction.
+
+The only dependencies on the preceding source-height component are the
+censored-restart debt comparison and the precise single-word selection scale
+used when discussing a prospective inverse-law transfer. No random parity
+assumption, Poisson-boundary classification, canonical integer trace,
+atom-floor estimate, or fixed/moving-root conditional probability theorem is
+used in the deterministic proofs. The manuscript attributes classical
+sparsity and paper 19's code theorem separately from its own reconstructions.
+
+The closing program preserves the original target and every actual path guard.
+Its immediate finite task is the allowed terminal carries near coefficient
+crossing; the global series formulation requires additional source arithmetic.
+The finite controls support exact identities and do not prove infinite claims.
+All 483 previously frozen source hashes remain unchanged.
+
+---
+
 # Dependency update: source height and Fourier boundaries
 
 Date: 7 December 2026. Baseline: merged PR #11,

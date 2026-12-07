@@ -10,7 +10,8 @@ in [references.bib](references.bib).
 
 This continuation includes merged main at
 2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672, after PR #11.
-It is maintained on research/source-height-gap.
+This report adds research/orbit-code-separation after the source-height
+branch at a4a0c1ea9ccebd1fc66b1132eead3e958451e510.
 The current supporting research snapshot is recorded in main.tex and
 [source_manifest.json](source_manifest.json).
 
@@ -25,7 +26,7 @@ applications.
 | Constructing smaller-source certificates | Can a finite construction produce an integral source smaller than the original target? | Termination ranks, rational image coverage, selectors and phases, rational-center families, height and approximation background, inverse arithmetic. |
 | Controlling actual parity | What forces the specified residual trajectory to descend? | A proof of density-one first descent and its limits, rational target coordinates, the actual checkpoint and parity classifier, balance and cumulative constraints. |
 | Structured words and approximation | Which proposed parity patterns are incompatible with a rational input? | Word complexity, mechanical words, substitutions and formal Padé approximation, the expanding paired-block example, finite disagreement and complexity bounds. |
-| Literature and proof program | What can be reused, and what is still missing? | The rStation comparison and finite local-complexity audit, fixed-total and source-conditioned Syracuse offsets, integer-source distributions and their limitations, followed by exact actual-family proof objectives. |
+| Literature and proof program | What can be reused, and what is still missing? | The rStation comparison and finite local-complexity audit, fixed-total and source-conditioned Syracuse offsets, integer-source distributions and their limitations, orbit sparsity and real/p-adic coding, followed by exact actual-family and global arithmetic objectives. |
 
 The introduction has a notation table and reading routes. The last main
 section is the proof program. Appendices retain detailed parser catalogs,
@@ -35,7 +36,8 @@ proofs, the external approximation audit, a short-unit illustration of
 the Subspace Theorem, the full proof reconstruction of paper 173, and
 the uniform tilted-renewal argument for conditioned offsets, and the
 real limiting offset law with its moment, source-discrepancy, and
-integer endpoint-window proofs.
+integer endpoint-window proofs, the source-height and analytic boundary results,
+and a self-contained uniform orbit-sparsity proof.
 
 ## Background proved in the exposition
 
@@ -183,8 +185,42 @@ extensions. The fixed positive linear-slack region remains open.
 
 Full proofs and finite-control scopes are in
 [source-height-gap/](../research_directions/source-height-gap/README.md).
-The orbit-sparsity and inverse-code literature direction is maintained
-separately on research/orbit-code-separation, stacked after this branch.
+The separate orbit-code direction below is stacked after this component.
+
+## Orbit sparsity and rational series
+
+The new chapter explains why rational affine products naturally have different
+real and p-adic limits. Brofferio's random-affinity theorem supplies context;
+the deterministic results have their own proofs. Garcia--Tal's published
+uniform orbit sparsity is attributed explicitly, and an elementary proof with
+exponent 39/40 and an explicit absolute constant is included. The associated
+reciprocal bound applies to distinct orbit states and controls the accumulated
+correction product before repetition. For the present O(log N) horizons, the
+older finite-horizon correction bound remains smaller.
+
+The chapter reconstructs the positive integer outer-code separation in
+paper 19, including the exact equality case on reversed positive cycles and
+the nonuniform gaps after delayed cycle exits. Composition order is explicit:
+the actual chronological valuations of 5, reused as an outer code, represent
+1/4, not 5. A fixed-root inverse law therefore cannot be substituted for the
+future of a prescribed source.
+
+A separate chronological series gives an exact global reformulation:
+`sum 2^(S_(i-1))/3^i` has a finite real value and a negative odd integer
+2-adic value exactly when it reconstructs a nonrepeating positive odd orbit.
+The dyadic identity is classical; real convergence follows from orbit
+sparsity. The converse, future-minimum error estimate, and reduced denominator
+are proved. Positivity forces an error-product lower bound, and the six
+specified real/dyadic/ternary linear forms have product at least 1/3. Those
+forms on those partial sums cannot satisfy a shrinking small-product
+hypothesis, even under an additional algebraicity assumption. Other forms,
+approximants, and source arithmetic remain possible.
+
+This equivalence does not exclude divergent orbits or additional cycles.
+The last main subsection returns to the concrete original-target carry
+exclusion and the arithmetic information needed beyond the two limits.
+Notes, primary-source roles, ordinary proof reviews and finite controls are
+in [orbit-code-separation/](../research_directions/orbit-code-separation/README.md).
 
 ## rStation literature section
 
@@ -193,7 +229,9 @@ recording dates, versions, clock conventions, and audit status. It
 credits the elementary rational complexity overlap already proved here.
 Paper 173's finite-descent and superlinear-complexity arguments have
 now passed ordinary proof reconstruction and component cross-review.
-The other stronger automatic/substitution claims retain their separate
+Paper 19's support and integer-code components also have self-contained
+reconstructions. Its trace, inverse-conditioning and quotient claims remain
+separate literature leads. The other stronger automatic/substitution claims retain their separate
 literature status; this audit does not automatically validate them.
 
 Paper 16's body contains stale pending-review language, while its
@@ -218,11 +256,12 @@ branches and their concrete entry points:
 - research/orbit-code-separation
 
 They inherit the common exposition. The source-conditioned continuation
-was merged in PR #11. The current source-height branch has no unmerged
-dependency and should be merged before the separate orbit-code branch.
+was merged in PR #11. Merge the source-height branch first, then this
+orbit-code branch. This PR targets research/source-height-gap while the
+parent is unmerged; it can be retargeted to main after that merge.
 Their component notes preserve the distinction between pointwise source
 arithmetic, composition ensembles, and inverse paths. The current component
-is [source-height-gap/](../research_directions/source-height-gap/README.md).
+is [orbit-code-separation/](../research_directions/orbit-code-separation/README.md).
 
 ## Build and verify
 
@@ -254,13 +293,17 @@ The three exact source-conditioned drivers are:
     python3 research_directions/source-conditioned-offsets/verify_real_profile.py
     python3 research_directions/source-conditioned-offsets/verify_source_equidistribution.py
 
-The current component's three exact drivers are:
+The source-height component's three exact drivers are:
 
     python3 research_directions/source-height-gap/check_height_debt_boundaries.py
     python3 research_directions/source-height-gap/verify_real_mean.py
     python3 research_directions/source-height-gap/verify_small_tail.py
 
-All 458 research-source hashes frozen before this continuation remain unchanged.
+The current component has one exact interface driver:
+
+    python3 research_directions/orbit-code-separation/check_orbit_code_interfaces.py
+
+All 483 research-source hashes frozen before this branch remain unchanged.
 The historical 11 formal receipts, 188 artifact hashes, and 464 audited
 Lean declarations retain their original scope. No new Lean declaration
 or replay of the historical Lean suite is claimed.
@@ -268,8 +311,8 @@ or replay of the historical Lean suite is claimed.
 ## Provenance and review
 
 All repository source links are pinned to the supporting research
-snapshot. The source manifest preserves the 458 earlier source hashes and adds
-the source-height component, written proofs, and finite audit records.
+snapshot. The source manifest preserves the 483 earlier source hashes and adds
+the orbit-code component, written proofs, source notes and finite audit records.
 [REVIEW.md](REVIEW.md) records this revision's review before the
 historical reviews.
 [dependency_review.md](dependency_review.md) explains the allocation

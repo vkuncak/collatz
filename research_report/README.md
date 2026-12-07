@@ -4,8 +4,8 @@ The report is organized around established results and their dependencies,
 with reduction certificates as the common goal of forward descent,
 inverse ancestry, and mergers at later checkpoints.
 The current supporting research snapshot is
-[82747425c59ef01e9f4b9f083c48d2807825104b](https://github.com/vkuncak/collatz/commit/82747425c59ef01e9f4b9f083c48d2807825104b),
-dated 6 December 2026.
+[913515f4a13fe7ecf6e7b5128e917eefeb3d035f](https://github.com/vkuncak/collatz/commit/913515f4a13fe7ecf6e7b5128e917eefeb3d035f),
+dated 7 December 2026.
 
 **Read the report:** [collatz_ordinal_report.pdf](collatz_ordinal_report.pdf).
 The main LaTeX source is [main.tex](main.tex), with proofs in [sections/](sections/)
@@ -35,9 +35,12 @@ and bibliography in [references.bib](references.bib).
    classification, fixed-word and polynomial-family obstructions, real and
    ternary logarithm estimates, algebraic-root exclusion of K=r, the
    uniform degree restriction, and conditional forward crossing thresholds.
-10. The most promising proof directions: an actual coefficient crossing
-   within the proved budget and integral inverse constructions with
-   controlled degree, height, and original-source margin.
+10. Actual parity tails: a common residual checkpoint, exact parameter
+    classes for every finite tail word, a sufficient linear-time descent
+    criterion, a uniform repetition bound, and exact trajectories through r=12.
+11. The most promising proof directions: prove the actual tail odd-count
+    bound or another bounded coefficient crossing, with integral inverse
+    constructions as a complementary route.
 
 The appendices preserve the detailed family/parser catalogue, subset
 density proofs, intrinsic call ranks, abstract ordinal calibration,
@@ -115,6 +118,19 @@ separates these concrete approximation applications from the earlier
 nonresonant six-phase construction and from inapplicable unit-equation
 or additive-logarithm transfers.
 
+The actual-parity continuation reaches a common checkpoint after L_r+6
+steps with L_r+2 odd steps. On each index-parity branch, its parameter
+map is a bijective 2-adic isometry: every finite tail word occurs in one
+exact parameter class. The new sufficient target is at most
+floor(17L_r/8) odd steps in the next 4L_r actual steps. If established,
+it forces first descent by time 5L_r+6. It passes all twelve recorded
+inputs, but remains open uniformly. A narrower half-balance target at
+3L_r is disproved by six recorded cases. Yu at the prime two also
+uniformly bounds repetitions of any expanding word at this checkpoint.
+The first descent for r=12 occurs at step 4,044,912 from an input with
+1,062,883 binary digits. The complete compressed parity prefixes and
+an extraction command are stored with the exact computation receipts.
+
 Selected inputs with millions of digits were proved convergent by exact
 computation. The complete recorded local interval remains 2 through
 100,000; these selected computations do not enlarge a contiguous
@@ -130,6 +146,14 @@ five further rounds contain fifteen newly run component checkers, exact
 receipts, and independent ordinary-proof reviews in
 [arithmetic_rounds/](../collatz_ordinal/arithmetic_rounds/).
 No original research source outside that new component was changed.
+
+The subsequent [actual parity component](../collatz_ordinal/actual_parity/)
+adds three validation drivers, a C++/GMP exact phase engine, and independently
+reviewed ordinary proofs. The older eight trajectories have elementary
+bit-by-bit replays and match their prior hashes. The four larger cases
+have stored phase encodings and checkpoint values, certified logarithm
+enclosures, and exact power comparisons. This continuation changes no
+older research source and adds no formal declaration.
 
 ## Build
 

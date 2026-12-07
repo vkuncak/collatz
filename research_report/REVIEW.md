@@ -1,3 +1,61 @@
+# Actual parity continuation review
+
+Date: 7 December 2026. Starting unmerged commit:
+`5ff0e254668bd54e5710990de82f6b942b3b8e3d`.
+Supporting research snapshot: `913515f4a13fe7ecf6e7b5128e917eefeb3d035f`.
+The continuation remains on `research/arithmetic-reductions`; no merge is performed.
+
+## Established results and remaining claim
+
+The new main section normalizes every residual trajectory at the actual
+checkpoint H_r, reached after L_r+6 steps with L_r+2 odd steps. On either
+index-parity branch its parameter map is a bijective 2-adic isometry, so
+every finite tail word has one exact parameter class. The proof includes
+the maximal initial guards, modular evaluator, and the distinction between
+an infinite 2-adic branch and an ordinary nonnegative parameter.
+
+The conditional count A_r(4L_r)<=floor(17L_r/8) implies first actual descent
+by 5L_r+6. The coefficient comparison and finite threshold exceptions are
+fully checked. The count itself remains an open all-index statement. Exact
+traces verify it for r=1,...,12 and disprove the narrower half-balance
+condition at 3L_r for six of those indices. The largest new first descent
+is at step 4,044,912 from an input of 1,062,883 binary digits.
+
+A separate uniform theorem bounds consecutive repetitions of any expanding
+word by 2*10^16*(r+1). The original prime-two specialization of Yu retains
+the variable word height and checks nonvanishing explicitly. This theorem
+does not imply a balance bound for irregular tails.
+
+## Review and exact checks
+
+Root, rational_heights and diophantine_tools independently reviewed the
+checkpoint and classifier proofs. Root and polynomial_measures reviewed
+the forward bounds, including the original rendered Yu statement.
+The source-to-LaTeX review checked all new theorem hypotheses, the new
+large-input table, the failed trial condition and the final open targets.
+The classical parity-coding source was checked at its publisher; the
+family-specific statement is proved independently.
+
+Three component validation drivers were executed. The original eight
+actual traces have independent elementary replays and match prior parity
+hashes. Every index has an independent 256-step replay from its exact
+canonical checkpoint. The four new larger cases use exact GMP phases,
+certified rational logarithm bounds, exact crossing powers and stored
+checkpoint values. Root additionally checked all twelve crossing powers,
+descent endpoints, preceding steps and tail-count margins, and compared
+all eight overlapping cases between the independent implementations.
+
+The component freezes 100 artifacts plus its manifest. No earlier research
+source was changed; all 208 previously manifested hashes are preserved.
+The 188 historical formal-artifact hashes and 464 audited Lean declarations
+retain their previous scope. No new Lean declaration or replay is claimed.
+The completed build, references, source pin and PDF review are recorded in
+report_validation.json.
+
+---
+
+# Earlier report reviews (historical snapshots)
+
 # Five-round arithmetic and approximation review
 
 Date: 6 December 2026. Starting unmerged commit: `b20286b1cd877aade9d7944b9287964e57697125`.

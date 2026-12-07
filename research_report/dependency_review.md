@@ -1,3 +1,27 @@
+# Dependency update: actual parity and the linear tail target
+
+Date: 7 December 2026. Research snapshot: `913515f4a13fe7ecf6e7b5128e917eefeb3d035f`.
+
+The new actual-parity section follows the arithmetic approximation results
+and precedes the final proof directions. Its order is the actual checkpoint,
+exact parameter coding, conditional balance-to-descent theorem, repetition
+restriction, and finite trajectory evidence.
+
+| Result | Dependencies and purpose |
+|---|---|
+| Canonical actual checkpoint | Two initial maximal phases and exact powers of two; retains the original multiplier. |
+| Exact tail-word parameter class | Two elementary lifting identities and finite parity coding; gives a modular evaluator without constructing the residual integer. |
+| Linear descent criterion | Actual odd count in the 4L tail, the exact comparison 3^25<2^40, earlier first-crossing threshold, and explicit small exceptions. |
+| Uniform expanding-word repetition bound | Rational fixed point, actual integer endpoint, checked original Yu theorem at two; all word-height dependence retained. |
+| Large actual prefixes | Exact GMP phase engine, certified logarithm enclosure, independent small replays, and stored run encodings/checkpoint values; finite evidence only. |
+| Final proof direction | Prove the actual 4L count bound or another bounded crossing. Fixed-precision word frequencies do not provide this growing-length estimate. |
+
+The stricter half-balance trial is retained with its conditional proof and
+its explicit failures. No earlier result or source was removed, and the
+main text still ends with the most promising unresolved statement.
+
+---
+
 # Dependency update: effective approximation and algebraic targets
 
 Date: 6 December 2026. Research snapshot: `82747425c59ef01e9f4b9f083c48d2807825104b`.

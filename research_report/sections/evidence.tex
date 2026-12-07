@@ -264,6 +264,30 @@ contiguous empirical Collatz bound is claimed.
 \source{collatz_ordinal/arithmetic_rounds/artifact_manifest.json}
 \source{collatz_ordinal/arithmetic_rounds/round5/proof_review.json}
 
+\subsection{Actual parity continuation}
+
+The subsequent component proves the canonical residual checkpoint,
+its exact $2$-adic parameter classifier, the conditional linear-time
+tail-balance criterion, and a uniform expanding-word repetition bound.
+Its three validation drivers separate ordinary proofs and the external
+Yu/Rhin inputs from finite exact checks. The classifier checks all
+16\,380 parameter-word cases through length twelve and independent
+128-bit lifts. The forward checker supplies the finite threshold
+exceptions and 320 modular repetition controls.
+
+Actual maximal-phase traces are stored for $r=1,\ldots,12$ through
+the $4L_r$ canonical-tail checkpoint. All twelve first coefficient
+crossings are also first actual descents; the four new largest cases
+are listed in Section~\ref{parity:section}. The original eight cases
+have independent elementary replays and match the previously stored
+parity hashes. The large engine uses exact integers and certified
+rational logarithm enclosures, with exact power checks at the crossings.
+These finite results do not prove the proposed tail balance uniformly.
+No earlier research test or Lean build is silently counted as rerun.
+\source{collatz_ordinal/actual_parity/README.md}
+\source{collatz_ordinal/actual_parity/proof_review.json}
+\source{collatz_ordinal/actual_parity/artifact_manifest.json}
+
 \subsection{What is and is not formalized}
 
 The formal environment is Lean 4.36.0 with the pinned

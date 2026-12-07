@@ -35,14 +35,14 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/82747425c59ef01e9f4b9f083c48d2807825104b/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/913515f4a13fe7ecf6e7b5128e917eefeb3d035f/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{82747425c59e}}
+\newcommand{\snapshot}{\texttt{913515f4a13f}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Established results and remaining proof obligations}
-\date{6 December 2026\\[3pt]\small Research snapshot \snapshot}
+\date{7 December 2026\\[3pt]\small Research snapshot \snapshot}
 
 \begin{document}
 \maketitle
@@ -70,10 +70,14 @@ certificates substantially restrict this remaining equation.
 Real approximation now supplies two proved conditional tools: an exact
 cofactor source criterion and a polynomial exceptional-size bound at a
 first coefficient crossing. Continued-fraction records sharpen the
-latter for finite budgets. The main text ends with the missing actual
-crossing and arithmetic coverage statements, while the literature audit
-distinguishes usable logarithm estimates from inapplicable hypotheses
-and solution-count theorems that do not bound heights.
+latter for finite budgets. A common actual residual checkpoint gives
+an exact parameter-to-parity classifier. An explicit odd-count bound
+in its next $4L$ steps implies descent by time $5L+6$; exact
+trajectories verify that bound at twelve indices, without proving it
+uniformly. A $2$-adic logarithm estimate also bounds repetitions of
+arbitrary expanding words. The main text ends with the missing actual
+balance and coverage statements; a literature audit records the
+external hypotheses and their limits.
 
 Detailed parser and density calculations, intrinsic ordinal models,
 rewriting and ranking obstructions, search evidence, and formalization
@@ -110,6 +114,7 @@ validation are supplied alongside this document in
 \input{sections/rational_constraints}
 \input{sections/arithmetic_reductions}
 \input{sections/arithmetic_approximation}
+\input{sections/actual_parity}
 \input{sections/limits_next_steps}
 
 \appendix

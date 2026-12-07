@@ -1,10 +1,11 @@
 {
   "branch_base": "bf557f5fc9e5644986e253bc37ea4d3aecf46c24",
   "build": {
-    "appendix_start_page": 54,
-    "approximation_audit_start_page": 94,
+    "actual_parity_section_start_page": 52,
+    "appendix_start_page": 58,
+    "approximation_audit_start_page": 98,
     "approximation_section_start_page": 44,
-    "arithmetic_appendix_start_page": 91,
+    "arithmetic_appendix_start_page": 95,
     "arithmetic_section_start_page": 39,
     "command": "bash research_report/build.sh",
     "compiler": "Tectonic 0.17.0",
@@ -12,30 +13,10 @@
       2,
       3
     ],
-    "final_research_program_start_page": 52,
+    "final_research_program_start_page": 55,
     "horizontal_text_blocks_outside_body_margin_by_over_5pt": [],
-    "math_glyph_box_review": "All flagged bottom-of-page formula glyph boxes reviewed in rendered crops: complete equations, no clipping, and clear separation from footers.",
+    "math_glyph_box_review": "The unchanged bottom formula on page34 was reviewed in the rendered overview; no clipping or footer collision.",
     "math_glyph_boxes_below_nominal_body_margin": [
-      {
-        "bbox": [
-          229.12,
-          754.62,
-          423.59,
-          773.22
-        ],
-        "page": 8,
-        "text": "256\n,\n(256 \u2212243)7 \u2212347 = \u2212256."
-      },
-      {
-        "bbox": [
-          301.93,
-          754.83,
-          520.02,
-          773.22
-        ],
-        "page": 9,
-        "text": "2h+qh\n< n.\n(2.10)"
-      },
       {
         "bbox": [
           277.93,
@@ -45,123 +26,50 @@
         ],
         "page": 34,
         "text": "0\u2264i<k\nxi odd"
-      },
-      {
-        "bbox": [
-          282.35,
-          747.45,
-          320.66,
-          773.22
-        ],
-        "page": 66,
-        "text": "468 \u2212\u03c3"
-      },
-      {
-        "bbox": [
-          315.02,
-          747.45,
-          520.02,
-          773.22
-        ],
-        "page": 66,
-        "text": "2 >\n73\n2340.\n(B.18)"
-      },
-      {
-        "bbox": [
-          237.13,
-          750.32,
-          416.52,
-          773.22
-        ],
-        "page": 75,
-        "text": "d\n,\nA = 3s > d = 2k,\nb \u22650."
       }
     ],
     "overfull_boxes": 0,
-    "pages": 98,
+    "pages": 102,
     "pdf": "research_report/collatz_ordinal_report.pdf",
-    "pdf_bytes": 570677,
-    "pdf_sha256": "5fea001cc2c904ff04199ef4e69867120e7e6389027cb9c293d773e24fccd892",
-    "pinned_source_links": 196,
+    "pdf_bytes": 593452,
+    "pdf_sha256": "c84b5fbc5c1a5e2db91655ac709b7114fe2dc7e7b2a10d180224c0a2729e75b7",
+    "pinned_source_links": 207,
     "replacement_characters": 0,
     "tex_warnings": [],
     "underfull_boxes": 0,
     "unresolved_markers": 0,
-    "uri_links": 220
+    "uri_links": 231
   },
-  "manuscript_baseline": "b20286b1cd877aade9d7944b9287964e57697125",
-  "prior_research_validation": {
-    "historical_checks_replayed_this_revision": false,
-    "record": {
-      "auxiliary_canonical_hash_agrees_across_implementations": true,
-      "auxiliary_first_hit_paths": 1313,
-      "complete_large_two_phase_gaps": 16,
-      "exhaustive_finite_ancestry_targets": [
-        127,
-        524287
-      ],
-      "independent_two_phase_decisions": 16383,
-      "large_fixed_prefix_input_bits": 3188665,
-      "large_shared_phase_proved_symbolically": true,
-      "large_shared_phase_replayed": false,
-      "new_component_commands_run": [
-        "python3 collatz_ordinal/arithmetic_reductions/two_phase.py --self-check",
-        "python3 collatz_ordinal/arithmetic_reductions/polynomial_certificates.py --include-auxiliary",
-        "python3 collatz_ordinal/arithmetic_reductions/rational_families.py",
-        "python3 collatz_ordinal/arithmetic_reductions/uniform_merger.py",
-        "python3 collatz_ordinal/arithmetic_reductions/verify_independent.py --large-searches"
-      ],
-      "proof_review": "collatz_ordinal/arithmetic_reductions/proof_review.json",
-      "receipts_sha256": {
-        "collatz_ordinal/arithmetic_reductions/independent_verification.json": "aec3460da7cd5857d4a74fbe1e093d10d7f8a9831cf8430f0a288aefd75da6c7",
-        "collatz_ordinal/arithmetic_reductions/polynomial_checks.json": "536bd3dc08563a600fabdd8ab73d189b4465dce2e08701c128633cd3f5378094",
-        "collatz_ordinal/arithmetic_reductions/rational_checks.json": "4725cca14d2806f8ebc1fc1d1198434b13ff6d7136e3f1a673255c439899cb61",
-        "collatz_ordinal/arithmetic_reductions/two_phase_checks.json": "f73b386d3a0467ba51e8e209e82207ed84c53017663d7a55ce1342cf404cd2e6",
-        "collatz_ordinal/arithmetic_reductions/uniform_checks.json": "98e752aefd91c2b208c0cbd0f37f7141ea97764c4edd96a7454917137a1de5f2"
-      }
-    },
-    "snapshot": "ac6d2b5cce04203c519cd3edf93ec0ae7756b9b7"
+  "manuscript_baseline": "5ff0e254668bd54e5710990de82f6b942b3b8e3d",
+  "previous_validation_record": {
+    "historical_research_and_Lean_suites_replayed_this_revision": false,
+    "path": "research_report/report_validation.json",
+    "report_commit": "5ff0e254668bd54e5710990de82f6b942b3b8e3d"
   },
   "proof_preservation": {
     "all_changes_confined_to_new_component_and_report": true,
     "all_earlier_research_artifacts_unchanged": true,
-    "older_theorem_relocation": "The fixed-one-long-run result remains with its original proof in Appendix H; original labels retained.",
-    "unchanged_existing_section_files": [
-      "research_report/sections/actual_phases.tex",
-      "research_report/sections/call_ranks.tex",
-      "research_report/sections/density.tex",
-      "research_report/sections/families_parsers.tex",
-      "research_report/sections/guarded_descent.tex",
-      "research_report/sections/inverse_density.tex",
-      "research_report/sections/ordinal_calibration.tex",
-      "research_report/sections/rational_constraints.tex",
-      "research_report/sections/rational_coverage.tex",
-      "research_report/sections/rational_rank_obstruction.tex",
-      "research_report/sections/rewriting_barriers.tex",
-      "research_report/sections/search_evidence.tex",
-      "research_report/sections/selectors.tex",
-      "research_report/sections/smaller_obligations.tex",
-      "research_report/sections/structured_families.tex"
-    ]
+    "earlier_result_labels_preserved": true
   },
   "references": {
     "bibliography_entries": 22,
     "cited_bibliography_entries": 22,
     "duplicate_labels": [],
-    "explicit_label_references": 251,
-    "labels": 292,
+    "explicit_label_references": 260,
+    "labels": 300,
     "unresolved_bibliography_keys": [],
     "unresolved_label_references": []
   },
   "report_inputs_sha256": {
     ".gitignore": "bf35426f8360d8bcff21a86142e8c45ac20348f2d5f3f5912c0d9172dfb2258f",
-    "README.md": "cea7d77a7f61ef6556d7b3c2ca30540fcca43c4d51b977e32065c0c22b86726e",
-    "REVIEW.md": "3e81c4a44e7a06f09505242d58c3ad0193a47dcc2fff9c7996cb39366093a997",
+    "README.md": "e9e9e665ae41500922013a89b3aaf8db37d4f18d79814ae68b62b4ddb8cbf187",
+    "REVIEW.md": "806f0c574da2976c93f59319b0ab5a6d6c0878b20e69dbeafe4ce0916467fce3",
     "build.sh": "1c79cdaa7c7d8710f5e48ebf7c63418e0018c5d4baccc757fa593c15963e1d5b",
     "check_sources.py": "9f040cc2d2c596ff5afa5dd7e4ddf24a42aa1368b2d59348fdda07e0f5602ac3",
-    "dependency_review.md": "a98d3a7db0b7e74bb067d1f164cef1c7f87af337bb8b48dbe2f551a60668cd72",
-    "main.tex": "b314e935114fd914d791a678950f353da6bd07ff46c103a3e5c198b4c993a643",
+    "dependency_review.md": "b96219ed3350a0df15a919067abbaa8342fd15d942b57ab5a444ef61a1561aeb",
+    "main.tex": "c899de68c3b34eb16dd0562f185163412b4f9f5c867442847b1fce32db36fcd0",
     "references.bib": "5380ac384ea7d904e5b6cf9ba2b9cca27736cef623cc28418e039eb00e096304",
+    "sections/actual_parity.tex": "7f08afdf518c178b704ecb0f50bb872f671eec69af6424287c65d7a35eb91289",
     "sections/actual_phases.tex": "152f27781f0056f6caae4cbfa19bb151ad4f0c1633e2fdec9f1df631d3ec5883",
     "sections/approximation_audit.tex": "dc8a04f8b1b0932444b00917bd48b719debe5dbbf14bfcabaea6367e116992ee",
     "sections/arithmetic_approximation.tex": "23446094da0973dbf344691e639b01f7e4d6d91850c23a4f69cbfb5f55377511",
@@ -169,12 +77,12 @@
     "sections/arithmetic_supplement.tex": "64274ba7c24514c1c9b3e2a8937d2b22139911c8b2f8c1a5aba1ee6aa710e465",
     "sections/call_ranks.tex": "7680a2ce4dbf81a73f96aab73aa4fa3cdea93908ad40de4b69bf176635fea7ac",
     "sections/density.tex": "fb3bda9aa6ac5123df4a50110a301dba323a185d97204a78fd0bc2e38d3d192f",
-    "sections/evidence.tex": "53acd19ea61e8dd7276cf3ed12a3eaac5bfdf0a3d91fc558a6774a380d6d6579",
+    "sections/evidence.tex": "744ef7737e79d868f652f2fd4f4b8b921c0c593e0c6ac4b0c7c7bf38f8e0ed50",
     "sections/families_parsers.tex": "14686d15f6e0e67c2f8e4dc8e6d2d3810c5f63f4b3f495a99199086ef536b5e5",
     "sections/guarded_descent.tex": "64a0ef94efc384e8b532b5499e3f4fa17f5f8738bc67f046973fb44009cdb976",
-    "sections/introduction.tex": "f7922ef40a114e51a931813bdec7290bde151350b8e3f210f6130ab210a9c640",
+    "sections/introduction.tex": "ae9bbd542be72e1ca2e2a11fa6fa8d526ed959d4619cb7f3d02d25c8f8232958",
     "sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
-    "sections/limits_next_steps.tex": "bea905393397a08e7a616047474287b5981ed18fb51633635715d4ffcee9e8b8",
+    "sections/limits_next_steps.tex": "176ce05725a32e4d6b2966cdf6b547a2bfbe73221f08fda4c18b94576dd5cf65",
     "sections/ordinal_calibration.tex": "97fe4102d69d50a2ca020338a442f4f89f174c6c0983ccbd1a762c03a18ec85a",
     "sections/rational_constraints.tex": "853026fbf846b8281d574cde842b242db9c88db761480bf8f5fec5e8d8e0366d",
     "sections/rational_coverage.tex": "742d0d03ca4533b1df67b4fceac2bbbece6f8f2c7782c1c4a3173c634124f492",
@@ -184,108 +92,116 @@
     "sections/selectors.tex": "61b0f77f3b4dfbd407c7617e7bbe6d8f91747a1bcf8a2f1b5ff2b25edd074f68",
     "sections/smaller_obligations.tex": "fb092893d8bf3e56190e1cd31eeb0855e0dda67b6dd79022621185bcdf918e11",
     "sections/structured_families.tex": "c7ec367c6c024ff0cdc57e6f63d28656854d469e1b92c6e913247540b4bde17e",
-    "source_manifest.json": "c93de11ffe021781f7653f76c2820781e745777c9408f52aa6e4f6e965229049"
+    "source_manifest.json": "d6dd60257bbe751bcc97e8b59e8012a17d69a4ee04250495edf7a308d454dba9"
   },
-  "research_snapshot": "82747425c59ef01e9f4b9f083c48d2807825104b",
+  "research_snapshot": "913515f4a13fe7ecf6e7b5128e917eefeb3d035f",
   "research_validation": {
-    "Rhin_original_full_proof_accessible": false,
-    "Rhin_universal_statement_checked_in_Siefken_Proposition_31": true,
-    "algebraic_boundary_cases_independently_reconstructed": true,
-    "algebraic_boundary_finite_completion_cases": 63,
-    "all_recorded_component_checks_passed": true,
-    "artifact_manifest": "collatz_ordinal/arithmetic_rounds/artifact_manifest.json",
-    "checker_paths": [
-      "collatz_ordinal/arithmetic_rounds/round1/literature/check_certificates.py",
-      "collatz_ordinal/arithmetic_rounds/round1/prefixes/prefixes.py",
-      "collatz_ordinal/arithmetic_rounds/round1/variable_phases/verify_classification.py",
-      "collatz_ordinal/arithmetic_rounds/round2/approximation/check_certificates.py",
-      "collatz_ordinal/arithmetic_rounds/round2/pumping/pumping.py",
-      "collatz_ordinal/arithmetic_rounds/round2/two_phase/resonant_two_phase.py",
-      "collatz_ordinal/arithmetic_rounds/round3/bounded_runs/bounded_runs.py",
-      "collatz_ordinal/arithmetic_rounds/round3/polynomial_thresholds/thresholds.py",
-      "collatz_ordinal/arithmetic_rounds/round3/three_adic/verify_centers.py",
-      "collatz_ordinal/arithmetic_rounds/round4/three_adic_precision/verify_precision.py",
-      "collatz_ordinal/arithmetic_rounds/round4/uniform_yu/uniform_yu.py",
-      "collatz_ordinal/arithmetic_rounds/round5/algebraic_bands/verify_bands.py",
-      "collatz_ordinal/arithmetic_rounds/round5/algebraic_boundary/verify_boundary.py",
-      "collatz_ordinal/arithmetic_rounds/round5/boundary_deficits/verify_boundary.py",
-      "collatz_ordinal/arithmetic_rounds/round5/padic_approximation_audit/verify_audit.py"
+    "all_index_parity_balance_proved": false,
+    "all_recorded_first_crossings_are_first_actual_descents": true,
+    "all_recorded_four_L_count_conditions_pass": true,
+    "all_recorded_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
     ],
-    "completed_dependent_rounds": 5,
-    "external_Yu_original_theorem_and_specializations_independently_reviewed": true,
-    "new_component_checkers_executed_during_rounds": 15,
-    "round_proof_reviews": [
-      "collatz_ordinal/arithmetic_rounds/round1/proof_review.json",
-      "collatz_ordinal/arithmetic_rounds/round2/proof_review.json",
-      "collatz_ordinal/arithmetic_rounds/round3/proof_review.json",
-      "collatz_ordinal/arithmetic_rounds/round4/proof_review.json",
-      "collatz_ordinal/arithmetic_rounds/round5/proof_review.json"
+    "artifact_manifest": "collatz_ordinal/actual_parity/artifact_manifest.json",
+    "exact_small_threshold_comparisons": 296,
+    "executed_new_component_drivers": [
+      "python3 collatz_ordinal/actual_parity/structure/structure.py",
+      "python3 collatz_ordinal/actual_parity/forward_bounds/verify_forward.py",
+      "python3 collatz_ordinal/actual_parity/computation/trajectories.py"
     ],
-    "selected_complete_two_phase_decisions": 36,
-    "selected_deficit_classes": 864
+    "finite_parameter_word_cases": 16380,
+    "historical_first_crossing_parity_hash_matches": 8,
+    "independent_256_step_checkpoint_replays": 12,
+    "independent_full_elementary_replays_r": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "modular_repetition_controls": 320,
+    "new_exact_trajectory_indices": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "original_Yu_prime_two_specialization_independently_reviewed": true,
+    "proof_review": "collatz_ordinal/actual_parity/proof_review.json",
+    "root_exact_power_and_descent_endpoint_checks": 12,
+    "stored_maximal_phases": 1594289,
+    "three_L_half_balance_failures": [
+      4,
+      6,
+      7,
+      8,
+      9,
+      11
+    ]
   },
   "review": {
     "all_pages_rendered": true,
     "dependency_record": "dependency_review.md",
-    "final_detail_pages_reviewed": [
-      8,
-      9,
-      34,
-      44,
-      45,
-      46,
-      47,
-      48,
-      49,
-      50,
-      51,
+    "detail_pages_reviewed": [
       52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
       59,
-      61,
-      65,
-      66,
-      73,
-      75,
-      79,
-      82,
-      83,
-      94,
-      95,
-      96,
-      97,
-      98
+      69,
+      85,
+      86,
+      93
     ],
-    "final_full_document_page_overviews_reviewed": true,
+    "final_layout_adjustment": "Shortened the final conclusion to remove an orphan line. Pixel comparison showed only pages57-59 changed; root inspected all three final pages at full resolution. All other rendered pages are pixel-identical to the reviewed version.",
+    "full_document_overviews_reviewed": true,
     "full_historical_python_replay_performed": false,
-    "layout_review": "No clipping, overlap, or footer collisions. One historical long source path on page 82 wraps its final characters to a short extra line; full path remains visible.",
+    "layout_review": "No clipping, overlap, or footer collisions. A historical source path on page86 wraps its final characters to a short extra line and remains fully readable.",
     "new_lean_declarations": 0,
     "new_lean_replay_performed": false,
     "overview_sheets_reviewed": 9,
     "record": "REVIEW.md",
-    "rendered_page_count": 98,
+    "rendered_page_count": 102,
     "reviewers": {
-      "diophantine_tools": "Overview sheets 7-9, detailed pages 73,79,82,83,97,98; independent Yu-source and algebraic specialization review.",
-      "polynomial_measures": "Detailed pages 44-52,94-96; independent new theorem scope and algebraic specialization review.",
-      "rational_heights": "Overview sheets 4-6, detailed pages 59,61,65,66; independent arithmetic and source-to-report review.",
-      "root": "Overview sheets 1-3, flagged bottom formula bounds, source and reference audits; original proofs and theorem specializations."
+      "diophantine_tools": "Overview sheets7-9 and details85-86; independent structure and source-to-LaTeX reviews.",
+      "polynomial_measures": "Detailed pages52-58 and93; independent forward proof and original Yu specialization review.",
+      "rational_heights": "Overview sheets4-6 and detailpage69; independent structure proof review.",
+      "root": "Overview sheets1-3; source and reference audits; detailed final pages54,57-59; source proofs and numerical checks."
     },
     "universal_coverage_proved": false
   },
-  "revision_scope": "Five dependent research rounds: exact inverse classifications, real and 3-adic approximation transfers, algebraic-root branch exclusions, conditional forward bounds, and a re-audited literature appendix. Main text ends with remaining proof targets.",
-  "schema_version": 2,
+  "revision_scope": "Actual parity continuation: canonical residual checkpoint, exact parameter-to-word classes, conditional linear descent target, uniform expanding-word repetition restriction, and exact trajectories through r12. Final main section states the open actual-tail count target.",
+  "schema_version": 3,
   "source_integrity": {
-    "cited_source_paths": 131,
+    "cited_source_paths": 138,
     "command": "python3 research_report/check_sources.py",
     "each_source_compared_with_git_snapshot": true,
-    "earlier_listed_source_hashes_preserved": 142,
+    "earlier_listed_source_hashes_preserved": 208,
     "formal_receipts": 11,
-    "nested_source_hashes_verified": 70,
-    "new_component_artifact_hashes_verified": 65,
-    "new_component_external_dependencies_verified": 1,
+    "nested_source_hashes_verified": 15,
+    "new_component_artifact_hashes_verified": 100,
+    "new_component_external_dependencies_verified": 2,
     "preserved_recorded_formal_artifact_hashes": 188,
     "recorded_lean_declarations": 464,
-    "source_and_receipt_hashes": 208
+    "source_and_receipt_hashes": 309
   },
   "status": "passed",
-  "validated_at_utc": "2026-12-06T22:30:59.094953+00:00"
+  "validated_at_utc": "2026-12-07T07:01:49.949805+00:00"
 }

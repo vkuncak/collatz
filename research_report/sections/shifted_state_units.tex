@@ -1,0 +1,188 @@
+\subsection{A published finiteness theorem gives a source restriction}
+\label{sunits:section}
+
+The cofactor in the approximation product is an arithmetic quantity,
+not an independent parameter.  We now constrain its prime factors
+without assuming that $\alpha$ is algebraic.  The deep input is the
+unit-equation theorem of Evertse, Schlickewei and Schmidt
+\citep[Theorem~1.1]{evertse2002}; the application below checks its
+hypotheses explicitly.
+
+For a finite set of primes $\mathcal S$, write
+\[
+ U_{\mathcal S}
+ =\left\{\prod_{p\in\mathcal S}p^{e_p}:e_p\in\mathbb Z\right\}.
+\]
+These are positive rational $\mathcal S$-units.  Their multiplicative
+group has rank $|\mathcal S|$.  A positive integer belongs to this group
+exactly when all its prime factors lie in $\mathcal S$.
+
+\begin{theorem}[Evertse--Schlickewei--Schmidt, used as an external input]
+\label{sunits:external}
+Let $\Gamma\subset(K^*)^m$ be a multiplicative group of finite rank
+$r$ over a field of characteristic zero, and let $c_1,\ldots,c_m$
+be fixed nonzero coefficients.  There are at most
+\[
+ \exp\big((6m)^{3m}(r+1)\big)
+\]
+solutions of $c_1x_1+\cdots+c_mx_m=1$ in $\Gamma$ for which no
+nonempty subsum on the left vanishes.
+\end{theorem}
+
+The last condition is called \emph{nondegeneracy}.  It is essential:
+an equation allowing cancellation between two terms can contain an
+infinite free family.  We use the published theorem, whose proof is
+not short; the following reduction is self-contained.
+
+\begin{definition}[Exit and plateau]
+\label{sunits:exit-definition}
+An actual Syracuse transition $y\mapsto y'$ is an \emph{exit} if
+its valuation $a=v_2(3y+1)$ satisfies $a\ge2$.  A \emph{plateau}
+is a maximal consecutive set of odd states joined by valuation-one
+transitions.  A plateau may contain only one state.
+\end{definition}
+
+\begin{theorem}[Finitely many exits with two restricted shifted states]
+\label{sunits:exit}
+Fix a finite prime set $\mathcal S$ containing two and three, and put
+$s=|\mathcal S|$.  There are at most
+\begin{equation}
+ \exp\big(18^9(2s+2)\big)
+ \label{sunits:exit-count}
+\end{equation}
+distinct positive odd transitions satisfying
+\[
+ 2^a y'=3y+1,\qquad a\ge2,\qquad
+ y+1,y'+1\in U_{\mathcal S}.
+\]
+\end{theorem}
+\begin{proof}
+Set
+\[
+ A=2^{a-1}(y'+1),\qquad B=\frac{3(y+1)}2,
+ \qquad C=2^{a-1}.
+\]
+The recurrence becomes
+\begin{equation}
+ B+C-A=1.
+ \label{sunits:three-terms}
+\end{equation}
+Here $A,B\in U_{\mathcal S}$, $C\in\langle2\rangle$, $B\ge3$
+and $C\ge2$.  All single terms are nonzero; the two-term subsums are
+\[
+ B+C>0,\qquad B-A=1-C<0,\qquad C-A=1-B<0.
+\]
+Thus the solution is nondegenerate.  Apply
+Theorem~\ref{sunits:external} with coefficients $(1,1,-1)$ to
+\[
+ \Gamma=U_{\mathcal S}\times\langle2\rangle\times U_{\mathcal S},
+ \qquad \operatorname{rank}\Gamma=2s+1.
+\]
+The triple $(B,C,A)$ determines $a=1+v_2(C)$,
+$y=2B/3-1$ and $y'=A/C-1$.  It therefore determines the transition
+uniquely, proving \eqref{sunits:exit-count}.
+\end{proof}
+
+At $a=1$, one instead has $C=1$ and $A=B$: this is exactly the
+excluded degeneracy.  Indeed, $y+1\mapsto3(y+1)/2$ preserves the
+part prime to six along an arbitrarily long finite run of ones.
+The theorem counts distinct transitions; revisiting a cycle does
+not generate new unit-equation solutions.
+
+\begin{corollary}[Adjacent plateau cofactors cannot use a fixed prime set]
+\label{sunits:escape}
+Let $y_n$ be a nonrepeating positive odd orbit.  For every fixed finite
+prime set $\mathcal S$, every sufficiently late exit has a prime outside
+$\mathcal S$ dividing $(y_n+1)(y_{n+1}+1)$.
+
+Write $y_n+1=2^{k_n}3^{u_n}w_n$, with $\gcd(w_n,6)=1$, and denote
+the successive plateau cofactors by $W_0,W_1,\ldots$.  For every
+fixed prime bound, sufficiently late adjacent cofactors cannot both
+have all their prime factors below that bound.  In particular,
+\[
+ \max(W_j,W_{j+1})\longrightarrow\infty.
+\]
+At least half the plateaus, in lower asymptotic density, contain a
+prime exceeding any prescribed fixed bound.
+\end{corollary}
+\begin{proof}
+There are infinitely many exits, since an eventually all-one tail
+would exhaust the finite valuation $v_2(y_n+1)$.
+Nonrepetition makes their starting values distinct.  Only finitely
+many exits can belong to the set in Theorem~\ref{sunits:exit}; add
+two and three to $\mathcal S$ if necessary.
+The cofactor is constant within each plateau, so the statement
+transfers to its two adjacent plateau values.  In any sufficiently
+late consecutive block of plateaus, no two failures of the asserted
+prime condition are adjacent; the claimed lower density follows.
+\end{proof}
+
+For a finite list of $K$ distinct exits, let $d_K$ be the number
+of distinct primes other than two and three in their shifted
+endpoints.  Taking $s=d_K+2$ in \eqref{sunits:exit-count} gives
+\begin{equation}
+ d_K\ge\frac{\log K}{2\cdot18^9}-3.
+ \label{sunits:prime-count}
+\end{equation}
+This weak numerical bound counts prime support.  It supplies no
+usable bound on the height of a transition or the last index at
+which it occurs.  Nor does the adjacent-pair conclusion imply
+$W_j\to\infty$ for each individual cofactor.
+
+For all sufficiently large $n$, write the all-one completion
+$R_n(1)=p_n/q_n$ in reduced form. Its shifted numerator is
+$p_n+y_0q_n=2^{S_n+k_n}w_n$.  Corollary~\ref{sunits:escape}
+therefore restricts exactly the numerators in its approximation
+product: their successive plateau values cannot stay inside a fixed
+group of rational units.  This gives an arithmetic restriction beyond
+the existence of the real and dyadic limits.
+\source{research_directions/chronological-approximants/SHIFTED_STATE_S_UNITS.md}
+
+\input{sections/positive_center_units}
+
+\subsection{A related prime-support assertion and its short proof}
+\label{sunits:wave-comparison}
+
+Verger-Gaugry's recent wave-minimum formulation uses a prime set
+containing the factors of $\mu+1$ and of the first odd successor
+$T(\mu)$, together with other wave values
+\citep[definition on p.~3, Theorem~1.2 and Conjecture~3.2]{vergergaugry2026}.
+For that specified set the standard unit theorem removes the
+stated bounded-wave-height assumption.  The first odd transition
+from a wave minimum has valuation one, so
+\[
+ X=\frac{3(\mu+1)}2,\qquad Y=T(\mu),\qquad X-Y=1.
+\]
+If the generated primes belonged to one finite set, adjoining two
+and three would give a fixed finite set over which $X,Y$ are units.
+The two-term case of
+Theorem~\ref{sunits:external} permits only finitely many such pairs,
+and $X$ determines $\mu$.  A nonrepeating orbit has infinitely many
+distinct waves: otherwise every sufficiently late odd transition
+would have valuation at least two and would strictly decrease the
+state.  This is a contradiction.  Thus the prime-support assertion
+called Conjecture~3.2 in that paper follows from the classical
+unit theorem without a wave-height bound.
+
+This comparison concerns a different set from the two shifted
+endpoints in Theorem~\ref{sunits:exit}.  Neither assertion excludes
+an orbit which keeps introducing larger primes, and no priority
+claim is made for these applications.
+
+\subsection{What the approximation methods still need}
+
+Periodic completion changes the rational approximants and escapes
+the fixed-form obstruction for raw sums.  Its exact product still
+needs control of the cofactor and of the real error relative to the
+\emph{reduced} height.  The unit-equation result excludes a fixed
+prime model for those cofactors, but does not give the missing upper
+bound or a contradiction for unrestricted primes.
+
+Appendix~\ref{padeeval:appendix} checks a second construction.
+At the evaluation point $1/3$, formal Pad\'e order gives no automatic
+dyadic precision gain.  An explicit example loses precision compared
+with the raw truncation even for an actual positive source.  The appendix states the exact specialized
+error and a height bound, so a future structured construction has
+concrete quantities to improve.  Algebraicity of $\alpha$ remains
+a separate unproved premise whenever an approximation theorem
+requires it.

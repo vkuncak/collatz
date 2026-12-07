@@ -1,0 +1,267 @@
+\subsection{The normalized tail and the scope of the approximation problem}
+\label{chrono:setup}
+
+Assume that $(y_n)_{n\ge0}$ is a nonrepeating positive odd Syracuse
+orbit. With its actual valuations $a_i\ge1$, put
+\[
+ S_n=\sum_{i=1}^n a_i,\qquad
+ Q_n=\frac{B_n}{3^n}
+ =\sum_{i=1}^n\frac{2^{S_{i-1}}}{3^i},\qquad
+ t_n=\frac{2^{S_n}}{3^n}.
+\]
+The established chronological identities and convergence theorem give
+\begin{equation}
+ t_ny_n=y_0+Q_n,\qquad
+ Q_n\longrightarrow\alpha>0\ \text{in }\mathbb R,\qquad
+ |Q_n+y_0|_2=2^{-S_n},\qquad t_n\longrightarrow0.
+ \label{chrono:basic}
+\end{equation}
+Define the normalized real tail
+\begin{equation}
+ E_n=\alpha-Q_n,\qquad
+ T_n=\frac{E_n}{t_n}
+ =\sum_{j\ge0}\frac{2^{S_{n+j}-S_n}}{3^{j+1}}.
+ \label{chrono:tail}
+\end{equation}
+Since every valuation is at least one,
+$T_n\ge\sum_{j\ge0}2^j/3^{j+1}=1$.
+Equality would require every later valuation to equal one. Along such
+a run, $y+1$ is replaced by $3(y+1)/2$, exhausting its finite
+two-adic valuation. Hence
+\begin{equation}
+ T_n>1,\qquad \alpha>1.
+ \label{chrono:sharp-tail}
+\end{equation}
+These normalized defects, the strict lower bound, the subtraction of
+the all-one tail, and the resulting plateau interpretation already
+appear in \citet[Sections~3--4 and~7]{rstationtame2026}. They are
+background here. The purpose below is to keep the reduced rational
+height and every local factor visible when changing the approximant.
+
+\subsection{A barrier for every fixed rank-two system at the natural places}
+\label{chrono:fixed-forms}
+
+\begin{proposition}[All fixed form pairs on the raw sums]
+\label{chrono:all-fixed-forms}
+At each place $v\in\{\infty,2,3\}$, fix two linearly independent
+linear forms in two variables, with coefficients in the corresponding
+valued field or an extension. Normalize the absolute values to restrict
+to the usual ones on $\mathbb Q$. There is a constant $C>0$ such that,
+for all sufficiently large $n$,
+\begin{equation}
+ \prod_{v\in\{\infty,2,3\}}\prod_{j=1}^2
+ |L_{v,j}(B_n,3^n)|_v
+ \ge C\,3^nE_n2^{-S_n}>C.
+ \label{chrono:fixed-product}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $q=3^n$. At infinity a form $uB+vq$ equals
+$q(uQ_n+v)$. If $u\alpha+v\ne0$, its magnitude is comparable
+to $q$; if $u\alpha+v=0$, it is exactly $|u|qE_n$.
+Independence permits at most one form of the second kind. Since
+$E_n\to0$, the pair contributes at least a fixed positive constant
+times $q^2E_n$.
+
+At two, $|q|_2=1$ and $Q_n\to-y_0$. A form not vanishing on
+$(-y_0,1)$ eventually has fixed nonzero magnitude; one vanishing there
+has magnitude $|u|_2 2^{-S_n}$. Independence again permits at most
+one vanishing form. The pair contributes at least a fixed positive
+constant times $2^{-S_n}$.
+
+At three, $|B_n|_3=1$, since the final summand of $B_n$ is a
+power of two and all preceding summands are divisible by three.
+A form with nonzero $B$ coefficient therefore has eventually constant
+nonzero magnitude. A form proportional to $q$ has magnitude a fixed
+constant times $3^{-n}$; at most one can have this form. Multiply
+the three bounds and use $E_n=t_nT_n$ and~\eqref{chrono:sharp-tail}.
+\end{proof}
+
+The natural pairs
+\[
+ (B-\alpha q,q)_\infty,\qquad
+ (B+y_0q,q)_2,\qquad(B,q)_3
+\]
+attain this scale exactly: their product is $T_n>1$.
+The primitive vector $(B_n,3^n)$ has height comparable to $3^n$;
+dividing each form by the local maximum norm gives a product bounded
+below by a fixed multiple of $H(Q_n)^{-2}$. Thus replacing the six
+forms by any other fixed independent pairs at these places cannot
+produce an additional fixed power of height.
+
+The proposition is elementary and does not assume algebraicity of
+$\alpha$. Algebraic coefficients would be a separate requirement for
+a Subspace-Theorem application. Moving forms, extra primes with new
+divisibility, additional coordinates, and different approximants are
+outside its scope.
+
+\subsection{Periodic completion: precision and exact denominator cancellation}
+\label{chrono:periodic-centers}
+
+Fix a nonempty valuation block $V=(b_1,\ldots,b_\ell)$, and set
+\begin{equation}
+ s=\sum_{j=1}^{\ell}b_j,\qquad
+ C_V=\sum_{j=1}^{\ell}3^{\ell-j}2^{b_1+\cdots+b_{j-1}},\qquad
+ c=\frac{C_V}{3^\ell-2^s}=\frac ud,
+ \label{chrono:center}
+\end{equation}
+where $u/d$ is reduced and $d>0$. The denominator is nonzero;
+$u,d$ are odd and neither is divisible by three. The rational dyadic
+seed of $V^\infty$ is $-c$. If $2^s<3^\ell$, the number $c$
+is also the positive real sum of that periodic series. The same
+rational formula is meaningful when $2^s>3^\ell$, with negative
+$c$.
+
+Complete the actual prefix by this fixed periodic tail:
+\begin{equation}
+ R_n(c)=Q_n+c t_n
+       =\frac{dB_n+u2^{S_n}}{d3^n}.
+ \label{chrono:completed}
+\end{equation}
+These approximants satisfy
+\begin{equation}
+ \alpha-R_n(c)=t_n(T_n-c),\qquad
+ R_n(c)+y_0=t_n(y_n+c),
+ \label{chrono:center-errors}
+\end{equation}
+and tend to $\alpha$ in $\mathbb R$ and to $-y_0$ in
+$\mathbb Q_2$.
+
+\begin{proposition}[Reduced height and exact precision]
+\label{chrono:center-height}
+For all sufficiently large $n$, put
+\[
+ e_n=v_2(dy_n+u),\qquad v_n=v_3(dy_n+u),\qquad
+ \tau_n=\min(n,v_n).
+\]
+Then $e_n\ge1$, and the reduced expression $R_n=P_n/D_n$ is
+\begin{equation}
+ P_n=\frac{dB_n+u2^{S_n}}{3^{\tau_n}},\qquad
+ D_n=d3^{n-\tau_n},\qquad
+ |R_n+y_0|_2=2^{-S_n-e_n}.
+ \label{chrono:reduction}
+\end{equation}
+Moreover $n-\tau_n\to\infty$, so $v_n<n$ eventually, and
+\begin{equation}
+ H(R_n)=\max(1,|R_n|)D_n\asymp_c d3^{n-v_n}.
+ \label{chrono:reduced-height}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The integer $dy_n+u$ is eventually positive and is even.
+Let $N_n=dB_n+u2^{S_n}$. Since $\gcd(u,d)=1$ and $d$ is odd,
+$\gcd(N_n,d)=1$. The exact source identity gives
+\[
+ N_n+d y_0 3^n=2^{S_n}(dy_n+u).
+\]
+It follows that
+$\min(v_3(N_n),n)=\min(v_3(dy_n+u),n)$, proving the
+reduced denominator. Equation~\eqref{chrono:center-errors} gives
+the dyadic precision.
+
+If $n-\tau_n$ were bounded on an infinite subsequence, the reduced
+denominators and, because $R_n\to\alpha$, the numerators would be
+bounded there. A further subsequence would be a fixed rational number.
+Its two limits would force it to equal both $\alpha$ and $-y_0$,
+which is impossible. This proves the remaining assertions.
+\end{proof}
+
+\paragraph{Repeated blocks.}
+If the actual block at $n$ is $V$, the finite affine identity gives
+\begin{equation}
+ y_{n+\ell}+c=\frac{3^\ell}{2^s}(y_n+c),\qquad
+ R_{n+\ell}(c)=R_n(c),\qquad
+ e_{n+\ell}=e_n-s,\quad v_{n+\ell}=v_n+\ell.
+ \label{chrono:repeat}
+\end{equation}
+The finite parity-cylinder isometry also gives the exact criterion:
+the code at $n$ begins with $k$ complete copies of $V$ if and only if
+$e_n\ge ks+1$. The additional bit records that the terminal state is
+odd. Thus the number of complete initial copies is
+$\lfloor(e_n-1)/s\rfloor$. Across copies, $S_n+e_n$, $n-v_n$,
+and the part of $dy_n+u$ prime to six remain constant. These are
+multiple agreement positions for one approximant, not automatically
+distinct improving approximants. Eventually periodic seed approximation
+is already part of the report's structured-word arguments; the point
+here is to retain its exact source divisibility and reduced denominator.
+
+\subsection{The exact product after changing the approximant}
+\label{chrono:changed-product}
+
+For sufficiently large $n$ define
+\[
+ h_n=\frac{dy_n+u}{2^{e_n}3^{v_n}},\qquad \gcd(h_n,6)=1.
+\]
+Use the natural form pairs on the primitive vector $(P_n,D_n)$,
+and coordinate pairs at the primes dividing the fixed integer $d$.
+Their product is exactly
+\begin{equation}
+ \boxed{\displaystyle
+ \mathcal P_n(c)
+ =D_n|\alpha-R_n(c)|2^{-S_n-e_n}
+ =d\,3^{-v_n}2^{-e_n}|T_n-c|
+ =\frac{h_n|\alpha-R_n(c)|}{y_0+R_n(c)}.}
+ \label{chrono:product}
+\end{equation}
+Indeed the real pair contributes $D_n^2|\alpha-R_n|$, the dyadic
+pair contributes $2^{-S_n-e_n}$, the ternary pair contributes
+$3^{-(n-v_n)}$, and the other fixed primes together contribute
+$1/d$. This accounts for every height and denominator factor.
+
+At the three places $\{\infty,2,3\}$ alone the product is $d$
+times~\eqref{chrono:product}, or
+$d^2 3^{-v_n}2^{-e_n}|T_n-c|$. For a moving periodic block its
+denominator $d_n$ cannot be discarded: adjoining its prime divisors
+would generally create a moving set of places. This fixed-three-place
+formula retains the full $d_n^2$ cost when $v_n<n$. The boundary
+case $v_n\ge n$ has the additional factor $|P_n|_3$ and needs
+separate treatment.
+
+For $c=1$, put $k=v_2(y_n+1)$, $v=v_3(y_n+1)$, and
+$j=n+k-1$. This is the last index of the current run of valuation-one
+transitions. Then $R_j(1)=R_n(1)$ and, writing
+$y_j+1=2\,3^{v+k-1}w$,
+\begin{equation}
+ \mathcal P_n(1)=\mathcal P_j(1)
+ =\frac{T_j-1}{2\,3^{v+k-1}}
+ =\frac{w(T_j-1)}{y_j+1}.
+ \label{chrono:ones-endpoint}
+\end{equation}
+The all-one completion and plateau constancy are the cited background;
+this formula specifies their reduced approximation product. Unlike the
+raw-sum product, it has no automatic constant lower bound from the
+first omitted term.
+
+\begin{proposition}[A conditional algebraic-target restriction]
+\label{chrono:algebraic-target}
+Fix $c$ as above. If $\alpha$ is algebraic, then for every
+$\varepsilon>0$,
+\begin{equation}
+ \mathcal P_n(c)>H(R_n(c))^{-\varepsilon}
+ \label{chrono:subspace-condition}
+\end{equation}
+for all sufficiently large $n$.
+\end{proposition}
+
+\begin{proof}
+All places, forms, and coefficients are fixed, and the pairs are
+independent. The Subspace Theorem in the primitive-integer-vector
+normalization \citep[Theorem~2.3]{bilu2008} places the vectors violating
+\eqref{chrono:subspace-condition} in finitely many rational lines.
+Each line specifies a fixed ratio $P_n/D_n$. No such ratio occurs
+infinitely often, by the real and dyadic limits of $R_n$. This also
+handles rational $\alpha$; zero real errors can occur only finitely
+often by the same argument.
+\end{proof}
+
+Thus a power saving in~\eqref{chrono:product} would prove the real
+limit transcendental. To obtain an orbit contradiction one would still
+need independently established algebraicity or a different theorem
+applicable to the target. Neither is supplied by convergence.
+The proved future-minimum estimate gives
+$|\alpha-R_n(c)|\le C_c\mathcal M_n^{-1/40}$, where
+$\mathcal M_n=\min_{j\ge n}y_j$, but gives no power of the
+reduced height and no sufficient upper bound on $h_n$.
+

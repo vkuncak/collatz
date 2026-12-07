@@ -1,0 +1,163 @@
+\subsection{Formal order is not specialized dyadic precision}
+\label{chrono:pade-setup}
+
+For a positive valuation code put
+\[
+ b_j=2^{S_j},\qquad F(z)=\sum_{j\ge0}b_jz^j.
+\]
+Under the chronological hypotheses, $F(1/3)=3\alpha$ over the reals
+and $F(1/3)=-3y_0$ dyadically. The evaluation point $1/3$ is a
+two-adic unit. Hence high formal order at zero gives no small factor
+by itself: the specialized divisibility comes from the coefficients
+and the evaluated denominator. Real convergence gives a fixed $K\ge1$
+with $b_j\le K3^j$, but no general error rate at this boundary point.
+
+\begin{example}[A Pad\'e replacement with worse dyadic precision]
+\label{chrono:pade-counterexample}
+Take the formal positive valuation code
+$(1,1,2,3,1,1,1,\ldots)$, with all later valuations one. This is
+not a claimed positive integer orbit. Its coefficients begin
+\[
+ (b_0,\ldots,b_6)=(1,2,4,16,128,256,512).
+\]
+The integer polynomials
+\[
+ P(z)=2+3z+18z^2-92z^3,\qquad
+ Q(z)=2-z+12z^2-144z^3
+\]
+give a type $[3/3]$ Pad\'e pair:
+\[
+ Q(z)F(z)-P(z)=-13824z^7+O(z^8).
+\]
+Nevertheless,
+\[
+ F(1/3)=\frac{67}{9},\quad Q(1/3)=-\frac73,\quad
+ P(1/3)=\frac{43}{27},\quad
+ \frac{P(1/3)}{Q(1/3)}=-\frac{43}{63},
+\]
+and
+\begin{equation}
+ F(1/3)-\frac{P(1/3)}{Q(1/3)}=\frac{512}{63},\qquad
+ F(1/3)-\sum_{j=0}^6\frac{b_j}{3^j}=\frac{1024}{729}.
+ \label{chrono:pade-errors}
+\end{equation}
+The exact dyadic valuations are nine and ten, respectively. The
+Pad\'e error is also larger in the ordinary metric. Moreover $Q(0)=2$;
+normalizing it to one introduces the coefficient $-1/2$. Thus neither
+the proposed gain in specialized precision nor two-adic integrality
+of normalized denominator coefficients follows from formal matching.
+\end{example}
+
+The loss of dyadic precision persists for every continuation of the
+same first six valuations. In
+$r_7=2b_7-b_6+12b_5-144b_4$, the term $-b_6=-512$ is uniquely
+of valuation nine; all other terms and all later residual coefficients
+have valuation at least ten. Thus the Pad\'e error has exact valuation
+nine, whereas the raw degree-six tail has valuation $S_7\ge10$.
+The actual positive seed $263$ realizes this prefix, with odd states
+\[
+ 263,395,593,445,167,251,377,283.
+\]
+Its dyadic value is $-789$, its Pad\'e error is $-49664/63$ of
+valuation nine, and its raw error is $-579584/729$ of valuation
+eleven. This is strictly a dyadic control on an actual orbit: the
+orbit of $263$ reaches the known cycle, so its infinite real
+chronological series diverges.
+
+\subsection{Exact error and denominator accounting}
+\label{chrono:pade-error}
+
+Let $L,M\ge0$, $N=L+M$, and let integer polynomials
+\[
+ Q(z)=\sum_{j=0}^M q_jz^j,\qquad \deg P\le L,
+ \qquad QF-P=O(z^{N+1})
+\]
+be given. Assume explicitly that $Q(1/3)\ne0$. For $k>N$ put
+$r_k=\sum_{j=0}^M q_j2^{S_{k-j}}$. Then
+\begin{equation}
+ F(1/3)-\frac{P(1/3)}{Q(1/3)}
+ =\frac1{Q(1/3)}\sum_{k>N}\frac{r_k}{3^k}.
+ \label{chrono:pade-specialization}
+\end{equation}
+The series converges in both completions whenever the original series
+does. Since $S_{r+1}\ge S_r+1$, a valid termwise bound is
+\begin{equation}
+ v_2\!\left(F(1/3)-\frac{P(1/3)}{Q(1/3)}\right)
+ \ge\min_{0\le j\le M}\{v_2(q_j)+S_{N+1-j}\}
+       -v_2(Q(1/3)),
+ \label{chrono:pade-dyadic}
+\end{equation}
+where $v_2(0)=+\infty$. An exact valuation requires a separate
+noncancellation argument. If $Q$ is primitive over $\mathbb Z$,
+some $q_j$ is odd, and $Q(1/3)$ is two-integral. Thus the right-hand
+side of~\eqref{chrono:pade-dyadic} is at most $S_{N+1}$.
+Without proving additional cancellation in the residual, this
+termwise argument certifies at most linear precision in $N$, since
+real convergence implies $S_j\le j\log_2 3+O(1)$.
+
+For the real error define
+$\mathcal E(t)=\sum_{r>t}b_r3^{-r}$. Reindexing the absolutely
+convergent series in~\eqref{chrono:pade-specialization} gives
+\begin{equation}
+ \left|F(1/3)-\frac{P(1/3)}{Q(1/3)}\right|
+ \le \frac1{|Q(1/3)|}
+       \sum_{j=0}^M |q_j|3^{-j}\mathcal E(N-j).
+ \label{chrono:pade-real}
+\end{equation}
+The immediate bound uses $\mathcal E(L)$, multiplied by the actual
+coefficient and evaluated-denominator cost. Formal order $N+1$ does
+not itself give a faster real rate at $1/3$.
+
+\subsection{A generic determinant bound and the missing certificate}
+\label{chrono:pade-height}
+
+The matching equations at degrees $L+1,\ldots,L+M$ form $M$
+integer homogeneous equations in the $M+1$ coefficients of $Q$.
+Set $B=K3^{L+M}$; every matrix entry has magnitude at most $B$,
+with $b_r=0$ for negative indices. Maximal-rank minors yield a
+nonzero integer kernel vector with
+\[
+ |q_j|\le M!B^M=:C.
+\]
+For rank smaller than $M$, use a full-rank minor and one additional
+column; the same upper bound applies. This construction does not
+guarantee $Q(0)\ne0$ or $Q(1/3)\ne0$.
+The coefficients of $P$ have magnitude at most $(M+1)CB$.
+For the pair selected by this bounded-minor construction, homogenization
+at $1/3$, followed by reduction, therefore gives the safe bound
+\begin{equation}
+ H\!\left(\frac{P(1/3)}{Q(1/3)}\right)
+ \le (L+1)(M+1)M!\,B^{M+1}3^{\max(L,M)}.
+ \label{chrono:pade-height-bound}
+\end{equation}
+For balanced degree $L=M=m$, this yields
+$\log H=O(m^2+m\log m)$. It is an upper bound, not a lower bound:
+substantial coefficient or evaluation gcds may improve it. Such
+cancellation must be certified for the selected approximants; the
+unrefined bounds above do not certify a useful height-versus-precision
+exponent.
+
+The degree-one denominator already has a familiar interpretation.
+A type $[L/1]$ matching equation permits
+$Q(z)=1-2^{a_{L+1}}z$. It replaces the coefficient tail after $b_L$
+by a geometric progression, and
+\[
+ \frac{P(1/3)}{3Q(1/3)}
+ =Q_L+\frac{t_L}{3-2^{a_{L+1}}}.
+\]
+This is exactly completion by a constant valuation tail, a special
+case of Section~\ref{chrono:periodic-centers}. Its extra dyadic
+precision is actual periodic-word agreement, with the corresponding
+height and denominator costs.
+
+A successful higher-order route needs a certificate giving, for an
+unbounded sequence of selected pairs: nonvanishing at $1/3$; reduced
+specialized height; dyadic precision after the denominator valuation;
+real error including the coefficient norm; and a legal fixed-form,
+fixed-place theorem producing a positive power saving. Algebraicity
+of the real target remains a separate hypothesis where required.
+The report's structured Thue--Morse approximants possess explicit
+identities, odd specialized denominators, and exact errors; no
+corresponding structure has been proved here for an arbitrary actual
+chronological code.
+

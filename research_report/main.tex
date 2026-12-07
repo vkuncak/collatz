@@ -36,10 +36,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/911b06c25ff5c149b244d0bcf107932c1bffbcd8/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/6336fa6a44a2dae83914087a0b3d2f08871cc276/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{911b06c25ff5}}
+\newcommand{\snapshot}{\texttt{6336fa6a44a2}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
@@ -56,43 +56,34 @@ a rational image characterization of the basin of one, and infinite
 structured families provide unconditional results.
 
 The report separates complementary directions. Constructive inverse
-arithmetic gives valid infinite families and quantitative obstructions to
-fixed descriptions. Actual-parity analysis isolates a residual checkpoint
-and reduces a linear-time descent target to an odd-count inequality.
-Rational approximation excludes broad symbolic classes and forces finite
-disagreements with a designated expanding pattern. Real and $3$-adic
-logarithmic forms control offsets and inverse integrality; explicit
-periodic and Pad\'e approximants compare two-adic precision with height.
-The remaining forward problem is signed control of actual parities;
-the constructive problem is coverage by integral reductions.
+arithmetic gives infinite families and quantitative obstructions to fixed
+descriptions. Actual-parity analysis isolates a residual checkpoint and
+reduces a linear-time descent target to an odd-count inequality. Rational
+approximation excludes broad symbolic classes; logarithmic forms control
+offsets and inverse integrality. Periodic and Pad\'e constructions compare
+dyadic precision with rational height.
+
+Source-conditioned analysis gives exact composition laws, offset moments,
+and integer-source distributions. These ensemble results leave a
+zero-or-one-word selection problem at the actual source's height.
+Correction products and terminal carries retain the original descent
+target. Integer prefix barriers sharpen the residual carry cap, and a
+short suffix decodes an integral carry. A sharp source-precision threshold
+separates this decoding from lifting a formal word.
+
+Classical orbit sparsity supports an exact chronological real/dyadic
+reformulation. Every fixed independent rank-two system at the three
+natural places has a raw-sum approximation barrier. Periodic completion
+gives exact reduced-height and local-error products. A published
+unit-equation theorem forces escape from every fixed finite prime set
+for adjacent plateau cofactors and for adjacent states shifted by a
+fixed rational center greater than one. These unconditional restrictions
+do not supply a sufficient real-error or cofactor growth rate.
 
 Background develops parity coding, termination, approximation, densities,
-and word complexity, with short proofs and explicit hypotheses for deeper
-published inputs. Paper~173's finite local-complexity theorem is
-reconstructed using fixed-form Subspace-Theorem arguments. Existing
-logarithmic-form bounds give all-prefix odd-run restrictions, while a
-unit-sum argument identifies the need to control ordered affine offsets.
-An extension of Tao's nonnegative renewal estimate controls offsets with
-prescribed total valuation. Partial source information leaves an explicit
-smaller composition ensemble; logarithmic precision preserves every
-original Fourier conductor. Integer-source equidistribution, exact
-moment formulas, real-tail identities, and deep resonances delimit the
-available ensemble estimates. Ordinary height makes the actual-source
-selection a zero-or-one-word event. Correction products and exact terminal
-carries retain the original descent target. Integer prefix barriers
-sharpen the residual carry cap; terminal suffixes decode the remaining
-integer carries, with an exact source-precision threshold for formal lifting.
-
-A self-contained reconstruction of classical orbit sparsity bounds the
-correction product before repetition and proves the integer outer-code
-separation stated in paper~19. A different chronological series gives an
-exact real/dyadic reformulation of nonrepeating positive orbits. Its first
-omitted term obstructs the most direct small-product approximation test.
-Random affine theory and fixed-root conditioning are distinguished from
-the required arithmetic statement for an actual forward source.
-
-Longer proofs, catalogs, and evidence records remain in appendices.
-The main text ends with precise promising proof obligations.
+and word complexity, with proofs of short facts and explicit hypotheses
+for deeper inputs. Longer arguments and evidence remain in appendices.
+The main text ends with the most promising precise proof obligations.
 The Collatz conjecture and universal reduction coverage remain open.
 \end{abstract}
 
@@ -155,6 +146,7 @@ validation are supplied alongside this document in
 \input{sections/source_height_gap}
 \input{sections/residual_carry_pruning}
 \input{sections/orbit_codes}
+\input{sections/chronological_series}
 \input{sections/limits_next_steps}
 
 \clearpage
@@ -180,6 +172,7 @@ validation are supplied alongside this document in
 \input{sections/source_gap_appendix}
 \input{sections/orbit_sparsity_appendix}
 \input{sections/carry_precision_appendix}
+\input{sections/pade_specialization_appendix}
 
 \clearpage
 \phantomsection

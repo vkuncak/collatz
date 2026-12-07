@@ -1,0 +1,79 @@
+The shifted-state method of Theorem~\ref{sunits:exit} also applies to
+every other positive periodic center. For such a center the single-step
+degeneracy disappears.
+
+\begin{corollary}[Escape for every fixed positive center above one]
+\label{chrono:positive-center-units}
+Fix a reduced positive rational $c=u/d>1$, where $u,d$ are positive
+integers. Let $\mathcal S$ be a finite set of primes containing two,
+and put $s=|\mathcal S|$. There are at most
+\begin{equation}
+ \exp\bigl(18^9(2s+2)\bigr)
+ \label{chrono:center-unit-count}
+\end{equation}
+positive odd Syracuse transitions
+\[
+ 2^a y'=3y+1,\qquad a\ge1,
+\]
+for which both $dy+u$ and $dy'+u$ are $\mathcal S$-smooth.
+Consequently, on a nonrepeating positive orbit, the largest prime
+factor of
+\begin{equation}
+ (dy_n+u)(dy_{n+1}+u)
+ \label{chrono:center-prime-escape}
+\end{equation}
+tends to infinity along all odd indices.
+\end{corollary}
+
+\begin{proof}
+Put $z=dy+u$, $z'=dy'+u$, and $K=3u-d>0$. The actual recurrence
+gives
+\begin{equation}
+ 3z+u2^a-2^a z'=K.
+ \label{chrono:center-unit-equation}
+\end{equation}
+Apply the Evertse--Schlickewei--Schmidt theorem
+\citep[Theorem~1.1]{evertse2002} with fixed coefficients
+$(3/K,u/K,-1/K)$ and variable triple
+$(z,2^a,2^a z')$. These variables belong to
+$U_{\mathcal S}\times\langle2\rangle\times U_{\mathcal S}$,
+of rank $2s+1$.
+
+All three evaluated terms are nonzero. Before division by $K$, their
+two-term subsums satisfy
+\[
+ 3z+u2^a>0,\qquad
+ u2^a-2^a z'=K-3z=-d(3y+1)<0.
+\]
+The remaining subsum could vanish only if
+\[
+ 3z-2^a z'=K-u2^a=0,
+ \qquad\text{or}\qquad 2^a=3-d/u.
+\]
+Its right-hand side lies strictly between two and three, so it cannot
+be a positive integral power of two. The full normalized sum equals
+one. Thus the equation is nondegenerate, and the theorem gives
+\eqref{chrono:center-unit-count}. The variable triple determines
+$(y,a,y')$ uniquely. On a nonrepeating orbit the transitions are
+distinct, so only finitely many can satisfy any fixed smoothness
+condition. This proves~\eqref{chrono:center-prime-escape}.
+\end{proof}
+
+The primes dividing $u$, $d$, and $K$ have not been silently added to
+$\mathcal S$: they occur in fixed rational coefficients, whereas the
+group contains only the displayed variables. At $c=1$, precisely the
+case $a=1$ becomes degenerate, recovering the restriction to exits in
+Theorem~\ref{sunits:exit}. A positive convergent periodic center from
+\eqref{chrono:center} is strictly greater than one unless its block
+consists entirely of ones. Hence this corollary applies to all the
+other positive periodic completions in Section~\ref{chrono:periodic-centers}.
+
+For every fixed prime bound, at least one member of each sufficiently
+late adjacent pair $dy_n+u,dy_{n+1}+u$ contains a larger prime.
+Such indices therefore have lower asymptotic density at least one
+half. This is an unconditional arithmetic restriction on the actual
+source recurrence: it uses neither algebraicity of $\alpha$ nor real
+series convergence. It does not give a rate for the new primes or
+their cofactors, and it does not apply with a center chosen anew at
+each index.
+

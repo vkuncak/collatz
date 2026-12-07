@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "scope": "Independent direct-sum check of the final fixed-versus-unfixed suffix clarification for J0. Earlier complete driver replay had 31,741 checks; the final 3 added checks are independently reproduced here.",
+  "production_total_checks": 31744,
+  "Y0": "22058905633630625559373681329974072510627341517733",
+  "intervals": {
+    "fixed_suffix": {
+      "lower_minus_Y0": {
+        "lower_scaled": "701442737795269",
+        "upper_scaled": "701442737795270",
+        "places": 15
+      },
+      "upper_minus_Y0": {
+        "lower_scaled": "143294510621378827",
+        "upper_scaled": "143294510621378828",
+        "places": 15
+      }
+    },
+    "unfixed_suffix": {
+      "lower_minus_Y0": {
+        "lower_scaled": "-108304958127583",
+        "upper_scaled": "-108304958127582",
+        "places": 15
+      },
+      "upper_minus_Y0": {
+        "lower_scaled": "149095403644988942",
+        "upper_scaled": "149095403644988943",
+        "places": 15
+      }
+    }
+  },
+  "fixed_suffix_congruence_fails": true,
+  "reviewed_sha256": {
+    "SEPARATED_BLOCK_ARITHMETIC.md": "8e8804dc4187cabc6c784068d4a26b6f8c4062c70f980a9cc6b0fe93ec20f5b3",
+    "verify_separated_blocks.py": "0a3aaff0bde590fd56e5c1ec64d377619395603779625d73e9f0e387c3ca42ff",
+    "r4_j71_short_certificates.json": "dd98b460e9c3947c73d007faa654a429ff43eb391a15e24125fedd41d7908376",
+    "separated_blocks_receipt.json": "23eecfc45f1a657da5d8fcad391920257f81b307115f88471f7620227375d075"
+  }
+}

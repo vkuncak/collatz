@@ -5,11 +5,16 @@ comparison is PR #17, with report commit
 `26c321103b81bb3ec3edb2148248a322162c15f3`.
 
 The current global continuation is `research/finite-phase-units`, based on
-PR #17. It extends fixed-center unit equations to finite phase dictionaries
-and derives source-height budgets. The residual short-certificate and
-block-congruence work is kept on a separate continuation branch.
-Merge PR #17 first if pending, then the phase-dictionary branch; the separate
-residual branch will be stacked after it to preserve report integration.
+PR #17. It proves finite-dictionary unit restrictions and source-height
+budgets. The separate residual continuation is
+`research/separated-block-arithmetic`, with exact short carry certificates
+and a limited modular-saturation control. It is stacked after the phase
+report commit `10c8ff69607a6fd6bc0a8ee05b73a4d216cbac07` for report
+integration; its mathematical dependencies are PR #17 and earlier extrema.
+
+Merge PR #17 first if pending, then the phase-dictionary branch, then the
+residual block-arithmetic branch. Their source components and proof scopes
+remain separate.
 
 The table below records the enduring direction boundaries. Historical
 branch names may be removed after their commits have been integrated; the

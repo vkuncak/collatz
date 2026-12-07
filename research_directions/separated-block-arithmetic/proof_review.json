@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "date": "2026-12-07",
+  "baseline_report": "10c8ff69607a6fd6bc0a8ee05b73a4d216cbac07",
+  "scope": "Exact source-conditioned short exclusions of one retained high carry and a limited coprime-modulus saturation theorem in a different formal interval. Uniform residual descent and interior carry exclusion remain open.",
+  "review_artifacts_sha256": {
+    "ROOT_REVIEW.md": "3da824641fac06d5774893df2eae90642c28bff31140340404f0f0530937e4dc",
+    "CROSS_REVIEW_OF_BLOCKS.md": "09a274abaa00bf1ac4e0f523fb40deeb8c2da5f443f19cd6d14c0f1cd8d1b89c",
+    "BLOCK_MANUSCRIPT_REVIEW.md": "d3630e5880de693272ce1eea4c0868ed127ea9f78d251562d81bc5b82c0147b5"
+  },
+  "production_receipts": {
+    "separated_blocks_receipt.json": {
+      "driver": "verify_separated_blocks.py",
+      "driver_sha256": "0a3aaff0bde590fd56e5c1ec64d377619395603779625d73e9f0e387c3ca42ff",
+      "sha256": "23eecfc45f1a657da5d8fcad391920257f81b307115f88471f7620227375d075",
+      "total_checks": 31744,
+      "scope": "Finite exact controls of short carry certificates, extremal loss/center identities, block commutators, and fixed-modulus saturation in a narrow but non-J71-near formal interval. No uniform Collatz or infinite-orbit conclusion."
+    }
+  },
+  "root_replayed_after_integration": true,
+  "counts_are_overlapping_assertions_not_distinct_inputs": true,
+  "new_Lean_declarations": 0,
+  "historical_Lean_replay_performed": false,
+  "universal_Collatz_coverage_proved": false,
+  "uniform_residual_descent_proved": false,
+  "external_peer_review_claimed": false,
+  "literature_priority_claimed": false,
+  "claims": {
+    "fixed_suffix_J71_first_excluded_prefix": 19,
+    "endpoint_only_J71_first_excluded_prefix": 32,
+    "normalized_source_bits_for_certificates": [
+      56,
+      83
+    ],
+    "source_loss_is_reformulation_of_existing_extrema": true,
+    "bounded_suffix_bulk_theorem_unchanged": true,
+    "modular_saturation_claimed_inside_J71_carry_cell": false,
+    "J0_exclusion_requires_fixed_J71_suffix": true,
+    "broader_prefix16_interval_retains_J0": true,
+    "mathematical_dependency_on_phase_dictionary_theorem": false,
+    "independent_full_replay_checks": 31741,
+    "additional_independent_J0_scope_checks": 3,
+    "root_final_production_checks": 31744,
+    "uniform_residual_descent_proved": false,
+    "all_carry_exclusion_proved": false,
+    "new_Lean_declarations": 0
+  }
+}

@@ -1,0 +1,152 @@
+\subsection{Short source-conditioned exclusions of a retained carry}
+\label{blockcert:section}
+
+The retained $r=4$, $J=71$ bridge is close to the upper extremum, where
+additional actual source information can be decisive. This subsection
+excludes its chosen suffix after three more actual valuations, and its
+endpoint independently of the suffix after sixteen more. The argument
+uses the existing sharp extrema. It does not weaken the bounded-suffix
+bulk theorem or exclude the remaining carries.
+
+\paragraph{The upper headroom is an exact loss budget.}
+Fix the original source $z$, horizon $n$, total $s$, actual prefix through
+$p$, and a suffix of length $k$ and total $v$. Write $m=n-k$ and
+$\sigma=s-v$. Provided the class is feasible, its maximizing cumulative
+positions at unknown interior indices are
+\[
+ V_i=\min\{U_i,\sigma-m+i\},\qquad p<i<m.
+\]
+The fixed prefix, these positions, $S_m=\sigma$, and the suffix determine
+the sharp maximum endpoint $M_p$. For a proposed odd endpoint $Y$, put
+$\mathcal H_p(Y)=M_p-Y$.
+
+\begin{proposition}[Exact loss from exposing the actual prefix]
+\label{blockcert:loss}
+Let $p<q<m$. If extending the prefix through $q$ preserves feasibility,
+then
+\begin{align}
+ \mathcal L_{p,q}
+ &=2^{-s}\sum_{i=p+1}^{q}3^{n-1-i}
+       \bigl(2^{V_i}-2^{S_i}\bigr)\ge0,
+       \label{blockcert:loss-sum}\\
+ \mathcal H_q(Y)&=\mathcal H_p(Y)-\mathcal L_{p,q}.
+       \label{blockcert:headroom}
+\end{align}
+In particular, $\mathcal L_{p,q}>\mathcal H_p(Y)$ excludes every guarded
+completion through that prefix to $Y$ with the fixed suffix, length,
+and total.
+\end{proposition}
+\begin{proof}
+The ceiling $V_i$ of every still-unknown coordinate is unchanged when
+more prefix coordinates are exposed. In the numerator
+$B_n=\sum_{i<n}3^{n-1-i}2^{S_i}$, precisely the coordinates
+$p<i\le q$ change from $V_i$ to their actual values. Feasibility gives
+$S_i\le V_i$. Subtract the two maximum numerators and divide by $2^s$.
+If feasibility fails instead, the prefix already excludes the class.
+\end{proof}
+
+This restates the existing source-conditioned extrema as an exact
+monotone budget; it is not an independent additional inequality. It also
+connects directly to center defects. For any rational $c=u/d$ with $d>0$,
+the full-word defect and the required algebraic defect are
+\[
+ \begin{aligned}
+ K_c(W)&=dB_n(W)+u(2^s-3^n),\\
+ K_c^{\rm req}(Y)&=d(2^sY-3^nz)+u(2^s-3^n).
+ \end{aligned}
+\]
+For the maximizing completion $W_p^+$,
+\begin{equation}
+ K_c(W_p^+)-K_c^{\rm req}(Y)=d\,2^s\mathcal H_p(Y).
+ \label{blockcert:center-loss}
+\end{equation}
+Exposing the actual prefix decreases this difference by
+$d\,2^s\mathcal L_{p,q}$, independently of the center. The unknown
+required numerator is not presumed attainable by a word. Thus, after
+fixing length and total, a signed center-defect comparison can be made
+against a reference with a nonnegative coordinate loss.
+\source{research_directions/separated-block-arithmetic/SEPARATED_BLOCK_ARITHMETIC.md}
+
+\paragraph{The chosen nine-step suffix is excluded at prefix 19.}
+Use the same candidate as Section~\ref{trajectory:trace}:
+\[
+ N=2^{163}-1,\quad z=(3^{165}+13)/128,\quad n=346,\quad s=639,
+\]
+The known prefix has sixteen valuations and total $S_{16}=51$.
+Fix the nine-step suffix
+\[
+ (2,2,4,1,1,2,3,2,2),\qquad v=19.
+\]
+Its candidate endpoint is
+\[
+ Y=22058905633630625559373681329974072510627341517875.
+\]
+Its exact backward suffix is positive and odd and satisfies every
+original-target guard. Thus the preceding full prefix must have length
+$337$ and total $620$.
+
+The next actual valuations are $(2,1,1)$, giving
+\[
+ (S_{17},S_{18},S_{19})=(53,54,55),\qquad
+ (V_{17},V_{18},V_{19})=(118,120,121).
+\]
+The three revealed coordinates consume between
+$1.469938942271$ and $1.469938942273$ of upper headroom. Exact rational
+comparisons give the following certified enclosures:
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+Actual prefix $p$ & Interval containing $M_p-Y$\\
+\midrule
+16 & $(1.294510621378,\ 1.294510621379)$\\
+18 & $(0.230072076974,\ 0.230072076975)$\\
+19 & $(-0.175428320894,\ -0.175428320893)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The prefix-18 minimum is below $Y$, so that interval still contains it.
+Prefix 19 is the first exclusion by the nested sharp interval tests.
+It rules out \emph{every} guarded middle to this endpoint through the
+specified suffix, not only the previously displayed formal near-word.
+The complete normalized-source cylinder grows from $52=S_{16}+1$ to
+$56=S_{19}+1$ bits. Four more source bits therefore suffice for this
+certificate.
+
+\paragraph{The endpoint is excluded at prefix 32 without a suffix.}
+Set $k=v=0$. Then the maximizing unknown positions are $V_i=U_i$.
+At the same horizon, total, source, and candidate endpoint,
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+Actual prefix $p$ & Interval containing $M_p-Y$\\
+\midrule
+31 & $(0.252857020050,\ 0.252857020051)$\\
+32 & $(-0.280532995894,\ -0.280532995893)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The prefix-31 minimum is below $Y$. Prefix 32, with $S_{32}=82$,
+therefore gives the first upper-interval exclusion and rules out this
+endpoint for every suffix at $n=346$, $s=639$. It uses $83$ normalized
+source bits. Replaying to the first barrier failure at odd checkpoint
+$216$ remains a useful control, but is unnecessary for this particular
+endpoint exclusion.
+
+The saved certificates give the exact maximizing words and the positive
+integers $2^{639}Y-3^{346}z-B_{\max,p}$ at the two cuts. Their signs,
+the preceding nonexclusions, and all fixed prefix and suffix guards are
+verified with exact arithmetic. Other carries and other deficient totals
+remain open. In particular, an exclusion near the upper edge does not
+remove the bulk of candidates constructed earlier in this section.
+\source{research_directions/separated-block-arithmetic/r4_j71_short_certificates.json}
+\source{research_directions/separated-block-arithmetic/separated_blocks_receipt.json}
+
+\paragraph{Where modular restrictions still need the real position.}
+Appendix~\ref{blockmod:section} gives a short saturation theorem for
+coprime-to-six congruences and a guarded formal family with extremely
+small real diameter. Its interval is far below this $J=71$ endpoint.
+That control prevents treating modular richness and a narrow unspecified
+interval as source selection; it does not show that congruences are
+ineffective inside a prescribed retained carry cell. The next arithmetic
+estimate should control the exact remaining loss budget in that cell,
+while retaining all source bits and original-target guards.

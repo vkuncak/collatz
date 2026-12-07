@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "e1dc7e1965c587f6f192928d0ec67b13d9de6403",
-  "scope": "Finite phase dictionaries, exact unit-equation degeneracies, actual source-height budgets, simultaneous prime escape, and explicit resonant-reset controls. No unrestricted cofactor or real-error estimate is inferred. All 593 prior frozen sources are preserved; no historical formal replay.",
+  "research_snapshot": "b90f53d004034a8230f8d911063778c5db43605c",
+  "scope": "Exact source-conditioned short exclusions of one retained high carry and a limited coprime-modulus saturation theorem in a different formal interval. Uniform residual descent and interior carry exclusion remain open. All 607 prior frozen sources are preserved; no historical formal replay.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -609,7 +609,18 @@
     "research_directions/phase-dictionary-units/proof_review.json": "60ca4d397ff6c75ed7eef8b119cfda7cbb15887dd49670eca1b0be47486ffdff",
     "research_directions/phase-dictionary-units/reset_budget_receipt.json": "b25a2cab07f758c9a136cafe3bc56f988a847e986fcaf5e9af2020799c214a0f",
     "research_directions/phase-dictionary-units/verify_finite_centers.py": "b1d43af4f576c0370216c33841bdd677b42ebbb58e53d970a5f7174b7ec535a7",
-    "research_directions/phase-dictionary-units/verify_reset_budget.py": "ce7cf426d3c2245aa3f06b90cb480bc0d8944cbd8abe9d473791528a320937b7"
+    "research_directions/phase-dictionary-units/verify_reset_budget.py": "ce7cf426d3c2245aa3f06b90cb480bc0d8944cbd8abe9d473791528a320937b7",
+    "research_directions/separated-block-arithmetic/BLOCK_MANUSCRIPT_REVIEW.md": "d3630e5880de693272ce1eea4c0868ed127ea9f78d251562d81bc5b82c0147b5",
+    "research_directions/separated-block-arithmetic/CROSS_REVIEW_OF_BLOCKS.md": "09a274abaa00bf1ac4e0f523fb40deeb8c2da5f443f19cd6d14c0f1cd8d1b89c",
+    "research_directions/separated-block-arithmetic/J0_SCOPE_REVIEW.json": "fd1fbf5756c8a0afd251ee6bb9ec45f197746b8426c722572a2151c7970e46b3",
+    "research_directions/separated-block-arithmetic/README.md": "9f179d51cee4cec97fa89e3bb058521c724625e959d8cd09af6365f0b2459b06",
+    "research_directions/separated-block-arithmetic/ROOT_REVIEW.md": "3da824641fac06d5774893df2eae90642c28bff31140340404f0f0530937e4dc",
+    "research_directions/separated-block-arithmetic/SEPARATED_BLOCK_ARITHMETIC.md": "8e8804dc4187cabc6c784068d4a26b6f8c4062c70f980a9cc6b0fe93ec20f5b3",
+    "research_directions/separated-block-arithmetic/artifact_manifest.json": "d9568f4ec6cb33b454c67bbd57d30b0c89ba2b47cf769cfc25c6c80d4e727c51",
+    "research_directions/separated-block-arithmetic/proof_review.json": "32248bac58016598025aedb74b1ec17dc546a2e469eaa128f6723682465ab359",
+    "research_directions/separated-block-arithmetic/r4_j71_short_certificates.json": "dd98b460e9c3947c73d007faa654a429ff43eb391a15e24125fedd41d7908376",
+    "research_directions/separated-block-arithmetic/separated_blocks_receipt.json": "23eecfc45f1a657da5d8fcad391920257f81b307115f88471f7620227375d075",
+    "research_directions/separated-block-arithmetic/verify_separated_blocks.py": "0a3aaff0bde590fd56e5c1ec64d377619395603779625d73e9f0e387c3ca42ff"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -818,6 +829,30 @@
       906020
     ],
     "uniform_residual_descent_proved": false,
+    "new_Lean_declarations": 0
+  },
+  "separated_block_arithmetic": {
+    "artifact_manifest": "research_directions/separated-block-arithmetic/artifact_manifest.json",
+    "frozen_artifacts": 10,
+    "baseline_report": "10c8ff69607a6fd6bc0a8ee05b73a4d216cbac07",
+    "previous_source_hashes_preserved": 607,
+    "fixed_suffix_J71_first_excluded_prefix": 19,
+    "endpoint_only_J71_first_excluded_prefix": 32,
+    "normalized_source_bits_for_certificates": [
+      56,
+      83
+    ],
+    "source_loss_is_reformulation_of_existing_extrema": true,
+    "bounded_suffix_bulk_theorem_unchanged": true,
+    "modular_saturation_claimed_inside_J71_carry_cell": false,
+    "J0_exclusion_requires_fixed_J71_suffix": true,
+    "broader_prefix16_interval_retains_J0": true,
+    "mathematical_dependency_on_phase_dictionary_theorem": false,
+    "independent_full_replay_checks": 31741,
+    "additional_independent_J0_scope_checks": 3,
+    "root_final_production_checks": 31744,
+    "uniform_residual_descent_proved": false,
+    "all_carry_exclusion_proved": false,
     "new_Lean_declarations": 0
   }
 }

@@ -8,12 +8,41 @@ The LaTeX entry point is [main.tex](main.tex); chapter sources are in
 [sections/](sections/), and published and manuscript sources are recorded
 in [references.bib](references.bib).
 
-This continuation starts from PR #17 at
-`26c321103b81bb3ec3edb2148248a322162c15f3` on
-`research/finite-phase-units`. Merge PR #17 first if it is pending, then
-this phase-dictionary continuation. Residual block-arithmetic certificates
-are kept on a separate continuation branch. The source snapshot is fixed
-in `main.tex` and [source_manifest.json](source_manifest.json).
+This residual continuation is on `research/separated-block-arithmetic`.
+For report integration it starts from the phase-dictionary report commit
+`10c8ff69607a6fd6bc0a8ee05b73a4d216cbac07`. Its mathematics uses PR #17
+and the earlier sharp extrema; the new unit-equation extension is not a
+premise. Merge PR #17 if pending, then `research/finite-phase-units`, then
+this branch. The frozen source snapshot is recorded in `main.tex` and
+[source_manifest.json](source_manifest.json).
+
+## Short source-conditioned carry exclusions
+
+For the retained r=4 J71 endpoint at horizon 346 and total 639, only three
+more actual valuations after prefix 16 exclude the fixed nine-step suffix.
+The sharp upper endpoint is then at least 0.175428320893 below the required
+endpoint. With no suffix fixed, prefix 32 excludes the endpoint by more
+than 0.280532995893. The preceding prefix 18 and 31 intervals still retain it.
+These certificates use 56 and 83 normalized-source bits, respectively.
+
+The exact loss from the sharp upper word is nonnegative and equals the
+center-defect loss after the fixed length/total terms cancel. This is a
+reformulation of the existing source-conditioned extrema, not a second
+independent bound. The short certificates remove one high carry; the
+bounded-suffix bulk theorem and uniform residual gap remain unchanged.
+
+A separate appendix proves fixed-modulus saturation in a very narrow
+formal interval. That interval is far below J71, and the nearby J0 endpoint
+is excluded only in the fixed-suffix class, not by the broader prefix-only
+interval. The control is not a saturation theorem inside the required
+carry cell. Less promising generic modular claims are kept out of the
+main proof directions.
+
+Proofs and exact certificates are in
+[separated-block-arithmetic/](../research_directions/separated-block-arithmetic/README.md).
+The final driver passed 31,744 overlapping exact assertions after integration;
+ordinary independent review and the full scope of the final three J0 checks
+are recorded with it. The unit-equation direction below remains separate.
 
 ## Finite phase dictionaries and source height
 

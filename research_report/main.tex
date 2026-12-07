@@ -19,6 +19,10 @@
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{3pt}
 \setlist{itemsep=3pt,topsep=5pt}
+% Leave a visible gap after subsection numbers such as 30.10 in the contents.
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -36,10 +40,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/b90f53d004034a8230f8d911063778c5db43605c/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/3edee9d6dfe9a41ba414c170f4922c874183953c/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{b90f53d00403}}
+\newcommand{\snapshot}{\texttt{3edee9d6dfe9}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
@@ -91,7 +95,8 @@ centers require different hypotheses.
 Background develops parity coding, termination, approximation, densities,
 and word complexity, with proofs of short facts and explicit hypotheses
 for deeper inputs. Longer arguments and evidence remain in appendices.
-The main text ends with the most promising precise proof obligations.
+The main text ends with precise proof obligations and a staged plan linking
+tree approximation, changes of periodic completion, and interior carry arithmetic.
 The Collatz conjecture and universal reduction coverage remain open.
 \end{abstract}
 

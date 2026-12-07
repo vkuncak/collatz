@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "driver_sha256": "40784a1cd28df0989c53750c9a6398320b70ee947ff0f9d2566f0247d2ea64ea",
+  "arithmetic": "Exact Python integers and fractions; no floating-point comparisons.",
+  "counts": {
+    "actual_rational_parities": 18434,
+    "actual_source_affine": 4224,
+    "actual_source_exact_error": 4224,
+    "actual_source_monotonic_indices": 4224,
+    "actual_terminal_anchor": 2047,
+    "all_update_cases_exercised": 1,
+    "all_words_anchor_index": 2047,
+    "anchor_four_no_ternary_cancellation": 677,
+    "euclid_vs_primitive_enumeration": 2044,
+    "exact_dyadic_precision": 2227,
+    "height_precision_inequality": 2227,
+    "independent_generator_affine": 2047,
+    "integral_approximant_depth_and_size": 156,
+    "printed_n3_indices": 1,
+    "printed_n3_values": 1,
+    "reconstruction_uniqueness": 799,
+    "reduced_denominator_formula": 2227,
+    "resolved_source_integrality_equivalence": 3455,
+    "six_updates": 4094
+  },
+  "total_checks": 55156,
+  "limits": {
+    "all_binary_words": "Every word of lengths 0 through 10; both next bits.",
+    "actual_sources": "1 through 128, unrestricted shortcut prefixes 0 through 32.",
+    "rational_reconstruction": "All residues modulo 2^k for 2 <= k <= 10, all reduced pairs in the strict symmetric uniqueness bound.",
+    "not_checked_by_finite_sampling": [
+      "Infinite stabilization equivalence",
+      "Published inverse-tree counting theorem",
+      "Uniform residual descent",
+      "Any new cofactor, real-error, or best-approximation theorem"
+    ]
+  },
+  "example_n3": [
+    {
+      "k": 0,
+      "index": 1,
+      "value": "1",
+      "anchor": 1
+    },
+    {
+      "k": 1,
+      "index": 1,
+      "value": "1",
+      "anchor": 2
+    },
+    {
+      "k": 2,
+      "index": 7,
+      "value": "11/9",
+      "anchor": 4
+    },
+    {
+      "k": 3,
+      "index": 7,
+      "value": "11/9",
+      "anchor": 2
+    },
+    {
+      "k": 4,
+      "index": 7,
+      "value": "11/9",
+      "anchor": 1
+    },
+    {
+      "k": 5,
+      "index": 23,
+      "value": "3",
+      "anchor": 1
+    }
+  ]
+}

@@ -8,13 +8,48 @@ The LaTeX entry point is [main.tex](main.tex); chapter sources are in
 [sections/](sections/), and published and manuscript sources are recorded
 in [references.bib](references.bib).
 
-This residual continuation is on `research/separated-block-arithmetic`.
-For report integration it starts from the phase-dictionary report commit
-`10c8ff69607a6fd6bc0a8ee05b73a4d216cbac07`. Its mathematics uses PR #17
-and the earlier sharp extrema; the new unit-equation extension is not a
-premise. Merge PR #17 if pending, then `research/finite-phase-units`, then
-this branch. The frozen source snapshot is recorded in `main.tex` and
-[source_manifest.json](source_manifest.json).
+This planning and exposition revision is on
+`docs/approximation-research-plan`, based directly on `main` at
+`b9315c1901743ca78f9b036f2690071509a0a28c`. PRs #18 and #19 are already
+merged, so this revision has no unmerged predecessor. The frozen source
+snapshot is recorded in `main.tex` and [source_manifest.json](source_manifest.json).
+
+## Current subsequent-steps plan
+
+The final main section ends with a staged plan, after its precise descent
+criteria and known limitations. It keeps the actual residual middle-source
+exclusion as the primary finite objective, with two separate investigations
+to be reconciled on the same inputs:
+
+1. Freeze a common exact record for actual prefixes, rational completions,
+   source precision, and retained carry cells, including shadows and resets.
+2. Study reduced heights and partial cancellation at changes of approximant,
+   while a separate branch seeks an arithmetic relation between separated
+   interior blocks. The first uniform milestone is a specified interior
+   subband that passes the existing interval and bounded-suffix tests.
+3. Transfer any new approximation estimate to that exact middle problem,
+   then extend successful exclusions to other cells and deficient totals.
+   Each direction has explicit continuation and stop criteria.
+
+New background makes the continued-fraction comparison precise. The least
+compatible generator index always completes the observed shortcut prefix
+at one of 1, 2, 4. Once source precision resolves the input, integrality of
+that approximant is exactly a hit already attained by that time. Minimum
+rational height for the source, for its parity code, and minimum compatible
+tree index are therefore kept separate. Short proofs and exact examples
+are included, along with Wang--Guy--Davenport rational reconstruction and
+an attributed inverse-tree counting calibration from Applegate--Lagarias.
+
+The plan's scale check also explains why the short J71 certificate does
+not automatically extend to the interior: each exposed coordinate removes
+less than Gamma/3 of upper headroom. A linear interior band needs an
+aggregate bound or a discrete arithmetic exclusion.
+
+Supporting notes, finite interface checks, and review are in
+[tree-approximation-plan/](../research_directions/tree-approximation-plan/README.md).
+The future benchmark and two research branches are proposed work. This
+revision does not claim that they have been completed or that a remaining
+uniform descent or coverage gap has been closed.
 
 ## Short source-conditioned carry exclusions
 
@@ -472,11 +507,15 @@ The source-height component's three exact drivers are:
     python3 research_directions/source-height-gap/verify_real_mean.py
     python3 research_directions/source-height-gap/verify_small_tail.py
 
-The current component has one exact interface driver:
+The orbit-code component has one exact interface driver:
 
     python3 research_directions/orbit-code-separation/check_orbit_code_interfaces.py
 
-All 483 research-source hashes frozen before this branch remain unchanged.
+The current planning revision additionally checks its finite interfaces with:
+
+    python3 research_directions/tree-approximation-plan/verify_interfaces.py
+
+All 618 research-source hashes frozen before this planning branch remain unchanged.
 The historical 11 formal receipts, 188 artifact hashes, and 464 audited
 Lean declarations retain their original scope. No new Lean declaration
 or replay of the historical Lean suite is claimed.
@@ -484,8 +523,8 @@ or replay of the historical Lean suite is claimed.
 ## Provenance and review
 
 All repository source links are pinned to the supporting research
-snapshot. The source manifest preserves the 483 earlier source hashes and adds
-the orbit-code component, written proofs, source notes and finite audit records.
+snapshot. The source manifest preserves the 618 baseline source hashes and adds
+the plan, elementary interface proofs, literature notes, and finite checks.
 [REVIEW.md](REVIEW.md) records this revision's review before the
 historical reviews.
 [dependency_review.md](dependency_review.md) explains the allocation

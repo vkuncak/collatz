@@ -1,0 +1,80 @@
+\subsection{Rational reconstruction and three different height questions}
+\label{bgapprox:reconstruction}
+
+There is a classical, direct connection between continued fractions and
+congruences. Given a residue $r$ modulo a positive integer $M$, the extended Euclidean algorithm
+recovers a reduced rational $p/q$ in the strict range
+$|p|,q<\sqrt{M/2}$, when such an admissible rational exists
+\citep{wangguydavenport1982}. To see the continued-fraction connection,
+write $p=rq-Ma$. Then $|r/M-a/q|=|p|/(Mq)<1/(2q^2)$, so the
+usual convergent criterion identifies $a/q$ among the convergents
+of $r/M$. Here admissibility includes $\gcd(q,M)=1$.
+For $M=2^k$, the denominator must remain odd after reduction.
+The algorithm finds a candidate under a height bound; it does not
+prove that a given infinite code admits a uniform bound.
+
+For $\xi\in\mathbb Z_2$, define a \emph{minimal reconstruction height}
+\begin{equation}
+ \mathsf H_k(\xi)=\min\left\{
+ \max(|p|,q):q>0\text{ odd},\ \gcd(p,q)=1,
+ \quad p/q\equiv\xi\pmod{2^k}\right\}.
+ \label{bgapprox:height-profile}
+\end{equation}
+An integer representative makes the set nonempty. This minimum is
+over all odd-denominator rationals, unlike the index minimum in
+\eqref{treeapprox:definition}.
+
+\begin{lemma}[Bounded reconstruction height and exact recovery]
+\label{bgapprox:reconstruction-height}
+The sequence $\mathsf H_k(\xi)$ is nondecreasing and is bounded
+if and only if $\xi\in\mathbb Q\cap\mathbb Z_2$. If $\xi$ has
+reduced height $H$, then for $2^k>2H^2$ it is the unique compatible
+rational of height at most $H$, and $\mathsf H_k(\xi)=H$.
+\end{lemma}
+\begin{proof}
+The compatible sets are nested. A bounded height ball has only
+finitely many reduced rational pairs, so nonempty nested intersections
+with that ball contain a rational agreeing with $\xi$ at every
+precision. Conversely, a rational $\xi$ itself is always a candidate.
+If a distinct $p/q$ of height at most $H$ were compatible with
+$\xi=a/b$ at the stated precision, its nonzero cross-determinant
+would satisfy $2^k\le|aq-bp|\le2H^2$, a contradiction.
+\end{proof}
+
+The same elementary proof gives a useful stability test. If $r_k$ and
+$r_{k+1}$ both agree with $\xi$ through $k$ bits and
+$2H(r_k)H(r_{k+1})<2^k$, they are equal. If this inequality holds
+at every sufficiently large consecutive precision, the candidates
+stabilize at $\xi$. Successful reconstructions at scattered precisions
+alone do not give that conclusion.
+
+For Collatz the choice of the reconstructed object is decisive:
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.28\textwidth}
+                >{\raggedright\arraybackslash}p{.64\textwidth}}
+\toprule
+Quantity & Meaning of boundedness for a positive integer $N$\\
+\midrule
+$\mathsf H_k(N)$ & Automatic: it reconstructs the already known rational source.\\[3pt]
+$\mathsf H_k(Q(N))$ & Eventual periodicity of the actual orbit; the eventual cycle still has to be identified.\\[3pt]
+$b_k(N)$ & Membership in the basin of one, by Proposition~\ref{treeapprox:stabilization}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reconstructing $N$ cannot establish rationality of $Q(N)$. Conversely,
+rationality of $Q(N)$ alone does not impose its required denominator
+three. These distinctions follow from
+Propositions~\ref{bgdyadic:orbit-rationality} and~\ref{rat:denominator-three}.
+
+There is also a structural limit to the continued-fraction analogy.
+Collatz inverse branches have integer matrices
+$\left(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}2&-1\\0&3\end{smallmatrix}\right)$.
+These primitive integral representatives have determinants $2$ and $6$,
+whereas $\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)$,
+the ordinary continued-fraction matrix, has determinant $-1$
+\citep{poorten1986}. Exact symbolic coding and rational reconstruction
+are available; Euclidean termination and the usual best-approximation
+theorems do not follow for the Collatz-selected completions.
+\source{research_directions/tree-approximation-plan/LITERATURE.md}

@@ -36,10 +36,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/6336fa6a44a2dae83914087a0b3d2f08871cc276/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/1931949db1c1e6bbaf246e1c5de8139fbd046c28/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{6336fa6a44a2}}
+\newcommand{\snapshot}{\texttt{1931949db1c1}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
@@ -69,7 +69,11 @@ zero-or-one-word selection problem at the actual source's height.
 Correction products and terminal carries retain the original descent
 target. Integer prefix barriers sharpen the residual carry cap, and a
 short suffix decodes an integral carry. A sharp source-precision threshold
-separates this decoding from lifting a formal word.
+separates this decoding from lifting a formal word. Exact source-conditioned
+extrema and a bounded-suffix theorem show that their natural interval
+relaxations still retain many candidates. Slack occupation gives a small
+additional actual-source restriction; parameter and formal-completion
+controls isolate the missing discrete middle match.
 
 Classical orbit sparsity supports an exact chronological real/dyadic
 reformulation. Every fixed independent rank-two system at the three
@@ -145,6 +149,7 @@ validation are supplied alongside this document in
 \input{sections/source_cylinders}
 \input{sections/source_height_gap}
 \input{sections/residual_carry_pruning}
+\input{sections/residual_bridge_problem}
 \input{sections/orbit_codes}
 \input{sections/chronological_series}
 \input{sections/limits_next_steps}
@@ -173,6 +178,9 @@ validation are supplied alongside this document in
 \input{sections/orbit_sparsity_appendix}
 \input{sections/carry_precision_appendix}
 \input{sections/pade_specialization_appendix}
+\input{sections/residual_extrema_appendix}
+\input{sections/residual_parameter_appendix}
+\input{sections/residual_slack_appendix}
 
 \clearpage
 \phantomsection

@@ -1,0 +1,458 @@
+\section{The discrete residual carry problem}
+\label{residualreconcile:section}
+\label{bridgefront:section}
+
+The immediate residual objective is still to exclude every actual surviving
+deficient word at $n=\lfloor17L/8\rfloor$. Four complementary tests now
+give a more precise account of the remaining arithmetic. Parameter
+coordinates track the missing source bits exactly; source-conditioned
+extrema give an optimal real interval; backward suffixes test discrete
+middle numerators; and barrier slack records their weighted occupation.
+The strongest continuation is the discrete middle question. The results
+below also prove why its interval and short-suffix relaxations leave
+many candidates.
+
+Retain the residual notation
+\[
+ L=2\cdot3^r+1,\quad N=2^L-1,\quad
+ H=(3^{L+2}+c_r)/64,\quad b=v_2(H),\quad z=H/2^b,
+\]
+where \(c_r=29\) for odd \(r\) and \(13\) for even \(r\). Put
+\[
+ T_0=L+6+b,\quad \kappa=\log_2 3,\qquad
+ U_i=\lfloor(L+i+2)\kappa\rfloor-T_0.
+\]
+Assume \(r\ge4\), \(n\le3L-2\), and \(\Gamma_0>1\).
+The established coefficient-barrier theorem identifies actual survival
+above the original \(N\) with \(S_i\le U_i\) at every checkpoint.
+Fix an exact surviving forward prefix of length \(p\), total \(t=S_p\),
+and odd endpoint \(x\). Write \(\bar U_i=U_{p+i}-t\).
+
+\subsection{A complete bridge and its two extrema}
+
+For a fixed suffix of length \(k\), total \(v\), and numerator \(C_k\),
+an odd candidate \(Y\) has the exact backward lift
+\[
+ Z=(2^vY-C_k)/3^k
+\]
+when \(2^vY\equiv C_k\pmod{3^k}\) and \(Z>0\).
+Retain its original coefficient and height guards. Set
+\[
+ m=n-p-k,\qquad u=s-t-v,\qquad D=2^uZ-3^m x.
+\]
+A full joining word exists exactly when \(D\) is the numerator
+\[
+ B_m(\mathbf a)=\sum_{i=0}^{m-1}3^{m-1-i}2^{P_i},\qquad
+ P_i=a_1+\cdots+a_i,
+\]
+of a positive composition of \(u\) obeying \(P_i\le\bar U_i\).
+Indeed \(3^m x+B_m=2^uZ\), with \(Z\) odd, is the complete
+source filter, including its terminal oddness bit. It supplies every exact
+middle valuation; the original barriers supply every no-descent guard.
+For \(m=0\), the bridge convention is \(u=0\) and \(Z=x\).
+
+For \(1\le m\le u\le\bar U_m\), the exact formal extrema are
+\begin{equation}
+ \ell_m=3^m-2^m,\qquad
+ \mathcal B(m,u)=3^{m-1}+
+ \sum_{i=1}^{m-1}3^{m-1-i}2^{\min(\bar U_i,u-m+i)}.
+ \label{bridgefront:extrema}
+\end{equation}
+The minimum has \(P_i=i\) before the final valuation. For the maximum,
+\(P_i=\min(\bar U_i,u-m+i)\), \(P_0=0\), \(P_m=u\) is feasible:
+both sequences in the minimum increase by at least one. Every other
+feasible partial sum is at most this value, proving sharpness.
+
+\subsection{The discrete offset set and its exact interval hull}
+\label{residualexact:extrema}
+
+Keep the residual notation of Section~\ref{carryprune:section}:
+the prescribed odd source is $z$, the original target is $N$, and
+\[
+ A=L+2,\qquad T_0=L+6+b,\qquad
+ U_i=\lfloor(A+i)\kappa\rfloor-T_0,\qquad \kappa=\log_2 3.
+\]
+Throughout, $\Gamma_0>1$ and $1\le n\le3L-2$.
+An actual surviving word has positive valuations, cumulative totals
+$S_i\le U_i$, and the complete source congruence
+\begin{equation}
+ B_n\equiv2^s-3^nz\pmod{2^{s+1}}.
+ \label{residualexact:fullfilter}
+\end{equation}
+The barriers alone define a larger, formal completion class. Keeping
+this distinction explicit allows each proposed exclusion to be assessed.
+
+Suppose $h$ source bits are known, with $1\le h\le s$. They specify
+\[
+ 0=S_0<S_1<\cdots<S_p<h,\qquad S_{p+1}\ge h,\qquad p<n.
+\]
+The condition $S_{p+1}\ge h$ censors the next valuation; it does not determine it.
+These are exactly the observed odd positions in the parity cylinder.
+
+\begin{proposition}[Exact extrema after a source cylinder]
+\label{residualexact:censoredextrema}
+Assume the known positions satisfy their barriers. The positive
+$n$-part compositions of $s$ with this prefix, censoring condition,
+and all $S_i\le U_i$ form a nonempty class precisely when
+\begin{equation}
+ s\le U_n,\qquad h+n-p-1\le s,\qquad h\le U_{p+1}.
+ \label{residualexact:feasible}
+\end{equation}
+For $p<i<n$ define
+\[
+ L_i=h+i-p-1,\qquad V_i=\min(U_i,s-n+i).
+\]
+The exact minimum $B_-$ and maximum $B_+$ of $B_n$ keep the known
+summands through $i=p$ and substitute $L_i$ and $V_i$, respectively,
+in all the remaining summands. Both bounds are attained in this
+formal class. Consequently its endpoint interval hull is
+\begin{equation}
+ \left[\frac{3^nz+B_-}{2^s},
+       \frac{3^nz+B_+}{2^s}\right].
+ \label{residualexact:hull}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Positivity and censoring give $S_i\ge h+i-p-1$ for $i>p$.
+The barriers and the positive remaining parts give
+$S_i\le\min(U_i,s-n+i)$. These imply the feasibility conditions.
+Conversely, $U_i$ has increments one or two, so the stated lower
+profile satisfies every barrier under \eqref{residualexact:feasible}.
+The upper profile also has increments at least one; it starts at or
+above $h$ and ends at $s$. Both join the known prefix with positive
+increments. Each summand of $B_n$ increases with its own cumulative
+position, which proves attainment of both extrema. If $p=n-1$,
+there are no unknown interior summands and the same statement applies.
+\end{proof}
+
+The relevant arithmetic question is membership in the discrete set
+inside this hull. In particular, an odd integer inside
+\eqref{residualexact:hull} need not be a valid endpoint.
+
+\begin{theorem}[An interval obstruction with thirteen steps left]
+\label{residualexact:thirteen}
+Fix an actual surviving prefix of $p$ odd steps, retain
+$h=S_p+1$, and take $s=U_n$. If $n-p\ge13$, the exact interval
+\eqref{residualexact:hull} has width
+\[
+ W>\frac{2251651}{1062882}>2.
+\]
+It therefore contains an odd integer above $N$, and its intersection
+with the permitted carry lattice is nonempty. No claim of attainment
+by an actual word is part of this statement.
+\end{theorem}
+\begin{proof}
+Put $m=n-p$, $u=U_n-S_p$, $\Gamma=\Gamma_n$, and
+$\Lambda=3^m2^{-u}=\Gamma/\Gamma_p$.
+Here $1<\Gamma<2$ and $0<\Lambda<\Gamma$.
+At this last noncrossing total the terminal feasibility line does not
+cut the intermediate barriers. The tail's extremal offsets are
+\begin{align*}
+ F_-&=\Lambda\bigl(1-(2/3)^m\bigr),\\
+ F_+&=\frac{\Lambda}{3}
+       +\frac{\Gamma}{3}
+         \sum_{j=1}^{m-1}2^{-\{(A+p+j)\kappa\}}.
+\end{align*}
+The known prefix contributes the same amount to both endpoints.
+For any real $x$, the twelve-term lower rotation estimate proved in
+Appendix~\ref{residualexact:rotationappendix} gives
+\[
+ \sum_{j=0}^{11}2^{-\{x+j\kappa\}}
+ \ge\frac{2960239}{354294}>8.
+\]
+Subtracting the two extremal offsets, retaining twelve positive
+summands, and using $\Lambda<\Gamma$ yields
+\[
+ W>\frac{\Gamma}{3}
+       \left(\frac{2960239}{354294}-2\right)
+   >\frac{2251651}{1062882}>2.
+\]
+Any interval wider than two contains an odd integer. Moreover,
+$\lambda z>\Gamma_nN>N$ and the lower offset is positive, so this
+integer gives a nonnegative carry at an endpoint above the original
+target. The full source congruence has not been imposed.
+\end{proof}
+
+\begin{corollary}[An arbitrary censored cylinder]
+\label{residualexact:fourteen}
+For any nonempty class in Proposition~\ref{residualexact:censoredextrema}
+with $s=U_n$ and $n-p\ge14$, the endpoint interval hull has width
+greater than two, including when $h>S_p+1$ specifies additional even
+inputs before the next unknown odd position.
+\end{corollary}
+\begin{proof}
+Restrict to the subclass with $S_{p+1}=U_{p+1}$. It is feasible and
+respects $S_{p+1}\ge h$. There are at least thirteen steps left.
+The calculation in the preceding proof uses only the fixed prefix
+positions and $\Gamma_{p+1}>1$, so it applies to this subclass even
+if its new checkpoint is only formal. Its interval is contained in
+the hull of the full class.
+\end{proof}
+
+These results limit a specific relaxation. They do not limit arithmetic
+tests that distinguish holes in the offset set. They direct attention
+to the exact bridge problem below rather than to
+further sharpening of a real interval that is already optimal in its
+stated formal class.
+\source{research_directions/residual-carry-reconciliation/SOURCE_CONDITIONED_EXTREMA.md}
+
+\subsection{Exact recursion and its forward interpretation}
+\label{bridgefront:recursion}
+
+Return to the missing middle of length $m$, total $u$, and required
+numerator $D=2^uZ-3^mx$. Its discrete numerator set is
+\begin{equation}
+ \mathcal A_{m,u}(\bar U)=
+ \left\{\sum_{i=0}^{m-1}3^{m-1-i}2^{P_i}:
+  0=P_0<\cdots<P_m=u,\ P_i\le\bar U_i\right\}.
+ \label{residualreconcile:spectrum}
+\end{equation}
+Thus the exact joining condition is $D\in\mathcal A_{m,u}(\bar U)$.
+The preceding interval tests retain only the minimum and maximum of
+this set.
+
+These extrema give an exact branching range. If \(m\ge2\), put
+\(w=P_{m-1}\) and \(D'=(D-2^w)/3\). The child passes its own extrema
+exactly for
+\begin{equation}
+\begin{gathered}
+ m-1\le w\le\min\{u-1,\bar U_{m-1},
+       \lfloor\log_2(D-3\ell_{m-1})\rfloor\},\\
+ D\le3\mathcal B(m-1,w)+2^w,\qquad 2^w\equiv D\pmod3.
+\end{gathered}
+\label{bridgefront:branch}
+\end{equation}
+The range is empty if the logarithm's argument is nonpositive. The second
+line's inequality has a monotone lower cutoff, since
+\(3\mathcal B(m-1,w)+2^w\) is strictly increasing. Its congruence fixes
+the parity of \(w\), or rejects \(3\mid D\). Recursing on these children
+and using \(B_1=1\) gives a complete discrete membership test. A depth
+cutoff retains an unresolved middle; it does not establish an actual word.
+
+The complete forward decoder is simpler:
+\begin{equation}
+ a_1=v_2(D-3^{m-1}),\qquad
+ D_1=(D-3^{m-1})/2^{a_1}.
+ \label{bridgefront:forward}
+\end{equation}
+The remaining numerator is odd, so this representation is unique at fixed
+length and total. For the prescribed source,
+\[
+ D-3^{m-1}=2^uZ-3^{m-1}(3x+1).
+\]
+Whenever \(v_2(3x+1)<u\), equation~\eqref{bridgefront:forward} returns
+that actual valuation independently of \(Z\). If it is at least \(u\)
+while \(m\ge2\), no positive composition fits. Repeating this argument
+shows that all endpoint candidates share the actual forward prefix until
+the unused division precision is exhausted. Thus complete decoding alone
+is trajectory replay, rather than a new uniform exclusion argument.
+
+\subsection{A band retained at bounded suffix depth}
+
+Specialize now to \(s=U_n\), before fixing a suffix, and put
+\[
+ m=n-p,\quad u=U_n-t,\quad
+ \Lambda=3^m/2^u=\Gamma_n/\Gamma_p,\quad \Gamma=\Gamma_n,
+ \quad A=\mathcal B(m,u)/2^u.
+\]
+Then \(1<\Gamma<2\), \(\Gamma_p>1\), and \(\Lambda<\Gamma\).
+The maximum in~\eqref{bridgefront:extrema} uses \(\bar U_i\) at every
+noninitial coordinate.
+
+\begin{theorem}[Bounded suffix frontier]
+\label{bridgefront:bulk}
+Let \(k\ge1\) and \(m\ge7k+1\). Every odd \(Y\ge N\) with
+\(3\nmid Y\) and
+\begin{equation}
+ 1+\Lambda\le Y-\Lambda x\le
+ A-\frac{\Gamma(7k-1)}3
+ \label{bridgefront:bulk-band}
+\end{equation}
+has an exact positive odd backward suffix of length \(k\) which passes
+all original coefficient and height guards, all remaining-total checks,
+both middle extrema, and every congruence in~\eqref{bridgefront:branch}.
+Consequently the depth-\(k\) bridge relaxation cannot exclude it.
+\end{theorem}
+
+\begin{proof}
+For the current odd state use the inverse valuation table
+\[
+\begin{array}{c|rrrrrr}
+ Y\bmod9&1&2&4&5&7&8\\ \hline
+ a&2&3&2&3&4&5
+\end{array}.
+\]
+In every column \(2^aY\equiv1\pmod3\) but
+\(2^aY\not\equiv1\pmod9\). Thus \((2^aY-1)/3\) is positive odd,
+is not divisible by three, and is at least \(Y\). Iterate this rule
+\(k\) times. Its reverse totals satisfy \(2j\le v_j\le5j\).
+All lifted states stay above \(N\), and
+\[
+ S_{n-j}=U_n-v_j\le U_{n-j},
+\]
+since \(U_n-U_{n-j}\le2j\).
+
+There is enough remaining total: \(u-m\ge\lfloor m\kappa\rfloor-m
+\ge4k\), using \(3^7>2^{11}\) and \(m\ge7k\). With \(v=v_k\),
+the missing middle consequently has \(u-v\ge m-k\), as well as its
+terminal barrier. Because every suffix valuation is at least two, its
+offset is \(F_k\le1-(3/4)^k<1\). The minimum total offset with this
+suffix is therefore
+\[
+ F_k+\frac{3^k}{2^v}
+       \frac{3^{m-k}-2^{m-k}}{2^{u-v}}<1+\Lambda.
+\]
+
+For \(1\le i\le m-7k\),
+\[
+ \bar U_m-\bar U_i-(m-i)
+ \ge\lfloor(m-i)\kappa\rfloor-(m-i)\ge4k\ge v-k.
+\]
+Hence the maximal middle partial sums still equal \(\bar U_i\) through
+\(i=m-7k\). Its initial partial sum remains zero. Completing that
+middle by the fixed suffix changes at most the last \(7k-1\) terms of
+the unrestricted maximum. Each such original term is strictly below
+\(\Gamma/3\), since
+\[
+ \frac{3^{m-1-i}2^{\bar U_i}}{2^u}
+ =\frac{\Gamma}{3}2^{-\{(L+p+i+2)\kappa\}}<\frac{\Gamma}{3}.
+\]
+The fixed-suffix maximum thus exceeds
+\(A-\Gamma(7k-1)/3\). Equation~\eqref{bridgefront:bulk-band} places
+the required offset strictly between the two fixed-suffix extrema.
+The lifted endpoint is odd, so the required middle numerator is integral.
+The same argument applies at every shorter reverse prefix. The constructed
+branch therefore passes all the displayed tests. Exact attainability of
+the middle numerator has not been claimed.
+\end{proof}
+
+\begin{corollary}[Only order \(k\) additional exclusions]
+\label{bridgefront:count}
+Among odd endpoints in
+\[
+ [\Lambda x+(3^m-2^m)/2^u,\ \Lambda x+A]
+\]
+which are not divisible by three, the depth-\(k\) relaxation can exclude
+at most
+\[
+ 1+\left\lceil\frac{\Gamma(7k-1)}6\right\rceil
+\]
+additional endpoints. If \(m\to\infty\) and \(k=o(m)\), it retains
+\(\Omega(m)\) endpoints. In particular logarithmic suffix decoding does
+not imply carry exclusion when a linear-length middle remains.
+\end{corollary}
+
+\begin{proof}
+The lower omitted band has width
+\(1+2^{m-u}\le1+2^{-4k}<2\), hence at most one odd endpoint.
+The upper half-open band has length \(\Gamma(7k-1)/3\), hence at most
+the stated ceiling of half that length. The original target is retained,
+since \(\Lambda x\ge\Gamma N>N\).
+
+Each noninitial rounding factor exceeds \(1/2\), so
+\(A>\Lambda/3+\Gamma(m-1)/6\). For \(m\ge14k+10\), the bulk length
+\(W\) is therefore greater than \((m-14k-9)/6>0\), using
+\(\Lambda<\Gamma\) and \(\Gamma>1\). A real interval of length \(W\)
+contains at least \(2\lfloor W/6\rfloor\) odd integers not divisible by
+three. The retained count is consequently greater than
+\((m-14k-45)/18\), which proves the asymptotic statement.
+\end{proof}
+
+\subsection{Exact controls and the remaining arithmetic obligation}
+
+At \(n=\lfloor17L/8\rfloor\), \(s=U_n\), and reverse depth nine,
+the exact controls give the following candidate counts. The column headed
+``modulo three'' includes only the elementary terminal nondivisibility
+filter after the two-sided prefix interval.
+\[
+\begin{array}{r|r|r|r|r|r}
+ r&p&\text{initial}&\text{interval}&\text{modulo three}&\text{retained}\\\hline
+ 4&16&79&75&50&48\\
+ 5&16&231&228&152&150\\
+ 6&16&376&374&249&248\\
+ 7&16&1277&1274&849&848\\
+ 4&173&79&40&26&24\\
+ 5&517&231&115&76&75\\
+ 6&1550&376&188&125&124\\
+ 7&4648&1277&638&425&424
+\end{array}
+\]
+These are relaxed carry candidates, not actual survivors. The known
+finite descents are not used to prune these endpoint lists. A genuine
+additional exclusion is \(r=4,p=16,J=73\): its entire reverse rejection
+tree has nine nodes and closes after at most three chosen inverse
+valuations. Conversely \(J=71\) retains a nine-step suffix and a
+321-step unresolved middle. The sibling parameter-cylinder construction
+gives a formal completion of that retained bridge with
+\(0.027321\le X-Y<0.027322\), while its complete source filter fails.
+
+The exact driver records 802,773 assertions, including exhaustive small
+numerator spectra, all branch cutoffs, source-exact actual-survivor controls,
+and an independent construction of the inverse table for every tested
+bulk endpoint. The genuine \(r=5,n=660,J=0\) surviving prefix is retained.
+Neither these controls nor Theorem~\ref{bridgefront:bulk} establish uniform
+residual descent. The missing input is a source-specific restriction on
+the discrete middle numerator, beyond the bounded suffix congruences and
+the sharp real interval. The frontier theorem limits exactly those tests;
+it does not rule out a stronger middle arithmetic relation.
+
+\source{research_directions/residual-prefix-suffix/PREFIX_SUFFIX_BRIDGES.md}
+\source{research_directions/residual-prefix-suffix/prefix_suffix_receipt.json}
+\source{research_directions/residual-prefix-suffix/r4_J73_rejection_certificate.json}
+
+\subsection{What the alternative coordinates add}
+\label{residualreconcile:alternatives}
+
+Parameter arithmetic supplies a precise diagnostic. If $r=2u+\epsilon$
+and $U_{\epsilon,b}(\mathbf a)$ is the least inverse parameter
+representative of a formal word, a failed full source match obeys
+\[
+ v_2(U_{\epsilon,b}(\mathbf a)-u)
+   =b+s+v_2(X-Y)
+\]
+for every odd candidate $Y$; see
+Proposition~\ref{paramcarry:defect}. Small ordinary $u$ alone does not
+control the unobserved high digits. Moreover,
+Proposition~\ref{paramcarry:small-step} constructs a formal completion
+within $\Gamma_n/6$ above every offset inside a feasible fixed-prefix,
+fixed-suffix interval. This is less than $1/3$ at $s=U_n$.
+The seven exact controls include the retained bridge just described,
+as well as source cylinders of at least $L$ bits. All fail the complete
+source condition; none is an actual residual counterexample.
+
+Slack coordinates give a useful positive restriction. With
+$D_i=U_i-S_i$, $f_i=2^{-\{(L+i+2)\kappa\}}$, and
+$\eta=\Gamma_0^{-1}$, Lemma~\ref{slack:identity} gives
+\[
+ F_n=\frac{\Gamma_n}{3}
+      \left(\eta+\sum_{i=1}^{n-1}f_i2^{-D_i}\right).
+\]
+A fixed carry therefore constrains the weighted visits to each slack
+strip. Near the maximal offset, a refined finite rational approximation
+forces at least two interior positive slacks at the objective
+(Corollary~\ref{slack:two-defects}), giving
+$F_n<\mathcal M_{r,n,U_n}-\Gamma_n/6$.
+This modest uniform cap need not improve an already conditioned prefix
+maximum: two observed off-barrier positions already supply its count
+premise.
+
+The other end of the window requires care. The formal construction in
+Appendix~\ref{slack:section} preserves a source cylinder, a fixed suffix,
+and every formal guard while keeping $F_n<4/3$. Its independent slack
+changes give high finite factor complexity and all residues modulo
+any fixed auxiliary modulus coprime to six, once enough changes are
+available. It imposes neither the exact carry phase nor the complete
+source filter. It therefore limits those relaxed premises, rather than
+modular sieves in general.
+
+The reconciled conclusion is to retain the occupation and parameter
+information jointly with the same ordered middle word. The next lemma
+must separate the required integer from
+$\mathcal A_{m,u}(\bar U)$ for the prescribed source. A broader real
+interval, a generic complexity premise, or deeper sublinear suffix
+search alone does not supply that separation. The full proofs and
+scoped controls for the alternative coordinates are in
+Appendices~\ref{paramcarry:appendix} and~\ref{slack:section}.
+\source{research_directions/residual-carry-reconciliation/RECONCILIATION.md}
+\source{research_directions/residual-parameter-cylinders/PARAMETER_CYLINDERS_AND_CARRY_PRECISION.md}
+\source{research_directions/residual-slack-profiles/SLACK_OCCUPATION_AND_CARRY.md}

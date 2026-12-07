@@ -1,0 +1,274 @@
+{
+  "status": "passed",
+  "scope": "Exact finite controls; no uniform residual descent or attainable odd-endpoint claim",
+  "ranges": {
+    "composition_length": [
+      1,
+      5
+    ],
+    "total_max": 10,
+    "barrier_phase_indices": [
+      0,
+      5
+    ],
+    "initial_barriers": [
+      0,
+      4
+    ],
+    "phase_width_remaining_steps": [
+      1,
+      40
+    ],
+    "phase_width_starting_slacks": [
+      0,
+      1,
+      2,
+      5,
+      10
+    ]
+  },
+  "censored_classes": {
+    "composition_words": 637,
+    "cylinder_classes": 73560,
+    "nonempty_classes": 32409,
+    "empty_classes": 41151,
+    "source_position_equivalences": 5533
+  },
+  "rotation": {
+    "breakpoint_values": [
+      "1568693/177147",
+      "2093975/236196",
+      "2794351/314928",
+      "1865285/209952",
+      "2489431/279936",
+      "1662005/186624",
+      "2218391/248832",
+      "2960239/331776",
+      "1975877/221184",
+      "2636887/294912",
+      "1760309/196608",
+      "2349463/262144"
+    ],
+    "left_limits": [
+      "2960239/354294",
+      "1975877/236196",
+      "2636887/314928",
+      "1760309/209952",
+      "2349463/279936",
+      "1568693/186624",
+      "2093975/248832",
+      "2794351/331776",
+      "1865285/221184",
+      "2489431/294912",
+      "1662005/196608",
+      "2218391/262144"
+    ],
+    "infimum": "2960239/354294",
+    "universal_width_lower_bound": "2251651/1062882"
+  },
+  "phase_widths": {
+    "phase_width_checks": 4300,
+    "rows": [
+      {
+        "remaining_odd_steps": 1,
+        "minimum_width_at_zero_slack": "0",
+        "breakpoint_index": 0
+      },
+      {
+        "remaining_odd_steps": 2,
+        "minimum_width_at_zero_slack": "0",
+        "breakpoint_index": 0
+      },
+      {
+        "remaining_odd_steps": 3,
+        "minimum_width_at_zero_slack": "1/8",
+        "breakpoint_index": 3
+      },
+      {
+        "remaining_odd_steps": 4,
+        "minimum_width_at_zero_slack": "5/16",
+        "breakpoint_index": 0
+      },
+      {
+        "remaining_odd_steps": 5,
+        "minimum_width_at_zero_slack": "27/64",
+        "breakpoint_index": 5
+      },
+      {
+        "remaining_odd_steps": 6,
+        "minimum_width_at_zero_slack": "105/128",
+        "breakpoint_index": 0
+      },
+      {
+        "remaining_odd_steps": 7,
+        "minimum_width_at_zero_slack": "427/512",
+        "breakpoint_index": 0
+      },
+      {
+        "remaining_odd_steps": 8,
+        "minimum_width_at_zero_slack": "2373/2048",
+        "breakpoint_index": 8
+      },
+      {
+        "remaining_odd_steps": 9,
+        "minimum_width_at_zero_slack": "6243/4096",
+        "breakpoint_index": 0
+      },
+      {
+        "remaining_odd_steps": 10,
+        "minimum_width_at_zero_slack": "25289/16384",
+        "breakpoint_index": 10
+      },
+      {
+        "remaining_odd_steps": 11,
+        "minimum_width_at_zero_slack": "260337/131072",
+        "breakpoint_index": 11
+      },
+      {
+        "remaining_odd_steps": 12,
+        "minimum_width_at_zero_slack": "260337/131072",
+        "breakpoint_index": 0
+      },
+      {
+        "remaining_odd_steps": 13,
+        "minimum_width_at_zero_slack": "1216447/524288",
+        "breakpoint_index": 13
+      },
+      {
+        "remaining_odd_steps": 14,
+        "minimum_width_at_zero_slack": "11317707/4194304",
+        "breakpoint_index": 14
+      },
+      {
+        "remaining_odd_steps": 15,
+        "minimum_width_at_zero_slack": "11317707/4194304",
+        "breakpoint_index": 15
+      },
+      {
+        "remaining_odd_steps": 16,
+        "minimum_width_at_zero_slack": "104857795/33554432",
+        "breakpoint_index": 16
+      },
+      {
+        "remaining_odd_steps": 17,
+        "minimum_width_at_zero_slack": "104857795/33554432",
+        "breakpoint_index": 17
+      },
+      {
+        "remaining_odd_steps": 18,
+        "minimum_width_at_zero_slack": "967871451/268435456",
+        "breakpoint_index": 18
+      },
+      {
+        "remaining_odd_steps": 19,
+        "minimum_width_at_zero_slack": "1060996827/268435456",
+        "breakpoint_index": 0
+      },
+      {
+        "remaining_odd_steps": 20,
+        "minimum_width_at_zero_slack": "4258644149/1073741824",
+        "breakpoint_index": 20
+      },
+      {
+        "remaining_odd_steps": 21,
+        "minimum_width_at_zero_slack": "37554889017/8589934592",
+        "breakpoint_index": 21
+      },
+      {
+        "remaining_odd_steps": 22,
+        "minimum_width_at_zero_slack": "37554889017/8589934592",
+        "breakpoint_index": 22
+      },
+      {
+        "remaining_odd_steps": 23,
+        "minimum_width_at_zero_slack": "331815977441/68719476736",
+        "breakpoint_index": 23
+      },
+      {
+        "remaining_odd_steps": 24,
+        "minimum_width_at_zero_slack": "343425483233/68719476736",
+        "breakpoint_index": 0
+      },
+      {
+        "remaining_odd_steps": 25,
+        "minimum_width_at_zero_slack": "1421398699983/274877906944",
+        "breakpoint_index": 25
+      },
+      {
+        "remaining_odd_steps": 26,
+        "minimum_width_at_zero_slack": "12218444654875/2199023255552",
+        "breakpoint_index": 26
+      },
+      {
+        "remaining_odd_steps": 27,
+        "minimum_width_at_zero_slack": "12218444654875/2199023255552",
+        "breakpoint_index": 27
+      },
+      {
+        "remaining_odd_steps": 28,
+        "minimum_width_at_zero_slack": "105373020506259/17592186044416",
+        "breakpoint_index": 28
+      },
+      {
+        "remaining_odd_steps": 29,
+        "minimum_width_at_zero_slack": "105373020506259/17592186044416",
+        "breakpoint_index": 29
+      },
+      {
+        "remaining_odd_steps": 30,
+        "minimum_width_at_zero_slack": "911614004544043/140737488355328",
+        "breakpoint_index": 30
+      },
+      {
+        "remaining_odd_steps": 31,
+        "minimum_width_at_zero_slack": "3852346076528997/562949953421312",
+        "breakpoint_index": 31
+      },
+      {
+        "remaining_odd_steps": 32,
+        "minimum_width_at_zero_slack": "3852346076528997/562949953421312",
+        "breakpoint_index": 32
+      },
+      {
+        "remaining_odd_steps": 33,
+        "minimum_width_at_zero_slack": "32671784506116521/4503599627370496",
+        "breakpoint_index": 33
+      },
+      {
+        "remaining_odd_steps": 34,
+        "minimum_width_at_zero_slack": "32671784506116521/4503599627370496",
+        "breakpoint_index": 34
+      },
+      {
+        "remaining_odd_steps": 35,
+        "minimum_width_at_zero_slack": "278051440568729553/36028797018963968",
+        "breakpoint_index": 35
+      },
+      {
+        "remaining_odd_steps": 36,
+        "minimum_width_at_zero_slack": "290307932509011921/36028797018963968",
+        "breakpoint_index": 0
+      },
+      {
+        "remaining_odd_steps": 37,
+        "minimum_width_at_zero_slack": "1162237273014179551/144115188075855872",
+        "breakpoint_index": 37
+      },
+      {
+        "remaining_odd_steps": 38,
+        "minimum_width_at_zero_slack": "9748181952565480299/1152921504606846976",
+        "breakpoint_index": 38
+      },
+      {
+        "remaining_odd_steps": 39,
+        "minimum_width_at_zero_slack": "9748181952565480299/1152921504606846976",
+        "breakpoint_index": 39
+      },
+      {
+        "remaining_odd_steps": 40,
+        "minimum_width_at_zero_slack": "82038010223787004771/9223372036854775808",
+        "breakpoint_index": 40
+      }
+    ]
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "status": "passed",
+  "baseline_commit": "c4fe56e9e301c65a839e419c111017dfa440881a",
+  "scope": "Exact finite identities, formal constructions, and actual finite controls. No all-index descent or full-prefix exclusion is inferred.",
+  "exhaustive": {
+    "formal_words": 3639,
+    "occupation_assertions": 72780,
+    "binary_slack_clipping_cases": 1485,
+    "sharp_binary_dynamic_program_cases": 170,
+    "scope": "Small exhaustive formal barrier classes, not residual-source realization."
+  },
+  "near_extremal": [
+    {
+      "r": 4,
+      "L": 163,
+      "n": 346,
+      "s": 639,
+      "mechanical_m": 108,
+      "required_horizon": 328,
+      "formal_cap_candidates": 79,
+      "two_defect_cap_candidates": 79,
+      "exact_two_defect_cap_candidates": 79
+    },
+    {
+      "r": 5,
+      "L": 487,
+      "n": 1034,
+      "s": 1919,
+      "mechanical_m": 312,
+      "required_horizon": 940,
+      "formal_cap_candidates": 231,
+      "two_defect_cap_candidates": 231,
+      "exact_two_defect_cap_candidates": 231
+    },
+    {
+      "r": 6,
+      "L": 1459,
+      "n": 3100,
+      "s": 5764,
+      "mechanical_m": 925,
+      "required_horizon": 2779,
+      "formal_cap_candidates": 376,
+      "two_defect_cap_candidates": 376,
+      "exact_two_defect_cap_candidates": 376
+    },
+    {
+      "r": 7,
+      "L": 4375,
+      "n": 9296,
+      "s": 17290,
+      "mechanical_m": 2765,
+      "required_horizon": 8299,
+      "formal_cap_candidates": 1277,
+      "two_defect_cap_candidates": 1276,
+      "exact_two_defect_cap_candidates": 1276
+    }
+  ],
+  "actual": [
+    {
+      "r": 4,
+      "L": 163,
+      "prefix_n": 215,
+      "first_odd_descent": 216,
+      "s": 430,
+      "terminal_slack": 2,
+      "carry": 0,
+      "occupation_assertions": 35,
+      "profile": [
+        {
+          "level": 0,
+          "near_checkpoints": 0,
+          "longest_excursion": 214
+        },
+        {
+          "level": 1,
+          "near_checkpoints": 1,
+          "longest_excursion": 213
+        },
+        {
+          "level": 2,
+          "near_checkpoints": 3,
+          "longest_excursion": 208
+        },
+        {
+          "level": 3,
+          "near_checkpoints": 5,
+          "longest_excursion": 208
+        },
+        {
+          "level": 4,
+          "near_checkpoints": 8,
+          "longest_excursion": 206
+        },
+        {
+          "level": 5,
+          "near_checkpoints": 9,
+          "longest_excursion": 204
+        },
+        {
+          "level": 6,
+          "near_checkpoints": 10,
+          "longest_excursion": 204
+        }
+      ],
+      "scope": "Actual finite residual survivor, followed by recorded descent."
+    },
+    {
+      "r": 5,
+      "L": 487,
+      "prefix_n": 660,
+      "first_odd_descent": 661,
+      "s": 1327,
+      "terminal_slack": 0,
+      "carry": 0,
+      "occupation_assertions": 35,
+      "profile": [
+        {
+          "level": 0,
+          "near_checkpoints": 0,
+          "longest_excursion": 659
+        },
+        {
+          "level": 1,
+          "near_checkpoints": 1,
+          "longest_excursion": 658
+        },
+        {
+          "level": 2,
+          "near_checkpoints": 1,
+          "longest_excursion": 658
+        },
+        {
+          "level": 3,
+          "near_checkpoints": 2,
+          "longest_excursion": 619
+        },
+        {
+          "level": 4,
+          "near_checkpoints": 7,
+          "longest_excursion": 619
+        },
+        {
+          "level": 5,
+          "near_checkpoints": 14,
+          "longest_excursion": 619
+        },
+        {
+          "level": 6,
+          "near_checkpoints": 24,
+          "longest_excursion": 619
+        }
+      ],
+      "scope": "Actual finite residual survivor, followed by recorded descent."
+    },
+    {
+      "r": 6,
+      "L": 1459,
+      "prefix_n": 2241,
+      "first_odd_descent": 2242,
+      "s": 4400,
+      "terminal_slack": 2,
+      "carry": 0,
+      "occupation_assertions": 35,
+      "profile": [
+        {
+          "level": 0,
+          "near_checkpoints": 0,
+          "longest_excursion": 2240
+        },
+        {
+          "level": 1,
+          "near_checkpoints": 0,
+          "longest_excursion": 2240
+        },
+        {
+          "level": 2,
+          "near_checkpoints": 0,
+          "longest_excursion": 2240
+        },
+        {
+          "level": 3,
+          "near_checkpoints": 1,
+          "longest_excursion": 2239
+        },
+        {
+          "level": 4,
+          "near_checkpoints": 1,
+          "longest_excursion": 2239
+        },
+        {
+          "level": 5,
+          "near_checkpoints": 3,
+          "longest_excursion": 2208
+        },
+        {
+          "level": 6,
+          "near_checkpoints": 8,
+          "longest_excursion": 2208
+        }
+      ],
+      "scope": "Actual finite residual survivor, followed by recorded descent."
+    }
+  ],
+  "spike_families": [
+    {
+      "r": 4,
+      "L": 163,
+      "n": 346,
+      "source_bits": 32,
+      "visible_valuations": 9,
+      "base_slack": 9,
+      "fixed_suffix_length": 6,
+      "independent_spikes": 110,
+      "sampled_words": 256,
+      "all_offsets_below": "4/3",
+      "residue_saturation": [
+        {
+          "modulus": 5,
+          "full_after_toggles": 3
+        },
+        {
+          "modulus": 7,
+          "full_after_toggles": 3
+        },
+        {
+          "modulus": 11,
+          "full_after_toggles": 4
+        },
+        {
+          "modulus": 35,
+          "full_after_toggles": 7
+        },
+        {
+          "modulus": 55,
+          "full_after_toggles": 12
+        },
+        {
+          "modulus": 97,
+          "full_after_toggles": 9
+        }
+      ],
+      "de_bruijn_order": 6,
+      "distinct_slack_factors": 64,
+      "distinct_valuation_factors": 61,
+      "parity_factor_length": 30,
+      "distinct_parity_factors": 61,
+      "mechanical_factor_types": 19,
+      "scope": "Formal words at the prescribed residual source; partial source bits and formal guards hold, full source realization fails in these controls."
+    },
+    {
+      "r": 7,
+      "L": 4375,
+      "n": 9296,
+      "source_bits": 128,
+      "visible_valuations": 78,
+      "base_slack": 14,
+      "fixed_suffix_length": 8,
+      "independent_spikes": 3069,
+      "sampled_words": 256,
+      "all_offsets_below": "4/3",
+      "residue_saturation": [
+        {
+          "modulus": 5,
+          "full_after_toggles": 4
+        },
+        {
+          "modulus": 7,
+          "full_after_toggles": 4
+        },
+        {
+          "modulus": 11,
+          "full_after_toggles": 5
+        },
+        {
+          "modulus": 35,
+          "full_after_toggles": 7
+        },
+        {
+          "modulus": 55,
+          "full_after_toggles": 12
+        },
+        {
+          "modulus": 97,
+          "full_after_toggles": 9
+        }
+      ],
+      "de_bruijn_order": 10,
+      "distinct_slack_factors": 1024,
+      "distinct_valuation_factors": 1014,
+      "parity_factor_length": 49,
+      "distinct_parity_factors": 1015,
+      "mechanical_factor_types": 31,
+      "scope": "Formal words at the prescribed residual source; partial source bits and formal guards hold, full source realization fails in these controls."
+    }
+  ],
+  "driver_sha256": "4cb56531270624fa48ae64f1999a25612391744dadae476edc03c484a190d297"
+}

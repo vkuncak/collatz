@@ -8,19 +8,48 @@ The LaTeX entry point is [main.tex](main.tex); chapter sources are in
 [sections/](sections/), and published and manuscript sources are recorded
 in [references.bib](references.bib).
 
-This continuation includes merged main at
-2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672, after PR #11.
-This report adds research/chronological-approximants after the carry
-branch at 60e11ff3c384222774d65bd69008c41762bb7b33.
-Merge unmerged predecessors in order: source-height, orbit-code, carry,
-then this chronological-approximant branch. The two new directions have
-separate source components and PRs; this stacking keeps the report linear.
-The current supporting research snapshot is recorded in main.tex and
+This continuation starts from merged main
+`ad211f1a04e0b35d628805c34f89c1c7b7f92b58`, which includes PRs #12--#15.
+The four residual approaches have separate research branches and are
+reconciled in `research/residual-carry-reconciliation`. Its PR targets
+`main` directly and contains the reviewed exploratory components; the
+exploratory branches do not need separate merges.
+The supporting research snapshot is fixed in `main.tex` and
 [source_manifest.json](source_manifest.json).
+
+## Discrete residual carries: the current continuation
+
+The new main chapter defines the exact missing-middle numerator problem,
+proves sharp source-cylinder extrema, and proves that an interval-only test
+cannot empty the critical-total carry set with thirteen unknown steps after
+an exact prefix or fourteen after a censored cylinder. Its main continuation
+theorem constructs a broad family of exact backward suffixes: a depth-k
+extremal bridge test excludes only O(k) additional endpoints beyond the
+sharp prefix interval and terminal modulo-three filter. Sublinear depth
+leaves linearly many candidates when the missing middle grows.
+
+The appendices give the explicit inverse of the existing parameter isometry,
+its unchanged precision cost, formal interpolation and seven fixed-objective
+near-completions, exact slack occupation, a modest two-defect actual-source
+restriction, and carefully scoped formal complexity/modulus controls.
+The complete source filter is never inferred from a formal near-match.
+
+The four exact production drivers and independent reviews passed. The bridge
+controls record 802,773 assertions; the parameter controls record 23,196;
+the extrema driver checks 73,560 source-cylinder classes; the slack driver
+includes 3,639 formal words and 72,780 occupation assertions. These are finite
+controls, not a uniform descent theorem or a new formal proof-assistant run.
+All 529 prior frozen research-source hashes and 225 prior labeled statement
+blocks are preserved. Final build, hash, reference and rendered-review
+details are in `report_validation.json`.
+
+The synthesis and next proof obligations are in
+[residual-carry-reconciliation/](../research_directions/residual-carry-reconciliation/README.md).
+The main report ends with the source-dependent middle-attainability objective.
 
 ## Chronological approximants and prime factors
 
-The new chapter proves a raw-sum barrier for every fixed independent pair
+The chronological chapter proves a raw-sum barrier for every fixed independent pair
 of forms at each of infinity, two and three. It then computes the exact
 reduced height, dyadic precision and local product for fixed periodic-tail
 approximants. A classical unit-equation theorem gives an unconditional

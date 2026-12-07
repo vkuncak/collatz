@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "date": "2026-12-07",
+  "baseline_main": "ad211f1a04e0b35d628805c34f89c1c7b7f92b58",
+  "baseline_tree_equivalent_to": "c4fe56e9e301c65a839e419c111017dfa440881a",
+  "scope": "Ordinary proof and implementation review plus exact finite controls; no formal proof-assistant replay or all-index residual descent claim.",
+  "continued_task": "First task only: full-source residual carry exclusion at the fixed objective, with original target and every guard.",
+  "review_roles": {
+    "root": [
+      "All four proof notes, source/target domains, terminal oddness bit, symbolic frontier, sparse-slack constants, formal witness scope"
+    ],
+    "parameter_reviewer": [
+      "Root exact/censored extrema and 13/14-step interval obstruction",
+      "Sibling bounded-suffix frontier and independent rejection-certificate replay"
+    ],
+    "slack_reviewer": [
+      "Parameter inverse domains and all seven independent exact witness replays"
+    ],
+    "bridge_reviewer": [
+      "Parameter interpolation/shared witness",
+      "Sparse-slack theorem and formal spike/modulus construction"
+    ]
+  },
+  "production_reruns": {
+    "parameter": {
+      "status": "passed",
+      "receipt": "research_directions/residual-parameter-cylinders/receipt.json",
+      "receipt_sha256": "9e7696fa37c729b185529f0add11af4f4a41a685a2122cd6a23f9904220fb22d"
+    },
+    "bridge": {
+      "status": "passed",
+      "assertions": 802773,
+      "receipt": "research_directions/residual-prefix-suffix/prefix_suffix_receipt.json",
+      "receipt_sha256": "5c7a2faea79f297de6911b9764e5c83384d7d326ba9901631206db01cb93f7c6"
+    },
+    "slack": {
+      "status": "passed",
+      "exhaustive": {
+        "formal_words": 3639,
+        "occupation_assertions": 72780,
+        "binary_slack_clipping_cases": 1485,
+        "sharp_binary_dynamic_program_cases": 170,
+        "scope": "Small exhaustive formal barrier classes, not residual-source realization."
+      },
+      "receipt": "research_directions/residual-slack-profiles/slack_profiles_receipt.json",
+      "receipt_sha256": "3ca5919e87bb7fe79a7641930c50ff8f5c1e50614b7c6299163c9c799690276b"
+    },
+    "extrema": {
+      "status": "passed",
+      "censored_classes": {
+        "composition_words": 637,
+        "cylinder_classes": 73560,
+        "nonempty_classes": 32409,
+        "empty_classes": 41151,
+        "source_position_equivalences": 5533
+      },
+      "receipt": "research_directions/residual-carry-reconciliation/source_conditioned_extrema_receipt.json",
+      "receipt_sha256": "4671dfebe2b0a6fd4aeeaf8f5075c7bf1e98f5e8150a0545e65f9e74483400d9"
+    }
+  },
+  "review_artifacts": {
+    "research_directions/residual-parameter-cylinders/BOUNDED_SUFFIX_FRONTIER_REVIEW.md": "af04f5f6a888a71f4a684276950b71ab9003b51ffcd28efb7951198c9e32d594",
+    "research_directions/residual-parameter-cylinders/ROOT_EXTREMA_REVIEW.md": "2ae3d9a3c1c27525a1f8148463d95b4355d8432fd83b4b80fbad4ca4578efa71",
+    "research_directions/residual-parameter-cylinders/frontier_review_receipt.json": "c93856326703f202be293a6e61cc9e30f6bf387d2170afa14ae6493b5964e268",
+    "research_directions/residual-parameter-cylinders/verify_frontier_review.py": "c51166451b1989d78ea4bb64ea34338009b06481eaddb572ec25d678bc061ced",
+    "research_directions/residual-prefix-suffix/PARAMETER_PATH_CROSS_REVIEW.md": "13a52ee49d59472550ffa4658fccf595d92bee6271cd083f78e7aabfaade81ac",
+    "research_directions/residual-prefix-suffix/SLACK_PROFILE_CROSS_REVIEW.md": "0737b750786417a6bafba85c49d24bc9552db567763cdf7138a67b4183d2ad1b",
+    "research_directions/residual-prefix-suffix/parameter_path_cross_review_receipt.json": "0437e01268885e0fa62e317d38036570d48b6a5e2f3c0ae73a29be2cd443be5c",
+    "research_directions/residual-prefix-suffix/verify_parameter_path_review.py": "21ba022d06b369d70455c2ecc825ad81b2b8dc79293894006a8e84e5d4f3ac9b",
+    "research_directions/residual-slack-profiles/REVIEW_PARAMETER_CYLINDERS.md": "781403acbb3e0b61d72c278b10c3174c8f48b34cf7763ab127bbba1a63e0d222",
+    "research_directions/residual-slack-profiles/parameter_witness_review_receipt.json": "f03d6770e9493b3a0ee35d8b03783cee32634e18139f7101c440fe68f830797e",
+    "research_directions/residual-slack-profiles/review_parameter_witnesses.py": "32617af196c6c3e6ccd1fd1c63c0f3e099c37ec4478ad1a871eb189779ede360",
+    "research_directions/residual-carry-reconciliation/ROOT_REVIEW.md": "ad40ef57f41d29b2bfa4920b10ecb1612fd7bbd67b93f07b459cefe6faacb20d"
+  },
+  "not_claimed": [
+    "All-index residual descent",
+    "Complete carry exclusion",
+    "Proof of Collatz",
+    "External peer review",
+    "New Lean certificate",
+    "Replayed historical research tests"
+  ]
+}

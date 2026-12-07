@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "witness": "r4_J71_depth9_cross_branch",
+  "input_receipt_sha256": "9e7696fa37c729b185529f0add11af4f4a41a685a2122cd6a23f9904220fb22d",
+  "word_length": 346,
+  "total": 639,
+  "all_formal_original_guards": true,
+  "all_original_barriers": true,
+  "actual_prefix_length": 16,
+  "exact_backward_suffix_length": 9,
+  "gap_enclosure": [
+    "0.027321",
+    "0.027322"
+  ],
+  "exact_source_bits": 52,
+  "exact_parameter_bits": 53,
+  "full_source_filter": false,
+  "coordinate_path_total_decrements": 134,
+  "independently_checked_inverse_parameter_congruence": true
+}

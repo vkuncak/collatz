@@ -1,0 +1,212 @@
+\subsection{Parameter precision does not amplify source precision}
+\label{paramcarry:inverse}
+
+Keep the original residual source
+\[
+ L=2\cdot3^r+1,\quad N=2^L-1,\quad
+ H=\frac{3^{L+2}+c_r}{64},\quad b=v_2(H),\quad z=H/2^b.
+\]
+Write $r=2u+\epsilon$, $a_\epsilon=3^\epsilon$,
+$c_0=13$, and $c_1=29$. The already established checkpoint isometry is
+\[
+ \mathcal H_\epsilon(u)
+ =\frac{27\,9^{a_\epsilon9^u}+c_\epsilon}{64}.
+\]
+The formulas below implement that isometry; they are not a new
+parameterization theorem.
+
+Let $\ell_9:1+8\mathbb Z_2\to\mathbb Z_2$ invert $e\mapsto9^e$.
+The finite version follows from
+$v_2(9^e-9^f)=3+v_2(e-f)$.
+The inverse checkpoint map is explicitly
+\begin{equation}
+ \Psi_\epsilon(h)=
+ \ell_9\!\left(a_\epsilon^{-1}
+       \ell_9\!\left(\frac{64h-c_\epsilon}{27}\right)\right).
+ \label{paramcarry:double-log}
+\end{equation}
+Indeed $-c_\epsilon/27\equiv9^{a_\epsilon}\pmod{64}$, so the
+inner logarithm is $a_\epsilon$ modulo eight and the second logarithm
+is defined. To compute the answer modulo $2^d$, the two logarithms
+use precisions $d+6$ and $d+3$, respectively, and return exactly
+$d$ parameter bits.
+
+For a positive odd-word composition $\mathbf a$ of total $s$, let
+$R(\mathbf a)$ be the least odd exact-source representative modulo
+$2^{s+1}$. Put
+\[
+ D=b+s+1,\qquad
+ U_{\epsilon,b}(\mathbf a)
+ =[\Psi_\epsilon(2^bR(\mathbf a))]_{2^D}.
+\]
+The complete source filter is exactly
+\begin{equation}
+ U_{\epsilon,b}(\mathbf a)\equiv u\pmod{2^D}.
+ \label{paramcarry:full-filter}
+\end{equation}
+The normalization $v_2(\mathcal H_\epsilon(u))=b$ is included,
+since the checkpoint residue is $2^b$ times an odd number.
+More generally, for $1\le h\le s+1$,
+\begin{equation}
+ R(\mathbf a)\equiv z\pmod{2^h}
+ \quad\Longleftrightarrow\quad
+ U_{\epsilon,b}(\mathbf a)\equiv u\pmod{2^{b+h}}.
+ \label{paramcarry:partial-filter}
+\end{equation}
+This follows directly from the existing isometry.
+
+\begin{proposition}[The first missing parameter bit]
+\label{paramcarry:defect}
+Let $X=(3^nz+B_n)/2^s$. If
+\eqref{paramcarry:full-filter} fails, put
+$e=v_2(U_{\epsilon,b}(\mathbf a)-u)<D$.
+For every odd integer $Y$,
+\begin{equation}
+ e=b+v_2(R(\mathbf a)-z)=b+s+v_2(X-Y).
+ \label{paramcarry:defect-identity}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The isometry and the checkpoint congruence modulo $2^D$ give the
+first equality. Subtract the exact representative equation from
+$3^nz+B_n-2^sY$. The representative contribution is divisible by
+$2^{s+1}$, while $3^n(z-R(\mathbf a))$ has valuation $e-b\le s$.
+There is no cancellation at that lower valuation. Division by $2^s$
+proves the second equality.
+\end{proof}
+
+If both $u$ and $U_{\epsilon,b}(\mathbf a)$ lie below $2^d$, then
+matching their first $d$ bits forces their equality. Only the first
+of these height bounds is supplied by
+$u=(r-\epsilon)/2=O(\log L)$. A small ordinary source representative
+does not give a small modular inverse representative: the inverse
+permutation has an input below $2^D$ whose inverse is $2^D-1$.
+Nor may the ordinary real inverse of the nested exponential replace
+\eqref{paramcarry:double-log}; a word representative is only
+congruent to a checkpoint and need not equal one.
+
+If a parameter congruence is retained to depth $d$, with
+$b+1\le d\le b+s$, and a terminal suffix of length $k$ supplies
+$Y\equiv F_k(V)\pmod{3^k}$, the existing lifting argument becomes
+\begin{equation}
+ X-Y\in3^k2^{d-b-s}\mathbb Z.
+ \label{paramcarry:grid}
+\end{equation}
+A common real interval of diameter $W$ therefore forces equality
+under
+\[
+ d-b+k\log_2 3>s+\log_2 W.
+\]
+Parameter coordinates preserve this precision cost.
+
+\subsection{Guarded formal interpolation inside a retained carry interval}
+\label{paramcarry:interpolation}
+
+Use the original-target barrier
+\[
+ T_0=L+6+b,\quad
+ U_i=\lfloor(L+i+2)\log_2 3\rfloor-T_0,\quad
+ \Gamma_n=\frac{3^{L+n+2}}{2^{T_0+s}}.
+\]
+For $r\ge4$ and $n\le3L-2$, the established first-crossing result
+identifies exact-source survival with $\Gamma_0>1$ and
+$S_i\le U_i$. Keep those inequalities for the formal completions
+considered here; in particular, assume $\Gamma_0>1$ throughout.
+
+Fix an actual prefix of length $p$ and total $t$, and a suffix
+of length $k$ and total $v$. Write $m=n-k$, $\sigma=s-v$.
+Assume $m>p$, $\sigma-t\ge m-p$, $\sigma\le U_m$, and feasibility
+of all fixed prefix and suffix checkpoints. The middle extrema are
+\[
+ S_i^-=t+i-p,\qquad
+ S_i^+=\min(U_i,\sigma-m+i)\quad(p<i<m),
+ \qquad S_m=\sigma.
+\]
+Their final offsets are denoted by $F_-$ and $F_+$.
+These extrema use the same coordinate monotonicity as the established
+fixed-total maximum.
+
+\begin{proposition}[Small-step formal completion]
+\label{paramcarry:small-step}
+For every $\tau\in[F_-,F_+]$, there is a formal completion preserving
+the fixed prefix, suffix, total, and every barrier, with
+\begin{equation}
+ 0\le F_n-\tau<\Gamma_n/6.
+ \label{paramcarry:near-offset}
+\end{equation}
+At $s=U_n$, this discrepancy is less than $1/3$.
+\end{proposition}
+
+\begin{proof}
+The lower sequence is feasible because
+$U_i\ge U_p+i-p\ge t+i-p$. Both sequences inside the minimum
+defining $S_i^+$ increase by at least one, and the fixed-total
+constraint gives its other upper bound.
+
+Starting at $S^+$, process $i=p+1,\ldots,m-1$ in increasing order.
+Decrease $S_i$ one unit at a time until it reaches $t+i-p$.
+Its predecessor is already at its minimum, so the preceding
+valuation remains positive; the following valuation only increases.
+The endpoint, suffix, and all upper barriers remain valid.
+This is a finite monotone path to $S^-$.
+
+One step decreases the final offset by
+\[
+ 3^{n-1-i}2^{S_i-1-s}
+ \le3^{n-1-i}2^{U_i-1-s}<\frac{\Gamma_n}{6}.
+\]
+The strict inequality uses
+$2^{U_i}<3^{L+i+2}/2^{T_0}$.
+Choose a path point equal to $\tau$, or the point immediately before
+the path first passes below it. Finally $s=U_n$ implies
+$1<\Gamma_n<2$.
+\end{proof}
+
+For a retained odd carry candidate $Y=Y_*+2J$, take
+$\tau=Y-3^nz/2^s$. Every completion in the proposition retains the
+initial source cylinder modulo $2^{t+1}$ and hence the parameter
+cylinder modulo $2^{b+t+1}$. It also retains the suffix residue
+modulo $3^k$. Every formal checkpoint is above the original $N$:
+its original cumulative coefficient exceeds one and its affine
+offset is nonnegative. A suffix reconstructed from $Y$ may separately
+be genuinely actual. The proposition does not identify its source
+with the formal middle endpoint.
+
+\paragraph{A fixed-objective residual control.}
+For $r=4$, take
+\[
+ L=163,\quad n=346,\quad b=1,\quad s=U_n=639,\quad J=71.
+\]
+Fix the actual prefix
+\[
+ (4,3,3,1,4,4,5,3,3,2,2,6,5,2,3,1),
+ \qquad p=16,\quad t=51,
+\]
+and the chronological suffix
+\[
+ (2,2,4,1,1,2,3,2,2),\qquad k=9,\quad v=19.
+\]
+This is a retained relaxed bridge in the independent prefix--suffix
+audit. Here $m=337$ and $\sigma=620$. After 134 unit decreases
+from the upper middle sequence, the path stops before decreasing
+$S_{19}=120$. Exact integer replay gives
+\[
+ \frac{27321}{10^6}<X-Y<\frac{27322}{10^6}.
+\]
+All formal original-target guards hold, the reconstructed suffix is
+actual above $N$, and its required prefix offset lies between the
+sharp fixed-prefix extrema. The full word agrees with the prescribed
+source through exactly 52 bits and with $u=2$ through exactly 53
+parameter bits, then fails the next bit. It is not an actual survivor:
+the genuine residual source descends at odd index 216.
+
+The exact driver also records six controls at the fixed objectives
+for $r=4,5$, including actual source prefixes longer than $L$ bits.
+Their complete words, integer gaps, and inverse classes are retained
+in the receipt. These examples and the interpolation proposition
+exclude a coarse real-closeness substitute for the complete source
+test. They leave exact arithmetic separation of the required middle
+numerator from the admissible ordered numerators as the remaining
+obligation. Small ordinary parameter height alone does not supply
+that separation.

@@ -1,0 +1,444 @@
+% Integration fragment only. No report file is modified by this component.
+% Dependencies: residual_carry_pruning and the exact source-cylinder theorem.
+\section{Slack occupation and the remaining prefix match}
+\label{slack:section}
+
+Retain the residual source, original target, and range of
+Section~\ref{carryprune:section}: $r\ge4$, $L=2\cdot3^r+1$,
+$N=2^L-1$, $T_0=L+6+b$, and $1\le n\le3L-2$.
+For a positive valuation word put
+\[
+ U_i=\lfloor(L+i+2)\kappa\rfloor-T_0,\qquad
+ D_i=U_i-S_i,\qquad \kappa=\log_2 3.
+\]
+The complete source congruence, $\Gamma_0>1$, and $D_i\ge0$
+are retained whenever a word is called an actual survivor. Formal
+barrier words satisfy only the indicated relaxed conditions.
+The statements below give additional necessary tests, not a proof
+that the remaining carry set is empty.
+
+\subsection{Exact occupation and its two regimes}
+\label{slack:occupation-section}
+
+Write
+\[
+ w_i=U_i-U_{i-1}\in\{1,2\},\quad
+ \theta_i=\{(L+i+2)\kappa\},\quad f_i=2^{-\theta_i},\quad
+ \eta=\Gamma_0^{-1}\in(0,1).
+\]
+
+\begin{lemma}[Slack motion and the offset]
+\label{slack:identity}
+One has
+\begin{equation}
+ D_i-D_{i-1}=w_i-a_i,\qquad
+ D_i\le D_{i-1}+w_i-1,\qquad
+ \Gamma_i=2^{D_i+\theta_i},
+ \label{slack:motion}
+\end{equation}
+and
+\begin{equation}
+ F_n=\frac{\Gamma_n}{3}
+ \left(\eta+\sum_{i=1}^{n-1}f_i2^{-D_i}\right).
+ \label{slack:offset}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first identities follow by subtraction. The term of the offset
+indexed by $i$ satisfies
+\[
+ 3^{n-1-i}2^{S_i-S_n}
+ =\frac{\Gamma_n}{3}\frac{2^{T_0+S_i}}{3^{L+i+2}}.
+\]
+The last factor is $\eta$ at $i=0$ and $f_i2^{-D_i}$ otherwise.
+\end{proof}
+
+Slack can rise by at most one, only where $w_i=2$, whereas it can
+fall much farther. This is a one-sided motion constraint, not a
+signed drift theorem. Every weight is exactly rational:
+$f_i=2^{\lfloor(L+i+2)\kappa\rfloor}/3^{L+i+2}$.
+
+For $n\ge2$ put
+\[
+ m=n-1,\quad Z=3F_n/\Gamma_n-\eta,\quad
+ A=\sum_{i=1}^{n-1}f_i,
+\]
+and, for an integer $h\ge0$, let
+\[
+ N_h=\#\{1\le i<n:D_i\le h\},\qquad
+ W_h=\sum_{D_i\le h}f_i.
+\]
+The level identity and single-level bounds are
+\begin{equation}
+ Z=\sum_{h\ge0}2^{-h-1}W_h,\qquad
+ 2^{-h}W_h\le Z\le2^{-h-1}A+(1-2^{-h-1})W_h.
+ \label{slack:weighted-occupation}
+\end{equation}
+The first formula sums
+$2^{-D_i}=\sum_{h\ge D_i}2^{-h-1}$; the second separates
+indices inside and outside the strip. Since $1/2<f_i<1$,
+\begin{equation}
+ \max\!\left\{0,
+ \left\lfloor\frac{Z-m2^{-h-1}}{1-2^{-h-1}}\right\rfloor+1\right\}
+ \le N_h\le\lceil2^{h+1}Z\rceil-1.
+ \label{slack:integer-occupation}
+\end{equation}
+The strict endpoints in this integer form retain the strict weight
+bounds.
+
+For a particular actual carry $F_n=\delta+2J$, $0<\delta<2$,
+\begin{equation}
+ N_h<\frac{3\,2^{h+2}(J+1)}{\Gamma_n}
+ <3\,2^{h+2}(J+1).
+ \label{slack:small-carry}
+\end{equation}
+There are at most $N_h+1$ excursions outside the strip. If any
+outside index exists, one excursion has length at least
+\begin{equation}
+ \left\lceil\frac{n-1-N_h}{N_h+1}\right\rceil.
+ \label{slack:excursion}
+\end{equation}
+Thus bounded carry gives long high-slack intervals. Conversely,
+$F_n\ge\Gamma_n n/12$ implies $Z>n/4-1$, and
+\eqref{slack:integer-occupation} at $h=3$ gives $N_3>n/5-1$.
+Neither conclusion by itself supplies descent. A large positive
+slack means a large coefficient relative to the original target,
+and a final downward jump is permitted by~\eqref{slack:motion}.
+
+\subsection{A sharp formal loss for off-barrier checkpoints}
+\label{slack:binary-section}
+
+At $s=U_n$, the terminal slack is zero and the fixed-total formal
+maximum is
+\[
+ M=\frac{\Gamma_n}{3}(\eta+A).
+\]
+If $q=\#\{1\le i<n:D_i>0\}$, then
+\begin{equation}
+ M-F_n=\frac{\Gamma_n}{3}
+ \sum_{i=1}^{n-1}f_i(1-2^{-D_i})
+ >\frac{\Gamma_n q}{12}\qquad(q>0).
+ \label{slack:deficit}
+\end{equation}
+Near-maximal offset therefore forces few off-barrier checkpoints.
+Between them the valuations equal the mechanical increments $w_i$.
+
+\begin{lemma}[Binary reduction of the formal optimization]
+\label{slack:binary}
+For a fixed set of positive-slack positions, the largest formal
+offset is attained with every positive interior slack equal to one.
+For such a binary profile $e_i$, its numerator loss is
+\begin{equation}
+ B_{\max}-B_n
+ =\sum_{i=1}^{n-1}e_i3^{n-1-i}2^{U_i-1},\qquad
+ e_i\le e_{i-1}+w_i-1,
+ \label{slack:binary-loss}
+\end{equation}
+with $e_0=\min(U_0,1)$ and $e_n=0$.
+\end{lemma}
+\begin{proof}
+Replace $D_i$ by $\min(D_i,1)$ at interior indices. The motion
+inequality is preserved because truncation is monotone and
+one-Lipschitz and $w_i-1\ge0$. At the left boundary, $D_0\ge1$
+allows either binary next value, exactly as $e_0=1$ does. All
+valuations remain positive. The set of positive positions stays
+fixed, while every cumulative sum increases or stays fixed.
+Subtract the corresponding numerator terms to obtain
+\eqref{slack:binary-loss}.
+\end{proof}
+
+The minimum loss for a prescribed positive-position count is
+therefore an exact two-state dynamic program with a count coordinate.
+If a source argument forces at least $Q$ such positions, the minimum
+for exactly $Q$ is a valid loss: retaining only the first $Q$
+positive positions preserves feasibility and reduces the loss.
+This optimization is sharp in the formal class; clipping does not
+preserve the complete source congruence.
+
+\subsection{A finite sparse-slack exclusion}
+\label{slack:sparse-section}
+
+\begin{theorem}[Few off-barrier checkpoints are impossible]
+\label{slack:sparse}
+Assume a complete-source actual survivor with $r\ge4$,
+$n\le3L-2$, and $s=U_n$. Let $Q\ge0$ be an integer. If some
+integer $m\ge1$ satisfies
+\begin{equation}
+ n\ge(Q+2)m+2Q+2,\qquad 3^m\ge2^{L+3Q+4},
+ \label{slack:sparse-budget}
+\end{equation}
+then more than $Q$ interior checkpoints have positive slack.
+\end{theorem}
+
+\begin{proof}
+Suppose there are at most $Q$. The first zero-slack checkpoint
+$p\ge1$ satisfies $p\le Q+1$. At it $\Gamma_p<2$, and the
+proved guarded offset bound gives
+\[
+ x:=y_p
+ =\Gamma_p(N+1)(1+c_r/3^{L+2})+F_p<3N.
+\]
+Indeed the first term is below $2(N+2)$, since
+$c_r(N+1)/3^{L+2}<1$, and
+$F_p<p/2+10/27<3L/2$. For $L\ge163$,
+$2N+4+3L/2<3N$.
+
+After $p$, slack starts at zero, rises by at most one, and is
+positive at at most $Q$ indices. It stays in $[0,Q]$. Set
+$K=2^{Q+1}$. Every subblock multiplier is strictly between
+$K^{-1}$ and $K$, and an offset over $j\ge1$ valuations is
+less than $Kj/3$.
+
+The mechanical word $(w_i)$ has at most $m+1$ length-$m$ factors:
+its first $m$ letters, as a function of the intercept, change only
+at the $m$ rotation cut points. A nonzero slack changes at most
+the two neighboring valuations, and at most $m+1$ starting
+positions of a length-$m$ factor touch those two positions.
+Thus the remaining actual word has at most
+\[
+ C=(Q+1)(m+1)
+\]
+length-$m$ factors. The first condition in
+\eqref{slack:sparse-budget} leaves at least $C+m$ valuations
+after $p$. Equal factors occur at $i<j\le C$. The word therefore
+agrees with the eventually periodic word having prefix length $i$
+and period length $j-i$ through $j+m$ valuations, also when the
+two occurrences overlap.
+
+Let $\sigma_t$ denote cumulative divisions from $p$, let
+$\beta_i$ be the prefix numerator, and let the period have total
+$v$ and numerator $C_V$. Its seed $Z_*/D_*$ has
+\[
+ D_*=3^i(2^v-3^{j-i}),\qquad
+ Z_*=2^{\sigma_i}C_V-\beta_i(2^v-3^{j-i}).
+\]
+The denominator is odd and nonzero. The bounded multipliers
+and offsets yield
+\begin{equation}
+ |D_*|<K^2 2^{\sigma_j},\qquad
+ |Z_*|<\frac{K^2j}{3}2^{\sigma_j}.
+ \label{slack:height}
+\end{equation}
+To see the constants, use
+$3^i<K2^{\sigma_i}$,
+$|2^v-3^{j-i}|<K2^v$,
+$C_V<(K(j-i)/3)2^v$, and
+$\beta_i\le(Ki/3)2^{\sigma_i}$; the last is equality at zero
+only when $i=0$.
+
+The matching valuation prefix includes its terminal odd bit, so
+$2^{\sigma_{j+m}+1}$ divides $xD_*-Z_*$. Also
+\[
+ 2^{\sigma_{j+m}-\sigma_j+1}>3^m2^{-Q}.
+\]
+If the integer difference were nonzero,
+\eqref{slack:height} would give
+\[
+ 3^m<2^{3Q+2}(x+j/3)<2^{L+3Q+4},
+\]
+using $x<3N$, $j\le n\le3L-2$, and $L<N$.
+This contradicts the second condition in
+\eqref{slack:sparse-budget}. The actual seed thus equals the
+eventually periodic seed. The two identified checkpoints repeat,
+giving a positive cycle above $N$ with at most $n$ odd steps.
+Start at the minimum state $y_{\min}\ge N$ of this cycle.
+Its positive affine offset forces a contracting full-cycle
+multiplier, so its first coefficient crossing has odd count
+$K'\le n\le3L-2$. Lemma~\ref{carryprune:budget} gives
+$\tau(K')<(2^{14}/3)(K')^{15}<N\le y_{\min}$.
+The crossing would descend strictly below the cycle minimum,
+a contradiction.
+\end{proof}
+
+\begin{corollary}[Two off-barrier checkpoints at the objective]
+\label{slack:two-defects}
+At $n=\lfloor17L/8\rfloor$, an actual surviving word with
+$s=U_n$ has at least two positive interior slacks. Consequently
+\begin{equation}
+ F_n<M-\Gamma_n/6,\qquad
+ J\le\left\lceil\frac{M-\Gamma_n/6-\delta}{2}\right\rceil-1.
+ \label{slack:carry-improvement}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take $Q=1$ and $m=\lceil(L+7)/\kappa\rceil$.
+The integer comparison $3^{12}>2^{19}$ gives $\kappa>19/12$,
+whence, for $L\ge163$,
+\[
+ 3m+4<\frac{36L+385}{19}<\lfloor17L/8\rfloor.
+\]
+Apply Theorem~\ref{slack:sparse} and then
+\eqref{slack:deficit}. The exact minimum in
+\eqref{slack:binary-loss} may replace the simpler loss
+$\Gamma_n/6$.
+\end{proof}
+
+The additional restriction is modest. At $r=4,5,6,7$, the simple
+cap changes the upper-window candidate counts from
+$79,231,376,1277$ to $79,231,376,1276$. These are integer
+window counts, not surviving actual words. The source trajectories
+at these finite indices already descend before the objective.
+The budget in~\eqref{slack:sparse-budget} does not force an
+unbounded defect count at this horizon.
+This is a uniform cap without an additional observed prefix. If
+the retained actual prefix already has two off-barrier positions,
+that information subsumes the count premise; the new cap need not
+improve the strongest prefix-conditioned maximum.
+
+The earlier finite rational-tail criterion requires $8L$ tail
+parity bits, whereas this critical prefix has fewer than $4L$
+asymptotically. The audited finite theorem of Paper~173 selects
+its horizon after its complexity constant and supplies no
+explicit window multiplier meeting this objective. The older
+constant-run bounds do not count off-barrier checkpoints.
+The present deduction refines the existing periodic-approximation
+argument by the bounded-slack height in~\eqref{slack:height};
+no general complexity theorem or literature-priority claim is
+intended.
+
+\subsection{Source-conditioned formal controls with small offset}
+\label{slack:spikes-section}
+
+Fix $2\le n\le3L-2$, $s=U_n$, and let $d=\lceil\log_2 n\rceil$.
+Retain $h\ge1$ source bits with
+\begin{equation}
+ h+d\le U_0.
+ \label{slack:source-budget}
+\end{equation}
+Let $p$ be the last fully visible actual odd checkpoint: $S_p<h$,
+and the next valuation is censored below by $h-S_p$. Retain that
+actual prefix, and set
+\begin{equation}
+ S_i=U_i-d\quad(p<i<n),\qquad S_n=U_n.
+ \label{slack:base-profile}
+\end{equation}
+The first new cumulative sum is at least $h$, the interior
+increments are $w_i$, and the final valuation is $w_n+d$.
+The known prefix also has slack at least $d$. Thus the word is
+positive and belongs to the prescribed source cylinder modulo
+$2^h$.
+
+Fix $k\ge1$ final valuations, require $p+k+1\le n$, and
+partition the middle into
+\[
+ M_0=\left\lfloor\frac{n-k-p-1}{3}\right\rfloor
+\]
+three-transition blocks, starting after checkpoint $p+1$ and
+ending before the suffix. Two consecutive $w_i$ cannot both be
+one, since $2\kappa>3$. Choose a position with $w_i=2$ among
+the first two of each block. Independently keep $D_i=d$ or
+raise it to $d+1$, with all other middle slacks at $d$.
+The spike changes that valuation to one and adds one to the next
+valuation, resetting the slack by the end of the block.
+
+\begin{proposition}[A large low-offset formal family]
+\label{slack:spike-family}
+This construction gives $2^{M_0}$ distinct positive formal
+words with the same total $U_n$, the retained source cylinder,
+the same final $k$ valuations, and every formal original-target
+height guard. Their offsets obey
+\begin{equation}
+ 0<F_n<\frac{\Gamma_n}{3}
+ \left(1+\frac{n-1}{2^d}\right)
+ <\frac{2\Gamma_n}{3}<\frac43<2.
+ \label{slack:small-formal-offset}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The construction preserves the motion constraints, positivity,
+and the censored next valuation. Every interior slack is at least
+$d$. Apply~\eqref{slack:offset}, $\eta<1$, and
+$1<\Gamma_n<2$. No spike or reset reaches the fixed suffix.
+\end{proof}
+
+Condition~\eqref{slack:source-budget} can retain linearly many
+source bits. On the infinite subfamily $r\equiv2\pmod4$,
+one has $b=0$, as $3^{L+2}+13\equiv64\pmod{128}$.
+Hence $U_0=(\kappa-1)L+O(1)$ there.
+These words are not asserted to satisfy the complete source
+congruence or $F_n=\delta$. Their offset band need not even
+contain the exact permitted phase at every parameter. If one
+were actual, its carry would have to be zero. They are controls
+on the displayed relaxed tests, not counterexamples to descent.
+
+Choose the spike decisions from a linear binary de Bruijn word of
+order $t$ when $2^t+t-1$ blocks are available. Its different
+$t$-bit factors give $2^t$ distinct slack factors of length $3t$
+at block boundaries. The mechanical factors have at most $3t+1$
+types. At each starting boundary the slack is $d$, and a mechanical
+factor together with a valuation factor determines the slack factor
+by~\eqref{slack:motion}. Therefore the number of distinct
+length-$3t$ valuation factors is at least
+\begin{equation}
+ \frac{2^t}{3t+1}.
+ \label{slack:complexity-control}
+\end{equation}
+At both ends of such a block the slack equals $d$, so its division
+total is one of $\lfloor3t\kappa\rfloor$ and
+$\lceil3t\kappa\rceil$. Reserving one further middle block,
+its first $\lceil3t\kappa\rceil+1$ parity bits identify all
+$3t$ valuations and the terminal odd bit. The same lower bound
+therefore holds for parity factors of that common length.
+Small offset and the listed relaxed source conditions do not force
+a bounded linear factor-complexity estimate.
+
+\subsection{Every fixed coprime endpoint modulus is saturated}
+\label{slack:moduli-section}
+
+At a spike position, changing $S_i$ to $S_i-1$ changes the
+numerator by
+\begin{equation}
+ -g_i=-3^{n-1-i}2^{S_i-1}.
+ \label{slack:toggle}
+\end{equation}
+In this construction $2^h3^k\mid g_i$, whereas $g_i$ is a
+unit modulo every integer $M$ coprime to six.
+
+\begin{lemma}[Fixed-modulus saturation in the formal family]
+\label{slack:saturation}
+Let $M\ge1$ be an integer. If $\gcd(M,6)=1$ and at least $M-1$ independent spike positions
+are available, the family in Proposition~\ref{slack:spike-family}
+attains every residue of $B_n$ modulo $M$. The same is true of
+$F_n$ and its formal affine endpoint. The source cylinder, the
+fixed suffix and its ternary endpoint residue, and the small-offset
+band remain unchanged.
+\end{lemma}
+\begin{proof}
+The case $M=1$ is immediate. Adding one toggle replaces the attainable subset $A$ of
+$\mathbb Z/M\mathbb Z$ by $A\cup(A-g_i)$. A nonempty proper
+subset cannot be invariant under translation by the unit $g_i$,
+which generates the cyclic group. Its size therefore grows by at
+least one until full. After $M-1$ toggles every residue occurs.
+The other assertions follow from~\eqref{slack:toggle} and the
+invertibility of the fixed denominator $2^s$ modulo $M$.
+\end{proof}
+
+A fixed finite list of such moduli is handled by its least common
+multiple. This conclusion concerns additive numerator or endpoint
+congruences in the constructed formal class. It does not cover
+arbitrary intermediate-state constraints, a growing modulus beyond
+the available spike count, the full dyadic selector, or the exact
+carry lattice. It is not a general impossibility theorem for sieves.
+
+\subsection{What helps the prefix-match problem}
+\label{slack:scope}
+
+The occupation tests, one-sided slack transitions, and sharp binary
+loss retain ordered necessary information for a branch whose carry
+and prefix or suffix have already been specified. The sparse-slack
+theorem is an additional prune near the very top of the critical
+window, with a small demonstrated numerical effect.
+
+The low-carry side remains substantial. Exact residual controls at
+$r=4,5,6$ have surviving zero-carry prefixes at odd depths
+$215,660,2241$, respectively, followed by odd descent on the next
+step. At $r=5$, none of the $659$ interior checkpoints has zero
+slack, and only two have slack at most three; one excursion above
+that strip has length $619$. These finite controls do not concern
+survival to the longer objective.
+
+The missing statement must exclude the prescribed source's realization
+of a path whose weighted occupation equals
+$3(\delta+2J)/\Gamma_n-\eta$ and whose endpoint is reconstructed
+from the suffix. Neither the occupation identity nor the constructed
+formal controls prove that discrete full-source membership is absent.

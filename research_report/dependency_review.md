@@ -681,3 +681,16 @@ and search bounds, finite-phase verification, multiplier-band exit, and
 complete-tail classifications. The next-steps section now treats the
 finite phase tool as established, and retains the universal coverage
 and parameterized closure obligations as open.
+
+
+## Residual branch reconciliation
+
+The new discrete residual chapter depends on the existing exact source filter,
+coefficient-barrier equivalence, and source-cylinder description. Its sharp
+extrema and bounded-suffix frontier have complete elementary proofs; they add
+no imported deep theorem. The sparse-slack appendix refines the existing finite
+periodic-approximation method using bounded multiplier heights, then uses the
+existing first-crossing threshold at a cycle minimum. Parameter inversion
+implements the already proved checkpoint isometry. The final proof program
+keeps exact middle-source attainability open; no ensemble, formal-completion,
+or bounded-depth search conclusion is promoted to actual residual descent.

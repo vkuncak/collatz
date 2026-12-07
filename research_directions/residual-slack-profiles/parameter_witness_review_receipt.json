@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "witness_count": 7,
+  "scope": "Independent exact replay of stored witnesses, including formal and actual guards, inverse-class forward verification, precision, and suffix/prefix intervals. No sibling file was changed.",
+  "reviewed_sha256": {
+    "PARAMETER_CYLINDERS_AND_CARRY_PRECISION.md": "e0fb978a55e968a4ca55e1ce5eecef99cdcd62d8c600986141b1d86756ed408d",
+    "verify_parameter_cylinders.py": "56bb78cf9730e06d0631007ebf1d2fc8fb6a541f996f554b3ca2b4774205a82d",
+    "receipt.json": "9e7696fa37c729b185529f0add11af4f4a41a685a2122cd6a23f9904220fb22d"
+  },
+  "reviewer_sha256": "32617af196c6c3e6ccd1fd1c63c0f3e099c37ec4478ad1a871eb189779ede360",
+  "witnesses": [
+    {
+      "name": "r4_h16_short_suffix",
+      "r": 4,
+      "p": 6,
+      "chosen_J": 76,
+      "source_bits_matched_exactly": 20,
+      "parameter_bits_matched_exactly": 21,
+      "gap_millionths_lower": 27527,
+      "gap_millionths_upper": 27528
+    },
+    {
+      "name": "r4_h64_short_suffix",
+      "r": 4,
+      "p": 25,
+      "chosen_J": 71,
+      "source_bits_matched_exactly": 66,
+      "parameter_bits_matched_exactly": 67,
+      "gap_millionths_lower": 83272,
+      "gap_millionths_upper": 83273
+    },
+    {
+      "name": "r4_h163_short_suffix",
+      "r": 4,
+      "p": 76,
+      "chosen_J": 59,
+      "source_bits_matched_exactly": 166,
+      "parameter_bits_matched_exactly": 167,
+      "gap_millionths_lower": 41003,
+      "gap_millionths_upper": 41004
+    },
+    {
+      "name": "r5_h16_short_suffix",
+      "r": 5,
+      "p": 8,
+      "chosen_J": 224,
+      "source_bits_matched_exactly": 17,
+      "parameter_bits_matched_exactly": 18,
+      "gap_millionths_lower": 51416,
+      "gap_millionths_upper": 51417
+    },
+    {
+      "name": "r5_h64_short_suffix",
+      "r": 5,
+      "p": 31,
+      "chosen_J": 221,
+      "source_bits_matched_exactly": 65,
+      "parameter_bits_matched_exactly": 66,
+      "gap_millionths_lower": 69556,
+      "gap_millionths_upper": 69557
+    },
+    {
+      "name": "r5_h487_short_suffix",
+      "r": 5,
+      "p": 253,
+      "chosen_J": 169,
+      "source_bits_matched_exactly": 488,
+      "parameter_bits_matched_exactly": 489,
+      "gap_millionths_lower": 50756,
+      "gap_millionths_upper": 50757
+    },
+    {
+      "name": "r4_J71_depth9_cross_branch",
+      "r": 4,
+      "p": 16,
+      "chosen_J": 71,
+      "source_bits_matched_exactly": 52,
+      "parameter_bits_matched_exactly": 53,
+      "gap_millionths_lower": 27321,
+      "gap_millionths_upper": 27322
+    }
+  ]
+}

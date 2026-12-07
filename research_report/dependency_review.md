@@ -1,3 +1,29 @@
+# Dependency review: tree approximation and staged research plan
+
+Date: 7 December 2026. Base: main after merged PRs #18 and #19.
+Supporting source commit: `3edee9d6dfe9a41ba414c170f4922c874183953c`.
+
+| Interface | Dependencies and scope |
+|---|---|
+| Least compatible index and stabilization | Classical parity conjugacy and the exact image of G; boundedness is an equivalent coverage obligation, not an established uniform bound. |
+| Three anchors and finite-hit certificate | Index minimality, affine prefix arithmetic, and the existing exact integer-output depth theorem. Complete odd precision is S_n+1. |
+| Minimal reconstruction height | Finite height balls and the cleared cross-determinant inequality; source and parity-code reconstruction have distinct conclusions. |
+| Euclidean reconstruction | Wang--Guy--Davenport's published existence-conditional algorithm under strict height and denominator bounds. |
+| Asymptotic index calibration | Applegate--Lagarias's historical computer-assisted inverse-tree upper bound at root 4, then the existing exact depth decomposition and a geometric sum. |
+| Interior-band milestone | Existing bounded-suffix bulk theorem and exact middle spectrum; a future target, not a proved exclusion. |
+| Loss scale | Existing sharp-upper loss formula and barrier definition; each coordinate contributes less than Gamma/3 while feasibility persists. |
+| Two subsequent investigations | Distinct-completion arithmetic and source-specific middle-block exclusion share a benchmark, then require an explicit transfer. Fixed/growing dictionaries and the original target remain separate. |
+
+This documentation branch depends directly on main, with no unmerged sibling
+branch. The eight supporting component files are frozen; all 618 previous
+research-source hashes and all earlier labelled mathematical statements are
+preserved. The existing deep unit theorem is not applied to the negative
+centers associated with positive tree anchors. Reconstructing a known integer,
+full forward replay, and an unchanged rational approximant are not counted as
+independent progress toward the remaining source-specific gap.
+
+---
+
 # Chronological continuation: dependency review
 
 Date: 7 December 2026. Branch: research/chronological-approximants.

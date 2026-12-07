@@ -242,8 +242,29 @@ Integer outputs are sparse among indices; that remains compatible
 with every positive integer occurring at some sufficiently large index.
 No theorem here supplies such an index for an arbitrary requested
 integer.
+
+\paragraph{A published asymptotic benchmark.}
+The inverse-tree count $n_k(a)=\#\{n\in\mathbb Z:\C^k(n)=a\}$ of
+\citet[Theorem~1.1]{applegatelagarias1995tree} satisfies
+$n_k(4)=O(1.359^k)$. This is a consequence of their published
+computer-assisted tree bounds; it is not a new tree-counting theorem.
+Here $F_k(4)=n_k(4)$, and each positive integer first-hit path of length $h\ge2$
+reaches four exactly two steps before one. With
+$K=\lceil\log_2 B\rceil$, for $B\ge4$ this gives
+\[
+ I(B)\le2+\sum_{k=0}^{K-2}F_k(4)
+       =O\!\left(B^{\log_2(1.359)}\right).
+\]
+Indeed the finite geometric sum is $O(1.359^K)$, and
+$K<\log_2B+1$. Thus an exhaustive cutoff $b\le cX^\alpha$
+cannot cover every positive integer through $X$ for all sufficiently
+large $X$ if $\alpha<1/\log_2(1.359)\approx2.260$.
+The preceding explicit $3B^\delta$ bound retains its independent
+finite certificate. The literature consequence has an unspecified
+asymptotic constant and gives no obstruction to targeted inversion.
 \source{collatz_ordinal/coverage_continuation/generator/NOTE.md}
 \source{collatz_ordinal/coverage_continuation/generator/residue_certificate.json}
+\source{research_directions/tree-approximation-plan/LITERATURE.md}
 
 \subsection{An independently terminating denominator-clearing stage}
 
@@ -369,3 +390,5 @@ Proposition~\ref{bgdyadic:orbit-rationality}.  Such a statement would
 still allow a nontrivial integer cycle.
 The denominator-three target selects the required basin.
 \source{collatz_ordinal/rational_bridge/conjugacy/NOTE.md}
+
+\input{sections/tree_approximation}

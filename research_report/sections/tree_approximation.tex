@@ -1,0 +1,186 @@
+\subsection{Finite tree approximants and what their positions measure}
+\label{treeapprox:section}
+
+The inverse tree suggests an analogue of convergents: complete a known
+parity prefix by a certified path to one, and compare the resulting
+rational source with the prescribed integer. This construction is
+available before that integer is known to terminate. Its index cost,
+ordinary rational height, and dyadic precision are different quantities.
+The definitions below organize consequences of the classical conjugacy;
+they do not supply a new coverage theorem.
+
+For $N\in\Pos$ and $k\ge0$, use the unrestricted shortcut map and put
+\[
+ P_k(N)=\sum_{j<k}(\C^j(N)\bmod2)2^j,
+ \qquad s_k=\sum_{j<k}(\C^j(N)\bmod2).
+\]
+Thus $P_k$ is the integer encoding of the first $k$ chronological bits,
+not a real binary fraction. Define the \emph{least compatible index}
+and its \emph{tree approximant} by
+\begin{equation}
+ b_k(N)=\min\{b\in\mathcal B:b\equiv-3P_k(N)\pmod{2^k}\},
+ \qquad g_k(N)=G(b_k(N)).
+ \label{treeapprox:definition}
+\end{equation}
+The minimum exists, since successive representatives of a residue
+class modulo $2^k$ cannot all be divisible by three.
+
+\begin{proposition}[Approximation and the exact stabilization obligation]
+\label{treeapprox:stabilization}
+The positive integers $b_k(N)$ are nondecreasing, and
+$g_k(N)\equiv N\pmod{2^k}$. Each $g_k(N)$ has a certified rational
+trajectory to one. Moreover
+\[
+ \sup_k b_k(N)<\infty
+ \quad\Longleftrightarrow\quad
+ \C^t(N)=1\text{ for some }t.
+\]
+When these conditions hold, $b_k(N)$ eventually equals $-3Q(N)$
+and $g_k(N)$ eventually equals $N$.
+\end{proposition}
+\begin{proof}
+The admissible index sets are nested. By
+\eqref{rat:classical-generator}, $Q(g_k)=-b_k/3\equiv Q(N)\pmod{2^k}$;
+the isometry in Theorem~\ref{bgdyadic:conjugacy} gives the source
+congruence. Soundness follows from Theorem~\ref{rat:total}.
+If $N=G(b)$, this same $b$ is admissible at every precision, so
+$b_k\le b$. Conversely, a bounded nondecreasing integer sequence
+stabilizes, say at $b$. Agreement at every precision forces
+$Q(N)=-b/3$, whence $N=G(b)$ and Theorem~\ref{rat:coverage} applies.
+Injectivity gives the eventual value in the terminating case.
+\end{proof}
+
+This is best approximation only with respect to the chosen generator
+index. No minimal-height or real best-approximation property follows.
+In fact the terminal values of these approximants are particularly
+simple.
+
+\begin{proposition}[Only three terminal anchors]
+\label{treeapprox:anchors}
+Let $z_k=\C^k(N)$ and let $\beta_k$ be the affine offset of its
+length-$k$ prefix. Then
+\begin{align}
+ \eta_k&=\min\{\eta\in\{1,2,4\}:\eta>3P_k/2^k\},
+ &b_k&=2^k\eta_k-3P_k,\label{treeapprox:anchor-index}\\
+ \C^k(g_k)&=\eta_k,
+ &g_k&=\frac{2^k\eta_k-\beta_k}{3^{s_k}}.
+ \label{treeapprox:anchor-source}
+\end{align}
+If $g_k\ne N$, its reduced denominator and exact source precision are
+\begin{equation}
+ \operatorname{den}(g_k)=3^{\max\{s_k-v_3(\eta_k-z_k),0\}},
+ \qquad v_2(g_k-N)=k+v_2(\eta_k-z_k).
+ \label{treeapprox:denominator-precision}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Every admissible index is $b=2^k\eta-3P_k$, with $\eta$ an integer
+strictly larger than $3P_k/2^k$ and not divisible by three. Since
+$0\le P_k<2^k$, the least such $\eta$ belongs to $\{1,2,4\}$.
+Shifting $Q(g_k)=-b_k/3$ through its first $k$ bits leaves
+$-\eta_k/3$. These are exactly the codes of $1,2,4$, respectively.
+Conjugacy and affine inversion prove~\eqref{treeapprox:anchor-source}.
+Subtracting the actual identity $2^kz_k=3^{s_k}N+\beta_k$ gives
+\[
+ g_k-N=\frac{2^k(\eta_k-z_k)}{3^{s_k}}.
+\]
+The powers of two and three are coprime, which proves both claims.
+\end{proof}
+
+For the next actual bit $\epsilon=\C^k(N)\bmod2$, the complete update
+table is
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\eta_k$ & $\epsilon$ & $\eta_{k+1}$ & $(b_{k+1}-b_k)/2^k$\\
+\midrule
+1&0&1&1\\
+1&1&2&0\\
+2&0&1&0\\
+2&1&4&3\\
+4&0&2&0\\
+4&1&4&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+It follows by substituting $P_{k+1}=P_k+\epsilon2^k$ into
+\eqref{treeapprox:anchor-index}. In particular, an index jump may be
+$3\cdot2^k$, not just $2^k$. The three-state description selects a
+terminal anchor; it does not predict the next actual parity bit.
+For $N=3$ one obtains
+\[
+\begin{array}{c|rrrrrr}
+k&0&1&2&3&4&5\\\hline
+b_k&1&1&7&7&7&23\\
+g_k&1&1&11/9&11/9&11/9&3.
+\end{array}
+\]
+The error $3-11/9=16/9$ explains agreement through four bits.
+
+\begin{corollary}[What an integral tree approximant certifies]
+\label{treeapprox:finite-hit}
+If $g_k(N)$ is an integer, it lies in $[1,2^k]$ and reaches one
+in at most $k$ shortcut steps. For every positive integer $N$,
+\[
+ g_k(N)=N\quad\Longleftrightarrow\quad
+ N\text{ reaches one in at most }k\text{ steps}.
+\]
+If $N\le2^k$, these are also equivalent to $g_k(N)\in\mathbb Z$.
+\end{corollary}
+\begin{proof}
+The least positive representative in the index residue class is at
+most $2^k$; if divisible by three, adding $2^k$ makes it admissible.
+Thus $b_k<2^{k+1}$. Every integral $G(b)$ is positive, since
+nonpositive integer orbits cannot reach one. If $g_k$ were integral
+and $b_k>2^k$, its first-hit depth would be $k+1$, by
+Section~\ref{rat:levels-section}. Theorem~\ref{rat:exact-depth} then
+gives $b_k\equiv2^{k+1}\pmod3$, so $b_k-2^k$ is a smaller positive
+admissible index in the same residue class, a contradiction.
+Consequently its depth is at most $k$. Each positive shortcut step
+is at least half its input, giving $g_k\le2^k$.
+Conversely, a source reaching one by time $k$ has canonical index
+at most $2^k$, which is already the least positive representative
+in its compatible residue class. Finally two integers in $[1,2^k]$
+that agree modulo $2^k$ are equal.
+\end{proof}
+
+Thus complete denominator cancellation, once $2^k\ge N$, is an
+exact detection of an orbit hit. It is not an independently weaker
+termination criterion. Before that threshold, an integral approximant
+can be a different smaller integer following the same prefix to a
+different endpoint; this alone is not a merger certificate.
+
+For a known terminating positive integer, the canonical index
+$b(N)=-3Q(N)$ measures tree depth exactly:
+its first-hit time is $h(b(N))=\lceil\log_2 b(N)\rceil$, by
+Section~\ref{rat:levels-section}.
+Its decreasing forward index is defined on the already certified basin.
+In contrast, every finite $b_k(N)$ above is computable without assuming
+termination. Root-to-node common prefixes describe shared \emph{final}
+forward paths; common initial forward parity prefixes measure the
+two-adic distance, by Theorem~\ref{bgdyadic:conjugacy}.
+Neither notion supplies an upper stopping-time bound in terms of $N$.
+
+\paragraph{Complete odd-checkpoint precision.}
+For an odd source $z$, after $n$ actual odd transitions with total
+$S_n$ and numerator $B_n$, retain the terminal oddness bit by taking
+$k=S_n+1$. The last bit is one, so $\eta_k\in\{2,4\}$. At the
+odd checkpoint this gives the two terminal anchors
+$\xi_n=(2\eta_k-1)/3\in\{1,7/3\}$ and
+\[
+ g_{S_n+1}(z)=\frac{2^{S_n}\xi_n-B_n}{3^n}.
+\]
+The $7/3$ choice has reduced denominator exactly $3^{n+1}$.
+In the completion convention $\widehat x=-R_n(c)$ these anchors
+correspond to $c=-1,-7/3$. They do not satisfy the positive-center
+hypotheses of Section~\ref{phaseunits:section}; transferring its
+unit-equation conclusion would require a separate analysis.
+
+The research use of~\eqref{treeapprox:definition} is therefore a
+calibrated family of rational completions with explicit integrality
+cost. Proving its boundedness for every positive input would already
+prove Collatz. Section~\ref{bgapprox:reconstruction} distinguishes this
+restricted index profile from ordinary rational reconstruction, and
+Section~\ref{limits:subsequent-plan} states the additional arithmetic
+estimate sought next.
+\source{research_directions/tree-approximation-plan/TREE_APPROXIMATION.md}

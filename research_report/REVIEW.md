@@ -1,3 +1,40 @@
+# Review: tree approximation and the subsequent proof plan
+
+Date: 7 December 2026. Branch: `docs/approximation-research-plan`.
+Base: merged main at `b9315c1901743ca78f9b036f2690071509a0a28c`.
+Supporting source commit: `3edee9d6dfe9a41ba414c170f4922c874183953c`.
+
+The revision adds short proofs for least compatible indices, their three
+terminal anchors, exact denominator/precision accounting, finite-hit
+certification, and minimal rational reconstruction height. It distinguishes
+source rationality, address rationality, and the denominator-three coverage
+criterion. The new background cites the primary Wang--Guy--Davenport paper
+and records an attributed consequence of the Applegate--Lagarias inverse-tree
+bound, while retaining the report's explicit finite-certified bound.
+
+Three independent assistant reviews and the root review checked the algebra,
+complete odd-source precision, center signs and dictionary hypotheses,
+reconstruction conditions, literature scope, and the interior-band target.
+Review corrections clarified index depth versus first-hit time, integer versus
+rational paths, and the normalized source versus the original descent target.
+The exact production driver passed 55,156 overlapping finite assertions; its
+scope and exclusions are recorded alongside it. The imported tree computation
+and the historical Lean suites were not replayed.
+
+The final main subsection gives a staged plan, with separate approximation
+and interior block investigations, an explicit growing-family milestone,
+and continuation/stop criteria. All future research tasks are labelled as
+proposed. The loss-scale observation limits an upper-headroom method while
+leaving early infeasibility and discrete arithmetic exclusions available.
+No new global stopping-time, residual-descent, best-approximation, or universal
+coverage theorem is claimed. This is ordinary assistant mathematical review,
+not external peer review or formal verification.
+
+The final build, preservation audit, and actual rendered-page inspections are
+recorded in `report_validation.json`.
+
+---
+
 # Review: chronological approximants and shifted-state primes
 
 Date: 7 December 2026. Branch: research/chronological-approximants.

@@ -1,181 +1,81 @@
 {
   "schema_version": 15,
   "status": "passed",
-  "validated_at_utc": "2026-12-07T19:11:23.242127+00:00",
+  "validated_at_utc": "2026-12-07T21:44:32.332471+00:00",
   "client_review_date": "2026-12-07",
-  "branch_base": "10c8ff69607a6fd6bc0a8ee05b73a4d216cbac07",
-  "manuscript_baseline": "10c8ff69607a6fd6bc0a8ee05b73a4d216cbac07",
-  "research_snapshot": "b90f53d004034a8230f8d911063778c5db43605c",
-  "revision_scope": "Exact source-conditioned short exclusions of one retained high carry and a limited coprime-modulus saturation theorem in a different formal interval. Uniform residual descent and interior carry exclusion remain open.",
+  "branch_base": "b9315c1901743ca78f9b036f2690071509a0a28c",
+  "manuscript_baseline": "b9315c1901743ca78f9b036f2690071509a0a28c",
+  "research_snapshot": "3edee9d6dfe9a41ba414c170f4922c874183953c",
+  "revision_scope": "Expository interfaces and a staged subsequent-steps plan. New elementary tree/reconstruction identities and a literature-derived counting calibration; no remaining uniform descent or coverage gap closed.",
   "previous_validation_record": {
-    "report_commit": "10c8ff69607a6fd6bc0a8ee05b73a4d216cbac07",
+    "report_commit": "b9315c1901743ca78f9b036f2690071509a0a28c",
     "path": "research_report/report_validation.json",
     "historical_research_and_Lean_suites_replayed_this_revision": false
   },
   "build": {
     "command": "bash research_report/build.sh",
     "compiler": "Tectonic",
-    "pages": 290,
-    "pdf_bytes": 1568110,
-    "pdf_sha256": "55d0f77a91d44995855f51caf7f866718743e2f4ef65ace28b2302e8ef00e155",
+    "pages": 298,
+    "pdf_bytes": 1603856,
+    "pdf_sha256": "f0300f94eb249e0ac299e0a74c9884e3f1df2b4788daeb5e4e9f3c4330032487",
     "log_warnings": [],
     "pdf": "collatz_ordinal_report.pdf",
     "section_and_theorem_locations": {
-      "limits:interval": {
-        "number": "3.2",
-        "page": "14"
+      "treeapprox:section": {
+        "number": "5.5",
+        "page": "27"
       },
-      "limits:minimum": {
-        "number": "3.3",
-        "page": "15"
+      "treeapprox:definition": {
+        "number": "5.9",
+        "page": "27"
       },
-      "blockcert:section": {
-        "number": "25.7",
-        "page": "143"
+      "treeapprox:stabilization": {
+        "number": "5.7",
+        "page": "27"
       },
-      "blockcert:loss": {
-        "number": "25.6",
-        "page": "143"
+      "treeapprox:anchors": {
+        "number": "5.8",
+        "page": "27"
       },
-      "blockcert:loss-sum": {
-        "number": "25.9",
-        "page": "143"
+      "treeapprox:anchor-index": {
+        "number": "5.10",
+        "page": "28"
       },
-      "blockcert:headroom": {
-        "number": "25.10",
-        "page": "143"
+      "treeapprox:anchor-source": {
+        "number": "5.11",
+        "page": "28"
       },
-      "blockcert:center-loss": {
-        "number": "25.11",
-        "page": "144"
+      "treeapprox:denominator-precision": {
+        "number": "5.12",
+        "page": "28"
       },
-      "phaseunits:section": {
-        "number": "29",
-        "page": "167"
+      "treeapprox:finite-hit": {
+        "number": "5.9",
+        "page": "28"
       },
-      "phaseunits:equation": {
-        "number": "29.1",
-        "page": "168"
+      "bgapprox:reconstruction": {
+        "number": "9.2",
+        "page": "50"
       },
-      "phaseunits:defect": {
-        "number": "29.2",
-        "page": "168"
+      "bgapprox:reconstruction-height": {
+        "number": "9.2",
+        "page": "50"
       },
-      "phaseunits:completion": {
-        "number": "29.3",
-        "page": "168"
+      "limits:subsequent-plan": {
+        "number": "30.10",
+        "page": "183"
       },
-      "phaseunits:finite": {
-        "number": "29.1",
-        "page": "168"
-      },
-      "phaseunits:exception-count": {
-        "number": "29.4",
-        "page": "168"
-      },
-      "phaseunits:graph": {
-        "number": "29.5",
-        "page": "168"
-      },
-      "phaseunits:zero-budget": {
-        "number": "29.2",
-        "page": "169"
-      },
-      "phaseunits:escape": {
-        "number": "29.3",
-        "page": "169"
-      },
-      "phaseunits:height-budget": {
-        "number": "29.4",
-        "page": "169"
-      },
-      "phaseunits:real-budget": {
-        "number": "29.6",
-        "page": "169"
-      },
-      "phaseunits:integer-budget": {
-        "number": "29.7",
-        "page": "169"
-      },
-      "phaseunits:finite-prefix": {
-        "number": "29.5",
-        "page": "170"
-      },
-      "phaseunits:escape-count": {
-        "number": "29.8",
-        "page": "170"
-      },
-      "phaseunits:reset-source": {
-        "number": "29.9",
-        "page": "170"
-      },
-      "limits:section": {
-        "number": "30",
-        "page": "171"
-      },
-      "limits:balance-target": {
-        "number": "30.1",
-        "page": "172"
-      },
-      "limits:excess-target": {
-        "number": "30.2",
-        "page": "172"
-      },
-      "limits:signed-defects": {
-        "number": "30.3",
-        "page": "172"
-      },
-      "limits:signed-target": {
-        "number": "30.4",
-        "page": "172"
-      },
-      "limits:crossing-target": {
-        "number": "30.5",
-        "page": "173"
-      },
-      "limits:candidate-reduction": {
-        "number": "30.7",
-        "page": "176"
-      },
-      "limits:orbit-code-program": {
+      "limits:interior-milestone": {
         "number": "30.8",
-        "page": "177"
-      },
-      "limits:residual-reconciliation": {
-        "number": "30.9",
-        "page": "178"
-      },
-      "blockmod:section": {
-        "number": "U",
-        "page": "283"
-      },
-      "blockmod:commutator": {
-        "number": "U.1",
-        "page": "283"
-      },
-      "blockmod:increment": {
-        "number": "U.2",
-        "page": "284"
-      },
-      "blockmod:subset-growth": {
-        "number": "U.1",
-        "page": "284"
-      },
-      "blockmod:saturation": {
-        "number": "U.2",
-        "page": "284"
-      },
-      "blockmod:diameter": {
-        "number": "U.3",
-        "page": "284"
+        "page": "185"
       }
     }
   },
   "references": {
-    "current_labels": 884,
-    "explicit_label_references": 869,
-    "bibliography_entries": 56,
-    "cited_bibliography_entries": 56,
+    "current_labels": 897,
+    "explicit_label_references": 906,
+    "bibliography_entries": 58,
+    "cited_bibliography_entries": 58,
     "duplicate_labels": [],
     "unresolved_label_references": [],
     "unresolved_bibliography_keys": [],
@@ -183,165 +83,142 @@
   },
   "source_integrity": {
     "command": "python research_report/check_sources.py",
-    "source_hashes_verified": 618,
-    "earlier_listed_source_hashes_preserved": 607,
-    "snapshot_hashes_verified": 618,
-    "cited_source_paths": 248,
-    "new_component_artifact_hashes_verified": 10,
-    "compiled_repository_source_links_pinned": 356,
-    "compiled_unique_source_links_pinned": 248,
+    "source_hashes_verified": 626,
+    "earlier_listed_source_hashes_preserved": 618,
+    "snapshot_hashes_verified": 626,
+    "cited_source_paths": 251,
+    "new_component_artifact_hashes_verified": 7,
+    "compiled_repository_source_links_pinned": 360,
+    "compiled_unique_source_links_pinned": 251,
     "each_source_compared_with_git_snapshot": true,
-    "artifact_manifest_sha256": "d9568f4ec6cb33b454c67bbd57d30b0c89ba2b47cf769cfc25c6c80d4e727c51"
+    "artifact_manifest_sha256": "31e7111f346e56a525e1b61d947681eeed5a81b3a1f510571b6ffe5dc13fe2c0"
   },
   "proof_preservation": {
     "all_earlier_frozen_research_artifacts_unchanged": true,
-    "earlier_result_labels_preserved": 873,
-    "earlier_labeled_statement_blocks": 247,
-    "earlier_labeled_statement_blocks_unchanged": 247,
-    "current_labeled_statement_blocks": 250,
+    "earlier_result_labels_preserved": 884,
+    "earlier_labeled_statement_blocks": 250,
+    "earlier_labeled_statement_blocks_unchanged": 250,
+    "current_labeled_statement_blocks": 254,
     "missing_old_labels": [],
     "changed_old_statements": []
   },
   "component_validation": {
-    "separated_blocks_receipt.json": {
-      "driver": "verify_separated_blocks.py",
-      "driver_sha256": "0a3aaff0bde590fd56e5c1ec64d377619395603779625d73e9f0e387c3ca42ff",
-      "sha256": "23eecfc45f1a657da5d8fcad391920257f81b307115f88471f7620227375d075",
-      "total_checks": 31744,
-      "scope": "Finite exact controls of short carry certificates, extremal loss/center identities, block commutators, and fixed-modulus saturation in a narrow but non-J71-near formal interval. No uniform Collatz or infinite-orbit conclusion.",
+    "interface_checks.json": {
+      "sha256": "d87ef51b74c13c3af2403aab5835fccf74cfead3baef34a163543fed4b28bf2a",
+      "driver": "verify_interfaces.py",
+      "driver_sha256": "40784a1cd28df0989c53750c9a6398320b70ee947ff0f9d2566f0247d2ea64ea",
+      "status": "passed",
+      "total_checks": 55156,
       "counts": {
-        "actual_prefix": 67,
-        "actual_prefix_guard": 33,
-        "actual_prefix_identity": 33,
-        "actual_shadow": 3280,
-        "actual_shadow_exit": 40,
-        "all_switches_guard_envelope": 1,
-        "canonical_prefix": 1,
-        "canonical_prefix_guard": 170,
-        "carry_zero_already_excluded": 1,
-        "carry_zero_location": 3,
-        "carry_zero_unfixed_suffix_lower": 1,
-        "carry_zero_unfixed_suffix_upper": 1,
-        "carry_zero_wrong_suffix": 1,
-        "center_loss_identity": 16,
-        "commutator": 1521,
-        "commutator_center": 1521,
-        "commutator_first_bit": 1464,
-        "commuting_word": 57,
-        "exact_loss_budget": 4,
-        "extremal_guards": 53,
-        "extremal_prefix": 53,
-        "extremal_shape": 106,
-        "extremal_suffix": 20,
-        "first_exclusion": 53,
-        "fixed_suffix_residue": 56,
-        "generic_subset_growth": 14467,
-        "generic_subset_size": 3839,
-        "generic_threshold": 27,
-        "lower_interval_nonexclusion": 53,
-        "minimal_guards": 53,
-        "minimal_shape": 53,
-        "modular_saturation": 56,
-        "modular_unit": 530,
-        "not_J71_near": 1,
-        "not_actual_candidate": 56,
-        "numerator_reconstruction": 53,
-        "rational_enclosure": 121,
-        "reported_decimal_width_bound": 1,
-        "retained_source_bits": 56,
-        "saturation_guard": 1,
-        "saturation_shape": 2,
-        "saturation_width_bound": 1,
-        "saturation_width_identity": 1,
-        "shadow_source_height": 40,
-        "small_extrema_attainment": 585,
-        "small_extrema_maximum": 585,
-        "small_loss_identity": 1394,
-        "source": 4,
-        "source_precision": 33,
-        "subset_backtrack": 235,
-        "subset_growth": 530,
-        "suffix": 22,
-        "switch_numerator": 56,
-        "switched_ends": 56,
-        "switched_guards": 56,
-        "switched_real_interval": 56,
-        "switched_shape": 56,
-        "target_residue": 56,
-        "theorem_threshold": 53
-      }
+        "actual_rational_parities": 18434,
+        "actual_source_affine": 4224,
+        "actual_source_exact_error": 4224,
+        "actual_source_monotonic_indices": 4224,
+        "actual_terminal_anchor": 2047,
+        "all_update_cases_exercised": 1,
+        "all_words_anchor_index": 2047,
+        "anchor_four_no_ternary_cancellation": 677,
+        "euclid_vs_primitive_enumeration": 2044,
+        "exact_dyadic_precision": 2227,
+        "height_precision_inequality": 2227,
+        "independent_generator_affine": 2047,
+        "integral_approximant_depth_and_size": 156,
+        "printed_n3_indices": 1,
+        "printed_n3_values": 1,
+        "reconstruction_uniqueness": 799,
+        "reduced_denominator_formula": 2227,
+        "resolved_source_integrality_equivalence": 3455,
+        "six_updates": 4094
+      },
+      "limits": {
+        "all_binary_words": "Every word of lengths 0 through 10; both next bits.",
+        "actual_sources": "1 through 128, unrestricted shortcut prefixes 0 through 32.",
+        "rational_reconstruction": "All residues modulo 2^k for 2 <= k <= 10, all reduced pairs in the strict symmetric uniqueness bound.",
+        "not_checked_by_finite_sampling": [
+          "Infinite stabilization equivalence",
+          "Published inverse-tree counting theorem",
+          "Uniform residual descent",
+          "Any new cofactor, real-error, or best-approximation theorem"
+        ]
+      },
+      "arithmetic": "Exact Python integers and fractions; no floating-point comparisons."
     }
   },
   "proof_review": {
+    "schema_version": 1,
     "status": "passed",
-    "date": "2026-12-07",
-    "baseline_report": "10c8ff69607a6fd6bc0a8ee05b73a4d216cbac07",
-    "scope": "Exact source-conditioned short exclusions of one retained high carry and a limited coprime-modulus saturation theorem in a different formal interval. Uniform residual descent and interior carry exclusion remain open.",
-    "review_artifacts_sha256": {
-      "ROOT_REVIEW.md": "3da824641fac06d5774893df2eae90642c28bff31140340404f0f0530937e4dc",
-      "CROSS_REVIEW_OF_BLOCKS.md": "09a274abaa00bf1ac4e0f523fb40deeb8c2da5f443f19cd6d14c0f1cd8d1b89c",
-      "BLOCK_MANUSCRIPT_REVIEW.md": "d3630e5880de693272ce1eea4c0868ed127ea9f78d251562d81bc5b82c0147b5"
-    },
-    "production_receipts": {
-      "separated_blocks_receipt.json": {
-        "driver": "verify_separated_blocks.py",
-        "driver_sha256": "0a3aaff0bde590fd56e5c1ec64d377619395603779625d73e9f0e387c3ca42ff",
-        "sha256": "23eecfc45f1a657da5d8fcad391920257f81b307115f88471f7620227375d075",
-        "total_checks": 31744,
-        "scope": "Finite exact controls of short carry certificates, extremal loss/center identities, block commutators, and fixed-modulus saturation in a narrow but non-J71-near formal interval. No uniform Collatz or infinite-orbit conclusion."
+    "client_review_date": "2026-12-07",
+    "baseline": "b9315c1901743ca78f9b036f2690071509a0a28c",
+    "scope": "Expository interfaces and a staged subsequent-steps plan. New elementary tree/reconstruction identities and a literature-derived counting calibration; no remaining uniform descent or coverage gap closed.",
+    "reviews": {
+      "root": {
+        "status": "passed",
+        "scope": "Read the supporting notes, primary reconstruction and inverse-tree sources, all new TeX, and the existing dependencies. Checked the finite-hit proof, denominator/sign conventions, central-band loss scale, source versus original target, and future-work boundaries."
+      },
+      "cf_collatz_algebra": {
+        "status": "passed",
+        "scope": "Independently reviewed the three-anchor and finite-hit proofs, full S_n+1 terminal oddness, signs of completion centers, rational reconstruction, and exact production checker. Additional 384 ephemeral odd-checkpoint controls passed; those are not included in the production receipt."
+      },
+      "tree_measures": {
+        "status": "passed",
+        "scope": "Independently reviewed reconstruction and tree formulas, inverse-tree transfer, interior-band target and loss cap, and plan dependencies. Requested explicit normalized-source/original-target and center hypotheses; both incorporated."
+      },
+      "cf_literature": {
+        "status": "passed",
+        "scope": "Verified primary literature hypotheses and bibliography, reconstruction and anchor proofs, and the historical Applegate-Lagarias conversion. Requested convergent terminology, first-hit/index-depth disambiguation, explicit integer path scope and two-adic terminology; all incorporated."
       }
     },
-    "root_replayed_after_integration": true,
-    "counts_are_overlapping_assertions_not_distinct_inputs": true,
-    "new_Lean_declarations": 0,
-    "historical_Lean_replay_performed": false,
-    "universal_Collatz_coverage_proved": false,
-    "uniform_residual_descent_proved": false,
-    "external_peer_review_claimed": false,
-    "literature_priority_claimed": false,
+    "established_interfaces": [
+      "Least compatible index is nondecreasing and bounded exactly on the terminating basin.",
+      "Only terminal anchors 1, 2, 4 occur; index increments are 0, 2^k, 3*2^k.",
+      "Exact reduced denominator and dyadic error; integrality after 2^k>=N is exactly a first hit by time k.",
+      "Full odd-checkpoint precision S_n+1 gives anchors 1 and 7/3; positive-center unit hypotheses do not transfer to their negative centers.",
+      "Minimal rational height is bounded exactly for a rational two-adic target; 2H^2<2^k gives unique bounded-height recovery.",
+      "Published inverse-tree growth bound implies the stated asymptotic generator-index calibration.",
+      "Each exposed-coordinate upper-loss contribution is strictly below Gamma/3; feasible central-band loss cannot be supplied by sublinear exposure alone."
+    ],
+    "production_receipts": {
+      "interface_checks.json": {
+        "sha256": "d87ef51b74c13c3af2403aab5835fccf74cfead3baef34a163543fed4b28bf2a",
+        "driver": "verify_interfaces.py",
+        "driver_sha256": "40784a1cd28df0989c53750c9a6398320b70ee947ff0f9d2566f0247d2ea64ea",
+        "status": "passed",
+        "total_checks": 55156
+      }
+    },
     "claims": {
-      "fixed_suffix_J71_first_excluded_prefix": 19,
-      "endpoint_only_J71_first_excluded_prefix": 32,
-      "normalized_source_bits_for_certificates": [
-        56,
-        83
-      ],
-      "source_loss_is_reformulation_of_existing_extrema": true,
-      "bounded_suffix_bulk_theorem_unchanged": true,
-      "modular_saturation_claimed_inside_J71_carry_cell": false,
-      "J0_exclusion_requires_fixed_J71_suffix": true,
-      "broader_prefix16_interval_retains_J0": true,
-      "mathematical_dependency_on_phase_dictionary_theorem": false,
-      "independent_full_replay_checks": 31741,
-      "additional_independent_J0_scope_checks": 3,
-      "root_final_production_checks": 31744,
+      "future_research_benchmark_completed": false,
+      "future_direction_branches_created": false,
       "uniform_residual_descent_proved": false,
-      "all_carry_exclusion_proved": false,
-      "new_Lean_declarations": 0
+      "universal_coverage_proved": false,
+      "new_stopping_time_bound": false,
+      "new_classical_best_approximation_theorem": false,
+      "source_rationality_implies_code_rationality": false,
+      "published_tree_computation_replayed": false,
+      "historical_Lean_replayed": false,
+      "external_peer_review_or_formal_verification_claimed": false
+    },
+    "supporting_notes_sha256": {
+      "LITERATURE.md": "ce8b7b07f8566a53cfdd3fec904e094e1d29bbc0132b386546698d9e145d5639",
+      "PLAN.md": "9b820bc15ff60e32109ec74e4da673671847f31991404e0a34e5d2c4545af93d",
+      "README.md": "47a414cf73180bdbd453e2b26f5f8cda7076073684382031fd8b3a6d7fa5221d",
+      "TREE_APPROXIMATION.md": "3b48ef027d4aa00dc617cbf973a04c54a6205158564e3a2032258d0c930c3075"
     }
   },
   "claim_scope": {
-    "fixed_suffix_J71_first_excluded_prefix": 19,
-    "endpoint_only_J71_first_excluded_prefix": 32,
-    "normalized_source_bits_for_certificates": [
-      56,
-      83
-    ],
-    "source_loss_is_reformulation_of_existing_extrema": true,
-    "bounded_suffix_bulk_theorem_unchanged": true,
-    "modular_saturation_claimed_inside_J71_carry_cell": false,
-    "J0_exclusion_requires_fixed_J71_suffix": true,
-    "broader_prefix16_interval_retains_J0": true,
-    "mathematical_dependency_on_phase_dictionary_theorem": false,
-    "independent_full_replay_checks": 31741,
-    "additional_independent_J0_scope_checks": 3,
-    "root_final_production_checks": 31744,
+    "future_research_benchmark_completed": false,
+    "future_direction_branches_created": false,
     "uniform_residual_descent_proved": false,
-    "all_carry_exclusion_proved": false,
-    "new_Lean_declarations": 0
+    "universal_coverage_proved": false,
+    "new_stopping_time_bound": false,
+    "new_classical_best_approximation_theorem": false,
+    "source_rationality_implies_code_rationality": false,
+    "published_tree_computation_replayed": false,
+    "historical_Lean_replayed": false,
+    "external_peer_review_or_formal_verification_claimed": false
   },
   "review": {
-    "ordinary_proof_review": "research_directions/separated-block-arithmetic/proof_review.json",
+    "ordinary_proof_review": "research_directions/tree-approximation-plan/proof_review.json",
     "dependency_record": "research_report/dependency_review.md",
     "all_pages_rendered": true,
     "full_document_overviews_reviewed": true,
@@ -420,47 +297,63 @@
       ],
       [
         289,
-        290
+        298
       ]
     ],
     "detail_pages_rendered": [
       1,
+      2,
+      3,
+      4,
       5,
-      143,
-      144,
-      145,
-      161,
-      162,
-      167,
-      168,
-      169,
-      170,
-      171,
-      172,
-      178,
-      179,
-      180,
-      283,
-      284,
-      285,
-      290
+      6,
+      7,
+      8,
+      9,
+      10,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      49,
+      50,
+      51,
+      52,
+      175,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298
     ],
     "actual_inspection_records": {
       "root": {
-        "sha256": "5569e508a3bb19a49f7c6e5ecbd7c29c07e3e867abc11b8255f60a1b6b8da503",
-        "record": "# Final residual report: root visual inspection\n\nStatus: FINAL PASS\n\nPDF SHA256: `55d0f77a91d44995855f51caf7f866718743e2f4ef65ace28b2302e8ef00e155`\n\nI opened and visually inspected the following final rendered images:\n\n- `overview-001-016.png`\n- `overview-017-032.png`\n- `overview-033-048.png`\n- `overview-049-064.png`\n- `page-001.png`\n- `page-005.png`\n\nThe overview sheets cover every page from 1 through 64. The title, abstract,\ncontents, section starts, equations, tables, source links, and page numbers\nremain within the page margins. There are no blank or visibly clipped pages.\nThe detailed title page states the frozen research snapshot and the open\nstatus of the conjecture. The detailed contents page lists the new short\ncertificates as section 25.7, the finite phase dictionary chapter as section\n29, and the final proof directions as section 30. The layout is readable and\nthe new entries fit without overlap. This is a layout and navigation review;\nit does not claim a new line-by-line mathematical proof review of unchanged\nmaterial. All listed images were viewed directly, with no inherited review.\n"
+        "sha256": "59fc9555500be0acf216766e868821be4ccd33a8a207af210a7b58937af9c9c6",
+        "record": "# Final rendered review by the primary reviewer\n\n**Result: FINAL PASS for the inspected scope.**\n\n- Reviewer: `/root`.\n- Client review date: 2026-12-07.\n- PDF: `/workspace/scratch/bfca78c554f6/collatz-approximation-plan/research_report/collatz_ordinal_report.pdf`.\n- PDF SHA-256: `f0300f94eb249e0ac299e0a74c9884e3f1df2b4788daeb5e4e9f3c4330032487`.\n- Length: 298 pages.\n\n## Actual inspection\n\nI opened and visually inspected all six final overview images covering pages\n1-96: `overview-001-016.png`, `overview-017-032.png`,\n`overview-033-048.png`, `overview-049-064.png`,\n`overview-065-080.png`, and `overview-081-096.png`.\nEach was opened separately after the final regeneration. This is an overview\ncheck of page geometry and gross layout, not a claim to read every glyph on\nthose pages.\n\nI also opened the final detailed images for pages 1, 2, 9, 10, 23, 30, 49,\nand 175. These final images, rather than the superseded 299-page render,\nare the basis of the following observations.\n\n## Observations\n\n- The title page identifies the new frozen research snapshot and date. The\n  abstract and reproducibility paragraph fit within the text area, with no\n  clipped lines or overlapping footer.\n- The first contents page keeps its number and title columns distinct and\n  correctly lists the tree-approximation subsection on page 27. The remaining\n  contents pages have also been reviewed in detail by the literature reviewer.\n- Page 9 contains the complete notation table, the actual-versus-unrestricted\n  orbit convention, the published-background paragraph, and its final reading\n  directions. The earlier stranded continuation is gone. Page 10 begins the\n  shared foundations cleanly; its rational examples and proof display render\n  correctly.\n- The generator statements and index-path table on page 23 have sufficient\n  separation between equations, theorem text, and proof. The ordinary proof\n  continuation at the page break is readable.\n- Page 30 preserves the retained-target construction and its scope. Source\n  links fit inside the margins, and the displayed inequality and theorem\n  heading do not collide with adjacent text.\n- The height definitions and cleared-integer proof on page 49 are legible.\n  Fraction bars, valuations, equation numbering, and the proof-ending square\n  are visible and properly separated.\n- Page 175 ends the prior phase result and opens Section 30 with readable\n  spacing. Its final paragraph explicitly points to Section 30.10 as the\n  current execution order.\n- Across the six overview sheets, text blocks, equations, tables, source\n  links, part headings, and page numbers stay within their page areas. I found\n  no visible clipping, overlap, missing-glyph boxes, or unintended empty page.\n  Part-opening whitespace and ordinary continued proofs are intentional.\n\n## Combined coverage and disposition\n\nThe algebra reviewer inspected the final overview sheets for pages 97-192\nand the changed mathematics at detail scale. The plan reviewer inspected\nthe final overview sheets for pages 193-298 and the main-text/appendix\ntransition in detail. The literature reviewer inspected navigation and the\nbibliography in detail. Their separate records identify their actual images\nand the same final PDF hash. Together the reviews cover every final page at\noverview scale and the selected changed material at detail scale.\n\n**FINAL PASS.** No further visual correction is needed in this scope. This\nrecord is a rendered-layout review, separate from the mathematical audit and\nfinite exact checks. It makes no claim of external peer review or formal\nverification. No PDF or report input was modified during this final review.\n"
       },
-      "blocks": {
-        "sha256": "3e31a76f77019a16a43ad05f677df283c4df64db72336684ac2586ebd5cb45cb",
-        "record": "# Final residual PDF visual review\n\n**FINAL PASS.** I independently verified that the final report has 290\npages and SHA-256:\n\n`55d0f77a91d44995855f51caf7f866718743e2f4ef65ace28b2302e8ef00e155`\n\nI actually opened and read the following final PNGs, each in its own\nimage-view call:\n\n- `overview-065-080.png`\n- `overview-081-096.png`\n- `overview-097-112.png`\n- `overview-113-128.png`\n- `page-143.png`\n- `page-144.png`\n- `page-145.png`\n- `page-161.png`\n- `page-162.png`\n\nThis is 69 distinct pages: 64 overview pages and five detailed pages.\nThe preceding phase-report renders were not counted as this review.\n\nNo clipping, overlap, missing glyphs, unreadable table, unresolved\nreference, or necessary layout correction was observed. The long source\nlabels wrap legibly, and equations and tables stay within the page.\n\nThe detailed review confirms the following mathematical scope and data:\n\n- The loss-budget proposition keeps feasibility, length, total, actual\n  source prefix, fixed suffix, and the original guards. Its proof and\n  subsequent paragraph identify it as the existing extrema in another\n  form, not an additional independent inequality.\n- The center-defect difference has the correct sign and factor d*2^s.\n  The required algebraic numerator is not presumed attainable.\n- The fixed-suffix certificate excludes at prefix 19, with the positive\n  prefix-18 margin and negative prefix-19 margin correctly printed.\n  The additional valuations, cumulative totals, ceilings, and 52-to-56\n  source-bit count are correct.\n- The suffix-independent certificate excludes at prefix 32, with\n  prefix-31 nonexclusion, S_32=82, and 83 source bits. Other carries,\n  other totals, and the bounded-suffix bulk are explicitly left open.\n- The modular discussion retains the interval-location limitation and\n  does not claim attainability from modular richness.\n- The earlier actual/formal trace table and persistent source-error\n  lemma remain legible. The new cross-reference explains that the\n  shorter certificates replace the long replay only for the specified\n  endpoint/suffix exclusions.\n\nI inspected the PDF's embedded source URIs on the five detailed pages;\nthey point to the corresponding repository notes and receipts at the\nfrozen research snapshot. No source or PDF was edited.\n"
+      "algebra": {
+        "sha256": "6d10d941a4c3e978d263fd25c57346b6d85aee09225f20e39070c47eea730c13",
+        "record": "# Final rendered algebra review\n\n**Result: FINAL PASS for the assigned visual-review scope.**\n\n## Reviewed artifact\n\n- PDF: `/workspace/scratch/bfca78c554f6/collatz-approximation-plan/research_report/collatz_ordinal_report.pdf`\n- SHA-256: `f0300f94eb249e0ac299e0a74c9884e3f1df2b4788daeb5e4e9f3c4330032487`\n- Page count: **298**.\n- Review date: **2026-12-07**.\n- Reviewer: `/root/cf_collatz_algebra`.\n- The hash and page count were independently read from the final PDF and checked against `render_manifest.json` before this record was written.\n\n## Actual images inspected\n\nEvery image below was opened with `view_image` and visually inspected. The final images were inspected again after repagination; this review does not carry forward an approval of the superseded 299-page artifact.\n\nOverview sheets from `render-final/`:\n\n- `overview-097-112.png`: pages **97-112**.\n- `overview-113-128.png`: pages **113-128**.\n- `overview-129-144.png`: pages **129-144**.\n- `overview-145-160.png`: pages **145-160**.\n- `overview-161-176.png`: pages **161-176**.\n- `overview-177-192.png`: pages **177-192**.\n\nIndividual detail images from `render-final/`:\n\n- `page-024.png`, `page-025.png`, `page-026.png`, `page-027.png`, `page-028.png`, `page-029.png`: pages **24-29**.\n- `page-050.png`, `page-051.png`, `page-052.png`: pages **50-52**.\n\nThis covers **96 pages at overview scale and nine additional pages at detail scale**. Overview inspection checks page geometry and visible layout problems; it does not claim a glyph-by-glyph reading of those 96 pages. Pages outside these ranges are outside this review's scope.\n\n## Specific observations\n\n1. **Generator levels and rational coverage, pages 24-26.** The inverse-count recurrence, index-sparsity display, published asymptotic benchmark, denominator-clearing cases, and parity-conjugacy formulas fit within the text area. Equation numbers remain separate from their formulas. Proof-ending squares, superscripts, and mathematical fonts render normally. The source paths and citations are legible and remain within the margins.\n\n2. **Least compatible indices, page 27.** Section 5.5, the index definition, and Proposition 5.7 have clear spacing. The equivalence display is not crowded by adjacent prose. The proof and its ending square fit without clipping or overlap.\n\n3. **Three anchors and finite-hit statement, page 28.** Equations 5.10-5.12 remain readable, with the aligned anchor identities and denominator/valuation formula properly separated from their equation numbers. All six rows of the anchor-update table align beneath the correct headings. The compact source 3 table is readable and has no collisions. Corollary 5.9 starts with enough space for its statement and the first part of its proof. Its continuation on page 29 is a normal proof continuation, not a stranded heading or omitted text.\n\n4. **Finite-hit proof and terminal oddness, page 29.** The concluding proof paragraph and proof-ending square are visible. The complete odd-checkpoint paragraph clearly displays `k = S_n + 1`, the anchors `1` and `7/3`, and the completion formula. The denominator `3^(n+1)` and the negative center signs are legible. The next section heading wraps onto a second line without clipping or collision.\n\n5. **Rational reconstruction, page 50.** The height-profile definition, exact-recovery lemma, determinant argument, and consecutive-height test are readable. The three-row comparison table fits within the text width; its middle row wraps cleanly and does not collide with either neighboring row or the table rules. Inline branch matrices and citations render as intended. The source-versus-address distinction is visually preserved.\n\n6. **Approximation background, pages 51-52.** Valuation formulas, logarithmic series, continued-fraction recurrences, determinant/error bounds, and the Hensel-lifting display are readable. Equation numbers, fraction bars, subscripts, and proof squares do not overlap the prose. The section transitions keep their opening material with their headings.\n\n7. **Overview pages 97-192.** No visible clipping, overlapping text blocks, broken tables, missing-glyph boxes, or displaced page numbers were found. Formula and table placement is consistent across the literature, carry, chronological-approximation, bridge, phase, and subsequent-plan sections. The displayed comparison plot on page 167 sits within the page with its caption below it. The staged plan occupies the end of the main text on pages 183-186, and the appendices start cleanly on page 187. Shorter pages preceding part or appendix boundaries appear intentional.\n\n## Disposition\n\n**FINAL PASS.** No blocking visual defect was found in the inspected final images. This is a review of the rendered artifact and the stated ranges, not a claim that all 298 pages were inspected individually or a replacement for the separate mathematical/source audit. No PDF or repository source was changed during this review; only this record was written outside the repository.\n"
       },
-      "shadows": {
-        "sha256": "3a73f5102aa43357b5fe531d5567f80be01dd92a347568c27966ac22e35ce0c8",
-        "record": "# Final residual PDF review: phase budgets and final directions\n\n**FINAL PASS.** Independently verified the final residual report has\n290 pages and SHA-256\n`55d0f77a91d44995855f51caf7f866718743e2f4ef65ace28b2302e8ef00e155`.\n\nActually opened these six final overview images individually:\n\n- `overview-129-144.png`\n- `overview-145-160.png`\n- `overview-161-176.png`\n- `overview-177-192.png`\n- `overview-273-288.png`\n- `overview-289-290.png`\n\nThey cover 82 distinct pages: 129\u2013192 and 273\u2013290. Also actually opened\nthe nine detailed images `page-167.png`, `page-168.png`, `page-169.png`,\n`page-170.png`, `page-171.png`, `page-172.png`, `page-178.png`,\n`page-179.png`, and `page-180.png`.\n\nThe finite-phase theorem, full subsum audit, rank and exceptional count,\nzero-edge graph, dyadic budget, source-height bounds, and reset family\nremain correctly displayed and legible. The real H and its integer\nfloor remain distinct. The finite validation paragraph correctly says\nthe integer budget and the identities underlying the real bound are\nchecked. The scope retains fixed center and prime sets, actual odd\ninteger states, distinct starts where required, and the separate cycle\ncase. The residual threshold still distinguishes the largest exceptional\nsource from the solution count.\n\nThe final directions incorporate the newly stated prefix exclusions as\nexclusions of the retained candidate and its specified endpoint, while\nexplicitly leaving other carries and uniform middle-source exclusion\nopen. They retain both the formal J71 source-error control and the need\nto allow actual finite periodic shadows and resonant resets. The main\ndirections end on page 179, followed cleanly by the appendices on page\n180. The final appendix and reference pages have normal margins and no\nvisible overflow or missing content at overview scale.\n\nNo clipping, overlapping formulas, missing glyphs, unresolved reference\nmarkers, unreadable detailed equations, or necessary scope correction\nwas found in the inspected pages. No mathematics, report source, or PDF\nwas edited.\n"
+      "plan": {
+        "sha256": "dba91e7e8c4719f6e7dd19ad1516f0337dff75ac9044bfdb4deae1651425147d",
+        "record": "# Final rendered review: staged plan and later appendices\n\n**Status: FINAL PASS for the assigned visual review scope.**\n\n- Reviewer: `tree_measures`.\n- Review date: 2026-12-07.\n- PDF: `/workspace/scratch/bfca78c554f6/collatz-approximation-plan/research_report/collatz_ordinal_report.pdf`.\n- PDF SHA-256: `f0300f94eb249e0ac299e0a74c9884e3f1df2b4788daeb5e4e9f3c4330032487`.\n- Document length: 298 pages, as recorded in `render_manifest.json`.\n- Identity check: independently ran `sha256sum` on the current PDF; it matches the final manifest and the supplied review hash exactly.\n\nThis record follows the regeneration that removed the introduction's orphan page. The earlier record in `../render/plan_review.md` is superseded and is not the approval record for this PDF.\n\n## Actual final-render inspection\n\nAll of the following final-render images were opened and visually inspected. These conclusions are based on the new images, not merely on an assumed page-number shift or on extracted text.\n\n- Detail images: `page-182.png`, `page-183.png`, `page-184.png`, `page-185.png`, `page-186.png`, `page-187.png`, and `page-188.png`.\n- Overview images: `overview-193-208.png`, `overview-209-224.png`, `overview-225-240.png`, `overview-241-256.png`, `overview-257-272.png`, `overview-273-288.png`, and `overview-289-298.png`.\n\nScope: pages 182\u2013188 in detail and pages 193\u2013298 at overview scale. This record does not claim detail-scale inspection of every appendix page or review of unassigned page ranges.\n\n## Detailed observations: plan and transition\n\n| Pages | Observation |\n| --- | --- |\n| 182\u2013183 | The closing discussion and subsection 30.9 have clear paragraph spacing and legible references. The displayed approximation product remains inside the text area. The subsection 30.10 heading has a complete introductory paragraph beneath it before the page break. The four source paths on page 183 fit without clipping. |\n| 184 | Stage 1 and Stage 2A headings are distinct and readable. The normalized-source/original-target clarification is visibly present, as are the surviving-prefix and repeated-cycle controls. The phase-change display is centered with adequate surrounding space. The paragraph continuing onto page 185 breaks through normal hyphenation without overlap or missing text. |\n| 185 | Stage 2B, the middle-numerator exclusion, central-band equation (30.8), individual and aggregate loss bounds, and Stage 3 fit cleanly. Equation numbers remain separated from formulas. Superscripts, subscripts, fraction bars, and inequality symbols in the key displays are visible. The qualifications about feasibility, every compatible middle/suffix, and exposing only o(m) coordinates are readable. |\n| 186 | The main text ends with focused background work and explicit continuation/stop rules, followed by the PLAN.md source. The lower whitespace results from the deliberate separate appendix opening; it is not an isolated continuation line or broken paragraph. The report therefore ends its main text with the intended next research directions. |\n| 187\u2013188 | The \u201cAppendices\u201d heading, Appendix A title, subsection A.1, theorem, and proof have a clear hierarchy. Equations (A.1)\u2013(A.4) and the longer inequalities are contained within the text area. The proof flows naturally across the page break. Source links and the A.2 heading have adequate spacing, and proof-ending squares are visible. |\n\n## Overview observations: appendices and bibliography\n\n| Pages | Observation |\n| --- | --- |\n| 193\u2013208 | The end of Appendix A and the B\u2013E material have consistent margins and page numbering. The table on page 198 and the displayed equations are contained within the page area. No clipping, overlapping text blocks, or unintended empty page is visible. |\n| 209\u2013224 | Appendices E\u2013G retain consistent layout. Tables on pages 215 and 219 fit within the text area and are separated from their captions and surrounding prose. Source paths and section headings do not visibly overrun the margins. |\n| 225\u2013240 | The continuation of G and the H\u2013K transitions have coherent heading hierarchy and page flow. Displays, source links, and proof endings are contained. There is no visible footer overlap or collision between text blocks. |\n| 241\u2013256 | Dense proofs and displays in K and L remain consistently spaced and bounded by the text margins. New subsections have accompanying text. No visible equation-number collision appears. |\n| 257\u2013272 | Appendices L\u2013N have clear subsection breaks and separated display blocks. Formulas near page bottoms retain space above page numbers. The list concluding the scope discussion on page 257 is readable as a distinct block at overview scale. |\n| 273\u2013288 | Appendices N\u2013T maintain the same layout. Multi-line displays and source paths remain inside the page area. Appendix headings have accompanying text rather than standing alone at a page bottom. |\n| 289\u2013298 | Appendix T ends and U begins clearly. The final appendix ends on page 292; References begin on page 293 with a deliberate page break. Bibliography entries and wrapped URLs stay within the page area at overview scale. The short final bibliography page 298 is a natural document ending. |\n\n## Disposition\n\nNo visual correction is required in the inspected final-render material. The staged plan, its key equations, and the main-text/appendix transition pass the detailed inspection. The assigned later appendix and bibliography sheets pass the overview inspection for page flow, gross spacing, clipping, and overlap.\n\nThis approval applies to the exact PDF hash recorded above. No source file or PDF was changed during this review. A regenerated PDF with a different hash would require its changes to be assessed separately. The visual disposition does not replace the separate mathematical review.\n"
       },
-      "centers": {
-        "sha256": "fdc5c441e794df0cfa2b1968e1a829bcad4a3b994a1f289b07604447745ed715",
-        "record": "# Final residual PDF visual review\n\n**FINAL PASS.** I independently verified the final PDF's 290 pages and\nSHA-256\n`55d0f77a91d44995855f51caf7f866718743e2f4ef65ace28b2302e8ef00e155`.\n\nI actually opened these final rendered image files:\n\n- `overview-193-208.png`\n- `overview-209-224.png`\n- `overview-225-240.png`\n- `overview-241-256.png`\n- `overview-257-272.png`\n- `page-283.png`\n- `page-284.png`\n- `page-285.png`\n- `page-290.png`\n\nThis covers all 80 overview pages 193\u2013272 plus four distinct detailed\npages, for 84 distinct pages inspected. The review used the actual image\ncontents, not just their names or metadata.\n\nNo clipping, overlap, missing glyphs, unreadable detailed formulas,\nunresolved references, or necessary layout correction was observed.\nThe appendix pages retain consistent margins and spacing. The final\nreference page fits its links and entries cleanly.\n\nThe detailed appendix visibly includes the nonempty-block qualifier,\nthe correctly signed center commutator, the exact switch increment,\nand the increasing-valuation explanation of the first different source\nbit. The saturation theorem states both coprimality with six and its\nM-1 sufficient threshold. The larger-modulus experiments are explicitly\nfinite computations, and the real width and interval location are\nlegible.\n\nThe final scope paragraph on page 285 correctly distinguishes the two\nJ0 classes: the fixed J71 suffix excludes J0 and has a failed congruence,\nwhereas the broader interval without a fixed suffix retains it. The\nconstruction expressly supplies no endpoint retained by the complete\nfixed-suffix test. No unsupported actualness or general impossibility\nclaim appears in the inspected appendix.\n\nThe relatively short final appendix page is an ordinary section end\nbefore the references; it contains the material qualification and source\nlinks without an isolated heading or orphaned formula. No correction is\nneeded.\n\nNo report, source, or mathematical files were edited during this review.\n"
+      "literature": {
+        "sha256": "a6f518d0cceb5a6be163fb99c19831e518f77ed4bb7c25f5c7d5a199243b0834",
+        "record": "# Final rendered navigation and bibliography review\n\n## Artifact and scope\n\n- Reviewer: `cf_literature`.\n- PDF: `/workspace/scratch/bfca78c554f6/collatz-approximation-plan/research_report/collatz_ordinal_report.pdf`.\n- SHA-256: `f0300f94eb249e0ac299e0a74c9884e3f1df2b4788daeb5e4e9f3c4330032487`.\n- Page count verified from the PDF: **298**.\n- The build PDF and delivery PDF both have the stated hash.\n- Actual visual inspection: **pages 003-008 and 293-298**, inclusive, using all\n  twelve corresponding PNGs in this `render-final` directory. Each page was\n  opened as an image, not assessed solely from extracted text.\n- Supplementary checks: PDF text, outline destinations, and selected internal\n  and external hyperlink annotations.\n\nThis review covers the specified navigation and bibliography pages. It is not a\nclaim to have visually inspected all 298 pages. The superseded 299-page artifact\nis not the artifact approved here.\n\n## Navigation observations\n\n1. **Contents, pages 003-006:** section and subsection hierarchy, dot leaders,\n   right-aligned page numbers, blue link text, and page footers are legible. No\n   clipping or text overlap was observed. The increased subsection number width\n   now leaves a clear gap after `30.10`; the previous `30.10A` collision is fixed.\n   Longer titles still fit without colliding with the page-number column.\n\n2. **New entries and page numbers:** reconstruction is listed on page 50, the\n   staged plan on page 183, and References on page 293. These match the final PDF\n   outline destinations. The main-text/appendix transition remains clear in the\n   contents.\n\n3. **Reading guide, pages 007-008:** the initial displayed formulas and the\n   three-column research-direction table fit within the text area. Table text,\n   rules, and subsequent prose do not overlap. The reading-guide paragraphs and\n   displayed parity target remain legible and have adequate footer clearance.\n\n4. **Selected link destinations:** the page-8 reading-guide links resolve to\n   Section 5.5 on physical page 27, Section 9.2 on page 50, Section 30.10 on page\n   183, and Section 28 on page 163. This confirms the updated navigation after\n   repagination.\n\n## Bibliography observations\n\n1. **Applegate--Lagarias, reference [2], page 293:** authors, journal, volume and\n   issue, pages 411-426, January 1995, and DOI are readable. The version note\n   explicitly identifies the inspected author-hosted preprint dated 15 December\n   1993 and the conservative growth base 1.359. It does not present the theorem\n   as new or as a latest-bound claim. The DOI and author-PDF hyperlink targets are\n   complete and correct in the PDF annotations.\n\n2. **Wang--Guy--Davenport, reference [56], page 298:** authors, title, ACM SIGSAM\n   Bulletin 16(2), pages 2-3, May 1982, DOI, and the university-copy provenance\n   note all render cleanly. The long university URL wraps visually, but its\n   hyperlink annotation preserves the complete\n   `https://www.cecm.sfu.ca/personal/monaganm/teaching/TopicsinCA13/GuyDavenWang.pdf`\n   target.\n\n3. **Other references, pages 293-298:** the Bernstein--Lagarias entry, Conrad\n   notes, rational-cycle citation, van der Poorten source-version note, and\n   existing audit/version notes remain legible. Long URLs and DOI strings wrap\n   inside the margins without clipping. The continued Conrad entry across pages\n   293-294 is readable and complete; no reference heading or label is stranded.\n\n4. **Page breaks and final page:** no overlapping reference entries, clipped\n   bottom lines, missing glyphs, or footer collisions were observed. The final\n   page contains the last three entries with normal trailing whitespace; it is\n   not an accidental blank page. Bibliography numbering runs through [58].\n\n## Outcome\n\n**FINAL PASS** for the navigation and bibliography pages actually reviewed,\nbound to the SHA-256 above. No unresolved visual, navigation, or new-reference\nprovenance issue was found within this scope. No PDF or report source was changed\nby this review.\n"
       }
     },
     "layout_review": "Passed full-document overview inspection and detailed inspection of changed mathematics, navigation and transitions.",
@@ -471,13 +364,13 @@
   },
   "report_inputs_sha256": {
     ".gitignore": "bf35426f8360d8bcff21a86142e8c45ac20348f2d5f3f5912c0d9172dfb2258f",
-    "README.md": "036d0ef23547f1b249497b8297d5b6be08940cee3afb5d5d87f47f7c20a4a59b",
-    "REVIEW.md": "6e188b13c1b9aa3feca1b1db837151bec63fc542473cf198508019374a813922",
+    "README.md": "ee827200d5dfca88aa10cc61c20a53603ac7a7171693ad3c188fe22dd955818c",
+    "REVIEW.md": "c21e124b759d511aeafddf40698b0d3ce70b9cb3c7ec945ca51e4cbc1387cf80",
     "build.sh": "1c79cdaa7c7d8710f5e48ebf7c63418e0018c5d4baccc757fa593c15963e1d5b",
     "check_sources.py": "9f040cc2d2c596ff5afa5dd7e4ddf24a42aa1368b2d59348fdda07e0f5602ac3",
-    "dependency_review.md": "f1e9a16602bbb494a71cb49ed9816d4be8880c124da40bb175b25ab1be400c37",
-    "main.tex": "5bdd91217b5480a1da7319df27790f218edbb99d485e6ddff867bdbd43df1551",
-    "references.bib": "d5aff4557ec19a7a59b42e47aa481f3f1e456784295c625186baf3205a46a824",
+    "dependency_review.md": "c7526b47ee2ef2226cb824c9867486b6f274ae0f74d28add307fb07e34c7493d",
+    "main.tex": "f119c1a6b6417011c434f1502994109967a6fcaf1dbb31fd371901653fa106b6",
+    "references.bib": "6b23e93ff260b61c1526d9ca27197c28705a23364a0751695a45f42ee8244b46",
     "sections/actual_parity.tex": "24c1a72d8126dbbed04c52e8634b146df7cfb38bce320ae36c3e3606e57c05fa",
     "sections/actual_phases.tex": "2f847c7e7baa845a8681604a71ca8b8889ca367bf7cb2507e53bcb9e7bca2dcc",
     "sections/affine_completions_background.tex": "f62202f0249ee62ca2aca8cdca9dd490287d5332b27b718dc8bf03692c3a7911",
@@ -485,9 +378,10 @@
     "sections/arithmetic_approximation.tex": "dc7b2252023531bb8faca756497349a8538a86c5162477fabb1081f515aa0ede",
     "sections/arithmetic_reductions.tex": "fb1aa866237fda50d30846b7eb734d5f65d4c93095ba9900296793058b07aef7",
     "sections/arithmetic_supplement.tex": "ed27fdd66cda40194bec18c606347c37748a3ce108371b10a3aee32bcf7e566b",
-    "sections/background_approximation.tex": "65549f43c65640860bb35b43130596ca84978064c3a4004a40a2a939960cbed1",
+    "sections/background_approximation.tex": "e9b36e26a0d71d5ec7c9ecbbd1613a529846a53daab99465a546dd9d8c4ef5d8",
     "sections/background_density.tex": "3cf568967458086f09cf60ffcf7b031ba23711030ddfb3a70622eab5b0fd5f2f",
     "sections/background_dyadic.tex": "e5ddae9c77991fe2f817cafeb705dd447cd9c29c1efbfd6f1ff74ea8f9c226a2",
+    "sections/background_reconstruction.tex": "430554b8d847799a2c188147b029039df0565196e02b860cd3c6cc174fd0cfec",
     "sections/background_termination.tex": "f88dc19796b1136564d5069c8d4ca70a1a74ba1f09ea357867c4247cbe4993a2",
     "sections/background_words.tex": "35f41029a8e527fc8a688bac8b741faa667d1972ea8c3f6a02893ba45b4874b6",
     "sections/call_ranks.tex": "4d5c4e783ee261406a6742bc215695437991b9b8d806a7001a9a384fbcc6e03b",
@@ -508,9 +402,9 @@
     "sections/forward_two_completions.tex": "b792d432e4264e2575c3af426f795e5504639c6bdc560d9f57362a7bc6c0739f",
     "sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
     "sections/height_selection_and_debt.tex": "d1f13482206e6f9209b4326fdb9b0f56492d5e897c929d6e4d03bafbf665bfa5",
-    "sections/introduction.tex": "be511ffeea1635e50b57416d6e569796b5734b1e3dd22e7660e7fc28b7f0c1a0",
+    "sections/introduction.tex": "29fcca6b9335ab6bd402ac490997f1c026ae5a6aefe6c8b2cee974bbf0c1a649",
     "sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
-    "sections/limits_next_steps.tex": "559a3259759972c5177f9ee1610d1870b8d0c65915cdfc30d21baf80108ca506",
+    "sections/limits_next_steps.tex": "1cb7dddd3d8c4e8983ef8685a6e800f36fc939c3a958fce195a2f4cd17dd808c",
     "sections/orbit_code_separation.tex": "de5e963b1d172173a89ecf19d2080b51ddd9167a3c4739c433701af4d68448a2",
     "sections/orbit_codes.tex": "b5d45b8a49377aaaead0bf41e8418be94084569b6db55a0f904680956717e0a5",
     "sections/orbit_sparsity_appendix.tex": "6663db85206f85d6f712024d1ea8aa3d4f4d8f67aafc754b0ee42058576e8fe4",
@@ -533,7 +427,7 @@
     "sections/parity_gap.tex": "416d792d8142efff65924ae1a671498dbdde1bed27004e06bf449f6a888cc9fa",
     "sections/positive_center_units.tex": "9f50d7a424e1e0b7354fa9d7f50e222be827e7e04776413c8977e1699cbd7448",
     "sections/rational_constraints.tex": "96cd17fc3b78af71dfaec1b36460fe8865eed3eb0b97578f15ef38f8a1f38be3",
-    "sections/rational_coverage.tex": "4b3d75f5ca49c27be9c62311450c8c4e6d653bb1180e871b3bd6cc163fb6a4d4",
+    "sections/rational_coverage.tex": "e072371f415507ebfd4aaf22c35c5d116a996b7d574b955ce0c63301f5328aa0",
     "sections/rational_rank_obstruction.tex": "c02ecfbc90fd892e9fc8743b9634fe2d3806d01c6a992f1737cd19cd99d201f0",
     "sections/rational_tails.tex": "ea8a0f109aa5587bf180a05582121089800cc49bf752b2b025975253fc7de2e2",
     "sections/real_exact_mean.tex": "cdf8a554338ad630b586f302153cfe5b56d993fcbbba002f15a4c35319971b62",
@@ -565,8 +459,10 @@
     "sections/source_logarithmic_precision.tex": "eb270a4e1741a2ba932111ca426afff4249afebd24a995bf4d6a76f5a89c9c0d",
     "sections/structured_families.tex": "f0dbb38e332d28b8bcd9ee40d00e31075dcc8a32c3d294ad1e2bd23d31710e9e",
     "sections/structured_word_obstruction.tex": "28d97f2d8638e7a965ff500a7037c31eaeaffbec2d7a36697c2cf1ec543fa752",
+    "sections/subsequent_plan.tex": "d3670eedaa6f1d3ca527aaa930a7c386a13fbd4ff98dd8321e14c5c449b646b9",
     "sections/tao_uniform_renewal.tex": "0e5edbb89bb524800771ec5d6c648cae4fb8440195c995f176ef33e385447020",
     "sections/trajectory_bridges.tex": "0e0f64f780e2e68b3e4cd6f2c05b081fc29767a1e6b7075aff8c30b42971af24",
-    "source_manifest.json": "01c08f55ca2a7f4b5feca007d77ef35c78f2bf136bc646be559207483c0836b0"
+    "sections/tree_approximation.tex": "a8c183b702cdbf010e01dcc6492a9f3f2923684df315e0836e5ccf720124ada0",
+    "source_manifest.json": "eb8c6750ed95dab6109bf2c205baa913a9c5207e705120d590628bcd5345cbf4"
   }
 }

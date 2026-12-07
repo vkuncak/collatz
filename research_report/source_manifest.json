@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "b90f53d004034a8230f8d911063778c5db43605c",
-  "scope": "Exact source-conditioned short exclusions of one retained high carry and a limited coprime-modulus saturation theorem in a different formal interval. Uniform residual descent and interior carry exclusion remain open. All 607 prior frozen sources are preserved; no historical formal replay.",
+  "research_snapshot": "3edee9d6dfe9a41ba414c170f4922c874183953c",
+  "scope": "Expository tree-approximation interfaces and a staged plan for the remaining pointwise source gap. All 618 prior frozen sources preserved; future research targets remain open.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -620,7 +620,15 @@
     "research_directions/separated-block-arithmetic/proof_review.json": "32248bac58016598025aedb74b1ec17dc546a2e469eaa128f6723682465ab359",
     "research_directions/separated-block-arithmetic/r4_j71_short_certificates.json": "dd98b460e9c3947c73d007faa654a429ff43eb391a15e24125fedd41d7908376",
     "research_directions/separated-block-arithmetic/separated_blocks_receipt.json": "23eecfc45f1a657da5d8fcad391920257f81b307115f88471f7620227375d075",
-    "research_directions/separated-block-arithmetic/verify_separated_blocks.py": "0a3aaff0bde590fd56e5c1ec64d377619395603779625d73e9f0e387c3ca42ff"
+    "research_directions/separated-block-arithmetic/verify_separated_blocks.py": "0a3aaff0bde590fd56e5c1ec64d377619395603779625d73e9f0e387c3ca42ff",
+    "research_directions/tree-approximation-plan/LITERATURE.md": "ce8b7b07f8566a53cfdd3fec904e094e1d29bbc0132b386546698d9e145d5639",
+    "research_directions/tree-approximation-plan/PLAN.md": "9b820bc15ff60e32109ec74e4da673671847f31991404e0a34e5d2c4545af93d",
+    "research_directions/tree-approximation-plan/README.md": "47a414cf73180bdbd453e2b26f5f8cda7076073684382031fd8b3a6d7fa5221d",
+    "research_directions/tree-approximation-plan/TREE_APPROXIMATION.md": "3b48ef027d4aa00dc617cbf973a04c54a6205158564e3a2032258d0c930c3075",
+    "research_directions/tree-approximation-plan/artifact_manifest.json": "31e7111f346e56a525e1b61d947681eeed5a81b3a1f510571b6ffe5dc13fe2c0",
+    "research_directions/tree-approximation-plan/interface_checks.json": "d87ef51b74c13c3af2403aab5835fccf74cfead3baef34a163543fed4b28bf2a",
+    "research_directions/tree-approximation-plan/proof_review.json": "3af006bf2a79fb5d6cbe7bd4413c75835e80cde1df788a1d46f13e09140d5352",
+    "research_directions/tree-approximation-plan/verify_interfaces.py": "40784a1cd28df0989c53750c9a6398320b70ee947ff0f9d2566f0247d2ea64ea"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -854,5 +862,18 @@
     "uniform_residual_descent_proved": false,
     "all_carry_exclusion_proved": false,
     "new_Lean_declarations": 0
+  },
+  "tree_approximation_plan": {
+    "source_snapshot": "3edee9d6dfe9a41ba414c170f4922c874183953c",
+    "baseline": "b9315c1901743ca78f9b036f2690071509a0a28c",
+    "notes": [
+      "research_directions/tree-approximation-plan/TREE_APPROXIMATION.md",
+      "research_directions/tree-approximation-plan/LITERATURE.md",
+      "research_directions/tree-approximation-plan/PLAN.md"
+    ],
+    "artifact_manifest": "research_directions/tree-approximation-plan/artifact_manifest.json",
+    "proof_review": "research_directions/tree-approximation-plan/proof_review.json",
+    "finite_receipt": "research_directions/tree-approximation-plan/interface_checks.json",
+    "scope": "Elementary interfaces and attributed asymptotic calibration; planned benchmark and subsequent theorem work are not asserted completed."
   }
 }

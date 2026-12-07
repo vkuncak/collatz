@@ -37,8 +37,9 @@ For the residual source `y0=H_r/2^v2(H_r)`, an actual composition must satisfy
 The new ensemble estimates do not show that this selected word has a
 sufficiently large valuation total, belongs to the bridge, or avoids the
 exceptional set in Tao's almost-all theorem. Full source conditioning fixes
-every internal split and has exponentially small probability in a fixed-total
-ensemble. The next useful result must use the source congruence to exclude a
+every internal split. When the source event is nonempty and s/n stays in a
+compact subset of (1,infinity), its probability in the fixed-total ensemble
+is exponentially small. The next useful result must use the source congruence to exclude a
 specific bad event; it cannot assert that a single deterministic word mixes.
 
 The region of mean valuation at or below log_2(3) remains outside the positive

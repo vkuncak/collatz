@@ -1,0 +1,88 @@
+\section{Source height and the original target}
+\label{sourcegap:section}
+
+The source-cylinder estimates leave two questions that are easy to
+confuse.  Does a completion belong to the prescribed integer, and does
+its endpoint fall below the original target?  Ordinary height resolves
+the first question exactly, but leaves a zero-or-one-word event.
+The real correction product measures the second question and explains
+why contraction relative to an intermediate checkpoint can be
+insufficient.  Both restrictions must be present in a useful
+source-specific estimate.
+
+Throughout this section, actual Syracuse iteration is unrestricted:
+after reaching $1$ it continues with valuation $2$.  This convention
+allows the finite source selector to be stated for every depth.  It
+does not change any strict-descent conclusion at a target above one.
+
+\input{sections/height_selection_and_debt}
+\source{research_directions/source-height-gap/HEIGHT_SELECTION_AND_TARGET_DEBT.md}
+
+\subsection{What the sharper ensemble results can supply}
+
+Appendix~\ref{sourcegap:appendix} refines the real law and the available
+Fourier range.  The distinctions below determine which of those
+estimates could enter a future arithmetic exclusion.  In the table,
+$D$ and each compact mean interval are fixed; the bounds are uniform
+on the stated parameter ranges.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.29\textwidth}>{\raggedright\arraybackslash}p{.61\textwidth}}
+\toprule
+Regime & Established conclusion\\
+\midrule
+Compact means $u/m>\kappa$;
+$k\le m+D\log(m+1)$
+& Every fixed inverse power bounds primitive Fourier coefficients
+  (Corollary~\ref{depth:log-extension}).\\[4pt]
+Fixed rational mean $\mu>\kappa$;
+$k=\lfloor u/\kappa\rfloor$
+& A primitive coefficient stays bounded away from zero on a
+  positive-density subsequence of admissible lengths
+  (Proposition~\ref{depth:boundary-subsequence}).\\[4pt]
+Compact means $\mu\ge2$;
+$j\in[\lfloor u/\kappa\rfloor-C,\lfloor u/\kappa\rfloor]$
+& Every sufficiently large length has a nondecaying primitive
+  coefficient at some conductor just below the boundary
+  (Proposition~\ref{depth:boundary-all-lengths}).\\[4pt]
+Compact means $\mu>2$;
+$1\le2^u/3^k\le m^D$
+& A positive-kernel argument gives a polynomially large coefficient
+  after an $O(\log m)$ conductor loss
+  (Theorem~\ref{depth:near-budget}).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The open analytic region has a fixed positive division-budget slack,
+$m<k\le(u-\varepsilon m)/\kappa$, with the mean kept in a fixed
+compact supercritical interval.  The existing renewal induction has
+not been extended to this range.  Even a successful extension would
+remain an ensemble estimate and would need a separate source-specific
+use.  The deficient residual totals have asymptotic upper mean
+$32/17<2$, so the mean-above-two obstruction must not be substituted
+for a statement about all those totals.
+
+The exact first moment changes at mean two:
+\[
+ \mathbb E_{\mathcal C_{n,2n}}F_n
+ =\frac{\sqrt\pi}{2}\sqrt n-1+O(n^{-1/2}),
+ \qquad 0<\mathbb E_{\mathcal C_{n,2n}}F_n<\sqrt n.
+\]
+This sharpens the finite resonance example to $240$ original
+valuations with $180$ still free
+(Corollary~\ref{realmean:finite-resonance}).
+The exact moment recurrence also supplies polynomial ensemble
+quantities, without supplying a ranking measure for an actual orbit.
+
+Finally, Propositions~\ref{realsupport:finite} and
+\ref{sourcecarry:lattice} separate approximate real completions from
+exact terminal integrality.  The real law has full support, while the
+source demands the exact lattice $F_n=\delta_{y_0}+2J$.
+Under actual no-descent guards and near coefficient crossing,
+Proposition~\ref{sourcecarry:guarded-window} leaves only $O(L)$
+integer carries.  Proving that the ordered offset avoids those
+permitted carries is a concrete remaining arithmetic task.
+\source{research_directions/source-height-gap/README.md}
+

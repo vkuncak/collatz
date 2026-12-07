@@ -1,0 +1,227 @@
+% Appendix fragment. Dependencies: realoffset:moment, realoffset:profile,
+% and realsource:fejer. No top-level section is supplied here.
+
+\subsection{Exact lower tails of the real offset}
+
+Write $H_\mu(x)=\Pr(F_\mu\le x)$, with $H_\mu(x)=0$ for
+$x\le0$, and put
+\[
+ p_\mu=\frac1\mu,\qquad q_\mu=1-\frac1\mu,
+ \qquad \beta_\mu=-\log_2q_\mu.
+\]
+The geometric memoryless property rewrites the perpetuity recursion
+as a mixture of $f_0(x)=x/2$ with probability $q_\mu$ and
+$f_1(x)=(3x+1)/2$ with probability $p_\mu$.
+
+\begin{proposition}[Exact dyadic scaling at the origin]
+\label{realtail:scaling}
+For $0<x\le1$ and $\mu>\kappa$,
+\[
+ H_\mu(x/2)=q_\mu H_\mu(x).
+\]
+Consequently, if $x=2^{-d}t$ with $d\ge0$ integral and
+$1/2<t\le1$, then
+\[
+ H_\mu(x)=x^{\beta_\mu}\frac{H_\mu(t)}{t^{\beta_\mu}}.
+\]
+On every compact $K\subset(\kappa,\infty)$ there are positive
+constants $c_K,C_K$ such that
+\[
+ c_Kx^{\beta_\mu}\le H_\mu(x)\le C_Kx^{\beta_\mu}
+ \qquad(\mu\in K,\ 0<x\le1).
+\]
+The bounded factor in the exact formula is periodic in the dyadic
+logarithmic coordinate; no constant asymptotic factor is asserted.
+\end{proposition}
+\begin{proof}
+The binary recursion gives
+\[
+ H_\mu(x/2)=q_\mu H_\mu(x)+p_\mu H_\mu((x-1)/3).
+\]
+The last term vanishes for $x\le1$, proving the exact formulas.
+Lemma~\ref{realoffset:moment} gives a uniform bound
+$\mathbb EF_\mu^\theta\le C$. Choose $M$ so that
+$\Pr(F_\mu\le M)\ge1/2$, uniformly on $K$, and an integer
+$a$ with $2^{-a}(1+3M)\le1/2$. The independent events
+$A_1\ge a$ and $F_\mu'\le M$ show
+\[
+ \inf_{\mu\in K}H_\mu(1/2)
+ \ge\tfrac12\left(\inf_{\mu\in K}q_\mu\right)^{a-1}>0.
+\]
+Combine this with $H_\mu(t)\le1$ and $1/2<t\le1$.
+\end{proof}
+
+\begin{proposition}[Exact finite lower-tail identity]
+\label{realtail:finite-identity}
+Let $n\ge2$, $d\ge0$ be an integer, $s-d\ge n$, and $0<x\le1$.
+Then
+\begin{equation}
+ \Pr_{\mathcal C_{n,s}}(F_n\le2^{-d}x)
+ =\frac{\binom{s-d-1}{n-1}}{\binom{s-1}{n-1}}
+       \Pr_{\mathcal C_{n,s-d}}(F_n\le x).
+ \label{realtail:finite-law}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Reverse the composition and use
+\[
+ G_n=2^{-a_1}\bigl(1+3G_{n-1}(a_2,\ldots,a_n)\bigr)>2^{-a_1}.
+\]
+The event in question forces $a_1\ge d+1$. Subtracting $d$
+from this first part is a bijection with the compositions of $s-d$
+whose reversed offset is at most $x$; it multiplies that offset
+by $2^d$. Reversal and division by the two composition counts
+prove the identity. The one-letter law is deterministic and is
+excluded from this statement.
+\end{proof}
+
+\begin{lemma}[Positive mass below a fixed threshold]
+\label{realtail:fixed-threshold}
+For every compact $K\subset(\kappa,\infty)$ and $x_0>0$ there
+are $c>0$ and $N$ such that
+\[
+ \Pr_{\mathcal C_{n,s}}(F_n\le x_0)\ge c
+ \qquad(n\ge N,\ s/n\in K).
+\]
+\end{lemma}
+\begin{proof}
+Take a slightly larger compact supercritical interval and its
+fractional-moment constants $\theta,C$ from
+Lemma~\ref{realoffset:moment}. Choose a fixed integer $d$ such that
+$C(2^dx_0)^{-\theta}\le1/2$. For large $n$, the mean
+$(s-d)/n$ remains in that interval. The event $a_1\ge d+1$ in
+the reversed word leaves exactly a uniform composition of $s-d$
+after subtracting $d$, and scales its offset by $2^{-d}$.
+Markov's inequality gives conditional success probability at
+least $1/2$. The prefix event has probability
+\[
+ \frac{\binom{s-d-1}{n-1}}{\binom{s-1}{n-1}}
+ =\prod_{i=0}^{d-1}\frac{s-n-i}{s-1-i},
+\]
+which is bounded below uniformly for fixed $d$ and large $n$.
+\end{proof}
+
+\begin{theorem}[Lower tails on polynomial scales]
+\label{realtail:polynomial}
+Fix a compact $K=[\mu_-,\mu_+]\subset(\kappa,\infty)$ and
+$D>0$. There are positive constants $c,C,N$, depending only on
+$K,D$, such that, with $\mu=s/n$,
+\begin{equation}
+ c\varepsilon^{\beta_\mu}
+ \le\Pr_{\mathcal C_{n,s}}(F_n\le\varepsilon)
+ \le C\varepsilon^{\beta_\mu}
+ \qquad(n\ge N,\ \mu\in K,\ n^{-D}\le\varepsilon\le1).
+ \label{realtail:polynomial-bound}
+\end{equation}
+If $\mu_->2$, then $\beta_K=-\log_2(1-1/\mu_-)<1$, and the
+same lower bound holds with exponent $\beta_K$.
+\end{theorem}
+\begin{proof}
+For $d\le(s-n)/2$, the preceding product is at least
+\[
+ q_\mu^d\exp\!\left(-\frac{d(d-1)}{s-n}\right),
+\]
+because each factor is at least
+$q_\mu(1-i/(s-n))$ and $\log(1-t)\ge-2t$ for $t\le1/2$.
+For $d\le s/2$ it is at most
+\[
+ q_\mu^d\exp\!\left(\frac{d(d+1)}s\right),
+\]
+by bounding its numerator by $s-n$ and using
+$-\log(1-t)\le2t$.
+
+Write $\varepsilon=2^{-d}x$ with
+$d=\lfloor\log_2(1/\varepsilon)\rfloor$ and $1/2<x\le1$.
+Then $d=O_D(\log n)$, so both exponential corrections are
+bounded and tend uniformly to one. The adjusted means remain
+in a fixed compact interval above $\kappa$.
+Apply Proposition~\ref{realtail:finite-identity} and
+Lemma~\ref{realtail:fixed-threshold} at $x_0=1/2$.
+Finally $q_\mu^d=\varepsilon^{\beta_\mu}x^{-\beta_\mu}$,
+with its last factor uniformly bounded. Since
+$\beta_\mu\le\beta_K$ and $\varepsilon\le1$, the last
+assertion follows.
+\end{proof}
+
+The identity also controls exponentially small thresholds. If
+$s_n/n\to\mu$, $d_n/n\to\alpha\ge0$, and
+$\mu-\alpha>\kappa$, then, uniformly for $x_n\in[1/2,1]$,
+\[
+ \frac1n\log\Pr_{\mathcal C_{n,s_n}}
+       (F_n\le2^{-d_n}x_n)
+ \longrightarrow H(\mu-\alpha)-H(\mu),
+ \qquad H(v)=v\log v-(v-1)\log(v-1).
+\]
+This follows from the exact binomial ratio, the fixed-threshold
+lemma, and Stirling's formula. If $\mu-\alpha<\kappa$, the
+event is eventually empty, since its adjusted offset is at least
+$(3^n-2^n)/2^{s_n-d_n}>1$. No assertion is made at equality.
+
+\subsection{No uniform periodization at mean two or above}
+
+\begin{proposition}[No Haar periodization]
+\label{realtail:nonhaar}
+For every $\mu\ge2$ and $h>0$, the law of $hF_\mu$ modulo one
+is not Haar measure. Equivalently, some positive integer $\ell$
+satisfies $\phi_\mu(\ell h)\ne0$.
+\end{proposition}
+\begin{proof}
+The binary recursion gives
+\begin{equation}
+ \phi_\mu(2t)=q_\mu\phi_\mu(t)
+              +p_\mu e^{2\pi it}\phi_\mu(3t).
+ \label{realtail:binary-character}
+\end{equation}
+Suppose all nonzero integer harmonics $\phi_\mu(\ell h)$ vanish.
+Lemma~\ref{realsource:fejer}, with arbitrary cutoff, then makes
+the periodized law Haar. On each real period, the original measure
+is consequently dominated by $h$ times Lebesgue measure, so it
+has an integrable density. Its Fourier transform tends to zero
+at infinity: approximate that density in $L^1$ by finite linear
+combinations of bounded interval indicators and integrate those
+indicators explicitly.
+
+Apply \eqref{realtail:binary-character} at $t=\ell h/2$.
+Since every $3^j\ell$ is an integer, iteration gives
+\[
+ |\phi_\mu(\ell h/2)|
+ =\left(\frac{p_\mu}{q_\mu}\right)^j
+       |\phi_\mu(3^j\ell h/2)|\longrightarrow0,
+\]
+using $p_\mu/q_\mu\le1$. Thus all harmonics on the halved
+lattice vanish. Repeat with $h/2,h/4,\ldots$ to obtain
+$\phi_\mu(h/2^r)=0$ for every $r$, contrary to continuity at
+zero and $\phi_\mu(0)=1$.
+\end{proof}
+
+For $\mu>2$ the ratio $p_\mu/q_\mu$ is strictly less than one,
+so the same proof works without the density argument. The exact
+origin exponent $\beta_\mu<1$ gives another obstruction in that
+case, because Haar periodization would imply
+$\Pr(F_\mu\le x)\le hx$ for $x<1/h$. The proof at $\mu=2$
+supplies the critical endpoint. It does not extend to
+$\kappa<\mu<2$.
+
+\begin{corollary}[A finite harmonic detects every compact parameter pair]
+\label{realtail:compact-harmonics}
+Fix a compact mean interval $K\subset[2,\infty)$ and
+$0<h_-\le h_+<\infty$. There exist an integer $L\ge1$ and
+$c>0$ such that
+\[
+ \max_{1\le\ell\le L}|\phi_\mu(\ell h)|\ge c
+ \qquad(\mu\in K,\ h_-\le h\le h_+).
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{realoffset:profile} gives joint continuity in
+$(\mu,t)$. At each $(\mu,h)$ the preceding proposition supplies
+a nonzero harmonic, which remains bounded away from zero in
+a neighborhood. A finite subcover of the compact parameter set
+gives $L$ and a positive minimum bound $c$.
+\end{proof}
+
+The constants in this compactness conclusion are not numerical
+certificates. The conclusion concerns the real limiting law; its
+finite-conductor consequence uses the separate uniform profile
+estimate. In particular, neither statement selects the actual
+composition of a prescribed residual integer.

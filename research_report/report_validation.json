@@ -1,134 +1,514 @@
 {
-  "schema_version": 8,
+  "schema_version": 9,
   "status": "passed",
-  "validated_at_utc": "2026-12-07T14:21:47.597545+00:00",
+  "validated_at_utc": "2026-12-07T15:09:23.923673+00:00",
   "client_review_date": "2026-12-07",
-  "branch_base": "e46fe75db528d572a436bb15ef6d7ce01d91e9d9",
-  "manuscript_baseline": "e46fe75db528d572a436bb15ef6d7ce01d91e9d9",
-  "research_snapshot": "9111b0446b2f3d84064ee1a0650543e021d7fe3c",
-  "revision_scope": "Exact partial-source composition law and offset translation; every conductor after logarithmic source precision; ordinary-size exact-source equidistribution; uniform fractional moments and quantitative real profile; explicit deep resonances; modular integer endpoint windows; elementary exponential ensemble descent; updated pointwise proof objective.",
+  "branch_base": "2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672",
+  "manuscript_baseline": "2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672",
+  "research_snapshot": "6b841c194a65b54f111aac397d88a3688feb5f83",
+  "revision_scope": "Exact source-height selection, original-target debt and terminal carries; exact mean and polynomial-moment formulae; real lower tails and support; logarithmic conductor extension and explicit boundary resonances. The separate orbit/inverse-code direction is not part of this revision.",
   "previous_validation_record": {
-    "report_commit": "e46fe75db528d572a436bb15ef6d7ce01d91e9d9",
+    "report_commit": "2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672",
     "path": "research_report/report_validation.json",
     "historical_research_and_Lean_suites_replayed_this_revision": false
   },
   "build": {
     "command": "bash research_report/build.sh",
     "compiler": "Tectonic 0.17.0",
-    "pages": 213,
-    "pdf": "collatz_ordinal_report.pdf",
-    "pdf_bytes": 1148564,
-    "pdf_sha256": "b54140528bef1d0ebd4aac44d88129f6ba743f7861ef0b9c61cb88ee96f9f19c",
+    "pages": 229,
+    "pdf_bytes": 1233667,
+    "pdf_sha256": "714e57a50d3c6e50c700ba52dec89bb22b010514ca40e3666db167f7a48cb756",
     "log_warnings": [],
+    "pdf": "collatz_ordinal_report.pdf",
     "section_and_theorem_locations": {
-      "sourcecyl:section": {
-        "number": "22",
-        "page": 115
+      "limits:interval": {
+        "number": "3.2",
+        "page": "13"
       },
-      "sourcecyl:factorization": {
-        "number": "22.1",
-        "page": 115
+      "limits:interval@cref": {
+        "number": "[proposition][2][3]3.2",
+        "page": "[1][13][]13"
       },
-      "sourcecyl:translation": {
-        "number": "22.2",
-        "page": 116
+      "limits:minimum": {
+        "number": "3.3",
+        "page": "14"
       },
-      "sourcecyl:fourier": {
-        "number": "22.3",
-        "page": 117
+      "limits:minimum@cref": {
+        "number": "[proposition][3][3]3.3",
+        "page": "[1][14][]14"
       },
-      "sourcecyl:linear": {
-        "number": "22.4",
-        "page": 117
+      "sourcegap:section": {
+        "number": "23",
+        "page": "124"
       },
-      "sourcecyl:barrier": {
-        "number": "22.5",
-        "page": 117
+      "sourcegap:section@cref": {
+        "number": "[section][23][]23",
+        "page": "[1][124][]124"
       },
-      "sourcecyl:finite-counterexample": {
-        "number": "22.6",
-        "page": 118
+      "height:subsection": {
+        "number": "23.1",
+        "page": "125"
       },
-      "sourcecyl:logarithmic": {
-        "number": "22.7",
-        "page": 118
+      "height:subsection@cref": {
+        "number": "[subsection][1][23]23.1",
+        "page": "[1][125][]125"
       },
-      "sourcecyl:source-equidistribution": {
-        "number": "22.8",
-        "page": 120
+      "height:selection": {
+        "number": "23.1",
+        "page": "125"
       },
-      "sourcecyl:wrapped-source": {
-        "number": "22.9",
-        "page": 121
+      "height:selection@cref": {
+        "number": "[proposition][1][23]23.1",
+        "page": "[1][125][]125"
       },
-      "sourcecyl:unwrapped-source": {
-        "number": "22.10",
-        "page": 121
+      "height:exact-mass": {
+        "number": "23.1",
+        "page": "125"
       },
-      "sourcecyl:ensemble-descent": {
-        "number": "22.11",
-        "page": 122
+      "height:exact-mass@cref": {
+        "number": "[equation][1][23]23.1",
+        "page": "[1][125][]125"
+      },
+      "height:granularity": {
+        "number": "23.2",
+        "page": "125"
+      },
+      "height:granularity@cref": {
+        "number": "[corollary][2][23]23.2",
+        "page": "[1][125][]125"
+      },
+      "height:mean-two": {
+        "number": "23.3",
+        "page": "125"
+      },
+      "height:mean-two@cref": {
+        "number": "[example][3][23]23.3",
+        "page": "[1][125][]125"
+      },
+      "height:debt-subsection": {
+        "number": "23.2",
+        "page": "126"
+      },
+      "height:debt-subsection@cref": {
+        "number": "[subsection][2][23]23.2",
+        "page": "[1][125][]126"
+      },
+      "height:debt": {
+        "number": "23.4",
+        "page": "126"
+      },
+      "height:debt@cref": {
+        "number": "[theorem][4][23]23.4",
+        "page": "[1][126][]126"
+      },
+      "height:endpoint-bound": {
+        "number": "23.2",
+        "page": "126"
+      },
+      "height:endpoint-bound@cref": {
+        "number": "[equation][2][23]23.2",
+        "page": "[1][126][]126"
+      },
+      "height:debt-bound": {
+        "number": "23.3",
+        "page": "126"
+      },
+      "height:debt-bound@cref": {
+        "number": "[equation][3][23]23.3",
+        "page": "[1][126][]126"
+      },
+      "height:gap-test": {
+        "number": "23.4",
+        "page": "126"
+      },
+      "height:gap-test@cref": {
+        "number": "[equation][4][23]23.4",
+        "page": "[1][126][]126"
+      },
+      "height:residual-example": {
+        "number": "23.5",
+        "page": "127"
+      },
+      "height:residual-example@cref": {
+        "number": "[example][5][23]23.5",
+        "page": "[1][126][]127"
+      },
+      "height:residual-subsection": {
+        "number": "23.3",
+        "page": "127"
+      },
+      "height:residual-subsection@cref": {
+        "number": "[subsection][3][23]23.3",
+        "page": "[1][127][]127"
+      },
+      "height:residual-height": {
+        "number": "23.5",
+        "page": "127"
+      },
+      "height:residual-height@cref": {
+        "number": "[equation][5][23]23.5",
+        "page": "[1][127][]127"
+      },
+      "height:residual-count": {
+        "number": "23.6",
+        "page": "127"
+      },
+      "height:residual-count@cref": {
+        "number": "[equation][6][23]23.6",
+        "page": "[1][127][]127"
+      },
+      "height:cutoff-drift": {
+        "number": "23.7",
+        "page": "127"
+      },
+      "height:cutoff-drift@cref": {
+        "number": "[equation][7][23]23.7",
+        "page": "[1][127][]127"
+      },
+      "height:uncensored-survival": {
+        "number": "23.8",
+        "page": "127"
+      },
+      "height:uncensored-survival@cref": {
+        "number": "[equation][8][23]23.8",
+        "page": "[1][127][]127"
       },
       "limits:section": {
-        "number": "23",
-        "page": 124
+        "number": "24",
+        "page": "129"
       },
-      "evid:source-conditioned": {
-        "number": "G.15",
-        "page": 170
+      "limits:section@cref": {
+        "number": "[section][24][]24",
+        "page": "[1][129][]129"
       },
-      "realoffset:appendix": {
-        "number": "M",
-        "page": 201
+      "limits:balance-target": {
+        "number": "24.1",
+        "page": "129"
       },
-      "realoffset:moment": {
-        "number": "M.1",
-        "page": 201
+      "limits:balance-target@cref": {
+        "number": "[equation][1][24]24.1",
+        "page": "[1][129][]129"
       },
-      "realoffset:tail": {
-        "number": "M.2",
-        "page": 202
+      "limits:excess-target": {
+        "number": "24.2",
+        "page": "129"
       },
-      "realoffset:profile": {
-        "number": "M.4",
-        "page": 203
+      "limits:excess-target@cref": {
+        "number": "[equation][2][24]24.2",
+        "page": "[1][129][]129"
       },
-      "realoffset:moment-threshold": {
-        "number": "M.6",
-        "page": 204
+      "limits:signed-defects": {
+        "number": "24.3",
+        "page": "130"
       },
-      "realoffset:resonance": {
-        "number": "M.7",
-        "page": 205
+      "limits:signed-defects@cref": {
+        "number": "[equation][3][24]24.3",
+        "page": "[1][130][]130"
       },
-      "realoffset:residual-resonance": {
-        "number": "M.8",
-        "page": 205
+      "limits:signed-target": {
+        "number": "24.4",
+        "page": "130"
       },
-      "realsource:fejer": {
-        "number": "M.9",
-        "page": 206
+      "limits:signed-target@cref": {
+        "number": "[equation][4][24]24.4",
+        "page": "[1][130][]130"
       },
-      "sourceinterval:subsection": {
-        "number": "M.9",
-        "page": 207
+      "limits:crossing-target": {
+        "number": "24.5",
+        "page": "130"
       },
-      "sourceinterval:progressions": {
-        "number": "M.10",
-        "page": 207
+      "limits:crossing-target@cref": {
+        "number": "[equation][5][24]24.5",
+        "page": "[1][130][]130"
       },
-      "sourceinterval:endpoints": {
-        "number": "M.11",
-        "page": 208
+      "limits:candidate-reduction": {
+        "number": "24.7",
+        "page": "134"
+      },
+      "limits:candidate-reduction@cref": {
+        "number": "[equation][7][24]24.7",
+        "page": "[1][133][]134"
+      },
+      "sourcegap:appendix": {
+        "number": "N",
+        "page": "214"
+      },
+      "sourcegap:appendix@cref": {
+        "number": "[appendix][14][2147483647]N",
+        "page": "[1][213][]214"
+      },
+      "realmean:subsection": {
+        "number": "N.1",
+        "page": "214"
+      },
+      "realmean:subsection@cref": {
+        "number": "[subappendix][1][2147483647,14]N.1",
+        "page": "[1][214][]214"
+      },
+      "realmean:exact": {
+        "number": "N.1",
+        "page": "214"
+      },
+      "realmean:exact@cref": {
+        "number": "[theorem][1][2147483647,14]N.1",
+        "page": "[1][214][]214"
+      },
+      "realmean:formula": {
+        "number": "N.1",
+        "page": "214"
+      },
+      "realmean:formula@cref": {
+        "number": "[equation][1][2147483647,14]N.1",
+        "page": "[1][214][]214"
+      },
+      "realmean:critical": {
+        "number": "N.2",
+        "page": "214"
+      },
+      "realmean:critical@cref": {
+        "number": "[corollary][2][2147483647,14]N.2",
+        "page": "[1][214][]214"
+      },
+      "realmean:critical-growth": {
+        "number": "N.2",
+        "page": "214"
+      },
+      "realmean:critical-growth@cref": {
+        "number": "[equation][2][2147483647,14]N.2",
+        "page": "[1][214][]214"
+      },
+      "realmean:regimes": {
+        "number": "N.3",
+        "page": "215"
+      },
+      "realmean:regimes@cref": {
+        "number": "[proposition][3][2147483647,14]N.3",
+        "page": "[1][214][]215"
+      },
+      "realmean:subcritical-first-moment": {
+        "number": "N.3",
+        "page": "215"
+      },
+      "realmean:subcritical-first-moment@cref": {
+        "number": "[equation][3][2147483647,14]N.3",
+        "page": "[1][215][]215"
+      },
+      "realmean:finite-mean": {
+        "number": "N.4",
+        "page": "215"
+      },
+      "realmean:finite-mean@cref": {
+        "number": "[equation][4][2147483647,14]N.4",
+        "page": "[1][215][]215"
+      },
+      "realmean:critical-window": {
+        "number": "N.5",
+        "page": "215"
+      },
+      "realmean:critical-window@cref": {
+        "number": "[equation][5][2147483647,14]N.5",
+        "page": "[1][215][]215"
+      },
+      "realmean:finite-resonance": {
+        "number": "N.4",
+        "page": "215"
+      },
+      "realmean:finite-resonance@cref": {
+        "number": "[corollary][4][2147483647,14]N.4",
+        "page": "[1][215][]215"
+      },
+      "realmean:polynomial-recursion": {
+        "number": "N.6",
+        "page": "216"
+      },
+      "realmean:polynomial-recursion@cref": {
+        "number": "[equation][6][2147483647,14]N.6",
+        "page": "[1][216][]216"
+      },
+      "realtail:scaling": {
+        "number": "N.5",
+        "page": "216"
+      },
+      "realtail:scaling@cref": {
+        "number": "[proposition][5][2147483647,14]N.5",
+        "page": "[1][216][]216"
+      },
+      "realtail:finite-identity": {
+        "number": "N.6",
+        "page": "217"
+      },
+      "realtail:finite-identity@cref": {
+        "number": "[proposition][6][2147483647,14]N.6",
+        "page": "[1][217][]217"
+      },
+      "realtail:finite-law": {
+        "number": "N.7",
+        "page": "217"
+      },
+      "realtail:finite-law@cref": {
+        "number": "[equation][7][2147483647,14]N.7",
+        "page": "[1][217][]217"
+      },
+      "realtail:fixed-threshold": {
+        "number": "N.7",
+        "page": "217"
+      },
+      "realtail:fixed-threshold@cref": {
+        "number": "[lemma][7][2147483647,14]N.7",
+        "page": "[1][217][]217"
+      },
+      "realtail:polynomial": {
+        "number": "N.8",
+        "page": "217"
+      },
+      "realtail:polynomial@cref": {
+        "number": "[theorem][8][2147483647,14]N.8",
+        "page": "[1][217][]217"
+      },
+      "realtail:polynomial-bound": {
+        "number": "N.8",
+        "page": "217"
+      },
+      "realtail:polynomial-bound@cref": {
+        "number": "[equation][8][2147483647,14]N.8",
+        "page": "[1][217][]217"
+      },
+      "realtail:nonhaar": {
+        "number": "N.9",
+        "page": "218"
+      },
+      "realtail:nonhaar@cref": {
+        "number": "[proposition][9][2147483647,14]N.9",
+        "page": "[1][218][]218"
+      },
+      "realtail:binary-character": {
+        "number": "N.9",
+        "page": "218"
+      },
+      "realtail:binary-character@cref": {
+        "number": "[equation][9][2147483647,14]N.9",
+        "page": "[1][218][]218"
+      },
+      "realtail:compact-harmonics": {
+        "number": "N.10",
+        "page": "219"
+      },
+      "realtail:compact-harmonics@cref": {
+        "number": "[corollary][10][2147483647,14]N.10",
+        "page": "[1][218][]219"
+      },
+      "realsupport:limiting": {
+        "number": "N.11",
+        "page": "219"
+      },
+      "realsupport:limiting@cref": {
+        "number": "[proposition][11][2147483647,14]N.11",
+        "page": "[1][219][]219"
+      },
+      "realsupport:finite": {
+        "number": "N.12",
+        "page": "220"
+      },
+      "realsupport:finite@cref": {
+        "number": "[proposition][12][2147483647,14]N.12",
+        "page": "[1][219][]220"
+      },
+      "realsupport:prefix-mass": {
+        "number": "N.10",
+        "page": "220"
+      },
+      "realsupport:prefix-mass@cref": {
+        "number": "[equation][10][2147483647,14]N.10",
+        "page": "[1][220][]220"
+      },
+      "sourcecarry:lattice": {
+        "number": "N.13",
+        "page": "220"
+      },
+      "sourcecarry:lattice@cref": {
+        "number": "[proposition][13][2147483647,14]N.13",
+        "page": "[1][220][]220"
+      },
+      "sourcecarry:exact": {
+        "number": "N.11",
+        "page": "220"
+      },
+      "sourcecarry:exact@cref": {
+        "number": "[equation][11][2147483647,14]N.11",
+        "page": "[1][220][]220"
+      },
+      "sourcecarry:guarded-window": {
+        "number": "N.14",
+        "page": "221"
+      },
+      "sourcecarry:guarded-window@cref": {
+        "number": "[proposition][14][2147483647,14]N.14",
+        "page": "[1][221][]221"
+      },
+      "depth:log-extension": {
+        "number": "N.15",
+        "page": "221"
+      },
+      "depth:log-extension@cref": {
+        "number": "[corollary][15][2147483647,14]N.15",
+        "page": "[1][221][]221"
+      },
+      "depth:real-character": {
+        "number": "N.12",
+        "page": "222"
+      },
+      "depth:real-character@cref": {
+        "number": "[equation][12][2147483647,14]N.12",
+        "page": "[1][222][]222"
+      },
+      "depth:boundary-all-lengths": {
+        "number": "N.16",
+        "page": "222"
+      },
+      "depth:boundary-all-lengths@cref": {
+        "number": "[proposition][16][2147483647,14]N.16",
+        "page": "[1][222][]222"
+      },
+      "depth:boundary-subsequence": {
+        "number": "N.17",
+        "page": "222"
+      },
+      "depth:boundary-subsequence@cref": {
+        "number": "[proposition][17][2147483647,14]N.17",
+        "page": "[1][222][]222"
+      },
+      "depth:near-budget": {
+        "number": "N.18",
+        "page": "223"
+      },
+      "depth:near-budget@cref": {
+        "number": "[theorem][18][2147483647,14]N.18",
+        "page": "[1][223][]223"
+      },
+      "depth:near-budget-bound": {
+        "number": "N.13",
+        "page": "223"
+      },
+      "depth:near-budget-bound@cref": {
+        "number": "[equation][13][2147483647,14]N.13",
+        "page": "[1][223][]223"
+      },
+      "depth:unbounded-mean": {
+        "number": "N.19",
+        "page": "224"
+      },
+      "depth:unbounded-mean@cref": {
+        "number": "[example][19][2147483647,14]N.19",
+        "page": "[1][224][]224"
       }
     },
-    "references_start_page": 209
+    "references_start_page": 225
   },
   "references": {
-    "current_labels": 603,
-    "explicit_label_references": 626,
-    "bibliography_entries": 50,
-    "cited_bibliography_entries": 50,
+    "current_labels": 655,
+    "explicit_label_references": 682,
+    "bibliography_entries": 51,
+    "cited_bibliography_entries": 51,
     "duplicate_labels": [],
     "unresolved_label_references": [],
     "unresolved_bibliography_keys": [],
@@ -136,103 +516,167 @@
   },
   "source_integrity": {
     "command": "python3 research_report/check_sources.py",
-    "source_hashes_verified": 458,
-    "cited_source_paths": 202,
+    "source_hashes_verified": 483,
+    "earlier_listed_source_hashes_preserved": 458,
+    "snapshot_hashes_verified": 483,
+    "cited_source_paths": 210,
+    "new_component_artifact_hashes_verified": 24,
+    "compiled_repository_source_links_pinned": 298,
+    "compiled_unique_source_links_pinned": 210,
     "each_source_compared_with_git_snapshot": true,
-    "snapshot_hashes_verified": 458,
-    "earlier_listed_source_hashes_preserved": 435,
     "formal_receipts": 11,
     "historical_formal_artifact_hashes_verified": 188,
-    "historical_audited_declarations": 464,
-    "new_component_artifact_hashes_verified": 22,
-    "real_profile_receipt_proof_hash_verified": true,
-    "compiled_repository_source_links_pinned": 288,
-    "compiled_unique_source_links_pinned": 202
+    "historical_audited_declarations": 464
   },
   "proof_preservation": {
     "all_earlier_frozen_research_artifacts_unchanged": true,
-    "earlier_result_labels_preserved": 547,
-    "earlier_section_labels_preserved": 542,
-    "earlier_labeled_statement_blocks": 158,
-    "earlier_labeled_statement_blocks_unchanged": 158,
-    "current_labeled_statement_blocks": 179,
+    "earlier_result_labels_preserved": 603,
+    "earlier_labeled_statement_blocks": 179,
+    "earlier_labeled_statement_blocks_unchanged": 179,
+    "current_labeled_statement_blocks": 200,
     "missing_old_labels": [],
-    "changed_old_statements": []
+    "changed_old_statements": [],
+    "statement_block_types": [
+      "theorem",
+      "lemma",
+      "proposition",
+      "corollary",
+      "definition"
+    ]
   },
   "component_validation": {
-    "artifact_manifest": "research_directions/source-conditioned-offsets/artifact_manifest.json",
+    "artifact_manifest": "research_directions/source-height-gap/artifact_manifest.json",
     "root_executed_drivers": 3,
     "receipt_statuses": {
-      "partial_conditioning_receipt.json": "passed",
-      "real_profile_receipt.json": "passed",
-      "source_equidistribution_receipt.json": "passed"
+      "height_debt_boundary_receipt.json": "passed",
+      "real_mean_receipt.json": "passed",
+      "small_tail_receipt.json": "passed"
     },
     "finite_controls": {
-      "partial_conditioning": {
-        "original_compositions": 4095,
-        "partial_word_checks": 47437,
-        "nonempty_fibers": 16299,
-        "source_residues_including_empty": 10563,
-        "full_source_singletons": 4095,
-        "censor_odd_checks": 30141,
-        "censor_even_checks": 17296
+      "height_debt_boundary_receipt.json": {
+        "status": "passed",
+        "residual_example": {
+          "r": 2,
+          "L": 19,
+          "N": 524287,
+          "y0": 163443019,
+          "actual_valuations": [
+            1,
+            2,
+            5
+          ],
+          "odd_endpoints": [
+            245164529,
+            183873397,
+            17238131
+          ],
+          "total": 8,
+          "offset_numerator": 23
+        },
+        "mean_two_height_examples": 50,
+        "example_even_k_range": [
+          2,
+          100
+        ],
+        "scope": "Exact boundary identities only; no uniform residual descent is claimed."
       },
-      "finite_full_conductor_obstruction": {
-        "q": 100,
-        "source": 1,
-        "n": 400,
-        "s": 800,
-        "h": 201,
-        "free_length": 300,
-        "adjusted_total": 600,
-        "original_mean": 2,
-        "adjusted_mean": 2,
-        "primitive_frequency": "2^600 mod 3^400",
-        "coefficient_strict_lower_bound": "9999/10000",
-        "verified_exact_inequality": "(32/3)*300^2*(64/81)^100 < 1/10000"
+      "real_mean_receipt.json": {
+        "status": "passed",
+        "scope": "Finite exact controls, not an asymptotic or specified-source descent proof.",
+        "ranges": {
+          "max_total": 16,
+          "max_length": 8,
+          "polynomial_moments_through_degree": 3,
+          "critical_lengths": {
+            "min": 1,
+            "max": 64
+          }
+        },
+        "checks": {
+          "compositions_enumerated": 39202,
+          "exact_mean_parameter_cases": 100,
+          "polynomial_moment_identities": 400,
+          "critical_specializations_and_bounds": 64
+        },
+        "finite_resonance": {
+          "source": 1,
+          "length": 240,
+          "total": 480,
+          "source_precision": 121,
+          "free_length": 180,
+          "adjusted_total": 360,
+          "primitive_frequency": "2^360 modulo 3^240",
+          "magnitude_strict_lower_bound": "9999/10000",
+          "exact_inequality": "112*10000*64^60 < 81^60"
+        },
+        "proof_sha256": "a2d4692e36a33bdaa3deeaf15c3e49c1b5f3563a4a0117c577e0d54e68aac725",
+        "limitations": [
+          "The Gaussian-window and phase-diagram conclusions use written proofs.",
+          "The check does not establish a new Collatz verification interval.",
+          "The 240-letter resonance is a Fourier obstruction, not a Collatz counterexample."
+        ]
       },
-      "real_profile_prefix_and_reversal": {
-        "composition_counts": 45,
-        "prefix_count_identities": 2595,
-        "offset_reversal_identities": 15516
-      },
-      "residual_phase_equalities": 120,
-      "residual_phase_indices": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "source_equidistribution": {
-        "even_censor_modular_translations": 17296,
-        "exact_sources_and_CRT_phases": 4095,
-        "feasible_odd_count_ranges": 48344,
-        "hypergeometric_count_identities": 126164,
-        "injective_source_maps": 63,
-        "partial_source_fibers": 16299,
-        "wrapped_source_congruences": 47437
+      "small_tail_receipt.json": {
+        "status": "passed",
+        "scope": "Finite exact identities only; no uniform theorem or actual residual descent inferred.",
+        "finite_lower_tail_count_cases": 1113,
+        "word_reversal_cases": 9893,
+        "lower_tail_ranges": {
+          "n": [
+            2,
+            7
+          ],
+          "s_max": 14,
+          "q": "0 through s-n",
+          "x": [
+            "1/2",
+            "3/4",
+            "1"
+          ]
+        },
+        "greedy_rational_seed_count": 519,
+        "greedy_prefix_checks": 66432,
+        "greedy_depth": 128,
+        "exact_terminal_carry_cases": 1911,
+        "carry_ranges": {
+          "n": [
+            1,
+            5
+          ],
+          "s_max": 10,
+          "source_period_lifts": [
+            0,
+            1,
+            2
+          ]
+        },
+        "source_sha256": {
+          "SMALL_TAIL_AND_CARRY.md": "5ca37a53b4ddcbdc6d30c4affaee347a578914680c05a754718193da11e9d2f8",
+          "verify_small_tail.py": "53b9b87d843a6961d5d491aae02be8473f38b8438f8456ee82b0b37dd17b216f"
+        }
       }
     },
     "finite_controls_do_not_prove_infinite_statements": true,
     "overlapping_check_counts_are_not_disjoint_tested_inputs": true,
-    "ordinary_proof_review": "Independent assistant mathematical proof passes, reciprocal reviews and root integration review passed; no external peer review or formal verification.",
-    "exact_partial_source_law_proof_written": true,
-    "logarithmic_precision_all_conductors_proof_written": true,
-    "ordinary_source_discrepancy_proof_written": true,
-    "fractional_moment_and_real_profile_proofs_written": true,
-    "deep_resonance_and_counterexample_proofs_written": true,
-    "integer_endpoint_window_proof_written": true,
-    "elementary_exponential_ensemble_descent_proof_written": true,
-    "explicit_asymptotic_discrepancy_constants_computed": false,
+    "fourier_binary64_scans_diagnostic_only": true,
+    "fourier_scan_replayed_by_root": false,
+    "ordinary_proof_review": "Independent assistant proof reviews and root integration review passed; no external peer review or formal verification.",
+    "source_height_selector_proved": true,
+    "original_target_product_proved": true,
+    "exact_mean_and_critical_window_proved": true,
+    "finite_lower_tail_identity_proved": true,
+    "full_support_and_exact_carry_interface_proved": true,
+    "non_Haar_periodization_proved_for_mean_at_least_two": true,
+    "logarithmic_conductor_extension_proved": true,
+    "division_budget_boundary_obstructions_proved": true,
+    "fixed_linear_slack_compact_mean_fourier_extension_proved": false,
     "uniform_actual_residual_descent_proved": false,
     "conditional_compression_target_proved": false,
     "universal_Collatz_coverage_proved": false,
     "literature_priority_established": false
   },
   "review": {
-    "ordinary_proof_review": "research_directions/source-conditioned-offsets/proof_review.json",
+    "ordinary_proof_review": "research_directions/source-height-gap/proof_review.json",
     "dependency_record": "research_report/dependency_review.md",
     "all_pages_rendered": true,
     "full_document_overviews_reviewed": true,
@@ -249,16 +693,16 @@
           128
         ]
       ],
-      "proof_strategy": [
+      "source_arithmetic": [
         [
           129,
           192
         ]
       ],
-      "source_arithmetic": [
+      "proof_strategy": [
         [
           193,
-          213
+          229
         ]
       ]
     },
@@ -266,67 +710,74 @@
       "root": [
         [
           1,
-          1
+          2
         ],
         [
-          7,
-          7
+          95,
+          95
         ],
         [
-          124,
-          130
+          129,
+          135
         ]
       ],
       "conditional_offsets": [
         [
-          115,
-          123
-        ]
-      ],
-      "proof_strategy": [
-        [
-          122,
-          123
+          214,
+          216
         ],
         [
-          169,
-          172
+          221,
+          224
         ]
       ],
       "source_arithmetic": [
         [
-          201,
-          213
+          124,
+          129
+        ],
+        [
+          175,
+          177
+        ]
+      ],
+      "proof_strategy": [
+        [
+          216,
+          221
+        ],
+        [
+          225,
+          229
         ]
       ]
     },
-    "layout_review": "Passed: all pages received visual overview inspection; new and changed mathematical sections received detail inspection. No clipping, formula overlap, missing glyphs, unresolved markers or problematic page breaks were observed.",
+    "layout_review": "Passed: all pages received visual overview inspection; new and changed mathematics received detail inspection. The final abstract fits its page, and no clipping, formula overlap, missing glyphs, unresolved markers or problematic page breaks were observed.",
     "review_receipt_sha256": {
-      "root": "04297be3516f7d31a9913f45b8c6d7994ef1a32f07c6ad269ceac98b33c63363",
-      "conditional_offsets": "d47b89763885d598ddb31164224220fdf0c51fdbe5d72376693b81e707913b78",
-      "proof_strategy": "3ea9d84ca869350cdfdf3ef2b7f02789f6aca7462b68743dad99d199b1bd9d37",
-      "source_arithmetic": "44c994fb1d7f9a8723c1eeaec2db32e3646728df0622685087be6340ad3264e4"
+      "root": "a305ecea9a578d54a0fe1181b40cdcfdb2b51ba19682dd10a954154a78ed5634",
+      "conditional_offsets": "21d9ac22cf3cd94b899e6d98c59c4aa75901da4b99b493e1729263e0234a302f",
+      "source_arithmetic": "23bf6d1d980af73d5f7227f0db052ab81c00b7490b378051a37f17f867e229e1",
+      "proof_strategy": "3da02c54101b7fe3bcd359942a06bc83f66c39a76d1bdc1e2ce2858a63eb3884"
     },
     "pdf_changed_after_visual_review": false,
     "new_lean_declarations": 0,
     "full_historical_python_replay_performed": false,
     "historical_Lean_replay_performed": false,
     "integration_corrections": [
-      "Corrected the endpoint-window subsection cross-reference",
-      "Explicit source injectivity added to the main equidistribution introduction",
-      "Elementary ensemble descent separated from the Fourier proof dependencies",
-      "Closing program updated to require count precision sufficient to exclude one actual source word"
+      "Corrected theorem-type and Example references",
+      "Qualified strict source descent in the height example to k>=4; k=2 starts at one",
+      "Shortened the abstract and section heading and split a long display without changing mathematics"
     ]
   },
   "report_inputs_sha256": {
     ".gitignore": "bf35426f8360d8bcff21a86142e8c45ac20348f2d5f3f5912c0d9172dfb2258f",
-    "README.md": "1d11089317fe77372c215c19aa0ac3992c9bf2ad1a54edd2e2a05a330b812f8d",
-    "REVIEW.md": "e5a20332efa7b76162420854a8903fb08f35b62d990dce71a15cc2a80ad2c598",
+    "README.md": "08a0c05c4f7a26d4540786ba5cde023dd966407d51236859b08eea78d8f70c48",
+    "REVIEW.md": "5a628627f315f4c17cbab6a467ecb98a36878f1ec62aa3c5a06569af75a55a67",
     "build.sh": "1c79cdaa7c7d8710f5e48ebf7c63418e0018c5d4baccc757fa593c15963e1d5b",
     "check_sources.py": "9f040cc2d2c596ff5afa5dd7e4ddf24a42aa1368b2d59348fdda07e0f5602ac3",
-    "dependency_review.md": "53ae5ddadce59b3d62b4a1c0652d9b56894f46852d6db1a982f8f105314417aa",
-    "main.tex": "d2f9d4e99746d5e654f96241700d8ebb3ae5183a8c8afdf17a0f4774b47c879f",
-    "references.bib": "afff9b345de2feecfd173f503cdc470caee780cfda59513b8cefd6cf54d6f64a",
+    "dependency_review.md": "598be10d5ac52bee382cbe2ab656cc5c6ea5967a397e49d6178a62ae9d566cee",
+    "main.tex": "ed32e012b378f15fd442a5b745df53f54391900c0406a5e4fc97c73cd5386579",
+    "references.bib": "7a75ae965a69f97842ad24df0388c60a5bed14d6cee4ceec102b17764e0bedb9",
     "sections/actual_parity.tex": "24c1a72d8126dbbed04c52e8634b146df7cfb38bce320ae36c3e3606e57c05fa",
     "sections/actual_phases.tex": "2f847c7e7baa845a8681604a71ca8b8889ca367bf7cb2507e53bcb9e7bca2dcc",
     "sections/approximation_audit.tex": "8582ff468f412428fc5ba49d1074af12d438e6a7835ead320c7654a4c448a602",
@@ -341,15 +792,17 @@
     "sections/call_ranks.tex": "4d5c4e783ee261406a6742bc215695437991b9b8d806a7001a9a384fbcc6e03b",
     "sections/conditional_obstructions.tex": "24eb9b02f7c6e47da86b398e489524bbeaf111be56d62b6ae93afb9a7f5ddc62",
     "sections/conductor_corollary.tex": "77fbee2c290397352ffc570e8d3311b18299895d547f3a8fe7ec706509c25550",
+    "sections/deep_conductors.tex": "a2627a4099f792a3cdce486e254ea602d201d4b9b717585d2c00f55d8ffc2eba",
     "sections/density.tex": "57752a35cb8b5a1d9b7c02785114ee57088e43f8bbd7271107735b99646efeef",
-    "sections/evidence.tex": "b3c55334958eb0863f7e5e473a5983ca444e7e3d523b1ba2198abd84e1b83679",
+    "sections/evidence.tex": "3a23c2d4bafb561c89184803d581da6e0c526cb609cf932443574ee00179988f",
     "sections/exact_source_descent.tex": "39d1e04a3f9f7c5deb37a891b44fbe6bc1fdced879a6f17fdcf54a3ad48b4abe",
     "sections/families_parsers.tex": "14686d15f6e0e67c2f8e4dc8e6d2d3810c5f63f4b3f495a99199086ef536b5e5",
     "sections/first_passage_offsets.tex": "3a03eeace0718e8cc2cf3cfe6c4c34265e50499ff8b191867b3b1a02bd52664f",
     "sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
+    "sections/height_selection_and_debt.tex": "d1f13482206e6f9209b4326fdb9b0f56492d5e897c929d6e4d03bafbf665bfa5",
     "sections/introduction.tex": "84f7e27307e2f3d1b62670549124891f0534fc4bb3fc5ef3eae5543739a048a8",
     "sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
-    "sections/limits_next_steps.tex": "7db8920e4e302a017d419c568403f120c360debde7b3bdff5362a9ab5859a6e6",
+    "sections/limits_next_steps.tex": "aa72950400b8326a14274bc4bcca6ae6f2e909faced2691ddbfe446fbf8c6523",
     "sections/ordinal_calibration.tex": "97fe4102d69d50a2ca020338a442f4f89f174c6c0983ccbd1a762c03a18ec85a",
     "sections/paired_bridges.tex": "859cb1a695bac5001ba57a991048679ed77ff0b787aab22e7828151403360d50",
     "sections/paper173_algebra.tex": "2bc55d76d529b7dd9497767f8d59a5e83a91fce9722c1236f02075443492a56d",
@@ -367,10 +820,13 @@
     "sections/rational_coverage.tex": "4b3d75f5ca49c27be9c62311450c8c4e6d653bb1180e871b3bd6cc163fb6a4d4",
     "sections/rational_rank_obstruction.tex": "c02ecfbc90fd892e9fc8743b9634fe2d3806d01c6a992f1737cd19cd99d201f0",
     "sections/rational_tails.tex": "ea8a0f109aa5587bf180a05582121089800cc49bf752b2b025975253fc7de2e2",
+    "sections/real_exact_mean.tex": "cdf8a554338ad630b586f302153cfe5b56d993fcbbba002f15a4c35319971b62",
+    "sections/real_lower_tails.tex": "9d4486399a8bc76e1103a85cc09ae48137b9659aba15d39eb15246aef0b444c8",
     "sections/real_offsets_moments.tex": "3f1883744b6cdff3b587b1eaf79edba3f929796c2a463a250f0ce5cb24f5e1c9",
     "sections/real_offsets_profile.tex": "d4e05fc70374534961158abfe844538d9189159b3a3273b87b3f6c48591dbf06",
+    "sections/real_support_carries.tex": "3cbcb52b13b4f43acde92b7b43d41098c1b1bd5a8bbd1fcdd91c9bab799ff727",
     "sections/rewriting_barriers.tex": "6860cbefaf1f9b51c6d9c683443d4fb5f804bf502d38a2904f2d89736999d4db",
-    "sections/rstation_review.tex": "8ed8de9065ecee6ddb75b4c2d63a989d581d0d6d32bd1336d157449b70c4cc01",
+    "sections/rstation_review.tex": "03fa3592b611bf6f5487b595f8c9b93658710c40165a3058b18899f22dd5cd5a",
     "sections/search_evidence.tex": "4ec13979b785a050ffaa0f0b032f5c93e36ecd9fac95a7ff80840065aa1bd747",
     "sections/selectors.tex": "152bdbd011a41b7ea0e48ffbc276c79628f252c31823ba1e8dd7858844be4240",
     "sections/smaller_obligations.tex": "cd3840a6f4bcb620e30ca4426e960568b40768238a711808c431b6a47cf1fe73",
@@ -379,11 +835,13 @@
     "sections/source_cylinders_core.tex": "38e33391f46c4dde2544932aa663b12443e8751a8ad828c71991cb03e9ba7a91",
     "sections/source_equidistribution.tex": "5ebcdd011c46e89370bb2de3fa33564800c16439317a08d63b7e0b48d4bd0d72",
     "sections/source_equidistribution_proof.tex": "30a79ba2de7b968f4a8faca4f27fa43bbbcb228985bcf8dce6f2535bce7a7769",
+    "sections/source_gap_appendix.tex": "88f0e8ae712e5ad3dd368a527f917b920c1b551c302ba6e129e520eade60f642",
+    "sections/source_height_gap.tex": "825cb9f04370b22ded551ac2b3dd85739f7665708ef425e3386cb9342973d20a",
     "sections/source_interval_windows.tex": "3c82682c7dab80864152cb63948017aa23229f483028b18d8a7b99bb0b6912f3",
     "sections/source_logarithmic_precision.tex": "eb270a4e1741a2ba932111ca426afff4249afebd24a995bf4d6a76f5a89c9c0d",
     "sections/structured_families.tex": "f0dbb38e332d28b8bcd9ee40d00e31075dcc8a32c3d294ad1e2bd23d31710e9e",
     "sections/structured_word_obstruction.tex": "28d97f2d8638e7a965ff500a7037c31eaeaffbec2d7a36697c2cf1ec543fa752",
     "sections/tao_uniform_renewal.tex": "0e5edbb89bb524800771ec5d6c648cae4fb8440195c995f176ef33e385447020",
-    "source_manifest.json": "5aa279877aad7cac8167cc6750ed605baf9c4d31c985e1fe259472067d20ab69"
+    "source_manifest.json": "0a2a227817fe9f60e6538b3058234b87df6aa25c37a74acbf6b6688059e3f8d3"
   }
 }

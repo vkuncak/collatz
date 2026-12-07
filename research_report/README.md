@@ -9,8 +9,8 @@ The LaTeX entry point is [main.tex](main.tex); chapter sources are in
 in [references.bib](references.bib).
 
 This continuation includes merged main at
-e46fe75db528d572a436bb15ef6d7ce01d91e9d9, after PR #10.
-It is maintained on research/source-conditioned-offsets.
+2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672, after PR #11.
+It is maintained on research/source-height-gap.
 The current supporting research snapshot is recorded in main.tex and
 [source_manifest.json](source_manifest.json).
 
@@ -163,9 +163,32 @@ objective is an infinite residual reduction family outside the
 descriptions already excluded. The report gives exact formulations
 and explains the dependencies for either route.
 
+## Source height and the remaining target cost
+
+The current continuation proves that ordinary height plus the source's
+binary-length cylinder already selects zero or one word. Its exact mass
+and a growing mean-two family expose the inherent discrepancy scale.
+A censored no-descent product retains the original target N, while an
+actual r=2 trajectory shows why descent below an intermediate source can
+leave that target unreached. The apparent extra drift from the cutoff
+bound reproduces the existing balance margin.
+
+The real first moment now has an exact binomial-tail formula, square-root
+growth at mean two, and a Gaussian transition window. Exact finite lower
+tails, quantitative real support, and a terminal-carry lattice clarify
+the additional arithmetic needed. Near coefficient crossing, actual path
+guards leave only O(L) carries. Primitive Fourier decay extends through
+m+O(log m), while near-budget resonances delimit possible further
+extensions. The fixed positive linear-slack region remains open.
+
+Full proofs and finite-control scopes are in
+[source-height-gap/](../research_directions/source-height-gap/README.md).
+The orbit-sparsity and inverse-code literature direction is maintained
+separately on research/orbit-code-separation, stacked after this branch.
+
 ## rStation literature section
 
-The selected review covers post 6 and papers 1, 15, 16, 84, 173, 170, 32,
+The selected review covers post 6 and papers 1, 15, 16, 19, 84, 173, 170, 32,
 recording dates, versions, clock conventions, and audit status. It
 credits the elementary rational complexity overlap already proved here.
 Paper 173's finite-descent and superlinear-complexity arguments have
@@ -191,15 +214,15 @@ branches and their concrete entry points:
 - research/structured-parity-approximation
 - research/first-passage-offsets
 - research/source-conditioned-offsets
+- research/source-height-gap
+- research/orbit-code-separation
 
 They inherit the common exposition. The source-conditioned continuation
-depends on the first-passage component already merged in PR #10; it
-has no unmerged sibling dependency. Their direction notes state what is established, what is
-conditional, and what next result would make progress. The structured
-branch includes the finite factor graph, the completed arithmetic
-audit, actual-run refinements, and the remaining finite-coordinate
-obligation. The current component is
-[source-conditioned-offsets/](../research_directions/source-conditioned-offsets/README.md).
+was merged in PR #11. The current source-height branch has no unmerged
+dependency and should be merged before the separate orbit-code branch.
+Their component notes preserve the distinction between pointwise source
+arithmetic, composition ensembles, and inverse paths. The current component
+is [source-height-gap/](../research_directions/source-height-gap/README.md).
 
 ## Build and verify
 
@@ -225,13 +248,19 @@ theorems by sampling. The seven paper 173 component drivers and their
 finite scopes are listed in
 [the paper 173 component](../research_directions/structured-parity-approximation/paper173/README.md).
 The five first-passage checkers are listed in that component's README.
-The three new exact arithmetic drivers are:
+The three exact source-conditioned drivers are:
 
     python3 research_directions/source-conditioned-offsets/verify_partial_conditioning.py
     python3 research_directions/source-conditioned-offsets/verify_real_profile.py
     python3 research_directions/source-conditioned-offsets/verify_source_equidistribution.py
 
-All 435 research-source hashes frozen before this continuation remain unchanged.
+The current component's three exact drivers are:
+
+    python3 research_directions/source-height-gap/check_height_debt_boundaries.py
+    python3 research_directions/source-height-gap/verify_real_mean.py
+    python3 research_directions/source-height-gap/verify_small_tail.py
+
+All 458 research-source hashes frozen before this continuation remain unchanged.
 The historical 11 formal receipts, 188 artifact hashes, and 464 audited
 Lean declarations retain their original scope. No new Lean declaration
 or replay of the historical Lean suite is claimed.
@@ -239,8 +268,8 @@ or replay of the historical Lean suite is claimed.
 ## Provenance and review
 
 All repository source links are pinned to the supporting research
-snapshot. The source manifest preserves the 435 earlier source hashes and adds
-the source-conditioned component, written proofs, and finite audit records.
+snapshot. The source manifest preserves the 458 earlier source hashes and adds
+the source-height component, written proofs, and finite audit records.
 [REVIEW.md](REVIEW.md) records this revision's review before the
 historical reviews.
 [dependency_review.md](dependency_review.md) explains the allocation

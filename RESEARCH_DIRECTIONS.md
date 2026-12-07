@@ -2,12 +2,13 @@
 
 The common expository revision was merged into main in PR #8, and the
 finite-complexity audit and structured-parity continuation in PR #9.
-The first-passage offset analysis was merged in PR #10. This
-source-conditioned continuation starts from main at
-e46fe75db528d572a436bb15ef6d7ce01d91e9d9.
+The first-passage offset analysis was merged in PR #10 and the source-conditioned
+continuation in PR #11. The current source-height work starts from main at
+`2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672`.
 
-The directions share the merged foundations and do not depend on an
-unmerged sibling continuation.
+The source-height and orbit-code continuations are separate, stacked branches.
+Merge source height first; orbit-code separation then adds the literature
+reconstruction and its distinct forward/inverse interface.
 
 | Branch | Entry point | Next decisive result |
 |---|---|---|
@@ -16,6 +17,9 @@ unmerged sibling continuation.
 | [research/structured-parity-approximation](https://github.com/vkuncak/collatz/tree/research/structured-parity-approximation) | research_directions/structured-parity-approximation/README.md | An approximation certificate covering arbitrary bad prefixes, or a proved actual finite-complexity premise. |
 | [research/first-passage-offsets](https://github.com/vkuncak/collatz/tree/research/first-passage-offsets) | research_directions/first-passage-offsets/README.md | A source-dependent bound on a bad event under exact dyadic admissibility, using drift-preserving offset estimates where applicable. |
 | [research/source-conditioned-offsets](https://github.com/vkuncak/collatz/tree/research/source-conditioned-offsets) | research_directions/source-conditioned-offsets/README.md | An exact arithmetic incompatibility or a source-dependent count bound fine enough to exclude one bad residual word; the partial-source laws and ordinary-source estimates are established. |
+
+| [research/source-height-gap](https://github.com/vkuncak/collatz/tree/research/source-height-gap) | research_directions/source-height-gap/README.md | Exclude the exact height-selected bad word, or the finite terminal-carry window under actual no-descent guards; positive linear-slack Fourier extension remains an auxiliary open input. |
+| [research/orbit-code-separation](https://github.com/vkuncak/collatz/tree/research/orbit-code-separation) | Separate continuation after source height | Translate the checked orbit-sparsity and integer-code separation facts into a forward source-specific statement with all moving-root dependencies retained. |
 
 ## Shared foundation
 
@@ -35,14 +39,12 @@ of those arguments is claimed.
 
 ## Integration order
 
-The common exposition, paper 173 continuation, and first-passage results
-are already merged. The source-conditioned continuation can be merged
-directly onto main after PR #10; it has no unmerged dependency.
-The inverse and actual-parity research
-briefs can be reviewed independently in either order.
-Neither is a prerequisite of the source-conditioned results. Future continuations should
-stay in their own directories until an established result is ready
-for report integration.
+The common exposition, paper 173 continuation, first-passage results, and
+source-conditioned results are already merged. Merge research/source-height-gap
+onto main first. The separate research/orbit-code-separation continuation is
+stacked after it. The inverse and actual-parity research briefs remain
+independently reviewable. Future established results should remain in their
+own component directories until report integration.
 
 When a result becomes a dependency of another branch, record its
 precise theorem and supporting commit. Do not treat a proposed lemma,
@@ -51,6 +53,6 @@ premise. Keep source-specific balance, structured-word restrictions,
 and universal reduction coverage as distinct conclusions.
 
 Branches can be deleted once their commits are reachable from main.
-The source-conditioned branch should be retained until this continuation is
+The source-height and orbit-code branches should be retained until their work is
 merged or deliberately abandoned; the same rule applies to any
 unmerged inverse or actual-parity notes.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "9111b0446b2f3d84064ee1a0650543e021d7fe3c",
-  "scope": "Integrity of all 435 earlier research sources and historical formal receipts, plus exact partial-source laws, source equidistribution, real profiles, elementary ensemble descent, independent assistant reviews, and finite exact controls. No specified residual-source descent, universal coverage, literature-priority claim, or historical Lean replay.",
+  "research_snapshot": "6b841c194a65b54f111aac397d88a3688feb5f83",
+  "scope": "Integrity of all 458 earlier frozen research sources and historical formal receipts, plus source-height selection, original-target debt, exact real moments, lower tails/carries, and Fourier boundaries. Internal mathematical review and finite controls; no all-index residual descent, universal coverage, priority claim, or historical Lean replay.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -460,7 +460,32 @@
     "research_report/sections/paper173_interface.tex": "6948c6d20aec5df552d5f913d23eee39b277fd080ba9a0e8436cf359c6084201",
     "research_report/sections/paper173_proof.tex": "ec2c6a5ff6f55413e8ba583503db53822f2e19318226fc51e9df626d80f960a6",
     "research_report/sections/paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
-    "research_report/sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928"
+    "research_report/sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928",
+    "research_directions/source-height-gap/DEEP_CONDUCTORS.md": "90b3a9867068390007608a9cb827fbc72554a810f02d24e8f22a0aa59418175a",
+    "research_directions/source-height-gap/DEEP_CONDUCTORS_REVIEW.md": "54e52fc53637ba23e2dd5aafedf7cb30bf8a28b43dba40da03954021f3ccc935",
+    "research_directions/source-height-gap/DEEP_CONDUCTOR_REVIEW.md": "14183c0bb3f1917cadbc3a6f965164bf542187631d280d1784b4c4bc1ffa7bf3",
+    "research_directions/source-height-gap/EXACT_REAL_MEAN.md": "a2d4692e36a33bdaa3deeaf15c3e49c1b5f3563a4a0117c577e0d54e68aac725",
+    "research_directions/source-height-gap/EXACT_REAL_MEAN_REVIEW.md": "9debedb1378f87b0da15d38d1d401cbab918ee645a02a5a27c62f8b605dad218",
+    "research_directions/source-height-gap/EXACT_REAL_MEAN_SECOND_REVIEW.md": "9f78c60b8b2c927a39c9bfabc7f7109434b9e3207e145169d52d421269a18bb7",
+    "research_directions/source-height-gap/FIRST_BRANCH_INTEGRATION_REVIEW.md": "1b24118278120539afbb94d49078e68c23cf7d446dd4942b80b0c76bad39409b",
+    "research_directions/source-height-gap/HEIGHT_SELECTION_AND_TARGET_DEBT.md": "d488da1c12899e42c300046fe9504bd8adbb29ed398a42e19bfd543b34d1ab59",
+    "research_directions/source-height-gap/HEIGHT_TAIL_REVIEW.md": "83a742bbad6ab984e312a5ecadadd1d6f73901db03674886dd0c02366a4c0743",
+    "research_directions/source-height-gap/INTEGRATION_REVIEW.md": "3d18eeeb03f942fddc2c06fecb24e2e4f03e4ab411cf6e7bea55c94771b883ad",
+    "research_directions/source-height-gap/NON_HAAR_PERIODIZATION.md": "72b6aca1bd527daded3521d2201c42c646b473b8b42d40a1579a17d95999cacd",
+    "research_directions/source-height-gap/README.md": "7b8e4ffcc096a260d2690bfcb1286907b5012e4b2445f5ef0a4d55ab92901b8b",
+    "research_directions/source-height-gap/SMALL_TAIL_AND_CARRY.md": "5ca37a53b4ddcbdc6d30c4affaee347a578914680c05a754718193da11e9d2f8",
+    "research_directions/source-height-gap/SOURCES.md": "b20cb8f82d4cbd50c49a39345976ef6cc42409492dbe8ee16e87f6c4716f24fd",
+    "research_directions/source-height-gap/artifact_manifest.json": "5b10672cd27bcbffe11aae497613b500110766b8a9bf8ad96e5d310d8f8bf764",
+    "research_directions/source-height-gap/check_height_debt_boundaries.py": "0044bf07c09db0d0464eb681574f9a2086e43a1441c3a64128af22e4dc8f6dc5",
+    "research_directions/source-height-gap/deep_character_negative_scans.json": "d5bfe631c06c49f6bc8393e0f10332e7d812b59411335f6bc27c6c015440c7f5",
+    "research_directions/source-height-gap/deep_character_probe.json": "ea6bffdcca150000c69a4b7d2c33644f96e147aee1cdf70f7852ff636afddb63",
+    "research_directions/source-height-gap/height_debt_boundary_receipt.json": "155576bd50cc9094b108feda2a1c555eba25cc7e04ab3b6b40a623798929c5ec",
+    "research_directions/source-height-gap/probe_deep_characters.py": "7343302906588af188b4e02b5d72835a72c16632e53acc31035dbd4fdd5c11fd",
+    "research_directions/source-height-gap/proof_review.json": "6fe1766784272c753e554380a920228a56dc2f61094cdfdb8fc7b420eb5e67bf",
+    "research_directions/source-height-gap/real_mean_receipt.json": "8f0f8e2222da027ab0cec677370c1dc3e7887e89b208600f24acfd403dab8d20",
+    "research_directions/source-height-gap/small_tail_receipt.json": "96d41f67bc257fb610236d2e6392b6cb95c884769df6cf6c96d8e2c12b29a093",
+    "research_directions/source-height-gap/verify_real_mean.py": "5b2428a7c17c5d9db64db94fb6c177aacd405cc247efbe2ae11d937250b6f826",
+    "research_directions/source-height-gap/verify_small_tail.py": "53b9b87d843a6961d5d491aae02be8473f38b8438f8456ee82b0b37dd17b216f"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -594,5 +619,23 @@
     "new_Lean_proof": false,
     "literature_priority_established": false,
     "previous_source_hashes_preserved": 435
+  },
+  "source_height_gap": {
+    "artifact_manifest": "research_directions/source-height-gap/artifact_manifest.json",
+    "frozen_artifacts": 24,
+    "validation_drivers": 3,
+    "baseline_main": "2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672",
+    "exact_height_selection_proved": true,
+    "original_target_debt_proved": true,
+    "new_uniform_descent_range_proved": false,
+    "exact_first_moment_and_window_proved": true,
+    "finite_lower_tails_and_carries_proved": true,
+    "logarithmic_conductor_extension_proved": true,
+    "budget_boundary_resonances_proved": true,
+    "fixed_linear_slack_extension_proved": false,
+    "all_index_growing_endpoint_proved": false,
+    "new_Lean_proof": false,
+    "literature_priority_established": false,
+    "previous_source_hashes_preserved": 458
   }
 }

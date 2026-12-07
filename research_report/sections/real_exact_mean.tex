@@ -1,0 +1,183 @@
+\subsection{An exact mean and its transition at valuation mean two}
+\label{realmean:subsection}
+
+The real limiting law need not have a finite first moment.  A finite
+composition ensemble always does, and fixing the division total changes
+its growth rate.  The next calculation makes that distinction explicit.
+Put
+\[
+ C_{n,s}=\binom{s-1}{n-1},\quad \lambda_{n,s}=\frac{3^n}{2^s},
+ \qquad T_p(s,n)=\Pr\{\operatorname{Bin}(s,p)\ge n\}.
+\]
+
+\begin{theorem}[Exact fixed-total first moment]
+\label{realmean:exact}
+For every $s\ge n\ge1$,
+\begin{equation}
+ \mathbb E_{\mathcal C_{n,s}}F_n
+ =\frac{2^{s-1}}{C_{n,s}}
+       \bigl(T_{3/4}(s,n)-T_{1/2}(s,n)\bigr)
+       +\frac{\lambda_{n,s}-1}{2}.
+ \label{realmean:formula}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Reversal preserves the uniform composition law and turns the offset into
+$G_n=\sum_{j=1}^n3^{j-1}2^{-S_j}$.  With
+$U(x)=x/(1-x)$ and $V(x)=x/(2-x)$, formal power series give
+\begin{align*}
+ \sum_{s\ge n}C_{n,s}\mathbb EF_n\,x^s
+ &=\sum_{j=1}^n3^{j-1}V(x)^jU(x)^{n-j}\\
+ &=\frac{1-x}{1-2x}
+       \left[\left(\frac{3x}{2-x}\right)^n
+                    -\left(\frac{x}{1-x}\right)^n\right].
+\end{align*}
+The waiting time for the $n$th success in Bernoulli trials gives
+\[
+ T_p(s,n)=p^n\sum_{j=0}^{s-n}\binom{n+j-1}{j}(1-p)^j.
+\]
+The coefficient of $x^k$ in $(1-x)/(1-2x)$ is one at $k=0$
+and $2^{k-1}$ otherwise.  Thus the two bracketed terms, after
+multiplication, have $x^s$ coefficients
+\[
+ 2^{s-1}T_{3/4}(s,n)+\tfrac12\lambda_{n,s}C_{n,s},
+ \qquad 2^{s-1}T_{1/2}(s,n)+\tfrac12 C_{n,s}.
+\]
+Subtracting and dividing by $C_{n,s}$ proves the formula.
+\end{proof}
+
+\begin{corollary}[Critical square-root growth]
+\label{realmean:critical}
+For $n\ge1$,
+\begin{equation}
+ 0<\mathbb E_{\mathcal C_{n,2n}}F_n<\sqrt n,
+ \qquad
+ \mathbb E_{\mathcal C_{n,2n}}F_n
+   =\frac{\sqrt\pi}{2}\sqrt n-1+O(n^{-1/2}).
+ \label{realmean:critical-growth}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Let $c_n=\binom{2n}{n}$ and
+$\varepsilon_n=\Pr\{\operatorname{Bin}(2n,3/4)\le n-1\}$.
+Binomial symmetry in \eqref{realmean:formula} gives exactly
+\[
+ \mathbb EF_n=\frac{4^n}{2c_n}-1+\frac12(3/4)^n
+                       -\frac{4^n}{c_n}\varepsilon_n.
+\]
+The inequality $c_n/4^n\ge1/(2\sqrt n)$ follows by induction,
+because $(2n+1)/(2n+2)\ge\sqrt{n/(n+1)}$.
+It proves the upper bound after discarding the last, nonpositive term.
+Positivity is termwise.  Markov's inequality applied to $3^{-X}$,
+where $X\sim\operatorname{Bin}(2n,3/4)$, yields
+$\varepsilon_n\le(3/4)^n$.  Stirling's formula then proves the
+asymptotic expansion.
+\end{proof}
+
+For comparison, the unconditioned $n$-term geometric-mean-two series
+has expectation $n/3$: each of its $n$ summands has expectation $1/3$.
+The infinite limiting series has infinite expectation by
+Proposition~\ref{realoffset:moment-threshold}.  Neither fact conflicts
+with the conditional square-root growth.
+
+\begin{proposition}[Means away from two and the transition window]
+\label{realmean:regimes}
+Write $\mu_n=s/n$ and
+$H(\mu)=\mu\log\mu-(\mu-1)\log(\mu-1)$.
+Uniformly on compact intervals $K\subset(\kappa,2)$,
+\begin{equation}
+ \mathbb EF_n\sim\frac{2^{s-1}}{\binom{s-1}{n-1}}
+ \sim\sqrt{\frac{\pi n\mu_n(\mu_n-1)}2}\,
+       \exp\!\bigl(n[\mu_n\log2-H(\mu_n)]\bigr).
+ \label{realmean:subcritical-first-moment}
+\end{equation}
+Uniformly on compact intervals $K\subset(2,\infty)$,
+\begin{equation}
+ \mathbb EF_n-\frac1{\mu_n-2}\longrightarrow0.
+ \label{realmean:finite-mean}
+\end{equation}
+If $(s-2n)/\sqrt n\to a\in\mathbb R$, then
+\begin{equation}
+ \frac{\mathbb EF_n}{\sqrt n}
+   \longrightarrow \sqrt\pi\,e^{a^2/4}\Phi(-a/\sqrt2),
+ \label{realmean:critical-window}
+\end{equation}
+where $\Phi$ is the standard normal distribution function.
+\end{proposition}
+\begin{proof}
+On $K\subset(\kappa,2)$, elementary exponential binomial-tail
+bounds make $T_{3/4}$ tend to one and $T_{1/2}$ tend to zero,
+uniformly and exponentially.  Stirling's formula gives the first
+display; its exponent is positive away from two.
+
+For $K\subset(2,\infty)$, rewrite their difference using lower tails.
+The scaled lower tail at $p=1/2$ is
+\[
+ \frac1{2C_{n,s}}\sum_{j=0}^{n-1}\binom{s}{j}.
+\]
+Relative to its last term, successive backward ratios tend to
+$1/(\mu_n-1)$ and are bounded uniformly by a constant below one.
+Since $\binom{s}{n-1}/C_{n,s}=s/(s-n+1)$, dominated geometric
+summation gives the limit $\mu_n/[2(\mu_n-2)]$.
+The corresponding scaled last term at $p=3/4$ is $O_K(\lambda_{n,s})$,
+and its backward ratios are bounded by
+$1/[3(\min K-1)]<1$.  This contribution tends to zero.
+Finally $(\lambda_{n,s}-1)/2\to-1/2$, proving
+\eqref{realmean:finite-mean} without a uniform-integrability assumption.
+
+In the transition window, Stirling gives
+\[
+ \frac{2^{s-1}}{\sqrt n\binom{s-1}{n-1}}
+       \longrightarrow\sqrt\pi e^{a^2/4}.
+\]
+Here $T_{3/4}\to1$ exponentially, whereas
+$T_{1/2}\to\Phi(a/\sqrt2)$ and $\lambda_{n,s}\to0$.
+The binomial central limit step follows by using Stirling uniformly
+on a bounded standardized window, summing Gaussian Riemann sums,
+and controlling the outside tails by Chebyshev before enlarging the
+window.  Substitution in \eqref{realmean:formula} completes the proof.
+\end{proof}
+
+\begin{corollary}[A smaller explicit deep-conductor obstruction]
+\label{realmean:finite-resonance}
+In the source-one cylinder with original length $240$, total $480$,
+and source precision $121$, the adjusted law has length $180$ and
+total $360$.  At primitive frequency $2^{360}$ modulo $3^{240}$,
+the conditional Fourier magnitude is strictly larger than
+$9999/10000$.
+\end{corollary}
+\begin{proof}
+More generally, use the source-one cylinder of
+Example~\ref{sourcecyl:finite-counterexample} with
+$n=4q,s=8q,h=2q+1$.  Its adjusted parameters are $m=3q,u=6q$.
+The translation phase has modulus one.  The exact dyadic-denominator
+cancellation and $|e^{it}-1|\le|t|$ give the lower bound
+\[
+ 1-2\pi\sqrt{3q}\,(64/81)^q
+\]
+by Corollary~\ref{realmean:critical}.
+At $q=60$, use $\pi<4$, $\sqrt{180}<14$, and the exact integer
+inequality $112\cdot10^4\cdot64^{60}<81^{60}$.
+\end{proof}
+
+\subsection{Polynomial moments as exact ensemble quantities}
+
+For an integer $r\ge0$, define the formal power series
+\[
+ P_{n,r}(x)=\sum_{s\ge n}x^s
+        \sum_{a\in\mathcal C_{n,s}}F_n(a)^r.
+\]
+Appending the final valuation gives
+$F_n=2^{-a_n}(3F_{n-1}+1)$.  Expanding the $r$th power and
+summing over $a_n\ge1$ proves the triangular recurrence
+\begin{equation}
+ P_{n,r}(x)=\frac{x}{2^r-x}
+       \sum_{j=0}^r\binom rj3^jP_{n-1,j}(x),
+ \quad P_{0,0}=1,\quad P_{0,r}=0\ (r>0).
+ \label{realmean:polynomial-recursion}
+\end{equation}
+Thus every $P_{n,r}$ is rational.  The cases $r=0,1$ recover the
+composition count and the preceding mean calculation.  These
+polynomial moments describe an ensemble; no monotone polynomial
+measure for the actual trajectory is asserted.
+\source{research_directions/source-height-gap/EXACT_REAL_MEAN.md}

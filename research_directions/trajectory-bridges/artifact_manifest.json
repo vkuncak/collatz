@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "component": "trajectory-bridges",
+  "scope": "Integrity of reviewed proofs, exact finite receipts, and their figure; hashes are not mathematical proofs.",
+  "files_sha256": {
+    "COMPARATIVE_TRACE.md": "f2d1b9b18d62c2e90a557a32c15e99a17475a5156b77acff9c0c2212fd76182d",
+    "CROSS_COORDINATE_BRIDGES.md": "881dd3bf253903f662921faec597cfdbda0e5d627f6ed35027c2d8f0a46a6404",
+    "CROSS_REVIEW.md": "4ce3e92a07a209662b65c25b168b32754bfcc665320ab127432b9887024f3719",
+    "GLOBAL_BRIDGES.md": "c072bec60ff8543f2e710afb1f7676387be0376529b415c4cbd3674887240cd2",
+    "GLOBAL_REVIEW_OF_TRACE.md": "f1baffc939ad92be16143c465aad98116d6cb779e8103cec88a6a0607cad7607",
+    "README.md": "8022b97b2c84af5f641ae6f89b231daf7f30ef4cc79b618177babb2a3f37d724",
+    "ROOT_REVIEW.md": "d49ef2c59b48a48321b8829f206fc081b3d157ee8e60e59aa3a8c7e920f317b5",
+    "SOURCES.md": "45d35779d5c55e608c35593e88845025c9ae7a2d5d99f86b1a6a9da325147f0d",
+    "SYNTHESIS.md": "0d49bc37dc145689aba7992e65e523ee2e1f91e6fa21402b114906ed7828ffcb",
+    "TRACE_REVIEW.md": "bc12b032ea192ccae641e4e45a1c73981f01697a8125fc05fd966df6f7276f70",
+    "comparative_trace_independent_review.json": "dcd03fec4391ee382abdb774896a0f205521738a4468d87aced211ce280d0e8d",
+    "comparative_trace_receipt.json": "ff90fcd7b82d65b245b21fbc674a04174aba781989ed57e856e030d07bb646ac",
+    "cross_coordinate_receipt.json": "7fab00b6f656968ef3ed3922dced82c1a2b4635222e3904fa398feb4c784a42d",
+    "global_bridges_receipt.json": "4c5b464d98eedccea4d9e7fe98cfb50334158b5940bc790e21db1d7a0349b5a5",
+    "plot_comparative_trace.py": "0c1f1e3609a5ce363c7b56c204587df5398d64f0aad85326943163ffa9505257",
+    "plot_receipt.json": "932433be53e037e8ada77565cd7f0cecdc637e7b76345a43be68edec80b69b32",
+    "proof_review.json": "882618764d77c7e8e21af388d83e1022ad296d554543c4242bc9891dc297a451",
+    "trajectory_comparison.pdf": "0ddef380afac5d667b1a212a27c04d6c9ab8f29e5bb4c8ea0aa70eb89b6ff481",
+    "trajectory_comparison.png": "559b05b28ac38c07710dfc3fb6e44549d6cca7ede551a922247f1a1a306f1033",
+    "verify_comparative_trace.py": "594192d3b10068607b81fde7fb2a8d0d7a397bee028ac05698c56e0bae5e314d",
+    "verify_cross_coordinate.py": "126360406423cf9e28d9ff9bf57e1f20b012a181fe7f3ea9f855b1980867b189",
+    "verify_global_bridges.py": "5a495e92dde46ba3c8f8e3fac3c84ee20c4fa740583e65c1376872dfd71dbcd7"
+  }
+}

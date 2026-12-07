@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "scope": "Visualization of an exact finite receipt; real logarithms use floating point for drawing only.",
+  "driver_sha256": "0c1f1e3609a5ce363c7b56c204587df5398d64f0aad85326943163ffa9505257",
+  "input_sha256": "ff90fcd7b82d65b245b21fbc674a04174aba781989ed57e856e030d07bb646ac",
+  "outputs_sha256": {
+    "trajectory_comparison.pdf": "0ddef380afac5d667b1a212a27c04d6c9ab8f29e5bb4c8ea0aa70eb89b6ff481",
+    "trajectory_comparison.png": "559b05b28ac38c07710dfc3fb6e44549d6cca7ede551a922247f1a1a306f1033"
+  }
+}

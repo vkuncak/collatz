@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "1931949db1c1e6bbaf246e1c5de8139fbd046c28",
-  "scope": "Integrity of all 529 earlier frozen sources and the reviewed residual parameter, bridge, slack and source-cylinder continuation. Exact finite controls supplement ordinary proof review; no uniform descent or new historical formal replay.",
+  "research_snapshot": "8fba8d779b66948be807599c34426549449409cd",
+  "scope": "Integrity of all 570 earlier frozen sources and the reviewed common-trajectory bridges, exact controls, and expository figure. No uniform descent, entire-family termination, or new historical formal replay.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -572,7 +572,30 @@
     "research_directions/residual-slack-profiles/review_parameter_witnesses.py": "32617af196c6c3e6ccd1fd1c63c0f3e099c37ec4478ad1a871eb189779ede360",
     "research_directions/residual-slack-profiles/slack_profiles.tex": "12bfccc486b7bee75da30ec60815abcf4ac77cbc194246a01fd839190bf2e2a4",
     "research_directions/residual-slack-profiles/slack_profiles_receipt.json": "3ca5919e87bb7fe79a7641930c50ff8f5c1e50614b7c6299163c9c799690276b",
-    "research_directions/residual-slack-profiles/verify_slack_profiles.py": "4cb56531270624fa48ae64f1999a25612391744dadae476edc03c484a190d297"
+    "research_directions/residual-slack-profiles/verify_slack_profiles.py": "4cb56531270624fa48ae64f1999a25612391744dadae476edc03c484a190d297",
+    "research_directions/trajectory-bridges/COMPARATIVE_TRACE.md": "f2d1b9b18d62c2e90a557a32c15e99a17475a5156b77acff9c0c2212fd76182d",
+    "research_directions/trajectory-bridges/CROSS_COORDINATE_BRIDGES.md": "881dd3bf253903f662921faec597cfdbda0e5d627f6ed35027c2d8f0a46a6404",
+    "research_directions/trajectory-bridges/CROSS_REVIEW.md": "4ce3e92a07a209662b65c25b168b32754bfcc665320ab127432b9887024f3719",
+    "research_directions/trajectory-bridges/GLOBAL_BRIDGES.md": "c072bec60ff8543f2e710afb1f7676387be0376529b415c4cbd3674887240cd2",
+    "research_directions/trajectory-bridges/GLOBAL_REVIEW_OF_TRACE.md": "f1baffc939ad92be16143c465aad98116d6cb779e8103cec88a6a0607cad7607",
+    "research_directions/trajectory-bridges/README.md": "8022b97b2c84af5f641ae6f89b231daf7f30ef4cc79b618177babb2a3f37d724",
+    "research_directions/trajectory-bridges/ROOT_REVIEW.md": "d49ef2c59b48a48321b8829f206fc081b3d157ee8e60e59aa3a8c7e920f317b5",
+    "research_directions/trajectory-bridges/SOURCES.md": "45d35779d5c55e608c35593e88845025c9ae7a2d5d99f86b1a6a9da325147f0d",
+    "research_directions/trajectory-bridges/SYNTHESIS.md": "0d49bc37dc145689aba7992e65e523ee2e1f91e6fa21402b114906ed7828ffcb",
+    "research_directions/trajectory-bridges/TRACE_REVIEW.md": "bc12b032ea192ccae641e4e45a1c73981f01697a8125fc05fd966df6f7276f70",
+    "research_directions/trajectory-bridges/artifact_manifest.json": "9a257de21c6c5f2e259e1026c332a81b8dc95ccaf13844c1de63adc6ad1f0115",
+    "research_directions/trajectory-bridges/comparative_trace_independent_review.json": "dcd03fec4391ee382abdb774896a0f205521738a4468d87aced211ce280d0e8d",
+    "research_directions/trajectory-bridges/comparative_trace_receipt.json": "ff90fcd7b82d65b245b21fbc674a04174aba781989ed57e856e030d07bb646ac",
+    "research_directions/trajectory-bridges/cross_coordinate_receipt.json": "7fab00b6f656968ef3ed3922dced82c1a2b4635222e3904fa398feb4c784a42d",
+    "research_directions/trajectory-bridges/global_bridges_receipt.json": "4c5b464d98eedccea4d9e7fe98cfb50334158b5940bc790e21db1d7a0349b5a5",
+    "research_directions/trajectory-bridges/plot_comparative_trace.py": "0c1f1e3609a5ce363c7b56c204587df5398d64f0aad85326943163ffa9505257",
+    "research_directions/trajectory-bridges/plot_receipt.json": "932433be53e037e8ada77565cd7f0cecdc637e7b76345a43be68edec80b69b32",
+    "research_directions/trajectory-bridges/proof_review.json": "882618764d77c7e8e21af388d83e1022ad296d554543c4242bc9891dc297a451",
+    "research_directions/trajectory-bridges/trajectory_comparison.pdf": "0ddef380afac5d667b1a212a27c04d6c9ab8f29e5bb4c8ea0aa70eb89b6ff481",
+    "research_directions/trajectory-bridges/trajectory_comparison.png": "559b05b28ac38c07710dfc3fb6e44549d6cca7ede551a922247f1a1a306f1033",
+    "research_directions/trajectory-bridges/verify_comparative_trace.py": "594192d3b10068607b81fde7fb2a8d0d7a397bee028ac05698c56e0bae5e314d",
+    "research_directions/trajectory-bridges/verify_cross_coordinate.py": "126360406423cf9e28d9ff9bf57e1f20b012a181fe7f3ea9f855b1980867b189",
+    "research_directions/trajectory-bridges/verify_global_bridges.py": "5a495e92dde46ba3c8f8e3fac3c84ee20c4fa740583e65c1376872dfd71dbcd7"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -741,5 +764,25 @@
     "new_Lean_proof": false,
     "literature_priority_established": false,
     "previous_source_hashes_preserved": 483
+  },
+  "trajectory_bridges": {
+    "artifact_manifest": "research_directions/trajectory-bridges/artifact_manifest.json",
+    "frozen_artifacts": 22,
+    "baseline_main": "3fecd2c5b21ea98dc9d45d02ca678e6a75ae9999",
+    "guarded_height_band_proved": true,
+    "persistent_source_error_proved": true,
+    "primitive_center_word_classification_proved": true,
+    "target_product_obstruction_scope": "Fixed residual parameter, guarded critical checkpoint, hypothetical nonrepeating positive orbit, v3(y-N)<n.",
+    "actual_r4_first_shortcut_descent": 604,
+    "actual_r4_first_odd_descent": 216,
+    "actual_r4_time_to_one": 1306,
+    "formal_J71_matched_source_bits": 52,
+    "shadow_family_scope": "Exactly k initial (1,2) valuation blocks, then valuation3; no assertion of immediate descent or termination of every member.",
+    "trace_checks": 23344,
+    "guarded_height_band_controls": 1224,
+    "uniform_residual_descent_proved": false,
+    "universal_Collatz_coverage_proved": false,
+    "new_Lean_declarations": 0,
+    "previous_source_hashes_preserved": 570
   }
 }

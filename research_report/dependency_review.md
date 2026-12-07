@@ -694,3 +694,33 @@ existing first-crossing threshold at a cycle minimum. Parameter inversion
 implements the already proved checkpoint isometry. The final proof program
 keeps exact middle-source attainability open; no ensemble, formal-completion,
 or bounded-depth search conclusion is promoted to actual residual descent.
+
+
+## Common-trajectory bridges (7 December 2026)
+
+The new `trajectory_bridges.tex` follows the chronological chapter and
+precedes the final proof program. It uses the existing affine parity and
+inverse lemmas, first-crossing bound and residual budget, source congruence,
+slack occupation identity, chronological convergence and reduced-product
+formula, and elementary word commutation. No new deep external theorem is
+introduced. Published ESS and Tao results retain their existing hypotheses
+and distinct quantifiers.
+
+The height-band proof uses formal appended even letters only in an affine
+word calculation; it claims no actual parity for them. The target-product
+bound requires fixed residual parameter, all earlier coefficient guards,
+a hypothetical nonrepeating positive orbit, and v3(y−N)<n. The latter
+condition is automatic at the critical objective but is explicitly retained.
+The source-error lemma distinguishes the even terminal checkpoint from the
+later nonintegral formal state. The primitive-center lemma uses explicit
+periodic anchors, not general rational periodicity. The shadow family is
+only a finite-prefix result. Eventual cycles and nonrepeating symbolic
+counterexamples are kept separate.
+
+All previous frozen research artifacts and labeled statement blocks are
+preserved. The source notes and three exact drivers have ordinary internal
+cross-review; the final trace has 23,344 checks, including four additional
+root-replayed integer equalities after the earlier independent 23,340-check
+replays. No historical Python or Lean suite is claimed to have been rerun.
+The final source/reference/build and visual checks are recorded in
+`report_validation.json`.

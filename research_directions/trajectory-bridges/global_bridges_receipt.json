@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "scope": "Finite exact controls for affine-center identities, primitive-center word comparisons, fixed-anchor identities and the positive shadowing family for k=1..40; no uniform Collatz, infinite-orbit, or empirical lower-bound claim.",
+  "driver_sha256": "5a495e92dde46ba3c8f8e3fac3c84ee20c4fa740583e65c1376872dfd71dbcd7",
+  "arithmetic": "exact Python integers and fractions.Fraction",
+  "word_catalogue": {
+    "alphabet": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "maximum_length": 5,
+    "words": 1364,
+    "distinct_centers": 1336,
+    "common_center_comparisons": 28
+  },
+  "actual_sources": "positive odd integers 1 through 127",
+  "block_defect_checks": 9600,
+  "fixed_anchor_identity_checks": 1152,
+  "mixed_center_telescoping_checks": 3,
+  "shadowing_family": {
+    "k_range": [
+      1,
+      40
+    ],
+    "block_boundary_checks": 860,
+    "binary_pattern": "1^(3k-2)011",
+    "exact_next_valuation_after_2k_steps": 3,
+    "exit_need_not_descend": {
+      "k": 9,
+      "source": 268435451,
+      "state_after_exit": 290565365
+    }
+  },
+  "example_k_1": {
+    "states": [
+      11,
+      17,
+      13,
+      5,
+      1
+    ],
+    "valuations": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "fixed_center_5_shifts_first_three": [
+      16,
+      22,
+      18
+    ],
+    "phase_center_shifts_first_three": [
+      16,
+      24,
+      18
+    ],
+    "fixed_center_5_completions_first_three": [
+      "5",
+      "11/3",
+      "5"
+    ],
+    "phase_center_completions_first_three": [
+      "5",
+      "5",
+      "5"
+    ]
+  },
+  "limits": "Finite controls of proved identities; no universal Collatz claim or empirical lower-bound update."
+}

@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "date": "2026-12-07",
+  "baseline_main": "3fecd2c5b21ea98dc9d45d02ca678e6a75ae9999",
+  "manuscript_baseline": "46d484dc99523c9af2bcb424ccb5f0e3d0482efb",
+  "scope": "Ordinary proof review and exact finite controls of shared trajectory coordinates and examples; no proof-assistant replay or universal Collatz conclusion.",
+  "review_artifacts_sha256": {
+    "ROOT_REVIEW.md": "d49ef2c59b48a48321b8829f206fc081b3d157ee8e60e59aa3a8c7e920f317b5",
+    "CROSS_REVIEW.md": "4ce3e92a07a209662b65c25b168b32754bfcc665320ab127432b9887024f3719",
+    "TRACE_REVIEW.md": "bc12b032ea192ccae641e4e45a1c73981f01697a8125fc05fd966df6f7276f70",
+    "GLOBAL_REVIEW_OF_TRACE.md": "f1baffc939ad92be16143c465aad98116d6cb779e8103cec88a6a0607cad7607"
+  },
+  "production_receipts": {
+    "comparative_trace_receipt.json": {
+      "sha256": "ff90fcd7b82d65b245b21fbc674a04174aba781989ed57e856e030d07bb646ac",
+      "driver": "verify_comparative_trace.py",
+      "driver_sha256": "594192d3b10068607b81fde7fb2a8d0d7a397bee028ac05698c56e0bae5e314d"
+    },
+    "cross_coordinate_receipt.json": {
+      "sha256": "7fab00b6f656968ef3ed3922dced82c1a2b4635222e3904fa398feb4c784a42d",
+      "driver": "verify_cross_coordinate.py",
+      "driver_sha256": "126360406423cf9e28d9ff9bf57e1f20b012a181fe7f3ea9f855b1980867b189"
+    },
+    "global_bridges_receipt.json": {
+      "sha256": "4c5b464d98eedccea4d9e7fe98cfb50334158b5940bc790e21db1d7a0349b5a5",
+      "driver": "verify_global_bridges.py",
+      "driver_sha256": "5a495e92dde46ba3c8f8e3fac3c84ee20c4fa740583e65c1376872dfd71dbcd7"
+    },
+    "plot_receipt.json": {
+      "sha256": "932433be53e037e8ada77565cd7f0cecdc637e7b76345a43be68edec80b69b32",
+      "driver": "plot_comparative_trace.py",
+      "driver_sha256": "0c1f1e3609a5ce363c7b56c204587df5398d64f0aad85326943163ffa9505257"
+    }
+  },
+  "independent_trace_replays_checks": 23340,
+  "root_final_trace_checks": 23344,
+  "last_four_trace_checks": "Independent reconstruction of extremal prefix words and the exact missing-middle numerator identity.",
+  "new_Lean_declarations": 0,
+  "uniform_residual_descent_proved": false,
+  "universal_Collatz_coverage_proved": false,
+  "entire_shadow_family_termination_claimed": false,
+  "external_peer_review_claimed": false,
+  "literature_priority_claimed": false
+}

@@ -1031,3 +1031,16 @@ documented bootstrap assumptions, establish a Python-to-internal-Lean
 refinement, or certify literature novelty.  It does not establish universal
 first descent, universal selector coverage, a new numerical counterexample
 lower bound, or the absence of counterexamples to Collatz.
+
+
+## Residual carry reconciliation
+
+The current continuation preserves the earlier labeled statements and frozen
+research sources. Its four components were reviewed separately and reconciled
+around exact middle-numerator membership. Reviews explicitly checked the
+censored feasibility boundary, original target, terminal oddness bit, inverse
+logarithm domains, bounded-suffix bulk, cycle-minimum contradiction, and the
+formal scope of the near-completion and spike controls. The report's new
+appendices retain the longer alternative-coordinate proofs. The final main
+subsection states the remaining source-dependent task. The actual production
+reruns, source hashes, build and rendered review are in report_validation.json.

@@ -1,23 +1,23 @@
 {
-  "schema_version": 12,
+  "schema_version": 13,
   "status": "passed",
-  "validated_at_utc": "2026-12-07T16:05:19.851754+00:00",
+  "validated_at_utc": "2026-12-07T16:56:35.499486+00:00",
   "client_review_date": "2026-12-07",
-  "branch_base": "60e11ff3c384222774d65bd69008c41762bb7b33",
-  "manuscript_baseline": "60e11ff3c384222774d65bd69008c41762bb7b33",
-  "research_snapshot": "6336fa6a44a2dae83914087a0b3d2f08871cc276",
-  "revision_scope": "Fixed-form barrier for raw chronological sums; exact fixed-periodic-center cancellation and local products; published S-unit applications to shifted transitions; a short proof of a related defined prime-support assertion; and an exact Pad\u00e9 specialization audit. The remaining finite carry and global quantitative approximation goals are stated explicitly.",
+  "branch_base": "ad211f1a04e0b35d628805c34f89c1c7b7f92b58",
+  "manuscript_baseline": "ad211f1a04e0b35d628805c34f89c1c7b7f92b58",
+  "research_snapshot": "1931949db1c1e6bbaf246e1c5de8139fbd046c28",
+  "revision_scope": "First residual task only: parameter precision, exact forward/backward bridges, bounded-suffix frontier, slack occupation, censored source extrema, and a reconciled discrete middle-source objective. The global chronological direction is preserved without extension.",
   "previous_validation_record": {
-    "report_commit": "60e11ff3c384222774d65bd69008c41762bb7b33",
+    "report_commit": "ad211f1a04e0b35d628805c34f89c1c7b7f92b58",
     "path": "research_report/report_validation.json",
     "historical_research_and_Lean_suites_replayed_this_revision": false
   },
   "build": {
     "command": "bash research_report/build.sh",
     "compiler": "Tectonic 0.17.0",
-    "pages": 258,
-    "pdf_bytes": 1374776,
-    "pdf_sha256": "cab5365f08315d90ee823ada8c5169c19135f49450f720b8abbc4f35ad28e97b",
+    "pages": 273,
+    "pdf_bytes": 1454414,
+    "pdf_sha256": "d5f36d29da44c922fd7bd4a96a1f09af028af4c751d13bba721d11fe8f6db7a4",
     "log_warnings": [],
     "pdf": "collatz_ordinal_report.pdf",
     "section_and_theorem_locations": {
@@ -29,219 +29,291 @@
         "number": "3.3",
         "page": "15"
       },
-      "chrono:section": {
-        "number": "26",
-        "page": "144"
+      "residualreconcile:section": {
+        "number": "25",
+        "page": "137"
       },
-      "chrono:setup": {
-        "number": "26.2",
-        "page": "144"
+      "bridgefront:section": {
+        "number": "25",
+        "page": "137"
       },
-      "chrono:basic": {
-        "number": "26.1",
-        "page": "144"
+      "bridgefront:extrema": {
+        "number": "25.1",
+        "page": "137"
       },
-      "chrono:tail": {
-        "number": "26.2",
-        "page": "144"
+      "residualexact:extrema": {
+        "number": "25.2",
+        "page": "138"
       },
-      "chrono:sharp-tail": {
-        "number": "26.3",
-        "page": "144"
+      "residualexact:fullfilter": {
+        "number": "25.2",
+        "page": "138"
       },
-      "chrono:fixed-forms": {
-        "number": "26.3",
-        "page": "145"
+      "residualexact:censoredextrema": {
+        "number": "25.1",
+        "page": "138"
       },
-      "chrono:all-fixed-forms": {
-        "number": "26.1",
-        "page": "145"
+      "residualexact:feasible": {
+        "number": "25.3",
+        "page": "138"
       },
-      "chrono:fixed-product": {
-        "number": "26.4",
-        "page": "145"
+      "residualexact:hull": {
+        "number": "25.4",
+        "page": "138"
       },
-      "chrono:periodic-centers": {
-        "number": "26.4",
-        "page": "145"
+      "residualexact:thirteen": {
+        "number": "25.2",
+        "page": "139"
       },
-      "chrono:center": {
-        "number": "26.5",
-        "page": "145"
+      "residualexact:fourteen": {
+        "number": "25.3",
+        "page": "139"
       },
-      "chrono:completed": {
-        "number": "26.6",
-        "page": "145"
+      "bridgefront:recursion": {
+        "number": "25.3",
+        "page": "139"
       },
-      "chrono:center-errors": {
-        "number": "26.7",
-        "page": "146"
+      "residualreconcile:spectrum": {
+        "number": "25.5",
+        "page": "139"
       },
-      "chrono:center-height": {
-        "number": "26.2",
-        "page": "146"
+      "bridgefront:branch": {
+        "number": "25.6",
+        "page": "140"
       },
-      "chrono:reduction": {
-        "number": "26.8",
-        "page": "146"
+      "bridgefront:forward": {
+        "number": "25.7",
+        "page": "140"
       },
-      "chrono:reduced-height": {
-        "number": "26.9",
-        "page": "146"
+      "bridgefront:bulk": {
+        "number": "25.4",
+        "page": "140"
       },
-      "chrono:repeat": {
-        "number": "26.10",
-        "page": "146"
+      "bridgefront:bulk-band": {
+        "number": "25.8",
+        "page": "140"
       },
-      "chrono:changed-product": {
-        "number": "26.5",
-        "page": "146"
+      "bridgefront:count": {
+        "number": "25.5",
+        "page": "141"
       },
-      "chrono:product": {
-        "number": "26.11",
-        "page": "146"
-      },
-      "chrono:ones-endpoint": {
-        "number": "26.12",
-        "page": "147"
-      },
-      "chrono:algebraic-target": {
-        "number": "26.3",
-        "page": "147"
-      },
-      "chrono:subspace-condition": {
-        "number": "26.13",
-        "page": "147"
-      },
-      "sunits:section": {
-        "number": "26.6",
-        "page": "147"
-      },
-      "sunits:external": {
-        "number": "26.4",
-        "page": "148"
-      },
-      "sunits:exit-definition": {
-        "number": "26.5",
-        "page": "148"
-      },
-      "sunits:exit": {
-        "number": "26.6",
-        "page": "148"
-      },
-      "sunits:exit-count": {
-        "number": "26.14",
-        "page": "148"
-      },
-      "sunits:three-terms": {
-        "number": "26.15",
-        "page": "148"
-      },
-      "sunits:escape": {
-        "number": "26.7",
-        "page": "148"
-      },
-      "sunits:prime-count": {
-        "number": "26.16",
-        "page": "149"
-      },
-      "chrono:positive-center-units": {
-        "number": "26.8",
-        "page": "149"
-      },
-      "chrono:center-unit-count": {
-        "number": "26.17",
-        "page": "149"
-      },
-      "chrono:center-prime-escape": {
-        "number": "26.18",
-        "page": "149"
-      },
-      "chrono:center-unit-equation": {
-        "number": "26.19",
-        "page": "149"
-      },
-      "sunits:wave-comparison": {
-        "number": "26.7",
-        "page": "150"
+      "residualreconcile:alternatives": {
+        "number": "25.6",
+        "page": "142"
       },
       "limits:section": {
-        "number": "27",
-        "page": "151"
-      },
-      "limits:balance-target": {
-        "number": "27.1",
-        "page": "151"
-      },
-      "limits:excess-target": {
-        "number": "27.2",
-        "page": "151"
-      },
-      "limits:signed-defects": {
-        "number": "27.3",
-        "page": "152"
-      },
-      "limits:signed-target": {
-        "number": "27.4",
-        "page": "152"
-      },
-      "limits:crossing-target": {
-        "number": "27.5",
-        "page": "152"
-      },
-      "limits:candidate-reduction": {
-        "number": "27.7",
-        "page": "156"
-      },
-      "limits:orbit-code-program": {
-        "number": "27.8",
+        "number": "28",
         "page": "157"
       },
-      "padeeval:appendix": {
-        "number": "Q",
-        "page": "251"
+      "limits:balance-target": {
+        "number": "28.1",
+        "page": "157"
       },
-      "chrono:pade-setup": {
-        "number": "Q.1",
-        "page": "251"
+      "limits:excess-target": {
+        "number": "28.2",
+        "page": "158"
       },
-      "chrono:pade-counterexample": {
-        "number": "Q.1",
-        "page": "251"
+      "limits:signed-defects": {
+        "number": "28.3",
+        "page": "158"
       },
-      "chrono:pade-errors": {
-        "number": "Q.1",
-        "page": "251"
+      "limits:signed-target": {
+        "number": "28.4",
+        "page": "158"
       },
-      "chrono:pade-error": {
-        "number": "Q.2",
-        "page": "252"
+      "limits:crossing-target": {
+        "number": "28.5",
+        "page": "158"
       },
-      "chrono:pade-specialization": {
-        "number": "Q.2",
-        "page": "252"
+      "limits:candidate-reduction": {
+        "number": "28.7",
+        "page": "162"
       },
-      "chrono:pade-dyadic": {
-        "number": "Q.3",
-        "page": "252"
+      "limits:orbit-code-program": {
+        "number": "28.8",
+        "page": "163"
       },
-      "chrono:pade-real": {
-        "number": "Q.4",
-        "page": "252"
+      "limits:residual-reconciliation": {
+        "number": "28.9",
+        "page": "164"
       },
-      "chrono:pade-height": {
-        "number": "Q.3",
-        "page": "252"
+      "residualexact:appendix": {
+        "number": "R",
+        "page": "259"
       },
-      "chrono:pade-height-bound": {
-        "number": "Q.5",
-        "page": "252"
+      "residualexact:rotationappendix": {
+        "number": "R.1",
+        "page": "259"
+      },
+      "residualexact:rotationlower": {
+        "number": "R.1",
+        "page": "259"
+      },
+      "paramcarry:appendix": {
+        "number": "S",
+        "page": "260"
+      },
+      "paramcarry:inverse": {
+        "number": "S.1",
+        "page": "260"
+      },
+      "paramcarry:double-log": {
+        "number": "S.1",
+        "page": "260"
+      },
+      "paramcarry:full-filter": {
+        "number": "S.2",
+        "page": "260"
+      },
+      "paramcarry:partial-filter": {
+        "number": "S.3",
+        "page": "260"
+      },
+      "paramcarry:defect": {
+        "number": "S.1",
+        "page": "261"
+      },
+      "paramcarry:defect-identity": {
+        "number": "S.4",
+        "page": "261"
+      },
+      "paramcarry:grid": {
+        "number": "S.5",
+        "page": "261"
+      },
+      "paramcarry:interpolation": {
+        "number": "S.2",
+        "page": "261"
+      },
+      "paramcarry:small-step": {
+        "number": "S.2",
+        "page": "261"
+      },
+      "paramcarry:near-offset": {
+        "number": "S.6",
+        "page": "261"
+      },
+      "slack:section": {
+        "number": "T",
+        "page": "263"
+      },
+      "slack:occupation-section": {
+        "number": "T.1",
+        "page": "263"
+      },
+      "slack:identity": {
+        "number": "T.1",
+        "page": "263"
+      },
+      "slack:motion": {
+        "number": "T.1",
+        "page": "263"
+      },
+      "slack:offset": {
+        "number": "T.2",
+        "page": "263"
+      },
+      "slack:weighted-occupation": {
+        "number": "T.3",
+        "page": "263"
+      },
+      "slack:integer-occupation": {
+        "number": "T.4",
+        "page": "263"
+      },
+      "slack:small-carry": {
+        "number": "T.5",
+        "page": "264"
+      },
+      "slack:excursion": {
+        "number": "T.6",
+        "page": "264"
+      },
+      "slack:binary-section": {
+        "number": "T.2",
+        "page": "264"
+      },
+      "slack:deficit": {
+        "number": "T.7",
+        "page": "264"
+      },
+      "slack:binary": {
+        "number": "T.2",
+        "page": "264"
+      },
+      "slack:binary-loss": {
+        "number": "T.8",
+        "page": "264"
+      },
+      "slack:sparse-section": {
+        "number": "T.3",
+        "page": "265"
+      },
+      "slack:sparse": {
+        "number": "T.3",
+        "page": "265"
+      },
+      "slack:sparse-budget": {
+        "number": "T.9",
+        "page": "265"
+      },
+      "slack:height": {
+        "number": "T.10",
+        "page": "265"
+      },
+      "slack:two-defects": {
+        "number": "T.4",
+        "page": "266"
+      },
+      "slack:carry-improvement": {
+        "number": "T.11",
+        "page": "266"
+      },
+      "slack:spikes-section": {
+        "number": "T.4",
+        "page": "266"
+      },
+      "slack:source-budget": {
+        "number": "T.12",
+        "page": "266"
+      },
+      "slack:base-profile": {
+        "number": "T.13",
+        "page": "266"
+      },
+      "slack:spike-family": {
+        "number": "T.5",
+        "page": "267"
+      },
+      "slack:small-formal-offset": {
+        "number": "T.14",
+        "page": "267"
+      },
+      "slack:complexity-control": {
+        "number": "T.15",
+        "page": "267"
+      },
+      "slack:moduli-section": {
+        "number": "T.5",
+        "page": "267"
+      },
+      "slack:toggle": {
+        "number": "T.16",
+        "page": "267"
+      },
+      "slack:saturation": {
+        "number": "T.6",
+        "page": "267"
+      },
+      "slack:scope": {
+        "number": "T.6",
+        "page": "268"
       }
     }
   },
   "references": {
-    "current_labels": 765,
-    "explicit_label_references": 778,
+    "current_labels": 827,
+    "explicit_label_references": 824,
     "bibliography_entries": 56,
     "cited_bibliography_entries": 56,
     "duplicate_labels": [],
@@ -250,22 +322,23 @@
     "uncited_bibliography_keys": []
   },
   "source_integrity": {
-    "command": "python3 research_report/check_sources.py",
-    "source_hashes_verified": 529,
-    "earlier_listed_source_hashes_preserved": 513,
-    "snapshot_hashes_verified": 529,
-    "cited_source_paths": 223,
-    "new_component_artifact_hashes_verified": 15,
-    "compiled_repository_source_links_pinned": 314,
-    "compiled_unique_source_links_pinned": 223,
+    "command": "python research_report/check_sources.py",
+    "source_hashes_verified": 570,
+    "earlier_listed_source_hashes_preserved": 529,
+    "snapshot_hashes_verified": 570,
+    "cited_source_paths": 234,
+    "new_component_artifact_hashes_verified": 9,
+    "compiled_repository_source_links_pinned": 332,
+    "compiled_unique_source_links_pinned": 234,
+    "all_new_component_artifact_hashes_verified": 37,
     "each_source_compared_with_git_snapshot": true
   },
   "proof_preservation": {
     "all_earlier_frozen_research_artifacts_unchanged": true,
-    "earlier_result_labels_preserved": 721,
-    "earlier_labeled_statement_blocks": 217,
-    "earlier_labeled_statement_blocks_unchanged": 217,
-    "current_labeled_statement_blocks": 225,
+    "earlier_result_labels_preserved": 765,
+    "earlier_labeled_statement_blocks": 225,
+    "earlier_labeled_statement_blocks_unchanged": 225,
+    "current_labeled_statement_blocks": 239,
     "missing_old_labels": [],
     "changed_old_statements": [],
     "statement_block_types": [
@@ -277,261 +350,312 @@
     ]
   },
   "component_validation": {
-    "artifact_manifest": "research_directions/chronological-approximants/artifact_manifest.json",
-    "root_executed_production_drivers": [
-      "verify_series_approximants.py",
-      "verify_shifted_units.py"
-    ],
-    "receipt_statuses": {
-      "series_approximants_receipt.json": "passed",
-      "shifted_units_receipt.json": "passed"
+    "residual-parameter-cylinders": {
+      "status": "passed",
+      "driver": "verify_parameter_cylinders.py",
+      "driver_sha256": "56bb78cf9730e06d0631007ebf1d2fc8fb6a541f996f554b3ca2b4774205a82d",
+      "receipt": "receipt.json",
+      "receipt_sha256": "9e7696fa37c729b185529f0add11af4f4a41a685a2122cd6a23f9904220fb22d",
+      "artifact_manifest": "artifact_manifest.json",
+      "artifact_manifest_sha256": "ec91f58924a4889ea3bcf0fbe6b8506a78312d168218591218a528850c2daf5b",
+      "artifact_files_verified": 9,
+      "scope": "Parameter/source precision equivalence and guarded FORMAL near-carry completions; no actual deficient survivor and no uniform exclusion.",
+      "counts": {
+        "complete_checkpoint_inverse": 2046,
+        "exhaustive_coordinate_path": 195,
+        "exhaustive_fixed_end_extrema": 156,
+        "finite_logarithm_inverse": 1023,
+        "independent_bit_inverse": 254,
+        "long_checkpoint_inverse": 512,
+        "modular_inverse_height_countermodel": 24,
+        "normalized_word_parameter_cylinder": 2040,
+        "odd_word_source_controls": 255,
+        "original_actual_initial_word": 1326,
+        "original_actual_normalization": 6,
+        "parameter_projection": 6120,
+        "requested_prefix_height": 6,
+        "witness_actual_control": 14,
+        "witness_backward_suffix": 72,
+        "witness_carry": 14,
+        "witness_conditioned_prefix_interval": 21,
+        "witness_formal_gap": 28,
+        "witness_global_cap": 7,
+        "witness_original_guards": 8986,
+        "witness_parameter_inverse": 42,
+        "witness_source": 49
+      },
+      "total_checks": 23196,
+      "formal_witness_count": 7
     },
-    "finite_controls": {
-      "series_approximants_receipt.json": {
-        "status": "passed",
-        "scope": "Exact finite identities. Does not test existence of an infinite nonrepeating orbit, asymptotic claims, or the Subspace Theorem.",
-        "periodic_centers": {
-          "starts": {
-            "positive_odd_below": 400
-          },
-          "positions": "0 through 15",
-          "reference_blocks": {
-            "length": "1 through 3",
-            "valuations": "1 through 3",
-            "count": 39
-          },
-          "cancellation_and_precision_cases": 122049,
-          "six_form_product_cases": 107387,
-          "actual_periodic_block_cases": 5301,
-          "exact_agreement_cases": 244098,
-          "positive_center_unit_reduction_cases": 16000
+    "residual-prefix-suffix": {
+      "status": "passed",
+      "driver": "verify_prefix_suffix.py",
+      "driver_sha256": "697e477eb0cbfa28b08ab3a5790c8d391657ec72d44b3b46e8a46dbbbf0980ee",
+      "receipt": "prefix_suffix_receipt.json",
+      "receipt_sha256": "5c7a2faea79f297de6911b9764e5c83384d7d326ba9901631206db01cb93f7c6",
+      "artifact_manifest": "artifact_manifest.json",
+      "artifact_manifest_sha256": "50d687b889b3123be9d74ca0c4f844e75cea3626651fe182a4f40c51c53a9076",
+      "artifact_files_verified": 11,
+      "scope": "Finite exact controls, a complete bridge criterion, and a limitation of bounded suffix interval relaxation; no uniform descent claim.",
+      "total_assertions": 802773,
+      "exhaustive_formal_controls": {
+        "classes": 113,
+        "feasible_words": 404,
+        "odd_numerators_tested": 2945
+      },
+      "critical_total_depth9": [
+        {
+          "r": 4,
+          "n": 346,
+          "s": 639,
+          "known_prefix_length": 16,
+          "reverse_depth": 9,
+          "counts": {
+            "initial_candidates": 79,
+            "passed_prefix_interval": 75,
+            "elementary_terminal_mod3_excluded": 25,
+            "passed_prefix_interval_and_terminal_mod3": 50,
+            "nodes": 622,
+            "ternary_reject": 135,
+            "frontier_leaves": 48,
+            "last_interval_reject": 1,
+            "additional_backward_excluded": 2,
+            "prefix_interval_excluded": 4
+          }
         },
-        "pade_counterexample": {
-          "formal_order": 7,
-          "pade_value": "-43/63",
-          "real_and_dyadic_series_value": "67/9",
-          "pade_error": "512/63",
-          "pade_error_v2": 9,
-          "raw_error": "1024/729",
-          "raw_error_v2": 10,
-          "scope": "A positive valuation code with eventual ones, not a positive integer divergent orbit.",
-          "actual_positive_source_control": {
-            "source": 263,
-            "states": [
-              263,
-              395,
-              593,
-              445,
-              167,
-              251,
-              377,
-              283
-            ],
-            "valuations": [
-              1,
-              1,
-              2,
-              3,
-              1,
-              1,
-              2
-            ],
-            "dyadic_series_value": -789,
-            "pade_error": "-49664/63",
-            "pade_error_v2": 9,
-            "raw_error": "-579584/729",
-            "raw_error_v2": 11,
-            "scope": "Dyadic precision only. This source reaches the known cycle, so its infinite real series diverges."
+        {
+          "r": 4,
+          "n": 346,
+          "s": 639,
+          "known_prefix_length": 173,
+          "reverse_depth": 9,
+          "counts": {
+            "initial_candidates": 79,
+            "passed_prefix_interval": 40,
+            "elementary_terminal_mod3_excluded": 14,
+            "passed_prefix_interval_and_terminal_mod3": 26,
+            "nodes": 321,
+            "ternary_reject": 70,
+            "frontier_leaves": 24,
+            "last_interval_reject": 2,
+            "additional_backward_excluded": 2,
+            "prefix_interval_excluded": 39
+          }
+        },
+        {
+          "r": 5,
+          "n": 1034,
+          "s": 1919,
+          "known_prefix_length": 16,
+          "reverse_depth": 9,
+          "counts": {
+            "initial_candidates": 231,
+            "passed_prefix_interval": 228,
+            "elementary_terminal_mod3_excluded": 76,
+            "passed_prefix_interval_and_terminal_mod3": 152,
+            "nodes": 1959,
+            "ternary_reject": 454,
+            "frontier_leaves": 150,
+            "additional_backward_excluded": 2,
+            "last_interval_reject": 1,
+            "prefix_interval_excluded": 3
+          }
+        },
+        {
+          "r": 5,
+          "n": 1034,
+          "s": 1919,
+          "known_prefix_length": 517,
+          "reverse_depth": 9,
+          "counts": {
+            "initial_candidates": 231,
+            "passed_prefix_interval": 115,
+            "elementary_terminal_mod3_excluded": 39,
+            "passed_prefix_interval_and_terminal_mod3": 76,
+            "nodes": 1025,
+            "ternary_reject": 246,
+            "frontier_leaves": 75,
+            "last_interval_reject": 4,
+            "additional_backward_excluded": 1,
+            "prefix_interval_excluded": 116
+          }
+        },
+        {
+          "r": 6,
+          "n": 3100,
+          "s": 5764,
+          "known_prefix_length": 16,
+          "reverse_depth": 9,
+          "counts": {
+            "initial_candidates": 376,
+            "passed_prefix_interval": 374,
+            "elementary_terminal_mod3_excluded": 125,
+            "passed_prefix_interval_and_terminal_mod3": 249,
+            "nodes": 3227,
+            "ternary_reject": 742,
+            "frontier_leaves": 248,
+            "additional_backward_excluded": 1,
+            "prefix_interval_excluded": 2
+          }
+        },
+        {
+          "r": 6,
+          "n": 3100,
+          "s": 5764,
+          "known_prefix_length": 1550,
+          "reverse_depth": 9,
+          "counts": {
+            "initial_candidates": 376,
+            "passed_prefix_interval": 188,
+            "elementary_terminal_mod3_excluded": 63,
+            "passed_prefix_interval_and_terminal_mod3": 125,
+            "nodes": 1632,
+            "ternary_reject": 383,
+            "frontier_leaves": 124,
+            "additional_backward_excluded": 1,
+            "prefix_interval_excluded": 188
+          }
+        },
+        {
+          "r": 7,
+          "n": 9296,
+          "s": 17290,
+          "known_prefix_length": 16,
+          "reverse_depth": 9,
+          "counts": {
+            "initial_candidates": 1277,
+            "passed_prefix_interval": 1274,
+            "elementary_terminal_mod3_excluded": 425,
+            "passed_prefix_interval_and_terminal_mod3": 849,
+            "nodes": 11093,
+            "ternary_reject": 2599,
+            "frontier_leaves": 848,
+            "last_interval_reject": 2,
+            "additional_backward_excluded": 1,
+            "prefix_interval_excluded": 3
+          }
+        },
+        {
+          "r": 7,
+          "n": 9296,
+          "s": 17290,
+          "known_prefix_length": 4648,
+          "reverse_depth": 9,
+          "counts": {
+            "initial_candidates": 1277,
+            "passed_prefix_interval": 638,
+            "elementary_terminal_mod3_excluded": 213,
+            "passed_prefix_interval_and_terminal_mod3": 425,
+            "nodes": 5535,
+            "ternary_reject": 1293,
+            "frontier_leaves": 424,
+            "last_interval_reject": 1,
+            "additional_backward_excluded": 1,
+            "prefix_interval_excluded": 639
           }
         }
-      },
-      "shifted_units_receipt.json": {
-        "status": "passed",
-        "scope": "Finite exact mapping, nondegeneracy, inverse mapping, plateau and numerator controls. The external S-unit finiteness theorem is not computationally verified.",
-        "bounds": {
-          "odd_sources_below": 8192,
-          "orbit_starts_below": 256,
-          "orbit_horizon": 80,
-          "stop_at_first_repetition": true
-        },
-        "counts": {
-          "actual_transitions": 4096,
-          "nondegenerate_exits": 2048,
-          "degenerate_one_steps": 2048,
-          "plateau_invariants": 1163,
-          "wave_unit_identities": 2048,
-          "shifted_numerator_identities": 2119
-        },
-        "sample_smooth_exits_below_bound": {
-          "(2, 3)": [
-            [
-              1,
-              2,
-              1
-            ],
-            [
-              5,
-              4,
-              1
-            ],
-            [
-              53,
-              5,
-              5
-            ]
-          ],
-          "(2, 3, 5)": [
-            [
-              1,
-              2,
-              1
-            ],
-            [
-              5,
-              4,
-              1
-            ],
-            [
-              9,
-              2,
-              7
-            ],
-            [
-              29,
-              3,
-              11
-            ],
-            [
-              53,
-              5,
-              5
-            ],
-            [
-              149,
-              6,
-              7
-            ]
-          ],
-          "(2, 3, 5, 7)": [
-            [
-              1,
-              2,
-              1
-            ],
-            [
-              5,
-              4,
-              1
-            ],
-            [
-              9,
-              2,
-              7
-            ],
-            [
-              13,
-              3,
-              5
-            ],
-            [
-              17,
-              2,
-              13
-            ],
-            [
-              29,
-              3,
-              11
-            ],
-            [
-              41,
-              2,
-              31
-            ],
-            [
-              53,
-              5,
-              5
-            ],
-            [
-              69,
-              4,
-              13
-            ],
-            [
-              125,
-              3,
-              47
-            ],
-            [
-              149,
-              6,
-              7
-            ],
-            [
-              293,
-              4,
-              55
-            ],
-            [
-              629,
-              5,
-              59
-            ],
-            [
-              1749,
-              7,
-              41
-            ],
-            [
-              2645,
-              8,
-              31
-            ]
-          ]
-        },
-        "script_sha256": "d0d1f181b7c84d1dfefa0df02a6c45dfe8185b31b1b08c09579847ebc3188b84"
+      ]
+    },
+    "residual-slack-profiles": {
+      "status": "passed",
+      "driver": "verify_slack_profiles.py",
+      "driver_sha256": "4cb56531270624fa48ae64f1999a25612391744dadae476edc03c484a190d297",
+      "receipt": "slack_profiles_receipt.json",
+      "receipt_sha256": "3ca5919e87bb7fe79a7641930c50ff8f5c1e50614b7c6299163c9c799690276b",
+      "artifact_manifest": "artifact_manifest.json",
+      "artifact_manifest_sha256": "81ac23f5cd128c54d273c6d732f5d33e1689b41c1c0ea6aa377c890e8d17201a",
+      "artifact_files_verified": 8,
+      "scope": "Exact finite identities, formal constructions, and actual finite controls. No all-index descent or full-prefix exclusion is inferred.",
+      "exhaustive": {
+        "formal_words": 3639,
+        "occupation_assertions": 72780,
+        "binary_slack_clipping_cases": 1485,
+        "sharp_binary_dynamic_program_cases": 170,
+        "scope": "Small exhaustive formal barrier classes, not residual-source realization."
       }
     },
+    "residual-carry-reconciliation": {
+      "status": "passed",
+      "driver": "verify_source_conditioned_extrema.py",
+      "driver_sha256": "501757c246fcdab72ef9716bd08fa854af5b172dd5524c269fe24b6f4ffc10f6",
+      "receipt": "source_conditioned_extrema_receipt.json",
+      "receipt_sha256": "4671dfebe2b0a6fd4aeeaf8f5075c7bf1e98f5e8150a0545e65f9e74483400d9",
+      "artifact_manifest": "artifact_manifest.json",
+      "artifact_manifest_sha256": "eab68d06778ce3347c85001c4e2786b1bea83fa1fc6c29bc3bbea012180f054b",
+      "artifact_files_verified": 9,
+      "scope": "Exact finite controls; no uniform residual descent or attainable odd-endpoint claim",
+      "censored_classes": {
+        "composition_words": 637,
+        "cylinder_classes": 73560,
+        "nonempty_classes": 32409,
+        "empty_classes": 41151,
+        "source_position_equivalences": 5533
+      },
+      "ranges": {
+        "composition_length": [
+          1,
+          5
+        ],
+        "total_max": 10,
+        "barrier_phase_indices": [
+          0,
+          5
+        ],
+        "initial_barriers": [
+          0,
+          4
+        ],
+        "phase_width_remaining_steps": [
+          1,
+          40
+        ],
+        "phase_width_starting_slacks": [
+          0,
+          1,
+          2,
+          5,
+          10
+        ]
+      }
+    }
+  },
+  "independent_replays": {
+    "frontier": {
+      "script": "research_directions/residual-parameter-cylinders/verify_frontier_review.py",
+      "status": "passed",
+      "exact_checks": 1841,
+      "rejection_tree_nodes": 9,
+      "constructed_bulk_candidates": 37,
+      "root_replayed_after_integration": true
+    },
+    "parameter_witnesses": {
+      "script": "research_directions/residual-slack-profiles/review_parameter_witnesses.py",
+      "status": "passed",
+      "formal_witnesses": 7,
+      "root_replayed_after_integration": true
+    },
+    "shared_path": {
+      "script": "research_directions/residual-prefix-suffix/verify_parameter_path_review.py",
+      "status": "passed",
+      "reviewed_shared_witness": "r4_J71_depth9_cross_branch"
+    }
+  },
+  "claim_scope": {
     "finite_controls_do_not_prove_infinite_statements": true,
     "overlapping_check_counts_are_not_disjoint_tested_inputs": true,
-    "real_proxy_used_in_local_product_controls": "11/7; not an infinite real limit",
-    "actual_source_263_scope": "Exact dyadic precision control only; this source reaches1 and its infinite real series diverges.",
-    "established_claims": [
-      "all_fixed_two_variable_forms_barrier_at_three_places",
-      "periodic_center_reduced_denominator_precision_and_product",
-      "fixed_prime_escape_at_shifted_exit_endpoints",
-      "positive_nontrivial_center_prime_escape_at_all_transitions",
-      "unit_equation_simplification_for_wave_minimum_prime_sets",
-      "pade_specialization_counterexample_and_explicit_bounds"
-    ],
-    "open_claims": [
-      "algebraicity_or_transcendence_of_actual_real_limit",
-      "useful_reduced_height_error_product_bound_for_actual_words",
-      "nonrepeating_positive_orbit_nonexistence",
-      "additional_positive_cycle_exclusion",
-      "universal_Collatz_convergence"
-    ],
-    "external_proof_inputs": {
-      "ESS_Theorem_1_1": "Published theorem with checked group rank, fixed coefficients and nondegeneracy; not reproved or computationally tested.",
-      "Subspace_Theorem_Bilu_2_3": "Used only for the explicitly conditional algebraic-target restriction."
-    },
-    "published_source_comparison": "The exact prime set in Verger-Gaugry Conjecture3.2 is treated by the classical two-unit equation; no broader Collatz or density assertion is claimed.",
-    "new_Lean_declarations": 0,
-    "literature_priority_established": false,
+    "formal_witnesses_are_not_actual_survivors": true,
+    "bounded_suffix_frontier_limits_only_the_defined_relaxation": true,
+    "small_offset_saturation_does_not_impose_exact_carry_or_full_source": true,
+    "two_defect_count_can_be_subsumed_by_observed_prefix": true,
     "uniform_actual_residual_descent_proved": false,
-    "nonrepeating_positive_orbit_nonexistence_proved": false,
-    "additional_positive_cycles_excluded": false,
-    "universal_Collatz_coverage_proved": false
+    "complete_carry_exclusion_proved": false,
+    "universal_Collatz_coverage_proved": false,
+    "new_Lean_declarations": 0,
+    "literature_priority_established": false
   },
   "review": {
-    "ordinary_proof_review": "research_directions/chronological-approximants/proof_review.json",
+    "ordinary_proof_review": "research_directions/residual-carry-reconciliation/proof_review.json",
     "dependency_record": "research_report/dependency_review.md",
-    "transcription_review_sha256": {
-      "chronological_approximants": "d4ee8ba0466a8c373a9009529fb1a3210fb3396be73b1c367c3253857e871288",
-      "unit_equations": "8b9d81a881b7d3cab7df7a8140c25d7b30e4221c5f2665cc9c50968bfa56dd48",
-      "pade_specialization": "0102cbcd7152cb7f8f04a55230363ffb6cff22dab84df004eccd6b5fce66c51b"
-    },
     "all_pages_rendered": true,
     "full_document_overviews_reviewed": true,
     "overview_page_ranges": {
@@ -541,22 +665,22 @@
           64
         ]
       ],
-      "residual_carries": [
+      "parameter_and_extrema": [
         [
           65,
           128
         ]
       ],
-      "chronological_arithmetic": [
+      "bridge_and_program": [
         [
           129,
           192
         ]
       ],
-      "carry_precision": [
+      "slack_and_references": [
         [
           193,
-          258
+          273
         ]
       ]
     },
@@ -568,70 +692,81 @@
         ],
         [
           5,
-          5
+          6
         ],
         [
           9,
           9
         ]
       ],
-      "residual_carries": [
+      "parameter_and_extrema": [
         [
-          148,
-          151
-        ]
-      ],
-      "chronological_arithmetic": [
-        [
-          144,
-          147
+          137,
+          139
         ],
         [
-          157,
-          159
+          259,
+          262
         ]
       ],
-      "carry_precision": [
+      "bridge_and_program": [
         [
-          249,
-          254
+          137,
+          143
         ],
         [
-          258,
-          258
+          164,
+          165
+        ]
+      ],
+      "slack_and_references": [
+        [
+          263,
+          269
+        ],
+        [
+          273,
+          273
         ]
       ]
     },
-    "layout_review": "Passed: every final page received actual visual overview inspection, with detailed inspection of changed mathematics and front matter. No clipping, formula overlap, missing glyphs or unresolved markers were observed.",
-    "nonblocking_layout_notes": [
-      "The long source path on page147 has a short final continuation line; it is legible and fully inside the text area."
+    "layout_review": "Passed: all pages received overview inspection and changed mathematics received detailed inspection. No clipping, formula overlap, missing glyphs or unresolved markers remained.",
+    "final_exposition_corrections": [
+      "Updated the introductory reading map to include the current residual chapter.",
+      "Named the censored condition S_(p+1)>=h explicitly rather than calling it the last displayed inequality.",
+      "Shortened the new final proof-program subsection to remove a near-empty spill page while preserving its three angles and success criterion."
     ],
-    "review_receipt_sha256": {
-      "root": "06a8cb5dae4a6aa69b4fdb9ea21c0552cec93f4d80bafecc58bb1c79e4ba7774",
-      "residual_carries": "a01b0ceac7f6138ef75f1b90f2bcd55a2349deef63978975fb12bfbbd5fe8876",
-      "carry_precision": "74c757ae008e8430d2714bb1a471c51b828cb0f4e48372eefcf8bb76121fb115",
-      "chronological_arithmetic": "3382cf2799c22c7f6ac220c63d4840c994d90498d840ab4263846869e212cefd"
+    "records": {
+      "root": {
+        "sha256": "83536b7421427f6f10fd100334c94c1bf07142a4d6949b2817d347f75d292c31",
+        "record": "# Root final report review\n\nStatus: passed. Date: 7 December 2026.\n\nFinal PDF SHA256:\n`d5f36d29da44c922fd7bd4a96a1f09af028af4c751d13bba721d11fe8f6db7a4`.\n\nThe final PDF has 273 pages. Root visually inspected the overview images\ncovering pages 1\u201364, with detailed review of pages 1, 5, 6, and 9. The final\noverview for pages 1\u201316 and the changed front-matter detail pages were opened\nafter the last build. The final overview images for 17\u201332, 33\u201348, and 49\u201364,\nand the detailed page-1 image, were byte-identical to the images already\nvisually inspected before the final wording/layout correction; SHA256\ncomparisons confirmed this reuse.\n\nNo clipping, overlapping formulas, missing glyphs, unresolved markers, or\nmisaligned contents entries were observed. The expanded abstract remains on\none title page. The contents correctly places the new main chapter at 137,\nthe last main subsection at 164, the appendices at 165, the new appendices\nat 259\u2013268, and the references at 269. The introductory reading map now\nidentifies the current residual chapter and keeps the chronological program\nseparate.\n\nDuring the first layout pass, the final new subsection spilled four lines\nonto a nearly empty page. Its prose was shortened while retaining the three\nresearch angles and exact success criterion. The report-only censoring\nsentence was clarified to name S_(p+1)>=h explicitly. No theorem or formula\nwas changed by these layout/exposition corrections.\n\nThe root integration review preserves the distinction between actual words\nand formal completions, the original target, and the full terminal oddness\nbit. The new paper's theorem statements were compared with the reviewed\nsource notes; sibling reviewers cover the changed main mathematics and\nappendices at detail resolution. Their final records are incorporated in\nthe report validation file.\n\nThe final audit verifies all 570 source hashes at the pinned snapshot,\nall 529 prior source hashes, all 225 prior labeled statement blocks,\n827 labels and all 56 bibliography entries. The build has no LaTeX warnings.\nThese integrity and layout checks supplement ordinary proof review; they\nare not a formal mathematical certificate or a historical Lean replay.\n"
+      },
+      "parameter_and_extrema": {
+        "sha256": "33cde87e7e98dee0923749b77233f288c0a255d1fd7bcdc5c388acb0dd93a755",
+        "record": "# Final visual and transcription review \u2014 precision component\n\n**Result: PASS. No correction requested in the assigned ranges.**\n\nReviewer: carry_precision  \nReview date: 2026-12-07\n\n## Reviewed PDF\n\n- PDF: /workspace/scratch/bfca78c554f6/collatz-residual-carry-reconciliation/research_report/collatz_ordinal_report.pdf\n- Final SHA256, independently recomputed with sha256sum: **d5f36d29da44c922fd7bd4a96a1f09af028af4c751d13bba721d11fe8f6db7a4**\n- Page count, independently read with pdfinfo: **273**.\n- Final image directory: /workspace/scratch/bfca78c554f6/residual-reconciliation-drafts/render-reviewed/\n\nThis receipt applies to the final rebuilt PDF above. It supersedes the preliminary inspection of the 274-page PDF with hash d48312d1d67e19b5305f697c5609d109f4ea9ca022791e84f7b557db6ecc7962.\n\n## Images actually inspected\n\nAll the following images were opened with view_image and visually inspected. Textual comparison supplemented this inspection; it did not replace it.\n\n| Final image | Exact PDF pages inspected | Review level | Result |\n|---|---:|---|---|\n| overview-065-080.png | 65\u201380 inclusive | Every page in the overview | Pass |\n| overview-081-096.png | 81\u201396 inclusive | Every page in the overview | Pass |\n| overview-097-112.png | 97\u2013112 inclusive | Every page in the overview | Pass |\n| overview-113-128.png | 113\u2013128 inclusive | Every page in the overview | Pass |\n| page-137.png | 137 | Full-page detail | Pass |\n| page-138.png | 138 | Full-page detail | Pass |\n| page-139.png | 139 | Full-page detail | Pass |\n| page-259.png | 259 | Full-page detail | Pass |\n| page-260.png | 260 | Full-page detail | Pass |\n| page-261.png | 261 | Full-page detail | Pass |\n| page-262.png | 262 | Full-page detail | Pass |\n\nThe overview inspection covers gross page layout, clipping, overlap, equation and table placement, and section transitions. It is not a claim of line-by-line mathematical checking of all 64 overview pages. The seven detail pages were read for notation and mathematical transcription as well as layout.\n\n## Main extrema and bridge transcription\n\nCompared the integrated section with the frozen SOURCE_CONDITIONED_EXTREMA.md and extrema_report.tex in research_directions/residual-carry-reconciliation, and with the previously reviewed exact bridge definitions.\n\n- Page 137 retains the original residual source, original target N, normalized odd integer z, r at least 4, horizon n at most 3L\u22122, and Gamma_0 greater than one. The preceding suffix caveat still requires the original odd integer rather than an unchanged transfer to a denominator-three restart.\n- The exact bridge uses D = 2^u Z \u2212 3^m x and local cumulative positions P_i. The terminal oddness bit, original coefficient and height guards, and empty-middle convention remain explicit.\n- Page 138 correctly renders the full source filter modulo 2^(s+1), all three feasibility conditions, both attained formal extrema, and the endpoint interval hull. In particular, h at most U_(p+1) has not been dropped.\n- The revised sentence now explicitly says that S_(p+1) at least h censors the next valuation. This resolves the earlier ambiguous reference to the \u201clast inequality.\u201d\n- Page 139 correctly renders the thirteen-step width bound 2251651/1062882 greater than two, the twelve-term lower constant 2960239/354294, and the original-target endpoint argument.\n- The fourteen-step censored-cylinder extension keeps its formal-subclass justification: its newly fixed checkpoint need not be integral. The interval conclusion is not promoted to an attained discrete offset or an actual surviving word.\n\nThe integrated extrema subsection differs from the frozen TeX fragment only by the clarified censoring sentence and trailing whitespace. No mathematical formula or quantifier changed.\n\n## Rotation appendix\n\nPages 259\u2013260 correctly render the lower twelve-term infimum, breakpoint argument, floor list, strict ratio 3^12/2^19 greater than one, and both exact fractions. The integrated rotation fragment is verbatim apart from its appendix section wrapper.\n\nThe control counts 73,560 and 32,409 are transcribed correctly. The twelve-step width 260337/131072 is explicitly a formal phase control, not an actual residual trajectory.\n\n## Parameter appendix\n\nCompared the integrated residual_parameter_appendix.tex with the frozen parameter_cylinders.tex and PARAMETER_CYLINDERS_AND_CARRY_PRECISION.md in the parameter component. A direct text check confirmed that the entire 7,938-character frozen TeX fragment occurs verbatim in the integrated appendix.\n\n- Page 260 retains the original source and normalization, the existing-isometry attribution, the nested inverse logarithm, the d+6 and d+3 precision cost, and the complete parameter modulus D = b+s+1. The partial-source equivalence includes the normalization shift b.\n- Page 261 correctly renders the failed-full-filter hypothesis and the identity e = b+v_2(R\u2212z) = b+s+v_2(X\u2212Y), the conditional height argument requiring both representatives below 2^d, and the joint dyadic/ternary lattice precision bound.\n- The interpolation statement retains every feasibility hypothesis, the actual fixed prefix, the fixed suffix, the formal barriers, and the strict error bound Gamma_n/6. Its specialization below one third at s = U_n is correct.\n- Page 262 correctly renders the coordinate-decrement proof and explains that a separately actual backward suffix need not join the formal middle endpoint.\n- The shared r=4 control preserves n=346, s=639, J=71, the exact 16-step prefix and 9-step suffix, t=51, v=19, m=337, sigma=620, and 134 decrements stopping before S_19=120. The strict gap bounds 27321/10^6 < X\u2212Y < 27322/10^6 are correct.\n- The distinction between exactly 52 source bits and exactly 53 parameter bits is preserved, including failure at the next bit. The genuine source's descent at odd index 216 and the explicit statement that this is not an actual survivor remain present.\n\n## Layout findings and scope\n\nNo clipping, equation-tag collision, overlapping text, missing glyph, detached heading, or unintentionally empty page was observed in the assigned final images. The long source paths wrap inside the text block without obscuring adjacent content. The part transitions visible in the overview ranges have ordinary section-ending whitespace.\n\nThe final appendix shift by one page is reflected in this receipt: the reviewed detail range is 259\u2013262. No repository file was modified during this review. The only deliverable written by this review is this receipt outside the repository.\n\nThis sign-off covers the assigned images and the specified transcription checks. It does not claim visual inspection of unassigned pages or a new proof of uniform residual carry exclusion.\n"
+      },
+      "bridge_and_program": {
+        "sha256": "3d77bf455d37589c5b4e191654523fa0912536244a315bc0436b5e5b51ba8dea",
+        "record": "# Final bridge visual and transcription review\n\n**Status: PASS. No outstanding correction is requested.**\n\nReview date: 2026-12-07. Reviewer: residual-carries / prefix\u2013suffix agent.\n\n## Final artifact\n\n- PDF: `/workspace/scratch/bfca78c554f6/collatz-residual-carry-reconciliation/research_report/collatz_ordinal_report.pdf`.\n- Final length: **273 pages**.\n- Final SHA256, independently checked with `sha256sum`:\n  `d5f36d29da44c922fd7bd4a96a1f09af028af4c751d13bba721d11fe8f6db7a4`.\n- Final render directory: `/workspace/scratch/bfca78c554f6/residual-reconciliation-drafts/render-reviewed/`.\n\nEvery final image listed below was opened and actually inspected with\n`view_image`. The review does not rely only on text extraction or on the\nearlier PDF renders.\n\n## Exact pages inspected\n\n| Final image | Page range | Finding |\n|---|---:|---|\n| `overview-129-144.png` | 129\u2013144 | Carry pruning, finite lifting, integrated bridge section, and following section have clean page structure. Displays and tables stay within the margins. |\n| `overview-145-160.png` | 145\u2013160 | Mathematical pages, chronological-approximation section, and start of the closing program show no clipping, overlap, broken tables, or anomalous gaps. |\n| `overview-161-176.png` | 161\u2013176 | Final program fits page 164; appendices begin on page 165. The former sparse spill page is gone. Subsequent appendix pages are balanced and legible at overview scale. |\n| `overview-177-192.png` | 177\u2013192 | Appendix formulas, tables, theorem blocks, and source notes render consistently; no layout issue is visible. |\n| `page-137.png` | 137 | Integrated bridge setup, complete source criterion, zero-length convention, and positive-length extremum domain are legible and correct. |\n| `page-138.png` | 138 | Source-cylinder extrema and feasibility conditions render correctly. The censoring sentence now explicitly identifies `S_(p+1)>=h`. |\n| `page-139.png` | 139 | Thirteen-step interval obstruction, fourteen-step extension, and discrete offset-set definition fit cleanly and retain their formal-versus-actual scope. |\n| `page-140.png` | 140 | Backward branching inequalities, forward decoder, bounded-suffix theorem, and modulo-nine inverse table are clear and correctly transcribed. |\n| `page-141.png` | 141 | The frontier proof, strict cap loss, endpoint-count ceiling, and linear retained-count conclusion render correctly. |\n| `page-142.png` | 142 | All eight candidate-table rows match the frozen component. The J73/J71 discussion and alternative-coordinate identities remain properly qualified. |\n| `page-143.png` | 143 | Reconciled limitations and transition to the existing orbit/series section are well formed. A long source filename wraps within the margins and remains readable. |\n| `page-164.png` | 164 | The final research objectives fit on one page and preserve all three proposed arithmetic angles and the success criterion. |\n| `page-165.png` | 165 | Clean appendix opening; no residual closing paragraph or source-note-only page remains. |\n\nThus the final review covers **every page 129\u2013192 at overview scale** and\n**pages 137\u2013143 and 164\u2013165 at detail scale**.\n\n## Mathematical transcription check\n\nThe integrated source files read for comparison were:\n\n- `research_report/sections/residual_bridge_problem.tex`;\n- the residual continuation in `research_report/sections/limits_next_steps.tex`.\n\nThey were compared with the frozen prefix\u2013suffix note and TeX fragment,\nthe already reviewed source-conditioned extrema, and the parameter/slack\nscope conclusions. The following details pass:\n\n1. The original residual source and target, `r>=4`, `n<=3L-2`, and the\n   initial coefficient screen remain present. The actual forward prefix\n   and original coefficient barriers are retained.\n2. The complete bridge is `D=2^u Z-3^m x` in the ordered numerator set,\n   with odd `Z` supplying the terminal oddness bit. Page 137 explicitly\n   handles `m=0` as `u=0,Z=x`, and restricts the extremum formula to\n   `1<=m<=u<=barU_m`.\n3. The complete recursive criterion is distinguished from its depth cutoff.\n   A retained middle interval is not called an actual word. The forward\n   valuation decoder is identified as source-trajectory replay while the\n   unused division precision remains available.\n4. The bounded-suffix theorem retains `k>=1`, `m>=7k+1`, `s=U_n`, odd\n   `Y>=N`, and `3` not dividing `Y`. The inverse table is unchanged:\n   residues `(1,2,4,5,7,8)` use valuations `(2,3,2,3,4,5)`.\n5. The proof retains agreement through `m-7k`, at most `7k-1` changed\n   offset terms, and the strict `Gamma/3` bound for each. Its scope is\n   a passing bounded-depth relaxation, not exact middle attainability.\n6. The extra-exclusion count is\n   `1+ceil(Gamma(7k-1)/6)`. The positive bulk estimate uses\n   `m>=14k+10` and yields the stated count greater than\n   `(m-14k-45)/18`, hence `Omega(m)` when `k=o(m)`.\n7. The table's short-prefix retained counts are `48,150,248,848`; its\n   half-length-prefix retained counts are `24,75,124,424`. The terminal\n   modulo-three baseline is separated from the additional exclusions.\n   These are explicitly relaxed carry candidates, not actual survivors.\n8. The nine-node J73 rejection, the J71 unresolved middle and formal\n   near-completion, the 802,773 assertion count, and the retained actual\n   `r=5,n=660,J=0` control match the frozen notes. The text makes no uniform\n   descent claim from these finite controls.\n9. The parameter and slack conclusions retain their qualifications:\n   missing source precision is preserved, small real defects need not\n   satisfy the complete source filter, the sparse-slack cap is modest,\n   and fixed-modulus saturation concerns the specified formal family.\n\n## Final research objectives\n\nPage 164 keeps the immediate objective at `n=floor(17L/8)` with the complete\nsource condition and every original-target guard. It preserves the three\ncompatible directions: occupation coupled to separated-block residues;\nsource-specific relations between distant blocks beyond the known parameter\nisometry; and longer suffixes only with a controlled arithmetic representation\nof their middle residues.\n\nThe success criterion still requires excluding every permitted integer or\nobtaining a source-dependent bad-word count strictly below one. It explicitly\ncovers **every deficient total**, including totals away from the critical\nboundary where the window is larger. The sparse-slack result and small\nrejection certificates remain supporting tests, and uniform middle-source\nexclusion remains an open proof obligation.\n\n## Resolved issues from the preceding build\n\nThe earlier build with SHA256\n`d48312d1d67e19b5305f697c5609d109f4ea9ca022791e84f7b557db6ecc7962`\nhad two minor issues in the assigned range:\n\n- Page 138 referred to the \u201clast inequality\u201d after a display ending in\n  `p<n`, although the intended censor condition was `S_(p+1)>=h`. The final\n  sentence names that condition explicitly.\n- Page 165 contained only the last few lines of the closing paragraph and\n  its source note. The final closing subsection now fits page 164, and\n  the appendices start normally on page 165.\n\nBoth fixes were actually inspected in the final renders. The bridge theorem\nstatements and numerical table are unchanged.\n\n## Scope\n\nThis is a final visual review of the specified ranges and an ordinary\ntranscription review of the integrated bridge mathematics and closing\nobjectives. It is not a new independent audit of every baseline theorem\nor every appendix visible in the overviews. No repository file was edited\nduring this review; only this review receipt was written.\n"
+      },
+      "slack_and_references": {
+        "sha256": "b5be5ab6ea202f0f21c1ce32701b84999ea0f112620ce0fb08a75fc25d41ad66",
+        "record": "# Final slack appendix: transcription and visual review\n\n**Status: PASS. No mathematical correction or blocking layout issue found in the assigned scope.**\n\nReviewed on 2026-12-07 by `/root/chronological_arithmetic`.\n\n## Reviewed artifact\n\n- PDF: `/workspace/scratch/bfca78c554f6/collatz-residual-carry-reconciliation/research_report/collatz_ordinal_report.pdf`\n- Independently verified SHA-256: `d5f36d29da44c922fd7bd4a96a1f09af028af4c751d13bba721d11fe8f6db7a4`\n- Page count: **273**.\n- Final render directory: `/workspace/scratch/bfca78c554f6/residual-reconciliation-drafts/render-reviewed/`.\n\nThis receipt applies to this final hash. The earlier 274-page rendering was reviewed provisionally and is superseded by this receipt.\n\n## Actual visual inspection\n\nI opened the following final PNGs with `view_image`; this was an image review, not only a PDF text extraction.\n\n| Review level | Exact pages/files | Scope |\n| --- | --- | --- |\n| Contact sheets | `overview-193-208.png`, `overview-209-224.png`, `overview-225-240.png`, `overview-241-256.png`, `overview-257-272.png`, `overview-273-273.png` | Layout survey of every page **193\u2013273**: content flow, tables, equations, source lines, headings, page breaks, and references. |\n| Full-size mathematics | `page-263.png` through `page-268.png` | Complete slack appendix, including formulas, theorem hypotheses, proof constants, and qualifications. |\n| Full-size references | `page-269.png`, `page-273.png` | Opening and closing reference pages; line wrapping, legibility, and clipping. |\n\nThe contact-sheet survey is a layout check, not a new proof audit of every earlier appendix. The detailed mathematical transcription check covers Appendix T, pages 263\u2013268.\n\n## Source-to-report comparison\n\nCompared the integrated file\n\n`collatz-residual-carry-reconciliation/research_report/sections/residual_slack_appendix.tex`\n\nagainst the frozen\n\n`collatz-residual-slack-profiles/research_directions/residual-slack-profiles/slack_profiles.tex`.\n\nThe full diff contains **only two appended source links**. The mathematical body is unchanged. I also checked the relevant sparse-slack, cycle-minimum, prefix/suffix domain, and fixed-modulus passages against the frozen `SLACK_OCCUPATION_AND_CARRY.md`.\n\n## Mathematical transcription checks\n\n### Pages 263\u2013264: occupation and formal loss\n\n- The initial scope retains `r \u2265 4`, `1 \u2264 n \u2264 3L \u2212 2`, the original target, the complete source congruence, `\u0393\u2080 > 1`, and all `D\u1d62 \u2265 0` whenever an actual survivor is asserted.\n- The slack recurrence, exact offset identity, weighted layer decomposition, and strict integer occupation bounds are legible and match the frozen source. The term `\u03b7` and the interior summation range are retained.\n- The text expressly treats the motion constraint as one-sided and makes no signed-drift conclusion.\n- The near-maximum loss is `M \u2212 F\u2099 > \u0393\u2099q/12` for `q > 0`. Binary clipping and its dynamic program remain statements about the formal optimization; the text says that clipping does not preserve the complete source congruence.\n\n### Page 265: sparse-slack theorem and cycle contradiction\n\n- The theorem retains the **complete-source actual survivor** hypothesis, `s = U\u2099`, `r \u2265 4`, and `n \u2264 3L \u2212 2`.\n- Both quantitative hypotheses appear correctly:\n  `n \u2265 (Q + 2)m + 2Q + 2` and `3\u1d50 \u2265 2^(L + 3Q + 4)`.\n- The proof retains `p \u2264 Q + 1`, `x = y\u209a < 3N`, `K = 2^(Q + 1)`, and the factor bound `C = (Q + 1)(m + 1)`. It explicitly allows overlapping repeated factors.\n- The rational periodic-seed numerator/denominator and their bounded-slack heights match the frozen formulas. The matching congruence includes the **terminal odd bit**, with divisibility by `2^(\u03c3_(j+m)+1)`.\n- The nonzero-difference contradiction retains the exponent `3Q + 2` and ends at the same threshold `2^(L + 3Q + 4)`.\n- The equality case explicitly starts the resulting cycle at its **minimum state** `y_min \u2265 N`. Its first coefficient crossing has count at most `n \u2264 3L \u2212 2`, and the threshold is below `N \u2264 y_min`; the resulting descent is therefore below the cycle minimum. This is the needed contradiction, rather than descent from an arbitrary cycle state.\n\n### Page 266: objective corollary and spike-family domain\n\n- The objective is `n = floor(17L/8)`. The choice `Q = 1`, `m = ceil((L + 7)/\u03ba)`, the comparison `3\u00b9\u00b2 > 2\u00b9\u2079`, and the constant `(36L + 385)/19` are retained.\n- The conclusion remains at least two positive interior slacks, with loss `\u0393\u2099/6` and the strict-endpoint carry ceiling. The numerical cap changes only the last displayed count, `1277 \u2192 1276`.\n- The qualification that an already observed prefix may subsume this count restriction is explicit. No stronger finite-complexity or priority claim has been introduced.\n- The spike construction retains `2 \u2264 n \u2264 3L \u2212 2`, `h + d \u2264 U\u2080`, the censored next valuation, and **`p + k + 1 \u2264 n`** before defining `M\u2080 = floor((n \u2212 k \u2212 p \u2212 1)/3)`. Thus the prefix, first censored transition, and suffix fit, and the number of available blocks is nonnegative.\n\n### Pages 267\u2013268: formal controls, modulus scope, and remaining problem\n\n- The offset bound remains `0 < F\u2099 < 2\u0393\u2099/3 < 4/3 < 2`; the construction preserves the stated partial source cylinder, fixed suffix, and formal original-target guards.\n- The text explicitly does **not** assert the complete source congruence or `F\u2099 = \u03b4`. It notes that the band need not contain the exact phase at every parameter and does not present these formal words as actual survivors or descent counterexamples.\n- The de Bruijn factor bound and terminal-bit requirement remain visible and unchanged.\n- Fixed-modulus saturation assumes an integer **`M \u2265 1`**, `gcd(M,6) = 1`, and at least `M \u2212 1` independent spikes. The `M = 1` case is addressed. The numerator change and the unit-translation proof are unchanged.\n- The scope is explicitly confined to additive numerator/endpoint congruences in this formal family. The text excludes arbitrary intermediate-state constraints, growing moduli beyond the spike count, the full dyadic selector, and the exact carry lattice from that conclusion. It makes no general impossibility claim for sieves.\n- The concluding open task still requires discrete **full-source membership exclusion**. The occupation identity and formal controls are not presented as having completed that exclusion.\n\n## Layout findings\n\nNo clipped equation, overlapping text, missing symbol, broken heading, or source-line overflow was found in the full-size slack pages. The dense proof on page 265 remains inside the text area and above the footer. The reference pages inspected at full size are readable, with properly wrapped URLs and no clipping.\n\nPage 268 has natural whitespace after the appendix closes; the next page begins the bibliography. This is nonblocking and is not a source-only spill page. Both source lines on page 268 lie within the text block: their right edges are approximately **478.23 pt** and **468.82 pt** (checked from the final PDF), inside the approximately **520.59 pt** right text edge.\n\nNo report or repository source was edited during this review. The only new file is this receipt.\n"
+      }
     },
     "pdf_changed_after_final_visual_review": false,
-    "integration_corrections": [
-      "Restored sum commands and prose articles after an overly broad notation substitution; token-specific regeneration was rechecked against the reviewed drafts.",
-      "Used the report\u2019s existing calligraphic product notation.",
-      "Made the eventual reduced regime and wave-minimum valuation-one step explicit, and enlarged any hypothetical finite prime set by2,3 before applying the unit theorem.",
-      "Retained the exit-only c=1 scope, all-transition fixed c>1 scope, and fixed-center/infinite-index power-saving quantifiers.",
-      "Shortened front matter to remove two sparse continuation pages."
-    ],
     "full_historical_python_replay_performed": false,
     "historical_Lean_replay_performed": false,
     "external_peer_review_or_formal_verification_claimed": false
   },
   "report_inputs_sha256": {
     ".gitignore": "bf35426f8360d8bcff21a86142e8c45ac20348f2d5f3f5912c0d9172dfb2258f",
-    "README.md": "62453f0005d9fa0ac98d6cb31dba890a6ca510c1b72b0795853d8fe14034e53e",
-    "REVIEW.md": "a96e9041fdabff85585d6858ed1d4f1389265ebb986aca9c5a7df669c97ea09d",
+    "README.md": "0780ff854a2ac2ef78c0962d4a8f6e656bc36c0a2d2909f18e016356f4f7588b",
+    "REVIEW.md": "6e188b13c1b9aa3feca1b1db837151bec63fc542473cf198508019374a813922",
     "build.sh": "1c79cdaa7c7d8710f5e48ebf7c63418e0018c5d4baccc757fa593c15963e1d5b",
     "check_sources.py": "9f040cc2d2c596ff5afa5dd7e4ddf24a42aa1368b2d59348fdda07e0f5602ac3",
-    "dependency_review.md": "ed0407868ea1260e10deb641e7a2f86cdbbc0dcd3e43c6a3161d6929ac1033ed",
-    "main.tex": "13b4268a3226a62d826b3455038dd263a085a0908eff625323eaef1e7f028472",
+    "dependency_review.md": "428f1e872b06ab30f02045e83cf6ab14e36f6f890fbbf3887745dcea33e52264",
+    "main.tex": "3858c5e2802cba821421bfdf345830dde0c0429869ac66ff15a6de5dc0c4f7cb",
     "references.bib": "d5aff4557ec19a7a59b42e47aa481f3f1e456784295c625186baf3205a46a824",
     "sections/actual_parity.tex": "24c1a72d8126dbbed04c52e8634b146df7cfb38bce320ae36c3e3606e57c05fa",
     "sections/actual_phases.tex": "2f847c7e7baa845a8681604a71ca8b8889ca367bf7cb2507e53bcb9e7bca2dcc",
@@ -662,9 +797,9 @@
     "sections/forward_two_completions.tex": "b792d432e4264e2575c3af426f795e5504639c6bdc560d9f57362a7bc6c0739f",
     "sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
     "sections/height_selection_and_debt.tex": "d1f13482206e6f9209b4326fdb9b0f56492d5e897c929d6e4d03bafbf665bfa5",
-    "sections/introduction.tex": "8034b07c10be4f3f91bd4082f245acd3d16da7d385f956dfe2484421f51554d1",
+    "sections/introduction.tex": "5d08dab2f23bcb20831f04b04e58260e5e28ffafd518037ea0846b5ba5c3e9f7",
     "sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
-    "sections/limits_next_steps.tex": "aa776146c84daa4eb207406f7b7a62b40e27ae0e85d5456adc3196292a0fc551",
+    "sections/limits_next_steps.tex": "0461295968f5a991703f9513c9ea30a07e87708f42c47ec0543ad92019ab2e66",
     "sections/orbit_code_separation.tex": "de5e963b1d172173a89ecf19d2080b51ddd9167a3c4739c433701af4d68448a2",
     "sections/orbit_codes.tex": "b5d45b8a49377aaaead0bf41e8418be94084569b6db55a0f904680956717e0a5",
     "sections/orbit_sparsity_appendix.tex": "6663db85206f85d6f712024d1ea8aa3d4f4d8f67aafc754b0ee42058576e8fe4",
@@ -695,7 +830,11 @@
     "sections/real_offsets_moments.tex": "3f1883744b6cdff3b587b1eaf79edba3f929796c2a463a250f0ce5cb24f5e1c9",
     "sections/real_offsets_profile.tex": "d4e05fc70374534961158abfe844538d9189159b3a3273b87b3f6c48591dbf06",
     "sections/real_support_carries.tex": "3cbcb52b13b4f43acde92b7b43d41098c1b1bd5a8bbd1fcdd91c9bab799ff727",
+    "sections/residual_bridge_problem.tex": "b03e2432ce8f9589e934e951306a66540cd438061f5e69e33d11dda868d9f015",
     "sections/residual_carry_pruning.tex": "5b77400104e10419edef7fe5eb58500d3ea5ce8422844e1564a4a4b2e3cbc5c0",
+    "sections/residual_extrema_appendix.tex": "f2166690bfe5e9a40c4867e11c058d1d9e3859230b30a25d9805e7c57f9a3d7f",
+    "sections/residual_parameter_appendix.tex": "de387978e4f57a70e57d7f565253efd96213a41caf20d5b4f5ba06874d56a9d0",
+    "sections/residual_slack_appendix.tex": "b5a6d4822c71ade29c9363e8080ca269cf05ee74bb78142a9ec568d8e9e67ce6",
     "sections/rewriting_barriers.tex": "6860cbefaf1f9b51c6d9c683443d4fb5f804bf502d38a2904f2d89736999d4db",
     "sections/rstation_review.tex": "68625eee94673f9ab3820eed52d2635e3f064fe56a995b443fb311ec60626d27",
     "sections/search_evidence.tex": "4ec13979b785a050ffaa0f0b032f5c93e36ecd9fac95a7ff80840065aa1bd747",
@@ -714,6 +853,6 @@
     "sections/structured_families.tex": "f0dbb38e332d28b8bcd9ee40d00e31075dcc8a32c3d294ad1e2bd23d31710e9e",
     "sections/structured_word_obstruction.tex": "28d97f2d8638e7a965ff500a7037c31eaeaffbec2d7a36697c2cf1ec543fa752",
     "sections/tao_uniform_renewal.tex": "0e5edbb89bb524800771ec5d6c648cae4fb8440195c995f176ef33e385447020",
-    "source_manifest.json": "30c270a23e47d4460830a273da17d98305470697c4d24bf012c809477c86ae71"
+    "source_manifest.json": "ee046ce3511dcd52b87a314f450710af2b3809642d7a42b436ba201f1fc3f95b"
   }
 }

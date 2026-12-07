@@ -1,0 +1,205 @@
+{
+  "status": "passed",
+  "scope": "Exact finite controls for existing resonance identities, an explicit reset family, and the integer source-height/phase-defect bound. No ESS theorem, universal residual descent, or Collatz conclusion is inferred from these checks.",
+  "driver_sha256": "ce7cf426d3c2245aa3f06b90cb480bc0d8944cbd8abe9d473791528a320937b7",
+  "arithmetic": "Integer and Fraction only; no floating-point logarithmic certification.",
+  "reset_law": {
+    "odd_states": 256,
+    "ordered_center_pairs": 30,
+    "cases": {
+      "unchanged": 2336,
+      "gain": 2672,
+      "loss": 2672
+    }
+  },
+  "source_height_controls": {
+    "odd_sources": 128,
+    "transitions_per_source": 24,
+    "dictionaries": [
+      [
+        "1"
+      ],
+      [
+        "5",
+        "7"
+      ],
+      [
+        "19/11",
+        "23/11",
+        "29/11"
+      ],
+      [
+        "1",
+        "5",
+        "7",
+        "19/11",
+        "23/11",
+        "29/11"
+      ]
+    ],
+    "optimized_prefixes": 12800,
+    "independently_enumerated_label_paths": 2048,
+    "source_27_examples": [
+      {
+        "dictionary": [
+          "1"
+        ],
+        "states": 25,
+        "nonzero_edges": 9,
+        "height_floor": 4
+      },
+      {
+        "dictionary": [
+          "5",
+          "7"
+        ],
+        "states": 25,
+        "nonzero_edges": 7,
+        "height_floor": 7
+      },
+      {
+        "dictionary": [
+          "19/11",
+          "23/11",
+          "29/11"
+        ],
+        "states": 25,
+        "nonzero_edges": 5,
+        "height_floor": 9
+      },
+      {
+        "dictionary": [
+          "1",
+          "5",
+          "7",
+          "19/11",
+          "23/11",
+          "29/11"
+        ],
+        "states": 25,
+        "nonzero_edges": 5,
+        "height_floor": 9
+      }
+    ]
+  },
+  "original_shadow_family": {
+    "k_min": 1,
+    "k_max": 40,
+    "all_phase_defects_zero": true,
+    "all_zero_run_precision_budgets_sharp": true
+  },
+  "reset_family": {
+    "k_min": 0,
+    "k_max": 32,
+    "selected_examples": [
+      {
+        "k": 0,
+        "source": "7",
+        "source_binary": "111",
+        "first_state": "11",
+        "initial_center_1_precision": 3,
+        "reset_center_5_precision": 4,
+        "states": 4,
+        "nonzero_edges": 1,
+        "height_floor": 5
+      },
+      {
+        "k": 1,
+        "source": "679",
+        "source_binary": "1010100111",
+        "first_state": "1019",
+        "initial_center_1_precision": 3,
+        "reset_center_5_precision": 10,
+        "states": 8,
+        "nonzero_edges": 1,
+        "height_floor": 12
+      },
+      {
+        "k": 2,
+        "source": "43687",
+        "source_binary": "1010101010100111",
+        "first_state": "65531",
+        "initial_center_1_precision": 3,
+        "reset_center_5_precision": 16,
+        "states": 12,
+        "nonzero_edges": 1,
+        "height_floor": 18
+      },
+      {
+        "k": 8,
+        "source": "3002399751580327",
+        "source_binary": "1010101010101010101010101010101010101010101010100111",
+        "first_state": "4503599627370491",
+        "initial_center_1_precision": 3,
+        "reset_center_5_precision": 52,
+        "states": 36,
+        "nonzero_edges": 1,
+        "height_floor": 54
+      },
+      {
+        "k": 32,
+        "source": "66955751844124594814248420514215108438425124740949701470887",
+        "source_binary": "1010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010100111",
+        "first_state": "100433627766186892221372630771322662657637687111424552206331",
+        "initial_center_1_precision": 3,
+        "reset_center_5_precision": 196,
+        "states": 132,
+        "nonzero_edges": 1,
+        "height_floor": 198
+      }
+    ],
+    "entire_family_termination_claimed": false,
+    "prime_support_fixed_across_parameters": false
+  },
+  "J71_guard": {
+    "input_receipt_sha256": "ff90fcd7b82d65b245b21fbc674a04174aba781989ed57e856e030d07bb646ac",
+    "last_admitted_odd_checkpoint": 16,
+    "first_even_checkpoint": 17,
+    "first_nonintegral_checkpoint": 18
+  },
+  "counts": {
+    "J71_actualness_boundary": 1,
+    "J71_even_checkpoint": 1,
+    "J71_first_fraction_checkpoint": 1,
+    "J71_persistent_denominator": 1,
+    "actual_height_growth": 169835,
+    "entry_height_bound": 169835,
+    "exact_cumulative_reset_budget": 33,
+    "exact_reset_depth": 2672,
+    "fixed_initial_precision": 33,
+    "independent_label_enumeration": 16,
+    "integer_reset_recursion": 82975,
+    "integer_source_height_bound": 14925,
+    "nonresonant_loss": 2672,
+    "nonresonant_unchanged": 2336,
+    "original_shadow_exit": 40,
+    "original_shadow_sharp_precision": 40,
+    "original_shadow_valuations": 40,
+    "original_shadow_zero_edges": 40,
+    "positive_even_shifted_numerators": 169835,
+    "reset_actual_valuations": 33,
+    "reset_enters_original_family": 33,
+    "reset_incoming_precision": 33,
+    "reset_odd_prefix_survival": 33,
+    "reset_outgoing_precision": 33,
+    "reset_shadow_exit": 33,
+    "reset_shortcut_prefix_survival": 3300,
+    "reset_single_nonzero_phase_edge": 33,
+    "reset_source_binary_pattern": 33,
+    "reset_source_integrality": 33,
+    "resonant_gain": 2672,
+    "selected_defect_count": 12800,
+    "terminal_zero_run_budget": 14925,
+    "zero_phase_precision": 86860,
+    "zero_phase_transport": 86860,
+    "zero_run_budget": 82975
+  },
+  "total_checks": 906020,
+  "limits": [
+    "Counts overlap and are not distinct mathematical inputs.",
+    "Real logarithmic bound is certified by its written proof, not floating point.",
+    "No new general resonance theorem or literature priority is claimed.",
+    "The actual-prefix bound alone does not assume or prove distinctness.",
+    "An ESS bound on distinct exceptional transitions needs distinct states and fixed C,S."
+  ]
+}

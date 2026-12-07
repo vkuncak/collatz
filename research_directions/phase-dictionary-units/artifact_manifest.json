@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "component": "phase-dictionary-units",
+  "scope": "Integrity of reviewed ordinary proofs and exact finite controls; hashes are not mathematical proofs.",
+  "files_sha256": {
+    "CROSS_REVIEW_OF_FINITE_CENTERS.md": "66f71a1bbbc22e619af0d8c49d8def1e79fe0019bbbd9ec65e72b9d82d3743c7",
+    "FINITE_CENTER_ESCAPE.md": "f3ff8286cc8632915d7fdfea165936cd8554ae3e8106e1abb205a845b9deca99",
+    "FINITE_CENTER_INDEPENDENT_REVIEW.md": "cde7f26a9c091727327849b654eb81815bf8c225a5900b2bd76e071eb0629867",
+    "PHASE_MANUSCRIPT_REVIEW.md": "ea691932a0b3aee3a39eb147252ad710a27e87d4e3c45f521e9530bbfb86849b",
+    "README.md": "bf10da099f76670dfe8387c5843a3e6d910d55e45337023bea87429a1c20784e",
+    "RESET_BUDGET_AND_SOURCE_HEIGHT.md": "fff814ae36a571ad530c07fc3515eb2f70d2cc96033fae010d51188734d12931",
+    "ROOT_REVIEW.md": "28171448b4ef1d8695101e7b935aa69ff2a6869eb3bc3f8a9d5acf2dae007181",
+    "SOURCES.md": "833980936d20bbc864a238c070794e9f4f19cd5b158afbcf46764e0243d1352f",
+    "finite_centers_receipt.json": "b3c5cbfa0196c98d36629f51aa7011a4f177a467c9841d16c0589a2ba860c5bc",
+    "proof_review.json": "60ca4d397ff6c75ed7eef8b119cfda7cbb15887dd49670eca1b0be47486ffdff",
+    "reset_budget_receipt.json": "b25a2cab07f758c9a136cafe3bc56f988a847e986fcaf5e9af2020799c214a0f",
+    "verify_finite_centers.py": "b1d43af4f576c0370216c33841bdd677b42ebbb58e53d970a5f7174b7ec535a7",
+    "verify_reset_budget.py": "ce7cf426d3c2245aa3f06b90cb480bc0d8944cbd8abe9d473791528a320937b7"
+  }
+}

@@ -1,0 +1,538 @@
+\section{One trajectory in the different approaches}
+\label{trajectory:section}
+
+The preceding directions often examine the same ordered affine data.
+This section makes that overlap explicit, then distinguishes a change of
+coordinates from an additional restriction. Two examples keep the distinction
+concrete: the residual input with $r=4$, whose actual path descends while a
+formal near-completion fails its source test, and a positive family which
+shadows a negative rational cycle for an arbitrarily long finite prefix.
+Neither construction supplies a counterexample. Finally we specify what all the approaches
+would require of one hypothetical least counterexample.
+
+\subsection{One ordered prefix and its coordinate dictionary}
+\label{trajectory:dictionary}
+
+Start at a positive odd state $z$ and prescribe positive valuations
+$a_1,\ldots,a_n$. Put
+\[
+ S_i=\sum_{j=1}^i a_j,\quad S_0=0,\qquad
+ B_{i+1}=3B_i+2^{S_i},\quad B_0=0,
+ \qquad t_i=\frac{2^{S_i}}{3^i},\quad Q_i=\frac{B_i}{3^i}.
+\]
+Write $x_i=(z+Q_i)/t_i$ for the formal rational endpoint, and $y_i=x_i$
+when the word is actual. The single identity
+\begin{equation}
+ t_i x_i=z+Q_i,\qquad
+ Q_n=\frac13\sum_{i=0}^{n-1}t_i
+ \label{trajectory:common}
+\end{equation}
+contains the finite arithmetic shared by the approaches. Actualness adds
+the full congruence
+\begin{equation}
+ 3^nz+B_n\equiv2^{S_n}\pmod{2^{S_n+1}},
+ \label{trajectory:source}
+\end{equation}
+which says that the endpoint is an \emph{odd} integer. The parity-cylinder
+lemma then supplies all earlier exact valuations. Chronological order matters:
+reversing the valuations generally changes $B_n$ although it preserves
+the multiplier.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.25\textwidth}
+                >{\raggedright\arraybackslash}p{.64\textwidth}}
+\toprule
+View & The same prefix in its coordinates\\
+\midrule
+Forward affine map & $x_n=(z+Q_n)/t_n$.\\[3pt]
+Inverse completion at $\xi$ & $I_n(\xi)=t_n\xi-Q_n$.\\[3pt]
+Ordered terminal offset & $F_n=B_n/2^{S_n}=Q_n/t_n$.\\[3pt]
+Chronological completion & $R_n(c)=Q_n+ct_n$, hence $I_n(\xi)=-R_n(-\xi)$.\\[3pt]
+Correction product & $z\prod_{i<n}(1+1/(3x_i))=z+Q_n$.\\[3pt]
+Exact source cylinder & Equation~\eqref{trajectory:source}, including the terminal oddness bit.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The product identity follows by multiplying
+$x_{i+1}=(3/2^{a_{i+1}})x_i(1+1/(3x_i))$.
+It holds algebraically for positive formal states. Distinct-integer
+orbit estimates can be applied to it only after actualness is established.
+
+For the residual family retain $N=2^L-1$, $A=L+2$, $T_0=L+6+b$, and
+$\Gamma_0=3^A/2^{T_0}$. The full multiplier relative to the original
+input is $\Gamma_i=\Gamma_0/t_i$. Let
+$D_i=U_i-S_i$ and $\theta_i=\{(A+i)\log_2 3\}$. Then
+\begin{equation}
+ \boxed{\quad
+ \frac{Q_n}{\Gamma_0}=\frac{F_n}{\Gamma_n}
+ =\frac13\sum_{i=0}^{n-1}\Gamma_i^{-1},\qquad
+ \frac{3Q_n}{\Gamma_0}
+ =\Gamma_0^{-1}+\sum_{i=1}^{n-1}2^{-D_i-\theta_i}.
+ \quad}
+ \label{trajectory:occupation}
+\end{equation}
+Thus slack occupation and the chronological sum are the same weighted
+quantity after rescaling. Treating their estimates as independent would
+double-count information. Their connection is useful because it translates
+an arithmetic constraint on the sum into a restriction on the same word's
+visits to slack strips.
+
+\subsection{Slack measures height, and descent is an inverse boundary}
+\label{trajectory:height}
+
+The following consequence gives slack a direct dynamical interpretation.
+Its upper bound uses the first-crossing estimate, not merely the leading
+multiplier.
+
+\begin{proposition}[Slack is the original-target height band]
+\label{trajectory:height-band}
+Assume the residual range $r\ge4$, $1\le n\le3L-2$,
+$\Gamma_0>1$, and $S_i\le U_i$ for every $i\le n$.
+The formal endpoint satisfies
+\begin{equation}
+ 2^{D_n}N<x_n<2^{D_n+1}N,
+ \qquad D_n=\left\lfloor\log_2(x_n/N)\right\rfloor.
+ \label{trajectory:band}
+\end{equation}
+The statement does not require the full source congruence.
+\end{proposition}
+\begin{proof}
+The endpoint multiplier is $\Gamma_n=2^{D_n+\theta_n}$ with
+$0<\theta_n<1$, and its offset is nonnegative. This gives the lower
+bound. Append $D_n+1$ formal even letters. All preceding multipliers
+are above one and the final one is below one. The odd count remains
+$K=A+n\le4L$. The affine-word proof of Theorem~\ref{approx:crossing}
+bounds the numerator offset by $K3^{K-1}$, whether or not the appended
+letters are actual parities. Lemma~\ref{carryprune:budget} gives
+$N>\tau(K)$, so this appended formal endpoint is below $N$.
+It equals $x_n/2^{D_n+1}$, proving the upper bound.
+\end{proof}
+
+In particular, critical total $S_n=U_n$ means $N<x_n<2N$.
+For actual paths the slack is therefore a logarithmic height measurement
+within this budget. The exact original-target guards must still be retained
+outside the budget of the proposition.
+
+Let $\rho_n=t_n/\Gamma_0$ and
+$\zeta_n=(z+Q_n)/\Gamma_0-N$ be the full affine coordinates from $N$.
+The original-target score is
+\begin{equation}
+ \mathcal D_N(n)=\rho_n-\frac{\zeta_n}{N}
+ =1-\frac{z+R_n(-N)}{\Gamma_0N}.
+ \label{trajectory:target}
+\end{equation}
+Consequently, for an actual path,
+\[
+ y_n<N\quad\Longleftrightarrow\quad
+ \mathcal D_N(n)>1\quad\Longleftrightarrow\quad R_n(-N)<-z.
+\]
+For any binary prefix $P$ from the original source this also reads
+$D_N(P)=\Inv_P(N)/N$. Forward descent is the event that the inverse
+image of the original threshold lies above the original source.
+The center $-N$ belongs to the affine completion family; it is not
+thereby a periodic center.
+
+Completing an actual odd prefix by the fixed point $1$ gives
+$I_n(1)=-R_n(-1)$. If this value is a positive integer, it is a
+terminating seed in the generator image of Theorem~\ref{rat:coverage}.
+It equals the prescribed source $z$ precisely when $y_n=1$.
+A different seed obtained by this construction is not automatically a
+smaller-source merger: it reaches $1$, whereas the original prefix
+reaches $y_n$. Under the nonrepeating-orbit hypotheses of
+Theorem~\ref{forward:real-limit}, every fixed anchor $\xi$ instead gives
+$I_n(\xi)\to-\alpha<0$. This excludes eventual positivity for the same
+growing prefix and fixed anchor, without excluding other inverse words
+to the actual endpoints.
+\source{research_directions/trajectory-bridges/CROSS_COORDINATE_BRIDGES.md}
+\source{research_directions/trajectory-bridges/GLOBAL_BRIDGES.md}
+
+\subsection{Where a formal candidate stops being an actual trajectory}
+\label{trajectory:trace}
+
+The report's retained near-completion with $r=4$ provides a useful
+stress test. Its original source and normalized checkpoint are
+\[
+ L=163,\quad N=2^{163}-1,\quad
+ z=\frac{3^{165}+13}{128},\quad T_0=170.
+\]
+The source $N$ is the binary word consisting of 163 ones. The residual
+objective is $n=346$ odd steps. Compare the actual trajectory with the
+stored formal word named \texttt{r4\_J71\_depth9\_cross\_branch}.
+They share the first sixteen valuations, whose total is $51$.
+
+\begin{center}
+\small
+\begin{tabular}{r r r r r l}
+\toprule
+Odd index $i$ & Actual $S_i$ & Formal $S_i$ & $U_i$ &
+ Formal denom. & Formal status\\
+\midrule
+16 & 51 & 51 & 116 & $1$ & Actual odd checkpoint\\
+17 & 53 & 52 & 118 & $1$ & Even, not the claimed odd state\\
+18 & 54 & 53 & 120 & $2$ & Nonintegral\\
+19 & 55 & 120 & 121 & $2^{68}$ & Nonintegral\\
+215 & 430 & 432 & 432 & $2^{380}$ & Nonintegral\\
+216 & 435 & 433 & 433 & $2^{381}$ & Nonintegral\\
+346 & 683 & 639 & 639 & $2^{587}$ & Nonintegral\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At the seventeenth transition the actual valuation is $2$, but the
+formal word chooses $1$. Its checkpoint is an even integer, twice the
+next actual odd value. The next claimed odd step produces a half-integer.
+Thus terminal oddness detects the error before integrality alone does.
+In shortcut time the two paths agree through residual time $52$; the
+formal path then selects the wrong branch at that even input.
+
+This early failure has an exact description in all the later arithmetic.
+
+\begin{lemma}[A failed source bit persists]
+\label{trajectory:frozen-bit}
+For a formal valuation word from the odd integer $z$, define
+$E_i=3^iz+B_i-2^{S_i}$. If $m=v_2(E_j)\le S_j$, then
+$v_2(E_i)=m$ for every extension $i\ge j$. Once $S_i>m$,
+\begin{equation}
+ v_2(x_i)=m-S_i,\qquad
+ v_2\bigl(R_i(c)+z\bigr)=m
+ \quad\text{for every }c\in\mathbb Q\cap\mathbb Z_2.
+ \label{trajectory:frozen}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The recurrence is
+$E_{i+1}=3E_i+(4-2^{a_{i+1}})2^{S_i}$.
+The second term has valuation at least $S_i+1>m$, so the defect's
+valuation is unchanged. When $S_i>m$, the numerator
+$E_i+2^{S_i}$ also has valuation $m$. Finally
+$R_i(c)+z=t_i(x_i+c)$, and adding a dyadically integral center cannot
+cancel the negative valuation of $x_i$.
+\end{proof}
+
+For this word $m=52$. From checkpoint $18$ onward, every odd-denominator
+periodic completion, and also the target completion at $-N$, has exactly
+52 bits of dyadic source precision. The formal total grows to $639$,
+but the resulting denominator grows to $2^{639-52}=2^{587}$.
+The source representative matches $z$ modulo $2^{52}$ and fails modulo
+$2^{53}$; the corresponding parameter representative matches
+$r/2=2$ to exactly $53$ bits because $b=1$.
+These are the source, parameter, denominator, and approximation views
+of the same error. The required full precisions would be 640 source
+bits and 641 parameter bits.
+
+The real and suffix views explain why this word was nevertheless retained
+by the relaxed tests. Every formal barrier and original-target score
+passes. At its endpoint $X$ and the odd carry candidate $Y$,
+the exact rational calculation gives
+\begin{equation}
+ 0.027321<X-Y<0.027322,
+ \qquad J=71\quad\text{in the retained carry window }0\le J\le78.
+ \label{trajectory:near-match}
+\end{equation}
+The fixed nine-step suffix has total valuation $19$ and an actual
+positive odd backward predecessor $Z$. Its missing middle has length
+$321$ and total $569$. The formal middle endpoint misses $Z$ by a
+number in $(0.727761,0.727762)$, exactly $2^{19}/3^9$ times
+the terminal gap. Complete numerator decoding first forces valuation
+$2$ instead of the formal $1$, then follows the actual trajectory.
+At index $216$ it violates the required barrier:
+$S_{216}=435>U_{216}=433$. This rejects the proposed guarded bridge
+even though the interval and short suffix tests had retained its endpoint.
+Complete decoding here is the trajectory replay identified in
+Section~\ref{bridgefront:recursion}.
+
+The actual source first descends at original shortcut time $604$.
+Its next odd checkpoint is index $216$, at original time $605$, with
+\[
+ 0.457141<y_{216}/N<0.457142,
+ \qquad 2.187506<\mathcal D_N(216)<2.187507.
+\]
+The exact replay reaches $1$ at shortcut time $1306$.
+The comparison therefore concerns a genuine finite survivor and a
+formal near-word, not an unidentified actual counterexample.
+Figure~\ref{trajectory:comparison-figure} displays the two diagnoses
+on the same checkpoint axis.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\textwidth]{../research_directions/trajectory-bridges/trajectory_comparison.pdf}
+\caption{The actual $r=4$ orbit and the formal J71 word. The upper panel
+shows real height relative to the original target; the lower panel compares
+required source precision with the precision actually matched. The formal
+word passes the real guards but retains only 52 source bits after its
+first invalid odd checkpoint. Real logarithms are used only to draw the
+upper panel; the receipt verifies all stated inequalities and bit counts
+with exact arithmetic.}
+\label{trajectory:comparison-figure}
+\end{figure}
+\source{research_directions/trajectory-bridges/COMPARATIVE_TRACE.md}
+\source{research_directions/trajectory-bridges/comparative_trace_receipt.json}
+
+\subsection{Periodic anchors, word commutation, and unit equations}
+\label{trajectory:defects}
+
+Fix a reduced center $c=u/d$, $d>0$. For a valuation block $W$ with
+length $\ell$, total $s$, and numerator $C_W$, define its
+\emph{center defect}
+\begin{equation}
+ K_c(W)=dC_W+u(2^s-3^\ell).
+ \label{trajectory:defect}
+\end{equation}
+If the block runs from $y_n$ to $y_{n+\ell}$, direct substitution gives
+\begin{align}
+ 2^s(dy_{n+\ell}+u)
+   &=3^\ell(dy_n+u)+K_c(W),\label{trajectory:shifted-block}\\
+ R_{n+\ell}(c)-R_n(c)
+   &=\frac{t_nK_c(W)}{d3^\ell}.\label{trajectory:completion-block}
+\end{align}
+These finite identities identify one quantity in three settings.
+Zero defect means that $-c$ is the block's rational periodic anchor,
+the shifted state evolves multiplicatively, and the chronological
+completion stays constant. It also identifies a multiplicative
+degeneracy which a unit-equation argument must handle.
+The center has the opposite sign from the phase anchor in the
+Paper~173 discussion.
+
+\begin{proposition}[One primitive word at a fixed periodic center]
+\label{trajectory:primitive-center}
+If some nonempty valuation word has center $c$, there is a unique
+primitive valuation word $V$ such that
+\[
+ K_c(W)=0\quad\Longleftrightarrow\quad W=V^q
+ \quad\text{for an integer }q\ge1.
+\]
+At an actual odd state $y$ with $dy+u\ne0$, consecutive zero-defect
+blocks have combined valuation total at most $v_2(dy+u)-1$.
+\end{proposition}
+\begin{proof}
+The inverse maps of zero-defect words have the form
+$I_W(x)=-c+(2^s/3^\ell)(x+c)$ and hence commute.
+Their concatenations have identical affine maps and equal binary
+lengths. The unique parity-cylinder lemma gives equality of their
+binary words. Encoding a valuation $a$ as $10^{a-1}$ is injective,
+so the valuation words commute too. Lemma~\ref{bgwords:commutation}
+makes them powers of one primitive word. Taking a primitive root
+does not change the fixed point of an affine map of slope different
+from one, so the root has center $c$ as well.
+For the budget, the center of a nonempty word has odd numerator and
+denominator. Equation~\eqref{trajectory:shifted-block} with zero defect
+reduces $v_2(dy+u)$ by $s$, and the terminal odd state still has an
+even shifted numerator. The total reduction is therefore at most
+the initial valuation minus one.
+\end{proof}
+
+This uses explicitly periodic anchors, not a conjecture that every
+rational dyadic input is eventually periodic. It also connects the
+plateau construction with the commuting case of the report's
+word-substitution analysis. Switching between different lengths of
+zero-defect blocks at one center cannot create new indefinite freedom.
+
+For one step, $K_c(a)=d+u(2^a-3)$. At $c=1$ it vanishes precisely
+for $a=1$. At $c>1$ it is negative for $a=1$ and positive for
+$a\ge2$. This is compatible with the fixed-center nondegeneracy
+argument in Corollary~\ref{chrono:positive-center-units}, which uses
+the published unit-equation theorem \citep{evertse2002}. Long blocks
+can have zero defect even at $c>1$; single-step nondegeneracy must
+not be transferred to arbitrary blocks without checking their terms.
+
+On a hypothetical nonrepeating positive orbit, the same defect measures
+the real approximation error. For any partition
+$n=n_0<n_1<\cdots$ into actual blocks $W_j$ of lengths $\ell_j$,
+\begin{equation}
+ \alpha-R_n(c)=
+ \sum_{j\ge0}\frac{t_{n_j}K_c(W_j)}{d3^{\ell_j}}.
+ \label{trajectory:defect-tail}
+\end{equation}
+The series converges absolutely: $\sum_i t_i=3\alpha$ and
+$R_{i+1}(c)-R_i(c)=t_i/3+c(t_{i+1}-t_i)$, so the total variation is
+bounded by a constant times $\sum_i t_i$.
+At $c=1$ the singleton terms are positive exactly at exits from
+valuation-one runs. At $c>1$ they have both signs. This is an exact
+weighted cancellation problem on the actual word. No estimate relative
+to reduced height follows just from writing the error this way.
+
+\subsection{An actual family that shadows a rational cycle}
+\label{trajectory:shadow}
+
+The word $V=(1,2)$ has center $c=5$ and negative periodic orbit
+$-5\mapsto-7\mapsto-5$. For each $k\ge1$ take the positive odd seed
+\begin{equation}
+ x_0(k)=2^{3k+1}-5=(1^{3k-2}011)_2.
+ \label{trajectory:shadow-source}
+\end{equation}
+Its actual valuations begin with exactly $k$ copies of $(1,2)$.
+The explicit states are
+\begin{align}
+ x_{2j}+5&=2^{3(k-j)+1}3^{2j} &&(0\le j\le k),
+ \label{trajectory:shadow-even}\\
+ x_{2j+1}+7&=2^{3(k-j)}3^{2j+1} &&(0\le j<k).
+ \label{trajectory:shadow-odd}
+\end{align}
+Substitution into $3x+1$ gives exact successive valuations $1$ and
+$2$. At the last boundary $x_{2k}=2\cdot9^k-5$,
+$3x_{2k}+1=2(3\cdot9^k-7)$ has valuation $3$, ending the repetition.
+The boundary's shifted value grows by $9/8$ per block, and each
+intermediate valuation-one step increases the state. All shortcut
+states in this prefix are at least $x_0(k)$.
+The next valuation $3$ need not already give descent; no termination
+claim for the entire family is being made here.
+
+The several approaches see different aspects of these same states.
+The dyadic approximation to $-5$ has precision $3k+1$, comparable
+to the ordinary logarithmic height of $x_0(k)$. Its finite budget
+allows exactly $k$ complete blocks. At every boundary,
+$R_{2j}(5)=5$ and the part of $x_{2j}+5$ prime to six is $1$.
+At the intervening phase, $R_{2j+1}(7)=5$ as well. These are repeated
+descriptions of one rational approximant. For a fixed source the
+repetition must end; increasing $k$ also increases the source.
+
+For $k=1$, the actual odd orbit begins
+\[
+ 11\xrightarrow{1}17\xrightarrow{2}13
+ \xrightarrow{3}5\xrightarrow{4}1.
+\]
+At the first three states the fixed center $5$ gives shifts
+$16,22,18$, whereas phase centers $5,7,5$ give $16,24,18$.
+The first list introduces prime $11$; the second uses only $2$ and $3$.
+For fixed center $5$, the single-step defects $-4$ and $6$ cancel
+after their correct weights are included:
+\[
+ -\frac43+\frac23\frac63=0.
+\]
+This explains concretely why the fixed-center prime theorem does not
+apply unchanged to a center selected anew at each phase.
+
+There is also a direct connection to the phase-coordinate construction
+behind Paper~173. For successive blocks with centers $c_i$, inverse
+slopes $\lambda_i=2^{s_i}/3^{\ell_i}$, and cumulative slopes
+$M_i=\lambda_1\cdots\lambda_i$, $M_0=1$, write the combined inverse
+map as $I(\xi)=M_q\xi-g$. Its positive subtracted offset is
+\begin{equation}
+ g=c_1+\sum_{i=1}^{q-1}(c_{i+1}-c_i)M_i-c_qM_q.
+ \label{trajectory:phase-telescope}
+\end{equation}
+This follows by summing $c_i(1-\lambda_i)M_{i-1}$.
+A controlled dictionary of phase coordinates can therefore package
+many blocks into the arithmetic interface of the report. Its height,
+real-gap, and long-group hypotheses still have to be proved. A fixed
+dictionary may allow many terms in a truncation; it is not automatically
+a fixed-term sparse-unit expression.
+\source{research_directions/trajectory-bridges/GLOBAL_BRIDGES.md}
+\source{research_directions/trajectory-bridges/global_bridges_receipt.json}
+
+\subsection{Two completion centers cannot gain precision independently}
+\label{trajectory:paired-centers}
+
+The plateau center $1$ and descent center $-N$ are particularly closely
+related for $N=2^L-1$. Their shifted actual states satisfy
+\begin{equation}
+ (y+1)-(y-N)=2^L.
+ \label{trajectory:paired-shifts}
+\end{equation}
+For $y\ne N$, their odd parts are consequently coprime, and
+\[
+ \min\{v_3(y+1),v_3(y-N)\}=0.
+\]
+Thus at least one of $R_n(1),R_n(-N)$ has reduced denominator
+exactly $3^n$. If $e^+=v_2(y+1)$ and $e^-=v_2(y-N)$, the
+possibilities are
+\[
+ e^+=e^-<L,\qquad e^+=L<e^-,\qquad e^-=L<e^+.
+\]
+Indeed equal valuations force their difference to have a larger
+valuation, while unequal ones make its valuation their minimum.
+At least one dyadic precision is therefore at most $S_n+L$.
+The two centers cannot independently receive arbitrary improvements
+from the same shifted state.
+
+There is a stronger conclusion specifically at critical carry total.
+Fix the residual parameter $r$ and suppose, hypothetically, that its source belongs to a
+nonrepeating positive orbit, so that $T_n=(\alpha-Q_n)/t_n>1$.
+At an actual critical checkpoint satisfying all the hypotheses of
+Proposition~\ref{trajectory:height-band}, one has $N<y_n<2N$.
+Put $e=v_2(y_n-N)$, $v=v_3(y_n-N)$ and assume $v<n$.
+The natural three-place product for the fixed target completion is
+\begin{equation}
+ \mathcal P_n(-N)=2^{-e}3^{-v}(T_n+N)
+ >\frac{N+1}{y_n-N}
+ \ge\frac{N+1}{N-1}>1.
+ \label{trajectory:target-product}
+\end{equation}
+The strict bound uses $2^e3^v\le y_n-N$ and $T_n>1$.
+The condition $v<n$ follows from $3^n>N$ in this band, and hence
+holds at the objective $n=\lfloor17L/8\rfloor$.
+It is retained because the boundary case $v\ge n$ has the extra
+ternary factor discussed after~\eqref{chrono:product}.
+
+The descent coordinate is therefore a precise algebraic bridge to
+rational approximation, but this particular approximant and these
+natural forms cannot yield a small product at a critical checkpoint.
+This conclusion assumes neither algebraicity of $\alpha$ nor a moving
+set of primes. It does not assign an infinite real tail to the finite
+examples above, exclude other approximants, or prove that an actual
+orbit ever reaches critical slack.
+\source{research_directions/trajectory-bridges/CROSS_COORDINATE_BRIDGES.md}
+\source{research_directions/trajectory-bridges/cross_coordinate_receipt.json}
+
+\subsection{What one symbolic least counterexample must satisfy}
+\label{trajectory:symbolic}
+
+Suppose a nonterminating positive integer exists and let $N_*$ be the
+least. It is odd, every forward state is at least $N_*$, and no
+forward endpoint $Y$ has a smaller positive integer source under any
+finite inverse word. For a binary word $W$ of length $h$, odd count
+$e$, and numerator $\beta_W$, this means that no $W$ satisfies both
+\begin{equation}
+ 2^hY\equiv\beta_W\pmod{3^e},\qquad
+ 3^e\le2^hY-\beta_W\le3^e(N_*-1).
+ \label{trajectory:least-merger}
+\end{equation}
+These are exactly integrality and $1\le\Inv_W(Y)<N_*$.
+The rational generator omits $N_*$ and all its forward states.
+This describes the shared coverage obstruction; a finite surviving
+prefix need not have this no-smaller-merger property.
+
+If the orbit eventually repeats, cycle closure and its periodic parity
+must be studied separately. Its chronological real sum is not finite:
+the correction product gains a factor greater than one on each circuit.
+Repeated traversal also repeats transitions, so unit-equation finiteness
+does not contradict a cycle. A cycle minimum need not be the least
+nonterminating input, since smaller preperiodic sources may join it.
+
+In the nonrepeating case, start the chronological coordinates at any fixed
+odd state $y_0$ on the same trajectory. The trajectory tends to infinity,
+the corresponding chronological series has real limit $\alpha>0$ and
+dyadic limit $-y_0$, and its parity factors obey the complexity restrictions.
+For every fixed center $c>1$, adjacent shifted states eventually cannot
+both have all their prime factors in any prescribed fixed finite prime set.
+The orbit-sparsity theorem and Tao's almost-all-starts theorem
+have different quantifiers; neither eliminates this prescribed source
+\citep{tao2022}.
+
+If this hypothetical source is in the residual family, start its chronological
+coordinates at the normalized checkpoint $z$. One further translation
+follows directly from~\eqref{trajectory:occupation}:
+\begin{equation}
+ \sum_{i\ge0}\Gamma_i^{-1}=\frac{3\alpha}{\Gamma_0}<\infty,
+ \qquad \Gamma_i\longrightarrow\infty,
+ \qquad D_i\longrightarrow+\infty.
+ \label{trajectory:slack-escape}
+\end{equation}
+Here $D_i=U_i-S_i$ is defined algebraically at every index. The
+linear-budget guard equivalence is not being extended to all time.
+Every fixed slack strip is eventually abandoned, but no effective
+time bound follows. This reconciles the global divergent-orbit picture
+with the finite occupation estimates without resolving the current
+growing-horizon objective.
+
+The most useful next connection is a source-dependent estimate on the
+\emph{same} ordered block data: the middle numerator, the signed center
+defect sum, and the reduced approximation height. The examples show
+the two controls such an estimate must pass. It must reject an early
+wrong-source-bit near-word, and it must permit arbitrarily long finite
+shadows whose source height grows with their length. The exact
+identities above specify how to compare these quantities; the required
+uniform estimate remains open.
+\source{research_directions/trajectory-bridges/GLOBAL_BRIDGES.md}

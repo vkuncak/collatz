@@ -36,10 +36,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/1931949db1c1e6bbaf246e1c5de8139fbd046c28/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/8fba8d779b66948be807599c34426549449409cd/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{1931949db1c1}}
+\newcommand{\snapshot}{\texttt{8fba8d779b66}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
@@ -63,17 +63,13 @@ approximation excludes broad symbolic classes; logarithmic forms control
 offsets and inverse integrality. Periodic and Pad\'e constructions compare
 dyadic precision with rational height.
 
-Source-conditioned analysis gives exact composition laws, offset moments,
-and integer-source distributions. These ensemble results leave a
-zero-or-one-word selection problem at the actual source's height.
-Correction products and terminal carries retain the original descent
-target. Integer prefix barriers sharpen the residual carry cap, and a
-short suffix decodes an integral carry. A sharp source-precision threshold
-separates this decoding from lifting a formal word. Exact source-conditioned
-extrema and a bounded-suffix theorem show that their natural interval
-relaxations still retain many candidates. Slack occupation gives a small
-additional actual-source restriction; parameter and formal-completion
-controls isolate the missing discrete middle match.
+Source-conditioned laws, moments, and integer-source distributions describe
+offset ensembles but leave a zero-or-one-word selection problem at the
+actual source's height. Correction products, prefix barriers, and terminal
+carries retain the original descent target. Exact extrema and a
+bounded-suffix theorem show that interval relaxations still retain many
+candidates. Parameter precision and slack occupation isolate the remaining
+discrete middle-source match.
 
 Classical orbit sparsity supports an exact chronological real/dyadic
 reformulation. Every fixed independent rank-two system at the three
@@ -83,6 +79,13 @@ unit-equation theorem forces escape from every fixed finite prime set
 for adjacent plateau cofactors and for adjacent states shifted by a
 fixed rational center greater than one. These unconditional restrictions
 do not supply a sufficient real-error or cofactor growth rate.
+
+A common-trajectory comparison identifies slack with endpoint height
+within the linear budget and tracks persistent source errors through
+approximation coordinates. Center defects connect periodic anchors,
+word commutation, and unit equations. Worked actual and formal examples
+explain which restrictions combine and why fixed and changing phase
+centers require different hypotheses.
 
 Background develops parity coding, termination, approximation, densities,
 and word complexity, with proofs of short facts and explicit hypotheses
@@ -152,6 +155,7 @@ validation are supplied alongside this document in
 \input{sections/residual_bridge_problem}
 \input{sections/orbit_codes}
 \input{sections/chronological_series}
+\input{sections/trajectory_bridges}
 \input{sections/limits_next_steps}
 
 \clearpage

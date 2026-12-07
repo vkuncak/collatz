@@ -9,17 +9,49 @@ The LaTeX entry point is [main.tex](main.tex); chapter sources are in
 in [references.bib](references.bib).
 
 This continuation starts from merged main
-`ad211f1a04e0b35d628805c34f89c1c7b7f92b58`, which includes PRs #12--#15.
-The four residual approaches have separate research branches and are
-reconciled in `research/residual-carry-reconciliation`. Its PR targets
-`main` directly and contains the reviewed exploratory components; the
-exploratory branches do not need separate merges.
+`3fecd2c5b21ea98dc9d45d02ca678e6a75ae9999`, including PR #16.
+The branch `research/trajectory-bridges` targets `main` directly. It
+connects the existing directions and adds a common-trajectory reading route;
+its PR is the only new merge required for this continuation.
 The supporting research snapshot is fixed in `main.tex` and
 [source_manifest.json](source_manifest.json).
 
-## Discrete residual carries: the current continuation
+## One trajectory in the different approaches
 
-The new main chapter defines the exact missing-middle numerator problem,
+The new expository section gives an exact dictionary between terminal
+carry, slack occupation, correction products, inverse completions, and
+chronological approximants. Within the established residual linear budget,
+slack is exactly the endpoint's dyadic height band. The original-target
+score is a completion at center `-N`, and two Mersenne-related centers have
+complementary denominator and precision gains. A correctly scoped natural
+product bound limits the target completion at critical carry total.
+
+An exact case study follows the same `r=4` source and the stored J71 formal
+near-word. The actual orbit first descends at shortcut time 604 and reaches
+one at 1306. The formal word first makes an invalid odd-checkpoint claim
+at index 17; from checkpoint 18 its source precision is frozen at 52 bits,
+although its final division total is 639 and its real endpoint nearly
+matches an admitted carry. A figure displays real height and source
+precision on the same checkpoint axis.
+
+The center defect connects periodic anchors, word commutation, changes of
+chronological completion, and shifted-state unit equations. The explicit
+family `2^(3k+1)-5` has exactly `k` initial valuation blocks `(1,2)` and
+then valuation 3. Its phase-dependent smooth shifts explain why a theorem
+for a fixed center cannot be transferred without checking that hypothesis.
+The family supplies finite survivors, with no termination claim for every
+member and no assertion that its first exit descends.
+
+The report ends with a source-dependent block relation as the next
+objective. The new identities do not close uniform residual descent or
+universal reduction coverage. Proofs, exact receipts, and independent
+reviews are in
+[trajectory-bridges/](../research_directions/trajectory-bridges/README.md).
+The final build and preservation audit are in `report_validation.json`.
+
+## Discrete residual carries
+
+The residual chapter defines the exact missing-middle numerator problem,
 proves sharp source-cylinder extrema, and proves that an interval-only test
 cannot empty the critical-total carry set with thirteen unknown steps after
 an exact prefix or fourteen after a censored cylinder. Its main continuation

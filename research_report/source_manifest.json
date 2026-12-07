@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "a3eb2400f17301c3f196ad8accb87434492f5255",
-  "scope": "Integrity of all 483 earlier frozen research sources and historical formal receipts, plus self-contained orbit sparsity, integer outer-code separation, and chronological real/dyadic series with an exact approximation barrier. Internal mathematical review and finite controls; no all-index residual descent, universal coverage, priority claim, or historical Lean replay.",
+  "research_snapshot": "911b06c25ff5c149b244d0bcf107932c1bffbcd8",
+  "scope": "Integrity of all 499 earlier frozen sources plus reviewed residual carry pruning and exact source-lifting criteria. Ordinary mathematical proofs and finite controls; no uniform residual descent or historical formal replay.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -501,7 +501,21 @@
     "research_directions/orbit-code-separation/artifact_manifest.json": "0df5a8c71d511f211845b8bd97cff6b0664dc2ff72557f006e8af0ced92e030d",
     "research_directions/orbit-code-separation/check_orbit_code_interfaces.py": "758ff706420f070b493deaf196f9f9f9708f0808dcfb1ec24b4eb4367c70c220",
     "research_directions/orbit-code-separation/orbit_code_interface_receipt.json": "d69e2bd4d3075063f52753ca53df2fd1c9b1ed8d3cba29e96c9ccccbd8183788",
-    "research_directions/orbit-code-separation/proof_review.json": "9986e41ee443fceff37ddab4bf6ba5bab7b92dd571d972fafe774dd594ce3508"
+    "research_directions/orbit-code-separation/proof_review.json": "9986e41ee443fceff37ddab4bf6ba5bab7b92dd571d972fafe774dd594ce3508",
+    "research_directions/residual-carry-lifting/BEATTY_CARRY_PRUNING.md": "2642ed214bdf8abc4df435e3a626fa9e229263a86a3868d1a36a2806f955797d",
+    "research_directions/residual-carry-lifting/BEATTY_REVIEW.md": "0e36bcf3ac99f5810859e30cf236db39964da56a394bbcfd4f5e7fbeea62ec1e",
+    "research_directions/residual-carry-lifting/CARRY_PRECISION_AND_FINITE_LIFTING.md": "1cfbbb55aa84b9229c403fd394478dc82959e12378ea73d03e139cc79ccb10eb",
+    "research_directions/residual-carry-lifting/PRECISION_REVIEW.md": "ed2dcd016c4f72d5790adc48269851a1b37e530eb9408c346e43736b9e474062",
+    "research_directions/residual-carry-lifting/README.md": "de2942c6226f583df3438a70c6ae1d6a50ef6cd1d553e88d347bd96f5bf43efd",
+    "research_directions/residual-carry-lifting/ROOT_REVIEW.md": "a6668f503d023d4928885c3ff1b821ddfabc978f970c42f190a3b0532ba08b19",
+    "research_directions/residual-carry-lifting/artifact_manifest.json": "24a8f477f34780923447db72b766df61ec1817225dbe9b59bcf988d4e16e1f7b",
+    "research_directions/residual-carry-lifting/beatty_carry_pruning_receipt.json": "ef3186aca6bc0879521e867c1b859f2786954918369cd8413d5a88422b4fd821",
+    "research_directions/residual-carry-lifting/beatty_review_receipt.json": "6ff0988e39723a3bfd4d9e736e5632c1ed3324d83dd036bc629108634a2ce8cd",
+    "research_directions/residual-carry-lifting/carry_precision_receipt.json": "bc3e1f2d21a6fc9e0448939d7de177b47d879192bf544f3adf4ee8a975b9e7e3",
+    "research_directions/residual-carry-lifting/proof_review.json": "374c2f705761d22f7b5c8cc3c94dcf3939a44f61ab48eab22c0036aee6ea7182",
+    "research_directions/residual-carry-lifting/verify_beatty_carry_pruning.py": "964625b8085f004abc2fb282c1ab9574f6f257017b5ab4d4542e1c29d072179d",
+    "research_directions/residual-carry-lifting/verify_beatty_review.py": "00885589e076594fc5081d3fa36d7f27c70576572156fd42c3eb0c8baaefff48",
+    "research_directions/residual-carry-lifting/verify_carry_precision.py": "0124b468dcfbf34c04736009ad406567452ba4ff09659e94480ca8b97077df96"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",

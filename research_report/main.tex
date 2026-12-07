@@ -36,10 +36,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/a3eb2400f17301c3f196ad8accb87434492f5255/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/911b06c25ff5c149b244d0bcf107932c1bffbcd8/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{a3eb2400f173}}
+\newcommand{\snapshot}{\texttt{911b06c25ff5}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
@@ -79,7 +79,9 @@ original Fourier conductor. Integer-source equidistribution, exact
 moment formulas, real-tail identities, and deep resonances delimit the
 available ensemble estimates. Ordinary height makes the actual-source
 selection a zero-or-one-word event. Correction products and exact terminal
-carries retain the original descent target.
+carries retain the original descent target. Integer prefix barriers
+sharpen the residual carry cap; terminal suffixes decode the remaining
+integer carries, with an exact source-precision threshold for formal lifting.
 
 A self-contained reconstruction of classical orbit sparsity bounds the
 correction product before repetition and proves the integer outer-code
@@ -151,6 +153,7 @@ validation are supplied alongside this document in
 \input{sections/first_passage_offsets}
 \input{sections/source_cylinders}
 \input{sections/source_height_gap}
+\input{sections/residual_carry_pruning}
 \input{sections/orbit_codes}
 \input{sections/limits_next_steps}
 
@@ -176,6 +179,7 @@ validation are supplied alongside this document in
 \input{sections/source_arithmetic_appendix}
 \input{sections/source_gap_appendix}
 \input{sections/orbit_sparsity_appendix}
+\input{sections/carry_precision_appendix}
 
 \clearpage
 \phantomsection

@@ -1,3 +1,15 @@
+# Residual carry continuation: dependency review
+
+Date: 7 December 2026. Branch: research/residual-carry-lifting.
+Supporting source commit: `911b06c25ff5c149b244d0bcf107932c1bffbcd8`.
+
+The floor-barrier equivalence uses the existing canonical checkpoint and Rhin-based first-crossing theorem, with the explicit L>=163 budget comparison. The fixed-total maximum and rotation cap are elementary deductions. Suffix decoding and backward lifting use the complete source filter. The CRT threshold uses the exact partial-source grid; its formal countermodel is independent of the residual family. No distributional assumption or conditioned Fourier theorem supplies pointwise exclusion. All 499 earlier frozen sources and all earlier labeled statements are retained.
+
+Report compilation, reference checks and rendered review are recorded in
+`report_validation.json` after the final build.
+
+---
+
 # Orbit-code continuation: dependency review
 
 Date: 7 December 2026. Base: source-height report at

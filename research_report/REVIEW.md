@@ -1,3 +1,15 @@
+# Review: residual carry pruning and finite source lifting
+
+Date: 7 December 2026. Branch: research/residual-carry-lifting.
+Supporting source commit: `911b06c25ff5c149b244d0bcf107932c1bffbcd8`.
+
+The source component records two independent cross-reviews and a root proof review. The main report preserves the exact source, original target, normalization screen, horizon restrictions, strict carry rounding, and distinction between formal and actual words. The smaller carry window is not claimed empty. Both production exact drivers passed; the first records 88,828 assertions, and the second includes 670 sharp formal countermodels. No historical Lean replay or new convergence interval is claimed.
+
+Report compilation, reference checks and rendered review are recorded in
+`report_validation.json` after the final build.
+
+---
+
 # Review: orbit sparsity, integer codes, and chronological series
 
 Date: 7 December 2026. Branch: research/orbit-code-separation.

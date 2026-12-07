@@ -1,0 +1,110 @@
+% Appendix fragment accompanying carry_lifting.tex.
+% Integrator: attach the final repository source path after copying the note.
+
+\subsection{Sharpness of the finite lifting threshold}
+\label{carrylift:sharpness}
+
+The following construction preserves a partial source filter,
+the full available ternary residue, and every \emph{formal}
+lower-height guard. It misses exact terminal integrality at the
+first nonzero spacing in Proposition~\ref{carrylift:crt}.
+It is a generic precision countermodel, not a member of the
+prescribed residual family.
+
+\begin{proposition}[A composition attaining the nonzero spacing]
+\label{carrylift:countermodel}
+Choose integers \(n\ge1\), \(1\le h<2n\), with
+\[
+ (1+2^h)(3/4)^n<1.
+\]
+Set
+\[
+ a=(2,\ldots,2),\quad s=2n,\quad \lambda=(3/4)^n,\qquad
+ z=1+2^h+2^{2n+1},\quad N=1+2\cdot3^n.
+\]
+Then \(a\in E_h(z)\). Its formal checkpoints from \(z\)
+all exceed \(N\), while
+\begin{equation}
+ \lambda z<N,\qquad
+ X(a;z)=N+\varepsilon,\qquad
+ \varepsilon=2^h(3/4)^n=3^n2^{h-s}\in(0,1).
+ \label{carrylift:sharpformula}
+\end{equation}
+In particular,
+\[
+ X(a;z)\equiv N\pmod{3^n},
+ \qquad X(a;z)\notin\mathbb Z.
+\]
+The word is therefore not actual from \(z\), despite the
+displayed source, residue, and formal height conditions.
+\end{proposition}
+\begin{proof}
+The word \((2,\ldots,2)\) is actual from one, whose least
+exact-source representative is one modulo \(2^{2n+1}\).
+Since \(z\equiv1\pmod{2^h}\), the partial source filter holds.
+The repeated affine map \(x\mapsto(3x+1)/4\) gives
+\[
+ x_j=1+(z-1)(3/4)^j,\qquad
+ F_n=1-\lambda.
+\]
+These formal checkpoints decrease. At the endpoint,
+\[
+ x_n=N+2^h\lambda>N,\qquad
+ \lambda z=N-1+(1+2^h)\lambda\in(N-1,N).
+\]
+Hence every formal checkpoint is above \(N\), and
+\eqref{carrylift:sharpformula} follows.
+The discrepancy \(\varepsilon=3^n/2^{2n-h}\) has odd
+numerator and nontrivial power-of-two denominator. It is
+nonintegral and vanishes modulo \(3^n\), as asserted.
+\end{proof}
+
+The nearby source
+\[
+ R=1+2^{2n+1}
+\]
+does realize the same word exactly. Its checkpoints are
+\[
+ R_j=1+2^{2n+1-2j}3^j,\qquad 0\le j\le n,
+\]
+which are positive odd integers and decrease to \(R_n=N\).
+Thus the change of source by \(2^h\) preserves all the asserted
+low bits and changes the endpoint by precisely the first
+nonzero CRT spacing. Actual realization is asserted for
+\(R\), not for \(z\).
+
+The carry phase is explicit as well. Since
+\(N-1<\lambda z<N\), the first odd integer above
+\(\lambda z\) is \(Y_*=N\), and
+\[
+ \delta_z=1-(1+2^h)\lambda,\qquad
+ F_n-\delta_z=2^h\lambda=\varepsilon.
+\]
+The formal offset is close to the permitted carry \(J=0\)
+but does not equal it. Moreover the positive formal checkpoints
+satisfy the same product identity used for the height bound,
+so
+\[
+ 0<F_n\le
+ \lambda z\left[\left(1+\frac1{3N}\right)^n-1\right].
+\]
+Consequently the failure cannot be attributed to omission of
+that real offset guard.
+
+For \(h=1\), every \(n\ge4\) satisfies the hypothesis; for
+example \(n=4\) gives
+\[
+ z=515,\qquad N=163,\qquad
+ X=\frac{20945}{128}=163+\frac{81}{128}.
+\]
+More generally every \(h=O(\log n)\) is allowed for sufficiently
+large \(n\), and \(\varepsilon\) is exponentially small.
+Also \(n\) is proportional to \(\log N\) and
+\(\lambda z/N\to1\). Thus replacing the strict bound
+\(|X-Y|<3^k2^{h-s}\) by a nonstrict or coarser tolerance cannot
+uniformly force integrality from the listed information, even
+at the full available conductor \(3^n\). The construction
+does not rule out additional arithmetic specific to the
+residual source, and it does not refute the modular progression
+upper bounds for the joint event of integrality and an endpoint
+window.

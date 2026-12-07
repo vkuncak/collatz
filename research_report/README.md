@@ -10,10 +10,33 @@ in [references.bib](references.bib).
 
 This continuation includes merged main at
 2a4ca74f9cdd9ba2f9597ccfec531d0c6ff0a672, after PR #11.
-This report adds research/orbit-code-separation after the source-height
-branch at a4a0c1ea9ccebd1fc66b1132eead3e958451e510.
+This report adds research/residual-carry-lifting after the orbit-code
+branch at 414e3d2091256d04c2d472742b7e3b8c0ae123d6.
+Merge its unmerged predecessors first: source-height, then orbit-code.
 The current supporting research snapshot is recorded in main.tex and
 [source_manifest.json](source_manifest.json).
+
+## Residual carry pruning and exact source precision
+
+The new main chapter retains the complete source congruence and every
+original-target guard. In its stated linear budget, survival is equivalent
+to exact integer prefix barriers. Their formal fixed-total maximum bounds
+the ordered offset, and an exact twelve-term calculation gives the simpler
+cap `F_n < Gamma_n (n/4+5/27)`. Near crossing its leading carry width is a
+quarter smaller. Four candidate-window counts shrink from 109, 321, 522,
+1770 to 79, 231, 376, 1277; they are not actual survivor counts.
+
+A short suffix determines an already integral carry and its exact backward
+predecessor. Formal endpoints require the larger joint precision budget
+`h+k log_2(3)>s+log_2(W)`. The new appendix gives a sharp countermodel.
+The final main section asks for exclusion of the remaining source-prefix
+match at the fixed objective, not an unqualified zero-carry exclusion.
+
+Proofs, independent reviews, and exact drivers are in
+[residual-carry-lifting/](../research_directions/residual-carry-lifting/README.md).
+The two production drivers passed; their receipts state the finite ranges.
+All 499 earlier frozen research-source hashes are preserved. The actual
+build, reference, hash, and layout checks are in `report_validation.json`.
 
 ## Reading map
 

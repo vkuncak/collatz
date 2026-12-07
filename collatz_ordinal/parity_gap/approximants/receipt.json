@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "arithmetic": "exact Python integers and fractions",
+  "block_offsets": {
+    "110": [
+      3,
+      2,
+      5
+    ],
+    "1110": [
+      4,
+      3,
+      19
+    ],
+    "1101110": [
+      7,
+      5,
+      287
+    ],
+    "1110110": [
+      7,
+      5,
+      251
+    ]
+  },
+  "formal_product_coefficients": 1024,
+  "pade_error_controls": [
+    {
+      "m": 0,
+      "N": 1,
+      "product_error_v2": 22,
+      "seed_error_v2": 23,
+      "precision_bits": 33,
+      "denominator_bits": 7
+    },
+    {
+      "m": 1,
+      "N": 2,
+      "product_error_v2": 43,
+      "seed_error_v2": 44,
+      "precision_bits": 54,
+      "denominator_bits": 24
+    },
+    {
+      "m": 2,
+      "N": 4,
+      "product_error_v2": 85,
+      "seed_error_v2": 86,
+      "precision_bits": 96,
+      "denominator_bits": 56
+    },
+    {
+      "m": 3,
+      "N": 8,
+      "product_error_v2": 169,
+      "seed_error_v2": 170,
+      "precision_bits": 180,
+      "denominator_bits": 119
+    },
+    {
+      "m": 4,
+      "N": 16,
+      "product_error_v2": 337,
+      "seed_error_v2": 338,
+      "precision_bits": 348,
+      "denominator_bits": 246
+    },
+    {
+      "m": 5,
+      "N": 32,
+      "product_error_v2": 673,
+      "seed_error_v2": 674,
+      "precision_bits": 684,
+      "denominator_bits": 500
+    },
+    {
+      "m": 6,
+      "N": 64,
+      "product_error_v2": 1345,
+      "seed_error_v2": 1346,
+      "precision_bits": 1356,
+      "denominator_bits": 1007
+    },
+    {
+      "m": 7,
+      "N": 128,
+      "product_error_v2": 2689,
+      "seed_error_v2": 2690,
+      "precision_bits": 2700,
+      "denominator_bits": 2021
+    },
+    {
+      "m": 8,
+      "N": 256,
+      "product_error_v2": 5377,
+      "seed_error_v2": 5378,
+      "precision_bits": 5388,
+      "denominator_bits": 4050
+    },
+    {
+      "m": 9,
+      "N": 512,
+      "product_error_v2": 10753,
+      "seed_error_v2": 10754,
+      "precision_bits": 10764,
+      "denominator_bits": 8108
+    }
+  ],
+  "parity_guard_controls": [
+    {
+      "bits": 1,
+      "word_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "bits": 7,
+      "word_sha256": "0f7bed41a4ebed1a974ab33a657148126bcf31c8ddb73d210e496fc80d5f4d1f"
+    },
+    {
+      "bits": 21,
+      "word_sha256": "c2f0a804b34dcb26fc0b6d5bc48f4081d2d0f5be0b4a8d6d41f506c7d74a775d"
+    },
+    {
+      "bits": 64,
+      "word_sha256": "ec6bb58a9546859df9f377460a8e774d612165ab96b60ff7df1fd7d1e98d7431"
+    },
+    {
+      "bits": 127,
+      "word_sha256": "7c884762949ead38e298b9e0235122a6e920e04a8bb67891645619d97f144430"
+    },
+    {
+      "bits": 512,
+      "word_sha256": "9965786e414fff283c1b0bd035fdc7e652adfd4c9ff99abe3d5ac5d091e033fd"
+    },
+    {
+      "bits": 1024,
+      "word_sha256": "c8231008155a413a399ab1f2739d843b89ab2f936e6157e674dfd77074b55db3"
+    },
+    {
+      "bits": 4096,
+      "word_sha256": "0aec69b23aa6a5d680e3fc5a6e58c3714659bc6a1ac1e78fb689d66a01c1247b"
+    }
+  ],
+  "paired_block_controls": [
+    {
+      "zero_block": "110",
+      "one_block": "1110",
+      "p": 7,
+      "s": 5,
+      "beta0": 287,
+      "beta1": 251,
+      "checked_bits": 512
+    },
+    {
+      "zero_block": "10",
+      "one_block": "1110",
+      "p": 6,
+      "s": 4,
+      "beta0": 103,
+      "beta1": 73,
+      "checked_bits": 512
+    },
+    {
+      "zero_block": "10",
+      "one_block": "11110",
+      "p": 7,
+      "s": 5,
+      "beta0": 341,
+      "beta1": 227,
+      "checked_bits": 512
+    },
+    {
+      "zero_block": "1",
+      "one_block": "10",
+      "p": 3,
+      "s": 2,
+      "beta0": 5,
+      "beta1": 7,
+      "checked_bits": 512
+    }
+  ],
+  "finite_overlap_controls": [
+    {
+      "r": 1,
+      "L": 7,
+      "N": 8,
+      "prefix_bound": 171,
+      "first_mismatch_zero_based": 0,
+      "cleared_numerator_bits": 139
+    },
+    {
+      "r": 2,
+      "L": 19,
+      "N": 16,
+      "prefix_bound": 339,
+      "first_mismatch_zero_based": 4,
+      "cleared_numerator_bits": 285
+    },
+    {
+      "r": 3,
+      "L": 55,
+      "N": 32,
+      "prefix_bound": 675,
+      "first_mismatch_zero_based": 1,
+      "cleared_numerator_bits": 596
+    },
+    {
+      "r": 4,
+      "L": 163,
+      "N": 128,
+      "prefix_bound": 2691,
+      "first_mismatch_zero_based": 0,
+      "cleared_numerator_bits": 2288
+    },
+    {
+      "r": 5,
+      "L": 487,
+      "N": 256,
+      "prefix_bound": 5379,
+      "first_mismatch_zero_based": 0,
+      "cleared_numerator_bits": 4831
+    },
+    {
+      "r": 6,
+      "L": 1459,
+      "N": 1024,
+      "prefix_bound": 21507,
+      "first_mismatch_zero_based": 1,
+      "cleared_numerator_bits": 18544
+    },
+    {
+      "r": 7,
+      "L": 4375,
+      "N": 4096,
+      "prefix_bound": 86019,
+      "first_mismatch_zero_based": 6,
+      "cleared_numerator_bits": 71856
+    },
+    {
+      "r": 8,
+      "L": 13123,
+      "N": 8192,
+      "prefix_bound": 172035,
+      "first_mismatch_zero_based": 0,
+      "cleared_numerator_bits": 150641
+    },
+    {
+      "r": 9,
+      "L": 39367,
+      "N": 32768,
+      "prefix_bound": 688131,
+      "first_mismatch_zero_based": 0,
+      "cleared_numerator_bits": 581757
+    },
+    {
+      "r": 10,
+      "L": 118099,
+      "N": 65536,
+      "prefix_bound": 1376259,
+      "first_mismatch_zero_based": 2,
+      "cleared_numerator_bits": 1225905
+    }
+  ],
+  "strict_base_comparisons": {
+    "2^21": 2097152,
+    "243^2": 59049,
+    "3^12": 531441,
+    "2^20": 1048576
+  },
+  "scope": "Controls of proved exact identities and inequalities; no all-tail odd-count theorem.",
+  "source_sha256": "054eaa0dd15e313840cfea4aa1cf984fa229d9f3bc9fdc29e0755b84e0ed7140"
+}

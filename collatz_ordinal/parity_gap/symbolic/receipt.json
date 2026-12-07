@@ -1,0 +1,182 @@
+{
+  "status": "passed",
+  "scope": "Symbolic power-free expansion, exact dyadic seed and approximants, finite actual lifts; no universal parity-balance claim.",
+  "control_length": 2048,
+  "encoded_length": 7168,
+  "all_cube_periods_tested_in_control": 682,
+  "all_fourth_power_periods_tested_in_encoding": 1792,
+  "explicit_cube": {
+    "start": 1,
+    "period": "1011",
+    "copies": 3
+  },
+  "prefix_odd_discrepancy_7s_minus_5q": [
+    -1,
+    6
+  ],
+  "generating_function_and_seed_precision_controls": [
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "pade_controls": [
+    {
+      "m": 1,
+      "N": 2,
+      "P_error_valuation": 43,
+      "seed_error_valuation": 44
+    },
+    {
+      "m": 2,
+      "N": 4,
+      "P_error_valuation": 85,
+      "seed_error_valuation": 86
+    },
+    {
+      "m": 3,
+      "N": 8,
+      "P_error_valuation": 169,
+      "seed_error_valuation": 170
+    },
+    {
+      "m": 4,
+      "N": 16,
+      "P_error_valuation": 337,
+      "seed_error_valuation": 338
+    },
+    {
+      "m": 5,
+      "N": 32,
+      "P_error_valuation": 673,
+      "seed_error_valuation": 674
+    },
+    {
+      "m": 6,
+      "N": 64,
+      "P_error_valuation": 1345,
+      "seed_error_valuation": 1346
+    },
+    {
+      "m": 7,
+      "N": 128,
+      "P_error_valuation": 2689,
+      "seed_error_valuation": 2690
+    }
+  ],
+  "actual_residual_parameter_lifts": [
+    {
+      "length": 16,
+      "odd_branch": false,
+      "r": 84834,
+      "modulus": 131072
+    },
+    {
+      "length": 16,
+      "odd_branch": true,
+      "r": 23175,
+      "modulus": 131072
+    },
+    {
+      "length": 32,
+      "odd_branch": false,
+      "r": 3139652450,
+      "modulus": 8589934592
+    },
+    {
+      "length": 32,
+      "odd_branch": true,
+      "r": 360995463,
+      "modulus": 8589934592
+    },
+    {
+      "length": 64,
+      "odd_branch": false,
+      "r": 2261626555969260386,
+      "modulus": 36893488147419103232
+    },
+    {
+      "length": 64,
+      "odd_branch": true,
+      "r": 4778762248057543303,
+      "modulus": 36893488147419103232
+    },
+    {
+      "length": 128,
+      "odd_branch": false,
+      "r": 106361951567615749497584172696944724834,
+      "modulus": 680564733841876926926749214863536422912
+    },
+    {
+      "length": 128,
+      "odd_branch": true,
+      "r": 513244504568256349137192396406892288647,
+      "modulus": 680564733841876926926749214863536422912
+    },
+    {
+      "length": 256,
+      "odd_branch": false,
+      "r": 80759313920668147789525709617587463282298620181143993162856952829311080156002,
+      "modulus": 231584178474632390847141970017375815706539969331281128078915168015826259279872
+    },
+    {
+      "length": 256,
+      "odd_branch": true,
+      "r": 124000885557440085191002032276260788173825724286814065678494792173038321556103,
+      "modulus": 231584178474632390847141970017375815706539969331281128078915168015826259279872
+    }
+  ],
+  "observed_factor_complexities": [
+    {
+      "length": 1,
+      "observed_factors": 2,
+      "proved_global_upper_bound": 64
+    },
+    {
+      "length": 2,
+      "observed_factors": 3,
+      "proved_global_upper_bound": 64
+    },
+    {
+      "length": 4,
+      "observed_factors": 5,
+      "proved_global_upper_bound": 96
+    },
+    {
+      "length": 8,
+      "observed_factors": 11,
+      "proved_global_upper_bound": 128
+    },
+    {
+      "length": 16,
+      "observed_factors": 33,
+      "proved_global_upper_bound": 224
+    },
+    {
+      "length": 32,
+      "observed_factors": 80,
+      "proved_global_upper_bound": 384
+    },
+    {
+      "length": 64,
+      "observed_factors": 176,
+      "proved_global_upper_bound": 736
+    },
+    {
+      "length": 128,
+      "observed_factors": 376,
+      "proved_global_upper_bound": 1408
+    }
+  ],
+  "eventually_periodic_complexity_controls": 2206,
+  "control_sha256": "e42d5fd7744de28f4cb3b7d8dcdb2fecf1a80b911ea2c78dfbc0a793d14cc781",
+  "encoded_word_sha256": "0262cf1df0ae15c640ecddcbb0ee55437053882b44f6a355e91dfcdbea6c859f",
+  "sha256": {
+    "SYMBOLIC.md": "5e2134070f95b3b4be1d8c7a6c05824c7a4634f1c94e3f55aa4aa3aac69b4bf0",
+    "verify_symbolic.py": "768ec3434b0d84e7c844538dc52de3446b749c3242410f8ee34f2ee2caf29181"
+  }
+}

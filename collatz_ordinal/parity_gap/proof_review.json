@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-07",
+  "starting_commit": "b1412ee05e4b3199c421bb469f24bd1335dcdeaf",
+  "scope": "Independent ordinary mathematical review and exact finite controls; no uniform growing-window balance theorem or Collatz proof.",
+  "independent_reviews": {
+    "approximants": "Root proof reviewed independently by rational_heights, diophantine_tools, and polynomial_measures: paired-block seed, exact Pad\u00e9 errors, rational-height contradiction, general family hypotheses, finite overlap bound.",
+    "arithmetic": "Root and polynomial_measures reviewed signed late-prefix identities, fixed-point exceptions, original Yu specialization, cumulative iteration, forced no-crossing window, effective description cutoff, and target-height lower bound.",
+    "symbolic": "Root reviewed elementary cube-freeness, fourth-power exclusion, prefix expansion, linear complexity, parameter quantifiers, and entire-tail Morse-Hedlund complement.",
+    "search": "Root, diophantine_tools and polynomial_measures reviewed exact checkpoint recurrences, run endpoint maximization, full rectangle coverage, all-index elementary extension, counterexamples and conditional growing-endpoint implication.",
+    "source_to_LaTeX": "polynomial_measures and diophantine_tools reviewed the new section and final directions; root applied positive-domain, powered-product nonvanishing, zero-fixed-point, cutoff and overlapping-count precision corrections."
+  },
+  "executed_component_drivers": [
+    "arithmetic/verify_arithmetic.py",
+    "symbolic/verify_symbolic.py",
+    "approximants/verify_approximants.py",
+    "search/search.py",
+    "search/verify_controls.py"
+  ],
+  "root_replayed_drivers": [
+    "arithmetic/verify_arithmetic.py",
+    "symbolic/verify_symbolic.py",
+    "approximants/verify_approximants.py",
+    "search/verify_controls.py"
+  ],
+  "complete_modular_scan_executed_by": "rational_heights",
+  "finite_scope": {
+    "uniform_index_minimum": 1,
+    "uniform_tail_length_range": [
+      1,
+      8192
+    ],
+    "computed_index_range": [
+      1,
+      4095
+    ],
+    "modular_parity_bits": 33546240,
+    "stored_full_tail_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "stored_tail_bits": 6377328,
+    "counts_overlap": true,
+    "maximum_ratio_in_computed_rectangle": "400/287",
+    "maximum_ratio_witness": {
+      "r": 7,
+      "q": 164,
+      "odd": 102,
+      "excess": 40
+    }
+  },
+  "open_claims": [
+    "Odd-count balance at 4L_r for every residual index",
+    "The sufficient endpoint inequality E_positive(4L_r)^2<=8rL_r for every r>=6",
+    "Coverage of all imbalanced actual tails by the excluded arithmetic descriptions",
+    "A uniform residual reduction theorem and universal Collatz coverage"
+  ],
+  "new_Lean_declarations": 0,
+  "historical_Lean_replay_performed": false,
+  "source_sha256": {
+    "README.md": "23d0dd454c27de66f945c5df991e0f95673e44e6aeae5987e40bec3967d2987a",
+    "approximants/RESULTS.md": "05a4c835224c0f5ef4ab152a35d57fae46dc911cf571b71247561a100a32f119",
+    "approximants/verify_approximants.py": "054eaa0dd15e313840cfea4aa1cf984fa229d9f3bc9fdc29e0755b84e0ed7140",
+    "arithmetic/RESULTS.md": "f90ee23614ec04a7a3c7c16d6554ffe4b227f73eee9ed794b01659125359a07b",
+    "arithmetic/SOURCES.md": "8fe71ec90f9aac35929af3e6353b5968298d9116242d584a14efb8b7cb828fac",
+    "arithmetic/verify_arithmetic.py": "35536587cd11ed62c42e306b50aa60add7b2f2b0b56913a39aea67754c677880",
+    "search/RESULTS.md": "9be77b441af8dda57db7b337f8bc2f7af01136623545381f10b405b087358780",
+    "search/search.py": "6bf7b7df0b7fab001f64f30357350152da6e246332ce5a11fe46a36a7bcbc25d",
+    "search/verify_controls.py": "80540ba61fa1f40203afd6f45ae64450464e470fa2cbb820bd0766f07e705d2e",
+    "symbolic/SYMBOLIC.md": "5e2134070f95b3b4be1d8c7a6c05824c7a4634f1c94e3f55aa4aa3aac69b4bf0",
+    "symbolic/verify_symbolic.py": "768ec3434b0d84e7c844538dc52de3446b749c3242410f8ee34f2ee2caf29181"
+  }
+}

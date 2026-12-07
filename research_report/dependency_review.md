@@ -1,3 +1,35 @@
+# Dependency update: conditioned offsets and first passage
+
+Date: 7 December 2026. Baseline: merged PR #9,
+04ff984bb6380143308618c1f7c0c38d94954408.
+Branch: research/first-passage-offsets.
+Supporting research snapshot: 3a1fa3525c81d74235ea42a9e799c21013f5bd84.
+
+| Result | Dependencies and placement |
+|---|---|
+| Uniform 17/32 balance implication | Exact product of actual step ratios and 3^25<2^40; replaces the earlier threshold/small-case proof in the actual-parity chapter. |
+| Exact renewal and dual offsets | Shortcut/Syracuse timing and affine induction; main first-passage chapter. |
+| Tilted nonnegative damping | Tao v7 Lemma 7.4 geometry, exact marked renewal potential, uniform negative-binomial bounds, stopped crossings, and polynomial induction; full proof in the final appendix. |
+| Fixed-total primitive decay | Pair splits unchanged under geometric tilting; conditioning at the mean costs O(sqrt(n)). |
+| Every conductor and atom bounds | Suffix conditioning with uniform negative-binomial maximum mass; grouping Fourier characters by conductor. |
+| Cyclic bridge and buffered passage | Pair rotations, retained initial growth allowance, intermediate checkpoint bounds, and the robust product criterion; short full proofs in main text. |
+| Conditional smoothing obstruction | Finite support count, exact mean 8/5 entropy comparison; does not contradict primitive decay. |
+| Low-mean primitive obstruction | Exact frequency 2^s, factorial moments of a weak composition, and a real inverse-offset first-moment bound; uniform finite conclusion. |
+| Exact source filter | Terminal oddness modulo 2^(s+1) forces all intermediate exact valuations; a fixed source selects at most one composition. |
+| Remaining actual-family objective | A source-dependent bad-event estimate, not mixing of a point mass. Fixed-term compression remains a separate conditional arithmetic alternative. |
+
+All earlier result labels are retained. The only edited old labeled statement
+removes the smallest-case qualification from the balance theorem; its new proof
+is uniform. All 412 earlier frozen source hashes remain unchanged. The imported
+geometric lemma is attributed, and the actual residual balance and universal
+coverage remain open. No full conditional TV theorem, literature-priority
+claim, external peer review, or historical Lean replay is asserted.
+
+The new long proof is an appendix; the main text still ends with the exact
+promising proof objectives. No unmerged sibling branch is required.
+
+---
+
 # Dependency update: finite local complexity and actual affine offsets
 
 Date: 7 December 2026. Baseline: main after PR #8,

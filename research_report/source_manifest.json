@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "de4d47567d3422ca8ea80809d81079299e699bd7",
-  "scope": "Integrity of all cited research sources, unchanged historical components/formal receipts, expository foundations, and the ordinary paper173 audit and actual-parity refinements. No historical Lean replay, effective FT constants, uniform actual factor-count/balance theorem, or universal Collatz coverage.",
+  "research_snapshot": "3a1fa3525c81d74235ea42a9e799c21013f5bd84",
+  "scope": "Integrity of earlier sources and formal receipts plus conditioned Syracuse offset proofs, independent assistant reviews, and finite exact controls. No actual residual descent, full conditional TV theorem, literature-priority claim, or historical Lean replay.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -414,7 +414,30 @@
     "research_report/sections/paper173_interface.tex": "6948c6d20aec5df552d5f913d23eee39b277fd080ba9a0e8436cf359c6084201",
     "research_report/sections/paper173_proof.tex": "ec2c6a5ff6f55413e8ba583503db53822f2e19318226fc51e9df626d80f960a6",
     "research_report/sections/paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
-    "research_report/sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928"
+    "research_report/sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928",
+    "research_directions/first-passage-offsets/CONDITIONAL_OBSTRUCTIONS.md": "58c0c4f881e3360bfca8f8a2c6f81579c0af564fca659f6d4a3346611747df7e",
+    "research_directions/first-passage-offsets/CONDUCTOR_COROLLARY.md": "2d73d60ada7014bcc653287f5c89184e9979b01c857400c870c10c3370a4c389",
+    "research_directions/first-passage-offsets/CONDUCTOR_REVIEW.md": "aba117691a355b0c77c99fd87cf472b662efc05960afb6d986284ebdb73fcbe0",
+    "research_directions/first-passage-offsets/DRIFT.md": "4de762bab108ce82059b8a6f156489190797b862853fe9e7e8c01cc3861f4952",
+    "research_directions/first-passage-offsets/INDEPENDENT_REVIEW.md": "3d41ca82dd8d4f440780b782b55dd9691f4b37bfb0853d399439eccb43d8af05",
+    "research_directions/first-passage-offsets/INTEGRATION_REVIEW.md": "afafd6cf5392354ec38a51ffb51ef011545684d65968325ed39cfbc3076c0c01",
+    "research_directions/first-passage-offsets/PAIRED_BRIDGES.md": "4d9b405c80e79b37490cdb8c4d15a575e3c811fb3a58f19c2a2a26a396bbc9e7",
+    "research_directions/first-passage-offsets/README.md": "3769ffe2663c248ebd66746c97905db3cce5938dec0f3abba438c19a9f86a7ce",
+    "research_directions/first-passage-offsets/SOURCES.md": "0a5870c92485aecdf07d9011f1cfeed08b97fd07830bd566bb837fc6abb3721e",
+    "research_directions/first-passage-offsets/SOURCE_FILTER.md": "ff37a2f14726c5a5e47c41672df944abbee0d0e66e5c5e7a95e66a6a82d9b55d",
+    "research_directions/first-passage-offsets/UNIFORM_RENEWAL_PROOF.md": "8627e0cc101b418f62ecaf206eb3893319696a2dd0cca27182b8f6eff556698c",
+    "research_directions/first-passage-offsets/artifact_manifest.json": "1f20c1de990e443279042fca9edde0e13792fe86c6982d600cb7bda5212d69b0",
+    "research_directions/first-passage-offsets/bridge_receipt.json": "98bf001d70ba5bcf2034542c5c697ba5e8c4307fd08c94fca7c9efcbf81c99c5",
+    "research_directions/first-passage-offsets/drift_receipt.json": "1dae61ed4195b1ca0cd8adbfa88934a63130d518748485a557e1cb387a30bdc2",
+    "research_directions/first-passage-offsets/obstruction_receipt.json": "545ddd7e6685374fed0b0760a93ddf8e6fe23fa6152539b171b07f41d8d1bb5d",
+    "research_directions/first-passage-offsets/proof_review.json": "27a52fbcd313768e3c68c9bfcd787935888d7e58861495c6758608889386c80f",
+    "research_directions/first-passage-offsets/source_filter_receipt.json": "97ae79d905592f61d4a128fa0c8466beec942801776798174d188f38e266ea27",
+    "research_directions/first-passage-offsets/uniform_renewal_receipt.json": "53a92c99951e0f74a96c73d26b48e2c59ba6787376fe0dad27b09f3a76f87476",
+    "research_directions/first-passage-offsets/verify_bridges.py": "5bb8cb0d1fc33e07a2a32b2c8bc380559bd6f968313d3e552c09f21b4b4d048e",
+    "research_directions/first-passage-offsets/verify_drift.py": "ff51c13903813ce2c6f0d2b40e8bfdb490dfa4262f48c1ffbd5ffa47e31a7dca",
+    "research_directions/first-passage-offsets/verify_obstructions.py": "f2e211b1ca2798150e9fd9501a7b0c55ca6f0ee65da435c27643a752fc494804",
+    "research_directions/first-passage-offsets/verify_source_filter.py": "46668ddd207b571db973efda5446c8d202b711711353faa93204d0510ad8603d",
+    "research_directions/first-passage-offsets/verify_uniform_renewal.py": "c9bdeb0232c56349ab2519949e3469a5b5bb7f5a5859926e85e2b606f855cd66"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -513,5 +536,23 @@
     "all_index_growing_endpoint_proved": false,
     "new_Lean_proof": false,
     "previous_source_hashes_preserved": 370
+  },
+  "first_passage_offsets": {
+    "artifact_manifest": "research_directions/first-passage-offsets/artifact_manifest.json",
+    "frozen_artifacts": 22,
+    "validation_drivers": 5,
+    "baseline_main": "04ff984bb6380143308618c1f7c0c38d94954408",
+    "primary_geometric_import": "Tao arXiv:1909.03562v7 Lemma 7.4",
+    "uniform_tilted_damping_proved": true,
+    "fixed_total_primitive_decay_proved": true,
+    "all_conductor_and_atom_bounds_proved": true,
+    "buffered_bridge_passage_proved": true,
+    "full_conditional_TV_counterexample_proved": true,
+    "low_mean_primitive_counterexample_proved": true,
+    "exact_source_filter_proved": true,
+    "all_index_growing_endpoint_proved": false,
+    "new_Lean_proof": false,
+    "literature_priority_established": false,
+    "previous_source_hashes_preserved": 412
   }
 }

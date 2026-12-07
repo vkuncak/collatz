@@ -124,6 +124,27 @@ the initial growth that a tail must overcome.
 
 \subsection{A sufficient odd-count bound for actual descent}
 
+\begin{lemma}[Robust multiplier criterion]
+\label{parity:robust-multiplier}
+Let an actual shortcut trajectory start at a positive integer $N$,
+and suppose its first $T$ steps contain $s$ odd inputs.  If
+\[
+ \frac{3^s}{2^T}\left(1+\frac1{3N}\right)^s<1,
+\]
+then the trajectory descends below $N$ by time $T$.
+\end{lemma}
+\begin{proof}
+Otherwise every input $x_i=C^i(N)$ is at least $N$ through time $T$.
+Multiplication of the actual step ratios gives
+\[
+ \frac{x_T}{N}=\frac{3^s}{2^T}
+ \prod_{\substack{i<T\\x_i\text{ odd}}}
+       \left(1+\frac1{3x_i}\right)
+ \le\frac{3^s}{2^T}\left(1+\frac1{3N}\right)^s<1,
+\]
+a contradiction.
+\end{proof}
+
 \begin{theorem}[Linear tail-balance criterion]
 \label{parity:balance}
 If the actual canonical tail satisfies
@@ -132,30 +153,28 @@ If the actual canonical tail satisfies
  \label{parity:balance-target}
 \end{equation}
 then $N_r$ has a first actual descent by shortcut time $5L_r+6$.
-The result holds for every $r\ge1$, with the smallest parameter
-handled by its explicit trajectory.
+The result holds for every $r\ge1$.
 \end{theorem}
 \begin{proof}
-Put $L=L_r$. At time $5L+6$ the odd count is at most
-$25L/8+2$. The integer inequality $3^{25}<2^{40}$ gives
+Put $L=L_r$ and $N=N_r$.  At time $T=5L+6$ the odd count satisfies
+$s\le25L/8+2\le4L\le3N$, since $L\ge7$.
+The integer inequality $3^{25}<2^{40}$ gives
 \[
- 3^{25L/8+2}<9\,2^{5L}<2^{5L+6},
+ \frac{3^s}{2^T}\le\frac9{64}
+ \left(\frac{3^{25}}{2^{40}}\right)^{L/8}<\frac9{64},
+ \qquad
+ \left(1+\frac1{3N}\right)^s
+ \le\left(1+\frac1{3N}\right)^{3N}<3.
 \]
-so a first coefficient crossing has occurred. Its odd count is
-at most $4L$, since $25L/8+2\le4L$ for $L\ge7$.
-
-For $L\ge163$, the exact bound
-\[
- 3(2^L-1)>2^{44}L^{15}
-\]
-makes $N_r$ larger than the polynomial threshold
-$2^{14}(4L)^{15}/3$ in Theorem~\ref{approx:crossing}.
-The displayed inequality is checked at 163, and propagates because
-$(164/163)^{15}<2$ and $(1+1/L)^{15}$ decreases.
-For $r=2,3$, all exact thresholds $\tau(s)$ with
-$1\le s\le4L_r$ are checked directly and are smaller than $N_r$.
-Finally $N_1=127$ first descends at time 15, with nine odd steps.
+The product in Lemma~\ref{parity:robust-multiplier} is below $27/64$,
+which proves the assertion uniformly.
 \end{proof}
+
+This proof uses the substantial margin in this particular balance
+target.  The general first-crossing estimate remains useful when the
+multiplier is arbitrarily close to one; its logarithmic-form input
+is not needed for the displayed stronger criterion.
+\source{research_directions/first-passage-offsets/DRIFT.md}
 
 This replaces the general large crossing budget by a concrete,
 stronger sufficient statement: at most $17/32$ of the first $4L_r$

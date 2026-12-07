@@ -36,10 +36,10 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/de4d47567d3422ca8ea80809d81079299e699bd7/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/3a1fa3525c81d74235ea42a9e799c21013f5bd84/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{de4d47567d34}}
+\newcommand{\snapshot}{\texttt{3a1fa3525c81}}
 \title{Collatz Reduction Certificates\\and Rational Coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
@@ -57,7 +57,7 @@ mergers.  Terminating certificate constructors, a rational image
 characterization of the basin of one, and infinite structured families
 provide unconditional results without assuming universal coverage.
 
-The report separates three research directions.  Constructive inverse
+The report separates complementary research directions.  Constructive inverse
 arithmetic produces valid infinite families and quantitative
 obstructions to several fixed descriptions.  Actual-parity analysis
 isolates a residual checkpoint and reduces a linear-time descent target
@@ -82,6 +82,12 @@ Subspace-Theorem arguments.  For the explicit residual checkpoints,
 the existing logarithmic-form bound gives a stronger all-prefix
 odd-run inequality.  A short unit-sum argument explains the related
 qualitative obstruction and the need to control actual affine offsets.
+An extension of Tao's nonnegative renewal estimate gives primitive Fourier
+decay for random Syracuse offsets with a prescribed total valuation.
+A cyclic bridge preserves cancellation while localizing real affine
+descent to a bounded final window.  Explicit conditioning obstructions
+and an exact dyadic source filter identify the additional arithmetic
+needed to apply these ensemble results to a specified integer.
 Parser catalogs, longer arithmetic proofs, ranking obstructions, and
 the evidence and formalization records remain in appendices.
 The main text ends with the most promising precise proof obligations.
@@ -142,6 +148,7 @@ validation are supplied alongside this document in
 \label{part:program}
 \input{sections/rstation_review}
 \input{sections/paper173_descent}
+\input{sections/first_passage_offsets}
 \input{sections/limits_next_steps}
 
 \clearpage
@@ -162,6 +169,7 @@ validation are supplied alongside this document in
 \input{sections/approximation_audit}
 \input{sections/paper173_sparse_runs}
 \input{sections/paper173_proof}
+\input{sections/tao_uniform_renewal}
 
 \clearpage
 \phantomsection

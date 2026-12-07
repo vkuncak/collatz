@@ -1,72 +1,96 @@
 {
-  "schema_version": 6,
+  "schema_version": 7,
   "status": "passed",
-  "validated_at_utc": "2026-12-07T10:44:21.468859+00:00",
+  "validated_at_utc": "2026-12-07T12:02:45.769851+00:00",
   "client_review_date": "2026-12-07",
-  "branch_base": "eae9d9f78382eb7172c7b44b17863ab80697eb20",
-  "manuscript_baseline": "eae9d9f78382eb7172c7b44b17863ab80697eb20",
-  "research_snapshot": "de4d47567d3422ca8ea80809d81079299e699bd7",
-  "revision_scope": "Ordinary paper173 audit, exact residual transfer, effective all-prefix odd-run refinement, sparse inverse-offset exclusion, countermodels and explicitly unproved compression target.",
+  "branch_base": "04ff984bb6380143308618c1f7c0c38d94954408",
+  "manuscript_baseline": "04ff984bb6380143308618c1f7c0c38d94954408",
+  "research_snapshot": "3a1fa3525c81d74235ea42a9e799c21013f5bd84",
+  "revision_scope": "Uniform tilted nonnegative renewal and fixed-total Syracuse Fourier bounds; every-conductor and atom bounds; cyclic bridges and buffered real passage; two conditioning obstructions; exact dyadic source filter; uniform simplification of the existing conditional balance implication.",
   "previous_validation_record": {
-    "report_commit": "eae9d9f78382eb7172c7b44b17863ab80697eb20",
+    "report_commit": "04ff984bb6380143308618c1f7c0c38d94954408",
     "path": "research_report/report_validation.json",
     "historical_research_and_Lean_suites_replayed_this_revision": false
   },
   "build": {
     "command": "bash research_report/build.sh",
     "compiler": "Tectonic 0.17.0",
-    "pages": 177,
+    "pages": 195,
     "pdf": "collatz_ordinal_report.pdf",
-    "pdf_bytes": 952495,
-    "pdf_sha256": "65df21d1ed8e2c3efca57caf8bd81e38c05eee809e0b51ec7388274e9fca130a",
+    "pdf_bytes": 1048749,
+    "pdf_sha256": "cee10153f11f9f087499918729cc24e3e6433689ff724def14af2d93bcc3e53b",
     "log_warnings": [],
     "section_and_theorem_locations": {
-      "p173:section": {
-        "number": "20",
-        "page": 97
+      "parity:robust-multiplier": {
+        "number": "14.4",
+        "page": 75
       },
-      "p173:finite": {
-        "number": "20.1",
-        "page": 97
+      "parity:balance": {
+        "number": "14.5",
+        "page": 75
       },
-      "p173effrun:count": {
-        "number": "20.7",
-        "page": 103
-      },
-      "p173effrun:first-runs": {
-        "number": "20.8",
-        "page": 103
-      },
-      "p173int:countermodel": {
-        "number": "20.10",
-        "page": 105
-      },
-      "p173int:target": {
-        "number": "21.3",
-        "page": 109
-      },
-      "limits:section": {
+      "passage:section": {
         "number": "21",
         "page": 107
       },
-      "evid:paper173": {
-        "number": "G.3",
-        "page": 143
+      "passage:fixed-sum": {
+        "number": "21.2",
+        "page": 108
       },
-      "p173run:section": {
-        "number": "J",
-        "page": 158
+      "passage:all-conductors": {
+        "number": "21.3",
+        "page": 109
       },
-      "p173proof:section": {
-        "number": "K",
+      "passage:atoms": {
+        "number": "21.4",
+        "page": 110
+      },
+      "passage:bridge": {
+        "number": "21.6",
+        "page": 110
+      },
+      "passage:buffered": {
+        "number": "21.7",
+        "page": 111
+      },
+      "passage:bridge-fourier": {
+        "number": "21.8",
+        "page": 111
+      },
+      "passage:tv-obstruction": {
+        "number": "21.9",
+        "page": 112
+      },
+      "passage:low-mean": {
+        "number": "21.10",
+        "page": 113
+      },
+      "passage:source-filter": {
+        "number": "21.11",
+        "page": 114
+      },
+      "limits:section": {
+        "number": "22",
+        "page": 115
+      },
+      "evid:first-passage": {
+        "number": "G.14",
         "page": 160
+      },
+      "tiltrenewal:appendix": {
+        "number": "L",
+        "page": 182
+      },
+      "passage:damping": {
+        "number": "L.2",
+        "page": 183
       }
     },
-    "references_start_page": 173
+    "references_start_page": 191
   },
   "references": {
-    "current_labels": 494,
-    "explicit_label_references": 469,
+    "current_labels": 547,
+    "explicit_label_references": 539,
     "bibliography_entries": 48,
     "cited_bibliography_entries": 48,
     "duplicate_labels": [],
@@ -76,49 +100,99 @@
   },
   "source_integrity": {
     "command": "python3 research_report/check_sources.py",
-    "source_hashes_verified": 412,
-    "cited_source_paths": 182,
+    "source_hashes_verified": 435,
+    "cited_source_paths": 193,
     "each_source_compared_with_git_snapshot": true,
-    "earlier_listed_source_hashes_preserved": 370,
+    "snapshot_hashes_verified": 435,
+    "earlier_listed_source_hashes_preserved": 412,
     "formal_receipts": 11,
     "historical_formal_artifact_hashes_verified": 188,
     "historical_audited_declarations": 464,
-    "new_component_artifact_hashes_verified": 41,
-    "nested_receipt_hashes_verified": 16
+    "new_component_artifact_hashes_verified": 22,
+    "new_reviewed_proof_hashes_verified": 6
   },
   "proof_preservation": {
     "all_earlier_frozen_research_artifacts_unchanged": true,
-    "earlier_result_labels_preserved": 406,
-    "earlier_labeled_statement_blocks_unchanged": 117,
+    "earlier_result_labels_preserved": 494,
+    "earlier_section_labels_preserved": 489,
+    "earlier_labeled_statement_blocks": 145,
+    "earlier_labeled_statement_blocks_unchanged": 144,
+    "current_labeled_statement_blocks": 158,
     "missing_old_labels": [],
-    "changed_old_statements": []
+    "changed_old_statements": [
+      "parity:balance"
+    ],
+    "intentional_change": "parity:balance removes the old smallest-case qualification because the new product proof is uniform for every r>=1."
   },
   "component_validation": {
-    "artifact_manifest": "research_directions/structured-parity-approximation/paper173/artifact_manifest.json",
-    "root_executed_drivers": 7,
+    "artifact_manifest": "research_directions/first-passage-offsets/artifact_manifest.json",
+    "root_executed_drivers": 5,
     "receipt_statuses": {
-      "receipt.json": "passed",
-      "paper173/geometry/receipt.json": "passed_exact_finite_controls",
-      "paper173/subspace/receipt.json": "passed",
-      "paper173/subspace/next_interface_receipt.json": "passed",
-      "paper173/short_units/sparse_runs_receipt.json": "passed",
-      "paper173/effective_runs/effective_runs_receipt.json": "passed_exact_finite_controls",
-      "paper173/biased_words_receipt.json": "passed"
+      "bridge_receipt.json": "PASS",
+      "drift_receipt.json": "passed",
+      "obstruction_receipt.json": "passed",
+      "source_filter_receipt.json": "passed",
+      "uniform_renewal_receipt.json": "passed"
+    },
+    "finite_controls": {
+      "drift": {
+        "residual_indices": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "renewal_equalities": 2929,
+        "odd_checkpoint_identities": 6200,
+        "actual_prefixes": 8192,
+        "criterion_triggered": 6630
+      },
+      "uniform_renewal": {
+        "marked_potential_equalities": 1036,
+        "first_passage_equalities": 3416,
+        "compositions": 2509,
+        "identities_per_composition": 6
+      },
+      "bridges": {
+        "cyclic_words": 13870,
+        "short_passage_words": 9724,
+        "longer_passage_controls": 1000,
+        "inverse_offset_injectivity_cases": 2046,
+        "actual_no_descent_prefixes": 126
+      },
+      "obstructions": {
+        "factorial_moment_equalities_or_bounds": 1155,
+        "modular_offset_checks": 461,
+        "TV_lower_bound_checks": 135,
+        "entropy_parameter_cases": 100
+      },
+      "source_filter": {
+        "composition_source_checks": 34464,
+        "parameter_cases": 960,
+        "passing_compositions": 134,
+        "residual_formula_checks": 36
+      }
     },
     "finite_controls_do_not_prove_infinite_statements": true,
-    "finite_theorem_audit": "ordinary mathematical reconstruction and cross-review passed",
-    "deep_published_statements_inspected": true,
-    "deep_published_proofs_reproved": false,
-    "effective_FT_constants_computed": false,
-    "all_prefix_odd_run_refinement_proved": true,
-    "sparse_inverse_offset_exclusion_proved": true,
+    "numerical_Fourier_illustrations_are_not_proof_inputs": true,
+    "ordinary_proof_review": "Independent assistant mathematical proof passes and root integration review passed; no external peer review or formal verification.",
+    "imported_geometric_statement": "Tao arXiv:1909.03562v7 Lemma 7.4",
+    "uniform_tilted_renewal_proof_written": true,
+    "fixed_total_primitive_decay_proof_written": true,
+    "all_conductor_and_atom_bounds_proof_written": true,
+    "buffered_real_passage_proof_written": true,
+    "conditional_TV_counterexample_proof_written": true,
+    "low_mean_primitive_counterexample_proof_written": true,
+    "exact_source_filter_proof_written": true,
+    "explicit_asymptotic_Fourier_constants_computed": false,
+    "uniform_actual_residual_descent_proved": false,
     "conditional_compression_target_proved": false,
-    "all_index_growing_endpoint_proved": false,
     "universal_Collatz_coverage_proved": false,
-    "transcendence_claimed": false
+    "literature_priority_established": false
   },
   "review": {
-    "ordinary_proof_review": "research_directions/structured-parity-approximation/paper173/proof_review.json",
+    "ordinary_proof_review": "research_directions/first-passage-offsets/proof_review.json",
     "dependency_record": "research_report/dependency_review.md",
     "all_pages_rendered": true,
     "full_document_overviews_reviewed": true,
@@ -126,25 +200,19 @@
       "root": [
         [
           1,
-          48
+          64
         ]
       ],
-      "polynomial_measures": [
+      "conditional_offsets": [
         [
-          49,
-          112
+          65,
+          128
         ]
       ],
-      "rational_heights": [
+      "proof_strategy": [
         [
-          113,
-          156
-        ]
-      ],
-      "diophantine_tools": [
-        [
-          157,
-          177
+          129,
+          195
         ]
       ]
     },
@@ -155,64 +223,75 @@
           1
         ],
         [
-          7,
-          7
+          6,
+          8
         ],
         [
-          94,
-          96
-        ]
-      ],
-      "polynomial_measures": [
-        [
-          97,
-          112
-        ]
-      ],
-      "rational_heights": [
-        [
-          143,
-          144
+          75,
+          76
         ],
         [
-          158,
-          165
+          115,
+          120
+        ],
+        [
+          152,
+          152
+        ],
+        [
+          160,
+          161
         ]
       ],
-      "diophantine_tools": [
+      "conditional_offsets": [
         [
-          166,
-          177
+          107,
+          114
+        ]
+      ],
+      "proof_strategy": [
+        [
+          182,
+          195
         ]
       ]
     },
-    "layout_review": "Passed: no clipping, overlap, broken references or glyphs observed. K.8 has a legible separate equation-tag line; the final contents page is a normal short continuation.",
-    "changed_render_pages_after_final_pin": [
+    "layout_review": "Passed: no clipping, overlap, missing glyphs, or overflowing formulas observed. All pages received overview inspection; changed and new mathematical sections received detail inspection.",
+    "changed_render_pages_after_final_editorial_pass": [
       1,
-      143
+      7,
+      152,
+      160
     ],
     "all_other_pages_pixel_identical_to_reviewed_render": true,
     "final_changed_pages_re_reviewed": true,
-    "new_lean_declarations": 0,
-    "full_historical_python_replay_performed": false,
-    "historical_Lean_replay_performed": false,
     "final_reflow_reviewers": {
       "root": [
         1,
-        143
+        7,
+        152,
+        160
       ]
-    }
+    },
+    "new_lean_declarations": 0,
+    "full_historical_python_replay_performed": false,
+    "historical_Lean_replay_performed": false,
+    "final_consistency_corrections": [
+      "README now restricts exponential source-event probability to nonempty events with mean in a compact subset of (1,infinity).",
+      "Evidence distinguishes uncomputed asymptotic Fourier-decay constants from the explicit proved obstruction lower bound.",
+      "Reading guide now includes Section21 and AppendixL."
+    ]
   },
   "report_inputs_sha256": {
     ".gitignore": "bf35426f8360d8bcff21a86142e8c45ac20348f2d5f3f5912c0d9172dfb2258f",
-    "README.md": "7a5898c32b33d2f4ae7d8232408bbff72a86bd885cacc06f060a14ffcd8b1e28",
-    "REVIEW.md": "94f463211a008d87e18a6394aa6aaa720d83e1a13c4765682ae929d393190887",
+    "README.md": "deea1892b595e065f621029ecfc097e4d5ff9ea1639be601bd05eb556fbb0328",
+    "REVIEW.md": "33d1dd19d575f81232851945fd0d3801eba27eae6cc3c9cf2149eec4ed930164",
     "build.sh": "1c79cdaa7c7d8710f5e48ebf7c63418e0018c5d4baccc757fa593c15963e1d5b",
     "check_sources.py": "9f040cc2d2c596ff5afa5dd7e4ddf24a42aa1368b2d59348fdda07e0f5602ac3",
-    "dependency_review.md": "799fd0129d5208ae17cd091cbdd489eaa33a6988cdde58c77030d02b49bba30c",
-    "main.tex": "17cd83ca0da503052526a2a59abdb2101a9cfbbd0986fd321d58e5775fe0e02f",
-    "references.bib": "582c8148c10b8cbca480e3bbdf169ea8628a8497766423fc62423e3aa368045a",
-    "sections/actual_parity.tex": "f4024f33324b6b563370a6840dc625cf11ea407ec2a70e2fc30dd4adb1aa7dc0",
+    "dependency_review.md": "58b3dc1fa79a10a5dc54b32ad83d70ec944d4728071ecffbd07d3838b28ff6a4",
+    "main.tex": "3908bfdb944b409d60a5f5e740c3532f29ac8122009d2e18e3998e4d2d15216c",
+    "references.bib": "ba4d93465dd0432eada74f351cffe22eb5f43e031d5c180a14fd967b286ee989",
+    "sections/actual_parity.tex": "24c1a72d8126dbbed04c52e8634b146df7cfb38bce320ae36c3e3606e57c05fa",
     "sections/actual_phases.tex": "2f847c7e7baa845a8681604a71ca8b8889ca367bf7cb2507e53bcb9e7bca2dcc",
     "sections/approximation_audit.tex": "8582ff468f412428fc5ba49d1074af12d438e6a7835ead320c7654a4c448a602",
     "sections/arithmetic_approximation.tex": "dc7b2252023531bb8faca756497349a8538a86c5162477fabb1081f515aa0ede",
@@ -224,14 +303,18 @@
     "sections/background_termination.tex": "f88dc19796b1136564d5069c8d4ca70a1a74ba1f09ea357867c4247cbe4993a2",
     "sections/background_words.tex": "35f41029a8e527fc8a688bac8b741faa667d1972ea8c3f6a02893ba45b4874b6",
     "sections/call_ranks.tex": "4d5c4e783ee261406a6742bc215695437991b9b8d806a7001a9a384fbcc6e03b",
+    "sections/conditional_obstructions.tex": "24eb9b02f7c6e47da86b398e489524bbeaf111be56d62b6ae93afb9a7f5ddc62",
+    "sections/conductor_corollary.tex": "77fbee2c290397352ffc570e8d3311b18299895d547f3a8fe7ec706509c25550",
     "sections/density.tex": "57752a35cb8b5a1d9b7c02785114ee57088e43f8bbd7271107735b99646efeef",
-    "sections/evidence.tex": "678f60be276ed89a1509968d17bea9ae20b8de88ec12ae8e86b9166257a7fc5d",
+    "sections/evidence.tex": "6e3a42bde6009b5eeece2f2af72e12f134a9f07eb38dfa1b1229221df1156ec5",
     "sections/families_parsers.tex": "14686d15f6e0e67c2f8e4dc8e6d2d3810c5f63f4b3f495a99199086ef536b5e5",
+    "sections/first_passage_offsets.tex": "3a03eeace0718e8cc2cf3cfe6c4c34265e50499ff8b191867b3b1a02bd52664f",
     "sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
-    "sections/introduction.tex": "595b792cba133ad7d1480bd5dfbe573d667c244eccde53b63c8fc69c277300b4",
+    "sections/introduction.tex": "3dcad0ee82a2a0e70256b0f5d1f836383a1d28f889fcc186daf547d08deb1291",
     "sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
-    "sections/limits_next_steps.tex": "2c0fb9c9626e960c3e505e776dd69cf9cf81aa60fb6bc64444552a33e2260b3d",
+    "sections/limits_next_steps.tex": "6de99a99be9ef1da13bd0b9072a5d3a0f3ce0b506db4999e5ed26fa9ad385eab",
     "sections/ordinal_calibration.tex": "97fe4102d69d50a2ca020338a442f4f89f174c6c0983ccbd1a762c03a18ec85a",
+    "sections/paired_bridges.tex": "859cb1a695bac5001ba57a991048679ed77ff0b787aab22e7828151403360d50",
     "sections/paper173_algebra.tex": "2bc55d76d529b7dd9497767f8d59a5e83a91fce9722c1236f02075443492a56d",
     "sections/paper173_application.tex": "9572340e776ea9fb413de5111d8b7dbd513a4a0affd649cc4a6bff1a3a4267c9",
     "sections/paper173_compression_target.tex": "fc31e45c4462d674e1b91fbe1187c530e0c2084adc6e2677f72aaed00329dc56",
@@ -254,6 +337,7 @@
     "sections/smaller_obligations.tex": "cd3840a6f4bcb620e30ca4426e960568b40768238a711808c431b6a47cf1fe73",
     "sections/structured_families.tex": "f0dbb38e332d28b8bcd9ee40d00e31075dcc8a32c3d294ad1e2bd23d31710e9e",
     "sections/structured_word_obstruction.tex": "28d97f2d8638e7a965ff500a7037c31eaeaffbec2d7a36697c2cf1ec543fa752",
-    "source_manifest.json": "c582f61015717293126ff9dc929dcb3b8f1a384d4b0767997f47981f4b670ab7"
+    "sections/tao_uniform_renewal.tex": "0e5edbb89bb524800771ec5d6c648cae4fb8440195c995f176ef33e385447020",
+    "source_manifest.json": "5135ca6b7d6b8999b6bff67ee365d4be2c777dca29b55a95e072b1bd3fe41722"
   }
 }

@@ -1,0 +1,142 @@
+\subsection{Pair-total bridges and a bounded first-passage window}
+
+The fixed-total estimate also survives certain path constraints.  The
+constraint below preserves the independent internal pair splits used in
+the damping argument.  It selects a subensemble of affine paths; it does
+not assert that a specified integer's actual word belongs to that subensemble.
+
+\begin{definition}[Pair-total bridge]
+Let $n=2J\ge2$, let $s\ge n$, and let $a_1,\ldots,a_n$ be positive
+integers with sum $s$.  Write $S_k=\sum_{i\le k}a_i$.  The word is a
+\emph{pair-total bridge} if
+\[
+ S_{2j}\le\frac{js}{J}\qquad(1\le j\le J).
+\]
+Denote this set of compositions by $\mathcal B_{n,s}$.
+\end{definition}
+
+\begin{theorem}[A cyclic bridge occupies at least one rotation]
+\label{passage:bridge}
+Under the uniform law on positive compositions of $s$ into $n=2J$ parts,
+\[
+ \Pr(a\in\mathcal B_{n,s})\ge\frac1J.
+\]
+\end{theorem}
+\begin{proof}
+For a fixed word put $z_j=S_{2j}-js/J$, so $z_0=z_J=0$.
+Choose $k\in\{0,\ldots,J-1\}$ maximizing $z_k$, and cyclically
+rotate the consecutive pairs to start after pair $k$.  Each centered
+partial sum of the rotated word is $z_i-z_k\le0$, with the index
+interpreted cyclically; the zero total eliminates the wraparound term.
+Thus every word has a bridge rotation.  The uniform composition law is
+invariant under pair rotations.  Averaging an independent uniform
+rotation therefore proves the probability bound, including words with
+ties or a shorter period.
+\end{proof}
+
+For example, put $\kappa=\log_2 3$.  If $D\ge0$ and
+$s\le\kappa n+D$, the bridge inequalities imply
+$S_{2j}\le2j\kappa+D$ at every paired checkpoint.  This gives a
+polynomial-probability subensemble satisfying paired multiplier survival.
+The next result also controls intermediate checkpoints and absorbs the
+additive terms in the affine recurrence.
+
+\begin{theorem}[Buffered real affine passage in the final ten steps]
+\label{passage:buffered}
+Let $n=2J\ge10$, let $y_0\ge N\ge n$ be positive real numbers, and put
+\[
+ D=\log_2(y_0/N),\qquad s=\lfloor\kappa n+D\rfloor+2.
+\]
+Suppose $s/n\ge32/17$.  For every $a\in\mathcal B_{n,s}$, define
+the positive real affine path
+\[
+ y_k=\frac{3y_{k-1}+1}{2^{a_k}}\qquad(1\le k\le n).
+\]
+Its first passage below $N$ satisfies
+\[
+ n-9\le\min\{k\ge1:y_k<N\}\le n.
+\]
+In particular the statement applies whenever the word is an actual
+integer-admissible Syracuse itinerary.  The general statement concerns
+real affine paths, without an integrality assertion.
+\end{theorem}
+\begin{proof}
+Write
+\[
+ \delta=s-(\kappa n+D)\in(1,2],\qquad
+ \eta=s/J-2\kappa\ge\eta_0:=64/17-2\kappa.
+\]
+The exact integer inequality $3^{187}<2^{303}$ gives
+\[
+ 5\eta_0-(\kappa+1)=303/17-11\kappa>0.
+\]
+For $j\le J-5$, the bridge condition and $a_{2j}\ge1$ yield
+\[
+ D+2j\kappa-S_{2j}\ge\eta(J-j)-\delta>0,
+\]
+\[
+ D+(2j-1)\kappa-S_{2j-1}
+ \ge\eta(J-j)-\delta-(\kappa-1)>0.
+\]
+Thus the linear coefficient relative to $N$ exceeds one through
+checkpoint $n-10$.  The forward offsets are positive, so $y_k>N$
+at every such positive checkpoint.
+
+At checkpoint $n$, the linear coefficient relative to $N$ is
+$2^{-\delta}<1/2$.  If every preceding $y_k$ were at least $N$,
+the exact product of the step ratios would give
+\[
+ \frac{y_n}{N}
+ =2^{-\delta}\prod_{k=1}^n
+      \left(1+\frac1{3y_{k-1}}\right)
+ <\frac12\exp\left(\frac{n}{3N}\right)
+ \le\frac12 e^{1/3}<1.
+\]
+Hence passage occurs by $n$, and the earlier coefficient bound locates
+it in the final ten steps.
+\end{proof}
+
+\begin{corollary}[Primitive Fourier decay on the bridge subensemble]
+\label{passage:bridge-fourier}
+Fix a compact interval $K\subset(\kappa,\infty)$.  For every $A>0$,
+the uniform law on $\mathcal B_{n,s}$, with $n$ even and $s/n\in K$,
+satisfies
+\[
+ \left|\mathbb E\exp\!\left(
+ \frac{2\pi i\xi[F_n(a)]_{3^n}}{3^n}\right)\right|
+ \le C_{A,K}n^{-A}
+ \qquad(3\nmid\xi).
+\]
+Here $F_n$ is the forward offset from Theorem~\ref{passage:fixed-sum},
+and the brackets mean reduction under
+$\mathbb Z[1/2]\longrightarrow\mathbb Z/3^n\mathbb Z$.
+Consequently this decay is compatible with the bounded passage window
+of Theorem~\ref{passage:buffered}, whenever its hypotheses hold and
+$s/n$ stays in such a compact interval.
+\end{corollary}
+\begin{proof}
+Take independent geometric letters with mean $\mu=s/n$.  Their sum
+equals $s$ with probability $\asymp_K n^{-1/2}$, and conditioning on
+that sum gives the uniform composition law.  By
+Theorem~\ref{passage:bridge}, the joint event of that sum and the bridge
+has probability $\gg_K n^{-3/2}$.
+
+This event is measurable in the pair totals.  Conditional on those
+totals, the internal splits remain independent and uniform.  The
+pointwise pair-splitting estimate of Lemma~\ref{passage:damping}
+therefore bounds its conditional Fourier coefficient by the
+unconditional nonnegative damping expectation divided by the event's
+probability.  The polynomial loss is absorbed by taking a larger decay
+exponent in that lemma.  Reversing an even-length word, as in its proof,
+preserves pair-total measurability.
+\end{proof}
+
+The full first-passage event need not preserve those splits.  For a
+concrete example of \emph{real affine paths}, start at $y_0=11$ with
+threshold $N=9$ and pair total $a_1+a_2=4$.  The split $(1,3)$ first
+passes below $9$ at step two, whereas $(2,2)$ and $(3,1)$ first pass at
+step one.  Conditioning on passage at step two leaves only one split.
+The bridge result therefore controls a specified subensemble, not the
+law conditioned on the entire first-passage event.  It supplies no
+membership statement for the actual residual word.
+\source{research_directions/first-passage-offsets/PAIRED_BRIDGES.md}

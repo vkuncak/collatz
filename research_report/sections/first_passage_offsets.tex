@@ -1,0 +1,168 @@
+\section{Syracuse offsets with prescribed drift}
+\label{passage:section}
+
+The actual-parity objective has two components: the accumulated number
+of divisions by two, and the ordered affine offset.  This section keeps
+both visible.  A uniform extension of Tao's nonnegative renewal argument
+controls primitive Fourier coefficients when the division total is fixed.
+A cyclic bridge then supplies many formal paths whose first descent is
+confined to a bounded final window.  Two explicit counterexamples delimit
+the resulting distributional statement, and an exact dyadic congruence
+identifies the additional restriction imposed by a specified source.
+These are results about deterministic identities and random affine
+ensembles; the residual word has not been shown to satisfy the bridge
+condition or inherit an averaged estimate.
+
+\subsection{An actual valuation sum and one ordered numerator}
+
+Write $\kappa=\log_2 3$.  Starting from the canonical checkpoint, put
+\[
+ b=v_2(H_r),\quad y_0=H_r/2^b,\qquad
+ a_j=v_2(3y_{j-1}+1),\quad
+ y_j=\frac{3y_{j-1}+1}{2^{a_j}},\quad S_j=\sum_{i=1}^j a_i,
+ \quad S_0=0.
+\]
+The $a_j$ in this display are the actual positive integer valuations.
+For a formal affine word later in the section, the same recurrence is
+used with freely chosen positive integer $a_j$; integrality is then a
+separate condition.
+
+\begin{proposition}[Exact renewal and offset identities]
+\label{passage:identities}
+For every nonnegative integer $Q$,
+\[
+ A_r(Q)=\min\{m\ge0:b+S_m\ge Q\}.
+\]
+In particular, for $M=\lfloor17L_r/8\rfloor$,
+\begin{equation}
+ A_r(4L_r)\le M\quad\Longleftrightarrow\quad b+S_M\ge4L_r.
+ \label{passage:valuation-target}
+\end{equation}
+Define
+\[
+ B_m=\sum_{j=1}^m3^{m-j}2^{S_{j-1}},\qquad
+ F_m=\frac{B_m}{2^{S_m}},\qquad g_m=-\frac{B_m}{3^m}.
+\]
+Then
+\begin{equation}
+ 2^{S_m}y_m=3^my_0+B_m,\qquad
+ F_m=-\frac{3^m}{2^{S_m}}g_m.
+ \label{passage:offset-identity}
+\end{equation}
+The full-tail inverse offset, including the initial $b$ zero bits, is
+$g_w=2^b g_m$.  The residual source further gives
+\begin{equation}
+ y_m\equiv F_m+c_r3^m2^{-(b+6+S_m)}
+                  \pmod{3^{L_r+2+m}}.
+ \label{passage:three-adic-source}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The $(m+1)$-st odd input after $H_r$ is at shortcut time $b+S_m$;
+the first $Q$ steps count inputs at times strictly less than $Q$.
+This proves the renewal formula, including equality and clipped
+final blocks.  Induction in the affine recurrence gives
+$B_{m+1}=3B_m+2^{S_m}$ and the first identity in
+\eqref{passage:offset-identity}; the inverse identity follows by
+solving for $y_0$.  Finally, $2^{b+6}y_0=3^{L_r+2}+c_r$ gives
+\[
+ 2^{b+6+S_m}y_m
+ =3^{L_r+2+m}+c_r3^m+2^{b+6}B_m.
+\]
+Division by the power of two is legitimate modulo every power of three.
+\end{proof}
+
+The full multiplier from $N_r$ at $y_m$ is
+$3^{L_r+2+m}/2^{L_r+6+b+S_m}$.  Thus coefficient crossing requires
+\[
+ S_m-\kappa m>(L_r+2)\kappa-(L_r+6+b).
+\]
+The leading term of this initial allowance is $L_r\log_2(3/2)$.
+The balance target in \eqref{passage:valuation-target} asks, up to
+its explicit floor and initial even run, for an average valuation
+of at least $32/17$.  A geometric model has mean two; this comparison
+does not put a geometric law on the actual valuations.
+\source{research_directions/first-passage-offsets/DRIFT.md}
+
+\subsection{Cancellation after fixing the division total}
+
+Let $\mathcal C_{n,s}$ be the set of positive compositions of $s$
+into $n$ parts, with its uniform probability measure.  For
+$a\in\mathcal C_{n,s}$ define $S_j,B_n,F_n$ by the preceding formulas.
+Write $[z]_{3^n}$ for reduction of $z\in\mathbb Z[1/2]$ modulo $3^n$,
+and define the additive character
+\[
+ \chi_{n,\xi}(z)=\exp\!\left(\frac{2\pi i\xi[z]_{3^n}}{3^n}\right).
+\]
+A frequency is \emph{primitive} when $3\nmid\xi$.
+
+\begin{theorem}[Fixed-total primitive Fourier decay]
+\label{passage:fixed-sum}
+Fix a compact interval $K\subset(\kappa,\infty)$.  For every $A>0$
+there is a constant $C_{A,K}$ such that
+\begin{equation}
+ \left|\mathbb E_{\mathcal C_{n,s}}\chi_{n,\xi}(F_n)\right|
+ \le C_{A,K}n^{-A}
+ \qquad(s/n\in K,\ 3\nmid\xi).
+ \label{passage:fixed-sum-bound}
+\end{equation}
+For even $n$, the same conclusion, with a different constant and any
+prescribed power of decay, holds after conditioning on an event
+determined by the consecutive pair totals and having probability at
+least $c n^{-d}$ under $\mathcal C_{n,s}$, where $c>0$ and $d$ are fixed.
+The conditioning constant may also depend on $c$ and $d$.
+\end{theorem}
+
+\begin{proof}[Mechanism and dependency]
+Take independent geometric variables with mean $\mu=s/n$:
+$\Pr(a_j=k)=\mu^{-1}(1-\mu^{-1})^{k-1}$.  Conditioning on their sum
+gives exactly the uniform composition law.  The probability of the sum
+being its mean is comparable with $n^{-1/2}$, uniformly on $K$, by
+the negative-binomial formula and Stirling's bounds.
+
+Conditional on a pair total $a_{2j-1}+a_{2j}=b$, its $b-1$ internal
+splits remain uniform for every $\mu$.  In particular, the cancellation
+factor when $b=3$ is
+\[
+ \tfrac12\chi_{n,\xi}(5x)+\tfrac12\chi_{n,\xi}(7x).
+\]
+The nonnegative damping estimate proved in
+Appendix~\ref{tiltrenewal:appendix} is uniform for $\mu\in K$.
+Its drift condition is exactly $2\mu>\log_2 9$.  The proof adapts
+\citet[Section~7]{tao2022}, retaining the deterministic triangle lemma
+and proving the uniform renewal estimates explicitly.  Dividing this
+nonnegative estimate by the probability of the conditioning event
+costs only a fixed power of $n$.  Arbitrary polynomial decay absorbs
+that loss.  Reversal of an even word preserves pair-total measurability.
+\end{proof}
+
+The nonnegative estimate is essential: an unconditional oscillating
+average cannot in general be divided by a conditioning probability.
+The conclusion controls primitive Fourier coefficients, rather than
+total variation of the whole offset distribution.  The distinction is
+substantive, as Proposition~\ref{passage:tv-obstruction} will show.
+No claim of literature priority for this extension is made.
+\source{research_directions/first-passage-offsets/UNIFORM_RENEWAL_PROOF.md}
+
+\input{sections/conductor_corollary}
+\input{sections/paired_bridges}
+\input{sections/conditional_obstructions}
+
+\subsection{What the ensemble result contributes}
+
+The new estimate permits a growing number of terms in the ordered
+offset and preserves an explicitly prescribed drift.  The bridge
+construction adds a first-passage window without conditioning on every
+individual split.  These features complement the fixed-coordinate
+Subspace-Theorem route, whose missing premise is a bounded arithmetic
+description of a hypothetical bad word.
+
+The source filter in Proposition~\ref{passage:source-filter} explains
+why neither construction yet determines the actual residual itinerary.
+A theorem asserting that the fully conditioned single-source law mixes
+would be false: that law is a point mass.  A viable application must
+instead control a particular bad event, or prove an arithmetic
+incompatibility between its words and the source congruence.  The
+extreme lower-valuation region also needs separate treatment, because
+Proposition~\ref{passage:low-mean} gives a primitive coefficient that
+does not decay there.

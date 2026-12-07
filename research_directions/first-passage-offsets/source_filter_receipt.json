@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "scope": "Finite exact controls for the independently proved source filter; no uniform residual descent assertion.",
+  "proof_sha256": "ff37a2f14726c5a5e47c41672df944abbee0d0e66e5c5e7a95e66a6a82d9b55d",
+  "composition_source_checks": 34464,
+  "parameter_cases": 960,
+  "passing_compositions": 134,
+  "residual_formula_checks": 36
+}

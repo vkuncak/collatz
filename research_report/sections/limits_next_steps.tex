@@ -4,9 +4,12 @@
 The strongest next objective is a bound on the \emph{actual} residual
 parity sequence.  There is a complete implication from such a bound
 to descent, and the approximation results identify what an obstruction
-would have to evade.  Inverse certificates remain a complementary
-construction problem.  The two programs share arithmetic tools, but
-their missing premises should be pursued and assessed separately.
+would have to evade.  The fixed-total Fourier theorem now controls a
+random affine ensemble while retaining its drift, and the exact source
+filter identifies the arithmetic information that this averaging does
+not supply.  Inverse certificates remain a complementary construction
+problem.  These routes have different missing premises and should be
+assessed separately.
 
 The background explains why increasing the sophistication of an
 estimate is useful only when its input is the quantity we need to
@@ -114,7 +117,43 @@ unless it is proved to be this input's actual itinerary.
 \source{collatz_ordinal/parity_gap/search/RESULTS.md}
 \source{collatz_ordinal/rational_tail_progress/coverage/COVERAGE.md}
 
-\subsection{Structured-word route: derive finite coordinates from no crossing}
+\subsection{Next arithmetic task: control a bad event under the source filter}
+
+Theorem~\ref{passage:fixed-sum} and
+Corollary~\ref{passage:bridge-fourier} are established ensemble estimates,
+not proposed assumptions.  Their nonnegative renewal input is now
+proved uniformly on every compact interval of means above $\log_2 3$.
+The bridge construction preserves cancellation while placing real
+affine descent in a bounded final window.  Repeating that analytic
+extension is no longer the immediate task.
+
+For the actual odd checkpoint $y_0=H_r/2^{v_2(H_r)}$, a word with
+$m$ valuations and total $s$ must instead satisfy
+\[
+ B_m\equiv2^s-3^my_0\pmod{2^{s+1}}.
+\]
+This source filter selects at most one composition.  Fully conditioning
+on it gives a point mass, so a mixing theorem for that conditioned law
+is impossible.  A useful new argument must bound a \emph{particular bad
+event} using this congruence and the ordered structure of $B_m$.
+The desired event is failure of the cumulative bound
+\eqref{passage:valuation-target}, or persistent avoidance of the original
+$N_r$ along an admissible prefix.  Its finite path guards must be retained.
+
+Two boundaries of the available analytic estimate are now proved.
+At mean $8/5>\log_2 3$, full conditional fine-scale smoothing can fail
+maximally even though primitive Fourier decay holds.  At means at most
+$21/20$, an explicit primitive coefficient remains bounded away from
+zero.  Thus one cannot cover all possible bad sums by silently extending
+the present theorem to every positive composition.  Moderate means,
+the extreme lower tail, and the exact-source restriction require their
+own justified estimates.  An estimate on a source-dependent majorant
+of the bad event, rather than on the entire single-source distribution,
+would be a concrete next advance.
+\source{research_directions/first-passage-offsets/README.md}
+\source{research_directions/first-passage-offsets/SOURCE_FILTER.md}
+
+\subsection{Alternative certificate route: derive finite arithmetic coordinates}
 
 The literature audit has isolated a sharper arithmetic question.
 Suppose, for contradiction, that infinitely many residual trajectories
@@ -147,7 +186,7 @@ divisibility in an artificial recurrence.  It fails the actual parity
 guards.  Those guards and the fixed coordinate list cannot be replaced
 by coefficient-height bounds alone.
 
-The immediate useful lemma would therefore supply that finite
+An additional source-specific lemma would have to supply that finite
 description \emph{from actual admissibility and no crossing}, or prove
 a quantitatively controlled replacement whose dimension may grow.
 Any such replacement must account for its dimension and denominator
@@ -217,11 +256,13 @@ a height bound.  A polynomial nonnegative on a chosen domain is a
 global rank only after strict decrease on the required transitions
 is proved, as Section~\ref{bgtermination:section} explains.
 
-The separate continuation branches keep the three obligations visible:
+The separate continuation branches keep the obligations visible:
 inverse constructions seek new infinite coverage; actual-parity work
 seeks the growing-endpoint estimate; structured-word approximation
 seeks an actual finite-coordinate or precision-versus-height
-certificate for the relevant bad prefixes.
+certificate for the relevant bad prefixes; and the first-passage branch
+seeks a source-dependent bad-event estimate using the now-established
+fixed-total offset analysis.
 Shared background can be developed further whenever it helps explain
 or prove one of these interfaces.
 
@@ -236,13 +277,14 @@ Proposition~\ref{red:induction}.  Settling the residual Mersenne family
 would be a substantial intermediate result, rather than that full
 coverage theorem.
 
-The most promising immediate advance is therefore a proof of
+The decisive actual-family advance remains a proof of
 \eqref{limits:excess-target}, the weaker
 \eqref{limits:balance-target}, or another actual crossing within
 \eqref{limits:crossing-target}.  The complementary milestone is an
 infinite residual reduction family outside the excluded inverse
-descriptions.  For the present literature-driven branch, the concrete
-next step is the source-specific interface just stated, with actual
-parity guards retained.  Each direction has a downstream implication
-available in the report.  What remains is to establish its premise
-for the actual integer inputs.
+descriptions.  The present branch has supplied a drift-preserving
+ensemble theorem, a controlled passage subensemble, and exact limitations
+on their transfer.  Its next arithmetic task is the source-dependent
+bad-event estimate just stated, with actual parity guards retained.
+Each direction has a downstream implication available in the report.
+What remains is to establish its premise for the actual integer inputs.

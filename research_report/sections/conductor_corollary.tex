@@ -1,0 +1,81 @@
+\subsection{Every conductor and concentration at individual residues}
+
+\begin{corollary}[Uniform decay at every conductor]
+\label{passage:all-conductors}
+Fix a compact interval $K\subset(\log_2 3,\infty)$.  For every $A>0$,
+uniformly for $n\ge k\ge1$, $s/n\in K$, and $3\nmid\xi$,
+the uniform positive-composition law with total $s$ satisfies
+\[
+ \left|\mathbb E\exp\!\left(
+ \frac{2\pi i\xi[F_n(a)]_{3^k}}{3^k}\right)\right|
+ \le C_{A,K}k^{-A}.
+\]
+\end{corollary}
+\begin{proof}
+Modulo $3^k$, only the final $k$ terms of $F_n$ survive.  They give
+exactly the forward offset of the suffix of length $k$.  Conditional
+on its total $T_k=t$, this suffix is a uniform positive composition
+of $t$.
+
+Choose a compact interval $K'$ whose interior contains $K$ and which
+still lies above $\log_2 3$.  Take independent geometric letters of
+mean $\mu=s/n$.  The geometric Chernoff bound gives
+\[
+ \Pr_\mu(T_k/k\notin K')\ll_K e^{-c_Kk}.
+\]
+If $k\le n/2$, independence of the prefix and suffix gives, for any
+suffix event $E$,
+\[
+ \Pr_\mu(E\mid S_n=s)
+ \le\frac{\sup_u\Pr_\mu(S_{n-k}=u)}
+           {\Pr_\mu(S_n=s)}\Pr_\mu(E)
+ \ll_K\sqrt{\frac{n}{n-k}}\Pr_\mu(E).
+\]
+Here the uniform negative-binomial upper mass bound and the lower
+mass bound at the mean follow from the same Stirling estimates used
+in Theorem~\ref{passage:fixed-sum}.  Their ratio is bounded in this
+range.  If $n/2<k<n$, the cruder factor $O_K(\sqrt n)$ is absorbed
+in the exponential tail because $n<2k$.  For $k=n$ the event is empty.
+Consequently
+\[
+ \Pr(T_k/k\notin K'\mid S_n=s)\ll_K e^{-c'_Kk}
+\]
+uniformly in all cases.  Apply Theorem~\ref{passage:fixed-sum} to the
+suffix when $t/k\in K'$, use the trivial bound one otherwise, and
+average over $t$.
+\end{proof}
+
+\begin{corollary}[Superpolynomial bounds on individual atoms]
+\label{passage:atoms}
+Under the hypotheses of Corollary~\ref{passage:all-conductors},
+for every $A>0$,
+\[
+ \sup_{x\bmod3^k}\Pr([F_n(a)]_{3^k}=x)
+ \ll_{A,K}k^{-A}.
+\]
+More generally, for every fixed $B\ge0$, the probability of any
+set of at most $k^B$ residues is $O_{A,B,K}(k^{-A})$ for every $A>0$.
+\end{corollary}
+\begin{proof}
+There are $2\cdot3^{j-1}$ characters of exact conductor $3^j$.
+Fourier inversion and Corollary~\ref{passage:all-conductors} bound
+each point mass by
+\[
+ 3^{-k}\left(1+\sum_{j=1}^k
+ 2\cdot3^{j-1}\min\{1,C_{A,K}j^{-A}\}\right).
+\]
+The terms with $j\le\lfloor k/2\rfloor$, including the trivial
+character, contribute at most $3^{-\lceil k/2\rceil}$.  For the
+remaining terms use $j^{-A}\le2^Ak^{-A}$ and a total of at most
+$3^k$ characters.  This proves the atom bound.  Summing over a
+set of size $k^B$ and increasing the exponent from $A$ to $A+B$
+proves the second assertion.
+\end{proof}
+
+These conclusions do not give total-variation smoothing: a law can
+have very small atoms while being supported on exponentially fewer
+residues than the ambient group.  Nor do they survive a deterministic
+source filter merely by conditioning.  If that filter leaves one
+actual word, its conditional offset law is a point mass.
+\source{research_directions/first-passage-offsets/CONDUCTOR_COROLLARY.md}
+\source{research_directions/first-passage-offsets/CONDUCTOR_REVIEW.md}

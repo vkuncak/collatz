@@ -9,8 +9,8 @@ The LaTeX entry point is [main.tex](main.tex); chapter sources are in
 in [references.bib](references.bib).
 
 This continuation includes merged main at
-eae9d9f78382eb7172c7b44b17863ab80697eb20, after PR #8.
-It is maintained on research/structured-parity-approximation.
+04ff984bb6380143308618c1f7c0c38d94954408, after PR #9.
+It is maintained on research/first-passage-offsets.
 The current supporting research snapshot is recorded in main.tex and
 [source_manifest.json](source_manifest.json).
 
@@ -25,14 +25,15 @@ applications.
 | Constructing smaller-source certificates | Can a finite construction produce an integral source smaller than the original target? | Termination ranks, rational image coverage, selectors and phases, rational-center families, height and approximation background, inverse arithmetic. |
 | Controlling actual parity | What forces the specified residual trajectory to descend? | A proof of density-one first descent and its limits, rational target coordinates, the actual checkpoint and parity classifier, balance and cumulative constraints. |
 | Structured words and approximation | Which proposed parity patterns are incompatible with a rational input? | Word complexity, mechanical words, substitutions and formal Padé approximation, the expanding paired-block example, finite disagreement and complexity bounds. |
-| Literature and proof program | What can be reused, and what is still missing? | A dedicated rStation comparison, the audited finite local-complexity theorem and actual-family consequences, followed by exact proof objectives. |
+| Literature and proof program | What can be reused, and what is still missing? | The rStation comparison and finite local-complexity audit, fixed-total Syracuse offset analysis and its limitations, followed by exact actual-family proof objectives. |
 
 The introduction has a notation table and reading routes. The last main
 section is the proof program. Appendices retain detailed parser catalogs,
 subset density calculations, exact ordinal models, rewriting and ranking
 obstructions, computation and formalization evidence, longer arithmetic
 proofs, the external approximation audit, a short-unit illustration of
-the Subspace Theorem, and the full proof reconstruction of paper 173.
+the Subspace Theorem, the full proof reconstruction of paper 173, and
+the uniform tilted-renewal argument for conditioned offsets.
 
 ## Background proved in the exposition
 
@@ -102,7 +103,27 @@ odd runs follow from the existing Yu estimate. These improve the
 run-count statement already present in the report; they do not control
 relative run lengths.
 
-The current structured-word target is to obtain a fixed finite
+The first-passage branch now proves primitive Fourier decay for the
+random Syracuse offset conditioned on a prescribed total valuation,
+uniformly on compact mean intervals above log_2(3). The proof adapts
+Tao's nonnegative renewal estimate and supplies an exact marked-renewal
+potential. Suffix conditioning extends the estimate to every smaller
+conductor and gives superpolynomial atom bounds. A cyclic bridge has
+polynomial probability and retains cancellation while placing real
+affine descent in the last ten odd-to-odd steps under explicit hypotheses.
+The report includes short complete proofs of the bridge and two limits:
+full conditional fine-scale smoothing fails at mean 8/5, and a primitive
+coefficient stays bounded away from zero for means at most 21/20.
+
+Exact integer admissibility is a dyadic congruence on the same ordered
+numerator. At a fixed source and total it selects at most one word;
+its conditioned law is a point mass. These ensemble results therefore
+do not prove actual residual descent. The next task is an arithmetic
+bound on a specific bad event under that source constraint. The existing
+17/32 balance-to-descent implication now has a short uniform product
+proof, without the former large-threshold and small-case split.
+
+The alternative structured-word target is to obtain a fixed finite
 arithmetic description from actual parity guards and a no-descent
 assumption, or a quantitatively controlled replacement. The exact-H
 countermodel proves that uniform coefficient heights alone cannot
@@ -138,13 +159,16 @@ branches and their concrete entry points:
 - research/inverse-certificates
 - research/actual-parity-balance
 - research/structured-parity-approximation
+- research/first-passage-offsets
 
 They inherit the common exposition and remain independent of each
 other. Their direction notes state what is established, what is
 conditional, and what next result would make progress. The structured
 branch includes the finite factor graph, the completed arithmetic
 audit, actual-run refinements, and the remaining finite-coordinate
-obligation. No sibling continuation is a dependency of these results.
+obligation. The first-passage branch starts after merged PR #9 and has
+no dependency on an unmerged sibling continuation. Its component is
+[first-passage-offsets/](../research_directions/first-passage-offsets/README.md).
 
 ## Build and verify
 
@@ -166,10 +190,11 @@ The four earlier exposition checkers are retained:
     python3 collatz_ordinal/expository_foundations/counting_and_ranks/verify_counting_ranks.py
 
 They check finite examples and algebraic interfaces, not the general
-theorems by sampling. The seven current component drivers and their
+theorems by sampling. The seven paper 173 component drivers and their
 finite scopes are listed in
 [the paper 173 component](../research_directions/structured-parity-approximation/paper173/README.md).
-All 370 previously frozen research-source hashes remain unchanged.
+The five first-passage checkers are listed in that component's README.
+All 412 research-source hashes frozen before this continuation remain unchanged.
 The historical 11 formal receipts, 188 artifact hashes, and 464 audited
 Lean declarations retain their original scope. No new Lean declaration
 or replay of the historical Lean suite is claimed.
@@ -177,8 +202,8 @@ or replay of the historical Lean suite is claimed.
 ## Provenance and review
 
 All repository source links are pinned to the supporting research
-snapshot. The source manifest preserves the 370 earlier source hashes and adds
-the structured-approximation component and its audit records.
+snapshot. The source manifest preserves the 412 earlier source hashes and adds
+the first-passage component, written proofs, and finite audit records.
 [REVIEW.md](REVIEW.md) records this revision's review before the
 historical reviews.
 [dependency_review.md](dependency_review.md) explains the allocation

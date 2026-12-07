@@ -1,3 +1,45 @@
+# Review: conditioned Syracuse offsets and source restrictions
+
+Date: 7 December 2026. Base: main after PR #9.
+Research snapshot: 3a1fa3525c81d74235ea42a9e799c21013f5bd84.
+
+The revision supplies an ordinary mathematical proof of uniform tilted
+nonnegative damping and fixed-total primitive Fourier decay. The extension
+retains Tao's deterministic triangle lemma and replaces the local-limit step
+by an exact renewal potential. The subsequent every-conductor, atom, bridge,
+and buffered real-passage results have complete proofs. The two obstruction
+proofs and exact source filter prevent incorrect downstream extensions.
+
+Separate assistant proof passes reviewed the probability, geometry, algebra,
+and conditioning steps; the root reread the full argument and integrated
+statements. The corrected modular phase, survival indicator, in-strip event,
+uniform compact-parameter cutoffs, and dependent polynomial weights were
+checked explicitly. Records are in
+`research_directions/first-passage-offsets/INDEPENDENT_REVIEW.md`,
+`CONDUCTOR_REVIEW.md`, `INTEGRATION_REVIEW.md`, and `proof_review.json`.
+This is not external peer review or a new Lean formalization.
+
+The five new finite drivers were executed by the integrator. They check exact
+identities and guards through independent finite descriptions. Numerical
+Fourier illustrations are labeled as such and are not proof inputs. The
+all-parameter conclusions rest on written proofs, not the size of a test set.
+
+The balance-to-descent theorem has a simpler uniform proof; the actual balance
+premise remains open. All earlier result labels survive. All 412 frozen
+research-source hashes and 188 historical formal-artifact hashes are preserved.
+The standalone research component is frozen before the report links are pinned.
+The updated build, references, source integrity and rendered-page inspection
+are recorded in `report_validation.json`.
+
+The report ends with source-dependent bad-event control and the complementary
+inverse/structured alternatives. No actual residual descent, universal Collatz
+proof, full conditional total-variation mixing, or literature-priority claim
+is made.
+
+---
+
+# Earlier reviews
+
 # Paper 173 audit and actual-tail continuation
 
 Date: 7 December 2026. Baseline: merged main at

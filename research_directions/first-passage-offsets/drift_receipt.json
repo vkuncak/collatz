@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "scope": "Exact finite controls for actual drift and affine normalization.\n\nThese compare direct shortcut iteration with odd-to-odd accumulation and\nclosed integer formulas. The general implications have written proofs;\nthis script does not prove a uniform residual balance assertion.",
+  "proof_sha256": "4de762bab108ce82059b8a6f156489190797b862853fe9e7e8c01cc3861f4952",
+  "residual_controls": [
+    {
+      "r": 1,
+      "L": 7,
+      "renewal_equalities": 29,
+      "odd_checkpoint_identities": 56,
+      "balance_equivalence": true
+    },
+    {
+      "r": 2,
+      "L": 19,
+      "renewal_equalities": 77,
+      "odd_checkpoint_identities": 160,
+      "balance_equivalence": true
+    },
+    {
+      "r": 3,
+      "L": 55,
+      "renewal_equalities": 221,
+      "odd_checkpoint_identities": 464,
+      "balance_equivalence": true
+    },
+    {
+      "r": 4,
+      "L": 163,
+      "renewal_equalities": 653,
+      "odd_checkpoint_identities": 1384,
+      "balance_equivalence": true
+    },
+    {
+      "r": 5,
+      "L": 487,
+      "renewal_equalities": 1949,
+      "odd_checkpoint_identities": 4136,
+      "balance_equivalence": true
+    }
+  ],
+  "robust_multiplier_controls": {
+    "actual_prefixes": 8192,
+    "criterion_triggered": 6630
+  }
+}

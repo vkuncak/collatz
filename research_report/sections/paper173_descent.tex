@@ -1,0 +1,255 @@
+\section{Finite descent from local parity complexity}
+\label{p173:section}
+
+The audit of Paper~173/v1 changes its role in the report.  Its finite
+theorem can be supported by an ordinary mathematical reconstruction,
+using the published unit-equation and Subspace Theorems with their
+stated hypotheses.  Appendix~\ref{p173proof:section} gives that
+reconstruction and records the order of the nonconstructive choices.
+The result is attributed to \citet{rstationcomplexity2026}; it is not a
+new theorem of this project.  The audit does not compute its constants
+or constitute a formal verification.
+
+The useful advance is a general finite criterion, beyond a prescribed
+substitution or periodic comparison word.  A local complexity hypothesis
+can force an actual size decrease.  Applying this criterion still
+requires information about the specified source, as the exact residual
+specializations below make clear.
+
+\subsection{The theorem and what its parameters mean}
+
+For a finite binary word \(w\), write \(p_w(n)\) for the number of
+distinct length-\(n\) factors wholly contained in \(w\).  In this
+section \(w_x(T)\) denotes the first \(T\) shortcut parity bits from
+the rational start \(x\).  The fixed odd-denominator representation and
+parity convention are those of Section~\ref{bgdyadic:section}.
+
+\begin{theorem}[Finite descent from local complexity, Weaver]
+\label{p173:finite}
+Fix \(A>0\), \(0<\eta\le1\), and \(b\ge0\).  There exist integers
+\(K\ge2\) and \(X_0\ge4\), depending only on these parameters, with
+the following property.  Let \(x\) be a signed rational with reduced
+odd denominator \(d\), where
+\[
+ |x|\ge X_0,\qquad d\le |x|^b,\qquad
+ n=\lfloor\log_2|x|\rfloor .
+\]
+If
+\[
+ p_{w_x(Kn)}(n)\le An,
+\]
+then \(|\C^t(x)|<|x|^\eta\) for some \(0<t\le Kn\).
+\end{theorem}
+
+\begin{proof}
+Appendix~\ref{p173proof:section} reconstructs the proof by contradiction:
+the negation produces arbitrarily long windows, relative to \(n\), in
+which the size remains above the threshold and the local factor count
+stays bounded.  Finite word geometry and two fixed-form applications
+of the Subspace Theorem rule out that sequence.
+\end{proof}
+
+For integers, \(b=0\).  The case \(\eta=1\) gives descent below the
+supplied start.  Smaller \(\eta\) pays for growth that occurred before
+a later checkpoint.  The constants are uniform over the sources with
+the specified denominator bound, but their values are qualitative.
+The proof supplies no numerical replacement for \(K\) or \(X_0\).
+
+\subsection{Why the arithmetic step is stronger than a repeated-word test}
+
+The elementary height principle from Section~\ref{bgapprox:section}
+compares a nonzero rational difference with a large power of two
+dividing its cleared numerator.  Paper~173 uses that principle to
+bound short periodic portions, then adds a genuinely stronger
+arithmetic step.  The following dependencies are separate.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.29\textwidth}>{\raggedright\arraybackslash}p{.61\textwidth}}
+\toprule
+Stage & What it establishes\\
+\midrule
+Finite factor graph
+& A bounded number of arc types, with the terminal factor retained.\\[3pt]
+Periodic phases and height
+& A bounded list of affine coordinates of logarithmic height \(O(k)\);
+  each fixed number of groups lies inside the supplied window.\\[3pt]
+Unit equations and the first Subspace-Theorem use
+& Fixed expressions in the slope sequences do not vanish infinitely
+  often, or suffer an unexplained loss of real exponential size.\\[3pt]
+An adapted coordinate basis
+& One greatest supported monomial survives every fixed truncation
+  of the telescoping orbit identity.\\[3pt]
+The second Subspace-Theorem use
+& Sufficient terminal binary divisibility forces a fixed rational
+  relation, contradicting the chosen basis's independence.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here a rational \(\{2,3\}\)-unit is a nonzero rational whose numerator
+and denominator have no prime factors outside two and three; the
+actual slopes are positive units \(2^t3^{-s}\).
+An \(S\)-integer for \(S=\{\infty,2,3\}\) may have arbitrary prime
+factors in its numerator, but only two and three in its denominator.
+This distinction matters when the changing periodic denominators are
+cleared by a common integer.
+
+The first deep input is finiteness of nondegenerate unit-equation
+solutions \citep[Theorem~1.1]{evertse2002}.  It prevents a fixed linear
+combination of genuinely different slope expressions from repeatedly
+being zero.  The first Subspace-Theorem application then prevents such
+a combination from being exponentially smaller in the real absolute
+value than all its largest terms.  The theorem is applied to rational
+vectors in a fixed dimension, not to a variable-dimensional collection
+of every term in an arbitrarily long word.
+
+The second application uses the \(2\)-adic smallness of an exact orbit
+remainder.  Its coefficients initially depend on slope expressions.
+Writing them as Laurent polynomials and shifting one identity through
+a fixed finite box produces linear forms with fixed rational
+coefficients.  A persistent greatest monomial makes the needed rows
+independent.  This resolves the moving-coefficient issue without
+invoking a moving-target version of the Subspace Theorem.
+
+The essential order is
+\[
+ \text{coordinate list and basis}
+ \ \longrightarrow\ \text{group cutoff}
+ \ \longrightarrow\ \text{Laurent box and forms}
+ \ \longrightarrow\ k\to\infty .
+\]
+The box and its height bound may depend on the chosen cutoff.  The
+earlier cost used to choose that cutoff may not.  This is checked in
+Appendix~\ref{p173proof:section}, using the rational \(S\)-integer
+formulation in \citet[Theorems~2.3 and~2.3\(^{\prime}\)]{bilu2008}.
+
+\subsection{A qualitative rationality criterion for parity words}
+
+\begin{corollary}[Superlinear complexity of aperiodic rational orbits]
+\label{p173:superlinear}
+Let a signed rational with odd denominator have an aperiodic shortcut
+orbit, meaning that no state repeats.  If \(P(n)\) counts factors of
+its entire one-sided parity word, then
+\[
+ \lim_{n\to\infty}\frac{P(n)}n=\infty .
+\]
+\end{corollary}
+\begin{proof}
+Write all states over one fixed positive odd denominator \(d\).
+Their integer numerators are distinct, so only finitely many states
+have magnitude below any fixed bound.  Thus their magnitudes tend
+to infinity.
+
+For every sufficiently large integer \(n\), take the tail immediately
+after the last visit to magnitude below \(2^n\).  Its first state has
+magnitude less than \((3/2)2^n+1/2<2^{n+1}\), and every state on
+the tail has magnitude at least \(2^n\).  The tail attains its minimum
+magnitude, because its magnitudes tend to infinity.  At a state \(y\)
+of this minimum,
+\[
+ 2^n\le |y|<2^{n+1},\qquad
+ |\C^t(y)|\ge |y|\quad(t\ge0).
+\]
+For a fixed \(A>0\), apply Theorem~\ref{p173:finite} with
+\(\eta=1,b=1\).  For large \(n\), the reduced denominator of \(y\)
+is at most \(d\le |y|\), and \(|y|\ge X_0\).  Its scale parameter
+is exactly this integer \(n\).  No descent from \(y\) is possible,
+so the corresponding finite window has more than \(An\) factors.
+Those are factors of the original infinite word.  This holds for
+every sufficiently large integer \(n\), and \(A\) was arbitrary.
+\end{proof}
+
+\begin{corollary}[Finite lower complexity ratio forces irrationality]
+\label{p173:irrationality}
+Let \(w\) be a binary word that is not eventually periodic, and suppose
+\[
+ \liminf_{n\to\infty}\frac{P_w(n)}n<\infty .
+\]
+Its unique two-adic realizing state \(\Phi(w)\) is irrational.
+Equivalently, among words with finite lower complexity ratio, the
+realizing state is rational exactly for the eventually periodic words.
+\end{corollary}
+\begin{proof}
+If \(\Phi(w)\) were rational, its denominator would be odd because
+it lies in \(\mathbb Z_2\).  A repeated state would give an eventually
+periodic parity word.  Hence its rational orbit would be aperiodic,
+contradicting Corollary~\ref{p173:superlinear}.  Conversely, an
+eventually periodic word has a rational realizing state by its finite
+inverse prefix and the rational fixed point of its periodic block;
+see Section~\ref{bgdyadic:section}.
+\end{proof}
+
+In particular this applies whenever \(P_w(n)=O(n)\).  It strengthens
+the earlier rational linear-complexity barrier qualitatively, without
+a transcendence assertion.  It also does not classify the eventual
+positive cycles.  The explicit Pad\'e and prefix-edit theorems in
+Section~\ref{tails:section} retain their quantitative role: they give
+specific finite disagreement deadlines that the qualitative constants
+of Theorem~\ref{p173:finite} do not provide.
+
+\input{sections/paper173_application}
+\input{sections/paper173_effective_runs}
+\input{sections/paper173_interface}
+
+\subsection{High odd count does not by itself provide low complexity}
+\label{p173:biased-words}
+
+The desired odd-count inequality and the new factor-count premise
+measure different information.  The following elementary construction
+rules out a proposed implication based on odd counts alone.
+
+\begin{proposition}[Biased finite words with many distinct factors]
+\label{p173:biased-proposition}
+For every fixed integer \(K\ge2\) and every sufficiently large integer
+\(m\), put \(n=3m\).  There is an explicitly constructible binary word
+\(w\) of length \(Kn\) with
+\[
+ |w|_1\ge \frac23|w|,
+ \qquad
+ p_w(n)\ge (K-1)m+1=\frac{K-1}{3}n+1.
+\]
+\end{proposition}
+\begin{proof}
+A binary de Bruijn cycle of order \(m\) contains every binary
+length-\(m\) word once as a cyclic factor.  For completeness, use the
+graph with length-\((m-1)\) words as vertices and length-\(m\) words
+as edges from prefix to suffix.  Each vertex has equal in- and
+out-degree two, and appending a target word gives strong connectivity.
+Following unused edges produces a closed walk; splice in further
+closed walks until every edge has been used.  The balanced degrees
+prevent getting stuck away from the current start, and connectivity
+ensures that unused edges can be reached from the used walk.  This
+Euler circuit supplies the cycle.  The construction is classical
+\citep{debruijn1946}.
+
+Append the cycle's first \(m-1\) bits to linearize it.  For large \(m\),
+\(Km\le2^m+m-1\).  Its prefix \(u\) of length \(Km\) therefore has
+exactly \((K-1)m+1\) distinct length-\(m\) factors.
+Apply the equal-length injective code
+\[
+ 0\mapsto110,\qquad 1\mapsto111 .
+\]
+The coded word has length \(3Km=Kn\), with at least two ones per
+three-bit block.  Distinct length-\(m\) factors of \(u\) give
+distinct aligned length-\(3m\) factors of the coded word.
+Counting only those aligned factors proves the result.
+\end{proof}
+
+For \(K>3A+1\), the factor count in this construction exceeds \(An\),
+although the odd proportion is at least \(2/3>17/32\).
+Thus a high odd count supplies no complexity constant \(A\) independent
+of the horizon multiplier.  These are combinatorial words, not
+canonical residual trajectories.  The parity-cylinder theorem
+realizes each finite word on positive integers, but does not put those
+integers at the height scale \(2^n\), or identify them with \(H_r\).
+
+The next useful result must therefore exploit the arithmetic relation
+between the actual source and its ordered word.  The audited theorem
+gives a new sufficient condition and a stronger restriction on any
+aperiodic rational obstruction.  It leaves the actual factor-count
+premise, the signed odd-count premise, and finite exceptional indices
+as explicit further work.
+\source{research_directions/structured-parity-approximation/paper173/BIASED_WORDS.md}
+
+\source{research_directions/structured-parity-approximation/paper173/README.md}

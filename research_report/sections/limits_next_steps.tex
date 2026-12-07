@@ -87,10 +87,12 @@ Theorem~\ref{tails:finite-complexity}: at most $4L_r$ distinct
 length-$(4L_r-1)$ factors in the first $8L_r$ actual bits forces
 descent by $5L_r+6$.  Its proof includes the periodic equality case.
 The hypothesis has not been proved for all residual tails.
-The rStation finite-complexity and mechanical-word claims reviewed
-in Section~\ref{rstation:section} are worth auditing because they
-address this finite realization interface.  A stronger conditional
-theorem would still need an actual complexity or structure premise.
+The audited finite-complexity theorem in Section~\ref{p173:section}
+supplies a second, qualitative criterion on a height-scale window.
+Its direct application at \(N_r\), rather than \(H_r\), avoids a
+change of descent target.  Neither criterion currently has its actual
+factor-count premise established.  The finite mechanical-word claims
+in Section~\ref{rstation:section} remain separate audit candidates.
 
 If the linear deadline is too restrictive, the broader sufficient
 crossing target remains
@@ -111,6 +113,50 @@ unless it is proved to be this input's actual itinerary.
 \source{collatz_ordinal/actual_parity/computation/RESULTS.md}
 \source{collatz_ordinal/parity_gap/search/RESULTS.md}
 \source{collatz_ordinal/rational_tail_progress/coverage/COVERAGE.md}
+
+\subsection{Structured-word route: derive finite coordinates from no crossing}
+
+The literature audit has isolated a sharper arithmetic question.
+Suppose, for contradiction, that infinitely many residual trajectories
+avoid the required decrease.  Can that assumption force their actual
+macroscopic blocks into the finite-coordinate interface of
+Proposition~\ref{p173int:interface}?  Its coordinates and height cost
+must be fixed before the number of blocks used in the contradiction.
+Their weighted real sizes must stay below the leading source size,
+while actual endpoints supply increasing binary divisibility.
+
+Low factor complexity is one sufficient mechanism: Paper~173 builds
+the coordinates from periodic phases of a finite factor graph.
+An arithmetic identity specific to \(H_r\) could supply another.
+This is a conditional contradiction target, not an assertion that
+the actual tails have low complexity.  Taking individual steps gives
+finite coordinates but no positive height-normalized time at a fixed
+cutoff; taking arbitrary height-length blocks gives the time but
+does not bound the coordinate list.
+
+Three established results prevent weakening this question prematurely.
+The all-prefix inequality in Theorem~\ref{p173effrun:count} forces
+at least order \(r/\log r\) odd runs on every fixed positive linear
+horizon.  Thus a bounded-run template cannot describe those prefixes.
+Proposition~\ref{p173:biased-proposition} constructs high-odd-density
+words with large factor counts, so failure of the balance target is
+not itself a low-complexity hypothesis.
+Finally, Proposition~\ref{p173int:countermodel} preserves the exact
+starting \(H_r\), integrality, a real size gap, and increasing binary
+divisibility in an artificial recurrence.  It fails the actual parity
+guards.  Those guards and the fixed coordinate list cannot be replaced
+by coefficient-height bounds alone.
+
+The immediate useful lemma would therefore supply that finite
+description \emph{from actual admissibility and no crossing}, or prove
+a quantitatively controlled replacement whose dimension may grow.
+Any such replacement must account for its dimension and denominator
+cost before claiming a net divisibility gain.  The full finite-descent
+proof is now available as a model of the required choice order; its
+qualitative constants do not yet bound the finite exceptional indices.
+\source{research_directions/structured-parity-approximation/paper173/subspace/NEXT_INTERFACE.md}
+
+\input{sections/paper173_compression_target}
 
 \subsection{Complementary direction: construct smaller sources with growing information}
 
@@ -174,7 +220,8 @@ is proved, as Section~\ref{bgtermination:section} explains.
 The separate continuation branches keep the three obligations visible:
 inverse constructions seek new infinite coverage; actual-parity work
 seeks the growing-endpoint estimate; structured-word approximation
-seeks a height bound that applies to every relevant bad prefix.
+seeks an actual finite-coordinate or precision-versus-height
+certificate for the relevant bad prefixes.
 Shared background can be developed further whenever it helps explain
 or prove one of these interfaces.
 
@@ -194,6 +241,8 @@ The most promising immediate advance is therefore a proof of
 \eqref{limits:balance-target}, or another actual crossing within
 \eqref{limits:crossing-target}.  The complementary milestone is an
 infinite residual reduction family outside the excluded inverse
-descriptions.  Each has a complete downstream implication already
+descriptions.  For the present literature-driven branch, the concrete
+next step is the source-specific interface just stated, with actual
+parity guards retained.  Each direction has a downstream implication
 available in the report.  What remains is to establish its premise
 for the actual integer inputs.

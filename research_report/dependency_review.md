@@ -1,3 +1,36 @@
+# Dependency update: finite local complexity and actual affine offsets
+
+Date: 7 December 2026. Baseline: main after PR #8,
+eae9d9f78382eb7172c7b44b17863ab80697eb20.
+Branch: research/structured-parity-approximation.
+
+| Result | Dependency and placement |
+|---|---|
+| Finite local-complexity descent | Paper 173/v1, reconstructed after the rStation comparison; full finite graph, periodic-phase, unit and fixed-form proof in the final appendix. |
+| Superlinear rational complexity | Finite theorem plus minima after last visits below each dyadic threshold; reaches every large integer length. |
+| Irrationality at finite lower complexity ratio | The preceding consequence plus rational eventual-periodic inverse coding; no transcendence or cycle classification. |
+| Direct residual transfer | Canonical prefix and n+6 factor overhead at N_r; A fixed before the qualitative window multiplier K. |
+| Checkpoint transfer | Exact height scale and eta=log_3(2), ensuring the threshold is below the original N_r. |
+| All-prefix odd-run inequality | Existing late-repetition/Yu input, reopened at p=2; positive states remove the one-bit fixed-point exceptions. |
+| Polynomial fixed-run deadline | The all-prefix multiplicative recurrence and explicit elementary constant comparison. |
+| Sparse inverse-offset exclusion | One fixed-form Subspace-Theorem use; appendix before the full audit, as a simpler structural illustration. |
+| Abstract coordinate interface | Audited unit and shifted-form argument with a fixed list and cost chosen before the cutoff. |
+| Exact-H countermodel | Elementary signed ceiling recurrence; proves a weakened height-only interface insufficient, while explicitly failing actual parity guards. |
+| High-density word countermodel | Elementary de Bruijn cycle construction and three-bit coding; no claim about the residual sources. |
+| Open compression target | Natural run-boundary units already satisfy the needed real/height bounds under no descent; fixed-term compression remains unproved. |
+
+The main text ends with exact promising obligations. The technical
+subspace proof and the alternative short-unit illustration are appendices.
+Deep imported statements retain their original hypotheses and attribution.
+No sibling continuation branch is used. Previously frozen research files,
+formal-statement blocks and labels remain unchanged; final counts are in
+report_validation.json. Ordinary proof audit, exact finite controls,
+source integrity and formal verification are kept separate.
+
+---
+
+# Earlier dependency records
+
 # Expository allocation and dependency review
 
 Date: 7 December 2026. Baseline: merged main at

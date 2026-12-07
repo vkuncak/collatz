@@ -1,0 +1,182 @@
+\subsection{An effective bound for every actual prefix}
+\label{p173effrun:section}
+
+The previously proved late-repetition estimate already gives an
+unconditional \(\Omega(r/\log r)\) lower bound for constant runs
+in the first \(3^r-3\) tail bits.  Its one-bit specialization gives
+a cleaner statement for every prefix: the number of odd runs is
+bounded directly, with no no-crossing assumption and no prefactor
+equal to the number of runs.  We derive it explicitly from the same
+published logarithmic-form input.  This is a refinement and
+reformulation of that earlier consequence, not the first effective
+run-divergence result in this report.
+
+All logarithms in this subsection are natural.  Put
+\[
+ C_{\mathrm{run}}=2\cdot10^{16},\qquad L=L_r=2\cdot3^r+1,
+ \qquad x_t=\C^t(H_r).
+\]
+Let \(J_r(T)\) count the maximal constant runs in the first \(T\)
+actual tail bits, and let \(R_r(T)\) count the runs of ones.  A run
+cut off at the right endpoint is counted.
+
+\begin{lemma}[Uniform bound for a constant run after any prefix]
+\label{p173effrun:run}
+For \(r\ge1\), suppose the actual tail has \(k\ge1\) equal
+bits beginning at time \(t\ge0\).  Then
+\begin{equation}
+ t+k+6<C_{\mathrm{run}}(t+1)\bigl(r+1+\log(t+1)\bigr).
+ \label{p173effrun:run-bound}
+\end{equation}
+The block may be an initial part of a longer constant run.
+\end{lemma}
+\begin{proof}
+For the first \(t\) actual bits, let \(s\) be the odd count and
+\(\beta_t\) the forward affine offset.  The elementary recurrence
+for this offset gives
+\[
+ 0\le\beta_t\le3^t-2^t,\qquad
+ x_t=\frac{3^{L+2+s}+B_t}{2^{t+6}},
+ \quad B_t=c_r3^s+64\beta_t.
+\]
+Both \(B_t\) and \(B_t+2^{t+6}\) are positive odd integers, and
+\begin{equation}
+ B_t\le B_t+2^{t+6}\le93\,3^t.
+ \label{p173effrun:cofactor}
+\end{equation}
+For an even run its maximal length is \(v_2(x_t)\); for an odd
+run it is \(v_2(x_t+1)\).  The latter identity follows from
+\(\C^j(x_t)+1=3^j(x_t+1)/2^j\) while the steps are odd.
+Thus, with \(E=L+2+s\), one of the two positive odd integers
+\(B=B_t\) or \(B=B_t+2^{t+6}\) satisfies
+\begin{equation}
+ t+k+6\le v_2(3^E+B).
+ \label{p173effrun:valuation}
+\end{equation}
+Equality holds for the whole maximal run from that state.
+
+Apply the introductory theorem of \citet[pp.~241--242]{yu1994} to
+the two bases \((3,-1/B)\) and exponents \((E,1)\), at \(p=2\).
+The field is \(\mathbb Q\), so its degree, ramification index,
+and residue degree are all one.  Both bases are dyadic units, and
+\(-3^E/B-1\ne0\) by positivity.  Yu's statement does not require
+multiplicative independence or extra congruences on the bases.
+Choose the ordered height bounds
+\[
+ h_1=2,\qquad h_2=2(t+1)+8.
+\]
+Inequality~\eqref{p173effrun:cofactor} gives
+\(\log B<2t+5\).  The principal complex logarithm of the negative
+base has modulus at most \(\log B+\pi\), so its modulus divided
+by ten is also below \(h_2\).  The remaining height conditions
+hold as well.  Since the last exponent is \(1\), its \(2\)-adic
+valuation is minimal and Yu's auxiliary height may be taken as
+\(h'=h_1=2\).
+
+The exact specialized coefficient is
+\[
+ \Phi=22000\left(\frac{28.5}{\sqrt{\log2}}\right)^6
+                    2h_2\log40<K_0h_2,
+ \qquad K_0=22000\cdot41^6\cdot8
+             =836018346416000.
+\]
+Here \(\log2>1/2\), \(28.5\sqrt2<41\), and
+\(\log40<4\).  Yu's exponent maximum is \(E\ge9\), and
+\[
+ E\le3^{r+1}(t+1),\qquad
+ \log E<2\bigl(r+1+\log(t+1)\bigr),
+ \qquad h_2\le10(t+1).
+\]
+Consequently
+\[
+ v_2(3^E+B)<20K_0(t+1)\bigl(r+1+\log(t+1)\bigr),
+ \qquad20K_0=16720366928320000<C_{\mathrm{run}}.
+\]
+Together with \eqref{p173effrun:valuation}, this proves the claim.
+The only affine fixed points of the one-bit words \(0\) and \(1\)
+are \(0\) and \(-1\); neither can occur in a positive orbit.
+Thus the fixed-point exception in the general late-repetition theorem
+has disappeared without a no-crossing hypothesis.
+\end{proof}
+
+\begin{theorem}[Effective odd-run count at every horizon]
+\label{p173effrun:count}
+For every \(r\ge1\) and integer \(T\ge1\), put
+\[
+ M_r(T)=C_{\mathrm{run}}\bigl(r+1+\log(T+1)\bigr).
+\]
+Then
+\begin{equation}
+ T+1<M_r(T)^{J_r(T)}\le M_r(T)^{2R_r(T)+1},
+ \qquad
+ R_r(T)>\frac12\left(
+        \frac{\log(T+1)}{\log M_r(T)}-1\right).
+ \label{p173effrun:count-bound}
+\end{equation}
+In particular, for every fixed \(\alpha>0\),
+\begin{equation}
+ \liminf_{r\to\infty}
+ \frac{R_r(\lfloor\alpha L_r\rfloor)\log r}{r}
+ \ge\frac{\log3}{2}.
+ \label{p173effrun:rate}
+\end{equation}
+No avoidance, coefficient-crossing, or convergence hypothesis is used.
+\end{theorem}
+\begin{proof}
+Let \(0=t_0<t_1<\cdots<t_J=T\) be the constant-run boundaries
+in the finite prefix.  Lemma~\ref{p173effrun:run}, applied also to
+the last clipped run, gives
+\[
+ t_{j+1}+1<M_r(T)(t_j+1).
+\]
+Iterating from \(t_0+1=1\) proves the first strict inequality in
+\eqref{p173effrun:count-bound}.  Binary runs alternate, so
+\(J\le2R_r(T)+1\); this includes prefixes beginning and ending
+with even runs and also the case \(R_r(T)=0\).  Taking logarithms
+proves the second inequality.  For \(T=\lfloor\alpha L_r\rfloor\),
+\(\log(T+1)=r\log3+O_\alpha(1)\) and
+\(\log M_r(T)=\log r+O_\alpha(1)\), which gives
+\eqref{p173effrun:rate}.
+\end{proof}
+
+\begin{corollary}[An explicit deadline for any fixed number of odd runs]
+\label{p173effrun:first-runs}
+Let \(R\ge0\) be an integer, and set
+\(D_r=6\cdot10^{16}(r+1)\).  If
+\(r\ge50(R+1)^2\), then the first prefix containing \(R+1\)
+odd runs has length at most
+\begin{equation}
+ D_r^{2R+1}<3^r<L_r.
+ \label{p173effrun:first-deadline}
+\end{equation}
+\end{corollary}
+\begin{proof}
+For \(1\le T\le L_r\), one has
+\(\log(T+1)<2(r+1)\), hence \(M_r(T)<D_r\).
+It remains to justify that \(T=D_r^{2R+1}\) lies below \(L_r\).
+Put \(m=R+1\) and \(r_0=50m^2\).  Using
+\(6\cdot10^{16}<3^{36}\), \(51<3^4\), and
+\(m\le3^{m-1}\), we obtain
+\[
+ D_{r_0}<3^{40}m^2\le3^{2m+38},\qquad
+ 50m^2-(2m-1)(2m+38)
+ =46(m-1)^2+18(m-1)+10>0.
+\]
+Thus \(D_{r_0}^{2R+1}<3^{r_0}\).  This remains true as \(r\)
+increases, because \(2R+1\le r+1\) and
+\((1+1/(r+1))^{2R+1}<3\).  Now if the \(T\)-bit prefix had
+at most \(R\) odd runs, \eqref{p173effrun:count-bound} would give
+\(T+1<M_r(T)^{2R+1}<D_r^{2R+1}=T\), a contradiction.
+\end{proof}
+
+These explicit estimates are numerically weak because of the
+logarithmic-form constant.  More substantially, they control the
+number of runs, not their relative lengths.  Words can have many
+odd runs while their proportion of ones tends to one.  Thus the
+estimates do not imply \(A_r(4L_r)\le\lfloor17L_r/8\rfloor\),
+low factor complexity, or descent.  The separate short-unit proof
+of qualitative run divergence remains an explanatory application of
+the Subspace Theorem; it is not the strongest quantitative statement
+available here.
+
+\source{research_directions/structured-parity-approximation/paper173/effective_runs/EFFECTIVE_RUNS.md}

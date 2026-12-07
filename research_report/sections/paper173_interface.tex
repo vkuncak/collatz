@@ -1,0 +1,192 @@
+\subsection{The arithmetic interface beyond a factor-count hypothesis}
+\label{p173int:section}
+
+The proof reconstructed from Paper~173/v1
+\citep{rstationcomplexity2026} uses factor complexity to produce a
+fixed list of affine coordinates.  Its arithmetic conclusion needs
+only the following interface.  The statement isolates a possible
+alternative route; it does not establish the interface for arbitrary
+actual residual tails.
+
+\begin{proposition}[A fixed-coordinate obstruction]
+\label{p173int:interface}
+Let \(k\to\infty\) along an infinite sequence of positive integer
+scales.  Suppose a fixed finite list
+\(Y_0(k),\ldots,Y_d(k)\in\mathbb Z[1/6]\) satisfies
+\(H(Y_i(k))\le2^{C_0k}\), with fixed \(C_0>0\).
+For each fixed \(j\ge0\), let \(M_j(k)\) be a positive rational
+\(\{2,3\}\)-unit of logarithmic height \(O_j(k)\).
+Suppose its normalized valuations at \(2\) and \(3\) have limits,
+and write
+\[
+ w_N=\lim_k v_2(M_N)/k,
+ \qquad w_N\longrightarrow\infty\quad(N\to\infty).
+\]
+Take fixed coordinate indices \(R_j,Q_j\in\{0,\ldots,d\}\).
+Assume there are \(\beta\in\mathbb R\) and \(\delta>0\) such that
+\begin{align}
+ \lim_k k^{-1}\log_2|Y_0|&=\beta,\nonumber\\
+ \limsup_k k^{-1}\log_2|M_jY_{R_j}|,
+ \quad \limsup_k k^{-1}\log_2|M_{j+1}Y_{Q_j}|
+ &\le\beta-\delta
+ \quad\text{for every fixed }j.
+ \label{p173int:gap}
+\end{align}
+Zero terms have rate \(-\infty\).  Finally, suppose that for each
+fixed \(N\ge1\), eventually in \(k\),
+\begin{equation}
+ Y_0-\sum_{j<N}M_jY_{R_j}
+       +\sum_{j<N}M_{j+1}Y_{Q_j}=E_N,
+ \qquad v_2(E_N)\ge v_2(M_N).
+ \label{p173int:telescope}
+\end{equation}
+These assumptions are incompatible with the classical unit-equation
+and rational Subspace Theorems.
+\end{proposition}
+
+\begin{proof}
+Extract limits for the finite coordinate rates, omitting identically
+zero coordinates.  The stabilization and nonvanishing argument of
+Lemma~\ref{p173alg:nonvanishing}, the persistent basis in
+Lemma~\ref{p173alg:persistent-basis}, and the weighted basis of
+Lemma~\ref{p173alg:weighted-basis} use only the stated unit, height,
+and real-gap data.  Lemma~\ref{p173alg:greatest-monomial} therefore
+gives a common clearer \(D\), a distinguished basis coordinate, and
+a greatest monomial \(m_*\) surviving every fixed truncation.
+Their combined valuation cost is \(C_1k\), with \(C_1\) fixed
+before \(N\), as in \eqref{p173sub:cost}.
+
+If the basis rank is \(s\), choose \(N\) with
+\(w_N-C_1>2(C_0s+1)\).  The shifted-form argument of
+Section~\ref{p173sub:section} applies with remainder \(D E_N\):
+its required valuation bound is exactly
+\(v_2(DE_N)\ge v_2(D)+v_2(M_N)\).
+If needed, include a fixed \(M_j\) with \(w_j\ne0\) among the
+Laurent generators to ensure positive rank; such an index exists.
+All forms and the Laurent box are then fixed before letting
+\(k\to\infty\).  The resulting rational relation contradicts the
+independence of the chosen basis on every infinite restriction.
+\end{proof}
+
+The list, its size, and \(C_0\) must be fixed \emph{before} the
+group cutoff.  An actual affine grouping can supply this interface
+if its fixed-index times satisfy
+\(t_j=O_j(k)\), \(t_{j+1}-t_j\ge ak\), and its inverse maps use
+a fixed finite list of pairs:
+\[
+ I_{W_j}(z)=R_{\lambda_j}
+       +\frac{M_{j+1}}{M_j}(z-Q_{\lambda_j}),
+ \qquad M_j=2^{t_j}3^{-e(t_j)}.
+\]
+After a common denominator is cleared, actual endpoint integrality
+gives \eqref{p173int:telescope}.  The weighted real gap
+\eqref{p173int:gap} remains a separate obligation.  Single-step
+grouping has a fixed dictionary but normalized fixed-index valuation
+zero.  Length-\(k\) grouping has the valuation gain but does not
+automatically have a fixed dictionary: its \(2^k\) possible words
+have distinct inverse offsets, by finite parity-cylinder injectivity.
+
+\begin{proposition}[An exact-checkpoint countermodel to height-only grouping]
+\label{p173int:countermodel}
+For every \(r\ge1\), put
+\[
+ k=L_r=2\cdot3^r+1,\quad B=2^k,\quad C=3^k,\quad
+ \lambda=B/C,\quad M_j=\lambda^j,
+ \qquad x_0=H_r=\frac{9C+c_r}{64},
+\]
+where \(c_r=29\) for odd \(r\), and \(c_r=13\) for even \(r\).
+Define an artificial integer sequence by
+\begin{equation}
+ u_j=(-x_j)\bmod B\in\{0,\ldots,B-1\},\qquad
+ x_{j+1}=C\frac{x_j+u_j}{B}
+        =C\left\lceil\frac{x_j}{B}\right\rceil.
+ \label{p173int:recurrence}
+\end{equation}
+All states are positive integers strictly increasing from the exact
+checkpoint \(H_r\).  The inverse offsets \(-u_j\) are nonpositive
+and have height at most \(2^k\), while
+\begin{equation}
+ x_0+\sum_{j<N}M_ju_j=M_Nx_N,
+ \qquad v_2(M_Nx_N)\ge Nk.
+ \label{p173int:counter-telescope}
+\end{equation}
+The source has real rate \(\log_2 3\), and every fixed-index
+weighted offset has upper real rate at most one.  Thus signs,
+integrality, no descent, a uniform height bound, a strict real gap,
+and arbitrarily large normalized endpoint valuation all hold.
+Nevertheless, no group in this construction is an actual Collatz
+word with the displayed inverse slope and offset.
+\end{proposition}
+
+\begin{proof}
+The established checkpoint formula makes \(x_0\) an integer.
+Also \(B<x_0<C\): the lower bound follows from
+\((9/64)(3/2)^k>1\) for \(k\ge7\), and the upper from
+\(9C+29<64C\).  The residue choice makes \(x_j+u_j\) divisible
+by \(B\).  Inductively every next state is an integer and
+\[
+ x_{j+1}\ge(C/B)x_j>x_j\ge H_r>N_r.
+\]
+Rearranging \eqref{p173int:recurrence} gives
+\(x_j=-u_j+\lambda x_{j+1}\).  Multiply by \(M_j\) and
+telescope to prove the identity in
+\eqref{p173int:counter-telescope}.  Since \(C\) is odd,
+\(v_2(M_N)=Nk\); integrality of \(x_N\) proves its valuation
+bound.  Moreover
+\[
+ H(-u_j)\le B,\qquad 0\le M_ju_j<B,
+ \qquad k^{-1}\log_2H_r\longrightarrow\log_2 3.
+\]
+These give the asserted height and real-gap bounds, including zero
+offsets with rate \(-\infty\).
+
+For an actual word of length \(t\) and odd count \(e\), its
+inverse slope is \(2^t/3^e\).  Equality with \(B/C=2^k/3^k\)
+forces \(t=e=k\), by unique prime factorization.  The word would
+therefore be \(1^k\), whose inverse map is
+\[
+ I_{1^k}(z)=\lambda z+\lambda-1.
+\]
+Its offset lies strictly between \(-1\) and zero and cannot equal
+the integer \(-u_j\).  Thus the recurrence fails the exact actual
+block identity and parity conditions.  No fixed coordinate dictionary
+is supplied either.  The example disproves the relaxation obtained by
+retaining only the listed size and divisibility conditions; it is
+not a Collatz counterexample.
+\end{proof}
+
+\begin{lemma}[Height does not imply membership in a sequence field]
+\label{p173int:field}
+Let \(F_0=\mathbb Q(2^k)\) denote fixed rational functions over
+\(\mathbb Q\), evaluated at \(2^k\) and identified modulo eventual
+equality.  The integer sequence
+\(Y(k)=\lfloor\sqrt2\,2^k\rfloor\) has logarithmic height
+\(O(k)\), but no element of \(F_0\) agrees with it on an infinite
+set of integer scales.
+\end{lemma}
+\begin{proof}
+One has \(0<Y(k)<2^{k+1}\) and \(Y(k)/2^k\to\sqrt2\).
+For a nonzero rational function \(R=P/Q\), put
+\(d=\deg P-\deg Q\), and let \(a\in\mathbb Q^*\) be its
+leading-coefficient ratio.  Along every infinite set of scales,
+\[
+ R(2^k)/2^k=a\,2^{(d-1)k}(1+o(1)).
+\]
+A finite nonzero limit requires \(d=1\), when the limit is rational.
+It cannot be \(\sqrt2\).  The zero function cannot equal the
+positive sequence either.
+\end{proof}
+
+The effective all-prefix odd-run bound in
+Theorem~\ref{p173effrun:count} already rules out every fixed number
+of odd runs on a positive linear residual horizon, with an explicit
+bound.  The separate short-unit argument explains the same
+qualitative exclusion through the Subspace Theorem; it is not the
+strongest run-count conclusion available.  Neither argument supplies
+the required signed odd balance.  A further use of
+Proposition~\ref{p173int:interface} must obtain its fixed arithmetic
+description from actual parity constraints, potentially under the
+no-crossing assumption.  Uniform heights and the short expression for
+\(H_r\) cannot substitute for that missing step.
+
+\source{research_directions/structured-parity-approximation/paper173/subspace/NEXT_INTERFACE.md}

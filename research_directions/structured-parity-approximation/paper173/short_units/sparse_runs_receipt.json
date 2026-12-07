@@ -1,0 +1,82 @@
+{
+  "actual_prefixes": {
+    "prefix_checks": 1268,
+    "records": [
+      {
+        "L": 7,
+        "checked_prefixes": 7,
+        "odd_bits_at_test_horizon": 2,
+        "odd_runs_at_test_horizon": 2,
+        "r": 1
+      },
+      {
+        "L": 19,
+        "checked_prefixes": 19,
+        "odd_bits_at_test_horizon": 8,
+        "odd_runs_at_test_horizon": 6,
+        "r": 2
+      },
+      {
+        "L": 55,
+        "checked_prefixes": 55,
+        "odd_bits_at_test_horizon": 20,
+        "odd_runs_at_test_horizon": 13,
+        "r": 3
+      },
+      {
+        "L": 163,
+        "checked_prefixes": 163,
+        "odd_bits_at_test_horizon": 76,
+        "odd_runs_at_test_horizon": 41,
+        "r": 4
+      },
+      {
+        "L": 487,
+        "checked_prefixes": 256,
+        "odd_bits_at_test_horizon": 126,
+        "odd_runs_at_test_horizon": 63,
+        "r": 5
+      },
+      {
+        "L": 1459,
+        "checked_prefixes": 256,
+        "odd_bits_at_test_horizon": 135,
+        "odd_runs_at_test_horizon": 62,
+        "r": 6
+      },
+      {
+        "L": 4375,
+        "checked_prefixes": 256,
+        "odd_bits_at_test_horizon": 147,
+        "odd_runs_at_test_horizon": 67,
+        "r": 7
+      },
+      {
+        "L": 13123,
+        "checked_prefixes": 256,
+        "odd_bits_at_test_horizon": 119,
+        "odd_runs_at_test_horizon": 63,
+        "r": 8
+      }
+    ]
+  },
+  "exhaustive_words": {
+    "all_binary_words_including_empty": 8191,
+    "maximum_word_length": 12,
+    "signed_unit_terms_checked": 49152,
+    "slope_height_and_real_bound_checks": 98305,
+    "word_offset_record_sha256": "254d7caefd4779142192cb9a36fead1688ca1055bd2310428b5b5875d5863a05"
+  },
+  "relative_valuation_boundary": {
+    "meaning": "The relative valuation gain is zero; no theorem violation.",
+    "power_of_two_sources_checked": 127
+  },
+  "scope": "Exact finite affine/run-boundary and actual-integer controls. The asymptotic theorem depends on its written proof and the classical Subspace Theorem, not these finite tests.",
+  "source_sha256": {
+    "NEXT_INTERFACE.md": "c40aba664fc0f17a442f6bd2318c35b72f887cd7b61eec9ef87bacc12d0fdca5",
+    "SOURCES.md": "00c00e9a5fa30de905d2ad2183e815910638df2bcf4c53b906060293af9fdb2a",
+    "paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
+    "verify_sparse_runs.py": "6126a56a09ebd9c8b55751db075337762908d6530a67cc20985b0671a36d17a5"
+  },
+  "status": "passed"
+}

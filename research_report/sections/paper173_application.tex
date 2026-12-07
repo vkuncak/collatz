@@ -1,0 +1,218 @@
+\subsection{What finite descent would say about the residual family}
+\label{p173app:section}
+
+The finite-descent theorem has been audited above.  Its application
+still requires a local factor-count bound for the actual residual tails
+at the horizons selected by that theorem.  The elementary transfers
+below identify that remaining premise.  To display the dependency explicitly, write
+\(K(A,\eta,b)\) and \(X_0(A,\eta,b)\) for constants supplied by
+\emph{FT}, the finite-descent statement of Paper~173/v1 reconstructed
+in Theorem~\ref{p173:finite}.  Its
+conclusion from a factor count at most \(An\), with
+\(n=\lfloor\log_2|x|\rfloor\), is a state of magnitude less than
+\(|x|^\eta\) within \(K(A,\eta,b)n\) steps, provided
+\(|x|\ge X_0(A,\eta,b)\) and the reduced odd denominator is at
+most \(|x|^b\).
+
+\subsubsection{The exact heights and the original descent target}
+\label{p173app:heights}
+
+Recall
+\[
+ L=L_r=2\cdot3^r+1,\qquad N_r=2^L-1,\qquad
+ H_r=\frac{3^{L+2}+c_r}{64},
+ \quad c_r=\begin{cases}29&r\text{ odd},\\13&r\text{ even}.
+ \end{cases}
+\]
+Both starts are positive integers, so the denominator parameter is
+\(b=0\).  The actual prefix from \(N_r\) to \(H_r\) is
+\(P_r=1^L010001\) for odd \(r\), and
+\(P_r=1^L010010\) for even \(r\); its length is \(s=L+6\).
+The natural dyadic orders are exactly
+\begin{align}
+ n_N&=\lfloor\log_2N_r\rfloor=L-1,
+ \label{p173app:nN}\\
+ n_H&=\left\lfloor (L+2)\log_2 3-6+
+                \log_2(1+c_r3^{-(L+2)})\right\rfloor.
+ \label{p173app:nH}
+\end{align}
+The last correction in \eqref{p173app:nH} is small, but it cannot
+be deleted from an exact floor formula without further justification.
+Equivalently, \(n_H\) is the bit length of
+\(3^{L+2}+c_r\), minus seven.  In particular
+\(n_H/L\to\log_2 3\).
+
+\begin{proposition}[Applying FT at the checkpoint]
+\label{p173app:checkpoint}
+Let \(\kappa=\log_3 2\).  For every \(r\ge1\),
+\begin{equation}
+ 3^{L-2}<H_r<3^{L-1},\qquad
+ 2^{L-2}<H_r^\kappa<2^{L-1}<N_r.
+ \label{p173app:height-sandwich}
+\end{equation}
+Consequently, a bound of \(A n_H\) on the number
+of length-\(n_H\) factors in the first
+\(K(A,\kappa,0)n_H\) actual bits at \(H_r\) forces descent
+below \(N_r\) by original time
+\[
+ L+6+K(A,\kappa,0)n_H,
+\]
+whenever \(H_r\ge X_0(A,\kappa,0)\).
+\end{proposition}
+\begin{proof}
+The lower bound follows from \(3^4>64\); the upper follows from
+\(c_r<37\,3^{L-1}\).  Raise these inequalities to the positive
+power \(\kappa\), and use \(3^\kappa=2\).  FT then supplies a
+positive integer state below \(H_r^\kappa<N_r\).
+\end{proof}
+
+Using \(\eta=1\) at \(H_r\) would only guarantee a state below
+\(H_r\), which need not be below the original \(N_r\).
+The chosen exponent is optimal among fixed exponents for this
+comparison: if \(\eta>\kappa\), then
+\[
+ \log_2(H_r^\eta/N_r)
+   =(\eta\log_2 3-1)L+O(1)\longrightarrow+\infty.
+\]
+This is one reason to consider applying FT directly at \(N_r\).
+
+\subsubsection{A direct transfer from the tail to the original start}
+
+For finite words \(P,V\) and a positive integer \(n\), set
+\(p_V(n)=0\) if \(|V|<n\).  Splitting factors by their starting
+position gives the unconditional inequality
+\begin{equation}
+ p_{PV}(n)\le |P|+p_V(n).
+ \label{p173app:prefix-transfer}
+\end{equation}
+For the particular prefix \(P_r\), one can improve this to
+\begin{equation}
+ p_{P_rV}(n)\le p_V(n)+n+6\qquad(1\le n\le L).
+ \label{p173app:special-prefix}
+\end{equation}
+Indeed, the \(L-n+1\) starts wholly inside its initial \(1^L\)
+all produce the same factor \(1^n\).  Among starts before the end
+of \(P_r\), the others contribute at most
+\((L+6)-(L-n+1)\) additional factors.  A short terminal word
+\(V\) can only decrease this count.
+
+\begin{proposition}[Applying FT directly to \(N_r\)]
+\label{p173app:direct}
+Fix \(A>0\) and choose
+\[
+ K\ge\max\{3,K(A+4/3,1,0)\}.
+\]
+For \(r\ge2\), put \(n=L-1\) and
+\(q=Kn-(L+6)\).  If the first \(q\) actual tail bits at
+\(H_r\) contain at most \(An\) distinct factors of length
+\(n\), then \(N_r\) descends below itself within \(K(L-1)\)
+steps, whenever \(N_r\ge X_0(A+4/3,1,0)\).
+The simpler choice \(K\ge\max\{3,K(A+2,1,0)\}\), with its
+corresponding magnitude threshold \(X_0(A+2,1,0)\), also works
+using only \eqref{p173app:prefix-transfer}.
+\end{proposition}
+\begin{proof}
+If FT holds for a window multiplier \(K_0\), it also holds for
+every integer \(K\ge K_0\) with the same magnitude threshold.
+Otherwise a counterexample on the longer window would restrict to
+one on its first \(K_0n\) bits: avoidance persists, and restricting
+the word cannot increase its factor count.  Thus we may require
+\(K\ge3\).
+
+For \(r\ge2\), \(L\ge19\), so \(n\ge18\) and
+\(Kn\ge(L+6)+n\).  The proposed tail word therefore has at least
+\(n\) bits.  By \eqref{p173app:special-prefix}, the whole
+\(Kn\)-bit word at \(N_r\) has at most
+\[
+ An+n+6\le(A+4/3)n
+\]
+factors of length \(n\).  FT with \(\eta=1\), \(b=0\)
+gives the desired original-target descent.  Alternatively
+\(L+6\le2(L-1)\) gives the stated coarser version.
+\end{proof}
+
+This direct application preserves the original threshold and uses
+the smaller height scale \(n=L-1\).  On a hypothetical avoidance
+segment, its cumulative inverse slope also satisfies the particularly
+simple bound
+\[
+ m(t)\le\exp\bigl(t/(3N_r)\bigr),
+\]
+by \eqref{p173geo:slope}.  For \(t=O(L)\), this is \(1+o(1)\).
+These are advantages of the transfer, not a proof of its factor-count
+hypothesis.
+
+\subsubsection{Why the finite window does not supply its own hypothesis}
+\label{p173app:quantifiers}
+
+Every binary word of length \(Kn\) automatically satisfies
+\begin{equation}
+ p_w(n)\le(K-1)n+1.
+ \label{p173app:automatic}
+\end{equation}
+There are only that many starting positions.  Consequently the
+statement ``the complexity is \(O(n)\) on an \(O(n)\) window''
+is empty if its constant may grow with the window multiplier.
+FT fixes \(A\) first and then chooses \(K(A,\eta,b)\).  It is
+invalid to take \(A=K\) from \eqref{p173app:automatic} after
+this choice and invoke the same theorem.
+
+A useful actual-orbit premise must instead give one constant \(A\)
+independent of the theorem-selected horizon.  Examples of meaningful
+targets are a uniform bound on the whole tail complexity, or a
+source-dependent multiscale bound whose factor-count constant is fixed
+before the window length is selected.  A bounded symbolic description
+can also be useful if a separate theorem proves such a count from it.
+An odd-density bound alone is a different statistic and cannot simply
+be substituted for this premise.
+
+The stored \(4L\)-bit tail has length only
+\(4L/n_H\to4/\log_2 3\), approximately \(2.52\), in the
+height units used at \(H_r\).  It cannot test an unspecified
+\(K(A,\kappa,0)\).  Neither finite computation on that window nor
+fixed-precision residue counting resolves this change of quantifiers.
+
+\subsubsection{Comparison with the existing explicit criteria}
+\label{p173app:budgets}
+
+Theorem~\ref{parity:balance} already proves that
+\(A_r(4L)\le\lfloor17L/8\rfloor\) implies descent by
+\(5L+6\).  Theorem~\ref{tails:finite-complexity} independently
+proves the same deadline from at most \(4L\) distinct factors of
+length \(4L-1\) in the first \(8L\) actual tail bits.  Those
+implications have explicit finite budgets.  Their actual premises
+remain to be established uniformly.
+
+For every \(r\ge2\), the direct FT deadline fits \(5L+6\)
+exactly when its integer multiplier satisfies \(K\le5\).
+The checkpoint FT deadline fits that budget exactly when \(K\le2\).
+The latter assertion follows from
+\(2n_H<4L<3n_H\): for \(r=2\), \(n_H=27\); for \(r\ge3\),
+use \(3^{L-2}<H_r\), \(\log_2 3>3/2\), and \(L\ge55\).
+An unspecified qualitative multiplier cannot be claimed to meet either
+deadline.  A fixed multiplier would still give an \(O(L)\) descent
+bound if the required actual factor-count premise were proved.
+
+The existing \(8L\) hypothesis can be converted between factor
+orders without assuming infinite-word monotonicity.  The elementary
+finite-boundary inequality gives
+\[
+ p_w(n_H)\le p_w(4L-1)+(4L-1)-n_H
+             \le8L-1-n_H\le5n_H
+ \qquad(r\ge2).
+\]
+Thus it supplies a factor-count constant \(5\) on any shorter
+available window.  But only multipliers \(K\le5\) fit into those
+\(8L\) bits: \(3^5<2^8\) and \(H_r<3^{L-1}\) give
+\(5n_H<8L\), while \(4L<3n_H\) gives \(8L<6n_H\).
+FT does not specify that
+\(K(5,\kappa,0)\le5\).  When the \(8L\) premise holds, the
+existing explicit theorem already yields the stated descent.
+
+Finally, FT's magnitude threshold \(X_0\) is also qualitative.
+Its residual specialization therefore applies only beyond an
+unspecified finite set of indices unless a separate effective bound
+or argument handles that set.  The computed cases \(r\le12\)
+cannot be asserted to cover an unknown threshold.  The audited
+arithmetic theorem, the actual factor-count hypothesis, and an
+effective uniform deadline are three distinct conclusions.

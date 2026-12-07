@@ -1,0 +1,239 @@
+\section{Short unit sums and actual parity offsets}
+\label{p173run:section}
+
+The short unit expression for \(H_r\) yields a consequence that does
+not require Paper~173's finite language hypothesis.  It rules out
+every bounded number of initial odd runs on a positive linear scale.
+Its proof uses one application of the classical Subspace Theorem,
+not the full finite-descent argument.  We make no novelty claim for
+this use of the standard Diophantine method.
+Equation~\eqref{gap:actual-complexity} already gives an unconditional
+run-count restriction, and Theorem~\ref{p173effrun:count}
+provides quantitative bounds.  The argument here is an alternative
+structural proof with a broader sparse-offset interpretation; its
+qualitative limitation is specific to this proof.
+
+\begin{lemma}[Valuation gain in a short sum of units]
+\label{p173run:unit-sum}
+Let \(k\to\infty\), and let \(q,u_1,\ldots,u_d\) be sequences of
+positive rational \(\{2,3\}\)-units, with \(d\ge1\) fixed.  Suppose
+that, for a fixed \(B>0\),
+\[
+ H(q),H(u_i)\le2^{Bk},\qquad u_i/q\longrightarrow0 .
+\]
+For fixed rational coefficients \(a_i\), put \(Q=q+\sum_i a_i u_i\).
+Then \(Q\ne0\) eventually and
+\begin{equation}
+ \limsup_k\frac{v_2(Q)-v_2(q)}k\le0.
+ \label{p173run:valuation}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Real domination gives \(Q/q\to1\).  Suppose an infinite restriction
+has \(v_2(Q)-v_2(q)\ge\epsilon k\) for some \(\epsilon>0\).
+Among all further infinite restrictions and sublists spanning the
+\(u_i\) as sequences over the constant field \(\mathbb Q\), choose
+one of minimum size, denoted \(z_1,\ldots,z_s\).
+The original nonzero list spans itself, so \(s\ge1\).
+Every spanning expression has fixed rational coefficients and holds
+eventually; pointwise rational expressibility is not this condition.
+If the selected sublist became dependent on a later infinite
+restriction, elimination and substitution would give a smaller
+spanning sublist.  Thus it stays independent on every such restriction.
+Since \(z_j/q\to0\), the enlarged list \(q,z_1,\ldots,z_s\) also
+stays independent: a relation involving \(q\) contradicts real
+domination, and one without it contradicts the minimal choice.
+
+Write \(Q=q+\sum_jb_jz_j\) with fixed rational \(b_j\).
+Use the vector \((q,z_1,\ldots,z_s)\), coordinate forms at
+\(S=\{\infty,2,3\}\), and replace only the first form at \(2\) by
+\(X_0+\sum_jb_jX_j\).  The forms are independent and the dimension
+is at least two.  The original norm product is one because the
+coordinates are \(S\)-units.  The new product is
+\[
+ |Q/q|_2\le2^{-\epsilon k}.
+\]
+The projective height is at most \(2^{(s+1)Bk}\).
+The rational Subspace Theorem
+\cite[Theorem~2.3\(^{\prime}\)]{bilu2008}, with exponent
+\(\epsilon/((s+1)B)\), puts the vectors in finitely many proper
+rational subspaces.  One supplies a fixed nonzero relation on an
+infinite restriction, contradicting the established independence.
+\end{proof}
+
+\begin{lemma}[Odd-run compression of the inverse offset]
+\label{p173run:compression}
+For a binary word \(W\) of length \(t\), write
+\[
+ e(s)=\sum_{0\le i<s}W_i,\qquad M_s=2^s3^{-e(s)}.
+\]
+If the runs of ones occupy the index intervals \([a_j,b_j)\), then
+\begin{equation}
+ g(W)=\sum_j(M_{b_j}-M_{a_j}),\qquad
+ M_s\le2^t,\quad H(M_s)\le3^t\quad(0\le s\le t).
+ \label{p173run:offset}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+An odd run of length \(a\) has inverse map
+\((2/3)^a(z+1)-1\).  Its offset, multiplied by the preceding prefix
+slope, is \(M_{b_j}-M_{a_j}\).  Even steps contribute no offset.
+Summing proves the identity.  The bounds follow directly from
+\(0\le e(s)\le s\le t\), since the numerator and denominator of
+\(M_s\) are the coprime integers \(2^s\) and \(3^{e(s)}\).
+\end{proof}
+
+Let \(R_r(t)\) be the number of runs of ones in the first \(t\) actual
+shortcut parity bits starting at
+\[
+ H_r=\frac{3^{L_r+2}+c_r}{64},\qquad
+ L_r=2\cdot3^r+1,\qquad
+ c_r=
+ \begin{cases}
+  13,&r\text{ even},\\
+  29,&r\text{ odd}.
+ \end{cases}
+\]
+A run cut off by the right end of the prefix is counted.
+
+\begin{theorem}[Unbounded odd-run count on every linear horizon]
+\label{p173run:theorem}
+For every fixed \(\alpha>0\),
+\begin{equation}
+ R_r(\lfloor\alpha L_r\rfloor)\longrightarrow\infty
+ \qquad(r\to\infty).
+ \label{p173run:divergence}
+\end{equation}
+Equivalently, for each fixed integer \(R\ge0\), the first prefix length
+containing \(R+1\) odd runs is \(o(L_r)\).  The individual run lengths
+may depend arbitrarily on \(r\).  No descent or convergence hypothesis
+is imposed.
+\end{theorem}
+
+\begin{proof}
+If the assertion fails, fix an integer \(R\) bounding the run count
+on an infinite sequence of indices.  Choose
+\(0<\beta<\min(\alpha,\log_2 3)\) and put
+\(t=\lfloor\beta L_r\rfloor\).  This shorter actual prefix still has
+at most \(R\) odd runs.  On an infinite restriction fix \(c_r\) and
+the number of runs.
+
+Put \(q=3^{L_r+2}\).  Lemma~\ref{p173run:compression} expresses
+\(g(W)\) using at most \(2R\) positive unit sequences with fixed
+coefficients \(1,-1\).  Include the constant unit \(1\).
+Every boundary unit satisfies
+\[
+ \frac{M_s}{q}\le\frac{2^{\beta L_r}}{3^{L_r+2}}\longrightarrow0,
+ \qquad H(M_s)\le3^{\beta L_r}.
+\]
+Thus Lemma~\ref{p173run:unit-sum} applies, at scale \(k=L_r\), to
+\(Q=q+c_r-64g(W)\).  The use of the constant unit ensures a
+nonempty small-unit list even when there are no odd runs.
+
+The exact inverse identity for the actual integer endpoint is
+\[
+ H_r=g(W)+M_tx_t,\qquad
+ Q=64M_tx_t,\qquad x_t=C^t(H_r)\in\mathbb Z_{>0}.
+\]
+Therefore
+\[
+ v_2(Q)\ge t+6,\qquad v_2(q)=0.
+\]
+The normalized valuation has lower limit at least \(\beta>0\),
+contradicting \eqref{p173run:valuation}.  This proves
+\eqref{p173run:divergence}.  If \(T_R(r)\) is the first prefix
+length containing \(R+1\) odd runs, then
+\(T_R(r)\le\lfloor\alpha L_r\rfloor\) eventually for every fixed
+\(\alpha>0\), proving the equivalent formulation.
+\end{proof}
+
+The special recurrence for \(L_r\) is not needed in this proof.
+It suffices that \(L\to\infty\), that \(c\) takes finitely many fixed
+values, and that \((3^{L+2}+c)/64\) is a positive integer.  The theorem
+therefore records a property of these short unit expressions, with
+the residual family as the application.
+
+\begin{corollary}[Sparse inverse-offset exclusion]
+\label{p173run:sparse-offset}
+Fix \(0<\varepsilon\le C\), \(B>0\), an integer \(d\ge0\), and
+rational coefficients \(a_1,\ldots,a_d\).
+There is no infinite family of actual prefixes \(W_r\) at \(H_r\),
+of lengths \(\varepsilon L_r\le t_r\le CL_r\), with
+\[
+ g(W_r)=\sum_{\nu=1}^d a_\nu U_{\nu,r},\qquad
+ H(U_{\nu,r})\le2^{BL_r},\qquad
+ \frac{U_{\nu,r}}{3^{L_r+2}}\longrightarrow0,
+\]
+where the \(U_{\nu,r}\) are positive rational
+\(\{2,3\}\)-unit sequences.
+\end{corollary}
+
+\begin{proof}
+Fix \(c_r\) on an infinite restriction and include the constant unit
+\(1\).  Lemma~\ref{p173run:unit-sum}, with scale \(L_r\), applies
+to \(3^{L_r+2}+c_r-64g(W_r)\).  The exact endpoint identity gives
+valuation at least \(t_r+6\ge\varepsilon L_r+6\), contradicting
+\eqref{p173run:valuation}.
+\end{proof}
+
+The coefficient list may also range over a fixed finite set, by
+restriction.  This criterion includes formulas whose words have many
+odd runs.  For a fixed nonempty word \(V\), with inverse slope
+\(\lambda\ne1\), the identity
+\[
+ g(V^m)=\frac{g(V)}{1-\lambda}(1-\lambda^m)
+\]
+uses only two unit terms.  Truncation at a whole copy to a sufficiently
+short linear horizon therefore recovers sublinear initial agreement with every
+fixed periodic word, even when its repeated copies have unboundedly
+many odd runs.  The existing Yu estimates give quantitative versions
+of this periodic special case.  The real smallness and height
+hypotheses above remain necessary obligations for any proposed
+general unit representation.
+
+\paragraph{Relation to the original descent target.}
+For a fixed \(\eta>0\), avoidance of \(H_r^\eta\) through a time
+\(t=O(L_r)\) gives the alternative slope estimate
+\[
+ M_s\le H_r^{1-\eta}
+       \exp\!\left(\frac{s}{3H_r^\eta}\right).
+\]
+It follows by multiplying the actual branch identities.  This also
+makes every boundary unit \(o(q)\), including on longer fixed linear
+horizons.  The same proof then applies directly to bounded-run
+no-drop prefixes; the unconditional theorem already excludes them
+by truncation.
+
+To compare with \(N_r=2^{L_r}-1\), put \(\kappa=\log_3 2\).
+Since \(27<32\), one has \(\kappa>3/5\), and for \(L_r\ge7\),
+\[
+ H_r<\frac{3^{L_r+2}}{32},\qquad
+ H_r^\kappa<2^{L_r+2-5\kappa}
+            <2^{L_r-1}<N_r.
+\]
+Avoidance of the original \(N_r\) thus implies the no-drop condition
+with \(\eta=\kappa\).
+
+\paragraph{What this proof does not give.}
+For each fixed run bound, this proof's exceptional index is qualitative.
+The companion Yu consequence supplies effective run-count information,
+but neither argument estimates the required proportion of odd bits.
+For example, \((1^m0)^m\) has
+unboundedly many odd runs and odd density tending to one.  This
+illustrates why \eqref{p173run:divergence} alone does not imply the
+\(4L_r\) balance target; those words are not claimed to be residual
+prefixes.
+
+Taking individual shortcut steps keeps the possible offsets in a
+fixed finite list, but their fixed-index times have normalized
+valuation tending to zero.  Macroscopic blocks restore positive
+normalized valuations; their natural unit sums have a term count
+controlled by the number of odd runs, which the theorem now proves
+unbounded.  A further argument must control the actual ordered word
+or supply another fixed-dimensional arithmetic description under the
+no-crossing assumption.  The short formula for the starting value
+does not itself supply such a description.
+
+\source{research_directions/structured-parity-approximation/paper173/short_units/NEXT_INTERFACE.md}

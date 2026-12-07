@@ -1,0 +1,407 @@
+\subsection{Finite periodic excursions and the real-size bridge}
+\label{p173geo:section}
+
+This subsection verifies the finite-word and real-estimate interface
+used in Sections~3--4 of Paper~173/v1.  The subsequent arithmetic
+argument is separate.  In particular, none of the lemmas below assumes
+the finite-descent theorem that the paper seeks to prove.  The finite
+graph argument is repeated below so that the proof is self-contained
+at that interface.  The accompanying
+\texttt{FACTOR\_GRAPH\_INTERFACE.md} also supplies exact reconstruction
+and finite controls with the same terminal-vertex convention.
+
+\paragraph{The sequence to be contradicted.}
+Fix \(A>0\), \(0<\eta\le1\), and \(b\ge0\).  Suppose that there
+are signed rational starts \(x=x^{(i)}\), of reduced odd denominator
+\(d\), with
+\[
+ X=|x|\longrightarrow\infty,\qquad d\le X^b,
+ \qquad n=\lfloor\log_2X\rfloor,
+ \qquad T=K_i n,\quad K_i\longrightarrow\infty,
+\]
+such that their actual parity words \(w=w_x(T)\) satisfy
+\begin{equation}
+ |x_t|\ge X^\eta\quad(0\le t\le T),
+ \qquad p_w(n)\le An.
+ \label{p173geo:counterexamples}
+\end{equation}
+Here and below finite factors must be wholly contained in \(w\).
+Failure of the finite-descent theorem for these fixed parameters would
+produce such a sequence: for each prescribed \(K_i\), choose a
+counterexample beyond an independently increasing magnitude threshold.
+
+To obtain the graph order, let \(R(j)\) count branching vertices and
+\(D(j)\) vertices with no outgoing edge in the order-\(j\) factor
+graph.  Only the terminal factor can have no outgoing edge.  Counting
+edges by their sources gives
+\[
+ R(j)=p_w(j+1)-p_w(j)+D(j),\qquad D(j)\le1 .
+\]
+Moreover \(p_w(j)\le p_w(n)+n-j\) for \(j\le n\): every factor
+with a sufficiently early occurrence extends to an \(n\)-factor,
+and at most \(n-j\) terminal starting positions remain.
+Put \(m=\lfloor n/2\rfloor\).  Summing the branching identity over
+\(\lceil n/2\rceil\le j<n\) gives
+\[
+ \sum_jR(j)\le p_w(n)-1+m .
+\]
+Since \(n/m\le3\), some summand is at most \(3A+1\).
+For that order \(k\), \(n\le2k\) and the finite-boundary inequality
+gives \(p_w(k)\le An+n-k\le(2A+1)k\).
+We have therefore supplied an order
+\(\lceil n/2\rceil\le k<n\) for which
+\[
+ R(k)\le3A+1,\qquad P:=p_w(k)\le(2A+1)k.
+\]
+Mark every branching vertex and the terminal \(k\)-factor.  After
+extraction the number of marks is a fixed \(B\), with
+\(1\le B\le3A+2\).  The initial path has at most \(P-B\) edges;
+each arc between consecutive marked visits has at most \(P-B+1\)
+edges; and there are at most \(2B\) arc types.  Repeating an unmarked
+vertex before the next mark would trap the observed walk in a
+deterministic unmarked cycle, which cannot reach its terminal mark.
+This is why the terminal mark is required even when it has outgoing
+edges.
+
+Stabilize the finite incidence pattern, and take limits of every arc
+length divided by \(k\).  Arcs with positive limit are called long;
+their lengths lie in \([ak,L_*k]\) eventually, for some fixed
+\(a>0\) if any long arc exists.  One may choose the upper constant
+\(L_*\) in terms of \(A\).  All other arcs are short.  Let
+\(\ell\) be their maximum length, or \(1\) if there are none.
+Then \(\ell=o(k)\).  We work at sufficiently large scales that
+\begin{equation}
+ k\ge(3B+1)\ell.
+ \label{p173geo:separation}
+\end{equation}
+The lower constant \(a\) may depend on the retained sequence.  No
+uniform positive lower bound in terms of \(A\) is needed.
+
+\begin{lemma}[Periodic agreement at the actual phase]
+\label{p173geo:phase}
+Two bi-infinite periodic words, of periods \(p\) and \(q\), which
+agree at the same absolute positions on an interval of length at least
+\(p+q\), agree everywhere.
+\end{lemma}
+\begin{proof}
+Translate the interval to start at zero, and call the two words \(u,v\).
+For \(0\le i<p\), all four terms below occur in the agreement
+interval, so
+\[
+ u_i=v_i=v_{i+q}=u_{i+q}.
+\]
+By \(p\)-periodicity this makes \(u\) also \(q\)-periodic at every
+integer position.  The two \(q\)-periodic words agree on a full block
+of length \(q\), and therefore agree everywhere.
+\end{proof}
+
+This is the weaker overlap bound needed here.  The classical
+Fine--Wilf theorem replaces \(p+q\) by
+\(p+q-\gcd(p,q)\) \cite{finewilf1965}.  The proof above avoids any
+need to import that sharper result, and keeps track of the phases
+rather than identifying words only up to rotation.
+
+\begin{lemma}[One periodic extension for a short excursion]
+\label{p173geo:excursion}
+Consider consecutive short arcs, starting and ending at marked visits.
+Either the excursion has at most \(B-1\) arcs and no repeated mark,
+or it has a prefix of at most \(B-1\) arcs followed by an interval
+matching one periodic word of period at most \(B\ell\).  The matching
+periodic extension continues at least
+\(k-(B-1)\ell\) bits beyond the excursion's final marked visit.
+At each scale there are boundedly many possible entry phases, in terms of \(B\),
+and at most one periodic exit phase at each mark.
+\end{lemma}
+\begin{proof}
+Write the marked visits in their order of occurrence.  If a mark
+repeats, select the earliest second occurrence and its earlier
+occurrence.  The prefix before the earlier visit uses at most
+\(B-1\) arcs, and the closed path between the two visits is simple
+up to its return and uses at most \(B\) arcs.  If the two visits
+begin at positions \(r<r'\), their equal \(k\)-factors imply that
+the word on \([r,r'+k)\) has period \(p=r'-r\le B\ell\).
+Indeed, equality of the factors gives every comparison at distance
+\(p\) required inside that interval.  Since \(k\ge p\), this
+finite interval agrees with the bi-infinite periodic repetition of
+its first \(p\) bits, placed at the actual position \(r\).
+
+If there are more than \(B\) arcs, choose a repeated mark in every
+sliding window of \(B+1\) marked visits, using the selected earliest
+repeat in the first window.  Starts of repeats in consecutive windows
+are separated by at most \((B+1)\ell\).  Each associated periodic
+interval has length at least \(k\), so consecutive intervals
+overlap for at least
+\[
+ k-(B+1)\ell\ge2B\ell
+\]
+positions.  Each of their two periods is at most \(B\ell\), and
+Lemma~\ref{p173geo:phase} identifies their periodic extensions at
+the absolute positions in question.  The overlapping intervals thus
+give one extension along the entire excursion after its initial
+simple prefix.
+
+In the last window, the second member of the repeat is at most
+\(B-1\) arcs before the last visit.  Its \(k\)-factor therefore
+extends the match at least \(k-(B-1)\ell\) bits past that visit.
+If the whole excursion has at most \(B\) arcs and has a repeat,
+the first repeat gives the same estimate directly.  These future
+bits are present even at the last visit of the graph walk, which is
+at time \(T-k\), not at time \(T\).
+
+An entry phase is specified by a simple closed short path of at most
+\(B\) arcs and its initial mark.  There are only boundedly many
+such specifications in a graph with at most \(2B\) labelled arcs.
+For example, \(B\sum_{j=1}^{B}(2B)^j\) is a safe upper bound.
+If two excursions end at the same mark, their candidate exit phases
+both match the first \(k-(B-1)\ell\ge2B\ell\) bits of the same
+marked factor.  Lemma~\ref{p173geo:phase} makes those exit phases
+identical.  This proves the last assertion.
+\end{proof}
+
+\begin{lemma}[Rational anchors and an affine group identity]
+\label{p173geo:anchors}
+For a nonempty period word \(W\), of length \(s\) and with \(e\)
+ones, write
+\[
+ I_W(z)=g(W)+\lambda(W)z,
+ \qquad \lambda(W)=2^s3^{-e}.
+\]
+Its periodic phase has the rational anchor
+\begin{equation}
+ Q(W)=\frac{3^e g(W)}{3^e-2^s}.
+ \label{p173geo:anchor-formula}
+\end{equation}
+The reduced denominator of this anchor is coprime to \(6\), and
+its ordinary height is at most \(6^s\).  In particular every short
+excursion anchor has logarithmic height \(O_B(\ell+1)\).
+
+Let a group consist of one long arc and the following short excursion.
+Write its word as \(UV\), where \(U\) contains the long arc and
+the simple prefix from Lemma~\ref{p173geo:excursion}, while \(V\)
+is the remaining periodic interval.  If \(Q_{\rm in},Q_{\rm out}\)
+are its entry and exit anchors, then
+\begin{equation}
+ I_{UV}(z)=R+\lambda(UV)(z-Q_{\rm out}),
+ \qquad R=g(U)+\lambda(U)Q_{\rm in}.
+ \label{p173geo:group-identity}
+\end{equation}
+For an empty \(V\), use \(Q_{\rm in}=Q_{\rm out}=0\).
+At each scale all groups use a single list of boundedly many pairs
+\((R,Q_{\rm out})\), of logarithmic height \(O_A(k)\).
+The size of this list is independent of how many groups are traversed.
+\end{lemma}
+\begin{proof}
+If the odd positions are \(i_0<\cdots<i_{e-1}\), then
+\[
+ 3^e g(W)=-\sum_{j=0}^{e-1}2^{i_j}3^{e-j-1}
+\]
+is an integer.  For \(e\ge1\), the nonzero integer
+\(3^e-2^s\) is odd and not divisible by \(3\).  For \(e=0\),
+the anchor is zero, of reduced denominator one.  The displayed
+numerator and denominator are bounded in magnitude by \(6^s\),
+which proves the height claim.  Since \(Q(W)\in\mathbb Z_2\)
+and \(I_W(Q(W))=Q(W)\), the inverse branches impose \(W\) and
+return to the same state.  Thus its actual parity is the required
+periodic phase; the anchor may be positive, zero, or negative.
+
+For the actual phases of \(V\), parity coding gives
+\(I_V(Q_{\rm out})=Q_{\rm in}\).  Substitute this identity in
+\(I_U(I_V(z))\) to obtain \eqref{p173geo:group-identity}.
+Moreover \(|U|\le L_*k+(B-1)\ell\).  The finite list of long
+arc labels, simple short prefixes, entry phases, and exit marks
+therefore bounds the number of pairs solely in terms of \(B\).
+The inverse coefficients have logarithmic height \(O(|U|+1)\);
+the anchor bounds then give the asserted heights.  This construction
+uses the full dictionary of possible pairs before any cutoff on the
+number of actual groups is chosen.
+\end{proof}
+
+\begin{lemma}[Finite duration bound and existence of every fixed group]
+\label{p173geo:duration}
+Let \(h_k\) be an upper bound for the logarithmic heights of all
+phase anchors, with \(h_k=O_B(\ell+1)=o(k)\).  At sufficiently
+large scales, any match of length \(L\) with a phase anchor,
+starting at time \(t\) and lying inside the supplied window,
+satisfies
+\begin{equation}
+ L\le (b+1)\log_2X+t\log_2(3/2)+h_k+2.
+ \label{p173geo:duration-bound}
+\end{equation}
+The initial block \(W_*\), ending at the first long arc, has
+length \(t_0=O(k)\).  For every fixed \(j\), the \(j\)-th group
+eventually exists, is complete inside the graph walk, and has endpoint
+\(t_{j+1}=O_j(k)\).  All group lengths are at least \(ak\).
+\end{lemma}
+\begin{proof}
+Both shortcut branches give
+\begin{equation}
+ |x_t|+1\le(3/2)^t(X+1).
+ \label{p173geo:growth}
+\end{equation}
+At large scales \(2^{h_k}<X^\eta\), since \(\log_2X\ge k\).
+Thus a phase anchor \(Q\), of reduced denominator \(d'\), cannot
+equal \(x_t\).  Using the fixed denominator \(d\) for all actual
+states, the parity cylinder gives a nonzero integer
+\(dd'(x_t-Q)\) divisible by \(2^L\).  Consequently
+\[
+ 2^L\le dd'(|x_t|+|Q|)
+       \le 2^{h_k+2}X^{b+1}(3/2)^t.
+\]
+Here \(|Q|<|x_t|\), \(d'\le2^{h_k}\), and \(X+1\le2X\).
+Taking logarithms proves \eqref{p173geo:duration-bound}.  This is
+valid for any start time in the window; the \(O(k)\) consequence
+uses \(t=O(k)\).
+
+The initial path to a mark and the following simple prefix take
+\(O_A(k)\) steps.  Their possible periodic continuation also takes
+\(O_{A,b}(k)\) steps by \eqref{p173geo:duration-bound}, because
+\(\log_2X<2k+1\).  This proves \(t_0=O(k)\).  If no long arc
+existed, the initial block would end at \(T-k\), contradicting
+\((T-k)/k\to\infty\).  Thus long arcs do exist eventually.
+
+Suppose inductively that \(t_j=O_j(k)\) starts a long arc.  The
+long arc and simple short prefix end at
+\(u=t_j+O_A(k)\).  Apply \eqref{p173geo:duration-bound} to the
+remaining periodic part.  With \(\alpha=\log_2 3\), this gives
+the useful recurrence
+\[
+ t_{j+1}\le\alpha t_j+O_{A,b}(k).
+\]
+It yields \(t_{j+1}=O_{j+1}(k)\).  If this endpoint were terminal
+on infinitely many scales, then \(t_{j+1}=T-k\) there, again
+contradicting \((T-k)/k\to\infty\).  It therefore begins the next
+long arc eventually.  The argument applies to each fixed index;
+it makes no claim uniform in an index \(j=j(k)\) tending to infinity.
+Every group contains a long arc, so its length is at least \(ak\).
+\end{proof}
+
+\begin{proposition}[A common denominator, a strict real gap, and a telescope]
+\label{p173geo:bridge}
+After extraction let
+\(\theta=\lim k^{-1}\log_2X\in[1,2]\).  Put
+\[
+ m(t)=2^t3^{-e(t)},\qquad M_j=m(t_j),
+\]
+where \(e(t)\) counts the actual odd steps before time \(t\).
+There is a positive odd integer \(\delta_k\), independent of a
+later group cutoff, and one finite list of coordinates
+\[
+ Y_0=\delta_k(x-g(W_*)),\qquad
+ Y_R=\delta_kR,\qquad Y_Q=\delta_kQ_{\rm out},
+\]
+such that all coordinates lie in \(\mathbb Z[1/3]\), with
+\(\log_2H(Y_i)\le C_0k\) for one fixed \(C_0\).  For some
+\(0\le\Delta\le b\theta\), they satisfy
+\begin{align}
+ \lim_k k^{-1}\log_2|Y_0|&=\Delta+\theta,
+ \label{p173geo:leading-rate}\\
+ \limsup_k k^{-1}\log_2|M_jY_{R_j}|,
+ \quad\limsup_k k^{-1}\log_2|M_{j+1}Y_{Q_j}|
+ &\le\Delta+(1-\eta)\theta
+ \quad\text{for each fixed }j.
+ \label{p173geo:other-rates}
+\end{align}
+The convention is \(\log_2 0=-\infty\).  For every fixed integer
+\(J\ge1\), at all sufficiently large scales the exact identity is
+\begin{equation}
+ Y_0-\sum_{j<J}M_jY_{R_j}
+       +\sum_{j<J}M_{j+1}Y_{Q_j}
+       =\delta_kM_Jx_{t_J}.
+ \label{p173geo:telescope}
+\end{equation}
+In particular the \(2\)-adic valuation of this remainder is at least
+\(t_J\), and consecutive slopes satisfy
+\(v_2(M_{j+1})-v_2(M_j)\ge ak\).
+For integer starts, \(\Delta=0\) and \(\delta_k\) is coprime to
+\(6\).
+\end{proposition}
+\begin{proof}
+The exact stepwise product, using nonzero actual states, is
+\begin{equation}
+ m(t)=\frac{X}{|x_t|}
+       \prod_{\substack{0\le s<t\\w_s=1}}
+             \left|1+\frac1{3x_s}\right|
+ \le X^{1-\eta}\exp\left(\frac{t}{3X^\eta}\right).
+ \label{p173geo:slope}
+\end{equation}
+For any actual interval word \(W\), starting at time \(t\), the
+inverse-offset formula also gives
+\begin{equation}
+ m(t)g(W)=-\frac13
+       \sum_{\substack{t\le s<t+|W|\\w_s=1}}m(s).
+ \label{p173geo:weighted-offset}
+\end{equation}
+Thus, at every fixed \(O(k)\) time, the slopes have real rate at
+most \((1-\eta)\theta\).  Equation
+\eqref{p173geo:weighted-offset} and \(t_0=O(k)\) give
+\[
+ |g(W_*)|\le\frac{t_0}{3}X^{1-\eta}
+              \exp\left(\frac{t_0}{3X^\eta}\right)=o(X).
+\]
+This handles signed starts as well as positive ones.  For a positive
+start there is also the exact inequality \(x-g(W_*)\ge X\), since
+all inverse offsets are nonpositive.
+
+Choose \(\delta_k\) to be \(d\) times the product of the reduced
+positive denominators of the bounded list of all entry and exit
+anchors.  By Lemma~\ref{p173geo:anchors}, those anchor denominators
+are coprime to \(6\), and
+\[
+ \log_2\delta_k=\log_2d+O_B(\ell+1)
+               =\log_2d+o(k).
+\]
+Take a subsequence on which \(k^{-1}\log_2\delta_k\) converges to
+\(\Delta\).  Then \(0\le\Delta\le b\theta\); if \(d=1\),
+then \(\Delta=0\).  Clearing \(d\) and all anchor denominators
+leaves only powers of \(3\) in the inverse coefficients.  Hence
+all coordinates are in \(\mathbb Z[1/3]\), a strengthening of
+membership in the usual \(\{\infty,2,3\}\)-integer ring.
+
+The heights of \(x\), \(\delta_k\), \(g(W_*)\), and the full
+pair dictionary are all \(2^{O(k)}\).  Rational height inequalities
+therefore give one \(C_0\) for the entire finite coordinate list.
+Crucially, this choice uses only the initial-duration estimate and
+the full dictionary, not the number \(J\) of groups subsequently
+retained.  The preceding \(o(X)\) bound proves
+\eqref{p173geo:leading-rate}.
+
+For a group starting at \(t_j\), both its anchors have magnitude
+at most \(2^{h_k}\).  Equations
+\eqref{p173geo:group-identity}--\eqref{p173geo:weighted-offset}
+give the explicit bounds
+\[
+ |M_jR_j|\le
+  \bigl(|U_j|/3+2^{h_k}\bigr)X^{1-\eta}
+     \exp\left(\frac{t_{j+1}}{3X^\eta}\right),
+ \qquad
+ |M_{j+1}Q_j|\le
+  2^{h_k}X^{1-\eta}
+     \exp\left(\frac{t_{j+1}}{3X^\eta}\right).
+\]
+For fixed \(j\), \(t_{j+1}=O_j(k)\), \(|U_j|=O_A(k)\),
+and \(h_k=o(k)\).  Multiplication by the common \(\delta_k\)
+therefore gives \eqref{p173geo:other-rates}.  The guaranteed gap from
+\eqref{p173geo:leading-rate} is \(\eta\theta>0\).
+
+Finally the initial block gives
+\(x-g(W_*)=M_0x_{t_0}\).  The affine identity for group \(j\)
+gives
+\[
+ M_jx_{t_j}=M_jR_j-M_{j+1}Q_j+M_{j+1}x_{t_{j+1}}.
+\]
+Multiply by \(\delta_k\) and telescope over \(j=0,\ldots,J-1\)
+to obtain \eqref{p173geo:telescope}.  Since \(\delta_k\) is odd
+and \(x_{t_J}\) has odd denominator,
+\(v_2(\delta_kM_Jx_{t_J})=t_J+v_2(x_{t_J})\ge t_J\).
+The slope increment is the group length, which is at least \(ak\).
+\end{proof}
+
+The order of choices is essential.  Fix \(A,\eta,b\); retain the
+counterexample sequence and its finite graph pattern; construct the
+entire coordinate dictionary and \(C_0\); then fix any number
+\(J\) of groups and pass to sufficiently large scales.  The bridge
+proves existence and the strict real-size separation for every fixed
+\(J\).  The arithmetic argument must supply the contradiction; this
+subsection alone does not establish an effective window length or
+assert that an arbitrary low-complexity formal word is an actual
+large rational orbit segment.

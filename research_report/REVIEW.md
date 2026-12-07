@@ -1,3 +1,65 @@
+# Paper 173 audit and actual-tail continuation
+
+Date: 7 December 2026. Baseline: merged main at
+eae9d9f78382eb7172c7b44b17863ab80697eb20 (PR #8).
+Branch: research/structured-parity-approximation.
+
+## Results and interpretation
+
+The finite local-complexity theorem of rStation paper 173/v1 now has a
+complete ordinary proof reconstruction. It retains all finite-window,
+source-height and denominator conditions, and attributes the result to
+Lyapunov Weaver. Primary or authoritative formulations of the imported
+unit-equation and Subspace Theorems were checked. No gap was found in
+the component and reciprocal reviews. No effective K or X0 and no
+formal verification are claimed.
+
+The main chapter gives the all-length rational complexity consequence,
+the irrationality criterion, direct residual transfer with n+6 prefix
+cost, and the alternative checkpoint exponent. The actual factor-count
+premise remains open. High-bias de Bruijn words prove that an odd-count
+failure alone does not supply this premise.
+
+The established late-repetition estimate has a stronger all-prefix
+odd-run corollary, with an explicit asymptotic coefficient and polynomial
+deadline for any fixed run count. The original Yu statement was reopened
+and its prime-two specialization checked directly. The report already
+had an early-window effective run result; this is a refinement, not its
+first discovery. A separate one-application Subspace-Theorem argument
+supplies the more general sparse inverse-offset exclusion.
+
+An exact-H artificial recurrence and a sequence-field example show why
+coefficient heights cannot replace a fixed arithmetic description.
+The report ends with a precise conditional sparse-compression target.
+Its natural real-size and height bounds are proved under no descent;
+compression to a fixed number of terms is expressly unproved.
+
+## Review and preservation
+
+Independent component and reciprocal reviews checked phase alignment,
+finite horizons, fixed and moving coefficients, rational signs,
+nonvanishing, normalization, and the order of the cutoff choices.
+The component proof_review.json gives the specific obligations.
+The report introduces no new Collatz coverage or all-index balance claim.
+
+Root executed seven exact finite drivers. The controls check meaningful
+algebra and boundary interfaces, with complete ranges in the receipts;
+they do not replace infinite proofs. Every one of the 370 earlier frozen
+research-source hashes and every one of the 406 prior labels is preserved.
+All 117 earlier labeled formal-statement blocks retain their text.
+The historical 11 formal receipts, 188 hashes and 464 audited declarations
+retain their scope; no historical Lean replay was performed.
+
+The source manifest, report_validation.json, and component artifact
+manifest record the final supporting snapshot, build, references, exact
+checks and rendered PDF review. All other research directions remain
+independent of this continuation. The common exposition is already
+merged; this report continuation is the next suggested PR to review.
+
+---
+
+# Earlier review records
+
 # Global expository revision and literature review
 
 Date: 7 December 2026. Baseline: merged main at

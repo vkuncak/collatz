@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "scope": "Finite algebraic interface controls only; not a verification of the Subspace Theorem, infinite subsequence arguments, or paper173's full theorem.",
+  "laurent_presentations": 18,
+  "shifted_row_evaluations": 501,
+  "full_matrix_determinants": 9,
+  "s_integer_normalizations": 256,
+  "failure_controls": {
+    "unstabilized_support_has_infinite_zero_subsequence": "explicit formula; finite controls k=1..24",
+    "nonpersistent_independence": "two parity cases with determinant1",
+    "nonunit_cancellation": "(2^k+1)-2^k=1; fixed-S violation on k=2 mod4",
+    "interior_pivot_determinant": 0,
+    "greatest_pivot_determinant": 1,
+    "postcutoff_clearer_cancels_saving": "32 finite controls",
+    "unrestricted_rational_normalization_factor": "1/5"
+  },
+  "source": "https://rstation.ai/problems/collatz/papers/173/v1",
+  "hashes": {
+    "SUBSPACE_AUDIT.md": "1ec3f3c931757b97ae235b402425090c83b148175a04fb5104dc0df383fdc4d1",
+    "paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928",
+    "verify_subspace.py": "0afa66ff4abfef20c00e3d54f52adce7cfc2df7ef54910d3e187f9bb698d5f7d"
+  }
+}

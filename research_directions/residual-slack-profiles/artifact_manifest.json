@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "component": "residual-slack-profiles",
+  "scope": "Integrity of reviewed sources and exact finite receipts; hashes are not mathematical proofs.",
+  "files_sha256": {
+    "README.md": "ff3ed90bf94b6e1c4330122343e12864b762b62e84f637b03aeac984bcde4cc8",
+    "REVIEW_PARAMETER_CYLINDERS.md": "781403acbb3e0b61d72c278b10c3174c8f48b34cf7763ab127bbba1a63e0d222",
+    "SLACK_OCCUPATION_AND_CARRY.md": "154888a4e5cb53a0dcf2954f7587549341b4c769e0d6a106ebed497a1d31400b",
+    "parameter_witness_review_receipt.json": "f03d6770e9493b3a0ee35d8b03783cee32634e18139f7101c440fe68f830797e",
+    "review_parameter_witnesses.py": "32617af196c6c3e6ccd1fd1c63c0f3e099c37ec4478ad1a871eb189779ede360",
+    "slack_profiles.tex": "12bfccc486b7bee75da30ec60815abcf4ac77cbc194246a01fd839190bf2e2a4",
+    "slack_profiles_receipt.json": "3ca5919e87bb7fe79a7641930c50ff8f5c1e50614b7c6299163c9c799690276b",
+    "verify_slack_profiles.py": "4cb56531270624fa48ae64f1999a25612391744dadae476edc03c484a190d297"
+  }
+}

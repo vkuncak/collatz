@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "scope": "Exact finite controls for composition prefix counts, offset reversal, source-resonance algebra and rational constant comparisons. Uniform convergence and non-atomicity have written proofs; no actual residual descent is claimed.",
+  "proof_sha256": "b42b309dbd50c3956d7ce8f13d175d0b54a68d0b6065433c11aaf80a8e7703c5",
+  "prefix_and_reversal": {
+    "composition_counts": 45,
+    "prefix_count_identities": 2595,
+    "offset_reversal_identities": 15516
+  },
+  "residual_resonance": {
+    "exact_phase_equalities": 120,
+    "cases": [
+      {
+        "r": 1,
+        "L": 7,
+        "m": 14,
+        "s": 28,
+        "conductor_exponent": 23,
+        "initial_even_length": 2,
+        "phase_controls": 20
+      },
+      {
+        "r": 2,
+        "L": 19,
+        "m": 40,
+        "s": 76,
+        "conductor_exponent": 61,
+        "initial_even_length": 0,
+        "phase_controls": 20
+      },
+      {
+        "r": 3,
+        "L": 55,
+        "m": 116,
+        "s": 220,
+        "conductor_exponent": 173,
+        "initial_even_length": 0,
+        "phase_controls": 20
+      },
+      {
+        "r": 4,
+        "L": 163,
+        "m": 346,
+        "s": 652,
+        "conductor_exponent": 511,
+        "initial_even_length": 1,
+        "phase_controls": 20
+      },
+      {
+        "r": 5,
+        "L": 487,
+        "m": 1034,
+        "s": 1948,
+        "conductor_exponent": 1523,
+        "initial_even_length": 1,
+        "phase_controls": 20
+      },
+      {
+        "r": 6,
+        "L": 1459,
+        "m": 3100,
+        "s": 5836,
+        "conductor_exponent": 4561,
+        "initial_even_length": 0,
+        "phase_controls": 20
+      }
+    ]
+  },
+  "constants": {
+    "source_scale_comparisons": "2^32 < 3^21 < 3^25",
+    "half_moment_ratio_majorant_for_mu_at_least_32_over_17": "595/596",
+    "first_moment_boundary": "R_2(1)=1; R_mu(1)<1 iff mu>2"
+  }
+}

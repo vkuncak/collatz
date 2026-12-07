@@ -9,8 +9,8 @@ The LaTeX entry point is [main.tex](main.tex); chapter sources are in
 in [references.bib](references.bib).
 
 This continuation includes merged main at
-04ff984bb6380143308618c1f7c0c38d94954408, after PR #9.
-It is maintained on research/first-passage-offsets.
+e46fe75db528d572a436bb15ef6d7ce01d91e9d9, after PR #10.
+It is maintained on research/source-conditioned-offsets.
 The current supporting research snapshot is recorded in main.tex and
 [source_manifest.json](source_manifest.json).
 
@@ -25,7 +25,7 @@ applications.
 | Constructing smaller-source certificates | Can a finite construction produce an integral source smaller than the original target? | Termination ranks, rational image coverage, selectors and phases, rational-center families, height and approximation background, inverse arithmetic. |
 | Controlling actual parity | What forces the specified residual trajectory to descend? | A proof of density-one first descent and its limits, rational target coordinates, the actual checkpoint and parity classifier, balance and cumulative constraints. |
 | Structured words and approximation | Which proposed parity patterns are incompatible with a rational input? | Word complexity, mechanical words, substitutions and formal Padé approximation, the expanding paired-block example, finite disagreement and complexity bounds. |
-| Literature and proof program | What can be reused, and what is still missing? | The rStation comparison and finite local-complexity audit, fixed-total Syracuse offset analysis and its limitations, followed by exact actual-family proof objectives. |
+| Literature and proof program | What can be reused, and what is still missing? | The rStation comparison and finite local-complexity audit, fixed-total and source-conditioned Syracuse offsets, integer-source distributions and their limitations, followed by exact actual-family proof objectives. |
 
 The introduction has a notation table and reading routes. The last main
 section is the proof program. Appendices retain detailed parser catalogs,
@@ -33,7 +33,9 @@ subset density calculations, exact ordinal models, rewriting and ranking
 obstructions, computation and formalization evidence, longer arithmetic
 proofs, the external approximation audit, a short-unit illustration of
 the Subspace Theorem, the full proof reconstruction of paper 173, and
-the uniform tilted-renewal argument for conditioned offsets.
+the uniform tilted-renewal argument for conditioned offsets, and the
+real limiting offset law with its moment, source-discrepancy, and
+integer endpoint-window proofs.
 
 ## Background proved in the exposition
 
@@ -103,7 +105,7 @@ odd runs follow from the existing Yu estimate. These improve the
 run-count statement already present in the report; they do not control
 relative run lengths.
 
-The first-passage branch now proves primitive Fourier decay for the
+The merged first-passage component proves primitive Fourier decay for the
 random Syracuse offset conditioned on a prescribed total valuation,
 uniformly on compact mean intervals above log_2(3). The proof adapts
 Tao's nonnegative renewal estimate and supplies an exact marked-renewal
@@ -115,13 +117,41 @@ The report includes short complete proofs of the bridge and two limits:
 full conditional fine-scale smoothing fails at mean 8/5, and a primitive
 coefficient stays bounded away from zero for means at most 21/20.
 
-Exact integer admissibility is a dyadic congruence on the same ordered
-numerator. At a fixed source and total it selects at most one word;
-its conditioned law is a point mass. These ensemble results therefore
-do not prove actual residual descent. The next task is an arithmetic
-bound on a specific bad event under that source constraint. The existing
-17/32 balance-to-descent implication now has a short uniform product
-proof, without the former large-threshold and small-case split.
+The source-conditioned continuation determines exactly what happens
+when only part of the dyadic source information is retained. The
+remaining valuations form a smaller uniform composition, with an
+explicit offset translation and rational restart. Its adjusted mean
+determines the available Fourier depth. Logarithmically many prescribed
+source bits preserve every original conductor; a linear number can
+still leave a uniform smaller range. An explicit 400-step example shows
+that 300 free valuations do not suffice for cancellation at the original
+full conductor.
+
+An exact modular/real phase identity gives circular interval
+equidistribution of the least positive integer source representatives,
+including an unwrapped conditional version for logarithmic source
+precision. Uniform fractional moments also yield a quantitative real
+limiting law and describe deep resonances specific to the residual
+source. The limiting law is finite almost surely and has no atoms,
+but its mean is infinite at geometric mean two. The report proves
+the needed background facts directly and attributes the surrounding
+random affine recursion theory.
+
+A separate elementary counting argument gives an exponential bound on
+the fraction of assigned representatives that fail endpoint descent,
+including after a sufficiently small linear number of source bits.
+It uses injectivity and the affine threshold, so the Fourier theorem
+is not needed for that conclusion. The source ensemble and comparison
+with each representative's own start remain explicit.
+
+A complete source filter still selects at most one word. The new
+source discrepancy has arbitrary fixed inverse-power decay, but
+its additive count error remains exponentially large on the relevant
+composition ensembles. It therefore does not exclude a specified
+exceptional source. The next task is a bad-event estimate or exact
+arithmetic incompatibility with enough precision to eliminate that
+last word. The 17/32 balance-to-descent implication remains available;
+its actual all-index premise is open.
 
 The alternative structured-word target is to obtain a fixed finite
 arithmetic description from actual parity guards and a no-descent
@@ -160,15 +190,16 @@ branches and their concrete entry points:
 - research/actual-parity-balance
 - research/structured-parity-approximation
 - research/first-passage-offsets
+- research/source-conditioned-offsets
 
-They inherit the common exposition and remain independent of each
-other. Their direction notes state what is established, what is
+They inherit the common exposition. The source-conditioned continuation
+depends on the first-passage component already merged in PR #10; it
+has no unmerged sibling dependency. Their direction notes state what is established, what is
 conditional, and what next result would make progress. The structured
 branch includes the finite factor graph, the completed arithmetic
 audit, actual-run refinements, and the remaining finite-coordinate
-obligation. The first-passage branch starts after merged PR #9 and has
-no dependency on an unmerged sibling continuation. Its component is
-[first-passage-offsets/](../research_directions/first-passage-offsets/README.md).
+obligation. The current component is
+[source-conditioned-offsets/](../research_directions/source-conditioned-offsets/README.md).
 
 ## Build and verify
 
@@ -194,7 +225,13 @@ theorems by sampling. The seven paper 173 component drivers and their
 finite scopes are listed in
 [the paper 173 component](../research_directions/structured-parity-approximation/paper173/README.md).
 The five first-passage checkers are listed in that component's README.
-All 412 research-source hashes frozen before this continuation remain unchanged.
+The three new exact arithmetic drivers are:
+
+    python3 research_directions/source-conditioned-offsets/verify_partial_conditioning.py
+    python3 research_directions/source-conditioned-offsets/verify_real_profile.py
+    python3 research_directions/source-conditioned-offsets/verify_source_equidistribution.py
+
+All 435 research-source hashes frozen before this continuation remain unchanged.
 The historical 11 formal receipts, 188 artifact hashes, and 464 audited
 Lean declarations retain their original scope. No new Lean declaration
 or replay of the historical Lean suite is claimed.
@@ -202,8 +239,8 @@ or replay of the historical Lean suite is claimed.
 ## Provenance and review
 
 All repository source links are pinned to the supporting research
-snapshot. The source manifest preserves the 412 earlier source hashes and adds
-the first-passage component, written proofs, and finite audit records.
+snapshot. The source manifest preserves the 435 earlier source hashes and adds
+the source-conditioned component, written proofs, and finite audit records.
 [REVIEW.md](REVIEW.md) records this revision's review before the
 historical reviews.
 [dependency_review.md](dependency_review.md) explains the allocation

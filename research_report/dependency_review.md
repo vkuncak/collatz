@@ -1,3 +1,37 @@
+# Dependency update: source cylinders and integer representatives
+
+Date: 7 December 2026. Baseline: merged PR #10,
+`e46fe75db528d572a436bb15ef6d7ce01d91e9d9`.
+Branch: `research/source-conditioned-offsets`.
+
+| Result | Dependencies and placement |
+|---|---|
+| Exact partial-source law | Exact valuations of the fixed odd source, censored next valuation, and affine induction; main source-cylinder chapter. |
+| Conditional Fourier depth | Exact smaller-composition law and the merged all-conductor theorem; requires a compact supercritical adjusted mean, with no rare-event normalization loss. |
+| Logarithmic source precision | Exact falling-factorial cylinder mass and erasure of the touched pair factors in the nonnegative damping proof; all original conductors survive. |
+| Ensemble descent | Source injectivity, deterministic offset bound, binomial-mode count and cylinder mass; exponential exceptional fraction without Fourier analysis. |
+| Real fractional moments | Geometric moment generating function and prefix/tail conditioning split; long proof in final appendix. |
+| Integer-source equidistribution | Terminal-oddness CRT identity, every-conductor cancellation, fractional moments and a proved Fejer discrepancy lemma. |
+| Wrapped and unwrapped source laws | Modular inverse translation for general cylinders; logarithmic full-conductor theorem for the unwrapped version. |
+| Quantitative real profile | Finite sampling comparison, logarithmic truncation and moment tail; random affine recursion background attributed, all used properties proved directly. |
+| Residual resonances | Exact source formula, primitive frequencies, real profile and the existing initial constant-run estimate giving v_2(H_r)=O(r). |
+| Integer endpoint windows | Progression Fourier l1 bound and every-conductor estimate; jointly requires integrality, and does not condition on a full source. |
+| Remaining pointwise objective | A source-dependent count bound below one or an exact arithmetic incompatibility; the established additive discrepancy is insufficient. |
+
+The main text ends with the updated proof program. The longer moment,
+convergence, discrepancy and progression arguments are collected in the
+last appendix. Supplementary exact hypergeometric counts and parameter-class
+limits remain in the component notes rather than expanding the main narrative.
+
+The new component depends on merged PR #10 and has no unmerged sibling
+dependency. All 435 earlier frozen sources and the old labeled statements
+are preserved. The source manifests and validation record specify their
+integrity checks. The new ordinary mathematical proofs have assistant
+cross-review and finite exact controls, with no external peer-review,
+formalization or literature-priority claim.
+
+---
+
 # Dependency update: conditioned offsets and first passage
 
 Date: 7 December 2026. Baseline: merged PR #9,

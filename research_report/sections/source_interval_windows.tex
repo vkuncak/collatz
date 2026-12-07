@@ -1,0 +1,118 @@
+% Appendix fragment. Dependencies: passage:all-conductors,
+% sourcecyl:factorization, sourcecyl:translation, sourcecyl:logarithmic.
+
+\subsection{Short modular progressions and integer endpoint windows}
+\label{sourceinterval:subsection}
+
+Bounds for single residues can be strengthened for structured sets
+containing exponentially many residues.  The required structure is a
+short arithmetic progression, including a nonunit step.
+
+\begin{proposition}[Nonconcentration on short modular progressions]
+\label{sourceinterval:progressions}
+Fix $K\subset(\kappa,\infty)$ compact and $\varepsilon\in(0,1)$.
+Let $a$ be uniform on $\mathcal C_{n,s}$ with $s/n\in K$ and
+$1\le k\le n$.  For every progression
+\[
+ I=\{x+dt\bmod3^k:0\le t<\ell\}
+\]
+whose displayed residues are distinct and whose cardinality satisfies
+$\ell\le3^{(1-\varepsilon)k}$, one has
+\begin{equation}
+ \Pr([F_n]_{3^k}\in I)\ll_{A,K,\varepsilon}k^{-A}
+ \qquad(A>0).
+ \label{sourceinterval:bound}
+\end{equation}
+The step $d$ need not be a unit.  The same assertion holds for the
+conditional law on a nonempty source fiber whenever its adjusted
+mean $u/m$ lies in $K$ and $k\le m$.  Under the logarithmic-precision
+hypotheses of Theorem~\ref{sourcecyl:logarithmic}, it holds for every
+$k\le n$, with constants depending also on the logarithmic bound.
+\end{proposition}
+\begin{proof}
+Put $M=3^k$ and use normalized indicator Fourier coefficients
+\[
+ \widehat{1_I}(\xi)=\frac1M\sum_{x\in I}e^{-2\pi i\xi x/M}.
+\]
+They satisfy
+\begin{equation}
+ |\widehat{1_I}(\xi)|\le\frac\ell M,
+ \qquad
+ \sum_{\xi\bmod M}|\widehat{1_I}(\xi)|\le2+\log M.
+ \label{sourceinterval:l1}
+\end{equation}
+For unit step the geometric-series formula bounds the unnormalized
+sum at frequency $\xi$ by
+$\min\{\ell,|\sin(\pi\xi/M)|^{-1}\}$.
+Pairing $\xi$ and $M-\xi$ and using
+$\sin(\pi r/M)\ge2r/M$ gives the harmonic bound in
+\eqref{sourceinterval:l1}.  For arbitrary step put
+$g=\gcd(d,M)$ and $Q=M/g$.  Distinctness gives $\ell\le Q$.
+Each frequency modulo $Q$ occurs $g$ times in the progression sum,
+so its normalized Fourier $\ell^1$ norm equals that of an ordinary
+interval modulo $Q$, which is at most $2+\log Q$.  The singleton
+case $Q=1$ is immediate.
+
+Set $J=\lfloor\varepsilon k/2\rfloor$.
+Exactly $3^J$ characters have conductor at most $3^J$, including
+the trivial character.  Their total contribution to Fourier inversion
+is at most
+\[
+ 3^J\ell/M\le3^{-\varepsilon k/2}.
+\]
+All remaining characters have conductor $3^j$ with
+$j>\varepsilon k/2$.  Corollary~\ref{passage:all-conductors}
+and \eqref{sourceinterval:l1} bound their total contribution by
+\[
+ C_{B,K}(\varepsilon k/2)^{-B}(2+k\log3).
+\]
+Choose $B>A+1$.  For a partial source fiber use the exact law
+$F_n=F_m+\Delta$ and translate $I$; in the logarithmic case apply
+Theorem~\ref{sourcecyl:logarithmic} to the same conductor split.
+\end{proof}
+
+A union of at most $k^D$ such progressions has the same conclusion
+for every fixed $D$, after increasing the decay exponent.  This
+argument uses the small Fourier $\ell^1$ norm of a progression;
+it does not sum an exponential number of atom bounds.
+
+\begin{corollary}[Joint integrality and an endpoint window]
+\label{sourceinterval:endpoints}
+Fix a positive odd integer $z$, and a nonempty partial-source fiber
+with adjusted mean $u/m\in K\subset(\kappa,\infty)$.
+Let $1\le k\le m$ and let $I$ be an interval of $W$ consecutive
+integers with $W\le3^{(1-\varepsilon)k}$.  Then
+\[
+ \Pr\left(\operatorname{Aff}_a(z)\text{ is an integer in }I
+                  \mid E_h(z)\right)
+ \ll_{A,K,\varepsilon}k^{-A}.
+\]
+The same upper bound holds with the stronger requirement that $a$
+is the exact Syracuse word from $z$ and its endpoint belongs to $I$.
+\end{corollary}
+\begin{proof}
+The dyadic endpoint is
+$Y=3^n2^{-s}z+F_n(a)$.  Because $k\le m\le n$, its residue
+modulo $3^k$ is $[F_n]_{3^k}$.  If $Y$ is an integer in $I$,
+this residue lies in the cyclic interval obtained by reducing $I$.
+Proposition~\ref{sourceinterval:progressions} applies.
+Exact Syracuse admissibility is a subset of the event just bounded.
+\end{proof}
+
+The integrality restriction is essential.  For an unrestricted real
+affine endpoint, a real interval gives a possibly much larger interval
+of numerators after multiplication by a dyadic denominator.  Integer
+endpoints instead give a progression with exactly $W$ points; taking
+its real convex hull would discard this useful restriction.
+
+The corresponding deterministic upper bound on the number of words
+in the joint event is
+$C_{A,K,\varepsilon}k^{-A}\binom{s-h}{m-1}$.
+An exclusion for one prescribed source would require this number to
+be strictly below one.  At a compact supercritical adjusted mean,
+the fiber cardinality is exponential in $m$, whereas the present
+estimate has only a fixed polynomial decay order.  The family of
+bounds for every fixed $A$ does not allow $A$ to grow with $m$
+without control of its constants.
+
+\source{research_directions/source-conditioned-offsets/INTERVAL_NONCONCENTRATION.md}

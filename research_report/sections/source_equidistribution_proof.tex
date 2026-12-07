@@ -1,0 +1,46 @@
+% Appendix fragment. An elementary discrepancy estimate used by
+% Theorem sourcecyl:source-equidistribution; no external discrepancy theorem
+% is required.
+
+\subsection{A positive-kernel discrepancy bound}
+
+\begin{lemma}[Elementary Fej\'er bound]
+\label{realsource:fejer}
+Let $\nu$ be any probability measure on $\mathbb R/\mathbb Z$,
+$H\ge3$ an integer, and
+$\delta_H=\max_{1\le|t|\le H}|\widehat\nu(t)|$.  For every
+circular interval $I$,
+\[
+ |\nu(I)-|I||\le\frac5{\sqrt{H+1}}+4H\delta_H.
+\]
+\end{lemma}
+\begin{proof}
+The nonnegative Fej\'er kernel
+\[
+ K_H(x)=\frac1{H+1}
+ \left(\frac{\sin\pi(H+1)x}{\sin\pi x}\right)^2
+ =\sum_{|t|\le H}\left(1-\frac{|t|}{H+1}\right)e^{2\pi itx}
+\]
+has integral one.  Therefore $\nu*K_H$ has a continuous density
+$\rho$ with $\|\rho-1\|_\infty\le2H\delta_H$.
+For circular distance $0<|x|\le1/2$, the inequality
+$|\sin\pi x|\ge2|x|$ gives
+\[
+ K_H(x)\le\frac1{4(H+1)x^2},\qquad
+ \tau:=\int_{|x|>\eta}K_H(x)\,dx
+ \le\frac1{2(H+1)\eta}.
+\]
+Let $I^\eta$ be the circular $\eta$-neighborhood of $I$.
+Every point of $I$ remains in $I^\eta$ after a shift of distance
+at most $\eta$, so positivity and Fubini's theorem give
+\[
+ (1-\tau)\nu(I)\le(\nu*K_H)(I^\eta)
+ \le |I|+2\eta+2H\delta_H.
+\]
+Choose $\eta=(H+1)^{-1/2}$, so $\tau\le\eta/2\le1/4$.
+Rearranging, using $|I|\le1$ and $(1-\tau)^{-1}\le2$, gives
+$\nu(I)-|I|\le5\eta+4H\delta_H$.
+Apply the same inequality to the complementary interval for the
+reverse bound.  Half-open intervals allow this step without any
+assumption that $\nu$ is atomless.
+\end{proof}

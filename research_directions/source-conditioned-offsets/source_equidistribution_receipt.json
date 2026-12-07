@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "scope": {
+    "max_total": 13,
+    "max_length": 6
+  },
+  "checks": {
+    "even_censor_modular_translations": 17296,
+    "exact_sources_and_CRT_phases": 4095,
+    "feasible_odd_count_ranges": 48344,
+    "hypergeometric_count_identities": 126164,
+    "injective_source_maps": 63,
+    "partial_source_fibers": 16299,
+    "wrapped_source_congruences": 47437
+  },
+  "even_censor_examples": [
+    {
+      "word": [
+        2
+      ],
+      "h": 2,
+      "p": 0,
+      "c": 2,
+      "C": -1,
+      "lambda": 5,
+      "modulus": 8
+    },
+    {
+      "word": [
+        3
+      ],
+      "h": 2,
+      "p": 0,
+      "c": 2,
+      "C": -1,
+      "lambda": 5,
+      "modulus": 16
+    },
+    {
+      "word": [
+        1,
+        2
+      ],
+      "h": 3,
+      "p": 1,
+      "c": 2,
+      "C": 1,
+      "lambda": 11,
+      "modulus": 16
+    }
+  ],
+  "limitations": [
+    "Finite exact arithmetic audit only.",
+    "No numerical claim about the asymptotic Fourier or discrepancy decay.",
+    "No conclusion about descent of a prescribed Collatz source."
+  ]
+}

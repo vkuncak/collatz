@@ -1,0 +1,109 @@
+% Short internal corollary. Dependencies: passage:source-filter,
+% sourcecyl:factorization / sourcecyl:log-mass; no Fourier estimates.
+% Suggested location: after exact source representatives are defined.
+
+\subsection{An elementary descent bound for the source ensemble}
+
+Almost-all descent for these exact representatives already follows
+from elementary counting.  The following consequence is independent
+of the Fourier and source-equidistribution theorems.
+
+\begin{corollary}[Descent of almost all exact source representatives]
+\label{sourcecyl:ensemble-descent}
+Fix $K=[\mu_-,\mu_+]\subset(\kappa,\infty)$ and define
+\[
+ \mathcal H(\mu)=\mu\log\mu-(\mu-1)\log(\mu-1),\qquad
+ q_K=3\,2^{-\mu_-},\qquad
+ \beta_K=\mathcal H(\mu_-)-\log(3/2)>0.
+\]
+For uniform $a\in\mathcal C_{n,s}$ with $s/n\in K$, let
+$R=R_{n,s}(a)$ be its least positive odd exact-source representative
+and $Y=3^n2^{-s}R+F_n(a)$ its actual $n$th Syracuse checkpoint.
+Then
+\begin{equation}
+ \Pr(Y\ge R)\le C_Kn e^{-\beta_K n},\qquad
+ C_K=\frac{\mu_+(\mu_++1)}{2(1-q_K)}.
+ \label{sourcecyl:descent-exponential}
+\end{equation}
+Put $\delta_0=\tfrac12\min\{1,\mu_--1\}$ and
+$c_K=\delta_0/\mu_+$.  If $h-1\le\delta_0n$, every odd
+source fiber is nonempty and
+\begin{equation}
+ \Pr(Y\ge R\mid E_h(z))
+ \le C_Kn e^{-\beta_K n}c_K^{-(h-1)}.
+ \label{sourcecyl:descent-conditioned}
+\end{equation}
+In particular, if $h-1\le D\log(n+1)$ for fixed $D\ge0$,
+then for all sufficiently large $n$ the right side is at most
+\[
+ C_Kn(n+1)^{D\log(1/c_K)}e^{-\beta_Kn}.
+\]
+For any fixed
+$0\le\delta<\min\{\delta_0,\beta_K/(2\log(1/c_K))\}$,
+the stronger precision $h-1\le\delta n$ still gives
+$\Pr(Y\ge R\mid E_h(z))\le C_Kn e^{-\beta_Kn/2}$.
+The estimate is uniform over the source cylinder; its endpoint is
+always the actual endpoint of the assigned representative $R(a)$.
+\end{corollary}
+\begin{proof}
+Every suffix of $r+1$ positive letters has sum at least $r+1$.
+Consequently
+\[
+ F_n=\sum_{j=1}^n3^{n-j}2^{-(a_j+\cdots+a_n)}
+ \le\sum_{r=0}^{n-1}\frac{3^r}{2^{r+1}}=(3/2)^n-1.
+\]
+Put $\lambda=3^n/2^s<1$.  If $Y\ge R$, then
+\[
+ R\le Q_{n,s}:=\frac{(3/2)^n-1}{1-\lambda}.
+\]
+Distinct words have distinct exact representatives: the first $n$
+actual valuations of any positive integer are unique.  Thus at most
+$\lfloor(Q_{n,s}+1)/2\rfloor$ words can fail endpoint descent.
+Since $\lambda\le q_K^n\le q_K$, this count is at most
+$(3/2)^n/[2(1-q_K)]$.
+
+For $\mu=s/n$, the integer $n$ is a mode of the binomial law
+with $s$ trials and success probability $n/s$.  Its mass is at least
+$1/(s+1)$, since there are $s+1$ possible values.  Hence
+\[
+ \binom{s-1}{n-1}=\frac1\mu\binom{s}{n}
+ \ge\frac{e^{n\mathcal H(\mu)}}{\mu(s+1)}.
+\]
+Dividing the preceding exceptional-word count by this bound proves
+\eqref{sourcecyl:descent-exponential}.  Here $\mathcal H$ is
+increasing, and $\mu_->\kappa>3/2$ gives
+\[
+ \beta_K>\mathcal H(3/2)-\log(3/2)=\tfrac12\log3>0.
+\]
+Finally \eqref{sourcecyl:log-mass} gives
+$\Pr(E_h(z))\ge c_K^{h-1}$ when $h-1\le\delta_0n$.
+Dividing the unconditional bad-event bound by this positive mass
+proves \eqref{sourcecyl:descent-conditioned}.  The logarithmic
+conclusion follows because $D\log(n+1)\le\delta_0n$ eventually.
+The linear-precision conclusion follows by substituting
+$h-1\le\delta n$ in \eqref{sourcecyl:descent-conditioned}.
+\end{proof}
+
+For comparison, failure also forces the normalized source into an
+exponentially short initial interval.  With $\eta=\mu_--\kappa$,
+for $n\ge\lceil1/\eta\rceil$ one has
+\[
+ \frac{R}{2^{s+1}}
+ \le\frac{(3/2)^n-1}{2^{s+1}(1-\lambda)}
+ \le2^{-(1+\eta)n}.
+\]
+The source-discrepancy theorems therefore yield a weaker
+superpolynomial bound for the same event.  The exponential counting
+proof shows that those analytic theorems are unnecessary for this
+particular conclusion.
+
+This is an internal fixed-composition version of the classical
+parity-counting and affine-threshold mechanism; see
+\citet[Theorem~1.2 and Proposition~1.7]{terras1976} and the
+density-one stopping-time results in Section~\ref{bgdensity:section}
+\citep{terras1976,terras1979,everett1977}.  No improvement of those
+classical density theorems or literature-priority claim is intended.
+The present conclusion concerns the original exact source $R(a)$;
+it neither selects the actual word of the residual family nor
+establishes descent below $N_r$ from its checkpoint.
+\source{research_directions/source-conditioned-offsets/EXACT_SOURCE_DESCENT.md}

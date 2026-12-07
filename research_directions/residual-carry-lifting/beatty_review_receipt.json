@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "scope": "Independent finite controls for the written review; no uniform residual descent inference",
+  "crossing_base_ratio_floor": 1308,
+  "rotation_maxima_0_through_12": [
+    "0",
+    "1",
+    "7/4",
+    "23/9",
+    "119/36",
+    "319/81",
+    "1213/256",
+    "5581/1024",
+    "14501/2304",
+    "64565/9216",
+    "159181/20736",
+    "695773/82944",
+    "2349463/262144"
+  ],
+  "rotation_argmax_0_through_12": [
+    [],
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      0
+    ],
+    [
+      5
+    ],
+    [
+      6
+    ],
+    [
+      5
+    ],
+    [
+      6
+    ],
+    [
+      5
+    ],
+    [
+      6
+    ],
+    [
+      11
+    ]
+  ],
+  "remainder_gap": "5/9",
+  "formal_classes": 239,
+  "formal_words": 2477,
+  "actual_examples": [
+    {
+      "r": 2,
+      "n": 13,
+      "s": 28,
+      "survives": true,
+      "carry": 0
+    },
+    {
+      "r": 4,
+      "n": 1,
+      "s": 4,
+      "survives": true,
+      "carry": 0
+    },
+    {
+      "r": 5,
+      "n": 660,
+      "s": 1327,
+      "survives": true,
+      "carry": 0
+    }
+  ]
+}

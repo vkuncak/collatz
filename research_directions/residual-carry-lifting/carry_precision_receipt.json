@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "scope": "Exact finite arithmetic checks, not a residual-family descent theorem",
+  "word_ranges": {
+    "n": [
+      1,
+      5
+    ],
+    "s_max": 10
+  },
+  "sharp_example_ranges": {
+    "n": [
+      4,
+      80
+    ],
+    "h_max": 10
+  },
+  "counts": {
+    "words": 637,
+    "suffix_residues": 15360,
+    "source_grid_equivalences": 33198,
+    "crt_lattice_checks": 197859,
+    "backward_exact_lifts": 2560,
+    "actual_carry_recoveries": 7658,
+    "sharp_countermodels": 670
+  },
+  "examples": [
+    {
+      "n": 4,
+      "h": 1,
+      "source": "515",
+      "target": "163",
+      "formal_endpoint": "20945/128",
+      "gap": "81/128",
+      "partial_source_filter": true,
+      "all_formal_guards": true,
+      "full_ternary_residue_matches": true,
+      "actual_from_claimed_source": false
+    },
+    {
+      "n": 20,
+      "h": 4,
+      "source": "2199023255569",
+      "target": "6973568803",
+      "formal_endpoint": "479219999128140651409/68719476736",
+      "gap": "3486784401/68719476736",
+      "partial_source_filter": true,
+      "all_formal_guards": true,
+      "full_ternary_residue_matches": true,
+      "actual_from_claimed_source": false
+    },
+    {
+      "n": 80,
+      "h": 10,
+      "source": "2923003274661805836407369665432566039311865086977",
+      "target": "295617658828691846632166420412766595203",
+      "formal_endpoint": "421919621486388068750409753759357676420679007652595746982440694089263743628306142273/1427247692705959881058285969449495136382746624",
+      "gap": "147808829414345923316083210206383297601/1427247692705959881058285969449495136382746624",
+      "partial_source_filter": true,
+      "all_formal_guards": true,
+      "full_ternary_residue_matches": true,
+      "actual_from_claimed_source": false
+    }
+  ]
+}

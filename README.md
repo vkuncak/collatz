@@ -78,6 +78,20 @@ fetched main at **8042f26e96133594af5ccc49a6105df9de6989e1**.
 The 28-file residual mathematics is frozen and remotely verified at
 **5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146**. Its report preserves
 1,467 prior labels, 439 statements and 418 proofs and binds 1,107 sources.
+[PR #42](https://github.com/vkuncak/collatz/pull/42) publishes the
+484-page report at verified head
+**77fb8e8bf4b5afd451cbbc730577e7c3199c565e**. The active recursive
+continuation starts from that exact head; it remains separate from
+the current report's established results.
+
+The new [recursive continuation](research_directions/recursive-sufficient-set-2026-12-08/README.md)
+supplies smaller ancestors on selected classes at every ternary depth,
+including sources with arbitrarily long prescribed no-descent prefixes.
+Its complete eligible-run search reduces to one test at the input's exact
+depth and misses the entire class `v_3(x−20)=17`. A separate argument
+shows why a complete system with finitely many base inputs must also
+use forward paths or genuine two-arm mergers. These new proofs are recorded in the component;
+the 484-page report remains the preceding published edition.
 
 The [consecutive-cofactor component](research_directions/source-cofactor-relations-2026-12-08/README.md)
 adds an exact normalized-height dichotomy, a guarded-window theorem
@@ -167,15 +181,16 @@ Use Python 3.10 or newer. The research and integrity drivers below use the
 standard library:
 
 ```sh
-python research_directions/sufficient-set-residuals-2026-12-08/validate.py
+python research_directions/recursive-sufficient-set-2026-12-08/validate.py
 python research_report/check_sources.py
 python tools/check_historical.py
 ```
 
-The latest mathematical component records **19,454 primary exact assertions**,
-with **814** separately reported independent review controls,
-with separate written uniform proofs and independent internal assistant
-reviews. The report checker verifies its frozen source dependencies and
+The recursive component reports primary controls, co-developer
+reconstruction controls and author-independent review controls separately,
+with ordinary uniform proofs: **604**, **5,188** and **83**, respectively,
+with 22 review bindings. The preceding residual checkpoint has
+19,454 primary and 814 independent controls. The report checker verifies its frozen source dependencies and
 historical formal-artifact hashes; it does not run Lean. The archive checker
 verifies the moved files against the pinned Git snapshot and checks the
 historical receipt bindings.

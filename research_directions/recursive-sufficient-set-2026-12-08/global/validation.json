@@ -1,0 +1,408 @@
+{
+  "assertions": 251,
+  "categories": {
+    "47_has_no_smaller_same_set_direct_ancestor_from_the_single_base": 1,
+    "accepted_source_has_the_exact_annulus_of_its_prefix": 24,
+    "actual_prefix_and_normalized_recurrence_agree": 19,
+    "all_admissible_prefix_depths_fail_on_annulus17_controls": 12,
+    "all_depth_search_is_detected_by_the_single_deepest_test": 24,
+    "arbitrary_selected_binary_prefix_is_actual_on_an_infinite_progression": 12,
+    "base_run_affine_slope_and_offset_are_strict": 19,
+    "deepest_eligible_test_must_not_be_replaced_by_canonical_run_choice": 1,
+    "deepest_result_is_an_actual_smaller_same_set_ancestor": 24,
+    "duplicate_block_longer_than_one_step_is_present": 1,
+    "each_binary_intersection_preserves_the_exact_source_annulus": 12,
+    "eligible_run_is_strictly_longer_than_base_valuation": 19,
+    "eligible_run_threshold_shifts_exactly_along_duplicate_block": 19,
+    "exact_integer_certificate_for_the_missing_annulus17": 1,
+    "global_constructor_failure_at47_has_no_nontermination_implication": 1,
+    "inherited_finite_no_descent_holds_coefficientwise_on_joint_families": 4,
+    "joint_remainder_still_has_five_zeros_then_two_ones": 6,
+    "known_N3_N4_overlap_is_the_identical_complete_certificate": 1,
+    "old_fixed_prefix_inverse_rule_still_fails_on_joint_remainder": 6,
+    "overlapping_depths_give_identical_words_and_targets": 24,
+    "selected_annulus_index_is_nondecreasing": 1,
+    "the_single_base_has_the_explicit_finite_forward_orbit": 1,
+    "whole_constant_annulus_block_is_only_odd_inversions": 19
+  },
+  "details": {
+    "actual_all_depth_comparisons": [
+      {
+        "common_word_length": 6,
+        "constructed_N": 3,
+        "constructed_r": 4,
+        "deepest_r": 3,
+        "passing_depths": [
+          3,
+          4
+        ],
+        "source_bit_length": 11,
+        "source_valuation": 4,
+        "target_bit_length": 10
+      },
+      {
+        "common_word_length": 24,
+        "constructed_N": 5,
+        "constructed_r": 14,
+        "deepest_r": 14,
+        "passing_depths": [
+          5
+        ],
+        "source_bit_length": 30,
+        "source_valuation": 5,
+        "target_bit_length": 28
+      },
+      {
+        "common_word_length": 96,
+        "constructed_N": 9,
+        "constructed_r": 58,
+        "deepest_r": 57,
+        "passing_depths": [
+          9,
+          10
+        ],
+        "source_bit_length": 106,
+        "source_valuation": 10,
+        "target_bit_length": 100
+      },
+      {
+        "common_word_length": 186,
+        "constructed_N": 13,
+        "constructed_r": 114,
+        "deepest_r": 114,
+        "passing_depths": [
+          13
+        ],
+        "source_bit_length": 202,
+        "source_valuation": 13,
+        "target_bit_length": 191
+      },
+      {
+        "common_word_length": 312,
+        "constructed_N": 17,
+        "constructed_r": 194,
+        "deepest_r": 193,
+        "passing_depths": [
+          17,
+          18
+        ],
+        "source_bit_length": 334,
+        "source_valuation": 18,
+        "target_bit_length": 316
+      },
+      {
+        "common_word_length": 654,
+        "constructed_N": 32,
+        "constructed_r": 407,
+        "deepest_r": 404,
+        "passing_depths": [
+          32,
+          33,
+          34,
+          35
+        ],
+        "source_bit_length": 694,
+        "source_valuation": 35,
+        "target_bit_length": 657
+      }
+    ],
+    "annulus17_binary_intersections": [
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": null,
+        "source": 516560672,
+        "source_period": 774840978,
+        "ternary_unit": 1,
+        "word_length": 1
+      },
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": null,
+        "source": 258280346,
+        "source_period": 774840978,
+        "ternary_unit": 2,
+        "word_length": 1
+      },
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": null,
+        "source": 129140183,
+        "source_period": 774840978,
+        "ternary_unit": 1,
+        "word_length": 1
+      },
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": null,
+        "source": 645700835,
+        "source_period": 774840978,
+        "ternary_unit": 2,
+        "word_length": 1
+      },
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": null,
+        "source": 10202072897,
+        "source_period": 12397455648,
+        "ternary_unit": 1,
+        "word_length": 5
+      },
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": null,
+        "source": 6069587681,
+        "source_period": 12397455648,
+        "ternary_unit": 2,
+        "word_length": 5
+      },
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": 1,
+        "source": 1137595695887,
+        "source_period": 3173748645888,
+        "ternary_unit": 1,
+        "word_length": 13
+      },
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": 1,
+        "source": 79679480591,
+        "source_period": 3173748645888,
+        "ternary_unit": 2,
+        "word_length": 13
+      },
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": 15,
+        "source": 48411626838698020768001647344778138319,
+        "source_period": 61389226927695518291503760964329668608,
+        "ternary_unit": 1,
+        "word_length": 97
+      },
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": 15,
+        "source": 27948551196132848004167060356668248783,
+        "source_period": 61389226927695518291503760964329668608,
+        "ternary_unit": 2,
+        "word_length": 97
+      },
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": 53,
+        "source": 26452589185626746580187740990232105024842702679793543636147425222005626445994177195572156697335077123838671,
+        "source_period": 26480804542532465582288307218234310308811642456765627153154795641786578919276213395939997854381721148981248,
+        "ternary_unit": 1,
+        "word_length": 325
+      },
+      {
+        "all_constructor_depths_fail": true,
+        "eventual_nonconvergence_claimed": false,
+        "h": 53,
+        "source": 17625654338115924719424971917487334921905488527538334585095826674743433472902106063592157412541170074178255,
+        "source_period": 26480804542532465582288307218234310308811642456765627153154795641786578919276213395939997854381721148981248,
+        "ternary_unit": 2,
+        "word_length": 325
+      }
+    ],
+    "finite_base_scope": {
+      "base_orbit": [
+        20,
+        10,
+        5,
+        8,
+        4,
+        2,
+        1
+      ],
+      "first_nonbase_selected_member": 47,
+      "general_two_arm_induction_ruled_out": false,
+      "infinite_independently_convergent_base_family_ruled_out": false
+    },
+    "prefix_scope_rows": [
+      {
+        "D": 2,
+        "M": 4,
+        "N": 3,
+        "U": 3,
+        "e": 1,
+        "r0": 4
+      },
+      {
+        "D": 3,
+        "M": 4,
+        "N": 4,
+        "U": 2,
+        "e": 0,
+        "r0": 3
+      },
+      {
+        "D": 10,
+        "M": 5,
+        "N": 5,
+        "U": 83,
+        "e": 0,
+        "r0": 14
+      },
+      {
+        "D": 17,
+        "M": 6,
+        "N": 6,
+        "U": 3539,
+        "e": 0,
+        "r0": 25
+      },
+      {
+        "D": 24,
+        "M": 7,
+        "N": 7,
+        "U": 150995,
+        "e": 0,
+        "r0": 36
+      },
+      {
+        "D": 31,
+        "M": 8,
+        "N": 8,
+        "U": 6442451,
+        "e": 0,
+        "r0": 47
+      },
+      {
+        "D": 38,
+        "M": 10,
+        "N": 9,
+        "U": 274877907,
+        "e": 1,
+        "r0": 58
+      },
+      {
+        "D": 39,
+        "M": 10,
+        "N": 10,
+        "U": 183251938,
+        "e": 0,
+        "r0": 57
+      },
+      {
+        "D": 52,
+        "M": 11,
+        "N": 11,
+        "U": 500399958547,
+        "e": 0,
+        "r0": 80
+      },
+      {
+        "D": 65,
+        "M": 12,
+        "N": 12,
+        "U": 1366425486805523,
+        "e": 0,
+        "r0": 103
+      },
+      {
+        "D": 72,
+        "M": 13,
+        "N": 13,
+        "U": 58300820770368979,
+        "e": 0,
+        "r0": 114
+      },
+      {
+        "D": 85,
+        "M": 14,
+        "N": 14,
+        "U": 159200107916954225171,
+        "e": 0,
+        "r0": 137
+      },
+      {
+        "D": 92,
+        "M": 15,
+        "N": 15,
+        "U": 6792537937790046940627,
+        "e": 0,
+        "r0": 148
+      },
+      {
+        "D": 105,
+        "M": 16,
+        "N": 16,
+        "U": 18548156928792021512538643,
+        "e": 0,
+        "r0": 171
+      },
+      {
+        "D": 118,
+        "M": 18,
+        "N": 17,
+        "U": 50648833853554746743572187667,
+        "e": 1,
+        "r0": 194
+      },
+      {
+        "D": 247,
+        "M": 35,
+        "N": 32,
+        "U": 2402260334598721137120478705066749684710318914638431780432403,
+        "e": 3,
+        "r0": 407
+      },
+      {
+        "D": 248,
+        "M": 35,
+        "N": 33,
+        "U": 1601506889732480758080319136711166456473545943092287853621602,
+        "e": 2,
+        "r0": 406
+      },
+      {
+        "D": 249,
+        "M": 35,
+        "N": 34,
+        "U": 1067671259821653838720212757807444304315697295394858569081068,
+        "e": 1,
+        "r0": 405
+      },
+      {
+        "D": 250,
+        "M": 35,
+        "N": 35,
+        "U": 711780839881102559146808505204962869543798196929905712720712,
+        "e": 0,
+        "r0": 404
+      }
+    ]
+  },
+  "scope": {
+    "EE_seed_and_stated_eligible_run_budget_only": true,
+    "all_possible_smaller_source_mergers_excluded": false,
+    "arbitrary_finite_binary_intersections_proved": true,
+    "canonical_r_star_used_in_place_of_forced_run": false,
+    "exact_annulus17_excluded_for_this_constructor": true,
+    "finite_no_descent_prefix_implies_nonconvergence": false,
+    "fresh_primary_literature_or_formal_replay": false,
+    "full_all_eligible_r_constructor_classified": true,
+    "ordinary_uniform_proofs_are_separate": true,
+    "universal_S_coverage_or_Collatz_proved": false
+  },
+  "sha256": {
+    "research_directions/recursive-sufficient-set-2026-12-08/arithmetic/RECURSIVE_PREFIX_FAMILIES.md": "ba478f92a004857cd20c3886013ea24965546db61a930f9355225030b77c149a",
+    "research_directions/recursive-sufficient-set-2026-12-08/global/EXACT_SOURCE_COVERAGE.md": "650800080c80a535c818704a88800bf93e2c0a84cad33de08936076583d8e0af",
+    "research_directions/recursive-sufficient-set-2026-12-08/global/verify_source_coverage.py": "55292e0f3aa50bb3d95554393d5224e60641519466e18eab862800a000e204d1",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/SUFFICIENT_SET_GLOBAL_BRIDGE.md": "af24697be3c52525b470533c082ed6f513676456074d267f6ac44e6b21167ec4",
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/POST_EXIT_RETURN_CYLINDERS.md": "c1b90fbf3b1985b80f2d2ff11c0e328b2552c2b236f7b4731da850ecf058c06e"
+  },
+  "status": "passed"
+}

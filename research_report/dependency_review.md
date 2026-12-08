@@ -1,3 +1,41 @@
+# Dependency review: cumulative and interrupted envelopes
+
+Date: 8 December 2026. Frozen research snapshot:
+`31df963f17187c7166ee943d14595ade008cd7dc`.
+
+| Report result | Dependencies and exact limits |
+| --- | --- |
+| Retained contract | The existing certified source progression, sixteen valuations, original Mersenne target, horizon and critical total, full feasibility conditions, and original-target guards. No new source-membership law is assumed. |
+| Initial cumulative envelope | Coordinate monotonicity of the ordered numerator, the positive maximal cumulative profile, the exact 53-term rotation bounds, and the existing `Gamma_p>56` estimate. The cap is imposed at every prefix, with an explicit admissible offset range. All compatible tails remain included. |
+| Interrupted exact maximum | Disjoint even intervals inside the nonterminal range, the local cap anchored to `U_a-1`, and the upper barrier elsewhere. Adjacent restarts are allowed. The exact normalized contribution of each capped interval is less than 10. This is formal attainment, not actual source matching. |
+| Effective interval exclusion | The inherited strict aggregate-loss comparison and separate rotation bounds for capped and complementary intervals. The integer condition distinguishes `K` positions, `J` intervals, and `G` nonempty gaps; none is silently replaced by a pair count. |
+| Linear restart budget | The interval exclusion with `G=1`, the lower bound on `2 floor(3m/8)`, and the certified nonbase size `m>=3084`. It is a sufficient conditional partition criterion, not a theorem that the actual word admits the partition. |
+| Formal two-thirds boundary | The preceding phase-uniform rotation average, interval residual bounded by `10J`, and positive cumulative interpolation. A specified bound `J<=j_max(m)=o(m)` precedes the eventual threshold. Lower-side near-completions do not prove an integral or prescribed-source endpoint. |
+| Weighted shallow occupation | The same 53-term rotation calibration and a pointwise weighted slack inequality. It strengthens necessary visit counts and the all-four-bit sufficient cutoff, while leaving the required source-dependent upper bound open. |
+| Full-return sign changes | An affine separation bound for every positive integer return length, 61 exact contracting controls, a negative right-hand side for longer lengths, and telescoping over the full return sequence. The signs concern multiplicative coefficients. |
+| Scattered-slot limitation | The formal profile with all free nonterminal slack equal to one, together with exact band and slot-count estimates. It refutes transferring the earlier initial-slot threshold to scattered counts, without proving actualness or ruling out all stronger count thresholds. |
+
+The new proofs add no external deep theorem. They use the existing rotation
+calibration and source contract, plus elementary endpoint optimization,
+finite rational comparisons, and telescoping. Their full sources and
+review bindings are frozen in the
+[research component](../research_directions/switch-defect-continuation-2026-12-08/README.md).
+
+The report preserves all earlier frozen source hashes and compares the
+earlier statement and proof environments with the preceding edition.
+Relocated historical files are resolved by a strict ledger; their bytes,
+receipt identifiers, and pinned source URLs keep their original meanings.
+The archive integrity check and the fresh isolated cycle-12 replay are
+separate from the new research receipts. No new Lean execution is claimed.
+
+The actual-source coverage obligation is a dependency of a future
+crossing result, not a premise supplied by the formal interval maximum.
+Completed checks and limitations are recorded in
+[report_validation.json](report_validation.json). Earlier entries below
+retain their historical scope.
+
+---
+
 # Dependency review: uniform growing-family endpoint exclusion
 
 Date: 8 December 2026. Frozen research snapshot:

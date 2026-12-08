@@ -1,24 +1,28 @@
-\section{Critical reassessment after the growing-family exclusion}
+\section{Critical reassessment after cumulative and interrupted exclusions}
 \label{reassess:section}
 
-\textbf{Assessment.} The growing switch theorem in
-Section~\ref{grow:section} changes the status of the finite carry
-program. It uniformly excludes the declared critical central band for
-a growing family of initial pair blocks, over every switch pattern and
-every remaining positive completion satisfying the total and barriers.
-No suffix is fixed. An actual survivor in that band must therefore
-leave the initial pair language before the proved threshold. This is a
-proved endpoint exclusion, with a sharp formal maximum and an effective
-cutoff; it is more than a decoder or a necessary complexity condition.
+\textbf{Assessment.} The endpoint results in
+Sections~\ref{grow:section} and~\ref{envnew:section} change the status
+of the finite carry program. The initial-pair exclusion now extends to
+arbitrary valuation prefixes under cumulative caps, and to interrupted
+or delayed capped intervals. Each theorem maximizes over every positive
+completion satisfying its hypotheses, the terminal total, and all
+barriers; no suffix is fixed. The interval theorem charges an explicit
+cost per restart. An actual critical central-band survivor must avoid
+every qualifying cover, including the consecutive even-block covers
+with at most $\lfloor m/200\rfloor$ blocks in
+Corollary~\ref{envnew:restart-budget}.
 
 The strategic objective remains an original-target coefficient crossing
-within the proved safe budget. The next finite task is to cover the
-earlier exits and other candidate families that the new theorem leaves.
+within the proved safe budget. The next finite task is to prove actual
+membership in a qualifying cover, control the violations and minimum
+required restarts, or exclude the remaining candidate families.
 Deterministic endpoint bounds can exclude such families without first
 solving the full source filter. Where a formal class still admits the
 band, prescribed-source arithmetic or additional family and guard
-information must supply the separation. The signed return conditions
-now give a precise possible target for source arithmetic.
+information must supply the separation. The stronger four-level
+occupation and full-span signed-return conditions give precise
+alternative targets for source arithmetic.
 Approximation is useful here when it supplies a quantified restriction
 with a stated endpoint or crossing implication. Neither the growing
 family exclusion nor the present necessary conditions establish an
@@ -53,7 +57,8 @@ approximation review ranked the concrete finite carry exclusion first.
 The synthesis retained this difference: a strategic objective and a
 concrete mechanism need not have the same scope. The archived first
 passes and comparison remain unchanged. The assessment in this chapter
-now incorporates the later proofs in Section~\ref{grow:section}; the
+now incorporates the later proofs in Sections~\ref{grow:section}
+and~\ref{envnew:section}; the
 earlier blind-first procedure is not claimed for those subsequent
 results.
 \source{research_directions/report-reassessment-2026-12-08/FIRST_PASS_SYNTHESIS.md}
@@ -61,15 +66,16 @@ results.
 \subsection{What the report establishes, and what its accumulation does not}
 \label{reassess:inventory}
 
-The strongest new endpoint result is the all-completion exclusion of
-Theorem~\ref{grow:effective-exclusion}. Its scope grows linearly with
-$m=n-p$, and the theorem applies uniformly to the declared parameter
-class. The attained maximum in Theorem~\ref{grow:sharp-maximum} also
-identifies what this relaxation can prove: its asymptotic real-band
-threshold is one third of $m$ pair slots. Below that threshold by a
-fixed proportional margin, formal near-completions remain available
-for all sufficiently large $m$.
-This lower-side construction does not assert their full source match.
+The strongest new endpoint result is the all-completion interval
+exclusion of Theorem~\ref{envnew:interrupted-exclusion}. Its cap coverage
+grows linearly with $m=n-p$, and the consecutive-block corollary permits
+a linear number of restarts. The attained maxima retain exact costs
+for interval placements and lengths. For any specified sublinear
+restart bound, Theorem~\ref{envnew:asymptotic} locates the formal
+coverage boundary at $K=2m/3$ capped positions. Below that boundary
+by a fixed proportional margin, formal near-completions remain available
+along the stated schedules. They do not assert a full source match or
+a common cutoff across all unspecified little-o schedules.
 
 The supporting infrastructure is exact. Guarded forward and
 inverse arithmetic characterizes valid reduction certificates.
@@ -109,7 +115,7 @@ There are six separate levels of success:
 \item descent of every $N_r$ below its own original value;
 \item universal reduction coverage, and hence the Collatz conjecture.
 \end{enumerate}
-The new theorem reaches the second level. An exhaustive candidate cover
+The new theorems reach the second level. An exhaustive candidate cover
 is still needed for the third, followed by the remaining endpoint cells
 and totals for the fourth. The fifth level alone does not prove the sixth.
 It also does not by itself prove convergence of every residual input
@@ -195,9 +201,9 @@ of the theories.
 Role & Useful established input & Missing ingredient\\
 \midrule
 Primary: actual source and ordered blocks
-& A sharp formal maximum and uniform growing pair-family exclusion;
+& Attained cumulative-cap maxima and an explicit interruption budget;
   exact actualness and descent transfer.
-& Control of earlier pair exits and an exhaustive candidate cover;
+& Actual membership in a qualifying cover or further exhaustive families;
   source restrictions where formal endpoints remain.\\[4pt]
 Coupled approximation
 & Reduced determinants, source cofactors, and necessary signed-return
@@ -282,8 +288,9 @@ broader crossing objective from a fallback to the strategic
 goal, and to make the next finite test's acceptance
 criterion more explicit. It was not the discovery of a
 previously absent descent criterion.
-The subsequent growing-family theorem makes a further, mathematical
-change: one of those uniform finite-contract milestones is now proved.
+The subsequent growing-family theorem and its cumulative-cap extensions
+make a further, mathematical change: uniform finite-contract exclusions
+are now proved, including families with interrupted caps.
 The governing plan must start with the families that remain after that
 exclusion, rather than ask again for a first growing-family result.
 
@@ -304,20 +311,22 @@ as an auxiliary theorem unless its transfer to the
 declared bad cell or crossing event is exhibited.
 
 \paragraph{The block task.}
-The new theorem maximizes the endpoint over all initial pair patterns
-and every remaining completion. Above its threshold this larger
-formal class already misses the central band, so solving the full
-source congruence is unnecessary for its exclusion. Below one third
-of $m$ slots by a fixed margin, Theorem~\ref{grow:one-third} shows why
-the same pair-only endpoint optimization cannot give a uniform
-real-band exclusion: formal near-completions remain for all sufficiently
-large $m$. There, new family
-information, additional guards, source arithmetic, or discrete endpoint
-restrictions must supply the missing separation.
+The current theorems maximize over arbitrary cumulative-cap families
+and every remaining completion. Above their thresholds the formal
+classes already miss the central band, so solving the full source
+congruence is unnecessary for their exclusion. Below $2m/3$ capped
+positions by a fixed margin and under a specified sublinear restart
+bound, Theorem~\ref{envnew:asymptotic} shows why that same interval
+relaxation cannot give a uniform real-band exclusion: formal
+near-completions remain. There, additional cumulative information,
+guards, source arithmetic, or discrete endpoint restrictions must
+supply the separation. Proposition~\ref{envnew:scattered-limit} also
+shows that replacing initial pairs with an equally large scattered
+pair count loses essential cumulative-height information.
 
 The earliest unverified bit still has a direct arithmetic meaning and
 can force or reject a switch pattern. The next task is to connect such
-information, or a stronger endpoint bound, to earlier exits and other
+information, or a stronger endpoint bound, to cap violations and other
 candidate middles. Excluding the initial pair family does not prove that
 every actual candidate lies in it. Changing an interpolation base after
 observing the bits also changes the family under test and requires a
@@ -407,8 +416,24 @@ no suffix or full outside word is fixed. For the base member $r=4$,
 the actual prefix fails the barrier at odd index $216$, before
 $q_{\rm cut}=263$. Hence a hypothetical actual critical central-band
 survivor must leave the initial pair language before completing
-$q_*(m)$ slots. The remaining membership problem concerns those
-earlier exits, not a missing proof for long initial pair blocks.
+$q_*(m)$ slots. This first restriction is now strengthened by the
+cumulative and interrupted caps in Section~\ref{envnew:section}.
+
+Theorem~\ref{envnew:initial-exclusion} allows arbitrary initial
+valuations with a source-sized cumulative allowance. Its sufficient
+threshold fits the cut for every nonbase member. More generally,
+Theorem~\ref{envnew:interrupted-exclusion} settles the loss test
+whenever declared even intervals inside the cut obey their local caps
+and satisfy
+\[
+108477K\ge72682(m-1)+1530000J+60000G+2950000.
+\]
+Here $J$ counts capped intervals, $K$ their total positions, and $G$
+the nonempty complementary intervals in the full nonterminal range.
+The consecutive-block corollary permits up to $\lfloor m/200\rfloor$
+blocks across the first $2\lfloor3m/8\rfloor$ positions.
+The unresolved issue is whether actual candidates possess a qualifying
+cover, not the maximum or suffix coverage of these declared families.
 
 The scale test is essential:
 $\mathcal L_{p,q_{\rm cut}}<\Gamma(q_{\rm cut}-p)/3$. A loss of order
@@ -421,20 +446,26 @@ linear-length prefix supplies finite certificates,
 not the uniform bound.
 
 \paragraph{The remaining alternatives.}
-One route is to extend the attained-maximum argument to families
-classified by their first pair-language exit, retaining all compatible
-completions and proving how the families cover actual candidates.
+One route is to prove a qualifying cumulative-cap cover of the actual
+word, for example by bounding from above its minimum required restarts,
+or to add further controlled families with a proved cover.
 Another is a source-dependent upper bound on the visits or signed
 returns forced by a feasible failure of
-\eqref{reassess:loss-contract}. In that case the number $E$ of exposed
-checkpoints with $\delta_i\le3$ satisfies
+\eqref{reassess:loss-contract}. In that case the nested exposed counts
+$E_v=\#\{i:p<i\le q_{\rm cut},\ \delta_i\le v\}$ satisfy
 \[
- E\ge\frac{180677}{9000000}m-\frac{66073559}{3000000},
+8E_0+4E_1+2E_2+E_3>
+\frac{233093}{600000}m-\frac{324055155}{1000000},
 \]
-and each such checkpoint lies in the original-target interval
-$[N,17N)$. Proposition~\ref{grow:return-switches} strengthens this to
-explicit lower bounds on short returns and changes between expanding
-and contracting returns. A contrary upper bound for the prescribed source would therefore
+and in particular
+\[
+E_3>\frac{233093}{9000000}m-\frac{21603677}{1000000}.
+\]
+Each shallow checkpoint lies in the original-target interval
+$[N,17N)$. Theorem~\ref{envnew:sign-changes} strengthens the earlier
+short-return consequence by charging the span of every return, with
+the explicit all-length sign-change lower bound in that theorem.
+A contrary upper bound for the prescribed source would therefore
 give an endpoint exclusion. No such upper bound is proved here.
 The generic counterfamily changes the source and cannot settle this
 question; conversely, its many dictionary escapes prevent an appeal
@@ -442,9 +473,10 @@ to finite-dictionary unit results without a proved prime-support premise.
 A cofactor or decoder estimate is useful when it proves one of these
 consequences or another sufficient crossing condition.
 
-The growing pair-family theorem already allows every compatible suffix
-within its scope. The present candidate-cover problem concerns earlier
-exits and other middles. Even a complete actual critical-total
+The pair, initial-envelope, and interrupted-cap theorems already allow
+every compatible suffix within their respective scopes. The remaining
+candidate-cover problem concerns words without a qualifying cover
+and other middles. Even a complete actual critical-total
 central-band theorem would still leave other endpoint bands, the
 lower totals $n\le s<U_n$, and the other residual parameters before
 yielding the fixed-horizon residual theorem. A new fixed-suffix
@@ -455,6 +487,8 @@ farther from coefficient crossing can have larger windows.
 \source{research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md}
 \source{research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md}
 \source{research_directions/occupation-and-switch-extensions-2026-12-08/RETURN_DICTIONARY_AND_SIGN_CHANGES.md}
+\source{research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md}
+\source{research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md}
 
 \subsection{A restricted switch decoder, and why decoding alone is insufficient}
 \label{reassess:decoder}
@@ -600,19 +634,23 @@ separated from the later mathematical advance. This edition includes
 the uniform growing pair-family endpoint exclusion, its sharp formal
 threshold, the source-complexity restriction, the necessary signed
 returns, and the generic occupation obstruction in
-Section~\ref{grow:section}. Their ordinary proofs, exact finite
+Section~\ref{grow:section}, followed by the cumulative and interrupted
+exclusions, sharper occupation bounds, all-return separation, and formal
+scattered-slot limitation in Section~\ref{envnew:section}.
+Their ordinary proofs, exact finite
 controls, and internal assistant reviews have distinct roles; no
 historical Lean suite was replayed and no new formal certification
 is claimed.
 
-The current boundary is precise. The initial pair family is settled
-above the stated threshold, including all remaining completions.
-Actual early exits and the other candidate families are not covered.
+The current boundary is precise. The stated initial, cumulative, and
+interrupted families are settled above their proved thresholds,
+including every remaining completion. Actual membership in a qualifying
+cover, and the other candidate families, remain unresolved.
 No uniform first-crossing bound, complete critical-band actual-source
 exclusion, descent theorem for all residual inputs, or universal coverage theorem
 follows yet. The next priority is a controlled extension of the family
-cover, or a prescribed-source bound contradicting the remaining
-occupation or signed-return conditions. An additional source-bit
+cover with an actual membership argument, or a prescribed-source bound
+contradicting the strengthened occupation or signed-return conditions. An additional source-bit
 theorem is one possible tool, not a prerequisite for crediting further
 deterministic endpoint exclusions.
 \source{research_directions/session-recovery-2026-12-08/RECOVERY.md}

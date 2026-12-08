@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "bc8728fa9da6aaa1f3cf5c06b529cbb06332566f",
-  "scope": "The current edition centers the proved uniform exclusion of a growing initial-pair family from the declared critical central band, with all compatible remaining words and suffixes allowed. It integrates exact contract calibration, formal one-third threshold sharpness, source-complexity and signed-return necessary conditions, and the scoped generic occupation counterfamily. All 694 prior frozen source hashes are preserved. Exhaustive actual-source candidate coverage, uniform crossing, and universal coverage remain open.",
+  "research_snapshot": "31df963f17187c7166ee943d14595ade008cd7dc",
+  "scope": "This edition integrates cumulative and interrupted-envelope central-band exclusions with attained maxima and explicit restart costs, stronger weighted occupation and all-return sign-change conditions, and a formal scattered-slot limitation. Every compatible outside word and suffix is allowed within each stated family. Original source and target, critical total, horizon, and all guards are retained. The actual qualifying-cover premise, source-dependent occupation upper bound, uniform crossing, and universal coverage remain unproved.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -726,7 +726,28 @@
     "research_report/sections/paper173_interface.tex": "6948c6d20aec5df552d5f913d23eee39b277fd080ba9a0e8436cf359c6084201",
     "research_report/sections/paper173_proof.tex": "ec2c6a5ff6f55413e8ba583503db53822f2e19318226fc51e9df626d80f960a6",
     "research_report/sections/paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
-    "research_report/sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928"
+    "research_report/sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928",
+    "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md": "e3da09282393b5f37f0ff52e9085999d096b5e7e60de6eeef12d2d7abbcfac5f",
+    "research_directions/switch-defect-continuation-2026-12-08/README.md": "71631469537ee2b5dbfb9478c3bc4137d79707ff4d1a030acace424ac3794139",
+    "research_directions/switch-defect-continuation-2026-12-08/REVIEW.md": "ba56dd7f26832298a51d078ca7a8ca68de0f524f11a1f6e67c91499f0e654593",
+    "research_directions/switch-defect-continuation-2026-12-08/artifact_manifest.json": "dffec513265fc9cb43e468b03836f16c8ec13f52dc43ba3c9118bd69faaa13bc",
+    "research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md": "0c4bc404c149e484730532317baf002c7967d62435cba97d6de3b899ee024aef",
+    "research_directions/switch-defect-continuation-2026-12-08/family/INTERRUPTED_ENVELOPES_REVIEW.md": "63cd3212e44c323bdfb57e417d8aaaff811679027500d22f1af8f86dc60e8f18",
+    "research_directions/switch-defect-continuation-2026-12-08/family/envelope_receipt.json": "f4f5f389769a0ed427a03dfae63d9891271a34980da640f2f5659e6f96de8530",
+    "research_directions/switch-defect-continuation-2026-12-08/family/interrupted_independent_receipt.json": "3e67a75a7e9f8ef8c71e7ee25a4e823ded6485468af7dda4770f43591fcd2f8d",
+    "research_directions/switch-defect-continuation-2026-12-08/family/verify_envelope.py": "d63a121a3fec53539b5cb4b9f0529e387c1ceba4250bc4ed6c96263ec35f51d2",
+    "research_directions/switch-defect-continuation-2026-12-08/interrupted_receipt.json": "3e67a75a7e9f8ef8c71e7ee25a4e823ded6485468af7dda4770f43591fcd2f8d",
+    "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md": "611ef5b599a44803f3626a38abd865f6bf0c6e7862b1b46b8701cf7e253e8fc6",
+    "research_directions/switch-defect-continuation-2026-12-08/occupation/occupation_span_receipt.json": "37ef688a3c93d8dd9852b413b8c5825db3e5a07c0ee5806ecc29b4c6abae90a2",
+    "research_directions/switch-defect-continuation-2026-12-08/occupation/verify_occupation_span.py": "4b4ee5cd3374556975a71fa52c82bf82e44dace1ebebe06f52d93e3e7002af53",
+    "research_directions/switch-defect-continuation-2026-12-08/review/ENVELOPE_REVIEW.md": "d11566409ddce1fc61a0e77c39b9cdf84ffe0c9b249ac437dc7a0753f28d4310",
+    "research_directions/switch-defect-continuation-2026-12-08/review/OCCUPATION_SPAN_REVIEW.md": "2cf8bbd5e0970966335d4c04def2c6f03355c8dec61ae0854def3615a6931e86",
+    "research_directions/switch-defect-continuation-2026-12-08/review/SCATTERED_SWITCH_LIMITATION.md": "13b58d3d8eaa1919ad8113f8636179e9d112e40a6a1c821f64a9d66bba9fbeec",
+    "research_directions/switch-defect-continuation-2026-12-08/review/review_receipt.json": "6f1a0b8e6c0ecb451e17bd9286f505c5a5d7106f7dcca71aad61d1788b28bcb0",
+    "research_directions/switch-defect-continuation-2026-12-08/review/verify_review.py": "6b30ac46f463e992ea71084a981744851810405512f31ae7052b0d0774ea909e",
+    "research_directions/switch-defect-continuation-2026-12-08/validate.py": "e3d7e72046937f14c8b27c736a44f72ccf0372cb9323f0d6613586e53c502082",
+    "research_directions/switch-defect-continuation-2026-12-08/validation.json": "00daf496688a7f218c80130bb21ae4cc41446ab8a9b437108bad3b62e714b023",
+    "research_directions/switch-defect-continuation-2026-12-08/verify_interrupted.py": "239c1832f7540ebdd27cc09890351d0e0cab72ebf1d86686f6d316e39aad21e9"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -1028,5 +1049,38 @@
       "returns": 42225,
       "occupation": 263819
     }
+  },
+  "interrupted_envelope_report_integration": {
+    "date": "2026-12-08",
+    "research_snapshot": "31df963f17187c7166ee943d14595ade008cd7dc",
+    "previous_research_snapshot": "bc8728fa9da6aaa1f3cf5c06b529cbb06332566f",
+    "previous_frozen_sources_preserved": 724,
+    "new_frozen_sources": 21,
+    "component": "research_directions/switch-defect-continuation-2026-12-08",
+    "arbitrary_initial_envelope_exclusion_proved": true,
+    "interrupted_envelope_maximum_and_exclusion_proved": true,
+    "linear_restart_budget": {
+      "minimum_m": 3049,
+      "maximum_intervals": "floor(m/200)",
+      "capped_positions": "2 floor(3m/8)"
+    },
+    "weighted_occupation_and_all_return_sign_changes_proved": true,
+    "formal_scattered_slot_limitation_proved": true,
+    "actual_qualifying_cover_proved": false,
+    "prescribed_source_occupation_upper_bound_proved": false,
+    "uniform_coefficient_crossing_proved": false,
+    "universal_coverage_proved": false,
+    "new_Lean_declarations": 0,
+    "exact_finite_assertions": 56877,
+    "duplicate_reruns_counted_again": false,
+    "independent_internal_reviews_recorded": true,
+    "research_validation": "research_directions/switch-defect-continuation-2026-12-08/validation.json"
+  },
+  "local_source_relocations": {
+    "ledger": "historical/relocations.json",
+    "ledger_sha256": "d95bafafb842d5277e6c382f373ee928153c20522d7d871a795f8d696d1cc8dc",
+    "scope": "Local archival paths only. Logical source keys and original byte hashes are preserved; published source links use the pre-cleanup research snapshot.",
+    "archived_files": 150,
+    "baseline_commit": "31df963f17187c7166ee943d14595ade008cd7dc"
   }
 }

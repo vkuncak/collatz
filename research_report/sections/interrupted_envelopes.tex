@@ -1,0 +1,1021 @@
+\section{Interrupted cumulative envelopes and stronger survivor restrictions}
+\label{envnew:section}
+
+The initial pair theorem extends in two directions. First, the next
+valuations may be arbitrary positive integers, provided that every
+exposed cumulative total stays below a specified envelope. The available
+allowance is proportional to the original source exponent $L$, so the
+word may leave the $(1,2)/(2,1)$ language immediately. Second, the
+envelope may restart at declared positions, with arbitrary valuations
+between its controlled intervals. An exact maximum charges the cost of
+each restart and yields a uniform central-band exclusion.
+
+One concrete consequence is already available for every nonbase member
+of the certified progression. Partition the first
+$K=2\lfloor3m/8\rfloor$ positions after the retained prefix into positive
+even blocks. If there are at most $\lfloor m/200\rfloor$ blocks and each
+obeys the cumulative cap below, every remaining completion misses the
+central band. This permits a number of restarts growing linearly with
+$m$. It is a proved statement about all words in that family; it is not
+a proof that the prescribed actual source admits such a partition.
+
+The occupation route also becomes sharper. A four-level weighted count
+strengthens the necessary near-target occupation, and an affine
+Diophantine inequality charges every return by its length, including
+long returns. Together they force a larger linear count of changes
+between expanding and contracting coefficients. A contrary
+source-dependent upper bound would exclude the same band, but that
+upper bound remains open. A formal counterfamily at the end of this
+section shows why the old initial-block threshold cannot be transferred
+to the same count of scattered pair slots.
+\source{research_directions/switch-defect-continuation-2026-12-08/README.md}
+
+\subsection{The unchanged contract and the coordinates being constrained}
+\label{envnew:contract}
+
+All statements retain the contract of Section~\ref{grow:contract}.
+In particular,
+\begin{equation}
+ \begin{gathered}
+ r=4+2^{54}j,\quad j\ge0,\qquad
+ L=2\cdot3^r+1,\quad N=2^L-1,\quad z=(3^{L+2}+13)/128,\\
+ p=16,\quad t=S_p=51,\quad
+ n=\lfloor17L/8\rfloor,\quad s=U_n,\quad m=n-p,\\
+ U_i=\lfloor(L+i+2)\kappa\rfloor-L-7,\qquad \kappa=\log_2 3.
+ \end{gathered}
+ \label{envnew:data}
+\end{equation}
+The actual prefix is the same sixteen-valuation word $P$, with odd
+endpoint $x$. Its source, original clock, and original target $N$ do
+not change when an envelope restarts. Write
+\[
+ \Lambda=\frac{3^m}{2^{s-t}},\qquad
+ \Gamma=\frac{3^{L+n+2}}{2^{L+7+s}}\in(1,2),\qquad
+ \Gamma_p=\frac{3^{L+p+2}}{2^{L+7+t}},\qquad
+ \Delta=U_p-t.
+\]
+Here $\Gamma$ uses the \emph{declared} critical terminal total $s$.
+It equals the actual $\Gamma_n$ for a full critical-total survivor;
+exposing a feasible shorter prefix alone does not assert that future
+total. The identities and bounds from the preceding section give
+\begin{equation}
+ \Gamma_p=2^{\Delta+\theta_p},\quad
+ \theta_p=\{(L+p+2)\kappa\}\in(0,1),\quad
+ \Delta\ge1,\quad
+ \frac{\Lambda}{\Gamma}=\frac1{\Gamma_p},\quad
+ \Gamma_p>56,\quad\Lambda<1/12.
+ \label{envnew:prefix-account}
+\end{equation}
+
+Keep $f_i$, $H$, and $A$ from~\eqref{grow:unrestricted}, and the
+central-band constants from~\eqref{grow:band-data}:
+\[
+ H=\sum_{i=p+1}^{n-1}f_i,\qquad
+ A=\frac{\Lambda}{3}+\frac{\Gamma}{3}H,\qquad
+ a=1+\Lambda,\quad c=\frac{62\Gamma}{3},\quad W=A-c-a>0,
+\]
+\begin{equation}
+ B_-=a+W/3\le Y-\Lambda x\le a+2W/3=B_+.
+ \label{envnew:band}
+\end{equation}
+The endpoint conditions $Y\ge N$, oddness, and $3\nmid Y$ remain in
+force, as do $\Gamma_0>1$, $m\ge64$, and $s-t-m\ge36$.
+The predeclared cut remains
+\[
+ i_{\rm cut}=p+\lfloor3m/4\rfloor.
+\]
+No suffix is fixed.
+
+A formal completion has positive integer valuations, the fixed prefix
+$P$, length $n$, terminal sum $S_n=s=U_n$, and every barrier
+$S_i\le U_i$. Its endpoint need not be an integer. The complete
+source congruence~\eqref{grow:source-filter}, including terminal oddness,
+is an additional condition for actualness. The original-target
+guard equivalence is used only for $r\ge4$ and $n\le3L-2$.
+Consequently a maximum over the stated formal family bounds every
+actual member, while formal attainment supplies no new source assertion.
+
+The proofs use the established phase-uniform calibration
+of Lemma~\ref{grow:finite-rotation}:
+\begin{equation}
+ \alpha h-\frac35\le\sum_{i=0}^{h-1}2^{-\{v+i\kappa\}}
+ \le\beta h+\frac35,\qquad
+ \alpha=\frac{7159}{10000},\quad
+ \beta=\frac{36341}{50000}.
+ \label{envnew:rotation}
+\end{equation}
+The finite rational premises and the uniform block-decomposition proof
+remain those already given. No new equidistribution or independence
+assumption is introduced.
+
+\subsection{Arbitrary initial valuations under a cumulative cap}
+\label{envnew:initial-family}
+
+Fix integers
+\[
+ 1\le q\le\lfloor(m-1)/2\rfloor,\qquad D\ge0,\qquad
+ d_0=p+2q,\qquad \rho=(8/9)^q.
+\]
+The new family imposes
+\begin{equation}
+ S_{p+h}\le t+D+\lceil3h/2\rceil
+ \qquad(1\le h\le2q).
+ \label{envnew:initial-cap}
+\end{equation}
+Every intermediate cumulative total is constrained; a bound only at
+$h=2q$ is insufficient. The remaining valuations are unrestricted
+apart from the common positivity, barriers, and terminal total.
+
+\begin{proposition}[Clipped attained maximum]
+\label{envnew:clipped-maximum}
+For arbitrary $D\ge0$, put
+\[
+ V_h=\min\{U_{p+h},\,t+D+\lceil3h/2\rceil\}
+ \quad(1\le h\le2q),\qquad
+ H_{\rm tail}=\sum_{i=d_0+1}^{n-1}f_i.
+\]
+The family is nonempty. Its maximum endpoint is $\Lambda x+C_{q,D}$,
+attained by $S_{p+h}=V_h$ through $h=2q$ and $S_i=U_i$ thereafter,
+where
+\begin{equation}
+ C_{q,D}=\frac{\Lambda}{3}
+       +\frac{\Lambda}{3}\sum_{h=1}^{2q}\frac{2^{V_h-t}}{3^h}
+       +\frac{\Gamma}{3}H_{\rm tail}.
+ \label{envnew:clipped-formula}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Both profiles whose minimum defines $V_h$ increase by at least one
+at every position, so their minimum does too. Its first entry is at
+least $t+1$. The join to $U_{d_0+1}$ is strictly increasing, and the
+terminal sum is $U_n=s$. The displayed profile therefore defines a
+positive valuation word satisfying all caps and barriers.
+
+Each nonterminal cumulative coordinate contributes the strictly
+increasing term $3^{n-1-i}2^{S_i-s}$ to the endpoint offset.
+All free coordinates are simultaneously maximal in this profile.
+The fixed coordinate $i=p$ contributes $\Lambda/3$; the controlled
+and free remaining coordinates give~\eqref{envnew:clipped-formula}.
+\end{proof}
+
+\begin{theorem}[Closed maximum with a source-sized allowance]
+\label{envnew:initial-maximum}
+If $0\le D\le\Delta-1$, there is no clipping, and
+\begin{equation}
+ C_{q,D}=\frac{\Lambda}{3}
+       +\frac{20\Lambda}{3}\,2^D(1-\rho)
+       +\frac{\Gamma}{3}H_{\rm tail}.
+ \label{envnew:initial-maximum-formula}
+\end{equation}
+It is attained by the valuations
+$(D+2,1,2,1,\ldots,2,1)$ on the first $2q$ positions after $P$,
+followed by the upper barrier profile. With
+$H_{\rm pre}=\sum_{i=p+1}^{d_0}f_i$, its exact loss is
+\begin{equation}
+ A-C_{q,D}
+ =\frac{\Gamma}{3}H_{\rm pre}
+  -\frac{20\Lambda}{3}\,2^D(1-\rho).
+ \label{envnew:initial-loss}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The barrier increments satisfy $U_{i+1}-U_i\ge1$ and
+$U_{i+2}-U_i\ge3$. At $h=2v$,
+$U_{p+h}\ge U_p+3v\ge t+D+3v+1$; at $h=2v+1$,
+$U_{p+h}\ge U_p+3v+1\ge t+D+3v+2$. Thus the entire cap lies
+below its barrier. Proposition~\ref{envnew:clipped-maximum} applies.
+For each pair of coordinates,
+\[
+ \frac{2^{\lceil3(2v+1)/2\rceil}}{3^{2v+1}}
+ +\frac{2^{\lceil3(2v+2)/2\rceil}}{3^{2v+2}}
+ =\frac{20}{9}(8/9)^v.
+\]
+Its geometric sum is $20(1-\rho)$.
+Substitution proves~\eqref{envnew:initial-maximum-formula};
+subtracting from $A$ gives~\eqref{envnew:initial-loss}.
+\end{proof}
+
+At $D=0$, the maximum is exactly that of
+Theorem~\ref{grow:sharp-maximum}, but the domain is larger.
+For example, repeated blocks $(1,1,3,1)$ satisfy the cap:
+their within-block cumulative totals $(1,2,5,6)$ lie below
+$(2,3,5,6)$, and every block adds six to both profiles.
+The word has already left the old pair language after its first two
+new valuations.
+
+The largest closed allowance is
+\begin{equation}
+ D_{\max}=\Delta-1
+ =\lfloor(L+18)\kappa\rfloor-L-59\ge(L-65)/2.
+ \label{envnew:max-allowance}
+\end{equation}
+The last bound uses odd $L$ and $\kappa>3/2$.
+Thus the allowance grows linearly with $L$; it is $64$ at the base
+$r=4$. At this allowance the cap is
+\begin{equation}
+ S_{p+h}\le U_p-1+\lceil3h/2\rceil.
+ \label{envnew:max-initial-cap}
+\end{equation}
+It permits a first valuation as large as $\Delta+1$ and later
+arbitrary positive valuations consistent with all the cumulative
+inequalities. No alphabet or constant-run restriction is imposed.
+\source{research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md}
+
+\subsection{An effective initial-envelope exclusion}
+\label{envnew:initial-threshold}
+
+Define
+\begin{equation}
+ q_{\rm env}(m)=
+ \left\lceil\frac{36341(m-1)+2270000}{108477}\right\rceil.
+ \label{envnew:qenv}
+\end{equation}
+
+\begin{theorem}[Uniform exclusion for every allowed initial cap]
+\label{envnew:initial-exclusion}
+Retain~\eqref{envnew:initial-cap}, $0\le D\le\Delta-1$, and
+$q\le\lfloor(m-1)/2\rfloor$. If $q\ge q_{\rm env}(m)$, then
+$C_{q,D}<B_-$. Every completion in this whole formal family is
+below the declared central band.
+\end{theorem}
+\begin{proof}
+By~\eqref{envnew:initial-loss}, the required inequality is equivalent to
+\begin{equation}
+ H_{\rm pre}-\frac23H>
+ \frac{62}{3}-\frac2\Gamma+
+ \frac{20\,2^D(1-\rho)-4/3}{\Gamma_p}.
+ \label{envnew:initial-band-comparison}
+\end{equation}
+Equation~\eqref{envnew:prefix-account} and $D\le\Delta-1$ give
+$2^D/\Gamma_p<1/2$. Since $\Gamma<2$ and $\rho>0$, the right side
+is strictly less than $62/3-1+10=89/3$.
+
+Split $H=H_{\rm pre}+H_{\rm tail}$ before applying the rotation
+estimates. They give
+\[
+ H_{\rm pre}-\frac23H
+ \ge\frac23\bigl[(\alpha+2\beta)q-\beta(m-1)\bigr]-\frac35.
+\]
+The threshold~\eqref{envnew:qenv} makes the bracket at least
+$227/5$, hence this lower bound is at least $89/3$.
+The strict upper bound on the right side of
+\eqref{envnew:initial-band-comparison} completes the proof, including
+an equality case in the integer threshold.
+\end{proof}
+
+The intermediate source-specific condition
+\begin{equation}
+ (\alpha+2\beta)q-\beta(m-1)
+ \ge\frac{152}{5}+\frac{30\,2^D-2}{\Gamma_p}
+ \label{envnew:source-threshold}
+\end{equation}
+is also sufficient: use $\Gamma<2$ and omit the strictly negative
+$\rho$ term in~\eqref{envnew:initial-band-comparison}.
+At $D=0$, $\Gamma_p>56$ recovers the earlier threshold $q_*(m)$.
+Thus the old threshold already excludes the broader zero-allowance
+envelope, while $q_{\rm env}(m)$ covers the entire allowance range.
+
+\begin{corollary}[Necessary exit and the declared cut]
+\label{envnew:initial-exit}
+An actual critical-total central-band survivor must satisfy
+\begin{equation}
+ S_{p+h}\ge U_p+\lceil3h/2\rceil
+ \quad\hbox{for some }1\le h\le2q_{\rm env}(m).
+ \label{envnew:necessary-cap-exit}
+\end{equation}
+For every integer $m\ge550$,
+$2q_{\rm env}(m)\le\lfloor3m/4\rfloor$.
+Also $q_{\rm env}(m)\le\lfloor(m-1)/2\rfloor$ for every $m\ge330$.
+The cut conclusion therefore applies to every nonbase certified
+progression member, for which $m\ge3084$.
+\end{corollary}
+\begin{proof}
+If~\eqref{envnew:necessary-cap-exit} never holds in the stated range,
+integrality gives~\eqref{envnew:max-initial-cap} there, contradicting
+Theorem~\ref{envnew:initial-exclusion}.
+For the cut, write $q_{\rm env}=\lceil a_0m+b_0\rceil$, where
+$a_0=36341/108477$ and $b_0=2233659/108477$.
+The sufficient affine bound
+$2(a_0m+b_0+1)\le3m/4-3/4$ holds when
+\[
+ m\ge\frac{2b_0+11/4}{3/4-2a_0}
+   =\frac{19062519}{34703}<550.
+\]
+Use $\lceil y\rceil<y+1$ and
+$\lfloor3m/4\rfloor\ge3m/4-3/4$.
+The separate domain inequality holds at $m=330$ and persists because
+$a_0<1/2$.
+\end{proof}
+
+The base has $m=330$ and $q_{\rm env}=132$; this uniform threshold is
+not asserted to fit its cut. The actual base trajectory already has its
+separate earlier barrier-failure certificate. Finite exact endpoint
+calibration gives the following additional distinctions:
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Allowance $D$ & First odd-endpoint exclusion $q$ & First real-band exclusion $q$\\
+\midrule
+$0$ & $123$ & $124$\\
+$1$ & $123$ & $124$\\
+$64=D_{\max}$ & $127$ & $128$\\
+$65$ (clipped) & $131$ & $131$\\
+$66$ (clipped) & $136$ & $137$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $q$ counts pairs of \emph{positions}, not a pair-language
+restriction. The last two rows use the general clipped maximum, outside
+the closed allowance theorem. None asserts exact-source realizability.
+An exit from~\eqref{envnew:max-initial-cap} remains a necessary condition
+for a survivor; it is not itself a coefficient crossing or descent.
+\source{research_directions/switch-defect-continuation-2026-12-08/family/envelope_receipt.json}
+
+\subsection{An exact maximum with delayed or interrupted caps}
+\label{envnew:interrupted-family}
+
+Choose $J\ge1$ disjoint intervals of odd-step indices
+\begin{equation}
+ \begin{gathered}
+ I_j=\{a_j+1,\ldots,b_j\},\qquad b_j-a_j=2q_j,\quad q_j\ge1,\\
+ p\le a_1<b_1\le a_2<b_2\le\cdots\le a_J<b_J\le n-1.
+ \end{gathered}
+ \label{envnew:schedule}
+\end{equation}
+Adjacent intervals are allowed. Put $I=\bigcup_j I_j$ and
+$K=|I|=2\sum_jq_j$. Let $G$ count the nonempty consecutive
+components of $\{p+1,\ldots,n-1\}\setminus I$. Then $G\le J+1$,
+and $G\le J$ if the first interval starts at $p$.
+
+On each interval impose
+\begin{equation}
+ S_{a_j+h}\le V_{a_j+h}
+ :=U_{a_j}-1+\lceil3h/2\rceil
+ \qquad(1\le h\le2q_j).
+ \label{envnew:local-cap}
+\end{equation}
+These are again all-prefix conditions. The cap starts from the barrier
+$U_{a_j}$; it does not assume that the actual entry is on that
+barrier. All positions outside $I$ remain free under the original
+constraints. In particular, neither an outside word nor a suffix is fixed.
+
+\begin{theorem}[Attained maximum over an interrupted family]
+\label{envnew:interrupted-maximum}
+The family defined by~\eqref{envnew:schedule}--\eqref{envnew:local-cap}
+is nonempty. Its exact maximum endpoint is $\Lambda x+C_I$, where
+\begin{equation}
+ \begin{split}
+ C_I&=A-\frac{\Gamma}{3}(H_I-R_I),\\
+ H_I&=\sum_{i\in I}f_i,\qquad
+ R_I=10\sum_{j=1}^Jf_{a_j}\bigl(1-(8/9)^{q_j}\bigr)<10J.
+ \end{split}
+ \label{envnew:interrupted-maximum-formula}
+\end{equation}
+It is attained at $S_i=V_i$ on $I$ and $S_i=U_i$ at every other
+free position $p<i\le n$.
+\end{theorem}
+\begin{proof}
+For an interval starting at $a$,
+\[
+ U_{a+h}-U_a
+ =\lfloor\{(L+a+2)\kappa\}+h\kappa\rfloor
+ \ge\lfloor3h/2\rfloor.
+\]
+Since $\lceil3h/2\rceil-1\le\lfloor3h/2\rfloor$, its cap never
+exceeds the barrier. Inside the interval the successive cap increments
+are one or two. The first value is $U_a+1$, strictly above any
+possible preceding cumulative sum. After the interval, the next free
+barrier or the first value of an adjacent cap joins positively.
+These arguments also apply at the fixed prefix $S_p=t\le U_p$ and
+the fixed terminal total $U_n$. Thus the proposed profile is feasible.
+
+Every allowed coordinate is simultaneously maximal, so the same
+ordered-numerator monotonicity as before proves global attainment.
+The normalized contribution on one interval has the exact sum
+\[
+ \begin{aligned}
+ \sum_{h=1}^{2q}f_{a+h}2^{V_{a+h}-U_{a+h}}
+ &=f_a\sum_{h=1}^{2q}
+       \frac{2^{\lceil3h/2\rceil-1}}{3^h}\\
+ &=f_a\sum_{v=0}^{q-1}
+       \left(\frac23+\frac49\right)(8/9)^v
+ =10f_a(1-(8/9)^q).
+ \end{aligned}
+\]
+Subtracting these contributions from their unrestricted counterparts
+in $A$ proves~\eqref{envnew:interrupted-maximum-formula}.
+Each interval contributes less than ten because $f_a<1$.
+\end{proof}
+
+The exact charge $R_I$ depends on the starting phase and length of each
+interval. The bound $R_I<10J$ is a uniform substitute, not an assertion
+that restarts are free. No source-height cost is reset, and no prime
+support or constant-run premise is used.
+\source{research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md}
+
+\subsection{The effective cost of interruptions and a linear restart budget}
+\label{envnew:restart-threshold}
+
+\begin{theorem}[Central-band exclusion for a declared schedule]
+\label{envnew:interrupted-exclusion}
+Under the complete contract and local caps, the sufficient condition
+\begin{equation}
+ (\alpha+2\beta)K-2\beta(m-1)
+ \ge\frac{153}{5}J+\frac65G+59
+ \label{envnew:interrupted-threshold}
+\end{equation}
+implies $C_I<B_-$. Equivalently, its integer form is
+\begin{equation}
+ 108477K\ge72682(m-1)+1530000J+60000G+2950000.
+ \label{envnew:integer-threshold}
+\end{equation}
+Every formal completion in the family is excluded, and therefore so is
+every exact-source subfamily and every restriction to a compatible suffix.
+\end{theorem}
+\begin{proof}
+The exact comparison from~\eqref{envnew:interrupted-maximum-formula}
+is
+\[
+ H_I-R_I-\frac23H>
+ \frac{62}{3}-\frac2\Gamma-\frac4{3\Gamma_p}.
+\]
+The right side is strictly less than $59/3$. Apply the rotation lower
+bound separately to the $J$ controlled intervals and the upper bound
+to the $G$ complementary intervals. Since $H=H_I+H_{I^c}$,
+\[
+ \begin{aligned}
+ H_I-R_I-\frac23H
+ &=\frac13H_I-\frac23H_{I^c}-R_I\\
+ &>\frac{(\alpha+2\beta)K-2\beta(m-1)}3
+       -\frac{51}{5}J-\frac25G.
+ \end{aligned}
+\]
+Condition~\eqref{envnew:interrupted-threshold} puts the final lower
+bound at least at $59/3$, proving the required strict comparison.
+Multiplication by $50000$ gives~\eqref{envnew:integer-threshold}.
+\end{proof}
+
+The less precise position-independent condition obtained from $G\le J+1$
+is
+\[
+ 108477K\ge72682(m-1)+1590000J+3010000.
+\]
+If $a_1=p$, replace the constant $3010000$ by $2950000$.
+For a given schedule, the actual gap count in
+\eqref{envnew:integer-threshold} can give a better certificate.
+When all controlled intervals end by $i_{\rm cut}$, their forced loss
+is already exposed at that cut. Every other exposed coordinate adds
+nonnegative loss, so this theorem establishes the original
+aggregate-loss contract for the entire family.
+
+\begin{corollary}[Linearly many restarts inside the original cut]
+\label{envnew:restart-budget}
+For every integer $m\ge3049$, let $K=2\lfloor3m/8\rfloor$.
+Partition the first $K$ positions after $p$ into $J$ adjacent positive
+even blocks, with
+\begin{equation}
+ 1\le J\le\lfloor m/200\rfloor.
+ \label{envnew:linear-restarts}
+\end{equation}
+If each block satisfies~\eqref{envnew:local-cap}, every completion is
+below the central band. All blocks end by the declared cut.
+In particular, this applies to every nonbase certified parameter.
+\end{corollary}
+\begin{proof}
+There is exactly one nonempty complementary interval, the final tail,
+so $G=1$. Also
+$K\ge3m/4-7/4$, $K\le\lfloor3m/4\rfloor$, and $K<m-1$.
+Subtracting the right side of~\eqref{envnew:interrupted-threshold}
+from its left side, and using $J\le m/200$, gives at least
+\[
+ \begin{aligned}
+ &\left[\frac34(\alpha+2\beta)-2\beta-\frac{153}{1000}\right]m
+       +2\beta-\frac74(\alpha+2\beta)-\frac{301}{5}\\
+ &\hspace{35mm}=\frac{4103m-12508611}{200000}>0,
+ \end{aligned}
+\]
+because $4103\cdot3049=12510047>12508611$.
+Every nonbase certified member has $m\ge3084$.
+\end{proof}
+
+The partition is a hypothesis, not a constructed decomposition of the
+actual source word. Nevertheless the extension has strict new formal
+coverage. Take a nonbase member and a two-block partition whose first
+block has length twelve. Its maximizing profile has, at position $p+13$,
+\[
+ S_{p+13}=U_{p+12}+1\ge U_p+20,
+\]
+because $3^{12}>2^{19}$ implies $U_{p+12}\ge U_p+19$.
+The maximal single initial cap at that position is only
+$U_p-1+\lceil39/2\rceil=U_p+19$.
+Thus the interrupted family excludes formal words outside every
+allowed initial envelope whose constrained range includes that
+position. This is additional coverage by the collection of families,
+not inclusion between every fixed pair of schedules or an assertion
+of actual realization.
+\source{research_directions/switch-defect-continuation-2026-12-08/interrupted_receipt.json}
+
+\subsection{The formal two-thirds boundary with sparse restarts}
+\label{envnew:asymptotic-subsection}
+
+The exact maximum also identifies where this relaxation stops excluding
+the band. The relevant size is now the number $K$ of controlled
+positions, rather than the number of pairs in one initial block.
+
+\begin{theorem}[Asymptotic threshold for a specified sublinear schedule bound]
+\label{envnew:asymptotic}
+Consider a sequence of certified progression members tending to infinity
+and interval schedules with $J=o(m)$. For every fixed $\varepsilon>0$,
+eventually along that sequence:
+\begin{enumerate}
+\item If $K\ge(2/3+\varepsilon)m$, the entire interrupted family lies
+      below the central band.
+\item If $K\le(2/3-\varepsilon)m$, there are an admissible odd
+      $Y$ in the band and a formal member with endpoint $X$ such that
+      \[
+       0\le X-Y<\Gamma/6<1/3.
+      \]
+\end{enumerate}
+The estimates are uniform in interval positions at fixed $(m,J)$,
+hence over any specified bound $J\le j_{\max}(m)=o(m)$.
+There is no single asserted cutoff for all unspecified little-o
+sequences. The second conclusion is a near-completion, not the full
+source congruence or an actual survivor.
+\end{theorem}
+\begin{proof}
+Let $\mu=1/(2\log2)$. The uniform rotation-average
+Lemma~\ref{grow:uniform-rotation} implies that, for each $\eta>0$,
+there is $M_\eta$ such that every interval of length $h$ has
+rotation-sum error at most $\eta h+M_\eta$.
+Summing over the $J$ intervals gives $H_I=\mu K+o(m)$ when
+$J=o(m)$. Also $H=\mu m+o(m)$ and $R_I<10J=o(m)$.
+The exact maximum and the band definition therefore give
+\begin{equation}
+ C_I-B_-=\frac{\Gamma\mu}{3}\left(\frac{2m}{3}-K\right)+o(m).
+ \label{envnew:asymptotic-margin}
+\end{equation}
+Since $1<\Gamma<2$, the negative linear margin proves the first claim.
+
+For the second, choose the least odd integer not divisible by three
+that is at least $\Lambda x+B_-$. Its excess over that lower edge is
+less than four, and the band width tends to infinity, so it eventually
+lies in the band. The retained source calculation gives $\Lambda x>N$.
+The positive margin in~\eqref{envnew:asymptotic-margin} places the
+attained maximum above $Y$.
+
+The minimum profile $S_{p+h}=t+h$ for $1\le h<m$, with terminal total
+$S_n=U_n$, satisfies every cap: at $a_j+h$, use
+$U_{a_j}\ge t+(a_j-p)+1$ and $\lceil3h/2\rceil\ge h$.
+Its offset is
+$\Lambda(1-(2/3)^m)<\Lambda<1<B_-$.
+Lower the nonterminal coordinates of the maximizing profile in
+increasing index order, one unit at a time, toward this minimum.
+Positive increments, all caps, all barriers, and the terminal total
+persist. Each unit changes the endpoint by
+$3^{n-1-i}2^{S_i-1-s}<\Gamma/6$.
+Stop at equality or immediately before passing $Y$ from above.
+\end{proof}
+
+For a single initial envelope, its non-tail term in
+\eqref{envnew:initial-maximum-formula} is uniformly bounded, since
+$\Lambda2^D<\Gamma/2<1$. The same argument therefore gives the
+initial threshold $q=m/3$, uniformly over $0\le D\le\Delta-1$.
+Below it by a fixed proportional margin, the conclusion concerns
+some member of the envelope family, not every fixed prefix within it.
+Neither asymptotic statement supplies a numerical cutoff for a
+specified $\varepsilon$; the effective certificates are
+Theorems~\ref{envnew:initial-exclusion} and
+\ref{envnew:interrupted-exclusion}.
+
+\subsection{A stronger four-level occupation condition}
+\label{envnew:occupation}
+
+The family theorems impose upper caps on cumulative sums. A different
+restriction follows directly from failure of the original loss test.
+Write
+\[
+ d=\lfloor3m/4\rfloor,\qquad q_{\rm cut}=p+d,\qquad
+ \delta_i=U_i-S_i\ge0,
+\]
+and split the rotation sum into the disjoint intervals
+\[
+ H_d=\sum_{i=p+1}^{q_{\rm cut}}f_i,\qquad
+ H_{\rm tail}=\sum_{i=q_{\rm cut}+1}^{n-1}f_i,\qquad
+ R_d=\sum_{i=p+1}^{q_{\rm cut}}f_i2^{-\delta_i}.
+\]
+The tail has $h=m-1-d$ positions.
+An actual central-band survivor necessarily satisfies
+\begin{equation}
+ H_d-R_d\le\frac23(H_d+H_{\rm tail})+\chi,\qquad
+ \chi=\frac{62}{3}-\frac2\Gamma-\frac4{3\Gamma_p}<\frac{59}{3}.
+ \label{envnew:loss-failure}
+\end{equation}
+This is also the exact nonstrict inequality for a feasible failure
+of the strict aggregate-loss test. Its endpoint transfer is unchanged
+from Section~\ref{grow:occupation}.
+
+For $v=0,1,2,3$, define the nested counts
+\[
+ E_v=\#\{i:p<i\le q_{\rm cut},\ \delta_i\le v\}.
+\]
+
+\begin{theorem}[Necessary weighted occupation profile]
+\label{envnew:weighted-occupation}
+Every feasible failure of the strict loss test satisfies
+\begin{equation}
+ 8E_0+4E_1+2E_2+E_3
+ >\frac{233093}{600000}m-\frac{324055155}{1000000}.
+ \label{envnew:weighted-count}
+\end{equation}
+The reverse weak inequality is therefore a sufficient central-band
+exclusion criterion for that prefix and all remaining completions.
+\end{theorem}
+\begin{proof}
+Let
+\[
+ \mathcal M=
+ \sum_{\substack{p<i\le q_{\rm cut}\\\delta_i\le3}}
+ f_i(16\,2^{-\delta_i}-1).
+\]
+At every other position, $2^{-\delta_i}\le1/16$, giving
+$R_d\le(H_d+\mathcal M)/16$.
+Combine this with~\eqref{envnew:loss-failure}:
+\[
+ \begin{aligned}
+ \mathcal M
+ &\ge\frac{13}{3}H_d-\frac{32}{3}H_{\rm tail}-16\chi\\
+ &>\frac{13\alpha}{3}d-\frac{32\beta}{3}h-9-\frac{944}{3}.
+ \end{aligned}
+\]
+The remainder error is $(13+32)/5=9$.
+Since $d\ge3(m-1)/4$ and $h\le(m-1)/4$, the last expression is
+at least
+\[
+ \left(\frac{13\alpha}{4}-\frac{8\beta}{3}\right)(m-1)
+       -\frac{971}{3}
+ =\frac{233093}{600000}m-\frac{324055155}{1000000}.
+\]
+At slacks exactly zero, one, two, and three, the factors in
+$\mathcal M$ are $15,7,3,1$. Since $f_i<1$, their unweighted sum
+is an upper bound, equal to $8E_0+4E_1+2E_2+E_3$.
+The strict lower estimate proves~\eqref{envnew:weighted-count}.
+\end{proof}
+
+Define
+\begin{equation}
+ \mathsf a=\frac{233093}{9000000},\qquad
+ \mathsf b=\frac{21603677}{1000000},\qquad
+ e_*(m)=\max\{0,\lfloor\mathsf a m-\mathsf b\rfloor+1\}.
+ \label{envnew:estar}
+\end{equation}
+Since the left side of~\eqref{envnew:weighted-count} is at most
+$15E_3$, every loss failure obeys
+\begin{equation}
+ E_3>\mathsf a m-\mathsf b
+ =0.02589922\ldots\,m-21.603677,\qquad E_3\ge e_*(m).
+ \label{envnew:shallow-count}
+\end{equation}
+The strict inequality explains the floor plus one, including an
+exactly integral lower bound. It improves the earlier count in
+\eqref{grow:necessary-occupation}.
+If every exposed slack is at least four, the loss test now succeeds
+for every $m\ge835$: its affine lower bound is positive at $835$ and
+nonpositive at $834$. This improves the preceding sufficient cutoff
+$1098$ without establishing the four-bit hypothesis for the actual
+unbounded family.
+
+The weighted criterion contains more information than this count
+corollary. If there are no exposed checkpoints with slack below three,
+then $E_3$ itself must exceed the right side of
+\eqref{envnew:weighted-count}, with fifteen times the slope in
+\eqref{envnew:shallow-count}.
+
+\begin{corollary}[Nested actual occupation intervals]
+\label{envnew:actual-occupation}
+Let
+\[
+ V_v=\#\{i:p<i\le q_{\rm cut},\
+         N\le y_i<(2^{v+1}+1)N\}\qquad(0\le v\le3).
+\]
+Every actual critical central-band survivor satisfies
+\begin{equation}
+ 8V_0+4V_1+2V_2+V_3
+ >\frac{233093}{600000}m-\frac{324055155}{1000000}.
+ \label{envnew:actual-occupation-count}
+\end{equation}
+\end{corollary}
+\begin{proof}
+At slack at most $v$, $\Gamma_i<2^{v+1}$.
+The retained guard and offset estimate gives
+\[
+ y_i<2^{v+1}(2^L+13/9+i/3)
+ \le2^{v+1}(2^L+L+7/9)
+ <(2^{v+1}+1)(2^L-1).
+\]
+The final inequality uses $v\le3$, $L\ge163$, and
+$2^L>16L+30$; the original guards give $y_i\ge N$.
+Thus $E_v\le V_v$ for each $v$, proving the result.
+\end{proof}
+
+These are visits with multiplicity to $[N,3N)$, $[N,5N)$,
+$[N,9N)$, and $[N,17N)$. The converse from an interval visit to a
+slack bound is not used. An upper bound for the weighted visits below
+\eqref{envnew:actual-occupation-count} would suffice, but is not proved.
+\source{research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md}
+
+\subsection{An affine separation that charges every return}
+\label{envnew:return-separation}
+
+The earlier return argument discarded gaps longer than $52$ before
+forcing sign changes. A length-dependent inequality instead permits
+every return to be included. Put
+\[
+ \lambda=\frac{65}{41}-\kappa>0,\qquad
+ \overline\lambda=\frac{11}{27265}>\lambda.
+\]
+
+\begin{lemma}[Universal affine Diophantine separation]
+\label{envnew:affine-separation}
+For every positive integer $D$ and every integer $w$,
+\begin{equation}
+ |D\kappa-w|\ge\frac1{41}-\lambda D.
+ \label{envnew:affine-bound}
+\end{equation}
+Equality holds at $(D,w)=(12,19)$ and $(53,84)$.
+\end{lemma}
+\begin{proof}
+The exact power comparisons
+\begin{equation}
+ 2^{1054}<3^{665},\qquad3^{306}<2^{485},\qquad3^{41}<2^{65}
+ \label{envnew:power-certificates}
+\end{equation}
+give $1054/665<\kappa<485/306<65/41$.
+In particular
+$\lambda<65/41-1054/665=11/27265$.
+If $D\kappa-w>0$, the integer $65D-41w$ is positive, so
+\[
+ D\kappa-w=\frac{65D-41w}{41}-\lambda D
+ \ge\frac1{41}-\lambda D.
+\]
+
+If $D\kappa-w<0$, set $w_D=\lfloor1054D/665\rfloor+1$;
+then $w\ge w_D$.
+For $1\le D\le61$, the following finite rational comparisons hold:
+\begin{equation}
+ w_D+\frac{65D}{41}-\frac{970D}{306}-\frac1{41}
+ \ge\frac{52}{6273}>0.
+ \label{envnew:contracting-certificate}
+\end{equation}
+Their minimum occurs at $D=41$. These are explicit finite premises
+recomputed by the accompanying verifier, rather than a scan
+extrapolated to untested lengths. Since $\kappa<485/306$, they give
+$w-D\kappa>1/41-\lambda D$.
+For $D\ge62$, use
+$\lambda>65/41-485/306=5/12546$.
+The right side of~\eqref{envnew:affine-bound} is then below the
+negative bound $-2/6273$ at $D=62$ and decreases thereafter.
+Nonnegativity of the absolute value completes these cases.
+
+Finally, $65D-41w=1$ at the two stated pairs, and both corresponding
+logarithmic differences are positive by the lower bound
+$\kappa>1054/665$. The expanding calculation is equality there.
+\end{proof}
+
+There is a precise limited sharpness statement. Any affine lower bound
+$|D\kappa-w|\ge A-BD$ must hold at both equality pairs. If the only
+summary information is a return count $M$ and a total length
+$D_{\rm total}$ with $12\le D_{\rm total}/M\le53$, convex interpolation
+of those two constraints gives
+\[
+ AM-BD_{\rm total}\le M/41-\lambda D_{\rm total}.
+\]
+Thus~\eqref{envnew:affine-bound} is optimal among single affine
+per-return bounds in that range of mean lengths. This does not assert
+optimality of the eventual sign-change bound or actual realization of
+the two equality pairs in an extremizing trajectory.
+
+\begin{theorem}[All-return variation and necessary sign changes]
+\label{envnew:sign-changes}
+Let $p<i_1<\cdots<i_E\le q_{\rm cut}$ be the checkpoints with
+$\delta_i\le3$, so $E=E_3$.
+For $E\ge2$, define
+\[
+ D_h=i_{h+1}-i_h,\quad
+ w_h=S_{i_{h+1}}-S_{i_h},\quad
+ \ell_h=D_h\kappa-w_h
+ =\log_2(\Gamma_{i_{h+1}}/\Gamma_{i_h}).
+\]
+Then, with $D_{\rm total}=i_E-i_1\le d-1$,
+\begin{equation}
+ \sum_{h=1}^{E-1}|\ell_h|
+ \ge\frac{E-1}{41}-\lambda D_{\rm total}.
+ \label{envnew:span-variation}
+\end{equation}
+Let $V$ count sign changes between consecutive $\ell_h$, setting
+$V=0$ when $E\le1$. Every feasible loss failure, and hence every
+actual central-band survivor, obeys
+\begin{equation}
+ V\ge\max\left\{0,\
+ \left\lfloor\frac{e_*(m)-1}{164}
+             -\frac{11(d-1)}{109060}\right\rfloor\right\}.
+ \label{envnew:sign-count-exact}
+\end{equation}
+In particular,
+\begin{equation}
+ V\ge\max\left\{0,\
+ \left\lfloor
+ \frac{16151369}{196308000000}m
+ -\frac{3004089041}{21812000000}
+ \right\rfloor\right\}.
+ \label{envnew:sign-count-linear}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Sum Lemma~\ref{envnew:affine-separation} over every return to obtain
+\eqref{envnew:span-variation}.
+Every selected $\Gamma_i$ lies in $(1,16)$, so its logarithm is in
+$(0,4)$; no $\ell_h$ vanishes, by irrationality of $\kappa$.
+Partition the nonempty return sequence into its $V+1$ maximal runs
+of constant sign. Within each run the logarithmic coefficient is
+monotone and its total variation is strictly less than four. Hence
+\[
+ 4(V+1)>\sum_h|\ell_h|
+ \ge\frac{E-1}{41}-\lambda D_{\rm total}
+ >\frac{E-1}{41}-\overline\lambda(d-1).
+\]
+Integer rounding and $E\ge e_*(m)$ give
+\eqref{envnew:sign-count-exact}.
+If $E\le1$, then $e_*(m)\le1$ and the stated right side is zero.
+
+For the linear version use $E>\mathsf a m-\mathsf b$ and
+$d-1\le3m/4-1$. The exact constants are
+\[
+ \frac{\mathsf a}{164}-\frac{3\overline\lambda}{16}
+ =\frac{16151369}{196308000000},\qquad
+ \frac{\mathsf b+1}{164}-\frac{\overline\lambda}{4}
+ =\frac{3004089041}{21812000000}.
+\]
+If $E\le1$, the count inequality bounds
+$m<(\mathsf b+1)/\mathsf a<873$, throughout which the displayed
+affine quantity in~\eqref{envnew:sign-count-linear} is negative.
+This also covers the empty-return case.
+\end{proof}
+
+The slope in~\eqref{envnew:sign-count-linear} is approximately
+$0.00008227565$, compared with the earlier short-return slope
+$2825881/115911000000\simeq0.00002437975$.
+The gain uses the total span of all returns instead of discarding
+every long gap. The signs are changes of the original multiplicative
+coefficient, not an asserted sign identity for additive actual-state
+increments. No distinct-state, finite-prime-support, repeated-word,
+or bounded-description premise is supplied by this argument.
+\source{research_directions/switch-defect-continuation-2026-12-08/occupation/occupation_span_receipt.json}
+
+\subsection{Why the initial-block threshold fails for scattered pairs}
+\label{envnew:scattered}
+
+The new interval theorem retains the height of every controlled
+position. Losing that information invalidates a tempting extension
+of the old initial-block result.
+
+\begin{proposition}[A formal central-band profile with many scattered slots]
+\label{envnew:scattered-limit}
+For every retained member with $m\ge349$, there is a positive formal
+completion satisfying all barriers and terminal total $s=U_n$ whose
+real endpoint lies strictly inside the central band and which has at
+least
+\begin{equation}
+ G_{\rm sw}\ge
+ \left\lfloor\frac45\left\lfloor\frac{m-2}{2}\right\rfloor\right\rfloor
+ \label{envnew:scattered-count}
+\end{equation}
+disjoint interior $(1,2)/(2,1)$ slots. This lower bound exceeds the
+old initial-block exclusion threshold $q_*(m)$.
+Endpoint integrality and the complete prescribed-source congruence
+are not asserted.
+\end{proposition}
+\begin{proof}
+Keep the fixed prefix and set
+\[
+ S_i=U_i-1\quad(p<i<n),\qquad S_n=U_n.
+\]
+The first new increment is at least $\Delta\ge1$, the interior
+increments are the positive increments of $U$, and the last is
+$U_n-U_{n-1}+1\ge2$. Thus the composition and all barriers are valid.
+Its offset is exactly $C=\Lambda/3+\Gamma H/6$.
+Direct subtraction gives
+\[
+ C-B_-=\frac{\Gamma H}{18}+\frac{62\Gamma}{9}
+              -\frac23-\frac{4\Lambda}{9}>0,
+\]
+\[
+ B_+-C=\frac{\Gamma(H-248)}{18}+\frac13+\frac{2\Lambda}{9}.
+\]
+The latter is positive because the rotation bound at $m=349$ gives
+$H\ge621333/2500>248$, and its lower bound increases thereafter.
+
+Put $Q=\lfloor(m-2)/2\rfloor$ and group the interior positions into
+the disjoint pairs
+$(p+2,p+3),\ldots,(p+2Q,p+2Q+1)$.
+Every valuation there is $U_i-U_{i-1}\in\{1,2\}$.
+Because $3/2<\kappa<2$, each pair has total three or four, hence
+is a switch slot or $(2,2)$.
+If $F$ pairs are $(2,2)$, telescoping gives
+\[
+ 3Q+F=U_{p+2Q+1}-U_{p+1}<2Q\kappa+1.
+\]
+The integer comparison $3^5<2^8$ gives $\kappa<8/5$, so
+$F<Q/5+1$ and $G_{\rm sw}=Q-F>4Q/5-1$.
+Integrality proves~\eqref{envnew:scattered-count}.
+
+Since $Q\ge(m-3)/2$, also $G_{\rm sw}>2m/5-11/5$.
+Writing $q_*(m)=\lceil A_0m+B_0\rceil$ with
+$A_0=36341/108477$ and $B_0=1508659/108477$, the difference
+\[
+ (2/5-A_0)m-11/5-B_0-1
+\]
+is increasing and equals $19758/3545>0$ at $m=349$.
+This proves $G_{\rm sw}>q_*(m)$.
+\end{proof}
+
+The endpoint is a real formal value above the original target; the
+construction does not claim it is an admissible odd integer or an actual
+survivor. It rules out applying the old initial-block threshold in a
+formal upper-endpoint argument using only a scattered-slot count.
+It does not rule out every possible larger count-only threshold.
+Here the cumulative profile
+stays one bit below the ceiling, instead of following a sustained
+slope-three-halves cap. The positions and heights of the slots carry
+the missing information.
+
+A final-only bound on a capped interval has a separate defect:
+it permits divisions to be moved toward the beginning, increasing
+earlier ordered-numerator terms while retaining the same final sum.
+The all-prefix quantifier in~\eqref{envnew:initial-cap} and
+\eqref{envnew:local-cap} is therefore part of the theorem, not a
+replaceable implementation condition.
+\source{research_directions/switch-defect-continuation-2026-12-08/review/SCATTERED_SWITCH_LIMITATION.md}
+
+\subsection{Evidence, transfer, and the next coverage obligation}
+\label{envnew:coverage}
+
+The uniform statements in this section have the ordinary proofs above.
+The current component records four finite exact suites:
+\begin{center}
+\small
+\begin{tabular}{p{.24\textwidth}rp{.49\textwidth}}
+\toprule
+Suite & Assertions & Principal finite scope\\
+\midrule
+Initial envelopes & $13{,}768$ &
+252 families, 19,305 compositions, clipping and base calibration.\\
+Interrupted envelopes & $7{,}528$ &
+248 schedules, 20,800 compositions, 1,050 interpolation steps.\\
+Occupation and span & $34{,}322$ &
+Power certificates, 61 contracting comparisons, rational constants,
+rounding, formal profiles and bounded-coefficient controls.\\
+Independent controls & $1{,}259$ &
+78 synthetic phase profiles, scattered-slot and frontloading checks.\\
+\midrule
+Total & $56{,}877$ & Excludes duplicate independent reruns.\\
+\bottomrule
+\end{tabular}
+\end{center}
+These assertion counts are bookkeeping for finite controls, not counts
+of uniformly covered residual inputs. The occupation profiles and
+bounded-coefficient paths used in implementation controls are not claimed
+to be actual words of the prescribed source. Earlier research sources
+and historical receipts remain frozen. Internal assistant reviews are
+recorded separately; no new Lean replay or external peer review is
+claimed.
+\source{research_directions/switch-defect-continuation-2026-12-08/validation.json}
+\source{research_directions/switch-defect-continuation-2026-12-08/REVIEW.md}
+
+The strengthened necessary conditions now give several precise
+alternatives for the next source-dependent theorem. An actual central-band
+survivor must violate the maximal initial cap by position
+$2q_{\rm env}(m)$. More generally, it cannot admit any
+declared interval cover satisfying~\eqref{envnew:integer-threshold};
+in particular it must violate at least one local cap in every partition
+permitted by Corollary~\ref{envnew:restart-budget}. It must also meet
+the weighted occupation and sign-change lower bounds.
+Proving that every actual candidate fails a barrier, admits a qualifying
+cap cover, or violates one of those lower bounds would settle the
+declared central-band contract.
+
+The remaining work is the membership or exclusion argument for the
+prescribed source. An upper bound on the number of cap violations,
+or on the minimum restarts needed for a qualifying cover, could provide
+one route. A source-dependent upper bound on the weighted visits or
+coefficient sign changes could provide another. The existing theorems
+do not supply either upper bound. Scattered-slot counts and final-only
+division totals are insufficient substitutes for their hypotheses.
+
+Even a complete critical-total central-band theorem would leave other
+endpoint bands, totals $n\le s<U_n$, and other residual parameters.
+The strategic objective remains an actual original-target coefficient
+crossing inside the safe budget of~\eqref{reassess:safe-budget}.
+The new exclusions advance the controlled-family side of that program;
+they establish neither the uniform crossing nor universal Collatz
+termination.

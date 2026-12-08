@@ -4,9 +4,12 @@ Date: **8 December 2026 — research resumed with stacked PR checkpoints**.
 Canonical baseline: **main** at
 **64cfc1f84133411262219cd64539f2e278fc51a1**, after
 [merged PR #35](https://github.com/vkuncak/collatz/pull/35).
-Current branch: **research/source-bit-forcing-2026-12-08**, based on that
-exact main commit. Its first new PR will target main. The next checkpoint
-will branch from its published head and target that PR branch.
+First stacked checkpoint: [PR #36](https://github.com/vkuncak/collatz/pull/36),
+**research/source-bit-forcing-2026-12-08**, published and verified at
+**d47c63095e608ea2668aef52ec867f17a90574c1**, targets main.
+Current branch: **research/entry-cutoff-envelope-2026-12-08**, based on that
+exact published head. Its PR will target the PR #36 branch and follows it
+in merge order.
 
 ## Goal, authorization, and current ownership
 
@@ -19,11 +22,11 @@ Record exact dependencies and merge order in the
 force-push without the corresponding authorization.
 
 The lead owns shared guidance, report, aggregate review and Git. Parallel
-work is isolated under `research_directions/source-bit-forcing-2026-12-08/`:
-arithmetic owns source curvature/inverse lifts, dynamics owns first-block
-variation credit, and strategy owns repeated-ramp exclusion and source-target
-quantifiers. Each direction receives an independent cross-review.
-Subsequent work uses a fresh component; do not edit frozen sources in place.
+work now uses `research_directions/entry-cutoff-envelope-2026-12-08/`.
+The lead owns the general-cutoff proof and report, dynamics supplies its
+focused checker, arithmetic owns the endpoint/source-height note, and
+strategy owns independent review under review/. The 26-file source-bit
+component is frozen at d47c630; do not edit its files in place.
 
 ## Current research result and precise remaining gap
 
@@ -50,11 +53,21 @@ nonbase full source, external peer review or universal proof is claimed.
 Complete statements and ordinary proofs, not finite sampling, establish
 the uniform results. See the component's provenance, review and receipt.
 
-The next stacked checkpoint examines general entry cutoffs and integrates
-the checked results into the report. A provisional D9 calculation has
-been independently confirmed and is being written and reviewed in full;
-it is not yet part of this frozen research component. Other bands,
-totals, parameter classes and universal coverage remain open.
+The current stacked checkpoint proves the exact general-cutoff maximum
+and its shared-phase compensation. At D=9 the resulting alternative
+source target is `W_(<=9)<=2100m`, or `48 B_(<=9)<=m`, sufficient for
+m>=658614 under the full retained strict-loss contract. This counts an
+enlarged class and is not a pointwise weakening of the D7 premise.
+The complete-word envelope has 130 internal and at most 910 complete
+words when the next crossing is guarded. The source bound is still open.
+The two new primary suites pass **42,842** exact controls, with **17,393**
+separate independent review controls and 25 review hash bindings.
+The endpoint-filter note attributes its extrema to inherited proofs and
+proves a lower bound on the direct late-word cofactor height after heavy
+charge. It supplies no source-count upper bound.
+This checkpoint also integrates both continuations into the report;
+its final build and review will be recorded before publication.
+Other bands, totals, parameter classes and universal coverage remain open.
 
 ## Preserved publication and recovery record
 

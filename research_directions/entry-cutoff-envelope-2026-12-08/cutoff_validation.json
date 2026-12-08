@@ -1,0 +1,160 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "assertions": 36873,
+  "categories": {
+    "D9_conditional_count": 1,
+    "D9_conditional_gap": 2,
+    "D9_conditional_threshold": 2,
+    "D9_linear_upper_envelope": 2,
+    "D9_vocabulary_envelope": 1,
+    "actual_base_cutoff_block_prices": 534,
+    "actual_base_final_D9_weight": 1,
+    "actual_base_first_branch_selected": 40,
+    "actual_base_first_entry_bound": 60,
+    "actual_base_guard_boundary": 1,
+    "actual_base_guards": 60,
+    "actual_base_hypotheses": 60,
+    "actual_base_initial_visit_canceled_once": 60,
+    "actual_base_joint_max_envelope": 60,
+    "actual_base_joint_phase_price": 1,
+    "actual_base_joint_phase_upper": 40,
+    "actual_base_new_whole_cut_ledger": 60,
+    "actual_base_original_carry_telescope": 60,
+    "actual_base_original_phase_interval": 1,
+    "actual_base_remaining_ledger": 60,
+    "actual_base_remaining_variation_credit": 60,
+    "actual_base_remaining_visit_count": 60,
+    "certified_phase_interval": 7,
+    "convex_chord_phase_samples": 7,
+    "convexity_formula_samples": 63,
+    "cutoff_constants": 3,
+    "cutoff_sign_switch": 3,
+    "depth_eight_late_delta_branch": 1,
+    "exact_kappa_upper_power": 1,
+    "exact_phase_switch_branches": 6,
+    "false_universal_delta_endpoint_negative_control": 1,
+    "false_universal_length_one_negative_control": 1,
+    "formal_cutoff_block_prices": 4130,
+    "formal_first_branch_selected": 570,
+    "formal_first_entry_bound": 798,
+    "formal_guards": 798,
+    "formal_hypotheses": 798,
+    "formal_initial_visit_canceled_once": 798,
+    "formal_joint_max_envelope": 798,
+    "formal_joint_phase_upper": 570,
+    "formal_new_whole_cut_ledger": 798,
+    "formal_original_carry_telescope": 798,
+    "formal_positive_deep_drop": 12,
+    "formal_remaining_ledger": 798,
+    "formal_remaining_variation_credit": 798,
+    "formal_remaining_visit_count": 798,
+    "general_max_envelope_samples": 21500,
+    "guarded_crossing_still_at_most_seven": 48,
+    "independent_certified_kappa_interval": 1,
+    "joint_phase_price_samples": 42,
+    "length_one_beats_empty_block": 1,
+    "length_one_beats_length_two": 1,
+    "negative_c_first_branch": 125,
+    "nonbase_size_comparison": 2,
+    "phase_chord_slope_condition": 1,
+    "phase_endpoint_samples": 122,
+    "phase_switch_inside_unit_strip": 2,
+    "rho_monotonicity_samples": 122,
+    "rho_sign_samples": 122,
+    "sharp_formal_first_boundary_attainment": 38,
+    "zero_and_two_dominated": 165
+  },
+  "details": {
+    "endpoint_control": {
+      "parameter_cases": 165,
+      "exact_phase_switches": [
+        {
+          "D": 7,
+          "delta": 40,
+          "exact_tie_f": "57586400627297518441985445199872/77977051476162930476475849327485"
+        },
+        {
+          "D": 8,
+          "delta": 200,
+          "exact_tie_f": "51330153529754977087248323218536942194791303304854633825698264823168458033628269606576331089730835875995198358870576057913072934341338105750569752211750912/71137537302004566799495815253128955390498124225748238249246247541863279050167284388523320777167627254060408173558922358956346276864553441208124340122898271"
+        }
+      ],
+      "negative_controls": [
+        "D9,delta65 disproves always using ell=delta",
+        "D7,delta65 disproves always using ell=1"
+      ]
+    },
+    "D9_target": {
+      "rho": "111637/11197440",
+      "upper_slope": "319261/25505280",
+      "boundary": "1234261/11197440",
+      "weight_coefficient": 2100,
+      "count_denominator": 48,
+      "first_positive_m": 658614,
+      "gap_slope": "166643/15940800000",
+      "gap_offset": "48184418389/6998400000",
+      "internal_vocabulary": 130,
+      "complete_guarded_vocabulary": 910,
+      "status": "Sufficient conditions only; neither actual-source budget is proved."
+    },
+    "formal_profiles": {
+      "profiles": 38,
+      "cutoff_cut_cases": 798,
+      "cutoffs": [
+        7,
+        8,
+        9,
+        10,
+        16,
+        32,
+        64
+      ],
+      "initial_slacks": [
+        65,
+        128
+      ],
+      "scope": "Positive formal words, arbitrary original relative phase, no actual-source realization asserted."
+    },
+    "actual_base": {
+      "r": 4,
+      "L": 163,
+      "cuts": [
+        54,
+        55,
+        119,
+        160,
+        200,
+        207,
+        209,
+        212,
+        214,
+        215
+      ],
+      "cutoff_cut_cases": 60,
+      "full_declared_q": 263,
+      "not_the_full_guarded_q": true,
+      "final_D9_W_low": 181340,
+      "final_D9_V": 182,
+      "scope": "Only the base source was materialized; selected new-cutoff checks, no frozen-suite replay."
+    }
+  },
+  "sha256": {
+    "research_directions/entry-cutoff-envelope-2026-12-08/CHECKER_SCOPE.md": "83875ec66bc00f46d4b5853a5a1b037d84a7faf9111ecefc99cb8401c91d968d",
+    "research_directions/entry-cutoff-envelope-2026-12-08/CUTOFF_ENVELOPE.md": "7fd5dd7bd66581d4477f4a41194265937c72486e675a9043f8777db7d584390a",
+    "research_directions/entry-cutoff-envelope-2026-12-08/report_fragment.tex": "131f47e2c71ad22f862e653d436a6fcf1de165d6827b2f7aa95b9211348caff5",
+    "research_directions/entry-cutoff-envelope-2026-12-08/verify_general_cutoff.py": "d3de4fadf24419b0c165662387f05c9270b246d97fd5997dfc7518324c1ae075",
+    "research_directions/source-bit-forcing-2026-12-08/dynamics/FIRST_BLOCK_VARIATION_CREDIT.md": "f1fd5251780e8567858ccec56efdac110866ce0855d73486b47e370586de51c4",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/WEIGHTED_DEEP_ENTRY_AND_BOUNDED_VOCABULARY.md": "74948d125ac7a8e8131efc87cda658956813802c476c4a4705755a0ee033ac37",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md": "9e940d61b45388c165ef0c30b97d7a195a636aaf3e7f56c96cd66cf7fa494467"
+  },
+  "scope": [
+    "Focused finite controls of the root's general-cutoff theorem; its complete ordinary proof remains separate.",
+    "Both max-envelope branches and their exact phase-dependent tie are checked.",
+    "Exact phase samples use rational logarithm intervals; no floating-point arithmetic.",
+    "Original coefficient and incoming carry are retained, including single initial-visit cancellation.",
+    "Only the base source is materialized; ten selected guarded cuts are not its full declared q.",
+    "W<=2100m and 48B<=m remain unproved actual-source premises; the strict-loss transfer requires every inherited endpoint hypothesis.",
+    "No frozen suite, historical suite, Lean replay, nonbase full source or external peer review."
+  ]
+}

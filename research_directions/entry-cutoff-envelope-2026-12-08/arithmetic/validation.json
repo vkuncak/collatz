@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "parent_checkpoint": "d47c63095e608ea2668aef52ec867f17a90574c1",
+  "assertions": 5969,
+  "categories": {
+    "actual_base_incoming_prefix": 1,
+    "common_source_unit_sixteen_bits": 1,
+    "completed_charge_denominator": 1,
+    "cutoff_nine_complete_source_word": 910,
+    "cutoff_nine_count_implication": 1,
+    "cutoff_nine_internal_envelope": 1,
+    "direct_late_target_sign_and_height": 3640,
+    "formal_charged_terminal_carry_lower_bound": 203,
+    "formal_completed_charge_to_carry": 204,
+    "formal_completed_charge_weight_cap": 1,
+    "formal_profile_positive_and_guarded": 1,
+    "full_cofactor_terminal_odd_modulus": 910,
+    "guarded_complete_envelope": 1,
+    "guarded_crossing_bound_independent_of_cutoff": 12,
+    "heavy_prefix_threshold_positive": 1,
+    "heavy_prefix_threshold_previous_integer": 1,
+    "height_carry_threshold": 1,
+    "height_control_hypotheses": 4,
+    "height_control_normalization": 4,
+    "inherited_extrema_specialization": 1,
+    "interval_arithmetic_filter_not_exact_suffix_feasibility": 1,
+    "nonbase_size_comparison": 1,
+    "ordinary_parameter_bit_length": 5,
+    "ordinary_precision_comparison": 61,
+    "suffix_countercontrol_exact_endpoints": 1,
+    "suffix_countercontrol_word_list": 1
+  },
+  "details": {
+    "vocabulary": {
+      "internal": 130,
+      "complete": 910,
+      "max_total": 16
+    },
+    "precision_controls_scope": "Integer comparisons only; no source integer is constructed for these r values.",
+    "source_cylinder_controls": {
+      "incoming_base_anchor": 207,
+      "incoming_inverse_depth": 364,
+      "candidate_words": 910,
+      "scope": "Exact finite source cylinders, not moving shallow or guarded realizations at their new parameter.",
+      "nonbase_full_sources_materialized": 0
+    },
+    "suffix_negative_control": {
+      "incoming_odd_value": 23,
+      "length": 2,
+      "total": 5,
+      "relative_barriers": [
+        2,
+        4,
+        5
+      ],
+      "words": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "endpoints": [
+        "53/8",
+        "107/16",
+        "109/16",
+        "113/16"
+      ],
+      "unattained_admissible_integer": 7,
+      "scope": "Small formal relative profile, not a prescribed-source trajectory."
+    },
+    "formal_charge_profile": {
+      "L": 163,
+      "cut": 263,
+      "charged_blocks_completed": 203,
+      "completed_weight": 20231973,
+      "carry_numerator_bits": 684,
+      "carry_denominator_bits": 679,
+      "scope": "Original coefficient/cofactor with a chosen guarded formal continuation after P; actualness is not asserted after P."
+    },
+    "height_algebra_controls": {
+      "configuration_count": 4,
+      "words_per_configuration": 910,
+      "scope": "Algebraic inputs satisfying the theorem's normalized inequalities; not asserted to be full source profiles."
+    }
+  },
+  "sha256": {
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/ENDPOINT_FILTER_AND_COFACTOR_HEIGHT.md": "c8e9052a3267ef2ad7fdd9ec79d2f89b201c3c41ea4a151ab635f657a0f118cf",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/verify_source_task.py": "ffe636caeb8da303ed1afcd45d658ae35a202e9b16d125f76162064e389034c5",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/report_fragment.tex": "517323490f910820ae34e2aae8d9f5fd3dc116e2fc38d3f9abaacd5e44347734",
+    "research_directions/entry-cutoff-envelope-2026-12-08/CUTOFF_ENVELOPE.md": "7fd5dd7bd66581d4477f4a41194265937c72486e675a9043f8777db7d584390a",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/SOURCE_CURVATURE_AND_EXACT_LIFTS.md": "0736c348987cba623859b30ba1867fbe8656f3d30d7b91a710e5df43ffb669a3",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/verify_source_lifts.py": "c90077d6bf5941291be36081d8e70052392658f72f37ea2ab0a2ba2a4aeb9be1",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/EARLY_RAMP_SOURCE_EXCLUSION.md": "cfc7f4eed3bfb4d9c5e7f095b895fd7f59b50e0b92dee295b9324d8aaa9a125a",
+    "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55",
+    "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md": "e3da09282393b5f37f0ff52e9085999d096b5e7e60de6eeef12d2d7abbcfac5f"
+  },
+  "scope": [
+    "Ordinary cofactor-height proof is separate from finite controls.",
+    "The endpoint extrema are an inherited specialization; interval compatibility does not imply exact suffix feasibility.",
+    "The 910 complete source-cylinder checks do not assert moving shallow-state or guard realizations.",
+    "The formal carry profile and normalized height controls are not actual nonbase trajectories.",
+    "No nonbase full source, Lean replay, external audit or source weight upper bound is claimed."
+  ]
+}

@@ -5,47 +5,47 @@ arithmetic and routes toward universal Collatz coverage. The goal is a
 complete proof, with every source, endpoint and coverage implication
 accounted for. The required uniform source bound remains open.
 
-## Current checkpoint: bounded-entry carry
+## Current research checkpoints
 
-The [430-page report](research_report/collatz_ordinal_report.pdf) integrates
-the latest proofs in **Section 9, pp. 98–108**. The new mathematical
-component is frozen at **ce24e17e00c842717728ec060a246727d5655d84**.
-[PR #35](https://github.com/vkuncak/collatz/pull/35) contains this checkpoint,
-the preceding reconstruction, the report and branch consolidation.
+[PR #36](https://github.com/vkuncak/collatz/pull/36) publishes the frozen
+source-bit checkpoint at **d47c63095e608ea2668aef52ec867f17a90574c1**.
+The next checkpoint is stacked directly on that head and adds the
+general-cutoff carry theorem and a report integration.
 
-- **Deep entries now have a proved carry budget.** Retaining their exact
-  incoming coefficient gives a sharper charge against downward slack
-  variation, in the original normalization.
-- **A fixed-depth source target remains.** The weighted bound
-  `W_(<=7)<=512m`, or the sufficient count `196 B_(<=7)<=m`, would
-  contradict retained nonbase strict-loss failure. Neither source
-  premise has been proved.
-- **The symbolic restrictions alone are insufficient.** Exponentially
-  many formal completions retain the real band, short residence and
-  many expensive renewals; an exponential subfamily also has all
-  specified long past words distinct. No actual source realization
-  is asserted.
-- **The next positive task is exact source arithmetic.** A precise,
-  explicitly unproved high-inverse-bit assertion at the first overweight
-  prefix would supply the target. Its sufficient reduction includes
-  the last block without assuming an extra guard.
+- **The first block contributes a linear variation credit.** For the same
+  depth-seven charged class, the sufficient source budget is now
+  `W_(<=7)<=1500m`, or `67 B_(<=7)<=m`.
+- **The entry cutoff can be optimized exactly.** Keeping the common phase
+  yields the alternative `W_(<=9)<=2100m`, or `48 B_(<=9)<=m`.
+  This counts a larger class; both source bounds remain open.
+- **Source curvature and inverse lifts are proved.** The exact source has
+  optimal affine precision on every cylinder and a common 55-bit slope.
+  Short-word lifts are explicit, but the number of zero lifts is unbounded
+  by the present argument.
+- **The entire marked formal family is excluded as actual.** Its common
+  long initial valuation-three run violates the inherited source repetition
+  bound. More complicated initial segments remain outside this exclusion.
+- **The next source task has precise endpoint scope.** It can use the full
+  actual feasible endpoint and the exact last charge. Direct late-word
+  logarithmic targets have a proved cofactor-height cost after heavy charge.
 
-The new component has complete ordinary proofs, independent internal
-review and **228,481 fresh exact assertions**. The preceding changing-slack
-component remains frozen at 29954f0 with 147,643 fresh assertions. The
-workspace rollback's lost local receipts are not reused as evidence.
-Only the actual base source is materialized; formal examples and finite
-inequalities are not nonbase full trajectories or a proof of Collatz.
+See the [source-bit component](research_directions/source-bit-forcing-2026-12-08/README.md)
+and [general-cutoff component](research_directions/entry-cutoff-envelope-2026-12-08/README.md)
+for complete ordinary proofs, checkers, internal reviews and scope. The
+[report README](research_report/README.md) identifies the actual compiled
+snapshot and final-page inspection. Source counts, unrestricted band
+exclusion and universal Collatz coverage are not proved.
 
-## One canonical branch
+## Stacked PR workflow
 
-**Main is the canonical home of completed work.** Use one temporary PR
-integration branch, with parallel directions in separate owned directories.
-Keep coherent checkpoints on that branch while its PR is open; after a
-user merge, continue from updated main. The [branch registry](research_directions/BRANCHES.md)
-records scope, ownership and the disposition of older remote tips.
-Additional branches need explicit focus, exact base, paths, dependencies
-and integration order. No separate active research branch is needed now.
+**Main is the canonical home of merged work.** The user's latest request
+is for stacked checkpoints: publish a coherent PR, then continue immediately
+on a new branch based on its verified head, with the next PR targeting its
+parent. The intended merge order is PR #36, followed by the next checkpoint.
+Parallel directions use separate owned directories on the current branch.
+The [branch registry](research_directions/BRANCHES.md) records exact bases,
+heads, dependencies and ownership. Merging or force-pushing requires the
+corresponding authorization.
 
 [CONTINUATION.md](CONTINUATION.md) records the original source, target,
 clock, horizon, guard conditions and exact next task. The ultimate goal

@@ -13,7 +13,8 @@ Do not merge or force-push without the corresponding authorization.
 
 | Branch | Exact base | Parent / intended order | Scope |
 |---|---|---|---|
-| `research/source-bit-forcing-2026-12-08` | `64cfc1f84133411262219cd64539f2e278fc51a1` | main; first new checkpoint after merged PR #35 | First-block variation credit, exact source curvature/lifts, and actual exclusion of the marked formal family. |
+| `research/source-bit-forcing-2026-12-08` | `64cfc1f84133411262219cd64539f2e278fc51a1` | [PR #36](https://github.com/vkuncak/collatz/pull/36) targets main; merge first | Frozen head `d47c63095e608ea2668aef52ec867f17a90574c1`: first-block credit, source curvature and marked-family exclusion. |
+| `research/entry-cutoff-envelope-2026-12-08` | `d47c63095e608ea2668aef52ec867f17a90574c1` | Targets the PR #36 branch; merge second | General-cutoff and phase-compensated ledger, exact source task, and integrated report. |
 
 The merged `research/changing-slack-renewals-2026-12-08` remote branch
 has been deleted. Its research snapshots `29954f0`, `ce24e17` and report
@@ -25,15 +26,15 @@ Parallel tasks on the current branch have distinct ownership:
 
 | Owner | Paths and focus |
 |---|---|
-| Lead/integration | Root guidance, report, aggregate receipts, branch registry, Git and PR publication; subsequent general-cutoff ledger analysis. |
-| Arithmetic | `source-bit-forcing-2026-12-08/arithmetic/`: exact source curvature and modular inverse refinements; independent strategy review. |
-| Dynamics | `source-bit-forcing-2026-12-08/dynamics/`: first-block carry/variation accounting and the weaker sufficient source budget; independent arithmetic review. |
-| Strategy | `source-bit-forcing-2026-12-08/strategy/`: early repeated-ramp source exclusion and exact target quantifiers; independent dynamics review. |
+| Lead/integration | Root guidance, report, aggregate receipts, branch registry, Git and PR publication; root general-cutoff proof files. |
+| Dynamics | Focused exact checker for the general-cutoff theorem, provided to the lead for integration. |
+| Arithmetic | `entry-cutoff-envelope-2026-12-08/arithmetic/`: exact endpoint-filter scope and accumulated-charge cofactor height. |
+| Strategy | `entry-cutoff-envelope-2026-12-08/review/`: independent ordinary proofs, checker and report-fragment review. |
 
 Paths in this table are relative to `research_directions/`. Reviewers
-report findings to the owner; they do not concurrently rewrite another
-owner's files. Shared report/root files remain lead-owned. The 24-file
-bounded-entry and 25-file changing-slack components remain frozen.
+report findings to the owner; shared report/root files remain lead-owned.
+The 26-file source-bit component is frozen at d47c630. The 24-file
+bounded-entry and 25-file changing-slack components also remain frozen.
 
 After each publication, record its PR URL and exact head here and in
 CONTINUATION.md before opening the next stacked checkpoint. Never keep

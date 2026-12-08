@@ -1,0 +1,32 @@
+{
+  "assertions": 5356,
+  "categories": {
+    "attained_formal_suffix_extrema": 60,
+    "base_incoming_word": 16,
+    "charge_carry_constant": 1,
+    "charged_terminal_carry_bound": 18,
+    "exact_late_word_target_identity": 255,
+    "formal_height_hypotheses": 9,
+    "formal_height_lower_bound": 2367,
+    "formal_normalized_height_identity": 2367,
+    "full_source_cofactor_identity": 1,
+    "height_threshold_margin": 1,
+    "height_threshold_product": 1,
+    "large_carry_hypothesis_negative_control": 1,
+    "nonbase_height_size_comparison": 1,
+    "sixteen_bit_source_slope": 1,
+    "source_congruence_terminal_oddness_equivalence": 255,
+    "suffix_interval_negative_values": 1,
+    "suffix_interval_not_exact_feasibility": 1
+  },
+  "checker_sha256": "c8292801be0789264860cc526434a580babd12eb96146c677bbbc7a1a0e46d18",
+  "reviewer": "parallel_source_strategy_workstream",
+  "scope": [
+    "Independent finite controls supporting an ordinary proof review.",
+    "Only the base source is materialized for full-word congruence checks.",
+    "Suffix extrema and constructed cofactor examples are formal, not prescribed-source prefixes.",
+    "The height controls do not prove any shallow-source charge bound.",
+    "No historical suite, nonbase full trajectory, Lean replay, or external peer review."
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,26 @@
+{
+  "baseline_commit": "2276b243f2dfa5555e2abce3d4abfb1e8b108393",
+  "scope": "Frozen research component; report integration has a separate validation record.",
+  "sha256": {
+    "research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md": "534719a897dae802f3926f12c4d824f2dba123b74c475e13134cab87f419f3d1",
+    "research_directions/source-cover-continuation-2026-12-08/README.md": "280e766320a85d533b3926460b39db5feb9f54869e3852034d41098047b8133a",
+    "research_directions/source-cover-continuation-2026-12-08/REVIEW.md": "80a0d51c63a56f10430c7e627372860206722325686c8898b537109445d68c74",
+    "research_directions/source-cover-continuation-2026-12-08/SOURCES.md": "4b3705208c5afccfcd5d005975dbac05e508b13ce126b8a8eab4b0a3067714a1",
+    "research_directions/source-cover-continuation-2026-12-08/cover/CANONICAL_CAP_COVERS.md": "6ec5a852e16e9fda5e66c9fd3dba255aeb8e906a56434ba12fb428fc59251e18",
+    "research_directions/source-cover-continuation-2026-12-08/cover/cap_cover_receipt.json": "e05a5495fac9d56986b8f10cb143eadc610dead5cfd5d2532f24a93f5ffd2e16",
+    "research_directions/source-cover-continuation-2026-12-08/cover/verify_cap_covers.py": "8d8a623e93228a9c1c71ed7d6ce3250a4224bf9a3c337d132ae7c3843e4dbb0f",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/CAP_COVER_REVIEW.md": "422ff0d79b2548a0cfc7242b6da68ffb52749a0584a55eec37785cf891dcb4e0",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_REVIEW.md": "237335f2c06cbf3307525a7de35763275edd5eab2900d22dd454162024ecc974",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md": "44e5658f378c8eed6ea039b72a26a7947a870509498b846f77f00b9f8d8d719b",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/order_receipt.json": "c19ba02a6de3e94347808184129afc764c8ee13f37beb2b8d6bc8630c80b0149",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/verify_order_rigidity.py": "7f8521961e020bab8af53e5bcc13f3a116547dbf01b6a59e775f98d247964862",
+    "research_directions/source-cover-continuation-2026-12-08/prime_escape_receipt.json": "5432b9cea86c8ad7209be0c633808692bd666842eaf192abba76e1cc0b48a931",
+    "research_directions/source-cover-continuation-2026-12-08/review/PRIME_ESCAPE_REVIEW.md": "9a8135bad400dc7324ffe15a3dc76f878a2f5de4dd1b6e07e05abc620417e306",
+    "research_directions/source-cover-continuation-2026-12-08/review/SOURCE_SUPPORT_REVIEW.md": "8049a6eed5ef6179f1c84d7ce97cf368c95654322d78890bda1a2675f1b58b67",
+    "research_directions/source-cover-continuation-2026-12-08/source/SHALLOW_PRIME_SUPPORT.md": "90978c4eb48a4fd2a7770b42ba97f6516e6c9d36852cf8a4410739e8d221b250",
+    "research_directions/source-cover-continuation-2026-12-08/source/source_support_receipt.json": "b964b3a5a8b137006cfa12c6ddce84dd8a330ccbb8e56e700e28ca800e00341d",
+    "research_directions/source-cover-continuation-2026-12-08/source/verify_source_support.py": "87ee90243ef25dca1c19e37c09e505ad1975693b9e3ab6ded9103d5ba8af05f2",
+    "research_directions/source-cover-continuation-2026-12-08/validate.py": "f8e3195a1b354c741a7ac790fd23925b233637403cf85b0a35dbcdcd6dc39c7f",
+    "research_directions/source-cover-continuation-2026-12-08/verify_prime_escape.py": "1c85be8ca24a5b37299389019a1afd9c99f5113d8d34e494e09307e18706ea4f"
+  }
+}

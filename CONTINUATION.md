@@ -1,13 +1,14 @@
 # Current continuation checkpoint
 
-Date: **8 December 2026 — interrupted envelopes and stronger survivor conditions**.
-Current research branch: `research/switch-defect-continuation-2026-12-08`.
-Parent main baseline: `b0234f391236798f318f0de75df55c8f0448aee7`, after
-[merged PR #28](https://github.com/vkuncak/collatz/pull/28).
+Date: **8 December 2026 — actual survivor constraints and the missing source cover**.
+Current research branch: `research/source-cover-continuation-2026-12-08`.
+Parent main baseline: `2276b243f2dfa5555e2abce3d4abfb1e8b108393`, after
+[merged PR #29](https://github.com/vkuncak/collatz/pull/29).
 The new component and this checkpoint record the continuation beyond that
 baseline; its proposed changes use a branch and PR.
 
-The current report integrates the research milestone
+At this research milestone the report remains the preceding edition. It integrates
+the research milestone
 `31df963f17187c7166ee943d14595ade008cd7dc` into a **352-page** edition.
 Its source links are pinned to that pre-cleanup snapshot. The preceding
 337-page edition remains available there, with its metadata archived under
@@ -16,6 +17,18 @@ Its source links are pinned to that pre-cleanup snapshot. The preceding
 ## Read first
 
 The latest research is
+[actual survivor constraints and the missing source cover](research_directions/source-cover-continuation-2026-12-08/README.md).
+Read its [canonical cap analysis](research_directions/source-cover-continuation-2026-12-08/cover/CANONICAL_CAP_COVERS.md),
+[actual order theorem](research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md),
+[prime-support theorem](research_directions/source-cover-continuation-2026-12-08/source/SHALLOW_PRIME_SUPPORT.md),
+[simultaneous escape theorem](research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md),
+and [integration review](research_directions/source-cover-continuation-2026-12-08/REVIEW.md).
+The component has complete ordinary proofs and 1,294,252 finite exact
+assertions. It supplies distinctness and the unit-equation zero/nonzero
+split, but no actual qualifying cover or contradictory arithmetic upper
+bound. Its report integration is a separate later record.
+
+Its immediate dependency is
 [interrupted envelopes and stronger survivor conditions](research_directions/switch-defect-continuation-2026-12-08/README.md).
 Read its [initial-envelope theorem](research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md),
 [interrupted-envelope theorem](research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md),
@@ -126,6 +139,64 @@ incompatibility, or another sufficient crossing condition. A new source-bit
 estimate is not a prerequisite for progress when a formal family maximum
 already excludes every source-compatible completion.
 
+## Results of the actual-source cover continuation
+
+The [new component](research_directions/source-cover-continuation-2026-12-08/README.md)
+retains every existing source, target, prefix, horizon, feasibility, critical
+total, and no-suffix band hypothesis. Its main results are:
+
+1. **Exact cover diagnostics.** Every valid even cap splits into eligible
+   adjacent pairs. Maximum capped capacity equals twice the maximum
+   matching size of the resulting path, and is at least
+   `max(0,d-E_0-E_1-1)`, where `d=floor(3m/4)`. Full-prefix partitions
+   have an optimal longest-block greedy rule when they exist, but one
+   locally invalid pair can prevent every such partition. A linear
+   dynamic program optimizes the full interrupted score, including both
+   start parities and the mandatory final gap. Capacity alone does not
+   pay restart costs. The existing formal slack-one central-band family
+   fails this score; its actualness is not asserted.
+2. **Actual order rigidity and distinctness.** For an actual segment
+   above `N` of length at most `h` and total valuation at most `T`,
+   `(3N)^10 >= h^10 T^133` makes every actual state comparison agree
+   with its multiplicative coefficient comparison. The inherited Rhin
+   estimate supplies the separation. The retained contract satisfies the
+   budget via `S_h<4L` and `N>L(4L)^14`. All actual checkpoints are
+   distinct; prior coefficient sign-change counts now give strict
+   extrema of the selected shallow-visit subsequence. A substitute-source
+   construction has arbitrarily many extrema with only two return types;
+   no generic growing return alphabet follows.
+3. **Prime support must grow.** Let `sigma_sh(r)` count distinct primes
+   across all `y_i+1` at selected shallow visits. Short nonzero-defect
+   returns, distinctness, and the published Beukers--Schlickewei theorem
+   give
+
+       sigma_sh(r) > (3r-866)/32,
+       sigma_sh(r) >= max(0,floor((3r-866)/32)+1).
+
+   In particular `sigma_sh(r)>=floor(r/16)` for every nonbase certified
+   parameter. The union is counted, not each individual state. A contrary
+   source bound `sigma_sh<=sigma_0` would exclude the band when
+   `3r>=32 sigma_0+866`; no such upper bound is established.
+4. **Many visits escape growing prime pools.** For any fixed finite set
+   `C` of positive odd rational centers at least one, an explicit constant
+   `R_C` and an exact finite inequality bound the number `U(C,S)` of
+   shallow visits whose shifted numerator is not `S`-smooth for any center.
+   If the prime pools vary with `m` and `2^(16|S_m|)=o(m)`, then
+
+       liminf U(C,S_m)/m >= 233093/[9000000(R_C+1)] > 0.
+
+   Here `C` is fixed, and the limit is along actual loss failures with
+   `m` tending to infinity. For `C={1}`, `R_C=7`. The pools may be chosen
+   after the trajectory. This rules out small-pool coverage of a survivor;
+   it does not supply that coverage from the source.
+
+The four current suites pass **1,294,252 exact assertions**, with independent
+internal assistant mathematical reviews and separate uniform written
+proofs. The validation checks all 745 prior frozen source hashes and 188
+historical formal-artifact hashes. No historical suite or Lean proof was
+replayed in this round. The base actual trajectory check retains its
+known barrier failure at index 216; no nonbase full orbit was materialized.
+
 ## Results of the interrupted-envelope continuation
 
 The [new component](research_directions/switch-defect-continuation-2026-12-08/README.md)
@@ -194,7 +265,7 @@ assistant reviews, and a reproducible validation driver. Its results are:
    A final-only cap also permits division frontloading and cannot replace
    the hypothesis at every prefix.
 
-The four current-round finite suites pass 56,877 exact assertions;
+That round's four finite suites pass 56,877 exact assertions;
 the independent rerun of one suite is not double-counted. The milestone
 research validation preserved the then-current 724 source hashes and
 188 historical formal-artifact hashes without replaying historical suites.
@@ -298,18 +369,21 @@ retains it in Section 2 and extends it in Section 3.
 
 ## Next concrete decision
 
-Read the [new cumulative and interrupted-cap results](research_directions/switch-defect-continuation-2026-12-08/README.md)
+Read the [new actual-survivor constraints](research_directions/source-cover-continuation-2026-12-08/README.md)
 first, then `grow:section` in the [opening theorem chapter](research_report/sections/growing_switch_exclusion.tex),
 then `reassess:contract` and `reassess:decoder` in the
 [revised assessment](research_report/sections/critical_reassessment.tex)
 before expanding computation.
 
-The next missing bridge is now specific: prove that an actual candidate
-has a qualifying interval cover, or bound its violations/restarts or
-occupation strongly enough to contradict the new necessary conditions.
-The explicit partition criterion is conditional; replaying its tests on
-one input does not prove its membership premise for all parameters.
-Do not repeat the settled initial-envelope or interrupted-cap maxima.
+The next missing bridge is now specific: force a qualifying interrupted
+score from the actual source, or contradict the necessary weighted
+occupation, selected actual extrema, or prime-support conditions. The
+full-prefix partition criterion can fail at one local pair; the interrupted
+score is the more flexible target. Replaying the exact cover algorithms on
+one input does not prove a uniform source theorem. Distinctness and the
+unit-equation degeneracy split have now been supplied; prime coverage or a
+contrary support upper bound remains missing. Do not repeat the settled
+envelope maxima, cover optimization, or generic distinctness argument.
 
 1. **Aggregate loss and occupation:** use the certified progression `r=4+2^54 j`, actual
    prefix `p=16` and `t=51`, `n=floor(17L/8)`, and critical total `s=U_n`.
@@ -326,10 +400,14 @@ Do not repeat the settled initial-envelope or interrupted-cap maxima.
    do not provide that upper bound. The strict loss test also cannot
    hold if every exposed slack is at most three.
    A further alternative is an upper bound violating the new full-span
-   sign-change count or the earlier short-return requirements. A finite return dictionary does not supply the
-   phase-unit theorem's fixed-prime coverage: the generic counterfamily
+   actual selected-extrema count or the earlier short-return requirements.
+   A finite return dictionary does not supply the phase-unit theorem's
+   fixed-prime coverage: the generic counterfamily
    rules out deriving it from actualness, distinctness, and bounded
-   height alone. A direct complete-word cylinder test at a shallow
+   height alone, and a two-type actual family permits linearly many turns.
+   Any prime-support or shifted-coverage estimate must contradict the new
+   explicit lower bounds; the source's arithmetic shape alone is not such
+   an estimate. A direct complete-word cylinder test at a shallow
    return still requires at least `(L-65)/2` preceding parameter bits.
 
 2. **Further family exclusions and full-source arithmetic:** the fixed-base three-bit decoder is proved

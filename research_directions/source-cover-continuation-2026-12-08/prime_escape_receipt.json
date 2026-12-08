@@ -1,0 +1,241 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "assertions": 388369,
+  "counts": {
+    "ordered_numerator_lower_bound": 1023,
+    "complete_source_residue": 1023,
+    "actual_word_oddness": 10241,
+    "actual_return_equation": 2046,
+    "integral_shifted_rhs": 73656,
+    "shifted_return_identity": 73656,
+    "positive_even_shifts": 73656,
+    "zero_defect_growth_identity": 78,
+    "zero_defect_uniform_growth": 78,
+    "fixed_coefficient_unit_reduction": 73578,
+    "minimal_zero_run_constant": 5,
+    "near_target_normalized_range": 20,
+    "center_one_seven_vertices": 1,
+    "covered_component_count": 17711,
+    "covered_vertices_bound": 17711,
+    "escape_rearrangement": 17711,
+    "product_unit_group_rank": 4,
+    "one_coefficient_generator_rank": 12,
+    "unit_bound_rank_exponent": 12,
+    "many_coefficient_primes_one_extra_rank": 1,
+    "positive_density_coefficient": 1,
+    "center_one_limit_coefficient": 1,
+    "short_word_total_certificate": 1,
+    "word_total_log_floor": 6,
+    "long_edge_density_charge": 5766,
+    "explicit_density_simplification": 17298,
+    "growing_prime_pool_square_root": 3072,
+    "repeated_state_distinctness_countercontrol": 1
+  },
+  "positive_words": 1023,
+  "zero_defect_pairs": 78,
+  "path_deletion_cases": 17711,
+  "zero_run_constants": [
+    {
+      "centers": [
+        "1"
+      ],
+      "R_C": 7,
+      "eta": "3/2",
+      "range_ratio": "17"
+    },
+    {
+      "centers": [
+        "5",
+        "7"
+      ],
+      "R_C": 65,
+      "eta": "21/20",
+      "range_ratio": "119/5"
+    },
+    {
+      "centers": [
+        "1",
+        "5",
+        "7"
+      ],
+      "R_C": 98,
+      "eta": "21/20",
+      "range_ratio": "119"
+    },
+    {
+      "centers": [
+        "5/3",
+        "7/3"
+      ],
+      "R_C": 21,
+      "eta": "7/6",
+      "range_ratio": "119/5"
+    },
+    {
+      "centers": [
+        "1",
+        "5",
+        "7",
+        "9/5",
+        "5/3",
+        "11/3"
+      ],
+      "R_C": 98,
+      "eta": "21/20",
+      "range_ratio": "119"
+    }
+  ],
+  "rank_controls": [
+    {
+      "pool": [],
+      "coefficients": [
+        "35/11",
+        "-221/19"
+      ],
+      "rank": 1
+    },
+    {
+      "pool": [],
+      "coefficients": [
+        "2",
+        "-3"
+      ],
+      "rank": 1
+    },
+    {
+      "pool": [],
+      "coefficients": [
+        "-1",
+        "1"
+      ],
+      "rank": 0
+    },
+    {
+      "pool": [
+        2
+      ],
+      "coefficients": [
+        "35/11",
+        "-221/19"
+      ],
+      "rank": 3
+    },
+    {
+      "pool": [
+        2
+      ],
+      "coefficients": [
+        "2",
+        "-3"
+      ],
+      "rank": 3
+    },
+    {
+      "pool": [
+        2
+      ],
+      "coefficients": [
+        "-1",
+        "1"
+      ],
+      "rank": 2
+    },
+    {
+      "pool": [
+        2,
+        3
+      ],
+      "coefficients": [
+        "35/11",
+        "-221/19"
+      ],
+      "rank": 5
+    },
+    {
+      "pool": [
+        2,
+        3
+      ],
+      "coefficients": [
+        "2",
+        "-3"
+      ],
+      "rank": 4
+    },
+    {
+      "pool": [
+        2,
+        3
+      ],
+      "coefficients": [
+        "-1",
+        "1"
+      ],
+      "rank": 4
+    },
+    {
+      "pool": [
+        2,
+        3,
+        5
+      ],
+      "coefficients": [
+        "35/11",
+        "-221/19"
+      ],
+      "rank": 7
+    },
+    {
+      "pool": [
+        2,
+        3,
+        5
+      ],
+      "coefficients": [
+        "2",
+        "-3"
+      ],
+      "rank": 6
+    },
+    {
+      "pool": [
+        2,
+        3,
+        5
+      ],
+      "coefficients": [
+        "-1",
+        "1"
+      ],
+      "rank": 6
+    }
+  ],
+  "distinctness_countercontrol": {
+    "source": 1,
+    "word": [
+      2
+    ],
+    "return_occurrences": 9,
+    "distinct_starting_states": 1,
+    "distinct_nonzero_endpoint_pairs": 1,
+    "purpose": "Repeated cycles cannot be counted as distinct unit solutions; the order-rigidity hypothesis is essential."
+  },
+  "source_sha256": {
+    "research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md": "534719a897dae802f3926f12c4d824f2dba123b74c475e13134cab87f419f3d1",
+    "research_directions/source-cover-continuation-2026-12-08/SOURCES.md": "4b3705208c5afccfcd5d005975dbac05e508b13ce126b8a8eab4b0a3067714a1",
+    "research_directions/source-cover-continuation-2026-12-08/verify_prime_escape.py": "1c85be8ca24a5b37299389019a1afd9c99f5113d8d34e494e09307e18706ea4f",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md": "44e5658f378c8eed6ea039b72a26a7947a870509498b846f77f00b9f8d8d719b",
+    "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md": "611ef5b599a44803f3626a38abd865f6bf0c6e7862b1b46b8701cf7e253e8fc6"
+  },
+  "external_inputs": {
+    "new": "Beukers--Schlickewei Theorem 1.1; imported bound 2^(8R+8), with coefficient-pair rank cost retained.",
+    "inherited": "Rhin separation, used through the order-rigidity theorem.",
+    "verified_by_finite_checks": false
+  },
+  "limitations": [
+    "Finite identities, counting controls and rational constants only; not a proof of the imported deep inputs.",
+    "No nonbase residual trajectory or full central-band survivor was constructed or replayed.",
+    "No contrary source-specific upper bound on prime support or occupation was proved."
+  ]
+}

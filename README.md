@@ -1,4 +1,4 @@
-# Collatz research: endpoint exclusions and the source problem
+# Collatz research: actual survivor constraints and the source problem
 
 Start with the [integrated research report](research_report/README.md)
 ([PDF](research_report/collatz_ordinal_report.pdf)) and the
@@ -8,39 +8,44 @@ crossing and universal Collatz termination are unproved**.
 
 ## Current results
 
-The newest [research component](research_directions/switch-defect-continuation-2026-12-08/README.md)
-extends the earlier initial-pair endpoint exclusion to arbitrary
-cumulative valuation caps and interrupted or delayed capped intervals.
+The newest [research component](research_directions/source-cover-continuation-2026-12-08/README.md)
+studies the missing bridge from interrupted-envelope exclusions to the
+actual trajectory. It proves exact cover diagnostics, actual state-order
+rigidity, and necessary growth of the prime support of near-target visits.
 The exact source progression, original Mersenne target, certified prefix,
 horizon, critical division total, central band, and every guard are retained.
 
-For a declared collection of capped intervals, the proof computes an
-attained maximum over every permitted outside word and suffix. An explicit
-cost per restart yields a useful consequence: for `m>=3049`, the first
-`2 floor(3m/8)` remaining odd positions may be partitioned into at most
-`floor(m/200)` adjacent even blocks, **provided every block obeys its
-cumulative cap**. The whole formal family then lies below the central band.
-The condition applies to every nonbase member of the prescribed progression;
-membership of the actual word in such a partition remains open.
+The existing exclusion applies whenever capped intervals achieve
+`108477K-1530000J-60000G >= 72682(m-1)+2950000`. The new analysis gives an
+exact linear dynamic program for that score, a matching characterization
+of maximum capped capacity, and a greedy rule for full-prefix partitions.
+One locally invalid pair can prevent every full-prefix partition; the
+more flexible interrupted criterion remains available. None of these
+algorithms proves that the prescribed source passes the score uniformly.
 
-A second result strengthens the necessary four-level occupation profile
-and coefficient sign-change count of a survivor. A formal counterfamily
-shows why the old initial-block threshold cannot be transferred to the
-same count of scattered pairs. A final-only division bound also cannot
-replace a cap required at every prefix.
+For an actual guarded candidate, the multiplicative coefficients determine
+the strict order of all states on the retained horizon. The required
+shallow visits are therefore distinct. Combining short returns with the
+Beukers--Schlickewei unit-equation theorem forces the union of primes in
+their shifted states `y_i+1` to have size greater than `(3r-866)/32`.
+A general theorem forces a positive fraction of visits to escape every
+center in a fixed finite dictionary, even when the allowed prime pool
+grows moderately. These are necessary survivor conditions; no contrary
+source-specific upper bound is proved.
 
 | Read | Purpose |
 | --- | --- |
 | [Report and reading guide](research_report/README.md) | Integrated statements, proofs, foundations, and current proof priorities |
 | [Continuation checkpoint](CONTINUATION.md) | Exact current contract, established results, remaining obligations, and next task |
+| [Actual survivor constraints](research_directions/source-cover-continuation-2026-12-08/README.md) | Cover algorithms, actual state order, prime-support growth, and simultaneous escape |
 | [Initial cumulative envelopes](research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md) | Arbitrary valuation patterns with a source-sized cumulative allowance |
 | [Interrupted envelopes](research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md) | Attained maxima, restart costs, and all-completion exclusions |
 | [Occupation and return span](research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md) | Stronger necessary survivor conditions and their exact exclusion transfer |
 | [Historical archive](historical/README.md) | Earlier cycle reports, plans, receipts, overview, and isolated replay instructions |
 
-The next decisive result must prove actual membership in a qualifying
-interval cover, control its required violations or restarts, or contradict
-the strengthened occupation/return conditions using the prescribed source.
+The next decisive result must force a qualifying interrupted score, or
+contradict the necessary occupation, actual extrema, or prime-support
+conditions using the prescribed source.
 Other bands, deficient totals, and residual parameters also remain.
 A family exclusion is a uniform theorem with its stated hypotheses; it is
 not an exhaustive source-coverage theorem.
@@ -68,12 +73,12 @@ Use Python 3.10 or newer. The research and integrity drivers below use the
 standard library:
 
 ```sh
-python research_directions/switch-defect-continuation-2026-12-08/validate.py
+python research_directions/source-cover-continuation-2026-12-08/validate.py
 python research_report/check_sources.py
 python tools/check_historical.py
 ```
 
-The new mathematical component records **56,877 finite exact assertions**,
+The new mathematical component records **1,294,252 finite exact assertions**,
 with separate written uniform proofs and independent internal assistant
 reviews. The report checker verifies its frozen source dependencies and
 historical formal-artifact hashes; it does not run Lean. The archive checker

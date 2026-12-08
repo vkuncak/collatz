@@ -8,7 +8,8 @@ and finite experiments keep their separate scopes.
 ## Consolidated working state
 
 The active integration branch is
-**`integration/consolidated-research-2026-12-08`**, with one PR to main.
+**`integration/consolidated-research-2026-12-08`**, published as
+[PR #44](https://github.com/vkuncak/collatz/pull/44) to main.
 It combines fetched main at
 `48d96a493c08018ba1cd3fdc7e0f92150a0c2901` with the complete latest
 annulus continuation at `5ae2173839d11f38928b01261a225ab634b884cd`.

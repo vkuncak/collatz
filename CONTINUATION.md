@@ -6,6 +6,11 @@ Date: **8 December 2026 — branch consolidation and sequence-existence review**
 
 **Use `integration/consolidated-research-2026-12-08` for the current
 consolidation.** Main is the canonical home once its PR is merged.
+The consolidation and research supplement are published in
+[PR #44](https://github.com/vkuncak/collatz/pull/44), targeting main.
+Its initial verified research head is
+`4049b4e970a6a492b73863a1bfcc632018cf68db`; subsequent publication
+metadata commits stay on the same branch.
 The user's latest request to consolidate work supersedes the automatic
 creation of another stacked checkpoint branch.
 

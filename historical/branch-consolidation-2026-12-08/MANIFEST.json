@@ -116,5 +116,12 @@
   "remote_branches_deleted": false,
   "compiled_report_rebuilt": false,
   "source_preservation_audit_sha256": "2287e2fbd16616583e1e2947a453ea3b8b3b8bd69163cd319f2fe03a5e68b0ea",
-  "source_preservation_receipt_sha256": "a887e7030efb851db8a3d058425a899a364e86f381d3a4db3b57545aab162560"
+  "source_preservation_receipt_sha256": "a887e7030efb851db8a3d058425a899a364e86f381d3a4db3b57545aab162560",
+  "publication": {
+    "pull_request": 44,
+    "url": "https://github.com/vkuncak/collatz/pull/44",
+    "base": "main",
+    "initial_verified_head": "4049b4e970a6a492b73863a1bfcc632018cf68db",
+    "state_at_publication": "open"
+  }
 }

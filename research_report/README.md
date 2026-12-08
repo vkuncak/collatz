@@ -6,7 +6,7 @@ Current edition: **8 December 2026 — uniform reductions inside the sufficient-
 
 PRs #42 and #43 are merged into main. The active
 `integration/consolidated-research-2026-12-08` branch also includes the
-complete subsequent annulus-forward calibration. Its single PR collects
+complete subsequent annulus-forward calibration. [PR #44](https://github.com/vkuncak/collatz/pull/44) collects
 the remaining work and current instructions; see the
 [branch map](../research_directions/BRANCHES.md).
 

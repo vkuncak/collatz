@@ -28,12 +28,12 @@
   "remote_branches_deleted": false,
   "files_sha256": {
     "AGENTS.md": "c39f18fb5ca7597284879f1adc66f90c4d136a0a19d6423979f660e23eee90a8",
-    "CONTINUATION.md": "80969c6cf7573ded5a26301d1fce94354a0345ccf0895bc9de6c84ed41f86cc9",
-    "README.md": "c27a038bd5931ebc3a14b5882dbf07a9a8b9e36d89888fa182f7d8465eb95665",
+    "CONTINUATION.md": "502f0a4c2530a939a135483b8f2c3460743aea1278a357d634f064d9bf00df10",
+    "README.md": "48dc90ccaa93287114a78c31741197d27e138c749600cab5ab3fd908b3f0e20d",
     "historical/branch-consolidation-2026-12-08/README.md": "8bcd67d44b4158bfad4efe8da0ab238238af3153b8e1702dafad50c2d7fd6ebf",
-    "research_directions/BRANCHES.md": "9eb150d748bc6848a552e02a8cbffe76fe3ef945ce7a59f7b44e4a7d15932f35",
-    "research_report/README.md": "65d354a31d7d3fc8d50279407fc7510df3f7822076f0710819367fd63277324b",
+    "research_directions/BRANCHES.md": "41d6d116301191e63dbcc004421872e2c3ef0d07c9cdbe78068ef917aaadf41b",
+    "research_report/README.md": "aa733f0df36fb33140bd59393c53306339eaeabd80c07c218141f4f3a7144215",
     "tools/check_consolidation.py": "07be269a96a9519feedb43e1cbdc4dfdfcd3e7943f3fc54384e73acf4256fdd2",
-    "historical/branch-consolidation-2026-12-08/MANIFEST.json": "e13b06002026ad0129000cda0f27a20fd7af4619a4d2e04dfca994f52a7eecfc"
+    "historical/branch-consolidation-2026-12-08/MANIFEST.json": "d04329e3d7e372e08158ade5c5a47c1f120d806bd4843423ae4de886ce3bf58f"
   }
 }

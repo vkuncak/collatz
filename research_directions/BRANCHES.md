@@ -18,8 +18,9 @@ was then merged into main. The original published heads `36ef132` and
 may still appear as stale local tracking references; those are not live
 work assignments.
 
-Keep this consolidation on one active branch. Do not create another
-stack merely because an archived instruction says to do so. After its
+Keep this consolidation on one active branch. The work is published in [PR #44](https://github.com/vkuncak/collatz/pull/44)
+to main, initially at `4049b4e970a6a492b73863a1bfcc632018cf68db`.
+Do not create another stack merely because an archived instruction says to do so. After its
 PR is merged, fetch main and verify the integration head's ancestry
 before resuming from the consolidated baseline.
 

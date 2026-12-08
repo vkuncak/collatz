@@ -46,23 +46,32 @@ The sufficient-set mathematics is frozen and remotely verified at
 sufficient-set research in Section 2, pp. 22–28, and the preserved
 endpoint work in Section 15, pp. 146–154. No branch was rebased or force-pushed.
 
-## Published residual checkpoint and active recursive continuation
+## Published residual and recursive checkpoints; active forward continuation
 
 PR #41 is merged; its published head is remotely verified at
 **cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f**, including the 479-page
 report. The residual branch, **research/sufficient-set-residuals-2026-12-08**,
-based on that exact head. Its PR will follow #41 and target main,
-after verifying the exact parent head's ancestry in the fetched main.
+starts from that exact head. Its PR follows #41 and targets main,
+after the exact parent head's ancestry was verified in fetched main.
 No rebase, force-push or assistant merge has been performed.
 
 [PR #42](https://github.com/vkuncak/collatz/pull/42) is published and
 remotely verified at **77fb8e8bf4b5afd451cbbc730577e7c3199c565e**,
-including the 484-page report. The next active branch is
+including the 484-page report. The subsequent recursive branch is
 **research/recursive-sufficient-set-2026-12-08**, based on that exact
-published head. Its intended merge order is after #42, and its PR will
-target that branch unless the parent merges first.
+published head. [PR #43](https://github.com/vkuncak/collatz/pull/43) is
+published and remotely verified at
+**36ef13203352be50d39c719149737ad2f9b93442**. It targets the #42
+branch while that parent remains open.
 
-The next component develops a direct-ancestor depth obstruction,
+The active next branch is
+**research/annulus-forward-mergers-2026-12-08**, based on that exact
+published #43 head. Its intended merge order is after #43. It starts
+with a bounded forward/merger calibration on the exact annulus 17
+stress class. A subsequent report integration must include the completed
+recursive proofs; the current PDF remains the 484-page #42 edition.
+
+The residual component proves a direct-ancestor depth obstruction,
 an unbounded inverse family inside the prior common remainder,
 descending even-run refinements for all 63 exit patterns, and a
 necessary remaining merger-length bound. A common remaining class
@@ -105,6 +114,23 @@ controls, with 22 review bindings. All 1,107 parent source hashes and
 28 frozen parent component files are preserved. The mathematical checker
 binds the parent report snapshot; the lead separately verifies that
 the 484-page report tree is unchanged at this checkpoint.
+
+The first new forward experiment is preserved under
+`research_directions/annulus-forward-mergers-2026-12-08/`: at h=15,16,53 it selects
+the least source in each of the two ternary unit classes, searches up
+to 5,000 actual shortcut steps, and records the first smaller-S return
+or earlier meeting with the known orbit of 20. Six point results are
+not a uniform h theorem. A contracting observed word can be extended
+to its exact guarded arithmetic progression, with its remaining binary
+refinements left explicit. No new genuine two-arm family is inferred
+from an ordinary forward return.
+All six samples return to a smaller S member at clocks
+120,128,117,123,397,460, with no earlier orbit-20 meeting. Their
+contracting words extend to six exact guarded progressions, each
+fixing 14–135 additional binary digits. The canonical run passes
+4,096 primary checks over 1,345 actual steps. The lead independently
+reproduced the sample values and progression coefficients without
+recounting them. This initial work is not an h-uniform cover.
 
 ## Latest steering: sufficient-set mergers are the main search
 

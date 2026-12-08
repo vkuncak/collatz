@@ -92,6 +92,14 @@ depth and misses the entire class `v_3(x−20)=17`. A separate argument
 shows why a complete system with finitely many base inputs must also
 use forward paths or genuine two-arm mergers. These new proofs are recorded in the component;
 the 484-page report remains the preceding published edition.
+[PR #43](https://github.com/vkuncak/collatz/pull/43) publishes this
+mathematical checkpoint at **36ef13203352be50d39c719149737ad2f9b93442**,
+stacked on #42. Work continues on
+**research/annulus-forward-mergers-2026-12-08** from that exact head.
+Its [initial calibration](research_directions/annulus-forward-mergers-2026-12-08/README.md)
+records six actual smaller-S forward returns and their exact infinite
+progression extensions. Those six refinements do not provide coverage
+uniform in the expanding repetition depth.
 
 The [consecutive-cofactor component](research_directions/source-cofactor-relations-2026-12-08/README.md)
 adds an exact normalized-height dichotomy, a guarded-window theorem

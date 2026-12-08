@@ -1,0 +1,231 @@
+\subsection{A marked formal family beyond the mechanical exclusion}
+\label{boundedformal:section}
+
+The current source-count problem cannot be reduced to the existing
+residence restrictions and long-word injectivity alone. The following
+construction retains the original source value, protected prefix,
+coefficient scale, barriers, critical total, and strict \emph{real}
+central band. It does not assert actual odd checkpoints or full source
+congruence after the protected prefix.
+
+Start with the frozen changing-slack completion. Its first slack-one
+hit is at $A=p+a$, where
+\[
+ L/4-33/2<a<3L/7,
+\]
+and its unmarked tail has $\delta_i^0=w_i-1$ for $A<i<n$,
+$\delta_n^0=0$, and $w_i=U_i-U_{i-1}$. Put
+\[
+ T=n-A-1=m-a-1,\qquad F=\lfloor T/96\rfloor.
+\]
+Then
+\begin{equation}
+ F>\frac{95L}{5376}-\frac{19}{16},\qquad
+ F\le T/96<m/96<17L/768<L/20.
+ \label{boundedformal:size}
+\end{equation}
+\source{research_directions/changing-slack-renewals-2026-12-08/renewal/CHANGING_SLACK_MECHANICAL_TAILS.md}
+
+\begin{lemma}[Two deterministic mark sites per block]
+\label{boundedformal:sites}
+Every twelve consecutive barrier increments contain an adjacent pair
+$22$. In each complete block of indices $A+96j+1,\ldots,A+96j+96$,
+choose the first end of such a pair within slots $1,\ldots,12$, and
+the first end within slots $49,\ldots,60$. Denote them by
+$c_j^0,c_j^1$; their offsets lie in $[2,12]$ and $[50,60]$.
+\end{lemma}
+\begin{proof}
+The barrier symbols are one and two. By $3^{12}>2^{19}$, a
+twelve-symbol sum is at least nineteen. Without an adjacent $22$
+it would contain at most six twos and have sum at most eighteen.
+The candidate sites therefore exist. The same exact comparisons
+$3^2>2^3$ and $3^3<2^5$ rule out $11$ and $222$.
+\end{proof}
+
+Choose exactly one candidate in each complete block. Let $b_i$ be one
+at chosen sites and zero elsewhere, including the last incomplete block,
+and replace only the nonterminal tail by
+\begin{equation}
+ \delta_i=w_i-1-b_i,
+ \qquad S_i=U_{i-1}+1+b_i \quad(A<i<n).
+ \label{boundedformal:profile}
+\end{equation}
+The prefix through $A$ and final total $S_n=U_n$ are unchanged.
+Distinct choices give exactly $2^F$ distinct formal valuation words.
+
+\begin{theorem}[Full real-band family with expensive short renewals]
+\label{boundedformal:fallback}
+For $L\ge3500$, every such word has positive valuations, all barriers,
+positive real checkpoints above the original target, the critical total,
+and the strict real central band. Every visit $A+1,\ldots,q$ is a
+complete one-visit expensive renewal in the original partition. Hence
+\[
+ B_*\ge d-a>\frac{261L}{224}-\frac{55}{4},\qquad
+ \mathcal W\ge79648(d-a),
+\]
+\[
+ \Delta e>\frac m{60}+\frac{7L}{48}-\frac{361}{180}.
+\]
+Every constant-slack episode beginning at or after $p$ has at most
+three visits, and every mechanical valuation interval there has at most
+$191$ visits.
+\end{theorem}
+\begin{proof}
+At a mark, $w_{i-1}=w_i=2$. Raising $S_i$ by one changes the adjacent
+valuation pair from $2,2$ to $3,1$. Consecutive marks are separated
+by at least $96+2-60=38$ and at most $96+60-2=154$, so these edits
+do not overlap. Every tail slack is zero or one. No mark lies at
+$A+1$ or $n-1$, so the first tail valuation and the final valuation
+retain their parent values. All original real-state guards follow
+from positive carry and $\Gamma_i>1$.
+
+Write $G^0=\sum_{p<i<n}f_i2^{-\delta_i^0}$ and
+$G=\sum_{p<i<n}f_i2^{-\delta_i}$. Each mark adds $f_i/2<1/2$,
+so $0<G-G^0<F/2<L/40$. The endpoint coefficient and band constants
+are unchanged. The lower-band margin increases, while the original
+scaled upper margin becomes
+\[
+ \frac3\Gamma(B_+-C)
+ >\frac{5L-4286}{96}-\frac L{40}
+ =\frac{13L-21430}{480}>0.
+\]
+Thus both strict real band edges survive. No endpoint integrality,
+oddness, or nondivisibility by three follows.
+
+Equation~\eqref{boundedformal:profile} gives $S_i>U_{i-1}$, so every
+tail visit is an anchor and its next crossing is immediate. Its
+undershoot is zero or one. This includes the complete final block
+$q\to q+1$, since the full formal profile is defined there. The
+count and charge bounds follow, and lowering slack can only increase
+the original-scale carry, preserving its parent lower bound.
+
+The ramp strictly decreases slack. In the unmarked tail, zeros are
+isolated and runs of ones have length at most two. A mark replaces
+the end of a $22$ pair by a zero, followed by the already zero level
+forced by the absence of $222$. It creates at most two consecutive
+zeros. The join and terminal visit give the conservative bound of
+three visits per constant-level episode.
+
+Every mechanical valuation word of slope $\kappa\in(1,2)$ contains
+only ones and twos. Ramp threes and isolated marked threes split all
+such intervals. Internal gaps contain at most $153$ non-three
+transitions, and the first gap contains at most $60$. Write
+$T=96F+R$, $0\le R\le95$. If the final mark has block offset
+$c\ge2$, its remaining transitions through $n$ number at most
+\[
+ 96+R+1-c\le190.
+\]
+This counts the last run conservatively even when the terminal
+valuation is three. Thus a mechanical interval has at most $190$
+transitions, or $191$ visits.
+\end{proof}
+
+These lengths satisfy the earlier residence inequalities numerically;
+in their shared-dictionary forms every $(v_j-k)_+$ is zero. The
+interrupted upper-cap score also remains insufficient, because the
+marked totals are no smaller than the parent's and the unchanged ramp
+is retained. None of these statements asserts survival of every
+arithmetic restriction.
+\source{research_directions/bounded-entry-carry-2026-12-08/strategy/MARKED_FORMAL_FAMILY_AND_INJECTIVITY.md}
+
+\subsection{Long-word distinctness does not remove the whole family}
+\label{boundedformal:injection-section}
+
+Now assume $L\ge6000$, fix block zero to its late candidate, and set
+\[
+ X_j=b_{c_j^0},\qquad b_{c_j^1}=1-X_j\quad(1\le j<F),
+ \qquad k=\left\lceil\frac{12(L+5)}{19}\right\rceil.
+\]
+There are $2^{F-1}$ assignments. Append the formal future to the actual
+symbolic prehistory $Q=(1^{L-1},2,3,3)$ and $P$. Since $k\le L+2$,
+every $k$-past word ending at an index $p,\ldots,q$ exists. Earlier
+indices name prehistory only; no negative-index coefficient or clock
+formula is introduced.
+
+\begin{lemma}[Late entry and eleven possible offsets]
+\label{boundedformal:late}
+Any repeated $k$-past word among these endpoints has entries $s<t$
+with $s,t\ge A-2$ and $0\le\delta_s,\delta_t\le5$.
+\end{lemma}
+\begin{proof}
+The only valuation six is at prefix index $12$. Every window ending
+at $i\le k+11$ contains it, and its relative position determines $i$;
+later windows omit it. The last adjacent $33$ ends at a fixed
+$J\in\{A-1,A\}$, because the ramp ends with valuation two or three,
+the first tail valuation is two, and all later marked threes are
+isolated. Remaining endpoints satisfy $i\ge k+12>A$. Each remaining
+window containing $33$ contains its rightmost occurrence ending at
+$J$, whose relative position again determines $i$. A possible collision
+therefore has entries at least $J-1\ge A-2$.
+Slack at $A$ is one, the preceding ramp drops by at most two per step,
+and later levels are zero or one. Thus the two preceding slacks are
+at most three and five, proving the claimed range.
+\end{proof}
+
+\begin{lemma}[A collision determines distinct bits in descending order]
+\label{boundedformal:triangular}
+Fix two such windows, put $h=t-s>0$, and fix one of the eleven values
+$e\in\{-5,\ldots,5\}$. If $K$ complete 96-blocks other than block
+zero lie in $[s+1,s+k]$, at most $2^{F-1-K}$ assignments can give
+equal words and entry-slack difference $e$.
+\end{lemma}
+\begin{proof}
+Equality of the words implies
+$S_{u+h}-S_u=S_t-S_s=U_t-U_s+e$ for $s\le u\le s+k$.
+At the early candidate $c=c_j^0$ of a contained block,
+\begin{equation}
+ b_{c+h}-X_j
+ =U_t-U_s+e-(U_{c+h-1}-U_{c-1}).
+ \label{boundedformal:collision-equation}
+\end{equation}
+For the fixed pair and $e$, the right side and the target site $c+h$
+are fixed, including the moving-phase contribution. The target site is
+unmarked, a candidate of a later block, or the same block's late
+candidate. In the first case the equation pins $X_j$; in a later
+block it determines $X_j$ from a later bit. In the same block it is
+$1-2X_j=\text{constant}$ and again pins the bit or is impossible.
+There is one selected equation for each of $K$ distinct source bits.
+Choose the other bits freely, then solve the constrained bits in
+ descending block order. Each has at most one solution once later bits
+are fixed. This proves the bound without assuming independent
+window collisions. Dropping other necessary conditions only enlarges
+the count.
+\end{proof}
+
+\begin{theorem}[An exponential subfamily with injective long past words]
+\label{boundedformal:injection}
+For $L\ge6000$, at least $2^{F-2}$ marked formal completions have
+all length-$k$ past words ending at $p,\ldots,q$ pairwise distinct.
+They retain the full real-band, carry, renewal, and residence conclusions
+of Theorem~\ref{boundedformal:fallback}.
+\end{theorem}
+\begin{proof}
+An entry at least $A-2$ leaves at least $k-2$ tail positions inside
+the window. An interval of $u$ positions contains at least
+$\lfloor u/96\rfloor-1$ complete grid blocks; excluding block zero
+costs at most one more. Thus
+\[
+ K\ge\left\lfloor\frac{k-2}{96}\right\rfloor-2
+ \ge\left\lfloor\frac{L+5}{152}\right\rfloor-3.
+\]
+The last inequality uses
+$(k-2)/96\ge(L+5)/152-1/48$.
+Under uniform counting of the $F-1$ free bits, the eleven offset
+cases bound one collision by $11\,2^{-K}$. There are fewer than
+$n^2$ pairs. Put $Q_0=\lfloor(L+5)/152\rfloor\ge39$;
+then $n<323(Q_0+1)$, so the proportion with any collision is less than
+\[
+ \frac{11\cdot323^2(Q_0+1)^2}{2^{Q_0-3}}<\frac12.
+\]
+At $Q_0=39$ the numerator is $1836190400<2^{35}$ and denominator
+$2^{36}$. Each increase in $Q_0$ multiplies this bound by
+$((Q_0+2)/(Q_0+1))^2/2<1$. More than half the assignments survive.
+Lemma~\ref{boundedformal:late} already separates the earlier windows.
+\end{proof}
+
+This probability is a finite combinatorial counting device, not a
+frequency law for the prescribed ordinary parameter. Distinct formal
+past words do not provide integer endpoints or simultaneous CRT and
+interval realization. The selected actual-source count remains open;
+a successful upper bound must use additional source arithmetic.
+\source{research_directions/bounded-entry-carry-2026-12-08/strategy/MARKED_FORMAL_FAMILY_AND_INJECTIVITY.md}

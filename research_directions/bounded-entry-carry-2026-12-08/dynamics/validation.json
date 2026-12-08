@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "date": "2026-12-08",
+  "parent_research_snapshot": "29954f07112df5041d64955940ec773968b32b8e",
+  "assertions": 41676,
+  "categories": {
+    "exact_ceiling_values": 4,
+    "static_barrier_stop": 4704,
+    "all_local_guards": 4704,
+    "next_anchor_bound": 4704,
+    "internal_slack_bound": 4704,
+    "valuation_total_bounds": 4704,
+    "crossing_bound": 4704,
+    "independent_envelope_equality": 4,
+    "exact_vocabulary_count": 4,
+    "composition_count": 4,
+    "ceiling_attaining_phase": 4,
+    "constructive_envelope_witness": 297,
+    "total_vocabulary": 1,
+    "deep_first_block": 144,
+    "unguarded_crossing_negative_control": 3,
+    "future_barrier_rise": 36,
+    "future_total_bound": 2323,
+    "two_sided_modulus": 9292,
+    "empty_future_modulus": 9,
+    "horizon_bound": 5,
+    "short_window_impossibility": 10,
+    "uniform_ceiling_capacity": 450,
+    "uniform_height_monotonicity": 862
+  },
+  "grammar_controls": {
+    "word_counts_by_length": {
+      "1": 8,
+      "2": 39,
+      "3": 95,
+      "4": 155
+    },
+    "total_words": 297,
+    "exact_phase_count": 10,
+    "guarded_local_word_occurrences": 4704,
+    "scope": "Formal free-entry/free-phase envelope, not source realization."
+  },
+  "capacity_controls": {
+    "formal_endpoint_modulus_cases": 9292,
+    "short_window_sum_maximum": 8,
+    "scope": "Bounds a specified ceiling-capacity expression, not actual occupancy."
+  },
+  "sha256": {
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/SHORT_CLUSTER_GRAMMAR_AND_CAPACITY.md": "e9ce2fe4ac498a17e0f77b82680b4c390bf8c270bf2e482cae29b0ae3230a75f",
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/report_fragment.tex": "97ee78b342a6f302060c0949c410380bb7dc426d39cc73ba5728639ccf7dbd47",
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/verify_cluster_grammar.py": "b53fed205bf9a8c0167fa358dc25ff5705456a785cb0faea117cc353f83c87b7",
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/SOURCE_WINDOWS_AND_RENEWAL_CAPACITY.md": "04d912131bca896325235ebaf849444b437d3f9706672650e84e5d8ebb314f20",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md": "9e940d61b45388c165ef0c30b97d7a195a636aaf3e7f56c96cd66cf7fa494467"
+  },
+  "scope": {
+    "old_unpublished_receipt_reused": false,
+    "formal_local_words_claimed_actual": false,
+    "actual_occupancy_lower_bound_claimed": false,
+    "source_count_proved": false,
+    "nonbase_prescribed_source_materialized": false,
+    "historical_suites_or_lean_replayed": false
+  }
+}

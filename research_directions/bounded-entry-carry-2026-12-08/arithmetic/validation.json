@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "parent_research": "29954f07112df5041d64955940ec773968b32b8e",
+  "provenance": "Fresh reconstruction and execution; no unavailable old receipt count reused.",
+  "assertions": 140273,
+  "categories": {
+    "actual_base_actual_excess_bound": 600,
+    "actual_base_bounded_anchor_precision": 4,
+    "actual_base_cheap_blocks": 2829,
+    "actual_base_disjoint_variation": 600,
+    "actual_base_final_actual_excess_bound": 1,
+    "actual_base_final_cheap_blocks": 12,
+    "actual_base_final_disjoint_variation": 1,
+    "actual_base_final_fixed_weight_bound": 1,
+    "actual_base_final_hybrid_ledger": 1,
+    "actual_base_final_ledger": 1,
+    "actual_base_fixed_weight_bound": 600,
+    "actual_base_hybrid_ledger": 600,
+    "actual_base_prefix_and_guard_boundary": 1,
+    "actual_base_zero_high_inverse_bits": 1483,
+    "actual_base_zero_inverse_parameter": 4,
+    "deep_internal_drop": 14402,
+    "depth_seven_vocabulary": 1,
+    "exact_entry_block_budget": 6090,
+    "first_anchor_not_bounded": 250,
+    "fixed_depth_contradiction_threshold": 5,
+    "fixed_weight_improvement": 124,
+    "fixed_weight_negative_example_actual_excess_bound": 1,
+    "fixed_weight_negative_example_disjoint_variation": 1,
+    "fixed_weight_negative_example_fixed_weight_bound": 1,
+    "fixed_weight_negative_example_hybrid_ledger": 1,
+    "fixed_weight_six_level_comparison": 625,
+    "fixed_weights_are_not_actual_excess": 1,
+    "formal_actual_excess_charge": 9854,
+    "formal_block_budget_attainment": 6060,
+    "formal_block_guards": 6090,
+    "formal_eligible_terminal_level": 6090,
+    "formal_fixed_weight_charge": 14402,
+    "growing_cutoff_constants": 2,
+    "growing_cutoff_m29_margin": 2,
+    "guarded_crossing_vocabulary": 365,
+    "internal_vocabulary_polynomial": 32,
+    "ledger_constants": 3,
+    "moving_precision_integer_bounds": 250,
+    "nonbase_size_comparison": 1,
+    "odd_L_precision_rounding": 125,
+    "old_fixed_terminal_price": 4842,
+    "relative_profile_actual_excess_bound": 13170,
+    "relative_profile_cheap_blocks": 7281,
+    "relative_profile_disjoint_variation": 13170,
+    "relative_profile_fixed_weight_bound": 13170,
+    "relative_profile_hybrid_ledger": 13170,
+    "rho_lower_depth_negative_control": 2,
+    "six_branch_rho_envelope": 1952,
+    "six_phase_branches": 12,
+    "six_phase_cross_products": 6,
+    "uncharged_level_six": 1248,
+    "undershoot_monotonicity": 732,
+    "unguarded_final_crossing_negative_control": 1,
+    "unweighted_source_target": 1
+  },
+  "details": {
+    "rho7": "28213/2177280",
+    "first_positive_fixed_depth_m": 2048785,
+    "positive_formal_blocks": 6090,
+    "guarded_relative_profiles": 4390,
+    "relative_profile_scope": "Formal arbitrary-phase profiles with original relative coefficient carried through every block; not prescribed-source trajectories.",
+    "invalid_D_formula_examples": [
+      {
+        "D": 5,
+        "entry": 6,
+        "phase_power": "1025/1024",
+        "word": [
+          5,
+          1
+        ],
+        "terminal": 3
+      },
+      {
+        "D": 6,
+        "entry": 7,
+        "phase_power": "1025/1024",
+        "word": [
+          6,
+          1
+        ],
+        "terminal": 3
+      }
+    ],
+    "precision_comparison_r_range": [
+      4,
+      128
+    ],
+    "precision_comparison_scope": "Elementary integer inequalities only; these are not full sources for r>4.",
+    "actual_base": {
+      "r": 4,
+      "L": 163,
+      "guarded_cuts": [
+        16,
+        215
+      ],
+      "cut_count": 200,
+      "not_the_declared_full_cut": true,
+      "final_W_low": 181340,
+      "final_W_deep": 0,
+      "final_V": 182,
+      "bounded_charged_anchors": [
+        207,
+        209,
+        212,
+        214
+      ]
+    }
+  },
+  "sha256": {
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/WEIGHTED_DEEP_ENTRY_AND_BOUNDED_VOCABULARY.md": "74948d125ac7a8e8131efc87cda658956813802c476c4a4705755a0ee033ac37",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/verify_bounded_entry.py": "bb891a135171c41eb5c2e8cb27322687f6125d905d61d89080a515669ed65256",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/report_fragment.tex": "e2a38561f95ef25eb891220b194ecf8d5104a8fd9c58ff06c3fc24a27ad800bd",
+    "research_directions/changing-slack-renewals-2026-12-08/renewal/CHANGING_SLACK_MECHANICAL_TAILS.md": "0b3e845d4af6397ae6d9fb636b8eb42888e23c667884a045e17c6a381f7e73bd",
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/SOURCE_WINDOWS_AND_RENEWAL_CAPACITY.md": "04d912131bca896325235ebaf849444b437d3f9706672650e84e5d8ebb314f20",
+    "research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md": "f0d82aaad5e049d9ecfc6a8535bbe2482ee7fa50c05e3a0834b3b2fff36b4b53",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md": "9e940d61b45388c165ef0c30b97d7a195a636aaf3e7f56c96cd66cf7fa494467",
+    "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": "47c1dcefa6275e8bd708de46a1fc7511ff2f2c53a8fbbe98b5bb8d4376e25284"
+  },
+  "scope": [
+    "Ordinary proofs are separate from finite controls.",
+    "Formal phase profiles are not prescribed-source trajectories.",
+    "Only r=4 is materialized; 200 guarded cuts are not the full declared q.",
+    "Actual carry excess and old fixed weights are tested separately.",
+    "Moving inverse precision generalizes an inherited lemma; the source-count/high-bit bridge remains open.",
+    "No historical suite, Lean replay, new deep external input or external peer review."
+  ]
+}

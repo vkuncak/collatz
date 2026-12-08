@@ -1,0 +1,92 @@
+\subsection{The exact lattice at a prescribed dyadic precision}
+\label{precisionlattice:section}
+
+At an incoming anchor $a$, retain the full cofactor $C_a$ and let
+$c_1,\ldots,c_K$ be positive following valuations. In local indices put
+\[
+ s_i=S_a+\sum_{j=1}^i c_j,\quad Q_i=2^{s_i+7},\quad
+ P_i=s_i+8,\quad M_i=M_{a+i},\quad v_i=(3^i,M_i).
+\]
+The shifted recurrence is
+\[
+ M_{i+1}=3M_i+Q_i(4-2^{c_{i+1}}).
+\]
+Consequently the unique odd residue
+$E_0\equiv-3^{-K}M_K\pmod{2^{P_K}}$ satisfies
+$3^iE_0+M_i\equiv0\pmod{2^{P_i}}$ at every earlier endpoint.
+For an actual source prefix it is the residue of $3^{L+a+2}$.
+For a formal word it specifies an ordinary odd realization of that word,
+without identifying the realization with the prescribed source.
+
+At target precision $0\le B\le P_K$, define
+\[
+ t_i=\max(0,B-P_i),\qquad
+ \widehat v_i=2^{t_i}v_i,\qquad
+ \mathcal L_B=\sum_{i=0}^K\mathbb Z\widehat v_i.
+\]
+These are exactly the pairs obtained with integer coefficients whose
+individual guaranteed precisions are at least $B$. They obey
+$D+E_0A\equiv0\pmod{2^B}$.
+
+\begin{theorem}[Exact precision-constrained lattice]
+\label{precisionlattice:exact}
+If $c_{l+1}=1$ and $P_l\le B\le P_K$ for some $0\le l<K$, then
+\[
+ \boxed{\mathcal L_B=
+   \{(A,D)\in\mathbb Z^2:D+E_0A\equiv0\pmod{2^B}\}.}
+\]
+Its index is $2^B$. The four weighted rows with indices in
+$\{0,l,l+1,K\}$ already generate it, with repeated indices removed.
+\end{theorem}
+\begin{proof}
+Since $c_{l+1}=1$, we have $P_{l+1}=P_l+1$ and
+$v_{l+1}-3v_l=(0,2^{P_l})$. Thus
+\[
+ \begin{cases}
+ \widehat v_{l+1}-3\widehat v_l,&B=P_l,\\
+ 2\widehat v_{l+1}-3\widehat v_l,&B\ge P_l+1
+ \end{cases}
+ =(0,2^B).
+\]
+The first coordinates of rows zero and $K$ are $2^{B-P_0}$ and $3^K$,
+so a Bezout combination gives $w=(1,d_0)$. Its congruence makes
+$d_0+E_0$ divisible by $2^B$. The vertical vector therefore shifts
+$w$ to $(1,-E_0)$. These two vectors generate the full displayed
+congruence lattice, and only the four stated indices were used.
+\end{proof}
+
+The converse is constructive: combine $(1,-E_0)$ and $(0,2^B)$ to
+obtain any specified pair in the congruence lattice, then substitute
+their explicit row representations. In original rows every coefficient
+is divisible by $2^{t_i}$. No bound on those coefficients is asserted.
+Independently, the suffix starting with the valuation one has shifted
+target of valuation one, giving
+$v_2\det(\widehat v_l,\widehat v_K)=B$; together with the odd gcd
+calculation this checks the exact index.
+
+Odd common-factor reduction stays in this lattice: if an odd $g$
+divides both coordinates, division by $g$ preserves the congruence and
+the constructive converse gives a new representation. It is not
+necessary that the original coefficients be individually divisible
+by $g$. Even reduction can lose precision.
+
+It follows that a precision-preserving odd-$A$ combination of reduced
+bit height at most an integer $H\ge2$ exists if and only if there are
+coprime odd integers $u,v$ with
+\[
+ \boxed{|u|<2^H,\quad |v|<2^H,\quad
+ v+E_0u\equiv0\pmod{2^B}.}
+\]
+Equivalently, $v=2^Bz-E_0u$ for an integer $z$, so this is an exact
+bounded-numerator and bounded-denominator rational approximation to
+$E_0/2^B$. For actual selected guarded endpoints at most $q$, the
+existing certificate would reject such a pair when
+$B\ge1672036692832000\,H(r+2)$.
+
+The equality supplies no pair satisfying this height threshold.
+The residue retains the whole incoming cofactor, and its compatibility
+with the prescribed source remains independent arithmetic information.
+The four-row description is a statement about the integer span at
+fixed guaranteed precision, not about coefficient sizes, charge, or
+source frequency. A stronger precision obtained from additional
+cancellation needs its own proof and zero-case treatment.

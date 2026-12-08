@@ -1,0 +1,61 @@
+{
+  "assertions": 108,
+  "categories": {
+    "actual_early_base_full_cofactor_and_source_residue": 1,
+    "actual_early_base_retains_protected_prefix": 1,
+    "actual_early_base_selected_original_guards": 1,
+    "actual_early_base_word_is_independently_reconstructed": 1,
+    "actual_zero_pair_has_precision_preserving_coefficients": 2,
+    "actual_zero_pair_is_not_a_small_height_certificate": 1,
+    "all_prefix_congruences_from_unshifted_cofactors": 4,
+    "all_rows_and_four_rows_have_exact_index": 10,
+    "all_two_rank_one_boundary": 1,
+    "both_vertical_generator_boundary_cases": 10,
+    "coefficient_converse_retains_each_precision": 20,
+    "constructed_generators_use_only_four_rows": 10,
+    "even_factor_saturation_is_false_at_unchanged_precision": 1,
+    "height_cap_two_matches_a_constructed_primitive_odd_pair": 1,
+    "height_selection_requires_the_stated_height_floor": 1,
+    "missing_or_ineligible_valuation_one_prevents_claimed_index": 2,
+    "new_representation_restores_reduced_pair": 1,
+    "odd_factor_saturation_has_new_coefficient_representation": 20,
+    "odd_reduction_does_not_divide_original_coefficients": 1,
+    "ordinary_word_realization_has_exact_valuations": 4,
+    "ordinary_word_realization_is_positive_and_odd": 4,
+    "target_above_last_precision_excludes_odd_A": 1,
+    "unit_generator_from_modular_inverse": 10
+  },
+  "checker_sha256": "78949e464d323ae179abd2210b23460cec5f90e61ea1ddfd9c669784e3201527",
+  "details": {
+    "actual_base": {
+      "anchor": 16,
+      "last_endpoint": 21,
+      "precisions": [
+        59,
+        61,
+        62,
+        63,
+        65,
+        66
+      ],
+      "scope": "Early actual base prefix only; no high-charge, shallow-entry or future endpoint assertion.",
+      "word": [
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "zero_pair_height": 287
+    }
+  },
+  "reviewer": "parallel_dynamics_workstream",
+  "scope": [
+    "Focused independent controls accompany ordinary review of the uniform proof.",
+    "Unshifted cofactor construction and a modular-inverse unit generator do not import the authored checker.",
+    "Generic ordinary realizations are not prescribed-source trajectories.",
+    "Actual source controls retain C_0=13 through the protected prefix and endpoints 16 through 21.",
+    "No heavy-charge height theorem, source occupation bound, full nonbase source, historical-suite or Lean replay, or external peer review."
+  ],
+  "status": "passed"
+}

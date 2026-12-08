@@ -1,0 +1,85 @@
+{
+  "assertions": 393,
+  "categories": {
+    "above_last_precision_excludes_every_odd_first_coordinate": 1,
+    "all_neutral_rows_have_rank_one": 1,
+    "closed_affine_rows_have_compatible_terminal_oddness": 40,
+    "direct_pair_source_exponent_majorant": 3,
+    "direct_pair_zero_case_uses_explicit_precision_cap": 9,
+    "direct_pair_zero_expression_has_large_reduced_height": 9,
+    "eligible_anchor_count_at_ledger_threshold": 1,
+    "eligible_anchor_threshold_1195": 1,
+    "eligible_equality_boundary_needs_no_guard_after_cut": 4,
+    "eligible_guarded_window_contains_a_valuation_one": 1,
+    "even_reduction_really_loses_one_precision_bit": 24,
+    "explicit_capped_precision_is_below_four_L": 3,
+    "four_selected_rows_have_the_full_index": 24,
+    "full_weighted_lattice_index_by_all_minors": 24,
+    "incoming_and_final_first_coordinates_are_coprime": 24,
+    "independent_augmented_minor_membership_matches_congruence": 120,
+    "ineligible_anchor_positions_include_final_cut": 6,
+    "missing_or_too_late_valuation_one_changes_index": 2,
+    "odd_common_factor_reduction_preserves_membership": 24,
+    "ordinary_word_realization_from_complete_residue": 28,
+    "sparse_endpoints_can_omit_required_vertical_generator": 1,
+    "strict_bit_box_and_floor_target_imply_rejection_threshold": 9,
+    "strict_weight_violation_uses_floor_plus_one": 6,
+    "threshold_1194_does_not_follow_from_count_only": 1,
+    "valuation_one_vertical_generator_at_both_boundaries": 24,
+    "zero_case_height_exceeds_capped_precision_threshold": 3
+  },
+  "checker_sha256": "5f947608cc52371fcb0f709e541999ff9f12e0b4baa399c5bc5ab7bcadd5b699",
+  "details": {
+    "lattice": {
+      "all_admissible_precision_instances": 24,
+      "scope": "Ordinary short words and closed affine rows with arbitrary incoming odd cofactors, including negative shifted values; no prescribed-source or guarded-window claim.",
+      "words": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "selection_scope": "Exact combinatorial boundary and symbolic horizon controls. The finite zero-pair examples use prescribed base exponents, but do not assert the actual base trajectory is guarded through q. The explicit guard cap is tested as an algebraic hypothesis. No uniform Yu theorem or certificate-existence implication is tested numerically."
+  },
+  "scope": [
+    "Independent exact controls of the precision-weighted lattice, essential boundary hypotheses, and root eligibility/direct-pair interface.",
+    "Lattice membership is independently tested by augmented two-row minors, using closed affine sums for the rows.",
+    "The separate geometry reviewer owns the broad geometry controls; they are not included in this count.",
+    "No heavy-charge height selection, source occupation bound, nonbase full trajectory, frozen-suite replay, Lean proof, or external peer review is asserted."
+  ],
+  "status": "passed"
+}

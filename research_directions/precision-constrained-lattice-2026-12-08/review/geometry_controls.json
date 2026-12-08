@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "assertions": 469,
+  "categories": {
+    "author_constructor_signed_and_outer_boundary_controls": 21,
+    "author_logarithm_brackets": 1,
+    "author_margin_exact_identity": 8,
+    "base_power_strictly_above_box_ceiling": 16,
+    "canonical_receipt_binding": 5,
+    "canonical_receipt_status": 1,
+    "direct_pair_certificate_constant": 1,
+    "direct_pair_signed_zero_reduction": 9,
+    "direct_pair_zero_cap_exclusion": 9,
+    "eligibility_current_ledger_threshold": 1,
+    "eligibility_first_threshold_boundary": 1,
+    "eligibility_strict_weight_arithmetic": 1,
+    "extremal_even_pair_exact_one_bit_loss": 9,
+    "extremal_exponent_is_exponential_in_precision": 8,
+    "extremal_residue_modular_exponential_scope": 8,
+    "extremal_witness_exact_norm": 9,
+    "extremal_witness_primitive_odd": 9,
+    "independent_coordinate_parity_precision": 60,
+    "independent_cut_floor_bound": 8,
+    "independent_cyclic_gap_congruence": 60,
+    "independent_cyclic_gap_strict_box": 60,
+    "independent_even_pair_controls_present": 1,
+    "independent_integer_rounding_after_reduction": 60,
+    "independent_logarithm_upper_bracket": 1,
+    "independent_nonvanishing_margin": 8,
+    "independent_retained_precision_after_reduction": 60,
+    "independent_sum_lower_bound_excludes_smaller_odd_box": 9,
+    "odd_residue_set_cardinality_intersection": 9,
+    "selection_height_floor_strict_boundary": 9,
+    "small_precision_height_floor_boundary": 3,
+    "terminal_anchor_count_including_final": 4
+  },
+  "details": {
+    "cyclic_gap_controls": {
+      "cases": 60,
+      "even_pairs": 22,
+      "method": "Smallest cyclic gap, independent of the author's bin collision construction.",
+      "scope": "Signed free residues only; no actual source or guard assumption."
+    },
+    "source_cut_scope": {
+      "base_L": 163,
+      "q": 263,
+      "formal_guard_cap": 516,
+      "scope": "Conditional guard cap and exact power comparisons; no observed base guard through q is claimed."
+    }
+  },
+  "scope": "Independent targeted arithmetic controls; no repeat of the author's all-residue minimum enumeration or a proof by finite sampling."
+}

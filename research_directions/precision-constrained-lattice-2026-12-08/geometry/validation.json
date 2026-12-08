@@ -1,0 +1,116 @@
+{
+  "assertions": 2224,
+  "categories": {
+    "base_source_power_exceeds_every_pigeonhole_denominator_radius": 9,
+    "both_pigeonhole_parities_occur": 1,
+    "elementary_rational_logarithm_brackets": 1,
+    "equal_coordinate_dyadic_factors": 58,
+    "even_reduction_retains_only_the_lower_precision": 58,
+    "exact_short_box_height_threshold_rounding": 9,
+    "exact_zero_pair_lies_outside_the_pigeonhole_box": 9,
+    "free_parity_residue_excluded_at_shallow_source_precision_scale": 4,
+    "generic_pigeonhole_congruence_can_be_an_exact_zero": 1,
+    "inherited_certificate_integer_constant": 1,
+    "integer_pigeonhole_radius_and_nonzero_coordinates": 58,
+    "least_odd_pair_is_primitive_and_valid": 508,
+    "odd_common_factor_reduction_preserves_precision": 58,
+    "odd_pigeonhole_pair_height_bound": 41,
+    "parity_example_has_precision_logarithmic_in_its_exponent": 57,
+    "parity_obstruction_is_a_modular_power_at_exponential_exponent": 57,
+    "pigeonhole_rounding_after_dyadic_reduction": 58,
+    "pigeonhole_source_congruence": 58,
+    "retained_cut_integer_floor_bound": 5,
+    "sharp_parity_obstruction_attaining_pair": 48,
+    "sharp_parity_obstruction_reduced_height": 48,
+    "sharp_worst_odd_norm_bounded_exhaustion": 7,
+    "small_precision_three_exception_to_power_of_three_example": 1,
+    "strict_nonvanishing_margin_identity": 5,
+    "tiny_even_vector_loses_exactly_one_precision_bit": 48,
+    "universal_odd_pair_norm_bound_bounded_exhaustion": 508,
+    "universal_reduced_odd_bit_height_bound": 508
+  },
+  "details": {
+    "exponential_scope": {
+      "method": "Modular exponentiation only; no full 3^(2^(B-3)) was materialized.",
+      "precision_range": [
+        4,
+        60
+      ],
+      "scope": "The realizing exponent is at least 2^(B-3), outside the shallow B proportional to R regime."
+    },
+    "odd_norm": {
+      "counterexample_precisions": [
+        3,
+        50
+      ],
+      "exhaustive_small_moduli": [
+        {
+          "maximum_of_minimum_norms": 3,
+          "odd_residues": 4,
+          "precision": 3
+        },
+        {
+          "maximum_of_minimum_norms": 5,
+          "odd_residues": 8,
+          "precision": 4
+        },
+        {
+          "maximum_of_minimum_norms": 9,
+          "odd_residues": 16,
+          "precision": 5
+        },
+        {
+          "maximum_of_minimum_norms": 17,
+          "odd_residues": 32,
+          "precision": 6
+        },
+        {
+          "maximum_of_minimum_norms": 33,
+          "odd_residues": 64,
+          "precision": 7
+        },
+        {
+          "maximum_of_minimum_norms": 65,
+          "odd_residues": 128,
+          "precision": 8
+        },
+        {
+          "maximum_of_minimum_norms": 129,
+          "odd_residues": 256,
+          "precision": 9
+        }
+      ],
+      "scope": "Arbitrary odd residues; not a high-charge source counterexample."
+    },
+    "pigeonhole": {
+      "cases": 58,
+      "even_pairs": 17,
+      "odd_pairs": 41,
+      "precision_range": [
+        2,
+        12
+      ],
+      "scope": "Free odd residues, not actual source endpoint combinations."
+    },
+    "source_cut": {
+      "base_L": 163,
+      "declared_cut": 263,
+      "formal_guard_precision_cap": 516,
+      "scope": "Exact horizon bound and base power comparisons only; no assertion of base guards through q."
+    }
+  },
+  "scope": [
+    "Uniform results have ordinary proofs; finite controls do not establish them by sampling.",
+    "The sharp parity counterexample is a free residue, not a prescribed-source high-charge trajectory.",
+    "The parallel weighted-lattice equality is a separate input, not proved or replayed by this checker.",
+    "No charge upper bound, certificate construction from charge, full nonbase source, historical-suite or Lean replay, or external peer review."
+  ],
+  "sha256": {
+    "research_directions/precision-constrained-lattice-2026-12-08/geometry/ODD_COEFFICIENT_SELECTION.md": "d5882da4f793fbc7bde684d6e2ed1e700dbd04d55c33aacfdb21b2843d20cab2",
+    "research_directions/precision-constrained-lattice-2026-12-08/geometry/report_fragment.tex": "4f4b6f5a3ee17c805c045aab45f1db9a04ce2a652e8f1bb04918d9f130a86cb7",
+    "research_directions/precision-constrained-lattice-2026-12-08/geometry/verify_odd_selection.py": "e8305d6f36bfd76f33cb9fc6d7e40dc43368eac5b196e5a2f0fc61c0aef6fe9d",
+    "research_directions/source-cofactor-relations-2026-12-08/NEXT_SOURCE_STEP.md": "ded944b49ae70d640084b50953d62a7dee830369ed142bfbee997d82e8d910a0",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/SMALL_COMBINATION_CERTIFICATE.md": "98fb29b7a25a68ed4859a8cf44d5b74df9146447e02970da5120165884a7bffc"
+  },
+  "status": "passed"
+}

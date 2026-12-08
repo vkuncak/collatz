@@ -11,10 +11,20 @@ Second checkpoint: [PR #37](https://github.com/vkuncak/collatz/pull/37),
 **research/entry-cutoff-envelope-2026-12-08**, published and remotely verified
 at **6146085ec1b70d95f1de7d68700fbf9e4b517b67**. It was based on the exact
 PR #36 head and is now merged. Its ancestry in fetched main was verified.
-Current branch: **research/source-cofactor-relations-2026-12-08**, based
-on the exact published PR #37 head. Its PR now targets main after that
-parent merged. The mathematical component is frozen and remotely
-verified at **cba54f8743c93f79a779454a1b716afacc4784ce**.
+Third checkpoint: [PR #38](https://github.com/vkuncak/collatz/pull/38),
+**research/source-cofactor-relations-2026-12-08**, based on the exact
+published PR #37 head and targeting main after that parent merged.
+Its published report head is remotely verified at
+**0e3e9c06777035cccd206d6218cc34d20705dec0**. The mathematical component
+is frozen and remotely verified at
+**cba54f8743c93f79a779454a1b716afacc4784ce**.
+Current branch: **research/precision-constrained-lattice-2026-12-08**,
+based on that exact published PR #38 head. Its intended merge order is
+after PR #38. The current mathematical component proves the exact
+coefficient lattice at a specified dyadic precision and sharp unrestricted
+odd-pair geometry. Its proof reviews and aggregate pass. The next step
+is to freeze these sources, integrate the report, publish the checkpoint,
+and continue the still-open actual-source height selection task.
 No branch was rebased or force-pushed.
 
 ## Goal, authorization, and current ownership
@@ -27,15 +37,46 @@ Record exact dependencies and merge order in the
 [branch registry](research_directions/BRANCHES.md). Do not merge or
 force-push without the corresponding authorization.
 
-The lead owns shared guidance, report, aggregate review and Git. Parallel
-work now uses `research_directions/source-cofactor-relations-2026-12-08/`.
-Dynamics owns normalized cofactor transport and height, arithmetic owns
-elimination and the small-combination certificate, and strategy owns
-independent review under review/. The 26-file source-bit component is
-frozen at d47c630 and the 22-file cutoff component at 77de963; do not
-edit their files in place.
+The lead owns shared guidance, report, aggregate review and Git. The
+current component is
+`research_directions/precision-constrained-lattice-2026-12-08/`:
+arithmetic owns `arithmetic/`, dynamics owns `geometry/`, and strategy
+owns `strategy/`. Independent review files have separate ownership
+under `review/`; only the lead edits aggregate and shared files. The 26-file
+source-bit component is frozen at d47c630, the 22-file cutoff component
+at 77de963, and the 32-file cofactor component at cba54f8; do not edit
+their files in place.
 
-The current cofactor work tests two proposed upper-bound mechanisms.
+The new [precision component](research_directions/precision-constrained-lattice-2026-12-08/README.md)
+proves that a suitably placed valuation one makes the precision-weighted
+endpoint rows equal to the full congruence lattice
+`D+E_0 A==0 mod 2^B`. Four rows suffice, with an explicit coefficient
+construction. Odd-factor reduction stays in that lattice. Thus the
+small-height question is exactly a bounded coprime odd-pair problem,
+without an implicit loss of precision.
+
+The universal odd-pair norm at B>=3 is at most `2^(B-2)+1`, and this
+is sharp for a free odd residue. That example is not an actual shallow
+source at the required precision scale. The ordinary square-root
+pigeonhole vector has explicit parity loss and is nonzero under the
+actual cut, but its generic height guarantee does not meet the arithmetic
+threshold. A weight violation has eligible early anchors; it has not
+been shown to have a sufficiently small pair at any of them.
+
+The [next source task](research_directions/precision-constrained-lattice-2026-12-08/NEXT_SOURCE_STEP.md)
+retains the full future endpoint contract and exact final charge. It
+also gives a direct pair form of the arithmetic certificate with the
+explicit cap `B<=S_q+8`, including exact zero. A separate fixed odd
+source-divisor route is recorded with its full-strip capacity limitation;
+narrow endpoint intervals and growing moduli are not excluded.
+
+This 30-file component passes **15,076 primary controls** and **970
+separate independent review controls**, with **40 review input bindings**.
+It preserves all 980 preceding report sources and 32 frozen parent files.
+No source weight upper bound, nonbase full trajectory, historical-suite
+or Lean replay, external peer review or Collatz proof is claimed.
+
+The preceding cofactor work tests two proposed upper-bound mechanisms.
 It proves exact shifted drift and incoming bits, bounded neutral runs,
 and the reduced-height dichotomy. Exact elimination removes the source
 power together with the incoming cofactor; a precise coefficient lattice

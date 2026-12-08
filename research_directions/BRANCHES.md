@@ -16,7 +16,8 @@ Do not merge or force-push without the corresponding authorization.
 |---|---|---|---|
 | `research/source-bit-forcing-2026-12-08` | `64cfc1f84133411262219cd64539f2e278fc51a1` | [PR #36](https://github.com/vkuncak/collatz/pull/36) is merged | Frozen head `d47c63095e608ea2668aef52ec867f17a90574c1`: first-block credit, source curvature and marked-family exclusion. |
 | `research/entry-cutoff-envelope-2026-12-08` | `d47c63095e608ea2668aef52ec867f17a90574c1` | [PR #37](https://github.com/vkuncak/collatz/pull/37) is merged | Verified head `6146085ec1b70d95f1de7d68700fbf9e4b517b67`; frozen research `77de963bcc4f64dda544eea515426620cfcf52a3` and 443-page report integration `03eea51c6aa1f7d959f7e9055f5ff2d7737875a6`. |
-| `research/source-cofactor-relations-2026-12-08` | `6146085ec1b70d95f1de7d68700fbf9e4b517b67` | Targets main after PR #37 merged | Frozen mathematics `cba54f8743c93f79a779454a1b716afacc4784ce`: consecutive cofactors, reduced height, bounded-window gcd and explicit small-combination certificate; 454-page report integration. |
+| `research/source-cofactor-relations-2026-12-08` | `6146085ec1b70d95f1de7d68700fbf9e4b517b67` | [PR #38](https://github.com/vkuncak/collatz/pull/38), targeting main after PR #37 merged | Verified head `0e3e9c06777035cccd206d6218cc34d20705dec0`; frozen mathematics `cba54f8743c93f79a779454a1b716afacc4784ce`: consecutive cofactors, reduced height, bounded-window gcd and explicit small-combination certificate; 454-page report integration. |
+| `research/precision-constrained-lattice-2026-12-08` | `0e3e9c06777035cccd206d6218cc34d20705dec0` | Next checkpoint, after PR #38 | Exact four-row precision lattice, sharp odd-pair geometry, source-cut nonvanishing, direct pair certificate and remaining actual-source height selection; 30 reviewed files awaiting frozen report integration. |
 
 The merged `research/changing-slack-renewals-2026-12-08` remote branch
 has been deleted. Its research snapshots `29954f0`, `ce24e17` and report
@@ -29,9 +30,9 @@ Parallel tasks on the current branch have distinct ownership:
 | Owner | Paths and focus |
 |---|---|
 | Lead/integration | Root guidance, report, aggregate receipts, branch registry, Git and PR publication; root component overview and next-source task. |
-| Dynamics | `source-cofactor-relations-2026-12-08/dynamics/`: shifted potential, exact incoming bits, neutral residence and reduced height. |
-| Arithmetic | `source-cofactor-relations-2026-12-08/arithmetic/`: cofactor/source elimination, integer lattice and explicit arithmetic certificate. |
-| Strategy | `source-cofactor-relations-2026-12-08/review/`: independent proof, checker and report-fragment review. |
+| Dynamics | `precision-constrained-lattice-2026-12-08/geometry/`: exact odd-height geometry; independent lattice review files under `review/`. |
+| Arithmetic | `precision-constrained-lattice-2026-12-08/arithmetic/`: exact precision lattice and coefficient recovery; independent geometry review files under `review/`. |
+| Strategy | `precision-constrained-lattice-2026-12-08/strategy/`: fixed odd-divisor disposition; independent global-interface review files under `review/`. |
 
 Paths in this table are relative to `research_directions/`. Reviewers
 report findings to the owner; shared report/root files remain lead-owned.

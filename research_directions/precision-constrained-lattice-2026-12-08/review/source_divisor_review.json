@@ -1,0 +1,19 @@
+{
+  "status": "accepted_with_stated_hypotheses",
+  "date": "2026-12-08",
+  "reviewer": "lead/integration",
+  "author": "strategy worker",
+  "kind": "Independent ordinary proof review; no new finite controls or external peer review.",
+  "independent_assertions": 0,
+  "sha256": {
+    "research_directions/precision-constrained-lattice-2026-12-08/strategy/FIXED_ODD_SOURCE_DIVISOR.md": "895be6f43b9528877ac3f30726cb8b163bd0564a62e91634b42b0df36ab5a8a5",
+    "research_directions/precision-constrained-lattice-2026-12-08/review/SOURCE_DIVISOR_REVIEW.md": "1bf3cdfc76ef813150fd370f77ce88aaa1a0f5f5376a6a30ece57d4172ef545b",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/SOURCE_CURVATURE_AND_EXACT_LIFTS.md": "0736c348987cba623859b30ba1867fbe8656f3d30d7b91a710e5df43ffb669a3",
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/SOURCE_WINDOWS_AND_RENEWAL_CAPACITY.md": "04d912131bca896325235ebaf849444b437d3f9706672650e84e5d8ebb314f20"
+  },
+  "scope": [
+    "Exact fixed source divisor and transport, with v3(D)=165 and compatible congruences combined by lcm.",
+    "Full-strip capacity limitation only for j>=2 and width at least 2^L_j.",
+    "No source occupation bound, narrow endpoint exclusion, growing-modulus no-go, nonbase materialization or new external theorem."
+  ]
+}

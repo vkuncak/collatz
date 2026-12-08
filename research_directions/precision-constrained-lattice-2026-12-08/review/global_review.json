@@ -1,0 +1,34 @@
+{
+  "canonical_replay_assertions": 12852,
+  "canonical_replay_receipt_rewritten": false,
+  "date": "2026-12-08",
+  "independent_assertions": 393,
+  "mathematical_parent": "cba54f8743c93f79a779454a1b716afacc4784ce",
+  "reviewer": "parallel_global_source_workstream",
+  "scope": [
+    "Independent ordinary proof and fragment review of the precision-weighted lattice, four-row construction, odd-factor reduction, height-selection equivalence, and root eligibility/direct-pair interface.",
+    "The separate 393-control suite uses closed affine sums and augmented-minor membership, plus parity, precision, strict-weight and zero-case boundary controls.",
+    "Canonical arithmetic controls were replayed without rewriting their receipt and are not counted again.",
+    "Generic row realizations and formal exponent/cap controls are not asserted to be prescribed nonbase or full-endpoint source trajectories.",
+    "The geometry proof received a complementary scope read; its dedicated independent controls and receipt belong to the separate reviewer.",
+    "The fixed odd source-divisor note was authored by this reviewer and is independently reviewed by the lead, not counted in this receipt.",
+    "No fresh primary-page visual inspection, historical-suite replay, Lean proof, external peer review, heavy-charge height selection, source occupation bound, or Collatz proof is asserted."
+  ],
+  "sha256": {
+    "collatz_ordinal/parity_gap/arithmetic/SOURCES.md": "8fe71ec90f9aac35929af3e6353b5968298d9116242d584a14efb8b7cb828fac",
+    "research_directions/precision-constrained-lattice-2026-12-08/NEXT_SOURCE_STEP.md": "ec127237d56651dd74c1cdb5ac8ba56471278cdd82782679f2f78df7ae529cfb",
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/PRECISION_CONSTRAINED_LATTICE.md": "1114ee556a7f6b51c48f0f9f4601f669b5f4dd42b40c612c728a0bc6d1b3c9b5",
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/report_fragment.tex": "acdd32f569bacf7e41ff86787287bc49ba97a0e4dfba6668ed33421b874629d1",
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/validation.json": "1a1b6f7996c30503ffc30914cb370812b8e485300e87135e7a0e25cdb601053a",
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/verify_precision_lattice.py": "eee27752676f9abf2b11a2e95ac64d09738d7fc855a1123287251cafa1f56c67",
+    "research_directions/precision-constrained-lattice-2026-12-08/review/GLOBAL_REVIEW.md": "c43904a086cc8d931fe22857b0b5e4e78272b99bce38de20cf4d62a69ea6191a",
+    "research_directions/precision-constrained-lattice-2026-12-08/review/global_controls.json": "77f7c304add059b9d87d7efe84e1ae48eeabf44e2d2bfab9a8e7fe5454f23837",
+    "research_directions/precision-constrained-lattice-2026-12-08/review/verify_global_review.py": "5f947608cc52371fcb0f709e541999ff9f12e0b4baa399c5bc5ab7bcadd5b699",
+    "research_directions/precision-constrained-lattice-2026-12-08/selection_fragment.tex": "6d2eb36e0f58da3f966a7212b656961b77900e594a237c4de2cab0dc7eb278dd",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/ELIMINATION_LIMITATION.md": "2e43fdc8b1b3f4c9f1d889fbec3f82344af9262acd4929be8ae03b7a888e4fda",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/SMALL_COMBINATION_CERTIFICATE.md": "98fb29b7a25a68ed4859a8cf44d5b74df9146447e02970da5120165884a7bffc",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/NORMALIZED_COFACTOR_POTENTIAL.md": "717573f33a48e4dc5f84a515ebd75530a75e3d2eec4f30b3f81b2d285d2571c7",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/BOUNDED_ODD_GCD.md": "788aeaba1316fe2f8cd302bf8398d03d8e91757515e6699ad5b714cb0132e84c"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

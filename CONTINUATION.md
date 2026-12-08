@@ -65,19 +65,25 @@ separate independent review controls and 25 review hash bindings.
 The endpoint-filter note attributes its extrema to inherited proofs and
 proves a lower bound on the direct late-word cofactor height after heavy
 charge. It supplies no source-count upper bound.
-This checkpoint also integrates both continuations into the report;
-its final build and review will be recorded before publication.
+The 22-file mathematical component is frozen and remotely verified at
+**77de963bcc4f64dda544eea515426620cfcf52a3**. This checkpoint also integrates
+both continuations into the **443-page report**, Sections 10–11, pp. 108–121.
+Its 948 source hashes and 368 cited URLs are pinned to that frozen commit.
+All 1,353 preceding labels, 392 statements and 371 proof environments
+are preserved; all 14 new chapter pages and 28 selected pages were
+directly inspected. The report receipt records the exact scope.
 Other bands, totals, parameter classes and universal coverage remain open.
 
 ## Preserved publication and recovery record
 
-The current published report snapshot is the **430-page report** integrated
+The preceding published report snapshot is the **430-page report** integrated
 at **6dd2c79f97bd6cc985b8e41a6120b04640120529**. It pins 900 source files.
 The bounded-entry component is frozen at
 **ce24e17e00c842717728ec060a246727d5655d84**, the changing-slack component
 at **29954f07112df5041d64955940ec773968b32b8e**, and the earlier terminal-depth
 component at **a0651647de500d94d3e80614b4aecd3d93949fcf**.
-All are now on main. New research is not yet claimed to appear in that PDF.
+All are now on main. Its metadata is archived byte for byte; the new
+443-page edition above adds the two current continuations.
 
 The [recovery record](research_directions/changing-slack-renewals-2026-12-08/RECOVERY.md)
 preserves the earlier lost workspace's scope and reconstruction limits.

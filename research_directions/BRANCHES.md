@@ -14,7 +14,7 @@ Do not merge or force-push without the corresponding authorization.
 | Branch | Exact base | Parent / intended order | Scope |
 |---|---|---|---|
 | `research/source-bit-forcing-2026-12-08` | `64cfc1f84133411262219cd64539f2e278fc51a1` | [PR #36](https://github.com/vkuncak/collatz/pull/36) targets main; merge first | Frozen head `d47c63095e608ea2668aef52ec867f17a90574c1`: first-block credit, source curvature and marked-family exclusion. |
-| `research/entry-cutoff-envelope-2026-12-08` | `d47c63095e608ea2668aef52ec867f17a90574c1` | Targets the PR #36 branch; merge second | General-cutoff and phase-compensated ledger, exact source task, and integrated report. |
+| `research/entry-cutoff-envelope-2026-12-08` | `d47c63095e608ea2668aef52ec867f17a90574c1` | Targets the PR #36 branch; merge second | Frozen research `77de963bcc4f64dda544eea515426620cfcf52a3`: general-cutoff ledger and exact source task; 443-page report integration follows. |
 
 The merged `research/changing-slack-renewals-2026-12-08` remote branch
 has been deleted. Its research snapshots `29954f0`, `ce24e17` and report
@@ -33,7 +33,8 @@ Parallel tasks on the current branch have distinct ownership:
 
 Paths in this table are relative to `research_directions/`. Reviewers
 report findings to the owner; shared report/root files remain lead-owned.
-The 26-file source-bit component is frozen at d47c630. The 24-file
+The 26-file source-bit component is frozen at d47c630 and the 22-file
+entry-cutoff component at 77de963. The 24-file
 bounded-entry and 25-file changing-slack components also remain frozen.
 
 After each publication, record its PR URL and exact head here and in

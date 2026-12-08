@@ -88,12 +88,14 @@ Use Python 3.10 or newer. The research and integrity drivers below use the
 standard library:
 
 ```sh
-python research_directions/bounded-entry-carry-2026-12-08/validate.py
+python research_directions/source-bit-forcing-2026-12-08/validate.py
+python research_directions/entry-cutoff-envelope-2026-12-08/validate.py
 python research_report/check_sources.py
 python tools/check_historical.py
 ```
 
-The new mathematical component records **228,481 finite exact assertions**,
+The two new mathematical components record **140,788 primary exact assertions**,
+with **17,629** separately reported independent review controls,
 with separate written uniform proofs and independent internal assistant
 reviews. The report checker verifies its frozen source dependencies and
 historical formal-artifact hashes; it does not run Lean. The archive checker

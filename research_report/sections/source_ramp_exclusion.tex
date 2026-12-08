@@ -1,0 +1,181 @@
+\subsection{The initial ramp forces a nonzero source bit}
+\label{sourcebit:ramp-section}
+
+The exponential marked family constructed at the preceding checkpoint
+does not survive the full prescribed-source arithmetic. Its common
+initial ramp already violates an inherited actual-source repetition
+bound. This supplies a proved restricted case of inverse-bit forcing;
+it does not establish the general shallow-charge budget.
+
+Keep $r=4+2^{54}j$, $L=2\cdot3^r+1$, the original target
+$N=2^L-1$, and $z_j=(3^{L+2}+13)/128$. The shortcut clock starts
+at $H=2z_j$, so the fixed prefix $P$ ends at odd checkpoint $y_p$
+at time $1+S_p=52$. The inherited late-repetition theorem says that
+an actual prefix of shortcut length $v$ followed by $k$ copies of a
+parity word of length $b$ satisfies
+\begin{equation}
+ v+kb+6<2\cdot10^{16}(v+b)
+       \bigl(r+1+\ln(v+1)\bigr),
+ \label{sourcebit:inherited-repetition}
+\end{equation}
+provided its current state is not the affine fixed point of that word.
+This theorem, including its rational-base specialization of Yu's
+introductory estimate, is inherited rather than reproved or improved
+here. It has no no-crossing hypothesis.
+The repetition estimate is Section~2 of the following source.
+\source{collatz_ordinal/parity_gap/arithmetic/RESULTS.md}
+
+\begin{lemma}[Exact valuation-three certificate]
+\label{sourcebit:three-certificate}
+For an odd positive integer $y$, the number of initial compressed
+valuations equal to three is
+\[
+ \left\lfloor\frac{v_2(5y-1)-1}{3}\right\rfloor.
+\]
+Writing
+\[
+ B_P=\sum_{i=0}^{p-1}3^{p-1-i}2^{S_i},\qquad
+ C_P=13\,3^p+128B_P,\qquad D_P=5C_P-2^{58},
+\]
+the actual source has at least $k$ such valuations after $P$ exactly
+when
+\begin{equation}
+ 5\,3^{L+p+2}+D_P\equiv0\pmod{2^{59+3k}}.
+ \label{sourcebit:three-source-congruence}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The affine iterate obeys
+$5y_k-1=3^k(5y-1)/2^{3k}$. Its first $k$ compressed steps are
+all three exactly when all those endpoints are odd integers, or
+equivalently $v_2(5y-1)\ge3k+1$. The factor five divides each
+iterate numerator automatically, since $8\equiv3\pmod5$.
+The extra bit records terminal oddness. Finally,
+$y_p=(3^{L+p+2}+C_P)/2^{58}$ gives the displayed congruence.
+\end{proof}
+
+\begin{theorem}[Uniform exclusion of the marked family's common ramp]
+\label{sourcebit:ramp-exclusion}
+An actual prescribed source has fewer than $10^{18}(r+1)$
+consecutive valuations three immediately after $P$. For every
+nonbase prescribed parameter, no member of the marked formal family,
+nor any positive valuation extension of its common initial ramp, is
+the actual source prefix.
+\end{theorem}
+\begin{proof}
+Valuation three is the shortcut word $100$ of length three. Its
+affine fixed point is $1/5$, so the exception in
+\eqref{sourcebit:inherited-repetition} is impossible for an integer
+state. At $y_p$, that equation gives
+\[
+ 3k+58<11\cdot10^{17}(r+1+\ln53)
+          <3\cdot10^{18}(r+1),
+\]
+using $\ln53<4$, $r\ge4$, and $11(r+5)<30(r+1)$.
+
+The marked family reaches its first slack-one hit at $A=p+a$,
+where $a>L/4-33/2$, and every one of the preceding $a-1$
+post-prefix valuations is three. Its common run therefore has
+\[
+ k=a-1>L/4-35/2=(2\cdot3^r-69)/4.
+\]
+The exact comparison
+$3^{64}>2\cdot10^{18}(65)+35$ propagates by induction to
+$3^r>2\cdot10^{18}(r+1)+35$ for all $r\ge64$.
+All nonbase prescribed parameters have $r\ge4+2^{54}>64$.
+The required formal run is therefore longer than
+$10^{18}(r+1)$, a contradiction. Later extensions cannot change
+that initial run.
+\end{proof}
+
+The marked-family existence theorem only applies for $L\ge3500$,
+and its injective long-past-word subfamily for $L\ge6000$. The base
+source $r=4$, $L=163$ is outside those ranges; its directly checked
+next valuation after $P$ is two. No nonbase trajectory replay is used.
+
+\begin{corollary}[A high inverse bit before all later marks]
+\label{sourcebit:ramp-high-bit}
+Fix $j\ge1$ and $h=\operatorname{bitlength}(j)$. Let $W$ be the
+marked family's common ramp through $p+a-1$, or any positive
+valuation extension. Put $K=S(W)-51$, and let
+$0\le J(W)<2^K$ be its complete-word canonical source inverse.
+Then
+\[
+ J(W)\equiv j\pmod{2^h}\quad\Longrightarrow\quad J(W)\ge2^h.
+\]
+The nonzero inverse bit is already present in the ramp and persists
+under every later refinement.
+\end{corollary}
+\begin{proof}
+On the ramp,
+$K=3(a-1)>3L/4-105/2>3^r\ge r>h$.
+If $J(W)<2^h$ and its low $h$ bits agree with $j$, then
+$J(W)=j$. The complete source dictionary, including terminal
+oddness, would make $W$ actual, contrary to
+Theorem~\ref{sourcebit:ramp-exclusion}. Source inverse residues
+for extensions reduce to their prefix residues; a later mark cannot
+erase the forced bit.
+\end{proof}
+
+A related restriction applies to any actual all-three ramp, rather
+than just the marked family. If it starts at an odd checkpoint $a\ge p$
+with shortcut clock $v=1+S_a\le L$ and ends with slack at most seven,
+then
+\begin{equation}
+ v+3>\frac{L+3a-13}{6\cdot10^{16}(r+1)+1}
+ \ge\frac{L+35}{6\cdot10^{16}(r+1)+1}.
+ \label{sourcebit:early-ramp-entry}
+\end{equation}
+Indeed $U_{a+k}>L/2+3(a+k)/2-5$ gives
+$v+3k+6>L+3a-v-16$. Apply
+\eqref{sourcebit:inherited-repetition} and
+$\ln(v+1)\le\ln(L+1)<2(r+1)$, then rearrange.
+Thus an order-$L$ repeated ramp cannot be repaired merely by inserting
+a short actual prefix. This necessary restriction still gives no
+bound on the number of later charged blocks.
+\source{research_directions/source-bit-forcing-2026-12-08/strategy/EARLY_RAMP_SOURCE_EXCLUSION.md}
+
+\subsection{Exact strength of first-overweight forcing}
+\label{sourcebit:target-audit}
+
+The complete source inverse is an exact change of coordinates. At a
+first-overweight prefix the trigger's bounded-entry precision is
+$K\ge3^r-36>h$. Accordingly, the general high-bit assertion at a
+fixed threshold $T$ is equivalent to excluding every actual
+barrier-admissible prefix through any $t\le q$ with completed charge
+$C_t>T$. It implies the corresponding reserve inequality for actual
+sources guarded through $q$. The converse from a statement restricted
+to those full-horizon sources is not automatic: an overweight actual
+prefix might later lose its guard before $q$.
+
+Let $a_f$ be the anchor of the original final block of visits
+$p,\ldots,q$. Its terminal visit is $q$. Compute its weight
+$w_{\mathrm{tail}}$ from
+\[
+ x_f=\delta_{a_f},\quad \ell_f=q-a_f,\quad
+ u_f=U_{a_f}-S_q,\quad \sigma_f=\delta_q
+\]
+using the original charged-block definition, and set it to zero when
+the block is not charged or $x_f>7$. Then, exactly,
+\begin{equation}
+ \mathcal W_{\le7}=C_q+w_{\mathrm{tail}}.
+ \label{sourcebit:exact-final-charge}
+\end{equation}
+No guard or crossing information at $q+1$ is used. At any proposed
+budget $Gm$, the exact failure certificate is
+$C_q>Gm-w_{\mathrm{tail}}$; the fixed reserve
+$C_q\le Gm-100304$ is sufficient but stronger than needed.
+This applies both to the frozen parent's $G=512$ and to the present
+first-block-credit target $G=1500$. Neither version proves the source
+budget. The restricted bit-forcing result above adds genuine arithmetic
+content because it excludes a particular source prefix uniformly.
+
+The exact checker records 67,848 finite checks: the run identity and
+terminal-oddness boundary, the fixed cofactor at the base source,
+nested modular source inverses for short actual three-runs, the formal
+ramp join, integer comparison controls, and all final-weight cases in
+the completed-plus-final decomposition. The modular controls use nested
+modular exponentiation and do not construct nonbase source integers.
+Uniform claims rely on the written arguments and their inherited
+theorems, not on finite sampling. No Lean replay is claimed.
+\source{research_directions/source-bit-forcing-2026-12-08/strategy/validation.json}

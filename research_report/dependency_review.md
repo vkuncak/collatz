@@ -1,3 +1,39 @@
+# Dependency review: source arithmetic and entry-cutoff bounds
+
+Date: 8 December 2026.
+Research snapshot: 77de963bcc4f64dda544eea515426620cfcf52a3.
+Prior report integration: 6dd2c79f97bd6cc985b8e41a6120b04640120529.
+
+| New conclusion | Inputs and precise scope |
+|---|---|
+| First-block credit | Original static-barrier blocks, exact initial cancellation, disjoint internal variation and the convex scalar endpoint estimate. The combined boundary cannot be isolated as a first-block carry bound. |
+| Conditional depth-seven target | Retained strict-loss lower bound, corrected variation envelope, original source prefix and m>=147377. The 1500m weight or m/67 count is a hypothesis. |
+| Source curvature and lifts | Inherited source isometry, exact binomial valuation, the common 55-bit derivative and complete terminal-odd word congruence. Zero refinements remain dependent. |
+| Marked-family exclusion | The family's common early all-three ramp and the inherited audited source repetition estimate, including its fixed-point exception and nonbase parameter range. No general ramp exclusion follows. |
+| General-cutoff maximum | Exact first-stop expression, two scalar endpoint candidates, and the signs of the cutoff-dependent linear term. |
+| Depth-nine compensation and target | Shared fractional phase, convexity, exact rational constants and the full retained strict-loss endpoint contract. The 2100m weight or m/48 count remains unproved and counts an enlarged class. |
+| 910-word complete envelope | Positive internal words, original short-block constraints, entry slack at most nine and the following crossing guard. The final unguarded crossing is not included. |
+| Endpoint-filtered source task | Exact completed plus last charge and the inherited attained formal suffix extrema. An interval containing a permitted integer does not prove that any word attains it. |
+| Late-word cofactor height | Distinct charged terminal visits, a carry lower bound, positivity and oddness of the direct target, with the explicit heavy-charge threshold. This limits that direct target rather than all source methods. |
+
+No new deep external theorem is imported. The inherited Yu repetition,
+Rhin distinctness, phase estimates and source-isometry dependencies
+retain their prior attribution, hypotheses and source-access limitations.
+Finite controls and internal reviews do not reprove those inputs.
+
+The report keeps all 900 earlier source bindings and 188 formal-artifact
+hashes. Both new components were frozen before integration. Exact
+per-file comparisons preserve earlier statements, proof environments
+and labels. Four explicit presentation corrections in report copies
+leave the frozen mathematical sources and their hypotheses unchanged.
+
+The next missing result remains a prescribed-source charge budget under
+the full endpoint contract, or another contradiction for that same class.
+The new formulas, family exclusion and target-height diagnosis supply
+neither universal coverage nor an unrestricted source-count theorem.
+
+---
+
 # Dependency review: bounded-entry carry and formal word families
 
 Date: 8 December 2026.

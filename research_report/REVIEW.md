@@ -1,3 +1,80 @@
+# Review: source arithmetic and entry-cutoff report integration
+
+Date: 8 December 2026. Branch: research/entry-cutoff-envelope-2026-12-08.
+Parent checkpoint: [PR #36](https://github.com/vkuncak/collatz/pull/36),
+frozen head d47c63095e608ea2668aef52ec867f17a90574c1.
+Research snapshot: 77de963bcc4f64dda544eea515426620cfcf52a3.
+Current report: **443 pages**, new Sections 10–11, **pp. 108–121**.
+
+## Mathematical and dependency review
+
+The [source-bit review](../research_directions/source-bit-forcing-2026-12-08/REVIEW.md)
+and [cutoff review](../research_directions/entry-cutoff-envelope-2026-12-08/REVIEW.md)
+record independent internal readings of the ordinary proofs, exact
+checkers and fragments. The first-block credit preserves the single
+initial carry cancellation and distinguishes its combined boundary from
+an isolated first-block estimate. The cutoff theorem uses the exact
+scalar endpoints and common fractional phase.
+
+The sufficient source budgets W_(<=7)<=1500m and W_(<=9)<=2100m
+remain unproved. Their charged classes differ. The source curvature
+formula includes terminal oddness, short-word precision and the full
+incoming state. The marked-family exclusion uses its common early
+valuation-three ramp; it does not exclude arbitrary guarded prefixes.
+
+The endpoint-filter note requires the actual continuation to satisfy
+the complete retained endpoint contract. Formal interval compatibility
+is only necessary. The direct cofactor-height lower bound is a statement
+about the displayed target, not a general obstruction to arithmetic
+methods. No guard at q+1, future critical total or central endpoint is
+inferred from guards through q.
+
+## Preservation and checks
+
+The two new components record **140,788 primary exact controls**
+(97,946 and 42,842), with **17,629 separate independent review controls**
+and 47 input-hash bindings. Repeated runs are not counted again.
+All 900 prior source hashes are unchanged. Adding 48 files gives
+**948 frozen sources** and **368 cited paths**, each checked against
+the frozen committed snapshot and the final PDF link.
+
+All **1,353 prior labels**, **392 statement blocks** and **371 proof
+environments** are preserved. The 188 formal-artifact hashes and all
+historical receipt bindings retain their scope. The previous 430-page
+edition's README, manifest and validation are archived byte for byte.
+The 150-file historical archive and four separately imported branch
+planning notes remain unchanged. Historical suites and Lean were not replayed.
+
+Five fragments are copied from frozen sources. The exact audit records
+three citation-locator corrections and one restored math delimiter.
+Those are presentation repairs in the report copies; the frozen
+mathematical component files remain unchanged.
+
+## Final visual review
+
+Final PDF SHA-256:
+24266189d2af9424b7f100baa9e8590b63f977a80fb435b85873ab371e1f5036.
+
+| Reviewer | Final pages actually viewed | Result |
+|---|---|---|
+| Lead | 1–4,10–11,31,73,107,122,316–317,359–360 | Title, contents, summary, warning paragraphs, chapter boundaries, reassessment and evidence pass. |
+| Dynamics independent reader | 108–110 | Contract, first-stop credit, convexity, combined boundary and conditional target pass. |
+| Arithmetic independent reader | 111–115 | Curvature, common slope, terminal-odd lifts and restricted marked-family exclusion pass. |
+| Strategy independent reader | 116–121 | Final charge, cutoff and phase bounds, local vocabulary, endpoint filter and cofactor-height theorem pass. |
+
+All 14 new chapter pages and **28 distinct pages** in total were directly
+viewed from the final 1400-pixel Poppler renders. No clipping, overlap or
+unresolved-reference defect was found. Long source paths wrap within
+the margins; the final display on p. 112 remains distinct from the footer.
+The inherited underfull paragraphs on pp. 31 and 73 are readable within
+margins. No overfull box remains. The whole PDF was not reinspected.
+
+These are internal assistant checks, not external peer review or formal
+verification. The [integration receipt](report_validation.json) binds the
+actual build, preservation, source links and direct visual-review scope.
+
+---
+
 # Review: bounded-entry carry and source-budget continuation
 
 Date: 8 December 2026. Branch: research/changing-slack-renewals-2026-12-08.

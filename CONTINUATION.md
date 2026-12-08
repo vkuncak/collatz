@@ -91,6 +91,21 @@ The report's established finite-horizon guard equivalence uses `r>=4` and
 Do not silently assign this range to the unrecorded late theorem.
 Uniform residual descent and universal Collatz convergence remain open.
 
+## Complex-plane explorer: 8 December 2026
+
+The standalone [complex explorer](complex-explorer/index.html) compares the
+cosine extension and the specified critical-integer extension. Download
+and open the HTML locally. Its [README](complex-explorer/README.md) describes
+zooming, panning, orbit inspection, and editing `EXPLORER_CONFIG` near the
+start of the script. No server or package installation is required.
+
+The [validation record](complex-explorer/VALIDATION.md) records numerical
+formula comparisons, shared worker/inspector computation, configuration
+propagation, and interaction-harness checks. A browser layout preview was
+unavailable. The plotted classes are finite numerical observations;
+threshold crossings are not proofs of escape. This companion does not
+change the research objective, frozen report, or missing proof obligations.
+
 ## Session and repository operations
 
 This recovery adds documentation and preserves the supplied notes. It does

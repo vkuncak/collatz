@@ -2,6 +2,13 @@
 
 Current edition: **8 December 2026 — carry after the adaptive stop**, **406 pages**.
 
+A newer [terminal-depth research checkpoint](../research_directions/renewal-depth-budget-2026-12-08/README.md)
+is recorded separately with complete proofs and exact controls. It gives
+six weighted terminal prices and a more permissive sufficient `m/29`
+count for the retained nonbase contradiction; that count is unproved.
+The PDF and its frozen manifest below still represent PR #33. The next
+stacked report checkpoint will integrate the new work.
+
 - [Read the report PDF](collatz_ordinal_report.pdf).
 - [Resume from the exact checkpoint](../CONTINUATION.md).
 - [Read the frozen post-stopping component](../research_directions/post-stopping-carry-2026-12-08/README.md).

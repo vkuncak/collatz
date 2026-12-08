@@ -6,7 +6,22 @@ work bounds carry after an adaptive stop and excludes the full delayed
 constant-slack ramp as an actual trajectory. The sufficient upper bound
 over the whole exposed interval remains open.
 
-## Current research: carry after the adaptive stop
+## Current checkpoint: terminal-depth renewal budget
+
+The [new proof](research_directions/renewal-depth-budget-2026-12-08/README.md)
+charges the excess renewal carry only at six terminal slack levels, with
+explicit unequal prices. Comparing directly with the necessary lower
+bound relaxes the sufficient nonbase count to `29*B_*<=m`; the required
+source count remains unproved. The checkpoint passes 23,028 exact finite
+assertions and has independent internal proof/checker review.
+
+The ultimate goal is a full Collatz proof through this strategy. The user
+has authorized autonomous continuation with stacked PR checkpoints;
+[CONTINUATION.md](CONTINUATION.md) records the proof gates and next task.
+The current compiled report remains the PR #33 edition below; integration
+of the new proof is planned in the next stacked checkpoint.
+
+## Last compiled research: carry after the adaptive stop
 
 The [406-page report](research_report/collatz_ordinal_report.pdf) integrates
 the new proofs in **Section 7, pp. 75–86**. Start with

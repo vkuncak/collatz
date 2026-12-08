@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "date": "2026-12-08",
+  "baseline_main": "47174a6d1089bac15c7f910cd7122cc40e57f62e",
+  "assertions_by_group": {
+    "exact_constants": 25,
+    "large_undershoot_boundary": 4,
+    "long_block_boundary": 37,
+    "thresholds": 13,
+    "formal_original_entries": 5536,
+    "formal_terminal_bound": 5536,
+    "formal_phase_bound": 5536,
+    "formal_weighted_block": 5536,
+    "actual_base_source": 5,
+    "actual_base_unique_blocks": 200,
+    "actual_base_terminal_bound": 200,
+    "actual_base_whole_prefix": 200,
+    "actual_base_charge_comparison": 200
+  },
+  "total_exact_assertions": 23028,
+  "formal_block_cases": 5536,
+  "base_control": {
+    "r": 4,
+    "L": 163,
+    "first_odd_checkpoint_below_original_target": 216,
+    "guarded_prefixes_checked": 200,
+    "unique_blocks_checked": 200,
+    "last_prefix": {
+      "guarded_cut": 215,
+      "B_star": 5,
+      "weighted_charge": 181340,
+      "renewal_blocks": 16,
+      "actual_delta_e": {
+        "numerator": 25007515696349211257212182204767175313399845373682250644312617548740899696700661999737203437823214186752039861264140431494975598205898752412656120483017146536649273779038723604742144,
+        "denominator": 60701307829345189598774052427511817542263878230067241627714758618305019959491554026181355395005222312988332370503818752056184095339903896765894489087914722228298983367879572998390803
+      },
+      "upper_bound": {
+        "numerator": 120831380917048888322553252615211041662584996088947512958270719739407798419783612572282273,
+        "denominator": 43878152474419041987430883167074563568244685607779633313024901869095311109587029899290176
+      }
+    }
+  },
+  "sha256": {
+    "research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md": "f0d82aaad5e049d9ecfc6a8535bbe2482ee7fa50c05e3a0834b3b2fff36b4b53",
+    "research_directions/renewal-depth-budget-2026-12-08/verify_terminal_budget.py": "b178c28fdbfc714bea28a76cd133680226930c52b18b717509136c0830257f67",
+    "research_directions/post-stopping-carry-2026-12-08/POST_STOPPING_SYNTHESIS.md": "f174c12793cb1def3899863cc8cf0bacaeb2dfb4f015a37db1dd5269ff733fcf",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md": "9e940d61b45388c165ef0c30b97d7a195a636aaf3e7f56c96cd66cf7fa494467"
+  },
+  "scope": {
+    "uniform_claims_have_written_proofs": true,
+    "source_weighted_count_proved": false,
+    "source_B_star_count_proved": false,
+    "uniform_m_over_60_proved": false,
+    "uniform_central_band_exclusion_proved": false,
+    "collatz_conjecture_proved": false,
+    "formal_controls_claimed_actual": false,
+    "nonbase_source_materialized": false,
+    "historical_suites_replayed": false,
+    "new_lean_replay": false,
+    "new_deep_external_input": false
+  }
+}

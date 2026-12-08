@@ -1,0 +1,41 @@
+{
+  "scope": "Finite numerical portraits from the explorer kernel; no browser or basin certification.",
+  "html_sha256": "b05876769b51e959e76bef356ae1ba4697e005e7af733223c95e9c41a05e762b",
+  "node_version": "v24.22.3",
+  "figures": [
+    {
+      "map": "F",
+      "file": "figures/complex_F.png",
+      "parameters": {
+        "iterations": 120,
+        "cutoff": 1000000,
+        "colorMode": "basins",
+        "cx": 1.45,
+        "cy": 0,
+        "span": 4.5,
+        "width": 768,
+        "height": 512,
+        "map": "F"
+      },
+      "rgba_sha256": "049f4b877311de797f9b9fea2ebc4e307966361fb903e77363a53fb4e2584947",
+      "png_sha256": "bdc2cfc5419dbee955e982957b161107f108979f7fb4b7500b3d73eaef139aac"
+    },
+    {
+      "map": "G",
+      "file": "figures/complex_G.png",
+      "parameters": {
+        "iterations": 120,
+        "cutoff": 1000000,
+        "colorMode": "basins",
+        "cx": 1.45,
+        "cy": 0,
+        "span": 4.5,
+        "width": 768,
+        "height": 512,
+        "map": "G"
+      },
+      "rgba_sha256": "0b65c6b7289eef1f8a8b5ba4a7ad6d16fc3d798e6faa7ae8753b1c9db9a1f438",
+      "png_sha256": "8321f45f457ea652fb6ba654f42cc6f9ff1d8ebace00e9820f8b809fc479ff2b"
+    }
+  ]
+}

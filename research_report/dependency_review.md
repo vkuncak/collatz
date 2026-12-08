@@ -1,3 +1,38 @@
+# Dependency review: integrated literature and reassessment
+
+Date: 8 December 2026. Base:
+`889c305c6e374eb08fbaaa14d634e47f39a1301b`.
+The recovery, HTML explorer, and per-paper reviews are already merged.
+This report revision depends on those sources and the existing frozen
+mathematical baseline, not on an unmerged sibling branch.
+
+| New item | Dependencies and limits |
+|---|---|
+| Inverse series and rational cycles | Bernstein 1994, Bernstein–Lagarias 1996, Lagarias 1990, and existing affine parity identities. Clock and rationality directions are explicit; periodic-state parametrization is not universal orbit periodicity. |
+| Source-cylinder connection | Finite affine formula and the complete terminal-odd source congruence. Dyadic distance is distinct from real proximity to a positive periodic completion. |
+| Least cylinder representative | Existing exact initial checkpoint plus Lagarias 1985 Theorem E, retaining its separate sufficiently-long-word hypothesis. Existing report crossing bounds already control the offset inside the declared safe budget. |
+| Finite-residue occupancy comparison | Elementary valuation separation for modulus coprime to three. It does not transfer to the report's powers-of-three source modulus or imply a pointwise restriction. |
+| Cosine and critical-integer extensions | Explicit entire formulas; elementary identities and derivatives; Chamberland, Letherman–Schleicher–Wood, Schleicher's survey, and Eremenko with their stated scopes. The full 1999 paper was not retrieved; the report distinguishes primary metadata and survey support. |
+| Complex illustrations | The merged explorer's shared numerical kernel and recorded parameters. Finite cutoff observations are not proven escape or complete Julia/Fatou classifications. |
+| Broader crossing priority | The already proved crossing/offset implication and its existing polynomial-budget consequence. Existence of the crossing is still the missing theorem. |
+| Proposed aggregate loss | Existing sharp-upper loss formula and central-band arithmetic, at critical total with no fixed suffix. The strict lower bound, proposed cut, and uniform exclusion are unproved. |
+| Restricted three-bit decoder | Direct ordered-numerator switch algebra and full terminal-odd congruence. A fixed base and fixed outside valuations are essential. Exact endpoint equality and exhaustive coverage remain separate conditions. |
+| Compression comparison | Existing sparse-offset exclusion plus the stated bounded-term target. Its existential necessity under an eventually empty survivor hypothesis is a logical observation, not an obstruction to all constructive compression strategies. |
+| Recovery material | Preserved progress-note provenance only. Unrecovered every-checkpoint, support-weight, and residual two-reset claims are not used as mathematical premises. |
+
+The source checkpoint for this revision adds the reviews, recovery notes,
+explorer, and reassessment evidence while retaining every old frozen
+source hash. All compiled repository source links use that checkpoint.
+The source manifest and validation record identify it exactly.
+
+The previous mathematical statement bodies remain intact; new cross-links
+and contextual prose do not strengthen their hypotheses or conclusions.
+No historical research or Lean suite is rerun for this report integration.
+The actual integrity, preservation, compilation, reference, and visual
+checks are recorded in [report_validation.json](report_validation.json).
+
+---
+
 # Dependency review: tree approximation and staged research plan
 
 Date: 7 December 2026. Base: main after merged PRs #18 and #19.

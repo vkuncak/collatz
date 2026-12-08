@@ -1,3 +1,60 @@
+# Review: integrated literature and critical reassessment
+
+Date: 8 December 2026. Base: main at
+`889c305c6e374eb08fbaaa14d634e47f39a1301b`.
+Branch: `docs/integrated-report-reassessment-2026-12-08`.
+
+The user requested integration into a new report edition and a fresh
+assessment before comparison with the report's immediate next steps.
+Three fresh assistant reviews collectively covered all 91 non-designated
+section files in the 95-file compiled baseline graph. Their first
+assessments and the lead synthesis were frozen before the four designated
+planning files were supplied for the second phase. The
+[review-order record](../research_directions/report-reassessment-2026-12-08/review_order.json)
+and [unchanged memos](../research_directions/report-reassessment-2026-12-08/README.md)
+make that sequence and the exposure limitations explicit. The lead editor
+knew the old plan; local recommendations were present in allowed sources.
+This was not complete blinding or external peer review.
+
+The new classical chapter integrates the four requested papers with exact
+clock, rationality, primitive-period, denominator, and source-selection
+qualifications. The complex chapter states the specific interpolations,
+derives exact complex examples, distinguishes derivatives and dynamics
+that depend on the extension, and records the published theorem scopes.
+The explorer images use its actual shared JavaScript kernel.
+
+The first reviews favor actual-source arithmetic. The comparison confirms
+that the old plan already contains the broad safe crossing budget and most
+of the cautions. The revision changes strategic emphasis and the required
+quantitative consequence of the next estimate; it does not claim a newly
+discovered descent criterion. The final chapter specifies an **unproved**
+aggregate-loss contract and proves a **restricted fixed-base** switch
+decoder. Exhaustive family coverage and a uniform source restriction are
+still missing. Critical-total band exclusion, all-residual descent, and
+universal coverage remain separate targets.
+
+Three focused checks of the new reassessment found no substantive
+arithmetic correction. Incorporated clarifications specify the loss
+normalization, no-suffix completion class, local length convention,
+quantifiers, decoder precision, and bounded-term rather than generic
+dimension terminology. Final review notes are in the component directory.
+The loss lower bound and its proposed cutoff are not reported as proved.
+
+The previous 664 frozen source hashes and 257 labeled statement blocks
+are the preservation baseline. Their verification, actual compilation,
+reference checks, and rendered inspection are recorded in
+[report_validation.json](report_validation.json). No historical research
+suite or Lean suite is represented as replayed. The preceding
+[validation receipt](history/report_validation-2026-12-07.json)
+and [README](history/README-2026-12-07.md) are archived unchanged.
+
+The late announced `r>=30` and two-reset results remain unrecovered
+research leads, not premises. The current
+[continuation checkpoint](../CONTINUATION.md) records the revised
+priorities, exact hypotheses, and remaining obligations.
+
+---
+
 # Review: approximation changes and arithmetic in prescribed carry cells
 
 Date: 7 December 2026. Report branch: `research/interior-block-phase-defects`.

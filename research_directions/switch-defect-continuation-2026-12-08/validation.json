@@ -1,0 +1,317 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "baseline_commit": "b0234f391236798f318f0de75df55c8f0448aee7",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "research_directions/switch-defect-continuation-2026-12-08/family/verify_envelope.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"pass\",\n  \"assertions\": 13768,\n  \"exhaustive\": {\n    \"compositions_enumerated\": 19305,\n    \"barrier_feasible_compositions\": 9327,\n    \"envelope_families\": 252,\n    \"envelope_feasible_compositions\": 87120,\n    \"non_pair_members\": 71344,\n    \"clipped_families\": 81\n  },\n  \"receipt\": \"research_directions/switch-defect-continuation-2026-12-08/family/envelope_receipt.json\"\n}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "research_directions/switch-defect-continuation-2026-12-08/verify_interrupted.py",
+        "--output",
+        "research_directions/switch-defect-continuation-2026-12-08/interrupted_receipt.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"passed\", \"assertions\": 7528, \"counts\": {\"compositions\": 20800, \"barrier_feasible_compositions\": 11398, \"families\": 248, \"family_members_with_multiplicity\": 158000, \"one_interval_families\": 136, \"two_interval_families\": 112, \"adjacent_restart_families\": 64, \"separated_interval_families\": 48, \"interpolation_steps\": 1050}, \"output\": \"research_directions/switch-defect-continuation-2026-12-08/interrupted_receipt.json\"}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "research_directions/switch-defect-continuation-2026-12-08/occupation/verify_occupation_span.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"passed\", \"assertions\": 34322, \"receipt\": \"research_directions/switch-defect-continuation-2026-12-08/occupation/occupation_span_receipt.json\"}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "research_directions/switch-defect-continuation-2026-12-08/review/verify_review.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"passed\", \"assertions\": 1259, \"synthetic_phase_controls\": 78}",
+      "stderr": ""
+    }
+  ],
+  "finite_assertions": {
+    "family/envelope_receipt.json": 13768,
+    "interrupted_receipt.json": 7528,
+    "occupation/occupation_span_receipt.json": 34322,
+    "review/review_receipt.json": 1259
+  },
+  "total_finite_assertions": 56877,
+  "independent_rerun_counted_again": false,
+  "receipt_source_bindings": [
+    {
+      "receipt": "family/envelope_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md",
+      "sha256": "0c4bc404c149e484730532317baf002c7967d62435cba97d6de3b899ee024aef"
+    },
+    {
+      "receipt": "family/envelope_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/family/verify_envelope.py",
+      "sha256": "d63a121a3fec53539b5cb4b9f0529e387c1ceba4250bc4ed6c96263ec35f51d2"
+    },
+    {
+      "receipt": "family/envelope_receipt.json",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md",
+      "sha256": "bb906aeb0844c9c05b93a4b5f3a66daa1e119d80c9abbb47a48e133fd24479d1"
+    },
+    {
+      "receipt": "family/envelope_receipt.json",
+      "source": "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md",
+      "sha256": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55"
+    },
+    {
+      "receipt": "interrupted_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/verify_interrupted.py",
+      "sha256": "239c1832f7540ebdd27cc09890351d0e0cab72ebf1d86686f6d316e39aad21e9"
+    },
+    {
+      "receipt": "interrupted_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md",
+      "sha256": "e3da09282393b5f37f0ff52e9085999d096b5e7e60de6eeef12d2d7abbcfac5f"
+    },
+    {
+      "receipt": "interrupted_receipt.json",
+      "source": "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md",
+      "sha256": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55"
+    },
+    {
+      "receipt": "interrupted_receipt.json",
+      "source": "research_directions/source-contract-tests-2026-12-08/rotation_receipt.json",
+      "sha256": "8c23630a051ba2061cd2e04af5b1487f3a9620e9780d772d5667c217da3f2bc4"
+    },
+    {
+      "receipt": "interrupted_receipt.json",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md",
+      "sha256": "bb906aeb0844c9c05b93a4b5f3a66daa1e119d80c9abbb47a48e133fd24479d1"
+    },
+    {
+      "receipt": "occupation/occupation_span_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md",
+      "sha256": "611ef5b599a44803f3626a38abd865f6bf0c6e7862b1b46b8701cf7e253e8fc6"
+    },
+    {
+      "receipt": "occupation/occupation_span_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/occupation/verify_occupation_span.py",
+      "sha256": "4b4ee5cd3374556975a71fa52c82bf82e44dace1ebebe06f52d93e3e7002af53"
+    },
+    {
+      "receipt": "occupation/occupation_span_receipt.json",
+      "source": "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md",
+      "sha256": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55"
+    },
+    {
+      "receipt": "occupation/occupation_span_receipt.json",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/RETURN_DICTIONARY_AND_SIGN_CHANGES.md",
+      "sha256": "1fee55fc8c9e6d190169cef6323794f9302a19a3eb7ce959ffd6a15db4220263"
+    },
+    {
+      "receipt": "review/review_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/review/SCATTERED_SWITCH_LIMITATION.md",
+      "sha256": "13b58d3d8eaa1919ad8113f8636179e9d112e40a6a1c821f64a9d66bba9fbeec"
+    },
+    {
+      "receipt": "review/review_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/review/verify_review.py",
+      "sha256": "6b30ac46f463e992ea71084a981744851810405512f31ae7052b0d0774ea909e"
+    },
+    {
+      "receipt": "review/review_receipt.json",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md",
+      "sha256": "bb906aeb0844c9c05b93a4b5f3a66daa1e119d80c9abbb47a48e133fd24479d1"
+    },
+    {
+      "receipt": "review/review_receipt.json",
+      "source": "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md",
+      "sha256": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55"
+    },
+    {
+      "receipt": "family/interrupted_independent_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/verify_interrupted.py",
+      "sha256": "239c1832f7540ebdd27cc09890351d0e0cab72ebf1d86686f6d316e39aad21e9"
+    },
+    {
+      "receipt": "family/interrupted_independent_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md",
+      "sha256": "e3da09282393b5f37f0ff52e9085999d096b5e7e60de6eeef12d2d7abbcfac5f"
+    },
+    {
+      "receipt": "family/interrupted_independent_receipt.json",
+      "source": "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md",
+      "sha256": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55"
+    },
+    {
+      "receipt": "family/interrupted_independent_receipt.json",
+      "source": "research_directions/source-contract-tests-2026-12-08/rotation_receipt.json",
+      "sha256": "8c23630a051ba2061cd2e04af5b1487f3a9620e9780d772d5667c217da3f2bc4"
+    },
+    {
+      "receipt": "family/interrupted_independent_receipt.json",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md",
+      "sha256": "bb906aeb0844c9c05b93a4b5f3a66daa1e119d80c9abbb47a48e133fd24479d1"
+    }
+  ],
+  "review_source_bindings": {
+    "review/ENVELOPE_REVIEW.md": [
+      "family/ENVELOPE_EXCLUSION.md"
+    ],
+    "review/OCCUPATION_SPAN_REVIEW.md": [
+      "occupation/OCCUPATION_SPAN_VARIATION.md"
+    ],
+    "family/INTERRUPTED_ENVELOPES_REVIEW.md": [
+      "INTERRUPTED_ENVELOPES.md",
+      "verify_interrupted.py",
+      "family/interrupted_independent_receipt.json"
+    ]
+  },
+  "frozen_integrity": {
+    "manifest_from_commit": "b0234f391236798f318f0de75df55c8f0448aee7",
+    "research_snapshot": "bc8728fa9da6aaa1f3cf5c06b529cbb06332566f",
+    "source_hashes": 724,
+    "formal_artifact_hashes": 188,
+    "formal_receipts": 11,
+    "historically_audited_lean_declarations": 464,
+    "integrity_only": true
+  },
+  "relative_links": [
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md",
+      "target": "family/ENVELOPE_EXCLUSION.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md",
+      "target": "../occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md",
+      "target": "../source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md",
+      "target": "review/SCATTERED_SWITCH_LIMITATION.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "family/ENVELOPE_EXCLUSION.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "INTERRUPTED_ENVELOPES.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "occupation/OCCUPATION_SPAN_VARIATION.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "review/SCATTERED_SWITCH_LIMITATION.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "family/verify_envelope.py"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "verify_interrupted.py"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "occupation/verify_occupation_span.py"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "review/verify_review.py"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "REVIEW.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "review/ENVELOPE_REVIEW.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "family/INTERRUPTED_ENVELOPES_REVIEW.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "review/OCCUPATION_SPAN_REVIEW.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "validation.json"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "../../research_report/README.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/README.md",
+      "target": "../../CONTINUATION.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/REVIEW.md",
+      "target": "review/ENVELOPE_REVIEW.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/REVIEW.md",
+      "target": "family/INTERRUPTED_ENVELOPES_REVIEW.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/REVIEW.md",
+      "target": "review/OCCUPATION_SPAN_REVIEW.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md",
+      "target": "../../occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md",
+      "target": "../../source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md",
+      "target": "verify_envelope.py"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/family/INTERRUPTED_ENVELOPES_REVIEW.md",
+      "target": "../INTERRUPTED_ENVELOPES.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/family/INTERRUPTED_ENVELOPES_REVIEW.md",
+      "target": "interrupted_independent_receipt.json"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md",
+      "target": "../../source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md",
+      "target": "../../occupation-and-switch-extensions-2026-12-08/RETURN_DICTIONARY_AND_SIGN_CHANGES.md"
+    },
+    {
+      "file": "research_directions/switch-defect-continuation-2026-12-08/review/ENVELOPE_REVIEW.md",
+      "target": "SCATTERED_SWITCH_LIMITATION.md"
+    }
+  ],
+  "credential_marker_scan_passed": true,
+  "component_manifest_sha256": "dffec513265fc9cb43e468b03836f16c8ec13f52dc43ba3c9118bd69faaa13bc",
+  "limitations": [
+    "Uniform claims have separate ordinary proofs; finite assertions do not prove coverage.",
+    "No historical research or Lean suite was replayed.",
+    "The prescribed-source interval cover, occupation upper bound, and coefficient crossing remain open.",
+    "Later report integration and archival moves have separate validation records."
+  ]
+}

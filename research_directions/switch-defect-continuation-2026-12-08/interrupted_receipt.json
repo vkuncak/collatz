@@ -1,0 +1,478 @@
+{
+  "status": "passed",
+  "assertion_count": 7528,
+  "assertions": {
+    "declared_family_nonempty": 248,
+    "maximum_positive_valuations": 248,
+    "maximum_all_barriers": 248,
+    "maximum_terminal_total": 248,
+    "independently_enumerated_attained_maximum": 248,
+    "exact_geometric_interval_contribution": 360,
+    "strict_per_interval_cost": 360,
+    "exact_full_maximum_formula": 248,
+    "independently_enumerated_attained_minimum": 248,
+    "exact_minimum_offset": 248,
+    "general_gap_count": 248,
+    "initial_gap_count": 112,
+    "interpolation_unit_change": 1050,
+    "interpolation_strict_gap": 1050,
+    "interpolation_positive_increments": 1050,
+    "interpolation_all_caps_retained": 1050,
+    "interpolation_reaches_minimum": 32,
+    "combined_slope": 1,
+    "complement_slope": 1,
+    "generic_interval_penalty": 1,
+    "generic_constant": 1,
+    "integer_penalty": 1,
+    "integer_constant": 1,
+    "initial_integer_constant": 1,
+    "single_initial_envelope_threshold_recovered": 1,
+    "linear_restart_budget_slope": 1,
+    "linear_restart_budget_intercept": 1,
+    "uniform_cutoff_integer_premise": 1,
+    "nonbase_progression_enters_domain": 1,
+    "integer_even_cut_lower_bound": 54,
+    "retained_cut_and_remaining_suffix": 54,
+    "even_partition_nonempty_domain": 54,
+    "finite_restart_budget_controls": 54,
+    "twelve_step_strict_extension_premise": 1,
+    "restart_leaves_maximal_initial_envelope": 1,
+    "strict_extension_positive_profile": 1,
+    "strict_extension_all_barriers": 1
+  },
+  "small_exact_models": {
+    "base_exponents": [
+      5,
+      12
+    ],
+    "initial_slacks": [
+      1,
+      3
+    ],
+    "length_range": [
+      3,
+      8
+    ],
+    "counts": {
+      "compositions": 20800,
+      "barrier_feasible_compositions": 11398,
+      "families": 248,
+      "family_members_with_multiplicity": 158000,
+      "one_interval_families": 136,
+      "two_interval_families": 112,
+      "adjacent_restart_families": 64,
+      "separated_interval_families": 48,
+      "interpolation_steps": 1050
+    },
+    "representative_schedules": [
+      {
+        "intervals": [
+          [
+            0,
+            2
+          ]
+        ],
+        "K": 2,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            0,
+            4
+          ]
+        ],
+        "K": 4,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            0,
+            6
+          ]
+        ],
+        "K": 6,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            1,
+            3
+          ]
+        ],
+        "K": 2,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            1,
+            5
+          ]
+        ],
+        "K": 4,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            1,
+            7
+          ]
+        ],
+        "K": 6,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            2,
+            4
+          ]
+        ],
+        "K": 2,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            2,
+            6
+          ]
+        ],
+        "K": 4,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            3,
+            5
+          ]
+        ],
+        "K": 2,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            3,
+            7
+          ]
+        ],
+        "K": 4,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            4,
+            6
+          ]
+        ],
+        "K": 2,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            5,
+            7
+          ]
+        ],
+        "K": 2,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "K": 4,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "K": 6,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "K": 4,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "K": 6,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "K": 4,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "K": 4,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "K": 6,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            0,
+            4
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "K": 6,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "K": 4,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "K": 6,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "K": 4,
+        "G": 3
+      },
+      {
+        "intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "K": 4,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "K": 6,
+        "G": 1
+      },
+      {
+        "intervals": [
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "K": 4,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "K": 4,
+        "G": 2
+      },
+      {
+        "intervals": [
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "K": 4,
+        "G": 1
+      }
+    ]
+  },
+  "rational_threshold_controls": {
+    "alpha": "7159/10000",
+    "beta": "36341/50000",
+    "sufficient_m": 3049,
+    "all_length_slope": "4103/200000",
+    "all_length_intercept": "-12508611/200000",
+    "controls": [
+      {
+        "m": "3049",
+        "K": "2286",
+        "maximum_J": "15",
+        "margin": "241843/25000"
+      },
+      {
+        "m": "3084",
+        "K": "2312",
+        "maximum_J": "15",
+        "margin": "380109/25000"
+      },
+      {
+        "m": "1000000",
+        "K": "750000",
+        "maximum_J": "5000",
+        "margin": "511406341/25000"
+      },
+      {
+        "m": "1267650600228229401496703205376",
+        "K": "950737950171172051122527404032",
+        "maximum_J": "6338253001141147007483516026",
+        "margin": "650146301592053154292621655661757/25000"
+      }
+    ]
+  },
+  "strict_extension_control": {
+    "scope": "synthetic exact phase control; no prescribed-source actualness assertion",
+    "base_exponent": 12,
+    "initial_slack": 3,
+    "length": 40,
+    "schedule": [
+      [
+        0,
+        12
+      ],
+      [
+        12,
+        30
+      ]
+    ],
+    "restart_value_at_13": 23,
+    "maximal_initial_cap_at_13": 22
+  },
+  "sha256": {
+    "research_directions/switch-defect-continuation-2026-12-08/verify_interrupted.py": "239c1832f7540ebdd27cc09890351d0e0cab72ebf1d86686f6d316e39aad21e9",
+    "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md": "e3da09282393b5f37f0ff52e9085999d096b5e7e60de6eeef12d2d7abbcfac5f",
+    "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55",
+    "research_directions/source-contract-tests-2026-12-08/rotation_receipt.json": "8c23630a051ba2061cd2e04af5b1487f3a9620e9780d772d5667c217da3f2bc4",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md": "bb906aeb0844c9c05b93a4b5f3a66daa1e119d80c9abbb47a48e133fd24479d1"
+  },
+  "limitations": [
+    "Uniform claims rely on written proofs, not finite extrapolation.",
+    "Enumerated words are formal; complete source congruence is not asserted.",
+    "No actual interval partition, uniform crossing, or descent theorem is proved.",
+    "No historical research suite or Lean proof is replayed."
+  ]
+}

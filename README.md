@@ -3,6 +3,15 @@
 Start with the current [report and reading guide](research_report/README.md)
 ([PDF](research_report/collatz_ordinal_report.pdf)) and
 [CONTINUATION.md](CONTINUATION.md) for the workplan.
+
+The latest [research continuation](research_directions/switch-defect-continuation-2026-12-08/README.md)
+extends the endpoint exclusion to arbitrary cumulative valuation caps
+and interrupted capped intervals, with an explicit restart budget. It
+also strengthens the necessary occupation and coefficient sign-change
+counts. The proofs, finite exact checks, internal reviews, and remaining
+coverage obligations are in that component. These new results are not
+yet integrated into the unchanged 337-page report.
+
 The report's principal new result is a uniform exclusion of a growing
 initial-switch family from the critical central band, over every pair
 pattern and every permitted remaining completion. Its sharp formal

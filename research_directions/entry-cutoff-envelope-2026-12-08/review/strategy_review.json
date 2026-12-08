@@ -1,0 +1,28 @@
+{
+  "canonical_assertions_replayed": 36873,
+  "documentation_issue_resolved": true,
+  "independent_assertions": 12037,
+  "parent_checkpoint": "d47c63095e608ea2668aef52ec867f17a90574c1",
+  "reviewer": "parallel_source_strategy_workstream",
+  "scope": [
+    "Ordinary mathematical review of the general-cutoff envelope, phase compensation, endpoints and coarse vocabulary",
+    "Independent exact finite controls and canonical checker replay",
+    "Neither the depth-nine weight premise nor a Collatz proof is claimed",
+    "No historical suite, nonbase full trajectory, Lean replay, or external peer review"
+  ],
+  "sha256": {
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/WEIGHTED_DEEP_ENTRY_AND_BOUNDED_VOCABULARY.md": "74948d125ac7a8e8131efc87cda658956813802c476c4a4705755a0ee033ac37",
+    "research_directions/entry-cutoff-envelope-2026-12-08/CHECKER_SCOPE.md": "83875ec66bc00f46d4b5853a5a1b037d84a7faf9111ecefc99cb8401c91d968d",
+    "research_directions/entry-cutoff-envelope-2026-12-08/CUTOFF_ENVELOPE.md": "7fd5dd7bd66581d4477f4a41194265937c72486e675a9043f8777db7d584390a",
+    "research_directions/entry-cutoff-envelope-2026-12-08/cutoff_validation.json": "7ef513caa188e14133718b919a6cfc5dba87c4ad22b9ae061958af0862aaa08a",
+    "research_directions/entry-cutoff-envelope-2026-12-08/report_fragment.tex": "131f47e2c71ad22f862e653d436a6fcf1de165d6827b2f7aa95b9211348caff5",
+    "research_directions/entry-cutoff-envelope-2026-12-08/review/STRATEGY_REVIEW.md": "c85dbfdbaf504f188c937f37ea095785f59a3d99928c322ec39848494198585b",
+    "research_directions/entry-cutoff-envelope-2026-12-08/review/controls.json": "4b7e2cfc2af1ac19d3cd992fcb02290cf65e21055c4d49ffb51c771cca38836d",
+    "research_directions/entry-cutoff-envelope-2026-12-08/review/verify_cutoff_review.py": "40ef62fcb6cbd89ccfbd986fdba6c7a0f6801484f4c7ed6db5688073a97a5344",
+    "research_directions/entry-cutoff-envelope-2026-12-08/verify_general_cutoff.py": "d3de4fadf24419b0c165662387f05c9270b246d97fd5997dfc7518324c1ae075",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/SOURCE_CURVATURE_AND_EXACT_LIFTS.md": "0736c348987cba623859b30ba1867fbe8656f3d30d7b91a710e5df43ffb669a3",
+    "research_directions/source-bit-forcing-2026-12-08/dynamics/FIRST_BLOCK_VARIATION_CREDIT.md": "f1fd5251780e8567858ccec56efdac110866ce0855d73486b47e370586de51c4",
+    "research_directions/source-bit-forcing-2026-12-08/dynamics/validation.json": "a968653bc38b5e762f366724e50a7f8252894587c35b1075fa5f1e251d2017df"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

@@ -1,0 +1,43 @@
+{
+  "assertions": 12037,
+  "categories": {
+    "charged_guarded_word_inside_coarse_dictionary": 10958,
+    "coarse_complete_bit_budget": 1,
+    "coarse_complete_vocabulary": 1,
+    "coarse_internal_vocabulary": 1,
+    "cutoff_eight_constant": 1,
+    "cutoff_eight_long_endpoint": 1,
+    "cutoff_nine_short_endpoint": 160,
+    "cutoff_nine_sign": 1,
+    "depth_nine_asymptotic_allowance": 1,
+    "depth_nine_boundary": 1,
+    "depth_nine_count_implication": 1,
+    "depth_nine_gap_offset": 1,
+    "depth_nine_gap_slope": 1,
+    "depth_nine_inverse_precision": 1,
+    "depth_nine_positive_threshold": 1,
+    "depth_nine_previous_integer": 1,
+    "depth_nine_upper_slope": 1,
+    "exact_floor_phase_ratio": 20,
+    "exact_fractional_phase_compensation": 260,
+    "exact_two_endpoint_maximum": 240,
+    "initial_scalar_values": 1,
+    "maximum_slope_difference": 1,
+    "nonbase_size_comparison": 2,
+    "phase_compensation_hypothesis": 1,
+    "rho_monotonicity_controls": 122,
+    "scalar_second_difference": 255,
+    "sixteen_bit_formal_boundary_attained": 1,
+    "wrong_long_endpoint_negative_control": 1
+  },
+  "checker_sha256": "40ef62fcb6cbd89ccfbd986fdba6c7a0f6801484f4c7ed6db5688073a97a5344",
+  "reviewer": "parallel_source_strategy_workstream",
+  "scope": [
+    "Independent exact controls supporting an ordinary mathematical review.",
+    "The 910-word count is a coarse vocabulary upper bound, not an exact actual-source language.",
+    "Phase-word controls are formal and do not assert source reachability.",
+    "The conditional shallow-source weight premise remains unproved.",
+    "No historical suite, nonbase full trajectory, Lean replay, or external peer review."
+  ],
+  "status": "passed"
+}

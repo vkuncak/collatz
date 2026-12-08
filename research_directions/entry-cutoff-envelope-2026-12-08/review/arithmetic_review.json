@@ -1,0 +1,28 @@
+{
+  "canonical_assertions_replayed": 5969,
+  "independent_assertions": 5356,
+  "parent_checkpoint": "d47c63095e608ea2668aef52ec867f17a90574c1",
+  "reviewer": "parallel_source_strategy_workstream",
+  "scope": [
+    "Ordinary mathematical review of exact source lifts, endpoint-filter scope and late-cofactor height",
+    "Canonical arithmetic checker replay plus independent exact controls",
+    "Constructed height inputs and suffix controls are formal and not claimed actual source profiles",
+    "No source weight upper bound, nonbase full trajectory, historical-suite replay, Lean proof, or external peer review"
+  ],
+  "sha256": {
+    "research_directions/entry-cutoff-envelope-2026-12-08/CUTOFF_ENVELOPE.md": "7fd5dd7bd66581d4477f4a41194265937c72486e675a9043f8777db7d584390a",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/ENDPOINT_FILTER_AND_COFACTOR_HEIGHT.md": "c8e9052a3267ef2ad7fdd9ec79d2f89b201c3c41ea4a151ab635f657a0f118cf",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/report_fragment.tex": "517323490f910820ae34e2aae8d9f5fd3dc116e2fc38d3f9abaacd5e44347734",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/validation.json": "abdfd70cfa481c17e3a1d7cf964eb01c982a89bd168618644c7fa18346f31333",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/verify_source_task.py": "ffe636caeb8da303ed1afcd45d658ae35a202e9b16d125f76162064e389034c5",
+    "research_directions/entry-cutoff-envelope-2026-12-08/review/ARITHMETIC_REVIEW.md": "f933c3e6c1625107e7acdde43883800f3e19c1db22e3520436f34154bb68d17b",
+    "research_directions/entry-cutoff-envelope-2026-12-08/review/arithmetic_controls.json": "ccda75592a3dd1040e2d71dde0df81ded5d364b45af980b70f9c22a6833a6691",
+    "research_directions/entry-cutoff-envelope-2026-12-08/review/verify_arithmetic_review.py": "c8292801be0789264860cc526434a580babd12eb96146c677bbbc7a1a0e46d18",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/SOURCE_CURVATURE_AND_EXACT_LIFTS.md": "0736c348987cba623859b30ba1867fbe8656f3d30d7b91a710e5df43ffb669a3",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/verify_source_lifts.py": "c90077d6bf5941291be36081d8e70052392658f72f37ea2ab0a2ba2a4aeb9be1",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/EARLY_RAMP_SOURCE_EXCLUSION.md": "cfc7f4eed3bfb4d9c5e7f095b895fd7f59b50e0b92dee295b9324d8aaa9a125a",
+    "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55",
+    "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md": "e3da09282393b5f37f0ff52e9085999d096b5e7e60de6eeef12d2d7abbcfac5f"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

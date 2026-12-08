@@ -1,97 +1,96 @@
 # Collatz research report
 
-Current edition: **8 December 2026 — bounded-entry carry and the remaining source budget**, **430 pages**.
+Current edition: **8 December 2026 — source arithmetic and entry-cutoff bounds**, **443 pages**.
 
 - [Read the report PDF](collatz_ordinal_report.pdf).
 - [Resume from the exact checkpoint](../CONTINUATION.md).
-- [Read the frozen bounded-entry component](../research_directions/bounded-entry-carry-2026-12-08/README.md).
-- [Inspect build, preservation and verification](report_validation.json).
+- [Source-bit checkpoint](../research_directions/source-bit-forcing-2026-12-08/README.md).
+- [Entry-cutoff checkpoint](../research_directions/entry-cutoff-envelope-2026-12-08/README.md).
+- [Build, preservation and verification record](report_validation.json).
 
-The new upper ledger prices deep renewal entries by downward slack
-variation and retains their exact incoming carry. It leaves a fixed-depth
-source obligation: **a weighted bound W_(<=7)<=512m would contradict the
-retained nonbase strict-loss condition**. The sufficient unweighted count
-is `196 B_(<=7)<=m`. **Neither source bound is proved.**
+The carry upper bound now leaves two sufficient prescribed-source budgets:
+**W_(<=7)<=1500m**, or **W_(<=9)<=2100m** under their respective ledgers
+and the full retained strict-loss endpoint contract. Sufficient unweighted
+counts are `67 B_(<=7)<=m` and `48 B_(<=9)<=m`. **Neither source budget
+is proved.** The depth-nine class contains more anchors, so these are
+alternative targets, not a pointwise comparison of their numerical constants.
 
-The accompanying formal family demonstrates why the current residence,
-local-vocabulary and long-word-injectivity tests alone do not give that
-count. The next positive task is to use the moving inverse-source
-constraint, with complete word and terminal-oddness information retained.
-Other endpoint bands, totals, source classes, actual crossing and universal
-certificate coverage remain separate obligations.
+Exact source curvature gives explicit short-word inverse lifts. A separate
+source repetition argument excludes every member of the earlier marked
+formal family by its common long initial valuation-three run. Neither
+result bounds arbitrary accumulated shallow-entry charge. Other bands,
+totals, source classes, actual crossing and universal certificate coverage
+remain separate obligations.
 
 ## What changed
 
-The prescribed source, original target N=2^L-1, shortcut clock, guards,
-horizon, original coefficients, critical total and no-suffix central band
-retain their meanings. Guards through q do not assert a guard at q+1 or
-a future critical central endpoint.
+The prescribed source, original target N=2^L-1, shortcut clock, horizon,
+guards, coefficients, critical total and no-suffix central band retain
+their meanings. Guards through q do not supply a guard at q+1 or the
+future critical central endpoint.
 
 | Result | Proved conclusion | Limit |
 |---|---|---|
-| Fixed-weight deep-entry bound | For D>=5, deep terminal weight is at most 79648 V/D, where V=U_q-S_p-d. At D=r, it is less than 2^(-38)m for nonbase parameters. | The shallow remainder is still source-dependent. |
-| Exact-entry carry price | For D>=7, a sharper price per internal drop bounds actual carry excess. | This price is not a bound on the old fixed weights; D=5,6 fail for this formula. |
-| Fixed-depth sufficient target | At D=7, W_(<=7)<=512m contradicts retained strict-loss failure for m>=2048785; every nonbase parameter exceeds that threshold. | The target is a sufficient source hypothesis, not an established count. |
-| Local vocabulary and moving precision | Bounded entries have 64 internal words and, with the following guard, at most 448 complete words. They require inverse precision proportional to L. | Finite local vocabularies and zero high inverse bits do not by themselves bound occurrences. |
-| Short-cluster grammar | After a complete guarded short block, later entries have slack at most six; the exact free-phase word envelope contains 297 words. | It is an envelope, not a source-realization theorem. The first block and unguarded last crossing have explicit exceptions. |
-| Capacity scale | The specified full-strip ceiling-capacity calculation needs windows of order L to reach the m/29 target. | This is a restriction on that upper-bound expression, not a lower bound on actual occupancy or a barrier to finer arithmetic. |
-| Marked formal family | Exponentially many formal completions preserve the real band, short residence and large charge. An exponential subfamily also has globally distinct specified long past words. | No actual source, integer endpoint or complete CRT/location realization is asserted. |
-| Next bit-forcing target | A precise first-overweight implication would yield the 512m budget, reserving 100304 for the final block. | The implication is explicitly unproved and may be stronger than necessary. The two-entry refinement calculation gives no new charge bound. |
+| First-block variation credit | The first stop credits unused downward variation and yields the depth-seven 1500m sufficient budget, with threshold m>=147377. | The source budget remains open; the small boundary is a combined term, not a separate first-carry bound. |
+| Exact source curvature | The normalized source has optimal affine precision on every cylinder and a common 55-bit slope. | Precision-doubling stage counts are not a low-bit-cost method for the enormous nonbase precision. |
+| Complete-word inverse lifts | A formula gives every short refinement, including terminal oddness and the complete incoming state. | A zero lift re-expresses the word congruence and is not an occurrence bound. |
+| Marked-family source exclusion | The common early valuation-three ramp violates the inherited source repetition estimate for every nonbase parameter. | More complicated initial segments and arbitrary first-overweight prefixes are not excluded. |
+| General-cutoff optimization | The scalar maximum lies at a short or long endpoint; shared-phase compensation gives the depth-nine 2100m target, with threshold m>=658614. | Both sufficient source premises remain unproved. |
+| Complete-word envelope | At cutoff nine, 130 internal words give at most 910 complete words and at most 16 new bits when the crossing is guarded. | This is a coarse envelope, not an exact grammar or source count; the unguarded last crossing is separate. |
+| Exact endpoint scope | The source task can retain the exact last charge and restrict to prefixes whose actual continuations satisfy the full endpoint contract. | Formal suffix-interval intersection is necessary, not sufficient for source realization. |
+| Direct late-word height | Heavy completed charge forces the direct cofactor target to have logarithmic height proportional to the incoming valuation sum. | This is a limitation of that direct target, not a general impossibility theorem. |
 
 ## Reading route
 
 | Topic | Compiled location | Source |
 |---|---|---|
 | Current summary | Section 1.1, p. 10 | [introduction.tex](sections/introduction.tex) |
-| Retained contract | Section 9.1, p. 99; chapter begins p. 98 | [bounded_entry_progress.tex](sections/bounded_entry_progress.tex) |
-| Deep weights and exact-entry ledger | Sections 9.2–9.3, pp. 99–102; results 9.1–9.6 | [bounded_entry_arithmetic.tex](sections/bounded_entry_arithmetic.tex) |
-| Local vocabulary and moving precision | Section 9.4, pp. 102–103; results 9.7–9.8 | [bounded_entry_arithmetic.tex](sections/bounded_entry_arithmetic.tex) |
-| Short-cluster grammar | Section 9.5, p. 103; results 9.9–9.10 | [bounded_entry_dynamics.tex](sections/bounded_entry_dynamics.tex) |
-| Full-strip capacity scale | Section 9.6, p. 104; Proposition 9.11 | [bounded_entry_dynamics.tex](sections/bounded_entry_dynamics.tex) |
-| Full marked formal family | Section 9.7, pp. 104–106; results 9.12–9.13 | [bounded_entry_formal.tex](sections/bounded_entry_formal.tex) |
-| Overlapping-window injectivity | Section 9.8, pp. 106–107; results 9.14–9.16 | [bounded_entry_formal.tex](sections/bounded_entry_formal.tex) |
-| Next positive source implication | Section 9.9, pp. 107–108 | [bounded_entry_progress.tex](sections/bounded_entry_progress.tex) |
-| Strategic reassessment | Section 43, beginning p. 303; retained contract p. 310 | [critical_reassessment.tex](sections/critical_reassessment.tex) |
-| Current evidence | Appendix G.2, p. 346 | [evidence.tex](sections/evidence.tex) |
+| Source-bit contract and first-block credit | Sections 10–10.2, pp. 108–110; results 10.1–10.5 | [first_block_credit.tex](sections/first_block_credit.tex) |
+| Curvature, common slope and inverse lifts | Section 10.3, pp. 111–113; results 10.6–10.10 | [source_curvature.tex](sections/source_curvature.tex) |
+| Actual marked-family exclusion | Section 10.4, pp. 114–115; results 10.11–10.13 | [source_ramp_exclusion.tex](sections/source_ramp_exclusion.tex) |
+| Exact final charge and source quantifiers | Sections 10.5–10.6, pp. 115–116 | [source_bit_progress.tex](sections/source_bit_progress.tex) |
+| Cutoff envelope and phase compensation | Sections 11–11.2, pp. 116–118; results 11.1–11.4 | [cutoff_envelope.tex](sections/cutoff_envelope.tex) |
+| Local vocabulary and endpoint-filtered source task | Sections 11.3–11.4, pp. 119–120 | [cutoff_source_task.tex](sections/cutoff_source_task.tex) |
+| Accumulated charge and direct cofactor height | Section 11.5, p. 121; results 11.5–11.6 | [cutoff_source_task.tex](sections/cutoff_source_task.tex) |
+| Strategic reassessment | Section 45, p. 316 | [critical_reassessment.tex](sections/critical_reassessment.tex) |
+| Current evidence | Appendix G.2, p. 359 | [evidence.tex](sections/evidence.tex) |
 
-The preceding changing-slack, terminal-depth and closure results remain
-in Section 8. All earlier research stays in its original mathematical
-scope and is preserved in the report and frozen component sources.
+Earlier research remains in its original mathematical scope. Section 9
+preserves the bounded-entry theorem and its historical 512m target; the
+new first-block credit changes the sufficient target in Section 10.
 
 ## Proof, review and verification
 
-The new component passes **228,481 fresh exact assertions**: 140,273
-arithmetic, 41,676 dynamics and 46,532 strategy. Complete ordinary proofs
-establish uniform claims. Independent internal readers checked every
-proof, checker, receipt and transcription; the three review receipts
-contain 22 hash bindings. The next-source sufficient reduction has its
-own internal mathematical review. Repeated runs are not counted again.
+The source-bit checkpoint records **97,946 primary exact controls**
+(10,322 arithmetic, 19,776 dynamics, 67,848 strategy). The cutoff checkpoint
+adds **42,842** (36,873 cutoff, 5,969 arithmetic). The combined primary total
+is **140,788**. Separate independent internal review controls total **17,629**
+(236 and 17,393), with 47 combined input-hash bindings. Repeated runs are
+not counted again. Complete ordinary proofs establish uniform claims;
+finite controls check formulas, edge cases and stated examples.
 
-The component is freshly reconstructed from arguments preserved during
-the outage. Missing unpublished file bytes and old receipt counts are not
-reused. The earlier changing-slack reconstruction remains frozen with its
-147,643 fresh assertions; the published terminal-depth receipt retains
-its 23,028 assertions. Those older suites were not rerun for this report
-integration. Only the actual base r=4 is materialized, over 200 guarded
-cuts; no nonbase full trajectory or moving-height residue is evaluated.
+All **900** preceding report source hashes are preserved. The two new
+components add 48 files, giving **948 frozen sources** and **368 cited
+paths**, pinned to **77de963bcc4f64dda544eea515426620cfcf52a3**. Every source
+is checked against that committed snapshot and every cited source URL is
+present in the PDF. All **1,353 earlier labels**, **392 statement blocks**
+and **371 proof environments** are preserved. The **188** formal-artifact
+hashes, 11 historical receipts and 464 recorded declarations are unchanged.
 
-All **876** parent report source hashes are preserved. The new 24-file
-component gives **900** frozen sources and **356** cited paths, pinned to
-**ce24e17e00c842717728ec060a246727d5655d84**. Each cited source is checked
-against the committed snapshot and its actual PDF URL. All **1,321**
-earlier labels, **376** statement blocks and **355** proof environments
-are preserved byte for byte in their mathematical environments. The
-**188** formal-artifact hashes and **464** recorded declarations retain
-their historical scope.
+Five mathematical fragments are transcribed from frozen components.
+Three source-locator strings were moved outside the source-path macro,
+and one cofactor symbol received missing math delimiters. The audit
+records each exact presentation adjustment; mathematical statements
+and frozen component files are unchanged.
 
-All three new mathematical fragments are byte-identical to their frozen
-sources. The complete new chapter, pp. 98–108, and selected surrounding
-pages were directly inspected as final rendered images: **24 distinct
-pages**. The two inherited underfull paragraphs on pp. 31 and 73 remain
-readable within margins. There are no overfull boxes or unresolved
-references. The complete 430-page PDF was not visually reinspected.
-No historical suite, Lean replay or external peer review is claimed; the
-inherited Rhin source-access limitation is unchanged.
+Every new chapter page, **pp. 108–121**, and selected changed/context pages
+were directly inspected as final rendered images: **28 distinct pages**.
+There is no visible clipping or overlap. The two inherited underfull
+paragraphs on pp. 31 and 73 remain readable; there are no overfull boxes
+or unresolved references. The entire 443-page PDF was not reinspected.
+No historical suite, Lean replay, external peer review or nonbase full
+trajectory is claimed. Inherited external dependencies and the Rhin
+source-access limitation retain their existing scope.
 
 ## Build and check
 
@@ -100,36 +99,39 @@ From the repository root:
     bash research_report/build.sh
     python research_report/check_sources.py
     python tools/check_historical.py
-    python research_directions/bounded-entry-carry-2026-12-08/validate.py
+    python research_directions/source-bit-forcing-2026-12-08/validate.py
+    python research_directions/entry-cutoff-envelope-2026-12-08/validate.py
 
 The PDF SHA-256 is
 
-    d523b5aa6da9a2694d3765aea4df6c9f8f05c2e8e3790992368fb7954681218c
+    24266189d2af9424b7f100baa9e8590b63f977a80fb435b85873ab371e1f5036
 
 Build intermediates remain in the ignored build directory. The validation
-record separates mathematical checks, preservation, source URLs and
-actual rendered-page inspection.
+record separates mathematical checks, preservation, source URLs and actual
+rendered-page inspection.
 
-## Preserved edition and repository consolidation
+## Preserved edition and stacked publication
 
-The preceding **418-page** report remains at
-[its integration commit](https://github.com/vkuncak/collatz/blob/e5fdc6e6b1719fa95c56d07cd08390aa83325a0d/research_report/collatz_ordinal_report.pdf),
+The preceding **430-page** report remains at
+[its integration commit](https://github.com/vkuncak/collatz/blob/6dd2c79f97bd6cc985b8e41a6120b04640120529/research_report/collatz_ordinal_report.pdf),
 SHA-256
 
-    a47238ca4e4a4bd75c8f3495ad0e400eb9d7721d0013f54d25d15cdd914ade55
+    d523b5aa6da9a2694d3765aea4df6c9f8f05c2e8e3790992368fb7954681218c
 
-Its [README](history/README-2026-12-08-changing-slack.md),
-[source manifest](history/source_manifest-2026-12-08-changing-slack.json)
-and [validation record](history/report_validation-2026-12-08-changing-slack.json)
+Its [README](history/README-2026-12-08-bounded-entry.md),
+[source manifest](history/source_manifest-2026-12-08-bounded-entry.json)
+and [validation record](history/report_validation-2026-12-08-bounded-entry.json)
 are archived byte for byte. Earlier editions remain in Git history and
 the history directory; archived links retain their original context.
 
-Main is canonical. Both new research checkpoints and both report editions
-are on the same PR #35 branch targeting main. The [branch registry](../research_directions/BRANCHES.md)
-records ownership and historical tip disposition. Four unique branch-only
-planning notes are [archived with original commit references](../historical/branch-plans-2026-12-08/README.md).
-The earlier 150-file relocation ledger and receipt bindings remain intact;
-root research_overview/ and output/ stay retired with no report dependency.
+Main is canonical. [PR #36](https://github.com/vkuncak/collatz/pull/36)
+contains the first new research checkpoint and is now merged. This report
+and the cutoff component were based on its exact published head and now
+target main, whose ancestry was verified after the merge. The
+[branch registry](../research_directions/BRANCHES.md) records dependencies,
+ownership and intended merge order. The 150-file relocation ledger and
+the separate four-file branch-plan archive remain intact; the retired
+root research_overview/ and output/ have no report dependency.
 
 [REVIEW.md](REVIEW.md) and [dependency_review.md](dependency_review.md)
 record this integration before preserved earlier entries.

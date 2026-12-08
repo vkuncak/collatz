@@ -1,0 +1,280 @@
+{
+  "assertions": 165,
+  "categories": {
+    "a_nonintegral_power_of_three_denominator_cannot_disappear": 3,
+    "actual_next_word_partitions_all_64_lifts": 8,
+    "adjacent_ternary_class_does_not_satisfy_this_family": 5,
+    "all_five_complete_CRT_families_are_integral": 5,
+    "all_five_complete_families_are_positive_smaller_selected_sources": 5,
+    "binary_parity_reconstruction_matches_closed_CRT": 8,
+    "both_complete_forward_words_have_identical_affine_checkpoint": 5,
+    "coefficient_equality_has_only_the_stated_prime_power_counts": 12,
+    "common_leftover_CRT_class_has_an_infinite_positive_progression": 4,
+    "common_leftover_avoids_every_listed_fixed_merger_class": 4,
+    "common_leftover_fails_entire_one_run_criterion": 4,
+    "common_leftover_has_exact_ternary_valuation_four_and_unit_one": 4,
+    "common_leftover_is_an_actual_positive_repeated_start": 4,
+    "denominator_persistence_is_specific_to_three_not_all_denominators": 1,
+    "each_repeat_is_a_first_return_to_selected_set": 16,
+    "final_integrality_supplies_positive_actual_intermediate_predecessors": 4,
+    "finite_even_step_cap_contains_every_possible_nonexpanding_slope": 12,
+    "independent_actual_repeat_endpoint": 16,
+    "independent_actual_repeat_parities": 16,
+    "inverse_application_order_must_be_reversed_for_forward_word": 1,
+    "least_positive_repeated_source_and_period": 8,
+    "positivity_hypothesis_is_needed_for_the_positive_predecessor_claim": 1,
+    "reviewed_report_fragment_has_no_hidden_control_bytes": 1,
+    "reviewed_report_fragment_uses_raw_source_paths": 1,
+    "separate_original_source_congruence_oracle_matches_small_search": 2,
+    "small_bounded_search_retains_unsolved_classes": 2,
+    "stated_index_residue_is_exact_same_set_condition": 5,
+    "unique_continuing_lift_is_exact_next_cylinder": 8
+  },
+  "details": {
+    "common_unresolved_family": [
+      {
+        "h": 1,
+        "least_parameter_t": 43,
+        "parameter_period": 64,
+        "source": 22851983,
+        "ternary_unit_mod9": 1
+      },
+      {
+        "h": 2,
+        "least_parameter_t": 1387,
+        "parameter_period": 4096,
+        "source": 737108687,
+        "ternary_unit_mod9": 1
+      },
+      {
+        "h": 7,
+        "least_parameter_t": 1213182145899,
+        "parameter_period": 4398046511104,
+        "source": 644734732798710479,
+        "ternary_unit_mod9": 1
+      },
+      {
+        "h": 19,
+        "least_parameter_t": 2310294417954279078231541746922859,
+        "parameter_period": 20769187434139310514121985316880384,
+        "source": 1227785175772040027614448777526431109839,
+        "ternary_unit_mod9": 1
+      }
+    ],
+    "finite_search_scope": {
+      "arbitrary_repetition_plateau_inferred": false,
+      "author_28_full_budget_runs_rerun": false,
+      "uncovered_class_has_no_other_merger_inferred": false
+    },
+    "five_independent_forward_certificates": [
+      {
+        "common_endpoint_constant": 19765073,
+        "common_endpoint_slope": 43046721,
+        "h": 1,
+        "k_mod19683": 7594,
+        "smaller_word_length": 20,
+        "source_word_length": 6,
+        "x0": 15616847,
+        "x_step": 34012224,
+        "y0": 12999359,
+        "y_step": 28311552
+      },
+      {
+        "common_endpoint_constant": 31205270,
+        "common_endpoint_slope": 43046721,
+        "h": 1,
+        "k_mod19683": 7767,
+        "smaller_word_length": 20,
+        "source_word_length": 6,
+        "x0": 24656015,
+        "x_step": 34012224,
+        "y0": 20523503,
+        "y_step": 28311552
+      },
+      {
+        "common_endpoint_constant": 3089198,
+        "common_endpoint_slope": 43046721,
+        "h": 1,
+        "k_mod19683": 11669,
+        "smaller_word_length": 20,
+        "source_word_length": 6,
+        "x0": 2440847,
+        "x_step": 34012224,
+        "y0": 2031743,
+        "y_step": 28311552
+      },
+      {
+        "common_endpoint_constant": 7356035,
+        "common_endpoint_slope": 43046721,
+        "h": 1,
+        "k_mod19683": 18435,
+        "smaller_word_length": 20,
+        "source_word_length": 6,
+        "x0": 5812175,
+        "x_step": 34012224,
+        "y0": 4838015,
+        "y_step": 28311552
+      },
+      {
+        "common_endpoint_constant": 378406829,
+        "common_endpoint_slope": 3486784401,
+        "h": 2,
+        "k_mod19683": 10285,
+        "smaller_word_length": 26,
+        "source_word_length": 12,
+        "x0": 236237519,
+        "x_step": 2176782336,
+        "y0": 196642559,
+        "y_step": 1811939328
+      }
+    ],
+    "independent_small_searches": [
+      {
+        "D": 4,
+        "complete_words_examined": 54,
+        "coverage_sha256": "6d925bf7db72efa28305455efe0228d5a1a1159f28632e0245bf081fdf14d3eb",
+        "covered_classes": 15,
+        "h": 0,
+        "total_classes": 81
+      },
+      {
+        "D": 2,
+        "complete_words_examined": 328,
+        "coverage_sha256": "2ae1c19c0cbd378e46c927a9f3611923ec07cc1ae357502a09536d455275cf21",
+        "covered_classes": 1,
+        "h": 1,
+        "total_classes": 9
+      }
+    ],
+    "repeat_controls": [
+      {
+        "actual_next_word_exit_counts": {
+          "0": 32,
+          "1": 16,
+          "2": 8,
+          "3": 4,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "continuing_lift": 33,
+        "h": 0,
+        "least_source": 20,
+        "source_stride": 27
+      },
+      {
+        "actual_next_word_exit_counts": {
+          "0": 32,
+          "1": 16,
+          "2": 8,
+          "3": 4,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "continuing_lift": 7,
+        "h": 1,
+        "least_source": 911,
+        "source_stride": 1728
+      },
+      {
+        "actual_next_word_exit_counts": {
+          "0": 32,
+          "1": 16,
+          "2": 8,
+          "3": 4,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "continuing_lift": 30,
+        "h": 2,
+        "least_source": 13007,
+        "source_stride": 110592
+      },
+      {
+        "actual_next_word_exit_counts": {
+          "0": 32,
+          "1": 16,
+          "2": 8,
+          "3": 4,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "continuing_lift": 56,
+        "h": 3,
+        "least_source": 3330767,
+        "source_stride": 7077888
+      },
+      {
+        "actual_next_word_exit_counts": {
+          "0": 32,
+          "1": 16,
+          "2": 8,
+          "3": 4,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "continuing_lift": 33,
+        "h": 4,
+        "least_source": 399692495,
+        "source_stride": 452984832
+      },
+      {
+        "actual_next_word_exit_counts": {
+          "0": 32,
+          "1": 16,
+          "2": 8,
+          "3": 4,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "continuing_lift": 7,
+        "h": 5,
+        "least_source": 15348191951,
+        "source_stride": 28991029248
+      },
+      {
+        "actual_next_word_exit_counts": {
+          "0": 32,
+          "1": 16,
+          "2": 8,
+          "3": 4,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "continuing_lift": 30,
+        "h": 6,
+        "least_source": 218285396687,
+        "source_stride": 1855425871872
+      },
+      {
+        "actual_next_word_exit_counts": {
+          "0": 32,
+          "1": 16,
+          "2": 8,
+          "3": 4,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "continuing_lift": 33,
+        "h": 12,
+        "least_source": 112503436797776841855695,
+        "source_stride": 127503895037480420769792
+      }
+    ],
+    "small_integrality_oracle": {
+      "cases_with_integral_final_value": 74,
+      "nonintegral_initial_states_checked": 3,
+      "positive_word_cases": 248
+    }
+  },
+  "primary_assertions_not_counted_as_independent": 6825,
+  "primary_receipt_bindings_verified_separately": 3,
+  "status": "passed"
+}

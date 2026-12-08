@@ -1,0 +1,34 @@
+{
+  "canonical_primary_assertions": 626,
+  "canonical_primary_suite_replayed_by_this_review": false,
+  "independent_assertions": 323,
+  "large_calibration_samples_replayed_by_this_review": false,
+  "primary_source_check": {
+    "checked": [
+      "Definition2.6",
+      "Lemma2.13"
+    ],
+    "full_preprint_proof_audit": false,
+    "method": "independent retrieval and reading of HTML statement",
+    "url": "https://arxiv.org/html/2402.03276v3#S2",
+    "version_date": "2024-08-13"
+  },
+  "scope": {
+    "Lean_replay": false,
+    "all_progression_methods_excluded": false,
+    "exact_initial_sample_endpoints_checked": true,
+    "external_peer_review": false,
+    "relative_two_b_descent_limit_proved": false,
+    "uniform_analytic_claims_accepted": true
+  },
+  "sha256": {
+    "research_directions/sufficient-set-mergers-2026-12-08/ascent/LONG_ASCENT_TRANSFER.md": "3a60f89a88ac4b204f22031d53ef92cffc5e1a79d05935d0861fd433b7980f12",
+    "research_directions/sufficient-set-mergers-2026-12-08/ascent/report_fragment.tex": "b8ff3e37a38a5e70670e743e4e7300b3173039fe3b2ff4bd7957f8f18f57401f",
+    "research_directions/sufficient-set-mergers-2026-12-08/ascent/validation.json": "e36b089060f07aaeec9dd535c994faa413fe3d1f11c81393538b5b07068219eb",
+    "research_directions/sufficient-set-mergers-2026-12-08/ascent/verify_long_ascent.py": "7c5ce2cd5833f11f7d147efbdfe00ccdfc160d01958419495bb1f92defb098a5",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/ascent_controls.json": "982a5cecf06f5e709f4c3e7fcb2b35d75ee6c08e6f6e6fa78fc46f6eda938467",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/ascent_review.md": "9890c33af95cca30175ddf84b05322f124fb4f2a351d928197051af185c335b6",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/verify_ascent_review.py": "c30c8b61ce499a3f56b4e22300be1f7ef4bdcbaa46a28946f8db5f30849ebdca"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

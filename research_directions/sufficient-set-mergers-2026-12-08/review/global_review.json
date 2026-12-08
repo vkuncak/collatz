@@ -1,0 +1,55 @@
+{
+  "canonical_receipt": {
+    "assertions_inspected_not_added": 88,
+    "author_driver_replayed_by_this_review": false,
+    "input_hash_entries_checked": 8
+  },
+  "independent_assertions": 246,
+  "limitations": [
+    "The published theorem supplies forward and cycle sufficiency, not size-ordered merger coverage.",
+    "The finite potential verifies a known hitting theorem; it is not a new proof of Collatz.",
+    "The induction is conditional on every nonbase S member having a smaller S merger.",
+    "No external peer review, whole-paper audit, historical-suite replay or Lean replay is claimed."
+  ],
+  "primary_inspection": {
+    "actual_local_images_directly_viewed_at_review": [
+      16,
+      22,
+      23
+    ],
+    "automated_rerun_is_a_new_visual_inspection": false,
+    "image_sha256": {
+      "16": "2f66e4de3f403baeffb622e2eb87baa70f07da643c1b918b8167a782ca5a9917",
+      "22": "d985fe5d8b58f504745af1e4fcd9c51777a3ebd783f0d4f1cd77afbc1d7e4b2a",
+      "23": "b915b95c29c5a8acaeb4f77386d5b99f46c9297ed74e2650c43962cd08ffd0e6"
+    },
+    "local_hash_checks_this_run": {
+      "monks-1204.3904v2.pdf": "matched",
+      "monks-page-16.png": "matched",
+      "monks-page-22.png": "matched",
+      "monks-page-23.png": "matched"
+    },
+    "pdf_sha256": "84f8274c630c73d0886b5352dfcd261a6f9d027a9d474ab0e422234e17a78d8a",
+    "reviewer": "source_inverse",
+    "title_page_version_header_read_by_text_extraction": true,
+    "whole_paper_visually_inspected": false
+  },
+  "resolved_wording": [
+    "The report fragment now starts the contraction on the eventual residual tail, with x its initial state."
+  ],
+  "sha256": {
+    "research_directions/interior-block-phase-defects/INTERIOR_BLOCKS.md": "bf435803cb2d946b3e009d4037f266a22c447b3e8dc604e64c7cdb08f86200e9",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/PRIMARY_SOURCE_AUDIT.md": "1725d53a84d0cc19932f8709371fae8c7bb8dac63e0809fe4e4153f57ab4942d",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/SUFFICIENT_SET_GLOBAL_BRIDGE.md": "af24697be3c52525b470533c082ed6f513676456074d267f6ac44e6b21167ec4",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/primary_source_audit.json": "240553f75b2dad914ec4f2bcc7bcccdd951577315b9a26c3dc7111fdf869f5ab",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/report_fragment.tex": "69633fec4c23dd9ef17001e5f1e48ebd1ae341ce239921f67fff6f404e05f824",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/validation.json": "d068467eb1c959ceb327aa38a8eb93ec9554799efb7bd1c1d29bcf3244d3f981",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/verify_global_bridge.py": "1c9597fe03969c021887fdab78c8046b1a3bcef387aa0b26c7515d18bf439899",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/global_review.md": "8208afc612334c434a3058e967f51516f90fca81bec9defd39f087b894530818",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/global_review_controls.json": "92c2ec81d4d595d1eb48da648424acbba9a1bd5f5f73f29523af097914eba148",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/verify_global_review.py": "468baacb5fb265a0839855ee448e804b02f95c0c66506a95171ecf76a3476e7c",
+    "research_report/sections/arithmetic_reductions.tex": "fb1aa866237fda50d30846b7eb734d5f65d4c93095ba9900296793058b07aef7",
+    "research_report/sections/trajectory_bridges.tex": "0e0f64f780e2e68b3e4cd6f2c05b081fc29767a1e6b7075aff8c30b42971af24"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

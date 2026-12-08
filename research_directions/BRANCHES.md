@@ -4,8 +4,8 @@ Updated: 8 December 2026, after the user explicitly requested stacked PRs.
 
 ## Canonical baseline and ordered checkpoints
 
-**main is the canonical home of merged research.** PR #39 is merged at
-`9281b553bbea980ccf8f33e5884be8e8e1c863d1`; ancestry of its exact
+**main is the canonical home of merged research.** PR #40 is merged at
+`f909eaa433522c03a274f7e86633f27c16f98578`; ancestry of its exact
 published head was verified in the fetched main. The user's latest request
 supersedes the previous single-integration-branch workflow. Publish each
 coherent checkpoint, then continue immediately on a new branch based on
@@ -18,7 +18,8 @@ Do not merge or force-push without the corresponding authorization.
 | `research/entry-cutoff-envelope-2026-12-08` | `d47c63095e608ea2668aef52ec867f17a90574c1` | [PR #37](https://github.com/vkuncak/collatz/pull/37) is merged | Verified head `6146085ec1b70d95f1de7d68700fbf9e4b517b67`; frozen research `77de963bcc4f64dda544eea515426620cfcf52a3` and 443-page report integration `03eea51c6aa1f7d959f7e9055f5ff2d7737875a6`. |
 | `research/source-cofactor-relations-2026-12-08` | `6146085ec1b70d95f1de7d68700fbf9e4b517b67` | [PR #38](https://github.com/vkuncak/collatz/pull/38) is merged | Verified head `0e3e9c06777035cccd206d6218cc34d20705dec0`; frozen mathematics `cba54f8743c93f79a779454a1b716afacc4784ce`: consecutive cofactors, reduced height, bounded-window gcd and explicit small-combination certificate; 454-page report integration. |
 | `research/precision-constrained-lattice-2026-12-08` | `0e3e9c06777035cccd206d6218cc34d20705dec0` | [PR #39](https://github.com/vkuncak/collatz/pull/39) is merged | Verified report head `e4ab65c2c398290a80af00d5bc20d95e92cc721f`; frozen mathematics `7a4acf164a739e90bd93ccad589becfc690bde44`, integrated into the 461-page report. |
-| `research/endpoint-height-selection-2026-12-08` | `e4ab65c2c398290a80af00d5bc20d95e92cc721f` | Next checkpoint, after merged PR #39; targets main | Completed 28-file component: full-preterminal conditional carry criteria, terminal precision and height, incoming-state correction and terminal-anchor selection. Preparing its final publication before the sufficient-set pivot. |
+| `research/endpoint-height-selection-2026-12-08` | `e4ab65c2c398290a80af00d5bc20d95e92cc721f` | [PR #40](https://github.com/vkuncak/collatz/pull/40) is merged | Verified frozen head `b2d61acb1f47265f2baf3d47b491ecb544c8ed94`: completed 28-file component; report integration follows in the sufficient-set checkpoint. |
+| `research/sufficient-set-mergers-2026-12-08` | `b2d61acb1f47265f2baf3d47b491ecb544c8ed94` | [PR #41](https://github.com/vkuncak/collatz/pull/41) targets main after PR #40 merged | Frozen mathematics `dcfa08af6feeb24627ecd65fe17a7b12a8785b8a`: 41 files, 8,960 primary and 972 independent review controls. Combined 479-page report; later residual exploration is isolated in scratch. |
 
 The merged `research/changing-slack-renewals-2026-12-08` remote branch
 has been deleted. Its research snapshots `29954f0`, `ce24e17` and report
@@ -26,10 +27,10 @@ integration `6dd2c79` are preserved in main. A fetch requesting that
 deleted branch failed with "couldn't find remote ref"; fetching main
 succeeded. That observation is not evidence of a credential failure.
 
-The completed endpoint component is awaiting its final publication. The
+The completed endpoint component is published as PR #40. The
 user's later priority pauses further endpoint-lattice optimization and
-makes smaller mergers inside 20 mod 27 the main search. The next stacked
-branch will start from this checkpoint's verified published head.
+makes smaller mergers inside 20 mod 27 the main search. The active sufficient-set
+branch starts from this checkpoint's verified published head.
 
 Parallel tasks now have distinct ownership:
 
@@ -44,7 +45,7 @@ The active scratch paths are relative to the repository root. Reviewers
 report findings to the owner; shared report/root files remain lead-owned.
 The 26-file source-bit component is frozen at d47c630 and the 22-file
 entry-cutoff component at 77de963. The 32-file source-cofactor component
-is frozen at cba54f8. The current 30-file precision component is frozen
+is frozen at cba54f8. The earlier 30-file precision component is frozen
 at 7a4acf1 and must not be edited in place. The 24-file
 bounded-entry and 25-file changing-slack components also remain frozen.
 

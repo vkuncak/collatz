@@ -1,0 +1,42 @@
+{
+  "status": "primary_statement_and_scope_verified",
+  "audit_date": "2026-12-08",
+  "reviewer": "global_bridge",
+  "identifier": "arXiv:1204.3904v2",
+  "version_date": "2012-04-20",
+  "pdf_url": "https://arxiv.org/pdf/1204.3904v2",
+  "metadata_url": "https://arxiv.org/abs/1204.3904",
+  "pdf_pages": 35,
+  "pdf_bytes": 507378,
+  "pdf_sha256": "84f8274c630c73d0886b5352dfcd261a6f9d027a9d474ab0e422234e17a78d8a",
+  "directly_viewed_printed_pages": [16, 22, 23],
+  "render_height_pixels": 1400,
+  "render_sha256": {
+    "16": "2f66e4de3f403baeffb622e2eb87baa70f07da643c1b918b8167a782ca5a9917",
+    "22": "d985fe5d8b58f504745af1e4fcd9c51777a3ebd783f0d4f1cd77afbc1d7e4b2a",
+    "23": "b915b95c29c5a8acaeb4f77386d5b99f46c9297ed74e2650c43962cd08ffd0e6"
+  },
+  "theorem": "6.4",
+  "definitions_printed_page": 16,
+  "theorem_printed_page": 22,
+  "proof_printed_pages": [22, 23],
+  "scope": {
+    "forward_sufficient": true,
+    "cycle_sufficient": true,
+    "backward_sufficient_claimed_by_theorem": false,
+    "every_positive_forward_orbit_hits_the_set_claimed": false,
+    "smaller_source_merger_ordering_supplied_by_theorem": false,
+    "direct_local_images_actually_viewed": true,
+    "web_placeholder_images_counted_as_visual_inspection": false,
+    "whole_paper_visually_inspected": false,
+    "external_peer_review": false,
+    "Collatz_proof": false
+  },
+  "proof_audit": {
+    "complete_residual_graph_vertices": 12,
+    "complete_residual_graph_colored_edges": 19,
+    "all_double_odd_paths": [[1, 2, 17], [7, 11, 17], [19, 2, 17], [25, 11, 17]],
+    "abbreviated_double_odd_path_list_affects_conclusion": false,
+    "finite_potential_is_a_reconstruction_of_known_theorem": true
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "assertions": 246,
+  "categories": {
+    "Mersenne_sources_do_not_cover_S": 1,
+    "complete_recovered_potential_inequality": 1,
+    "complete_residual_graph_size": 1,
+    "complete_two_arm_template_class": 1,
+    "eventual_transient_chain_pruning": 3,
+    "every_simple_cycle_has_at_most_half_odd_edges": 10,
+    "exact_positive_tail_contraction": 1,
+    "finite_path_precision_and_parity_boundary": 25,
+    "forced_exit_and_odd_self_loop": 1,
+    "independent_ordered_prefix_translation": 1,
+    "independent_simple_cycle_enumeration": 1,
+    "independently_recovered_residual_potential": 1,
+    "inherited_prefix_translation_actual_base_clock": 1,
+    "long_finite_residue26_odd_runs": 5,
+    "merger_without_forward_selected_return": 1,
+    "positive_representative_colored_edges": 54,
+    "raw_guard_without_chronology_negative_control": 2,
+    "residue26_forced_eventual_selected_hit": 5,
+    "selected_induction_base": 1,
+    "source_residue_and_selected_checkpoint_are_distinct": 1,
+    "trivial_cycle_excluded_from_contraction": 1,
+    "uniform_two_arm_affine_chronology": 1,
+    "uniform_two_arm_indices_and_size": 1,
+    "unit_graph_is_forward_closed": 1,
+    "unreduced_membership_and_index_equivalence": 125
+  },
+  "graph": {
+    "recovered_potential": {
+      "1": 2,
+      "2": 1,
+      "4": 0,
+      "7": 2,
+      "8": 0,
+      "11": 1,
+      "14": 1,
+      "17": 0,
+      "19": 2,
+      "22": 0,
+      "23": 1,
+      "25": 2
+    },
+    "relaxation_rounds_including_final_stationary_round": 3,
+    "simple_cycles": [
+      {
+        "length": 11,
+        "odd_edges": 1,
+        "vertices": [
+          1,
+          14,
+          7,
+          17,
+          22,
+          11,
+          19,
+          23,
+          8,
+          4,
+          2
+        ]
+      },
+      {
+        "length": 8,
+        "odd_edges": 1,
+        "vertices": [
+          1,
+          14,
+          7,
+          17,
+          22,
+          11,
+          19,
+          2
+        ]
+      },
+      {
+        "length": 9,
+        "odd_edges": 2,
+        "vertices": [
+          1,
+          14,
+          7,
+          11,
+          19,
+          23,
+          8,
+          4,
+          2
+        ]
+      },
+      {
+        "length": 6,
+        "odd_edges": 2,
+        "vertices": [
+          1,
+          14,
+          7,
+          11,
+          19,
+          2
+        ]
+      },
+      {
+        "length": 5,
+        "odd_edges": 1,
+        "vertices": [
+          1,
+          14,
+          8,
+          4,
+          2
+        ]
+      },
+      {
+        "length": 2,
+        "odd_edges": 1,
+        "vertices": [
+          1,
+          2
+        ]
+      },
+      {
+        "length": 8,
+        "odd_edges": 2,
+        "vertices": [
+          2,
+          17,
+          22,
+          11,
+          19,
+          23,
+          8,
+          4
+        ]
+      },
+      {
+        "length": 5,
+        "odd_edges": 2,
+        "vertices": [
+          2,
+          17,
+          22,
+          11,
+          19
+        ]
+      },
+      {
+        "length": 4,
+        "odd_edges": 1,
+        "vertices": [
+          11,
+          19,
+          23,
+          25
+        ]
+      },
+      {
+        "length": 3,
+        "odd_edges": 1,
+        "vertices": [
+          11,
+          17,
+          22
+        ]
+      }
+    ]
+  },
+  "merger": {
+    "invalid_formal_control": {
+      "actual_endpoints_at_claimed_lengths": [
+        164,
+        161
+      ],
+      "x": 290,
+      "y": 47
+    },
+    "smaller_affine_states": [
+      [
+        20,
+        216
+      ],
+      [
+        10,
+        108
+      ],
+      [
+        5,
+        54
+      ],
+      [
+        8,
+        81
+      ]
+    ],
+    "source_affine_states": [
+      [
+        128,
+        1296
+      ],
+      [
+        64,
+        648
+      ],
+      [
+        32,
+        324
+      ],
+      [
+        16,
+        162
+      ],
+      [
+        8,
+        81
+      ]
+    ]
+  },
+  "scope": {
+    "actual_old_source_control_is_only_r4": true,
+    "complete_guarded_template_class_checked": "k=4 modulo48",
+    "finite_graph_reconstructs_known_hitting_conclusion": true,
+    "historical_suite_or_Lean_replay": false,
+    "raw_algebraic_triples_claimed_to_be_actual_words": false,
+    "universal_smaller_S_merger_coverage_proved": false
+  },
+  "status": "passed"
+}

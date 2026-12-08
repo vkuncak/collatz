@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "assertions": 626,
+  "categories": {
+    "conditional_binomial_counts": 285,
+    "epsilon_one_tenth_suffices": 1,
+    "exact_initial_ascent": 130,
+    "exhaustive_deadline_calibration": 3,
+    "forced_odd_prefix": 65,
+    "kappa_exceeds_three_halves": 1,
+    "parity_bijection": 10,
+    "positive_descent_margin": 1,
+    "sample_endpoints": 65,
+    "sample_size": 65
+  },
+  "samples": [
+    {
+      "b": 18,
+      "h": 6,
+      "inputs": 4096,
+      "misses_b": 2224,
+      "misses_2b": 699
+    },
+    {
+      "b": 24,
+      "h": 8,
+      "inputs": 65536,
+      "misses_b": 36825,
+      "misses_2b": 9518
+    },
+    {
+      "b": 30,
+      "h": 10,
+      "inputs": 1048576,
+      "misses_b": 652148,
+      "misses_2b": 146413
+    }
+  ],
+  "sha256": {
+    "research_directions/sufficient-set-mergers-2026-12-08/ascent/LONG_ASCENT_TRANSFER.md": "3a60f89a88ac4b204f22031d53ef92cffc5e1a79d05935d0861fd433b7980f12",
+    "research_directions/sufficient-set-mergers-2026-12-08/ascent/verify_long_ascent.py": "7c5ce2cd5833f11f7d147efbdfe00ccdfc160d01958419495bb1f92defb098a5",
+    "research_directions/sufficient-set-mergers-2026-12-08/ascent/report_fragment.tex": "b8ff3e37a38a5e70670e743e4e7300b3173039fe3b2ff4bd7957f8f18f57401f"
+  },
+  "scope": {
+    "ordinary_proofs_separate_from_finite_controls": true,
+    "conditional_binomial_window_exact": true,
+    "fixed_translate_exception_bound_proved": true,
+    "uniform_growth_exponent_obstruction_proved": true,
+    "user_b18_b24_calibrations_reproduced": true,
+    "relative_descent_by_2b_proved": false,
+    "full_inselmann_preprint_audited": false,
+    "ambient_density_claimed_relative_without_bound": false
+  }
+}

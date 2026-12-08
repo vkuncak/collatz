@@ -1,0 +1,24 @@
+{
+  "canonical_primary_assertions": 1421,
+  "canonical_primary_suite_replayed_by_this_review": false,
+  "independent_assertions": 238,
+  "scope": {
+    "Lean_replay": false,
+    "complete_authored_proof_checker_fragment_read": true,
+    "density_not_used_as_full_coverage": true,
+    "external_peer_review": false,
+    "external_sufficiency_theorem_reproved": false,
+    "source_and_endpoint_intersections_distinguished": true,
+    "uniform_claims_reviewed_as_ordinary_proofs": true
+  },
+  "sha256": {
+    "research_directions/sufficient-set-mergers-2026-12-08/arithmetic/DYADIC_LIFTS_AND_RUN_FAMILY.md": "47c57612ffc30695cd9c4a1a65d401fb9ed17beac8ac859897890fd8a2cfcde9",
+    "research_directions/sufficient-set-mergers-2026-12-08/arithmetic/report_fragment.tex": "87971358d50dccd6a5a65d76c1dd4850adc5369a75ff192b0c2a7c53ce7dcceb",
+    "research_directions/sufficient-set-mergers-2026-12-08/arithmetic/validation.json": "9ceaa5d4d209a4a1eb47cd85cb8e4007e74ab11a5c86051681ee892cf73902bb",
+    "research_directions/sufficient-set-mergers-2026-12-08/arithmetic/verify_dyadic_run_family.py": "3f48b208ac80962c6f8276d4252df5dbbe6cfafad846549a185d613cde882570",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/arithmetic_controls.json": "3b7c2e06673a6cf67f572a0fbbdd53720b2651bf8a66702327837a05660c5065",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/arithmetic_review.md": "9e788e9a1827204392a623c7165b38f8a246e7db5a6f0a0625d6b11926010302",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/verify_arithmetic_review.py": "4737ccfee4ccb60d9b2e4aecc87c9c5f518fc73731b909fbcfaff20f51974791"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

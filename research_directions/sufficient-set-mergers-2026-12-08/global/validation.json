@@ -1,0 +1,391 @@
+{
+  "status": "passed",
+  "assertions": 88,
+  "categories": {
+    "actual_base_control_of_the_inherited_prefix": 5,
+    "actual_base_control_of_the_selected_checkpoint_formula": 1,
+    "actual_uniform_family_merger_checkpoint": 4,
+    "actual_uniform_family_selected_membership_and_strict_size": 4,
+    "all_four_double_odd_paths_retained": 1,
+    "all_residual_colored_edges_counted": 1,
+    "automatic_predecessor_affine_identity_and_parity": 1,
+    "automatic_predecessor_fails_exact_selected_source_guard": 1,
+    "automatic_predecessor_never_belongs_to_selected_set": 1,
+    "automatic_predecessor_uniform_strict_size": 1,
+    "complete_fixed_template_index_class_is_four_mod_forty_eight": 1,
+    "complete_pruned_mod27_graph_from_exact_branch_formulas": 1,
+    "complete_twelve_vertex_potential_domain": 1,
+    "double_odd_paths_force_two_even_edges": 1,
+    "exact_initial_odd_run_formula": 7,
+    "finite_potential_inequality_for_every_colored_edge": 19,
+    "forward_return_negative_control_has_a_valid_smaller_selected_merger": 1,
+    "inherited_five_prefix_cofactor_computed_without_reset": 1,
+    "inherited_normalized_residual_source_residue": 1,
+    "inherited_prefix_selected_state_has_exact_mod27_membership": 1,
+    "inherited_selected_checkpoint_preserves_the_original_shortcut_clock": 1,
+    "least_selected_source_has_an_exact_base_certificate": 1,
+    "logical_countermodel_cycle_hits_selected_set_but_does_not_terminate": 1,
+    "logical_countermodel_has_a_verified_selected_base": 1,
+    "logical_countermodel_smaller_predecessor_is_outside_induction_set": 1,
+    "negative_odd_fixed_point_is_outside_the_positive_domain": 1,
+    "not_every_forward_orbit_meets_twenty_mod_twenty_seven": 1,
+    "positive_mersenne_inputs_are_outside_twenty_mod_twenty_seven": 1,
+    "positive_nontrivial_orbit_multiplicative_bound_contracts": 1,
+    "positive_odd_self_loop_cannot_continue_forever": 7,
+    "residue_thirteen_forces_the_selected_class": 1,
+    "residue_twenty_six_only_has_an_odd_self_loop_when_selected_class_is_avoided": 1,
+    "transient_incoming_chain_after_deleting_twenty": 3,
+    "trivial_cycle_must_be_excluded_from_that_contraction_bound": 1,
+    "uniform_family_has_exact_source_and_target_indices": 1,
+    "uniform_forward_word_cylinder_and_affine_endpoint": 1,
+    "uniform_merger_exact_integer_reduction_data": 1,
+    "uniform_merger_extra_mod27_membership_guard": 1,
+    "uniform_selected_sources_have_strict_positive_size_margin": 1,
+    "uniform_smaller_word_affine_endpoint_matches": 1,
+    "uniform_smaller_word_chronological_guards": 1,
+    "unreduced_divisibility_guard_recovers_the_same_selected_source": 4,
+    "valid_merger_need_not_be_a_forward_return_to_the_selected_set": 1
+  },
+  "details": {
+    "finite_graph_certificate": {
+      "potential": {
+        "1": 2,
+        "2": 1,
+        "4": 0,
+        "7": 2,
+        "8": 0,
+        "11": 1,
+        "14": 1,
+        "17": 0,
+        "19": 2,
+        "22": 0,
+        "23": 1,
+        "25": 2
+      },
+      "edges": [
+        {
+          "source": 1,
+          "parity": 0,
+          "target": 14,
+          "potential_margin": 2
+        },
+        {
+          "source": 1,
+          "parity": 1,
+          "target": 2,
+          "potential_margin": 0
+        },
+        {
+          "source": 2,
+          "parity": 0,
+          "target": 1,
+          "potential_margin": 0
+        },
+        {
+          "source": 2,
+          "parity": 1,
+          "target": 17,
+          "potential_margin": 0
+        },
+        {
+          "source": 4,
+          "parity": 0,
+          "target": 2,
+          "potential_margin": 0
+        },
+        {
+          "source": 7,
+          "parity": 0,
+          "target": 17,
+          "potential_margin": 3
+        },
+        {
+          "source": 7,
+          "parity": 1,
+          "target": 11,
+          "potential_margin": 0
+        },
+        {
+          "source": 8,
+          "parity": 0,
+          "target": 4,
+          "potential_margin": 1
+        },
+        {
+          "source": 11,
+          "parity": 0,
+          "target": 19,
+          "potential_margin": 0
+        },
+        {
+          "source": 11,
+          "parity": 1,
+          "target": 17,
+          "potential_margin": 0
+        },
+        {
+          "source": 14,
+          "parity": 0,
+          "target": 7,
+          "potential_margin": 0
+        },
+        {
+          "source": 14,
+          "parity": 1,
+          "target": 8,
+          "potential_margin": 0
+        },
+        {
+          "source": 17,
+          "parity": 0,
+          "target": 22,
+          "potential_margin": 1
+        },
+        {
+          "source": 19,
+          "parity": 0,
+          "target": 23,
+          "potential_margin": 2
+        },
+        {
+          "source": 19,
+          "parity": 1,
+          "target": 2,
+          "potential_margin": 0
+        },
+        {
+          "source": 22,
+          "parity": 0,
+          "target": 11,
+          "potential_margin": 0
+        },
+        {
+          "source": 23,
+          "parity": 0,
+          "target": 25,
+          "potential_margin": 0
+        },
+        {
+          "source": 23,
+          "parity": 1,
+          "target": 8,
+          "potential_margin": 0
+        },
+        {
+          "source": 25,
+          "parity": 1,
+          "target": 11,
+          "potential_margin": 0
+        }
+      ],
+      "double_odd_paths": [
+        [
+          1,
+          2,
+          17
+        ],
+        [
+          7,
+          11,
+          17
+        ],
+        [
+          19,
+          2,
+          17
+        ],
+        [
+          25,
+          11,
+          17
+        ]
+      ],
+      "uniform_path_inequality": "2*odd_steps - total_steps <= 2",
+      "scope": "An exact finite potential reconstruction of the known Monks hitting conclusion. It is not smaller-source merger coverage."
+    },
+    "base_and_logic": {
+      "base_path": [
+        20,
+        10,
+        5,
+        8,
+        4,
+        2,
+        1
+      ],
+      "toy_map": {
+        "1": 1,
+        "2": 1,
+        "3": 4,
+        "4": 3
+      },
+      "toy_selected_set": [
+        2,
+        4
+      ],
+      "scope": "The toy map is not a Collatz trajectory or counterexample; it tests the logical necessity of membership in the induction set."
+    },
+    "uniform_merger_class": {
+      "source": "128+1296t",
+      "smaller_source": "20+216t",
+      "parameter_domain": "integer t>=0",
+      "source_index_class": "k=4 mod48",
+      "target_index": "8t",
+      "source_word": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "smaller_word": [
+        0,
+        0,
+        1
+      ],
+      "integer_reduction_data": {
+        "A": 8,
+        "D": 48,
+        "B": -64
+      },
+      "examples": [
+        {
+          "parameter": 0,
+          "source": 128,
+          "smaller_source": 20,
+          "source_path": [
+            128,
+            64,
+            32,
+            16,
+            8
+          ],
+          "smaller_path": [
+            20,
+            10,
+            5,
+            8
+          ]
+        },
+        {
+          "parameter": 1,
+          "source": 1424,
+          "smaller_source": 236,
+          "source_path": [
+            1424,
+            712,
+            356,
+            178,
+            89
+          ],
+          "smaller_path": [
+            236,
+            118,
+            59,
+            89
+          ]
+        },
+        {
+          "parameter": 2,
+          "source": 2720,
+          "smaller_source": 452,
+          "source_path": [
+            2720,
+            1360,
+            680,
+            340,
+            170
+          ],
+          "smaller_path": [
+            452,
+            226,
+            113,
+            170
+          ]
+        },
+        {
+          "parameter": 37,
+          "source": 48080,
+          "smaller_source": 8012,
+          "source_path": [
+            48080,
+            24040,
+            12020,
+            6010,
+            3005
+          ],
+          "smaller_path": [
+            8012,
+            4006,
+            2003,
+            3005
+          ]
+        }
+      ],
+      "uniform_proof_is_in_note": true,
+      "all_selected_sources_covered": false
+    },
+    "inherited_source_translation": {
+      "certified_prefix_used": [
+        4,
+        3,
+        3,
+        1,
+        4
+      ],
+      "total": 15,
+      "cofactor": 871639,
+      "selected_state_formula": "(3^(L+7)+871639)/2^21",
+      "time_from_two_z": 15,
+      "time_from_z": 14,
+      "finite_source_control": {
+        "r": 4,
+        "L": 163
+      },
+      "uniform_prefix_dependency": "research_directions/interior-block-phase-defects/INTERIOR_BLOCKS.md",
+      "all_selected_sources_covered": false
+    }
+  },
+  "primary_source": {
+    "title": "Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph",
+    "identifier": "arXiv:1204.3904v2",
+    "version_date": "2012-04-20",
+    "landing_page": "https://arxiv.org/abs/1204.3904",
+    "pdf": "https://arxiv.org/pdf/1204.3904v2",
+    "pdf_sha256": "84f8274c630c73d0886b5352dfcd261a6f9d027a9d474ab0e422234e17a78d8a",
+    "directly_viewed_printed_pages": [
+      16,
+      22,
+      23
+    ],
+    "primary_audit": "primary_source_audit.json",
+    "definition_printed_page": 16,
+    "theorem": "6.4",
+    "theorem_printed_page": 22,
+    "proof_printed_pages": [
+      22,
+      23
+    ],
+    "accessed_date": "2026-12-08",
+    "web_pdf_text_and_version_metadata_checked": true,
+    "web_screenshot_placeholders_not_claimed_as_visual_inspection": true
+  },
+  "sha256": {
+    "research_directions/sufficient-set-mergers-2026-12-08/global/SUFFICIENT_SET_GLOBAL_BRIDGE.md": "af24697be3c52525b470533c082ed6f513676456074d267f6ac44e6b21167ec4",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/verify_global_bridge.py": "1c9597fe03969c021887fdab78c8046b1a3bcef387aa0b26c7515d18bf439899",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/PRIMARY_SOURCE_AUDIT.md": "1725d53a84d0cc19932f8709371fae8c7bb8dac63e0809fe4e4153f57ab4942d",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/primary_source_audit.json": "240553f75b2dad914ec4f2bcc7bcccdd951577315b9a26c3dc7111fdf869f5ab",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/report_fragment.tex": "69633fec4c23dd9ef17001e5f1e48ebd1ae341ce239921f67fff6f404e05f824",
+    "research_report/sections/trajectory_bridges.tex": "0e0f64f780e2e68b3e4cd6f2c05b081fc29767a1e6b7075aff8c30b42971af24",
+    "research_report/sections/arithmetic_reductions.tex": "fb1aa866237fda50d30846b7eb734d5f65d4c93095ba9900296793058b07aef7",
+    "research_directions/interior-block-phase-defects/INTERIOR_BLOCKS.md": "bf435803cb2d946b3e009d4037f266a22c447b3e8dc604e64c7cdb08f86200e9"
+  },
+  "scope": {
+    "known_sufficient_set_theorem_reconstructed": true,
+    "global_induction_bridge_proved_conditionally": true,
+    "one_uniform_merger_class_proved": true,
+    "all_S_merger_coverage_proved": false,
+    "Collatz_proved": false,
+    "negative_logical_map_is_a_Collatz_counterexample": false,
+    "new_full_nonbase_residual_source_materialized": false
+  }
+}

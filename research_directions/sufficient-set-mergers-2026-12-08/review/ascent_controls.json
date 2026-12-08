@@ -1,0 +1,22 @@
+{
+  "assertions": 323,
+  "categories": {
+    "affine_remainder_and_actual_endpoint": 86,
+    "deadline_exponent_algebra": 12,
+    "exact_forced_prefix_and_binomial_window": 20,
+    "exact_half_open_sample_boundaries": 10,
+    "exact_initial_ascent_endpoints": 20,
+    "exact_logarithmic_witnesses": 3,
+    "first_descent_is_not_terminal_height": 1,
+    "fixed_translate_count_exponent": 40,
+    "free_digit_window_negative_control": 1,
+    "independent_affine_parity_cylinders": 90,
+    "literal_eta_floor_boundary": 15,
+    "literal_simultaneous_transfer_boundary": 8,
+    "strict_error_threshold_boundary": 4,
+    "uniform_growth_exception_exponent_comparison": 1,
+    "uniform_growth_forced_odd_samples": 7,
+    "uniform_strict_transfer_gap": 5
+  },
+  "status": "passed"
+}

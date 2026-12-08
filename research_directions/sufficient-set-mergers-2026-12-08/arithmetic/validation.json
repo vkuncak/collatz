@@ -1,0 +1,185 @@
+{
+  "assertions": 1421,
+  "categories": {
+    "automatic_predecessor_membership_failure": 8,
+    "automatic_predecessor_projection_still_too_large": 8,
+    "canonical_dyadic_projection": 216,
+    "complete_exact_parity_words": 184,
+    "complete_unit_cycle_modulo_27": 1,
+    "containing_tail_density_bound": 7,
+    "deeper_companion_progression_is_disjoint": 1,
+    "disjoint_finite_residue_classes": 7,
+    "exact_coprime_cylinder_intersections": 60,
+    "finite_density_formula": 7,
+    "large_dyadic_exponents_reduce_in_S": 36,
+    "legitimate_expanding_word_controls": 18,
+    "nonunit_lift_negative_control": 5,
+    "periodic_crt_parameter": 46,
+    "relative_density_inside_fixed_binary_cylinder": 6,
+    "requested_calibration_full_path": 3,
+    "retained_expanding_fixed_point_identity": 18,
+    "run_progression_coefficients": 184,
+    "run_progression_residue": 46,
+    "smaller_merger_inside_long_expanding_cylinder": 30,
+    "strict_smaller_S_orientation": 184,
+    "uniform_run_family_exclusion_on_expanding_endpoints": 18,
+    "unique_least_unit_lift": 72,
+    "unit_lift_exact_forward_merger": 72,
+    "valuation_and_unit_membership_test": 184
+  },
+  "expanding_word_controls": [
+    {
+      "least_source_in_test": 911,
+      "repetitions": 1,
+      "source_step": 1728
+    },
+    {
+      "least_source_in_test": 13007,
+      "repetitions": 2,
+      "source_step": 110592
+    },
+    {
+      "least_source_in_test": 3330767,
+      "repetitions": 3,
+      "source_step": 7077888
+    },
+    {
+      "least_source_in_test": 399692495,
+      "repetitions": 4,
+      "source_step": 452984832
+    },
+    {
+      "least_source_in_test": 15348191951,
+      "repetitions": 5,
+      "source_step": 28991029248
+    },
+    {
+      "least_source_in_test": 218285396687,
+      "repetitions": 6,
+      "source_step": 1855425871872
+    }
+  ],
+  "finite_density_controls": [
+    {
+      "containing_tail_density": "1/3",
+      "covered_residues": 1,
+      "period_in_S_indices": 9,
+      "relative_density": "1/9",
+      "through_v": 3
+    },
+    {
+      "containing_tail_density": "1/9",
+      "covered_residues": 4,
+      "period_in_S_indices": 27,
+      "relative_density": "4/27",
+      "through_v": 4
+    },
+    {
+      "containing_tail_density": "1/27",
+      "covered_residues": 13,
+      "period_in_S_indices": 81,
+      "relative_density": "13/81",
+      "through_v": 5
+    },
+    {
+      "containing_tail_density": "1/81",
+      "covered_residues": 40,
+      "period_in_S_indices": 243,
+      "relative_density": "40/243",
+      "through_v": 6
+    },
+    {
+      "containing_tail_density": "1/243",
+      "covered_residues": 121,
+      "period_in_S_indices": 729,
+      "relative_density": "121/729",
+      "through_v": 7
+    },
+    {
+      "containing_tail_density": "1/729",
+      "covered_residues": 364,
+      "period_in_S_indices": 2187,
+      "relative_density": "364/2187",
+      "through_v": 8
+    },
+    {
+      "containing_tail_density": "1/2187",
+      "covered_residues": 1093,
+      "period_in_S_indices": 6561,
+      "relative_density": "1093/6561",
+      "through_v": 9
+    }
+  ],
+  "first_six_families": [
+    {
+      "v": 3,
+      "w0": 35,
+      "word": "101",
+      "x0": 236,
+      "x_step": 243,
+      "y0": 209,
+      "y_step": 216
+    },
+    {
+      "v": 4,
+      "w0": 13,
+      "word": "1101",
+      "x0": 263,
+      "x_step": 729,
+      "y0": 155,
+      "y_step": 432
+    },
+    {
+      "v": 5,
+      "w0": 11,
+      "word": "11101",
+      "x0": 668,
+      "x_step": 2187,
+      "y0": 263,
+      "y_step": 864
+    },
+    {
+      "v": 6,
+      "w0": 1,
+      "word": "111101",
+      "x0": 182,
+      "x_step": 6561,
+      "y0": 47,
+      "y_step": 1728
+    },
+    {
+      "v": 7,
+      "w0": 23,
+      "word": "1111101",
+      "x0": 12575,
+      "x_step": 19683,
+      "y0": 2207,
+      "y_step": 3456
+    },
+    {
+      "v": 8,
+      "w0": 25,
+      "word": "11111101",
+      "x0": 41006,
+      "x_step": 59049,
+      "y0": 4799,
+      "y_step": 6912
+    }
+  ],
+  "scope": {
+    "Collatz_conjecture_proved": false,
+    "density_of_proved_rule_union_in_S": "1/6",
+    "external_sufficient_set_theorem_reproved": false,
+    "finite_inverse_search_extrapolated": false,
+    "full_coverage_of_S_proved": false,
+    "shortcut_map": "even n/2, odd (3n+1)/2",
+    "sufficient_set": "positive integers congruent to20 modulo27",
+    "uniform_claims_have_ordinary_proofs": true
+  },
+  "sha256": {
+    "research_directions/sufficient-set-mergers-2026-12-08/arithmetic/DYADIC_LIFTS_AND_RUN_FAMILY.md": "47c57612ffc30695cd9c4a1a65d401fb9ed17beac8ac859897890fd8a2cfcde9",
+    "research_directions/sufficient-set-mergers-2026-12-08/arithmetic/report_fragment.tex": "87971358d50dccd6a5a65d76c1dd4850adc5369a75ff192b0c2a7c53ce7dcceb",
+    "research_directions/sufficient-set-mergers-2026-12-08/arithmetic/verify_dyadic_run_family.py": "3f48b208ac80962c6f8276d4252df5dbbe6cfafad846549a185d613cde882570"
+  },
+  "status": "passed"
+}

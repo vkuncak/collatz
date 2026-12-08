@@ -1,0 +1,162 @@
+\subsection{Using the full critical endpoint for more precision}
+\label{endpointheight:precision}
+
+Retain the actual prescribed source, its cofactor recurrence from
+$C_0=13$, the original target and clock, and the full feasible
+critical central-endpoint case. In particular $S_n=U_n$ and the
+actual terminal state $Y=y_n$ lies in the retained band. These future
+hypotheses are additional to a guard only through the exposed cut $q$.
+Put $P_i=S_i+8$.
+
+At an eligible early anchor $a$, a valuation one occurs at $a+l+1$
+within its next 25 guarded steps. The weighted-lattice theorem can use
+the actual terminal endpoint $n$ in place of $q$. It therefore applies
+at every precision
+\[
+ P_{a+l}\le B\le P_n=U_n+8,
+\]
+using the four sufficient endpoints $a,a+l,a+l+1,n$.
+The exact gain is
+\[
+ P_n-P_q=U_n-U_q+\delta_q,
+\]
+\[
+ \left\lceil\frac m4\right\rceil+\delta_q
+ \le P_n-P_q\le
+ 2\left\lceil\frac m4\right\rceil+\delta_q.
+\]
+This follows from the barrier increments one or two and
+$n-q=\lceil m/4\rceil$. In the retained range the gain is greater
+than $L/2$ and less than $4L$.
+\source{research_directions/endpoint-height-selection-2026-12-08/arithmetic/ENDPOINT_PRECISION_AND_HEIGHT.md}
+
+The direct-pair certificate extends to all actual anchors $p\le a\le n$
+and $1\le B\le P_n$ with the same constant:
+\[
+ v+3^{L+a+2}u\equiv0\pmod{2^B},\quad u,v\text{ odd}
+ \quad\Longrightarrow\quad
+ B<1672036692832000\,H(r+2),
+\]
+where $H$ is the reduced bit height. For a nonzero expression the
+inherited logarithmic proof is unchanged. For a zero expression its
+reduced denominator is $3^{L+a+2}$, so $H>L$. The required cap is
+\[
+ P_n<\frac{1297}{328}L+\frac{171}{41}<4L,
+\]
+using $\kappa<65/41$ and $n\le17L/8$. Thus the zero case is still
+excluded under the sufficient threshold. Extra precision is available,
+but it need not improve the ratio of precision to minimum height.
+
+\subsection{Endpoint carry and the direct terminal target}
+\label{endpointheight:terminal}
+
+Use the original band parameters $\Lambda,\Gamma,W$ and let
+$F=\sum_{i=p+1}^{n-1}2^{-\{(L+i+2)\kappa\}}$. Its lower edge and
+$\Lambda\Gamma_p=\Gamma$ give
+\[
+ e_n=e_p+\frac{Y-\Lambda x}{\Gamma}
+ \ge e_p+\frac2{3\Gamma}+\frac7{9\Gamma_p}+\frac{F-62}{9}.
+\]
+The frozen lower rotation estimate therefore yields
+\[
+ e_n>\frac{7159m-603159}{90000}>2
+\]
+in the retained range $m\ge330$.
+
+At an actual anchor $p\le a\le n$, set
+\[
+ \alpha=3^{n-a},\quad E_a=3^{L+a+2},\quad
+ Q=2^{S_n+7},\quad E_n=\alpha E_a.
+\]
+The direct terminal row is $(\alpha,M_n)$, with
+$M_n=Q(Y-1)-E_n=Q(\Gamma e_n-1)>0$. Even after its full gcd is removed,
+\[
+ \frac{M_n}{\gcd(\alpha,M_n)}
+ \ge\frac{M_n}{\alpha}
+ =\frac{E_a}{2^L}(e_n-1/\Gamma)>\frac{E_a}{2^L}.
+\]
+Its reduced height consequently satisfies
+\[
+ H>\kappa(L+a+2)-L>L/2,
+ \qquad B/H<8\quad(B\le P_n).
+\]
+The band alone therefore rules out the direct terminal row as a
+sufficient small-height certificate. This is not a bound on mixed
+signed combinations.
+
+\subsection{Why accurate endpoint recentering does not lower this height}
+\label{endpointheight:recentering}
+
+The band has width $W/3<2m/9$. An odd integer $Y_c$ nearest its
+midpoint satisfies
+\[
+ |Y-Y_c|<m/9+1<L/4.
+\]
+Let $\delta=Y-Y_c$, which is even. Subtracting the precision-preserving
+vertical adjustment from the terminal row gives
+\[
+ (A,D)=(\alpha,M_n-Q(Y_c-1))
+      =(\alpha,Q\delta-E_n).
+\]
+If $\delta\ne0$, its full gcd is
+$g=\gcd(3^{n-a},\delta)\le|\delta|$, so
+\[
+ |D/g|\ge\frac{E_n-Q|\delta|}{|\delta|}
+ >Q\left(\frac{4\,2^L}{L}-1\right)>2Q=2^{P_n}.
+\]
+Thus its reduced height is greater than $P_n$. If $\delta=0$,
+it is instead an exact-zero expression with reduced pair $(1,-E_a)$.
+Narrowing the interval to the exact endpoint does not bypass that
+zero-case exception.
+
+The same limitation holds for an accurate rational center $J/t$ with
+odd $J,t$ and $|Y-J/t|<L/4$. The pair
+\[
+ A=t\alpha,\qquad D=tM_n-Q(J-t)
+\]
+preserves precision $P_n$, but
+\[
+ \frac DA=-E_a\left(1-\frac{Y-J/t}{\Gamma2^L}\right).
+\]
+Its absolute ratio exceeds $E_a/2$. After any common-factor reduction
+the first coordinate is a nonzero integer, so
+$H>\kappa(L+a+2)-1>L$. This conclusion is specific to the stated
+recentring construction.
+
+\subsection{The terminal endpoint changes an integer lift}
+\label{endpointheight:lifts}
+
+For fixed actual source and $B\le P_n$, the exact identity
+\[
+ M_n=2^{P_n}\frac{Y-1}{2}-\alpha E_a
+\]
+gives
+\[
+ \operatorname{span}_{\mathbb Z}\{(\alpha,M_n),(0,2^B)\}
+ =\{(\alpha t,2^Bz-\alpha tE_a):t,z\in\mathbb Z\}.
+\]
+The odd endpoint label disappears by an integer translation of $z$.
+For an admissible precision, the valuation-one rows provide the
+vertical generator. Every primitive odd congruence pair $(u,v)$ is
+then the full odd-gcd reduction of
+\[
+ \alpha(u,v)=u(\alpha,M_n)+(0,\alpha v-uM_n).
+\]
+The second term is divisible by $2^B$, and the common factor of the
+left pair is exactly $\alpha$. This uses at most three selected
+endpoints after reduction; it is not a minimality claim or equality
+of their unreduced integer span.
+
+No claim is made that alternative labels in the band are simultaneously
+actual endpoints. The identity shows which part of this construction
+is unchanged by interval narrowing. The actual endpoint condition may
+still restrict the source parameters, words or residues that occur.
+A successful argument must derive a new source-dependent alignment
+\[
+ \operatorname{dist}(uE_a,2^B\mathbb Z)<2^h,
+ \qquad 0<|u|<2^h,
+ \qquad h=\left\lfloor\frac{B}{1672036692832000(r+2)}\right\rfloor,
+\]
+with the required odd reduced pair and $h\ge2$, or a different
+sufficient upper bound. No such implication from charge and endpoint
+membership is proved here.

@@ -1,0 +1,150 @@
+\subsection{Exact dyadic normalization for a smaller merger}
+\label{smerger:dyadic}
+\source{research_directions/sufficient-set-mergers-2026-12-08/arithmetic/DYADIC_LIFTS_AND_RUN_FAMILY.md}
+
+Use the shortcut map $T$ and the positive set
+$S=\{n:n\equiv20\pmod{27}\}$.  A smaller-$S$ merger for $x\in S$
+means $y\in S$, $0<y<x$, and $T^a(x)=T^b(y)$ for some
+$a,b\ge0$.  In particular, a forward path from the smaller $y$ to
+the larger $x$ is a valid merger.
+
+\begin{lemma}[Least dyadic lift and canonical representative]
+\label{smerger:projection}
+For $u>0$ coprime to three there is a unique
+$j(u)\in\{0,\ldots,17\}$ with $2^{j(u)}u\in S$.
+All nonnegative lift exponents are $j(u)+18t$.
+Writing $u=2^v o$ with $o$ odd, the least member of $S$ on its
+whole dyadic ray is
+\[
+ \pi(u)=2^{j(o)}o,\qquad \pi(2^t u)=\pi(u).
+\]
+It shares a future iterate with $u$, so any merger source may be
+replaced by $\pi(u)$ and tested by the exact inequality $\pi(u)<x$.
+For $x\in S$,
+\[
+ \pi(x)=x/2^{18\lfloor v_2(x)/18\rfloor}.
+\]
+\end{lemma}
+\begin{proof}
+The powers of two modulo $27$ run through all eighteen units, with
+period eighteen.  Every member of a dyadic ray reaches the same odd
+part by even divisions.  The least nonnegative admissible exponent
+therefore gives the minimum and preserves the merger.
+\end{proof}
+
+The size condition is essential.  If $x=27k+20$, the automatic
+odd predecessor $u=(2x-1)/3=18k+13<x$ reaches $x$, but its three
+possible residues modulo $27$ are $13,4,22$.  Their least lift
+exponents are $17,5,11$, so
+\[
+ \pi(u)\ge32u>x,\qquad 32u-x=549k+396>0.
+\]
+This excludes that one construction, not other inverse branches.
+
+\subsection{An infinite family of exact smaller ancestors}
+\label{smerger:run}
+
+\begin{theorem}[Unbounded one-run merger family]
+\label{smerger:runfamily}
+For every integer $v\ge3$ and positive $w$ satisfying
+\[
+ w\equiv(-1)^v\pmod4,\qquad 2^{v-2}w\equiv7\pmod9,
+\]
+the integers
+\[
+ x=\frac{3^v w-1}{4},\qquad y=3\cdot2^{v-2}w-1
+\]
+belong to $S$, satisfy $0<y<x$, and obey $T^v(y)=x$ with
+exact parity word $1^{v-2}01$.
+\end{theorem}
+\begin{proof}
+The two congruences give integrality of $x$ and membership of
+both endpoints in $S$.  For $0\le i\le v-2$,
+\[
+ T^i(y)=3^{i+1}2^{v-2-i}w-1.
+\]
+The first $v-2$ inputs are odd.  The resulting state
+$3^{v-1}w-1$ is two modulo four, so the next two parities are
+zero and one, and their endpoint is $x$.  Finally
+\[
+ x-y=\frac{3(3^{v-1}-2^v)w+3}{4}>0
+\]
+because $3^{v-1}>2^v$ for $v\ge3$.
+\end{proof}
+
+For a given $x\in S$, take
+$v=v_3(4x+1)\ge3$ and $w=(4x+1)/3^v$.  The exact remaining
+membership test is $2^{v-2}w\equiv7\pmod9$; the valuation alone
+does not imply it.  The least $w$ modulo $36$ for
+$v=3,4,5,6,7,8$ is respectively $35,13,11,1,23,25$, repeating
+with period six.  The first four families are
+\[
+\begin{array}{c|c|c}
+v&\text{larger }x&\text{smaller }y\\ \hline
+3&243t+236&216t+209\\
+4&729t+263&432t+155\\
+5&2187t+668&864t+263\\
+6&6561t+182&1728t+47
+\end{array}\qquad(t\ge0).
+\]
+The first is the requested calibration
+$216t+209\to324t+314\to162t+157\to243t+236$.
+
+\begin{corollary}[Exact density of the proved rule union]
+\label{smerger:rundensity}
+These disjoint progressions have relative natural density $1/6$
+within $S$.
+\end{corollary}
+\begin{proof}
+The $v$th progression has modulus $3^{v+2}$ and exact valuation
+$v_3(4x+1)=v$, so its relative density is $3^{1-v}$.
+The sum through $V$ is
+$1/6-1/(2\cdot3^{V-1})$.  Every omitted point has
+$3^{V+1}\mid4x+1$, a containing progression of relative density
+$3^{2-V}$.  This tends to zero and justifies the infinite sum.
+\end{proof}
+
+\subsection{Intersection with arbitrarily long expanding beginnings}
+\label{smerger:longintersection}
+
+The exact word $111100$ has affine map $F(x)=(81x+65)/64$.
+Its $h$ repetitions are equivalent to
+\[
+ 17x+65\equiv0\pmod{64^h}.
+\]
+Indeed one word is the cylinder $x\equiv15\pmod{64}$, and
+$17F(x)+65=(81/64)(17x+65)$ propagates the condition in both
+directions.
+
+\begin{proposition}[Nonempty intersections at every length]
+\label{smerger:crtintersection}
+For every $h\ge1$ and $v\ge3$, the $v$th one-run family meets
+the exact $(111100)^h$ cylinder in one class modulo
+$64^h3^{v+2}$.  Its points have a smaller-$S$ merger while
+beginning with all those expanding words.  For each fixed $h$,
+the union over $v$ has relative density $1/6$ within the
+corresponding $S$ cylinder.
+\end{proposition}
+\begin{proof}
+Apply the Chinese remainder theorem to the coprime binary and
+ternary moduli.  The relative class densities and their containing
+tail are the same as in Corollary~\ref{smerger:rundensity}.
+\end{proof}
+
+This is an explicit subfamily, not coverage of an expanding cylinder.
+The endpoints of these words behave differently: if $x\in S$ and
+$z=F(x)$ is integral, then
+\[
+ 3^7\mid17z+65,\qquad
+ v_3(4z+1)=5,\qquad (4z+1)/3^5\equiv1\pmod9.
+\]
+The identity $17(4z+1)=4(17z+65)-3^5$ proves these statements.
+At $v=5$, the one-run rule instead requires the unit to be two
+modulo nine, so it does not apply to such an endpoint.
+Other inverse words remain available.
+
+The companion source progression
+$x=15616847+34012224t$ has
+$v_3(4x+1)=3$ and $(4x+1)/27\equiv4\pmod9$, so its distinct
+merger lies outside this $1/6$ family.  The full coverage of $S$
+and a well-founded reduction of its complement remain open.

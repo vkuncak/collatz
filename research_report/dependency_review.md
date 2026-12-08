@@ -1,4 +1,40 @@
-# Current dependency audit: sufficient-set and endpoint integration
+# Current dependency audit: residual sufficient-set families
+
+Date: 8 December 2026. Frozen mathematics:
+**5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146**.
+
+The current component uses the preceding sufficient-set induction,
+shortcut affine words and exact repeated 111100 cylinders. Its new proofs
+use elementary affine arithmetic, inverse guards, modular units, CRT and
+exact integer inequalities; there is no new deep external input. The
+Monks and Inselmann primary-source audits are inherited.
+
+The direct-ancestor barrier applies to x=20 modulo 3^N and at most N−3 odd
+inversions, with arbitrary even inversions. Final integrality forces all
+intermediate guards. Its no-fixed-list consequence does not rule out
+growing word families or general two-arm mergers.
+
+The fixed residual prefix is for x=20 modulo 3^12. Its positive family
+requires r>=9, the exact valuation and the unit test modulo 9. The report
+retains the r=8 failure and the deeper progression that misses this rule.
+Each forward-return rule separately requires the actual appended zeros;
+CRT nonemptiness does not make a given source follow that continuation.
+The remaining-arm bound is restricted to merger checkpoints at or after
+the 6h expanding stretch. The joint deeper remainder has only the stated
+finite no-descent prefix, for h>=15.
+
+The late recursive-prefix note is outside the independently bound theorem
+set and unused by these proofs. Its archival hash does not promote its
+mathematical status. No dependency supplies universal smaller-S merger
+coverage, relative time 2b descent, or the earlier source-charge bound.
+
+All 1,079 prior hashes and 28 added source hashes are compared with the
+frozen committed snapshot. Previous labels, statements and proofs are
+preserved. Formal-artifact hashes and historical receipts keep their
+original integrity scope without a new Lean or research-suite replay.
+
+---
+# Preceding dependency audit: sufficient-set and endpoint integration
 
 Date: 8 December 2026. The frozen research snapshot is
 **dcfa08af6feeb24627ecd65fe17a7b12a8785b8a**.

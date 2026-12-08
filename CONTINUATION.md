@@ -2,8 +2,8 @@
 
 Date: **8 December 2026 — research resumed with stacked PR checkpoints**.
 Canonical baseline: **main** at
-**f909eaa433522c03a274f7e86633f27c16f98578**, after
-[merged PR #40](https://github.com/vkuncak/collatz/pull/40).
+**8042f26e96133594af5ccc49a6105df9de6989e1**, after
+[merged PR #41](https://github.com/vkuncak/collatz/pull/41).
 That first stacked checkpoint, **research/source-bit-forcing-2026-12-08**,
 was published and verified at **d47c63095e608ea2668aef52ec867f17a90574c1**.
 Its ancestry in the fetched main was verified after the merge.
@@ -38,13 +38,73 @@ fetched main after its merge. The completed 28-file
 endpoint component passes 8,648 primary controls and 500 independent
 review controls with 47 bindings. Its frozen published head is
 **b2d61acb1f47265f2baf3d47b491ecb544c8ed94**, verified remotely.
-Current branch: **research/sufficient-set-mergers-2026-12-08**, based on that
+Sixth checkpoint: **research/sufficient-set-mergers-2026-12-08**, based on that
 exact head. [PR #41](https://github.com/vkuncak/collatz/pull/41) targets main
 after PR #40 merged, with the exact parent head ancestry verified.
 The sufficient-set mathematics is frozen and remotely verified at
-**dcfa08af6feeb24627ecd65fe17a7b12a8785b8a**. The current **479-page report** integrates both completed continuations:
+**dcfa08af6feeb24627ecd65fe17a7b12a8785b8a**. Its **479-page report** integrates both completed continuations:
 sufficient-set research in Section 2, pp. 22–28, and the preserved
 endpoint work in Section 15, pp. 146–154. No branch was rebased or force-pushed.
+
+## Published residual checkpoint and active recursive continuation
+
+PR #41 is merged; its published head is remotely verified at
+**cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f**, including the 479-page
+report. The residual branch, **research/sufficient-set-residuals-2026-12-08**,
+based on that exact head. Its PR will follow #41 and target main,
+after verifying the exact parent head's ancestry in the fetched main.
+No rebase, force-push or assistant merge has been performed.
+
+[PR #42](https://github.com/vkuncak/collatz/pull/42) is published and
+remotely verified at **77fb8e8bf4b5afd451cbbc730577e7c3199c565e**,
+including the 484-page report. The next active branch is
+**research/recursive-sufficient-set-2026-12-08**, based on that exact
+published head. Its intended merge order is after #42, and its PR will
+target that branch unless the parent merges first.
+
+The next component develops a direct-ancestor depth obstruction,
+an unbounded inverse family inside the prior common remainder,
+descending even-run refinements for all 63 exit patterns, and a
+necessary remaining merger-length bound. A common remaining class
+with an explicit arbitrarily long no-descent prefix is retained.
+The 28-file [residual component](research_directions/sufficient-set-residuals-2026-12-08/README.md)
+has passed 19,454 primary controls and 814 separate independent review
+controls with 31 bindings. It is frozen and remotely verified at
+**5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146**. Its ordinary proofs retain the exact source
+and parity guards. A fixed finite list of direct ancestor words cannot
+cover S, but that obstruction does not apply to arbitrary two-arm mergers.
+Every one of the 63 exit words has a descending refinement; the selected
+fraction shrinks with the repetition depth, so this is not a whole-class
+cover. The current **484-page report** integrates the residual proofs in
+Section 3, pp. 29–32. It preserves all 1,467 prior labels, 439 statement
+blocks and 418 proof blocks and binds 1,107 sources. The preceding
+479-page edition's metadata is archived byte for byte.
+
+A late recursive-prefix idea is preserved separately in
+[FOLLOWUP_NOTE.md](research_directions/sufficient-set-residuals-2026-12-08/FOLLOWUP_NOTE.md).
+It retains its provisional status in that frozen checkpoint and is
+unused by its proofs or report. The new recursive component supplies a
+separate full proof, with arithmetic ownership of the family, dynamics
+ownership of its co-developer reconstruction, and global ownership of
+the exact source coverage analysis. Arithmetic independently reviews
+the global theorem. The lead owns shared guidance, report and Git.
+
+The new [recursive component](research_directions/recursive-sufficient-set-2026-12-08/README.md)
+now has a full ordinary proof of selected smaller-ancestor families at
+every N, together with a separate exact coverage theorem. For a fixed
+x>20, all eligible recursive depths collapse to the single test at
+`N=v_3(x−20)`. The entire exact annulus `v_3(x−20)=17` is missed by
+this constructor and still intersects the common binary stress prefix
+at every h. The finite-base/direct-ancestor lemma shows why a complete
+system must use forward or genuine two-arm structure somewhere, or
+infinitely many separately proved base cases. The current 484-page PDF
+remains the preceding report; these new results are recorded separately.
+The completed 20-file component passes 604 primary controls, 5,188
+co-developer reconstruction controls and 83 author-independent review
+controls, with 22 review bindings. All 1,107 parent source hashes and
+28 frozen parent component files are preserved. The mathematical checker
+binds the parent report snapshot; the lead separately verifies that
+the 484-page report tree is unchanged at this checkpoint.
 
 ## Latest steering: sufficient-set mergers are the main search
 
@@ -58,11 +118,11 @@ smaller member of S; induction inside S and the coverage theorem would
 then settle all positive inputs. The automatic predecessor 18k+13 of
 27k+20 lies outside S and is not an induction certificate.
 
-Current exploration is isolated under
-`research_report/build/sufficient-set-next/`: arithmetic owns smaller-S
-inverse certificates and dyadic normalization; expanding owns repeated
-111100 first returns and merger experiments; global owns the primary
-coverage audit and exact induction bridge. The lead owns report and Git.
+Current residual proofs are recorded under
+`research_directions/sufficient-set-residuals-2026-12-08/`: arithmetic
+owns inverse families and the direct-depth obstruction; dynamics owns
+post-exit return refinements and remaining-arm length; global owns the
+combined scope review. The lead owns report and Git.
 The first-return stress map is F(x)=(81x+65)/64, with actual first-return
 word 111100 on its guarded S cylinder. A finite-depth percentage does not
 settle its unbounded repeated-word family or the remaining residue classes.
@@ -90,7 +150,7 @@ potential. Universal smaller-S merger coverage remains open.
 
 The secondary ascent analysis reproduces both supplied finite counts and
 proves a precise obstruction to one ambient-count use of uniform growth
-estimates. It does not prove relative descent by time 2b. The current 479-page report integrates both this work and the frozen
+estimates. It does not prove relative descent by time 2b. The preceding 479-page report integrates both this work and the frozen
 endpoint continuation, preserves all 1,426 prior labels, 424 statement
 blocks and 403 proof blocks, and binds 1,079 frozen sources. Further exploration of R_h is isolated under
 `research_report/build/sufficient-residual-next/`, with arithmetic and

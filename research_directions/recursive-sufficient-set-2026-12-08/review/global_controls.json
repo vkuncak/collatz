@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "assertions": 83,
+  "categories": {
+    "all_passing_labels_reproduce_identical_complete_certificate": 3,
+    "base_valuation_is_strictly_below_eligible_run": 8,
+    "both_exact_depth_unit_classes_meet_actual_binary_words": 4,
+    "canonical_deepest_run_would_lose_known_valid_certificate": 1,
+    "convergent_base_has_a_finite_orbit_set": 1,
+    "eligible_run_still_requires_the_exact_normalized_unit": 1,
+    "entire_skipped_depth_progression_retains_old_finite_prefix_scope": 2,
+    "every_admissible_label_fails_on_skipped_depth_controls": 4,
+    "exact_skipped_depth17_integer_witness": 1,
+    "forced_run_shifts_without_replacing_it_by_canonical_choice": 3,
+    "forward_derived_certificate_is_actual_and_strict": 3,
+    "forward_derived_source_has_exact_passing_depths": 3,
+    "general_two_arm_merger_is_outside_finite_base_obstruction": 1,
+    "global_rejection_is_only_for_the_stated_eligible_budget": 1,
+    "integer_outside_neighborhood_prefix_can_be_actual_before_tail_fails": 9,
+    "normalized_recursion_reverses_to_actual_base_word": 8,
+    "old_zero_refinement_guards_still_fail": 2,
+    "outside_S_ancestor_is_not_a_same_set_certificate": 1,
+    "outside_neighborhood_exact_rational_prefix_valuation": 12,
+    "same_prefix_can_have_a_shorter_actual_certificate_outside_budget": 1,
+    "single_base_cannot_supply_direct_ancestor_for47": 1,
+    "three_step_overlap_block_and_exact_threshold_transfer": 1,
+    "undeclared_larger_prefix_cannot_supply_three_actual_tail_inversions": 12
+  },
+  "forward_derived_overlap_examples": [
+    {
+      "initial_label": 3,
+      "source_exact_depth": 4,
+      "passing_depths": [
+        3,
+        4
+      ],
+      "initial_run": 4,
+      "deepest_run": 3,
+      "source_bits": 11
+    },
+    {
+      "initial_label": 17,
+      "source_exact_depth": 18,
+      "passing_depths": [
+        17,
+        18
+      ],
+      "initial_run": 194,
+      "deepest_run": 193,
+      "source_bits": 334
+    },
+    {
+      "initial_label": 32,
+      "source_exact_depth": 35,
+      "passing_depths": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "initial_run": 407,
+      "deepest_run": 404,
+      "source_bits": 694
+    }
+  ],
+  "skipped_depth_binary_controls": [
+    {
+      "word_length": 6,
+      "unit_mod3": 1,
+      "source_bits": 34,
+      "exact_depth": 17
+    },
+    {
+      "word_length": 6,
+      "unit_mod3": 2,
+      "source_bits": 35,
+      "exact_depth": 17
+    },
+    {
+      "word_length": 103,
+      "unit_mod3": 1,
+      "source_bits": 132,
+      "exact_depth": 17
+    },
+    {
+      "word_length": 103,
+      "unit_mod3": 2,
+      "source_bits": 131,
+      "exact_depth": 17
+    }
+  ],
+  "canonical_suite_replayed": false,
+  "shared_discussion_counted_as_independent_author_evidence": false,
+  "canonical_input_bindings_verified": 5
+}

@@ -20,12 +20,21 @@ proves an unbounded one-run reduction family of relative natural density
 It passes 8,960 primary and 972 separate independent review controls.
 Universal smaller-S merger coverage remains open.
 
+The next [residual component](research_directions/sufficient-set-residuals-2026-12-08/README.md)
+proves an unbounded inverse family inside the earlier remainder and a
+descending refinement for every one of the 63 ways to exit the repeated
+return word. It also proves necessary growth of certain certificate
+lengths and retains an explicit common remainder with arbitrarily long
+finite no-descent prefixes. Its 19,454 primary controls and 814 separate
+independent review controls accompany ordinary uniform proofs. The
+current 484-page report integrates them in Section 3, pp. 29–32.
+
 Further generic endpoint-lattice optimization is paused. The completed
 [endpoint component](research_directions/endpoint-height-selection-2026-12-08/README.md)
 records a full-preterminal conditional carry criterion and exact height
 limitations. Its source bound remains open. Its 28 files pass 8,648 primary
-and 500 independent review controls. The current **479-page report**
-integrates both this completed work and the sufficient-set continuation.
+and 500 independent review controls. The current **484-page report**
+preserves this completed work and the preceding sufficient-set continuation.
 
 ## Current research checkpoints
 
@@ -61,6 +70,28 @@ endpoint continuation at verified head
 with mathematics frozen at **dcfa08af6feeb24627ecd65fe17a7b12a8785b8a**.
 Its 479-page report puts the sufficient-set proofs first (pp. 22–28)
 and integrates the endpoint continuation on pp. 146–154.
+The residual checkpoint starts from that report's verified published
+head **cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f**, on
+**research/sufficient-set-residuals-2026-12-08**, and is intended to follow
+merged PR #41 in the merge order. That exact parent head is verified in
+fetched main at **8042f26e96133594af5ccc49a6105df9de6989e1**.
+The 28-file residual mathematics is frozen and remotely verified at
+**5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146**. Its report preserves
+1,467 prior labels, 439 statements and 418 proofs and binds 1,107 sources.
+[PR #42](https://github.com/vkuncak/collatz/pull/42) publishes the
+484-page report at verified head
+**77fb8e8bf4b5afd451cbbc730577e7c3199c565e**. The active recursive
+continuation starts from that exact head; it remains separate from
+the current report's established results.
+
+The new [recursive continuation](research_directions/recursive-sufficient-set-2026-12-08/README.md)
+supplies smaller ancestors on selected classes at every ternary depth,
+including sources with arbitrarily long prescribed no-descent prefixes.
+Its complete eligible-run search reduces to one test at the input's exact
+depth and misses the entire class `v_3(x−20)=17`. A separate argument
+shows why a complete system with finitely many base inputs must also
+use forward paths or genuine two-arm mergers. These new proofs are recorded in the component;
+the 484-page report remains the preceding published edition.
 
 The [consecutive-cofactor component](research_directions/source-cofactor-relations-2026-12-08/README.md)
 adds an exact normalized-height dichotomy, a guarded-window theorem
@@ -101,8 +132,8 @@ exclusion and universal Collatz coverage are not proved.
 **Main is the canonical home of merged work.** The user's latest request
 is for stacked checkpoints: publish a coherent PR, then continue immediately
 on a new branch based on its verified head, with the next PR targeting its
-parent. PRs #36 through #40 are merged. PR #41 follows the exact verified
-PR #40 head and targets main after its parent merged; ancestry was
+parent. PRs #36 through #41 are merged. The residual checkpoint follows
+the exact verified PR #41 head and will target main; ancestry was
 verified without a rebase or force-push.
 Parallel directions use separate owned directories on the current branch.
 The [branch registry](research_directions/BRANCHES.md) records exact bases,
@@ -150,15 +181,16 @@ Use Python 3.10 or newer. The research and integrity drivers below use the
 standard library:
 
 ```sh
-python research_directions/sufficient-set-mergers-2026-12-08/validate.py
+python research_directions/recursive-sufficient-set-2026-12-08/validate.py
 python research_report/check_sources.py
 python tools/check_historical.py
 ```
 
-The latest mathematical component records **8,960 primary exact assertions**,
-with **972** separately reported independent review controls,
-with separate written uniform proofs and independent internal assistant
-reviews. The report checker verifies its frozen source dependencies and
+The recursive component reports primary controls, co-developer
+reconstruction controls and author-independent review controls separately,
+with ordinary uniform proofs: **604**, **5,188** and **83**, respectively,
+with 22 review bindings. The preceding residual checkpoint has
+19,454 primary and 814 independent controls. The report checker verifies its frozen source dependencies and
 historical formal-artifact hashes; it does not run Lean. The archive checker
 verifies the moved files against the pinned Git snapshot and checks the
 historical receipt bindings.

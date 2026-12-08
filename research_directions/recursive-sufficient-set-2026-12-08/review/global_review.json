@@ -1,0 +1,21 @@
+{
+  "status": "accepted_with_stated_hypotheses",
+  "independent_assertions": 83,
+  "canonical_assertions_not_recounted": 251,
+  "canonical_input_bindings_verified": 5,
+  "scope": "Final global proof and code review with separate forward-coordinate controls. Shared development discussion is not counted as independent author evidence; no external or formal replay.",
+  "sha256": {
+    "research_directions/recursive-sufficient-set-2026-12-08/global/EXACT_SOURCE_COVERAGE.md": "650800080c80a535c818704a88800bf93e2c0a84cad33de08936076583d8e0af",
+    "research_directions/recursive-sufficient-set-2026-12-08/global/verify_source_coverage.py": "55292e0f3aa50bb3d95554393d5224e60641519466e18eab862800a000e204d1",
+    "research_directions/recursive-sufficient-set-2026-12-08/global/validation.json": "7f6ede87ba0d507a7e672b3846d4711f8b449cebb159f18883ce1a267d618629",
+    "research_directions/recursive-sufficient-set-2026-12-08/arithmetic/RECURSIVE_PREFIX_FAMILIES.md": "ba478f92a004857cd20c3886013ea24965546db61a930f9355225030b77c149a",
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/POST_EXIT_RETURN_CYLINDERS.md": "c1b90fbf3b1985b80f2d2ff11c0e328b2552c2b236f7b4731da850ecf058c06e",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/SUFFICIENT_SET_GLOBAL_BRIDGE.md": "af24697be3c52525b470533c082ed6f513676456074d267f6ac44e6b21167ec4",
+    "research_directions/recursive-sufficient-set-2026-12-08/README.md": "5b143d2cf4bd416715a99013da44b56c9fb6660acc83a7f5de0b8da7e9f75a47",
+    "research_directions/recursive-sufficient-set-2026-12-08/PROVENANCE.md": "679b8ec05eab9fb492d8574371e16444ca4f8ebeead2c28a4c2fc7b5152992d2",
+    "research_directions/recursive-sufficient-set-2026-12-08/NEXT_SOURCE_STEP.md": "711ca4ad5d18671f8faa4e54231d05bdad40a049908ce70a160ce4fad0ad2541",
+    "research_directions/recursive-sufficient-set-2026-12-08/review/GLOBAL_REVIEW.md": "b4fe1df1bf1024f49322b7cc9de82877975ed89e43f171bb9bce8de23bca76a8",
+    "research_directions/recursive-sufficient-set-2026-12-08/review/verify_global_review.py": "c22316cdba03f471358c82eb59f48e38413237bcba254d50010c023a24332495",
+    "research_directions/recursive-sufficient-set-2026-12-08/review/global_controls.json": "68587b20e6e57cbc1f64038dd00fad1c8ce14ae97095cd764a045de729f63e8d"
+  }
+}

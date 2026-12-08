@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "assertions": 215,
+  "categories": {
+    "actual_common_leftover_source_and_full_prefix": 4,
+    "actual_growing_rules_respect_length_obstruction": 4,
+    "actual_small_exit_words_give_unit_residues": 64,
+    "all_progression_members_have_finite_prefix_no_descent": 2,
+    "common_leftover_fails_both_zero_refinements": 4,
+    "common_leftover_fails_inverse_family": 4,
+    "continuing_word_and_extreme_correction_controls": 1,
+    "fractional_affine_decoder_crosscheck": 4,
+    "full_word_selects_one_binary_source_lift": 4,
+    "independent_exact_count_of_stated_refinements": 1,
+    "independent_whole_progression_actual_guards": 4,
+    "neighboring_lifts_are_not_covered_by_this_rule": 4,
+    "no_descent_threshold_is_not_extended_below_fifteen": 1,
+    "noncontinuing_word_gives_exact_exit": 4,
+    "odd_endpoint_step_proves_unique_even_refinement": 4,
+    "offset_aware_52_return_integer_margin": 1,
+    "opposite_53_return_fixed_run_integer_margin": 1,
+    "original_source_offset_and_ceiling_boundaries": 18,
+    "post_exit_and_no_descent_integer_thresholds": 1,
+    "rule_exclusion_does_not_imply_absence_of_descent": 1,
+    "six_step_additive_small_source_bound": 6,
+    "six_step_four_bit_margin": 3,
+    "strict_integer_word_length_boundary": 6,
+    "uniform_same_set_and_original_source_descent": 4,
+    "unique_correction_with_four_bit_margin": 64,
+    "whole_actual_fixed_eighteen_run_family_expands": 1
+  },
+  "selected_long_word_families": [
+    {
+      "N": 3,
+      "h": 1,
+      "exit_word": "000100",
+      "extra_even_steps": 22,
+      "source_bits": 36
+    },
+    {
+      "N": 12,
+      "h": 52,
+      "exit_word": "100000",
+      "extra_even_steps": 39,
+      "source_bits": 376
+    },
+    {
+      "N": 13,
+      "h": 53,
+      "exit_word": "000001",
+      "extra_even_steps": 54,
+      "source_bits": 398
+    },
+    {
+      "N": 12,
+      "h": 105,
+      "exit_word": "111111",
+      "extra_even_steps": 74,
+      "source_bits": 729
+    }
+  ],
+  "common_leftover_examples": [
+    {
+      "h": 1,
+      "source": 1315316495,
+      "minimum_prefix_state": 52021795,
+      "through_time": 13
+    },
+    {
+      "h": 14,
+      "source": 2621173970859398799867996665991887,
+      "minimum_prefix_state": 2216238508925000830718299685847271,
+      "through_time": 91
+    },
+    {
+      "h": 15,
+      "source": 159189212402366473033670619728892623,
+      "minimum_prefix_state": 170348898283253011533183166536317491,
+      "through_time": 97
+    },
+    {
+      "h": 53,
+      "source": 80759147384538057908850674130446198783371508858227705845118451172901760953668381508455130419947419914959,
+      "minimum_prefix_state": 102210795908555979540889134446345970335204565898694440210228039765703791206986545346638524437745953329871,
+      "through_time": 325
+    }
+  ],
+  "canonical_suite_replayed": false,
+  "canonical_input_bindings_verified": 4
+}

@@ -1,3 +1,48 @@
+# Dependency review: source-carry continuation
+
+Date: 8 December 2026. Research snapshot:
+`dbaa9bfebbc7b42730317f28765969761b43614e`.
+Parent main: `913aeaf033f797d4ae8affca5af1586c51fec18e`.
+
+The new chapter uses only explicit frozen inputs and the reviewed new
+component. Its proofs retain the original target and distinguish complete
+source congruence from a real affine relaxation.
+
+| New conclusion | Required inputs and scope |
+|---|---|
+| Growing actual shallow-free prefix | Inherited audited Yu constant-run inequality at the canonical source clock, actual certified prefix, and elementary logarithm/power comparisons. No future guard premise. |
+| Immediate slack-one exclusion | Same moving-time recursion, exact `r=42` comparison and induction, separate actual base check. No delayed-entry exclusion follows. |
+| Arbitrary protected-prefix bounded ramp | Positive formal valuations, retained barriers and critical endpoint formula, exact rotation bounds. Full later source congruence and terminal arithmetic are not supplied. |
+| Tail deletion from cap optimization | Exact published score, even cap endpoint, integer power comparison, and explicit extra-gap cost. No source membership theorem. |
+| Normalized carry criterion | Exact source cofactor recurrence plus inherited strict-loss/rotation inequalities. The proposed carry upper bound is open. |
+| Potential obstruction | Formal ramp, compact entry carry, linear exposed tail, fixed locally bounded sublinear carry term, and small phase oscillation. It does not apply to all source-aware potentials. |
+| Inverse precision and long words | Elementary lifting/source isometry, complete terminal-odd word residue, actual selected-state distinctness. Actual future words require no later target guards. |
+| Intrinsic rank and partial coset escape | Prior shallow occupation and actual distinctness, ordered return words, zero-chain height bound, inherited Beukers–Schlickewei theorem with one extra coefficient-pair generator. The `K^2` coset count and fixed-cutoff order of limits are explicit. |
+
+The inherited Rhin estimate retains the earlier original-source access
+limitation. No deep external theorem is newly imported. Reopening the Yu
+bibliographic source and the Beukers–Schlickewei statement is not presented
+as a new proof or a new audit of the full inherited specialization.
+
+The [new component](../research_directions/source-occupation-2026-12-08/README.md)
+and [review](../research_directions/source-occupation-2026-12-08/REVIEW.md)
+record the chat provenance and independent internal checks. The report's
+four mathematical fragments are exact copies of their frozen component
+versions. All767 earlier research bindings and 188 formal-artifact hashes
+remain unchanged; the source manifest adds 29 new files. The old report's
+1,118 labels, 311 statement blocks, and 290 proof environments are preserved.
+The prior cleanup, historical receipts, and source-path relocation ledger
+are unchanged.
+
+The next necessary step is a **joint source-dependent cumulative estimate**:
+for example the proposed carry bound, a qualifying actual cap cover, or
+sufficient source arithmetic coverage within the rank/coset budget. The
+current initial restriction, formal obstruction, and necessary escape
+conditions do not establish it. Other bands/totals and universal crossing
+remain separate obligations.
+
+---
+
 # Dependency review: actual survivor constraints
 
 Date: 8 December 2026. Corrected frozen research snapshot:

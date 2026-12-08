@@ -1,0 +1,251 @@
+\subsection{Exact source cofactors and a quantitative occupation target}
+\label{carrynew:cofactor-section}
+
+Retain the source, original target, certified prefix, and horizon of
+Section~\ref{survnew:contract}. The loss test concerns its declared
+critical-total endpoint class. Failure by an exposed actual prefix does
+not assert that its actual future endpoint belongs to that class.
+Write $B_i=\sum_{h<i}3^{i-1-h}2^{S_h}$ and define
+\[
+ C_i=13\,3^i+128B_i,\qquad
+ e_i=\frac{2^L C_i}{3^{L+i+2}}.
+\]
+The positive normalized-source identity was already used for actual
+order. Its integral cofactor form identifies the additional arithmetic
+condition that a real affine relaxation omits.
+
+\begin{proposition}[Exact cofactor and normalized-carry identities]
+\label{carrynew:identity}
+For any positive valuation word, actual or formally real,
+\begin{equation}
+ \begin{aligned}
+ C_0&=13,\qquad C_{i+1}=3C_i+2^{S_i+7},\\
+ y_i&=\frac{3^{L+i+2}+C_i}{2^{S_i+7}},\qquad
+ e_i=\frac{y_i}{\Gamma_i}-2^L.
+ \end{aligned}
+ \label{carrynew:cofactor}
+\end{equation}
+Every $C_i$ is a positive odd integer; $3\nmid C_i$ for $i\ge1$.
+Actual terminal oddness is precisely
+\begin{equation}
+ v_2(3^{L+i+2}+C_i)=S_i+7.
+ \label{carrynew:oddness}
+\end{equation}
+At the final index of a word, this condition implies all its preceding
+terminal-odd conditions. Moreover
+\begin{equation}
+ e_0=\frac{13\,2^L}{3^{L+2}},\qquad
+ e_{i+1}-e_i=\frac1{3\Gamma_i}>0,\qquad
+ R_d=3(e_{q+1}-e_{p+1}).
+ \label{carrynew:telescoping}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use $B_{i+1}=3B_i+2^{S_i}$ and the exact affine formula. The recurrence
+preserves oddness, and its last term is nonzero modulo three. Set
+$M_i=3^{L+i+2}+C_i$. Then $M_{i+1}=3M_i+2^{S_i+7}$. If
+$v_2(M_{i+1})=S_{i+1}+7>S_i+7$, subtraction gives
+$v_2(M_i)=S_i+7$; backwards induction proves the terminal assertion.
+Finally normalize the cofactor recurrence by $2^L/3^{L+i+3}$ and sum.
+\end{proof}
+
+Thus integral cofactors alone do not give integral states. For $i\ge1$
+the reduced denominator of $e_i$ is exactly $3^{L+i+2}$. On a guarded
+segment, $K_i=\lfloor3e_i\rfloor$ has increments zero or one.
+For
+\[
+ \omega(\delta)=(16\,2^{-\delta}-1)_+
+ =15,7,3,1,0\quad\text{at }\delta=0,1,2,3,\ge4,
+\]
+the weighted shallow mass has the exact local expression
+\begin{equation}
+ f_i\omega(\delta_i)
+ =\bigl(48(e_{i+1}-e_i)-f_i\bigr)_+.
+ \label{carrynew:weighted-identity}
+\end{equation}
+This expresses occupation as accumulated positive normalized-carry
+growth; it does not bound that growth.
+
+\begin{theorem}[Necessary carry growth and a conditional exclusion]
+\label{carrynew:growth}
+Every feasible failure of the inherited strict loss test satisfies
+\begin{equation}
+ e_{q+1}-e_{p+1}>
+ \frac{34703m-12194703}{1800000}.
+ \label{carrynew:growth-bound}
+\end{equation}
+Consequently an independently proved source upper bound
+$e_{q+1}-e_{p+1}\le m/60$ would exclude its compatible central-band
+completions whenever $m\ge2593$. This upper bound is unproved.
+\end{theorem}
+\begin{proof}
+The retained necessary loss inequality gives
+$R_d\ge H_d/3-2H_{\rm tail}/3-C_{\rm loss}$ with
+$C_{\rm loss}<59/3$. The disjoint rotation bounds, with
+$\alpha=7159/10000$ and $\beta=36341/50000$, yield
+\[
+ R_d>\frac\alpha3d-\frac{2\beta}3(m-1-d)-\frac35-\frac{59}3
+ \ge\left(\frac\alpha4-\frac\beta6\right)(m-1)-\frac{304}{15}
+ =\frac{34703m-12194703}{600000}.
+\]
+Use~\eqref{carrynew:telescoping}. The difference from $m/60$ is
+$(4703m-12194703)/1800000$, whose numerator is $176$ at $2593$
+and increases thereafter.
+\end{proof}
+
+A separate unproved benchmark preserves the integer weighted profile:
+\begin{equation}
+ \sum_{p<i\le q}\omega(\delta_i)\le d/2+B(r),\qquad B(r)=o(m).
+ \label{carrynew:potential-target}
+\end{equation}
+It would contradict the inherited necessary weighted occupation once
+\[
+ \frac{8093}{600000}m
+ \ge B(r)+\frac{324055155}{1000000}.
+\]
+For example a bound $B(r)=Cr^c$ has the right scale; an unspecified
+linear-in-$L$ boundary does not. These are alternative sufficient targets.
+
+\subsection{Why a small initial cofactor does not bound later occupation}
+\label{carrynew:obstruction-section}
+
+Use the bounded formal ramp after $P$:
+$S_i=\min(S_{i-1}+3,U_i-1)$ until the first slack-one index $v$,
+then retain slack one through $n-1$ and set the terminal slack to zero.
+Theorem~\ref{rampnew:uniform} proves its real central-band and score-failure
+properties for $L\ge3500$, including a version that preserves any
+guarded prefix of at most $\lfloor L/6\rfloor$ additional positions.
+This formal control retains the exact starting source; its continuation
+is not asserted to satisfy~\eqref{carrynew:oddness}.
+
+\begin{lemma}[Compact entry and linear normalized-carry growth]
+\label{carrynew:compact-entry}
+For the ramp directly after $P$, $1/32<e_v<7$. For any $H$ consecutive
+slack-one visits beginning at $v$,
+\begin{equation}
+ H/12<e_{v+H}-e_v<H/6,\qquad
+ \sum_{i=v}^{v+H-1}\omega(\delta_i)=7H.
+ \label{carrynew:linear-tail}
+\end{equation}
+At least $\lfloor H/4\rfloor$ increments of
+$\lfloor3e_i\rfloor$ equal one on this interval.
+\end{lemma}
+\begin{proof}
+Every ramp valuation strictly before the hit is three. At the hit,
+$2<\Gamma_v<4$, the preceding slack is at least two, and its valuation
+is at most three. Thus $4<\Gamma_{v-1}<32/3$.
+The preceding reciprocal coefficients form a backwards geometric
+progression of ratio $3/8$, giving
+\[
+ 1/32<e_v-e_p<\frac1{3\Gamma_{v-1}}\frac1{1-3/8}<2/15.
+\]
+The guarded prefix gives $e_p<13/9+16/3=61/9$, so
+$e_v<311/45<7$. On the tail, $e_{i+1}-e_i=f_i/6\in(1/12,1/6)$.
+The floor difference exceeds $3(e_{v+H}-e_v)-1>H/4-1$;
+integer rounding proves the final assertion.
+\end{proof}
+
+These crossings are levels of the normalized rational quantity $3e_i$,
+not individual binary addition carries in $C_i$. For the exposed tail,
+$H=q-v+1>89L/96-14$, since the bounded ramp has $v-p<2L/3$.
+Thus its normalized carry grows linearly despite the fixed initial
+integral cofactor thirteen.
+
+\begin{theorem}[A limitation of sublinear carry potentials]
+\label{carrynew:potential-obstruction}
+Fix $b<7$. Let $\phi:(0,\infty)\to\mathbb R$ be locally bounded with
+$\phi(x)=o(x)$ as $x\to\infty$. Suppose
+\[
+ V_i=A_r(\delta_i,\theta_i)+\phi(e_i)+c_r,
+\]
+where $c_r$ is constant along the path and the oscillation of
+$A_r(1,\theta)$ is $o(L)$ uniformly over phases. Such potentials cannot
+satisfy $\omega(\delta_i)\le b+V_i-V_{i+1}$ on every formal bounded-ramp
+tail in the unbounded certified progression.
+\end{theorem}
+\begin{proof}
+Take $H=q-v+1=\Theta(L)$. The initial carry stays in the compact interval
+$[1/32,7]$, while $e_{v+H}=\Theta(H)$, by
+Lemma~\ref{carrynew:compact-entry}. Consequently the contribution of
+$\phi$ to the endpoint difference is $o(H)$. Both potential endpoints
+remain at slack one, so the phase-term oscillation is also $o(H)$;
+the source constant cancels. Summation of the proposed inequality instead
+requires $V_v-V_{v+H}\ge(7-b)H$, a contradiction.
+\end{proof}
+
+For any potential satisfying that local inequality, even a decreasing
+linear carry term, the same tail requires a linear endpoint charge.
+This control rules out the desired sublinear boundary on the relaxed
+path. It does not rule out potentials that use the complete growing
+source congruence to reject this path. Its future valuations are at most
+three, so the inherited individual parity-run bounds do not reject it.
+\source{research_directions/source-occupation-2026-12-08/occupation/CARRY_TELESCOPING_AND_OBSTRUCTIONS.md}
+
+\subsection{The source precision and the useful length of a repeated word}
+\label{carrynew:precision-section}
+
+\begin{proposition}[Inverse parameter precision at shallow visits]
+\label{carrynew:precision}
+For distinct ordinary parameters, $v_2(z_j-z_k)=52+v_2(j-k)$.
+A complete valuation word extending $P$, of total $S$, specifies one
+parameter class modulo $2^{S-51}$. At an actual shallow visit, its least
+inverse residue is exactly the ordinary integer $j$, and
+$S_i-51\ge(L-65)/2$.
+\end{proposition}
+\begin{proof}
+Apply $v_2(3^a-1)=2+v_2(a)$ twice to the differences of the nested
+exponents and divide by $128$. This gives the stated source isometry;
+the induced finite maps are bijections. A complete word of length $h$
+and numerator $B$ requires the source residue
+\[
+ z\equiv(2^S-B)3^{-h}\pmod{2^{S+1}},
+\]
+including terminal oddness. Since the word extends $P$, this is one
+class in its source ball modulo $2^{52}$, hence one parameter class
+modulo $2^{S-51}$. For $i\ge17$ and $\delta_i\le3$,
+\[
+ S_i\ge\lfloor(L+19)\kappa\rfloor-L-10>L/2+35/2.
+\]
+As $L$ is odd, $S_i-51\ge(L-65)/2$. For odd $L\ge163$,
+$2^{(L-65)/2}>L$: use $2^{49}>163$ and induction in steps of two.
+Since $j\le r<L$, the ordinary parameter is smaller than the modulus.
+\end{proof}
+
+Every fixed finite continuation of $P$ therefore occurs at arbitrarily
+large parameters. Such a statement does not control the moving horizon.
+At shallow precision, all inverse bits above
+$\lceil\log_2(j+1)\rceil$ must be zero. Proving that a heavy profile
+forces a nonzero such bit would be a source contradiction; that bridge
+remains unproved.
+
+\begin{proposition}[Injective long windows]
+\label{carrynew:long-windows}
+Put $k_-=\min\{k:3^k\ge16N\}$ and $k_+=L+3$. At every selected
+shallow visit $i\ge p+k_-$ assign its preceding $k_-$ valuations;
+at earlier selected visits assign its following $k_+$ valuations.
+These two tagged dictionaries have together exactly $E_3$ members.
+All assigned windows lie between $p+1$ and $n$. Guards are needed only
+through the cut; the following words use the actual continuation.
+\end{proposition}
+\begin{proof}
+Equal words of length $k$, total $w$, and numerator $B$ satisfy two
+identities $2^wy'=3^ky+B$. Subtraction shows that equal past words
+force $3^k$ to divide the endpoint difference. Equal future words force
+$2^{w+1}$ to divide the starting difference, since their endpoints are
+odd. The selected states are distinct by Corollary~\ref{ordnew:contract-order}
+and have pairwise differences smaller than $16N$. The past modulus is
+at least $16N$, and the future modulus is at least
+$2^{k_++1}=2^{L+4}>16N$, proving injectivity in each tag.
+
+Past windows start after $p$. Since $\kappa>3/2$,
+$k_-< (2L+11)/3$, so every future window ends before
+$(5L+65)/3\le17L/8-1\le n$ for $L\ge163$.
+\end{proof}
+
+For a loss failure, the dictionary count consequently exceeds
+$233093m/9000000-21603677/1000000$. At a fixed short-word total $w$,
+the dyadic divisibility still permits exponentially many starts at height
+$2^L$; it does not supply a contradiction. A short formula for the source
+does not imply a small long-factor dictionary. No source upper bound on
+these dictionaries is proved here.
+\source{research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md}

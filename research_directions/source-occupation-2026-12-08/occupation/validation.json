@@ -1,0 +1,150 @@
+{
+  "assertions": 170880,
+  "categories": {
+    "base_actual_cofactor": 346,
+    "base_actual_prefix": 2,
+    "base_shallow_windows": 14,
+    "base_terminal_oddness": 346,
+    "bounded_ramp": 9,
+    "cofactor_arithmetic": 2304,
+    "cofactor_ordered_identity": 2304,
+    "compact_entry_carry": 9,
+    "complete_source_cylinders": 4992,
+    "equal_word_divisibility": 1533,
+    "independent_real_affine_replay": 1047,
+    "inverse_source_lifting": 1025,
+    "linear_tail_growth": 18,
+    "linear_tail_length": 4,
+    "long_window_fitting": 2586,
+    "modular_source": 80,
+    "normalized_carry_levels": 18,
+    "positive_word_cylinders": 9216,
+    "ramp_entry": 18,
+    "ramp_guards": 90610,
+    "source_isometry_pairs": 8128,
+    "source_isometry_permutations": 518,
+    "source_precision_height": 432,
+    "tail_weight": 9,
+    "threshold_constants": 7,
+    "weighted_carry_identity": 45305
+  },
+  "details": {
+    "base_actual": {
+      "L": 163,
+      "first_failed_barrier": 216,
+      "past_window_length": 106,
+      "r": 4,
+      "scope": "no full guarded survivor asserted",
+      "selected_before_failure": [
+        209,
+        210,
+        211,
+        213,
+        214,
+        215
+      ]
+    },
+    "inverted_suffix_words": 128,
+    "positive_words": 511,
+    "ramp_controls": [
+      {
+        "L": 163,
+        "all_exposed_weight": 1418,
+        "cut": 263,
+        "entry": 62,
+        "normalized_level_crossings": 73,
+        "scope": "formal algebra control; not a nonbase actual source trajectory",
+        "tail_visits": 202
+      },
+      {
+        "L": 164,
+        "all_exposed_weight": 1431,
+        "cut": 265,
+        "entry": 62,
+        "normalized_level_crossings": 73,
+        "scope": "formal algebra control; not a nonbase actual source trajectory",
+        "tail_visits": 204
+      },
+      {
+        "L": 165,
+        "all_exposed_weight": 1436,
+        "cut": 266,
+        "entry": 62,
+        "normalized_level_crossings": 74,
+        "scope": "formal algebra control; not a nonbase actual source trajectory",
+        "tail_visits": 205
+      },
+      {
+        "L": 512,
+        "all_exposed_weight": 4308,
+        "cut": 820,
+        "entry": 206,
+        "normalized_level_crossings": 222,
+        "scope": "formal algebra control; not a nonbase actual source trajectory",
+        "tail_visits": 615
+      },
+      {
+        "L": 1024,
+        "all_exposed_weight": 8537,
+        "cut": 1636,
+        "entry": 418,
+        "normalized_level_crossings": 440,
+        "scope": "formal algebra control; not a nonbase actual source trajectory",
+        "tail_visits": 1219
+      },
+      {
+        "L": 3500,
+        "all_exposed_weight": 28990,
+        "cut": 5581,
+        "entry": 1441,
+        "normalized_level_crossings": 1494,
+        "scope": "formal algebra control; not a nonbase actual source trajectory",
+        "tail_visits": 4141
+      },
+      {
+        "L": 3501,
+        "all_exposed_weight": 28998,
+        "cut": 5583,
+        "entry": 1442,
+        "normalized_level_crossings": 1494,
+        "scope": "formal algebra control; not a nonbase actual source trajectory",
+        "tail_visits": 4142
+      },
+      {
+        "L": 4096,
+        "all_exposed_weight": 33919,
+        "cut": 6532,
+        "entry": 1688,
+        "normalized_level_crossings": 1747,
+        "scope": "formal algebra control; not a nonbase actual source trajectory",
+        "tail_visits": 4845
+      },
+      {
+        "L": 8192,
+        "all_exposed_weight": 67764,
+        "cut": 13060,
+        "entry": 3381,
+        "normalized_level_crossings": 3491,
+        "scope": "formal algebra control; not a nonbase actual source trajectory",
+        "tail_visits": 9680
+      }
+    ]
+  },
+  "limitations": [
+    "No nonbase full actual trajectory was materialized.",
+    "Finite checks do not prove the proposed occupation upper bounds.",
+    "No imported approximation theorem, Lean proof, or historical suite was replayed."
+  ],
+  "sha256": {
+    "research_directions/source-contract-tests-2026-12-08/FINITE_DECODER_OBSTRUCTION.md": "3d2ec0ef0b51339dbccb07aa23e93a9acb515deaab84e940f31dfa5c34b52ff1",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md": "44e5658f378c8eed6ea039b72a26a7947a870509498b846f77f00b9f8d8d719b",
+    "research_directions/source-occupation-2026-12-08/cover/DELAYED_BOUNDED_RAMP.md": "5271a0cb31e251fb700806e85e46f931403468941e9a20ae73c714b5ef0eacf6",
+    "research_directions/source-occupation-2026-12-08/occupation/CARRY_TELESCOPING_AND_OBSTRUCTIONS.md": "5566d86ae5ecb6670b0b4791df84f8dcebbcfc783376a36645325209e7d6c564",
+    "research_directions/source-occupation-2026-12-08/occupation/CHAT_PROVENANCE.md": "5324c86f2c8a4c084cbe7af7066bc36d2a3793403cfa9e83ad6547f79a03490f",
+    "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": "47c1dcefa6275e8bd708de46a1fc7511ff2f2c53a8fbbe98b5bb8d4376e25284",
+    "research_directions/source-occupation-2026-12-08/occupation/report_fragment.tex": "f99a607b3caf1287be5b67be377b448822acbbea8ecca62b1726c4168fe9c455",
+    "research_directions/source-occupation-2026-12-08/occupation/verify_occupation.py": "c3454f6086fc060e7ac18ad8f3e86fb93ae706b4b5fc968cd542c2bf15b4642e",
+    "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md": "611ef5b599a44803f3626a38abd865f6bf0c6e7862b1b46b8701cf7e253e8fc6"
+  },
+  "status": "passed"
+}

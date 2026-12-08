@@ -1,3 +1,73 @@
+# Review: source carry, delayed entry, and multiplicative coverage
+
+Date: 8 December 2026. Branch: `research/source-occupation-2026-12-08`.
+Parent main: `913aeaf033f797d4ae8affca5af1586c51fec18e`.
+Research snapshot: `dbaa9bfebbc7b42730317f28765969761b43614e`.
+Current report: **380 pages**.
+
+This edition integrates the parallel source-time, bounded-ramp, occupation,
+and rank/coset proofs. The new technical chapter is Section 5, pp. 51–63.
+The title/abstract, introduction, reassessment, evidence, reading guide, and
+continuation checkpoint state the actual early restriction and the missing
+cumulative source estimate explicitly.
+
+## Mathematical and dependency review
+
+The [component review](../research_directions/source-occupation-2026-12-08/REVIEW.md)
+records independent internal assistant checks of each contribution. Source
+clocks, strict integer rounding, arbitrary protected-prefix feasibility,
+real versus actual endpoint status, complete terminal oddness, potential
+boundary scale, source inverse precision, and coefficient/group rank were
+reviewed explicitly. The same source, original target, horizon, feasibility,
+critical total, and no-suffix band are retained.
+
+The arithmetic source coverage statement must be a lower bound, equivalently
+an escape upper bound. The new carry upper bound remains unproved. The large
+initial certificate is `o(m)`. The bounded ramp is formal after its protected
+prefix. Its encoded shortcut word is distinguished from the parity of real
+nonintegral states. No uniform critical-band exclusion or global crossing is
+claimed. These are internal reviews, not external peer review or Lean proofs.
+
+## Preservation and verification
+
+The four new suites pass **224,740 exact assertions**. The current report
+preserves all 767 previous frozen sources and adds 29 component files, for
+796 hashes and 312 cited paths. All 1,118 earlier labels, 311 statement blocks,
+and 290 proof environments are preserved unchanged. The 188 historical
+formal-artifact hashes and 464 recorded declarations retain their earlier
+scope. The prior 367-page edition's metadata is archived byte for byte.
+
+The previous cleanup is intact: 150 historical files, 1,058,211 bytes, exact
+relocation mappings, and preserved receipt bindings. No historical suite or
+Lean replay is claimed. Repository source links are pinned to the research
+snapshot and checked in the actual compiled PDF, including the five mapped
+historical logical paths.
+
+## Final visual review
+
+Reviewers directly inspected final PNG renders corresponding to PDF SHA-256
+`2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818`:
+
+| Reviewer | Pages actually viewed | Result |
+|---|---|---|
+| Source-arithmetic agent | 51–54 | Contract, clocks, growing window, exact integer count, immediate-profile exclusion, and late-time limitation pass. |
+| Cover agent | 55–57 | Ramp, both endpoint edges, full score accounting, auxiliary feasibility, and encoded formal run scope pass. |
+| Occupation agent | 58–60 | Cofactor display, telescoping indices, strict margin, potential class, inverse bits, and long-window proofs pass. |
+| Root | 1,2,9,10,28,61–63,258,259,263,264,299,300 | Title, abstract, contents, introduction, rank/coset proofs, reassessment, current contract, and evidence pass. |
+
+All 13 new chapter pages and 24 pages in total were viewed. No clipping,
+missing glyphs, overlaps, or transcription issues were found. The sole
+compiler warning is the inherited underfull paragraph in
+`interrupted_envelopes.tex`, now on page 28; it is readable within margins.
+The complete 380-page document was not visually reinspected.
+
+The [validation record](report_validation.json) binds the build, compiled
+sources, exact preservation checks, source URLs, final renders, and review
+scope. Local build logs and one-round audit scripts are intermediates, not
+new historical evidence.
+
+---
+
 # Review: actual survivor constraints and the missing source cover
 
 Date: 8 December 2026. Corrected research milestone:

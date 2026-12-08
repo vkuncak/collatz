@@ -31,6 +31,49 @@ from proving that the gap outcome never occurs.  Likewise, an exact
 description of the basin of one does not establish that the basin
 contains every positive integer.
 
+\subsection{This continuation: source carry and delayed entry}
+\label{intro:source-occupation}
+
+Section~\ref{occnew:section} pursues the source implication left open
+by the endpoint theorems. It proves a growing initial stretch of the
+actual trajectory with no shallow visits, using the inherited
+source-sensitive run estimate. An integer certificate gives at least
+$243{,}437{,}817{,}695{,}702$ further odd steps after the certified prefix
+at the first nonbase parameter. Its asymptotic size is only
+$\Theta(r/\log r)$ against a horizon of size $\Theta(3^r)$, so it
+does not contradict the required later occupation.
+
+The parallel cover analysis explains the limitation constructively.
+A formal path can preserve an initial prefix and enter the real
+central band later using valuations at most three. This path obeys
+the individual run envelopes and defeats the published cap score;
+its complete source congruence is not asserted. Ruling out a large
+immediate jump therefore does not settle delayed entry.
+
+The cofactor analysis supplies a direct next target. The source
+identity has normalized positive carry $e_i$ with
+$e_{i+1}-e_i=1/(3\Gamma_i)$. An actual feasible failure of the strict
+loss test necessarily has
+\[
+ e_{q+1}-e_{p+1}>\frac{34703m-12194703}{1800000}.
+\]
+Consequently a source upper bound $e_{q+1}-e_{p+1}\le m/60$ would
+exclude the retained central band for $m\ge2593$. This upper bound
+is unproved. The formal ramp also rules out bounded phase terms plus
+sublinear functions of the normalized carry as a sufficient potential
+on the relaxed transitions. A successful estimate must use further
+source information, such as the growing terminal-odd congruence.
+
+The arithmetic route is more flexible as well: intrinsic multiplicative
+rank replaces the full prime-support size, and a finite inequality
+allows partial coverage by arbitrary cosets. For the single shift
+$y+1$, a source theorem covering more than seven eighths of selected
+visits within the stated rank budget would contradict the escape
+bound. Such a coverage theorem remains open. These results narrow
+the missing quantitative source estimate; they do not prove the
+unrestricted central-band exclusion or the Collatz conjecture.
+\source{research_directions/source-occupation-2026-12-08/README.md}
+
 \subsection{Endpoint exclusions and the actual-source gap}
 \label{intro:current-result}
 
@@ -221,8 +264,10 @@ thresholds. Section~\ref{grow:section} gives the initial-pair foundation;
 Section~\ref{envnew:section} treats arbitrary caps, interruptions, and
 the stronger occupation and return-span restrictions.
 Section~\ref{survnew:section} adds cover diagnostics, actual order,
-and necessary prime escape. Their final subsections state the
-still-open source implication.
+and necessary prime escape. Section~\ref{occnew:section} develops
+the growing actual entry restriction, bounded formal ramps, exact
+carry target, and rank/coset extensions. Their final subsections
+state the still-open source implication.
 Section~\ref{reassess:section} then explains how this changes the earlier
 assessment and gives the revised remaining-proof plan. Readers wanting
 the underlying parity arithmetic first can start with

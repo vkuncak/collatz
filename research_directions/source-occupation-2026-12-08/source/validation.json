@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "assertions": 49006,
+  "categories": {
+    "certified_prefix_metadata": 1,
+    "ln_two_integer_envelope_certificate": 1,
+    "ln_fifty_four_certificate": 1,
+    "integer_window_power_certificates": 1,
+    "fixed_horizon_total_certificate": 1,
+    "complete_odd_source_cylinder": 1023,
+    "initial_halving_clock": 1023,
+    "odd_checkpoint_clock": 5120,
+    "exact_word_valuation": 5120,
+    "terminal_oddness": 5120,
+    "run_start_clock": 5120,
+    "yu_left_side_clock": 5120,
+    "yu_right_side_clock": 5120,
+    "completed_valuation_clock": 5120,
+    "even_run_interior": 4097,
+    "logarithmic_window_majorant": 256,
+    "refined_window_floor_separation": 256,
+    "refined_window_power_certificate": 256,
+    "nested_window_bounds": 256,
+    "all_integer_window_certificate": 256,
+    "integer_window_exponent_budget": 256,
+    "parameter_bit_length_identity": 256,
+    "integer_envelope_logarithm": 1036,
+    "integer_envelope_strict_rounding": 1036,
+    "integer_envelope_growth": 1036,
+    "first_nonbase_window_count": 1,
+    "first_nonbase_last_certified_index": 1,
+    "first_nonbase_next_unexcluded_index": 1,
+    "fixed_horizon_barrier_total": 862,
+    "barrier_rational_lower_bound": 30,
+    "shallow_threshold_separation": 18,
+    "early_window_inside_horizon": 6,
+    "base_source_integrality": 1,
+    "base_source_oddness": 1,
+    "actual_base_certified_prefix": 1,
+    "actual_base_next_valuation": 1,
+    "base_immediate_slack_one_requirement": 1,
+    "base_immediate_slack_one_exclusion": 1,
+    "base_immediate_entry_clock": 1,
+    "r42_exclusion_margin": 1,
+    "exponential_linear_propagation": 215,
+    "late_redundancy_threshold": 61,
+    "bounded_valuation_scalar_admissibility": 915
+  },
+  "sha256": {
+    "research_directions/source-occupation-2026-12-08/source/CHAT_PROVENANCE.md": "ac27287aa2e0c34016b3bd318d531bfaaa20867bd9f2e4861701be8ea1bb4b3d",
+    "research_directions/source-occupation-2026-12-08/source/SOURCE_TIME_AND_SHALLOW_ENTRY.md": "ff2943015985104462d05304154d0ffaaf43d6e622f1cdc0a770ef1d1b937667",
+    "research_directions/source-occupation-2026-12-08/source/report_fragment.tex": "8b9a4617022d9ed7f8f80dd8857c27c23a67c62c809c4e52d1f43515c905db43",
+    "research_directions/source-occupation-2026-12-08/source/verify_source_entry.py": "297e85561c1e27bc8f381eac3a020abc7443792ae9e5f1c0e0044a200783c1a8",
+    "research_directions/structured-parity-approximation/paper173/effective_runs/EFFECTIVE_RUNS.md": "e8bda0396ca2a789539cf39be69be6c91c4a333511c56666280ddfac7a4f05e8",
+    "research_directions/source-contract-tests-2026-12-08/FINITE_DECODER_OBSTRUCTION.md": "3d2ec0ef0b51339dbccb07aa23e93a9acb515deaab84e940f31dfa5c34b52ff1",
+    "research_directions/source-cover-continuation-2026-12-08/cover/CANONICAL_CAP_COVERS.md": "6ec5a852e16e9fda5e66c9fd3dba255aeb8e906a56434ba12fb428fc59251e18"
+  },
+  "controls": {
+    "positive_word_cylinders": 1023,
+    "finite_parameter_cases": 256,
+    "integer_envelope_steps": 1036,
+    "representative_window_controls": [
+      {
+        "r": 4,
+        "refined_H": 0,
+        "integer_h": 0,
+        "envelope_steps_below_A": 0
+      },
+      {
+        "r": 42,
+        "refined_H": 1,
+        "integer_h": 0,
+        "envelope_steps_below_A": 1
+      },
+      {
+        "r": 64,
+        "refined_H": 1,
+        "integer_h": 1,
+        "envelope_steps_below_A": 1
+      },
+      {
+        "r": 128,
+        "refined_H": 3,
+        "integer_h": 2,
+        "envelope_steps_below_A": 3
+      },
+      {
+        "r": 256,
+        "refined_H": 6,
+        "integer_h": 5,
+        "envelope_steps_below_A": 6
+      },
+      {
+        "r": 512,
+        "refined_H": 12,
+        "integer_h": 11,
+        "envelope_steps_below_A": 12
+      },
+      {
+        "r": 1024,
+        "refined_H": 24,
+        "integer_h": 22,
+        "envelope_steps_below_A": 24
+      },
+      {
+        "r": 2048,
+        "refined_H": 48,
+        "integer_h": 45,
+        "envelope_steps_below_A": 49
+      }
+    ],
+    "first_nonbase_r": 18014398509481988,
+    "first_nonbase_integer_window": 243437817695702,
+    "base_next_valuation": 2,
+    "base_formal_slack_one_requirement": 66
+  },
+  "external_input": {
+    "inherited": "Audited Yu consequence, EFFECTIVE_RUNS.md equation (4).",
+    "new_deep_input": false,
+    "verified_by_finite_controls": false
+  },
+  "scope": [
+    "Exact finite arithmetic and clock checks; the note proves uniform claims.",
+    "Arbitrary source cylinders test clocks only, not the source-specific Yu inequality.",
+    "No nonbase full trajectory was generated or replayed.",
+    "No amortized occupation bound, cap cover, or central-band exclusion is proved."
+  ]
+}

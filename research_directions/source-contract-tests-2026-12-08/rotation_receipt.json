@@ -1,0 +1,406 @@
+{
+  "scope": "Exact finite phase-premise and algebra verification for the written uniform rotation and conditional occupation proofs; no actual uniform crossing, occupation upper bound, or Lean replay.",
+  "constants": {
+    "alpha": "7159/10000",
+    "beta": "36341/50000",
+    "phase_error": "3/5",
+    "three_slack_margin": "1397/4800000",
+    "three_slack_constant": "387199/22500",
+    "four_slack_margin": "180677/9600000",
+    "four_slack_constant": "66073559/3200000",
+    "four_slack_sufficient_minimum_m": 1098,
+    "occupation_slope": "180677/9000000",
+    "occupation_constant_subtracted": "66073559/3000000"
+  },
+  "remainder_extrema": {
+    "lower_error": "2166454034603/3822059520000",
+    "lower_length": 21,
+    "upper_error": "442602841669/765275040000",
+    "upper_length": 20
+  },
+  "phase_breakpoint_values_checked": 1431,
+  "phase_extrema": [
+    {
+      "length": 0,
+      "infimum": "0/1",
+      "supremum": "0/1",
+      "minimum_breakpoint_index_before_left_limit": null,
+      "maximum_breakpoint_index": null
+    },
+    {
+      "length": 1,
+      "infimum": "1/2",
+      "supremum": "1/1",
+      "minimum_breakpoint_index_before_left_limit": 0,
+      "maximum_breakpoint_index": 0
+    },
+    {
+      "length": 2,
+      "infimum": "7/6",
+      "supremum": "7/4",
+      "minimum_breakpoint_index_before_left_limit": 0,
+      "maximum_breakpoint_index": 1
+    },
+    {
+      "length": 3,
+      "infimum": "29/16",
+      "supremum": "23/9",
+      "minimum_breakpoint_index_before_left_limit": 2,
+      "maximum_breakpoint_index": 0
+    },
+    {
+      "length": 4,
+      "infimum": "119/48",
+      "supremum": "119/36",
+      "minimum_breakpoint_index_before_left_limit": 2,
+      "maximum_breakpoint_index": 1
+    },
+    {
+      "length": 5,
+      "infimum": "421/128",
+      "supremum": "319/81",
+      "minimum_breakpoint_index_before_left_limit": 4,
+      "maximum_breakpoint_index": 0
+    },
+    {
+      "length": 6,
+      "infimum": "1519/384",
+      "supremum": "1213/256",
+      "minimum_breakpoint_index_before_left_limit": 4,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 7,
+      "infimum": "6805/1458",
+      "supremum": "5581/1024",
+      "minimum_breakpoint_index_before_left_limit": 0,
+      "maximum_breakpoint_index": 6
+    },
+    {
+      "length": 8,
+      "infimum": "20519/3888",
+      "supremum": "14501/2304",
+      "minimum_breakpoint_index_before_left_limit": 2,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 9,
+      "infimum": "69749/11664",
+      "supremum": "64565/9216",
+      "minimum_breakpoint_index_before_left_limit": 2,
+      "maximum_breakpoint_index": 6
+    },
+    {
+      "length": 10,
+      "infimum": "210079/31104",
+      "supremum": "159181/20736",
+      "minimum_breakpoint_index_before_left_limit": 4,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 11,
+      "infimum": "695773/93312",
+      "supremum": "695773/82944",
+      "minimum_breakpoint_index_before_left_limit": 4,
+      "maximum_breakpoint_index": 6
+    },
+    {
+      "length": 12,
+      "infimum": "2960239/354294",
+      "supremum": "2349463/262144",
+      "minimum_breakpoint_index_before_left_limit": 0,
+      "maximum_breakpoint_index": 11
+    },
+    {
+      "length": 13,
+      "infimum": "8434949/944784",
+      "supremum": "5805215/589824",
+      "minimum_breakpoint_index_before_left_limit": 2,
+      "maximum_breakpoint_index": 10
+    },
+    {
+      "length": 14,
+      "infimum": "30312167/3145728",
+      "supremum": "22515791/2125764",
+      "minimum_breakpoint_index_before_left_limit": 12,
+      "maximum_breakpoint_index": 1
+    },
+    {
+      "length": 15,
+      "infimum": "86400301/8388608",
+      "supremum": "54413335/4782969",
+      "minimum_breakpoint_index_before_left_limit": 14,
+      "maximum_breakpoint_index": 0
+    },
+    {
+      "length": 16,
+      "infimum": "275978119/25165824",
+      "supremum": "232002247/19131876",
+      "minimum_breakpoint_index_before_left_limit": 14,
+      "maximum_breakpoint_index": 1
+    },
+    {
+      "length": 17,
+      "infimum": "791644757/67108864",
+      "supremum": "548440271/43046721",
+      "minimum_breakpoint_index_before_left_limit": 16,
+      "maximum_breakpoint_index": 0
+    },
+    {
+      "length": 18,
+      "infimum": "3168317207/254803968",
+      "supremum": "1847562989/136048896",
+      "minimum_breakpoint_index_before_left_limit": 12,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 19,
+      "infimum": "10041822533/764411904",
+      "supremum": "7777672445/544195584",
+      "minimum_breakpoint_index_before_left_limit": 12,
+      "maximum_breakpoint_index": 6
+    },
+    {
+      "length": 20,
+      "infimum": "28058481079/2038431744",
+      "supremum": "18507115093/1224440064",
+      "minimum_breakpoint_index_before_left_limit": 14,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 21,
+      "infimum": "88470410533/6115295232",
+      "supremum": "77515244773/4897760256",
+      "minimum_breakpoint_index_before_left_limit": 14,
+      "maximum_breakpoint_index": 6
+    },
+    {
+      "length": 22,
+      "infimum": "248875339439/16307453952",
+      "supremum": "181596421373/11019960576",
+      "minimum_breakpoint_index_before_left_limit": 16,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 23,
+      "infimum": "780985756685/48922361856",
+      "supremum": "757766745101/44079842304",
+      "minimum_breakpoint_index_before_left_limit": 16,
+      "maximum_breakpoint_index": 6
+    },
+    {
+      "length": 24,
+      "infimum": "3125210159231/185752092672",
+      "supremum": "2480396223527/139314069504",
+      "minimum_breakpoint_index_before_left_limit": 12,
+      "maximum_breakpoint_index": 11
+    },
+    {
+      "length": 25,
+      "infimum": "8626392133813/495338913792",
+      "supremum": "5850105687727/313456656384",
+      "minimum_breakpoint_index_before_left_limit": 14,
+      "maximum_breakpoint_index": 10
+    },
+    {
+      "length": 26,
+      "infimum": "26978688029215/1486016741376",
+      "supremum": "24247711360351/1253826625536",
+      "minimum_breakpoint_index_before_left_limit": 14,
+      "maximum_breakpoint_index": 11
+    },
+    {
+      "length": 27,
+      "infimum": "83135087343197/4398046511104",
+      "supremum": "51037288549031/2541865828329",
+      "minimum_breakpoint_index_before_left_limit": 26,
+      "maximum_breakpoint_index": 0
+    },
+    {
+      "length": 28,
+      "infimum": "258201355051799/13194139533312",
+      "supremum": "211774751681111/10167463313316",
+      "minimum_breakpoint_index_before_left_limit": 26,
+      "maximum_breakpoint_index": 1
+    },
+    {
+      "length": 29,
+      "infimum": "718459881140485/35184372088832",
+      "supremum": "490121922519007/22876792454961",
+      "minimum_breakpoint_index_before_left_limit": 28,
+      "maximum_breakpoint_index": 0
+    },
+    {
+      "length": 30,
+      "infimum": "2807967932760487/133590662774784",
+      "supremum": "1612549894197277/72301961339136",
+      "minimum_breakpoint_index_before_left_limit": 24,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 31,
+      "infimum": "8705378774992117/400771988324352",
+      "supremum": "6656090708883757/289207845356544",
+      "minimum_breakpoint_index_before_left_limit": 24,
+      "maximum_breakpoint_index": 6
+    },
+    {
+      "length": 32,
+      "infimum": "23904981386746439/1068725302198272",
+      "supremum": "15498111466262789/650717652052224",
+      "minimum_breakpoint_index_before_left_limit": 26,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 33,
+      "infimum": "73966743973924565/3206175906594816",
+      "supremum": "63845466053902997/2602870608208896",
+      "minimum_breakpoint_index_before_left_limit": 26,
+      "maximum_breakpoint_index": 6
+    },
+    {
+      "length": 34,
+      "infimum": "204210992415934399/8549802417586176",
+      "supremum": "147364302544263469/5856458868470016",
+      "minimum_breakpoint_index_before_left_limit": 28,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 35,
+      "infimum": "630647375757285181/25649407252758528",
+      "supremum": "606134391876720445/23425835473880064",
+      "minimum_breakpoint_index_before_left_limit": 28,
+      "maximum_breakpoint_index": 6
+    },
+    {
+      "length": 36,
+      "infimum": "2474569112605881487/97387593162817536",
+      "supremum": "1963999721309783479/74037208411275264",
+      "minimum_breakpoint_index_before_left_limit": 24,
+      "maximum_breakpoint_index": 11
+    },
+    {
+      "length": 37,
+      "infimum": "6756918198540874085/259700248434180096",
+      "supremum": "4558629975607011263/166583718925369344",
+      "minimum_breakpoint_index_before_left_limit": 26,
+      "maximum_breakpoint_index": 10
+    },
+    {
+      "length": 38,
+      "infimum": "20847215347926045743/779100745302540288",
+      "supremum": "18684803808319042415/666334875701477376",
+      "minimum_breakpoint_index_before_left_limit": 26,
+      "maximum_breakpoint_index": 11
+    },
+    {
+      "length": 39,
+      "infimum": "57207332929563974221/2077601987473440768",
+      "supremum": "43045282413525083575/1499253470328324096",
+      "minimum_breakpoint_index_before_left_limit": 28,
+      "maximum_breakpoint_index": 10
+    },
+    {
+      "length": 40,
+      "infimum": "176233684807119310567/6232805962420322304",
+      "supremum": "158934392490263283943/5403406870691968356",
+      "minimum_breakpoint_index_before_left_limit": 28,
+      "maximum_breakpoint_index": 1
+    },
+    {
+      "length": 41,
+      "infimum": "537924426458212707509/18446744073709551616",
+      "supremum": "364625035073295549935/12157665459056928801",
+      "minimum_breakpoint_index_before_left_limit": 40,
+      "maximum_breakpoint_index": 0
+    },
+    {
+      "length": 42,
+      "infimum": "2081670850511861869367/70039981404865953792",
+      "supremum": "1187632649925869075021/38424226636031774976",
+      "minimum_breakpoint_index_before_left_limit": 36,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 43,
+      "infimum": "6392586504125262021029/210119944214597861376",
+      "supremum": "4859949588834988659293/153696906544127099904",
+      "minimum_breakpoint_index_before_left_limit": 36,
+      "maximum_breakpoint_index": 6
+    },
+    {
+      "length": 44,
+      "infimum": "17419299728015481469399/560319851238927630336",
+      "supremum": "11205202683396689120437/345818039724285974784",
+      "minimum_breakpoint_index_before_left_limit": 38,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 45,
+      "infimum": "53438490804763855711621/1680959553716782891008",
+      "supremum": "45805581635770367714629/1383272158897143899136",
+      "minimum_breakpoint_index_before_left_limit": 38,
+      "maximum_breakpoint_index": 6
+    },
+    {
+      "length": 46,
+      "infimum": "146247794139409130385359/4482558809911421042688",
+      "supremum": "104978894823081141645917/3112362357518573773056",
+      "minimum_breakpoint_index_before_left_limit": 40,
+      "maximum_breakpoint_index": 5
+    },
+    {
+      "length": 47,
+      "infimum": "448188115383966681583469/13447676429734263128064",
+      "supremum": "338938615913974925793047/9836602018824134393856",
+      "minimum_breakpoint_index_before_left_limit": 40,
+      "maximum_breakpoint_index": 10
+    },
+    {
+      "length": 48,
+      "infimum": "1741702884006865774006175/51059146444147280314368",
+      "supremum": "1382343278014857206459975/39346408075296537575424",
+      "minimum_breakpoint_index_before_left_limit": 36,
+      "maximum_breakpoint_index": 11
+    },
+    {
+      "length": 49,
+      "infimum": "4729918906229792155805461/136157723851059414171648",
+      "supremum": "3182673804746124398120911/88529418169417209544704",
+      "minimum_breakpoint_index_before_left_limit": 38,
+      "maximum_breakpoint_index": 10
+    },
+    {
+      "length": 50,
+      "infimum": "14491988173593033761092927/408473171553178242514944",
+      "supremum": "12969994548215115122073727/354117672677668838178816",
+      "minimum_breakpoint_index_before_left_limit": 38,
+      "maximum_breakpoint_index": 11
+    },
+    {
+      "length": 51,
+      "infimum": "39514446554452659953574269/1089261790808475313373184",
+      "supremum": "28522741258079551066295879/765023370224882524618752",
+      "minimum_breakpoint_index_before_left_limit": 40,
+      "maximum_breakpoint_index": 46
+    },
+    {
+      "length": 52,
+      "infimum": "125930048383416579369526391/3403368237946560420836736",
+      "supremum": "116244658995393762031494263/3060093480899530098475008",
+      "minimum_breakpoint_index_before_left_limit": 4,
+      "maximum_breakpoint_index": 47
+    },
+    {
+      "length": 53,
+      "infimum": "490305847099575626139472877/12922163778453346597864482",
+      "supremum": "372554980464678748028054885/9671406556917033397649408",
+      "minimum_breakpoint_index_before_left_limit": 0,
+      "maximum_breakpoint_index": 52
+    }
+  ],
+  "source_sha256": {
+    "verify_rotation.py": "bb77e0d95ad6f185ed8a4ffe6955ce27ae08dfec60c5132f07d147a4d3dac6ec",
+    "AGGREGATE_LOSS_CALIBRATION.md": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55"
+  }
+}

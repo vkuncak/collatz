@@ -1,0 +1,85 @@
+{
+  "baseline_commit": "abc7ae71ba8f1faf64fef0bebf50321d7aca5ab6",
+  "branch": "research/source-contract-tests-2026-12-08",
+  "finite_controls": {
+    "contract_exact_assertions": 10139,
+    "decoder_exact_assertions": 66371,
+    "rotation_exact_breakpoints": 1431,
+    "rotation_lengths_including_empty": 54
+  },
+  "frozen_integrity": {
+    "cited_paths": 270,
+    "historical_formal_artifacts": 188,
+    "historical_formal_receipts": 11,
+    "recorded_lean_declarations": 464,
+    "research_sources": 694
+  },
+  "receipt_hash_bindings": "All current proof, driver, and helper hashes match their receipts.",
+  "relative_links_checked": 43,
+  "runs": [
+    {
+      "command": [
+        "python",
+        "research_directions/source-contract-tests-2026-12-08/verify_rotation.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Verified 1,431 exact phase breakpoints, all 53 remainder bounds, occupation constants, and threshold m=1098; wrote rotation_receipt.json."
+    },
+    {
+      "command": [
+        "python",
+        "research_directions/source-contract-tests-2026-12-08/verify_contract.py",
+        "--output",
+        "research_directions/source-contract-tests-2026-12-08/contract_receipt.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"total_checks\": 10139,\n  \"output\": \"research_directions/source-contract-tests-2026-12-08/contract_receipt.json\",\n  \"first_formal_loss_cut\": 263\n}"
+    },
+    {
+      "command": [
+        "python",
+        "research_directions/source-contract-tests-2026-12-08/verify_decoder.py",
+        "--output",
+        "research_directions/source-contract-tests-2026-12-08/decoder_receipt.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"passed\", \"assertions\": 66371, \"output\": \"research_directions/source-contract-tests-2026-12-08/decoder_receipt.json\", \"terminal_counts\": {\"full_decoder_instances\": 1792, \"terminal_passes\": 248, \"terminal_rejections\": 712, \"local_rejections\": 832}}"
+    },
+    {
+      "command": [
+        "python",
+        "research_report/check_sources.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Research snapshot: 0ede7e569eb9c770328d489a591763283997d1a2\nVerified 694 source hashes, including 270 cited paths.\nVerified 188 recorded formal artifact hashes in 11 receipts.\nRecorded audited Lean declarations: 464.\nIntegrity check only; no new Python research-test or Lean replay claim."
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    }
+  ],
+  "scope": "New ordinary mathematical proofs and exact finite controls; internal assistant review. No uniform crossing or occupation upper bound. No historical Python-suite or Lean replay. Report edition unchanged.",
+  "source_sha256": {
+    "CONTINUATION.md": "8302eda2334d3b59613c17c715996e48c2a9ebbb174f2a3dff877f3c60b95376",
+    "README.md": "9ac378199332adb8dbe941a3acb0e7ae08fe36a2ab074f8264bac34f38e428b5",
+    "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55",
+    "research_directions/source-contract-tests-2026-12-08/AGGREGATE_REVIEW.md": "81f170af3b89ee1cf1fbb9f2a8e3784d0a4036fef4bc29190b8b4b38e2d48e15",
+    "research_directions/source-contract-tests-2026-12-08/DECODER_REVIEW.md": "d3db1ebe164140d1ea19117383f8df80b110d549427d7e307c12dfc10592690a",
+    "research_directions/source-contract-tests-2026-12-08/FINITE_DECODER_OBSTRUCTION.md": "3d2ec0ef0b51339dbccb07aa23e93a9acb515deaab84e940f31dfa5c34b52ff1",
+    "research_directions/source-contract-tests-2026-12-08/README.md": "b252beca8c0748c3a9a98e10bafaccd81b45d2ebd72635c1344b40acf349f539",
+    "research_directions/source-contract-tests-2026-12-08/REVIEW.md": "636f527823ebae275f00b95eb94885cd90a135c1bfa937ed2e9df706ba470f81",
+    "research_directions/source-contract-tests-2026-12-08/contract_receipt.json": "9aa6c78db85ac4645660c0f88bc22550c1d3884ef801555524eb5a950f6acb83",
+    "research_directions/source-contract-tests-2026-12-08/decoder_receipt.json": "659d2ff8f625245046b0fffd63effad33e666f2182052a14f09eeb5cc4b6ab56",
+    "research_directions/source-contract-tests-2026-12-08/rotation_receipt.json": "8c23630a051ba2061cd2e04af5b1487f3a9620e9780d772d5667c217da3f2bc4",
+    "research_directions/source-contract-tests-2026-12-08/verify_contract.py": "42fab7b10f7d7fe426243fdcfbb223a29f3c1cbc5a0dcaf3f0299673f74936d1",
+    "research_directions/source-contract-tests-2026-12-08/verify_decoder.py": "b66213254fe620a03a9ec800796ab971d5b2d1d73d984a4af53b06faed81e336",
+    "research_directions/source-contract-tests-2026-12-08/verify_rotation.py": "bb77e0d95ad6f185ed8a4ffe6955ce27ae08dfec60c5132f07d147a4d3dac6ec"
+  },
+  "status": "passed",
+  "verified_at": "2026-12-08T12:27:00.617049+01:00"
+}

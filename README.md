@@ -1,5 +1,11 @@
 # Collatz and ordinals: verified research through cycle 12
 
+For the current workplan, start with [CONTINUATION.md](CONTINUATION.md).
+The latest [occupation and switch continuation](research_directions/occupation-and-switch-extensions-2026-12-08/README.md)
+excludes a growing switch-prefix family from the critical central band and
+sharpens the remaining source-dependent occupation obligations. The required
+uniform coefficient crossing remains open.
+
 Start with the [one-page overview](ONE_PAGE_OVERVIEW.md) ([PDF](output/pdf/Collatz_One_Page_Overview.pdf)) and the [counterexample-bound clarification](COUNTEREXAMPLE_BOUNDS.md).
 
 The current [research report](Collatz_Ordinal_Research_Report.md) consolidates

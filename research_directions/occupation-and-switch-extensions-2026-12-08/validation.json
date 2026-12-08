@@ -1,0 +1,381 @@
+{
+  "baseline_commit": "81b9d1d63d1ec969c6fcbf0633e3c300237d70cd",
+  "branch": "research/source-contract-tests-2026-12-08",
+  "finite_controls": {
+    "assertion_counts": {
+      "long_switch_receipt.json": 9461,
+      "occupation_receipt.json": 263819,
+      "returns_receipt.json": 42225
+    },
+    "meaning": "Counts of finite assertions from the three new drivers; not counts of uniformly proved cases.",
+    "total_assertions": 315505
+  },
+  "frozen_integrity": {
+    "cited_paths": 270,
+    "formal_artifact_hashes": 188,
+    "formal_receipts": 11,
+    "integrity_only": true,
+    "recorded_audited_lean_declarations": 464,
+    "snapshot": "0ede7e569eb9c770328d489a591763283997d1a2",
+    "source_hashes": 694
+  },
+  "independent_internal_reviews": [
+    "research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_REVIEW.md",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/SWITCH_COMPLEXITY_REVIEW.md",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/RETURN_REVIEW.md",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/OCCUPATION_REVIEW.md"
+  ],
+  "integration_review": "research_directions/occupation-and-switch-extensions-2026-12-08/REVIEW.md",
+  "preservation": {
+    "credential_marker_scan_passed": true,
+    "historical_root_hashes_interpreted_at_baseline": true,
+    "only_preexisting_tracked_files_changed": [
+      "CONTINUATION.md",
+      "README.md"
+    ],
+    "previous_component_unchanged_from_baseline": true,
+    "previous_validation_source_hashes_match_baseline": 14
+  },
+  "receipt_hash_bindings": [
+    {
+      "receipt": "long_switch_receipt.json",
+      "sha256": "bb906aeb0844c9c05b93a4b5f3a66daa1e119d80c9abbb47a48e133fd24479d1",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md"
+    },
+    {
+      "receipt": "long_switch_receipt.json",
+      "sha256": "5eb9f9c2ff70c2a7c58477ea5ba74d8da9c578ff887e7311b9d6a8a2e5eddfe1",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/verify_long_switch.py"
+    },
+    {
+      "receipt": "long_switch_receipt.json",
+      "sha256": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55",
+      "source": "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md"
+    },
+    {
+      "receipt": "long_switch_receipt.json",
+      "sha256": "8c23630a051ba2061cd2e04af5b1487f3a9620e9780d772d5667c217da3f2bc4",
+      "source": "research_directions/source-contract-tests-2026-12-08/rotation_receipt.json"
+    },
+    {
+      "receipt": "long_switch_receipt.json",
+      "sha256": "3d2ec0ef0b51339dbccb07aa23e93a9acb515deaab84e940f31dfa5c34b52ff1",
+      "source": "research_directions/source-contract-tests-2026-12-08/FINITE_DECODER_OBSTRUCTION.md"
+    },
+    {
+      "receipt": "returns_receipt.json",
+      "sha256": "5e05a7cf46ee90148c779cf0be8bedecd778ef0718dd972aabc78d00f98f33a4",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/verify_returns.py"
+    },
+    {
+      "receipt": "returns_receipt.json",
+      "sha256": "1fee55fc8c9e6d190169cef6323794f9302a19a3eb7ce959ffd6a15db4220263",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/RETURN_DICTIONARY_AND_SIGN_CHANGES.md"
+    },
+    {
+      "receipt": "occupation_receipt.json",
+      "sha256": "6c0452f055573546f76ee623c24e3288b2838111c3beab5a314237d7ce4a5db3",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/GENERIC_OCCUPATION_OBSTRUCTION.md"
+    },
+    {
+      "receipt": "occupation_receipt.json",
+      "sha256": "76ec09b3a01c9cef50a6a2fab79e78ec251294eff9186423ac8136fc9c504852",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/verify_occupation.py"
+    }
+  ],
+  "relative_links_checked": [
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/REVIEW.md",
+      "target": "LONG_SWITCH_REVIEW.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/REVIEW.md",
+      "target": "SWITCH_COMPLEXITY_REVIEW.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/REVIEW.md",
+      "target": "RETURN_REVIEW.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/REVIEW.md",
+      "target": "OCCUPATION_REVIEW.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/RETURN_DICTIONARY_AND_SIGN_CHANGES.md",
+      "target": "../source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/RETURN_DICTIONARY_AND_SIGN_CHANGES.md",
+      "target": "../source-contract-tests-2026-12-08/FINITE_DECODER_OBSTRUCTION.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md",
+      "target": "../source-contract-tests-2026-12-08/README.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md",
+      "target": "LONG_SWITCH_EXCLUSION.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md",
+      "target": "GROWING_SWITCH_COMPLEXITY.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md",
+      "target": "RETURN_DICTIONARY_AND_SIGN_CHANGES.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md",
+      "target": "GENERIC_OCCUPATION_OBSTRUCTION.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md",
+      "target": "LONG_SWITCH_REVIEW.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md",
+      "target": "SWITCH_COMPLEXITY_REVIEW.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md",
+      "target": "RETURN_REVIEW.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md",
+      "target": "OCCUPATION_REVIEW.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md",
+      "target": "REVIEW.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md",
+      "target": "../../CONTINUATION.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md",
+      "target": "../source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/GROWING_SWITCH_COMPLEXITY.md",
+      "target": "../../collatz_ordinal/parity_gap/arithmetic/RESULTS.md"
+    },
+    {
+      "file": "research_directions/occupation-and-switch-extensions-2026-12-08/GROWING_SWITCH_COMPLEXITY.md",
+      "target": "LONG_SWITCH_EXCLUSION.md"
+    },
+    {
+      "file": "README.md",
+      "target": "CONTINUATION.md"
+    },
+    {
+      "file": "README.md",
+      "target": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md"
+    },
+    {
+      "file": "README.md",
+      "target": "ONE_PAGE_OVERVIEW.md"
+    },
+    {
+      "file": "README.md",
+      "target": "output/pdf/Collatz_One_Page_Overview.pdf"
+    },
+    {
+      "file": "README.md",
+      "target": "COUNTEREXAMPLE_BOUNDS.md"
+    },
+    {
+      "file": "README.md",
+      "target": "Collatz_Ordinal_Research_Report.md"
+    },
+    {
+      "file": "README.md",
+      "target": "Collatz_Ordinal_Revised_Plan.md"
+    },
+    {
+      "file": "README.md",
+      "target": "CHECKPOINT_CYCLE12.md"
+    },
+    {
+      "file": "README.md",
+      "target": "RESEARCH_STATUS.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_directions/occupation-and-switch-extensions-2026-12-08/README.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_directions/source-contract-tests-2026-12-08/README.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_report/collatz_ordinal_report.pdf"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_report/README.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_report/source_manifest.json"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_report/report_validation.json"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_directions/report-reassessment-2026-12-08/README.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_report/sections/classical_connections.tex"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_report/sections/complex_extensions.tex"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_report/sections/critical_reassessment.tex"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_report/sections/critical_reassessment.tex"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_directions/approximation-height-diagnostics/APPROXIMATION_CHANGES.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_directions/phase-dictionary-units/FINITE_CENTER_ESCAPE.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_directions/interior-block-phase-defects/INTERIOR_BLOCKS.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_report/sections/source_selection_next.tex"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_directions/session-recovery-2026-12-08/RECOVERY.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_directions/session-recovery-2026-12-08/progress-notes.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "research_directions/related-work-dyadic-holomorphic-2026-12-08/README.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "complex-explorer/index.html"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "complex-explorer/README.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "complex-explorer/VALIDATION.md"
+    },
+    {
+      "file": "CONTINUATION.md",
+      "target": "AGENTS.md"
+    }
+  ],
+  "runs": [
+    {
+      "command": [
+        "python",
+        "research_directions/occupation-and-switch-extensions-2026-12-08/verify_long_switch.py",
+        "--output",
+        "research_directions/occupation-and-switch-extensions-2026-12-08/long_switch_receipt.json"
+      ],
+      "elapsed_seconds": 0.099,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"status\": \"passed\", \"assertions\": 9461, \"output\": \"research_directions/occupation-and-switch-extensions-2026-12-08/long_switch_receipt.json\", \"small_class_counts\": {\"compositions_enumerated\": 6614, \"pattern_classes\": 176, \"feasible_compositions\": 4522, \"slot_families\": 48, \"coordinate_steps\": 828}, \"r4_matching_source_bits\": 55}\n"
+    },
+    {
+      "command": [
+        "python",
+        "research_directions/occupation-and-switch-extensions-2026-12-08/verify_returns.py"
+      ],
+      "elapsed_seconds": 0.095,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"status\": \"passed\", \"checks\": 42225, \"separation_lengths\": 52, \"r4_shallow_visits\": 6, \"output\": \"returns_receipt.json\"}\n"
+    },
+    {
+      "command": [
+        "python",
+        "research_directions/occupation-and-switch-extensions-2026-12-08/verify_occupation.py"
+      ],
+      "elapsed_seconds": 1.939,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"passed\",\n  \"total_checks\": 263819,\n  \"small_actual_sources\": 2747,\n  \"constructed_examples\": 5,\n  \"largest_L\": 13123,\n  \"output\": \"/workspace/scratch/545f08bb62f8/collatz/research_directions/occupation-and-switch-extensions-2026-12-08/occupation_receipt.json\"\n}\n"
+    },
+    {
+      "command": [
+        "python",
+        "research_report/check_sources.py"
+      ],
+      "elapsed_seconds": 0.406,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Research snapshot: 0ede7e569eb9c770328d489a591763283997d1a2\nVerified 694 source hashes, including 270 cited paths.\nVerified 188 recorded formal artifact hashes in 11 receipts.\nRecorded audited Lean declarations: 464.\nIntegrity check only; no new Python research-test or Lean replay claim.\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "elapsed_seconds": 0.023,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "scope": "Written ordinary mathematical proofs, independent internal assistant review, and exact finite controls. No external peer review, historical research-suite replay, or Lean replay. The report PDF was not rebuilt. Uniform coefficient crossing and complete source coverage remain open.",
+  "source_sha256": {
+    "CONTINUATION.md": "dbff4e66b86a04ac7fc8e461b3660f523d0fa007067b9e3aea6208c3a810d8fa",
+    "README.md": "3c14a9675e7508f9963d9451270d1f1f79e6791f59d0c807259197f432774ad5",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/GENERIC_OCCUPATION_OBSTRUCTION.md": "6c0452f055573546f76ee623c24e3288b2838111c3beab5a314237d7ce4a5db3",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/GROWING_SWITCH_COMPLEXITY.md": "83252fd6acf4a24cec5da80ccf61452b9f4269baac6e683b1306a4e99eb3b37c",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md": "bb906aeb0844c9c05b93a4b5f3a66daa1e119d80c9abbb47a48e133fd24479d1",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_REVIEW.md": "1c34c0296f79d46b4bdc9515ca3bc14d5aeec4aacc52e1b9b2192b45b4cad29b",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/OCCUPATION_REVIEW.md": "721df48120bb36b4ebf7fa678a456ceefedeba57df4f89da4b95371d0dcc88a0",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/README.md": "0f27a9eae2c573978ff08e1938e4e825329cf8a92266d0542da29116cc7f2b02",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/RETURN_DICTIONARY_AND_SIGN_CHANGES.md": "1fee55fc8c9e6d190169cef6323794f9302a19a3eb7ce959ffd6a15db4220263",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/RETURN_REVIEW.md": "ae41097122567124ab215457afcb6aa27a657ec0a6362ff64e6c8fc553e52735",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/REVIEW.md": "35a4a320e1cd445aee2aa3cd5cc85987d98a1ac906bde465d5a85eb88f82149d",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/SWITCH_COMPLEXITY_REVIEW.md": "59576cd9cb5a9a24db5e5de1744fc07708703566ea940afad30b5abd4cd22964",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/long_switch_receipt.json": "151e0821e7f28dcd814e44f630c39a8de76e0ba4ca51598518e92e146e2895b7",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/occupation_receipt.json": "d364f1e4d194c8729d796115c4ed9bb4e0b4f1e72da4e95e10ea2b9b1af0d750",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/returns_receipt.json": "db7cdcdfd5e82e8f4cd3e7231f0d951a6671a747d3c469f4bae9ee9e43cc86ed",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/verify_long_switch.py": "5eb9f9c2ff70c2a7c58477ea5ba74d8da9c578ff887e7311b9d6a8a2e5eddfe1",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/verify_occupation.py": "76ec09b3a01c9cef50a6a2fab79e78ec251294eff9186423ac8136fc9c504852",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/verify_returns.py": "5e05a7cf46ee90148c779cf0be8bedecd778ef0718dd972aabc78d00f98f33a4"
+  },
+  "status": "passed",
+  "verified_at": "2026-12-08T13:33:24.707766+01:00"
+}

@@ -1,0 +1,142 @@
+\subsection{Eliminating the incoming cofactor across several entries}
+\label{sourceelimination:section}
+
+At an incoming checkpoint $a$ retain the entire source decomposition
+\[
+ E=3^{L+a+2},\quad C=C_a,\quad Q=2^{S_a+7},\quad
+ M_a=C-Q,\qquad y_a=(E+C)/Q.
+\]
+For nested complete words $G_i$ from $a$ to $b_i$, let $t_i,V_i,B_i$ be
+their lengths, totals and ordered numerators. Set
+\[
+ \alpha_i=3^{t_i},\qquad T_i=3^{t_i}+B_i-2^{V_i}.
+\]
+The exact transport identities are
+\[
+ E_{b_i}=\alpha_iE,\qquad
+ M_{b_i}=\alpha_iC+Q(B_i-2^{V_i})
+         =\alpha_iM_a+QT_i.
+\]
+Actual terminal oddness says
+\[
+ E_{b_i}+M_{b_i}
+ =2^{S_a+V_i+7}(y_{b_i}-1)
+ \equiv0\pmod{2^{S_a+V_i+8}}.
+\]
+This calculation retains the incoming cofactor. It uses no future
+guard or endpoint condition unless one is stated separately.
+\source{research_directions/source-cofactor-relations-2026-12-08/arithmetic/ELIMINATION_LIMITATION.md}
+
+\begin{proposition}[Scope of exact linear cancellation]
+\label{sourceelimination:linear}
+For coefficients $\lambda_i$ fixed independently of the formal
+incoming variables $E,C$, put $A=\sum_i\lambda_i\alpha_i$. Then
+\[
+ \sum_i\lambda_iM_{b_i}
+ =AC+Q\sum_i\lambda_i(B_i-2^{V_i}),\qquad
+ \sum_i\lambda_iE_{b_i}=AE.
+\]
+Consequently an identity $A=0$ cancels both incoming terms.
+\end{proposition}
+\begin{proof}
+Substitute the transport identities and collect coefficients.
+\end{proof}
+
+For a nonzero integer coefficient vector the resulting dyadic divisibility is only
+\[
+ 2^{1+\min_{\lambda_i\ne0}(V_i+v_2(\lambda_i))}
+ \mid\sum_i\lambda_i(B_i-2^{V_i}).
+\]
+For nested words this already follows by choosing an arbitrary positive
+odd representative of the longest ordinary complete-word residue.
+It is therefore an ordinary word identity, rather than additional
+prescribed-source forcing. Rational denominators must be cleared with
+their exact loss of dyadic precision.
+
+The same scope limitation holds for rational functions of the
+transported total states. Over a characteristic-zero field $K$ of fixed
+word data, treat $E,C$ as independent indeterminates. Every rational
+expression in
+$R_i=\alpha_i(E+C)+Q(B_i-2^{V_i})$ belongs to $K(E+C)$.
+If it is independent of $C$ as an identity, it belongs to $K$: writing
+it both as $H(E+C)$ and $G(E)$, substitute the independent variable
+$Z=E+C$ to obtain $H(Z)=G(E)$, which forces both functions to be constant.
+
+This does not cover accidental numerical cancellation, separate
+relations for $C$, individual $E_i$ and $M_i$ as independent inputs,
+ordinary-parameter information, or Archimedean bounds. If coefficients
+separately insert source information, that dependence remains and its
+height must be retained. No general impossibility theorem is asserted.
+
+\begin{theorem}[The exact lattice of surviving combinations]
+\label{sourceelimination:lattice}
+Include the incoming pair $(1,M_a)$, and put
+$g=\gcd(T_1,\ldots,T_s)\ge0$, with $g=0$ when all $T_i$ vanish.
+The integer span of
+\[
+ (1,M_a),\quad(\alpha_1,M_{b_1}),\ldots,(\alpha_s,M_{b_s})
+\]
+is exactly
+\[
+ \boxed{\{(A,D):D=AM_a+Qg z,\quad A,z\in\mathbb Z\}.}
+\]
+For $g>0$ its determinant is $Qg$. After removing a common divisor of
+$(A,z)$, if $A$ is odd, then $\gcd(A,D)=\gcd(A,g)$.
+For $g=0$ the lattice has rank one and every nonzero $D/A$ equals $M_a$.
+\end{theorem}
+\begin{proof}
+Subtract $\alpha_i(1,M_a)$ from the ith generator to obtain
+$(0,QT_i)$. Bezout's identity gives the second generator $(0,Qg)$.
+For primitive $(A,z)$,
+$\gcd(A,D)=\gcd(A,Qgz)=\gcd(A,Qg)=\gcd(A,g)$ when $A$ is odd,
+because $Q$ is a power of two.
+\end{proof}
+
+For a complete cutoff-nine word the exact envelope is
+$-65012\le T_G\le1516$, attained at $(9,7)$ and $(7,1,1,1)$.
+To see this, write $G$ as an internal word of length $\ell\le3$,
+total $w\le9$, followed by a crossing $c\le7$. Then
+\[
+ T_G=3(3^\ell+B_{\mathrm{int}})-2^w(2^c-1).
+\]
+The lower bound uses $3^\ell+B_{\mathrm{int}}\ge4$ for a
+nonempty internal word; the empty case is $4-2^c\ge-124$.
+For the maximum, take $c=1$ and put all extra internal valuation in the
+first position. The four length cases give maxima 2,10,292,1516.
+Also $T_G=0$ exactly for all-two words, since $T_G=0$ makes the formal
+endpoint from 1 the odd integer 1 and hence forces its actual all-two
+word. Once a nonneutral word in this bounded envelope is included,
+additional entries can change this lattice only by reducing a divisor
+of its $T_G$. This is no bound on the number of entries; an unbounded
+intervening gap must not be placed in the bounded envelope.
+
+The actual base entries $207\to209\to212$ give a concrete control.
+Their words $(2,3)$ and then $(1,1,1)$ imply
+\[
+ 27M_{209}-M_{212}=-1216Q,
+ \qquad27(y_{209}-1)-8(y_{212}-1)=-38.
+\]
+The source term cancels too, leaving exactly the ordinary affine
+identity for $(1,1,1)$. Arbitrary odd starts 337,849,1361 realize
+the combined word and satisfy the same identity; no original-target
+guard is asserted for those small controls.
+
+The gcd statement limits common-factor reduction but does not prevent
+numerical cancellation in $D$. For example, take
+$S_a=51$, $Q=2^{58}$, $K=65536$ and $M_a=16QK+1$.
+For $G=(2,3)$, $M_b=9M_a-16Q$. The coefficients $u=1-9K$, $v=K$
+give $u+9v=1$ and $uM_a+vM_b=1$. Thus both individual cofactors
+can be large while the resulting reduced target is -1.
+The note supplies a guarded ordinary local word at a stated free
+relative phase with these normalized height conditions, but explicitly with an incoming placeholder
+$E\equiv7\pmod8$, which cannot be a power of three. It is a
+countercontrol on a source-blind local argument, not a prescribed-source
+counterexample.
+
+A surviving source coefficient therefore leaves a real arithmetic
+question: can heavy actual charge force a small reduced rational target
+while its large dyadic valuation survives all coefficient factors?
+The exact lattice proves neither requirement. Additional independent
+information from the full prefix, ordinary parameter or retained
+endpoint case is still needed; no source charge upper bound follows
+from the elimination performed here.

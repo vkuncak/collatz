@@ -2,17 +2,19 @@
 
 Date: **8 December 2026 — research resumed with stacked PR checkpoints**.
 Canonical baseline: **main** at
-**93c1a8c6828f79d4362603674447db1177e3e247**, after
-[merged PR #36](https://github.com/vkuncak/collatz/pull/36).
+**ebc9cb657b21de748d897668aab8474439e40fef**, after
+[merged PR #37](https://github.com/vkuncak/collatz/pull/37).
 That first stacked checkpoint, **research/source-bit-forcing-2026-12-08**,
 was published and verified at **d47c63095e608ea2668aef52ec867f17a90574c1**.
 Its ancestry in the fetched main was verified after the merge.
 Second checkpoint: [PR #37](https://github.com/vkuncak/collatz/pull/37),
 **research/entry-cutoff-envelope-2026-12-08**, published and remotely verified
 at **6146085ec1b70d95f1de7d68700fbf9e4b517b67**. It was based on the exact
-PR #36 head and targets main after that parent merged.
+PR #36 head and is now merged. Its ancestry in fetched main was verified.
 Current branch: **research/source-cofactor-relations-2026-12-08**, based
-on the exact published PR #37 head. Its PR will target that parent branch.
+on the exact published PR #37 head. Its PR now targets main after that
+parent merged. The mathematical component is frozen and remotely
+verified at **cba54f8743c93f79a779454a1b716afacc4784ce**.
 No branch was rebased or force-pushed.
 
 ## Goal, authorization, and current ownership
@@ -53,8 +55,12 @@ The 32-file [cofactor component](research_directions/source-cofactor-relations-2
 passes **116,455 primary controls** and **26,901 separate independent
 review controls**, with 37 review bindings and four primary-source-check
 bindings. It preserves all 948 preceding report sources and 22 parent
-component files. Its ordinary proofs and exact next task record the scope;
-the report integration follows the frozen mathematical checkpoint.
+component files. Its ordinary proofs and exact next task record the scope.
+The **454-page report** integrates this work in Section 12, pp. 123–131,
+and pins 980 sources and 378 cited paths to cba54f8. All 1,392 preceding
+labels, 411 statements and 390 proof environments are preserved. All nine
+new chapter pages and 23 selected final pages were directly inspected.
+The prior 443-page edition's metadata is archived byte for byte.
 
 ## Current research result and precise remaining gap
 

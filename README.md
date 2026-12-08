@@ -9,11 +9,11 @@ accounted for. The required uniform source bound remains open.
 
 [Merged PR #36](https://github.com/vkuncak/collatz/pull/36) publishes the frozen
 source-bit checkpoint at **d47c63095e608ea2668aef52ec867f17a90574c1**.
-[PR #37](https://github.com/vkuncak/collatz/pull/37), verified at
+[Merged PR #37](https://github.com/vkuncak/collatz/pull/37), verified at
 **6146085ec1b70d95f1de7d68700fbf9e4b517b67**, was based directly on that
 head and adds the general-cutoff carry theorem and the 443-page report.
-With its parent merged, it targets main. The consecutive-cofactor
-checkpoint is now based on that exact PR #37 head.
+The consecutive-cofactor checkpoint is based on that exact PR #37 head
+and now targets main, whose ancestry was verified after the merge.
 
 The [consecutive-cofactor component](research_directions/source-cofactor-relations-2026-12-08/README.md)
 adds an exact normalized-height dichotomy, a guarded-window theorem
@@ -21,8 +21,9 @@ removing odd lattice divisors, and an explicit small-combination rejection
 certificate. It retains both the reduced coefficient height and the
 guaranteed dyadic precision, including the exact-zero exception. Heavy
 charge has not been shown to force such a certificate, so the source
-weight bound remains open. Its report integration follows the frozen
-mathematical checkpoint.
+weight bound remains open. Its mathematics is frozen at
+**cba54f8743c93f79a779454a1b716afacc4784ce** and integrated into the
+**454-page report**, Section 12, pp. 123–131.
 
 - **The first block contributes a linear variation credit.** For the same
   depth-seven charged class, the sufficient source budget is now
@@ -53,8 +54,8 @@ exclusion and universal Collatz coverage are not proved.
 **Main is the canonical home of merged work.** The user's latest request
 is for stacked checkpoints: publish a coherent PR, then continue immediately
 on a new branch based on its verified head, with the next PR targeting its
-parent. PR #36 is merged; the remaining order is PR #37, followed by
-the consecutive-cofactor checkpoint.
+parent. PRs #36 and #37 are merged; the consecutive-cofactor checkpoint
+now follows them against main.
 Parallel directions use separate owned directories on the current branch.
 The [branch registry](research_directions/BRANCHES.md) records exact bases,
 heads, dependencies and ownership. Merging or force-pushing requires the
@@ -101,14 +102,13 @@ Use Python 3.10 or newer. The research and integrity drivers below use the
 standard library:
 
 ```sh
-python research_directions/source-bit-forcing-2026-12-08/validate.py
-python research_directions/entry-cutoff-envelope-2026-12-08/validate.py
+python research_directions/source-cofactor-relations-2026-12-08/validate.py
 python research_report/check_sources.py
 python tools/check_historical.py
 ```
 
-The two new mathematical components record **140,788 primary exact assertions**,
-with **17,629** separately reported independent review controls,
+The current mathematical component records **116,455 primary exact assertions**,
+with **26,901** separately reported independent review controls,
 with separate written uniform proofs and independent internal assistant
 reviews. The report checker verifies its frozen source dependencies and
 historical formal-artifact hashes; it does not run Lean. The archive checker

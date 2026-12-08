@@ -1,0 +1,75 @@
+\subsection{A guarded short window removes odd lattice divisors}
+\label{boundedoddgcd:section}
+
+Retain the original source, barriers, prefix, clock, target and cut $q$.
+For a guarded anchor $a$, the following bounds apply only when the
+indicated further guards are available:
+\[
+\begin{array}{c|c|c|c}
+ \text{entry slack}&\text{guarded window}&\text{total bound}
+   &\text{one-endpoint odd divisor bound}\\\hline
+ 0\le\delta_a\le9&a+25\le q&49&511\\
+ 0\le\delta_a\le6&a+17\le q&33&63
+\end{array}
+\]
+The second entry hypothesis holds immediately after a guarded crossing
+of a completed charged block. It does not require another charged
+crossing within the short window.
+\source{research_directions/source-cofactor-relations-2026-12-08/strategy/BOUNDED_ODD_GCD.md}
+
+The exact inequalities $3^{25}<2^{40}$ and $3^{17}<2^{27}$ give the
+total bounds $9+40=49$ and $6+27=33$. Every valuation cannot be at
+least two, since that would require total at least 50 or 34. Thus
+each full guarded window contains a valuation one.
+
+If the first valuation different from two is $A$, after $h$ initial
+twos, then slack has not increased during those twos. The next guard
+therefore gives $A\le\delta_a+2$, and the complete prefix target is
+\[
+ T=4^h(4-2^A),\qquad
+ \operatorname{odd}(T)=
+ \begin{cases}1,&A=1,\\2^{A-2}-1,&A\ge3.\end{cases}
+\]
+This proves the one-endpoint bounds 511 and 63. They constrain the
+odd common factor whenever that endpoint is included; they do not
+bound numerical cancellation in a row combination.
+
+There is a stronger conclusion if every intermediate endpoint is
+included. Put $g=\gcd(T_1,\ldots,T_K)$ for the full short window.
+The integer triangular recurrence
+\[
+ T_i=3T_{i-1}+2^{V_{i-1}}(4-2^{a_{a+i}})
+\]
+shows that
+\[
+ \operatorname{odd}(g)
+ =\gcd_i\operatorname{odd}(4-2^{a_{a+i}}).
+\]
+For a nonneutral word with no valuation one this is
+$2^{\gcd\{a_{a+i}-2:a_{a+i}\ne2\}}-1$; an all-two word instead
+has $g=0$. Here the short window contains a valuation one, so its
+odd gcd is one. All nonzero prefix targets have the same
+first-departure dyadic valuation $\nu$. Consequently
+\[
+ \boxed{g=2^\nu.}
+\]
+With $Q=2^{S_a+7}$, the endpoint lattice including the incoming row
+is $D=A M_a+Qg z$. For primitive lattice coordinates $(A,z)$ and
+odd $A$, it now has $\gcd(A,D)=1$. Later nested complete endpoints
+do not change this integer lattice. Their attached congruence
+precisions can still increase, and expressing later rows using the
+earlier generators can enlarge coefficients. Height and precision
+must still be tracked.
+
+The total bounds 49 and 33 lie within the inherited 55-bit source
+inverse theorem, using its full slope
+$23644743928389883\pmod{2^{55}}$; the sixteen-bit value 8443
+cannot be reused at arbitrary higher precision. Incoming full-word
+compatibility and terminal oddness remain required.
+
+At the terminal boundary there are at most 25 or 17 arbitrary anchor
+positions with insufficient remaining valuations, including $a=q$.
+For anchors of blocks completed by $q$, which satisfy $a\le q-1$,
+the corresponding counts are 24 or 16. The unique final truncated
+block remains separate. No guard at $q+1$, full endpoint condition,
+or source charge upper bound follows from this lattice result.

@@ -26,15 +26,15 @@ descending refinement for every one of the 63 ways to exit the repeated
 return word. It also proves necessary growth of certain certificate
 lengths and retains an explicit common remainder with arbitrarily long
 finite no-descent prefixes. Its 19,454 primary controls and 814 separate
-independent review controls accompany ordinary uniform proofs. These
-results are awaiting integration into the current report.
+independent review controls accompany ordinary uniform proofs. The
+current 484-page report integrates them in Section 3, pp. 29–32.
 
 Further generic endpoint-lattice optimization is paused. The completed
 [endpoint component](research_directions/endpoint-height-selection-2026-12-08/README.md)
 records a full-preterminal conditional carry criterion and exact height
 limitations. Its source bound remains open. Its 28 files pass 8,648 primary
-and 500 independent review controls. The current **479-page report**
-integrates both this completed work and the sufficient-set continuation.
+and 500 independent review controls. The current **484-page report**
+preserves this completed work and the preceding sufficient-set continuation.
 
 ## Current research checkpoints
 
@@ -75,6 +75,9 @@ head **cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f**, on
 **research/sufficient-set-residuals-2026-12-08**, and is intended to follow
 merged PR #41 in the merge order. That exact parent head is verified in
 fetched main at **8042f26e96133594af5ccc49a6105df9de6989e1**.
+The 28-file residual mathematics is frozen and remotely verified at
+**5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146**. Its report preserves
+1,467 prior labels, 439 statements and 418 proofs and binds 1,107 sources.
 
 The [consecutive-cofactor component](research_directions/source-cofactor-relations-2026-12-08/README.md)
 adds an exact normalized-height dichotomy, a guarded-window theorem

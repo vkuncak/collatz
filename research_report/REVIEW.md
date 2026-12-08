@@ -1,4 +1,44 @@
-# Current integration review: sufficient-set mergers and full endpoint criteria
+# Current integration review: sufficient-set residual reductions
+
+Date: 8 December 2026. Frozen mathematics:
+**5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146**.
+Prior report and exact branch base:
+**cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f** (merged PR #41).
+The parent head's ancestry in fetched main was verified without rebasing,
+force-pushing or an assistant merge.
+
+The 484-page report integrates the 28-file residual component, with
+19,454 primary controls and 814 separate independent controls, 31 review
+bindings and ordinary uniform proofs. The direct-ancestor barrier is not
+an obstruction to all two-arm mergers. The inverse family imposes its
+exact valuation/unit test and r>=9. The all-exit rule imposes the full
+ternary source congruence and parity prefix; it covers one refinement
+per exit, with a shrinking fraction. The remaining-arm bound locates
+the merger point at or after time 6h. The common remainder's no-descent
+claim ends at 6h+7 and requires h>=15.
+
+The late recursive-prefix candidate is preserved separately and is not
+a theorem dependency. A source hash preserves its bytes; it does not
+constitute independent proof review. No universal coverage or complete
+Collatz proof is asserted.
+
+The integration preserves 1,467 prior labels, 439 statement environments
+and 418 proof environments. All 1,079 parent source hashes remain intact;
+28 new files give 1,107 sources and 411 compiled source URLs. Two fragment
+copies are byte-identical. The inverse fragment only moves the unchanged
+fixed word P into a display; this presentation adjustment removes the
+sole new overfull line. All older mathematical environments are unchanged.
+
+The final build has no overfull box or unresolved reference. The two
+inherited underfull paragraphs are readable. Direct image review covers
+all new chapter pages 29–32 and 15 selected context pages. The separate
+receipt identifies the exact 19 pages and final PDF hash. The entire
+484-page report is not claimed to have been visually reinspected.
+Historical research suites and Lean were not replayed. This is an
+internal assistant review, not external peer review.
+
+---
+# Preceding integration review: sufficient-set mergers and full endpoint criteria
 
 Date: 8 December 2026. Research snapshot:
 **dcfa08af6feeb24627ecd65fe17a7b12a8785b8a**.

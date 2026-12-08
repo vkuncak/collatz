@@ -42,7 +42,7 @@ Sixth checkpoint: **research/sufficient-set-mergers-2026-12-08**, based on that
 exact head. [PR #41](https://github.com/vkuncak/collatz/pull/41) targets main
 after PR #40 merged, with the exact parent head ancestry verified.
 The sufficient-set mathematics is frozen and remotely verified at
-**dcfa08af6feeb24627ecd65fe17a7b12a8785b8a**. The current **479-page report** integrates both completed continuations:
+**dcfa08af6feeb24627ecd65fe17a7b12a8785b8a**. Its **479-page report** integrates both completed continuations:
 sufficient-set research in Section 2, pp. 22–28, and the preserved
 endpoint work in Section 15, pp. 146–154. No branch was rebased or force-pushed.
 
@@ -62,17 +62,24 @@ necessary remaining merger-length bound. A common remaining class
 with an explicit arbitrarily long no-descent prefix is retained.
 The 28-file [residual component](research_directions/sufficient-set-residuals-2026-12-08/README.md)
 has passed 19,454 primary controls and 814 separate independent review
-controls with 31 bindings. Its ordinary proofs retain the exact source
+controls with 31 bindings. It is frozen and remotely verified at
+**5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146**. Its ordinary proofs retain the exact source
 and parity guards. A fixed finite list of direct ancestor words cannot
 cover S, but that obstruction does not apply to arbitrary two-arm mergers.
 Every one of the 63 exit words has a descending refinement; the selected
 fraction shrinks with the repetition depth, so this is not a whole-class
-cover. The new proofs are not yet part of the 479-page report.
+cover. The current **484-page report** integrates the residual proofs in
+Section 3, pp. 29–32. It preserves all 1,467 prior labels, 439 statement
+blocks and 418 proof blocks and binds 1,107 sources. The preceding
+479-page edition's metadata is archived byte for byte.
 
 A late recursive-prefix idea is preserved separately in
 [FOLLOWUP_NOTE.md](research_directions/sufficient-set-residuals-2026-12-08/FOLLOWUP_NOTE.md).
 It is a next theorem candidate, outside the current independently bound
-theorem set and unused by the current proofs or report.
+theorem set and unused by the current proofs or report. Its separate
+proof/check exploration is isolated under
+`research_report/build/recursive-prefix-next/`; it is not part of this
+published mathematical component.
 
 ## Latest steering: sufficient-set mergers are the main search
 
@@ -118,7 +125,7 @@ potential. Universal smaller-S merger coverage remains open.
 
 The secondary ascent analysis reproduces both supplied finite counts and
 proves a precise obstruction to one ambient-count use of uniform growth
-estimates. It does not prove relative descent by time 2b. The current 479-page report integrates both this work and the frozen
+estimates. It does not prove relative descent by time 2b. The preceding 479-page report integrates both this work and the frozen
 endpoint continuation, preserves all 1,426 prior labels, 424 statement
 blocks and 403 proof blocks, and binds 1,079 frozen sources. Further exploration of R_h is isolated under
 `research_report/build/sufficient-residual-next/`, with arithmetic and

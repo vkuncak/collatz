@@ -31,7 +31,7 @@ from proving that the gap outcome never occurs.  Likewise, an exact
 description of the basin of one does not establish that the basin
 contains every positive integer.
 
-\subsection{Current endpoint results: cumulative caps and controlled restarts}
+\subsection{Endpoint exclusions and the actual-source gap}
 \label{intro:current-result}
 
 The main advance on the report's current carry contract is a collection
@@ -128,6 +128,43 @@ framework developed in the following parts.
 \source{research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md}
 \source{research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md}
 
+\subsection{New actual-survivor constraints and their role in a proof}
+\label{intro:survivor-constraints}
+
+Section~\ref{survnew:section} addresses the missing source bridge from
+three directions. First, it gives a matching formula for capped capacity
+and an exact linear dynamic program for the interrupted score. A single
+bad local pair can prevent every full-prefix partition; allowing gaps
+matters. The algorithm tests a supplied word, while a uniform theorem
+that the actual source passes its score remains missing.
+
+Second, a logarithmic separation estimate makes the order of all actual
+guarded states agree with the order of their multiplicative coefficients
+through this horizon. The shallow visits are distinct, and their
+necessary coefficient turns are actual strict extrema of the selected
+subsequence. A substitute-source example with only two return types
+shows that a growing return alphabet does not follow from these facts.
+
+Third, short returns and the Beukers--Schlickewei unit bound imply
+\[
+ \sigma_{\rm sh}(r)>\frac{3r-866}{32},
+\]
+where $\sigma_{\rm sh}$ counts the union of primes dividing $y_i+1$
+at the selected shallow visits. A general finite-center theorem forces
+many visits to escape even moderately growing prime pools. This supplies
+necessary prime complexity; it does not provide the contrary support or
+escape upper bound that would turn it into an exclusion.
+
+The endpoint band is a controlled range of candidates for one residual
+case. A family maximum below its lower edge rules out survival in that
+case for members of the family. The intended proof must cover all
+remaining actual candidates or show that their required behavior is
+impossible, and then handle the other bands, totals, and input classes.
+If every integer greater than one is thereby forced below its starting
+value, strong induction proves convergence. The present band and
+necessary conditions alone do not give that complete descent theorem.
+\source{research_directions/source-cover-continuation-2026-12-08/README.md}
+
 \subsection{Three research directions with a common arithmetic core}
 
 A finite chronological parity word $w$ gives an affine map
@@ -182,8 +219,10 @@ It states the retained source and endpoint contract, proves the attained
 family maxima and effective exclusions, and identifies the sharp formal
 thresholds. Section~\ref{grow:section} gives the initial-pair foundation;
 Section~\ref{envnew:section} treats arbitrary caps, interruptions, and
-the stronger occupation and return-span restrictions. Their final
-subsections state the still-open coverage problem.
+the stronger occupation and return-span restrictions.
+Section~\ref{survnew:section} adds cover diagnostics, actual order,
+and necessary prime escape. Their final subsections state the
+still-open source implication.
 Section~\ref{reassess:section} then explains how this changes the earlier
 assessment and gives the revised remaining-proof plan. Readers wanting
 the underlying parity arithmetic first can start with

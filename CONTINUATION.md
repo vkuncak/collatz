@@ -7,12 +7,13 @@ Parent main baseline: `2276b243f2dfa5555e2abce3d4abfb1e8b108393`, after
 The new component and this checkpoint record the continuation beyond that
 baseline; its proposed changes use a branch and PR.
 
-At this research milestone the report remains the preceding edition. It integrates
-the research milestone
-`31df963f17187c7166ee943d14595ade008cd7dc` into a **352-page** edition.
-Its source links are pinned to that pre-cleanup snapshot. The preceding
-337-page edition remains available there, with its metadata archived under
-`research_report/history/`.
+The current report integrates corrected research milestone
+`f68baec71232d8c1e0fa90145a479cb24575f6b8` into a **367-page** edition.
+Its source URLs are pinned to that snapshot, with historical logical
+paths resolved to their exact archive locations. The preceding 352-page
+PDF remains in the milestone; its metadata is archived under
+`research_report/history/`. The component records the initial research
+milestone and subsequent editorial direction correction separately.
 
 ## Read first
 
@@ -26,7 +27,8 @@ and [integration review](research_directions/source-cover-continuation-2026-12-0
 The component has complete ordinary proofs and 1,294,252 finite exact
 assertions. It supplies distinctness and the unit-equation zero/nonzero
 split, but no actual qualifying cover or contradictory arithmetic upper
-bound. Its report integration is a separate later record.
+bound. Its proofs are integrated into Section 4, pp. 38–50; report compilation
+and visual review have their own separate validation record.
 
 Its immediate dependency is
 [interrupted envelopes and stronger survivor conditions](research_directions/switch-defect-continuation-2026-12-08/README.md).
@@ -49,7 +51,7 @@ asymptotic boundaries before the revised remaining-coverage plan in
 The [earlier consequence analysis](research_report/RESULT_WEIGHT_ANALYSIS.md)
 records the preceding growing-pair edition's emphasis and limits.
 
-The immediately preceding research component is
+The earlier growing-pair research component is
 [occupation and switch extensions](research_directions/occupation-and-switch-extensions-2026-12-08/README.md).
 It proves a uniform central-band exclusion for sufficiently long initial
 switch blocks with every remaining completion allowed, an explicit
@@ -65,7 +67,7 @@ conditional occupation criterion and an exact finite-pattern density,
 not a uniform source-descent theorem.
 
 The current edition is the
-[352-page report PDF](research_report/collatz_ordinal_report.pdf), dated 8 December 2026.
+[367-page report PDF](research_report/collatz_ordinal_report.pdf), dated 8 December 2026.
 Its [README](research_report/README.md),
 [source manifest](research_report/source_manifest.json), and
 [validation record](research_report/report_validation.json)
@@ -82,13 +84,14 @@ verification.
 
 The current reader route is:
 
-1. [The uniform growing-family endpoint theorem](research_report/sections/growing_switch_exclusion.tex), Section 2, pp. 14–24. The effective exclusion is Theorem 2.3 on p. 17.
-2. [Cumulative and interrupted envelopes](research_report/sections/interrupted_envelopes.tex), Section 3, pp. 25–37. The interrupted exclusion and restart budget are Theorem 3.6 and Corollary 3.7 on p. 30; stronger occupation and sign changes are on pp. 32–35.
-3. The foundations, established reductions, [classical source connections](research_report/sections/classical_connections.tex), and [real/complex extensions](research_report/sections/complex_extensions.tex), with their separate scopes.
-4. [The revised remaining-proof decision](research_report/sections/critical_reassessment.tex), Section 37, pp. 232–240; the current coverage contract is Section 37.6, p. 236.
+1. [The uniform growing-family endpoint theorem](research_report/sections/growing_switch_exclusion.tex), Section 2, pp. 15–25. The effective exclusion is Theorem 2.3 on p. 18.
+2. [Cumulative and interrupted envelopes](research_report/sections/interrupted_envelopes.tex), Section 3, pp. 26–38. The interrupted exclusion and restart budget are Theorem 3.6 and Corollary 3.7 on p. 31; stronger occupation and sign changes are on pp. 33–35.
+3. [Actual survivor constraints](research_report/sections/source_cover_progress.tex), Section 4, pp. 38–50. Actual order is Theorem 4.1/Corollary 4.2, pp. 39–40; the interrupted score is Theorem 4.7, p. 44; prime escape and support are Theorems 4.11 and 4.14, pp. 47 and 49.
+4. The foundations, established reductions, [classical source connections](research_report/sections/classical_connections.tex), and [real/complex extensions](research_report/sections/complex_extensions.tex), with their separate scopes.
+5. [The revised remaining-proof decision](research_report/sections/critical_reassessment.tex), Section 38, pp. 245–254; the current coverage contract is Section 38.6, p. 250.
 
 Use their TeX labels and current compiled locations rather than page
-numbers copied from an older edition. The preceding 337-page and 321-page
+numbers copied from an older edition. The preceding 352-page, 337-page, and 321-page
 editions and the 305-page report dated 7 December 2026 are preserved in Git history;
 their validation and README records are archived under `research_report/history/`.
 
@@ -102,7 +105,7 @@ has an explicit entry in [relocations.json](historical/relocations.json).
 The former `research_overview/`, `output/`, and root verification directories
 are retired; the current report has no dependency on the old overview.
 
-Run `python research_report/check_sources.py` for the 745 frozen research
+Run `python research_report/check_sources.py` for the 767 frozen research
 sources and 188 formal-artifact hashes, and `python tools/check_historical.py`
 for archive integrity and preserved receipt bindings. Run old cycles only
 through `python tools/replay_historical.py --cycle 12` (or another cycle
@@ -196,6 +199,10 @@ proofs. The validation checks all 745 prior frozen source hashes and 188
 historical formal-artifact hashes. No historical suite or Lean proof was
 replayed in this round. The base actual trajectory check retains its
 known barrier failure at index 216; no nonbase full orbit was materialized.
+The later report integration preserves all 745 prior bindings and adds
+the 22 new component files, for 767 frozen research sources. It preserves
+all 1,058 prior labels, 297 statement blocks, and 276 proof environments.
+Its compiled theorem locations and PDF checks are in the report validation.
 
 ## Results of the interrupted-envelope continuation
 

@@ -1,4 +1,4 @@
-\subsection{Next objective: cover actual words beyond the cumulative exclusions}
+\subsection{Next objective: force an actual cover or contrary arithmetic bound}
 \label{limits:source-selection-next}
 
 The first growing-family milestone was proved in
@@ -32,11 +32,13 @@ parameters before giving the fixed-horizon residual theorem.
 \paragraph{Family bounds: establish a qualifying actual interval cover.}
 Prove that every remaining actual candidate either fails a barrier or
 admits capped intervals satisfying~\eqref{envnew:integer-threshold}.
-For consecutive covers, a source-dependent upper bound on the minimum
-number of required restarts at the budget of
-Corollary~\ref{envnew:restart-budget} would suffice. Such a bound must
-establish every intermediate cap, rather than only a final division
-total. Alternatively, control the placement of cap violations tightly
+Theorem~\ref{covnew:score} gives an exact linear optimization of this
+criterion, including both start parities, gaps, and adjacent restarts.
+It still needs a source-dependent lower bound on its output. For a
+consecutive full-prefix cover, establish feasibility before bounding
+restarts: a single locally invalid pair prevents every such partition
+by Proposition~\ref{covnew:greedy}. Every intermediate cap remains
+required, and a capacity bound alone does not pay restart charges. Alternatively, control the placement of cap violations tightly
 enough to obtain another qualifying schedule or exclude its complement.
 Retain the
 exact source, target, horizon, total, and guards in the transfer from
@@ -55,7 +57,7 @@ provide separation below those thresholds.
 Proposition~\ref{envnew:scattered-limit} also rules out applying the old
 initial-block exclusion threshold to a scattered-slot count.
 
-\paragraph{Actual-source bounds: use the necessary signed returns.}
+\paragraph{Actual-source bounds: contradict occupation, actual turns, or prime escape.}
 A feasible failure of the declared aggregate-loss test now forces the
 four-level occupation profile of
 Theorem~\ref{envnew:weighted-occupation}, its nested actual intervals in
@@ -109,6 +111,19 @@ now also exclude arbitrary valuation words under qualifying cumulative
 caps and restart schedules; the decoder and run restriction are possible
 inputs for actual words outside that union.
 
+Corollary~\ref{ordnew:contract-order} supplies actual distinctness;
+Corollary~\ref{ordnew:extrema} turns coefficient sign changes into strict
+extrema of the selected shallow subsequence. The two-return-type
+construction shows why those extrema alone do not force a growing
+alphabet. Theorem~\ref{primenew:support-growth} requires the union of
+shallow shifted prime supports to exceed $(3r-866)/32$, and
+Theorem~\ref{primenew:escape} bounds simultaneous escape from a fixed
+center dictionary. A source upper bound that contradicts either would
+suffice in its stated scope. Their zero/nonzero-defect split is complete;
+fixed-prime coverage and a contrary support upper bound are still absent.
+The special source must supply this new restriction, beyond generic
+actualness and near-target height.
+
 \paragraph{Acceptance criterion for the next advance.}
 Choose a stated family or upper-bound candidate before expanding the
 computation. Prove its uniform estimate and its coverage or endpoint
@@ -134,3 +149,4 @@ candidates in its stated scope are accounted for.
 \source{research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md}
 \source{research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md}
 \source{research_directions/switch-defect-continuation-2026-12-08/review/SCATTERED_SWITCH_LIMITATION.md}
+\source{research_directions/source-cover-continuation-2026-12-08/README.md}

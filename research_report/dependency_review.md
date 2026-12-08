@@ -1,3 +1,45 @@
+# Dependency review: actual survivor constraints
+
+Date: 8 December 2026. Corrected frozen research snapshot:
+`f68baec71232d8c1e0fa90145a479cb24575f6b8`.
+
+| Report result | Dependencies and exact limits |
+| --- | --- |
+| Retained contract | Existing source progression, original Mersenne target, certified prefix, horizon, critical total, all guards and feasibility conditions, and the same no-suffix central band. The arithmetic theorems also apply to actual feasible strict-loss failures through the cut. |
+| Cap capacity | Barrier increments, splitting valid even caps into eligible pairs, and exact maximum matching on a path. The shallow-count bridge bounds capacity without paying restart charges. |
+| Full-prefix partitions | Monotone pair anchors and longest valid blocks. Every individual aligned pair must be eligible; one invalid pair can defeat all full-prefix partitions. |
+| Interrupted score | A two-state recurrence with both start parities and a compulsory final unexposed gap. Linear optimization diagnoses a supplied prefix, without proving a uniform lower bound on the actual source's score. |
+| Formal cover obstruction | The previously established slack-one formal profile, exact phase count, and a ten-position maximum valid block. No endpoint integrality or actual-source congruence is added. |
+| Actual state order | Exact positive product correction, the report's inherited Rhin separation bound with height equal to the return valuation, and `(3N)^10 >= h^10 T^133`. The retained horizon satisfies this budget by an integer induction. |
+| Selected actual extrema | Prior coefficient sign-change lower bound and new order rigidity. These are extrema of the selected shallow subsequence, not necessarily of the full orbit. |
+| Two-type limitation | The earlier mechanical-cylinder construction at a substitute source, plus the exact turning formula. It preserves near-target behavior without the prescribed source contract. |
+| Nonzero return counts | Actual pairwise distinctness and Beukers--Schlickewei (1996), Theorem 1.1. The group rank is at most `2 sigma + 1` after adjoining one coefficient pair, so the bound is `2^(16 sigma + 16)`. |
+| Zero-defect chains | Positive ordered numerator and a center-normalized potential increasing by at least `3c_max/(3c_max-1)` per zero return. The finite height range gives the explicit component length `R_C`. |
+| Simultaneous escape | Delete uncovered vertices, long edges, and nonzero smooth edges; apply the zero-chain bound to each remaining component. The exact finite inequality precedes every limiting assertion. |
+| Growing prime pools | Fix the return cutoff before the limit and increase it afterwards. Centers are fixed; source-dependent prime sets satisfy `2^(16|S_m|)=o(m)`. |
+| Shallow union-support growth | Positive defect recurrence, at most seven vertices per all-one component, returns of length at most 255 and total at most 408, the unit bound, and `m>=4*3^r`. An independent contrary support upper bound remains missing. |
+
+The new deep published input is explicit and was checked in the primary
+author manuscript; its later typesetting date does not replace the
+1996 publication date. The inherited Rhin estimate retains the earlier
+attribution and original-source access limitation. Neither input is
+proved by the finite controls or formalized in this round.
+
+The source proofs and independent bindings are frozen in the
+[research component](../research_directions/source-cover-continuation-2026-12-08/README.md).
+A documented integration correction changed "coverage upper bound" to
+"escape upper bound" in a summary, with no change to the theorem. The
+contrary coverage statement would be a lower bound on covered visits.
+
+The report keeps ordinary mathematical proof, finite assertions, byte
+integrity, historical formal evidence, and final PDF validation separate.
+The [validation record](report_validation.json) preserves the exact source
+snapshot, source-link relocation map, prior statement/proof blocks, and
+actual checks performed. No historical suite or Lean replay is claimed.
+Earlier dependency entries below retain their historical scope.
+
+---
+
 # Dependency review: cumulative and interrupted envelopes
 
 Date: 8 December 2026. Frozen research snapshot:

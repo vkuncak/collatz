@@ -1,0 +1,235 @@
+\subsection{Cover capacity and shallow occupation}
+\label{covnew:capacity-section}
+
+Retain the full contract of Sections~\ref{grow:contract}
+and~\ref{envnew:contract}. Write $B_h=U_{p+h}$ and $T_h=S_{p+h}$
+for $0\le h\le d$, where $d=\lfloor3m/4\rfloor$ and the cut is $p+d$.
+A valid block $(a,b]$ has positive even length and satisfies
+\begin{equation}
+ T_{a+h}\le B_a-1+\lceil3h/2\rceil\qquad(1\le h\le b-a).
+ \label{covnew:cap}
+\end{equation}
+The barrier increments obey
+$B_{i+1}-B_i\in\{1,2\}$ and $B_{i+2}-B_i\in\{3,4\}$.
+Schedules may have gaps, adjacent restarts, and either parity of start.
+Call the edge joining positions $i,i+1$ \emph{eligible} when
+\begin{equation}
+ T_i\le B_{i-1}+1,\qquad T_{i+1}\le B_{i-1}+2.
+ \label{covnew:eligible}
+\end{equation}
+These are exactly the two conditions for a length-two block.
+
+\begin{theorem}[Exact coverage capacity and occupation bridge]
+\label{covnew:capacity}
+Let $\nu$ be the maximum matching size in the path on $1,\ldots,d$
+with precisely the eligible edges. The largest possible number of capped
+positions, with arbitrarily many blocks allowed, is $K_{\max}=2\nu$.
+If $H_{\rm bad}$ is the number of deleted edges, $O$ the number of
+odd-length remaining components, and
+$E_v=\#\{1\le i\le d:B_i-T_i\le v\}$, then
+\begin{equation}
+ K_{\max}=d-O,\qquad H_{\rm bad}\le E_0+E_1,\qquad
+ K_{\max}\ge\max\{0,d-E_0-E_1-1\}.
+ \label{covnew:capacity-occupation}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Split each valid block into consecutive length-two pieces. Rebasing a
+piece after $2u$ positions preserves its cap, since $B_{a+2u}\ge B_a+3u$.
+The pieces give a matching with $K/2$ edges. Conversely every matching
+is a valid schedule of length-two blocks. Thus $K_{\max}=2\nu$.
+A component with $v$ vertices has a matching of size $\lfloor v/2\rfloor$;
+summing gives $K_{\max}=d-O$. There are $H_{\rm bad}+1$ components,
+so $O\le H_{\rm bad}+1$.
+
+Put $b_i=B_i-B_{i-1}$ and $\delta_i=B_i-T_i\ge0$. Failure of
+\eqref{covnew:eligible} means either $\delta_i<b_i-1$ or
+$\delta_{i+1}<b_i+b_{i+1}-2$. The first possibility requires
+$b_i=2$ and $\delta_i=0$. The second requires slack zero when the
+two-increment sum is three, or slack at most one when it is four.
+Charge these edges, respectively, to a slack-zero first vertex or a
+slack-at-most-one second vertex. Each vertex has at most one outgoing
+edge and one incoming edge, giving $H_{\rm bad}\le E_0+E_1$.
+Combining the inequalities with nonnegativity proves the bound.
+\end{proof}
+
+The leftmost-eligible-edge greedy matching is optimal: exchange the first
+edge of any optimal matching for that leftmost edge and continue on the
+remaining suffix. This computes capacity in linear time. The occupation
+bridge controls capacity only; it does not bound restart costs. In
+particular, slack-two and slack-three positions are harmless to pair
+eligibility while remaining relevant to block duration and aggregate loss.
+
+\subsection{Full-prefix partitions and a local obstruction}
+\label{covnew:full-section}
+
+To cover an even prefix of length $2M$ completely by adjacent even blocks,
+every boundary must have the original parity. Put
+\[
+ A_b=B_{2b}-3b-1,\qquad
+ W_k=\max\{T_{2k-1}-(3k-1),T_{2k}-3k\}.
+\]
+The anchors $A_b$ are nondecreasing, with increments zero or one.
+A block of pairs $(b,c]$ is valid exactly when
+$\max_{b<k\le c}W_k\le A_b$.
+
+\begin{proposition}[Canonical full-prefix partition]
+\label{covnew:greedy}
+A full-prefix partition exists if and only if $W_k\le A_{k-1}$ for
+every $1\le k\le M$. When it exists, repeatedly taking the longest valid
+block minimizes the number of blocks. If $F(b)$ is the largest valid
+end from pair boundary $b$, with the empty interval allowed, the greedy
+ends $g_0=0$, $g_{j+1}=F(g_j)$ reach $M$ in at most $J$ steps exactly
+when a partition into at most $J$ blocks exists.
+\end{proposition}
+\begin{proof}
+A block containing pair $k$ starts at some $b\le k-1$, so validity gives
+$W_k\le A_b\le A_{k-1}$. Conversely these individual conditions permit
+the partition into single pairs. The map $F$ is nondecreasing: if
+$b'\le F(b)$, the suffix of that valid block is valid from $b'$ because
+$A_{b'}\ge A_b$; if $b'>F(b)$, then $F(b')\ge b'>F(b)$ directly.
+Induction therefore bounds the end of every valid $j$-block prefix by
+$g_j$, proving optimality. Each nonterminal greedy end has the witness
+$W_{g_j+1}>A_{g_{j-1}}$ that its preceding block cannot extend further.
+\end{proof}
+
+One bad aligned pair can consequently defeat every full-prefix partition;
+failure need not imply many restarts. This is compatible with positive
+formal valuations. In twelve barrier increments there is an aligned
+$2,2$ pair: otherwise the six pair sums would total eighteen, contrary
+to $3^{12}>2^{19}$. Its following increments are $1,2$, since
+$3^3<2^5$ prohibits $2,2,2$ and $3^2>2^3$ prohibits $1,1$.
+Take an even prefix of length at least fourteen, set its new slacks to
+two, and lower just the endpoint of this $2,2$ pair and the next position
+to one. Positivity holds on entering the lower slack and on returning
+to two at a barrier increment two. Exactly the selected aligned pair is
+ineligible. Initial slack at least two permits the join to the fixed
+prefix, and a positive final increment permits completion to $S_n=U_n$.
+This control asserts neither the central-band endpoint nor actual-source
+compatibility.
+
+\subsection{The best published score with arbitrary gaps}
+\label{covnew:score-section}
+
+Skipping an early short block can improve the score when gaps are allowed,
+so full-prefix greedy is insufficient. Set
+\[
+ w=108477,\qquad c_{\rm b}=1530000,\qquad c_{\rm g}=60000.
+\]
+For schedules ending by the cut, maximize
+$wK-c_{\rm b}J-c_{\rm g}G$, with $G$ counting complementary intervals
+in all $m-1$ free nonterminal positions. The final unexposed gap is
+nonempty. Now let $F(a)$ denote the largest valid positional endpoint
+of the same parity as $a$, including the empty interval. For each parity,
+$F$ is nondecreasing: rebasing by two raises the cap because
+$B_{a+2}\ge B_a+3$.
+
+\begin{theorem}[Exact interrupted-cover score]
+\label{covnew:score}
+Let $C_i$ be the best prefix score with position $i$ covered and $D_i$
+the best score with it uncovered and its current gap already charged.
+With $C_0=0$, $D_0=-\infty$, and impossible states and empty maxima
+valued at $-\infty$,
+\begin{equation}
+ \begin{aligned}
+ D_i&=\max\{D_{i-1},C_{i-1}-c_{\rm g}\},\\
+ C_i&=wi-c_{\rm b}+
+ \max_{\substack{0\le a\le i-2,\ a\equiv i\pmod2\\F(a)\ge i}}
+ \bigl(\max\{C_a,D_a\}-wa\bigr).
+ \end{aligned}
+ \label{covnew:score-recurrence}
+\end{equation}
+The exact best score, including the compulsory final gap, is
+\begin{equation}
+ \mathcal M(T)=\max\{D_d,C_d-c_{\rm g}\}.
+ \label{covnew:score-value}
+\end{equation}
+If an actual feasible prefix satisfies
+\begin{equation}
+ \mathcal M(T)\ge72682(m-1)+2950000,
+ \label{covnew:source-target}
+\end{equation}
+the frozen interrupted-envelope theorem excludes every compatible
+critical-total central-band completion. If this inequality fails, no
+schedule ending by the cut meets that published sufficient inequality.
+\end{theorem}
+\begin{proof}
+An uncovered position either extends an already charged gap or begins
+one after a covered position, giving the first recurrence. A final block
+ending at $i$ starts at an eligible $a$, contributes $w(i-a)-c_{\rm b}$,
+and follows the best state $C_a$ or $D_a$. Adjacent blocks are allowed,
+so this gives both an upper bound and a realizing construction for $C_i$.
+The unexposed tail either extends the current gap for free or starts a
+gap after a covered cut position, proving \eqref{covnew:score-value}.
+Insert a maximizing schedule in Theorem~\ref{envnew:interrupted-exclusion}
+to obtain the implication; optimality gives the stated converse about
+its sufficient inequality.
+\end{proof}
+
+Both endpoint parities are processed separately by two-pointer searches
+for $F$: a valid suffix remains valid as its start advances, so only new
+length-two pieces need testing. For one endpoint parity in
+\eqref{covnew:score-recurrence}, eligible starts form a suffix of the
+introduced starts, since $F$ is nondecreasing. A monotone deque maintains
+$\max(C_a,D_a)-wa$, introducing $a=i-2$ and expiring starts with $F(a)<i$.
+A later dominating start expires no earlier, so discarding an older
+smaller value is safe. Each pointer and deque entry advances only
+linearly many times. The score therefore takes $O(d)$ arithmetic
+operations and storage for a supplied prefix. This is a diagnostic
+normal form, not a way to generate an astronomical actual prefix cheaply
+or a uniform source-dependent lower bound for $\mathcal M$.
+
+\subsection{The near-barrier formal obstruction}
+\label{covnew:obstruction-section}
+
+The full formal profile $S_i=U_i-1$ for $p<i<n$, with $S_n=U_n$,
+comes from Proposition~\ref{envnew:scattered-limit}. It gives $T_i=B_i-1$
+at the cut, and its endpoint is in the real band for $m\ge349$, without
+asserted integrality or source congruence.
+
+\begin{proposition}[Capacity and block-length obstruction]
+\label{covnew:slack-one}
+For this profile and $d\ge12$,
+\begin{equation}
+ K_{\max}=4d-2(B_d-B_0)<\frac56d+2\le\frac58m+2.
+ \label{covnew:slack-one-capacity}
+\end{equation}
+Every valid even cap block, including one after the declared cut, has
+length at most ten. No schedule in this profile meets the published
+interrupted-envelope sufficient inequality.
+\end{proposition}
+\begin{proof}
+Writing $b_i=B_i-B_{i-1}$, eligibility becomes $b_i+b_{i+1}=3$;
+the first condition in \eqref{covnew:eligible} is automatic. There are
+no adjacent ones. Since $3^{12}>2^{19}$, twelve increments contain at
+least seven twos and hence an adjacent $2,2$. Delete the $2,2$ edges.
+Each interior alternating component begins and ends in two; the first
+ends in two and the last begins in two. Every component therefore has
+enough twos to match every one. Every eligible edge uses one vertex
+with increment one, so the maximum matching size is exactly
+$2d-(B_d-B_0)$. This proves the equality. Since $\kappa>19/12$,
+$B_d-B_0>19d/12-1$, proving the bounds. Even before restart and gap
+charges, the required score exceeds this capacity bound by
+\[
+ 72682(m-1)+2950000-108477(5m/8+2)
+ =39071m/8+2660364>0.
+\]
+Independently, the last cap of a length-$2v$ block requires
+$B_{a+2v}-B_a\le3v$. For $v\ge6$, the comparisons
+$3^{12}>2^{19}$ and $3^2>2^3$ give $3^{2v}>2^{3v+1}$,
+forcing a barrier increase at least $3v+1$, a contradiction.
+Thus each block contributes at most
+$1084770-1530000=-445230$ before gap charges, while the required
+score is positive. This also excludes schedules beyond the cut.
+\end{proof}
+
+The actual-source gap remains: an argument must rule out such near-barrier
+behavior, prove enough capacity with affordable restarts, or supply a
+different sufficient restriction. Better search alone cannot make the
+published cap criterion cover this formal family. The finite driver
+compares the algorithms with exhaustive interval and schedule recurrences
+and checks the occupation bridge and obstruction controls; its $362{,}058$
+exact assertions are distinct from these uniform proofs.
+\source{research_directions/source-cover-continuation-2026-12-08/cover/CANONICAL_CAP_COVERS.md}
+\source{research_directions/source-cover-continuation-2026-12-08/cover/verify_cap_covers.py}
+\source{research_directions/source-cover-continuation-2026-12-08/cover/cap_cover_receipt.json}

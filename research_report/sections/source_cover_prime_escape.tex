@@ -1,0 +1,392 @@
+\subsection{Effective prime escape from near-target occupation}
+\label{primenew:setup}
+
+The actual order theorem supplies a missing hypothesis for counting
+finite return equations: the selected shallow states are distinct.
+The resulting arithmetic conclusion is a necessary prime-complexity
+condition for a survivor. It does not assume that the survivor is
+smooth, and it does not prove a contrary prime-support upper bound.
+
+Retain the complete actual-source, original-target, guard, feasibility,
+critical-total, endpoint, and no-suffix central-band contract of
+Section~\ref{survnew:contract}. In particular, $r=4+2^{54}j$, $j\ge0$,
+$L=2\cdot3^r+1$, $N=2^L-1$, $n=\lfloor17L/8\rfloor$, and $m=n-16$.
+Set $d=\lfloor3m/4\rfloor$ and $q=16+d$. Suppose the actual feasible
+prefix through $q$ fails the strict aggregate-loss test. Every actual
+full survivor of the declared critical central band has this property.
+Select all its shallow visits:
+\[
+ 16<i_1<\cdots<i_E\le q,\qquad
+ \delta_{i_a}=U_{i_a}-S_{i_a}\le3,\qquad Y_a=y_{i_a}.
+\]
+The weighted occupation result~\eqref{envnew:shallow-count}, the actual
+range bound of Corollary~\ref{envnew:actual-occupation}, and the actual
+order result of Corollary~\ref{ordnew:contract-order} give
+\begin{equation}
+ N\le Y_a<17N,\qquad Y_a\text{ pairwise distinct},\qquad
+ E>\mathsf a m-\mathsf b,
+ \quad \mathsf a=\frac{233093}{9000000},\quad
+ \mathsf b=\frac{21603677}{1000000}.
+ \label{primenew:occupation}
+\end{equation}
+Both coefficients of a consecutive selected return belong to $(1,16)$.
+If its complete positive valuation word has length $\ell$, total $w$,
+and ordered numerator $B$, then
+\begin{equation}
+ 2^w y'=3^\ell y+B,\qquad
+ |\ell\kappa-w|<4,\qquad
+ w\le\lfloor\ell\kappa\rfloor+4.
+ \label{primenew:return}
+\end{equation}
+All intermediate valuations remain in that word. No new suffix or
+terminal total is inferred from these return identities.
+
+Fix a nonempty finite dictionary $\mathcal C$ of rational centers
+$c=u_c/v_c\ge1$, in reduced form with positive odd numerators and
+denominators. Put
+\[
+ c_- =\min\mathcal C,\qquad c_+=\max\mathcal C,\qquad
+ Z_c(y)=v_cy+u_c.
+\]
+Let $\mathcal S$ be a finite prime pool containing $2$, and write
+$\sigma=|\mathcal S|$. Call a selected state \emph{covered} if
+$Z_c(y)$ is $\mathcal S$-smooth for at least one center. Let
+$U(\mathcal C,\mathcal S)$ count uncovered selected states. At every
+such state, \emph{each} center shift has a prime factor outside
+$\mathcal S$; different centers may use different primes.
+
+\begin{lemma}[Fixed nonzero return defects]
+\label{primenew:unit-count}
+Fix a positive valuation word $A$ with length $\ell$, total $w$, and
+ordered numerator $B$, and fix $c,c'\in\mathcal C$. If
+\[
+ \Delta_A(c,c')=B+2^wc'-3^\ell c\ne0,
+\]
+then there are at most $2^{16\sigma+16}$ distinct actual return pairs
+of this word for which both corresponding shifted numerators are
+$\mathcal S$-smooth.
+\end{lemma}
+
+\begin{proof}
+Write $v=v_c$, $v'=v_{c'}$, $Z=Z_c(y)$, and $Z'=Z_{c'}(y')$.
+The exact shifted equation is
+\begin{equation}
+ 2^wvZ'-3^\ell v'Z=vv'\Delta_A(c,c')=:T\ne0.
+ \label{primenew:shifted-equation}
+\end{equation}
+Dividing by $T$ gives $aZ'+bZ=1$ with two fixed nonzero rational
+coefficients. The group of positive rational $\mathcal S$-units has
+rank $\sigma$, so its product with itself has rank $2\sigma$.
+Adjoin the single coefficient pair $(a,b)$. The resulting subgroup
+of $(\mathbb C^*)^2$ has rank at most $2\sigma+1$, and every scaled
+solution $(aZ',bZ)$ belongs to it.
+
+Theorem~1.1 of Beukers--Schlickewei~\cite{beukersschlickewei1996}
+bounds the solutions of $X+Y=1$ in the rational-power closure of
+a rank-$\rho$ finitely generated subgroup by $2^{8\rho+8}$.
+It therefore gives
+\[
+ 2^{8(2\sigma+1)+8}=2^{16\sigma+16}
+\]
+as a valid upper bound here. Scaling is injective, as are the affine
+maps defining $Z$ and $Z'$. This proves the endpoint-pair count.
+Coefficient primes are charged by the one additional generator;
+they are not added individually to the prime pool. Negative
+coefficients are permitted, and their signs contribute only torsion.
+\end{proof}
+
+This is a new published input for the sharper bound in this section.
+The cited journal publication is from 1996; the accessible author
+manuscript inspected for its first-page theorem has a 2007 typesetting
+date. The local application retains the additional rank explicitly.
+Neither the published unit theorem nor the inherited Rhin estimate
+used for actual order is proved by the finite checks below.
+
+\subsection{Zero-defect chains and a positive proportion of escaping visits}
+\label{primenew:general-escape}
+
+Define the effective rational and integer constants
+\begin{equation}
+ \eta_{\mathcal C}=\frac{3c_+}{3c_+-1}>1,\qquad
+ R_{\mathcal C}=\min\{k\ge1:
+       \eta_{\mathcal C}^{k}\ge17c_+/c_-\}.
+ \label{primenew:zero-constant}
+\end{equation}
+The integer is computable using rational power comparisons alone.
+
+\begin{lemma}[Bounded zero-defect chains]
+\label{primenew:zero-chain}
+A consecutive chain of selected states with assigned centers in
+$\mathcal C$ and zero defect at every connecting return contains at
+most $R_{\mathcal C}$ vertices. Return lengths and positive valuations
+may vary along the chain.
+\end{lemma}
+
+\begin{proof}
+Zero defect means $2^wc'=3^\ell c-B>0$. Consequently
+\begin{equation}
+ \frac{(y'+c')/c'}{(y+c)/c}
+ =\frac{3^\ell c}{2^wc'}
+ =\frac1{1-B/(3^\ell c)}
+ \ge\frac1{1-1/(3c_+)}=\eta_{\mathcal C}.
+ \label{primenew:zero-growth}
+\end{equation}
+The first term of the ordered numerator gives $B\ge3^{\ell-1}$;
+the denominator is positive by the zero-defect identity. Meanwhile
+\[
+ 1+N/c_+\le(y+c)/c<1+17N/c_-.
+\]
+The ratio of the two extremes is strictly less than $17c_+/c_-$.
+A chain with $R_{\mathcal C}$ edges would multiply the displayed
+quantity by at least that factor, a contradiction. It therefore has
+at most $R_{\mathcal C}-1$ edges and $R_{\mathcal C}$ vertices.
+\end{proof}
+
+For $\mathcal C=\{1\}$, one has $\eta_{\mathcal C}=3/2$ and
+$R_{\mathcal C}=7$, since $3^6<17\cdot2^6$ and
+$3^7>17\cdot2^7$. A bounded near-target range is essential here;
+the lemma asserts no uniform chain bound on an arbitrary orbit.
+
+For an integer cutoff $D\ge1$, put
+\begin{equation}
+ W_D=\lfloor D\kappa\rfloor+4,\qquad
+ B_D=\left\lfloor\frac{d-1}{D+1}\right\rfloor,\qquad
+ F_D(\mathcal C,\sigma)
+   =|\mathcal C|^2\,2^{W_D+16\sigma+16}.
+ \label{primenew:dictionary-bound}
+\end{equation}
+The floor in $W_D$ can be evaluated by the exact bit length of $3^D$.
+
+\begin{theorem}[Effective simultaneous prime escape]
+\label{primenew:escape}
+Under the complete actual loss-failure hypotheses, for every $D\ge1$,
+\begin{equation}
+ \begin{split}
+ U(\mathcal C,\mathcal S)
+ &\ge\frac{E-R_{\mathcal C}(1+B_D+F_D(\mathcal C,\sigma))}
+              {R_{\mathcal C}+1}\\
+ &>\frac{\mathsf a m-\mathsf b
+           -R_{\mathcal C}(1+B_D+F_D(\mathcal C,\sigma))}
+             {R_{\mathcal C}+1}.
+ \end{split}
+ \label{primenew:escape-count}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $E\ge2$, consecutive selected gaps have total length
+$i_E-i_1\le d-1$, so at most $B_D$ have length greater than $D$.
+For $E\le1$ there are no gaps, and the same upper bound holds.
+Every remaining word has total at most $W_D$ by
+\eqref{primenew:return}. The number of positive compositions of
+totals one through $W_D$ is $2^{W_D}-1$.
+
+Choose one smooth center at each covered vertex. For each short word
+and ordered center pair, Lemma~\ref{primenew:unit-count} bounds its
+nonzero-defect covered returns. Their actual starting states are
+distinct by the order theorem, so repeated occurrences of the same
+word still give distinct endpoint pairs. There are fewer than
+$F_D(\mathcal C,\sigma)$ such edges in total.
+
+Delete the $U=U(\mathcal C,\mathcal S)$ uncovered vertices from the
+selected path, and then its remaining long and nonzero-defect edges.
+At most $U+1+B_D+F_D(\mathcal C,\sigma)$ covered components remain.
+Every component is a zero-defect chain, so Lemma~\ref{primenew:zero-chain}
+gives
+\[
+ E-U\le R_{\mathcal C}
+       \bigl(U+1+B_D+F_D(\mathcal C,\sigma)\bigr).
+\]
+Rearrange and use~\eqref{primenew:occupation}. Empty selected sets
+and components obey the same inequality; no artificial return between
+nonadjacent covered states is inserted.
+\end{proof}
+
+Taking $D=64R_{\mathcal C}-1$ gives the concrete consequence
+\begin{equation}
+ U(\mathcal C,\mathcal S)>
+ \frac{(\mathsf a-3/256)m-\mathsf b
+       -R_{\mathcal C}(1+F_D(\mathcal C,\sigma))}
+      {R_{\mathcal C}+1},\qquad
+ \mathsf a-\frac3{256}=\frac{510497}{36000000}>0.
+ \label{primenew:explicit-density}
+\end{equation}
+Indeed, $R_{\mathcal C}B_D\le3m/256$. This is a positive linear
+bound after an explicit constant threshold whenever the center
+dictionary and a bound on the pool size are fixed. The identities
+of the primes may vary between sources. Integer certificates use
+the maximum of zero and one plus the floor of a strict lower bound.
+
+\begin{corollary}[Growing prime pools]
+\label{primenew:growing-pools}
+Along any sequence of actual loss failures with $m\to\infty$, keep
+$\mathcal C$ fixed and allow arbitrary prime pools $\mathcal S_m$.
+If $2^{16|\mathcal S_m|}=o(m)$, then
+\begin{equation}
+ \liminf\frac{U(\mathcal C,\mathcal S_m)}m
+       \ge\frac{\mathsf a}{R_{\mathcal C}+1}>0.
+ \label{primenew:liminf}
+\end{equation}
+The pools may be chosen after their respective trajectories are known.
+\end{corollary}
+
+\begin{proof}
+For each fixed $D$, the nonzero-edge bound divided by $m$ tends to
+zero, and $B_D/m\le3/(4(D+1))$. Divide
+\eqref{primenew:escape-count} by $m$ and take the lower limit to obtain
+\[
+ \liminf\frac{U(\mathcal C,\mathcal S_m)}m
+ \ge\frac{\mathsf a-3R_{\mathcal C}/(4(D+1))}{R_{\mathcal C}+1}.
+\]
+This holds for every fixed $D$. Taking the supremum of these lower
+bounds proves~\eqref{primenew:liminf}. The dictionary is fixed before
+each lower-limit argument; no estimate at a moving horizon is used.
+All finite counts are uniform in the prime identities.
+\end{proof}
+
+For example, $|\mathcal S_m|\le\lfloor\log_2(m)/32\rfloor$ suffices,
+because $2^{16|\mathcal S_m|}\le\sqrt m$. Take $\mathcal S_m$ to be
+all primes at most $b_m=\lfloor\log_2(m)/32\rfloor$, once $b_m\ge2$.
+Its cardinality is at most $b_m$, without a prime-counting theorem.
+Thus a positive proportion of the selected near-target visits has,
+for every $c\in\mathcal C$, a prime factor greater than $b_m$ in
+$Z_c(y)$. For $\mathcal C=\{1\}$, the coefficient in
+\eqref{primenew:liminf} is $233093/72000000$.
+\source{research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md}
+
+\subsection{An explicit lower bound for the shallow prime-support union}
+\label{primenew:support}
+
+The single center $c=1$ permits a smaller word cutoff and a direct
+support bound. For a positive valuation word $A$ of length $\ell$
+and total $w$, define
+\[
+ \mathcal E(A)=B(A)+2^w-3^\ell.
+\]
+Appending a valuation $a\ge1$ gives the exact recurrence
+\begin{equation}
+ \mathcal E(Aa)=3\mathcal E(A)+2^w(2^a-2).
+ \label{primenew:defect-recurrence}
+\end{equation}
+Starting with the empty word, the defect is therefore nonnegative,
+and vanishes precisely for all-one words. Their actual returns obey
+$y'+1=(3/2)^\ell(y+1)$. Since all selected shifted states lie in
+$[N+1,17N+1)$, seven successive zero-defect edges are impossible.
+
+\begin{lemma}[Many short nonzero returns]
+\label{primenew:short-count}
+Let $F$ count consecutive selected returns of length at most $255$
+with nonzero defect. Then
+\begin{equation}
+ F>\frac{110909}{144000000}m-\frac{28603677}{7000000},
+ \qquad m\ge20000\ \Longrightarrow\ F>m/2000.
+ \label{primenew:short-density}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $B_{\rm long}$ count gaps of length at least $256$. Deleting these
+and the $F$ short nonzero gaps leaves zero chains with at most seven
+vertices, so $E\le7(1+F+B_{\rm long})$. If $E\ge2$, their total span
+is at most $d-1$, giving
+\[
+ B_{\rm long}\le\left\lfloor\frac{d-1}{256}\right\rfloor
+       <\frac{3m}{1024}.
+\]
+For $E\le1$, there are no gaps and this still holds. Combine with
+\eqref{primenew:occupation}; the slope and intercept are
+\[
+ \frac{\mathsf a}{7}-\frac3{1024}=\frac{110909}{144000000},
+ \qquad 1+\frac{\mathsf b}{7}=\frac{28603677}{7000000}.
+\]
+The difference from $m/2000$ is increasing, and at $m=20000$ equals
+\mbox{$83020657/63000000>0$}.
+\end{proof}
+
+\begin{theorem}[Effective shallow prime-support growth]
+\label{primenew:support-growth}
+Let $\sigma_{\rm sh}(r)$ be the number of distinct primes dividing
+at least one selected integer $Y_a+1$, with empty union of size zero.
+Every actual feasible loss failure satisfies
+\begin{equation}
+ \sigma_{\rm sh}(r)\ge
+ \max\left\{0,\left\lfloor\frac{3r-866}{32}\right\rfloor+1\right\}.
+ \label{primenew:parameter-support}
+\end{equation}
+For $r\ge834$, and hence for every nonbase certified parameter,
+$\sigma_{\rm sh}(r)\ge\lfloor r/16\rfloor$.
+\end{theorem}
+
+\begin{proof}
+For a short return, $w<255\kappa+4<409$, by the exact comparison
+$3^{255}<2^{405}$; thus $w\le408$. There are fewer than $2^{408}$
+positive valuation words of total at most $408$. For a fixed nonzero
+word, its shifted equation is
+\[
+ 2^w(Y'+1)-3^\ell(Y+1)=\mathcal E(A)>0.
+\]
+If $F=0$, the count below is immediate. Otherwise the shallow support
+union contains $2$, since every $Y_a+1$ is positive and even.
+Lemma~\ref{primenew:unit-count}, applied to the union of the shallow
+prime supports, bounds its distinct pairs by $2^{16\sigma_{\rm sh}+16}$.
+The actual starting states are pairwise distinct. Consequently
+\begin{equation}
+ F<2^{16\sigma_{\rm sh}+424},\qquad
+ F>0\ \Longrightarrow\
+ \sigma_{\rm sh}>\frac{\log_2 F-424}{16}.
+ \label{primenew:support-unit-bound}
+\end{equation}
+For $a=3^r$ and $r\ge4$, the exact identity
+\[
+ m=4a-14+\left\lfloor\frac{2a+1}{8}\right\rfloor
+\]
+gives $m\ge4a$. For $r\ge8$, also $m\ge27870>20000$, so
+Lemma~\ref{primenew:short-count} yields $F>3^r/500$. Hence
+\[
+ \sigma_{\rm sh}>
+ \frac{r\kappa-\log_2(500)-424}{16}
+ >\frac{3r-866}{32},
+\]
+using $3^2>2^3$ and $500<2^9$. Integer rounding proves
+\eqref{primenew:parameter-support}; for $4\le r<8$ its right side
+is zero. Finally, for $r\ge834$,
+$(3r-866)/32\ge r/16-1$, giving the asserted simpler integer bound.
+\end{proof}
+
+At least $\max\{0,\lfloor r/16\rfloor-2\}$ of these primes lie
+outside $\{2,3\}$ for $r\ge834$. An independently proved upper
+bound $\sigma_{\rm sh}(r)\le\sigma_0$ would exclude the retained
+central band whenever
+\begin{equation}
+ 3r\ge32\sigma_0+866.
+ \label{primenew:conditional-exclusion}
+\end{equation}
+A simpler sufficient threshold is
+$r\ge\max\{834,16(\sigma_0+1)\}$. These are effective conditional
+exclusions; their prime-support upper-bound premise remains unproved.
+The support count concerns the union across the shallow visits, not
+each individual state. No smoothness of intermediate states is used.
+\source{research_directions/source-cover-continuation-2026-12-08/source/SHALLOW_PRIME_SUPPORT.md}
+
+\subsection{Verification and the remaining arithmetic obligation}
+\label{primenew:scope}
+
+The general escape verifier records $388{,}369$ exact finite assertions
+on shifted identities, rational-center zero growth, coefficient ranks,
+path deletion, and density constants. The specialized support verifier
+records $251{,}827$ assertions on defect recurrences, complete positive
+word cylinders, short-return counts, parameter rounding, and the guarded
+base-source prefix. Their receipts bind the proof notes and dependencies.
+Independent internal reviews inspect the arguments and those bindings;
+the finite checks do not establish the imported deep estimates or
+replay a nonbase residual trajectory.
+
+The new results force many near-target visits outside any sufficiently
+small prime pool. They do not show that the prescribed source has
+bounded prime support, provide a qualifying cap cover, or prove an
+occupation upper bound. Distinctness and the zero/nonzero split are now
+available for the finite return method. A source-specific arithmetic
+upper bound contradicting~\eqref{primenew:escape-count} or
+\eqref{primenew:parameter-support} is still required to exclude the
+remaining critical band by this route. Other totals, other bands, and
+uniform coefficient crossing remain outside these conclusions.

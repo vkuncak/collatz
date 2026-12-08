@@ -50,6 +50,10 @@ Other bands, deficient totals, and residual parameters also remain.
 A family exclusion is a uniform theorem with its stated hypotheses; it is
 not an exhaustive source-coverage theorem.
 
+The current **367-page report** integrates these proofs in Section 4,
+including a high-level explanation of how the endpoint bands could feed
+a complete descent proof. The source component remains separately frozen.
+
 ## Repository layout
 
 | Directory | Contents |
@@ -121,7 +125,7 @@ python tools/replay_historical.py --cycle 12
 
 Choose `--cycle 1` through `--cycle 12`; see the
 [archive guide](historical/README.md) for options.
-The cleanup validation freshly replayed cycle 12: all 31 test groups and
+The preceding cleanup validation freshly replayed cycle 12: all 31 test groups and
 three experiment jobs passed. This is recorded separately from the
 original research milestone and does not imply a new replay of every
 historical suite or the external Lean toolchain.

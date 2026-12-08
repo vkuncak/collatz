@@ -20,7 +20,8 @@ Do not merge or force-push without the corresponding authorization.
 | `research/precision-constrained-lattice-2026-12-08` | `0e3e9c06777035cccd206d6218cc34d20705dec0` | [PR #39](https://github.com/vkuncak/collatz/pull/39) is merged | Verified report head `e4ab65c2c398290a80af00d5bc20d95e92cc721f`; frozen mathematics `7a4acf164a739e90bd93ccad589becfc690bde44`, integrated into the 461-page report. |
 | `research/endpoint-height-selection-2026-12-08` | `e4ab65c2c398290a80af00d5bc20d95e92cc721f` | [PR #40](https://github.com/vkuncak/collatz/pull/40) is merged | Verified frozen head `b2d61acb1f47265f2baf3d47b491ecb544c8ed94`: completed 28-file component; report integration follows in the sufficient-set checkpoint. |
 | `research/sufficient-set-mergers-2026-12-08` | `b2d61acb1f47265f2baf3d47b491ecb544c8ed94` | [PR #41](https://github.com/vkuncak/collatz/pull/41) is merged | Frozen mathematics `dcfa08af6feeb24627ecd65fe17a7b12a8785b8a`: 41 files, 8,960 primary and 972 independent review controls. Published report head `cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f`; 479-page report. |
-| `research/sufficient-set-residuals-2026-12-08` | `cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f` | Next checkpoint after merged PR #41, targeting main; parent ancestry verified | Frozen mathematics `5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146`: 28 files, 19,454 primary and 814 independent controls; uniform residual reductions, necessary word lengths and explicit remaining classes. Current report: 484 pages, new Section 3 on pp. 29–32. |
+| `research/sufficient-set-residuals-2026-12-08` | `cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f` | [PR #42](https://github.com/vkuncak/collatz/pull/42) follows merged #41 and targets main; parent ancestry verified | Verified report head `77fb8e8bf4b5afd451cbbc730577e7c3199c565e`; frozen mathematics `5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146`: 28 files, 19,454 primary and 814 independent controls. Current report: 484 pages, new Section 3 on pp. 29–32. |
+| `research/recursive-sufficient-set-2026-12-08` | `77fb8e8bf4b5afd451cbbc730577e7c3199c565e` | Next checkpoint after PR #42 | Completed 20-file mathematical component: 604 primary, 5,188 co-developer and 83 independent controls; recursive families, deepest-prefix test, exact missing annulus17 and finite-base direct-ancestor limitation. Current 484-page report remains frozen. |
 
 The merged `research/changing-slack-renewals-2026-12-08` remote branch
 has been deleted. Its research snapshots `29954f0`, `ce24e17` and report
@@ -38,9 +39,9 @@ Parallel tasks now have distinct ownership:
 | Owner | Paths and focus |
 |---|---|
 | Lead/integration | Root guidance, report, aggregate receipts, branch registry, Git and PR publication; root component overview and next-source task. |
-| Dynamics | `research_directions/sufficient-set-residuals-2026-12-08/dynamics/`: post-exit descending refinements and remaining merger-length lower bound. |
-| Arithmetic | `research_directions/sufficient-set-residuals-2026-12-08/arithmetic/`: unbounded inverse family and direct-ancestor depth barrier. |
-| Strategy | `research_directions/sufficient-set-residuals-2026-12-08/review/`: independent combined scope and source-condition review. |
+| Dynamics | `research_directions/recursive-sufficient-set-2026-12-08/review/`: co-developer recursive-prefix reconstruction; next small forward/merger calibration is isolated in `research_report/build/two-arm-annulus-next/`. |
+| Arithmetic | `research_directions/recursive-sufficient-set-2026-12-08/arithmetic/` and separate global review: complete family proof and independent source-coverage review. |
+| Strategy | `research_directions/recursive-sufficient-set-2026-12-08/global/`: exact source coverage, deepest-prefix collapse and remaining annulus. |
 
 The active component paths are relative to the repository root. Reviewers
 report findings to the owner; shared report/root files remain lead-owned.

@@ -1,0 +1,142 @@
+{
+  "status": "passed",
+  "assertions": 5188,
+  "categories": {
+    "actual_membership_without_size_budget_negative_control": 8,
+    "actual_recursive_base_guards": 234,
+    "arbitrary_binary_word_and_common_remainder_refinements": 20,
+    "binary_cylinder_by_actual_bit_lifting": 456,
+    "canonical_receipt_inspected_without_replay": 6,
+    "common_refinement_ancestor_guards": 588,
+    "common_refinement_source_forward_guards": 456,
+    "complete_forward_affine_reconstruction": 11,
+    "exact_strict_contraction": 11,
+    "fixed_prefix_leftovers_for_all_eligible_runs": 12,
+    "forward_derived_parameter_class_and_exact_unit": 11,
+    "independent_source_coordinate_CRT": 16,
+    "inverse_F_calibration_and_cross_N_overlap": 2,
+    "original_source_and_same_set": 22,
+    "prefix_affine_and_length": 6,
+    "three_residue_cases_and_all_positive_lifts": 13,
+    "uniform_budget_and_exact_odd_count": 6,
+    "whole_certificate_forward_guards": 1973,
+    "whole_common_refinement_finite_no_descent": 422,
+    "whole_joint_progression": 618,
+    "whole_prefix_source_progression": 297
+  },
+  "selected_depth_and_run_records": [
+    {
+      "N": 3,
+      "k": 0,
+      "D": 2,
+      "r": 4,
+      "direct_length": 6,
+      "odd_count": 4,
+      "source_bits": 11,
+      "target_bits": 10
+    },
+    {
+      "N": 4,
+      "k": 1,
+      "D": 3,
+      "r": 3,
+      "direct_length": 6,
+      "odd_count": 4,
+      "source_bits": 11,
+      "target_bits": 10
+    },
+    {
+      "N": 4,
+      "k": 1,
+      "D": 3,
+      "r": 27,
+      "direct_length": 30,
+      "odd_count": 28,
+      "source_bits": 49,
+      "target_bits": 34
+    },
+    {
+      "N": 5,
+      "k": 2,
+      "D": 10,
+      "r": 14,
+      "direct_length": 24,
+      "odd_count": 16,
+      "source_bits": 30,
+      "target_bits": 28
+    },
+    {
+      "N": 5,
+      "k": 2,
+      "D": 10,
+      "r": 50,
+      "direct_length": 60,
+      "odd_count": 52,
+      "source_bits": 84,
+      "target_bits": 62
+    },
+    {
+      "N": 12,
+      "k": 9,
+      "D": 65,
+      "r": 103,
+      "direct_length": 168,
+      "odd_count": 112,
+      "source_bits": 182,
+      "target_bits": 173
+    },
+    {
+      "N": 12,
+      "k": 9,
+      "D": 65,
+      "r": 211,
+      "direct_length": 276,
+      "odd_count": 220,
+      "source_bits": 351,
+      "target_bits": 278
+    },
+    {
+      "N": 13,
+      "k": 10,
+      "D": 72,
+      "r": 114,
+      "direct_length": 186,
+      "odd_count": 124,
+      "source_bits": 202,
+      "target_bits": 191
+    },
+    {
+      "N": 13,
+      "k": 10,
+      "D": 72,
+      "r": 234,
+      "direct_length": 306,
+      "odd_count": 244,
+      "source_bits": 392,
+      "target_bits": 311
+    },
+    {
+      "N": 20,
+      "k": 17,
+      "D": 139,
+      "r": 227,
+      "direct_length": 366,
+      "odd_count": 244,
+      "source_bits": 392,
+      "target_bits": 371
+    },
+    {
+      "N": 20,
+      "k": 17,
+      "D": 139,
+      "r": 395,
+      "direct_length": 534,
+      "odd_count": 412,
+      "source_bits": 656,
+      "target_bits": 537
+    }
+  ],
+  "provenance": "Co-developer mathematical reconstruction; separate from primary and author-independent controls.",
+  "canonical_primary_assertions_not_replayed": 353,
+  "scope": "Separate exact controls of the full new arithmetic proof, not a broad suite or universal coverage proof."
+}

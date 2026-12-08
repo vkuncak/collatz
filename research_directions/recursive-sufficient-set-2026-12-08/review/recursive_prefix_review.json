@@ -1,0 +1,19 @@
+{
+  "status": "accepted_with_stated_hypotheses",
+  "co_developer_assertions": 5188,
+  "author_independent_assertions": 0,
+  "reviewed_full_new_arithmetic_proof": true,
+  "current_report_inclusion_claimed": false,
+  "sha256": {
+    "research_directions/sufficient-set-residuals-2026-12-08/FOLLOWUP_NOTE.md": "7315fb89b1c955e7b5375283d4b4799cbcf572adcda74814dc49251a68846a95",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/RESIDUAL_INVERSE_FAMILY.md": "ab9375476b48322c6e625783ee16c2e0037eb119d76f304ae9f4bb2fdbe68041",
+    "research_directions/sufficient-set-mergers-2026-12-08/expanding/EXPANDING_RETURN_CYLINDERS.md": "0728def270b43152efa2899f253f440fc138cb7872cee99cc3b988d237e980f8",
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/POST_EXIT_RETURN_CYLINDERS.md": "c1b90fbf3b1985b80f2d2ff11c0e328b2552c2b236f7b4731da850ecf058c06e",
+    "research_directions/recursive-sufficient-set-2026-12-08/arithmetic/RECURSIVE_PREFIX_FAMILIES.md": "ba478f92a004857cd20c3886013ea24965546db61a930f9355225030b77c149a",
+    "research_directions/recursive-sufficient-set-2026-12-08/arithmetic/verify_recursive_prefix.py": "11317253bfec99ea64f2d5c71d84fd2cd52bcecc97d169651b15b8147a496c7b",
+    "research_directions/recursive-sufficient-set-2026-12-08/arithmetic/validation.json": "8ef973f59127c0757f9bd68e2225d5b2126cfa8962523c116a096625d6451a7f",
+    "research_directions/recursive-sufficient-set-2026-12-08/review/RECURSIVE_PREFIX_REVIEW.md": "6256593dedfce61664df0fcb8515ce6ee91fe70ae46af90b56dd4179141fdfcf",
+    "research_directions/recursive-sufficient-set-2026-12-08/review/verify_recursive_prefix_review.py": "93e882384379b9ce24ee92e51a110e565d12c824d5de05292ddc2aa1f8155e57",
+    "research_directions/recursive-sufficient-set-2026-12-08/review/recursive_prefix_controls.json": "a8b68f467fb21c0d16b67b16eed5b018e1e72dee948f016b99cc5d9f663a86a0"
+  }
+}

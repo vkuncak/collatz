@@ -1,0 +1,184 @@
+{
+  "status": "passed",
+  "assertions": 353,
+  "categories": {
+    "all_prefix_guards_on_whole_source_progression": 16,
+    "binary_guards_retain_ternary_run_condition": 7,
+    "complete_recursive_residue_table": 3,
+    "complete_source_class_and_same_set_membership": 20,
+    "coprime_full_source_crt": 7,
+    "direct_actual_forward_orientation_controls": 40,
+    "distinct_neighborhoods_can_give_the_same_family": 1,
+    "exact_integer_slope_margin": 20,
+    "exact_prefix_affine_constant_and_sign": 16,
+    "exact_source_valuation_and_unit_condition": 20,
+    "explicit_repeated_word_parameter_congruence": 3,
+    "explicit_unbounded_fixed_prefix_leftovers": 16,
+    "finite_no_descent_integer_threshold": 1,
+    "long_no_descent_prefix_coexists_with_smaller_ancestor": 3,
+    "membership_and_actualness_do_not_replace_size_budget": 1,
+    "normalized_unit_condition_is_exact": 24,
+    "one_eligible_unit_out_of_six": 4,
+    "prefix_counts_and_base_residue": 16,
+    "retained_full_inverse_offset": 20,
+    "reverse_forward_affine_crosscheck_of_prefix": 16,
+    "same_smaller_ancestor_on_binary_refinement": 7,
+    "selected_family_lies_in_prior_exact_common_remainder": 4,
+    "selected_prefix_calibrations": 1,
+    "two_residue_classes_fail_every_allowed_run_at_fixed_N": 4,
+    "uniform_linear_length_and_odd_count_budget": 16,
+    "uniform_strict_original_source_size": 20,
+    "whole_class_actual_reversed_forward_word": 20,
+    "whole_class_inverse_guards_and_target_progression": 20,
+    "whole_progression_binary_prefix_is_actual": 7
+  },
+  "prefix_examples": [
+    {
+      "N": 3,
+      "k": 0,
+      "D": 2,
+      "Z": 80,
+      "U": 3,
+      "safe_run": 4,
+      "canonical_run": 4
+    },
+    {
+      "N": 4,
+      "k": 1,
+      "D": 3,
+      "Z": 53,
+      "U": 2,
+      "safe_run": 3,
+      "canonical_run": 27
+    },
+    {
+      "N": 12,
+      "k": 9,
+      "D": 65,
+      "Z": 36893488143749120,
+      "U": 1366425486805523,
+      "safe_run": 103,
+      "canonical_run": 211
+    },
+    {
+      "N": 13,
+      "k": 10,
+      "D": 72,
+      "Z": 1574122160799962432,
+      "U": 58300820770368979,
+      "safe_run": 114,
+      "canonical_run": 234
+    },
+    {
+      "N": 18,
+      "k": 15,
+      "D": 119,
+      "Z": 911679009363985441384299378005,
+      "U": 33765889235703164495714791778,
+      "safe_run": 193,
+      "canonical_run": 349
+    }
+  ],
+  "family_examples": [
+    {
+      "N": 3,
+      "run": 4,
+      "x": 1154,
+      "y": 911,
+      "source_period": 2187,
+      "target_period": 1728,
+      "word_length": 6,
+      "odd_count": 4
+    },
+    {
+      "N": 13,
+      "run": 114,
+      "x": 3618366289134076963505937669937655485032388689213681478628777,
+      "y": 2438125949976531906137537608638223141006704450653279748095,
+      "source_period": 3930061525912861057173624287137506221892737197425280369698987,
+      "target_period": 2648152294616255947243223662915734269293181203133264560128,
+      "word_length": 186,
+      "odd_count": 124
+    }
+  ],
+  "binary_intersections": [
+    {
+      "N": 3,
+      "h": 1,
+      "run": 4,
+      "common_remainder_refinement": false,
+      "source_bit_length": 15,
+      "target_bit_length": 14,
+      "direct_inverse_length": 6,
+      "specified_forward_prefix_length": 6
+    },
+    {
+      "N": 13,
+      "h": 1,
+      "run": 114,
+      "common_remainder_refinement": false,
+      "source_bit_length": 207,
+      "target_bit_length": 197,
+      "direct_inverse_length": 186,
+      "specified_forward_prefix_length": 6
+    },
+    {
+      "N": 13,
+      "h": 15,
+      "run": 114,
+      "common_remainder_refinement": false,
+      "source_bit_length": 292,
+      "target_bit_length": 281,
+      "direct_inverse_length": 186,
+      "specified_forward_prefix_length": 90
+    },
+    {
+      "N": 13,
+      "h": 1,
+      "run": 114,
+      "common_remainder_refinement": true,
+      "source_bit_length": 214,
+      "target_bit_length": 204,
+      "direct_inverse_length": 186,
+      "specified_forward_prefix_length": 13
+    },
+    {
+      "N": 13,
+      "h": 15,
+      "run": 114,
+      "common_remainder_refinement": true,
+      "source_bit_length": 298,
+      "target_bit_length": 287,
+      "direct_inverse_length": 186,
+      "specified_forward_prefix_length": 97
+    },
+    {
+      "N": 13,
+      "h": 53,
+      "run": 114,
+      "common_remainder_refinement": true,
+      "source_bit_length": 526,
+      "target_bit_length": 516,
+      "direct_inverse_length": 186,
+      "specified_forward_prefix_length": 325
+    },
+    {
+      "N": 18,
+      "h": 15,
+      "run": 193,
+      "common_remainder_refinement": true,
+      "source_bit_length": 432,
+      "target_bit_length": 414,
+      "direct_inverse_length": 312,
+      "specified_forward_prefix_length": 97
+    }
+  ],
+  "scope": "Focused exact controls for the ordinary uniform proofs. N is a neighborhood, not exact valuation; cross-N classes can overlap. No whole-class or universal smaller-S coverage.",
+  "sha256": {
+    "research_directions/recursive-sufficient-set-2026-12-08/arithmetic/RECURSIVE_PREFIX_FAMILIES.md": "ba478f92a004857cd20c3886013ea24965546db61a930f9355225030b77c149a",
+    "research_directions/recursive-sufficient-set-2026-12-08/arithmetic/verify_recursive_prefix.py": "11317253bfec99ea64f2d5c71d84fd2cd52bcecc97d169651b15b8147a496c7b",
+    "research_directions/sufficient-set-residuals-2026-12-08/FOLLOWUP_NOTE.md": "7315fb89b1c955e7b5375283d4b4799cbcf572adcda74814dc49251a68846a95",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/RESIDUAL_INVERSE_FAMILY.md": "ab9375476b48322c6e625783ee16c2e0037eb119d76f304ae9f4bb2fdbe68041",
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/POST_EXIT_RETURN_CYLINDERS.md": "c1b90fbf3b1985b80f2d2ff11c0e328b2552c2b236f7b4731da850ecf058c06e"
+  }
+}

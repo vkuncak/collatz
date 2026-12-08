@@ -46,14 +46,21 @@ The sufficient-set mathematics is frozen and remotely verified at
 sufficient-set research in Section 2, pp. 22–28, and the preserved
 endpoint work in Section 15, pp. 146–154. No branch was rebased or force-pushed.
 
-## Active residual checkpoint after the report publication
+## Published residual checkpoint and active recursive continuation
 
 PR #41 is merged; its published head is remotely verified at
 **cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f**, including the 479-page
-report. Current branch: **research/sufficient-set-residuals-2026-12-08**,
+report. The residual branch, **research/sufficient-set-residuals-2026-12-08**,
 based on that exact head. Its PR will follow #41 and target main,
 after verifying the exact parent head's ancestry in the fetched main.
 No rebase, force-push or assistant merge has been performed.
+
+[PR #42](https://github.com/vkuncak/collatz/pull/42) is published and
+remotely verified at **77fb8e8bf4b5afd451cbbc730577e7c3199c565e**,
+including the 484-page report. The next active branch is
+**research/recursive-sufficient-set-2026-12-08**, based on that exact
+published head. Its intended merge order is after #42, and its PR will
+target that branch unless the parent merges first.
 
 The next component develops a direct-ancestor depth obstruction,
 an unbounded inverse family inside the prior common remainder,
@@ -75,11 +82,29 @@ blocks and 418 proof blocks and binds 1,107 sources. The preceding
 
 A late recursive-prefix idea is preserved separately in
 [FOLLOWUP_NOTE.md](research_directions/sufficient-set-residuals-2026-12-08/FOLLOWUP_NOTE.md).
-It is a next theorem candidate, outside the current independently bound
-theorem set and unused by the current proofs or report. Its separate
-proof/check exploration is isolated under
-`research_report/build/recursive-prefix-next/`; it is not part of this
-published mathematical component.
+It retains its provisional status in that frozen checkpoint and is
+unused by its proofs or report. The new recursive component supplies a
+separate full proof, with arithmetic ownership of the family, dynamics
+ownership of its co-developer reconstruction, and global ownership of
+the exact source coverage analysis. Arithmetic independently reviews
+the global theorem. The lead owns shared guidance, report and Git.
+
+The new [recursive component](research_directions/recursive-sufficient-set-2026-12-08/README.md)
+now has a full ordinary proof of selected smaller-ancestor families at
+every N, together with a separate exact coverage theorem. For a fixed
+x>20, all eligible recursive depths collapse to the single test at
+`N=v_3(x−20)`. The entire exact annulus `v_3(x−20)=17` is missed by
+this constructor and still intersects the common binary stress prefix
+at every h. The finite-base/direct-ancestor lemma shows why a complete
+system must use forward or genuine two-arm structure somewhere, or
+infinitely many separately proved base cases. The current 484-page PDF
+remains the preceding report; these new results are recorded separately.
+The completed 20-file component passes 604 primary controls, 5,188
+co-developer reconstruction controls and 83 author-independent review
+controls, with 22 review bindings. All 1,107 parent source hashes and
+28 frozen parent component files are preserved. The mathematical checker
+binds the parent report snapshot; the lead separately verifies that
+the 484-page report tree is unchanged at this checkpoint.
 
 ## Latest steering: sufficient-set mergers are the main search
 

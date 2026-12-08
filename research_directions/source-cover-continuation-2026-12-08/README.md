@@ -141,8 +141,9 @@ On the arithmetic route, distinctness and the unit-equation degeneracy
 split are now supplied. Fixed-prime coverage remains missing and is
 strongly constrained: a survivor must repeatedly leave too-small pools.
 The new bound gives an explicit contradiction **if** a contrary support
-or coverage upper bound can be proved from the special source. It is not
-such an upper bound itself.
+or escape upper bound can be proved from the special source. Equivalently,
+a sufficiently strong lower bound on shifted coverage could contradict
+the escape count. No such source estimate is established here.
 
 The next useful result must exploit the prescribed source beyond these
 generic guarded-orbit facts: force a score-passing interval schedule,

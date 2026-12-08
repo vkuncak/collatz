@@ -82,3 +82,15 @@ with the retained hypotheses. A new source-specific upper bound or
 exhaustive cover remains necessary. No historical proof or receipt is
 rewritten, and no historical research suite or Lean run is represented as
 replayed by this component.
+
+## Editorial correction during report integration
+
+After the initial milestone `1dd33a4758fbd37d87706039c01f994af7ac7bf1`,
+the report review caught a directional ambiguity in the component README:
+"coverage upper bound" should read "escape upper bound", or equivalently
+a sufficiently strong **lower** bound on shifted coverage. The theorem
+already lower-bounds the uncovered count `U`; its formulas, proofs,
+verifiers, receipts, and independent mathematical reviews are unchanged.
+The README wording is corrected here and the component manifest and
+validation bindings are regenerated. Repeated validation does not add to
+the recorded 1,294,252 distinct suite assertions.

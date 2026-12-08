@@ -5,9 +5,7 @@ This is an integrity check. It does not run the research tests, replay Lean,
 or establish that any proof or implementation is correct.
 """
 
-import hashlib
-import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import sys
 
@@ -15,20 +13,23 @@ import sys
 def main() -> int:
     report = Path(__file__).resolve().parent
     root = report.parent
-    manifest = json.loads((report / "source_manifest.json").read_text())
+    sys.path.insert(0, str(root / "tools"))
+    from repository_paths import RepositoryPaths, load_json
+
+    try:
+        paths = RepositoryPaths(root)
+        relocation_checks = paths.verify_relocations()
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(str(error), file=sys.stderr)
+        return 1
+    manifest = load_json(report / "source_manifest.json")
     failures = []
 
     def check(relative: str, expected: str) -> None:
-        path = (root / relative).resolve()
-        if not path.is_relative_to(root):
-            failures.append(f"Path outside repository: {relative}")
-            return
-        if not path.is_file():
-            failures.append(f"Missing source: {relative}")
-            return
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
-        if actual != expected:
-            failures.append(f"Hash mismatch: {relative}")
+        try:
+            paths.check_sha256(relative, expected)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            failures.append(str(error))
 
     sources = manifest["sources_sha256"]
     for relative, expected in sources.items():
@@ -43,13 +44,16 @@ def main() -> int:
     recorded_hashes = 0
     declarations = 0
     for relative in manifest["formal_receipts"]:
-        receipt_path = root / relative
-        receipt = json.loads(receipt_path.read_text())
+        try:
+            receipt = load_json(paths.resolve(relative))
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            failures.append(str(error))
+            continue
         if receipt["status"] != "passed":
             failures.append(f"Recorded formal receipt did not pass: {relative}")
         declarations += receipt["public_declarations_audited"]
         for name, expected in receipt["sha256"].items():
-            artifact = (receipt_path.parent / name).relative_to(root).as_posix()
+            artifact = (PurePosixPath(relative).parent / name).as_posix()
             check(artifact, expected)
             recorded_hashes += 1
 
@@ -66,6 +70,10 @@ def main() -> int:
 
     print(f"Research snapshot: {manifest['research_snapshot']}")
     print(f"Verified {len(sources)} source hashes, including {len(cited)} cited paths.")
+    if relocation_checks["archived_files"]:
+        relocated_sources = sum(relative in paths.files for relative in sources)
+        print(f"Verified {relocation_checks['archived_files']} preserved archive files; "
+              f"resolved {relocated_sources} frozen source paths through the exact relocation ledger.")
     print(f"Verified {recorded_hashes} recorded formal artifact hashes in "
           f"{len(manifest['formal_receipts'])} receipts.")
     print(f"Recorded audited Lean declarations: {declarations}.")

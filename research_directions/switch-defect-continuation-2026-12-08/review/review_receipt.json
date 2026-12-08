@@ -1,0 +1,817 @@
+{
+  "status": "passed",
+  "scope": "Independent finite exact controls; synthetic phases, not actual residual sources. Uniform proof is separate.",
+  "assertions": 1259,
+  "synthetic_phase_controls": [
+    {
+      "phase_index": 1,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 1,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 1,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 1,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 1,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 166,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 1,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 166,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 2,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 143,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 2,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 143,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 2,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 2,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 2,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 2,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 3,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 3,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 3,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 3,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 3,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 3,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 4,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 143,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 4,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 143,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 4,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 4,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 4,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 4,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 5,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 5,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 5,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 5,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 5,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 5,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 6,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 6,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 6,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 6,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 6,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 166,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 6,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 166,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 7,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 143,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 7,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 143,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 7,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 7,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 7,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 7,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 8,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 8,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 8,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 8,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 8,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 8,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 9,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 143,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 9,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 143,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 9,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 9,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 9,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 9,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 10,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 10,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 10,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 10,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 10,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 10,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 11,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 11,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 11,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 11,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 11,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 166,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 11,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 166,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 12,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 143,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 12,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 143,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 12,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 12,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 12,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 12,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 13,
+      "m": 349,
+      "initial_slack": 7,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 13,
+      "m": 349,
+      "initial_slack": 51,
+      "slots": 173,
+      "switch_slots": 144,
+      "original_initial_block_threshold": 131,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 13,
+      "m": 350,
+      "initial_slack": 7,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 13,
+      "m": 350,
+      "initial_slack": 51,
+      "slots": 174,
+      "switch_slots": 145,
+      "original_initial_block_threshold": 132,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 13,
+      "m": 400,
+      "initial_slack": 7,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    },
+    {
+      "phase_index": 13,
+      "m": 400,
+      "initial_slack": 51,
+      "slots": 199,
+      "switch_slots": 165,
+      "original_initial_block_threshold": 148,
+      "real_band_membership": true,
+      "actual_source_claim": false
+    }
+  ],
+  "terminal_only_frontloading_control": {
+    "same_terminal_prefix_total": 9,
+    "cap_word": [
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      8,
+      1
+    ],
+    "frontloaded_word": [
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      8,
+      1
+    ],
+    "strictly_larger_offset": true
+  },
+  "sha256": {
+    "research_directions/switch-defect-continuation-2026-12-08/review/SCATTERED_SWITCH_LIMITATION.md": "13b58d3d8eaa1919ad8113f8636179e9d112e40a6a1c821f64a9d66bba9fbeec",
+    "research_directions/switch-defect-continuation-2026-12-08/review/verify_review.py": "6b30ac46f463e992ea71084a981744851810405512f31ae7052b0d0774ea909e",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md": "bb906aeb0844c9c05b93a4b5f3a66daa1e119d80c9abbb47a48e133fd24479d1",
+    "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55"
+  }
+}

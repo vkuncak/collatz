@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "scope": "Fresh cycle-12 Python replay performed solely to validate archival relocation and the isolated replay launcher; no historical Lean build.",
+  "timing_relative_to_research": "This cleanup validation occurred after research milestone 31df963f17187c7166ee943d14595ade008cd7dc. The milestone research round did not replay historical suites; this later record does not alter that frozen statement.",
+  "validated_at_utc": "2026-12-08T14:15:08.276420+00:00",
+  "source_commit": "31df963f17187c7166ee943d14595ade008cd7dc",
+  "command": [
+    "python",
+    "tools/replay_historical.py",
+    "--cycle",
+    "12"
+  ],
+  "driver": "verify_cycle12.py",
+  "replay_workspace_at_validation": "/workspace/scratch/63d4fc36429a/collatz-history-replay-25244rmy",
+  "generated_receipt": {
+    "logical_path": "verification_cycle12/python_receipt.json",
+    "sha256": "bc4d138b0e136d7a33bd3086d64f11145ca3d96cd6c89253c05275b2987c3ab2",
+    "status": "passed",
+    "test_groups": 31,
+    "test_jobs": 3,
+    "experiment_jobs": 3,
+    "completed_at_utc": "2026-12-08T14:14:19.467985+00:00"
+  },
+  "jobs": [
+    {
+      "name": "connector_tail_tests",
+      "exit_code": 0,
+      "test_groups": 12,
+      "log": "verification_cycle12/connector_tail_tests.log",
+      "log_sha256": "fc635f2e30c2148c46fee0660e63c126006f23c7a759ae0a1adfcdc2694dee32"
+    },
+    {
+      "name": "connector_tail_arithmetic_tests",
+      "exit_code": 0,
+      "test_groups": 10,
+      "log": "verification_cycle12/connector_tail_arithmetic_tests.log",
+      "log_sha256": "bf1c2c52ab1009142ca0a4132d8ad8b8075bc2ce8056d2a77e22dbd255cc0156"
+    },
+    {
+      "name": "connector_tail_density_tests",
+      "exit_code": 0,
+      "test_groups": 9,
+      "log": "verification_cycle12/connector_tail_density_tests.log",
+      "log_sha256": "8633877fcc141ca0df064ab2ecd68162dee975f11d978e25c9d5e9eaaf0a74ce"
+    },
+    {
+      "name": "connector_tail_experiments",
+      "exit_code": 0,
+      "test_groups": 0,
+      "log": "verification_cycle12/connector_tail_experiments.log",
+      "log_sha256": "b5d3034f9f9fd0b6851b8488f4f82582ca6483dcf76e42d64716dce2fdcf8557"
+    },
+    {
+      "name": "connector_tail_arithmetic_experiments",
+      "exit_code": 0,
+      "test_groups": 0,
+      "log": "verification_cycle12/connector_tail_arithmetic_experiments.log",
+      "log_sha256": "f7bda04f504c35792e81e050c3618edc69e68e34376738e03fea7077c5cc6700"
+    },
+    {
+      "name": "connector_tail_density_experiments",
+      "exit_code": 0,
+      "test_groups": 0,
+      "log": "verification_cycle12/connector_tail_density_experiments.log",
+      "log_sha256": "8fd706fb1fe30d99ce297eda063586820d21dcd1afc95445422cf2afa4c2bdb5"
+    }
+  ],
+  "result_sha256": {
+    "collatz_ordinal/connector_tails/results.json": "08850c0223f8cefe74e45aa9eeba7cf001229ddd263ef434282d758a680603f5",
+    "collatz_ordinal/connector_tail_arithmetic/results.json": "1845a6dba02557534e54bbac4ae25dc81738617689893b9deae31d3bfdfcfa2f",
+    "collatz_ordinal/connector_tail_density/results.json": "9e0f6c11b8696e17936b44855fbf172a04a186f453ef1520725324e66361b057"
+  },
+  "baseline_preservation_sha256": "3a34efacf91323ec1b0e206bc83191ca62d3d52e974bfc79aa1c7d04f3609a0b",
+  "formal_preservation": {
+    "sha256": "aa8aff188e82ac7211c011a6c8a2061c62db1a2abdede24387bac3ae1e43a4bd",
+    "recorded_artifacts_preserved": 188,
+    "scope": "Hash preservation only; no new Lean compilation or declarations in cycle 12."
+  },
+  "archive_preservation": {
+    "status": "passed",
+    "files_checked": 150,
+    "bytes_preserved": 1058211,
+    "all_original_paths_retired": true,
+    "relocations_sha256": "d95bafafb842d5277e6c382f373ee928153c20522d7d871a795f8d696d1cc8dc"
+  },
+  "launcher_sha256": "2fe6cf40b05115759d19c3eae118baafede8308dc2a9de5e1662a0112cc5c279",
+  "limitations": [
+    "Fresh outputs remain in the isolated replay workspace; frozen receipts and component outputs were not overwritten.",
+    "Only cycle12 was replayed; this record does not claim replay of all historical Python suites.",
+    "Historical formal artifacts were checked by hash, not rebuilt."
+  ]
+}

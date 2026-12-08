@@ -1,23 +1,42 @@
 # Current continuation checkpoint
 
-Date: **8 December 2026 — report realigned around the growing switch exclusion**.
-Research snapshot: `bc8728fa9da6aaa1f3cf5c06b529cbb06332566f` on
-[merged PR #27](https://github.com/vkuncak/collatz/pull/27).
-Main baseline: `3be67b526d7585745683fc6c6f6632c955a8fec7`, after PR #27.
-Report branch: `docs/growing-switch-report-2026-12-08`.
-Research predecessor: `research/source-contract-tests-2026-12-08`.
+Date: **8 December 2026 — interrupted envelopes and stronger survivor conditions**.
+Current research branch: `research/switch-defect-continuation-2026-12-08`.
+Parent main baseline: `b0234f391236798f318f0de75df55c8f0448aee7`, after
+[merged PR #28](https://github.com/vkuncak/collatz/pull/28).
+The new component and this checkpoint record the continuation beyond that
+baseline; its proposed changes use a branch and PR.
+
+The current report integrates the research milestone
+`31df963f17187c7166ee943d14595ade008cd7dc` into a **352-page** edition.
+Its source links are pinned to that pre-cleanup snapshot. The preceding
+337-page edition remains available there, with its metadata archived under
+`research_report/history/`.
 
 ## Read first
 
-The report now gives the uniform exclusion an opening technical part:
-[growing switch exclusion](research_report/sections/growing_switch_exclusion.tex).
-Read its exact contract, attained maximum, effective threshold, and formal
-one-third sharpness before the revised remaining-coverage plan in
-[critical reassessment](research_report/sections/critical_reassessment.tex).
-The [consequence analysis](research_report/RESULT_WEIGHT_ANALYSIS.md)
-explains the change in the report's emphasis and the result's limits.
+The latest research is
+[interrupted envelopes and stronger survivor conditions](research_directions/switch-defect-continuation-2026-12-08/README.md).
+Read its [initial-envelope theorem](research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md),
+[interrupted-envelope theorem](research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md),
+[occupation and return-span theorem](research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md),
+and [integration review](research_directions/switch-defect-continuation-2026-12-08/REVIEW.md)
+before extending their claims. They retain the exact existing contract
+and allow arbitrary early pair-language exits, and then interrupted caps,
+within explicitly stated cumulative bounds. Their actual-source coverage
+remains unproved. The notes and their complete proofs are integrated into
+Section 3 of the current report; the source component remains frozen.
 
-The newest research component is
+The report gives the endpoint exclusions an opening technical part:
+[growing switch exclusion](research_report/sections/growing_switch_exclusion.tex)
+and [interrupted envelopes](research_report/sections/interrupted_envelopes.tex).
+Read the exact contracts, attained maxima, effective thresholds, and formal
+asymptotic boundaries before the revised remaining-coverage plan in
+[critical reassessment](research_report/sections/critical_reassessment.tex).
+The [earlier consequence analysis](research_report/RESULT_WEIGHT_ANALYSIS.md)
+records the preceding growing-pair edition's emphasis and limits.
+
+The immediately preceding research component is
 [occupation and switch extensions](research_directions/occupation-and-switch-extensions-2026-12-08/README.md).
 It proves a uniform central-band exclusion for sufficiently long initial
 switch blocks with every remaining completion allowed, an explicit
@@ -33,7 +52,7 @@ conditional occupation criterion and an exact finite-pattern density,
 not a uniform source-descent theorem.
 
 The current edition is the
-[337-page report PDF](research_report/collatz_ordinal_report.pdf), dated 8 December 2026.
+[352-page report PDF](research_report/collatz_ordinal_report.pdf), dated 8 December 2026.
 Its [README](research_report/README.md),
 [source manifest](research_report/source_manifest.json), and
 [validation record](research_report/report_validation.json)
@@ -50,15 +69,34 @@ verification.
 
 The current reader route is:
 
-1. [The uniform growing-family endpoint theorem](research_report/sections/growing_switch_exclusion.tex), Section 2, pp. 13–23, in the opening technical part. The effective exclusion is Theorem 2.3 on p. 16.
-2. The foundations and established reductions supporting the broader coverage program.
-3. [Classical source connections](research_report/sections/classical_connections.tex) and [real/complex extensions](research_report/sections/complex_extensions.tex), with their separate scopes.
-4. [The revised remaining-proof decision](research_report/sections/critical_reassessment.tex), Section 36, pp. 217–225, after the historical program and its current status.
+1. [The uniform growing-family endpoint theorem](research_report/sections/growing_switch_exclusion.tex), Section 2, pp. 14–24. The effective exclusion is Theorem 2.3 on p. 17.
+2. [Cumulative and interrupted envelopes](research_report/sections/interrupted_envelopes.tex), Section 3, pp. 25–37. The interrupted exclusion and restart budget are Theorem 3.6 and Corollary 3.7 on p. 30; stronger occupation and sign changes are on pp. 32–35.
+3. The foundations, established reductions, [classical source connections](research_report/sections/classical_connections.tex), and [real/complex extensions](research_report/sections/complex_extensions.tex), with their separate scopes.
+4. [The revised remaining-proof decision](research_report/sections/critical_reassessment.tex), Section 37, pp. 232–240; the current coverage contract is Section 37.6, p. 236.
 
 Use their TeX labels and current compiled locations rather than page
-numbers copied from an older edition. The preceding 321-page edition
-and the 305-page report dated 7 December 2026 are preserved in Git history;
+numbers copied from an older edition. The preceding 337-page and 321-page
+editions and the 305-page report dated 7 December 2026 are preserved in Git history;
 their validation and README records are archived under `research_report/history/`.
+
+## Repository organization and replay
+
+The root reading route is `README.md`, `CONTINUATION.md`, and `AGENTS.md`.
+The [historical archive](historical/README.md) holds 150 earlier root
+documents, cycle drivers, verification receipts and logs, and the old
+one-page overview. Every relocated file retains its original bytes and
+has an explicit entry in [relocations.json](historical/relocations.json).
+The former `research_overview/`, `output/`, and root verification directories
+are retired; the current report has no dependency on the old overview.
+
+Run `python research_report/check_sources.py` for the 745 frozen research
+sources and 188 formal-artifact hashes, and `python tools/check_historical.py`
+for archive integrity and preserved receipt bindings. Run old cycles only
+through `python tools/replay_historical.py --cycle 12` (or another cycle
+number); it reconstructs the original pinned layout in an isolated export.
+The cleanup's [fresh cycle-12 replay](historical/replay_validation.json)
+passed 31 test groups and three experiment jobs. It was separate from the
+new research round and did not rebuild Lean or overwrite historical evidence.
 
 ## Current research priority
 
@@ -87,6 +125,83 @@ or cofactor estimate is useful when it proves a quantitative loss,
 incompatibility, or another sufficient crossing condition. A new source-bit
 estimate is not a prerequisite for progress when a formal family maximum
 already excludes every source-compatible completion.
+
+## Results of the interrupted-envelope continuation
+
+The [new component](research_directions/switch-defect-continuation-2026-12-08/README.md)
+contains complete proofs, exact finite controls, independent internal
+assistant reviews, and a reproducible validation driver. Its results are:
+
+1. **Arbitrary initial valuations under a cumulative cap.** Put
+   `Delta=U_p-t`. At every exposed position require
+   `S_(p+h)<=t+D+ceil(3h/2)`, with `0<=D<=Delta-1`. The exact formal
+   maximum is attained; no finite valuation alphabet or suffix is fixed.
+   The source-sized maximal allowance is
+   `D_max=floor((L+18)log_2(3))-L-59 >= (L-65)/2`. Every such family is
+   below the central band once
+
+       q_env(m)=ceil((36341(m-1)+2270000)/108477)
+
+   pairs of positions are capped. The cap need not describe pair words.
+   This fits before the declared cut for `m>=550`, hence every nonbase
+   progression member. At `D=0`, the old smaller threshold already
+   excludes this larger family. The sharp formal asymptotic boundary
+   remains `q=m/3` with only near-completions claimed below it.
+2. **Interrupted or delayed cumulative caps.** On disjoint even intervals
+   `(a_j,a_j+2q_j]`, require every local cumulative value to satisfy
+   `S_(a_j+h)<=U_(a_j)-1+ceil(3h/2)`. The exact normalized residual
+   contribution of one capped interval is
+   `10 f_(a_j)(1-(8/9)^q_j)<10`; arbitrary intervening and trailing
+   valuations remain allowed. For `J` intervals with `K` capped
+   positions and `G` nonempty complementary intervals, a sufficient
+   exclusion is
+
+       108477K >= 72682(m-1)+1530000J+60000G+2950000.
+
+   In particular, for `m>=3049`, partitioning the first
+   `K=2 floor(3m/8)` remaining positions into at most `floor(m/200)`
+   adjacent even blocks proves exclusion if every block obeys its cap.
+   All nonbase members have `m>=3084`. A two-block formal witness exits
+   every allowed single initial cap at position `p+13` while belonging
+   to the newly excluded collection. No actual partition theorem is
+   asserted. For a specified sublinear number of intervals, the formal
+   coverage boundary is `K=2m/3`; there is no common eventual cutoff
+   over all unspecified little-o schedules.
+3. **Stronger necessary occupation and coefficient sign changes.** If
+   `E_v` counts exposed checkpoints with `delta_i<=v`, every feasible
+   failure of the strict loss test satisfies
+
+       8E_0+4E_1+2E_2+E_3
+         > (233093/600000)m - 324055155/1000000,
+       E_3 > (233093/9000000)m - 21603677/1000000.
+
+   The all-four-bit sufficient cutoff improves from `1098` to `835`.
+   The weighted result transfers to actual visits to `[N,3N)`,
+   `[N,5N)`, `[N,9N)`, and `[N,17N)`. A universal affine separation
+   bound charges every signed return by its length; summing over the
+   full return sequence gives the necessary sign-change count
+
+       V >= max(0, floor((16151369/196308000000)m
+                         - 3004089041/21812000000)).
+
+   These are strengthened lower bounds. The required contrary
+   prescribed-source upper bound remains open.
+4. **The old initial-block threshold cannot be transferred to scattered counts.**
+   For `m>=349`, the formal profile `S_i=U_i-1` at new nonterminal
+   positions ends inside the real central band and has more disjoint
+   switch slots than the old initial-block threshold. It is not asserted
+   to have an integral endpoint or the prescribed-source congruence.
+   A final-only cap also permits division frontloading and cannot replace
+   the hypothesis at every prefix.
+
+The four current-round finite suites pass 56,877 exact assertions;
+the independent rerun of one suite is not double-counted. The milestone
+research validation preserved the then-current 724 source hashes and
+188 historical formal-artifact hashes without replaying historical suites.
+The later report integration preserves those 724 hashes and adds the 21
+new component files, for 745 frozen sources. All preceding component
+receipts remain unchanged. The separate cleanup replay described above
+does not alter the frozen research round's scope. No Lean rebuild occurred.
 
 ## Results of the source-contract round
 
@@ -177,16 +292,24 @@ trajectory's failure at odd index 216.
 
 Ordinary proofs, exact finite controls, and independent internal assistant
 reviews are recorded separately. Earlier components and receipts and
-historical formal artifacts remain unchanged. The report has been rewritten
-and rebuilt to give this theorem its role as the principal new result
-of the edition.
+historical formal artifacts remain unchanged. The preceding 337-page
+edition made this theorem its principal new result; the current edition
+retains it in Section 2 and extends it in Section 3.
 
 ## Next concrete decision
 
-Read `grow:section` in the [opening theorem chapter](research_report/sections/growing_switch_exclusion.tex),
+Read the [new cumulative and interrupted-cap results](research_directions/switch-defect-continuation-2026-12-08/README.md)
+first, then `grow:section` in the [opening theorem chapter](research_report/sections/growing_switch_exclusion.tex),
 then `reassess:contract` and `reassess:decoder` in the
 [revised assessment](research_report/sections/critical_reassessment.tex)
 before expanding computation.
+
+The next missing bridge is now specific: prove that an actual candidate
+has a qualifying interval cover, or bound its violations/restarts or
+occupation strongly enough to contradict the new necessary conditions.
+The explicit partition criterion is conditional; replaying its tests on
+one input does not prove its membership premise for all parameters.
+Do not repeat the settled initial-envelope or interrupted-cap maxima.
 
 1. **Aggregate loss and occupation:** use the certified progression `r=4+2^54 j`, actual
    prefix `p=16` and `t=51`, `n=floor(17L/8)`, and critical total `s=U_n`.
@@ -195,14 +318,15 @@ before expanding computation.
    infeasibility for the full no-suffix class or a loss exceeding
    `c+2W/3`, with every stated feasibility hypothesis retained.
    The strict aggregate lower bound at this cut remains **unproved**.
-   The new sufficient target is a source-dependent upper bound below
-   the shallow-slack occupation threshold above, or another argument
+   The current sufficient target is a source-dependent upper bound below
+   the strengthened four-level or shallow-slack occupation threshold
+   from the interrupted-envelope continuation, or another argument
    excluding its necessary visits to `[N,17N)`. A uniform estimate is
    needed: finite trajectory replay and the new conditional inequality
    do not provide that upper bound. The strict loss test also cannot
    hold if every exposed slack is at most three.
-   A new alternative is an upper bound violating the short-return or
-   sign-change counts. A finite return dictionary does not supply the
+   A further alternative is an upper bound violating the new full-span
+   sign-change count or the earlier short-return requirements. A finite return dictionary does not supply the
    phase-unit theorem's fixed-prime coverage: the generic counterfamily
    rules out deriving it from actualness, distinctness, and bounded
    height alone. A direct complete-word cylinder test at a shallow
@@ -222,10 +346,15 @@ before expanding computation.
    The initial pair language has now been excluded from the critical
    central band at the explicit growing threshold `q_*(m)`, with all
    remaining completions permitted. Do not repeat that settled case.
-   The next useful extension must handle paths that leave this language
-   earlier, or prove an exhaustive cover by further controlled families.
-   The source-dependent run-count corollary permits arbitrary growing
-   complexity and does not supply such a cover.
+   Some earlier exits are now included by the cumulative-envelope families,
+   and further exits by interrupted caps with an explicit restart cost.
+   The next useful extension must prove membership in a qualifying cover,
+   handle paths that violate those cumulative conditions too often, or
+   give another exhaustive controlled family. The old initial-block
+   threshold cannot be applied to the same number of scattered slots,
+   by the new formal counterfamily. The prior
+   source-dependent run-count corollary still permits arbitrary growing
+   complexity and does not supply the missing cover.
 
 3. **Require the transfer:** an approximation result must imply one of
    these exclusions or a separately stated sufficient crossing condition.

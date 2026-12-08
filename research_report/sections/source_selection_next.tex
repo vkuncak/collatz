@@ -1,50 +1,68 @@
-\subsection{Next objective: cover the families left by the growing exclusion}
+\subsection{Next objective: cover actual words beyond the cumulative exclusions}
 \label{limits:source-selection-next}
 
-The first growing-family milestone is now proved in
-Section~\ref{grow:section}. For $r=4+2^{54}j$, retain the actual
+The first growing-family milestone was proved in
+Section~\ref{grow:section}; Section~\ref{envnew:section} now extends it
+to arbitrary cumulative envelopes and interrupted capped intervals.
+For $r=4+2^{54}j$, retain the actual
 sixteen-valuation prefix, $p=16$, $t=51$, the original target
 $N=2^L-1$, $n=\lfloor17L/8\rfloor$, $s=U_n$, and the declared
-critical central band with all its feasibility hypotheses. If the
-continuation starts with at least $q_*(m)$ pair slots as in
-\eqref{grow:qstar}, where $m=n-p$, every pattern and every remaining
-positive completion respecting the total and barriers ends below that
-band. No suffix is fixed. For $j\ge1$ these slots fit before the
-declared three-quarter cut; the base member has a separate actual
-barrier-failure certificate.
+critical central band with all its feasibility hypotheses.
+Theorems~\ref{envnew:initial-exclusion} and
+\ref{envnew:interrupted-exclusion} allow every positive completion
+respecting the total, barriers, and stated all-prefix caps.
+No suffix is fixed. For $j\ge1$, the source-sized initial cap can be
+excluded by the declared three-quarter cut; so can every qualifying
+partition of its first $2\lfloor3m/8\rfloor$ positions into at most
+$\lfloor m/200\rfloor$ adjacent even blocks.
+The base member retains its separate actual barrier-failure certificate.
 
 This proof uses the attained maximum of a formal family. It does not
 need a full-source selector because the larger candidate set already
 misses the band. The missing step is an exhaustive cover of actual
-candidates: a critical central-band survivor must leave the initial
-pair language earlier. Such an exit does not itself give descent.
+candidates: a critical central-band survivor must violate the maximal
+initial cap by position $2q_{\rm env}(m)$ and cannot admit any interval
+cover satisfying~\eqref{envnew:integer-threshold}.
+Early exits from the pair language can already belong to these excluded
+families. An exit from a cumulative cap still does not give descent.
 Even a complete exclusion for this class and critical band would still
 require the other endpoint cells, lower totals $n\le s<U_n$, and residual
 parameters before giving the fixed-horizon residual theorem.
 
-\paragraph{Family bounds: start with the earlier exits.}
-Classify candidate continuations by their first departure from the
-initial $(1,2)/(2,1)$ slots, or by another declared block structure,
-and derive a bound that allows every compatible remainder. Retain the
+\paragraph{Family bounds: establish a qualifying actual interval cover.}
+Prove that every remaining actual candidate either fails a barrier or
+admits capped intervals satisfying~\eqref{envnew:integer-threshold}.
+For consecutive covers, a source-dependent upper bound on the minimum
+number of required restarts at the budget of
+Corollary~\ref{envnew:restart-budget} would suffice. Such a bound must
+establish every intermediate cap, rather than only a final division
+total. Alternatively, control the placement of cap violations tightly
+enough to obtain another qualifying schedule or exclude its complement.
+Retain the
 exact source, target, horizon, total, and guards in the transfer from
 formal families to actual candidates. The family descriptions must
 come with a coverage argument; a list of excluded descriptions alone
 does not cover an actual word.
 
-Theorem~\ref{grow:one-third} gives a useful limit on the existing
-relaxation. Below $m/3$ slots by a fixed proportional margin and for all
-sufficiently large $m$, every pattern still admits a formal
-near-completion to a common eligible odd central endpoint. These are
-not full source matches. Thus merely improving the optimization of
-that same pair-only class cannot give
-a uniform real-band exclusion there; additional family information,
+Theorem~\ref{envnew:asymptotic} identifies the corresponding formal
+limit: for a specified sublinear restart schedule bound, fewer than
+$(2/3-\varepsilon)m$ controlled positions leave formal near-completions
+to an eligible odd central endpoint eventually. These are not full
+source matches. The source-sized initial envelope retains the analogous
+$m/3$ threshold in pairs of positions. Additional family information,
 source arithmetic, guards, or discrete endpoint restrictions must
-provide the new separation.
+provide separation below those thresholds.
+Proposition~\ref{envnew:scattered-limit} also rules out applying the old
+initial-block exclusion threshold to a scattered-slot count.
 
 \paragraph{Actual-source bounds: use the necessary signed returns.}
-A feasible failure of the declared aggregate-loss test forces a linear
-number of shallow-slack visits to $[N,17N)$ and the short signed
-returns of Proposition~\ref{grow:return-switches}. An upper bound for the
+A feasible failure of the declared aggregate-loss test now forces the
+four-level occupation profile of
+Theorem~\ref{envnew:weighted-occupation}, its nested actual intervals in
+Corollary~\ref{envnew:actual-occupation}, and the all-return sign-change
+count of Theorem~\ref{envnew:sign-changes}. The latter charges every
+return by its length instead of discarding long gaps.
+An upper bound for the
 prescribed source that contradicts one of those lower bounds would
 exclude the same central band. This upper bound remains open.
 Proposition~\ref{grow:occupation-obstruction} constructs many such
@@ -86,10 +104,10 @@ obtain pointwise rejection. The constant-switch run bound of
 Proposition~\ref{grow:run-complexity} charges the preceding prefix and
 forces growing description complexity for actual slot prefixes of
 length proportional to $L$.
-It does not exclude arbitrary growing patterns. The proved endpoint
-theorem supplies the exclusion for sufficiently long initial slot
-families; the decoder and run restriction are possible inputs for the
-families left over.
+It does not exclude arbitrary growing patterns. The endpoint theorems
+now also exclude arbitrary valuation words under qualifying cumulative
+caps and restart schedules; the decoder and run restriction are possible
+inputs for actual words outside that union.
 
 \paragraph{Acceptance criterion for the next advance.}
 Choose a stated family or upper-bound candidate before expanding the
@@ -112,3 +130,7 @@ candidates in its stated scope are accounted for.
 \source{research_directions/occupation-and-switch-extensions-2026-12-08/GROWING_SWITCH_COMPLEXITY.md}
 \source{research_directions/occupation-and-switch-extensions-2026-12-08/RETURN_DICTIONARY_AND_SIGN_CHANGES.md}
 \source{research_directions/occupation-and-switch-extensions-2026-12-08/GENERIC_OCCUPATION_OBSTRUCTION.md}
+\source{research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md}
+\source{research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md}
+\source{research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md}
+\source{research_directions/switch-defect-continuation-2026-12-08/review/SCATTERED_SWITCH_LIMITATION.md}

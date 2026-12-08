@@ -1,0 +1,187 @@
+{
+  "status": "passed",
+  "scope": "Current integrity checks of preserved bytes and recorded bindings; no historical Python or Lean replay.",
+  "baseline_commit": "31df963f17187c7166ee943d14595ade008cd7dc",
+  "archive": {
+    "archived_files": 150,
+    "archived_bytes": 1058211,
+    "baseline_git_blobs_checked": 150
+  },
+  "python_receipts_checked": 12,
+  "all_archived_json_receipts_checked": 26,
+  "primary_python_receipt_hash_bindings": 1143,
+  "primary_bindings_by_category": {
+    "source_sha256": 1044,
+    "result_sha256": 33,
+    "log_sha256": 66
+  },
+  "all_available_file_hash_bindings": 2181,
+  "all_checks_by_category": {
+    "unhashed_log_paths_present": 7,
+    "source_sha256": 1044,
+    "result_sha256": 33,
+    "log_sha256": 66,
+    "historical_documents_sha256": 2,
+    "sha256": 1019,
+    "previous_receipt_sha256": 8,
+    "baseline_preservation_sha256": 8,
+    "formal_preservation_sha256": 1
+  },
+  "historical_external_archive_identifiers_not_rechecked": [
+    {
+      "receipt": "verification_cycle2/baseline_preservation.json",
+      "field": "baseline_bundle_sha256",
+      "sha256": "c13b4b6aeb35d82a685124a65a5e01fa0e9b0cc939f53dc1d7f317a0cc9ae031",
+      "scope": "Historical external archive identifier retained; archive bytes are not checked here."
+    },
+    {
+      "receipt": "verification_cycle3/baseline_preservation.json",
+      "field": "baseline_bundle_sha256",
+      "sha256": "7ff0f6fe27456065c966f163fbb95216ae83b0691a418bae1f476a238c087bdf",
+      "scope": "Historical external archive identifier retained; archive bytes are not checked here."
+    },
+    {
+      "receipt": "verification_cycle4/baseline_preservation.json",
+      "field": "baseline_archive_sha256",
+      "sha256": "18582f41f45e08005c5c9202c127ed0b79679b9ab91fbbba9a52706f2d8696b6",
+      "scope": "Historical external archive identifier retained; archive bytes are not checked here."
+    }
+  ],
+  "archived_receipts": [
+    {
+      "logical_path": "verification/python_receipt.json",
+      "current_path": "historical/verification/python_receipt.json",
+      "sha256": "ac60905359f020578321bb9a585907a58ff038a8141aa57446e5c8bcdd8b5a9e"
+    },
+    {
+      "logical_path": "verification_cycle2/baseline_preservation.json",
+      "current_path": "historical/verification_cycle2/baseline_preservation.json",
+      "sha256": "0b7045f5f9067c0ae2343f76d2e2e7f6dde569df2261ca93fee680adae6d2801"
+    },
+    {
+      "logical_path": "verification_cycle2/package_integrity.json",
+      "current_path": "historical/verification_cycle2/package_integrity.json",
+      "sha256": "f8f34c57b397cc7ce3a4207ef65ee2a73d8bee2dbb64bc4cc4ac0ef81275c522"
+    },
+    {
+      "logical_path": "verification_cycle2/python_receipt.json",
+      "current_path": "historical/verification_cycle2/python_receipt.json",
+      "sha256": "588e147d398cfe2f2f50c2542e0bae4b13d85d346bc9e5f791b2cf508abecab3"
+    },
+    {
+      "logical_path": "verification_cycle3/baseline_preservation.json",
+      "current_path": "historical/verification_cycle3/baseline_preservation.json",
+      "sha256": "c2e9c960cdfe95e283ea55d02d7e484b173344b9b94b7edd83d77347913f0fad"
+    },
+    {
+      "logical_path": "verification_cycle3/package_integrity.json",
+      "current_path": "historical/verification_cycle3/package_integrity.json",
+      "sha256": "797962433320a40ccfb4ef446b3c81920db83f0a91ab31c6cc5dfef317061fc6"
+    },
+    {
+      "logical_path": "verification_cycle3/python_receipt.json",
+      "current_path": "historical/verification_cycle3/python_receipt.json",
+      "sha256": "280bde8641fd6766447d485e71791384eb9d9b5a39c296c73e2e9f7a6d6665a5"
+    },
+    {
+      "logical_path": "verification_cycle4/baseline_preservation.json",
+      "current_path": "historical/verification_cycle4/baseline_preservation.json",
+      "sha256": "87fed68ea698255e00669da83fa4d6ea8633941e793b80f9f7a579699dbe4130"
+    },
+    {
+      "logical_path": "verification_cycle4/python_receipt.json",
+      "current_path": "historical/verification_cycle4/python_receipt.json",
+      "sha256": "a5f3052c3f9a7d997cbbe9d406d64f6a0b018a312b84f87aebd2132242d0be13"
+    },
+    {
+      "logical_path": "verification_cycle5/baseline_preservation.json",
+      "current_path": "historical/verification_cycle5/baseline_preservation.json",
+      "sha256": "11ca81f3b855fe269195e0458cdcc1ce30e03aafd225ad11f1c41058cc37b752"
+    },
+    {
+      "logical_path": "verification_cycle5/python_receipt.json",
+      "current_path": "historical/verification_cycle5/python_receipt.json",
+      "sha256": "81638912b087284df06318ea6a3e1e1c9d23f8eae88545352c18c1e0fe9487d4"
+    },
+    {
+      "logical_path": "verification_cycle6/baseline_preservation.json",
+      "current_path": "historical/verification_cycle6/baseline_preservation.json",
+      "sha256": "6140cabb1124b583649b8756be09c2bc3a6d65bd7cfe4bf36a0503ba0192b418"
+    },
+    {
+      "logical_path": "verification_cycle6/python_receipt.json",
+      "current_path": "historical/verification_cycle6/python_receipt.json",
+      "sha256": "100e361199100677046fa0816cfde14b138bed0f65c8febb31743eeb35cd6522"
+    },
+    {
+      "logical_path": "verification_cycle7/baseline_preservation.json",
+      "current_path": "historical/verification_cycle7/baseline_preservation.json",
+      "sha256": "57216f2ea63461d747d52969878ee9b1e9e2d0d8cc4f712be1e45c23eb7badab"
+    },
+    {
+      "logical_path": "verification_cycle7/python_receipt.json",
+      "current_path": "historical/verification_cycle7/python_receipt.json",
+      "sha256": "90f277f2a07a0a7917103723a6c770e7e5b4f84300d5c0670dece98b0ccf6984"
+    },
+    {
+      "logical_path": "verification_cycle8/baseline_preservation.json",
+      "current_path": "historical/verification_cycle8/baseline_preservation.json",
+      "sha256": "2eea06928659be38a1060b69240c93f20e328af2ab59faa0ff5cf124b57b3236"
+    },
+    {
+      "logical_path": "verification_cycle8/python_receipt.json",
+      "current_path": "historical/verification_cycle8/python_receipt.json",
+      "sha256": "7d938302df5cd2818f6ccc7625deed4e624a0f259a454b3616013773058cd7f4"
+    },
+    {
+      "logical_path": "verification_cycle9/baseline_preservation.json",
+      "current_path": "historical/verification_cycle9/baseline_preservation.json",
+      "sha256": "24310c9030cb0843466d82b4fc486cf9b8072699e1f281f010fdda858a7105da"
+    },
+    {
+      "logical_path": "verification_cycle9/python_receipt.json",
+      "current_path": "historical/verification_cycle9/python_receipt.json",
+      "sha256": "a015d70d79d73ace90868b79821de0389e636ac9268fef2bc127095303776f51"
+    },
+    {
+      "logical_path": "verification_cycle10/baseline_preservation.json",
+      "current_path": "historical/verification_cycle10/baseline_preservation.json",
+      "sha256": "27825f5c39f7964af88224208a45661e52ca8cb0a6ef04fadaf84dc985852002"
+    },
+    {
+      "logical_path": "verification_cycle10/python_receipt.json",
+      "current_path": "historical/verification_cycle10/python_receipt.json",
+      "sha256": "a7c90e874a966f1c7fbe15b6f31872ec62007525964b81b55c48a111899a2a5c"
+    },
+    {
+      "logical_path": "verification_cycle11/baseline_preservation.json",
+      "current_path": "historical/verification_cycle11/baseline_preservation.json",
+      "sha256": "e66a48394c006a92035738b097bcb11957bf11e977810a1231def6b718998a24"
+    },
+    {
+      "logical_path": "verification_cycle11/python_receipt.json",
+      "current_path": "historical/verification_cycle11/python_receipt.json",
+      "sha256": "bfb6ab7946693bb7f49fd3fe5bbbe55c9f4f535663e7c6185560dc906312a940"
+    },
+    {
+      "logical_path": "verification_cycle12/baseline_preservation.json",
+      "current_path": "historical/verification_cycle12/baseline_preservation.json",
+      "sha256": "3a34efacf91323ec1b0e206bc83191ca62d3d52e974bfc79aa1c7d04f3609a0b"
+    },
+    {
+      "logical_path": "verification_cycle12/formal_preservation.json",
+      "current_path": "historical/verification_cycle12/formal_preservation.json",
+      "sha256": "aa8aff188e82ac7211c011a6c8a2061c62db1a2abdede24387bac3ae1e43a4bd"
+    },
+    {
+      "logical_path": "verification_cycle12/python_receipt.json",
+      "current_path": "historical/verification_cycle12/python_receipt.json",
+      "sha256": "4e8aee0977360c4dac7918f8d46dd3863c7a89433ede4b75421ecaf7995cabdd"
+    }
+  ],
+  "checker_sources_sha256": {
+    "historical/relocations.json": "d95bafafb842d5277e6c382f373ee928153c20522d7d871a795f8d696d1cc8dc",
+    "tools/repository_paths.py": "13789aab14a88ef5250d3862efb3d8071ace1120dc8df4b91f44ea42d9467cb4",
+    "tools/check_historical.py": "0dd1ba87e2e72e3647fd2bb4e9b940dc3ac362d62553b44cd4e847883066c667"
+  }
+}

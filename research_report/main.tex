@@ -11,9 +11,9 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Uniform Switch Exclusion and Rational Coverage},
+  pdftitle={Collatz Reduction Certificates: Interrupted Envelopes and Rational Coverage},
   pdfauthor={Collatz Ordinal Research Project},
-  pdfsubject={Uniform growing-family endpoint exclusion, its sharp formal threshold, and the remaining coverage problem}
+  pdfsubject={Cumulative and interrupted-envelope endpoint exclusions, stronger survivor restrictions, and the remaining source-coverage problem}
 }
 \urlstyle{tt}
 \setlength{\emergencystretch}{2em}
@@ -40,15 +40,15 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/bc8728fa9da6aaa1f3cf5c06b529cbb06332566f/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/31df963f17187c7166ee943d14595ade008cd7dc/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{bc8728fa9da6}}
+\newcommand{\snapshot}{\texttt{31df963f1718}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Uniform switch exclusion and the remaining source problem}
+  \large Interrupted envelopes and the remaining source problem}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{8 December 2026\\[3pt]\small Growing switch exclusion and revised proof priorities\\
+\date{8 December 2026\\[3pt]\small Cumulative endpoint bounds and stronger survivor restrictions\\
   \small Research snapshot \snapshot}
 
 \begin{document}
@@ -56,42 +56,51 @@
 \begin{abstract}
 Finite Collatz reduction certificates connect an input to the trajectory
 of a smaller positive input; universal coverage would prove convergence
-by strong induction. The principal new result here is a uniform endpoint
-exclusion for a growing family in the prescribed residual carry problem.
+by strong induction. This edition extends the uniform endpoint exclusion
+in the prescribed residual carry problem from initial valuation pairs to
+arbitrary cumulative caps and interrupted capped intervals.
 
-Retain the certified sixteen-valuation prefix, the original Mersenne
-target, the critical division total, and every prefix barrier. Write
-$m=n-16$, where $n=\lfloor17L/8\rfloor$, for the remaining odd length.
-If its continuation begins with $q$ pairs chosen arbitrarily from
-$(1,2)$ and $(2,1)$, with a nonempty word still remaining, then every
-permitted completion lies below the declared central band once
+Retain the certified sixteen-valuation prefix, original Mersenne target,
+critical division total, every prefix barrier, and the declared central
+band. Put $m=n-16$, where $n=\lfloor17L/8\rfloor$. On each of $J$
+declared disjoint intervals $(a_j,a_j+2q_j]$, require
 \[
- q\ge\left\lceil
- \frac{36341(m-1)+1545000}{108477}\right\rceil.
+ S_{a_j+h}\le U_{a_j}-1+\lceil3h/2\rceil
+ \qquad(1\le h\le2q_j).
 \]
-An attained maximum covers all $2^q$ patterns and every compatible
-remaining word and suffix, without solving their later source congruence.
-For every nonbase progression member, the required positions precede the
-existing cut. A uniform rotation argument gives the asymptotically sharp
-formal threshold $m/3$ pairs. Below that threshold, formal near-completions
-remain possible without a claim of actual source compatibility.
+The valuation patterns and all intervening or remaining words are
+otherwise arbitrary. An attained maximum charges each interval a
+normalized residual contribution strictly below ten. If $K$ positions
+are capped and their complement has $G$ nonempty intervals, the entire
+family lies below the central band whenever
+\[
+108477K\ge72682(m-1)+1530000J+60000G+2950000.
+\]
+In particular, the first $2\lfloor3m/8\rfloor$ positions may be
+partitioned into at most $\lfloor m/200\rfloor$ adjacent even blocks,
+provided every block obeys its cap. This sufficient condition applies
+for $m\ge3049$, hence to every nonbase certified progression member.
+The new families include early pair-language exits and later cap restarts.
+For a specified sublinear number of intervals, their formal asymptotic
+coverage boundary is $K=2m/3$, with only formal near-completions asserted
+below it.
 
-This completes the proposed growing-family milestone. An actual
-critical central-band survivor must leave the pair language earlier;
-covering those exits remains open. Companion results constrain long
-actual slot descriptions and force linearly many short signed returns
-from a survivor. A counterfamily using other actual sources shows why
-generic near-target occupation and fixed phase dictionaries alone
-cannot supply the missing upper bound.
+A second extension strengthens the necessary four-level occupation
+profile and the coefficient sign-change count of any remaining survivor.
+A uniform affine separation charges every return by its length, including
+long returns. A formal counterfamily shows that the old initial-block
+threshold cannot be transferred to the same count of scattered pairs.
+None of these results
+proves that the prescribed actual source admits a qualifying interval
+cover or violates the necessary occupation conditions.
 
-The revised program joins deterministic family optimization with
-prescribed-source arithmetic, supported by the report's certificate
-theory, parity reductions, offset laws, and approximation results.
-A coefficient crossing inside the established safe budget would give
-descent. Its uniform existence, all-residual descent, universal reduction
-coverage, and the Collatz conjecture remain open. Written proofs,
-conditional implications, finite evidence, and open obligations retain
-their separate status.
+The program joins deterministic family optimization with prescribed-source
+arithmetic, supported by certificate theory, parity reductions, offset
+laws, and approximation results. A coefficient crossing inside the
+established safe budget would give descent. Its uniform existence,
+all-residual descent, universal reduction coverage, and the Collatz
+conjecture remain open. Written proofs, conditional implications, finite
+evidence, and open obligations retain their separate status.
 \end{abstract}
 
 \vfill
@@ -117,6 +126,7 @@ validation are supplied alongside this document in
 \part{The current endpoint exclusion}
 \label{part:current-exclusion}
 \input{sections/growing_switch_exclusion}
+\input{sections/interrupted_envelopes}
 \clearpage
 \part{Shared foundations}
 \label{part:foundations}

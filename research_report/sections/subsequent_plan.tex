@@ -4,8 +4,10 @@
 The common benchmark and the first tests of the two branches have now
 been carried out in Sections~\ref{heightdiag:section} and~\ref{cellround:section}.
 This subsection retains their reusable staged specification. Its proposed
-growing-family deliverable is now achieved for the initial pair class in
-Section~\ref{grow:section}; the revised targets conclude
+growing-family deliverable was achieved for the initial pair class in
+Section~\ref{grow:section} and is now extended to arbitrary cumulative
+envelopes and interrupted schedules in Section~\ref{envnew:section};
+the revised targets conclude
 Section~\ref{limits:source-selection-next}. The tree discussion sharpens
 the choice of objects. The remaining middle-set task is to cover classes
 outside that exclusion, either by further attained endpoint bounds or
@@ -135,12 +137,20 @@ Here the prefix, parameter class, and suffix-depth function must be
 specified, with $k=o(m)$ and every feasibility hypothesis verified.
 Such candidates already pass the bounded-depth relaxation. The task
 requires every compatible suffix and actual middle to be accounted for.
-Section~\ref{grow:section} now meets that quantifier over the remaining
-completions of every sufficiently long initial pair pattern, on the
-certified progression with $k=9$. It proves a uniform family exclusion,
-not merely a finite calibration. The unrestricted benchmark still
-requires words that leave this pair language earlier, as well as the
-other parameter and total classes.
+Sections~\ref{grow:section} and~\ref{envnew:section} now meet that
+quantifier over every remaining completion in their excluded families,
+on the certified progression with $k=9$. The later cumulative and
+interrupted families permit arbitrary valuations and early pair-language
+exits, subject to every local cap. They prove uniform family exclusions,
+not merely finite calibrations. The current next test is actual coverage
+by schedules satisfying~\eqref{envnew:integer-threshold}, or a
+source-dependent upper bound on the minimum required restarts for the
+consecutive cover in Corollary~\ref{envnew:restart-budget}.
+Words beyond that union, other carry cells, and other parameter and
+total classes still require proof. The old initial-block threshold cannot
+be transferred to a scattered-slot count, by
+Proposition~\ref{envnew:scattered-limit}. Final-only division bounds
+also do not imply the cumulative hypotheses.
 
 There is a useful scale check on a tempting shortcut. For a feasible
 extension in Proposition~\ref{blockcert:loss}, each exposed term obeys
@@ -165,9 +175,14 @@ suffix depth, denominator cost, and newly excluded cells relative to
 the same baseline. A change of coordinates with identical exclusions
 remains an explanatory result; it is not counted twice as evidence.
 The first proof deliverable, a uniform lemma for a stated growing
-family reaching the retained middle band, is supplied by
-Section~\ref{grow:section}. The next family argument must cover an
-additional part of its complement or prove an exhaustive cover.
+family reaching the retained middle band, was supplied by
+Section~\ref{grow:section}. Section~\ref{envnew:section} adds attained
+maxima with a quantified cost for restarts. The next family argument
+must establish an actual qualifying cover or cover an additional part
+of the remaining complement. An approximation estimate may instead
+contradict the stronger weighted occupation profile or all-return
+sign-change count, provided it proves the needed upper bound for the
+prescribed source and retains the endpoint transfer.
 Extend the critical-total analysis to the remaining carry cells and
 all deficient totals, including the larger windows away from coefficient
 crossing. The established descent implication applies only after its
@@ -193,8 +208,11 @@ when it only reconstructs $N$, restates boundedness of $b_k$, counts
 repetitions of one approximant, enlarges a sublinear suffix search,
 or applies an ensemble estimate whose count error remains above one.
 The common exact record is complete, the first relaxed candidate
-lemmas have explicit obstructions, and a growing initial-pair family
-has a uniform endpoint exclusion. Section~\ref{limits:source-selection-next}
+lemmas have explicit obstructions, and initial and interrupted
+cumulative families have uniform endpoint exclusions.
+The occupation and return lower bounds are stronger, while the
+contrary prescribed-source upper bounds remain open.
+Section~\ref{limits:source-selection-next}
 states the complementary family-optimization and prescribed-source
 targets that now need to be developed and reconciled.
 Separate direction branches can then be merged in dependency order:
@@ -202,3 +220,5 @@ shared definitions and controls first, independent estimates next,
 and their synthesis last. No uniform residual descent or universal
 coverage is asserted by this plan.
 \source{research_directions/tree-approximation-plan/PLAN.md}
+\source{research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md}
+\source{research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md}

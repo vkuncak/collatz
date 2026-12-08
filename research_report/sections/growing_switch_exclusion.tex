@@ -1,7 +1,7 @@
 \section{A uniform endpoint exclusion for growing switch prefixes}
 \label{grow:section}
 
-The principal new result of this edition excludes an entire growing
+This foundational endpoint result excludes an entire growing
 family from the prescribed critical central band. After the certified
 sixteen-valuation prefix, let the next $q$ pairs be chosen arbitrarily
 from $(1,2)$ and $(2,1)$. All subsequent positive valuations remain
@@ -26,6 +26,11 @@ proved below. An actual survivor in the critical central band must
 leave this pair language before completing $q_*(m)$ pairs. Such an
 exit does not itself imply descent. The theorem therefore establishes
 a uniform restriction while leaving an explicit coverage problem.
+
+Section~\ref{envnew:section} extends this initial result to arbitrary
+cumulative valuation caps and to interrupted or delayed capped
+intervals. It gives additional formal coverage and explicit restart
+costs; actual membership in a qualifying cover remains open.
 
 \subsection{The retained source, target, and endpoint contract}
 \label{grow:contract}
@@ -796,9 +801,11 @@ occupation objective.
 The new theorem resolves the long initial-pair case of the declared
 contract by deterministic endpoint optimization. No estimate of the
 later source bits is needed for that family: its attained formal
-maximum already excludes every source-compatible completion. The next
-family extension must handle words that leave this language earlier,
-or prove an exhaustive cover by further classes with controlled maxima.
+maximum already excludes every source-compatible completion.
+Section~\ref{envnew:section} now handles specified earlier-exit and
+interrupted-cap families. The next step is to establish actual
+membership in an excluded cover or extend the controlled classes
+further with their coverage proved.
 Where a formal class still admits the band, the exact source filter,
 run complexity, and necessary signed returns provide different
 constraints that may distinguish actual continuations.

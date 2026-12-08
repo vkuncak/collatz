@@ -31,17 +31,18 @@ from proving that the gap outcome never occurs.  Likewise, an exact
 description of the basin of one does not establish that the basin
 contains every positive integer.
 
-\subsection{The principal new result: a growing family with no central endpoint}
+\subsection{Current endpoint results: cumulative caps and controlled restarts}
 \label{intro:current-result}
 
-The main advance on the report's current carry contract is now an
-\emph{endpoint exclusion}, with a complete proof in
-Part~\ref{part:current-exclusion}. It applies to the prescribed progression
+The main advance on the report's current carry contract is a collection
+of \emph{endpoint exclusions}, with complete proofs in
+Part~\ref{part:current-exclusion}. They apply to the prescribed progression
 $r=4+2^{54}j$, $j\ge0$, with $L=2\cdot3^r+1$ and original target
 $N=2^L-1$. After its certified sixteen-valuation prefix, take
 $n=\lfloor17L/8\rfloor$ and the critical division total from
-Section~\ref{grow:section}; put $m=n-16$. If the next $2q$ valuations
-form arbitrary pairs $(1,2)$ or $(2,1)$, every remaining positive
+Section~\ref{grow:section}; put $m=n-16$. The first result treats the
+case where the next $2q$ valuations
+form arbitrary pairs $(1,2)$ or $(2,1)$. Every remaining positive
 valuation word satisfying the barriers and critical total has its
 endpoint below the declared central band whenever
 \begin{equation}
@@ -71,17 +72,49 @@ Those near-completions need not satisfy the full source congruence or
 exact endpoint equality. Thus the sharpness statement concerns the
 formal family maximum, not the optimal threshold for actual trajectories.
 
+Section~\ref{envnew:section} now extends this result in two steps.
+First, arbitrary positive valuations replace the pair language whenever
+every exposed cumulative sum satisfies
+\[
+S_{p+h}\le t+D+\lceil3h/2\rceil,\qquad 0\le D\le U_p-t-1.
+\]
+The largest allowed $D$ grows linearly with $L$; the initial words may
+leave the old pair language immediately. An exact maximum gives the
+effective threshold of Theorem~\ref{envnew:initial-exclusion}.
+Second, the cap may restart on disjoint intervals of even lengths.
+Every position in an interval beginning at $a_j$ satisfies
+\[
+S_{a_j+h}\le U_{a_j}-1+\lceil3h/2\rceil.
+\]
+All intervening and trailing valuations remain available.
+Theorem~\ref{envnew:interrupted-maximum} computes the attained maximum,
+charging a bounded contribution for each interval. If the intervals
+cover $K$ positions and their complement has $G$ nonempty intervals,
+the sufficient exclusion is
+\[
+108477K\ge72682(m-1)+1530000J+60000G+2950000.
+\]
+In particular the first $2\lfloor3m/8\rfloor$ positions can be split
+into at most $\lfloor m/200\rfloor$ adjacent even blocks, provided
+every block meets its cap. Corollary~\ref{envnew:restart-budget}
+proves this for $m\ge3049$, which includes every nonbase certified
+member. A restart can occur after the word has violated every allowed
+single initial cap. This gives additional formal coverage while leaving
+the prescribed-source membership premise explicit.
+
 Three consequences organize this edition.
 \begin{enumerate}
 \item The previously proposed growing-family milestone has been met.
-Deterministic optimization of a controlled word family now has a proved,
-uniform endpoint consequence with the original target retained.
-\item A central-band survivor must leave the initial pair language before
-the sufficient threshold. Covering those earlier exits, other totals,
-and other endpoint bands is now the remaining coverage obligation;
-a forced language exit is not a coefficient crossing or descent.
+Deterministic optimization now covers arbitrary cumulative envelopes and
+interrupted intervals, with explicit costs and the original target retained.
+\item A central-band survivor must avoid every qualifying capped-interval
+cover. Proving the existence of such a cover for the actual word, or
+controlling its required violations and restarts, is the remaining
+membership obligation. Other totals and bands also remain; a cap
+violation is not a coefficient crossing or descent.
 \item Source arithmetic remains a complementary route. Necessary
-occupation and signed-return bounds constrain survivors, while the
+four-level occupation and full-span signed-return bounds constrain
+survivors, while the
 generic occupation counterfamily shows which extra prescribed-source
 information an upper bound must use. Neither a fixed finite phase
 dictionary nor growing run complexity supplies an exhaustive cover.
@@ -92,6 +125,8 @@ settles a stated uniform target and changes the next research decision.
 The existing certificate and coverage theorems supply the broader
 framework developed in the following parts.
 \source{research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md}
+\source{research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md}
+\source{research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md}
 
 \subsection{Three research directions with a common arithmetic core}
 
@@ -122,9 +157,9 @@ Constructive certificates
   descriptions, and prove the intended coverage.\\[4pt]
 Actual parity balance
 & A common residual checkpoint, an exact parameter classifier, and
-  sufficient crossing bounds for descent; now a uniform central-band
-  exclusion for long initial pair blocks.
-& Cover earlier pair exits and the remaining totals and bands, or
+  sufficient crossing bounds for descent; now uniform central-band
+  exclusions for cumulative caps with controlled restarts.
+& Prove actual membership in a qualifying cover and handle other totals and bands, or
   force a safe-budget crossing for the prescribed source.\\[4pt]
 Structured-word approximation
 & Explicit height and precision bounds, irrationality exclusions,
@@ -144,9 +179,11 @@ another only where the relevant theorem is explicitly cited.
 
 For the current result, start with Part~\ref{part:current-exclusion}.
 It states the retained source and endpoint contract, proves the attained
-family maximum and effective exclusion, and identifies the sharp formal
-threshold. Its final subsections place the source-description and
-signed-return consequences beside the still-open coverage problem.
+family maxima and effective exclusions, and identifies the sharp formal
+thresholds. Section~\ref{grow:section} gives the initial-pair foundation;
+Section~\ref{envnew:section} treats arbitrary caps, interruptions, and
+the stronger occupation and return-span restrictions. Their final
+subsections state the still-open coverage problem.
 Section~\ref{reassess:section} then explains how this changes the earlier
 assessment and gives the revised remaining-proof plan. Readers wanting
 the underlying parity arithmetic first can start with
@@ -216,7 +253,7 @@ the reassessment in Section~\ref{reassess:section}, which distinguishes
 its earlier independent review from the consequences of the now-proved
 exclusion. Its current plan addresses the remaining coverage after
 Part~\ref{part:current-exclusion}, rather than reopening the settled
-initial-pair case.
+initial-pair or cumulative-cap cases.
 For the
 tree/continued-fraction viewpoint, read
 Sections~\ref{treeapprox:section} and~\ref{bgapprox:reconstruction}

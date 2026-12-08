@@ -1,0 +1,717 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "baseline": "b0234f3",
+  "assertions": 34322,
+  "constants": {
+    "occupation_slope": {
+      "numerator": 233093,
+      "denominator": 9000000
+    },
+    "occupation_intercept": {
+      "numerator": 21603677,
+      "denominator": 1000000
+    },
+    "sign_slope": {
+      "numerator": 16151369,
+      "denominator": 196308000000
+    },
+    "sign_intercept": {
+      "numerator": 3004089041,
+      "denominator": 21812000000
+    },
+    "four_bit_sufficient_cutoff": 835,
+    "integer_rounding_controls_m": [
+      330,
+      10000
+    ]
+  },
+  "affine_separation": {
+    "power_certificates": [
+      "2^1054 < 3^665",
+      "3^306 < 2^485",
+      "3^41 < 2^65"
+    ],
+    "contracting_comparisons": [
+      {
+        "length": 1,
+        "smallest_possible_w": 2,
+        "margin": {
+          "numerator": 2453,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 2,
+        "smallest_possible_w": 4,
+        "margin": {
+          "numerator": 5059,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 3,
+        "smallest_possible_w": 5,
+        "margin": {
+          "numerator": 464,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 4,
+        "smallest_possible_w": 7,
+        "margin": {
+          "numerator": 3998,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 5,
+        "smallest_possible_w": 8,
+        "margin": {
+          "numerator": 331,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 6,
+        "smallest_possible_w": 10,
+        "margin": {
+          "numerator": 979,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 7,
+        "smallest_possible_w": 12,
+        "margin": {
+          "numerator": 5543,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 8,
+        "smallest_possible_w": 13,
+        "margin": {
+          "numerator": 1876,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 9,
+        "smallest_possible_w": 15,
+        "margin": {
+          "numerator": 498,
+          "denominator": 697
+        }
+      },
+      {
+        "length": 10,
+        "smallest_possible_w": 16,
+        "margin": {
+          "numerator": 815,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 11,
+        "smallest_possible_w": 18,
+        "margin": {
+          "numerator": 3421,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 12,
+        "smallest_possible_w": 20,
+        "margin": {
+          "numerator": 49,
+          "denominator": 51
+        }
+      },
+      {
+        "length": 13,
+        "smallest_possible_w": 21,
+        "margin": {
+          "numerator": 2360,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 14,
+        "smallest_possible_w": 23,
+        "margin": {
+          "numerator": 4966,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 15,
+        "smallest_possible_w": 24,
+        "margin": {
+          "numerator": 433,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 16,
+        "smallest_possible_w": 26,
+        "margin": {
+          "numerator": 3905,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 17,
+        "smallest_possible_w": 27,
+        "margin": {
+          "numerator": 14,
+          "denominator": 369
+        }
+      },
+      {
+        "length": 18,
+        "smallest_possible_w": 29,
+        "margin": {
+          "numerator": 316,
+          "denominator": 697
+        }
+      },
+      {
+        "length": 19,
+        "smallest_possible_w": 31,
+        "margin": {
+          "numerator": 5450,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 20,
+        "smallest_possible_w": 32,
+        "margin": {
+          "numerator": 1783,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 21,
+        "smallest_possible_w": 34,
+        "margin": {
+          "numerator": 1463,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 22,
+        "smallest_possible_w": 35,
+        "margin": {
+          "numerator": 722,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 23,
+        "smallest_possible_w": 37,
+        "margin": {
+          "numerator": 3328,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 24,
+        "smallest_possible_w": 39,
+        "margin": {
+          "numerator": 1978,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 25,
+        "smallest_possible_w": 40,
+        "margin": {
+          "numerator": 2267,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 26,
+        "smallest_possible_w": 42,
+        "margin": {
+          "numerator": 4873,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 27,
+        "smallest_possible_w": 43,
+        "margin": {
+          "numerator": 134,
+          "denominator": 697
+        }
+      },
+      {
+        "length": 28,
+        "smallest_possible_w": 45,
+        "margin": {
+          "numerator": 3812,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 29,
+        "smallest_possible_w": 46,
+        "margin": {
+          "numerator": 145,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 30,
+        "smallest_possible_w": 48,
+        "margin": {
+          "numerator": 917,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 31,
+        "smallest_possible_w": 50,
+        "margin": {
+          "numerator": 5357,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 32,
+        "smallest_possible_w": 51,
+        "margin": {
+          "numerator": 1690,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 33,
+        "smallest_possible_w": 53,
+        "margin": {
+          "numerator": 1432,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 34,
+        "smallest_possible_w": 54,
+        "margin": {
+          "numerator": 37,
+          "denominator": 369
+        }
+      },
+      {
+        "length": 35,
+        "smallest_possible_w": 56,
+        "margin": {
+          "numerator": 3235,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 36,
+        "smallest_possible_w": 58,
+        "margin": {
+          "numerator": 649,
+          "denominator": 697
+        }
+      },
+      {
+        "length": 37,
+        "smallest_possible_w": 59,
+        "margin": {
+          "numerator": 2174,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 38,
+        "smallest_possible_w": 61,
+        "margin": {
+          "numerator": 4780,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 39,
+        "smallest_possible_w": 62,
+        "margin": {
+          "numerator": 371,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 40,
+        "smallest_possible_w": 64,
+        "margin": {
+          "numerator": 3719,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 41,
+        "smallest_possible_w": 65,
+        "margin": {
+          "numerator": 52,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 42,
+        "smallest_possible_w": 67,
+        "margin": {
+          "numerator": 886,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 43,
+        "smallest_possible_w": 69,
+        "margin": {
+          "numerator": 5264,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 44,
+        "smallest_possible_w": 70,
+        "margin": {
+          "numerator": 1597,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 45,
+        "smallest_possible_w": 72,
+        "margin": {
+          "numerator": 467,
+          "denominator": 697
+        }
+      },
+      {
+        "length": 46,
+        "smallest_possible_w": 73,
+        "margin": {
+          "numerator": 536,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 47,
+        "smallest_possible_w": 75,
+        "margin": {
+          "numerator": 3142,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 48,
+        "smallest_possible_w": 77,
+        "margin": {
+          "numerator": 1916,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 49,
+        "smallest_possible_w": 78,
+        "margin": {
+          "numerator": 2081,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 50,
+        "smallest_possible_w": 80,
+        "margin": {
+          "numerator": 4687,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 51,
+        "smallest_possible_w": 81,
+        "margin": {
+          "numerator": 20,
+          "denominator": 123
+        }
+      },
+      {
+        "length": 52,
+        "smallest_possible_w": 83,
+        "margin": {
+          "numerator": 3626,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 53,
+        "smallest_possible_w": 85,
+        "margin": {
+          "numerator": 152,
+          "denominator": 153
+        }
+      },
+      {
+        "length": 54,
+        "smallest_possible_w": 86,
+        "margin": {
+          "numerator": 285,
+          "denominator": 697
+        }
+      },
+      {
+        "length": 55,
+        "smallest_possible_w": 88,
+        "margin": {
+          "numerator": 5171,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 56,
+        "smallest_possible_w": 89,
+        "margin": {
+          "numerator": 1504,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 57,
+        "smallest_possible_w": 91,
+        "margin": {
+          "numerator": 1370,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 58,
+        "smallest_possible_w": 92,
+        "margin": {
+          "numerator": 443,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 59,
+        "smallest_possible_w": 94,
+        "margin": {
+          "numerator": 3049,
+          "denominator": 6273
+        }
+      },
+      {
+        "length": 60,
+        "smallest_possible_w": 96,
+        "margin": {
+          "numerator": 1885,
+          "denominator": 2091
+        }
+      },
+      {
+        "length": 61,
+        "smallest_possible_w": 97,
+        "margin": {
+          "numerator": 1988,
+          "denominator": 6273
+        }
+      }
+    ],
+    "contracting_minimum": {
+      "length": 41,
+      "margin": {
+        "numerator": 52,
+        "denominator": 6273
+      }
+    },
+    "nonpositive_rhs_from_length": 62,
+    "sharp_expanding_pairs": [
+      [
+        12,
+        19
+      ],
+      [
+        53,
+        84
+      ]
+    ]
+  },
+  "occupation_controls": {
+    "records": [
+      {
+        "comparison_exponent_L": 163,
+        "odd_horizon_n": 346,
+        "remaining_length_m": 330,
+        "exposed_length_d": 247,
+        "formal_profiles": 32,
+        "loss_failures": 32,
+        "loss_successes": 0,
+        "actual_source_asserted": false,
+        "scope": "L=163 matches the base contract constants; L=1000 is only a synthetic rotation/barrier control."
+      },
+      {
+        "comparison_exponent_L": 1000,
+        "odd_horizon_n": 2125,
+        "remaining_length_m": 2109,
+        "exposed_length_d": 1581,
+        "formal_profiles": 32,
+        "loss_failures": 28,
+        "loss_successes": 4,
+        "actual_source_asserted": false,
+        "scope": "L=163 matches the base contract constants; L=1000 is only a synthetic rotation/barrier control."
+      }
+    ],
+    "height_controls_L": [
+      163,
+      500
+    ]
+  },
+  "return_controls": {
+    "random_exact_paths": [
+      {
+        "returns": 400,
+        "span": 16051,
+        "sign_changes": 269,
+        "proved_lower_bound": 0
+      },
+      {
+        "returns": 411,
+        "span": 16347,
+        "sign_changes": 272,
+        "proved_lower_bound": 0
+      },
+      {
+        "returns": 422,
+        "span": 17545,
+        "sign_changes": 281,
+        "proved_lower_bound": 0
+      },
+      {
+        "returns": 433,
+        "span": 16032,
+        "sign_changes": 285,
+        "proved_lower_bound": 1
+      },
+      {
+        "returns": 444,
+        "span": 17242,
+        "sign_changes": 294,
+        "proved_lower_bound": 0
+      },
+      {
+        "returns": 455,
+        "span": 18661,
+        "sign_changes": 304,
+        "proved_lower_bound": 0
+      },
+      {
+        "returns": 466,
+        "span": 18367,
+        "sign_changes": 319,
+        "proved_lower_bound": 0
+      },
+      {
+        "returns": 477,
+        "span": 19035,
+        "sign_changes": 305,
+        "proved_lower_bound": 0
+      },
+      {
+        "returns": 488,
+        "span": 19653,
+        "sign_changes": 321,
+        "proved_lower_bound": 0
+      },
+      {
+        "returns": 499,
+        "span": 20473,
+        "sign_changes": 332,
+        "proved_lower_bound": 0
+      },
+      {
+        "returns": 510,
+        "span": 21300,
+        "sign_changes": 342,
+        "proved_lower_bound": 0
+      },
+      {
+        "returns": 521,
+        "span": 22024,
+        "sign_changes": 338,
+        "proved_lower_bound": 0
+      },
+      {
+        "returns": 532,
+        "span": 22128,
+        "sign_changes": 366,
+        "proved_lower_bound": 1
+      },
+      {
+        "returns": 543,
+        "span": 21792,
+        "sign_changes": 339,
+        "proved_lower_bound": 1
+      },
+      {
+        "returns": 554,
+        "span": 22225,
+        "sign_changes": 369,
+        "proved_lower_bound": 1
+      },
+      {
+        "returns": 565,
+        "span": 23647,
+        "sign_changes": 360,
+        "proved_lower_bound": 1
+      },
+      {
+        "returns": 576,
+        "span": 22748,
+        "sign_changes": 378,
+        "proved_lower_bound": 1
+      },
+      {
+        "returns": 587,
+        "span": 23521,
+        "sign_changes": 381,
+        "proved_lower_bound": 1
+      },
+      {
+        "returns": 598,
+        "span": 24400,
+        "sign_changes": 376,
+        "proved_lower_bound": 1
+      },
+      {
+        "returns": 609,
+        "span": 25200,
+        "sign_changes": 394,
+        "proved_lower_bound": 1
+      }
+    ],
+    "sharp_pair_path": {
+      "returns": 2500,
+      "span": 81006,
+      "sign_changes": 22,
+      "proved_lower_bound": 7
+    },
+    "actual_source_asserted": false
+  },
+  "sha256": {
+    "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md": "611ef5b599a44803f3626a38abd865f6bf0c6e7862b1b46b8701cf7e253e8fc6",
+    "research_directions/switch-defect-continuation-2026-12-08/occupation/verify_occupation_span.py": "4b4ee5cd3374556975a71fa52c82bf82e44dace1ebebe06f52d93e3e7002af53",
+    "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55",
+    "research_directions/occupation-and-switch-extensions-2026-12-08/RETURN_DICTIONARY_AND_SIGN_CHANGES.md": "1fee55fc8c9e6d190169cef6323794f9302a19a3eb7ce959ffd6a15db4220263"
+  },
+  "limitations": [
+    "Uniform conclusions are proved in OCCUPATION_SPAN_VARIATION.md; finite controls do not infer them from samples.",
+    "Synthetic formal profiles and bounded-coefficient return paths are not asserted to come from the prescribed source.",
+    "No source-dependent occupation or sign-change upper bound is proved.",
+    "No historical research suite, Lean replay, or external peer review was performed."
+  ]
+}

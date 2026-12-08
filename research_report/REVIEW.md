@@ -1,3 +1,78 @@
+# Review: interrupted envelopes, stronger survivor conditions, and archival cleanup
+
+Date: 8 December 2026. Frozen research milestone:
+`31df963f17187c7166ee943d14595ade008cd7dc`.
+Branch: `research/switch-defect-continuation-2026-12-08`.
+Current report: 352 pages.
+
+The continuation broadens endpoint optimization beyond the initial pair
+language. Initial cumulative envelopes admit arbitrary positive valuations
+subject to a cap at every exposed prefix. Interrupted envelopes permit
+delayed starts, gaps, and adjacent restarts, with an exact attained maximum
+and an explicit exclusion inequality charging capped positions, intervals,
+and complementary gaps separately. A linear restart budget gives a
+concrete sufficient family for every nonbase parameter size. The report
+places these proofs in Section 3 and carries their mathematical
+consequences into the abstract, introduction, reassessment, and next steps.
+
+Independent internal reviews checked the frozen research notes and the
+TeX transcription. They preserve the parameter progression, original
+descent target, prefix, horizon, critical total, feasibility conditions,
+and no-suffix central band. The local caps hold at every prefix, not just
+at interval endpoints. An attained formal maximum and formal
+near-completions are not claims of source congruence or endpoint
+integrality. The restart corollary remains conditional on an actual
+partition satisfying those caps. For the asymptotic interval threshold,
+the sublinear bound on restart counts is specified before taking an
+eventual cutoff; no common cutoff over all little-o schedules is claimed.
+
+The occupation extension proves a stronger weighted necessary condition
+and uses a length-sensitive affine separation bound over all returns to
+derive necessary coefficient sign changes. It does not produce the
+missing source-dependent upper bound. The scattered-slot construction
+shows that the old initial-block threshold cannot simply be transferred
+to a scattered switch count. It does not exclude every possible larger
+count-only criterion. Final review narrowed summaries to retain that
+scope, clarified inclusive cut positions, and removed wording that could
+be read as proving an actual survivor exists outside the excluded union.
+
+Four new finite suites pass 56,877 exact assertions; the independent
+interrupted-envelope rerun is not double-counted. Those finite controls
+are distinct from the ordinary uniform proofs. The source manifest
+preserves all 724 earlier bindings and adds 21 frozen component files.
+The historical formal evidence remains 188 artifact hashes and 464
+recorded audited declarations, without a new Lean rebuild or
+formalization of these results.
+
+The requested repository cleanup moves 150 historical files without
+altering their bytes. A strict relocation ledger lets current integrity
+checks resolve old logical paths while report links retain the original
+Git snapshot. The old overview generator and PDF have no active report
+dependency and now live in the archive. The isolated replay launcher
+reconstructs the original layout instead of changing frozen drivers.
+A separate cleanup-only cycle-12 replay passed 31 test groups and three
+experiment jobs. No frozen receipt was overwritten, and other historical
+suites were not replayed.
+
+The final PDF was compiled and visually inspected on every new Section 3
+page, 25–37, plus the title, contents, selected introduction and assessment
+pages, and the new evidence page. The single underfull-box warning on
+page 26 is visually acceptable. No clipped equations, table overflow,
+missing glyphs, or unresolved references were observed on those pages.
+The complete inspection scope, build checks, and preservation records are
+in [report_validation.json](report_validation.json).
+
+These are independent internal assistant reviews, not external peer
+review. Actual-source family coverage, uniform crossing, full residual
+descent, and universal reduction coverage remain open. The
+[continuation checkpoint](../CONTINUATION.md) records the concrete next
+obligation: prove a qualifying capped cover, or a sufficient contrary
+source restriction on candidates outside the proved families.
+
+Earlier entries below describe their own historical rounds and editions.
+
+---
+
 # Review: the weight of the uniform growing-family exclusion
 
 Date: 8 December 2026. Research and manuscript baseline:

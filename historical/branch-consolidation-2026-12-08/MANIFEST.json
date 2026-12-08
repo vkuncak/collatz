@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "purpose": "Consolidate existing branch work and current instructions without changing mathematical sources or compiled report.",
+  "main_baseline": "48d96a493c08018ba1cd3fdc7e0f92150a0c2901",
+  "imported_annulus_head": "5ae2173839d11f38928b01261a225ab634b884cd",
+  "integration_merge": "0c3ee04fe796841eb12fa1d7d6a7627ba2095079",
+  "integration_branch": "integration/consolidated-research-2026-12-08",
+  "remote_heads_at_audit": [
+    {
+      "branch": "docs/latex-research-report",
+      "sha": "a0429c2205563efcdc3a82da491707f5dc763bb7",
+      "ancestor_of_main": true,
+      "main_only_commits": 141,
+      "branch_only_commits": 0
+    },
+    {
+      "branch": "main",
+      "sha": "48d96a493c08018ba1cd3fdc7e0f92150a0c2901",
+      "ancestor_of_main": true,
+      "main_only_commits": 0,
+      "branch_only_commits": 0
+    },
+    {
+      "branch": "research/actual-parity-balance",
+      "sha": "8e6f2b8feac2a7503ccf3a09090ddcd7527d16ac",
+      "ancestor_of_main": false,
+      "main_only_commits": 111,
+      "branch_only_commits": 1
+    },
+    {
+      "branch": "research/annulus-forward-mergers-2026-12-08",
+      "sha": "5ae2173839d11f38928b01261a225ab634b884cd",
+      "ancestor_of_main": false,
+      "main_only_commits": 8,
+      "branch_only_commits": 1
+    },
+    {
+      "branch": "research/inverse-certificates",
+      "sha": "08973ac0b045b1217e6f0a92a235c10bc2725fb4",
+      "ancestor_of_main": false,
+      "main_only_commits": 111,
+      "branch_only_commits": 1
+    },
+    {
+      "branch": "research/residual-parameter-cylinders",
+      "sha": "1f3a7ddfa7d38180f1b1930a6c19c6041b48533c",
+      "ancestor_of_main": true,
+      "main_only_commits": 85,
+      "branch_only_commits": 0
+    },
+    {
+      "branch": "research/residual-prefix-suffix",
+      "sha": "526ad71a935d89fa34966a92b2b82598bfac1aa5",
+      "ancestor_of_main": false,
+      "main_only_commits": 86,
+      "branch_only_commits": 1
+    },
+    {
+      "branch": "research/residual-slack-profiles",
+      "sha": "9fc28e24a411a052a33624361e6ddc2ca38aa6be",
+      "ancestor_of_main": false,
+      "main_only_commits": 86,
+      "branch_only_commits": 1
+    }
+  ],
+  "relevant_prs": [
+    {
+      "number": 42,
+      "title": "Uniform sufficient-set residual reductions and necessary certificate lengths",
+      "state": "closed",
+      "merged_at": "2026-12-08T22:47:40Z",
+      "url": "https://github.com/vkuncak/collatz/pull/42",
+      "head_ref": "research/sufficient-set-residuals-2026-12-08",
+      "head_sha": "07060530e907ce1f2ffe45002b96109dee317fb8",
+      "base_ref": "main"
+    },
+    {
+      "number": 43,
+      "title": "Recursive sufficient-set families and exact individual-source coverage",
+      "state": "closed",
+      "merged_at": "2026-12-08T22:45:14Z",
+      "url": "https://github.com/vkuncak/collatz/pull/43",
+      "head_ref": "research/recursive-sufficient-set-2026-12-08",
+      "head_sha": "36ef13203352be50d39c719149737ad2f9b93442",
+      "base_ref": "research/sufficient-set-residuals-2026-12-08"
+    }
+  ],
+  "prior_guidance_archives": [
+    {
+      "source_commit": "5ae2173839d11f38928b01261a225ab634b884cd",
+      "source_path": "AGENTS.md",
+      "archive_path": "historical/branch-consolidation-2026-12-08/AGENTS-before-consolidation.md",
+      "sha256": "7a0fb7cc8f16606a4eab50559ecc24997eeca0587c15012a2169e295e88a7592"
+    },
+    {
+      "source_commit": "5ae2173839d11f38928b01261a225ab634b884cd",
+      "source_path": "README.md",
+      "archive_path": "historical/branch-consolidation-2026-12-08/README-before-consolidation.md",
+      "sha256": "494ccca3a8ebb91e2e475f6dc0c4d657aad5375f68b614f01fdd2d0b76d2b41c"
+    },
+    {
+      "source_commit": "5ae2173839d11f38928b01261a225ab634b884cd",
+      "source_path": "CONTINUATION.md",
+      "archive_path": "historical/branch-consolidation-2026-12-08/CONTINUATION-before-consolidation.md",
+      "sha256": "ff7f117a6593d1128df8374d7314b967bc62ce7ed4fc9dd0586be2cb3ef8a516"
+    },
+    {
+      "source_commit": "5ae2173839d11f38928b01261a225ab634b884cd",
+      "source_path": "research_directions/BRANCHES.md",
+      "archive_path": "historical/branch-consolidation-2026-12-08/BRANCHES-before-consolidation.md",
+      "sha256": "c22cd5994c71dcc079e8c59dbc4d16c177544b20c454974b0593f6af8e6e375e"
+    }
+  ],
+  "older_branch_audit_sha256": "189a629c7c203f689e6f6287a0de05e43f84ebf495dd47c8fcc814a9490b01b6",
+  "remote_branches_deleted": false,
+  "compiled_report_rebuilt": false,
+  "source_preservation_audit_sha256": "2287e2fbd16616583e1e2947a453ea3b8b3b8bd69163cd319f2fe03a5e68b0ea",
+  "source_preservation_receipt_sha256": "a887e7030efb851db8a3d058425a899a364e86f381d3a4db3b57545aab162560"
+}

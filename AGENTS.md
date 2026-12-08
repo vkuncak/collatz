@@ -26,6 +26,15 @@ number of expanding returns grows. Keep long-initial-ascent samples as a
 secondary actual-integer test. Any density theorem used on those samples
 must give a relative estimate on the specified progression.
 
+The subsequent request is to generalize the sequence-existence techniques
+and check relevant primary literature. Use the
+[sequence-existence supplement](research_directions/sequence-existence-literature-2026-12-08/README.md)
+for the exact fixed-word-pair compiler, normalized repeated-block states,
+and the ancestor-language/complete-cover research plan. Distinguish finite
+word realizability, a certificate for one specified source, and uniform
+coverage. A compatible 2-adic path is not automatically a positive integer
+orbit. Retain every unresolved residue class and the original size target.
+
 Pause further optimization of the endpoint lattice. Preserve completed
 conditional results and their exact remaining gap. Reopen that route only
 with a mechanism connecting excessive charge on the prescribed orbit to
@@ -33,29 +42,32 @@ the required small odd pair. Continue a pointwise Mersenne argument when it
 offers original-target descent or a smaller-source merger on an explicit
 unbounded parameter set; the existing endpoint deadline is not mandatory.
 
-## Checkpoint workflow
+## Consolidated checkpoint workflow
 
-The user's latest instruction on 8 December 2026 is to resume research
-and publish **stacked PR checkpoints**, each based on the preceding PR
-branch, so they can later be merged into main in order. This supersedes
-the previous single-integration-branch preference. Main remains the
-canonical home of merged work. After a coherent checkpoint is pushed
-and its remote head verified, open its PR, create the next checkpoint
-branch from that published head, and continue without waiting for review.
+The user's latest instruction on 8 December 2026 is to **consolidate the
+work across GitHub branches**. The active integration point is
+`integration/consolidated-research-2026-12-08`, based on current main.
+It includes the remaining annulus-forward continuation. PRs #42 and #43
+are already merged into main. Their former stack is complete.
 
-Record each active branch's exact base commit, parent branch/PR, focused
-task, owned paths, and intended merge order in CONTINUATION.md and the
-branch registry. Parallel mathematical directions normally share the
-current checkpoint branch with separate owned directories. Only the
-lead edits shared guidance/report files or mutates Git. Do not amend or
-force-push a published checkpoint. If the user merges a parent PR,
-fetch main and verify ancestry before updating the remaining stack.
-Preserve frozen research components and historical workflow notes;
-their older branch preferences do not override this current policy.
+Keep this consolidation on one active branch and one PR to main. Do
+not automatically create another stacked research branch under the
+superseded workflow. Once the consolidation is merged, fetch main,
+verify the published head's ancestry, and resume from that consolidated
+baseline. Main is the canonical home of merged work.
 
-The [branch registry](research_directions/BRANCHES.md) records current
-ownership and the disposition of older remote tips. Update it whenever
-an active branch's role or integration order changes.
+Record the active branch's exact base, imported heads, ownership and
+publication in CONTINUATION.md and the branch registry. Parallel
+directions use separate owned directories on the same active branch.
+Only the lead edits shared guidance/report files or mutates Git.
+Preserve frozen mathematical components and published commits. Do not
+amend, force-push or delete historical branch references without the
+corresponding authorization. Old branch names in frozen component notes
+describe their original checkpoints and are not new work assignments.
+
+The [branch registry](research_directions/BRANCHES.md) records the single
+active integration branch and the verified disposition of every live
+branch inspected during consolidation. Update it when that status changes.
 
 Preserve checkpoint commits, push coherent work before accumulating a
 large unpublished local state, and verify published heads. The PR

@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "scope": "Pinned-branch integrity and guide-link checks; no mathematical proof, report build, or Lean replay.",
+  "main_baseline": "48d96a493c08018ba1cd3fdc7e0f92150a0c2901",
+  "imported_annulus_head": "5ae2173839d11f38928b01261a225ab634b884cd",
+  "integration_merge": "0c3ee04fe796841eb12fa1d7d6a7627ba2095079",
+  "both_original_pr_heads_in_main": true,
+  "all_imported_non_guide_files_preserved": true,
+  "preserved_component_file_counts": {
+    "residual": 28,
+    "recursive": 20,
+    "annulus": 4,
+    "compiled_report_and_history": 209
+  },
+  "frozen_source_hashes": 1107,
+  "relocation_verification": {
+    "archived_files": 150,
+    "archived_bytes": 1058211,
+    "baseline_git_blobs_checked": 0
+  },
+  "exact_historical_planning_notes": 4,
+  "patch_equivalent_files": 21,
+  "archived_guidance_files": 4,
+  "local_guide_links": 65,
+  "report_pdf_sha256": "c9904417850ffd57f333c122b1daa0be096f9ddde833e92b034b2af52c46c0ec",
+  "compiled_report_rebuilt": false,
+  "remote_branches_deleted": false,
+  "files_sha256": {
+    "AGENTS.md": "c39f18fb5ca7597284879f1adc66f90c4d136a0a19d6423979f660e23eee90a8",
+    "CONTINUATION.md": "80969c6cf7573ded5a26301d1fce94354a0345ccf0895bc9de6c84ed41f86cc9",
+    "README.md": "c27a038bd5931ebc3a14b5882dbf07a9a8b9e36d89888fa182f7d8465eb95665",
+    "historical/branch-consolidation-2026-12-08/README.md": "8bcd67d44b4158bfad4efe8da0ab238238af3153b8e1702dafad50c2d7fd6ebf",
+    "research_directions/BRANCHES.md": "9eb150d748bc6848a552e02a8cbffe76fe3ef945ce7a59f7b44e4a7d15932f35",
+    "research_report/README.md": "65d354a31d7d3fc8d50279407fc7510df3f7822076f0710819367fd63277324b",
+    "tools/check_consolidation.py": "07be269a96a9519feedb43e1cbdc4dfdfcd3e7943f3fc54384e73acf4256fdd2",
+    "historical/branch-consolidation-2026-12-08/MANIFEST.json": "e13b06002026ad0129000cda0f27a20fd7af4619a4d2e04dfca994f52a7eecfc"
+  }
+}

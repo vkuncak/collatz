@@ -1,0 +1,246 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "scope": "Finite independent step-oracle checks of stated formulas and exact reconstruction of six existing certificates; no uniform coverage, new trajectory sample campaign, solver proof, or Lean replay.",
+  "categories": {
+    "actual_affine_endpoints": 255,
+    "calibration_complete_pair_reconstruction": 6,
+    "calibration_normalized_least_source": 6,
+    "calibration_pair_exists": 6,
+    "compiled_pair_actual_mergers": 18,
+    "compiled_pair_size_and_S": 18,
+    "complete_word_guard_residues": 21845,
+    "finite_interval_actual_merger": 1,
+    "finite_interval_control": 1,
+    "finite_interval_next_point_fails_size": 1,
+    "fixed_pair_bruteforce_equivalences": 265236,
+    "general_block_actualness": 306,
+    "general_block_endpoint": 306,
+    "general_block_wrong_guard": 102,
+    "genuine_two_arm_control_present": 1,
+    "inconsistent_and_finite_source_refinements": 1,
+    "normalized_actual_stress_words": 48,
+    "normalized_exact_exit_valuation": 48,
+    "normalized_exact_source_annulus": 48,
+    "normalized_reduced_r_guards": 48,
+    "peer_one_ninth_reconstruction": 1,
+    "symbolic_guard_period_checks": 16,
+    "word_parameters": 255
+  },
+  "parity_words_exhausted_through_length": 7,
+  "pair_words_exhausted_through_length": 4,
+  "pair_count": 961,
+  "pair_kinds": {
+    "empty": 955,
+    "ray": 6
+  },
+  "pair_oracle_source_interval": [
+    20,
+    650
+  ],
+  "pair_oracle_source_count": 24,
+  "general_expanding_block_sample_cases": 306,
+  "normalized_h_values": [
+    1,
+    2,
+    3,
+    4,
+    15,
+    16,
+    53,
+    100
+  ],
+  "normalization_parameters_per_h_unit": [
+    0,
+    1,
+    7
+  ],
+  "guard_period": 4251528,
+  "period_is_proved_in_note_not_by_sampling": true,
+  "normalized_classes": [
+    {
+      "h": 1,
+      "unit": 1,
+      "q0": "302173856721",
+      "r0": "3730541441",
+      "source_bits": 41,
+      "exit_bits": 37
+    },
+    {
+      "h": 1,
+      "unit": 2,
+      "q0": "21164862033",
+      "r0": "261294593",
+      "source_bits": 37,
+      "exit_bits": 33
+    },
+    {
+      "h": 2,
+      "unit": 1,
+      "q0": "835296513921",
+      "r0": "10312302641",
+      "source_bits": 48,
+      "exit_bits": 45
+    },
+    {
+      "h": 2,
+      "unit": 2,
+      "q0": "554287519233",
+      "r0": "6843055793",
+      "source_bits": 47,
+      "exit_bits": 44
+    },
+    {
+      "h": 3,
+      "unit": 1,
+      "q0": "22004553393",
+      "r0": "271661153",
+      "source_bits": 49,
+      "exit_bits": 46
+    },
+    {
+      "h": 3,
+      "unit": 2,
+      "q0": "584022542769",
+      "r0": "7210154849",
+      "source_bits": 53,
+      "exit_bits": 51
+    },
+    {
+      "h": 4,
+      "unit": 1,
+      "q0": "676144383201",
+      "r0": "8347461521",
+      "source_bits": 60,
+      "exit_bits": 57
+    },
+    {
+      "h": 4,
+      "unit": 2,
+      "q0": "395135388513",
+      "r0": "4878214673",
+      "source_bits": 59,
+      "exit_bits": 56
+    },
+    {
+      "h": 15,
+      "unit": 1,
+      "q0": "664812212337",
+      "r0": "8207558177",
+      "source_bits": 126,
+      "exit_bits": 127
+    },
+    {
+      "h": 15,
+      "unit": 2,
+      "q0": "383803217649",
+      "r0": "4738311329",
+      "source_bits": 125,
+      "exit_bits": 126
+    },
+    {
+      "h": 16,
+      "unit": 1,
+      "q0": "692774401185",
+      "r0": "8552770385",
+      "source_bits": 132,
+      "exit_bits": 133
+    },
+    {
+      "h": 16,
+      "unit": 2,
+      "q0": "411765406497",
+      "r0": "5083523537",
+      "source_bits": 131,
+      "exit_bits": 133
+    },
+    {
+      "h": 53,
+      "unit": 1,
+      "q0": "842128736913",
+      "r0": "10396651073",
+      "source_bits": 354,
+      "exit_bits": 368
+    },
+    {
+      "h": 53,
+      "unit": 2,
+      "q0": "561119742225",
+      "r0": "6927404225",
+      "source_bits": 353,
+      "exit_bits": 368
+    },
+    {
+      "h": 100,
+      "unit": 1,
+      "q0": "610538022369",
+      "r0": "7537506449",
+      "source_bits": 636,
+      "exit_bits": 666
+    },
+    {
+      "h": 100,
+      "unit": 2,
+      "q0": "329529027681",
+      "r0": "4068259601",
+      "source_bits": 635,
+      "exit_bits": 665
+    }
+  ],
+  "reconstructed_existing_calibrations": [
+    {
+      "h": 15,
+      "unit": 1,
+      "source_clock": 120,
+      "q": "664812212337"
+    },
+    {
+      "h": 15,
+      "unit": 2,
+      "source_clock": 128,
+      "q": "383803217649"
+    },
+    {
+      "h": 16,
+      "unit": 1,
+      "source_clock": 117,
+      "q": "692774401185"
+    },
+    {
+      "h": 16,
+      "unit": 2,
+      "source_clock": 123,
+      "q": "411765406497"
+    },
+    {
+      "h": 53,
+      "unit": 1,
+      "source_clock": 397,
+      "q": "842128736913"
+    },
+    {
+      "h": 53,
+      "unit": 2,
+      "source_clock": 460,
+      "q": "561119742225"
+    }
+  ],
+  "additional_genuine_two_arm_checker_control": {
+    "source_word": "0000",
+    "target_word": "001",
+    "progression": {
+      "x0": 128,
+      "dx": 1296,
+      "y0": 20,
+      "dy": 216,
+      "last": null
+    }
+  },
+  "new_universal_coverage_result": false,
+  "sha256": {
+    "research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md": "2cc3846cc200ed7e53bbd01e168931f3245bf52eafb85a2279bd384d153f0416",
+    "research_directions/sequence-existence-literature-2026-12-08/sequence_certificates.py": "3bfea05ca4dfc6eb33ed7f109dd48b25d464212939bc51c04274382e733ab0e5",
+    "research_directions/sequence-existence-literature-2026-12-08/validate.py": "9692cf0e2da7e32167e16189cbe8edc97def29e786c2ede174c643217dbd7476",
+    "research_directions/annulus-forward-mergers-2026-12-08/calibration.json": "26b804b7245f48fb9acad2fd9490d04916097c881f436437c4a3b85e9dbe3195"
+  }
+}

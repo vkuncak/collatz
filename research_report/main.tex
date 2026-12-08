@@ -11,9 +11,9 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Source Cofactors and Arithmetic Certificates},
+  pdftitle={Collatz Reduction Certificates: Precision-Preserving Source Relations},
   pdfauthor={Collatz Ordinal Research Project},
-  pdfsubject={Consecutive source cofactors, guarded-window lattices, and a sufficient small-combination certificate}
+  pdfsubject={Exact four-row precision lattices, odd-coefficient height bounds, and the remaining source selection}
 }
 \urlstyle{tt}
 \setlength{\emergencystretch}{2em}
@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/cba54f8743c93f79a779454a1b716afacc4784ce/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/7a4acf164a739e90bd93ccad589becfc690bde44/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,12 +50,12 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{cba54f8743c9}}
+\newcommand{\snapshot}{\texttt{7a4acf164a739}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Source cofactors and an explicit arithmetic certificate}
+  \large Precision-preserving relations and odd-coefficient height}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{8 December 2026\\[3pt]\small Consecutive cofactor relations and the remaining charge-to-certificate gap\\
+\date{8 December 2026\\[3pt]\small An exact four-row lattice and the remaining source selection\\
   \small Research snapshot \snapshot}
 
 \begin{document}
@@ -64,7 +64,7 @@
 The project goal is a proof of the Collatz conjecture through complete
 reduction coverage. Finite certificates joining an input to an orbit
 from a smaller input would prove convergence by strong induction if
-they covered every positive input. That coverage remains unproved.
+they covered every input greater than one. That coverage remains unproved.
 
 The established carry ledgers leave the sufficient alternatives
 $\mathcal W_{\le7}\le1500m$ and $\mathcal W_{\le9}\le2100m$ under
@@ -73,31 +73,32 @@ anchor classes, and both prescribed-source bounds remain open.
 The exact source curvature and earlier marked-family exclusion are
 preserved.
 
-This continuation studies consecutive source cofactors. It proves an
-exact shifted recurrence, incoming-bit restrictions and a reduced-height
-dichotomy. The natural normalized potential has both signs of drift;
-the all-two exception can carry positive charge under local conditions
-that omit the exact source. Eliminating the incoming cofactor from the
-specified transported relations also eliminates the source power.
+This continuation determines the endpoint lattice at a specified binary
+precision. A suitably placed valuation one supplies an explicit vertical
+generator, and four weighted rows generate exactly the full source
+congruence lattice. Every congruence pair has a precision-preserving
+coefficient representation. Odd common-factor reduction admits a new
+representation at the same precision; coefficient sizes are unrestricted.
 
-A guarded 25-step window at slack at most nine contains a valuation one.
-Including every intermediate endpoint removes every odd divisor of the
-coefficient lattice; immediately after a completed charged block, 17
-steps suffice. The integer lattice stabilizes while the precision and
-coefficient sizes of later relations can still increase.
+The remaining height selection is now exact. For arbitrary odd residues
+at precision $B\ge3$, the sharp universal odd-pair norm is $2^{B-2}+1$.
+A standard square-root construction has explicit parity and precision
+losses. Its exponential expression is nonzero under the actual source
+cut, but generic geometry does not force the much smaller height needed
+by the arithmetic certificate. The sharp free residue is not an actual
+high-charge source example at the retained precision scale.
 
-An explicit arithmetic certificate retains those two quantities.
-Every selected-guard actual combination with odd source coefficient
-satisfies $B<1672036692832000\,H(r+2)$, for its guaranteed
-coefficient-minimum precision and reduced bit height. The inherited
-two-logarithm estimate is applied with all current hypotheses checked,
-and a separate guard argument handles exact zero. Heavy actual charge
-has not been shown to produce a combination violating this inequality.
+In the retained nonbase range, a weight violation supplies early anchors where the lattice theorem
+applies. A direct pair form of the inherited certificate obeys
+$B<1672036692832000\,H(r+2)$ with an explicit guard-based precision
+cap and a separate exact-zero argument. Heavy actual charge has not
+been shown to produce a violating pair. An additional fixed odd source
+divisor is proved and its full-strip capacity limitation recorded.
 
 The original source, target, shortcut clock, guards, horizon and
 endpoint obligations are unchanged. Earlier proofs and frozen receipts
 are preserved. Ordinary proofs, exact controls, independent internal
-reviews, a focused primary-source check and final rendered-page review
+reviews, inherited primary-source provenance and final rendered-page review
 accompany the checkpoint. No complete Collatz proof is claimed.
 \end{abstract}
 
@@ -134,6 +135,7 @@ validation are supplied alongside this document in
 \input{sections/source_bit_progress}
 \input{sections/cutoff_progress}
 \input{sections/cofactor_progress}
+\input{sections/precision_progress}
 \clearpage
 \part{Shared foundations}
 \label{part:foundations}

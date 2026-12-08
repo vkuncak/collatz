@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "parent_component": "cba54f8743c93f79a779454a1b716afacc4784ce",
+  "assertions": 12852,
+  "categories": {
+    "above_final_precision_excludes_odd_first_coordinate": 1,
+    "actual_base_full_prefix_cofactor_retained": 6,
+    "actual_base_precision_lattice_index": 4,
+    "actual_base_prescribed_power_residue": 1,
+    "actual_base_selected_guard": 6,
+    "actual_base_word": 1,
+    "actual_base_zero_pair_height_large": 1,
+    "actual_base_zero_pair_represented_coefficient_precision": 4,
+    "actual_base_zero_pair_represented_exact_pair": 4,
+    "all_prefix_residues_compatible": 1046,
+    "all_two_word_rank_one": 1,
+    "bounded_odd_pair_controls_present": 1,
+    "bounded_odd_pair_converse_coefficient_precision": 2,
+    "bounded_odd_pair_converse_exact_pair": 2,
+    "bounded_odd_pair_reduced_height": 2,
+    "complete_word_residue_odd": 220,
+    "constructed_converse_coefficient_precision": 1860,
+    "constructed_converse_exact_pair": 1860,
+    "even_division_can_leave_precision_lattice": 1,
+    "even_pair_before_division_in_lattice": 1,
+    "explicit_unit_generator": 620,
+    "explicit_vertical_generator": 620,
+    "independent_all_minors_index": 620,
+    "independent_four_rows_index": 620,
+    "missing_or_late_one_index_countercontrol": 2,
+    "odd_reduction_after_new_coefficients_coefficient_precision": 1,
+    "odd_reduction_after_new_coefficients_exact_pair": 1,
+    "odd_reduction_common_factor": 620,
+    "odd_reduction_does_not_require_dividing_original_coefficients": 1,
+    "odd_reduction_new_representation_coefficient_precision": 620,
+    "odd_reduction_new_representation_exact_pair": 620,
+    "odd_reduction_nondisible_coefficients_pair": 1,
+    "ordinary_realization_endpoint_identity": 826,
+    "ordinary_realization_exact_valuation": 826,
+    "ordinary_realization_initial_integrality": 220,
+    "ordinary_realization_initial_oddness": 220,
+    "rational_approximation_coprimality": 2,
+    "valuation_one_final_minor_precision": 768,
+    "weighted_first_coordinates_coprime": 620
+  },
+  "details": {
+    "short_words": {
+      "words": 220,
+      "precision_instances": 620,
+      "alphabet": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lengths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "target_choices": "first admissible precision, midpoint, final precision (duplicates removed)",
+      "scope": "Formal affine rows and ordinary positive odd realizations with arbitrary incoming odd cofactors; no prescribed-source or guard claim."
+    },
+    "boundary_failures": [
+      {
+        "word": [
+          3
+        ],
+        "B": 8,
+        "actual_index": 512,
+        "proposed_index_without_hypothesis": 256
+      },
+      {
+        "word": [
+          2,
+          1
+        ],
+        "B": 8,
+        "actual_index": 1024,
+        "proposed_index_without_hypothesis": 256
+      }
+    ],
+    "bounded_pair_controls": {
+      "matches": 2,
+      "height_caps": [
+        2,
+        3
+      ],
+      "scope": "Generic word data only; no heavy-charge or prescribed-source small-height assertion."
+    },
+    "actual_base": {
+      "r": 4,
+      "L": 163,
+      "anchor": 207,
+      "last_endpoint": 212,
+      "word": [
+        2,
+        3,
+        1,
+        1,
+        1
+      ],
+      "P_i": [
+        423,
+        425,
+        428,
+        429,
+        430,
+        431
+      ],
+      "admissible_B_checked": [
+        428,
+        429,
+        430,
+        431
+      ],
+      "zero_pair": [
+        "1",
+        "-3^372"
+      ],
+      "zero_pair_height": 590,
+      "scope": "The actual manageable base only. The zero pair is represented with source-dependent coefficients; it is not a small-height certificate."
+    }
+  },
+  "sha256": {
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/PRECISION_CONSTRAINED_LATTICE.md": "1114ee556a7f6b51c48f0f9f4601f669b5f4dd42b40c612c728a0bc6d1b3c9b5",
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/report_fragment.tex": "acdd32f569bacf7e41ff86787287bc49ba97a0e4dfba6668ed33421b874629d1",
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/verify_precision_lattice.py": "eee27752676f9abf2b11a2e95ac64d09738d7fc855a1123287251cafa1f56c67",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/ELIMINATION_LIMITATION.md": "2e43fdc8b1b3f4c9f1d889fbec3f82344af9262acd4929be8ae03b7a888e4fda",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/SMALL_COMBINATION_CERTIFICATE.md": "98fb29b7a25a68ed4859a8cf44d5b74df9146447e02970da5120165884a7bffc",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/NORMALIZED_COFACTOR_POTENTIAL.md": "717573f33a48e4dc5f84a515ebd75530a75e3d2eec4f30b3f81b2d285d2571c7",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/BOUNDED_ODD_GCD.md": "788aeaba1316fe2f8cd302bf8398d03d8e91757515e6699ad5b714cb0132e84c"
+  },
+  "scope": [
+    "Exact finite controls of row generators, compatible residues, all-minor indices, odd reduction, boundary failures and coefficient recovery.",
+    "Uniform lattice equality and height-selection equivalence have ordinary proofs separate from these controls.",
+    "No height bound from heavy charge, source occupation bound or nonbase full trajectory is asserted.",
+    "No frozen source edits, historical-suite replay, Lean replay or external peer review."
+  ]
+}

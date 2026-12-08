@@ -1,0 +1,81 @@
+\subsection{Applying the lattice description to a weight violation}
+\label{precisionselection:section}
+
+Retain the original cutoff-nine weight, including its exact final
+truncated charge. An eligible counted anchor is one with $a\le q-25$.
+Its entry slack is at most nine, so the guards through $q$ cover its
+next 25 valuations.
+
+\begin{lemma}[Eligible anchors in a weight violation]
+\label{precisionselection:eligible}
+If $\mathcal W_{\le9}>2100m$, the number of eligible anchors is at least
+\[
+ \max\!\left(0,
+ \left\lfloor\frac{2100m}{100304}\right\rfloor+1-25\right).
+\]
+In particular one exists for $m\ge1195$; at $m=658614$ the displayed
+lower bound is $13764$.
+\end{lemma}
+\begin{proof}
+Every counted block has weight at most $100304$, so a strict weight
+violation needs at least $\lfloor2100m/100304\rfloor+1$ counted blocks.
+Their anchors are distinct integers, and only 25 can belong to
+$\{q-24,\ldots,q\}$. The final truncated block is counted once by its
+anchor; no guard on its unseen crossing is used. Finally,
+$25\cdot100304=2507600<2100\cdot1195=2509500$.
+\end{proof}
+
+For an eligible anchor the inherited guarded-window bound supplies a
+valuation one among the next 25 letters: their total is at most 49.
+If its incoming local index is $l$, the exact lattice theorem applies
+for all $S_{a+l}+8\le B\le S_q+8$. The four sufficient endpoints are
+$a,a+l,a+l+1,q$. The number of eligible anchors supplies no independence
+or height estimate for their residues.
+
+\subsection{The remaining arithmetic selection}
+\label{precisionselection:target}
+
+Put $\mathcal K=1672036692832000$. The inherited arithmetic argument
+also has a direct pair form, with an explicit precision cap.
+
+\begin{proposition}[Direct pair certificate]
+\label{precisionselection:directpair}
+For an actual prescribed source, let $p\le a\le q$, assume the guard
+$S_q\le U_q$, and take odd integers $u,v$ with
+\[
+ v+3^{L+a+2}u\equiv0\pmod{2^B},\qquad 1\le B\le S_q+8.
+\]
+For $g=\gcd(|u|,|v|)$ and
+$H=\max(2,\bitlen|u/g|,\bitlen|v/g|)$, one has
+\[
+ \boxed{B<\mathcal K H(r+2).}
+\]
+\end{proposition}
+\begin{proof}
+If $u3^{L+a+2}+v$ is nonzero, the parent's signed two-logarithm proof
+applies to this odd reduced pair and $R=L+a+2<3^{r+2}$. It uses no
+further property of a coefficient representation. If the expression
+is zero, the reduced absolute pair is $(1,3^R)$ and $H>R\ge L$.
+The explicit cap and guard give $B\le U_q+8<4L$, by the inherited
+horizon comparison. Since $4L<\mathcal K H(r+2)$, this case also
+satisfies the claimed inequality.
+\end{proof}
+
+Thus a sufficient missing implication is now exact. For an actual
+weight violation in the full retained feasible critical endpoint case,
+find an eligible anchor $a$ and an admissible precision $B$ such that
+\[
+ H_B=\left\lfloor\frac{B}{\mathcal K(r+2)}\right\rfloor\ge2
+\]
+and there are coprime odd $u,v$ with
+\[
+ |u|<2^{H_B},\qquad |v|<2^{H_B},\qquad
+ v+3^{L+a+2}u\equiv0\pmod{2^B}.
+\]
+This would contradict the direct pair certificate and establish the
+sufficient weight budget. The implication from heavy actual charge
+to such a pair is unproved. The lattice theorem gives its exact
+equivalence to an endpoint combination, but does not produce the pair.
+Taking only $B=S_q+8$ is a possible subcase, not a reduction without
+loss: the smallest pair can grow with precision. The original endpoint
+filter remains part of the source task; the guards alone do not assert it.

@@ -1,3 +1,82 @@
+# Report review — precision-preserving relations
+
+Date: 8 December 2026. Current report: **461 pages**. Frozen mathematics:
+`7a4acf164a739e90bd93ccad589becfc690bde44`.
+
+## Mathematical and semantic review
+
+The new Section 13 integrates the exact precision lattice, four-row
+construction, odd-factor height equivalence, sharp unrestricted odd
+norm, pigeonhole parity and source-cut nonvanishing, eligible-anchor
+count, capped direct-pair certificate and fixed odd-divisor disposition.
+The underlying component has 15,076 primary controls and 970 independent
+review controls with 40 bindings. Report preparation adds no new
+mathematical sample count and no new deep external theorem.
+
+The lead read all component proofs and reviews. The global-source reader
+checked the condensed divisor derivation and current reassessment. The
+dynamics reader checked the title, abstract, introduction and evidence.
+Review added the retained nonbase qualification to the early-anchor
+summary and clarified that induction needs reduction certificates only
+above the base case 1.
+
+The arithmetic reader requested explicit denominator/residual wording in
+the rational-approximation paragraph. The frozen formulas bound u and v;
+the report now names v as the integer residual and does not imply a
+bound on the approximant numerator z for an arbitrary representative E_0.
+This report-only clarification changes no theorem, proof or frozen file.
+The reader's initial observation of a duplicated word was checked against
+the actual image and extracted text and found to be a visual misreading;
+only the substantive clarification was retained.
+
+The source weight bounds, charge-to-small-pair implication, unrestricted
+endpoint exclusion and universal coverage remain explicitly unproved.
+Generic odd-residue and full-strip capacity limitations are not presented
+as impossibility results for all source-specific arguments.
+
+## Preservation and transcription
+
+The audit preserves all 980 preceding source hashes, 1,410 labels,
+418 statement environments and 397 proof environments. The 30 new
+frozen files give 1,010 sources and 386 cited source paths. Every source
+is compared with its committed blob and every cited URL with the PDF.
+The preceding 454-page edition's metadata is archived byte for byte.
+
+Two mathematical fragment copies are byte-identical. The lattice copy
+has the recorded denominator/residual clarification and a display of the
+unchanged long numerical threshold, which removes an overfull inline
+formula. A colliding report-owned section label was renamed without
+altering any old label; the long chapter heading was shortened to avoid
+an isolated final syllable. The final build has no duplicate labels,
+unresolved references or overfull boxes. Earlier proof environments
+remain unchanged.
+
+## Direct image review
+
+Final PDF SHA-256:
+`9c6d2e8b192f5fe74b31a575b1683da5db8a58e029bfa8ecec29aff799694c8a`.
+
+| Reader | Directly reviewed pages | Final pass |
+|---|---|---|
+| Lead | 1, 2, 3, 4, 10, 11 | Reopened changed page 4; verified the other five final PNGs byte-identical to the directly viewed images. |
+| Dynamics | 32, 74, 130, 131, 132 | Reopened changed page 131; verified the other four final PNGs byte-identical. |
+| Arithmetic | 133, 134, 135, 138 | Reopened changed page 133; verified the other three final PNGs byte-identical. |
+| Global-source | 136, 137, 332, 333, 375, 376 | Verified all six final PNGs byte-identical to the directly viewed images; did not claim reopening them. |
+
+All seven new chapter pages are covered among 21 distinct reviewed pages.
+Actual view_image calls were used. The final render comparison is byte
+exact, not a text-extraction substitute for visual review. The title,
+contents, formulas, proof boundaries, source paths and limitations are
+readable. The two inherited underfull paragraphs remain readable on
+pages 32 and 74. No unresolved defect remains in the inspected scope.
+The full 461-page report was not reinspected.
+
+These are internal assistant reviews, not external peer review or Lean
+verification. No historical mathematical suite was replayed; the prior
+Yu primary-source inspection is inherited rather than repeated.
+
+---
+
 # Review: consecutive source cofactors and arithmetic certificate
 
 Date: 8 December 2026. Branch: research/source-cofactor-relations-2026-12-08.

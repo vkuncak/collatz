@@ -1,3 +1,43 @@
+# Dependency review — exact precision and height selection
+
+Date: 8 December 2026. Frozen mathematical snapshot:
+`7a4acf164a739e90bd93ccad589becfc690bde44`.
+
+The new component depends on the frozen cofactor identities and the
+previously audited arithmetic certificate. The four-row lattice proof
+uses the adjacent valuation-one vertical generator and ordinary Bezout;
+its coefficientwise precision hypotheses and constructive converse are
+explicit. The odd-norm proof uses finite residue sets and exact parity,
+without a distribution assumption about actual source powers.
+
+The source-cut nonvanishing lemma applies only to the stated small box.
+The direct-pair certificate separately handles zero using the explicit
+cap B<=S_q+8 and the q guard. It reuses the inherited signed Yu argument
+with the same height and exponent checks; no fresh external theorem or
+primary-paper inspection is claimed. Stronger cancellation-derived
+precision remains outside that cap unless justified separately.
+
+The eligibility count preserves the original partition and exact final
+truncated charge. The heavy-charge selection target retains the full
+actual future endpoint filter. The fixed odd divisor is transported by
+inverting only two; factors of three and compatible-modulus lcm remain
+visible. Its capacity conclusion requires j>=2 and an interval at least
+2^L_j wide; narrow endpoint intervals and growing moduli are not ruled out.
+
+The new source count is 1,010, preserving all 980 previous bindings.
+The report cites 386 pinned source paths and preserves every old label,
+statement and proof environment. Two fragments are copied byte for byte;
+the lattice fragment has documented display and residual-wording changes
+that leave its exact formulas, theorem and proof intact. The prior
+454-page metadata is archived byte for byte. Historical formal receipts
+and archive imports retain their original scope and are not new replays.
+
+No dependency supplies the unproved implication from actual charge to
+small height. The source budgets and universal coverage remain open.
+The final report audit and direct-image review are recorded separately.
+
+---
+
 # Dependency review: consecutive source cofactors and arithmetic certificate
 
 Date: 8 December 2026.

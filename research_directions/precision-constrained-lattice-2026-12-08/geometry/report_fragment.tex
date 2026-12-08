@@ -1,0 +1,124 @@
+\subsection{Odd coefficients and short-vector selection}
+\label{precisiongeometry:section}
+
+Retain the exact source, clock, incoming cofactor, guards and cut.
+At $a\ge p=16$, put $E=3^R$ with $R=L+a+2$. Once the weighted
+endpoint lattice equals
+\[
+ \mathcal L_B(E)=\{(A,D)\in\mathbb Z^2:AE+D\equiv0\pmod{2^B}\},
+\]
+its minimum reduced odd-pair height depends on $E$ and $B$.
+Additional generators at that same precision do not change the
+integer lattice. Their number alone therefore supplies no further
+height saving. The source charge might constrain which $(a,B)$
+occur, but that would require another argument.
+\source{research_directions/precision-constrained-lattice-2026-12-08/geometry/ODD_COEFFICIENT_SELECTION.md}
+
+\begin{proposition}[An elementary short vector and its parity]
+\label{precisiongeometry:pigeonhole}
+For odd $E$ and an integer $B\ge2$, there is a pair in
+$\mathcal L_B(E)$ with
+\[
+ 1\le A\le2^{\lfloor B/2\rfloor},\qquad
+ 0<|D|<2^{\lceil B/2\rceil}.
+\]
+If $A$ is odd, its reduced bit height is at most
+$\max(2,\lceil B/2\rceil)$. If $t=v_2(A)>0$, then
+$v_2(D)=t$ and division by $2^t$ gives an odd pair at precision
+$B'=B-t$, with
+\[
+ B'\ge\lceil B/2\rceil,\qquad
+ H\le\max(2,\lceil B/2\rceil-t).
+\]
+\end{proposition}
+\begin{proof}
+Write $2^B=QW$ with $Q=2^{\lfloor B/2\rfloor}$ and
+$W=2^{\lceil B/2\rceil}$. The $Q+1$ residues $jE\bmod2^B$,
+$0\le j\le Q$, put two distinct indices into one of the $Q$
+integer bins of width $W$. Their index difference is $A$ and
+the negative residue difference is $D$. Distinctness follows
+because $E$ is a unit and $Q<2^B$; thus both coordinates are
+nonzero. If $A$ is odd it is strictly below its even upper bound.
+Otherwise the congruence forces equal dyadic valuations of the
+coordinates. After division their parity and the displayed strict
+radius bounds give the height estimate; the possible final pair
+of absolute coordinates $(1,1)$ is covered by $H\ge2$.
+\end{proof}
+
+The division can lose precision and need not divide the original
+row coefficients. A new representation follows from the weighted
+lattice theorem only when its hypotheses hold at $B'$, including
+$B'\ge P_l$. An upper bound of order $B/2$ for the height is
+far weaker than the sufficient certificate
+\[
+ B\ge1672036692832000\,H(r+2).
+\]
+This does not exclude a shorter vector obtained from additional
+source information.
+
+\begin{theorem}[Sharp universal bound with an odd source coefficient]
+\label{precisiongeometry:oddnorm}
+For $B\ge3$ and every odd $E$, there exists a primitive odd pair in
+$\mathcal L_B(E)$ with
+\[
+ \max(|A|,|D|)\le2^{B-2}+1.
+\]
+For the free residue $E=2^{B-1}+1$, this is the exact minimum
+norm and the minimum reduced bit height is $B-1$.
+\end{theorem}
+\begin{proof}
+Put $M=2^B$ and $Q=M/4$. The odd residues represented by
+$|A|\le Q+1$ form a set $S$ of $Q+2$ elements among the
+$2Q$ odd residues. Since odd multiplication is a permutation,
+$ES$ and $-S$ intersect. This proves the upper bound; odd
+common-factor reduction preserves the congruence.
+
+For $E=M/2+1$ and odd $A$, one has $EA\equiv M/2+A\pmod M$.
+If $|A|\le Q-1$, every allowed $D$ has
+$|D|\ge M/2-|A|\ge Q+1$; otherwise odd $A$ already has
+$|A|\ge Q+1$. The coprime pair $(Q-1,Q+1)$ attains the
+bound and has height $B-1$.
+\end{proof}
+
+The same free lattice contains the tiny even pair $(2,-2)$.
+Its division to $(1,-1)$ loses exactly one precision bit, since
+$v_2(E-1)=B-1$. This is not an actual high-charge source
+counterexample. For $B\ge4$ the residue is a power of three,
+but its least positive exponent is $2^{B-3}$, by
+$v_2(3^R-1)=2+v_2(R)$ for even $R$. Its precision is therefore
+logarithmic in the exponent. At a retained shallow anchor,
+$P_0>R/2+9$, so the relevant scale is different.
+
+\begin{lemma}[The source cut excludes zero in the pigeonhole box]
+\label{precisiongeometry:nonzero}
+Under the retained source horizon and selected guards, let
+$B\le U_q+8$. Every pair in Proposition~\ref{precisiongeometry:pigeonhole}
+has $AE+D\ne0$.
+\end{lemma}
+\begin{proof}
+The exact cut gives $q\le51L/32+4$ and $R\ge L+18$.
+Using $19/12<\kappa<8/5$, obtained from
+$3^{12}>2^{19}$ and $3^5<2^8$, gives
+\[
+ B+1<\frac{63L}{20}+\frac{58}{5}
+       <\frac{19}{6}(L+18)<2\kappa R.
+\]
+The middle difference is $L/60+227/5>0$. Hence
+$|D|<2^{\lceil B/2\rceil}<3^R\le|AE|$, proving nonvanishing.
+\end{proof}
+
+Exact zero combinations still exist outside this box: the lattice
+contains $(1,-3^R)$, of reduced height greater than $R$. The lemma
+removes that exception only for the specified geometric construction;
+it does not establish its parity or the required height saving.
+
+A concrete additional source property that would suffice is a
+forced short balanced residue. If
+$h=\lfloor B/(1672036692832000(r+2))\rfloor\ge2$ and heavy
+actual charge forced the balanced residue of $3^R\bmod2^B$ to
+have absolute value below $2^h$, then $A=1$ and its negative
+residue $D$ would satisfy the certificate. This would force the
+upper $B-h$ residue bits to be all zero or all one. Such a
+source-dependent digit restriction, or an appropriate bounded
+odd-multiplier version, remains unproved. No charge upper bound
+follows from the lattice geometry alone.

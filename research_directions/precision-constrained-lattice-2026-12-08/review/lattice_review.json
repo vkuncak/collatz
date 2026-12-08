@@ -1,0 +1,35 @@
+{
+  "accepted_claims": [
+    "The full incoming cofactor and terminal-odd residue are retained; generic ordinary realizations are not identified with the prescribed source.",
+    "An eligible valuation one and the specified precision interval yield the exact congruence lattice and its four-row generators.",
+    "The converse constructs endpoint coefficients preserving every required precision, without a coefficient-size bound.",
+    "Odd common-factor reduction admits a new representation at the same precision; even reduction need not.",
+    "The reduced-height target is equivalent to the stated primitive odd short-box selection problem.",
+    "The source rejection threshold still requires the actual source, selected guards, horizon and a separately proved small-pair selection."
+  ],
+  "authored_assertions_inspected": 12852,
+  "authored_bindings_verified": 7,
+  "authored_checker_replayed": false,
+  "date": "2026-12-08",
+  "independent_assertions": 108,
+  "reviewer": "parallel_dynamics_workstream",
+  "scope": [
+    "108 focused independent controls, separate from the authored 12,852 and all other review totals.",
+    "Actual controls reconstruct the early base prefix from C_0=13 and use endpoints 16 through 21; no heavy-charge or future endpoint assertion.",
+    "No source occupation upper bound, full nonbase source, historical-suite or Lean replay, external peer review, or universal proof."
+  ],
+  "sha256": {
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/PRECISION_CONSTRAINED_LATTICE.md": "1114ee556a7f6b51c48f0f9f4601f669b5f4dd42b40c612c728a0bc6d1b3c9b5",
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/report_fragment.tex": "acdd32f569bacf7e41ff86787287bc49ba97a0e4dfba6668ed33421b874629d1",
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/validation.json": "1a1b6f7996c30503ffc30914cb370812b8e485300e87135e7a0e25cdb601053a",
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/verify_precision_lattice.py": "eee27752676f9abf2b11a2e95ac64d09738d7fc855a1123287251cafa1f56c67",
+    "research_directions/precision-constrained-lattice-2026-12-08/review/LATTICE_REVIEW.md": "a696f36dd18381e0d6a3ab4cd6eab01e4cc04a77054b50526961cf9d0c026412",
+    "research_directions/precision-constrained-lattice-2026-12-08/review/lattice_controls.json": "f603ae91c6e9a07470ecce0c3dc4427d2b9de49281401c8a1582a6154a6baaeb",
+    "research_directions/precision-constrained-lattice-2026-12-08/review/verify_lattice_review.py": "78949e464d323ae179abd2210b23460cec5f90e61ea1ddfd9c669784e3201527",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/ELIMINATION_LIMITATION.md": "2e43fdc8b1b3f4c9f1d889fbec3f82344af9262acd4929be8ae03b7a888e4fda",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/SMALL_COMBINATION_CERTIFICATE.md": "98fb29b7a25a68ed4859a8cf44d5b74df9146447e02970da5120165884a7bffc",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/NORMALIZED_COFACTOR_POTENTIAL.md": "717573f33a48e4dc5f84a515ebd75530a75e3d2eec4f30b3f81b2d285d2571c7",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/BOUNDED_ODD_GCD.md": "788aeaba1316fe2f8cd302bf8398d03d8e91757515e6699ad5b714cb0132e84c"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

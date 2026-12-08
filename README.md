@@ -1,4 +1,4 @@
-# Collatz research: actual survivor constraints and the source problem
+# Collatz research: source carry and the remaining contradiction
 
 Start with the [integrated research report](research_report/README.md)
 ([PDF](research_report/collatz_ordinal_report.pdf)) and the
@@ -8,51 +8,50 @@ crossing and universal Collatz termination are unproved**.
 
 ## Current results
 
-The newest [research component](research_directions/source-cover-continuation-2026-12-08/README.md)
-studies the missing bridge from interrupted-envelope exclusions to the
-actual trajectory. It proves exact cover diagnostics, actual state-order
-rigidity, and necessary growth of the prime support of near-target visits.
-The exact source progression, original Mersenne target, certified prefix,
-horizon, critical division total, central band, and every guard are retained.
+The newest [research component](research_directions/source-occupation-2026-12-08/README.md)
+pursues source arithmetic, interval covers, and occupation in parallel.
+The exact source progression, original target, certified prefix, horizon,
+critical total, central band, and every guard are retained.
 
-The existing exclusion applies whenever capped intervals achieve
-`108477K-1530000J-60000G >= 72682(m-1)+2950000`. The new analysis gives an
-exact linear dynamic program for that score, a matching characterization
-of maximum capped capacity, and a greedy rule for full-prefix partitions.
-One locally invalid pair can prevent every full-prefix partition; the
-more flexible interrupted criterion remains available. None of these
-algorithms proves that the prescribed source passes the score uniformly.
+- **Actual initial restriction.** A source-sensitive theorem gives a growing
+  initial window with no shallow visits, of size `Theta(r/log r)`. An integer
+  certificate at the first nonbase parameter gives 243,437,817,695,702 additional
+  odd steps after the certified prefix. This is still `o(m)` at the full horizon.
+- **Delayed formal obstruction.** Any feasible prefix of up to `floor(L/6)`
+  additional positions can be preserved by a formal continuation with all
+  later valuations in `{1,2,3}`, a real central-band endpoint, and failure of
+  the optimal published cap score. Its complete source congruence is not
+  asserted. The direct-after-prefix version also satisfies all individual
+  run inequalities as constraints on its encoded formal parity word.
+- **Exact carry target.** The normalized source carry satisfies
+  `e_(i+1)-e_i=1/(3 Gamma_i)`. Loss failure forces
+  `e_(q+1)-e_(p+1)>(34703m-12194703)/1800000`. The unproved upper bound
+  `e_(q+1)-e_(p+1)<=m/60` would exclude the band for `m>=2593`.
+  A precise formal countercontrol rules out some sublinear carry potentials.
+- **More flexible arithmetic coverage.** Intrinsic multiplicative rank
+  replaces prime-support size, and the escape theorem permits arbitrary
+  cosets. Covering more than seven eighths of selected `y_i+1` within the
+  stated rank/coset budget would give another contradiction. No such source
+  coverage theorem is supplied.
 
-For an actual guarded candidate, the multiplicative coefficients determine
-the strict order of all states on the retained horizon. The required
-shallow visits are therefore distinct. Combining short returns with the
-Beukers--Schlickewei unit-equation theorem forces the union of primes in
-their shifted states `y_i+1` to have size greater than `(3r-866)/32`.
-A general theorem forces a positive fraction of visits to escape every
-center in a fixed finite dictionary, even when the allowed prime pool
-grows moderately. These are necessary survivor conditions; no contrary
-source-specific upper bound is proved.
+The most relevant next estimate must use the **joint growing source
+congruence** to control cumulative carry or occupation. Individual run bounds,
+a small initial cofactor, and a short formula for the source do not supply it.
+The unrestricted critical central band, other bands and totals, uniform
+crossing, and universal coverage remain open.
 
 | Read | Purpose |
 | --- | --- |
-| [Report and reading guide](research_report/README.md) | Integrated statements, proofs, foundations, and current proof priorities |
-| [Continuation checkpoint](CONTINUATION.md) | Exact current contract, established results, remaining obligations, and next task |
-| [Actual survivor constraints](research_directions/source-cover-continuation-2026-12-08/README.md) | Cover algorithms, actual state order, prime-support growth, and simultaneous escape |
-| [Initial cumulative envelopes](research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md) | Arbitrary valuation patterns with a source-sized cumulative allowance |
-| [Interrupted envelopes](research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md) | Attained maxima, restart costs, and all-completion exclusions |
-| [Occupation and return span](research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md) | Stronger necessary survivor conditions and their exact exclusion transfer |
-| [Historical archive](historical/README.md) | Earlier cycle reports, plans, receipts, overview, and isolated replay instructions |
+| [Report and reading guide](research_report/README.md) | Integrated proofs, background, and current proof priorities |
+| [Continuation checkpoint](CONTINUATION.md) | Exact contract, established results, remaining estimate, and next task |
+| [Source-carry continuation](research_directions/source-occupation-2026-12-08/README.md) | Growing actual restriction, delayed formal ramps, carry target, and rank/coset escape |
+| [Actual survivor constraints](research_directions/source-cover-continuation-2026-12-08/README.md) | Exact cover algorithms, actual order and distinctness, prime support, and simultaneous escape |
+| [Interrupted envelopes](research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md) | All-completion endpoint exclusions and explicit restart costs |
+| [Historical archive](historical/README.md) | Earlier reports, cycle drivers and receipts, overview, and isolated replay instructions |
 
-The next decisive result must force a qualifying interrupted score, or
-contradict the necessary occupation, actual extrema, or prime-support
-conditions using the prescribed source.
-Other bands, deficient totals, and residual parameters also remain.
-A family exclusion is a uniform theorem with its stated hypotheses; it is
-not an exhaustive source-coverage theorem.
-
-The current **367-page report** integrates these proofs in Section 4,
-including a high-level explanation of how the endpoint bands could feed
-a complete descent proof. The source component remains separately frozen.
+The report's opening technical part retains the earlier endpoint exclusions
+and adds the source-carry proofs in Section 5. A complete central-band exclusion
+would still need the broader descent and universal-coverage transfer.
 
 ## Repository layout
 
@@ -77,12 +76,12 @@ Use Python 3.10 or newer. The research and integrity drivers below use the
 standard library:
 
 ```sh
-python research_directions/source-cover-continuation-2026-12-08/validate.py
+python research_directions/source-occupation-2026-12-08/validate.py
 python research_report/check_sources.py
 python tools/check_historical.py
 ```
 
-The new mathematical component records **1,294,252 finite exact assertions**,
+The new mathematical component records **224,740 finite exact assertions**,
 with separate written uniform proofs and independent internal assistant
 reviews. The report checker verifies its frozen source dependencies and
 historical formal-artifact hashes; it does not run Lean. The archive checker

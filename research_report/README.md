@@ -1,118 +1,101 @@
 # Collatz research report
 
-Current edition: **8 December 2026 — actual survivor constraints and the
-missing source cover**, 367 pages.
+Current edition: **8 December 2026 — source carry, delayed entry, and
+multiplicative coverage**, **380 pages**.
 
 - [Read the report PDF](collatz_ordinal_report.pdf).
-- [Start or resume research](../CONTINUATION.md).
-- [Read the frozen research component](../research_directions/source-cover-continuation-2026-12-08/README.md).
-- [Inspect the build, preservation, and verification record](report_validation.json).
+- [Resume from the exact checkpoint](../CONTINUATION.md).
+- [Read the frozen research component](../research_directions/source-occupation-2026-12-08/README.md).
+- [Inspect build, preservation, and verification](report_validation.json).
 
-This edition preserves the established endpoint exclusions and adds a
-complete chapter on the actual candidates that could evade them. It
-proves exact cap-cover diagnostics, actual state-order rigidity, growth
-of the union of primes at shallow shifted states, and quantitative escape
-from fixed center dictionaries and moderately growing prime pools.
-These results are necessary conditions for a survivor. An actual cover
-meeting the sufficient score, or a contrary source-dependent upper bound
-on occupation, prime support, or escape, remains unproved.
+This edition integrates the parallel source-arithmetic, cover, and occupation
+work. It proves a growing actual initial restriction and a bounded formal
+construction explaining why delayed entry remains possible in the relaxed
+problem. An exact normalized source carry identifies a quantitative bound that
+would yield the next contradiction. The arithmetic route extends to intrinsic
+rank and partial coverage by arbitrary cosets. **The needed source carry or
+coverage estimate, unrestricted central-band exclusion, and Collatz conjecture
+remain open.**
 
-## How the band could contribute to a proof
+## What changed
 
-The band is a controlled range of candidate endpoints in one residual
-case. If the maximum over a family lies below the band's lower edge,
-that family cannot contain a survivor in that case. The remaining task
-is to prove that every actual candidate belongs to an excluded family,
-or that the behavior required of any remaining candidate is impossible.
-The aim is to force descent below the original starting value. After all
-bands, totals, and input cases are covered, descent for every integer
-greater than one would prove convergence by strong induction.
+All conclusions retain the prescribed progression `r=4+2^54j`, source
+`z=(3^(L+2)+13)/128`, original target `N=2^L-1`, actual sixteen-valuation
+prefix, horizon, critical total, feasibility, original-target guards, and
+no-suffix central band. Necessary loss-failure conditions do not assert that
+an exposed prefix's actual future reaches that critical endpoint.
 
-The report's introduction and Section 4.1 now explain this route. Defining
-a band or excluding some families does not itself supply the required
-coverage. The current results do not prove the Collatz conjecture.
+| Result | Proved conclusion | Limit |
+|---|---|---|
+| Actual early window | An integer certificate gives `floor((3r-12)/(112+2 bit_length(r)))` further odd steps with slack at least four. At the first nonbase parameter this is 243,437,817,695,702. | The sharper window is `Theta(r/log r)=o(m)`, so it does not contradict required linear occupation. |
+| Immediate profile excluded | The old immediate slack-one profile cannot be actual for any certified parameter. | This does not exclude delayed shallow entry. |
+| Bounded delayed ramp | For `L>=3500`, any feasible prefix of up to `floor(L/6)` additional positions has a formal continuation with later valuations 1,2,3, a real central-band endpoint, and failure of the optimal published cap score. | Actualness is preserved only through the protected prefix; the complete source congruence is absent afterward. |
+| Exact carry target | With `e_i=2^L C_i/3^(L+i+2)`, one has `e_(i+1)-e_i=1/(3 Gamma_i)`. Loss failure forces `e_(q+1)-e_(p+1)>(34703m-12194703)/1800000`. | The source upper bound `e_(q+1)-e_(p+1)<=m/60`, sufficient for exclusion at `m>=2593`, remains unproved. |
+| Potential obstruction | The formal ramp defeats a specified class of potentials with small phase oscillation and a fixed sublinear normalized-carry term. | The obstruction does not apply to methods that retain additional source arithmetic and reject the ramp. |
+| Intrinsic rank and cosets | The rank of the selected `Y+1` group satisfies the earlier prime-support lower bound. A finite inequality gives escape from arbitrary cosets within `K_m^2 2^(16rho_m)=o(m)`. | A contrary source coverage lower bound is missing; at center one, coverage above seven eighths would suffice eventually. |
 
-## What changed mathematically
+The recovered source-isometry and long-window deductions now have complete
+proofs. They retain the extra terminal-odd bit and distinguish fixed-word
+cylinders from a parameter-dependent horizon. A short source formula does
+not imply low rank or low long-word complexity.
 
-All results retain the certified progression `r=4+2^54 j`, original target
-`N=2^L-1`, source `z=(3^(L+2)+13)/128`, sixteen-valuation prefix, horizon,
-critical division total, guards, feasibility conditions, and no-suffix
-central band. Put `m=n-16` and `d=floor(3m/4)`.
+## How this could contribute to a proof
 
-| Result | Proved consequence | Remaining limit |
-| --- | --- | --- |
-| Exact cover capacity | Maximum capped positions equal twice a path's maximum matching size, with `K_max >= max(0,d-E_0-E_1-1)`. | Capacity alone does not pay the restart charge. |
-| Exact interrupted score | A linear dynamic program optimizes `108477K-1530000J-60000G`, with gaps, both start parities, and the mandatory final gap. Full-prefix partitions have an optimal greedy rule when feasible. | One locally invalid pair can prevent every full-prefix partition. Running the optimizer is not a uniform source-cover theorem. |
-| Actual state order | The retained height budget forces every actual state comparison to agree with its multiplicative coefficient comparison. All guarded states are distinct; required coefficient turns become actual strict extrema of the selected shallow subsequence. | A substitute-source two-type family has linearly many turns, so no generic growing return alphabet or sublinear turn bound follows. |
-| Shallow prime-support growth | The union of primes dividing selected `y_i+1` must have size `sigma_sh(r) > (3r-866)/32`; every nonbase parameter therefore needs at least `floor(r/16)` primes. | This counts a union, not every individual shifted state. No contrary source-specific support upper bound is supplied. |
-| Simultaneous prime escape | For a fixed finite admissible center dictionary, a positive fraction of selected visits escape every center's allowed prime pool, even for adaptively chosen pools with `2^(16|S_m|)=o(m)`. An explicit finite inequality precedes the limit result. | Centers remain fixed; the assertion is along actual loss failures with growing `m`. The needed contradictory upper bound on escape, or lower bound on shifted coverage, remains open. |
+The band describes possible endpoints in one residual case. A family whose
+maximum lies below the band's lower edge cannot contain a survivor in that
+case. The remaining task is to show that the actual source either belongs to
+an excluded family or would require incompatible behavior.
 
-The existing interrupted-envelope theorem still supplies the sufficient
-exclusion condition
-
-    108477K-1530000J-60000G >= 72682(m-1)+2950000.
-
-Every local cumulative cap remains a hypothesis. The new algorithms and
-arithmetic lower bounds do not, by themselves, enlarge the already
-excluded actual-source domain. They identify specific estimates that
-would do so.
+The new carry estimate is one precise route: prove its proposed upper bound,
+combine it with the proved necessary lower bound, and apply the existing
+strict-loss transfer. That would exclude this critical central band. Other
+bands, lower totals, residual parameters, and the broader crossing/coverage
+problem would still need proof. Descent below the original starting value
+for every integer greater than one would then prove convergence by strong
+induction. A band definition or partial family exclusion alone does not give
+that coverage.
 
 ## Reading route
 
-| Read | Compiled location | Source |
-| --- | --- | --- |
-| Earlier growing-pair exclusion | Section 2 | [growing_switch_exclusion.tex](sections/growing_switch_exclusion.tex) |
-| Cumulative and interrupted envelopes | Section 3 | [interrupted_envelopes.tex](sections/interrupted_envelopes.tex) |
-| New contract and proof strategy | Section 4.1, p. 38 | [source_cover_progress.tex](sections/source_cover_progress.tex) |
-| Actual order and selected extrema | Sections 4.2–4.4, pp. 39–42; Theorem 4.1 and Corollary 4.2 | [source_cover_dynamics.tex](sections/source_cover_dynamics.tex) |
-| Capacity, partitions, and exact score | Sections 4.5–4.8, pp. 42–45; Theorems 4.5 and 4.7 | [source_cover_geometry.tex](sections/source_cover_geometry.tex) |
-| Simultaneous prime escape | Theorem 4.11 and Corollary 4.12, pp. 47–48 | [source_cover_prime_escape.tex](sections/source_cover_prime_escape.tex) |
-| Explicit union-support growth | Theorem 4.14, p. 49 | [source_cover_prime_escape.tex](sections/source_cover_prime_escape.tex) |
-| Remaining source implication | Section 4.13, p. 50; reassessment Section 38, pp. 245–254 | [critical_reassessment.tex](sections/critical_reassessment.tex) |
-| Evidence for this edition | Appendix G.2, p. 286 | [evidence.tex](sections/evidence.tex) |
+| Topic | Compiled location | Source |
+|---|---|---|
+| Summary and proof route | Section 1.1, pp. 9–10 | [introduction.tex](sections/introduction.tex) |
+| Existing endpoint exclusions | Sections 2–3 | [growing_switch_exclusion.tex](sections/growing_switch_exclusion.tex), [interrupted_envelopes.tex](sections/interrupted_envelopes.tex) |
+| Actual order, exact covers, prime escape | Section 4, pp. 39–51 | [source_cover_progress.tex](sections/source_cover_progress.tex) |
+| New contract and source window | Sections 5.1–5.3; Theorems 5.1–5.2 and Corollary 5.3, pp. 52–54 | [source_occupation_arithmetic.tex](sections/source_occupation_arithmetic.tex) |
+| Bounded delayed ramp | Section 5.4; Theorem 5.8, p. 56 | [source_occupation_ramps.tex](sections/source_occupation_ramps.tex) |
+| Carry criterion and potential limitation | Sections 5.5–5.6; Theorems 5.11 and 5.13, pp. 58–59 | [source_occupation_carry.tex](sections/source_occupation_carry.tex) |
+| Source precision and long windows | Section 5.7, p. 60 | [source_occupation_carry.tex](sections/source_occupation_carry.tex) |
+| Rank and partial coset coverage | Sections 5.8–5.9, pp. 61–63 | [source_occupation_rank.tex](sections/source_occupation_rank.tex) |
+| Remaining contradiction target | Section 5.10, p. 63; reassessment Section 39, beginning p. 258 | [source_occupation_progress.tex](sections/source_occupation_progress.tex), [critical_reassessment.tex](sections/critical_reassessment.tex) |
+| Evidence for this edition | Appendix G.2, p. 299 | [evidence.tex](sections/evidence.tex) |
 
-The foundations, classical literature, complex extensions, and earlier
-certificate results retain their separate scopes. Current locations come
-from the compiled labels in [report_validation.json](report_validation.json).
+The [validation record](report_validation.json) gives the actual compiled
+labels, source URLs, build hash, and pages visually inspected.
 
 ## Proof and verification status
 
-The new component has ordinary proofs, independent internal assistant
-reviews, and four exact finite suites totaling **1,294,252 assertions**.
-Repeated validation is not counted again. The finite controls check
-identities, algorithms, constants, and examples; the uniform conclusions
-rest on the written proofs and their attributed external inputs.
+The four new suites pass **224,740 exact assertions**: 49,006 source controls,
+421 cover controls, 170,880 occupation/precision controls, and 4,433 rank/coset
+controls. Repeated runs are not counted again. These finite checks exercise
+formulas, exact algorithms, constants, and examples; they do not establish
+uniform source bounds or reprove the imported deep estimates.
 
-The sharper arithmetic input is Beukers and Schlickewei's 1996
-unit-equation theorem. Its statement was checked in the primary author
-manuscript. Adjoining the coefficient pair increases the group rank by at
-most one, giving the stated per-word bound. The inherited Rhin estimate
-retains the earlier attribution and original-source access limitation.
-No new Lean formalization or external peer review is claimed.
+The manifest preserves all **767** previous research-source hashes and adds
+**29** component files, giving **796** frozen sources and **312** cited paths.
+All source URLs are pinned to research milestone
+`dbaa9bfebbc7b42730317f28765969761b43614e`, with the five relocated historical
+logical names resolved to their exact archived locations. All **1,118** prior
+labels, **311** statement environments, and **290** proof environments remain
+unchanged. The **188** historical formal-artifact hashes and **464** recorded
+public declarations retain their earlier scope.
 
-The manifest preserves **745** previous source hashes and adds **22**
-frozen component files: **767** source hashes and **301** cited paths.
-All repository source URLs are pinned to the corrected research milestone
-`f68baec71232d8c1e0fa90145a479cb24575f6b8`. Logical historical names retain
-their hashes; the source macro maps their links to the exact archived
-paths at that snapshot. The **188** formal-artifact hashes and **464**
-historically audited declarations remain separate recorded evidence.
-Historical suites and Lean were not replayed in this continuation.
-
-## Repository organization
-
-The previous cleanup is preserved. Earlier root reports, plans,
-checkpoints, cycle receipts, and replay drivers live under
-[historical/](../historical/README.md): **150 files, 1,058,211 bytes**,
-preserved byte for byte. The retired root `research_overview/` and
-`output/` directories have no active report-build dependency.
-
-The [relocation ledger](../historical/relocations.json) and
-[integrity record](../historical/integrity_validation.json) preserve their
-source bindings. The earlier [cleanup replay](../historical/replay_validation.json)
-passed 31 cycle-12 test groups and three experiment jobs in an isolated
-export. That replay belongs to the preceding cleanup, not this research
-round. Frozen receipts are unchanged.
+Independent internal assistant reviews check the new mathematics and report
+transcription. The new chapter's pages 51–63 and selected changed surrounding
+pages were directly inspected as rendered images. No external peer review,
+new Lean formalization, historical research-suite replay, or nonbase full
+trajectory is claimed. The inherited Yu, Rhin, and Beukers–Schlickewei inputs
+remain attributed; the Rhin source-access limitation is unchanged.
 
 ## Build and check
 
@@ -122,30 +105,33 @@ From the repository root:
 bash research_report/build.sh
 python research_report/check_sources.py
 python tools/check_historical.py
-python research_directions/source-cover-continuation-2026-12-08/validate.py
+python research_directions/source-occupation-2026-12-08/validate.py
 ```
 
-The build uses Tectonic when available, otherwise a complete TeX Live or
-MiKTeX installation with `latexmk`. The current PDF stays in this directory;
-intermediates stay in the ignored `build/` directory. Use the
-[archive guide](../historical/README.md) for isolated historical replays.
+The build uses Tectonic when available, otherwise `latexmk` with a complete
+TeX installation. The current PDF stays here; build intermediates stay in
+ignored `build/`.
 
-## Previous editions and review
+## Preserved repository cleanup and prior edition
 
-The preceding **352-page** interrupted-envelope edition is preserved at
-[the corrected research milestone](https://github.com/vkuncak/collatz/blob/f68baec71232d8c1e0fa90145a479cb24575f6b8/research_report/collatz_ordinal_report.pdf).
-Its PDF SHA-256 is
+The historical cleanup remains intact: [historical/](../historical/README.md)
+contains 150 relocated files, 1,058,211 bytes, preserved byte for byte. The
+retired root `research_overview/` and `output/` directories have no current
+build dependency. The relocation ledger and historical receipts remain
+unchanged. The prior cleanup's cycle-12 replay is not a replay in this round.
 
-    2488e6ae528552e797f6cf57bb30b779196d2618f77beb0926992de33a6124a2
+The preceding **367-page** edition remains at
+[the merged parent commit](https://github.com/vkuncak/collatz/blob/913aeaf033f797d4ae8affca5af1586c51fec18e/research_report/collatz_ordinal_report.pdf),
+with SHA-256
 
-Its [README](history/README-2026-12-08-interrupted-envelopes.md),
-[validation record](history/report_validation-2026-12-08-interrupted-envelopes.json),
-and [manifest](history/source_manifest-2026-12-08-interrupted-envelopes.json)
-are archived byte for byte. The 337-page, 321-page, and earlier editions
-remain in Git history with their metadata under `history/`. Relative links
-inside historical READMEs retain their original context.
+    da86cd68b93bfda2f5c0db52d433be9dd8cb0423f1b7245856f8cd5000a6084e
 
-[REVIEW.md](REVIEW.md) and [dependency_review.md](dependency_review.md)
-record this integration before the preserved historical reviews. The
-[earlier result-weight analysis](RESULT_WEIGHT_ANALYSIS.md) belongs to the
-337-page edition. Read [AGENTS.md](../AGENTS.md) before extending a claim.
+Its [README](history/README-2026-12-08-actual-survivor-constraints.md),
+[source manifest](history/source_manifest-2026-12-08-actual-survivor-constraints.json),
+and [validation record](history/report_validation-2026-12-08-actual-survivor-constraints.json)
+are archived byte for byte. Earlier editions remain in Git history and
+`history/`. Relative links inside archived READMEs retain their original context.
+
+[REVIEW.md](REVIEW.md) and [dependency_review.md](dependency_review.md) record
+this integration before the preserved historical review entries. Follow
+[AGENTS.md](../AGENTS.md) before extending any result.

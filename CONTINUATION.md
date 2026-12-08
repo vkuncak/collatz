@@ -19,11 +19,13 @@ and [internal review](research_directions/source-occupation-2026-12-08/REVIEW.md
 The user authorized these directions in parallel and authorized a PR.
 Do not merge without corresponding authorization.
 
-The mathematical component contains complete ordinary proofs and targeted
-exact finite controls. The preceding 367-page report remains the parent
-edition while this component is integrated; the report README and validation
-record identify the actual compiled edition. Source notes and report fragments
-are separate from report compilation and visual review.
+The mathematical component is frozen at research milestone
+`dbaa9bfebbc7b42730317f28765969761b43614e`. Its complete ordinary proofs and
+224,740 targeted exact controls are integrated into the **380-page report**,
+Section 5, pp. 51–63. The report preserves all 767 parent sources and adds
+29 component files (796 hashes; 312 cited paths), with source URLs pinned
+to that milestone. Its build and visual validation are separate from the
+mathematical suites; the preceding 367-page edition and metadata are preserved.
 
 The immediate frozen dependencies are:
 

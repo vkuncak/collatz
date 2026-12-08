@@ -11,9 +11,9 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Actual Survivor Constraints and Rational Coverage},
+  pdftitle={Collatz Reduction Certificates: Source Carry and Delayed Entry},
   pdfauthor={Collatz Ordinal Research Project},
-  pdfsubject={Endpoint exclusions, actual state order, prime escape, and the remaining source-coverage problem}
+  pdfsubject={Growing initial source exclusions, formal delayed ramps, exact carry targets, and multiplicative coverage}
 }
 \urlstyle{tt}
 \setlength{\emergencystretch}{2em}
@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/f68baec71232d8c1e0fa90145a479cb24575f6b8/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/dbaa9bfebbc7b42730317f28765969761b43614e/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,12 +50,12 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{f68baec71232}}
+\newcommand{\snapshot}{\texttt{dbaa9bfebbc7}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Endpoint exclusions and actual survivor constraints}
+  \large Source carry, delayed entry, and arithmetic coverage}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{8 December 2026\\[3pt]\small Actual state order, cover diagnostics, and quantitative prime escape\\
+\date{8 December 2026\\[3pt]\small Growing source restrictions and the remaining cumulative estimate\\
   \small Research snapshot \snapshot}
 
 \begin{document}
@@ -63,46 +63,42 @@
 \begin{abstract}
 Finite Collatz reduction certificates connect an input to the trajectory
 of a smaller input; universal coverage would prove convergence by strong
-induction. This edition adds restrictions on actual candidates surviving
-the established endpoint exclusions. The prescribed source, original
-target, certified prefix, horizon, critical total, all guards, and
+induction. This edition pursues the prescribed-source implication behind
+the established endpoint exclusions. The original Mersenne target,
+certified progression and prefix, horizon, critical total, guards, and
 no-suffix central band remain fixed.
 
-The interrupted-envelope theorem excludes every compatible completion
-when $J$ disjoint even capped intervals cover $K$ positions, leave $G$
-nonempty complementary intervals, and satisfy
-\[
-108477K-1530000J-60000G\ge72682(m-1)+2950000,
-\qquad m=\lfloor17L/8\rfloor-16.
-\]
-Each local cumulative cap is a hypothesis. The new analysis gives an
-exact matching formula for capacity and a linear dynamic program for
-the full score. A single locally invalid pair can prevent every
-full-prefix partition; interrupted schedules allow gaps. These
-diagnostics do not prove a qualifying actual-source cover.
+An inherited $2$-adic logarithm estimate gives an actual initial window
+of $\Theta(r/\log r)$ odd steps with no shallow visits. A completely
+integer certificate applies without constructing the enormous source.
+The earlier immediate slack-one profile is source-incompatible.
+However, a new formal ramp reaches the real central band later using
+only valuations one, two, and three. It can preserve a growing initial
+prefix, fails the published cap score, and satisfies the individual
+run bounds. Its full source congruence is not asserted.
 
-A logarithmic separation estimate shows that multiplicative coefficients
-determine every actual guarded state comparison on the retained horizon.
-The required near-target visits are distinct, and coefficient sign
-changes become actual extrema of their selected subsequence. Short
-returns and the Beukers--Schlickewei unit theorem then force the union
-of prime divisors of the shallow shifted states $y_i+1$ to have size
+The exact source cofactor has a positive normalized carry $e_i$ with
+$e_{i+1}-e_i=1/(3\Gamma_i)$. Feasible loss failure forces
 \[
- \sigma_{\rm sh}(r)>\frac{3r-866}{32}.
+ e_{q+1}-e_{p+1}>
+ \frac{34703m-12194703}{1800000}.
 \]
-A general theorem gives a positive fraction of visits escaping every
-center in a fixed finite dictionary of rationals at least one with odd
-numerators and denominators, even for adaptively chosen prime pools
-satisfying $2^{16|\mathcal S_m|}=o(m)$. Zero-defect chains, coefficient
-rank, and actual distinctness are accounted for.
+Thus the source estimate $e_{q+1}-e_{p+1}\le m/60$ would exclude the
+band for $m\ge2593$. This upper bound remains unproved. The ramp
+also rules out a precise class of sublinear carry potentials on the
+relaxed transitions; the growing terminal-odd congruence remains an
+essential missing condition.
 
-These are necessary survivor conditions, with no contrary source-dependent
-support or escape upper bound supplied. A qualifying actual cover, or a
-source estimate contradicting the required occupation, turning, or prime
-escape, would advance the exclusion. Uniform coefficient crossing within
-the proved safe budget, the remaining bands and totals, and universal
-coverage remain open. Written proofs, published inputs, finite controls,
-and historical formal evidence retain their separate scopes.
+The arithmetic route now bounds intrinsic multiplicative rank and
+escape from arbitrary cosets of low-rank groups. For one shifted center,
+covering more than seven eighths of the selected shallow states within
+the proved rank budget would yield another contradiction. No such
+source coverage theorem is supplied. The initial window is negligible
+relative to the full horizon, and the carry and arithmetic estimates
+do not yet exclude the unrestricted central band. Other bands, totals,
+uniform crossing, and universal coverage remain open. Written proofs,
+finite controls, published inputs, and historical formal evidence retain
+separate scopes.
 \end{abstract}
 
 \vfill
@@ -130,6 +126,7 @@ validation are supplied alongside this document in
 \input{sections/growing_switch_exclusion}
 \input{sections/interrupted_envelopes}
 \input{sections/source_cover_progress}
+\input{sections/source_occupation_progress}
 \clearpage
 \part{Shared foundations}
 \label{part:foundations}

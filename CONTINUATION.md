@@ -1,15 +1,20 @@
 # Current continuation checkpoint
 
-Date: **8 December 2026 — integrated report and critical reassessment**.
-Base: main at `889c305c6e374eb08fbaaa14d634e47f39a1301b`, after merged
-[PR #23](https://github.com/vkuncak/collatz/pull/23),
-[PR #24](https://github.com/vkuncak/collatz/pull/24), and
-[PR #25](https://github.com/vkuncak/collatz/pull/25).
-Integration branch: `docs/integrated-report-reassessment-2026-12-08`.
+Date: **8 December 2026 — source-contract tests and occupation criterion**.
+Base: main at `abc7ae71ba8f1faf64fef0bebf50321d7aca5ab6`, after merged
+[PR #26](https://github.com/vkuncak/collatz/pull/26).
+Continuation branch: `research/source-contract-tests-2026-12-08`.
 
 ## Read first
 
-The current deliverable is the
+The newest research component is
+[source-contract tests](research_directions/source-contract-tests-2026-12-08/README.md).
+Read its two proof notes, internal review, and validation record before
+extending the aggregate-loss or finite-switch claims. It gives a new
+conditional occupation criterion and an exact finite-pattern density,
+not a uniform source-descent theorem.
+
+The current integrated report remains the
 [321-page report PDF](research_report/collatz_ordinal_report.pdf), dated 8 December 2026.
 Its [README](research_report/README.md),
 [source manifest](research_report/source_manifest.json), and
@@ -61,26 +66,71 @@ source-dependent approximation or cofactor estimate is useful to this
 objective when it proves a quantitative loss, incompatibility, or
 another stated sufficient crossing condition.
 
+## Results of the source-contract round
+
+The declared progression, prefix, horizon, critical total, and no-suffix
+central-band contract are preserved. The new component establishes:
+
+1. An exact 53-term rotation calculation gives uniform bounds for the
+   weights in the aggregate loss. On the feasible branch, failure of the
+   strict loss test forces at least
+
+       (180677/9000000)m - 66073559/3000000
+
+   exposed checkpoints with `delta_i<=3`. Here `m=n-p` and the cut remains
+   `q=p+floor(3m/4)`. These actual checkpoints all lie in `[N,17N)`.
+   This is a necessary condition for failure, not a proved occupation
+   upper bound. The effective sufficient criterion is to have fewer
+   such checkpoints. In particular, `delta_i>=4` at every exposed
+   checkpoint suffices when `m>=1098`.
+2. At the single base member `r=4`, the actual word first fails the
+   barrier at odd index 216, before the declared cut 263. The full
+   progression has not been replayed. Its later members have
+   astronomically large horizons.
+3. Let `x_j` be the checkpoint after the certified sixteen valuations
+   and `h(j)=(x_j+5)/2`. The map `h` is a bijective dyadic isometry in
+   `j`. A `(1,2)/(2,1)` slot sends `h` to `(9h+epsilon)/8`.
+   Every fixed length-`a` switch pattern therefore occurs on one class
+   of `j` modulo `2^(3a)`; the union has relative natural density
+   `4^(-a)`. Every such pair-prefix occurrence retains the original-target
+   guards, with coefficient greater than 18 throughout the slots.
+   This does not preserve a fixed
+   full outside word or endpoint and does not construct a bad
+   completion at the growing horizon.
+
+The ordinary proofs and finite exact checks are separate. The frozen
+report source hashes and formal artifacts were checked for integrity;
+the historical Python research suites and Lean proofs were not replayed.
+The new component has not been integrated into the report PDF.
+
 ## Next concrete decision
 
 Read `reassess:contract` and `reassess:decoder` in the
 [new chapter](research_report/sections/critical_reassessment.tex)
 before expanding computation.
 
-1. **Aggregate loss:** use the certified progression `r=4+2^54 j`, actual
+1. **Aggregate loss and occupation:** use the certified progression `r=4+2^54 j`, actual
    prefix `p=16` and `t=51`, `n=floor(17L/8)`, and critical total `s=U_n`.
    Parameter `k=9` declares the central band; the loss test fixes no suffix.
    At the predeclared candidate cut `q=p+floor(3(n-p)/4)`, seek either
    infeasibility for the full no-suffix class or a loss exceeding
    `c+2W/3`, with every stated feasibility hypothesis retained.
-   The identity is proved; this strict lower bound and the proposed cut
-   are **unproved**. A uniform aggregate estimate is needed: exposing
-   `o(n-p)` individual coordinates cannot create linear-scale loss.
+   The strict aggregate lower bound at this cut remains **unproved**.
+   The new sufficient target is a source-dependent upper bound below
+   the shallow-slack occupation threshold above, or another argument
+   excluding its necessary visits to `[N,17N)`. A uniform estimate is
+   needed: finite trajectory replay and the new conditional inequality
+   do not provide that upper bound. The strict loss test also cannot
+   hold if every exposed slack is at most three.
 
 2. **Full-source arithmetic:** the fixed-base three-bit decoder is proved
    for declared `(1,2)/(2,1)` slots and fixed outside valuations. Seek a
-   uniform symbolic restriction on the prescribed source's forced
-   pattern, or a broader family with exhaustive coverage. Rejecting a
+   uniform symbolic restriction at growing slot length, using the
+   prescribed source together with the outside word and endpoint, or a
+   broader family with exhaustive coverage. The exact cylinder theorem
+   rules out a uniformly forbidden fixed initial switch pattern across
+   the whole progression. Its density cannot be substituted at a slot
+   length depending on the parameter. Rejecting a
    chosen switch family is not enough. If a half-unit family already
    lies strictly above its integer candidate, its base gap excludes it
    without decoding; reprocessing those examples may add no restriction.

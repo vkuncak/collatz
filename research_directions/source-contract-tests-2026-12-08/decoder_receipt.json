@@ -1,0 +1,1759 @@
+{
+  "status": "passed",
+  "purpose": "Finite exact controls for the proved finite-decoder obstruction, not a uniform descent test",
+  "driver_sha256": "b66213254fe620a03a9ec800796ab971d5b2d1d73d984a4af53b06faed81e336",
+  "source_helper_sha256": "42fab7b10f7d7fe426243fdcfbb223a29f3c1cbc5a0dcaf3f0299673f74936d1",
+  "proof_sha256": "3d2ec0ef0b51339dbccb07aa23e93a9acb515deaab84e940f31dfa5c34b52ff1",
+  "assertions": {
+    "independent_normalization": 90,
+    "two_independent_modular_source_formulas": 90,
+    "exact_r4_prefix_valuation": 16,
+    "independent_prefix_numerator": 1,
+    "exact_r4_source_residue": 10,
+    "exact_r4_prefix_endpoint_residue": 10,
+    "exact_r4_h_residue": 10,
+    "complete_h_permutation": 4,
+    "finite_isometry_bit_changes": 49492,
+    "pair_division": 2390,
+    "one_cylinder_per_pattern": 30,
+    "exact_slot_density_count": 4,
+    "all_binary_patterns_occur": 4,
+    "pattern_target_class": 30,
+    "closed_and_reverse_target": 62,
+    "inverse_bit_lift": 2214,
+    "inverse_cylinder_local_decoding": 62,
+    "enumeration_matches_inverse_lift": 30,
+    "cylinder_actual_valuation_replay": 62,
+    "terminal_oddness_bit_retained": 62,
+    "terminal_odd_source_class": 62,
+    "large_closed_and_reverse_target": 16,
+    "large_local_decoding": 16,
+    "large_actual_valuation_replay": 16,
+    "full_decoder_initial_divisibility": 1794,
+    "full_decoder_local_coordinate": 1792,
+    "tail_independent_local_pattern": 1792,
+    "actual_slot_endpoint_division": 960,
+    "actual_slot_endpoint_odd": 960,
+    "suffix_remainder_halving": 960,
+    "exact_suffix_remainder": 960,
+    "complete_terminal_odd_source_filter": 960,
+    "empty_suffix_modulus_one": 120,
+    "all_odd_endpoints_same_full_congruence": 448,
+    "integral_even_terminal_rejected": 1,
+    "exact_odd_terminal_accepted": 1,
+    "even_terminal_is_integral_control": 1,
+    "both_terminal_outcomes_exercised": 1,
+    "certified_prefix_coefficient_exceeds_24": 1,
+    "elementary_stronger_prefix_bound": 1,
+    "intermediate_shortcut_coefficient_guard": 774,
+    "completed_pair_coefficient": 62
+  },
+  "assertion_count": 66371,
+  "source_controls": {
+    "parameters_j": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      8,
+      31,
+      127,
+      65535,
+      1099511627779
+    ],
+    "source_bit_depths": [
+      1,
+      2,
+      3,
+      16,
+      52,
+      53,
+      64,
+      128,
+      512
+    ],
+    "full_source_crosscheck_r": 4
+  },
+  "cylinder_controls": {
+    "exhaustive_parameter_residues": [
+      {
+        "q": 1,
+        "j_residues": 8,
+        "accepted_residues": 2,
+        "relative_density": "1/4",
+        "permutation_sha256": "791a9920d6b43a2a5c0318f6de8d891ca872a3f792db0a3ded181bfeb3c54e4c"
+      },
+      {
+        "q": 2,
+        "j_residues": 64,
+        "accepted_residues": 4,
+        "relative_density": "1/16",
+        "permutation_sha256": "d28ee7aa9a6b1aaef2bc44dbce668e786ebe960282f5d8c37d61193d3cf1a6ca"
+      },
+      {
+        "q": 3,
+        "j_residues": 512,
+        "accepted_residues": 8,
+        "relative_density": "1/64",
+        "permutation_sha256": "7a76f7dc92415ee8f21f3a3ac6cf49b923e04f4483157f293431d4ec61f277fe"
+      },
+      {
+        "q": 4,
+        "j_residues": 4096,
+        "accepted_residues": 16,
+        "relative_density": "1/256",
+        "permutation_sha256": "ab4d9c83996a9752ab77025c68aa7b3f4925a02b928e5e56132a1c88e3261411"
+      }
+    ],
+    "all_patterns_through_q": 5,
+    "pattern_cylinders": [
+      {
+        "q": 1,
+        "pattern": [
+          0
+        ],
+        "j_residue": "3",
+        "j_modulus": "8",
+        "r_residue": "54043195528445956",
+        "r_modulus": "144115188075855872",
+        "h_residue": "0",
+        "source_bits": 55
+      },
+      {
+        "q": 1,
+        "pattern": [
+          1
+        ],
+        "j_residue": "0",
+        "j_modulus": "8",
+        "r_residue": "4",
+        "r_modulus": "144115188075855872",
+        "h_residue": "7",
+        "source_bits": 55
+      },
+      {
+        "q": 2,
+        "pattern": [
+          0,
+          0
+        ],
+        "j_residue": "27",
+        "j_modulus": "64",
+        "r_residue": "486388759756013572",
+        "r_modulus": "1152921504606846976",
+        "h_residue": "0",
+        "source_bits": 58
+      },
+      {
+        "q": 2,
+        "pattern": [
+          0,
+          1
+        ],
+        "j_residue": "3",
+        "j_modulus": "64",
+        "r_residue": "54043195528445956",
+        "r_modulus": "1152921504606846976",
+        "h_residue": "56",
+        "source_bits": 58
+      },
+      {
+        "q": 2,
+        "pattern": [
+          1,
+          0
+        ],
+        "j_residue": "0",
+        "j_modulus": "64",
+        "r_residue": "4",
+        "r_modulus": "1152921504606846976",
+        "h_residue": "7",
+        "source_bits": 58
+      },
+      {
+        "q": 2,
+        "pattern": [
+          1,
+          1
+        ],
+        "j_residue": "40",
+        "j_modulus": "64",
+        "r_residue": "720575940379279364",
+        "r_modulus": "1152921504606846976",
+        "h_residue": "63",
+        "source_bits": 58
+      },
+      {
+        "q": 3,
+        "pattern": [
+          0,
+          0,
+          0
+        ],
+        "j_residue": "411",
+        "j_modulus": "512",
+        "r_residue": "7403917787397095428",
+        "r_modulus": "9223372036854775808",
+        "h_residue": "0",
+        "source_bits": 61
+      },
+      {
+        "q": 3,
+        "pattern": [
+          0,
+          0,
+          1
+        ],
+        "j_residue": "219",
+        "j_modulus": "512",
+        "r_residue": "3945153273576554500",
+        "r_modulus": "9223372036854775808",
+        "h_residue": "448",
+        "source_bits": 61
+      },
+      {
+        "q": 3,
+        "pattern": [
+          0,
+          1,
+          0
+        ],
+        "j_residue": "387",
+        "j_modulus": "512",
+        "r_residue": "6971572223169527812",
+        "r_modulus": "9223372036854775808",
+        "h_residue": "120",
+        "source_bits": 61
+      },
+      {
+        "q": 3,
+        "pattern": [
+          0,
+          1,
+          1
+        ],
+        "j_residue": "195",
+        "j_modulus": "512",
+        "r_residue": "3512807709348986884",
+        "r_modulus": "9223372036854775808",
+        "h_residue": "56",
+        "source_bits": 61
+      },
+      {
+        "q": 3,
+        "pattern": [
+          1,
+          0,
+          0
+        ],
+        "j_residue": "0",
+        "j_modulus": "512",
+        "r_residue": "4",
+        "r_modulus": "9223372036854775808",
+        "h_residue": "455",
+        "source_bits": 61
+      },
+      {
+        "q": 3,
+        "pattern": [
+          1,
+          0,
+          1
+        ],
+        "j_residue": "320",
+        "j_modulus": "512",
+        "r_residue": "5764607523034234884",
+        "r_modulus": "9223372036854775808",
+        "h_residue": "391",
+        "source_bits": 61
+      },
+      {
+        "q": 3,
+        "pattern": [
+          1,
+          1,
+          0
+        ],
+        "j_residue": "488",
+        "j_modulus": "512",
+        "r_residue": "8791026472627208196",
+        "r_modulus": "9223372036854775808",
+        "h_residue": "63",
+        "source_bits": 61
+      },
+      {
+        "q": 3,
+        "pattern": [
+          1,
+          1,
+          1
+        ],
+        "j_residue": "296",
+        "j_modulus": "512",
+        "r_residue": "5332261958806667268",
+        "r_modulus": "9223372036854775808",
+        "h_residue": "511",
+        "source_bits": 61
+      },
+      {
+        "q": 4,
+        "pattern": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "j_residue": "411",
+        "j_modulus": "4096",
+        "r_residue": "7403917787397095428",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "0",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "j_residue": "2971",
+        "j_modulus": "4096",
+        "r_residue": "53520777971670974468",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "3584",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "j_residue": "1755",
+        "j_modulus": "4096",
+        "r_residue": "31615269384140881924",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "1472",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "j_residue": "219",
+        "j_modulus": "4096",
+        "r_residue": "3945153273576554500",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "960",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "j_residue": "1411",
+        "j_modulus": "4096",
+        "r_residue": "25418316296879079428",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "2680",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "j_residue": "3971",
+        "j_modulus": "4096",
+        "r_residue": "71535176481152958468",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "2168",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "j_residue": "2755",
+        "j_modulus": "4096",
+        "r_residue": "49629667893622865924",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "56",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "j_residue": "1219",
+        "j_modulus": "4096",
+        "r_residue": "21959551783058538500",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "3640",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "j_residue": "1536",
+        "j_modulus": "4096",
+        "r_residue": "27670116110564327428",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "455",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "j_residue": "0",
+        "j_modulus": "4096",
+        "r_residue": "4",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "4039",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "j_residue": "2880",
+        "j_modulus": "4096",
+        "r_residue": "51881467707308113924",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "1927",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "j_residue": "1344",
+        "j_modulus": "4096",
+        "r_residue": "24211351596743786500",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "1415",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "j_residue": "2536",
+        "j_modulus": "4096",
+        "r_residue": "45684514620046311428",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "3135",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "j_residue": "1000",
+        "j_modulus": "4096",
+        "r_residue": "18014398509481984004",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "2623",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "j_residue": "3880",
+        "j_modulus": "4096",
+        "r_residue": "69895866216790097924",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "511",
+        "source_bits": 64
+      },
+      {
+        "q": 4,
+        "pattern": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "j_residue": "2344",
+        "j_modulus": "4096",
+        "r_residue": "42225750106225770500",
+        "r_modulus": "73786976294838206464",
+        "h_residue": "4095",
+        "source_bits": 64
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "j_residue": "411",
+        "j_modulus": "32768",
+        "r_residue": "7403917787397095428",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "0",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "j_residue": "20891",
+        "j_modulus": "32768",
+        "r_residue": "376338799261588127748",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "28672",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "j_residue": "23451",
+        "j_modulus": "32768",
+        "r_residue": "422455659445862006788",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "15872",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "j_residue": "11163",
+        "j_modulus": "32768",
+        "r_residue": "201094730561347387396",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "11776",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "j_residue": "30427",
+        "j_modulus": "32768",
+        "r_residue": "548124103448008327172",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "9664",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "j_residue": "18139",
+        "j_modulus": "32768",
+        "r_residue": "326763174563493707780",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "5568",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "j_residue": "20699",
+        "j_modulus": "32768",
+        "r_residue": "372880034747767586820",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "25536",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "j_residue": "8411",
+        "j_modulus": "32768",
+        "r_residue": "151519105863252967428",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "21440",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "j_residue": "1411",
+        "j_modulus": "32768",
+        "r_residue": "25418316296879079428",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "14968",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "j_residue": "21891",
+        "j_modulus": "32768",
+        "r_residue": "394353197771070111748",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "10872",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "j_residue": "24451",
+        "j_modulus": "32768",
+        "r_residue": "440470057955343990788",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "30840",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "j_residue": "12163",
+        "j_modulus": "32768",
+        "r_residue": "219109129070829371396",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "26744",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "j_residue": "31427",
+        "j_modulus": "32768",
+        "r_residue": "566138501957490311172",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "24632",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "j_residue": "19139",
+        "j_modulus": "32768",
+        "r_residue": "344777573072975691780",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "20536",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "j_residue": "21699",
+        "j_modulus": "32768",
+        "r_residue": "390894433257249570820",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "7736",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "j_residue": "9411",
+        "j_modulus": "32768",
+        "r_residue": "169533504372734951428",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "3640",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "j_residue": "9728",
+        "j_modulus": "32768",
+        "r_residue": "175244068700240740356",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "29127",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "j_residue": "30208",
+        "j_modulus": "32768",
+        "r_residue": "544178950174431772676",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "25031",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "j_residue": "0",
+        "j_modulus": "32768",
+        "r_residue": "4",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "12231",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "j_residue": "20480",
+        "j_modulus": "32768",
+        "r_residue": "368934881474191032324",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "8135",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "j_residue": "6976",
+        "j_modulus": "32768",
+        "r_residue": "125668444002146320388",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "6023",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "j_residue": "27456",
+        "j_modulus": "32768",
+        "r_residue": "494603325476337352708",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "1927",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "j_residue": "30016",
+        "j_modulus": "32768",
+        "r_residue": "540720185660611231748",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "21895",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "j_residue": "17728",
+        "j_modulus": "32768",
+        "r_residue": "319359256776096612356",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "17799",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "j_residue": "10728",
+        "j_modulus": "32768",
+        "r_residue": "193258467209722724356",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "11327",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "j_residue": "31208",
+        "j_modulus": "32768",
+        "r_residue": "562193348683913756676",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "7231",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "j_residue": "1000",
+        "j_modulus": "32768",
+        "r_residue": "18014398509481984004",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "27199",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "j_residue": "21480",
+        "j_modulus": "32768",
+        "r_residue": "386949279983673016324",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "23103",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "j_residue": "7976",
+        "j_modulus": "32768",
+        "r_residue": "143682842511628304388",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "20991",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "j_residue": "28456",
+        "j_modulus": "32768",
+        "r_residue": "512617723985819336708",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "16895",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "j_residue": "31016",
+        "j_modulus": "32768",
+        "r_residue": "558734584170093215748",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "4095",
+        "source_bits": 67
+      },
+      {
+        "q": 5,
+        "pattern": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "j_residue": "18728",
+        "j_modulus": "32768",
+        "r_residue": "337373655285578596356",
+        "r_modulus": "590295810358705651712",
+        "h_residue": "32767",
+        "source_bits": 67
+      }
+    ]
+  },
+  "larger_pattern_controls": {
+    "selected_q_values": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "cylinders": [
+      {
+        "q": 8,
+        "pattern": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "j_residue": "6750619",
+        "r_residue": "121608340851680761348100",
+        "modulus_exponent_for_j": 24,
+        "modulus_exponent_for_r": 78
+      },
+      {
+        "q": 8,
+        "pattern": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "j_residue": "12110120",
+        "r_residue": "218156527677647964078084",
+        "modulus_exponent_for_j": 24,
+        "modulus_exponent_for_r": 78
+      },
+      {
+        "q": 8,
+        "pattern": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "j_residue": "7298947",
+        "r_residue": "131486139957587998670852",
+        "modulus_exponent_for_j": 24,
+        "modulus_exponent_for_r": 78
+      },
+      {
+        "q": 8,
+        "pattern": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "j_residue": "4740483",
+        "r_residue": "85396949889424683958276",
+        "modulus_exponent_for_j": 24,
+        "modulus_exponent_for_r": 78
+      },
+      {
+        "q": 16,
+        "pattern": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "j_residue": "265834138632603",
+        "r_residue": "4788842110752590583463623524356",
+        "modulus_exponent_for_j": 48,
+        "modulus_exponent_for_r": 102
+      },
+      {
+        "q": 16,
+        "pattern": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "j_residue": "153938082449704",
+        "r_residue": "2773101963034462497822774132740",
+        "modulus_exponent_for_j": 48,
+        "modulus_exponent_for_r": 102
+      },
+      {
+        "q": 16,
+        "pattern": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "j_residue": "180062467874691",
+        "r_residue": "3243717052895481177751834066948",
+        "modulus_exponent_for_j": 48,
+        "modulus_exponent_for_r": 102
+      },
+      {
+        "q": 16,
+        "pattern": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "j_residue": "115857921955203",
+        "r_residue": "2087110776581488952647983562756",
+        "modulus_exponent_for_j": 48,
+        "modulus_exponent_for_r": 102
+      },
+      {
+        "q": 32,
+        "pattern": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "j_residue": "71390821893360449172533608859",
+        "r_residue": "1286062715506446266472709169915933230163296260",
+        "modulus_exponent_for_j": 96,
+        "modulus_exponent_for_r": 150
+      },
+      {
+        "q": 32,
+        "pattern": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "j_residue": "53560455668901881137820387624",
+        "r_residue": "964859392769041927901566818601918874324566020",
+        "modulus_exponent_for_j": 96,
+        "modulus_exponent_for_r": 150
+      },
+      {
+        "q": 32,
+        "pattern": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "j_residue": "58227902494599552035455983491",
+        "r_residue": "1048940639908976468095543254623656231665926148",
+        "modulus_exponent_for_j": 96,
+        "modulus_exponent_for_r": 150
+      },
+      {
+        "q": 32,
+        "pattern": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "j_residue": "45903573034187124475448284547",
+        "r_residue": "826925257646957928922822631253259006402101252",
+        "modulus_exponent_for_j": 96,
+        "modulus_exponent_for_r": 150
+      },
+      {
+        "q": 64,
+        "pattern": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "j_residue": "1240251093597934919480430373998485179439002438828091179419",
+        "r_residue": "22342377451894039442064007048267479538125848871198857601317803785292087300",
+        "modulus_exponent_for_j": 192,
+        "modulus_exponent_for_r": 246
+      },
+      {
+        "q": 64,
+        "pattern": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "j_residue": "2241779049519885817023978846895767619169211242360377755944",
+        "r_residue": "40384301168258969861450804002399140897714528483240479798792183799816912900",
+        "modulus_exponent_for_j": 192,
+        "modulus_exponent_for_r": 246
+      },
+      {
+        "q": 64,
+        "pattern": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "j_residue": "3915133017928122095976652914008889474573671267088766820227",
+        "r_residue": "70528766402588064427444839153239454841611397669012938148942452028623290372",
+        "modulus_exponent_for_j": 192,
+        "modulus_exponent_for_r": 246
+      },
+      {
+        "q": 64,
+        "pattern": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "j_residue": "4598605169408297967592505923985772443040983271412901369219",
+        "r_residue": "82841106109484989433598258124235072810397135015621178030111487948012650500",
+        "modulus_exponent_for_j": 192,
+        "modulus_exponent_for_r": 246
+      }
+    ]
+  },
+  "suffix_controls": {
+    "tails": [
+      [],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        6
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1,
+        3
+      ],
+      [
+        2,
+        5,
+        1,
+        6
+      ]
+    ],
+    "odd_endpoints": [
+      "1",
+      "3",
+      "17",
+      "170141183460469231731687303715884105729"
+    ],
+    "counts": {
+      "full_decoder_instances": 1792,
+      "terminal_passes": 248,
+      "terminal_rejections": 712,
+      "local_rejections": 832
+    },
+    "includes_empty_suffix": true,
+    "integral_even_endpoint_control": {
+      "source": 11,
+      "slot": [
+        1,
+        2
+      ],
+      "formal_tail": [
+        1
+      ],
+      "even_endpoint": 20
+    }
+  },
+  "guard_controls": {
+    "minimum_initial_coefficient": {
+      "numerator": "228532044137599177017869183161846685251274404207185590172004697234871412029099114058803",
+      "denominator": "3369993333393829974333376885877453834204643052817571560137951281152"
+    },
+    "all_patterns_through_q": 5,
+    "pattern_controls": 62,
+    "proved_uniform_lower_bound_in_slots": "strictly greater than 18"
+  },
+  "limitations": [
+    "Only modular residues of enormous ordinary sources were evaluated outside the exact r=4 control.",
+    "All residue classes were enumerated only for q<=4; all binary patterns only for q<=5.",
+    "The infinite cylinder and guard statements rely on the accompanying algebraic proofs.",
+    "No full fixed-horizon survivor, carry exclusion, crossing bound, convergence result, or Lean replay is claimed."
+  ]
+}

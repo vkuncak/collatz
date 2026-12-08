@@ -2,6 +2,33 @@
 
 Recovery date: 8 December 2026.
 
+## Related-work review: 8 December 2026
+
+The user requested that the real/complex interpolation discussion be
+recorded in related work and asked for examination of Bernstein (1994),
+Bernstein-Lagarias (1996), and Lagarias (1985, 1990). The resulting
+[review and independent comparisons](research_directions/related-work-dyadic-holomorphic-2026-12-08/README.md)
+have a [prepared report integration note](research_report/RELATED_WORK_NOTES.md).
+
+The principal source-specific comparison is that any first coefficient
+crossing for `N_r=2^L-1` occurs after `L+6`, so `N_r<2^k`: it is exactly
+the least parity-cylinder representative left potentially exceptional by
+Lagarias's Theorem E, when that theorem's additional `k>=k_0` applies.
+The review preserves the inverse-series rationality direction, the
+1994/1996 clock distinction, the rational-cycle source congruence, and the
+extra terminal oddness bit. None of these comparisons supplies the missing
+terminal carry exclusion or recovers the late proof claims below.
+
+The real/complex interpolation discussion is preserved in the review.
+A separately proposed [complex-plane explorer](https://github.com/vkuncak/collatz/blob/18938a3122345f6ff31ffd01f0bef65365ba19bd/complex-explorer/README.md)
+provides a numerical companion; the review does not depend on its plotted
+classifications for any mathematical claim.
+
+This round preserves the frozen report/PDF and historical source hashes.
+See its [verification record](research_directions/related-work-dyadic-holomorphic-2026-12-08/VERIFICATION.md)
+for what was actually checked. The underlying approximation research
+objective and unrecovered claims remain as stated below.
+
 ## Read first
 
 The established baseline is `main` at

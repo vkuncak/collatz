@@ -1,16 +1,21 @@
-# Collatz and ordinals: verified research through cycle 12
+# Collatz research: reduction certificates and the source problem
 
-For the current workplan, start with [CONTINUATION.md](CONTINUATION.md).
-The latest [occupation and switch continuation](research_directions/occupation-and-switch-extensions-2026-12-08/README.md)
-excludes a growing switch-prefix family from the critical central band and
-sharpens the remaining source-dependent occupation obligations. The required
-uniform coefficient crossing remains open.
+Start with the current [report and reading guide](research_report/README.md)
+([PDF](research_report/collatz_ordinal_report.pdf)) and
+[CONTINUATION.md](CONTINUATION.md) for the workplan.
+The report's principal new result is a uniform exclusion of a growing
+initial-switch family from the critical central band, over every pair
+pattern and every permitted remaining completion. Its sharp formal
+one-third threshold and the remaining candidate-cover problem now lead
+the exposition. The [research component](research_directions/occupation-and-switch-extensions-2026-12-08/README.md)
+contains the complete original proofs and verification records.
+Uniform coefficient crossing remains open.
 
-Start with the [one-page overview](ONE_PAGE_OVERVIEW.md) ([PDF](output/pdf/Collatz_One_Page_Overview.pdf)) and the [counterexample-bound clarification](COUNTEREXAMPLE_BOUNDS.md).
+For the earlier certificate program, see the [one-page overview](ONE_PAGE_OVERVIEW.md) ([PDF](output/pdf/Collatz_One_Page_Overview.pdf)) and the [counterexample-bound clarification](COUNTEREXAMPLE_BOUNDS.md).
 
-The current [research report](Collatz_Ordinal_Research_Report.md) consolidates
-all twelve completed cycles. The [revised plan](Collatz_Ordinal_Revised_Plan.md)
-sets the next proof obligations. The [cycle-12 checkpoint](CHECKPOINT_CYCLE12.md)
+The historical [cycle report](Collatz_Ordinal_Research_Report.md) consolidates
+the twelve completed cycles. Its [plan](Collatz_Ordinal_Revised_Plan.md)
+records that stage's proof obligations. The [cycle-12 checkpoint](CHECKPOINT_CYCLE12.md)
 records direct post-connector tails, strict new complete classes, exact
 subset densities, and an infinite residual requiring another connector; the
 [research status](RESEARCH_STATUS.md) identifies active continuation work.
@@ -20,7 +25,7 @@ sound guarded certificates, independently terminating partial selectors,
 strict hierarchy separations, input-derived successful tiers on explicit
 grammars, and internal formal interfaces. Coverage gaps remain explicit.
 
-## Current results
+## Established certificate results through cycle 12
 
 - Original-target recursive transfer with exact source guards. The full
   arbitrary-reset graph has exact height omega squared; adding the actual

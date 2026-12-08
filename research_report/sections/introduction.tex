@@ -31,6 +31,68 @@ from proving that the gap outcome never occurs.  Likewise, an exact
 description of the basin of one does not establish that the basin
 contains every positive integer.
 
+\subsection{The principal new result: a growing family with no central endpoint}
+\label{intro:current-result}
+
+The main advance on the report's current carry contract is now an
+\emph{endpoint exclusion}, with a complete proof in
+Part~\ref{part:current-exclusion}. It applies to the prescribed progression
+$r=4+2^{54}j$, $j\ge0$, with $L=2\cdot3^r+1$ and original target
+$N=2^L-1$. After its certified sixteen-valuation prefix, take
+$n=\lfloor17L/8\rfloor$ and the critical division total from
+Section~\ref{grow:section}; put $m=n-16$. If the next $2q$ valuations
+form arbitrary pairs $(1,2)$ or $(2,1)$, every remaining positive
+valuation word satisfying the barriers and critical total has its
+endpoint below the declared central band whenever
+\begin{equation}
+ q\ge q_*(m):=
+ \left\lceil\frac{36341(m-1)+1545000}{108477}\right\rceil,
+ \qquad 1\le q\le\left\lfloor\frac{m-1}{2}\right\rfloor.
+ \label{intro:switch-threshold}
+\end{equation}
+All $2^q$ pair patterns and every compatible suffix are included. For
+every nonbase progression member, the required $2q_*(m)$ odd positions
+fit before the existing three-quarter cut. The base case has a separate
+exact calibration.
+
+The proof computes an attained maximum over this entire formal family.
+It does not select a promising word, assume a random actual trajectory,
+or extrapolate the density of fixed patterns to parameter-dependent
+lengths. The certified prefix and contract data connect the result to
+the prescribed source; once they are retained, the maximum already
+excludes every remaining source-compatible word in the family. Resolving
+its later source congruence is therefore unnecessary for this exclusion.
+
+This also gives a precise limit to the method. The formal endpoint
+threshold is asymptotically $q=m/3$: above it by a fixed proportion, the
+whole family lies below the band; below it by a fixed proportion, each
+pattern admits formal near-completions at a common admissible endpoint.
+Those near-completions need not satisfy the full source congruence or
+exact endpoint equality. Thus the sharpness statement concerns the
+formal family maximum, not the optimal threshold for actual trajectories.
+
+Three consequences organize this edition.
+\begin{enumerate}
+\item The previously proposed growing-family milestone has been met.
+Deterministic optimization of a controlled word family now has a proved,
+uniform endpoint consequence with the original target retained.
+\item A central-band survivor must leave the initial pair language before
+the sufficient threshold. Covering those earlier exits, other totals,
+and other endpoint bands is now the remaining coverage obligation;
+a forced language exit is not a coefficient crossing or descent.
+\item Source arithmetic remains a complementary route. Necessary
+occupation and signed-return bounds constrain survivors, while the
+generic occupation counterfamily shows which extra prescribed-source
+information an upper bound must use. Neither a fixed finite phase
+dictionary nor growing run complexity supplies an exhaustive cover.
+\end{enumerate}
+
+The report gives this result an opening technical part because it
+settles a stated uniform target and changes the next research decision.
+The existing certificate and coverage theorems supply the broader
+framework developed in the following parts.
+\source{research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md}
+
 \subsection{Three research directions with a common arithmetic core}
 
 A finite chronological parity word $w$ gives an affine map
@@ -60,9 +122,10 @@ Constructive certificates
   descriptions, and prove the intended coverage.\\[4pt]
 Actual parity balance
 & A common residual checkpoint, an exact parameter classifier, and
-  sufficient odd-count and crossing bounds for descent.
-& Prove those bounds for the actual sequence at a length growing
-  with the specified input.\\[4pt]
+  sufficient crossing bounds for descent; now a uniform central-band
+  exclusion for long initial pair blocks.
+& Cover earlier pair exits and the remaining totals and bands, or
+  force a safe-budget crossing for the prescribed source.\\[4pt]
 Structured-word approximation
 & Explicit height and precision bounds, irrationality exclusions,
   finite mismatch deadlines, and a finite complexity criterion.
@@ -78,6 +141,16 @@ kept together; a result proved in one direction is a dependency of
 another only where the relevant theorem is explicitly cited.
 
 \subsection{How to read the paper}
+
+For the current result, start with Part~\ref{part:current-exclusion}.
+It states the retained source and endpoint contract, proves the attained
+family maximum and effective exclusion, and identifies the sharp formal
+threshold. Its final subsections place the source-description and
+signed-return consequences beside the still-open coverage problem.
+Section~\ref{reassess:section} then explains how this changes the earlier
+assessment and gives the revised remaining-proof plan. Readers wanting
+the underlying parity arithmetic first can start with
+Part~\ref{part:foundations} and return to the new result afterward.
 
 Part~\ref{part:foundations} starts from ordinary congruences and builds
 the two-adic parity correspondence.  It then proves the finite affine
@@ -138,9 +211,12 @@ prescribed carry cells. Section~\ref{classical:section} integrates the
 Bernstein and Lagarias review, and Section~\ref{holo:section} separates
 real and complex interpolation from arithmetic parity dynamics.
 Section~\ref{limits:section} preserves the earlier completion criteria
-and staged targets. The main text now ends with the independent
-reassessment and critical comparison in Section~\ref{reassess:section};
-its proposed next steps supersede the earlier ordering of priorities.
+and staged targets, with their current status. The main text ends with
+the reassessment in Section~\ref{reassess:section}, which distinguishes
+its earlier independent review from the consequences of the now-proved
+exclusion. Its current plan addresses the remaining coverage after
+Part~\ref{part:current-exclusion}, rather than reopening the settled
+initial-pair case.
 For the
 tree/continued-fraction viewpoint, read
 Sections~\ref{treeapprox:section} and~\ref{bgapprox:reconstruction}
@@ -170,6 +246,8 @@ bounds.
 Notation & Meaning\\
 \midrule
 $N,m,Y$ & Original target, smaller source, and common checkpoint.\\
+$m=n-p$ in carry chapters & Remaining odd length after a fixed prefix;
+this local use is separate from a smaller source $m<N$.\\
 $w,\ |w|,\ s(w)$ & Chronological binary parity word, its length,
 and its number of odd steps.\\
 $F_w,\ \beta(w)$ & Affine forward map and its ordered nonnegative offset.\\

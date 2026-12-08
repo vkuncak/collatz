@@ -1,29 +1,29 @@
 {
-  "schema_version": 20,
+  "schema_version": 21,
   "status": "passed",
-  "validated_at_utc": "2026-12-08T16:45:37.763652+00:00",
-  "validated_at_client": "2026-12-08T17:45:37.763652+01:00",
+  "validated_at_utc": "2026-12-08T17:23:22.324294+00:00",
+  "validated_at_client": "2026-12-08T18:23:22.324294+01:00",
   "client_review_date": "2026-12-08",
-  "branch": "research/source-occupation-2026-12-08",
-  "branch_base": "913aeaf033f797d4ae8affca5af1586c51fec18e",
-  "research_snapshot": "dbaa9bfebbc7b42730317f28765969761b43614e",
-  "revision_scope": "Integrates growing actual early exclusion, bounded delayed formal ramps, exact carry/precision targets and limitations, intrinsic rank, and partial coset coverage; preserves earlier research and cleanup.",
+  "branch": "research/source-carry-upper-bound-2026-12-08",
+  "branch_base": "d0f5c28f4d1c4d38492347faa4603fc5eb983255",
+  "research_snapshot": "6b38fefe879e7e1cb4dbc23ab01ac1c27df682e8",
+  "revision_scope": "Actual early and stopped carry upper bounds, exact precision certificates, full-cut and endpoint gap, and conditional adjacent-cofactor upper certificate; preserves prior results and cleanup.",
   "previous_edition": {
-    "commit": "913aeaf033f797d4ae8affca5af1586c51fec18e",
-    "pages": 367,
-    "pdf_sha256": "da86cd68b93bfda2f5c0db52d433be9dd8cb0423f1b7245856f8cd5000a6084e",
+    "commit": "d0f5c28f4d1c4d38492347faa4603fc5eb983255",
+    "pages": 380,
+    "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818",
     "archived_records": {
       "README.md": {
-        "path": "research_report/history/README-2026-12-08-actual-survivor-constraints.md",
-        "sha256": "4084e552b05dc863fdaf6262a75dee26a0dfb1e31933ebdc8d82fcc7f8ef76a0"
+        "path": "research_report/history/README-2026-12-08-source-occupation.md",
+        "sha256": "11f00a50a2d9d1c14a565c3e263375c5ee9cd4841257dfa613126c82bf1ce3aa"
       },
       "source_manifest.json": {
-        "path": "research_report/history/source_manifest-2026-12-08-actual-survivor-constraints.json",
-        "sha256": "e7f4dee68de4021b67b83c40d75fe3c8bd76fdaa99ab934f9cf9019f6b99c934"
+        "path": "research_report/history/source_manifest-2026-12-08-source-occupation.json",
+        "sha256": "3ba719f583b1e03af80ff9347d67db2ba81420521241b7f408e9bbed18cbfbd4"
       },
       "report_validation.json": {
-        "path": "research_report/history/report_validation-2026-12-08-actual-survivor-constraints.json",
-        "sha256": "bbc4df15371efdb9abd8d1c348b3cf2b719e15f989bb72e5c3488c81f1849542"
+        "path": "research_report/history/report_validation-2026-12-08-source-occupation.json",
+        "sha256": "013f8e8e94271789d34f9e62fe4a01037109676c0abdec0e403e827c16ae6a7c"
       }
     },
     "archived_records_byte_identical": true
@@ -37,18 +37,19 @@
     "compiler": "Tectonic 0.17.0",
     "cache": "research_report/build/tectonic-cache",
     "pdf": "research_report/collatz_ordinal_report.pdf",
-    "pages": 380,
-    "pdf_bytes": 2939277,
-    "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818",
+    "pages": 394,
+    "pdf_bytes": 3001209,
+    "pdf_sha256": "cfe48108a7a747ead2b0b1bb9695626020680d41f09dd9b995a806f99d09b2f6",
     "log_warnings": [
-      "Underfull \\hbox (badness 2351) in paragraph at lines 154--159"
+      "Underfull \\hbox (badness 2351) in paragraph at lines 154--159",
+      "Underfull \\hbox (badness 1028) in paragraph at lines 198--204"
     ],
-    "warning_review": "Inherited underfull paragraph, interrupted_envelopes.tex154\u2013159, page28, visually acceptable.",
+    "warning_review": "Inherited badness2351 paragraph on p29 and minor badness1028 paragraph on p71 are visually acceptable; no overfull boxes.",
     "undefined_references": false,
     "overfull_boxes": false,
     "compiled_sources_sha256": {
-      "research_report/main.tex": "8769d1f76617fa6d5e51f54ce3f8a902b6a43725c069bea852b18c84f5756b33",
-      "research_report/sections/introduction.tex": "db93fe3e810141b89ac8c08a4b78984543df8ea9b7b2e51e4b0c4fe66eb0c80b",
+      "research_report/main.tex": "31c242495e3b21474567ceb52a282fc1dae88e1f5df7c22f162cb710e494a46a",
+      "research_report/sections/introduction.tex": "8378a584cc389217361af327ba935aba40f230207c117bf7f6759331ce607695",
       "research_report/sections/growing_switch_exclusion.tex": "4b23a67df0833b97e3ae7fc0d1b92a9170c4592435f593a27d5bee42b0234ac9",
       "research_report/sections/interrupted_envelopes.tex": "2cb031df5357f72825a778188332522dc4cda92b6187ad2721358c23919a3ab3",
       "research_report/sections/source_cover_progress.tex": "e6493fa9e64334668207cfe567adc30785b8aaedac2d740e035212197388631f",
@@ -60,6 +61,11 @@
       "research_report/sections/source_occupation_ramps.tex": "b24de41d21dc2101f9dc2829a0352290812aa06a3f269f9e89db6d19d350cf36",
       "research_report/sections/source_occupation_carry.tex": "f99a607b3caf1287be5b67be377b448822acbbea8ecca62b1726c4168fe9c455",
       "research_report/sections/source_occupation_rank.tex": "6c59efd57ef7896acebad5b34f036a9d8165052300b74cf7ccbaca03332d6f91",
+      "research_report/sections/source_upper_progress.tex": "89fff6168fab1770ca97fcd3eb2155ba18db7eedaf976a1826926c1cf835d6f0",
+      "research_report/sections/source_upper_dynamics.tex": "be8c58b0f0fadbb197bed215ede1687257324701bdc9ab7d9e205cbecd6ac106",
+      "research_report/sections/source_upper_precision.tex": "fb745f04669289c4ef5ffd5424355895cd9192aa81777e3c89dfcd3e57d14414",
+      "research_report/sections/source_upper_transfer.tex": "e10fd7f8b6d9b66abb8afdf1b52fa6a4f5bb3a2b4c0127eb43b65ca034bb65b4",
+      "research_report/sections/source_upper_arithmetic.tex": "47065f2ace06ec4c826bf7d1392ee902c614f309cbe06188c4b2b1b3c41a5295",
       "research_report/sections/background_dyadic.tex": "c3e511af04033e7b14df98dd403d806f5872c643f2bf017c8dbf627f1721d121",
       "research_report/sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
       "research_report/sections/background_termination.tex": "f88dc19796b1136564d5069c8d4ca70a1a74ba1f09ea357867c4247cbe4993a2",
@@ -119,7 +125,7 @@
       "research_report/sections/paper173_compression_target.tex": "fc31e45c4462d674e1b91fbe1187c530e0c2084adc6e2677f72aaed00329dc56",
       "research_report/sections/subsequent_plan.tex": "fbd73aeac2ae49ddceb4d9003a4b3fc57a6e38aa302559b0f69533a85158a13f",
       "research_report/sections/source_selection_next.tex": "ad48e436f874f342f3bde3eea364c502c408857de7e3497ea21b31c39b70bcdd",
-      "research_report/sections/critical_reassessment.tex": "28a789ca8fb63ec89f15de3131fad7eb98140dc0b48c0bf57c53275239deeb09",
+      "research_report/sections/critical_reassessment.tex": "b0a47186460d9a8ef8c613e8bc978899d39885886beb0d8486d6b8a360b121ae",
       "research_report/sections/families_parsers.tex": "14686d15f6e0e67c2f8e4dc8e6d2d3810c5f63f4b3f495a99199086ef536b5e5",
       "research_report/sections/density.tex": "57752a35cb8b5a1d9b7c02785114ee57088e43f8bbd7271107735b99646efeef",
       "research_report/sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
@@ -128,7 +134,7 @@
       "research_report/sections/rewriting_barriers.tex": "6860cbefaf1f9b51c6d9c683443d4fb5f804bf502d38a2904f2d89736999d4db",
       "research_report/sections/rational_rank_obstruction.tex": "c02ecfbc90fd892e9fc8743b9634fe2d3806d01c6a992f1737cd19cd99d201f0",
       "research_report/sections/search_evidence.tex": "4ec13979b785a050ffaa0f0b032f5c93e36ecd9fac95a7ff80840065aa1bd747",
-      "research_report/sections/evidence.tex": "c32f945f4f8aee719561922bfee27560e12bc9072c5e7927ff863ae44a9eb937",
+      "research_report/sections/evidence.tex": "4a0d73ca1fafabb1e966fdfcb7efdf3f2bb2334bf9f1b197141cef4b652b01ae",
       "research_report/sections/arithmetic_supplement.tex": "ed27fdd66cda40194bec18c606347c37748a3ce108371b10a3aee32bcf7e566b",
       "research_report/sections/approximation_audit.tex": "8582ff468f412428fc5ba49d1074af12d438e6a7835ead320c7654a4c448a602",
       "research_report/sections/paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
@@ -160,276 +166,268 @@
       "research_report/references.bib": "46c09ea5bf7dba6905271a4a6f6b6f408124d11b8b3880341e1171a171b8dfd2"
     },
     "logs": {
-      "source-occupation-build.log": "aab322fa96b45ce9ab871ac9b095e9e03eefe2a5028d60d1c85c5bb785bb224c",
-      "main.log": "b62ecde630a17e935ec739682fcb099bea2198454592ac2eea45f1ab03218218",
+      "source-upper-build.log": "3dbfabcac3351758f3c90e1585dd0ed9681f106e928a794daf9a2c9cbd49872e",
+      "main.log": "2abed441b8551e77e91abeb11e631c472ebdcc4e38d8742459a42d650af430f5",
       "main.blg": "f7f776f61e365e48ef4e36e855330a84656940380f2bed652c3c9060f7936d1a",
-      "main.aux": "c74a6d1f057c726e80c2d3469e7b95b1ed35cb411260713780417f43dbe66652"
+      "main.aux": "2e934918855185d8c6eff53cfffe0308c43112fa9bfceb27142f7be12d0da6c0"
     },
     "section_and_theorem_locations": {
-      "occnew:section": {
-        "number": "5",
-        "page": 51
+      "uppernew:section": {
+        "number": "6",
+        "page": 65
       },
-      "occnew:contract": {
-        "number": "5.1",
-        "page": 52
+      "uppernew:contract": {
+        "number": "6.1",
+        "page": 65
       },
-      "earlynew:section": {
-        "number": "5.2",
-        "page": 52
+      "earlyupper:section": {
+        "number": "6.2",
+        "page": 65
       },
-      "earlynew:imported-yu": {
-        "number": "5.1",
-        "page": 52
+      "earlyupper:window": {
+        "number": "6.1",
+        "page": 65
       },
-      "earlynew:time-recursion": {
-        "number": "5.1",
-        "page": 53
+      "earlyupper:budget": {
+        "number": "6.1",
+        "page": 66
       },
-      "earlynew:recursion": {
-        "number": "5.2",
-        "page": 53
+      "earlyupper:budget-formula": {
+        "number": "6.2",
+        "page": 66
       },
-      "earlynew:integer-envelope": {
-        "number": "5.3",
-        "page": 53
+      "earlyupper:carry-identity": {
+        "number": "6.3",
+        "page": 66
       },
-      "earlynew:window-definition": {
-        "number": "5.4",
-        "page": 53
+      "earlyupper:epsilon": {
+        "number": "6.4",
+        "page": 66
       },
-      "earlynew:window": {
-        "number": "5.2",
-        "page": 53
+      "earlyupper:carry": {
+        "number": "6.2",
+        "page": 66
       },
-      "earlynew:shallow-free": {
-        "number": "5.5",
-        "page": 53
+      "earlyupper:carry-upper": {
+        "number": "6.5",
+        "page": 66
       },
-      "earlynew:integer-window": {
-        "number": "5.3",
-        "page": 53
+      "earlyupper:exponential": {
+        "number": "6.6",
+        "page": 66
       },
-      "earlynew:integer-window-formula": {
-        "number": "5.6",
-        "page": 53
+      "earlyupper:geometric-profile": {
+        "number": "6.7",
+        "page": 66
       },
-      "earlynew:window-scale": {
-        "number": "5.7",
-        "page": 54
+      "earlyupper:moments": {
+        "number": "6.3",
+        "page": 67
       },
-      "earlynew:immediate-exclusion": {
-        "number": "5.4",
-        "page": 54
+      "earlyupper:moment-formula": {
+        "number": "6.8",
+        "page": 67
       },
-      "earlynew:late-limit": {
-        "number": "5.3",
-        "page": 54
+      "earlyupper:slack": {
+        "number": "6.9",
+        "page": 67
       },
-      "rampnew:section": {
-        "number": "5.4",
-        "page": 55
+      "earlyupper:integer": {
+        "number": "6.4",
+        "page": 67
       },
-      "rampnew:ramp": {
-        "number": "5.5",
-        "page": 55
+      "earlyupper:integer-formula": {
+        "number": "6.10",
+        "page": 67
       },
-      "rampnew:profile": {
-        "number": "5.8",
-        "page": 55
+      "earlyupper:actual-correction": {
+        "number": "6.5",
+        "page": 67
       },
-      "rampnew:band": {
-        "number": "5.6",
-        "page": 55
+      "earlyupper:reciprocal-state": {
+        "number": "6.11",
+        "page": 67
       },
-      "rampnew:band-window": {
-        "number": "5.9",
-        "page": 55
+      "earlyupper:log-correction": {
+        "number": "6.12",
+        "page": 67
       },
-      "rampnew:score": {
-        "number": "5.7",
-        "page": 56
+      "earlyupper:generic-control": {
+        "number": "6.2",
+        "page": 68
       },
-      "rampnew:erase": {
-        "number": "5.10",
-        "page": 56
+      "precisionnew:section": {
+        "number": "6.3",
+        "page": 68
       },
-      "rampnew:uniform": {
-        "number": "5.8",
-        "page": 56
+      "precisionnew:budget": {
+        "number": "6.6",
+        "page": 68
       },
-      "rampnew:all-runs": {
-        "number": "5.9",
-        "page": 57
+      "precisionnew:budget-bound": {
+        "number": "6.13",
+        "page": 69
       },
-      "carrynew:cofactor-section": {
-        "number": "5.5",
-        "page": 57
+      "precisionnew:stop": {
+        "number": "6.14",
+        "page": 69
       },
-      "carrynew:identity": {
-        "number": "5.10",
-        "page": 58
+      "precisionnew:stopped": {
+        "number": "6.7",
+        "page": 69
       },
-      "carrynew:cofactor": {
-        "number": "5.11",
-        "page": 58
+      "precisionnew:stopped-bound": {
+        "number": "6.15",
+        "page": 69
       },
-      "carrynew:oddness": {
-        "number": "5.12",
-        "page": 58
+      "precisionnew:source-stopped": {
+        "number": "6.16",
+        "page": 69
       },
-      "carrynew:telescoping": {
-        "number": "5.13",
-        "page": 58
+      "precisionnew:decoder-section": {
+        "number": "6.4",
+        "page": 70
       },
-      "carrynew:weighted-identity": {
-        "number": "5.14",
-        "page": 58
+      "precisionnew:decoder": {
+        "number": "6.8",
+        "page": 70
       },
-      "carrynew:growth": {
-        "number": "5.11",
-        "page": 58
+      "precisionnew:full-certificate": {
+        "number": "6.17",
+        "page": 70
       },
-      "carrynew:growth-bound": {
-        "number": "5.15",
-        "page": 58
+      "uppernew:transport": {
+        "number": "6.5",
+        "page": 71
       },
-      "carrynew:potential-target": {
-        "number": "5.16",
-        "page": 58
+      "uppernew:prefix-transport": {
+        "number": "6.18",
+        "page": 71
       },
-      "carrynew:obstruction-section": {
-        "number": "5.6",
-        "page": 59
+      "uppernew:whole-cut": {
+        "number": "6.19",
+        "page": 71
       },
-      "carrynew:compact-entry": {
-        "number": "5.12",
-        "page": 59
+      "uppernew:band-upper": {
+        "number": "6.9",
+        "page": 71
       },
-      "carrynew:linear-tail": {
-        "number": "5.17",
-        "page": 59
+      "uppernew:band-exact": {
+        "number": "6.20",
+        "page": 71
       },
-      "carrynew:potential-obstruction": {
-        "number": "5.13",
-        "page": 59
+      "uppernew:band-rational": {
+        "number": "6.21",
+        "page": 71
       },
-      "carrynew:precision-section": {
-        "number": "5.7",
-        "page": 60
+      "cofnew:section": {
+        "number": "6.6",
+        "page": 72
       },
-      "carrynew:precision": {
-        "number": "5.14",
-        "page": 60
+      "cofnew:carry-phase": {
+        "number": "6.22",
+        "page": 72
       },
-      "carrynew:long-windows": {
-        "number": "5.15",
-        "page": 60
+      "cofnew:edge-count": {
+        "number": "6.10",
+        "page": 72
       },
-      "ranknew:rank-section": {
-        "number": "5.8",
-        "page": 61
+      "cofnew:M": {
+        "number": "6.23",
+        "page": 72
       },
-      "ranknew:intrinsic": {
-        "number": "5.16",
-        "page": 61
+      "cofnew:upper": {
+        "number": "6.11",
+        "page": 73
       },
-      "ranknew:rank-bound": {
-        "number": "5.18",
-        "page": 61
+      "cofnew:layer": {
+        "number": "6.24",
+        "page": 73
       },
-      "ranknew:cosets-section": {
-        "number": "5.9",
-        "page": 61
+      "cofnew:sixty": {
+        "number": "6.12",
+        "page": 73
       },
-      "ranknew:coset-budget": {
-        "number": "5.19",
-        "page": 61
+      "cofnew:h3": {
+        "number": "6.25",
+        "page": 73
       },
-      "ranknew:coset-escape": {
-        "number": "5.17",
-        "page": 61
+      "cofnew:finite": {
+        "number": "6.26",
+        "page": 73
       },
-      "ranknew:finite-escape": {
-        "number": "5.20",
-        "page": 61
+      "cofnew:integer": {
+        "number": "6.27",
+        "page": 74
       },
-      "ranknew:selected-fraction": {
-        "number": "5.18",
-        "page": 62
+      "cofnew:fraction": {
+        "number": "6.13",
+        "page": 74
       },
-      "ranknew:growth-budget": {
-        "number": "5.21",
-        "page": 62
+      "cofnew:fraction-bound": {
+        "number": "6.28",
+        "page": 74
       },
-      "ranknew:escape-fraction": {
-        "number": "5.22",
-        "page": 62
+      "cofnew:asymptotic": {
+        "number": "6.29",
+        "page": 74
       },
-      "ranknew:finite-contradiction": {
-        "number": "5.19",
-        "page": 62
+      "cofnew:block": {
+        "number": "6.30",
+        "page": 74
       },
-      "ranknew:effective-threshold": {
-        "number": "5.23",
-        "page": 62
+      "cofnew:height": {
+        "number": "6.31",
+        "page": 75
       },
-      "ranknew:zero-cosets": {
-        "number": "5.20",
-        "page": 63
+      "uppernew:next": {
+        "number": "6.7",
+        "page": 75
       },
-      "occnew:next": {
-        "number": "5.10",
-        "page": 63
-      },
-      "intro:section": {
-        "number": "1",
-        "page": 9
-      },
-      "intro:source-occupation": {
+      "intro:source-upper": {
         "number": "1.1",
         "page": 9
       },
-      "survnew:section": {
-        "number": "4",
-        "page": 39
+      "occnew:section": {
+        "number": "5",
+        "page": 52
       },
       "reassess:section": {
-        "number": "39",
-        "page": 258
+        "number": "40",
+        "page": 270
       },
       "reassess:contract": {
-        "number": "39.6",
-        "page": 263
+        "number": "40.6",
+        "page": 276
       },
-      "evid:source-occupation-edition": {
+      "evid:source-upper-edition": {
         "number": "G.2",
-        "page": 299
+        "page": 312
       }
     },
     "frozen_fragment_copies": {
-      "research_report/sections/source_occupation_arithmetic.tex": {
-        "frozen_source": "research_directions/source-occupation-2026-12-08/source/report_fragment.tex",
-        "sha256": "8b9a4617022d9ed7f8f80dd8857c27c23a67c62c809c4e52d1f43515c905db43"
+      "research_report/sections/source_upper_dynamics.tex": {
+        "frozen_source": "research_directions/source-carry-upper-bound-2026-12-08/dynamics/report_fragment.tex",
+        "sha256": "be8c58b0f0fadbb197bed215ede1687257324701bdc9ab7d9e205cbecd6ac106"
       },
-      "research_report/sections/source_occupation_ramps.tex": {
-        "frozen_source": "research_directions/source-occupation-2026-12-08/cover/report_fragment.tex",
-        "sha256": "b24de41d21dc2101f9dc2829a0352290812aa06a3f269f9e89db6d19d350cf36"
+      "research_report/sections/source_upper_precision.tex": {
+        "frozen_source": "research_directions/source-carry-upper-bound-2026-12-08/precision/report_fragment.tex",
+        "sha256": "fb745f04669289c4ef5ffd5424355895cd9192aa81777e3c89dfcd3e57d14414"
       },
-      "research_report/sections/source_occupation_carry.tex": {
-        "frozen_source": "research_directions/source-occupation-2026-12-08/occupation/report_fragment.tex",
-        "sha256": "f99a607b3caf1287be5b67be377b448822acbbea8ecca62b1726c4168fe9c455"
+      "research_report/sections/source_upper_arithmetic.tex": {
+        "frozen_source": "research_directions/source-carry-upper-bound-2026-12-08/arithmetic/report_fragment.tex",
+        "sha256": "47065f2ace06ec4c826bf7d1392ee902c614f309cbe06188c4b2b1b3c41a5295"
       },
-      "research_report/sections/source_occupation_rank.tex": {
-        "frozen_source": "research_directions/source-occupation-2026-12-08/arithmetic/report_fragment.tex",
-        "sha256": "6c59efd57ef7896acebad5b34f036a9d8165052300b74cf7ccbaca03332d6f91"
+      "research_report/sections/source_upper_transfer.tex": {
+        "frozen_source": "research_directions/source-carry-upper-bound-2026-12-08/transfer_report_fragment.tex",
+        "sha256": "e10fd7f8b6d9b66abb8afdf1b52fa6a4f5bb3a2b4c0127eb43b65ca034bb65b4"
       }
     }
   },
   "references": {
-    "compiled_tex_files": 110,
-    "labels": 1174,
-    "references": 1231,
+    "compiled_tex_files": 115,
+    "labels": 1229,
+    "references": 1251,
     "duplicate_labels": [],
     "unresolved_references": [],
     "bibliography_entries": 64,
@@ -437,29 +435,25 @@
     "uncited_keys": [],
     "active_markdown_local_links": {
       "AGENTS.md": 1,
-      "README.md": 19,
-      "CONTINUATION.md": 18,
+      "README.md": 17,
+      "CONTINUATION.md": 16,
       "historical/README.md": 24,
-      "research_report/README.md": 24,
+      "research_report/README.md": 18,
       "research_report/REVIEW.md": 2,
-      "research_report/dependency_review.md": 2,
-      "research_directions/source-occupation-2026-12-08/REVIEW.md": 2,
-      "research_directions/source-occupation-2026-12-08/PROVENANCE.md": 0,
-      "research_directions/source-occupation-2026-12-08/README.md": 9,
-      "research_directions/source-occupation-2026-12-08/occupation/CHAT_PROVENANCE.md": 0,
-      "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": 2,
-      "research_directions/source-occupation-2026-12-08/occupation/COVER_REVIEW.md": 0,
-      "research_directions/source-occupation-2026-12-08/occupation/CARRY_TELESCOPING_AND_OBSTRUCTIONS.md": 3,
-      "research_directions/source-occupation-2026-12-08/source/SOURCE_TIME_AND_SHALLOW_ENTRY.md": 3,
-      "research_directions/source-occupation-2026-12-08/source/SOURCE_PRECISION_REVIEW.md": 0,
-      "research_directions/source-occupation-2026-12-08/source/MULTIPLICATIVE_COVERAGE_REVIEW.md": 0,
-      "research_directions/source-occupation-2026-12-08/source/CHAT_PROVENANCE.md": 0,
-      "research_directions/source-occupation-2026-12-08/cover/SOURCE_ENTRY_REVIEW.md": 0,
-      "research_directions/source-occupation-2026-12-08/cover/PROVENANCE_AND_TARGETS.md": 3,
-      "research_directions/source-occupation-2026-12-08/cover/DELAYED_BOUNDED_RAMP.md": 3,
-      "research_directions/source-occupation-2026-12-08/arithmetic/MULTIPLICATIVE_COVERAGE.md": 3
+      "research_report/dependency_review.md": 0,
+      "research_directions/source-carry-upper-bound-2026-12-08/REVIEW.md": 4,
+      "research_directions/source-carry-upper-bound-2026-12-08/PROVENANCE.md": 0,
+      "research_directions/source-carry-upper-bound-2026-12-08/README.md": 8,
+      "research_directions/source-carry-upper-bound-2026-12-08/TRANSFER_AND_GAP.md": 4,
+      "research_directions/source-carry-upper-bound-2026-12-08/dynamics/TRANSFER_REVIEW.md": 0,
+      "research_directions/source-carry-upper-bound-2026-12-08/dynamics/ARITHMETIC_REVIEW.md": 0,
+      "research_directions/source-carry-upper-bound-2026-12-08/dynamics/ACTUAL_EARLY_CARRY_UPPER_BOUND.md": 0,
+      "research_directions/source-carry-upper-bound-2026-12-08/arithmetic/ADJACENT_COFACTOR_UPPER_CERTIFICATE.md": 0,
+      "research_directions/source-carry-upper-bound-2026-12-08/arithmetic/PRECISION_REVIEW.md": 0,
+      "research_directions/source-carry-upper-bound-2026-12-08/precision/PRECISION_STOPPED_CARRY.md": 3,
+      "research_directions/source-carry-upper-bound-2026-12-08/precision/DYNAMICS_REVIEW.md": 0
     },
-    "compiled_source_url_count": 312,
+    "compiled_source_url_count": 321,
     "every_source_url_found_in_pdf": true,
     "source_url_relocations": {
       "CHECKPOINT_CYCLE12.md": "historical/CHECKPOINT_CYCLE12.md",
@@ -474,60 +468,62 @@
       "python",
       "research_report/check_sources.py"
     ],
-    "stdout": "Research snapshot: dbaa9bfebbc7b42730317f28765969761b43614e\nVerified 796 source hashes, including 312 cited paths.\nVerified 150 preserved archive files; resolved 5 frozen source paths through the exact relocation ledger.\nVerified 188 recorded formal artifact hashes in 11 receipts.\nRecorded audited Lean declarations: 464.\nIntegrity check only; no new Python research-test or Lean replay claim.\n",
-    "source_hashes_verified": 796,
-    "earlier_listed_source_hashes_preserved": 767,
-    "new_source_hashes": 29,
-    "cited_source_paths": 312,
+    "stdout": "Research snapshot: 6b38fefe879e7e1cb4dbc23ab01ac1c27df682e8\nVerified 821 source hashes, including 321 cited paths.\nVerified 150 preserved archive files; resolved 5 frozen source paths through the exact relocation ledger.\nVerified 188 recorded formal artifact hashes in 11 receipts.\nRecorded audited Lean declarations: 464.\nIntegrity check only; no new Python research-test or Lean replay claim.\n",
+    "source_hashes_verified": 821,
+    "earlier_listed_source_hashes_preserved": 796,
+    "new_source_hashes": 25,
+    "cited_source_paths": 321,
     "each_compared_with_committed_snapshot": true,
-    "snapshot_check_method": "git cat-file --batch at physical paths from the exact relocation ledger; compare committed, manifest, and local SHA-256.",
+    "snapshot_check_method": "git cat-file --batch at physical paths from the exact relocation ledger; compare committed, manifest and local SHA256.",
     "formal_artifact_hashes": 188,
     "formal_receipts": 11,
     "recorded_lean_declarations": 464,
     "new_lean_replay": false,
-    "manifest_sha256": "3ba719f583b1e03af80ff9347d67db2ba81420521241b7f408e9bbed18cbfbd4"
+    "manifest_sha256": "f8215bce9093bf287564db5dc75cb92a7901f28114d0563f659443f6085e3cb5"
   },
   "proof_preservation": {
-    "earlier_labels_preserved": 1118,
-    "earlier_statement_blocks_unchanged": 311,
-    "earlier_proof_environments_unchanged": 290,
+    "earlier_labels_preserved": 1174,
+    "earlier_statement_blocks_unchanged": 331,
+    "earlier_proof_environments_unchanged": 310,
     "environment_counts": {
       "definition": 12,
-      "theorem": 103,
-      "proof": 290,
-      "lemma": 52,
-      "proposition": 96,
-      "corollary": 42,
+      "theorem": 110,
+      "proof": 310,
+      "lemma": 54,
+      "proposition": 102,
+      "corollary": 47,
       "example": 6
     },
     "changed_blocks": [],
     "all_prior_frozen_research_unchanged": true,
-    "method": "Exact per-file multiset comparison of theorem, lemma, proposition, corollary, definition, example, and proof environments, plus all prior labels."
+    "method": "Exact per-file multiset comparison of statement/proof environments and inclusion of all prior labels."
   },
   "new_research_verification": {
-    "component": "research_directions/source-occupation-2026-12-08",
-    "validation_sha256": "5bf6657dcf2c5b24de6c9e5b5c0898b4f15ebb4b4bf49842ad193491cdd50163",
+    "component": "research_directions/source-carry-upper-bound-2026-12-08",
+    "validation_sha256": "73637e09161c12009ca221366d7f7fcccbde1751a2a1fd580f2b23961731c45a",
     "driver": [
       "python",
-      "research_directions/source-occupation-2026-12-08/validate.py"
+      "research_directions/source-carry-upper-bound-2026-12-08/validate.py"
     ],
     "executed_during_this_task": true,
     "finite_assertions": {
-      "source": 49006,
-      "cover": 421,
-      "occupation": 170880,
-      "arithmetic": 4433
+      "dynamics": 83780,
+      "precision": 840,
+      "arithmetic": 189901,
+      "transfer": 464
     },
-    "total_finite_assertions": 224740,
+    "total_finite_assertions": 274985,
+    "independent_reviewer_decoder_assertions_separate": 1143,
+    "reviewer_reproduction": "research_directions/source-carry-upper-bound-2026-12-08/arithmetic/PRECISION_REVIEW.md",
     "duplicate_reruns_counted_again": false,
-    "scope": "Targeted finite controls are separate from uniform ordinary proofs and inherited published inputs."
+    "scope": "Finite controls are separate from uniform ordinary proofs and inherited published inputs."
   },
   "historical_integrity": {
     "command": [
       "python",
       "tools/check_historical.py",
       "--output",
-      "research_report/build/source-occupation-archive-integrity.json"
+      "research_report/build/source-upper-archive-integrity.json"
     ],
     "receipt_sha256": "f8d444b4b2ba86e6684e0b7865fdbf02149101f2a283180d273ef3caee02c138",
     "byte_identical_to_existing_integrity_record": true,
@@ -542,152 +538,161 @@
     "lean_rebuilt": false
   },
   "proof_review": {
-    "kind": "Internal assistant mathematical, dependency, transcription, and visual reviews; not external peer review or formal verification.",
-    "research_review": "research_directions/source-occupation-2026-12-08/REVIEW.md",
+    "kind": "Internal assistant mathematical, dependency, transcription and visual reviews; not external peer review or formal verification.",
+    "research_review": "research_directions/source-carry-upper-bound-2026-12-08/REVIEW.md",
     "report_review": "research_report/REVIEW.md",
     "dependency_review": "research_report/dependency_review.md",
     "new_deep_external_input": false,
-    "inherited_inputs": "Audited Yu consequence; Rhin with inherited original-source access limitation; Beukers--Schlickewei Theorem1.1."
+    "inherited_inputs": "Audited Yu consequence, exact rotation estimate, Beukers--Schlickewei; Rhin source-access limitation remains in inherited report."
   },
   "claim_scope": {
     "ordinary_uniform_proofs_separate_from_controls": true,
-    "parallel_internal_mathematical_reviews_recorded": true,
-    "external_peer_review_claimed": false,
-    "source_sensitive_growing_shallow_free_window_proved": true,
-    "bounded_ramp_formal_obstruction_proved": true,
-    "normalized_source_carry_identity_proved": true,
-    "conditional_carry_and_occupation_transfer_proved": true,
-    "intrinsic_rank_and_coset_escape_proved": true,
-    "source_carry_upper_bound_proved": false,
+    "independent_internal_assistant_reviews_recorded": true,
+    "actual_early_exponentially_small_total_carry_proved": true,
+    "actual_adaptive_stopped_carry_upper_bound_proved": true,
+    "source_residue_decoder_and_terminal_bit_proved": true,
+    "full_cut_upper_estimate_with_insufficient_slope_proved": true,
+    "full_endpoint_upper_estimate_with_insufficient_slope_proved": true,
+    "conditional_adjacent_cofactor_upper_certificate_proved": true,
+    "uniform_source_upper_bound_m_over_60_proved": false,
+    "required_adjacent_cofactor_source_coverage_proved": false,
     "uniform_central_band_exclusion_proved": false,
+    "new_nonbase_actual_descent_proved": false,
     "universal_coefficient_crossing_proved": false,
+    "universal_coverage_proved": false,
+    "external_peer_review_claimed": false,
     "historical_research_suites_replayed": false,
     "lean_replayed": false,
     "nonbase_actual_full_trajectory_materialized": false,
+    "nonbase_finite_modular_prefix_controls": true,
     "duplicate_reruns_counted_again": false
   },
   "visual_review": {
     "all_pages_rendered": false,
-    "renderer": "Poppler pdftoppm, scaled to1400 pixels on the long edge.",
-    "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818",
+    "renderer": "PyMuPDF 1.26.6, scaled to1400pixels on the long edge.",
+    "pdf_sha256": "cfe48108a7a747ead2b0b1bb9695626020680d41f09dd9b995a806f99d09b2f6",
     "pages_actually_viewed": [
       1,
       2,
+      3,
       9,
       10,
-      28,
-      51,
-      52,
-      53,
-      54,
-      55,
-      56,
-      57,
-      58,
-      59,
-      60,
-      61,
-      62,
-      63,
-      258,
-      259,
-      263,
-      264,
-      299,
-      300
+      29,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      270,
+      271,
+      272,
+      276,
+      277,
+      312,
+      313
     ],
     "page_count_actually_viewed": 24,
     "all_new_chapter_pages_viewed": true,
     "records": [
       {
-        "reviewer": "/root/source_arithmetic",
+        "reviewer": "/root/survivor_dynamics",
         "pages": [
-          51,
-          52,
-          53,
-          54
+          65,
+          66,
+          67,
+          68
         ],
-        "result": "Passed contract, clocks, exact windows, integer count, guard induction, immediate-profile exclusion, and late-time limitation; no rendering issue.",
+        "result": "Passed contract, actual window, exponents, integer count, correction endpoints, substitute-source normalization and rendering.",
         "method": "Direct view_image inspection of every listed final PNG.",
-        "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818"
+        "pdf_sha256": "cfe48108a7a747ead2b0b1bb9695626020680d41f09dd9b995a806f99d09b2f6"
       },
       {
         "reviewer": "/root/cover_geometry",
         "pages": [
-          55,
-          56,
-          57
+          68,
+          69,
+          70,
+          71
         ],
-        "result": "Passed bounded ramp, real band, crossing-block score deletion, auxiliary feasibility, and encoded formal parity-run scope; no rendering issue.",
+        "result": "Passed stopping budget, terminal bit, modular source, precision certificate, 0.681207 decimal and scope. Minor underfull spacing on p71 is acceptable.",
         "method": "Direct view_image inspection of every listed final PNG.",
-        "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818"
+        "pdf_sha256": "cfe48108a7a747ead2b0b1bb9695626020680d41f09dd9b995a806f99d09b2f6"
       },
       {
-        "reviewer": "/root/survivor_dynamics",
+        "reviewer": "/root/source_arithmetic",
         "pages": [
-          58,
-          59,
-          60
+          72,
+          73,
+          74,
+          75
         ],
-        "result": "Passed aligned cofactor, strict carry margin, potential class, inverse precision and terminal bit, and long-window proofs; no rendering issue.",
+        "result": "Passed pair rank, injection, finite/fractional bounds, height calculation, conditional scope and rendering.",
         "method": "Direct view_image inspection of every listed final PNG.",
-        "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818"
+        "pdf_sha256": "cfe48108a7a747ead2b0b1bb9695626020680d41f09dd9b995a806f99d09b2f6"
       },
       {
         "reviewer": "/root",
         "pages": [
           1,
           2,
+          3,
           9,
           10,
-          28,
-          61,
-          62,
-          63,
-          258,
-          259,
-          263,
-          264,
-          299,
-          300
+          29,
+          71,
+          72,
+          75,
+          270,
+          271,
+          272,
+          276,
+          277,
+          312,
+          313
         ],
-        "result": "Passed title/abstract, contents, new introduction, all rank/coset proofs, reassessment, current contract, and evidence. Inherited underfull paragraph on page28 is legible within margins.",
+        "result": "Passed title, contents, current summary, both transfer bounds, coefficient table, next task, reassessment, contract and evidence. Inherited underfull paragraph on p29 is readable.",
         "method": "Direct view_image inspection of every listed final PNG.",
-        "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818"
+        "pdf_sha256": "cfe48108a7a747ead2b0b1bb9695626020680d41f09dd9b995a806f99d09b2f6"
       }
     ],
     "final_render_sha256": {
-      "1": "4354f526e6c400640b57a02286e3dd5c6a93c38592b7fe723cd2235857d632ef",
-      "2": "5d5fdc8b08ef0171c6dbe7f70d0554348a441df88aa61c1f549302834fdbaf30",
-      "9": "a110581b549a174303fcd0d109142d53c06fa6e7b1efb7b835c71b0b625560d8",
-      "10": "2f431019d44ee38fbd845e7b45e933c4a92aaacef12dbdd7d5a634db24cfd90a",
-      "28": "fab6f6e09977095c961e0f2a2866d1402ece188a097ffcf815bf4f4975a01ef7",
-      "51": "045a326358288743f70157041406a3bf0c933ed7de6b3bd21092f1edb4438c82",
-      "52": "1c7d66b641852aaba7200692f25d004c6b30e8522ec279a59e6392bcf254326c",
-      "53": "080f145bd1bb31f7a318dafd36bd3add9187335b23cf24c7d2d7809bf3c96a13",
-      "54": "2ee20a35b393c1b6eabc304c6a623b3ae923e54cb656941bd6d1eefb610624d5",
-      "55": "f5bae30a52146826b774b07abb0726f5eb27b793e0606b87fe19618a25e39570",
-      "56": "1525edaa4518643f5dff05d83401b423d5ae9394d7ffb745e094c583d4ce8054",
-      "57": "7cbb9714ce90d02d3beff6a654302e4f4df29895b7778a8c57a45dc3337f581a",
-      "58": "68bf390fbeab755a1df0b4ea129b17143f1093544861316a2b5bcab42b354448",
-      "59": "547f98b289d0b71b95555cc56dfa3c289c11126a421f65aef1cf8726caa099f2",
-      "60": "76c21422524c185c3e11dd6f0ef067f459051f83afc6bb5c5bd4c0473946564c",
-      "61": "08254c9af38d466d61c5b1822113e6803aa8b6d31a763c6dbeec0d8245667905",
-      "62": "de0e1592c699bace4d2c4ad0fe85c9537810eafa36834ede59fd4162edb21c34",
-      "63": "9b8a9f2bc2316e2ad670348b376c0ec161924dbb06b50c627ae99926cb653776",
-      "258": "699b8fb4258b10c80528333da903da22dc217018f75a8b70fbdf49ff3dbe8d70",
-      "259": "017f11df0b79158940852e3b8dbec4928439e7dfb8468979ede0df2f98374f5e",
-      "263": "9d1eb1fc693e333991d28de65b9c7882337c92fa6ad7bd8f2e474382ba79084b",
-      "264": "435d0e9d867119c948bc9cd73edebcf448820cacdf607cfa61af18c0ef7f2a6f",
-      "299": "ea6579be130ba938ba96127ce6c525e7fce05f07661acfc9d2fa0d186686dce0",
-      "300": "6601c7ea4579b2476eb5c5d74e6b3e380922dd5a97548177869098021c9092a3"
+      "1": "2092e98372a6d3bfb493c9bdf353bcdf083fc2f3a01dccab97c5071c86e464ce",
+      "2": "4dcfcbc1bc236f3929a22ae0a78bd7ad0156a6832f2773a49069faa0f9d84530",
+      "3": "efe057a4399b5b774651100bc2120ad4d48ea5ea94b500bd91ddf035aab91c31",
+      "9": "8aa92b1cb3e3f191900d27691047073dc862b6cb8c86c8df64638d221f66ba54",
+      "10": "65c559897dde1f16c3fe07ff2ea88ef0977c60ec82623ea12be795e218084113",
+      "29": "b2add3d4a7a403ad2d1f90a8c52433926d24809111c832221dbee70c5ac7eec5",
+      "65": "7bf161297ed0b70dbc30371cc7e69f988035065b2ed2a30c771fc64db293f785",
+      "66": "1dcac0ef770b96f0bc91fa28a95152a353ffc5a2ce3705c0c2d5857d5412bf4c",
+      "67": "9bb9b686c70e66886f387b1ab4f480dc4bc6e314ee094207171436ddb51a413d",
+      "68": "7cf44413a51961da2744ccb65cedd879b754f3dff91132c9aab9ba049b3aa395",
+      "69": "4733d29b376bfffb1af2e59be2ddffd050421305dcec2b8b1b9cb848fd0104ed",
+      "70": "d2a6410a163d92b6b566f35803c74dbcc190ffe55abd2e30809a8e0c4ade13b3",
+      "71": "ff39d929d06edc04b5d2f78e8dbd68bef7cb86412d1ec878242c99b71ed6f937",
+      "72": "35c7e905a231db1309c7ec9a2688b2564ed6190efa64af65e247a57119e62d50",
+      "73": "ef3266af46a15be1ef4f7a62d1e9cbe273dd58da4449c8e10acccfc5649f46cd",
+      "74": "149e9d74ae3fe67dff694c6f15306af88dcb3c9837ea631cbb1fa5503667b245",
+      "75": "0587c963ab77f491e6dc1890e58d344f7e71985820d84c9decc69c777fec8a3d",
+      "270": "6224da5f09373e26da201e3a85823c2e9862594000b157f884f369f89191913f",
+      "271": "680d4254f65f40acb02805e213855493f362ecdb1862a001a4750c3badef3949",
+      "272": "2f12be961a562628ad76ff4f604fd63b7cd212f28a5015ff4422dba14dbce8a4",
+      "276": "c8822881645e67e11681792e8377b5b4015250acd4d625575cfa84ceec8f3295",
+      "277": "1e2e82dab048ef4b993f99baaff34525f4ac3f3d9f4fca759273ea3eddfe3ee6",
+      "312": "5abc72c990bd98ac0a69dd039045b26085f2612b58b347a8591553fc316d5b42",
+      "313": "8c05fac83a5bdc686bec36aa4254ebd3c734a5fca31db7261f1448b502c0988b"
     }
   },
   "credential_marker_scan_passed": true,
   "limitations": [
-    "The complete380-page PDF was not visually reinspected; all new chapter pages and selected surrounding pages were inspected.",
-    "Historical suites and Lean were not replayed. No nonbase full actual trajectory was materialized.",
-    "Build logs, rendered pages, and this one-round audit are local intermediates; the record binds their checks and hashes.",
-    "The source cofactor upper bound or contrary arithmetic coverage estimate remains unproved, as does the unrestricted central-band exclusion."
+    "The complete394-page PDF was not visually reinspected; all new chapter pages and selected surrounding pages were inspected.",
+    "Historical suites and Lean were not replayed. Nonbase controls use finite modular prefixes, not full trajectories.",
+    "Build logs, final renders and this one-round audit are local intermediates; the validation record binds their hashes.",
+    "The uniform full-cut upper bound m/60 and the adjacent-cofactor source coverage premise remain unproved."
   ]
 }

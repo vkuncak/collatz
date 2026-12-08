@@ -1,0 +1,83 @@
+\subsection{Transport to the cut and the numerical gap}
+\label{uppernew:transport}
+
+Write $\mathcal E=e_{q+1}-e_{p+1}$ and
+$\beta=36341/50000$. If the actual trajectory is guarded through $q$
+and $e_{p+h+1}-e_{p+1}\le Q$ for $0\le h<d$, then
+\begin{equation}
+ \mathcal E\le Q+\frac\beta3(d-h)+\frac15.
+ \label{uppernew:prefix-transport}
+\end{equation}
+Indeed, every remaining guarded increment is at most $f_i/3$;
+apply the rotation upper bound to the consecutive interval of length
+$d-h$. If $h=d$, the bound is simply $\mathcal E\le Q$.
+Using the source window $H$ and its bound $\varepsilon(L,H)$ gives
+\begin{equation}
+ \mathcal E\le\varepsilon(L,H)
+ +\frac{36341}{150000}(d-H)+\frac15.
+ \label{uppernew:whole-cut}
+\end{equation}
+This is a source-dependent upper estimate under guards through the cut.
+It does not assume that the actual future reaches the critical total or
+central band. Since $H=o(m)$, its leading coefficient is
+$\beta/4=0.181705$.
+
+\begin{proposition}[Upper bound using the full central endpoint]
+\label{uppernew:band-upper}
+Suppose, additionally, that the full actual completion satisfies every
+hypothesis of the retained critical central-band contract. Put
+$F=\sum_{p<i<n}f_i$ and
+$R_{\rm rem}=\sum_{q<i<n}\Gamma_i^{-1}$. Then
+\begin{align}
+ \mathcal E&\le\frac{2F}{9}-\frac{124}{9}
+ +\frac1{3\Gamma}+\frac2{9\Gamma_p}-\frac{R_{\rm rem}}3,
+ \label{uppernew:band-exact}\\
+ \mathcal E&<\frac{36341}{225000}(m-1)-\frac{7183}{540}.
+ \label{uppernew:band-rational}
+\end{align}
+The same algebra holds for formal real completions in the band; it
+does not independently extract the complete source congruence.
+\end{proposition}
+\begin{proof}
+The normalized-state identity gives
+$Y-\Lambda x=\Gamma(e_n-e_p)$. Expanding the original upper band
+edge yields
+\[
+ \frac{B_+}{\Gamma}=\frac{2F}{9}-\frac{124}{9}
+ +\frac1{3\Gamma}+\frac5{9\Gamma_p}.
+\]
+Subtract the exact decomposition
+$e_n-e_p=1/(3\Gamma_p)+\mathcal E+R_{\rm rem}/3$ to obtain
+\eqref{uppernew:band-exact}. The retained inequalities
+$\Gamma>1$, $\Gamma_p>24$, and $R_{\rm rem}>0$ give
+$\mathcal E<2F/9-1451/108$. There are $m-1$ terms in $F$,
+so $F\le\beta(m-1)+3/5$ gives
+\eqref{uppernew:band-rational}.
+\end{proof}
+
+For a full actual survivor one may take the minimum of
+\eqref{uppernew:whole-cut} and \eqref{uppernew:band-rational}.
+The endpoint estimate has leading coefficient $2\beta/9=0.16151555\ldots$.
+It must not be applied to a mere loss-failure prefix, whose actual
+future total and endpoint need not satisfy the band contract.
+
+\begin{center}
+\begin{tabular}{@{}p{0.66\linewidth}r@{}}
+\toprule
+Bound or target & Leading coefficient of $m$\\
+\midrule
+Source-window estimate propagated to the cut & $0.181705$\\
+Full central-band upper estimate & $0.16151555\ldots$\\
+Necessary loss-failure lower bound & $0.01927944\ldots$\\
+Sufficient upper target $\mathcal E\le m/60$ & $0.01666666\ldots$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The new actual upper bounds have not closed this gap. Exponential
+smallness on an initial $o(m)$ positions is not an estimate on the
+whole exposed window. The earlier strict contradiction remains exact:
+the target $\mathcal E\le m/60$ conflicts with the necessary lower
+bound for $m\ge2593$, since
+$4703\cdot2593-12194703=176>0$.
+\source{research_directions/source-carry-upper-bound-2026-12-08/TRANSFER_AND_GAP.md}

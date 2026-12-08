@@ -1,0 +1,74 @@
+\section{Upper bounds for actual source carry}
+\label{uppernew:section}
+
+This continuation works on the upper estimate requested by the carry
+criterion. It proves an exponentially small cumulative carry on the
+actual growing initial window, and a separate small budget through an
+adaptive stopping time. Both results retain the prescribed source and
+need no later target guard. Their lengths do not cover the full
+exposed interval. The propagated upper bound and the stronger bound
+available under the full endpoint hypothesis remain too large for
+the desired contradiction.
+
+A different argument applies the inherited unit-equation theorem to
+adjacent source cofactors. It supplies an explicit sufficient upper
+certificate, with the required cofactor coverage left as a hypothesis.
+Thus the new actual initial estimates, the finite precision certificate,
+and the conditional full-window bound have different scopes. The
+uniform estimate $e_{q+1}-e_{p+1}\le m/60$ remains open.
+
+\subsection{Contract and scope}
+\label{uppernew:contract}
+
+Retain Section~\ref{occnew:contract} in full: $r=4+2^{54}j$,
+$j\ge0$, $L=2\cdot3^r+1$, original target $N=2^L-1$, source
+$z=(3^{L+2}+13)/128$, its sixteen certified valuations with
+$S_p=51$ at $p=16$, horizon $n=\lfloor17L/8\rfloor$, $m=n-p$,
+cut $q=p+d$ with $d=\lfloor3m/4\rfloor$, and the same coefficient
+barriers. The shortcut clock starts at $2z$, with checkpoint $i$
+at time $1+S_i$. The cofactor remains
+\[
+ C_0=13,\qquad C_{i+1}=3C_i+2^{S_i+7},\qquad
+ e_i=\frac{2^LC_i}{3^{L+i+2}},\qquad
+ e_{i+1}-e_i=\frac1{3\Gamma_i}.
+\]
+Complete actualness still requires
+$v_2(3^{L+i+2}+C_i)=S_i+7$; cofactor integrality alone does not
+imply it. A carry contribution at visit $i$ uses the increment ending
+at index $i+1$, without thereby establishing that next guard.
+
+An upper bound through $q$ assumes only the guards stated for that
+bound. The critical total, endpoint arithmetic, feasibility, and
+no-suffix central band are additional hypotheses when invoking the
+full endpoint, or concluding its exclusion. A feasible loss-failure
+prefix does not assert its actual future total or endpoint.
+\source{research_directions/source-carry-upper-bound-2026-12-08/PROVENANCE.md}
+
+\input{sections/source_upper_dynamics}
+\input{sections/source_upper_precision}
+\input{sections/source_upper_transfer}
+\input{sections/source_upper_arithmetic}
+
+\subsection{The next upper-bound obligation}
+\label{uppernew:next}
+
+The initial source budget is now controlled by a proved total-carry
+upper bound. The remaining task is to control the later actual carry
+with its growing source congruence. Restarting the initial argument at
+a new checkpoint would require a bound on the coefficient at that
+checkpoint; resetting that coefficient would change the original
+target and is not justified.
+
+Exact modular decoding can certify a longer prefix, but its elementary
+remaining-tail price is explicit and presently too large. The
+adjacent-cofactor criterion provides another sufficient inequality,
+without establishing that enough actual shallow edges have the stated
+two-cofactor coverage. Neither the source formula nor the cofactor's
+additive recurrence supplies a low multiplicative rank.
+
+These conclusions are ordinary proofs with separate finite controls
+and internal assistant reviews. They do not establish the uniform
+$m/60$ target, an unrestricted central-band exclusion, or a new actual
+nonbase descent. Other bands, lower totals, residual parameters,
+coefficient crossing, and universal coverage remain separate obligations.
+\source{research_directions/source-carry-upper-bound-2026-12-08/README.md}

@@ -1,0 +1,206 @@
+\subsection{An actual upper bound at a source-precision stopping time}
+\label{precisionnew:section}
+
+The initial source window can be extended adaptively: retain every actual
+odd checkpoint until its cumulative valuation first exceeds the fixed
+initial barrier $U_p$. The normalized carry through that entire prefix
+has an exponentially small upper bound, even if the prefix is longer
+than the previously certified window. This result assumes no later
+target guard and does not yet control the remaining part of the cut.
+
+Retain the prescribed source, $p=16$, $t=S_p=51$, and the original
+target and horizon. Put
+\[
+ \Delta=U_p-t,\qquad
+ \theta_p=\{(L+p+2)\kappa\},\qquad f_p=2^{-\theta_p},
+ \qquad \Gamma_p=2^{\Delta+\theta_p}.
+\]
+The carry identity is $e_{i+1}-e_i=1/(3\Gamma_i)$.
+
+\begin{theorem}[A cumulative valuation budget bounds carry]
+\label{precisionnew:budget}
+Let $B$ be a nonnegative integer. Suppose $\ell\ge1$ further positive
+valuations after $P$ have cumulative totals
+$w_h=S_{p+h}-t$ and $w_\ell\le B$. Then
+\begin{equation}
+ e_{p+\ell+1}-e_{p+1}
+ \le\frac{2^{B-\ell+1}}{3\Gamma_p}
+       \left(1-(2/3)^\ell\right).
+ \label{precisionnew:budget-bound}
+\end{equation}
+The bound is attained among words with this length and budget by
+$(B-\ell+1,1,\ldots,1)$. An empty word contributes zero.
+\end{theorem}
+
+\begin{proof}
+The remaining $\ell-h$ valuations are positive, so
+$w_h\le B-\ell+h$. Therefore
+\[
+ e_{p+\ell+1}-e_{p+1}
+ =\frac1{\Gamma_p}\sum_{h=1}^{\ell}\frac{2^{w_h}}{3^{h+1}}
+ \le\frac{2^{B-\ell}}{3\Gamma_p}
+       \sum_{h=1}^{\ell}(2/3)^h.
+\]
+The geometric sum gives \eqref{precisionnew:budget-bound}. The displayed
+extremal word attains every cumulative upper bound simultaneously.
+This does not assert that it is the word of a specified parameter.
+\end{proof}
+
+Define the actual stopping index and number of completed new valuations
+by
+\begin{equation}
+ \tau=\min\{i>p:S_i>U_p\},\qquad \ell=\tau-p-1.
+ \label{precisionnew:stop}
+\end{equation}
+Positivity gives $0\le\ell\le\Delta$ and ensures this stop exists.
+
+\begin{theorem}[Actual stopped carry]
+\label{precisionnew:stopped}
+All original-target guards hold through checkpoint $\tau-1$, and
+$\tau<q$. Without a guard or a specified valuation at $\tau$,
+\begin{equation}
+ 0\le e_\tau-e_{p+1}
+ \le\frac{f_p2^{1-\ell}}3\left(1-(2/3)^\ell\right)
+ \le f_p/9<1/9.
+ \label{precisionnew:stopped-bound}
+\end{equation}
+If $H=H_r^{\rm early}$ is the inherited source window, then
+$\ell\ge H$ and
+\begin{equation}
+ e_\tau-e_{p+1}<2^{-H}\le2^{-J_r},\qquad
+ J_r=\left\lfloor
+ \frac{\lfloor84r/53\rfloor-6}
+ {\operatorname{bitlength}(6\cdot10^{16}(r+1))}
+ \right\rfloor.
+ \label{precisionnew:source-stopped}
+\end{equation}
+At the first nonbase parameter, $J_r=259555656054285$.
+\end{theorem}
+
+\begin{proof}
+For $1\le h\le\ell$, $S_{p+h}\le U_p$, so
+\[
+ \Gamma_{p+h}
+ =\Gamma_p3^h2^{-(S_{p+h}-t)}
+ \ge2^{\theta_p}3^h>3^h.
+\]
+The positive normalized-state identity gives $y_{p+h}>N$; the
+coefficient barriers and intermediate shortcut guards follow. Apply
+Theorem~\ref{precisionnew:budget} with $B=\Delta$ to obtain the first
+upper bound. For integer $\ell\ge1$, the ratio of successive values of
+$2^{1-\ell}(1-(2/3)^\ell)$ is
+\[
+ \frac12\frac{1-(2/3)^{\ell+1}}{1-(2/3)^\ell}\le5/6.
+\]
+Its maximum is $1/3$ at $\ell=1$, proving the $f_p/9$ bound.
+The empty case is zero. Also $\Delta<3L/5-146/5$ and
+$d\ge51L/32-27/2$, so $\tau-p\le\Delta+1<d$.
+
+The actual induction behind the inherited source-window theorem gives
+$S_{p+h}+3<A_r=3^r+21$ for $h\le H$. Consequently
+$S_{p+h}<L/2+35/2<U_p$, using $\kappa>3/2$ for the latter inequality.
+Thus $\ell\ge H$. In \eqref{precisionnew:stopped-bound}, the nonempty
+case is strictly smaller than $(2/3)2^{-\ell}\le2^{-H}$.
+The empty case is immediate. The stronger integer window certificate
+$J_r\le H$ uses $3^{53}>2^{84}$ and the bit length of
+$6\cdot10^{16}(r+1)$; its exact first-nonbase value gives the last claim.
+\end{proof}
+
+The endpoint indexing is deliberate. The contribution at checkpoint
+$\tau-1$ is $e_\tau-e_{\tau-1}$ and uses $S_{\tau-1}$.
+The next valuation, and hence $S_\tau$, can remain unknown while
+$e_\tau$ is already determined by the cofactor recurrence.
+
+\subsection{A finite source residue gives an exact carry certificate}
+\label{precisionnew:decoder-section}
+
+For an arbitrary nonnegative integer budget $B$, the residue
+$z\bmod2^{t+B+1}$ supplies $x=y_p\bmod2^{B+1}$ through the known
+affine prefix. Decode with completed total $w$, current odd state
+residue $v\bmod2^b$, and $b=B+1-w$. Initially $w=0$.
+If $3v+1$ is nonzero modulo $2^b$, its valuation $a<b$ is exact;
+append it, divide by $2^a$, and retain the quotient modulo $2^{b-a}$.
+If the numerator residue is zero, stop: the next valuation is at least
+$b=B+1-w$, so its total would exceed the budget.
+
+\begin{proposition}[Exact precision decoder]
+\label{precisionnew:decoder}
+The algorithm returns exactly the complete actual valuations whose
+additional cumulative total is at most $B$, after at most $B$ successful
+steps. It retains terminal oddness and determines the rational
+\[
+ A_\ell=\sum_{h=1}^{\ell}2^{w_h}/3^{h+1},\qquad
+ e_{p+\ell+1}-e_{p+1}=A_\ell/\Gamma_p.
+\]
+At $B=\Delta$ it determines $\tau$ and the carry in
+\eqref{precisionnew:stopped-bound}, using $z\bmod2^{U_p+1}$.
+It need not determine the next valuation.
+\end{proposition}
+
+\begin{proof}
+The actual odd state remains congruent to $v$ modulo $2^b$.
+A nonzero numerator residue fixes its valuation below $b$, and division
+gives exactly the smaller residue modulus with an odd quotient.
+A zero residue gives precisely the stated lower bound on the next
+valuation. Every successful step increases $w$; at $w=B$ the one-bit
+odd residue stops. Summing the known carry increments gives $A_\ell$.
+\end{proof}
+
+The extra terminal bit cannot be dropped: odd states 1 and 5 agree
+modulo four, but their next valuations are two and four. At budget two,
+one completes a valuation and the other does not.
+
+For source precision $k\ge1$, the prescribed residue is computed by
+\[
+ u=3^r\bmod2^{k+4},\qquad v=(2u+3)\bmod2^{k+5},\qquad
+ z\bmod2^k=\bigl((3^v+13)\bmod2^{k+7}\bigr)/128.
+\]
+This follows from the order of three modulo $2^{k+7}$ and
+$L+2=2\cdot3^r+3$. It avoids constructing $z$ or $L$.
+It does not make a precision proportional to the astronomical $L$
+practical.
+
+The source isometry makes the stopping words at budget $B$ a bijection
+with $j\bmod2^B$. The words are precisely the positive compositions
+of total at most $B$, including the empty word: the stopping condition
+fixes the terminal residue $-3^{-1}\bmod2^{B+1-w}$, and the affine
+inverse fixes the initial odd residue. Thus there are $2^B$ records,
+with $\binom B\ell$ having $\ell$ parts. For an ordinary range
+$0\le j\le J$, a record of inverse residue $j_B$ survives in exactly
+\[
+ \max\{0,\,1+\lfloor(J-j_B)/2^B\rfloor\}
+\]
+parameters. Once $2^B>J$, this is the exact test $j_B\le J$.
+These fixed-period counts do not bound the one record of a specified
+small parameter or justify an entropy estimate at the moving budget
+$\Delta(j)$.
+
+If the actual trajectory remains guarded through $q$, retain the first
+$u=\min(\ell,d)$ decoded visits. When $u=d$, the carry is exact.
+For $u<d$, the frozen rotation estimate gives
+\begin{equation}
+ e_{q+1}-e_{p+1}
+ \le A_u/\Gamma_p+\frac{\beta(d-u)+3/5}{3},
+ \qquad \beta=36341/50000.
+ \label{precisionnew:full-certificate}
+\end{equation}
+Indeed every remaining guarded reciprocal coefficient is at most its
+phase weight, and there is one remaining interval. If this bound is at
+most $m/60$, the inherited transfer excludes the retained critical
+central band for $m\ge2593$, with its full feasibility and endpoint
+conditions. Guards alone suffice for the upper bound itself.
+
+Nonnegativity of the known carry makes the following necessary for this
+particular phase-uniform certificate to pass:
+\[
+ B\ge u\ge d-\left\lfloor
+       \frac{2500m-30000}{36341}\right\rfloor.
+\]
+The required relative precision therefore has leading coefficient
+$3/4-2500/36341=99023/145364=0.681207\ldots$ times $m$.
+This limits the displayed tail estimate, not every possible proof
+method. The stopped-prefix bound is actual and uniform; an upper bound
+strong enough on the remaining part of the cut is still missing.
+
+\source{research_directions/source-carry-upper-bound-2026-12-08/precision/PRECISION_STOPPED_CARRY.md}
+\source{research_directions/source-carry-upper-bound-2026-12-08/precision/validation.json}

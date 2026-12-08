@@ -13,10 +13,11 @@ source-bit checkpoint at **d47c63095e608ea2668aef52ec867f17a90574c1**.
 **6146085ec1b70d95f1de7d68700fbf9e4b517b67**, was based directly on that
 head and adds the general-cutoff carry theorem and the 443-page report.
 The consecutive-cofactor [PR #38](https://github.com/vkuncak/collatz/pull/38)
-is published and verified at **0e3e9c06777035cccd206d6218cc34d20705dec0**.
+is merged; its published head **0e3e9c06777035cccd206d6218cc34d20705dec0**
+was verified in fetched main.
 It is based on that exact PR #37 head and targets main, whose ancestry
 was verified after the parent merge. The next precision checkpoint is
-based on the verified PR #38 head.
+based on the verified PR #38 head and now targets main after its merge.
 
 The [precision-constrained component](research_directions/precision-constrained-lattice-2026-12-08/README.md)
 now proves that four suitably weighted endpoint rows generate every
@@ -26,7 +27,9 @@ bound is sharp, and the ordinary short-vector construction has explicit
 parity and precision effects. A direct arithmetic certificate and an
 early-anchor count make the remaining actual-source selection task exact.
 Heavy charge has still not been shown to force a sufficiently small pair.
-These new sources are reviewed; their report integration follows.
+These sources are frozen and remotely verified at
+**7a4acf164a739e90bd93ccad589becfc690bde44** and integrated into the
+current **461-page report**, Section 13, pp. 131–137.
 
 The [consecutive-cofactor component](research_directions/source-cofactor-relations-2026-12-08/README.md)
 adds an exact normalized-height dichotomy, a guarded-window theorem
@@ -36,7 +39,7 @@ guaranteed dyadic precision, including the exact-zero exception. Heavy
 charge has not been shown to force such a certificate, so the source
 weight bound remains open. Its mathematics is frozen at
 **cba54f8743c93f79a779454a1b716afacc4784ce** and integrated into the
-**454-page report**, Section 12, pp. 123–131.
+preceding **454-page report**, Section 12, pp. 123–131.
 
 - **The first block contributes a linear variation credit.** For the same
   depth-seven charged class, the sufficient source budget is now
@@ -67,8 +70,8 @@ exclusion and universal Collatz coverage are not proved.
 **Main is the canonical home of merged work.** The user's latest request
 is for stacked checkpoints: publish a coherent PR, then continue immediately
 on a new branch based on its verified head, with the next PR targeting its
-parent. PRs #36 and #37 are merged; PR #38 follows them against main,
-and the precision checkpoint follows its exact published head.
+parent. PRs #36, #37 and #38 are merged; the precision checkpoint
+follows the exact published PR #38 head and now targets main.
 Parallel directions use separate owned directories on the current branch.
 The [branch registry](research_directions/BRANCHES.md) records exact bases,
 heads, dependencies and ownership. Merging or force-pushing requires the

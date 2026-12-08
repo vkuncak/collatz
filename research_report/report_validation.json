@@ -1,38 +1,41 @@
 {
-  "schema_version": 26,
+  "schema_version": 27,
   "status": "passed",
-  "validated_at_utc": "2026-12-08T20:48:21.289903+00:00",
-  "validated_at_client": "2026-12-08T21:48:21.289903+01:00",
+  "validated_at_utc": "2026-12-08T21:18:32.815224+00:00",
+  "validated_at_client": "2026-12-08T22:18:32.815224+01:00",
   "client_review_date": "2026-12-08",
-  "branch": "research/source-cofactor-relations-2026-12-08",
+  "branch": "research/precision-constrained-lattice-2026-12-08",
   "stack": {
-    "parent_pr": 37,
-    "parent_pr_head": "6146085ec1b70d95f1de7d68700fbf9e4b517b67",
-    "current_branch_base": "6146085ec1b70d95f1de7d68700fbf9e4b517b67",
-    "current_pr_base": "main",
+    "parent_pr": 38,
+    "parent_head": "0e3e9c06777035cccd206d6218cc34d20705dec0",
+    "base_branch": "main",
+    "exact_branch_base": "0e3e9c06777035cccd206d6218cc34d20705dec0",
+    "frozen_research": "7a4acf164a739e90bd93ccad589becfc690bde44",
+    "intended_merge_order": "Follows merged PR #38; current checkpoint targets main without a rebase or force-push.",
     "parent_pr_merged": true,
-    "verified_main_after_parent_merge": "ebc9cb657b21de748d897668aab8474439e40fef",
+    "parent_merge_commit": "163ca39ed37721aad70c659bae9bd001df300347",
+    "fetched_main": "163ca39ed37721aad70c659bae9bd001df300347",
     "parent_head_ancestry_in_main_verified": true
   },
-  "prior_report_integration": "6146085ec1b70d95f1de7d68700fbf9e4b517b67",
-  "research_snapshot": "cba54f8743c93f79a779454a1b716afacc4784ce",
-  "revision_scope": "Consecutive cofactor transport, exact precision, reduced-height dichotomy, scoped elimination, bounded odd gcd and a sufficient small-combination certificate; prior proofs preserved.",
+  "prior_report_integration": "0e3e9c06777035cccd206d6218cc34d20705dec0",
+  "research_snapshot": "7a4acf164a739e90bd93ccad589becfc690bde44",
+  "revision_scope": "Exact four-row precision lattice, odd-factor height equivalence, sharp unrestricted odd norm, source-cut nonvanishing, capped direct pair certificate and fixed-divisor disposition; prior proofs preserved.",
   "previous_edition": {
-    "commit": "6146085ec1b70d95f1de7d68700fbf9e4b517b67",
-    "pages": 443,
-    "pdf_sha256": "24266189d2af9424b7f100baa9e8590b63f977a80fb435b85873ab371e1f5036",
+    "commit": "0e3e9c06777035cccd206d6218cc34d20705dec0",
+    "pages": 454,
+    "pdf_sha256": "be9373420442cca67045ded0d503aa054dd69e19e47f470ff241d1215c74b28c",
     "archived_records": {
       "README.md": {
-        "path": "research_report/history/README-2026-12-08-source-cutoff.md",
-        "sha256": "335b85948bd6d211badaa631ec348b0d883649beee953d3dab2783cb635f0e7d"
+        "path": "research_report/history/README-2026-12-08-source-cofactor.md",
+        "sha256": "8e237ed7b64a601bfc14935bbb08cb0aa4626b3c2ad266fa72ec25b05bf938fd"
       },
       "source_manifest.json": {
-        "path": "research_report/history/source_manifest-2026-12-08-source-cutoff.json",
-        "sha256": "955418bdfbeee6915027161774bfebc7d1d7de021a973453f17c04b0dd66b158"
+        "path": "research_report/history/source_manifest-2026-12-08-source-cofactor.json",
+        "sha256": "ff17f4bf4b04cac451731db878f0434690771eac4752ee8978d170ef620639be"
       },
       "report_validation.json": {
-        "path": "research_report/history/report_validation-2026-12-08-source-cutoff.json",
-        "sha256": "c7ed2d6ea9b130d24348ca63ec717b1498d2c4546ca2935d0a15232b0ca7363a"
+        "path": "research_report/history/report_validation-2026-12-08-source-cofactor.json",
+        "sha256": "7dcf1d70cadfdb3a1ea1f5fb0826fb4ce5ac7d9105a9b02fe903ac32929cbcb5"
       }
     },
     "archived_records_byte_identical": true
@@ -45,30 +48,19 @@
     "exit_code": 0,
     "compiler": "Tectonic 0.17.0",
     "pdf": "research_report/collatz_ordinal_report.pdf",
-    "pages": 454,
-    "pdf_bytes": 3308770,
-    "pdf_sha256": "be9373420442cca67045ded0d503aa054dd69e19e47f470ff241d1215c74b28c",
+    "pages": 461,
+    "pdf_bytes": 3343507,
+    "pdf_sha256": "9c6d2e8b192f5fe74b31a575b1683da5db8a58e029bfa8ecec29aff799694c8a",
     "log_warnings": [
       "Underfull \\hbox (badness 2351) in paragraph at lines 154--159",
       "Underfull \\hbox (badness 1028) in paragraph at lines 198--204"
     ],
-    "warning_review": [
-      {
-        "page": 32,
-        "warning": "Underfull \\hbox (badness 2351) in paragraph at lines 154--159",
-        "result": "Inherited underfull paragraph directly viewed and readable inside margins."
-      },
-      {
-        "page": 74,
-        "warning": "Underfull \\hbox (badness 1028) in paragraph at lines 198--204",
-        "result": "Inherited underfull paragraph directly viewed and readable inside margins."
-      }
-    ],
+    "warning_review": "Two inherited underfull paragraphs, badness 2351 and 1028; their final pages are included in direct visual review. No overfull box or unresolved reference remains.",
     "undefined_references": false,
     "overfull_boxes": false,
     "compiled_sources_sha256": {
-      "research_report/main.tex": "e50af087d1e0517bae50e06c6909ff2ad8f1f1fab9e450fb4ef02bf1fc546131",
-      "research_report/sections/introduction.tex": "81dbf192f0efabca9caec8647692c6dfc06c675d3334b57558563b97eeeb66c9",
+      "research_report/main.tex": "25b480e3f416ba46a54e37bacc84c10808370fec8cf468bc83bae8fbc7e93c1b",
+      "research_report/sections/introduction.tex": "ca5128f01c167b6ea20be9a66532c56c9bc74ac32f7bcfdd0c48bddb8542a3be",
       "research_report/sections/growing_switch_exclusion.tex": "4b23a67df0833b97e3ae7fc0d1b92a9170c4592435f593a27d5bee42b0234ac9",
       "research_report/sections/interrupted_envelopes.tex": "2cb031df5357f72825a778188332522dc4cda92b6187ad2721358c23919a3ab3",
       "research_report/sections/source_cover_progress.tex": "e6493fa9e64334668207cfe567adc30785b8aaedac2d740e035212197388631f",
@@ -110,6 +102,10 @@
       "research_report/sections/cofactor_elimination.tex": "3371dcc51359d89da3893b3129ab434891be2d80d8d384c04744090d965a488f",
       "research_report/sections/cofactor_odd_gcd.tex": "26a531eae0e9ec1c341f67a744cfe712552686fb627224cc5ee58485f50683cb",
       "research_report/sections/cofactor_certificate.tex": "1643e9f31f79bedd79663d805b3c7b02371feabb9be8269da39cfb362f78e56b",
+      "research_report/sections/precision_progress.tex": "0453881ec1d9edecfad270b83b62fbd2cb8a279ef6578334280d6fe76e85f713",
+      "research_report/sections/precision_lattice.tex": "58be6608274fe706874696d7f9205b796b4fba70536a0d03cf746303f0eb6d99",
+      "research_report/sections/precision_geometry.tex": "4f4b6f5a3ee17c805c045aab45f1db9a04ce2a652e8f1bb04918d9f130a86cb7",
+      "research_report/sections/precision_selection.tex": "6d2eb36e0f58da3f966a7212b656961b77900e594a237c4de2cab0dc7eb278dd",
       "research_report/sections/background_dyadic.tex": "c3e511af04033e7b14df98dd403d806f5872c643f2bf017c8dbf627f1721d121",
       "research_report/sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
       "research_report/sections/background_termination.tex": "f88dc19796b1136564d5069c8d4ca70a1a74ba1f09ea357867c4247cbe4993a2",
@@ -169,7 +165,7 @@
       "research_report/sections/paper173_compression_target.tex": "fc31e45c4462d674e1b91fbe1187c530e0c2084adc6e2677f72aaed00329dc56",
       "research_report/sections/subsequent_plan.tex": "fbd73aeac2ae49ddceb4d9003a4b3fc57a6e38aa302559b0f69533a85158a13f",
       "research_report/sections/source_selection_next.tex": "ad48e436f874f342f3bde3eea364c502c408857de7e3497ea21b31c39b70bcdd",
-      "research_report/sections/critical_reassessment.tex": "fb688b48b1f8c0d62b7b9c5c1b03b63537206863fa04fb848a60ed9fe690f186",
+      "research_report/sections/critical_reassessment.tex": "f72f7159413782bd816aba78d91f733bd89d8c5e87dd98be406223debe454cf4",
       "research_report/sections/families_parsers.tex": "14686d15f6e0e67c2f8e4dc8e6d2d3810c5f63f4b3f495a99199086ef536b5e5",
       "research_report/sections/density.tex": "57752a35cb8b5a1d9b7c02785114ee57088e43f8bbd7271107735b99646efeef",
       "research_report/sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
@@ -178,7 +174,7 @@
       "research_report/sections/rewriting_barriers.tex": "6860cbefaf1f9b51c6d9c683443d4fb5f804bf502d38a2904f2d89736999d4db",
       "research_report/sections/rational_rank_obstruction.tex": "c02ecfbc90fd892e9fc8743b9634fe2d3806d01c6a992f1737cd19cd99d201f0",
       "research_report/sections/search_evidence.tex": "4ec13979b785a050ffaa0f0b032f5c93e36ecd9fac95a7ff80840065aa1bd747",
-      "research_report/sections/evidence.tex": "cea21611859c874e3cab312ccd78511b9bc1e06948cfb815e60e3799c3ec4494",
+      "research_report/sections/evidence.tex": "b050bc08599f725e13816823c9ed9112a787967501cd30d3e586803a099f929e",
       "research_report/sections/arithmetic_supplement.tex": "ed27fdd66cda40194bec18c606347c37748a3ce108371b10a3aee32bcf7e566b",
       "research_report/sections/approximation_audit.tex": "8582ff468f412428fc5ba49d1074af12d438e6a7835ead320c7654a4c448a602",
       "research_report/sections/paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
@@ -210,145 +206,141 @@
       "research_report/references.bib": "46c09ea5bf7dba6905271a4a6f6b6f408124d11b8b3880341e1171a171b8dfd2"
     },
     "logs": {
-      "source-cofactor-build.log": "1e3942f5cc56ed79509f73b5bcb2821e303f00ead85c2c4f20263b8557f89d6b",
-      "main.log": "e2bbf3fca6247883a7a26cbd8e0ef6b73937bf15ef9897f87f9cc5265040203d",
+      "precision-build.log": "48bf045e0602e2510f70e560c386e06dedf66f10ab3fe41e971c16b202f11f0e",
+      "main.log": "0ee44f6930efbd629ea669b2beb7527e0e25a46e44452d63517fd46405f665b2",
       "main.blg": "f7f776f61e365e48ef4e36e855330a84656940380f2bed652c3c9060f7936d1a",
-      "main.aux": "982f34bf3018dee96d8246d06c34775c3cdbcc302f62fcc0c9d5af8912fc365f"
+      "main.aux": "0ab943fc66bdbd6c84692e5eb7721025494abd8bc5ba9ab668edeebacce3bf39"
     },
     "section_and_theorem_locations": {
-      "intro:cofactor": {
+      "intro:precision": {
         "number": "1.1",
         "page": 10
       },
-      "cofactornew:section": {
-        "number": "12",
-        "page": 123
-      },
-      "shiftpotential:section": {
-        "number": "12.1",
-        "page": 123
-      },
-      "shiftpotential:precision": {
-        "number": "12.1",
-        "page": 124
-      },
-      "shiftpotential:neutralrun": {
-        "number": "12.2",
-        "page": 124
-      },
-      "shiftpotential:heightsection": {
-        "number": "12.2",
-        "page": 125
-      },
-      "shiftpotential:height": {
-        "number": "12.3",
-        "page": 125
-      },
-      "shiftpotential:limitation": {
-        "number": "12.3",
-        "page": 125
-      },
-      "sourceelimination:section": {
-        "number": "12.4",
-        "page": 126
-      },
-      "sourceelimination:linear": {
-        "number": "12.4",
-        "page": 127
-      },
-      "sourceelimination:lattice": {
-        "number": "12.5",
-        "page": 127
-      },
-      "boundedoddgcd:section": {
-        "number": "12.5",
-        "page": 128
-      },
-      "sourcecombination:section": {
-        "number": "12.6",
-        "page": 129
-      },
-      "sourcecombination:nonzero": {
-        "number": "12.6",
-        "page": 130
-      },
-      "sourcecombination:certificate": {
-        "number": "12.7",
-        "page": 130
-      },
-      "cofactornew:next": {
-        "number": "12.7",
+      "precisionfour:section": {
+        "number": "13",
         "page": 131
       },
-      "reassess:cofactor": {
-        "number": "46",
-        "page": 326
+      "precisionlattice:section": {
+        "number": "13.1",
+        "page": 132
       },
-      "evid:cofactor-edition": {
+      "precisionlattice:exact": {
+        "number": "13.1",
+        "page": 132
+      },
+      "precisiongeometry:section": {
+        "number": "13.2",
+        "page": 133
+      },
+      "precisiongeometry:pigeonhole": {
+        "number": "13.2",
+        "page": 133
+      },
+      "precisiongeometry:oddnorm": {
+        "number": "13.3",
+        "page": 134
+      },
+      "precisiongeometry:nonzero": {
+        "number": "13.4",
+        "page": 134
+      },
+      "precisionselection:section": {
+        "number": "13.3",
+        "page": 135
+      },
+      "precisionselection:eligible": {
+        "number": "13.5",
+        "page": 135
+      },
+      "precisionselection:target": {
+        "number": "13.4",
+        "page": 135
+      },
+      "precisionselection:directpair": {
+        "number": "13.6",
+        "page": 135
+      },
+      "precisionfour:odddivisor": {
+        "number": "13.5",
+        "page": 136
+      },
+      "precisionfour:next": {
+        "number": "13.6",
+        "page": 137
+      },
+      "reassess:precision": {
+        "number": "47",
+        "page": 332
+      },
+      "evid:precision-edition": {
         "number": "G.2",
-        "page": 369
+        "page": 375
       }
     },
     "frozen_fragment_transcriptions": {
-      "research_report/sections/cofactor_potential.tex": {
-        "frozen_source": "research_directions/source-cofactor-relations-2026-12-08/dynamics/report_fragment.tex",
-        "frozen_source_sha256": "92cf9f4eea10caab8ea8e2bb147c78c125bc736465e64c58c9f0daafbdfde8cc",
-        "report_sha256": "92cf9f4eea10caab8ea8e2bb147c78c125bc736465e64c58c9f0daafbdfde8cc",
+      "research_report/sections/precision_lattice.tex": {
+        "frozen_source": "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/report_fragment.tex",
+        "frozen_source_sha256": "acdd32f569bacf7e41ff86787287bc49ba97a0e4dfba6668ed33421b874629d1",
+        "report_sha256": "58be6608274fe706874696d7f9205b796b4fba70536a0d03cf746303f0eb6d99",
+        "byte_identical": false,
+        "presentation_and_citation_adjustments": [
+          {
+            "old": "$B\\ge1672036692832000\\,H(r+2)$.",
+            "new": "\\[\n B\\ge1672036692832000\\,H(r+2).\n\\]",
+            "reason": "Display the unchanged numerical threshold to remove a 21.35pt overfull inline formula; no mathematical content change."
+          },
+          {
+            "old": "Equivalently, $v=2^Bz-E_0u$ for an integer $z$, so this is an exact\nbounded-numerator and bounded-denominator rational approximation to\n$E_0/2^B$. For actual selected guarded endpoints at most $q$, the",
+            "new": "Equivalently, $v=2^Bz-E_0u$ for an integer $z$, so this is a rational\napproximation to $E_0/2^B$ with bounded denominator $u$ and bounded\ninteger residual $v$. For actual selected guarded endpoints at most $q$, the",
+            "reason": "Clarify that the displayed box bounds u and the residual v, not the approximant numerator z for an arbitrary representative E_0. The exact formula, theorem and proof are unchanged."
+          }
+        ]
+      },
+      "research_report/sections/precision_geometry.tex": {
+        "frozen_source": "research_directions/precision-constrained-lattice-2026-12-08/geometry/report_fragment.tex",
+        "frozen_source_sha256": "4f4b6f5a3ee17c805c045aab45f1db9a04ce2a652e8f1bb04918d9f130a86cb7",
+        "report_sha256": "4f4b6f5a3ee17c805c045aab45f1db9a04ce2a652e8f1bb04918d9f130a86cb7",
         "byte_identical": true,
         "presentation_and_citation_adjustments": []
       },
-      "research_report/sections/cofactor_elimination.tex": {
-        "frozen_source": "research_directions/source-cofactor-relations-2026-12-08/arithmetic/report_fragment.tex",
-        "frozen_source_sha256": "3371dcc51359d89da3893b3129ab434891be2d80d8d384c04744090d965a488f",
-        "report_sha256": "3371dcc51359d89da3893b3129ab434891be2d80d8d384c04744090d965a488f",
-        "byte_identical": true,
-        "presentation_and_citation_adjustments": []
-      },
-      "research_report/sections/cofactor_odd_gcd.tex": {
-        "frozen_source": "research_directions/source-cofactor-relations-2026-12-08/strategy/report_fragment.tex",
-        "frozen_source_sha256": "26a531eae0e9ec1c341f67a744cfe712552686fb627224cc5ee58485f50683cb",
-        "report_sha256": "26a531eae0e9ec1c341f67a744cfe712552686fb627224cc5ee58485f50683cb",
-        "byte_identical": true,
-        "presentation_and_citation_adjustments": []
-      },
-      "research_report/sections/cofactor_certificate.tex": {
-        "frozen_source": "research_directions/source-cofactor-relations-2026-12-08/arithmetic/small_combination_fragment.tex",
-        "frozen_source_sha256": "1643e9f31f79bedd79663d805b3c7b02371feabb9be8269da39cfb362f78e56b",
-        "report_sha256": "1643e9f31f79bedd79663d805b3c7b02371feabb9be8269da39cfb362f78e56b",
+      "research_report/sections/precision_selection.tex": {
+        "frozen_source": "research_directions/precision-constrained-lattice-2026-12-08/selection_fragment.tex",
+        "frozen_source_sha256": "6d2eb36e0f58da3f966a7212b656961b77900e594a237c4de2cab0dc7eb278dd",
+        "report_sha256": "6d2eb36e0f58da3f966a7212b656961b77900e594a237c4de2cab0dc7eb278dd",
         "byte_identical": true,
         "presentation_and_citation_adjustments": []
       }
     }
   },
   "references": {
-    "compiled_tex_files": 140,
-    "labels": 1410,
-    "references": 1313,
+    "compiled_tex_files": 144,
+    "labels": 1426,
+    "references": 1315,
     "duplicate_labels": [],
     "unresolved_references": [],
     "bibliography_entries": 64,
     "cited_bibliography_entries": 64,
     "active_markdown_local_links": {
       "AGENTS.md": 2,
-      "README.md": 24,
-      "CONTINUATION.md": 26,
+      "README.md": 25,
+      "CONTINUATION.md": 28,
       "research_directions/BRANCHES.md": 4,
-      "research_report/README.md": 21,
-      "research_report/REVIEW.md": 3,
+      "research_report/README.md": 18,
+      "research_report/REVIEW.md": 0,
       "research_report/dependency_review.md": 0,
-      "research_directions/source-cofactor-relations-2026-12-08/REVIEW.md": 4,
-      "research_directions/source-cofactor-relations-2026-12-08/NEXT_SOURCE_STEP.md": 3,
-      "research_directions/source-cofactor-relations-2026-12-08/PROVENANCE.md": 1,
-      "research_directions/source-cofactor-relations-2026-12-08/README.md": 10,
-      "research_directions/source-cofactor-relations-2026-12-08/dynamics/NORMALIZED_COFACTOR_POTENTIAL.md": 0,
-      "research_directions/source-cofactor-relations-2026-12-08/arithmetic/SMALL_COMBINATION_CERTIFICATE.md": 2,
-      "research_directions/source-cofactor-relations-2026-12-08/arithmetic/ELIMINATION_LIMITATION.md": 0,
-      "research_directions/source-cofactor-relations-2026-12-08/review/REVIEW.md": 0,
-      "research_directions/source-cofactor-relations-2026-12-08/review/STRATEGY_REVIEW.md": 0,
-      "research_directions/source-cofactor-relations-2026-12-08/review/YU_PRIMARY_CHECK.md": 0,
-      "research_directions/source-cofactor-relations-2026-12-08/strategy/BOUNDED_ODD_GCD.md": 2
+      "research_directions/precision-constrained-lattice-2026-12-08/REVIEW.md": 4,
+      "research_directions/precision-constrained-lattice-2026-12-08/NEXT_SOURCE_STEP.md": 3,
+      "research_directions/precision-constrained-lattice-2026-12-08/PROVENANCE.md": 0,
+      "research_directions/precision-constrained-lattice-2026-12-08/README.md": 8,
+      "research_directions/precision-constrained-lattice-2026-12-08/geometry/ODD_COEFFICIENT_SELECTION.md": 0,
+      "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/PRECISION_CONSTRAINED_LATTICE.md": 0,
+      "research_directions/precision-constrained-lattice-2026-12-08/review/LATTICE_REVIEW.md": 0,
+      "research_directions/precision-constrained-lattice-2026-12-08/review/SOURCE_DIVISOR_REVIEW.md": 0,
+      "research_directions/precision-constrained-lattice-2026-12-08/review/GLOBAL_REVIEW.md": 0,
+      "research_directions/precision-constrained-lattice-2026-12-08/review/GEOMETRY_REVIEW.md": 0,
+      "research_directions/precision-constrained-lattice-2026-12-08/strategy/FIXED_ODD_SOURCE_DIVISOR.md": 0
     },
-    "compiled_source_url_count": 378,
+    "compiled_source_url_count": 386,
     "every_source_url_found_in_pdf": true
   },
   "source_integrity": {
@@ -356,28 +348,28 @@
       "python",
       "research_report/check_sources.py"
     ],
-    "stdout": "Research snapshot: cba54f8743c93f79a779454a1b716afacc4784ce\nVerified 980 source hashes, including 378 cited paths.\nVerified 150 preserved archive files; resolved 5 frozen source paths through the exact relocation ledger.\nVerified 188 recorded formal artifact hashes in 11 receipts.\nRecorded audited Lean declarations: 464.\nIntegrity check only; no new Python research-test or Lean replay claim.\n",
-    "source_hashes_verified": 980,
-    "earlier_listed_source_hashes_preserved": 948,
-    "new_source_hashes": 32,
-    "cited_source_paths": 378,
+    "stdout": "Research snapshot: 7a4acf164a739e90bd93ccad589becfc690bde44\nVerified 1010 source hashes, including 386 cited paths.\nVerified 150 preserved archive files; resolved 5 frozen source paths through the exact relocation ledger.\nVerified 188 recorded formal artifact hashes in 11 receipts.\nRecorded audited Lean declarations: 464.\nIntegrity check only; no new Python research-test or Lean replay claim.\n",
+    "source_hashes_verified": 1010,
+    "earlier_listed_source_hashes_preserved": 980,
+    "new_source_hashes": 30,
+    "cited_source_paths": 386,
     "each_compared_with_committed_snapshot": true,
     "formal_artifact_hashes": 188,
     "formal_receipts": 11,
     "recorded_lean_declarations": 464,
     "new_lean_replay": false,
-    "manifest_sha256": "ff17f4bf4b04cac451731db878f0434690771eac4752ee8978d170ef620639be"
+    "manifest_sha256": "61cf28fc17fe28de38083f8c18b65f41502aa10b4f68e0f13ad9748959b51196"
   },
   "proof_preservation": {
-    "earlier_labels_preserved": 1392,
-    "earlier_statement_blocks_unchanged": 411,
-    "earlier_proof_environments_unchanged": 390,
+    "earlier_labels_preserved": 1410,
+    "earlier_statement_blocks_unchanged": 418,
+    "earlier_proof_environments_unchanged": 397,
     "environment_counts": {
       "definition": 12,
-      "theorem": 139,
-      "proof": 390,
+      "theorem": 142,
+      "proof": 397,
       "lemma": 74,
-      "proposition": 115,
+      "proposition": 119,
       "corollary": 65,
       "example": 6
     },
@@ -385,37 +377,33 @@
     "method": "Exact per-file multiset comparison of prior statement/proof environments and inclusion of every prior label."
   },
   "new_research_verification": {
-    "research_directions/source-cofactor-relations-2026-12-08": {
-      "validation_sha256": "df32bf01ef4c0c3cbbbf9b9be8bfff5b59e536814aad38d4620268b544324a47",
+    "research_directions/precision-constrained-lattice-2026-12-08": {
+      "validation_sha256": "e6deab87f77866a8a014ec5c1424c93e8a6ef5c9ba35f63b43f8489040d1d397",
       "finite_assertions": {
-        "dynamics": 15345,
-        "elimination": 10025,
-        "certificate": 5936,
-        "bounded_odd_gcd": 85149
+        "precision_lattice": 12852,
+        "odd_geometry": 2224
       },
-      "total_finite_assertions": 116455,
-      "separate_independent_review_controls": 26901,
+      "total_finite_assertions": 15076,
+      "separate_independent_review_controls": 970,
       "scope": {
         "uniform_ordinary_proofs_separate_from_finite_controls": true,
-        "exact_shifted_cofactor_transport_proved": true,
-        "first_departure_precision_and_neutral_case_proved": true,
-        "guarded_neutral_residence_bounds_proved": true,
-        "normalized_ratio_reduced_height_dichotomy_proved": true,
-        "scoped_linear_and_rational_state_elimination_proved": true,
-        "surviving_integer_combination_lattice_proved": true,
-        "bounded_nonneutral_endpoint_and_odd_divisor_proved": true,
-        "all_prefix_guarded_window_lattice_stabilization_proved": true,
-        "sufficient_small_combination_rejection_certificate_proved": true,
-        "exact_zero_case_explicitly_handled": true,
-        "fresh_primary_Yu_intro_pages_inspected": true,
-        "full_Yu_paper_proof_audited": false,
-        "new_deep_external_theorem_imported": false,
+        "precision_constrained_lattice_equality_proved": true,
+        "four_row_constructive_generation_proved": true,
+        "odd_factor_saturation_and_height_equivalence_proved": true,
+        "sharp_universal_odd_residue_norm_proved": true,
+        "pigeonhole_parity_and_source_cut_nonvanishing_proved": true,
+        "heavy_violation_has_eligible_anchors_proved": true,
+        "direct_pair_certificate_with_explicit_cap_proved": true,
+        "fixed_odd_source_divisor_and_scoped_capacity_limitation_proved": true,
+        "generic_geometry_excludes_all_source_specific_improvements": false,
+        "heavy_charge_forces_small_pair_proved": false,
         "source_weight_or_count_upper_bound_proved": false,
-        "heavy_charge_forces_small_combination_proved": false,
         "general_source_high_bit_forcing_proved": false,
         "unrestricted_endpoint_exclusion_proved": false,
         "universal_coverage_proved": false,
         "collatz_conjecture_proved": false,
+        "new_deep_external_theorem_imported": false,
+        "fresh_external_primary_source_inspection_claimed": false,
         "nonbase_full_source_materialized": false,
         "historical_suites_replayed": false,
         "parent_research_suites_replayed": false,
@@ -426,14 +414,14 @@
       }
     }
   },
-  "fresh_primary_controls_total": 116455,
-  "separate_independent_review_controls_total": 26901,
+  "fresh_primary_controls_total": 15076,
+  "separate_independent_review_controls_total": 970,
   "historical_integrity": {
     "command": [
       "python",
       "tools/check_historical.py",
       "--output",
-      "research_report/build/source-cofactor-archive-integrity.json"
+      "research_report/build/precision-archive-integrity.json"
     ],
     "receipt_sha256": "f8d444b4b2ba86e6684e0b7865fdbf02149101f2a283180d273ef3caee02c138",
     "byte_identical_to_existing_integrity_record": true,
@@ -451,12 +439,13 @@
     "report_review": "research_report/REVIEW.md",
     "dependency_review": "research_report/dependency_review.md",
     "new_deep_external_input": false,
-    "fresh_primary_Yu_intro_check": true
+    "fresh_primary_Yu_intro_check": false,
+    "inherited_primary_Yu_intro_check_preserved": true
   },
   "visual_review": {
     "all_pages_rendered": false,
-    "renderer": "Poppler pdftoppm, scale-to 1400 pixels.",
-    "pdf_sha256": "be9373420442cca67045ded0d503aa054dd69e19e47f470ff241d1215c74b28c",
+    "renderer": "PyMuPDF, direct final-PDF page renders, 1400 pixels high.",
+    "pdf_sha256": "9c6d2e8b192f5fe74b31a575b1683da5db8a58e029bfa8ecec29aff799694c8a",
     "pages_actually_viewed": [
       1,
       2,
@@ -466,27 +455,25 @@
       11,
       32,
       74,
-      122,
-      123,
-      124,
-      125,
-      126,
-      127,
-      128,
-      129,
       130,
       131,
       132,
-      326,
-      327,
-      369,
-      370
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      332,
+      333,
+      375,
+      376
     ],
-    "page_count_actually_viewed": 23,
+    "page_count_actually_viewed": 21,
     "all_new_chapter_pages_viewed": true,
     "records": [
       {
-        "reviewer": "lead",
+        "reviewer": "lead/integration",
         "pages": [
           1,
           2,
@@ -495,83 +482,123 @@
           10,
           11
         ],
+        "pdf_sha256": "9c6d2e8b192f5fe74b31a575b1683da5db8a58e029bfa8ecec29aff799694c8a",
         "method": "Direct view_image inspection of the final rendered PNGs.",
-        "pdf_sha256": "be9373420442cca67045ded0d503aa054dd69e19e47f470ff241d1215c74b28c",
-        "result": "Cover, contents and current summary are readable; no clipping or overlap; source-count and coverage gaps remain explicit."
+        "initial_direct_visual_pdf_sha256": "251420b48bf2360bb08aeb571d0976567b9e0846e40c25568b091b79ddd34723",
+        "reopened_after_final_wording": [
+          4
+        ],
+        "previously_viewed_final_pngs_confirmed_byte_identical": [
+          1,
+          2,
+          3,
+          10,
+          11
+        ],
+        "findings": "Title, contents and introductory scope readable; induction base and nonbase eligibility qualifications explicit.",
+        "remaining_defects": []
       },
       {
-        "reviewer": "charge_potential",
+        "reviewer": "dynamics reviewer",
         "pages": [
           32,
           74,
-          122,
-          123,
-          124,
-          125
-        ],
-        "method": "Direct view_image inspection of the final rendered PNGs.",
-        "pdf_sha256": "be9373420442cca67045ded0d503aa054dd69e19e47f470ff241d1215c74b28c",
-        "result": "Warning paragraphs and chapter boundary remain readable. Exact source, clock, guards, first-departure precision, neutral and heavy-carry hypotheses are legible without clipping or overlap."
-      },
-      {
-        "reviewer": "source_inverse",
-        "pages": [
-          126,
-          127,
-          128,
-          132
-        ],
-        "method": "Direct view_image inspection of the final rendered PNGs.",
-        "pdf_sha256": "be9373420442cca67045ded0d503aa054dd69e19e47f470ff241d1215c74b28c",
-        "result": "Altered-source scope, terminal oddness, formal independence, primitive coordinates, odd coefficient, guarded-window table and following chapter boundary render correctly."
-      },
-      {
-        "reviewer": "global_bridge",
-        "pages": [
-          129,
           130,
           131,
-          326,
-          327,
-          369,
-          370
+          132
         ],
+        "pdf_sha256": "9c6d2e8b192f5fe74b31a575b1683da5db8a58e029bfa8ecec29aff799694c8a",
         "method": "Direct view_image inspection of the final rendered PNGs.",
-        "pdf_sha256": "be9373420442cca67045ded0d503aa054dd69e19e47f470ff241d1215c74b28c",
-        "result": "Full-prefix gcd, later precision, coefficient-minimum guarantee, nonzero Yu step, zero case, missing implication, reassessment and evidence scopes render clearly with no clipping or overlap."
+        "initial_direct_visual_pdf_sha256": "251420b48bf2360bb08aeb571d0976567b9e0846e40c25568b091b79ddd34723",
+        "reopened_after_final_wording": [
+          131
+        ],
+        "previously_viewed_final_pngs_confirmed_byte_identical": [
+          32,
+          74,
+          130,
+          132
+        ],
+        "findings": "Inherited underfull paragraphs readable; shortened chapter title fits one line; exact lattice and both vertical-generator cases fit.",
+        "remaining_defects": []
+      },
+      {
+        "reviewer": "arithmetic reviewer",
+        "pages": [
+          133,
+          134,
+          135,
+          138
+        ],
+        "pdf_sha256": "9c6d2e8b192f5fe74b31a575b1683da5db8a58e029bfa8ecec29aff799694c8a",
+        "method": "Direct view_image inspection of the final rendered PNGs.",
+        "initial_direct_visual_pdf_sha256": "251420b48bf2360bb08aeb571d0976567b9e0846e40c25568b091b79ddd34723",
+        "reopened_after_final_wording": [
+          133
+        ],
+        "previously_viewed_final_pngs_confirmed_byte_identical": [
+          134,
+          135,
+          138
+        ],
+        "findings": "Denominator u and integer residual v are explicit; geometry, direct-pair zero cap and foundation boundary readable.",
+        "remaining_defects": []
+      },
+      {
+        "reviewer": "global-source reviewer",
+        "pages": [
+          136,
+          137,
+          332,
+          333,
+          375,
+          376
+        ],
+        "pdf_sha256": "9c6d2e8b192f5fe74b31a575b1683da5db8a58e029bfa8ecec29aff799694c8a",
+        "method": "Direct view_image inspection of the final rendered PNGs.",
+        "initial_direct_visual_pdf_sha256": "251420b48bf2360bb08aeb571d0976567b9e0846e40c25568b091b79ddd34723",
+        "reopened_after_final_wording": [],
+        "previously_viewed_final_pngs_confirmed_byte_identical": [
+          136,
+          137,
+          332,
+          333,
+          375,
+          376
+        ],
+        "findings": "Fixed-divisor width and parameter scope, open source gap, evidence counts and long paths readable.",
+        "remaining_defects": []
       }
     ],
     "final_render_sha256": {
-      "1": "71c3e562d9f04ed4ea78525c73753dce9a481d8adde70ba045e7b73fef1033d4",
-      "2": "d3e6e610bae68edc1efc1145e08c504ba27ea3dd66b47e639c8c8fa3c9346409",
-      "3": "2ca77f0a587acb5c26646f7aeb4e3f7a9be463eac583f5f48eb6312a02691aef",
-      "4": "36558f6489f6edf3a6f9fbb377755823489a38391ddbaaa41b6be0a07d2c93b0",
-      "10": "575cbf2b37bae45941789de0f7b820c19c203779507e1da0021d3daa9f80a8b0",
-      "11": "3bf6fc1f9627690db4b60f4c66c3b0ec612696ccf6bbab65e1b4417e8939a27b",
-      "32": "31c53d0113fc8b520e9d4c52a656776216ec4ff3f1ee9e1768135718a3415b9e",
-      "74": "f96dff4b062a95896282f8bac6565e379a85e2e5c0eadca43ec7def69efa4b47",
-      "122": "d0a84e87464d511ec9741d8d8018b1a19868066efc20846bd57944f8fd0d52f2",
-      "123": "48af41856ad67edeab00d4f318d4c9e923937cacc3ca2a1a33214631933fc723",
-      "124": "a6127cdc04dc3d8ff63a3e8e7b0b0a51226552d878bc2dd85ec607406387809c",
-      "125": "a00f5eb522b7b206992050f086ebed348536e003963d5194a9ab88611c1bee15",
-      "126": "437c16d039fdbabf03c096b3c9303dbd78f5dd46ab4fca8b957fada466b2d206",
-      "127": "042ef89b0f7b231ebbc567f9160e8dd0b347ba4ff856a1b3815bd695b7e48a05",
-      "128": "871721f4f452c7bd68c958f347136522a28c7d15968f4c663d7eed942cb85c43",
-      "129": "2f5f3129eb7d2bd72f6b42dbdfff4f22a53effb0298cbf38ef717c1abd97e182",
-      "130": "98e7aad14d25094afc34b7896e480d4704c276b6b262162124b3c0bffac05deb",
-      "131": "50e9aec1245085665ad58b978706384b16229f2d2f96006d4c753c535219d8da",
-      "132": "0dfa3a029a8970128b72ecb721b6c93f1b2bef72bd18e70c7a9b03dfee427eec",
-      "326": "5311f62f38d66e29a168f79b35f32de9c3bf49da905ff672c58df6c9683ae6fb",
-      "327": "89c51d73170eb0d56a3af686a6f85e35ca666cc26b1dc2c5d4749605ca537ef9",
-      "369": "62f7180ea1db9786a2d886f4e27f29f7b1bbe0984866e0cc2547c3e40c8d5168",
-      "370": "7cd6649e9fe80e038fc9cdf1596892cfbb706918da820bd27dc5cbffde7c1e19"
+      "1": "43379b423f2fac280112fcb34f355d10d33d7102e81df12587c4b71adf133abc",
+      "2": "01b4c4aea759235f8bafa9625c375d3c7d50b32ef696257e30040181535a7c80",
+      "3": "978ed091b58d135e52756aa67c01e8aed1009e8f381e6511b5d0b89613bb00ad",
+      "4": "4cd262027295eec731332a9ddc8d468e07af6e30425e671b17a8ba8e98cc2aba",
+      "10": "0bac08cb3794c693713fa732af41cc95c03286993b8f8655a08a5626ff7007b2",
+      "11": "05f9645db8279fe89349217169b35ca587cfbf6b24c2dfb17ace28040bd599f9",
+      "32": "bb19587fb4a2f864dbb5cb07f54027140c792a18ad1a96e17086a21831d58549",
+      "74": "48edb79c3d5a910d87263e34067fc109e2b7bd5d3c859c6648ad7e9c5ec2b7d7",
+      "130": "9db920911492b146c3ced9c0acd72d5a9d4d608294007a932cb080cdf0e6b7b3",
+      "131": "a96df1dbbd6daef11d9e763f32903d7dd1a561088ff8e8b2f8e410e456f512db",
+      "132": "26874a523a767d9bd806f64457a51dd3238aef77d3119e216243b0b72e69b677",
+      "133": "0f2e3a23aaaa7fd3df9e9f3fd50a720ad3221652a71c805fe5220abdd2c85a08",
+      "134": "eef1e78c8d676571a27f6691cfdd4fed6dc10a24d39767f48e8ca3325ee6fcb1",
+      "135": "4d924735d192038993db7a6be318fe73a46907851c4e38f5434d923ac4ab00ad",
+      "136": "6fbc7b565b8aa161ed2ee1e21cbe2b19f620e6e34c0da4e6056d2cadfdcd8a25",
+      "137": "18d68d40d82f64575d475e3de4c22646a5f6b297744a606c6d15874015ebe424",
+      "138": "d6c404174791a88754fd880b6c136238b686350f859187dd5a5cf758041c75fc",
+      "332": "e45d6e26854375502430516921474ae2553c1f7228ffdc9d5ffe5d569ac44917",
+      "333": "2396186703b775c3c7bbd11b97931b430e271f564576bdd69f0b11087f1140cd",
+      "375": "cd08c37d0015185f63c1dd3ea0031830f27302d4485356f4c64ec93460148978",
+      "376": "e3fd5c79e36acd6887c6978ecf0123f102cb08d5ee67125c39be1f3b9f268da6"
     }
   },
   "credential_marker_scan_passed": true,
   "limitations": [
-    "The complete 454-page report was not visually reinspected; every new chapter page and selected changed/context pages were inspected.",
+    "The complete 461-page report was not visually reinspected; every new chapter page and selected changed/context pages were inspected.",
     "Historical research suites and Lean were not replayed. No nonbase full trajectory was materialized.",
     "The prescribed-source budgets, general forcing, unrestricted band exclusion, crossing and universal coverage remain unproved.",
-    "The coefficient certificate is sufficient only; heavy actual charge has not been shown to produce it. Neutral-run and odd-gcd bounds are not source-count theorems."
+    "The height selection target is sufficient only; heavy actual charge has not been shown to produce a small pair. Generic odd-residue geometry and the scoped fixed-modulus limitation do not rule out additional source information."
   ]
 }

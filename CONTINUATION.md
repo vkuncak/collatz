@@ -2,8 +2,8 @@
 
 Date: **8 December 2026 — research resumed with stacked PR checkpoints**.
 Canonical baseline: **main** at
-**ebc9cb657b21de748d897668aab8474439e40fef**, after
-[merged PR #37](https://github.com/vkuncak/collatz/pull/37).
+**163ca39ed37721aad70c659bae9bd001df300347**, after
+[merged PR #38](https://github.com/vkuncak/collatz/pull/38).
 That first stacked checkpoint, **research/source-bit-forcing-2026-12-08**,
 was published and verified at **d47c63095e608ea2668aef52ec867f17a90574c1**.
 Its ancestry in the fetched main was verified after the merge.
@@ -11,20 +11,23 @@ Second checkpoint: [PR #37](https://github.com/vkuncak/collatz/pull/37),
 **research/entry-cutoff-envelope-2026-12-08**, published and remotely verified
 at **6146085ec1b70d95f1de7d68700fbf9e4b517b67**. It was based on the exact
 PR #36 head and is now merged. Its ancestry in fetched main was verified.
-Third checkpoint: [PR #38](https://github.com/vkuncak/collatz/pull/38),
+Third checkpoint: [merged PR #38](https://github.com/vkuncak/collatz/pull/38),
 **research/source-cofactor-relations-2026-12-08**, based on the exact
 published PR #37 head and targeting main after that parent merged.
 Its published report head is remotely verified at
 **0e3e9c06777035cccd206d6218cc34d20705dec0**. The mathematical component
 is frozen and remotely verified at
-**cba54f8743c93f79a779454a1b716afacc4784ce**.
+**cba54f8743c93f79a779454a1b716afacc4784ce**. Its published report head
+was verified as an ancestor of fetched main after the merge.
 Current branch: **research/precision-constrained-lattice-2026-12-08**,
 based on that exact published PR #38 head. Its intended merge order is
-after PR #38. The current mathematical component proves the exact
+after PR #38; its PR now targets main because the parent has merged.
+The mathematical component is frozen and remotely verified
+at **7a4acf164a739e90bd93ccad589becfc690bde44**. It proves the exact
 coefficient lattice at a specified dyadic precision and sharp unrestricted
-odd-pair geometry. Its proof reviews and aggregate pass. The next step
-is to freeze these sources, integrate the report, publish the checkpoint,
-and continue the still-open actual-source height selection task.
+odd-pair geometry. The current **461-page report** integrates it in
+Section 13, pp. 131–137. Publication of this report checkpoint is next,
+followed by the still-open actual-source height selection task.
 No branch was rebased or force-pushed.
 
 ## Goal, authorization, and current ownership
@@ -70,11 +73,18 @@ explicit cap `B<=S_q+8`, including exact zero. A separate fixed odd
 source-divisor route is recorded with its full-strip capacity limitation;
 narrow endpoint intervals and growing moduli are not excluded.
 
-This 30-file component passes **15,076 primary controls** and **970
+This 30-file component is frozen at 7a4acf1 and must not be edited in place.
+It passes **15,076 primary controls** and **970
 separate independent review controls**, with **40 review input bindings**.
 It preserves all 980 preceding report sources and 32 frozen parent files.
 No source weight upper bound, nonbase full trajectory, historical-suite
 or Lean replay, external peer review or Collatz proof is claimed.
+The current report pins 1,010 sources and 386 cited source paths to
+7a4acf1, preserves all 1,410 prior labels, 418 statements and 397 proofs,
+and archives the preceding 454-page metadata byte for byte. Direct image
+review covers all seven new chapter pages and 21 selected pages; after
+the last wording changes, three changed renders were reopened and the
+remaining 18 were verified byte-identical to the already viewed images.
 
 The preceding cofactor work tests two proposed upper-bound mechanisms.
 It proves exact shifted drift and incoming bits, bounded neutral runs,
@@ -97,7 +107,7 @@ passes **116,455 primary controls** and **26,901 separate independent
 review controls**, with 37 review bindings and four primary-source-check
 bindings. It preserves all 948 preceding report sources and 22 parent
 component files. Its ordinary proofs and exact next task record the scope.
-The **454-page report** integrates this work in Section 12, pp. 123–131,
+The preceding **454-page report** integrates this work in Section 12, pp. 123–131,
 and pins 980 sources and 378 cited paths to cba54f8. All 1,392 preceding
 labels, 411 statements and 390 proof environments are preserved. All nine
 new chapter pages and 23 selected final pages were directly inspected.

@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "date": "2026-12-07",
+  "baseline": "e052e090202fe574bff31b10838dfa46971a454c",
+  "scope": "Finite shared benchmark with complete source precision, retained original target, certified reconstruction minima or bounds, and predeclared carry cells.",
+  "production_receipts": {
+    "benchmark_receipt.json": {
+      "driver": "build_benchmark.py",
+      "driver_sha256": "c23ed5eb417a8aece94fe98f9dd6445aa5b2c338d6693fdda7aca0a9806ff3c5",
+      "sha256": "346f61c245b9917c820ddfb091d193cc33e208a0796ef3b72b48e6e2dbf7b855",
+      "total_checks": 5599
+    },
+    "control_receipt.json": {
+      "driver": "check_controls.py",
+      "driver_sha256": "3d668ff5fcae10009647ef3e8de972ddde27117ec58b7f5e25d0a4d41c32e000",
+      "sha256": "241e6ece3a4986b8227449c6d85f4ef5fc6b53455391cec31fccfc33637c7af3",
+      "total_checks": 11490
+    },
+    "benchmark_comparison_receipt.json": {
+      "driver": "compare_benchmark.py",
+      "driver_sha256": "b5c3e0b2cd932c588dd31fd7d162d32aea4c55fcd3159868917c4822f40b355f",
+      "sha256": "7f5a048845168b2a9a1c9b50aa4ccb03823622c1357dba3ac32ad102fbff7a6f",
+      "total_checks": 6930
+    }
+  },
+  "review_artifacts_sha256": {
+    "REVIEW.md": "e87992320283feff76e3cea645fc26f42e650f03728118499e06e8464395862d",
+    "CONTROL_AUDIT.md": "8214b2bca4d8c36d08672f4e80fbdf1a63fcd61531796d8054648e213387a823"
+  },
+  "claims": {
+    "prefix_records": 79,
+    "predeclared_central_cells": 6,
+    "labelled_controls": 10,
+    "uniform_descent_claimed": false,
+    "infinite_address_identified": false
+  },
+  "external_peer_review_claimed": false,
+  "historical_Lean_replay_performed": false
+}

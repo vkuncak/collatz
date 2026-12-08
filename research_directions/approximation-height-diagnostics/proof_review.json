@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "date": "2026-12-07",
+  "baseline_report": "e052e090202fe574bff31b10838dfa46971a454c",
+  "scope": "Shared exact benchmark and reduced phase determinants, intrinsic source cofactors, and a two-parameter surviving reset obstruction.",
+  "production_receipts": {
+    "approximation_changes_receipt.json": {
+      "driver": "verify_approximation_changes.py",
+      "driver_sha256": "46e7bd081cf9b2ba1945e055c694c2dd29eab9aa6ae8875c4721b6996421d5c2",
+      "sha256": "3738dce4f6efee686e924466a22c1954f935d95bbaad74dd3fcfb5f7c2d35528",
+      "total_checks": 340660
+    },
+    "../approximation-benchmark/benchmark_receipt.json": {
+      "driver": "../approximation-benchmark/build_benchmark.py",
+      "driver_sha256": "c23ed5eb417a8aece94fe98f9dd6445aa5b2c338d6693fdda7aca0a9806ff3c5",
+      "sha256": "346f61c245b9917c820ddfb091d193cc33e208a0796ef3b72b48e6e2dbf7b855",
+      "total_checks": 5599
+    },
+    "../approximation-benchmark/control_receipt.json": {
+      "driver": "../approximation-benchmark/check_controls.py",
+      "driver_sha256": "3d668ff5fcae10009647ef3e8de972ddde27117ec58b7f5e25d0a4d41c32e000",
+      "sha256": "241e6ece3a4986b8227449c6d85f4ef5fc6b53455391cec31fccfc33637c7af3",
+      "total_checks": 11490
+    },
+    "../approximation-benchmark/benchmark_comparison_receipt.json": {
+      "driver": "../approximation-benchmark/compare_benchmark.py",
+      "driver_sha256": "b5c3e0b2cd932c588dd31fd7d162d32aea4c55fcd3159868917c4822f40b355f",
+      "sha256": "7f5a048845168b2a9a1c9b50aa4ccb03823622c1357dba3ac32ad102fbff7a6f",
+      "total_checks": 6930
+    }
+  },
+  "review_artifacts_sha256": {
+    "ROOT_REVIEW.md": "e3f911b8021f717d78c3abf06b16d1740ad236121343dc00b283ad412d269af5",
+    "APPROXIMATION_REVIEW.md": "0cbef23f2d2dbf4223197ebb1ec3022602c3db1b02927714267da22579455144",
+    "MANUSCRIPT_REVIEW.md": "df5a38a507a936e3b6ae549ec0a29330eba6edd51ca2000d790c0764faec67f9"
+  },
+  "root_replayed_drivers": [
+    "verify_approximation_changes.py",
+    "../approximation-benchmark/build_benchmark.py",
+    "../approximation-benchmark/compare_benchmark.py"
+  ],
+  "counts_are_overlapping_assertions_not_distinct_inputs": true,
+  "external_peer_review_claimed": false,
+  "historical_Lean_replay_performed": false,
+  "claims": {
+    "primitive_determinant_and_source_cofactor_identities": true,
+    "two_parameter_actual_surviving_prefix_family": true,
+    "fixed_completion_heights_and_nonzero_determinant": true,
+    "source_independent_precision_and_cofactor_gain_refuted": true,
+    "reset_family_asserted_residual": false,
+    "infinite_nonterminating_orbit_claimed": false,
+    "new_uniform_residual_descent": false,
+    "universal_Collatz_coverage": false
+  }
+}

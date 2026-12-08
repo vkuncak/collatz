@@ -789,3 +789,33 @@ rather than a carry-cell exclusion, its full development is in an appendix.
 The finite phase-unit theorem is not a mathematical dependency; its branch
 is inherited only to keep the report integration ordered. Earlier frozen
 sources and labeled statements remain unchanged.
+
+
+## Approximation changes and prescribed interior cells
+
+The shared benchmark uses the existing affine source equation, parity
+isometry, least-index construction, and strict rational-reconstruction
+uniqueness theorem. Its independent reconstruction checker uses the
+continued-fraction convergent criterion; it does not import the producer.
+Minima and bounds are explicitly distinguished.
+
+The reduced determinant, cancellation and intrinsic cofactor identities
+follow from the finite affine equation. The two-parameter reset extends
+the existing reset/shadow family by an independent cofactor parameter.
+All shortcut target guards are proved directly. No unit-equation or
+algebraicity theorem is needed for this new result.
+
+The interior theorem uses sharp critical-total extrema, bounded inverse
+suffixes, small-step formal interpolation, and elementary subset-sum
+saturation. Its infinite progression uses the previously proved checkpoint
+isometry, with the normalization bit charged. This direction does not need
+the new reset theorem to prove its saturation result; its branch inherits
+the approximation commit for the shared benchmark and orderly report
+integration. The source-prefix certificates are separate finite controls,
+independently reviewed by backward extrema and direct rational composition.
+
+The final specialized source equation is an identity and a research target.
+Eliminating the source between two copies recovers the determinant; it
+supplies no independent estimate. At most one switch pattern can match
+all source bits, but existence is not assumed. The final plan retains this
+remaining source selection problem and every original-target dependency.

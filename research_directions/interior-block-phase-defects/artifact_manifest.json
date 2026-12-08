@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "component": "interior-block-phase-defects",
+  "scope": "Integrity of ordinary proofs, finite certificates and independent reviews; hashes are not mathematical proofs.",
+  "files_sha256": {
+    "BLOCK_THEOREM_REVIEW.md": "cffc4358a0eac284c0d3d605396da63124fc3ab713ad08db9dbf495f27f18c48",
+    "CELL_PRECISION_REVIEW.md": "83beac6fb2b7ff5618d988d10a41eff7ed21782370c2ec237f23fd3bd5af8f7b",
+    "INTERIOR_BLOCKS.md": "bf435803cb2d946b3e009d4037f266a22c447b3e8dc604e64c7cdb08f86200e9",
+    "README.md": "c6601271a8bac0a366a2925ea41c8408e62351aad0e7c3bd237a74c20981faec",
+    "ROOT_REVIEW.md": "6f48d38107bda054f1a2e0b22eb217f90dc06323cc9b6418747e27e56337834b",
+    "block_comparison_receipt.json": "7cc513c44f76aa433053027fbfc22735bae1365a99945cfad965f342353c34cd",
+    "cell_precision_independent_review.json": "0885439c8498c6768c6266101b47491ceecb9164c04e3d403e9684f4864df1c8",
+    "cell_precision_receipt.json": "40f96d924037c24c471cb335572fe22af62212f49b78f574b768538f545e670e",
+    "check_block_receipt.py": "9f9a3c461713d2515bf0c8adffbb97acca0ba41150f39f2625183ac4e6ff8aa3",
+    "check_interior_blocks.py": "e06e882f2a43f0e3f4de2f68ecaeecc21d75dee419df27ae5205d3ded1c85530",
+    "compare_shared_benchmark.py": "1da9699793c6f5c839ebb33b6ad568056a0c5c18e20922cb410f0207ddf19e2f",
+    "interior_blocks_receipt.json": "29ca0f95c026934984d2f53e231e67fe2a807530d4f16c2c2da3e932a950d7b0",
+    "proof_review.json": "7607055cb8de0a5d1e30a3c67b7fcbe3304e599e5d715407d6d9d80d8fc96142",
+    "review_cell_precision.py": "ed759565d6ab13481248f18aa556adbaeef725009e6745f98feeef809d733335",
+    "shared_benchmark_comparison.json": "33333968b426608a757332a4c63baab574b6789b6d5150572242231c9a99b9e4",
+    "verify_cell_precision.py": "4e968eeb5696073767dc905ed78298c533d5aac0b0605dbc67c765a314ef92ea"
+  }
+}

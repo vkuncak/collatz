@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "3edee9d6dfe9a41ba414c170f4922c874183953c",
-  "scope": "Expository tree-approximation interfaces and a staged plan for the remaining pointwise source gap. All 618 prior frozen sources preserved; future research targets remain open.",
+  "research_snapshot": "cf3019338266c720037660da2b5e70965ac04706",
+  "scope": "Completed shared benchmark, two-parameter reset obstruction, prescribed-cell modular saturation, and finite source-precision certificates. All 626 prior frozen sources preserved; uniform residual descent remains open.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -628,7 +628,45 @@
     "research_directions/tree-approximation-plan/artifact_manifest.json": "31e7111f346e56a525e1b61d947681eeed5a81b3a1f510571b6ffe5dc13fe2c0",
     "research_directions/tree-approximation-plan/interface_checks.json": "d87ef51b74c13c3af2403aab5835fccf74cfead3baef34a163543fed4b28bf2a",
     "research_directions/tree-approximation-plan/proof_review.json": "3af006bf2a79fb5d6cbe7bd4413c75835e80cde1df788a1d46f13e09140d5352",
-    "research_directions/tree-approximation-plan/verify_interfaces.py": "40784a1cd28df0989c53750c9a6398320b70ee947ff0f9d2566f0247d2ea64ea"
+    "research_directions/tree-approximation-plan/verify_interfaces.py": "40784a1cd28df0989c53750c9a6398320b70ee947ff0f9d2566f0247d2ea64ea",
+    "research_directions/approximation-benchmark/CONTROL_AUDIT.md": "8214b2bca4d8c36d08672f4e80fbdf1a63fcd61531796d8054648e213387a823",
+    "research_directions/approximation-benchmark/README.md": "9b27e52ff307f4baa59388943b4b82ed85d82fdf92527e6f615519a3c02df07a",
+    "research_directions/approximation-benchmark/REVIEW.md": "e87992320283feff76e3cea645fc26f42e650f03728118499e06e8464395862d",
+    "research_directions/approximation-benchmark/artifact_manifest.json": "e56c219bab4a9260d467ed20f2f6e18dc426cb4be93c320fab75a1a3461d1af4",
+    "research_directions/approximation-benchmark/benchmark_comparison_receipt.json": "7f5a048845168b2a9a1c9b50aa4ccb03823622c1357dba3ac32ad102fbff7a6f",
+    "research_directions/approximation-benchmark/benchmark_receipt.json": "346f61c245b9917c820ddfb091d193cc33e208a0796ef3b72b48e6e2dbf7b855",
+    "research_directions/approximation-benchmark/benchmark_records.json": "c96f9af357b3938215eb5e0339125a88ae8aa3f8d88e2bcc765208e7908e4afe",
+    "research_directions/approximation-benchmark/build_benchmark.py": "c23ed5eb417a8aece94fe98f9dd6445aa5b2c338d6693fdda7aca0a9806ff3c5",
+    "research_directions/approximation-benchmark/check_controls.py": "3d668ff5fcae10009647ef3e8de972ddde27117ec58b7f5e25d0a4d41c32e000",
+    "research_directions/approximation-benchmark/compare_benchmark.py": "b5c3e0b2cd932c588dd31fd7d162d32aea4c55fcd3159868917c4822f40b355f",
+    "research_directions/approximation-benchmark/control_receipt.json": "241e6ece3a4986b8227449c6d85f4ef5fc6b53455391cec31fccfc33637c7af3",
+    "research_directions/approximation-benchmark/proof_review.json": "419c5134d8956faa7594a7f07600add7594f839f9f799b281e380f6d3463f8ab",
+    "research_directions/approximation-height-diagnostics/APPROXIMATION_CHANGES.md": "37102eaefed4bb4fce068acb9783f2e2abbbdb1eb65a37c7ca8a401783089155",
+    "research_directions/approximation-height-diagnostics/APPROXIMATION_REVIEW.md": "0cbef23f2d2dbf4223197ebb1ec3022602c3db1b02927714267da22579455144",
+    "research_directions/approximation-height-diagnostics/MANUSCRIPT_REVIEW.md": "df5a38a507a936e3b6ae549ec0a29330eba6edd51ca2000d790c0764faec67f9",
+    "research_directions/approximation-height-diagnostics/README.md": "34b52e924f8f34ee8207c0ab3b0eab79f517a1de3e3b99239429d28dc6ca1608",
+    "research_directions/approximation-height-diagnostics/ROOT_REVIEW.md": "e3f911b8021f717d78c3abf06b16d1740ad236121343dc00b283ad412d269af5",
+    "research_directions/approximation-height-diagnostics/approximation_changes_receipt.json": "3738dce4f6efee686e924466a22c1954f935d95bbaad74dd3fcfb5f7c2d35528",
+    "research_directions/approximation-height-diagnostics/artifact_manifest.json": "64d2ede5969e744b35df7345d09a3fa56963979c88d5bab57ab52b9c683f8166",
+    "research_directions/approximation-height-diagnostics/proof_review.json": "3ee7083208fea45768250245ef63f07eb2c91b2272561aa14df28231d7925a03",
+    "research_directions/approximation-height-diagnostics/verify_approximation_changes.py": "46e7bd081cf9b2ba1945e055c694c2dd29eab9aa6ae8875c4721b6996421d5c2",
+    "research_directions/interior-block-phase-defects/BLOCK_THEOREM_REVIEW.md": "cffc4358a0eac284c0d3d605396da63124fc3ab713ad08db9dbf495f27f18c48",
+    "research_directions/interior-block-phase-defects/CELL_PRECISION_REVIEW.md": "83beac6fb2b7ff5618d988d10a41eff7ed21782370c2ec237f23fd3bd5af8f7b",
+    "research_directions/interior-block-phase-defects/INTERIOR_BLOCKS.md": "bf435803cb2d946b3e009d4037f266a22c447b3e8dc604e64c7cdb08f86200e9",
+    "research_directions/interior-block-phase-defects/README.md": "c6601271a8bac0a366a2925ea41c8408e62351aad0e7c3bd237a74c20981faec",
+    "research_directions/interior-block-phase-defects/ROOT_REVIEW.md": "6f48d38107bda054f1a2e0b22eb217f90dc06323cc9b6418747e27e56337834b",
+    "research_directions/interior-block-phase-defects/artifact_manifest.json": "cb870603f030faac1982b2f5e0c2114673fd6a302b0b57cc1a8bc77f30eb3323",
+    "research_directions/interior-block-phase-defects/block_comparison_receipt.json": "7cc513c44f76aa433053027fbfc22735bae1365a99945cfad965f342353c34cd",
+    "research_directions/interior-block-phase-defects/cell_precision_independent_review.json": "0885439c8498c6768c6266101b47491ceecb9164c04e3d403e9684f4864df1c8",
+    "research_directions/interior-block-phase-defects/cell_precision_receipt.json": "40f96d924037c24c471cb335572fe22af62212f49b78f574b768538f545e670e",
+    "research_directions/interior-block-phase-defects/check_block_receipt.py": "9f9a3c461713d2515bf0c8adffbb97acca0ba41150f39f2625183ac4e6ff8aa3",
+    "research_directions/interior-block-phase-defects/check_interior_blocks.py": "e06e882f2a43f0e3f4de2f68ecaeecc21d75dee419df27ae5205d3ded1c85530",
+    "research_directions/interior-block-phase-defects/compare_shared_benchmark.py": "1da9699793c6f5c839ebb33b6ad568056a0c5c18e20922cb410f0207ddf19e2f",
+    "research_directions/interior-block-phase-defects/interior_blocks_receipt.json": "29ca0f95c026934984d2f53e231e67fe2a807530d4f16c2c2da3e932a950d7b0",
+    "research_directions/interior-block-phase-defects/proof_review.json": "7607055cb8de0a5d1e30a3c67b7fcbe3304e599e5d715407d6d9d80d8fc96142",
+    "research_directions/interior-block-phase-defects/review_cell_precision.py": "ed759565d6ab13481248f18aa556adbaeef725009e6745f98feeef809d733335",
+    "research_directions/interior-block-phase-defects/shared_benchmark_comparison.json": "33333968b426608a757332a4c63baab574b6789b6d5150572242231c9a99b9e4",
+    "research_directions/interior-block-phase-defects/verify_cell_precision.py": "4e968eeb5696073767dc905ed78298c533d5aac0b0605dbc67c765a314ef92ea"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -875,5 +913,20 @@
     "proof_review": "research_directions/tree-approximation-plan/proof_review.json",
     "finite_receipt": "research_directions/tree-approximation-plan/interface_checks.json",
     "scope": "Elementary interfaces and attributed asymptotic calibration; planned benchmark and subsequent theorem work are not asserted completed."
+  },
+  "approximation_benchmark": {
+    "artifact_manifest": "research_directions/approximation-benchmark/artifact_manifest.json",
+    "ordinary_review_only": true,
+    "uniform_descent_claimed": false
+  },
+  "approximation_height_diagnostics": {
+    "artifact_manifest": "research_directions/approximation-height-diagnostics/artifact_manifest.json",
+    "ordinary_review_only": true,
+    "uniform_descent_claimed": false
+  },
+  "interior_block_phase_defects": {
+    "artifact_manifest": "research_directions/interior-block-phase-defects/artifact_manifest.json",
+    "ordinary_review_only": true,
+    "uniform_descent_claimed": false
   }
 }

@@ -1,0 +1,348 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "baseline_commit": "2276b243f2dfa5555e2abce3d4abfb1e8b108393",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "research_directions/source-cover-continuation-2026-12-08/cover/verify_cap_covers.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"passed\", \"assertions\": 362058, \"counts\": {\"capacity_shallow_bridge_controls\": 26971, \"score_comparisons\": 107884, \"exhaustive_feasible_prefixes\": 26711, \"larger_deterministic_prefixes\": 260, \"slack_one_phase_length_controls\": 9536, \"single_obstruction_controls\": 64}, \"receipt\": \"research_directions/source-cover-continuation-2026-12-08/cover/cap_cover_receipt.json\"}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "research_directions/source-cover-continuation-2026-12-08/dynamics/verify_order_rigidity.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"passed\", \"assertions\": 291998, \"actual_words\": 1112, \"base_guarded_steps\": 215, \"counterfamily_lengths\": 123, \"receipt\": \"research_directions/source-cover-continuation-2026-12-08/dynamics/order_receipt.json\"}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "research_directions/source-cover-continuation-2026-12-08/source/verify_source_support.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"passed\", \"assertions\": 251827, \"positive_words\": 4095, \"selected_chain_controls\": 29497, \"receipt\": \"research_directions/source-cover-continuation-2026-12-08/source/source_support_receipt.json\"}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "research_directions/source-cover-continuation-2026-12-08/verify_prime_escape.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"passed\", \"assertions\": 388369, \"words\": 1023, \"path_cases\": 17711, \"receipt\": \"research_directions/source-cover-continuation-2026-12-08/prime_escape_receipt.json\"}",
+      "stderr": ""
+    }
+  ],
+  "finite_assertions": {
+    "cover/cap_cover_receipt.json": 362058,
+    "dynamics/order_receipt.json": 291998,
+    "source/source_support_receipt.json": 251827,
+    "prime_escape_receipt.json": 388369
+  },
+  "total_finite_assertions": 1294252,
+  "review_reruns_counted_again": false,
+  "receipt_source_bindings": [
+    {
+      "receipt": "cover/cap_cover_receipt.json",
+      "source": "research_directions/source-cover-continuation-2026-12-08/cover/verify_cap_covers.py",
+      "sha256": "8d8a623e93228a9c1c71ed7d6ce3250a4224bf9a3c337d132ae7c3843e4dbb0f"
+    },
+    {
+      "receipt": "cover/cap_cover_receipt.json",
+      "source": "research_directions/source-cover-continuation-2026-12-08/cover/CANONICAL_CAP_COVERS.md",
+      "sha256": "6ec5a852e16e9fda5e66c9fd3dba255aeb8e906a56434ba12fb428fc59251e18"
+    },
+    {
+      "receipt": "cover/cap_cover_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md",
+      "sha256": "e3da09282393b5f37f0ff52e9085999d096b5e7e60de6eeef12d2d7abbcfac5f"
+    },
+    {
+      "receipt": "cover/cap_cover_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/review/SCATTERED_SWITCH_LIMITATION.md",
+      "sha256": "13b58d3d8eaa1919ad8113f8636179e9d112e40a6a1c821f64a9d66bba9fbeec"
+    },
+    {
+      "receipt": "dynamics/order_receipt.json",
+      "source": "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md",
+      "sha256": "44e5658f378c8eed6ea039b72a26a7947a870509498b846f77f00b9f8d8d719b"
+    },
+    {
+      "receipt": "dynamics/order_receipt.json",
+      "source": "research_directions/source-cover-continuation-2026-12-08/dynamics/verify_order_rigidity.py",
+      "sha256": "7f8521961e020bab8af53e5bcc13f3a116547dbf01b6a59e775f98d247964862"
+    },
+    {
+      "receipt": "dynamics/order_receipt.json",
+      "source": "research_report/sections/arithmetic_approximation.tex",
+      "sha256": "dc7b2252023531bb8faca756497349a8538a86c5162477fabb1081f515aa0ede"
+    },
+    {
+      "receipt": "dynamics/order_receipt.json",
+      "source": "research_directions/first-passage-offsets/DRIFT.md",
+      "sha256": "4de762bab108ce82059b8a6f156489190797b862853fe9e7e8c01cc3861f4952"
+    },
+    {
+      "receipt": "dynamics/order_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md",
+      "sha256": "e3da09282393b5f37f0ff52e9085999d096b5e7e60de6eeef12d2d7abbcfac5f"
+    },
+    {
+      "receipt": "dynamics/order_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md",
+      "sha256": "611ef5b599a44803f3626a38abd865f6bf0c6e7862b1b46b8701cf7e253e8fc6"
+    },
+    {
+      "receipt": "dynamics/order_receipt.json",
+      "source": "research_directions/occupation-and-switch-extensions-2026-12-08/GENERIC_OCCUPATION_OBSTRUCTION.md",
+      "sha256": "6c0452f055573546f76ee623c24e3288b2838111c3beab5a314237d7ce4a5db3"
+    },
+    {
+      "receipt": "source/source_support_receipt.json",
+      "source": "research_directions/source-cover-continuation-2026-12-08/source/SHALLOW_PRIME_SUPPORT.md",
+      "sha256": "90978c4eb48a4fd2a7770b42ba97f6516e6c9d36852cf8a4410739e8d221b250"
+    },
+    {
+      "receipt": "source/source_support_receipt.json",
+      "source": "research_directions/source-cover-continuation-2026-12-08/source/verify_source_support.py",
+      "sha256": "87ee90243ef25dca1c19e37c09e505ad1975693b9e3ab6ded9103d5ba8af05f2"
+    },
+    {
+      "receipt": "source/source_support_receipt.json",
+      "source": "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md",
+      "sha256": "44e5658f378c8eed6ea039b72a26a7947a870509498b846f77f00b9f8d8d719b"
+    },
+    {
+      "receipt": "source/source_support_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md",
+      "sha256": "611ef5b599a44803f3626a38abd865f6bf0c6e7862b1b46b8701cf7e253e8fc6"
+    },
+    {
+      "receipt": "source/source_support_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md",
+      "sha256": "e3da09282393b5f37f0ff52e9085999d096b5e7e60de6eeef12d2d7abbcfac5f"
+    },
+    {
+      "receipt": "prime_escape_receipt.json",
+      "source": "research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md",
+      "sha256": "534719a897dae802f3926f12c4d824f2dba123b74c475e13134cab87f419f3d1"
+    },
+    {
+      "receipt": "prime_escape_receipt.json",
+      "source": "research_directions/source-cover-continuation-2026-12-08/SOURCES.md",
+      "sha256": "4b3705208c5afccfcd5d005975dbac05e508b13ce126b8a8eab4b0a3067714a1"
+    },
+    {
+      "receipt": "prime_escape_receipt.json",
+      "source": "research_directions/source-cover-continuation-2026-12-08/verify_prime_escape.py",
+      "sha256": "1c85be8ca24a5b37299389019a1afd9c99f5113d8d34e494e09307e18706ea4f"
+    },
+    {
+      "receipt": "prime_escape_receipt.json",
+      "source": "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md",
+      "sha256": "44e5658f378c8eed6ea039b72a26a7947a870509498b846f77f00b9f8d8d719b"
+    },
+    {
+      "receipt": "prime_escape_receipt.json",
+      "source": "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md",
+      "sha256": "611ef5b599a44803f3626a38abd865f6bf0c6e7862b1b46b8701cf7e253e8fc6"
+    }
+  ],
+  "review_source_bindings": {
+    "dynamics/ORDER_REVIEW.md": [
+      "dynamics/ORDER_RIGIDITY_AND_RETURNS.md"
+    ],
+    "dynamics/CAP_COVER_REVIEW.md": [
+      "cover/CANONICAL_CAP_COVERS.md",
+      "cover/verify_cap_covers.py",
+      "cover/cap_cover_receipt.json"
+    ],
+    "review/SOURCE_SUPPORT_REVIEW.md": [
+      "source/SHALLOW_PRIME_SUPPORT.md",
+      "source/verify_source_support.py",
+      "source/source_support_receipt.json"
+    ],
+    "review/PRIME_ESCAPE_REVIEW.md": [
+      "NEAR_TARGET_PRIME_ESCAPE.md",
+      "SOURCES.md",
+      "verify_prime_escape.py",
+      "prime_escape_receipt.json"
+    ]
+  },
+  "frozen_integrity": {
+    "manifest_from_commit": "2276b243f2dfa5555e2abce3d4abfb1e8b108393",
+    "research_snapshot": "31df963f17187c7166ee943d14595ade008cd7dc",
+    "source_hashes": 745,
+    "formal_artifact_hashes": 188,
+    "formal_receipts": 11,
+    "historically_audited_lean_declarations": 464,
+    "integrity_only": true
+  },
+  "relative_links": [
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md",
+      "target": "dynamics/ORDER_RIGIDITY_AND_RETURNS.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md",
+      "target": "../switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md",
+      "target": "../switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md",
+      "target": "SOURCES.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md",
+      "target": "source/SHALLOW_PRIME_SUPPORT.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md",
+      "target": "cover/CANONICAL_CAP_COVERS.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/README.md",
+      "target": "cover/CANONICAL_CAP_COVERS.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/README.md",
+      "target": "dynamics/ORDER_RIGIDITY_AND_RETURNS.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/README.md",
+      "target": "source/SHALLOW_PRIME_SUPPORT.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/README.md",
+      "target": "NEAR_TARGET_PRIME_ESCAPE.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/README.md",
+      "target": "SOURCES.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/README.md",
+      "target": "REVIEW.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/README.md",
+      "target": "cover/cap_cover_receipt.json"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/README.md",
+      "target": "dynamics/order_receipt.json"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/README.md",
+      "target": "source/source_support_receipt.json"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/README.md",
+      "target": "prime_escape_receipt.json"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/README.md",
+      "target": "validation.json"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/REVIEW.md",
+      "target": "dynamics/ORDER_REVIEW.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/REVIEW.md",
+      "target": "dynamics/CAP_COVER_REVIEW.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/REVIEW.md",
+      "target": "review/SOURCE_SUPPORT_REVIEW.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/REVIEW.md",
+      "target": "review/PRIME_ESCAPE_REVIEW.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/REVIEW.md",
+      "target": "SOURCES.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/SOURCES.md",
+      "target": "../phase-dictionary-units/FINITE_CENTER_ESCAPE.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/SOURCES.md",
+      "target": "../chronological-approximants/SHIFTED_STATE_S_UNITS.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/SOURCES.md",
+      "target": "../../research_report/sections/arithmetic_approximation.tex"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/cover/CANONICAL_CAP_COVERS.md",
+      "target": "../../switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/cover/CANONICAL_CAP_COVERS.md",
+      "target": "../../switch-defect-continuation-2026-12-08/review/SCATTERED_SWITCH_LIMITATION.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/dynamics/CAP_COVER_REVIEW.md",
+      "target": "../cover/CANONICAL_CAP_COVERS.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md",
+      "target": "../../../research_report/sections/arithmetic_approximation.tex"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md",
+      "target": "../../switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md",
+      "target": "../../switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md",
+      "target": "../../occupation-and-switch-extensions-2026-12-08/GENERIC_OCCUPATION_OBSTRUCTION.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/review/SOURCE_SUPPORT_REVIEW.md",
+      "target": "../source/SHALLOW_PRIME_SUPPORT.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/source/SHALLOW_PRIME_SUPPORT.md",
+      "target": "../../switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/source/SHALLOW_PRIME_SUPPORT.md",
+      "target": "../../switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md"
+    },
+    {
+      "file": "research_directions/source-cover-continuation-2026-12-08/source/SHALLOW_PRIME_SUPPORT.md",
+      "target": "../dynamics/ORDER_RIGIDITY_AND_RETURNS.md"
+    }
+  ],
+  "credential_marker_scan_passed": true,
+  "component_manifest_sha256": "bff2a851e715da77586c1037560dc2c8eada06643c36f7c7530bcab3b9094d5e",
+  "external_inputs": {
+    "new": "Beukers--Schlickewei Theorem 1.1; published bound checked in the primary author manuscript, with explicit coefficient-pair rank cost.",
+    "inherited": "Rhin separation as already attributed by the report; original-source access limitation retained.",
+    "proved_or_formalized_by_finite_checks": false
+  },
+  "limitations": [
+    "Uniform conclusions have separate ordinary proofs and explicitly attributed external inputs.",
+    "The cover algorithms diagnose a supplied prefix; they do not force a cover for the prescribed source.",
+    "Prime support and escape are necessary survivor conditions; no contrary source-specific upper bound is proved.",
+    "No nonbase full residual trajectory, historical research suite, or Lean suite was replayed.",
+    "Later report integration has its own compilation, source, and visual validation."
+  ]
+}

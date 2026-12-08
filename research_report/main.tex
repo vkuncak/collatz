@@ -11,9 +11,9 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Interrupted Envelopes and Rational Coverage},
+  pdftitle={Collatz Reduction Certificates: Actual Survivor Constraints and Rational Coverage},
   pdfauthor={Collatz Ordinal Research Project},
-  pdfsubject={Cumulative and interrupted-envelope endpoint exclusions, stronger survivor restrictions, and the remaining source-coverage problem}
+  pdfsubject={Endpoint exclusions, actual state order, prime escape, and the remaining source-coverage problem}
 }
 \urlstyle{tt}
 \setlength{\emergencystretch}{2em}
@@ -40,67 +40,69 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/31df963f17187c7166ee943d14595ade008cd7dc/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/f68baec71232d8c1e0fa90145a479cb24575f6b8/}
+% Preserve logical source labels while linking their archived paths at this snapshot.
+\newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
+\expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
+\expandafter\def\csname sourceshift@COUNTEREXAMPLE_BOUNDS.md\endcsname{historical/COUNTEREXAMPLE_BOUNDS.md}
+\expandafter\def\csname sourceshift@Collatz_Ordinal_Research_Report.md\endcsname{historical/Collatz_Ordinal_Research_Report.md}
+\expandafter\def\csname sourceshift@Collatz_Ordinal_Revised_Plan.md\endcsname{historical/Collatz_Ordinal_Revised_Plan.md}
+\expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
-  \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{31df963f1718}}
+  \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
+\newcommand{\snapshot}{\texttt{f68baec71232}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Interrupted envelopes and the remaining source problem}
+  \large Endpoint exclusions and actual survivor constraints}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{8 December 2026\\[3pt]\small Cumulative endpoint bounds and stronger survivor restrictions\\
+\date{8 December 2026\\[3pt]\small Actual state order, cover diagnostics, and quantitative prime escape\\
   \small Research snapshot \snapshot}
 
 \begin{document}
 \maketitle
 \begin{abstract}
 Finite Collatz reduction certificates connect an input to the trajectory
-of a smaller positive input; universal coverage would prove convergence
-by strong induction. This edition extends the uniform endpoint exclusion
-in the prescribed residual carry problem from initial valuation pairs to
-arbitrary cumulative caps and interrupted capped intervals.
+of a smaller input; universal coverage would prove convergence by strong
+induction. This edition adds restrictions on actual candidates surviving
+the established endpoint exclusions. The prescribed source, original
+target, certified prefix, horizon, critical total, all guards, and
+no-suffix central band remain fixed.
 
-Retain the certified sixteen-valuation prefix, original Mersenne target,
-critical division total, every prefix barrier, and the declared central
-band. Put $m=n-16$, where $n=\lfloor17L/8\rfloor$. On each of $J$
-declared disjoint intervals $(a_j,a_j+2q_j]$, require
+The interrupted-envelope theorem excludes every compatible completion
+when $J$ disjoint even capped intervals cover $K$ positions, leave $G$
+nonempty complementary intervals, and satisfy
 \[
- S_{a_j+h}\le U_{a_j}-1+\lceil3h/2\rceil
- \qquad(1\le h\le2q_j).
+108477K-1530000J-60000G\ge72682(m-1)+2950000,
+\qquad m=\lfloor17L/8\rfloor-16.
 \]
-The valuation patterns and all intervening or remaining words are
-otherwise arbitrary. An attained maximum charges each interval a
-normalized residual contribution strictly below ten. If $K$ positions
-are capped and their complement has $G$ nonempty intervals, the entire
-family lies below the central band whenever
+Each local cumulative cap is a hypothesis. The new analysis gives an
+exact matching formula for capacity and a linear dynamic program for
+the full score. A single locally invalid pair can prevent every
+full-prefix partition; interrupted schedules allow gaps. These
+diagnostics do not prove a qualifying actual-source cover.
+
+A logarithmic separation estimate shows that multiplicative coefficients
+determine every actual guarded state comparison on the retained horizon.
+The required near-target visits are distinct, and coefficient sign
+changes become actual extrema of their selected subsequence. Short
+returns and the Beukers--Schlickewei unit theorem then force the union
+of prime divisors of the shallow shifted states $y_i+1$ to have size
 \[
-108477K\ge72682(m-1)+1530000J+60000G+2950000.
+ \sigma_{\rm sh}(r)>\frac{3r-866}{32}.
 \]
-In particular, the first $2\lfloor3m/8\rfloor$ positions may be
-partitioned into at most $\lfloor m/200\rfloor$ adjacent even blocks,
-provided every block obeys its cap. This sufficient condition applies
-for $m\ge3049$, hence to every nonbase certified progression member.
-The new families include early pair-language exits and later cap restarts.
-For a specified sublinear number of intervals, their formal asymptotic
-coverage boundary is $K=2m/3$, with only formal near-completions asserted
-below it.
+A general theorem gives a positive fraction of visits escaping every
+center in a fixed finite dictionary of rationals at least one with odd
+numerators and denominators, even for adaptively chosen prime pools
+satisfying $2^{16|\mathcal S_m|}=o(m)$. Zero-defect chains, coefficient
+rank, and actual distinctness are accounted for.
 
-A second extension strengthens the necessary four-level occupation
-profile and the coefficient sign-change count of any remaining survivor.
-A uniform affine separation charges every return by its length, including
-long returns. A formal counterfamily shows that the old initial-block
-threshold cannot be transferred to the same count of scattered pairs.
-None of these results
-proves that the prescribed actual source admits a qualifying interval
-cover or violates the necessary occupation conditions.
-
-The program joins deterministic family optimization with prescribed-source
-arithmetic, supported by certificate theory, parity reductions, offset
-laws, and approximation results. A coefficient crossing inside the
-established safe budget would give descent. Its uniform existence,
-all-residual descent, universal reduction coverage, and the Collatz
-conjecture remain open. Written proofs, conditional implications, finite
-evidence, and open obligations retain their separate status.
+These are necessary survivor conditions, with no contrary source-dependent
+support or escape upper bound supplied. A qualifying actual cover, or a
+source estimate contradicting the required occupation, turning, or prime
+escape, would advance the exclusion. Uniform coefficient crossing within
+the proved safe budget, the remaining bands and totals, and universal
+coverage remain open. Written proofs, published inputs, finite controls,
+and historical formal evidence retain their separate scopes.
 \end{abstract}
 
 \vfill
@@ -123,10 +125,11 @@ validation are supplied alongside this document in
 
 \input{sections/introduction}
 \clearpage
-\part{The current endpoint exclusion}
+\part{Endpoint exclusions and actual survivor constraints}
 \label{part:current-exclusion}
 \input{sections/growing_switch_exclusion}
 \input{sections/interrupted_envelopes}
+\input{sections/source_cover_progress}
 \clearpage
 \part{Shared foundations}
 \label{part:foundations}

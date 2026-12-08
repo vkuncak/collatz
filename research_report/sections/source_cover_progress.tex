@@ -1,0 +1,103 @@
+\section{Actual survivor constraints and the missing source cover}
+\label{survnew:section}
+
+The preceding endpoint theorems exclude a trajectory if its valuation
+word belongs to a qualifying capped family. This section investigates
+the remaining membership and arithmetic questions. It gives exact cover
+diagnostics, proves that coefficients determine the actual order of
+guarded states on the retained horizon, and converts the necessary
+near-target occupation into quantitative prime escape.
+
+These are new necessary conditions for an actual survivor, not a proof
+that one exists or that every actual word has a qualifying cover. The
+arithmetic argument uses a published two-variable unit-equation bound;
+its application retains the coefficient rank and treats zero defects
+separately. The report's earlier finite-prime hypotheses are not silently
+supplied by actualness.
+
+\subsection{The same source, original target, and declared band}
+\label{survnew:contract}
+
+Retain the full contract of Sections~\ref{grow:contract}
+and~\ref{envnew:contract}, including
+\[
+ r=4+2^{54}j\ (j\ge0),\quad L=2\cdot3^r+1,\quad
+ N=2^L-1,\quad z=\frac{3^{L+2}+13}{128},\quad
+ \kappa=\log_2 3.
+\]
+The canonical source is $z$, while descent is measured against $N$.
+Its certified prefix is
+\[
+ P=(4,3,3,1,4,4,5,3,3,2,2,6,5,2,3,1),\quad
+ p=16,\quad t=51.
+\]
+For $S_i=\sum_{h=1}^i a_h$ use
+\[
+ U_i=\lfloor(L+i+2)\kappa\rfloor-L-7,\quad
+ \delta_i=U_i-S_i,\quad \theta_i=\{(L+i+2)\kappa\}.
+\]
+Thus $\Gamma_i=2^{\delta_i+\theta_i}$. The declared data remain
+\[
+ n=\lfloor17L/8\rfloor,\quad s=U_n,\quad m=n-16,\quad
+ d=\lfloor3m/4\rfloor,\quad q=p+d.
+\]
+Positive valuations, the actual source congruence with terminal oddness,
+all barriers $S_i\le U_i$, and $\Gamma_0>1$ are retained. So are
+$k=9$, $m\ge7k+1$, $u-m\ge4k$, and $W>0$, with the notation
+of~\eqref{grow:band-data}. The central band is exactly
+\eqref{grow:band}; no suffix is fixed. The established guard equivalence
+is used only within $r\ge4$ and $n\le3L-2$.
+
+The order theorem below applies to every actual guarded prefix through
+any $h\le n$. The arithmetic results need only an actual feasible
+prefix through $q$ that fails the strict loss test
+\eqref{reassess:loss-contract}. Every actual full survivor in the
+declared critical band has that failure. A formal feasible word alone
+does not supply the actual-state hypotheses.
+
+\paragraph{How the band could contribute to a proof.}
+The band is a controlled range of possible endpoints in one residual
+case. A family maximum below its lower edge makes that family
+incompatible with survival in the case. The useful next step is to
+prove that every remaining actual candidate belongs to an excluded
+family, or must have arithmetic behavior that is itself impossible.
+The band does not prevent an orbit from descending: the desired
+conclusion is that an orbit cannot keep surviving above its original
+target. After covering all remaining bands, totals, and input cases,
+descent below the starting integer for every integer greater than one
+would give the Collatz conjecture by strong induction. The present
+central-band results do not provide that full coverage.
+
+\input{sections/source_cover_dynamics}
+\input{sections/source_cover_geometry}
+\input{sections/source_cover_prime_escape}
+
+\subsection{The next source-dependent implication}
+\label{survnew:next}
+
+The exact interrupted score in Theorem~\ref{covnew:score} is a more
+flexible target than a full-prefix partition: a single bad pair can
+prevent every full-prefix partition, and maximum capacity alone does
+not pay the restart charge. An actual-source theorem forcing a
+score-passing schedule would invoke the existing all-completions
+exclusion directly. Running the optimization on one finite prefix is
+only a finite certificate.
+
+Alternatively, a prescribed-source upper bound on weighted occupation,
+selected actual extrema, prime support, or simultaneous escape could
+contradict the necessary conditions just proved. Actual distinctness
+and the zero/nonzero-defect split are now established. The missing
+prime-support or escape upper bound is not supplied by them. The
+two-return-type construction and the earlier generic prime-escape
+examples show why actualness and a near-target height bound alone are
+insufficient.
+
+The source isometry realizes every fixed finite valuation pattern in
+some parameter class. This cannot be substituted at the horizon growing
+with the parameter. Further research must connect the special source
+to one of the sufficient inequalities, while retaining the original
+target, feasible extensions, and the full word's ordered arithmetic.
+Uniform safe-budget crossing and universal reduction coverage remain
+unproved.
+\source{research_directions/source-cover-continuation-2026-12-08/README.md}
+\source{research_directions/source-cover-continuation-2026-12-08/REVIEW.md}

@@ -1,21 +1,36 @@
 # Current continuation checkpoint
 
-Date: **8 December 2026 — interrupted envelopes and stronger survivor conditions**.
-Current research branch: `research/switch-defect-continuation-2026-12-08`.
-Parent main baseline: `b0234f391236798f318f0de75df55c8f0448aee7`, after
-[merged PR #28](https://github.com/vkuncak/collatz/pull/28).
+Date: **8 December 2026 — actual survivor constraints and the missing source cover**.
+Current research branch: `research/source-cover-continuation-2026-12-08`.
+Parent main baseline: `2276b243f2dfa5555e2abce3d4abfb1e8b108393`, after
+[merged PR #29](https://github.com/vkuncak/collatz/pull/29).
 The new component and this checkpoint record the continuation beyond that
 baseline; its proposed changes use a branch and PR.
 
-The current report integrates the research milestone
-`31df963f17187c7166ee943d14595ade008cd7dc` into a **352-page** edition.
-Its source links are pinned to that pre-cleanup snapshot. The preceding
-337-page edition remains available there, with its metadata archived under
-`research_report/history/`.
+The current report integrates corrected research milestone
+`f68baec71232d8c1e0fa90145a479cb24575f6b8` into a **367-page** edition.
+Its source URLs are pinned to that snapshot, with historical logical
+paths resolved to their exact archive locations. The preceding 352-page
+PDF remains in the milestone; its metadata is archived under
+`research_report/history/`. The component records the initial research
+milestone and subsequent editorial direction correction separately.
 
 ## Read first
 
 The latest research is
+[actual survivor constraints and the missing source cover](research_directions/source-cover-continuation-2026-12-08/README.md).
+Read its [canonical cap analysis](research_directions/source-cover-continuation-2026-12-08/cover/CANONICAL_CAP_COVERS.md),
+[actual order theorem](research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md),
+[prime-support theorem](research_directions/source-cover-continuation-2026-12-08/source/SHALLOW_PRIME_SUPPORT.md),
+[simultaneous escape theorem](research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md),
+and [integration review](research_directions/source-cover-continuation-2026-12-08/REVIEW.md).
+The component has complete ordinary proofs and 1,294,252 finite exact
+assertions. It supplies distinctness and the unit-equation zero/nonzero
+split, but no actual qualifying cover or contradictory arithmetic upper
+bound. Its proofs are integrated into Section 4, pp. 38–50; report compilation
+and visual review have their own separate validation record.
+
+Its immediate dependency is
 [interrupted envelopes and stronger survivor conditions](research_directions/switch-defect-continuation-2026-12-08/README.md).
 Read its [initial-envelope theorem](research_directions/switch-defect-continuation-2026-12-08/family/ENVELOPE_EXCLUSION.md),
 [interrupted-envelope theorem](research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md),
@@ -36,7 +51,7 @@ asymptotic boundaries before the revised remaining-coverage plan in
 The [earlier consequence analysis](research_report/RESULT_WEIGHT_ANALYSIS.md)
 records the preceding growing-pair edition's emphasis and limits.
 
-The immediately preceding research component is
+The earlier growing-pair research component is
 [occupation and switch extensions](research_directions/occupation-and-switch-extensions-2026-12-08/README.md).
 It proves a uniform central-band exclusion for sufficiently long initial
 switch blocks with every remaining completion allowed, an explicit
@@ -52,7 +67,7 @@ conditional occupation criterion and an exact finite-pattern density,
 not a uniform source-descent theorem.
 
 The current edition is the
-[352-page report PDF](research_report/collatz_ordinal_report.pdf), dated 8 December 2026.
+[367-page report PDF](research_report/collatz_ordinal_report.pdf), dated 8 December 2026.
 Its [README](research_report/README.md),
 [source manifest](research_report/source_manifest.json), and
 [validation record](research_report/report_validation.json)
@@ -69,13 +84,14 @@ verification.
 
 The current reader route is:
 
-1. [The uniform growing-family endpoint theorem](research_report/sections/growing_switch_exclusion.tex), Section 2, pp. 14–24. The effective exclusion is Theorem 2.3 on p. 17.
-2. [Cumulative and interrupted envelopes](research_report/sections/interrupted_envelopes.tex), Section 3, pp. 25–37. The interrupted exclusion and restart budget are Theorem 3.6 and Corollary 3.7 on p. 30; stronger occupation and sign changes are on pp. 32–35.
-3. The foundations, established reductions, [classical source connections](research_report/sections/classical_connections.tex), and [real/complex extensions](research_report/sections/complex_extensions.tex), with their separate scopes.
-4. [The revised remaining-proof decision](research_report/sections/critical_reassessment.tex), Section 37, pp. 232–240; the current coverage contract is Section 37.6, p. 236.
+1. [The uniform growing-family endpoint theorem](research_report/sections/growing_switch_exclusion.tex), Section 2, pp. 15–25. The effective exclusion is Theorem 2.3 on p. 18.
+2. [Cumulative and interrupted envelopes](research_report/sections/interrupted_envelopes.tex), Section 3, pp. 26–38. The interrupted exclusion and restart budget are Theorem 3.6 and Corollary 3.7 on p. 31; stronger occupation and sign changes are on pp. 33–35.
+3. [Actual survivor constraints](research_report/sections/source_cover_progress.tex), Section 4, pp. 38–50. Actual order is Theorem 4.1/Corollary 4.2, pp. 39–40; the interrupted score is Theorem 4.7, p. 44; prime escape and support are Theorems 4.11 and 4.14, pp. 47 and 49.
+4. The foundations, established reductions, [classical source connections](research_report/sections/classical_connections.tex), and [real/complex extensions](research_report/sections/complex_extensions.tex), with their separate scopes.
+5. [The revised remaining-proof decision](research_report/sections/critical_reassessment.tex), Section 38, pp. 245–254; the current coverage contract is Section 38.6, p. 250.
 
 Use their TeX labels and current compiled locations rather than page
-numbers copied from an older edition. The preceding 337-page and 321-page
+numbers copied from an older edition. The preceding 352-page, 337-page, and 321-page
 editions and the 305-page report dated 7 December 2026 are preserved in Git history;
 their validation and README records are archived under `research_report/history/`.
 
@@ -89,7 +105,7 @@ has an explicit entry in [relocations.json](historical/relocations.json).
 The former `research_overview/`, `output/`, and root verification directories
 are retired; the current report has no dependency on the old overview.
 
-Run `python research_report/check_sources.py` for the 745 frozen research
+Run `python research_report/check_sources.py` for the 767 frozen research
 sources and 188 formal-artifact hashes, and `python tools/check_historical.py`
 for archive integrity and preserved receipt bindings. Run old cycles only
 through `python tools/replay_historical.py --cycle 12` (or another cycle
@@ -125,6 +141,68 @@ or cofactor estimate is useful when it proves a quantitative loss,
 incompatibility, or another sufficient crossing condition. A new source-bit
 estimate is not a prerequisite for progress when a formal family maximum
 already excludes every source-compatible completion.
+
+## Results of the actual-source cover continuation
+
+The [new component](research_directions/source-cover-continuation-2026-12-08/README.md)
+retains every existing source, target, prefix, horizon, feasibility, critical
+total, and no-suffix band hypothesis. Its main results are:
+
+1. **Exact cover diagnostics.** Every valid even cap splits into eligible
+   adjacent pairs. Maximum capped capacity equals twice the maximum
+   matching size of the resulting path, and is at least
+   `max(0,d-E_0-E_1-1)`, where `d=floor(3m/4)`. Full-prefix partitions
+   have an optimal longest-block greedy rule when they exist, but one
+   locally invalid pair can prevent every such partition. A linear
+   dynamic program optimizes the full interrupted score, including both
+   start parities and the mandatory final gap. Capacity alone does not
+   pay restart costs. The existing formal slack-one central-band family
+   fails this score; its actualness is not asserted.
+2. **Actual order rigidity and distinctness.** For an actual segment
+   above `N` of length at most `h` and total valuation at most `T`,
+   `(3N)^10 >= h^10 T^133` makes every actual state comparison agree
+   with its multiplicative coefficient comparison. The inherited Rhin
+   estimate supplies the separation. The retained contract satisfies the
+   budget via `S_h<4L` and `N>L(4L)^14`. All actual checkpoints are
+   distinct; prior coefficient sign-change counts now give strict
+   extrema of the selected shallow-visit subsequence. A substitute-source
+   construction has arbitrarily many extrema with only two return types;
+   no generic growing return alphabet follows.
+3. **Prime support must grow.** Let `sigma_sh(r)` count distinct primes
+   across all `y_i+1` at selected shallow visits. Short nonzero-defect
+   returns, distinctness, and the published Beukers--Schlickewei theorem
+   give
+
+       sigma_sh(r) > (3r-866)/32,
+       sigma_sh(r) >= max(0,floor((3r-866)/32)+1).
+
+   In particular `sigma_sh(r)>=floor(r/16)` for every nonbase certified
+   parameter. The union is counted, not each individual state. A contrary
+   source bound `sigma_sh<=sigma_0` would exclude the band when
+   `3r>=32 sigma_0+866`; no such upper bound is established.
+4. **Many visits escape growing prime pools.** For any fixed finite set
+   `C` of positive odd rational centers at least one, an explicit constant
+   `R_C` and an exact finite inequality bound the number `U(C,S)` of
+   shallow visits whose shifted numerator is not `S`-smooth for any center.
+   If the prime pools vary with `m` and `2^(16|S_m|)=o(m)`, then
+
+       liminf U(C,S_m)/m >= 233093/[9000000(R_C+1)] > 0.
+
+   Here `C` is fixed, and the limit is along actual loss failures with
+   `m` tending to infinity. For `C={1}`, `R_C=7`. The pools may be chosen
+   after the trajectory. This rules out small-pool coverage of a survivor;
+   it does not supply that coverage from the source.
+
+The four current suites pass **1,294,252 exact assertions**, with independent
+internal assistant mathematical reviews and separate uniform written
+proofs. The validation checks all 745 prior frozen source hashes and 188
+historical formal-artifact hashes. No historical suite or Lean proof was
+replayed in this round. The base actual trajectory check retains its
+known barrier failure at index 216; no nonbase full orbit was materialized.
+The later report integration preserves all 745 prior bindings and adds
+the 22 new component files, for 767 frozen research sources. It preserves
+all 1,058 prior labels, 297 statement blocks, and 276 proof environments.
+Its compiled theorem locations and PDF checks are in the report validation.
 
 ## Results of the interrupted-envelope continuation
 
@@ -194,7 +272,7 @@ assistant reviews, and a reproducible validation driver. Its results are:
    A final-only cap also permits division frontloading and cannot replace
    the hypothesis at every prefix.
 
-The four current-round finite suites pass 56,877 exact assertions;
+That round's four finite suites pass 56,877 exact assertions;
 the independent rerun of one suite is not double-counted. The milestone
 research validation preserved the then-current 724 source hashes and
 188 historical formal-artifact hashes without replaying historical suites.
@@ -298,18 +376,21 @@ retains it in Section 2 and extends it in Section 3.
 
 ## Next concrete decision
 
-Read the [new cumulative and interrupted-cap results](research_directions/switch-defect-continuation-2026-12-08/README.md)
+Read the [new actual-survivor constraints](research_directions/source-cover-continuation-2026-12-08/README.md)
 first, then `grow:section` in the [opening theorem chapter](research_report/sections/growing_switch_exclusion.tex),
 then `reassess:contract` and `reassess:decoder` in the
 [revised assessment](research_report/sections/critical_reassessment.tex)
 before expanding computation.
 
-The next missing bridge is now specific: prove that an actual candidate
-has a qualifying interval cover, or bound its violations/restarts or
-occupation strongly enough to contradict the new necessary conditions.
-The explicit partition criterion is conditional; replaying its tests on
-one input does not prove its membership premise for all parameters.
-Do not repeat the settled initial-envelope or interrupted-cap maxima.
+The next missing bridge is now specific: force a qualifying interrupted
+score from the actual source, or contradict the necessary weighted
+occupation, selected actual extrema, or prime-support conditions. The
+full-prefix partition criterion can fail at one local pair; the interrupted
+score is the more flexible target. Replaying the exact cover algorithms on
+one input does not prove a uniform source theorem. Distinctness and the
+unit-equation degeneracy split have now been supplied; prime coverage or a
+contrary support upper bound remains missing. Do not repeat the settled
+envelope maxima, cover optimization, or generic distinctness argument.
 
 1. **Aggregate loss and occupation:** use the certified progression `r=4+2^54 j`, actual
    prefix `p=16` and `t=51`, `n=floor(17L/8)`, and critical total `s=U_n`.
@@ -326,10 +407,14 @@ Do not repeat the settled initial-envelope or interrupted-cap maxima.
    do not provide that upper bound. The strict loss test also cannot
    hold if every exposed slack is at most three.
    A further alternative is an upper bound violating the new full-span
-   sign-change count or the earlier short-return requirements. A finite return dictionary does not supply the
-   phase-unit theorem's fixed-prime coverage: the generic counterfamily
+   actual selected-extrema count or the earlier short-return requirements.
+   A finite return dictionary does not supply the phase-unit theorem's
+   fixed-prime coverage: the generic counterfamily
    rules out deriving it from actualness, distinctness, and bounded
-   height alone. A direct complete-word cylinder test at a shallow
+   height alone, and a two-type actual family permits linearly many turns.
+   Any prime-support or shifted-coverage estimate must contradict the new
+   explicit lower bounds; the source's arithmetic shape alone is not such
+   an estimate. A direct complete-word cylinder test at a shallow
    return still requires at least `(L-65)/2` preceding parameter bits.
 
 2. **Further family exclusions and full-source arithmetic:** the fixed-base three-bit decoder is proved

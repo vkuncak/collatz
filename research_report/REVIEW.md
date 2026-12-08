@@ -1,3 +1,81 @@
+# Review: actual survivor constraints and the missing source cover
+
+Date: 8 December 2026. Corrected research milestone:
+`f68baec71232d8c1e0fa90145a479cb24575f6b8`.
+Initial research milestone: `1dd33a4758fbd37d87706039c01f994af7ac7bf1`.
+Branch: `research/source-cover-continuation-2026-12-08`.
+
+This edition adds complete proofs of exact cap-cover diagnostics, actual
+state-order rigidity, quantitative shallow prime-support growth, and
+simultaneous escape from a fixed center dictionary over moderately
+growing prime pools. The new results constrain actual candidates that
+survive the earlier endpoint exclusions. They do not supply a qualifying
+source cover or a contradictory arithmetic upper bound, and do not
+increase the excluded actual-source domain by themselves.
+
+Independent internal assistant reviews checked each mathematical source
+and its report transcription. The full source progression, canonical
+checkpoint, original descent target, sixteen valuations, horizon,
+critical total, feasibility hypotheses, and no-suffix central band are
+retained. The source-case endpoint band is explained in the introduction
+and opening of Section 4: a family maximum below the band excludes that
+family, while a complete descent argument still needs actual coverage
+and the other input cases.
+
+The cover review distinguishes maximum capacity from the restart score.
+A path matching computes the former; a dynamic program computes the
+latter with both start parities and the final gap. A full-prefix
+partition can fail at one bad pair. The formal slack-one control does
+not assert an actual source-compatible survivor.
+
+The dynamics review checks the exact positive logarithmic correction,
+Rhin coefficient height, strictness at budget equality, and the elementary
+integer budget for the retained horizon. Its actual extrema concern the
+selected shallow-visit subsequence. The two-return-type construction
+uses another source; it is a limit on a generic argument, not a
+counterexample to the prescribed-source objective.
+
+The arithmetic review checks the published Beukers--Schlickewei input,
+the coefficient-pair rank increment, actual pair distinctness, zero-defect
+chain bound, and the vertex-deletion count. The prime-growth theorem
+counts the union of supports. The general limit fixes the return cutoff
+before taking the limit and then increases it; prime pools may depend
+on the source, but centers remain fixed. No coverage premise is imported
+from a unit-equation bound.
+
+The editorial pass corrected a directional ambiguity: a contrary
+**escape upper bound**, or sufficiently strong **coverage lower bound**,
+would contradict the new escape lower bound. A coverage upper bound would
+not. This correction was recorded in the component README/review and a
+second research milestone; mathematical statements, proofs, verifier
+logic, and the four suite receipts did not change. Repeated validation
+is not added to the 1,294,252 recorded exact suite assertions.
+
+The report preserves all 745 earlier frozen source hashes and adds the
+22 component files. All 1,058 earlier labels, 297 statement blocks, and
+276 proof environments are retained without changing their bodies.
+The new source macro resolves archived logical paths at the current
+pinned snapshot, preserving the old hash bindings. The previous
+352-page PDF remains in Git, with its three metadata records archived
+byte for byte. The already merged 150-file cleanup remains intact.
+
+The final build, reference checks, compiled source hashes, actual PDF
+page locations, and direct visual-review scope are recorded in
+[report_validation.json](report_validation.json). Earlier inspection
+passes are not substituted for the final rendered version. The new
+chapter and changed front matter and assessment/evidence pages are the
+visual-review targets; a full visual audit of every historical page is
+not claimed.
+
+These are internal assistant reviews, not external peer review. The new
+published input and the inherited Rhin source limitation are explicit.
+No historical research suite or Lean proof was replayed, and no new
+formalization is asserted. The [continuation checkpoint](../CONTINUATION.md)
+identifies the next sufficient source implication. Earlier entries below
+retain the evidence and scope of their own rounds.
+
+---
+
 # Review: interrupted envelopes, stronger survivor conditions, and archival cleanup
 
 Date: 8 December 2026. Frozen research milestone:

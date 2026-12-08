@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "baseline_commit": "2276b243f2dfa5555e2abce3d4abfb1e8b108393",
+  "assertions": 362058,
+  "counts": {
+    "capacity_shallow_bridge_controls": 26971,
+    "score_comparisons": 107884,
+    "exhaustive_feasible_prefixes": 26711,
+    "larger_deterministic_prefixes": 260,
+    "slack_one_phase_length_controls": 9536,
+    "single_obstruction_controls": 64
+  },
+  "cost_controls": [
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      7,
+      9,
+      2
+    ],
+    [
+      3,
+      15,
+      5
+    ],
+    [
+      108477,
+      1530000,
+      60000
+    ]
+  ],
+  "source_sha256": {
+    "research_directions/source-cover-continuation-2026-12-08/cover/verify_cap_covers.py": "8d8a623e93228a9c1c71ed7d6ce3250a4224bf9a3c337d132ae7c3843e4dbb0f",
+    "research_directions/source-cover-continuation-2026-12-08/cover/CANONICAL_CAP_COVERS.md": "6ec5a852e16e9fda5e66c9fd3dba255aeb8e906a56434ba12fb428fc59251e18",
+    "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md": "e3da09282393b5f37f0ff52e9085999d096b5e7e60de6eeef12d2d7abbcfac5f",
+    "research_directions/switch-defect-continuation-2026-12-08/review/SCATTERED_SWITCH_LIMITATION.md": "13b58d3d8eaa1919ad8113f8636179e9d112e40a6a1c821f64a9d66bba9fbeec"
+  },
+  "scope": [
+    "Exact integer-power barrier phases and finite feasible cumulative prefixes.",
+    "Compare linear cover algorithms with exhaustive interval/schedule recurrences.",
+    "Matching capacity allows gaps, either start parity, and unlimited blocks.",
+    "Full-prefix greedy result applies only to adjacent even blocks covering the whole even prefix.",
+    "Slack-one and isolated-pair controls are formal; no prescribed-source compatibility or actual survivor is asserted.",
+    "Uniform results rely on the written proofs; no actual-source cover theorem, historical replay, or Lean build."
+  ]
+}

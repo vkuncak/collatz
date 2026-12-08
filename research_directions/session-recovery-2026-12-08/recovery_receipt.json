@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "kind": "documentation_recovery",
+  "recorded_at_utc": "2026-12-08T08:31:15.602388+00:00",
+  "baseline_commit": "b8b503f677b09b732b8782438d9797366065ca09",
+  "branch": "docs/recover-session-handoff-2026-12-08",
+  "report": {
+    "path": "research_report/collatz_ordinal_report.pdf",
+    "pages": 305,
+    "bytes": 1636888,
+    "sha256": "02dc65885b11466ec18a8e46771af01d3be00ef41188c16e2be6e5d7b6f604db",
+    "matches_user_supplied_pdf_byte_for_byte": true,
+    "frozen_research_snapshot": "cf3019338266c720037660da2b5e70965ac04706"
+  },
+  "supplied_notes": {
+    "original_name": "more-notes.md",
+    "preserved_path": "research_directions/session-recovery-2026-12-08/progress-notes.md",
+    "bytes": 2448,
+    "sha256": "5612d34cae246599b5ac6ee818ac8dd76350b8219bfcbf2a93f3ebcd9995ccb8",
+    "preserved_byte_for_byte": true,
+    "status": "Reported later claims; proofs not recovered"
+  },
+  "repository_observations": {
+    "fetched_remote_heads": [
+      "origin/docs/latex-research-report a0429c2205563efcdc3a82da491707f5dc763bb7",
+      "origin/main b8b503f677b09b732b8782438d9797366065ca09",
+      "origin/research/actual-parity-balance 8e6f2b8feac2a7503ccf3a09090ddcd7527d16ac",
+      "origin/research/inverse-certificates 08973ac0b045b1217e6f0a92a235c10bc2725fb4",
+      "origin/research/residual-parameter-cylinders 1f3a7ddfa7d38180f1b1930a6c19c6041b48533c",
+      "origin/research/residual-prefix-suffix 526ad71a935d89fa34966a92b2b82598bfac1aa5",
+      "origin/research/residual-slack-profiles 9fc28e24a411a052a33624361e6ddc2ca38aa6be"
+    ],
+    "recent_pull_requests_inspected": 20,
+    "open_pull_requests_before_recovery": 0,
+    "latest_merged_pull_requests": [
+      {
+        "number": 22,
+        "url": "https://github.com/vkuncak/collatz/pull/22",
+        "head_sha": "6b42662af201a4b09890f122922ad87673e21c03",
+        "merged_at": "2026-12-08T08:22:56Z"
+      },
+      {
+        "number": 21,
+        "url": "https://github.com/vkuncak/collatz/pull/21",
+        "head_sha": "8070ccadcb976656eac36485926c118fae294c28",
+        "merged_at": "2026-12-08T08:22:41Z"
+      }
+    ],
+    "late_proofs_located_in_inspected_sources": false,
+    "unpublished_prior_session_files_available": false
+  },
+  "integrity_check": {
+    "command": "python research_report/check_sources.py",
+    "exit_code": 0,
+    "research_source_hashes_verified": 664,
+    "cited_paths": 256,
+    "formal_artifact_hashes_verified": 188,
+    "formal_receipts": 11,
+    "historical_recorded_lean_declarations": 464,
+    "scope": "Integrity of recorded artifacts only; no research-suite or Lean replay"
+  },
+  "review": {
+    "pdf_map_and_provenance": "Approved by a separate ordinary review; source pages visually checked",
+    "mathematical_status": "Approved by a separate ordinary review; three precision edits and optional definitions incorporated",
+    "visual_pdf_pages": [
+      173,
+      177,
+      178,
+      192
+    ],
+    "external_peer_review": false
+  },
+  "scope": {
+    "existing_tracked_files_changed": false,
+    "report_rebuilt": false,
+    "new_mathematical_theorem": false,
+    "historical_research_suites_replayed": false,
+    "lean_replayed": false,
+    "prior_session_cancelled_by_this_work": false
+  },
+  "documentation_sha256": {
+    "AGENTS.md": "82c2f470cfd817842905d84a1e23a6d2d6732b09dc9d11b5f2516b9fb1d31311",
+    "CONTINUATION.md": "530ce7969b5b284618d0dece7b38c9d82cd540fa2271d45d11282e7c0dec90a6",
+    "research_directions/session-recovery-2026-12-08/RECOVERY.md": "0513c4763ca79bba1b695ec985837c5b52c6ca3df65b1fbd9b740bef7a2661f5",
+    "research_directions/session-recovery-2026-12-08/progress-notes.md": "5612d34cae246599b5ac6ee818ac8dd76350b8219bfcbf2a93f3ebcd9995ccb8"
+  },
+  "whitespace_review": {
+    "scope": "Authored documents checked with git diff --cached --check; verbatim supplied notes checked by byte identity",
+    "verbatim_note_exception": "The supplied notes end with a blank line. It is preserved, so the default whole-diff whitespace check reports a new blank line at EOF for that file."
+  }
+}

@@ -1,0 +1,273 @@
+\section{Real and complex extensions: exact facts and numerical exploration}
+\label{holo:section}
+
+The integer rule admits many continuous real and entire complex
+interpolations. They provide useful geometric questions and pictures,
+but the choice of interpolation matters. Write $F_{\mathbb C}$ and
+$G_{\mathbb C}$ for the two maps here; the explorer labels them
+$F$ and $G$. Neither is the rational generator $G$ of
+Section~\ref{rat:section}.
+
+\subsection{Trigonometric interpolation and the affine multiplier}
+\label{holo:cosine}
+
+The half-angle weights distinguish even and odd integers:
+\begin{align}
+ F_{\mathbb C}(z)
+ &=\frac z2\cos^2\frac{\pi z}{2}
+       +\frac{3z+1}{2}\sin^2\frac{\pi z}{2}\notag\\
+ &=z+\frac14-\left(\frac z2+\frac14\right)\cos(\pi z).
+ \label{holo:F}
+\end{align}
+These are ordinary complex squares, not squared absolute values.
+The function is entire, satisfies $F_{\mathbb C}(n)=\C(n)$
+at every integer, and respects complex conjugation.
+Squaring $\cos(\pi n)$ without the half-angle would erase the
+parity distinction. This is the real extension studied by
+\citet{chamberland1996continuous}.
+
+Differentiation gives
+\[
+ F_{\mathbb C}'(z)=1-\tfrac12\cos(\pi z)
+       +\pi(\tfrac z2+\tfrac14)\sin(\pi z),\qquad
+ F_{\mathbb C}'(n)=
+ \begin{cases}1/2,&n\ {\rm even},\\3/2,&n\ {\rm odd}.\end{cases}
+\]
+Consequently, along an integer prefix of $k$ shortcut steps
+with $s$ odd inputs,
+\begin{equation}
+ (F_{\mathbb C}^{\circ k})'(n)=3^s/2^k.
+ \label{holo:multiplier}
+\end{equation}
+This is exactly the report's affine multiplier. For $m$
+odd-to-odd steps with total division exponent $S_m$, it is
+$3^m/2^{S_m}$. Likewise,
+$\cos(\pi F_{\mathbb C}^{\circ j}(n))=1-2[S^jQ(n)]_0$,
+where $[q]_0=q\bmod2$. The cosine observable recovers the
+already encoded parity bit. Neither identity bounds its
+frequency or the ordered offset.
+
+There is also a precise local limitation:
+\[
+ F_{\mathbb C}(n+u)-F_{\mathbb C}(n)-F_{\mathbb C}'(n)u
+ =(-1)^n\left(\frac n2+\frac14+\frac u2\right)
+                  (1-\cos(\pi u)).
+\]
+The error is $O((1+|n|)|u|^2)$ for small complex $u$.
+A linearization on one fixed-size neighborhood cannot therefore
+be propagated uniformly along a growing integer trajectory
+without an additional estimate.
+
+\subsection{Attracting cycles and a nonreal family returning to zero}
+\label{holo:examples}
+
+The fixed point $0$ has multiplier $1/2$, and the integer
+cycle $1\leftrightarrow2$ has return multiplier $3/4$.
+Both attract open complex neighborhoods. Any integer reaching
+$1$ has an open neighborhood in that basin by continuity
+of its finite prefix iterate.
+
+Every positive integer cycle would be attracting for this
+particular interpolation: its affine return is $n=an+b$,
+with $b>0$, so $a=3^s/2^k<1$. This observation does not
+exclude additional positive cycles. In contrast, $-1$ is
+a repelling fixed point with derivative $3/2$ and belongs
+to the Julia set. Chamberland's classification of the two
+attracting cycles within its specified invariant real interval must not be
+extended to a classification of the whole positive line
+\citep[Theorems~3.2--3.3]{chamberland1996continuous}.
+
+\begin{proposition}[Arbitrarily large nonreal inputs converging to zero]
+\label{holo:nonreal-zero}
+Put $\alpha=\operatorname{arcosh}(2)/\pi$.
+For every $k\in\mathbb Z$,
+\[
+ F_{\mathbb C}(2k\pm i\alpha)=-\frac14,
+ \qquad F_{\mathbb C}^{\circ j}(2k\pm i\alpha)\longrightarrow0.
+\]
+\end{proposition}
+\begin{proof}
+The factorization
+$F_{\mathbb C}(z)+1/4=(z+1/2)(1-\tfrac12\cos(\pi z))$
+gives the first equality. Also
+$F_{\mathbb C}(-1/4)=-\sqrt2/16$. For $0<t\le1/4$,
+\[
+ F_{\mathbb C}(-t)=-t/2+(1/2-t)\sin^2(\pi t/2),
+ \qquad
+ 0<(1/2-t)\sin^2(\pi t/2)
+ \le\pi^2t^2/8\le\pi^2t/32<t/2.
+\]
+Hence $-t/2<F_{\mathbb C}(-t)<0$, proving convergence.
+\end{proof}
+
+There is therefore no universal modulus cutoff certifying
+escape for $F_{\mathbb C}$. Even on integers, arbitrarily
+large powers of two return to the positive two-cycle.
+One-step growth can nevertheless be very large:
+\[
+ F_{\mathbb C}(iy)=\frac{1-\cosh(\pi y)}4
+             +iy\bigl(1-\tfrac12\cosh(\pi y)\bigr).
+\]
+Numerically $F_{\mathbb C}(i)\approx-2.647988-4.795977i$
+and its next image is approximately
+$2.904697\cdot10^6-3.556980\cdot10^6i$.
+These finite evaluations do not prove permanent escape.
+Existence of some escaping orbits follows instead from the
+theorem for transcendental entire functions
+\citep{eremenko1989iteration}. Attracting basins, escaping
+sets, and Julia sets remain different classifications.
+
+\subsection{Critical integers and the wandering-domain implication}
+\label{holo:modified}
+
+The specified modification in \citet[Question~8.12 and
+Remark~8.13]{schleicher2010entire} is
+\begin{equation}
+ G_{\mathbb C}(z)=F_{\mathbb C}(z)
+       +\frac{(\tfrac12-\cos(\pi z))\sin(\pi z)}{\pi}.
+ \label{holo:G}
+\end{equation}
+The added term vanishes at each integer and its derivative
+there is $\tfrac12(-1)^n-1$. Thus
+$G_{\mathbb C}(n)=\C(n)$ and $G_{\mathbb C}'(n)=0$.
+All integer cycles are superattracting for this map.
+
+The construction of \citet{letherman1999holomorphic}, as
+specified in Schleicher's account, puts every integer in
+the Fatou set and excludes integers from Baker domains.
+Any non-eventually-periodic integer belongs to a wandering
+domain: a Fatou component whose successive component
+images do not repeat. These are properties of the specified
+construction, not consequences of matching integer values
+or of having zero derivative at those values alone.
+For the raw cosine map, the repelling point $-1$ already
+contradicts all-integer Fatou containment.
+
+A nonrepeating integer orbit leaves every finite set, so
+its modulus tends to infinity. A theorem excluding
+wandering domains containing positive integers for
+$G_{\mathbb C}$ would therefore exclude divergent positive
+integer orbits. Possible additional positive cycles would
+still need a separate argument. The cited sources do not
+prove the required wandering-domain exclusion. Equivalently,
+for either chosen map, Collatz asks whether every positive
+integer is in the basin of $1\leftrightarrow2$; convergence
+of a discrete integer orbit to that cycle forces a finite hit.
+
+The primary-source access record matters here. The 1999
+publisher abstract and Schleicher's explicit survey were
+checked; the full original 1999 paper was not recovered in
+this review. No theorem number from that paper or arbitrary
+interpolation-parameter extension is asserted.
+
+\subsection{The extension and the topology cannot be interchanged}
+\label{holo:nonuniqueness}
+
+For any entire $H$, $F_{\mathbb C}(z)+\sin(\pi z)H(z)$
+has the same integer values. In particular,
+\[
+ H_\lambda(z)=
+       \bigl((\lambda-1)\cos(\pi z)+1/2\bigr)/\pi
+\]
+makes the derivative at every integer equal to $\lambda$.
+The choice $\lambda=0$ gives \eqref{holo:G}; $\lambda=2$
+makes every integer cycle repelling while preserving the
+integer trajectory. Even fixed integer derivatives leave
+the freedom to add $\sin^2(\pi z)H(z)$. Stability and the
+appearance of a fractal picture are therefore properties
+of a specified interpolation.
+
+The arithmetic extension on odd-denominator rationals is
+not a restriction of any continuous real interpolation.
+For a fixed real $x$, choose odd denominators $b\to\infty$
+and even and odd numerators each within one of $bx$.
+Both rational sequences approach $x$, and odd cancellation
+preserves their respective parities. Their arithmetic
+images approach $x/2$ and $(3x+1)/2$. These limits agree
+only at $x=-1/2$, so no function continuous on the whole
+real line can agree with both rational branches everywhere.
+For example,
+\[
+ \C(1/3)=1,\qquad F_{\mathbb C}(1/3)=3/8.
+\]
+In particular, a positive source's dyadic proximity to a
+negative rational periodic anchor is not a small complex
+perturbation. Rational arithmetic cycles and complex
+attracting cycles cannot be substituted for each other.
+
+The earlier Fourier work is also different. It studies
+characters on finite residue groups and cancellation in
+word ensembles under stated conditioning. The trigonometric
+interpolation uses an entire function agreeing at isolated
+integers. The parity observable above is an exact overlap,
+but no Fourier-discrepancy theorem becomes a pointwise
+complex basin theorem, or conversely, without a separate
+transfer preserving its hypotheses.
+\source{research_directions/related-work-dyadic-holomorphic-2026-12-08/HOLOMORPHIC_EXTENSIONS.md}
+
+\subsection{The offline explorer and the status of its pictures}
+\label{holo:explorer}
+
+The repository's \texttt{complex-explorer/index.html} is a
+self-contained HTML, CSS, and JavaScript explorer. Open it
+locally without a server or installation. It supports
+pointer-centered zoom, pan, preset regions, orbit inspection,
+iteration and threshold controls, saved views, cancellation,
+and PNG export. The configuration block
+\texttt{EXPLORER\_CONFIG} and the shared
+\texttt{createKernel(cfg)} function expose the numerical
+parameters and map formulas for modification.
+
+The finite classification labels proximity to zero, the
+positive integer two-cycle, the listed extra real cycle
+of $F_{\mathbb C}$, or listed negative cycles of
+$G_{\mathbb C}$. With default settings, a label requires
+five consecutive samples within $10^{-7}$ of the listed
+set. Colored bands instead record the first crossing of
+a chosen modulus threshold. Dark or gray regions mean
+an exhausted iteration budget or a numerical limit,
+not certified Julia-set membership.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.90\textwidth]{../research_directions/report-reassessment-2026-12-08/figures/complex_F.png}\\[6pt]
+\includegraphics[width=.90\textwidth]{../research_directions/report-reassessment-2026-12-08/figures/complex_G.png}
+\caption{Finite numerical portraits of the cosine map
+$F_{\mathbb C}$ (top) and critical-integer map
+$G_{\mathbb C}$ (bottom), generated from the explorer's shared
+kernel. Both views have center $1.45+0i$, horizontal width
+$4.5$, and vertical height $3$, sampled at $768\times512$
+pixels for at most 120 iterations with modulus threshold
+$10^6$. Green and blue indicate proximity to zero and
+$1\leftrightarrow2$; purple in the top panel indicates
+the listed extra real cycle, and amber in the bottom panel
+indicates listed negative cycles. Other bands and gray areas
+record threshold or numerical stops. These are numerical
+classifications of sampled points, not certified basin
+boundaries, escape sets, or browser screenshots.}
+\label{holo:portraits}
+\end{figure}
+
+The implementation uses double precision, reduces real
+trigonometric arguments near integers, and handles real
+safe integers with the exact shortcut branch. Numerical
+safeguards stop before trigonometric evaluation at
+$|\operatorname{Im}z|>100$ or
+$|\operatorname{Re}z|>10^{12}$; they are not mathematical
+escape criteria.
+
+Independent 70-digit formula evaluations at 90 complex
+samples gave a maximum scaled discrepancy of approximately
+$9.42\cdot10^{-16}$. All 402 integer comparisons on
+$-100,\ldots,100$ for the two maps passed. Worker and
+main-thread pixels matched byte for byte with default
+and deliberately edited configurations. Interaction
+logic was exercised in a DOM/canvas harness. An actual
+browser layout preview was unavailable, and that harness
+does not certify browser appearance or native interaction
+policies. The figures use the mathematical kernel directly.
+These checks validate the stated finite calculations,
+not arbitrary later edits or a uniform dynamical theorem.
+\source{complex-explorer/README.md}
+\source{complex-explorer/VALIDATION.md}
+\source{complex-explorer/index.html}

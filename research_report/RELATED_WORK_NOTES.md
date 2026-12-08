@@ -1,27 +1,39 @@
-# Related-work additions prepared on 8 December 2026
+# Related-work integration status — 8 December 2026
 
-This is the requested integration note for the next report revision.
-The complete review is in
+This revision integrates the dyadic and holomorphic related work into the
+report sources through
+[classical_connections.tex](sections/classical_connections.tex) and
+[complex_extensions.tex](sections/complex_extensions.tex), both included by
+[main.tex](main.tex). The original review and its historical inspection
+record remain in
 [the dyadic and holomorphic related-work component](../research_directions/related-work-dyadic-holomorphic-2026-12-08/README.md).
-The frozen report and PDF have not been regenerated for this note.
+Compilation and report validation are recorded in
+[report_validation.json](report_validation.json).
 
 ## Placement and editorial decisions
 
-| Existing location | Addition |
+| Implemented report location | Integrated content |
 |---|---|
-| `sections/introduction.tex`, Published background and proof status | Credit Bernstein 1994 explicitly for the inverse parity series; distinguish dyadic coding from real/holomorphic interpolation. |
-| `sections/background_dyadic.tex`, inverse series and rational periodic states | Add the 1994 ordinary-step convention, normalize to shortcut time, and retain the direction `Phi(rational codes) subset rational states`. |
-| `sections/background_dyadic.tex`, rational periodic states | Identify Lagarias 1990, Theorem 2.1, as classification of periodic states; least period can divide the chosen word length. |
-| `sections/actual_parity.tex` and the source-selection discussion | Add the proved comparison with Lagarias 1985, Theorem E: `N_r` is the least representative left unresolved at a sufficiently long first coefficient crossing. |
-| A short related-work subsection near the dyadic background | Introduce Chamberland and Letherman-Schleicher-Wood, with their specific functions and exact theorem scopes. |
-| `sections/limits_next_steps.tex` | Separate the wandering-domain strategy from the current finite source/carry objective; mention the incompatible modulus hypothesis in Lagarias 1990's distribution results. |
+| [classical_connections.tex](sections/classical_connections.tex), `classical:clocks` | Bernstein 1994 attribution, inverse-series orientation, ordinary/shortcut clock conversion, and the direction from rational codes to rational states. |
+| [classical_connections.tex](sections/classical_connections.tex), `classical:cycles` | Lagarias 1990's rational periodic-state parametrization, least-period qualification, reduced denominators, and the actual source cylinder. |
+| [classical_connections.tex](sections/classical_connections.tex), `classical:completions` | The extra terminal oddness bit and the relationship between periodic anchors and chronological rational completions. |
+| [classical_connections.tex](sections/classical_connections.tex), `classical:least-representative` | The proved comparison with Lagarias 1985, Theorem E: `N_r` is the least cylinder representative at its first coefficient crossing, with the theorem's threshold retained. |
+| [classical_connections.tex](sections/classical_connections.tex), `classical:counting` | What density and numerator-counting results leave unresolved, including the modulus restrictions in Lagarias 1990. |
+| [complex_extensions.tex](sections/complex_extensions.tex), `holo:cosine` and `holo:examples` | Chamberland's cosine interpolation, exact integer derivatives, local remainder, attracting-cycle scope, and the nonreal family converging to zero. |
+| [complex_extensions.tex](sections/complex_extensions.tex), `holo:modified` and `holo:nonuniqueness` | The specified Letherman-Schleicher-Wood/Schleicher extension, wandering-domain implication, interpolation freedom, and incompatibility with the rational parity extension in the real topology. |
+| [complex_extensions.tex](sections/complex_extensions.tex), `holo:explorer` and figure `holo:portraits` | The offline explorer, finite numerical portraits, recorded validation, and limits of numerical classification. |
+| [critical_reassessment.tex](sections/critical_reassessment.tex), `reassess:ranking` and `reassess:comparison` | The relative research role of the complex route, the finite source/carry task, and the broader safe crossing objective. |
 
-Existing bibliography keys `lagarias1985`, `bernstein1996`, and
-`lagarias1990cycles` are already present. Additional entries are prepared in
-[references.bib](../research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib).
+The report bibliography [references.bib](references.bib) now contains
+`bernstein1994noniterative`, `chamberland1996continuous`,
+`letherman1999holomorphic`, `schleicher2010entire`, and
+`eremenko1989iteration` alongside `lagarias1985`, `bernstein1996`,
+and `lagarias1990cycles`. The component's original
+[reference additions](../research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib)
+remain part of the historical review record.
 The 1985 article's full title is *The 3x+1 Problem and Its Generalizations*.
 
-## Prepared related-work text
+## Integrated related-work summary and source cautions
 
 The dyadic parity code and its inverse are classical. In the present
 notation, `Q` sends a state to its shortcut parity sequence and `Phi=Q^{-1}`.
@@ -90,16 +102,24 @@ anchors and complex attracting cycles cannot be interchanged.
 
 ## Companion visualization
 
-[complex-explorer/index.html](https://github.com/vkuncak/collatz/blob/18938a3122345f6ff31ffd01f0bef65365ba19bd/complex-explorer/index.html), proposed in a separate PR, is a
-self-contained offline explorer for `F` and `G`. It permits zooming,
-panning, finite orbit inspection, and PNG export. Its classifications
-are finite numerical observations, with explicit excursion and
-precision limits. It is an explanatory companion, not proof evidence.
+[complex-explorer/index.html](../complex-explorer/index.html) is the
+self-contained offline explorer for `F` and `G` described in the integrated
+section `holo:explorer`. It permits zooming, panning, finite orbit inspection,
+and PNG export. Its classifications are finite numerical observations,
+with explicit excursion and precision limits. Figure `holo:portraits`
+uses its shared mathematical kernel; the
+[validation record](../complex-explorer/VALIDATION.md) states the checks
+and their limits. The [earlier standalone snapshot](https://github.com/vkuncak/collatz/blob/18938a3122345f6ff31ffd01f0bef65365ba19bd/complex-explorer/index.html)
+provides the historical companion reference. The explorer is an explanatory
+companion, not proof evidence.
 
-## Integration gate
+## Integration and validation record
 
-When these additions are incorporated into the built report, update its
-bibliography, source citations, provenance manifest, and report validation
-record together, following the existing build instructions. Do not silently
-rewrite historical source hashes or promote the unrecovered late-session
-claims into the established theorem set.
+This revision incorporates the new sections and bibliography into the report
+sources. Compilation results and build checks belong to
+[report_validation.json](report_validation.json); that record determines the
+status of a generated PDF. Source citations and the provenance manifest are
+maintained with the revision under the report's build instructions.
+Historical source hashes and inspection records retain their historical
+meaning. The unrecovered late-session claims remain research leads and are
+not promoted into the established theorem set by this integration.

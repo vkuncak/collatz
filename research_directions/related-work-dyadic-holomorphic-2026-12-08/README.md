@@ -130,9 +130,11 @@ This proves that a chronological completion at a known periodic anchor
 If that anchor is odd, the terminal bit at `S_m` is also one. If it is
 even, the terminal oddness condition has not been imposed.
 
-For an arbitrary rational `c`, the finite affine expression is still
-rational, but eventual periodicity of the tail `Q(-c)` is not supplied by
-this identity. In particular the project's target center `c=-N` must not
+For `c` in `Q ∩ Z_2`, the finite affine expression is rational, but
+eventual periodicity of the tail `Q(-c)` is not supplied by this identity.
+The parity map `Q(-c)` requires that odd-denominator domain; the finite
+affine expression alone can also be formed for other rational centers.
+In particular the project's target center `c=-N` must not
 be declared periodic without a separate argument. This is consistent with
 the existing [cross-coordinate bridge](../trajectory-bridges/CROSS_COORDINATE_BRIDGES.md).
 

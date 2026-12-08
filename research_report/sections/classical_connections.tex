@@ -1,0 +1,348 @@
+\section{Classical dyadic coding, rational cycles, and the selected source}
+\label{classical:section}
+
+The four-paper review connects the report to
+Bernstein's inverse series \citep{bernstein1994noniterative},
+the conjugacy study of \citet{bernstein1996}, and
+Lagarias's stopping-time survey and rational-cycle classification
+\citep{lagarias1985,lagarias1990cycles}. Much of the algebra is already
+present in this report. The useful additions are precise attribution,
+conversion of iteration conventions, and identification of the exact
+point at which a classical theorem leaves the prescribed source
+unsettled. None of the connections below supplies a new uniform
+residual-descent theorem.
+
+\subsection{Two coding directions and two iteration clocks}
+\label{classical:clocks}
+
+Keep the shortcut map $\C$ of \eqref{intro:map}, and put
+$S(q)=(q-(q\bmod2))/2$ on $\mathbb Z_2$. The maps in
+Theorem~\ref{bgdyadic:conjugacy} satisfy
+\[
+ Q\C=SQ,\qquad \C\Phi=\Phi S,\qquad \Phi=Q^{-1},
+ \qquad
+ \Phi\left(\sum_{j\ge0}2^{d_j}\right)
+       =-\sum_{j\ge0}\frac{2^{d_j}}{3^{j+1}}.
+\]
+Thus $Q$ sends a state to its chronological parity code; $\Phi$ sends
+a code to its state. The main finite permutation-cycle results of
+\citet{bernstein1996} concern iterates of $\Phi\bmod2^n$, not iterates
+of $\C$. They therefore do not give an ordinary-size bound for a
+Collatz trajectory merely by changing the notation for iteration.
+
+The conjugacy in \citet{bernstein1994noniterative} uses the ordinary
+odd step $3x+1$. Write $\C_{\rm ord}$ for that convention and
+\[
+ H(q)=
+ \begin{cases}q/2,&q\equiv0\pmod2,\\q-1,&q\equiv1\pmod2.\end{cases}
+\]
+The same inverse series satisfies $\C_{\rm ord}\Phi=\Phi H$.
+For odd $q$, $H^2(q)=(q-1)/2=S(q)$, while an even input needs
+only one step. A shortcut prefix of length $k$ with $s$ odd inputs
+therefore takes $k+s$ ordinary steps. Its binary code is not the
+parity stream of that expanded ordinary trajectory.
+
+The precise finite remainder is
+\[
+ x=-\sum_{d_j<k}\frac{2^{d_j}}{3^{j+1}}
+       +\frac{2^k}{3^s}\C^k(x).
+\]
+The remainder is divisible by $2^k$ in $\mathbb Z_2$ without any
+ordinary boundedness assumption. Its dyadic limit does not imply a
+real limit: along the odd orbit of $1$ the corresponding positive
+partial sum equals $(4/3)^m-1$ and diverges in $\mathbb R$.
+
+For $\mathcal R=\mathbb Q\cap\mathbb Z_2$, the proved direction is
+$\Phi(\mathcal R)\subseteq\mathcal R$; equivalently, a rational
+parity code gives an eventually periodic orbit. The reverse
+inclusion is the Periodicity Conjecture. Even eventual periodicity
+of every positive integer would still require cycle selection.
+The stronger exact criterion of
+Proposition~\ref{rat:denominator-three} is
+\[
+ n\in\Pos,\quad
+ n\hbox{ reaches }1
+ \quad\Longleftrightarrow\quad 3Q(n)\in\mathbb Z.
+\]
+Here $\mathbb Z$ means ordinary integers. Replacing it by
+$\mathbb Z_2$ makes the condition automatic.
+\source{research_directions/related-work-dyadic-holomorphic-2026-12-08/BERNSTEIN_1994_1996.md}
+
+\subsection{Periodic completion and actual finite words}
+\label{classical:cycles}
+
+For a binary word $w$ of length $h\ge1$, odd count $s$, and ordered
+numerator $B_w=\beta(w)$, put
+\[
+ \C_w(x)=\frac{3^s x+B_w}{2^h},\qquad
+ \Delta_w=2^h-3^s,\qquad
+ p_w=\frac{B_w}{\Delta_w}.
+\]
+The denominator is nonzero and odd. Lagarias's Theorem~2.1
+\citep[pp.~36--37]{lagarias1990cycles} identifies these rational
+periodic states. The inverse constructors $I_0(y)=2y$ and
+$I_1(y)=(2y-1)/3$ supply a short proof of actualness: they enter
+the required even and odd cylinders, and $I_w(p_w)=p_w$.
+The resulting closed orbit has the prescribed word. Its least
+period is the length of the primitive root of $w$, which may
+divide $h$ properly.
+
+There are $2^h$ periodic points with period dividing $h$.
+If $I(h)$ counts cycles of least period $h$, then
+\[
+ \sum_{d\mid h}dI(d)=2^h,\qquad
+ I(h)=\frac1h\sum_{d\mid h}\mu(d)2^{h/d}.
+\]
+This counts rational cycles, not the future of every rational
+initial state. For instance, the words $10$, $100$, and $110$
+give the states $1$, $1/5$, and $-5$. The word $110000$ has
+$B_w=5$ and $\Delta_w=55$, so its reduced periodic state is
+$1/11$.
+
+\begin{proposition}[A periodic completion retains the source condition]
+\label{classical:source-cylinder}
+For $z\in\mathbb Z_2$, the word $w$ is its actual length-$h$
+prefix if and only if
+\begin{equation}
+ 3^s z+B_w\equiv0\pmod{2^h}
+ \quad\Longleftrightarrow\quad v_2(z-p_w)\ge h.
+ \label{classical:periodic-source}
+\end{equation}
+If $y=\C^h(z)$ for that prefix, then
+\begin{equation}
+ z-p_w=\frac{2^h(z-y)}{2^h-3^s},\qquad
+ v_2(z-p_w)=h+v_2(z-y),
+ \label{classical:distance}
+\end{equation}
+with $v_2(0)=+\infty$.
+\end{proposition}
+\begin{proof}
+Inverting an arbitrary endpoint in $\mathbb Z_2$ gives exactly
+the class $z\equiv-3^{-s}B_w\pmod{2^h}$. Since
+$\Delta_w\equiv-3^s\pmod{2^h}$, $p_w$ lies in that class.
+Subtract the affine endpoint equation from the fixed-point
+equation to obtain \eqref{classical:distance}. Its denominator
+is odd, giving the valuation identity.
+\end{proof}
+
+In particular, for the report's valid normalized residual source
+$z=(3^{L+2}+c_r)/2^{6+b}$, actualness becomes
+\begin{equation}
+ \Delta_w(3^{L+2}+c_r)-2^{6+b}B_w
+       \equiv0\pmod{2^{h+6+b}}.
+ \label{classical:residual-congruence}
+\end{equation}
+This retains the particular source; it does not exclude the
+congruence. The variable $h$ counts binary shortcut steps, not
+odd checkpoints. The original target is still $N_r=2^L-1$.
+
+For a nonzero cycle, the positive reduced denominator is
+$d=|\Delta_w|/\gcd(B_w,|\Delta_w|)$, with $\gcd(d,6)=1$.
+For a general reduced rational $a/b$ with odd $b>0$, an odd step
+changes its denominator to $b/\gcd(3,b)$; an even step keeps $b$.
+A periodic orbit cannot undergo a strict decrease. Clearing its
+common denominator gives a primitive integer cycle for the map
+with odd branch $(3a+d)/2$, because
+$d\C(a/d)=\C_d(a)$. This correspondence does not establish
+eventual periodicity throughout a denominator class. Integer
+cycles require the additional divisibility $|\Delta_w|\mid B_w$.
+
+Likewise, a rational trajectory lies in a fixed discrete lattice
+$(1/b)\mathbb Z$. If it does not repeat, it eventually leaves
+every bounded interval. The resulting periodic-or-divergent
+dichotomy does not select the periodic alternative.
+\source{research_directions/related-work-dyadic-holomorphic-2026-12-08/LAGARIAS_1990.md}
+
+\subsection{The terminal bit and chronological rational completions}
+\label{classical:completions}
+
+Let $a_1,\ldots,a_m\ge1$, $S_j=\sum_{i\le j}a_i$, $S_0=0$, and
+\[
+ B_m=\sum_{j=0}^{m-1}3^{m-1-j}2^{S_j}.
+\]
+The proposed valuations are all exact for an odd source $z$ if and
+only if
+\begin{equation}
+ 3^m z+B_m\equiv2^{S_m}\pmod{2^{S_m+1}}.
+ \label{classical:terminal-bit}
+\end{equation}
+Indeed, the binary word
+$1\,0^{a_1-1}\cdots1\,0^{a_m-1}$ must be followed by the next
+odd input. Applying the finite-cylinder criterion to that appended
+one gives \eqref{classical:terminal-bit}. Divisibility by $2^{S_m}$
+alone loses the last valuation: $z=5$, $m=1$, $a_1=2$ has
+$4\mid3z+1$, but its actual valuation is four.
+
+For a fixed odd periodic anchor $p=-u/d<0$ in lowest terms,
+and a valuation period of total $S$, $k$ complete repetitions
+from a positive odd integer $z$ require, and are characterized by,
+\[
+ kS+1\le v_2(dz+u)\le\log_2(dz+u).
+\]
+This controls a continuous stay at a fixed anchor; it does not
+bound later returns after other blocks or remove source-height
+dependence. The family $z_k=2^{3k+1}-5$ in
+Proposition~\ref{trajectory:shadow} realizes exactly $k$ blocks
+$(1,2)$ shadowing $-5$. Its height grows with the precision cost.
+
+If a periodic word has negative state, then $p_w\le-1$.
+To see this, put its one positions at $d_0<\cdots<d_{s-1}$.
+Then $d_j\ge j$ and
+$B_w\ge\sum_{j<s}2^j3^{s-1-j}=3^s-2^s\ge3^s-2^h$.
+Thus a positive center $c=-p_w$ is at least one. The converse
+does not assert that every rational $c\ge1$ is periodic.
+
+An exact prefix-and-tail identity relates the literature directly
+to the report's chronological sums. For $0\le P<2^h$ with $s$
+one-bits, splitting the inverse series gives
+\[
+ \Phi(P+2^h q)=\Phi(P)+2^h3^{-s}\Phi(q).
+\]
+For $c\in\mathbb Z_2$, with $P_m=\sum_{j<m}2^{S_j}$,
+$A_m=B_m/3^m$, and $t_m=2^{S_m}/3^m$, this becomes
+\begin{equation}
+ \Phi(P_m+2^{S_m}Q(-c))=-A_m-ct_m=-R_m(c).
+ \label{classical:tail-completion}
+\end{equation}
+The temporary symbol $A_m$ avoids confusing the chronological
+sum called $Q_m$ elsewhere with the parity map $Q$.
+When $-c$ is a known periodic anchor, this is an eventually
+periodic code completion. For arbitrary $c\in\mathbb Q\cap\mathbb Z_2$, the
+identity does not prove that $Q(-c)$ is eventually periodic.
+In particular a completion at the positive target, $c=-N$,
+cannot be called periodic without a separate argument.
+
+For a valuation block $W$ of length $\ell$, total $S$, and
+ordered numerator $C_W$, the center defect is
+$K_c(W)=dC_W+u(2^S-3^\ell)$. Its vanishing means precisely
+that $-c$ is the periodic completion. Equation
+\eqref{trajectory:completion-block} then says that the
+chronological rational does not change. A long zero-defect
+phase is one repeated approximant, not many independent ones.
+\source{research_directions/related-work-dyadic-holomorphic-2026-12-08/README.md}
+
+\subsection{The least representative in the first-crossing theorem}
+\label{classical:least-representative}
+
+For a positive input $N$, let $\omega(N)$ be the first shortcut
+time when $3^{s_k}<2^k$, and let $\sigma(N)$ be its first
+descent below $N$, allowing either value to be infinite.
+Lagarias's Theorem~E \citep[p.~11]{lagarias1985} concerns an
+admissible first-crossing word:
+$3^{s_j}>2^j$ for $1\le j<k$ and $3^{s_k}<2^k$.
+For an effective threshold $k_0$, every positive member of its
+length-$k\ge k_0$ cylinder first descends at $k$, except
+possibly the least representative. The theorem is not a
+statement about an arbitrary contracting word.
+
+\begin{proposition}[The permitted exception is the residual source]
+\label{classical:least-source}
+Let $r\ge1$, $L=2\cdot3^r+1$, and $N_r=2^L-1$.
+If $k=\omega(N_r)<\infty$, its length-$k$ cylinder is
+\[
+ \{N_r+2^k t:t\in\mathbb Z_{\ge0}\}.
+\]
+When also $k\ge k_0$, Theorem~E settles first descent for
+every $t\ge1$ while leaving $t=0$ potentially exceptional.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{parity:checkpoint} proves $k>L+6$. Hence
+$0<N_r<2^k$, so $N_r$ is its own least representative modulo
+$2^k$. The actual-word cylinder is exactly that class.
+Apply the cited theorem only under its additional $k\ge k_0$
+hypothesis.
+\end{proof}
+
+This neither asserts an actual exception nor proves that $k$
+exists. At the first crossing, the unresolved sign in general is
+\[
+ \C^k(N)-N
+   =\frac{B_w-(2^k-3^s)N}{2^k}.
+\]
+Knowing descent at $N+2^k$ does not determine that sign at $N$.
+\emph{Within the already proved crossing budget}, however,
+Theorem~\ref{approx:crossing} does control it even at the least
+representative. The remaining task there is to produce the
+actual coefficient crossing in time, not to prove the offset
+estimate again. This distinction is important in the reassessment.
+
+The classical cycle logarithm calculation has the same boundary.
+For an open actual trajectory $x_i=\C^i(N)$,
+\[
+ \log(x_k/N)=s\log3-k\log2+
+       \sum_{\substack{i<k\\x_i\ {\rm odd}}}
+            \log(1+1/(3x_i)).
+\]
+A closed cycle sets the left side to zero. An open segment may
+instead use the no-descent guards $x_i\ge N$. If the coefficient
+has crossed but $x_k\ge N$, they imply
+$0<k\log2-s\log3<s/(3N)$.
+A lower bound for that nonzero logarithmic form can contradict
+this inequality in a suitable range; it does not cause the
+crossing to occur.
+\source{research_directions/related-work-dyadic-holomorphic-2026-12-08/LAGARIAS_1985.md}
+
+\subsection{What density and numerator counts leave unresolved}
+\label{classical:counting}
+
+The residual family has only $O(\log\log X)$ members below $X$.
+Thus a density-one descent theorem with a power-saving
+exceptional-set bound still permits every member of this sparse
+family to lie in the exceptional set. This is a comparison of
+quantifiers, not evidence of actual exceptions.
+
+There is an equally sharp distinction in parameter space.
+By Theorem~\ref{parity:isometry}, Haar-uniform $u$ on either
+parameter branch gives exactly binomial tail counts at each
+fixed length $q$. For $\delta=1/32$,
+\[
+ \mathbb E e^{t(A(q)-q/2)}
+   =\cosh(t/2)^q\le e^{qt^2/8},\qquad
+ \mu\{A(q)>17q/32\}\le e^{-q/512}.
+\]
+The first bound follows from $\tanh x\le x$; Markov's inequality
+at $t=4\delta$ proves the second. Summing over $q$ shows eventual
+balance for Haar-almost every parameter. Ordinary integer
+parameters form a null set, and even a pointwise eventual
+statement would still need an onset bound at the prescribed
+moving horizon $q=4L_r$.
+
+The numerator counts in \citet[Section~4]{lagarias1990cycles}
+are also ensemble statements. A useful elementary version is
+as follows. For a positive integer modulus $M$ with $\gcd(M,3)=1$ and
+$m=\min(h,\lfloor\log_3 M\rfloor)$, at most
+\begin{equation}
+ (m+1)2^{h-m}
+ \label{classical:occupancy}
+\end{equation}
+length-$h$ words have $B_w$ in any fixed residue modulo $M$.
+Indeed, writing $w=uv$ with $|u|=m$ gives
+$B_{uv}=3^{s(v)}B_u+2^mB_v$. For fixed $v$, the residue fixes
+$B_u$ as an ordinary integer because
+$0\le B_u\le3^m-2^m<M$. At each fixed odd count, successive
+two-adic valuations recover the one positions from $B_u$;
+there is at most one prefix for each of the $m+1$ odd counts.
+There are $2^{h-m}$ suffixes. The case $m=0$ is the trivial bound.
+
+The published Theorems~4.1 and~4.2 require, respectively,
+$\gcd(M,3)=1$ and $\gcd(M,6)=1$; the latter has an additional
+restricted exponential-modulus range. They do not apply
+directly to the ternary moduli $3^j$ in the offset problem.
+Nor does a positive occupancy bound exclude the single word
+selected by the complete source condition.
+
+\paragraph{Convention and access cautions.}
+The component reviews retain primary page locations and small
+independent checks. A general rational denominator can lose a
+factor of three ($1/3\mapsto1$); denominator invariance is
+valid on a cycle. Under canonical normalization,
+$\Phi_{3,d}=d\Phi_{3,1}$ is left composition, not conjugation:
+modulo four, $\Phi_{3,1}$ is the identity whereas
+$\Phi_{3,3}$ exchanges one and three. Consequently the
+parameter-scaling sentence on p.~1156 of
+\citet{bernstein1996} is not used as a common permutation-cycle
+theorem. The 1990 review also records sign and printed
+prefactor cautions; no disputed numerical constant or table row
+is a premise here. The exact source, period, and congruence
+formulas above have direct proofs independent of those issues.
+\source{research_directions/related-work-dyadic-holomorphic-2026-12-08/LAGARIAS_1990.md}

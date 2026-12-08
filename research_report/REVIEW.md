@@ -1,3 +1,46 @@
+# Current integration review: sufficient-set mergers and full endpoint criteria
+
+Date: 8 December 2026. Research snapshot:
+**dcfa08af6feeb24627ecd65fe17a7b12a8785b8a**.
+Prior report head: **e4ab65c2c398290a80af00d5bc20d95e92cc721f**.
+The active branch follows the exact published PR #40 head
+**b2d61acb1f47265f2baf3d47b491ecb544c8ed94**.
+
+The 479-page report integrates the 41-file sufficient-set component and
+the preserved 28-file endpoint component. The sufficient-set direction
+now leads the report. Each mathematical component has ordinary proofs,
+primary controls, independent internal reviews and stable hash bindings.
+Their combined counts are 17,608 primary and 1,472 separate review
+controls. These are internal assistant reviews, not external peer review.
+
+The report preserves every prior statement and proof block: 1,426 labels,
+424 statement environments and 403 proof environments. Its manifest
+preserves all 1,010 older hashes and adds 69 frozen files, for 1,079 sources.
+The nine new mathematical fragment copies are byte-identical to their
+frozen versions. The source manifest and compiled URLs are pinned to the
+new mathematical snapshot.
+
+The primary coverage claim is limited to divergent positive orbits and
+nontrivial cycles. The new induction requires a strictly smaller member
+of the same set. The one-sixth family density and five additional
+families are not presented as universal coverage. The common remainder
+and every repeated-return exit class are explicit. The long-ascent
+obstruction is limited to the specified ambient-count use of a growth
+estimate uniform over earlier times; it does not rule out deadline-only
+or progression-specific arguments.
+
+The original endpoint source, target, clock, guards and critical endpoint
+conditions remain intact. Its full-exposure source budgets remain
+unproved. Generic endpoint-lattice optimization is paused.
+
+Compilation succeeded with only the two inherited underfull paragraphs.
+The separate report receipt records actual direct inspection of all new
+chapter pages and selected context, together with the exact final PDF
+hash. It does not claim full-document visual inspection. The historical
+archive check is an integrity check; it does not replay historical
+research or Lean.
+
+---
 # Report review — precision-preserving relations
 
 Date: 8 December 2026. Current report: **461 pages**. Frozen mathematics:

@@ -3,7 +3,7 @@
 This repository studies finite reduction certificates, actual source
 arithmetic and routes toward universal Collatz coverage. The goal is a
 complete proof, with every source, endpoint and coverage implication
-accounted for. The required uniform source bound remains open.
+accounted for. Universal smaller-source merger coverage remains open.
 
 ## Main research direction
 
@@ -24,9 +24,8 @@ Further generic endpoint-lattice optimization is paused. The completed
 [endpoint component](research_directions/endpoint-height-selection-2026-12-08/README.md)
 records a full-preterminal conditional carry criterion and exact height
 limitations. Its source bound remains open. Its 28 files pass 8,648 primary
-and 500 independent review controls; the next report integration will
-include this completed work with the sufficient-set continuation.
-The currently published PDF is still the 461-page edition below.
+and 500 independent review controls. The current **479-page report**
+integrates both this completed work and the sufficient-set continuation.
 
 ## Current research checkpoints
 
@@ -52,14 +51,16 @@ early-anchor count make the remaining actual-source selection task exact.
 Heavy charge has still not been shown to force a sufficiently small pair.
 These sources are frozen and remotely verified at
 **7a4acf164a739e90bd93ccad589becfc690bde44** and integrated into the
-current **461-page report**, Section 13, pp. 131–137, in
+preceding **461-page report**, Section 13, pp. 131–137, in
 [merged PR #39](https://github.com/vkuncak/collatz/pull/39), whose published
 head **e4ab65c2c398290a80af00d5bc20d95e92cc721f** was verified as an
 ancestor of fetched main at **9281b553bbea980ccf8f33e5884be8e8e1c863d1**.
-[PR #40](https://github.com/vkuncak/collatz/pull/40) preserves the completed
+[Merged PR #40](https://github.com/vkuncak/collatz/pull/40) preserves the completed
 endpoint continuation at verified head
-**b2d61acb1f47265f2baf3d47b491ecb544c8ed94**. The active sufficient-set
-branch starts from that head and will integrate both continuations in the report.
+**b2d61acb1f47265f2baf3d47b491ecb544c8ed94**. [PR #41](https://github.com/vkuncak/collatz/pull/41) starts from that head,
+with mathematics frozen at **dcfa08af6feeb24627ecd65fe17a7b12a8785b8a**.
+Its 479-page report puts the sufficient-set proofs first (pp. 22–28)
+and integrates the endpoint continuation on pp. 146–154.
 
 The [consecutive-cofactor component](research_directions/source-cofactor-relations-2026-12-08/README.md)
 adds an exact normalized-height dichotomy, a guarded-window theorem
@@ -100,9 +101,9 @@ exclusion and universal Collatz coverage are not proved.
 **Main is the canonical home of merged work.** The user's latest request
 is for stacked checkpoints: publish a coherent PR, then continue immediately
 on a new branch based on its verified head, with the next PR targeting its
-parent. PRs #36 through #39 are merged. PR #40 targets main;
-the active sufficient-set branch follows its exact verified head and
-will target that parent branch unless #40 merges first.
+parent. PRs #36 through #40 are merged. PR #41 follows the exact verified
+PR #40 head and targets main after its parent merged; ancestry was
+verified without a rebase or force-push.
 Parallel directions use separate owned directories on the current branch.
 The [branch registry](research_directions/BRANCHES.md) records exact bases,
 heads, dependencies and ownership. Merging or force-pushing requires the
@@ -149,13 +150,13 @@ Use Python 3.10 or newer. The research and integrity drivers below use the
 standard library:
 
 ```sh
-python research_directions/endpoint-height-selection-2026-12-08/validate.py
+python research_directions/sufficient-set-mergers-2026-12-08/validate.py
 python research_report/check_sources.py
 python tools/check_historical.py
 ```
 
-The latest mathematical component records **8,648 primary exact assertions**,
-with **500** separately reported independent review controls,
+The latest mathematical component records **8,960 primary exact assertions**,
+with **972** separately reported independent review controls,
 with separate written uniform proofs and independent internal assistant
 reviews. The report checker verifies its frozen source dependencies and
 historical formal-artifact hashes; it does not run Lean. The archive checker

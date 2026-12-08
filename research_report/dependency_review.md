@@ -1,3 +1,38 @@
+# Current dependency audit: sufficient-set and endpoint integration
+
+Date: 8 December 2026. The frozen research snapshot is
+**dcfa08af6feeb24627ecd65fe17a7b12a8785b8a**.
+
+The global bridge depends on the audited Monks et al. Theorem 6.4
+(arXiv:1204.3904v2) and on an explicit base path from 20. A complete
+finite residue-potential proof independently reconstructs the known
+hitting conclusion. It does not prove the new universal merger premise.
+The exact same-set and strict-size guards remain in every reduction.
+
+The one-run family, repeated-return cylinders, all five inverse families
+and the common remainder have separate ordinary proofs. Exact controls
+test them and finite search only within declared budgets. Input-cylinder
+intersections are not confused with tests on their larger F endpoints.
+
+The secondary ascent note reads the stated density definition and
+transfer lemma in Inselmann v3, then proves its own exponent accounting
+and initial-odd-run obstruction. It does not audit or rely on an
+unproved relative version of the paper's whole result. Finite samples
+do not establish the proposed relative limit.
+
+The preserved endpoint component retains its earlier source and full
+actual-survivor contract. Conditional weight criteria, precision
+extensions and height bounds do not imply the missing source bound.
+The prior Yu provenance remains inherited; no fresh Yu inspection is
+claimed in this checkpoint.
+
+All 1,010 preceding report source hashes and 69 newly frozen sources
+are compared with committed blobs. All previous statement and proof
+environments are preserved exactly. The source check retains 188
+formal-artifact hashes, 11 receipts and 464 recorded declarations
+without a fresh Lean replay.
+
+---
 # Dependency review — exact precision and height selection
 
 Date: 8 December 2026. Frozen mathematical snapshot:

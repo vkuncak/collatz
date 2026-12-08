@@ -11,9 +11,9 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Precision-Preserving Source Relations},
+  pdftitle={Collatz Reduction Certificates: Smaller Mergers on a Sufficient Set},
   pdfauthor={Collatz Ordinal Research Project},
-  pdfsubject={Exact four-row precision lattices, odd-coefficient height bounds, and the remaining source selection}
+  pdfsubject={Sufficient-set induction, uniform smaller-source merger families, long initial ascents, and remaining coverage}
 }
 \urlstyle{tt}
 \setlength{\emergencystretch}{2em}
@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/7a4acf164a739e90bd93ccad589becfc690bde44/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/dcfa08af6feeb24627ecd65fe17a7b12a8785b8a/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,56 +50,52 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{7a4acf164a739}}
+\newcommand{\snapshot}{\texttt{dcfa08af6fee}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Precision-preserving relations and odd-coefficient height}
+  \large Smaller mergers on a sufficient set}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{8 December 2026\\[3pt]\small An exact four-row lattice and the remaining source selection\\
+\date{8 December 2026\\[3pt]\small Uniform merger families and explicit remaining classes\\
   \small Research snapshot \snapshot}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-The project goal is a proof of the Collatz conjecture through complete
-reduction coverage. Finite certificates joining an input to an orbit
-from a smaller input would prove convergence by strong induction if
-they covered every input greater than one. That coverage remains unproved.
+The main research objective is now a smaller-source merger proof inside
+$S=\{x>0:x\equiv20\pmod{27}\}$. A theorem of Monks, Monks, Monks and
+Monks places every divergent positive orbit and every nontrivial positive
+cycle in this set. If each nonbase member merges with a strictly smaller
+member of the same set, strong induction and this coverage theorem prove
+Collatz. The universal merger statement remains open.
 
-The established carry ledgers leave the sufficient alternatives
-$\mathcal W_{\le7}\le1500m$ and $\mathcal W_{\le9}\le2100m$ under
-the full retained critical endpoint contract. These count different
-anchor classes, and both prescribed-source bounds remain open.
-The exact source curvature and earlier marked-family exclusion are
-preserved.
+This continuation proves an infinite family of smaller ancestors with
+unbounded word lengths. Its disjoint progressions have relative natural
+density exactly one sixth in $S$, including within every fixed cylinder
+of repeated expanding first returns with word $111100$. Five additional
+whole-family merger certificates and a separate two-arm family are
+proved with actual parity, divisibility, positivity and size guards.
+The full repeated-return cylinders and all their next lifts are explicit.
+A common remaining progression survives every displayed family and is
+compatible with arbitrarily many expanding returns.
 
-This continuation determines the endpoint lattice at a specified binary
-precision. A suitably placed valuation one supplies an explicit vertical
-generator, and four weighted rows generate exactly the full source
-congruence lattice. Every congruence pair has a precision-preserving
-coefficient representation. Odd common-factor reduction admits a new
-representation at the same precision; coefficient sizes are unrestricted.
+A secondary test studies integers with a prescribed long initial
+ascent. Exact parity coding gives the elementary time-$b$ threshold.
+For the proposed time-$2b$ relative descent theorem, an ambient-count
+transfer needs a quantitative exceptional exponent. An initial-odd-run
+argument proves that a uniform typical-growth estimate with sufficiently
+small error cannot have the exponent required by that particular
+transfer. This does not refute the relative descent target or
+progression-specific methods. Three exhaustive finite calibrations
+are reported separately.
 
-The remaining height selection is now exact. For arbitrary odd residues
-at precision $B\ge3$, the sharp universal odd-pair norm is $2^{B-2}+1$.
-A standard square-root construction has explicit parity and precision
-losses. Its exponential expression is nonzero under the actual source
-cut, but generic geometry does not force the much smaller height needed
-by the arithmetic certificate. The sharp free residue is not an actual
-high-charge source example at the retained precision scale.
-
-In the retained nonbase range, a weight violation supplies early anchors where the lattice theorem
-applies. A direct pair form of the inherited certificate obeys
-$B<1672036692832000\,H(r+2)$ with an explicit guard-based precision
-cap and a separate exact-zero argument. Heavy actual charge has not
-been shown to produce a violating pair. An additional fixed odd source
-divisor is proved and its full-strip capacity limitation recorded.
-
-The original source, target, shortcut clock, guards, horizon and
-endpoint obligations are unchanged. Earlier proofs and frozen receipts
-are preserved. Ordinary proofs, exact controls, independent internal
-reviews, inherited primary-source provenance and final rendered-page review
-accompany the checkpoint. No complete Collatz proof is claimed.
+The completed endpoint continuation is also integrated. It exposes
+every preterminal visit under the full survivor contract and extends
+terminal precision, while preserving exact reduced-height limitations.
+Its actual-source charge bounds remain open, and further generic
+endpoint-lattice optimization is paused. All earlier statement and proof
+blocks are preserved. Ordinary proofs, exact controls, independent
+internal reviews, source hashes and focused rendered-page review
+accompany this checkpoint. No complete Collatz proof is claimed.
 \end{abstract}
 
 \vfill
@@ -122,6 +118,10 @@ validation are supplied alongside this document in
 
 \input{sections/introduction}
 \clearpage
+\part{Smaller mergers on a sufficient set}
+\label{part:sufficient-set}
+\input{sections/sufficient_progress}
+\clearpage
 \part{Endpoint exclusions and actual survivor constraints}
 \label{part:current-exclusion}
 \input{sections/growing_switch_exclusion}
@@ -136,6 +136,7 @@ validation are supplied alongside this document in
 \input{sections/cutoff_progress}
 \input{sections/cofactor_progress}
 \input{sections/precision_progress}
+\input{sections/endpoint_progress}
 \clearpage
 \part{Shared foundations}
 \label{part:foundations}

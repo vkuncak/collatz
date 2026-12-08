@@ -1,0 +1,142 @@
+\subsection{Exposing every preterminal visit}
+\label{fullexposure:section}
+
+\source{research_directions/endpoint-height-selection-2026-12-08/dynamics/FULL_EXPOSURE_BUDGET.md}
+
+The earlier cut remains $q=p+\lfloor3m/4\rfloor$.  Here a separately
+declared exposure endpoint $Q=n-1$ includes all $m=n-p$ visits
+$p,\ldots,n-1$.  The source, original target, shortcut clock and incoming
+cofactor are unchanged.  Assume a full actual survivor through $n$, the
+critical total $S_n=U_n$, and the retained feasible central endpoint
+band.  Full survival, rather than the terminal inequality $Y\ge N$
+alone, implies the barriers through $Q$ by the inherited guard
+equivalence.  If an earlier barrier fails, the inherited first-crossing
+theorem already gives descent.
+
+Run the original static-barrier partition on this new interval.  For
+each anchor $a$, put
+\[
+ b=\min\bigl(\{i:a<i\le Q,\ S_i>U_a\}\cup\{Q+1\}\bigr),
+ \quad c=b-1,\quad \ell=c-a,\quad u=U_a-S_c,\quad\sigma=\delta_c.
+\]
+Let $\mathcal C^\star$ consist of its blocks with $\ell\le3$,
+$u+\ell\le4$ and $0\le\sigma\le5$, and set
+\[
+ \mathcal W_{\mathrm{all}}^\star=
+ \sum_{B\in\mathcal C^\star}w_{\sigma(B)},\qquad
+ B_{\mathrm{all}}^\star=|\mathcal C^\star|.
+\]
+\[
+ (w_0,\ldots,w_5)=(100304,79648,58048,44592,20652,12821).
+\]
+There is no entry cutoff.  The final truncated block is included with
+its actual data.  Extending the old final block can change its charge,
+so this weight is not defined as the old weight plus an appended tail.
+
+\begin{theorem}[Full-exposure conditional carry budget]
+\label{fullexposure:budget}
+Under the full survivor and endpoint hypotheses just stated,
+\[
+ \frac{7159m-603159}{90000}<e_n-e_p
+ \le\frac{211m}{19440}
+       +\frac{\mathcal W_{\mathrm{all}}^\star}{311040}.
+\]
+Consequently either condition
+\[
+ \mathcal W_{\mathrm{all}}^\star\le21000m\quad(m\ge5704),
+ \qquad 5B_{\mathrm{all}}^\star\le m\quad(m\ge1598)
+\]
+excludes that contract.  Neither source condition is proved here.
+\end{theorem}
+
+\begin{proof}
+The inherited terminal-depth block price is local to its visits and
+needs no guard at the next anchor.  Summing it over $p,\ldots,n-1$
+gives the upper bound, with exactly $m$ baseline visits and no initial
+visit subtraction.  The last cost ends at $e_n$; no guard at $n+1$ is
+used.
+
+Write $H=\sum_{i=p+1}^{n-1}f_i$.  Dividing the lower central-band
+endpoint by $\Gamma=\Gamma_n$ gives exactly
+\[
+ e_n-e_p\ge\frac{H-62}{9}
+       +\frac{2}{3\Gamma}+\frac{7}{9\Gamma_p}.
+\]
+Use the inherited uniform estimate
+$H\ge(7159/10000)(m-1)-3/5$, $\Gamma<2$ and the retained positive
+incoming term.  This yields the strict lower bound in the statement.
+For the weight condition the lower-minus-upper gap is
+\[
+ \frac{5711m}{4860000}-\frac{201053}{30000},
+\]
+positive first at $m=5704$ with margin $2479/2430000$.  For the count
+condition, $\mathcal W_{\mathrm{all}}^\star\le100304m/5$ gives gap
+$10193m/2430000-201053/30000$, positive first at $m=1598$ with margin
+$3121/2430000$.
+\end{proof}
+
+The asymptotic allowance of these two rational envelopes is
+$2670688/125=21365.504$ per unit of $m$.  Every nonbase member of the
+prescribed progression exceeds both size thresholds.  The independently
+known base descent remains separate, and other totals, bands and
+universal coverage remain open.
+
+\begin{corollary}[Distinct cutoff-nine full-exposure alternative]
+\label{fullexposure:cutoff}
+Restrict the new charged blocks to anchors of slack at most nine,
+defining $\mathcal W_{\le9}^\star$ and $B_{\le9}^\star$.  The same
+full survivor contract is excluded by either
+\[
+ \mathcal W_{\le9}^\star\le19500m\quad(m\ge42047),
+ \qquad 6B_{\le9}^\star\le m\quad(m\ge747).
+\]
+\end{corollary}
+
+\begin{proof}
+The inherited cut-local first-block envelope applies at $Q$ because its
+first guarded stop is already before the old $q$.  With
+$\rho_9=111637/11197440$, $\lambda=211/19440$ and
+$\kappa<65/41$, it gives
+\[
+ e_n-e_{p+1}\le
+ \frac{319261}{19128960}(m-1)
+ +\frac{\mathcal W_{\le9}^\star}{311040}
+ +\frac{1234261}{11197440}.
+\]
+Subtracting the initial visit from the exact lower band leaves
+$4/(9\Gamma_p)>0$, so the same coarse lower bound still applies.
+For the weight condition the gap is
+\[
+ \frac{386437m}{2391120000}
+ -\frac{389961284113}{57386880000},
+\]
+positive at $42047$.  The count condition replaces its slope by
+$21778187/2391120000$, positive at $747$.
+\end{proof}
+
+These full-exposure charges differ both from each other and from the
+old $q$-interval quantities; no source bound follows merely from the
+larger numerical allowances.
+
+\paragraph{An incoming-state future correction.}
+\source{research_directions/endpoint-height-selection-2026-12-08/dynamics/INCOMING_STATE_COMPLETION.md}
+The inherited future minimum at the old $q$ can retain one additional
+integer-state term.  Set $t=n-q$ and
+\[
+ h=v_2(y_q+1)
+ =v_2\bigl(3^{L+q+2}+C_q+2^{S_q+7}\bigr)-(S_q+7).
+\]
+The next $h-1$ valuations are one and the $h$th is at least two.
+If $h<t$, then
+\[
+ e_n-e_{q+1}\ge
+ \frac{2/3-(2/3)^t}{\Gamma_q}
+ +\frac{(2/3)^h-(2/3)^t}{\Gamma_q}.
+\]
+Indeed, for $J_i=\Gamma_i^{-1}-(2/3)\Gamma_{i-1}^{-1}\ge0$ the
+exact future excess is
+$\sum_{i=q+1}^{n-1}J_i(1-(2/3)^{n-i})$; its first forced non-one
+term gives the correction.  At $h=t$ the correction is zero; $h>t$
+is incompatible with the retained critical total.  A single correction
+is less than $2/3$ under the guard and does not provide a linear
+source-count estimate.

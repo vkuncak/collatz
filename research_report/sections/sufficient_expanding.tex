@@ -1,0 +1,133 @@
+\subsection{Expanding returns and exact smaller-set mergers}
+\label{sufficientexpanding:section}
+
+\source{research_directions/sufficient-set-mergers-2026-12-08/expanding/EXPANDING_RETURN_CYLINDERS.md}
+
+Use the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$
+for odd $x$, and let $S=\{x>0:x\equiv20\pmod{27}\}$.  The local
+goal is a return to $1$ or an orbit merger with a smaller positive
+member of this same $S$.  A smaller predecessor outside $S$ does not
+satisfy that goal.
+
+The exact parity word $111100$ is valid precisely at $x\equiv15$
+modulo $64$, and its affine map is
+\[
+ F(x)=T^6(x)=\frac{81x+65}{64}.
+\]
+For a source in $S$ its cylinder is $x\equiv911\pmod{1728}$ and
+the residues modulo $27$ follow
+$20,17,26,26,26,13,20$.  It is therefore a first return to $S$,
+with $F(x)>x$.
+
+\begin{theorem}[Exact cylinders for arbitrarily many expanding returns]
+\label{sufficientexpanding:cylinders}
+For $h\ge0$, let $t_h$ be the representative in $1,\ldots,16$ of
+$15\cdot64^{-h}$ modulo $17$.  In order of $h\bmod4=0,1,2,3$,
+its values are $15,9,2,8$.  The positive starts in $S$ having the
+first $6h$ parities $(111100)^h$ are exactly
+\[
+ x_h(u)=\frac{27\,64^h(t_h+17u)-65}{17},\qquad u\ge0,
+\]
+and their endpoints are
+\[
+ F^h(x_h(u))=\frac{27\,81^h(t_h+17u)-65}{17}.
+\]
+The continuing lift is exactly $u=a_h+64v$, where $a_h$ has period
+four with values $33,7,30,56$.  The remaining $63$ lifts divide into
+$32,16,8,4,2,1$ classes with respective
+$v_2(t_h+17u)=0,1,2,3,4,5$.
+\end{theorem}
+
+\begin{proof}
+The identity $17F(x)+65=(81/64)(17x+65)$ shows that the repeated
+parity word is equivalent to $64^h\mid17x+65$.  Membership in $S$
+also gives $27\mid17x+65$.  Writing their quotient as $t$,
+integrality of $x$ is $64^h t\equiv15\pmod{17}$, which yields
+the stated cylinder and endpoint.  The next repeat requires
+$t_h+17u\equiv0\pmod{64}$.  Its unique class is
+$a_h=(64t_{h+1}-t_h)/17$; the other valuations give the displayed
+partition.
+\end{proof}
+
+Each fixed positive input has finitely many repeats, since $17x+65$
+is a fixed positive integer.  The repetition count is nevertheless
+unbounded over the source set.  Leaving this one expanding word is
+not itself a descent or merger theorem.
+
+Write $E(z)=2z$ and $O(z)=(2z-1)/3$ for inverse steps, with $O$
+allowed only when integral.  The following inverse words yield actual
+smaller-set mergers on whole cylinders.
+
+\begin{theorem}[Five explicit expanding-endpoint merger families]
+\label{sufficientexpanding:mergers}
+Let $x\in S$, $k=(x-20)/27$, and suppose $x$ has the first $h$
+repetitions of $111100$.  For any row below, if $k\equiv r$
+modulo $19683$, then
+\[
+ y=\frac{16384x-c}{19683}\in S,\qquad 0<y<x,
+\]
+and the forward orbit of $y$ reaches $F^h(x)$.
+\[
+\begin{array}{c|r|r}
+h&r&c\\\hline
+1&7594&38051\\
+1&7767&40211\\
+1&11669&39779\\
+1&18435&25955\\
+2&10285&22499
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+The source proof gives an explicit inverse word for each row.  For the
+first it is $\mathtt{OEOOOEEEEOOEOEOOOOOO}$, with affine expression
+$(1048576z-4147091)/1594323$ at $z=F(x)$.  Its composition gives
+the displayed $y$.  The residue condition is exactly $y\equiv20$
+modulo $27$, including integrality.  A nonintegral factor of three in
+an intermediate inverse denominator cannot disappear under later
+$E$ or $O$ steps.  Thus final integrality supplies every intermediate
+division; each is an actual positive predecessor.  The other four
+listed words have the same coefficientwise verification.  Finally
+$x\ge20$, $16384<19683$ and each $c>0$ give $0<y<x$.
+\end{proof}
+
+For the first row the complete infinite progression is
+\[
+\begin{aligned}
+x&=15616847+34012224v,\\
+F(x)&=19765073+43046721v,\\
+y&=12999359+28311552v,\qquad v\ge0.
+\end{aligned}
+\]
+Every odd inverse division has constant $2$ and slope $0$ modulo
+$3$, which proves validity for the whole progression.  No smaller
+point outside $S$ is substituted.
+
+\paragraph{Finite search and exact leftovers.}
+The search propagates the endpoint progression
+$z_h+3^{4h+3}u$ through inverse words, retaining every required
+ternary refinement of $u$.  With at most $4h+D$ odd inversions,
+a possible coefficient decrease permits at most
+$2h+\lfloor D\log_2 3\rfloor-D$ even inversions.  These integer
+budgets give a finite exhaustive word search.  It records a class
+only when the smaller-set condition holds on its whole positive
+progression.
+
+At $D=12$ the exact covered counts among $3^{12}=531441$ source
+parameter classes are $134532,134954,135052,135054$ for
+$h=0,1,2,3$ respectively, and $135054$ at each tested $h=4,5,6$.
+The plateau is not extrapolated.  A common unresolved class is
+$k\equiv0\pmod{19683}$, or $x=20+531441t$.  It avoids the five
+displayed families, the baseline $OEO$ rule, and the direct inverse
+$F$ rule.  Moreover
+\[
+ 4x+1=81(1+26244t),
+\]
+so its exact ternary valuation is four and its normalized unit is
+one modulo nine.  The entire one-run family instead requires unit
+four at that valuation.  For $h\ge1$ its expanding starts are odd,
+which also excludes the even two-arm family.  CRT supplies infinitely
+many such sources at every repetition depth.  These leftovers are
+not proved to lack other mergers.  A uniform construction covering
+them, or a decreasing induction handling their exits, remains required.

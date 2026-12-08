@@ -1,0 +1,123 @@
+\subsection{The exact central-band carry corridor}
+\label{endpointband:corridor}
+
+Retain the prescribed source, original target, shortcut clock and actual
+length-16 prefix. Put $s=U_n$, $m=n-p$, $\Gamma=\Gamma_n\in(1,2)$,
+$\Lambda=\Gamma/\Gamma_p$, and
+$H=\sum_{i=p+1}^{n-1}f_i$. The inherited central band has
+\[
+ A=\frac\Lambda3+\frac\Gamma3H,\qquad
+ a_0=1+\Lambda,\qquad c=\frac{62\Gamma}3,\qquad
+ w=\frac{A-c-a_0}{3}>0,
+\]
+and its endpoint labels satisfy
+\[
+ \Lambda x+a_0+w\le Y\le\Lambda x+a_0+2w.
+\]
+Here $Y$ is odd and not divisible by three. These are alternative
+candidate labels unless actual continuation to the critical endpoint is
+also assumed. The width $w$ is unrelated to the notation for charged weight.
+The band and the rotation calibration below are inherited from
+\source{research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md}
+
+\begin{proposition}[Required carry in the central band]
+\label{endpointband:carry}
+For $\varepsilon(Y)=Y/\Gamma-2^L$, the central band is equivalent to
+\[
+\begin{aligned}
+ \varepsilon(Y)&\ge e_p+\frac{H-62}{9}
+                    +\frac{2}{3\Gamma}+\frac{7}{9\Gamma_p},\\
+ \varepsilon(Y)&\le e_p+\frac{2(H-62)}9
+                    +\frac{1}{3\Gamma}+\frac{5}{9\Gamma_p}.
+\end{aligned}
+\]
+It follows that
+\[
+ \varepsilon(Y)-e_p>\frac{7159m-603159}{90000}.
+\]
+For an actual endpoint with $S_n=U_n$, one has $\varepsilon(Y)=e_n$.
+\end{proposition}
+\begin{proof}
+Use $\Lambda x=\Gamma(2^L+e_p)$ and
+\[
+ \frac w\Gamma=\frac{H-62}{9}
+                   -\frac1{3\Gamma}-\frac2{9\Gamma_p}
+\]
+in the two band endpoints. For the lower bound apply the inherited
+rotation estimate
+$H\ge(7159/10000)(m-1)-3/5$ after subtracting $e_p$, together with
+$\Gamma<2$ and $\Gamma_p>0$.
+\end{proof}
+
+\subsection{Alternative labels do not yield small-height cofactor ratios}
+\label{endpointband:ratio}
+
+Set $Q=2^{s+7}$, $E=3^{L+n+2}$, $P_n=s+8$ and
+$\eta=\Gamma e_p+\Lambda>0$. The shifted cofactor required by a label is
+\[
+ M(Y)=Q(Y-1)-E.
+\]
+It equals the actual $M_n=C_n-Q$ only when that label is attained by the
+prescribed trajectory. Direct substitution of the band gives
+\[
+ Q(\eta+w)\le M(Y)\le Q(\eta+2w).
+\]
+Thus $M(Y)$ is an odd positive integer, and $M(Y)>Qw$.
+
+\begin{theorem}[Reduced height of an alternative-candidate ratio]
+\label{endpointband:height}
+For two distinct odd candidates $Y,Y'$ in the same central band, put
+$\Delta=|Y'-Y|$ and $g=\gcd(M(Y),M(Y'))$. Then
+\[
+ g=\gcd(M(Y),\Delta)\le\Delta/2\le w/2
+\]
+and both reduced coordinates satisfy
+\[
+ \boxed{\frac{M(Y)}g,\ \frac{M(Y')}g
+           >\frac{2Qw}{\Delta}\ge2Q=2^{P_n}.}
+\]
+Their bit lengths are at least $P_n+1$, although the ratio of the larger
+cofactor to the smaller is strictly less than two. If a further necessary
+filter restricts both labels to an interval of width $v>0$, the lower
+bound strengthens to $2Qw/v$.
+\end{theorem}
+\begin{proof}
+The cofactor difference is $Q(Y'-Y)$. Because $M(Y)$ is odd, its common
+divisor with this difference is its common divisor with $\Delta$.
+That divisor is odd, whereas $\Delta$ is even, so it is at most
+$\Delta/2$. Divide the strict inequalities $M(Y),M(Y')>Qw$ by
+$g$, and use $\Delta\le w$ or $\Delta\le v$. Finally,
+\[
+ \frac{\max(M(Y),M(Y'))}{\min(M(Y),M(Y'))}
+ \le\frac{\eta+2w}{\eta+w}<2.
+\]
+\end{proof}
+
+There are at most $2\lfloor w/6\rfloor+2$ candidates, from the two
+allowed classes modulo six. Since $w<2(m-1)/9$, their number is
+$O(L)$. Neither this count nor the ratio theorem makes them simultaneous
+actual orbit relations. The theorem does not restrict every linear
+combination of genuine endpoint rows.
+
+The exact base-source control reconstructs only the actual first
+16 steps at $r=4$, $L=163$. Its critical band at $n=346$, $s=639$
+has width strictly between 36 and 37 and 12 allowed candidate labels.
+All 66 candidate pairs satisfy the theorem; the minimum reduced
+coordinate bit length is $648=P_n+1$. These are candidate tests,
+with no actual critical central survivor asserted.
+
+A positive further step must couple one selected label to the same
+ordered word and prescribed source. For a remaining word $G$ of total
+$u=s-51$, its ordered numerator must satisfy
+$3^m x+B(G)=2^uY$, together with the original barriers and charged
+positions. The inherited exact decoder shows why merely solving this
+identity by forward peeling reproduces the trajectory; short backward
+interval tests also leave a linear-size bulk. A prospective new argument
+would couple a long exact backward word to the high zero bits of the
+prescribed source inverse and force an incompatible refinement in every
+heavy case. No such implication is established by the carry corridor or
+the candidate ratio bound.
+The exact decoder and bounded-suffix limitation are in
+\source{research_directions/residual-prefix-suffix/PREFIX_SUFFIX_BRIDGES.md}
+The cutoff-nine complete-word inverse and endpoint-conditioned scope are in
+\source{research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/ENDPOINT_FILTER_AND_COFACTOR_HEIGHT.md}

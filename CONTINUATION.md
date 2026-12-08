@@ -2,8 +2,8 @@
 
 Date: **8 December 2026 — research resumed with stacked PR checkpoints**.
 Canonical baseline: **main** at
-**9281b553bbea980ccf8f33e5884be8e8e1c863d1**, after
-[merged PR #39](https://github.com/vkuncak/collatz/pull/39).
+**f909eaa433522c03a274f7e86633f27c16f98578**, after
+[merged PR #40](https://github.com/vkuncak/collatz/pull/40).
 That first stacked checkpoint, **research/source-bit-forcing-2026-12-08**,
 was published and verified at **d47c63095e608ea2668aef52ec867f17a90574c1**.
 Its ancestry in the fetched main was verified after the merge.
@@ -27,21 +27,24 @@ main after its own merge.
 The mathematical component is frozen and remotely verified
 at **7a4acf164a739e90bd93ccad589becfc690bde44**. It proves the exact
 coefficient lattice at a specified dyadic precision and sharp unrestricted
-odd-pair geometry. The current **461-page report** integrates it in
+odd-pair geometry. The preceding **461-page report** integrates it in
 Section 13, pp. 131–137. Its report head is published and remotely
 verified at **e4ab65c2c398290a80af00d5bc20d95e92cc721f**.
-Fifth checkpoint: [PR #40](https://github.com/vkuncak/collatz/pull/40),
+Fifth checkpoint: [merged PR #40](https://github.com/vkuncak/collatz/pull/40),
 **research/endpoint-height-selection-2026-12-08**,
 based on that exact published PR #39 head, with intended merge order
-after PR #39 and an open PR targeting main. The completed 28-file
+after PR #39; its exact published head was verified as an ancestor of
+fetched main after its merge. The completed 28-file
 endpoint component passes 8,648 primary controls and 500 independent
 review controls with 47 bindings. Its frozen published head is
 **b2d61acb1f47265f2baf3d47b491ecb544c8ed94**, verified remotely.
 Current branch: **research/sufficient-set-mergers-2026-12-08**, based on that
-exact head. Its PR will target the PR #40 branch unless #40 merges first;
-intended merge order is #40, then this sufficient-set checkpoint. The published PDF remains the
-461-page parent edition; the following sufficient-set checkpoint will
-integrate both completed continuations. No branch was rebased or force-pushed.
+exact head. [PR #41](https://github.com/vkuncak/collatz/pull/41) targets main
+after PR #40 merged, with the exact parent head ancestry verified.
+The sufficient-set mathematics is frozen and remotely verified at
+**dcfa08af6feeb24627ecd65fe17a7b12a8785b8a**. The current **479-page report** integrates both completed continuations:
+sufficient-set research in Section 2, pp. 22–28, and the preserved
+endpoint work in Section 15, pp. 146–154. No branch was rebased or force-pushed.
 
 ## Latest steering: sufficient-set mergers are the main search
 
@@ -87,9 +90,9 @@ potential. Universal smaller-S merger coverage remains open.
 
 The secondary ascent analysis reproduces both supplied finite counts and
 proves a precise obstruction to one ambient-count use of uniform growth
-estimates. It does not prove relative descent by time 2b. The new checkpoint
-will integrate both this work and the frozen endpoint continuation in the
-report. Further exploration of R_h is isolated under
+estimates. It does not prove relative descent by time 2b. The current 479-page report integrates both this work and the frozen
+endpoint continuation, preserves all 1,426 prior labels, 424 statement
+blocks and 403 proof blocks, and binds 1,079 frozen sources. Further exploration of R_h is isolated under
 `research_report/build/sufficient-residual-next/`, with arithmetic and
 dynamics owned separately; it is not part of this frozen component.
 
@@ -165,7 +168,7 @@ separate independent review controls**, with **40 review input bindings**.
 It preserves all 980 preceding report sources and 32 frozen parent files.
 No source weight upper bound, nonbase full trajectory, historical-suite
 or Lean replay, external peer review or Collatz proof is claimed.
-The current report pins 1,010 sources and 386 cited source paths to
+That 461-page edition pins 1,010 sources and 386 cited source paths to
 7a4acf1, preserves all 1,410 prior labels, 418 statements and 397 proofs,
 and archives the preceding 454-page metadata byte for byte. Direct image
 review covers all seven new chapter pages and 21 selected pages; after
@@ -224,7 +227,7 @@ nonbase full source, external peer review or universal proof is claimed.
 Complete statements and ordinary proofs, not finite sampling, establish
 the uniform results. See the component's provenance, review and receipt.
 
-The current stacked checkpoint proves the exact general-cutoff maximum
+That earlier stacked checkpoint proves the exact general-cutoff maximum
 and its shared-phase compensation. At D=9 the resulting alternative
 source target is `W_(<=9)<=2100m`, or `48 B_(<=9)<=m`, sufficient for
 m>=658614 under the full retained strict-loss contract. This counts an

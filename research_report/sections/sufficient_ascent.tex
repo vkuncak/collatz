@@ -1,0 +1,137 @@
+\subsection{Long initial ascents and the relative-density test}
+\label{sufficientascent:section}
+Use the shortcut map, put $\kappa=\log_2 3$, and define
+\[
+ A_{b,h}=\{n\in[2^b,2^{b+1}):n\equiv-1\pmod{2^h}\},
+ \qquad 0\le h\le b.
+\]
+There are exactly $N=2^{b-h}$ members, parametrized by
+$n=2^h a-1$ with $N+1\le a\le2N$. Their first $h$ steps are odd and
+$T^h(n)=3^h a-1$. This is a relative sample of actual integers; it is
+not an assertion about the pure Mersenne subsequence alone.
+
+\begin{proposition}[The free-digit threshold]\label{sufficientascent:baseline}
+Fix $0\le\alpha<1$ and let $h=\lfloor\alpha b\rfloor$.
+If $\alpha<2/\kappa-1$, all but an exponentially small relative
+fraction of $A_{b,h}$ have $T^b(n)<n$. If $\alpha>2/\kappa-1$,
+only an exponentially small relative fraction descend below their
+own start at any time through $b$.
+\end{proposition}
+\begin{proof}
+Parity coding gives exactly
+$O_t=h+\operatorname{Bin}(t-h,1/2)$ for $h\le t\le b$.
+The affine formula gives
+$T^t(n)=3^{O_t}(n/2^t+r_t)$ with $0\le r_t<1$.
+Below the threshold, the mean $O_b=(b+h)/2$ lies a positive multiple
+of $b$ below $b/\kappa$. The binomial tail bound and
+$T^b(n)<2\,3^{O_b}n/2^b$ give the first assertion.
+Above the threshold, descent at time $t$ requires $O_t<t/\kappa$,
+whereas its distance below the mean is at least
+$(b+h)/2-b/\kappa>\delta b$ for some fixed $\delta>0$ and large $b$.
+The lower-tail bound is at most $e^{-2\delta^2 b}$ at each time.
+Sum over at most $b$ times. The first $h$ odd steps cannot descend.
+\end{proof}
+
+The proposed next theorem takes $h=\lfloor b/3\rfloor$ and asks
+whether the relative fraction failing descent by time $2b$ tends to
+zero. It remains open here. Write $A=(2+\kappa)/3$ and
+$m=T^h(n)$. Then $\log_2m=Ab+O(1)$ and the remaining time is
+$q=2b-h=5b/3+O(1)$. An upper approximation
+\[
+ T^q(m)\le(\sqrt3/2)^q m^{1+\epsilon}
+\]
+would give descent if
+\begin{equation}\label{sufficientascent:epsilon}
+ 0<\epsilon<\epsilon_0:=\frac{12-7\kappa}{2(2+\kappa)},
+\end{equation}
+because the binary logarithm of the ratio to $n$ is at most
+$[(7\kappa-12)/6+\epsilon A]b+O(1)$.
+
+\begin{proposition}[The exact ambient-count requirement]
+\label{sufficientascent:transfer}
+Suppose a fixed good set $G$ has
+$\#([1,X]\setminus G)\le C X^{1-D}$, $0<D\le1$.
+For $h=\lfloor b/3\rfloor$, the relative fraction of the above
+$m=3^h a-1$ outside $G$ is $O(2^{-\gamma b})$ when
+\[
+ \gamma=\frac{D(2+\kappa)-\kappa}{3}>0.
+\]
+In particular, this direct transfer requires
+$D>\kappa/(2+\kappa)\simeq0.4421141$.
+\end{proposition}
+\begin{proof}
+The translate is injective, its maximum is $2^{Ab+O(1)}$, and the
+sample has $2^{2b/3+O(1)}$ members. Bound the exceptional count by
+the ambient count at that maximum and divide by the sample size.
+\end{proof}
+
+Inselmann's stated Lemma 2.13 transfers a set with exponent $D$
+simultaneously over $3^kM+i$ for $k\le\eta\log_3M$ and
+$0\le i<K3^k$, provided $\eta<D/(2-D)$; the resulting exponent is
+$D(1+\eta)-2\eta$ \citep[Definition 2.6, Lemma 2.13]{Inselmann2024}.
+Here $m=3^h(a-1)+(3^h-1)$ and
+$\log_3(a-1)=2b/(3\kappa)+O(1)$. Choosing $\eta>\kappa/2$ to
+cover this $h$ therefore requires $D>2\kappa/(2+\kappa)$,
+approximately $0.8842282$. The one-translate count above is less
+demanding. Neither calculation is a relative estimate without its
+stated quantitative hypothesis.
+
+\begin{proposition}[Initial odd runs limit uniform growth exponents]
+\label{sufficientascent:obstruction}
+Let $0<\epsilon<\kappa/2$. Suppose a set $G_\epsilon$ satisfies,
+with one fixed $C_0>0$,
+\[
+ T^t(m)\le C_0(\sqrt3/2)^t m^{1+\epsilon}
+ \quad(0\le t\le\lfloor\log_2m\rfloor)
+\]
+for every $m\in G_\epsilon$. If its exceptional count is
+$O(X^{1-D})$, then $D\le2\epsilon/\kappa$.
+For every $\epsilon$ in \eqref{sufficientascent:epsilon}, this
+upper bound is strictly below the requirement of
+\cref{sufficientascent:transfer}.
+\end{proposition}
+\begin{proof}
+Choose $2\epsilon/\kappa<\theta<1$ and
+$j=\lceil\theta B\rceil$. Exactly $2^{B-j}$ members of
+$[2^B,2^{B+1})$ are $-1$ modulo $2^j$. Their $j$ odd steps give
+$T^j(m)\ge(3/2)^jm$, exceeding the asserted upper estimate for all
+large $B$, since $3^{j/2}/(C_0 2^{\epsilon(B+1)})\to\infty$.
+They are all exceptional. Comparing their count with
+$O(2^{(B+1)(1-D)})$ gives $D\le\theta$; let
+$\theta\downarrow2\epsilon/\kappa$.
+Finally,
+\[
+ \frac{2\epsilon}{\kappa}
+ <\frac{12-7\kappa}{\kappa(2+\kappa)}
+ <\frac{\kappa}{2+\kappa},
+\]
+where the last inequality follows from
+$\kappa^2+7\kappa-12>0$, already implied by $\kappa>3/2$.
+\end{proof}
+
+Thus a uniform approximation with sufficiently small error for the
+deadline cannot have the exceptional exponent needed by this direct
+ambient-count argument. This does not refute the proposed relative
+descent theorem or other uses of progression-transfer methods.
+A progression-specific estimate, an estimate only at the deadline,
+or an argument using the prescribed initial run could avoid this
+obstruction. No audit of the entire cited preprint is claimed.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$b$ & $h$ & Inputs & Misses $b$ & Misses $2b$ \\
+\midrule
+18 & 6 & 4,096 & 2,224 & 699 \\
+24 & 8 & 65,536 & 36,825 & 9,518 \\
+30 & 10 & 1,048,576 & 652,148 & 146,413 \\
+\bottomrule
+\end{tabular}
+\end{center}
+These are exhaustive shortcut-map counts for first descent below
+each input. The first two reproduce the supplied calibration; the
+third is one additional finite sample. They do not prove a limiting
+proportion. The exact checker separates these counts and finite
+parity tests from the uniform proofs above.
+\source{research_directions/sufficient-set-mergers-2026-12-08/ascent/LONG_ASCENT_TRANSFER.md}
+\source{research_directions/sufficient-set-mergers-2026-12-08/ascent/verify_long_ascent.py}

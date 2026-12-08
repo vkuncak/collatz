@@ -1,3 +1,37 @@
+# Dependency review: consecutive source cofactors and arithmetic certificate
+
+Date: 8 December 2026.
+Research snapshot: cba54f8743c93f79a779454a1b716afacc4784ce.
+Previous report checkpoint: 6146085ec1b70d95f1de7d68700fbf9e4b517b67.
+
+| Conclusion | Inputs and restrictions |
+|---|---|
+| Shifted transport and first-departure bits | Original cofactor recurrence, positive valuations, the entire incoming prefix and terminal oddness. |
+| Neutral residence | Every guard in the stated run and the original mechanical barrier. One run is bounded; the number of runs is not. |
+| Reduced-height dichotomy | Complete charged word at cutoff nine, guarded crossing, incoming carry at least 2^16, odd denominator and the nonneutral exception. |
+| Formal elimination limitation | Fixed coefficients independent of the formal incoming variables, or rational functions of the specified transported total states. Separate source inputs and numerical cancellation are outside this limitation. |
+| Surviving row lattice | Incoming row included, exact word constants and integer Bezout. The gcd reduction requires primitive lattice coordinates and odd A. |
+| Bounded-window gcd | Full 25/17-step guarded windows from slack nine/six; total bounds force a valuation one. Every intermediate endpoint is needed to eliminate every odd divisor. Later precision is not discarded. |
+| Small-combination certificate | Actual source rows, selected guards within q, odd source coefficient, exact common-factor reduction, coefficient-minimum precision, and the inherited signed two-logarithm theorem. The zero case uses a separate B<4L versus H>L argument. |
+| Proposed upper-bound bridge | The complete retained endpoint contract, exact final charge, and an unproved assertion that excessive charge forces a combination meeting the rejection threshold. |
+
+Yu's introductory theorem is inherited; its original printed pp. 241–242
+were directly rechecked for the new specialization. No new deep external
+theorem or full-paper proof audit is claimed. The separate Rhin and
+earlier rotation/source-isometry dependencies retain their prior scopes.
+
+The report preserves all 948 earlier source bindings, prior mathematical
+environments and labels, the 188 formal-artifact hashes and historical
+archive evidence. Four new fragments match the frozen bytes exactly.
+The ordinary proofs establish uniform claims; finite controls and
+internal reviews have their separately recorded scope.
+
+The conditional source budgets, unrestricted band exclusion, actual
+crossing and universal coverage remain open. The explicit rejection
+criterion is not a proof that its required coefficients exist.
+
+---
+
 # Dependency review: source arithmetic and entry-cutoff bounds
 
 Date: 8 December 2026.

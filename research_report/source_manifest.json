@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "77de963bcc4f64dda544eea515426620cfcf52a3",
-  "scope": "Preserves all 900 preceding sources; adds source curvature and lifts, first-block credit, marked-family source exclusion, general-cutoff and phase compensation, endpoint-filtered source scope and a direct late-word cofactor-height lower bound. Source counts and universal Collatz closure remain open.",
+  "research_snapshot": "cba54f8743c93f79a779454a1b716afacc4784ce",
+  "scope": "Preserves all 948 preceding sources; adds shifted cofactor transport and reduced height, exact elimination, bounded-window odd gcd and lattice stabilization, and a sufficient small-combination rejection certificate. Heavy charge has not been shown to force the certificate; source counts and universal coverage remain open.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -950,7 +950,39 @@
     "research_report/sections/paper173_interface.tex": "6948c6d20aec5df552d5f913d23eee39b277fd080ba9a0e8436cf359c6084201",
     "research_report/sections/paper173_proof.tex": "ec2c6a5ff6f55413e8ba583503db53822f2e19318226fc51e9df626d80f960a6",
     "research_report/sections/paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
-    "research_report/sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928"
+    "research_report/sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928",
+    "research_directions/source-cofactor-relations-2026-12-08/NEXT_SOURCE_STEP.md": "ded944b49ae70d640084b50953d62a7dee830369ed142bfbee997d82e8d910a0",
+    "research_directions/source-cofactor-relations-2026-12-08/PROVENANCE.md": "a8d09cd1cd077a5528db37c828ada1224407fe237619e046dbe9a54ccc3e2ff4",
+    "research_directions/source-cofactor-relations-2026-12-08/README.md": "de19e0c61e88e124c53e0a20819749dce46512b1a2fc391c3d05ba519ee7939a",
+    "research_directions/source-cofactor-relations-2026-12-08/REVIEW.md": "e3aba43a910443291f1d1e75b32e305f759a38e97d170c79195a820e8a192610",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/ELIMINATION_LIMITATION.md": "2e43fdc8b1b3f4c9f1d889fbec3f82344af9262acd4929be8ae03b7a888e4fda",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/SMALL_COMBINATION_CERTIFICATE.md": "98fb29b7a25a68ed4859a8cf44d5b74df9146447e02970da5120165884a7bffc",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/report_fragment.tex": "3371dcc51359d89da3893b3129ab434891be2d80d8d384c04744090d965a488f",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/small_combination_fragment.tex": "1643e9f31f79bedd79663d805b3c7b02371feabb9be8269da39cfb362f78e56b",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/small_combination_validation.json": "3c5ad7c6030b526499087141726fb5795d982e3ac75e99beea18afd7f2f7733c",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/validation.json": "6e54e2886390150e113f2d67072f21ff93a1f1bb968c478e357910b4451327fe",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/verify_elimination.py": "ff2f974a934ab816f3ccc1b9bd7adfbfc7ce5082ed9838ee1a1d3d546bcadddc",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/verify_small_combination.py": "166860489e556c69e560d05cd97d90386ae60c9ae91d2edf75015e8707e5d3f6",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/NORMALIZED_COFACTOR_POTENTIAL.md": "717573f33a48e4dc5f84a515ebd75530a75e3d2eec4f30b3f81b2d285d2571c7",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/report_fragment.tex": "92cf9f4eea10caab8ea8e2bb147c78c125bc736465e64c58c9f0daafbdfde8cc",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/validation.json": "102cb032e2771f79553d6897fc500b1ab2138a9410dba6ce1570c5925602f74e",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/verify_normalized_cofactor.py": "b7f85df6abd0c1b21d2a53ffe8324e534a0b41c8927d12003247188c342ce99c",
+    "research_directions/source-cofactor-relations-2026-12-08/review/REVIEW.md": "5f4b6777300318cb2140d22f1cb130fc0cd82e979da8e926b814b62c5ae192f1",
+    "research_directions/source-cofactor-relations-2026-12-08/review/STRATEGY_REVIEW.md": "29cf5de0aa19fca9b86679e2ce07aa31c76b3b76c44f8a1072cb655f1b55023c",
+    "research_directions/source-cofactor-relations-2026-12-08/review/YU_PRIMARY_CHECK.md": "c1670ee46450fb2a1929a59b15f13b091dcca4e56cc046d7dac6b4e6846743ad",
+    "research_directions/source-cofactor-relations-2026-12-08/review/controls.json": "018167836dfe544511e4ad2975c1e12aca61bd670f5c15e2a32b52a719e40d2c",
+    "research_directions/source-cofactor-relations-2026-12-08/review/review.json": "b3a553ab89fca7b59ad8b58fb6ffeaf913e3e9657879f4338a2e5d4798aa2067",
+    "research_directions/source-cofactor-relations-2026-12-08/review/strategy_controls.json": "daf297f742a834da739ae6c199fdde75c52b1e1915836bd09adf7443c5c5a5a4",
+    "research_directions/source-cofactor-relations-2026-12-08/review/strategy_review.json": "8450e8f54efb2d8cb0be04a624a4c7045d2e22e5ca12a1f19799c499db07e789",
+    "research_directions/source-cofactor-relations-2026-12-08/review/verify_cofactor_review.py": "f671fe1399e057b461f5c07a786f315ef5f124b60a6e179eb72ad3ae1ea9a8f5",
+    "research_directions/source-cofactor-relations-2026-12-08/review/verify_strategy_review.py": "517954853e9edef2b41babc1a71bb450d6c9c251a6d922dc6290aa5fae4be573",
+    "research_directions/source-cofactor-relations-2026-12-08/review/yu_primary_check.json": "b69cb5542606ba90d49800652d9f79f7cfe6651649132cdca0ffabc366e60d78",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/BOUNDED_ODD_GCD.md": "788aeaba1316fe2f8cd302bf8398d03d8e91757515e6699ad5b714cb0132e84c",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/report_fragment.tex": "26a531eae0e9ec1c341f67a744cfe712552686fb627224cc5ee58485f50683cb",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/validation.json": "19c5d45ffb6eec5f8bc315e1a73abaab341ec6590f289ba97efdc4d9cb5c196c",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/verify_bounded_odd_gcd.py": "56c9cd845e6035af4010dbf0a5d7ac798bac4832d81bbe3ee586537f2b99e422",
+    "research_directions/source-cofactor-relations-2026-12-08/validate.py": "3397903d8e0c165b4ef9f17e3e8d6cf258413186faba0ea5067b1fb37be19e8f",
+    "research_directions/source-cofactor-relations-2026-12-08/validation.json": "df32bf01ef4c0c3cbbbf9b9be8bfff5b59e536814aad38d4620268b544324a47"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -1485,6 +1517,21 @@
     "fresh_primary_controls": 140788,
     "separate_internal_review_controls": 17629,
     "prescribed_source_weight_bounds_proved": false,
+    "universal_Collatz_coverage_proved": false,
+    "new_Lean_proof": false
+  },
+  "cofactor_report_integration": {
+    "research_snapshot": "cba54f8743c93f79a779454a1b716afacc4784ce",
+    "preceding_sources_preserved": 948,
+    "added_sources": 32,
+    "fresh_primary_controls": 116455,
+    "separate_internal_review_controls": 26901,
+    "fresh_primary_Yu_intro_pages_inspected": [
+      241,
+      242
+    ],
+    "heavy_charge_forces_small_combination": false,
+    "prescribed_source_weight_bound_proved": false,
     "universal_Collatz_coverage_proved": false,
     "new_Lean_proof": false
   }

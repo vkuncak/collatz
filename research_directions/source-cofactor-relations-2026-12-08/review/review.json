@@ -1,0 +1,51 @@
+{
+  "canonical_replay_assertions": {
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/small_combination_validation.json": 5936,
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/validation.json": 10025,
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/validation.json": 15345
+  },
+  "canonical_replay_total": 31306,
+  "date": "2026-12-08",
+  "independent_assertions": 26766,
+  "integration_parent": "6146085ec1b70d95f1de7d68700fbf9e4b517b67",
+  "reviewer": "parallel_source_strategy_workstream",
+  "scope": [
+    "Independent ordinary mathematical review of normalized cofactor dynamics, formal elimination and endpoint lattice, the explicit small-combination certificate, and the next-source-step scope.",
+    "Canonical suites were replayed without rewriting their receipts. No frozen checker main routine was executed.",
+    "Finite exact controls distinguish actual base-source endpoints, ordinary word representatives, algebraic examples, and free phases.",
+    "Signed Yu specialization reviewed against the inherited source statement and the separate fresh primary-page review; this reviewer did not repeat the primary visual inspection.",
+    "The bounded odd-gcd theorem in strategy/ was authored by this reviewer and is independently reviewed by a different agent in STRATEGY_REVIEW.md and strategy_review.json. It is not claimed as independently reviewed here.",
+    "No theorem produces the arithmetic certificate from heavy source charge. The cutoff-seven and cutoff-nine source budgets and universal Collatz coverage remain unproved.",
+    "No full nonbase source, historical-suite replay, Lean verification, or external peer review is asserted."
+  ],
+  "sha256": {
+    "collatz_ordinal/parity_gap/arithmetic/RESULTS.md": "f90ee23614ec04a7a3c7c16d6554ffe4b227f73eee9ed794b01659125359a07b",
+    "collatz_ordinal/parity_gap/arithmetic/SOURCES.md": "8fe71ec90f9aac35929af3e6353b5968298d9116242d584a14efb8b7cb828fac",
+    "research_directions/entry-cutoff-envelope-2026-12-08/CUTOFF_ENVELOPE.md": "7fd5dd7bd66581d4477f4a41194265937c72486e675a9043f8777db7d584390a",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/ENDPOINT_FILTER_AND_COFACTOR_HEIGHT.md": "c8e9052a3267ef2ad7fdd9ec79d2f89b201c3c41ea4a151ab635f657a0f118cf",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md": "9e940d61b45388c165ef0c30b97d7a195a636aaf3e7f56c96cd66cf7fa494467",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/SOURCE_CURVATURE_AND_EXACT_LIFTS.md": "0736c348987cba623859b30ba1867fbe8656f3d30d7b91a710e5df43ffb669a3",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/verify_source_lifts.py": "c90077d6bf5941291be36081d8e70052392658f72f37ea2ab0a2ba2a4aeb9be1",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/EARLY_RAMP_SOURCE_EXCLUSION.md": "cfc7f4eed3bfb4d9c5e7f095b895fd7f59b50e0b92dee295b9324d8aaa9a125a",
+    "research_directions/source-carry-upper-bound-2026-12-08/arithmetic/ADJACENT_COFACTOR_UPPER_CERTIFICATE.md": "58e863b567c61fe49cedbfa0e5811f5fca8e12646ce5f571cc62fae5f2411249",
+    "research_directions/source-cofactor-relations-2026-12-08/NEXT_SOURCE_STEP.md": "ded944b49ae70d640084b50953d62a7dee830369ed142bfbee997d82e8d910a0",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/ELIMINATION_LIMITATION.md": "2e43fdc8b1b3f4c9f1d889fbec3f82344af9262acd4929be8ae03b7a888e4fda",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/SMALL_COMBINATION_CERTIFICATE.md": "98fb29b7a25a68ed4859a8cf44d5b74df9146447e02970da5120165884a7bffc",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/report_fragment.tex": "3371dcc51359d89da3893b3129ab434891be2d80d8d384c04744090d965a488f",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/small_combination_fragment.tex": "1643e9f31f79bedd79663d805b3c7b02371feabb9be8269da39cfb362f78e56b",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/small_combination_validation.json": "3c5ad7c6030b526499087141726fb5795d982e3ac75e99beea18afd7f2f7733c",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/validation.json": "6e54e2886390150e113f2d67072f21ff93a1f1bb968c478e357910b4451327fe",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/verify_elimination.py": "ff2f974a934ab816f3ccc1b9bd7adfbfc7ce5082ed9838ee1a1d3d546bcadddc",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/verify_small_combination.py": "166860489e556c69e560d05cd97d90386ae60c9ae91d2edf75015e8707e5d3f6",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/NORMALIZED_COFACTOR_POTENTIAL.md": "717573f33a48e4dc5f84a515ebd75530a75e3d2eec4f30b3f81b2d285d2571c7",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/report_fragment.tex": "92cf9f4eea10caab8ea8e2bb147c78c125bc736465e64c58c9f0daafbdfde8cc",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/validation.json": "102cb032e2771f79553d6897fc500b1ab2138a9410dba6ce1570c5925602f74e",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/verify_normalized_cofactor.py": "b7f85df6abd0c1b21d2a53ffe8324e534a0b41c8927d12003247188c342ce99c",
+    "research_directions/source-cofactor-relations-2026-12-08/review/REVIEW.md": "5f4b6777300318cb2140d22f1cb130fc0cd82e979da8e926b814b62c5ae192f1",
+    "research_directions/source-cofactor-relations-2026-12-08/review/YU_PRIMARY_CHECK.md": "c1670ee46450fb2a1929a59b15f13b091dcca4e56cc046d7dac6b4e6846743ad",
+    "research_directions/source-cofactor-relations-2026-12-08/review/controls.json": "018167836dfe544511e4ad2975c1e12aca61bd670f5c15e2a32b52a719e40d2c",
+    "research_directions/source-cofactor-relations-2026-12-08/review/verify_cofactor_review.py": "f671fe1399e057b461f5c07a786f315ef5f124b60a6e179eb72ad3ae1ea9a8f5",
+    "research_directions/source-cofactor-relations-2026-12-08/review/yu_primary_check.json": "b69cb5542606ba90d49800652d9f79f7cfe6651649132cdca0ffabc366e60d78"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

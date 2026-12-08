@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "parent_checkpoint": "77de963bcc4f64dda544eea515426620cfcf52a3",
+  "assertions": 10025,
+  "categories": {
+    "actual_base_certified_prefix": 1,
+    "actual_base_cofactor_elimination": 1,
+    "actual_base_remaining_word_identity": 1,
+    "actual_base_source_power_eliminated_too": 1,
+    "actual_base_two_entry_words": 1,
+    "bezout_word_constant_generator": 910,
+    "complete_envelope_count": 1,
+    "countercontrol_is_explicitly_not_prescribed_source": 1,
+    "eliminated_congruence_is_ordinary_suffix_identity": 903,
+    "exact_complete_word_constant_extrema": 1,
+    "integer_lattice_forward_inclusion": 910,
+    "integer_lattice_reverse_inclusion": 2730,
+    "local_actual_word_in_countercontrol": 2,
+    "local_block_is_charged": 1,
+    "local_normalized_guard_and_height": 1,
+    "local_phase_barrier_rises_one_two": 1,
+    "local_target_size_guards": 1,
+    "neutral_word_characterization": 910,
+    "ordinary_nonsource_complete_word": 15,
+    "ordinary_nonsource_same_eliminated_identity": 3,
+    "primitive_odd_coefficient_reduction": 2718,
+    "small_combination_retains_finite_precision_in_countercontrol": 1,
+    "small_nonzero_source_coefficient_combination": 1,
+    "word_constant_gcd": 910
+  },
+  "details": {
+    "envelope": {
+      "count": 910,
+      "T_min": -65012,
+      "T_max": 1516,
+      "neutral_words": [
+        [
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ]
+      ]
+    },
+    "lattice_scope": "Word-data integer identities; incoming M is an algebraic test value, not a prescribed-source checkpoint.",
+    "source_free_same_identity": [
+      {
+        "incoming": 337,
+        "second": 95,
+        "fifth": 323
+      },
+      {
+        "incoming": 849,
+        "second": 239,
+        "fifth": 809
+      },
+      {
+        "incoming": 1361,
+        "second": 383,
+        "fifth": 1295
+      }
+    ],
+    "actual_base_scope": "Only j=0 is materialized; the three small starts are ordinary word controls, not prescribed source states.",
+    "numerical_cancellation_negative_control": {
+      "S_a": 51,
+      "L": 24,
+      "multiple": 65536,
+      "ordinary_local_values": [
+        269484049,
+        202113037,
+        75792389
+      ],
+      "combination_coefficients": [
+        -589823,
+        65536
+      ],
+      "result_pair_A_D": [
+        1,
+        1
+      ],
+      "source_power_placeholder_mod_8": 7,
+      "scope": "Local ordinary word at the free relative phase defined by its constructed Gamma, with normalized guard/height conditions, but explicitly not a prescribed exponential source or its original global phase. No heavy actual-source prefix is asserted."
+    }
+  },
+  "sha256": {
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/ELIMINATION_LIMITATION.md": "2e43fdc8b1b3f4c9f1d889fbec3f82344af9262acd4929be8ae03b7a888e4fda",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/verify_elimination.py": "ff2f974a934ab816f3ccc1b9bd7adfbfc7ce5082ed9838ee1a1d3d546bcadddc",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/report_fragment.tex": "3371dcc51359d89da3893b3129ab434891be2d80d8d384c04744090d965a488f",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/SOURCE_CURVATURE_AND_EXACT_LIFTS.md": "0736c348987cba623859b30ba1867fbe8656f3d30d7b91a710e5df43ffb669a3",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/verify_source_lifts.py": "c90077d6bf5941291be36081d8e70052392658f72f37ea2ab0a2ba2a4aeb9be1",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/ENDPOINT_FILTER_AND_COFACTOR_HEIGHT.md": "c8e9052a3267ef2ad7fdd9ec79d2f89b201c3c41ea4a151ab635f657a0f118cf",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/EARLY_RAMP_SOURCE_EXCLUSION.md": "cfc7f4eed3bfb4d9c5e7f095b895fd7f59b50e0b92dee295b9324d8aaa9a125a"
+  },
+  "scope": [
+    "Exact ordinary proofs of the scoped cancellation and integer-lattice statements are separate from these finite checks.",
+    "No source charge upper bound or general no-go result is claimed.",
+    "Coefficients that insert separate source data and height-saving numerical reductions are outside the identity-only limitation.",
+    "No nonbase full source, full trajectory, external audit or Lean replay."
+  ]
+}

@@ -1,0 +1,68 @@
+\section{Consecutive cofactors and an explicit arithmetic certificate}
+\label{cofactornew:section}
+
+The remaining source-weight task motivates two concrete operations:
+normalizing consecutive cofactors and combining several endpoint
+relations. This chapter proves their exact algebra, a reduced-height
+dichotomy, and a guarded-window restriction on the coefficient lattice.
+It then gives a sufficient arithmetic rejection certificate. The
+existence of that certificate from excessive actual charge is still
+unproved.
+\source{research_directions/source-cofactor-relations-2026-12-08/README.md}
+
+The contract remains
+\[
+ r=4+2^{54}j,\quad j\ge0,\quad L=2\cdot3^r+1,\quad
+ N=2^L-1,\qquad z=(3^{L+2}+13)/128.
+\]
+The shortcut clock starts at $2z$; odd checkpoint $y_i$ has time
+$1+S_i$. The certified prefix remains $P$, with $p=16$ and $S_p=51$,
+and the original cofactor starts at $C_0=13$. Retain
+\[
+ n=\lfloor17L/8\rfloor,\quad m=n-p,\quad
+ d=\lfloor3m/4\rfloor,\quad q=p+d.
+\]
+The original-target guard equivalence is used only in its retained
+range $r\ge4$, $n\le3L-2$. No guard at $q+1$, future critical total,
+or central endpoint follows from guards through $q$.
+When turning a source budget into the strict-loss contradiction,
+the full feasible no-suffix critical endpoint contract remains required,
+including the $k=9$ band, $Y\ge N$, oddness and $3\nmid Y$.
+
+\input{sections/cofactor_potential}
+\input{sections/cofactor_elimination}
+\input{sections/cofactor_odd_gcd}
+\input{sections/cofactor_certificate}
+
+\subsection{The remaining charge-to-certificate implication}
+\label{cofactornew:next}
+
+The retained sufficient budgets are still
+$\mathcal W_{\le7}\le1500m$ and $\mathcal W_{\le9}\le2100m$
+under their respective ledgers. They count different anchor classes.
+The new certificate does not establish either premise.
+
+A successful continuation must use the prescribed source and retained
+endpoint case to produce a combination with sufficiently small
+\emph{reduced} height and sufficiently large retained dyadic precision.
+Exact cancellation of the incoming cofactor removes the source power
+in the stated formal identities. Keeping a nonzero source coefficient
+is allowed, including through coefficients chosen using separate source
+data, but its reduced height must be paid for. The guarded-window
+lattice theorem alone does not control numerical cancellation or the
+precision of a representation in an earlier basis.
+
+The coefficient minimum $B$ in the certificate is a sufficient
+precision guarantee, not necessarily the exact valuation. A stronger
+valuation lower bound could be useful, but it would need its own
+nonvanishing or zero-case argument: the proved cap $B<4L$ applies to
+that coefficient minimum. The actual zero-combination control prevents
+silently omitting this issue.
+
+The source task may retain the exact final charge and restrict to
+prefixes whose actual continuations satisfy the full endpoint contract.
+A universal first-overweight assertion over all earlier guarded prefixes
+is stronger. No such stronger assertion, source-count theorem,
+unrestricted band exclusion, or universal Collatz coverage is obtained
+here.
+\source{research_directions/source-cofactor-relations-2026-12-08/NEXT_SOURCE_STEP.md}

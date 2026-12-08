@@ -11,9 +11,9 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Source Arithmetic and Entry Cutoffs},
+  pdftitle={Collatz Reduction Certificates: Source Cofactors and Arithmetic Certificates},
   pdfauthor={Collatz Ordinal Research Project},
-  pdfsubject={First-block carry credit, exact source curvature, marked-family exclusion, and the remaining source count}
+  pdfsubject={Consecutive source cofactors, guarded-window lattices, and a sufficient small-combination certificate}
 }
 \urlstyle{tt}
 \setlength{\emergencystretch}{2em}
@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/77de963bcc4f64dda544eea515426620cfcf52a3/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/cba54f8743c93f79a779454a1b716afacc4784ce/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,12 +50,12 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{77de963bcc4f}}
+\newcommand{\snapshot}{\texttt{cba54f8743c9}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Source arithmetic and entry-cutoff carry bounds}
+  \large Source cofactors and an explicit arithmetic certificate}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{8 December 2026\\[3pt]\small Two stacked research checkpoints and their remaining source gap\\
+\date{8 December 2026\\[3pt]\small Consecutive cofactor relations and the remaining charge-to-certificate gap\\
   \small Research snapshot \snapshot}
 
 \begin{document}
@@ -66,35 +66,39 @@ reduction coverage. Finite certificates joining an input to an orbit
 from a smaller input would prove convergence by strong induction if
 they covered every positive input. That coverage remains unproved.
 
-This edition retains the first renewal block's expenditure before
-pricing the remaining downward slack variation. The resulting upper
-ledger makes $\mathcal W_{\le7}\le1500m$ sufficient for the retained
-nonbase strict-loss contradiction. Optimizing the first-block length
-at general entry cutoffs, with its common fractional phase retained,
-gives the alternative condition $\mathcal W_{\le9}\le2100m$.
-These concern different anchor classes; both source bounds are open.
+The established carry ledgers leave the sufficient alternatives
+$\mathcal W_{\le7}\le1500m$ and $\mathcal W_{\le9}\le2100m$ under
+the full retained critical endpoint contract. These count different
+anchor classes, and both prescribed-source bounds remain open.
+The exact source curvature and earlier marked-family exclusion are
+preserved.
 
-The exact source map has an optimal affine congruence on every
-parameter cylinder and a common $55$-bit slope. This supplies explicit
-short-word inverse refinements and precision-doubling lifts. Separately,
-the inherited late-repetition theorem excludes the entire exponential
-marked formal family: its common early run of valuation three is too
-long to belong to the prescribed source. A high inverse bit is already
-forced before any later mark. This does not exclude arbitrary guarded
-prefixes with more complicated entry segments.
+This continuation studies consecutive source cofactors. It proves an
+exact shifted recurrence, incoming-bit restrictions and a reduced-height
+dichotomy. The natural normalized potential has both signs of drift;
+the all-two exception can carry positive charge under local conditions
+that omit the exact source. Eliminating the incoming cofactor from the
+specified transported relations also eliminates the source power.
 
-The remaining task is an upper bound on accumulated shallow-entry
-charge for actual sources with the retained endpoint conditions. Exact
-inverse formulas do not by themselves count zero refinements. The
-final-block charge and the distinction between actual and merely formal
-suffixes are retained. Other bands, totals, source parameters, actual
-crossing and universal complementary coverage remain separate obligations.
+A guarded 25-step window at slack at most nine contains a valuation one.
+Including every intermediate endpoint removes every odd divisor of the
+coefficient lattice; immediately after a completed charged block, 17
+steps suffice. The integer lattice stabilizes while the precision and
+coefficient sizes of later relations can still increase.
+
+An explicit arithmetic certificate retains those two quantities.
+Every selected-guard actual combination with odd source coefficient
+satisfies $B<1672036692832000\,H(r+2)$, for its guaranteed
+coefficient-minimum precision and reduced bit height. The inherited
+two-logarithm estimate is applied with all current hypotheses checked,
+and a separate guard argument handles exact zero. Heavy actual charge
+has not been shown to produce a combination violating this inequality.
 
 The original source, target, shortcut clock, guards, horizon and
-coefficient scale are unchanged. Earlier proofs and frozen receipts
-are preserved. Fresh exact controls, internal mathematical reviews,
-source bindings and final rendered-page inspection accompany the new
-checkpoint. No complete proof of the Collatz conjecture is claimed.
+endpoint obligations are unchanged. Earlier proofs and frozen receipts
+are preserved. Ordinary proofs, exact controls, independent internal
+reviews, a focused primary-source check and final rendered-page review
+accompany the checkpoint. No complete Collatz proof is claimed.
 \end{abstract}
 
 \vfill
@@ -129,6 +133,7 @@ validation are supplied alongside this document in
 \input{sections/bounded_entry_progress}
 \input{sections/source_bit_progress}
 \input{sections/cutoff_progress}
+\input{sections/cofactor_progress}
 \clearpage
 \part{Shared foundations}
 \label{part:foundations}

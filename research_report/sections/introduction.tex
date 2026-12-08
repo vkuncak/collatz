@@ -31,7 +31,40 @@ from proving that the gap outcome never occurs.  Likewise, an exact
 description of the basin of one does not establish that the basin
 contains every positive integer.
 
-\subsection{This continuation: source arithmetic and entry-cutoff bounds}
+\subsection{This continuation: source cofactors and an arithmetic certificate}
+\label{intro:cofactor}
+
+Section~\ref{cofactornew:section} tests two proposed routes to the missing
+source-weight upper bound. The exact shifted cofactor has a simple
+signed drift, but actual guarded base blocks exhibit both signs.
+Outside the all-two case, normalizing its short-word ratio still leaves
+large ordinary height after reduction. Exact elimination across the
+specified transported relations removes the incoming source power
+together with the incoming cofactor.
+
+There is also a positive bounded-window result. From entry slack at
+most nine, 25 further guarded valuations have total at most 49 and
+must include a valuation one. Including all intermediate endpoints
+removes every odd divisor of the coefficient lattice. Immediately
+after a completed charged block the corresponding window is 17 steps
+with total at most 33. The integer lattice then stabilizes, but later
+endpoints can still supply stronger dyadic precision.
+
+An explicit arithmetic certificate now measures the missing gain.
+Every selected-guard actual combination with odd source coefficient
+satisfies
+\[
+ B<1672036692832000\,H(r+2),
+\]
+where $B$ is its guaranteed coefficient-minimum precision and $H$ its
+bit height after exact common-factor reduction. The proof applies the
+inherited Yu theorem and handles the genuine exact-zero case separately.
+Excessive charge has not been shown to force a combination violating
+this inequality. Both sufficient source-weight budgets and universal
+coverage therefore remain open.
+\source{research_directions/source-cofactor-relations-2026-12-08/README.md}
+
+\subsection{The preceding continuation: source arithmetic and entry-cutoff bounds}
 \label{intro:source-cutoff}
 
 Sections~\ref{sourcebits:section} and~\ref{cutoffnew:section} add two

@@ -1,0 +1,168 @@
+{
+  "status": "passed",
+  "parent_component": "77de963bcc4f64dda544eea515426620cfcf52a3",
+  "assertions": 5936,
+  "categories": {
+    "Yu_integer_majorant": 1,
+    "absolute_log_ratio_majorant": 144,
+    "actual_base_certified_prefix": 1,
+    "actual_base_full_prefix_decomposition": 215,
+    "actual_base_odd_cofactors_and_terminal_states": 215,
+    "actual_base_selected_guard": 5,
+    "actual_base_selected_words": 1,
+    "actual_base_terminal_oddness_congruence": 215,
+    "actual_combination_certificate_not_satisfied": 436,
+    "actual_combination_gcd_odd": 436,
+    "actual_combination_guaranteed_precision": 436,
+    "actual_combination_guard_precision_cap": 436,
+    "actual_combination_independent_state_sum": 436,
+    "actual_combination_odd_denominator": 436,
+    "actual_precision_lower_bound": 436,
+    "actual_reduced_precision_preserved": 436,
+    "actual_zero_control_exact_B_H": 1,
+    "actual_zero_control_exact_combination": 1,
+    "actual_zero_control_is_really_zero": 1,
+    "actual_zero_control_reduction": 1,
+    "actual_zero_control_threshold_fails": 1,
+    "actual_zero_control_word_identity": 1,
+    "bit_length_logarithmic_height_majorant": 144,
+    "certificate_integer_coefficient": 1,
+    "even_gcd_precision_loss_negative_control": 1,
+    "exact_reduction_identity": 576,
+    "generic_zero_bit_length": 4,
+    "generic_zero_controls_present": 1,
+    "generic_zero_reduced_target": 4,
+    "guaranteed_precision_can_be_strict": 1,
+    "guard_precision_cap_control": 8,
+    "horizon_order_control": 8,
+    "odd_gcd_preserves_dyadic_precision": 572,
+    "positive_partial_sum_proves_exp_four_above_forty": 1,
+    "principal_log_divided_by_ten_majorant": 144,
+    "rational_barrier_slope_bound": 1,
+    "signed_odd_reduction": 144,
+    "source_exponent_bound_control": 24,
+    "square_root_majorant": 1,
+    "uniform_exponent_comparison_base_case": 1,
+    "uniform_precision_cap_base_case": 1,
+    "zero_case_threshold_control": 8
+  },
+  "details": {
+    "constant_checks": {
+      "K0": 836018346416000,
+      "twice_K0": 1672036692832000,
+      "r_controls": [
+        4,
+        5,
+        6,
+        9,
+        18,
+        32,
+        64,
+        128
+      ],
+      "scope": "Exact integer/rational controls of the uniform proof's constants; no logarithmic theorem is tested numerically."
+    },
+    "generic_reduction_scope": {
+      "signed_pairs": 144,
+      "exponents": [
+        1,
+        2,
+        5,
+        13
+      ],
+      "zero_controls": 4,
+      "scope": "Generic signed integer controls; these pairs are not asserted to arise from prescribed source rows."
+    },
+    "actual_base": {
+      "r": 4,
+      "L": 163,
+      "q": 263,
+      "selected_guards": [
+        {
+          "i": 16,
+          "S_i": 51,
+          "U_i": 116
+        },
+        {
+          "i": 207,
+          "S_i": 415,
+          "U_i": 419
+        },
+        {
+          "i": 209,
+          "S_i": 420,
+          "U_i": 422
+        },
+        {
+          "i": 212,
+          "S_i": 423,
+          "U_i": 427
+        },
+        {
+          "i": 214,
+          "S_i": 429,
+          "U_i": 430
+        }
+      ],
+      "coefficient_vectors": 436,
+      "strict_precision_example": {
+        "anchor": 16,
+        "endpoints": [
+          16,
+          207,
+          209
+        ],
+        "coefficients": [
+          -2,
+          -2,
+          -1
+        ],
+        "guaranteed_B": 60,
+        "exact_valuation": 62
+      },
+      "zero_combination": {
+        "anchor": 207,
+        "endpoints": [
+          209,
+          212
+        ],
+        "coefficient_formulas": [
+          "4*(y_212-1)",
+          "-(y_209-1)/2"
+        ],
+        "A": 171,
+        "D": "-171*3^372",
+        "g": 171,
+        "B": 431,
+        "H": 590,
+        "expression": "exactly zero"
+      },
+      "scope": "Only j=0 is materialized. Guards are asserted only at the selected endpoints; no full future endpoint condition or nonbase trajectory is asserted."
+    }
+  },
+  "sha256": {
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/SMALL_COMBINATION_CERTIFICATE.md": "98fb29b7a25a68ed4859a8cf44d5b74df9146447e02970da5120165884a7bffc",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/small_combination_fragment.tex": "1643e9f31f79bedd79663d805b3c7b02371feabb9be8269da39cfb362f78e56b",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/verify_small_combination.py": "166860489e556c69e560d05cd97d90386ae60c9ae91d2edf75015e8707e5d3f6",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/ELIMINATION_LIMITATION.md": "2e43fdc8b1b3f4c9f1d889fbec3f82344af9262acd4929be8ae03b7a888e4fda",
+    "collatz_ordinal/parity_gap/arithmetic/SOURCES.md": "8fe71ec90f9aac35929af3e6353b5968298d9116242d584a14efb8b7cb828fac",
+    "collatz_ordinal/parity_gap/arithmetic/RESULTS.md": "f90ee23614ec04a7a3c7c16d6554ffe4b227f73eee9ed794b01659125359a07b",
+    "research_directions/entry-cutoff-envelope-2026-12-08/CUTOFF_ENVELOPE.md": "7fd5dd7bd66581d4477f4a41194265937c72486e675a9043f8777db7d584390a",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/ENDPOINT_FILTER_AND_COFACTOR_HEIGHT.md": "c8e9052a3267ef2ad7fdd9ec79d2f89b201c3c41ea4a151ab635f657a0f118cf"
+  },
+  "primary_source": {
+    "url": "https://www.numdam.org/article/CM_1994__91_3_241_0.pdf",
+    "pdf_sha256": "caea575fec7e5abb1fc7c4397cbd7a5f0f76e2b81a30aeb275b7c60ad8a1d846",
+    "printed_pages": [
+      241,
+      242
+    ],
+    "visual_inspection": "Separately performed by the lead and dynamics reviewer; recorded in review/YU_PRIMARY_CHECK.md. This checker does not repeat that visual inspection."
+  },
+  "scope": [
+    "Finite exact controls of coefficient reduction, full-prefix congruences, constants, guards and zero cases.",
+    "The uniform certificate follows from its ordinary proof and the audited external Yu theorem, not from these controls.",
+    "No certificate-existence theorem from heavy charge and no source-weight upper bound is claimed.",
+    "No nonbase full source, full future endpoint, historical-suite replay, Lean replay or external peer review is asserted."
+  ]
+}

@@ -1,3 +1,82 @@
+# Review: consecutive source cofactors and arithmetic certificate
+
+Date: 8 December 2026. Branch: research/source-cofactor-relations-2026-12-08.
+Exact branch base: 6146085ec1b70d95f1de7d68700fbf9e4b517b67, merged PR #37.
+Research snapshot: cba54f8743c93f79a779454a1b716afacc4784ce.
+Report: **454 pages**, new Section 12, **pp. 123–131**.
+
+## Mathematics and dependencies
+
+The [component review](../research_directions/source-cofactor-relations-2026-12-08/REVIEW.md)
+records separate ordinary-proof readers and independent controls.
+The shifted recurrence retains the entire incoming source cofactor.
+The reduced-height theorem requires guarded endpoints and heavy carry,
+and excludes the exactly neutral all-two case. The source-blind local
+controls deliberately change the initial cofactor for the retained L.
+
+The elimination statement has explicit formal-variable scope; it does
+not rule out separately inserted source data or numerical cancellation.
+The lattice reduction uses primitive coordinates (A,z), not merely
+primitive row coefficients. Its odd-A condition is retained.
+
+The guarded-window theorem requires all relevant guards and all
+intermediate endpoints for its strongest gcd conclusion. It stabilizes
+the integer lattice while leaving later congruence precision and
+representation size meaningful. The terminal window and final q+1
+crossing retain their exceptions.
+
+The explicit coefficient criterion measures reduced height and the
+guaranteed coefficient-minimum precision separately. It checks the
+signed Yu substitution and treats exact zero through a separate guard
+and height argument. The actual zero-combination control explains why
+nonvanishing cannot be assumed from source membership. The implication
+from heavy actual charge to a violating combination is still unproved.
+
+The [primary-source record](../research_directions/source-cofactor-relations-2026-12-08/review/YU_PRIMARY_CHECK.md)
+documents direct inspection of Yu's introductory theorem on printed
+pp. 241–242 for this specialization. It is not a full-paper proof audit
+or external peer review; the inherited Rhin limitation is unchanged.
+
+## Verification and preservation
+
+The new component passes **116,455 primary controls** and **26,901
+separate independent review controls**, with 37 review and four
+primary-source input bindings. Repeated runs are not counted again.
+All 948 preceding source hashes and 22 frozen parent files are intact.
+The report pins **980 sources** and **378 cited paths** to the frozen
+mathematical commit, with every source URL present in the PDF.
+
+All 1,392 previous labels, 411 statement environments and 390 proof
+environments remain preserved. All four new fragments are byte-identical
+to the frozen sources. The prior 443-page edition's metadata is archived
+byte for byte. The 188 formal-artifact hashes and historical archive
+bindings are unchanged. No historical-suite or Lean replay is claimed.
+
+## Direct final-page review
+
+PDF SHA-256:
+be9373420442cca67045ded0d503aa054dd69e19e47f470ff241d1215c74b28c.
+
+| Reviewer | Pages actually viewed | Findings |
+|---|---|---|
+| Lead | 1–4,10–11 | Cover, contents and current summary are readable and preserve the remaining source gap. |
+| Dynamics reader | 32,74,122–125 | Inherited warning paragraphs, preceding chapter boundary, exact contract, first-departure precision, neutral runs and heavy-carry height conditions pass. |
+| Arithmetic reader | 126–128,132 | Altered-source controls, formal-variable scope, primitive-coordinate lattice, guarded-window table and following chapter boundary pass. |
+| Strategy reader | 129–131,326–327,369–370 | Gcd and precision distinctions, certificate and zero case, remaining implication, reassessment and evidence counts pass. |
+
+All nine new chapter pages and **23 distinct pages** were directly
+viewed from final 1400-pixel Poppler renders. Equations, proof endings,
+tables, footers and margins remain readable without clipping or overlap.
+Long source locators wrap inside the page. The two inherited underfull
+paragraphs on pp. 32 and 74 have loose justification but remain clear.
+There are no overfull boxes or unresolved references. The complete
+454-page document was not visually reinspected.
+
+The [integration receipt](report_validation.json) binds the actual
+build, preservation, source links and precise visual-review scope.
+
+---
+
 # Review: source arithmetic and entry-cutoff report integration
 
 Date: 8 December 2026. Branch: research/entry-cutoff-envelope-2026-12-08.

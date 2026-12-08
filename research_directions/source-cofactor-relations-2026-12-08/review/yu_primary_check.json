@@ -1,0 +1,103 @@
+{
+  "status": "accepted_with_explicit_hypotheses",
+  "date": "2026-12-08",
+  "reviewer": "independent dynamics researcher; root separately confirmed both primary pages",
+  "external_source": {
+    "title": "Linear forms in p-adic logarithms III",
+    "author": "Kunrui Yu",
+    "publication": "Compositio Mathematica 91 (1994), 241-276",
+    "url": "https://www.numdam.org/article/CM_1994__91_3_241_0.pdf",
+    "pdf_bytes": 1762322,
+    "pdf_sha256": "caea575fec7e5abb1fc7c4397cbd7a5f0f76e2b81a30aeb275b7c60ad8a1d846",
+    "pdf_pages_one_based": [
+      2,
+      3
+    ],
+    "printed_pages": [
+      241,
+      242
+    ]
+  },
+  "visual_inspection": {
+    "method": "pdftoppm rendering followed by direct view_image inspection",
+    "scale_to_pixels": 1600,
+    "images": [
+      {
+        "printed_page": 241,
+        "dimensions_px": [
+          1028,
+          1600
+        ],
+        "sha256": "981107539a4cd2a7d436f4a9177094d93f24aa9054efe9433ca13ee94f0cae9c"
+      },
+      {
+        "printed_page": 242,
+        "dimensions_px": [
+          1027,
+          1600
+        ],
+        "sha256": "ac86d80c92086f0d5ba111f5e78316e5395b002c5729893e4ad898211deb6dee"
+      }
+    ],
+    "web_screenshot_placeholders_not_counted_as_inspection": true,
+    "pdf_and_image_bytes_included_in_component": false
+  },
+  "checked_specialization": {
+    "principal_log_divisor": "10d",
+    "logarithm_count": 2,
+    "prime": 2,
+    "global_and_local_degrees": [
+      1,
+      1,
+      1
+    ],
+    "bases": [
+      "3",
+      "-A_prime/D_prime"
+    ],
+    "exponents": [
+      "R=L+a+2",
+      1
+    ],
+    "ordered_heights": [
+      2,
+      "H=max(2,bitlength(abs(A_prime)),bitlength(abs(D_prime)))"
+    ],
+    "refined_h_prime": 2,
+    "K0": 836018346416000,
+    "exponent_log_bound": "ln R < 2(r+2)",
+    "nonzero_result": "v2(A*3^R+D) < 2*K0*H*(r+2)",
+    "exact_zero_handling": "H>R>=L while B_cert<4L, so the proposed certificate threshold cannot hold"
+  },
+  "actual_exact_cancellation_control": {
+    "prescribed_base_r": 4,
+    "L": 163,
+    "anchor": 207,
+    "endpoints": [
+      209,
+      212
+    ],
+    "lambda_1": "4*(y_212-1)",
+    "lambda_2": "-(y_209-1)/2",
+    "A": 171,
+    "D": "-171*3^372",
+    "g": 171,
+    "B_cert": 431,
+    "H": 590,
+    "exact_sum_zero": true,
+    "certificate_threshold_met": false
+  },
+  "sha256": {
+    "research_directions/source-cofactor-relations-2026-12-08/review/YU_PRIMARY_CHECK.md": "c1670ee46450fb2a1929a59b15f13b091dcca4e56cc046d7dac6b4e6846743ad",
+    "collatz_ordinal/parity_gap/arithmetic/SOURCES.md": "8fe71ec90f9aac35929af3e6353b5968298d9116242d584a14efb8b7cb828fac",
+    "collatz_ordinal/parity_gap/arithmetic/RESULTS.md": "f90ee23614ec04a7a3c7c16d6554ffe4b227f73eee9ed794b01659125359a07b",
+    "research_directions/structured-parity-approximation/paper173/effective_runs/EFFECTIVE_RUNS.md": "e8bda0396ca2a789539cf39be69be6c91c4a333511c56666280ddfac7a4f05e8"
+  },
+  "scope": [
+    "Fresh inspection of the already inherited introductory result and this specialization.",
+    "Not a full-paper proof audit, external peer review, Lean replay or numerical validation of Yu.",
+    "No charge-to-small-height-combination theorem is established.",
+    "The separate inherited Rhin/actual-distinctness limitation is not assessed here.",
+    "Review checks are not added to primary assertion totals."
+  ]
+}

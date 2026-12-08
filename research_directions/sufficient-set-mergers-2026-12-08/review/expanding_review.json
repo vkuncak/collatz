@@ -1,0 +1,26 @@
+{
+  "independent_assertions": 165,
+  "primary_receipt_bindings_verified_separately": 3,
+  "scope": {
+    "Collatz_proved": false,
+    "all_28_primary_searches_independently_rerun": false,
+    "all_five_uniform_merger_cylinders_verified": true,
+    "external_peer_review": false,
+    "new_primary_PDF_visual_inspection_claimed_here": false,
+    "ordinary_proof_review_completed": true,
+    "two_independent_small_searches": true,
+    "uniform_coverage_of_S_proved": false
+  },
+  "sha256": {
+    "research_directions/sufficient-set-mergers-2026-12-08/arithmetic/DYADIC_LIFTS_AND_RUN_FAMILY.md": "47c57612ffc30695cd9c4a1a65d401fb9ed17beac8ac859897890fd8a2cfcde9",
+    "research_directions/sufficient-set-mergers-2026-12-08/expanding/EXPANDING_RETURN_CYLINDERS.md": "0728def270b43152efa2899f253f440fc138cb7872cee99cc3b988d237e980f8",
+    "research_directions/sufficient-set-mergers-2026-12-08/expanding/report_fragment.tex": "ca11354db93d60ed916a005285d3ce5592de18ca827dad903b5817c2b979cf06",
+    "research_directions/sufficient-set-mergers-2026-12-08/expanding/validation.json": "754b43171ebc48dba67d1923bd31bf5c2437b46d810f33bcb73f8f48830cd2ab",
+    "research_directions/sufficient-set-mergers-2026-12-08/expanding/verify_expanding_returns.py": "d6e58999fbe6efa3098c537d5a4d643f56013b59b3c9019976b572e0d08824cd",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/SUFFICIENT_SET_GLOBAL_BRIDGE.md": "af24697be3c52525b470533c082ed6f513676456074d267f6ac44e6b21167ec4",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/expanding_controls.json": "a99703dfbc419516f6b2f78a8d83c0451348a22f70d8047af24e5d9238c24851",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/expanding_review.md": "7dbae03c0c9d8f9f0994fe2b7a4c11fe56beac0b36fa72e07d09fd755f03fc96",
+    "research_directions/sufficient-set-mergers-2026-12-08/review/verify_expanding_review.py": "7fc3ab7a2af06c7921a9c1dbd49b363323ff31c7d06238fb3196faa0c645cade"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

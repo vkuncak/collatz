@@ -14,7 +14,11 @@ divergent positive orbit and every nontrivial positive cycle meets this
 set. A certificate for the proposed induction must reach one or merge
 with a strictly smaller **member of S**; an arbitrary smaller predecessor
 outside S is insufficient. The repeated first-return word 111100 is the
-uniform stress test. This sufficient-set research is in progress.
+uniform stress test. The new [sufficient-set component](research_directions/sufficient-set-mergers-2026-12-08/README.md)
+proves an unbounded one-run reduction family of relative natural density
+1/6, five additional endpoint merger families, and exact remaining classes.
+It passes 8,960 primary and 972 separate independent review controls.
+Universal smaller-S merger coverage remains open.
 
 Further generic endpoint-lattice optimization is paused. The completed
 [endpoint component](research_directions/endpoint-height-selection-2026-12-08/README.md)
@@ -52,8 +56,10 @@ current **461-page report**, Section 13, pp. 131–137, in
 [merged PR #39](https://github.com/vkuncak/collatz/pull/39), whose published
 head **e4ab65c2c398290a80af00d5bc20d95e92cc721f** was verified as an
 ancestor of fetched main at **9281b553bbea980ccf8f33e5884be8e8e1c863d1**.
-The endpoint checkpoint continues from that exact head; its completed
-conditional results are being preserved before the sufficient-set pivot.
+[PR #40](https://github.com/vkuncak/collatz/pull/40) preserves the completed
+endpoint continuation at verified head
+**b2d61acb1f47265f2baf3d47b491ecb544c8ed94**. The active sufficient-set
+branch starts from that head and will integrate both continuations in the report.
 
 The [consecutive-cofactor component](research_directions/source-cofactor-relations-2026-12-08/README.md)
 adds an exact normalized-height dichotomy, a guarded-window theorem
@@ -94,9 +100,9 @@ exclusion and universal Collatz coverage are not proved.
 **Main is the canonical home of merged work.** The user's latest request
 is for stacked checkpoints: publish a coherent PR, then continue immediately
 on a new branch based on its verified head, with the next PR targeting its
-parent. PRs #36 through #39 are merged. The active endpoint-height
-branch follows the exact published PR #39 head and will target main,
-with the parent head's ancestry verified after its merge.
+parent. PRs #36 through #39 are merged. PR #40 targets main;
+the active sufficient-set branch follows its exact verified head and
+will target that parent branch unless #40 merges first.
 Parallel directions use separate owned directories on the current branch.
 The [branch registry](research_directions/BRANCHES.md) records exact bases,
 heads, dependencies and ownership. Merging or force-pushing requires the

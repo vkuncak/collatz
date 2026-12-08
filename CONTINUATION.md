@@ -30,12 +30,16 @@ coefficient lattice at a specified dyadic precision and sharp unrestricted
 odd-pair geometry. The current **461-page report** integrates it in
 Section 13, pp. 131–137. Its report head is published and remotely
 verified at **e4ab65c2c398290a80af00d5bc20d95e92cc721f**.
-Current branch: **research/endpoint-height-selection-2026-12-08**,
+Fifth checkpoint: [PR #40](https://github.com/vkuncak/collatz/pull/40),
+**research/endpoint-height-selection-2026-12-08**,
 based on that exact published PR #39 head, with intended merge order
-after PR #39 and a forthcoming PR targeting main. The completed 28-file
+after PR #39 and an open PR targeting main. The completed 28-file
 endpoint component passes 8,648 primary controls and 500 independent
-review controls with 47 bindings. It is being frozen as the last checkpoint
-before the user's new research priority. The published PDF remains the
+review controls with 47 bindings. Its frozen published head is
+**b2d61acb1f47265f2baf3d47b491ecb544c8ed94**, verified remotely.
+Current branch: **research/sufficient-set-mergers-2026-12-08**, based on that
+exact head. Its PR will target the PR #40 branch unless #40 merges first;
+intended merge order is #40, then this sufficient-set checkpoint. The published PDF remains the
 461-page parent edition; the following sufficient-set checkpoint will
 integrate both completed continuations. No branch was rebased or force-pushed.
 
@@ -70,7 +74,26 @@ Pointwise Mersenne work should give original-target descent or a smaller
 source merger for an explicit unbounded r-set, without the old endpoint
 deadline as an artificial requirement.
 
-## Completed endpoint component awaiting publication
+## Current sufficient-set checkpoint
+
+The new [sufficient-set component](research_directions/sufficient-set-mergers-2026-12-08/README.md)
+has 41 files and passes 8,960 primary exact controls plus 972 separate
+independent review controls, with 35 review bindings. It proves the exact
+S-induction bridge, canonical dyadic normalization, an unbounded one-run
+family of relative natural density 1/6, complete expanding-return cylinders,
+five additional endpoint merger families and an explicit common remainder.
+The primary coverage theorem is independently reconstructed by a 19-edge
+potential. Universal smaller-S merger coverage remains open.
+
+The secondary ascent analysis reproduces both supplied finite counts and
+proves a precise obstruction to one ambient-count use of uniform growth
+estimates. It does not prove relative descent by time 2b. The new checkpoint
+will integrate both this work and the frozen endpoint continuation in the
+report. Further exploration of R_h is isolated under
+`research_report/build/sufficient-residual-next/`, with arithmetic and
+dynamics owned separately; it is not part of this frozen component.
+
+## Completed and published endpoint component
 
 The [endpoint component](research_directions/endpoint-height-selection-2026-12-08/README.md)
 proves the conditional full-exposure carry criterion on visits p,...,n−1:

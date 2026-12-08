@@ -1,0 +1,15 @@
+{
+  "assertions": 238,
+  "categories": {
+    "automatic_predecessor_negative_control": 6,
+    "common_unresolved_unit_scope": 1,
+    "density_sum_and_tail": 10,
+    "distinct_deeper_family_scope": 2,
+    "input_vs_endpoint_scope": 32,
+    "one_run_uniform_boundaries": 90,
+    "same_valuation_wrong_unit_negative_control": 18,
+    "source_cylinder_intersection": 32,
+    "unit_lifts_and_projection": 47
+  },
+  "status": "passed"
+}

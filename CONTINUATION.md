@@ -1,41 +1,85 @@
 # Current continuation checkpoint
 
-Date: **8 December 2026 — carry after the adaptive stop**.
-Branch: research/post-stopping-carry-2026-12-08.
-Parent main: **4a8096f4d986e6d04879616b3adec24a1005d384**, after
-[merged PR #32](https://github.com/vkuncak/collatz/pull/32).
-Frozen research milestone: **8826071c3d17f71c6be43c95e93ef6149323ce03**.
+Date: **8 December 2026 — renewal carry priced by terminal depth**.
+Branch: research/renewal-depth-budget-2026-12-08.
+Stack base: main **47174a6d1089bac15c7f910cd7122cc40e57f62e**, after
+[merged PR #33](https://github.com/vkuncak/collatz/pull/33).
+Frozen new research milestone: **a0651647de500d94d3e80614b4aecd3d93949fcf**.
 
-## Read first and continue here
+## Ultimate goal and authorized continuation
 
-The latest component is
-[carry after the adaptive stop](research_directions/post-stopping-carry-2026-12-08/README.md).
-Read its [synthesis](research_directions/post-stopping-carry-2026-12-08/POST_STOPPING_SYNTHESIS.md),
-[provenance](research_directions/post-stopping-carry-2026-12-08/PROVENANCE.md),
-[renewal upper bounds](research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md),
-[source refinement](research_directions/post-stopping-carry-2026-12-08/precision/POST_STOPPING_PRECISION.md),
-[actual residence bound](research_directions/post-stopping-carry-2026-12-08/arithmetic/CONSTANT_SLACK_RESIDENCE.md),
-and [internal review](research_directions/post-stopping-carry-2026-12-08/REVIEW.md).
+The user's goal is **to prove the Collatz conjecture by completing this
+strategy**, including every implication needed for universal coverage.
+The user explicitly authorized **stacked PRs as checkpoints and immediate
+continuation without waiting for review or merge**. Use a new branch on
+the preceding checkpoint and target its unmerged branch; use updated main
+when the predecessor is already merged. Preserve checkpoint commits,
+verify published heads, and continue research after opening each PR.
+Merging or force-pushing is not authorized by this instruction.
 
-The latest user request was **“Merged PR. Proceed with the next task.”**
-The earlier task was **“Work on an upper bound.”** This round pursued
-carry after the first adaptive stop. The sufficient uniform bound
-`e_(q+1)-e_(p+1)<=m/60` **remains unproved**.
+See [AGENTS.md](AGENTS.md) and the recorded
+[goal and workflow](research_directions/renewal-depth-budget-2026-12-08/GOAL_AND_WORKFLOW.md).
+A source-family band exclusion is an intermediate theorem. Other bands,
+lower totals, residual parameter branches, coefficient crossing, and
+complementary universal certificate coverage must still be proved.
+The ultimate goal is not a claim that a complete proof is close.
 
-The next concrete task is a prescribed-source upper bound on expensive
-**changing-slack short renewals**, or a pointwise argument forcing enough
-successful exact source refinements. The original-scale ledger proves
-that `40*B_4<=m` suffices, and the sharper count `B_*` discounts short
-blocks with large undershoot. Neither source count has been proved.
-A long constant-slack tail is now excluded as actual, but that does not
-control arbitrary switching among levels.
+## Current new result and exact next task
 
-Earlier authorization covers research, report updates, and opening a PR;
-it does not authorize merging one. PR #32 was observed already merged
-when main was fetched; this round did not merge it. See the
-[report reading guide](research_report/README.md) and
-[validation record](research_report/report_validation.json) for the
-integrated Section 7 and exact evidence scope.
+Read the [terminal-depth component](research_directions/renewal-depth-budget-2026-12-08/README.md),
+its [proof](research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md),
+[provenance](research_directions/renewal-depth-budget-2026-12-08/PROVENANCE.md),
+and [internal review](research_directions/renewal-depth-budget-2026-12-08/ARITHMETIC_REVIEW.md).
+It refines the unchanged post-stopping renewal partition.
+
+Let lambda=211/19440. For each block a,...,c=b-1, put
+ell=c-a, u=U_a-S_c, and E={blocks:ell<=3 and u+ell<=4}; B_*=|E|.
+Let R_sigma count blocks in E whose terminal level is sigma, for
+sigma=0,...,5. Set
+
+    w=(100304,79648,58048,44592,20652,12821),
+    W=sum_(sigma=0..5) w_sigma*R_sigma.
+
+The original carry now has the proved upper ledger
+
+    Delta_e <= [3376*(d+1)+W]/311040 - 1/(3Gamma_p).
+
+Every block outside E is cheap, and the formerly charged terminal
+level-six blocks are cheap as well. The original coefficient and
+incoming carry are never reset. The sufficient target
+
+    W <= 2652m-3376
+
+would imply Delta_e<m/60. **This source budget is unproved.**
+
+A more permissive count already suffices for the retained contradiction:
+
+    29*B_* <= m  and  m>=356538
+
+are inconsistent with the necessary strict-loss lower bound. Every
+nonbase certified parameter meets this size threshold (r>=12 already
+gives m>=2258610). This direct comparison need not prove Delta_e<=m/60.
+The base remains covered by its separately recorded descent. **The
+prescribed-source bound on B_* is still unproved.**
+
+The next stacked task is to bound these weighted shallow terminal
+visits using actual source arithmetic, and extend the constant-level
+residence exclusion to changing-slack families. A source count cannot
+be inferred from fixed-cylinder frequencies, short source descriptions,
+or independent treatment of overlapping source windows. An exact
+logical audit must also keep central-band exclusion separate from
+coefficient crossing and universal certificate coverage.
+
+This checkpoint passed **23,028 exact finite assertions**, with 5,536
+formal block controls and 200 guarded prefixes of the accessible base
+source, plus independent internal proof/checker review. The complete
+ordinary proof is in the component. No nonbase source or new historical
+suite/Lean replay is claimed.
+
+The current compiled [406-page report](research_report/README.md) still
+represents PR #33. This new proof is recorded separately here; the next
+stacked report checkpoint will integrate it with the next research
+results. Do not pause the authorized research after publishing this PR.
 
 ## Fixed mathematical contract
 
@@ -99,7 +143,7 @@ The sufficient upper bound Delta_e<=m/60 would contradict this for
 m>=2593, with exact numerator margin 176 at that threshold. It is still
 open. Never reset Gamma or the incoming carry at a later checkpoint.
 
-## What the new round proves
+## Preserved post-stopping results
 
 ### Actual constant-slack residence and full-ramp exclusion
 
@@ -250,7 +294,7 @@ The [session recovery record](research_directions/session-recovery-2026-12-08/RE
 preserves earlier chat-only claims whose proofs were not recovered; they
 remain unavailable as premises.
 
-## Verification and repository state
+## Preserved post-stopping verification and repository state
 
     python research_directions/post-stopping-carry-2026-12-08/validate.py
     python research_report/check_sources.py

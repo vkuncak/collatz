@@ -1,0 +1,320 @@
+{
+  "status": "passed",
+  "assertions": 840,
+  "categories": {
+    "actual_base_exact_stopped_carry": 1,
+    "actual_base_prefix": 1,
+    "actual_base_stopped_upper_bound": 1,
+    "actual_base_stopping_index": 1,
+    "actual_base_stopping_total": 1,
+    "actual_finite_prefix_upper_bounds": 35,
+    "attaining_words": 9,
+    "barrier_budget_majorant": 5,
+    "barrier_window_separation": 5,
+    "base_modular_oracle": 6,
+    "complete_source_period_bijections": 9,
+    "empty_base_window": 1,
+    "exact_decoded_carry_coefficients": 9,
+    "exact_precision_exhaustion": 35,
+    "exact_stopping_word_inverses": 9,
+    "finite_parameter_range_pruning": 4,
+    "first_nonbase_integer_window": 1,
+    "integer_power_inputs": 2,
+    "larger_precision_prefix_agreement": 35,
+    "missing_terminal_bit_negative_control": 2,
+    "next_valuation_control_available": 35,
+    "ordinary_parameter_inverse_bits": 4,
+    "positive_budget_word_controls": 511,
+    "prefix_metadata": 1,
+    "sharp_budget_maxima": 9,
+    "source_text_controls": 8,
+    "stopped_bound_monotonicity": 1,
+    "stopping_budget_location": 35,
+    "stopping_horizon_controls": 5,
+    "stopping_length_distributions": 9,
+    "tail_certificate_integer_threshold": 10,
+    "tail_precision_constant": 1,
+    "terminal_oddness": 35,
+    "zero_high_parameter_bits": 4
+  },
+  "baseline": "d0f5c28f4d1c4d38492347faa4603fc5eb983255",
+  "controls": {
+    "budget_words": 511,
+    "complete_period_records": 511,
+    "cross_precision_records": [
+      {
+        "j": 0,
+        "budget": 0,
+        "length": 0,
+        "total": 0,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 0,
+        "budget": 1,
+        "length": 0,
+        "total": 0,
+        "next_valuation_min": 2
+      },
+      {
+        "j": 0,
+        "budget": 2,
+        "length": 1,
+        "total": 2,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 0,
+        "budget": 7,
+        "length": 5,
+        "total": 7,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 0,
+        "budget": 16,
+        "length": 10,
+        "total": 15,
+        "next_valuation_min": 2
+      },
+      {
+        "j": 0,
+        "budget": 64,
+        "length": 37,
+        "total": 64,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 0,
+        "budget": 128,
+        "length": 71,
+        "total": 127,
+        "next_valuation_min": 2
+      },
+      {
+        "j": 1,
+        "budget": 0,
+        "length": 0,
+        "total": 0,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 1,
+        "budget": 1,
+        "length": 1,
+        "total": 1,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 1,
+        "budget": 2,
+        "length": 2,
+        "total": 2,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 1,
+        "budget": 7,
+        "length": 7,
+        "total": 7,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 1,
+        "budget": 16,
+        "length": 11,
+        "total": 16,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 1,
+        "budget": 64,
+        "length": 34,
+        "total": 63,
+        "next_valuation_min": 2
+      },
+      {
+        "j": 1,
+        "budget": 128,
+        "length": 64,
+        "total": 128,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 2,
+        "budget": 0,
+        "length": 0,
+        "total": 0,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 2,
+        "budget": 1,
+        "length": 0,
+        "total": 0,
+        "next_valuation_min": 2
+      },
+      {
+        "j": 2,
+        "budget": 2,
+        "length": 0,
+        "total": 0,
+        "next_valuation_min": 3
+      },
+      {
+        "j": 2,
+        "budget": 7,
+        "length": 2,
+        "total": 6,
+        "next_valuation_min": 2
+      },
+      {
+        "j": 2,
+        "budget": 16,
+        "length": 8,
+        "total": 16,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 2,
+        "budget": 64,
+        "length": 30,
+        "total": 64,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 2,
+        "budget": 128,
+        "length": 67,
+        "total": 128,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 17,
+        "budget": 0,
+        "length": 0,
+        "total": 0,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 17,
+        "budget": 1,
+        "length": 1,
+        "total": 1,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 17,
+        "budget": 2,
+        "length": 2,
+        "total": 2,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 17,
+        "budget": 7,
+        "length": 4,
+        "total": 4,
+        "next_valuation_min": 4
+      },
+      {
+        "j": 17,
+        "budget": 16,
+        "length": 7,
+        "total": 11,
+        "next_valuation_min": 6
+      },
+      {
+        "j": 17,
+        "budget": 64,
+        "length": 33,
+        "total": 64,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 17,
+        "budget": 128,
+        "length": 63,
+        "total": 128,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 255,
+        "budget": 0,
+        "length": 0,
+        "total": 0,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 255,
+        "budget": 1,
+        "length": 1,
+        "total": 1,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 255,
+        "budget": 2,
+        "length": 1,
+        "total": 1,
+        "next_valuation_min": 2
+      },
+      {
+        "j": 255,
+        "budget": 7,
+        "length": 4,
+        "total": 7,
+        "next_valuation_min": 1
+      },
+      {
+        "j": 255,
+        "budget": 16,
+        "length": 7,
+        "total": 14,
+        "next_valuation_min": 3
+      },
+      {
+        "j": 255,
+        "budget": 64,
+        "length": 29,
+        "total": 62,
+        "next_valuation_min": 3
+      },
+      {
+        "j": 255,
+        "budget": 128,
+        "length": 61,
+        "total": 128,
+        "next_valuation_min": 1
+      }
+    ],
+    "actual_base_stop": {
+      "r": 4,
+      "L": 163,
+      "U_p": 116,
+      "relative_budget": 65,
+      "completed_length": 37,
+      "tau": 54,
+      "S_tau": 117,
+      "next_valuation": 2,
+      "stopped_carry_numerator": "5223725863235722027734100185138552190421625916399877441230562596839264771721163071029248",
+      "stopped_carry_denominator": "308712904366595890319978599341504655567257431166409329421135089732346509723631627417356013073234099809467"
+    }
+  },
+  "sha256": {
+    "research_directions/source-carry-upper-bound-2026-12-08/precision/PRECISION_STOPPED_CARRY.md": "0d86f0cbc36890359ad7fe56486c55907c9ff7cb7a32ad43480c2d957073e7f3",
+    "research_directions/source-carry-upper-bound-2026-12-08/precision/report_fragment.tex": "fb745f04669289c4ef5ffd5424355895cd9192aa81777e3c89dfcd3e57d14414",
+    "research_directions/source-carry-upper-bound-2026-12-08/precision/verify_precision.py": "8bbddd2c882b833edf3e6088b2c40bedae7804522e3e7ad26205550682360eed",
+    "research_directions/source-carry-upper-bound-2026-12-08/precision/DYNAMICS_REVIEW.md": "a9b55e4b5993525338202ca6d951ad93f63e7d85c3d8b9b9d03622a2e8058b94",
+    "research_directions/source-occupation-2026-12-08/occupation/CARRY_TELESCOPING_AND_OBSTRUCTIONS.md": "5566d86ae5ecb6670b0b4791df84f8dcebbcfc783376a36645325209e7d6c564",
+    "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": "47c1dcefa6275e8bd708de46a1fc7511ff2f2c53a8fbbe98b5bb8d4376e25284",
+    "research_directions/source-occupation-2026-12-08/source/SOURCE_TIME_AND_SHALLOW_ENTRY.md": "ff2943015985104462d05304154d0ffaaf43d6e622f1cdc0a770ef1d1b937667",
+    "research_directions/source-carry-upper-bound-2026-12-08/dynamics/ACTUAL_EARLY_CARRY_UPPER_BOUND.md": "b74de0d48d81a1376e94b5d47e7be234a756ee4ab40a6b9fd17c7e96bb9ea4fc"
+  },
+  "scope": [
+    "Exact finite source residues and actual base replay.",
+    "Nonbase controls use modular residues only, not materialized full sources.",
+    "No nonbase adaptive U_p-sized residue or full-cut carry was computed.",
+    "The uniform stopped-carry bound is proved in the note; no missing full-cut bound is asserted."
+  ]
+}

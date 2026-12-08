@@ -1,3 +1,41 @@
+# Dependency review: bounded-entry carry and formal word families
+
+Date: 8 December 2026.
+Research snapshot: ce24e17e00c842717728ec060a246727d5655d84.
+Previous report integration: e5fdc6e6b1719fa95c56d07cd08390aa83325a0d.
+
+| New conclusion | Inputs and scope |
+|---|---|
+| Fixed-weight deep-entry bound | Original charged-block partition, six terminal weights and disjoint downward variation. The growing cutoff uses the nonbase parameter range. |
+| Exact-entry hybrid ledger | Original block entry coefficient, six mechanical phase branches, monotonicity in undershoot and positive internal net drops. It bounds actual excess rather than old fixed weights. |
+| Conditional depth-seven contradiction | Original strict-loss lower bound, exact variation envelope, rho_7 and integer threshold. The weighted source budget remains open. |
+| Bounded vocabulary and source precision | Positive internal valuations, complete crossing guard and inherited source isometry. The high-zero-bit interpretation generalizes the published shallow-entry lemma. |
+| Exact 297-word envelope | Complete guarded short clusters, free entry and free phase. The first anchor is excluded; no source realization of all words is claimed. |
+| Full-strip capacity scale | Terminal-odd CRT modulus, bounded endpoint slacks and the specified full-strip ceiling bound. No actual-occupancy lower bound or impossibility for finer methods follows. |
+| Marked real-band family | Frozen ramp and band margins, deterministic adjacent-22 mark sites and exact cumulative totals. Actual endpoint arithmetic is additional. |
+| Long-window formal injection | Unique early prefix markers, fixed ramp boundary, one constraint per distinct bit, forward dependencies and a uniform finite union bound. No independence of overlapping windows or source randomness is invoked. |
+| Next sufficient bit-forcing target | First overweight completed charge, complete inverse precision, ordinary parameter range and one final charge of at most 100304. The forcing assertion is unproved. |
+
+No new deep external theorem is imported. Inherited rotation estimates,
+source isometry, Yu and Rhin dependencies retain their prior hypotheses,
+attribution and source-access limitations. Neither finite controls nor
+internal review reprove those external inputs.
+
+All 876 parent report source hashes and 188 formal-artifact hashes remain
+unchanged. The 24 new files are frozen separately from report integration.
+Every earlier statement, proof environment and label is preserved, and
+all three new mathematical transcriptions match their frozen source bytes.
+The [component provenance](../research_directions/bounded-entry-carry-2026-12-08/PROVENANCE.md)
+records fresh reconstruction without reuse of unavailable receipts.
+
+The next missing implication is a prescribed-source budget for shallow
+renewal entries. The formal examples and fixed-cylinder scope show why
+the listed combinatorial conditions alone do not supply it; they do not
+exclude all joint source-arithmetic methods. Other bands, totals, source
+classes, actual crossing and exhaustive universal coverage remain open.
+
+---
+
 # Dependency review: reconstructed changing-slack renewals
 
 Date: 8 December 2026.

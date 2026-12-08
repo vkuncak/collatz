@@ -1,0 +1,87 @@
+\section{Bounded-entry carry and the remaining source budget}
+\label{boundednew:section}
+
+The upper-bound problem can now be concentrated at a fixed entry depth.
+Deep charged renewals spend disjoint downward slack variation. Keeping
+their exact incoming carry improves that price and leaves a sufficient
+weighted bound at anchor depth seven. The required source bound is still
+open. Local word vocabularies and long-word injectivity are useful
+necessary conditions, but the formal family below shows that they do
+not by themselves establish the count.
+\source{research_directions/bounded-entry-carry-2026-12-08/README.md}
+
+\subsection{Unchanged contract and the new quantitative target}
+\label{boundednew:contract}
+
+Retain Section~\ref{switchnew:contract}'s exact family
+$r=4+2^{54}j$, $j\ge0$, $L=2\cdot3^r+1$, source
+$z=(3^{L+2}+13)/128$ and original target $N=2^L-1$.
+The shortcut clock begins at $2z$, and $y_i$ occurs at $1+S_i$.
+The certified prefix has $p=16$, $S_p=51$; put
+\[
+ n=\lfloor17L/8\rfloor,\quad m=n-p,\quad d=\lfloor3m/4\rfloor,
+ \quad q=p+d,\quad\Delta e=e_{q+1}-e_{p+1}.
+\]
+The coefficients remain $\Gamma_i=2^{\delta_i}/f_i$, with original
+carry increment $1/(3\Gamma_i)$. Guards through $q$ are used only
+within the retained guard/barrier equivalence range. They do not assert
+a guard at $q+1$, a future critical total or a central endpoint.
+Every strict-loss comparison below additionally retains the full
+feasibility, critical-total and no-suffix central-band contract, which
+requires
+\[
+ \Delta e>\frac{34703m-12194703}{1800000}.
+\]
+The new target prices only original charged blocks whose entry slack
+is at most seven. It does not alter the renewal partition or count all
+shallow states instead.
+
+\input{sections/bounded_entry_arithmetic}
+\input{sections/bounded_entry_dynamics}
+\input{sections/bounded_entry_formal}
+
+\subsection{The next positive source implication}
+\label{boundednew:next}
+
+The most direct remaining task is to prove
+$\mathcal W_{\le7}\le512m$ from the prescribed source. At every
+relevant anchor, the complete inverse parameter residue has precision
+proportional to $L$ and equals the ordinary integer $j$. Consequently
+its high bits are zero. A proof must connect that moving arithmetic
+constraint to a small accumulated shallow-entry charge. The existence
+of the unique inverse residue is not such a counting theorem.
+
+A precise sufficient research target reserves the largest possible
+weight for the final block. Let $C_t$ count the original bounded-entry
+charges whose complete crossing occurs by $t\le q$, put
+$T=512m-100304$, and stop at the first $t_*$ with $C_{t_*}>T$.
+Let $h=\bitlen(j)$ for the nonbase ordinary parameter, and let $J(W)$
+be the canonical complete-prefix inverse residue at precision
+$K=S_{t_*}-51$. The triggering shallow anchor gives $K>h$.
+The following implication is \emph{unproved}:
+\[
+ J(W)\equiv j\pmod{2^h}\quad\Longrightarrow\quad J(W)\ge2^h
+ \qquad\text{at a first overweight prefix.}
+\]
+If it held, an actual prefix would contradict it because $J(W)=j<2^h$.
+Thus $C_q\le T$; the sole final block contributes at most $100304$,
+giving $\mathcal W_{\le7}\le512m$ without assuming the guard at
+$q+1$. This is a proved sufficient reduction to an open assertion,
+which may be stronger than the needed budget. The exact two-entry
+inverse refinement currently restates the terminal-odd word congruence
+and supplies no new charge restriction.
+\source{research_directions/bounded-entry-carry-2026-12-08/NEXT_SOURCE_TARGET.md}
+
+The full-strip capacity limitation concerns a specified estimate; exact
+source locations, incompatible residues or smaller verified sets may
+improve it. The marked formal family likewise defeats only the stated
+band, residence and word-injectivity conditions. It supplies neither
+actual integer states nor a complete source/CRT realization. These
+limits focus the next argument on joint source arithmetic without
+claiming that every possible approach of another kind is impossible.
+
+A central-band contradiction would still need to be extended to the
+remaining bands, totals and source parameters, together with actual
+crossing or an alternative reduction mechanism and exhaustive
+smaller-source certificate coverage. The closure theorem in
+Section~\ref{completionnew:section} remains conditional on that coverage.

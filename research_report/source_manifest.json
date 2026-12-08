@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "29954f07112df5041d64955940ec773968b32b8e",
-  "scope": "Preserves every published source; integrates the terminal-depth weighted ledger, reconstructed changing-slack mechanical exclusion, exact source prehistory and two-sided capacity, and complete-proof obligations. Required source counts, crossing and universal coverage remain open.",
+  "research_snapshot": "ce24e17e00c842717728ec060a246727d5655d84",
+  "scope": "Preserves all prior sources; adds weighted deep-entry carry, a fixed-depth source target, short-cluster grammar and capacity scope, and marked real-band formal families with overlapping long-window injection. The required source budget and global Collatz closure remain open.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -878,7 +878,31 @@
     "research_directions/changing-slack-renewals-2026-12-08/strategy/validation.json": "f1e45cc4f058e03ffcae05971efa4f9ab639ce54f78137cccd897745470fdb88",
     "research_directions/changing-slack-renewals-2026-12-08/strategy/verify_completion_contract.py": "ebe3a7e96e8d3c8ac3af091ddee632b241a19fc037d4aad793effd0eaa424441",
     "research_directions/changing-slack-renewals-2026-12-08/validate.py": "5c0bbc213fd71e514bd9d291d291e81bb9a2b946e5916efd22cf564c8e5cf451",
-    "research_directions/changing-slack-renewals-2026-12-08/validation.json": "7c73ab4e5340f86777d6da4e0733bd29e3c81362f748101dff47fdb430681012"
+    "research_directions/changing-slack-renewals-2026-12-08/validation.json": "7c73ab4e5340f86777d6da4e0733bd29e3c81362f748101dff47fdb430681012",
+    "research_directions/bounded-entry-carry-2026-12-08/NEXT_SOURCE_TARGET.md": "b84c138963cd92f50bb7710d8c6e9533aeb292b510aa5330f96e60efda56f330",
+    "research_directions/bounded-entry-carry-2026-12-08/PROVENANCE.md": "23b0d3120470a6ca65fe7ae982cea2b96b53a017edfeb884257557e3ed905337",
+    "research_directions/bounded-entry-carry-2026-12-08/README.md": "3ca57235c5b125dd5132f1bf0a5cf7a10918fca03b5389e828de98ceb44e4611",
+    "research_directions/bounded-entry-carry-2026-12-08/REVIEW.md": "5252da1137ebbc06061c73b7b960ba1a563f0e06ad301fdc979a411acf91f040",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/DYNAMICS_REVIEW.md": "2bce0ec527f57df0ec0c574d2f3b5f1761905624cf2b6d7959b8af76538806f5",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/WEIGHTED_DEEP_ENTRY_AND_BOUNDED_VOCABULARY.md": "74948d125ac7a8e8131efc87cda658956813802c476c4a4705755a0ee033ac37",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/dynamics_review.json": "29046f2b14f122cfee09317a64daad152477a158f492b508d20629eb92e191ad",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/report_fragment.tex": "e2a38561f95ef25eb891220b194ecf8d5104a8fd9c58ff06c3fc24a27ad800bd",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/validation.json": "ae59b289b94db246bfb5b15b8a8fd8dba1aa38f459a8afdcd755141971a38871",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/verify_bounded_entry.py": "bb891a135171c41eb5c2e8cb27322687f6125d905d61d89080a515669ed65256",
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/SHORT_CLUSTER_GRAMMAR_AND_CAPACITY.md": "e9ce2fe4ac498a17e0f77b82680b4c390bf8c270bf2e482cae29b0ae3230a75f",
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/STRATEGY_REVIEW.md": "c85580de72504833ee680be3958966cb8df6b38282b49e76b7549a5a1ec71f40",
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/report_fragment.tex": "97ee78b342a6f302060c0949c410380bb7dc426d39cc73ba5728639ccf7dbd47",
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/strategy_review.json": "ff57bee17bcffc53e7536a2f6f6f9ef6b66a85e2ec7697defa83acf31a3cee2c",
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/validation.json": "c1f25289ca7cd699e8a52cefb1cfac2a154f029d7cece410f1f9bd5604f010e0",
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/verify_cluster_grammar.py": "b53fed205bf9a8c0167fa358dc25ff5705456a785cb0faea117cc353f83c87b7",
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/ARITHMETIC_REVIEW.md": "9710702f9ff3f349d051fa6ed07e4915e2e0b1c7b3f4f75603b5d8777db01d42",
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/MARKED_FORMAL_FAMILY_AND_INJECTIVITY.md": "6865f0bd6c32e15ec2c8930f2f840676b1d4b564db64de70f7ad32ea607d31f9",
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/arithmetic_review.json": "7e5e02519b2743fcfe816de7c42d8b52aaa97e0f55fad045edcac5941fc09a1c",
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/report_fragment.tex": "ffef1b823564fbeb12165db2c6586a215ecd3be3be9f2b978cbd801a89414d34",
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/validation.json": "26d081eea1a0e14bdcb50070bc7597b6280549c43a001b5f3924c56949a298ed",
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/verify_marked_family.py": "08ca306037629986ba6bf8b4752f66d9a84eddea57e5f54a392c1065916bdcda",
+    "research_directions/bounded-entry-carry-2026-12-08/validate.py": "79be710ebae3d3922661234a77cc31541283e6a6eb24a6ad8a0188029841f92e",
+    "research_directions/bounded-entry-carry-2026-12-08/validation.json": "d439296241792982662a62c810a4122e456e6f58c2608174a4b34734c63e5ba0"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -1385,5 +1409,24 @@
     "published_terminal_depth_assertions_not_replayed": 23028,
     "old_unpublished_receipts_reused": false,
     "proof_status": "Source upper counts and full Collatz proof remain open."
+  },
+  "bounded_entry_report_integration": {
+    "research_snapshot": "ce24e17e00c842717728ec060a246727d5655d84",
+    "parent_research_snapshot": "29954f07112df5041d64955940ec773968b32b8e",
+    "prior_report_integration": "e5fdc6e6b1719fa95c56d07cd08390aa83325a0d",
+    "previous_frozen_source_hashes_preserved": 876,
+    "new_frozen_sources": 24,
+    "component": "research_directions/bounded-entry-carry-2026-12-08",
+    "fresh_reconstruction": true,
+    "finite_assertions": 228481,
+    "review_hash_bindings": 22,
+    "validation": "research_directions/bounded-entry-carry-2026-12-08/validation.json",
+    "weighted_source_target": "W_anchor<=7 <=512m",
+    "required_source_bound_proved": false,
+    "high_bit_forcing_assertion_proved": false,
+    "nonbase_actual_source_materialized": false,
+    "new_deep_external_input": false,
+    "historical_suites_or_lean_replayed": false,
+    "collatz_conjecture_proved": false
   }
 }

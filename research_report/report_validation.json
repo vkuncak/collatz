@@ -1,35 +1,37 @@
 {
-  "schema_version": 23,
+  "schema_version": 24,
   "status": "passed",
-  "validated_at_utc": "2026-12-08T19:19:11.483781+00:00",
-  "validated_at_client": "2026-12-08T20:19:11.483781+01:00",
+  "validated_at_utc": "2026-12-08T19:32:07.805759+00:00",
+  "validated_at_client": "2026-12-08T20:32:07.805759+01:00",
   "client_review_date": "2026-12-08",
   "branch": "research/changing-slack-renewals-2026-12-08",
+  "prior_report_integration": "e5fdc6e6b1719fa95c56d07cd08390aa83325a0d",
   "branch_base": "e731a87a42f0c29361c10958a13299b836807c8e",
-  "research_snapshot": "29954f07112df5041d64955940ec773968b32b8e",
-  "revision_scope": "Fresh reconstruction of changing-slack residence, exact source-word capacity and proof-completion contract, plus published terminal-depth ledger; all prior results preserved.",
+  "research_snapshot": "ce24e17e00c842717728ec060a246727d5655d84",
+  "revision_scope": "Weighted deep-entry carry and a fixed-depth source target, exact short-cluster vocabulary, and an exponential formal family with overlapping-window injectivity; all prior results preserved.",
   "recovery": {
     "fresh_reconstruction": true,
-    "lost_local_snapshot": "61b44857a0f48291e390d610b0877e582c88dbf0",
+    "prior_lost_changing_slack_local_snapshot": "61b44857a0f48291e390d610b0877e582c88dbf0",
+    "unpublished_bounded_entry_files_reconstructed": true,
     "lost_receipts_reused": false,
     "failed_old_visual_reads_counted": false
   },
   "previous_edition": {
-    "commit": "e731a87a42f0c29361c10958a13299b836807c8e",
-    "pages": 406,
-    "pdf_sha256": "0a3f94c35ab6a7d30b536de4be51eec23d8f6c4204810419b669faf6aa3f4817",
+    "commit": "e5fdc6e6b1719fa95c56d07cd08390aa83325a0d",
+    "pages": 418,
+    "pdf_sha256": "a47238ca4e4a4bd75c8f3495ad0e400eb9d7721d0013f54d25d15cdd914ade55",
     "archived_records": {
       "README.md": {
-        "path": "research_report/history/README-2026-12-08-post-stopping.md",
-        "sha256": "af84372bd4866cc9e105f2367e5e777771b719a6a4a2bb0f3a289d7a67566ee6"
+        "path": "research_report/history/README-2026-12-08-changing-slack.md",
+        "sha256": "117064e769260c539062f78cca39b8cf5b14f63ad705455e5f86211f89ae3ef1"
       },
       "source_manifest.json": {
-        "path": "research_report/history/source_manifest-2026-12-08-post-stopping.json",
-        "sha256": "84c71f9209eeef1f20fb78745feb03a00080d395c2693c94162b9b0b13836306"
+        "path": "research_report/history/source_manifest-2026-12-08-changing-slack.json",
+        "sha256": "4e20da8c3c5581c266351d9b4d9db30175c291eaadd04d369c66c933d95f586d"
       },
       "report_validation.json": {
-        "path": "research_report/history/report_validation-2026-12-08-post-stopping.json",
-        "sha256": "a4844e423830780df4d4cb18d5bb8ca8fe78274c3657b75edacb4b1316347b8f"
+        "path": "research_report/history/report_validation-2026-12-08-changing-slack.json",
+        "sha256": "35e06fe340f79b73ba3ce8c06fd8772d3d8a6c2a22f3e6e18a27899c216f6eeb"
       }
     },
     "archived_records_byte_identical": true
@@ -42,19 +44,19 @@
     "exit_code": 0,
     "compiler": "Tectonic 0.17.0",
     "pdf": "research_report/collatz_ordinal_report.pdf",
-    "pages": 418,
-    "pdf_bytes": 3122471,
-    "pdf_sha256": "a47238ca4e4a4bd75c8f3495ad0e400eb9d7721d0013f54d25d15cdd914ade55",
+    "pages": 430,
+    "pdf_bytes": 3181668,
+    "pdf_sha256": "d523b5aa6da9a2694d3765aea4df6c9f8f05c2e8e3790992368fb7954681218c",
     "log_warnings": [
       "Underfull \\hbox (badness 2351) in paragraph at lines 154--159",
       "Underfull \\hbox (badness 1028) in paragraph at lines 198--204"
     ],
-    "warning_review": "Two inherited underfull paragraphs (badness 2351 and 1028), now on pp. 31 and 73, were directly inspected on final renders and are readable within margins. No overfull boxes or unresolved references.",
+    "warning_review": "Two inherited underfull paragraphs (badness 2351 and 1028), on pp. 31 and 73, were directly inspected on final renders and are readable within margins. No overfull boxes or unresolved references.",
     "undefined_references": false,
     "overfull_boxes": false,
     "compiled_sources_sha256": {
-      "research_report/main.tex": "c51202f296d3f08275776e0227e7da35ac8979502d763a429d217538d8e23434",
-      "research_report/sections/introduction.tex": "692b9688651ec1ad3166cc504602d77b3b7399b9a6d5bbc17731e8f2c85704d2",
+      "research_report/main.tex": "6c070378ab5b1d338d16c3fcfdc2d13c46ec54b1ab4a1d665f9dca091563f5c4",
+      "research_report/sections/introduction.tex": "922b571b3ec3ac610fa69e3b2794dccb7ab672a8685027c6045ec9b49fcd4d36",
       "research_report/sections/growing_switch_exclusion.tex": "4b23a67df0833b97e3ae7fc0d1b92a9170c4592435f593a27d5bee42b0234ac9",
       "research_report/sections/interrupted_envelopes.tex": "2cb031df5357f72825a778188332522dc4cda92b6187ad2721358c23919a3ab3",
       "research_report/sections/source_cover_progress.tex": "e6493fa9e64334668207cfe567adc30785b8aaedac2d740e035212197388631f",
@@ -80,6 +82,10 @@
       "research_report/sections/changing_slack_renewal.tex": "44b47abea2a1bc8f2e94206ecef5b771a0b696a1106cb931d1f822343f1add1e",
       "research_report/sections/changing_slack_arithmetic.tex": "9d94b57ec87562a7fe26fa231de17698a8ee7511a8db2682d6af12ee1e54ab48",
       "research_report/sections/proof_completion_contract.tex": "e0179dfdd927a062dc6931d58eee1bdb72315c17071bbe4f6c7475a0645ebf1e",
+      "research_report/sections/bounded_entry_progress.tex": "c88b963a490e9a51b3c2a4c881003aceadd14df65443b94ccb9d25b728eee833",
+      "research_report/sections/bounded_entry_arithmetic.tex": "e2a38561f95ef25eb891220b194ecf8d5104a8fd9c58ff06c3fc24a27ad800bd",
+      "research_report/sections/bounded_entry_dynamics.tex": "97ee78b342a6f302060c0949c410380bb7dc426d39cc73ba5728639ccf7dbd47",
+      "research_report/sections/bounded_entry_formal.tex": "ffef1b823564fbeb12165db2c6586a215ecd3be3be9f2b978cbd801a89414d34",
       "research_report/sections/background_dyadic.tex": "c3e511af04033e7b14df98dd403d806f5872c643f2bf017c8dbf627f1721d121",
       "research_report/sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
       "research_report/sections/background_termination.tex": "f88dc19796b1136564d5069c8d4ca70a1a74ba1f09ea357867c4247cbe4993a2",
@@ -139,7 +145,7 @@
       "research_report/sections/paper173_compression_target.tex": "fc31e45c4462d674e1b91fbe1187c530e0c2084adc6e2677f72aaed00329dc56",
       "research_report/sections/subsequent_plan.tex": "fbd73aeac2ae49ddceb4d9003a4b3fc57a6e38aa302559b0f69533a85158a13f",
       "research_report/sections/source_selection_next.tex": "ad48e436f874f342f3bde3eea364c502c408857de7e3497ea21b31c39b70bcdd",
-      "research_report/sections/critical_reassessment.tex": "3509030038f278e3fb5e2371729918a0bb830be63dc67bdd8d70aba62ac1f4bc",
+      "research_report/sections/critical_reassessment.tex": "b0d831fdf15e745595dbdb9491d3f109d7e3ef28075a0c8d3ae2c2ec4f3acd6c",
       "research_report/sections/families_parsers.tex": "14686d15f6e0e67c2f8e4dc8e6d2d3810c5f63f4b3f495a99199086ef536b5e5",
       "research_report/sections/density.tex": "57752a35cb8b5a1d9b7c02785114ee57088e43f8bbd7271107735b99646efeef",
       "research_report/sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
@@ -148,7 +154,7 @@
       "research_report/sections/rewriting_barriers.tex": "6860cbefaf1f9b51c6d9c683443d4fb5f804bf502d38a2904f2d89736999d4db",
       "research_report/sections/rational_rank_obstruction.tex": "c02ecfbc90fd892e9fc8743b9634fe2d3806d01c6a992f1737cd19cd99d201f0",
       "research_report/sections/search_evidence.tex": "4ec13979b785a050ffaa0f0b032f5c93e36ecd9fac95a7ff80840065aa1bd747",
-      "research_report/sections/evidence.tex": "4e5d7fb136069d6d2f86a4b2d67b69eac89021450a2fc0f430727317a26864e9",
+      "research_report/sections/evidence.tex": "72c6c7bee3e1df877ea1c8d1e507c7c45b7b122fd2da3dda7447ed0b637e4e4d",
       "research_report/sections/arithmetic_supplement.tex": "ed27fdd66cda40194bec18c606347c37748a3ce108371b10a3aee32bcf7e566b",
       "research_report/sections/approximation_audit.tex": "8582ff468f412428fc5ba49d1074af12d438e6a7835ead320c7654a4c448a602",
       "research_report/sections/paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
@@ -180,221 +186,173 @@
       "research_report/references.bib": "46c09ea5bf7dba6905271a4a6f6b6f408124d11b8b3880341e1171a171b8dfd2"
     },
     "logs": {
-      "changing-slack-build.log": "686dec8d339c5d891641947a9d6769a1fd27de83c771dee0a46a506e033b5ebb",
-      "main.log": "d7adebcdabcdc93e3bf9d518b776c66368c97b7579a8a785c8c3a42aff182cb7",
+      "bounded-entry-build.log": "48f434e89f8f272fb3465ed66a397e82077742de5c72cde265be3392bdaf6879",
+      "main.log": "e688cf8821326573c6374bcd196ab3dfbc4da4cefbe9fc89d99b3251d7ae6365",
       "main.blg": "f7f776f61e365e48ef4e36e855330a84656940380f2bed652c3c9060f7936d1a",
-      "main.aux": "59e4886f7138d12c267b3836086d5af8c0dd7584ac205b36e4c645ec8ce51979"
+      "main.aux": "baed951c7903559256c4783d945c830054e157f9ae0aebea439f28317670ddda"
     },
     "section_and_theorem_locations": {
-      "switchnew:section": {
-        "number": "8",
-        "page": 88
-      },
-      "switchnew:contract": {
-        "number": "8.1",
-        "page": 88
-      },
-      "depthnew:section": {
-        "number": "8.2",
-        "page": 89
-      },
-      "depthnew:terminal-price": {
-        "number": "8.1",
-        "page": 89
-      },
-      "depthnew:phase-price": {
-        "number": "8.1",
-        "page": 89
-      },
-      "depthnew:weights-section": {
-        "number": "8.3",
-        "page": 89
-      },
-      "depthnew:ledger": {
-        "number": "8.2",
-        "page": 89
-      },
-      "depthnew:weighted-ledger": {
-        "number": "8.2",
-        "page": 89
-      },
-      "depthnew:m60": {
-        "number": "8.3",
-        "page": 90
-      },
-      "depthnew:direct-section": {
-        "number": "8.4",
-        "page": 90
-      },
-      "depthnew:m29": {
-        "number": "8.4",
-        "page": 90
-      },
-      "depthnew:weighted-direct": {
-        "number": "8.5",
-        "page": 90
-      },
-      "switchtail:section": {
-        "number": "8.5",
-        "page": 91
-      },
-      "switchtail:mechanical": {
-        "number": "8.6",
-        "page": 91
-      },
-      "switchtail:formal": {
-        "number": "8.6",
-        "page": 92
-      },
-      "switchtail:join": {
-        "number": "8.7",
-        "page": 92
-      },
-      "switchtail:band": {
-        "number": "8.8",
-        "page": 92
-      },
-      "switchtail:score": {
-        "number": "8.9",
-        "page": 93
-      },
-      "switchtail:renewals": {
-        "number": "8.10",
-        "page": 93
-      },
-      "switchtail:exclusion": {
-        "number": "8.11",
-        "page": 93
-      },
-      "switchtail:deep": {
-        "number": "8.7",
-        "page": 93
-      },
-      "switchtail:deep-count": {
-        "number": "8.12",
-        "page": 93
-      },
-      "switcharith:section": {
-        "number": "8.8",
-        "page": 94
-      },
-      "switcharith:prehistory": {
-        "number": "8.13",
-        "page": 94
-      },
-      "switcharith:terminal": {
-        "number": "8.14",
-        "page": 95
-      },
-      "switcharith:injection": {
-        "number": "8.15",
-        "page": 95
-      },
-      "switcharith:weighted": {
-        "number": "8.16",
-        "page": 95
-      },
-      "switcharith:twosided": {
-        "number": "8.9",
-        "page": 95
-      },
-      "switcharith:crt": {
-        "number": "8.17",
-        "page": 96
-      },
-      "switcharith:capacity": {
-        "number": "8.18",
-        "page": 96
-      },
-      "switcharith:nested": {
-        "number": "8.19",
-        "page": 96
-      },
-      "completionnew:section": {
-        "number": "8.10",
-        "page": 97
-      },
-      "completionnew:closure": {
-        "number": "8.20",
-        "page": 97
-      },
-      "completionnew:formal": {
-        "number": "8.11",
-        "page": 97
-      },
-      "completionnew:deep-control": {
-        "number": "8.21",
-        "page": 97
-      },
-      "completionnew:carry": {
-        "number": "8.3",
-        "page": 97
-      },
-      "switchnew:next": {
-        "number": "8.12",
+      "boundednew:section": {
+        "number": "9",
         "page": 98
       },
-      "intro:changing-slack": {
+      "boundednew:contract": {
+        "number": "9.1",
+        "page": 99
+      },
+      "boundedcarry:section": {
+        "number": "9.2",
+        "page": 99
+      },
+      "boundedcarry:variation": {
+        "number": "9.1",
+        "page": 99
+      },
+      "boundedcarry:fixedweights": {
+        "number": "9.2",
+        "page": 99
+      },
+      "boundedcarry:growing": {
+        "number": "9.3",
+        "page": 100
+      },
+      "boundedcarry:exactentry": {
+        "number": "9.3",
+        "page": 100
+      },
+      "boundedcarry:rho": {
+        "number": "9.4",
+        "page": 100
+      },
+      "boundedcarry:ledger": {
+        "number": "9.5",
+        "page": 101
+      },
+      "boundedcarry:target": {
+        "number": "9.6",
+        "page": 101
+      },
+      "boundedcarry:source": {
+        "number": "9.4",
+        "page": 102
+      },
+      "boundedcarry:vocabulary": {
+        "number": "9.7",
+        "page": 102
+      },
+      "boundedcarry:precision": {
+        "number": "9.8",
+        "page": 102
+      },
+      "boundedgrammar:section": {
+        "number": "9.5",
+        "page": 103
+      },
+      "boundedgrammar:entry": {
+        "number": "9.9",
+        "page": 103
+      },
+      "boundedgrammar:vocabulary": {
+        "number": "9.10",
+        "page": 103
+      },
+      "boundedgrammar:capacity-section": {
+        "number": "9.6",
+        "page": 104
+      },
+      "boundedgrammar:capacity": {
+        "number": "9.11",
+        "page": 104
+      },
+      "boundedformal:section": {
+        "number": "9.7",
+        "page": 104
+      },
+      "boundedformal:size": {
+        "number": "9.1",
+        "page": 104
+      },
+      "boundedformal:sites": {
+        "number": "9.12",
+        "page": 105
+      },
+      "boundedformal:profile": {
+        "number": "9.2",
+        "page": 105
+      },
+      "boundedformal:fallback": {
+        "number": "9.13",
+        "page": 105
+      },
+      "boundedformal:injection-section": {
+        "number": "9.8",
+        "page": 106
+      },
+      "boundedformal:late": {
+        "number": "9.14",
+        "page": 106
+      },
+      "boundedformal:triangular": {
+        "number": "9.15",
+        "page": 106
+      },
+      "boundedformal:collision-equation": {
+        "number": "9.3",
+        "page": 106
+      },
+      "boundedformal:injection": {
+        "number": "9.16",
+        "page": 107
+      },
+      "boundednew:next": {
+        "number": "9.9",
+        "page": 107
+      },
+      "intro:bounded-entry": {
         "number": "1.1",
         "page": 10
       },
       "reassess:section": {
-        "number": "42",
-        "page": 293
+        "number": "43",
+        "page": 303
       },
-      "reassess:changing-slack": {
-        "number": "42",
-        "page": 293
+      "reassess:bounded-entry": {
+        "number": "43",
+        "page": 303
       },
-      "evid:changing-slack-edition": {
+      "evid:bounded-entry-edition": {
         "number": "G.2",
-        "page": 335
+        "page": 346
       }
     },
     "frozen_fragment_transcriptions": {
-      "research_report/sections/renewal_depth_budget.tex": {
-        "frozen_source": "research_directions/changing-slack-renewals-2026-12-08/strategy/terminal_depth_report_fragment.tex",
-        "frozen_source_sha256": "c61c1520f1405c961f39e754d4e5ef745a14c282af41b9572e3ae3504fdae702",
-        "report_sha256": "dc43febe6e4f6bedb44675874e672ee3089876d0ea31061178a99b5ceffe75e4",
-        "byte_identical": false,
-        "typography_only_adjustments": [
-          {
-            "old": "This is positive once $m>9563749949/26824$; at integer $356538$ its\nvalue is $25363/1409400000>0$. For a nonbase parameter, $r\\ge12$",
-            "new": "This is positive once\n\\[\n m>\\frac{9563749949}{26824}.\n\\]\nAt integer $356538$ its value is $\\frac{25363}{1409400000}>0$.\nFor a nonbase parameter, $r\\ge12$"
-          },
-          {
-            "old": "The necessary lower bound minus the corresponding linear upper envelope\nis $5053m/24300000-329784481/48600000$. It becomes positive at",
-            "new": "The necessary lower bound minus the corresponding linear upper envelope\nis\n\\[\n \\frac{5053m}{24300000}-\\frac{329784481}{48600000}.\n\\]\nIt becomes positive at"
-          }
-        ]
-      },
-      "research_report/sections/changing_slack_renewal.tex": {
-        "frozen_source": "research_directions/changing-slack-renewals-2026-12-08/renewal/report_fragment.tex",
-        "frozen_source_sha256": "44b47abea2a1bc8f2e94206ecef5b771a0b696a1106cb931d1f822343f1add1e",
-        "report_sha256": "44b47abea2a1bc8f2e94206ecef5b771a0b696a1106cb931d1f822343f1add1e",
+      "research_report/sections/bounded_entry_arithmetic.tex": {
+        "frozen_source": "research_directions/bounded-entry-carry-2026-12-08/arithmetic/report_fragment.tex",
+        "frozen_source_sha256": "e2a38561f95ef25eb891220b194ecf8d5104a8fd9c58ff06c3fc24a27ad800bd",
+        "report_sha256": "e2a38561f95ef25eb891220b194ecf8d5104a8fd9c58ff06c3fc24a27ad800bd",
         "byte_identical": true,
         "typography_only_adjustments": []
       },
-      "research_report/sections/changing_slack_arithmetic.tex": {
-        "frozen_source": "research_directions/changing-slack-renewals-2026-12-08/arithmetic/report_fragment.tex",
-        "frozen_source_sha256": "9d94b57ec87562a7fe26fa231de17698a8ee7511a8db2682d6af12ee1e54ab48",
-        "report_sha256": "9d94b57ec87562a7fe26fa231de17698a8ee7511a8db2682d6af12ee1e54ab48",
+      "research_report/sections/bounded_entry_dynamics.tex": {
+        "frozen_source": "research_directions/bounded-entry-carry-2026-12-08/dynamics/report_fragment.tex",
+        "frozen_source_sha256": "97ee78b342a6f302060c0949c410380bb7dc426d39cc73ba5728639ccf7dbd47",
+        "report_sha256": "97ee78b342a6f302060c0949c410380bb7dc426d39cc73ba5728639ccf7dbd47",
         "byte_identical": true,
         "typography_only_adjustments": []
       },
-      "research_report/sections/proof_completion_contract.tex": {
-        "frozen_source": "research_directions/changing-slack-renewals-2026-12-08/strategy/report_fragment.tex",
-        "frozen_source_sha256": "e0179dfdd927a062dc6931d58eee1bdb72315c17071bbe4f6c7475a0645ebf1e",
-        "report_sha256": "e0179dfdd927a062dc6931d58eee1bdb72315c17071bbe4f6c7475a0645ebf1e",
+      "research_report/sections/bounded_entry_formal.tex": {
+        "frozen_source": "research_directions/bounded-entry-carry-2026-12-08/strategy/report_fragment.tex",
+        "frozen_source_sha256": "ffef1b823564fbeb12165db2c6586a215ecd3be3be9f2b978cbd801a89414d34",
+        "report_sha256": "ffef1b823564fbeb12165db2c6586a215ecd3be3be9f2b978cbd801a89414d34",
         "byte_identical": true,
         "typography_only_adjustments": []
       }
     }
   },
   "references": {
-    "compiled_tex_files": 124,
-    "labels": 1321,
-    "references": 1285,
+    "compiled_tex_files": 128,
+    "labels": 1353,
+    "references": 1295,
     "duplicate_labels": [],
     "unresolved_references": [],
     "bibliography_entries": 64,
@@ -402,25 +360,25 @@
     "active_markdown_local_links": {
       "AGENTS.md": 2,
       "README.md": 21,
-      "CONTINUATION.md": 21,
+      "CONTINUATION.md": 26,
       "historical/README.md": 24,
-      "research_report/README.md": 24,
+      "research_report/README.md": 22,
       "research_report/REVIEW.md": 2,
-      "research_report/dependency_review.md": 2,
+      "research_report/dependency_review.md": 1,
       "research_directions/BRANCHES.md": 4,
       "historical/branch-plans-2026-12-08/README.md": 7,
-      "research_directions/changing-slack-renewals-2026-12-08/REVIEW.md": 6,
-      "research_directions/changing-slack-renewals-2026-12-08/PROVENANCE.md": 0,
-      "research_directions/changing-slack-renewals-2026-12-08/README.md": 8,
-      "research_directions/changing-slack-renewals-2026-12-08/RECOVERY.md": 0,
-      "research_directions/changing-slack-renewals-2026-12-08/arithmetic/SOURCE_WINDOWS_AND_RENEWAL_CAPACITY.md": 5,
-      "research_directions/changing-slack-renewals-2026-12-08/arithmetic/RENEWAL_REVIEW.md": 1,
-      "research_directions/changing-slack-renewals-2026-12-08/strategy/PROOF_COMPLETION_CONTRACT.md": 1,
-      "research_directions/changing-slack-renewals-2026-12-08/strategy/ARITHMETIC_REVIEW.md": 0,
-      "research_directions/changing-slack-renewals-2026-12-08/renewal/STRATEGY_AND_DEPTH_REVIEW.md": 1,
-      "research_directions/changing-slack-renewals-2026-12-08/renewal/CHANGING_SLACK_MECHANICAL_TAILS.md": 5
+      "research_directions/bounded-entry-carry-2026-12-08/NEXT_SOURCE_TARGET.md": 2,
+      "research_directions/bounded-entry-carry-2026-12-08/REVIEW.md": 7,
+      "research_directions/bounded-entry-carry-2026-12-08/PROVENANCE.md": 0,
+      "research_directions/bounded-entry-carry-2026-12-08/README.md": 7,
+      "research_directions/bounded-entry-carry-2026-12-08/dynamics/STRATEGY_REVIEW.md": 1,
+      "research_directions/bounded-entry-carry-2026-12-08/dynamics/SHORT_CLUSTER_GRAMMAR_AND_CAPACITY.md": 2,
+      "research_directions/bounded-entry-carry-2026-12-08/arithmetic/WEIGHTED_DEEP_ENTRY_AND_BOUNDED_VOCABULARY.md": 4,
+      "research_directions/bounded-entry-carry-2026-12-08/arithmetic/DYNAMICS_REVIEW.md": 1,
+      "research_directions/bounded-entry-carry-2026-12-08/strategy/ARITHMETIC_REVIEW.md": 0,
+      "research_directions/bounded-entry-carry-2026-12-08/strategy/MARKED_FORMAL_FAMILY_AND_INJECTIVITY.md": 2
     },
-    "compiled_source_url_count": 346,
+    "compiled_source_url_count": 356,
     "every_source_url_found_in_pdf": true
   },
   "source_integrity": {
@@ -428,48 +386,48 @@
       "python",
       "research_report/check_sources.py"
     ],
-    "stdout": "Research snapshot: 29954f07112df5041d64955940ec773968b32b8e\nVerified 876 source hashes, including 346 cited paths.\nVerified 150 preserved archive files; resolved 5 frozen source paths through the exact relocation ledger.\nVerified 188 recorded formal artifact hashes in 11 receipts.\nRecorded audited Lean declarations: 464.\nIntegrity check only; no new Python research-test or Lean replay claim.\n",
-    "source_hashes_verified": 876,
-    "earlier_listed_source_hashes_preserved": 844,
-    "new_source_hashes": 32,
-    "cited_source_paths": 346,
+    "stdout": "Research snapshot: ce24e17e00c842717728ec060a246727d5655d84\nVerified 900 source hashes, including 356 cited paths.\nVerified 150 preserved archive files; resolved 5 frozen source paths through the exact relocation ledger.\nVerified 188 recorded formal artifact hashes in 11 receipts.\nRecorded audited Lean declarations: 464.\nIntegrity check only; no new Python research-test or Lean replay claim.\n",
+    "source_hashes_verified": 900,
+    "earlier_listed_source_hashes_preserved": 876,
+    "new_source_hashes": 24,
+    "cited_source_paths": 356,
     "each_compared_with_committed_snapshot": true,
     "formal_artifact_hashes": 188,
     "formal_receipts": 11,
     "recorded_lean_declarations": 464,
     "new_lean_replay": false,
-    "manifest_sha256": "4e20da8c3c5581c266351d9b4d9db30175c291eaadd04d369c66c933d95f586d"
+    "manifest_sha256": "2f396099a2b2f0a09586fef144cc7e11b153492fdc4c67b6a2d0defcd39dabd2"
   },
   "proof_preservation": {
-    "earlier_labels_preserved": 1280,
-    "earlier_statement_blocks_unchanged": 355,
-    "earlier_proof_environments_unchanged": 334,
+    "earlier_labels_preserved": 1321,
+    "earlier_statement_blocks_unchanged": 376,
+    "earlier_proof_environments_unchanged": 355,
     "environment_counts": {
       "definition": 12,
-      "theorem": 121,
-      "proof": 334,
-      "lemma": 57,
-      "proposition": 106,
-      "corollary": 53,
+      "theorem": 128,
+      "proof": 355,
+      "lemma": 60,
+      "proposition": 111,
+      "corollary": 59,
       "example": 6
     },
     "changed_blocks": [],
     "method": "Exact per-file multiset comparison of prior statement/proof environments and inclusion of every prior label."
   },
   "new_research_verification": {
-    "component": "research_directions/changing-slack-renewals-2026-12-08",
-    "validation_sha256": "7c73ab4e5340f86777d6da4e0733bd29e3c81362f748101dff47fdb430681012",
+    "component": "research_directions/bounded-entry-carry-2026-12-08",
+    "validation_sha256": "d439296241792982662a62c810a4122e456e6f58c2608174a4b34734c63e5ba0",
     "driver": [
       "python",
-      "research_directions/changing-slack-renewals-2026-12-08/validate.py"
+      "research_directions/bounded-entry-carry-2026-12-08/validate.py"
     ],
     "executed_during_this_task": true,
     "finite_assertions": {
-      "renewal": 51811,
-      "arithmetic": 91440,
-      "strategy": 4392
+      "arithmetic": 140273,
+      "dynamics": 41676,
+      "strategy": 46532
     },
-    "total_finite_assertions": 147643,
+    "total_finite_assertions": 228481,
     "published_depth_assertions_not_replayed": 23028,
     "duplicate_reruns_counted_again": false
   },
@@ -478,7 +436,7 @@
       "python",
       "tools/check_historical.py",
       "--output",
-      "research_report/build/changing-slack-archive-integrity.json"
+      "research_report/build/bounded-entry-archive-integrity.json"
     ],
     "receipt_sha256": "f8d444b4b2ba86e6684e0b7865fdbf02149101f2a283180d273ef3caee02c138",
     "byte_identical_to_existing_integrity_record": true,
@@ -501,27 +459,25 @@
   },
   "proof_review": {
     "kind": "Internal assistant mathematical, dependency, transcription and visual reviews; not external peer review or formal verification.",
-    "research_review": "research_directions/changing-slack-renewals-2026-12-08/REVIEW.md",
+    "research_review": "research_directions/bounded-entry-carry-2026-12-08/REVIEW.md",
     "report_review": "research_report/REVIEW.md",
     "dependency_review": "research_report/dependency_review.md",
     "new_deep_external_input": false
   },
   "claim_scope": {
     "uniform_ordinary_proofs_separate_from_finite_controls": true,
-    "internal_independent_reviews_bound_to_files": true,
-    "actual_arbitrary_intercept_mechanical_residence_proved": true,
-    "full_formal_switching_tail_real_band_proved": true,
-    "full_switching_tail_excluded_as_actual": true,
-    "deep_entry_variation_count_proved": true,
-    "exact_actual_mersenne_prehistory_proved": true,
-    "global_expensive_terminal_dictionary_injection_proved": true,
-    "two_sided_generic_word_capacity_proved": true,
-    "fixed_prefix_nested_refinements_proved": true,
-    "relative_complete_proof_closure_proved": true,
-    "formal_small_carry_without_crossing_proved": true,
-    "formal_completions_claimed_actual": false,
-    "required_source_dictionary_count_proved": false,
-    "required_source_weighted_capacity_proved": false,
+    "fixed_weight_deep_entry_bound_proved": true,
+    "actual_excess_hybrid_carry_ledger_proved": true,
+    "conditional_fixed_depth_contradiction_proved": true,
+    "moving_inverse_precision_generalization_proved": true,
+    "short_cluster_free_phase_grammar_proved": true,
+    "specified_full_strip_capacity_scale_proved": true,
+    "marked_real_band_formal_family_proved": true,
+    "overlapping_long_window_formal_injectivity_proved": true,
+    "source_bounded_entry_count_proved": false,
+    "formal_family_actual_source_realization_claimed": false,
+    "complete_crt_and_location_realization_claimed": false,
+    "capacity_lower_bound_on_actual_occupancy_claimed": false,
     "uniform_source_upper_bound_m_over_60_proved": false,
     "unrestricted_central_band_exclusion_proved": false,
     "universal_coefficient_crossing_proved": false,
@@ -536,7 +492,7 @@
   "visual_review": {
     "all_pages_rendered": false,
     "renderer": "Poppler pdftoppm, scale-to1400 pixels.",
-    "pdf_sha256": "a47238ca4e4a4bd75c8f3495ad0e400eb9d7721d0013f54d25d15cdd914ade55",
+    "pdf_sha256": "d523b5aa6da9a2694d3765aea4df6c9f8f05c2e8e3790992368fb7954681218c",
     "pages_actually_viewed": [
       1,
       2,
@@ -546,28 +502,28 @@
       11,
       31,
       73,
-      88,
-      89,
-      90,
-      91,
-      92,
-      93,
-      94,
-      95,
-      96,
-      97,
       98,
-      293,
-      294,
-      299,
-      335,
-      336
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      303,
+      304,
+      310,
+      346,
+      347
     ],
     "page_count_actually_viewed": 24,
     "all_new_chapter_pages_viewed": true,
     "records": [
       {
-        "pdf_sha256": "a47238ca4e4a4bd75c8f3495ad0e400eb9d7721d0013f54d25d15cdd914ade55",
+        "pdf_sha256": "d523b5aa6da9a2694d3765aea4df6c9f8f05c2e8e3790992368fb7954681218c",
         "method": "Direct view_image inspection of the final rendered PNGs.",
         "reviewer": "Lead",
         "pages": [
@@ -579,79 +535,140 @@
           11,
           31,
           73,
-          293,
-          294,
-          299,
-          335,
-          336
+          303,
+          304,
+          310,
+          346,
+          347
         ]
       },
       {
-        "pdf_sha256": "a47238ca4e4a4bd75c8f3495ad0e400eb9d7721d0013f54d25d15cdd914ade55",
-        "method": "Direct view_image inspection of the final rendered PNGs.",
-        "reviewer": "Renewal independent reader",
-        "pages": [
-          91,
-          92,
-          93,
-          94
-        ]
-      },
-      {
-        "pdf_sha256": "a47238ca4e4a4bd75c8f3495ad0e400eb9d7721d0013f54d25d15cdd914ade55",
-        "method": "Direct view_image inspection of the final rendered PNGs.",
-        "reviewer": "Arithmetic independent reader",
-        "pages": [
-          94,
-          95,
-          96
-        ]
-      },
-      {
-        "pdf_sha256": "a47238ca4e4a4bd75c8f3495ad0e400eb9d7721d0013f54d25d15cdd914ade55",
+        "pdf_sha256": "d523b5aa6da9a2694d3765aea4df6c9f8f05c2e8e3790992368fb7954681218c",
         "method": "Direct view_image inspection of the final rendered PNGs.",
         "reviewer": "Strategy independent reader",
         "pages": [
-          88,
-          89,
-          90,
-          91,
-          97,
-          98
+          98,
+          99,
+          100,
+          101,
+          102
+        ]
+      },
+      {
+        "pdf_sha256": "d523b5aa6da9a2694d3765aea4df6c9f8f05c2e8e3790992368fb7954681218c",
+        "method": "Direct view_image inspection of the final rendered PNGs.",
+        "reviewer": "Arithmetic independent reader",
+        "pages": [
+          103,
+          104
+        ]
+      },
+      {
+        "pdf_sha256": "d523b5aa6da9a2694d3765aea4df6c9f8f05c2e8e3790992368fb7954681218c",
+        "method": "Direct view_image inspection of the final rendered PNGs.",
+        "reviewer": "Renewal independent reader",
+        "pages": [
+          104,
+          105,
+          106,
+          107,
+          108
         ]
       }
     ],
     "final_render_sha256": {
-      "1": "aecafd2b12c2f5594536b898a23b6ea9ef727f7bb0324d9624a9d7168f1bbfb1",
-      "2": "b09fb6289cfe45a05c2e973d813ed3d394ae92e3b2afbf1f240adf9332e0e6e3",
-      "3": "280152ef2a1977cfa1ccd5bfc4aeed31fab2a370826d25b7d00a3258276a181b",
-      "4": "49a007464a6c05b418222ca65bead42b7262bf2bcd0d42ec42284a70daab74ac",
-      "10": "1b7b640ed108256cd37cf08c302a63ff7aa4dc3d0a784c975d50f5fd201ab1d0",
-      "11": "4365caefe2622eddb5f44ccec3b2cd6ca588993a5167c5c04c9a304f9dc9f680",
+      "1": "7be68e852d266e11d883aeafdd1b66ecbe1c37e9ea9d7b994e87cb97f84e10ef",
+      "2": "563280a742b0b95a1b7a3ef51be629e28954df144d2f3147ac0176aad4141fca",
+      "3": "5892eab7f5eb0303e83b44a8312838a524075e370e752665aa3b9bff4924f89c",
+      "4": "22f0822ae5052e79f5a12ab53f0512596992c738c6ff4f706e92430e04193382",
+      "10": "c547ac735f261f7e0fcf664562f8227d7353480213ffdb7313a3f8747ca73297",
+      "11": "86fc0296a1a75083c89354c778537fd2f66a4d1b7d98cecaed8087bbac0912c0",
       "31": "ead29684e859ff5d0abe53a1035a25c80322b135549b1f004930744ef996b59f",
       "73": "b91b5179e749befeb1c1ec9c4ff360981e4ef2f8debc9ba44fc96e3a914ba551",
-      "88": "eded50762ab54a62d5b7910514d3ef73d99d4259e66686cb2e17b558a0099f6b",
-      "89": "8e8d3d90f4443cbc425e7d021b401d4dcc4053908f1a2579c1cb50e8cf2b0b18",
-      "90": "9112e75c22f14bf95e89074873abe5a40afd243b4b2c3f3782e36926ef5b9538",
-      "91": "e0711920cd594f63e9cc77f54b38a96abef2bfbdaf6d428bead48829aadfe80b",
-      "92": "fafe13ac49b5abf81d7341b3fd2917a674d14a98e36b19387062c768a0c81526",
-      "93": "51fb1f03e410d1cdbdded83bc76837943490a7a0eaa12e2081a6bd87224a2a4a",
-      "94": "3be76034b430b3b0ec9c5c95c63a73693363133a43da9d2b2be84dedff3ee1a5",
-      "95": "668b3f7afb50e44bc4f969bb390b75988400c9cb9e111153a6ce65a0bbbe4bb5",
-      "96": "326b32c91fef0bf14d73e24b57487a6fc0e3fa5601f945bdc7a530db3acd9328",
-      "97": "fc10a7157a6aa6e04cf7381aadd61675916c85627dd1d5ce46a2f6ea5e3441eb",
-      "98": "9cedc3f495702b5507aa979952509b6722838c7413e22c9b564941042171a357",
-      "293": "a3f48e21564f960c76e67f75b1ffd8388a32481a7e1df197105f9ec93952563f",
-      "294": "e3c93e6ba23465b5089a7f941d9ad811bb393db81c627f451b0368c60013d65c",
-      "299": "852b1f06faced77d36a1f343a91830e704c0ef25def66aea1ea8185c2da3744c",
-      "335": "f19047b357c0148eff66a4c23d9ebd3a79ba11b9fb12e3ad5cc1a4a5a78b633e",
-      "336": "8f2be202402f67b41ded79bf61ea128e2fd4b94b4e5ab091f51bf18df8523a47"
+      "98": "28e06a1fd794b5974833a8779ecec3c4e15502c9fa7bcd313258123f3a30ca6e",
+      "99": "5796d5804036320e942413daf36e26adc8a6e7bca0abb5dee03e7c2c5f293685",
+      "100": "926c1957c1e149558634548abde293cf2f9aaa802871df70a33c44ba56affa53",
+      "101": "725240540d9b283c0e3230f963443a60c54d88a3c4322fd66ecf9eb395cab5b7",
+      "102": "0384b9fd02bb3de519fadde1b2d4d32257ea041611e37cd28bc7ff59c8d620c8",
+      "103": "9534901f468a104751bbf99321f6037d07b4af0a6b738d5b86837f27cbe20f84",
+      "104": "455f0b9585626eb4a0ed1533e2b66abe64148fe5a0ef6dee2322b8517d272586",
+      "105": "84ca09d2988065ea6e90b62171a5e1b96010efd883668c0c210d7306fab050a1",
+      "106": "c992aed7c391e8e5da8cb3dbdc95cc403425b52b6cf735b1a68614aedf379e23",
+      "107": "7669c5e267ef9c0a38562761369d2a28c1e91622008c6f5d6d8acedfeef4b982",
+      "108": "4baca3a135de1e059ede159ab9db861f316daa307c2fb5f04df9fb179ac103c9",
+      "303": "ed1f48b10832dac427b7046785cbf4dd202e45250db765e3a48a4bbc39b42c6c",
+      "304": "ad7e1c39702d7f4033319dbda2c81960bfd971d56e69cb0918fe3061ebd30e6f",
+      "310": "0ce3aa583abdf0952a7f1656e76be4a53ce384afe2809ea4c4394410693704e7",
+      "346": "aa342dbac91bde8bb575da403ada2d82d9314d36e9b6a20ece7b59d1e326bfb4",
+      "347": "6f950e96fe0c990f707e2e674a1dac3e9253099b84d95b99cc319da08d35895a"
     },
     "lost_report_checks_carried_forward": false
   },
   "credential_marker_scan_passed": true,
+  "separate_base_pair_spot_control": {
+    "status": "passed",
+    "scope": "Independent base-source spot calculation, not counted again in the three-suite total. It refutes a generic local two-entry forcing claim, not the nonbase first-overweight target.",
+    "r": 4,
+    "j": 0,
+    "L": 163,
+    "rows": [
+      {
+        "anchors": [
+          207,
+          209
+        ],
+        "entry_slack": 4,
+        "word": [
+          2,
+          3
+        ],
+        "terminal_level": 4,
+        "weight": 20652,
+        "inverse_precision": [
+          364,
+          369
+        ]
+      },
+      {
+        "anchors": [
+          209,
+          212
+        ],
+        "entry_slack": 2,
+        "word": [
+          1,
+          1,
+          1
+        ],
+        "terminal_level": 3,
+        "weight": 44592,
+        "inverse_precision": [
+          369,
+          372
+        ]
+      },
+      {
+        "anchors": [
+          212,
+          214
+        ],
+        "entry_slack": 4,
+        "word": [
+          4,
+          2
+        ],
+        "terminal_level": 2,
+        "weight": 58048,
+        "inverse_precision": [
+          372,
+          378
+        ]
+      }
+    ],
+    "canonical_inverse_parameter": 0
+  },
   "limitations": [
-    "The complete 418-page report was not visually reinspected; all new chapter pages and selected surrounding pages were inspected.",
+    "The complete 430-page report was not visually reinspected; all new chapter pages and selected surrounding pages were inspected.",
     "Historical research suites and Lean were not replayed. No nonbase full trajectory was materialized.",
     "Lost unpublished receipts and the previous failed image reads are not current verification.",
     "Required prescribed-source counts, unrestricted central-band exclusion, crossing and universal coverage remain unproved."

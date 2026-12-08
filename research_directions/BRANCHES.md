@@ -8,21 +8,25 @@ Updated: 8 December 2026, after the user requested consolidation on main.
 branch `research/changing-slack-renewals-2026-12-08` starts at main commit
 `e731a87a42f0c29361c10958a13299b836807c8e`, the merge of PR #34. Its focus
 is the reconstructed changing-slack/source-word checkpoint, the report,
-and the following bounded-entry continuation. It targets main directly.
+and the following bounded-entry continuation. [PR #35](https://github.com/vkuncak/collatz/pull/35)
+targets main directly.
 The reviewed research snapshot `29954f07112df5041d64955940ec773968b32b8e`
-is a preserved commit on that integration branch.
+is a preserved commit on that integration branch. The bounded-entry
+component is frozen at `ce24e17e00c842717728ec060a246727d5655d84`;
+both checkpoints are on this single branch.
 
 Parallel tasks share this branch with distinct owned directories:
 
 | Owner | Paths and focus |
 |---|---|
 | Lead/integration | Root guidance, report, aggregate receipts, branch registry, commits and publication. |
-| Renewal/dynamics | Current renewal component; next `bounded-entry-carry-2026-12-08/dynamics/` for short-cluster grammar and capacity limits. |
-| Arithmetic | Current arithmetic component; next `bounded-entry-carry-2026-12-08/arithmetic/` for weighted deep carry, bounded-entry target and source precision. |
-| Strategy/formal controls | Current strategy component; next `bounded-entry-carry-2026-12-08/strategy/` for the full formal family and overlapping-window collision proof. |
+| Renewal/dynamics | Frozen dynamics component: short-cluster grammar and capacity limits. Subsequent source-dependent charge work belongs in a new component directory on this same branch. |
+| Arithmetic | Frozen arithmetic component: weighted deep carry, bounded-entry target and source precision. Next focus: the moving inverse-source implication. |
+| Strategy/formal controls | Frozen strategy component: marked formal family and overlapping-window proof. Next focus: independent source-target review and global proof gates. |
 
-The changing-slack component is frozen at the snapshot above; subsequent
-tasks must not edit it. Reviewed checkpoint commits can continue on the
+Both mathematical components are frozen at the snapshots above; subsequent
+tasks must not edit their files. Use a new component directory for further
+work while retaining this single integration branch. Reviewed checkpoint commits can continue on the
 same integration branch while its PR is open. After a user merge, fetch
 main and create the next temporary integration branch from that baseline.
 Do not continue committing on a branch whose PR was already merged.

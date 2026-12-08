@@ -1,0 +1,132 @@
+\subsection{A finite local grammar for guarded short clusters}
+\label{boundedgrammar:section}
+
+Retain the original static-barrier blocks, with visits $a,\ldots,b-1$,
+length $t=b-a$, and internal length $\ell=t-1$. A block is complete
+when $S_b>U_a$. A \emph{guarded short cluster} consists of consecutive
+complete blocks with $t\le4$ whose boundaries, including the terminal
+boundary, are guarded. A complete final crossing at $q+1$ need not
+have this extra guard.
+\source{research_directions/bounded-entry-carry-2026-12-08/dynamics/SHORT_CLUSTER_GRAMMAR_AND_CAPACITY.md}
+
+\begin{lemma}[Bounded entries after a short block]
+\label{boundedgrammar:entry}
+A complete guarded block of length $t\le4$ has next-anchor slack
+\[
+ \delta_b\le\lceil t\kappa\rceil-1,
+\]
+whose values for $t=1,2,3,4$ are $1,3,4,6$.
+Every subsequent block in a guarded short cluster consequently has
+entry slack at most six, internal slack at most eight, and internal
+valuation total at most six. Its full word has total at most
+$8,10,11,13$, respectively, and its crossing valuation is at most ten.
+\end{lemma}
+\begin{proof}
+Put $\Omega=S_b-U_a\ge1$. Then
+$\delta_b=U_b-U_a-\Omega\le\lceil t\kappa\rceil-1$.
+For a later block with entry slack $x\le6$, every proper prefix
+has total at most $x$, by the static stopping condition. Positivity
+gives at an internal position $h\le3$
+\[
+ \delta_{a+h}\le x+\lceil h\kappa\rceil-h\le8.
+\]
+The next guard gives full total at most
+$x+U_b-U_a\le6+\lceil t\kappa\rceil$. The final internal slack
+is at most eight and the next barrier increment at most two,
+so the crossing valuation is at most ten.
+\end{proof}
+
+These full-word conclusions require the next guard. An arbitrarily
+large last valuation is compatible with guarding only the internal
+visits. The first block of a cluster also has no bounded-entry
+premise; the finite vocabulary below applies after that first block.
+
+\begin{theorem}[The exact free-phase vocabulary]
+\label{boundedgrammar:vocabulary}
+For $t\in\{1,2,3,4\}$, let $(v_1,\ldots,v_t)$ be positive and put
+$s=v_1+\cdots+v_{t-1}$, with $s=0$ for $t=1$.
+This word is a complete guarded block for some entry
+$x\in\{0,\ldots,6\}$ and some mechanical intercept if and only if
+\[
+ s\le6,\qquad 1\le v_t\le6+\lceil t\kappa\rceil-s.
+\]
+The numbers of words at lengths $1,2,3,4$ are
+$8,39,95,155$, for a total of $297$.
+\end{theorem}
+\begin{proof}
+The internal stopping condition gives $s\le x\le6$, and the next
+guard bounds the full total by $6+\lceil t\kappa\rceil$.
+Conversely, for a word satisfying the displayed conditions put
+$V=s+v_t$ and $x=\min(6,V-1)$. Then $s\le x<V$ and
+$V-x\le\lceil t\kappa\rceil$. Choose an intercept whose $t$-step
+barrier rise is $\lceil t\kappa\rceil$. Every proper prefix remains
+under the static barrier, the last step crosses it, and the final
+guard holds. Internal guards hold because their totals are at most
+$x$ and the barrier increases.
+
+For $t\ge2$, the number of positive internal words of sum $s$ is
+$\binom{s-1}{t-2}$. Hence the count is
+\[
+ \sum_{s=t-1}^{6}
+ \binom{s-1}{t-2}\bigl(6+\lceil t\kappa\rceil-s\bigr).
+\]
+The case $t=1$ has eight words; the three sums give $39,95,155$.
+\end{proof}
+
+The theorem gives an exact formal envelope with a free intercept.
+The prescribed source fixes its phase, incoming state, and complete
+source congruence. No assertion that all these words occur in that
+source, or that their long concatenations have small complexity,
+is made.
+
+\subsection{The necessary scale for a full-strip CRT capacity estimate}
+\label{boundedgrammar:capacity-section}
+
+A two-sided word cell with past length $k$, future length $h$,
+and future valuation total $v$ has center modulus
+$M=3^k2^{v+1}$, retaining future terminal oddness.
+Its uniform capacity on an open interval of width $V$ is
+$\lceil V/M\rceil$.
+
+\begin{proposition}[Short windows cannot give the full-strip target]
+\label{boundedgrammar:capacity}
+If both future endpoints have slack between zero and eight, then
+\[
+ M<1024\cdot3^{k+h}.
+\]
+For a nonempty collection of such cells, each assigned a full strip
+of width at least $2^L$ and each satisfying $k+h\le s$,
+\[
+ \sum_{\rm cells}\left\lceil
+      \frac{V_{\rm cell}}{M_{\rm cell}}\right\rceil
+ >\frac{2^L}{1024\cdot3^s}.
+\]
+For this expression to be at most $m/29$, it is necessary that
+\[
+ 3^s>\frac{29\cdot2^L}{1024m},\qquad
+ s>\frac L\kappa-\log_3\!\left(\frac{1024m}{29}\right).
+\]
+In particular $s\le8$ cannot suffice when $L\ge163$ and $m<3L$.
+\end{proposition}
+\begin{proof}
+The two endpoint slacks give
+$v\le\lceil h\kappa\rceil+8$. For $h\ge1$,
+$2^{\lceil h\kappa\rceil}<2\cdot3^h$, yielding the modulus bound.
+For $h=0$, the empty future has $v=0$ and $M=2\cdot3^k$,
+so the same strict bound holds.
+
+Every ceiling capacity is at least its unrounded width-to-modulus
+ratio, which exceeds $2^L/(1024\cdot3^s)$. Nonemptiness gives
+the bound on their sum. Comparing with $m/29$ and taking logarithms
+gives the necessary window scale. Finally
+$29\cdot2^{163}>3072\cdot3^8\cdot163$; since $2^L/L$
+increases for integer $L\ge2$, the inequality persists for all
+$L\ge163$. Use $m<3L$.
+\end{proof}
+
+This is a lower bound on a specified \emph{upper-capacity expression},
+not on actual orbit occupancy. It does not apply unchanged after
+source arithmetic rejects cells, or after verified location information
+replaces the full strip by a smaller set. Such refinements, and a
+prescribed-source count itself, remain open.
+\source{research_directions/bounded-entry-carry-2026-12-08/dynamics/validation.json}

@@ -1,0 +1,288 @@
+\subsection{Charging deep entries by downward slack variation}
+\label{boundedcarry:section}
+
+Retain the exact source, original target, clock, guarded cut, and renewal
+partition. For a block $a,\ldots,c=b-1$, put
+\[
+ \ell=c-a,\quad x=\delta_a,\quad u=U_a-S_c,\quad
+ h=U_c-U_a,\quad\sigma=\delta_c=h+u.
+\]
+Its cost is $A_B=e_b-e_a$, using only coefficients at guarded visits
+through $c$. The last block may be truncated at $q+1$.
+Let $\mathcal C$ consist of the original
+$\mathcal E=\{\ell\le3,\ u+\ell\le4\}$ blocks with terminal level
+$0\le\sigma\le5$. Define
+\[
+ \mathcal W_{\le D}=\sum_{B\in\mathcal C,\ x\le D}w_\sigma,
+ \quad\mathcal W_{>D}=\sum_{B\in\mathcal C,\ x\ge D+1}w_\sigma,
+ \quad B_{\le D}=|\{B\in\mathcal C:x\le D\}|.
+\]
+The six weights remain
+$(100304,79648,58048,44592,20652,12821)$, and
+$\lambda=211/19440=3376/311040$. These counts restrict the
+\emph{anchor} of the original charged blocks; they do not count all
+shallow visits.
+\source{research_directions/bounded-entry-carry-2026-12-08/arithmetic/WEIGHTED_DEEP_ENTRY_AND_BOUNDED_VOCABULARY.md}
+
+\begin{lemma}[Total downward variation]
+\label{boundedcarry:variation}
+The sum of the positive internal net slack drops of disjoint blocks is
+at most
+\[
+ \mathcal V=U_q-S_p-d<\frac{249}{340}m-\frac{122}{5}.
+\]
+\end{lemma}
+\begin{proof}
+Since barrier increments $w_i$ are at least one,
+\[
+ \sum_{i=p+1}^q(a_i-w_i)_+
+ \le S_q-S_p-d\le U_q-S_p-d.
+\]
+An internal net drop is bounded by the downward variation on its
+internal transitions, and those transitions are disjoint between blocks.
+The comparison $\kappa<8/5$ gives
+$\mathcal V<3(L+d)/5-146/5$; insert $d\le3m/4$ and
+$L\le8(m+17)/17$.
+\end{proof}
+
+\begin{theorem}[A fixed-weight bound for deep entries]
+\label{boundedcarry:fixedweights}
+For every integer $D\ge5$,
+\[
+ \mathcal W_{>D}\le\frac{79648}{D}\mathcal V
+ \le\frac{100304}{D+1}\mathcal V.
+\]
+\end{theorem}
+\begin{proof}
+A charged deep block cannot have $\ell=0$, since its terminal would
+equal its anchor and have level greater than five. Thus $\ell\ge1$,
+$1\le\sigma\le5$, and its internal net drop is at least
+$D+1-\sigma$. For $\sigma=1,\ldots,5$,
+\[
+ \frac{w_\sigma}{D+1-\sigma}\le\frac{w_1}{D}.
+\]
+The cross-product differences at $D=5$ are
+$0,28352,15984,56036,15543$, and increase with $D$.
+Sum the resulting charge over disjoint internal drops. Finally
+$w_1(D+1)\le w_0D$ for $D\ge5$.
+\end{proof}
+
+\begin{corollary}[A growing cutoff]
+\label{boundedcarry:growing}
+For every nonbase prescribed parameter,
+$\mathcal W_{>r}<2^{-38}m$. The additional source count
+$29B_{\le r}\le m$ would contradict the retained feasible
+strict-loss condition throughout the nonbase progression.
+\end{corollary}
+\begin{proof}
+Here $r>2^{54}$, so
+\[
+ \mathcal W_{>r}<\frac{4958088}{85r}m<2^{-38}m,
+ \qquad4958088<85\cdot2^{16}.
+\]
+Use $\mathcal W_{\le r}\le100304B_{\le r}$ in the original
+ledger. The previous $m/29$ comparison changes only by the added
+upper term $m/(311040\,2^{38})$. The lower envelope minus the new
+upper envelope is
+\[
+ \left(\frac{3353}{176175000}-\frac1{311040\,2^{38}}\right)m
+ -\frac{329784481}{48600000}.
+\]
+Its slope is positive, and at $m=356538$ it equals
+$25363/1409400000-356538/(311040\,2^{38})>0$.
+All nonbase parameters exceed that threshold; already $r=12$ gives
+$m=2258610$. The base retains its separate descent.
+\end{proof}
+
+\subsection{An exact-entry carry price at constant depth}
+\label{boundedcarry:exactentry}
+
+Keeping the first carry term improves the price of a deep entry. The
+preserved original block bound is
+\[
+ A_B\le Q_B=f_a\left[\frac{2^{-x}}3+A_\ell2^{-u}\right],
+ \qquad A_\ell=\frac{2^{1-\ell}}3(1-(2/3)^\ell).
+\]
+It follows by using
+$S_{a+j}-S_a\le x-u-\ell+j$ for $1\le j\le\ell$ in the
+original carry sum. The entry coefficient is retained.
+
+\begin{lemma}[Deep carry excess per unit of slack drop]
+\label{boundedcarry:rho}
+Let $D\ge7$ and let a charged block have $x\ge D+1$. Then
+\[
+ A_B\le\lambda(\ell+1)+\rho_D(x-\sigma),\qquad
+ \rho_D=\frac1D\left(\frac{869}{9720}+\frac1{3\,2^{D+1}}\right).
+\]
+\end{lemma}
+\begin{proof}
+Write $\varepsilon_D=1/(3\,2^{D+1})$ and
+$c_1=869/9720=1/9-2\lambda$. As $\ell\ge1$, the phase branches
+$(\ell,h)$ are $(1,1),(1,2),(2,3),(2,4),(3,4),(3,5)$.
+The identity $h=\lfloor\theta_a+\ell\kappa\rfloor$ implies
+$f_a\le F_{\ell,h}:=\min(1,3^\ell/2^h)$. The positive excess,
+divided by the actual internal drop, is therefore at most
+\[
+ \frac{[F_{\ell,h}(\varepsilon_D+A_\ell2^{-u})
+       -\lambda(\ell+1)]_+}{D+1-h-u}.
+\]
+The denominator is at least three because $h+u\le5$.
+For a fixed branch its untruncated form is
+$(a+b2^{-u})/(C-u)$, where $a<0$, $b>0$, and $C=D+1-h$.
+The value at $u$ minus the value at $u+1$ has numerator
+$-a+((C-u)/2-1)b2^{-u}>0$. Taking positive parts preserves
+the comparison, so $u=0$ maximizes the ratio.
+
+Put $c_{\ell,h}=F_{\ell,h}A_\ell-\lambda(\ell+1)$.
+The last column below is $311040$ times
+$7(c_1-c_{\ell,h})-(h-1)(c_1+1/768)$:
+\[
+\begin{array}{c|c|c|c|r}
+ \ell&h&F_{\ell,h}&c_{\ell,h}&\text{gap}\\\hline
+ 1&1&1&869/9720&0\\
+ 1&2&3/4&599/9720&32267\\
+ 2&3&1&389/6480&7526\\
+ 2&4&9/16&253/12960&67513\\
+ 3&4&1&37/2430&76865\\
+ 3&5&27/32&943/155520&68602
+\end{array}
+\]
+Because $c_{\ell,h}\le c_1$, $D\ge7$, and
+$\varepsilon_D\le1/768$,
+\[
+\begin{split}
+ &(\varepsilon_D+c_1)(D+1-h)
+       -D(F_{\ell,h}\varepsilon_D+c_{\ell,h})\\
+ &\quad\ge D(c_1-c_{\ell,h})-(h-1)(c_1+\varepsilon_D)\\
+ &\quad\ge7(c_1-c_{\ell,h})-(h-1)(c_1+1/768)\ge0.
+\end{split}
+\]
+Thus every branch is at most $(c_1+\varepsilon_D)/D$.
+The substitutions $x\ge D+1$ enlarged the numerator and reduced
+the positive denominator, so the estimate applies to the actual
+entry and drop. No phase-envelope maximizer is asserted to occur in
+the prescribed source.
+\end{proof}
+
+\begin{theorem}[Hybrid carry ledger]
+\label{boundedcarry:ledger}
+For every $D\ge7$,
+\[
+ \boxed{\Delta e\le\lambda(d+1)+\frac{\mathcal W_{\le D}}{311040}
+          +\rho_D\mathcal V-\frac1{3\Gamma_p}.}
+\]
+\end{theorem}
+\begin{proof}
+Blocks outside $\mathcal C$ are cheap. Charge the original weights
+to blocks with $x\le D$ and Lemma~\ref{boundedcarry:rho} to the
+remaining blocks. Their internal net drops sum to at most
+$\mathcal V$. The lengths sum to $d+1$. Subtract the original
+initial visit $1/(3\Gamma_p)$ after telescoping the costs.
+\end{proof}
+
+The new term prices actual carry excess. It does not assert
+$\mathcal W_{>D}\le311040\rho_D\mathcal V$ for the old weights;
+that substitution has a formal counterexample. The displayed formula
+for $\rho_D$ also fails at some formal blocks for $D=5,6$.
+
+\begin{corollary}[A sufficient source target at depth seven]
+\label{boundedcarry:target}
+At $D=7$, $\rho_7=28213/2177280$. No retained actual feasible
+strict-loss failure with $m\ge2048785$ can satisfy
+\[
+ \mathcal W_{\le7}\le512m.
+\]
+In particular, $196B_{\le7}\le m$ would suffice. Every nonbase
+prescribed parameter exceeds the size threshold. Both source
+conditions remain unproved.
+\end{corollary}
+\begin{proof}
+Use $d\le3m/4$, Lemma~\ref{boundedcarry:variation}, and the hybrid
+ledger, discarding the negative initial-visit term. Subtract this
+upper envelope from the necessary strict lower bound
+$(34703m-12194703)/1800000$. The difference is
+\[
+ \frac{292199}{92534400000}m-\frac{489095401}{75600000}.
+\]
+It is positive for $m>598652770824/292199$, hence for every integer
+$m\ge2048785$. Its value at that integer is
+$157391/92534400000>0$. The finite comparison $r=12$ already gives
+$m=2258610$. Finally $100304/196=512-12/49<512$ proves the
+unweighted sufficient condition. This direct contradiction need not
+give the stronger $m/60$ carry estimate.
+\end{proof}
+
+\subsection{Local vocabulary and moving inverse precision}
+\label{boundedcarry:source}
+
+\begin{proposition}[Internal words and the following guard]
+\label{boundedcarry:vocabulary}
+A charged block with anchor slack at most $D$ has an internal word
+of length at most three and total at most $D$. There are at most
+\[
+ \sum_{\ell=0}^3\binom D\ell=\frac{D^3+5D+6}{6}
+\]
+such words. If the next anchor $b$ is guarded, in particular if
+$b\le q$, its crossing valuation is at most seven. At $D=7$ the
+internal and complete guarded vocabularies therefore have at most
+$64$ and $448$ words, respectively.
+\end{proposition}
+\begin{proof}
+The internal total is $S_c-S_a=x-u\le D$. Positive length-$\ell$
+words with total at most $D$ correspond to their $\ell$ distinct
+partial sums in $\{1,\ldots,D\}$. Include the empty word.
+With the next guard,
+$a_b\le U_b-S_c=\sigma+(U_b-U_c)\le5+2=7$.
+\end{proof}
+
+No crossing bound is inferred for the last unguarded $q+1$ state.
+A finite local vocabulary does not bound the number of blocks or
+the dictionary of long past words.
+
+The next proposition generalizes the previously published shallow
+inverse-residue lemma from level three to the cutoffs needed here.
+Its source isometry and high-zero-bit interpretation are inherited.
+\source{research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md}
+
+\begin{proposition}[Precision at a bounded anchor]
+\label{boundedcarry:precision}
+If an actual anchor $a\ge17$ has $\delta_a\le D$, its complete
+prefix has parameter precision $K=S_a-51$ with
+\[
+ K\ge\frac{L-2D-59}{2}.
+\]
+For $D=7$ or $D=r$, the anchor $p$ is excluded, and respectively
+\[
+ K\ge3^r-36,\qquad K\ge3^r-r-29.
+\]
+Its least inverse parameter residue modulo $2^K$ equals the ordinary
+integer $j$. Inverse bits at and above $\operatorname{bitlength}(j)$
+up to position $K-1$ are zero, with $\operatorname{bitlength}(0)=0$.
+\end{proposition}
+\begin{proof}
+Since $L$ is odd and $\kappa>3/2$,
+\[
+ \lfloor(L+a+2)\kappa\rfloor
+ \ge\lfloor(L+19)\kappa\rfloor\ge3(L+19)/2.
+\]
+Thus $U_a\ge(L+43)/2$, and $S_a\ge U_a-D$ proves the first
+bound. Also $\delta_p>L/2-32=3^r-63/2$ exceeds both seven and
+$r$ for $r\ge4$. The displayed bounds on $K$ follow by substitution
+and are at least $r$; check $r=4$ and the positive successive
+differences. The inherited complete-word source isometry gives one
+inverse residue modulo $2^{S_a-51}$. Since $0\le j<r<2^K$,
+that residue is the ordinary integer itself.
+\end{proof}
+
+For any fixed complete word extending $P$ and compatible fixed parameter
+bits, the inherited cylinder theorem gives arbitrarily large ordinary
+realizations. Their fixed-prefix guards eventually hold because
+$y_i/N$ exceeds a fixed positive multiple of $(3/2)^L$. Their slack
+also tends to infinity: these witnesses become deep and do not realize
+a bounded-entry event at the moving height. This is a limitation of
+fixed compatible forbidden-word or fixed-period arguments, not an
+impossibility theorem for methods using the ordinary parameter, its
+moving horizon, or complete inverse precision. The needed connection
+between many costly shallow blocks and a nonzero high inverse bit is
+still unproved.
+\source{research_directions/bounded-entry-carry-2026-12-08/arithmetic/validation.json}

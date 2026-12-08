@@ -1,3 +1,76 @@
+# Review: bounded-entry carry and source-budget continuation
+
+Date: 8 December 2026. Branch: research/changing-slack-renewals-2026-12-08.
+PR #35 targets main at base e731a87a42f0c29361c10958a13299b836807c8e.
+Prior report integration: e5fdc6e6b1719fa95c56d07cd08390aa83325a0d.
+Research snapshot: ce24e17e00c842717728ec060a246727d5655d84.
+Current report: **430 pages**, new Section 9, **pp. 98–108**.
+
+## Mathematical review
+
+The [component review](../research_directions/bounded-entry-carry-2026-12-08/REVIEW.md)
+records separate readers for all three proofs, checkers and fragments.
+The new upper ledger charges actual deep-block excess to disjoint internal
+drops, retaining the initial coefficient and carry subtraction. The
+weighted 512m and unweighted m/196 source premises remain open. The
+following guard is required for the complete-word vocabulary; no such
+guard is inferred at q+1.
+
+The 297-word result is an exact free-phase envelope. The capacity
+limitation concerns a specified ceiling-capacity expression, not actual
+occupancy. The marked family asserts positive formal completions in the
+real band, with short residence and distinct long words. Its triangular
+bit equations handle overlapping windows without an independence claim.
+No actual source or complete CRT/location realization is asserted.
+
+The lead and a separate strategy reader checked the next-target note:
+first overweight completed charge, precision K>bit_length(j), complete
+terminal-odd inverse residue, and the single final-block reserve. The
+high-bit forcing assertion itself is unproved and may be stronger than
+the necessary budget. The two-entry inverse identity gives no new count.
+All remaining global closure obligations retain their previous status.
+
+## Preservation and checks
+
+The new suites pass **228,481** assertions (140,273 arithmetic, 41,676
+dynamics, 46,532 strategy). Aggregate reruns left the independently
+reviewed receipts byte-identical; 22 review hash bindings match. The
+876 prior report sources and 25 files of the immediate research parent
+are unchanged. Historical suites and Lean were not rerun.
+
+Adding 24 files gives **900** frozen sources and **356** compiled cited
+paths. The audit checks each source against committed blobs and its URL
+in the final PDF, and preserves all 1,321 labels, 376 statement blocks
+and 355 proof environments. All three new fragments are byte-identical
+to the frozen versions; no transcription adjustment was needed.
+The previous report metadata is archived byte for byte. Original archive
+bindings and the separate four-file branch-plan import remain unchanged.
+
+## Final visual review
+
+Final PDF SHA-256:
+d523b5aa6da9a2694d3765aea4df6c9f8f05c2e8e3790992368fb7954681218c.
+
+| Reviewer | Final pages actually viewed | Result |
+|---|---|---|
+| Lead | 1–4,10–11,31,73,303–304,310,346–347 | Title, contents, current summary, warning paragraphs, reassessment, fixed contract and evidence pass. |
+| Strategy independent reader | 98–102 | Contract, weighted deep entries, six phase cases, exact-entry ledger, threshold and source-precision scope pass. |
+| Arithmetic independent reader | 103–104 | Cluster grammar, guarded exceptions, free-phase count and capacity-expression scope pass. |
+| Renewal independent reader | 104–108 | Formal family, band margins, residence, overlapping-window injection and open source target pass. |
+
+All 11 new chapter pages and 24 distinct pages in total were directly
+inspected from final Poppler renders. There are no clipping, overlap,
+missing-glyph or unresolved-reference defects. The two inherited underfull
+paragraphs (badness 2351 and 1028, pp. 31 and 73) are readable within
+margins; no overfull box remains. The entire PDF was not reinspected.
+No outage-era failed image read is counted as current verification.
+
+These are internal assistant checks, not external peer review or formal
+verification. The [integration receipt](report_validation.json) binds the
+actual build, source links, preservation and visual-review scope.
+
+---
+
 # Review: reconstructed changing-slack renewal checkpoint
 
 Date: 8 December 2026. Branch: research/changing-slack-renewals-2026-12-08.

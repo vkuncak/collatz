@@ -1,0 +1,828 @@
+\section{A uniform endpoint exclusion for growing switch prefixes}
+\label{grow:section}
+
+The principal new result of this edition excludes an entire growing
+family from the prescribed critical central band. After the certified
+sixteen-valuation prefix, let the next $q$ pairs be chosen arbitrarily
+from $(1,2)$ and $(2,1)$. All subsequent positive valuations remain
+available, subject to the original barriers and terminal total. If
+$m$ is the number of remaining odd steps, the effective threshold is
+\begin{equation}
+ q_*(m)=\left\lceil
+ \frac{36341(m-1)+1545000}{108477}\right\rceil.
+ \label{grow:qstar}
+\end{equation}
+At or above this threshold, with at least one valuation still remaining
+after the pairs, the maximum of the whole formal family lies below the
+band. This includes all $2^q$ patterns and every compatible suffix,
+without a bound on the number of switches or an arithmetic support
+assumption. The proof computes an attained maximum, rather than imposing
+the complete source congruence on each possible continuation.
+
+This is a growing-family exclusion, with slope
+$36341/108477\simeq0.3350111$ pairs per remaining odd step. Its
+asymptotic formal threshold is exactly $1/3$, in the quantified sense
+proved below. An actual survivor in the critical central band must
+leave this pair language before completing $q_*(m)$ pairs. Such an
+exit does not itself imply descent. The theorem therefore establishes
+a uniform restriction while leaving an explicit coverage problem.
+
+\subsection{The retained source, target, and endpoint contract}
+\label{grow:contract}
+
+We use the shortcut Collatz map
+\[
+ \C(y)=\begin{cases}y/2,&y\text{ even},\\(3y+1)/2,&y\text{ odd}.
+ \end{cases}
+\]
+A positive valuation $a$ at an odd checkpoint records the block
+$y\mapsto(3y+1)/2^a$. A list of positive valuations is \emph{formal}
+when these affine expressions are evaluated without requiring the
+intermediate values to be odd integers. It is \emph{actual from a
+specified source} when every stated valuation is the exact valuation
+of that source's successive odd iterates. Keeping this distinction
+allows a maximum over formal words to bound every actual word.
+
+Fix the certified progression and its original target:
+\begin{equation}
+ \begin{gathered}
+ r=4+2^{54}j,\quad j\ge0,\qquad L=2\cdot3^r+1,
+ \qquad N=2^L-1,\\
+ H_r=(3^{L+2}+13)/64,\qquad z=H_r/2,
+ \qquad T_0=L+7,\qquad \kappa=\log_2 3.
+ \end{gathered}
+ \label{grow:source}
+\end{equation}
+The canonical trajectory from $N$ reaches $H_r$ after $L+6$
+shortcut steps and $L+2$ odd inputs. The next even step gives the odd
+source $z$. Thus $T_0$ is the original shortcut time at $z$;
+the descent target remains $N$, not $z$.
+The certified actual prefix from $z$ is
+\[
+ P=(4,3,3,1,4,4,5,3,3,2,2,6,5,2,3,1),
+ \qquad p=16,\qquad t=51.
+\]
+Write $x$ for its odd endpoint. It occurs at tail time $52$ measured
+from $H_r$, or original time $L+58$ measured from $N$.
+The checkpoint construction and source parametrization are developed
+in Theorems~\ref{parity:checkpoint} and~\ref{parity:isometry}.
+\source{research_directions/interior-block-phase-defects/INTERIOR_BLOCKS.md}
+
+For a word $(a_1,\ldots,a_n)$ extending $P$, put
+\[
+ S_0=0,\qquad S_i=\sum_{h=1}^i a_h,\qquad
+ B_n=\sum_{i=0}^{n-1}3^{n-1-i}2^{S_i}.
+\]
+Its endpoint is $(3^nz+B_n)/2^{S_n}$. For a specified total $s=S_n$,
+the complete odd-source filter is
+\begin{equation}
+ B_n\equiv2^s-3^nz\pmod{2^{s+1}}.
+ \label{grow:source-filter}
+\end{equation}
+The extra bit asserts terminal oddness. It is essential: closeness
+to an odd integer, or agreement modulo a smaller power of two, does
+not replace this congruence.
+
+The original coefficients and their division barriers are
+\begin{equation}
+ \Gamma_i=\frac{3^{L+i+2}}{2^{T_0+S_i}},\qquad
+ U_i=\lfloor(L+i+2)\kappa\rfloor-T_0.
+ \label{grow:barriers}
+\end{equation}
+In the established range $r\ge4$ and $n\le3L-2$, an actual word
+survives above the original target through its endpoint exactly when
+$\Gamma_0>1$ and $S_i\le U_i$ for every $1\le i\le n$.
+This uses the first-crossing descent theorem, not an inference that
+formal words are actual; see Proposition~\ref{carryprune:barrier}.
+The certified prefix retains every original-target guard and satisfies
+$U_p-t\ge1$.
+
+The current contract fixes
+\begin{equation}
+ \begin{gathered}
+ n=\lfloor17L/8\rfloor,\quad s=U_n,\quad m=n-p,
+ \quad u=s-t,\quad \Lambda=3^m/2^u,\\
+ \Gamma=\frac{3^{L+n+2}}{2^{T_0+s}}\in(1,2),\qquad
+ \Gamma_p=\frac{3^{L+p+2}}{2^{T_0+t}},\qquad
+ \frac\Lambda\Gamma=\frac1{\Gamma_p}.
+ \end{gathered}
+ \label{grow:critical-data}
+\end{equation}
+Here $L\ge163$, $m\ge330$, and
+\begin{equation}
+ \Gamma_p\ge\frac{3^{181}}{2^{221}}>2^{50}>56,
+ \qquad \Lambda<1/12.
+ \label{grow:prefix-size}
+\end{equation}
+Indeed $\Gamma_p=3^{L+18}/2^{L+58}$ increases with $L$, and
+$3^{181}>3\cdot2^{270}$. This elementary bound will make the final
+endpoint comparison strict.
+
+Define the rotation weights and the sharp unrestricted offset after $P$:
+\begin{equation}
+ f_i=2^{-\{(L+i+2)\kappa\}}\in(1/2,1),\qquad
+ H=\sum_{i=p+1}^{n-1}f_i,\qquad
+ A=\frac\Lambda3+\frac\Gamma3H.
+ \label{grow:unrestricted}
+\end{equation}
+The endpoint maximum is $\Lambda x+A$: take every free cumulative
+sum equal to its barrier. Retain the depth parameter $k=9$ and put
+\begin{equation}
+ \begin{gathered}
+ a=1+\Lambda,\qquad c=62\Gamma/3,\qquad W=A-c-a>0,\\
+ B_-=a+W/3=A/3-c/3+2a/3,\qquad B_+=a+2W/3.
+ \end{gathered}
+ \label{grow:band-data}
+\end{equation}
+The declared central band consists of endpoints $Y$ satisfying
+\begin{equation}
+ Y\text{ odd},\qquad 3\nmid Y,\qquad Y\ge N,
+ \qquad B_-\le Y-\Lambda x\le B_+.
+ \label{grow:band}
+\end{equation}
+This is the band of~\eqref{cellround:band}. Its depth parameter
+declares the interval; no suffix is fixed in the present maximum or
+loss test. Retain its feasibility conditions
+\[
+ \Gamma_0>1,\qquad m\ge7k+1,\qquad u-m\ge4k,
+ \qquad W>0.
+\]
+They hold here: $m\ge330>64$, and $\kappa>3/2$ gives
+$u-m>(L+n)/2-40\ge429/2>36=4k$.
+Also~\eqref{grow:unrestricted} gives
+$W>\Gamma(m-125)/6-1-2\Lambda/3>0$.
+The formal classes retain $P$, positive valuations, length
+$n$, total $s=U_n$, and every barrier. An imposed suffix or the complete
+source filter can only restrict them. The contract's predeclared cut is
+$i_{\rm cut}=p+\lfloor3m/4\rfloor$.
+\source{research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md}
+
+\subsection{An exact rotation calibration}
+\label{grow:rotation-calibration}
+
+The effective threshold uses a phase-uniform estimate with rational
+constants. Its finite calculation establishes premises of a uniform
+proof, rather than extrapolating from a sampled trajectory.
+
+\begin{lemma}[Uniform finite-block calibration]
+\label{grow:finite-rotation}
+For every real $v$ and integer $h\ge0$,
+\begin{equation}
+ \alpha h-\frac35\le
+ \sum_{i=0}^{h-1}2^{-\{v+i\kappa\}}
+ \le\beta h+\frac35,\qquad
+ \alpha=\frac{7159}{10000},\quad
+ \beta=\frac{36341}{50000}.
+ \label{grow:rotation-bounds}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a fixed positive $h$, the phase discontinuities are the distinct
+points $\{-t\kappa\}$, $0\le t<h$. Between them the sum decreases;
+at each point one term jumps upward by $1/2$. With
+$W_{h,t}=\sum_{i=0}^{h-1}2^{-\{(i-t)\kappa\}}$, the supremum is
+$\max_tW_{h,t}$ and the infimum is $\min_tW_{h,t}-1/2$.
+All these numbers are rational, since for $e>0$
+\[
+ 2^{-\{e\kappa\}}=\frac{2^{\lfloor\log_2(3^e)\rfloor}}{3^e},
+ \qquad
+ 2^{-\{-e\kappa\}}=\frac{3^e}{2^{\lceil\log_2(3^e)\rceil}}.
+\]
+The exact length-$53$ extrema are
+\[
+ \inf_v\sum_{i<53}2^{-\{v+i\kappa\}}
+ =\frac{490305847099575626139472877}{12922163778453346597864482}
+ >53\alpha,
+\]
+\[
+ \sup_v\sum_{i<53}2^{-\{v+i\kappa\}}
+ =\frac{372554980464678748028054885}{9671406556917033397649408}
+ <53\beta.
+\]
+For the remaining lengths $0\le h\le52$, the largest lower and
+upper errors are respectively
+\[
+ \frac{2166454034603}{3822059520000}<\frac35,
+ \qquad
+ \frac{442602841669}{765275040000}<\frac35.
+\]
+These are obtained by the displayed finite rational formulas, with
+the errors attained at lengths $21$ and $20$. Decompose any interval
+into blocks of length $53$ and one remaining block. Each full block
+has no additive error; the final block contributes at most $3/5$.
+This proves~\eqref{grow:rotation-bounds} for every phase and length.
+\end{proof}
+\source{research_directions/source-contract-tests-2026-12-08/rotation_receipt.json}
+
+\subsection{The attained maximum over every remaining completion}
+\label{grow:maximum-family}
+
+Fix
+\begin{equation}
+ 1\le q\le\left\lfloor\frac{m-1}{2}\right\rfloor,
+ \qquad d=p+2q,\qquad \ell=m-2q\ge1,
+ \qquad \rho=(8/9)^q.
+ \label{grow:slot-range}
+\end{equation}
+Let $\mathcal F_q$ consist of all formal words in the contract whose
+first $2q$ valuations after $P$ form $q$ slots in
+$\{(1,2),(2,1)\}$. The last $\ell$ valuations are arbitrary positive
+integers satisfying the barriers and total. Write
+\[
+ H_{\rm pre}=\sum_{i=p+1}^{p+2q}f_i,\qquad
+ H_{\rm tail}=\sum_{i=p+2q+1}^{n-1}f_i,
+ \qquad H=H_{\rm pre}+H_{\rm tail}.
+\]
+
+\begin{theorem}[Sharp maximum of the growing switch family]
+\label{grow:sharp-maximum}
+The family $\mathcal F_q$ is nonempty, and its exact maximum endpoint is
+$\Lambda x+C_q$, where
+\begin{equation}
+ C_q=7\Lambda-\frac{20}{3}\Lambda\rho
+                  +\frac\Gamma3H_{\rm tail}.
+ \label{grow:maximum}
+\end{equation}
+It is attained formally by all $(2,1)$ slots followed by $S_i=U_i$
+for $d<i\le n$. Equivalently, its loss from the unrestricted maximum is
+\begin{equation}
+ A-C_q=\frac\Gamma3H_{\rm pre}
+                -\frac{20}{3}\Lambda(1-\rho).
+ \label{grow:maximum-loss}
+\end{equation}
+\end{theorem}
+\begin{proof}
+After $j$ completed slots the cumulative sum is $t+3j$.
+The initial slack $U_p-t\ge1$ and the inequalities
+$U_{i+1}-U_i\ge1$, $U_{i+2}-U_i\ge3$ make both slot choices feasible.
+For $(2,1)$ the intermediate sum is $t+3j+2\le U_{p+2j+1}$;
+the other choice is smaller. The last pair boundary satisfies
+$S_d=t+3q\le U_d-1$. Consequently the upper profile $S_i=U_i$
+for $i>d$ joins this boundary with positive increments and finishes
+at exactly $U_n$.
+
+Every nonterminal $S_i$ contributes a positive term increasing in
+$S_i$ to the ordered numerator. The $(2,1)$ choices maximize all
+odd positions within slots simultaneously; the pair boundaries are
+unchanged. Every later coordinate is simultaneously maximized by its
+barrier. This proves global maximality over all patterns and trailing
+words. The numerator of $(2,1)^q$ is $7(9^q-8^q)$, contributing
+$7\Lambda(1-\rho)$ to the final offset. Because $\ell\ge1$, the
+next numerator term contributes $\Lambda\rho/3$. The other terms
+give $(\Gamma/3)H_{\rm tail}$. Their sum proves
+\eqref{grow:maximum}; subtraction from~\eqref{grow:unrestricted}
+gives~\eqref{grow:maximum-loss}.
+\end{proof}
+
+For a specified pattern, encode $(1,2)$ by $\epsilon_i=0$ and
+$(2,1)$ by $\epsilon_i=1$, starting with $i=0$. Its sharp maximum
+offset is
+\begin{equation}
+ C_{q,\epsilon}=C_q-
+ \frac{2\Lambda}{9}\sum_{i=0}^{q-1}(1-\epsilon_i)(8/9)^i,
+ \qquad
+ 0\le C_q-C_{q,\epsilon}\le2\Lambda(1-\rho)<1/6.
+ \label{grow:pattern-maxima}
+\end{equation}
+Attainment throughout this argument is formal. A separately fixed
+suffix produces a subset of $\mathcal F_q$, so its maximum is at most
+$\Lambda x+C_q$; attainment for that particular suffix is not asserted.
+The nonempty trailing part in~\eqref{grow:slot-range} is essential
+to the boundary term in~\eqref{grow:maximum}.
+
+\subsection{The effective exclusion and its position before the cut}
+\label{grow:effective}
+
+\begin{theorem}[Uniform central-band exclusion]
+\label{grow:effective-exclusion}
+Retain the contract and~\eqref{grow:slot-range}. If $q\ge q_*(m)$,
+then $C_q<B_-$. Every word in $\mathcal F_q$ ends strictly below
+the central band. In particular, this excludes every word satisfying
+the complete source filter and every restriction to a compatible suffix.
+\end{theorem}
+\begin{proof}
+Using~\eqref{grow:maximum-loss} and~\eqref{grow:band-data}, the desired
+inequality $A-C_q>c+2W/3$ is equivalent to
+\begin{equation}
+ H_{\rm pre}-\frac23H>
+ \frac{62}{3}-\frac2\Gamma+
+                  \frac{56/3-20\rho}{\Gamma_p}.
+ \label{grow:strict-comparison}
+\end{equation}
+The right side is strictly less than $62/3-1+1/3=20$ by
+$\Gamma<2$, $\Gamma_p>56$, and $\rho>0$.
+Split the sum into its two disjoint intervals before applying
+Lemma~\ref{grow:finite-rotation}:
+\begin{equation}
+ \begin{aligned}
+ H_{\rm pre}-\frac23H
+ &=\frac13H_{\rm pre}-\frac23H_{\rm tail}\\
+ &\ge\frac23\bigl[(\alpha+2\beta)q-\beta(m-1)\bigr]-\frac35.
+ \end{aligned}
+ \label{grow:disjoint-estimate}
+\end{equation}
+Here $\alpha+2\beta=108477/50000$. The ceiling in
+\eqref{grow:qstar} ensures
+$(\alpha+2\beta)q-\beta(m-1)\ge309/10$, making the final lower
+bound at least $20$. The opposite side of
+\eqref{grow:strict-comparison} is strictly below $20$, so the
+endpoint exclusion remains strict even at equality in the ceiling
+condition.
+\end{proof}
+
+\begin{corollary}[Restriction on an actual critical survivor]
+\label{grow:actual-restriction}
+If the actual trajectory survives every original-target guard through
+odd index $n$, has total $s=U_n$, and ends in the declared central band,
+then its continuation after $P$ cannot complete $q_*(m)$ consecutive
+slots all in $\{(1,2),(2,1)\}$.
+\end{corollary}
+\begin{proof}
+Its actual remaining valuations would otherwise give a member of
+the excluded family. The domain condition for $q_*(m)$ follows from
+the next corollary and its proof.
+\end{proof}
+
+\begin{corollary}[The exclusion precedes the declared cut]
+\label{grow:declared-cut}
+For every integer $m\ge383$,
+\begin{equation}
+ 2q_*(m)\le\lfloor3m/4\rfloor.
+ \label{grow:cut-bound}
+\end{equation}
+Also $q_*(m)\le\lfloor(m-1)/2\rfloor$ for $m\ge330$.
+Every progression member $j\ge1$ satisfies both conclusions.
+\end{corollary}
+\begin{proof}
+Write $q_*(m)=\lceil A_0m+B_0\rceil$, where
+$A_0=36341/108477$ and $B_0=1508659/108477$. The sufficient bound
+$2(A_0m+B_0+1)\le3m/4-3/4$ holds for
+\[
+ m\ge\frac{2B_0+11/4}{3/4-2A_0}
+       =\frac{13262519}{34703}<383.
+\]
+Use $\lceil y\rceil<y+1$ and
+$\lfloor3m/4\rfloor\ge3m/4-3/4$ to obtain
+\eqref{grow:cut-bound}. The inequality
+$A_0m+B_0+1<(m-1)/2$ holds at $m=330$ and persists because
+$A_0<1/2$. Finally, $j\ge1$ implies $r\ge6$, and monotonicity
+gives $m\ge m(6)=3084$. This last numerical comparison does not
+assert the certified prefix at the unrelated parameter $r=6$.
+\end{proof}
+
+At the cut, the sharp loss after exposing an actual feasible prefix is
+nondecreasing as more positions are exposed. Thus for $j\ge1$, an
+actual prefix retaining $q_*(m)$ slots already exceeds the contract's
+required loss before $i_{\rm cut}$. The theorem places no deadline on
+an unconditional source rejection: its conclusion concerns a survivor
+with this critical total and endpoint band. Paths that leave the pair
+language earlier require another argument.
+\source{research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md}
+
+\subsection{The base case distinguishes integer and real exclusion}
+\label{grow:r4}
+
+At $r=4$, $m=330$ and $q_*=125$. The corresponding $250$ positions
+after $P$ exceed the cut's $247$. This is a genuine exception to
+\eqref{grow:cut-bound}, not to the endpoint theorem. The actual
+trajectory's established failure at odd index $216$, before the cut
+$263$, is a separate finite infeasibility certificate.
+
+The new endpoint calculation supplies a finer formal control. Let $Y_0$
+be the least eligible odd, nonmultiple-of-three integer in the band.
+Exact rational comparisons give
+\[
+ \begin{aligned}
+ 0.135890788357&\le C_{123}-B_-<0.135890788358,\\
+ -0.568199836433&\le C_{123}-(Y_0-\Lambda x)
+                       <-0.568199836432.
+ \end{aligned}
+\]
+Thus $123$ slots, occupying $246$ positions and fitting the cut, exclude
+every eligible integer endpoint although their maximum remains above
+the real lower edge. The whole real band is excluded at $124$ slots;
+the uniform formula conservatively gives $125$.
+
+For comparison, a formal $q=120$ all-$(2,1)$ word obtained by $350$
+unit coordinate decreases satisfies
+\[
+ 0.073176255596\le X-Y_0<0.073176255597.
+\]
+All its formal original-target guards hold. It matches exactly $55$
+source bits and fails the complete $640$-bit condition, checked both
+from its full numerator and from its inverted source representative.
+It is therefore a near-completion rather than an actual surviving word.
+These are exact finite controls on different claims; none proves a
+uniform result by extrapolation.
+\source{research_directions/occupation-and-switch-extensions-2026-12-08/long_switch_receipt.json}
+
+\subsection{The formal threshold is asymptotically one third}
+\label{grow:asymptotic}
+
+The effective formula~\eqref{grow:qstar} holds at every permitted
+length. The following asymptotic statement identifies the boundary of
+this formal endpoint method. It does not describe probabilities of
+actual survival, and it supplies no numerical cutoff for a prescribed
+error tolerance.
+
+\begin{lemma}[Uniform rotation averages]
+\label{grow:uniform-rotation}
+For $f(v)=2^{-\{v\}}$ and $\mu=\int_0^1 2^{-v}\,dv=1/(2\log2)$,
+\[
+ \sup_v\left|\frac1h\sum_{i=0}^{h-1}f(v+i\kappa)-\mu\right|
+ \longrightarrow0\qquad(h\longrightarrow\infty).
+\]
+Consequently,
+\begin{equation}
+ \sup_{v,\,0\le h\le m}
+ \left|\sum_{i=0}^{h-1}f(v+i\kappa)-\mu h\right|=o(m).
+ \label{grow:uniform-remainder}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For every nonzero integer $b$, a geometric sum gives
+\[
+ \sup_v\left|\frac1h\sum_{i=0}^{h-1}
+ e^{2\pi ib(v+i\kappa)}\right|
+ \le\frac{2}{h|1-e^{2\pi ib\kappa}|}\longrightarrow0.
+\]
+The denominator is nonzero because $\kappa$ is irrational. Linearity
+gives convergence for trigonometric polynomials. These uniformly
+approximate continuous periodic functions: convolution with the
+nonnegative Fej\'er kernels
+$K_M(v)=M^{-1}|\sum_{b=0}^{M-1}e^{2\pi ibv}|^2$ converges
+uniformly, since their integrals equal one, their mass outside any
+fixed neighborhood of zero tends to zero, and the function is uniformly
+continuous. Thus continuous periodic functions have uniform rotation
+averages equal to their integrals.
+
+To handle the jump of $f$, replace it on $[0,\delta]$ by the line
+from $1/2$ to $f(\delta)$, retaining it on $[\delta,1)$ and assigning
+the minorant value $1/2=f(1^-)$ at the identified endpoints. This
+defines a continuous periodic minorant. A majorant retains $f$ up to
+$1-\delta$ and then joins its value there to $1$. Their integrals
+differ from $\mu$ by at most $\delta/2$. Squeezing their uniform
+averages and letting $\delta$ decrease proves the first assertion.
+For~\eqref{grow:uniform-remainder}, separate the boundedly many short
+lengths from those for which the average error is below a prescribed
+tolerance; divide by $m$ and then let that tolerance tend to zero.
+\end{proof}
+
+\begin{theorem}[Both sides of the formal one-third threshold]
+\label{grow:one-third}
+Fix $\varepsilon>0$. For sufficiently large members of the certified
+progression, uniformly over integers $q$ in~\eqref{grow:slot-range}:
+\begin{enumerate}
+ \item If $q\ge(1/3+\varepsilon)m$, every endpoint of $\mathcal F_q$
+ lies below the central band.
+ \item If $q\le(1/3-\varepsilon)m$, there is a common eligible odd
+ integer $Y$ in the band such that every switch pattern has a formal
+ completion retaining the total and all barriers, with endpoint $X$
+ satisfying
+ \begin{equation}
+  0\le X-Y<\Gamma/6<1/3.
+  \label{grow:formal-near}
+ \end{equation}
+\end{enumerate}
+The second assertion makes no claim of exact equality or complete
+source compatibility. No conclusion in the transition region
+$q=m/3+o(m)$ is asserted.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{grow:uniform-rotation}, together with the boundedness of
+$\Gamma$, $\Lambda$, $a$, and $c$, gives uniformly in $q$
+\[
+ A=\frac{\Gamma\mu}{3}m+o(m),\qquad
+ B_-=\frac{\Gamma\mu}{9}m+o(m),\qquad
+ C_q=\frac{\Gamma\mu}{3}(m-2q)+o(m).
+\]
+Hence
+\begin{equation}
+ C_q-B_-=\frac{2\Gamma\mu}{9}(m-3q)+o(m).
+ \label{grow:asymptotic-margin}
+\end{equation}
+The negative linear margin proves the first assertion.
+
+For the second, take the least odd integer not divisible by three
+that is at least $\Lambda x+B_-$. Its distance from that lower edge
+is less than four, because the residues $1,5\pmod6$ have maximum
+spacing four. Since $W/3$ tends to infinity, this $Y$ lies in the
+band eventually. Also
+$\Lambda x>3^nz/2^s>\Gamma(N+1)>N$, so the original target is
+retained.
+
+Fix any pattern. Its maximum is within $1/6$ of $C_q$ by
+\eqref{grow:pattern-maxima}, and the positive linear margin in
+\eqref{grow:asymptotic-margin} places it above $Y$. For a minimum,
+take all remaining valuations except the last equal to one, and let
+the last absorb the remaining total. This preserves positivity and
+every barrier. Its offset is at most
+\[
+ 7\Lambda(1-\rho)
+ +\Lambda\rho\bigl(1-(2/3)^\ell\bigr)<7\Lambda<1<B_-.
+\]
+Thus the maximum and minimum bracket the same $Y$ for every pattern.
+
+Starting at that pattern's upper profile, lower the free cumulative
+coordinates in increasing index order, one unit at a time. Earlier
+coordinates are already minimal and later ones remain larger, so
+positive increments, all barriers, the slots, and $S_n=U_n$ are
+preserved. A unit decrease at index $i$ reduces the endpoint by
+\[
+ 3^{n-1-i}2^{S_i-1-s}\le\frac\Gamma6f_i<\Gamma/6.
+\]
+Stop at equality with $Y$ or immediately before crossing it from
+above. This proves~\eqref{grow:formal-near} without imposing
+\eqref{grow:source-filter}.
+\end{proof}
+
+If a near-completion also satisfied the full source filter, its endpoint
+would be an odd integer and~\eqref{grow:formal-near} would force $X=Y$.
+The construction does not supply that premise. Its significance is
+precise: below one third by a fixed margin, maximizing and interpolating
+formal endpoints alone cannot exclude the band. This identifies where
+additional source information or a narrower family could matter.
+\source{research_directions/occupation-and-switch-extensions-2026-12-08/LONG_SWITCH_EXCLUSION.md}
+
+\subsection{Source arithmetic restricts descriptions, not all switches}
+\label{grow:source-structure}
+
+The fixed-pattern theorem explains why a uniformly forbidden finite
+initial pattern cannot supply the growing exclusion. Let $x_j$ be the
+certified prefix endpoint and put $h(j)=(x_j+5)/2$. The source map
+extends to a bijective dyadic isometry:
+\[
+ \vTwo(h(j)-h(k))=\vTwo(j-k)\qquad(j\ne k).
+\]
+A slot of type $\epsilon\in\{0,1\}$ acts by
+$h\mapsto(9h+\epsilon)/8$. Thus a fixed length-$Q$ pattern specifies
+one parameter class modulo $8^Q$ through
+\[
+ h\equiv-9^{-Q}\sum_{i=0}^{Q-1}
+             \epsilon_i9^{Q-1-i}8^i\pmod{8^Q}.
+\]
+The $2^Q$ patterns give disjoint classes with union density $4^{-Q}$
+relative to the progression. Each fixed pattern occurs at infinitely
+many ordinary parameters, retaining the original-target guards during
+the slots. The quantifier is fixed $Q$: this does not determine what
+happens when $Q$ grows with the same parameter's $L$, or fix an outside
+word and terminal endpoint.
+\source{research_directions/source-contract-tests-2026-12-08/FINITE_DECODER_OBSTRUCTION.md}
+
+The established late repetition theorem nevertheless constrains a long
+actual pattern with few constant runs. This uses the prescribed source
+and charges its whole preceding prefix.
+
+\begin{proposition}[Source-dependent constant-run cost]
+\label{grow:run-complexity}
+Suppose an actual continuation after $P$ contains $Q\ge1$ slots, in
+$R\ge1$ maximal constant-switch runs. With natural logarithms and
+$M_r(Q)=2\cdot10^{16}(r+1+\log(53+3Q))$,
+\begin{equation}
+ 55+3Q<55M_r(Q)^R.
+ \label{grow:run-bound}
+\end{equation}
+If also $Q\le2L$, then, with $D_r=6\cdot10^{16}(r+1)$,
+\[
+ 55+3Q<55D_r^R,
+ \qquad
+ r\ge50(R+1)^2\ \Longrightarrow\ Q<3^{r-1}.
+\]
+In particular, $3^{r-1}\le Q\le2L$ requires
+$R>\sqrt{r/50}-1$.
+\end{proposition}
+\begin{proof}
+The shortcut words of the two slots are $110$ and $101$, with affine
+maps $(9y+5)/8$ and $(9y+7)/8$. Their coefficient difference is
+$9-8=1$, and the relevant shifted states $y+5,y+7$ are positive.
+Thus the late repetition theorem~\eqref{gap:late-bound} has no
+fixed-point exception here. If $u_a=52+3q_a$ is tail time after the
+first $a$ runs, that theorem gives
+\[
+ u_a+6<2\cdot10^{16}(u_{a-1}+3)
+       (r+1+\log(u_{a-1}+1))
+       \le M_r(Q)(u_{a-1}+3).
+\]
+Dropping three and iterating proves~\eqref{grow:run-bound} from
+$u_0+3=55$. For $Q\le2L$, use
+$53+3Q<7L<7\cdot3^{r+1}$, $\log7<2$, and $\log3<4/3$ to
+obtain $M_r(Q)<D_r$.
+
+For the effective consequence put $v=R+1$ and $r_0=50v^2$.
+The integer comparisons $6\cdot10^{16}<3^{36}$, $51<3^4$,
+$55<3^4$, and $v\le3^{v-1}$ give
+$55D_{r_0}^R<3^{4+(v-1)(2v+38)}<3^{r_0}$; the last exponent
+gap equals $48(v-1)^2+60(v-1)+46>0$. The inequality persists for
+larger $r$, because the one-step growth factor of $D_r^R$ is
+$(1+1/(r+1))^R<e<3$. Hence $55+3Q<3^r$, proving the claim.
+\end{proof}
+
+This is a specialization of a prior arithmetic estimate, with the
+initial $52$ tail steps retained. Growing run count can satisfy it.
+The bound alone does not reject arbitrary long switch patterns; the
+endpoint theorem supplies their critical-central-band exclusion at
+$q_*(m)$ without a run restriction.
+\source{research_directions/occupation-and-switch-extensions-2026-12-08/GROWING_SWITCH_COMPLEXITY.md}
+
+\subsection{Necessary occupation and signed returns for a survivor}
+\label{grow:occupation}
+
+Other paths may leave the pair language early. The aggregate-loss
+calibration gives a second way to constrain such a survivor, while
+retaining the same source and band. On a feasible actual prefix through
+$i_{\rm cut}$ define the nonnegative slack
+$\delta_i=U_i-S_i$. Its sharp upper loss after $P$ is
+\[
+ \mathcal L_{p,i_{\rm cut}}
+ =\frac\Gamma3\sum_{i=p+1}^{i_{\rm cut}}f_i(1-2^{-\delta_i}).
+\]
+An actual critical-total endpoint in the band necessarily has
+$\mathcal L_{p,i_{\rm cut}}\le c+2W/3$. The rotation calibration
+then forces the number $E$ of exposed checkpoints with $\delta_i\le3$
+to satisfy
+\begin{equation}
+ E\ge\frac{180677}{9000000}m-\frac{66073559}{3000000}.
+ \label{grow:necessary-occupation}
+\end{equation}
+Every selected coefficient is in $(1,16)$, and every selected actual
+state lies in $[N,17N)$. These are counts of visits; distinctness is
+not assumed. The strict loss test succeeds if there are fewer such
+visits, but a uniform upper bound for this prescribed source remains
+unproved.
+\source{research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md}
+
+\begin{proposition}[Short returns and changes of coefficient sign]
+\label{grow:return-switches}
+Between consecutive selected visits let $d$ be the odd-step gap, $w$
+its division total, and $\rho=3^d/2^w$ its coefficient multiplier.
+Call a return short when $d\le52$, and set
+\[
+ g_*(m)=\max\left(0,\left\lceil
+ \frac{2825881}{477000000}m-\frac{69073559}{3000000}
+ \right\rceil\right).
+\]
+For a survivor satisfying~\eqref{grow:necessary-occupation}, at least
+$g_*(m)$ returns are short. If $P_+$ and $P_-$ count expanding and
+contracting returns in the full consecutive-visit sequence, and $V$
+counts changes between these signs, then
+\begin{equation}
+ P_+,P_-\ge\max\left(0,\left\lceil
+                  \frac{g_*(m)-244}{245}\right\rceil\right),
+ \qquad
+ V\ge\max\left(0,\left\lceil\frac{g_*(m)}{243}\right\rceil-1\right).
+ \label{grow:sign-counts}
+\end{equation}
+The signs concern multiplicative coefficients, not changes of the
+actual integer states.
+\end{proposition}
+\begin{proof}
+Write $D=\lfloor3m/4\rfloor$. The selected visits span at most
+$D-1$ positions; each nonshort gap consumes at least $53$. Therefore
+their short count $G$ obeys
+\[
+ G\ge\max\{0,E-1-\lfloor(D-1)/53\rfloor\}\ge g_*(m).
+\]
+Both endpoint coefficients lie in $(1,16)$, so every return satisfies
+$\log_2\rho=d\kappa-w\in(-4,4)\setminus\{0\}$.
+For $K_d=\lfloor d\kappa\rfloor$, the $52$ exact integer comparisons
+\[
+ 2^{61K_d+1}<3^{61d}<2^{61(K_d+1)-1}
+ \qquad(1\le d\le52)
+\]
+show that each short return has $|\log_2\rho|>1/61$.
+The total logarithmic change telescopes and has absolute value less
+than four. At least $G-P_-$ short returns expand, whereas each
+contraction has magnitude less than four. Thus
+$4\ge(G-P_-)/61-4P_-$, yielding the stated lower bound for $P_-$;
+reverse signs for $P_+$. In one consecutive run of the same sign,
+the total magnitude is less than four. Each short member contributes
+more than $1/61$, so such a run contains at most $243$ short returns.
+At least $\lceil G/243\rceil$ sign runs are needed. This proves the
+bound on $V$, with empty sequences covered by the displayed maxima.
+\end{proof}
+
+The short returns form a fixed finite word dictionary. In fact
+\[
+ \max(d,\lfloor d\kappa\rfloor-3)\le w
+            \le\lfloor d\kappa\rfloor+4,
+\]
+so $d\le52$ implies $w\le86$ and fewer than $2^{86}$ possible
+positive compositions. Their affine numerators are below $2^{117}$.
+Their centers $B/(3^d-2^w)$ are at least one for expanding returns
+and negative for contracting returns. These finite rational data do
+not provide fixed-prime smoothness of shifted actual states, as
+required by Theorem~\ref{phaseunits:finite}.
+The negative centers also fall outside its positive-center convention.
+
+A complete-word source test retains a large preceding precision cost.
+For a selected index $i$, let $T_i=S_i-51$. Specifying the entire word
+from $x$ through that checkpoint and a return of total $w$ determines
+one class of $j$ modulo $2^{T_i+w}$, with
+$T_i\ge(L-65)/2$. Equivalently it determines one class of $r$ modulo
+$2^{S_i+w+3}$. This is the cost of that direct cylinder test, not a
+lower bound on every possible symbolic proof. A source-dependent upper
+bound contradicting the occupation, short-return, or sign-change
+counts would exclude the band; none is supplied by dictionary
+finiteness alone.
+\source{research_directions/occupation-and-switch-extensions-2026-12-08/RETURN_DICTIONARY_AND_SIGN_CHANGES.md}
+
+\subsection{Why a generic occupation shortcut is insufficient}
+\label{grow:generic-obstruction}
+
+The next result isolates the source dependence needed by an occupation
+argument. Its comparison target remains $N$, but its starting source
+is deliberately allowed to vary.
+
+\begin{proposition}[Actual near-target paths escaping a fixed dictionary]
+\label{grow:occupation-obstruction}
+Fix a nonempty finite set $\mathcal D$ of reduced centers $u/d\ge1$
+with positive odd $u,d$, and a finite prime set $\mathcal P$ containing
+two. Put
+\[
+ M=|\mathcal D|,\quad v=|\mathcal P|,\quad
+ U=\max_{u/d\in\mathcal D}u,\quad
+ c_{\mathcal D}=\lceil\log_2(6U)\rceil+1,
+\]
+\[
+ B=\lceil\log_2M\rceil+v+1,\qquad
+ L_0=\max\{c_{\mathcal D},64(v+1)^2,8B\}.
+\]
+For every integer $L\ge L_0$, at least $2^{L/2}-2^{L/4}$ sources
+in $[2^L,2^{L+1})$ have $h=\lfloor L/4\rfloor$ actual odd
+transitions such that all intermediate shortcut states exceed
+$N=2^L-1$, all $h+1$ odd checkpoints are distinct and in $[N,5N)$,
+and every shifted integer $dy_i+u$ has a prime divisor outside
+$\mathcal P$ for every center $u/d\in\mathcal D$.
+\end{proposition}
+\begin{proof}
+Take the mechanical word $S_i=\lfloor i\kappa\rfloor$,
+$a_i=S_i-S_{i-1}\in\{1,2\}$. Its full odd-source filter selects
+one odd class modulo $2^{S_h+1}$. The stated source interval contains
+exactly $Q=2^{L-S_h-1}\ge2^{L/2}$ members of that class. Their actual
+checkpoints have the affine form
+$y_i=\gamma_i x+F_i$, with $\gamma_0=1$, $1<\gamma_i<2$ for
+$i>0$, $F_0=0$, and $0<F_i<2i/3$. Hence $N<y_i<5N$;
+every intervening shortcut block also stays above $N$.
+
+For a fixed checkpoint and center, the shift is a strictly increasing
+function of $x$, bounded by $6U2^L$. There are at most
+$(L+c_{\mathcal D})^v$ integers of that height whose primes all lie
+in $\mathcal P$. Consequently at most
+$M(h+1)(L+c_{\mathcal D})^v$ sources have any covered checkpoint.
+The stated cutoff makes this number at most $2^{L/4}$: its base-two
+logarithm is at most $B+(v+1)\log_2L\le L/8+L/8$.
+Here $L\ge64(v+1)^2$ permits $\log_2L\le\sqrt L$.
+
+Finally, the coefficients $\gamma_i$ are distinct and their pairwise
+separation is at least $2^{-S_h}$. Equality of two checkpoints would
+force $x<(2h/3)2^{S_h}$. But $Q>h+1$ implies
+$2^{L-S_h}>2(h+1)>2h/3$, contradicting $x\ge2^L$.
+The remaining sources therefore have every asserted property.
+\end{proof}
+
+The construction is valid also at the numerical targets
+$L=2\cdot3^r+1$, but its sources are not the prescribed $z_r$.
+It supplies no canonical trajectory from $N$ to the substitute source,
+no certified prefix $P$, no survival through the full later cut, and
+no critical total or terminal-band assertion. It therefore obstructs
+an argument using only actualness, distinctness, bounded height, and
+escape from a fixed dictionary. It does not refute the prescribed-source
+occupation objective.
+\source{research_directions/occupation-and-switch-extensions-2026-12-08/GENERIC_OCCUPATION_OBSTRUCTION.md}
+
+\subsection{What the exclusion changes in the proof program}
+\label{grow:coverage}
+
+The new theorem resolves the long initial-pair case of the declared
+contract by deterministic endpoint optimization. No estimate of the
+later source bits is needed for that family: its attained formal
+maximum already excludes every source-compatible completion. The next
+family extension must handle words that leave this language earlier,
+or prove an exhaustive cover by further classes with controlled maxima.
+Where a formal class still admits the band, the exact source filter,
+run complexity, and necessary signed returns provide different
+constraints that may distinguish actual continuations.
+
+These conclusions retain their separate quantifiers. Every fixed
+pattern can occur somewhere in the progression; actual long patterns
+need growing run complexity; sufficiently long initial-pair families
+cannot realize a critical central-band survivor; and such a survivor
+in any family would require many short signed returns. None asserts
+that every actual path belongs to a class already excluded. Other
+bands, lower totals, and other residual parameters also remain outside
+the current theorem. The established crossing-to-descent implication
+in Theorem~\ref{approx:crossing} is unchanged, and a uniform crossing
+inside its safe budget remains the broader objective.
+
+The frozen long-switch verifier records $9{,}461$ exact assertions:
+$48$ slot families, $176$ fixed-pattern classes, $6{,}614$ enumerated
+compositions with $4{,}522$ feasible, and $828$ interpolation steps.
+These finite controls test the sharp formulas, rounding, and base
+examples; the uniform exclusion and asymptotic threshold follow from
+the proofs above. The companion notes have separate exact checks and
+independent internal assistant reviews. This report integration does
+not constitute external peer review or a new replay of historical Lean
+proofs. Complete proofs, receipts, and review qualifications remain
+available in the frozen source component.
+\source{research_directions/occupation-and-switch-extensions-2026-12-08/REVIEW.md}
+\source{research_directions/occupation-and-switch-extensions-2026-12-08/validation.json}

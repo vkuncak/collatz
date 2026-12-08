@@ -1,609 +1,236 @@
 {
-  "schema_version": 16,
+  "schema_version": 17,
   "status": "passed",
-  "validated_at_utc": "2026-12-08T10:12:51.877935+00:00",
+  "validated_at_utc": "2026-12-08T13:27:34.428461+00:00",
+  "validated_at_client": "2026-12-08T14:27:34.428639+01:00",
   "client_review_date": "2026-12-08",
-  "branch_base": "889c305c6e374eb08fbaaa14d634e47f39a1301b",
-  "manuscript_baseline": "889c305c6e374eb08fbaaa14d634e47f39a1301b",
-  "research_snapshot": "0ede7e569eb9c770328d489a591763283997d1a2",
-  "revision_scope": "Integrates the four requested classical papers, real/complex extensions and numerical explorer, recovery provenance, and an assessment recorded before comparison with the designated plan. Revises priorities and explicit next-theorem contracts while preserving historical mathematical statements.",
+  "branch": "docs/growing-switch-report-2026-12-08",
+  "branch_base": "3be67b526d7585745683fc6c6f6632c955a8fec7",
+  "manuscript_baseline": "bc8728fa9da6aaa1f3cf5c06b529cbb06332566f",
+  "research_snapshot": "bc8728fa9da6aaa1f3cf5c06b529cbb06332566f",
+  "branch_base_tree_identical_to_manuscript_baseline": true,
+  "revision_scope": "Realigns the report around the uniform all-completions growing initial-pair exclusion, with a new opening technical part, sharp formal one-third threshold, scoped supporting results, and revised remaining-coverage strategy. Integrates existing frozen proofs; no new research result or historical suite replay is claimed.",
   "previous_validation_record": {
-    "report_commit": "889c305c6e374eb08fbaaa14d634e47f39a1301b",
-    "archived_path": "research_report/history/report_validation-2026-12-07.json",
-    "sha256": "6141a2ecd245ceab329a6e52001b50c10fdbf37244deebbb83c13c01267b1f10",
-    "previous_pdf_pages": 305,
-    "previous_pdf_sha256": "02dc65885b11466ec18a8e46771af01d3be00ef41188c16e2be6e5d7b6f604db",
-    "historical_research_and_Lean_suites_replayed_this_revision": false
+    "report_commit": "bc8728fa9da6aaa1f3cf5c06b529cbb06332566f",
+    "archived_path": "research_report/history/report_validation-2026-12-08-reassessment.json",
+    "sha256": "a7b3fd05f853d665df8838cbc4995a0d78e861a0edb9035434015adfb4286d8f",
+    "previous_pdf_pages": 321,
+    "previous_pdf_sha256": "da7a270b4d02eada62d45f517a982c1e77ee6931f6a78ba73f298c6051117605",
+    "archived_readme_sha256": "a01e0f895b78a136c6dd67254e1c9c9aaa4cf77fafb222b1673ee7b2bbb732db",
+    "archived_manifest_sha256": "b9e3841ad51e0b4a11c59dc7fb868d11c05f882470933436abaa319676a48d08",
+    "archived_records_byte_identical_to_baseline": true
   },
   "build": {
-    "command": "TECTONIC_CACHE_DIR=\"$PWD/build/tectonic-cache\" tectonic --only-cached -Z search-path=/usr/share/texmf/fonts/type1/public/lm -Z search-path=/usr/share/texmf/fonts/enc/dvips/lm -Z search-path=/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols -Z search-path=/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/euler --keep-logs --keep-intermediates --outdir build main.tex",
+    "command": [
+      "tectonic",
+      "--only-cached",
+      "-Z",
+      "search-path=/usr/share/texmf/fonts/type1/public/lm",
+      "-Z",
+      "search-path=/usr/share/texmf/fonts/enc/dvips/lm",
+      "-Z",
+      "search-path=/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols",
+      "-Z",
+      "search-path=/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/euler",
+      "--keep-logs",
+      "--keep-intermediates",
+      "--outdir",
+      "build",
+      "main.tex"
+    ],
     "working_directory": "research_report",
     "compiler": "Tectonic 0.17.0",
-    "copy_step": "Copy build/main.pdf to collatz_ordinal_report.pdf after successful compilation.",
-    "pages": 321,
-    "pdf_bytes": 2624887,
-    "pdf_sha256": "da7a270b4d02eada62d45f517a982c1e77ee6931f6a78ba73f298c6051117605",
+    "environment": {
+      "TECTONIC_CACHE_DIR": "Absolute path of research_report/build/tectonic-cache at invocation"
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 15.116,
+    "completed_at": "2026-12-08T14:21:13.300116+01:00",
+    "final_build_uses_only_cached_resources": true,
     "pdf": "collatz_ordinal_report.pdf",
+    "pages": 337,
+    "pdf_bytes": 2708492,
+    "pdf_sha256": "def0ee8f34e0d6f1dc7b18a0790d6babf7243063c32e20130a1abc3192724792",
     "log_warnings": [],
     "logs": {
       "main.log": {
-        "sha256": "7130a3f8cd55f93ca57454fa036a0b8ec42d4da0f7968565832dc39a33e36cf5",
-        "warnings": []
+        "sha256": "a55ccd8409b0d63cc2d9276e9e0f9392856a16352f2fec1d3d7a4e7278aee158"
       },
       "main.blg": {
-        "sha256": "f7f776f61e365e48ef4e36e855330a84656940380f2bed652c3c9060f7936d1a",
-        "warnings": []
+        "sha256": "f7f776f61e365e48ef4e36e855330a84656940380f2bed652c3c9060f7936d1a"
       }
     },
     "section_and_theorem_locations": {
-      "part:foundations": {
+      "intro:section": {
+        "number": "1",
+        "page": 8
+      },
+      "part:current-exclusion": {
         "number": "I",
-        "page": "12"
+        "page": 13
       },
-      "bgdyadic:section": {
+      "grow:section": {
         "number": "2",
-        "page": "12"
+        "page": 13
       },
-      "parity:section": {
-        "number": "14",
-        "page": "80"
+      "grow:sharp-maximum": {
+        "number": "2.2",
+        "page": 16
       },
-      "parity:checkpoint": {
-        "number": "14.2",
-        "page": "81"
+      "grow:effective-exclusion": {
+        "number": "2.3",
+        "page": 16
       },
-      "classical:section": {
-        "number": "32",
-        "page": "182"
+      "grow:declared-cut": {
+        "number": "2.5",
+        "page": 17
       },
-      "classical:clocks": {
-        "number": "32.1",
-        "page": "182"
+      "grow:one-third": {
+        "number": "2.7",
+        "page": 18
       },
-      "classical:cycles": {
-        "number": "32.2",
-        "page": "183"
+      "grow:run-complexity": {
+        "number": "2.8",
+        "page": 20
       },
-      "classical:source-cylinder": {
-        "number": "32.1",
-        "page": "184"
+      "grow:return-switches": {
+        "number": "2.9",
+        "page": 21
       },
-      "classical:periodic-source": {
-        "number": "32.1",
-        "page": "184"
+      "grow:occupation-obstruction": {
+        "number": "2.10",
+        "page": 22
       },
-      "classical:distance": {
-        "number": "32.2",
-        "page": "184"
+      "grow:coverage": {
+        "number": "2.10",
+        "page": 23
       },
-      "classical:residual-congruence": {
-        "number": "32.3",
-        "page": "184"
-      },
-      "classical:completions": {
-        "number": "32.3",
-        "page": "184"
-      },
-      "classical:terminal-bit": {
-        "number": "32.4",
-        "page": "184"
-      },
-      "classical:tail-completion": {
-        "number": "32.5",
-        "page": "185"
-      },
-      "classical:least-representative": {
-        "number": "32.4",
-        "page": "185"
-      },
-      "classical:least-source": {
-        "number": "32.2",
-        "page": "185"
-      },
-      "classical:counting": {
-        "number": "32.5",
-        "page": "186"
-      },
-      "classical:occupancy": {
-        "number": "32.6",
-        "page": "186"
-      },
-      "holo:section": {
-        "number": "33",
-        "page": "187"
-      },
-      "holo:cosine": {
-        "number": "33.1",
-        "page": "187"
-      },
-      "holo:F": {
-        "number": "33.1",
-        "page": "187"
-      },
-      "holo:multiplier": {
-        "number": "33.2",
-        "page": "187"
-      },
-      "holo:examples": {
-        "number": "33.2",
-        "page": "188"
-      },
-      "holo:nonreal-zero": {
-        "number": "33.1",
-        "page": "188"
-      },
-      "holo:modified": {
-        "number": "33.3",
-        "page": "188"
-      },
-      "holo:G": {
-        "number": "33.3",
-        "page": "188"
-      },
-      "holo:nonuniqueness": {
-        "number": "33.4",
-        "page": "189"
-      },
-      "holo:explorer": {
-        "number": "33.5",
-        "page": "189"
-      },
-      "holo:portraits": {
-        "number": "2",
-        "page": "190"
+      "part:foundations": {
+        "number": "II",
+        "page": 24
       },
       "limits:section": {
-        "number": "34",
-        "page": "191"
+        "number": "35",
+        "page": 203
+      },
+      "limits:subsequent-plan": {
+        "number": "35.10",
+        "page": 212
       },
       "limits:source-selection-next": {
-        "number": "34.11",
-        "page": "202"
-      },
-      "limits:specialized-source-cost": {
-        "number": "34.9",
-        "page": "202"
+        "number": "35.11",
+        "page": 215
       },
       "reassess:section": {
-        "number": "35",
-        "page": "203"
-      },
-      "reassess:method": {
-        "number": "35.1",
-        "page": "203"
-      },
-      "reassess:inventory": {
-        "number": "35.2",
-        "page": "204"
-      },
-      "reassess:crossing": {
-        "number": "35.3",
-        "page": "204"
-      },
-      "reassess:safe-budget": {
-        "number": "35.1",
-        "page": "204"
-      },
-      "reassess:ranking": {
-        "number": "35.4",
-        "page": "205"
-      },
-      "reassess:comparison": {
-        "number": "35.5",
-        "page": "206"
+        "number": "36",
+        "page": 217
       },
       "reassess:contract": {
-        "number": "35.6",
-        "page": "207"
-      },
-      "reassess:loss-contract": {
-        "number": "35.2",
-        "page": "207"
-      },
-      "reassess:decoder": {
-        "number": "35.7",
-        "page": "208"
-      },
-      "reassess:three-bit": {
-        "number": "35.1",
-        "page": "208"
-      },
-      "reassess:decoder-recurrence": {
-        "number": "35.3",
-        "page": "208"
+        "number": "36.6",
+        "page": 221
       },
       "reassess:status": {
-        "number": "35.8",
-        "page": "209"
+        "number": "36.8",
+        "page": 224
+      },
+      "classical:section": {
+        "number": "33",
+        "page": 194
+      },
+      "holo:section": {
+        "number": "34",
+        "page": 199
+      },
+      "appendices": {
+        "page": 226
       }
     },
     "environment_workarounds": [
-      "The standard build initially stalled downloading font files; it was interrupted.",
-      "The installed pdfLaTeX fallback lacked its format file and was not used for the deliverable.",
-      "The successful Tectonic build used its populated cache plus installed Latin Modern and AMS font/encoding files, with networking disabled."
+      "Populated a workspace Tectonic cache; the final build used no network resources.",
+      "Used installed Latin Modern and AMS font search paths."
     ],
-    "cover_layout_correction": "Shortened the abstract to keep it and the reproducibility note on the cover; final body text matches the preceding render after the one-page pagination shift."
+    "cover_layout_correction": "Shortened the abstract so the title, abstract, threshold formula, and reproducibility note fit on the cover; contents start on page two."
   },
   "references": {
-    "current_labels": 953,
-    "explicit_label_references": 966,
+    "compiled_tex_files": 100,
+    "labels": 1000,
+    "references": 1029,
+    "duplicate_labels": [],
+    "unresolved_references": [],
     "bibliography_entries": 63,
     "cited_bibliography_entries": 63,
-    "duplicate_labels": [],
-    "unresolved_label_references": [],
-    "unresolved_bibliography_keys": [],
-    "uncited_bibliography_keys": [],
-    "audit_method": {
-      "bibliography": "Top-level BibTeX entry headers and balanced outer delimiters; comment/preamble/string entries excluded from keys. Duplicate keys, retention, and cited-key presence in declared bibliography files checked. This does not validate field semantics, bibliographic facts, style behavior, or a full BibTeX/TeX build.",
-      "citations": "Direct citation commands parsed with stars and balanced optional notes, then comma-separated literal keys. Supported set is recorded below; unsupported cite-like commands and dynamic keys are flagged. A custom wrapper whose name does not contain cite is not expanded.",
-      "excluded": "No compilation, research experiments, Lean replay, or theorem proof validation.",
-      "labels": "Literal label keys outside TeX comments/verbatim; uniqueness checked across all report .tex files; old labels also required to remain reachable from main.tex.",
-      "manifest": "Every baseline sources_sha256 entry compared with the current manifest value, baseline git blob SHA-256, and current worktree file SHA-256.",
-      "read_only": "No report, repository, or component file is written; only the explicitly designated external JSON receipt is written.",
-      "references": "Direct supported ref/eqref/cleveref/range/hyperref commands with literal targets; balanced optional arguments and stars accepted. Unsupported ref-like commands are flagged. No arbitrary TeX macro expansion or conditional execution.",
-      "report_scope": "Git-tracked plus nonignored untracked .tex and .bib files below research_report, excluding ignored build caches; active literal input graph rooted at main.tex also checked.",
-      "snapshot_limit": "Worktree reads are not atomic with concurrent edits. Rerun after final edits; observed report input hashes are included.",
-      "statement_preservation": "Literal UTF-8 bytes from begin{environment} through matching end{environment}, including whitespace/comments; matched by first in-block label. Core environments: theorem, lemma, proposition, corollary, definition, remark. Labeled example blocks checked separately. Proof blocks outside these environments are not covered by this statement check.",
-      "supported_citation_commands": [
-        "Citealp",
-        "Citealt",
-        "Citeauthor",
-        "Citep",
-        "Citet",
-        "cite",
-        "citealp",
-        "citealt",
-        "citeauthor",
-        "citenum",
-        "citep",
-        "citepalias",
-        "citet",
-        "citetalias",
-        "citeyear",
-        "citeyearpar",
-        "defcitealias",
-        "nocite",
-        "shortcites"
-      ]
-    },
-    "audit_helper_sha256": "d1a37b33232d9db0dc0dcc4f4e4dbfdc6455904211f58383cda4b1b678101995"
+    "uncited_bibliography_keys": []
   },
   "source_integrity": {
-    "command": "python research_report/check_sources.py",
-    "source_hashes_verified": 694,
-    "earlier_listed_source_hashes_preserved": 664,
+    "command": [
+      "python",
+      "research_report/check_sources.py"
+    ],
+    "exit_code": 0,
+    "stdout": "Research snapshot: bc8728fa9da6aaa1f3cf5c06b529cbb06332566f\nVerified 724 source hashes, including 280 cited paths.\nVerified 188 recorded formal artifact hashes in 11 receipts.\nRecorded audited Lean declarations: 464.\nIntegrity check only; no new Python research-test or Lean replay claim.\n",
+    "source_hashes_verified": 724,
+    "earlier_listed_source_hashes_preserved": 694,
     "new_source_hashes": 30,
-    "snapshot_hashes_verified": 694,
-    "cited_source_paths": 270,
-    "compiled_repository_source_links_pinned": 385,
-    "compiled_unique_source_links_pinned": 270,
+    "snapshot_hashes_verified": 724,
+    "cited_source_paths": 280,
     "each_source_compared_with_git_snapshot": true,
-    "snapshot_check_method": "git cat-file --batch; SHA-256 of each committed blob compared with current source manifest",
-    "formal_artifact_hashes_verified": 188,
-    "formal_receipts_verified": 11,
-    "recorded_Lean_declarations": 464,
-    "integrity_only_no_research_or_Lean_replay": true
+    "snapshot_check_method": "git cat-file --batch; each committed blob SHA-256 compared with both manifest and current file.",
+    "historical_root_document_bindings": "Earlier component receipts retain their own historical root README and CONTINUATION hashes; these are not reinterpreted as hashes of this report revision."
   },
   "proof_preservation": {
     "all_earlier_frozen_research_artifacts_unchanged": true,
-    "earlier_result_labels_preserved": 915,
-    "earlier_labeled_statement_blocks": 257,
-    "earlier_labeled_statement_blocks_unchanged": 257,
-    "earlier_labeled_examples_unchanged": 6,
-    "earlier_proof_environments_unchanged": 249,
-    "current_labeled_statement_blocks": 261,
-    "current_labeled_examples": 6,
-    "missing_old_labels": [],
+    "all_research_components_unchanged": true,
+    "earlier_result_labels_preserved": 953,
+    "earlier_statement_blocks_unchanged": 274,
+    "earlier_proof_environments_unchanged": 253,
     "changed_old_statements": [],
-    "changed_old_proof_files": [],
-    "statement_and_label_details": {
-      "missing_old_bibliography_keys": [],
-      "missing_old_labels": [],
-      "new_bibliography_keys": [
-        "bernstein1994noniterative",
-        "chamberland1996continuous",
-        "eremenko1989iteration",
-        "letherman1999holomorphic",
-        "schleicher2010entire"
-      ],
-      "new_labels": [
-        "classical:clocks",
-        "classical:completions",
-        "classical:counting",
-        "classical:cycles",
-        "classical:distance",
-        "classical:least-representative",
-        "classical:least-source",
-        "classical:occupancy",
-        "classical:periodic-source",
-        "classical:residual-congruence",
-        "classical:section",
-        "classical:source-cylinder",
-        "classical:tail-completion",
-        "classical:terminal-bit",
-        "holo:F",
-        "holo:G",
-        "holo:cosine",
-        "holo:examples",
-        "holo:explorer",
-        "holo:modified",
-        "holo:multiplier",
-        "holo:nonreal-zero",
-        "holo:nonuniqueness",
-        "holo:portraits",
-        "holo:section",
-        "reassess:comparison",
-        "reassess:contract",
-        "reassess:crossing",
-        "reassess:decoder",
-        "reassess:decoder-recurrence",
-        "reassess:inventory",
-        "reassess:loss-contract",
-        "reassess:method",
-        "reassess:ranking",
-        "reassess:safe-budget",
-        "reassess:section",
-        "reassess:status",
-        "reassess:three-bit"
-      ],
-      "old_bibliography_keys_preserved": 58,
-      "old_core_statement_blocks_literally_unchanged": 257,
-      "old_example_blocks_literally_unchanged": 6,
-      "old_labels_no_longer_reachable": [],
-      "old_labels_preserved": 915
-    },
-    "proof_environment_method": "Literal complete proof environments in all baseline section files; outside-environment prose not classified as proof by this check."
+    "changed_old_proofs": [],
+    "method": "Compare exact environment bodies from baseline and current TeX files, as per-file multisets, for theorem, lemma, proposition, corollary, definition, example, and proof. Includes unlabeled blocks; surrounding narrative and target notation may change. Preserve every baseline label."
   },
   "proof_review": {
-    "kind": "Internal assistant mathematical review; not external peer review or formal verification.",
-    "component": "research_directions/report-reassessment-2026-12-08",
-    "review_order": {
-      "date": "2026-12-08",
-      "baseline": "889c305c6e374eb08fbaaa14d634e47f39a1301b",
-      "baseline_pdf_pages": 305,
-      "compiled_section_files": [
-        "sections/actual_parity.tex",
-        "sections/actual_phases.tex",
-        "sections/affine_completions_background.tex",
-        "sections/approximation_audit.tex",
-        "sections/approximation_height_round.tex",
-        "sections/arithmetic_approximation.tex",
-        "sections/arithmetic_reductions.tex",
-        "sections/arithmetic_supplement.tex",
-        "sections/background_approximation.tex",
-        "sections/background_density.tex",
-        "sections/background_dyadic.tex",
-        "sections/background_reconstruction.tex",
-        "sections/background_termination.tex",
-        "sections/background_words.tex",
-        "sections/call_ranks.tex",
-        "sections/carry_lifting.tex",
-        "sections/carry_lifting_appendix.tex",
-        "sections/carry_precision_appendix.tex",
-        "sections/chronological_approximants.tex",
-        "sections/chronological_series.tex",
-        "sections/conditional_obstructions.tex",
-        "sections/conductor_corollary.tex",
-        "sections/deep_conductors.tex",
-        "sections/density.tex",
-        "sections/evidence.tex",
-        "sections/exact_source_descent.tex",
-        "sections/families_parsers.tex",
-        "sections/finite_phase_units.tex",
-        "sections/first_passage_offsets.tex",
-        "sections/forward_two_completions.tex",
-        "sections/guarded_descent.tex",
-        "sections/height_selection_and_debt.tex",
-        "sections/interior_cell_arithmetic.tex",
-        "sections/introduction.tex",
-        "sections/inverse_density.tex",
-        "sections/limits_next_steps.tex",
-        "sections/orbit_code_separation.tex",
-        "sections/orbit_codes.tex",
-        "sections/orbit_sparsity_appendix.tex",
-        "sections/orbit_sparsity_proof.tex",
-        "sections/ordinal_calibration.tex",
-        "sections/pade_specialization.tex",
-        "sections/pade_specialization_appendix.tex",
-        "sections/paired_bridges.tex",
-        "sections/paper173_algebra.tex",
-        "sections/paper173_application.tex",
-        "sections/paper173_compression_target.tex",
-        "sections/paper173_descent.tex",
-        "sections/paper173_effective_runs.tex",
-        "sections/paper173_geometry.tex",
-        "sections/paper173_interface.tex",
-        "sections/paper173_proof.tex",
-        "sections/paper173_sparse_runs.tex",
-        "sections/paper173_subspace.tex",
-        "sections/paper19_scope.tex",
-        "sections/parity_gap.tex",
-        "sections/positive_center_units.tex",
-        "sections/rational_constraints.tex",
-        "sections/rational_coverage.tex",
-        "sections/rational_rank_obstruction.tex",
-        "sections/rational_tails.tex",
-        "sections/real_exact_mean.tex",
-        "sections/real_lower_tails.tex",
-        "sections/real_offsets_moments.tex",
-        "sections/real_offsets_profile.tex",
-        "sections/real_support_carries.tex",
-        "sections/residual_bridge_problem.tex",
-        "sections/residual_carry_pruning.tex",
-        "sections/residual_extrema_appendix.tex",
-        "sections/residual_parameter_appendix.tex",
-        "sections/residual_slack_appendix.tex",
-        "sections/rewriting_barriers.tex",
-        "sections/rstation_review.tex",
-        "sections/search_evidence.tex",
-        "sections/selectors.tex",
-        "sections/separated_block_certificates.tex",
-        "sections/separated_block_moduli.tex",
-        "sections/shifted_state_units.tex",
-        "sections/smaller_obligations.tex",
-        "sections/source_arithmetic_appendix.tex",
-        "sections/source_cylinders.tex",
-        "sections/source_cylinders_core.tex",
-        "sections/source_equidistribution.tex",
-        "sections/source_equidistribution_proof.tex",
-        "sections/source_gap_appendix.tex",
-        "sections/source_height_gap.tex",
-        "sections/source_interval_windows.tex",
-        "sections/source_logarithmic_precision.tex",
-        "sections/source_selection_next.tex",
-        "sections/structured_families.tex",
-        "sections/structured_word_obstruction.tex",
-        "sections/subsequent_plan.tex",
-        "sections/tao_uniform_renewal.tex",
-        "sections/trajectory_bridges.tex",
-        "sections/tree_approximation.tex"
-      ],
-      "first_pass_coverage": {
-        "foundations": [
-          "sections/actual_phases.tex",
-          "sections/arithmetic_approximation.tex",
-          "sections/arithmetic_reductions.tex",
-          "sections/arithmetic_supplement.tex",
-          "sections/background_approximation.tex",
-          "sections/background_dyadic.tex",
-          "sections/background_reconstruction.tex",
-          "sections/background_termination.tex",
-          "sections/call_ranks.tex",
-          "sections/density.tex",
-          "sections/evidence.tex",
-          "sections/families_parsers.tex",
-          "sections/guarded_descent.tex",
-          "sections/introduction.tex",
-          "sections/inverse_density.tex",
-          "sections/ordinal_calibration.tex",
-          "sections/rational_coverage.tex",
-          "sections/rational_rank_obstruction.tex",
-          "sections/rewriting_barriers.tex",
-          "sections/search_evidence.tex",
-          "sections/selectors.tex",
-          "sections/smaller_obligations.tex",
-          "sections/structured_families.tex",
-          "sections/tree_approximation.tex"
-        ],
-        "source_arithmetic": [
-          "sections/actual_parity.tex",
-          "sections/background_density.tex",
-          "sections/carry_lifting.tex",
-          "sections/carry_lifting_appendix.tex",
-          "sections/carry_precision_appendix.tex",
-          "sections/conditional_obstructions.tex",
-          "sections/conductor_corollary.tex",
-          "sections/deep_conductors.tex",
-          "sections/exact_source_descent.tex",
-          "sections/first_passage_offsets.tex",
-          "sections/height_selection_and_debt.tex",
-          "sections/interior_cell_arithmetic.tex",
-          "sections/paired_bridges.tex",
-          "sections/parity_gap.tex",
-          "sections/rational_constraints.tex",
-          "sections/real_exact_mean.tex",
-          "sections/real_lower_tails.tex",
-          "sections/real_offsets_moments.tex",
-          "sections/real_offsets_profile.tex",
-          "sections/real_support_carries.tex",
-          "sections/residual_bridge_problem.tex",
-          "sections/residual_carry_pruning.tex",
-          "sections/residual_extrema_appendix.tex",
-          "sections/residual_parameter_appendix.tex",
-          "sections/residual_slack_appendix.tex",
-          "sections/separated_block_certificates.tex",
-          "sections/separated_block_moduli.tex",
-          "sections/source_arithmetic_appendix.tex",
-          "sections/source_cylinders.tex",
-          "sections/source_cylinders_core.tex",
-          "sections/source_equidistribution.tex",
-          "sections/source_equidistribution_proof.tex",
-          "sections/source_gap_appendix.tex",
-          "sections/source_height_gap.tex",
-          "sections/source_interval_windows.tex",
-          "sections/source_logarithmic_precision.tex",
-          "sections/tao_uniform_renewal.tex"
-        ],
-        "approximation": [
-          "sections/affine_completions_background.tex",
-          "sections/approximation_audit.tex",
-          "sections/approximation_height_round.tex",
-          "sections/background_words.tex",
-          "sections/chronological_approximants.tex",
-          "sections/chronological_series.tex",
-          "sections/finite_phase_units.tex",
-          "sections/forward_two_completions.tex",
-          "sections/orbit_code_separation.tex",
-          "sections/orbit_codes.tex",
-          "sections/orbit_sparsity_appendix.tex",
-          "sections/orbit_sparsity_proof.tex",
-          "sections/pade_specialization.tex",
-          "sections/pade_specialization_appendix.tex",
-          "sections/paper173_algebra.tex",
-          "sections/paper173_application.tex",
-          "sections/paper173_descent.tex",
-          "sections/paper173_effective_runs.tex",
-          "sections/paper173_geometry.tex",
-          "sections/paper173_interface.tex",
-          "sections/paper173_proof.tex",
-          "sections/paper173_sparse_runs.tex",
-          "sections/paper173_subspace.tex",
-          "sections/paper19_scope.tex",
-          "sections/positive_center_units.tex",
-          "sections/rational_tails.tex",
-          "sections/rstation_review.tex",
-          "sections/shifted_state_units.tex",
-          "sections/structured_word_obstruction.tex",
-          "sections/trajectory_bridges.tex"
-        ]
-      },
-      "designated_files_withheld_in_phase_one": [
-        "sections/limits_next_steps.tex",
-        "sections/subsequent_plan.tex",
-        "sections/source_selection_next.tex",
-        "sections/paper173_compression_target.tex"
-      ],
-      "all_designated_files_read_in_phase_two": true,
-      "first_pass_sha256": {
-        "initial-foundations.md": "578a755d2c4fb527045cf8ec67d357fdb7a7cb9838f078809c6f23036da9c25c",
-        "initial-source-arithmetic.md": "7875a1988c843877cf35b0aec565d39f4adab4d695e12b2a58d569bb7c329b1e",
-        "initial-approximation.md": "0e27056e73c40150ac32cbe6f01ed714e4b9c0967d8ecbaca0d1aab19795f5c3"
-      },
-      "first_pass_synthesis_sha256": "07182ab67dcb2cf4da8767ea5c433f840c0bbd7ce4085f42d3b4d60d0d471316",
-      "exposure_limits": "Fresh reviewers had no prior chat. Local recommendations in permitted mathematical sources were encountered and disclosed. Lead editor knew earlier plan. No claim of complete blinding or external peer review."
-    },
-    "first_pass_synthesis_sha256": "07182ab67dcb2cf4da8767ea5c433f840c0bbd7ce4085f42d3b4d60d0d471316",
-    "focused_review_files_sha256": {
-      "final-review-source-arithmetic.md": "34ef82d9bc51e9776288544316ebfe558630fd3b9b7e4901bd7e075ac3841cdc",
-      "final-review-foundations.md": "fc99749c43ff3ca19e2262c7518752b73947c8668c8ebeaa7f7da705b2936b42",
-      "final-review-approximation.md": "06a5332ee553274d36cd7fda287f9df03ec13f22858a8b6e0a5d50fbf0b3825e"
-    },
-    "exposure_limit": "The lead editor knew the prior plan; local recommendations occurred in permitted mathematical sources. Only the designated planning files were withheld from the fresh first passes."
+    "kind": "Independent internal assistant mathematical and editorial review; not external peer review or new formal verification.",
+    "analysis": "RESULT_WEIGHT_ANALYSIS.md",
+    "analysis_sha256": "0278fec723fc8c9311f79080d3968d4d2608d5d33df6316af39c0b6367c886ac",
+    "report_review": "REVIEW.md",
+    "dependency_review": "dependency_review.md",
+    "corrections_incorporated": [
+      "Retained nonnegativity maximum in the short-return count proof.",
+      "Made inherited band-feasibility conditions explicit in the opening contract.",
+      "Separated long-slot description hypotheses from critical-band survivor hypotheses in front matter.",
+      "Preserved completed suffix coverage within the proved family and identified only the remaining bands/totals/classes as open."
+    ],
+    "new_external_deep_theorem_imported": false,
+    "new_research_theorem_claimed_by_report_revision": false
   },
   "claim_scope": {
-    "new_elementary_propositions": 4,
-    "aggregate_loss_strict_lower_bound_proved": false,
+    "uniform_initial_pair_family_exclusion_proved": true,
+    "all_compatible_remaining_words_and_suffixes_included": true,
+    "effective_slot_threshold": "ceil((36341*(m-1)+1545000)/108477)",
+    "nonbase_progression_cut_comparison_proved": true,
+    "formal_one_third_asymptotic_threshold_proved": true,
+    "numerical_cutoff_for_arbitrary_asymptotic_margin_supplied": false,
+    "actual_source_optimal_threshold_claimed": false,
+    "exhaustive_actual_candidate_cover_proved": false,
+    "source_specific_occupation_upper_bound_proved": false,
     "uniform_crossing_bound_proved": false,
+    "all_residual_descent_proved": false,
     "universal_coverage_proved": false,
-    "late_recovery_claims_used_as_premises": false,
-    "complex_figures_prove_escape_or_integer_convergence": false,
-    "old_plan_already_contains_broad_safe_budget": true,
-    "revision_changes_priority_and_acceptance_criteria": true,
-    "new_uniform_source_selected_carry_exclusion_proved": false,
-    "restricted_decoder_exhaustive_coverage_proved": false
-  },
-  "figure_generation": {
-    "generator": "research_directions/report-reassessment-2026-12-08/render_complex.py",
-    "receipt": "research_directions/report-reassessment-2026-12-08/figure_receipt.json",
-    "receipt_sha256": "bd09d01597d75e5e8b11517b9ee9ab7cc9c12e44f66fb4c774ba5e9c270a0963",
-    "maps_rendered": 2,
-    "uses_merged_explorer_shared_kernel": true,
-    "browser_layout_retested_this_revision": false
+    "generic_occupation_counterfamily_uses_prescribed_residual_source": false,
+    "late_recovery_announcements_used_as_premises": false
   },
   "review": {
-    "ordinary_proof_review": "REVIEW.md",
-    "dependency_record": "dependency_review.md",
     "all_pages_rendered": false,
+    "renderer": "Poppler pdftoppm, 110 dpi",
+    "rendered_ranges": [
+      [
+        1,
+        24
+      ],
+      [
+        203,
+        226
+      ]
+    ],
     "detail_pages_actually_viewed": [
       1,
       2,
@@ -617,18 +244,18 @@
       10,
       11,
       12,
-      81,
-      82,
-      182,
-      183,
-      184,
-      185,
-      186,
-      187,
-      188,
-      189,
-      190,
-      191,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
       203,
       204,
       205,
@@ -636,712 +263,341 @@
       207,
       208,
       209,
-      316,
-      317,
-      318,
-      319,
-      320,
-      321
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226
     ],
-    "detail_page_count": 37,
+    "detail_page_count": 48,
     "actual_inspection_records": [
       {
-        "schema_version": 2,
-        "reviewer": "reassess_foundations",
-        "reviewed_at_utc": "2026-12-08T10:10:09.067129+00:00",
-        "pdf_path": "/workspace/scratch/40257adf18ad/collatz-report-integration/research_report/collatz_ordinal_report.pdf",
-        "pdf_sha256": "da7a270b4d02eada62d45f517a982c1e77ee6931f6a78ba73f298c6051117605",
-        "pdf_page_count": 321,
-        "pages_one_indexed": [
+        "reviewer": "/root/aggregate_loss (internal assistant; author of the revised plan and reassessment text)",
+        "pdf": "research_report/collatz_ordinal_report.pdf",
+        "pdf_sha256": "def0ee8f34e0d6f1dc7b18a0790d6babf7243063c32e20130a1abc3192724792",
+        "method": "Direct visual inspection using view_image of each specified rendered PNG; no research replay or source modification.",
+        "pages_actually_viewed": [
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226
+        ],
+        "rendered_files": [
+          "research_report/build/visual-review/page-216.png",
+          "research_report/build/visual-review/page-217.png",
+          "research_report/build/visual-review/page-218.png",
+          "research_report/build/visual-review/page-219.png",
+          "research_report/build/visual-review/page-220.png",
+          "research_report/build/visual-review/page-221.png",
+          "research_report/build/visual-review/page-222.png",
+          "research_report/build/visual-review/page-223.png",
+          "research_report/build/visual-review/page-224.png",
+          "research_report/build/visual-review/page-225.png",
+          "research_report/build/visual-review/page-226.png"
+        ],
+        "findings": [
+          {
+            "severity": "pass",
+            "pages": [
+              216,
+              217,
+              218,
+              219,
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226
+            ],
+            "finding": "No clipping, overlapping text, unreadable equations, or unresolved reference markers were observed. Paragraphs, headings, and source-link text remain within the text area."
+          },
+          {
+            "severity": "pass",
+            "pages": [
+              219
+            ],
+            "finding": "The three-column mechanism table is readable, its columns remain distinct, and all rows fit on one page."
+          },
+          {
+            "severity": "pass",
+            "pages": [
+              216,
+              218,
+              219,
+              220,
+              221,
+              222,
+              223,
+              226
+            ],
+            "finding": "Displayed equations and their numbers fit within the margins. The q-star threshold on page 221 is intact; the decoder statement and proof on page 223 render coherently."
+          },
+          {
+            "severity": "pass",
+            "pages": [
+              216,
+              217,
+              218,
+              220,
+              221,
+              222,
+              224,
+              225
+            ],
+            "finding": "The rendered narrative gives positive weight to the uniform growing-family exclusion, preserves historical provenance, and distinguishes earlier-exit coverage, lower totals, and prescribed-source upper bounds from the settled all-completion family. The density and source-changing counterfamily cautions are visible and coherent."
+          },
+          {
+            "severity": "minor_nonblocking",
+            "pages": [
+              225
+            ],
+            "finding": "The closing page contains two remaining prose lines and two source links, leaving substantial white space before the appendix. This is sparse pagination, with no missing or clipped content; no source change was made."
+          },
+          {
+            "severity": "pass",
+            "pages": [
+              226
+            ],
+            "finding": "The Appendices heading, Appendix A heading, subsection, equations, and theorem opening form a clear readable transition."
+          }
+        ],
+        "status": "pass_with_nonblocking_pagination_observation"
+      },
+      {
+        "reviewer": "/root/contract_validation",
+        "review_date": "2026-12-08",
+        "pdf": "research_report/collatz_ordinal_report.pdf",
+        "pdf_sha256": "def0ee8f34e0d6f1dc7b18a0790d6babf7243063c32e20130a1abc3192724792",
+        "method": "Direct visual inspection of Poppler PNG renders at 110 dpi using view_image.",
+        "pages_actually_viewed": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "render_path_pattern": "research_report/build/visual-review/page-NNN.png",
+        "status": "pass",
+        "checks": {
+          "equations": "Readable; no clipping, overlapping symbols, or collisions with equation numbers observed.",
+          "source_links": "Readable and within the text area; long paths wrap across lines.",
+          "pagination": "Theorem and proof continuations are coherent; no isolated heading, clipped content, or footer collision observed.",
+          "visible_scope": "Formal versus actual claims, nonempty trailing word, original target and guards, conditional survivor restriction, formal one-third sharpness, changed-source counterfamily, and remaining coverage are visibly distinguished."
+        },
+        "findings": [
+          {
+            "severity": "cosmetic",
+            "pages": [
+              14,
+              20,
+              21
+            ],
+            "description": "A long source path wraps the final 'd.' of its '.md' filename onto a second line. The reference remains readable and unclipped.",
+            "blocking": false,
+            "action_required": false
+          }
+        ],
+        "limitations": "Visual review only. Hyperlink destinations were not clicked, research suites were not replayed, and no source or PDF changes were made."
+      },
+      {
+        "reviewer": "/root/plan_review",
+        "reviewed_at_utc": "2026-12-08T13:24:22.725878+00:00",
+        "final_pdf": "research_report/collatz_ordinal_report.pdf",
+        "final_pdf_sha256": "def0ee8f34e0d6f1dc7b18a0790d6babf7243063c32e20130a1abc3192724792",
+        "pages_actually_viewed": [
           203,
           204,
           205,
           206,
           207,
           208,
-          209
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215
         ],
-        "render_backend": "PyMuPDF (fitz)",
-        "render_scale": 1.5,
-        "rendered_image_dimensions": [
-          893,
-          1263
+        "method": "Direct visual inspection of every listed rendered PNG using view_image.",
+        "image_paths": [
+          "research_report/build/visual-review/page-203.png",
+          "research_report/build/visual-review/page-204.png",
+          "research_report/build/visual-review/page-205.png",
+          "research_report/build/visual-review/page-206.png",
+          "research_report/build/visual-review/page-207.png",
+          "research_report/build/visual-review/page-208.png",
+          "research_report/build/visual-review/page-209.png",
+          "research_report/build/visual-review/page-210.png",
+          "research_report/build/visual-review/page-211.png",
+          "research_report/build/visual-review/page-212.png",
+          "research_report/build/visual-review/page-213.png",
+          "research_report/build/visual-review/page-214.png",
+          "research_report/build/visual-review/page-215.png"
         ],
-        "inspection_method": "Freshly rendered every final PDF page listed here at 1.5x and actually viewed all seven PNGs with view_image; final layout was not inferred from the prior PDF or text comparison.",
-        "status": "passed",
-        "blocking_issues": [],
-        "nonblocking_notes": [
-          "Final page 208 source citation wraps its .md extension to a short second line; it remains readable and inside the margin."
+        "checks": [
+          "Readability of text and mathematics",
+          "Equation placement and numbering",
+          "Heading and page-break layout",
+          "Source-link appearance and wrapping",
+          "Clipping and overlap"
         ],
-        "page_reviews": [
+        "findings": [
           {
             "page": 203,
-            "image": "final-page-203.png",
-            "image_sha256": "fc2f436cb9a7f68232f0931aac1919b4c98c21d99e8df6dcda0323e26ee9b848",
-            "observation": "Old-plan to critical-reassessment transition is clear; section heading, source citations, and margins render correctly."
+            "status": "pass",
+            "observation": "Section 35 begins cleanly after the preceding section; body text, heading, references, and three source paths are readable and contained."
           },
           {
             "page": 204,
-            "image": "final-page-204.png",
-            "image_sha256": "87710531317e9156aef167e7328f302120e7d08487afd4ab93a5ba9fc282d644",
-            "observation": "Four-level scope list and crossing formula are legible; continuation and cross-reference glyphs are intact."
+            "status": "pass",
+            "observation": "Equations (35.1) through (35.4), including floors, subscripts, and inequality chains, are legible with adequate separation from equation numbers."
           },
           {
             "page": 205,
-            "image": "final-page-205.png",
-            "image_sha256": "541f6a9988552c9474937ef671d843752805593880b54c8e982e35493b564c69",
-            "observation": "Safe-budget formula and full three-column ranking table fit the page; no cell overlap, clipping, or margin overflow."
+            "status": "pass",
+            "observation": "The long safe-budget formula (35.5), source paths, subsection 35.2, and bottom display are fully visible without clipping or overlap."
           },
           {
             "page": 206,
-            "image": "final-page-206.png",
-            "image_sha256": "8a64f3996104708a494bbc5c801b37a7578fdd0c915c4de3b5b0c2171a85ab03",
-            "observation": "Comparison prose, source-account equation, and subsection spacing render correctly."
+            "status": "pass",
+            "observation": "Dense prose and source paths remain readable. Subsection 35.3 has following body text before the page break; no isolated heading."
           },
           {
             "page": 207,
-            "image": "final-page-207.png",
-            "image_sha256": "7f2ba772e07959f6ea42038c9dc3d437cdd468ea9522560fcd41786a24a619a4",
-            "observation": "Aggregate-loss contract, quantifiers, headroom, and equation (35.2) are legible and unclipped; unproved status is visibly explicit."
+            "status": "pass",
+            "observation": "The long source path wraps visibly within the text area. Subsection 35.4 and the multiline sparse-compression display are readable and properly spaced."
           },
           {
             "page": 208,
-            "image": "final-page-208.png",
-            "image_sha256": "3f50fcc1b34d9346fcc8efcd0d58b8a975c343e049f4c2e4d739630470411f2a",
-            "observation": "Decoder statement, congruences, equation (35.3), proof, and end-of-proof marker render correctly; long source citation wraps legibly."
+            "status": "pass",
+            "observation": "The two-line subsection 35.5 heading is aligned cleanly; the inverse-candidate equation (35.7) and all source paths fit within the margins."
           },
           {
             "page": 209,
-            "image": "final-page-209.png",
-            "image_sha256": "b05eabf82a8d88931a32aff80391dffac1cd336b3cc006e9a9594e2c20c420a7",
-            "observation": "Recovery-status section and its source citations render correctly; the section ends cleanly above intentional remaining page whitespace."
+            "status": "pass",
+            "observation": "Subsections 35.6, 35.7, and 35.8 have clear hierarchy and body text. Cross-references and inline mathematics remain readable; the paragraph continuation to page 210 is unobstructed."
+          },
+          {
+            "page": 210,
+            "status": "pass",
+            "observation": "The chronological-approximation display, dense explanatory prose, and colored cross-references are legible and contained."
+          },
+          {
+            "page": 211,
+            "status": "pass",
+            "observation": "Subsection 35.9 and its revised family-coverage discussion are readable; no clipped text, overlap, or malformed mathematics is visible."
+          },
+          {
+            "page": 212,
+            "status": "pass",
+            "observation": "Long source links wrap over complete visible lines inside the margins. Subsection 35.10 and Stage 1 have clear headings and consistent spacing."
+          },
+          {
+            "page": 213,
+            "status": "pass",
+            "observation": "Stage 2A and Stage 2B headings are clear; both displayed formulas and surrounding prose are fully visible."
+          },
+          {
+            "page": 214,
+            "status": "pass",
+            "observation": "Equation (35.8), the headroom inequality, Stage 3, and the run-in background-work heading are legible with no overlap or margin overflow."
+          },
+          {
+            "page": 215,
+            "status": "pass",
+            "observation": "Subsection 35.11 and its family-bound and actual-source subsections are clearly set; inline formulas, theorem references, and the final paragraph fit within the page."
           }
         ],
-        "scope_limit": "Visual inspection of these seven pages only; no broad research tests, historical Lean replay, or renewed historical mathematical audit.",
-        "pdf_unchanged_through_review": true,
-        "prior_review": {
-          "receipt": "visual-review-foundations-e7b000f8.json",
-          "receipt_sha256": "a513fcc60aa5e47dc6faa0c5a66c8be824059d6286a5e54ea5131f057353ce31",
-          "pdf_sha256": "e7b000f8ad4aafc9734f1cf706092fea5564323600e6fff61167010237b57feb",
-          "pdf_page_count": 322,
-          "pages_one_indexed": [
-            204,
-            205,
-            206,
-            207,
-            208,
-            209,
-            210
-          ],
-          "note": "Earlier observations and original page images are retained separately. Final reassessment pages shift earlier by one page after the cover adjustment."
-        },
-        "final_artifact_actually_viewed": true
-      },
-      {
-        "schema_version": 1,
-        "reviewer": "reassess_approximation",
-        "inspected_utc": "2026-12-08T10:10:41.924440+00:00",
-        "pdf_path": "/workspace/scratch/40257adf18ad/collatz-report-integration/research_report/collatz_ordinal_report.pdf",
-        "pdf_sha256": "da7a270b4d02eada62d45f517a982c1e77ee6931f6a78ba73f298c6051117605",
-        "pdf_page_count": 321,
-        "pages_one_indexed": [
-          182,
-          183,
-          184,
-          185,
-          186,
-          187,
-          188,
-          189,
-          190,
-          191
+        "additional_observations": [
+          "No tables or figures occur on the reviewed pages.",
+          "Source links were inspected visually for complete rendering and wrapping; link destination validation was outside this visual review."
         ],
-        "renderer": "PyMuPDF fitz, RGB, alpha=False, Matrix(2,2)",
-        "pixel_dimensions": [
-          1191,
-          1684
-        ],
-        "actual_visual_inspection": "Every final-page PNG listed below was opened individually with view_image and actually viewed at readable scale. This repeats the earlier inspection after the cover-only rebuild.",
-        "status": "passed",
-        "result": "No material layout or rendering issue observed in these ten pages. Classical equations/citations, complex definitions, both portraits, their finite-numerical caption, and the transition to the earlier plan are clear.",
         "issues": [],
-        "body_pixel_comparison": {
-          "receipt": "body_pixel_comparison.json",
-          "result": "All ten main-content regions are pixel-identical to the previously inspected pre-rebuild pages 183-192.",
-          "comparison_box_pixels": [
-            0,
-            0,
-            1191,
-            1550
-          ],
-          "excluded_region": "Final printed page-number footer."
-        },
-        "limitations": [
-          "Inspection covers final PDF pages 182-191 only, not all 321 pages.",
-          "Numerical portraits were inspected for presentation and caption scope; this is not a new mathematical or browser certification."
-        ],
-        "pages": [
-          {
-            "pdf_page": 182,
-            "image": "final_page_182.png",
-            "image_sha256": "873a646f7d10b92ee98f42c1577e70bb25bcbdfd55bdbb4333b0efd46906fd7c",
-            "observations": "Preceding finite-certificate table and classical chapter opening fit. Coding/conjugacy equation, citations, and heading are clear."
-          },
-          {
-            "pdf_page": 183,
-            "image": "final_page_183.png",
-            "image_sha256": "a9e86c8c9b6ef060ecc8c0c60f6e4a7d2bb451a1af2841ce288b289151521caf",
-            "observations": "Ordinary/shortcut clock conversion, inverse-series remainder, periodic-cycle formula and cycle counts are readable. Long source path wraps without clipping."
-          },
-          {
-            "pdf_page": 184,
-            "image": "final_page_184.png",
-            "image_sha256": "dbedc9adecefae0c5186972f8276a0c8aa5de846ee1a25dc5b8ec1bb1afe9a6f",
-            "observations": "Source-cylinder Proposition 32.1, equations (32.1)-(32.4), proof marks, and terminal-bit explanation render cleanly."
-          },
-          {
-            "pdf_page": 185,
-            "image": "final_page_185.png",
-            "image_sha256": "896bd3930a6c6a025eeaf4548ac61329c3907117dcf7436568d52582b3354f46",
-            "observations": "Periodic-anchor inequality, rational-completion identity, and least-representative proposition fit. The rational-code qualification and k >= k0 hypothesis are visible."
-          },
-          {
-            "pdf_page": 186,
-            "image": "final_page_186.png",
-            "image_sha256": "78f1ecbae57f45edc3dc538f37438941a935215d2337a59974df0fae81dbe371",
-            "observations": "First-crossing sign and logarithm formulas, density calculation, and numerator bound render legibly without collision with equation numbers."
-          },
-          {
-            "pdf_page": 187,
-            "image": "final_page_187.png",
-            "image_sha256": "c551f714d45169ef6cd988c26840402e839b0cbe85e1a6247e79aefa138eabc4",
-            "observations": "Classical source cautions and complex chapter opening fit. Half-angle definition, derivative cases, affine multiplier, and local remainder are clear."
-          },
-          {
-            "pdf_page": 188,
-            "image": "final_page_188.png",
-            "image_sha256": "f22d51572f7bcabb7a0efbe374bad0e90082ac6375dc0f62c20e84faa899b7a4",
-            "observations": "Nonreal-return proposition, contraction inequality, numerical growth example, and modified-map definition are visible. Finite growth is explicitly distinguished from permanent escape."
-          },
-          {
-            "pdf_page": 189,
-            "image": "final_page_189.png",
-            "image_sha256": "27635280aae615c57d5766ffe971ca659752127935b9991eae143c22cb6486d6",
-            "observations": "Interpolation/nonuniqueness formulas, rational-versus-real-topology example, source-access caution, and explorer introduction are readable."
-          },
-          {
-            "pdf_page": 190,
-            "image": "final_page_190.png",
-            "image_sha256": "e2829a44ac20210199d1ca909ca5a6ee542ce8c5b31e5c09e45e98a69e9d2e99",
-            "observations": "Both complete portraits are visible with space between panels. Caption identifies maps and settings and explicitly labels finite numerical classifications, not certified basin boundaries, escape sets, or browser screenshots."
-          },
-          {
-            "pdf_page": 191,
-            "image": "final_page_191.png",
-            "image_sha256": "9ec677be7d49576c7fe5f7378a271b36148a2d026318e05ccc8ad51ad65c2430",
-            "observations": "Numerical guard and validation qualifications fit. Source links and heading for the earlier proof program are readable; opening paragraph clearly preserves historical ordering while referring to the critical reassessment."
-          }
-        ]
+        "status": "pass",
+        "changes_requested": false
       },
       {
-        "schema_version": 1,
-        "inspection": "front matter, introduction, touched old pages, and complete bibliography visual audit",
-        "recorded_utc": "2026-12-08T10:11:25.839114+00:00",
-        "pdf": {
-          "path": "/workspace/scratch/40257adf18ad/collatz-report-integration/research_report/collatz_ordinal_report.pdf",
-          "sha256": "da7a270b4d02eada62d45f517a982c1e77ee6931f6a78ba73f298c6051117605",
-          "page_count": 321,
-          "hash_reverified_after_views": true
-        },
-        "result": "pass_in_requested_visual_scope",
-        "scope": {
-          "page_numbering": "1-based physical PDF pages, equal to printed page numbers here",
-          "actually_viewed_pages": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            81,
-            82,
-            316,
-            317,
-            318,
-            319,
-            320,
-            321
-          ],
-          "actually_viewed_count": 20,
-          "ranges": {
-            "cover": [
-              1,
-              1
-            ],
-            "contents": [
-              2,
-              7
-            ],
-            "introduction": [
-              8,
-              11
-            ],
-            "touched_background": [
-              12,
-              12
-            ],
-            "touched_actual_parity": [
-              81,
-              82
-            ],
-            "bibliography": [
-              316,
-              321
-            ]
-          },
-          "old_to_final_requested_page_mapping": {
-            "13": 12,
-            "82": 81,
-            "83": 82
-          }
-        },
-        "method": {
-          "identification": "PyMuPDF/fitz text used to locate section boundaries and references; extracted text was not substituted for visual viewing.",
-          "rendering": "pdftoppm at 125 DPI, one PNG per page; all selected render commands exited 0 with empty stderr.",
-          "visual_review": "Every listed final page was actually viewed individually at its rendered 1034 x 1462 pixel scale. No contact sheets were used for the final PDF.",
-          "limitations": [
-            "This receipt covers only the twenty listed pages.",
-            "Live hyperlink destinations, figure pages, and whole-PDF compile/link validation are handled separately by the parent.",
-            "This visual pass does not independently establish mathematical correctness or bibliography source accuracy."
-          ]
-        },
-        "checks": [
-          {
-            "pages": [
-              1
-            ],
-            "topic": "cover, date, snapshot, abstract and reproducibility note",
-            "status": "pass",
-            "observations": [
-              "Title and subtitle fit cleanly. Date reads 8 December 2026. Research snapshot reads 0ede7e569eb9.",
-              "The shortened abstract finishes on the cover above the reproducibility paragraph with a clear gap. No spill to a second cover page remains.",
-              "Reproducibility repository link is visibly blue, legible, and inside the text area."
-            ]
-          },
-          {
-            "pages": [
-              2,
-              3,
-              4,
-              5,
-              6,
-              7
-            ],
-            "topic": "contents number spacing, long entries, line wraps and page column",
-            "status": "pass",
-            "observations": [
-              "All six contents pages were viewed individually. Numbers and titles do not collide with the page-number column.",
-              "Dense page 6 includes new Sections 32, 33 and 35 and the revised Section 34; long titles fit.",
-              "Subsections 34.10 and 34.11 retain visible separation between number and title. References entry correctly displays page 316.",
-              "No clipping, overlapping entries, or broken mathematical/diacritic glyphs observed."
-            ]
-          },
-          {
-            "pages": [
-              8,
-              9,
-              10,
-              11
-            ],
-            "topic": "introduction tables, symbols and new crosslinks",
-            "status": "pass",
-            "observations": [
-              "The three-directions and notation tables fit within their columns; mathematical notation is readable.",
-              "Reading-guide links to Sections 32, 33, 34 and 35 render as ordinary blue crosslinks with correct visible numbers.",
-              "Published-background paragraph includes visible citations and link to Section 32.",
-              "Page 11 is a short continuation before Part I; its remaining white space is an intentional section boundary, with no overflow or clipped text."
-            ]
-          },
-          {
-            "pages": [
-              12
-            ],
-            "topic": "touched background opening paragraph",
-            "status": "pass",
-            "observations": [
-              "Bernstein/Bernstein-Lagarias citations and Section 32.1/32.2 links render cleanly.",
-              "Part I/section headings, displayed formulas and Lemma 2.1 fit without clipping."
-            ]
-          },
-          {
-            "pages": [
-              81,
-              82
-            ],
-            "topic": "added actual-parity paragraph and surrounding statements",
-            "status": "pass",
-            "observations": [
-              "The Proposition 32.2 crosslink and least-source-representative paragraph on page 81 are readable and fit between proof and source attribution.",
-              "Source-path links fit within the text area.",
-              "Displayed checkpoint equations, tail classifier and balance criterion are legible with no overlapping equation labels or missing glyphs."
-            ]
-          },
-          {
-            "pages": [
-              316,
-              317,
-              318,
-              319,
-              320,
-              321
-            ],
-            "topic": "complete bibliography, new entries, URL wrapping and glyphs",
-            "status": "pass",
-            "observations": [
-              "All six bibliography pages were viewed individually. Entries [1] through [63] appear in a consistent readable layout.",
-              "New entries [4], [10], [17], [30] and [47] render cleanly with legible titles, authors, publication data and links.",
-              "Long URLs wrap within margins, including the Schleicher URL in [47]. Continued entries across pages have no clipped line endings.",
-              "Accents, en dashes, mathematical symbols and monospaced URL punctuation show no missing-glyph boxes."
-            ]
-          }
-        ],
-        "new_bibliography_entries": [
-          {
-            "key": "bernstein1994noniterative",
-            "number": 4,
-            "page": 316
-          },
-          {
-            "key": "chamberland1996continuous",
-            "number": 10,
-            "page": 316
-          },
-          {
-            "key": "eremenko1989iteration",
-            "number": 17,
-            "page": 317
-          },
-          {
-            "key": "letherman1999holomorphic",
-            "number": 30,
-            "page": 318
-          },
-          {
-            "key": "schleicher2010entire",
-            "number": 47,
-            "page": 320
-          }
-        ],
-        "open_issues": [],
-        "resolved_prior_snapshot_issue": {
-          "prior_sha256": "e7b000f8ad4aafc9734f1cf706092fea5564323600e6fff61167010237b57feb",
-          "prior_page_count": 322,
-          "prior_pages_actually_viewed": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
-          "issue": "Abstract split across cover p1 and near-empty p2, including a word broken at the page turn.",
-          "resolution": "Parent shortened only the abstract and rebuilt; the final cover was actually re-viewed and fits on one page.",
-          "status": "resolved_in_final_sha"
-        },
-        "artifacts": {
-          "renders": [
-            {
-              "page_1_based": 1,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-001.png",
-              "image_sha256": "aa5a34978e08fdd2317675263bb7006ad35f9889b241717fd1e94e415b8fffb4",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 2,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-002.png",
-              "image_sha256": "f5a89168cc7fef9f38436ccacfa5a6f48afef8f7a8b4a245328ddac8b85388ad",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 3,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-003.png",
-              "image_sha256": "2a80c18ae7c9a2e3b8f2236b29f85077f54c749189ad13d0acec808aa349aec9",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 4,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-004.png",
-              "image_sha256": "450172d9fb346e1a0cc9efd138152c5d19779a9e348e332c538bd63fb46a139a",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 5,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-005.png",
-              "image_sha256": "804e30a6c172257d3f83d91aad8e6aef0086ecfc4d8aaf4a7e6e469707cebc98",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 6,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-006.png",
-              "image_sha256": "622a8d65630522bc71d8e4ce2ac9f6401f7587d2bbc9ded1089c8807a8bd101d",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 7,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-007.png",
-              "image_sha256": "35764df5c5ff663697777b8df57298d036eb0549d34c388467107db897c0ee8d",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 8,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-008.png",
-              "image_sha256": "4f78e71c515f3d462957e2ea1c4f88ffc943f83fe2ad98a46b49d688735fa39e",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 9,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-009.png",
-              "image_sha256": "b5a9d6bc4dbc968ee98c5dd9e0b666a4e45557cb97b7c5145e10f6439f6d98af",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 10,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-010.png",
-              "image_sha256": "746b71f12cde1e3ce3d5f660c713329c238eee7320b68d38adf1f3fd732b3954",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 11,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-011.png",
-              "image_sha256": "2296b6c1171b2fc23341392916dca7389c59a488fb43f601ec16cb4f7bc2f02d",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 12,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-012.png",
-              "image_sha256": "9fbc15caff4f3013a9c026e4e59ec10b1e42b1221a063124f16e825b2961fa44",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 81,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-081.png",
-              "image_sha256": "363974f0c48ac4c0d329f3497d82fabb204c6f97ec1bb61bf9d220381ff02a62",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 82,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-082.png",
-              "image_sha256": "ce97ed2025a12689ae244b6759a3edb5a777497b673a22396ac7559f8dfa566b",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 316,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-316.png",
-              "image_sha256": "f7056a54dd3793288cace735d12ab4979e7f2d420c27e021021868b498925eb3",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 317,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-317.png",
-              "image_sha256": "7bd2384dae9cd54837feaf564cf141206634d9450fe46c9a3cd838ee6b5035ea",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 318,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-318.png",
-              "image_sha256": "27e89210ddb0a169c86e3169582c77125d24f476c2e184ddb11508bc39d8496b",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 319,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-319.png",
-              "image_sha256": "2a34b6d91c199fb820dbf2f3b8a61af1e885b8edc903b53a718168008639f32c",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 320,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-320.png",
-              "image_sha256": "22a2e37b705e7167aa4c390c1df147e2a787630c17ab6b2aa5d81d426be61567",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            },
-            {
-              "page_1_based": 321,
-              "image": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/page-321.png",
-              "image_sha256": "42f457ad7a9d998fe9b02fc170596274547c170c9529d062f5bf8edbc795854b",
-              "dimensions_px": [
-                1034,
-                1462
-              ],
-              "render_dpi": 125,
-              "actually_viewed": true,
-              "view_method": "individual full-page image through view_image"
-            }
-          ],
-          "render_metadata": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/render_metadata.json",
-          "selected_text": "/workspace/scratch/40257adf18ad/tmp/report-reassessment/visual-frontback/final/selected_pages_text.json"
-        },
-        "mutations": "Only PNG, extracted-text, render-metadata and receipt artifacts in tmp/report-reassessment/visual-frontback were created. No report sources, frozen sources or memos were edited."
-      },
-      {
-        "reviewer": "lead editor",
-        "pdf_sha256": "da7a270b4d02eada62d45f517a982c1e77ee6931f6a78ba73f298c6051117605",
-        "pages_one_indexed": [
+        "reviewer": "root",
+        "reviewed_at": "2026-12-08T14:24:42.555008+01:00",
+        "pdf_sha256": "def0ee8f34e0d6f1dc7b18a0790d6babf7243063c32e20130a1abc3192724792",
+        "pages_actually_viewed": [
           1,
-          190
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          24
         ],
-        "method": "Rendered with PyMuPDF at 1.5x and actually viewed both final images.",
-        "observations": [
-          "Cover abstract now fits on one page with snapshot, date, and reproducibility note.",
-          "Both numerical portraits and complete finite-iteration caption are visible and unclipped."
-        ],
-        "open_issues": []
+        "status": "passed",
+        "method": "Viewed individual Poppler 110-dpi PNG images with view_image.",
+        "findings": [
+          "Cover, abstract, formula, and reproducibility note fit on one page.",
+          "Contents give the current theorem Part I and the revised late assessment distinct prominence; numbering and page columns are readable.",
+          "Introduction, three-direction table, and notation table fit within margins and retain a clear reading route.",
+          "The transition into the preserved foundations is correctly numbered and visually consistent.",
+          "No clipping, overlapping elements, or footer collisions observed. Long source-path labels wrap within margins."
+        ]
       }
     ],
-    "scope": "All new chapters, the earlier-plan transition, cover/contents/introduction, affected background/parity pages, and bibliography. Unchanged historical pages were not all rerendered or re-audited.",
-    "open_blocking_visual_issues": [],
-    "nonblocking_visual_note": "A long source citation on page 208 wraps its .md extension to a short second line; it remains legible and within the margin.",
-    "pdf_changed_after_final_visual_review": false,
-    "full_historical_python_replay_performed": false,
-    "historical_Lean_replay_performed": false,
-    "external_peer_review_or_formal_verification_claimed": false
+    "limitations": "Affected front matter, new chapter, revised plans, and adjacent part transitions were inspected. Unchanged body pages were not newly visually inspected. Long source-label wraps and sparse final assessment pagination are recorded nonblocking observations."
   },
   "link_checks": {
     "compiled_pdf": {
-      "pdf_sha256": "da7a270b4d02eada62d45f517a982c1e77ee6931f6a78ba73f298c6051117605",
-      "pages": 321,
-      "compiled_repository_source_links_pinned": 385,
-      "compiled_unique_source_links_pinned": 270,
-      "snapshot": "0ede7e569eb9c770328d489a591763283997d1a2",
+      "status": "passed",
+      "pdf_sha256": "def0ee8f34e0d6f1dc7b18a0790d6babf7243063c32e20130a1abc3192724792",
+      "pdf_bytes": 2708492,
+      "pages": 337,
+      "compiled_repository_source_links_pinned": 435,
+      "compiled_unique_source_links_pinned": 280,
+      "snapshot": "bc8728fa9da6aaa1f3cf5c06b529cbb06332566f",
       "wrong_snapshot_links": [],
-      "missing_link_paths": [],
       "unmanifested_link_paths": [],
+      "invalid_internal_destinations": [],
       "unresolved_question_mark_pages": [],
-      "replacement_character_pages": []
+      "replacement_character_pages": [],
+      "compiler_warnings": [],
+      "cover_reproducibility_note_on_page_one": true,
+      "contents_begin_on_page_two": true
     },
     "markdown": {
-      "links_checked": 125,
-      "missing": [],
-      "historical_archive_handling": "Archived Dec-7 README links resolved in original research_report context, as stated in current README."
+      "links_checked": 61,
+      "scope": "Current root README/CONTINUATION and report README/result-weight analysis; historical README links retain their original context.",
+      "broken_relative_links": []
     }
   },
   "recorded_historical_evidence_not_replayed": {
@@ -1351,17 +607,32 @@
     "lean_definitions": 86,
     "formal_artifact_hashes": 188
   },
+  "recorded_new_component_evidence_not_replayed": {
+    "source_contract_assertions": 10139,
+    "decoder_assertions": 66371,
+    "rotation_breakpoints": 1431,
+    "extension_assertions": {
+      "long_switch": 9461,
+      "returns": 42225,
+      "occupation": 263819
+    },
+    "extension_total": 315505,
+    "report_revision_ran_research_or_lean_suites": false
+  },
   "report_inputs_sha256": {
-    ".gitignore": "bf35426f8360d8bcff21a86142e8c45ac20348f2d5f3f5912c0d9172dfb2258f",
-    "README.md": "a01e0f895b78a136c6dd67254e1c9c9aaa4cf77fafb222b1673ee7b2bbb732db",
+    "README.md": "0dbea5181b38e8b6a050b14fc891767bfd747157aba37849f0882ebe5b389ae0",
     "RELATED_WORK_NOTES.md": "524e35f025d276b086a23ffca6d341ab52305735538243df9141cce555f8de3a",
-    "REVIEW.md": "e5117fcce2237e975e22d3ba9de87d2a9506731ad530a5056fca2c176f604c59",
+    "RESULT_WEIGHT_ANALYSIS.md": "0278fec723fc8c9311f79080d3968d4d2608d5d33df6316af39c0b6367c886ac",
+    "REVIEW.md": "387b1f15c902a1a912ce79b66f091e3e960c56326c0a4947a07c4fc54bafb92f",
     "build.sh": "1c79cdaa7c7d8710f5e48ebf7c63418e0018c5d4baccc757fa593c15963e1d5b",
     "check_sources.py": "9f040cc2d2c596ff5afa5dd7e4ddf24a42aa1368b2d59348fdda07e0f5602ac3",
-    "dependency_review.md": "6951126ae9ce3736ce2de562cc8ecca1200c42aeaf20ed03bcd694b531f8e1a6",
+    "dependency_review.md": "ca50b0ee000aafcda5ddd9fd28af6be7dc8e9c641b8c11a0eaa9a77a2b05ad0f",
     "history/README-2026-12-07.md": "76542ccbaedf98a02181160676154a9e65e72c0e14e04daf81a7f220d4c2941b",
+    "history/README-2026-12-08-reassessment.md": "a01e0f895b78a136c6dd67254e1c9c9aaa4cf77fafb222b1673ee7b2bbb732db",
     "history/report_validation-2026-12-07.json": "6141a2ecd245ceab329a6e52001b50c10fdbf37244deebbb83c13c01267b1f10",
-    "main.tex": "3b3d6c6fc688b41b040fa45cc94459af3d985a0cf078bb2adf19ae027938560c",
+    "history/report_validation-2026-12-08-reassessment.json": "a7b3fd05f853d665df8838cbc4995a0d78e861a0edb9035434015adfb4286d8f",
+    "history/source_manifest-2026-12-08-reassessment.json": "b9e3841ad51e0b4a11c59dc7fb868d11c05f882470933436abaa319676a48d08",
+    "main.tex": "b74173d9d9239b49fd33025b9388aa60208d7740fbc0bcf2d97f2b0a8f00e9cc",
     "references.bib": "87bb82a4edd9513a04781f8f7fe2c5428d479ef40baaece389a373fb7c6854c4",
     "sections/actual_parity.tex": "32d2db12eac2cddb420502c49f671baf9c82c6e6f709ef349ef6738815a7c6b2",
     "sections/actual_phases.tex": "2f847c7e7baa845a8681604a71ca8b8889ca367bf7cb2507e53bcb9e7bca2dcc",
@@ -1387,7 +658,7 @@
     "sections/complex_extensions.tex": "af473b19425b8a16c551654c0771adcd07f18a8eb2289cd7363a04f8e792f68b",
     "sections/conditional_obstructions.tex": "24eb9b02f7c6e47da86b398e489524bbeaf111be56d62b6ae93afb9a7f5ddc62",
     "sections/conductor_corollary.tex": "77fbee2c290397352ffc570e8d3311b18299895d547f3a8fe7ec706509c25550",
-    "sections/critical_reassessment.tex": "5d8f81797e4073683e240f872b1db5132047a754f9694836adbd291819323a4e",
+    "sections/critical_reassessment.tex": "7f4d55c3ca6d8435ee4401dce0e50d45ab8d831a38d096c82e922bc1ecc2472c",
     "sections/deep_conductors.tex": "a2627a4099f792a3cdce486e254ea602d201d4b9b717585d2c00f55d8ffc2eba",
     "sections/density.tex": "57752a35cb8b5a1d9b7c02785114ee57088e43f8bbd7271107735b99646efeef",
     "sections/evidence.tex": "cd0880bc2e17984bd7b26689a46730179b26606887256524c205a40218591508",
@@ -1396,12 +667,13 @@
     "sections/finite_phase_units.tex": "186b11e8382ab3c63945afe673b3cbfb0acf9ee0e96b4c8f8c1b811c67bd933c",
     "sections/first_passage_offsets.tex": "3a03eeace0718e8cc2cf3cfe6c4c34265e50499ff8b191867b3b1a02bd52664f",
     "sections/forward_two_completions.tex": "b792d432e4264e2575c3af426f795e5504639c6bdc560d9f57362a7bc6c0739f",
+    "sections/growing_switch_exclusion.tex": "7cadc5aded8f642476856860081cb950fb84626fae4c30726d1f07e4238a5387",
     "sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
     "sections/height_selection_and_debt.tex": "d1f13482206e6f9209b4326fdb9b0f56492d5e897c929d6e4d03bafbf665bfa5",
     "sections/interior_cell_arithmetic.tex": "cd91cccbbc7b0c4672ec5acc6abfb9c26f77f5639ef2630ebc1e54d3a473799f",
-    "sections/introduction.tex": "0c981964ff52b93ac0dc31b6e95e572dcfee2fd8d31cb1405a57816e11b1c0f8",
+    "sections/introduction.tex": "9d6d0f6e8e259f774835b2f1ea75d394507cf62320f078734fadd7a73f8a5652",
     "sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
-    "sections/limits_next_steps.tex": "f590b68247421ad000412c16c106b50f7d3fff971ac08272b04e0988a67f91f9",
+    "sections/limits_next_steps.tex": "b834499dbbfa617e3c82f9e9652f850ad42a22d023788004ee31ba9bb20ad45c",
     "sections/orbit_code_separation.tex": "de5e963b1d172173a89ecf19d2080b51ddd9167a3c4739c433701af4d68448a2",
     "sections/orbit_codes.tex": "b5d45b8a49377aaaead0bf41e8418be94084569b6db55a0f904680956717e0a5",
     "sections/orbit_sparsity_appendix.tex": "6663db85206f85d6f712024d1ea8aa3d4f4d8f67aafc754b0ee42058576e8fe4",
@@ -1454,14 +726,15 @@
     "sections/source_height_gap.tex": "825cb9f04370b22ded551ac2b3dd85739f7665708ef425e3386cb9342973d20a",
     "sections/source_interval_windows.tex": "3c82682c7dab80864152cb63948017aa23229f483028b18d8a7b99bb0b6912f3",
     "sections/source_logarithmic_precision.tex": "eb270a4e1741a2ba932111ca426afff4249afebd24a995bf4d6a76f5a89c9c0d",
-    "sections/source_selection_next.tex": "e6d4e15d78249ac7391560322b16a6fe37dc5bcf3e918b005af82d594c777398",
+    "sections/source_selection_next.tex": "9d23b1e3055fc06dd77954b74a3808991481d3765ca975711c9976e748327117",
     "sections/structured_families.tex": "f0dbb38e332d28b8bcd9ee40d00e31075dcc8a32c3d294ad1e2bd23d31710e9e",
     "sections/structured_word_obstruction.tex": "28d97f2d8638e7a965ff500a7037c31eaeaffbec2d7a36697c2cf1ec543fa752",
-    "sections/subsequent_plan.tex": "b5543732c877c3a54746d19d25fe57a1c31d8b1469aeff565e74d93781319722",
+    "sections/subsequent_plan.tex": "e5cdadaab38e34fb525c809dbaf774267389d8eab703b6fb42c62b71488400e2",
     "sections/tao_uniform_renewal.tex": "0e5edbb89bb524800771ec5d6c648cae4fb8440195c995f176ef33e385447020",
     "sections/trajectory_bridges.tex": "0e0f64f780e2e68b3e4cd6f2c05b081fc29767a1e6b7075aff8c30b42971af24",
     "sections/tree_approximation.tex": "a8c183b702cdbf010e01dcc6492a9f3f2923684df315e0836e5ccf720124ada0",
-    "source_manifest.json": "b9e3841ad51e0b4a11c59dc7fb868d11c05f882470933436abaa319676a48d08"
+    "source_manifest.json": "41935860608e5a8e94513e7b6fedb3d63b4fd967f0b6baad8606e330597b8766"
   },
-  "continuation_sha256": "46bf5ab370704f03f1e8f035f762786edb1a1b3f9d66fc98d4afc2fa5a0a03b4"
+  "continuation_sha256": "96dac35fcd6c8d0fe05535dbe0af4cbda38946419d0733e0beb3f2cf4586732e",
+  "root_readme_sha256": "606f0b58ff55939b7d5aa9c0d0c198652f9e0322476d889069cd64847fbd39fd"
 }

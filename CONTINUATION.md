@@ -1,12 +1,21 @@
 # Current continuation checkpoint
 
-Date: **8 December 2026 — growing switch exclusion and signed returns**.
-Research base: `81b9d1d63d1ec969c6fcbf0633e3c300237d70cd` on
-[draft PR #27](https://github.com/vkuncak/collatz/pull/27).
-Main baseline: `abc7ae71ba8f1faf64fef0bebf50321d7aca5ab6`, after PR #26.
-Continuation branch: `research/source-contract-tests-2026-12-08`.
+Date: **8 December 2026 — report realigned around the growing switch exclusion**.
+Research snapshot: `bc8728fa9da6aaa1f3cf5c06b529cbb06332566f` on
+[merged PR #27](https://github.com/vkuncak/collatz/pull/27).
+Main baseline: `3be67b526d7585745683fc6c6f6632c955a8fec7`, after PR #27.
+Report branch: `docs/growing-switch-report-2026-12-08`.
+Research predecessor: `research/source-contract-tests-2026-12-08`.
 
 ## Read first
+
+The report now gives the uniform exclusion an opening technical part:
+[growing switch exclusion](research_report/sections/growing_switch_exclusion.tex).
+Read its exact contract, attained maximum, effective threshold, and formal
+one-third sharpness before the revised remaining-coverage plan in
+[critical reassessment](research_report/sections/critical_reassessment.tex).
+The [consequence analysis](research_report/RESULT_WEIGHT_ANALYSIS.md)
+explains the change in the report's emphasis and the result's limits.
 
 The newest research component is
 [occupation and switch extensions](research_directions/occupation-and-switch-extensions-2026-12-08/README.md).
@@ -23,8 +32,8 @@ extending the aggregate-loss or finite-switch claims. It gives a new
 conditional occupation criterion and an exact finite-pattern density,
 not a uniform source-descent theorem.
 
-The current integrated report remains the
-[321-page report PDF](research_report/collatz_ordinal_report.pdf), dated 8 December 2026.
+The current edition is the
+[337-page report PDF](research_report/collatz_ordinal_report.pdf), dated 8 December 2026.
 Its [README](research_report/README.md),
 [source manifest](research_report/source_manifest.json), and
 [validation record](research_report/report_validation.json)
@@ -39,16 +48,17 @@ comparison, the later comparisons, and exposure limitations.
 This is internal assistant review, not external peer review or formal
 verification.
 
-The integrated chapters are:
+The current reader route is:
 
-1. Section 32 (p. 182): [Classical literature and exact source connections](research_report/sections/classical_connections.tex).
-2. Section 33 (p. 187): [Real and complex extensions](research_report/sections/complex_extensions.tex).
-3. Section 35 (p. 203): [Critical reassessment and revised next research decision](research_report/sections/critical_reassessment.tex).
+1. [The uniform growing-family endpoint theorem](research_report/sections/growing_switch_exclusion.tex), Section 2, pp. 13–23, in the opening technical part. The effective exclusion is Theorem 2.3 on p. 16.
+2. The foundations and established reductions supporting the broader coverage program.
+3. [Classical source connections](research_report/sections/classical_connections.tex) and [real/complex extensions](research_report/sections/complex_extensions.tex), with their separate scopes.
+4. [The revised remaining-proof decision](research_report/sections/critical_reassessment.tex), Section 36, pp. 217–225, after the historical program and its current status.
 
 Use their TeX labels and current compiled locations rather than page
-numbers copied from an older edition. The 305-page report dated
-7 December 2026 is preserved in Git history; its validation and README
-are archived under `research_report/history/`.
+numbers copied from an older edition. The preceding 321-page edition
+and the 305-page report dated 7 December 2026 are preserved in Git history;
+their validation and README records are archived under `research_report/history/`.
 
 ## Current research priority
 
@@ -69,11 +79,14 @@ the broader budget and polynomial alternative. This revision changes
 priority and the acceptance criteria for new estimates, not the
 underlying established descent implication.
 
-The next mechanism should constrain the full prescribed source.
-Ordered-block arithmetic has the clearest endpoint transfer. A
-source-dependent approximation or cofactor estimate is useful to this
-objective when it proves a quantitative loss, incompatibility, or
-another stated sufficient crossing condition.
+The growing-family result demonstrates two complementary routes.
+Extend deterministic endpoint optimization to further classes and prove
+their coverage, or constrain the full prescribed source where the relaxed
+class still admits the required endpoint. A source-dependent approximation
+or cofactor estimate is useful when it proves a quantitative loss,
+incompatibility, or another sufficient crossing condition. A new source-bit
+estimate is not a prerequisite for progress when a formal family maximum
+already excludes every source-compatible completion.
 
 ## Results of the source-contract round
 
@@ -110,7 +123,8 @@ central-band contract are preserved. The new component establishes:
 The ordinary proofs and finite exact checks are separate. The frozen
 report source hashes and formal artifacts were checked for integrity;
 the historical Python research suites and Lean proofs were not replayed.
-The new component has not been integrated into the report PDF.
+Both research rounds are now integrated into the report's opening
+technical part; their original sources and receipts remain frozen.
 
 ## Results of the occupation and switch extension round
 
@@ -162,13 +176,16 @@ endpoint; 124 put it below the real band, while the uniform formula gives
 trajectory's failure at odd index 216.
 
 Ordinary proofs, exact finite controls, and independent internal assistant
-reviews are recorded separately. Earlier components and receipts, the
-report PDF, and historical formal artifacts remain unchanged.
+reviews are recorded separately. Earlier components and receipts and
+historical formal artifacts remain unchanged. The report has been rewritten
+and rebuilt to give this theorem its role as the principal new result
+of the edition.
 
 ## Next concrete decision
 
-Read `reassess:contract` and `reassess:decoder` in the
-[new chapter](research_report/sections/critical_reassessment.tex)
+Read `grow:section` in the [opening theorem chapter](research_report/sections/growing_switch_exclusion.tex),
+then `reassess:contract` and `reassess:decoder` in the
+[revised assessment](research_report/sections/critical_reassessment.tex)
 before expanding computation.
 
 1. **Aggregate loss and occupation:** use the certified progression `r=4+2^54 j`, actual
@@ -191,7 +208,7 @@ before expanding computation.
    height alone. A direct complete-word cylinder test at a shallow
    return still requires at least `(L-65)/2` preceding parameter bits.
 
-2. **Full-source arithmetic:** the fixed-base three-bit decoder is proved
+2. **Further family exclusions and full-source arithmetic:** the fixed-base three-bit decoder is proved
    for declared `(1,2)/(2,1)` slots and fixed outside valuations. Seek a
    uniform symbolic restriction at growing slot length, using the
    prescribed source together with the outside word and endpoint, or a
@@ -217,8 +234,11 @@ before expanding computation.
    Retain adaptive inverse certificates and constructive sparse
    compression as conditional alternatives with their own explicit gates.
 
-A critical-total central-band theorem would still leave other carries,
-all compatible suffixes, every `n<=s<=U_n`, and other residual parameters.
+A complete critical-total central-band theorem would still leave other
+carry bands, lower totals `n<=s<U_n`, and other residual parameters.
+The long initial-pair theorem already includes every compatible suffix
+within its family. Any future argument fixing a suffix must separately
+establish the suffix coverage required by its broader conclusion.
 The established carry/guard equivalence uses `r>=4` and `n<=3L-2`.
 It cannot be extended to longer horizons without new estimates.
 

@@ -1,3 +1,67 @@
+# Review: the weight of the uniform growing-family exclusion
+
+Date: 8 December 2026. Research and manuscript baseline:
+`bc8728fa9da6aaa1f3cf5c06b529cbb06332566f`.
+Report branch: `docs/growing-switch-report-2026-12-08`.
+Research predecessor: `research/source-contract-tests-2026-12-08`, merged PR #27.
+
+The user requested analysis of the new theorem's consequences and a report
+whose emphasis reflects its mathematical weight. The
+[result-weight analysis](RESULT_WEIGHT_ANALYSIS.md) records the independent
+assessment, exact quantifiers, status changes, and editorial consequences.
+The new theorem is the principal mathematical advance of this edition on
+the declared carry contract. It is not ranked against every older
+certificate, coverage, or formal-soundness result on a single scale.
+
+The main change is structural. An opening Part I gives the exact retained
+contract, the attained all-completions maximum, the effective growing-slot
+exclusion, its position before the declared cut, and the sharp formal
+one-third threshold. The subtitle, abstract, introduction, late assessment,
+and staged plan now agree on that result's role. The old growing-family
+deliverable is marked as achieved, and the current plan begins with the
+earlier-exit candidates and broader coverage it leaves unresolved.
+
+Independent internal review checked the mathematical and editorial
+distinctions: all pair patterns and all compatible completions are
+included; no run-complexity or prime-support hypothesis is needed for the
+maximum; the original source enters through its certified prefix and
+contract data; formal attainment and lower-threshold near-completions are
+not claims of actualness. The later source filter need not be solved for
+a class already excluded by an upper endpoint bound. Below the formal
+one-third boundary, stronger actual-source information or a different
+family restriction remains available. The effective numerical bound and
+the qualitative asymptotic threshold are kept separate.
+
+The supporting results are given different roles. Run complexity restricts
+long actual slot prefixes. Signed returns are necessary for critical-band
+survivors. The generic occupation construction changes the source and
+does not satisfy the full residual contract. It refutes a generic
+occupation shortcut without refuting the prescribed-source objective.
+The report distinguishes fixed-pattern density from a moving-horizon
+exclusion, and keeps 123/124/125 base thresholds separate from the actual
+barrier failure at odd index 216.
+
+This is a new report integration of existing written proofs, not another
+research theorem or a replay of the original tests. The two research
+components and their receipts remain frozen. Their 315,505 extension
+assertions are recorded evidence from the research checkpoint. All 694
+earlier frozen source hashes are preserved, with 30 new entries added to
+the report manifest. The previous 321-page edition's README, validation,
+and source manifest are archived byte-for-byte under `history/`; its PDF
+is preserved at the baseline commit.
+
+The current compilation, source/link and preservation audits, independent
+scope review, and actual page inspections are recorded in
+[report_validation.json](report_validation.json). These are internal
+assistant reviews, not external peer review or new Lean verification.
+Uniform coefficient crossing, complete critical-band coverage, all-residual
+descent, and universal reduction coverage remain open.
+
+Earlier entries below describe their own historical rounds. Their
+statements of then-open milestones should be read in that context.
+
+---
+
 # Review: integrated literature and critical reassessment
 
 Date: 8 December 2026. Base: main at

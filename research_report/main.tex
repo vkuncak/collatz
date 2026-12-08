@@ -11,9 +11,9 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates and Rational Coverage},
+  pdftitle={Collatz Reduction Certificates: Uniform Switch Exclusion and Rational Coverage},
   pdfauthor={Collatz Ordinal Research Project},
-  pdfsubject={Established results, dependencies, and the remaining coverage problem}
+  pdfsubject={Uniform growing-family endpoint exclusion, its sharp formal threshold, and the remaining coverage problem}
 }
 \urlstyle{tt}
 \setlength{\emergencystretch}{2em}
@@ -40,63 +40,58 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/0ede7e569eb9c770328d489a591763283997d1a2/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/bc8728fa9da6aaa1f3cf5c06b529cbb06332566f/}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase#1}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{0ede7e569eb9}}
-\title{Collatz Reduction Certificates\\and Rational Coverage}
+\newcommand{\snapshot}{\texttt{bc8728fa9da6}}
+\title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
+  \large Uniform switch exclusion and the remaining source problem}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{8 December 2026\\[3pt]\small Integrated literature and critical reassessment\\
+\date{8 December 2026\\[3pt]\small Growing switch exclusion and revised proof priorities\\
   \small Research snapshot \snapshot}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-We study finite Collatz reduction certificates: smaller positive inputs
-whose trajectories join the original trajectory. Universal coverage would
-prove convergence by strong induction. Exact affine maps and guarded
-inverses test descent and smaller-source mergers. Terminating constructors,
-a rational description of the basin of one, and infinite structured
-families provide unconditional results.
+Finite Collatz reduction certificates connect an input to the trajectory
+of a smaller positive input; universal coverage would prove convergence
+by strong induction. The principal new result here is a uniform endpoint
+exclusion for a growing family in the prescribed residual carry problem.
 
-Constructive inverse arithmetic gives quantitative obstructions to fixed
-descriptions. Actual-parity analysis isolates a residual checkpoint and
-reduces a linear-time descent target to an odd-count inequality. Rational
-approximation excludes broad symbolic classes; logarithmic forms control
-offsets and inverse integrality. Periodic and Pad\'e constructions compare
-dyadic precision with rational height.
+Retain the certified sixteen-valuation prefix, the original Mersenne
+target, the critical division total, and every prefix barrier. Write
+$m=n-16$, where $n=\lfloor17L/8\rfloor$, for the remaining odd length.
+If its continuation begins with $q$ pairs chosen arbitrarily from
+$(1,2)$ and $(2,1)$, with a nonempty word still remaining, then every
+permitted completion lies below the declared central band once
+\[
+ q\ge\left\lceil
+ \frac{36341(m-1)+1545000}{108477}\right\rceil.
+\]
+An attained maximum covers all $2^q$ patterns and every compatible
+remaining word and suffix, without solving their later source congruence.
+For every nonbase progression member, the required positions precede the
+existing cut. A uniform rotation argument gives the asymptotically sharp
+formal threshold $m/3$ pairs. Below that threshold, formal near-completions
+remain possible without a claim of actual source compatibility.
 
-Source-conditioned laws describe offset ensembles but leave a zero-or-one-word
-selection problem at the actual source's height. Prefix barriers and
-terminal carries retain the original target. Exact extrema exclude a high
-carry after an additional source prefix, while bounded suffix information
-leaves many interior candidates. The discrete middle-source match remains
-unresolved.
+This completes the proposed growing-family milestone. An actual
+critical central-band survivor must leave the pair language earlier;
+covering those exits remains open. Companion results constrain long
+actual slot descriptions and force linearly many short signed returns
+from a survivor. A counterfamily using other actual sources shows why
+generic near-target occupation and fixed phase dictionaries alone
+cannot supply the missing upper bound.
 
-Classical orbit sparsity supports an exact chronological real/dyadic
-reformulation. Fixed independent rank-two systems at the natural places
-face a raw-sum approximation barrier. Unit-equation results restrict fixed
-prime support and finite dictionaries of periodic centers; source height
-bounds wholly smooth prefixes. These restrictions do not provide the
-required error or cofactor growth.
-
-An exact benchmark compares actual and formal prefixes. A two-parameter
-reset keeps completion heights and determinant fixed while precision and
-cofactor vary with source size. A switch construction realizes modular
-tests inside prescribed interior cells; additional actual source bits
-exclude the same finite samples.
-
-The classical dyadic and rational-cycle literature is integrated with
-its clock, rationality, and source qualifications. Entire interpolations
-supply exact complex examples and reproducible numerical portraits.
-A fresh assessment, recorded before comparison with the designated plan,
-favors actual-source arithmetic and gives the existing safe-budget
-crossing objective greater strategic weight. The fixed-horizon carry
-problem remains a concrete test; new estimates must have a quantified
-endpoint consequence. The report distinguishes proved statements,
-conditional implications, finite evidence, and open targets.
-The Collatz conjecture and universal reduction coverage remain open.
+The revised program joins deterministic family optimization with
+prescribed-source arithmetic, supported by the report's certificate
+theory, parity reductions, offset laws, and approximation results.
+A coefficient crossing inside the established safe budget would give
+descent. Its uniform existence, all-residual descent, universal reduction
+coverage, and the Collatz conjecture remain open. Written proofs,
+conditional implications, finite evidence, and open obligations retain
+their separate status.
 \end{abstract}
 
 \vfill
@@ -118,6 +113,10 @@ validation are supplied alongside this document in
 \newpage
 
 \input{sections/introduction}
+\clearpage
+\part{The current endpoint exclusion}
+\label{part:current-exclusion}
+\input{sections/growing_switch_exclusion}
 \clearpage
 \part{Shared foundations}
 \label{part:foundations}

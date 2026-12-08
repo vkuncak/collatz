@@ -1,3 +1,38 @@
+# Dependency review: uniform growing-family endpoint exclusion
+
+Date: 8 December 2026. Frozen research snapshot:
+`bc8728fa9da6aaa1f3cf5c06b529cbb06332566f`.
+
+| Report result | Dependencies and exact limits |
+| --- | --- |
+| Retained source and contract | Existing canonical checkpoint and parameter isometry, the certified sixteen valuations, original-target barrier equivalence, critical total, and declared no-suffix central band. No new source-membership law is assumed. |
+| Attained family maximum | Monotonicity of the ordered numerator in the cumulative positions; all `(2,1)` slots followed by the upper barrier profile attain the formal maximum. The nonempty trailing word is essential. All other pair patterns and compatible suffixes are bounded by it. |
+| Effective growing-slot exclusion | The sharp maximum, the exact 53-term rational rotation calibration, and the certified bound `Gamma_p>56`. Splitting shared sums into disjoint intervals preserves the constants. The strict opposite bound makes the integer ceiling safe at equality. |
+| Exclusion before the cut | An elementary affine ceiling/floor comparison, plus the progression's nonbase length bound. The base member retains separate actual and discrete endpoint certificates. |
+| Formal one-third threshold | A phase-uniform irrational-rotation average proved through geometric sums, continuous approximation, and jump envelopes; positive coordinate interpolation gives the lower-side near-completions. Neither actual source matching nor exact endpoint equality follows. |
+| Actual survivor restriction | An actual critical-band candidate is contained in the formal family if it retains those slots. Its exclusion then follows without a separate solution of the later source congruence. No exhaustive family cover is supplied. |
+| Switch-description complexity | Explicit specialization of the existing late-repetition theorem, with the full preceding-prefix time/height cost. This is not a new logarithmic-form bound, and growing run counts are still allowed. |
+| Necessary short signed returns | The earlier shallow-occupation lower bound, coefficient telescoping, exact finite logarithmic separation, and complete-word source-cylinder accounting. The signs concern multiplicative coefficients. A source-dependent contrary upper bound remains open. |
+| Generic occupation counterfamily | A mechanical valuation cylinder, elementary near-target estimates, injectivity, and smooth-value counting. The construction preserves the numerical target but changes the source and omits the full continuation contract. No unit theorem supplies missing prime support. |
+
+The report now gives deterministic family optimization and prescribed-source
+arithmetic complementary roles. A formal maximum can settle a class
+without a new source-bit theorem. Source arithmetic remains relevant when
+the relaxed class still admits the endpoint. Neither route reaches the
+global conclusion until its required candidate coverage and crossing or
+carry-transfer hypotheses have been proved.
+
+All previously frozen source hashes, plus the two newly integrated research
+components, are checked against the pinned snapshot. Earlier mathematical
+statements and proof environments are audited separately from editorial
+changes to the current assessment. Historical component receipts are not
+rewritten or represented as new test or Lean executions. The completed
+checks and limitations are recorded in [report_validation.json](report_validation.json).
+
+Earlier dependency entries below retain their historical scope.
+
+---
+
 # Dependency review: integrated literature and reassessment
 
 Date: 8 December 2026. Base:

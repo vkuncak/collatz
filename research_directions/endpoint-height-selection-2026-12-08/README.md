@@ -113,4 +113,3 @@ The aggregate preserves all 1,010 preceding report source hashes and
 the 30 frozen parent-component files. It does not rerun historical
 research suites or Lean, and it claims no external peer review. The
 component is frozen before its report integration and source citations.
-

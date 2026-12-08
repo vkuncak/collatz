@@ -93,4 +93,3 @@ citation, preservation and visual checks have separate receipts and are
 not mathematical samples. No nonbase full trajectory, historical-suite
 or Lean replay, source charge upper bound, unrestricted endpoint
 exclusion, or Collatz proof is claimed.
-

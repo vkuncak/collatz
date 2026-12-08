@@ -254,4 +254,3 @@ The full-exposure ledger does not handle other endpoint bands, other
 totals, the remaining source classes, or universal coverage by itself.
 Even a successful proof of (1) would complete this retained endpoint
 case, not the Collatz conjecture.
-

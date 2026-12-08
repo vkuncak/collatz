@@ -15,7 +15,7 @@
     "No actual-source charge bound, small-pair existence theorem, universal Collatz proof, external peer review or Lean replay is claimed."
   ],
   "sha256": {
-    "research_directions/endpoint-height-selection-2026-12-08/NEXT_SOURCE_STEP.md": "9475f1b08c50da2f6269e0bbc7c870dbb76b4071f90d4e8c5d3aeada78ced60a",
+    "research_directions/endpoint-height-selection-2026-12-08/NEXT_SOURCE_STEP.md": "6de6704507f608574fbae3eaedabca84b90296ddcc72280791e4bcf8ea54a597",
     "research_directions/endpoint-height-selection-2026-12-08/arithmetic/ENDPOINT_PRECISION_AND_HEIGHT.md": "c8d5d95c0d61c64ebafad33aec2339a5c65e59f09bc56bb0bef7be6dc065355d",
     "research_directions/endpoint-height-selection-2026-12-08/dynamics/FULL_EXPOSURE_BUDGET.md": "8f2fac438546bf6ec47a47c55772d2c993893ea3df110fff9940d9ab800617d3",
     "research_directions/endpoint-height-selection-2026-12-08/dynamics/INCOMING_STATE_COMPLETION.md": "45848d64c303e5083eaf600a77b10e31ab23727fa02525e427f76a49bf1c2180",
@@ -25,7 +25,7 @@
     "research_directions/endpoint-height-selection-2026-12-08/review/ARITHMETIC_REVIEW.md": "073afe9d894228a07e1aeeb8b61a3c9688594b488967b04536c47f909522b907",
     "research_directions/endpoint-height-selection-2026-12-08/review/arithmetic_controls.json": "90f4b8f476b0a14d313a02e8027906312a01815d960a455445bd9b0c3a43c94c",
     "research_directions/endpoint-height-selection-2026-12-08/review/verify_arithmetic_review.py": "5f8d1e09e68bf359425c6b86225d152b4f02f3065131689ae2daeecc60961c15",
-    "research_directions/endpoint-height-selection-2026-12-08/selection_fragment.tex": "01080c5a4a5a5e952f948d51c44cbf8908311cb9435bc84b8b42a5485e998614",
+    "research_directions/endpoint-height-selection-2026-12-08/selection_fragment.tex": "1731e3eb84cfa7177af93ea86fb8383fdef71856bbe613b0a23075d28618c810",
     "research_directions/endpoint-height-selection-2026-12-08/strategy/CENTRAL_BAND_CANDIDATE_HEIGHT.md": "9c47b4901be0e8610870e5dda5b300423ab1d0a2dfd361551263134beecbec94",
     "research_directions/endpoint-height-selection-2026-12-08/strategy/report_fragment.tex": "f6ca48c6443d7eed00ce5aff60c5aa5a9b643757a13cec40c4f83264e2f6e120",
     "research_directions/endpoint-height-selection-2026-12-08/strategy/validation.json": "292c5293886f1cf22eeeb4c1dc16c9695acf8fcb59d1ce024e5a891b343a59b8",

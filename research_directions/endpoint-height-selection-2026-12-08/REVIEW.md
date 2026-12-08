@@ -87,4 +87,3 @@ smaller-source mergers inside \(20\bmod27\) the main search.
 
 The actual-source charge estimate, charge-to-small-pair implication,
 unrestricted band exclusion and universal coverage remain open.
-

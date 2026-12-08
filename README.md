@@ -5,6 +5,25 @@ arithmetic and routes toward universal Collatz coverage. The goal is a
 complete proof, with every source, endpoint and coverage implication
 accounted for. The required uniform source bound remains open.
 
+## Main research direction
+
+The current priority is a smaller-source merger proof inside
+`S={x>0:x=20 mod27}`. Monks et al.,
+[Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22), proves that every
+divergent positive orbit and every nontrivial positive cycle meets this
+set. A certificate for the proposed induction must reach one or merge
+with a strictly smaller **member of S**; an arbitrary smaller predecessor
+outside S is insufficient. The repeated first-return word 111100 is the
+uniform stress test. This sufficient-set research is in progress.
+
+Further generic endpoint-lattice optimization is paused. The completed
+[endpoint component](research_directions/endpoint-height-selection-2026-12-08/README.md)
+records a full-preterminal conditional carry criterion and exact height
+limitations. Its source bound remains open. Its 28 files pass 8,648 primary
+and 500 independent review controls; the next report integration will
+include this completed work with the sufficient-set continuation.
+The currently published PDF is still the 461-page edition below.
+
 ## Current research checkpoints
 
 [Merged PR #36](https://github.com/vkuncak/collatz/pull/36) publishes the frozen
@@ -29,7 +48,12 @@ early-anchor count make the remaining actual-source selection task exact.
 Heavy charge has still not been shown to force a sufficiently small pair.
 These sources are frozen and remotely verified at
 **7a4acf164a739e90bd93ccad589becfc690bde44** and integrated into the
-current **461-page report**, Section 13, pp. 131–137.
+current **461-page report**, Section 13, pp. 131–137, in
+[merged PR #39](https://github.com/vkuncak/collatz/pull/39), whose published
+head **e4ab65c2c398290a80af00d5bc20d95e92cc721f** was verified as an
+ancestor of fetched main at **9281b553bbea980ccf8f33e5884be8e8e1c863d1**.
+The endpoint checkpoint continues from that exact head; its completed
+conditional results are being preserved before the sufficient-set pivot.
 
 The [consecutive-cofactor component](research_directions/source-cofactor-relations-2026-12-08/README.md)
 adds an exact normalized-height dichotomy, a guarded-window theorem
@@ -70,8 +94,9 @@ exclusion and universal Collatz coverage are not proved.
 **Main is the canonical home of merged work.** The user's latest request
 is for stacked checkpoints: publish a coherent PR, then continue immediately
 on a new branch based on its verified head, with the next PR targeting its
-parent. PRs #36, #37 and #38 are merged; the precision checkpoint
-follows the exact published PR #38 head and now targets main.
+parent. PRs #36 through #39 are merged. The active endpoint-height
+branch follows the exact published PR #39 head and will target main,
+with the parent head's ancestry verified after its merge.
 Parallel directions use separate owned directories on the current branch.
 The [branch registry](research_directions/BRANCHES.md) records exact bases,
 heads, dependencies and ownership. Merging or force-pushing requires the
@@ -118,13 +143,13 @@ Use Python 3.10 or newer. The research and integrity drivers below use the
 standard library:
 
 ```sh
-python research_directions/precision-constrained-lattice-2026-12-08/validate.py
+python research_directions/endpoint-height-selection-2026-12-08/validate.py
 python research_report/check_sources.py
 python tools/check_historical.py
 ```
 
-The current mathematical component records **15,076 primary exact assertions**,
-with **970** separately reported independent review controls,
+The latest mathematical component records **8,648 primary exact assertions**,
+with **500** separately reported independent review controls,
 with separate written uniform proofs and independent internal assistant
 reviews. The report checker verifies its frozen source dependencies and
 historical formal-artifact hashes; it does not run Lean. The archive checker

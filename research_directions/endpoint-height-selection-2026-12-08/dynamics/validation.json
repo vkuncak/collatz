@@ -1,0 +1,264 @@
+{
+  "actual_base": {
+    "L": 163,
+    "first_checkpoint_shortcut_time": 436,
+    "first_odd_checkpoint_descent": 216,
+    "first_shortcut_descent": 435,
+    "full_survivor_or_critical_endpoint_claim": false,
+    "m": 330,
+    "n": 346,
+    "r": 4
+  },
+  "assertions": 4218,
+  "categories": {
+    "actual_base_and_clock": 11,
+    "changed_truncation_scope": 4,
+    "formal_full_profiles": 3501,
+    "incoming_state_future_identity": 571,
+    "inherited_local_prices": 64,
+    "rational_envelopes": 18,
+    "separate_cutoff9_envelopes": 13,
+    "terminal_indexing": 36
+  },
+  "formal_full_profiles": [
+    {
+      "all_charged_blocks": 0,
+      "all_weight": 0,
+      "cutoff9_weight": 0,
+      "full_central_real_band": false,
+      "last_block": {
+        "a": 187,
+        "b": 346,
+        "c": 345,
+        "ell": 158,
+        "entry": 165,
+        "sigma": 258,
+        "u": 7,
+        "weight": 0
+      },
+      "old_all_weight": 0,
+      "prescribed_source_actual": false,
+      "profile": "minimum",
+      "terminal_odd_actual": false
+    },
+    {
+      "all_charged_blocks": 329,
+      "all_weight": 33000016,
+      "cutoff9_weight": 33000016,
+      "full_central_real_band": false,
+      "last_block": {
+        "a": 345,
+        "b": 346,
+        "c": 345,
+        "ell": 0,
+        "entry": 0,
+        "sigma": 0,
+        "u": 0,
+        "weight": 100304
+      },
+      "old_all_weight": 24775088,
+      "prescribed_source_actual": false,
+      "profile": "maximum",
+      "terminal_odd_actual": false
+    },
+    {
+      "all_charged_blocks": 22,
+      "all_weight": 2130320,
+      "cutoff9_weight": 2130320,
+      "full_central_real_band": false,
+      "last_block": {
+        "a": 283,
+        "b": 346,
+        "c": 345,
+        "ell": 62,
+        "entry": 120,
+        "sigma": 156,
+        "u": 58,
+        "weight": 0
+      },
+      "old_all_weight": 2130320,
+      "prescribed_source_actual": false,
+      "profile": "(60, 20)",
+      "terminal_odd_actual": false
+    },
+    {
+      "all_charged_blocks": 52,
+      "all_weight": 5139440,
+      "cutoff9_weight": 5139440,
+      "full_central_real_band": false,
+      "last_block": {
+        "a": 277,
+        "b": 346,
+        "c": 345,
+        "ell": 68,
+        "entry": 75,
+        "sigma": 115,
+        "u": 7,
+        "weight": 0
+      },
+      "old_all_weight": 5139440,
+      "prescribed_source_actual": false,
+      "profile": "(100, 50)",
+      "terminal_odd_actual": false
+    },
+    {
+      "all_charged_blocks": 82,
+      "all_weight": 8148560,
+      "cutoff9_weight": 8148560,
+      "full_central_real_band": false,
+      "last_block": {
+        "a": 299,
+        "b": 346,
+        "c": 345,
+        "ell": 46,
+        "entry": 47,
+        "sigma": 74,
+        "u": 1,
+        "weight": 0
+      },
+      "old_all_weight": 8148560,
+      "prescribed_source_actual": false,
+      "profile": "(140, 80)",
+      "terminal_odd_actual": false
+    },
+    {
+      "all_charged_blocks": 103,
+      "all_weight": 10233344,
+      "cutoff9_weight": 10233344,
+      "full_central_real_band": true,
+      "last_block": {
+        "a": 316,
+        "b": 346,
+        "c": 345,
+        "ell": 29,
+        "entry": 31,
+        "sigma": 48,
+        "u": 2,
+        "weight": 0
+      },
+      "old_all_weight": 10030400,
+      "prescribed_source_actual": false,
+      "profile": "(164, 100)",
+      "terminal_odd_actual": false
+    },
+    {
+      "all_charged_blocks": 63,
+      "all_weight": 6242784,
+      "cutoff9_weight": 6242784,
+      "full_central_real_band": false,
+      "last_block": {
+        "a": 340,
+        "b": 346,
+        "c": 345,
+        "ell": 5,
+        "entry": 47,
+        "sigma": 50,
+        "u": 42,
+        "weight": 0
+      },
+      "old_all_weight": 6256240,
+      "prescribed_source_actual": false,
+      "profile": "(200, 60)",
+      "terminal_odd_actual": false
+    },
+    {
+      "all_charged_blocks": 83,
+      "all_weight": 8248864,
+      "cutoff9_weight": 8248864,
+      "full_central_real_band": true,
+      "last_block": {
+        "a": 339,
+        "b": 346,
+        "c": 345,
+        "ell": 6,
+        "entry": 11,
+        "sigma": 15,
+        "u": 5,
+        "weight": 0
+      },
+      "old_all_weight": 2407296,
+      "prescribed_source_actual": false,
+      "profile": "(240, 80)",
+      "terminal_odd_actual": false
+    },
+    {
+      "all_charged_blocks": 46,
+      "all_weight": 4593328,
+      "cutoff9_weight": 4593328,
+      "full_central_real_band": false,
+      "last_block": {
+        "a": 345,
+        "b": 346,
+        "c": 345,
+        "ell": 0,
+        "entry": 1,
+        "sigma": 1,
+        "u": 1,
+        "weight": 79648
+      },
+      "old_all_weight": 0,
+      "prescribed_source_actual": false,
+      "profile": "(300, 45)",
+      "terminal_odd_actual": false
+    }
+  ],
+  "gaps": [
+    {
+      "first_positive_integer": 5704,
+      "intercept": "201053/30000",
+      "margin": "2479/2430000",
+      "name": "all_weight",
+      "slope": "5711/4860000"
+    },
+    {
+      "first_positive_integer": 1598,
+      "intercept": "201053/30000",
+      "margin": "3121/2430000",
+      "name": "all_count",
+      "slope": "10193/2430000"
+    },
+    {
+      "first_positive_integer": 42047,
+      "intercept": "389961284113/57386880000",
+      "margin": "3112823/57386880000",
+      "name": "cutoff9_weight",
+      "slope": "386437/2391120000"
+    },
+    {
+      "first_positive_integer": 747,
+      "intercept": "389961284113/57386880000",
+      "margin": "478052423/57386880000",
+      "name": "cutoff9_count",
+      "slope": "21778187/2391120000"
+    }
+  ],
+  "scope": {
+    "actual_source_weight_bound_proved": false,
+    "entry_cutoff_in_main_charge": false,
+    "external_peer_review_claimed": false,
+    "final_truncated_charge_retained": true,
+    "formal_central_controls_assert_terminal_odd_actualness": false,
+    "guard_at_n_plus_one_used": false,
+    "historical_suite_or_Lean_replay": false,
+    "incoming_C0": 13,
+    "local_incoming_state_controls_are_prescribed_source_trajectories": false,
+    "new_cut": "Q=n-1",
+    "new_visits": "p,...,n-1; exactly m",
+    "nonbase_full_trajectory_checked": false,
+    "old_q_and_old_weights_redefined": false
+  },
+  "sha256": {
+    "research_directions/endpoint-height-selection-2026-12-08/dynamics/FULL_EXPOSURE_BUDGET.md": "8f2fac438546bf6ec47a47c55772d2c993893ea3df110fff9940d9ab800617d3",
+    "research_directions/endpoint-height-selection-2026-12-08/dynamics/INCOMING_STATE_COMPLETION.md": "45848d64c303e5083eaf600a77b10e31ab23727fa02525e427f76a49bf1c2180",
+    "research_directions/endpoint-height-selection-2026-12-08/dynamics/report_fragment.tex": "5645be64e145be561c1fcaeb551f3d5bb139727f1e9a18bf603ce0bf4542f4a9",
+    "research_directions/endpoint-height-selection-2026-12-08/dynamics/verify_full_exposure.py": "58aa69ffdda10e4e120d797396d59faba0dca913f395cf60c929aeb2340f175b",
+    "research_directions/entry-cutoff-envelope-2026-12-08/CUTOFF_ENVELOPE.md": "7fd5dd7bd66581d4477f4a41194265937c72486e675a9043f8777db7d584390a",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/ENDPOINT_FILTER_AND_COFACTOR_HEIGHT.md": "c8e9052a3267ef2ad7fdd9ec79d2f89b201c3c41ea4a151ab635f657a0f118cf",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md": "9e940d61b45388c165ef0c30b97d7a195a636aaf3e7f56c96cd66cf7fa494467",
+    "research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md": "f0d82aaad5e049d9ecfc6a8535bbe2482ee7fa50c05e3a0834b3b2fff36b4b53",
+    "research_directions/residual-carry-lifting/BEATTY_CARRY_PRUNING.md": "2642ed214bdf8abc4df435e3a626fa9e229263a86a3868d1a36a2806f955797d",
+    "research_directions/source-bit-forcing-2026-12-08/dynamics/FIRST_BLOCK_VARIATION_CREDIT.md": "f1fd5251780e8567858ccec56efdac110866ce0855d73486b47e370586de51c4",
+    "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55"
+  },
+  "status": "passed"
+}

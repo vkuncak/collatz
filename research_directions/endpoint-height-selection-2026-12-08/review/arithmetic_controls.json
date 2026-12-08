@@ -1,0 +1,87 @@
+{
+  "assertions": 182,
+  "categories": {
+    "actual_base_ordered_cofactor": 1,
+    "actual_base_shortcut_clock": 6,
+    "both_boundary_visits_included_once": 3,
+    "carry_corridor_with_nonzero_incoming_term": 12,
+    "early_anchor_box_allows_exact_zero_negative_control": 2,
+    "even_reduction_loses_precision": 3,
+    "fifteen_step_integer_envelope": 2,
+    "forced_correction_can_be_exact": 1,
+    "formal_fixed_depth_cutoff9": 3,
+    "formal_fixed_depth_full_exposure": 12,
+    "formal_profiles_explicitly_not_actual": 3,
+    "fourteen_steps_are_insufficient_negative_control": 1,
+    "full_cofactor_telescope": 3,
+    "h_equals_horizon_terminal_oddness": 1,
+    "h_exceeds_horizon_total_obstruction": 1,
+    "incoming_state_endpoint_boundaries": 6,
+    "independent_adjacent_gap_vectors": 7,
+    "independent_exact_threshold_arithmetic": 9,
+    "late_anchor_nonvanishing": 7,
+    "late_anchor_nonvanishing_at_full_precision": 2,
+    "late_anchor_source_power_envelope": 8,
+    "no_final_valuation_used_by_upper_ledger": 3,
+    "sharp_generic_candidate_boundary": 60,
+    "terminal_anchor_integer_boundaries": 24,
+    "wrong_old_plus_restarted_tail_negative_control": 2
+  },
+  "independent_formal_profiles": [
+    {
+      "actual_prescribed_continuation": false,
+      "cutoff9_weight": 15372064,
+      "formal_depth": 1,
+      "weight": 15372064
+    },
+    {
+      "actual_prescribed_continuation": false,
+      "cutoff9_weight": 1051322,
+      "formal_depth": 5,
+      "weight": 1064143
+    },
+    {
+      "actual_prescribed_continuation": false,
+      "cutoff9_weight": 0,
+      "formal_depth": 31,
+      "weight": 0
+    }
+  ],
+  "scope": {
+    "actual_base_shortcut_replay_ends_at_time": 436,
+    "candidate_sharpness_examples_are_generic_algebra": true,
+    "early_zero_box_asserts_actual_critical_survival": false,
+    "formal_fixed_depth_profiles_assert_actualness": false,
+    "historical_suite_or_Lean_replay": false,
+    "incoming_state_controls_are_prescribed_sources": false,
+    "new_source_weight_bound": false,
+    "nonbase_full_source_materialized": false
+  },
+  "status": "passed",
+  "thresholds": [
+    {
+      "first_positive_integer": 5704,
+      "intercept": "201053/30000",
+      "name": "all_weight",
+      "slope": "5711/4860000"
+    },
+    {
+      "first_positive_integer": 1598,
+      "intercept": "201053/30000",
+      "name": "all_count",
+      "slope": "10193/2430000"
+    },
+    {
+      "first_positive_integer": 42047,
+      "intercept": "389961284113/57386880000",
+      "name": "cutoff9_weight",
+      "slope": "386437/2391120000"
+    },
+    {
+      "first_positive_integer": 747,
+      "intercept": "389961284113/57386880000",
+      "name": "cutoff9_count",
+      "slope": "21778187/2391120000"
+    }
+  ]
+}

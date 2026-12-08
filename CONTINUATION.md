@@ -2,8 +2,8 @@
 
 Date: **8 December 2026 — research resumed with stacked PR checkpoints**.
 Canonical baseline: **main** at
-**163ca39ed37721aad70c659bae9bd001df300347**, after
-[merged PR #38](https://github.com/vkuncak/collatz/pull/38).
+**9281b553bbea980ccf8f33e5884be8e8e1c863d1**, after
+[merged PR #39](https://github.com/vkuncak/collatz/pull/39).
 That first stacked checkpoint, **research/source-bit-forcing-2026-12-08**,
 was published and verified at **d47c63095e608ea2668aef52ec867f17a90574c1**.
 Its ancestry in the fetched main was verified after the merge.
@@ -19,16 +19,81 @@ Its published report head is remotely verified at
 is frozen and remotely verified at
 **cba54f8743c93f79a779454a1b716afacc4784ce**. Its published report head
 was verified as an ancestor of fetched main after the merge.
-Current branch: **research/precision-constrained-lattice-2026-12-08**,
+Fourth checkpoint: [merged PR #39](https://github.com/vkuncak/collatz/pull/39),
+**research/precision-constrained-lattice-2026-12-08**,
 based on that exact published PR #38 head. Its intended merge order is
-after PR #38; its PR now targets main because the parent has merged.
+after PR #38; its published head was verified as an ancestor of fetched
+main after its own merge.
 The mathematical component is frozen and remotely verified
 at **7a4acf164a739e90bd93ccad589becfc690bde44**. It proves the exact
 coefficient lattice at a specified dyadic precision and sharp unrestricted
 odd-pair geometry. The current **461-page report** integrates it in
-Section 13, pp. 131–137. Publication of this report checkpoint is next,
-followed by the still-open actual-source height selection task.
-No branch was rebased or force-pushed.
+Section 13, pp. 131–137. Its report head is published and remotely
+verified at **e4ab65c2c398290a80af00d5bc20d95e92cc721f**.
+Current branch: **research/endpoint-height-selection-2026-12-08**,
+based on that exact published PR #39 head, with intended merge order
+after PR #39 and a forthcoming PR targeting main. The completed 28-file
+endpoint component passes 8,648 primary controls and 500 independent
+review controls with 47 bindings. It is being frozen as the last checkpoint
+before the user's new research priority. The published PDF remains the
+461-page parent edition; the following sufficient-set checkpoint will
+integrate both completed continuations. No branch was rebased or force-pushed.
+
+## Latest steering: sufficient-set mergers are the main search
+
+The user supplied a helper's research recommendation and requested that
+it guide the work. The main search is now smaller-source mergers within
+`S={x>0:x=20 mod27}`. The primary Monks et al. theorem (arXiv:1204.3904v2,
+Theorem 6.4, printed pp. 22–23) confirms that every divergent positive orbit
+and nontrivial positive cycle meets S. It does not assert backward
+sufficiency. Prove each member reaches one or merges with a strictly
+smaller member of S; induction inside S and the coverage theorem would
+then settle all positive inputs. The automatic predecessor 18k+13 of
+27k+20 lies outside S and is not an induction certificate.
+
+Current exploration is isolated under
+`research_report/build/sufficient-set-next/`: arithmetic owns smaller-S
+inverse certificates and dyadic normalization; expanding owns repeated
+111100 first returns and merger experiments; global owns the primary
+coverage audit and exact induction bridge. The lead owns report and Git.
+The first-return stress map is F(x)=(81x+65)/64, with actual first-return
+word 111100 on its guarded S cylinder. A finite-depth percentage does not
+settle its unbounded repeated-word family or the remaining residue classes.
+
+Pause further optimization of the current endpoint lattice. The completed
+component below remains a proved conditional interface. Reopen that route
+only with a source-specific link from excessive actual charge to the
+required small pair. A secondary project is relative descent in the
+long-ascent integer samples n=2^h a−1, especially h=floor(b/3) and deadline 2b;
+ambient almost-all theorems alone do not give a relative bound on that sample.
+Pointwise Mersenne work should give original-target descent or a smaller
+source merger for an explicit unbounded r-set, without the old endpoint
+deadline as an artificial requirement.
+
+## Completed endpoint component awaiting publication
+
+The [endpoint component](research_directions/endpoint-height-selection-2026-12-08/README.md)
+proves the conditional full-exposure carry criterion on visits p,...,n−1:
+`W_all*<=21000m` suffices for m>=5704, or `5 B_all*<=m` for m>=1598.
+The source bounds are unproved. A separate cutoff-nine class has
+19500m and m/6 criteria at its stated thresholds. Full actual survival
+supplies the longer guards; the old q-truncated block can change when
+extended, so the new weight is not old weight plus an appended tail.
+
+The actual critical endpoint extends precision to P_n=U_n+8, by more than
+L/2 bits. Single terminal rows and accurate recenterings have large reduced
+height; endpoint labels change integer lifts in the terminal span. Three
+endpoints suffice after odd reduction, without a small-pair existence claim.
+Distinct alternative endpoint cofactors have reduced coordinates>2^P_n.
+Heavy full-interval charge supplies shallow terminal anchors with a one
+among 15 following guarded valuations; late such anchors keep generic
+full-precision vectors nonzero, but not small enough for the certificate.
+An exact incoming-state future correction contributes only a boundary term.
+
+Ordinary proofs, three primary suites and two independent review suites
+are complete. The aggregate preserves all 1,010 previous report sources and
+30 frozen parent files. No full nonbase source, historical-suite or Lean
+replay, actual-source charge bound or Collatz proof is claimed.
 
 ## Goal, authorization, and current ownership
 
@@ -41,14 +106,12 @@ Record exact dependencies and merge order in the
 force-push without the corresponding authorization.
 
 The lead owns shared guidance, report, aggregate review and Git. The
-current component is
-`research_directions/precision-constrained-lattice-2026-12-08/`:
-arithmetic owns `arithmetic/`, dynamics owns `geometry/`, and strategy
-owns `strategy/`. Independent review files have separate ownership
-under `review/`; only the lead edits aggregate and shared files. The 26-file
+completed endpoint component has separately owned arithmetic, dynamics
+and strategy sources with independent reviews. Active mathematical
+exploration follows the sufficient-set assignments above. The 26-file
 source-bit component is frozen at d47c630, the 22-file cutoff component
-at 77de963, and the 32-file cofactor component at cba54f8; do not edit
-their files in place.
+at 77de963, the 32-file cofactor component at cba54f8, and the 30-file
+precision component at 7a4acf1; do not edit their files in place.
 
 The new [precision component](research_directions/precision-constrained-lattice-2026-12-08/README.md)
 proves that a suitably placed valuation one makes the precision-weighted

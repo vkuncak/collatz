@@ -10,6 +10,31 @@ A source-family result or conditional endpoint exclusion is an intermediate
 milestone; completion means a valid argument for every positive integer.
 Do not infer closeness to a proof from the number of intermediate results.
 
+## Current research priority
+
+The user's latest steering on 8 December 2026 makes smaller-source mergers
+inside the sufficient set `S={x>0:x=20 mod27}` the main search. Verify and
+retain the precise Monks et al. Theorem 6.4 coverage statement. A successful
+induction certificate must reach one or merge with a strictly smaller
+**member of S**. An arbitrary smaller predecessor outside S is not a
+certificate for this induction. Track actual parity guards, integrality,
+positivity, S membership and strict size separately.
+
+Use repeated `111100` first returns as a uniform stress test: fixed-depth
+coverage percentages do not account for the residue classes left as the
+number of expanding returns grows. Keep long-initial-ascent samples as a
+secondary actual-integer test. Any density theorem used on those samples
+must give a relative estimate on the specified progression.
+
+Pause further optimization of the endpoint lattice. Preserve completed
+conditional results and their exact remaining gap. Reopen that route only
+with a mechanism connecting excessive charge on the prescribed orbit to
+the required small odd pair. Continue a pointwise Mersenne argument when it
+offers original-target descent or a smaller-source merger on an explicit
+unbounded parameter set; the existing endpoint deadline is not mandatory.
+
+## Checkpoint workflow
+
 The user's latest instruction on 8 December 2026 is to resume research
 and publish **stacked PR checkpoints**, each based on the preceding PR
 branch, so they can later be merged into main in order. This supersedes

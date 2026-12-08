@@ -1,0 +1,512 @@
+{
+  "checks": {
+    "actual_odd_checkpoint_in_near_target_interval": 12097,
+    "all_intermediate_shortcut_guards": 17461,
+    "constructed_example_all_odd_visits_near_target": 5,
+    "constructed_example_all_states_distinct": 5,
+    "constructed_example_source_interval": 5,
+    "constructed_horizon_precedes_original_cut": 9,
+    "constructed_source_differs_from_actual_normalized_residual_source": 3,
+    "counting_hypothesis_implies_distinctness": 9,
+    "cutoff_candidate_lower_bound": 9,
+    "cutoff_forbidden_upper_bound": 9,
+    "cutoff_implies_strict_existence": 9,
+    "every_shift_has_prime_outside_fixed_set": 14826,
+    "exact_actual_affine_identity": 12097,
+    "exact_actual_valuation": 12097,
+    "exact_source_candidate_count": 27,
+    "exact_source_interval_endpoints": 27,
+    "example_satisfies_uniform_counting_hypothesis": 5,
+    "exhaustive_covered_source_count_bound": 13,
+    "exhaustive_exact_cylinder_count": 13,
+    "finite_residual_checkpoint_integrality": 3,
+    "first_source_is_in_cylinder": 27,
+    "full_terminal_odd_source_filter": 27,
+    "generic_occupation_slope_and_constant_comparison": 1,
+    "generic_visit_count_exceeds_contract_demand": 9,
+    "mechanical_coefficient_strict_range": 12097,
+    "mechanical_offset_bound": 12097,
+    "mechanical_valuations_are_one_or_two": 27,
+    "missing_terminal_bit_creates_even_endpoint": 13,
+    "near_target_bound_induction_base": 1,
+    "near_target_bound_induction_increment": 1,
+    "same_residual_family_mersenne_target": 3,
+    "shift_height_bound": 33408,
+    "shift_maps_are_injective_on_sources": 13,
+    "small_control_distinct_states": 2747,
+    "small_interval_source_filter_equivalence": 131840,
+    "source_above_unchanged_target": 2752,
+    "terminal_odd_source_residue_is_odd": 27
+  },
+  "constructed_examples": [
+    {
+      "L": 32,
+      "actual_odd_checkpoint_count": 9,
+      "actual_residual_normalization_b": null,
+      "actual_states_sha256": "27f0dc221ceb4d45bd4aece065a39d5f4b7e401cde43c446df2c6fd0334c4750",
+      "actual_valuations_sha256": "e330c04f5be4b54879c158a5b634fe9e5cfbc781052f0175d7859e565c8a185e",
+      "all_intermediate_shortcut_states_above_target": true,
+      "all_odd_states_distinct": true,
+      "all_odd_states_in_N_to_5N": true,
+      "all_shifted_numerators_have_prime_outside_fixed_set": true,
+      "attempts_to_find_example": 1,
+      "candidate_count_power_of_two": 19,
+      "centers_u_d": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "certified_sixteen_prefix_claimed": false,
+      "counting_hypothesis_passed": true,
+      "covered_source_count_upper_bound": "41067",
+      "dictionary_cutoff": 576,
+      "fixed_primes": [
+        2,
+        3
+      ],
+      "h": 8,
+      "last_odd_endpoint_hex": "0x19a102cd5",
+      "original_full_cut_or_terminal_cell_claimed": false,
+      "prescribed_residual_source_used": false,
+      "same_mersenne_exponent_residual_r": null,
+      "source_hex": "0x100001bfb",
+      "target": "2^L-1",
+      "total_valuation": 12
+    },
+    {
+      "L": 64,
+      "actual_odd_checkpoint_count": 17,
+      "actual_residual_normalization_b": null,
+      "actual_states_sha256": "f7b348fa1ab862ae4c7a8167bbc05542c99e2a86116d197a42fa52d3ffdf76c7",
+      "actual_valuations_sha256": "8ade8956759151df78e731b9abaee9eb3d55589ca18d4e888b18f70c96ff6405",
+      "all_intermediate_shortcut_states_above_target": true,
+      "all_odd_states_distinct": true,
+      "all_odd_states_in_N_to_5N": true,
+      "all_shifted_numerators_have_prime_outside_fixed_set": true,
+      "attempts_to_find_example": 1,
+      "candidate_count_power_of_two": 38,
+      "centers_u_d": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "certified_sixteen_prefix_claimed": false,
+      "counting_hypothesis_passed": true,
+      "covered_source_count_upper_bound": "257091",
+      "dictionary_cutoff": 576,
+      "fixed_primes": [
+        2,
+        3
+      ],
+      "h": 16,
+      "last_odd_endpoint_hex": "0x1486ba080023ca187",
+      "original_full_cut_or_terminal_cell_claimed": false,
+      "prescribed_residual_source_used": false,
+      "same_mersenne_exponent_residual_r": null,
+      "source_hex": "0x10000000001be5bfb",
+      "target": "2^L-1",
+      "total_valuation": 25
+    },
+    {
+      "L": 163,
+      "actual_odd_checkpoint_count": 41,
+      "actual_residual_normalization_b": 1,
+      "actual_states_sha256": "8af24b929b18abb3359d0fb6cb5815b5e571abf90187df059010b423fa6c5b82",
+      "actual_valuations_sha256": "7541fcbcf33b2795fb2e81ec5c28c5731f044dbd909b08f9cde0655c4e3cae86",
+      "all_intermediate_shortcut_states_above_target": true,
+      "all_odd_states_distinct": true,
+      "all_odd_states_in_N_to_5N": true,
+      "all_shifted_numerators_have_prime_outside_fixed_set": true,
+      "attempts_to_find_example": 1,
+      "candidate_count_power_of_two": 99,
+      "centers_u_d": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          17,
+          9
+        ]
+      ],
+      "certified_sixteen_prefix_claimed": false,
+      "counting_hypothesis_passed": true,
+      "covered_source_count_upper_bound": "119898218769141524004",
+      "dictionary_cutoff": 5184,
+      "fixed_primes": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "h": 40,
+      "last_odd_endpoint_hex": "0xa8b8b452291fe821000000000e40b4a673f1062ef",
+      "original_full_cut_or_terminal_cell_claimed": false,
+      "prescribed_residual_source_used": false,
+      "same_mersenne_exponent_residual_r": 4,
+      "source_hex": "0x8000000000000000000000000ad0140abc9be5bfb",
+      "target": "2^L-1",
+      "total_valuation": 63
+    },
+    {
+      "L": 1459,
+      "actual_odd_checkpoint_count": 365,
+      "actual_residual_normalization_b": 0,
+      "actual_states_sha256": "882d26d4a83d4f695729093910cd02d6b3383a892b4b9d4f5a36a27282aa88c0",
+      "actual_valuations_sha256": "41ad834ee9d999a39e6577e91283a14c479773d4cc92540136f4b5dbb82b461e",
+      "all_intermediate_shortcut_states_above_target": true,
+      "all_odd_states_distinct": true,
+      "all_odd_states_in_N_to_5N": true,
+      "all_shifted_numerators_have_prime_outside_fixed_set": true,
+      "attempts_to_find_example": 1,
+      "candidate_count_power_of_two": 882,
+      "centers_u_d": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          17,
+          9
+        ]
+      ],
+      "certified_sixteen_prefix_claimed": false,
+      "counting_hypothesis_passed": true,
+      "covered_source_count_upper_bound": "31317981737970645104245591860",
+      "dictionary_cutoff": 5184,
+      "fixed_primes": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "h": 364,
+      "last_odd_endpoint_hex": "0xf34257a9fc579eedac4cd75e885c4b0f47db16f083448fb47ef5eb80f0d62b480a87effd051c23319774c8398b182ae96d01f1251eed2cfbb72b1d93a6d36fa7e0171e351cadc9b88000000000000000000000000000000000000000000000000000000000000000000000000000323f93f5fad80334e7eed1e3d83a2e71cb4b0b9a85be4b0d2cf13dceca18f54b81d071c92ccffe1f124858f49cc9cb9b5ead1af15a7c3ab952159d8201a9e0fa83765b7b4ccdf6661",
+      "original_full_cut_or_terminal_cell_claimed": false,
+      "prescribed_residual_source_used": false,
+      "same_mersenne_exponent_residual_r": 6,
+      "source_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a70a86f60f46e33a1b6d757dc9fb0ab53dfe70004efeb8912df9d915d6b830ce40ff4a3c69bf38b6b273843dae09b00f543d4e8af3ace3cdfaf2667310a374fead0140abc9be5bfb",
+      "target": "2^L-1",
+      "total_valuation": 576
+    },
+    {
+      "L": 13123,
+      "actual_odd_checkpoint_count": 3281,
+      "actual_residual_normalization_b": 4,
+      "actual_states_sha256": "5995d03f82a62cfc1135d48ca3848f865b52397b298d223ef36e9c0722f21f6a",
+      "actual_valuations_sha256": "c92c89d9f4025ac5b641c4d11ca4ff9e5f83c5e8337bbe46096168f2f3bb7118",
+      "all_intermediate_shortcut_states_above_target": true,
+      "all_odd_states_distinct": true,
+      "all_odd_states_in_N_to_5N": true,
+      "all_shifted_numerators_have_prime_outside_fixed_set": true,
+      "attempts_to_find_example": 1,
+      "candidate_count_power_of_two": 7924,
+      "centers_u_d": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          17,
+          9
+        ]
+      ],
+      "certified_sixteen_prefix_claimed": false,
+      "counting_hypothesis_passed": true,
+      "covered_source_count_upper_bound": "11599750081331050824311888894376562884",
+      "dictionary_cutoff": 5184,
+      "fixed_primes": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "h": 3280,
+      "last_odd_endpoint_hex": "0xcca5f246eb2513d9fce748b5fd193ddc7b01cb06d5aa627228a7fda75d69f04d281359771faf3f35d42fddda0bd7badca81cccaaa24a5e3719689a877e67818e51ca23629691068769b8c1b224b2228e9b583dcc48747e2168b80124f64fb490b32524ef8b9e40d9b4393eb5b390a42d4db8634c18ea24f49943ec2e85b7934374dda00d2a853e7f9e320da3c8f49886f4f428d553dea4d4181a97f9350b9213545800f019dd5170d5a1786dc1e5cdd3f8fe7f7487415124d53acbd9660c3f10471641e9b781df269c722aa96a30bc1c1e54312095536b6b65827915f9e81d8f17f62ec69f2329b6fe362e5cca5c85a565e2bd63d7ec00fe13185b47e13f25b487f537bdbd8e5f111aeff181630e2df78f102fa1723b8cf979b368499aad499b7075a4ad1a8da79dd0f6a81329af10ae97c84678c2319dcb6fc2325cdaeae135d28b73135705a0cd60d0871cdcc7d2ed94bffdb51534964611a6c9aa85e1bd12bc96932e3963f46ea92eefa2642c1e36e0751928c90f8f6cd3a71975b4717f00fe56faad6b54fcb613272f7964e08973e889829da355844f85af238e6ebef080db665e6ca95cbbe92dae28bde2a2d1915aefb46b7456e2d552ee5f93dab9003d641157aafeb12d402acb2b318a6857603c2f03a68f8f1cd29bfbab124def592322b307cc980e588dc7ad070ac553ca610f4f3edd3ea75ba01f78b328b3fc33892f273e11956ba932be85e3655a47111e521fd0389bea696b97bb8a86c1461a27501b799e3c37a370b1c2d0fcf6a2ddfd55709925cbf041e1ae05491f0b4a68812d17a2da0e573bcf35b6e811c0035ea3f0f2f8c39e99c1edeb1a058ecd2088792a200910b4daab3ab117b0edc1cdf881f115770ce6fcde1ac56281e02f4ce2d8214da0db2948141c7c82000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000313247518063d6888f6dc93faf626713ee05e652c67c7a1b3a1bd582728614de309aff369cb2be49925487883141d9493f4e0d5dee1a8b5bd3c64705b6dd01fd97467413831a5f907693fcdc8fe0d356b3e6ad9d3276b7f2027517c861551adf34a9ddaa08449b8f29398c22149419a1f040b459eb612e1fbde2739819b906d1248828c4587b3fe47c4738f1e61b2aac7b1344b0b72cf3bb613e7a5c27a0df2fe5ea759eeae4afac553fac7fa06ac3690e00e0c49fa48973a373e5a0c94edde471450d78be5594b94dab98505f776929f4547580dd7b991182def225fc1ce2ed63788792c7e3ea2e7334165f0b092c32420164ce1162cb55193fe5d5da66c52643592b679ad36ebecb6787676c146e2c71157f94feb83f3b89a9a2c003b325241a62062918a23ad7db9688c32d298fde5f7dc1b8ad208838a0dfd5010e2000218c7c946ff934fb84d8258591fec0b1754f50c3f4362c0f242af9fe3fdfc5e426fdc02bf5f9737677d36e8d6600f02bfdf6261cf23791bfad2dd12c52714fe4473b2335f4b6825e19d7c76f52ccd2978918a69aab485566f4134a16360db03355d2f55127bef08f442c2d1a98f8dabedd70ba031b35b3bf5dab1f0f39684e3eaf90b83a2f3b68891d7932c94c451f18f50170eaf766180ba8af5ec366fe7e71ecab89d338c8e5f048bbad4d8686cb8b49f47b5db164296496e729da21271d35e104fca2aa1bb1e53fc161524863be898330113be3a557495327a165a940cac4e97bc84c275d36405f384bf22f7f8f6757e96250e348c06e054768982eccfff4040d26d322b3ab246387cd0fa33cb118797168ec93d6c1b09ea691b409b8ade44fb2b664330dfe23138778b93962b19ee271dbdeca7b41fc80d5981b54dade914357445331610581ae1531",
+      "original_full_cut_or_terminal_cell_claimed": false,
+      "prescribed_residual_source_used": false,
+      "same_mersenne_exponent_residual_r": 8,
+      "source_hex": "0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ec54301f67165fbc770b4a265e0feec8ff171ea49fa2f6a734d3de197c0f2514c42b6a92cb2d6e3f55bc0d18a8d6bc696c5125d0d3cd513694efadf900f6d7f669fc007aeaeb129c61af19515fb4550158aff03dfe706760b7119c21da23debfc754883bc7b353f9048772931f0a01e44f89c6e41f6aeda40db1938d1769280890bfbbab007d79cc9233bfdc5bf2dffdd83768d2404e0fbbbb80816dea7910c464b9349ad84dba4b3ab2ca795f778a3684ae10de8bdef856365eeeb8725731143714082c7075c9b00cdcceba8bd3eef7ede1afda3bd111e3fd7f95944dc9ac2905b789bfd66fa8374889c7723f17a3d22ef8d94e07e8fee0290b666561bf4d2088b7e77669079cf23791cbd6873ba8398cfb8e22f48531513e31742e4056783d90ffc2ece8242d3706a373c1868e3a75e551e1b8e7a80f885bce82bf8c20a8dad92398d768b09422e8652e8f36356dabc5b85adbde24b6711c6b7ad9aeca032e7828890b1b3493c33a228e5062896528ceffae6b9b90e29e11b0d3e684093a3070e94b92ae4afee53fdc71e6c7d29ca5c1769a27c90bba2c47489309a8665db023433373c5a81841ca0a49fa1f692f1b63bb98ba5a47a03e405476c8efad513c125d5d8e24fdd3afc34178afe0d4ad0a534b0fba05d9bbb7ace78e3352b4b4d090d68625a630d357b835b94a233b080444d0ae43642f45ffc1f3c00060dc2807ff6719b0d16d476d2f4168108550f1eff5a1cbc0ff4c83c2c134309a148256284cb34a6eb8ddd216a640689725ba9c59a5dfdce1ffd163fa83d83c62a8bc71d2041a70a86f60f46e33a1b6d757dc9fb0ab53dfe70004efeb8912df9d915d6b830ce40ff4a3c69bf38b6b273843dae09b00f543d4e8af3ace3cdfaf2667310a374fead0140abc9be5bfb",
+      "target": "2^L-1",
+      "total_valuation": 5198
+    }
+  ],
+  "cutoff_controls": {
+    "cutoff_cases": [
+      {
+        "L": 256,
+        "counting_condition_passed": true,
+        "cutoff": 256,
+        "dictionary_size": 1,
+        "h": 64,
+        "prime_count": 1
+      },
+      {
+        "L": 257,
+        "counting_condition_passed": true,
+        "cutoff": 256,
+        "dictionary_size": 1,
+        "h": 64,
+        "prime_count": 1
+      },
+      {
+        "L": 273,
+        "counting_condition_passed": true,
+        "cutoff": 256,
+        "dictionary_size": 1,
+        "h": 68,
+        "prime_count": 1
+      },
+      {
+        "L": 576,
+        "counting_condition_passed": true,
+        "cutoff": 576,
+        "dictionary_size": 3,
+        "h": 144,
+        "prime_count": 2
+      },
+      {
+        "L": 577,
+        "counting_condition_passed": true,
+        "cutoff": 576,
+        "dictionary_size": 3,
+        "h": 144,
+        "prime_count": 2
+      },
+      {
+        "L": 593,
+        "counting_condition_passed": true,
+        "cutoff": 576,
+        "dictionary_size": 3,
+        "h": 148,
+        "prime_count": 2
+      },
+      {
+        "L": 5184,
+        "counting_condition_passed": true,
+        "cutoff": 5184,
+        "dictionary_size": 4,
+        "h": 1296,
+        "prime_count": 8
+      },
+      {
+        "L": 5185,
+        "counting_condition_passed": true,
+        "cutoff": 5184,
+        "dictionary_size": 4,
+        "h": 1296,
+        "prime_count": 8
+      },
+      {
+        "L": 5201,
+        "counting_condition_passed": true,
+        "cutoff": 5184,
+        "dictionary_size": 4,
+        "h": 1300,
+        "prime_count": 8
+      }
+    ],
+    "elementary_log_bound_used": "log2(L)<=sqrt(L) for L>=16, proved in note"
+  },
+  "scope": "Exact finite controls of the written uniform generic-source counterfamily; same Mersenne targets, different actual sources. No prescribed residual full-horizon survivor, central-band counterexample, uniform residual descent, or Lean replay.",
+  "small_exhaustive_controls": {
+    "cases": [
+      {
+        "L": 8,
+        "candidate_count": 16,
+        "covered_sources": 4,
+        "entirely_uncovered_sources": 12,
+        "h": 2,
+        "theorem_forbidden_upper_bound": 2025,
+        "total": 3
+      },
+      {
+        "L": 9,
+        "candidate_count": 32,
+        "covered_sources": 5,
+        "entirely_uncovered_sources": 27,
+        "h": 2,
+        "theorem_forbidden_upper_bound": 2304,
+        "total": 3
+      },
+      {
+        "L": 10,
+        "candidate_count": 64,
+        "covered_sources": 7,
+        "entirely_uncovered_sources": 57,
+        "h": 2,
+        "theorem_forbidden_upper_bound": 2601,
+        "total": 3
+      },
+      {
+        "L": 11,
+        "candidate_count": 128,
+        "covered_sources": 6,
+        "entirely_uncovered_sources": 122,
+        "h": 2,
+        "theorem_forbidden_upper_bound": 2916,
+        "total": 3
+      },
+      {
+        "L": 12,
+        "candidate_count": 128,
+        "covered_sources": 6,
+        "entirely_uncovered_sources": 122,
+        "h": 3,
+        "theorem_forbidden_upper_bound": 4332,
+        "total": 4
+      },
+      {
+        "L": 13,
+        "candidate_count": 256,
+        "covered_sources": 7,
+        "entirely_uncovered_sources": 249,
+        "h": 3,
+        "theorem_forbidden_upper_bound": 4800,
+        "total": 4
+      },
+      {
+        "L": 14,
+        "candidate_count": 512,
+        "covered_sources": 7,
+        "entirely_uncovered_sources": 505,
+        "h": 3,
+        "theorem_forbidden_upper_bound": 5292,
+        "total": 4
+      },
+      {
+        "L": 15,
+        "candidate_count": 1024,
+        "covered_sources": 7,
+        "entirely_uncovered_sources": 1017,
+        "h": 3,
+        "theorem_forbidden_upper_bound": 5808,
+        "total": 4
+      },
+      {
+        "L": 16,
+        "candidate_count": 512,
+        "covered_sources": 7,
+        "entirely_uncovered_sources": 505,
+        "h": 4,
+        "theorem_forbidden_upper_bound": 7935,
+        "total": 6
+      },
+      {
+        "L": 8,
+        "candidate_count": 64,
+        "covered_sources": 11,
+        "entirely_uncovered_sources": 53,
+        "h": 1,
+        "theorem_forbidden_upper_bound": 1350,
+        "total": 1
+      },
+      {
+        "L": 8,
+        "candidate_count": 8,
+        "covered_sources": 3,
+        "entirely_uncovered_sources": 5,
+        "h": 3,
+        "theorem_forbidden_upper_bound": 2700,
+        "total": 4
+      },
+      {
+        "L": 8,
+        "candidate_count": 2,
+        "covered_sources": 2,
+        "entirely_uncovered_sources": 0,
+        "h": 4,
+        "theorem_forbidden_upper_bound": 3375,
+        "total": 6
+      },
+      {
+        "L": 8,
+        "candidate_count": 1,
+        "covered_sources": 1,
+        "entirely_uncovered_sources": 0,
+        "h": 5,
+        "theorem_forbidden_upper_bound": 4050,
+        "total": 7
+      }
+    ],
+    "centers_u_d": [
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "fixed_primes": [
+      2,
+      3
+    ],
+    "total_sources_examined_in_cylinders": 2747
+  },
+  "source_sha256": {
+    "GENERIC_OCCUPATION_OBSTRUCTION.md": "6c0452f055573546f76ee623c24e3288b2838111c3beab5a314237d7ce4a5db3",
+    "verify_occupation.py": "76ec09b3a01c9cef50a6a2fab79e78ec251294eff9186423ac8136fc9c504852"
+  },
+  "status": "passed",
+  "total_checks": 263819
+}

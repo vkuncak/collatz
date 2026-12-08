@@ -1,13 +1,22 @@
 # Current continuation checkpoint
 
-Date: **8 December 2026 — source-contract tests and occupation criterion**.
-Base: main at `abc7ae71ba8f1faf64fef0bebf50321d7aca5ab6`, after merged
-[PR #26](https://github.com/vkuncak/collatz/pull/26).
+Date: **8 December 2026 — growing switch exclusion and signed returns**.
+Research base: `81b9d1d63d1ec969c6fcbf0633e3c300237d70cd` on
+[draft PR #27](https://github.com/vkuncak/collatz/pull/27).
+Main baseline: `abc7ae71ba8f1faf64fef0bebf50321d7aca5ab6`, after PR #26.
 Continuation branch: `research/source-contract-tests-2026-12-08`.
 
 ## Read first
 
 The newest research component is
+[occupation and switch extensions](research_directions/occupation-and-switch-extensions-2026-12-08/README.md).
+It proves a uniform central-band exclusion for sufficiently long initial
+switch blocks with every remaining completion allowed, an explicit
+source-dependent description bound, and necessary signed-return counts.
+Its generic occupation counterfamily changes the starting source and is
+not a counterexample to the prescribed-source contract.
+
+Its frozen immediate dependency is
 [source-contract tests](research_directions/source-contract-tests-2026-12-08/README.md).
 Read its two proof notes, internal review, and validation record before
 extending the aggregate-loss or finite-switch claims. It gives a new
@@ -103,6 +112,59 @@ report source hashes and formal artifacts were checked for integrity;
 the historical Python research suites and Lean proofs were not replayed.
 The new component has not been integrated into the report PDF.
 
+## Results of the occupation and switch extension round
+
+The complete proofs and scope distinctions are in the new component.
+The main conclusions are:
+
+1. **A growing switch family is excluded from the critical central band.**
+   Put `q_*(m)=ceil((36341(m-1)+1545000)/108477)`. If the continuation
+   after the certified prefix starts with `q_*(m)` consecutive
+   `(1,2)/(2,1)` slots, every positive formal completion respecting
+   total `s=U_n` and all barriers ends below the declared band. No
+   suffix is fixed. This uses an attained maximum over the whole
+   family. For every progression member `j>=1`, the required
+   `2q_*(m)` odd positions fit before the existing cut. The exact
+   asymptotic threshold of this formal endpoint method is `m/3`
+   slots; below it by a fixed margin, formal near-completions remain
+   available without a full source assertion.
+2. **Constant-switch descriptions must grow with the source.**
+   If an actual slot prefix has `Q` slots and `R` constant-switch runs,
+   with `Q<=2L`, then `55+3Q<55[6*10^16(r+1)]^R`.
+   In particular `r>=50(R+1)^2` implies `Q<3^(r-1)`.
+   This is a corollary of the prior late repetition theorem, retaining
+   its preceding-prefix cost. Growing run count can satisfy it;
+   no unconditional decoder rejection is obtained.
+3. **A survivor must have many short signed returns.** Define
+
+       g_*(m) = max(0,ceil(2825881*m/477000000 - 69073559/3000000)).
+
+   Between shallow visits `delta_i<=3`, at least `g_*(m)` consecutive
+   return gaps have at most 52 odd steps and 86 divisions. Their log
+   coefficient changes have absolute value greater than `1/61`.
+   The whole return sequence must change sign at least
+   `max(0,ceil(g_*(m)/243)-1)` times. Both signs also have explicit
+   linear lower counts. A contrary source-dependent upper bound would
+   exclude the original central band; that upper bound remains open.
+4. **Generic near-target restrictions do not supply that upper bound.**
+   At the same targets `N=2^L-1`, other actual sources can have at least
+   `floor(L/4)+1` distinct odd checkpoints in `[N,5N)`, each escaping
+   every shift in any specified fixed center/prime dictionary. The
+   construction has an explicit sufficient cutoff. It does not use
+   `z_r`, the certified prefix, the full later horizon, or the terminal
+   cell. It limits a generic argument without refuting one using the
+   actual residual source.
+
+The base calibration distinguishes discrete and real endpoints: at `r=4`,
+123 initial pair slots put the maximum below every admissible odd central
+endpoint; 124 put it below the real band, while the uniform formula gives
+125. These formal-family exclusions are separate from the actual
+trajectory's failure at odd index 216.
+
+Ordinary proofs, exact finite controls, and independent internal assistant
+reviews are recorded separately. Earlier components and receipts, the
+report PDF, and historical formal artifacts remain unchanged.
+
 ## Next concrete decision
 
 Read `reassess:contract` and `reassess:decoder` in the
@@ -122,6 +184,12 @@ before expanding computation.
    needed: finite trajectory replay and the new conditional inequality
    do not provide that upper bound. The strict loss test also cannot
    hold if every exposed slack is at most three.
+   A new alternative is an upper bound violating the short-return or
+   sign-change counts. A finite return dictionary does not supply the
+   phase-unit theorem's fixed-prime coverage: the generic counterfamily
+   rules out deriving it from actualness, distinctness, and bounded
+   height alone. A direct complete-word cylinder test at a shallow
+   return still requires at least `(L-65)/2` preceding parameter bits.
 
 2. **Full-source arithmetic:** the fixed-base three-bit decoder is proved
    for declared `(1,2)/(2,1)` slots and fixed outside valuations. Seek a
@@ -134,6 +202,13 @@ before expanding computation.
    chosen switch family is not enough. If a half-unit family already
    lies strictly above its integer candidate, its base gap excludes it
    without decoding; reprocessing those examples may add no restriction.
+   The initial pair language has now been excluded from the critical
+   central band at the explicit growing threshold `q_*(m)`, with all
+   remaining completions permitted. Do not repeat that settled case.
+   The next useful extension must handle paths that leave this language
+   earlier, or prove an exhaustive cover by further controlled families.
+   The source-dependent run-count corollary permits arbitrary growing
+   complexity and does not supply such a cover.
 
 3. **Require the transfer:** an approximation result must imply one of
    these exclusions or a separately stated sufficient crossing condition.

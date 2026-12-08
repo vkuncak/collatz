@@ -1,0 +1,87 @@
+\subsection{The exact closure obligation for a complete proof}
+\label{completionnew:section}
+
+The ultimate goal concerns every positive integer. A source-family
+contradiction is a useful intermediate result, but it must be connected
+to exhaustive reduction coverage. Let $T$ be the shortcut Collatz map.
+A sound smaller-input certificate for $x>1$ consists of $1\le u<x$,
+nonnegative integers $a,b$, and a proved identity of actual iterates
+$T^a(x)=T^b(u)$. Every integer and branch condition belongs to the
+certificate; a real affine continuation is insufficient.
+
+\begin{theorem}[Relative certificate closure]
+\label{completionnew:closure}
+Let $R\subseteq\{2,3,\ldots\}$. If every $x>1$ outside $R$ has a
+sound smaller-input certificate, and every $x\in R$ has one as well,
+possibly supplied by a different source argument, then every positive
+integer reaches one under $T$.
+\end{theorem}
+\begin{proof}
+Use strong induction on $x$. The case $x=1$ is immediate. A certificate
+for $x>1$ gives $T^a(x)=T^b(u)$ with $u<x$. By induction $u$ reaches
+one, and every later point of its trajectory also reaches one, using
+$1\mapsto2\mapsto1$ after the first arrival. Thus $x$ reaches one.
+The smaller endpoint need not belong to $R$.
+\end{proof}
+
+Neither universal coverage premise is supplied by this theorem. The
+prescribed progression $r=4+2^{54}j$, and even the broader collection
+$N_r=2^{2\cdot3^r+1}-1$, have not been proved counterexample-complete.
+A source reduction must connect the original $N_r$ to the clock at
+$2z$ and reduce below $N_r$. Other endpoint bands and totals, residual
+parameter classes, actual crossing or direct descent, and complementary
+certificate coverage remain separate obligations. A stronger theorem
+may bypass some gates, but a proof must justify that replacement.
+\source{research_directions/changing-slack-renewals-2026-12-08/strategy/PROOF_COMPLETION_CONTRACT.md}
+
+\subsection{Why small normalized carry alone does not force crossing}
+\label{completionnew:formal}
+
+The following control retains the actual prefix $P$ and original
+coefficient, then continues by a positive real affine recurrence. It
+explicitly drops actual oddness after $P$ and does not have the critical
+total or the required central-band endpoint.
+
+\begin{proposition}[A deep formal continuation with tiny carry]
+\label{completionnew:deep-control}
+Set every formal valuation after $p=16$ to one. Then for $h\ge0$,
+\[
+ S_{p+h}=51+h,\qquad \Gamma_{p+h}=\Gamma_p(3/2)^h,
+ \qquad y_{p+h}=(3/2)^h(y_p+1)-1.
+\]
+The slack is nondecreasing and at least $50$, the real checkpoints
+stay above the original target, and the coefficient never crosses below
+one. Yet
+\begin{equation}
+ \Delta e=\frac2{3\Gamma_p}\bigl(1-(2/3)^d\bigr)
+ <\frac1{36}<\frac m{60}.
+ \label{completionnew:carry}
+\end{equation}
+The unchanged renewal count satisfies $B_*=0$, at most the final
+truncated block is short, and $U_n-S_n\ge50$.
+\end{proposition}
+\begin{proof}
+The formal map $y\mapsto(3y+1)/2$ gives the displayed affine formulas.
+Every barrier increment is one or two, so subtracting valuation one
+makes slack nondecreasing. Moreover,
+\[
+ \delta_p=\lfloor(L+18)\kappa\rfloor-L-58>L/2-32\ge49.5,
+\]
+using $\kappa>3/2$ and $L\ge163$. Thus its integer value is at least
+$50$. The checkpoints increase from the guarded $y_p$, and the
+coefficient increases from $\Gamma_p>24$. Sum the original carry
+increments for $h=1,\ldots,d$ to get~\eqref{completionnew:carry};
+$m\ge330$ suffices for its last inequality.
+In a block with internal length $\ell$, all valuations one give
+$u+\ell=\delta_a\ge50$, so it cannot belong to the expensive set.
+A complete block has $\delta_a+1\ge51$ visits. The critical-total gap
+follows from nondecreasing slack at $n$.
+\end{proof}
+
+For the accessible base source, the actual valuation at index $17$ is
+two. The formal first one-valued checkpoint is twice the actual next
+odd checkpoint and is even. This exact oddness failure prevents treating
+the control as an actual source orbit. The example separates carry from
+crossing only in its stated relaxation; it does not contradict the
+conditional critical-band theorems.
+\source{research_directions/changing-slack-renewals-2026-12-08/strategy/PROOF_COMPLETION_CONTRACT.md}

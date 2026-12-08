@@ -29,6 +29,10 @@ main-consolidation preference supersedes the earlier default of opening
 a new stacked branch after every milestone. Frozen historical workflow
 notes retain their original dates and do not override this policy.
 
+The [branch registry](research_directions/BRANCHES.md) records current
+ownership and the disposition of older remote tips. Update it whenever
+an active branch's role or integration order changes.
+
 Preserve checkpoint commits, push coherent work before accumulating a
 large unpublished local state, and verify published heads. The PR
 workflow remains in place; merging or force-pushing requires the

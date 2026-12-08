@@ -1,3 +1,43 @@
+# Dependency review: reconstructed changing-slack renewals
+
+Date: 8 December 2026.
+Research snapshot: 29954f07112df5041d64955940ec773968b32b8e.
+Parent main: e731a87a42f0c29361c10958a13299b836807c8e.
+
+| New conclusion | Inputs and exact scope |
+|---|---|
+| Terminal-depth ledger | Published original-scale renewal partition, phase-aware endpoint price and exact rational maximization. The final truncated block is included. The prescribed-source weighted count is open. |
+| Direct sufficient count | Retained strict-loss lower bound, terminal weights and the exact nonbase size threshold. At most m/29 expensive blocks suffices; it is not asserted unconditionally. |
+| Adjacent-level mechanical residence | Mechanical factor complexity, one combined guarded strip, doubled ternary divisibility and inherited actual distinctness. Arbitrary two-level slack words need not have that complexity. |
+| Full switching family and its exclusion | Explicit positive formal valuations, exact phase bounds, critical-total endpoint algebra, cap score and actual mechanical residence. The construction asserts the real band, not source integrality. |
+| Deep-entry count | Positive variation of the same slack process and exact original indices. No additional guard at q+1 follows. |
+| Early-endpoint word injection | Exact Mersenne prehistory, bounded terminal levels, original guarded strip and actual distinctness. Negative labels bookkeep prehistory only. Dictionary size remains unbounded by this theorem. |
+| Two-sided CRT capacity | Exact affine word recurrences, terminal oddness and coprime dyadic/ternary moduli. Generic center realization is not realization of the prescribed source. |
+| Nested source refinements | Frozen source isometry for a fixed prefix; compatible restrictions combine at maximum precision. Moving word lengths and overlapping windows cannot be counted independently. |
+| Universal closure | Exhaustive smaller-source reduction certificates and strong induction. The chosen source progression is not proved counterexample-complete. |
+| Small-carry control | A formal all-one continuation preserves positive barriers and has small carry, while critical total and actual oddness fail. It is a limitation of that implication, not a Collatz counterexample. |
+
+No new deep external theorem is imported. The inherited phase estimates,
+source isometry and Rhin-based actual distinctness retain their previous
+attribution and source-access limitations. Fresh finite controls and
+internal review are not a new audit or proof of those external inputs.
+
+The [component provenance](../research_directions/changing-slack-renewals-2026-12-08/PROVENANCE.md)
+and [review](../research_directions/changing-slack-renewals-2026-12-08/REVIEW.md)
+separate preserved published work, fresh reconstruction, finite controls
+and remaining obligations. All 844 parent source bindings and 188 formal
+hashes remain unchanged. The report adds 32 sources and preserves every
+prior statement, proof environment and label. Fragment differences are
+limited to two explicitly audited fraction-layout adjustments.
+
+The bounded-entry component being developed on this same integration
+branch is subsequent work. Its stronger weighted deep-entry estimate and
+formal-family controls are not inputs to this PDF. The next positive
+obligation is a source-dependent upper budget for shallow renewal entries.
+Other bands, totals, actual crossing and universal coverage remain separate.
+
+---
+
 # Dependency review: carry after the adaptive stop
 
 Date: 8 December 2026.

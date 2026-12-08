@@ -1,0 +1,89 @@
+\section{Carry after the adaptive stop}
+\label{postnew:section}
+
+This continuation advances the part of the original carry sum that
+Section~\ref{uppernew:section} leaves unresolved. A new actual residence
+bound excludes the complete delayed bounded-ramp family. An exact renewal
+ledger gives a sufficient upper bound on expensive short blocks, and
+source refinement extends the exponentially small carry certificate
+whenever its added precision completes further steps. All three results
+retain the original source, target, and coefficient. The uniform bound
+$e_{q+1}-e_{p+1}\le m/60$ remains open.
+\source{research_directions/post-stopping-carry-2026-12-08/README.md}
+
+\subsection{Contract and the later-carry obligation}
+\label{postnew:contract}
+
+Retain the complete source contract of
+Section~\ref{uppernew:contract}: $r=4+2^{54}j$, $j\ge0$,
+$L=2\cdot3^r+1$, original target $N=2^L-1$, and prescribed source
+$z=(3^{L+2}+13)/128$. The sixteen certified valuations have total
+$S_p=51$ at $p=16$. The shortcut clock starts at $2z$; checkpoint
+$y_i$ occurs at time $1+S_i$. Set
+\[
+ n=\lfloor17L/8\rfloor,\quad m=n-p,\quad
+ d=\lfloor3m/4\rfloor,\quad q=p+d,
+\]
+and retain the original definitions
+\[
+ U_i=\lfloor(L+i+2)\kappa\rfloor-L-7,\quad
+ \delta_i=U_i-S_i,\quad
+ \Gamma_i=\frac{3^{L+i+2}}{2^{L+7+S_i}},\quad
+ \kappa=\log_2 3.
+\]
+The positive carry satisfies
+\begin{equation}
+ e_{i+1}-e_i=\frac1{3\Gamma_i},\qquad
+ y_i=\Gamma_i(2^L+e_i),\qquad
+ \Delta e=e_{q+1}-e_{p+1}.
+ \label{postnew:carry}
+\end{equation}
+Every retained feasible loss failure has
+\begin{equation}
+ \Delta e>\frac{34703m-12194703}{1800000}.
+ \label{postnew:necessary}
+\end{equation}
+An upper bound $\Delta e\le m/60$ would contradict this for
+$m\ge2593$. The full feasibility, critical total, endpoint arithmetic,
+and no-suffix central band are retained wherever an endpoint implication
+uses them. A guarded actual prefix does not assert those future data.
+
+The first adaptive stop is
+$\tau=\min\{i>p:S_i>U_p\}$. The earlier theorem makes the carry
+$e_\tau-e_{p+1}$ exponentially small. The later sum starts with
+the visit at $\tau$ and retains its actual $\Gamma_\tau$;
+no new coefficient normalization is introduced there.
+\source{research_directions/post-stopping-carry-2026-12-08/POST_STOPPING_SYNTHESIS.md}
+
+\input{sections/post_stopping_arithmetic}
+\input{sections/post_stopping_renewal}
+\input{sections/post_stopping_precision}
+
+\subsection{What would complete the upper-bound step}
+\label{postnew:next}
+
+The new results give two concrete next obligations. The original-scale
+renewal partition would prove $\Delta e<m/60$ if the prescribed source
+had at most $m/40$ blocks of four visits or fewer; the weighted variant
+also discounts short blocks with a sufficiently large undershoot.
+Alternatively, enough successful source refinements would retain a
+small carry budget through the exposed cut. Neither the count bound
+nor the required pointwise success of refinement has been proved.
+
+The residence theorem does rule out the full long constant-slack tail
+used in the prior formal obstruction. That construction remains valid
+in the real relaxation. Actual integrality and distinctness now reject
+this particular completion, while changing-slack words and shorter
+episodes remain possible. The residence majorant alone is still above
+the desired total carry budget at slack one.
+
+The next source task is therefore to restrict changing-slack short
+renewals, or to force advances of the exact refinement certificate.
+Repeating the scalar Yu envelope after the initial stop cannot supply
+that restriction because it is already implied by the guards on this
+horizon. A stronger joint arithmetic estimate is not ruled out. The
+adjacent-cofactor coverage criterion of Section~\ref{uppernew:section}
+remains another conditional route. A full central-band exclusion would
+still leave the other bands, lower totals, broader safe-budget crossing,
+and universal reduction coverage.
+\source{research_directions/post-stopping-carry-2026-12-08/POST_STOPPING_SYNTHESIS.md}

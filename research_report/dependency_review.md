@@ -1,3 +1,48 @@
+# Dependency review: carry after the adaptive stop
+
+Date: 8 December 2026.
+Research snapshot: 8826071c3d17f71c6be43c95e93ef6149323ce03.
+Parent main: 4a8096f4d986e6d04879616b3adec24a1005d384.
+
+| New conclusion | Inputs and exact scope |
+|---|---|
+| Actual constant-slack residence | Guarded strip diameter, elementary k+1 mechanical-factor count, doubled ternary divisibility of equal-past-word odd endpoints, and inherited actual distinctness. The prefix is actual and guarded through b<=n. |
+| Same-level aggregate bound | The same endpoint dictionary shared by disjoint intervals; no bound on the number of intervals or changing-slack occupation follows. |
+| Full delayed-ramp exclusion | The frozen formal construction's tail length, conservative boundary rounding, and the new actual residence theorem. The inequalities conflict throughout L>=3500; the formal theorem itself is unchanged. |
+| Original-scale renewal ledger | Positive valuations, exact original coefficients, sharp cumulative-budget maximization, anchor bookkeeping, and a last possibly truncated block. No coefficient or incoming carry is reset. |
+| Short-block sufficient bound | Exact per-visit block ratios and the original exposed-cut length. 40B_4<=m, or the sharper B_* version, supplies m/60; neither source count is proved. |
+| Later scalar redundancy | Retained guards, original shortcut clock, exact kappa comparisons, and the inherited numerical Yu constant. Parity runs must begin after the stop and include their terminal oddness symbol. |
+| Enlarged-precision certificate | Original source residue, positive valuations, sharp relative-budget maximization, exact geometric tail, and inherited integer early-window certificate. Added precision does not itself count new steps. |
+| Exact-credit algorithm | Exact rational carry credit and a maximal permissible precision budget. A finite cap or no-progress rule gives termination, not a uniform certificate through the cut. |
+| Crossing resolution and fixed-cylinder counts | Terminal-oddness precision and the frozen source isometry. Counts over fixed cylinders do not imply a moving-horizon distribution or a pointwise overshoot bound. |
+| Base-source controls | Exact integer replay at r=4, with distinct certificate, odd-checkpoint, and shortcut-descent boundaries. Finite nonbase controls use modest fixed modular budgets only. |
+
+No new deep external theorem is imported. The inherited Yu and rotation
+estimates retain their previous scope. Actual distinctness uses the
+previous Rhin-based argument, with its existing original-source access
+limitation. The elementary factor dictionary was already established in
+the report. Internal review and finite controls do not provide a fresh
+proof or source audit of those inherited external inputs.
+
+The [new component](../research_directions/post-stopping-carry-2026-12-08/README.md)
+and [review](../research_directions/post-stopping-carry-2026-12-08/REVIEW.md)
+record full statements, proofs, provenance, finite controls, corrections,
+and limits. All 821 prior research bindings and 188 historical formal
+hashes remain unchanged; 23 new files are pinned to the snapshot. The
+report preserves 1,229 prior labels, 344 statement blocks, and 323 proof
+environments. Two mathematical fragments are exact copies; the third
+has only the explicitly recorded deletion of a directional word in prose.
+The earlier report records and historical cleanup are preserved.
+
+The next missing implication is a prescribed-source upper bound on
+expensive short renewals while slack changes, or a pointwise argument
+forcing enough successful source refinements. Excluding the entire old
+constant-slack ramp narrows the obstruction, but does not supply that
+count or the uniform m/60 estimate. Other endpoint bands, totals, broader
+crossing, and universal coverage remain separate obligations.
+
+---
+
 # Dependency review: actual carry upper bounds
 
 Date: 8 December 2026.

@@ -2,47 +2,52 @@
 
 This repository studies finite reduction certificates, actual source
 arithmetic, and routes toward universal Collatz coverage. The current
-work proves upper bounds for the prescribed source's early carry;
-the sufficient upper bound over the whole exposed interval remains open.
+work bounds carry after an adaptive stop and excludes the full delayed
+constant-slack ramp as an actual trajectory. The sufficient upper bound
+over the whole exposed interval remains open.
 
-## Current research: actual carry upper bounds
+## Current research: carry after the adaptive stop
 
-The [394-page report](research_report/collatz_ordinal_report.pdf) integrates
-the new proofs in **Section 6, pp. 65–75**. Start with
-[CONTINUATION.md](CONTINUATION.md) for the exact source, original target,
-horizon, guards, and next proof obligation.
+The [406-page report](research_report/collatz_ordinal_report.pdf) integrates
+the new proofs in **Section 7, pp. 75–86**. Start with
+[CONTINUATION.md](CONTINUATION.md) for the original source, target,
+clock, guards, horizon, and next proof obligation.
 
-- **Actual cumulative upper bound.** The entire known initial window
-  has exponentially small normalized carry in L. An integer certificate
-  gives 259,555,656,054,285 further odd steps at the first nonbase
-  parameter. Its length is still Theta(r/log r)=o(m).
-- **Adaptive stopped bound.** Carry remains small until the cumulative
-  valuation first exceeds the initial barrier. All earlier guards follow.
-  Exact modular source precision determines this prefix and its carry,
-  retaining the terminal-oddness bit.
-- **The full-window gap.** Propagating the initial bound gives leading
-  coefficient 0.181705m. The full central-band endpoint gives
-  0.16151555...m. Neither reaches the sufficient target m/60.
-- **Conditional arithmetic certificate.** An injective adjacent-cofactor
-  unit equation gives a full-cut upper bound under explicit group/coset
-  coverage. The required source coverage is not proved.
+- **Actual residence bound.** A guarded actual interval at constant
+  integer slack c has at most `2*ceil(12(L+c)/19)+1` visits. This
+  excludes the full long slack-one tail in the previous delayed-ramp
+  construction throughout its range L>=3500. The formal construction
+  remains valid; its complete actualness is now ruled out.
+- **Original-scale renewal upper bound.** The whole carry is priced
+  by block length and undershoot, without resetting the coefficient.
+  At most m/40 blocks with four visits or fewer would suffice for
+  the desired upper bound m/60. That source count is not yet proved.
+- **Extended source-precision certificate.** A growing extra bit
+  budget preserves the earlier exponentially small carry bound at an
+  enlarged stop. An unresolved valuation can consume the extra bits,
+  so a uniform number of additional odd steps is not asserted.
+- **Finite continuation control.** On the base source, exact-credit
+  refinement adds 66 actual checkpoints while retaining total carry
+  below 2^(-37), then stops. Nonbase controls use modest fixed modular
+  precision, not a full trajectory or its moving-barrier stop.
 
-The original target remains N=2^L-1. A full critical central-band survivor
-would require carry greater than (34703m-12194703)/1800000.
-Proving an upper bound m/60 would contradict this for m>=2593.
-The new early estimates and conditional certificate do not establish
-that uniform upper bound or an unrestricted central-band exclusion.
-Other bands, lower totals, coefficient crossing, and universal coverage
-remain separate obligations.
+The original target remains N=2^L-1. A retained feasible loss failure
+requires carry greater than (34703m-12194703)/1800000. Proving the
+uniform upper bound m/60 would contradict it for m>=2593. The next
+source task is to restrict expensive changing-slack renewals or force
+enough successful precision refinements. The full upper bound,
+unrestricted central-band exclusion, other bands and totals,
+coefficient crossing, and universal coverage remain open.
 
 | Read | Purpose |
 |---|---|
-| [Report and reading guide](research_report/README.md) | Integrated proofs, exact compiled locations, and current limitations |
-| [Continuation checkpoint](CONTINUATION.md) | Fixed contract and the remaining later-carry problem |
-| [Actual carry upper bounds](research_directions/source-carry-upper-bound-2026-12-08/README.md) | Early and adaptive upper bounds, finite precision, full-window gap, and cofactor certificate |
-| [Source carry and delayed entry](research_directions/source-occupation-2026-12-08/README.md) | Preserved formal controls, carry target, source precision, rank and shifted-state coverage |
-| [Actual survivor constraints](research_directions/source-cover-continuation-2026-12-08/README.md) | Exact covers, actual order/distinctness, prime support and escape |
-| [Historical archive](historical/README.md) | Earlier reports, verification cycles, overview, and isolated replay instructions |
+| [Report and reading guide](research_report/README.md) | Integrated proofs, exact compiled locations, and current limits |
+| [Continuation checkpoint](CONTINUATION.md) | Fixed contract and the remaining quantitative source obligation |
+| [Carry after the adaptive stop](research_directions/post-stopping-carry-2026-12-08/README.md) | Actual residence, delayed-ramp exclusion, renewal prices, and exact refinement |
+| [Earlier actual carry upper bounds](research_directions/source-carry-upper-bound-2026-12-08/README.md) | Initial estimates, full-window gap, and conditional cofactor certificate |
+| [Source carry and delayed entry](research_directions/source-occupation-2026-12-08/README.md) | Preserved formal ramp, exact carry, source precision, and rank criteria |
+| [Actual survivor constraints](research_directions/source-cover-continuation-2026-12-08/README.md) | Exact covers, actual distinctness, prime support and escape |
+| [Historical archive](historical/README.md) | Earlier reports, verification cycles, and isolated replay instructions |
 
 ## Repository layout
 
@@ -67,12 +72,12 @@ Use Python 3.10 or newer. The research and integrity drivers below use the
 standard library:
 
 ```sh
-python research_directions/source-carry-upper-bound-2026-12-08/validate.py
+python research_directions/post-stopping-carry-2026-12-08/validate.py
 python research_report/check_sources.py
 python tools/check_historical.py
 ```
 
-The new mathematical component records **274,985 finite exact assertions**,
+The new mathematical component records **275,437 finite exact assertions**,
 with separate written uniform proofs and independent internal assistant
 reviews. The report checker verifies its frozen source dependencies and
 historical formal-artifact hashes; it does not run Lean. The archive checker

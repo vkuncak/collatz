@@ -1,0 +1,269 @@
+\subsection{An actual carry bound at enlarged source precision}
+\label{postprecision:section}
+
+Retain the prescribed source
+\[
+ r=4+2^{54}j,\quad L=2\cdot3^r+1,\quad N=2^L-1,
+ \quad z=(3^{L+2}+13)/128,
+\]
+the actual sixteen-valuation prefix, and $p=16$, $t=S_p=51$.
+Write
+\[
+ U_i=\lfloor(L+i+2)\kappa\rfloor-L-7,
+ \quad \kappa=\log_2 3,
+ \quad \Gamma_i=\frac{3^{L+i+2}}{2^{L+7+S_i}},
+\]
+\[
+ n=\lfloor17L/8\rfloor,\quad m=n-p,
+ \quad d=\lfloor3m/4\rfloor,\quad q=p+d,
+\]
+\[
+ \Delta=U_p-t,\quad \theta_p=\{(L+p+2)\kappa\},
+ \quad f_p=2^{-\theta_p}\in(1/2,1),
+ \quad \Gamma_p=2^{\Delta+\theta_p}.
+\]
+The original normalized carry satisfies
+$e_{i+1}-e_i=1/(3\Gamma_i)$; no coefficient is reset below.
+The following bounds assume neither later guards nor a future critical
+total. A later central-band exclusion would still retain all hypotheses
+of that contract.
+
+For an integer budget $B\ge0$, let $W_B$ be the complete actual word
+after $P$ whose additional cumulative total is at most $B$. Put
+\[
+ \ell_B=|W_B|,\qquad
+ \tau_B=p+\ell_B+1=\min\{i>p:S_i>t+B\},
+\]
+\[
+ w_h=S_{p+h}-t,\qquad
+ A_B=\sum_{h=1}^{\ell_B}\frac{2^{w_h}}{3^{h+1}},
+ \qquad e_{\tau_B}-e_{p+1}=A_B/\Gamma_p.
+\]
+Source precision $t+B+1=52+B$ determines this word, its carry, and
+the index $\tau_B$. It need not determine $S_{\tau_B}$: the last
+included increment uses $S_{\tau_B-1}$.
+
+\begin{lemma}[Sharp carry cost of a precision refinement]
+\label{postprecision:refinement}
+Let $B'>B\ge0$ be integers, $\ell=\ell_B$, and
+$k=\ell_{B'}-\ell_B$. If $k\ge1$, then
+\begin{equation}
+ 0<A_{B'}-A_B
+ \le \frac{2^{B'-k+1}}{3^{\ell+1}}
+       \bigl(1-(2/3)^k\bigr)
+ \le \frac{2^{B'}}{3^{\ell+2}}.
+ \label{postprecision:refinement-cost}
+\end{equation}
+If $k=0$, the difference is zero. The final bound is sharp over words
+sharing the fixed stopping word $W_B$. Every new checkpoint satisfies
+\[
+ \Gamma_{p+\ell+j}\ge
+ \frac{\Gamma_p3^{\ell+j}}{2^{B'}},\qquad 1\le j\le k.
+\]
+\end{lemma}
+\begin{proof}
+Positive remaining valuations give
+$w_{\ell+j}\le B'-k+j$. Therefore
+\[
+ A_{B'}-A_B
+ \le \frac{2^{B'-k}}{3^\ell}
+      \sum_{j=1}^k\frac{2^j}{3^{j+1}},
+\]
+which is the first bound. The function
+$2^{1-k}(1-(2/3)^k)$ decreases for positive integer $k$: its
+successive ratio is at most $5/6$. Its maximum is $1/3$ at $k=1$.
+To attain the resulting bound, append one valuation taking the
+additional total to $B'$, then a valuation exceeding that budget.
+Since $B'>B$, this preserves the old stopping word. The coefficient
+inequality follows directly from its original definition.
+\end{proof}
+The fixed-word sharpness is realized on a prescribed-source cylinder.
+It does not assert sharpness for a specified ordinary parameter at its
+moving budget.
+
+Put $\tau_0=\tau_\Delta$ and $\ell=\tau_0-p-1$. The previous
+actual stopping theorem gives its guards and
+\begin{equation}
+ e_{\tau_0}-e_{p+1}
+ \le \frac{f_p2^{1-\ell}}3\bigl(1-(2/3)^\ell\bigr)
+ <\frac23\,2^{-\ell}.
+ \label{postprecision:old-stop}
+\end{equation}
+The empty case is zero and also satisfies the final strict inequality.
+
+\begin{theorem}[The same exponential bound at enlarged precision]
+\label{postprecision:enlargement}
+For any integer $0\le h\le\ell$, set
+\[
+ R=\left\lfloor\frac{31h}{53}\right\rfloor+1,
+ \qquad \tau_R=\min\{i>p:S_i>U_p+R\}.
+\]
+Every original-target guard holds through $\tau_R-1$, and $\tau_R<q$.
+Moreover
+\begin{equation}
+ 0\le e_{\tau_R}-e_{p+1}<\frac89\,2^{-h}<2^{-h}.
+ \label{postprecision:enlarged-bound}
+\end{equation}
+Every newly completed checkpoint, if any, has
+$\Gamma_i>3\cdot2^{h-1}$ for $\tau_0\le i<\tau_R$.
+\end{theorem}
+\begin{proof}
+The exact integer comparison $3^{53}>2^{84}$ gives
+$2^R\le2(3/2)^h$. Equality in this intermediate comparison is
+allowed when $h=0$. Lemma~\ref{postprecision:refinement}, with
+$B=\Delta$ and $B'=\Delta+R$, bounds the extra carry by
+\[
+ \frac{f_p2^R}{3^{\ell+2}}
+ \le\frac{2f_p}{9}\,2^{-h}
+ <\frac29\,2^{-h}.
+\]
+Add \eqref{postprecision:old-stop} and use $\ell\ge h$ to obtain
+\eqref{postprecision:enlarged-bound}, including the case of no new
+checkpoint. At a new index $i=p+\ell+j$, $j\ge1$,
+\[
+ \Gamma_i\ge\frac{2^{\theta_p}3^{\ell+j}}{2^R}
+ \ge 2^{\theta_p}3^j2^{h-1}>3\cdot2^{h-1}>1.
+\]
+The positive normalized-state identity gives $y_i>N$, and the
+intermediate shortcut states are at least the smaller adjacent odd
+checkpoint. The earlier guards were already proved.
+
+For the unchanged horizon, $\Delta\ge49$ and $h\le\ell\le\Delta$.
+For positive $h$, $R\le h$; for $h=0$, $R=1\le\Delta$.
+Thus positivity gives $\tau_R-p\le2\Delta+1$.
+The retained bounds $\Delta<3L/5-146/5$ and
+$d\ge51L/32-27/2$ yield
+\[
+ d-(2\Delta+1)>
+ \frac{63L}{160}+\frac{439}{10}>0.
+\]
+Hence $\tau_R<q$.
+\end{proof}
+
+The source-dependent choice
+\[
+ h=J_r=\left\lfloor
+ \frac{\lfloor84r/53\rfloor-6}
+ {\operatorname{bitlength}(6\cdot10^{16}(r+1))}
+ \right\rfloor\le\ell
+\]
+therefore preserves the previous bound $2^{-J_r}$ at
+$U_p+R+1$ source bits. At the first nonbase parameter,
+$J_r=259555656054285$ and $R=151815572409111$.
+These are proved integer certificates; the corresponding enormous
+source residue has not been evaluated. The extra budget is still
+$o(m)$.
+
+There is an exact qualification on forward progress. Let
+$\Omega=S_{\tau_0}-U_p\ge1$. Then
+\begin{equation}
+ \tau_R>\tau_0\quad\Longleftrightarrow\quad\Omega\le R.
+ \label{postprecision:progress-condition}
+\end{equation}
+If the overshoot consumes the extra budget, both decoders stop before
+the same valuation. The enlarged-precision bound is uniform; it is
+not a uniform lower bound on additional odd steps.
+
+\source{research_directions/source-carry-upper-bound-2026-12-08/precision/PRECISION_STOPPED_CARRY.md}
+\source{research_directions/source-carry-upper-bound-2026-12-08/dynamics/ACTUAL_EARLY_CARRY_UPPER_BOUND.md}
+
+\subsection{Exact crossing bits and a continuation certificate}
+\label{postprecision:certificate-section}
+
+For a fixed stopping word at budget $B$, let its length be $\ell$,
+its final additional total be $w$, and its next index be $b=p+\ell+1$.
+Define $\Omega=S_b-(t+B)\ge1$ and $c=\Omega-1$. Then
+\begin{equation}
+ a_b=B+1-w+c,\qquad
+ \Gamma_b=\frac{\Gamma_p3^{\ell+1}}{2^{B+1+c}}.
+ \label{postprecision:entry}
+\end{equation}
+At $B=\Delta$ this is
+$\Gamma_b=2^{\theta_p-\Omega}3^{\ell+1}$.
+Thus resolving the overshoot computes the entry coefficient; it does
+not justify replacing it by a new initial coefficient.
+
+Exactly $\Omega$ extra source bits resolve this crossing and retain
+terminal oddness. Before the last bit the numerator at the stopped
+state is still zero modulo the available power of two. At the last
+bit the valuation is exact and the quotient is odd. This is minimal
+precision for determination from the residue alone, uniformly over
+its cylinder, not a lower bound on every method using a specified
+integer parameter.
+
+The source isometry $v_2(z_j-z_k)=52+v_2(j-k)$ makes
+$j\bmod2^B$ a bijection onto odd $y_p$ residues modulo $2^{B+1}$.
+Stopping words are encoded by their cumulative endpoints in
+$\{1,\ldots,B\}$. For a fixed word, its $2^k$ parameter refinements
+have arbitrary endpoint subsets in $\{B+1,\ldots,B+k\}$. Consequently
+\begin{equation}
+ \#\{\Omega=s\}=2^{k-s}\ (1\le s\le k),
+ \qquad \#\{\Omega\ge k+1\}=1.
+ \label{postprecision:cylinder-counts}
+\end{equation}
+The first count chooses the first new endpoint and all later ones;
+the last count is the empty subset. These are fixed-cylinder counts.
+They give no density inference at $B=\Delta(j)$ and do not exclude
+the exceptional class containing the selected ordinary parameter.
+
+\paragraph{An exact-credit rule.}
+Choose $2\le h\le\ell_\Delta$ and set $T=2^{\Delta-h}$.
+Initially $A_\Delta<T$ by \eqref{postprecision:old-stop}.
+At any decoded budget $B\ge\Delta$, let $\ell=\ell_B$ and
+$A=A_B<T$, and form
+\begin{equation}
+ B_* =\left\lfloor
+ \log_2\bigl((T-A)3^{\ell+2}\bigr)\right\rfloor.
+ \label{postprecision:credit-budget}
+\end{equation}
+This floor is computed by exact integer comparisons. If $B_*>B$,
+refine to any $B<B'\le B_*$. Then
+\[
+ A_{B'}\le T,\qquad
+ e_{\tau_{B'}}-e_{p+1}\le f_p2^{-h}<2^{-h}.
+\]
+Indeed \eqref{postprecision:credit-budget} makes the sharp extra
+cost in Lemma~\ref{postprecision:refinement} at most $T-A$.
+Each completed checkpoint contributes less than the whole carry,
+which is below $2^{-h}\le1/4$; hence its original $\Gamma_i>4/3$,
+so its guard follows.
+
+Recompute the exact coefficient after every refinement. Stop if the
+next safe budget does not increase, the credit is exhausted, a
+declared finite precision cap is reached, or the required $d$ visits
+are certified. Integer budget increases ensure termination with a
+finite cap. With the maximal choice $B'=B_*$, a refinement adding no
+visit leaves the next maximum unchanged, so it stops. There is no
+assertion that this rule makes enough progress to reach $q$.
+
+\paragraph{What the base certificate actually checks.}
+For $r=4$, $L=163$, one has $U_p=116$, $\Delta=65$,
+$\tau_0=54$, $\ell=37$, and $\Omega=1$.
+The measured choice $h=37$ gives $R=22$: source precision 139 bits
+certifies $\tau_R=68$, adding 14 actual checkpoints with the bound
+in Theorem~\ref{postprecision:enlargement}.
+The exact-credit rule with the same $h$ uses budgets
+\[
+65,89,115,129,145,159,173,184,191,193
+\]
+and completes respectively
+\[
+37,53,62,72,81,90,97,101,103,103
+\]
+visits after $P$. Its final 245 source bits certify checkpoints
+through 119 and $e_{120}-e_{17}<2^{-37}$: 66 genuinely new visits.
+The final refinement adds none, and the rule halts. No later carry is
+included in that certificate.
+A separate full base replay finds that checkpoint 216 is the first
+odd checkpoint below the original $N$, with $S_{216}=435$,
+$U_{216}=433$, and $q=263$. Its shortcut time is $1+S_{216}=436$,
+under the clock starting at $2z$. Direct shortcut replay gives the
+first descent at time 435, where the state is $2y_{216}$ and
+$2y_{216}<N<4y_{216}$.
+The replay verifies $e_{216}-e_{17}<1/2$, which includes only
+checkpoints through 215. Checkpoint 216 contributes to the next
+carry increment. No nonbase moving-barrier stop
+or full source is materialized by these controls.
+
+\source{research_directions/post-stopping-carry-2026-12-08/precision/POST_STOPPING_PRECISION.md}
+\source{research_directions/post-stopping-carry-2026-12-08/precision/validation.json}

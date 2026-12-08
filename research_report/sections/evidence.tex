@@ -17,7 +17,54 @@ by the recorded formal receipts.  Hash agreement establishes that
 the referenced evidence is unchanged.  It neither substitutes for
 replaying a theorem prover nor establishes the mathematics on its own.
 
-\subsection{This edition: actual carry upper bounds}
+\subsection{This edition: carry after the adaptive stop}
+\label{evid:post-stopping-edition}
+
+The new component records $275{,}437$ exact finite assertions in three
+suites: $182{,}784$ renewal controls, $1{,}432$ precision controls, and
+$91{,}221$ residence controls. They check the sharp block and refinement
+inequalities, original entry coefficients and telescoping indices,
+short-block constants, fixed source cylinders, terminal oddness,
+mechanical dictionaries, actual integer divisibility, strip diameters,
+and the formal-ramp exclusion thresholds. Repeated executions are not
+counted again.
+\source{research_directions/post-stopping-carry-2026-12-08/validation.json}
+\source{research_directions/post-stopping-carry-2026-12-08/REVIEW.md}
+
+Internal readers other than each contribution's author checked all
+three main proofs. Review clarified the final truncated renewal block,
+the conservative ramp-tail boundary, zero initial-window length,
+and the distinction between a larger precision budget and an extra
+completed checkpoint. Implementation review also corrected a decoder
+utility that could skip the final permitted query when its precision
+cap was not a power of two; targeted regressions cover that case.
+The proofs and original default-cap measurements were unaffected.
+\source{research_directions/post-stopping-carry-2026-12-08/arithmetic/PRECISION_REVIEW.md}
+\source{research_directions/post-stopping-carry-2026-12-08/precision/RENEWAL_REVIEW.md}
+\source{research_directions/post-stopping-carry-2026-12-08/renewal/ARITHMETIC_REVIEW.md}
+
+The accessible base source supplies two distinct controls: an exact-credit
+certificate adds 66 completed checkpoints while retaining total carry
+below $2^{-37}$, and a separate direct replay confirms that the previously known first
+odd checkpoint below the original target is checkpoint 216. Nonbase controls use modest
+fixed modular budgets, not those parameters' moving-barrier precision
+or full trajectories. The source count of short renewals and the
+uniform $m/60$ bound remain unproved.
+
+All $821$ frozen parent research-source hashes and $188$ historical
+formal-artifact hashes are preserved. The preceding $394$-page report
+remains in Git history, with its README, manifest, and validation record
+archived byte for byte. Every earlier statement, proof environment,
+and label is preserved. The $150$ relocated files, $1{,}058{,}211$
+archived bytes, and original receipt bindings are unchanged.
+No historical research suite, Lean proof, new deep external theorem,
+or external peer review is claimed. The inherited Yu, rotation, and
+Rhin dependencies retain their earlier attribution and source-access
+scope. Build, frozen URLs, and rendered-page review have a separate
+report validation record. The following narratives retain their own
+historical execution scopes.
+
+\subsection{The preceding edition: actual carry upper bounds}
 \label{evid:source-upper-edition}
 
 The new component records $274{,}985$ exact finite assertions across

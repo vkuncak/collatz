@@ -1,3 +1,98 @@
+# Review: carry after the adaptive stop
+
+Date: 8 December 2026. Branch: research/post-stopping-carry-2026-12-08.
+Parent main: 4a8096f4d986e6d04879616b3adec24a1005d384.
+Research snapshot: 8826071c3d17f71c6be43c95e93ef6149323ce03.
+Current report: **406 pages**, new Section 7, **pp. 75–86**.
+
+## Mathematics and scope
+
+The [component review](../research_directions/post-stopping-carry-2026-12-08/REVIEW.md)
+records internal reviews by readers other than each contribution's author.
+The actual constant-slack residence theorem combines the inherited
+mechanical-factor count, odd-endpoint divisibility, strip diameter, and
+actual distinctness. It excludes the full delayed bounded ramp throughout
+that construction's L>=3500 range. It does not bound changing-slack paths
+or the number of disjoint intervals at a given level.
+
+The renewal ledger retains the original coefficient and carry, includes
+the last truncated block, and subtracts the initial visit exactly.
+The sufficient short-block counts B_4 and B_* remain unproved for the
+prescribed source. The enlarged-precision certificate needs no later-guard
+premise, but added precision does not guarantee a new completed checkpoint.
+The maximal-budget exact-credit policy is distinguished from arbitrary
+submaximal choices. The base certificate adds 66 checkpoints and halts;
+a separate trajectory replay is explicitly outside that certificate.
+
+Review corrected the non-power-of-two precision-cap query and rejected a
+cap below already decoded precision. These utility fixes have targeted
+finite regressions and do not change the uniform proofs. The base first
+odd checkpoint below N is 216, at shortcut time 436 from H; the first
+shortcut descent is time 435 at the preceding even state. The later
+parity-run comparison includes its terminal oddness symbol, giving
+S_n+8<=4L+4, and excludes runs beginning before the stop.
+
+The uniform m/60 bound, source short-renewal count, sufficient moving
+precision progress, and unrestricted central-band exclusion remain open.
+All source, original-target, clock, guard, and terminal-oddness conventions
+are preserved. A carry index does not assert an extra guard.
+
+## Preservation and checks
+
+The three new suites pass **275,437** exact finite assertions: 182,784
+renewal, 1,432 precision, and 91,221 residence controls. Repeated executions
+are not counted again. All 821 prior frozen research hashes and 188
+formal-artifact hashes are preserved. The report adds 23 sources, giving
+844 frozen hashes and 334 cited paths. All 1,229 earlier labels, 344
+statement blocks, and 323 proof environments remain unchanged. The
+preceding 394-page edition's metadata is archived byte for byte; its PDF
+remains in Git history.
+
+The arithmetic and precision fragments are byte-identical to their frozen
+sources. The renewal transcription has one editorial adjustment: delete
+"below" from "the additional residence restriction below", because the
+residence result appears earlier in this report. No formula, hypothesis,
+proof, or frozen receipt changes. The integration audit verifies this
+single permitted difference and exact equality of every other byte.
+
+Historical cleanup remains intact: 150 files, 1,058,211 bytes, and original
+receipt bindings. Historical suites and Lean are not replayed. Source URLs
+are checked against committed blobs and the actual compiled PDF, including
+the five relocated logical paths. The mathematical sources remain pinned
+to the research snapshot; report integration is a separate commit.
+
+## Direct visual inspection
+
+Final PDF SHA-256:
+0a3f94c35ab6a7d30b536de4be51eec23d8f6c4204810419b669faf6aa3f4817.
+
+| Reviewer | Pages actually viewed | Result |
+|---|---|---|
+| Arithmetic task | 76–79 | Strip, residence, carry, shared dictionary, full-ramp exclusion, and limitations pass. |
+| Renewal task | 79–82 | Original entries, block ledger, short-block constants, later scalar redundancy, and scope pass. Final page 82 was reopened after the editorial correction. |
+| Precision task | 82–86 | Refinement, zero-length boundary, added-bit/added-step distinction, exact credit, base clocks, and limits pass. Final page 82 was reopened after the editorial correction. |
+| Lead | 1–3,9–10,29,71,75,79,82,86,281–283,287–288,323–324 | Title, contents, summary, new chapter boundaries, next task, reassessment, contract, evidence, and both underfull paragraphs pass. Final pages 82,288,323–324 were directly reopened or inspected. |
+
+All 12 new chapter pages and 26 pages in total were directly viewed.
+The initial review renders corresponded to PDF SHA-256
+2773187363c7c07ee41968e3f80a6a844862f955fbcc09749bf26ce28d8773fe.
+After the one-word correction, all 26 selected pages were rendered again.
+Only page 82 changed; the other 25 PNGs are byte-identical, so their direct
+inspection carries forward by verified image identity. Page 82 was
+reopened by the lead, renewal reviewer, and precision reviewer.
+
+No missing glyph, clipping, overlap, or unresolved reference was found.
+The only compiler warnings are inherited underfull paragraphs: badness
+2351 on p. 29 and badness 1028 on p. 71. Both are readable within margins.
+The complete 406-page PDF was not visually reinspected.
+
+The [validation record](report_validation.json) binds the PDF, compiled
+sources, source URLs, proof preservation, final renders, image-identity
+comparison, and exact review scope. These are internal assistant checks,
+not external peer review or formal verification.
+
+---
+
 # Review: actual carry upper bounds
 
 Date: 8 December 2026. Branch: research/source-carry-upper-bound-2026-12-08.

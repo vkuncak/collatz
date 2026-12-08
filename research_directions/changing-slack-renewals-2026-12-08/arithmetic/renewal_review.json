@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "reviewer": "arithmetic_recovery",
+  "kind": "Independent internal mathematical, checker, receipt and TeX transcription review; not external peer review or formal verification.",
+  "author_assertions": 51811,
+  "author_rerun_byte_identical": true,
+  "independent_exact_constant_checks": 10,
+  "duplicate_rerun_counted_again": false,
+  "source_bindings": {
+    "research_directions/changing-slack-renewals-2026-12-08/renewal/CHANGING_SLACK_MECHANICAL_TAILS.md": "0b3e845d4af6397ae6d9fb636b8eb42888e23c667884a045e17c6a381f7e73bd",
+    "research_directions/changing-slack-renewals-2026-12-08/renewal/verify_mechanical_tails.py": "1e4a1b8f0673661a1cb82dd81ca8d083698001bbfd93a428c8c91c64a54e6241",
+    "research_directions/changing-slack-renewals-2026-12-08/renewal/report_fragment.tex": "44b47abea2a1bc8f2e94206ecef5b771a0b696a1106cb931d1f822343f1add1e",
+    "research_directions/changing-slack-renewals-2026-12-08/renewal/validation.json": "493140da89159e07600c203a7cb4ee5fa43d23d0881503c32ab8037ebe6a68b5",
+    "research_directions/source-occupation-2026-12-08/cover/DELAYED_BOUNDED_RAMP.md": "5271a0cb31e251fb700806e85e46f931403468941e9a20ae73c714b5ef0eacf6",
+    "research_directions/post-stopping-carry-2026-12-08/arithmetic/CONSTANT_SLACK_RESIDENCE.md": "eebd7c7c89f82eadeaf654e39955e95c56c8ee22cd5509e55e71992d0d0c0cb8"
+  }
+}

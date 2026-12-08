@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "date": "2026-12-08",
+  "reviewer": "renewal_recovery",
+  "review_kind": "Independent internal ordinary-proof, checker and report-source transcription review",
+  "reviewed_sha256": {
+    "research_directions/changing-slack-renewals-2026-12-08/strategy/PROOF_COMPLETION_CONTRACT.md": "886d5506e195a96c788e718d9748a7dd25c296a4cf5843bac2857f1e7f10611d",
+    "research_directions/changing-slack-renewals-2026-12-08/strategy/verify_completion_contract.py": "ebe3a7e96e8d3c8ac3af091ddee632b241a19fc037d4aad793effd0eaa424441",
+    "research_directions/changing-slack-renewals-2026-12-08/strategy/validation.json": "f1e45cc4f058e03ffcae05971efa4f9ab639ce54f78137cccd897745470fdb88",
+    "research_directions/changing-slack-renewals-2026-12-08/strategy/report_fragment.tex": "e0179dfdd927a062dc6931d58eee1bdb72315c17071bbe4f6c7475a0645ebf1e",
+    "research_directions/changing-slack-renewals-2026-12-08/strategy/terminal_depth_report_fragment.tex": "c61c1520f1405c961f39e754d4e5ef745a14c282af41b9572e3ae3504fdae702",
+    "research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md": "f0d82aaad5e049d9ecfc6a8535bbe2482ee7fa50c05e3a0834b3b2fff36b4b53"
+  },
+  "checker_rerun_assertions": 4392,
+  "duplicate_rerun_counted_again": false,
+  "receipt_overwritten": false,
+  "visual_pages_reviewed": [],
+  "limitations": [
+    "Not external peer review or Lean verification.",
+    "No universal source count or coverage premise is established.",
+    "No report PDF visual inspection in this review."
+  ]
+}

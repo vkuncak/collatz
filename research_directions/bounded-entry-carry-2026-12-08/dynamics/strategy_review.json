@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "date": "2026-12-08",
+  "reviewer": "renewal_recovery",
+  "review_kind": "Independent ordinary-proof, checker and report-source transcription review",
+  "parent_research_snapshot": "29954f07112df5041d64955940ec773968b32b8e",
+  "reviewed_sha256": {
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/MARKED_FORMAL_FAMILY_AND_INJECTIVITY.md": "6865f0bd6c32e15ec2c8930f2f840676b1d4b564db64de70f7ad32ea607d31f9",
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/verify_marked_family.py": "08ca306037629986ba6bf8b4752f66d9a84eddea57e5f54a392c1065916bdcda",
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/report_fragment.tex": "ffef1b823564fbeb12165db2c6586a215ecd3be3be9f2b978cbd801a89414d34",
+    "research_directions/changing-slack-renewals-2026-12-08/renewal/CHANGING_SLACK_MECHANICAL_TAILS.md": "0b3e845d4af6397ae6d9fb636b8eb42888e23c667884a045e17c6a381f7e73bd",
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/SOURCE_WINDOWS_AND_RENEWAL_CAPACITY.md": "04d912131bca896325235ebaf849444b437d3f9706672650e84e5d8ebb314f20",
+    "research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md": "f0d82aaad5e049d9ecfc6a8535bbe2482ee7fa50c05e3a0834b3b2fff36b4b53",
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/validation.json": "26d081eea1a0e14bdcb50070bc7597b6280549c43a001b5f3924c56949a298ed"
+  },
+  "checker_rerun_assertions": 46532,
+  "formal_profiles": 17,
+  "exact_long_window_controls": 12,
+  "triangular_systems": 1827,
+  "triangular_assignments_enumerated": 14210,
+  "duplicate_rerun_counted_again": false,
+  "receipt_overwritten": false,
+  "visual_pages_reviewed": [],
+  "limitations": [
+    "Internal review, not external peer review or formal verification.",
+    "No actual source realization or complete CRT/location realization.",
+    "No source count or complete Collatz proof.",
+    "No visual review of a future report in this receipt."
+  ]
+}

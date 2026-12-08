@@ -1,3 +1,155 @@
+# Review: bounded-entry carry and source-budget continuation
+
+Date: 8 December 2026. Branch: research/changing-slack-renewals-2026-12-08.
+PR #35 targets main at base e731a87a42f0c29361c10958a13299b836807c8e.
+Prior report integration: e5fdc6e6b1719fa95c56d07cd08390aa83325a0d.
+Research snapshot: ce24e17e00c842717728ec060a246727d5655d84.
+Current report: **430 pages**, new Section 9, **pp. 98–108**.
+
+## Mathematical review
+
+The [component review](../research_directions/bounded-entry-carry-2026-12-08/REVIEW.md)
+records separate readers for all three proofs, checkers and fragments.
+The new upper ledger charges actual deep-block excess to disjoint internal
+drops, retaining the initial coefficient and carry subtraction. The
+weighted 512m and unweighted m/196 source premises remain open. The
+following guard is required for the complete-word vocabulary; no such
+guard is inferred at q+1.
+
+The 297-word result is an exact free-phase envelope. The capacity
+limitation concerns a specified ceiling-capacity expression, not actual
+occupancy. The marked family asserts positive formal completions in the
+real band, with short residence and distinct long words. Its triangular
+bit equations handle overlapping windows without an independence claim.
+No actual source or complete CRT/location realization is asserted.
+
+The lead and a separate strategy reader checked the next-target note:
+first overweight completed charge, precision K>bit_length(j), complete
+terminal-odd inverse residue, and the single final-block reserve. The
+high-bit forcing assertion itself is unproved and may be stronger than
+the necessary budget. The two-entry inverse identity gives no new count.
+All remaining global closure obligations retain their previous status.
+
+## Preservation and checks
+
+The new suites pass **228,481** assertions (140,273 arithmetic, 41,676
+dynamics, 46,532 strategy). Aggregate reruns left the independently
+reviewed receipts byte-identical; 22 review hash bindings match. The
+876 prior report sources and 25 files of the immediate research parent
+are unchanged. Historical suites and Lean were not rerun.
+
+Adding 24 files gives **900** frozen sources and **356** compiled cited
+paths. The audit checks each source against committed blobs and its URL
+in the final PDF, and preserves all 1,321 labels, 376 statement blocks
+and 355 proof environments. All three new fragments are byte-identical
+to the frozen versions; no transcription adjustment was needed.
+The previous report metadata is archived byte for byte. Original archive
+bindings and the separate four-file branch-plan import remain unchanged.
+
+## Final visual review
+
+Final PDF SHA-256:
+d523b5aa6da9a2694d3765aea4df6c9f8f05c2e8e3790992368fb7954681218c.
+
+| Reviewer | Final pages actually viewed | Result |
+|---|---|---|
+| Lead | 1–4,10–11,31,73,303–304,310,346–347 | Title, contents, current summary, warning paragraphs, reassessment, fixed contract and evidence pass. |
+| Strategy independent reader | 98–102 | Contract, weighted deep entries, six phase cases, exact-entry ledger, threshold and source-precision scope pass. |
+| Arithmetic independent reader | 103–104 | Cluster grammar, guarded exceptions, free-phase count and capacity-expression scope pass. |
+| Renewal independent reader | 104–108 | Formal family, band margins, residence, overlapping-window injection and open source target pass. |
+
+All 11 new chapter pages and 24 distinct pages in total were directly
+inspected from final Poppler renders. There are no clipping, overlap,
+missing-glyph or unresolved-reference defects. The two inherited underfull
+paragraphs (badness 2351 and 1028, pp. 31 and 73) are readable within
+margins; no overfull box remains. The entire PDF was not reinspected.
+No outage-era failed image read is counted as current verification.
+
+These are internal assistant checks, not external peer review or formal
+verification. The [integration receipt](report_validation.json) binds the
+actual build, source links, preservation and visual-review scope.
+
+---
+
+# Review: reconstructed changing-slack renewal checkpoint
+
+Date: 8 December 2026. Branch: research/changing-slack-renewals-2026-12-08.
+Parent main: e731a87a42f0c29361c10958a13299b836807c8e (merged PR #34).
+Research snapshot: 29954f07112df5041d64955940ec773968b32b8e.
+Current report: **418 pages**, new Section 8, **pp. 88–98**.
+
+## Mathematics and provenance
+
+The [component review](../research_directions/changing-slack-renewals-2026-12-08/REVIEW.md)
+records independent internal proof, code and transcription reviews. The
+terminal-depth theorem is preserved from the published checkpoint. The
+other work was reconstructed after a workspace rollback; unavailable
+local receipts and failed image reads are not current evidence.
+
+Review preserves the original source, target, clock, guards, horizon,
+critical total and real-versus-actual distinction. The mechanical residence
+argument uses one combined strip for adjacent levels and does not apply
+to arbitrary two-level words. The formal switching tail includes its final
+complete renewal block, without inventing a guard at q+1. Its exclusion
+uses actualness only when invoking the residence theorem. The prehistory
+supplies windows at early endpoints without extending the barrier formulas
+to negative indices. The CRT future condition includes terminal oddness;
+compatible nested prefix constraints do not have independent probabilities.
+
+The closure theorem is a conditional strong-induction implication and
+handles first arrival at one before its later 1–2 cycle. The formal all-one
+control demonstrates that small normalized carry alone need not force
+coefficient crossing; it is not an actual counterexample. The required
+source counts, unrestricted central-band exclusion, other bands and totals,
+crossing and universal certificate coverage remain open.
+
+## Checks and preservation
+
+Fresh reconstructed controls pass **147,643** assertions (51,811 renewal,
+91,440 arithmetic, 4,392 strategy). Independent review binds 21 reviewed
+files. The already published terminal-depth receipt of 23,028 assertions
+is preserved, not replayed. Historical suites and Lean are not rerun.
+
+All 844 parent report source hashes, 188 formal-artifact hashes, 1,280
+prior labels, 355 statement blocks and 334 proof environments are
+preserved. Adding 7 terminal-depth and 25 reconstructed files gives 876
+frozen sources and 346 cited paths. Each cited source is checked against
+the committed research snapshot and the actual PDF's URLs. Prior edition
+metadata is archived byte for byte. The original 150-file relocation
+ledger remains unchanged. Four unique legacy branch planning notes have
+a separate byte-verified import manifest.
+
+Three report fragments are exact copies. Two long inline-fraction passages
+in the terminal-depth fragment were reformatted as display fractions to
+remove layout warnings; the integration audit allows only those exact
+replacements. No numerical constant, hypothesis or proof changes.
+
+## Direct visual inspection
+
+Final PDF SHA-256:
+a47238ca4e4a4bd75c8f3495ad0e400eb9d7721d0013f54d25d15cdd914ade55.
+
+| Reviewer | Final pages actually viewed | Result |
+|---|---|---|
+| Lead | 1–4,10–11,31,73,293–294,299,335–336 | Title, contents, summary, both inherited underfull paragraphs, reassessment, contract and evidence pass. |
+| Renewal independent reader | 91–94 | Combined strip, formal profile, band margins, cap deletion, complete last renewal, actual exclusion and deep-entry budget pass. |
+| Arithmetic independent reader | 94–96 | Exact prehistory, combined strips, dictionary, weighted target, CRT and nested-source constraints pass. The caveat continuing on p. 97 is covered by strategy review. |
+| Strategy independent reader | 88–91,97–98 | Contract, terminal prices, sufficient thresholds, closure, all-one control and remaining gates pass. |
+
+All 11 new chapter pages and **24 distinct pages** in total were directly
+viewed using final Poppler PNG renders. There is no carry-forward from
+failed outage-era image reads. No missing glyph, clipping, overlap or
+unresolved reference was found. The two inherited underfull paragraphs,
+badness 2351 and 1028 on pp. 31 and 73, remain readable within margins;
+there are no overfull boxes. The whole 418-page PDF was not reinspected.
+
+The [validation record](report_validation.json) binds the final PDF,
+compiled sources, source URLs, preserved statements, rendered images and
+review scope. These are internal assistant checks, not external peer
+review or formal verification.
+
+---
+
 # Review: carry after the adaptive stop
 
 Date: 8 December 2026. Branch: research/post-stopping-carry-2026-12-08.

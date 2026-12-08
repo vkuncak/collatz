@@ -1,0 +1,110 @@
+{
+  "status": "passed",
+  "baseline": "e731a87a42f0c29361c10958a13299b836807c8e",
+  "provenance": "Fresh reconstruction and execution after workspace rollback; not byte-identical recovery of lost snapshot61b44857 and not reuse of its counts.",
+  "assertions": 91440,
+  "categories": {
+    "actual_base_global_injection": 400,
+    "actual_base_guard_boundary": 1,
+    "actual_base_past_window_fitting": 56,
+    "actual_base_prefix": 1,
+    "actual_base_prehistory_states": 1,
+    "actual_base_prehistory_valuations": 330,
+    "actual_base_union_strip": 56,
+    "actual_expensive_terminal_level": 33,
+    "actual_weighted_dictionary_identity": 200,
+    "base_modular_source": 88,
+    "closed_interval_negative_control": 16,
+    "expensive_terminal_levels": 4,
+    "fixed_cylinder_isometry": 15872,
+    "fixed_cylinder_odd_permutation": 32,
+    "fixed_prefix_modular_division": 6496,
+    "fixed_suffix_ternary_redundancy": 256,
+    "generic_actual_future_words": 15360,
+    "generic_actual_past_words": 18432,
+    "guarded_carry_height": 353,
+    "inverse_source_lifting": 2977,
+    "joint_nested_prefix_count": 64,
+    "long_past_separation": 706,
+    "nested_source_refinement": 512,
+    "open_interval_boundary": 16,
+    "open_interval_crt_capacity": 14256,
+    "prehistory_clock": 1,
+    "prehistory_modular_congruences": 1025,
+    "prehistory_window_fitting": 706,
+    "strip_exact_power_input": 1,
+    "terminal_bit_negative_control": 1,
+    "two_sided_class_spacing": 1024,
+    "two_sided_crt_class": 1024,
+    "two_sided_future_identity": 3072,
+    "two_sided_past_identity": 3072,
+    "two_sided_positive_predecessor": 3072,
+    "union_strip_width": 1412,
+    "unique_future_refinement": 512
+  },
+  "details": {
+    "actual_prehistory": {
+      "r": 4,
+      "L": 163,
+      "length": 165,
+      "total": 170
+    },
+    "strip_control_L": [
+      163,
+      512,
+      900,
+      3500,
+      6000
+    ],
+    "generic_two_sided_cells": 1024,
+    "generic_word_maximum_total": 5,
+    "fixed_prefix_extensions": 32,
+    "nonbase_precision_scope": "Only fixed finite modular source residues; no full nonbase source or moving horizon.",
+    "actual_base_guarded_prefix_cuts": 200,
+    "actual_base_cut_range": [
+      16,
+      215
+    ],
+    "base_final_cut": {
+      "cut": 215,
+      "B_star": 5,
+      "weighted_charge": 181340,
+      "charged_terminals": [
+        [
+          208,
+          4
+        ],
+        [
+          211,
+          3
+        ],
+        [
+          213,
+          2
+        ],
+        [
+          215,
+          2
+        ]
+      ]
+    }
+  },
+  "sha256": {
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/SOURCE_WINDOWS_AND_RENEWAL_CAPACITY.md": "04d912131bca896325235ebaf849444b437d3f9706672650e84e5d8ebb314f20",
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/verify_source_windows.py": "ccb89c8576e41544dc93a3f3154884000e7bdf86db80e0915d219b77c7a4135c",
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/report_fragment.tex": "9d94b57ec87562a7fe26fa231de17698a8ee7511a8db2682d6af12ee1e54ab48",
+    "research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md": "f0d82aaad5e049d9ecfc6a8535bbe2482ee7fa50c05e3a0834b3b2fff36b4b53",
+    "research_directions/post-stopping-carry-2026-12-08/arithmetic/CONSTANT_SLACK_RESIDENCE.md": "eebd7c7c89f82eadeaf654e39955e95c56c8ee22cd5509e55e71992d0d0c0cb8",
+    "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": "47c1dcefa6275e8bd708de46a1fc7511ff2f2c53a8fbbe98b5bb8d4376e25284",
+    "research_directions/source-carry-upper-bound-2026-12-08/precision/PRECISION_STOPPED_CARRY.md": "0d86f0cbc36890359ad7fe56486c55907c9ff7cb7a32ad43480c2d957073e7f3",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md": "44e5658f378c8eed6ea039b72a26a7947a870509498b846f77f00b9f8d8d719b"
+  },
+  "scope": [
+    "Written ordinary proofs establish uniform statements; finite controls do not prove a source-count bound.",
+    "Generic two-sided centers are not prescribed-source trajectories.",
+    "Only r=4 is materialized; nonbase examples use fixed finite modular precision.",
+    "The200base controls end at guarded cuts16..215; they are not the full declared cutq.",
+    "Inherited distinctness, guard equivalence and source isometry retain their published scope.",
+    "No historical suite, Lean replay, new external theorem or external peer review."
+  ]
+}

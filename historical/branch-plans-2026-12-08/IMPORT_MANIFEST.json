@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "main_baseline": "e731a87a42f0c29361c10958a13299b836807c8e",
+  "purpose": "Preserve branch-only planning notes in the main integration change.",
+  "files": [
+    {
+      "branch": "research/actual-parity-balance",
+      "source_commit": "8e6f2b8feac2a7503ccf3a09090ddcd7527d16ac",
+      "branch_parent": "49de5d35927f2e383255b6ebb1693a114618f021",
+      "source_path": "research_directions/actual-parity-balance/README.md",
+      "archived_path": "historical/branch-plans-2026-12-08/actual-parity-balance/README.md",
+      "sha256": "76b2f423522af98b26b08c2e22cbc9136a6ba3441266156d4c9ab907d45c86c1",
+      "byte_identical_to_branch_blob": true,
+      "scope": "Historical planning note; not a new proof or active branch instruction."
+    },
+    {
+      "branch": "research/actual-parity-balance",
+      "source_commit": "8e6f2b8feac2a7503ccf3a09090ddcd7527d16ac",
+      "branch_parent": "49de5d35927f2e383255b6ebb1693a114618f021",
+      "source_path": "research_directions/actual-parity-balance/TARGETS.md",
+      "archived_path": "historical/branch-plans-2026-12-08/actual-parity-balance/TARGETS.md",
+      "sha256": "910b0c1f42b6e2235a66a3038fc93cab2d5a138bb4d1e6b9e6da55e9ca25589f",
+      "byte_identical_to_branch_blob": true,
+      "scope": "Historical planning note; not a new proof or active branch instruction."
+    },
+    {
+      "branch": "research/inverse-certificates",
+      "source_commit": "08973ac0b045b1217e6f0a92a235c10bc2725fb4",
+      "branch_parent": "49de5d35927f2e383255b6ebb1693a114618f021",
+      "source_path": "research_directions/inverse-certificates/README.md",
+      "archived_path": "historical/branch-plans-2026-12-08/inverse-certificates/README.md",
+      "sha256": "2dfb35dfdbe73e7741525bc9e0b7292cd24bc5be12b9a50609c2ffa13724c7b5",
+      "byte_identical_to_branch_blob": true,
+      "scope": "Historical planning note; not a new proof or active branch instruction."
+    },
+    {
+      "branch": "research/inverse-certificates",
+      "source_commit": "08973ac0b045b1217e6f0a92a235c10bc2725fb4",
+      "branch_parent": "49de5d35927f2e383255b6ebb1693a114618f021",
+      "source_path": "research_directions/inverse-certificates/TARGETS.md",
+      "archived_path": "historical/branch-plans-2026-12-08/inverse-certificates/TARGETS.md",
+      "sha256": "d2127adb7abd6276c0efdd6feb4148fb7aeb0f24d8cd15c27094e01a21626a37",
+      "byte_identical_to_branch_blob": true,
+      "scope": "Historical planning note; not a new proof or active branch instruction."
+    }
+  ],
+  "other_legacy_tips": [
+    {
+      "branch": "research/residual-prefix-suffix",
+      "tip": "526ad71a935d89fa34966a92b2b82598bfac1aa5",
+      "git_cherry_against_main": "-",
+      "status": "Patch-equivalent commit already on main."
+    },
+    {
+      "branch": "research/residual-slack-profiles",
+      "tip": "9fc28e24a411a052a33624361e6ddc2ca38aa6be",
+      "git_cherry_against_main": "-",
+      "status": "Patch-equivalent commit already on main."
+    }
+  ],
+  "existing_150_file_relocation_ledger_modified": false,
+  "remote_branches_deleted": false
+}

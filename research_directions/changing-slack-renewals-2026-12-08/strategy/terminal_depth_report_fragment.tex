@@ -1,0 +1,160 @@
+\subsection{Pricing renewal carry by terminal depth}
+\label{depthnew:section}
+
+Retain the original static-barrier partition of visits $p,\ldots,q$.
+For a block anchored at $a$ and ending at $c=b-1$, write
+$\ell=c-a$, $t=\ell+1$, and $u=U_a-S_c\ge0$. The last block may
+be truncated; its carry $e_b-e_a$ requires no guard at $b$. Put
+\[
+ \lambda=\frac{211}{19440}=\frac{3376}{311040},\qquad
+ \mathcal E=\{\text{blocks}:\ell\le3,\ u+\ell\le4\},
+ \qquad B_*=|\mathcal E|.
+\]
+The inherited renewal estimate makes every block outside $\mathcal E$
+cost at most $\lambda t$. The following refinement retains the original
+coefficient and incoming carry.
+
+\begin{lemma}[Terminal phase price]
+\label{depthnew:terminal-price}
+Every block satisfies
+\[
+ e_b-e_a\le\frac{\psi_\ell}{\Gamma_c},\qquad
+ \psi_\ell=(3/2)^\ell-2/3.
+\]
+If $\ell\le3$ and $\sigma=\delta_c$, then
+$\sigma\ge\lfloor\ell\kappa\rfloor$ and
+\begin{equation}
+ e_b-e_a\le M_{\ell,\sigma}
+ :=\frac{\psi_\ell}{\max(2^\sigma,3^\ell)}.
+ \label{depthnew:phase-price}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Positive valuations give $S_c-S_{c-j}\ge j$, hence
+\[
+ \Gamma_{c-j}^{-1}
+ =\Gamma_c^{-1}\frac{3^j}{2^{S_c-S_{c-j}}}
+ \le\Gamma_c^{-1}(3/2)^j.
+\]
+Summing $j=0,\ldots,\ell$ and dividing by three gives the first
+bound. With $\theta=\{(L+c+2)\kappa\}$, one has
+\[
+ U_c-U_a=\lceil\ell\kappa-\theta\rceil,
+ \qquad \sigma=U_c-U_a+u.
+\]
+For positive $\ell$, the minimum possible integer level is
+$\lfloor\ell\kappa\rfloor$. At that level,
+$\theta\ge\ell\kappa-\sigma$ and
+$f_c=2^{-\theta}\le2^\sigma/3^\ell$. At any larger level use
+$f_c<1$. The case $\ell=0$ is direct. Substituting into
+$\psi_\ell f_c2^{-\sigma}$ proves the rational price. No next-anchor
+guard enters the argument.
+\end{proof}
+
+\subsection{Six weighted terminal charges}
+\label{depthnew:weights-section}
+
+For $\sigma=0,\ldots,5$, let $R_\sigma$ count blocks in
+$\mathcal E$ with terminal slack $\sigma$, and define
+\[
+ (w_0,w_1,w_2,w_3,w_4,w_5)
+ =(100304,79648,58048,44592,20652,12821),\qquad
+ \mathcal W=\sum_{\sigma=0}^5w_\sigma R_\sigma.
+\]
+
+\begin{theorem}[Weighted terminal-depth ledger]
+\label{depthnew:ledger}
+Under the retained guarded-prefix hypotheses,
+\begin{equation}
+ \Delta e\le\frac{3376(d+1)+\mathcal W}{311040}
+             -\frac1{3\Gamma_p}.
+ \label{depthnew:weighted-ledger}
+\end{equation}
+Terminal levels at least six require no excess charge.
+\end{theorem}
+\begin{proof}
+For $\ell=0,1,2,3$, the minimum eligible levels are $0,1,3,4$.
+Maximizing the positive excess of~\eqref{depthnew:phase-price} over
+$\lambda(\ell+1)$ gives the following exact table.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+$\sigma$ & maximizing $\ell$ & block price & excess numerator over $311040$\\
+\midrule
+0&0&$1/3$&100304\\
+1&1&$5/18$&79648\\
+2&1&$5/24$&58048\\
+3&2&$19/108$&44592\\
+4&2&$19/192$&20652\\
+5&3&$65/768$&12821\\
+\bottomrule
+\end{tabular}
+\end{center}
+At level four the maximizing length concerns excess, not total block
+cost. For $\sigma\ge6$ and $\ell\le3$,
+\[
+ \frac{M_{\ell,\sigma}}{\ell+1}
+ \le\frac1{64}\max_{0\le h\le3}\frac{\psi_h}{h+1}
+ =\frac{65}{6144}<\lambda,
+ \qquad \lambda-\frac{65}{6144}=\frac{683}{2488320}.
+\]
+All blocks outside $\mathcal E$ are already cheap. The lengths sum to
+$d+1$, and block carries telescope from $e_p$ to $e_{q+1}$.
+Subtract the original initial increment $1/(3\Gamma_p)$.
+\end{proof}
+
+\begin{corollary}[A sufficient weighted $m/60$ certificate]
+\label{depthnew:m60}
+Either $\mathcal W\le5184m-3376(d+1)$ or, more conservatively,
+$\mathcal W\le2652m-3376$ implies $\Delta e<m/60$.
+\end{corollary}
+\begin{proof}
+Apply~\eqref{depthnew:weighted-ledger}, use $d\le3m/4$ for the
+second condition, and retain the strictly negative initial increment.
+\end{proof}
+
+\subsection{A direct comparison with the necessary carry lower bound}
+\label{depthnew:direct-section}
+
+Reaching $m/60$ is sufficient but is not necessary for a contradiction.
+The necessary lower bound for a retained feasible strict-loss failure is
+$(34703m-12194703)/1800000$.
+
+\begin{corollary}[The more permissive $m/29$ count]
+\label{depthnew:m29}
+For $m\ge356538$, a retained actual feasible strict-loss failure cannot
+also satisfy $29B_*\le m$. Every nonbase prescribed parameter meets
+this size threshold.
+\end{corollary}
+\begin{proof}
+Use $\mathcal W\le100304B_*$ and $d\le3m/4$ in the ledger. Under
+the asserted count, a strict upper envelope is
+\[
+ \lambda(3m/4+1)+(1/3-\lambda)m/29.
+\]
+Subtracting it from the necessary lower bound gives exactly
+\[
+ \frac{3353m}{176175000}-\frac{329784481}{48600000}.
+\]
+This is positive once $m>9563749949/26824$; at integer $356538$ its
+value is $25363/1409400000>0$. For a nonbase parameter, $r\ge12$
+already gives $L\ge1062883$ and $m\ge2258610$. No nonbase source
+is materialized in this finite size comparison. The base retains its
+separately recorded descent.
+\end{proof}
+
+\begin{corollary}[A sufficient direct weighted budget]
+\label{depthnew:weighted-direct}
+The condition $\mathcal W\le3400m$ contradicts a retained feasible
+strict-loss failure for $m\ge32633$.
+\end{corollary}
+\begin{proof}
+The necessary lower bound minus the corresponding linear upper envelope
+is $5053m/24300000-329784481/48600000$. It becomes positive at
+integer $32633$, where it equals $19/200000$.
+\end{proof}
+
+All displayed source-count premises remain unproved. These results
+sharpen the missing upper certificate; they do not establish unrestricted
+central-band exclusion, coefficient crossing, or universal coverage.
+\source{research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md}

@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "reviewer": "strategy_recovery",
+  "review_kind": "Independent internal ordinary-proof, code, receipt and transcription review",
+  "reviewed_sha256": {
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/SOURCE_WINDOWS_AND_RENEWAL_CAPACITY.md": "04d912131bca896325235ebaf849444b437d3f9706672650e84e5d8ebb314f20",
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/verify_source_windows.py": "ccb89c8576e41544dc93a3f3154884000e7bdf86db80e0915d219b77c7a4135c",
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/report_fragment.tex": "9d94b57ec87562a7fe26fa231de17698a8ee7511a8db2682d6af12ee1e54ab48",
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/validation.json": "fd5b1943b94cb05884b692b79d35fefdd61b220abf2a02df59344eecb5ee18fc",
+    "research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md": "f0d82aaad5e049d9ecfc6a8535bbe2482ee7fa50c05e3a0834b3b2fff36b4b53",
+    "research_directions/post-stopping-carry-2026-12-08/arithmetic/CONSTANT_SLACK_RESIDENCE.md": "eebd7c7c89f82eadeaf654e39955e95c56c8ee22cd5509e55e71992d0d0c0cb8",
+    "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": "47c1dcefa6275e8bd708de46a1fc7511ff2f2c53a8fbbe98b5bb8d4376e25284",
+    "research_directions/source-carry-upper-bound-2026-12-08/precision/PRECISION_STOPPED_CARRY.md": "0d86f0cbc36890359ad7fe56486c55907c9ff7cb7a32ad43480c2d957073e7f3",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md": "44e5658f378c8eed6ea039b72a26a7947a870509498b846f77f00b9f8d8d719b"
+  },
+  "author_finite_assertions": 91440,
+  "author_suite_rerun_by_reviewer": false,
+  "independent_actual_word_pairs": 600,
+  "external_peer_review": false,
+  "new_formal_verification": false
+}

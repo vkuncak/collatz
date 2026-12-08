@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "reviewer": "strategy_recovery",
+  "review_kind": "Independent internal ordinary-proof, code, receipt and transcription review",
+  "reviewed_sha256": {
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/WEIGHTED_DEEP_ENTRY_AND_BOUNDED_VOCABULARY.md": "74948d125ac7a8e8131efc87cda658956813802c476c4a4705755a0ee033ac37",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/verify_bounded_entry.py": "bb891a135171c41eb5c2e8cb27322687f6125d905d61d89080a515669ed65256",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/report_fragment.tex": "e2a38561f95ef25eb891220b194ecf8d5104a8fd9c58ff06c3fc24a27ad800bd",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/validation.json": "ae59b289b94db246bfb5b15b8a8fd8dba1aa38f459a8afdcd755141971a38871",
+    "research_directions/changing-slack-renewals-2026-12-08/renewal/CHANGING_SLACK_MECHANICAL_TAILS.md": "0b3e845d4af6397ae6d9fb636b8eb42888e23c667884a045e17c6a381f7e73bd",
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/SOURCE_WINDOWS_AND_RENEWAL_CAPACITY.md": "04d912131bca896325235ebaf849444b437d3f9706672650e84e5d8ebb314f20",
+    "research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md": "f0d82aaad5e049d9ecfc6a8535bbe2482ee7fa50c05e3a0834b3b2fff36b4b53",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md": "9e940d61b45388c165ef0c30b97d7a195a636aaf3e7f56c96cd66cf7fa494467",
+    "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": "47c1dcefa6275e8bd708de46a1fc7511ff2f2c53a8fbbe98b5bb8d4376e25284"
+  },
+  "author_finite_assertions": 140273,
+  "author_suite_rerun_by_reviewer": false,
+  "independent_checks": [
+    "six phase constants and cross products",
+    "fixedweightD5 comparisons",
+    "rho7 and contradictionthreshold",
+    "D5/D6 formalnegativecontrols"
+  ],
+  "external_peer_review": false,
+  "new_formal_verification": false
+}

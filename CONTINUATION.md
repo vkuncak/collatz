@@ -1,30 +1,207 @@
 # Current continuation checkpoint
 
-Date: **8 December 2026 — renewal carry priced by terminal depth**.
-Branch: research/renewal-depth-budget-2026-12-08.
-Stack base: main **47174a6d1089bac15c7f910cd7122cc40e57f62e**, after
-[merged PR #33](https://github.com/vkuncak/collatz/pull/33).
-Frozen new research milestone: **a0651647de500d94d3e80614b4aecd3d93949fcf**.
+Date: **8 December 2026 — bounded-entry checkpoint on the consolidated PR**.
+Canonical branch: **main**, now at
+**e731a87a42f0c29361c10958a13299b836807c8e** after
+[merged PR #34](https://github.com/vkuncak/collatz/pull/34).
+Current temporary integration branch:
+**research/changing-slack-renewals-2026-12-08**, based on that main commit.
+Published recovery record: **552844dcabe682545be6d05d5052fb37045f5779**.
+Current frozen mathematical milestone:
+**ce24e17e00c842717728ec060a246727d5655d84** (pushed and verified).
+[PR #35](https://github.com/vkuncak/collatz/pull/35) targets main and contains
+both this bounded-entry checkpoint and the preceding reconstruction.
+The changing-slack milestone **29954f07112df5041d64955940ec773968b32b8e**
+and its 418-page report integration **e5fdc6e6b1719fa95c56d07cd08390aa83325a0d**
+are preserved separately on this same branch.
+The published terminal-depth milestone **a0651647de500d94d3e80614b4aecd3d93949fcf**
+is preserved unchanged.
+
+The recovered workspace had reverted to an older checkout. All published
+work was restored from GitHub; unpublished local commit `61b44857` and
+its report were missing. The [recovery record](research_directions/changing-slack-renewals-2026-12-08/RECOVERY.md)
+preserves the lost work's scope and the exact limitations of reconstruction.
+The current reconstruction has fresh proofs, checks and report review.
+Earlier lost receipts and failed image reads are not current verification.
+
+## Active branch scope and consolidation
+
+The user's latest preference is to consolidate research on **main**.
+Use this one integration branch for the reconstructed changing-slack
+residence proof, exact source-word capacities, proof-completion contract,
+report update, and subsequent bounded-entry research while its PR remains
+open. All parallel directions use distinct component subdirectories;
+the lead owns report files, root guidance, integration and Git mutations.
+There are no additional active research branches in this continuation.
+
+Publish reviewable checkpoint commits and continue on this branch without
+waiting for a review. After a user merge, fetch main and use the updated
+baseline for the next temporary branch. If another branch becomes
+necessary, record its exact base, focused task, owned paths, dependencies
+and integration order here. Do not merge or force-push without the
+corresponding authorization. See [AGENTS.md](AGENTS.md) and the
+[branch registry](research_directions/BRANCHES.md). Four unique planning
+notes from legacy branches are preserved under historical/ with exact
+original-commit bindings; no additional active direction remains there.
 
 ## Ultimate goal and authorized continuation
 
 The user's goal is **to prove the Collatz conjecture by completing this
 strategy**, including every implication needed for universal coverage.
-The user explicitly authorized **stacked PRs as checkpoints and immediate
-continuation without waiting for review or merge**. Use a new branch on
-the preceding checkpoint and target its unmerged branch; use updated main
-when the predecessor is already merged. Preserve checkpoint commits,
-verify published heads, and continue research after opening each PR.
-Merging or force-pushing is not authorized by this instruction.
+The user explicitly authorized **PR checkpoints and immediate continuation
+without waiting for review or merge**, then requested consolidation on
+main. Use the current single-integration-branch policy above. Preserve
+checkpoint commits, verify published heads, and continue research after
+publishing. Merging or force-pushing is not authorized by this instruction.
 
 See [AGENTS.md](AGENTS.md) and the recorded
-[goal and workflow](research_directions/renewal-depth-budget-2026-12-08/GOAL_AND_WORKFLOW.md).
+[original goal and workflow](research_directions/renewal-depth-budget-2026-12-08/GOAL_AND_WORKFLOW.md).
+That frozen note predates the latest branch-consolidation preference;
+the current AGENTS.md policy controls the continuation.
 A source-family band exclusion is an intermediate theorem. Other bands,
 lower totals, residual parameter branches, coefficient crossing, and
 complementary universal certificate coverage must still be proved.
 The ultimate goal is not a claim that a complete proof is close.
 
-## Current new result and exact next task
+## Current bounded-entry result and exact next task
+
+Read the [new component](research_directions/bounded-entry-carry-2026-12-08/README.md),
+its [provenance](research_directions/bounded-entry-carry-2026-12-08/PROVENANCE.md),
+[review](research_directions/bounded-entry-carry-2026-12-08/REVIEW.md),
+and [next source target](research_directions/bounded-entry-carry-2026-12-08/NEXT_SOURCE_TARGET.md).
+All 24 component files are frozen at ce24e17; do not edit them in place.
+
+For the original charged blocks with terminal levels zero through five,
+let W_(<=D) restrict the six terminal weights to anchors with slack at
+most D. Let V=U_q-S_p-d. The proved upper ledger is
+
+    Delta_e <= (211/19440)*(d+1) + W_(<=D)/311040
+               + rho_D*V - 1/(3Gamma_p),
+    rho_D = [869/9720 + 1/(3*2^(D+1))]/D, D>=7,
+    V < 249m/340 - 122/5.
+
+The price bounds actual carry excess; it is not a bound on the old fixed
+weights. At D=7, rho_7=28213/2177280. The sufficient source target
+
+    W_(<=7)<=512m
+
+would contradict the retained feasible strict-loss lower bound for
+m>=2048785. The stronger count `196 B_(<=7)<=m` suffices. Every nonbase
+parameter exceeds the threshold. **Neither source premise is proved.**
+Full feasibility, critical total and endpoint conditions are required
+when applying the strict-loss contradiction. A guarded prefix alone
+asserts none of those future conditions.
+
+The bounded-entry internal vocabulary has at most 64 words, or 448
+complete words with the following guard. The short-cluster free-phase
+envelope has exactly 297 words, with entry slack at most six after its
+first block. Neither vocabulary bounds long concatenations. The specified
+full-strip CRT capacity estimate needs height-scale windows; it does not
+bound actual occupancy from below or exclude finer source arithmetic.
+
+The marked formal family preserves the real band, short residence and
+many expensive renewals. An exponential subfamily has globally distinct
+specified long past words. Its triangular collision proof handles
+arbitrary overlap exactly. There is no actual-source or complete
+CRT/location realization theorem for these formal words.
+
+### Next positive source implication
+
+At a shallow anchor, K=S_a-51>=3^r-36, and the actual canonical inverse
+parameter residue is j. Put h=bit_length(j), so K>h for nonbase j.
+For the next target, let C_t sum weights only for bounded-entry original
+blocks whose complete crossing occurs by t<=q, and T=512m-100304.
+At the first overweight prefix W, C_(t-1)<=T<C_t, seek the implication
+
+    J(W) == j mod 2^h  =>  J(W)>=2^h.
+
+This is **unproved and potentially stronger than the needed budget**.
+If proved, actual J(W)=j would contradict it; then C_q<=T and the one
+omitted final block costs at most 100304, giving W_(<=7)<=512m. This
+reduction needs no guard at q+1. Its complete word modulus includes
+terminal oddness. The note supplies the exact quantifiers and proof.
+
+The two-entry inverse refinement currently re-expresses the existing
+terminal-odd affine congruence. The at-most-fourteen new inverse bits
+per complete charged block do not limit the number of zero refinements.
+Do not multiply dependent prefix refinements as independent frequencies.
+
+A separate exact base-source spot calculation, independently reproduced
+by the lead, shows why a generic local two-entry forcing assertion would
+be false. For r=4,j=0,L=163 the guarded charged renewals are
+
+| Anchors | Complete word | Entry slack | Terminal weight | Inverse precision |
+|---|---|---:|---:|---|
+| 207 to 209 | (2,3) | 4 | 20652 | 364 to 369 |
+| 209 to 212 | (1,1,1) | 2 | 44592 | 369 to 372 |
+| 212 to 214 | (4,2) | 4 | 58048 | 372 to 378 |
+
+The canonical inverse remains zero throughout. Exact stopping, guards
+and terminal-odd affine congruences were checked. This does not refute
+the proposed **nonbase first-overweight** assertion. It is an independent
+spot control, not an addition to the three-suite assertion total.
+
+### Verification and continuation ownership
+
+The new aggregate passed **228,481** fresh assertions (140,273 arithmetic,
+41,676 dynamics and 46,532 strategy), with 22 independent-review hash
+bindings. It preserves 876 prior report sources and the 25-file parent
+component. The updated [430-page report](research_report/README.md)
+integrates the new work in Section 9, pp. 98–108; its manifest pins 900
+sources at ce24e17. Earlier statements and proof environments remain
+unchanged. No historical suite, Lean replay or nonbase full trajectory
+is claimed.
+
+Continue on the same PR branch while PR #35 is open, using a new component
+directory for subsequent source-arithmetic work; the 24 bounded-entry
+and 25 changing-slack files stay immutable. Arithmetic owns the inverse
+source calculation, dynamics may pursue a source-dependent charge
+potential, and strategy independently checks hypotheses and global
+implications. The lead owns shared report/root files, aggregation and
+Git. No additional active branch is needed. After a user merge, fetch
+main before starting the next temporary integration branch.
+
+## Preserved changing-slack reconstruction
+
+
+Read the [changing-slack component](research_directions/changing-slack-renewals-2026-12-08/README.md),
+its [provenance](research_directions/changing-slack-renewals-2026-12-08/PROVENANCE.md)
+and [review](research_directions/changing-slack-renewals-2026-12-08/REVIEW.md).
+The 25 files are frozen at 29954f0; subsequent work must not edit them.
+
+An actual arbitrary-phase mechanical word confined to levels sigma and
+sigma+1 has at most 2k+1 visits, where k=ceil(12(L+sigma+1)/19).
+A single combined strip and the factor dictionary prove this. Arbitrary
+two-level words need not be mechanical. The full switching-tail formal
+construction reaches the real central band with many expensive renewals,
+but its long mechanical tail cannot be actual for L>=900.
+
+The exact prehistory Q=(1^(L-1),2,3,3) from N to z supplies the long past
+windows at every selected endpoint. All expensive terminal windows share
+one injective dictionary. Exact past/future CRT conditions, including
+terminal oddness, supply a weighted cover target. Its source-dependent
+capacity is not proved. Compatible nested prefix constraints combine at
+maximum precision; overlapping windows cannot be treated independently.
+
+The closure theorem states exactly what exhaustive smaller-source
+certificates would imply by strong induction. A formal all-one continuation
+has tiny carry but no coefficient crossing, so the upper-bound task alone
+does not complete universal convergence.
+
+The three reconstructed suites passed **147,643** fresh exact assertions
+(51,811 renewal; 91,440 arithmetic; 4,392 strategy), with independent
+internal reviews. The [preserved 418-page edition](research_report/history/README-2026-12-08-changing-slack.md)
+integrated this component and the published terminal-depth ledger in
+Section 8, pp. 88–98. It pins 876 source files, preserves all earlier
+statements and proofs, and records direct inspection of 24 final pages.
+No lost verification receipt is reused; no historical suite or Lean replay
+is claimed.
+
+The bounded-entry continuation described above is now frozen and
+integrated into the current report. The 418-page edition described here
+is preserved at e5fdc6e with its exact metadata; it is not the current PDF.
+
+### Preserved terminal-depth ledger
 
 Read the [terminal-depth component](research_directions/renewal-depth-budget-2026-12-08/README.md),
 its [proof](research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md),
@@ -62,24 +239,9 @@ gives m>=2258610). This direct comparison need not prove Delta_e<=m/60.
 The base remains covered by its separately recorded descent. **The
 prescribed-source bound on B_* is still unproved.**
 
-The next stacked task is to bound these weighted shallow terminal
-visits using actual source arithmetic, and extend the constant-level
-residence exclusion to changing-slack families. A source count cannot
-be inferred from fixed-cylinder frequencies, short source descriptions,
-or independent treatment of overlapping source windows. An exact
-logical audit must also keep central-band exclusion separate from
-coefficient crossing and universal certificate coverage.
-
-This checkpoint passed **23,028 exact finite assertions**, with 5,536
-formal block controls and 200 guarded prefixes of the accessible base
-source, plus independent internal proof/checker review. The complete
-ordinary proof is in the component. No nonbase source or new historical
-suite/Lean replay is claimed.
-
-The current compiled [406-page report](research_report/README.md) still
-represents PR #33. This new proof is recorded separately here; the next
-stacked report checkpoint will integrate it with the next research
-results. Do not pause the authorized research after publishing this PR.
+The published terminal-depth checkpoint passed 23,028 exact finite
+assertions with independent internal review. Its receipt is preserved;
+that suite was not rerun during reconstruction.
 
 ## Fixed mathematical contract
 

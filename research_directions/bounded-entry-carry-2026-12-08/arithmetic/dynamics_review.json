@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "reviewer": "arithmetic_recovery",
+  "kind": "Independent internal proof, checker, receipt and TeX transcription review; no external peer review or formal verification.",
+  "parent_research": "29954f07112df5041d64955940ec773968b32b8e",
+  "author_assertions": 41676,
+  "author_rerun_byte_identical": true,
+  "duplicate_rerun_counted_again": false,
+  "independent_recomputations": {
+    "word_counts": [
+      8,
+      39,
+      95,
+      155
+    ],
+    "total_words": 297,
+    "height_inequality_at_L163": true
+  },
+  "reviewed_sha256": {
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/SHORT_CLUSTER_GRAMMAR_AND_CAPACITY.md": "e9ce2fe4ac498a17e0f77b82680b4c390bf8c270bf2e482cae29b0ae3230a75f",
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/verify_cluster_grammar.py": "b53fed205bf9a8c0167fa358dc25ff5705456a785cb0faea117cc353f83c87b7",
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/report_fragment.tex": "97ee78b342a6f302060c0949c410380bb7dc426d39cc73ba5728639ccf7dbd47",
+    "research_directions/bounded-entry-carry-2026-12-08/dynamics/validation.json": "c1f25289ca7cd699e8a52cefb1cfac2a154f029d7cece410f1f9bd5604f010e0",
+    "research_directions/changing-slack-renewals-2026-12-08/arithmetic/SOURCE_WINDOWS_AND_RENEWAL_CAPACITY.md": "04d912131bca896325235ebaf849444b437d3f9706672650e84e5d8ebb314f20",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md": "9e940d61b45388c165ef0c30b97d7a195a636aaf3e7f56c96cd66cf7fa494467"
+  },
+  "limitations": [
+    "No visual review of this future dynamics report fragment is claimed.",
+    "The297words form a free-phase formal envelope, not a claim of prescribed-source realization.",
+    "The capacity lower estimate applies to the specified uniform ceiling upper-bound expression, not actual occupancy."
+  ]
+}

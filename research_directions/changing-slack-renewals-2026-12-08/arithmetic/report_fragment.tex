@@ -1,0 +1,201 @@
+\subsection{Actual prehistory and a global renewal dictionary}
+\label{switcharith:section}
+
+The dictionary bound can use a past window at every selected terminal,
+including those immediately after the fixed prefix. The source has a
+long, exactly known actual prehistory. This does not change the target
+$N$, the zero index at $z$, or the shortcut clock from $2z$.
+\source{research_directions/changing-slack-renewals-2026-12-08/arithmetic/SOURCE_WINDOWS_AND_RENEWAL_CAPACITY.md}
+
+\begin{theorem}[Exact Mersenne prehistory]
+\label{switcharith:prehistory}
+For the prescribed parameters, the odd trajectory from $N$ to $z$ has
+valuation word
+\[
+ Q=(\underbrace{1,\ldots,1}_{L-1},2,3,3),
+ \qquad |Q|=L+2,\qquad S(Q)=L+7.
+\]
+Its states are
+\[
+ 3^h2^{L-h}-1\quad(0\le h\le L-1),\qquad
+ \frac{3^L-1}{2},\qquad \frac{3^{L+1}-1}{16},\qquad z.
+\]
+\end{theorem}
+\begin{proof}
+For $h\le L-2$, the numerator $3(3^h2^{L-h}-1)+1$ is twice an
+odd number. At $h=L-1$ it equals $2(3^L-1)$, of valuation two
+because $L$ is odd. Since $r$ is even, $3^r\equiv1\pmod8$ and
+$v_2(L+1)=2$. Thus $(3^{L+1}-1)/2$ has valuation three by the
+even-exponent identity $v_2(3^a-1)=2+v_2(a)$.
+Finally $r\equiv4\pmod{32}$ gives $L+2\equiv37\pmod{64}$.
+As $3^{37}\equiv115\pmod{256}$, the numerator
+$3^{L+2}+13$ has valuation exactly seven. Dividing by the preceding
+denominator $16$ gives the last valuation three and endpoint $z$.
+All listed states are positive odd integers.
+\end{proof}
+
+Negative indices may name these earlier states solely for window
+bookkeeping. The formulas for $S_i,U_i,\Gamma_i$ and the original
+clock are not extended to negative indices.
+
+Retain the original renewal set
+$\mathcal E=\{\ell\le3,\ u+\ell\le4\}$, with last visit $c=b-1$.
+The last block requires no additional guard at $q+1$.
+
+\begin{lemma}[Terminal levels and one combined strip]
+\label{switcharith:terminal}
+Every terminal of $\mathcal E$ has $0\le\delta_c\le6$.
+Put $E_*=1+n/3$. All guarded states at levels $0,\ldots,D$ lie in
+the open interval
+\[
+ I_D=(2^L,\ 2^{D+1}(2^L+E_*)),\quad
+ V_D=(2^{D+1}-1)2^L+2^{D+1}E_*.
+\]
+For $D=5,6$, set $k_D=\lceil12(L+D)/19\rceil$. Then
+\[
+ V_D<2^{L+D+1}<2\cdot3^{k_D},\qquad k_D\le L+2.
+\]
+\end{lemma}
+\begin{proof}
+The terminal slack is $\delta_c=U_c-U_a+u$, bounded by
+$\lceil\ell\kappa\rceil+4-\ell$. For $\ell=0,1,2,3$ these
+bounds are $4,5,6,6$. Nonnegativity follows from the terminal guard.
+The inherited carry-height bound is $0<e_i<E_*<L+1$; combine it
+with $2^{\delta_i}<\Gamma_i<2^{\delta_i+1}$ for the interval.
+For $L\ge163$, $2^{D+1}(L+1)<2^L$. The exact comparison
+$3^{12}>2^{19}$ gives the separation, and
+$12(L+D)\le19(L+2)$ gives the window length.
+\end{proof}
+
+\begin{theorem}[One injective past dictionary for all expensive terminals]
+\label{switcharith:injection}
+Assume actual original-target guards through $q$. The $k_6$-past words
+at every terminal of $\mathcal E$, read in the prehistory $Q$ followed
+by the actual source word, are pairwise distinct. Their dictionary
+therefore has exactly $B_*$ members.
+\end{theorem}
+\begin{proof}
+The prehistory and $k_6\le L+2$ make every word available, including
+at the first possible terminal $p$. Equal past words of length $k_6$
+give ternary divisibility $3^{k_6}\mid(Y-Y')$ by the affine word
+identity. Their odd endpoints also give $2\mid(Y-Y')$.
+The combined strip has width less than $2\cdot3^{k_6}$, so equal
+words would force equal states. This contradicts the inherited actual
+distinctness through the guarded cut. No early terminals were removed,
+and the argument is global across levels zero through six.
+\end{proof}
+
+\begin{corollary}[Weighted dictionary form of the source target]
+\label{switcharith:weighted}
+For $\sigma=0,\ldots,5$, let $R_\sigma$ count the original
+$\mathcal E$ terminals at level $\sigma$. Their $k_5$-past words are
+globally distinct. If $D_\sigma$ counts the words assigned to that
+level, then
+\[
+ D_\sigma=R_\sigma,\qquad
+ \mathcal W=\sum_{\sigma=0}^5w_\sigma D_\sigma.
+\]
+The additional source estimate $29\sum D_\sigma\le m$ would
+contradict the retained feasible strict-loss condition for
+$m\ge356538$, hence for every nonbase prescribed parameter.
+\end{corollary}
+\begin{proof}
+Use the same argument in $I_5$. For the conditional conclusion apply
+the terminal-depth ledger with
+$\mathcal W\le100304\sum D_\sigma$ and the preserved direct
+$m/29$ comparison. Level-six terminals already need no excess charge.
+\end{proof}
+
+No upper bound on this selected dictionary has been proved. The exact
+identity is a source-counting interface, not an inference that the
+dictionary is small. Actual distinctness retains its previously stated
+Rhin dependency and source-access limitation.
+
+\subsection{Two-sided CRT capacity and nested source cylinders}
+\label{switcharith:twosided}
+
+For a positive word $A$ of length $k$ and total $u$, write its ordered
+numerator as $B(A)$, so an occurrence ending at $Y$ satisfies
+$2^uY=3^kX+B(A)$. Let $F$ be a future word of length $h$ and
+total $v$. Empty words have zero length, total, and numerator.
+
+\begin{theorem}[Exact two-sided word class]
+\label{switcharith:crt}
+Every actual odd center with past $A$ and future $F$ belongs to the
+single CRT class
+\[
+\begin{split}
+ Y&\equiv B(A)2^{-u}\pmod{3^k},\\
+ Y&\equiv(2^v-B(F))3^{-h}\pmod{2^{v+1}}.
+\end{split}
+\]
+Its modulus is $M=3^k2^{v+1}$. Every sufficiently large positive
+representative realizes the two words as actual positive odd segments
+at a generic center; prescribed-source realization is not asserted.
+\end{theorem}
+\begin{proof}
+The past affine identity gives the first congruence. The future identity
+and oddness of its terminal quotient give the second, including its
+extra terminal bit. The moduli are coprime. Conversely the first makes
+$X=(2^uY-B(A))/3^k$ integral and, for sufficiently large $Y$,
+positive odd. The second makes the future terminal quotient odd.
+The complete-word terminal-oddness criterion supplies every intermediate
+exact valuation in the two segments. Their states are positive for
+sufficiently large $Y$. These generic centers carry no assertion about
+the prescribed parameter, target guards, critical total, or central band.
+\end{proof}
+
+\begin{corollary}[Capacity of a specified interval cover]
+\label{switcharith:capacity}
+A two-sided cell in an open interval of width $V$ contains at most
+$\lceil V/M\rceil$ distinct integer centers. If every selected terminal
+at level $\sigma$ is covered by cells $C\in\mathcal C_\sigma$,
+with interval widths $V_C$ and moduli $M_C$, then
+\[
+ \mathcal W\le\sum_{\sigma=0}^5w_\sigma
+ \sum_{C\in\mathcal C_\sigma}\left\lceil V_C/M_C\right\rceil.
+\]
+\end{corollary}
+\begin{proof}
+For $t$ points in one class the extreme separation is at least
+$(t-1)M<V$, so $t\le\lceil V/M\rceil$, including integer
+$V/M$. Sum over the cover; overlaps only enlarge the upper estimate.
+Use distinctness and the weighted dictionary identity.
+\end{proof}
+
+Producing a sufficiently small prescribed-source cover remains open.
+Generic CRT cells and a short local word alphabet do not supply it.
+
+\begin{proposition}[Refinement of one fixed complete prefix]
+\label{switcharith:nested}
+Let a fixed complete word $W$ extend $P$, have total $S_i$, and
+specify the parameter class $j=J+2^Kt$, where $K=S_i-51$.
+Then
+\[
+ v_2(y_i(j)-y_i(j'))=1+v_2(t-t').
+\]
+For fixed $v$, the odd residues of $y_i$ modulo $2^{v+1}$ are in
+bijection with $t\bmod2^v$. A future word of total $v$ therefore
+selects one refinement modulo $2^{K+v}$ in the parameter.
+Compatible complete prefix constraints are nested: their joint depth
+is the maximum of their individual depths, not their sum.
+\end{proposition}
+\begin{proof}
+Subtract the fixed-prefix affine formulas and use the inherited
+$v_2(z_j-z_{j'})=52+v_2(j-j')$. As $S_i=51+K$, the displayed
+identity follows. Finite injective maps between the residue sets of
+equal size are bijections. The future terminal-oddness congruence
+selects one odd residue. Compatible prefix words extend one another,
+and compatible power-of-two parameter classes intersect at their
+maximum depth; incompatible constraints have empty intersection.
+\end{proof}
+
+A past word that is a fixed suffix of $W$ already satisfies its ternary
+condition throughout that cylinder. It supplies no additional factor
+$3^{-k}$ in a parameter count. A separately established common
+prehistory suffix may be used only with its word and length actually
+fixed. The moving lengths $k_D(L)$ cannot silently be treated as a
+fixed prehistory over a cylinder. Fixed full-period frequencies give
+no pointwise count for the ordinary parameter at its moving horizon.
+\source{research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md}
+\source{research_directions/changing-slack-renewals-2026-12-08/arithmetic/validation.json}

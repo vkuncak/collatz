@@ -1,104 +1,97 @@
 # Collatz research report
 
-Current edition: **8 December 2026 — carry after the adaptive stop**, **406 pages**.
-
-A newer [terminal-depth research checkpoint](../research_directions/renewal-depth-budget-2026-12-08/README.md)
-is recorded separately with complete proofs and exact controls. It gives
-six weighted terminal prices and a more permissive sufficient `m/29`
-count for the retained nonbase contradiction; that count is unproved.
-The PDF and its frozen manifest below still represent PR #33. The next
-stacked report checkpoint will integrate the new work.
+Current edition: **8 December 2026 — bounded-entry carry and the remaining source budget**, **430 pages**.
 
 - [Read the report PDF](collatz_ordinal_report.pdf).
 - [Resume from the exact checkpoint](../CONTINUATION.md).
-- [Read the frozen post-stopping component](../research_directions/post-stopping-carry-2026-12-08/README.md).
-- [Inspect build, preservation, and verification](report_validation.json).
+- [Read the frozen bounded-entry component](../research_directions/bounded-entry-carry-2026-12-08/README.md).
+- [Inspect build, preservation and verification](report_validation.json).
 
-This edition proves an actual residence bound that excludes the entire
-previous delayed bounded ramp, extends the small-carry source certificate
-past its original precision budget, and gives an explicit sufficient
-bound on short renewal blocks. **The uniform upper bound through the
-exposed cut, at most m/60, remains unproved.** The remaining obstruction
-can change slack levels; excluding one long constant-slack tail does not
-control all later carry.
+The new upper ledger prices deep renewal entries by downward slack
+variation and retains their exact incoming carry. It leaves a fixed-depth
+source obligation: **a weighted bound W_(<=7)<=512m would contradict the
+retained nonbase strict-loss condition**. The sufficient unweighted count
+is `196 B_(<=7)<=m`. **Neither source bound is proved.**
+
+The accompanying formal family demonstrates why the current residence,
+local-vocabulary and long-word-injectivity tests alone do not give that
+count. The next positive task is to use the moving inverse-source
+constraint, with complete word and terminal-oddness information retained.
+Other endpoint bands, totals, source classes, actual crossing and universal
+certificate coverage remain separate obligations.
 
 ## What changed
 
-The prescribed source, original target N=2^L-1, actual sixteen-valuation
-prefix, shortcut clock, horizon, guards, feasibility, critical total, and
-no-suffix central band retain their meanings. Every carry estimate uses
-the original coefficient and incoming carry. Full endpoint hypotheses
-are used only where stated.
+The prescribed source, original target N=2^L-1, shortcut clock, guards,
+horizon, original coefficients, critical total and no-suffix central band
+retain their meanings. Guards through q do not assert a guard at q+1 or
+a future critical central endpoint.
 
 | Result | Proved conclusion | Limit |
 |---|---|---|
-| Actual constant-slack residence | A guarded interval at integer slack sigma has at most 2k+1 visits, where k=ceil(12(L+sigma)/19). Disjoint intervals at one level share a stronger aggregate dictionary bound. | The number of returns to each level is not bounded. |
-| Full delayed-ramp exclusion | The earlier ramp's slack-one tail is longer than actual residence permits throughout its stated L>=3500 range. | The formal construction remains valid; changing-slack paths are not excluded. |
-| Original-scale renewal ledger | Sharp block budgets telescope across all visits p,...,q, including the last truncated block. | Later source entries must still be controlled. |
-| Short-block certificate | If B_4 counts blocks of at most four visits, 40B_4<=m implies the desired carry bound, with a strict margin for m>=24. A smaller count B_* discounts large undershoots. | Neither count bound is proved for the prescribed source. |
-| Enlarged source precision | For 0<=h<=ell, R=floor(31h/53)+1 additional bits preserve total carry below (8/9)2^(-h), and all completed guards follow. | A new checkpoint is completed only if the crossing overshoot is at most R. Bits are not steps. |
-| Exact-credit refinement | An exact remaining-carry budget determines a safe next precision. At the base source, the maximal-budget policy adds 66 checkpoints while keeping carry below 2^(-37). | The finite certificate then halts. Uniform success through the cut is unproved. |
-| Later scalar source inequalities | After the first adaptive stop, the inherited scalar Yu bound and parity-run bounds beginning after that stop are automatic under the retained guards. | This does not rule out stronger joint source arithmetic or runs crossing the stop. |
-
-The existing necessary carry lower bound has leading coefficient
-0.01927944...m; the sufficient upper target is 0.01666666...m.
-The new short-block certificate would cross that gap if its source-count
-premise were proved. The level-one residence carry bound alone has
-leading coefficient about 0.072007m and is still insufficient.
+| Fixed-weight deep-entry bound | For D>=5, deep terminal weight is at most 79648 V/D, where V=U_q-S_p-d. At D=r, it is less than 2^(-38)m for nonbase parameters. | The shallow remainder is still source-dependent. |
+| Exact-entry carry price | For D>=7, a sharper price per internal drop bounds actual carry excess. | This price is not a bound on the old fixed weights; D=5,6 fail for this formula. |
+| Fixed-depth sufficient target | At D=7, W_(<=7)<=512m contradicts retained strict-loss failure for m>=2048785; every nonbase parameter exceeds that threshold. | The target is a sufficient source hypothesis, not an established count. |
+| Local vocabulary and moving precision | Bounded entries have 64 internal words and, with the following guard, at most 448 complete words. They require inverse precision proportional to L. | Finite local vocabularies and zero high inverse bits do not by themselves bound occurrences. |
+| Short-cluster grammar | After a complete guarded short block, later entries have slack at most six; the exact free-phase word envelope contains 297 words. | It is an envelope, not a source-realization theorem. The first block and unguarded last crossing have explicit exceptions. |
+| Capacity scale | The specified full-strip ceiling-capacity calculation needs windows of order L to reach the m/29 target. | This is a restriction on that upper-bound expression, not a lower bound on actual occupancy or a barrier to finer arithmetic. |
+| Marked formal family | Exponentially many formal completions preserve the real band, short residence and large charge. An exponential subfamily also has globally distinct specified long past words. | No actual source, integer endpoint or complete CRT/location realization is asserted. |
+| Next bit-forcing target | A precise first-overweight implication would yield the 512m budget, reserving 100304 for the final block. | The implication is explicitly unproved and may be stronger than necessary. The two-entry refinement calculation gives no new charge bound. |
 
 ## Reading route
 
 | Topic | Compiled location | Source |
 |---|---|---|
-| Current summary | Section 1.1, p. 9 | [introduction.tex](sections/introduction.tex) |
-| Original early and adaptive bounds | Section 6, pp. 65–75 | [source_upper_progress.tex](sections/source_upper_progress.tex) |
-| Retained contract and target | Section 7.1, pp. 75–76 | [post_stopping_progress.tex](sections/post_stopping_progress.tex) |
-| Actual residence and full-ramp exclusion | Sections 7.2–7.3, pp. 76–79; Theorem 7.1 and Corollary 7.4 | [post_stopping_arithmetic.tex](sections/post_stopping_arithmetic.tex) |
-| Renewal ledger and short-block certificate | Section 7.4, pp. 79–81; Theorems 7.6–7.8 | [post_stopping_renewal.tex](sections/post_stopping_renewal.tex) |
-| Later scalar inequalities | Section 7.5, pp. 81–82; Proposition 7.9 | [post_stopping_renewal.tex](sections/post_stopping_renewal.tex) |
-| Enlarged precision and exact-credit algorithm | Sections 7.6–7.7, pp. 82–86; Lemma 7.10 and Theorem 7.11 | [post_stopping_precision.tex](sections/post_stopping_precision.tex) |
-| Next source upper-bound task | Section 7.8, p. 86 | [post_stopping_progress.tex](sections/post_stopping_progress.tex) |
-| Strategic reassessment | Section 41, beginning p. 281; updated discussion p. 282 | [critical_reassessment.tex](sections/critical_reassessment.tex) |
-| Current evidence | Appendix G.2, pp. 323–324 | [evidence.tex](sections/evidence.tex) |
+| Current summary | Section 1.1, p. 10 | [introduction.tex](sections/introduction.tex) |
+| Retained contract | Section 9.1, p. 99; chapter begins p. 98 | [bounded_entry_progress.tex](sections/bounded_entry_progress.tex) |
+| Deep weights and exact-entry ledger | Sections 9.2–9.3, pp. 99–102; results 9.1–9.6 | [bounded_entry_arithmetic.tex](sections/bounded_entry_arithmetic.tex) |
+| Local vocabulary and moving precision | Section 9.4, pp. 102–103; results 9.7–9.8 | [bounded_entry_arithmetic.tex](sections/bounded_entry_arithmetic.tex) |
+| Short-cluster grammar | Section 9.5, p. 103; results 9.9–9.10 | [bounded_entry_dynamics.tex](sections/bounded_entry_dynamics.tex) |
+| Full-strip capacity scale | Section 9.6, p. 104; Proposition 9.11 | [bounded_entry_dynamics.tex](sections/bounded_entry_dynamics.tex) |
+| Full marked formal family | Section 9.7, pp. 104–106; results 9.12–9.13 | [bounded_entry_formal.tex](sections/bounded_entry_formal.tex) |
+| Overlapping-window injectivity | Section 9.8, pp. 106–107; results 9.14–9.16 | [bounded_entry_formal.tex](sections/bounded_entry_formal.tex) |
+| Next positive source implication | Section 9.9, pp. 107–108 | [bounded_entry_progress.tex](sections/bounded_entry_progress.tex) |
+| Strategic reassessment | Section 43, beginning p. 303; retained contract p. 310 | [critical_reassessment.tex](sections/critical_reassessment.tex) |
+| Current evidence | Appendix G.2, p. 346 | [evidence.tex](sections/evidence.tex) |
 
-Earlier endpoint exclusions and actual survivor constraints remain in
-Sections 2–6. A complete central-band contradiction would still leave
-other bands and totals, the broader crossing problem, and universal
-certificate coverage.
+The preceding changing-slack, terminal-depth and closure results remain
+in Section 8. All earlier research stays in its original mathematical
+scope and is preserved in the report and frozen component sources.
 
-## Proof, review, and verification
+## Proof, review and verification
 
-The three new suites pass **275,437 exact finite assertions**: **182,784**
-renewal controls, **1,432** precision controls, and **91,221** residence
-controls. Repeated executions are not counted again. Ordinary proofs
-establish uniform statements; finite controls test formulas, algorithms,
-and examples. Internal readers other than each contribution's author
-reviewed all three main proofs, including the last truncated block,
-terminal oddness, zero initial-window length, and strict index boundaries.
+The new component passes **228,481 fresh exact assertions**: 140,273
+arithmetic, 41,676 dynamics and 46,532 strategy. Complete ordinary proofs
+establish uniform claims. Independent internal readers checked every
+proof, checker, receipt and transcription; the three review receipts
+contain 22 hash bindings. The next-source sufficient reduction has its
+own internal mathematical review. Repeated runs are not counted again.
 
-The report preserves all **821** parent research-source hashes and adds
-**23** component files, for **844** frozen sources and **334** cited paths.
-All source links are pinned to research milestone
-**8826071c3d17f71c6be43c95e93ef6149323ce03** and checked in the actual PDF.
-All **1,229** earlier labels, **344** statement blocks, and **323** proof
-environments are preserved. The **188** historical formal-artifact hashes
-and **464** recorded declarations retain their previous scope.
+The component is freshly reconstructed from arguments preserved during
+the outage. Missing unpublished file bytes and old receipt counts are not
+reused. The earlier changing-slack reconstruction remains frozen with its
+147,643 fresh assertions; the published terminal-depth receipt retains
+its 23,028 assertions. Those older suites were not rerun for this report
+integration. Only the actual base r=4 is materialized, over 200 guarded
+cuts; no nonbase full trajectory or moving-height residue is evaluated.
 
-All 12 new chapter pages, 75–86, and selected surrounding pages were
-directly inspected as images: **26 pages in total**. After a one-word
-navigation correction, all 26 pages were rendered again; 25 images were
-byte-identical to the reviewed versions, and the changed page 82 was
-reopened by the lead and two reviewers. The two inherited underfull
-paragraphs, on pp. 29 and 71, are readable within margins. There are no
-overfull boxes or unresolved references. The complete 406-page report
-was not visually reinspected.
+All **876** parent report source hashes are preserved. The new 24-file
+component gives **900** frozen sources and **356** cited paths, pinned to
+**ce24e17e00c842717728ec060a246727d5655d84**. Each cited source is checked
+against the committed snapshot and its actual PDF URL. All **1,321**
+earlier labels, **376** statement blocks and **355** proof environments
+are preserved byte for byte in their mathematical environments. The
+**188** formal-artifact hashes and **464** recorded declarations retain
+their historical scope.
 
-No historical research suite, new Lean proof, external peer review, or
-nonbase full trajectory is claimed. Nonbase controls use fixed finite
-modular budgets; the enormous moving source residue was not evaluated.
-The inherited Rhin source-access limitation is unchanged. The report's
-renewal transcription omits the directional word "below" because the
-residence result now precedes it; frozen research and receipts are unchanged.
+All three new mathematical fragments are byte-identical to their frozen
+sources. The complete new chapter, pp. 98–108, and selected surrounding
+pages were directly inspected as final rendered images: **24 distinct
+pages**. The two inherited underfull paragraphs on pp. 31 and 73 remain
+readable within margins. There are no overfull boxes or unresolved
+references. The complete 430-page PDF was not visually reinspected.
+No historical suite, Lean replay or external peer review is claimed; the
+inherited Rhin source-access limitation is unchanged.
 
 ## Build and check
 
@@ -107,31 +100,36 @@ From the repository root:
     bash research_report/build.sh
     python research_report/check_sources.py
     python tools/check_historical.py
-    python research_directions/post-stopping-carry-2026-12-08/validate.py
+    python research_directions/bounded-entry-carry-2026-12-08/validate.py
 
-The current PDF stays here; build intermediates stay in the ignored build
-directory. Its SHA-256 is
+The PDF SHA-256 is
 
-    0a3f94c35ab6a7d30b536de4be51eec23d8f6c4204810419b669faf6aa3f4817
+    d523b5aa6da9a2694d3765aea4df6c9f8f05c2e8e3790992368fb7954681218c
 
-## Preserved previous edition and repository cleanup
+Build intermediates remain in the ignored build directory. The validation
+record separates mathematical checks, preservation, source URLs and
+actual rendered-page inspection.
 
-The preceding **394-page** report remains at
-[the merged parent commit](https://github.com/vkuncak/collatz/blob/4a8096f4d986e6d04879616b3adec24a1005d384/research_report/collatz_ordinal_report.pdf),
-with SHA-256
+## Preserved edition and repository consolidation
 
-    cfe48108a7a747ead2b0b1bb9695626020680d41f09dd9b995a806f99d09b2f6
+The preceding **418-page** report remains at
+[its integration commit](https://github.com/vkuncak/collatz/blob/e5fdc6e6b1719fa95c56d07cd08390aa83325a0d/research_report/collatz_ordinal_report.pdf),
+SHA-256
 
-Its [README](history/README-2026-12-08-source-upper.md),
-[source manifest](history/source_manifest-2026-12-08-source-upper.json),
-and [validation record](history/report_validation-2026-12-08-source-upper.json)
+    a47238ca4e4a4bd75c8f3495ad0e400eb9d7721d0013f54d25d15cdd914ade55
+
+Its [README](history/README-2026-12-08-changing-slack.md),
+[source manifest](history/source_manifest-2026-12-08-changing-slack.json)
+and [validation record](history/report_validation-2026-12-08-changing-slack.json)
 are archived byte for byte. Earlier editions remain in Git history and
-the history directory; archived README links retain their original context.
+the history directory; archived links retain their original context.
 
-The earlier cleanup remains intact: [historical/](../historical/README.md)
-preserves 150 relocated files, 1,058,211 bytes, and their original receipts.
-The retired root research_overview/ and output/ directories have no current
-report dependency. No historical receipt was overwritten.
+Main is canonical. Both new research checkpoints and both report editions
+are on the same PR #35 branch targeting main. The [branch registry](../research_directions/BRANCHES.md)
+records ownership and historical tip disposition. Four unique branch-only
+planning notes are [archived with original commit references](../historical/branch-plans-2026-12-08/README.md).
+The earlier 150-file relocation ledger and receipt bindings remain intact;
+root research_overview/ and output/ stay retired with no report dependency.
 
 [REVIEW.md](REVIEW.md) and [dependency_review.md](dependency_review.md)
 record this integration before preserved earlier entries.

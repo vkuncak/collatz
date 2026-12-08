@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "date": "2026-12-08",
+  "published_baseline": "e731a87a42f0c29361c10958a13299b836807c8e",
+  "recovery": "Fresh reconstruction and run; unavailable61b44857 receipt is not reused.",
+  "assertions": 4392,
+  "categories": {
+    "formal_prefix": 42,
+    "formal_affine_identities": 2016,
+    "formal_carry_identity": 672,
+    "formal_integer_barriers": 1344,
+    "formal_full_cut": 14,
+    "formal_renewal_data": 128,
+    "formal_renewal_counts": 147,
+    "actual_base_source": 5,
+    "terminal_transcription": 22,
+    "transcription_text": 2
+  },
+  "formal_controls": [
+    {
+      "L": 163,
+      "n": 346,
+      "m": 330,
+      "formal_visits_checked": 96,
+      "cut_controls": 7,
+      "full_cut": {
+        "cut": 263,
+        "blocks": 3,
+        "expensive_blocks": 0,
+        "short_blocks": 0
+      },
+      "actual_source_claimed": false
+    },
+    {
+      "L": 201,
+      "n": 427,
+      "m": 411,
+      "formal_visits_checked": 96,
+      "cut_controls": 7,
+      "full_cut": {
+        "cut": 324,
+        "blocks": 3,
+        "expensive_blocks": 0,
+        "short_blocks": 0
+      },
+      "actual_source_claimed": false
+    },
+    {
+      "L": 325,
+      "n": 690,
+      "m": 674,
+      "formal_visits_checked": 96,
+      "cut_controls": 7,
+      "full_cut": {
+        "cut": 521,
+        "blocks": 3,
+        "expensive_blocks": 0,
+        "short_blocks": 0
+      },
+      "actual_source_claimed": false
+    },
+    {
+      "L": 901,
+      "n": 1914,
+      "m": 1898,
+      "formal_visits_checked": 96,
+      "cut_controls": 7,
+      "full_cut": {
+        "cut": 1439,
+        "blocks": 3,
+        "expensive_blocks": 0,
+        "short_blocks": 0
+      },
+      "actual_source_claimed": false
+    },
+    {
+      "L": 1501,
+      "n": 3189,
+      "m": 3173,
+      "formal_visits_checked": 96,
+      "cut_controls": 7,
+      "full_cut": {
+        "cut": 2395,
+        "blocks": 3,
+        "expensive_blocks": 0,
+        "short_blocks": 0
+      },
+      "actual_source_claimed": false
+    },
+    {
+      "L": 3501,
+      "n": 7439,
+      "m": 7423,
+      "formal_visits_checked": 96,
+      "cut_controls": 7,
+      "full_cut": {
+        "cut": 5583,
+        "blocks": 3,
+        "expensive_blocks": 0,
+        "short_blocks": 0
+      },
+      "actual_source_claimed": false
+    },
+    {
+      "L": 6001,
+      "n": 12752,
+      "m": 12736,
+      "formal_visits_checked": 96,
+      "cut_controls": 7,
+      "full_cut": {
+        "cut": 9568,
+        "blocks": 3,
+        "expensive_blocks": 0,
+        "short_blocks": 0
+      },
+      "actual_source_claimed": false
+    }
+  ],
+  "actual_base_control": {
+    "r": 4,
+    "L": 163,
+    "actual_valuation_after_P": 2,
+    "formal_index_17_is_even": true,
+    "scope": "Only the first17 valuations are replayed here."
+  },
+  "sha256": {
+    "research_directions/changing-slack-renewals-2026-12-08/strategy/PROOF_COMPLETION_CONTRACT.md": "886d5506e195a96c788e718d9748a7dd25c296a4cf5843bac2857f1e7f10611d",
+    "research_directions/changing-slack-renewals-2026-12-08/strategy/report_fragment.tex": "e0179dfdd927a062dc6931d58eee1bdb72315c17071bbe4f6c7475a0645ebf1e",
+    "research_directions/changing-slack-renewals-2026-12-08/strategy/terminal_depth_report_fragment.tex": "c61c1520f1405c961f39e754d4e5ef745a14c282af41b9572e3ae3504fdae702",
+    "research_directions/changing-slack-renewals-2026-12-08/strategy/verify_completion_contract.py": "ebe3a7e96e8d3c8ac3af091ddee632b241a19fc037d4aad793effd0eaa424441",
+    "research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md": "f0d82aaad5e049d9ecfc6a8535bbe2482ee7fa50c05e3a0834b3b2fff36b4b53",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md": "9e940d61b45388c165ef0c30b97d7a195a636aaf3e7f56c96cd66cf7fa494467"
+  },
+  "scope": {
+    "relative_closure_has_written_proof": true,
+    "formal_carry_without_crossing_has_written_proof": true,
+    "uniform_source_count_proved": false,
+    "universal_coverage_proved": false,
+    "collatz_conjecture_proved": false,
+    "formal_paths_claimed_actual": false,
+    "nonbase_source_materialized": false,
+    "historical_suites_replayed": false,
+    "new_lean_replay": false,
+    "old_unpublished_assertion_count_reused": false
+  }
+}

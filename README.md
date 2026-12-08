@@ -1,68 +1,67 @@
 # Collatz research
 
 This repository studies finite reduction certificates, actual source
-arithmetic, and routes toward universal Collatz coverage. The current
-work bounds carry after an adaptive stop and excludes the full delayed
-constant-slack ramp as an actual trajectory. The sufficient upper bound
-over the whole exposed interval remains open.
+arithmetic and routes toward universal Collatz coverage. The goal is a
+complete proof, with every source, endpoint and coverage implication
+accounted for. The required uniform source bound remains open.
 
-## Current checkpoint: terminal-depth renewal budget
+## Current checkpoint: bounded-entry carry
 
-The [new proof](research_directions/renewal-depth-budget-2026-12-08/README.md)
-charges the excess renewal carry only at six terminal slack levels, with
-explicit unequal prices. Comparing directly with the necessary lower
-bound relaxes the sufficient nonbase count to `29*B_*<=m`; the required
-source count remains unproved. The checkpoint passes 23,028 exact finite
-assertions and has independent internal proof/checker review.
+The [430-page report](research_report/collatz_ordinal_report.pdf) integrates
+the latest proofs in **Section 9, pp. 98–108**. The new mathematical
+component is frozen at **ce24e17e00c842717728ec060a246727d5655d84**.
+[PR #35](https://github.com/vkuncak/collatz/pull/35) contains this checkpoint,
+the preceding reconstruction, the report and branch consolidation.
 
-The ultimate goal is a full Collatz proof through this strategy. The user
-has authorized autonomous continuation with stacked PR checkpoints;
-[CONTINUATION.md](CONTINUATION.md) records the proof gates and next task.
-The current compiled report remains the PR #33 edition below; integration
-of the new proof is planned in the next stacked checkpoint.
+- **Deep entries now have a proved carry budget.** Retaining their exact
+  incoming coefficient gives a sharper charge against downward slack
+  variation, in the original normalization.
+- **A fixed-depth source target remains.** The weighted bound
+  `W_(<=7)<=512m`, or the sufficient count `196 B_(<=7)<=m`, would
+  contradict retained nonbase strict-loss failure. Neither source
+  premise has been proved.
+- **The symbolic restrictions alone are insufficient.** Exponentially
+  many formal completions retain the real band, short residence and
+  many expensive renewals; an exponential subfamily also has all
+  specified long past words distinct. No actual source realization
+  is asserted.
+- **The next positive task is exact source arithmetic.** A precise,
+  explicitly unproved high-inverse-bit assertion at the first overweight
+  prefix would supply the target. Its sufficient reduction includes
+  the last block without assuming an extra guard.
 
-## Last compiled research: carry after the adaptive stop
+The new component has complete ordinary proofs, independent internal
+review and **228,481 fresh exact assertions**. The preceding changing-slack
+component remains frozen at 29954f0 with 147,643 fresh assertions. The
+workspace rollback's lost local receipts are not reused as evidence.
+Only the actual base source is materialized; formal examples and finite
+inequalities are not nonbase full trajectories or a proof of Collatz.
 
-The [406-page report](research_report/collatz_ordinal_report.pdf) integrates
-the new proofs in **Section 7, pp. 75–86**. Start with
-[CONTINUATION.md](CONTINUATION.md) for the original source, target,
-clock, guards, horizon, and next proof obligation.
+## One canonical branch
 
-- **Actual residence bound.** A guarded actual interval at constant
-  integer slack c has at most `2*ceil(12(L+c)/19)+1` visits. This
-  excludes the full long slack-one tail in the previous delayed-ramp
-  construction throughout its range L>=3500. The formal construction
-  remains valid; its complete actualness is now ruled out.
-- **Original-scale renewal upper bound.** The whole carry is priced
-  by block length and undershoot, without resetting the coefficient.
-  At most m/40 blocks with four visits or fewer would suffice for
-  the desired upper bound m/60. That source count is not yet proved.
-- **Extended source-precision certificate.** A growing extra bit
-  budget preserves the earlier exponentially small carry bound at an
-  enlarged stop. An unresolved valuation can consume the extra bits,
-  so a uniform number of additional odd steps is not asserted.
-- **Finite continuation control.** On the base source, exact-credit
-  refinement adds 66 actual checkpoints while retaining total carry
-  below 2^(-37), then stops. Nonbase controls use modest fixed modular
-  precision, not a full trajectory or its moving-barrier stop.
+**Main is the canonical home of completed work.** Use one temporary PR
+integration branch, with parallel directions in separate owned directories.
+Keep coherent checkpoints on that branch while its PR is open; after a
+user merge, continue from updated main. The [branch registry](research_directions/BRANCHES.md)
+records scope, ownership and the disposition of older remote tips.
+Additional branches need explicit focus, exact base, paths, dependencies
+and integration order. No separate active research branch is needed now.
 
-The original target remains N=2^L-1. A retained feasible loss failure
-requires carry greater than (34703m-12194703)/1800000. Proving the
-uniform upper bound m/60 would contradict it for m>=2593. The next
-source task is to restrict expensive changing-slack renewals or force
-enough successful precision refinements. The full upper bound,
-unrestricted central-band exclusion, other bands and totals,
-coefficient crossing, and universal coverage remain open.
+[CONTINUATION.md](CONTINUATION.md) records the original source, target,
+clock, horizon, guard conditions and exact next task. The ultimate goal
+and autonomous continuation policy are recorded in [AGENTS.md](AGENTS.md).
+Other bands, totals, parameter classes, actual crossing and exhaustive
+smaller-source coverage remain open even after the retained band task.
 
 | Read | Purpose |
 |---|---|
-| [Report and reading guide](research_report/README.md) | Integrated proofs, exact compiled locations, and current limits |
-| [Continuation checkpoint](CONTINUATION.md) | Fixed contract and the remaining quantitative source obligation |
-| [Carry after the adaptive stop](research_directions/post-stopping-carry-2026-12-08/README.md) | Actual residence, delayed-ramp exclusion, renewal prices, and exact refinement |
-| [Earlier actual carry upper bounds](research_directions/source-carry-upper-bound-2026-12-08/README.md) | Initial estimates, full-window gap, and conditional cofactor certificate |
-| [Source carry and delayed entry](research_directions/source-occupation-2026-12-08/README.md) | Preserved formal ramp, exact carry, source precision, and rank criteria |
-| [Actual survivor constraints](research_directions/source-cover-continuation-2026-12-08/README.md) | Exact covers, actual distinctness, prime support and escape |
-| [Historical archive](historical/README.md) | Earlier reports, verification cycles, and isolated replay instructions |
+| [Report and reading guide](research_report/README.md) | Integrated proofs, compiled locations and verification scope |
+| [Continuation checkpoint](CONTINUATION.md) | Published baseline and exact next source obligation |
+| [Bounded-entry component](research_directions/bounded-entry-carry-2026-12-08/README.md) | Hybrid carry ledger, local grammar and marked formal family |
+| [Next source target](research_directions/bounded-entry-carry-2026-12-08/NEXT_SOURCE_TARGET.md) | Unproved bit-forcing assertion and its proved sufficient reduction |
+| [Changing-slack component](research_directions/changing-slack-renewals-2026-12-08/README.md) | Actual family exclusion, exact prehistory, source windows and global closure |
+| [Terminal-depth budget](research_directions/renewal-depth-budget-2026-12-08/README.md) | Six terminal prices and sufficient m/29 count |
+| [Historical archive](historical/README.md) | Earlier reports, verification cycles and isolated replay instructions |
 
 ## Repository layout
 
@@ -79,7 +78,9 @@ The former root `research_overview/` and `output/` directories were
 used only for the older one-page summary. They have no current report-build
 dependency and are retired into the archive. All 150 relocated files retain
 their original bytes; the [relocation ledger](historical/relocations.json)
-preserves their logical paths and hashes.
+preserves their logical paths and hashes. Four additional branch-only
+planning notes are preserved with a separate [import manifest](historical/branch-plans-2026-12-08/IMPORT_MANIFEST.json);
+the original relocation ledger is unchanged.
 
 ## Verify the current work
 
@@ -87,12 +88,12 @@ Use Python 3.10 or newer. The research and integrity drivers below use the
 standard library:
 
 ```sh
-python research_directions/post-stopping-carry-2026-12-08/validate.py
+python research_directions/bounded-entry-carry-2026-12-08/validate.py
 python research_report/check_sources.py
 python tools/check_historical.py
 ```
 
-The new mathematical component records **275,437 finite exact assertions**,
+The new mathematical component records **228,481 finite exact assertions**,
 with separate written uniform proofs and independent internal assistant
 reviews. The report checker verifies its frozen source dependencies and
 historical formal-artifact hashes; it does not run Lean. The archive checker

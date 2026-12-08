@@ -11,9 +11,9 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Carry After the Adaptive Stop},
+  pdftitle={Collatz Reduction Certificates: Bounded-Entry Carry},
   pdfauthor={Collatz Ordinal Research Project},
-  pdfsubject={Actual residence bounds, original-scale renewal budgets, and source-precision continuation}
+  pdfsubject={Deep-entry carry budgets, moving source precision, formal word families, and remaining proof obligations}
 }
 \urlstyle{tt}
 \setlength{\emergencystretch}{2em}
@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/8826071c3d17f71c6be43c95e93ef6149323ce03/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/ce24e17e00c842717728ec060a246727d5655d84/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,55 +50,51 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{8826071c3d17}}
+\newcommand{\snapshot}{\texttt{ce24e17e00c8}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Carry after the adaptive stop}
+  \large Bounded-entry carry and the remaining source budget}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{8 December 2026\\[3pt]\small Actual residence bounds and continued carry certificates\\
+\date{8 December 2026\\[3pt]\small A fixed-depth upper-bound target and its arithmetic gap\\
   \small Research snapshot \snapshot}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-Finite Collatz reduction certificates connect an input to the trajectory
-of a smaller input; universal coverage would prove convergence by strong
-induction. This edition pursues the prescribed-source carry beyond its
-first adaptive stopping time. The original Mersenne target, certified
-progression and prefix, clock, horizon, guards, critical total, and
-no-suffix central band retain their earlier meanings.
+The project goal is a proof of the Collatz conjecture through complete
+reduction coverage. Finite certificates joining an input to an orbit
+from a smaller input would prove convergence by strong induction if
+they covered every positive input. That coverage remains unproved.
 
-The source has a positive normalized carry satisfying
-$e_{i+1}-e_i=1/(3\Gamma_i)$. The preceding edition bounds its entire
-initial and adaptively stopped carry exponentially. The present work
-proves that an actual guarded orbit cannot remain at a fixed slack
-level $c$ for more than $2\lceil12(L+c)/19\rceil+1$ visits. Mechanical
-factor counts, actual integer divisibility, and inherited distinctness
-then exclude the full long slack-one tail in the earlier delayed
-bounded-ramp family. That formal construction remains correct in its
-stated relaxation; its complete actualness is now ruled out.
+This edition refines the original prescribed-source carry problem.
+Deep charged renewals can be priced by disjoint downward slack
+variation. Retaining their exact entry carry gives a sharper uniform
+upper ledger. A weighted count of at most $512m$ for the remaining
+charged blocks entering at slack at most seven would contradict the
+retained nonbase strict-loss condition. This source count is open.
 
-A renewal ledger prices every later block using the original coefficient,
-its length, and its undershoot. At most $m/40$ blocks of four visits or
-fewer would suffice for the desired bound
-$e_{q+1}-e_{p+1}<m/60$. This source count is not proved. The inherited
-scalar Yu envelope is automatic after the first stop under the retained
-guards, so simply repeating it cannot establish the missing count.
+The local block vocabularies are finite, but shallow entries still
+require source precision proportional to the moving height $L$.
+Their inverse parameter residues must equal the ordinary integer $j$,
+so all higher bits vanish. The missing implication is a quantitative
+bound on shallow-entry charge from this joint arithmetic constraint.
 
-Exact source refinement provides a complementary continuation: a growing
-extra precision budget preserves the same exponential carry bound to
-an enlarged stop, and a finite credit algorithm certifies further
-advances without resetting the coefficient. One valuation can absorb
-all added precision, so a uniform advance is not asserted. The base
-example extends a low-carry certificate on an already known trajectory;
-it is not a new nonbase descent.
+Two precise limitations guide that task. A specified full-strip CRT
+capacity estimate needs word windows on the height scale. Meanwhile,
+exponentially many formal real-band completions preserve short
+residence episodes and large renewal charge; an exponential subfamily
+also has every specified long past word distinct. The collision proof
+handles overlapping windows by a triangular bit-dependency argument.
+No formal completion is asserted to realize the actual source or the
+full simultaneous CRT and integer-location conditions.
 
-Every feasible loss failure requires
-$e_{q+1}-e_{p+1}>(34703m-12194703)/1800000$.
-The uniform contrary upper bound, unrestricted central-band exclusion,
-other bands and totals, coefficient crossing, and universal coverage
-remain open. The new family exclusion, conditional renewal criterion,
-finite certificates, and ordinary proofs retain separate scopes.
+The original source, target, shortcut clock, guards, horizon, coefficient
+scale, critical total and central band retain their meanings. Earlier
+proofs and frozen receipts are preserved. The current continuation has
+fresh written proofs and checks after the workspace reset; unavailable
+old receipts are not reused. Source counting, unrestricted band
+exclusion, other bands and totals, actual coefficient crossing and
+universal complementary coverage remain open.
 \end{abstract}
 
 \vfill
@@ -129,6 +125,8 @@ validation are supplied alongside this document in
 \input{sections/source_occupation_progress}
 \input{sections/source_upper_progress}
 \input{sections/post_stopping_progress}
+\input{sections/changing_slack_progress}
+\input{sections/bounded_entry_progress}
 \clearpage
 \part{Shared foundations}
 \label{part:foundations}

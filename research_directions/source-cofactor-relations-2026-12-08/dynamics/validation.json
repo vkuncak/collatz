@@ -1,0 +1,248 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "parent_research": "77de963bcc4f64dda544eea515426620cfcf52a3",
+  "assertions": 15345,
+  "categories": {
+    "actual_base_charged_word_targets": 3,
+    "actual_base_complete_word_drift": 3,
+    "actual_base_completed_charge_class": 3,
+    "actual_base_exact_normalization": 216,
+    "actual_base_first_departure_bits": 3,
+    "actual_base_original_guards": 1,
+    "actual_base_prefix_and_boundary": 1,
+    "actual_base_prescribed_initial_cofactor": 1,
+    "actual_base_shifted_oddness": 216,
+    "actual_base_single_step_drift": 216,
+    "actual_base_zero_terminal_odd_residue": 3,
+    "actual_incoming_shifted_precision": 906,
+    "actual_shifted_endpoint_identity": 910,
+    "cutoff_nine_vocabulary": 1,
+    "exact_X_translation": 638,
+    "exact_carry_translation": 638,
+    "exact_reduced_denominator": 906,
+    "exact_shifted_gcd": 906,
+    "first_departure_precision": 906,
+    "high_carry_original_scale_height_bound": 3,
+    "high_carry_reduced_ratio_gcd": 3,
+    "high_carry_small_absolute_change": 3,
+    "independent_affine_target_from_one": 910,
+    "linear_height_after_normalization": 906,
+    "missing_terminal_bit_negative_control": 2,
+    "neutral_and_precision_extrema": 1,
+    "neutral_control_carry_still_increases": 1,
+    "neutral_control_completed_charge_data": 1,
+    "neutral_control_explicitly_different_source": 1,
+    "neutral_control_full_prefix_and_guards": 1,
+    "neutral_control_full_terminal_odd_congruence": 1,
+    "neutral_control_high_positive_potential": 1,
+    "neutral_control_positive_charge": 1,
+    "neutral_full_word_parameters": 1,
+    "neutral_incoming_precision": 4,
+    "neutral_precision_drop": 4,
+    "neutral_reduced_height_zero_negative_control": 4,
+    "neutral_run_attained_guards": 2,
+    "neutral_run_integer_rounding": 2,
+    "neutral_run_kappa_bound": 1,
+    "neutral_run_sharp_free_phase_boundary": 2,
+    "neutral_word_classification": 910,
+    "normalized_ratio_exact_precision": 906,
+    "original_coefficients_unchanged_in_control": 638,
+    "positive_log_domain_both_drift_signs": 3,
+    "positive_odd_shifted_gcd_inputs": 906,
+    "short_word_domain": 910,
+    "signed_word_telescope": 910,
+    "small_signed_word_target": 910,
+    "translated_control_high_positive_carry": 3,
+    "translated_control_original_guards": 3,
+    "translated_control_preserves_signed_drift": 3,
+    "translated_source_explicitly_changes_C0": 3,
+    "uniform_reduced_denominator_bound": 906,
+    "vocabulary_target_extremum": 1,
+    "zero_log_potential_positive_charge_negative_control": 1
+  },
+  "details": {
+    "vocabulary": {
+      "internal_words": 130,
+      "complete_words": 910,
+      "neutral_words": [
+        [
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "maximum_nonzero_v2_T": 8,
+      "largest_absolute_T_in_envelope": 65012,
+      "scope": "All candidate complete words; not all are guarded charged blocks at one phase."
+    },
+    "neutral_run_controls": {
+      "examples": [
+        {
+          "initial_slack": 9,
+          "phase_power": "127/64",
+          "guarded_steps": 24,
+          "next_slack": -1
+        },
+        {
+          "initial_slack": 6,
+          "phase_power": "127/64",
+          "guarded_steps": 16,
+          "next_slack": -1
+        }
+      ],
+      "scope": "Free-phase formal sharpness examples, not prescribed-source trajectories."
+    },
+    "actual_prescribed_base": {
+      "r": 4,
+      "L": 163,
+      "C0": 13,
+      "guarded_range": [
+        16,
+        215
+      ],
+      "full_declared_q": 263,
+      "charged_examples": [
+        {
+          "anchors": [
+            207,
+            209
+          ],
+          "word": [
+            2,
+            3
+          ],
+          "T": -16,
+          "terminal_weight": 20652,
+          "X_drift_sign": -1,
+          "positive_X_at_both_ends": false
+        },
+        {
+          "anchors": [
+            209,
+            212
+          ],
+          "word": [
+            1,
+            1,
+            1
+          ],
+          "T": 38,
+          "terminal_weight": 44592,
+          "X_drift_sign": 1,
+          "positive_X_at_both_ends": false
+        },
+        {
+          "anchors": [
+            212,
+            214
+          ],
+          "word": [
+            4,
+            2
+          ],
+          "T": -36,
+          "terminal_weight": 58048,
+          "X_drift_sign": -1,
+          "positive_X_at_both_ends": false
+        }
+      ],
+      "scope": "Opposite X drifts on actual prescribed-source guarded blocks; not high-carry logarithmic counterexamples."
+    },
+    "translated_high_carry_controls": {
+      "examples": [
+        {
+          "anchors": [
+            207,
+            209
+          ],
+          "source_bit_length": 422,
+          "C0_bit_length": 429,
+          "T": -16,
+          "log_X_drift_sign": -1,
+          "reduced_ratio_denominator_bits": 760,
+          "not_prescribed_source_for_retained_L": true
+        },
+        {
+          "anchors": [
+            209,
+            212
+          ],
+          "source_bit_length": 425,
+          "C0_bit_length": 432,
+          "T": 38,
+          "log_X_drift_sign": 1,
+          "reduced_ratio_denominator_bits": 768,
+          "not_prescribed_source_for_retained_L": true
+        },
+        {
+          "anchors": [
+            212,
+            214
+          ],
+          "source_bit_length": 431,
+          "C0_bit_length": 438,
+          "T": -36,
+          "log_X_drift_sign": -1,
+          "reduced_ratio_denominator_bits": 774,
+          "not_prescribed_source_for_retained_L": true
+        }
+      ],
+      "scope": "Actual odd trajectories with preserved word, original Gamma and target at L=163, but explicitly different initial cofactor C0. No disjointness from sources at other L is asserted; these are not prescribed-source counterexamples."
+    },
+    "neutral_high_carry_control": {
+      "L": 163,
+      "anchors": [
+        207,
+        210
+      ],
+      "word": [
+        2,
+        2,
+        2
+      ],
+      "total_full_word": 421,
+      "length_full_word": 210,
+      "source_recipe": "complete_residue(base_word[:207]+(2,2,2)) + 2^422",
+      "source_bit_length": 423,
+      "C0_bit_length": 430,
+      "entry_slack": 4,
+      "terminal_slack": 3,
+      "weight": 44592,
+      "normalized_ratio": "1",
+      "not_prescribed_source_for_retained_L": true,
+      "scope": "Exact actual integer word with original L=163, target, coefficients and high carry; C0=13/source membership at that retained L is deliberately violated, and the full future q/n endpoint contract is not asserted."
+    }
+  },
+  "sha256": {
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/NORMALIZED_COFACTOR_POTENTIAL.md": "717573f33a48e4dc5f84a515ebd75530a75e3d2eec4f30b3f81b2d285d2571c7",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/verify_normalized_cofactor.py": "b7f85df6abd0c1b21d2a53ffe8324e534a0b41c8927d12003247188c342ce99c",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/report_fragment.tex": "92cf9f4eea10caab8ea8e2bb147c78c125bc736465e64c58c9f0daafbdfde8cc",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/ENDPOINT_FILTER_AND_COFACTOR_HEIGHT.md": "c8e9052a3267ef2ad7fdd9ec79d2f89b201c3c41ea4a151ab635f657a0f118cf",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/SOURCE_CURVATURE_AND_EXACT_LIFTS.md": "0736c348987cba623859b30ba1867fbe8656f3d30d7b91a710e5df43ffb669a3",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md": "9e940d61b45388c165ef0c30b97d7a195a636aaf3e7f56c96cd66cf7fa494467",
+    "research_directions/source-carry-upper-bound-2026-12-08/arithmetic/ADJACENT_COFACTOR_UPPER_CERTIFICATE.md": "58e863b567c61fe49cedbfa0e5811f5fca8e12646ce5f571cc62fae5f2411249"
+  },
+  "scope": [
+    "Uniform statements have ordinary proofs separate from finite controls.",
+    "All 910 complete-word candidates are arithmetic controls, not claimed to be guarded charged words at one phase.",
+    "The prescribed actual source is materialized only for j=0, guarded through 215, not its full declared q.",
+    "High-carry negative controls explicitly change C0 and do not refute prescribed-source hypotheses.",
+    "The natural normalized log potential and its ordinary reduced height are audited; no impossibility theorem for all source-dependent potentials.",
+    "No actual-source occupation bound, high-bit forcing theorem, or Collatz contradiction is proved.",
+    "No frozen suite, historical suite, full nonbase source, Lean replay or external peer review."
+  ]
+}

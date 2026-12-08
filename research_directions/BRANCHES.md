@@ -15,7 +15,8 @@ Do not merge or force-push without the corresponding authorization.
 | Branch | Exact base | Parent / intended order | Scope |
 |---|---|---|---|
 | `research/source-bit-forcing-2026-12-08` | `64cfc1f84133411262219cd64539f2e278fc51a1` | [PR #36](https://github.com/vkuncak/collatz/pull/36) is merged | Frozen head `d47c63095e608ea2668aef52ec867f17a90574c1`: first-block credit, source curvature and marked-family exclusion. |
-| `research/entry-cutoff-envelope-2026-12-08` | `d47c63095e608ea2668aef52ec867f17a90574c1` | Targets main after PR #36 merged | Frozen research `77de963bcc4f64dda544eea515426620cfcf52a3`: general-cutoff ledger and exact source task; 443-page report integration `03eea51c6aa1f7d959f7e9055f5ff2d7737875a6`. |
+| `research/entry-cutoff-envelope-2026-12-08` | `d47c63095e608ea2668aef52ec867f17a90574c1` | [PR #37](https://github.com/vkuncak/collatz/pull/37) targets main after PR #36 merged | Verified head `6146085ec1b70d95f1de7d68700fbf9e4b517b67`; frozen research `77de963bcc4f64dda544eea515426620cfcf52a3` and 443-page report integration `03eea51c6aa1f7d959f7e9055f5ff2d7737875a6`. |
+| `research/source-cofactor-relations-2026-12-08` | `6146085ec1b70d95f1de7d68700fbf9e4b517b67` | Targets the PR #37 branch; follows it in merge order | Consecutive cofactor identities, reduced-height bounds, exact elimination and the surviving small-combination certificate. |
 
 The merged `research/changing-slack-renewals-2026-12-08` remote branch
 has been deleted. Its research snapshots `29954f0`, `ce24e17` and report
@@ -27,10 +28,10 @@ Parallel tasks on the current branch have distinct ownership:
 
 | Owner | Paths and focus |
 |---|---|
-| Lead/integration | Root guidance, report, aggregate receipts, branch registry, Git and PR publication; root general-cutoff proof files. |
-| Dynamics | Focused exact checker for the general-cutoff theorem, provided to the lead for integration. |
-| Arithmetic | `entry-cutoff-envelope-2026-12-08/arithmetic/`: exact endpoint-filter scope and accumulated-charge cofactor height. |
-| Strategy | `entry-cutoff-envelope-2026-12-08/review/`: independent ordinary proofs, checker and report-fragment review. |
+| Lead/integration | Root guidance, report, aggregate receipts, branch registry, Git and PR publication; root component overview and next-source task. |
+| Dynamics | `source-cofactor-relations-2026-12-08/dynamics/`: shifted potential, exact incoming bits, neutral residence and reduced height. |
+| Arithmetic | `source-cofactor-relations-2026-12-08/arithmetic/`: cofactor/source elimination, integer lattice and explicit arithmetic certificate. |
+| Strategy | `source-cofactor-relations-2026-12-08/review/`: independent proof, checker and report-fragment review. |
 
 Paths in this table are relative to `research_directions/`. Reviewers
 report findings to the owner; shared report/root files remain lead-owned.

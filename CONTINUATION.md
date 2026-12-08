@@ -7,9 +7,13 @@ Canonical baseline: **main** at
 That first stacked checkpoint, **research/source-bit-forcing-2026-12-08**,
 was published and verified at **d47c63095e608ea2668aef52ec867f17a90574c1**.
 Its ancestry in the fetched main was verified after the merge.
-Current branch: **research/entry-cutoff-envelope-2026-12-08**, based on that
-exact published head. Because PR #36 is now merged, its PR targets main
-and follows PR #36 in merge order. No branch was rebased or force-pushed.
+Second checkpoint: [PR #37](https://github.com/vkuncak/collatz/pull/37),
+**research/entry-cutoff-envelope-2026-12-08**, published and remotely verified
+at **6146085ec1b70d95f1de7d68700fbf9e4b517b67**. It was based on the exact
+PR #36 head and targets main after that parent merged.
+Current branch: **research/source-cofactor-relations-2026-12-08**, based
+on the exact published PR #37 head. Its PR will target that parent branch.
+No branch was rebased or force-pushed.
 
 ## Goal, authorization, and current ownership
 
@@ -22,11 +26,35 @@ Record exact dependencies and merge order in the
 force-push without the corresponding authorization.
 
 The lead owns shared guidance, report, aggregate review and Git. Parallel
-work now uses `research_directions/entry-cutoff-envelope-2026-12-08/`.
-The lead owns the general-cutoff proof and report, dynamics supplies its
-focused checker, arithmetic owns the endpoint/source-height note, and
-strategy owns independent review under review/. The 26-file source-bit
-component is frozen at d47c630; do not edit its files in place.
+work now uses `research_directions/source-cofactor-relations-2026-12-08/`.
+Dynamics owns normalized cofactor transport and height, arithmetic owns
+elimination and the small-combination certificate, and strategy owns
+independent review under review/. The 26-file source-bit component is
+frozen at d47c630 and the 22-file cutoff component at 77de963; do not
+edit their files in place.
+
+The current cofactor work tests two proposed upper-bound mechanisms.
+It proves exact shifted drift and incoming bits, bounded neutral runs,
+and the reduced-height dichotomy. Exact elimination removes the source
+power together with the incoming cofactor; a precise coefficient lattice
+describes combinations that retain it. A guarded 25-step shallow window
+(17 immediately after a completed charged block) removes every odd gcd
+when all intermediate rows are included. Later rows leave that integer
+lattice unchanged while their dyadic precision can grow.
+
+The sufficient arithmetic certificate is now proved: selected guarded
+actual endpoints and an odd-source-coefficient combination obey
+`B < 1672036692832000 H(r+2)`, where B is the guaranteed coefficient-minimum
+precision and H the bit height after exact reduction. The proof treats
+the genuine exact-zero case separately. A theorem forcing a violating
+combination from heavy actual charge remains missing.
+
+The 32-file [cofactor component](research_directions/source-cofactor-relations-2026-12-08/README.md)
+passes **116,455 primary controls** and **26,901 separate independent
+review controls**, with 37 review bindings and four primary-source-check
+bindings. It preserves all 948 preceding report sources and 22 parent
+component files. Its ordinary proofs and exact next task record the scope;
+the report integration follows the frozen mathematical checkpoint.
 
 ## Current research result and precise remaining gap
 

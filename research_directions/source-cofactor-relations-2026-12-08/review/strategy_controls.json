@@ -1,0 +1,81 @@
+{
+  "assertions": 135,
+  "categories": {
+    "actual_base_cofactor_identity_retains_entire_prefix": 1,
+    "actual_complete_prefix_rows_match_original_cofactors": 3,
+    "actual_example_does_not_have_the_full_17_step_guarded_window": 3,
+    "actual_full_prefix_gcd_stabilization": 3,
+    "actual_guarded_prefix_ends_at_215": 1,
+    "actual_protected_prefix": 1,
+    "actual_shallow_anchor_with_observed_first_one": 3,
+    "actual_terminal_oddness_matches_first_departure": 3,
+    "all_later_prefixes_retain_first_departure_precision": 7,
+    "dyadic_endpoint_precision_keeps_growing_after_lattice_stabilizes": 3,
+    "exact_base_source_division": 1,
+    "exact_uniform_barrier_increment_ceiling": 2,
+    "first_departure_and_single_endpoint_odd_bounds": 2,
+    "first_nonneutral_endpoint_need_not_remove_odd_divisors": 1,
+    "full_inverse_slope_precision_is_available": 1,
+    "full_prefix_gcd_equals_increment_gcd": 9,
+    "full_prefix_odd_gcd_formula": 9,
+    "full_row_lattice_determinant_includes_incoming_row": 1,
+    "full_window_guard_is_necessary_free_phase_control": 2,
+    "guard_budget_forces_a_valuation_one": 2,
+    "guarded_free_phase_window_attains_dyadic_gcd_exponent": 2,
+    "guarded_free_phase_window_attains_total": 2,
+    "including_only_the_endpoint_with_valuation_one_is_insufficient": 1,
+    "independent_rational_endpoint_target": 25,
+    "lattice_stabilizes_after_first_valuation_one": 4,
+    "neutral_rank_one_exception": 2,
+    "no_one_exponent_gcd_classification": 3,
+    "odd_A_alone_does_not_imply_a_primitive_combination": 1,
+    "omitting_incoming_row_changes_the_integer_lattice": 1,
+    "prefix_triangular_difference": 25,
+    "primitive_odd_lattice_coordinates_have_no_common_divisor": 1,
+    "primitive_row_coefficients_are_not_primitive_lattice_coordinates": 1,
+    "single_departure_guard_boundary_is_sharp": 2,
+    "small_slope_residue_cannot_be_reused_at_window_precision": 1,
+    "sparse_endpoint_countercontrol_full_prefix_values": 1,
+    "terminal_arbitrary_anchor_count_includes_q": 2,
+    "terminal_completed_anchor_count_excludes_q": 2,
+    "valuation_one_is_sufficient_not_necessary": 1
+  },
+  "checker_sha256": "517954853e9edef2b41babc1a71bb450d6c9c251a6d922dc6290aa5fae4be573",
+  "details": {
+    "actual_base_examples": [
+      {
+        "anchor": 207,
+        "first_one_offset": 3,
+        "full_window_guards_asserted": false,
+        "gcd": 16,
+        "observed_end": 215,
+        "slack": 4
+      },
+      {
+        "anchor": 209,
+        "first_one_offset": 1,
+        "full_window_guards_asserted": false,
+        "gcd": 2,
+        "observed_end": 215,
+        "slack": 2
+      },
+      {
+        "anchor": 212,
+        "first_one_offset": 3,
+        "full_window_guards_asserted": false,
+        "gcd": 4,
+        "observed_end": 215,
+        "slack": 4
+      }
+    ]
+  },
+  "reviewer": "parallel_dynamics_workstream",
+  "scope": [
+    "Focused independent controls accompany ordinary review of the uniform proof.",
+    "No imports or reruns of the authored strategy checker; these review counts are separate.",
+    "Free-phase and arbitrary lattice controls do not claim prescribed-source status.",
+    "Actual base controls stop at the first guard failure at index 216 and assert no future guard.",
+    "No source occupation theorem, reduced-height bound, full nonbase source, Lean replay or external peer review."
+  ],
+  "status": "passed"
+}

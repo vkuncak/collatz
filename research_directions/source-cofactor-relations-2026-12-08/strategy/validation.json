@@ -1,0 +1,84 @@
+{
+  "assertions": 85149,
+  "categories": {
+    "all_positive_words_of_total_at_most_twelve_count": 1,
+    "all_two_rank_one_case": 6,
+    "bounded_complete_first_departure_prefix": 612,
+    "complete_windows_fit_inherited_inverse_precision": 1,
+    "constructed_formal_window_guard": 13284,
+    "direct_affine_target_matches_shifted_recurrence": 24576,
+    "equality_at_guarded_window_boundary_is_included": 6,
+    "exact_phase_barrier_increment": 13284,
+    "first_departure_exact_target": 4089,
+    "first_departure_valuation_persists_at_every_later_prefix": 4089,
+    "full_gcd_dyadic_part": 4089,
+    "full_guarded_window_has_pure_dyadic_gcd": 612,
+    "full_slope_is_invertible_at_every_needed_precision": 49,
+    "full_window_total_bound_attained_formally": 2,
+    "guarded_total_forces_valuation_one_in_short_window": 612,
+    "inherited_full_slope_reduces_to_sixteen_bit_unit": 1,
+    "inherited_rational_log_slope_majorant": 1,
+    "largest_first_departure_formal_guarded_attainment": 2,
+    "last_step_valuation_one_formal_boundary_attainment": 2,
+    "later_nested_rows_preserve_stabilized_integer_lattice": 3863,
+    "mersenne_gcd_formula_without_valuation_one": 226,
+    "nonincreasing_neutral_slack_bounds_first_departure": 612,
+    "odd_part_of_full_prefix_gcd": 4095,
+    "primitive_odd_lattice_coordinates_have_no_common_divisor": 2448,
+    "seventeen_step_exact_barrier_majorant": 1,
+    "single_endpoint_odd_divisor_bound": 612,
+    "single_first_endpoint_odd_bound_attained_formally": 2,
+    "sixteen_bit_slope_cannot_be_reused_at_forty_nine_bits": 1,
+    "terminal_window_arbitrary_anchor_count_includes_cut": 6,
+    "terminal_window_completed_block_anchor_count": 6,
+    "triangular_integer_change_preserves_full_gcd": 4095,
+    "twenty_five_step_exact_barrier_majorant": 1,
+    "valuation_one_forces_pure_dyadic_gcd": 3863
+  },
+  "details": {
+    "full_prefix_words": {
+      "all_two_words": 6,
+      "count": 4095,
+      "scope": "Positive integer words only; no assertion that these words occur at a prescribed source.",
+      "total_maximum": 12,
+      "words_with_valuation_one": 3863
+    },
+    "guarded_windows": [
+      {
+        "entry_slack_cap": 9,
+        "formal_windows": 360,
+        "odd_divisor_cap": 511,
+        "sampled_largest_first_odd_part": 511,
+        "sampled_largest_total": 49,
+        "steps": 25,
+        "word_total_cap": 49
+      },
+      {
+        "entry_slack_cap": 6,
+        "formal_windows": 252,
+        "odd_divisor_cap": 63,
+        "sampled_largest_first_odd_part": 63,
+        "sampled_largest_total": 33,
+        "steps": 17,
+        "word_total_cap": 33
+      }
+    ],
+    "inverse_scope": "Precision-range and unit-reduction checks only. The common 55-bit source slope is an inherited theorem, not re-proved here. No zero-refinement count is claimed.",
+    "phase_scope": "Formal local guards at five free phases and four original L=163 barrier phases. Slack and continuation are chosen locally; no prescribed-source trajectory or full retained endpoint is asserted for these controls."
+  },
+  "scope": [
+    "Authored exact controls supporting the bounded-window proof; independent review is recorded separately.",
+    "Full-prefix gcd classification requires every intermediate endpoint; sparse selected endpoints are a different lattice.",
+    "Integer-lattice stabilization does not preserve attached congruence precision automatically.",
+    "No source occupation upper bound, full nonbase source, historical-suite replay, Lean proof, or external peer review."
+  ],
+  "sha256": {
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/SOURCE_CURVATURE_AND_EXACT_LIFTS.md": "0736c348987cba623859b30ba1867fbe8656f3d30d7b91a710e5df43ffb669a3",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/ELIMINATION_LIMITATION.md": "2e43fdc8b1b3f4c9f1d889fbec3f82344af9262acd4929be8ae03b7a888e4fda",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/NORMALIZED_COFACTOR_POTENTIAL.md": "717573f33a48e4dc5f84a515ebd75530a75e3d2eec4f30b3f81b2d285d2571c7",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/BOUNDED_ODD_GCD.md": "788aeaba1316fe2f8cd302bf8398d03d8e91757515e6699ad5b714cb0132e84c",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/report_fragment.tex": "26a531eae0e9ec1c341f67a744cfe712552686fb627224cc5ee58485f50683cb",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/verify_bounded_odd_gcd.py": "56c9cd845e6035af4010dbf0a5d7ac798bac4832d81bbe3ee586537f2b99e422"
+  },
+  "status": "passed"
+}

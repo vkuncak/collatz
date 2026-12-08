@@ -1,0 +1,34 @@
+{
+  "accepted_claims": [
+    "Bounded guarded windows force a valuation one within 25 or 17 steps, with total at most 49 or 33.",
+    "One first-departure endpoint bounds the odd divisor by 511 or 63.",
+    "Every intermediate endpoint yields a pure dyadic gcd and stabilizes the integer row lattice.",
+    "The incoming row and primitive lattice coordinates, not primitive row coefficients alone, are required.",
+    "Later dyadic precision and numerical reduced height remain separate obligations."
+  ],
+  "authored_assertions_inspected": 85149,
+  "authored_bindings_verified": 6,
+  "authored_checker_replayed": false,
+  "date": "2026-12-08",
+  "independent_assertions": 135,
+  "reviewer": "parallel_dynamics_workstream",
+  "scope": [
+    "Ordinary mathematical review with 135 focused exact controls, separate from all primary and other review counts.",
+    "Actual base-prefix controls assert guards only through 215 and explicitly retain the guard failure at 216.",
+    "Free-phase and arbitrary lattice controls are not claimed prescribed-source trajectories.",
+    "No source occupation upper bound, reduced-height certificate construction, full nonbase source, historical-suite or Lean replay, external peer review, or universal Collatz proof."
+  ],
+  "sha256": {
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/SOURCE_CURVATURE_AND_EXACT_LIFTS.md": "0736c348987cba623859b30ba1867fbe8656f3d30d7b91a710e5df43ffb669a3",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/ELIMINATION_LIMITATION.md": "2e43fdc8b1b3f4c9f1d889fbec3f82344af9262acd4929be8ae03b7a888e4fda",
+    "research_directions/source-cofactor-relations-2026-12-08/dynamics/NORMALIZED_COFACTOR_POTENTIAL.md": "717573f33a48e4dc5f84a515ebd75530a75e3d2eec4f30b3f81b2d285d2571c7",
+    "research_directions/source-cofactor-relations-2026-12-08/review/STRATEGY_REVIEW.md": "29cf5de0aa19fca9b86679e2ce07aa31c76b3b76c44f8a1072cb655f1b55023c",
+    "research_directions/source-cofactor-relations-2026-12-08/review/strategy_controls.json": "daf297f742a834da739ae6c199fdde75c52b1e1915836bd09adf7443c5c5a5a4",
+    "research_directions/source-cofactor-relations-2026-12-08/review/verify_strategy_review.py": "517954853e9edef2b41babc1a71bb450d6c9c251a6d922dc6290aa5fae4be573",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/BOUNDED_ODD_GCD.md": "788aeaba1316fe2f8cd302bf8398d03d8e91757515e6699ad5b714cb0132e84c",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/report_fragment.tex": "26a531eae0e9ec1c341f67a744cfe712552686fb627224cc5ee58485f50683cb",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/validation.json": "19c5d45ffb6eec5f8bc315e1a73abaab341ec6590f289ba97efdc4d9cb5c196c",
+    "research_directions/source-cofactor-relations-2026-12-08/strategy/verify_bounded_odd_gcd.py": "56c9cd845e6035af4010dbf0a5d7ac798bac4832d81bbe3ee586537f2b99e422"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

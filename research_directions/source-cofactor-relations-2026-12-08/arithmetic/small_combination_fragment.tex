@@ -1,0 +1,120 @@
+\subsection{A sufficient certificate retaining the source power}
+\label{sourcecombination:section}
+
+The surviving-combination question admits an explicit arithmetic target.
+Keep the prescribed source, certified prefix and horizon, and choose
+$p\le a\le b_i\le q$ with guards $S_{b_i}\le U_{b_i}$ at the selected
+endpoints. No guard at $q+1$ is used. Put
+\[
+ R=L+a+2,\quad E=3^R,\quad \alpha_i=3^{b_i-a},\quad
+ A=\sum_i\lambda_i\alpha_i,\quad D=\sum_i\lambda_iM_{b_i},
+ \qquad \lambda_i\in\mathbb Z.
+\]
+Assume $A$ is odd; then $D$ is odd. Define
+\[
+ g=\gcd(|A|,|D|),\qquad A'=A/g,\quad D'=D/g,
+\]
+\[
+ B=\min_{\lambda_i\ne0}\{S_{b_i}+8+v_2(\lambda_i)\},\qquad
+ H=\max\{2,\operatorname{bitlength}|A'|,
+                     \operatorname{bitlength}|D'|\}.
+\]
+Actual terminal oddness gives $2^B\mid AE+D$. Here $B$ is a guaranteed
+lower bound, not an asserted exact valuation. The common factor $g$ is
+odd, so reduction preserves this dyadic precision. The coefficients may
+use separate source information; their final reduced height must still
+be measured by $H$.
+\source{research_directions/source-cofactor-relations-2026-12-08/arithmetic/SMALL_COMBINATION_CERTIFICATE.md}
+
+\begin{proposition}[Nonzero small-combination bound]
+\label{sourcecombination:nonzero}
+Let $K_0=22000\cdot41^6\cdot8=836018346416000$.
+If $AE+D\ne0$, then
+\[
+ B\le v_2(AE+D)<K_0H\log R<2K_0H(r+2).
+\]
+\end{proposition}
+\begin{proof}
+Use the audited introductory theorem of Yu at the prime two, over
+$\mathbb Q$, with bases $(3,-A'/D')$ and exponents $(R,1)$.
+They are nonzero rational dyadic units, and the powered product is not
+one by the stated hypothesis. Choose the ordered heights $h_1=2$,
+$h_2=H$. With $T=\max(|A'|,|D'|)$,
+\[
+ h(-A'/D')=\log T<H\log2<H,
+\]
+\[
+ |\operatorname{Log}(-A'/D')|
+ \le\log T+\pi<H+4\le3H.
+\]
+Thus the principal logarithm divided by ten, as required in Yu's
+statement, is below $H$, for either rational sign. The last exponent
+one has minimal two-adic valuation, allowing $h'=2$; the exponent
+maximum is $R$. No multiplicative independence or extra congruence
+condition is required. Odd reduction gives
+\[
+ v_2\bigl(3^R(-A'/D')-1\bigr)=v_2(AE+D).
+\]
+The coefficient satisfies
+\[
+ \Phi=22000\left(\frac{28.5}{\sqrt{\log2}}\right)^6
+                  2H\log40<K_0H,
+\]
+using $\log2>1/2$, $28.5\sqrt2<41$ and $\log40<4$.
+Finally,
+\[
+ R\le\frac{25L+16}{8}
+   =\frac{50\cdot3^r+41}{8}<3^{r+2},
+ \qquad \log R<2(r+2).
+\]
+Combining these bounds with the terminal-odd congruences proves the claim.
+\end{proof}
+
+\begin{theorem}[A sufficient actual-source rejection certificate]
+\label{sourcecombination:certificate}
+Every actual combination satisfying the selected guards above obeys
+\[
+ \boxed{B<1672036692832000\,H(r+2).}
+\]
+Thus a specified prefix and combination with the reverse weak inequality
+cannot be an actual prefix of the prescribed source.
+\end{theorem}
+\begin{proof}
+The nonzero case is Proposition~\ref{sourcecombination:nonzero}.
+For the remaining case, odd $A$ forces an odd coefficient, so
+$B\le U_q+8$. The exact comparison $3^{41}<2^{65}$ and $q\le17L/8$
+give
+\[
+ B\le U_q+8<\frac{1297}{328}L+\frac{171}{41}<4L,
+\]
+where the last difference is $(15L-1368)/328>0$ for $L\ge163$.
+If $AE+D=0$, reduction gives $|A'|=1$ and $|D'|=3^R$,
+so $H>R\ge L$. Hence $2K_0H(r+2)>4L>B$ in this case as well.
+\end{proof}
+
+The zero case occurs in real source data. At the actual base source,
+take $a=207$, endpoints 209 and 212, and coefficients
+\[
+ \lambda_1=4(y_{212}-1),\qquad
+ \lambda_2=-(y_{209}-1)/2.
+\]
+The word $(1,1,1)$ gives
+$8(y_{212}-1)=27(y_{209}-1)+38$; hence $A=171$ and
+$D=-171\cdot3^{372}$. Both endpoints are guarded, but the expression
+is zero. Exact evaluation gives $B=431$, $H=590$, so the certificate
+threshold fails. This control explains the need for the explicit
+nonzero hypothesis in the logarithmic-form step and its separate
+zero-case treatment.
+
+The primary theorem's ordered heights, principal-logarithm divisor,
+coefficient and last-exponent refinement were rechecked directly on
+printed pp. 241--242 of Yu's original paper in this checkpoint; the
+source note records the PDF hash and review provenance. The finite
+checker tests arithmetic controls, not the external theorem.
+
+The unresolved step is to force such a certificate from excessive
+cutoff-nine charge on an actual guarded prefix admitting the full
+retained feasible endpoint. Neither the lattice nor the logarithmic
+bound proves that existence claim. The current sufficient source
+budget $\mathcal W_{\le9}\le2100m$, or $48B_{\le9}\le m$, therefore
+remains open; no universal Collatz conclusion follows here.

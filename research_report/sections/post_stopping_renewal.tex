@@ -1,0 +1,287 @@
+\subsection{Renewal budgets at the original coefficient scale}
+\label{renewalnew:section}
+
+Successive static-barrier stops give an upper bound for later carry
+without resetting the coefficient.  The bound prices each block by
+its length and undershoot.  It does not establish the required
+prescribed-source bound on the expensive blocks.
+
+Retain the prescribed source, original target \(N=2^L-1\), prefix
+\(p=16\), \(S_p=51\), horizon \(n=\lfloor17L/8\rfloor\), and cut
+\(q=p+d\), where \(m=n-p\) and \(d=\lfloor3m/4\rfloor\).
+The coefficient, phase, and carry remain
+\[
+ \Gamma_i=\frac{3^{L+i+2}}{2^{L+7+S_i}}
+          =\frac{2^{\delta_i}}{f_i},\qquad
+ f_i=2^{-\{(L+i+2)\kappa\}},\qquad
+ e_{i+1}-e_i=\frac1{3\Gamma_i}.
+\]
+The original-source congruence and shortcut clock are unchanged.
+Bounds through \(q\) assume guards through that cut; they do not
+assume a future critical total or central endpoint.
+
+At a guarded anchor \(a\), put
+\begin{equation}
+ \tau(a)=\min\{i>a:S_i>U_a\},\qquad
+ b=\min\{\tau(a),q+1\},
+ \label{renewalnew:stop}
+\end{equation}
+and define
+\begin{equation}
+ \ell=b-a-1,\qquad t=\ell+1,\qquad
+ u=U_a-S_{b-1},\qquad \delta=U_a-S_a.
+ \label{renewalnew:data}
+\end{equation}
+The block contains the \(t\) visits \(a,\ldots,b-1\), whose
+contribution is \(e_b-e_a\).  One has \(u\ge0\) and
+\(\delta\ge u+\ell\); if \(\ell=0\), then \(u=\delta\).
+The last block may be truncated.  Its carry needs no valuation or
+guard at \(b\).
+
+\begin{lemma}[Automatic interior guards and exact next entry]
+\label{renewalnew:entry}
+Every checkpoint inside the block is guarded.
+If \(b=\tau(a)\), define the positive overshoot
+\(\Omega=S_b-U_a=a_b-u\ge1\).  Then
+\begin{equation}
+ \Gamma_b=\frac{3^t}{f_a2^\Omega},\qquad
+ \delta_b=U_b-U_a-\Omega,
+ \qquad e_{b+1}-e_b=\frac{f_a2^\Omega}{3^{t+1}}.
+ \label{renewalnew:entry-formula}
+\end{equation}
+The next entry is guarded exactly when \(\Omega\le U_b-U_a\).
+\end{lemma}
+
+\begin{proof}
+For \(0\le h\le\ell\), one has
+\(S_{a+h}\le U_a\le U_{a+h}\), so \(\Gamma_{a+h}>1\).
+For an actual word, \(y_i=\Gamma_i(2^L+e_i)>N\); intermediate
+shortcut states stay above the smaller adjacent odd endpoint.
+At a complete stop, \(S_b-S_a=\delta+\Omega\), whence
+\[
+ \Gamma_b=\Gamma_a3^t2^{-(\delta+\Omega)}
+          =3^t/(f_a2^\Omega).
+\]
+Subtract \(S_b=U_a+\Omega\) from \(U_b\), then apply the exact
+carry identity.
+\end{proof}
+
+Thus all coefficient guards need only be checked at renewal anchors.
+Within the inherited range \(r\ge4\), \(n\le3L-2\), the established
+actual guard equivalence also preserves the original-target meaning.
+A small cost before a crossing does not remove the factor \(2^\Omega\)
+at its next entry.
+
+\begin{theorem}[Sharp block budget]
+\label{renewalnew:block}
+For a complete or truncated block,
+\begin{equation}
+ e_b-e_a\le Q(a,b):=
+ \frac{f_a}{3}\left[
+ 2^{-\delta}+2^{1-u-\ell}\bigl(1-(2/3)^\ell\bigr)\right].
+ \label{renewalnew:Q}
+\end{equation}
+With
+\begin{equation}
+ \phi_\ell=2^{-\ell}-\frac2{3^{\ell+1}}
+          =2^{-\ell}\bigl(1-(2/3)^{\ell+1}\bigr),
+ \label{renewalnew:phi}
+\end{equation}
+one has
+\begin{equation}
+ e_b-e_a\le Q(a,b)\le f_a2^{-u}\phi_\ell
+ \le f_a/3<1/3.
+ \label{renewalnew:block-upper}
+\end{equation}
+The bound \eqref{renewalnew:Q} is sharp given these block data among
+formal positive valuation words.
+\end{theorem}
+
+\begin{proof}
+Writing \(w_h=S_{a+h}-S_a\), positivity gives
+\(w_h\le\delta-u-\ell+h\).  The anchor contributes
+\(f_a2^{-\delta}/3\), and the remaining visits contribute at most
+\[
+ \frac{f_a2^{-\delta}}3
+ \sum_{h=1}^{\ell}\frac{2^{\delta-u-\ell+h}}{3^h}
+ =\frac{f_a2^{1-u-\ell}}3\bigl(1-(2/3)^\ell\bigr).
+\]
+This includes the empty sum.  Next use \(\delta\ge u+\ell\) and
+\[
+ \phi_\ell-\phi_{\ell+1}
+ =2^{-\ell-1}-4\,3^{-\ell-2}>0,
+\]
+since \((8/9)(2/3)^\ell<1\).
+Thus \(\phi_\ell\le\phi_0=1/3\).
+For \(\ell\ge1\), the interior word
+\((\delta-u-\ell+1,1,\ldots,1)\) attains every cumulative maximum.
+Appending \(u+\Omega\) completes the stop; \(\Omega=1\) even keeps
+the next formal guard.  For \(\ell=0\), the anchor cost is exact.
+These sharpness words are not asserted to be the prescribed continuation.
+\end{proof}
+
+Starting at \(a_0=p\), repeat \eqref{renewalnew:stop}, taking
+\(a_{j+1}=b_j\) until \(b_j=q+1\).  This partitions exactly the
+\(d+1\) visits \(p,\ldots,q\).  Let \(K\) be its number of blocks,
+and retain the final truncated block in every sum and count.
+
+\begin{theorem}[Whole-cut and post-stop renewal ledgers]
+\label{renewalnew:ledger}
+If the actual source is guarded through \(q\), then
+\begin{equation}
+ \begin{split}
+ \mathcal E:=e_{q+1}-e_{p+1}
+ &\le\sum_{j=0}^{K-1}Q(a_j,b_j)-\frac1{3\Gamma_p}\\
+ &\le\sum_{j=0}^{K-1}f_{a_j}2^{-u_j}\phi_{\ell_j}
+        -\frac1{3\Gamma_p}<\frac K3.
+ \end{split}
+ \label{renewalnew:whole-ledger}
+\end{equation}
+For the first actual stop \(\tau=\tau(p)\), the later contribution obeys
+\begin{equation}
+ 0\le e_{q+1}-e_\tau
+ \le\sum_{j=1}^{K-1}Q(a_j,b_j)
+ \le\sum_{j=1}^{K-1}f_{a_j}2^{-u_j}\phi_{\ell_j}.
+ \label{renewalnew:later-ledger}
+\end{equation}
+Consequently the inherited source bound gives
+\begin{equation}
+ \mathcal E<2^{-J_r}
+ +\sum_{j=1}^{K-1}f_{a_j}2^{-u_j}\phi_{\ell_j},
+ \label{renewalnew:source-ledger}
+\end{equation}
+where \(J_r\) is the integer certificate in
+\eqref{earlyupper:integer-formula}.
+\end{theorem}
+
+\begin{proof}
+The full partition telescopes from \(e_p\) to \(e_{q+1}\).
+Subtract the single initial anchor contribution
+\(e_{p+1}-e_p=1/(3\Gamma_p)\), then apply the block bound.
+For \eqref{renewalnew:later-ledger}, telescope only blocks beginning
+at \(\tau\).  The frozen stopping theorem gives \(\tau<q\) and
+\(e_\tau-e_{p+1}<2^{-J_r}\), proving the last inequality.
+No guard at \(q+1\) is inferred from its carry notation.
+\end{proof}
+
+In particular \(K\le m/20\) is a sufficient count certificate.
+The weighted bounds can succeed with many more blocks.
+They retain the original \(\Gamma_i\), incoming carry, and target;
+the first small block alone does not bound the later sum.
+
+\begin{theorem}[A certificate using only short renewals]
+\label{renewalnew:short}
+Let \(B_4\) count blocks of at most four visits in the partition of
+\(p,\ldots,q\), including the last truncated block.  Set
+\(\lambda=\phi_4/5=211/19440\).  Then
+\begin{equation}
+ \mathcal E\le\lambda(d+1)
+ +\left(\frac13-\lambda\right)B_4-\frac1{3\Gamma_p}.
+ \label{renewalnew:short-upper}
+\end{equation}
+If \(40B_4\le m\), then
+\begin{equation}
+ \mathcal E\le\frac m{60}
+ -\frac{361m-8440}{777600}-\frac1{3\Gamma_p}
+ <\frac m{60}\qquad(m\ge24).
+ \label{renewalnew:short-threshold}
+\end{equation}
+For \(m\ge2593\), this contradicts a feasible retained loss failure
+and excludes every compatible full critical central-band completion.
+\end{theorem}
+
+\begin{proof}
+The positive sequence \(\phi_\ell\) decreases, so
+\(\phi_\ell/(\ell+1)\) decreases too.
+Every block of length \(t\ge5\) therefore costs at most \(\lambda t\).
+A shorter block costs at most
+\(1/3\le\lambda t+(1/3-\lambda)\).
+Sum over \(d+1\) visits and subtract the initial anchor contribution.
+For the explicit threshold use \(d\le3m/4\) and
+\[
+ \lambda(3m/4+1)+(1/3-\lambda)m/40
+ =m/60-(361m-8440)/777600.
+\]
+The subtracted remainder is positive from integer \(m=24\).
+The inherited necessary lower bound is
+\((34703m-12194703)/1800000\), which exceeds \(m/60\) for
+\(m\ge2593\), with numerator margin \(176\) at that threshold.
+The loss-test and full endpoint hypotheses are retained where invoked.
+\end{proof}
+
+The same theorem holds with the smaller count
+\begin{equation}
+ B_*:=\#\{j:\ell_j\le3,\ u_j+\ell_j\le4\}
+ \label{renewalnew:cheap-undershoot}
+\end{equation}
+in place of \(B_4\).  Indeed, if \(u+\ell\ge5\), then
+\[
+ \frac{2^{-u}\phi_\ell}{\ell+1}
+ =2^{-(u+\ell)}\frac{1-(2/3)^{\ell+1}}{\ell+1}
+ \le\frac1{96}<\lambda.
+\]
+The geometric-series average is at most \(1/3\).
+Thus short blocks with sufficiently large undershoot are already cheap.
+Neither \(40B_4\le m\), \(40B_*\le m\), nor the required weighted
+source estimate is proved here.  These certificates allow many longer
+renewals but still need information about the actual expensive entries.
+
+\subsection{The old pointwise run bound is redundant after the stop}
+\label{renewalnew:yu-section}
+
+\begin{proposition}[Post-stop numerical redundancy]
+\label{renewalnew:yu}
+Let \(\tau=\tau(p)\).  Every positive guarded continuation through
+the retained \(n\), whether actual or formal, satisfies the numerical
+scalar inequality
+\[
+ V_{i+1}+4<C V_i(r+1+\ln V_i),\qquad
+ V_i=S_i+3,\quad C=2\cdot10^{16},
+\]
+for all \(\tau\le i<n\).
+Every constant shortcut-parity run contained in this continuation and
+beginning at or after time \(1+S_\tau\) also satisfies
+\[
+ v+k+6<C(v+1)(r+1+\ln(v+1)).
+\]
+\end{proposition}
+
+\begin{proof}
+The exact comparisons \(3/2<\kappa<8/5\) give
+\[
+ U_p>L/2+19,\qquad U_n<4L-19/5,\qquad U_n\le4L-4.
+\]
+After the stop, \(V_i>L/2+22\); guards give
+\(V_{i+1}+4\le4L+3\).  For \(r\ge4\), \(L\ge163\), the right
+side exceeds \(5\cdot10^{16}L>4L+3\).
+For a run as specified, include the known terminal oddness symbol if
+it belongs to the run.  Then \(v+1>L/2\) and
+\(v+k-1\le1+S_n\).  Its left side is at most \(S_n+8\le4L+4\),
+while its right side has the same lower bound.
+\end{proof}
+
+This does not cover a run beginning before the stop and crossing it.
+It does not assert actualness of a formal word, or rule out an improved
+or amortized source theorem.  It says that the already available
+pointwise numerical inequalities add no restriction to guarded later
+entries in this horizon.
+
+The block optimization itself cannot supply that missing restriction.
+At entry depth \(\delta\ge1\), the formally allowed next valuation
+\(a_{a+1}=\delta\) gives \(\Gamma_{a+1}=3/f_a\) and contribution
+\(f_a/9\), independent of the entry depth.
+On a formal slack-zero tail, every renewal block has length one and
+the budget is exact.  On a slack-one tail, a barrier increment two
+gives a one-visit block of cost \(f_a/6\); an increment one is followed
+by two and gives a two-visit block of cost \(5f_a/18\).
+Thus the sharp ledger still permits linear cost on those formal tails.
+Actual source congruence and the additional residence restriction
+are separate information.
+
+The finite controls check exact block maxima, original entries,
+partition indices, truncated blocks, both short-block certificates,
+and the numerical redundancy comparison.  Formal profiles are not
+claimed to be actual nonbase trajectories; the separate precision
+component records the actual base stopping replay.
+\source{research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md}
+\source{research_directions/post-stopping-carry-2026-12-08/renewal/validation.json}

@@ -11,9 +11,9 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Actual Source Carry Upper Bounds},
+  pdftitle={Collatz Reduction Certificates: Carry After the Adaptive Stop},
   pdfauthor={Collatz Ordinal Research Project},
-  pdfsubject={Actual initial carry upper bounds, adaptive precision, full-window gap, and adjacent-cofactor certificates}
+  pdfsubject={Actual residence bounds, original-scale renewal budgets, and source-precision continuation}
 }
 \urlstyle{tt}
 \setlength{\emergencystretch}{2em}
@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/6b38fefe879e7e1cb4dbc23ab01ac1c27df682e8/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/8826071c3d17f71c6be43c95e93ef6149323ce03/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,12 +50,12 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{6b38fefe879e}}
+\newcommand{\snapshot}{\texttt{8826071c3d17}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Upper bounds for actual source carry}
+  \large Carry after the adaptive stop}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{8 December 2026\\[3pt]\small Exponentially small initial carry and the remaining full-window bound\\
+\date{8 December 2026\\[3pt]\small Actual residence bounds and continued carry certificates\\
   \small Research snapshot \snapshot}
 
 \begin{document}
@@ -63,44 +63,42 @@
 \begin{abstract}
 Finite Collatz reduction certificates connect an input to the trajectory
 of a smaller input; universal coverage would prove convergence by strong
-induction. This edition pursues the prescribed-source implication behind
-the established endpoint exclusions. The original Mersenne target,
-certified progression and prefix, horizon, critical total, guards, and
-no-suffix central band remain fixed.
+induction. This edition pursues the prescribed-source carry beyond its
+first adaptive stopping time. The original Mersenne target, certified
+progression and prefix, clock, horizon, guards, critical total, and
+no-suffix central band retain their earlier meanings.
 
-The exact source cofactor has a positive normalized carry $e_i$ with
-$e_{i+1}-e_i=1/(3\Gamma_i)$. The actual source now has an
-exponentially small upper bound for the total carry over its growing
-initial window of $\Theta(r/\log r)$ odd steps. A stronger integer
-certificate applies without constructing the enormous source. A separate
-stopping theorem bounds the entire adaptive prefix before its cumulative
-valuation first exceeds the initial barrier. These results need no
-later target guard and preserve the original coefficient normalization.
+The source has a positive normalized carry satisfying
+$e_{i+1}-e_i=1/(3\Gamma_i)$. The preceding edition bounds its entire
+initial and adaptively stopped carry exponentially. The present work
+proves that an actual guarded orbit cannot remain at a fixed slack
+level $c$ for more than $2\lceil12(L+c)/19\rceil+1$ visits. Mechanical
+factor counts, actual integer divisibility, and inherited distinctness
+then exclude the full long slack-one tail in the earlier delayed
+bounded-ramp family. That formal construction remains correct in its
+stated relaxation; its complete actualness is now ruled out.
 
-The full-window estimate remains the central open step. Feasible loss
-failure forces
-\[
- e_{q+1}-e_{p+1}>
- \frac{34703m-12194703}{1800000}.
-\]
-Thus $e_{q+1}-e_{p+1}\le m/60$ would exclude the band for
-$m\ge2593$. The proved initial window is $o(m)$; propagating its
-upper bound leaves a linear tail cost. Even the full central-band
-endpoint only gives an upper estimate with leading coefficient
-$0.16151555\ldots$, above the required $1/60$. Exact finite source
-precision supplies a verifiable prefix certificate, with its remaining
-tail cost stated explicitly.
+A renewal ledger prices every later block using the original coefficient,
+its length, and its undershoot. At most $m/40$ blocks of four visits or
+fewer would suffice for the desired bound
+$e_{q+1}-e_{p+1}<m/60$. This source count is not proved. The inherited
+scalar Yu envelope is automatic after the first stop under the retained
+guards, so simply repeating it cannot establish the missing count.
 
-An adjacent-cofactor unit equation gives a different conditional upper
-certificate. Enough coverage of both neighboring cofactors by cosets
-of a sufficiently small-rank group would bound shallow occupation and
-prove the target. That source coverage is not established. Earlier
-endpoint exclusions, actual survivor constraints, delayed formal controls,
-and their limitations remain preserved. The uniform full-cut upper
-bound, unrestricted central-band exclusion, other bands and totals,
-coefficient crossing, and universal coverage remain open. Ordinary
-proofs, finite controls, published inputs, and historical formal evidence
-retain separate scopes.
+Exact source refinement provides a complementary continuation: a growing
+extra precision budget preserves the same exponential carry bound to
+an enlarged stop, and a finite credit algorithm certifies further
+advances without resetting the coefficient. One valuation can absorb
+all added precision, so a uniform advance is not asserted. The base
+example extends a low-carry certificate on an already known trajectory;
+it is not a new nonbase descent.
+
+Every feasible loss failure requires
+$e_{q+1}-e_{p+1}>(34703m-12194703)/1800000$.
+The uniform contrary upper bound, unrestricted central-band exclusion,
+other bands and totals, coefficient crossing, and universal coverage
+remain open. The new family exclusion, conditional renewal criterion,
+finite certificates, and ordinary proofs retain separate scopes.
 \end{abstract}
 
 \vfill
@@ -130,6 +128,7 @@ validation are supplied alongside this document in
 \input{sections/source_cover_progress}
 \input{sections/source_occupation_progress}
 \input{sections/source_upper_progress}
+\input{sections/post_stopping_progress}
 \clearpage
 \part{Shared foundations}
 \label{part:foundations}

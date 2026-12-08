@@ -1,0 +1,227 @@
+\subsection{Actual residence at a fixed slack level}
+\label{resnew:section}
+
+There is a positive restriction on a class of later actual trajectories:
+a fixed slack level cannot persist too long within the retained guarded
+horizon.  It yields a carry upper bound for that residence and excludes
+the entire long slack-one tail of the earlier formal bounded ramp.
+It does not yet bound the total carry across arbitrary changes of slack.
+
+Retain the prescribed source and original coefficient normalization.
+Assume the actual prefix is guarded through \(b\le n\).
+The inherited order-rigidity theorem makes all these odd checkpoints
+distinct.  Write
+\[
+ E_*=1+n/3,\qquad
+ W_\sigma=2^\sigma(2^L+2E_*),\qquad
+ \beta=\frac{36341}{50000},
+\]
+where \(\sigma\) is a nonnegative integer slack level.
+The exact source gives
+\(e_0=(13/9)(2/3)^L<1\), and each guarded carry increment is less
+than \(1/3\).  Consequently
+\[
+ 0<e_i<E_*<L+1.
+\]
+At level \(\sigma\), the states satisfy
+\[
+ 2^{L+\sigma}<y_i<2^{\sigma+1}(2^L+E_*).
+\]
+Their diameter is therefore strictly less than
+\begin{equation}
+ W_\sigma<2^{L+\sigma+1},
+ \label{resnew:diameter}
+\end{equation}
+using \(2L+2<2^L\).
+
+Two elementary word facts give the residence bound.  First, the barrier
+increments \(w_i=U_i-U_{i-1}\) have at most \(k+1\) factors of length
+\(k\).  For an intercept \(x\in[0,1)\), their cumulative sums are
+\(\lfloor x+h\kappa\rfloor\), \(1\le h\le k\); they change only at the
+\(k\) distinct rotation cut points.  Each cut has the word immediately
+to its right.  This is the mechanical-factor argument already recorded
+in Proposition~\ref{bgwords:mechanical}.
+
+Second, equal past valuation words of length \(k\), total \(w\), and
+numerator \(B\) give
+\[
+ 2^wY=3^kX+B,\qquad 2^w\widetilde Y=3^k\widetilde X+B.
+\]
+Their odd endpoints therefore obey
+\begin{equation}
+ 2\cdot3^k\mid Y-\widetilde Y.
+ \label{resnew:divisibility}
+\end{equation}
+The ternary divisibility is the inherited equal-past-word identity;
+oddness gives the additional factor two.
+
+\begin{theorem}[Constant-slack residence]
+\label{resnew:residence}
+Suppose the actual prefix is guarded through \(b\le n\), and
+\(\delta_i=\sigma\) for all \(a\le i\le b\), with \(p\le a\le b\).
+Let \(v=b-a+1\).  For every integer \(k\ge1\) with
+\(2\cdot3^k\ge W_\sigma\),
+\begin{equation}
+ v\le2k+1.
+ \label{resnew:residence-exact}
+\end{equation}
+In particular the explicit choice
+\begin{equation}
+ k_\sigma=\left\lceil\frac{12(L+\sigma)}{19}\right\rceil
+ \quad\hbox{gives}\quad
+ v\le2k_\sigma+1.
+ \label{resnew:residence-explicit}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If \(v\le k\), the conclusion is immediate.
+Otherwise the \(v-k\) states at indices \(a+k,\ldots,b\) each have
+a preceding word of \(k\) valuations entirely inside the interval.
+Constant slack makes each such word mechanical:
+\(a_i=S_i-S_{i-1}=U_i-U_{i-1}=w_i\).
+There are at most \(k+1\) possibilities.
+Equal words at two different endpoints would, by
+\eqref{resnew:divisibility}, make their difference divisible by
+\(2\cdot3^k\ge W_\sigma\), whereas its absolute value is smaller
+than \(W_\sigma\).  The endpoints would be equal, contrary to actual
+distinctness.  Thus \(v-k\le k+1\).
+Finally \(3^{12}>2^{19}\) gives
+\(3^{k_\sigma}>2^{L+\sigma}\), so
+\eqref{resnew:diameter} verifies the required cutoff.
+\end{proof}
+
+Thus an actual entry at index \(a\) cannot keep the same slack through
+\(a+2k_\sigma+1\), if guards continue and that index lies within \(n\).
+This is a residence deadline; the required slack change need not be a
+descent or a favorable reset.
+
+\begin{corollary}[Carry during constant residence]
+\label{resnew:carry}
+Under Theorem~\ref{resnew:residence},
+\begin{equation}
+ \begin{split}
+ e_{b+1}-e_a
+ &=\frac1{3\cdot2^\sigma}\sum_{i=a}^b f_i\\
+ &\le\frac{\beta v+3/5}{3\cdot2^\sigma}
+ \le\frac{\beta(2k+1)+3/5}{3\cdot2^\sigma}.
+ \end{split}
+ \label{resnew:carry-bound}
+\end{equation}
+If \(a=\tau=\min\{i>p:S_i>U_p\}\), the actual stopped-prefix bound gives
+\begin{equation}
+ e_{b+1}-e_{p+1}
+ <2^{-H_{\rm early}}+
+   \frac{\beta(2k+1)+3/5}{3\cdot2^\sigma}.
+ \label{resnew:post-stop-carry}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+At level \(\sigma\), \(\Gamma_i^{-1}=2^{-\sigma}f_i\).
+Sum the exact carry increments and apply the frozen phase bound on
+this interval.  For \eqref{resnew:post-stop-carry}, add the already
+proved \(e_\tau-e_{p+1}<2^{-H_{\rm early}}\).
+\end{proof}
+
+The coefficient has not been reset at \(\tau\).  The final carry
+\(e_{b+1}\) uses the already guarded coefficient at \(b\); its notation
+does not assert a guard at state \(b+1\).
+With the explicit choice \(k_\sigma\), the leading upper coefficient
+at level one is \((32\beta/323)m=0.0720069\ldots m\).
+This remains above \(m/60\), so shorter constant segments are not all
+excluded by this estimate.
+
+\begin{theorem}[A shared dictionary across disjoint visits]
+\label{resnew:shared}
+Let \(R\ge1\) disjoint intervals in one actual guarded prefix have the
+same constant level \(\sigma\), with lengths \(v_1,\ldots,v_R\).
+For a common \(k\) satisfying the strip cutoff,
+\begin{equation}
+ \sum_{j=1}^R(v_j-k)_+\le k+1,\qquad
+ \sum_{j=1}^R v_j\le(R+1)k+1.
+ \label{resnew:shared-count}
+\end{equation}
+Their total carry contribution is at most
+\begin{equation}
+ \frac{\beta((R+1)k+1)+3R/5}{3\cdot2^\sigma}.
+ \label{resnew:shared-carry}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The intervals contribute \(\sum_j(v_j-k)_+\) distinct endpoints
+with complete past mechanical words of length \(k\).
+The same \(k+1\) factor dictionary applies to all intervals, and the
+diameter/divisibility argument makes the endpoint words injective.
+This proves the first inequality.
+Add \(\sum_j\min(v_j,k)\le Rk\) for the second.
+Apply the phase upper bound separately on the \(R\) intervals.
+\end{proof}
+
+This charges the dictionary once across the intervals, but still
+depends on their number.  No upper bound on \(R\), or on carry at
+other levels, is supplied.
+
+\subsection{The full delayed slack-one ramp is not actual}
+\label{resnew:ramp-section}
+
+The frozen bounded-ramp theorem preserves an arbitrary feasible prefix
+of at most \(\lfloor L/6\rfloor\) new positions, then reaches a boundary
+\(a<2L/3\) and retains slack one at every relative index \(a<h<m\).
+For \(L\ge3500\), it has bounded subsequent valuations, the critical
+total, and a real endpoint in the central band, while failing the
+published interrupted score.  It was a formal construction; actualness
+after the protected prefix was not asserted.
+
+\begin{corollary}[Actual exclusion of the complete ramp tail]
+\label{resnew:ramp}
+No entire bounded-ramp completion of that form is actual through the
+end of its slack-one tail.  This includes completions preserving a
+growing actual initial prefix and every nonbase certified parameter.
+\end{corollary}
+
+\begin{proof}
+Suppose such a completion were actual through \(n-1\).
+Its constructed barriers would give a guarded prefix.
+Count only visits strictly after the boundary \(a\); their number is
+\[
+ v=m-a-1>\frac{35L}{24}-18,
+\]
+using \(m\ge17L/8-17\).
+Theorem~\ref{resnew:residence} at level one gives
+\[
+ v\le2\left\lceil\frac{12(L+1)}{19}\right\rceil+1
+ <\frac{24(L+1)}{19}+3.
+\]
+These inequalities conflict when \(89L>10152\), in particular for
+\(L\ge3500\).
+The construction has \(a\ge1\), because the original slack is at least
+49 and a nonempty protected prefix has positive length.
+Thus the visits counted here have index at least \(p+2\).
+Since \(U_{p+2}-U_p\ge3\), their slack-one totals exceed \(U_p\);
+the excluded tail lies at or after the adaptive stop whenever the
+preceding path is actual.
+\end{proof}
+
+This conclusion adds actual integrality and distinctness to the
+relaxation.  The earlier formal ramp remains a valid obstruction to
+coefficient-only and pointwise-run arguments, including the individual
+Yu envelopes it satisfies.
+The inherited sparse-slack theorem, Theorem~\ref{slack:sparse}, counts
+off-barrier checkpoints over a full survivor with critical total;
+it does not directly treat this long positive-slack tail after a deep
+prefix.  The present arbitrary-interval residence theorem gives that
+explicit transfer without assuming a critical endpoint.
+
+Rejecting this entire tail does not reject trajectories with frequent
+slack changes or shorter episodes.  The total upper bound after the
+adaptive stop and its first overshoot remain open.
+The finite controls check mechanical factors, actual divisibility,
+the actual base prefix, and the formal tail-length contradiction.
+They do not reprove the inherited logarithmic-form input or compute a
+nonbase full trajectory.
+
+\source{research_directions/post-stopping-carry-2026-12-08/arithmetic/CONSTANT_SLACK_RESIDENCE.md}
+\source{research_directions/post-stopping-carry-2026-12-08/arithmetic/validation.json}
+

@@ -1,0 +1,313 @@
+{
+  "assertions": 182784,
+  "baseline": "4a8096f4d986e6d04879616b3adec24a1005d384",
+  "categories": {
+    "anchor_detects_first_failure": 96,
+    "attained_block_maximum": 462,
+    "automatic_interior_guards": 7760,
+    "backward_positive_budget": 18434,
+    "block_data_feasibility": 7760,
+    "entry_carry_index": 16343,
+    "entry_slack_identity": 16343,
+    "exact_horizon_barrier_upper": 350,
+    "exact_initial_barrier_lower": 350,
+    "exact_rotation_brackets": 1,
+    "exact_yu_redundancy_margin": 350,
+    "first_stop_before_cut": 24,
+    "formal_constant_slack_mass": 3,
+    "formal_constant_slack_sharpness": 2265,
+    "formal_linear_renewal_count": 3,
+    "formal_original_barriers": 24,
+    "formal_phase_lower_control": 3,
+    "formal_positive_valuations": 24,
+    "full_short_block_certificate": 24,
+    "full_weighted_ledger": 24,
+    "independent_cofactor_carry": 15656,
+    "initial_anchor_subtraction": 24,
+    "loss_contradiction_threshold": 408,
+    "original_entry_overshoot": 16343,
+    "passing_short_block_certificate": 3,
+    "passing_undershoot_certificate": 3,
+    "per_visit_monotonicity": 101,
+    "phi_monotonicity": 101,
+    "post_stop_elapsed_lower": 14353,
+    "post_stop_ledger_indexing": 24,
+    "post_stop_run_redundancy": 24,
+    "relaxed_block_equality": 132,
+    "renewal_anchor_guard": 16343,
+    "renewal_constants": 7,
+    "scalar_yu_redundancy": 14353,
+    "sharp_block_upper": 4094,
+    "short_block_charging": 1313,
+    "short_block_threshold": 2977,
+    "undershoot_charge_identity": 1313,
+    "undershoot_charging": 1313,
+    "whole_cut_partition": 24,
+    "whole_word_block_bound": 7760,
+    "whole_word_entry_slack": 7736,
+    "whole_word_original_entry": 7736
+  },
+  "details": {
+    "block_scope": "Formal positive words at two exact rational phases.",
+    "exhaustive_positive_blocks": 2047,
+    "formal_profiles": [
+      {
+        "L": 163,
+        "blocks": 248,
+        "costly_blocks": 247,
+        "mode": 0,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 248,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 163,
+        "blocks": 146,
+        "costly_blocks": 145,
+        "mode": 1,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 146,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 163,
+        "blocks": 124,
+        "costly_blocks": 121,
+        "mode": 2,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 121,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 163,
+        "blocks": 3,
+        "costly_blocks": 0,
+        "mode": 3,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 0,
+        "short_certificate_passes": true
+      },
+      {
+        "L": 163,
+        "blocks": 211,
+        "costly_blocks": 211,
+        "mode": 4,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 211,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 163,
+        "blocks": 202,
+        "costly_blocks": 202,
+        "mode": 4,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 1,
+        "short_blocks": 202,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 163,
+        "blocks": 216,
+        "costly_blocks": 213,
+        "mode": 5,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 213,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 163,
+        "blocks": 216,
+        "costly_blocks": 213,
+        "mode": 5,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 1,
+        "short_blocks": 213,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 256,
+        "blocks": 397,
+        "costly_blocks": 396,
+        "mode": 0,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 397,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 256,
+        "blocks": 232,
+        "costly_blocks": 232,
+        "mode": 1,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 232,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 256,
+        "blocks": 189,
+        "costly_blocks": 185,
+        "mode": 2,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 185,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 256,
+        "blocks": 3,
+        "costly_blocks": 0,
+        "mode": 3,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 0,
+        "short_certificate_passes": true
+      },
+      {
+        "L": 256,
+        "blocks": 332,
+        "costly_blocks": 331,
+        "mode": 4,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 332,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 256,
+        "blocks": 348,
+        "costly_blocks": 347,
+        "mode": 4,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 1,
+        "short_blocks": 347,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 256,
+        "blocks": 337,
+        "costly_blocks": 334,
+        "mode": 5,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 335,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 256,
+        "blocks": 338,
+        "costly_blocks": 335,
+        "mode": 5,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 1,
+        "short_blocks": 335,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 501,
+        "blocks": 787,
+        "costly_blocks": 786,
+        "mode": 0,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 787,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 501,
+        "blocks": 461,
+        "costly_blocks": 460,
+        "mode": 1,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 461,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 501,
+        "blocks": 360,
+        "costly_blocks": 355,
+        "mode": 2,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 355,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 501,
+        "blocks": 3,
+        "costly_blocks": 0,
+        "mode": 3,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 0,
+        "short_certificate_passes": true
+      },
+      {
+        "L": 501,
+        "blocks": 657,
+        "costly_blocks": 656,
+        "mode": 4,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 657,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 501,
+        "blocks": 656,
+        "costly_blocks": 655,
+        "mode": 4,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 1,
+        "short_blocks": 655,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 501,
+        "blocks": 641,
+        "costly_blocks": 637,
+        "mode": 5,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 0,
+        "short_blocks": 637,
+        "short_certificate_passes": false
+      },
+      {
+        "L": 501,
+        "blocks": 653,
+        "costly_blocks": 649,
+        "mode": 5,
+        "scope": "Formal source-affine profile; actualness not asserted.",
+        "seed": 1,
+        "short_blocks": 649,
+        "short_certificate_passes": false
+      }
+    ]
+  },
+  "limitations": [
+    "Formal blocks and profiles are not certified source trajectories.",
+    "The separate precision component owns the actual base stopping replay.",
+    "No nonbase full source, source renewal-count theorem, or uniform m/60 bound is computed.",
+    "No imported Yu/Rhin theorem, Lean proof, or historical suite is replayed."
+  ],
+  "sha256": {
+    "research_directions/post-stopping-carry-2026-12-08/renewal/ORIGINAL_SCALE_RENEWAL_BUDGETS.md": "9e940d61b45388c165ef0c30b97d7a195a636aaf3e7f56c96cd66cf7fa494467",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/report_fragment.tex": "0fc6a2a3e0c90360e09e3f4917079337e17786b58b4fed0a32f362d5a9412e98",
+    "research_directions/post-stopping-carry-2026-12-08/renewal/verify_renewal.py": "0044213a7e810e978fe83e8a453b025d879b1b6be05022b3c4f326f83ceb34a7",
+    "research_directions/residual-carry-lifting/BEATTY_CARRY_PRUNING.md": "2642ed214bdf8abc4df435e3a626fa9e229263a86a3868d1a36a2806f955797d",
+    "research_directions/source-carry-upper-bound-2026-12-08/precision/PRECISION_STOPPED_CARRY.md": "0d86f0cbc36890359ad7fe56486c55907c9ff7cb7a32ad43480c2d957073e7f3",
+    "research_directions/source-occupation-2026-12-08/occupation/CARRY_TELESCOPING_AND_OBSTRUCTIONS.md": "5566d86ae5ecb6670b0b4791df84f8dcebbcfc783376a36645325209e7d6c564",
+    "research_directions/source-occupation-2026-12-08/source/SOURCE_TIME_AND_SHALLOW_ENTRY.md": "ff2943015985104462d05304154d0ffaaf43d6e622f1cdc0a770ef1d1b937667",
+    "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md": "611ef5b599a44803f3626a38abd865f6bf0c6e7862b1b46b8701cf7e253e8fc6"
+  },
+  "status": "passed"
+}

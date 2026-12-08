@@ -1,4 +1,4 @@
-\section{Critical reassessment after the carry upper-bound continuation}
+\section{Critical reassessment after the post-stopping continuation}
 \label{reassess:section}
 
 \textbf{Assessment.} The endpoint results in
@@ -81,6 +81,26 @@ actual carry without resetting its coefficient or assuming multiplicative
 structure from an additive recurrence.
 \source{research_directions/source-carry-upper-bound-2026-12-08/README.md}
 
+Section~\ref{postnew:section} now supplies an actual exclusion that
+was missing from the formal-ramp discussion. An interval at fixed slack
+$c$ has a residence bound of $2\lceil12(L+c)/19\rceil+1$ visits.
+The complete delayed ramp exceeds that bound at slack one, so actual
+integrality and distinctness reject this full candidate family. The
+formal construction and its limitation for coefficient-only estimates
+remain intact. A survivor can still change slack or arrange shorter
+residence episodes.
+
+The later-carry obligation also has a sharper quantitative interface.
+The original-scale renewal ledger proves that at most $m/40$ blocks
+of at most four visits would imply the desired $m/60$ upper bound.
+The count estimate itself remains a source task. Exact source precision
+can instead extend the low-carry certificate through successful budget
+refinements, but one unresolved valuation can consume the extra bits.
+The new work does not prove that enough stages succeed. Repeating the
+scalar Yu envelope cannot close this gap after the initial stop because
+it is already implied by the guards on the retained horizon.
+\source{research_directions/post-stopping-carry-2026-12-08/POST_STOPPING_SYNTHESIS.md}
+
 \subsection{The earlier assessment and its preserved provenance}
 \label{reassess:method}
 
@@ -111,7 +131,8 @@ The synthesis retained this difference: a strategic objective and a
 concrete mechanism need not have the same scope. The archived first
 passes and comparison remain unchanged. The assessment in this chapter
 now incorporates the later proofs in Sections~\ref{grow:section},
-\ref{envnew:section}, \ref{survnew:section}, and~\ref{occnew:section}; the
+\ref{envnew:section}, \ref{survnew:section}, \ref{occnew:section},
+\ref{uppernew:section}, and~\ref{postnew:section}; the
 earlier blind-first procedure is not claimed for those subsequent
 results.
 \source{research_directions/report-reassessment-2026-12-08/FIRST_PASS_SYNTHESIS.md}
@@ -137,8 +158,10 @@ proves all guarded states distinct on the retained horizon. Theorems
 \ref{primenew:escape} and~\ref{primenew:support-growth} then give arithmetic
 conditions that any actual loss failure must meet. An upper bound from
 the special source could contradict them, but no such upper bound has
-been proved. The new results therefore do not enlarge the already
-excluded central-band domain by themselves.
+been proved. Those source-cover lower bounds by themselves do not enlarge the
+already excluded domain. The later residence theorem in
+Section~\ref{postnew:section} does exclude the specified full delayed
+ramp; it still does not exhaust the possible actual central-band words.
 
 The supporting infrastructure is exact. Guarded forward and
 inverse arithmetic characterizes valid reduction certificates.

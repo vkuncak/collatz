@@ -31,7 +31,39 @@ from proving that the gap outcome never occurs.  Likewise, an exact
 description of the basin of one does not establish that the basin
 contains every positive integer.
 
-\subsection{This continuation: actual carry upper bounds}
+\subsection{This continuation: carry after the adaptive stop}
+\label{intro:post-stopping}
+
+Section~\ref{postnew:section} advances the later-carry task while keeping
+the prescribed source and original coefficient. Its strongest actual
+exclusion concerns sustained residence at one slack level. A guarded
+actual interval at level $c$ has at most
+$2\lceil12(L+c)/19\rceil+1$ visits. This is too short for the full
+slack-one tail in the preceding delayed bounded-ramp construction, so
+that entire formal completion cannot be actual. The proof uses a small
+mechanical-factor dictionary, divisibility of actual odd states, and
+the inherited distinctness theorem.
+
+The renewal calculation supplies a direct sufficient target for the
+remaining carry: at most $m/40$ blocks of four visits or fewer imply
+$e_{q+1}-e_{p+1}<m/60$. Longer blocks and sufficiently large undershoots
+are cheaper. This counts blocks in the original normalization; the
+source bound on their number remains unproved. After the first stop,
+the inherited pointwise Yu envelope supplies no extra restriction
+beyond the retained guards.
+
+Source precision gives a different extension. An extra
+$\lfloor31J_r/53\rfloor+1$ bits preserve the earlier exponential
+carry bound to an enlarged stopping budget. This number is a precision
+allowance, not a guaranteed number of new odd steps: one unresolved
+valuation may consume it. An exact credit algorithm certifies successful
+refinements and can report that obstruction. The new results exclude a
+specific sustained tail and price further actual progress, while the
+uniform full-cut upper bound and unrestricted central-band contradiction
+remain open.
+\source{research_directions/post-stopping-carry-2026-12-08/README.md}
+
+\subsection{The preceding continuation: actual carry upper bounds}
 \label{intro:source-upper}
 
 Section~\ref{uppernew:section} proves upper bounds for the actual

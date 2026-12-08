@@ -1,3 +1,68 @@
+# Review: actual carry upper bounds
+
+Date: 8 December 2026. Branch: research/source-carry-upper-bound-2026-12-08.
+Parent main: d0f5c28f4d1c4d38492347faa4603fc5eb983255.
+Research snapshot: 6b38fefe879e7e1cb4dbc23ab01ac1c27df682e8.
+Current report: **394 pages**, new Section 6, **pp. 65–75**.
+
+## Mathematics and scope
+
+The [component review](../research_directions/source-carry-upper-bound-2026-12-08/REVIEW.md)
+records independent internal checks of all four contributions. The
+actual early and adaptive stopping bounds have no later-guard premise.
+The full-cut transfer assumes the remaining guards; the stronger endpoint
+estimate additionally assumes the full actual critical central band.
+The adjacent-cofactor estimate is conditional on two-cofactor coverage.
+The uniform m/60 bound and that coverage remain unproved.
+
+All source, original-target, clock, and terminal-oddness conventions are
+preserved. A final carry index does not assert an extra guard. The
+substitute-source control explicitly changes normalization. Fixed-depth
+residue counts retain their scope. No short-formula-to-low-rank inference
+is made. The new chapter's four mathematical fragments are exact copies
+of their frozen component versions.
+
+## Preservation and checks
+
+The new suites pass **274,985** exact assertions; the independent decoder
+review's **1,143** assertions are separate. All 796 prior frozen source
+hashes and 188 formal-artifact hashes are preserved. The report adds
+25 sources, giving 821 frozen hashes and 321 cited paths. All 1,174
+earlier labels, 331 statement blocks, and 310 proof environments remain
+unchanged. The preceding 380-page edition's metadata is archived byte
+for byte, and its PDF remains in Git history.
+
+Historical cleanup remains intact: 150 files, 1,058,211 bytes, and
+all original receipt bindings. Historical suites and Lean are not replayed.
+The current source URLs are checked against committed blobs and against
+the actual compiled PDF, including the five relocated logical paths.
+
+## Direct visual inspection
+
+Final PDF SHA-256:
+cfe48108a7a747ead2b0b1bb9695626020680d41f09dd9b995a806f99d09b2f6.
+
+| Reviewer | Pages actually viewed | Result |
+|---|---|---|
+| Dynamics task | 65–68 | Contract, early bound, integer window, reciprocal/logarithmic correction and substitute-source scope pass. |
+| Precision task | 68–71 | Budget, stop, decoder, modular source, pruning and full-cut certificate pass; the minor underfull spacing on p. 71 is acceptable. |
+| Arithmetic task | 72–75 | Pair rank, injectivity, finite and fractional coverage constants, reduced height and scope pass. |
+| Lead | 1–3,9–10,29,71–72,75,270–272,276–277,312–313 | Title, contents, current summary, both transfer bounds, coefficient table, next task, reassessment, contract and evidence pass. |
+
+All 11 new chapter pages and 24 pages in total were directly viewed.
+No missing glyph, clipping, overlap, or unresolved reference was found.
+The two compiler warnings are underfull paragraphs: the inherited
+badness-2351 paragraph on p. 29 and a minor badness-1028 paragraph on
+p. 71. Both are readable within margins. The complete 394-page PDF
+was not visually reinspected.
+
+The [validation record](report_validation.json) binds the PDF, compiled
+sources, source URLs, proof preservation, final renders, and review scope.
+These are internal assistant checks, not external peer review or formal
+verification.
+
+---
+
 # Review: source carry, delayed entry, and multiplicative coverage
 
 Date: 8 December 2026. Branch: `research/source-occupation-2026-12-08`.

@@ -1,137 +1,121 @@
 # Collatz research report
 
-Current edition: **8 December 2026 — source carry, delayed entry, and
-multiplicative coverage**, **380 pages**.
+Current edition: **8 December 2026 — actual carry upper bounds**, **394 pages**.
 
 - [Read the report PDF](collatz_ordinal_report.pdf).
 - [Resume from the exact checkpoint](../CONTINUATION.md).
-- [Read the frozen research component](../research_directions/source-occupation-2026-12-08/README.md).
+- [Read the frozen upper-bound component](../research_directions/source-carry-upper-bound-2026-12-08/README.md).
 - [Inspect build, preservation, and verification](report_validation.json).
 
-This edition integrates the parallel source-arithmetic, cover, and occupation
-work. It proves a growing actual initial restriction and a bounded formal
-construction explaining why delayed entry remains possible in the relaxed
-problem. An exact normalized source carry identifies a quantitative bound that
-would yield the next contradiction. The arithmetic route extends to intrinsic
-rank and partial coverage by arbitrary cosets. **The needed source carry or
-coverage estimate, unrestricted central-band exclusion, and Collatz conjecture
-remain open.**
+This edition proves exponentially small **total carry** over the actual
+source's growing initial window and a separate small budget through an
+adaptive stopping prefix. It makes the remaining full-window gap explicit
+and gives a conditional upper certificate from adjacent source cofactors.
+**The uniform upper bound through the exposed cut, at most m/60, remains
+unproved.** No unrestricted central-band exclusion or new actual nonbase
+descent is claimed.
 
 ## What changed
 
-All conclusions retain the prescribed progression `r=4+2^54j`, source
-`z=(3^(L+2)+13)/128`, original target `N=2^L-1`, actual sixteen-valuation
-prefix, horizon, critical total, feasibility, original-target guards, and
-no-suffix central band. Necessary loss-failure conditions do not assert that
-an exposed prefix's actual future reaches that critical endpoint.
+The source progression, original target N=2^L-1, actual sixteen-valuation
+prefix, shortcut clock, horizon, guards, feasibility, critical total, and
+no-suffix central band retain their previous meanings. Full endpoint
+hypotheses are used only where stated.
 
 | Result | Proved conclusion | Limit |
 |---|---|---|
-| Actual early window | An integer certificate gives `floor((3r-12)/(112+2 bit_length(r)))` further odd steps with slack at least four. At the first nonbase parameter this is 243,437,817,695,702. | The sharper window is `Theta(r/log r)=o(m)`, so it does not contradict required linear occupation. |
-| Immediate profile excluded | The old immediate slack-one profile cannot be actual for any certified parameter. | This does not exclude delayed shallow entry. |
-| Bounded delayed ramp | For `L>=3500`, any feasible prefix of up to `floor(L/6)` additional positions has a formal continuation with later valuations 1,2,3, a real central-band endpoint, and failure of the optimal published cap score. | Actualness is preserved only through the protected prefix; the complete source congruence is absent afterward. |
-| Exact carry target | With `e_i=2^L C_i/3^(L+i+2)`, one has `e_(i+1)-e_i=1/(3 Gamma_i)`. Loss failure forces `e_(q+1)-e_(p+1)>(34703m-12194703)/1800000`. | The source upper bound `e_(q+1)-e_(p+1)<=m/60`, sufficient for exclusion at `m>=2593`, remains unproved. |
-| Potential obstruction | The formal ramp defeats a specified class of potentials with small phase oscillation and a fixed sublinear normalized-carry term. | The obstruction does not apply to methods that retain additional source arithmetic and reject the ramp. |
-| Intrinsic rank and cosets | The rank of the selected `Y+1` group satisfies the earlier prime-support lower bound. A finite inequality gives escape from arbitrary cosets within `K_m^2 2^(16rho_m)=o(m)`. | A contrary source coverage lower bound is missing; at center one, coverage above seven eighths would suffice eventually. |
+| Actual early carry | For every certified J, the whole carry is at most \(2^{L+A_r-J}3^{-(L+19)}(1-(2/3)^J)\), exponentially small in L. | The window has size Theta(r/log r)=o(m). |
+| Integer certificate | At the first nonbase parameter, 259,555,656,054,285 further odd steps are certified without constructing the source. | The enormous absolute count remains a vanishing fraction of the horizon. |
+| Adaptive stopped carry | Before the cumulative valuation first exceeds U_p, all guards follow and the entire carry is less than \(2^{-H}\). | The stopping prefix ends before the exposed cut. |
+| Exact source decoder | A finite residue determines the completed budget-limited prefix, terminal oddness, and its carry; the next exact valuation may remain unknown. | Fixed residue counts are not moving-horizon bounds for one parameter. |
+| Full-cut transfer | The initial estimate plus remaining guards gives leading upper coefficient 0.181705m. | This exceeds the sufficient target m/60. |
+| Full endpoint upper bound | A full actual central-band survivor satisfies \(\Delta e<(36341/225000)(m-1)-7183/540\). | Its leading coefficient 0.16151555... also exceeds the target; full endpoint hypotheses are essential. |
+| Adjacent-cofactor certificate | A unit-equation count gives an explicit full-cut upper bound from group/coset coverage of two neighboring cofactors. | The required prescribed-source coverage is unproved. |
 
-The recovered source-isometry and long-window deductions now have complete
-proofs. They retain the extra terminal-odd bit and distinguish fixed-word
-cylinders from a parameter-dependent horizon. A short source formula does
-not imply low rank or low long-word complexity.
-
-## How this could contribute to a proof
-
-The band describes possible endpoints in one residual case. A family whose
-maximum lies below the band's lower edge cannot contain a survivor in that
-case. The remaining task is to show that the actual source either belongs to
-an excluded family or would require incompatible behavior.
-
-The new carry estimate is one precise route: prove its proposed upper bound,
-combine it with the proved necessary lower bound, and apply the existing
-strict-loss transfer. That would exclude this critical central band. Other
-bands, lower totals, residual parameters, and the broader crossing/coverage
-problem would still need proof. Descent below the original starting value
-for every integer greater than one would then prove convergence by strong
-induction. A band definition or partial family exclusion alone does not give
-that coverage.
+The existing loss-failure lower bound has leading coefficient
+0.01927944...m. The sufficient upper target is 0.01666666...m.
+The report compares these constants without treating any partial bound
+as a completed contradiction.
 
 ## Reading route
 
 | Topic | Compiled location | Source |
 |---|---|---|
-| Summary and proof route | Section 1.1, pp. 9–10 | [introduction.tex](sections/introduction.tex) |
-| Existing endpoint exclusions | Sections 2–3 | [growing_switch_exclusion.tex](sections/growing_switch_exclusion.tex), [interrupted_envelopes.tex](sections/interrupted_envelopes.tex) |
-| Actual order, exact covers, prime escape | Section 4, pp. 39–51 | [source_cover_progress.tex](sections/source_cover_progress.tex) |
-| New contract and source window | Sections 5.1–5.3; Theorems 5.1–5.2 and Corollary 5.3, pp. 52–54 | [source_occupation_arithmetic.tex](sections/source_occupation_arithmetic.tex) |
-| Bounded delayed ramp | Section 5.4; Theorem 5.8, p. 56 | [source_occupation_ramps.tex](sections/source_occupation_ramps.tex) |
-| Carry criterion and potential limitation | Sections 5.5–5.6; Theorems 5.11 and 5.13, pp. 58–59 | [source_occupation_carry.tex](sections/source_occupation_carry.tex) |
-| Source precision and long windows | Section 5.7, p. 60 | [source_occupation_carry.tex](sections/source_occupation_carry.tex) |
-| Rank and partial coset coverage | Sections 5.8–5.9, pp. 61–63 | [source_occupation_rank.tex](sections/source_occupation_rank.tex) |
-| Remaining contradiction target | Section 5.10, p. 63; reassessment Section 39, beginning p. 258 | [source_occupation_progress.tex](sections/source_occupation_progress.tex), [critical_reassessment.tex](sections/critical_reassessment.tex) |
-| Evidence for this edition | Appendix G.2, p. 299 | [evidence.tex](sections/evidence.tex) |
+| Current summary | Section 1.1, p. 9 | [introduction.tex](sections/introduction.tex) |
+| Contract and actual early carry | Sections 6.1–6.2, pp. 65–68; Theorem 6.2, p. 66 | [source_upper_dynamics.tex](sections/source_upper_dynamics.tex) |
+| Adaptive stop and exact precision | Sections 6.3–6.4, pp. 68–71 | [source_upper_precision.tex](sections/source_upper_precision.tex) |
+| Full-cut and full-endpoint bounds | Section 6.5, pp. 71–72; Proposition 6.9, p. 71 | [source_upper_transfer.tex](sections/source_upper_transfer.tex) |
+| Adjacent-cofactor upper certificate | Section 6.6, pp. 72–75; Theorems 6.10–6.11 and Corollary 6.12 | [source_upper_arithmetic.tex](sections/source_upper_arithmetic.tex) |
+| Remaining upper-bound task | Section 6.7, p. 75 | [source_upper_progress.tex](sections/source_upper_progress.tex) |
+| Strategic reassessment | Section 40, beginning p. 270; updated discussion p. 271 | [critical_reassessment.tex](sections/critical_reassessment.tex) |
+| Current evidence | Appendix G.2, p. 312 | [evidence.tex](sections/evidence.tex) |
 
-The [validation record](report_validation.json) gives the actual compiled
-labels, source URLs, build hash, and pages visually inspected.
+Earlier endpoint exclusions, actual survivor constraints, and source-carry
+limitations remain in Sections 2–5. A complete central-band contradiction
+would still leave other bands and totals, the broader crossing problem,
+and universal certificate coverage.
 
-## Proof and verification status
+## Proof, review, and verification
 
-The four new suites pass **224,740 exact assertions**: 49,006 source controls,
-421 cover controls, 170,880 occupation/precision controls, and 4,433 rank/coset
-controls. Repeated runs are not counted again. These finite checks exercise
-formulas, exact algorithms, constants, and examples; they do not establish
-uniform source bounds or reprove the imported deep estimates.
+The four new suites pass **274,985 exact assertions**: 83,780 dynamics,
+840 precision, 189,901 cofactor-arithmetic, and 464 transfer controls.
+A separate independent decoder review records **1,143 assertions**; those
+are not added to the four-suite total. Repeated executions are not counted
+again. The ordinary proofs establish the uniform claims. Finite controls
+exercise formulas, algorithms, and examples; they do not prove the inherited
+Yu, rotation, or Beukers–Schlickewei estimates.
 
-The manifest preserves all **767** previous research-source hashes and adds
-**29** component files, giving **796** frozen sources and **312** cited paths.
-All source URLs are pinned to research milestone
-`dbaa9bfebbc7b42730317f28765969761b43614e`, with the five relocated historical
-logical names resolved to their exact archived locations. All **1,118** prior
-labels, **311** statement environments, and **290** proof environments remain
-unchanged. The **188** historical formal-artifact hashes and **464** recorded
-public declarations retain their earlier scope.
+The report preserves all **796** parent research-source hashes and adds
+**25** component files, for **821** frozen sources and **321** cited paths.
+All links are pinned to research milestone
+**6b38fefe879e7e1cb4dbc23ab01ac1c27df682e8** and checked in the actual PDF.
+All **1,174** earlier labels, **331** statement blocks, and **310** proof
+environments are preserved. The **188** historical formal-artifact hashes
+and **464** recorded declarations retain their previous scope.
 
-Independent internal assistant reviews check the new mathematics and report
-transcription. The new chapter's pages 51–63 and selected changed surrounding
-pages were directly inspected as rendered images. No external peer review,
-new Lean formalization, historical research-suite replay, or nonbase full
-trajectory is claimed. The inherited Yu, Rhin, and Beukers–Schlickewei inputs
-remain attributed; the Rhin source-access limitation is unchanged.
+Every new chapter page, 65–75, was directly inspected as an image, together
+with selected changed surrounding pages: **24 pages in total**. The two
+underfull paragraphs, on pp. 29 and 71, are readable within margins.
+There are no overfull boxes or unresolved references. The complete
+394-page report was not visually reinspected. Internal assistant reviews,
+source integrity, typesetting, and finite controls have separate records.
+
+No historical research suite, new Lean proof, external peer review, or
+nonbase full trajectory is claimed. Finite nonbase modular prefixes were
+tested. The inherited Rhin source-access limitation is unchanged.
 
 ## Build and check
 
 From the repository root:
 
-```sh
-bash research_report/build.sh
-python research_report/check_sources.py
-python tools/check_historical.py
-python research_directions/source-occupation-2026-12-08/validate.py
-```
+    bash research_report/build.sh
+    python research_report/check_sources.py
+    python tools/check_historical.py
+    python research_directions/source-carry-upper-bound-2026-12-08/validate.py
 
-The build uses Tectonic when available, otherwise `latexmk` with a complete
-TeX installation. The current PDF stays here; build intermediates stay in
-ignored `build/`.
+The current PDF stays here; build intermediates stay in the ignored build
+directory. Its SHA-256 is
 
-## Preserved repository cleanup and prior edition
+    cfe48108a7a747ead2b0b1bb9695626020680d41f09dd9b995a806f99d09b2f6
 
-The historical cleanup remains intact: [historical/](../historical/README.md)
-contains 150 relocated files, 1,058,211 bytes, preserved byte for byte. The
-retired root `research_overview/` and `output/` directories have no current
-build dependency. The relocation ledger and historical receipts remain
-unchanged. The prior cleanup's cycle-12 replay is not a replay in this round.
+## Preserved previous edition and repository cleanup
 
-The preceding **367-page** edition remains at
-[the merged parent commit](https://github.com/vkuncak/collatz/blob/913aeaf033f797d4ae8affca5af1586c51fec18e/research_report/collatz_ordinal_report.pdf),
+The preceding **380-page** report remains at
+[the merged parent commit](https://github.com/vkuncak/collatz/blob/d0f5c28f4d1c4d38492347faa4603fc5eb983255/research_report/collatz_ordinal_report.pdf),
 with SHA-256
 
-    da86cd68b93bfda2f5c0db52d433be9dd8cb0423f1b7245856f8cd5000a6084e
+    2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818
 
-Its [README](history/README-2026-12-08-actual-survivor-constraints.md),
-[source manifest](history/source_manifest-2026-12-08-actual-survivor-constraints.json),
-and [validation record](history/report_validation-2026-12-08-actual-survivor-constraints.json)
+Its [README](history/README-2026-12-08-source-occupation.md),
+[source manifest](history/source_manifest-2026-12-08-source-occupation.json),
+and [validation record](history/report_validation-2026-12-08-source-occupation.json)
 are archived byte for byte. Earlier editions remain in Git history and
-`history/`. Relative links inside archived READMEs retain their original context.
+the history directory; archived README links retain their original context.
 
-[REVIEW.md](REVIEW.md) and [dependency_review.md](dependency_review.md) record
-this integration before the preserved historical review entries. Follow
-[AGENTS.md](../AGENTS.md) before extending any result.
+The earlier cleanup remains intact: [historical/](../historical/README.md)
+preserves 150 relocated files, 1,058,211 bytes, and their original receipts.
+The retired root research_overview/ and output/ directories have no current
+report dependency. No historical receipt was overwritten.
+
+[REVIEW.md](REVIEW.md) and [dependency_review.md](dependency_review.md)
+record this integration before preserved earlier entries.

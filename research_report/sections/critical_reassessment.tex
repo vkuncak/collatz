@@ -1,4 +1,4 @@
-\section{Critical reassessment after the source-carry continuation}
+\section{Critical reassessment after the carry upper-bound continuation}
 \label{reassess:section}
 
 \textbf{Assessment.} The endpoint results in
@@ -57,6 +57,29 @@ for the single shift $y+1$, source coverage above seven eighths by
 groups and cosets within the stated budget would contradict escape.
 Neither source estimate has been supplied.
 \source{research_directions/source-occupation-2026-12-08/README.md}
+
+The upper-bound work in Section~\ref{uppernew:section} now proves that
+the entire actual initial carry is exponentially small, and bounds a
+longer adaptive prefix before the initial valuation budget is crossed.
+This is stronger than merely excluding early shallow visits. Its
+quantitative limit is explicit: neither the $0.181705m$ majorant after
+transport through the remaining guarded interval nor the
+$0.16151555\ldots m$ majorant using the full central-band endpoint
+reaches the sufficient $m/60$ target. The endpoint upper estimate
+uses the actual full endpoint and cannot be assigned to an arbitrary
+loss-failure prefix.
+
+The exact finite-precision decoder can certify a longer actual prefix,
+but the elementary phase-uniform tail price demands roughly
+$0.681207m$ controlled visits. The adjacent-cofactor unit equation
+provides a second sufficient upper certificate: a fixed positive
+fraction of shallow edges with both cofactors covered by cosets within
+$K_m^2 2^{16\rho_m}=o(m)$ would suffice eventually. No such source
+coverage theorem is supplied. The current progress therefore controls
+the first source budget; a new argument must still control the later
+actual carry without resetting its coefficient or assuming multiplicative
+structure from an additive recurrence.
+\source{research_directions/source-carry-upper-bound-2026-12-08/README.md}
 
 \subsection{The earlier assessment and its preserved provenance}
 \label{reassess:method}

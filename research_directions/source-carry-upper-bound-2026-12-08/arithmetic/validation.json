@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "assertions": 189901,
+  "categories": {
+    "actual_base": 438,
+    "block_identities": 36712,
+    "block_precision": 18356,
+    "carry_identity": 2088,
+    "cofactor_units": 6372,
+    "cofactor_unrolled": 6372,
+    "finite_thresholds": 9223,
+    "fractional_upper": 389,
+    "gcd_cancellation": 24728,
+    "group_coordinate_map": 750,
+    "group_rank": 130,
+    "height_lower": 50520,
+    "layer_upper": 432,
+    "reduced_denominator": 11984,
+    "rotation_controls": 72,
+    "synthetic_guards": 2088,
+    "threshold_constants": 6,
+    "time_injectivity": 12744,
+    "unit_bound_exponent": 125,
+    "unit_pairs": 6372
+  },
+  "metadata": {
+    "arbitrary_positive_words": 1364,
+    "synthetic_guarded_paths": 72,
+    "actual_base": {
+      "r": 4,
+      "L": 163,
+      "first_barrier_failure": 216,
+      "guarded_shallow_indices_after_p": [
+        209,
+        210,
+        211,
+        213,
+        214,
+        215
+      ],
+      "tested_carry_indices": [
+        17,
+        216
+      ],
+      "carry_growth_enclosure_denominator": 1000000,
+      "carry_growth_lower_numerator": 411976,
+      "carry_growth_upper_numerator": 411977,
+      "scope": "Guarded prefix only; the full cut q is not guarded."
+    }
+  },
+  "scope": "Exact finite controls. No numerical proof of Beukers--Schlickewei; no nonbase full source trajectory; source pair coverage remains unproved.",
+  "sha256": {
+    "research_directions/source-carry-upper-bound-2026-12-08/arithmetic/ADJACENT_COFACTOR_UPPER_CERTIFICATE.md": "58e863b567c61fe49cedbfa0e5811f5fca8e12646ce5f571cc62fae5f2411249",
+    "research_directions/source-carry-upper-bound-2026-12-08/arithmetic/report_fragment.tex": "47065f2ace06ec4c826bf7d1392ee902c614f309cbe06188c4b2b1b3c41a5295",
+    "research_directions/source-carry-upper-bound-2026-12-08/arithmetic/verify_adjacent_cofactors.py": "e06dc9ca89fd8842d340266819756d95817cb960f8f5e8890c6eb9eaf4d3888f",
+    "research_directions/source-occupation-2026-12-08/occupation/CARRY_TELESCOPING_AND_OBSTRUCTIONS.md": "5566d86ae5ecb6670b0b4791df84f8dcebbcfc783376a36645325209e7d6c564",
+    "research_directions/source-cover-continuation-2026-12-08/SOURCES.md": "4b3705208c5afccfcd5d005975dbac05e508b13ce126b8a8eab4b0a3067714a1",
+    "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md": "611ef5b599a44803f3626a38abd865f6bf0c6e7862b1b46b8701cf7e253e8fc6"
+  }
+}

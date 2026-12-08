@@ -1,0 +1,693 @@
+{
+  "schema_version": 20,
+  "status": "passed",
+  "validated_at_utc": "2026-12-08T16:45:37.763652+00:00",
+  "validated_at_client": "2026-12-08T17:45:37.763652+01:00",
+  "client_review_date": "2026-12-08",
+  "branch": "research/source-occupation-2026-12-08",
+  "branch_base": "913aeaf033f797d4ae8affca5af1586c51fec18e",
+  "research_snapshot": "dbaa9bfebbc7b42730317f28765969761b43614e",
+  "revision_scope": "Integrates growing actual early exclusion, bounded delayed formal ramps, exact carry/precision targets and limitations, intrinsic rank, and partial coset coverage; preserves earlier research and cleanup.",
+  "previous_edition": {
+    "commit": "913aeaf033f797d4ae8affca5af1586c51fec18e",
+    "pages": 367,
+    "pdf_sha256": "da86cd68b93bfda2f5c0db52d433be9dd8cb0423f1b7245856f8cd5000a6084e",
+    "archived_records": {
+      "README.md": {
+        "path": "research_report/history/README-2026-12-08-actual-survivor-constraints.md",
+        "sha256": "4084e552b05dc863fdaf6262a75dee26a0dfb1e31933ebdc8d82fcc7f8ef76a0"
+      },
+      "source_manifest.json": {
+        "path": "research_report/history/source_manifest-2026-12-08-actual-survivor-constraints.json",
+        "sha256": "e7f4dee68de4021b67b83c40d75fe3c8bd76fdaa99ab934f9cf9019f6b99c934"
+      },
+      "report_validation.json": {
+        "path": "research_report/history/report_validation-2026-12-08-actual-survivor-constraints.json",
+        "sha256": "bbc4df15371efdb9abd8d1c348b3cf2b719e15f989bb72e5c3488c81f1849542"
+      }
+    },
+    "archived_records_byte_identical": true
+  },
+  "build": {
+    "command": [
+      "bash",
+      "research_report/build.sh"
+    ],
+    "exit_code": 0,
+    "compiler": "Tectonic 0.17.0",
+    "cache": "research_report/build/tectonic-cache",
+    "pdf": "research_report/collatz_ordinal_report.pdf",
+    "pages": 380,
+    "pdf_bytes": 2939277,
+    "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818",
+    "log_warnings": [
+      "Underfull \\hbox (badness 2351) in paragraph at lines 154--159"
+    ],
+    "warning_review": "Inherited underfull paragraph, interrupted_envelopes.tex154\u2013159, page28, visually acceptable.",
+    "undefined_references": false,
+    "overfull_boxes": false,
+    "compiled_sources_sha256": {
+      "research_report/main.tex": "8769d1f76617fa6d5e51f54ce3f8a902b6a43725c069bea852b18c84f5756b33",
+      "research_report/sections/introduction.tex": "db93fe3e810141b89ac8c08a4b78984543df8ea9b7b2e51e4b0c4fe66eb0c80b",
+      "research_report/sections/growing_switch_exclusion.tex": "4b23a67df0833b97e3ae7fc0d1b92a9170c4592435f593a27d5bee42b0234ac9",
+      "research_report/sections/interrupted_envelopes.tex": "2cb031df5357f72825a778188332522dc4cda92b6187ad2721358c23919a3ab3",
+      "research_report/sections/source_cover_progress.tex": "e6493fa9e64334668207cfe567adc30785b8aaedac2d740e035212197388631f",
+      "research_report/sections/source_cover_dynamics.tex": "23994de18daea1b52088d32ecece0e2c1673e209f6fd9fd7d895152674ca7ce6",
+      "research_report/sections/source_cover_geometry.tex": "cdb155355dd7462644fe0ebf79ca65c4a21d6fc1083a99157306dbef6b8dc577",
+      "research_report/sections/source_cover_prime_escape.tex": "09c4b3c9a41b78e84eb4a096cc77064861a15985a153ac5edfbc3af377aae906",
+      "research_report/sections/source_occupation_progress.tex": "abc55178bb2594d44f8250408233c13656a78255b446db424311bf786d4255e7",
+      "research_report/sections/source_occupation_arithmetic.tex": "8b9a4617022d9ed7f8f80dd8857c27c23a67c62c809c4e52d1f43515c905db43",
+      "research_report/sections/source_occupation_ramps.tex": "b24de41d21dc2101f9dc2829a0352290812aa06a3f269f9e89db6d19d350cf36",
+      "research_report/sections/source_occupation_carry.tex": "f99a607b3caf1287be5b67be377b448822acbbea8ecca62b1726c4168fe9c455",
+      "research_report/sections/source_occupation_rank.tex": "6c59efd57ef7896acebad5b34f036a9d8165052300b74cf7ccbaca03332d6f91",
+      "research_report/sections/background_dyadic.tex": "c3e511af04033e7b14df98dd403d806f5872c643f2bf017c8dbf627f1721d121",
+      "research_report/sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
+      "research_report/sections/background_termination.tex": "f88dc19796b1136564d5069c8d4ca70a1a74ba1f09ea357867c4247cbe4993a2",
+      "research_report/sections/rational_coverage.tex": "e072371f415507ebfd4aaf22c35c5d116a996b7d574b955ce0c63301f5328aa0",
+      "research_report/sections/tree_approximation.tex": "a8c183b702cdbf010e01dcc6492a9f3f2923684df315e0836e5ccf720124ada0",
+      "research_report/sections/selectors.tex": "152bdbd011a41b7ea0e48ffbc276c79628f252c31823ba1e8dd7858844be4240",
+      "research_report/sections/actual_phases.tex": "2f847c7e7baa845a8681604a71ca8b8889ca367bf7cb2507e53bcb9e7bca2dcc",
+      "research_report/sections/structured_families.tex": "f0dbb38e332d28b8bcd9ee40d00e31075dcc8a32c3d294ad1e2bd23d31710e9e",
+      "research_report/sections/smaller_obligations.tex": "cd3840a6f4bcb620e30ca4426e960568b40768238a711808c431b6a47cf1fe73",
+      "research_report/sections/background_approximation.tex": "e9b36e26a0d71d5ec7c9ecbbd1613a529846a53daab99465a546dd9d8c4ef5d8",
+      "research_report/sections/background_reconstruction.tex": "430554b8d847799a2c188147b029039df0565196e02b860cd3c6cc174fd0cfec",
+      "research_report/sections/arithmetic_reductions.tex": "fb1aa866237fda50d30846b7eb734d5f65d4c93095ba9900296793058b07aef7",
+      "research_report/sections/arithmetic_approximation.tex": "dc7b2252023531bb8faca756497349a8538a86c5162477fabb1081f515aa0ede",
+      "research_report/sections/background_density.tex": "3cf568967458086f09cf60ffcf7b031ba23711030ddfb3a70622eab5b0fd5f2f",
+      "research_report/sections/rational_constraints.tex": "96cd17fc3b78af71dfaec1b36460fe8865eed3eb0b97578f15ef38f8a1f38be3",
+      "research_report/sections/actual_parity.tex": "32d2db12eac2cddb420502c49f671baf9c82c6e6f709ef349ef6738815a7c6b2",
+      "research_report/sections/parity_gap.tex": "416d792d8142efff65924ae1a671498dbdde1bed27004e06bf449f6a888cc9fa",
+      "research_report/sections/background_words.tex": "35f41029a8e527fc8a688bac8b741faa667d1972ea8c3f6a02893ba45b4874b6",
+      "research_report/sections/structured_word_obstruction.tex": "28d97f2d8638e7a965ff500a7037c31eaeaffbec2d7a36697c2cf1ec543fa752",
+      "research_report/sections/rational_tails.tex": "ea8a0f109aa5587bf180a05582121089800cc49bf752b2b025975253fc7de2e2",
+      "research_report/sections/rstation_review.tex": "68625eee94673f9ab3820eed52d2635e3f064fe56a995b443fb311ec60626d27",
+      "research_report/sections/paper173_descent.tex": "fcae192f714b7f7013822178b9149fc91c1fb6dbe7fd19b753b6009d13d1b14e",
+      "research_report/sections/paper173_application.tex": "9572340e776ea9fb413de5111d8b7dbd513a4a0affd649cc4a6bff1a3a4267c9",
+      "research_report/sections/paper173_effective_runs.tex": "7c3b658b7a76afa7ec2503b59e080ca4165572683b6271957ad17bbace6d5b7d",
+      "research_report/sections/paper173_interface.tex": "6948c6d20aec5df552d5f913d23eee39b277fd080ba9a0e8436cf359c6084201",
+      "research_report/sections/first_passage_offsets.tex": "3a03eeace0718e8cc2cf3cfe6c4c34265e50499ff8b191867b3b1a02bd52664f",
+      "research_report/sections/conductor_corollary.tex": "77fbee2c290397352ffc570e8d3311b18299895d547f3a8fe7ec706509c25550",
+      "research_report/sections/paired_bridges.tex": "859cb1a695bac5001ba57a991048679ed77ff0b787aab22e7828151403360d50",
+      "research_report/sections/conditional_obstructions.tex": "24eb9b02f7c6e47da86b398e489524bbeaf111be56d62b6ae93afb9a7f5ddc62",
+      "research_report/sections/source_cylinders.tex": "f113de0f6c4deee916fc32376eb45aee244fc80b4c5364d8aeb9a237396f489c",
+      "research_report/sections/source_cylinders_core.tex": "38e33391f46c4dde2544932aa663b12443e8751a8ad828c71991cb03e9ba7a91",
+      "research_report/sections/source_logarithmic_precision.tex": "eb270a4e1741a2ba932111ca426afff4249afebd24a995bf4d6a76f5a89c9c0d",
+      "research_report/sections/source_equidistribution.tex": "5ebcdd011c46e89370bb2de3fa33564800c16439317a08d63b7e0b48d4bd0d72",
+      "research_report/sections/exact_source_descent.tex": "39d1e04a3f9f7c5deb37a891b44fbe6bc1fdced879a6f17fdcf54a3ad48b4abe",
+      "research_report/sections/source_height_gap.tex": "825cb9f04370b22ded551ac2b3dd85739f7665708ef425e3386cb9342973d20a",
+      "research_report/sections/height_selection_and_debt.tex": "d1f13482206e6f9209b4326fdb9b0f56492d5e897c929d6e4d03bafbf665bfa5",
+      "research_report/sections/residual_carry_pruning.tex": "5b77400104e10419edef7fe5eb58500d3ea5ce8422844e1564a4a4b2e3cbc5c0",
+      "research_report/sections/carry_lifting.tex": "de6c6b75085aa3beccdcfab62f47397f7c7a34b1c1dd0595e8d7997cda816a9c",
+      "research_report/sections/residual_bridge_problem.tex": "b03e2432ce8f9589e934e951306a66540cd438061f5e69e33d11dda868d9f015",
+      "research_report/sections/separated_block_certificates.tex": "602f84b985643c52a7d9d9d7c4db587ec5012f6e6c027ca3142c2366763ba68e",
+      "research_report/sections/orbit_codes.tex": "b5d45b8a49377aaaead0bf41e8418be94084569b6db55a0f904680956717e0a5",
+      "research_report/sections/affine_completions_background.tex": "f62202f0249ee62ca2aca8cdca9dd490287d5332b27b718dc8bf03692c3a7911",
+      "research_report/sections/orbit_code_separation.tex": "de5e963b1d172173a89ecf19d2080b51ddd9167a3c4739c433701af4d68448a2",
+      "research_report/sections/forward_two_completions.tex": "b792d432e4264e2575c3af426f795e5504639c6bdc560d9f57362a7bc6c0739f",
+      "research_report/sections/paper19_scope.tex": "2791bec057cf2203c32b2aa4d998a6a4319531250fdec96dc12e194a5b418384",
+      "research_report/sections/chronological_series.tex": "d4666a00b1a9fcdf2eb452ac2ae6986ae1bd7259cba35272c8615276b4995b0f",
+      "research_report/sections/chronological_approximants.tex": "5f07f1ab3216a64d7674e5140954a1af63b832874fa10d6674a6d6faa902bbec",
+      "research_report/sections/shifted_state_units.tex": "45867c03f6dc28e1d345753465f91bc488bbc9ae2fccf9aa590d178bfa81669b",
+      "research_report/sections/positive_center_units.tex": "9f50d7a424e1e0b7354fa9d7f50e222be827e7e04776413c8977e1699cbd7448",
+      "research_report/sections/trajectory_bridges.tex": "0e0f64f780e2e68b3e4cd6f2c05b081fc29767a1e6b7075aff8c30b42971af24",
+      "research_report/sections/finite_phase_units.tex": "186b11e8382ab3c63945afe673b3cbfb0acf9ee0e96b4c8f8c1b811c67bd933c",
+      "research_report/sections/approximation_height_round.tex": "e6c2958b07fcbd5d57c5cb74569d4a186c34028075e168bbffc7199345f62eb6",
+      "research_report/sections/interior_cell_arithmetic.tex": "cd91cccbbc7b0c4672ec5acc6abfb9c26f77f5639ef2630ebc1e54d3a473799f",
+      "research_report/sections/classical_connections.tex": "c84c4105b58c9d0ecdde9db13237ab0e907ff890bf76f00561d03c68857bd950",
+      "research_report/sections/complex_extensions.tex": "af473b19425b8a16c551654c0771adcd07f18a8eb2289cd7363a04f8e792f68b",
+      "research_report/sections/limits_next_steps.tex": "6d33fe2e5882bc466d6503b5a3ee798a43dcc4d971f3af4c4f6793207b343385",
+      "research_report/sections/paper173_compression_target.tex": "fc31e45c4462d674e1b91fbe1187c530e0c2084adc6e2677f72aaed00329dc56",
+      "research_report/sections/subsequent_plan.tex": "fbd73aeac2ae49ddceb4d9003a4b3fc57a6e38aa302559b0f69533a85158a13f",
+      "research_report/sections/source_selection_next.tex": "ad48e436f874f342f3bde3eea364c502c408857de7e3497ea21b31c39b70bcdd",
+      "research_report/sections/critical_reassessment.tex": "28a789ca8fb63ec89f15de3131fad7eb98140dc0b48c0bf57c53275239deeb09",
+      "research_report/sections/families_parsers.tex": "14686d15f6e0e67c2f8e4dc8e6d2d3810c5f63f4b3f495a99199086ef536b5e5",
+      "research_report/sections/density.tex": "57752a35cb8b5a1d9b7c02785114ee57088e43f8bbd7271107735b99646efeef",
+      "research_report/sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
+      "research_report/sections/call_ranks.tex": "4d5c4e783ee261406a6742bc215695437991b9b8d806a7001a9a384fbcc6e03b",
+      "research_report/sections/ordinal_calibration.tex": "97fe4102d69d50a2ca020338a442f4f89f174c6c0983ccbd1a762c03a18ec85a",
+      "research_report/sections/rewriting_barriers.tex": "6860cbefaf1f9b51c6d9c683443d4fb5f804bf502d38a2904f2d89736999d4db",
+      "research_report/sections/rational_rank_obstruction.tex": "c02ecfbc90fd892e9fc8743b9634fe2d3806d01c6a992f1737cd19cd99d201f0",
+      "research_report/sections/search_evidence.tex": "4ec13979b785a050ffaa0f0b032f5c93e36ecd9fac95a7ff80840065aa1bd747",
+      "research_report/sections/evidence.tex": "c32f945f4f8aee719561922bfee27560e12bc9072c5e7927ff863ae44a9eb937",
+      "research_report/sections/arithmetic_supplement.tex": "ed27fdd66cda40194bec18c606347c37748a3ce108371b10a3aee32bcf7e566b",
+      "research_report/sections/approximation_audit.tex": "8582ff468f412428fc5ba49d1074af12d438e6a7835ead320c7654a4c448a602",
+      "research_report/sections/paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
+      "research_report/sections/paper173_proof.tex": "ec2c6a5ff6f55413e8ba583503db53822f2e19318226fc51e9df626d80f960a6",
+      "research_report/sections/paper173_geometry.tex": "0075bb36886138657c7eb60abc912f5da47d6ffa756583dcd3ef75e10dc6c194",
+      "research_report/sections/paper173_algebra.tex": "2bc55d76d529b7dd9497767f8d59a5e83a91fce9722c1236f02075443492a56d",
+      "research_report/sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928",
+      "research_report/sections/tao_uniform_renewal.tex": "0e5edbb89bb524800771ec5d6c648cae4fb8440195c995f176ef33e385447020",
+      "research_report/sections/source_arithmetic_appendix.tex": "f67919d6be048a18736b6df12ac0ba3598e347826ddac13c8156a859518c3d37",
+      "research_report/sections/real_offsets_moments.tex": "3f1883744b6cdff3b587b1eaf79edba3f929796c2a463a250f0ce5cb24f5e1c9",
+      "research_report/sections/real_offsets_profile.tex": "d4e05fc70374534961158abfe844538d9189159b3a3273b87b3f6c48591dbf06",
+      "research_report/sections/source_equidistribution_proof.tex": "30a79ba2de7b968f4a8faca4f27fa43bbbcb228985bcf8dce6f2535bce7a7769",
+      "research_report/sections/source_interval_windows.tex": "3c82682c7dab80864152cb63948017aa23229f483028b18d8a7b99bb0b6912f3",
+      "research_report/sections/source_gap_appendix.tex": "88f0e8ae712e5ad3dd368a527f917b920c1b551c302ba6e129e520eade60f642",
+      "research_report/sections/real_exact_mean.tex": "cdf8a554338ad630b586f302153cfe5b56d993fcbbba002f15a4c35319971b62",
+      "research_report/sections/real_lower_tails.tex": "9d4486399a8bc76e1103a85cc09ae48137b9659aba15d39eb15246aef0b444c8",
+      "research_report/sections/real_support_carries.tex": "3cbcb52b13b4f43acde92b7b43d41098c1b1bd5a8bbd1fcdd91c9bab799ff727",
+      "research_report/sections/deep_conductors.tex": "a2627a4099f792a3cdce486e254ea602d201d4b9b717585d2c00f55d8ffc2eba",
+      "research_report/sections/orbit_sparsity_appendix.tex": "6663db85206f85d6f712024d1ea8aa3d4f4d8f67aafc754b0ee42058576e8fe4",
+      "research_report/sections/orbit_sparsity_proof.tex": "36a67c5bdd1c78cd8907b59442ae37504d52152fb30e7d3c973d93f93373ce0a",
+      "research_report/sections/carry_precision_appendix.tex": "8c1e1cb417649ec14682b55f5088ffc0fc02076cfe4895b21c322ecd482b332a",
+      "research_report/sections/carry_lifting_appendix.tex": "f2a7537a5bc2ad22f3ad05d73d0ed13f6fc5d493452023044d86d7d5ee0315e3",
+      "research_report/sections/pade_specialization_appendix.tex": "34630c5d28ddfe7afe70a08fca1e7344c055c947fbad3e977d514c6e5d41de33",
+      "research_report/sections/pade_specialization.tex": "3382ed1addd2f8c7cb585242a9c98f1df623cd6c3265aa5c6fd176f15314aa52",
+      "research_report/sections/residual_extrema_appendix.tex": "f2166690bfe5e9a40c4867e11c058d1d9e3859230b30a25d9805e7c57f9a3d7f",
+      "research_report/sections/residual_parameter_appendix.tex": "de387978e4f57a70e57d7f565253efd96213a41caf20d5b4f5ba06874d56a9d0",
+      "research_report/sections/residual_slack_appendix.tex": "b5a6d4822c71ade29c9363e8080ca269cf05ee74bb78142a9ec568d8e9e67ce6",
+      "research_report/sections/separated_block_moduli.tex": "8a4792dc272079fb3eca556fe554a186d23155dea5d4c13e4d491e23ed6d45c5",
+      "research_report/references.bib": "46c09ea5bf7dba6905271a4a6f6b6f408124d11b8b3880341e1171a171b8dfd2"
+    },
+    "logs": {
+      "source-occupation-build.log": "aab322fa96b45ce9ab871ac9b095e9e03eefe2a5028d60d1c85c5bb785bb224c",
+      "main.log": "b62ecde630a17e935ec739682fcb099bea2198454592ac2eea45f1ab03218218",
+      "main.blg": "f7f776f61e365e48ef4e36e855330a84656940380f2bed652c3c9060f7936d1a",
+      "main.aux": "c74a6d1f057c726e80c2d3469e7b95b1ed35cb411260713780417f43dbe66652"
+    },
+    "section_and_theorem_locations": {
+      "occnew:section": {
+        "number": "5",
+        "page": 51
+      },
+      "occnew:contract": {
+        "number": "5.1",
+        "page": 52
+      },
+      "earlynew:section": {
+        "number": "5.2",
+        "page": 52
+      },
+      "earlynew:imported-yu": {
+        "number": "5.1",
+        "page": 52
+      },
+      "earlynew:time-recursion": {
+        "number": "5.1",
+        "page": 53
+      },
+      "earlynew:recursion": {
+        "number": "5.2",
+        "page": 53
+      },
+      "earlynew:integer-envelope": {
+        "number": "5.3",
+        "page": 53
+      },
+      "earlynew:window-definition": {
+        "number": "5.4",
+        "page": 53
+      },
+      "earlynew:window": {
+        "number": "5.2",
+        "page": 53
+      },
+      "earlynew:shallow-free": {
+        "number": "5.5",
+        "page": 53
+      },
+      "earlynew:integer-window": {
+        "number": "5.3",
+        "page": 53
+      },
+      "earlynew:integer-window-formula": {
+        "number": "5.6",
+        "page": 53
+      },
+      "earlynew:window-scale": {
+        "number": "5.7",
+        "page": 54
+      },
+      "earlynew:immediate-exclusion": {
+        "number": "5.4",
+        "page": 54
+      },
+      "earlynew:late-limit": {
+        "number": "5.3",
+        "page": 54
+      },
+      "rampnew:section": {
+        "number": "5.4",
+        "page": 55
+      },
+      "rampnew:ramp": {
+        "number": "5.5",
+        "page": 55
+      },
+      "rampnew:profile": {
+        "number": "5.8",
+        "page": 55
+      },
+      "rampnew:band": {
+        "number": "5.6",
+        "page": 55
+      },
+      "rampnew:band-window": {
+        "number": "5.9",
+        "page": 55
+      },
+      "rampnew:score": {
+        "number": "5.7",
+        "page": 56
+      },
+      "rampnew:erase": {
+        "number": "5.10",
+        "page": 56
+      },
+      "rampnew:uniform": {
+        "number": "5.8",
+        "page": 56
+      },
+      "rampnew:all-runs": {
+        "number": "5.9",
+        "page": 57
+      },
+      "carrynew:cofactor-section": {
+        "number": "5.5",
+        "page": 57
+      },
+      "carrynew:identity": {
+        "number": "5.10",
+        "page": 58
+      },
+      "carrynew:cofactor": {
+        "number": "5.11",
+        "page": 58
+      },
+      "carrynew:oddness": {
+        "number": "5.12",
+        "page": 58
+      },
+      "carrynew:telescoping": {
+        "number": "5.13",
+        "page": 58
+      },
+      "carrynew:weighted-identity": {
+        "number": "5.14",
+        "page": 58
+      },
+      "carrynew:growth": {
+        "number": "5.11",
+        "page": 58
+      },
+      "carrynew:growth-bound": {
+        "number": "5.15",
+        "page": 58
+      },
+      "carrynew:potential-target": {
+        "number": "5.16",
+        "page": 58
+      },
+      "carrynew:obstruction-section": {
+        "number": "5.6",
+        "page": 59
+      },
+      "carrynew:compact-entry": {
+        "number": "5.12",
+        "page": 59
+      },
+      "carrynew:linear-tail": {
+        "number": "5.17",
+        "page": 59
+      },
+      "carrynew:potential-obstruction": {
+        "number": "5.13",
+        "page": 59
+      },
+      "carrynew:precision-section": {
+        "number": "5.7",
+        "page": 60
+      },
+      "carrynew:precision": {
+        "number": "5.14",
+        "page": 60
+      },
+      "carrynew:long-windows": {
+        "number": "5.15",
+        "page": 60
+      },
+      "ranknew:rank-section": {
+        "number": "5.8",
+        "page": 61
+      },
+      "ranknew:intrinsic": {
+        "number": "5.16",
+        "page": 61
+      },
+      "ranknew:rank-bound": {
+        "number": "5.18",
+        "page": 61
+      },
+      "ranknew:cosets-section": {
+        "number": "5.9",
+        "page": 61
+      },
+      "ranknew:coset-budget": {
+        "number": "5.19",
+        "page": 61
+      },
+      "ranknew:coset-escape": {
+        "number": "5.17",
+        "page": 61
+      },
+      "ranknew:finite-escape": {
+        "number": "5.20",
+        "page": 61
+      },
+      "ranknew:selected-fraction": {
+        "number": "5.18",
+        "page": 62
+      },
+      "ranknew:growth-budget": {
+        "number": "5.21",
+        "page": 62
+      },
+      "ranknew:escape-fraction": {
+        "number": "5.22",
+        "page": 62
+      },
+      "ranknew:finite-contradiction": {
+        "number": "5.19",
+        "page": 62
+      },
+      "ranknew:effective-threshold": {
+        "number": "5.23",
+        "page": 62
+      },
+      "ranknew:zero-cosets": {
+        "number": "5.20",
+        "page": 63
+      },
+      "occnew:next": {
+        "number": "5.10",
+        "page": 63
+      },
+      "intro:section": {
+        "number": "1",
+        "page": 9
+      },
+      "intro:source-occupation": {
+        "number": "1.1",
+        "page": 9
+      },
+      "survnew:section": {
+        "number": "4",
+        "page": 39
+      },
+      "reassess:section": {
+        "number": "39",
+        "page": 258
+      },
+      "reassess:contract": {
+        "number": "39.6",
+        "page": 263
+      },
+      "evid:source-occupation-edition": {
+        "number": "G.2",
+        "page": 299
+      }
+    },
+    "frozen_fragment_copies": {
+      "research_report/sections/source_occupation_arithmetic.tex": {
+        "frozen_source": "research_directions/source-occupation-2026-12-08/source/report_fragment.tex",
+        "sha256": "8b9a4617022d9ed7f8f80dd8857c27c23a67c62c809c4e52d1f43515c905db43"
+      },
+      "research_report/sections/source_occupation_ramps.tex": {
+        "frozen_source": "research_directions/source-occupation-2026-12-08/cover/report_fragment.tex",
+        "sha256": "b24de41d21dc2101f9dc2829a0352290812aa06a3f269f9e89db6d19d350cf36"
+      },
+      "research_report/sections/source_occupation_carry.tex": {
+        "frozen_source": "research_directions/source-occupation-2026-12-08/occupation/report_fragment.tex",
+        "sha256": "f99a607b3caf1287be5b67be377b448822acbbea8ecca62b1726c4168fe9c455"
+      },
+      "research_report/sections/source_occupation_rank.tex": {
+        "frozen_source": "research_directions/source-occupation-2026-12-08/arithmetic/report_fragment.tex",
+        "sha256": "6c59efd57ef7896acebad5b34f036a9d8165052300b74cf7ccbaca03332d6f91"
+      }
+    }
+  },
+  "references": {
+    "compiled_tex_files": 110,
+    "labels": 1174,
+    "references": 1231,
+    "duplicate_labels": [],
+    "unresolved_references": [],
+    "bibliography_entries": 64,
+    "cited_bibliography_entries": 64,
+    "uncited_keys": [],
+    "active_markdown_local_links": {
+      "AGENTS.md": 1,
+      "README.md": 19,
+      "CONTINUATION.md": 18,
+      "historical/README.md": 24,
+      "research_report/README.md": 24,
+      "research_report/REVIEW.md": 2,
+      "research_report/dependency_review.md": 2,
+      "research_directions/source-occupation-2026-12-08/REVIEW.md": 2,
+      "research_directions/source-occupation-2026-12-08/PROVENANCE.md": 0,
+      "research_directions/source-occupation-2026-12-08/README.md": 9,
+      "research_directions/source-occupation-2026-12-08/occupation/CHAT_PROVENANCE.md": 0,
+      "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": 2,
+      "research_directions/source-occupation-2026-12-08/occupation/COVER_REVIEW.md": 0,
+      "research_directions/source-occupation-2026-12-08/occupation/CARRY_TELESCOPING_AND_OBSTRUCTIONS.md": 3,
+      "research_directions/source-occupation-2026-12-08/source/SOURCE_TIME_AND_SHALLOW_ENTRY.md": 3,
+      "research_directions/source-occupation-2026-12-08/source/SOURCE_PRECISION_REVIEW.md": 0,
+      "research_directions/source-occupation-2026-12-08/source/MULTIPLICATIVE_COVERAGE_REVIEW.md": 0,
+      "research_directions/source-occupation-2026-12-08/source/CHAT_PROVENANCE.md": 0,
+      "research_directions/source-occupation-2026-12-08/cover/SOURCE_ENTRY_REVIEW.md": 0,
+      "research_directions/source-occupation-2026-12-08/cover/PROVENANCE_AND_TARGETS.md": 3,
+      "research_directions/source-occupation-2026-12-08/cover/DELAYED_BOUNDED_RAMP.md": 3,
+      "research_directions/source-occupation-2026-12-08/arithmetic/MULTIPLICATIVE_COVERAGE.md": 3
+    },
+    "compiled_source_url_count": 312,
+    "every_source_url_found_in_pdf": true,
+    "source_url_relocations": {
+      "CHECKPOINT_CYCLE12.md": "historical/CHECKPOINT_CYCLE12.md",
+      "COUNTEREXAMPLE_BOUNDS.md": "historical/COUNTEREXAMPLE_BOUNDS.md",
+      "Collatz_Ordinal_Research_Report.md": "historical/Collatz_Ordinal_Research_Report.md",
+      "Collatz_Ordinal_Revised_Plan.md": "historical/Collatz_Ordinal_Revised_Plan.md",
+      "NEXT_CYCLE13_NOTES.md": "historical/NEXT_CYCLE13_NOTES.md"
+    }
+  },
+  "source_integrity": {
+    "command": [
+      "python",
+      "research_report/check_sources.py"
+    ],
+    "stdout": "Research snapshot: dbaa9bfebbc7b42730317f28765969761b43614e\nVerified 796 source hashes, including 312 cited paths.\nVerified 150 preserved archive files; resolved 5 frozen source paths through the exact relocation ledger.\nVerified 188 recorded formal artifact hashes in 11 receipts.\nRecorded audited Lean declarations: 464.\nIntegrity check only; no new Python research-test or Lean replay claim.\n",
+    "source_hashes_verified": 796,
+    "earlier_listed_source_hashes_preserved": 767,
+    "new_source_hashes": 29,
+    "cited_source_paths": 312,
+    "each_compared_with_committed_snapshot": true,
+    "snapshot_check_method": "git cat-file --batch at physical paths from the exact relocation ledger; compare committed, manifest, and local SHA-256.",
+    "formal_artifact_hashes": 188,
+    "formal_receipts": 11,
+    "recorded_lean_declarations": 464,
+    "new_lean_replay": false,
+    "manifest_sha256": "3ba719f583b1e03af80ff9347d67db2ba81420521241b7f408e9bbed18cbfbd4"
+  },
+  "proof_preservation": {
+    "earlier_labels_preserved": 1118,
+    "earlier_statement_blocks_unchanged": 311,
+    "earlier_proof_environments_unchanged": 290,
+    "environment_counts": {
+      "definition": 12,
+      "theorem": 103,
+      "proof": 290,
+      "lemma": 52,
+      "proposition": 96,
+      "corollary": 42,
+      "example": 6
+    },
+    "changed_blocks": [],
+    "all_prior_frozen_research_unchanged": true,
+    "method": "Exact per-file multiset comparison of theorem, lemma, proposition, corollary, definition, example, and proof environments, plus all prior labels."
+  },
+  "new_research_verification": {
+    "component": "research_directions/source-occupation-2026-12-08",
+    "validation_sha256": "5bf6657dcf2c5b24de6c9e5b5c0898b4f15ebb4b4bf49842ad193491cdd50163",
+    "driver": [
+      "python",
+      "research_directions/source-occupation-2026-12-08/validate.py"
+    ],
+    "executed_during_this_task": true,
+    "finite_assertions": {
+      "source": 49006,
+      "cover": 421,
+      "occupation": 170880,
+      "arithmetic": 4433
+    },
+    "total_finite_assertions": 224740,
+    "duplicate_reruns_counted_again": false,
+    "scope": "Targeted finite controls are separate from uniform ordinary proofs and inherited published inputs."
+  },
+  "historical_integrity": {
+    "command": [
+      "python",
+      "tools/check_historical.py",
+      "--output",
+      "research_report/build/source-occupation-archive-integrity.json"
+    ],
+    "receipt_sha256": "f8d444b4b2ba86e6684e0b7865fdbf02149101f2a283180d273ef3caee02c138",
+    "byte_identical_to_existing_integrity_record": true,
+    "archived_files": 150,
+    "archived_bytes": 1058211,
+    "baseline_git_blobs_checked": 150,
+    "primary_receipt_hash_bindings": 1143,
+    "all_available_hash_bindings": 2181,
+    "counts_overlap_not_test_counts": true,
+    "frozen_receipts_overwritten": false,
+    "historical_research_suites_replayed_this_round": false,
+    "lean_rebuilt": false
+  },
+  "proof_review": {
+    "kind": "Internal assistant mathematical, dependency, transcription, and visual reviews; not external peer review or formal verification.",
+    "research_review": "research_directions/source-occupation-2026-12-08/REVIEW.md",
+    "report_review": "research_report/REVIEW.md",
+    "dependency_review": "research_report/dependency_review.md",
+    "new_deep_external_input": false,
+    "inherited_inputs": "Audited Yu consequence; Rhin with inherited original-source access limitation; Beukers--Schlickewei Theorem1.1."
+  },
+  "claim_scope": {
+    "ordinary_uniform_proofs_separate_from_controls": true,
+    "parallel_internal_mathematical_reviews_recorded": true,
+    "external_peer_review_claimed": false,
+    "source_sensitive_growing_shallow_free_window_proved": true,
+    "bounded_ramp_formal_obstruction_proved": true,
+    "normalized_source_carry_identity_proved": true,
+    "conditional_carry_and_occupation_transfer_proved": true,
+    "intrinsic_rank_and_coset_escape_proved": true,
+    "source_carry_upper_bound_proved": false,
+    "uniform_central_band_exclusion_proved": false,
+    "universal_coefficient_crossing_proved": false,
+    "historical_research_suites_replayed": false,
+    "lean_replayed": false,
+    "nonbase_actual_full_trajectory_materialized": false,
+    "duplicate_reruns_counted_again": false
+  },
+  "visual_review": {
+    "all_pages_rendered": false,
+    "renderer": "Poppler pdftoppm, scaled to1400 pixels on the long edge.",
+    "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818",
+    "pages_actually_viewed": [
+      1,
+      2,
+      9,
+      10,
+      28,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      258,
+      259,
+      263,
+      264,
+      299,
+      300
+    ],
+    "page_count_actually_viewed": 24,
+    "all_new_chapter_pages_viewed": true,
+    "records": [
+      {
+        "reviewer": "/root/source_arithmetic",
+        "pages": [
+          51,
+          52,
+          53,
+          54
+        ],
+        "result": "Passed contract, clocks, exact windows, integer count, guard induction, immediate-profile exclusion, and late-time limitation; no rendering issue.",
+        "method": "Direct view_image inspection of every listed final PNG.",
+        "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818"
+      },
+      {
+        "reviewer": "/root/cover_geometry",
+        "pages": [
+          55,
+          56,
+          57
+        ],
+        "result": "Passed bounded ramp, real band, crossing-block score deletion, auxiliary feasibility, and encoded formal parity-run scope; no rendering issue.",
+        "method": "Direct view_image inspection of every listed final PNG.",
+        "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818"
+      },
+      {
+        "reviewer": "/root/survivor_dynamics",
+        "pages": [
+          58,
+          59,
+          60
+        ],
+        "result": "Passed aligned cofactor, strict carry margin, potential class, inverse precision and terminal bit, and long-window proofs; no rendering issue.",
+        "method": "Direct view_image inspection of every listed final PNG.",
+        "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818"
+      },
+      {
+        "reviewer": "/root",
+        "pages": [
+          1,
+          2,
+          9,
+          10,
+          28,
+          61,
+          62,
+          63,
+          258,
+          259,
+          263,
+          264,
+          299,
+          300
+        ],
+        "result": "Passed title/abstract, contents, new introduction, all rank/coset proofs, reassessment, current contract, and evidence. Inherited underfull paragraph on page28 is legible within margins.",
+        "method": "Direct view_image inspection of every listed final PNG.",
+        "pdf_sha256": "2f0c316fa6c2759ae43d71b50dd4a9fb4ac0c2858df93e3c565f4abe89e91818"
+      }
+    ],
+    "final_render_sha256": {
+      "1": "4354f526e6c400640b57a02286e3dd5c6a93c38592b7fe723cd2235857d632ef",
+      "2": "5d5fdc8b08ef0171c6dbe7f70d0554348a441df88aa61c1f549302834fdbaf30",
+      "9": "a110581b549a174303fcd0d109142d53c06fa6e7b1efb7b835c71b0b625560d8",
+      "10": "2f431019d44ee38fbd845e7b45e933c4a92aaacef12dbdd7d5a634db24cfd90a",
+      "28": "fab6f6e09977095c961e0f2a2866d1402ece188a097ffcf815bf4f4975a01ef7",
+      "51": "045a326358288743f70157041406a3bf0c933ed7de6b3bd21092f1edb4438c82",
+      "52": "1c7d66b641852aaba7200692f25d004c6b30e8522ec279a59e6392bcf254326c",
+      "53": "080f145bd1bb31f7a318dafd36bd3add9187335b23cf24c7d2d7809bf3c96a13",
+      "54": "2ee20a35b393c1b6eabc304c6a623b3ae923e54cb656941bd6d1eefb610624d5",
+      "55": "f5bae30a52146826b774b07abb0726f5eb27b793e0606b87fe19618a25e39570",
+      "56": "1525edaa4518643f5dff05d83401b423d5ae9394d7ffb745e094c583d4ce8054",
+      "57": "7cbb9714ce90d02d3beff6a654302e4f4df29895b7778a8c57a45dc3337f581a",
+      "58": "68bf390fbeab755a1df0b4ea129b17143f1093544861316a2b5bcab42b354448",
+      "59": "547f98b289d0b71b95555cc56dfa3c289c11126a421f65aef1cf8726caa099f2",
+      "60": "76c21422524c185c3e11dd6f0ef067f459051f83afc6bb5c5bd4c0473946564c",
+      "61": "08254c9af38d466d61c5b1822113e6803aa8b6d31a763c6dbeec0d8245667905",
+      "62": "de0e1592c699bace4d2c4ad0fe85c9537810eafa36834ede59fd4162edb21c34",
+      "63": "9b8a9f2bc2316e2ad670348b376c0ec161924dbb06b50c627ae99926cb653776",
+      "258": "699b8fb4258b10c80528333da903da22dc217018f75a8b70fbdf49ff3dbe8d70",
+      "259": "017f11df0b79158940852e3b8dbec4928439e7dfb8468979ede0df2f98374f5e",
+      "263": "9d1eb1fc693e333991d28de65b9c7882337c92fa6ad7bd8f2e474382ba79084b",
+      "264": "435d0e9d867119c948bc9cd73edebcf448820cacdf607cfa61af18c0ef7f2a6f",
+      "299": "ea6579be130ba938ba96127ce6c525e7fce05f07661acfc9d2fa0d186686dce0",
+      "300": "6601c7ea4579b2476eb5c5d74e6b3e380922dd5a97548177869098021c9092a3"
+    }
+  },
+  "credential_marker_scan_passed": true,
+  "limitations": [
+    "The complete380-page PDF was not visually reinspected; all new chapter pages and selected surrounding pages were inspected.",
+    "Historical suites and Lean were not replayed. No nonbase full actual trajectory was materialized.",
+    "Build logs, rendered pages, and this one-round audit are local intermediates; the record binds their checks and hashes.",
+    "The source cofactor upper bound or contrary arithmetic coverage estimate remains unproved, as does the unrestricted central-band exclusion."
+  ]
+}

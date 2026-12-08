@@ -1,3 +1,40 @@
+# Dependency review: actual carry upper bounds
+
+Date: 8 December 2026.
+Research snapshot: 6b38fefe879e7e1cb4dbc23ab01ac1c27df682e8.
+Parent main: d0f5c28f4d1c4d38492347faa4603fc5eb983255.
+
+| New conclusion | Inputs and exact scope |
+|---|---|
+| Exponentially small early total carry | Inherited actual-source Yu recursion, its terminal valuation budget, positive intervening valuations, exact carry identity, geometric sum. No later guard is assumed. |
+| Integer window | Exact comparison 3^53>2^84 and bit-length bound on 6*10^16*(r+1); no huge source is evaluated. |
+| Adaptive stopped carry | Positive valuations, exact initial coefficient, a sharp cumulative-budget optimum, and the inherited early source window. A guard at the next budget-crossing state is not asserted. |
+| Exact source decoder | Full source residue including terminal oddness, division with tracked precision, nested modular powering, and the frozen source isometry. Fixed-depth counts do not supply a moving-horizon pointwise bound. |
+| Full-cut transfer | A proved initial carry budget, guards through q, and the inherited rotation upper bound. No actual future total or endpoint is assumed. |
+| Full endpoint upper bound | The full critical central-band hypotheses and exact normalized-state endpoint identity. Its proof also holds formally, and its slope remains insufficient. |
+| Adjacent-cofactor certificate | Positive odd cofactors, strictly increasing cumulative valuations, and inherited Beukers–Schlickewei. Pair-group rank is 2rho+2; K^2 counts ordered coset labels. Two-cofactor source coverage remains unproved. |
+| Cofactor cancellation audit | Exact block recurrence, odd block numerator, guarded increments and an earlier shallow visit. Telescoping does not remove ordinary height. |
+
+The existing deep external inputs retain their earlier status. Reopening
+the primary Yu paper and the Beukers–Schlickewei theorem statement is not
+a new proof or a fresh audit of the full inherited Yu specialization.
+The inherited Rhin source-access limitation remains unchanged.
+
+All 796 prior research bindings and 188 historical formal-artifact hashes
+are preserved. The 25 new component files are pinned to the snapshot.
+The report preserves all 1,174 prior labels, 331 statement blocks, and
+310 proof environments. Its four mathematical fragments are exact copies
+of the frozen sources. Ordinary proofs, exact finite controls, internal
+review, report build, and source integrity are separately recorded.
+
+The next missing implication is a prescribed-source upper bound on the
+later actual carry. The early and adaptive bounds do not control the
+whole cut. The cofactor coverage premise is an alternative sufficient
+condition, not a proved property of the source. Other bands, totals,
+uniform crossing and universal coverage remain separate obligations.
+
+---
+
 # Dependency review: source-carry continuation
 
 Date: 8 December 2026. Research snapshot:

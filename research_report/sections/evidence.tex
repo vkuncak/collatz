@@ -17,7 +17,46 @@ by the recorded formal receipts.  Hash agreement establishes that
 the referenced evidence is unchanged.  It neither substitutes for
 replaying a theorem prover nor establishes the mathematics on its own.
 
-\subsection{This edition: source carry and delayed entry}
+\subsection{This edition: actual carry upper bounds}
+\label{evid:source-upper-edition}
+
+The new component records $274{,}985$ exact finite assertions across
+four targeted suites: $83{,}780$ actual early-carry controls, $840$
+precision and decoder controls, $189{,}901$ adjacent-cofactor controls,
+and $464$ cut-transfer and endpoint controls. They check exact source
+residues, the terminal-odd bit, budget maximization, reciprocal sums,
+integer window constants, actual substitute-source controls, group
+coordinate bookkeeping, layer inequalities, and the full-endpoint
+index shifts. Repeated executions are not counted again. An independent
+decoder review adds $1{,}143$ separately recorded assertions on ordinary
+integer lifts; these are not included in the four-suite total.
+\source{research_directions/source-carry-upper-bound-2026-12-08/validation.json}
+\source{research_directions/source-carry-upper-bound-2026-12-08/REVIEW.md}
+\source{research_directions/source-carry-upper-bound-2026-12-08/arithmetic/PRECISION_REVIEW.md}
+
+The written proofs in Section~\ref{uppernew:section} establish the
+uniform early and stopped-carry estimates, the insufficient full-window
+majorants, and the conditional adjacent-cofactor certificate. The
+uniform $m/60$ estimate and its cofactor coverage premise remain
+unproved. All main contributions have internal review by assistants
+other than their authors. This is not external peer review, a proof of
+the inherited deep inputs, or a new Lean replay.
+
+All $796$ parent source hashes and $188$ historical formal-artifact
+hashes are preserved. The base source is materialized for controls;
+nonbase controls use finite modular residues, not full trajectories
+or a source precision proportional to the enormous horizon. The
+preceding $380$-page edition remains in Git history, and its README,
+manifest, and validation record are archived byte for byte. Earlier
+statement and proof environments and labels are preserved. Build,
+source-link, and rendered-page checks have a separate report record.
+
+The historical cleanup is unchanged: all $150$ archived files,
+$1{,}058{,}211$ bytes, and original receipt bindings are preserved.
+No historical research suite is rerun in this edition. The following
+edition narratives record their own prior executions and proof scopes.
+
+\subsection{The preceding edition: source carry and delayed entry}
 \label{evid:source-occupation-edition}
 
 The new component records $224{,}740$ exact finite assertions across

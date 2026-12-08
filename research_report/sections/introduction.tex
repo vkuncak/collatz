@@ -31,7 +31,40 @@ from proving that the gap outcome never occurs.  Likewise, an exact
 description of the basin of one does not establish that the basin
 contains every positive integer.
 
-\subsection{This continuation: source carry and delayed entry}
+\subsection{This continuation: actual carry upper bounds}
+\label{intro:source-upper}
+
+Section~\ref{uppernew:section} proves upper bounds for the actual
+prescribed source. The total normalized carry over the known growing
+initial window is exponentially small in $L$, with an additional decay
+factor in the number of certified steps. A completely integer bound
+certifies $259{,}555{,}656{,}054{,}285$ further odd steps at the first
+nonbase parameter, without constructing the source. A second theorem
+extends a small carry budget to the adaptive prefix before its
+cumulative valuation first exceeds the initial barrier. All guards
+before that stop follow from the proof.
+
+These are initial-window estimates. The full exposed interval still
+requires a stronger bound on the later carry. Propagating the initial
+result using the remaining guards gives a leading upper coefficient
+$0.181705m$. Imposing the full central-band endpoint reduces the
+coefficient to $0.16151555\ldots m$. Both exceed the sufficient
+target $m/60$, whereas every feasible loss failure requires a leading
+lower coefficient $0.01927944\ldots m$. The report states the constants,
+index shifts, and distinct hypotheses of these comparisons explicitly.
+
+An exact source-residue decoder provides finite certificates for a
+longer actual prefix, retaining terminal oddness. A separate arithmetic
+criterion applies the unit-equation theorem directly to pairs of
+adjacent cofactors. A sufficient amount of two-cofactor coverage within
+its rank and coset budget would imply the desired full-cut upper bound.
+That coverage remains an unproved premise; the source's short formula
+does not imply it. The new results establish actual early upper bounds
+and precise conditional extensions, not the unrestricted central-band
+contradiction.
+\source{research_directions/source-carry-upper-bound-2026-12-08/README.md}
+
+\subsection{The preceding continuation: source carry and delayed entry}
 \label{intro:source-occupation}
 
 Section~\ref{occnew:section} pursues the source implication left open

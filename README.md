@@ -1,57 +1,48 @@
-# Collatz research: source carry and the remaining contradiction
+# Collatz research
 
-Start with the [integrated research report](research_report/README.md)
-([PDF](research_report/collatz_ordinal_report.pdf)) and the
-[current continuation checkpoint](CONTINUATION.md).
-The research remains incomplete: **uniform original-target coefficient
-crossing and universal Collatz termination are unproved**.
+This repository studies finite reduction certificates, actual source
+arithmetic, and routes toward universal Collatz coverage. The current
+work proves upper bounds for the prescribed source's early carry;
+the sufficient upper bound over the whole exposed interval remains open.
 
-## Current results
+## Current research: actual carry upper bounds
 
-The newest [research component](research_directions/source-occupation-2026-12-08/README.md)
-pursues source arithmetic, interval covers, and occupation in parallel.
-The exact source progression, original target, certified prefix, horizon,
-critical total, central band, and every guard are retained.
+The [394-page report](research_report/collatz_ordinal_report.pdf) integrates
+the new proofs in **Section 6, pp. 65–75**. Start with
+[CONTINUATION.md](CONTINUATION.md) for the exact source, original target,
+horizon, guards, and next proof obligation.
 
-- **Actual initial restriction.** A source-sensitive theorem gives a growing
-  initial window with no shallow visits, of size `Theta(r/log r)`. An integer
-  certificate at the first nonbase parameter gives 243,437,817,695,702 additional
-  odd steps after the certified prefix. This is still `o(m)` at the full horizon.
-- **Delayed formal obstruction.** Any feasible prefix of up to `floor(L/6)`
-  additional positions can be preserved by a formal continuation with all
-  later valuations in `{1,2,3}`, a real central-band endpoint, and failure of
-  the optimal published cap score. Its complete source congruence is not
-  asserted. The direct-after-prefix version also satisfies all individual
-  run inequalities as constraints on its encoded formal parity word.
-- **Exact carry target.** The normalized source carry satisfies
-  `e_(i+1)-e_i=1/(3 Gamma_i)`. Loss failure forces
-  `e_(q+1)-e_(p+1)>(34703m-12194703)/1800000`. The unproved upper bound
-  `e_(q+1)-e_(p+1)<=m/60` would exclude the band for `m>=2593`.
-  A precise formal countercontrol rules out some sublinear carry potentials.
-- **More flexible arithmetic coverage.** Intrinsic multiplicative rank
-  replaces prime-support size, and the escape theorem permits arbitrary
-  cosets. Covering more than seven eighths of selected `y_i+1` within the
-  stated rank/coset budget would give another contradiction. No such source
-  coverage theorem is supplied.
+- **Actual cumulative upper bound.** The entire known initial window
+  has exponentially small normalized carry in L. An integer certificate
+  gives 259,555,656,054,285 further odd steps at the first nonbase
+  parameter. Its length is still Theta(r/log r)=o(m).
+- **Adaptive stopped bound.** Carry remains small until the cumulative
+  valuation first exceeds the initial barrier. All earlier guards follow.
+  Exact modular source precision determines this prefix and its carry,
+  retaining the terminal-oddness bit.
+- **The full-window gap.** Propagating the initial bound gives leading
+  coefficient 0.181705m. The full central-band endpoint gives
+  0.16151555...m. Neither reaches the sufficient target m/60.
+- **Conditional arithmetic certificate.** An injective adjacent-cofactor
+  unit equation gives a full-cut upper bound under explicit group/coset
+  coverage. The required source coverage is not proved.
 
-The most relevant next estimate must use the **joint growing source
-congruence** to control cumulative carry or occupation. Individual run bounds,
-a small initial cofactor, and a short formula for the source do not supply it.
-The unrestricted critical central band, other bands and totals, uniform
-crossing, and universal coverage remain open.
+The original target remains N=2^L-1. A full critical central-band survivor
+would require carry greater than (34703m-12194703)/1800000.
+Proving an upper bound m/60 would contradict this for m>=2593.
+The new early estimates and conditional certificate do not establish
+that uniform upper bound or an unrestricted central-band exclusion.
+Other bands, lower totals, coefficient crossing, and universal coverage
+remain separate obligations.
 
 | Read | Purpose |
-| --- | --- |
-| [Report and reading guide](research_report/README.md) | Integrated proofs, background, and current proof priorities |
-| [Continuation checkpoint](CONTINUATION.md) | Exact contract, established results, remaining estimate, and next task |
-| [Source-carry continuation](research_directions/source-occupation-2026-12-08/README.md) | Growing actual restriction, delayed formal ramps, carry target, and rank/coset escape |
-| [Actual survivor constraints](research_directions/source-cover-continuation-2026-12-08/README.md) | Exact cover algorithms, actual order and distinctness, prime support, and simultaneous escape |
-| [Interrupted envelopes](research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md) | All-completion endpoint exclusions and explicit restart costs |
-| [Historical archive](historical/README.md) | Earlier reports, cycle drivers and receipts, overview, and isolated replay instructions |
-
-The report's opening technical part retains the earlier endpoint exclusions
-and adds the source-carry proofs in Section 5. A complete central-band exclusion
-would still need the broader descent and universal-coverage transfer.
+|---|---|
+| [Report and reading guide](research_report/README.md) | Integrated proofs, exact compiled locations, and current limitations |
+| [Continuation checkpoint](CONTINUATION.md) | Fixed contract and the remaining later-carry problem |
+| [Actual carry upper bounds](research_directions/source-carry-upper-bound-2026-12-08/README.md) | Early and adaptive upper bounds, finite precision, full-window gap, and cofactor certificate |
+| [Source carry and delayed entry](research_directions/source-occupation-2026-12-08/README.md) | Preserved formal controls, carry target, source precision, rank and shifted-state coverage |
+| [Actual survivor constraints](research_directions/source-cover-continuation-2026-12-08/README.md) | Exact covers, actual order/distinctness, prime support and escape |
+| [Historical archive](historical/README.md) | Earlier reports, verification cycles, overview, and isolated replay instructions |
 
 ## Repository layout
 
@@ -76,12 +67,12 @@ Use Python 3.10 or newer. The research and integrity drivers below use the
 standard library:
 
 ```sh
-python research_directions/source-occupation-2026-12-08/validate.py
+python research_directions/source-carry-upper-bound-2026-12-08/validate.py
 python research_report/check_sources.py
 python tools/check_historical.py
 ```
 
-The new mathematical component records **224,740 finite exact assertions**,
+The new mathematical component records **274,985 finite exact assertions**,
 with separate written uniform proofs and independent internal assistant
 reviews. The report checker verifies its frozen source dependencies and
 historical formal-artifact hashes; it does not run Lean. The archive checker

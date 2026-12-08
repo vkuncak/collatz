@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "date": "2026-12-08",
+  "assertions": 464,
+  "categories": {
+    "exact_upper_edge_and_shift": 136,
+    "strict_endpoint_majorant": 136,
+    "formal_positive_valuations": 4,
+    "formal_barriers": 4,
+    "exact_cut_indexing": 4,
+    "formal_real_central_band": 4,
+    "full_band_cut_upper": 4,
+    "full_band_rational_upper": 4,
+    "prefix_tail_termwise_upper": 20,
+    "prefix_tail_rotation_control": 20,
+    "independent_real_affine_endpoint": 4,
+    "rational_constants": 3,
+    "remaining_slope_gap": 1,
+    "strict_threshold": 2,
+    "noncontradiction_margin": 2,
+    "window_fits_cut_control": 116
+  },
+  "sha256": {
+    "research_directions/source-carry-upper-bound-2026-12-08/TRANSFER_AND_GAP.md": "238534a3eaf410c5284ef45045ff339721cd539d88f826a385a14bab1a740bda",
+    "research_directions/source-carry-upper-bound-2026-12-08/verify_transfer.py": "dc44ae3ff48e35a5afda54483ae92bfe0c843a953c9a13496ef95b3024c04995",
+    "research_directions/source-carry-upper-bound-2026-12-08/transfer_report_fragment.tex": "e10fd7f8b6d9b66abb8afdf1b52fa6a4f5bb3a2b4c0127eb43b65ca034bb65b4",
+    "research_directions/source-occupation-2026-12-08/occupation/CARRY_TELESCOPING_AND_OBSTRUCTIONS.md": "5566d86ae5ecb6670b0b4791df84f8dcebbcfc783376a36645325209e7d6c564",
+    "research_directions/switch-defect-continuation-2026-12-08/INTERRUPTED_ENVELOPES.md": "e3da09282393b5f37f0ff52e9085999d096b5e7e60de6eeef12d2d7abbcfac5f"
+  },
+  "scope": {
+    "exact_rational_algebra_and_indexing_controls": true,
+    "formal_real_central_band_controls": true,
+    "formal_controls_claimed_actual": false,
+    "imported_rotation_theorem_reproved": false,
+    "nonbase_actual_full_trajectory_materialized": false,
+    "uniform_target_m_over_60_proved": false
+  }
+}

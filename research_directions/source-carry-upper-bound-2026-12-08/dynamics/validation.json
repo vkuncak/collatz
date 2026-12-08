@@ -1,0 +1,724 @@
+{
+  "assertions": 83780,
+  "baseline": "d0f5c28f4d1c4d38492347faa4603fc5eb983255",
+  "categories": {
+    "actual_base_empty_window": 2,
+    "actual_base_prefix": 17,
+    "actual_mechanical_distinctness": 94,
+    "actual_mechanical_target_guards": 4527,
+    "actual_mechanical_valuations": 1733,
+    "actual_normalized_carry_replay": 1827,
+    "actual_small_initial_carry_coefficients": 1827,
+    "attained_budget_maximum": 182,
+    "exact_exponential_upper_bounds": 432,
+    "exact_slack_margin": 756,
+    "exhaustive_positive_budget": 16369,
+    "exponential_bound_exponents": 2042,
+    "first_nonbase_integer_certificate": 3,
+    "generic_local_target_failure": 188,
+    "integer_power_inputs": 4,
+    "integer_window_certificates": 3063,
+    "mechanical_source_cylinders": 188,
+    "positive_budget_improvement": 432,
+    "reciprocal_moment_identity": 648,
+    "source_window_budget_specialization": 216,
+    "strict_integer_envelope": 24190,
+    "symbolic_slack_margin": 12095,
+    "terminal_budget_positivity": 12095,
+    "termwise_budget_profile": 756,
+    "zero_initial_normalized_carry": 94
+  },
+  "details": {
+    "actual_generic_controls": [
+      {
+        "L": 12,
+        "carry_numerator_bits": 17,
+        "distinct_states": 4,
+        "h": 3,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 13,
+        "carry_numerator_bits": 18,
+        "distinct_states": 4,
+        "h": 3,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 14,
+        "carry_numerator_bits": 19,
+        "distinct_states": 4,
+        "h": 3,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 15,
+        "carry_numerator_bits": 20,
+        "distinct_states": 4,
+        "h": 3,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 16,
+        "carry_numerator_bits": 23,
+        "distinct_states": 5,
+        "h": 4,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 17,
+        "carry_numerator_bits": 22,
+        "distinct_states": 5,
+        "h": 4,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 18,
+        "carry_numerator_bits": 25,
+        "distinct_states": 5,
+        "h": 4,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 19,
+        "carry_numerator_bits": 26,
+        "distinct_states": 5,
+        "h": 4,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 20,
+        "carry_numerator_bits": 29,
+        "distinct_states": 6,
+        "h": 5,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 21,
+        "carry_numerator_bits": 26,
+        "distinct_states": 6,
+        "h": 5,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 22,
+        "carry_numerator_bits": 31,
+        "distinct_states": 6,
+        "h": 5,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 23,
+        "carry_numerator_bits": 27,
+        "distinct_states": 6,
+        "h": 5,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 24,
+        "carry_numerator_bits": 32,
+        "distinct_states": 7,
+        "h": 6,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 25,
+        "carry_numerator_bits": 36,
+        "distinct_states": 7,
+        "h": 6,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 26,
+        "carry_numerator_bits": 37,
+        "distinct_states": 7,
+        "h": 6,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 27,
+        "carry_numerator_bits": 33,
+        "distinct_states": 7,
+        "h": 6,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 28,
+        "carry_numerator_bits": 40,
+        "distinct_states": 8,
+        "h": 7,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 29,
+        "carry_numerator_bits": 41,
+        "distinct_states": 8,
+        "h": 7,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 30,
+        "carry_numerator_bits": 42,
+        "distinct_states": 8,
+        "h": 7,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 31,
+        "carry_numerator_bits": 43,
+        "distinct_states": 8,
+        "h": 7,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 32,
+        "carry_numerator_bits": 46,
+        "distinct_states": 9,
+        "h": 8,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 33,
+        "carry_numerator_bits": 47,
+        "distinct_states": 9,
+        "h": 8,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 34,
+        "carry_numerator_bits": 48,
+        "distinct_states": 9,
+        "h": 8,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 35,
+        "carry_numerator_bits": 49,
+        "distinct_states": 9,
+        "h": 8,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 36,
+        "carry_numerator_bits": 52,
+        "distinct_states": 10,
+        "h": 9,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 37,
+        "carry_numerator_bits": 53,
+        "distinct_states": 10,
+        "h": 9,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 38,
+        "carry_numerator_bits": 54,
+        "distinct_states": 10,
+        "h": 9,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 39,
+        "carry_numerator_bits": 55,
+        "distinct_states": 10,
+        "h": 9,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 40,
+        "carry_numerator_bits": 58,
+        "distinct_states": 11,
+        "h": 10,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 41,
+        "carry_numerator_bits": 59,
+        "distinct_states": 11,
+        "h": 10,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 42,
+        "carry_numerator_bits": 57,
+        "distinct_states": 11,
+        "h": 10,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 43,
+        "carry_numerator_bits": 61,
+        "distinct_states": 11,
+        "h": 10,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 44,
+        "carry_numerator_bits": 63,
+        "distinct_states": 12,
+        "h": 11,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 45,
+        "carry_numerator_bits": 64,
+        "distinct_states": 12,
+        "h": 11,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 46,
+        "carry_numerator_bits": 65,
+        "distinct_states": 12,
+        "h": 11,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 47,
+        "carry_numerator_bits": 66,
+        "distinct_states": 12,
+        "h": 11,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 48,
+        "carry_numerator_bits": 66,
+        "distinct_states": 13,
+        "h": 12,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 49,
+        "carry_numerator_bits": 65,
+        "distinct_states": 13,
+        "h": 12,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 50,
+        "carry_numerator_bits": 71,
+        "distinct_states": 13,
+        "h": 12,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 51,
+        "carry_numerator_bits": 69,
+        "distinct_states": 13,
+        "h": 12,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 52,
+        "carry_numerator_bits": 75,
+        "distinct_states": 14,
+        "h": 13,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 53,
+        "carry_numerator_bits": 76,
+        "distinct_states": 14,
+        "h": 13,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 54,
+        "carry_numerator_bits": 77,
+        "distinct_states": 14,
+        "h": 13,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 55,
+        "carry_numerator_bits": 78,
+        "distinct_states": 14,
+        "h": 13,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 56,
+        "carry_numerator_bits": 80,
+        "distinct_states": 15,
+        "h": 14,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 57,
+        "carry_numerator_bits": 81,
+        "distinct_states": 15,
+        "h": 14,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 58,
+        "carry_numerator_bits": 82,
+        "distinct_states": 15,
+        "h": 14,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 59,
+        "carry_numerator_bits": 83,
+        "distinct_states": 15,
+        "h": 14,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 60,
+        "carry_numerator_bits": 86,
+        "distinct_states": 16,
+        "h": 15,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 61,
+        "carry_numerator_bits": 87,
+        "distinct_states": 16,
+        "h": 15,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 62,
+        "carry_numerator_bits": 88,
+        "distinct_states": 16,
+        "h": 15,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 63,
+        "carry_numerator_bits": 87,
+        "distinct_states": 16,
+        "h": 15,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 64,
+        "carry_numerator_bits": 92,
+        "distinct_states": 17,
+        "h": 16,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 65,
+        "carry_numerator_bits": 93,
+        "distinct_states": 17,
+        "h": 16,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 66,
+        "carry_numerator_bits": 94,
+        "distinct_states": 17,
+        "h": 16,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 67,
+        "carry_numerator_bits": 95,
+        "distinct_states": 17,
+        "h": 16,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 68,
+        "carry_numerator_bits": 98,
+        "distinct_states": 18,
+        "h": 17,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 69,
+        "carry_numerator_bits": 99,
+        "distinct_states": 18,
+        "h": 17,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 70,
+        "carry_numerator_bits": 100,
+        "distinct_states": 18,
+        "h": 17,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 71,
+        "carry_numerator_bits": 101,
+        "distinct_states": 18,
+        "h": 17,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 72,
+        "carry_numerator_bits": 103,
+        "distinct_states": 19,
+        "h": 18,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 73,
+        "carry_numerator_bits": 104,
+        "distinct_states": 19,
+        "h": 18,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 74,
+        "carry_numerator_bits": 97,
+        "distinct_states": 19,
+        "h": 18,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 75,
+        "carry_numerator_bits": 106,
+        "distinct_states": 19,
+        "h": 18,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 76,
+        "carry_numerator_bits": 109,
+        "distinct_states": 20,
+        "h": 19,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 77,
+        "carry_numerator_bits": 110,
+        "distinct_states": 20,
+        "h": 19,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 78,
+        "carry_numerator_bits": 111,
+        "distinct_states": 20,
+        "h": 19,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 79,
+        "carry_numerator_bits": 112,
+        "distinct_states": 20,
+        "h": 19,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 80,
+        "carry_numerator_bits": 115,
+        "distinct_states": 21,
+        "h": 20,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 81,
+        "carry_numerator_bits": 110,
+        "distinct_states": 21,
+        "h": 20,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 82,
+        "carry_numerator_bits": 117,
+        "distinct_states": 21,
+        "h": 20,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 83,
+        "carry_numerator_bits": 118,
+        "distinct_states": 21,
+        "h": 20,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 84,
+        "carry_numerator_bits": 120,
+        "distinct_states": 22,
+        "h": 21,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 85,
+        "carry_numerator_bits": 121,
+        "distinct_states": 22,
+        "h": 21,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 86,
+        "carry_numerator_bits": 122,
+        "distinct_states": 22,
+        "h": 21,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 87,
+        "carry_numerator_bits": 123,
+        "distinct_states": 22,
+        "h": 21,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 88,
+        "carry_numerator_bits": 126,
+        "distinct_states": 23,
+        "h": 22,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 89,
+        "carry_numerator_bits": 127,
+        "distinct_states": 23,
+        "h": 22,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 90,
+        "carry_numerator_bits": 128,
+        "distinct_states": 23,
+        "h": 22,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 91,
+        "carry_numerator_bits": 129,
+        "distinct_states": 23,
+        "h": 22,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 92,
+        "carry_numerator_bits": 131,
+        "distinct_states": 24,
+        "h": 23,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 93,
+        "carry_numerator_bits": 132,
+        "distinct_states": 24,
+        "h": 23,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 94,
+        "carry_numerator_bits": 133,
+        "distinct_states": 24,
+        "h": 23,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 95,
+        "carry_numerator_bits": 134,
+        "distinct_states": 24,
+        "h": 23,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 96,
+        "carry_numerator_bits": 130,
+        "distinct_states": 25,
+        "h": 24,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 97,
+        "carry_numerator_bits": 138,
+        "distinct_states": 25,
+        "h": 24,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 98,
+        "carry_numerator_bits": 136,
+        "distinct_states": 25,
+        "h": 24,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 99,
+        "carry_numerator_bits": 140,
+        "distinct_states": 25,
+        "h": 24,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 100,
+        "carry_numerator_bits": 140,
+        "distinct_states": 26,
+        "h": 25,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 128,
+        "carry_numerator_bits": 182,
+        "distinct_states": 33,
+        "h": 32,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 163,
+        "carry_numerator_bits": 227,
+        "distinct_states": 41,
+        "h": 40,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 256,
+        "carry_numerator_bits": 362,
+        "distinct_states": 65,
+        "h": 64,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 512,
+        "carry_numerator_bits": 720,
+        "distinct_states": 129,
+        "h": 128,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      },
+      {
+        "L": 1024,
+        "carry_numerator_bits": 1436,
+        "distinct_states": 257,
+        "h": 256,
+        "scope": "Actual substitute source; changed normalization; no guards after h asserted."
+      }
+    ],
+    "algebraic_window_profiles": 216,
+    "algebraic_window_scope": "Budget extremizers at auxiliary odd L; not actual nonbase source trajectories.",
+    "base_source": {
+      "L": 163,
+      "certified_window": 0,
+      "next_valuation": 2,
+      "r": 4,
+      "scope": "No nonempty base window inferred from the uniform formula."
+    },
+    "first_nonbase": {
+      "integer_window": 259555656054285,
+      "no_source_or_3_to_r_materialized": true,
+      "previous_integer_window": 243437817695702,
+      "r": 18014398509481988
+    },
+    "positive_budget_words": 16369
+  },
+  "limitations": [
+    "No nonbase prescribed full source trajectory was materialized.",
+    "No imported Yu theorem, Lean proof, or historical suite was replayed.",
+    "Generic actual controls change source and normalization; they do not contradict the canonical target."
+  ],
+  "sha256": {
+    "research_directions/occupation-and-switch-extensions-2026-12-08/GENERIC_OCCUPATION_OBSTRUCTION.md": "6c0452f055573546f76ee623c24e3288b2838111c3beab5a314237d7ce4a5db3",
+    "research_directions/source-carry-upper-bound-2026-12-08/dynamics/ACTUAL_EARLY_CARRY_UPPER_BOUND.md": "b74de0d48d81a1376e94b5d47e7be234a756ee4ab40a6b9fd17c7e96bb9ea4fc",
+    "research_directions/source-carry-upper-bound-2026-12-08/dynamics/report_fragment.tex": "be8c58b0f0fadbb197bed215ede1687257324701bdc9ab7d9e205cbecd6ac106",
+    "research_directions/source-carry-upper-bound-2026-12-08/dynamics/verify_early_carry.py": "a8ca33c5e719e622c7d4ae856c34888f1b81316b72953a1756eda5b81b651d0f",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md": "44e5658f378c8eed6ea039b72a26a7947a870509498b846f77f00b9f8d8d719b",
+    "research_directions/source-occupation-2026-12-08/occupation/CARRY_TELESCOPING_AND_OBSTRUCTIONS.md": "5566d86ae5ecb6670b0b4791df84f8dcebbcfc783376a36645325209e7d6c564",
+    "research_directions/source-occupation-2026-12-08/source/SOURCE_TIME_AND_SHALLOW_ENTRY.md": "ff2943015985104462d05304154d0ffaaf43d6e622f1cdc0a770ef1d1b937667"
+  },
+  "status": "passed"
+}

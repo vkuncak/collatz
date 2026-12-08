@@ -1,0 +1,990 @@
+{
+  "status": "passed",
+  "assertions": 1432,
+  "categories": {
+    "attaining_refinement_word": 252,
+    "base_automatic_post_stop_entry_guards": 1,
+    "base_carry_before_first_odd_below_target": 1,
+    "base_coefficient_guards_before_first_odd_below_target": 1,
+    "base_credit_automatic_guards": 1,
+    "base_credit_bound_independent_trajectory": 1,
+    "base_credit_unresolved_crossing_termination": 1,
+    "base_enlarged_prefix_integer_oracle": 1,
+    "base_exact_credit_budget_sequence": 1,
+    "base_exact_credit_count_sequence": 1,
+    "base_exact_retained_prefix": 1,
+    "base_first_crossing_refinement": 1,
+    "base_first_odd_checkpoint_below_target": 1,
+    "base_first_odd_checkpoint_guard_scope": 1,
+    "base_first_shortcut_descent_direct_replay": 1,
+    "base_genuine_multistage_extension": 1,
+    "base_genuine_one_stage_extension": 1,
+    "base_old_stopping_point": 1,
+    "base_original_scale_renewal_entry_identity": 16,
+    "base_same_exponential_carry_bound": 1,
+    "base_shortcut_and_odd_checkpoint_clocks_distinguished": 1,
+    "carry_constant": 8,
+    "credit_cap_must_include_initial_precision": 1,
+    "declared_unresolved_precision_cap_is_queried": 1,
+    "declared_visit_cut_termination": 1,
+    "enlarged_stopping_horizon": 4,
+    "enlarged_stopping_horizon_margin": 4,
+    "exact_credit_integer_logarithm": 10,
+    "exact_overshoot_lifting_counts": 252,
+    "exact_overshoot_valuation_identity": 20,
+    "extension_horizon_integer_step": 8,
+    "finite_precision_cap_termination": 1,
+    "finite_source_crossing_resolved": 20,
+    "first_nonbase_uniform_integer_certificates": 1,
+    "independent_integer_oracle": 252,
+    "integer_power_input": 2,
+    "minimal_resolving_terminal_bit": 20,
+    "nested_actual_source_cylinders": 252,
+    "non_power_of_two_precision_cap_regression": 1,
+    "original_coefficient_entry_carry": 20,
+    "same_exponential_extension_constant": 8,
+    "sharp_refinement_bounds_on_source_cylinders": 252,
+    "source_text_controls": 7
+  },
+  "baseline": "4a8096f4d986e6d04879616b3adec24a1005d384",
+  "controls": {
+    "uniform_integer_certificate": {
+      "r": 18014398509481988,
+      "integer_window": 259555656054285,
+      "additional_source_bits": 151815572409111
+    },
+    "fixed_cylinder_controls": {
+      "fixed_cylinders": 252,
+      "refined_source_records": 1890
+    },
+    "fixed_budget_crossing_records": [
+      {
+        "j": 0,
+        "budget": 0,
+        "old_length": 0,
+        "old_total": 0,
+        "next_checkpoint": 17,
+        "next_valuation": 2,
+        "positive_overshoot": 2,
+        "c": 1,
+        "old_source_precision_bits": 52,
+        "minimal_resolving_source_precision_bits": 54,
+        "additional_bits": 2,
+        "doubling_queries": [
+          1,
+          2
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "4",
+          "denominator": "9"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 0,
+        "budget": 8,
+        "old_length": 5,
+        "old_total": 7,
+        "next_checkpoint": 22,
+        "next_valuation": 2,
+        "positive_overshoot": 1,
+        "c": 0,
+        "old_source_precision_bits": 60,
+        "minimal_resolving_source_precision_bits": 61,
+        "additional_bits": 1,
+        "doubling_queries": [
+          1
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "512",
+          "denominator": "2187"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 0,
+        "budget": 32,
+        "old_length": 16,
+        "old_total": 31,
+        "next_checkpoint": 33,
+        "next_valuation": 2,
+        "positive_overshoot": 1,
+        "c": 0,
+        "old_source_precision_bits": 84,
+        "minimal_resolving_source_precision_bits": 85,
+        "additional_bits": 1,
+        "doubling_queries": [
+          1
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "8589934592",
+          "denominator": "387420489"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 0,
+        "budget": 128,
+        "old_length": 71,
+        "old_total": 127,
+        "next_checkpoint": 88,
+        "next_valuation": 2,
+        "positive_overshoot": 1,
+        "c": 0,
+        "old_source_precision_bits": 180,
+        "minimal_resolving_source_precision_bits": 181,
+        "additional_bits": 1,
+        "doubling_queries": [
+          1
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "680564733841876926926749214863536422912",
+          "denominator": "67585198634817523235520443624317923"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 1,
+        "budget": 0,
+        "old_length": 0,
+        "old_total": 0,
+        "next_checkpoint": 17,
+        "next_valuation": 1,
+        "positive_overshoot": 1,
+        "c": 0,
+        "old_source_precision_bits": 52,
+        "minimal_resolving_source_precision_bits": 53,
+        "additional_bits": 1,
+        "doubling_queries": [
+          1
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "2",
+          "denominator": "9"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 1,
+        "budget": 8,
+        "old_length": 7,
+        "old_total": 7,
+        "next_checkpoint": 24,
+        "next_valuation": 4,
+        "positive_overshoot": 3,
+        "c": 2,
+        "old_source_precision_bits": 60,
+        "minimal_resolving_source_precision_bits": 63,
+        "additional_bits": 3,
+        "doubling_queries": [
+          1,
+          2,
+          4
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "2048",
+          "denominator": "19683"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 1,
+        "budget": 32,
+        "old_length": 16,
+        "old_total": 25,
+        "next_checkpoint": 33,
+        "next_valuation": 10,
+        "positive_overshoot": 3,
+        "c": 2,
+        "old_source_precision_bits": 84,
+        "minimal_resolving_source_precision_bits": 87,
+        "additional_bits": 3,
+        "doubling_queries": [
+          1,
+          2,
+          4
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "34359738368",
+          "denominator": "387420489"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 1,
+        "budget": 128,
+        "old_length": 64,
+        "old_total": 128,
+        "next_checkpoint": 81,
+        "next_valuation": 2,
+        "positive_overshoot": 2,
+        "c": 1,
+        "old_source_precision_bits": 180,
+        "minimal_resolving_source_precision_bits": 182,
+        "additional_bits": 2,
+        "doubling_queries": [
+          1,
+          2
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "1361129467683753853853498429727072845824",
+          "denominator": "30903154382632612361920641803529"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 2,
+        "budget": 0,
+        "old_length": 0,
+        "old_total": 0,
+        "next_checkpoint": 17,
+        "next_valuation": 5,
+        "positive_overshoot": 5,
+        "c": 4,
+        "old_source_precision_bits": 52,
+        "minimal_resolving_source_precision_bits": 57,
+        "additional_bits": 5,
+        "doubling_queries": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "32",
+          "denominator": "9"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 2,
+        "budget": 8,
+        "old_length": 3,
+        "old_total": 8,
+        "next_checkpoint": 20,
+        "next_valuation": 1,
+        "positive_overshoot": 1,
+        "c": 0,
+        "old_source_precision_bits": 60,
+        "minimal_resolving_source_precision_bits": 61,
+        "additional_bits": 1,
+        "doubling_queries": [
+          1
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "512",
+          "denominator": "243"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 2,
+        "budget": 32,
+        "old_length": 15,
+        "old_total": 32,
+        "next_checkpoint": 32,
+        "next_valuation": 3,
+        "positive_overshoot": 3,
+        "c": 2,
+        "old_source_precision_bits": 84,
+        "minimal_resolving_source_precision_bits": 87,
+        "additional_bits": 3,
+        "doubling_queries": [
+          1,
+          2,
+          4
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "34359738368",
+          "denominator": "129140163"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 2,
+        "budget": 128,
+        "old_length": 67,
+        "old_total": 128,
+        "next_checkpoint": 84,
+        "next_valuation": 4,
+        "positive_overshoot": 4,
+        "c": 3,
+        "old_source_precision_bits": 180,
+        "minimal_resolving_source_precision_bits": 184,
+        "additional_bits": 4,
+        "doubling_queries": [
+          1,
+          2,
+          4
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "5444517870735015415413993718908291383296",
+          "denominator": "834385168331080533771857328695283"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 17,
+        "budget": 0,
+        "old_length": 0,
+        "old_total": 0,
+        "next_checkpoint": 17,
+        "next_valuation": 1,
+        "positive_overshoot": 1,
+        "c": 0,
+        "old_source_precision_bits": 52,
+        "minimal_resolving_source_precision_bits": 53,
+        "additional_bits": 1,
+        "doubling_queries": [
+          1
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "2",
+          "denominator": "9"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 17,
+        "budget": 8,
+        "old_length": 5,
+        "old_total": 8,
+        "next_checkpoint": 22,
+        "next_valuation": 1,
+        "positive_overshoot": 1,
+        "c": 0,
+        "old_source_precision_bits": 60,
+        "minimal_resolving_source_precision_bits": 61,
+        "additional_bits": 1,
+        "doubling_queries": [
+          1
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "512",
+          "denominator": "2187"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 17,
+        "budget": 32,
+        "old_length": 18,
+        "old_total": 32,
+        "next_checkpoint": 35,
+        "next_valuation": 1,
+        "positive_overshoot": 1,
+        "c": 0,
+        "old_source_precision_bits": 84,
+        "minimal_resolving_source_precision_bits": 85,
+        "additional_bits": 1,
+        "doubling_queries": [
+          1
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "8589934592",
+          "denominator": "3486784401"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 17,
+        "budget": 128,
+        "old_length": 63,
+        "old_total": 128,
+        "next_checkpoint": 80,
+        "next_valuation": 5,
+        "positive_overshoot": 5,
+        "c": 4,
+        "old_source_precision_bits": 180,
+        "minimal_resolving_source_precision_bits": 185,
+        "additional_bits": 5,
+        "doubling_queries": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "10889035741470030830827987437816582766592",
+          "denominator": "10301051460877537453973547267843"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 255,
+        "budget": 0,
+        "old_length": 0,
+        "old_total": 0,
+        "next_checkpoint": 17,
+        "next_valuation": 1,
+        "positive_overshoot": 1,
+        "c": 0,
+        "old_source_precision_bits": 52,
+        "minimal_resolving_source_precision_bits": 53,
+        "additional_bits": 1,
+        "doubling_queries": [
+          1
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "2",
+          "denominator": "9"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 255,
+        "budget": 8,
+        "old_length": 4,
+        "old_total": 7,
+        "next_checkpoint": 21,
+        "next_valuation": 4,
+        "positive_overshoot": 3,
+        "c": 2,
+        "old_source_precision_bits": 60,
+        "minimal_resolving_source_precision_bits": 63,
+        "additional_bits": 3,
+        "doubling_queries": [
+          1,
+          2,
+          4
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "2048",
+          "denominator": "729"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 255,
+        "budget": 32,
+        "old_length": 16,
+        "old_total": 31,
+        "next_checkpoint": 33,
+        "next_valuation": 4,
+        "positive_overshoot": 3,
+        "c": 2,
+        "old_source_precision_bits": 84,
+        "minimal_resolving_source_precision_bits": 87,
+        "additional_bits": 3,
+        "doubling_queries": [
+          1,
+          2,
+          4
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "34359738368",
+          "denominator": "387420489"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      {
+        "j": 255,
+        "budget": 128,
+        "old_length": 61,
+        "old_total": 128,
+        "next_checkpoint": 78,
+        "next_valuation": 3,
+        "positive_overshoot": 3,
+        "c": 2,
+        "old_source_precision_bits": 180,
+        "minimal_resolving_source_precision_bits": 183,
+        "additional_bits": 3,
+        "doubling_queries": [
+          1,
+          2,
+          4
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "2722258935367507707706996859454145691648",
+          "denominator": "1144561273430837494885949696427"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      }
+    ],
+    "actual_base": {
+      "r": 4,
+      "L": 163,
+      "U_p": 116,
+      "delta": 65,
+      "old_stop": 54,
+      "old_completed_count": 37,
+      "first_crossing": {
+        "j": 0,
+        "budget": 65,
+        "old_length": 37,
+        "old_total": 64,
+        "next_checkpoint": 54,
+        "next_valuation": 2,
+        "positive_overshoot": 1,
+        "c": 0,
+        "old_source_precision_bits": 117,
+        "minimal_resolving_source_precision_bits": 118,
+        "additional_bits": 1,
+        "doubling_queries": [
+          1
+        ],
+        "entry_carry_coefficient": {
+          "numerator": "73786976294838206464",
+          "denominator": "4052555153018976267"
+        },
+        "scope": "Fixed-budget actual source residue; coefficient is divided by the original Gamma_p. No moving-barrier or future-guard claim."
+      },
+      "one_stage": {
+        "seed_h": 37,
+        "additional_source_bits": 22,
+        "new_stop": 68,
+        "additional_completed_checkpoints": 14,
+        "source_precision_bits": 139,
+        "exact_carry": {
+          "numerator": "27473606153021659918517508758518467467559612791363939546976703449939270433722375185585378689024",
+          "denominator": "1476564251485392778927857721313837180933869708288569663932077079002031653266328641356763872492873429131586567523"
+        },
+        "uniform_bound": {
+          "numerator": "1",
+          "denominator": "154618822656"
+        }
+      },
+      "exact_credit": {
+        "j": 0,
+        "initial_budget": 65,
+        "seed_h": 37,
+        "declared_max_budget": 457,
+        "declared_visit_cut": 247,
+        "final_budget": 193,
+        "final_length": 103,
+        "last_completed_checkpoint": 119,
+        "final_carry_index": 120,
+        "source_precision_bits": 245,
+        "exact_final_coefficient": {
+          "numerator": "5798842227640510347059025812430063364572319824468479814476",
+          "denominator": "41745579179292917813953351511015323088870709282081"
+        },
+        "coefficient_credit": {
+          "numerator": "268435456",
+          "denominator": "1"
+        },
+        "stages": [
+          {
+            "old_budget": 65,
+            "new_budget": 89,
+            "old_length": 37,
+            "new_length": 53,
+            "source_precision_bits": 141,
+            "sharp_extra_coefficient_bound": {
+              "numerator": "618970019642690137449562112",
+              "denominator": "4052555153018976267"
+            },
+            "remaining_coefficient_credit_before": {
+              "numerator": "362614946751844776783114260",
+              "denominator": "1350851717672992089"
+            },
+            "exact_new_coefficient": {
+              "numerator": "74919218674639968398950743788",
+              "denominator": "58149737003040059690390169"
+            }
+          },
+          {
+            "old_budget": 89,
+            "new_budget": 115,
+            "old_length": 53,
+            "new_length": 62,
+            "source_precision_bits": 167,
+            "sharp_extra_coefficient_bound": {
+              "numerator": "41538374868278621028243970633760768",
+              "denominator": "174449211009120179071170507"
+            },
+            "remaining_coefficient_credit_before": {
+              "numerator": "15609376249472457169288704882688276",
+              "denominator": "58149737003040059690390169"
+            },
+            "exact_new_coefficient": {
+              "numerator": "228303268554801098173138532330822468",
+              "denominator": "1144561273430837494885949696427"
+            }
+          },
+          {
+            "old_budget": 115,
+            "new_budget": 129,
+            "old_length": 62,
+            "new_length": 72,
+            "source_precision_bits": 181,
+            "sharp_extra_coefficient_bound": {
+              "numerator": "680564733841876926926749214863536422912",
+              "denominator": "3433683820292512484657849089281"
+            },
+            "remaining_coefficient_credit_before": {
+              "numerator": "307012524084792746303434436221112493244",
+              "denominator": "1144561273430837494885949696427"
+            },
+            "exact_new_coefficient": {
+              "numerator": "21940369746817391218427541815168116316132",
+              "denominator": "67585198634817523235520443624317923"
+            }
+          },
+          {
+            "old_budget": 129,
+            "new_budget": 145,
+            "old_length": 72,
+            "new_length": 81,
+            "source_precision_bits": 197,
+            "sharp_extra_coefficient_bound": {
+              "numerator": "44601490397061246283071436545296723011960832",
+              "denominator": "202755595904452569706561330872953769"
+            },
+            "remaining_coefficient_credit_before": {
+              "numerator": "18120323244641001935299098139800906233161756",
+              "denominator": "67585198634817523235520443624317923"
+            },
+            "exact_new_coefficient": {
+              "numerator": "560044832122530333062085641158079481142976300",
+              "denominator": "1330279464729113309844748891857449678409"
+            }
+          },
+          {
+            "old_budget": 145,
+            "new_budget": 159,
+            "old_length": 81,
+            "new_length": 90,
+            "source_precision_bits": 211,
+            "sharp_extra_coefficient_bound": {
+              "numerator": "730750818665451459101842416358141509827966271488",
+              "denominator": "3990838394187339929534246675572349035227"
+            },
+            "remaining_coefficient_credit_before": {
+              "numerator": "356534129889872917470782372350091111939630293204",
+              "denominator": "1330279464729113309844748891857449678409"
+            },
+            "exact_new_coefficient": {
+              "numerator": "19725916033961560797921364230759684427984976131076",
+              "denominator": "26183890704263137277674192438430182020124347"
+            }
+          },
+          {
+            "old_budget": 159,
+            "new_budget": 173,
+            "old_length": 90,
+            "new_length": 97,
+            "source_precision_bits": 225,
+            "sharp_extra_coefficient_bound": {
+              "numerator": "11972621413014756705924586149611790497021399392059392",
+              "denominator": "78551672112789411833022577315290546060373041"
+            },
+            "remaining_coefficient_credit_before": {
+              "numerator": "7008958725019074838325149102410998150307095287516156",
+              "denominator": "26183890704263137277674192438430182020124347"
+            },
+            "exact_new_coefficient": {
+              "numerator": "82082289492955841720591205940396790902735465406258732",
+              "denominator": "57264168970223481226273458862846808078011946889"
+            }
+          },
+          {
+            "old_budget": 173,
+            "new_budget": 184,
+            "old_length": 97,
+            "new_length": 101,
+            "source_precision_bits": 236,
+            "sharp_extra_coefficient_bound": {
+              "numerator": "24519928653854221733733552434404946937899825954937634816",
+              "denominator": "171792506910670443678820376588540424234035840667"
+            },
+            "remaining_coefficient_credit_before": {
+              "numerator": "15289651020490034763161563904605127593662885071190237652",
+              "denominator": "57264168970223481226273458862846808078011946889"
+            },
+            "exact_new_coefficient": {
+              "numerator": "34042023241907186522523340791483916720306534506938846188",
+              "denominator": "4638397686588101979328150167890591454318967698009"
+            }
+          },
+          {
+            "old_budget": 184,
+            "new_budget": 191,
+            "old_length": 101,
+            "new_length": 103,
+            "source_precision_bits": 243,
+            "sharp_extra_coefficient_bound": {
+              "numerator": "3138550867693340381917894711603833208051177722232017256448",
+              "denominator": "13915193059764305937984450503671774362956903094027"
+            },
+            "remaining_coefficient_credit_before": {
+              "numerator": "1211068374866715052472931223162703558429508728957377360916",
+              "denominator": "4638397686588101979328150167890591454318967698009"
+            },
+            "exact_new_coefficient": {
+              "numerator": "5798842227640510347059025812430063364572319824468479814476",
+              "denominator": "41745579179292917813953351511015323088870709282081"
+            }
+          },
+          {
+            "old_budget": 191,
+            "new_budget": 193,
+            "old_length": 103,
+            "new_length": 103,
+            "source_precision_bits": 245,
+            "sharp_extra_coefficient_bound": {
+              "numerator": "12554203470773361527671578846415332832204710888928069025792",
+              "denominator": "125236737537878753441860054533045969266612127846243"
+            },
+            "remaining_coefficient_credit_before": {
+              "numerator": "5407151355337089803900065263157623911776017546710366049460",
+              "denominator": "41745579179292917813953351511015323088870709282081"
+            },
+            "exact_new_coefficient": {
+              "numerator": "5798842227640510347059025812430063364572319824468479814476",
+              "denominator": "41745579179292917813953351511015323088870709282081"
+            }
+          }
+        ],
+        "termination": "next safe budget does not increase",
+        "scope": "Requires delta=U_p-51 for the chosen source. Certifies only completed checkpoints, with original Gamma_p retained. Does not assert full-cut success."
+      },
+      "first_odd_checkpoint_below_target": {
+        "checkpoint": 216,
+        "total": 435,
+        "barrier": 433,
+        "state": "5344904682731380559708312747495404445308803381131",
+        "original_target": "11692013098647223345629478661730264157247460343807",
+        "checkpoint_shortcut_time_from_H_r": 436,
+        "carry_through_preceding_odd_checkpoint": {
+          "numerator": "25007515696349211257212182204767175313399845373682250644312617548740899696700661999737203437823214186752039861264140431494975598205898752412656120483017146536649273779038723604742144",
+          "denominator": "60701307829345189598774052427511817542263878230067241627714758618305019959491554026181355395005222312988332370503818752056184095339903896765894489087914722228298983367879572998390803"
+        }
+      },
+      "first_shortcut_descent": {
+        "shortcut_time_from_H_r": 435,
+        "state": "10689809365462761119416625494990808890617606762262",
+        "preceding_state": "21379618730925522238833250989981617781235213524524",
+        "next_odd_checkpoint": 216,
+        "next_odd_checkpoint_shortcut_time": 436
+      },
+      "static_barrier_stops_to_first_odd_checkpoint_below_target": [
+        {
+          "anchor": 16,
+          "next_stop": 54,
+          "completed_intermediate_count": 37,
+          "positive_overshoot": 1,
+          "entry_slack": 60,
+          "entry_gamma": {
+            "numerator": "308712904366595890319978599341504655567257431166409329421135089732346509723631627417356013073234099809467",
+            "denominator": "248661618204893321077691124073410420050228075398673858720231988446579748506266687766528"
+          },
+          "source_precision_to_resolve_entry": 118,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 54,
+          "next_stop": 87,
+          "completed_intermediate_count": 32,
+          "positive_overshoot": 1,
+          "entry_slack": 51,
+          "entry_gamma": {
+            "numerator": "1716153733051169540307898602341497569311343837142335036933392894197976205305758468407429248816168018787798340006776536241",
+            "denominator": "573374653997517877902705223825521735199141247292070280934397209846730719022121202017504638277531421638656"
+          },
+          "source_precision_to_resolve_entry": 179,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 87,
+          "next_stop": 115,
+          "completed_intermediate_count": 27,
+          "positive_overshoot": 1,
+          "entry_slack": 43,
+          "entry_gamma": {
+            "numerator": "39260092771818149473052557510879008881531271834245376524351437833098473006934585226108508724996140473513172757995825977888878576741601",
+            "denominator": "2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376"
+          },
+          "source_precision_to_resolve_entry": 231,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 115,
+          "next_stop": 132,
+          "completed_intermediate_count": 16,
+          "positive_overshoot": 1,
+          "entry_slack": 26,
+          "entry_gamma": {
+            "numerator": "5070054779947717629308371384521789480239396134271756906351118151050703599166632466437044672432923755120388312614740520104204175287618362020963",
+            "denominator": "45427420268475430659332737993000283397102585042957378767593137448789955507087370207886940669610222847547657600391636120845912601788416"
+          },
+          "source_precision_to_resolve_entry": 275,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 132,
+          "next_stop": 147,
+          "completed_intermediate_count": 14,
+          "positive_overshoot": 1,
+          "entry_slack": 23,
+          "entry_gamma": {
+            "numerator": "72749744522375265125206295317964396725533432866824952575839903695438498229007286764085775359585486700313225701595838552106856020213734128131130137441",
+            "denominator": "6097165137335922326917182089439777940915230747392521779021790936768304177382354726797472857545882756171536974846497310342671827498609932238848"
+          },
+          "source_precision_to_resolve_entry": 302,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 147,
+          "next_stop": 161,
+          "completed_intermediate_count": 13,
+          "positive_overshoot": 1,
+          "entry_slack": 21,
+          "entry_gamma": {
+            "numerator": "347959772808440699460642829110668852641927917865604876596712408338267778435896753366732576885861235737510448820736146323731977032145663709093223382346042329",
+            "denominator": "102293456496754433437912178025862473506770063938845774671352855253004181137646079840102190385184504910965208878986252219038039267058918532916516487168"
+          },
+          "source_precision_to_resolve_entry": 326,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 161,
+          "next_stop": 170,
+          "completed_intermediate_count": 8,
+          "positive_overshoot": 1,
+          "entry_slack": 13,
+          "entry_gamma": {
+            "numerator": "6848892208188538287483832805385295026551067207348700786053090333322124682953755796517397310844406703021418164138549568090016503923723098786081915834717151161707",
+            "denominator": "429049853758163107186368799942587076079339706258956588087153966199096448962353503257659977541340909686081019461967553627320124249982290238285876768194691072"
+          },
+          "source_precision_to_resolve_entry": 348,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 170,
+          "next_stop": 179,
+          "completed_intermediate_count": 8,
+          "positive_overshoot": 2,
+          "entry_slack": 13,
+          "entry_gamma": {
+            "numerator": "134806745333774999112544281108398762007604655842244477571882977030779380134578775342851931269350457135570573724739071148715794846730641753406450349374737686315878881",
+            "denominator": "14059105607947488696282932836518693308967803494693489478439861164411992439598399594747002144074658928593502845729752797260025831423419686528151609940203637047296"
+          },
+          "source_precision_to_resolve_entry": 363,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 179,
+          "next_stop": 187,
+          "completed_intermediate_count": 7,
+          "positive_overshoot": 1,
+          "entry_slack": 11,
+          "entry_gamma": {
+            "numerator": "884467056134897769177403028352204277531894146980966017349124212298943513062971345024451521058208349266478534208013045806724329989399740544099720742247653959918481338241",
+            "denominator": "230344386280611654799899571593522271174128492457058131614758685317726084130380178960334883128519211886075950624436269830308263222041308144077235977260296389382897664"
+          },
+          "source_precision_to_resolve_entry": 377,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 187,
+          "next_stop": 196,
+          "completed_intermediate_count": 8,
+          "positive_overshoot": 1,
+          "entry_slack": 14,
+          "entry_gamma": {
+            "numerator": "17408965065903192790718823807056436794660272495026354119482811870680105167618464984116279288988714938612096988816320780613754987181355093129514803369660572893075468180597603",
+            "denominator": "943490606205385338060388645247067222729230305104110107094051575061406040598037213021531681294414691885367093757690961224942646157481198158140358562858174010912348831744"
+          },
+          "source_precision_to_resolve_entry": 389,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 196,
+          "next_stop": 204,
+          "completed_intermediate_count": 7,
+          "positive_overshoot": 3,
+          "entry_slack": 9,
+          "entry_gamma": {
+            "numerator": "114220219797390847899906202998097281809766047839867909377926728683532170004744748760786908415054958712233968343623880641606846470896870766022746624908343018751468146732900873283",
+            "denominator": "123665200736552267030251260509823595017565674550605919957031528046448612553265933585158200530621522494798835713008069669675682517153375604983773077550946583958303386074349568"
+          },
+          "source_precision_to_resolve_entry": 406,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 204,
+          "next_stop": 207,
+          "completed_intermediate_count": 2,
+          "positive_overshoot": 1,
+          "entry_slack": 4,
+          "entry_gamma": {
+            "numerator": "3083945934529552893297467480948626608863683291676433553204021674455368590128108216541246527206483885230317145277844777323384854714215510682614158872525261506289639961788323578641",
+            "denominator": "126633165554229521438977290762059361297987250739820462036000284719563379254544315991201997343356439034674007770120263341747898897565056619503383631412169301973302667340133957632"
+          },
+          "source_precision_to_resolve_entry": 416,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 207,
+          "next_stop": 209,
+          "completed_intermediate_count": 1,
+          "positive_overshoot": 1,
+          "entry_slack": 2,
+          "entry_gamma": {
+            "numerator": "27755513410765976039677207328537639479773149625087901978836195070098317311152973948871218744858354967072854307500602995910463692427939596143527429852727353556606759656094912207769",
+            "denominator": "4052261297735344686047273304385899561535592023674254785152009111026028136145418111718463914987406049109568248643848426935932764722081811824108276205189417663145685354884286644224"
+          },
+          "source_precision_to_resolve_entry": 421,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 209,
+          "next_stop": 212,
+          "completed_intermediate_count": 2,
+          "positive_overshoot": 1,
+          "entry_slack": 4,
+          "entry_gamma": {
+            "numerator": "749398862090681353071284597870516265953875039877373353428577266892654567401130296619522906111175584110967066302516280889582519695554369095875240606023638546028382510714562629609763",
+            "denominator": "32418090381882757488378186435087196492284736189394038281216072888208225089163344893747711319899248392876545989150787415487462117776654494592866209641515341305165482839074293153792"
+          },
+          "source_precision_to_resolve_entry": 424,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 212,
+          "next_stop": 214,
+          "completed_intermediate_count": 1,
+          "positive_overshoot": 2,
+          "entry_slack": 1,
+          "entry_gamma": {
+            "numerator": "6744589758816132177641561380834646393584875358896360180857195402033891106610172669575706155000580256998703596722646528006242677259989321862877165454212746914255442596431063666487867",
+            "denominator": "2074757784440496479256203931845580575506223116121218449997828664845326405706454073199853524473551897144098943305650394591197575537705887653943437417056981843530590901700754761842688"
+          },
+          "source_precision_to_resolve_entry": 430,
+          "is_first_odd_checkpoint_below_target": false
+        },
+        {
+          "anchor": 214,
+          "next_stop": 216,
+          "completed_intermediate_count": 1,
+          "positive_overshoot": 5,
+          "entry_slack": -2,
+          "entry_gamma": {
+            "numerator": "60701307829345189598774052427511817542263878230067241627714758618305019959491554026181355395005222312988332370503818752056184095339903896765894489087914722228298983367879572998390803",
+            "denominator": "132784498204191774672397051638117156832398279431757980799861034550100889965213060684790625566307321417222332371561625253836644834413176809852379994691646837985957817708848304757932032"
+          },
+          "source_precision_to_resolve_entry": 436,
+          "is_first_odd_checkpoint_below_target": true
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "research_directions/post-stopping-carry-2026-12-08/precision/POST_STOPPING_PRECISION.md": "00a99a92cf8ef7c30a0f1e3b652d52255a767ddbdc683ed48c204d4cec3cc230",
+    "research_directions/post-stopping-carry-2026-12-08/precision/report_fragment.tex": "3e2d56795e99c955e168c326ea074aa4f5f63e10846169007246aab920b88d94",
+    "research_directions/post-stopping-carry-2026-12-08/precision/verify_post_stopping_precision.py": "c1dc3a74b8cb09e3b8ef24b27456761d9f3604f0d5e139242ab44bb69ec51f79",
+    "research_directions/source-carry-upper-bound-2026-12-08/precision/verify_precision.py": "8bbddd2c882b833edf3e6088b2c40bedae7804522e3e7ad26205550682360eed",
+    "research_directions/source-carry-upper-bound-2026-12-08/precision/PRECISION_STOPPED_CARRY.md": "0d86f0cbc36890359ad7fe56486c55907c9ff7cb7a32ad43480c2d957073e7f3",
+    "research_directions/source-carry-upper-bound-2026-12-08/dynamics/ACTUAL_EARLY_CARRY_UPPER_BOUND.md": "b74de0d48d81a1376e94b5d47e7be234a756ee4ab40a6b9fd17c7e96bb9ea4fc",
+    "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": "47c1dcefa6275e8bd708de46a1fc7511ff2f2c53a8fbbe98b5bb8d4376e25284"
+  },
+  "scope": [
+    "Uniform claims have ordinary proofs in the note; these are targeted exact finite controls.",
+    "The accessible base is replayed through its first odd checkpoint below N at clock 436; a direct shortcut replay finds the earlier first descent at clock 435.",
+    "Nonbase records are fixed-budget modular prefixes, not nonbase adaptive stopping words.",
+    "No nonbase linearly large precision or full source is materialized.",
+    "A larger budget need not add a checkpoint; fixed-cylinder counts give no moving-horizon density inference.",
+    "The exact-credit rule certifies only its completed prefix and does not assert uniform progress to q."
+  ]
+}

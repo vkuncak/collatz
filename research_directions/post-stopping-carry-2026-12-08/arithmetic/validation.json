@@ -1,0 +1,330 @@
+{
+  "status": "passed",
+  "assertions": 91221,
+  "categories": {
+    "actual_affine_oracle": 4096,
+    "actual_base_carry_identity": 115,
+    "actual_base_carry_upper": 115,
+    "actual_base_distinctness": 1,
+    "actual_base_fixed_level_carry": 115,
+    "actual_base_guard_stop": 1,
+    "actual_base_prefix": 1,
+    "actual_base_residence": 115,
+    "actual_base_source": 1,
+    "actual_base_strip_diameter": 46,
+    "actual_cylinder_words": 44,
+    "actual_shared_carry_upper": 46,
+    "actual_shared_dictionary": 92,
+    "carry_coefficients": 2,
+    "carry_height": 97,
+    "complete_cylinder_oddness": 44,
+    "complete_factor_dictionary": 96,
+    "cut_endpoint_convention": 4656,
+    "equal_past_divisibility": 1793,
+    "exact_power_inputs": 2,
+    "formal_constant_tail": 30653,
+    "formal_ramp_transfer": 35,
+    "formal_ramp_valuations": 37217,
+    "formal_residence_negative_control": 35,
+    "formal_tail_boundary": 70,
+    "mechanical_cut_points": 96,
+    "mechanical_floor_identity": 672,
+    "mechanical_letters": 4752,
+    "post_stop_tail_location": 35,
+    "ramp_exclusion_threshold": 1821,
+    "residence_cutoff": 1746,
+    "sharp_divisibility_spacing": 44,
+    "source_initial_carry": 1,
+    "source_phase_membership": 672,
+    "strip_diameter": 873,
+    "strip_size_input": 1021
+  },
+  "baseline": "4a8096f4d986e6d04879616b3adec24a1005d384",
+  "metadata": {
+    "complete_dictionary_lengths": [
+      1,
+      96
+    ],
+    "small_actual_orbit_records": 4096,
+    "level_one_coefficient": {
+      "numerator": 72682,
+      "denominator": 1009375,
+      "scope": "Leading coefficient in m; this exceeds the sufficient target."
+    },
+    "formal_ramp_examples": [
+      {
+        "L": 163,
+        "boundary": 46,
+        "conservative_tail_visits": 283,
+        "actual_residence_cap": 209,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 166,
+        "boundary": 47,
+        "conservative_tail_visits": 288,
+        "actual_residence_cap": 213,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 169,
+        "boundary": 48,
+        "conservative_tail_visits": 294,
+        "actual_residence_cap": 217,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 172,
+        "boundary": 49,
+        "conservative_tail_visits": 299,
+        "actual_residence_cap": 221,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 175,
+        "boundary": 51,
+        "conservative_tail_visits": 303,
+        "actual_residence_cap": 225,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 178,
+        "boundary": 52,
+        "conservative_tail_visits": 309,
+        "actual_residence_cap": 229,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 181,
+        "boundary": 53,
+        "conservative_tail_visits": 314,
+        "actual_residence_cap": 231,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 184,
+        "boundary": 54,
+        "conservative_tail_visits": 320,
+        "actual_residence_cap": 235,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 187,
+        "boundary": 56,
+        "conservative_tail_visits": 324,
+        "actual_residence_cap": 239,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 190,
+        "boundary": 57,
+        "conservative_tail_visits": 329,
+        "actual_residence_cap": 243,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 193,
+        "boundary": 58,
+        "conservative_tail_visits": 335,
+        "actual_residence_cap": 247,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 196,
+        "boundary": 59,
+        "conservative_tail_visits": 340,
+        "actual_residence_cap": 251,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 199,
+        "boundary": 61,
+        "conservative_tail_visits": 344,
+        "actual_residence_cap": 255,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 202,
+        "boundary": 62,
+        "conservative_tail_visits": 350,
+        "actual_residence_cap": 259,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 205,
+        "boundary": 63,
+        "conservative_tail_visits": 355,
+        "actual_residence_cap": 263,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 208,
+        "boundary": 64,
+        "conservative_tail_visits": 361,
+        "actual_residence_cap": 265,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 211,
+        "boundary": 65,
+        "conservative_tail_visits": 366,
+        "actual_residence_cap": 269,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 214,
+        "boundary": 67,
+        "conservative_tail_visits": 370,
+        "actual_residence_cap": 273,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 217,
+        "boundary": 68,
+        "conservative_tail_visits": 376,
+        "actual_residence_cap": 277,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 220,
+        "boundary": 69,
+        "conservative_tail_visits": 381,
+        "actual_residence_cap": 281,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 223,
+        "boundary": 70,
+        "conservative_tail_visits": 386,
+        "actual_residence_cap": 285,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 226,
+        "boundary": 72,
+        "conservative_tail_visits": 391,
+        "actual_residence_cap": 289,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 229,
+        "boundary": 73,
+        "conservative_tail_visits": 396,
+        "actual_residence_cap": 293,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 232,
+        "boundary": 74,
+        "conservative_tail_visits": 402,
+        "actual_residence_cap": 297,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 235,
+        "boundary": 75,
+        "conservative_tail_visits": 407,
+        "actual_residence_cap": 301,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 238,
+        "boundary": 77,
+        "conservative_tail_visits": 411,
+        "actual_residence_cap": 303,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 241,
+        "boundary": 78,
+        "conservative_tail_visits": 417,
+        "actual_residence_cap": 307,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 244,
+        "boundary": 79,
+        "conservative_tail_visits": 422,
+        "actual_residence_cap": 311,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 247,
+        "boundary": 80,
+        "conservative_tail_visits": 427,
+        "actual_residence_cap": 315,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 250,
+        "boundary": 82,
+        "conservative_tail_visits": 432,
+        "actual_residence_cap": 319,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 253,
+        "boundary": 83,
+        "conservative_tail_visits": 437,
+        "actual_residence_cap": 323,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 256,
+        "boundary": 84,
+        "conservative_tail_visits": 443,
+        "actual_residence_cap": 327,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 3500,
+        "boundary": 1425,
+        "conservative_tail_visits": 5995,
+        "actual_residence_cap": 4425,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 3501,
+        "boundary": 1426,
+        "conservative_tail_visits": 5996,
+        "actual_residence_cap": 4425,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      },
+      {
+        "L": 4096,
+        "boundary": 1672,
+        "conservative_tail_visits": 7015,
+        "actual_residence_cap": 5177,
+        "scope": "Formal bounded ramp; actualness is not asserted."
+      }
+    ],
+    "actual_base": {
+      "r": 4,
+      "L": 163,
+      "last_guarded_index": 215,
+      "first_barrier_failure": 216,
+      "constant_level_runs_after_p_inclusive": 115,
+      "longest_constant_level_run": 8,
+      "scope": "Actual base prefix only; no full cut or nonbase trajectory is asserted."
+    }
+  },
+  "sha256": {
+    "research_directions/post-stopping-carry-2026-12-08/arithmetic/CONSTANT_SLACK_RESIDENCE.md": "eebd7c7c89f82eadeaf654e39955e95c56c8ee22cd5509e55e71992d0d0c0cb8",
+    "research_directions/post-stopping-carry-2026-12-08/arithmetic/verify_slack_residence.py": "34ff8abfc994ef8767c4b776438389899892a8f217e2f2a7b31147f9893a0f89",
+    "research_directions/post-stopping-carry-2026-12-08/arithmetic/report_fragment.tex": "9c04e1a9e658036ed9789ba5e6905cb51525aec9ad956932f7a48b6517132f92",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md": "44e5658f378c8eed6ea039b72a26a7947a870509498b846f77f00b9f8d8d719b",
+    "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": "47c1dcefa6275e8bd708de46a1fc7511ff2f2c53a8fbbe98b5bb8d4376e25284",
+    "research_directions/source-occupation-2026-12-08/cover/DELAYED_BOUNDED_RAMP.md": "5271a0cb31e251fb700806e85e46f931403468941e9a20ae73c714b5ef0eacf6",
+    "research_directions/source-carry-upper-bound-2026-12-08/precision/PRECISION_STOPPED_CARRY.md": "0d86f0cbc36890359ad7fe56486c55907c9ff7cb7a32ad43480c2d957073e7f3",
+    "research_directions/switch-defect-continuation-2026-12-08/occupation/OCCUPATION_SPAN_VARIATION.md": "611ef5b599a44803f3626a38abd865f6bf0c6e7862b1b46b8701cf7e253e8fc6",
+    "research_directions/residual-slack-profiles/SLACK_OCCUPATION_AND_CARRY.md": "154888a4e5cb53a0dcf2954f7587549341b4c769e0d6a106ebed497a1d31400b",
+    "research_report/sections/background_words.tex": "35f41029a8e527fc8a688bac8b741faa667d1972ea8c3f6a02893ba45b4874b6"
+  },
+  "scope": [
+    "Exact finite mechanical factors and divisibility controls.",
+    "The only materialized prescribed source is the base r=4.",
+    "Formal ramps are negative controls for omission of actualness.",
+    "No new verification of the inherited logarithmic-form theorem.",
+    "No full post-stopping carry upper bound or renewal count is claimed."
+  ]
+}

@@ -7,10 +7,11 @@ accounted for. The required uniform source bound remains open.
 
 ## Current research checkpoints
 
-[PR #36](https://github.com/vkuncak/collatz/pull/36) publishes the frozen
+[Merged PR #36](https://github.com/vkuncak/collatz/pull/36) publishes the frozen
 source-bit checkpoint at **d47c63095e608ea2668aef52ec867f17a90574c1**.
-The next checkpoint is stacked directly on that head and adds the
-general-cutoff carry theorem and a report integration.
+The next checkpoint was based directly on that head and adds the
+general-cutoff carry theorem and the 443-page report. With its parent
+merged, it now targets main; subsequent work is stacked on it.
 
 - **The first block contributes a linear variation credit.** For the same
   depth-seven charged class, the sufficient source budget is now

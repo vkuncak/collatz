@@ -2,14 +2,14 @@
 
 Date: **8 December 2026 — research resumed with stacked PR checkpoints**.
 Canonical baseline: **main** at
-**64cfc1f84133411262219cd64539f2e278fc51a1**, after
-[merged PR #35](https://github.com/vkuncak/collatz/pull/35).
-First stacked checkpoint: [PR #36](https://github.com/vkuncak/collatz/pull/36),
-**research/source-bit-forcing-2026-12-08**, published and verified at
-**d47c63095e608ea2668aef52ec867f17a90574c1**, targets main.
+**93c1a8c6828f79d4362603674447db1177e3e247**, after
+[merged PR #36](https://github.com/vkuncak/collatz/pull/36).
+That first stacked checkpoint, **research/source-bit-forcing-2026-12-08**,
+was published and verified at **d47c63095e608ea2668aef52ec867f17a90574c1**.
+Its ancestry in the fetched main was verified after the merge.
 Current branch: **research/entry-cutoff-envelope-2026-12-08**, based on that
-exact published head. Its PR will target the PR #36 branch and follows it
-in merge order.
+exact published head. Because PR #36 is now merged, its PR targets main
+and follows PR #36 in merge order. No branch was rebased or force-pushed.
 
 ## Goal, authorization, and current ownership
 

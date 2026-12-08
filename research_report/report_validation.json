@@ -1,8 +1,8 @@
 {
   "schema_version": 25,
   "status": "passed",
-  "validated_at_utc": "2026-12-08T20:22:47.792578+00:00",
-  "validated_at_client": "2026-12-08T21:22:47.792578+01:00",
+  "validated_at_utc": "2026-12-08T20:24:33.701432+00:00",
+  "validated_at_client": "2026-12-08T21:24:33.701432+01:00",
   "client_review_date": "2026-12-08",
   "branch": "research/entry-cutoff-envelope-2026-12-08",
   "stack": {
@@ -10,7 +10,10 @@
     "first_pr_head": "d47c63095e608ea2668aef52ec867f17a90574c1",
     "first_pr_base": "main",
     "current_branch_base": "d47c63095e608ea2668aef52ec867f17a90574c1",
-    "current_pr_base": "research/source-bit-forcing-2026-12-08"
+    "current_pr_base": "main",
+    "first_pr_merged": true,
+    "verified_main_after_parent_merge": "93c1a8c6828f79d4362603674447db1177e3e247",
+    "parent_head_ancestry_in_main_verified": true
   },
   "prior_report_integration": "6dd2c79f97bd6cc985b8e41a6120b04640120529",
   "research_snapshot": "77de963bcc4f64dda544eea515426620cfcf52a3",

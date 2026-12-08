@@ -4,8 +4,9 @@ Updated: 8 December 2026, after the user explicitly requested stacked PRs.
 
 ## Canonical baseline and ordered checkpoints
 
-**main is the canonical home of merged research.** PR #35 is merged at
-`64cfc1f84133411262219cd64539f2e278fc51a1`. The user's latest request
+**main is the canonical home of merged research.** PR #36 is merged at
+`93c1a8c6828f79d4362603674447db1177e3e247`; ancestry of its exact
+published head was verified in the fetched main. The user's latest request
 supersedes the previous single-integration-branch workflow. Publish each
 coherent checkpoint, then continue immediately on a new branch based on
 its verified head; PRs are intended to merge into main in dependency order.
@@ -13,8 +14,8 @@ Do not merge or force-push without the corresponding authorization.
 
 | Branch | Exact base | Parent / intended order | Scope |
 |---|---|---|---|
-| `research/source-bit-forcing-2026-12-08` | `64cfc1f84133411262219cd64539f2e278fc51a1` | [PR #36](https://github.com/vkuncak/collatz/pull/36) targets main; merge first | Frozen head `d47c63095e608ea2668aef52ec867f17a90574c1`: first-block credit, source curvature and marked-family exclusion. |
-| `research/entry-cutoff-envelope-2026-12-08` | `d47c63095e608ea2668aef52ec867f17a90574c1` | Targets the PR #36 branch; merge second | Frozen research `77de963bcc4f64dda544eea515426620cfcf52a3`: general-cutoff ledger and exact source task; 443-page report integration follows. |
+| `research/source-bit-forcing-2026-12-08` | `64cfc1f84133411262219cd64539f2e278fc51a1` | [PR #36](https://github.com/vkuncak/collatz/pull/36) is merged | Frozen head `d47c63095e608ea2668aef52ec867f17a90574c1`: first-block credit, source curvature and marked-family exclusion. |
+| `research/entry-cutoff-envelope-2026-12-08` | `d47c63095e608ea2668aef52ec867f17a90574c1` | Targets main after PR #36 merged | Frozen research `77de963bcc4f64dda544eea515426620cfcf52a3`: general-cutoff ledger and exact source task; 443-page report integration `03eea51c6aa1f7d959f7e9055f5ff2d7737875a6`. |
 
 The merged `research/changing-slack-renewals-2026-12-08` remote branch
 has been deleted. Its research snapshots `29954f0`, `ce24e17` and report

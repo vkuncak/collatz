@@ -125,8 +125,9 @@ are archived byte for byte. Earlier editions remain in Git history and
 the history directory; archived links retain their original context.
 
 Main is canonical. [PR #36](https://github.com/vkuncak/collatz/pull/36)
-contains the first new research checkpoint. This report and the cutoff
-component are stacked on its exact published head. The
+contains the first new research checkpoint and is now merged. This report
+and the cutoff component were based on its exact published head and now
+target main, whose ancestry was verified after the merge. The
 [branch registry](../research_directions/BRANCHES.md) records dependencies,
 ownership and intended merge order. The 150-file relocation ledger and
 the separate four-file branch-plan archive remain intact; the retired

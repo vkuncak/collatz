@@ -1,0 +1,96 @@
+\subsection{Descending refinements of the expanding exits}
+\label{sufficientresidualdynamics:section}
+
+\source{research_directions/sufficient-set-residuals-2026-12-08/dynamics/POST_EXIT_RETURN_CYLINDERS.md}
+
+Keep $S=\{x>0:x\equiv20\pmod{27}\}$, the shortcut map $T$, and
+$F(x)=(81x+65)/64$ with exact word $111100$.  For $N\ge3$ and
+$h\ge1$, write
+\[
+ R_{N,h}=\{x>0:x\equiv20\pmod{3^N},\quad64^h\mid17x+65\}.
+\]
+The residual task uses $N=12$.  A source in $R_{N,h}$ has the
+first $h$ expanding returns.  Its next six parity bits have exactly
+$64$ binary lifts; the word $111100$ continues, and the other $63$
+words give exact exits.  This is a congruence partition, without an
+independence assumption.
+
+\begin{theorem}[A descending refinement of every exit word]
+\label{sufficientresidualdynamics:refinements}
+For a six-bit exit word $w\ne111100$, let $r_w$ be its endpoint
+residue modulo $27$ from a start of residue $20$.  There is a unique
+$d_w\in\{4,\ldots,21\}$ such that $20\,2^{d_w}\equiv r_w$
+modulo $27$.  Put
+\[
+ j=\lceil h/52\rceil,\qquad k=18j+d_w.
+\]
+The exact word $(111100)^h w0^k$, together with $x\equiv20$
+modulo $3^N$, specifies one nonempty progression modulo
+$3^N2^{6h+6+k}$.  Every positive source in that progression satisfies
+\[
+ y=T^{6h+6+k}(x)\in S,\qquad 0<y<x.
+\]
+\end{theorem}
+
+\begin{proof}
+Writing $a=81/64$ and retaining the additive term gives
+\[
+ \frac{F^h(x)}x
+ =a^h+\frac{65}{17x}(a^h-1)
+ \le\frac{81}{68}a^h-\frac{13}{68}\qquad(x\ge20).
+\]
+The integer comparison $81^{53}<68\,2^{330}$ implies
+$a^{52}/2^{18}<68/81<1$, hence $F^h(x)<2^{18j}x$.
+Also $T^6(z)\le(729/64)(z+1)-1<16z$ for $z\ge20$.
+Thus the six-bit exit endpoint is less than $2^{18j+4}x\le2^kx$;
+the final actual even steps yield strict descent relative to the
+original source.  Every $r_w$ is a unit modulo $27$, and $2$ has
+order $18$, giving membership in $S$.
+
+For actualness, a parity word of length $l$ and odd count $o$ has
+affine form $(3^o x+C)/2^l$ and exactly one source residue
+$x\equiv-C3^{-o}\pmod{2^l}$.  This terminal integrality forces
+each successive parity.  CRT with the ternary source congruence
+therefore gives the asserted infinite progression.
+\end{proof}
+
+The refinement selects exactly one of $2^k$ lifts of its six-bit
+exit class: before the final zeros, the endpoint progression has
+odd step $3^{N+4h+|w|_1}$.  The relative count of the stated rules
+inside the $63$ exits is exactly
+\[
+ \frac1{63}\sum_{w\ne111100}2^{-18\lceil h/52\rceil-d_w},
+\]
+which tends to zero as $h$ grows.  No whole exit class is claimed
+covered.  An independent simpler rule uses
+$(111100)^h0^{18\lceil h/52\rceil}$; at $N=12,h=1$ it gives
+\[
+\begin{aligned}
+ x&=5466127371023+8916100448256v,\\
+ y&=26390333+43046721v,\qquad v\ge0.
+\end{aligned}
+\]
+Keeping only eighteen added even steps for all $h$ fails: the exact
+inequality $81^{53}>2^{336}$ makes every source in the actual
+$(111100)^{53}0^{18}$ cylinder finish above its own start.
+
+\begin{proposition}[A necessary post-exit merger length]
+\label{sufficientresidualdynamics:length}
+If $x$ has the first $h\ge1$ expanding returns and a positive
+$y<x$ satisfies $T^u(y)=T^{6h+t}(x)$ with $u,t\ge0$, then
+\[
+ 81^h<2^{6h+t+u},\qquad t+u\ge\lfloor h/3\rfloor+1.
+\]
+\end{proposition}
+
+\begin{proof}
+For every positive integer $v$, $v/2\le T(v)\le2v$.  Hence
+$T^{6h+t}(x)>2^{-t}(81/64)^h x$, whereas $T^u(y)<2^ux$.
+Finally $(81/64)^3>2$ gives the integer lower bound.
+\end{proof}
+
+This excludes a uniformly bounded pair of post-exit and incoming
+merger words as a cover at unbounded repetition depth.  It excludes
+neither an earlier merger during the expanding stretch nor rules
+whose word lengths grow with $h$.  The common residual cylinders
+and remaining coverage obligation are retained in the source note.

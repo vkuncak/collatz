@@ -1,0 +1,18 @@
+{
+  "status": "accepted_with_stated_hypotheses",
+  "independent_assertions": 215,
+  "canonical_assertions_not_recounted": 18188,
+  "canonical_input_bindings_verified": 4,
+  "scope": "Ordinary proof and code review with independent actual-bit-lifting controls; no universal coverage claim or historical/formal replay.",
+  "sha256": {
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/POST_EXIT_RETURN_CYLINDERS.md": "c1b90fbf3b1985b80f2d2ff11c0e328b2552c2b236f7b4731da850ecf058c06e",
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/verify_post_exit_returns.py": "d63ebe2ab910c61864411750d902725a2b53bd581ca256b8e18bbb59f802b71a",
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/report_fragment.tex": "500dec289b45bc63af7787b4ceca50d88793e34ff1916766b4ab00f652a4d778",
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/validation.json": "d222626f2f520e6ddf6e504a595eddae0140d15af5773bd45da68ba002b925db",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/RESIDUAL_INVERSE_FAMILY.md": "ab9375476b48322c6e625783ee16c2e0037eb119d76f304ae9f4bb2fdbe68041",
+    "research_directions/sufficient-set-mergers-2026-12-08/expanding/EXPANDING_RETURN_CYLINDERS.md": "0728def270b43152efa2899f253f440fc138cb7872cee99cc3b988d237e980f8",
+    "research_directions/sufficient-set-residuals-2026-12-08/review/DYNAMICS_REVIEW.md": "e3194fa1b838b4b054f5d1c66cac88daaa40972370b47f0aaa2db6fa43fe5049",
+    "research_directions/sufficient-set-residuals-2026-12-08/review/verify_dynamics_review.py": "7426d3092ddbaffc1424052cf9a6ca8b77581bc48c9936e9b5c1351b5b3ab8ef",
+    "research_directions/sufficient-set-residuals-2026-12-08/review/dynamics_controls.json": "6774a2e3f804bbf402a5b130cc106b58f924524bbdca1058b21aafd1fd229832"
+  }
+}

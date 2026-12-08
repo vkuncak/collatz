@@ -1,0 +1,32 @@
+{
+  "independent_assertions": 137,
+  "primary_bindings_verified_separately": 9,
+  "scope": {
+    "all_primary_suites_independently_rerun": false,
+    "combined_ordinary_proof_review": true,
+    "direct_ancestor_barrier_applied_to_general_two_arm_mergers": false,
+    "external_peer_review_or_formal_verification": false,
+    "finite_prefix_non_descent_treated_as_nonconvergence": false,
+    "root_synthesis_scope_review": true,
+    "universal_smaller_S_coverage_proved": false,
+    "whole_exit_class_coverage_claimed": false
+  },
+  "sha256": {
+    "research_directions/sufficient-set-residuals-2026-12-08/NEXT_SOURCE_STEP.md": "ff2daa516fe8d1f0df33c213d639a2067f763b27eb36022d88943dd8b48c7e40",
+    "research_directions/sufficient-set-residuals-2026-12-08/PROVENANCE.md": "453848538dfedff87018e60f522fe93b94bc7b1e024d9ccb727dbbac6523a975",
+    "research_directions/sufficient-set-residuals-2026-12-08/README.md": "052e8b6c6319042735a92f9a36ae8cf0283cce56389eae9d495a6dbfeebb2160",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/RESIDUAL_INVERSE_FAMILY.md": "ab9375476b48322c6e625783ee16c2e0037eb119d76f304ae9f4bb2fdbe68041",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/report_fragment.tex": "b74ab78483a1a3daf31a0b33b254f98f93cfd6118d1d9d46cfba0f372e110c45",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/validation.json": "c1b158db10f2d19bb469f59d6ecb9eb99ac146f5209f00b475afdf7c48d07704",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/verify_residual_inverse.py": "0ca10aceff9374417492150ca39342ac6d2bfc9815262714b8ab93aacf85e312",
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/POST_EXIT_RETURN_CYLINDERS.md": "c1b90fbf3b1985b80f2d2ff11c0e328b2552c2b236f7b4731da850ecf058c06e",
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/report_fragment.tex": "500dec289b45bc63af7787b4ceca50d88793e34ff1916766b4ab00f652a4d778",
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/validation.json": "d222626f2f520e6ddf6e504a595eddae0140d15af5773bd45da68ba002b925db",
+    "research_directions/sufficient-set-residuals-2026-12-08/dynamics/verify_post_exit_returns.py": "d63ebe2ab910c61864411750d902725a2b53bd581ca256b8e18bbb59f802b71a",
+    "research_directions/sufficient-set-residuals-2026-12-08/progress_fragment.tex": "ad65ca164dd49fd6d7ab8abae75e156c3c5f70807aab5d7268ca6adfc85fb7c3",
+    "research_directions/sufficient-set-residuals-2026-12-08/review/global_controls.json": "b849cf6f39c51d1551bc218ef001a839e5d53feb4bd16d8402236fb75b12d741",
+    "research_directions/sufficient-set-residuals-2026-12-08/review/global_review.md": "9a550b20c7695e4a7c37eb306a7e6981c13e073541624ed92cfba0080a629893",
+    "research_directions/sufficient-set-residuals-2026-12-08/review/global_review.py": "8826d295d80b196d36fe1fd4022b914894a85a55c063d188091772803967eba1"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

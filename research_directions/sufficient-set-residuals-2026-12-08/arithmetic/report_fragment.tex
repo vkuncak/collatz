@@ -1,0 +1,113 @@
+\subsection{A direct-ancestor depth barrier and a new residual family}
+\label{sresidual:inverse}
+\source{research_directions/sufficient-set-residuals-2026-12-08/arithmetic/RESIDUAL_INVERSE_FAMILY.md}
+
+Let $S=\{x>0:x\equiv20\pmod{27}\}$, and write inverse operations
+in their order of application as $E(z)=2z$ and $O(z)=(2z-1)/3$.
+A positive integral inverse word is an actual forward path when
+reversed.  Once an inverse word develops a denominator divisible
+by three, its reduced numerator stays a unit modulo three under
+both operations; final integrality therefore forces every preceding
+inverse guard.
+
+\begin{theorem}[Odd-inversion barrier near the least member of $S$]
+\label{sresidual:depth}
+For $N\ge3$ and $x>0$ with $x\equiv20\pmod{3^N}$, a direct
+inverse word ending in $S$ and using at most $N-3$ odd inversions
+has endpoint at least $x$.  Its number of even inversions is unrestricted.
+\end{theorem}
+\begin{proof}
+With $k$ odd inversions and total length $d$, its affine expression is
+$y(x)=(2^d x-c)/3^k=\alpha x-\beta$, where $c,\beta\ge0$.
+If $k+3\le N$, then $y(x)-y(20)$ is a multiple of $27$.
+Thus $y(20)$ is integral, and the inverse-guard observation makes it
+positive.  Membership in $S$ gives $y(20)\ge20$, hence $\alpha\ge1$.
+Consequently
+\[
+ y(x)-x=(\alpha-1)(x-20)+y(20)-20\ge0.
+\]
+\end{proof}
+
+Any fixed finite list of direct inverse words therefore misses every
+smaller-$S$ certificate on some progression $20\pmod{3^N}$.
+CRT intersects that progression with arbitrarily long initial
+$(111100)^h$ words.  This excludes neither growing inverse-word
+families nor two-arm mergers.  For example, for $N\ge3,v\ge1$,
+\[
+ x=20+256\,3^Nv,\qquad y=20+192\,3^Nv
+\]
+have $0<y<x$, lie in $S$, and satisfy
+$T^8(x)=T^6(y)=1+9\,3^Nv$ with words $00100010$ and $001000$.
+
+The residual class $x=20+3^{12}t$ requires at least ten odd inversions
+for any direct smaller-$S$ ancestor.  The following family supplies
+an explicit variable-length certificate on a proper subset.
+
+\begin{theorem}[An unbounded inverse family in the residual class]
+\label{sresidual:family}
+Set $P=\mathtt{OEOOOEEEOEOEOOEEEOE}$.  For integers $r\ge9$,
+$t\ge0$ and $w>0$ with
+\[
+ 17+2^{19}t=3^{r-2}w,\qquad 2^rw\equiv7\pmod9,
+\]
+the actual inverse word $PO^r$ sends $x=20+3^{12}t$ to
+\[
+ y=3\,2^rw-1\in S,\qquad 0<y<x.
+\]
+Thus $T^{19+r}(y)=x$ with its exact reversed parity word.
+\end{theorem}
+\begin{proof}
+The fixed prefix has nine odd inversions and satisfies
+\[
+ P(x)=\frac{2^{19}x-1470946}{3^9}
+     =27(17+2^{19}t)-1=3^{r+1}w-1.
+\]
+It is a positive integer, so all its inverse guards hold.  The next
+$j$ odd inversions give $2^j3^{r+1-j}w-1$ for $0\le j\le r$.
+This proves positivity and the stated residue test.  Its full affine
+map is
+\[
+ y=\frac{2^{19+r}x-(1451263\,2^r+3^{9+r})}{3^{9+r}}.
+\]
+The slope is below one at $r=9$, since $2^{28}<3^{18}$, and then
+decreases by a factor $2/3$ per increment.  The offset is negative,
+proving strict size uniformly.
+\end{proof}
+
+For each $r\ge9$ this is exactly one parameter class modulo $3^r$,
+\[
+ t\equiv(7\,3^{r-2}2^{-r}-17)2^{-19}\pmod{3^r}.
+\]
+The classes are disjoint: their exact valuation is
+$v_3(17+2^{19}t)=r-2$.  For $r=9$ the displayed source and target are
+\[
+ \begin{split}
+ x&=7564531214+10460353203v,\\
+ y&=5241303551+7247757312v,\qquad v\ge0.
+ \end{split}
+\]
+The size threshold matters: $r=8,t=383$ instead gives
+$x=203541923<211544831=y$ despite the membership congruences.
+
+\begin{corollary}[Intersection at every expanding depth]
+\label{sresidual:intersection}
+For every $h\ge1,r\ge9$, one infinite progression modulo
+$3^{12+r}64^h$ satisfies this smaller-$S$ rule and has initial
+word $(111100)^h$.
+\end{corollary}
+\begin{proof}
+The repeated-word condition is
+$t\equiv-405(17\,3^{12})^{-1}\pmod{64^h}$.
+Its modulus is coprime to $3^r$, so CRT applies.
+\end{proof}
+
+From $F^h(x)$, the same certificate is
+$(EEOOOO)^hPO^r$, with $4h+9+r$ odd inversions.  It first undoes
+the expanding prefix; that prefix does not itself create the gain.
+For an arbitrary residual parameter let
+$b=v_3(17+2^{19}t)$ and $w=(17+2^{19}t)/3^b$.
+The exact new test is $b\ge7$ and $2^{b+2}w\equiv7\pmod9$.
+In particular, the entire deeper progression $x\equiv20\pmod{3^{13}}$
+fails this rule because $b=0$, and it still meets every repeated-word
+cylinder by CRT.  Other mergers on those remaining inputs are not
+excluded.  Universal smaller-$S$ coverage remains unproved.

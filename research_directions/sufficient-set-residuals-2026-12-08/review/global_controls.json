@@ -1,0 +1,145 @@
+{
+  "assertions": 137,
+  "authored_assertions_counted_as_independent": false,
+  "categories": {
+    "all_63_exit_residues_have_one_allowed_correction": 63,
+    "automatic_predecessor_cannot_drop_same_set_hypothesis": 1,
+    "common_remainder_excludes_the_new_inverse_family_on_whole_progression": 4,
+    "common_remainder_stays_above_own_source_through_the_full_finite_prefix": 2,
+    "covered_binary_refinement_is_proper_and_not_the_whole_exit": 3,
+    "direct_ancestor_barrier_retains_same_set_and_odd_count": 8,
+    "direct_barrier_does_not_require_an_even_step_cap": 2,
+    "entire_new_inverse_family_verified_in_forward_orientation": 4,
+    "exact_five_halvings_and_two_odd_steps_exclude_both_even_run_rules": 4,
+    "exact_remaining_length_and_finite_prefix_constants": 1,
+    "finite_congruence_density_is_for_refinements_only_and_shrinks": 1,
+    "finite_no_descent_prefix_has_the_required_growth_margin": 2,
+    "fixed_18_failure_and_offset_aware_52_budget_are_consistent": 1,
+    "fixed_18_rule_changes_at_the_actual_52_53_boundary": 2,
+    "fixed_two_arm_control_has_an_actual_common_checkpoint": 1,
+    "full_valuation_and_unit_condition_is_retained": 4,
+    "h14_negative_control_prevents_extending_the_no_descent_claim": 1,
+    "integer_arm_lower_bound_keeps_strict_and_small_h_cases": 7,
+    "negative_offset_is_retained_in_the_uniform_size_formula": 4,
+    "new_family_has_strict_size_and_both_source_memberships": 4,
+    "one_shorter_odd_run_satisfies_membership_but_fails_size": 1,
+    "positive_direct_family_respects_odd_depth_barrier": 4,
+    "positive_forward_rule_respects_remaining_length_lower_bound": 3,
+    "reviewed_fragments_have_no_hidden_control_bytes": 3,
+    "reviewed_source_paths_are_raw_and_resolve": 3,
+    "two_arm_control_is_smaller_same_set_but_outside_repeated_cylinder": 1,
+    "whole_post_exit_refinement_descends_below_original_source": 3
+  },
+  "details": {
+    "common_remainder": [
+      {
+        "h": 1,
+        "other_mergers_or_eventual_descent_excluded": false,
+        "prefix_length": 13,
+        "proved_no_descent_for_whole_progression": false,
+        "source": 1315316495,
+        "source_period": 13060694016
+      },
+      {
+        "h": 14,
+        "other_mergers_or_eventual_descent_excluded": false,
+        "prefix_length": 91,
+        "proved_no_descent_for_whole_progression": false,
+        "source": 2621173970859398799867996665991887,
+        "source_period": 3947352554507170672035992860360704
+      },
+      {
+        "h": 15,
+        "other_mergers_or_eventual_descent_excluded": false,
+        "prefix_length": 97,
+        "proved_no_descent_for_whole_progression": true,
+        "source": 159189212402366473033670619728892623,
+        "source_period": 252630563488458923010303543063085056
+      },
+      {
+        "h": 53,
+        "other_mergers_or_eventual_descent_excluded": false,
+        "prefix_length": 325,
+        "proved_no_descent_for_whole_progression": true,
+        "source": 80759147384538057908850674130446198783371508858227705845118451172901760953668381508455130419947419914959,
+        "source_period": 108974504290257060009416902132651482752311285830311222852488870953854234235704581876296287466591445057536
+      }
+    ],
+    "direct_scope": {
+      "barrier_for_general_two_arm_mergers_claimed": false,
+      "finite_words_examined": 255,
+      "unrestricted_even_counts_checked": [
+        18,
+        36
+      ],
+      "words_ending_in_S_at_20": 1
+    },
+    "independent_inverse_families": [
+      {
+        "r": 9,
+        "source_period": 10460353203,
+        "t": 14234,
+        "target_period": 7247757312,
+        "x": 7564531214,
+        "y": 5241303551
+      },
+      {
+        "r": 12,
+        "source_period": 282429536481,
+        "t": 523805,
+        "target_period": 57982058496,
+        "x": 278371453025,
+        "y": 57148944383
+      },
+      {
+        "r": 20,
+        "source_period": 1853020188851841,
+        "t": 60635687,
+        "target_period": 14843406974976,
+        "x": 32224290134987,
+        "y": 258129002495
+      },
+      {
+        "r": 60,
+        "source_period": 22528399544939174411840147874772641,
+        "t": 8048179785345747354735724913,
+        "target_period": 16320498564797493858533376,
+        "x": 4277132713303929319948108383489653,
+        "y": 3098530730941617769807871
+      }
+    ],
+    "post_exit_boundary_cases": [
+      {
+        "N": 3,
+        "exit": "000001",
+        "h": 1,
+        "k": 36,
+        "source_bits": 52,
+        "target_bits": 12
+      },
+      {
+        "N": 12,
+        "exit": "000100",
+        "h": 52,
+        "k": 22,
+        "source_bits": 358,
+        "target_bits": 350
+      },
+      {
+        "N": 13,
+        "exit": "100000",
+        "h": 53,
+        "k": 57,
+        "source_bits": 402,
+        "target_bits": 359
+      }
+    ],
+    "refinement_density": {
+      "factor": "2^(-18 ceil(h/52))",
+      "leading": "147557/44040192",
+      "whole_exit_cover_claimed": false
+    }
+  },
+  "primary_bindings_verified_separately": 9,
+  "status": "passed"
+}

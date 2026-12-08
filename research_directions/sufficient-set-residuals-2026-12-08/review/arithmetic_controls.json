@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "assertions": 462,
+  "categories": {
+    "independent_exact_leftovers": 3,
+    "independent_forward_affine_reconstruction": 9,
+    "independent_forward_source_congruence": 6,
+    "independent_integrality_invariant": 12,
+    "independent_odd_depth_barrier": 12,
+    "independent_printed_boundary_controls": 2,
+    "independent_same_set_and_size": 12,
+    "independent_source_coordinate_crt": 17,
+    "independent_two_arm_scope_control": 3,
+    "independent_whole_progression_endpoints": 6,
+    "independent_whole_progression_forward_guards": 374,
+    "reviewed_canonical_receipt_without_replay": 6
+  },
+  "canonical_primary_assertions_not_replayed": 1266
+}

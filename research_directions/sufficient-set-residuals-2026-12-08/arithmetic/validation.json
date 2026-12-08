@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "assertions": 1266,
+  "categories": {
+    "actual_repeated_return_prefix": 60,
+    "base_member_forces_noncontracting_slope": 6,
+    "complete_forward_word_and_orientation": 72,
+    "coprime_parameter_crt_intersection": 20,
+    "crt_merger_to_original_smaller_source": 60,
+    "deeper_source_neighborhood_meets_every_repeat_depth": 4,
+    "endpoint_inverse_retains_free_source_digits": 60,
+    "exact_family_filter_matches_class": 4,
+    "exact_residue_and_normalized_unit": 24,
+    "explicit_uncovered_subprogression_for_this_rule": 4,
+    "final_integrality_and_all_inverse_guards": 515,
+    "first_displayed_family": 1,
+    "first_displayed_repeated_intersection": 1,
+    "full_inverse_affine_identity": 24,
+    "integral_inverse_paths_stay_positive": 82,
+    "intersected_family_coefficientwise_inverse_guards": 20,
+    "lower_run_boundary_negative_size_control": 1,
+    "nontrivial_member_depth_controls_present": 1,
+    "odd_depth_boundary_on_unbounded_progressions": 12,
+    "one_accepted_of_six_unit_classes_at_eligible_depth": 11,
+    "prefix_actual_source_controls": 4,
+    "prefix_affine_identity": 1,
+    "prefix_complete_base_path": 1,
+    "prefix_exact_constants": 1,
+    "prefix_uniform_coefficientwise_guards": 1,
+    "strict_smaller_same_set_progression": 72,
+    "two_arm_scope_countercontrol_exact_words": 12,
+    "two_arm_scope_countercontrol_membership_and_size": 12,
+    "uniform_size_slope_and_offset": 24,
+    "unit_membership_condition_is_necessary": 66,
+    "valuation_and_unit_leftover_partition": 66,
+    "whole_family_coefficientwise_inverse_guards": 24
+  },
+  "family_examples": [
+    {
+      "r": 9,
+      "t_residue": 14234,
+      "t_modulus": 19683,
+      "x_base": 7564531214,
+      "x_step": 10460353203,
+      "y_base": 5241303551,
+      "y_step": 7247757312
+    },
+    {
+      "r": 10,
+      "t_residue": 25169,
+      "t_modulus": 59049,
+      "x_base": 13375838549,
+      "x_step": 31381059609,
+      "y_base": 6178556927,
+      "y_step": 14495514624
+    },
+    {
+      "r": 11,
+      "t_residue": 12047,
+      "t_modulus": 177147,
+      "x_base": 6402269747,
+      "x_step": 94143178827,
+      "y_base": 1971554303,
+      "y_step": 28991029248
+    },
+    {
+      "r": 12,
+      "t_residue": 523805,
+      "t_modulus": 531441,
+      "x_base": 278371453025,
+      "x_step": 282429536481,
+      "y_base": 57148944383,
+      "y_step": 57982058496
+    }
+  ],
+  "repeat_intersections": [
+    {
+      "h": 1,
+      "r": 9,
+      "x": 624725370191,
+      "y": 432858984959,
+      "source_modulus": 669462604992
+    }
+  ],
+  "scope": "Exact bounded identity and guard controls; uniform results rely on ordinary proofs. No universal smaller-S coverage or historical suite replay.",
+  "sha256": {
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/RESIDUAL_INVERSE_FAMILY.md": "ab9375476b48322c6e625783ee16c2e0037eb119d76f304ae9f4bb2fdbe68041",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/verify_residual_inverse.py": "0ca10aceff9374417492150ca39342ac6d2bfc9815262714b8ab93aacf85e312",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/report_fragment.tex": "b74ab78483a1a3daf31a0b33b254f98f93cfd6118d1d9d46cfba0f372e110c45",
+    "research_directions/sufficient-set-mergers-2026-12-08/expanding/EXPANDING_RETURN_CYLINDERS.md": "0728def270b43152efa2899f253f440fc138cb7872cee99cc3b988d237e980f8",
+    "research_directions/sufficient-set-mergers-2026-12-08/global/SUFFICIENT_SET_GLOBAL_BRIDGE.md": "af24697be3c52525b470533c082ed6f513676456074d267f6ac44e6b21167ec4"
+  }
+}

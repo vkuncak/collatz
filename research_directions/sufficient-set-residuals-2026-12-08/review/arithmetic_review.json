@@ -1,0 +1,13 @@
+{
+  "status": "accepted_with_stated_hypotheses",
+  "independent_assertions": 462,
+  "sha256": {
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/RESIDUAL_INVERSE_FAMILY.md": "ab9375476b48322c6e625783ee16c2e0037eb119d76f304ae9f4bb2fdbe68041",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/verify_residual_inverse.py": "0ca10aceff9374417492150ca39342ac6d2bfc9815262714b8ab93aacf85e312",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/report_fragment.tex": "b74ab78483a1a3daf31a0b33b254f98f93cfd6118d1d9d46cfba0f372e110c45",
+    "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/validation.json": "c1b158db10f2d19bb469f59d6ecb9eb99ac146f5209f00b475afdf7c48d07704",
+    "research_directions/sufficient-set-residuals-2026-12-08/review/ARITHMETIC_REVIEW.md": "9f7a9a3a7b435cf5297a0f3360d061f6d3b6d1e46caf4ce0d6846318cd2604d8",
+    "research_directions/sufficient-set-residuals-2026-12-08/review/verify_arithmetic_review.py": "68de98d185277291ec8591898b8bc792026daf49d0476df3757d8988da6c6a03",
+    "research_directions/sufficient-set-residuals-2026-12-08/review/arithmetic_controls.json": "3b2aab9ae0a7d19aa7f3df20f6e09f4cf05a88e8f259a4a84f21f5973f525260"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "assertions": 483,
+  "categories": {
+    "candidate_carry_corridor": 12,
+    "candidate_count_upper_bound": 3,
+    "candidate_enumeration_not_actual_endpoint_claims": 2,
+    "candidate_membership_and_original_target": 12,
+    "candidate_pair_exact_gcd": 66,
+    "candidate_pair_parity_and_spacing": 66,
+    "candidate_pair_real_closeness_despite_height": 66,
+    "candidate_pair_sharp_spacing_height": 66,
+    "candidate_pair_summary": 1,
+    "candidate_pair_terminal_precision_height": 66,
+    "candidate_shifted_cofactor_corridor": 36,
+    "exact_central_band_and_carry_corridor": 10,
+    "exact_shifted_cofactor_corridor": 2,
+    "full_source_cofactor_identity_on_actual_prefix": 16,
+    "inherited_rotation_calibration_application_only": 3,
+    "negative_control_missing_central_placement": 2,
+    "negative_control_missing_odd_endpoint": 2,
+    "original_target_guards_on_actual_prefix_only": 16,
+    "prescribed_base_source_and_actual_prefix": 20,
+    "proper_subinterval_stronger_height": 16
+  },
+  "scope": {
+    "actual_prescribed_source": {
+      "j": 0,
+      "r": 4,
+      "L": 163
+    },
+    "actual_prefix_length": 16,
+    "actual_prefix_total": 51,
+    "candidate_endpoint_count_is_not_actual_survivor_count": true,
+    "actual_endpoint_at_n_not_asserted": true,
+    "nonbase_trajectory_not_materialized": true,
+    "generic_negative_controls_are_not_prescribed_sources": true,
+    "rotation_calibration_is_inherited_not_reproved": true,
+    "candidate_ratios_are_not_simultaneous_actual_rows": true
+  },
+  "base_candidate_data": {
+    "n": 346,
+    "m": 330,
+    "critical_total": 639,
+    "terminal_precision": 647,
+    "band_width": {
+      "numerator": "186427258822922670142433041779769295194304300564415420801907389789123479019391127316220911762964264403578806035080796527018397206819713220589391641678590819120832707906312322237255791868640622343313031814426635876631177446666088114285733174931225",
+      "denominator": "5121035084451728082493326175273925988207174391538617467184325999434780598643941430928459930269353695290570171335756728662442599670363672381719057448190077475401081021066763180899644123580273170991845132392360910321938494492781922271613857824768"
+    },
+    "band_width_strict_integer_bracket": [
+      36,
+      37
+    ],
+    "first_candidate": "22058905633630625559373681329974072510627341517771",
+    "candidate_offsets": [
+      0,
+      2,
+      6,
+      8,
+      12,
+      14,
+      18,
+      20,
+      24,
+      26,
+      30,
+      32
+    ],
+    "candidate_pairs": 66,
+    "minimum_reduced_coordinate_bitlength": 648,
+    "proper_subinterval_width": 14,
+    "proper_subinterval_candidates": 6
+  },
+  "sha256": {
+    "research_directions/endpoint-height-selection-2026-12-08/strategy/CENTRAL_BAND_CANDIDATE_HEIGHT.md": "9c47b4901be0e8610870e5dda5b300423ab1d0a2dfd361551263134beecbec94",
+    "research_directions/endpoint-height-selection-2026-12-08/strategy/verify_central_band.py": "260a25727e29c0e8fa856083fe7c4f92e79d3813ed449c8efdb9c8351f19b77d",
+    "research_directions/endpoint-height-selection-2026-12-08/strategy/report_fragment.tex": "f6ca48c6443d7eed00ce5aff60c5aa5a9b643757a13cec40c4f83264e2f6e120",
+    "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55",
+    "research_directions/residual-prefix-suffix/PREFIX_SUFFIX_BRIDGES.md": "247d002b5da1d905275cd8ec68cdd98ea97a1bde9240f48bc0c0fdc2bb1d46a5",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/ENDPOINT_FILTER_AND_COFACTOR_HEIGHT.md": "c8e9052a3267ef2ad7fdd9ec79d2f89b201c3c41ea4a151ab635f657a0f118cf"
+  }
+}

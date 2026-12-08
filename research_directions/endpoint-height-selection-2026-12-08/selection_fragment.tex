@@ -1,0 +1,94 @@
+\subsection{Shallow terminal anchors for the new source task}
+\label{endpointselection:anchors}
+
+The full-exposure ledger leaves the source estimate
+$\mathcal W^\star\le21000m$ open. Every charged block has a distinct
+terminal $a\in[p,n-1]$ with $0\le\delta_a\le5$, regardless of its
+incoming slack. Thus this all-charge task can use terminal indices
+as arithmetic anchors without an entry cutoff.
+
+\begin{lemma}[Many eligible terminal anchors]
+\label{endpointselection:count}
+If $\mathcal W^\star>21000m$, at least
+\[
+ \max\!\left(0,
+ \left\lfloor\frac{21000m}{100304}\right\rfloor+1-14\right)
+\]
+charged terminals satisfy $a\le n-15$. Each has a valuation one among
+its next fifteen actual guarded steps. At least
+\[
+ \left\lfloor\frac{21000m}{100304}\right\rfloor
+       +3-\left\lceil\frac L3\right\rceil>0
+\]
+also satisfy $a\ge\lceil L/3\rceil$.
+\end{lemma}
+\begin{proof}
+Since $3^{15}<2^{24}$, a charged terminal with $a\le n-15$ satisfies
+\[
+ S_{a+15}-S_a\le U_{a+15}-U_a+\delta_a\le24+5=29.
+\]
+Fifteen positive valuations all at least two would sum to thirty.
+Every charged weight is at most 100304; a strict violation therefore
+requires more than $21000m/100304$ blocks. Only fourteen terminal
+positions lie after $n-15$. At most $\lceil L/3\rceil-p$ more precede
+$\lceil L/3\rceil$. This gives both counts. Positivity follows from
+$m\ge2L-16$ and
+\[
+ \frac{21000m}{100304}
+ -\left(\left\lceil\frac L3\right\rceil-2\right)
+ \ge\frac{25696L-606784}{300912}>0
+ \qquad(L\ge163).
+\]
+The final truncated block is counted once; no guard at $n+1$ is used.
+\end{proof}
+\source{research_directions/endpoint-height-selection-2026-12-08/NEXT_SOURCE_STEP.md}
+
+At such an anchor choose the valuation-one witness at $a+l+1$,
+$0\le l<15$. The endpoint precision theorem applies for
+$P_{a+l}\le B\le P_n$. A sufficient missing implication is that some
+such anchor and precision admit coprime odd $u,v$ with
+\[
+ |u|,|v|<2^{h_B},\qquad
+ v+3^{L+a+2}u\equiv0\pmod{2^B},
+\]
+\[
+ h_B=\left\lfloor\frac{B}{1672036692832000(r+2)}\right\rfloor\ge2.
+\]
+The arithmetic certificate would reject this pair and exclude the
+weight violation. Neither the anchor count nor the lattice equality
+constructs it. The anchor residues remain dependent powers of one source.
+
+\begin{lemma}[Nonzero generic vector at a late anchor]
+\label{endpointselection:nonzero}
+At an eligible anchor with $a\ge\lceil L/3\rceil$ and any
+$2\le B\le P_n$, the ordinary residue-pigeonhole vector satisfies
+\[
+ 1\le u\le2^{\lfloor B/2\rfloor},\quad
+ 0<|v|<2^{\lceil B/2\rceil},\quad
+ v+3^{L+a+2}u\equiv0\pmod{2^B},
+\]
+and $u3^{L+a+2}+v\ne0$.
+\end{lemma}
+\begin{proof}
+Use the inherited residue-pigeonhole construction. The late anchor,
+$\kappa>3/2$ and $P_n<4L$ imply
+\[
+ |v|<2^{2L}<3^{L+a+2}.
+\]
+As $u\ge1$, the linear-form expression is positive.
+\end{proof}
+
+If $u$ is even, its exact dyadic normalization loses the corresponding
+precision bits. Nonvanishing is preserved, but the generic height
+remains far larger than the required $h_B$. A coefficient representation
+at the lowered precision also requires that precision to remain in the
+valuation-one witness range. The direct-pair certificate retains its
+separate explicit cap.
+
+The next substantive task is a source-dependent proof of the new weighted
+budget, or the sufficient count $5\mathcal B^\star\le m$, for the same
+actual ordered word and full endpoint. The endpoint-height diagnoses
+identify specific inadequate constructions; they do not rule out a
+coupled word and source-inverse argument. Other bands, totals, parameter
+classes and universal coverage remain outside this conditional criterion.
+

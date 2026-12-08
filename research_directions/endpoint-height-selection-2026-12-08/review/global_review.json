@@ -1,0 +1,30 @@
+{
+  "status": "accepted_with_stated_hypotheses",
+  "independent_assertions": 318,
+  "primary_receipt_bindings_verified_separately": 19,
+  "sha256": {
+    "research_directions/renewal-depth-budget-2026-12-08/TERMINAL_DEPTH_BUDGET.md": "f0d82aaad5e049d9ecfc6a8535bbe2482ee7fa50c05e3a0834b3b2fff36b4b53",
+    "research_directions/precision-constrained-lattice-2026-12-08/arithmetic/PRECISION_CONSTRAINED_LATTICE.md": "1114ee556a7f6b51c48f0f9f4601f669b5f4dd42b40c612c728a0bc6d1b3c9b5",
+    "research_directions/precision-constrained-lattice-2026-12-08/geometry/ODD_COEFFICIENT_SELECTION.md": "d5882da4f793fbc7bde684d6e2ed1e700dbd04d55c33aacfdb21b2843d20cab2",
+    "research_directions/source-cofactor-relations-2026-12-08/arithmetic/SMALL_COMBINATION_CERTIFICATE.md": "98fb29b7a25a68ed4859a8cf44d5b74df9146447e02970da5120165884a7bffc",
+    "research_directions/source-contract-tests-2026-12-08/AGGREGATE_LOSS_CALIBRATION.md": "824777c78a291bb015292aa048d16c4469791e06cfc82fa40fb1f5a8f0018a55",
+    "research_directions/entry-cutoff-envelope-2026-12-08/CUTOFF_ENVELOPE.md": "7fd5dd7bd66581d4477f4a41194265937c72486e675a9043f8777db7d584390a",
+    "research_directions/residual-carry-lifting/BEATTY_CARRY_PRUNING.md": "2642ed214bdf8abc4df435e3a626fa9e229263a86a3868d1a36a2806f955797d",
+    "research_directions/endpoint-height-selection-2026-12-08/arithmetic/ENDPOINT_PRECISION_AND_HEIGHT.md": "c8d5d95c0d61c64ebafad33aec2339a5c65e59f09bc56bb0bef7be6dc065355d",
+    "research_directions/endpoint-height-selection-2026-12-08/arithmetic/verify_endpoint_height.py": "eb7e644bcc085676a1981a2cd9319e464e8b0aa48ce2ef68561d1ae903f39043",
+    "research_directions/endpoint-height-selection-2026-12-08/arithmetic/report_fragment.tex": "90af14df6c804eea80bb7c5bf3ac746333ee79bc76069c33ab3b57b8d7342467",
+    "research_directions/endpoint-height-selection-2026-12-08/arithmetic/validation.json": "0e687e2ca41821cb8b410f7b93f6a7d62c672796384f8b810f36ac75bd5b7f80",
+    "research_directions/endpoint-height-selection-2026-12-08/dynamics/FULL_EXPOSURE_BUDGET.md": "8f2fac438546bf6ec47a47c55772d2c993893ea3df110fff9940d9ab800617d3",
+    "research_directions/endpoint-height-selection-2026-12-08/dynamics/verify_full_exposure.py": "58aa69ffdda10e4e120d797396d59faba0dca913f395cf60c929aeb2340f175b",
+    "research_directions/endpoint-height-selection-2026-12-08/dynamics/report_fragment.tex": "5645be64e145be561c1fcaeb551f3d5bb139727f1e9a18bf603ce0bf4542f4a9",
+    "research_directions/endpoint-height-selection-2026-12-08/dynamics/validation.json": "cdbeab62a4938f269323a8a5db4934d88b9561b3e31b5e7fe3a2fedbfa87efbc",
+    "research_directions/endpoint-height-selection-2026-12-08/NEXT_SOURCE_STEP.md": "9475f1b08c50da2f6269e0bbc7c870dbb76b4071f90d4e8c5d3aeada78ced60a",
+    "research_directions/endpoint-height-selection-2026-12-08/selection_fragment.tex": "01080c5a4a5a5e952f948d51c44cbf8908311cb9435bc84b8b42a5485e998614",
+    "research_directions/endpoint-height-selection-2026-12-08/dynamics/INCOMING_STATE_COMPLETION.md": "45848d64c303e5083eaf600a77b10e31ab23727fa02525e427f76a49bf1c2180",
+    "research_directions/entry-cutoff-envelope-2026-12-08/arithmetic/ENDPOINT_FILTER_AND_COFACTOR_HEIGHT.md": "c8e9052a3267ef2ad7fdd9ec79d2f89b201c3c41ea4a151ab635f657a0f118cf",
+    "research_directions/endpoint-height-selection-2026-12-08/review/GLOBAL_REVIEW.md": "7e49135e5651481a48c98d4b4aaf05c6c5a54f125d4c9d11a77c1e8d8db52f15",
+    "research_directions/endpoint-height-selection-2026-12-08/review/verify_global_review.py": "867bd3cf40730a0272eedbff5397c8cd14c0e5ec07a3100fded13f035f3c691f",
+    "research_directions/endpoint-height-selection-2026-12-08/review/global_controls.json": "ac4f8e219ca65204a7a04e21933f1e03850317f71caa23e3075d5f98320ea203"
+  },
+  "scope": "Focused independent review of arithmetic, full-exposure dynamics and root selection. The reviewer-authored strategy note and its 483 primary controls are excluded from this independent mathematical count. Canonical primary suites are not rerun or recounted."
+}

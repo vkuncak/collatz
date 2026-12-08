@@ -10,15 +10,29 @@ A source-family result or conditional endpoint exclusion is an intermediate
 milestone; completion means a valid argument for every positive integer.
 Do not infer closeness to a proof from the number of intermediate results.
 
-The user authorized autonomous continuation and stacked PR checkpoints on
-8 December 2026. At each substantive milestone, publish a reviewable PR,
-then continue on a new branch based on the preceding checkpoint without
-waiting for the user to review or merge it. Set each PR's base to its
-unmerged predecessor; if that predecessor is already merged, use the
-appropriate updated main baseline. Record the stack, proof status, and
-next concrete obligation in CONTINUATION.md. Preserve checkpoint commits
-and verify published heads. This authorization does not include merging
-or force-pushing PRs.
+The user authorized autonomous research and PR checkpoints on 8 December
+2026, then requested that research be consolidated on main wherever
+possible. Treat main as the canonical home of completed work. Prefer one
+temporary integration/PR branch based on current main; keep parallel
+research directions in separate directories on that branch. Continue
+authorized research without waiting for review, recording coherent
+checkpoint commits on the current integration branch while its PR is
+open. Keep its description and CONTINUATION.md current as scope grows.
+
+After the user merges a checkpoint, fetch main and continue from that
+updated baseline. Avoid creating a long stack or a separate branch for
+each mathematical direction. If an additional branch is necessary for
+isolation, record its name, exact base, focused task, owned paths,
+dependencies, and intended integration order in CONTINUATION.md; include
+instructions that prevent parallel edits to shared files. The latest
+main-consolidation preference supersedes the earlier default of opening
+a new stacked branch after every milestone. Frozen historical workflow
+notes retain their original dates and do not override this policy.
+
+Preserve checkpoint commits, push coherent work before accumulating a
+large unpublished local state, and verify published heads. The PR
+workflow remains in place; merging or force-pushing requires the
+corresponding authorization.
 
 ## Start and resume
 

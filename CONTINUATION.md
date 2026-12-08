@@ -1,24 +1,53 @@
 # Current continuation checkpoint
 
-Date: **8 December 2026 — renewal carry priced by terminal depth**.
-Branch: research/renewal-depth-budget-2026-12-08.
-Stack base: main **47174a6d1089bac15c7f910cd7122cc40e57f62e**, after
-[merged PR #33](https://github.com/vkuncak/collatz/pull/33).
-Frozen new research milestone: **a0651647de500d94d3e80614b4aecd3d93949fcf**.
+Date: **8 December 2026 — recovery after PR #34 merged**.
+Canonical branch: **main**, now at
+**e731a87a42f0c29361c10958a13299b836807c8e** after
+[merged PR #34](https://github.com/vkuncak/collatz/pull/34).
+Current temporary integration branch:
+**research/changing-slack-renewals-2026-12-08**, based on that main commit.
+Published recovery record: **552844dcabe682545be6d05d5052fb37045f5779**.
+Last completed frozen mathematical milestone:
+**a0651647de500d94d3e80614b4aecd3d93949fcf**.
+
+The recovered workspace had reverted to an older checkout. All published
+work was restored from GitHub; unpublished local commit `61b44857` and
+its report were missing. The [recovery record](research_directions/changing-slack-renewals-2026-12-08/RECOVERY.md)
+preserves the lost work's scope and the exact limitations of reconstruction.
+Fresh proofs, checks and report review are being generated. Earlier lost
+receipts and failed image reads are not current verification.
+
+## Active branch scope and consolidation
+
+The user's latest preference is to consolidate research on **main**.
+Use this one integration branch for the reconstructed changing-slack
+residence proof, exact source-word capacities, proof-completion contract,
+report update, and subsequent bounded-entry research while its PR remains
+open. All parallel directions use distinct component subdirectories;
+the lead owns report files, root guidance, integration and Git mutations.
+There are no additional active research branches in this continuation.
+
+Publish reviewable checkpoint commits and continue on this branch without
+waiting for a review. After a user merge, fetch main and use the updated
+baseline for the next temporary branch. If another branch becomes
+necessary, record its exact base, focused task, owned paths, dependencies
+and integration order here. Do not merge or force-push without the
+corresponding authorization. See the current policy in [AGENTS.md](AGENTS.md).
 
 ## Ultimate goal and authorized continuation
 
 The user's goal is **to prove the Collatz conjecture by completing this
 strategy**, including every implication needed for universal coverage.
-The user explicitly authorized **stacked PRs as checkpoints and immediate
-continuation without waiting for review or merge**. Use a new branch on
-the preceding checkpoint and target its unmerged branch; use updated main
-when the predecessor is already merged. Preserve checkpoint commits,
-verify published heads, and continue research after opening each PR.
-Merging or force-pushing is not authorized by this instruction.
+The user explicitly authorized **PR checkpoints and immediate continuation
+without waiting for review or merge**, then requested consolidation on
+main. Use the current single-integration-branch policy above. Preserve
+checkpoint commits, verify published heads, and continue research after
+publishing. Merging or force-pushing is not authorized by this instruction.
 
 See [AGENTS.md](AGENTS.md) and the recorded
-[goal and workflow](research_directions/renewal-depth-budget-2026-12-08/GOAL_AND_WORKFLOW.md).
+[original goal and workflow](research_directions/renewal-depth-budget-2026-12-08/GOAL_AND_WORKFLOW.md).
+That frozen note predates the latest branch-consolidation preference;
+the current AGENTS.md policy controls the continuation.
 A source-family band exclusion is an intermediate theorem. Other bands,
 lower totals, residual parameter branches, coefficient crossing, and
 complementary universal certificate coverage must still be proved.

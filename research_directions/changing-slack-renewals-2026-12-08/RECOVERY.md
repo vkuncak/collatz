@@ -103,10 +103,14 @@ are treated as a completed subsequent repository checkpoint.
 
 ## Continuation and publication
 
-The user's authorization for autonomous research and stacked PR checkpoints
-continues. PR #34 is now merged, so this checkpoint starts from updated
-main. After publication, continue from its branch if it remains unmerged,
-or from updated main if it has been merged. Do not merge or force-push.
+The user's authorization for autonomous research and PR checkpoints
+continues. Their subsequent preference is to consolidate work on main,
+using one temporary integration branch rather than a long branch stack.
+PR #34 is now merged, so this checkpoint starts from updated main. Keep
+parallel directions in separate directories on this branch while its PR
+is open; after a user merge, continue from updated main. Any necessary
+extra branch must have its focus, base, owned paths and integration order
+recorded in CONTINUATION.md. Do not merge or force-push without authorization.
 Push coherent recovery commits before allowing another large accumulation
 of unpublished local work. A new chat is optional; it does not itself
 restore missing execution-state files.

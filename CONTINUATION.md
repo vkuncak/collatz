@@ -1,69 +1,79 @@
 # Current continuation checkpoint
 
-Date: **8 December 2026 — bounded-entry checkpoint on the consolidated PR**.
-Canonical branch: **main**, now at
-**e731a87a42f0c29361c10958a13299b836807c8e** after
-[merged PR #34](https://github.com/vkuncak/collatz/pull/34).
-Current temporary integration branch:
-**research/changing-slack-renewals-2026-12-08**, based on that main commit.
-Published recovery record: **552844dcabe682545be6d05d5052fb37045f5779**.
-Current frozen mathematical milestone:
-**ce24e17e00c842717728ec060a246727d5655d84** (pushed and verified).
-[PR #35](https://github.com/vkuncak/collatz/pull/35) targets main and contains
-both this bounded-entry checkpoint and the preceding reconstruction.
-The changing-slack milestone **29954f07112df5041d64955940ec773968b32b8e**
-and its 418-page report integration **e5fdc6e6b1719fa95c56d07cd08390aa83325a0d**
-are preserved separately on this same branch.
-The published terminal-depth milestone **a0651647de500d94d3e80614b4aecd3d93949fcf**
-is preserved unchanged.
+Date: **8 December 2026 — research resumed with stacked PR checkpoints**.
+Canonical baseline: **main** at
+**64cfc1f84133411262219cd64539f2e278fc51a1**, after
+[merged PR #35](https://github.com/vkuncak/collatz/pull/35).
+Current branch: **research/source-bit-forcing-2026-12-08**, based on that
+exact main commit. Its first new PR will target main. The next checkpoint
+will branch from its published head and target that PR branch.
 
-The recovered workspace had reverted to an older checkout. All published
-work was restored from GitHub; unpublished local commit `61b44857` and
-its report were missing. The [recovery record](research_directions/changing-slack-renewals-2026-12-08/RECOVERY.md)
-preserves the lost work's scope and the exact limitations of reconstruction.
-The current reconstruction has fresh proofs, checks and report review.
-Earlier lost receipts and failed image reads are not current verification.
+## Goal, authorization, and current ownership
 
-## Active branch scope and consolidation
+The user requests research with the ultimate goal of proving the Collatz
+conjecture, and explicitly authorizes **stacked PR checkpoints and immediate
+continuation**. This latest request supersedes the earlier preference for
+one integration branch. Main remains the canonical home of merged work.
+Record exact dependencies and merge order in the
+[branch registry](research_directions/BRANCHES.md). Do not merge or
+force-push without the corresponding authorization.
 
-The user's latest preference is to consolidate research on **main**.
-Use this one integration branch for the reconstructed changing-slack
-residence proof, exact source-word capacities, proof-completion contract,
-report update, and subsequent bounded-entry research while its PR remains
-open. All parallel directions use distinct component subdirectories;
-the lead owns report files, root guidance, integration and Git mutations.
-There are no additional active research branches in this continuation.
+The lead owns shared guidance, report, aggregate review and Git. Parallel
+work is isolated under `research_directions/source-bit-forcing-2026-12-08/`:
+arithmetic owns source curvature/inverse lifts, dynamics owns first-block
+variation credit, and strategy owns repeated-ramp exclusion and source-target
+quantifiers. Each direction receives an independent cross-review.
+Subsequent work uses a fresh component; do not edit frozen sources in place.
 
-Publish reviewable checkpoint commits and continue on this branch without
-waiting for a review. After a user merge, fetch main and use the updated
-baseline for the next temporary branch. If another branch becomes
-necessary, record its exact base, focused task, owned paths, dependencies
-and integration order here. Do not merge or force-push without the
-corresponding authorization. See [AGENTS.md](AGENTS.md) and the
-[branch registry](research_directions/BRANCHES.md). Four unique planning
-notes from legacy branches are preserved under historical/ with exact
-original-commit bindings; no additional active direction remains there.
+## Current research result and precise remaining gap
 
-## Ultimate goal and authorized continuation
+The [new component](research_directions/source-bit-forcing-2026-12-08/README.md)
+proves three results. First, a formal first-block carry/variation credit
+makes `W_(<=7)<=1500m` or `67 B_(<=7)<=m` sufficient for the retained
+strict-loss contradiction when m>=147377. Second, exact source curvature
+and a common 55-bit slope give explicit modular inverse refinements and
+precision-doubling lifts. Third, every member of the exponential marked
+formal family is excluded as an actual nonbase source prefix by its long
+initial valuation-three run and the inherited late-repetition theorem.
 
-The user's goal is **to prove the Collatz conjecture by completing this
-strategy**, including every implication needed for universal coverage.
-The user explicitly authorized **PR checkpoints and immediate continuation
-without waiting for review or merge**, then requested consolidation on
-main. Use the current single-integration-branch policy above. Preserve
-checkpoint commits, verify published heads, and continue research after
-publishing. Merging or force-pushing is not authorized by this instruction.
+The source weight/count premise remains **unproved**. Excluding the marked
+family does not exclude arbitrary first-overweight prefixes. The
+[next source task](research_directions/source-bit-forcing-2026-12-08/NEXT_SOURCE_TASK.md)
+keeps the exact final charge, the full endpoint hypotheses, and the
+stronger quantifiers of an optional first-overweight assertion separate.
 
-See [AGENTS.md](AGENTS.md) and the recorded
-[original goal and workflow](research_directions/renewal-depth-budget-2026-12-08/GOAL_AND_WORKFLOW.md).
-That frozen note predates the latest branch-consolidation preference;
-the current AGENTS.md policy controls the continuation.
-A source-family band exclusion is an intermediate theorem. Other bands,
-lower totals, residual parameter branches, coefficient crossing, and
-complementary universal certificate coverage must still be proved.
-The ultimate goal is not a claim that a complete proof is close.
+The three primary suites passed **97,946 exact controls** (10,322 arithmetic,
+19,776 dynamics, 67,848 strategy), with **236 separate independent review
+controls**. The aggregate verifies all 900 prior report source hashes and
+49 frozen parent-component files. No historical-suite or Lean replay,
+nonbase full source, external peer review or universal proof is claimed.
+Complete statements and ordinary proofs, not finite sampling, establish
+the uniform results. See the component's provenance, review and receipt.
 
-## Current bounded-entry result and exact next task
+The next stacked checkpoint examines general entry cutoffs and integrates
+the checked results into the report. A provisional D9 calculation has
+been independently confirmed and is being written and reviewed in full;
+it is not yet part of this frozen research component. Other bands,
+totals, parameter classes and universal coverage remain open.
+
+## Preserved publication and recovery record
+
+The current published report snapshot is the **430-page report** integrated
+at **6dd2c79f97bd6cc985b8e41a6120b04640120529**. It pins 900 source files.
+The bounded-entry component is frozen at
+**ce24e17e00c842717728ec060a246727d5655d84**, the changing-slack component
+at **29954f07112df5041d64955940ec773968b32b8e**, and the earlier terminal-depth
+component at **a0651647de500d94d3e80614b4aecd3d93949fcf**.
+All are now on main. New research is not yet claimed to appear in that PDF.
+
+The [recovery record](research_directions/changing-slack-renewals-2026-12-08/RECOVERY.md)
+preserves the earlier lost workspace's scope and reconstruction limits.
+Unpublished local commit `61b44857` and its report were not recovered;
+old lost receipts and failed image reads are not current verification.
+The latest fetch of main succeeded. The deleted old integration branch
+was the cause of a failed request for that particular remote ref.
+
+## Preserved bounded-entry checkpoint and its earlier source target
 
 Read the [new component](research_directions/bounded-entry-carry-2026-12-08/README.md),
 its [provenance](research_directions/bounded-entry-carry-2026-12-08/PROVENANCE.md),
@@ -152,14 +162,10 @@ sources at ce24e17. Earlier statements and proof environments remain
 unchanged. No historical suite, Lean replay or nonbase full trajectory
 is claimed.
 
-Continue on the same PR branch while PR #35 is open, using a new component
-directory for subsequent source-arithmetic work; the 24 bounded-entry
-and 25 changing-slack files stay immutable. Arithmetic owns the inverse
-source calculation, dynamics may pursue a source-dependent charge
-potential, and strategy independently checks hypotheses and global
-implications. The lead owns shared report/root files, aggregation and
-Git. No additional active branch is needed. After a user merge, fetch
-main before starting the next temporary integration branch.
+PR #35 is now merged. Its source files and verification receipts remain
+frozen; the current stack and new component above supersede its earlier
+branch-continuation instructions. Historical mathematical statements
+retain their original scope and conditional targets.
 
 ## Preserved changing-slack reconstruction
 

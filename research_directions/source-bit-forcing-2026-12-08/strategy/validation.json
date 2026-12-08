@@ -1,0 +1,152 @@
+{
+  "checks_by_category": {
+    "affine_run_identity": 8192,
+    "all_final_weight_cases_covered": 1,
+    "base_actual_prefix": 16,
+    "base_next_actual_valuation": 1,
+    "base_source_cofactor": 2,
+    "exact_budget_failure_certificate": 20000,
+    "exact_completed_plus_final_charge": 5000,
+    "exact_source_run_congruence": 6,
+    "exact_source_run_terminal_oddness": 63,
+    "exact_source_run_valuations": 63,
+    "exponential_linear_base": 1,
+    "exponential_linear_induction_control": 937,
+    "final_block_boundary": 5000,
+    "final_weight_range": 5000,
+    "fixed_source_constants": 1,
+    "formal_initial_three_run": 12703,
+    "formal_ramp_final_join": 5,
+    "formal_ramp_length_lower_bound": 5,
+    "formal_ramp_length_upper_bound": 5,
+    "linear_run_majorant_base": 1,
+    "linear_run_majorant_control": 937,
+    "linear_run_majorant_slope": 1,
+    "ln53_rational_majorant": 1,
+    "modular_checkpoint_vs_direct_base": 150,
+    "modular_prefix_integrality": 534,
+    "modular_source_integrality": 684,
+    "modular_source_vs_direct_base": 150,
+    "nested_source_run_inverses": 5,
+    "nonbase_source_cutoff": 1,
+    "ramp_precision_cutoff": 1,
+    "terminal_oddness_boundary_control": 1,
+    "terminal_oddness_run_formula": 8192,
+    "unique_source_run_refinement": 189
+  },
+  "details": {
+    "3_to_64": "3433683820292512484657849089281",
+    "base_next_valuation": 2,
+    "cutoff_linear_comparator": "130000000000000000035",
+    "exact_modular_source_run_controls": [
+      {
+        "canonical_parameter": "6",
+        "parameter_bit_length": 3,
+        "precision": 3,
+        "run_length": 1
+      },
+      {
+        "canonical_parameter": "6",
+        "parameter_bit_length": 3,
+        "precision": 6,
+        "run_length": 2
+      },
+      {
+        "canonical_parameter": "2758",
+        "parameter_bit_length": 12,
+        "precision": 12,
+        "run_length": 4
+      },
+      {
+        "canonical_parameter": "2882246",
+        "parameter_bit_length": 22,
+        "precision": 24,
+        "run_length": 8
+      },
+      {
+        "canonical_parameter": "162698917313222",
+        "parameter_bit_length": 48,
+        "precision": 48,
+        "run_length": 16
+      },
+      {
+        "canonical_parameter": "70447236249176143131528919750",
+        "parameter_bit_length": 96,
+        "precision": 96,
+        "run_length": 32
+      }
+    ],
+    "exponential_linear_cutoff": 64,
+    "final_weight_control_counts": {
+      "0": 69,
+      "100304": 2961,
+      "12821": 2,
+      "20652": 15,
+      "44592": 79,
+      "58048": 417,
+      "79648": 1457
+    },
+    "fixed_cofactors": {
+      "B_P": "1898093604810619",
+      "C_P": "242955981975366605",
+      "D_P": "926549533725121281"
+    },
+    "formal_phase_controls_not_certified_sources": [
+      {
+        "formal_L": 3500,
+        "hit_valuation": 3,
+        "initial_three_run": 1424,
+        "relative_hit": 1425
+      },
+      {
+        "formal_L": 3501,
+        "hit_valuation": 2,
+        "initial_three_run": 1425,
+        "relative_hit": 1426
+      },
+      {
+        "formal_L": 6000,
+        "hit_valuation": 2,
+        "initial_three_run": 2458,
+        "relative_hit": 2459
+      },
+      {
+        "formal_L": 6001,
+        "hit_valuation": 3,
+        "initial_three_run": 2458,
+        "relative_hit": 2459
+      },
+      {
+        "formal_L": 12000,
+        "hit_valuation": 3,
+        "initial_three_run": 4938,
+        "relative_hit": 4939
+      }
+    ],
+    "maximum_run_in_small_state_control": 4,
+    "small_odd_state_range": [
+      1,
+      16383
+    ]
+  },
+  "not_claimed": [
+    "A new logarithmic-form theorem",
+    "A nonbase trajectory replay",
+    "The general shallow-charge bound",
+    "A proof of Collatz",
+    "A Lean replay"
+  ],
+  "report_parent": "6dd2c79f97bd6cc985b8e41a6120b04640120529",
+  "research_parent": "ce24e17e00c842717728ec060a246727d5655d84",
+  "scope": "Exact finite controls; uniform proof is in the written note and inherited theorems.",
+  "sha256": {
+    "collatz_ordinal/parity_gap/arithmetic/RESULTS.md": "f90ee23614ec04a7a3c7c16d6554ffe4b227f73eee9ed794b01659125359a07b",
+    "research_directions/bounded-entry-carry-2026-12-08/NEXT_SOURCE_TARGET.md": "b84c138963cd92f50bb7710d8c6e9533aeb292b510aa5330f96e60efda56f330",
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/MARKED_FORMAL_FAMILY_AND_INJECTIVITY.md": "6865f0bd6c32e15ec2c8930f2f840676b1d4b564db64de70f7ad32ea607d31f9",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/EARLY_RAMP_SOURCE_EXCLUSION.md": "cfc7f4eed3bfb4d9c5e7f095b895fd7f59b50e0b92dee295b9324d8aaa9a125a",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/report_fragment.tex": "29eac19d3f733f4336035c63eb0df198f067ae901765ec915e74c97f21ecd93f",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/verify_early_ramp.py": "119d61ebd55b58abab40a14cb2f434beeb95c0786ac2baeff09ca4356f069606"
+  },
+  "status": "passed",
+  "total_checks": 67848
+}

@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "reviewer": "independent internal dynamics researcher",
+  "assertions": 175,
+  "categories": {
+    "independent_adjacent_slope_valuation": 6,
+    "independent_common_slope": 24,
+    "independent_exact_curvature_next_bit": 144,
+    "independent_short_word_slope_constant": 1
+  },
+  "parameters": [
+    0,
+    1,
+    11,
+    65539
+  ],
+  "depths": [
+    0,
+    1,
+    13,
+    55,
+    56,
+    110
+  ],
+  "arguments": [
+    2,
+    3,
+    4,
+    8,
+    17,
+    32
+  ],
+  "sha256": {
+    "research_directions/source-bit-forcing-2026-12-08/dynamics/ARITHMETIC_REVIEW.md": "19ac2d85cfe148023ad7987cf06e0e665056f8a8f5a61610bd79a30584d9178a",
+    "research_directions/source-bit-forcing-2026-12-08/dynamics/verify_arithmetic_review.py": "7c33a0460cebfd8fa7818e45b836ee0149ea530963295a6c20111591c582b857",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/SOURCE_CURVATURE_AND_EXACT_LIFTS.md": "0736c348987cba623859b30ba1867fbe8656f3d30d7b91a710e5df43ffb669a3",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/report_fragment.tex": "7aec19c8ef03971ede2ba600ff8fd3419f6b66d13778195d2ef3d492271ce264",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/verify_source_lifts.py": "c90077d6bf5941291be36081d8e70052392658f72f37ea2ab0a2ba2a4aeb9be1",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/validation.json": "ac4ab96d9f44b17722d9df6f55d9f344fd47c998c900ee68a8ddaaaed8937827"
+  },
+  "scope": [
+    "Proof and complete checker code reviewed; no mathematical or checker defect found.",
+    "Source normalization is independently evaluated after canceling the common +13.",
+    "Review checks are separate from primary component assertion totals.",
+    "No full nonbase source, historical suite, Lean replay or external peer review.",
+    "No prescribed-source weight bound or first-overweight high-bit forcing is proved."
+  ]
+}

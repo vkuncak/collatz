@@ -1,0 +1,266 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "parent_research": "ce24e17e00c842717728ec060a246727d5655d84",
+  "parent_report": "6dd2c79f97bd6cc985b8e41a6120b04640120529",
+  "assertions": 10322,
+  "categories": {
+    "actual_base_certified_prefix": 1,
+    "actual_base_consecutive_refinement_data": 3,
+    "actual_base_guarded_cut_215": 1,
+    "actual_complete_prefix_inverse_zero": 5,
+    "actual_prefix_checkpoint_even_difference": 20,
+    "affine_precision_cannot_increase_negative_control": 63,
+    "bounded_complete_word_envelope": 1,
+    "bounded_complete_word_total": 448,
+    "checkpoint_exact_curvature": 20,
+    "checkpoint_mod_vs_actual_base": 5,
+    "direct_integer_binomial_remainder": 4032,
+    "doubling_inverse_roundtrip": 319,
+    "exact_slope_depth_increment": 9,
+    "exact_source_curvature_next_bit": 756,
+    "fixed_depth_source_slope_56_bits": 63,
+    "geometric_quotient_factors": 693,
+    "geometric_remainder": 693,
+    "higher_binomial_term_gap": 254,
+    "independent_bitwise_inverse_agreement": 319,
+    "inverse_stage_affine_domain": 409,
+    "inverse_stage_bound_exact": 319,
+    "local_bit_forcing_negative_control": 3,
+    "modular_source_vs_actual_base": 10,
+    "short_inverse_full_terminal_odd_congruence": 448,
+    "short_inverse_independent_odd_step_word": 448,
+    "terminal_odd_inverse_integrality": 448,
+    "uniform_source_slope_55_bits": 63,
+    "universal_slope_constant": 1,
+    "whole_incoming_prefix_transport": 20,
+    "zero_lift_is_exact_existing_word_condition": 448
+  },
+  "details": {
+    "curvature_grid": {
+      "ordinary_parameters": [
+        0,
+        1,
+        2,
+        3,
+        17,
+        100,
+        2147483655
+      ],
+      "cylinder_depths": [
+        0,
+        1,
+        2,
+        7,
+        31,
+        55,
+        56,
+        127,
+        256
+      ],
+      "arguments": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        16,
+        31,
+        32,
+        65,
+        257
+      ],
+      "measurement": "valuation plus one bit",
+      "nonbase_full_sources_materialized": 0
+    },
+    "d_star_mod_2_55": 23644743928389883,
+    "d_star_mod_2_14": 8443,
+    "inverse_cases": 319,
+    "inverse_stage_examples": [
+      {
+        "bits": 55,
+        "steps": [
+          55
+        ]
+      },
+      {
+        "bits": 56,
+        "steps": [
+          56
+        ]
+      },
+      {
+        "bits": 57,
+        "steps": [
+          56,
+          1
+        ]
+      },
+      {
+        "bits": 111,
+        "steps": [
+          56,
+          55
+        ]
+      },
+      {
+        "bits": 112,
+        "steps": [
+          56,
+          56
+        ]
+      },
+      {
+        "bits": 167,
+        "steps": [
+          56,
+          111
+        ]
+      },
+      {
+        "bits": 168,
+        "steps": [
+          56,
+          112
+        ]
+      },
+      {
+        "bits": 169,
+        "steps": [
+          56,
+          112,
+          1
+        ]
+      },
+      {
+        "bits": 391,
+        "steps": [
+          56,
+          112,
+          223
+        ]
+      },
+      {
+        "bits": 392,
+        "steps": [
+          56,
+          112,
+          224
+        ]
+      },
+      {
+        "bits": 393,
+        "steps": [
+          56,
+          112,
+          224,
+          1
+        ]
+      },
+      {
+        "bits": 1000,
+        "steps": [
+          56,
+          112,
+          224,
+          448,
+          160
+        ]
+      }
+    ],
+    "complete_vocabulary_control": {
+      "incoming_actual_base_anchor": 207,
+      "candidate_word_count": 448,
+      "zero_refinement_words": [
+        [
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          1
+        ]
+      ],
+      "scope": "Exact finite source-cylinder realizations; no new-parameter moving guards or shallow states asserted."
+    },
+    "actual_base_consecutive_zero_refinements": [
+      {
+        "anchors": [
+          207,
+          209
+        ],
+        "word": [
+          2,
+          3
+        ],
+        "inverse_depths": [
+          364,
+          369
+        ],
+        "lift": 0
+      },
+      {
+        "anchors": [
+          209,
+          212
+        ],
+        "word": [
+          1,
+          1,
+          1
+        ],
+        "inverse_depths": [
+          369,
+          372
+        ],
+        "lift": 0
+      },
+      {
+        "anchors": [
+          212,
+          214
+        ],
+        "word": [
+          4,
+          2
+        ],
+        "inverse_depths": [
+          372,
+          378
+        ],
+        "lift": 0
+      }
+    ],
+    "actual_base_scope": "Only j=0 source is materialized, guarded through 215; not the full declared q."
+  },
+  "sha256": {
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/SOURCE_CURVATURE_AND_EXACT_LIFTS.md": "0736c348987cba623859b30ba1867fbe8656f3d30d7b91a710e5df43ffb669a3",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/verify_source_lifts.py": "c90077d6bf5941291be36081d8e70052392658f72f37ea2ab0a2ba2a4aeb9be1",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/report_fragment.tex": "7aec19c8ef03971ede2ba600ff8fd3419f6b66d13778195d2ef3d492271ce264",
+    "research_directions/source-bit-forcing-2026-12-08/dynamics/FIRST_BLOCK_VARIATION_CREDIT.md": "f1fd5251780e8567858ccec56efdac110866ce0855d73486b47e370586de51c4",
+    "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": "47c1dcefa6275e8bd708de46a1fc7511ff2f2c53a8fbbe98b5bb8d4376e25284",
+    "research_directions/bounded-entry-carry-2026-12-08/NEXT_SOURCE_TARGET.md": "b84c138963cd92f50bb7710d8c6e9533aeb292b510aa5330f96e60efda56f330",
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/WEIGHTED_DEEP_ENTRY_AND_BOUNDED_VOCABULARY.md": "74948d125ac7a8e8131efc87cda658956813802c476c4a4705755a0ee033ac37"
+  },
+  "scope": [
+    "Uniform source curvature and slope statements have ordinary proofs separate from finite checks.",
+    "Nonbase sources are evaluated only at bounded modular precisions; no full nonbase source or trajectory is constructed.",
+    "Independent bitwise inversion checks the new doubling algorithm.",
+    "Direct modular odd-step divisions check the proposed short-word inverse.",
+    "Full-word cylinder realizations do not imply moving shallow-state or guard realizations.",
+    "No source charge upper bound, nonbase first-overweight bit forcing or universal Collatz proof is claimed.",
+    "No historical suite, Lean replay, random sampling or external peer review."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "review_outcome": "No mathematical correction required; restricted source exclusion and inverse-bit corollary are valid with the inherited late-repetition theorem.",
+  "assertions": 61,
+  "categories": {
+    "canonical_inverse_prefix_persistence": 5,
+    "clock_and_odd_cofactor": 1,
+    "complete_word_inverse_precision": 6,
+    "exponential_comparison_induction_step": 4,
+    "full_terminal_odd_source_congruence": 6,
+    "independent_complete_odd_step_word": 6,
+    "independent_fixed_cofactor_sum": 1,
+    "independent_full_word_inverse_agreement": 6,
+    "initial_run_linear_majorant": 1,
+    "nonbase_progression_exceeds_uniform_cutoff": 1,
+    "original_source_prefix_normalization": 1,
+    "ramp_exclusion_integer_comparison": 4,
+    "ramp_inverse_precision_integer_comparison": 4,
+    "reviewed_receipt_source_binding": 6,
+    "source_run_cofactor_normalization": 1,
+    "strategy_receipt_status": 1,
+    "strict_ln53_comparison": 1,
+    "terminal_odd_bit_cannot_be_omitted": 6
+  },
+  "details": {
+    "independent_complete_word_inverses": [
+      {
+        "run_length": 1,
+        "parameter": "6",
+        "precision": 3
+      },
+      {
+        "run_length": 2,
+        "parameter": "6",
+        "precision": 6
+      },
+      {
+        "run_length": 4,
+        "parameter": "2758",
+        "precision": 12
+      },
+      {
+        "run_length": 8,
+        "parameter": "2882246",
+        "precision": 24
+      },
+      {
+        "run_length": 16,
+        "parameter": "162698917313222",
+        "precision": 48
+      },
+      {
+        "run_length": 32,
+        "parameter": "70447236249176143131528919750",
+        "precision": 96
+      }
+    ],
+    "integer_comparison_parameters": [
+      64,
+      65,
+      128,
+      1024
+    ],
+    "comparison_scope": "Elementary integer comparisons, not full source parameters or trajectories."
+  },
+  "sha256": {
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/STRATEGY_REVIEW.md": "8399b353831dca14cd14ed9b4267ad1a32e1799da01e389603a71d25856b37cb",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/verify_strategy_review.py": "f45d9175c5aefe46548e92c2c4a6feadb461a5a99111f7b7a1cd531edeb1dd43",
+    "research_directions/source-bit-forcing-2026-12-08/arithmetic/verify_source_lifts.py": "c90077d6bf5941291be36081d8e70052392658f72f37ea2ab0a2ba2a4aeb9be1",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/EARLY_RAMP_SOURCE_EXCLUSION.md": "cfc7f4eed3bfb4d9c5e7f095b895fd7f59b50e0b92dee295b9324d8aaa9a125a",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/verify_early_ramp.py": "119d61ebd55b58abab40a14cb2f434beeb95c0786ac2baeff09ca4356f069606",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/report_fragment.tex": "29eac19d3f733f4336035c63eb0df198f067ae901765ec915e74c97f21ecd93f",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/validation.json": "043641a546519f3d5d8bff3b840e0f8699930cdfdc7a3049d577de1e23cc39ba",
+    "collatz_ordinal/parity_gap/arithmetic/RESULTS.md": "f90ee23614ec04a7a3c7c16d6554ffe4b227f73eee9ed794b01659125359a07b",
+    "research_directions/bounded-entry-carry-2026-12-08/strategy/MARKED_FORMAL_FAMILY_AND_INJECTIVITY.md": "6865f0bd6c32e15ec2c8930f2f840676b1d4b564db64de70f7ad32ea607d31f9",
+    "research_directions/source-occupation-2026-12-08/occupation/SOURCE_PRECISION_AND_LONG_WINDOWS.md": "47c1dcefa6275e8bd708de46a1fc7511ff2f2c53a8fbbe98b5bb8d4376e25284"
+  },
+  "scope": [
+    "Independent in-project arithmetic and proof review; no new external source audit.",
+    "No nonbase full source, full trajectory, Lean replay or general weight bound.",
+    "Full-word inverse computation is independent of the strategy run-certificate inversion."
+  ]
+}

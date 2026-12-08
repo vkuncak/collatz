@@ -1,0 +1,21 @@
+{
+  "canonical_assertions": 19776,
+  "canonical_checker_replayed": true,
+  "review_note": "strategy/DYNAMICS_REVIEW.md",
+  "reviewer": "parallel_source_strategy_workstream",
+  "scope": [
+    "Ordinary mathematical review of the new ledger and its hypotheses",
+    "Exact canonical checker replay, not an independent proof from sampling",
+    "The shallow-source weight premise remains unproved",
+    "No nonbase trajectory, Lean replay, or external peer review"
+  ],
+  "sha256": {
+    "research_directions/bounded-entry-carry-2026-12-08/arithmetic/WEIGHTED_DEEP_ENTRY_AND_BOUNDED_VOCABULARY.md": "74948d125ac7a8e8131efc87cda658956813802c476c4a4705755a0ee033ac37",
+    "research_directions/source-bit-forcing-2026-12-08/dynamics/FIRST_BLOCK_VARIATION_CREDIT.md": "f1fd5251780e8567858ccec56efdac110866ce0855d73486b47e370586de51c4",
+    "research_directions/source-bit-forcing-2026-12-08/dynamics/report_fragment.tex": "b3572326afae74c6280279d9771ff498b2fd5a168f03755ead2629f4c9236cc4",
+    "research_directions/source-bit-forcing-2026-12-08/dynamics/validation.json": "a968653bc38b5e762f366724e50a7f8252894587c35b1075fa5f1e251d2017df",
+    "research_directions/source-bit-forcing-2026-12-08/dynamics/verify_first_block_credit.py": "1d6a23aa9f377d72a3a3a6e342ee7668f11c8fb02e11baf64c43bd832e9a7008",
+    "research_directions/source-bit-forcing-2026-12-08/strategy/DYNAMICS_REVIEW.md": "cf001bb05742a42145fdb2307486f72f1438397f923788c353f8c4fb30c2042b"
+  },
+  "status": "accepted_with_stated_hypotheses"
+}

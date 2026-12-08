@@ -10,7 +10,7 @@ Integration branch: `docs/integrated-report-reassessment-2026-12-08`.
 ## Read first
 
 The current deliverable is the
-[report PDF](research_report/collatz_ordinal_report.pdf).
+[321-page report PDF](research_report/collatz_ordinal_report.pdf), dated 8 December 2026.
 Its [README](research_report/README.md),
 [source manifest](research_report/source_manifest.json), and
 [validation record](research_report/report_validation.json)
@@ -27,9 +27,9 @@ verification.
 
 The integrated chapters are:
 
-1. [Classical literature and exact source connections](research_report/sections/classical_connections.tex).
-2. [Real and complex extensions](research_report/sections/complex_extensions.tex).
-3. [Critical reassessment and revised next research decision](research_report/sections/critical_reassessment.tex).
+1. Section 32 (p. 182): [Classical literature and exact source connections](research_report/sections/classical_connections.tex).
+2. Section 33 (p. 187): [Real and complex extensions](research_report/sections/complex_extensions.tex).
+3. Section 35 (p. 203): [Critical reassessment and revised next research decision](research_report/sections/critical_reassessment.tex).
 
 Use their TeX labels and current compiled locations rather than page
 numbers copied from an older edition. The 305-page report dated

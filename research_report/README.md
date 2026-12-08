@@ -1,6 +1,6 @@
 # Collatz research report
 
-Current version: **8 December 2026 — integrated literature and critical reassessment**.
+Current version: **8 December 2026 — integrated literature and critical reassessment**, 321 pages.
 
 - [Read the report PDF](collatz_ordinal_report.pdf).
 - [Start or resume research](../CONTINUATION.md).
@@ -15,11 +15,11 @@ coverage and the Collatz conjecture remain open.
 
 Three chapters integrate work previously recorded separately:
 
-| Chapter source | Content |
-|---|---|
-| [classical_connections.tex](sections/classical_connections.tex) | Bernstein 1994; Bernstein–Lagarias 1996; Lagarias 1985 and 1990; clock and rationality conventions; rational cycles; exact source-cylinder and least-representative connections. |
-| [complex_extensions.tex](sections/complex_extensions.tex) | Cosine and critical-integer entire extensions, exact complex examples, published dynamical scope, extension dependence, and the local explorer with reproducible figures. |
-| [critical_reassessment.tex](sections/critical_reassessment.tex) | Fresh assessment before reading the designated plan, explicit later comparison, revised priorities, an unproved aggregate-loss contract, and a proved restricted switch decoder with its limitations. |
+| Location in this edition | Chapter source | Content |
+|---|---|---|
+| Section 32, p. 182 | [classical_connections.tex](sections/classical_connections.tex) | Bernstein 1994; Bernstein–Lagarias 1996; Lagarias 1985 and 1990; clock and rationality conventions; rational cycles; exact source-cylinder and least-representative connections. |
+| Section 33, p. 187 | [complex_extensions.tex](sections/complex_extensions.tex) | Cosine and critical-integer entire extensions, exact complex examples, published dynamical scope, extension dependence, and the local explorer with reproducible figures. |
+| Section 35, p. 203 | [critical_reassessment.tex](sections/critical_reassessment.tex) | Fresh assessment before reading the designated plan, explicit later comparison, revised priorities, an unproved aggregate-loss contract, and a proved restricted switch decoder with its limitations. |
 
 The existing introduction and background point to these chapters.
 The earlier plan is retained as an earlier program; the final

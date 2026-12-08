@@ -1,42 +1,43 @@
-# Branch policy and current scope
+# Branch policy and current stack
 
-Updated: 8 December 2026, after the user requested consolidation on main.
+Updated: 8 December 2026, after the user explicitly requested stacked PRs.
 
-## Canonical work and one integration branch
+## Canonical baseline and ordered checkpoints
 
-**main is the canonical home of completed research.** The current temporary
-branch `research/changing-slack-renewals-2026-12-08` starts at main commit
-`e731a87a42f0c29361c10958a13299b836807c8e`, the merge of PR #34. Its focus
-is the reconstructed changing-slack/source-word checkpoint, the report,
-and the following bounded-entry continuation. [PR #35](https://github.com/vkuncak/collatz/pull/35)
-targets main directly.
-The reviewed research snapshot `29954f07112df5041d64955940ec773968b32b8e`
-is a preserved commit on that integration branch. The bounded-entry
-component is frozen at `ce24e17e00c842717728ec060a246727d5655d84`;
-both checkpoints are on this single branch.
+**main is the canonical home of merged research.** PR #35 is merged at
+`64cfc1f84133411262219cd64539f2e278fc51a1`. The user's latest request
+supersedes the previous single-integration-branch workflow. Publish each
+coherent checkpoint, then continue immediately on a new branch based on
+its verified head; PRs are intended to merge into main in dependency order.
+Do not merge or force-push without the corresponding authorization.
 
-Parallel tasks share this branch with distinct owned directories:
+| Branch | Exact base | Parent / intended order | Scope |
+|---|---|---|---|
+| `research/source-bit-forcing-2026-12-08` | `64cfc1f84133411262219cd64539f2e278fc51a1` | main; first new checkpoint after merged PR #35 | First-block variation credit, exact source curvature/lifts, and actual exclusion of the marked formal family. |
+
+The merged `research/changing-slack-renewals-2026-12-08` remote branch
+has been deleted. Its research snapshots `29954f0`, `ce24e17` and report
+integration `6dd2c79` are preserved in main. A fetch requesting that
+deleted branch failed with "couldn't find remote ref"; fetching main
+succeeded. That observation is not evidence of a credential failure.
+
+Parallel tasks on the current branch have distinct ownership:
 
 | Owner | Paths and focus |
 |---|---|
-| Lead/integration | Root guidance, report, aggregate receipts, branch registry, commits and publication. |
-| Renewal/dynamics | Frozen dynamics component: short-cluster grammar and capacity limits. Subsequent source-dependent charge work belongs in a new component directory on this same branch. |
-| Arithmetic | Frozen arithmetic component: weighted deep carry, bounded-entry target and source precision. Next focus: the moving inverse-source implication. |
-| Strategy/formal controls | Frozen strategy component: marked formal family and overlapping-window proof. Next focus: independent source-target review and global proof gates. |
+| Lead/integration | Root guidance, report, aggregate receipts, branch registry, Git and PR publication; subsequent general-cutoff ledger analysis. |
+| Arithmetic | `source-bit-forcing-2026-12-08/arithmetic/`: exact source curvature and modular inverse refinements; independent strategy review. |
+| Dynamics | `source-bit-forcing-2026-12-08/dynamics/`: first-block carry/variation accounting and the weaker sufficient source budget; independent arithmetic review. |
+| Strategy | `source-bit-forcing-2026-12-08/strategy/`: early repeated-ramp source exclusion and exact target quantifiers; independent dynamics review. |
 
-Both mathematical components are frozen at the snapshots above; subsequent
-tasks must not edit their files. Use a new component directory for further
-work while retaining this single integration branch. Reviewed checkpoint commits can continue on the
-same integration branch while its PR is open. After a user merge, fetch
-main and create the next temporary integration branch from that baseline.
-Do not continue committing on a branch whose PR was already merged.
+Paths in this table are relative to `research_directions/`. Reviewers
+report findings to the owner; they do not concurrently rewrite another
+owner's files. Shared report/root files remain lead-owned. The 24-file
+bounded-entry and 25-file changing-slack components remain frozen.
 
-If a separate branch becomes necessary for isolation, record its exact
-base, focused task, owned paths, dependencies and integration order here
-and in CONTINUATION.md before starting work. Do not modify shared report
-or root files concurrently. Branch proliferation is not needed merely
-because mathematical subtasks are independent. Merge and force-push
-permissions remain governed by the current user authorization.
+After each publication, record its PR URL and exact head here and in
+CONTINUATION.md before opening the next stacked checkpoint. Never keep
+committing on a branch whose PR the user has already merged.
 
 ## Older remote tips
 

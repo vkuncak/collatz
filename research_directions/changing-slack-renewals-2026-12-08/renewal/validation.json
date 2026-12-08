@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "recovery_baseline": "e731a87a42f0c29361c10958a13299b836807c8e",
+  "reconstructed_not_byte_identical": true,
+  "assertions": 51811,
+  "categories": {
+    "mechanical_partition": 96,
+    "right_cut_convention": 1176,
+    "arbitrary_intercept": 192,
+    "two_adjacent_slacks": 144,
+    "exact_power_inputs": 1,
+    "score_deletion_margin": 1,
+    "band_constants": 2,
+    "exclusion_constants": 2,
+    "deep_entry_constants": 2,
+    "combined_strip": 264,
+    "doubled_ternary_cutoff": 264,
+    "uniform_range_edges": 101,
+    "formal_hit": 7,
+    "formal_length": 7,
+    "hitting_window": 7,
+    "formal_cut_order": 7,
+    "full_auxiliary_feasibility": 7,
+    "protected_prefix": 7,
+    "tail_join": 7,
+    "terminal_valuation": 7,
+    "unclipped_ramp": 7,
+    "hit_valuation": 7,
+    "positive_future": 7,
+    "all_barriers": 7,
+    "short_constant_episodes": 7,
+    "shifted_mechanical_tail": 7,
+    "phase_sum_control": 7,
+    "lower_band_surplus": 7,
+    "upper_band_surplus": 7,
+    "original_coefficients": 7,
+    "full_real_band": 7,
+    "scaled_upper_band_margin": 7,
+    "affine_endpoint_identity": 7,
+    "original_target_endpoint": 7,
+    "downward_variation": 207,
+    "eligible_terminal_depth": 15941,
+    "deep_entry_count": 1242,
+    "one_visit_renewal": 15888,
+    "complete_tail_crossing": 15888,
+    "linear_expensive_count": 7,
+    "linear_carry_lower_bound": 7,
+    "score_upper_obstruction": 7,
+    "actualness_negative_control": 7,
+    "actual_base_prefix": 1,
+    "actual_base_first_odd_descent": 1,
+    "actual_base_guard": 216
+  },
+  "metadata": {
+    "complete_mechanical_dictionary_lengths": [
+      1,
+      48
+    ],
+    "formal_profiles": [
+      {
+        "L": 900,
+        "scope": "formal, not a nonbase actual orbit",
+        "hit_relative": 350,
+        "tail_visits": 1545,
+        "residence_limit": 1141,
+        "expensive_blocks": 1075,
+        "final_block_complete": true
+      },
+      {
+        "L": 901,
+        "scope": "formal, not a nonbase actual orbit",
+        "hit_relative": 351,
+        "tail_visits": 1546,
+        "residence_limit": 1141,
+        "expensive_blocks": 1075,
+        "final_block_complete": true
+      },
+      {
+        "L": 937,
+        "scope": "formal, not a nonbase actual orbit",
+        "hit_relative": 366,
+        "tail_visits": 1608,
+        "residence_limit": 1187,
+        "expensive_blocks": 1118,
+        "final_block_complete": true
+      },
+      {
+        "L": 1024,
+        "scope": "formal, not a nonbase actual orbit",
+        "hit_relative": 402,
+        "tail_visits": 1757,
+        "residence_limit": 1297,
+        "expensive_blocks": 1221,
+        "final_block_complete": true
+      },
+      {
+        "L": 2048,
+        "scope": "formal, not a nonbase actual orbit",
+        "hit_relative": 825,
+        "tail_visits": 3510,
+        "residence_limit": 2591,
+        "expensive_blocks": 2430,
+        "final_block_complete": true
+      },
+      {
+        "L": 3500,
+        "scope": "formal, not a nonbase actual orbit",
+        "hit_relative": 1425,
+        "tail_visits": 5995,
+        "residence_limit": 4425,
+        "expensive_blocks": 4143,
+        "final_block_complete": true
+      },
+      {
+        "L": 4096,
+        "scope": "formal, not a nonbase actual orbit",
+        "hit_relative": 1672,
+        "tail_visits": 7015,
+        "residence_limit": 5177,
+        "expensive_blocks": 4846,
+        "final_block_complete": true
+      }
+    ],
+    "actual_base": {
+      "r": 4,
+      "L": 163,
+      "guarded_cuts": [
+        16,
+        215
+      ],
+      "guarded_prefix_controls": 200,
+      "first_odd_checkpoint_below_original_target": 216,
+      "not_the_declared_full_cut": true
+    }
+  },
+  "sha256": {
+    "research_directions/changing-slack-renewals-2026-12-08/renewal/CHANGING_SLACK_MECHANICAL_TAILS.md": "0b3e845d4af6397ae6d9fb636b8eb42888e23c667884a045e17c6a381f7e73bd",
+    "research_directions/changing-slack-renewals-2026-12-08/renewal/report_fragment.tex": "44b47abea2a1bc8f2e94206ecef5b771a0b696a1106cb931d1f822343f1add1e",
+    "research_directions/changing-slack-renewals-2026-12-08/renewal/verify_mechanical_tails.py": "1e4a1b8f0673661a1cb82dd81ca8d083698001bbfd93a428c8c91c64a54e6241"
+  },
+  "scope": {
+    "uniform_proofs": "Separate ordinary arguments in the note.",
+    "actual_source": "Only r=4; 200 guarded prefix cuts.",
+    "formal_profiles": "No source actualness asserted.",
+    "prior_lost_counts_reused": false,
+    "historical_suites_or_lean_replayed": false,
+    "source_renewal_upper_count_proved": false
+  }
+}

@@ -1,0 +1,260 @@
+\subsection{Actual residence for changing-slack mechanical words}
+\label{switchtail:section}
+
+Retain the prescribed source, original target, prefix, clock, horizon,
+and notation above. On an actual guarded prefix through $b\le n$,
+the inherited carry estimate is $0<e_i<E_*:=1+n/3<L+1$, and the
+checkpoints are distinct. The latter input retains its earlier
+Rhin attribution and source-access limitation.
+\source{research_directions/changing-slack-renewals-2026-12-08/renewal/CHANGING_SLACK_MECHANICAL_TAILS.md}
+
+\begin{theorem}[Arbitrary-intercept mechanical residence]
+\label{switchtail:mechanical}
+Suppose $p\le a\le b\le n$ and the actual valuations on this interval
+satisfy
+\[
+ a_{a+h}=\lfloor x+h\kappa\rfloor-\lfloor x+(h-1)\kappa\rfloor
+ \qquad(1\le h\le b-a)
+\]
+for a real intercept $x$. Its slack belongs to two adjacent
+nonnegative levels $\{\sigma,\sigma+1\}$. Its visit count obeys
+\[
+ v=b-a+1\le2k+1,\qquad
+ k=\left\lceil\frac{12(L+\sigma+1)}{19}\right\rceil.
+\]
+\end{theorem}
+\begin{proof}
+With $\xi=\{x\}$, cumulative subtraction gives
+\[
+ \delta_{a+h}=\delta_a+
+ \lfloor\theta_a+h\kappa\rfloor-\lfloor\xi+h\kappa\rfloor.
+\]
+The floor difference is either zero or one when $\theta_a\ge\xi$,
+and either zero or minus one otherwise. Guards make the occurring
+levels nonnegative. All relevant states lie in a single combined
+strip of diameter strictly less than
+\[
+ V_{\sigma,\sigma+1}
+ =2^\sigma(3\cdot2^L+4E_*)<2^{L+\sigma+2},
+\]
+because their coefficients lie between $2^\sigma$ and
+$2^{\sigma+2}$, and $4(L+1)<2^L$.
+
+For any intercept, the cumulative sums of a length-$k$ mechanical
+word change only at the $k$ distinct points $\{-h\kappa\}$,
+$1\le h\le k$. There are at most $k+1$ factors, including their
+right-continuous boundary conventions. Equal past words at two odd
+endpoints make their difference divisible by $2\cdot3^k$, by
+subtracting the affine word recurrences. Since $3^{12}>2^{19}$,
+this spacing exceeds the combined strip diameter. Actual distinctness
+therefore makes the $v-k$ endpoints having their entire preceding
+word inside the interval use distinct factors. Thus $v-k\le k+1$
+when $v>k$; otherwise the conclusion is immediate.
+\end{proof}
+
+The same proof gives $\sum_j(v_j-k)_+\le k+1$ for disjoint mechanical
+intervals in the same two-level strip, even with different intercepts.
+Neither statement applies to an arbitrary two-level slack alphabet.
+The number of intervals and the total changing-slack carry are not
+bounded by this argument.
+
+\subsection{A full formal switching completion}
+\label{switchtail:formal}
+
+Assume $L\ge900$. From the certified prefix use
+$S_{p+h}=\min(51+3h,U_{p+h}-1)$ until the first slack-one hit,
+at relative index $a$, and set $A=p+a$. With
+$w_i=U_i-U_{i-1}$, define
+\[
+ \delta_i=w_i-1\quad(A<i<n),\qquad \delta_n=0.
+ \tag{S}\label{switchtail:profile}
+\]
+Thus $S_i=U_{i-1}+1$ on the nonterminal tail and $S_n=U_n$.
+This is a positive formal recurrence from the exact source; actualness
+after the protected prefix is not asserted.
+
+\begin{lemma}[Hit and joins]
+\label{switchtail:join}
+The first hit exists and satisfies
+\[
+ L/4-33/2<a<3L/7.
+\]
+The ramp valuations before the hit are three, the hit is two or three,
+and the first tail valuation is two. Interior tail valuations are
+$a_i=w_{i-1}$; the final valuation is $w_n+w_{n-1}-1\in\{2,3\}$.
+All barriers and positivity conditions hold.
+\end{lemma}
+\begin{proof}
+The exact comparisons $3/2<\kappa<8/5$ give
+$L/2-32<\delta_p<(3L-146)/5$. Each ramp step decreases slack by
+at most two, so $2a\ge\delta_p-1>L/2-33$. The bounded-ramp formula
+reaches slack one by $\lceil5(\delta_p-1)/7\rceil<(3L-144)/7$:
+before clipping, the barrier rises by at most $\lceil8h/5\rceil$,
+whereas the total rises by $3h$. The previous slack is at least two,
+so the clipped valuation is two or three. Formula~\eqref{switchtail:profile}
+gives the join and tail identities. There are no consecutive barrier
+increments one, since $3^2>2^3$, which proves the terminal claim.
+Finally $a<d<m-1$ throughout the stated range.
+\end{proof}
+
+\begin{theorem}[Both original real band edges]
+\label{switchtail:band}
+Put $H=\sum_{p<i<n}f_i$ and $G=\sum_{p<i<n}f_i2^{-\delta_i}$.
+Then
+\[
+ G-H/3>25L/96-9/2,\qquad
+ 2H/3-G>5L/96-61/16.
+\]
+The formal endpoint is strictly inside the retained real central band.
+Endpoint integrality, oddness, and nondivisibility by three are not
+asserted.
+\end{theorem}
+\begin{proof}
+The exact phase recurrence gives
+$f_i2^{-\delta_i}=(2/3)f_{i-1}$ on the tail. Its length is
+$m-a-1$. The inherited interval bounds with
+$\alpha>7/10$, $\beta<3/4$ give
+\[
+ G-H/3>\frac{13}{60}(m-1)-\frac7{15}a-\frac35
+ >\frac{25L}{96}-\frac92,
+\]
+using $m-1\ge17L/8-18$ and $a<3L/7$. If
+$F_e=\sum_{p<i<A}f_i$, the prehit slack is at least two, so
+\[
+ G\le\frac14F_e+\frac12f_A+
+       \frac23\sum_{i=A}^{n-2}f_i
+ =\frac23H-\frac5{12}F_e+\frac12f_A-\frac23f_{n-1}.
+\]
+Since $F_e>(a-1)/2$ and $1/2<f_i<1$, this yields
+$2H/3-G>5a/24-3/8>5L/96-61/16$.
+
+Retain $\Gamma=\Gamma_n\in(1,2)$, $\Gamma_p>24$,
+$\Lambda=\Gamma/\Gamma_p$, and the original constants
+\[
+ \begin{gathered}
+ A_0=\Lambda/3+(\Gamma/3)H,\quad c_0=62\Gamma/3,
+ \quad a_0=1+\Lambda,\\
+ W=A_0-c_0-a_0,\quad B_-=a_0+W/3,\quad B_+=a_0+2W/3.
+ \end{gathered}
+\]
+The real offset is $C=Y-\Lambda y_p=\Lambda/3+(\Gamma/3)G$.
+Exact subtraction gives
+\[
+ \frac3\Gamma(C-B_-)
+ =G-H/3+62/3-2/\Gamma-4/(3\Gamma_p)>0,
+\]
+\[
+ \frac3\Gamma(B_+-C)
+ =2H/3-G-124/3+1/\Gamma+2/(3\Gamma_p)
+ >\frac{5L-4286}{96}>0.
+\]
+These hold for $L\ge900$ and imply $W>0$. The horizon conditions
+$m\ge64$ and $n\le3L-2$ are immediate, and
+$U_n-51-m>(L+n)/2-40>36$. Every formal real checkpoint is above
+the original target because its coefficient exceeds one and its
+affine correction is positive.
+\end{proof}
+
+\begin{proposition}[The earlier cap score and level tests]
+\label{switchtail:score}
+The optimized published interrupted score satisfies
+\[
+ \mathcal M_d=\mathcal M_a\le108477a
+ <72682(m-1)+2950000.
+\]
+Every constant-slack episode from $p$ through $n$ has at most three
+visits, so the previous single-level residence restrictions are
+numerically satisfied.
+\end{proposition}
+\begin{proof}
+A valid cap block of length $2v$ ending in the tail has endpoint
+slack at most one. Its last cap forces a barrier rise at most $3v$.
+For $v\ge6$, the exact inequalities $3^{12}>2^{19}$ and $3^2>2^3$
+force a rise at least $3v+1$. Thus every such block has at most ten
+positions, including a block crossing the join. Deleting it improves
+the score by at least $1530000-10(108477)-60000=385230>0$, allowing
+one extra gap. Delete all such blocks and use the prefix reward bound.
+The threshold comparison follows from $a<3L/7$ and
+$m-1\ge17L/8-18$.
+
+The ramp strictly decreases slack. The switching tail has neither
+adjacent zero levels nor three adjacent one levels, because the barrier
+has neither $11$ nor $222$; use $3^2>2^3$ and $3^3<2^5$.
+The join and terminal visit add at most one to an episode. Each
+episode is therefore shorter than the previous residence cutoffs,
+and every corresponding summand $(v_j-k)_+$ vanishes.
+\end{proof}
+
+\begin{proposition}[Linear expensive renewals]
+\label{switchtail:renewals}
+Every visit $A+1,\ldots,q$ is a complete one-visit block in
+$\mathcal E$, including the final block ending at $q+1$. Consequently
+\[
+ B_*\ge d-a>\frac{261L}{224}-\frac{55}{4},\qquad
+ \Delta e>\frac m{60}+\frac{7L}{48}-\frac{361}{180}.
+\]
+\end{proposition}
+\begin{proof}
+The block containing $A$ crosses at $A+1$, since $S_{A+1}=U_A+1$.
+Every later tail anchor crosses immediately:
+$S_{i+1}=U_i+1>U_i$. Its undershoot is zero or one and its internal
+length is zero. The count follows from $d>3m/4-1$ and the hit bound.
+The exact tail phase identity gives
+$\Delta e>(7/45)(d-a)-2/15$. Substituting
+$m\ge17L/8-17$ gives the stronger constant $179/90$ in place of
+$361/180$. This particular complete final block does not add a
+$q+1$ guard to the general renewal ledger.
+\end{proof}
+
+\begin{corollary}[Actual exclusion of the full changing-slack tail]
+\label{switchtail:exclusion}
+For $L\ge900$, the full formal completion cannot be the prescribed
+actual guarded trajectory.
+\end{corollary}
+\begin{proof}
+The interval of visits $A+1,\ldots,n-1$ has shifted mechanical
+valuations, levels zero and one, and length
+$v=m-a-1>95L/56-18$. Theorem~\ref{switchtail:mechanical} would require
+$v<24(L+1)/19+3$. These bounds conflict when $461L>23688$,
+hence throughout the claimed range. Other switching words are not
+excluded by this proof.
+\end{proof}
+
+\subsection{A count for deep renewal entries}
+\label{switchtail:deep}
+
+\begin{proposition}[Disjoint downward variation]
+\label{switchtail:deep-count}
+In the original renewal partition through $q$, let $J_D$ count blocks
+in $\mathcal E$ whose anchor slack is at least $D+1$, where $D\ge6$.
+Then
+\[
+ (D-5)J_D\le\mathcal V:=U_q-S_p-d
+ <\frac{249}{340}m-\frac{122}{5},\qquad
+ J_{64}<\frac{249}{9440}L.
+\]
+\end{proposition}
+\begin{proof}
+An eligible block has terminal slack
+$U_c-U_a+u\le\lceil\ell\kappa\rceil+4-\ell\le6$ for
+$0\le\ell\le3$. Each counted block spends at least $D-5$
+of net internal downward slack change. These internal transitions
+are disjoint. Total downward variation is at most
+\[
+ \sum_{i=p+1}^q(a_i-w_i)_+
+ \le S_q-S_p-d\le U_q-S_p-d.
+\]
+The estimate $\kappa<8/5$ gives
+$\mathcal V<3(L+d)/5-146/5$.
+Insert $d\le3m/4$ and $L\le8(m+17)/17$ for the displayed bound in
+$m$. Alternatively $d\le51L/32-12$ gives
+$\mathcal V<249L/160-182/5$; divide by $59$ for the last bound.
+The last block may be truncated; no crossing valuation or guard at
+$q+1$ was used.
+\end{proof}
+
+The remaining shallow-entry count is unproved. This result controls a
+specified subset of expensive renewals and does not establish the full
+source carry budget. The fresh finite controls are separate from the
+uniform ordinary proofs and from the unavailable earlier local receipt.
+\source{research_directions/changing-slack-renewals-2026-12-08/renewal/validation.json}

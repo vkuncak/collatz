@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "date": "2026-12-08",
+  "scope": "Targeted exact finite controls for rank/coset extensions; ordinary proofs and imported theorems are separate.",
+  "assertions": 4433,
+  "categories": {
+    "all_one_chain_height_range": 1,
+    "all_one_integer_chain": 1,
+    "coefficient_cost_can_be_necessary": 1,
+    "coset_scaled_unit_equation": 4020,
+    "direct_membership_is_insufficient": 1,
+    "distinct_cosets_mod_power_of_five": 21,
+    "effective_coverage_contradiction": 45,
+    "logarithm_comparison_controls": 1,
+    "long_gap_allocation": 15,
+    "nonbase_rank_rounding": 2,
+    "one_coefficient_pair_rank_cost": 20,
+    "parameter_horizon_lower_bound": 10,
+    "positive_word_dictionary_count": 1,
+    "product_group_rank": 5,
+    "rank_strictly_below_prime_support": 1,
+    "rational_power_closure_is_required": 1,
+    "short_return_threshold": 8,
+    "terminal_odd_control": 255,
+    "varying_coset_rank_budget": 3,
+    "zero_chain_cannot_repeat_coset": 21
+  },
+  "positive_words": 255,
+  "nonzero_coset_equations": 4020,
+  "effective_threshold_cases": 45,
+  "rank_examples": [
+    {
+      "generators": [
+        "30",
+        "900",
+        "27000"
+      ],
+      "rank": 1,
+      "support_size": 3
+    },
+    {
+      "generators": [
+        "12",
+        "18"
+      ],
+      "rank": 2,
+      "support_size": 2
+    },
+    {
+      "generators": [
+        "2",
+        "3",
+        "5"
+      ],
+      "rank": 3,
+      "support_size": 3
+    },
+    {
+      "generators": [
+        "9/4"
+      ],
+      "rank": 1,
+      "support_size": 2
+    },
+    {
+      "generators": [],
+      "rank": 0,
+      "support_size": 0
+    }
+  ],
+  "sha256": {
+    "research_directions/source-occupation-2026-12-08/arithmetic/MULTIPLICATIVE_COVERAGE.md": "544cf158df35f06e41d38593c76a2d1cfb339dc1d0eb8c1b7537a603ca06e3c1",
+    "research_directions/source-occupation-2026-12-08/arithmetic/report_fragment.tex": "6c59efd57ef7896acebad5b34f036a9d8165052300b74cf7ccbaca03332d6f91",
+    "research_directions/source-occupation-2026-12-08/arithmetic/verify_multiplicative_coverage.py": "fef5aa864d75b4a479551a841eb21fe0a8957854eec994245b982c5fc60a32ea",
+    "research_directions/source-occupation-2026-12-08/PROVENANCE.md": "8c67461c62a1585c33e4b489d3ea73aa8586ac9cb56f640b906e9cdc080187f3",
+    "research_directions/source-cover-continuation-2026-12-08/NEAR_TARGET_PRIME_ESCAPE.md": "534719a897dae802f3926f12c4d824f2dba123b74c475e13134cab87f419f3d1",
+    "research_directions/source-cover-continuation-2026-12-08/source/SHALLOW_PRIME_SUPPORT.md": "90978c4eb48a4fd2a7770b42ba97f6516e6c9d36852cf8a4410739e8d221b250",
+    "research_directions/source-cover-continuation-2026-12-08/dynamics/ORDER_RIGIDITY_AND_RETURNS.md": "44e5658f378c8eed6ea039b72a26a7947a870509498b846f77f00b9f8d8d719b"
+  },
+  "limitations": [
+    "No new proof of the Beukers--Schlickewei or Rhin input.",
+    "No source-dependent coverage upper or lower estimate.",
+    "No nonbase actual trajectory or historical Lean replay."
+  ]
+}

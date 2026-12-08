@@ -1,0 +1,222 @@
+\subsection{A bounded ramp after an arbitrary guarded prefix}
+\label{rampnew:section}
+
+The immediate formal profile at slack one enters the barrier region by
+a very large valuation. Excluding that jump does not supply a qualifying
+actual cover. The following stronger formal obstruction preserves an
+arbitrary guarded prefix, then reaches the same region with valuations
+at most three. It preserves the source in the real affine formula;
+actualness beyond the protected prefix is not asserted.
+
+Retain the source, target, prefix, horizon, critical total, and formal
+feasibility conditions of Sections~\ref{grow:contract} and
+\ref{envnew:contract}. In particular,
+\[
+ p=16,\quad t=51,\quad n=\lfloor17L/8\rfloor,\quad m=n-p,
+ \quad d=\lfloor3m/4\rfloor,\quad
+ B_h=U_{p+h},\quad T_h=S_{p+h}.
+\]
+Write $\delta_{p+h}=B_h-T_h$ and $\kappa=\log_2 3$.
+The barrier increments belong to $\{1,2\}$, their two-step sums belong
+to $\{3,4\}$, and $\kappa<8/5$. A protected prefix may be the actual
+prefix from the prescribed $z$. For the continuation constructed below,
+complete source congruence, endpoint integrality, terminal oddness, and
+nondivisibility by three remain unproved.
+
+\begin{lemma}[Bounded ramp to slack one]
+\label{rampnew:ramp}
+Let $T_0,\ldots,T_e$ be a positive feasible prefix and put
+$\delta_e^*=B_e-T_e$. If $\delta_e^*\ge1$, extend by
+\begin{equation}
+ T_{e+h}=\min\{T_e+3h,\ B_{e+h}-1\}.
+ \label{rampnew:profile}
+\end{equation}
+Every new increment is in $\{1,2,3\}$, and slack one is reached by
+$h_*\le\lceil5(\delta_e^*-1)/7\rceil$, after which it is retained.
+If $\delta_e^*=0$, one or two successive valuations equal to one
+reach slack one.
+\end{lemma}
+
+\begin{proof}
+Because barrier increments are at most two, \eqref{rampnew:profile}
+is the recursive choice $T_{i+1}=\min\{T_i+3,B_{i+1}-1\}$.
+At slack at least one both candidates exceed $T_i$, so the increment
+lies between one and three. Once the second candidate is selected it
+continues to be selected. Before clipping, the slack at step $h$ is
+\[
+ \delta_e^*+B_{e+h}-B_e-3h
+ \le\delta_e^*+\lceil8h/5\rceil-3h
+ =\delta_e^*-\lfloor7h/5\rfloor.
+\]
+This is at most one at the claimed integer. At slack zero a valuation
+one keeps slack zero across a barrier increment one and raises it to
+one across an increment two. Two consecutive increments one are
+impossible, proving the final assertion.
+\end{proof}
+
+\begin{proposition}[A delayed tail remains in the real band]
+\label{rampnew:band}
+Suppose a feasible prefix through $a\le d$ joins positively to
+$T_h=B_h-1$ for $a<h<m$, with $T_m=B_m$. Its real endpoint is strictly
+inside the unchanged central band whenever
+\begin{equation}
+ 35795(m-1)-108477a\ge12340000.
+ \label{rampnew:band-window}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the frozen notation $H=\sum_{p<i<n}f_i$,
+$\Gamma\in(1,2)$, $\Gamma_p>24$, and
+$\Lambda=\Gamma/\Gamma_p$. Put
+\[
+ H_a=\sum_{h=1}^a f_{p+h},\qquad
+ R_a=\sum_{h=1}^a f_{p+h}2^{T_h-B_h}.
+\]
+Feasibility gives $0\le R_a\le H_a$. The full normalized contribution
+is $R=R_a+(H-H_a)/2$, so both $R-H/3$ and $2H/3-R$ are at least
+$(H-3H_a)/6$. Applying the rotation bounds separately to prefix and
+tail gives
+\[
+ H-3H_a\ge\alpha(m-1)-(\alpha+2\beta)a-9/5\ge245,
+\]
+where the last step is exactly \eqref{rampnew:band-window}.
+For the endpoint offset $C=\Lambda/3+(\Gamma/3)R$, direct subtraction
+from the original band endpoints gives
+\begin{align*}
+ \frac3\Gamma(C-B_-)
+ &=R-H/3+62/3-2/\Gamma-4/(3\Gamma_p),\\
+ \frac3\Gamma(B_+-C)
+ &=2H/3-R-124/3+1/\Gamma+2/(3\Gamma_p).
+\end{align*}
+The first expression is positive using $\Gamma>1$ and $\Gamma_p>24$.
+The second exceeds $245/6-124/3+1/2=0$, since $\Gamma<2$.
+Both comparisons are strict. These are real endpoint comparisons,
+not an integrality or source-filter argument.
+\end{proof}
+
+\begin{proposition}[The delayed tail contributes no profitable cap]
+\label{rampnew:score}
+For this profile the exact published score satisfies
+\begin{equation}
+ \mathcal M_d(T)=\mathcal M_a(T),
+ \label{rampnew:erase}
+\end{equation}
+where the latter optimizes blocks ending by $a$ and includes the
+mandatory terminal gap. In particular, \eqref{rampnew:band-window}
+implies failure of the published score threshold.
+\end{proposition}
+
+\begin{proof}
+If a valid block $(u,u+2v]$ ends after $a$, its last cap requires
+$B_{u+2v}-B_u\le3v$. For $v\ge6$, the comparisons
+$3^{12}>2^{19}$ and $3^2>2^3$ imply
+$3^{2v}>2^{3v+1}$, forcing that barrier difference to be at least
+$3v+1$. Thus every block ending in the tail has length at most ten,
+even when it starts before the tail.
+
+Delete such a block. Its reward was at most $10\cdot108477$, its
+charge $1530000$ disappears, and at most one additional gap is created.
+The score therefore increases by at least
+\[
+ 1530000-10\cdot108477-60000=385230>0.
+\]
+Every maximizing schedule consequently ends by $a$. Its gaps are
+exactly those counted in $\mathcal M_a$, proving \eqref{rampnew:erase}
+for both start parities and arbitrary adjacent blocks. Moreover
+$\mathcal M_a\le108477a$. Under \eqref{rampnew:band-window} this is
+at most $35795(m-1)-12340000$, strictly below
+$72682(m-1)+2950000$.
+\end{proof}
+
+\begin{theorem}[A formal obstruction after any short guarded prefix]
+\label{rampnew:uniform}
+For $L\ge3500$, preserve any feasible prefix of
+$e\le\lfloor L/6\rfloor$ positions after the certified $P$.
+There is a positive formal completion retaining every barrier, length,
+and critical total, whose subsequent valuations are all in
+$\{1,2,3\}$, whose real endpoint is strictly central, and whose exact
+published interrupted-cover score fails the required threshold.
+This applies to every nonbase certified parameter. If the protected
+prefix is actual, actualness is retained only through that prefix.
+\end{theorem}
+
+\begin{proof}
+Positivity gives $T_e\ge51+e$, and $\kappa<8/5$ gives
+\[
+ \delta_e^*<3(L+e)/5-146/5.
+\]
+For positive entry slack, Lemma~\ref{rampnew:ramp} reaches slack one
+at a boundary
+\[
+ a\le e+\lceil5(\delta_e^*-1)/7\rceil
+ <(10e+3L-144)/7\le2L/3-144/7<2L/3.
+\]
+For zero entry slack, use $a\le e+2<2L/3$. Keep slack one through
+$m-1$ and set final slack zero; the last valuation is two or three.
+All joins are positive, and $a<d<m-1$. Since
+$m-1\ge17L/8-18$,
+\[
+ 35795(m-1)-108477a>\frac{29971}{8}L-644310.
+\]
+At $L=3500$ this is $12468002.5>12340000$ and it increases with $L$.
+Propositions~\ref{rampnew:band} and \ref{rampnew:score} apply.
+Every nonbase certified parameter has $r\ge8$, hence $L\ge13123$.
+\end{proof}
+
+The auxiliary conditions are retained: $m\ge64$, $n\le3L-2$, and
+$\kappa>3/2$ gives $(s-t)-m>(L+n)/2-40>36$. The endpoint window
+also gives $H\ge245$, hence
+$W=(\Gamma/3)(H-62)-1-2\Lambda/3>0$ since
+$\Gamma>1$ and $\Lambda<1/12$.
+
+\begin{corollary}[Every pointwise constant-run bound still holds]
+\label{rampnew:all-runs}
+For $e=0$, the finite encoded shortcut word of this formal completion,
+including the initial halving and terminal oddness symbol, has
+zero-runs of length at most five and one-runs of length at most two.
+It satisfies every imported pointwise run inequality
+$t+k+6<C(t+1)(r+1+\ln(t+1))$, with $C=2\cdot10^{16}$.
+\end{corollary}
+
+\begin{proof}
+The fixed $P$ has maximum valuation six and isolated valuations one.
+The ramp has valuations three until its first hit at slack one, whose
+valuation is two or three because the preceding slack was at least two.
+The tail has the barrier increments, with isolated ones, and its final
+valuation is two or three. Thus all encoded zero-runs have length at
+most five and one-runs at most two, also at the joins. Now
+$t+k+6\le t+11<C(r+1)(t+1)$ for $r\ge4$.
+\end{proof}
+
+This is a property of the finite encoded formal word. It does not
+assert the actual parity of its generally nonintegral real states,
+and the bounded-run claim is not extended to arbitrary protected
+prefixes, where a run may cross the join from much earlier.
+
+The quantifier over the protected prefix includes any separately proved
+actual guarded prefix of length $o(L)$, eventually, without restrictions
+on its word. There are also protected actual prefixes of arbitrarily
+large finite length: the established bijective isometry
+$h(j)=(x(j)+5)/2$ realizes every fixed positive word after $P$ in one
+parameter class modulo $2^w$, where $w$ is its total valuation and the
+terminal oddness bit is retained. Taking arbitrarily large representatives
+makes that fixed word guarded and shorter than $L/6$.
+This does not assert actualness of the subsequent ramp, or replace a
+moving-horizon assertion by a fixed-word density.
+
+At the original cut, the constructed profile has
+\[
+ E_3\ge d-a,\qquad
+ 8E_0+4E_1+2E_2+E_3\ge7(d-a),\qquad
+ R_d\ge\frac\alpha2(d-a)-\frac3{10}.
+\]
+Since $d-a>89m/204-73/12$, substantial shallow occupation persists.
+A bound on individual future valuations, or a growing compatible opening,
+therefore does not supply the contrary occupation estimate. Additional
+source information must constrain sustained cumulative drift or the
+full growing source congruence.
+
+\source{research_directions/source-occupation-2026-12-08/cover/DELAYED_BOUNDED_RAMP.md}
+\source{research_directions/source-occupation-2026-12-08/cover/PROVENANCE_AND_TARGETS.md}
+\source{research_directions/source-occupation-2026-12-08/cover/validation.json}

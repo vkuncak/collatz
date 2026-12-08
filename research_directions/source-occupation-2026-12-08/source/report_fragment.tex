@@ -1,0 +1,216 @@
+\subsection{A source-sensitive growing window without shallow visits}
+\label{earlynew:section}
+
+The earlier formal slack-one control spends most of the initial
+valuation allowance immediately. The prescribed source cannot do that.
+The already imported Yu estimate gives a growing initial segment with
+no shallow visits, without assuming that the later target guards hold.
+Its length is still negligible compared with the occupation horizon.
+
+Retain the source and contract of Section~\ref{survnew:contract}:
+\[
+ r=4+2^{54}j,\quad j\ge0,\quad L=2\cdot3^r+1,\quad
+ N=2^L-1,\quad z=(3^{L+2}+13)/128.
+\]
+The canonical checkpoint is $H_r=2z$. The actual odd checkpoints
+$y_i$ start at $z$, their valuations are $a_i$, and
+$S_i=\sum_{k=1}^i a_k$. The certified prefix has $p=16$ and $S_p=51$.
+The shortcut clock starts at $H_r$: its first step reaches $z$, and
+$y_i$ occurs at time $t_i=1+S_i$. Keep
+\[
+ n=\lfloor17L/8\rfloor,\quad m=n-p,\quad
+ U_i=\lfloor(L+i+2)\kappa\rfloor-L-7,\quad
+ \delta_i=U_i-S_i,\qquad\kappa=\log_2 3.
+\]
+Here a shallow visit means $\delta_i\le3$; the result below also
+rules out an early barrier violation.
+
+The established source-sensitive constant-run estimate gives, with
+$C=2\cdot10^{16}$, for any $k\ge1$ equal shortcut parity bits
+beginning at time $t$ of $H_r$,
+\begin{equation}
+ t+k+6<C(t+1)\bigl(r+1+\ln(t+1)\bigr).
+ \label{earlynew:imported-yu}
+\end{equation}
+This is the already audited Yu consequence in the effective-run
+component. Its published input, cofactor height, nonvanishing, and
+constant are unchanged; no new proof or numerical verification of
+Yu's theorem is claimed here. All unsubscripted logarithms are natural.
+\source{research_directions/structured-parity-approximation/paper173/effective_runs/EFFECTIVE_RUNS.md}
+
+\begin{theorem}[An unconditional recursion for the actual odd clock]
+\label{earlynew:time-recursion}
+Set $V_i=S_i+3=t_i+2$. For every $i\ge p$,
+\begin{equation}
+ V_{i+1}+4<C V_i\bigl(r+1+\ln V_i\bigr),\qquad V_p=54.
+ \label{earlynew:recursion}
+\end{equation}
+No subsequent original-target guard is assumed.
+\end{theorem}
+
+\begin{proof}
+If $a=a_{i+1}\ge2$, the next odd shortcut step is followed by an even
+run of length $a-1$, beginning at $t=S_i+2=V_i-1$. Thus $t+1=V_i$
+and $t+(a-1)+6=S_{i+1}+7=V_{i+1}+4$.
+Apply~\eqref{earlynew:imported-yu}. If $a=1$, then
+$V_{i+1}+4=V_i+5$, which is strictly below the right side for
+$r\ge4$ and $V_i\ge54$. This case inserts no empty run into the
+imported theorem.
+\end{proof}
+
+For an exact integer implementation, let $b(x)$ be the bit length
+of a positive integer $x$, and define
+\begin{equation}
+ M_0=54,\qquad M_{h+1}=\frac C{10}M_h
+       \bigl(10(r+1)+7b(M_h)\bigr)-5.
+ \label{earlynew:integer-envelope}
+\end{equation}
+Then $V_{p+h}\le M_h$. Indeed, $\ln x<7b(x)/10$ because
+$\ln2<7/10$, and $x(r+1+\ln x)$ is increasing for $x\ge54$.
+The strict upper bound for $V_{p+h+1}+4$ is an integer, so
+subtracting five gives the valid next integer bound.
+Consequently $M_h<U_{p+h}$ certifies $\delta_{p+h}\ge4$.
+
+Put
+\begin{equation}
+ A_r=3^r+21,\qquad D_r=C(r+1+\ln A_r),\qquad
+ H_r^{\rm early}
+ =\left\lfloor\frac{\ln(A_r/54)}{\ln D_r}\right\rfloor.
+ \label{earlynew:window-definition}
+\end{equation}
+The superscript distinguishes this integer window from the canonical
+source $H_r$.
+
+\begin{theorem}[A growing source-sensitive shallow-free prefix]
+\label{earlynew:window}
+For every certified parameter and every integer
+$1\le h\le H_r^{\rm early}$, the actual trajectory obeys
+\begin{equation}
+ S_{p+h}\le U_{p+h}-4,\qquad\delta_{p+h}\ge4.
+ \label{earlynew:shallow-free}
+\end{equation}
+The first possible shallow index after $p$ is therefore at least
+$p+H_r^{\rm early}+1$. All original-target guards hold through
+this initial window, without a hypothesis on later survival.
+\end{theorem}
+
+\begin{proof}
+The comparison $\kappa>3/2$ gives, for every $i\ge17$,
+\[
+ U_i>\frac L2+\frac{3i}{2}-5
+ \ge\frac L2+\frac{41}{2}=3^r+21=A_r.
+\]
+Initially $V_p=54<A_r$. If $h\le H_r^{\rm early}$, then
+$54D_r^h\le A_r$. Induction using~\eqref{earlynew:recursion} gives
+\[
+ V_{p+h}+4
+ <C V_{p+h-1}(r+1+\ln V_{p+h-1})
+ \le D_rV_{p+h-1}\le54D_r^h\le A_r<U_{p+h}.
+\]
+Integer rounding proves~\eqref{earlynew:shallow-free}. The induction
+is on the actual trajectory; it assumes no future barrier in advance.
+
+Also $H_r^{\rm early}<r$, since $A_r/54<3^r$ and $D_r>3$,
+so these indices lie below $n$. The fixed prefix has $S_i\le51$
+and $U_i\ge U_0>L/2-5>51$. The original-target guard equivalence
+therefore applies throughout. Directly, the positive normalized-state
+identity gives $y_i/\Gamma_i>2^L$, while
+$\Gamma_i=2^{\delta_i+\theta_i}>1$. The new checkpoints even have
+$\Gamma_i>16$. Intermediate shortcut states are at least the smaller
+of the adjacent odd checkpoints.
+\end{proof}
+
+\begin{corollary}[A certificate using only the bits of the parameter]
+\label{earlynew:integer-window}
+Let $b_r$ be the bit length of $r$. Then
+\begin{equation}
+ h_r=\left\lfloor\frac{3r-12}{112+2b_r}\right\rfloor
+ \le H_r^{\rm early}.
+ \label{earlynew:integer-window-formula}
+\end{equation}
+At the first nonbase parameter $r=4+2^{54}$, this certifies
+$243437817695702$ further odd steps without a shallow visit.
+\end{corollary}
+
+\begin{proof}
+One has $b_r=\lceil\log_2(r+1)\rceil$. Since
+$A_r<2\cdot3^r$, $\ln A_r<2(r+1)$, and therefore
+\[
+ D_r<6\cdot10^{16}(r+1)<2^{56+b_r}.
+\]
+For $h\le h_r$, use $54<2^6$ and $3^2>2^3$ to obtain
+\[
+ 54D_r^h<2^{6+(56+b_r)h}
+ \le2^{3r/2}<3^r<A_r.
+\]
+This implies~\eqref{earlynew:integer-window-formula}; the displayed
+nonbase count is exact integer division.
+\end{proof}
+
+The window is asymptotically
+\begin{equation}
+ H_r^{\rm early}\sim\frac{(\ln3)r}{\ln r},\qquad
+ H_r^{\rm early}/m\longrightarrow0,
+ \label{earlynew:window-scale}
+\end{equation}
+because $\ln(A_r/54)=r\ln3+O(1)$,
+$\ln D_r=\ln r+O(1)$, and $m=(17/4)3^r+O(1)$.
+The large absolute certificate is an initial $o(m)$ exclusion, not
+a contradiction to the required linear shallow occupation.
+
+\begin{corollary}[The immediate slack-one profile is not actual]
+\label{earlynew:immediate-exclusion}
+No certified actual source follows the formal profile
+$S_{p+h}=U_{p+h}-1$ at all newly exposed positions of the preceding
+immediate slack-one obstruction.
+\end{corollary}
+
+\begin{proof}
+Its next valuation would be
+\[
+ a_{17}=U_{17}-52
+ =\lfloor(L+19)\kappa\rfloor-L-59>3^r-31.
+\]
+Equation~\eqref{earlynew:recursion} at $V_p=54$ gives
+\[
+ a_{17}+58<54C(r+1+\ln54)
+ <1080000000000000000\,(r+5),
+\]
+using $\ln54<4$. At $r=42$ the difference
+\[
+ 3^{42}-31-1080000000000000000\,(42+5)
+ =58658989131512359178
+\]
+is positive, and exponential-versus-linear induction propagates it
+to every larger $r$. This includes every nonbase certified parameter.
+For the sole base parameter $r=4$, exact seventeen-valuation replay
+gives $a_{17}=2$, whereas the proposed profile requires $66$.
+\end{proof}
+
+\subsection{The elapsed-height charge remains the late-entry obstruction}
+\label{earlynew:late-limit}
+
+The same pointwise estimate does not yield an amortized occupation
+bound. On the retained guarded horizon $S_{i+1}<4L$. Once
+\[
+ V_i\ge\frac{4L+7}{C(r+1)},
+\]
+every next valuation satisfying its barrier automatically satisfies
+\eqref{earlynew:recursion}, since
+\[
+ V_{i+1}+4<4L+7\le C V_i(r+1)
+              <C V_i(r+1+\ln V_i).
+\]
+At elapsed time of order $L$, the scalar estimate permits an
+$O(Lr)$ height charge against an available $O(L)$ valuation budget.
+
+Bounded valuations already exhibit the issue: if $1\le a_{i+1}\le3$,
+then $V_{i+1}+4\le V_i+7$, far below the right side. Formal bounded
+ramps $S_{i+1}=\min\{S_i+3,U_{i+1}-1\}$ obey every barrier and
+this scalar bound, then remain at slack one after entry. Their actual
+source congruence is a separate requirement. The component's formal
+continuation result treats their stronger endpoint and cap-score scope.
+Thus a missing joint source-carry estimate cannot be obtained merely
+by summing the pointwise inequalities. No such amortized estimate,
+score-passing cover, or critical-band exclusion is proved here.
+\source{research_directions/source-occupation-2026-12-08/source/SOURCE_TIME_AND_SHALLOW_ENTRY.md}

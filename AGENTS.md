@@ -2,6 +2,24 @@
 
 This repository belongs to the Collatz research project.
 
+## Goal and autonomous checkpoints
+
+The ultimate research goal is to prove the Collatz conjecture by completing
+this strategy, including every implication needed for universal coverage.
+A source-family result or conditional endpoint exclusion is an intermediate
+milestone; completion means a valid argument for every positive integer.
+Do not infer closeness to a proof from the number of intermediate results.
+
+The user authorized autonomous continuation and stacked PR checkpoints on
+8 December 2026. At each substantive milestone, publish a reviewable PR,
+then continue on a new branch based on the preceding checkpoint without
+waiting for the user to review or merge it. Set each PR's base to its
+unmerged predecessor; if that predecessor is already merged, use the
+appropriate updated main baseline. Record the stack, proof status, and
+next concrete obligation in CONTINUATION.md. Preserve checkpoint commits
+and verify published heads. This authorization does not include merging
+or force-pushing PRs.
+
 ## Start and resume
 
 - Read [CONTINUATION.md](CONTINUATION.md) for the current research objective,

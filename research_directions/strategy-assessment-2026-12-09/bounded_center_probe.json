@@ -1,0 +1,552 @@
+{
+  "date": "2026-12-09",
+  "baseline": "4bab7cae93b9d7c131695c373714846a388629e5",
+  "status": "Exact bounded nonfindings; no uniform merger or impossibility theorem",
+  "method": "Fixed-denominator integer-numerator search, deduplicated by state and odd count",
+  "coarse": {
+    "center": "-65/17",
+    "clock_blocks": null,
+    "max_inverse_length": 30,
+    "max_odd_count": null,
+    "terminal_s_records": 1999,
+    "retained_states_at_final_length": 8912,
+    "contracting_records": [],
+    "equality_records": [
+      {
+        "length": 6,
+        "odd_count": 4,
+        "clock_blocks": 1,
+        "word": "EEOOOO",
+        "rho": "1",
+        "terminal_center": "-65/17"
+      },
+      {
+        "length": 12,
+        "odd_count": 8,
+        "clock_blocks": 2,
+        "word": "EEOOOOEEOOOO",
+        "rho": "1",
+        "terminal_center": "-65/17"
+      },
+      {
+        "length": 18,
+        "odd_count": 12,
+        "clock_blocks": 3,
+        "word": "EEOOOOEEOOOOEEOOOO",
+        "rho": "1",
+        "terminal_center": "-65/17"
+      },
+      {
+        "length": 24,
+        "odd_count": 16,
+        "clock_blocks": 4,
+        "word": "EEOOOOEEOOOOEEOOOOEEOOOO",
+        "rho": "1",
+        "terminal_center": "-65/17"
+      },
+      {
+        "length": 30,
+        "odd_count": 20,
+        "clock_blocks": 5,
+        "word": "EEOOOOEEOOOOEEOOOOEEOOOOEEOOOO",
+        "rho": "1",
+        "terminal_center": "-65/17"
+      }
+    ]
+  },
+  "refined": [
+    {
+      "center": "1685/64",
+      "clock_blocks": 1,
+      "max_inverse_length": 30,
+      "max_odd_count": 18,
+      "terminal_s_records": 1991,
+      "retained_states_at_final_length": 8846,
+      "contracting_records": [],
+      "equality_records": [
+        {
+          "length": 6,
+          "odd_count": 4,
+          "clock_blocks": 1,
+          "word": "EEOOOO",
+          "rho": "1",
+          "terminal_center": "20"
+        }
+      ],
+      "least_actual_annulus_sources": [
+        "21824687567",
+        "5294746703"
+      ],
+      "intercept_checks_reached": 0
+    },
+    {
+      "center": "140645/4096",
+      "clock_blocks": 2,
+      "max_inverse_length": 30,
+      "max_odd_count": 22,
+      "terminal_s_records": 1983,
+      "retained_states_at_final_length": 8905,
+      "contracting_records": [],
+      "equality_records": [
+        {
+          "length": 12,
+          "odd_count": 8,
+          "clock_blocks": 2,
+          "word": "EEOOOOEEOOOO",
+          "rho": "1",
+          "terminal_center": "20"
+        }
+      ],
+      "least_actual_annulus_sources": [
+        "1311160074959",
+        "253243859663"
+      ],
+      "intercept_checks_reached": 0
+    },
+    {
+      "center": "11658485/262144",
+      "clock_blocks": 3,
+      "max_inverse_length": 30,
+      "max_odd_count": 26,
+      "terminal_s_records": 2002,
+      "retained_states_at_final_length": 8907,
+      "contracting_records": [],
+      "equality_records": [
+        {
+          "length": 18,
+          "odd_count": 12,
+          "clock_blocks": 3,
+          "word": "EEOOOOEEOOOOEEOOOO",
+          "rho": "1",
+          "terminal_center": "20"
+        }
+      ],
+      "least_actual_annulus_sources": [
+        "34635520856783",
+        "68488839746255"
+      ],
+      "intercept_checks_reached": 0
+    },
+    {
+      "center": "961376645/16777216",
+      "clock_blocks": 4,
+      "max_inverse_length": 30,
+      "max_odd_count": 30,
+      "terminal_s_records": 1998,
+      "retained_states_at_final_length": 8911,
+      "contracting_records": [],
+      "equality_records": [
+        {
+          "length": 24,
+          "odd_count": 16,
+          "clock_blocks": 4,
+          "word": "EEOOOOEEOOOOEEOOOOEEOOOO",
+          "rho": "1",
+          "terminal_center": "20"
+        }
+      ],
+      "least_actual_annulus_sources": [
+        "4300153700930255",
+        "6466766109856463"
+      ],
+      "intercept_checks_reached": 0
+    },
+    {
+      "center": "78962027285/1073741824",
+      "clock_blocks": 5,
+      "max_inverse_length": 30,
+      "max_odd_count": 34,
+      "terminal_s_records": 1999,
+      "retained_states_at_final_length": 8912,
+      "contracting_records": [],
+      "equality_records": [
+        {
+          "length": 30,
+          "odd_count": 20,
+          "clock_blocks": 5,
+          "word": "EEOOOOEEOOOOEEOOOOEEOOOOEEOOOO",
+          "rho": "1",
+          "terminal_center": "20"
+        }
+      ],
+      "least_actual_annulus_sources": [
+        "192795433277510351",
+        "331458627448787663"
+      ],
+      "intercept_checks_reached": 0
+    }
+  ],
+  "center_cycles": [
+    {
+      "word": "OOEOEEE",
+      "center": "-67/17",
+      "odd_count": 3,
+      "preperiod": 16,
+      "period": 7,
+      "cycle_odd_count": 2,
+      "cycle_numerators_over_17": [
+        16,
+        8,
+        4,
+        2,
+        1,
+        10,
+        5
+      ]
+    },
+    {
+      "word": "OOEEEEE",
+      "center": "-65/17",
+      "odd_count": 2,
+      "preperiod": 0,
+      "period": 6,
+      "cycle_odd_count": 4,
+      "cycle_numerators_over_17": [
+        -65,
+        -89,
+        -125,
+        -179,
+        -260,
+        -130
+      ]
+    },
+    {
+      "word": "OOEOOEE",
+      "center": "-45/17",
+      "odd_count": 4,
+      "preperiod": 7,
+      "period": 7,
+      "cycle_odd_count": 2,
+      "cycle_numerators_over_17": [
+        1,
+        10,
+        5,
+        16,
+        8,
+        4,
+        2
+      ]
+    },
+    {
+      "word": "OOEEEOE",
+      "center": "-33/17",
+      "odd_count": 3,
+      "preperiod": 6,
+      "period": 6,
+      "cycle_odd_count": 4,
+      "cycle_numerators_over_17": [
+        -65,
+        -89,
+        -125,
+        -179,
+        -260,
+        -130
+      ]
+    },
+    {
+      "word": "OOEOEEO",
+      "center": "-28/17",
+      "odd_count": 4,
+      "preperiod": 10,
+      "period": 7,
+      "cycle_odd_count": 2,
+      "cycle_numerators_over_17": [
+        16,
+        8,
+        4,
+        2,
+        1,
+        10,
+        5
+      ]
+    },
+    {
+      "word": "OEEOOOE",
+      "center": "-11/17",
+      "odd_count": 4,
+      "preperiod": 10,
+      "period": 7,
+      "cycle_odd_count": 2,
+      "cycle_numerators_over_17": [
+        16,
+        8,
+        4,
+        2,
+        1,
+        10,
+        5
+      ]
+    },
+    {
+      "word": "OEEOOEE",
+      "center": "1/17",
+      "odd_count": 3,
+      "preperiod": 0,
+      "period": 7,
+      "cycle_odd_count": 2,
+      "cycle_numerators_over_17": [
+        1,
+        10,
+        5,
+        16,
+        8,
+        4,
+        2
+      ]
+    },
+    {
+      "word": "OEEOEEO",
+      "center": "18/17",
+      "odd_count": 3,
+      "preperiod": 4,
+      "period": 31,
+      "cycle_odd_count": 18,
+      "cycle_numerators_over_17": [
+        25,
+        46,
+        23,
+        43,
+        73,
+        118,
+        59,
+        97,
+        154,
+        77,
+        124,
+        62,
+        31,
+        55,
+        91,
+        145,
+        226,
+        113,
+        178,
+        89,
+        142,
+        71,
+        115,
+        181,
+        280,
+        140,
+        70,
+        35,
+        61,
+        100,
+        50
+      ]
+    },
+    {
+      "word": "OEEOEEE",
+      "center": "71/17",
+      "odd_count": 2,
+      "preperiod": 0,
+      "period": 31,
+      "cycle_odd_count": 18,
+      "cycle_numerators_over_17": [
+        71,
+        115,
+        181,
+        280,
+        140,
+        70,
+        35,
+        61,
+        100,
+        50,
+        25,
+        46,
+        23,
+        43,
+        73,
+        118,
+        59,
+        97,
+        154,
+        77,
+        124,
+        62,
+        31,
+        55,
+        91,
+        145,
+        226,
+        113,
+        178,
+        89,
+        142
+      ]
+    },
+    {
+      "word": "OEEEEOE",
+      "center": "105/17",
+      "odd_count": 2,
+      "preperiod": 16,
+      "period": 7,
+      "cycle_odd_count": 2,
+      "cycle_numerators_over_17": [
+        16,
+        8,
+        4,
+        2,
+        1,
+        10,
+        5
+      ]
+    },
+    {
+      "word": "EEEEOEO",
+      "center": "224/17",
+      "odd_count": 2,
+      "preperiod": 10,
+      "period": 7,
+      "cycle_odd_count": 2,
+      "cycle_numerators_over_17": [
+        16,
+        8,
+        4,
+        2,
+        1,
+        10,
+        5
+      ]
+    },
+    {
+      "word": "OEEEEEE",
+      "center": "349/17",
+      "odd_count": 1,
+      "preperiod": 16,
+      "period": 7,
+      "cycle_odd_count": 2,
+      "cycle_numerators_over_17": [
+        16,
+        8,
+        4,
+        2,
+        1,
+        10,
+        5
+      ]
+    },
+    {
+      "word": "EEOEEEE",
+      "center": "621/17",
+      "odd_count": 1,
+      "preperiod": 14,
+      "period": 7,
+      "cycle_odd_count": 2,
+      "cycle_numerators_over_17": [
+        10,
+        5,
+        16,
+        8,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "word": "EEEEOEE",
+      "center": "689/17",
+      "odd_count": 1,
+      "preperiod": 22,
+      "period": 7,
+      "cycle_odd_count": 2,
+      "cycle_numerators_over_17": [
+        16,
+        8,
+        4,
+        2,
+        1,
+        10,
+        5
+      ]
+    },
+    {
+      "word": "EEEEEEO",
+      "center": "706/17",
+      "odd_count": 1,
+      "preperiod": 11,
+      "period": 31,
+      "cycle_odd_count": 18,
+      "cycle_numerators_over_17": [
+        97,
+        154,
+        77,
+        124,
+        62,
+        31,
+        55,
+        91,
+        145,
+        226,
+        113,
+        178,
+        89,
+        142,
+        71,
+        115,
+        181,
+        280,
+        140,
+        70,
+        35,
+        61,
+        100,
+        50,
+        25,
+        46,
+        23,
+        43,
+        73,
+        118,
+        59
+      ]
+    },
+    {
+      "word": "EEEEEEE",
+      "center": "2135/17",
+      "odd_count": 0,
+      "preperiod": 20,
+      "period": 31,
+      "cycle_odd_count": 18,
+      "cycle_numerators_over_17": [
+        124,
+        62,
+        31,
+        55,
+        91,
+        145,
+        226,
+        113,
+        178,
+        89,
+        142,
+        71,
+        115,
+        181,
+        280,
+        140,
+        70,
+        35,
+        61,
+        100,
+        50,
+        25,
+        46,
+        23,
+        43,
+        73,
+        118,
+        59,
+        97,
+        154,
+        77
+      ]
+    }
+  ],
+  "source_sha256": {
+    "research_directions/strategy-assessment-2026-12-09/bounded_center_probe.py": "72218b4333241810f723d57f181753d5d3bae2b591f6322b367eacac6313e469",
+    "research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md": "2cc3846cc200ed7e53bbd01e168931f3245bf52eafb85a2279bd384d153f0416",
+    "research_directions/recursive-sufficient-set-2026-12-08/global/EXACT_SOURCE_COVERAGE.md": "650800080c80a535c818704a88800bf93e2c0a84cad33de08936076583d8e0af"
+  }
+}

@@ -4,11 +4,20 @@ Current edition: **8 December 2026 — uniform reductions inside the sufficient-
 
 ## Consolidated sources after this PDF edition
 
-PRs #42 and #43 are merged into main. The active
-`integration/consolidated-research-2026-12-08` branch also includes the
-complete subsequent annulus-forward calibration. [PR #44](https://github.com/vkuncak/collatz/pull/44) collects
-the remaining work and current instructions; see the
+PRs #42, #43 and #44 are merged into main. The consolidated baseline is
+`4bab7cae93b9d7c131695c373714846a388629e5`, including all later recursive,
+annulus-forward and sequence-existence work described below. See the
 [branch map](../research_directions/BRANCHES.md).
+
+The new [9 December comparative assessment](../research_directions/strategy-assessment-2026-12-09/README.md)
+distinguishes what the report proves from the subsequent results and
+ranks the continuation directions. Its detailed notes cover
+[older endpoint routes](../research_directions/strategy-assessment-2026-12-09/REPORT_ROUTES.md),
+[post-report coverage and center criteria](../research_directions/strategy-assessment-2026-12-09/POST_REPORT.md),
+and [global induction and relative-density targets](../research_directions/strategy-assessment-2026-12-09/GLOBAL_AND_DENSITY.md).
+It includes bounded early-clock nonfindings and conditional criteria,
+not a new uniform merger theorem. The assessment is a separate
+supplement; the PDF and its mathematical sources remain unchanged.
 
 The PDF below remains the verified #42 edition. The later
 [recursive construction and exact source-coverage theorem](../research_directions/recursive-sufficient-set-2026-12-08/README.md)

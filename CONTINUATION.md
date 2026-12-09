@@ -1,154 +1,232 @@
-# Consolidated continuation checkpoint
+# Research continuation checkpoint
 
-Date: **8 December 2026 — branch consolidation and sequence-existence review**.
+Date: **9 December 2026 — comparative assessment of the report and later work**.
 
-## Where to continue
+## Current repository state
 
-**Use `integration/consolidated-research-2026-12-08` for the current
-consolidation.** Main is the canonical home once its PR is merged.
-The consolidation and research supplement are published in
-[PR #44](https://github.com/vkuncak/collatz/pull/44), targeting main.
-Its initial verified research head is
-`4049b4e970a6a492b73863a1bfcc632018cf68db`; subsequent publication
-metadata commits stay on the same branch.
-The user's latest request to consolidate work supersedes the automatic
-creation of another stacked checkpoint branch.
+PRs [#42](https://github.com/vkuncak/collatz/pull/42),
+[#43](https://github.com/vkuncak/collatz/pull/43), and
+[#44](https://github.com/vkuncak/collatz/pull/44) are merged.
+The verified consolidated main baseline is
 
-| Reference | Exact commit | Status |
+`4bab7cae93b9d7c131695c373714846a388629e5`.
+
+It contains the original published research head
+`95abeae77084b9ba9130c5ee426ea4e5318d18b1`, and its merge tree matches
+that research tree. PR #44 was merged at 06:59:35 CET on 9 December.
+There is no outstanding identified branch-only research import.
+
+The active branch for the present assessment is
+`research/strategy-assessment-2026-12-09`, based directly on that
+consolidated main head. The checkpoint is published in [PR #45](https://github.com/vkuncak/collatz/pull/45),
+with initial verified research head 3cf0b4995805b8acac2ec4691361cede47eeb138.
+Keep one active branch and one PR to main.
+After its checkpoint is merged, fetch main, verify ancestry and resume
+there. Do not recreate the previous automatic stack.
+
+The [branch registry](research_directions/BRANCHES.md) retains the exact
+older-branch audit. Historical branch references are not work assignments.
+The lead owns Git and shared guidance; parallel work uses distinct owned
+directories.
+
+## Latest user request and completed assessment
+
+The user asked to analyze results both inside and outside the report
+and identify the most promising directions. The complete response is
+recorded in the
+[strategy assessment](research_directions/strategy-assessment-2026-12-09/README.md),
+with separate notes on
+[the report](research_directions/strategy-assessment-2026-12-09/REPORT_ROUTES.md),
+[post-report results](research_directions/strategy-assessment-2026-12-09/POST_REPORT.md),
+and [global induction and density](research_directions/strategy-assessment-2026-12-09/GLOBAL_AND_DENSITY.md).
+
+The main recommendation remains **source-preserving forward/two-arm
+mergers inside a proved sufficient induction domain**. Fixed-budget
+ancestor languages and the exact word-pair compiler are enabling
+tools. The next mathematical objective is a uniform family or a
+well-founded resolver with a complete remainder, not construction of a
+large generic regular expression.
+
+## Established global contract
+
+Use the shortcut map T and S={x>0:x=20 modulo27}. Monks et al.,
+Theorem 6.4, places every divergent positive orbit and nontrivial
+positive cycle in S. Strong induction within S closes the proof if
+every nonbase S-member either is independently known to converge or
+merges with a strictly smaller S-member.
+
+An arbitrary smaller predecessor outside S does not close that
+induction. It is usable only with an independently established
+convergence result or a size-preserving transfer to the induction
+domain. A different sufficient domain or rank is legitimate if all
+new obligations and rank decreases are actually proved.
+
+The complete universal certificate target remains unproved. Its
+equivalence to Collatz is not, by itself, a reduction in difficulty.
+
+## What the consolidated source tree establishes
+
+| Component | Established result | Remaining obligation |
 |---|---|---|
-| Fetched main baseline | `48d96a493c08018ba1cd3fdc7e0f92150a0c2901` | Contains merged PRs #42 and #43, including their original published heads. |
-| Residual report checkpoint, PR #42 | `77fb8e8bf4b5afd451cbbc730577e7c3199c565e` | Already in main; 484-page report. |
-| Recursive mathematics, PR #43 | `36ef13203352be50d39c719149737ad2f9b93442` | Already in main; complete recursive construction and exact coverage limits. |
-| Latest annulus continuation | `5ae2173839d11f38928b01261a225ab634b884cd` | The only substantive unmerged continuation at the audit; imported intact. |
-| Consolidation merge | `0c3ee04fe796841eb12fa1d7d6a7627ba2095079` | Joins current main and the annulus continuation without conflicts or rewriting either history. |
+| Sufficient-set and residual report material | Exact global bridge, dyadic normalization, one-sixth and genuine two-arm families, unbounded inverse families, descending exit refinements and scoped length barriers | Coverage of every remaining source, with original target retained |
+| Recursive constructor, PR #43 | Selected families at every ternary depth; fixed-source search collapses to one exact test; every source in exact annulus 17 fails the eligible EE-seeded constructor | Other certificates on that annulus; more eligible depth is not a new attempt |
+| Annulus calibrations, PR #44 | Six actual returns at h=15,16,53 and six whole-progression extensions | Uniformity in h and treatment of every complementary refinement |
+| Fixed-word compiler, PR #44 | Complete arithmetic for each supplied word pair, exact source intersections, original-size inequalities and normalized block coordinates | A successful word family for every remaining source |
+| Endpoint and lattice report material | Uniform exclusions of specified growing families, source-window bounds, full-exposure interfaces and height diagnostics | Actual-source membership/charge bounds and the charge-to-small-pair implication |
+| Current assessment | Precise priorities, derived guard/drift/tail criteria, modest exact bounded nonfindings | The merger-family existence and relative tail estimates remain open |
 
-The live remote inventory contained main, the annulus continuation and
-six older branches. The older branches have no unaccounted work: two
-are ancestors of main, two have equivalent patches whose 21 files
-remain identical, and two contain only four planning notes already
-preserved byte for byte in the archive. See the
-[branch map](research_directions/BRANCHES.md) and
-[consolidation evidence](historical/branch-consolidation-2026-12-08/README.md).
-Remote historical references are retained. Their existence does not
-indicate an outstanding merge obligation.
+A complete system with finitely many convergent bases cannot use only
+smaller direct ancestors. It would place infinite S in a finite union
+of finite base orbits. Forward or genuine two-arm steps must occur,
+unless an infinite base family is proved separately.
 
-## Current research objective
+## Main residual target and improved source information
 
-The goal remains a proof of Collatz with every universal implication
-accounted for. The main route is induction within
-`S={x>0:x=20 modulo 27}`. Each nonbase source must reach one or merge
-with a strictly smaller **member of S**. The inherited Monks theorem
-places every divergent positive orbit and nontrivial positive cycle in
-S. It does not supply the smaller-source ordering.
-
-The current exact stress class is
+The current explicit stress class is
 
 \[
 v_3(x-20)=17,\qquad
 \text{initial word }(111100)^h0000011,\qquad h\ge15.
 \]
 
-Every h has two nonempty CRT progressions with these conditions.
-Their prescribed prefix stays above the original input through time
-6h+7. That finite-prefix property is not nonconvergence.
+For every h it contains two nonempty CRT progressions. The prescribed
+prefix stays above its original start through time 6h+7; this is a
+finite-prefix statement, not nonconvergence.
 
-## Completed work now in one source tree
-
-| Component | Established result | Remaining obligation |
-|---|---|---|
-| [Sufficient-set mergers](research_directions/sufficient-set-mergers-2026-12-08/README.md) | Exact S-induction bridge, dyadic normalization, one-sixth family, additional endpoint mergers and expanding cylinders. | Universal smaller-S merger coverage. |
-| [Residual families](research_directions/sufficient-set-residuals-2026-12-08/README.md) | Unbounded inverse family, a descending refinement for each of 63 exit words, and scoped certificate-length barriers. | Coverage of the remaining source classes; a permitted even continuation is not forced. |
-| [Recursive families](research_directions/recursive-sufficient-set-2026-12-08/README.md) | Selected smaller ancestors at every ternary depth. The full eligible constructor reduces to one test at the input's exact depth and misses the entire exact annulus 17. | Other forward or two-arm certificates on the failed inputs. Shorter runs outside the stated budget are not universally excluded. |
-| [Annulus forward calibration](research_directions/annulus-forward-mergers-2026-12-08/README.md) | Six least-source returns at h=15,16,53 and six proved infinite progression extensions. | A rule uniform in h and coverage of the complementary refinements. |
-| [Generalized certificates and literature](research_directions/sequence-existence-literature-2026-12-08/README.md) | Complete solution arithmetic for fixed word pairs; exact repeated-block/exit coordinates; primary-source review of ancestor languages, complete covers and termination methods. | An unbounded word family or a complete guarded resolver for the remaining sources. |
-| [Preserved endpoint work](research_directions/endpoint-height-selection-2026-12-08/README.md) | Conditional full-exposure criteria and precise height limitations. | Actual-source charge bounds and the charge-to-small-pair implication. |
-
-The six forward sample clocks are 120, 128, 117, 123, 397, 460. Their
-extensions fix 14–135 additional binary digits. These are forward
-returns with an empty target arm, not a new genuine two-arm family.
-The exact source, target, words, guards and coefficients are preserved
-in the component receipt.
-
-A complete system with finitely many convergent bases cannot consist
-only of smaller direct ancestors: it would put all of S into finitely
-many finite base orbits. Forward reductions or genuine two-arm mergers
-must enter such a system. An infinite independently proved base family
-is outside that obstruction.
-
-## Latest generalization and literature result
-
-The fixed-word compiler now solves the full two-arm equation on S and
-returns all positive, strictly ordered solutions as an arithmetic
-progression with an interval or ray of parameters. It reconstructs all
-six inherited calibrations. This is completeness for the supplied
-words, not completeness over every possible word.
-
-For the current stress class, write `q=(17x+65)/64^h=81r`. The original
-source and exit are exactly
+With F(x)=(81x+65)/64 and G(z)=(9z+160)/128, the existing coordinates are
 
 \[
 x=(81\cdot64^h r-65)/17,\qquad
 z_h=(3^{4h+6}r+2135)/2176,\qquad3\nmid r.
 \]
 
-Thus `v_3(2176z_h-2135)=4h+6`. Residue guards repeat with period
-`8*3^12` in h; the ordinary size factors do not. The same original x
-must remain the bound in a candidate smaller-S certificate.
+Retain the full r guards from the
+[generalized certificate note](research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md).
+Residue guards repeat in h; ordinary size factors do not.
 
-The most concrete additional literature lead is Stérin's regular
-language of ancestors with exactly k odd steps and arbitrarily many
-even steps. Intersecting that language with `y in S` and `0<y<x`
-would give an exact fixed-input, fixed-odd-budget test. Both bounded k
-and bounded forward extension cannot suffice for unbounded h; the
-supplement proves the necessary budget inequality. Applegate–Lagarias
-complete prefix codes and mixed-base termination certificates provide
-ways to organize and potentially close all residual cases. No such
-complete residual certificate is proved in this checkpoint.
+The new assessment derives the stronger source-preserving identities
 
-## Report and verification status
+\[
+v_3(F^c(x)-F^c(20))=4c+17,\qquad
+v_3(z_h-G(F^h(20)))=4h+19.
+\]
 
-The [compiled report](research_report/README.md) is the **484-page PR #42
-edition**, with residual proofs in Section 3, pp. 29–32. Its PDF, compiled
-sources, manifest and build receipt are unchanged by branch consolidation.
-The report reading guide now links the later recursive and annulus work
-separately. Those later results are not yet integrated into the PDF.
-The new sequence-existence supplement is likewise linked separately.
+These keep thirteen ternary digits discarded by the fixed affine
+centers. Evaluations at 20 here are formal affine reference values,
+not actual parity words of the integer 20.
 
-The report verifies 1,107 frozen source hashes and 411 compiled source
-URLs. The recursive component records 604 primary, 5,188 co-developer
-reconstruction and 83 author-independent controls, with 22 review
-bindings. The annulus calibration records 4,096 checks over 1,345 actual
-steps and six whole-progression extensions. These counts accompany
-ordinary proofs; they do not establish universal coverage.
+For an inverse word J of total length d and odd count k, uniform S
+guards follow from k<=4c+14 and J(F^c(20))=20 mod27. The exact target is
 
-Frozen components retain their original branches, timestamps, hash
-bindings and proof-status statements. Their historical workflow prose
-does not override current AGENTS.md or this checkpoint. No historical
-research-suite or Lean replay is implied by preservation checks.
+\[
+y=\rho(x-20)+J(F^c(20)),\qquad
+\rho=2^{d-6c}3^{4c-k}.
+\]
 
-## Next work from the consolidated baseline
+For rho<1, check strict size at the least actual source of each
+retained progression. A fixed early-clock certificate or exhaustive
+partition would handle all longer stressed prefixes containing that
+clock. The criterion is proved; a successful word or partition is not.
 
-1. Implement a complete fixed-odd-budget ancestor-language test at an
-   actual forward endpoint, retaining y in S and y below the original
-   source. Use the proved budget filter and exact exit coordinates.
-2. Lift successful pairs through the complete arithmetic compiler,
-   preserve every complementary residue class in an exhaustive cover,
-   and seek a parameterized induction or well-founded resolver for
-   unbounded h. A growing fixed-depth success percentage is insufficient.
-3. Integrate the completed recursive proofs and the precisely scoped
-   forward calibration into the next report edition, preserving earlier
-   mathematical environments and source evidence; incorporate the new
-   sequence-existence supplement with its limits and primary references.
-4. Keep generic endpoint-lattice optimization paused until a new
-   actual-source charge-to-small-pair mechanism is available. The
-   long-initial-ascent relative-density problem remains secondary.
+The bounded exact pilot checked c=1,...,5 through inverse length 30
+with those uniform guard budgets. Its 9,973 terminal-S state records
+contained no rho<1 record, so no intercept test was reached. Equality
+records give the original reverse word and return x unchanged.
+The coarse-center pilot likewise found no contraction. These results
+do not exclude finer source partitions, larger clocks, longer words,
+later meetings, or parameterized residual transitions.
 
-The lead owns integration, shared guidance, report and Git. Mathematical
-subtasks use separate directories on this same branch; no older remote
-branch is an active assignment. Publish the consolidation as one PR to
-main and keep this as the active integration point until it is merged.
+The [probe and receipt](research_directions/strategy-assessment-2026-12-09/REVIEW.md)
+record the complete finite scope. Do not expand these bounds without
+a structural reason or treat these nonfindings as a universal barrier.
 
-The previous 765-line continuation record is preserved exactly in
-[the pre-consolidation archive](historical/branch-consolidation-2026-12-08/CONTINUATION-before-consolidation.md),
-together with the earlier branch policy and reading guide. It remains
-historical context, not a second set of current instructions.
+## Use the least-counterexample hypothesis
+
+The report's canonical dyadic normalizer pi(z) is the smallest
+S-member on the entire dyadic ray of z. For a least nonconvergent
+x in S, the assessment derives
+
+\[
+\pi(x)=x,\quad v_2(x)<18,\quad
+\pi(T^t x)\ge x,\quad \operatorname{oddpart}(T^t x)\ge x/2^{17}.
+\]
+
+The same condition holds for every actual merging ancestor coprime to 3.
+Retain
+this original-source-dependent guard and all previously certified
+smaller mergers in the unresolved-state system.
+
+A sound resolver needs complete initial coverage, exhaustive splits,
+actual terminal certificates and a well-founded progress argument.
+Finite parity realizability or a compatible 2-adic branch does not
+supply a positive integer nonterminating orbit. Feature-only ordinal
+ranks already covered by the report's obstruction are not new routes.
+
+## Independent analytic target
+
+For h=floor(b/3), N=2^(b-h), sample n_a=2^h a-1 with N<a<=2N,
+and q=2b-h, let R_a count odd steps in the q-step tail from 3^h a-1.
+Failure to descend below n_a by time 2b forces
+
+\[
+R_a-q/2\ge(2/\log_2 3-7/6)b-o(1)
+=0.0951928404\ldots b-o(1).
+\]
+
+A sample-specific upper-tail estimate above any fixed smaller
+positive linear threshold would prove the proposed relative descent
+theorem. A sufficient stronger target is
+
+\[
+N^{-1}\sum_a e^{0.2(R_a-q/2)}\le C e^{0.01b},
+\]
+
+with C independent of b. It would give exponential failure decay.
+The implication is proved; neither statistical estimate is proved.
+
+The report already shows incompatible exponents for transferring an
+all-time ambient growth estimate to this sample. Use a deadline-only,
+survivor-specific or progression-specific estimate instead. Exact
+weighted affine pushforwards after an earlier cut are a candidate
+framework; their remaining free bits still end at time b.
+
+## Preserved secondary and paused directions
+
+A first actual Mersenne coefficient crossing with odd count at most
+2^floor((10L-133)/143) already yields descent below N=2^L-1 for L>=14.
+Any polynomial bound in L eventually fits. A crossing or smaller
+merger on an explicit unbounded parameter set is a substantive next
+pointwise target; its global closure remains separate.
+
+Generic endpoint-lattice optimization remains paused. Four rows
+already generate the full lattice at a fixed eligible anchor and
+precision. Reopen with a theorem connecting actual excessive charge
+to the required tiny odd pair, a sufficiently strong full-horizon
+source carry bound, or a new source-forced compression theorem.
+More rows or a different basis alone do not meet this condition.
+
+## Report, review and next checkpoint
+
+The PDF remains the **484-page PR #42 edition**. Its mathematical
+sources, manifest, build receipt and PDF are unchanged. The reading
+guide links all later work and this assessment separately. No new
+PDF build, 484-page visual review, historical-suite replay or Lean
+verification is claimed.
+
+The current checkpoint uses three internal assistant assessment
+lanes, lead synthesis, focused independent checks of the derived
+criteria, and an independent integer-numerator reproduction of the
+small center probes. It is not external peer review. See
+[REVIEW.md](research_directions/strategy-assessment-2026-12-09/REVIEW.md).
+
+The next main research task is a complete early-clock partition or an
+explicit unbounded source-preserving transition on the annulus,
+retaining its whole complement and original target. The analytic
+parity-tail criterion is the parallel secondary task. Later report
+integration should put the exact coverage failures next to the family
+constructions, with their quantifiers and proof status preserved.
+
+The previous complete continuation checkpoint is available at the
+[consolidated baseline](https://github.com/vkuncak/collatz/blob/4bab7cae93b9d7c131695c373714846a388629e5/CONTINUATION.md).
+Earlier archived instructions retain historical scope and do not
+override the current branch policy.

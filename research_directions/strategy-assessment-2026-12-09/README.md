@@ -7,6 +7,8 @@ This is a focused mathematical and strategic assessment of the report
 and subsequent components. It does not claim a new universal cover,
 a proof of Collatz, a new report build, or an external peer review.
 
+Published checkpoint: [PR #45](https://github.com/vkuncak/collatz/pull/45), based directly on consolidated main.
+
 ## 1. Recommendation
 
 **Keep source-preserving forward and two-arm mergers on a proved
@@ -227,7 +229,8 @@ that places it in S. Call the resulting least representative
 \operatorname{oddpart}(T^t x)\ge x/2^{17}.
 \]
 
-The same restriction applies to every actual merging ancestor.
+The same restriction applies to every actual merging ancestor coprime
+to 3.
 This is stronger than testing only whether an orbit has revisited S
 below its start. A useful residual resolver should incorporate these
 guards and the exclusion of every already proved smaller merger.

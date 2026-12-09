@@ -84,8 +84,9 @@ Ordinary elementary proofs in the assessment establish:
 - The exact early and post-exit size expressions, including intercepts.
 - Thirteen additional retained ternary digits from the full annulus
   anchor, compared with the fixed affine centers.
-- The canonical normalized lower bound for every state and merging
-  ancestor of a hypothetical least S counterexample.
+- The canonical normalized lower bound for every forward state and
+  every merging ancestor coprime to 3 of a hypothetical least S
+  counterexample.
 - A drift criterion retaining the additive +1 corrections.
 - A sample-specific parity-count threshold necessary for failure of
   descent by time 2b, and an exponential-moment condition sufficient
@@ -150,6 +151,7 @@ Local Markdown targets and whitespace are checked for the new
 assessment and active guides. No historical research-suite or Lean
 replay is claimed.
 
-This checkpoint is proposed on one main-based branch and one PR.
+This checkpoint is published in [PR #45](https://github.com/vkuncak/collatz/pull/45) on one main-based branch.
+The initial verified research head is 3cf0b4995805b8acac2ec4691361cede47eeb138.
 Main remains the canonical baseline; no remote historical branch is
 deleted, no published commit is rewritten, and no merge is performed.

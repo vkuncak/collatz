@@ -8,7 +8,7 @@ and post-report work were assessed together.
 | Branch | Exact base or imported head | Current role |
 |---|---|---|
 | `main` | `4bab7cae93b9d7c131695c373714846a388629e5` | Canonical merged research; includes PRs #42, #43 and #44. |
-| `research/strategy-assessment-2026-12-09` | Based directly on that main head | **The active assessment branch, with one PR to main.** New notes and bounded controls are additive. |
+| `research/strategy-assessment-2026-12-09` | Based directly on that main head | **The active assessment branch, published in [PR #45](https://github.com/vkuncak/collatz/pull/45).** New notes and bounded controls are additive. |
 | `integration/consolidated-research-2026-12-08` | Published research head `95abeae77084b9ba9130c5ee426ea4e5318d18b1` | Merged through [PR #44](https://github.com/vkuncak/collatz/pull/44); no longer an active assignment. |
 | `research/annulus-forward-mergers-2026-12-08` | `5ae2173839d11f38928b01261a225ab634b884cd` | Preserved original source checkpoint; now contained in main. |
 
@@ -16,6 +16,9 @@ PR #44 was merged on 9 December 2026 at 05:59:35 UTC (06:59:35 CET).
 Its published head is an ancestor of main, and the main merge tree
 matches that research tree. PRs #42 and #43 were already merged.
 No older branch has an outstanding identified research import.
+
+PR #45 initially publishes research head 3cf0b4995805b8acac2ec4691361cede47eeb138.
+Publication and scope-clarification commits remain on this same branch.
 
 Keep one active branch and one PR to main. Do not recreate the previous
 stack merely because archived instructions name it. After a checkpoint

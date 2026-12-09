@@ -18,7 +18,9 @@ There is no outstanding identified branch-only research import.
 
 The active branch for the present assessment is
 `research/strategy-assessment-2026-12-09`, based directly on that
-consolidated main head. Keep one active branch and one PR to main.
+consolidated main head. The checkpoint is published in [PR #45](https://github.com/vkuncak/collatz/pull/45),
+with initial verified research head 3cf0b4995805b8acac2ec4691361cede47eeb138.
+Keep one active branch and one PR to main.
 After its checkpoint is merged, fetch main, verify ancestry and resume
 there. Do not recreate the previous automatic stack.
 
@@ -149,7 +151,8 @@ x in S, the assessment derives
 \pi(T^t x)\ge x,\quad \operatorname{oddpart}(T^t x)\ge x/2^{17}.
 \]
 
-The same condition holds for every actual merging ancestor. Retain
+The same condition holds for every actual merging ancestor coprime to 3.
+Retain
 this original-source-dependent guard and all previously certified
 smaller mergers in the unresolved-state system.
 

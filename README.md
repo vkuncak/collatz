@@ -18,7 +18,7 @@ The current [strategy assessment](research_directions/strategy-assessment-2026-1
 compares the report with subsequent work and records the most promising
 directions, precise next criteria, and bounded nonfindings. It is on
 `research/strategy-assessment-2026-12-09`, based directly on consolidated
-main, with one checkpoint PR. The [branch map](research_directions/BRANCHES.md)
+main, published in [PR #45](https://github.com/vkuncak/collatz/pull/45). The [branch map](research_directions/BRANCHES.md)
 records the active branch and retained historical references.
 
 Continue from [CONTINUATION.md](CONTINUATION.md). Main remains the

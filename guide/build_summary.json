@@ -1,0 +1,19 @@
+{
+  "baseline": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+  "compiler": "tectonic",
+  "date": "2026-12-09",
+  "log_sha256": "4e28f8e24b08fcb04dc5f980de3c59f35730cb1aa5013a3a0bea028e980cea75",
+  "missing_character_count": 0,
+  "overfull_box_count": 0,
+  "pandoc_version": "pandoc 3.1.11.1",
+  "pdf_sha256": "8060c60b3b6053f9e0a2cd8053a58d10bdab41baec971feae822c6ece848932c",
+  "render_inputs": {
+    "collatz_research_guide.md": "527bda03b42053b3c141250512642dce94f4df10f942552e094e42c85634f307",
+    "header.tex": "93bb4002e2a12ba7b076a215b9ed39271fd77266cbf865c645e077074e3a697c",
+    "pdf_links.lua": "67b1dd6e88fef5ddc6c8b23a6b103f7a6976dc94b53a9b7f06b4e86766d48ac9"
+  },
+  "tex_sha256": "deabac3de1cb9a1a3127e253ad8cd471fe817bcf32b51eb1b88c46076338bcc2",
+  "undefined_controls": false,
+  "underfull_box_count": 2,
+  "unresolved_references": false
+}

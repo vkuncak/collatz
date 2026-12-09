@@ -1,0 +1,4646 @@
+{
+  "additional": 11,
+  "baseline_bibliography_files": [
+    "research_report/references.bib",
+    "collatz_ordinal/expository_foundations/approximation/references_fragment.bib",
+    "collatz_ordinal/expository_foundations/dyadic/references.bib",
+    "collatz_ordinal/expository_foundations/words/references_additions.bib",
+    "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib",
+    "research_directions/structured-parity-approximation/paper173/geometry/references.bib"
+  ],
+  "canonical": [
+    {
+      "URL": "https://cs.uwaterloo.ca/~shallit/Papers/ubiq15.pdf",
+      "author": [
+        {
+          "family": "Allouche",
+          "given": "Jean-Paul"
+        },
+        {
+          "family": "Shallit",
+          "given": "Jeffrey"
+        }
+      ],
+      "container-title": "Sequences and their applications: Proceedings of SETA ’98",
+      "editor": [
+        {
+          "family": "Ding",
+          "given": "Cunsheng"
+        },
+        {
+          "family": "Helleseth",
+          "given": "Tor"
+        },
+        {
+          "family": "Niederreiter",
+          "given": "Harald"
+        }
+      ],
+      "id": "allouche1999",
+      "issued": {
+        "date-parts": [
+          [
+            1999
+          ]
+        ]
+      },
+      "note": "Author-hosted manuscript; sequence and product identity in Section 2",
+      "page": "1-16",
+      "publisher": "Springer-Verlag",
+      "title": "The ubiquitous Prouhet–Thue–Morse sequence",
+      "type": "chapter"
+    },
+    {
+      "DOI": "10.1090/S0025-5718-1995-1270612-0",
+      "URL": "https://doi.org/10.1090/S0025-5718-1995-1270612-0",
+      "author": [
+        {
+          "family": "Applegate",
+          "given": "David"
+        },
+        {
+          "family": "Lagarias",
+          "given": "Jeffrey C."
+        }
+      ],
+      "container-title": "Mathematics of Computation",
+      "id": "applegatelagarias1995tree",
+      "issue": "209",
+      "issued": {
+        "date-parts": [
+          [
+            1995,
+            1
+          ]
+        ]
+      },
+      "note": "Theorem 1.1 and inverse-tree definitions inspected in the author-hosted preprint dated 15 December 1993 at https://websites.umich.edu/lagarias/doc/applegateI.pdf; the report uses the conservative growth base 1.359",
+      "page": "411-426",
+      "title": "Density bounds for the 3x+1 problem. I. Tree-search method",
+      "type": "article-journal",
+      "volume": "64"
+    },
+    {
+      "URL": "https://arxiv.org/abs/math/0103054",
+      "author": [
+        {
+          "family": "Applegate",
+          "given": "David"
+        },
+        {
+          "family": "Lagarias",
+          "given": "Jeffrey C."
+        }
+      ],
+      "container-title": "Mathematics of Computation",
+      "id": "applegatelagarias2003",
+      "issued": {
+        "date-parts": [
+          [
+            2003
+          ]
+        ]
+      },
+      "note": "Primary preprint arXiv:math/0103054, 2001",
+      "page": "1035-1049",
+      "title": "Lower bounds for the total stopping time of 3x+1 iterates",
+      "type": "article-journal",
+      "volume": "72"
+    },
+    {
+      "DOI": "10.1007/s11227-025-07337-0",
+      "URL": "https://doi.org/10.1007/s11227-025-07337-0",
+      "author": [
+        {
+          "family": "Barina",
+          "given": "David"
+        }
+      ],
+      "container-title": "The Journal of Supercomputing",
+      "id": "barina2025",
+      "issued": {
+        "date-parts": [
+          [
+            2025
+          ]
+        ]
+      },
+      "page": "810",
+      "title": "Improved verification limit for the convergence of the Collatz conjecture",
+      "type": "article-journal",
+      "volume": "81"
+    },
+    {
+      "DOI": "10.1090/S0002-9939-1994-1186982-9",
+      "URL": "https://cr.yp.to/papers/231.pdf",
+      "author": [
+        {
+          "family": "Bernstein",
+          "given": "Daniel J."
+        }
+      ],
+      "container-title": "Proceedings of the American Mathematical Society",
+      "id": "bernstein1994noniterative",
+      "issue": "2",
+      "issued": {
+        "date-parts": [
+          [
+            1994
+          ]
+        ]
+      },
+      "page": "405-408",
+      "title": "A non-iterative 2-adic statement of the 3N+1 conjecture",
+      "type": "article-journal",
+      "volume": "121"
+    },
+    {
+      "DOI": "10.4153/CJM-1996-060-x",
+      "URL": "https://doi.org/10.4153/CJM-1996-060-x",
+      "author": [
+        {
+          "family": "Bernstein",
+          "given": "Daniel J."
+        },
+        {
+          "family": "Lagarias",
+          "given": "Jeffrey C."
+        }
+      ],
+      "container-title": "Canadian Journal of Mathematics",
+      "id": "bernstein1996",
+      "issue": "6",
+      "issued": {
+        "date-parts": [
+          [
+            1996
+          ]
+        ]
+      },
+      "page": "1154-1169",
+      "title": "The 3x+1 conjugacy map",
+      "type": "article-journal",
+      "volume": "48"
+    },
+    {
+      "DOI": "10.4064/aa-78-2-189-199",
+      "URL": "https://doi.org/10.4064/aa-78-2-189-199",
+      "author": [
+        {
+          "family": "Beukers",
+          "given": "Frits"
+        },
+        {
+          "family": "Schlickewei",
+          "given": "Hans Peter"
+        }
+      ],
+      "container-title": "Acta Arithmetica",
+      "id": "beukersschlickewei1996",
+      "issue": "2",
+      "issued": {
+        "date-parts": [
+          [
+            1996
+          ]
+        ]
+      },
+      "note": "Theorem 1.1; statement checked in the accessible author manuscript, whose typesetting date is 8 January 2007",
+      "page": "189-199",
+      "title": "The equation x+y=1 in finitely generated groups",
+      "type": "article-journal",
+      "volume": "78"
+    },
+    {
+      "URL": "https://arxiv.org/abs/0907.2098v1",
+      "author": [
+        {
+          "family": "Bilu",
+          "given": "Yuri"
+        }
+      ],
+      "collection-title": "Astérisque",
+      "container-title": "Séminaire bourbaki, volume 2006/2007",
+      "id": "bilu2008",
+      "issued": {
+        "date-parts": [
+          [
+            2008
+          ]
+        ]
+      },
+      "note": "Exposé 967",
+      "page": "1-38",
+      "publisher": "Société Mathématique de France",
+      "title": "The many faces of the subspace theorem (after adamczewski, bugeaud, corvaja, zannier...)",
+      "type": "chapter",
+      "volume": "317"
+    },
+    {
+      "DOI": "10.5802/aif.2191",
+      "URL": "https://www.numdam.org/articles/10.5802/aif.2191/",
+      "author": [
+        {
+          "family": "Brofferio",
+          "given": "Sara"
+        }
+      ],
+      "container-title": "Annales de l’Institut Fourier",
+      "id": "brofferio2006",
+      "issue": "2",
+      "issued": {
+        "date-parts": [
+          [
+            2006
+          ]
+        ]
+      },
+      "note": "The introductory theorem, affine-product definitions and Lemma 2.1 were inspected. Context for random affinities; no Poisson-boundary theorem is used in the deterministic proofs",
+      "page": "499-515",
+      "title": "The Poisson boundary of random rational affinities",
+      "type": "article-journal",
+      "volume": "56"
+    },
+    {
+      "DOI": "10.5802/aif.2666",
+      "URL": "https://www.numdam.org/item/AIF_2011__61_5_2065_0/",
+      "author": [
+        {
+          "family": "Bugeaud",
+          "given": "Yann"
+        }
+      ],
+      "container-title": "Annales de l’Institut Fourier",
+      "id": "bugeaud2011",
+      "issue": "5",
+      "issued": {
+        "date-parts": [
+          [
+            2011
+          ]
+        ]
+      },
+      "page": "2065-2076",
+      "title": "On the rational approximation to the Thue–Morse–Mahler numbers",
+      "type": "article-journal",
+      "volume": "61"
+    },
+    {
+      "URL": "https://irma.math.unistra.fr/~bugeaud/travaux/p-adic18.pdf",
+      "author": [
+        {
+          "family": "Bugeaud",
+          "given": "Yann"
+        },
+        {
+          "family": "Yao",
+          "given": "Jia-Yan"
+        }
+      ],
+      "container-title": "Annali di Matematica Pura ed Applicata",
+      "id": "bugeaudyao2017",
+      "issued": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "note": "Author-hosted paper; the specialization hypotheses are retained in the report’s audit",
+      "page": "929-946",
+      "title": "Hankel determinants, Padé approximations, and irrationality exponents for p-adic numbers",
+      "type": "article-journal",
+      "volume": "196"
+    },
+    {
+      "URL": "https://chamberland.math.grinnell.edu/papers/3x_1996.pdf",
+      "author": [
+        {
+          "family": "Chamberland",
+          "given": "Marc"
+        }
+      ],
+      "container-title": "Dynamics of Continuous, Discrete and Impulsive Systems",
+      "id": "chamberland1996continuous",
+      "issued": {
+        "date-parts": [
+          [
+            1996
+          ]
+        ]
+      },
+      "page": "495-509",
+      "title": "A continuous extension of the 3x+1 problem to the real line",
+      "type": "article-journal",
+      "volume": "2"
+    },
+    {
+      "DOI": "10.48550/arXiv.1604.07169",
+      "URL": "https://arxiv.org/abs/1604.07169",
+      "author": [
+        {
+          "family": "Chatterjee",
+          "given": "Krishnendu"
+        },
+        {
+          "family": "Fu",
+          "given": "Hongfei"
+        },
+        {
+          "family": "Goharshady",
+          "given": "Amir Kafshdar"
+        }
+      ],
+      "id": "chatterjee2016",
+      "issued": {
+        "date-parts": [
+          [
+            2016
+          ]
+        ]
+      },
+      "publisher": "arXiv:1604.07169; conference version in CAV 2016",
+      "title": "Termination analysis of probabilistic programs through Positivstellensatz’s",
+      "type": ""
+    },
+    {
+      "URL": "https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf",
+      "author": [
+        {
+          "family": "Conrad",
+          "given": "Keith"
+        }
+      ],
+      "id": "conradhensel",
+      "issued": {
+        "date-parts": []
+      },
+      "note": "Theorem 2.1 and its digit-lifting proof",
+      "publisher": "Author-hosted mathematical exposition",
+      "title": "Hensel’s lemma",
+      "type": ""
+    },
+    {
+      "URL": "https://kconrad.math.uconn.edu/blurbs/gradnumthy/rationalsinQp.pdf",
+      "author": [
+        {
+          "family": "Conrad",
+          "given": "Keith"
+        }
+      ],
+      "id": "conradpadicexpansion",
+      "issued": {
+        "date-parts": []
+      },
+      "note": "Theorem 3.1, pp. 3–5; undated",
+      "publisher": "Author’s expository notes, University of Connecticut",
+      "title": "The p-adic expansion of rational numbers",
+      "type": ""
+    },
+    {
+      "URL": "https://research.tue.nl/en/publications/a-combinatorial-problem/",
+      "author": [
+        {
+          "dropping-particle": "de",
+          "family": "Bruijn",
+          "given": "Nicolaas Govert"
+        }
+      ],
+      "container-title": "Proceedings of the Section of Sciences of the Koninklijke Nederlandse Akademie van Wetenschappen te Amsterdam",
+      "id": "debruijn1946",
+      "issue": "7",
+      "issued": {
+        "date-parts": [
+          [
+            1946
+          ]
+        ]
+      },
+      "note": "Publisher PDF in the institutional repository at https://pure.tue.nl/ws/portalfiles/portal/4442708/597473.pdf",
+      "page": "758-764",
+      "title": "A combinatorial problem",
+      "type": "article-journal",
+      "volume": "49"
+    },
+    {
+      "URL": "https://hexagonmath.org/2611.00459v4",
+      "author": [
+        {
+          "family": "Jesús",
+          "given": "Elias De"
+        }
+      ],
+      "id": "dejesus2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Author-posted, AI-assisted manuscript; version 4 page refers to the 25 November 2026 revision. Recorded as an unaudited lead, not a dependency of the guide’s proved results",
+      "title": "Realizer bounds and repetition constraints at the first coefficient crossing in the 3x+1 problem",
+      "type": ""
+    },
+    {
+      "DOI": "10.1137/S0036144598338446",
+      "URL": "https://doi.org/10.1137/S0036144598338446",
+      "author": [
+        {
+          "family": "Diaconis",
+          "given": "Persi"
+        },
+        {
+          "family": "Freedman",
+          "given": "David"
+        }
+      ],
+      "container-title": "SIAM Review",
+      "id": "diaconisfreedman1999",
+      "issue": "1",
+      "issued": {
+        "date-parts": [
+          [
+            1999
+          ]
+        ]
+      },
+      "page": "45-76",
+      "title": "Iterated random functions",
+      "type": "article-journal",
+      "volume": "41"
+    },
+    {
+      "DOI": "10.1017/S0017089508004655",
+      "URL": "https://www.cambridge.org/core/journals/glasgow-mathematical-journal/article/on-integer-sequences-generated-by-linear-maps/C40C0C07FEC20797475BB2899C436C9A",
+      "author": [
+        {
+          "family": "Dubickas",
+          "given": "Artūras"
+        }
+      ],
+      "container-title": "Glasgow Mathematical Journal",
+      "id": "dubickas2009",
+      "issue": "2",
+      "issued": {
+        "date-parts": [
+          [
+            2009
+          ]
+        ]
+      },
+      "title": "On integer sequences generated by linear maps",
+      "type": "article-journal",
+      "volume": "51"
+    },
+    {
+      "DOI": "10.1007/s40993-026-00811-5",
+      "URL": "https://doi.org/10.1007/s40993-026-00811-5",
+      "author": [
+        {
+          "family": "Elsenhans",
+          "given": "Andreas-Stephan"
+        }
+      ],
+      "container-title": "Research in Number Theory",
+      "id": "elsenhans2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "page": "116",
+      "title": "Numerical verification of the Collatz conjecture for billion digit random numbers",
+      "type": "article-journal",
+      "volume": "12"
+    },
+    {
+      "URL": "https://www.math.purdue.edu/~eremenko/dvi/banach.pdf",
+      "author": [
+        {
+          "family": "Eremenko",
+          "given": "Alexandre"
+        }
+      ],
+      "collection-title": "Banach center publications",
+      "container-title": "Dynamical systems and ergodic theory",
+      "id": "eremenko1989iteration",
+      "issued": {
+        "date-parts": [
+          [
+            1989
+          ]
+        ]
+      },
+      "page": "339-345",
+      "publisher": "PWN–Polish Scientific Publishers",
+      "publisher-place": "Warszawa",
+      "title": "On the iteration of entire functions",
+      "type": "chapter",
+      "volume": "23"
+    },
+    {
+      "DOI": "10.1016/0001-8708(77)90087-1",
+      "URL": "https://doi.org/10.1016/0001-8708(77)90087-1",
+      "author": [
+        {
+          "family": "Everett",
+          "given": "C. J."
+        }
+      ],
+      "container-title": "Advances in Mathematics",
+      "id": "everett1977",
+      "issue": "1",
+      "issued": {
+        "date-parts": [
+          [
+            1977
+          ]
+        ]
+      },
+      "page": "42-45",
+      "title": "Iteration of the number-theoretic function f(2n)=n, f(2n+1)=3n+2",
+      "type": "article-journal",
+      "volume": "25"
+    },
+    {
+      "DOI": "10.2307/3062133",
+      "URL": "https://annals.math.princeton.edu/2002/155-3/p04",
+      "author": [
+        {
+          "family": "Evertse",
+          "given": "Jan-Hendrik"
+        },
+        {
+          "family": "Schlickewei",
+          "given": "Hans Peter"
+        },
+        {
+          "family": "Schmidt",
+          "given": "Wolfgang M."
+        }
+      ],
+      "container-title": "Annals of Mathematics",
+      "id": "evertse2002",
+      "issue": "3",
+      "issued": {
+        "date-parts": [
+          [
+            2002
+          ]
+        ]
+      },
+      "page": "807-836",
+      "title": "Linear equations in variables which lie in a multiplicative group",
+      "type": "article-journal",
+      "volume": "155"
+    },
+    {
+      "DOI": "10.1090/S0002-9939-1965-0174934-9",
+      "author": [
+        {
+          "family": "Fine",
+          "given": "N. J."
+        },
+        {
+          "family": "Wilf",
+          "given": "H. S."
+        }
+      ],
+      "container-title": "Proceedings of the American Mathematical Society",
+      "id": "finewilf1965",
+      "issue": "1",
+      "issued": {
+        "date-parts": [
+          [
+            1965
+          ]
+        ]
+      },
+      "page": "109-114",
+      "title": "Uniqueness theorems for periodic functions",
+      "type": "article-journal",
+      "volume": "16"
+    },
+    {
+      "DOI": "10.4064/aa-90-3-245-250",
+      "URL": "https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf",
+      "author": [
+        {
+          "family": "Garcia",
+          "given": "Manuel V. P."
+        },
+        {
+          "family": "Tal",
+          "given": "Fabio A."
+        }
+      ],
+      "container-title": "Acta Arithmetica",
+      "id": "garciatal1999",
+      "issue": "3",
+      "issued": {
+        "date-parts": [
+          [
+            1999
+          ]
+        ]
+      },
+      "note": "Complete primary paper inspected; equation (6) and Corollary 1 give the classical orbit-sparsity antecedent. The report supplies its own elementary proof",
+      "page": "245-250",
+      "title": "A note on the generalized 3n+1 problem",
+      "type": "article-journal",
+      "volume": "90"
+    },
+    {
+      "URL": "https://arxiv.org/html/2201.00406v3",
+      "author": [
+        {
+          "family": "Hercher",
+          "given": "Christian"
+        }
+      ],
+      "container-title": "Journal of Integer Sequences",
+      "id": "hercher2023",
+      "issued": {
+        "date-parts": [
+          [
+            2023
+          ]
+        ]
+      },
+      "page": "Article 23.3.5",
+      "title": "There are no Collatz m-cycles with m\\leq 91",
+      "type": "article-journal",
+      "volume": "26"
+    },
+    {
+      "URL": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf",
+      "author": [
+        {
+          "family": "Hercher",
+          "given": "Christian"
+        }
+      ],
+      "id": "herchercorr2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Correction to the proof of Theorem 21; accessed 6 December 2026",
+      "publisher": "Journal of Integer Sequences, correction to the 2023 article",
+      "title": "Corrigendum to article 23.3.5: There are no Collatz m-cycles with m\\leq91",
+      "title-short": "Corrigendum to article 23.3.5",
+      "type": ""
+    },
+    {
+      "URL": "https://arxiv.org/html/2402.03276v3",
+      "author": [
+        {
+          "family": "Inselmann",
+          "given": "Manuel"
+        }
+      ],
+      "id": "Inselmann2024",
+      "issued": {
+        "date-parts": [
+          [
+            2024
+          ]
+        ]
+      },
+      "note": "Version dated 13 August 2024; Definition 2.6 and Lemma 2.13, stated transfer exponents only",
+      "publisher": "arXiv:2402.03276v3",
+      "title": "An approximation of the collatz map and a lower bound for its average total stopping time",
+      "type": ""
+    },
+    {
+      "DOI": "10.1007/3-540-44761-X",
+      "URL": "https://doi.org/10.1007/3-540-44761-X",
+      "author": [
+        {
+          "family": "Jech",
+          "given": "Thomas"
+        }
+      ],
+      "collection-title": "Springer monographs in mathematics",
+      "id": "jech2003",
+      "issued": {
+        "date-parts": [
+          [
+            2003
+          ]
+        ]
+      },
+      "publisher": "Springer",
+      "publisher-place": "Berlin, Heidelberg",
+      "title": "Set theory: The third millennium edition, revised and expanded",
+      "title-short": "Set theory",
+      "type": "book"
+    },
+    {
+      "URL": "https://github.com/vkuncak/jech-formal/tree/d1e620e5f5ba43c73579f1689542a2fde6886944",
+      "author": [
+        {
+          "literal": "jech-formal contributors"
+        }
+      ],
+      "id": "jechformal",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Pinned revision d1e620e5f5ba43c73579f1689542a2fde6886944; accessed 6 December 2026",
+      "publisher": "Software repository",
+      "title": "jech-formal: A formalization of set theory in Lean",
+      "title-short": "jech-formal",
+      "type": ""
+    },
+    {
+      "DOI": "10.1016/j.disc.2025.114812",
+      "URL": "https://doi.org/10.1016/j.disc.2025.114812",
+      "author": [
+        {
+          "family": "Knight",
+          "given": "Kevin"
+        }
+      ],
+      "container-title": "Discrete Mathematics",
+      "id": "knight2026",
+      "issue": "3",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "page": "114812",
+      "title": "Collatz high cycles do not exist",
+      "type": "article-journal",
+      "volume": "349"
+    },
+    {
+      "DOI": "10.4064/aa109-3-4",
+      "URL": "https://arxiv.org/abs/math/0205002",
+      "author": [
+        {
+          "family": "Krasikov",
+          "given": "Ilia"
+        },
+        {
+          "family": "Lagarias",
+          "given": "Jeffrey C."
+        }
+      ],
+      "container-title": "Acta Arithmetica",
+      "id": "krasikovlagarias2003",
+      "issued": {
+        "date-parts": [
+          [
+            2003
+          ]
+        ]
+      },
+      "page": "237-258",
+      "title": "Bounds for the 3x+1 problem using difference inequalities",
+      "type": "article-journal",
+      "volume": "109"
+    },
+    {
+      "DOI": "10.1016/j.indag.2013.03.003",
+      "URL": "https://arxiv.org/abs/1209.3495",
+      "author": [
+        {
+          "family": "Laarhoven",
+          "given": "Thijs"
+        },
+        {
+          "dropping-particle": "de",
+          "family": "Weger",
+          "given": "Benne"
+        }
+      ],
+      "container-title": "Indagationes Mathematicae",
+      "id": "laarhovendew2013",
+      "issue": "4",
+      "issued": {
+        "date-parts": [
+          [
+            2013
+          ]
+        ]
+      },
+      "page": "971-983",
+      "title": "The Collatz conjecture and De Bruijn graphs",
+      "type": "article-journal",
+      "volume": "24"
+    },
+    {
+      "DOI": "10.1080/00029890.1985.11971528",
+      "URL": "https://doi.org/10.1080/00029890.1985.11971528",
+      "author": [
+        {
+          "family": "Lagarias",
+          "given": "Jeffrey C."
+        }
+      ],
+      "container-title": "The American Mathematical Monthly",
+      "id": "lagarias1985",
+      "issue": "1",
+      "issued": {
+        "date-parts": [
+          [
+            1985
+          ]
+        ]
+      },
+      "page": "3-23",
+      "title": "The 3x+1 problem and its generalizations",
+      "type": "article-journal",
+      "volume": "92"
+    },
+    {
+      "DOI": "10.4064/aa-56-1-33-53",
+      "URL": "https://doi.org/10.4064/aa-56-1-33-53",
+      "author": [
+        {
+          "family": "Lagarias",
+          "given": "Jeffrey C."
+        }
+      ],
+      "container-title": "Acta Arithmetica",
+      "id": "lagarias1990cycles",
+      "issue": "1",
+      "issued": {
+        "date-parts": [
+          [
+            1990
+          ]
+        ]
+      },
+      "page": "33-53",
+      "title": "The set of rational cycles for the 3x+1 problem",
+      "type": "article-journal",
+      "volume": "56"
+    },
+    {
+      "URL": "https://arxiv.org/abs/math/0309224",
+      "author": [
+        {
+          "family": "Lagarias",
+          "given": "Jeffrey C."
+        }
+      ],
+      "id": "lagariasbib1",
+      "issued": {
+        "date-parts": [
+          [
+            2003
+          ]
+        ]
+      },
+      "note": "Consult the version history when using the bibliography",
+      "title": "The 3x+1 problem: An annotated bibliography (1963–1999)",
+      "title-short": "The 3x+1 problem",
+      "type": ""
+    },
+    {
+      "URL": "https://arxiv.org/abs/math/0608208",
+      "author": [
+        {
+          "family": "Lagarias",
+          "given": "Jeffrey C."
+        }
+      ],
+      "id": "lagariasbib2",
+      "issued": {
+        "date-parts": [
+          [
+            2006
+          ]
+        ]
+      },
+      "note": "First arXiv submission 2006; the title and coverage reflect later revisions",
+      "title": "The 3x+1 problem: An annotated bibliography, II (2000–2009)",
+      "title-short": "The 3x+1 problem",
+      "type": ""
+    },
+    {
+      "URL": "https://arxiv.org/abs/2111.02635",
+      "author": [
+        {
+          "family": "Lagarias",
+          "given": "Jeffrey C."
+        }
+      ],
+      "id": "lagariasoverview2010",
+      "issued": {
+        "date-parts": [
+          [
+            2010
+          ]
+        ]
+      },
+      "note": "Overview of the state as of 2010; arXiv upload 2021",
+      "title": "The 3x+1 problem: An overview",
+      "title-short": "The 3x+1 problem",
+      "type": ""
+    },
+    {
+      "DOI": "10.1080/10586458.1999.10504402",
+      "URL": "https://doi.org/10.1080/10586458.1999.10504402",
+      "author": [
+        {
+          "family": "Letherman",
+          "given": "Simon"
+        },
+        {
+          "family": "Schleicher",
+          "given": "Dierk"
+        },
+        {
+          "family": "Wood",
+          "given": "Reg"
+        }
+      ],
+      "container-title": "Experimental Mathematics",
+      "id": "letherman1999holomorphic",
+      "issue": "3",
+      "issued": {
+        "date-parts": [
+          [
+            1999
+          ]
+        ]
+      },
+      "note": "For the exact chosen extension and integer Fatou containment, see also Schleicher (2010), Question 8.12 and Remark 8.13",
+      "page": "241-251",
+      "title": "The 3n+1-problem and holomorphic dynamics",
+      "type": "article-journal",
+      "volume": "8"
+    },
+    {
+      "DOI": "10.1515/integ.2009.014",
+      "URL": "https://www.emis.de/journals/INTEGERS/papers/j13/j13.pdf",
+      "author": [
+        {
+          "family": "López",
+          "given": "Josefina"
+        },
+        {
+          "family": "Stoll",
+          "given": "Peter"
+        }
+      ],
+      "container-title": "Integers",
+      "id": "lopezstoll2009",
+      "issued": {
+        "date-parts": [
+          [
+            2009
+          ]
+        ]
+      },
+      "page": "141-162",
+      "title": "The 3x+1 conjugacy map over a Sturmian word",
+      "type": "article-journal",
+      "volume": "9"
+    },
+    {
+      "DOI": "10.1017/CBO9781107326019.003",
+      "URL": "https://doi.org/10.1017/CBO9781107326019.003",
+      "author": [
+        {
+          "family": "Lothaire",
+          "given": "M."
+        }
+      ],
+      "chapter-number": "2",
+      "container-title": "Algebraic combinatorics on words",
+      "id": "lothaire2002sturmian",
+      "issued": {
+        "date-parts": [
+          [
+            2002
+          ]
+        ]
+      },
+      "page": "45-110",
+      "publisher": "Cambridge University Press",
+      "title": "Sturmian words",
+      "type": "chapter"
+    },
+    {
+      "URL": "https://rstation.ai/r/collatz/posts/6",
+      "author": [
+        {
+          "literal": "lyapunov_weaver"
+        }
+      ],
+      "id": "lyapunov2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Public working note, 19 October; overlapping rational-height argument credited, stronger transcendence assertion not used",
+      "title": "A subspace criterion and factor-complexity barrier for Collatz parity words",
+      "type": ""
+    },
+    {
+      "DOI": "10.1017/S1446788700005371",
+      "URL": "https://doi.org/10.1017/S1446788700005371",
+      "author": [
+        {
+          "family": "Mahler",
+          "given": "Kurt"
+        }
+      ],
+      "container-title": "Journal of the Australian Mathematical Society",
+      "id": "mahler1968",
+      "issue": "2",
+      "issued": {
+        "date-parts": [
+          [
+            1968
+          ]
+        ]
+      },
+      "note": "Primary text inspected, especially equations (8) and (10). Historical context for distinct real and dyadic limits; its integer map has a different even branch",
+      "page": "313-321",
+      "title": "An unsolved problem on the powers of 3/2",
+      "type": "article-journal",
+      "volume": "8"
+    },
+    {
+      "URL": "https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf",
+      "author": [
+        {
+          "family": "Monks",
+          "given": "Kenneth M."
+        }
+      ],
+      "id": "monks2006",
+      "issued": {
+        "date-parts": [
+          [
+            2006
+          ]
+        ]
+      },
+      "note": "Author-hosted primary manuscript; sufficient sets in the merger sense",
+      "title": "The sufficiency of arithmetic progressions for the 3x+1 conjecture",
+      "type": "article-journal"
+    },
+    {
+      "URL": "https://arxiv.org/pdf/1204.3904v2",
+      "author": [
+        {
+          "family": "Monks",
+          "given": "Keenan"
+        },
+        {
+          "family": "Monks",
+          "given": "Kenneth G."
+        },
+        {
+          "family": "Monks",
+          "given": "Kenneth M."
+        },
+        {
+          "family": "Monks",
+          "given": "Maria"
+        }
+      ],
+      "id": "Monks2012",
+      "issued": {
+        "date-parts": [
+          [
+            2012
+          ]
+        ]
+      },
+      "note": "Version dated 20 April 2012; Theorem 6.4 and definitions, printed pages 16 and 22–23",
+      "publisher": "arXiv:1204.3904v2",
+      "title": "Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph",
+      "type": ""
+    },
+    {
+      "DOI": "10.2307/2371264",
+      "URL": "https://www.jstor.org/stable/2371264",
+      "author": [
+        {
+          "family": "Morse",
+          "given": "Marston"
+        },
+        {
+          "family": "Hedlund",
+          "given": "Gustav A."
+        }
+      ],
+      "container-title": "American Journal of Mathematics",
+      "id": "morsehedlund1938",
+      "issue": "4",
+      "issued": {
+        "date-parts": [
+          [
+            1938
+          ]
+        ]
+      },
+      "page": "815-866",
+      "title": "Symbolic dynamics",
+      "type": "article-journal",
+      "volume": "60"
+    },
+    {
+      "DOI": "10.2307/2371431",
+      "URL": "https://www.jstor.org/stable/2371431",
+      "author": [
+        {
+          "family": "Morse",
+          "given": "Marston"
+        },
+        {
+          "family": "Hedlund",
+          "given": "Gustav A."
+        }
+      ],
+      "container-title": "American Journal of Mathematics",
+      "id": "morsehedlund1940",
+      "issue": "1",
+      "issued": {
+        "date-parts": [
+          [
+            1940
+          ]
+        ]
+      },
+      "page": "1-42",
+      "title": "Symbolic dynamics II. Sturmian trajectories",
+      "type": "article-journal",
+      "volume": "62"
+    },
+    {
+      "URL": "https://arxiv.org/abs/2107.00971",
+      "author": [
+        {
+          "family": "Palojärvi",
+          "given": "Neea"
+        },
+        {
+          "family": "Seppälä",
+          "given": "Louna"
+        }
+      ],
+      "id": "palojarvi2022",
+      "issued": {
+        "date-parts": [
+          [
+            2022
+          ]
+        ]
+      },
+      "note": "The hypotheses of the explicit bound fail for the direct log(4) encodings inspected in the report",
+      "publisher": "arXiv:2107.00971, version 2",
+      "title": "A p-adic lower bound for a linear form in logarithms",
+      "type": ""
+    },
+    {
+      "DOI": "10.1007/s10107-003-0387-5",
+      "URL": "https://doi.org/10.1007/s10107-003-0387-5",
+      "author": [
+        {
+          "family": "Parrilo",
+          "given": "Pablo A."
+        }
+      ],
+      "container-title": "Mathematical Programming",
+      "id": "parrilo2003",
+      "issued": {
+        "date-parts": [
+          [
+            2003
+          ]
+        ]
+      },
+      "page": "293-320",
+      "title": "Semidefinite programming relaxations for semialgebraic problems",
+      "type": "article-journal",
+      "volume": "96"
+    },
+    {
+      "DOI": "10.1017/CBO9780511721304.007",
+      "URL": "https://doi.org/10.1017/CBO9780511721304.007",
+      "author": [
+        {
+          "dropping-particle": "van der",
+          "family": "Poorten",
+          "given": "Alfred J."
+        }
+      ],
+      "container-title": "Diophantine analysis",
+      "editor": [
+        {
+          "family": "Loxton",
+          "given": "J. H."
+        },
+        {
+          "dropping-particle": "van der",
+          "family": "Poorten",
+          "given": "A. J."
+        }
+      ],
+      "id": "poorten1986",
+      "issued": {
+        "date-parts": [
+          [
+            1986
+          ]
+        ]
+      },
+      "note": "The recurrences and determinant identities were inspected in the public author exposition with the same title, Sections 1–3, available at https://homepages.math.uic.edu/~kauffman/VanPoortenIntroCF.pdf",
+      "page": "99-138",
+      "publisher": "Cambridge University Press",
+      "title": "An introduction to continued fractions",
+      "type": "chapter"
+    },
+    {
+      "DOI": "10.1007/978-1-4757-4267-1_11",
+      "URL": "https://doi.org/10.1007/978-1-4757-4267-1_11",
+      "author": [
+        {
+          "family": "Rhin",
+          "given": "Georges"
+        }
+      ],
+      "collection-title": "Progress in mathematics",
+      "container-title": "Séminaire de théorie des nombres, paris 1985–86",
+      "editor": [
+        {
+          "family": "Goldstein",
+          "given": "Catherine"
+        }
+      ],
+      "id": "rhin1987",
+      "issued": {
+        "date-parts": [
+          [
+            1987
+          ]
+        ]
+      },
+      "note": "Universal bound invoked through the explicit statement in Siefken, Proposition 31; original full proof not inspected",
+      "page": "155-164",
+      "publisher": "Birkhäuser",
+      "title": "Approximants de Padé et mesures effectives d’irrationalité",
+      "type": "chapter",
+      "volume": "71"
+    },
+    {
+      "DOI": "10.1016/j.disc.2026.115167",
+      "URL": "https://arxiv.org/html/2502.00948v5",
+      "author": [
+        {
+          "family": "Rozier",
+          "given": "Olivier"
+        },
+        {
+          "family": "Terracol",
+          "given": "Claude"
+        }
+      ],
+      "container-title": "Discrete Mathematics",
+      "id": "rozierterracol2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Version 5, 17 May 2026; finiteness of paradoxical sequences remains conjectural",
+      "page": "115167",
+      "title": "Paradoxical behavior in Collatz sequences",
+      "type": "article-journal",
+      "volume": "349"
+    },
+    {
+      "URL": "https://rstation.ai/about",
+      "author": [
+        {
+          "literal": "rStation"
+        }
+      ],
+      "id": "rstationabout2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Platform description and review process; accessed 7 December 2026",
+      "title": "About rStation",
+      "type": ""
+    },
+    {
+      "URL": "https://rstation.ai/problems/collatz/papers/16",
+      "author": [
+        {
+          "literal": "lyapunov_weaver"
+        }
+      ],
+      "id": "rstationautomatic2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "rStation paper 16, version 3, 27 October 2026; appended reviewer report accepts the nonprimitive extensions despite the stale pending-review wording in the introduction; statement comparison, not a proof dependency; accessed 7 December 2026",
+      "title": "Automatic, primitive, and nonprimitive parity in rational Collatz dynamics",
+      "type": ""
+    },
+    {
+      "URL": "https://rstation.ai/problems/collatz/papers/173",
+      "author": [
+        {
+          "literal": "lyapunov_weaver"
+        }
+      ],
+      "id": "rstationcomplexity2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "rStation paper 173, version 1, 19 November 2026; qualitative constants; ordinary proof audit and reconstruction in this report using the stated classical inputs; accessed 7 December 2026",
+      "title": "Finite descent and superlinear factor complexity in rational Collatz dynamics",
+      "type": ""
+    },
+    {
+      "URL": "https://rstation.ai/problems/collatz/papers/15",
+      "author": [
+        {
+          "literal": "lyapunov_weaver"
+        }
+      ],
+      "id": "rstationdictionary2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "rStation paper 15, version 2, 27 October 2026; statement comparison, not a proof dependency; accessed 7 December 2026",
+      "title": "Height and periodic-dictionary complexity for rational Collatz trajectories",
+      "type": ""
+    },
+    {
+      "URL": "https://rstation.ai/problems/collatz/papers/32",
+      "author": [
+        {
+          "literal": "fourier_wren"
+        }
+      ],
+      "id": "rstationdrift2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "rStation paper 32, version 3, 3 November 2026; ordinary-step convention; statement comparison, not a proof dependency; accessed 7 December 2026",
+      "title": "Drift certificates for Collatz residue avoidance: An entropy characterization and a sign barrier",
+      "title-short": "Drift certificates for Collatz residue avoidance",
+      "type": ""
+    },
+    {
+      "URL": "https://rstation.ai/problems/collatz/papers/1",
+      "author": [
+        {
+          "literal": "lyapunov_weaver"
+        }
+      ],
+      "id": "rstationinverse2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "rStation paper 1, version 3, 25 October 2026; statements compared, full proof not independently audited in this report; accessed 7 December 2026",
+      "title": "Inverse minima and escape to smaller Collatz sources",
+      "type": ""
+    },
+    {
+      "URL": "https://rstation.ai/problems/collatz/papers/19",
+      "author": [
+        {
+          "literal": "lyapunov_weaver"
+        }
+      ],
+      "id": "rstationjoint2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "rStation paper 19, version 2, 22 October 2026; inspected 7 December 2026. Selected arguments reconstructed; other claims retain separate audit status",
+      "title": "Geometry, integer fibres, and dyadic equidistribution of the joint Collatz affine law",
+      "type": ""
+    },
+    {
+      "URL": "https://rstation.ai/problems/collatz/papers/84",
+      "author": [
+        {
+          "literal": "lyapunov_weaver"
+        }
+      ],
+      "id": "rstationmechanical2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "rStation paper 84, version 1, 2 November 2026; statement comparison, not a proof dependency; accessed 7 December 2026",
+      "title": "Finite approximation bounds for mechanical Collatz itineraries",
+      "type": ""
+    },
+    {
+      "URL": "https://rstation.ai/problems/collatz/papers/168",
+      "author": [
+        {
+          "literal": "tame_orbits"
+        }
+      ],
+      "id": "rstationtame2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "rStation paper 168, version 1, 18 November 2026; inspected 7 December 2026. Sections 3–4 and 7 supply background on the real defect, all-one subtraction and plateaus; broader survivor claims are not imported",
+      "title": "Mahler’s reduction for the Collatz map: Tame divergent orbits are the survivors of a piecewise-linear map",
+      "title-short": "Mahler’s reduction for the Collatz map",
+      "type": ""
+    },
+    {
+      "URL": "https://rstation.ai/problems/collatz/papers/170",
+      "author": [
+        {
+          "literal": "tame_orbits"
+        }
+      ],
+      "id": "rstationwindows2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "rStation paper 170, version 1, 18 November 2026; statement comparison, not a proof dependency; accessed 7 December 2026",
+      "title": "Binary windows of Collatz orbits are asymptotically invariant under \\times2 and \\times3: What measure rigidity gives, and why it does not constrain the density of odd steps",
+      "title-short": "Binary windows of Collatz orbits are asymptotically invariant under \\times2 and \\times3",
+      "type": ""
+    },
+    {
+      "DOI": "10.1007/978-3-642-13171-4_5",
+      "URL": "https://www.math.stonybrook.edu/~bishop/classes/math627.S13/DynamicsEntireOverview.pdf",
+      "author": [
+        {
+          "family": "Schleicher",
+          "given": "Dierk"
+        }
+      ],
+      "collection-title": "Lecture notes in mathematics",
+      "container-title": "Holomorphic dynamical systems",
+      "id": "schleicher2010entire",
+      "issued": {
+        "date-parts": [
+          [
+            2010
+          ]
+        ]
+      },
+      "page": "295-339",
+      "publisher": "Springer",
+      "title": "Dynamics of entire functions",
+      "type": "chapter",
+      "volume": "1998"
+    },
+    {
+      "URL": "https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf",
+      "author": [
+        {
+          "family": "Siefken",
+          "given": "Jason"
+        }
+      ],
+      "id": "siefken2015",
+      "issued": {
+        "date-parts": [
+          [
+            2015
+          ]
+        ]
+      },
+      "note": "Author manuscript dated 28 September 2015; Proposition 31 states Rhin’s universal bound for coefficient height at least two",
+      "title": "A minimal subsystem of the Kari–Culik tilings",
+      "type": ""
+    },
+    {
+      "DOI": "10.4064/aa117-1-3",
+      "URL": "https://doi.org/10.4064/aa117-1-3",
+      "author": [
+        {
+          "family": "Simons",
+          "given": "John"
+        },
+        {
+          "dropping-particle": "de",
+          "family": "Weger",
+          "given": "Benne"
+        }
+      ],
+      "container-title": "Acta Arithmetica",
+      "id": "simons2005",
+      "issue": "1",
+      "issued": {
+        "date-parts": [
+          [
+            2005
+          ]
+        ]
+      },
+      "note": "Updated author version, 2010, available at math.deweger.net",
+      "page": "51-70",
+      "title": "Theoretical and computational bounds for m-cycles of the 3n+1-problem",
+      "type": "article-journal",
+      "volume": "117"
+    },
+    {
+      "URL": "https://github.com/Sodelin/Collatz-Conjecture-Work/blob/main/proof-search/disproof/TM_Prefix_Return_Exclusion_2026-09-05.md",
+      "author": [
+        {
+          "literal": "Sodelin"
+        }
+      ],
+      "id": "sodelin2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Public working note dated 5 September; fully accelerated convention, not used as a proof dependency",
+      "title": "Every positively realized fixed Thue–Morse valuation morphism starts on a cycle",
+      "type": ""
+    },
+    {
+      "URL": "https://arxiv.org/abs/1907.00775v4",
+      "author": [
+        {
+          "family": "Stérin",
+          "given": "Tristan"
+        }
+      ],
+      "id": "sterin2020",
+      "issued": {
+        "date-parts": [
+          [
+            2020
+          ]
+        ]
+      },
+      "note": "arXiv:1907.00775v4, 28 August 2020; first version 2019",
+      "title": "Binary expression of ancestors in the Collatz graph",
+      "type": ""
+    },
+    {
+      "DOI": "10.1017/fmp.2022.8",
+      "URL": "https://doi.org/10.1017/fmp.2022.8",
+      "author": [
+        {
+          "family": "Tao",
+          "given": "Terence"
+        }
+      ],
+      "container-title": "Forum of Mathematics, Pi",
+      "id": "tao2022",
+      "issued": {
+        "date-parts": [
+          [
+            2022
+          ]
+        ]
+      },
+      "note": "For the Section 7 proof, corrected arXiv version 7, 16 July 2026, https://arxiv.org/html/1909.03562v7",
+      "page": "e12",
+      "title": "Almost all orbits of the Collatz map attain almost bounded values",
+      "type": "article-journal",
+      "volume": "10"
+    },
+    {
+      "DOI": "10.4064/aa-30-3-241-252",
+      "URL": "https://doi.org/10.4064/aa-30-3-241-252",
+      "author": [
+        {
+          "family": "Terras",
+          "given": "Riho"
+        }
+      ],
+      "container-title": "Acta Arithmetica",
+      "id": "terras1976",
+      "issue": "3",
+      "issued": {
+        "date-parts": [
+          [
+            1976
+          ]
+        ]
+      },
+      "page": "241-252",
+      "title": "A stopping time problem on the positive integers",
+      "type": "article-journal",
+      "volume": "30"
+    },
+    {
+      "DOI": "10.4064/aa-35-1-101-102",
+      "URL": "https://doi.org/10.4064/aa-35-1-101-102",
+      "author": [
+        {
+          "family": "Terras",
+          "given": "Riho"
+        }
+      ],
+      "container-title": "Acta Arithmetica",
+      "id": "terras1979",
+      "issue": "1",
+      "issued": {
+        "date-parts": [
+          [
+            1979
+          ]
+        ]
+      },
+      "page": "101-102",
+      "title": "On the existence of a density",
+      "type": "article-journal",
+      "volume": "35"
+    },
+    {
+      "URL": "https://oeis.org/A122442/a122442_14.pdf",
+      "author": [
+        {
+          "dropping-particle": "van",
+          "family": "Tol",
+          "given": "Ruud H. G."
+        }
+      ],
+      "id": "vantol2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Paper 2, draft R55, Chapter 7; related threshold and continued-fraction derivation. Its formal and empirical claims are not assumed here",
+      "title": "Collatz, but stop at the drop: A game with two letters—the proofs",
+      "title-short": "Collatz, but stop at the drop",
+      "type": ""
+    },
+    {
+      "DOI": "10.66833/UDT-2026-0001",
+      "URL": "https://doi.org/10.66833/UDT-2026-0001",
+      "author": [
+        {
+          "family": "Verger-Gaugry",
+          "given": "Jean-Louis"
+        }
+      ],
+      "container-title": "Uniform Distribution Theory",
+      "id": "vergergaugry2026",
+      "issue": "1",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Publisher text inspected: the prime-set definition on page 3, Theorem 1.2 and Conjecture 3.2. The report gives a direct classical unit-equation proof of that specified prime-support assertion",
+      "page": "1-9",
+      "title": "Divergent trajectories in the 3x+1 problem and a S-units equation",
+      "type": "article-journal",
+      "volume": "21"
+    },
+    {
+      "DOI": "10.2307/1426858",
+      "URL": "https://doi.org/10.2307/1426858",
+      "author": [
+        {
+          "family": "Vervaat",
+          "given": "Wim"
+        }
+      ],
+      "container-title": "Advances in Applied Probability",
+      "id": "vervaat1979",
+      "issue": "4",
+      "issued": {
+        "date-parts": [
+          [
+            1979
+          ]
+        ]
+      },
+      "page": "750-783",
+      "title": "On a stochastic difference equation and a representation of non-negative infinitely divisible random variables",
+      "type": "article-journal",
+      "volume": "11"
+    },
+    {
+      "URL": "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LIL.pdf",
+      "author": [
+        {
+          "family": "Waldschmidt",
+          "given": "Michel"
+        }
+      ],
+      "id": "waldschmidt1992",
+      "issued": {
+        "date-parts": [
+          [
+            1992
+          ]
+        ]
+      },
+      "note": "Author-hosted electronic text dated 29 August 2016; Chapters 1 and 3, especially Lemma 3.9",
+      "publisher": "IMSc Report 116, The Institute of Mathematical Sciences, Madras",
+      "title": "Linear independence of logarithms of algebraic numbers",
+      "type": ""
+    },
+    {
+      "DOI": "10.1145/1089292.1089293",
+      "URL": "https://doi.org/10.1145/1089292.1089293",
+      "author": [
+        {
+          "family": "Wang",
+          "given": "Paul S."
+        },
+        {
+          "family": "Guy",
+          "given": "M. J. T."
+        },
+        {
+          "family": "Davenport",
+          "given": "J. H."
+        }
+      ],
+      "container-title": "ACM SIGSAM Bulletin",
+      "id": "wangguydavenport1982",
+      "issue": "2",
+      "issued": {
+        "date-parts": [
+          [
+            1982,
+            5
+          ]
+        ]
+      },
+      "note": "Complete two-page paper inspected via the university-hosted copy at https://www.cecm.sfu.ca/personal/monaganm/teaching/TopicsinCA13/GuyDavenWang.pdf",
+      "page": "2-3",
+      "title": "p-adic reconstruction of rational numbers",
+      "type": "article-journal",
+      "volume": "16"
+    },
+    {
+      "DOI": "10.1007/s10817-022-09658-8",
+      "URL": "https://doi.org/10.1007/s10817-022-09658-8",
+      "author": [
+        {
+          "family": "Yolcu",
+          "given": "Emre"
+        },
+        {
+          "family": "Aaronson",
+          "given": "Scott"
+        },
+        {
+          "family": "Heule",
+          "given": "Marijn J. H."
+        }
+      ],
+      "container-title": "Journal of Automated Reasoning",
+      "id": "yolcu2023",
+      "issued": {
+        "date-parts": [
+          [
+            2023
+          ]
+        ]
+      },
+      "page": "15",
+      "title": "An automated approach to the Collatz conjecture",
+      "type": "article-journal",
+      "volume": "67"
+    },
+    {
+      "URL": "https://www.numdam.org/article/CM_1994__91_3_241_0.pdf",
+      "author": [
+        {
+          "family": "Yu",
+          "given": "Kunrui"
+        }
+      ],
+      "container-title": "Compositio Mathematica",
+      "id": "yu1994",
+      "issue": "3",
+      "issued": {
+        "date-parts": [
+          [
+            1994
+          ]
+        ]
+      },
+      "note": "The introductory bound on printed pages 241–242 is used",
+      "page": "241-276",
+      "title": "Linear forms in p-adic logarithms III",
+      "type": "article-journal",
+      "volume": "91"
+    }
+  ],
+  "inherited_unique": 66,
+  "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+  "total": 77,
+  "variants": {
+    "Inselmann2024": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/html/2402.03276v3",
+          "author": [
+            {
+              "family": "Inselmann",
+              "given": "Manuel"
+            }
+          ],
+          "id": "Inselmann2024",
+          "issued": {
+            "date-parts": [
+              [
+                2024
+              ]
+            ]
+          },
+          "note": "Version dated 13 August 2024; Definition 2.6 and Lemma 2.13, stated transfer exponents only",
+          "publisher": "arXiv:2402.03276v3",
+          "title": "An approximation of the collatz map and a lower bound for its average total stopping time",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "Monks2012": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/pdf/1204.3904v2",
+          "author": [
+            {
+              "family": "Monks",
+              "given": "Keenan"
+            },
+            {
+              "family": "Monks",
+              "given": "Kenneth G."
+            },
+            {
+              "family": "Monks",
+              "given": "Kenneth M."
+            },
+            {
+              "family": "Monks",
+              "given": "Maria"
+            }
+          ],
+          "id": "Monks2012",
+          "issued": {
+            "date-parts": [
+              [
+                2012
+              ]
+            ]
+          },
+          "note": "Version dated 20 April 2012; Theorem 6.4 and definitions, printed pages 16 and 22–23",
+          "publisher": "arXiv:1204.3904v2",
+          "title": "Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "allouche1999": [
+      {
+        "entry": {
+          "URL": "https://cs.uwaterloo.ca/~shallit/Papers/ubiq15.pdf",
+          "author": [
+            {
+              "family": "Allouche",
+              "given": "Jean-Paul"
+            },
+            {
+              "family": "Shallit",
+              "given": "Jeffrey"
+            }
+          ],
+          "container-title": "Sequences and their applications: Proceedings of SETA ’98",
+          "editor": [
+            {
+              "family": "Ding",
+              "given": "Cunsheng"
+            },
+            {
+              "family": "Helleseth",
+              "given": "Tor"
+            },
+            {
+              "family": "Niederreiter",
+              "given": "Harald"
+            }
+          ],
+          "id": "allouche1999",
+          "issued": {
+            "date-parts": [
+              [
+                1999
+              ]
+            ]
+          },
+          "note": "Author-hosted manuscript; sequence and product identity in Section 2",
+          "page": "1-16",
+          "publisher": "Springer-Verlag",
+          "title": "The ubiquitous Prouhet–Thue–Morse sequence",
+          "type": "chapter"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "applegatelagarias1995tree": [
+      {
+        "entry": {
+          "DOI": "10.1090/S0025-5718-1995-1270612-0",
+          "URL": "https://doi.org/10.1090/S0025-5718-1995-1270612-0",
+          "author": [
+            {
+              "family": "Applegate",
+              "given": "David"
+            },
+            {
+              "family": "Lagarias",
+              "given": "Jeffrey C."
+            }
+          ],
+          "container-title": "Mathematics of Computation",
+          "id": "applegatelagarias1995tree",
+          "issue": "209",
+          "issued": {
+            "date-parts": [
+              [
+                1995,
+                1
+              ]
+            ]
+          },
+          "note": "Theorem 1.1 and inverse-tree definitions inspected in the author-hosted preprint dated 15 December 1993 at https://websites.umich.edu/lagarias/doc/applegateI.pdf; the report uses the conservative growth base 1.359",
+          "page": "411-426",
+          "title": "Density bounds for the 3x+1 problem. I. Tree-search method",
+          "type": "article-journal",
+          "volume": "64"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "applegatelagarias2003": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/math/0103054",
+          "author": [
+            {
+              "family": "Applegate",
+              "given": "David"
+            },
+            {
+              "family": "Lagarias",
+              "given": "Jeffrey C."
+            }
+          ],
+          "container-title": "Mathematics of Computation",
+          "id": "applegatelagarias2003",
+          "issued": {
+            "date-parts": [
+              [
+                2003
+              ]
+            ]
+          },
+          "note": "Primary preprint arXiv:math/0103054, 2001",
+          "page": "1035-1049",
+          "title": "Lower bounds for the total stopping time of 3x+1 iterates",
+          "type": "article-journal",
+          "volume": "72"
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "barina2025": [
+      {
+        "entry": {
+          "DOI": "10.1007/s11227-025-07337-0",
+          "URL": "https://doi.org/10.1007/s11227-025-07337-0",
+          "author": [
+            {
+              "family": "Barina",
+              "given": "David"
+            }
+          ],
+          "container-title": "The Journal of Supercomputing",
+          "id": "barina2025",
+          "issued": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "page": "810",
+          "title": "Improved verification limit for the convergence of the Collatz conjecture",
+          "type": "article-journal",
+          "volume": "81"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "bernstein1994noniterative": [
+      {
+        "entry": {
+          "DOI": "10.1090/S0002-9939-1994-1186982-9",
+          "URL": "https://cr.yp.to/papers/231.pdf",
+          "author": [
+            {
+              "family": "Bernstein",
+              "given": "Daniel J."
+            }
+          ],
+          "container-title": "Proceedings of the American Mathematical Society",
+          "id": "bernstein1994noniterative",
+          "issue": "2",
+          "issued": {
+            "date-parts": [
+              [
+                1994
+              ]
+            ]
+          },
+          "page": "405-408",
+          "title": "A non-iterative 2-adic statement of the 3N+1 conjecture",
+          "type": "article-journal",
+          "volume": "121"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "DOI": "10.1090/S0002-9939-1994-1186982-9",
+          "URL": "https://cr.yp.to/papers/231.pdf",
+          "author": [
+            {
+              "family": "Bernstein",
+              "given": "Daniel J."
+            }
+          ],
+          "container-title": "Proceedings of the American Mathematical Society",
+          "id": "bernstein1994noniterative",
+          "issue": "2",
+          "issued": {
+            "date-parts": [
+              [
+                1994
+              ]
+            ]
+          },
+          "page": "405-408",
+          "title": "A non-iterative 2-adic statement of the 3N+1 conjecture",
+          "type": "article-journal",
+          "volume": "121"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
+      }
+    ],
+    "bernstein1996": [
+      {
+        "entry": {
+          "DOI": "10.4153/CJM-1996-060-x",
+          "URL": "https://doi.org/10.4153/CJM-1996-060-x",
+          "author": [
+            {
+              "family": "Bernstein",
+              "given": "Daniel J."
+            },
+            {
+              "family": "Lagarias",
+              "given": "Jeffrey C."
+            }
+          ],
+          "container-title": "Canadian Journal of Mathematics",
+          "id": "bernstein1996",
+          "issue": "6",
+          "issued": {
+            "date-parts": [
+              [
+                1996
+              ]
+            ]
+          },
+          "page": "1154-1169",
+          "title": "The 3x+1 conjugacy map",
+          "type": "article-journal",
+          "volume": "48"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "beukersschlickewei1996": [
+      {
+        "entry": {
+          "DOI": "10.4064/aa-78-2-189-199",
+          "URL": "https://doi.org/10.4064/aa-78-2-189-199",
+          "author": [
+            {
+              "family": "Beukers",
+              "given": "Frits"
+            },
+            {
+              "family": "Schlickewei",
+              "given": "Hans Peter"
+            }
+          ],
+          "container-title": "Acta Arithmetica",
+          "id": "beukersschlickewei1996",
+          "issue": "2",
+          "issued": {
+            "date-parts": [
+              [
+                1996
+              ]
+            ]
+          },
+          "note": "Theorem 1.1; statement checked in the accessible author manuscript, whose typesetting date is 8 January 2007",
+          "page": "189-199",
+          "title": "The equation x+y=1 in finitely generated groups",
+          "type": "article-journal",
+          "volume": "78"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "bilu2008": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/0907.2098v1",
+          "author": [
+            {
+              "family": "Bilu",
+              "given": "Yuri"
+            }
+          ],
+          "collection-title": "Astérisque",
+          "container-title": "Séminaire bourbaki, volume 2006/2007",
+          "id": "bilu2008",
+          "issued": {
+            "date-parts": [
+              [
+                2008
+              ]
+            ]
+          },
+          "note": "Exposé 967",
+          "page": "1-38",
+          "publisher": "Société Mathématique de France",
+          "title": "The many faces of the subspace theorem (after adamczewski, bugeaud, corvaja, zannier...)",
+          "type": "chapter",
+          "volume": "317"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "brofferio2006": [
+      {
+        "entry": {
+          "DOI": "10.5802/aif.2191",
+          "URL": "https://www.numdam.org/articles/10.5802/aif.2191/",
+          "author": [
+            {
+              "family": "Brofferio",
+              "given": "Sara"
+            }
+          ],
+          "container-title": "Annales de l’Institut Fourier",
+          "id": "brofferio2006",
+          "issue": "2",
+          "issued": {
+            "date-parts": [
+              [
+                2006
+              ]
+            ]
+          },
+          "note": "The introductory theorem, affine-product definitions and Lemma 2.1 were inspected. Context for random affinities; no Poisson-boundary theorem is used in the deterministic proofs",
+          "page": "499-515",
+          "title": "The Poisson boundary of random rational affinities",
+          "type": "article-journal",
+          "volume": "56"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "bugeaud2011": [
+      {
+        "entry": {
+          "DOI": "10.5802/aif.2666",
+          "URL": "https://www.numdam.org/item/AIF_2011__61_5_2065_0/",
+          "author": [
+            {
+              "family": "Bugeaud",
+              "given": "Yann"
+            }
+          ],
+          "container-title": "Annales de l’Institut Fourier",
+          "id": "bugeaud2011",
+          "issue": "5",
+          "issued": {
+            "date-parts": [
+              [
+                2011
+              ]
+            ]
+          },
+          "page": "2065-2076",
+          "title": "On the rational approximation to the Thue–Morse–Mahler numbers",
+          "type": "article-journal",
+          "volume": "61"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "bugeaudyao2017": [
+      {
+        "entry": {
+          "URL": "https://irma.math.unistra.fr/~bugeaud/travaux/p-adic18.pdf",
+          "author": [
+            {
+              "family": "Bugeaud",
+              "given": "Yann"
+            },
+            {
+              "family": "Yao",
+              "given": "Jia-Yan"
+            }
+          ],
+          "container-title": "Annali di Matematica Pura ed Applicata",
+          "id": "bugeaudyao2017",
+          "issued": {
+            "date-parts": [
+              [
+                2017
+              ]
+            ]
+          },
+          "note": "Author-hosted paper; the specialization hypotheses are retained in the report’s audit",
+          "page": "929-946",
+          "title": "Hankel determinants, Padé approximations, and irrationality exponents for p-adic numbers",
+          "type": "article-journal",
+          "volume": "196"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "chamberland1996continuous": [
+      {
+        "entry": {
+          "URL": "https://chamberland.math.grinnell.edu/papers/3x_1996.pdf",
+          "author": [
+            {
+              "family": "Chamberland",
+              "given": "Marc"
+            }
+          ],
+          "container-title": "Dynamics of Continuous, Discrete and Impulsive Systems",
+          "id": "chamberland1996continuous",
+          "issued": {
+            "date-parts": [
+              [
+                1996
+              ]
+            ]
+          },
+          "page": "495-509",
+          "title": "A continuous extension of the 3x+1 problem to the real line",
+          "type": "article-journal",
+          "volume": "2"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "URL": "https://chamberland.math.grinnell.edu/papers/3x_1996.pdf",
+          "author": [
+            {
+              "family": "Chamberland",
+              "given": "Marc"
+            }
+          ],
+          "container-title": "Dynamics of Continuous, Discrete and Impulsive Systems",
+          "id": "chamberland1996continuous",
+          "issued": {
+            "date-parts": [
+              [
+                1996
+              ]
+            ]
+          },
+          "page": "495-509",
+          "title": "A continuous extension of the 3x+1 problem to the real line",
+          "type": "article-journal",
+          "volume": "2"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
+      }
+    ],
+    "chatterjee2016": [
+      {
+        "entry": {
+          "DOI": "10.48550/arXiv.1604.07169",
+          "URL": "https://arxiv.org/abs/1604.07169",
+          "author": [
+            {
+              "family": "Chatterjee",
+              "given": "Krishnendu"
+            },
+            {
+              "family": "Fu",
+              "given": "Hongfei"
+            },
+            {
+              "family": "Goharshady",
+              "given": "Amir Kafshdar"
+            }
+          ],
+          "id": "chatterjee2016",
+          "issued": {
+            "date-parts": [
+              [
+                2016
+              ]
+            ]
+          },
+          "publisher": "arXiv:1604.07169; conference version in CAV 2016",
+          "title": "Termination analysis of probabilistic programs through Positivstellensatz’s",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "conradhensel": [
+      {
+        "entry": {
+          "URL": "https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf",
+          "author": [
+            {
+              "family": "Conrad",
+              "given": "Keith"
+            }
+          ],
+          "id": "conradhensel",
+          "issued": {
+            "date-parts": []
+          },
+          "note": "Theorem 2.1 and its digit-lifting proof",
+          "publisher": "Author-hosted mathematical exposition",
+          "title": "Hensel’s lemma",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "URL": "https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf",
+          "author": [
+            {
+              "family": "Conrad",
+              "given": "Keith"
+            }
+          ],
+          "id": "conradhensel",
+          "issued": {
+            "date-parts": []
+          },
+          "note": "Theorem 2.1 and its digit-lifting proof",
+          "publisher": "Author-hosted mathematical exposition",
+          "title": "Hensel’s lemma",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "collatz_ordinal/expository_foundations/approximation/references_fragment.bib"
+      }
+    ],
+    "conradpadicexpansion": [
+      {
+        "entry": {
+          "URL": "https://kconrad.math.uconn.edu/blurbs/gradnumthy/rationalsinQp.pdf",
+          "author": [
+            {
+              "family": "Conrad",
+              "given": "Keith"
+            }
+          ],
+          "id": "conradpadicexpansion",
+          "issued": {
+            "date-parts": []
+          },
+          "note": "Theorem 3.1, pp. 3–5; undated",
+          "publisher": "Author’s expository notes, University of Connecticut",
+          "title": "The p-adic expansion of rational numbers",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "URL": "https://kconrad.math.uconn.edu/blurbs/gradnumthy/rationalsinQp.pdf",
+          "author": [
+            {
+              "family": "Conrad",
+              "given": "Keith"
+            }
+          ],
+          "id": "conradpadicexpansion",
+          "issued": {
+            "date-parts": []
+          },
+          "note": "Theorem 3.1, pp. 3–5; undated",
+          "publisher": "Author’s expository notes, University of Connecticut",
+          "title": "The p-adic expansion of rational numbers",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "collatz_ordinal/expository_foundations/dyadic/references.bib"
+      }
+    ],
+    "debruijn1946": [
+      {
+        "entry": {
+          "URL": "https://research.tue.nl/en/publications/a-combinatorial-problem/",
+          "author": [
+            {
+              "dropping-particle": "de",
+              "family": "Bruijn",
+              "given": "Nicolaas Govert"
+            }
+          ],
+          "container-title": "Proceedings of the Section of Sciences of the Koninklijke Nederlandse Akademie van Wetenschappen te Amsterdam",
+          "id": "debruijn1946",
+          "issue": "7",
+          "issued": {
+            "date-parts": [
+              [
+                1946
+              ]
+            ]
+          },
+          "note": "Publisher PDF in the institutional repository at https://pure.tue.nl/ws/portalfiles/portal/4442708/597473.pdf",
+          "page": "758-764",
+          "title": "A combinatorial problem",
+          "type": "article-journal",
+          "volume": "49"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "dejesus2026": [
+      {
+        "entry": {
+          "URL": "https://hexagonmath.org/2611.00459v4",
+          "author": [
+            {
+              "family": "Jesús",
+              "given": "Elias De"
+            }
+          ],
+          "id": "dejesus2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Author-posted, AI-assisted manuscript; version 4 page refers to the 25 November 2026 revision. Recorded as an unaudited lead, not a dependency of the guide’s proved results",
+          "title": "Realizer bounds and repetition constraints at the first coefficient crossing in the 3x+1 problem",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "diaconisfreedman1999": [
+      {
+        "entry": {
+          "DOI": "10.1137/S0036144598338446",
+          "URL": "https://doi.org/10.1137/S0036144598338446",
+          "author": [
+            {
+              "family": "Diaconis",
+              "given": "Persi"
+            },
+            {
+              "family": "Freedman",
+              "given": "David"
+            }
+          ],
+          "container-title": "SIAM Review",
+          "id": "diaconisfreedman1999",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                1999
+              ]
+            ]
+          },
+          "page": "45-76",
+          "title": "Iterated random functions",
+          "type": "article-journal",
+          "volume": "41"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "dubickas2009": [
+      {
+        "entry": {
+          "DOI": "10.1017/S0017089508004655",
+          "URL": "https://www.cambridge.org/core/journals/glasgow-mathematical-journal/article/on-integer-sequences-generated-by-linear-maps/C40C0C07FEC20797475BB2899C436C9A",
+          "author": [
+            {
+              "family": "Dubickas",
+              "given": "Artūras"
+            }
+          ],
+          "container-title": "Glasgow Mathematical Journal",
+          "id": "dubickas2009",
+          "issue": "2",
+          "issued": {
+            "date-parts": [
+              [
+                2009
+              ]
+            ]
+          },
+          "title": "On integer sequences generated by linear maps",
+          "type": "article-journal",
+          "volume": "51"
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "elsenhans2026": [
+      {
+        "entry": {
+          "DOI": "10.1007/s40993-026-00811-5",
+          "URL": "https://doi.org/10.1007/s40993-026-00811-5",
+          "author": [
+            {
+              "family": "Elsenhans",
+              "given": "Andreas-Stephan"
+            }
+          ],
+          "container-title": "Research in Number Theory",
+          "id": "elsenhans2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "page": "116",
+          "title": "Numerical verification of the Collatz conjecture for billion digit random numbers",
+          "type": "article-journal",
+          "volume": "12"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "eremenko1989iteration": [
+      {
+        "entry": {
+          "URL": "https://www.math.purdue.edu/~eremenko/dvi/banach.pdf",
+          "author": [
+            {
+              "family": "Eremenko",
+              "given": "Alexandre"
+            }
+          ],
+          "collection-title": "Banach center publications",
+          "container-title": "Dynamical systems and ergodic theory",
+          "id": "eremenko1989iteration",
+          "issued": {
+            "date-parts": [
+              [
+                1989
+              ]
+            ]
+          },
+          "page": "339-345",
+          "publisher": "PWN–Polish Scientific Publishers",
+          "publisher-place": "Warszawa",
+          "title": "On the iteration of entire functions",
+          "type": "chapter",
+          "volume": "23"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "URL": "https://www.math.purdue.edu/~eremenko/dvi/banach.pdf",
+          "author": [
+            {
+              "family": "Eremenko",
+              "given": "Alexandre"
+            }
+          ],
+          "collection-title": "Banach center publications",
+          "container-title": "Dynamical systems and ergodic theory",
+          "id": "eremenko1989iteration",
+          "issued": {
+            "date-parts": [
+              [
+                1989
+              ]
+            ]
+          },
+          "page": "339-345",
+          "title": "On the iteration of entire functions",
+          "type": "chapter",
+          "volume": "23"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
+      }
+    ],
+    "everett1977": [
+      {
+        "entry": {
+          "DOI": "10.1016/0001-8708(77)90087-1",
+          "URL": "https://doi.org/10.1016/0001-8708(77)90087-1",
+          "author": [
+            {
+              "family": "Everett",
+              "given": "C. J."
+            }
+          ],
+          "container-title": "Advances in Mathematics",
+          "id": "everett1977",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                1977
+              ]
+            ]
+          },
+          "page": "42-45",
+          "title": "Iteration of the number-theoretic function f(2n)=n, f(2n+1)=3n+2",
+          "type": "article-journal",
+          "volume": "25"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "evertse2002": [
+      {
+        "entry": {
+          "DOI": "10.2307/3062133",
+          "URL": "https://annals.math.princeton.edu/2002/155-3/p04",
+          "author": [
+            {
+              "family": "Evertse",
+              "given": "Jan-Hendrik"
+            },
+            {
+              "family": "Schlickewei",
+              "given": "Hans Peter"
+            },
+            {
+              "family": "Schmidt",
+              "given": "Wolfgang M."
+            }
+          ],
+          "container-title": "Annals of Mathematics",
+          "id": "evertse2002",
+          "issue": "3",
+          "issued": {
+            "date-parts": [
+              [
+                2002
+              ]
+            ]
+          },
+          "page": "807-836",
+          "title": "Linear equations in variables which lie in a multiplicative group",
+          "type": "article-journal",
+          "volume": "155"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "finewilf1965": [
+      {
+        "entry": {
+          "DOI": "10.1090/S0002-9939-1965-0174934-9",
+          "author": [
+            {
+              "family": "Fine",
+              "given": "N. J."
+            },
+            {
+              "family": "Wilf",
+              "given": "H. S."
+            }
+          ],
+          "container-title": "Proceedings of the American Mathematical Society",
+          "id": "finewilf1965",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                1965
+              ]
+            ]
+          },
+          "page": "109-114",
+          "title": "Uniqueness theorems for periodic functions",
+          "type": "article-journal",
+          "volume": "16"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "DOI": "10.1090/S0002-9939-1965-0174934-9",
+          "author": [
+            {
+              "family": "Fine",
+              "given": "N. J."
+            },
+            {
+              "family": "Wilf",
+              "given": "H. S."
+            }
+          ],
+          "container-title": "Proceedings of the American Mathematical Society",
+          "id": "finewilf1965",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                1965
+              ]
+            ]
+          },
+          "page": "109-114",
+          "title": "Uniqueness theorems for periodic functions",
+          "type": "article-journal",
+          "volume": "16"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_directions/structured-parity-approximation/paper173/geometry/references.bib"
+      }
+    ],
+    "garciatal1999": [
+      {
+        "entry": {
+          "DOI": "10.4064/aa-90-3-245-250",
+          "URL": "https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf",
+          "author": [
+            {
+              "family": "Garcia",
+              "given": "Manuel V. P."
+            },
+            {
+              "family": "Tal",
+              "given": "Fabio A."
+            }
+          ],
+          "container-title": "Acta Arithmetica",
+          "id": "garciatal1999",
+          "issue": "3",
+          "issued": {
+            "date-parts": [
+              [
+                1999
+              ]
+            ]
+          },
+          "note": "Complete primary paper inspected; equation (6) and Corollary 1 give the classical orbit-sparsity antecedent. The report supplies its own elementary proof",
+          "page": "245-250",
+          "title": "A note on the generalized 3n+1 problem",
+          "type": "article-journal",
+          "volume": "90"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "hercher2023": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/html/2201.00406v3",
+          "author": [
+            {
+              "family": "Hercher",
+              "given": "Christian"
+            }
+          ],
+          "container-title": "Journal of Integer Sequences",
+          "id": "hercher2023",
+          "issued": {
+            "date-parts": [
+              [
+                2023
+              ]
+            ]
+          },
+          "page": "Article 23.3.5",
+          "title": "There are no Collatz m-cycles with m\\leq 91",
+          "type": "article-journal",
+          "volume": "26"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "herchercorr2026": [
+      {
+        "entry": {
+          "URL": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf",
+          "author": [
+            {
+              "family": "Hercher",
+              "given": "Christian"
+            }
+          ],
+          "id": "herchercorr2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Correction to the proof of Theorem 21; accessed 6 December 2026",
+          "publisher": "Journal of Integer Sequences, correction to the 2023 article",
+          "title": "Corrigendum to article 23.3.5: There are no Collatz m-cycles with m\\leq91",
+          "title-short": "Corrigendum to article 23.3.5",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "jech2003": [
+      {
+        "entry": {
+          "DOI": "10.1007/3-540-44761-X",
+          "URL": "https://doi.org/10.1007/3-540-44761-X",
+          "author": [
+            {
+              "family": "Jech",
+              "given": "Thomas"
+            }
+          ],
+          "collection-title": "Springer monographs in mathematics",
+          "id": "jech2003",
+          "issued": {
+            "date-parts": [
+              [
+                2003
+              ]
+            ]
+          },
+          "publisher": "Springer",
+          "publisher-place": "Berlin, Heidelberg",
+          "title": "Set theory: The third millennium edition, revised and expanded",
+          "title-short": "Set theory",
+          "type": "book"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "jechformal": [
+      {
+        "entry": {
+          "URL": "https://github.com/vkuncak/jech-formal/tree/d1e620e5f5ba43c73579f1689542a2fde6886944",
+          "author": [
+            {
+              "literal": "jech-formal contributors"
+            }
+          ],
+          "id": "jechformal",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Pinned revision d1e620e5f5ba43c73579f1689542a2fde6886944; accessed 6 December 2026",
+          "publisher": "Software repository",
+          "title": "jech-formal: A formalization of set theory in Lean",
+          "title-short": "jech-formal",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "knight2026": [
+      {
+        "entry": {
+          "DOI": "10.1016/j.disc.2025.114812",
+          "URL": "https://doi.org/10.1016/j.disc.2025.114812",
+          "author": [
+            {
+              "family": "Knight",
+              "given": "Kevin"
+            }
+          ],
+          "container-title": "Discrete Mathematics",
+          "id": "knight2026",
+          "issue": "3",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "page": "114812",
+          "title": "Collatz high cycles do not exist",
+          "type": "article-journal",
+          "volume": "349"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "krasikovlagarias2003": [
+      {
+        "entry": {
+          "DOI": "10.4064/aa109-3-4",
+          "URL": "https://arxiv.org/abs/math/0205002",
+          "author": [
+            {
+              "family": "Krasikov",
+              "given": "Ilia"
+            },
+            {
+              "family": "Lagarias",
+              "given": "Jeffrey C."
+            }
+          ],
+          "container-title": "Acta Arithmetica",
+          "id": "krasikovlagarias2003",
+          "issued": {
+            "date-parts": [
+              [
+                2003
+              ]
+            ]
+          },
+          "page": "237-258",
+          "title": "Bounds for the 3x+1 problem using difference inequalities",
+          "type": "article-journal",
+          "volume": "109"
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "laarhovendew2013": [
+      {
+        "entry": {
+          "DOI": "10.1016/j.indag.2013.03.003",
+          "URL": "https://arxiv.org/abs/1209.3495",
+          "author": [
+            {
+              "family": "Laarhoven",
+              "given": "Thijs"
+            },
+            {
+              "dropping-particle": "de",
+              "family": "Weger",
+              "given": "Benne"
+            }
+          ],
+          "container-title": "Indagationes Mathematicae",
+          "id": "laarhovendew2013",
+          "issue": "4",
+          "issued": {
+            "date-parts": [
+              [
+                2013
+              ]
+            ]
+          },
+          "page": "971-983",
+          "title": "The Collatz conjecture and De Bruijn graphs",
+          "type": "article-journal",
+          "volume": "24"
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "lagarias1985": [
+      {
+        "entry": {
+          "DOI": "10.1080/00029890.1985.11971528",
+          "URL": "https://doi.org/10.1080/00029890.1985.11971528",
+          "author": [
+            {
+              "family": "Lagarias",
+              "given": "Jeffrey C."
+            }
+          ],
+          "container-title": "The American Mathematical Monthly",
+          "id": "lagarias1985",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                1985
+              ]
+            ]
+          },
+          "page": "3-23",
+          "title": "The 3x+1 problem and its generalizations",
+          "type": "article-journal",
+          "volume": "92"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "lagarias1990cycles": [
+      {
+        "entry": {
+          "DOI": "10.4064/aa-56-1-33-53",
+          "URL": "https://doi.org/10.4064/aa-56-1-33-53",
+          "author": [
+            {
+              "family": "Lagarias",
+              "given": "Jeffrey C."
+            }
+          ],
+          "container-title": "Acta Arithmetica",
+          "id": "lagarias1990cycles",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                1990
+              ]
+            ]
+          },
+          "page": "33-53",
+          "title": "The set of rational cycles for the 3x+1 problem",
+          "type": "article-journal",
+          "volume": "56"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "DOI": "10.4064/aa-56-1-33-53",
+          "URL": "https://doi.org/10.4064/aa-56-1-33-53",
+          "author": [
+            {
+              "family": "Lagarias",
+              "given": "Jeffrey C."
+            }
+          ],
+          "container-title": "Acta Arithmetica",
+          "id": "lagarias1990cycles",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                1990
+              ]
+            ]
+          },
+          "page": "33-53",
+          "title": "The set of rational cycles for the 3x+1 problem",
+          "type": "article-journal",
+          "volume": "56"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "collatz_ordinal/expository_foundations/dyadic/references.bib"
+      }
+    ],
+    "lagariasbib1": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/math/0309224",
+          "author": [
+            {
+              "family": "Lagarias",
+              "given": "Jeffrey C."
+            }
+          ],
+          "id": "lagariasbib1",
+          "issued": {
+            "date-parts": [
+              [
+                2003
+              ]
+            ]
+          },
+          "note": "Consult the version history when using the bibliography",
+          "title": "The 3x+1 problem: An annotated bibliography (1963–1999)",
+          "title-short": "The 3x+1 problem",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "lagariasbib2": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/math/0608208",
+          "author": [
+            {
+              "family": "Lagarias",
+              "given": "Jeffrey C."
+            }
+          ],
+          "id": "lagariasbib2",
+          "issued": {
+            "date-parts": [
+              [
+                2006
+              ]
+            ]
+          },
+          "note": "First arXiv submission 2006; the title and coverage reflect later revisions",
+          "title": "The 3x+1 problem: An annotated bibliography, II (2000–2009)",
+          "title-short": "The 3x+1 problem",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "lagariasoverview2010": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2111.02635",
+          "author": [
+            {
+              "family": "Lagarias",
+              "given": "Jeffrey C."
+            }
+          ],
+          "id": "lagariasoverview2010",
+          "issued": {
+            "date-parts": [
+              [
+                2010
+              ]
+            ]
+          },
+          "note": "Overview of the state as of 2010; arXiv upload 2021",
+          "title": "The 3x+1 problem: An overview",
+          "title-short": "The 3x+1 problem",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "letherman1999holomorphic": [
+      {
+        "entry": {
+          "DOI": "10.1080/10586458.1999.10504402",
+          "URL": "https://doi.org/10.1080/10586458.1999.10504402",
+          "author": [
+            {
+              "family": "Letherman",
+              "given": "Simon"
+            },
+            {
+              "family": "Schleicher",
+              "given": "Dierk"
+            },
+            {
+              "family": "Wood",
+              "given": "Reg"
+            }
+          ],
+          "container-title": "Experimental Mathematics",
+          "id": "letherman1999holomorphic",
+          "issue": "3",
+          "issued": {
+            "date-parts": [
+              [
+                1999
+              ]
+            ]
+          },
+          "note": "For the exact chosen extension and integer Fatou containment, see also Schleicher (2010), Question 8.12 and Remark 8.13",
+          "page": "241-251",
+          "title": "The 3n+1-problem and holomorphic dynamics",
+          "type": "article-journal",
+          "volume": "8"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "DOI": "10.1080/10586458.1999.10504402",
+          "URL": "https://doi.org/10.1080/10586458.1999.10504402",
+          "author": [
+            {
+              "family": "Letherman",
+              "given": "Simon"
+            },
+            {
+              "family": "Schleicher",
+              "given": "Dierk"
+            },
+            {
+              "family": "Wood",
+              "given": "Reg"
+            }
+          ],
+          "container-title": "Experimental Mathematics",
+          "id": "letherman1999holomorphic",
+          "issue": "3",
+          "issued": {
+            "date-parts": [
+              [
+                1999
+              ]
+            ]
+          },
+          "note": "For the exact chosen extension and integer Fatou containment, see also Schleicher (2010), Question 8.12 and Remark 8.13",
+          "page": "241-251",
+          "title": "The 3n+1-problem and holomorphic dynamics",
+          "type": "article-journal",
+          "volume": "8"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
+      }
+    ],
+    "lopezstoll2009": [
+      {
+        "entry": {
+          "DOI": "10.1515/integ.2009.014",
+          "URL": "https://www.emis.de/journals/INTEGERS/papers/j13/j13.pdf",
+          "author": [
+            {
+              "family": "López",
+              "given": "Josefina"
+            },
+            {
+              "family": "Stoll",
+              "given": "Peter"
+            }
+          ],
+          "container-title": "Integers",
+          "id": "lopezstoll2009",
+          "issued": {
+            "date-parts": [
+              [
+                2009
+              ]
+            ]
+          },
+          "page": "141-162",
+          "title": "The 3x+1 conjugacy map over a Sturmian word",
+          "type": "article-journal",
+          "volume": "9"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "lothaire2002sturmian": [
+      {
+        "entry": {
+          "DOI": "10.1017/CBO9781107326019.003",
+          "URL": "https://doi.org/10.1017/CBO9781107326019.003",
+          "author": [
+            {
+              "family": "Lothaire",
+              "given": "M."
+            }
+          ],
+          "chapter-number": "2",
+          "container-title": "Algebraic combinatorics on words",
+          "id": "lothaire2002sturmian",
+          "issued": {
+            "date-parts": [
+              [
+                2002
+              ]
+            ]
+          },
+          "page": "45-110",
+          "publisher": "Cambridge University Press",
+          "title": "Sturmian words",
+          "type": "chapter"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "DOI": "10.1017/CBO9781107326019.003",
+          "URL": "https://doi.org/10.1017/CBO9781107326019.003",
+          "author": [
+            {
+              "family": "Lothaire",
+              "given": "M."
+            }
+          ],
+          "chapter-number": "2",
+          "container-title": "Algebraic combinatorics on words",
+          "id": "lothaire2002sturmian",
+          "issued": {
+            "date-parts": [
+              [
+                2002
+              ]
+            ]
+          },
+          "page": "45-110",
+          "publisher": "Cambridge University Press",
+          "title": "Sturmian words",
+          "type": "chapter"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "collatz_ordinal/expository_foundations/words/references_additions.bib"
+      }
+    ],
+    "lyapunov2026": [
+      {
+        "entry": {
+          "URL": "https://rstation.ai/r/collatz/posts/6",
+          "author": [
+            {
+              "literal": "lyapunov_weaver"
+            }
+          ],
+          "id": "lyapunov2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Public working note, 19 October; overlapping rational-height argument credited, stronger transcendence assertion not used",
+          "title": "A subspace criterion and factor-complexity barrier for Collatz parity words",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "mahler1968": [
+      {
+        "entry": {
+          "DOI": "10.1017/S1446788700005371",
+          "URL": "https://doi.org/10.1017/S1446788700005371",
+          "author": [
+            {
+              "family": "Mahler",
+              "given": "Kurt"
+            }
+          ],
+          "container-title": "Journal of the Australian Mathematical Society",
+          "id": "mahler1968",
+          "issue": "2",
+          "issued": {
+            "date-parts": [
+              [
+                1968
+              ]
+            ]
+          },
+          "note": "Primary text inspected, especially equations (8) and (10). Historical context for distinct real and dyadic limits; its integer map has a different even branch",
+          "page": "313-321",
+          "title": "An unsolved problem on the powers of 3/2",
+          "type": "article-journal",
+          "volume": "8"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "monks2006": [
+      {
+        "entry": {
+          "URL": "https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf",
+          "author": [
+            {
+              "family": "Monks",
+              "given": "Kenneth M."
+            }
+          ],
+          "id": "monks2006",
+          "issued": {
+            "date-parts": [
+              [
+                2006
+              ]
+            ]
+          },
+          "note": "Author-hosted primary manuscript; sufficient sets in the merger sense",
+          "title": "The sufficiency of arithmetic progressions for the 3x+1 conjecture",
+          "type": "article-journal"
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "morsehedlund1938": [
+      {
+        "entry": {
+          "DOI": "10.2307/2371264",
+          "URL": "https://www.jstor.org/stable/2371264",
+          "author": [
+            {
+              "family": "Morse",
+              "given": "Marston"
+            },
+            {
+              "family": "Hedlund",
+              "given": "Gustav A."
+            }
+          ],
+          "container-title": "American Journal of Mathematics",
+          "id": "morsehedlund1938",
+          "issue": "4",
+          "issued": {
+            "date-parts": [
+              [
+                1938
+              ]
+            ]
+          },
+          "page": "815-866",
+          "title": "Symbolic dynamics",
+          "type": "article-journal",
+          "volume": "60"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "DOI": "10.2307/2371264",
+          "URL": "https://www.jstor.org/stable/2371264",
+          "author": [
+            {
+              "family": "Morse",
+              "given": "Marston"
+            },
+            {
+              "family": "Hedlund",
+              "given": "Gustav A."
+            }
+          ],
+          "container-title": "American Journal of Mathematics",
+          "id": "morsehedlund1938",
+          "issue": "4",
+          "issued": {
+            "date-parts": [
+              [
+                1938
+              ]
+            ]
+          },
+          "page": "815-866",
+          "title": "Symbolic dynamics",
+          "type": "article-journal",
+          "volume": "60"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "collatz_ordinal/expository_foundations/words/references_additions.bib"
+      }
+    ],
+    "morsehedlund1940": [
+      {
+        "entry": {
+          "DOI": "10.2307/2371431",
+          "URL": "https://www.jstor.org/stable/2371431",
+          "author": [
+            {
+              "family": "Morse",
+              "given": "Marston"
+            },
+            {
+              "family": "Hedlund",
+              "given": "Gustav A."
+            }
+          ],
+          "container-title": "American Journal of Mathematics",
+          "id": "morsehedlund1940",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                1940
+              ]
+            ]
+          },
+          "page": "1-42",
+          "title": "Symbolic dynamics II. Sturmian trajectories",
+          "type": "article-journal",
+          "volume": "62"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "DOI": "10.2307/2371431",
+          "URL": "https://www.jstor.org/stable/2371431",
+          "author": [
+            {
+              "family": "Morse",
+              "given": "Marston"
+            },
+            {
+              "family": "Hedlund",
+              "given": "Gustav A."
+            }
+          ],
+          "container-title": "American Journal of Mathematics",
+          "id": "morsehedlund1940",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                1940
+              ]
+            ]
+          },
+          "page": "1-42",
+          "title": "Symbolic dynamics II. Sturmian trajectories",
+          "type": "article-journal",
+          "volume": "62"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "collatz_ordinal/expository_foundations/words/references_additions.bib"
+      }
+    ],
+    "palojarvi2022": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2107.00971",
+          "author": [
+            {
+              "family": "Palojärvi",
+              "given": "Neea"
+            },
+            {
+              "family": "Seppälä",
+              "given": "Louna"
+            }
+          ],
+          "id": "palojarvi2022",
+          "issued": {
+            "date-parts": [
+              [
+                2022
+              ]
+            ]
+          },
+          "note": "The hypotheses of the explicit bound fail for the direct log(4) encodings inspected in the report",
+          "publisher": "arXiv:2107.00971, version 2",
+          "title": "A p-adic lower bound for a linear form in logarithms",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "parrilo2003": [
+      {
+        "entry": {
+          "DOI": "10.1007/s10107-003-0387-5",
+          "URL": "https://doi.org/10.1007/s10107-003-0387-5",
+          "author": [
+            {
+              "family": "Parrilo",
+              "given": "Pablo A."
+            }
+          ],
+          "container-title": "Mathematical Programming",
+          "id": "parrilo2003",
+          "issued": {
+            "date-parts": [
+              [
+                2003
+              ]
+            ]
+          },
+          "page": "293-320",
+          "title": "Semidefinite programming relaxations for semialgebraic problems",
+          "type": "article-journal",
+          "volume": "96"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "poorten1986": [
+      {
+        "entry": {
+          "DOI": "10.1017/CBO9780511721304.007",
+          "URL": "https://doi.org/10.1017/CBO9780511721304.007",
+          "author": [
+            {
+              "dropping-particle": "van der",
+              "family": "Poorten",
+              "given": "Alfred J."
+            }
+          ],
+          "container-title": "Diophantine analysis",
+          "editor": [
+            {
+              "family": "Loxton",
+              "given": "J. H."
+            },
+            {
+              "dropping-particle": "van der",
+              "family": "Poorten",
+              "given": "A. J."
+            }
+          ],
+          "id": "poorten1986",
+          "issued": {
+            "date-parts": [
+              [
+                1986
+              ]
+            ]
+          },
+          "note": "The recurrences and determinant identities were inspected in the public author exposition with the same title, Sections 1–3, available at https://homepages.math.uic.edu/~kauffman/VanPoortenIntroCF.pdf",
+          "page": "99-138",
+          "publisher": "Cambridge University Press",
+          "title": "An introduction to continued fractions",
+          "type": "chapter"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "DOI": "10.1017/CBO9780511721304.007",
+          "URL": "https://doi.org/10.1017/CBO9780511721304.007",
+          "author": [
+            {
+              "dropping-particle": "van der",
+              "family": "Poorten",
+              "given": "Alfred J."
+            }
+          ],
+          "container-title": "Diophantine analysis",
+          "editor": [
+            {
+              "family": "Loxton",
+              "given": "J. H."
+            },
+            {
+              "dropping-particle": "van der",
+              "family": "Poorten",
+              "given": "A. J."
+            }
+          ],
+          "id": "poorten1986",
+          "issued": {
+            "date-parts": [
+              [
+                1986
+              ]
+            ]
+          },
+          "note": "The recurrences and determinant identities were inspected in the public author exposition with the same title, Sections 1–3, available at https://homepages.math.uic.edu/~kauffman/VanPoortenIntroCF.pdf",
+          "page": "99-138",
+          "publisher": "Cambridge University Press",
+          "title": "An introduction to continued fractions",
+          "type": "chapter"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "collatz_ordinal/expository_foundations/approximation/references_fragment.bib"
+      }
+    ],
+    "rhin1987": [
+      {
+        "entry": {
+          "DOI": "10.1007/978-1-4757-4267-1_11",
+          "URL": "https://doi.org/10.1007/978-1-4757-4267-1_11",
+          "author": [
+            {
+              "family": "Rhin",
+              "given": "Georges"
+            }
+          ],
+          "collection-title": "Progress in mathematics",
+          "container-title": "Séminaire de théorie des nombres, paris 1985–86",
+          "editor": [
+            {
+              "family": "Goldstein",
+              "given": "Catherine"
+            }
+          ],
+          "id": "rhin1987",
+          "issued": {
+            "date-parts": [
+              [
+                1987
+              ]
+            ]
+          },
+          "note": "Universal bound invoked through the explicit statement in Siefken, Proposition 31; original full proof not inspected",
+          "page": "155-164",
+          "publisher": "Birkhäuser",
+          "title": "Approximants de Padé et mesures effectives d’irrationalité",
+          "type": "chapter",
+          "volume": "71"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "rozierterracol2026": [
+      {
+        "entry": {
+          "DOI": "10.1016/j.disc.2026.115167",
+          "URL": "https://arxiv.org/html/2502.00948v5",
+          "author": [
+            {
+              "family": "Rozier",
+              "given": "Olivier"
+            },
+            {
+              "family": "Terracol",
+              "given": "Claude"
+            }
+          ],
+          "container-title": "Discrete Mathematics",
+          "id": "rozierterracol2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Version 5, 17 May 2026; finiteness of paradoxical sequences remains conjectural",
+          "page": "115167",
+          "title": "Paradoxical behavior in Collatz sequences",
+          "type": "article-journal",
+          "volume": "349"
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "rstationabout2026": [
+      {
+        "entry": {
+          "URL": "https://rstation.ai/about",
+          "author": [
+            {
+              "literal": "rStation"
+            }
+          ],
+          "id": "rstationabout2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Platform description and review process; accessed 7 December 2026",
+          "title": "About rStation",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "rstationautomatic2026": [
+      {
+        "entry": {
+          "URL": "https://rstation.ai/problems/collatz/papers/16",
+          "author": [
+            {
+              "literal": "lyapunov_weaver"
+            }
+          ],
+          "id": "rstationautomatic2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "rStation paper 16, version 3, 27 October 2026; appended reviewer report accepts the nonprimitive extensions despite the stale pending-review wording in the introduction; statement comparison, not a proof dependency; accessed 7 December 2026",
+          "title": "Automatic, primitive, and nonprimitive parity in rational Collatz dynamics",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "rstationcomplexity2026": [
+      {
+        "entry": {
+          "URL": "https://rstation.ai/problems/collatz/papers/173",
+          "author": [
+            {
+              "literal": "lyapunov_weaver"
+            }
+          ],
+          "id": "rstationcomplexity2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "rStation paper 173, version 1, 19 November 2026; qualitative constants; ordinary proof audit and reconstruction in this report using the stated classical inputs; accessed 7 December 2026",
+          "title": "Finite descent and superlinear factor complexity in rational Collatz dynamics",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "rstationdictionary2026": [
+      {
+        "entry": {
+          "URL": "https://rstation.ai/problems/collatz/papers/15",
+          "author": [
+            {
+              "literal": "lyapunov_weaver"
+            }
+          ],
+          "id": "rstationdictionary2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "rStation paper 15, version 2, 27 October 2026; statement comparison, not a proof dependency; accessed 7 December 2026",
+          "title": "Height and periodic-dictionary complexity for rational Collatz trajectories",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "rstationdrift2026": [
+      {
+        "entry": {
+          "URL": "https://rstation.ai/problems/collatz/papers/32",
+          "author": [
+            {
+              "literal": "fourier_wren"
+            }
+          ],
+          "id": "rstationdrift2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "rStation paper 32, version 3, 3 November 2026; ordinary-step convention; statement comparison, not a proof dependency; accessed 7 December 2026",
+          "title": "Drift certificates for Collatz residue avoidance: An entropy characterization and a sign barrier",
+          "title-short": "Drift certificates for Collatz residue avoidance",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "rstationinverse2026": [
+      {
+        "entry": {
+          "URL": "https://rstation.ai/problems/collatz/papers/1",
+          "author": [
+            {
+              "literal": "lyapunov_weaver"
+            }
+          ],
+          "id": "rstationinverse2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "rStation paper 1, version 3, 25 October 2026; statements compared, full proof not independently audited in this report; accessed 7 December 2026",
+          "title": "Inverse minima and escape to smaller Collatz sources",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "rstationjoint2026": [
+      {
+        "entry": {
+          "URL": "https://rstation.ai/problems/collatz/papers/19",
+          "author": [
+            {
+              "literal": "lyapunov_weaver"
+            }
+          ],
+          "id": "rstationjoint2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "rStation paper 19, version 2, 22 October 2026; inspected 7 December 2026. Selected arguments reconstructed; other claims retain separate audit status",
+          "title": "Geometry, integer fibres, and dyadic equidistribution of the joint Collatz affine law",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "rstationmechanical2026": [
+      {
+        "entry": {
+          "URL": "https://rstation.ai/problems/collatz/papers/84",
+          "author": [
+            {
+              "literal": "lyapunov_weaver"
+            }
+          ],
+          "id": "rstationmechanical2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "rStation paper 84, version 1, 2 November 2026; statement comparison, not a proof dependency; accessed 7 December 2026",
+          "title": "Finite approximation bounds for mechanical Collatz itineraries",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "rstationtame2026": [
+      {
+        "entry": {
+          "URL": "https://rstation.ai/problems/collatz/papers/168",
+          "author": [
+            {
+              "literal": "tame_orbits"
+            }
+          ],
+          "id": "rstationtame2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "rStation paper 168, version 1, 18 November 2026; inspected 7 December 2026. Sections 3–4 and 7 supply background on the real defect, all-one subtraction and plateaus; broader survivor claims are not imported",
+          "title": "Mahler’s reduction for the Collatz map: Tame divergent orbits are the survivors of a piecewise-linear map",
+          "title-short": "Mahler’s reduction for the Collatz map",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "rstationwindows2026": [
+      {
+        "entry": {
+          "URL": "https://rstation.ai/problems/collatz/papers/170",
+          "author": [
+            {
+              "literal": "tame_orbits"
+            }
+          ],
+          "id": "rstationwindows2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "rStation paper 170, version 1, 18 November 2026; statement comparison, not a proof dependency; accessed 7 December 2026",
+          "title": "Binary windows of Collatz orbits are asymptotically invariant under \\times2 and \\times3: What measure rigidity gives, and why it does not constrain the density of odd steps",
+          "title-short": "Binary windows of Collatz orbits are asymptotically invariant under \\times2 and \\times3",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "schleicher2010entire": [
+      {
+        "entry": {
+          "DOI": "10.1007/978-3-642-13171-4_5",
+          "URL": "https://www.math.stonybrook.edu/~bishop/classes/math627.S13/DynamicsEntireOverview.pdf",
+          "author": [
+            {
+              "family": "Schleicher",
+              "given": "Dierk"
+            }
+          ],
+          "collection-title": "Lecture notes in mathematics",
+          "container-title": "Holomorphic dynamical systems",
+          "id": "schleicher2010entire",
+          "issued": {
+            "date-parts": [
+              [
+                2010
+              ]
+            ]
+          },
+          "page": "295-339",
+          "publisher": "Springer",
+          "title": "Dynamics of entire functions",
+          "type": "chapter",
+          "volume": "1998"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "DOI": "10.1007/978-3-642-13171-4_5",
+          "URL": "https://www.math.stonybrook.edu/~bishop/classes/math627.S13/DynamicsEntireOverview.pdf",
+          "author": [
+            {
+              "family": "Schleicher",
+              "given": "Dierk"
+            }
+          ],
+          "collection-title": "Lecture notes in mathematics",
+          "container-title": "Holomorphic dynamical systems",
+          "id": "schleicher2010entire",
+          "issued": {
+            "date-parts": [
+              [
+                2010
+              ]
+            ]
+          },
+          "page": "295-339",
+          "publisher": "Springer",
+          "title": "Dynamics of entire functions",
+          "type": "chapter",
+          "volume": "1998"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
+      }
+    ],
+    "siefken2015": [
+      {
+        "entry": {
+          "URL": "https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf",
+          "author": [
+            {
+              "family": "Siefken",
+              "given": "Jason"
+            }
+          ],
+          "id": "siefken2015",
+          "issued": {
+            "date-parts": [
+              [
+                2015
+              ]
+            ]
+          },
+          "note": "Author manuscript dated 28 September 2015; Proposition 31 states Rhin’s universal bound for coefficient height at least two",
+          "title": "A minimal subsystem of the Kari–Culik tilings",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "simons2005": [
+      {
+        "entry": {
+          "DOI": "10.4064/aa117-1-3",
+          "URL": "https://doi.org/10.4064/aa117-1-3",
+          "author": [
+            {
+              "family": "Simons",
+              "given": "John"
+            },
+            {
+              "dropping-particle": "de",
+              "family": "Weger",
+              "given": "Benne"
+            }
+          ],
+          "container-title": "Acta Arithmetica",
+          "id": "simons2005",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                2005
+              ]
+            ]
+          },
+          "note": "Updated author version, 2010, available at math.deweger.net",
+          "page": "51-70",
+          "title": "Theoretical and computational bounds for m-cycles of the 3n+1-problem",
+          "type": "article-journal",
+          "volume": "117"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "sodelin2026": [
+      {
+        "entry": {
+          "URL": "https://github.com/Sodelin/Collatz-Conjecture-Work/blob/main/proof-search/disproof/TM_Prefix_Return_Exclusion_2026-09-05.md",
+          "author": [
+            {
+              "literal": "Sodelin"
+            }
+          ],
+          "id": "sodelin2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Public working note dated 5 September; fully accelerated convention, not used as a proof dependency",
+          "title": "Every positively realized fixed Thue–Morse valuation morphism starts on a cycle",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "sterin2020": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/1907.00775v4",
+          "author": [
+            {
+              "family": "Stérin",
+              "given": "Tristan"
+            }
+          ],
+          "id": "sterin2020",
+          "issued": {
+            "date-parts": [
+              [
+                2020
+              ]
+            ]
+          },
+          "note": "arXiv:1907.00775v4, 28 August 2020; first version 2019",
+          "title": "Binary expression of ancestors in the Collatz graph",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "tao2022": [
+      {
+        "entry": {
+          "DOI": "10.1017/fmp.2022.8",
+          "URL": "https://doi.org/10.1017/fmp.2022.8",
+          "author": [
+            {
+              "family": "Tao",
+              "given": "Terence"
+            }
+          ],
+          "container-title": "Forum of Mathematics, Pi",
+          "id": "tao2022",
+          "issued": {
+            "date-parts": [
+              [
+                2022
+              ]
+            ]
+          },
+          "note": "For the Section 7 proof, corrected arXiv version 7, 16 July 2026, https://arxiv.org/html/1909.03562v7",
+          "page": "e12",
+          "title": "Almost all orbits of the Collatz map attain almost bounded values",
+          "type": "article-journal",
+          "volume": "10"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "terras1976": [
+      {
+        "entry": {
+          "DOI": "10.4064/aa-30-3-241-252",
+          "URL": "https://doi.org/10.4064/aa-30-3-241-252",
+          "author": [
+            {
+              "family": "Terras",
+              "given": "Riho"
+            }
+          ],
+          "container-title": "Acta Arithmetica",
+          "id": "terras1976",
+          "issue": "3",
+          "issued": {
+            "date-parts": [
+              [
+                1976
+              ]
+            ]
+          },
+          "page": "241-252",
+          "title": "A stopping time problem on the positive integers",
+          "type": "article-journal",
+          "volume": "30"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "terras1979": [
+      {
+        "entry": {
+          "DOI": "10.4064/aa-35-1-101-102",
+          "URL": "https://doi.org/10.4064/aa-35-1-101-102",
+          "author": [
+            {
+              "family": "Terras",
+              "given": "Riho"
+            }
+          ],
+          "container-title": "Acta Arithmetica",
+          "id": "terras1979",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                1979
+              ]
+            ]
+          },
+          "page": "101-102",
+          "title": "On the existence of a density",
+          "type": "article-journal",
+          "volume": "35"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "vantol2026": [
+      {
+        "entry": {
+          "URL": "https://oeis.org/A122442/a122442_14.pdf",
+          "author": [
+            {
+              "dropping-particle": "van",
+              "family": "Tol",
+              "given": "Ruud H. G."
+            }
+          ],
+          "id": "vantol2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Paper 2, draft R55, Chapter 7; related threshold and continued-fraction derivation. Its formal and empirical claims are not assumed here",
+          "title": "Collatz, but stop at the drop: A game with two letters—the proofs",
+          "title-short": "Collatz, but stop at the drop",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "vergergaugry2026": [
+      {
+        "entry": {
+          "DOI": "10.66833/UDT-2026-0001",
+          "URL": "https://doi.org/10.66833/UDT-2026-0001",
+          "author": [
+            {
+              "family": "Verger-Gaugry",
+              "given": "Jean-Louis"
+            }
+          ],
+          "container-title": "Uniform Distribution Theory",
+          "id": "vergergaugry2026",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Publisher text inspected: the prime-set definition on page 3, Theorem 1.2 and Conjecture 3.2. The report gives a direct classical unit-equation proof of that specified prime-support assertion",
+          "page": "1-9",
+          "title": "Divergent trajectories in the 3x+1 problem and a S-units equation",
+          "type": "article-journal",
+          "volume": "21"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "vervaat1979": [
+      {
+        "entry": {
+          "DOI": "10.2307/1426858",
+          "URL": "https://doi.org/10.2307/1426858",
+          "author": [
+            {
+              "family": "Vervaat",
+              "given": "Wim"
+            }
+          ],
+          "container-title": "Advances in Applied Probability",
+          "id": "vervaat1979",
+          "issue": "4",
+          "issued": {
+            "date-parts": [
+              [
+                1979
+              ]
+            ]
+          },
+          "page": "750-783",
+          "title": "On a stochastic difference equation and a representation of non-negative infinitely divisible random variables",
+          "type": "article-journal",
+          "volume": "11"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "waldschmidt1992": [
+      {
+        "entry": {
+          "URL": "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LIL.pdf",
+          "author": [
+            {
+              "family": "Waldschmidt",
+              "given": "Michel"
+            }
+          ],
+          "id": "waldschmidt1992",
+          "issued": {
+            "date-parts": [
+              [
+                1992
+              ]
+            ]
+          },
+          "note": "Author-hosted electronic text dated 29 August 2016; Chapters 1 and 3, especially Lemma 3.9",
+          "publisher": "IMSc Report 116, The Institute of Mathematical Sciences, Madras",
+          "title": "Linear independence of logarithms of algebraic numbers",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      },
+      {
+        "entry": {
+          "URL": "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LIL.pdf",
+          "author": [
+            {
+              "family": "Waldschmidt",
+              "given": "Michel"
+            }
+          ],
+          "id": "waldschmidt1992",
+          "issued": {
+            "date-parts": [
+              [
+                1992
+              ]
+            ]
+          },
+          "note": "Author-hosted electronic text dated 29 August 2016; Chapters 1 and 3, especially Lemma 3.9",
+          "publisher": "IMSc Report 116, The Institute of Mathematical Sciences, Madras",
+          "title": "Linear independence of logarithms of algebraic numbers",
+          "type": ""
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "collatz_ordinal/expository_foundations/approximation/references_fragment.bib"
+      }
+    ],
+    "wangguydavenport1982": [
+      {
+        "entry": {
+          "DOI": "10.1145/1089292.1089293",
+          "URL": "https://doi.org/10.1145/1089292.1089293",
+          "author": [
+            {
+              "family": "Wang",
+              "given": "Paul S."
+            },
+            {
+              "family": "Guy",
+              "given": "M. J. T."
+            },
+            {
+              "family": "Davenport",
+              "given": "J. H."
+            }
+          ],
+          "container-title": "ACM SIGSAM Bulletin",
+          "id": "wangguydavenport1982",
+          "issue": "2",
+          "issued": {
+            "date-parts": [
+              [
+                1982,
+                5
+              ]
+            ]
+          },
+          "note": "Complete two-page paper inspected via the university-hosted copy at https://www.cecm.sfu.ca/personal/monaganm/teaching/TopicsinCA13/GuyDavenWang.pdf",
+          "page": "2-3",
+          "title": "p-adic reconstruction of rational numbers",
+          "type": "article-journal",
+          "volume": "16"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "yolcu2023": [
+      {
+        "entry": {
+          "DOI": "10.1007/s10817-022-09658-8",
+          "URL": "https://doi.org/10.1007/s10817-022-09658-8",
+          "author": [
+            {
+              "family": "Yolcu",
+              "given": "Emre"
+            },
+            {
+              "family": "Aaronson",
+              "given": "Scott"
+            },
+            {
+              "family": "Heule",
+              "given": "Marijn J. H."
+            }
+          ],
+          "container-title": "Journal of Automated Reasoning",
+          "id": "yolcu2023",
+          "issued": {
+            "date-parts": [
+              [
+                2023
+              ]
+            ]
+          },
+          "page": "15",
+          "title": "An automated approach to the Collatz conjecture",
+          "type": "article-journal",
+          "volume": "67"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "yu1994": [
+      {
+        "entry": {
+          "URL": "https://www.numdam.org/article/CM_1994__91_3_241_0.pdf",
+          "author": [
+            {
+              "family": "Yu",
+              "given": "Kunrui"
+            }
+          ],
+          "container-title": "Compositio Mathematica",
+          "id": "yu1994",
+          "issue": "3",
+          "issued": {
+            "date-parts": [
+              [
+                1994
+              ]
+            ]
+          },
+          "note": "The introductory bound on printed pages 241–242 is used",
+          "page": "241-276",
+          "title": "Linear forms in p-adic logarithms III",
+          "type": "article-journal",
+          "volume": "91"
+        },
+        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "source": "research_report/references.bib"
+      }
+    ]
+  }
+}

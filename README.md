@@ -5,31 +5,43 @@ arithmetic toward a complete Collatz proof. **Universal smaller-source
 merger coverage remains open.** Proved families, conditional implications
 and finite experiments keep their separate scopes.
 
+## Research guide
+
+Start with the new [self-contained guide](guide/README.md), available as
+[complete Markdown](guide/collatz_research_guide.md) and a
+[typeset PDF](guide/collatz_research_guide.pdf). It introduces the problem,
+develops the main proof strategies as a rigorous tutorial, surveys the
+literature, states the conditional theorems, and preserves the complete
+project record for subsequent researchers. Its catalogues cover all
+2,024 baseline files and the report's 444 statement and 423 proof
+environments, including access to the later work outside the report.
+
 ## Consolidated working state
 
-[PR #44](https://github.com/vkuncak/collatz/pull/44) is merged. Consolidated
-main is verified at `4bab7cae93b9d7c131695c373714846a388629e5`, including
-the original research head `95abeae77084b9ba9130c5ee426ea4e5318d18b1`.
-PRs #42 and #43 and all previously unmerged research are represented
-there. The six older live branches were audited; their work is merged,
-patch-equivalent, or preserved exactly in the archive.
+PRs [#42](https://github.com/vkuncak/collatz/pull/42),
+[#43](https://github.com/vkuncak/collatz/pull/43),
+[#44](https://github.com/vkuncak/collatz/pull/44), and
+[#45](https://github.com/vkuncak/collatz/pull/45) are merged. Main is
+verified at `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`; the complete
+assessment head `c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5` is an
+ancestor. The older branch audit found no outstanding research import.
 
-The current [strategy assessment](research_directions/strategy-assessment-2026-12-09/README.md)
-compares the report with subsequent work and records the most promising
-directions, precise next criteria, and bounded nonfindings. It is on
-`research/strategy-assessment-2026-12-09`, based directly on consolidated
-main, published in [PR #45](https://github.com/vkuncak/collatz/pull/45). The [branch map](research_directions/BRANCHES.md)
-records the active branch and retained historical references.
+The active guide branch is `research/guide-2026-12-09`, based directly
+on that main head. Its [publication record](guide/PUBLICATION.md) and
+the [branch map](research_directions/BRANCHES.md) retain the checkpoint
+and exact ancestry. Keep one active branch and one PR to main.
 
-Continue from [CONTINUATION.md](CONTINUATION.md). Main remains the
-canonical resume point after each checkpoint is merged.
+The [strategy assessment](research_directions/strategy-assessment-2026-12-09/README.md)
+and [CONTINUATION.md](CONTINUATION.md) preserve the current mathematical
+priorities. Main remains the canonical resume point after each checkpoint
+is merged.
 
 ## Current proof direction
 
 The main search is smaller-source mergers inside
 `S={x>0:x=20 modulo 27}`. Monks et al.,
-[Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22), places every
-divergent positive orbit and nontrivial positive cycle in S. A valid
+[Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22), proves that every
+divergent positive orbit and nontrivial positive cycle visits S. A valid
 induction step reaches one or merges with a strictly smaller **member
 of S**. An arbitrary smaller predecessor outside S does not suffice.
 
@@ -71,6 +83,10 @@ author-independent controls. Ordinary proofs establish uniform claims;
 finite checks do not establish universal coverage.
 
 ## Verify
+
+For this guide checkpoint, run `python guide/validate.py`; its
+[verification record](guide/VERIFICATION.md) distinguishes document checks
+from inherited mathematical experiments and formal replays.
 
 Use Python 3.10 or newer. From the repository root:
 

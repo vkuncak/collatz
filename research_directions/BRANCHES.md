@@ -1,29 +1,24 @@
 # Consolidated branch map
 
-Updated: **9 December 2026**, after PR #44 was merged and the report
-and post-report work were assessed together.
+Updated: **9 December 2026**, after PR #45 was merged and the new
+research guide was prepared from main.
 
 ## One active research point
 
 | Branch | Exact base or imported head | Current role |
 |---|---|---|
-| `main` | `4bab7cae93b9d7c131695c373714846a388629e5` | Canonical merged research; includes PRs #42, #43 and #44. |
-| `research/strategy-assessment-2026-12-09` | Based directly on that main head | **The active assessment branch, published in [PR #45](https://github.com/vkuncak/collatz/pull/45).** New notes and bounded controls are additive. |
-| `integration/consolidated-research-2026-12-08` | Published research head `95abeae77084b9ba9130c5ee426ea4e5318d18b1` | Merged through [PR #44](https://github.com/vkuncak/collatz/pull/44); no longer an active assignment. |
-| `research/annulus-forward-mergers-2026-12-08` | `5ae2173839d11f38928b01261a225ab634b884cd` | Preserved original source checkpoint; now contained in main. |
+| `main` | `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2` | Canonical merged research, including PRs #42–45. |
+| `research/guide-2026-12-09` | Based directly on that main head | **The active guide checkpoint.** [Publication record](../guide/PUBLICATION.md). |
+| `research/strategy-assessment-2026-12-09` | Published head `c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5` | Merged through [PR #45](https://github.com/vkuncak/collatz/pull/45); verified ancestor of the new main baseline. |
+| `integration/consolidated-research-2026-12-08` | Published head `95abeae77084b9ba9130c5ee426ea4e5318d18b1` | Merged through [PR #44](https://github.com/vkuncak/collatz/pull/44). |
+| `research/annulus-forward-mergers-2026-12-08` | `5ae2173839d11f38928b01261a225ab634b884cd` | Preserved original checkpoint, contained in main. |
 
-PR #44 was merged on 9 December 2026 at 05:59:35 UTC (06:59:35 CET).
-Its published head is an ancestor of main, and the main merge tree
-matches that research tree. PRs #42 and #43 were already merged.
-No older branch has an outstanding identified research import.
+No older branch has an outstanding identified research import. The
+new guide is additive and consolidates the full record for readers;
+it does not rewrite the frozen mathematical components or report.
 
-PR #45 initially publishes research head 3cf0b4995805b8acac2ec4691361cede47eeb138.
-Publication and scope-clarification commits remain on this same branch.
-
-Keep one active branch and one PR to main. Do not recreate the previous
-stack merely because archived instructions name it. After a checkpoint
-is merged, fetch main, verify the published head's ancestry, and resume
-from the consolidated baseline.
+Keep one active branch and one PR to main. After a checkpoint is merged,
+fetch main, verify the published head's ancestry and resume there.
 
 ## Disposition of the six older live branches
 
@@ -50,7 +45,7 @@ on the active research branch. The current source task and proof
 status are in [CONTINUATION.md](../CONTINUATION.md).
 
 All inherited mathematical components remain frozen at their recorded
-snapshots. The current assessment is in its own additive directory.
+snapshots. The assessment and the new guide each have their own additive directory.
 The 484-page PDF remains the verified #42 report edition;
 the later recursive proofs and forward calibration are in the same
 repository and linked from its reading guide. Branch integration itself

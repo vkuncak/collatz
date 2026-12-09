@@ -2,10 +2,20 @@
 
 Current edition: **8 December 2026 — uniform reductions inside the sufficient-set remainder**, **484 pages**.
 
+## New comprehensive research guide
+
+The [research guide](../guide/README.md) now supplies a self-contained
+tutorial, literature survey, theorem-based synthesis and complete handoff,
+including the results outside this PDF. Read its
+[Markdown edition](../guide/collatz_research_guide.md) or
+[typeset PDF](../guide/collatz_research_guide.pdf). Its catalogues preserve
+the full source tree and original statement/proof text. The 484-page
+report below remains unchanged.
+
 ## Consolidated sources after this PDF edition
 
-PRs #42, #43 and #44 are merged into main. The consolidated baseline is
-`4bab7cae93b9d7c131695c373714846a388629e5`, including all later recursive,
+PRs #42, #43, #44 and #45 are merged into main. The consolidated baseline is
+`59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`, including all later recursive,
 annulus-forward and sequence-existence work described below. See the
 [branch map](../research_directions/BRANCHES.md).
 
@@ -43,8 +53,8 @@ edition; its uniform coverage obligation remains open.
 - [Inspect build, preservation and verification](report_validation.json).
 
 The main search is smaller-source mergers inside S={x>0:x=20 modulo 27}.
-The inherited Monks theorem places every divergent positive orbit and
-nontrivial positive cycle in this set. A merger with a strictly smaller
+The inherited Monks theorem proves that every divergent positive orbit and
+nontrivial positive cycle visits this set. A merger with a strictly smaller
 member of the same set gives an induction step. **Universal smaller-S
 merger coverage remains unproved.**
 

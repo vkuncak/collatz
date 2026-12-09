@@ -59,12 +59,19 @@ unbounded parameter set; the existing endpoint deadline is not mandatory.
 
 ## Consolidated checkpoint workflow
 
-The branch consolidation is complete. PRs #42, #43 and #44 are merged.
-The verified consolidated main baseline is
-`4bab7cae93b9d7c131695c373714846a388629e5`. Main is the canonical home
-of merged work. The current assessment is on
-`research/strategy-assessment-2026-12-09`, based directly on that main
-head, with one PR to main.
+The branch consolidation is complete. PRs #42, #43, #44 and #45 are merged.
+The verified main baseline is
+`59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`, containing the assessment
+head `c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5`. Main is the canonical
+home of merged work. The current documentation checkpoint is on
+`research/guide-2026-12-09`, based directly on that main head; see
+[guide/PUBLICATION.md](guide/PUBLICATION.md).
+
+The user's latest request is a self-contained rigorous research guide in
+`guide/`. Use [guide/README.md](guide/README.md) as the new onboarding entry
+point. Preserve its status distinctions and source catalogues when
+extending it. Edit chapter sources under `guide/parts/` and rebuild;
+links in those fragments are relative to the assembled `guide/` directory.
 
 Keep one active research branch and one PR to main. Do not automatically
 create another stacked research branch under the superseded workflow.
@@ -91,6 +98,8 @@ corresponding authorization.
 
 ## Start and resume
 
+- Read [the guide](guide/README.md) for the tutorial, theorem statements,
+  literature, complete component map and reproduction instructions.
 - Read [CONTINUATION.md](CONTINUATION.md) for the current research objective,
   recorded results, outstanding proof obligations, and repository baseline.
 - Read the linked component sources and report sections before extending a

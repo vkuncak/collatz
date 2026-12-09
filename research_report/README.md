@@ -2,6 +2,31 @@
 
 Current edition: **8 December 2026 — uniform reductions inside the sufficient-set remainder**, **484 pages**.
 
+## Consolidated sources after this PDF edition
+
+PRs #42 and #43 are merged into main. The active
+`integration/consolidated-research-2026-12-08` branch also includes the
+complete subsequent annulus-forward calibration. [PR #44](https://github.com/vkuncak/collatz/pull/44) collects
+the remaining work and current instructions; see the
+[branch map](../research_directions/BRANCHES.md).
+
+The PDF below remains the verified #42 edition. The later
+[recursive construction and exact source-coverage theorem](../research_directions/recursive-sufficient-set-2026-12-08/README.md)
+and [six forward-return progression calibrations](../research_directions/annulus-forward-mergers-2026-12-08/README.md)
+are available in this same repository but are not yet incorporated into
+the compiled document. The earlier provisional recursive note mentioned
+in the PDF was subsequently developed into the separate full proof.
+This reading-guide update does not claim a new PDF build or page review.
+
+The subsequent [sequence-existence supplement](../research_directions/sequence-existence-literature-2026-12-08/README.md)
+adds a primary-source literature review, complete fixed-word-pair arithmetic,
+and normalized repeated-block/exit coordinates. It identifies ancestor
+regular languages, exhaustive residue covers and guarded termination
+certificates as concrete next methods. It is also outside this compiled
+edition; its uniform coverage obligation remains open.
+
+## Compiled edition
+
 - [Read the report PDF](collatz_ordinal_report.pdf).
 - [Resume from the current checkpoint](../CONTINUATION.md).
 - [Read the frozen residual component](../research_directions/sufficient-set-residuals-2026-12-08/README.md).
@@ -26,9 +51,10 @@ merger coverage remains unproved.**
 
 The earlier one-sixth family, endpoint mergers, relative long-ascent
 analysis and conditional endpoint criteria retain their original scopes.
-Generic endpoint-lattice optimization remains paused. A late recursive
-prefix idea is preserved as a next theorem candidate outside the current
-independently reviewed theorem set; it is unused by this report's proofs.
+Generic endpoint-lattice optimization remains paused. In this compiled
+edition, the late recursive-prefix idea is preserved only as a candidate
+and is unused by its proofs. The later full proof is linked above and
+keeps its own verification record.
 
 ## Reading route
 

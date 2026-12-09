@@ -1,0 +1,123 @@
+# Literature: what each technique actually supplies
+
+## How to use this survey
+
+The literature is organized around proof obligations, rather than around a chronological list of papers. For each method, ask which domain it controls, whether its quantifier is pointwise or statistical, whether its parameters are fixed or growing, and what would transfer its conclusion to the present source. Those four questions prevent most of the misleading shortcuts encountered during this project.
+
+Primary papers, author manuscripts and publisher records were checked for this guide on 9 December 2026. This was a targeted survey, not a claim to have independently verified every proof in the literature. The complete inherited bibliography is retained in the bibliography appendix and in [references.bib](references.bib); additional references are marked there. The report's bibliography includes recent author-posted and AI-assisted research notes. Their presence is a record of provenance, not an endorsement or a substitute for a recovered proof.
+
+Lagarias's [1985 survey](https://doi.org/10.1080/00029890.1985.11971528), [annotated bibliographies](https://websites.umich.edu/lagarias/3x%2B1.html), and [overview](https://arxiv.org/abs/2111.02635) remain useful entry points. The overview uploaded in 2021 describes the state of the subject as of 2010; its upload date should not be read as a date of comprehensive revision. For this project the useful historical sequence is: parity cylinders and stopping times; inverse trees and sufficient sets; rational coding and Diophantine restrictions; density and affine probability; and machine-checkable termination certificates.
+
+## Parity coding, stopping time and the least representative
+
+Terras's [1976 paper](https://doi.org/10.4064/aa-30-3-241-252) and Everett's [1977 paper](https://doi.org/10.1016/0001-8708(77)90087-1) are the classical sources behind finite parity coding and density-one finite stopping time. A finite parity word specifies one residue class modulo a power of two. Counting words therefore counts integers uniformly over complete binary residue systems. Chapter 2 proves the coding identity directly; Chapter 6 explains the density deduction and the restricted range over which a prescribed initial ascent still leaves free binary digits.
+
+These results make a large finite search intelligible. They also explain why a very small exceptional set can be persistent: the least positive representative of a cylinder can be small relative to the affine offset even when all sufficiently large representatives descend.
+
+Lagarias's 1985 Theorem E makes that distinction particularly sharp at a first coefficient crossing. Under its length hypothesis, the possible failure is confined to the least positive representative of the associated cylinder. The [project's detailed audit](../research_directions/related-work-dyadic-holomorphic-2026-12-08/LAGARIAS_1985.md) verifies that the selected Mersenne source is exactly that representative whenever its first crossing exists. The theorem therefore identifies the exceptional location that the project must control. It does not remove it.
+
+This is a recurring transfer issue. A theorem of the form “all sufficiently large integers in each cylinder” can be correct and powerful while leaving one prescribed integer in every changing cylinder unresolved. The threshold, modulus and source must be compared in the same statement.
+
+## Sufficient sets and an induction domain with global relevance
+
+Kenneth Monks's [2006 sufficient-set paper](https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf) proves that every nonconstant arithmetic progression of positive integers is sufficient in a merger sense: every positive source has an orbit meeting an orbit from the progression. That is a global bridge, but not a decreasing induction rule inside the progression.
+
+Monks, Monks, Monks and Monks, [Theorem 6.4](https://arxiv.org/pdf/1204.3904v2), prove the stronger specific fact used here: every divergent positive orbit and every nontrivial positive cycle visits
+
+$$
+S=\{x>0:x\equiv20\pmod{27}\}.
+$$
+
+Chapter 4 states the exact implication and supplies an elementary reconstruction of the relevant modular argument. The subsequent smaller-$S$ merger theorem is a project formulation of strong induction using that coverage result. Its open premise is a reduction for every member of $S$.
+
+The practical distinction is visible already at $x=27k+20$. Its smaller predecessor $18k+13$ is outside $S$. A database of such predecessors does not discharge even one restricted induction obligation unless an additional closure argument brings the source back into the proved domain. The useful literature contribution is the coverage theorem; the new work must provide the well-founded reduction.
+
+## Inverse trees, regular languages and complete certificates
+
+Three sources give complementary tools.
+
+**Stérin, [Binary expression of ancestors in the Collatz graph](https://arxiv.org/pdf/1907.00775v4).** For a fixed integer descendant and exactly $k$ odd steps, with arbitrary even steps, the binary expansions of its ancestors have a finite regular representation. This suggests symbolic operations on inverse words instead of a fixed depth-first enumeration. The number of odd inversions remains a parameter; a regular representation at each fixed budget is not a uniform bound on the budget. The guide uses this as an implementation lead, not as an implemented or terminating global solver.
+
+**Applegate and Lagarias, [Lower bounds for the total stopping time of $3x+1$ iterates](https://arxiv.org/pdf/math/0103054).** Complete prefix codes and tree certificates give a rigorous way to account for all branches of a combinatorial construction. Their application establishes infinitely many long stopping trajectories. The transferable design principle is to record a complete cover with checkable leaves. Their theorem does not itself provide smaller-$S$ mergers. A proposed implementation must prove its own leaf semantics and its own coverage.
+
+**Krasikov and Lagarias, [Bounds for the $3x+1$ problem using difference inequalities](https://arxiv.org/pdf/math/0205002).** For a fixed positive target not divisible by three, inverse-tree counting yields at least $X^{0.84}$ ancestors up to $X$, once $X$ is sufficiently large for that target. This is a strong counting theorem. The sufficient-set project instead needs a prescribed moving target to possess an appropriate ancestor below the original source, or a two-arm merger. Uniformity in the target, congruence membership and strict size cannot be supplied by the fixed-target count alone.
+
+The [sequence-existence supplement](../research_directions/sequence-existence-literature-2026-12-08/README.md) connects these sources to a precise compiler: two fully specified words give exact congruence and interval conditions for a valid merger. Chapter 4 proves its completeness for a fixed pair of words. The remaining research question is how to choose and cover unbounded word families. A finite automaton can compress a search language; it does not automatically certify that every required source belongs to a successful part of that language.
+
+## Dyadic conjugacy, rational cycles and word complexity
+
+Bernstein and Lagarias's [1996 conjugacy paper](https://websites.umich.edu/lagarias/doc/bernstein.pdf) identifies the shortcut dynamics on $\mathbb Z_2$ with binary shifting through the parity map. The inverse series used in this project is classical. The project retains the distinction between rationality of a parity code and rationality of the corresponding state: a rational state need not be assigned an eventually periodic code without the separate periodicity conjecture. Bernstein's [1994 paper](https://cr.yp.to/papers/231.pdf) uses a different clock; the [repository review](../research_directions/related-work-dyadic-holomorphic-2026-12-08/BERNSTEIN_1994_1996.md) records the normalization.
+
+Lagarias's [1990 rational-cycle paper](https://doi.org/10.4064/aa-56-1-33-53) gives the natural setting for completing a finite parity word periodically. The completion is a rational fixed point of the word's affine map. It still has to satisfy the exact source congruence to describe the source being studied. Its numerator-distribution statements carry modulus restrictions; they cannot be transferred unchanged to ternary source conditioning. See the [full project audit](../research_directions/related-work-dyadic-holomorphic-2026-12-08/LAGARIAS_1990.md).
+
+Laarhoven and de Weger's [de Bruijn graph description](https://arxiv.org/pdf/1209.3495) explains the finite modular graphs: the binary coding gives a finite graph rich enough to realize every finite word. A surviving path in every modular quotient consequently need not identify a positive ordinary integer. Chapter 7 makes that completion-versus-realization distinction explicit.
+
+For word restrictions, Morse-Hedlund complexity and Fine-Wilf periodicity are useful structural tools. Their use must specify whether the object is a binary parity word, a valuation word, a fixed morphic image or a finite list of repeating blocks. These are different languages. The [symbolic source review](../research_directions/sequence-existence-literature-2026-12-08/PARITY_AND_SYMBOLIC_METHODS.md) is the project's navigation point for the relevant comparisons.
+
+Dubickas's [On integer sequences generated by linear maps](https://www.cambridge.org/core/journals/glasgow-mathematical-journal/article/on-integer-sequences-generated-by-linear-maps/C40C0C07FEC20797475BB2899C436C9A) concerns complexity for rounding-generated expanding sequences. Such results require an exact reduction to the stated rounding system. They are not generic Collatz parity bounds. Conversely, the project's stronger rational-orbit factor-complexity statements carry explicit nonperiodicity and source hypotheses. Chapter 7 states those conditions rather than citing “high complexity” as a contradiction by itself.
+
+## Coefficient crossing and paradoxical segments
+
+Rozier and Terracol's [Paradoxical behavior in Collatz sequences](https://arxiv.org/html/2502.00948v5), published in *Discrete Mathematics* 349 (2026), studies segments starting at $n>2$, of positive length $j$, with coefficient $3^q/2^j<1$ but endpoint at least the start. Their Theorem 3.2 proves that a source $n\ge2$ with infinite first-descent time produces infinitely many such segments starting at numbers $2^kn$.
+
+**Theorem L1 (published conditional bridge; Rozier-Terracol).** If only finitely many such paradoxical segments starting above $2$ exist, counted by starting value and length, then Collatz holds.
+
+**Proof.** A counterexample has a least value greater than $2$ on its forward orbit. Starting there gives infinite first-descent time. The cited theorem then supplies infinitely many paradoxical segments. This contradicts the premise. $\square$
+
+Their finiteness assertion remains a conjecture. This paper is relevant to the project's offset problem, but it does not prove that every source has a first coefficient crossing. Chapter 5 retains the separate existence and size conditions in the project's safe crossing budget.
+
+A recent additional lead is Elias De Jesús's [first-crossing manuscript](https://hexagonmath.org/2611.00459v4), with author-described independent checks and AI-assisted provenance. It proposes constraints from odd-run lengths, least realizers and repetition. It has not undergone journal peer review or formal verification, according to its provenance statement. The guide records it as a lead requiring a complete proof and dependency audit, and imports none of its numerical claims as established project results. A useful audit would compare its realizer inequality with Chapter 5's source-size budget before pursuing another parallel version of the same argument.
+
+## Density, first passage and the cost of conditioning
+
+Tao's [almost-all theorem](https://arxiv.org/html/1909.03562v7) states that for every function $f(n)\to\infty$, the minimum of a Collatz orbit is at most $f(n)$ for a set of starting values of logarithmic density one. The published article is *Forum of Mathematics, Pi* 10 (2022), e12; the corrected version 7 is dated 16 July 2026. Its first-passage and $3$-adic smoothing machinery is relevant to offset distributions. The theorem does not identify every exceptional integer or give a relative estimate inside a growing-modulus sample.
+
+Inselmann's [2024 preprint](https://arxiv.org/html/2402.03276v3) gives quantitative natural-density control of orbit growth and a progression transfer in Lemma 2.13. The latter is particularly close to the project's shifted family $3^ha-1$. Chapter 6 carries out the exponent comparison. It shows that the inherited all-time ambient estimate has incompatible exponents for the proposed $h=\lfloor b/3\rfloor$, time-$2b$ test. This rules out one direct application of that estimate, not all relative-density arguments.
+
+The important project lesson is more general than these two papers. A proof averaging over free parity words, over all residues, over a composition ensemble, or over starting integers is a proof for a specified probability space. Conditioning on a complete source can collapse an apparently rich ensemble to a single word. Chapter 6 gives the exact collapse identity and formulates a relative tail estimate on the intended sample. That estimate is a research objective, not a consequence of ambient density.
+
+A fixed nonconstant arithmetic progression has positive density, so it cannot be entirely contained in a zero-density exceptional set. The dangerous samples here have growing modulus or form a prescribed sparse sequence. This distinction matters when interpreting “almost all” results.
+
+## Diophantine approximation and finite complexity
+
+The affine identities produce powers of two and three, rational approximants and small differences. Several classical tools can therefore apply, but only after their hypotheses have been matched.
+
+Linear forms in logarithms, including the effective estimates of [Rhin](https://doi.org/10.1007/978-1-4757-4267-1_11) and the $p$-adic work of [Yu](https://www.numdam.org/article/CM_1994__91_3_241_0.pdf), separate nonzero combinations of logarithms of fixed algebraic numbers. One must first expose a nonzero form whose real or local smallness follows from the actual source. A large valuation of an arbitrary changing cofactor is not automatically such an estimate. The project's chronological, periodic-block and cofactor analyses track these distinctions explicitly.
+
+Evertse, Schlickewei and Schmidt's [finite-rank unit-equation theorem](https://annals.math.princeton.edu/2002/155-3/p04) bounds the number of nondegenerate solutions to a linear equation in a multiplicative group of finite rank, in terms of rank and dimension. Nondegeneracy excludes vanishing proper subsums. New prime divisors or an increasing number of terms can change the applicable group or dimension. Chapter 5 records both the usable finite-complexity reduction and the reason a raw long product is insufficient.
+
+Bilu's [Subspace Theorem exposition](https://arxiv.org/pdf/0907.2098) explains how simultaneous small linear forms can force points into finitely many proper subspaces. The project develops a fixed-coordinate interface to that method. “Fixed” is substantive: coordinates, places, dimension and coefficient growth cannot be enlarged after seeing each candidate without paying for the change. A good approximation statement at a moving collection of coordinates is not yet the theorem's input.
+
+The project's Paper 173 material comes from an external research note whose detailed argument was reconstructed in the repository. It is treated here by its recovered finite-complexity and fixed-coordinate statements, with their hypotheses and exact source links. Its presence supplies no unconditional complexity bound for the current actual source. Likewise, the Thue-Morse, Padé and automatic-word investigations provide exclusions for their stated families; they do not establish that an arbitrary counterexample must belong to one of them.
+
+## Automated termination and exact symbolic computation
+
+Yolcu, Aaronson and Heule's [An Automated Approach to the Collatz Conjecture](https://arxiv.org/pdf/2105.14697), published in 2023, gives a mixed-base rewriting system whose termination is equivalent to Collatz and investigates automated proofs for related systems. The equivalence is an exact translation of the difficulty, not a proof that a generic termination prover will succeed. Their work also documents barriers for particular matrix-interpretation classes.
+
+Chapter 7 places the project's ordinal and rational-generator architecture next to this approach. It distinguishes a total certificate checker, a total approximating search, sound successful outputs, and universal successful coverage. These are separate assertions. The project's formal developments prove useful arithmetic and well-founded recursion facts, but the coverage premise is still open.
+
+For future computation, exact integer or rational arithmetic should remain the certificate layer. SAT, SMT, integer programming, regular-expression algebra or automata can suggest or compress candidates. Their output becomes mathematical evidence only after the source guards, positivity, domain membership, strict target inequality and complementary cases have been checked. A solver's “unsatisfiable” answer also needs its actual bounded encoding and assumptions preserved. This is a research design recommendation based on the project's proof contracts, not a claim that a new solver pipeline has already been implemented.
+
+## Finite computation and cycle restrictions
+
+Barina's [2025 verification paper](https://doi.org/10.1007/s11227-025-07337-0) reports complete convergence verification below $2^{71}$. The author maintains a [live project dashboard](https://pcbarina.fit.vut.cz/), but the stable published bound is the reproducible reference used here. A verified interval supplies base cases for an induction theorem; it does not supply the induction step.
+
+Elsenhans's [2026 paper](https://doi.org/10.1007/s40993-026-00811-5) studies verification for extremely large random integers, including billion-digit inputs. Testing large individual inputs is different from testing every integer in an interval. The near-linear complexity conclusion has an explicit quantitative-Collatz assumption. It should not be used as an unconditional bound on the present source's stopping time.
+
+Hercher's [cycle paper](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html), together with its [14 June 2026 corrigendum](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf), excludes nontrivial cycles with at most 91 local minima under its stated computational input. Knight's [2026 high-cycle paper](https://doi.org/10.1016/j.disc.2025.114812) excludes a particular extremal class of cycles. Neither result excludes every positive cycle or a divergent positive orbit. The distinct meanings of “cycle length,” “number of odd terms,” “number of local minima” and “high cycle” must survive any comparison.
+
+## Real and complex extensions
+
+Chamberland's [cosine interpolation](https://chamberland.math.grinnell.edu/papers/3x_1996.pdf) and the [Letherman-Schleicher-Wood holomorphic construction](https://doi.org/10.1080/10586458.1999.10504402) embed the integer dynamics in entire functions. Schleicher's [survey, Question 8.12 and Remark 8.13](https://www.math.stonybrook.edu/~bishop/classes/math627.S13/DynamicsEntireOverview.pdf), identifies the relevant wandering-domain implication for a specified extension. These statements depend on the selected extension: agreeing at every integer does not determine its derivatives or its other complex orbits.
+
+The project's [holomorphic audit](../research_directions/related-work-dyadic-holomorphic-2026-12-08/HOLOMORPHIC_EXTENSIONS.md) and [explorer](../complex-explorer/README.md) preserve exact formulas, an instructive family of arbitrarily large nonreal points that return to zero, and numerical limitations. Chapter 8 records the conditional proof route. A picture of basins or a large modulus excursion does not certify an integer orbit's permanent escape or convergence.
+
+## A practical reading order
+
+For the primary research direction, read Monks et al. first, then the exact compiler in Chapter 4, then Stérin and complete tree certificates. Keep the annulus-17 family and early-clock options visible while designing a new language.
+
+For the secondary analytic direction, begin with the finite parity argument and the exact sample in Chapter 6. Read Inselmann's transfer lemma and Tao's first-passage framework with that sample's modulus and size written alongside every estimate. The first needed result is relative control of an explicitly defined bad event.
+
+For the older endpoint program, read the first-crossing identity, source-cylinder theorem and all remaining hypotheses in Chapter 5 before optimizing a lattice or invoking a Diophantine theorem. The next useful input has to connect actual-source behavior to the missing small-height witness or otherwise prove original-target descent.
+
+Across all three directions, the literature supports strong local tools. The unresolved step is to organize those tools into a reduction that cannot indefinitely avoid success while retaining the actual integer and its original obligation.

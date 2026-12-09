@@ -1,44 +1,49 @@
 # Research continuation checkpoint
 
-Date: **9 December 2026 — comparative assessment of the report and later work**.
+Date: **9 December 2026 — complete research guide and continuation handbook**.
 
 ## Current repository state
 
-PRs [#42](https://github.com/vkuncak/collatz/pull/42),
-[#43](https://github.com/vkuncak/collatz/pull/43), and
-[#44](https://github.com/vkuncak/collatz/pull/44) are merged.
-The verified consolidated main baseline is
-
-`4bab7cae93b9d7c131695c373714846a388629e5`.
-
-It contains the original published research head
-`95abeae77084b9ba9130c5ee426ea4e5318d18b1`, and its merge tree matches
-that research tree. PR #44 was merged at 06:59:35 CET on 9 December.
+PRs #42, #43, #44 and [#45](https://github.com/vkuncak/collatz/pull/45)
+are merged. The verified main baseline is
+`59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`, containing the complete
+assessment head `c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5`.
 There is no outstanding identified branch-only research import.
 
-The active branch for the present assessment is
-`research/strategy-assessment-2026-12-09`, based directly on that
-consolidated main head. The checkpoint is published in [PR #45](https://github.com/vkuncak/collatz/pull/45),
-with initial verified research head 3cf0b4995805b8acac2ec4691361cede47eeb138.
-Keep one active branch and one PR to main.
-After its checkpoint is merged, fetch main, verify ancestry and resume
-there. Do not recreate the previous automatic stack.
+The active branch is `research/guide-2026-12-09`, based directly on that
+main head. The [guide publication record](guide/PUBLICATION.md) records
+its PR and verified published heads. Keep one active branch and one PR
+to main. After it is merged, fetch main and verify ancestry before the
+next checkpoint. Do not recreate the previous automatic stack.
 
-The [branch registry](research_directions/BRANCHES.md) retains the exact
-older-branch audit. Historical branch references are not work assignments.
-The lead owns Git and shared guidance; parallel work uses distinct owned
-directories.
+The [branch registry](research_directions/BRANCHES.md) retains the older
+branch audit. The lead owns Git and shared guidance; parallel work uses
+separate owned files or directories.
 
-## Latest user request and completed assessment
+## Latest user request and guide
 
-The user asked to analyze results both inside and outside the report
-and identify the most promising directions. The complete response is
-recorded in the
-[strategy assessment](research_directions/strategy-assessment-2026-12-09/README.md),
-with separate notes on
-[the report](research_directions/strategy-assessment-2026-12-09/REPORT_ROUTES.md),
-[post-report results](research_directions/strategy-assessment-2026-12-09/POST_REPORT.md),
-and [global induction and density](research_directions/strategy-assessment-2026-12-09/GLOBAL_AND_DENSITY.md).
+The user requested a new document under `guide/` introducing the problem,
+providing a rigorous tutorial and literature survey, stating key conditional
+results as theorems, and preserving the rest of the project's results so
+human and agent researchers can resume.
+
+The complete deliverable is [guide/README.md](guide/README.md), with
+[assembled Markdown](guide/collatz_research_guide.md) and a
+[typeset PDF](guide/collatz_research_guide.pdf). It covers the sufficient-set
+program, Mersenne and endpoint arithmetic, density and exact conditioning,
+symbolic and ordinal methods, older families, formal scope, complex
+dynamics, and precise next tasks. Its catalogues preserve all 2,024
+baseline files, all 444 statement environments and 423 proofs in the
+157-file report input graph, and 77 bibliography entries.
+
+This is a synthesis and handoff checkpoint, not a new universal Collatz
+reduction. Internal cross-review clarified hypotheses, clocks, product
+place sets and complete case-split obligations. The original report,
+mathematical sources, receipts and historical files are unchanged.
+The exact new checks are in [guide/VERIFICATION.md](guide/VERIFICATION.md).
+
+The [comparative assessment](research_directions/strategy-assessment-2026-12-09/README.md)
+remains the decision record for the current research priorities.
 
 The main recommendation remains **source-preserving forward/two-arm
 mergers inside a proved sufficient induction domain**. Fixed-budget
@@ -205,15 +210,15 @@ to the required tiny odd pair, a sufficiently strong full-horizon
 source carry bound, or a new source-forced compression theorem.
 More rows or a different basis alone do not meet this condition.
 
-## Report, review and next checkpoint
+## Preserved assessment, report and next mathematical checkpoint
 
 The PDF remains the **484-page PR #42 edition**. Its mathematical
 sources, manifest, build receipt and PDF are unchanged. The reading
-guide links all later work and this assessment separately. No new
-PDF build, 484-page visual review, historical-suite replay or Lean
-verification is claimed.
+guide links all later work and this assessment separately. No rebuild or new visual review of that 484-page report, historical-suite
+replay or Lean verification is claimed by the guide checkpoint. Its own
+new PDF has a separate build and rendered-page record.
 
-The current checkpoint uses three internal assistant assessment
+The preceding assessment checkpoint used three internal assistant assessment
 lanes, lead synthesis, focused independent checks of the derived
 criteria, and an independent integer-numerator reproduction of the
 small center probes. It is not external peer review. See

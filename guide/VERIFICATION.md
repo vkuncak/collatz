@@ -4,9 +4,32 @@ Date: **9 December 2026**. Source baseline: **59b2ffe9185bb72d2fff44e9c85cc4d72f
 
 ## Deliverable and scope
 
-The complete guide has **139 PDF pages**, approximately **44,000 words including its registers and bibliography**, and **72 numbered theorem or corollary statements**. Those statements retain different statuses: classical or project theorems, proved implications with open premises, and inherited results whose longer proofs are linked. Definitions, open objectives and finite experiments are identified separately.
+The revised complete guide has **140 PDF pages**, **44,634 words including its registers and bibliography**, and **72 numbered theorem or corollary statements**. Those statements retain different statuses: classical or project theorems, proved implications with open premises, and inherited results whose longer proofs are linked. Definitions, open objectives and finite experiments are identified separately.
 
 This checkpoint synthesizes the existing project and adds a primary-source literature update. It does not establish universal Collatz descent, complete smaller-source merger coverage, or a newly verified Lean proof. Internal assistant cross-review is not external peer review.
+
+
+## Post-merge editorial revision checks
+
+The guide-only revision supplied after PR #46 was merged was rebuilt with **Pandoc 3.1.11.1** and `latexmk`. The revision makes no new mathematical claim. Its source-level audit checked the foundational definitions and later notation-introduction sites so that variables are introduced, typed or quantified, and bound before use. In particular, the finite parity-word discussion now fixes the word length, word, odd-count statistic, source and affine intercept before using them; the orbit deficit is written as `\Delta_t(n)`; forward and inverse composition orders and empty-word conventions are explicit.
+
+The revision also moves narrative commit/hash provenance to Pandoc footnotes where that improves readability and removes all occurrences of the flagged adverb from the guide Markdown. The technically meaningful adjective **“actual”** remains where it contrasts genuine Collatz orbit data with formal candidate words or relaxed trajectories.
+
+The revised PDF has:
+
+- **No overfull boxes**.
+- **No missing mathematical glyphs**.
+- **No undefined controls or unresolved references**.
+- One underfull paragraph warning, with no observed clipping or readability defect on the reviewed pages.
+
+The revised PDF was rendered and directly inspected on pages 4, 5, 8, 9, 10, 83, 91, 94, 95 and 140, covering the rewritten foundational definitions, provenance footnotes, reproduction/build section and final bibliography page. No overlap, clipping or broken mathematical rendering was observed.
+
+This editorial package contains only the `guide/` subtree. Therefore the baseline-dependent checks that require Git objects outside `guide/` (the 2,024-file manifest, complete report input graph, and repository-wide relative links) were **not rerun** in this isolated archive. Their PR #46 results below are historical checks of the same pinned baseline. After restoring this directory to the full repository, rerun:
+
+    python guide/build.py
+    python guide/validate.py
+
+Those commands should be the authoritative full-repository validation before committing the revision.
 
 ## Catalogue completeness
 
@@ -39,9 +62,9 @@ Clarifications from these reviews were incorporated into the guide. The recent p
 
 The review does not claim a fresh proof audit of all 444 inherited report statements. Longer reconstructed or inherited arguments remain identified as proof outlines with exact source links.
 
-## Build and link checks
+## Original PR #46 build and link checks
 
-The final build used Pandoc 3.1.11.1 and Tectonic. [build_summary.json](build_summary.json) binds the PDF, generated TeX, compiler log and rendering inputs.
+The original full-repository checkpoint used Pandoc 3.1.11.1 and Tectonic. [build_summary.json](build_summary.json) binds the PDF, generated TeX, compiler log and rendering inputs.
 
 The build has:
 
@@ -54,7 +77,7 @@ The guide validator checked all **484 relative-link occurrences** in the assembl
 
 The validator also checks generated-document consistency, unique guide result identifiers, referenced local result identifiers, balanced display delimiters, unfinished-heading placeholders, build input hashes, and credential-like text in guide sources. These are document and provenance checks, not substitutes for the mathematical proofs.
 
-Commands actually run in this checkpoint include:
+Commands run in this checkpoint include:
 
     python guide/build.py
     python guide/validate.py

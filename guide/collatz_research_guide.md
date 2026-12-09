@@ -8,13 +8,15 @@ lang: en
 
 **Research status:** Collatz remains unproved. This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**Source snapshot:** main at 59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2. The companion source and result catalogues preserve exact provenance. The new guide does not replace or revise the frozen 484-page report.
+**Source snapshot:** consolidated main after PR 45.[^guide-source-snapshot] The companion source and result catalogues preserve exact provenance. The new guide does not replace or revise the frozen 484-page report.
+
+[^guide-source-snapshot]: Exact source commit: `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`.
 
 ## Reading map
 
 1. [The problem, the project, and how to read this guide](#1-the-problem-the-project-and-how-to-read-this-guide)
 2. [Shared language and elementary proof tools](#2-shared-language-and-elementary-proof-tools)
-3. [Literature: what each technique actually supplies](#3-literature-what-each-technique-actually-supplies)
+3. [Literature: what each technique supplies](#3-literature-what-each-technique-supplies)
 4. [Smaller-source mergers on a sufficient set](#4-smaller-source-mergers-on-a-sufficient-set)
 5. [The Mersenne, endpoint, and arithmetic program](#5-the-mersenne-endpoint-and-arithmetic-program)
 6. [Density, first passage, and information about a prescribed source](#6-density-first-passage-and-information-about-a-prescribed-source)
@@ -95,14 +97,16 @@ then develops the current sufficient-set program and the older
 arithmetic program. It finishes with density and symbolic methods,
 a complete repository map, and a concrete resumption protocol.
 
-The comparison baseline is consolidated main at commit
-[59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2](https://github.com/vkuncak/collatz/commit/59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2),
-after PRs 42 through 45 were merged. The compiled predecessor is the
+The comparison baseline is consolidated main after PRs 42 through 45
+were merged.[^comparison-baseline] The compiled predecessor is the
 484-page report at
 [research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf).
 Its source snapshot is separately pinned in its manifest. Its later
 supplements are integrated here as mathematical content; its original
 PDF and frozen records are preserved.
+
+[^comparison-baseline]: Exact comparison commit:
+    [59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2](https://github.com/vkuncak/collatz/commit/59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2).
 
 “Complete” has two meanings in this guide. The tutorial gives a
 coherent account of every project strand and the principal theorems
@@ -131,7 +135,7 @@ A published theorem of Monks and coauthors proves that every divergent
 positive orbit and every nontrivial positive cycle visits this set.
 Thus it suffices to prove convergence within $S$. Each induction
 step must reach a solved input or merge with a smaller input whose
-convergence is actually available in the chosen induction. A smaller
+convergence is available in the chosen induction. A smaller
 integer outside $S$ does not automatically have that property.
 Chapter 4 states the exact bridge and certificate contract.
 
@@ -142,15 +146,26 @@ leaving infinitely many inputs unsolved.
 
 ### Actual-source arithmetic and coefficient crossing
 
-A finite parity word acts by an affine map
+Let $t\in\mathbb Z_{\ge0}$ and let
+$W=(w_0,\ldots,w_{t-1})\in\{0,1\}^t$ be a binary parity word
+(with the empty tuple when $t=0$). Define its odd count by
 
 $$
-T^t(n)=\frac{3^s n+B}{2^t}.
+s(W)=\sum_{j=0}^{t-1}w_j.
 $$
 
-The coefficient $3^s/2^t$ decreases when enough even steps occur.
-The nonnegative offset $B/2^t$ must also be controlled before
-coefficient contraction becomes actual descent.
+The branch composition associated with $W$ is an affine map
+
+$$
+T_W(z)=\frac{3^{s(W)}z+B_W}{2^t}
+$$
+
+for a uniquely determined integer $B_W\ge0$. If $W$ is the parity
+word followed by a positive integer $n$ through the first $t$ shortcut
+steps, then $T^t(n)=T_W(n)$. The coefficient $3^{s(W)}/2^t$ decreases
+when enough even steps occur. The nonnegative offset $B_W/2^t$ must
+also be controlled before coefficient contraction implies descent of
+the integer itself. Chapter 2 defines $T_W$ and proves this formula.
 
 The older Mersenne program fixes particular enormous integers and
 tries to prove that their **actual** parity words acquire enough
@@ -269,48 +284,69 @@ implication rather than recreate a certificate already available.
 
 ## 2.1. Maps, clocks, and stopping times
 
-Write $C$ for the ordinary map, with odd branch $3n+1$, and $T$ for
-the shortcut map defined in Chapter 1. They have the same positive
-convergence question, but different time counts. One odd shortcut
-step replaces an odd $C$ step followed by its forced even step.
-
-For positive odd $u$, the **odd accelerated map** is
+For $n\in\mathbb Z_{>0}$ define the ordinary Collatz map
 
 $$
-A(u)=\frac{3u+1}{2^{a(u)}},
-\qquad a(u)=v_2(3u+1).
+C(n)=
+\begin{cases}
+n/2,&n\text{ even},\\
+3n+1,&n\text{ odd}.
+\end{cases}
 $$
 
-The output is odd, and $a(u)\ge1$. If $u_{i+1}=A(u_i)$ and
-$a_i=v_2(3u_i+1)$, put
+Write $T$ for the shortcut map defined in Chapter 1. The maps $C$ and
+$T$ have the same positive convergence question, but different time
+counts. One odd shortcut step replaces an odd $C$ step followed by its
+forced even step.
+
+For each positive odd integer $u$, define the **odd accelerated map**
+$A$ and its division count $a$ by
 
 $$
-S_0=0,\qquad S_j=\sum_{i=0}^{j-1}a_i.
+a(u)=v_2(3u+1),\qquad
+A(u)=\frac{3u+1}{2^{a(u)}}.
 $$
 
-Then $u_j=T^{S_j}(u_0)$. An accelerated step takes $a_i$
+Then $a(u)\ge1$ and $A(u)$ is odd. Fix a positive odd starting value
+$u_0$. For every $i\in\mathbb Z_{\ge0}$ define
+
+$$
+u_{i+1}=A(u_i),\qquad a_i=a(u_i),
+$$
+
+and for every $j\in\mathbb Z_{\ge0}$ define the cumulative shortcut
+count
+
+$$
+S_0=0,\qquad S_j=\sum_{i=0}^{j-1}a_i\quad(j\ge1).
+$$
+
+Then $u_j=T^{S_j}(u_0)$. The $i$th accelerated step takes $a_i$
 shortcut steps and $a_i+1$ ordinary $C$ steps. Statements about
 “time” are ambiguous unless the convention is retained.
 
-For the shortcut map define
+For each $n\in\mathbb Z_{>0}$ define the shortcut total stopping time
+$\tau(n)$ and first descent time $\sigma(n)$ by
 
 $$
-\tau(n)=\min\{t\ge0:T^t(n)=1\},
+\tau(n)=\min\{t\in\mathbb Z_{\ge0}:T^t(n)=1\},
 \qquad
-\sigma(n)=\min\{t\ge1:T^t(n)<n\},
+\sigma(n)=\min\{t\in\mathbb Z_{\ge1}:T^t(n)<n\},
 $$
 
-with value $\infty$ if the relevant set is empty. The first is the
-total stopping time; the second is the first descent time. In the
-example from Chapter 1, $\tau(3)=5$ and $\sigma(3)=4$.
+with value $\infty$ if the relevant set is empty. In the example from
+Chapter 1, $\tau(3)=5$ and $\sigma(3)=4$.
 
-Let $O_t(n)$ be the number of odd inputs among
-$n,T(n),\ldots,T^{t-1}(n)$. Define the first **coefficient crossing**
-by
+For $n\in\mathbb Z_{>0}$ and $t\in\mathbb Z_{\ge0}$, let $O_t(n)$
+denote the number of odd values among
+$n,T(n),\ldots,T^{t-1}(n)$; by convention $O_0(n)=0$. For each
+$n\in\mathbb Z_{>0}$ define the first **coefficient crossing** by
 
 $$
-\omega(n)=\min\{t\ge1:3^{O_t(n)}<2^t\}.
+\omega(n)=\min\{t\in\mathbb Z_{\ge1}:3^{O_t(n)}<2^t\},
 $$
+
+again with value $\infty$ if the set is empty.
 
 Crossing concerns the multiplicative part of the affine formula.
 The additive part still has to be paid. The report's broad crossing
@@ -333,22 +369,32 @@ descent hypothesis easier than Collatz.
 
 ## 2.2. Valuations, residues, and height
 
-For a prime $p$ and nonzero integer $a$, $v_p(a)$ is the exponent of
-$p$ in its factorization. Extend it to a nonzero rational $a/b$ by
+For a prime $p$ and a nonzero integer $a$, let $v_p(a)$ denote the
+exponent of $p$ in the prime factorization of $a$. For nonzero integers
+$a,b$, extend the notation to the nonzero rational number $a/b$ by
 
 $$
 v_p(a/b)=v_p(a)-v_p(b).
 $$
 
-When useful set $v_p(0)=+\infty$. The **odd part** of a positive
-integer is $n/2^{v_2(n)}$. Its bit length is
+When zero is included, set $v_p(0)=+\infty$. For
+$n\in\mathbb Z_{>0}$, define its **odd part** by
+$n/2^{v_2(n)}$. Its bit length is
 $1+\lfloor\log_2 n\rfloor$. Thus $2^L-1$ has bit length $L$,
 whereas an integer in $[2^b,2^{b+1})$ has bit length $b+1$.
 The density chapter's $b$ is a dyadic scale exponent.
 
-The ring $\mathbb Z_{(p)}$ consists of rationals whose reduced
-denominator is not divisible by $p$. Congruences in this ring are
-meaningful: $r\equiv s\pmod{p^m}$ means $v_p(r-s)\ge m$.
+For a prime $p$, the ring $\mathbb Z_{(p)}$ consists of rationals
+whose reduced denominator is not divisible by $p$. For
+$r,s\in\mathbb Z_{(p)}$ and $m\in\mathbb Z_{\ge0}$, define
+
+$$
+r\equiv s\pmod{p^m}
+\quad\Longleftrightarrow\quad
+v_p(r-s)\ge m,
+$$
+
+with the convention $v_p(0)=+\infty$ from above.
 For example, a rational with denominator a power of two has a
 well-defined residue modulo every power of three. It need not be
 an ordinary integer. This is the setting for the formal centers
@@ -369,25 +415,41 @@ independence assumption about a fixed integer's future.
 
 ## 2.3. Finite words and their exact affine maps
 
-A word $W=w_0\cdots w_{t-1}$ consists of zeros and ones in
-chronological order. It is **actual at $n$** if
+Fix an integer $t\ge0$ and a binary word
+$W=(w_0,\ldots,w_{t-1})\in\{0,1\}^t$; for $t=0$, $W$ is the empty
+word. The index $j$ records shortcut time, so the letters are listed
+in chronological order. Define the **odd count** of $W$ by
+
+$$
+s(W)=\sum_{j=0}^{t-1}w_j.
+$$
+
+For $n\in\mathbb Z_{>0}$, say that $W$ is **actual at $n$** if
 
 $$
 w_j\equiv T^j(n)\pmod2
-\quad(0\le j<t).
+\quad\text{for every }j\in\{0,\ldots,t-1\}.
 $$
 
-The formal branches are $T_0(z)=z/2$ and
-$T_1(z)=(3z+1)/2$. Compose them in the order indicated by $W$;
-the resulting rational affine function is denoted $T_W$ even
-before actualness has been checked.
+Define rational branch maps on $\mathbb Q$ by
+$T_0(z)=z/2$ and $T_1(z)=(3z+1)/2$. The **formal map associated with
+$W$** is the ordered composition
+
+$$
+T_W=T_{w_{t-1}}\circ\cdots\circ T_{w_0},
+$$
+
+with $T_W$ equal to the identity when $t=0$. This definition is
+formal: it makes sense before $W$ has been shown to be actual at any
+integer source.
 
 **Theorem F2 (elementary; affine word formula).**
-For every finite binary word $W$ of length $t$ and odd count $s$,
+Let $t\ge0$ and $W\in\{0,1\}^t$. Put $s=s(W)$. There is a unique
+integer $B_W\ge0$ such that
 
 $$
 T_W(z)=\frac{A_Wz+B_W}{D_W},
-\qquad A_W=3^s,\quad D_W=2^t,\quad B_W\ge0.
+\qquad A_W=3^s,\quad D_W=2^t.
 $$
 
 Starting with $(A,B,D)=(1,0,1)$, appending zero gives
@@ -419,13 +481,19 @@ Word order is not interchangeable. The odd count determines $A_W$,
 but the positions determine $B_W$. Much of the project's arithmetic
 concerns exactly the information lost by retaining the count alone.
 
-For an actual odd-accelerated itinerary,
+For the odd-accelerated sequence $(u_j)_{j\ge0}$ and cumulative
+counts $(S_j)_{j\ge0}$ defined above, define integers $(\beta_j)_{j\ge0}$
+recursively by
 
 $$
-u_j=\frac{3^j u_0+\beta_j}{2^{S_j}},
-\qquad
 \beta_0=0,\qquad
-\beta_{j+1}=3\beta_j+2^{S_j}.
+\beta_{j+1}=3\beta_j+2^{S_j}\quad(j\ge0).
+$$
+
+Then, for every $j\ge0$,
+
+$$
+u_j=\frac{3^j u_0+\beta_j}{2^{S_j}}.
 $$
 
 Later chapters also use a shifted source carry $C_j$ with initial
@@ -437,7 +505,8 @@ intercept; its source and normalization are different.
 It is possible to test actualness without replaying every branch.
 
 **Theorem F3 (elementary; exact parity cylinder).**
-For an integer $n$, a word $W$ is actual at $n$ if and only if
+Let $t\ge0$, let $W\in\{0,1\}^t$, and let $n\in\mathbb Z_{>0}$.
+Then $W$ is actual at $n$ if and only if
 
 $$
 A_Wn+B_W\equiv0\pmod{D_W}.
@@ -488,7 +557,8 @@ positive integer representative.
 
 ## 2.5. Descent as an exact affine inequality
 
-For an actual word with triple $(A,B,D)$,
+Let $n\in\mathbb Z_{>0}$ and let $W\in\{0,1\}^t$ be actual at $n$.
+Write $(A,B,D)=(A_W,B_W,D_W)$. Then
 
 $$
 T_W(n)<n
@@ -500,23 +570,25 @@ Thus $A<D$ is necessary for strict descent, and for a fixed such
 word it is enough to take $n>B/(D-A)$. This proves a whole
 progression after any finite exceptional range has been checked.
 
-In logarithmic notation, put $\kappa=\log_2 3$ and
+Put $\kappa=\log_2 3$. For $n\in\mathbb Z_{>0}$ and
+$t\in\mathbb Z_{\ge0}$, define the **coefficient deficit**
 
 $$
-\Delta_t=t-\kappa O_t.
+\Delta_t(n)=t-\kappa O_t(n).
 $$
 
-The multiplicative coefficient is $2^{-\Delta_t}$. A positive
-deficit $\Delta_t$ means multiplicative contraction. It does not
-alone bound the normalized offset, which depends on the order
-of the odd positions.
+The multiplicative coefficient of the actual length-$t$ affine word
+is $2^{-\Delta_t(n)}$. A positive deficit $\Delta_t(n)$ means
+multiplicative contraction. It does not alone bound the normalized
+offset, which depends on the order of the odd positions.
 
-The exact product identity along an actual positive trajectory is
+For every $n\in\mathbb Z_{>0}$ and $t\in\mathbb Z_{\ge0}$, the exact
+product identity along the first $t$ shortcut steps is
 
 $$
 \log_2\frac{T^t(n)}n
 =
-\kappa O_t-t+
+\kappa O_t(n)-t+
 \sum_{\substack{0\le j<t\\T^j(n)\text{ odd}}}
 \log_2\left(1+\frac1{3T^j(n)}\right).
 $$
@@ -529,13 +601,14 @@ criteria later in the guide use this observation.
 
 ## 2.6. Mergers and the original target
 
-Two sources $x,y$ **merge** if
+For positive integers $x,y\in\mathbb Z_{>0}$, say that $x$ and $y$
+**merge** if there exist $u,v\in\mathbb Z_{\ge0}$ such that
 
 $$
-T^u(x)=T^v(y)
+T^u(x)=T^v(y).
 $$
 
-for some nonnegative integers $u,v$. They then have the same
+They then have the same
 eventual behavior. The relation is symmetric and transitive:
 after a shared state the future is deterministic, and two meetings
 through a third trajectory can be aligned at its later meeting
@@ -589,18 +662,24 @@ written in the chronological order in which they are applied
 backward from the meeting point. Reversing that order gives
 the corresponding forward word.
 
-An inverse word $J$ of total length $d$ with $k$ odd inversions
-has the form
+Fix an integer $d\ge0$ and a word
+$J=(J_0,\ldots,J_{d-1})\in\{E,O\}^d$, listed in the order in which the
+inverse operations are applied from the meeting point. Let $k(J)$ be
+the number of letters equal to $O$, and define
+$J(z)=J_{d-1}\circ\cdots\circ J_0(z)$, with the identity map for
+$d=0$. Then there is a unique integer $C_J\ge0$ such that
 
 $$
-J(z)=\frac{2^d z-C_J}{3^k},\qquad C_J\ge0.
+J(z)=\frac{2^d z-C_J}{3^{k(J)}}.
 $$
 
-Appending $E$ doubles $C_J$. Appending $O$ changes it to
-$2C_J+3^k$ and increases $k$ by one.
+Appending $E$ doubles $C_J$. Appending $O$ when the current word has
+$k$ odd inversions changes the intercept to $2C_J+3^k$ and increases
+the odd-inversion count to $k+1$.
 
 **Theorem F5 (elementary; terminal inverse integrality).**
-For a positive integer input $z$, if $J(z)$ is an integer,
+Let $J$ be a finite inverse word as above and let
+$z\in\mathbb Z_{>0}$. If $J(z)$ is an integer,
 every intermediate inverse state is an integer, every inverse
 guard holds, and $J(z)$ is a positive actual ancestor of $z$.
 
@@ -710,7 +789,7 @@ and the later
 For the classical conjugacy, see
 [Bernstein and Lagarias](https://websites.umich.edu/lagarias/doc/bernstein.pdf).
 
-# 3. Literature: what each technique actually supplies
+# 3. Literature: what each technique supplies
 
 ## 3.1. How to use this survey
 
@@ -988,11 +1067,11 @@ The same conclusions hold for any positive merging source $z$ coprime to $3$.
 
 **Proof.** All iterates of $x$ remain coprime to $3$. If $\pi(z)<x$, minimality makes $\pi(z)$ converge, so its merger with $x$ makes $x$ converge. Combine $\pi(z)\ge x$ with Theorem S4. Applied to $x$, the explicit formula for $\pi(x)$ excludes $v_2(x)\ge18$. $\square$
 
-These are valid guards for a search restricted to hypothetical least counterexamples. They are not monotonicity of $\pi$ along arbitrary trajectories. A useful consequence retains the affine additive correction. Write $n_j=T^j(x)$, let $O_t$ count odd inputs before time $t$, and put $\kappa=\log_2 3$. The exact product identity and $n_j\ge x/2^{17}$ give
+These are valid guards for a search restricted to hypothetical least counterexamples. They are not monotonicity of $\pi$ along arbitrary trajectories. A useful consequence retains the affine additive correction. For a fixed hypothetical least counterexample $x\in S$, define $n_j=T^j(x)$ for $j\ge0$, use $O_t(x)$ from Chapter 2 for the number of odd inputs before shortcut time $t$, and put $\kappa=\log_2 3$. The exact product identity and $n_j\ge x/2^{17}$ give
 
 $$
 \log_2(n_t/x)
-=\kappa O_t-t+
+=\kappa O_t(x)-t+
 \sum_{\substack{j<t\\n_j\text{ odd}}}
 \log_2\left(1+\frac1{3n_j}\right)
 \le\kappa O_t-t+\frac{2^{17}t}{3x\ln2}.
@@ -1001,20 +1080,20 @@ $$
 Hence the inequality
 
 $$
-t-\kappa O_t>17+\frac{2^{17}t}{3x\ln2}
+t-\kappa O_t(x)>17+\frac{2^{17}t}{3x\ln2}
 $$
 
 would contradict Theorem S5 by forcing $n_t<x/2^{17}$. What is missing is a theorem forcing such drift on every surviving source. The bounded residue correction in $\pi$ does not itself create that drift.
 
 ## 4.3. Exact arithmetic for complete fixed-word certificates
 
-**Theorem S6 (proved; inverse endpoint integrality supplies every guard).** Let an inverse word of length $d$ contain $k$ occurrences of $O$. It has the form
+**Theorem S6 (proved; inverse endpoint integrality supplies every guard).** Let $d\ge0$ and let $J\in\{E,O\}^d$ be an inverse word containing exactly $k$ occurrences of $O$. Let $C_J\ge0$ be its affine intercept, so
 
 $$
-J(z)=\frac{2^d z-C}{3^k},\qquad C\ge0.
+J(z)=\frac{2^d z-C_J}{3^k}.
 $$
 
-For positive integer $z$, its final value is integral if and only if every intermediate value is integral. In that case all states are positive and the reversed forward word is actual.
+For every positive integer $z$, the terminal value $J(z)$ is integral if and only if every intermediate value in the prescribed inverse word is integral. In that case all intermediate states are positive and the reversed forward word is actual.
 
 **Proof.** Appending $E$ doubles $C$; appending $O$ at current odd count $k$ replaces it by $2C+3^k$. At a first failed odd inversion the reduced denominator contains $3$. Thereafter a nonintegral value $u/3^j$, with $3\nmid u$, becomes either $2u/3^j$ or $(2u-3^j)/3^{j+1}$. Neither operation cancels the denominator. Thus terminal integrality prevents every earlier failure. An integral $O$ applied to a positive integer has input at least $2$, positive odd output, and reverses an odd shortcut step; $E$ creates an even positive predecessor. $\square$
 
@@ -1410,7 +1489,7 @@ $$
 
 The source progression has step $3^{N+r}$ and the target step is $27\,2^{D_N+r}$. It is nonempty and infinite. The choice $r_*=4+23(N-3)$ always works as a sufficient budget and yields selected certificates of length at most $6+36(N-3)$, with $4+24(N-3)$ odd inversions. These bounds concern the selected class; they are not bounds for a certificate at every source.
 
-For a specified $s$, put $H=U_N+2^{D_N}s$, $b=v_3(H)$, $w=H/3^b$. The exact eligible-family test is
+For a fixed depth $N\ge3$ and a specified integer parameter $s\ge0$, define $H=U_N+2^{D_N}s$, $b=v_3(H)$, and $w=H/3^b$. The exact eligible-family test is
 
 $$
 b+2\ge r_0(N),\qquad2^{b+2}w\equiv7\pmod9.
@@ -2115,7 +2194,7 @@ No suffix is fixed in this band. Guarding through $q$ alone does not assert any 
 
 This band constrains possible survivors. The purpose is to show that an actual orbit **cannot continue surviving** in the case. It is not a region designed to prevent descent. The complete specification is [growing-switch exclusion](../research_report/sections/growing_switch_exclusion.tex), label *grow:contract*.
 
-## 5.6. Growing and interrupted families: what is actually excluded
+## 5.6. Growing and interrupted families: what is excluded
 
 The ordered endpoint numerator is increasing in each free cumulative sum $S_i$. This allows simultaneous coordinatewise optimization. The important advance was to optimize entire growing families and every remaining completion, instead of checking one proposed word.
 
@@ -2969,13 +3048,15 @@ Sources: [Terras, 1976](https://doi.org/10.4064/aa-30-3-241-252), [Everett, 1977
 
 ## 6.3. A long initial ascent changes the sample law
 
-Define
+For integers $b\ge1$ and $h$ with $0\le h\le b$, define the finite
+long-ascent sample
 
 $$
-\mathcal A_{b,h}=\{n\in[2^b,2^{b+1}):n\equiv-1\pmod{2^h}\},\qquad 0\le h\le b.
+\mathcal A_{b,h}=\{n\in\mathbb Z_{>0}:2^b\le n<2^{b+1},\ n\equiv-1\pmod{2^h}\}.
 $$
 
-Put $N=2^{b-h}$. Its members are exactly
+For these fixed $b,h$, put $N=2^{b-h}$. The members of
+$\mathcal A_{b,h}$ are exactly
 
 $$
 n_a=2^h a-1,\qquad N<a\le2N.
@@ -3021,15 +3102,24 @@ The next benchmark is $h=\lfloor b/3\rfloor$ and descent by $2b$. It deliberatel
 
 ## 6.4. Ordered offsets and exact source conditioning
 
-For an odd source $y_0$, write its actual odd-to-odd iteration as
+Fix a positive odd integer $y_0$. For every $j\ge1$, define its
+actual odd-to-odd iteration recursively by
 
 $$
 a_j=v_2(3y_{j-1}+1),\qquad
-y_j=\frac{3y_{j-1}+1}{2^{a_j}},\qquad
-K_j=\sum_{i=1}^j a_i.
+y_j=\frac{3y_{j-1}+1}{2^{a_j}},
 $$
 
-For any formal positive valuation word, actual or otherwise, define
+and define cumulative valuation totals by $K_0=0$ and
+
+$$
+K_j=\sum_{i=1}^j a_i\qquad(j\ge1).
+$$
+
+More generally, let $m\ge1$ and let $(a_1,\ldots,a_m)$ be any word of
+positive integers, whether or not it is the actual valuation word of a
+source. Define $K_0=0$ and $K_j=\sum_{i=1}^j a_i$ for $1\le j\le m$,
+and then define
 
 $$
 B_m=\sum_{j=1}^m3^{m-j}2^{K_{j-1}},\qquad F_m=2^{-K_m}B_m.
@@ -3284,7 +3374,7 @@ Throughout this chapter $T$ is the shortcut map. Its extension to rationals with
 
 ## 7.1. Finite words and infinite positive-integer trajectories
 
-Every finite binary word $w$ of length $k$ has exactly one source residue modulo $2^k$. Let $r_k\in\{0,\ldots,2^k-1\}$ denote this residue for the first $k$ letters of an infinite word. Compatibility gives
+Let $w=(w_0,w_1,\ldots)$ be an infinite binary word. For every integer $k\ge1$, its prefix $(w_0,\ldots,w_{k-1})$ has exactly one source residue modulo $2^k$; denote the least nonnegative representative by $r_k\in\{0,\ldots,2^k-1\}$. Compatibility gives
 
 $$
 r_{k+1}=r_k\quad\hbox{or}\quad r_k+2^k.
@@ -3333,7 +3423,7 @@ $$
 
 Here $\mathbb Z$ means ordinary integers. Membership in $\mathbb Z_2$ is automatic and gives no conclusion.
 
-To check (7.1), the orbit of $1$ has code $-1/3$. A finite prefix followed by that orbit gives $Q(n)=P-2^t/3$, with denominator exactly three. Conversely, shifting a code $a/3$ updates its integer numerator to $a/2$ if even and $(a-3)/2$ if odd. Every numerator eventually enters $\{-3,-2,-1,0\}$, whose inverse-conjugacy images are $\{-1,2,1,0\}$. A positive integer orbit cannot enter $-1$ or $0$, so it reaches $1$. This proof also makes the denominator condition effective once an ordinary rational code has actually been supplied; it does not calculate that code for an arbitrary starting integer.
+To check (7.1), the orbit of $1$ has code $-1/3$. A finite prefix followed by that orbit gives $Q(n)=P-2^t/3$, with denominator exactly three. Conversely, shifting a code $a/3$ updates its integer numerator to $a/2$ if even and $(a-3)/2$ if odd. Every numerator eventually enters $\{-3,-2,-1,0\}$, whose inverse-conjugacy images are $\{-1,2,1,0\}$. A positive integer orbit cannot enter $-1$ or $0$, so it reaches $1$. This proof also makes the denominator condition effective once an ordinary rational code has been supplied; it does not calculate that code for an arbitrary starting integer.
 
 ### A factor-complexity interface
 
@@ -3402,10 +3492,10 @@ This proves only denominator clearing. It leaves the ensuing integer orbit. Exte
 
 ### Finite tree approximants
 
-For a positive integer $N$, let $P_k$ encode its first $k$ actual parity bits and set
+Fix a positive integer $N$. For each integer $k\ge1$, let $P_k(N)$ denote the integer encoded by the first $k$ actual parity bits of $N$, using the parity-coding convention of this section, and define
 
 $$
-b_k(N)=\min\{b>0:3\nmid b,\ b\equiv-3P_k\pmod{2^k}\},\qquad
+b_k(N)=\min\{b\in\mathbb Z_{>0}:3\nmid b,\ b\equiv-3P_k(N)\pmod{2^k}\},\qquad
 g_k(N)=G(b_k(N)).
 $$
 
@@ -3580,7 +3670,12 @@ The next symbolic research milestone is consequently specific: exhibit a complet
 
 This chapter connects the tutorial to the older research files. It explains what each program contributed, why later programs changed direction, and which qualifications must travel with a result when it is reused. The uniform historical statements below are **inherited theorems proved in their cited sources**. The experimental results are inherited recorded checks. Preparing this guide does not rerun those experiments or independently recheck every inherited proof.
 
-The consolidated baseline is main at [59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2](https://github.com/vkuncak/collatz/commit/59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2), after PRs 42–45. The [484-page report](../research_report/collatz_ordinal_report.pdf) remains the PR 42 edition. Its [source manifest](../research_report/source_manifest.json) freezes 1,107 sources at commit `5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146`. A file being present on current main therefore does not imply that its results appear in that PDF. The [report description and validation scope](../research_report/README.md) preserve that distinction.
+The consolidated baseline is main after PRs 42–45.[^project-baseline] The [484-page report](../research_report/collatz_ordinal_report.pdf) remains the PR 42 edition. Its [source manifest](../research_report/source_manifest.json) freezes 1,107 sources at a separately pinned report snapshot.[^report-baseline] A file being present on current main therefore does not imply that its results appear in that PDF. The [report description and validation scope](../research_report/README.md) preserve that distinction.
+
+[^project-baseline]: Consolidated guide baseline:
+    [59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2](https://github.com/vkuncak/collatz/commit/59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2).
+
+[^report-baseline]: Frozen report source commit: `5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146`.
 
 The PDF already includes the sufficient-set induction bridge, genuine two-arm merger examples, residual inverse families, refinements of all 63 exits from the repeated expanding block, and the endpoint, source-charge, lattice, density, and symbolic work. The later recursive constructor and exact coverage analysis, six annulus calibrations, fixed-word-pair compiler, and comparative assessment have separate records. Section 8.8 locates those additions.
 
@@ -3610,7 +3705,7 @@ The [switching families](../collatz_ordinal/switching_families/RESULTS.md) pull 
 
 The [adaptive families](../collatz_ordinal/adaptive_families/RESULTS.md) give arbitrary finite lists of expanding phases and exact minimum tiers on named classes. The [sharpened result](../collatz_ordinal/sharpened_families/RESULTS.md) lowers an earlier terminal-phase requirement from $h\ge59$ to $h\ge3$, sharp for that exact-tier statement. These are substantive infinite-family results. A minimum-tier theorem concerns the frozen hierarchy being studied, not an intrinsic lower bound on every possible Collatz proof.
 
-## 8.3. What the grammar bounds actually bound
+## 8.3. What the grammar bounds bound
 
 The grammar program turns a restricted family of parity words into a complete finite recognizer for that family. Write
 
@@ -3811,7 +3906,11 @@ The project has rigorous local reductions, explicit infinite families, source-de
 
 The current global objective is unchanged: prove Collatz. The most direct route in this repository is now the induction on $S$ in Theorem S2. The older Mersenne and endpoint work remains valuable where it can deliver descent below the original source or a usable merger. The long-ascent sample is a secondary test of whether a statistical argument controls the actual integers that motivated it. This priority follows the user's steering and the [9 December assessment](../research_directions/strategy-assessment-2026-12-09/README.md); it is a research judgment, not a theorem that one route must succeed.
 
-The guide is built from main at commit 59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2, after PR 45 was merged. Its predecessor research head c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5 is an ancestor of that main. The guide's own publication is recorded in [PUBLICATION.md](PUBLICATION.md). Subsequent researchers should read the live [CONTINUATION.md](../CONTINUATION.md) before treating this dated snapshot as the current state.
+The guide is built from main after PR 45 was merged.[^resume-baseline] Its predecessor research head is an ancestor of that main.[^resume-predecessor] The guide's own publication is recorded in [PUBLICATION.md](PUBLICATION.md). Subsequent researchers should read the live [CONTINUATION.md](../CONTINUATION.md) before treating this dated snapshot as the current state.
+
+[^resume-baseline]: Guide baseline commit: `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`.
+
+[^resume-predecessor]: Predecessor research head: `c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5`.
 
 ## 9.2. Priority 1: a source-preserving merger that survives unbounded expansion
 
@@ -3896,7 +3995,7 @@ A theorem or experiment should leave enough information that another researcher 
 - The exact affine or inverse data, and all guards required to identify them with actual iterates.
 - The conclusion and its proof status: full ordinary proof, conditional implication with named open premise, bounded experiment, or reconstruction of an earlier claim.
 - The residual class or unresolved alternative. If a parameter grows, explain whether the covered fraction, depth or cost changes with it.
-- Source files, cited theorem labels, commands actually run, and the limits of those checks.
+- Source files, cited theorem labels, commands run, and the limits of those checks.
 
 For a conditional theorem, write the open premise inside the theorem. For a bounded nonfinding, write the explored clocks, lengths, budgets, parameter ranges and pruning rules in the same record as the outcome. For a uniform certificate family, prove both certificate validity and the source-class coverage. For a proposed contradiction, identify the exact theorem it contradicts and ensure that all of that theorem's hypotheses refer to the same actual source.
 
@@ -3928,7 +4027,14 @@ From the repository root, the guide's documented build is:
     python guide/build.py
     python guide/validate.py
 
-The build needs Python, Pandoc and a working LaTeX installation with the packages listed in the header file. It regenerates the source and bibliography catalogues from the pinned Git objects, assembles Markdown, and typesets the PDF. The validator checks the guide's links and inventories and verifies that inherited research files were preserved. It is a documentation check, not a new mathematical proof checker.
+The build prerequisites are:
+
+- Python 3;
+- **Pandoc** (required for Markdown assembly and bibliography conversion; the reviewed build used Pandoc 3.1.11.1);
+- PyMuPDF for `guide/validate.py`; and
+- either Tectonic or a complete LaTeX installation with `latexmk` and the packages listed in [header.tex](header.tex).
+
+A Git checkout containing the pinned baseline is also required because the catalogue builder reads the pinned Git objects. The build regenerates the source and bibliography catalogues, assembles Markdown, and typesets the PDF. The validator checks the guide's links and inventories and verifies that inherited research files were preserved. It is a documentation check, not a new mathematical proof checker.
 
 To inspect only the deterministic catalogues without writing them:
 

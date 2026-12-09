@@ -27,7 +27,9 @@ The guide distinguishes full elementary proofs, inherited proof outlines with ex
 
 ## Complete companion catalogues
 
-The frozen baseline is main at **59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2**, after PR 45 was merged. The catalogue covers all **2,024 tracked files** in **124 components**. The compiled report input graph has **157 TeX files**, **444 statement environments** and **423 proof environments**. Statement counts include definitions and examples; they are not counts of independent theorems.
+The frozen baseline is main after PR 45 was merged.[^readme-baseline] The catalogue covers all **2,024 tracked files** in **124 components**. The compiled report input graph has **157 TeX files**, **444 statement environments** and **423 proof environments**. Statement counts include definitions and examples; they are not counts of independent theorems.
+
+[^readme-baseline]: Exact baseline commit: `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`.
 
 - [Every baseline file](source_index.md) and [exact file manifest](source_manifest.json).
 - [Report result index](report_results.md) and [complete original statement/proof TeX](report_results.json).
@@ -44,7 +46,15 @@ Edit the chapter files in [parts/](parts/), then run from the repository root:
     python guide/build.py
     python guide/validate.py
 
-A Git checkout containing the pinned baseline, Python, Pandoc, PyMuPDF for validation, and either Tectonic or a complete LaTeX installation with latexmk are required. The bibliography conversion also uses Pandoc. Intermediate files stay in the ignored build directory. To assemble Markdown and catalogues alone:
+Prerequisites:
+
+- a Git checkout containing the pinned baseline;
+- Python 3;
+- **Pandoc** (required; the reviewed build used Pandoc 3.1.11.1);
+- PyMuPDF for validation; and
+- either Tectonic or a complete LaTeX installation with `latexmk` and the packages listed in [header.tex](header.tex).
+
+The bibliography conversion also uses Pandoc. Intermediate files stay in the ignored build directory. To assemble Markdown and catalogues alone:
 
     python guide/build.py --markdown-only
 

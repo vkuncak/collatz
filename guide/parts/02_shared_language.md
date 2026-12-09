@@ -2,48 +2,69 @@
 
 ## Maps, clocks, and stopping times
 
-Write $C$ for the ordinary map, with odd branch $3n+1$, and $T$ for
-the shortcut map defined in Chapter 1. They have the same positive
-convergence question, but different time counts. One odd shortcut
-step replaces an odd $C$ step followed by its forced even step.
-
-For positive odd $u$, the **odd accelerated map** is
+For $n\in\mathbb Z_{>0}$ define the ordinary Collatz map
 
 $$
-A(u)=\frac{3u+1}{2^{a(u)}},
-\qquad a(u)=v_2(3u+1).
+C(n)=
+\begin{cases}
+n/2,&n\text{ even},\\
+3n+1,&n\text{ odd}.
+\end{cases}
 $$
 
-The output is odd, and $a(u)\ge1$. If $u_{i+1}=A(u_i)$ and
-$a_i=v_2(3u_i+1)$, put
+Write $T$ for the shortcut map defined in Chapter 1. The maps $C$ and
+$T$ have the same positive convergence question, but different time
+counts. One odd shortcut step replaces an odd $C$ step followed by its
+forced even step.
+
+For each positive odd integer $u$, define the **odd accelerated map**
+$A$ and its division count $a$ by
 
 $$
-S_0=0,\qquad S_j=\sum_{i=0}^{j-1}a_i.
+a(u)=v_2(3u+1),\qquad
+A(u)=\frac{3u+1}{2^{a(u)}}.
 $$
 
-Then $u_j=T^{S_j}(u_0)$. An accelerated step takes $a_i$
+Then $a(u)\ge1$ and $A(u)$ is odd. Fix a positive odd starting value
+$u_0$. For every $i\in\mathbb Z_{\ge0}$ define
+
+$$
+u_{i+1}=A(u_i),\qquad a_i=a(u_i),
+$$
+
+and for every $j\in\mathbb Z_{\ge0}$ define the cumulative shortcut
+count
+
+$$
+S_0=0,\qquad S_j=\sum_{i=0}^{j-1}a_i\quad(j\ge1).
+$$
+
+Then $u_j=T^{S_j}(u_0)$. The $i$th accelerated step takes $a_i$
 shortcut steps and $a_i+1$ ordinary $C$ steps. Statements about
 “time” are ambiguous unless the convention is retained.
 
-For the shortcut map define
+For each $n\in\mathbb Z_{>0}$ define the shortcut total stopping time
+$\tau(n)$ and first descent time $\sigma(n)$ by
 
 $$
-\tau(n)=\min\{t\ge0:T^t(n)=1\},
+\tau(n)=\min\{t\in\mathbb Z_{\ge0}:T^t(n)=1\},
 \qquad
-\sigma(n)=\min\{t\ge1:T^t(n)<n\},
+\sigma(n)=\min\{t\in\mathbb Z_{\ge1}:T^t(n)<n\},
 $$
 
-with value $\infty$ if the relevant set is empty. The first is the
-total stopping time; the second is the first descent time. In the
-example from Chapter 1, $\tau(3)=5$ and $\sigma(3)=4$.
+with value $\infty$ if the relevant set is empty. In the example from
+Chapter 1, $\tau(3)=5$ and $\sigma(3)=4$.
 
-Let $O_t(n)$ be the number of odd inputs among
-$n,T(n),\ldots,T^{t-1}(n)$. Define the first **coefficient crossing**
-by
+For $n\in\mathbb Z_{>0}$ and $t\in\mathbb Z_{\ge0}$, let $O_t(n)$
+denote the number of odd values among
+$n,T(n),\ldots,T^{t-1}(n)$; by convention $O_0(n)=0$. For each
+$n\in\mathbb Z_{>0}$ define the first **coefficient crossing** by
 
 $$
-\omega(n)=\min\{t\ge1:3^{O_t(n)}<2^t\}.
+\omega(n)=\min\{t\in\mathbb Z_{\ge1}:3^{O_t(n)}<2^t\},
 $$
+
+again with value $\infty$ if the set is empty.
 
 Crossing concerns the multiplicative part of the affine formula.
 The additive part still has to be paid. The report's broad crossing
@@ -66,22 +87,32 @@ descent hypothesis easier than Collatz.
 
 ## Valuations, residues, and height
 
-For a prime $p$ and nonzero integer $a$, $v_p(a)$ is the exponent of
-$p$ in its factorization. Extend it to a nonzero rational $a/b$ by
+For a prime $p$ and a nonzero integer $a$, let $v_p(a)$ denote the
+exponent of $p$ in the prime factorization of $a$. For nonzero integers
+$a,b$, extend the notation to the nonzero rational number $a/b$ by
 
 $$
 v_p(a/b)=v_p(a)-v_p(b).
 $$
 
-When useful set $v_p(0)=+\infty$. The **odd part** of a positive
-integer is $n/2^{v_2(n)}$. Its bit length is
+When zero is included, set $v_p(0)=+\infty$. For
+$n\in\mathbb Z_{>0}$, define its **odd part** by
+$n/2^{v_2(n)}$. Its bit length is
 $1+\lfloor\log_2 n\rfloor$. Thus $2^L-1$ has bit length $L$,
 whereas an integer in $[2^b,2^{b+1})$ has bit length $b+1$.
 The density chapter's $b$ is a dyadic scale exponent.
 
-The ring $\mathbb Z_{(p)}$ consists of rationals whose reduced
-denominator is not divisible by $p$. Congruences in this ring are
-meaningful: $r\equiv s\pmod{p^m}$ means $v_p(r-s)\ge m$.
+For a prime $p$, the ring $\mathbb Z_{(p)}$ consists of rationals
+whose reduced denominator is not divisible by $p$. For
+$r,s\in\mathbb Z_{(p)}$ and $m\in\mathbb Z_{\ge0}$, define
+
+$$
+r\equiv s\pmod{p^m}
+\quad\Longleftrightarrow\quad
+v_p(r-s)\ge m,
+$$
+
+with the convention $v_p(0)=+\infty$ from above.
 For example, a rational with denominator a power of two has a
 well-defined residue modulo every power of three. It need not be
 an ordinary integer. This is the setting for the formal centers
@@ -102,25 +133,41 @@ independence assumption about a fixed integer's future.
 
 ## Finite words and their exact affine maps
 
-A word $W=w_0\cdots w_{t-1}$ consists of zeros and ones in
-chronological order. It is **actual at $n$** if
+Fix an integer $t\ge0$ and a binary word
+$W=(w_0,\ldots,w_{t-1})\in\{0,1\}^t$; for $t=0$, $W$ is the empty
+word. The index $j$ records shortcut time, so the letters are listed
+in chronological order. Define the **odd count** of $W$ by
+
+$$
+s(W)=\sum_{j=0}^{t-1}w_j.
+$$
+
+For $n\in\mathbb Z_{>0}$, say that $W$ is **actual at $n$** if
 
 $$
 w_j\equiv T^j(n)\pmod2
-\quad(0\le j<t).
+\quad\text{for every }j\in\{0,\ldots,t-1\}.
 $$
 
-The formal branches are $T_0(z)=z/2$ and
-$T_1(z)=(3z+1)/2$. Compose them in the order indicated by $W$;
-the resulting rational affine function is denoted $T_W$ even
-before actualness has been checked.
+Define rational branch maps on $\mathbb Q$ by
+$T_0(z)=z/2$ and $T_1(z)=(3z+1)/2$. The **formal map associated with
+$W$** is the ordered composition
+
+$$
+T_W=T_{w_{t-1}}\circ\cdots\circ T_{w_0},
+$$
+
+with $T_W$ equal to the identity when $t=0$. This definition is
+formal: it makes sense before $W$ has been shown to be actual at any
+integer source.
 
 **Theorem F2 (elementary; affine word formula).**
-For every finite binary word $W$ of length $t$ and odd count $s$,
+Let $t\ge0$ and $W\in\{0,1\}^t$. Put $s=s(W)$. There is a unique
+integer $B_W\ge0$ such that
 
 $$
 T_W(z)=\frac{A_Wz+B_W}{D_W},
-\qquad A_W=3^s,\quad D_W=2^t,\quad B_W\ge0.
+\qquad A_W=3^s,\quad D_W=2^t.
 $$
 
 Starting with $(A,B,D)=(1,0,1)$, appending zero gives
@@ -152,13 +199,19 @@ Word order is not interchangeable. The odd count determines $A_W$,
 but the positions determine $B_W$. Much of the project's arithmetic
 concerns exactly the information lost by retaining the count alone.
 
-For an actual odd-accelerated itinerary,
+For the odd-accelerated sequence $(u_j)_{j\ge0}$ and cumulative
+counts $(S_j)_{j\ge0}$ defined above, define integers $(\beta_j)_{j\ge0}$
+recursively by
 
 $$
-u_j=\frac{3^j u_0+\beta_j}{2^{S_j}},
-\qquad
 \beta_0=0,\qquad
-\beta_{j+1}=3\beta_j+2^{S_j}.
+\beta_{j+1}=3\beta_j+2^{S_j}\quad(j\ge0).
+$$
+
+Then, for every $j\ge0$,
+
+$$
+u_j=\frac{3^j u_0+\beta_j}{2^{S_j}}.
 $$
 
 Later chapters also use a shifted source carry $C_j$ with initial
@@ -170,7 +223,8 @@ intercept; its source and normalization are different.
 It is possible to test actualness without replaying every branch.
 
 **Theorem F3 (elementary; exact parity cylinder).**
-For an integer $n$, a word $W$ is actual at $n$ if and only if
+Let $t\ge0$, let $W\in\{0,1\}^t$, and let $n\in\mathbb Z_{>0}$.
+Then $W$ is actual at $n$ if and only if
 
 $$
 A_Wn+B_W\equiv0\pmod{D_W}.
@@ -221,7 +275,8 @@ positive integer representative.
 
 ## Descent as an exact affine inequality
 
-For an actual word with triple $(A,B,D)$,
+Let $n\in\mathbb Z_{>0}$ and let $W\in\{0,1\}^t$ be actual at $n$.
+Write $(A,B,D)=(A_W,B_W,D_W)$. Then
 
 $$
 T_W(n)<n
@@ -233,23 +288,25 @@ Thus $A<D$ is necessary for strict descent, and for a fixed such
 word it is enough to take $n>B/(D-A)$. This proves a whole
 progression after any finite exceptional range has been checked.
 
-In logarithmic notation, put $\kappa=\log_2 3$ and
+Put $\kappa=\log_2 3$. For $n\in\mathbb Z_{>0}$ and
+$t\in\mathbb Z_{\ge0}$, define the **coefficient deficit**
 
 $$
-\Delta_t=t-\kappa O_t.
+\Delta_t(n)=t-\kappa O_t(n).
 $$
 
-The multiplicative coefficient is $2^{-\Delta_t}$. A positive
-deficit $\Delta_t$ means multiplicative contraction. It does not
-alone bound the normalized offset, which depends on the order
-of the odd positions.
+The multiplicative coefficient of the actual length-$t$ affine word
+is $2^{-\Delta_t(n)}$. A positive deficit $\Delta_t(n)$ means
+multiplicative contraction. It does not alone bound the normalized
+offset, which depends on the order of the odd positions.
 
-The exact product identity along an actual positive trajectory is
+For every $n\in\mathbb Z_{>0}$ and $t\in\mathbb Z_{\ge0}$, the exact
+product identity along the first $t$ shortcut steps is
 
 $$
 \log_2\frac{T^t(n)}n
 =
-\kappa O_t-t+
+\kappa O_t(n)-t+
 \sum_{\substack{0\le j<t\\T^j(n)\text{ odd}}}
 \log_2\left(1+\frac1{3T^j(n)}\right).
 $$
@@ -262,13 +319,14 @@ criteria later in the guide use this observation.
 
 ## Mergers and the original target
 
-Two sources $x,y$ **merge** if
+For positive integers $x,y\in\mathbb Z_{>0}$, say that $x$ and $y$
+**merge** if there exist $u,v\in\mathbb Z_{\ge0}$ such that
 
 $$
-T^u(x)=T^v(y)
+T^u(x)=T^v(y).
 $$
 
-for some nonnegative integers $u,v$. They then have the same
+They then have the same
 eventual behavior. The relation is symmetric and transitive:
 after a shared state the future is deterministic, and two meetings
 through a third trajectory can be aligned at its later meeting
@@ -322,18 +380,24 @@ written in the chronological order in which they are applied
 backward from the meeting point. Reversing that order gives
 the corresponding forward word.
 
-An inverse word $J$ of total length $d$ with $k$ odd inversions
-has the form
+Fix an integer $d\ge0$ and a word
+$J=(J_0,\ldots,J_{d-1})\in\{E,O\}^d$, listed in the order in which the
+inverse operations are applied from the meeting point. Let $k(J)$ be
+the number of letters equal to $O$, and define
+$J(z)=J_{d-1}\circ\cdots\circ J_0(z)$, with the identity map for
+$d=0$. Then there is a unique integer $C_J\ge0$ such that
 
 $$
-J(z)=\frac{2^d z-C_J}{3^k},\qquad C_J\ge0.
+J(z)=\frac{2^d z-C_J}{3^{k(J)}}.
 $$
 
-Appending $E$ doubles $C_J$. Appending $O$ changes it to
-$2C_J+3^k$ and increases $k$ by one.
+Appending $E$ doubles $C_J$. Appending $O$ when the current word has
+$k$ odd inversions changes the intercept to $2C_J+3^k$ and increases
+the odd-inversion count to $k+1$.
 
 **Theorem F5 (elementary; terminal inverse integrality).**
-For a positive integer input $z$, if $J(z)$ is an integer,
+Let $J$ be a finite inverse word as above and let
+$z\in\mathbb Z_{>0}$. If $J(z)$ is an integer,
 every intermediate inverse state is an integer, every inverse
 guard holds, and $J(z)$ is a positive actual ancestor of $z$.
 

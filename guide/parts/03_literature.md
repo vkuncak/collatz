@@ -1,4 +1,4 @@
-# Literature: what each technique actually supplies
+# Literature: what each technique supplies
 
 ## How to use this survey
 

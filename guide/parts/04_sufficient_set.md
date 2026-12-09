@@ -152,11 +152,11 @@ The same conclusions hold for any positive merging source $z$ coprime to $3$.
 
 **Proof.** All iterates of $x$ remain coprime to $3$. If $\pi(z)<x$, minimality makes $\pi(z)$ converge, so its merger with $x$ makes $x$ converge. Combine $\pi(z)\ge x$ with Theorem S4. Applied to $x$, the explicit formula for $\pi(x)$ excludes $v_2(x)\ge18$. $\square$
 
-These are valid guards for a search restricted to hypothetical least counterexamples. They are not monotonicity of $\pi$ along arbitrary trajectories. A useful consequence retains the affine additive correction. Write $n_j=T^j(x)$, let $O_t$ count odd inputs before time $t$, and put $\kappa=\log_2 3$. The exact product identity and $n_j\ge x/2^{17}$ give
+These are valid guards for a search restricted to hypothetical least counterexamples. They are not monotonicity of $\pi$ along arbitrary trajectories. A useful consequence retains the affine additive correction. For a fixed hypothetical least counterexample $x\in S$, define $n_j=T^j(x)$ for $j\ge0$, use $O_t(x)$ from Chapter 2 for the number of odd inputs before shortcut time $t$, and put $\kappa=\log_2 3$. The exact product identity and $n_j\ge x/2^{17}$ give
 
 $$
 \log_2(n_t/x)
-=\kappa O_t-t+
+=\kappa O_t(x)-t+
 \sum_{\substack{j<t\\n_j\text{ odd}}}
 \log_2\left(1+\frac1{3n_j}\right)
 \le\kappa O_t-t+\frac{2^{17}t}{3x\ln2}.
@@ -165,20 +165,20 @@ $$
 Hence the inequality
 
 $$
-t-\kappa O_t>17+\frac{2^{17}t}{3x\ln2}
+t-\kappa O_t(x)>17+\frac{2^{17}t}{3x\ln2}
 $$
 
 would contradict Theorem S5 by forcing $n_t<x/2^{17}$. What is missing is a theorem forcing such drift on every surviving source. The bounded residue correction in $\pi$ does not itself create that drift.
 
 ## 4.3. Exact arithmetic for complete fixed-word certificates
 
-**Theorem S6 (proved; inverse endpoint integrality supplies every guard).** Let an inverse word of length $d$ contain $k$ occurrences of $O$. It has the form
+**Theorem S6 (proved; inverse endpoint integrality supplies every guard).** Let $d\ge0$ and let $J\in\{E,O\}^d$ be an inverse word containing exactly $k$ occurrences of $O$. Let $C_J\ge0$ be its affine intercept, so
 
 $$
-J(z)=\frac{2^d z-C}{3^k},\qquad C\ge0.
+J(z)=\frac{2^d z-C_J}{3^k}.
 $$
 
-For positive integer $z$, its final value is integral if and only if every intermediate value is integral. In that case all states are positive and the reversed forward word is actual.
+For every positive integer $z$, the terminal value $J(z)$ is integral if and only if every intermediate value in the prescribed inverse word is integral. In that case all intermediate states are positive and the reversed forward word is actual.
 
 **Proof.** Appending $E$ doubles $C$; appending $O$ at current odd count $k$ replaces it by $2C+3^k$. At a first failed odd inversion the reduced denominator contains $3$. Thereafter a nonintegral value $u/3^j$, with $3\nmid u$, becomes either $2u/3^j$ or $(2u-3^j)/3^{j+1}$. Neither operation cancels the denominator. Thus terminal integrality prevents every earlier failure. An integral $O$ applied to a positive integer has input at least $2$, positive odd output, and reverses an odd shortcut step; $E$ creates an even positive predecessor. $\square$
 
@@ -574,7 +574,7 @@ $$
 
 The source progression has step $3^{N+r}$ and the target step is $27\,2^{D_N+r}$. It is nonempty and infinite. The choice $r_*=4+23(N-3)$ always works as a sufficient budget and yields selected certificates of length at most $6+36(N-3)$, with $4+24(N-3)$ odd inversions. These bounds concern the selected class; they are not bounds for a certificate at every source.
 
-For a specified $s$, put $H=U_N+2^{D_N}s$, $b=v_3(H)$, $w=H/3^b$. The exact eligible-family test is
+For a fixed depth $N\ge3$ and a specified integer parameter $s\ge0$, define $H=U_N+2^{D_N}s$, $b=v_3(H)$, and $w=H/3^b$. The exact eligible-family test is
 
 $$
 b+2\ge r_0(N),\qquad2^{b+2}w\equiv7\pmod9.

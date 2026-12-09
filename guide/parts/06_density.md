@@ -73,13 +73,15 @@ Sources: [Terras, 1976](https://doi.org/10.4064/aa-30-3-241-252), [Everett, 1977
 
 ## 6.3. A long initial ascent changes the sample law
 
-Define
+For integers $b\ge1$ and $h$ with $0\le h\le b$, define the finite
+long-ascent sample
 
 $$
-\mathcal A_{b,h}=\{n\in[2^b,2^{b+1}):n\equiv-1\pmod{2^h}\},\qquad 0\le h\le b.
+\mathcal A_{b,h}=\{n\in\mathbb Z_{>0}:2^b\le n<2^{b+1},\ n\equiv-1\pmod{2^h}\}.
 $$
 
-Put $N=2^{b-h}$. Its members are exactly
+For these fixed $b,h$, put $N=2^{b-h}$. The members of
+$\mathcal A_{b,h}$ are exactly
 
 $$
 n_a=2^h a-1,\qquad N<a\le2N.
@@ -125,15 +127,24 @@ The next benchmark is $h=\lfloor b/3\rfloor$ and descent by $2b$. It deliberatel
 
 ## 6.4. Ordered offsets and exact source conditioning
 
-For an odd source $y_0$, write its actual odd-to-odd iteration as
+Fix a positive odd integer $y_0$. For every $j\ge1$, define its
+actual odd-to-odd iteration recursively by
 
 $$
 a_j=v_2(3y_{j-1}+1),\qquad
-y_j=\frac{3y_{j-1}+1}{2^{a_j}},\qquad
-K_j=\sum_{i=1}^j a_i.
+y_j=\frac{3y_{j-1}+1}{2^{a_j}},
 $$
 
-For any formal positive valuation word, actual or otherwise, define
+and define cumulative valuation totals by $K_0=0$ and
+
+$$
+K_j=\sum_{i=1}^j a_i\qquad(j\ge1).
+$$
+
+More generally, let $m\ge1$ and let $(a_1,\ldots,a_m)$ be any word of
+positive integers, whether or not it is the actual valuation word of a
+source. Define $K_0=0$ and $K_j=\sum_{i=1}^j a_i$ for $1\le j\le m$,
+and then define
 
 $$
 B_m=\sum_{j=1}^m3^{m-j}2^{K_{j-1}},\qquad F_m=2^{-K_m}B_m.

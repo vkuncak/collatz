@@ -10,13 +10,20 @@ Date: **9 December 2026**.
 - The remote branch head was verified to equal that initial commit before the PR was opened.
 - The base contains merged PR 45 and its complete assessment head c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5.
 
-The following publication-record commit is metadata on this same branch.
-No historical branch reference or published commit was rewritten, and no PR was merged by this checkpoint.
+The following publication-record commit was metadata on that branch. PR #46 was subsequently merged into `main`.
+No historical branch reference or published commit was rewritten by the original checkpoint.
+
+## Post-merge editorial revision package
+
+This guide-only archive was revised on **9 December 2026** after PR #46 was merged. The revision is editorial and not a new mathematical checkpoint. It tightens notation and variable binding throughout the guide, adds Pandoc explicitly to the build prerequisites, moves narrative commit provenance to Pandoc footnotes where appropriate, and removes unnecessary uses of the flagged adverb. Technically meaningful uses of the adjective “actual” are retained when they distinguish genuine orbit data from formal candidates.
+
+Because this package contains only the `guide/` subtree, the full-repository baseline/catalogue validator was not rerun here. After copying this directory into the repository, run `python guide/build.py` and `python guide/validate.py` from the repository root to regenerate and verify the full baseline-dependent catalogues.
 
 ## Bound reading artifacts
 
-- Complete Markdown SHA-256: 527bda03b42053b3c141250512642dce94f4df10f942552e094e42c85634f307.
-- Final 139-page PDF SHA-256: 8060c60b3b6053f9e0a2cd8053a58d10bdab41baec971feae822c6ece848932c.
+- Revised complete Markdown SHA-256: `032abdafda9b35a78f353fd413debff7975bd42a25d1b0cba0136558c883d3c4`.
+- Revised 140-page PDF SHA-256: `ee21f5ca294bcf3318d3272806bb33df80d1a88c5447287f031cb528fd57f6d3`.
+- Original PR #46 Markdown/PDF hashes remain available in Git history.
 - Scope: the new guide and complete catalogues, plus five active navigation updates.
 - Verification: [VERIFICATION.md](VERIFICATION.md), [guide_validation.json](guide_validation.json), [build_summary.json](build_summary.json), and [visual_review.json](visual_review.json).
 

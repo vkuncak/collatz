@@ -380,7 +380,7 @@ No suffix is fixed in this band. Guarding through $q$ alone does not assert any 
 
 This band constrains possible survivors. The purpose is to show that an actual orbit **cannot continue surviving** in the case. It is not a region designed to prevent descent. The complete specification is [growing-switch exclusion](../research_report/sections/growing_switch_exclusion.tex), label *grow:contract*.
 
-## 5.6. Growing and interrupted families: what is actually excluded
+## 5.6. Growing and interrupted families: what is excluded
 
 The ordered endpoint numerator is increasing in each free cumulative sum $S_i$. This allows simultaneous coordinatewise optimization. The important advance was to optimize entire growing families and every remaining completion, instead of checking one proposed word.
 

@@ -68,14 +68,16 @@ then develops the current sufficient-set program and the older
 arithmetic program. It finishes with density and symbolic methods,
 a complete repository map, and a concrete resumption protocol.
 
-The comparison baseline is consolidated main at commit
-[59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2](https://github.com/vkuncak/collatz/commit/59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2),
-after PRs 42 through 45 were merged. The compiled predecessor is the
+The comparison baseline is consolidated main after PRs 42 through 45
+were merged.[^comparison-baseline] The compiled predecessor is the
 484-page report at
 [research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf).
 Its source snapshot is separately pinned in its manifest. Its later
 supplements are integrated here as mathematical content; its original
 PDF and frozen records are preserved.
+
+[^comparison-baseline]: Exact comparison commit:
+    [59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2](https://github.com/vkuncak/collatz/commit/59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2).
 
 “Complete” has two meanings in this guide. The tutorial gives a
 coherent account of every project strand and the principal theorems
@@ -104,7 +106,7 @@ A published theorem of Monks and coauthors proves that every divergent
 positive orbit and every nontrivial positive cycle visits this set.
 Thus it suffices to prove convergence within $S$. Each induction
 step must reach a solved input or merge with a smaller input whose
-convergence is actually available in the chosen induction. A smaller
+convergence is available in the chosen induction. A smaller
 integer outside $S$ does not automatically have that property.
 Chapter 4 states the exact bridge and certificate contract.
 
@@ -115,15 +117,26 @@ leaving infinitely many inputs unsolved.
 
 ### Actual-source arithmetic and coefficient crossing
 
-A finite parity word acts by an affine map
+Let $t\in\mathbb Z_{\ge0}$ and let
+$W=(w_0,\ldots,w_{t-1})\in\{0,1\}^t$ be a binary parity word
+(with the empty tuple when $t=0$). Define its odd count by
 
 $$
-T^t(n)=\frac{3^s n+B}{2^t}.
+s(W)=\sum_{j=0}^{t-1}w_j.
 $$
 
-The coefficient $3^s/2^t$ decreases when enough even steps occur.
-The nonnegative offset $B/2^t$ must also be controlled before
-coefficient contraction becomes actual descent.
+The branch composition associated with $W$ is an affine map
+
+$$
+T_W(z)=\frac{3^{s(W)}z+B_W}{2^t}
+$$
+
+for a uniquely determined integer $B_W\ge0$. If $W$ is the parity
+word followed by a positive integer $n$ through the first $t$ shortcut
+steps, then $T^t(n)=T_W(n)$. The coefficient $3^{s(W)}/2^t$ decreases
+when enough even steps occur. The nonnegative offset $B_W/2^t$ must
+also be controlled before coefficient contraction implies descent of
+the integer itself. Chapter 2 defines $T_W$ and proves this formula.
 
 The older Mersenne program fixes particular enormous integers and
 tries to prove that their **actual** parity words acquire enough

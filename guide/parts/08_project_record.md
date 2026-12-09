@@ -4,7 +4,12 @@
 
 This chapter connects the tutorial to the older research files. It explains what each program contributed, why later programs changed direction, and which qualifications must travel with a result when it is reused. The uniform historical statements below are **inherited theorems proved in their cited sources**. The experimental results are inherited recorded checks. Preparing this guide does not rerun those experiments or independently recheck every inherited proof.
 
-The consolidated baseline is main at [59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2](https://github.com/vkuncak/collatz/commit/59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2), after PRs 42–45. The [484-page report](../research_report/collatz_ordinal_report.pdf) remains the PR 42 edition. Its [source manifest](../research_report/source_manifest.json) freezes 1,107 sources at commit `5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146`. A file being present on current main therefore does not imply that its results appear in that PDF. The [report description and validation scope](../research_report/README.md) preserve that distinction.
+The consolidated baseline is main after PRs 42–45.[^project-baseline] The [484-page report](../research_report/collatz_ordinal_report.pdf) remains the PR 42 edition. Its [source manifest](../research_report/source_manifest.json) freezes 1,107 sources at a separately pinned report snapshot.[^report-baseline] A file being present on current main therefore does not imply that its results appear in that PDF. The [report description and validation scope](../research_report/README.md) preserve that distinction.
+
+[^project-baseline]: Consolidated guide baseline:
+    [59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2](https://github.com/vkuncak/collatz/commit/59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2).
+
+[^report-baseline]: Frozen report source commit: `5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146`.
 
 The PDF already includes the sufficient-set induction bridge, genuine two-arm merger examples, residual inverse families, refinements of all 63 exits from the repeated expanding block, and the endpoint, source-charge, lattice, density, and symbolic work. The later recursive constructor and exact coverage analysis, six annulus calibrations, fixed-word-pair compiler, and comparative assessment have separate records. Section 8.8 locates those additions.
 
@@ -34,7 +39,7 @@ The [switching families](../collatz_ordinal/switching_families/RESULTS.md) pull 
 
 The [adaptive families](../collatz_ordinal/adaptive_families/RESULTS.md) give arbitrary finite lists of expanding phases and exact minimum tiers on named classes. The [sharpened result](../collatz_ordinal/sharpened_families/RESULTS.md) lowers an earlier terminal-phase requirement from $h\ge59$ to $h\ge3$, sharp for that exact-tier statement. These are substantive infinite-family results. A minimum-tier theorem concerns the frozen hierarchy being studied, not an intrinsic lower bound on every possible Collatz proof.
 
-## 8.3. What the grammar bounds actually bound
+## 8.3. What the grammar bounds bound
 
 The grammar program turns a restricted family of parity words into a complete finite recognizer for that family. Write
 

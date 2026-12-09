@@ -6,7 +6,11 @@ The project has rigorous local reductions, explicit infinite families, source-de
 
 The current global objective is unchanged: prove Collatz. The most direct route in this repository is now the induction on $S$ in Theorem S2. The older Mersenne and endpoint work remains valuable where it can deliver descent below the original source or a usable merger. The long-ascent sample is a secondary test of whether a statistical argument controls the actual integers that motivated it. This priority follows the user's steering and the [9 December assessment](../research_directions/strategy-assessment-2026-12-09/README.md); it is a research judgment, not a theorem that one route must succeed.
 
-The guide is built from main at commit 59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2, after PR 45 was merged. Its predecessor research head c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5 is an ancestor of that main. The guide's own publication is recorded in [PUBLICATION.md](PUBLICATION.md). Subsequent researchers should read the live [CONTINUATION.md](../CONTINUATION.md) before treating this dated snapshot as the current state.
+The guide is built from main after PR 45 was merged.[^resume-baseline] Its predecessor research head is an ancestor of that main.[^resume-predecessor] The guide's own publication is recorded in [PUBLICATION.md](PUBLICATION.md). Subsequent researchers should read the live [CONTINUATION.md](../CONTINUATION.md) before treating this dated snapshot as the current state.
+
+[^resume-baseline]: Guide baseline commit: `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`.
+
+[^resume-predecessor]: Predecessor research head: `c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5`.
 
 ## Priority 1: a source-preserving merger that survives unbounded expansion
 
@@ -91,7 +95,7 @@ A theorem or experiment should leave enough information that another researcher 
 - The exact affine or inverse data, and all guards required to identify them with actual iterates.
 - The conclusion and its proof status: full ordinary proof, conditional implication with named open premise, bounded experiment, or reconstruction of an earlier claim.
 - The residual class or unresolved alternative. If a parameter grows, explain whether the covered fraction, depth or cost changes with it.
-- Source files, cited theorem labels, commands actually run, and the limits of those checks.
+- Source files, cited theorem labels, commands run, and the limits of those checks.
 
 For a conditional theorem, write the open premise inside the theorem. For a bounded nonfinding, write the explored clocks, lengths, budgets, parameter ranges and pruning rules in the same record as the outcome. For a uniform certificate family, prove both certificate validity and the source-class coverage. For a proposed contradiction, identify the exact theorem it contradicts and ensure that all of that theorem's hypotheses refer to the same actual source.
 
@@ -123,7 +127,14 @@ From the repository root, the guide's documented build is:
     python guide/build.py
     python guide/validate.py
 
-The build needs Python, Pandoc and a working LaTeX installation with the packages listed in the header file. It regenerates the source and bibliography catalogues from the pinned Git objects, assembles Markdown, and typesets the PDF. The validator checks the guide's links and inventories and verifies that inherited research files were preserved. It is a documentation check, not a new mathematical proof checker.
+The build prerequisites are:
+
+- Python 3;
+- **Pandoc** (required for Markdown assembly and bibliography conversion; the reviewed build used Pandoc 3.1.11.1);
+- PyMuPDF for `guide/validate.py`; and
+- either Tectonic or a complete LaTeX installation with `latexmk` and the packages listed in [header.tex](header.tex).
+
+A Git checkout containing the pinned baseline is also required because the catalogue builder reads the pinned Git objects. The build regenerates the source and bibliography catalogues, assembles Markdown, and typesets the PDF. The validator checks the guide's links and inventories and verifies that inherited research files were preserved. It is a documentation check, not a new mathematical proof checker.
 
 To inspect only the deterministic catalogues without writing them:
 

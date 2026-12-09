@@ -84,6 +84,43 @@
         116,
         139
       ]
+    },
+    {
+      "stage": "Post-merge editorial precision revision",
+      "pdf_pages": 140,
+      "pdf_sha256": "ee21f5ca294bcf3318d3272806bb33df80d1a88c5447287f031cb528fd57f6d3",
+      "rendering": "pdftoppm at 120 dpi",
+      "viewed_pages": [
+        4,
+        5,
+        8,
+        9,
+        10,
+        83,
+        91,
+        94,
+        95,
+        140
+      ],
+      "images": {
+        "page-004.png": "665cb0c3942f4d842192b6a40fe9b0a45b33257a5ae7be74de5d8249568e2d58",
+        "page-005.png": "870d38dc1f82f973d6c2911e87e43e62bdb3cb54e7e1f4dc94fa45f0ce3b74c5",
+        "page-008.png": "1af1ea658cd9c48963c3a4789adbdd27e1b9fe8b45da3c10cc259c45bf77b450",
+        "page-009.png": "485e270d6ba3b4be5fb36c6c89eb986296d0044ddf2a231d51e3bafdef49c042",
+        "page-010.png": "6f05f725aa4439bc7a1bff804030a282e2fe2a9c1a15aabbf9979b73718b0eaf",
+        "page-083.png": "cddca2deccd44d89ade203db4d608980ee17418bc622e667d51fbb4ecc46d896",
+        "page-091.png": "c5d588ebe436ea5dc7e471fb0b13405cc42b2b35f5e37696c911c6b5bed37931",
+        "page-094.png": "187481abf6a3eab7621f24485fb2abb07cabbf929a6c2659c0f044b1f971d880",
+        "page-095.png": "f1476843664027267c1b7729abb7c76c26832800bb9513954d3e6eda46e71644",
+        "page-140.png": "0f5d079422031962dd8f25ace065b59d0259adda2311a1153ae2b40e2e06d5a7"
+      },
+      "findings": [
+        "Rewritten parity-word and accelerated-orbit definitions render legibly with their variables explicitly introduced.",
+        "Delta_t(n) notation and composition conventions render correctly.",
+        "Narrative commit hashes render as unobtrusive footnotes on the reviewed provenance pages.",
+        "The build/reproduction page lists Pandoc explicitly as a prerequisite.",
+        "No clipping, overlap, missing glyphs or broken mathematics observed on the ten reviewed pages."
+      ]
     }
   ],
   "scope": "Internal rendered-page samples, not a visual review of every page."

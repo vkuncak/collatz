@@ -50,7 +50,9 @@ lang: en
 
 **Research status:** Collatz remains unproved. This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**Source snapshot:** main at 59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2. The companion source and result catalogues preserve exact provenance. The new guide does not replace or revise the frozen 484-page report.
+**Source snapshot:** consolidated main after PR 45.[^guide-source-snapshot] The companion source and result catalogues preserve exact provenance. The new guide does not replace or revise the frozen 484-page report.
+
+[^guide-source-snapshot]: Exact source commit: `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`.
 
 ## Reading map
 

@@ -6,7 +6,7 @@ Throughout this chapter $T$ is the shortcut map. Its extension to rationals with
 
 ## 7.1. Finite words and infinite positive-integer trajectories
 
-Every finite binary word $w$ of length $k$ has exactly one source residue modulo $2^k$. Let $r_k\in\{0,\ldots,2^k-1\}$ denote this residue for the first $k$ letters of an infinite word. Compatibility gives
+Let $w=(w_0,w_1,\ldots)$ be an infinite binary word. For every integer $k\ge1$, its prefix $(w_0,\ldots,w_{k-1})$ has exactly one source residue modulo $2^k$; denote the least nonnegative representative by $r_k\in\{0,\ldots,2^k-1\}$. Compatibility gives
 
 $$
 r_{k+1}=r_k\quad\hbox{or}\quad r_k+2^k.
@@ -55,7 +55,7 @@ $$
 
 Here $\mathbb Z$ means ordinary integers. Membership in $\mathbb Z_2$ is automatic and gives no conclusion.
 
-To check (7.1), the orbit of $1$ has code $-1/3$. A finite prefix followed by that orbit gives $Q(n)=P-2^t/3$, with denominator exactly three. Conversely, shifting a code $a/3$ updates its integer numerator to $a/2$ if even and $(a-3)/2$ if odd. Every numerator eventually enters $\{-3,-2,-1,0\}$, whose inverse-conjugacy images are $\{-1,2,1,0\}$. A positive integer orbit cannot enter $-1$ or $0$, so it reaches $1$. This proof also makes the denominator condition effective once an ordinary rational code has actually been supplied; it does not calculate that code for an arbitrary starting integer.
+To check (7.1), the orbit of $1$ has code $-1/3$. A finite prefix followed by that orbit gives $Q(n)=P-2^t/3$, with denominator exactly three. Conversely, shifting a code $a/3$ updates its integer numerator to $a/2$ if even and $(a-3)/2$ if odd. Every numerator eventually enters $\{-3,-2,-1,0\}$, whose inverse-conjugacy images are $\{-1,2,1,0\}$. A positive integer orbit cannot enter $-1$ or $0$, so it reaches $1$. This proof also makes the denominator condition effective once an ordinary rational code has been supplied; it does not calculate that code for an arbitrary starting integer.
 
 ### A factor-complexity interface
 
@@ -124,10 +124,10 @@ This proves only denominator clearing. It leaves the ensuing integer orbit. Exte
 
 ### Finite tree approximants
 
-For a positive integer $N$, let $P_k$ encode its first $k$ actual parity bits and set
+Fix a positive integer $N$. For each integer $k\ge1$, let $P_k(N)$ denote the integer encoded by the first $k$ actual parity bits of $N$, using the parity-coding convention of this section, and define
 
 $$
-b_k(N)=\min\{b>0:3\nmid b,\ b\equiv-3P_k\pmod{2^k}\},\qquad
+b_k(N)=\min\{b\in\mathbb Z_{>0}:3\nmid b,\ b\equiv-3P_k(N)\pmod{2^k}\},\qquad
 g_k(N)=G(b_k(N)).
 $$
 

@@ -7,23 +7,22 @@ and finite experiments keep their separate scopes.
 
 ## Consolidated working state
 
-The active integration branch is
-**`integration/consolidated-research-2026-12-08`**, published as
-[PR #44](https://github.com/vkuncak/collatz/pull/44) to main.
-It combines fetched main at
-`48d96a493c08018ba1cd3fdc7e0f92150a0c2901` with the complete latest
-annulus continuation at `5ae2173839d11f38928b01261a225ab634b884cd`.
+[PR #44](https://github.com/vkuncak/collatz/pull/44) is merged. Consolidated
+main is verified at `4bab7cae93b9d7c131695c373714846a388629e5`, including
+the original research head `95abeae77084b9ba9130c5ee426ea4e5318d18b1`.
+PRs #42 and #43 and all previously unmerged research are represented
+there. The six older live branches were audited; their work is merged,
+patch-equivalent, or preserved exactly in the archive.
 
-[PR #42](https://github.com/vkuncak/collatz/pull/42) and
-[PR #43](https://github.com/vkuncak/collatz/pull/43) are already merged
-into main. All six older live branches were audited; their work is
-already merged, patch-equivalent, or preserved exactly in the archive.
-The [branch map](research_directions/BRANCHES.md) identifies every branch's
-disposition. Historical references remain available.
+The current [strategy assessment](research_directions/strategy-assessment-2026-12-09/README.md)
+compares the report with subsequent work and records the most promising
+directions, precise next criteria, and bounded nonfindings. It is on
+`research/strategy-assessment-2026-12-09`, based directly on consolidated
+main, with one checkpoint PR. The [branch map](research_directions/BRANCHES.md)
+records the active branch and retained historical references.
 
-Continue from [CONTINUATION.md](CONTINUATION.md). This consolidation
-supersedes the automatic creation of another stacked research branch.
-After the integration PR is merged, main is the canonical resume point.
+Continue from [CONTINUATION.md](CONTINUATION.md). Main remains the
+canonical resume point after each checkpoint is merged.
 
 ## Current proof direction
 
@@ -43,6 +42,7 @@ pure smaller-ancestor descent cannot cover infinite S.
 
 | Read | Established content and scope |
 |---|---|
+| [Current comparative assessment](research_directions/strategy-assessment-2026-12-09/README.md) | Ranked proof directions, exact report/supplement boundary, source-preserving merger criteria, and the relative parity-tail target. |
 | [Report and reading guide](research_report/README.md) | Verified 484-page PDF, its frozen sources, and links to the later components. |
 | [Sufficient-set merger program](research_directions/sufficient-set-mergers-2026-12-08/README.md) | Exact induction bridge, an unbounded one-sixth family, additional merger classes, and explicit remaining inputs. |
 | [Residual reductions](research_directions/sufficient-set-residuals-2026-12-08/README.md) | Uniform inverse and forward-return refinements, scoped length barriers, and a common remainder. |
@@ -75,6 +75,7 @@ finite checks do not establish universal coverage.
 Use Python 3.10 or newer. From the repository root:
 
 ```sh
+python research_directions/strategy-assessment-2026-12-09/bounded_center_probe.py
 python tools/check_consolidation.py
 python research_report/check_sources.py
 python research_directions/recursive-sufficient-set-2026-12-08/validate.py

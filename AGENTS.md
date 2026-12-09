@@ -26,7 +26,22 @@ number of expanding returns grows. Keep long-initial-ascent samples as a
 secondary actual-integer test. Any density theorem used on those samples
 must give a relative estimate on the specified progression.
 
-The subsequent request is to generalize the sequence-existence techniques
+The 9 December comparison of the report and later work is recorded in
+[the strategy assessment](research_directions/strategy-assessment-2026-12-09/README.md).
+Seek a uniform source-preserving forward/two-arm reduction or a complete
+well-founded resolver. Fixed-budget ancestor languages are supporting
+tools, not the proof objective. Retain the full annulus anchor 20,
+early as well as post-exit meeting clocks, the original size target,
+and the canonical least-counterexample guard. The bounded early-clock
+pilot found no uniform contracting word through length 30 at clocks
+c=1,...,5; it excludes only that recorded finite search.
+
+The secondary long-ascent objective now has an explicit sample-specific
+parity-tail criterion. The inherited all-time ambient-density transfer
+has incompatible exponents, so extracting better constants from that
+same statement cannot prove the proposed deadline.
+
+The preceding request was to generalize the sequence-existence techniques
 and check relevant primary literature. Use the
 [sequence-existence supplement](research_directions/sequence-existence-literature-2026-12-08/README.md)
 for the exact fixed-word-pair compiler, normalized repeated-block states,
@@ -44,17 +59,17 @@ unbounded parameter set; the existing endpoint deadline is not mandatory.
 
 ## Consolidated checkpoint workflow
 
-The user's latest instruction on 8 December 2026 is to **consolidate the
-work across GitHub branches**. The active integration point is
-`integration/consolidated-research-2026-12-08`, based on current main.
-It includes the remaining annulus-forward continuation. PRs #42 and #43
-are already merged into main. Their former stack is complete.
+The branch consolidation is complete. PRs #42, #43 and #44 are merged.
+The verified consolidated main baseline is
+`4bab7cae93b9d7c131695c373714846a388629e5`. Main is the canonical home
+of merged work. The current assessment is on
+`research/strategy-assessment-2026-12-09`, based directly on that main
+head, with one PR to main.
 
-Keep this consolidation on one active branch and one PR to main. Do
-not automatically create another stacked research branch under the
-superseded workflow. Once the consolidation is merged, fetch main,
-verify the published head's ancestry, and resume from that consolidated
-baseline. Main is the canonical home of merged work.
+Keep one active research branch and one PR to main. Do not automatically
+create another stacked research branch under the superseded workflow.
+Once a checkpoint is merged, fetch main, verify the published head's
+ancestry, and resume from that consolidated baseline.
 
 Record the active branch's exact base, imported heads, ownership and
 publication in CONTINUATION.md and the branch registry. Parallel
@@ -66,7 +81,7 @@ corresponding authorization. Old branch names in frozen component notes
 describe their original checkpoints and are not new work assignments.
 
 The [branch registry](research_directions/BRANCHES.md) records the single
-active integration branch and the verified disposition of every live
+active research branch and the verified disposition of every live
 branch inspected during consolidation. Update it when that status changes.
 
 Preserve checkpoint commits, push coherent work before accumulating a

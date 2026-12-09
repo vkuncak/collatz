@@ -1,28 +1,26 @@
 # Consolidated branch map
 
-Updated: **8 December 2026**, following the user's request to consolidate
-work across GitHub branches.
+Updated: **9 December 2026**, after PR #44 was merged and the report
+and post-report work were assessed together.
 
-## One active integration point
+## One active research point
 
 | Branch | Exact base or imported head | Current role |
 |---|---|---|
-| `main` | Audited at `48d96a493c08018ba1cd3fdc7e0f92150a0c2901` | Canonical merged research; includes PRs #42 and #43. |
-| `integration/consolidated-research-2026-12-08` | Starts at that main head; merge `0c3ee04fe796841eb12fa1d7d6a7627ba2095079` imports `5ae2173839d11f38928b01261a225ab634b884cd` | **The active branch and one PR to main.** All currently identified research is represented here. |
-| `research/annulus-forward-mergers-2026-12-08` | `5ae2173839d11f38928b01261a225ab634b884cd` | Preserved source checkpoint; imported intact into the integration branch. Continue on the integration branch. |
+| `main` | `4bab7cae93b9d7c131695c373714846a388629e5` | Canonical merged research; includes PRs #42, #43 and #44. |
+| `research/strategy-assessment-2026-12-09` | Based directly on that main head | **The active assessment branch, with one PR to main.** New notes and bounded controls are additive. |
+| `integration/consolidated-research-2026-12-08` | Published research head `95abeae77084b9ba9130c5ee426ea4e5318d18b1` | Merged through [PR #44](https://github.com/vkuncak/collatz/pull/44); no longer an active assignment. |
+| `research/annulus-forward-mergers-2026-12-08` | `5ae2173839d11f38928b01261a225ab634b884cd` | Preserved original source checkpoint; now contained in main. |
 
-The previous stack is complete: [PR #43](https://github.com/vkuncak/collatz/pull/43)
-was merged into the #42 branch, and [PR #42](https://github.com/vkuncak/collatz/pull/42)
-was then merged into main. The original published heads `36ef132` and
-`77fb8e8` are verified ancestors of main. Their deleted remote branches
-may still appear as stale local tracking references; those are not live
-work assignments.
+PR #44 was merged on 9 December 2026 at 05:59:35 UTC (06:59:35 CET).
+Its published head is an ancestor of main, and the main merge tree
+matches that research tree. PRs #42 and #43 were already merged.
+No older branch has an outstanding identified research import.
 
-Keep this consolidation on one active branch. The work is published in [PR #44](https://github.com/vkuncak/collatz/pull/44)
-to main, initially at `4049b4e970a6a492b73863a1bfcc632018cf68db`.
-Do not create another stack merely because an archived instruction says to do so. After its
-PR is merged, fetch main and verify the integration head's ancestry
-before resuming from the consolidated baseline.
+Keep one active branch and one PR to main. Do not recreate the previous
+stack merely because archived instructions name it. After a checkpoint
+is merged, fetch main, verify the published head's ancestry, and resume
+from the consolidated baseline.
 
 ## Disposition of the six older live branches
 
@@ -45,16 +43,17 @@ and [four-file import manifest](../historical/branch-plans-2026-12-08/IMPORT_MAN
 
 The lead owns Git, PR publication, shared guidance, the report and
 integration checks. Parallel mathematical work uses distinct directories
-on the active integration branch. The current source task and proof
+on the active research branch. The current source task and proof
 status are in [CONTINUATION.md](../CONTINUATION.md).
 
-All existing mathematical components remain frozen at their recorded
-snapshots. The 484-page PDF remains the verified #42 report edition;
+All inherited mathematical components remain frozen at their recorded
+snapshots. The current assessment is in its own additive directory.
+The 484-page PDF remains the verified #42 report edition;
 the later recursive proofs and forward calibration are in the same
 repository and linked from its reading guide. Branch integration itself
 preserves the earlier mathematical content and makes no report-build claim.
 The subsequent [sequence-existence supplement](sequence-existence-literature-2026-12-08/README.md)
-is additive work on this same branch: it generalizes fixed-word certificates
+is already merged into main: it generalizes fixed-word certificates
 and records a fresh primary-source search, without asserting universal coverage.
 
 No remote historical branch was deleted, and no published commit was

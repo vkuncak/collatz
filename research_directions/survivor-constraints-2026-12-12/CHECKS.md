@@ -71,3 +71,16 @@ weaker 0.009 and 0.024 bounds appear in the theorem.
 In development an incorrect auxiliary test for an upper approximation
 to log base 2 of 3 failed. The stated proof and passing check use
 3^5 < 2^8. No rounding of logarithms enters the certificate.
+
+## Aligned Mersenne ascents
+
+Run `python3 -B check_gaps.py` for [Theorems 4 and 5](GAPS.md).
+The output reproduces the 59-step and 173-step signed offsets and the
+two-column first-equality table. The symbolic tree and a direct replay
+on two positive lifts of all 262,144 residues agree on time and gap.
+There are 91,890 certified classes and 170,254 classes left by the
+depth-18 test. The progression with index 1 modulo 2^114 is separate.
+All nine ternary lifts needed for the gap-7 transfer pass, including
+the coefficient and size checks. Modular powering uses the fact that
+2^n is a period of powers of 3 modulo 2^n. The valuation argument in
+the proof supplies the quantifier over unbounded indices.

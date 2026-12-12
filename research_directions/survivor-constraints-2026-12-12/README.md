@@ -6,6 +6,12 @@ One researcher owns this branch and the shared guidance. No other heads are impo
 
 ## Main results
 
+* [Theorems 4 and 5](GAPS.md) give a constructive reduction. After
+  an arbitrarily long ascent the two comparison orbits are exactly
+  $Z+2$ and $3Z-5$ at the clock where the source reaches $Z$.
+  This yields smaller-input mergers for over 35% of the designated
+  Mersenne branch parameters and a separate same-$S$ result.
+
 * [Theorem 3](DENSITY.md) bounds **all** early mergers, including those
   with arbitrarily long incoming arms. In the two stress progressions
   less than 0.9% and 2.4% respectively can merge by the exit, in relative

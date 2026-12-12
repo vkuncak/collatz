@@ -1,6 +1,27 @@
 # Consolidated branch map
 
-## Active checkpoint · 12 December 2026 · #52
+## Active checkpoint · 12 December 2026 · #53
+
+[PR #52](https://github.com/vkuncak/collatz/pull/52) merged on main at
+`ac2ed3fd5fa5bf434d74f228dfb1001e85d3944c`. Its tree agrees with
+published second parent `b9db828fd72e30cfeb6d16a8bda8c01af898c231`.
+The single branch `lean/sparse-index-2026-12-12` starts there with
+no other imports. Publication is through
+[PR #53](https://github.com/vkuncak/collatz/pull/53). The lead owns
+the score certificate, depth and recurrence arguments, waiting times,
+theorem integration, verification, shared documentation and publication.
+Parallel contributions cover inverse search and cycles, small inputs
+and growth, word counts, interval estimates, time weights and literature.
+
+| Checkpoint | Result |
+|---|---|
+| [dddd17d](https://github.com/vkuncak/collatz/commit/dddd17d91ffbc24ba089bb462a8afff29ba217c0) | Decidable ternary tests, simultaneous recurrence and a common cycle witness. |
+| [042cb9b](https://github.com/vkuncak/collatz/commit/042cb9b5b2b4104af44ea63d5df61df82dfb72d1) | Uniform $19/20$ count, density zero and logarithmic access to the six classes. |
+| [1ec06b1](https://github.com/vkuncak/collatz/commit/1ec06b14f262f1691af796e0163b246934f2ab22) | Combined Lean theorem, joint waiting bound, executable checks and clean replay. |
+
+[Proof and checks](sparse-formalization-2026-12-12/README.md) · [Literature](sparse-formalization-2026-12-12/LITERATURE.md) · [Handoff](../CONTINUATION.md) · [All checkpoints](https://github.com/vkuncak/collatz/pull/53/commits)
+
+## Archive · 12 December 2026 · #52
 
 [PR #51](https://github.com/vkuncak/collatz/pull/51) merged on main at
 `a65cdcc6bcd38c97f6f5f9ff0b51ac8f7d423d40`, with the same tree as

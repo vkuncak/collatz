@@ -1,5 +1,54 @@
 # Research continuation checkpoint
 
+## 12 December 2026 · Lean proof of the general sparse theorem
+
+[PR #52](https://github.com/vkuncak/collatz/pull/52) merged on main at
+`ac2ed3fd5fa5bf434d74f228dfb1001e85d3944c`. Its tree agrees with
+published second parent `b9db828fd72e30cfeb6d16a8bda8c01af898c231`.
+The single branch `lean/sparse-index-2026-12-12` starts there with
+no other imports. Publication is through
+[PR #53](https://github.com/vkuncak/collatz/pull/53). The lead owns
+the score certificate, depth and recurrence arguments, waiting times,
+theorem integration, verification, shared documentation and publication.
+Parallel contributions cover inverse search and cycles, small inputs
+and growth, word counts, interval estimates, time weights and literature.
+
+| Checkpoint | Result |
+|---|---|
+| [dddd17d](https://github.com/vkuncak/collatz/commit/dddd17d91ffbc24ba089bb462a8afff29ba217c0) | Decidable ternary tests, simultaneous recurrence and a common cycle witness. |
+| [042cb9b](https://github.com/vkuncak/collatz/commit/042cb9b5b2b4104af44ea63d5df61df82dfb72d1) | Uniform $19/20$ count, density zero and logarithmic access to the six classes. |
+| [1ec06b1](https://github.com/vkuncak/collatz/commit/1ec06b14f262f1691af796e0163b246934f2ab22) | Combined Lean theorem, joint waiting bound, executable checks and clean replay. |
+
+### Resume here
+
+Read [the combined statement](lean/Collatz/Sparse.lean) and
+[the proof outline](research_directions/sparse-formalization-2026-12-12/README.md).
+The nested and adaptive results of #52 are now formalized, including
+an explicit waiting bound. Every nonconverging index orbit returns
+infinitely often to the decidable adaptive set even when a given
+fixed depth is required simultaneously. One position on any positive
+cycle passes every depth. The uniform bound on candidate counts is
+$4374H^{19/20}$ on any $H$ consecutive indices.
+[Lean's clean run](lean/sparse_verification.txt) replays 32 modules
+and reports the dependencies of 29 results.
+
+The [literature comparison](research_directions/sparse-formalization-2026-12-12/LITERATURE.md)
+distinguishes convergence via a common future from mandatory visits.
+An explicit irrational backward trajectory avoids the entire progression.
+A [ballot estimate](research_directions/sparse-formalization-2026-12-12/BALLOT.md)
+improves the ordinary upper bound for the sharper cover by a factor
+of the depth. The [binary appendix](research_directions/sparse-formalization-2026-12-12/VASILYEV.md)
+addresses Vasilyev's Question 7.12 about changing the map. These
+additional arguments are outside the Lean replay.
+
+Use `sparseStep` to explore first returns on the adaptive set. The gap
+counts steps of $F$, while the waiting theorem counts shortcut steps.
+A descent proof still needs a smaller adaptive source, or a direct
+path to zero, for every such start. If formalizing the sharper
+estimate, begin with the word-count identity and preserve the prefix
+bound at every node of the reverse search. Keep the graph criterion
+distinct from integer cycles.
+
 ## 12 December 2026 · Nested restrictions on landing indices
 
 [PR #51](https://github.com/vkuncak/collatz/pull/51) merged on main at

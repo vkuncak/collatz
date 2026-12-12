@@ -4,18 +4,27 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Sparse visits
+
+The later [general theorem](Collatz/Sparse.lean) gives nested ternary
+tests and an adaptive set of density zero visited infinitely often by
+every index orbit avoiding zero. Import `Collatz.Sparse` for the theorem
+and `Collatz.Sparse.sparseStep`. See the
+[proof outline and examples](../research_directions/sparse-formalization-2026-12-12/README.md).
+
 ## Run the project
 
 With Elan installed, from the repository root run
 
 ```sh
 cd lean
-lake build
+lake build Collatz Collatz.Sparse
 lake env lean Check.lean
+lake env lean CheckSparse.lean
 lake env leanchecker -v Collatz
 ```
 
-The [toolchain](lean-toolchain) is **Lean 4.37.0-rc1**. Only the bundled standard library is needed. The last command asks Lean to replay all six project modules through its kernel. The [check file](Check.lean) exercises the functions and prints axiom dependencies. A [record of the run](verification.txt) is included.
+The [toolchain](lean-toolchain) is **Lean 4.37.0-rc1**. Only the bundled standard library is needed. The last command replays the project through the kernel. The [original run](verification.txt) covers the initial six modules. The [sparse run](sparse_verification.txt) covers 32 modules and includes the [new checks](CheckSparse.lean).
 
 ## Which map should I call?
 

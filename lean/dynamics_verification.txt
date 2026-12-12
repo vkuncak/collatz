@@ -1,0 +1,66 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+lake build Collatz Collatz.Repetitions
+Build completed successfully (31 jobs).
+lake env lean CheckDynamics.lean
+[(0, 20, 6, none, 0),
+ (1, 47, 6, some 6, 6),
+ (2, 74, 10, some 0, 0),
+ (3, 101, 12, some 0, 0),
+ (4, 128, 7, none, 0),
+ (5, 155, 4, some 9, 9),
+ (6, 182, 5, some 5, 5),
+ (7, 209, 3, some 8, 8),
+ (8, 236, 6, some 3, 3),
+ (9, 263, 5, some 24, 24)]
+[1, 6, 5, 9, 24, 15, 17, 33, 42]
+'Collatz.landing_time_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_reaches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_escapes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_merger_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_image_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_stopping_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.jump_period_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.gap_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.gap_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.short_run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.short_run_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_burst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_peak_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_branch_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.branch_run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_branch_run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.branch_run_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.stress_run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.stress_run_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.stress_run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.stress_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env leanchecker -v Collatz
+replaying Collatz.Loops
+replaying Collatz.Lift
+replaying Collatz.Repetitions
+replaying Collatz.Landing
+replaying Collatz.Rank
+replaying Collatz.Dynamics
+replaying Collatz.Return
+replaying Collatz.Index
+replaying Collatz.Compression
+replaying Collatz.Basic
+replaying Collatz.Hit
+replaying Collatz.Branches
+replaying Collatz.Peaks
+replaying Collatz

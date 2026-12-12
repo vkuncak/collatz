@@ -8,7 +8,7 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 For the least failure in numerical order, start with [the remaining classes of S37](../research_directions/three-halvings-2026-12-12/JOINT.md). Keep $x=8u$ as the size threshold and follow the trajectory beyond $z_0$. Carry the actual $r,w$ into the next odd run. The companions $z_{i-1}=9z_i+2$ have [six explicit comparisons](../research_directions/three-halvings-2026-12-12/COMPANIONS.md). A second long odd run can delay even unequal-time meetings. Record the unhandled classes after each comparison.
 
-For the compressed map, the remaining even indices are $2\bmod4$. Seek an odd source with the same image when $F(k)\ge k$, allowing a bound larger than $k$ as in S38. A further deletion must also account for the even replacements used by S38. Check the induced rank and whether the resulting operation preserves convergence on every input.
+For the compressed map, use S40–S42. A source in $H$ is already unique within $83\bmod128$ for its image. Follow the actual next steps instead of seeking another source of that image within the same class. Write $j=128m+83$, compute $f=F(j)$ by S41, and keep the initial threshold $j$. Can one reach a smaller retained representative after the next nondecreasing step, or identify the exact obstruction? For any such rule, control arbitrarily long stretches of descent between replacements.
 
 For induction in the adaptive set, follow S34. Where $x\equiv227\bmod4096$ use [the second partner](../research_directions/adjacent-runs-2026-12-12/PARTNERS.md) with unequal clocks 12 and 5. Retain the actual classes where both the original six-step comparison and this new one fail. An earlier source in $S$ suffices for S36, but here it also needs an adaptive history.
 
@@ -92,17 +92,19 @@ To inspect only the deterministic catalogues without writing them:
     python3 guide/catalogue.py --check
     python3 guide/bibliography.py --check
 
-For the executable cycle map of Theorem S30 and the reductions of S36–S39, use the [pinned Lean project](../lean/README.md). The following commands build the library, run examples, print the axiom audit and replay the 46 project modules.
+For the executable cycle map of Theorem S30 and the reductions of S36–S42, use the [pinned Lean project](../lean/README.md). The following commands build the library, run examples, print the axiom audit and replay the 51 project modules.
 
     cd lean
     lake build Collatz Collatz.Sparse Collatz.BinaryCount
     lake build Collatz.PeriodicBounds Collatz.FourHalves
     lake build Collatz.ThreeHalves Collatz.Retained
+    lake build Collatz.SingleClass
     lake env lean Check.lean
     lake env lean CheckSparse.lean
     lake env lean CheckModification.lean
     lake env lean CheckAdjacent.lean
     lake env lean CheckThree.lean
+    lake env lean CheckOdd.lean
     lake env leanchecker -v Collatz
     cd ..
 
@@ -117,8 +119,6 @@ The first command checks archive integrity. The second reconstructs the old layo
 
 ## Branch and checkpoint continuity
 
-Main is the canonical home of merged work. The current policy is one active research branch and one PR to main; it supersedes the earlier automatic stack after the user's branch-consolidation request. The [branch registry](../research_directions/BRANCHES.md) preserves the audit of old branch tips, equivalent patches and imported files.
+Use one active branch and one PR to main. The [branch registry](../research_directions/BRANCHES.md) records the earlier consolidation. The lead handles Git and shared documentation. Parallel contributors own separate files.
 
-Parallel researchers should own separate component files on that active branch. The lead owns Git operations, shared guidance and report integration. A checkpoint should contain complete statements, proofs or clearly bounded experiments, a coverage account and a reproducible record. After it is merged, verify its ancestry on main before beginning the next checkpoint. Preserve published commits and historical records.
-
-If a session ends, leave the exact open obligation, the source snapshot, the current branch and the completed work in CONTINUATION.md. The next researcher should be able to answer three questions immediately: what is proved, what source-specific premise remains unproved, and what result would make the next checkpoint mathematically stronger.
+Record the branch, source snapshot, proofs, scope of experiments and open obligations in [the continuation log](../CONTINUATION.md). Preserve published commits and historical records. After a merge, verify ancestry on main before continuing.

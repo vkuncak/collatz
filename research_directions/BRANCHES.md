@@ -12,6 +12,11 @@ integration and publication. Parallel work supplied the direct
 selection API, formal odd section, analytic reductions, optimality
 calculations, counts and checks. All checkpoints use one PR to main.
 
+Published proof checkpoints on the same branch include
+[even sources and the odd right inverse](https://github.com/vkuncak/collatz/commit/00982735927e8e8f4c1223d791c264cc7002a375)
+and [one class for all nondecreasing steps](https://github.com/vkuncak/collatz/commit/ca2702028afdc42754093bd5ed76701e643a99aa).
+Guide §§4.26–4.27 add S40–S42. The report remains at its earlier
+snapshot.
 See the [component](odd-landing-2026-12-12/README.md) and [continuation](../CONTINUATION.md).
 
 ## Archive · #57 · Three initial halvings · 12 December 2026

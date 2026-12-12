@@ -18,6 +18,33 @@ of its image through $144k+115$. This handles $2\bmod4$ and the even
 replacements used by S38. Separately, every target has an odd first
 preimage in at most 25 shortcut steps.
 
+Published proof checkpoints on the same branch include
+[even sources and the odd right inverse](https://github.com/vkuncak/collatz/commit/00982735927e8e8f4c1223d791c264cc7002a375)
+and [one class for all nondecreasing steps](https://github.com/vkuncak/collatz/commit/ca2702028afdc42754093bd5ed76701e643a99aa).
+Guide §§4.26–4.27 add S40–S42. The report remains at its earlier
+snapshot.
+
+**Latest reduction.** For every $k>0$ with $F(k)\ge k$, take the
+unique representative of $F(k)$ in $83\bmod128$. It is at most
+$192k+147$ and for even $k$ at most $144k+115$. The image of that
+class under $F$ consists of all $f\not\equiv1\bmod3$. Further
+restricting to targets of nondecreasing transitions gives 111
+progressions of density $131231/47775744$. The [formalization](lean/Collatz/SingleClass.lean)
+covers sufficiency, the bijection and compressed dynamics. The
+[period and count](research_directions/odd-landing-2026-12-12/TIGHTER.md)
+are ordinary results with finite checks.
+
+**Next problem.** Study `SingleClass.G` or the smaller set $H$ of
+S42. For $j\in H$ keep the original size threshold and follow $F(j)$
+past the descending steps. When does the next increasing step admit
+a representative below $j$? A new certificate in this induction
+must return to a retained input or give a separate rank proof.
+Each target already has a unique representative within the class.
+To improve the general density bound for linear costs, one could
+count distinct images of nondecreasing steps up to a source cutoff.
+In numerical order the earlier three-halving question is still open.
+No cycle visit or period bound follows from this reduction.
+
 ## 12 December 2026 · Three initial halvings
 
 [PR #56](https://github.com/vkuncak/collatz/pull/56) merged at

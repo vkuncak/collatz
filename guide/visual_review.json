@@ -2,21 +2,22 @@
   "date": "2026-12-12",
   "method": "PyMuPDF page renders inspected visually. Page numbers count the title page.",
   "reviewed_pages": [
-    51,
-    52,
     53,
-    114,
-    115,
-    117,
-    120
+    54,
+    55,
+    118,
+    120,
+    123
   ],
   "focus": [
-    "S37, S38 and its bounds, S39 and the numerical filters",
-    "Formal proof status, resumption plan and Lean commands"
+    "S40, the table of weights, adjacent runs and the cost bound",
+    "S41, worked inverse formula, S42 and the three compressed maps",
+    "Formal proof scope, resumption plan, Lean examples and branch record"
   ],
   "adjustments": [
-    "Kept S38 with both examples and its proof outline on page 51.",
-    "Started page 52 with the rank argument and kept the chapter references together on page 53."
+    "Kept the source formula with the end of the proof of S40.",
+    "Kept S42 with the finite window and the map examples.",
+    "Shortened the continuation instructions so they fit together."
   ],
   "limits": "Visual inspection of selected pages. Automated checks cover text bounds and repository link targets on every page."
 }

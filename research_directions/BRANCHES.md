@@ -13,7 +13,9 @@ The only import is the post-merge checkpoint
 subsequent refinements. The lead owns the Lean proofs, integration,
 navigation and reading editions. Parallel work covers the three-halving
 argument, inverse bounds, adaptive partners, passage times and independent
-checks. Publish these together in one follow-up PR to main.
+checks. The [published proof checkpoint](https://github.com/vkuncak/collatz/commit/7cddb9cc43cb0860512f42ffeaeaaf0adc067ea6)
+contains the replay and four companion checks. The reading editions
+and proofs share one follow-up PR to main.
 See the [proofs and commands](adjacent-runs-2026-12-12/README.md)
 and the [continuation](../CONTINUATION.md).
 

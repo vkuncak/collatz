@@ -104,7 +104,7 @@ This edition follows the [577-page report](../research_report/collatz_ordinal_re
 | How do I compute a first return to the sufficient set? | S1, S30 | 64 |
 | How sparse can the landing set be? | S31–S33, D16 | 65–66, 74–76 |
 | What do earlier results say? | Chapter 3, D14 | 67–69 |
-| Which actual sources have smaller partners? | S34–S35 | 70–71 |
+| Which actual sources have smaller partners? | S34–S37 | 70–71 and §4.24 of this guide |
 | How do past and future constraints interact? | D15 | 72–73 |
 | How many starts reach a target, and how soon? | D17–D18 | 77–78 |
 | Which prefixes could survive, and for how long? | S24–S26 | 52–56 |
@@ -2079,6 +2079,8 @@ $$
 
 The score increase on the smaller arm is $117r-649>0$. Extending its successful history proves that $z$ is an adaptive visit. These are fixed binary conditions in a ternary progression and therefore account for a positive proportion there. The progression has order $3^{351d/700}$ members. See [report §70](../research_report/sections/landing_partners.tex) for the proof and the complementary increasing runs. The estimate for this progression alone leaves other adaptive classes open.
 
+**A different adaptive partner.** Still in S34, suppose $x\equiv227\bmod4096$. Then $c=(9k-69)/128$ is a smaller adaptive index. For $w=27c+20=(9x+517)/128$ one has $T^{12}x=T^5w$ and $G(k)=G(c)$. There are inputs in this class for which the original partner $y$ takes time proportional to $\log x$ to meet $x$, even if the two step counts can differ. The [proof and examples](../research_directions/adjacent-runs-2026-12-12/PARTNERS.md) explain how to certify the new index and rule out an earlier adaptive visit on either path.
+
 ## 4.23. What a least failure in the full progression must look like
 
 **Theorem S35 (four initial halvings).** For every positive $u$ coprime to three, some $y\in S$ satisfies
@@ -2093,7 +2095,44 @@ The coefficient 48 and then the offset 26 are sharp over finite families of word
 
 The [proof and checker](../research_directions/sparse-descent-2026-12-12/inverse/README.md) explain a remaining difficulty. Prescribe $u\equiv224\bmod3^{39}$ and $u\equiv-1\bmod2^H$. For every $H\ge1$, less than $3.34\%$ in relative natural density admit a smaller $S$ merger by source time $4+H$, even allowing an arbitrarily long incoming arm. Later meetings remain possible. See [report §71](../research_report/sections/landing_unit.tex).
 
-## 4.24. Reading and continuation map
+## 4.24. How one landing eliminates the four-halving case
+
+**Theorem S36 (descent or an earlier image).** For $x\in S$ divisible by 16, there exists $y\in S$, $0<y<x$, with $L(x)=y$ or $L(x)=L(y)$, where $L$ stops at the next visit to $S$ or to 1. Equivalently for induction, every $k\equiv4\bmod16$ satisfies
+
+$$
+ F(k)<k\quad\text{or}\quad
+ F(k)=F(j)\ \text{for some }j<k,\quad j\not\equiv4\bmod16 .
+$$
+
+**Example.** $F(25940)=31164$ increases. Yet $F(2161)=31164$ too. The original starts $700400$ and $58367$ first land at $841448$ after 14 and 12 shortcut steps. Convergence of the smaller index settles the larger one.
+
+**Why this works.** For exactly four halvings write $x=16u$ with $u$ odd and $u\equiv8\bmod27$. Write $u+1=2^r w$ with $w$ odd and put $A=3^r w$. The neighboring starts $(u-1)/2$ and $2u+1$ have initial odd runs of lengths $r-1$ and $r+1$. Extend each run by two steps. One of them must agree with the original.
+
+$$
+\begin{aligned}
+ A\equiv1\bmod4 &\implies T^{r+2}u=T^{r+1}((u-1)/2)=(A-1)/4,\\
+ A\equiv3\bmod4 &\implies T^{r+2}u=T^{r+3}(2u+1)=(3A-1)/4.
+\end{aligned}
+$$
+
+These are two applications of [Hercher's Lemma 9](../research_directions/related-work-notes-2026-12-12/03-hercher.md). Each odd step multiplies the input plus one by $3/2$. The longer run ends with two halvings, the shorter with a halving and an odd step. During the odd steps the inputs stay at $8\bmod9$, then the first halving gives $4\bmod9$. Neither is a stop. On the original path the last three residues are $26,13,20\bmod27$, so the meeting point is the first landing.
+
+The [inverse tables](../research_directions/adjacent-runs-2026-12-12/README.md) reach $u$ directly from a smaller member of $S$ or supply smaller starts for **both** neighbors, without intermediate stops. For exactly five halvings the next odd step already lands below $x$. For six or more, the second table reaches $x/64$ directly. Both tables check affine expressions on 27 progressions. The unbounded part is $r$. Waiting two steps past the actual run resolves the fixed-time obstruction of S35.
+
+If $F(k)\ge k$, take the least index $j$ with the same image. Were $j$ in the deleted class, the result just proved would give a still smaller representative. Thus $j<k$ lies outside it. By [the Lean proof](../lean/Collatz/FourHalves.lean), convergence on the remaining 15 classes is equivalent to Collatz. A least failure in $S$ can have at most three initial halvings. A cycle might still visit the deleted class.
+
+**Theorem S37 (three initial halvings).** Suppose the least failure in $S$ is $x=8u$ with $u$ odd. Put $a=u$ if $u\equiv63\bmod64$, or $a=(3u+1)/4$ if $u\equiv169\bmod512$. One of these two cases must occur. With $a+1=2^r w$ and $w$ odd, $r$ is at least 6 or 7 respectively, $3^r w\equiv3\bmod4$, and
+
+$$
+ L(x)=z_0,\qquad z_i=(3^{r+1-2i}w-1)/4,\qquad
+ 0\le i\le\lfloor(r+1)/2\rfloor .
+$$
+
+Every positive $z_i$ for $i\ge1$ converges by minimality. In the first case $9z_0+2$ converges too. The [ordinary proof](../research_directions/adjacent-runs-2026-12-12/THREE.md) applies the adjacent-run comparison at successive positions and supplies smaller sources for the companions. The two congruence classes account for $1/32+1/256$ of odd $u$. At each exact length the condition on $w$ halves that proportion. Thus the necessary conditions retain $9/512$ of the exact three-halving case. This is a density of candidates for a least failure.
+
+The same method gives [a sharper bound for arbitrary units](../research_directions/adjacent-runs-2026-12-12/BOUND.md). In S35 one can replace $y\le48u+26$ with $3y\le128u+28$ by allowing up to $\max(5,v_2(u+1)+2)$ steps from $u$ and a variable incoming time. The note specifies the separate sharpness hypotheses.
+
+## 4.25. Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.
 
@@ -3985,6 +4024,29 @@ The same conclusions in natural density use the additional [uniform-to-logarithm
 
 [Report §78](../research_report/sections/landing_tao.tex) gives the proof, including conditioning on unions of classes modulo $2^a3^q$ with $a+q=o(\sqrt{\log z})$ on the stated blocks at scale $z$. The adaptive depth grows faster. In the explicit family of S34, however, D12 and the logarithmic wait for $\mathcal J$ show that all but an exponentially small relative fraction in the depth reach zero or a member of $\mathcal J$ below $k^\epsilon$ for any fixed $\epsilon>0$. The exceptional inputs still need a pointwise proof.
 
+## 6.18. Passage times on thin progressions
+
+Consider the two starts of S34. The congruence on $4k+3$ fixes roughly half of the ternary digits. Even a natural-density-one theorem about unrestricted starts could miss this entire sample. The way forward is to keep the progression as the sample throughout the descent.
+
+**Theorem D19 (polynomial targets on thin progressions).** Take $2^\ell$ consecutive integer parameters $a$, put $x=3^p a+c$ with $p\ge0$ integral, and write $B=\ell+p\log_2 3$. Assume $x\asymp2^B$ and $\ell\ge\eta B$ for a fixed $\eta>0$. Let $\tau$ be the first positive time to 1 or to an element of $S$ at most $B^{10}$. Write $V_\tau$ for the number of visits to $S$ at times 1 through $\tau$. Outside a relative fraction $O(B^{-0.0004})$,
+
+$$
+ \tau=B/\Delta+O(\sqrt{B\log B}),\qquad
+ V_\tau=B/(\mu\Delta)+O(\sqrt{B\log B}).
+$$
+
+**Why use successive records?** If $o_t$ counts odd inputs before time $t$, put $P_t=o_t\log_2 3-t$. An odd step adds $1/2$ to the affine formula. At time $t$ its contribution is $1/2$ times the multiplier of the remaining steps. Thus
+
+$$
+ T^t x=2^{P_t}x+\frac12\sum_{0\le i<t,\ T^i x\ {\rm odd}}2^{P_t-P_{i+1}}.
+$$
+
+At a new low of $P_t$ every summand before the factor $1/2$ is at most one. The whole correction is at most $t/2$. At such times one can compare the next block of actual parities with formal binary words, keeping the additive errors small enough to count the original parameters. The [proof and error estimates](../research_directions/adjacent-runs-2026-12-12/RECORDS.md) use the rational Subspace Theorem, so the starting scale is ineffective.
+
+**Example from S34.** Write $q=\lceil349d/700\rceil+19$. The two starting progressions have steps $3^{q+3}$ and $3^{q+1}$. Both have about $3^{d-q}$ parameters up to constant factors. Thus $\ell/B\to351/700$ for both, and the theorem applies simultaneously after padding the parameter interval to a power of two. The two estimates alone give no reason for the paths to meet.
+
+The adaptive set has at most $O(M^{19/20})$ members in each interval of length $M$. Once the predicted size falls far enough that this count is small relative to the sample, a second counting argument rules out adaptive visits for a long interval on most trajectories. One strictly decreasing $G$ step then covers at least $351/665-o(1)$ of the predicted total number of ordinary landings, possibly after earlier adaptive steps. The fraction comes from $(351/700)/(19/20)$. The estimate permits exceptional inputs. Arbitrarily slowly growing targets on these thin samples remain open.
+
 # 7. Symbolic trajectories, rational generators, and termination certificates
 
 The project's symbolic and ordinal work serves two purposes. It gives exact languages in which a finite trajectory or merger can be certified, and it identifies what a proposed global termination argument would have to prove. These are different achievements. A total constructor may return a coverage gap; a total rational generator may miss a requested integer; an exact ordinal rank may describe a deliberately enlarged call graph rather than a Collatz orbit.
@@ -4463,7 +4525,7 @@ The [9 December assessment](../research_directions/strategy-assessment-2026-12-0
 
 The [survivor study](../research_directions/survivor-constraints-2026-12-12/README.md) rules out through-exit coverage on the exact stress classes, adds the correction product and shortest-word test, and constructs positive-density aligned mergers. The [affine comparison study](../research_directions/affine-coalescence-2026-12-12/README.md) extends the delay to arbitrary further odd runs. Its explicit smaller source reduces the complementary branch to an orbit intersection problem. On the analytic side it proves the relative descent test and a sharp coalescence estimate. Restrictions on one input and simultaneous delays show why both statistical results still leave pointwise work.
 
-The [Lean project](../lean/README.md) proves first returns, nested ternary tests and sparse changes to the map. The [latest kernel replay](../lean/modification_verification.txt) covers 38 modules. The earlier receipts keep their own scope. [Verification details](VERIFICATION.md) identify the ordinary proofs and separate finite checks.
+The [Lean project](../lean/README.md) proves first returns, nested ternary tests and sparse changes to the map. The [latest kernel replay](../lean/adjacent_verification.txt) covers 41 modules, including [the four-halving theorem](../lean/Collatz/FourHalves.lean). The earlier receipts keep their own scope. [Verification details](VERIFICATION.md) identify the ordinary proofs and separate finite checks.
 
 ## 8.9. Complex dynamics and the numerical explorer
 
@@ -4530,13 +4592,13 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 ## 9.2. The next pointwise problem
 
-The best immediate test is a **smaller adaptive partner**, as in S34. Write $x=27k+20$, $k=9a+6$, $y=27a+20$, so $x=9y+2$. First certify both indices using the valuation condition. Retain the actual parameters where the two six-step words fail. In each remaining class ask whether another pair of times gives agreement with $y$ or with another smaller adaptive source. Increasing the number of verified examples alone will not settle this family.
+Start with the [two rows of S37](../research_directions/adjacent-runs-2026-12-12/THREE.md). S36 settled four initial halvings by allowing the full odd run plus two steps. For exactly three halvings write $x=8u$ and keep the actual $r,w$ in each row. The first landing $z_0$ has companions $z_i$ satisfying $z_{i-1}=9z_i+2$. Every positive lower companion converges under the minimality hypothesis. Seek a meeting after the next exact odd run, carrying the inherited residue of $w$ and retaining the original size threshold $8u$. A fixed deadline on both paths misses infinitely many inputs satisfying the two rows.
 
-For the least global failure in $S$ use S35 instead. The most constrained remaining case is $x=16u$ with $u+1=2^r w$, $w$ odd. Carry the inherited ternary residue of $w$ past the exact initial odd run. At the next landing $4L(x)+1=3^{r+b}w$ where $b$ is the last parity. Keep the target $16u$ and allow both clocks to vary. The [four-halving obstruction](../research_directions/sparse-descent-2026-12-12/inverse/README.md) explains why stopping at time $4+r$ loses candidates.
+For induction in the adaptive set, follow S34. Where $x\equiv227\bmod4096$ use [the second partner](../research_directions/adjacent-runs-2026-12-12/PARTNERS.md) with unequal clocks 12 and 5. Retain the actual classes where both the original six-step comparison and this new one fail. An earlier source in $S$ suffices for S36, but here it also needs an adaptive history.
 
 The [image estimate](../research_directions/sparse-descent-2026-12-12/IMAGES.md) yields a computable sieve for mergers with earlier sources in any decidable family. A small image can still contain an exceptional point. Always record what happens to each surviving class.
 
-D18 handles slowly growing moduli. To extend the argument to adaptive depth one would need a first-passage comparison on a much thinner sample or an entirely different reduction. For the family in S34, isolate the exceptional sources left by [the final corollary of §78](../research_report/sections/landing_tao.tex). A late visit to a smaller adaptive value suffices even when the original partner fails.
+D18 handles slowly growing moduli. D19 reaches a polynomial in the bit length on the thinner progressions of S34 and estimates relative timing for the companions of S37 under the [stated size conditions](../research_directions/adjacent-runs-2026-12-12/RECORDS.md). A pointwise proof must still deal with every exceptional input.
 
 ## 9.3. The previous stress progression
 
@@ -4614,13 +4676,15 @@ To inspect only the deterministic catalogues without writing them:
     python3 guide/catalogue.py --check
     python3 guide/bibliography.py --check
 
-For the executable cycle map of Theorem S30, use the [pinned Lean project](../lean/README.md). The following commands build the library, run examples, print the axiom audit and replay the 38 project modules.
+For the executable cycle map of Theorem S30 and the reduction of Theorem S36, use the [pinned Lean project](../lean/README.md). The following commands build the library, run examples, print the axiom audit and replay the 41 project modules.
 
     cd lean
-    lake build Collatz Collatz.Sparse Collatz.BinaryCount Collatz.PeriodicBounds
+    lake build Collatz Collatz.Sparse Collatz.BinaryCount
+    lake build Collatz.PeriodicBounds Collatz.FourHalves
     lake env lean Check.lean
     lake env lean CheckSparse.lean
     lake env lean CheckModification.lean
+    lake env lean CheckAdjacent.lean
     lake env leanchecker -v Collatz
     cd ..
 

@@ -611,3 +611,26 @@ The same conclusions in natural density use the additional [uniform-to-logarithm
 **What controls the last part of the descent?** The [fixed-power estimate](../research_directions/landing-dynamics-2026-12-12/TYPICAL.md) already predicts the time to reach $x^b$ for $x=27k+20$ and any fixed $0<b<1$. Letting $b$ depend on $k$ without further work would lose control of the error. Instead use D10 to couple $27k+20$ to a nearby odd-source experiment, then apply [Tao's Proposition 1.11](https://arxiv.org/pdf/1909.03562v7#page=8). A buffer between the odd threshold and the landing threshold accounts for a possible run of halvings. The first-passage distributions at neighboring scales differ by $O((\log X)^{-c})$ at level $X$. When the logarithms of the levels decrease geometrically, the errors sum to a bound controlled by the final level. The remaining time costs at most a constant times the logarithm of the first level in that tail. Taking this level sufficiently low proves D18.
 
 [Report §78](../research_report/sections/landing_tao.tex) gives the proof, including conditioning on unions of classes modulo $2^a3^q$ with $a+q=o(\sqrt{\log z})$ on the stated blocks at scale $z$. The adaptive depth grows faster. In the explicit family of S34, however, D12 and the logarithmic wait for $\mathcal J$ show that all but an exponentially small relative fraction in the depth reach zero or a member of $\mathcal J$ below $k^\epsilon$ for any fixed $\epsilon>0$. The exceptional inputs still need a pointwise proof.
+
+## Passage times on thin progressions
+
+Consider the two starts of S34. The congruence on $4k+3$ fixes roughly half of the ternary digits. Even a natural-density-one theorem about unrestricted starts could miss this entire sample. The way forward is to keep the progression as the sample throughout the descent.
+
+**Theorem D19 (polynomial targets on thin progressions).** Take $2^\ell$ consecutive integer parameters $a$, put $x=3^p a+c$ with $p\ge0$ integral, and write $B=\ell+p\log_2 3$. Assume $x\asymp2^B$ and $\ell\ge\eta B$ for a fixed $\eta>0$. Let $\tau$ be the first positive time to 1 or to an element of $S$ at most $B^{10}$. Write $V_\tau$ for the number of visits to $S$ at times 1 through $\tau$. Outside a relative fraction $O(B^{-0.0004})$,
+
+$$
+ \tau=B/\Delta+O(\sqrt{B\log B}),\qquad
+ V_\tau=B/(\mu\Delta)+O(\sqrt{B\log B}).
+$$
+
+**Why use successive records?** If $o_t$ counts odd inputs before time $t$, put $P_t=o_t\log_2 3-t$. An odd step adds $1/2$ to the affine formula. At time $t$ its contribution is $1/2$ times the multiplier of the remaining steps. Thus
+
+$$
+ T^t x=2^{P_t}x+\frac12\sum_{0\le i<t,\ T^i x\ {\rm odd}}2^{P_t-P_{i+1}}.
+$$
+
+At a new low of $P_t$ every summand before the factor $1/2$ is at most one. The whole correction is at most $t/2$. At such times one can compare the next block of actual parities with formal binary words, keeping the additive errors small enough to count the original parameters. The [proof and error estimates](../research_directions/adjacent-runs-2026-12-12/RECORDS.md) use the rational Subspace Theorem, so the starting scale is ineffective.
+
+**Example from S34.** Write $q=\lceil349d/700\rceil+19$. The two starting progressions have steps $3^{q+3}$ and $3^{q+1}$. Both have about $3^{d-q}$ parameters up to constant factors. Thus $\ell/B\to351/700$ for both, and the theorem applies simultaneously after padding the parameter interval to a power of two. The two estimates alone give no reason for the paths to meet.
+
+The adaptive set has at most $O(M^{19/20})$ members in each interval of length $M$. Once the predicted size falls far enough that this count is small relative to the sample, a second counting argument rules out adaptive visits for a long interval on most trajectories. One strictly decreasing $G$ step then covers at least $351/665-o(1)$ of the predicted total number of ordinary landings, possibly after earlier adaptive steps. The fraction comes from $(351/700)/(19/20)$. The estimate permits exceptional inputs. Arbitrarily slowly growing targets on these thin samples remain open.

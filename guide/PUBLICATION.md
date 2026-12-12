@@ -1,5 +1,20 @@
 # Publication record
 
+## Adjacent runs · 12 December 2026
+
+[PR #55](https://github.com/vkuncak/collatz/pull/55) merged at
+`436f841ac22a42983c8990e753fa2f5c469e8aaa`. The follow-up branch
+`research/adjacent-runs-2026-12-12` carries forward the post-merge
+proof checkpoint `7742cc8`. See the [branch record](../research_directions/BRANCHES.md)
+for ownership and the exact import.
+
+The PDF pins new research and Lean links to [the theorem checkpoint](https://github.com/vkuncak/collatz/tree/7cddb9cc43cb0860512f42ffeaeaaf0adc067ea6/research_directions/adjacent-runs-2026-12-12).
+The [reading notes](https://github.com/vkuncak/collatz/tree/2a79853d42f3c49bfbbd39df0c18b5dfff6726b8/research_directions/related-work-notes-2026-12-12)
+retain the #55 snapshot. The report and inherited research remain at
+the prior report baseline. The guide adds S36–S37 in §4.24, the new
+adaptive partner in §4.22, D19 in §6.18 and a revised §9.2.
+See [verification](VERIFICATION.md) for scope.
+
 ## Related work · PR #55, 12 December 2026
 
 The branch `docs/related-work-notes-2026-12-12` continues from

@@ -1,7 +1,7 @@
 import Collatz.Replay
 import Collatz.RecordBound
-import Collatz.Induced
-import Collatz.RecordPeriod
+import Collatz.InducedBound
+import Collatz.InducedPeriod
 
 open Collatz
 #print axioms Shifted.arbitrarily_long
@@ -49,3 +49,15 @@ example : Shifted.compress.skip (Shifted.B (8^3 * 5)) = Shifted.B (9^3 * 5) :=
 #print axioms Record.positive_cycle_iff
 #print axioms Record.project_least_period
 #print axioms Record.same_cycle_iff
+
+#print axioms Record.core_ratio
+#print axioms Record.core_ratio_iff
+#print axioms Record.induced_growth_iff
+#print axioms Record.induced_reset
+#print axioms Record.canonical_contraction
+#print axioms Record.canonical_sharp_iff
+#print axioms Record.canonical_ratio_iff
+#print axioms Record.induced_cycle_iff
+#print axioms Record.induced_project_least
+#print axioms Record.from_induced_least
+#eval (Record.core 21, Record.induced 14, Record.induced 27)

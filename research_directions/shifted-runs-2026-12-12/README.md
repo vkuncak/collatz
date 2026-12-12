@@ -48,4 +48,10 @@ combine into a well-founded argument over actual transitions.
    [the least inverse and induced map](../../lean/Collatz/Induced.lean)
    and [the exact record period](../../lean/Collatz/RecordPeriod.lean).
 
+7. The [canonical contraction and period proofs](CLOCKS.md#a-stronger-contraction-after-keeping-only-the-smallest-sources) give
+   $7C(n)\le4n$ at every strict projection and preserve the least
+   period. The [arithmetic estimate](DICTIONARY.md) bounds the
+   length of growth described by a fixed number of powers, charging
+   each distinct base only once. [Checks](check_dictionary.py).
+
 These are partial results. Universal convergence remains open.

@@ -94,3 +94,36 @@ inputs, the record cycle has least period $2q-p>0$ and its full lap
 takes $p$ shortcut steps. The inverse formula recovering $p$ from
 the record period in [the note](RECORD.md) uses a separate written
 bound on the additive correction.
+
+## A stronger contraction after keeping only the smallest sources
+
+[InducedBound.lean](../../lean/Collatz/InducedBound.lean) proves a
+sharpening for the entire projection. If $C(n)<n$, then
+$16C(n)\le9n+3$ and
+$$
+ 7C(n)\le4n,
+$$
+with equality in the latter only for $21\mapsto12$. The potential
+exception $n=5$ to passing from the affine bound to this ratio
+terminates, so $C(5)=0$. This explains why the ratio is better
+than $3/5$ for one balanced reset in isolation.
+
+It follows that a canonical input grows under $U$ precisely when
+it takes A or B **and** the immediate successor is already canonical.
+For every other canonical step,
+$$
+ 32U(n)\le27n+7,\qquad 7U(n)\le6n.
+$$
+The first bound is sharp at $27\mapsto23$, the second at
+$14\mapsto12$. The latter is the unique positive equality case
+on the canonical domain. The sharper intercept 6 holds when
+$C(P(n))<P(n)$. See `induced_growth_iff`, `induced_reset`,
+`canonical_contraction`, `canonical_sharp_iff` and `canonical_ratio_iff`.
+
+[InducedPeriod.lean](../../lean/Collatz/InducedPeriod.lean) proves
+that $C$ sends record cycles to induced cycles of the same least
+period and $P$ acts in the opposite direction with the same property.
+Their composites are forward shifts on the respective cycles.
+Consequently the $2q-p$ formula survives this reduction as well.
+There is no assumed upper bound on the number of increasing steps
+between two decreases.

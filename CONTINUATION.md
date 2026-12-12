@@ -21,6 +21,7 @@ estimate, implementation of returns and independent proof checks.
 | [b12f9bc](https://github.com/vkuncak/collatz/commit/b12f9bcb8f16c79f87b1c5accd45747ff9e24d79) | Report with the comparison to Yolcu, Aaronson and Heule and to Tao. |
 | [bb2fb94](https://github.com/vkuncak/collatz/commit/bb2fb943f1eef149d03fe488b2812d79d0ae7276) | Guide examples S31–S35 and D14–D16. |
 | [27c546d](https://github.com/vkuncak/collatz/commit/27c546d45036738731a2209d131194b2eab386c1) | Final report with the 63-slide lecture review and first-passage proofs in §§77–78. This is the catalogue snapshot for the guide. |
+| [47f8296](https://github.com/vkuncak/collatz/commit/47f82969d930ca93d9b9c81c21e6e0fb53aa5d5f) | Guide §§6.16–6.17 and the two time constants. The PDF uses this checkpoint for links within the guide. |
 
 ### Where to resume
 

@@ -7,6 +7,9 @@ combine into a well-founded argument over actual transitions.
 
 ## Where to start
 
+* [Digit counts and ordinal rankings](WINDOW_RANK.md) resolves
+  the earlier fixed-window question for every length. The same
+  obstruction works on a single genuine landing, even in indices.
 * [Exact counts in arbitrary progressions](COUNTS.md) gives the
   extension to every modulus, a counting formula and a quantitative
   estimate of residue bias.

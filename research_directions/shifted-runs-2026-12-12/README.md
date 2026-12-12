@@ -22,4 +22,15 @@ combine into a well-founded argument over actual transitions.
    polynomial valuations and congruence guards. It concerns a
    specified class of ranks and deadlines. [Checks](check_obstruction.py).
 
+4. [Exit tests](EXIT.md) give a sharp two-run descent test and a
+   merger from the original threshold. Five smaller sources settle
+   over half the 21-bit exits uniformly in run length, yet can all
+   be delayed. [Checks](check_exit.py). The
+   [joint growth theorem](TRANSITIONS.md) instead keeps the size
+   of the initial integer across any fixed number of separated
+   events. The Subspace Theorem and a logarithmic forms bound give
+   a superlogarithmic count of section visits along any family of
+   nontrivial cycles of growing period. [Checks](check_transitions.py)
+   cover the elementary formulas only.
+
 These are partial results. Universal convergence remains open.

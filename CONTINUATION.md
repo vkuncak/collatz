@@ -15,10 +15,15 @@ general acceleration, transition comparisons, valuation obstructions
 and Diophantine bounds.
 
 Start with the [live research log](research_directions/shifted-runs-2026-12-12/README.md).
-The first checkpoint records the chat observation on the shift
-$+45$. A strictly decreasing local exponent sum has to contend with
-resets. At each checkpoint identify whether the remaining problem
-differs structurally from the original one.
+Lean verifies the shift, exact acceleration and arbitrary finite
+growth choices even after acceleration. A written obstruction limits
+the scope of finite valuation ranks. The [exit tests](research_directions/shifted-runs-2026-12-12/EXIT.md)
+keep the original threshold. The [global estimate](research_directions/shifted-runs-2026-12-12/TRANSITIONS.md)
+shows that fixed numbers of separated events cannot reuse a large
+initial exponent freely. Its constant depends on the number of events.
+The gap is to handle an unbounded number of switches without losing
+the initial threshold. Distinguish the written proof using the
+Subspace Theorem and Rhin's estimate from the Lean statements.
 
 ## 12 December 2026 · Odd sources on the same section
 

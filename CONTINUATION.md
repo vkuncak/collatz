@@ -1,6 +1,24 @@
 # Research continuation checkpoint
 
-## 12 December 2026 · Related work, local collection
+## 12 December 2026 · Adjacent runs and the least failing landing
+
+[PR #55](https://github.com/vkuncak/collatz/pull/55) on
+`docs/related-work-notes-2026-12-12` starts at the verified merge
+`2ea3ea9718634e5f823d425676bbe3a44c380fe8` with no additional imports.
+The first five commits through `787e3b6` published the reviews. On
+the same branch the lead integrates the adjacent-run proof and Lean
+certificates. Parallel work covers neighboring runs, inverse bounds,
+smaller adaptive partners and the first-passage estimates.
+
+[FourHalves](lean/Collatz/FourHalves.lean) proves a smaller meeting
+for every member of the section divisible by 16. This closes the
+four-halving case left by S35. The two [adjacent runs](lean/Collatz/Adjacent.lean)
+have different lengths. Which one meets the source is determined
+two steps after the exact odd run. No finite bound on that run is
+used. In landing coordinates a least failure cannot be 4 modulo 16.
+The next case is three initial halvings. The full conjecture remains open.
+
+## 12 December 2026 · Related work, published in #55
 
 [PR #54](https://github.com/vkuncak/collatz/pull/54) merged at
 `2ea3ea9718634e5f823d425676bbe3a44c380fe8`. The tree agrees with its
@@ -10,15 +28,14 @@ merge without other branch imports. The lead owns the
 [collection](research_directions/related-work-notes-2026-12-12/README.md),
 proof integration and numerical checks. Parallel work covered the
 operator note, the second-largest minimum, crown statistics, inverse
-paths and source checks. Keep the collection local until requested.
-It is intended for a single future PR. Local commit `4765e85` collects
+paths and source checks. Commit `4765e85` collects
 the first five reviews and `64cba3a` adds four more. Parallel reviews
 covered Chang, Asli, Liu, Ramzy and earlier sources. The lead owns the
 guide and its rebuild. See Chapter 3 for the literature, the paragraph
 after S27 for Hercher and the supplement to D17 for moving targets.
 The report and Lean sources are unchanged. The [publication record](guide/PUBLICATION.md)
 identifies the integrated text at `17d35d8` and the rendered edition at
-`2a79853`, the source for the PDF links. Publication is pending.
+`2a79853`, the source for the PDF links. The reviewed snapshots are on GitHub.
 
 * Cite Halbeisen and Hungerbühler (1997), Lemmas 4–5, for the
   Christoffel maximum. See the notes for the exact second maximum

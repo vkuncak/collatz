@@ -1,8 +1,8 @@
 # Publication record
 
-## Related work · local draft of 12 December 2026
+## Related work · PR #55, 12 December 2026
 
-The local branch `docs/related-work-notes-2026-12-12` continues from
+The branch `docs/related-work-notes-2026-12-12` continues from
 `2ea3ea9718634e5f823d425676bbe3a44c380fe8`, the merge of #54. There
 are no other imports. The [registry](../research_directions/BRANCHES.md)
 and [handoff](../CONTINUATION.md) record ownership and publication status.
@@ -16,9 +16,8 @@ and [handoff](../CONTINUATION.md) record ownership and publication status.
   guide, verification record and collection for the PDF's internal
   repository links. The final build changes those destinations only.
 
-This draft is local. Links from the PDF to the new Git objects require
-publication of the branch. The relative links in the Markdown work in
-the checkout. The [prior guide](https://github.com/vkuncak/collatz/tree/2ea3ea9718634e5f823d425676bbe3a44c380fe8/guide)
+The [pull request](https://github.com/vkuncak/collatz/pull/55)
+includes the published reading edition at `787e3b6`. The [prior guide](https://github.com/vkuncak/collatz/tree/2ea3ea9718634e5f823d425676bbe3a44c380fe8/guide)
 and its verification record remain available.
 
 ## Sparse visits and smaller sources · PR #54

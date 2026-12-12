@@ -1,6 +1,6 @@
 # Consolidated branch map
 
-## Local collection · 12 December 2026 · Related work
+## [PR #55](https://github.com/vkuncak/collatz/pull/55) · 12 December 2026 · Related work and adjacent runs
 
 The working branch `docs/related-work-notes-2026-12-12` is based on
 verified main at `2ea3ea9718634e5f823d425676bbe3a44c380fe8`, the merge
@@ -14,7 +14,7 @@ checks. Commit `4765e85` records the first five reviews. Commit
 `64cba3a` adds four parallel reviews of Chang, Asli, Liu and Ramzy
 with a shared arithmetic checker. The lead integrates the guide, its
 bibliography and reading editions at `17d35d8` and `2a79853`. The [handoff](../CONTINUATION.md)
-records scope and limitations. Local only, with one future PR planned.
+records scope and limitations. Published through `787e3b6` in #55. The same PR continues with the lead's Lean integration of the four-halving theorem and parallel work on inverse bounds, three halvings, adaptive partners and passage times.
 
 ## Archive · 12 December 2026 · #54
 

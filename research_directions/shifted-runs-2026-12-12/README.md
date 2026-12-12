@@ -94,7 +94,15 @@ combine into a well-founded argument over actual transitions.
     and [exact checks](check_switches.py) support the written
     asymptotic argument.
 
+11. [Distributed growth on actual integers](SPREAD.md). Even with
+    every sufficiently long factor distinct and both shifted
+    valuations bounded, arbitrarily long specified runs of growth
+    occur for the landing map and both accelerations. The horizon
+    grows with the bit length of the source. [Checks](check_spread.py).
+
 These are partial results. Universal convergence remains open.
+The [last assessment](SPREAD.md#assessment) explains the main
+remaining gap for high-complexity paths at a specified source.
 
 ## Reproduce
 
@@ -124,6 +132,6 @@ do
 done
 ```
 
-[Recorded output](checks.txt) for all eleven checks. These finite
+[Recorded output](checks.txt) for all twelve checks. These finite
 runs test the formulas and sample paths. They cannot supply the
 ineffective thresholds in the Diophantine arguments.

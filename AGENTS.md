@@ -12,7 +12,16 @@ Do not infer closeness to a proof from the number of intermediate results.
 
 ## Current research priority
 
-Start with [the single-class map](research_directions/odd-landing-2026-12-12/README.md)
+Read the [shifted-run research log](research_directions/shifted-runs-2026-12-12/README.md)
+and [latest assessment](research_directions/shifted-runs-2026-12-12/SPREAD.md#assessment)
+with the earlier guidance below. Keep the record clock at $9n-1$
+distinct from the first-return clock at $27k+20$. Even a complete
+set of local growth and reset formulas leaves uncontrolled switches.
+The explicit complexity window still needs a hypothesis on the
+specified source. Track that source when testing high-complexity
+paths beyond the initial binary precision.
+
+The preceding priority starts with [the single-class map](research_directions/odd-landing-2026-12-12/README.md)
 and guide §§4.26–4.27 and 9.2. S40–S42 represent nondecreasing
 first landings by a unique source in $83\bmod128$. For the resulting
 111 progressions keep the original size threshold and study the next

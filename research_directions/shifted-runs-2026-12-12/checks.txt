@@ -33,6 +33,16 @@ Prescribed growth words checked 2048
 check_run.py
 10,000 parameters, six exact exit times through 1000 and the reset at 339 passed.
 
+check_spread.py
+k raw_bits start_bit_length F_increases R_increases
+1 38 56 6 5
+2 120 138 20 19
+3 328 346 56 55
+4 832 849 144 143
+5 2016 2034 352 351
+6 4736 4751 832 831
+7 10880 10897 1920 1919
+
 check_switches.py
 4476 selections, 54688 bridges, 643 runs past the endpoint
 

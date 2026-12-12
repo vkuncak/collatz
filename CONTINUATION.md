@@ -15,15 +15,40 @@ general acceleration, transition comparisons, valuation obstructions
 and Diophantine bounds.
 
 Start with the [live research log](research_directions/shifted-runs-2026-12-12/README.md).
-Lean verifies the shift, exact acceleration and arbitrary finite
-growth choices even after acceleration. A written obstruction limits
-the scope of finite valuation ranks. The [exit tests](research_directions/shifted-runs-2026-12-12/EXIT.md)
-keep the original threshold. The [global estimate](research_directions/shifted-runs-2026-12-12/TRANSITIONS.md)
-shows that fixed numbers of separated events cannot reuse a large
-initial exponent freely. Its constant depends on the number of events.
-The gap is to handle an unbounded number of switches without losing
-the initial threshold. Distinguish the written proof using the
-Subspace Theorem and Rhin's estimate from the Lean statements.
+The published research checkpoints on #59 run from `0d474d5` to
+`81e2793` before the finite stress family below. The
+[branch registry](research_directions/BRANCHES.md) lists their scopes.
+
+* The shift gives local termination and a general period projection.
+  [Arbitrary finite growth choices](research_directions/shifted-runs-2026-12-12/REPLAY.md)
+  survive both accelerations, even at constant shifted valuations.
+* [The new record map](research_directions/shifted-runs-2026-12-12/CLOCKS.md)
+  uses $9n-1$. Its clock samples the first positive excess of odd
+  over even steps. The smallest inverse, canonical induced map,
+  sharp contractions and exact cycle-period formula are formalized.
+  For a shortcut cycle with $p$ inputs and $q$ odd, the new period
+  is $2q-p$. Neither period is bounded above here.
+* The [cycle estimate](research_directions/shifted-runs-2026-12-12/TRANSITIONS.md)
+  and [explicit finite window](research_directions/shifted-runs-2026-12-12/WINDOW.md)
+  use ordinary Diophantine proofs. The cycle result is asymptotic
+  and the window leaves its starting-height threshold ineffective.
+  None of the nine residual tests met the low-complexity premise,
+  although every sample descended below its original target.
+* [The joint valuation bound](research_directions/shifted-runs-2026-12-12/SWITCHES.md)
+  allows arbitrary intervening switches. It limits concentration
+  among large runs and still allows growth spread among short ones.
+  See the [verification scope and commands](research_directions/shifted-runs-2026-12-12/README.md#reproduce)
+  for the 66-module Lean kernel replay and twelve Python checks.
+
+**Resume with the specified source.** [The finite stress family](research_directions/shifted-runs-2026-12-12/SPREAD.md)
+has distinct factors, bounded shifted valuations and growth through
+a horizon comparable to input bit length. Its initial integer varies
+with the word. For the [residual middle problem](research_report/sections/residual_bridge_problem.tex),
+retain the exact source after its initial ascent and compare the
+weighted numerator required by a backward suffix with the actual
+admissible numerators. Test at horizons beyond the source bit length.
+An interval hull or a bound on the two symbol counts alone cannot
+handle this example. There is still no universal descent proof.
 
 ## 12 December 2026 · Odd sources on the same section
 

@@ -4,6 +4,18 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Record steps and shifted runs
+
+The [research log and full build commands](../research_directions/shifted-runs-2026-12-12/README.md#reproduce)
+cover the accelerated landing maps and a second sampling rule on
+$9n-1$. Use [`Record.step`](Collatz/Record.lean) for the first
+odd-excess record, [`Record.first`](Collatz/Inverse.lean) for its
+smallest predecessor on the positive range and
+[`Record.induced`](Collatz/Induced.lean) for the induced map on
+canonical inputs. The [clock comparison](../research_directions/shifted-runs-2026-12-12/CLOCKS.md)
+explains the relation to `Nine.step` and the older landing index.
+See [CheckShift.lean](CheckShift.lean) and [the kernel receipt](shift_verification.txt).
+
 ## Sparse visits
 
 The later [general theorem](Collatz/Sparse.lean) gives nested ternary

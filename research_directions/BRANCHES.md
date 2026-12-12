@@ -14,6 +14,25 @@ and publication. Parallel contributors own the shifted run identities,
 general acceleration, transition comparisons, valuation obstructions
 and Diophantine bounds.
 
+The same branch also carries the $9n-1$ record-clock development,
+local complexity bounds and the concentration theorem. The remote heads
+below were checked after each push.
+
+| Commit | Scope |
+|---|---|
+| `0d474d5` | Shifted run and least-failure threshold |
+| `bd1fcae` | Lean acceleration and least-period projection |
+| `26a4fe8` | Growth words and finite valuation obstruction |
+| `16490d1` | Exit tests, separated expansions and cycle consequence |
+| `eaa9081` | Two clocks with sharp contractions |
+| `2aef8b9` | Smallest predecessor, exact record period and joint estimate |
+| `fc3d1b7` | Canonical projection, periods and repeated-word estimate |
+| `3f52536` | Explicit window for integer starts |
+| `2d36553` | Rational extension and formal parse |
+| `81e2793` | Unrestricted switches and Lean replay |
+
+The following checkpoint adds the distributed-growth stress family
+and the updated resumption notes. The PR head is the live reference.
 See the [research log](shifted-runs-2026-12-12/README.md) and [continuation](../CONTINUATION.md).
 
 ## Archive · #58 · 12 December 2026 · Odd sources on the same section

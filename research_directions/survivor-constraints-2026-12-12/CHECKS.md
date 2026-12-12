@@ -38,3 +38,36 @@ their intermediate states. The maintained driver checks every step.
 Both were internal computations by the same researcher. There has been
 no external peer review or formal verification. The frozen report,
 its build and the historical Lean receipts are unchanged.
+
+## Unrestricted arms
+
+Run `python3 -B check_density.py` here after the two checks above. It uses
+Python 3.10+ and a C++17 compiler named `c++`. It builds
+[count_windows.cpp](count_windows.cpp) in a temporary directory.
+The [late endpoint lemma](LATE.md) and the infinite continuation bound
+are ordinary proofs. The following finite checks support [Theorem 3](DENSITY.md).
+
+The script verifies all 27 integer identities, the signs and the exact
+bounds for the geometric series. For r through 35 the signed forward
+steps, root returns and all cycle increments use arbitrary precision.
+At r from 36 through 40 the filter is relaxed. The signed C++ loop
+has absolute starting value below 2^27, tests the state against 2^52
+before every step, and uses at most 3^25 for the endpoint scale.
+Its shift numerators are below 2^51. Negative odd inputs use exact
+division of an even numerator. The total mass calculation uses rational
+arithmetic throughout.
+
+| r | Retained counts in order |
+|---|---|
+| 14–26 | all zero |
+| 27–35 | 1, 3, 7, 13, 27, 65, 137, 265, 538 |
+| 36–40 | 24593, 50489, 102851, 208731, 422038 |
+
+The tail upper bound rounded up to millionths is 1554. For the two
+units the finite ceilings are 7225 and 21506 millionths. Adding before
+rounding gives 8778 and 23059 millionths respectively. Only the
+weaker 0.009 and 0.024 bounds appear in the theorem.
+
+In development an incorrect auxiliary test for an upper approximation
+to log base 2 of 3 failed. The stated proof and passing check use
+3^5 < 2^8. No rounding of logarithms enters the certificate.

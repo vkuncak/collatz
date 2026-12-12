@@ -4,6 +4,18 @@ Research checkpoint opened 12 December 2026 on `research/survivor-constraints-20
 The base is main at `7e7fa809a5ff6d4d70744f4e0aa1b261d0bf077d` after PR #46.
 One researcher owns this branch and the shared guidance. No other heads are imported.
 
+## Main results
+
+* [Theorem 3](DENSITY.md) bounds **all** early mergers, including those
+  with arbitrarily long incoming arms. In the two stress progressions
+  less than 0.9% and 2.4% respectively can merge by the exit, in relative
+  natural density. Every such merger has at least 21 excess odd steps.
+* [Lemma 2 and Theorem 2](LATE.md) control arbitrarily late visits and
+  give computable natural densities for each fixed forward word. They
+  justify passing from a union of congruences to ordinary integers.
+* [Theorem 1](EARLY.md) gives an unbounded source-dependent lower bound.
+  [Checks and exact output](CHECKS.md) are part of the proofs.
+
 ## Decision
 
 Keep the shortcut map $T(2m)=m$, $T(2m+1)=3m+2$, and
@@ -63,18 +75,15 @@ For example the all-odd continuation is still possible at every depth.
 This proof concerns complete refinements. It gives no fresh random
 bits to a fixed integer and does not settle the [long-ascent sample](../../research_report/sections/sufficient_ascent.tex).
 
-## Research program
+## What remains
 
-1. [Theorem 1](EARLY.md) proves the proposed odd-count obstruction
-   through the specified exit. See [reproduction and scope](CHECKS.md).
-   Unbounded incoming arms remain a real issue.
-2. Derive a new restriction on the actual surviving orbit, using the
-   original height and ordered digits. Aim for a statement uniform in
-   the source, with an explicit account of what can still survive.
-3. Investigate whether such restrictions can force compression, or
-   force descent in the high-complexity case. The [finite-complexity
-   argument](../../research_report/sections/paper173_descent.tex) supplies
-   a conditional route. High complexity alone gives no randomness.
+The results above move the general search past the specified exit.
+A least counterexample in either progression must have more than
+$3.3h$ odd inputs in the next $6h$ steps when $h\ge45$. Determine
+what forces a reduction among the remaining high-odd-count words
+while retaining the original source and all transfer conditions.
+The [finite-complexity argument](../../research_report/sections/paper173_descent.tex)
+supplies a conditional route. High complexity alone gives no randomness.
 
 Universal convergence and complete smaller-source coverage remain open.
 This component is separate from the frozen report and guide.

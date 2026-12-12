@@ -12,16 +12,16 @@ The result codes below follow the research notes. R0–R7 in this part are local
 
 | Pages | Question | Main argument |
 |---|---|---|
-| 368–378 | What does the induction require? | [`51](sections/december_strategy.tex) gives the exact fixed-pair domains, recursive inverse families, failure at valuation 17, six forward returns and the conditions on a complete resolver. |
-| 379–381 | What must a least counterexample satisfy? | [`52](sections/december_least.tex) bounds the cumulative correction by $5/4$ above an explicit height and derives the shortest representation test at each eligible prefix. It also gives a separate count on full binary refinements. |
-| 382–392 | How long could a merger take? | [`53](sections/december_early.tex) bounds the odd-count excess. [`54](sections/december_late.tex) controls arbitrarily long incoming paths. [`55](sections/december_density.tex) and [`56](sections/december_delay.tex) bound the relative density of early success, including any further prescribed run of odd steps. |
-| 393–401 | How can two ascents be compared? | [`57](sections/december_align.tex) gives the explicit finite families. [`58](sections/december_coalescence.tex) proves the affine coalescence theorem. [`59](sections/december_applications.tex) transfers it to actual Mersenne parameters and a separate comparison inside $S$. |
-| 402–404 | Can one choose the smaller member before seeing the tail? | [`60](sections/december_bridge.tex) gives $(9x-103)/16$, the two continuations after the exact odd run and the equivalence of unrestricted $k,9k+2$ intersection with Collatz. |
-| 405–408 | What happens beyond the free digits? | [`61](sections/december_descent.tex) proves the relative test in guide equation (6.11), first descent concentration and the progression theorem. The asymptotic threshold is ineffective. |
-| 409–414 | What can be proved at individual exceptions? | [`62](sections/december_individual.tex) restricts repeated factors and unequal clocks. [`63](sections/december_allgaps.tex) constructs actual parameter classes delaying every smaller Mersenne comparison simultaneously. |
+| 368–378 | What does the induction require? | [§51](sections/december_strategy.tex) gives the exact fixed-pair domains, recursive inverse families, failure at valuation 17, six forward returns and the conditions on a complete resolver. |
+| 379–381 | What must a least counterexample satisfy? | [§52](sections/december_least.tex) bounds the cumulative correction by $5/4$ above an explicit height and derives the shortest representation test at each eligible prefix. It also gives a separate count on full binary refinements. |
+| 382–392 | How long could a merger take? | [§53](sections/december_early.tex) bounds the odd-count excess. [§54](sections/december_late.tex) controls arbitrarily long incoming paths. [§55](sections/december_density.tex) and [§56](sections/december_delay.tex) bound the relative density of early success, including any further prescribed run of odd steps. |
+| 393–401 | How can two ascents be compared? | [§57](sections/december_align.tex) gives the explicit finite families. [§58](sections/december_coalescence.tex) proves the affine coalescence theorem. [§59](sections/december_applications.tex) transfers it to actual Mersenne parameters and a separate comparison inside $S$. |
+| 402–404 | Can one choose the smaller member before seeing the tail? | [§60](sections/december_bridge.tex) gives $(9x-103)/16$, the two continuations after the exact odd run and the equivalence of unrestricted $k,9k+2$ intersection with Collatz. |
+| 405–408 | What happens beyond the free digits? | [§61](sections/december_descent.tex) proves the relative test in guide equation (6.11), first descent concentration and the progression theorem. The asymptotic threshold is ineffective. |
+| 409–414 | What can be proved at individual exceptions? | [§62](sections/december_individual.tex) restricts repeated factors and unequal clocks. [§63](sections/december_allgaps.tex) constructs actual parameter classes delaying every smaller Mersenne comparison simultaneously. |
 | 415–416 | How does one compute the next visit to 20 modulo 27? | [§64](sections/december_return.tex) proves termination of the search and exact preservation of cycles. See the [Lean project](../lean/README.md) for the executable map and its formal proofs. |
 
-The development in Parts I–VII and the appendices retains the earlier hypotheses, conditional results and historical questions. The introduction and `51 point to the later answers. All 444 earlier statement environments and 423 proof environments are preserved verbatim.
+The development in Parts I–VII and the appendices retains the earlier hypotheses, conditional results and historical questions. The introduction and §51 point to the later answers. All 444 earlier statement environments and 423 proof environments are preserved verbatim.
 
 ## Reproduction and scope
 

@@ -1,8 +1,83 @@
 # Research continuation checkpoint
 
-## 12 December 2026 · Affine pairs and direct descent
+## 12 December 2026 · First returns and the integrated editions
 
-The active branch is `research/affine-coalescence-2026-12-12` based directly on main at
+[PR #49](https://github.com/vkuncak/collatz/pull/49) merged at
+`cfcb4dc77275c3effb416106c43908006b104b2b` with published second parent
+`1c061551830a9fa17e3f81859b0ed8ed7bf07140`. The two trees were verified
+identical. This is the baseline for the single follow-up branch
+`docs/december-reading-links-2026-12-12` in
+[PR #50](https://github.com/vkuncak/collatz/pull/50). The lead owns
+navigation, the guide link fixes, validation and the handoff. No
+mathematical claims or Lean sources change in this follow-up.
+
+The merge preceded the final link update. Pushing that update recreated
+the former #49 branch at [09316be](https://github.com/vkuncak/collatz/commit/09316be2200ed38dde0822b9527c3d01dfeb273d).
+Its documentation changes were carried forward onto the merged main
+tree. That reference is historical. No other work was imported.
+
+### Research and formalization checkpoints
+
+[PR #49](https://github.com/vkuncak/collatz/pull/49) used branch
+`docs/december-results-2026-12-12` from main at
+`552f66ba8f9be0a5febe29b5930c9dec6b2fed17`. This merge of
+[PR #48](https://github.com/vkuncak/collatz/pull/48) contains the published
+research head `a8cef786017a193080fd4c3193190e198a4abd06` as its second
+parent. Its tree was verified identical to that head. No other heads
+were imported. The lead owns the Lean project, both reading editions,
+the generated catalogues, shared navigation and publication.
+
+| Commit | Contents |
+|---|---|
+| [f917de8](https://github.com/vkuncak/collatz/commit/f917de8e655701999291d28c155441c9e560a6a7) | Integrate the mathematical results through #48 in §§51–63. |
+| [2fca611](https://github.com/vkuncak/collatz/commit/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150) | Lean 4.37.0-rc1 cycle sufficiency, first returns, finite loop equivalence and replay. |
+| [bcde9ab](https://github.com/vkuncak/collatz/commit/bcde9ab0154024779db0d7970cc2959f23690932) | Report with verified cycle proof in §64 and separate scope for earlier formal records. |
+| [1c06155](https://github.com/vkuncak/collatz/commit/1c061551830a9fa17e3f81859b0ed8ed7bf07140) | Guide tutorial, resumption plan, statement catalogue and validation. |
+
+### Resume from the current result
+
+[Guide §4.18](guide/collatz_research_guide.md#418-a-first-return-map-on-the-cycle-visits)
+and [report §64](research_report/sections/december_return.tex) give the
+new constructive argument. The [Lean project](lean/README.md) proves
+the pointwise equivalence of ordinary and shortcut convergence, every
+nontrivial cycle's visit to 20 modulo 27, and the exact correspondence
+between nontrivial shortcut cycles and positive loops of `jumps` on
+that residue class. The rank strictly decreases until one or a visit.
+It may increase on leaving the class. A terminating first-return
+computation therefore gives neither a bound on the number of returns
+nor a decision procedure for the existence of a nontrivial cycle.
+
+* For cycles, work on the positive loops of the exact evaluator
+  [`next?`](lean/Collatz/Return.lean). Retain the positive gap and actual
+  first-return guard for each transition. One way forward is to
+  constrain a least member on such a loop using the shortest-prefix
+  conditions with their height and distinctness premises explicit.
+  Excluding positive loops would still leave divergent trajectories.
+* For the global induction, pursue the inherited `1^n01` branch. The
+  comparison leaves `k,9k+2`. Retain the original source and both clocks,
+  or prove another smaller-$S$ reduction. The unrestricted all-$k$
+  claim is equivalent to Collatz.
+* For Mersenne inputs, gap one suffices in relative density one, even
+  inside each fixed class missed by the earlier finite test. A single
+  prescribed integer can be exceptional. Do not impose a constant
+  tail deadline, even with every smaller exponent available.
+* The old guide equation (6.11) is now proved with exponential decay.
+  See D12–D13. The progression theorem requires a positive linear
+  margin of free bits. It cannot discard any prescribed exception.
+
+### Reproduction
+
+See [guide verification](guide/VERIFICATION.md) and the [Lean output](lean/verification.txt).
+Tests of both December studies and the archive and report source
+checks passed. The guide's pinned snapshot includes all 171 report
+inputs. For detailed proofs start with [Part VIII](research_report/README.md).
+The historical records below keep their original scope.
+
+---
+
+## Research record at the merge of #48 · Affine pairs and direct descent
+
+The research branch was `research/affine-coalescence-2026-12-12` based directly on main at
 `c8d95ce40461909dc6ffd09900d6669e8022cfe5`. This is the merge commit
 of [PR #47](https://github.com/vkuncak/collatz/pull/47). Its second parent
 is the verified published head `c453c088eee2def5af9d8ec1e1f76205083cc5b1`.
@@ -39,9 +114,7 @@ The first published checkpoint is `c7d97d27027b312c97534952e7f544fc2db53981`.
   rules out a constant post-ascent time even with a variable smaller
   exponent. All three new scripts are listed in the [verification record](research_directions/affine-coalescence-2026-12-12/CHECKS.md).
 
-The earlier report and guide are historical. The relative benchmark is now
-addressed in this supplement. Neither result supplies a pointwise
-induction rule. Seek a deterministic restriction on simultaneous
+The relative benchmark was addressed in this supplement and is now in both reading editions. The statistical results leave a pointwise induction rule open. Seek a deterministic restriction on simultaneous
 failures, retaining the actual start. A density-zero exceptional set
 can still contain a particular parameter or a least counterexample.
 

@@ -54,6 +54,9 @@ def main():
     assert refs<=ids,'Undefined local result references: '+repr(refs-ids)
     for name in build.PARTS[:9]:
         s=(OUT/'parts'/name).read_text()
+        for line in s.splitlines():
+            if not line.startswith(chr(96)*3):
+                assert line.count(chr(96)) % 2 == 0, f'Unbalanced inline code in {name}: {line[:90]}'
         assert s.count('$$')%2==0,'Unbalanced display delimiters: '+name
         assert not re.search(r'^#{1,3}.*(?:TODO|TBD|\.x\.)',s,re.M),'Unfinished section: '+name
     manifest=json.loads((OUT/'source_manifest.json').read_text())

@@ -1801,7 +1801,7 @@ $$
 
 Among all words with $k$ odd inputs and the address of $U$, the actual word is shortest. Among these shortest words it uniquely maximizes the numerator offset.
 
-**Why the product matters.** Bounding every correction by a constant slightly larger than one would introduce an uncontrolled power of $t$. Instead, [report `52](../research_report/sections/december_least.tex) bounds the sum of their logarithms by $21/100$ over the whole set. In each interval of $3\cdot2^j$ consecutive integers, sort states by the odd count during the next $j$ steps. Each word allows at most two starting units. Each fixed count puts the endpoints in a shorter interval when the multiplier is small. Take the better of the word count and the recursive interval bound. At most $j$ states immediately preceding cycle entry need removal to make $T^j$ injective, charged once over all counts. The [exact recurrence and tail estimate](../research_directions/survivor-constraints-2026-12-12/SHORTEST.md) prove the uniform bound. The height hypothesis may be kept explicit, or deduced for a counterexample from the published verification below $2^{71}$ discussed in Chapter 3.
+**Why the product matters.** Bounding every correction by a constant slightly larger than one would introduce an uncontrolled power of $t$. Instead, [report §52](../research_report/sections/december_least.tex) bounds the sum of their logarithms by $21/100$ over the whole set. In each interval of $3\cdot2^j$ consecutive integers, sort states by the odd count during the next $j$ steps. Each word allows at most two starting units. Each fixed count puts the endpoints in a shorter interval when the multiplier is small. Take the better of the word count and the recursive interval bound. At most $j$ states immediately preceding cycle entry need removal to make $T^j$ injective, charged once over all counts. The [exact recurrence and tail estimate](../research_directions/survivor-constraints-2026-12-12/SHORTEST.md) prove the uniform bound. The height hypothesis may be kept explicit, or deduced for a counterexample from the published verification below $2^{71}$ discussed in Chapter 3.
 
 Now $x\le y\le 2^dz/3^l$, while the product gives $z<(5/4)x3^k/2^t$. These two inequalities prove the claim. With $l=k$, shortening the word by even one step gains a factor two. At tied length a larger offset lowers $y$. Equal offsets force $y=x$, whose actual word is unique. The test must hold at **all** eligible prefixes of the same source.
 
@@ -1827,7 +1827,7 @@ $$
 
 The relative natural density of sources with any such meeting is strictly below $\delta_1=0.009$ for unit one and $\delta_2=0.024$ for unit two. With no further continuation the same upper bounds hold as upper limits in $[2^m,2^{m+1})$ for varying $h+n\le m/2000$ with $h\ge15$.
 
-**How to use the bound.** For $n=0$, [``53–55](../research_report/sections/december_density.tex) use the two small anchors $X_u$ to force excess and then count the permitted inverse congruences using S25. At the first $4h+2+15$ odd inversions from the padded exit the depth must already be at least $A+27$. [The extended calculation](../research_directions/affine-coalescence-2026-12-12/DELAYS.md) treats all $n$ by removing the odd run in the inverse calculation. The finite center, anchor and residue tables are proof inputs. They are documented in the [survivor](../research_directions/survivor-constraints-2026-12-12/CHECKS.md) and [delay](../research_directions/affine-coalescence-2026-12-12/CHECKS.md) checks.
+**How to use the bound.** For $n=0$, [§§53–55](../research_report/sections/december_density.tex) use the two small anchors $X_u$ to force excess and then count the permitted inverse congruences using S25. At the first $4h+2+15$ odd inversions from the padded exit the depth must already be at least $A+27$. [The extended calculation](../research_directions/affine-coalescence-2026-12-12/DELAYS.md) treats all $n$ by removing the odd run in the inverse calculation. The finite center, anchor and residue tables are proof inputs. They are documented in the [survivor](../research_directions/survivor-constraints-2026-12-12/CHECKS.md) and [delay](../research_directions/affine-coalescence-2026-12-12/CHECKS.md) checks.
 
 Fix $h$ and any proposed deadline $f(h)$. Choose $n$ so that $A+n\ge f(h)$. S26 leaves infinitely many integers without a meeting by that deadline. Even at $h=15$ the moving bound gives infinitely many inputs needing more than $\lfloor\log_2(x)/2000\rfloor$ source steps, with infinite waiting allowed. Thus the premises of S22 cannot hold on the full family.
 
@@ -1906,7 +1906,7 @@ open Collatz
 #eval jumps 2 74  -- none, since 74 returns to 20
 ```
 
-The rank may increase on leaving $S$. It bounds the time to **one** decision. It gives no bound on the number of successive visits before convergence. Finding an actual member of `CycleVisit` would itself settle the conjecture negatively. See [report `64](../research_report/sections/december_return.tex) and the [Lean checks](../lean/verification.txt).
+The rank may increase on leaving $S$. It bounds the time to **one** decision. It gives no bound on the number of successive visits before convergence. Finding an actual member of `CycleVisit` would itself settle the conjecture negatively. See [report §64](../research_report/sections/december_return.tex) and the [Lean checks](../lean/verification.txt).
 
 ## 4.19. Reading and continuation map
 
@@ -3081,7 +3081,7 @@ The [finite certificate](../research_directions/survivor-constraints-2026-12-12/
 
 **Corollary E25 (a separate version inside the sufficient set).** For each $L\ge163$ let $x=2^L a-1$ with $a>0$, $3^La\equiv3^{163}\bmod2^{59}$ and $2^La\equiv21\bmod27$. The same fraction $45945/131072$ of the $2^{18}$ further binary lifts gives a smaller-$S$ meeting by $L+77$.
 
-**Transfer.** In the definition of $Z$, replace $3^L$ by $3^La$. As $a$ varies by $27\cdot2^{59}$, the step of $Z$ is odd. This restores the same count. The comparison $y_g=2^{L-g}a-1$ must be lifted into $S$. At gap nine use $4y_9$. At gap seven, $y_7\equiv23\bmod27$ and the five inverse words in [report `57](../research_report/sections/december_align.tex) cover its nine lifts modulo 243. Their slopes are below 128 with nonpositive offsets. The lifted member is therefore smaller than $128y_7=x-127$. This extra argument is necessary because $N_L$ itself lies outside $S$.
+**Transfer.** In the definition of $Z$, replace $3^L$ by $3^La$. As $a$ varies by $27\cdot2^{59}$, the step of $Z$ is odd. This restores the same count. The comparison $y_g=2^{L-g}a-1$ must be lifted into $S$. At gap nine use $4y_9$. At gap seven, $y_7\equiv23\bmod27$ and the five inverse words in [report §57](../research_report/sections/december_align.tex) cover its nine lifts modulo 243. Their slopes are below 128 with nonpositive offsets. The lifted member is therefore smaller than $128y_7=x-127$. This extra argument is necessary because $N_L$ itself lies outside $S$.
 
 ## 5.14. Transferring a binary estimate to the thin sequence
 
@@ -3105,7 +3105,7 @@ $$
 
 with the values in the table. For $n=\lfloor\log_2 M\rfloor>m$ each class modulo $2^n$ fixes $s\bmod 2^{n-m}$, allowing at most $2^{m+1}+1$ occurrences on each row and parity. Multiply by the number of failed classes. Bounded $n\le m$ is absorbed in the constant. $\square$
 
-In particular **gap one alone suffices in density one**, even within each of the 170,254 classes missed by the short two-gap test. Each such progression has a fixed positive proportion of all parameters. Any fixed finite list of gaps works simultaneously in density one by a union bound. For the first $M$ parameters, except for $O(\log M)$ initial terms, $(3/2)^L>2^{\lfloor\log_2 M\rfloor}$. Thus these mergers can occur before descent. The gap-one failure order at this deadline is sharp on the $r$ and $j$ rows, even allowing both tail clocks through the deadline. [Report `63](../research_report/sections/december_allgaps.tex) gives the matching lower bound.
+In particular **gap one alone suffices in density one**, even within each of the 170,254 classes missed by the short two-gap test. Each such progression has a fixed positive proportion of all parameters. Any fixed finite list of gaps works simultaneously in density one by a union bound. For the first $M$ parameters, except for $O(\log M)$ initial terms, $(3/2)^L>2^{\lfloor\log_2 M\rfloor}$. Thus these mergers can occur before descent. The gap-one failure order at this deadline is sharp on the $r$ and $j$ rows, even allowing both tail clocks through the deadline. [Report §63](../research_report/sections/december_allgaps.tex) gives the matching lower bound.
 
 ## 5.15. What one prescribed exceptional input must satisfy
 
@@ -3135,7 +3135,7 @@ By parity coding the first left side is the common prefix length of the two futu
 
 **Theorem E28 (unequal tail clocks require a low state).** For fixed $C,\eta>0$, all sufficiently large $L$ and any $1\le g<L$, suppose $T^i(3^L-1)=T^j(3^{L-g}-1)$ with $0\le i,j\le CL$. If both paths stay at least $2^{\eta L}$ after their ascents through the meeting, then $i=j$, the shorter ascent's tail has exactly $g$ more odd inputs, and the meeting is an identity on the full binary class modulo $2^i$.
 
-**Reason.** The products correcting the two leading terms differ from one by $O_C((L+1)2^{-\eta L})$. Two products of powers of two and three of at most exponential height cannot have ratio this close to one infinitely often without equality, by the fixed two-dimensional Subspace Theorem argument in `62. Unique factorization matches both exponents. Slopes agree, and agreement at one input matches the intercepts. For fixed $g$ and $0<\eta<\kappa/2$, the height hypothesis is automatic through $\lfloor(\kappa-2\eta)L\rfloor$ tail steps. The **total** clocks still differ by $g$.
+**Reason.** The products correcting the two leading terms differ from one by $O_C((L+1)2^{-\eta L})$. Two products of powers of two and three of at most exponential height cannot have ratio this close to one infinitely often without equality, by the fixed two-dimensional Subspace Theorem argument in §62. Unique factorization matches both exponents. Slopes agree, and agreement at one input matches the intercepts. For fixed $g$ and $0<\eta<\kappa/2$, the height hypothesis is automatic through $\lfloor(\kappa-2\eta)L\rfloor$ tail steps. The **total** clocks still differ by $g$.
 
 ## 5.16. Why trying every smaller exponent has no constant deadline
 
@@ -3149,7 +3149,7 @@ For fixed $0<\epsilon<1/\log_2(3/2)$ and all sufficiently large $L$ in these cla
 
 **Construction.** Choose the unique lift $Z_j\equiv-1\bmod2^n$. At depth 18 it is $j\equiv225921\bmod262144$. The next $n$ source inputs are odd. For an aligned identity, the comparison must have an excess $d=l-g-19\ge0$ after 59 steps, where $l$ is its odd count. Thus $g\le40$. The [finite calculation](../research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md) leaves only gaps 1 through 10, with companion state $3^d(Z+1)-m$. Each has $m\le0$ or $m>2^d$. At the signed center $Z=-1$, agreement requires $T^t(-m)=-1$ with exactly $d$ even steps. In the first case the path is nonnegative. In the second, $d$ halvings cannot reduce the magnitude to one.
 
-For the elementary window, clearing powers of two makes the difference of leading powers divisible by a higher power of three than the signed offsets can reach. Both differences must vanish, forcing aligned clocks. The longer window uses the high-state argument of E28 with the exact formulas during the ascents. [Report `63](../research_report/sections/december_allgaps.tex) gives both bounds. These are ordinary integers with arbitrarily long finite delays. Choosing compatible lifts forever does not produce a single nonnegative integer parameter. Other smaller positive comparison sources remain available.
+For the elementary window, clearing powers of two makes the difference of leading powers divisible by a higher power of three than the signed offsets can reach. Both differences must vanish, forcing aligned clocks. The longer window uses the high-state argument of E28 with the exact formulas during the ascents. [Report §63](../research_report/sections/december_allgaps.tex) gives both bounds. These are ordinary integers with arbitrarily long finite delays. Choosing compatible lifts forever does not produce a single nonnegative integer parameter. Other smaller positive comparison sources remain available.
 
 ## 5.17. Resume the program without changing its quantifiers
 
@@ -3666,7 +3666,7 @@ $$
 \operatorname{poly}(b)\left(2^{-rb}+2^{R_i}e^{-2\beta^2 b/C}\right).
 $$
 
-Choose $r>0$ so small that $(2^J-1)r<\min(\zeta/2,\beta^2/(C\ln2))$. The sum is exponentially small, and $t2^{R_J}\le2^{\zeta b}$ eventually. This proves D12. [Report `61](../research_report/sections/december_descent.tex) records the full argument.
+Choose $r>0$ so small that $(2^J-1)r<\min(\zeta/2,\beta^2/(C\ln2))$. The sum is exponentially small, and $t2^{R_J}\le2^{\zeta b}$ eventually. This proves D12. [Report §61](../research_report/sections/december_descent.tex) records the full argument.
 
 ## 6.12. The relative descent question is settled
 

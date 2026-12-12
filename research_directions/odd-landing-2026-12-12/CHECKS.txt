@@ -1,0 +1,62 @@
+check_odd.py
+First-return coverage at odd counts through 1,2,3,4 [1, 7, 26, 81]
+Deadline 25 forced at 107210. Sharpness at four odds forced at 47.
+check_odd_source.py
+Verified 36 transitions and both inverse words.
+Nondecreasing examples among first 500,000 even indices {'right': 37985, 'direct': 6337, 'left': 5252, 'earlier right': 1151, 'induction': 148}
+check_one_sharp.py
+1 0 1000000 0 144 245
+9 7 100010010011 1 256/9 109/9
+27 6 10001010010011 1 1024/27 391/27
+27 19 100100010010011 1 2048/27 863/27
+81 12 1000101010010011 1 4096/81 1429/81
+81 42 10010001010010011 1 8192/81 3101/81
+81 49 10001100010010011 1 8192/81 3317/81
+243 39 1001000101010010011 1 32768/243 11351/243
+243 105 1000110001010010011 1 32768/243 11999/243
+243 112 1000101100010010011 1 32768/243 12863/243
+243 138 100010101010010011 1 16384/243 5311/243
+729 354 10001010101010010011 1 65536/729 20029/729
+2187 1974 1000101010101010010011 1 262144/2187 76471/2187
+delta 1 sharp fraction 1661/2187
+1 0 1000000 1 36 29
+3 0 100010011 1 16/3 -17/3
+9 0 1000001010011 1 256/9 -323/9
+9 4 100100010011 1 128/9 -139/9
+9 7 100010010011 0 256/9 109/9
+27 20 10001100010011 1 512/27 -601/27
+81 32 1000101100010011 1 2048/81 -2539/81
+243 41 100010101100010011 1 8192/243 -10561/243
+delta 0 sharp fraction 95/243
+check_sharp_odd.py
+45 disjoint progressions cover all targets
+595 inverse nodes, depth 44 max odd count 19
+No solution at 3295856 with budgets 28 28
+No solution at 107210 with budgets 162 9
+check_sparse.py
+Full-tree minima for k = 1,...,7: 0 0 0 0 0 1 2
+Index 6: short returns, 8/9-round finishes, 18 eight-round returns
+Eight-round return durations: latest minimum 34, earliest maximum 45, gap 11
+Uniform durations 64..88 and exact-round windows for k = 22,...,29
+Potential: 31781 positive entries, maximum 16243448 < 16W
+Completion: cost at most 3888 within 14 rounds for all positive states
+check_tighter.py
+One jump: 4489 expanding words through 19 odd steps, 134 disjoint classes covering 9334988 / 43046721
+0 1/3 0
+1 4/9 1/3
+2 40/81 13/27
+3 166/243 76/81
+4 1822/2187 715/729
+5 715/729 2182/2187
+6 2182/2187 6556/6561
+7 6556/6561 1
+111 disjoint classes, 1181079 parameters out of 3359232
+Density among indices 131231/47775744 with least period 429981696
+Direct comparison through output index 200000
+check_universal.py
+Height inequalities, final predecessors, prefix and constants checked.
+100000 inputs, 33861 nondecreasing, 5084 even nondecreasing, 3124 equalities for this even construction.
+check_window.py
+First 1000000 indices, retained 2747
+Distinct extras after (0, 16, 19, 32, 64, 128, 256) [271398, 119114, 91685, 32062, 4684, 201, 0]
+Final elimination at 252

@@ -1,0 +1,99 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+✔ [104/105] Built Collatz.SingleClass (609ms)
+Build completed successfully (105 jobs).
+'Collatz.OddSection.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSection.land' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSection.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSection.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSection.odd_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSection.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSource.source_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSource.pick_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSource.replace_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSource.universal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSource.single_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ClassImage.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ClassImage.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ClassImage.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ClassImage.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ClassImage.image_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ClassImage.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ClassImage.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Deletion.Direct.orbit_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Deletion.Direct.orbit_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Deletion.Direct.normalize_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Deletion.Direct.period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Deletion.Direct.positive_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Deletion.Direct.reaches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSource.same_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSource.odd_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSource.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.OddSource.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.reaches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.no_slower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.positive_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.decode_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.G_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.G_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.G_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.SingleClass.G_positive_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Selected.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Selected.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Selected.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Selected.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Selected.unique_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Collatz.Loops
+replaying Collatz.Sparse.Time
+replaying Collatz.Sparse.Small
+replaying Collatz.Sparse.Density
+replaying Collatz.Sparse.Waiting
+replaying Collatz.Sparse.Potential
+replaying Collatz.Sparse.Recurrence
+replaying Collatz.Sparse.Cycle
+replaying Collatz.Sparse.Search
+replaying Collatz.Sparse.Words
+replaying Collatz.Sparse.Depth
+replaying Collatz.Sparse.Growth
+replaying Collatz.Sparse.Counting
+replaying Collatz.Sparse.Interval
+replaying Collatz.Sparse.Basic
+replaying Collatz.Lift
+replaying Collatz.PeriodicBounds
+replaying Collatz.Direct
+replaying Collatz.Repetitions
+replaying Collatz.Landing
+replaying Collatz.DeleteEight
+replaying Collatz.Sparse
+replaying Collatz.Rank
+replaying Collatz.SingleClass
+replaying Collatz.Modification
+replaying Collatz.ThreeSmall
+replaying Collatz.ClassImage
+replaying Collatz.Retained
+replaying Collatz.OddSource
+replaying Collatz.Periodic
+replaying Collatz.FourHalves
+replaying Collatz.BinaryCount
+replaying Collatz.BinaryWords
+replaying Collatz.Dynamics
+replaying Collatz.ThreeHalves
+replaying Collatz.Residues
+replaying Collatz.Return
+replaying Collatz.Index
+replaying Collatz.Adjacent
+replaying Collatz.Compression
+replaying Collatz.OddSection
+replaying Collatz.Basic
+replaying Collatz.IndexHits
+replaying Collatz.Hit
+replaying Collatz.Branches
+replaying Collatz.DeleteFour
+replaying Collatz.Six
+replaying Collatz.Peaks
+replaying Collatz.PeriodicUniform
+replaying Collatz.AdjacentLanding
+replaying Collatz

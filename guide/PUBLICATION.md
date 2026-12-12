@@ -10,7 +10,9 @@ for ownership and the exact import.
 
 The PDF pins new research and Lean links to [the theorem checkpoint](https://github.com/vkuncak/collatz/tree/7cddb9cc43cb0860512f42ffeaeaaf0adc067ea6/research_directions/adjacent-runs-2026-12-12).
 The [reading notes](https://github.com/vkuncak/collatz/tree/2a79853d42f3c49bfbbd39df0c18b5dfff6726b8/research_directions/related-work-notes-2026-12-12)
-retain the #55 snapshot. The report and inherited research remain at
+retain the #55 snapshot. Links within the guide point to the
+[verified reading edition](https://github.com/vkuncak/collatz/tree/edca5de354b4ca76a7555f595aac19355ea25177/guide).
+The report and inherited research remain at
 the prior report baseline. The guide adds S36–S37 in §4.24, the new
 adaptive partner in §4.22, D19 in §6.18 and a revised §9.2.
 See [verification](VERIFICATION.md) for scope.

@@ -1,6 +1,7 @@
 -- Keep local research links usable when the PDF is opened outside the checkout.
 local baseline = '27c546d45036738731a2209d131194b2eab386c1'
-local guide_snapshot = '2a79853d42f3c49bfbbd39df0c18b5dfff6726b8'
+local guide_snapshot = 'edca5de354b4ca76a7555f595aac19355ea25177'
+local reading_snapshot = '2a79853d42f3c49bfbbd39df0c18b5dfff6726b8'
 local adjacent_snapshot = '7cddb9cc43cb0860512f42ffeaeaaf0adc067ea6'
 local live = {['README.md']=true,['CONTINUATION.md']=true,['AGENTS.md']=true,
               ['research_directions/BRANCHES.md']=true,['research_report/README.md']=true}
@@ -26,7 +27,9 @@ function Link(el)
      path:match('^lean/Collatz/Adjacent') or path=='lean/Collatz/FourHalves.lean' or
      path=='lean/CheckAdjacent.lean' or path=='lean/adjacent_verification.txt' then
     ref=adjacent_snapshot
-  elseif path:match('^guide/') or path:match('^research_directions/related%-work%-notes%-2026%-12%-12/') then
+  elseif path:match('^research_directions/related%-work%-notes%-2026%-12%-12/') then
+    ref=reading_snapshot
+  elseif path:match('^guide/') then
     ref=guide_snapshot
   elseif live[path] then ref='main' end
   el.target='https://github.com/vkuncak/collatz/'..kind..ref..'/'..path..fragment

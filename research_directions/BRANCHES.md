@@ -7,7 +7,8 @@
 second parent `6cd4be1273ab45ed930c36a2d6143a6a5c6a4bc6`.
 The [working branch](https://github.com/vkuncak/collatz/compare/main...research/shifted-runs-2026-12-12)
 `research/shifted-runs-2026-12-12` starts at this verified merge, with no
-imports. One long-lived PR carries all checkpoints. The lead owns
+imports. [Draft PR #59](https://github.com/vkuncak/collatz/pull/59) carries all
+checkpoints starting with `0d474d5`. The lead owns
 the acceleration instances, tests of global strategies, integration
 and publication. Parallel contributors own the shifted run identities,
 general acceleration, transition comparisons, valuation obstructions

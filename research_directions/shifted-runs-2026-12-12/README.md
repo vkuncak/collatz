@@ -12,4 +12,8 @@ combine into a well-founded argument over actual transitions.
    measure. This gives a reason to accelerate the run and test the
    remaining transitions. [Numerical replay](check_run.py).
 
+2. [Exact acceleration in Lean](ACCELERATION.md). The skip removes
+   any number of guarded steps, preserves the convergence and cycle
+   questions, and projects the least period by counting visits.
+
 These are partial results. Universal convergence remains open.

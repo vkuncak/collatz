@@ -19,6 +19,7 @@ estimate, implementation of returns and independent proof checks.
 | [a0d77cf](https://github.com/vkuncak/collatz/commit/a0d77cf31a7e9c129ae6536d3e59f3751932f473) | Smaller adaptive partners, bounded mergers, image estimates and two recurrent subsets. |
 | [5ae875d](https://github.com/vkuncak/collatz/commit/5ae875d43ecc6f3bc34eab13f7d33453c91ed3bf) | Part IX of the report, §§65–76. |
 | [b12f9bc](https://github.com/vkuncak/collatz/commit/b12f9bcb8f16c79f87b1c5accd45747ff9e24d79) | Report with the comparison to Yolcu, Aaronson and Heule and to Tao. Source snapshot for the guide. |
+| [bb2fb94](https://github.com/vkuncak/collatz/commit/bb2fb943f1eef149d03fe488b2812d79d0ae7276) | Guide examples S31–S35 and D14–D16. The PDF links to this snapshot for guide files. |
 
 [Proofs and checks](sparse-descent-2026-12-12/README.md) · [Lean](../lean/MODIFICATION.md) · [Reading editions](../guide/PUBLICATION.md) · [Handoff](../CONTINUATION.md) · [All checkpoints](https://github.com/vkuncak/collatz/pull/54/commits)
 

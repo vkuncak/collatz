@@ -8,7 +8,7 @@ See the [build details](build_summary.json), [validation](guide_validation.json)
 ## Reading editions
 
 * Used Pandoc 3.1.11.1 and TeX Live via `latexmk`. The final guide log records one underfull box, no overfull boxes, missing glyphs, undefined controls or unresolved references.
-* Checked chapter assembly, result identifiers, references and display delimiters. All 574 relative-link occurrences resolve to existing local targets, representing 371 distinct links. The checks do not certify external websites.
+* Checked chapter assembly, result identifiers, references and display delimiters. All 574 relative-link occurrences resolve to existing local targets, representing 371 distinct links. The PDF checks covered 629 repository links in the guide and 894 in the report, including 70 to an earlier source snapshot. The checks do not certify external websites.
 * Checked 2,175 files outside the guide against the [report snapshot](https://github.com/vkuncak/collatz/tree/b12f9bcb8f16c79f87b1c5accd45747ff9e24d79). The validation lists the shared navigation files changed since that snapshot.
 * Rebuilt both catalogues. The 183 report inputs contain 500 statement and 476 proof environments. All section files are included. The [report validation](../research_report/report_validation.json) also checks that all 484 earlier statements and 463 earlier proofs are preserved verbatim.
 * Checked the source manifest and the historical archive integrity. Reproduction commands are in the [report instructions](../research_report/README.md).

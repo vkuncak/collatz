@@ -14,6 +14,7 @@ literature from #51–53 alongside the work on descent and counting in #54.
 | [7f7bd4e](https://github.com/vkuncak/collatz/commit/7f7bd4e3aeb4b3070c80f7e34c0cf7d1e5de72fb) | Kernel replay for the Lean project including the two modifications. |
 | [a0d77cf](https://github.com/vkuncak/collatz/commit/a0d77cf31a7e9c129ae6536d3e59f3751932f473) | Mathematical sources for the report, including the new finite checks. |
 | [b12f9bc](https://github.com/vkuncak/collatz/commit/b12f9bcb8f16c79f87b1c5accd45747ff9e24d79) | Report, component and file catalogues, and bibliography source for this guide. |
+| [bb2fb94](https://github.com/vkuncak/collatz/commit/bb2fb943f1eef149d03fe488b2812d79d0ae7276) | Guide examples S31–S35 and D14–D16. The PDF links to this snapshot for guide files. |
 
 The guide uses live links for shared navigation. The [verification record](VERIFICATION.md)
 separates what was checked in Lean from the new mathematical arguments.

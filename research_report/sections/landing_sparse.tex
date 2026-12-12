@@ -1,0 +1,246 @@
+\clearpage
+\section{Nested ternary tests and a sparse first return}
+\label{land:sparse}
+The tests here are the actual predicates of the Lean project.
+For $d\ge3$ let $A_d$ be the list defined by the reverse search
+below. Use $D(k)=\max(3,\lfloor\log_3 k\rfloor)$ for $k>0$, $D(0)=3$
+and $\mathcal A=\{k:k\bmod3^{D(k)}\in A_{D(k)}\}$.
+\source{research_directions/index-restrictions-2026-12-12/SPARSE.md}
+\source{lean/Collatz/Sparse.lean}
+
+\begin{theorem}[Nested ternary landing tests]\label{land:general}
+The lists $A_d\subseteq[0,3^d)$ contain distinct residues. They
+start with $6,9,15,18,24,26$ and reduce into every earlier list
+down to depth three. For every fixed $d\ge3$, each index orbit
+avoiding zero visits $\mathcal A$ and $A_d$ simultaneously infinitely
+often. On a positive cycle a single position passes all depths.
+For every $a,n\ge0$,
+\[
+ |A_d|^{20}\le729^{20}(3^d)^{19},\qquad
+ |\mathcal A\cap[a,a+n)|^{20}\le4374^{20}n^{19}.
+\]
+Convergence on $\mathcal A$ alone is equivalent to Collatz.
+\end{theorem}
+\begin{proof}
+We give the argument in stages. The constants above and the waiting
+bound below are checked in the cited Lean files. All residue tests
+in this part are on the index unless shortcut coordinates are indicated.
+\subsection{Finding distinguished visits}
+
+Write \(R=\{182,263,425,506,668,722\}\bmod729\) in shortcut coordinates.
+The \href{\repobase research_directions/index-restrictions-2026-12-12/GRAPH.md}{six-class theorem} supplies infinitely many visits to
+\(R\) whenever the positive trajectory avoids 1. Start the clock at its
+first such visit. All subsequent values are units modulo 3.
+
+Give a shortcut step with parity \(b\) the integer score \(317b-200\).
+Write \(s(t)=317o_t-200t\) for the running sum, where \(o_t\) counts the
+odd inputs before time \(t\). This score strictly overestimates
+200 times the logarithmic gain in base two on odd inputs of a
+nonconverging orbit. Indeed for \(n>16384\),
+
+\[
+ (3+1/n)^{200} < 2^{317}.
+\]
+
+The checker verifies this inequality at 16384 with integer powers.
+It verifies descent for every start from 2 through 16384 in at most
+105 shortcut steps. Strong induction gives convergence there. Thus on
+an orbit avoiding 1, for a fixed \(\delta=317-200\log_2(3+1/16384)>0\),
+
+\[
+ s(t)-s(i)\ge 200\log_2(x_t/x_i)+\delta(o_t-o_i),
+ \qquad 0\le i\le t. \tag{1}
+\]
+
+There are infinitely many odd inputs, since an infinite tail of
+halvings is impossible. Consequently \(s(t)\to+\infty\) even for a
+hypothetical positive cycle. Select the visits to \(R\) at which \(s\)
+is at least as large as at all earlier \(R\) visits. There are
+infinitely many of them. We call these score records.
+
+\subsection{Controlling the part between two visits}
+
+The following small integer table is defined and checked in
+\texttt{potential()} in \href{\repobase research_directions/index-restrictions-2026-12-12/sparse.py}{sparse.py}. Start with value \(p=0\)
+on \(R\), leave other residues unset, and propagate maxima along
+\(u\to v=365(3^b u+b)\bmod729\). Do not update entries of \(R\) or
+propagate out of 728 or 364. After stabilization, every unit except
+364 is assigned. Verify for every edge with \(u\ne728,364\) among
+these units and \(v\notin R\) that
+
+\[
+ p(v)\ \ge\ p(u)+317b-200 .
+\]
+
+Set \(P=p\) except for \(P(728)=400\) and \(P(364)=200\). The maximum of
+\(P\) is 502. The checker tests the inequalities on \(p\) \textbf{before}
+changing these two values. It checks all 486 unit residues or their
+stated exclusions, so the relaxation need not be trusted.
+
+For any score record at time \(t\) and any \(0\le i\le t\) we have
+
+\[
+ 200(t-i)-317(o_t-o_i)\le P(x_i\bmod729). \tag{2}
+\]
+
+For an ordinary residue, start at the last \(R\) visit at or before
+\(i\). The segment to \(i\) cannot contain 728 or 364 because escaping
+them leads directly to \(R\). The potential bounds the gain on this
+segment, and the score at its start is at most \(s(t)\). For 728
+the remaining path to \(R\) has some number of odd steps and then
+two steps, with total score at least \(-400\). For 364 just one step
+remains. Apply the record inequality at this next visit, which is
+no later than \(t\). This proves (2) in all cases.
+
+\subsection{An algorithm using only the low ternary digits of the index}
+
+Given \(k\bmod3^d\), take the representative \(0\le k<3^d\).
+Start at \(v=27k+20\) and reject if \(v\bmod729\notin R\). Run a
+backward search, branching at each step as follows.
+
+\begin{itemize}
+\item
+  The even predecessor is \(2v\).
+\item
+  For \(v\equiv2\bmod3\), also try the odd predecessor \((2v-1)/3\).
+\item
+  At each node, with \(\ell\) steps taken and \(j\) odd inversions,
+  require \(3\nmid v\) and \(200\ell-317j\le P(v\bmod729)\).
+\item
+  Accept the index as soon as any path passes these tests with
+  \(h=d-3\) odd inversions. Otherwise reject.
+\end{itemize}
+
+The score bound gives \(200\ell\le317h+502\), so the test is finite.
+It depends only on the initial residue. After \(j\) odd inversions
+a change of \(3^d\) in \(k\) changes the current \(v\) by
+\(2^\ell 3^{d+3-j}\), a multiple of 729 through \(j=h\). All guards,
+including the odd inversion, are therefore unchanged. Positivity
+holds even with the least representative because an allowed odd
+inversion has input at least 2. Truncating a successful path proves
+the nesting assertion.
+
+A score record with at least \(h\) preceding odd inputs supplies the
+required path by (2). This proves recurrence for every fixed depth.
+For the adaptive depth use \(x_t\le 2^{o_t}x_0\). It implies
+
+\[
+ \log_3 k_t \le \log_3 x_0+o_t\log_3 2
+\]
+
+at a visit with index \(k_t>0\). As \(\log_3 2<1\), eventually
+\(D(k_t)-3\le o_t\). Thus the \textbf{same} records eventually pass the
+adaptive test too.
+
+\subsection{Counting the possible endpoints}
+
+For \(h\ge1\) stop the reverse path just at its \(h\)th odd inversion.
+Written forward, its first letter is odd. Its length is at most
+\(L=\lfloor(317h+502)/200\rfloor\). The number of such binary words
+is at most
+
+\[
+ \sum_{\ell=h}^L\binom{\ell-1}{h-1}=\binom{L}{h}.
+\]
+
+A word of length \(\ell\) and odd count \(h\) has affine equation
+
+\[
+ 2^\ell x_{\rm end}=3^h x_{\rm start}+B.
+\]
+
+The word determines the endpoint modulo \(3^h\) since \(2^\ell\) is
+invertible there. There are at most \(3^6\) lifts to the full endpoint
+modulus \(3^{d+3}=3^{h+6}\), and hence at most as many possible
+indices per word. This is where the ternary modulus enters.
+
+For \(\alpha=317/200\), put
+\(\beta_\alpha=\alpha^\alpha/(\alpha-1)^{\alpha-1}\).
+The binomial theorem with \(z=1/(\alpha-1)\) gives
+
+\[
+ \binom{L}{h}\le(1+z)^L z^{-h}=O(\beta_\alpha^h).
+\]
+
+The strict inequality \(\beta_\alpha<3^{0.95}\) is the integer
+comparison \(317^{317}<3^{190}117^{117}200^{200}\), included in
+the checker. This proves the bound on \(|A_d|\).
+
+On \(3^d\le k<3^{d+1}\) the adaptive test takes at most
+\(2|A_d|\) indices for \(d\ge3\). Geometric summation bounds the count
+below \(X\) by \(O(X^{0.95})\). In an arbitrary interval of length
+\(X\ge27\), take \(d=\lfloor\log_3 X\rfloor\). Points below \(X\)
+are already accounted for. Every remaining candidate reduces
+into \(A_d\) by nesting, and each such residue occurs at most
+three times in the interval. This proves the uniform statement.
+
+\subsection{Search time and the outstanding quantifier}
+
+There is a uniform \(O(d+\log(x+1))\) shortcut time to reach 1 or a
+level-\(d\) candidate from any positive start \(x\). For the adaptive
+test the bound is \(O(\log(x+1))\). These count shortcut steps and
+exclude the cost of running the membership test.
+
+Indeed the first \(R\) visit or 1 takes \(O(\log(x+1))\) steps by
+\href{\repobase research_directions/index-restrictions-2026-12-12/GRAPH.md}{the graph bound}. At a first visit \(x_0\) its logarithm
+is \(O(\log(x+1))\), since a step at most doubles the value.
+Work from there, stopping the estimate if a value at most 16384
+is reached, since those starts have a uniform finite time to 1.
+Until that happens, (1) holds. It gives
+\(o_t\ge(200/317)(t-\log_2 x_0)\) and
+\(s(t)\ge\delta o_t-200\log_2 x_0\). Thus after a sufficiently large
+constant times \(d+\log_2(x_0+1)\), the score is at least \(317d\).
+Within another \(O(d+\log(x+1))\) steps there is an \(R\) visit or a
+small value, again by the graph bound. The highest score among the
+visits up through that visit is a record with at least \(d\) prior
+odds. For the adaptive test replace \(d\) in this argument by
+\(\lceil3\log_2(x_0+1)\rceil+3\). At this many prior odds the
+inequality in the reverse search guarantees enough history for the adaptive
+test. A strictly positive return can be found by starting one
+shortcut step later.
+
+The preceding proof gives \(\forall d\) infinitely many suitable
+visits. For a periodic orbit a maximum among its \(R\) visits works at
+all depths by extending the past periodically. For an unbounded
+orbit the selected index may change with \(d\). A density tending
+to zero does not eliminate these orbits.
+
+The precise factors arise by absorbing the two-step allowance:
+the weighted word count to the power $200$ is at most
+$3^{190(d-3)+502}\le3^{190d}$. For an initial interval ending at
+$3^d$ induction gives a factor $2187$, since the next block has at
+most two copies of the preceding list and $2^{20}<3^{19}$. For a
+general interval of length $n$ take $3^d\le n<3^{d+1}$, split at
+$3^d$ and allow three copies in the upper part. The two bounds add
+to the factor $4374$. Smaller intervals follow by counting everything.
+
+Choose the score threshold large enough to cover both the fixed
+depth and the actual adaptive depth at the selected record. Restart
+on each tail. On a finite cycle, if each position failed at some
+depth then all positions would fail at the largest of these depths,
+contrary to recurrence. Finally a failing trajectory supplies an
+adaptive visit which itself fails. This proves sufficiency.
+\end{proof}
+
+\subsection{Executable form and scope}
+\source{lean/Collatz/Sparse/Recurrence.lean}
+\source{lean/Collatz/Sparse/Waiting.lean}
+\source{lean/sparse_verification.txt}
+
+The full statement is \texttt{Collatz.Sparse.general\_theorem}.
+The predicate \texttt{Ad d k} tests the current index without
+materializing the list. At depths three through ten the sizes are 6, 15, 30, 69, 140, 348, 944 and 2177. The function
+\texttt{sparseStep} takes the first positive $F$-return to
+$\mathcal A\cup\{0\}$. For instance $20149203$ returns to
+$168099$ in three applications of $F$. Reaching zero is preserved.
+
+For every positive $x$ and $d\ge3$, a strictly positive time to
+one or a simultaneous visit is bounded by
+\[
+ 60\,000\,000d+43\,000\,000\,000(\lfloor\log_2 x\rfloor+2)+1 .
+\]
+This bound counts shortcut steps, excluding evaluation of the predicate.
+The recorded run on Lean 4.37.0-rc1 replays 32 modules and prints
+29 axiom reports. The combined theorem depends only on
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+No external verified range for Collatz is assumed here.

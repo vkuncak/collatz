@@ -1,0 +1,133 @@
+\clearpage
+\section{A sharper count using every suffix}
+\label{land:ballot}
+\source{research_directions/sparse-formalization-2026-12-12/BALLOT.md}
+\source{research_directions/index-restrictions-2026-12-12/EXPONENT.md}
+
+\begin{proposition}[A ballot correction for landing indices]
+Put $B(c)=c^c/(c-1)^{c-1}$ and $\theta(c)=\log_3 B(c)$.
+For the unchanged tests of Section~\ref{land:sparse} take $c=317/200$.
+A refined version of the earlier exponential cover takes
+$c=\log_2 3$. In both cases the respective bounds are
+\[
+ O(B(c)^d/d^{3/2}),\qquad O(H^{\theta(c)}/\log^{3/2}(2H))
+\]
+for the fixed list and the adaptive count on every interval of length
+$H$. The exponents are $0.9499895495\ldots$ and $0.9499555271\ldots$.
+\end{proposition}
+\begin{proof}
+The second construction selects endpoints at actual maxima among
+visits to $R$ and uses the bounded product of the additive corrections
+proved in the cited exponent study. The first construction uses the
+same test as before. The ballot identity of \citet{andersen1954sums}
+provides the extra factor in the count.
+\subsection{Counting every prefix}
+
+Write \(o_j\) for the number of ones in the first \(j\) letters. For fixed
+\(c\) and \(C\ge0\) the number of binary words of length \(n\) satisfying
+
+\[
+ c\,o_j-j\ge -C\qquad(1\le j\le n)
+\]
+
+is \(O(\lambda^n/(1+n)^{3/2})\), where
+\(\lambda=2^{H_2(1/c)}\) and \(H_2\) is binary entropy. Prepend a fixed
+number \(b\) of ones with \(b(c-1)>C\). The resulting word has strictly
+positive weight on every nonempty prefix, so the
+\href{\repobase research_directions/sparse-formalization-2026-12-12/VASILYEV.md}{ballot estimate} applies with
+threshold \(1/c\).
+
+For clarity, the upper estimate works also for rational \(1/c\).
+Split a word at its \textbf{last} prefix minimum, including the empty prefix.
+Reverse the first part. Its prefixes have nonpositive weight, and the
+second part has strictly positive nonempty prefixes. This is a bijection
+with pairs of such words. In the logarithm of the two-variable generating
+function the nonpositive monomials belong to the first factor and the
+positive ones to the second. Thus the same formula for the strict
+positive factor holds with ties. The binomial tail starts at
+\(\lfloor n/c\rfloor+1\) and still has order \(\lambda^n/\sqrt n\) by
+Stirling and the geometric ratio bound since \(1/c>1/2\).
+
+Summing the prefix estimate over lengths up to \(L\) gives
+\(O(\lambda^L/(1+L)^{3/2})\). The lengths above \(L/2\) form a geometric
+sum after bounding the denominator below. The shorter lengths cost
+\(O(\lambda^{L/2})\). For \(L=cd+O(1)\) use \(\lambda^c=B(c)\).
+
+\subsection{The existing practical test}
+
+The search accepts only when \textbf{each} node on a successful path
+satisfies \(200j-317o_j\le P(v\bmod729)\le502\). Read the successive
+inverse steps as a word. Thus the preceding estimate holds with
+\(c=317/200\) and \(C=502/200\). We can prepend five ones.
+The length is at most \(\lfloor c(d-3)+C\rfloor\). Once the \(d-3\) odd
+inversions have been made, the word determines the shortcut endpoint
+modulo \(3^{d-3}\). At most \(3^6\) lifts give that endpoint modulo
+\(3^{d+3}\), each giving at most one index residue modulo \(3^d\).
+This proves the practical test's fixed-depth bound with the exact same test.
+
+\subsection{A refinement at the limiting exponent}
+
+Use Sections 2--4 of \href{\repobase research_directions/index-restrictions-2026-12-12/EXPONENT.md}{the graph exponent proof}.
+With \(h=d+3\), form two lists and intersect each level with the
+lifts of every earlier level. The first lists \(R\) endpoints modulo
+\(3^h\) of words beginning with 1, containing \(h\) ones and satisfying
+\(2^g\le 2^{109}3^h\) at length \(g\).
+The second lists positive integer fixed points in \(R\), reduced modulo
+\(3^h\), for length-\(g\) words with \(1\le o\le h\) ones and
+\(2^g\le 2^{100}3^o\). Each fixed point is determined by the affine
+formula. Read the addresses as indices after subtracting 20 and
+dividing by 27. Add to \textbf{both} lists
+the finite integer test
+
+\[
+ 2^j\le 2^{109}3^{o_j}
+ \quad\text{for every suffix of length }j,
+\]
+
+where \(o_j\) now counts ones in that suffix. In the fixed-point list
+orient the word so that the selected endpoint is the end of the period.
+Here is why these extra tests preserve the required visits.
+
+\begin{itemize}
+\item
+  For a mixed expanding closed walk, choose the record among the six
+  classes as in Section 2 of the cited exponent study. Every suffix ending there has logarithmic
+  multiplier at least \(-9\) in base two.
+\item
+  For an escaping positive trajectory choose an actual maximum so far
+  among the six classes. For the selected history ending at \(y\),
+  every suffix starts at \(u\le 2^9y\). The inputs are distinct.
+  The multiplicative correction is below \(2^{100}\) by Section 3 of the cited exponent study, so
+  \(2^j=3^{o_j}(u/y)\prod_{n\text{ odd}}(1+1/(3n))\le 2^{109}3^{o_j}\)
+  for \textbf{each} suffix.
+\item
+  On a positive nontrivial cycle take a maximum among its visits to
+  the six classes. If its least period has more than \(h\) odd inputs,
+  take the suffix beginning at the \(h\)th latest odd input. Otherwise
+  take exactly one least period ending at that maximum in the second
+  list. In either case every suffix uses distinct inputs and the same
+  argument applies. The period itself satisfies the original second
+  list bound since \(u=y\).
+\end{itemize}
+
+Consequently the selected visit still passes the required lower levels.
+The history needed on an escaping orbit is eventually available even
+at the adaptive depth by Section 4 of the cited exponent study. Reverse the words in the two lists.
+The new suffix guard gives the prefix estimate with \(c=\log_2 3\) and
+\(C=109\) (187 initial ones suffice). Both lists have length of word
+at most \(ch+109\). Every first-list word fixes an endpoint modulo \(3^h\),
+and every oriented second-list word fixes at most one rational point.
+Counting all words up to this length proves the refinement's
+fixed-depth bound. This improves the previous cover's upper estimate
+by a factor of \(d\).
+
+\subsection{Passing to any interval}
+
+For \(H\ge27\) take \(d=\lfloor\log_3 H\rfloor\). Above or at \(3^d\),
+all adaptive points project into level \(d\). Each residue occurs at most
+three times in \(H\) consecutive integers. Below \(3^d\), each block
+\([3^j,3^{j+1})\) with \(j\ge3\) costs at most twice the level-\(j\) count.
+Include the bounded initial segment and sum as before, since \(B(c)>1\).
+Replacing \(d\) by \(\lfloor\log_3 H\rfloor\) proves both uniform bounds
+after adjusting constants for \(1\le H<27\).
+\end{proof}

@@ -11,7 +11,7 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Affine Coalescence and Direct Descent},
+  pdftitle={Collatz Reduction Certificates: Sparse Visits and Smaller Sources},
   pdfauthor={Collatz Ordinal Research Project},
   pdfsubject={Pointwise restrictions, affine comparisons and relative density in Collatz dynamics}
 }
@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/a0d77cf31a7e9c129ae6536d3e59f3751932f473/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,45 +50,39 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{2fca611c0b42}}
+\newcommand{\snapshot}{\texttt{a0d77cf31a7e}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Affine coalescence and direct descent}
+  \large Sparse visits and smaller sources}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{12 December 2026\\[3pt]\small Survivor constraints and source-dependent meeting times\\
+\date{12 December 2026\\[3pt]\small Landing indices and two-sided counting\\
   \small Research snapshot \snapshot}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-A sufficient set for the Collatz conjecture is $S=20+27\mathbb Z_{\ge0}$.
-If each member beyond the base merges with a smaller member of $S$,
-induction and a theorem of Monks, Monks, Monks and Monks imply
-convergence for every positive integer. The universal step remains open.
-Section~\ref{dec:return} gives a Lean-verified search for the next
-visit to $S$ or to one, and a first-return map on nontrivial cycles.
+Every nontrivial positive cycle of the shortcut Collatz map visits
+$S=20+27\mathbb Z_{\ge0}$. Recording successive visits by their
+indices gives a natural self-map. A Lean proof gives nested ternary
+restrictions on those indices, one decidable target of uniform
+density zero and an executable first return. Every trajectory
+avoiding one visits the target infinitely often. On a cycle one
+position passes every depth.
 
-Part VIII studies what a failure of this step would require. For
-the prescribed prefix $(111100)^h0000011$, the same smaller source
-$(9x-103)/16$ works on half the binary refinements after each exact
-additional odd run. On two designated ternary progressions with
-$h\ge15$, no function of $h$ alone bounds the source time of a
-merger, even allowing arbitrary incoming lengths. The other half
-leads to the pair $k,9k+2$. The unrestricted intersection problem
-for these pairs is equivalent to Collatz.
+Part IX studies two routes from this reduction to pointwise statements.
+Explicit smaller partners certify strict return descent for an infinite
+family. A separate finite argument reduces the number of initial
+halvings at the least nonconverging member of $S$ to at most four.
+For counting distinct endpoints, a two-sided argument combines the
+$p$-adic Subspace Theorem with a bound on additive energy.
+It gives an interval exponent strictly below $H_2(\log_3 2)$
+on a further recurrent subset. This last estimate is ineffective.
 
-For fixed integers $d\ge0,b$, a proportion $1-O_{d,b}(n^{-1/2})$
-of binary classes give a common identity for the orbits of $X$ and
-$3^d X+b$ by time $n$. A valuation argument transfers the result
-to the residual Mersenne sequence. Almost every exponent there
-admits a merger with its immediate predecessor. We also exhibit
-classes that delay every smaller Mersenne comparison simultaneously.
-
-Finally, among $B$-scale inputs $2^B\le x<2^{B+1}$ with at least
-$\lfloor B/3\rfloor$ initial odd steps, the relative fraction failing
-direct descent by $2B$ is exponentially small. A Subspace Theorem
-argument controls parity after the freely varying digits run out.
-The estimate is asymptotic and leaves individual exceptions unresolved.
+The original universal convergence problem remains open. We distinguish
+it from convergence after sparse changes to the map, for which Part IX
+gives a formal proof. Parts I--VIII develop the earlier reduction
+certificates, survivor restrictions, affine comparisons and the relative
+long-ascent descent theorem.
 \end{abstract}
 
 \vfill
@@ -200,6 +194,21 @@ validation are supplied alongside this document in
 \input{sections/december_individual}
 \input{sections/december_allgaps}
 \input{sections/december_return}
+
+\clearpage
+\part{Sparse visits, smaller sources and two-sided counting}
+\input{sections/landing_index}
+\input{sections/landing_sparse}
+\input{sections/landing_prior}
+\input{sections/landing_modify}
+\input{sections/landing_ballot}
+\input{sections/landing_partners}
+\input{sections/landing_unit}
+\input{sections/landing_energy}
+\input{sections/landing_images}
+\input{sections/landing_seed}
+\input{sections/landing_past}
+\input{sections/landing_uniform}
 
 \clearpage
 \part*{Appendices}

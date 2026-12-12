@@ -13,7 +13,7 @@ crown statistics, the local finiteness criterion and independent
 checks. Commit `4765e85` records the first five reviews. Commit
 `64cba3a` adds four parallel reviews of Chang, Asli, Liu and Ramzy
 with a shared arithmetic checker. The lead integrates the guide, its
-bibliography and reading editions. The [handoff](../CONTINUATION.md)
+bibliography and reading editions at `17d35d8` and `2a79853`. The [handoff](../CONTINUATION.md)
 records scope and limitations. Local only, with one future PR planned.
 
 ## Archive · 12 December 2026 · #54

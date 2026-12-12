@@ -12,6 +12,9 @@ and [handoff](../CONTINUATION.md) record ownership and publication status.
 * `17d35d83ff8aa624efc35bab09136b27ecaeafb8` records the assembled
   Markdown, references and the final mathematical text of the notes.
   The original report catalogue remains pinned to `27c546d`.
+* `2a79853d42f3c49bfbbd39df0c18b5dfff6726b8` supplies the rendered
+  guide, verification record and collection for the PDF's internal
+  repository links. The final build changes those destinations only.
 
 This draft is local. Links from the PDF to the new Git objects require
 publication of the branch. The relative links in the Markdown work in

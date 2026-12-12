@@ -1,6 +1,6 @@
 -- Keep local research links usable when the PDF is opened outside the checkout.
 local baseline = '27c546d45036738731a2209d131194b2eab386c1'
-local guide_snapshot = '17d35d83ff8aa624efc35bab09136b27ecaeafb8'
+local guide_snapshot = '2a79853d42f3c49bfbbd39df0c18b5dfff6726b8'
 local live = {['README.md']=true,['CONTINUATION.md']=true,['AGENTS.md']=true,
               ['research_directions/BRANCHES.md']=true,['research_report/README.md']=true}
 local function normalize(path)

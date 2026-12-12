@@ -16,7 +16,9 @@ the first five reviews and `64cba3a` adds four more. Parallel reviews
 covered Chang, Asli, Liu, Ramzy and earlier sources. The lead owns the
 guide and its rebuild. See Chapter 3 for the literature, the paragraph
 after S27 for Hercher and the supplement to D17 for moving targets.
-The report and Lean sources are unchanged.
+The report and Lean sources are unchanged. The [publication record](guide/PUBLICATION.md)
+identifies the integrated text at `17d35d8` and the rendered edition at
+`2a79853`, the source for the PDF links. Publication is pending.
 
 * Cite Halbeisen and Hungerbühler (1997), Lemmas 4–5, for the
   Christoffel maximum. See the notes for the exact second maximum

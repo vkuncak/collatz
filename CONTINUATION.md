@@ -1,5 +1,24 @@
 # Research continuation checkpoint
 
+## 12 December 2026 · Shifted runs and transitions
+
+[PR #58](https://github.com/vkuncak/collatz/pull/58) merged at
+`ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631`. Its tree matches
+second parent `6cd4be1273ab45ed930c36a2d6143a6a5c6a4bc6`.
+The [working branch](https://github.com/vkuncak/collatz/compare/main...research/shifted-runs-2026-12-12)
+`research/shifted-runs-2026-12-12` starts at this verified merge, with no
+imports. One long-lived PR carries all checkpoints. The lead owns
+the acceleration instances, tests of global strategies, integration
+and publication. Parallel contributors own the shifted run identities,
+general acceleration, transition comparisons, valuation obstructions
+and Diophantine bounds.
+
+Start with the [live research log](research_directions/shifted-runs-2026-12-12/README.md).
+The first checkpoint records the chat observation on the shift
+$+45$. A strictly decreasing local exponent sum has to contend with
+resets. At each checkpoint identify whether the remaining problem
+differs structurally from the original one.
+
 ## 12 December 2026 · Odd sources on the same section
 
 [PR #57](https://github.com/vkuncak/collatz/pull/57) merged at

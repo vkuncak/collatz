@@ -1,6 +1,21 @@
 # Consolidated branch map
 
-## 12 December 2026 · Odd sources on the same section
+## 12 December 2026 · Shifted runs and transitions
+
+[PR #58](https://github.com/vkuncak/collatz/pull/58) merged at
+`ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631`. Its tree matches
+second parent `6cd4be1273ab45ed930c36a2d6143a6a5c6a4bc6`.
+The [working branch](https://github.com/vkuncak/collatz/compare/main...research/shifted-runs-2026-12-12)
+`research/shifted-runs-2026-12-12` starts at this verified merge, with no
+imports. One long-lived PR carries all checkpoints. The lead owns
+the acceleration instances, tests of global strategies, integration
+and publication. Parallel contributors own the shifted run identities,
+general acceleration, transition comparisons, valuation obstructions
+and Diophantine bounds.
+
+See the [research log](shifted-runs-2026-12-12/README.md) and [continuation](../CONTINUATION.md).
+
+## Archive · #58 · 12 December 2026 · Odd sources on the same section
 
 [PR #57](https://github.com/vkuncak/collatz/pull/57) merged at
 `92f4d61ae7e02e8f8ba66d55f98e7e2d0732ddc7`, with the same tree as

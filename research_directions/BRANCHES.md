@@ -2,6 +2,21 @@
 
 ## Active checkpoint · 12 December 2026
 
+The active branch is `research/affine-coalescence-2026-12-12` based directly on main at
+`c8d95ce40461909dc6ffd09900d6669e8022cfe5`. This is the merge commit
+of [PR #47](https://github.com/vkuncak/collatz/pull/47). Its second parent
+is the verified published head `c453c088eee2def5af9d8ec1e1f76205083cc5b1`.
+No other branch heads are imported. The lead owns the new research,
+proofs, checks and publication in [PR #48](https://github.com/vkuncak/collatz/pull/48).
+The first published checkpoint is `c7d97d27027b312c97534952e7f544fc2db53981`.
+
+[New component](affine-coalescence-2026-12-12/README.md) · [Continuation](../CONTINUATION.md)
+· [Published checkpoints](https://github.com/vkuncak/collatz/pull/48/commits)
+
+## Archive · 12 December 2026 · PR #47
+
+The branch designations below refer to the earlier checkpoints.
+
 The single active research branch is `research/survivor-constraints-2026-12-12`
 from main at `7e7fa809a5ff6d4d70744f4e0aa1b261d0bf077d`, following the merge of
 [PR #46](https://github.com/vkuncak/collatz/pull/46). The lead owns

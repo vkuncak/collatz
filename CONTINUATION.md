@@ -1,6 +1,53 @@
 # Research continuation checkpoint
 
-## 12 December 2026 · Least counterexamples
+## 12 December 2026 · Affine pairs and direct descent
+
+The active branch is `research/affine-coalescence-2026-12-12` based directly on main at
+`c8d95ce40461909dc6ffd09900d6669e8022cfe5`. This is the merge commit
+of [PR #47](https://github.com/vkuncak/collatz/pull/47). Its second parent
+is the verified published head `c453c088eee2def5af9d8ec1e1f76205083cc5b1`.
+No other branch heads are imported. The lead owns the new research,
+proofs, checks and publication in [PR #48](https://github.com/vkuncak/collatz/pull/48).
+The first published checkpoint is `c7d97d27027b312c97534952e7f544fc2db53981`.
+
+* [Coalescence](research_directions/affine-coalescence-2026-12-12/COALESCENCE.md) gives a sharp order of
+  the exceptional fraction for affine identities on binary classes.
+  [Applications](research_directions/affine-coalescence-2026-12-12/README.md) include density-one
+  gap-one mergers on the full residual sequence, also within each
+  remaining parameter class in #47.
+* [Relative descent](research_directions/affine-coalescence-2026-12-12/DESCENT.md) gives the tail
+  estimate sought in Guide Section 6.8. The arithmetic input is a
+  fixed two-dimensional Subspace Theorem inequality. The argument
+  applies uniformly to arbitrary prescribed prefixes with a positive
+  linear number of free digits under the stated horizon condition.
+
+* [Unbounded delay](research_directions/affine-coalescence-2026-12-12/DELAYS.md) extends the through-exit
+  obstruction to every further odd run. No time bound depending
+  only on the initial repetition count can suffice, even allowing
+  unbounded incoming arms.
+
+* [Explicit comparison](research_directions/affine-coalescence-2026-12-12/BRIDGE.md) gives a single
+  smaller member of S at every repetition count and an immediate
+  merger for the entire family with continuation `1^n00`. On
+  `1^n01` the comparison becomes k versus 9k+2. [Global proof
+  obligation](research_directions/affine-coalescence-2026-12-12/GLOBAL.md) shows the unrestricted
+  all-k intersection problem is equivalent to Collatz. Two examples
+  prove the need to allow unequal meeting times.
+
+* [Individual Mersenne words](research_directions/affine-coalescence-2026-12-12/POINTWISE.md) restrict
+  long repeated factors and high meetings. The [all-gap delay](research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md)
+  rules out a constant post-ascent time even with a variable smaller
+  exponent. All three new scripts are listed in the [verification record](research_directions/affine-coalescence-2026-12-12/CHECKS.md).
+
+The earlier report and guide are historical. The relative benchmark is now
+addressed in this supplement. Neither result supplies a pointwise
+induction rule. Seek a deterministic restriction on simultaneous
+failures, retaining the actual start. A density-zero exceptional set
+can still contain a particular parameter or a least counterexample.
+
+---
+
+## Historical checkpoint · 12 December 2026 · Least counterexamples
 
 The single active research branch is `research/survivor-constraints-2026-12-12`
 from main at `7e7fa809a5ff6d4d70744f4e0aa1b261d0bf077d`, following the merge of

@@ -54,4 +54,12 @@ combine into a well-founded argument over actual transitions.
    length of growth described by a fixed number of powers, charging
    each distinct base only once. [Checks](check_dictionary.py).
 
+8. [An explicit window for finite descent](WINDOW.md) gives
+   $K>1+A\log_2 3$ for integers in the report's local complexity
+   theorem. The starting-height threshold is still ineffective.
+   [Checks](check_window.py) at the actual checkpoints $H_r$ all
+   show descent for $1\le r\le9$, yet **none** meets the sufficient
+   factor-count test. A [plateau argument](PLATEAU.md) gives an
+   elementary alternative with a short cycle. [Checks](check_plateau.py).
+
 These are partial results. Universal convergence remains open.

@@ -10,6 +10,7 @@ The **12 December 2026** edition includes the landing dynamics, the general Lean
 |---|---|---|
 | Learn the shortcut map, actual words and induction | Chapters 1–3 and §4.1 | [Basic definitions in Lean](../lean/Collatz/Basic.lean) |
 | Compute the first return to 20 modulo 27 | §4.18, Theorem S30, including examples and a proof of termination | [Report §64](../research_report/sections/december_return.tex) and the [Lean evaluator](../lean/Collatz/Return.lean) |
+| Find the nine paper reviews and their mathematical consequences | Chapter 3, the discussion after S27, and the height estimate after D17 | [Individual notes, proofs and checkers](../research_directions/related-work-notes-2026-12-12/README.md) |
 | Compare the densities in the literature | §3.12 | [Report §67](../research_report/sections/landing_prior.tex) and [literature notes](../research_directions/sparse-formalization-2026-12-12/LITERATURE.md) |
 | Compute $F$, the nested ternary tests and the adaptive first return | §§4.19–4.21, S31–S33 | [General theorem in Lean](../lean/Collatz/Sparse.lean) and [worked tests](../research_directions/sparse-formalization-2026-12-12/README.md) |
 | Find a smaller adaptive source and test four initial halvings | §§4.22–4.23, S34–S35 | [Adaptive partners](../research_directions/sparse-descent-2026-12-12/adaptive/README.md) and [bounded mergers](../research_directions/sparse-descent-2026-12-12/inverse/README.md) |

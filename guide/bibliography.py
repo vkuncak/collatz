@@ -50,6 +50,11 @@ def build():
         dates=e.get('issued',{}).get('date-parts',[])
         year=str(dates[0][0]) if dates and dates[0] else 'n.d.'
         title=plain(e.get('title',key))
+        # Pandoc retains raw TeX inside this mixed prose and math title.
+        if key == 'ramzy2026':
+            title=e['title']
+            for expr in (r'L \in [1,2^k]', r'2^{\lceil\log_2(L)\rceil}/2'):
+                title=title.replace(expr,'$'+expr+'$')
         where=plain(e.get('container-title',e.get('publisher','')))
         vol=e.get('volume','')
         if vol: where+=' '+str(vol)

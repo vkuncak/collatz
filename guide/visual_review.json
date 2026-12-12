@@ -1,31 +1,29 @@
 {
   "date": "2026-12-12",
-  "method": "Poppler page renders, inspected visually. Numbers count PDF pages from the title page.",
+  "method": "PyMuPDF page renders inspected visually. Page numbers count the title page.",
   "reviewed_pages": [
+    16,
+    17,
+    18,
+    19,
     20,
     21,
+    22,
+    23,
     45,
-    46,
-    47,
-    48,
-    89,
-    90,
-    91,
-    92,
-    93,
-    111
+    94,
+    95,
+    164
   ],
   "focus": [
-    "Literature comparison and reading order",
-    "Index examples, nested residues, Lean evaluation and first returns",
-    "Modified maps, two-sided counts and return tests",
-    "Next pointwise problem",
-    "Lecture comparison and the two first-passage clocks"
+    "Chapter 3 literature comparisons, mathematical notation and reading order",
+    "Hercher's merger after S27",
+    "Height dependence of the classical predecessor bound after D17",
+    "The withdrawn preprint and Ramzy's two bibliography entries"
   ],
   "adjustments": [
-    "Transposed the residue table to keep all six depths together.",
-    "Kept the Lean example and its output together on page 47.",
-    "Separated the density comparison from the calculation of the time constants."
+    "Kept the pointwise division test together on page 20.",
+    "Kept the shifted rotation calculation and the shrinking target together on page 22."
   ],
-  "limits": "Sample visual review. Automated text, link and page boundary checks cover the whole PDF."
+  "limits": "Visual inspection of selected pages. Automated checks cover text bounds and repository link targets on every page."
 }

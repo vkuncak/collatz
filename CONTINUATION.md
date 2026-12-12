@@ -1,5 +1,60 @@
 # Research continuation checkpoint
 
+## 12 December 2026 · Related work, local collection
+
+[PR #54](https://github.com/vkuncak/collatz/pull/54) merged at
+`2ea3ea9718634e5f823d425676bbe3a44c380fe8`. The tree agrees with its
+second parent `1b8102905333833ad2966aedfc363258f12a76d8`.
+The local branch `docs/related-work-notes-2026-12-12` starts at that
+merge without other branch imports. The lead owns the
+[collection](research_directions/related-work-notes-2026-12-12/README.md),
+proof integration and numerical checks. Parallel work covered the
+operator note, the second-largest minimum, crown statistics, inverse
+paths and source checks. Keep the collection local until requested.
+It is intended for a single future PR. Local commit `4765e85` collects
+the first five reviews and `64cba3a` adds four more. Parallel reviews
+covered Chang, Asli, Liu, Ramzy and earlier sources. The lead owns the
+guide and its rebuild. See Chapter 3 for the literature, the paragraph
+after S27 for Hercher and the supplement to D17 for moving targets.
+The report and Lean sources are unchanged. The [publication record](guide/PUBLICATION.md)
+identifies the integrated text at `17d35d8` and the rendered edition at
+`2a79853`, the source for the PDF links. Publication is pending.
+
+* Cite Halbeisen and Hungerbühler (1997), Lemmas 4–5, for the
+  Christoffel maximum. See the notes for the exact second maximum
+  and the separation bound for integer cycles of least period.
+  Hercher's Lemma 9 applies to the first row after guide S27 with
+  auxiliary start $2Y+1$. His cycle theorem counts local minima.
+* Williams's coordinates give an explicit landing on two progressions
+  of combined density $5/16$ and a lower bound on the fraction of
+  inputs with $3^j\mid4F(i)+3$. This concerns uniform starting indices.
+* Niu withdrew arXiv:2605.13886. Use Terras and Rozier and Terracol
+  as primary sources. See the [32-return proof](research_directions/related-work-notes-2026-12-12/05-returns.md)
+  for the first coefficient test and its external numerical inputs.
+  The [local finiteness criterion](research_directions/related-work-notes-2026-12-12/05-finiteness.md)
+  treats arbitrary lengths. Establishing local finiteness remains open.
+* [Chang](research_directions/related-work-notes-2026-12-12/06-chang.md)
+  asks for universal balance of two labels. Every finite string can
+  occur even at landings on trajectories to 1. The note gives two
+  alternative pointwise criteria. Their universal estimates remain open.
+* The [phase calculation](research_directions/related-work-notes-2026-12-12/07-rotation.md)
+  gives a decidable shrinking target reached by every shortcut orbit.
+  A phase visit alone does not certify descent.
+* The [inverse calculation](research_directions/related-work-notes-2026-12-12/08-liu.md)
+  transfers the classical bound to moving targets given a large height
+  allowance. The [dyadic counts](research_directions/related-work-notes-2026-12-12/09-ramzy.md)
+  quantify the overlap and failure of two additional finite tests,
+  even inside the section. Cite Ramzy's 2026 follow-up for the 2023
+  coefficient conjecture.
+* The three checkers in the index passed, including the optional SymPy
+  reproduction. The proofs are ordinary mathematics. No new Lean
+  verification or replay of the external computations is claimed.
+
+For the next review, add a numbered note and update the guide's
+literature discussion and bibliography.
+For the original research direction retain the first-passage question
+at adaptive depth and the pointwise questions below.
+
 ## 12 December 2026 · Smaller adaptive partners and sparse mandatory visits
 
 [PR #53](https://github.com/vkuncak/collatz/pull/53) merged at

@@ -1,5 +1,5 @@
 {
-  "additional": 11,
+  "additional": 30,
   "baseline_bibliography_files": [
     "research_report/references.bib",
     "collatz_ordinal/expository_foundations/approximation/references_fragment.bib",
@@ -9,6 +9,25 @@
     "research_directions/structured-parity-approximation/paper173/geometry/references.bib"
   ],
   "canonical": [
+    {
+      "author": [
+        {
+          "family": "Allouche",
+          "given": "Jean-Paul"
+        }
+      ],
+      "container-title": "Séminaire de théorie des nombres de bordeaux, 1978–1979",
+      "id": "allouche1979",
+      "issued": {
+        "date-parts": [
+          [
+            1979
+          ]
+        ]
+      },
+      "title": "Sur la conjecture de Syracuse-Kakutani-Collatz",
+      "type": "chapter"
+    },
     {
       "URL": "https://cs.uwaterloo.ca/~shallit/Papers/ubiq15.pdf",
       "author": [
@@ -129,6 +148,49 @@
       "title": "Lower bounds for the total stopping time of 3x+1 iterates",
       "type": "article-journal",
       "volume": "72"
+    },
+    {
+      "DOI": "10.56947/amcs.v34.812",
+      "author": [
+        {
+          "family": "Asli",
+          "given": "Barmak Honarvar Shakibaei"
+        }
+      ],
+      "container-title": "Annals of Mathematics and Computer Science",
+      "id": "asli2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "The cumulative bound in Conjecture 3.1 fails on repetitions of the trivial cycle",
+      "page": "1-14",
+      "title": "Near-conjugacy of Collatz map to circle rotation",
+      "type": "article-journal",
+      "volume": "34"
+    },
+    {
+      "URL": "https://arxiv.org/abs/2601.04289v1",
+      "author": [
+        {
+          "family": "Asli",
+          "given": "Barmak Honarvar Shakibaei"
+        }
+      ],
+      "id": "asli2026preprint",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Preprint, version 1. Compare Theorem 4.3 with Conjecture 3.1 in the journal article",
+      "title": "An explicit near-conjugacy between the Collatz map and a circle rotation",
+      "type": ""
     },
     {
       "DOI": "10.1007/s11227-025-07337-0",
@@ -336,6 +398,26 @@
       "volume": "196"
     },
     {
+      "URL": "https://arxiv.org/abs/1910.08497v2",
+      "author": [
+        {
+          "family": "Castañeda",
+          "given": "Pablo"
+        }
+      ],
+      "id": "castaneda2019",
+      "issued": {
+        "date-parts": [
+          [
+            2019
+          ]
+        ]
+      },
+      "note": "Revised 2026. Compare the auxiliary map in Section 3.1 and the addendum",
+      "title": "A dynamical approach towards Collatz conjecture",
+      "type": ""
+    },
+    {
       "URL": "https://chamberland.math.grinnell.edu/papers/3x_1996.pdf",
       "author": [
         {
@@ -356,6 +438,46 @@
       "title": "A continuous extension of the 3x+1 problem to the real line",
       "type": "article-journal",
       "volume": "2"
+    },
+    {
+      "URL": "https://arxiv.org/abs/2603.25753v1",
+      "author": [
+        {
+          "family": "Chang",
+          "given": "Edward Y."
+        }
+      ],
+      "id": "chang2026bit",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Preprint, version 1. Chapter 3 discusses counterexamples to the proposed universal balance in (16)",
+      "title": "A structural reduction of the Collatz conjecture to one-bit orbit mixing",
+      "type": ""
+    },
+    {
+      "URL": "https://arxiv.org/abs/2603.11066v2",
+      "author": [
+        {
+          "family": "Chang",
+          "given": "Edward Y."
+        }
+      ],
+      "id": "chang2026companion",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Version 2 as cited in the one-bit paper. Check the convention for a burst before comparing the two papers",
+      "title": "Exploring Collatz dynamics with Human–LLM collaboration",
+      "type": ""
     },
     {
       "DOI": "10.48550/arXiv.1604.07169",
@@ -517,6 +639,27 @@
       "volume": "51"
     },
     {
+      "URL": "https://www.numdam.org/item/STNB_1970-1971____A10_0.pdf",
+      "author": [
+        {
+          "family": "Ellison",
+          "given": "W. J."
+        }
+      ],
+      "container-title": "Séminaire de théorie des nombres de bordeaux, 1970–1971",
+      "id": "ellison1971",
+      "issued": {
+        "date-parts": [
+          [
+            1971
+          ]
+        ]
+      },
+      "note": "Theorem 3, page 12-05. The largest exceptional exponent of two is 27",
+      "title": "On a theorem of S. Sivasankaranarayana Pillai",
+      "type": "chapter"
+    },
+    {
       "DOI": "10.1007/s40993-026-00811-5",
       "URL": "https://doi.org/10.1007/s40993-026-00811-5",
       "author": [
@@ -621,6 +764,30 @@
       "volume": "155"
     },
     {
+      "URL": "https://arxiv.org/abs/2607.24844v1",
+      "author": [
+        {
+          "family": "Fernández",
+          "given": "Carlos"
+        },
+        {
+          "family": "Ibáñez",
+          "given": "Santiago"
+        }
+      ],
+      "id": "fernandezibanez2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Preprint, version 1. Compare Theorem 7.3 with Halbeisen and Hungerbühler (1997)",
+      "title": "Christoffel words as extremal structures in Collatz dynamics",
+      "type": ""
+    },
+    {
       "DOI": "10.1090/S0002-9939-1965-0174934-9",
       "author": [
         {
@@ -675,6 +842,34 @@
       "title": "A note on the generalized 3n+1 problem",
       "type": "article-journal",
       "volume": "90"
+    },
+    {
+      "DOI": "10.4064/aa-78-3-227-239",
+      "author": [
+        {
+          "family": "Halbeisen",
+          "given": "Lorenz"
+        },
+        {
+          "family": "Hungerbühler",
+          "given": "Norbert"
+        }
+      ],
+      "container-title": "Acta Arithmetica",
+      "id": "halbeisen1997",
+      "issue": "3",
+      "issued": {
+        "date-parts": [
+          [
+            1997
+          ]
+        ]
+      },
+      "note": "Lemmas 4 and 5 give the extremal rotation minimum at fixed length and weight",
+      "page": "227-239",
+      "title": "Optimal bounds for the length of rational Collatz cycles",
+      "type": "article-journal",
+      "volume": "78"
     },
     {
       "URL": "https://arxiv.org/html/2201.00406v3",
@@ -809,6 +1004,54 @@
       "title": "Collatz high cycles do not exist",
       "type": "article-journal",
       "volume": "349"
+    },
+    {
+      "URL": "https://arxiv.org/abs/math/0412003",
+      "author": [
+        {
+          "family": "Kontorovich",
+          "given": "Alex V."
+        },
+        {
+          "family": "Miller",
+          "given": "Steven J."
+        }
+      ],
+      "container-title": "Acta Arithmetica",
+      "id": "kontorovichmiller2005",
+      "issued": {
+        "date-parts": [
+          [
+            2005
+          ]
+        ]
+      },
+      "page": "269-297",
+      "title": "Benford’s law, values of L-functions, and the 3x+1 problem",
+      "type": "article-journal",
+      "volume": "120"
+    },
+    {
+      "author": [
+        {
+          "family": "Korec",
+          "given": "Ivan"
+        }
+      ],
+      "container-title": "Mathematica Slovaca",
+      "id": "korec1994",
+      "issue": "1",
+      "issued": {
+        "date-parts": [
+          [
+            1994
+          ]
+        ]
+      },
+      "page": "85-89",
+      "title": "A density estimate for the 3x+1 problem",
+      "type": "article-journal",
+      "volume": "44"
     },
     {
       "DOI": "10.4064/aa109-3-4",
@@ -978,6 +1221,32 @@
       "type": ""
     },
     {
+      "URL": "https://arxiv.org/abs/math/0509175",
+      "author": [
+        {
+          "family": "Lagarias",
+          "given": "Jeffrey C."
+        },
+        {
+          "family": "Soundararajan",
+          "given": "K."
+        }
+      ],
+      "container-title": "Journal of the London Mathematical Society",
+      "id": "lagariassoundararajan2006",
+      "issued": {
+        "date-parts": [
+          [
+            2006
+          ]
+        ]
+      },
+      "page": "289-303",
+      "title": "Benford’s law for the 3x+1 function",
+      "type": "article-journal",
+      "volume": "74"
+    },
+    {
       "DOI": "10.1080/10586458.1999.10504402",
       "URL": "https://doi.org/10.1080/10586458.1999.10504402",
       "author": [
@@ -1009,6 +1278,26 @@
       "title": "The 3n+1-problem and holomorphic dynamics",
       "type": "article-journal",
       "volume": "8"
+    },
+    {
+      "URL": "https://arxiv.org/abs/2512.13760v2",
+      "author": [
+        {
+          "family": "Liu",
+          "given": "Chunlei"
+        }
+      ],
+      "id": "liu2025counting",
+      "issued": {
+        "date-parts": [
+          [
+            2025
+          ]
+        ]
+      },
+      "note": "Version 2 counts odd positive starts. The revised PDF title is Counting Collatz Numbers",
+      "title": "Counting the Collatz numbers",
+      "type": ""
     },
     {
       "DOI": "10.1515/integ.2009.014",
@@ -1104,6 +1393,26 @@
       "title": "An unsolved problem on the powers of 3/2",
       "type": "article-journal",
       "volume": "8"
+    },
+    {
+      "URL": "https://www.proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf",
+      "author": [
+        {
+          "family": "Mazur",
+          "given": "Lech"
+        }
+      ],
+      "id": "mazur2026predecessors",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "External manuscript, Theorem 1.1. The implications using it are conditional on that result. The external formalization was not replayed here",
+      "title": "Positive lower density of Collatz predecessors",
+      "type": ""
     },
     {
       "URL": "https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf",
@@ -1215,6 +1524,26 @@
       "volume": "62"
     },
     {
+      "URL": "https://arxiv.org/abs/2605.13886",
+      "author": [
+        {
+          "family": "Niu",
+          "given": "Tong"
+        }
+      ],
+      "id": "niu2026withdrawn",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Withdrawn on 20 May 2026. Included for provenance. See Terras and Rozier and Terracol for the mathematical results",
+      "title": "Parity vectors and paradoxical sequences in the accelerated Collatz map",
+      "type": ""
+    },
+    {
       "URL": "https://arxiv.org/abs/2107.00971",
       "author": [
         {
@@ -1297,6 +1626,46 @@
       "publisher": "Cambridge University Press",
       "title": "An introduction to continued fractions",
       "type": "chapter"
+    },
+    {
+      "URL": "https://arxiv.org/abs/2310.13930v1",
+      "author": [
+        {
+          "family": "Ramzy",
+          "given": "Abdelrahman"
+        }
+      ],
+      "id": "ramzy2023",
+      "issued": {
+        "date-parts": [
+          [
+            2023
+          ]
+        ]
+      },
+      "note": "Preprint, version 1. The reading note distinguishes the dyadic density statement from the finite counting questions",
+      "title": "Note on Collatz conjecture",
+      "type": ""
+    },
+    {
+      "DOI": "10.5281/zenodo.20811787",
+      "author": [
+        {
+          "family": "Ramzy",
+          "given": "Abdelrahman"
+        }
+      ],
+      "id": "ramzy2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Collected preprint. See the second paper, Theorem 9.3 and Lemmas 10.1 and 10.2",
+      "title": "A formula counting L \\in [1,2^k] whose Collatz trajectories fall below 2^{\\lceil\\log_2(L)\\rceil}/2 and an explicit upper bound for the least element in a Collatz cycle of odd length u",
+      "type": ""
     },
     {
       "DOI": "10.1007/978-1-4757-4267-1_11",
@@ -1646,6 +2015,26 @@
       "type": ""
     },
     {
+      "URL": "https://arxiv.org/abs/2310.06090v2",
+      "author": [
+        {
+          "family": "Soileau",
+          "given": "Kerry M."
+        }
+      ],
+      "id": "soileau2025",
+      "issued": {
+        "date-parts": [
+          [
+            2025
+          ]
+        ]
+      },
+      "note": "Preprint, version 2. See the operator discussion in Chapter 3 for the constant term and a converse",
+      "title": "A necessary condition on the Collatz conjecture",
+      "type": ""
+    },
+    {
       "URL": "https://arxiv.org/abs/1907.00775v4",
       "author": [
         {
@@ -1885,6 +2274,26 @@
       "volume": "16"
     },
     {
+      "URL": "https://arxiv.org/abs/2607.01718v1",
+      "author": [
+        {
+          "family": "Williams",
+          "given": "Jennifer"
+        }
+      ],
+      "id": "williams2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "Preprint, version 1. The application to first returns is derived in the project notes",
+      "title": "A coordinate system for Collatz dynamics",
+      "type": ""
+    },
+    {
       "DOI": "10.1007/s10817-022-09658-8",
       "URL": "https://doi.org/10.1007/s10817-022-09658-8",
       "author": [
@@ -1942,7 +2351,7 @@
   ],
   "inherited_unique": 68,
   "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
-  "total": 79,
+  "total": 98,
   "variants": {
     "Inselmann2024": [
       {
@@ -2008,6 +2417,30 @@
         },
         "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
         "source": "research_report/references.bib"
+      }
+    ],
+    "allouche1979": [
+      {
+        "entry": {
+          "author": [
+            {
+              "family": "Allouche",
+              "given": "Jean-Paul"
+            }
+          ],
+          "container-title": "Séminaire de théorie des nombres de bordeaux, 1978–1979",
+          "id": "allouche1979",
+          "issued": {
+            "date-parts": [
+              [
+                1979
+              ]
+            ]
+          },
+          "title": "Sur la conjecture de Syracuse-Kakutani-Collatz",
+          "type": "chapter"
+        },
+        "source": "guide/additional_references.bib"
       }
     ],
     "allouche1999": [
@@ -2150,6 +2583,59 @@
           "title": "Lower bounds for the total stopping time of 3x+1 iterates",
           "type": "article-journal",
           "volume": "72"
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "asli2026": [
+      {
+        "entry": {
+          "DOI": "10.56947/amcs.v34.812",
+          "author": [
+            {
+              "family": "Asli",
+              "given": "Barmak Honarvar Shakibaei"
+            }
+          ],
+          "container-title": "Annals of Mathematics and Computer Science",
+          "id": "asli2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "The cumulative bound in Conjecture 3.1 fails on repetitions of the trivial cycle",
+          "page": "1-14",
+          "title": "Near-conjugacy of Collatz map to circle rotation",
+          "type": "article-journal",
+          "volume": "34"
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "asli2026preprint": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2601.04289v1",
+          "author": [
+            {
+              "family": "Asli",
+              "given": "Barmak Honarvar Shakibaei"
+            }
+          ],
+          "id": "asli2026preprint",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Preprint, version 1. Compare Theorem 4.3 with Conjecture 3.1 in the journal article",
+          "title": "An explicit near-conjugacy between the Collatz map and a circle rotation",
+          "type": ""
         },
         "source": "guide/additional_references.bib"
       }
@@ -2435,6 +2921,31 @@
         "source": "research_report/references.bib"
       }
     ],
+    "castaneda2019": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/1910.08497v2",
+          "author": [
+            {
+              "family": "Castañeda",
+              "given": "Pablo"
+            }
+          ],
+          "id": "castaneda2019",
+          "issued": {
+            "date-parts": [
+              [
+                2019
+              ]
+            ]
+          },
+          "note": "Revised 2026. Compare the auxiliary map in Section 3.1 and the addendum",
+          "title": "A dynamical approach towards Collatz conjecture",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
     "chamberland1996continuous": [
       {
         "entry": {
@@ -2487,6 +2998,56 @@
         },
         "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
+      }
+    ],
+    "chang2026bit": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2603.25753v1",
+          "author": [
+            {
+              "family": "Chang",
+              "given": "Edward Y."
+            }
+          ],
+          "id": "chang2026bit",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Preprint, version 1. Chapter 3 discusses counterexamples to the proposed universal balance in (16)",
+          "title": "A structural reduction of the Collatz conjecture to one-bit orbit mixing",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "chang2026companion": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2603.11066v2",
+          "author": [
+            {
+              "family": "Chang",
+              "given": "Edward Y."
+            }
+          ],
+          "id": "chang2026companion",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Version 2 as cited in the one-bit paper. Check the convention for a burst before comparing the two papers",
+          "title": "Exploring Collatz dynamics with Human–LLM collaboration",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
       }
     ],
     "chatterjee2016": [
@@ -2730,6 +3291,32 @@
         "source": "guide/additional_references.bib"
       }
     ],
+    "ellison1971": [
+      {
+        "entry": {
+          "URL": "https://www.numdam.org/item/STNB_1970-1971____A10_0.pdf",
+          "author": [
+            {
+              "family": "Ellison",
+              "given": "W. J."
+            }
+          ],
+          "container-title": "Séminaire de théorie des nombres de bordeaux, 1970–1971",
+          "id": "ellison1971",
+          "issued": {
+            "date-parts": [
+              [
+                1971
+              ]
+            ]
+          },
+          "note": "Theorem 3, page 12-05. The largest exceptional exponent of two is 27",
+          "title": "On a theorem of S. Sivasankaranarayana Pillai",
+          "type": "chapter"
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
     "elsenhans2026": [
       {
         "entry": {
@@ -2885,6 +3472,35 @@
         "source": "research_report/references.bib"
       }
     ],
+    "fernandezibanez2026": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2607.24844v1",
+          "author": [
+            {
+              "family": "Fernández",
+              "given": "Carlos"
+            },
+            {
+              "family": "Ibáñez",
+              "given": "Santiago"
+            }
+          ],
+          "id": "fernandezibanez2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Preprint, version 1. Compare Theorem 7.3 with Halbeisen and Hungerbühler (1997)",
+          "title": "Christoffel words as extremal structures in Collatz dynamics",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
     "finewilf1965": [
       {
         "entry": {
@@ -2982,6 +3598,39 @@
         },
         "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
         "source": "research_report/references.bib"
+      }
+    ],
+    "halbeisen1997": [
+      {
+        "entry": {
+          "DOI": "10.4064/aa-78-3-227-239",
+          "author": [
+            {
+              "family": "Halbeisen",
+              "given": "Lorenz"
+            },
+            {
+              "family": "Hungerbühler",
+              "given": "Norbert"
+            }
+          ],
+          "container-title": "Acta Arithmetica",
+          "id": "halbeisen1997",
+          "issue": "3",
+          "issued": {
+            "date-parts": [
+              [
+                1997
+              ]
+            ]
+          },
+          "note": "Lemmas 4 and 5 give the extremal rotation minimum at fixed length and weight",
+          "page": "227-239",
+          "title": "Optimal bounds for the length of rational Collatz cycles",
+          "type": "article-journal",
+          "volume": "78"
+        },
+        "source": "guide/additional_references.bib"
       }
     ],
     "hercher2023": [
@@ -3125,6 +3774,64 @@
         },
         "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
         "source": "research_report/references.bib"
+      }
+    ],
+    "kontorovichmiller2005": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/math/0412003",
+          "author": [
+            {
+              "family": "Kontorovich",
+              "given": "Alex V."
+            },
+            {
+              "family": "Miller",
+              "given": "Steven J."
+            }
+          ],
+          "container-title": "Acta Arithmetica",
+          "id": "kontorovichmiller2005",
+          "issued": {
+            "date-parts": [
+              [
+                2005
+              ]
+            ]
+          },
+          "page": "269-297",
+          "title": "Benford’s law, values of L-functions, and the 3x+1 problem",
+          "type": "article-journal",
+          "volume": "120"
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "korec1994": [
+      {
+        "entry": {
+          "author": [
+            {
+              "family": "Korec",
+              "given": "Ivan"
+            }
+          ],
+          "container-title": "Mathematica Slovaca",
+          "id": "korec1994",
+          "issue": "1",
+          "issued": {
+            "date-parts": [
+              [
+                1994
+              ]
+            ]
+          },
+          "page": "85-89",
+          "title": "A density estimate for the 3x+1 problem",
+          "type": "article-journal",
+          "volume": "44"
+        },
+        "source": "guide/additional_references.bib"
       }
     ],
     "krasikovlagarias2003": [
@@ -3359,6 +4066,37 @@
         "source": "guide/additional_references.bib"
       }
     ],
+    "lagariassoundararajan2006": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/math/0509175",
+          "author": [
+            {
+              "family": "Lagarias",
+              "given": "Jeffrey C."
+            },
+            {
+              "family": "Soundararajan",
+              "given": "K."
+            }
+          ],
+          "container-title": "Journal of the London Mathematical Society",
+          "id": "lagariassoundararajan2006",
+          "issued": {
+            "date-parts": [
+              [
+                2006
+              ]
+            ]
+          },
+          "page": "289-303",
+          "title": "Benford’s law for the 3x+1 function",
+          "type": "article-journal",
+          "volume": "74"
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
     "letherman1999holomorphic": [
       {
         "entry": {
@@ -3433,6 +4171,31 @@
         },
         "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
+      }
+    ],
+    "liu2025counting": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2512.13760v2",
+          "author": [
+            {
+              "family": "Liu",
+              "given": "Chunlei"
+            }
+          ],
+          "id": "liu2025counting",
+          "issued": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "note": "Version 2 counts odd positive starts. The revised PDF title is Counting Collatz Numbers",
+          "title": "Counting the Collatz numbers",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
       }
     ],
     "lopezstoll2009": [
@@ -3580,6 +4343,31 @@
         },
         "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
         "source": "research_report/references.bib"
+      }
+    ],
+    "mazur2026predecessors": [
+      {
+        "entry": {
+          "URL": "https://www.proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf",
+          "author": [
+            {
+              "family": "Mazur",
+              "given": "Lech"
+            }
+          ],
+          "id": "mazur2026predecessors",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "External manuscript, Theorem 1.1. The implications using it are conditional on that result. The external formalization was not replayed here",
+          "title": "Positive lower density of Collatz predecessors",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
       }
     ],
     "monks2006": [
@@ -3739,6 +4527,31 @@
         "source": "collatz_ordinal/expository_foundations/words/references_additions.bib"
       }
     ],
+    "niu2026withdrawn": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2605.13886",
+          "author": [
+            {
+              "family": "Niu",
+              "given": "Tong"
+            }
+          ],
+          "id": "niu2026withdrawn",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Withdrawn on 20 May 2026. Included for provenance. See Terras and Rozier and Terracol for the mathematical results",
+          "title": "Parity vectors and paradoxical sequences in the accelerated Collatz map",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
     "palojarvi2022": [
       {
         "entry": {
@@ -3879,6 +4692,56 @@
         },
         "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
         "source": "collatz_ordinal/expository_foundations/approximation/references_fragment.bib"
+      }
+    ],
+    "ramzy2023": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2310.13930v1",
+          "author": [
+            {
+              "family": "Ramzy",
+              "given": "Abdelrahman"
+            }
+          ],
+          "id": "ramzy2023",
+          "issued": {
+            "date-parts": [
+              [
+                2023
+              ]
+            ]
+          },
+          "note": "Preprint, version 1. The reading note distinguishes the dyadic density statement from the finite counting questions",
+          "title": "Note on Collatz conjecture",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
+    "ramzy2026": [
+      {
+        "entry": {
+          "DOI": "10.5281/zenodo.20811787",
+          "author": [
+            {
+              "family": "Ramzy",
+              "given": "Abdelrahman"
+            }
+          ],
+          "id": "ramzy2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Collected preprint. See the second paper, Theorem 9.3 and Lemmas 10.1 and 10.2",
+          "title": "A formula counting L \\in [1,2^k] whose Collatz trajectories fall below 2^{\\lceil\\log_2(L)\\rceil}/2 and an explicit upper bound for the least element in a Collatz cycle of odd length u",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
       }
     ],
     "rhin1987": [
@@ -4352,6 +5215,31 @@
         "source": "research_report/references.bib"
       }
     ],
+    "soileau2025": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2310.06090v2",
+          "author": [
+            {
+              "family": "Soileau",
+              "given": "Kerry M."
+            }
+          ],
+          "id": "soileau2025",
+          "issued": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "note": "Preprint, version 2. See the operator discussion in Chapter 3 for the constant term and a converse",
+          "title": "A necessary condition on the Collatz conjecture",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
+      }
+    ],
     "sterin2020": [
       {
         "entry": {
@@ -4673,6 +5561,31 @@
         },
         "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
         "source": "research_report/references.bib"
+      }
+    ],
+    "williams2026": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2607.01718v1",
+          "author": [
+            {
+              "family": "Williams",
+              "given": "Jennifer"
+            }
+          ],
+          "id": "williams2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "Preprint, version 1. The application to first returns is derived in the project notes",
+          "title": "A coordinate system for Collatz dynamics",
+          "type": ""
+        },
+        "source": "guide/additional_references.bib"
       }
     ],
     "yolcu2023": [

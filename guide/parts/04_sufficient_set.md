@@ -939,6 +939,8 @@ Write $n=v_2(Z+1)=v_2(Y+1)$. Both paths take $n$ odd steps, preserving the relat
 
 For example, the first row follows by halving $12k+8$ twice and applying one even and one odd step to $4k+2$. The actual equality is $T^{A+n+2}x=T^{A+n-2}p$. The original clocks differ by four.
 
+The merger in the first row is [Hercher's Lemma 9](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.pdf#page=5) applied to $u=2Y+1$ with $k=n+1$. Indeed $T(u)=Z$ and $u$ has $k$ odd steps followed by two halvings. His identity gives $T^{k+2}u=T^{k+1}Y$. The [comparison](../research_directions/related-work-notes-2026-12-12/03-hercher.md) separates this identity from S27's construction of a smaller $p$ in the same section. The second row has only one halving on the source arm, so that lemma gives no merger there.
+
 **Theorem S28 (waiting after an exact run).** Fix $h,n$ and any ternary class refining $20\bmod27$. On the resulting progression with exactly $n$ additional odd steps, the fraction missing $T^{A+n+t}x=T^{A+n-4+t}p$ has relative natural density between $c/\sqrt t$ and $C/\sqrt t$ for $t\ge1$, with absolute positive constants. Exactly half succeed at $t=2$.
 
 **Proof.** With ternary modulus $3^a$, the source step is $3^a2^{A+n+1}$, since the first even input is fixed. Thus $P=Y_n/2$ runs with odd step $3^{a+4h+1+n}$. Its parity gives the two rows equally often. After one step the pair is $3P+1,P$. Apply Theorem D10 in Chapter 6 to the remaining $t-1$ steps. On a failed binary class the nonzero affine difference vanishes at most once, contributing zero density at fixed $t$. The first-step pair is distinct. $\square$

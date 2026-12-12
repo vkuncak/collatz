@@ -12,10 +12,12 @@ Do not infer closeness to a proof from the number of intermediate results.
 
 ## Current research priority
 
-Start with the [compressed map](research_directions/three-halvings-2026-12-12/README.md)
-and guide §§4.25 and 9.2. S38–S39 remove positive multiples of four
-from the induction. Seek an odd replacement for the remaining even
-indices, preserving convergence. In numerical order, S36 excludes four
+Start with [the single-class map](research_directions/odd-landing-2026-12-12/README.md)
+and guide §§4.26–4.27 and 9.2. S40–S42 represent nondecreasing
+first landings by a unique source in $83\bmod128$. For the resulting
+111 progressions keep the original size threshold and study the next
+steps after the shared image. Distinguish $F$, the compressed map
+and its version renumbered on the natural numbers. In numerical order, S36 excludes four
 or more initial halvings at a least failure in the full progression.
 For exactly three, follow the unmarked S37 classes past the first
 landing. Keep the original size threshold, including when the second

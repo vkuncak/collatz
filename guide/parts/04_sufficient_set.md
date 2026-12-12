@@ -1193,6 +1193,94 @@ For either row of S37 allow a smaller source to take arbitrarily many steps to r
 
 For verification through $K$, the same note gives a computable sublinear list of additional retained starts above $K$ and at most $24K+19$. For $0\le k<10^6$ the list is empty after testing through 155 steps. The remaining 750,000 retained positive inputs still need to be verified.
 
+## From the remaining even indices to one binary class
+
+We still stop at the first positive visit to $20\bmod27$ or to 1. The new congruence concerns the **source index** $k$ of $x=27k+20$. If $k\equiv2\bmod4$, then $x=2u$ with $u$ odd. This was the last even case after S38. Its solution gives a choice of source even for odd $k$.
+
+**Theorem S40 (one class for every nondecreasing step).** For every $k>0$ with $F(k)\ge k$ there is a $j$ with
+
+$$
+ j\equiv83\pmod{128},\qquad F(j)=F(k),\qquad
+ j\le\begin{cases}144k+115 & k\text{ even},\\
+                   192k+147 & k\text{ odd}.\end{cases}
+$$
+
+For example, $F(30)=F(4435)=87$. For every $k=142+192m$, $m\ge0$, we have $F(k)=180+243m>k$ and the [least odd source of this image](../research_directions/odd-landing-2026-12-12/ONE_SHARP.md) is $144k+115$. Even with all odd indices available, the bound is sharp. With $4\mid k$, a [different choice of odd source](../research_directions/odd-landing-2026-12-12/EVEN.md) still gives the smaller bound $24k+19$ of S38.
+
+### Why a long run helps
+
+Let $z=L(x)\ge x$. Suppose the original trajectory visits $26\bmod27$ before $z$, and write $n$ for that first visit. Each odd step there stays in 26. The first halving leads to 13 and one more step lands at 20. To compare the two paths we can therefore work backwards from $n$, even if the remaining run is arbitrarily long.
+
+Use the following integer weights $P$ for the residues.
+
+| $P$ | Residues modulo 27 |
+|---:|---|
+| 27 | 1, 7, 10, 16, 19, 25 |
+| 21 | 4, 22 |
+| 18 | 2, 5, 11, 14, 23 |
+| 14 | 20 |
+| 12 | 8, 17 |
+| 8 | 26 |
+
+Starting at $x/2$ for even $x$, the quantity $P(v\bmod27)(v+1)$ cannot increase before a stop or first arrival at 26. Check each step on $v=i+54m$ by comparing the constant and the coefficient of $m$. The [Lean proof](../lean/Collatz/OddSource.lean) checks the entire table. At $x/2$ the weight is 27. A direct return without visiting 26 would force $28(z+1)\le27(x+2)$, impossible for $x\ge47$ and $z\ge x$. At 26 we obtain
+
+$$
+ 16(n+1)\le27(x+2).
+$$
+
+While $n\equiv80\bmod81$, replace it by $(2n-1)/3$. This smaller odd predecessor still has residue 26 modulo 27 and reaches the old point in one step. At the resulting $u$, either $u\equiv53\bmod81$ or $u\equiv26\bmod81$. In the first case take $v=u$. In the second, the adjacent-run comparison gives $v=(u-1)/2$ or $v=2u+1$ when $u$ is odd. When $u\equiv2\bmod4$, use $2u+1$. The case $4\mid u$ would give $z=u/4<x$. All choices give $v\equiv53\bmod81$ with the same eventual landing and $v+1\le2(n+1)$.
+
+Now set $y=(128v-1)/3$. The shortcut path from $y$ has prefix $1000000$, reaching $v$ through residues $17,22,11,19,23,25,26$. No earlier visit intervenes. Thus $L(y)=z$, and
+
+$$
+ y+43=\frac{128}{3}(v+1)\le144(x+2).
+$$
+
+Writing $v=81m+53$ gives $y=27(128m+83)+20$. This proves the even case. For odd $x$, a start with $11$ reaches $n$ with $4(n+1)=9(x+1)$. A start with $100$ reaches 11 modulo 27 and satisfies the same potential bound used after an initial halving. The only other start is $101$, which lands directly at $z=(9x+7)/8$. Use $v=4z\equiv53\bmod81$ there. In each case $y\le192x+149$, yielding the odd bound. See also the [proof from the target](../research_directions/odd-landing-2026-12-12/UNIVERSAL.md).
+
+## An inverse formula and a smaller sufficient set
+
+**Theorem S41 (exact image).** On $j=128m+83$ the map $F$ is a bijection onto $f\not\equiv1\bmod3$. For an output in this range, recover $j$ by a short computation.
+
+1. Set $t=4f+3$. While $3\mid t$, replace $t$ by $2t/3$.
+2. If $t\equiv1\bmod3$, halve $t$ once.
+3. Return $j=128\lfloor t/3\rfloor+83$.
+
+For example, $f=87$ gives $351\to234\to156\to104$. Thus $m=34$ and $j=4435$. No interval search or evaluation of a second trajectory is needed.
+
+To see why this works, write $3m+2=2^\lambda w$ with $w$ odd. The seven-step prefix from S40 ends at $27(3m+2)-1$. There are $\lambda$ odd steps and then parities $0,b$ for $b\in\{0,1\}$. Hence
+
+$$
+ 4F(j)+3=3^{\lambda+b}w .
+$$
+
+Since $3\nmid w$, step 1 leaves $2^{\lambda+b}w$. Step 2 removes precisely the extra factor $2^b$. Conversely, for $3\mid 4f+3$ the two adjacent exponents offer exactly one choice giving residue 2 modulo 3. Otherwise the only allowed exponent is zero and we need $f\equiv2\bmod3$. The last parity is forced by $4f+3\equiv3\bmod4$. See the [formal inverse](../lean/Collatz/ClassImage.lean).
+
+**Theorem S42 (retaining only needed images).** Write
+
+$$
+ D=\{f:\exists k>0,\ k\le f=F(k)\},\qquad
+ H=\{j:j\equiv83\bmod128,\ F(j)\in D\}.
+$$
+
+Convergence under $F$ on $H$ is equivalent to Collatz. The set $H$ consists of 111 disjoint arithmetic progressions of total natural density
+
+$$
+ \frac{131231}{47775744}=0.00274681227\ldots
+$$
+
+among the indices. By S40 and S41 there is exactly one representative in $H$ for each target in $D$. Give a retained index rank $j$, and an omitted positive index rank $192j+148$. Either a descent or its representative decreases rank. The [Lean implementation](../lean/Collatz/SingleClass.lean) verifies sufficiency and the unique choice for each target. The count has an ordinary proof. The [earlier predecessor test](../research_directions/index-restrictions-2026-12-12/MINIMUM.md) gives 134 ternary classes for $D$. The [exact calculation](../research_directions/odd-landing-2026-12-12/TIGHTER.md) pulls those classes back through the formula in S41 and proves that the least period of $H$ is $429981696$.
+
+For a finite cutoff $K$ the replacements may exceed $K$. Testing for a smaller source at every shortcut step gives a [sublinear list of extra starts](../research_directions/odd-landing-2026-12-12/WINDOW.md). Among the first million indices 2,747 belong to $H$. By 252 steps the extra list is empty. Convergence on the retained starts remains a separate obligation.
+
+### Running the compressed map
+
+Use the normalization of S39 with any of the three choices of positive indices. Keep all odd indices, keep $83\bmod128$, or keep $H$. Use S41 at omitted nondecreasing inputs. In each case the resulting map preserves convergence from each input and existence of positive cycles. It may replace an original visit by an off-orbit source of the same successor. The restrictions describe an induction order. They do not force a cycle to visit $H$.
+
+For the middle choice, encode $128m+83$ by $m+1$ and keep zero as zero. The resulting map `SingleClass.G` is defined on the natural numbers. For instance the compressed steps $339\to1107\to1875$ become $3\to9\to15$. The [examples](../lean/CheckOdd.lean) give executable tests and the axiom audit.
+
+There is also an [odd source for every target](../research_directions/odd-landing-2026-12-12/ODD.md), even for outputs $1\bmod3$. A [formal right inverse](../lean/Collatz/OddSection.lean) takes at most 25 shortcut steps and four odd steps back to the target. Both budgets are optimal. Other choices give the [optimal size in terms of the target](../research_directions/odd-landing-2026-12-12/SHARP_ODD.md) or [many predecessors at prescribed scales](../research_directions/odd-landing-2026-12-12/SPARSE.md). In particular, arbitrarily sparse odd selections are possible when we allow arbitrarily large sources.
+
 ## Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.

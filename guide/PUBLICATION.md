@@ -1,6 +1,19 @@
 # Publication record
 
-## Compressed landing · 12 December 2026
+## Odd sources and one binary class · 12 December 2026
+
+[PR #57](https://github.com/vkuncak/collatz/pull/57) merged at
+`92f4d61ae7e02e8f8ba66d55f98e7e2d0732ddc7`.
+The [next branch](../research_directions/BRANCHES.md) adds S40–S42 in
+§§4.26–4.27, the exact image formula, the 111 progressions and a revised
+§9.2. New research and Lean links in the PDF point to the
+[proof checkpoint](https://github.com/vkuncak/collatz/tree/ca2702028afdc42754093bd5ed76701e643a99aa/research_directions/odd-landing-2026-12-12).
+The PDF pins guide links to the [reviewed edition](https://github.com/vkuncak/collatz/tree/ac26ee2df3b26eaa98bf2a40b1f2bc6acf35683b/guide).
+The catalogue of the earlier report retains its previous scope.
+See the [verification record](VERIFICATION.md) and the
+[preceding guide](https://github.com/vkuncak/collatz/tree/92f4d61ae7e02e8f8ba66d55f98e7e2d0732ddc7/guide).
+
+## Compressed landing · PR #57 · 12 December 2026
 
 [PR #56](https://github.com/vkuncak/collatz/pull/56) merged at
 `258566f9c91004b967797db10483ec528383b58d`.

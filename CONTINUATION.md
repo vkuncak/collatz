@@ -21,6 +21,11 @@ The first published checkpoint is `c7d97d27027b312c97534952e7f544fc2db53981`.
   applies uniformly to arbitrary prescribed prefixes with a positive
   linear number of free digits under the stated horizon condition.
 
+* [Unbounded delay](research_directions/affine-coalescence-2026-12-12/DELAYS.md) extends the through-exit
+  obstruction to every further odd run. No time bound depending
+  only on the initial repetition count can suffice, even allowing
+  unbounded incoming arms.
+
 The report and guide are historical. The relative benchmark is now
 addressed in this supplement. Neither result supplies a pointwise
 induction rule. Seek a deterministic restriction on simultaneous

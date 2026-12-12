@@ -8,6 +8,12 @@ follow the exponent difference and the affine offset for arbitrary time.
 The argument applies directly at the top of the ascents, so it also
 removes the original 59-step guard in the density result.
 
+**Pointwise obstruction.** [Theorem F](DELAYS.md) rules out every
+deadline depending only on the number of initial expanding returns
+in the prescribed stress family. The proof includes arbitrary
+incoming arms and arbitrarily long odd runs after the exit. A
+smaller-$S$ merger can require at least logarithmic source time.
+
 **Direct descent.** [Theorems D and E](DESCENT.md) resolve the report's
 relative long-ascent test. For $h=\lfloor B/3\rfloor$ the fraction
 without direct descent by $2B$ is exponentially small in $B$. The proof

@@ -39,9 +39,9 @@ density. All inequalities use the original \(x\).
 
 The same upper bounds hold as limsup bounds for the fractions in
 dyadic blocks \([2^n,2^{n+1})\) with any moving \(15\le h\le n/2000\).
-The proof below is computer-assisted. It uses \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/EARLY.md}{Theorem R1},
-\href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/LATE.md}{the late endpoint lemma and Theorem R2} and the
-\href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/CHECKS.md}{finite certificate}. No assumption of randomness on
+The proof below is computer-assisted. It uses \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/EARLY.md}{Theorem R1},
+\href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/LATE.md}{the late endpoint lemma and Theorem R2} and the
+\href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/CHECKS.md}{finite certificate}. No assumption of randomness on
 a fixed orbit or independence between different inverse words is made.
 
 \textbf{A pointwise consequence.}
@@ -134,7 +134,7 @@ for positive \(v\). It contradicts \(y+1\le x\), proving \(q\ge21\).
 
 \textbf{Step 3. Pay for every possible continuation with one residue weight.}
 
-Use the nonnegative integers \(W_i\) in \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/check_density.py}{\nolinkurl{check_density.py}},
+Use the nonnegative integers \(W_i\) in \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/check_density.py}{\nolinkurl{check_density.py}},
 indexed by residues modulo 27, normalized by \(f_i=W_i/W_{20}\).
 They are zero on multiples of 3. The 27 integer identities checked there are
 \[
@@ -208,4 +208,4 @@ each input, most of the actual starts in these progressions \textbf{must
 wait beyond the prescribed exit} for any smaller-\(S\) meeting. This is
 a statement about the limits of a proof mechanism. No exceptional
 fraction is interpreted as evidence of divergence. A later meeting
-can be common, as the \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/README.md}{post-exit calculation} demonstrates.
+can be common, as the \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/README.md}{post-exit calculation} demonstrates.

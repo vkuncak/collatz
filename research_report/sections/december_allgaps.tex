@@ -4,7 +4,7 @@
 
 \source{research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md}
 
-\href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/affine-coalescence-2026-12-12/README.md}{Theorem B} gives a density-one result for gap one.
+\href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/affine-coalescence-2026-12-12/README.md}{Theorem B} gives a density-one result for gap one.
 It is natural to ask if choosing a different gap on each failure
 gives a uniform bound. Here we prove the contrary for early clocks.
 This result concerns Mersenne comparison sources. It leaves
@@ -36,7 +36,7 @@ The threshold is independent of \(n,g\) and uses the Subspace Theorem.
 \textbf{Step 1. The actual exceptional parameters.}
 
 Set \(Z=T^{59}(3^L-1)\) as in
-\href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/GAPS.md}{the aligned ascents}.
+\href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/GAPS.md}{the aligned ascents}.
 We use \(Z\equiv-1\bmod 2^n\). This is one full class of \(j\)
 because \(v_2(Z_j-Z_{j'})=v_2(j-j')\), as proved there. In particular
 the next \(n\) letters really are odd. Starting with \(j=0\) modulo 1,
@@ -70,7 +70,7 @@ the gap was unrestricted. At depth 59 the comparison value is
  m=\big(3^d(2^{59}+C)-F\big)/2^{59}.
 \]
 It is integral. Since \(3^L\equiv3^{163}\bmod2^{59}\), one finite
-\href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/affine-coalescence-2026-12-12/check_mersenne.py}{calculation} gives the entire list for \(d\ge0\).
+\href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/affine-coalescence-2026-12-12/check_mersenne.py}{calculation} gives the entire list for \(d\ge0\).
 
 \begin{center}
 \small\setlength{\tabcolsep}{4pt}
@@ -161,7 +161,7 @@ On each arm the common value is therefore a power product
 \(2^{-i}3^{L+a}\) or \(2^{-u}3^{L-g+b}\) times \(1+O(2^{-cL})\) for
 some \(c>0\). At a negative index use \(a=i\) or \(b=u\) and the
 exact ascent formula. At a nonnegative index use the product
-bound of \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/affine-coalescence-2026-12-12/POINTWISE.md}{Theorem K}. The two power products must
+bound of \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/affine-coalescence-2026-12-12/POINTWISE.md}{Theorem K}. The two power products must
 be equal by the same dimension-two Subspace Theorem argument,
 after clearing powers of two. Thus \(i=u\) and \(a=b-g\).
 If the indices are negative this would force \(g=0\). Otherwise
@@ -180,7 +180,7 @@ Split \(r\) by parity. At depth six the two possible source bases
 \(3^3,3^7\) give exponent gap 1 and intercepts \(-2,-1\) respectively
 after sorting. On the \(j\) branch at depth 59 the gap is 8 and
 the intercept is \(-11573\). These states are nonidentical, as
-\href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/affine-coalescence-2026-12-12/check_mersenne.py}{checked directly}. At the stated depth each
+\href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/affine-coalescence-2026-12-12/check_mersenne.py}{checked directly}. At the stated depth each
 subsequence fills exactly one binary input class, with the unused
 bits ranging bijectively over each next power of two, by the
 valuation calculation of Theorem B. The lower-slope state also
@@ -205,8 +205,8 @@ are cross-checks of the algebra. The proofs of A--E and the
 asymptotic arguments in J--L do not extrapolate from finite samples.
 The Subspace Theorem inputs in D, E, J, K and L are used with fixed
 forms as in Theorem~\ref{p173alg:subspace}. No external review,
-new formal verification or repetition of the published convergence
-range is claimed.
+formal verification of these estimates or repetition of the published
+convergence range is claimed. Section~\ref{dec:return} describes a separate formal proof of cycle sufficiency.
 
 A pointwise proof still needs a valid reduction on the actual
 exceptional integers. In the sufficient-set program the first

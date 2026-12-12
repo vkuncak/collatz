@@ -6,8 +6,8 @@
 
 This is a computer-assisted proof of the obstruction proposed in the strategy
 review. All times count shortcut steps. The only computations required are
-\href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/check_centers.py}{the center table} and \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/check_anchors.cpp}{the two anchor intervals}.
-A \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/CHECKS.md}{replay record} gives the checks and bounds. This argument
+\href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/check_centers.py}{the center table} and \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/check_anchors.cpp}{the two anchor intervals}.
+A \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/CHECKS.md}{replay record} gives the checks and bounds. This argument
 does not assume convergence beyond the explicit finite calculation.
 
 \begin{theorem}[R1. Odd excess at the two anchors]
@@ -15,7 +15,7 @@ does not assume convergence beyond the explicit finite calculation.
 Let \(S=20+27\mathbb Z_{\ge0}\), \(h\ge15\), \(W=111100\), \(V=0000011\).
 Suppose \(v_3(x-20)=17\) and \(x\) has actual prefix \(W^hV\). Put
 \(X=20+u3^{17}\) for the unique \(u\in\{1,2\}\) with \(x\equiv X\pmod{3^{18}}\),
-and \(M=v_3(x-X)\). Here \(x>64^h>X\) by \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/README.md}{the source formula}, so
+and \(M=v_3(x-X)\). Here \(x>64^h>X\) by \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/README.md}{the source formula}, so
 \(18\le M<\infty\).
 
 If \(y\in S\), \(0<y<x\), and \(T^b y=T^a x\) with \(0\le a\le 6h+7\),
@@ -37,7 +37,7 @@ Source-dependent unbounded excess and later meetings remain possible.
 
 Append the common remaining trajectory to both arms. The odd excess
 is unchanged. Set \(A=6h+7\), \(B=4h+2\), \(\lambda=3^B/2^A\) and
-\(\alpha=2135/2176\). The \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md}{affine exit identity} is
+\(\alpha=2135/2176\). The \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md}{affine exit identity} is
 \[
 z=T^A x=\lambda(x+65/17)+\alpha,\qquad v_3(x+65/17)=4.
 \]

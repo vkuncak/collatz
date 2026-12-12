@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,7 +50,7 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{a8cef786017a}}
+\newcommand{\snapshot}{\texttt{2fca611c0b42}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
   \large Affine coalescence and direct descent}
 \author{Collatz Ordinal Research Project\\[3pt]
@@ -65,6 +65,8 @@ A sufficient set for the Collatz conjecture is $S=20+27\mathbb Z_{\ge0}$.
 If each member beyond the base merges with a smaller member of $S$,
 induction and a theorem of Monks, Monks, Monks and Monks imply
 convergence for every positive integer. The universal step remains open.
+Section~\ref{dec:return} gives a Lean-verified search for the next
+visit to $S$ or to one, and a first-return map on nontrivial cycles.
 
 Part VIII studies what a failure of this step would require. For
 the prescribed prefix $(111100)^h0000011$, the same smaller source
@@ -197,6 +199,7 @@ validation are supplied alongside this document in
 \input{sections/december_descent}
 \input{sections/december_individual}
 \input{sections/december_allgaps}
+\input{sections/december_return}
 
 \clearpage
 \part*{Appendices}

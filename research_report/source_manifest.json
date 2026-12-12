@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "a8cef786017a193080fd4c3193190e198a4abd06",
-  "scope": "All 1,107 preceding sources and six later components. Part VIII includes recursive inverse families, the exact annulus, fixed pairs and resolution, the early and extended delay obstructions, shortest representations, affine comparisons, direct descent, and pointwise Mersenne restrictions. See december_integration.",
+  "research_snapshot": "2fca611c0b427e2e8ec12379f6f2d1d21cfeb150",
+  "scope": "All 1,107 preceding sources, six later research components and the Lean first-return project. Part VIII includes recursive inverse families, the exact annulus, fixed pairs and resolution, the early and extended delay obstructions, shortest representations, affine comparisons, direct descent, and pointwise Mersenne restrictions. See december_integration.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -1174,7 +1174,20 @@
     "research_directions/survivor-constraints-2026-12-12/check_density.py": "4286df5122054ca55cce6fdae01b09ce114fbed37e5b4159d484b3c4ff40ee8e",
     "research_directions/survivor-constraints-2026-12-12/check_gaps.py": "72a983f8e4d9cc81bd8576090592994c75c3ba010c778ec0e8e01a1458ab67c1",
     "research_directions/survivor-constraints-2026-12-12/check_product.py": "8d94afee97c059546da2c5145c93ebe3ab89b00b1ad7537b152a51c290a7402f",
-    "research_directions/survivor-constraints-2026-12-12/count_windows.cpp": "de5edb2029a885df2a1333e580b2dd11b90ee449eff152fdfa17eac1fbbd80b0"
+    "research_directions/survivor-constraints-2026-12-12/count_windows.cpp": "de5edb2029a885df2a1333e580b2dd11b90ee449eff152fdfa17eac1fbbd80b0",
+    "lean/.gitignore": "5375c2c5e323f40c0031aa8c82f66bb9197214001039e6a8c9ff2a5eb3aa24a9",
+    "lean/Check.lean": "a532e2804049b667ff4a7c05b345e22f9a14f68e5830811ed0774a6806d49035",
+    "lean/Collatz.lean": "899fa886daa7a05e6dd28e5b62ca78a7ef832c949e0601582c2a9c00cea54c31",
+    "lean/Collatz/Basic.lean": "66e92eb231df930af1deb9e3fb9730b311cf222e697580b69778a49d0cb8dd0b",
+    "lean/Collatz/Hit.lean": "61d591258ac454489680bf60db82107c7ccd42143af33a4366be748af90fd0bf",
+    "lean/Collatz/Loops.lean": "b677cfb6648a5c9c51e53151d5ad8e4fd06ae412a6686fd3143c50682f308f3c",
+    "lean/Collatz/Rank.lean": "c0ef8d85164e3ab832a272dca6c9d65bba94f6114a6541ee5ffc34575c8ce188",
+    "lean/Collatz/Return.lean": "5c39487890df0416b56d71b55307afd2c351d77359286f98874d97550d209c3c",
+    "lean/README.md": "eb4363497fbf0744a37086c9639538c9d927326ffd48f2ee3c145b8515244ffa",
+    "lean/lake-manifest.json": "360c58abd7ff3beda1334481178676547c6a0381e90cba7a7a57e74f3e6571f7",
+    "lean/lakefile.toml": "b2b9a6bc90b811ab8a77063599a4b540d11f1b87210ac0a5ab5a01d8d05d75b1",
+    "lean/lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
+    "lean/verification.txt": "7a10effd90be9212515db53391a27913a3339575925ab4c6c3e2b1a893fb752b"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -1760,6 +1773,13 @@
       "R0–R7",
       "A–L"
     ],
-    "scope": "Ordinary and computer-assisted proofs. The universal merger and the Collatz conjecture remain open."
+    "scope": "Ordinary and computer-assisted proofs. The universal merger and the Collatz conjecture remain open.",
+    "lean": {
+      "directory": "lean",
+      "toolchain": "leanprover/lean4:v4.37.0-rc1",
+      "modules_replayed": 6,
+      "audit": "lean/verification.txt",
+      "scope": "Both conventions, hitting theorem and first returns in section 64. These are separate from the historical formal_receipts counts."
+    }
   }
 }

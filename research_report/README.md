@@ -1,8 +1,8 @@
 # Collatz reduction certificates and rational coverage
 
-[Read the 533-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+[Read the 535-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
 
-The **12 December 2026** edition adds Part VIII, pages 367–414. It brings the results since the [8 December edition](https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_report/collatz_ordinal_report.pdf) into the report. The [previous reading notes](history/README-2026-12-08-residual.md), [source manifest](history/source_manifest-2026-12-08-residual.json) and [verification record](history/report_validation-2026-12-08-residual.json) preserve that edition's scope.
+The **12 December 2026** edition adds Part VIII, pages 367–416. It brings the results since the [8 December edition](https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_report/collatz_ordinal_report.pdf) into the report. The [previous reading notes](history/README-2026-12-08-residual.md), [source manifest](history/source_manifest-2026-12-08-residual.json) and [verification record](history/report_validation-2026-12-08-residual.json) preserve that edition's scope.
 
 **Collatz remains open.** The relative long-ascent descent question has an affirmative answer. A statistical estimate cannot discard one possible least counterexample. On the two specified stress progressions even the time of a smaller-member merger cannot be bounded in terms of the number of initial expanding blocks alone.
 
@@ -19,6 +19,7 @@ The result codes below follow the research notes. R0–R7 in this part are local
 | 402–404 | Can one choose the smaller member before seeing the tail? | [`60](sections/december_bridge.tex) gives $(9x-103)/16$, the two continuations after the exact odd run and the equivalence of unrestricted $k,9k+2$ intersection with Collatz. |
 | 405–408 | What happens beyond the free digits? | [`61](sections/december_descent.tex) proves the relative test in guide equation (6.11), first descent concentration and the progression theorem. The asymptotic threshold is ineffective. |
 | 409–414 | What can be proved at individual exceptions? | [`62](sections/december_individual.tex) restricts repeated factors and unequal clocks. [`63](sections/december_allgaps.tex) constructs actual parameter classes delaying every smaller Mersenne comparison simultaneously. |
+| 415–416 | How does one compute the next visit to 20 modulo 27? | [§64](sections/december_return.tex) proves termination of the search and exact preservation of cycles. See the [Lean project](../lean/README.md) for the executable map and its formal proofs. |
 
 The development in Parts I–VII and the appendices retains the earlier hypotheses, conditional results and historical questions. The introduction and `51 point to the later answers. All 444 earlier statement environments and 423 proof environments are preserved verbatim.
 
@@ -32,6 +33,8 @@ python3 tools/check_historical.py
 bash research_report/build.sh
 ```
 
-The [source manifest](source_manifest.json) pins 1,172 files at [the research snapshot](https://github.com/vkuncak/collatz/tree/a8cef786017a193080fd4c3193190e198a4abd06), the head merged in #48. The [build and validation record](report_validation.json) includes the page map, hashes, scope of review and comparison with the earlier report. See the [survivor checks](../research_directions/survivor-constraints-2026-12-12/CHECKS.md) and [affine comparison checks](../research_directions/affine-coalescence-2026-12-12/CHECKS.md) for the exact commands and the distinction between finite proof inputs and diagnostic examples.
+The [source manifest](source_manifest.json) pins 1,185 files at [the Lean checkpoint](https://github.com/vkuncak/collatz/tree/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150), including all five research checkpoints merged in #48. The [build and validation record](report_validation.json) includes the page map, hashes, scope of review and comparison with the earlier report. See the [survivor checks](../research_directions/survivor-constraints-2026-12-12/CHECKS.md) and [affine comparison checks](../research_directions/affine-coalescence-2026-12-12/CHECKS.md) for the exact commands and the distinction between finite proof inputs and diagnostic examples.
 
 The report describes ordinary proofs and computer-assisted arguments. The integrity checks verify files and stored receipts. They do not replay Lean, repeat the published external convergence bound or certify the new proofs.
+
+The new [Lean 4.37.0-rc1 project](../lean/README.md) is separate from the 11 historical receipts. All six modules passed kernel replay. [Verification output](../lean/verification.txt) records the checks for the material in §64.

@@ -4,7 +4,7 @@
 
 \source{research_directions/survivor-constraints-2026-12-12/SHORTEST.md}
 
-The \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_report/sections/orbit_sparsity_proof.tex}{report's sparsity argument}
+The \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_report/sections/orbit_sparsity_proof.tex}{report's sparsity argument}
 controls the cumulative effect of the additive ones. Here we sharpen it
 at a concrete height by reusing the same orbit bound on the endpoint
 intervals, and charging at most \(k\) collisions \textbf{in total}. This yields
@@ -65,7 +65,7 @@ G_k &= k+\sum_{j=1}^k\min\{2\tbinom{k-1}{j-1},C_{k,j}\}.
 
 On the shell \([3\cdot2^k,3\cdot2^{k+1})\) the contribution is at
 most \(G_k/(9\cdot2^k)\) by \(\log(1+u)\le u\).
-The \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/check_product.py}{integer recurrence} gives
+The \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/check_product.py}{integer recurrence} gives
 \[
 \sum_{k=69}^{559}G_k/(9\cdot2^k)<0.204.
 \]
@@ -127,7 +127,7 @@ z=x\,\frac{3^k}{2^t}\prod_{i<t:\ T^i x\ {\rm odd}}
 The address congruence is equivalent to
 \(y=(2^d z-B_V)/3^l\) being integral and \(20\bmod27\).
 Every inverse step is then actual and positive by the terminal
-integrality argument in \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/EARLY.md}{Theorem R1}. Minimality gives
+integrality argument in \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/EARLY.md}{Theorem R1}. Minimality gives
 \(x\le y\le2^d z/3^l\). This proves part 1.
 
 For \(l=k\), \(T_U(20)\equiv z\bmod3^{k+3}\) by \(x\equiv20\bmod27\),
@@ -166,7 +166,7 @@ The synchronized pair is
 the last 18 letters of the shorter word. Each follows 14 odd steps
 and the two endpoint shifts both equal \(3^{14}i\). Thus
 \(T^{L+10}x=T^{L+9}y\), \(y\in S\) and \(0<y<x\).
-The \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/survivor-constraints-2026-12-12/GAPS.md}{aligned gap construction} uses two other shifts on the
+The \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/survivor-constraints-2026-12-12/GAPS.md}{aligned gap construction} uses two other shifts on the
 designated Mersenne branch.
 
 \textbf{Scope.}
@@ -192,7 +192,7 @@ binary refinements of another \(6h\) steps, the fraction with a smaller
 \end{proposition}
 
 \begin{proof}
-By the \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md}{exact exit coordinates},
+By the \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md}{exact exit coordinates},
 \(17x+65\) is a positive multiple of \(81\cdot64^h\), so \(x>64^h\).
 Set \(A=6h+7\), \(a=81/64\) and
 \(z=T^A(x)=(9/128)a^h(x+65/17)+2135/2176<a^h x\).

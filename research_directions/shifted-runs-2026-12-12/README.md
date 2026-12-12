@@ -7,6 +7,10 @@ combine into a well-founded argument over actual transitions.
 
 ## Where to start
 
+* [Two canonical predecessors](DOUBLE.md) work on the full two-step
+  image. [Three records](TRIPLE.md) require a different argument.
+  Five states give densities $3/19$ for outputs and $32/101$ for
+  least sources.
 * [How many letters must change?](MECHANICAL.md) and
   [distinct factors on a cycle](TWO_SIDED.md) use a low state
   and the earlier complexity window to rule out near-mechanical cycles.

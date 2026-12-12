@@ -18,6 +18,11 @@ corollary `Collatz.Prefix.ordinary20`. Import `Collatz.Prefix`.
 See the [proof, reproduction commands and 64-bit scaling analysis](../research_directions/certified-prefix-2026-12-12/README.md)
 and [replay receipt](prefix_verification.txt).
 
+[The optional timing example](CheckPrefixNative.lean) imports the
+existing build. Its native axiom is confined to the benchmark.
+See [the measured comparison](../research_directions/certified-prefix-2026-12-12/COST.md)
+for the two ways of running the same tactic and the C++ control.
+
 ## Record steps and shifted runs
 
 The [research log and full build commands](../research_directions/shifted-runs-2026-12-12/README.md#reproduce)

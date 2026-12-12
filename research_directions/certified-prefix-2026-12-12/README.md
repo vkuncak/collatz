@@ -3,7 +3,9 @@
 **Current result.** [The merger checker](BARINA.md) proves convergence
 through $2^{22}$ for both maps in Lean. It also explains how the
 first-run rule compares with Barina's standard and GPU masks.
-The earlier proof below supplies the reference checker.
+[Timings](COST.md) separate execution of the same sieve from
+hardware throughput and distributed time. The earlier proof below
+supplies the reference checker.
 
 ## The first certificate through $2^{20}$
 

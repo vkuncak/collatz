@@ -6,6 +6,9 @@ shortcut and ordinary maps. The key economy is to settle an entire
 family by a meeting with the preceding integer. This verification
 uses no external bound or bitmap.
 
+[Timings and the 49-bit difference](COST.md) compare the identical
+sieve in Lean and C++ with the work units in the published study.
+
 A separate experiment reconstructs the 16- and 24-bit standard
 sieves and slightly strengthens the 24-bit sieve selected in
 [Barina's GPU setup script](https://github.com/xbarin02/collatz/blob/e98d0294a7ff77e783907e307a80e83b92f4a164/scripts/bootstrap.sh).
@@ -177,7 +180,7 @@ the relevant comparisons under their guards directly. There is
 one word per binary residue. The script also replays all starts
 through $2^{16}$ against the recurrence.
 
-[Counts at 64](later_counts.txt) before the initial mod-9 test
+[Counts for starts $2$ through $2^{64}$](later_counts.txt) before the initial mod-9 test
 and without a precomputed 24-bit mask are as follows.
 
 | Tests accumulated | Survivors |

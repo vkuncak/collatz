@@ -10,6 +10,15 @@ A source-family result or conditional endpoint exclusion is an intermediate
 milestone; completion means a valid argument for every positive integer.
 Do not infer closeness to a proof from the number of intermediate results.
 
+## Maintaining the research record
+
+Include relevant literature and the relation to our results in the
+same checkpoints as new work. Refresh the report and guide at research
+milestones. For algorithm comparisons prefer short, bounded experiments
+with existing build artifacts. Native evaluation is welcome. Record its
+extra axiom separately from kernel reduction. Avoid long Lean runs to
+raise a cutoff when the question concerns the method.
+
 ## Current research priority
 
 Read the [shifted-run research log](research_directions/shifted-runs-2026-12-12/README.md)

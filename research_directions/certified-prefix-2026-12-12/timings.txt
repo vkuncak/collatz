@@ -1,0 +1,17 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+g++ (Debian 14.2.0-19) 14.2.0
+Cached imports, default evaluator
+native_decide elapsed ns = 289912747
+'Collatz.Prefix.Benchmark.native22' depends on axioms: [native22._native.native_decide.ax_1_1]
+'Collatz.Prefix.checked22' does not depend on any axioms
+five measurements (ns) 289912747 300714679 336568095 336822061 331787105 median 331787105
+Same tactic with compiled checker loaded
+native_decide elapsed ns = 8873349
+'Collatz.Prefix.Benchmark.native22' depends on axioms: [native22._native.native_decide.ax_1_1]
+'Collatz.Prefix.checked22' does not depend on any axioms
+five measurements (ns) 8873349 9435626 9218970 16376059 10200863 median 9435626
+C++ control, including checks and counts
+sieve 400 22 = true
+seeds 42 merged 21 tree_calls 172529 pruned 9988 leaves 76287 omitted 33892
+positive_tails 42395 tail_steps 624891 longest 202
+51 runs in ms, min 1.64708 median 1.76656 max 6.67738

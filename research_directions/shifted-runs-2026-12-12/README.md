@@ -22,8 +22,9 @@ combine into a well-founded argument over actual transitions.
 
 [Later finite-prefix checkpoint](../certified-prefix-2026-12-12/README.md)
 on the same PR. A separate kernel replay verifies convergence
-through $2^{20}$ for the original shortcut map and its ordinary
-counterpart.
+through $2^{22}$ for the original shortcut map and its ordinary
+counterpart. [The timing comparison](../certified-prefix-2026-12-12/COST.md)
+uses the same cutoff and a separate native example.
 
 ## Research log
 

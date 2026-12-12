@@ -10,6 +10,15 @@ the proposals, proofs, checks, shared guidance and publication in
 heads are imported. The first published checkpoint is
 `e7c89c473b11cc016318f32333a9f34fb65cb421`. The guide and report remain frozen.
 
+| Published checkpoint | Result |
+|---|---|
+| [52ccaf4f](https://github.com/vkuncak/collatz/commit/52ccaf4ffd6c3d51b7d10d490de3fc82ae5f4492) | Source-dependent lower bound on excess odd steps |
+| [9740a38e](https://github.com/vkuncak/collatz/commit/9740a38e2b0472c9b9f1af8919b339e7842e4e62) | Natural density with unrestricted incoming arms |
+| [d2da16df](https://github.com/vkuncak/collatz/commit/d2da16df900196676d8311980f833b09ab6b64b2) | Smaller-source mergers by aligning different ascent lengths |
+
+The [PR history](https://github.com/vkuncak/collatz/pull/47/commits)
+tracks the latest publication, including the shortest-word argument.
+
 [Research and checkpoint status](survivor-constraints-2026-12-12/README.md)
 and [continuation](../CONTINUATION.md). Keep new work in this PR until
 merge. All active designations below are historical.

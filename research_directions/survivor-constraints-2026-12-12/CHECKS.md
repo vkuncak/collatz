@@ -84,3 +84,11 @@ All nine ternary lifts needed for the gap-7 transfer pass, including
 the coefficient and size checks. Modular powering uses the fact that
 2^n is a period of powers of 3 modulo 2^n. The valuation argument in
 the proof supplies the quantifier over unbounded indices.
+
+## Necessary conditions for one surviving orbit
+
+Run `python3 -B check_product.py` for [Theorems 6 and 7](SHORTEST.md).
+The finite reciprocal bound through shell 559, rounded up to millionths,
+is 203873. The remaining analytic tail is at most 55/9216. Their sum
+is below 21/100. The script checks the two base words of the gap-3
+example. It does not verify convergence through the external height bound.

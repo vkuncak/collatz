@@ -11,7 +11,6 @@ One researcher owns this branch and the shared guidance. No other heads are impo
   $Z+2$ and $3Z-5$ at the clock where the source reaches $Z$.
   This yields smaller-input mergers for over 35% of the designated
   Mersenne branch parameters and a separate same-$S$ result.
-
 * [Theorem 3](DENSITY.md) bounds **all** early mergers, including those
   with arbitrarily long incoming arms. In the two stress progressions
   less than 0.9% and 2.4% respectively can merge by the exit, in relative
@@ -21,6 +20,14 @@ One researcher owns this branch and the shared guidance. No other heads are impo
   justify passing from a union of congruences to ordinary integers.
 * [Theorem 1](EARLY.md) gives an unbounded source-dependent lower bound.
   [Checks and exact output](CHECKS.md) are part of the proofs.
+* [Theorems 6 and 7](SHORTEST.md) give a height-explicit product
+  bound and a necessary shortest-word property on every prefix with
+  distinct inputs of a hypothetical least counterexample. This is a
+  restriction on individual trajectories, independent of density.
+
+[Reproduction commands and verification scope](CHECKS.md) are shared
+by all three arguments. These results are research proposals in
+[PR #47](https://github.com/vkuncak/collatz/pull/47).
 
 ## Decision
 
@@ -67,12 +74,14 @@ For any length $t$ word with $R$ odd inputs, expanding the affine
 recurrence gives $T^t(z)\le 3^R(z/2^t+1)$, since the additive terms
 after division by $3^R$ are bounded by the geometric sum
 $\sum_{i=1}^t2^{-i}<1$. Every iterate stays coprime to 3.
-If $R\le33h/10$ for $t=6h$, then
+For $t=6h$, choose $0\le j\le17$ with $y=2^j T^t z\in S$. This is
+possible since 2 generates the units modulo 27 ($2^9\equiv-1$ and
+$2^6\not\equiv1$). If $R\le33h/10$, then
 $$
-\frac{\pi(T^t z)}x < 2^{18}3^{7.3h}2^{-12h}<2^{18-0.4h}\le1,
+\frac{y}x < 2^{18}3^{7.3h}2^{-12h}<2^{18-0.4h}\le1,
 $$
-using $3^{73}<2^{116}$. This gives an actual smaller member of
-$S$ on the same dyadic ray as the endpoint. Each tail word occurs on
+using $3^{73}<2^{116}$. The smaller member $y$ reaches the
+endpoint in $j$ halvings, within the stated source clock. Each tail word occurs on
 one lift by parity coding and CRT. Under the uniform count on lifts,
 $R$ has law $\mathrm{Bin}(6h,1/2)$. Hoeffding's inequality bounds the
 upper tail by $\exp(-2(0.3h)^2/(6h))$. $\square$
@@ -82,6 +91,19 @@ This proof concerns complete refinements. It gives no fresh random
 bits to a fixed integer and does not settle the [long-ascent sample](../../research_report/sections/sufficient_ascent.tex).
 
 ## What remains
+
+The gap construction leaves an explicit problem with one integer $Z$.
+On a class where neither pair has yet merged, retain the three affine
+forms and the original residue of the parameter. Seek a transition that
+either proves an actual merger or makes a well-founded decrease on the
+entire remaining set. The Mersenne parameter is an ordinary integer.
+Arbitrary further binary refinements need not represent that integer.
+A winning fraction at a larger fixed depth alone is insufficient.
+
+A different approach is to study words all of whose prefixes meet the
+optimality conditions in Theorem 7. Determine whether they force
+low factor complexity, or whether high complexity produces a strictly
+better representative. Repeated laps require separate treatment.
 
 The results above move the general search past the specified exit.
 A least counterexample in either progression must have more than

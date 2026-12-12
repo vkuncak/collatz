@@ -30,9 +30,11 @@ below were checked after each push.
 | `3f52536` | Explicit window for integer starts |
 | `2d36553` | Rational extension and formal parse |
 | `81e2793` | Unrestricted switches and Lean replay |
+| `c053280` | Distributed growth and resumption notes |
 
-The following checkpoint adds the distributed-growth stress family
-and the updated resumption notes. The PR head is the live reference.
+The [certified prefix](certified-prefix-2026-12-12/README.md)
+extends the same branch with a separate Lean replay and survivor
+counts. The PR head is the live reference.
 See the [research log](shifted-runs-2026-12-12/README.md) and [continuation](../CONTINUATION.md).
 
 ## Archive · #58 · 12 December 2026 · Odd sources on the same section

@@ -20,6 +20,11 @@ combine into a well-founded argument over actual transitions.
   hypothesis. [The estimate for unrestricted switches](SWITCHES.md)
   needs no such hypothesis, and limits concentration of odd steps.
 
+[Later finite-prefix checkpoint](../certified-prefix-2026-12-12/README.md)
+on the same PR. A separate kernel replay verifies convergence
+through $2^{20}$ for the original shortcut map and its ordinary
+counterpart.
+
 ## Research log
 
 1. [A shifted exponent drop](RUN.md) on arbitrarily long increasing

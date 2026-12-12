@@ -4,6 +4,14 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Absolute initial interval
+
+[`Collatz.Prefix.reaches20`](Collatz/Prefix.lean) proves convergence
+of the shortcut map on $1\le x\le2^{20}$, with the ordinary-map
+corollary `Collatz.Prefix.ordinary20`. Import `Collatz.Prefix`.
+See the [proof, reproduction commands and 64-bit scaling analysis](../research_directions/certified-prefix-2026-12-12/README.md)
+and [replay receipt](prefix_verification.txt).
+
 ## Record steps and shifted runs
 
 The [research log and full build commands](../research_directions/shifted-runs-2026-12-12/README.md#reproduce)

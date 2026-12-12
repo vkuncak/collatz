@@ -2,25 +2,21 @@
   "date": "2026-12-12",
   "method": "PyMuPDF page renders inspected visually. Page numbers count the title page.",
   "reviewed_pages": [
-    49,
-    50,
     51,
-    96,
-    97,
-    113,
+    52,
+    53,
+    114,
     115,
     117,
-    118
+    120
   ],
   "focus": [
-    "Adaptive partners, S36, adjacent-run arithmetic and the two alternatives in S37",
-    "D18 and the progression estimates of D19",
-    "Updated proof status, next problem and Lean commands"
+    "S37, S38 and its bounds, S39 and the numerical filters",
+    "Formal proof status, resumption plan and Lean commands"
   ],
   "adjustments": [
-    "Kept S37 and its displayed landing formula together on page 51.",
-    "Put the progression theorem, worked example and application together on page 97.",
-    "Split the Lean build command to fit on page 118."
+    "Kept S38 with both examples and its proof outline on page 51.",
+    "Started page 52 with the rank argument and kept the chapter references together on page 53."
   ],
   "limits": "Visual inspection of selected pages. Automated checks cover text bounds and repository link targets on every page."
 }

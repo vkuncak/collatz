@@ -1,7 +1,8 @@
 -- Keep local research links usable when the PDF is opened outside the checkout.
 local baseline = '27c546d45036738731a2209d131194b2eab386c1'
-local guide_snapshot = 'edca5de354b4ca76a7555f595aac19355ea25177'
+local guide_snapshot = 'dd643807f1d30588ef2a297b32fbe8d7871eb0bd'
 local reading_snapshot = '2a79853d42f3c49bfbbd39df0c18b5dfff6726b8'
+local three_snapshot = '35ce50239e2dd123078e3422325a24625c10479d'
 local adjacent_snapshot = '7cddb9cc43cb0860512f42ffeaeaaf0adc067ea6'
 local live = {['README.md']=true,['CONTINUATION.md']=true,['AGENTS.md']=true,
               ['research_directions/BRANCHES.md']=true,['research_report/README.md']=true}
@@ -23,7 +24,12 @@ function Link(el)
   local kind=path:sub(-1)=='/' and 'tree/' or 'blob/'
   path=normalize('guide/'..path)
   local ref=baseline
-  if path:match('^research_directions/adjacent%-runs%-2026%-12%-12/') or
+  if path:match('^research_directions/three%-halvings%-2026%-12%-12/') or
+     path:match('^lean/Collatz/Three') or path:match('^lean/Collatz/Delete') or
+     path=='lean/Collatz/Retained.lean' or path=='lean/CheckThree.lean' or
+     path=='lean/three_verification.txt' then
+    ref=three_snapshot
+  elseif path:match('^research_directions/adjacent%-runs%-2026%-12%-12/') or
      path:match('^lean/Collatz/Adjacent') or path=='lean/Collatz/FourHalves.lean' or
      path=='lean/CheckAdjacent.lean' or path=='lean/adjacent_verification.txt' then
     ref=adjacent_snapshot
@@ -42,7 +48,7 @@ function Header(el)
     el.identifier=s
   end
   local title = pandoc.utils.stringify(el.content)
-  if el.level==2 and (title:match('^5%.14%.') or title:match('^6%.12%.') or title:match('^6%.1[678]%.')) then
+  if el.level==2 and (title:match('^4%.26%.') or title:match('^5%.14%.') or title:match('^6%.12%.') or title:match('^6%.1[678]%.')) then
     return {pandoc.RawBlock('latex','\\Needspace{36\\baselineskip}'),el}
   end
   if el.level==2 and title:match('^11%.') then
@@ -73,7 +79,7 @@ end
 
 function Para(el)
   local text=pandoc.utils.stringify(el.content)
-  if text:match('^Theorem S37') then
+  if text:match('^Theorem S37') or text:match('^Why the order matters') then
     return {pandoc.RawBlock('latex','\\Needspace{16\\baselineskip}'),el}
   end
   if text:match('^A circle rotation with positive error') then

@@ -1154,6 +1154,45 @@ Every positive $z_i$ for $i\ge1$ converges by minimality. In the first case $9z_
 
 The same method gives [a sharper bound for arbitrary units](../research_directions/adjacent-runs-2026-12-12/BOUND.md). In S35 one can replace $y\le48u+26$ with $3y\le128u+28$ by allowing up to $\max(5,v_2(u+1)+2)$ steps from $u$ and a variable incoming time. The note specifies the separate sharpness hypotheses.
 
+## Omitting every positive multiple of four
+
+The [Lean split](../lean/Collatz/ThreeHalves.lean) verifies the two cases of S37, including the exact valuation $v_3(4z_0+1)=r+1$. The [classification of first landings](../research_directions/three-halvings-2026-12-12/FIBERS.md) shows why S36 does not extend directly. Each candidate in these rows is already the **smallest** source in $S$ for its first landing. How can we still omit both rows?
+
+Two sources with the same image have identical futures after one step. We can settle one of them by proving convergence of the other, even when the other is larger. We need an order in which the replacement comes first.
+
+**Theorem S38 (bounded replacement).** Let $k>0$. Each row below gives a set of indices to omit. For any $k$ in that set, either $F(k)<k$ or there is an index $j$ outside it with $F(j)=F(k)$ and the indicated bound.
+
+| Omitted indices | Bound on $j$ | Example attaining the bound |
+|---|---|---|
+| $k\equiv4\bmod8$ | $4k+3$ | $F(492)=F(1971)=789$ |
+| $4\mid k$ | $24k+19$ | $F(2872)=F(68947)=6135$ |
+
+For the first row, write $27k+20=8u$ with $u$ odd. An [adjacent-run comparison and nine inverse classes](../research_directions/three-halvings-2026-12-12/RANK.md) give a source $y$ in $S$ with the same landing and $8\nmid y$, $y\le4(8u)+21$. The [stronger form](../lean/Collatz/DeleteEight.lean) also guarantees that $4\mid y$ implies $y<8u$.
+
+For the second row write $x=27k+20$. If $16\mid x$, use S36. If $8\mid x$ but $16\nmid x$, use the stronger form above. In either case we can apply strong induction to any smaller replacement still divisible by four. This avoids multiplying the bounds.
+
+The new case is $x=4u$ with $u$ odd and $u\equiv5\bmod27$. Look at the parities starting at $u$. For example, $11$ leads to $(9u+5)/4$. Doubling six times and applying the odd inverse gives $y=96u+53=24x+53$. The paths from $x$ and $y$ meet before an earlier stop is possible. The prefixes $101$ and $1001$ give a descent and a replacement respectively. The last possibility, $1000$, leads to $v=(3u+1)/16\equiv1\bmod81$. Here the block $10$ can repeat. It sends $v-1$ to $3(v-1)/4$, so the block cannot repeat forever above 1. The [exit table](../research_directions/three-halvings-2026-12-12/TWO.md) and [Lean proof](../lean/Collatz/DeleteFour.lean) give descent or a source $y$ with $4\nmid y$ and $y\le24x+53$. On indices this is $24k+19$.
+
+**Why the order matters.** In the second row give an omitted index rank $24k+20$ and every other index rank $k$. Both a descent from an omitted index and its replacement strictly decrease rank. This proves that convergence on the three nonzero classes modulo four suffices. It leaves open which index would be the least failure in numerical order. In fact [an exhaustive inverse calculation](../research_directions/three-halvings-2026-12-12/TWO_SHARP.md) shows that throughout $k=2872+27648m$, $m\ge0$, the image increases and the smallest allowed replacement equals $24k+19$.
+
+**Theorem S39 (compressed landing).** Keep zero and the three nonzero classes modulo four. To compute $N(k)$, follow $F$ while the current index is omitted and its image is smaller. If an omitted index remains, replace it by the least retained source of its image. S38 makes this a bounded search. Put $R(k)=N(F(k))$. Then $R$ takes values in the retained set and
+
+$$
+ \exists t\ge0,\ R^t(k)=0
+ \quad\Longleftrightarrow\quad
+ \exists t\ge0,\ F^t(k)=0 .
+$$
+
+Reaching zero takes at most as many iterations of $R$. For example $29\to16\to4\to0$ becomes $29\to0$. The search within a step can cost more. The two maps also agree on the existence of positive cycles.
+
+Here are the two directions of the [Lean argument](../lean/Collatz/Retained.lean). Each original step projects either to equality of the normalized indices or to a step of $R$. A positive period has at least one step that does not decrease, so it projects to a positive period of at most the original length. Conversely, a replacement can leave the original trajectory, but its $F$ successor is on it. Iteration gives $F(R^t(k))=F^j(k)$ for some $j>t$. Thus convergence under $R$ implies convergence under $F$, and the $F$ successor of an $R$-periodic point is $F$-periodic. There is no upper bound on possible cycle lengths from this argument.
+
+### Returning to numerical order
+
+For either row of S37 allow a smaller source to take arbitrarily many steps to reach $z_0$. Even this [larger search](../research_directions/three-halvings-2026-12-12/THREE_COVER.md) covers less than $36.1\%$ and $42.5\%$ of the respective rows for each fixed $r$. To go further, follow the original path beyond $z_0$. Combining an incoming search with a test at **every** shortcut step through 256 leaves less than one in 326,800 of the S37 candidates in relative natural density. The [count](../research_directions/three-halvings-2026-12-12/JOINT.md) uses the Chinese remainder theorem separately for each row. Both still admit arbitrarily long odd runs.
+
+For verification through $K$, the same note gives a computable sublinear list of additional retained starts above $K$ and at most $24K+19$. For $0\le k<10^6$ the list is empty after testing through 155 steps. The remaining 750,000 retained positive inputs still need to be verified.
+
 ## Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.

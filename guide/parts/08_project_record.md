@@ -172,7 +172,7 @@ The [9 December assessment](../research_directions/strategy-assessment-2026-12-0
 
 The [survivor study](../research_directions/survivor-constraints-2026-12-12/README.md) rules out through-exit coverage on the exact stress classes, adds the correction product and shortest-word test, and constructs positive-density aligned mergers. The [affine comparison study](../research_directions/affine-coalescence-2026-12-12/README.md) extends the delay to arbitrary further odd runs. Its explicit smaller source reduces the complementary branch to an orbit intersection problem. On the analytic side it proves the relative descent test and a sharp coalescence estimate. Restrictions on one input and simultaneous delays show why both statistical results still leave pointwise work.
 
-The [Lean project](../lean/README.md) proves first returns, nested ternary tests and sparse changes to the map. The [latest kernel replay](../lean/adjacent_verification.txt) covers 41 modules, including [the four-halving theorem](../lean/Collatz/FourHalves.lean). The earlier receipts keep their own scope. [Verification details](VERIFICATION.md) identify the ordinary proofs and separate finite checks.
+The [Lean project](../lean/README.md) proves first returns, nested ternary tests and sparse changes to the map. The [latest kernel replay](../lean/three_verification.txt) covers 46 modules, including [bounded replacement](../lean/Collatz/DeleteFour.lean) and [the compressed maps](../lean/Collatz/Retained.lean). The earlier receipts keep their own scope. [Verification details](VERIFICATION.md) identify the ordinary proofs and separate finite checks.
 
 ## 8.9. Complex dynamics and the numerical explorer
 

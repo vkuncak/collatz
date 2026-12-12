@@ -1,0 +1,55 @@
+check_companions.py
+Six entry classes, disjoint successes and both exits checked.
+1584 controlled extensions checked, with numerical inequalities.
+check_density.py
+clock 14 completed 16 fraction including tail 0.017578125
+clock 20 completed 693 fraction including tail 0.0106048583984375
+clock 32 completed 896677 fraction including tail 0.0033403895795345306
+clock 64 completed 489586780616273 fraction including tail 0.0004246488409314795
+clock 128 completed 379597656512431423861869836841021 fraction including tail 1.784859603262969e-05
+clock 256 completed 575476892274754460813406247171078025411725306932713853241088995840095 fraction including tail 7.951864705994732e-08
+row A r 6 32 extra 190364814 64 extra 115700285794128666
+row B r 7 32 extra 219805536 64 extra 137147562714669654
+check_fibers.py
+8,489 prefixes. Row A has nine formulas, row B ten.
+4x+21 is needed on 23/81 of the classes when excluding multiples of four.
+Requiring an odd source gives 45/81.
+check_joint.py
+A cumulative counts 0 1 4 16 52 172 587 1830 5756 17523 53741 167019 506739
+B cumulative counts 0 1 4 17 56 189 659 2066 6537 19933 61268 191118
+Depth 14 A 15 B 1 relative proportion 0.011909493921949944 reduction factor 1.475975815194163
+Depth 20 A 585 B 108 relative proportion 0.007164721148077159 reduction factor 2.453427654294341
+Depth 32 A 763051 B 133626 relative proportion 0.002257882095193336 reduction factor 7.785227154872688
+Depth 64 A 420073156010492 B 69513624605781 relative proportion 0.0002871594001304434 reduction factor 61.213824071282566
+Depth 128 A 326896543995686403385279444584678 B 52701112516745020476590392256343 relative proportion 1.2072068125765189e-05 reduction factor 1456.0988901713813
+Depth 256 A 496475192342099235860228092215957762548433792095782446304041822029050 B 79001699932655224953178154955120262863291514836931406937047173811045 relative proportion 5.3788357477764444e-08 reduction factor 326801.66906503175
+All positive multiples of four below a million, after 4,16,32,64,128,256 161259 4114 981 138 6 0
+Prefix length 1000000 extras before filters, then at 0,32,64,128,256,512 534 375 78 7 1 0 0
+Prefix length 100000000 extras before filters, then at 0,32,64,128,256,512 53549 38490 7044 938 41 0 0
+Prefix length 1000000000 extras before filters, then at 0,32,64,128,256,512 535515 385043 70775 9009 391 4 0
+After 256 (partner index, elimination time) [(1537867707, 280), (2113443763, 298), (2187106227, 316), (2202431874, 284)]
+check_rank.py
+Certified 9 lifts, maximal slope 1024/9
+Example counts {'right': 5001, 'left': 1249, 'second left': 624, 'induction': 1250, 'second right': 1251, 'table': 625}
+Additional starts for the first million indices 534
+check_three_cover.py
+A cumulative counts 0 1 4 16 52 172 587 1830 5756 17523 53741 167019 506739
+A late hits, cuts, omitted roots 0.043145799787725606 2.757323968559967e-07 7.629976490727829e-06
+A density bounds 0.31783960966504277 0.36099331516165595
+B cumulative counts 0 1 4 17 56 189 659 2066 6537 19933 61268 191118
+B late hits, cuts, omitted roots 0.06527932994846254 4.0508812839513576e-07 4.069320795054843e-05
+B density bounds 0.3596222346412866 0.4249426628858281
+check_two_sharp.py
+95 strict improvements in 33 disjoint classes, density 167035/177147.
+Sharp on the remaining 10112/177147, including every i = 16 mod 27.
+Residues modulo 3 [2]
+Residues modulo 9 [0, 3, 4]
+Residues modulo 27 [1, 6, 10, 24, 25]
+Residues modulo 81 [19, 42, 61, 69, 73]
+Residues modulo 243 [46, 88, 96, 177, 208]
+Residues modulo 729 [15, 127, 169, 258, 613]
+Residues modulo 2187 [370, 501, 1959]
+Residues modulo 6561 [1828, 3417, 5604]
+Residues modulo 19683 [14352]
+Residues modulo 59049 [20913]
+Residues modulo 177147 [40596]

@@ -1,0 +1,8 @@
+9eb2620d56bfd8045f07c09300300163125c0b955c93171909b4709a60eb4de7 234156
+71c67342a0fced0e7f3b4abb6a0d032c0a60167b165171ec18c5189ace16178f 172868
+266d78791594274ccc1b4415444ce3afd0eff3ae66821c759ab8d470c873ff9a 173181
+general subset of h2 subset of equal
+extra removals 313 first 22687 passing initial mod 9 in first block 180
+hard residues by odd count at 24 [(16, 13848), (17, 26604), (18, 19987), (19, 10086), (20, 3631), (21, 945), (22, 170), (23, 19)]
+hard 61-bit prefixes with eight lifts 422484335576688
+lower bound after initial mod 9 1689937342306752

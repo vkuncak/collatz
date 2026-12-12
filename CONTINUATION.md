@@ -14,15 +14,25 @@ and publication. Parallel contributors own the shifted run identities,
 general acceleration, transition comparisons, valuation obstructions
 and Diophantine bounds.
 
+The [Barina comparison](research_directions/certified-prefix-2026-12-12/BARINA.md)
+extends the kernel proof in `c271f99` to $2^{22}$ for both maps.
+[The first-run pruning rule](lean/Collatz/PrefixMerge.lean) does most
+of the work of equal-time merging. [Unequal clocks](lean/Collatz/PrefixLift.lean)
+give witnesses for 313 additional classes beyond the public 24-bit
+GPU mask in a separate enumeration. For the specified combined filters
+at least 1,689,937,342,306,752 starts survive at 64 bits. Test shared
+proofs of longer lookahead beyond the source precision. Extra local
+tests alone have shown limited gains. Keep the gap in Ansari's §3
+induction separate from the published verification below $2^{71}$.
+
 After the distributed-growth construction in `c053280`, the
 [absolute prefix checkpoint](research_directions/certified-prefix-2026-12-12/README.md) on the same PR
 verifies all positive inputs through $2^{20}$ in Lean. The previous
 66-module replay is a historical receipt. The additional module
 [`Collatz.Prefix`](lean/Collatz/Prefix.lean) has its own kernel
 [replay](lean/prefix_verification.txt). The calculated node count
-at 64 bits rules out direct scaling on this machine. For this
-verification question, test affine meetings of whole progressions
-with smaller sources before splitting further.
+at 64 bits rules out direct scaling on this machine. The follow-up above
+checks affine meetings before splitting further.
 
 Start with the [live research log](research_directions/shifted-runs-2026-12-12/README.md).
 The published research checkpoints on #59 run from `0d474d5` to

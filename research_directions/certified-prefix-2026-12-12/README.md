@@ -1,4 +1,11 @@
-# Kernel-verified convergence through $2^{20}$
+# Kernel-verified convergence on an initial interval
+
+**Current result.** [The merger checker](BARINA.md) proves convergence
+through $2^{22}$ for both maps in Lean. It also explains how the
+first-run rule compares with Barina's standard and GPU masks.
+The earlier proof below supplies the reference checker.
+
+## The first certificate through $2^{20}$
 
 [Prefix.lean](../../lean/Collatz/Prefix.lean) proves
 
@@ -81,7 +88,7 @@ has an ineffective threshold and a premise on the actual word.
 None of these yields a complete, small certificate for the
 64-bit interval.
 
-A useful next experiment is to close a node by a **shared future**
+[The follow-up](BARINA.md) tests closing a node by a **shared future**
 with a smaller source before going to singletons. For instance, if
 another progression $a+b m$ has $0<a<x$, $b\le d$ and reaches
 the identical $y+s m$ for every parameter, the same induction

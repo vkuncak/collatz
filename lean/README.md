@@ -6,6 +6,12 @@ This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Mon
 
 ## Absolute initial interval
 
+Import [`Collatz.PrefixMerge`](Collatz/PrefixMerge.lean) for the
+current theorems `Collatz.Prefix.reaches22` and `Collatz.Prefix.ordinary22`
+on all positive inputs through $2^{22}$. [The comparison with Barina](../research_directions/certified-prefix-2026-12-12/BARINA.md)
+includes [the replay](prefix_merge_verification.txt) and a separate
+[unequal-time lifting rule](Collatz/PrefixLift.lean).
+
 [`Collatz.Prefix.reaches20`](Collatz/Prefix.lean) proves convergence
 of the shortcut map on $1\le x\le2^{20}$, with the ordinary-map
 corollary `Collatz.Prefix.ordinary20`. Import `Collatz.Prefix`.

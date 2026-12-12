@@ -1,0 +1,16 @@
+esieve-16.map f819daf6fbbdcb7ebe3da376ead93255d927e630d4df8876e830fc8fd1ba392e
+live, adjacent mergers, kept 2114 394 1720
+k, prefix survivors, kept after first-run sieve at k, seeded tree calls
+16 2114 1720 4663
+  calls, tails, tails above cutoff, max extra steps 4663 954 0 119
+20 27328 22310 51627
+  calls, tails, tails above cutoff, max extra steps 51627 12374 0 163
+22 93222 76287 172529
+  calls, tails, tails above cutoff, max extra steps 172529 42395 0 202
+24 286581 235302 601743
+  calls, tails, tails above cutoff, max extra steps 601743 130650 0 263
+28 3524586 2901879 6620777
+32 41347483 34130440 82987899
+34 151917636 125476670 287770531
+48 995657382851 826358531409 1890342253325
+64 27542195013871668 22921837336714661 51474598613236375

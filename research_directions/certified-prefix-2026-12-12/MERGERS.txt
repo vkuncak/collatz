@@ -1,0 +1,129 @@
+k=16 final_guard_only=6885 gap_bound_exclusive=32 max_tail=119
+filter count count_mod9 tail_steps tail_steps_mod9
+prefix 2114 1180 31403 17322
+prefix+initial_ones_00 1720 955 25696 14110
+prefix+adjacent 1720 955 25696 14110
+prefix+earlier_live 2114 1180 31403 17322
+prefix+any_earlier 1720 955 25696 14110
+nearest_gap count count_mod9 (0 means no earlier match)
+0 1720 955
+1 394 225
+
+k=20 final_guard_only=137980 gap_bound_exclusive=128 max_tail=163
+filter count count_mod9 tail_steps tail_steps_mod9
+prefix 27328 15171 383744 214435
+prefix+initial_ones_00 22310 12375 316499 176529
+prefix+adjacent 22258 12348 316077 176326
+prefix+earlier_live 27328 15171 383744 214435
+prefix+any_earlier 22244 12337 316024 176282
+nearest_gap count count_mod9 (0 means no earlier match)
+0 22244 12337
+1 5070 2823
+2 4 4
+4 8 5
+6 2 2
+
+k=24 final_guard_only=1271626 gap_bound_exclusive=256 max_tail=263
+filter count count_mod9 tail_steps tail_steps_mod9
+prefix 286581 159028 4736165 2635850
+prefix+initial_ones_00 235302 130651 3915476 2176032
+prefix+adjacent 234485 130192 3905404 2170184
+prefix+earlier_live 286581 159028 4736165 2635850
+prefix+any_earlier 234156 130002 3902154 2168517
+nearest_gap count count_mod9 (0 means no earlier match)
+0 234156 130002
+1 52096 28836
+2 152 90
+4 138 79
+6 39 21
+
+k=28 final_guard_only=24821333 gap_bound_exclusive=1024 max_tail=367
+filter count count_mod9 tail_steps tail_steps_mod9
+prefix 3524586 1958208 59245588 32915508
+prefix+initial_ones_00 2901879 1612191 49058593 27251913
+prefix+adjacent 2890278 1605745 48900281 27163392
+prefix+earlier_live 3524586 1958208 59245588 32915508
+prefix+any_earlier 2882872 1601593 48819506 27117464
+nearest_gap count count_mod9 (0 means no earlier match)
+0 2882872 1601593
+1 634308 352463
+2 2793 1572
+4 3182 1784
+6 1092 616
+8 242 124
+9 42 21
+10 14 10
+12 36 23
+17 4 2
+25 1 0
+
+k=32 final_guard_only=236618693 gap_bound_exclusive=2048 max_tail=415
+filter count count_mod9 tail_steps tail_steps_mod9
+prefix 41347483 22971762 742327688 412341508
+prefix+initial_ones_00 34130440 18962119 615533906 341922306
+prefix+adjacent 33985809 18881830 613325803 340697358
+prefix+earlier_live 41347483 22971762 742327688 412341508
+prefix+any_earlier 33880411 18823339 611961294 339937817
+nearest_gap count count_mod9 (0 means no earlier match)
+0 33880411 18823339
+1 7361674 4089932
+2 37313 20738
+4 44907 24896
+5 70 36
+6 16331 9076
+8 4442 2451
+9 906 502
+10 306 172
+12 802 439
+13 3 3
+14 32 19
+16 70 43
+17 117 62
+18 24 12
+20 19 13
+21 10 4
+22 6 2
+24 8 4
+25 28 17
+26 3 2
+34 1 0
+
+k=34 final_guard_only=1043243132 gap_bound_exclusive=4096 max_tail=513
+filter count count_mod9 tail_steps tail_steps_mod9
+prefix 151917636 84398951 2638878559 1466014030
+prefix+initial_ones_00 125476670 69708995 2189580154 1216416783
+prefix+adjacent 124925290 69402599 2181530874 1211950970
+prefix+earlier_live 151917631 84398948 2638878552 1466014027
+prefix+any_earlier 124486440 69158818 2176224764 1209000996
+nearest_gap count count_mod9 (0 means no earlier match)
+0 124486440 69158818
+1 26992346 14996352
+2 144882 80506
+4 186826 103776
+5 461 255
+6 71583 39874
+8 21928 12113
+9 4340 2424
+10 1669 909
+12 4384 2422
+13 29 19
+14 354 171
+16 757 403
+17 717 393
+18 200 114
+20 264 155
+21 74 37
+22 82 39
+24 67 43
+25 161 91
+26 16 9
+28 7 4
+29 1 1
+30 19 10
+32 5 2
+33 3 2
+34 9 4
+36 4 2
+37 4 2
+40 2 0
+46 2 1

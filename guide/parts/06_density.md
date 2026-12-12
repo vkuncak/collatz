@@ -568,3 +568,44 @@ The first two intermediate indices are adaptive but fail the new test. The least
 **Count uniformly with the second set.** Allow a short period, a long backward path with controlled multipliers, or a shorter history with sustained growth. In an escaping orbit look at the records of $\log_2 x_t-t/K$ among visits to the six classes. If unbounded above they provide the fast histories. Otherwise late actual maxima have enough time to supply long histories. On a cycle take a maximum among these visits. [Report §§75–76](../research_report/sections/landing_uniform.tex) supplies the exact guards, including the reverse additive correction.
 
 These exponent differences are tiny. Their significance is that the single-word counting exponent can be crossed. The estimates give no practical threshold and cannot eliminate a final exceptional point.
+
+## Reading the estimates in Tao's lecture
+
+The decimals in [Tao's 2020 slides](https://terrytao.wordpress.com/wp-content/uploads/2020/02/collatz.pdf) answer different questions. For $X$ possible starts, draw one arrow from each start to the first point where its orbit passes below a chosen height. Some arrows may be missing, and many can have the same endpoint.
+
+| Question | Quantity | Example |
+|---|---|---|
+| How many arrows lead to 1? | Lower bound on starts | Slide 38 gives at least $X^{0.84}$ for large $X$. |
+| How low does an arrow go? | Height for almost all starts | Slide 53 uses $n^{0.7925}$. Slides 54–55 allow any growing threshold in logarithmic density. |
+| How many different endpoints are there? | Upper bound on distinct values | D15 counts common-time images. D16 counts eligible return values. |
+
+For example, a million starts could share a single endpoint. This would increase the first count and leave the last count at one. The fact that $0.7925<0.94996$ tells us nothing about which estimate is stronger.
+
+[Report §77](../research_report/sections/landing_tao.tex) follows the other leads as well, including the finite verification and cycle clocks, the sign of the additive term, the gap between powers, FRACTRAN and the drift heuristic. On slide 47, $3/4$ is a geometric factor. For a geometric division count $G$ with probability $2^{-j}$ at $j\ge1$, the arithmetic mean of $3/2^G$ is one. An analogous distinction holds in the [landing law](../research_directions/landing-dynamics-2026-12-12/LAW.md).
+
+**Proposition D17 (predecessors of a fixed index).** The classical lower bound gives at least $\Omega(X^{0.84})$ indices below $X$ reaching zero. Under [Mazur's 2026 fixed-target result](https://www.proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf), every fixed index has a set of predecessors of positive lower natural density.
+
+**Why.** Write $n=2^t m$ with $m$ odd. If $3\mid n$, replace $m$ by $4m+1$. The replacement preserves convergence because $T(4m+1)=4T(m)$. Now multiply by a power of two with exponent less than 18 to enter $S$. At most 36 inputs give the same output and the size increases by a bounded factor. This transfers the historical bound. For the second assertion D10 couples $k$ with $27k+20$ before either can reach a fixed target, with an exceptional fraction tending to zero. The external result then applies to each target separately. A fixed positive lower density depending on the target gives no uniform bound as the target moves.
+
+**Why this matters for Collatz.** Under that fixed-target result, even one index whose orbit avoided zero would force positive lower density of such indices. Proving that a set of upper natural density one reaches zero would then suffice. Reaching a slowly growing bound leaves this step open.
+
+## From a growing height to a sharp time for $F$
+
+Slides 58–62 contain the most useful additional idea. Compare two samples **at their first crossing of a level**. Comparing them after a fixed number of steps would treat early and late crossings differently.
+
+**Theorem D18 (first passage to a slowly growing index).** Suppose $f(k)\to\infty$ and $\log f(k)=o(\log k)$. Write $h_f(k)$ for the first number of jumps until $F^{h_f(k)}(k)\le f(k)$, and $\sigma_f(k)$ for the shortcut time spent. Count any failure as infinite. The limits below hold in logarithmic density. The fraction outside any fixed tolerance tends to zero under weights $1/k$.
+
+$$
+ \frac{h_f(k)}{\log_2 k}\longrightarrow 0.634710694\ldots,\qquad
+ \frac{\sigma_f(k)}{\log_2 k}\longrightarrow 4.818841679\ldots .
+$$
+
+The same conclusions in natural density use the additional [uniform-to-logarithmic comparison of Mazur, Theorem 3.1](https://www.proofatlas.ai/papers/natural-density-log-time-collatz/Mazur_Natural_Density_Collatz_Orbits_in_Logarithmic_Time_v2.pdf#page=5). These are mathematical arguments. We checked the cited statements without replaying the external formalizations.
+
+**Example.** For $f(k)=\log\log k$ the number of bits remaining at the threshold is negligible compared to the original bit length. The same leading time applies to $\log k$ or $\sqrt{\log k}$. A threshold of $\sqrt{k}$ is different. It leaves half the original bits, so the fixed-power estimate gives half the leading time, about $0.31736\log_2 k$ jumps.
+
+**Check the constants.** Half the shortcut inputs are odd in the typical prefix. The resulting drop in bits per shortcut step is $\Delta=1-(\log_2 3)/2$. The first clock constant is $1/(\mu\Delta)$ and the second is $1/\Delta$, where $\mu=262143/34528$ is the mean gap from the return law. The assertion is asymptotic and supplies no numerical cutoff. Substituting a fixed target such as zero is invalid.
+
+**What controls the last part of the descent?** The [fixed-power estimate](../research_directions/landing-dynamics-2026-12-12/TYPICAL.md) already predicts the time to reach $x^b$ for $x=27k+20$ and any fixed $0<b<1$. Letting $b$ depend on $k$ without further work would lose control of the error. Instead use D10 to couple $27k+20$ to a nearby odd-source experiment, then apply [Tao's Proposition 1.11](https://arxiv.org/pdf/1909.03562v7#page=8). A buffer between the odd threshold and the landing threshold accounts for a possible run of halvings. The first-passage distributions at neighboring scales differ by $O((\log X)^{-c})$ at level $X$. When the logarithms of the levels decrease geometrically, the errors sum to a bound controlled by the final level. The remaining time costs at most a constant times the logarithm of the first level in that tail. Taking this level sufficiently low proves D18.
+
+[Report §78](../research_report/sections/landing_tao.tex) gives the proof, including conditioning on unions of classes modulo $2^a3^q$ with $a+q=o(\sqrt{\log z})$ on the stated blocks at scale $z$. The adaptive depth grows faster. In the explicit family of S34, however, D12 and the logarithmic wait for $\mathcal J$ show that all but an exponentially small relative fraction in the depth reach zero or a member of $\mathcal J$ below $k^\epsilon$ for any fixed $\epsilon>0$. The exceptional inputs still need a pointwise proof.

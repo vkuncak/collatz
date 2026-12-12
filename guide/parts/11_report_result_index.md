@@ -1,6 +1,6 @@
 # Report result register
 
-The input graph of the 12 December report contains **183 TeX files**, **500 statement environments** and **476 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
+The input graph of the 12 December report contains **184 TeX files**, **505 statement environments** and **481 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
 
 This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.
 
@@ -999,6 +999,16 @@ This index preserves names, labels and source locations. [report_results.json](r
 [Complete source](../research_report/sections/landing_uniform.tex).
 
 - **Theorem: Recurrent set on arbitrary intervals.** unlabelled.
+
+## landing tao
+
+[Complete source](../research_report/sections/landing_tao.tex).
+
+- **Proposition: Passing fixed targets to indices.** unlabelled.
+- **Theorem: Transport on the section.** `land:tv`.
+- **Theorem: Time to an almost bounded landing.** `land:clock`.
+- **Corollary: Slowly growing moduli.** unlabelled.
+- **Corollary: Power descent within the adaptive family.** unlabelled.
 
 ## families parsers
 

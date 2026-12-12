@@ -18,8 +18,9 @@ estimate, implementation of returns and independent proof checks.
 | [7f7bd4e](https://github.com/vkuncak/collatz/commit/7f7bd4e3aeb4b3070c80f7e34c0cf7d1e5de72fb) | Sparse changes to the map and periodic modifications in Lean 4.37.0-rc1. |
 | [a0d77cf](https://github.com/vkuncak/collatz/commit/a0d77cf31a7e9c129ae6536d3e59f3751932f473) | Smaller adaptive partners, bounded mergers, image estimates and two recurrent subsets. |
 | [5ae875d](https://github.com/vkuncak/collatz/commit/5ae875d43ecc6f3bc34eab13f7d33453c91ed3bf) | Part IX of the report, §§65–76. |
-| [b12f9bc](https://github.com/vkuncak/collatz/commit/b12f9bcb8f16c79f87b1c5accd45747ff9e24d79) | Report with the comparison to Yolcu, Aaronson and Heule and to Tao. Source snapshot for the guide. |
-| [bb2fb94](https://github.com/vkuncak/collatz/commit/bb2fb943f1eef149d03fe488b2812d79d0ae7276) | Guide examples S31–S35 and D14–D16. The PDF links to this snapshot for guide files. |
+| [b12f9bc](https://github.com/vkuncak/collatz/commit/b12f9bcb8f16c79f87b1c5accd45747ff9e24d79) | Report with the comparison to Yolcu, Aaronson and Heule and to Tao. |
+| [bb2fb94](https://github.com/vkuncak/collatz/commit/bb2fb943f1eef149d03fe488b2812d79d0ae7276) | Guide examples S31–S35 and D14–D16. |
+| [27c546d](https://github.com/vkuncak/collatz/commit/27c546d45036738731a2209d131194b2eab386c1) | Final report with the 63-slide lecture review and first-passage proofs in §§77–78. This is the catalogue snapshot for the guide. |
 
 ### Where to resume
 
@@ -53,6 +54,18 @@ Keep the induction domains separate.
    gives a computable recurrent subset with $O(H^{\theta-10^{-12}})$
    candidates in **every** interval of $H$ indices. No effective
    threshold follows. Even one unresolved point matters for induction.
+
+4. **Separate height and density.** The [lecture audit and new
+   clock theorem](research_report/sections/landing_tao.tex) transfer
+   Tao's first-passage transport to the landing map. On slowly growing
+   congruence moduli the same clock survives. Full adaptive depth lies
+   outside that argument. On the special family $B_d$, almost all
+   sources reach zero or a $\mathcal J$ index below $k^\epsilon$
+   for each fixed $\epsilon>0$, with exponentially small relative
+   exceptions in $d$. Study the remaining classes. The time theorem in
+   logarithmic density uses Tao's Proposition 1.11. Its natural-density
+   extension and the positive lower density of predecessors use two
+   separate Mazur inputs. The external proofs have not been replayed here.
 
 The [formalized general theorem](lean/Collatz/Sparse.lean) and
 [modified-map results](lean/MODIFICATION.md) have separate Lean

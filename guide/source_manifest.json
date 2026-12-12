@@ -906,7 +906,7 @@
     },
     {
       "component": "research_report/sections",
-      "count": 182,
+      "count": 183,
       "entrypoint": "research_report/sections/actual_parity.tex",
       "guide_chapters": "all",
       "title": "research_report/sections"
@@ -920,7 +920,7 @@
     }
   ],
   "date": "2026-12-12",
-  "file_count": 2175,
+  "file_count": 2176,
   "files": [
     {
       "component": "(root)",
@@ -933,30 +933,30 @@
     },
     {
       "component": "(root)",
-      "git_blob": "782b2ee8046591e9e7290e914a46ceb7b4d3eec0",
+      "git_blob": "dc3db5506f5b78d935fabb8d9c7ab57f83b6413f",
       "kind": "narrative",
       "mode": "100644",
       "path": "AGENTS.md",
-      "sha256": "9004487eace725dd61068ac89666a89f58b5b1378796efc6719b2a1beb020521",
-      "size": 10658
+      "sha256": "089b555465ee5e357440dcf55c334deff94fd215055c52139b914094226e9408",
+      "size": 11538
     },
     {
       "component": "(root)",
-      "git_blob": "595dc7c806359bd14b7d32bcdf572270609279e5",
+      "git_blob": "1589b64c6fcf86e1d62c639a12c61cf68b893e6c",
       "kind": "narrative",
       "mode": "100644",
       "path": "CONTINUATION.md",
-      "sha256": "27de973e9df7b2655ec90c2f18f0ae1a90bcd84e4a71c352da02635caa70cda3",
-      "size": 30720
+      "sha256": "66fda4856de02e895d9c05b5f3f7b7abea2c042e34d989f82ccd2d24964c5c12",
+      "size": 34949
     },
     {
       "component": "(root)",
-      "git_blob": "9109ae4970df2a7435179c6e041d8b4acb759a99",
+      "git_blob": "a979c75544afb03a0bda33a8b381d9739bf26606",
       "kind": "narrative",
       "mode": "100644",
       "path": "README.md",
-      "sha256": "788a1988cea478dc31c917451ab1c9655fa5abf1155f47b4136df5a9afb5410c",
-      "size": 12203
+      "sha256": "d8cbad2da5320662c39ab8bf2dcfb5fb792416fd6a41bb403f3e33738c2785ae",
+      "size": 13060
     },
     {
       "component": "collatz_ordinal/actual_parity",
@@ -10824,12 +10824,12 @@
     },
     {
       "component": "research_directions",
-      "git_blob": "3a46e577bb9489c5c41295e9fa13a11e1c249295",
+      "git_blob": "34e8c2eab3db03bce952bc03501cc9e38572e73b",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_directions/BRANCHES.md",
-      "sha256": "a7f0caac4d1c1d8ccfe59ac5b3f88981c7cac83825321aed86652c2f737ac973",
-      "size": 13264
+      "sha256": "62ef27e80f380ad326d9c84a70046292d079615463db9d625c9ce4f9f1a41619",
+      "size": 15153
     },
     {
       "component": "research_directions/affine-coalescence-2026-12-12",
@@ -18321,12 +18321,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "0ffd8618186efb25e0a62abb2abf5206bdaf5399",
+      "git_blob": "a3615e6cc12e210dc5236e7568a6fd397d270d70",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_report/README.md",
-      "sha256": "b63974b730b071f6ea74834f7a1587ea194f71ccbacef8e1938cdbd6b8b7ef12",
-      "size": 5819
+      "sha256": "8180dba4265cf5427fe83ce97899b592503e68a4eeba771cafaf6d15a12f068c",
+      "size": 6346
     },
     {
       "component": "research_report",
@@ -18375,12 +18375,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "42ebcddd8916cea7eff996c2f7c76dd52856f0d8",
+      "git_blob": "539edcffcbc6564b8f065d3bc7537dad04dc8335",
       "kind": "PDF",
       "mode": "100644",
       "path": "research_report/collatz_ordinal_report.pdf",
-      "sha256": "7cbac4ea05c4a1d4bb4ea64baeb8e5c8128b7e9e6d8995c459134a776ebec070",
-      "size": 4388395
+      "sha256": "2b2dd25e9b05e3822eb3fcaa09cdbece4b28b42275ea148197147d8a67463ead",
+      "size": 4423069
     },
     {
       "component": "research_report",
@@ -18789,12 +18789,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "4e2e151cc1148afea5c3ba7ebf07734dfc1c5f9a",
+      "git_blob": "703d3256c2c7d682c828c850b26c0eb7d3ec1328",
       "kind": "TeX",
       "mode": "100644",
       "path": "research_report/main.tex",
-      "sha256": "cb500b33b21ca57124418cc6627da956bb10f4923ae2faf50ea8814eb052a7fc",
-      "size": 9446
+      "sha256": "abee55a50315bab0c87f48240acd3a57180c7ff16c33cdb0abb1f908596c711b",
+      "size": 9475
     },
     {
       "component": "research_report",
@@ -18807,12 +18807,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "2c97a3d97a74eb0830e6c40492f478f9555d9f38",
+      "git_blob": "445bbde6db4dab32bebaf6602eaa106fd3e78f89",
       "kind": "data or receipt",
       "mode": "100644",
       "path": "research_report/report_validation.json",
-      "sha256": "ad89c31173563f6167c18159e51f97e56fef3d4cb4e1583bd0d7b9b03ce7f775",
-      "size": 3526
+      "sha256": "bb3e29f61ecd7690c991df2680fa37dc7ff6c91a3c2cea394a719c7afdf5c582",
+      "size": 3693
     },
     {
       "component": "research_report/sections",
@@ -19578,6 +19578,15 @@
       "path": "research_report/sections/landing_sparse.tex",
       "sha256": "d6eba5032c74d264e30cd33e11773ee855bc12b7d3757c4456419a81aa01e28f",
       "size": 10935
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "a3fcbd2422e16106607d098e18e7be6b83b03662",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/landing_tao.tex",
+      "sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "size": 20017
     },
     {
       "component": "research_report/sections",
@@ -20499,6 +20508,6 @@
     }
   ],
   "scope": "All tracked baseline files outside guide/, whose own inputs and outputs are indexed separately by guide_validation.json.",
-  "snapshot": "b12f9bcb8f16c79f87b1c5accd45747ff9e24d79",
-  "total_bytes": 57890925
+  "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+  "total_bytes": 57954194
 }

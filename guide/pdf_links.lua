@@ -1,5 +1,5 @@
 -- Keep local research links usable when the PDF is opened outside the checkout.
-local baseline = 'b12f9bcb8f16c79f87b1c5accd45747ff9e24d79'
+local baseline = '27c546d45036738731a2209d131194b2eab386c1'
 local guide_snapshot = 'bb2fb943f1eef149d03fe488b2812d79d0ae7276'
 local live = {['README.md']=true,['CONTINUATION.md']=true,['AGENTS.md']=true,
               ['research_directions/BRANCHES.md']=true,['research_report/README.md']=true}
@@ -32,7 +32,7 @@ function Header(el)
     el.identifier=s
   end
   local title = pandoc.utils.stringify(el.content)
-  if el.level==2 and (title:match('^5%.14%.') or title:match('^6%.12%.')) then
+  if el.level==2 and (title:match('^5%.14%.') or title:match('^6%.12%.') or title:match('^6%.1[67]%.')) then
     return {pandoc.RawBlock('latex','\\Needspace{36\\baselineskip}'),el}
   end
   if el.level==2 and title:match('^11%.') then

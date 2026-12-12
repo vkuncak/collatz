@@ -12,6 +12,8 @@ For the least global failure in $S$ use S35 instead. The most constrained remain
 
 The [image estimate](../research_directions/sparse-descent-2026-12-12/IMAGES.md) yields a computable sieve for mergers with earlier sources in any decidable family. A small image can still contain an exceptional point. Always record what happens to each surviving class.
 
+D18 handles slowly growing moduli. To extend the argument to adaptive depth one would need a first-passage comparison on a much thinner sample or an entirely different reduction. For the family in S34, isolate the exceptional sources left by [the final corollary of §78](../research_report/sections/landing_tao.tex). A late visit to a smaller adaptive value suffices even when the original partner fails.
+
 ## The previous stress progression
 
 For $v_3(x-20)=17$ with actual prefix $(111100)^h0000011$, $h\ge15$, keep the exact coordinates of S19. S26 rules out every deadline depending on $h$ alone. S27 supplies $p=(9x-103)/16$, and S28 handles $1^n00$ after the exit. The next test is $1^n01$ for the **actual** remaining parameter $k$.

@@ -1,12 +1,12 @@
 {
   "date": "2026-12-12",
   "environment_counts": {
-    "corollary": 70,
+    "corollary": 72,
     "definition": 13,
     "example": 7,
     "lemma": 85,
-    "proposition": 131,
-    "theorem": 194
+    "proposition": 132,
+    "theorem": 196
   },
   "input_edges": [
     {
@@ -590,6 +590,10 @@
       "parent": "research_report/main.tex"
     },
     {
+      "child": "research_report/sections/landing_tao.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
       "child": "research_report/sections/families_parsers.tex",
       "parent": "research_report/main.tex"
     },
@@ -885,6 +889,7 @@
     "research_report/sections/landing_seed.tex",
     "research_report/sections/landing_past.tex",
     "research_report/sections/landing_uniform.tex",
+    "research_report/sections/landing_tao.tex",
     "research_report/sections/families_parsers.tex",
     "research_report/sections/density.tex",
     "research_report/sections/inverse_density.tex",
@@ -923,7 +928,7 @@
     "research_report/sections/residual_slack_appendix.tex",
     "research_report/sections/separated_block_moduli.tex"
   ],
-  "proof_count": 476,
+  "proof_count": 481,
   "proofs": [
     {
       "environment": "proof",
@@ -5328,6 +5333,61 @@
     },
     {
       "environment": "proof",
+      "id": "research_report/sections/landing_tao.tex#proof-103",
+      "labels": [],
+      "line": 103,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nUse Theorem~\\ref{dec:A} at $n=\\lfloor(\\log_2 X)/4\\rfloor$ to\ncouple $k$ to $27k+20$. Except for $O(X/\\sqrt{\\log X})$ starts\nthe trajectories agree from time $n$ onwards, by counting complete\nbinary blocks and one remainder. Discard $k\\le\\sqrt X$. Both orbits\nstay above $X^{1/4}$ through time $n$, hence above any fixed target\neventually. Positive section targets are sampled exactly, since\nneither 20 nor one has a later positive-index visit. Reaching one\ncorresponds to reaching zero. If some index fails, every predecessor\nof it fails. Its positive lower density contradicts upper density one\nof convergence. This argument has no uniformity in a moving target.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_tao.tex#proof-169",
+      "labels": [],
+      "line": 169,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nWrite $R_X(n)$ for the first shortcut value in $S$ at most $X$,\nconverted to its index, with a visit to one also accepted as zero.\nUse $\\partial$ on failure. Thus $P_X(k)=R_X(27k+20)$. We use the\ntwo source scales $z=X^{\\alpha^2},X^{\\alpha^3}$ and the intermediate\nthreshold $Y=X^\\alpha$.\n\n\\paragraph{Short prefixes.}\nUnder either the harmonic or the uniform law on a block $[z,z^\\alpha]$,\nany prescribed residue modulo $2^h$ for $2^h\\le z$ has probability\n$O(2^{-h})$. For harmonic weights sum over successive complete blocks,\nwhere the weights vary by a factor at most two, and charge the last\nincomplete block to a complete one. Conditioning on odd inputs costs\na bounded factor. This applies to the parity words of $N_z$ and\n$27K_z+20$, since each word prescribes one residue and 27 is odd.\n\nFor either source take $t=\\lfloor0.05\\log_2 X\\rfloor$ and\n$l=\\lfloor0.0005\\log_2 X\\rfloor$. Outside a set of probability\n$O(X^{-c_1})$, $c_1>0$, the first $t$ letters contain at most\n$0.55t$ ones and at least one. This follows by a binomial bound.\nFor the input $n\\le28X^{\\alpha^4}$, the affine formula gives\n\\[\n T^t n\\le (n+2^t)3^{0.55t}/2^t\\le X^{0.998}\n\\]\nfor all sufficiently large $X$, since\n$\\alpha^4-0.05(1-0.55\\log_2 3)<0.9976$. The next $l$ values stay\nbelow $X$ even at a factor two per step. They are units modulo three.\nA run of 18 even inputs forces a visit to $S$. The chance of no such\nrun in these $l$ letters is at most a constant times\n$(1-2^{-18})^{\\lfloor l/18\\rfloor}$, by counting disjoint blocks\nin fair words. This gives a qualifying visit by $t+l$ with polynomially\nsmall failure probability. The exponent may be tiny.\n\n\\paragraph{Coupling the two initial laws.}\nIf $e$ is a fair independent bit, $N_z+e$ has distance $O(1/z)$\nin total variation from $K_z$. Pair adjacent odd and even integers,\nusing $1/n-1/(n+1)=O(n^{-2})$ and accounting for the two boundary\npoints. The same argument works for uniform samples. Apply\nTheorem~\\ref{dec:A} to $N_z$ and $27N_z+20+27e$ for each $e$ at\ntime $h=\\lfloor0.0004\\log_2 X\\rfloor$. The residue bound gives\nfailure probability $O((\\log X)^{-1/2})$. Both trajectories stay\nabove $Y$ through $h$, since every step keeps at least half the input\nand $\\alpha^2-0.0004>\\alpha$. Thus the laws of $P_X(K_z)$ and\n$R_X(N_z)$ differ by at most this error. The clocks need not agree\nafter projection.\n\n\\paragraph{Coupling after the first small odd value.}\nLet $\\mathrm{Pass}_Y$ be Tao's first odd Syracuse value at most $Y$,\nset to one on failure. Usually\n\\[\n R_X(N_z)=R_X(\\mathrm{Pass}_Y(N_z)).\n\\]\nIndeed both events can be examined through the first qualifying\nshortcut visit if it occurs by $t+l$. If that visit precedes the first\nodd value at most $Y$, it is even. The last odd value before it\nexceeds $Y$, and its next shortcut output is even larger than $Y$.\nReaching a value at most $X$ without an intervening odd input now\nrequires at least $\\lfloor0.001\\log_2 X\\rfloor$ consecutive halvings.\nA union bound over the first $t+l$ positions makes the probability\nof this event $O((t+l)2^{-\\lfloor0.001\\log_2 X\\rfloor})$. The\nprevious prefix estimate covers late or missing visits, including\nany failure concealed by Tao's convention.\n\nApply \\citet[Proposition~1.11, equation (1.20)]{tao2022} at $Y$ to\nthe odd sources $N_{Y^\\alpha}$ and $N_{Y^{\\alpha^2}}$. Total variation\ndoes not increase under $R_X$. The two couplings therefore compare\nthe laws of $P_X(K_z)$ at our two scales with the claimed error.\nComposition of first passages gives the assertion for $P_X$.\nWith the higher source a hit by $t+l$ leaves a remaining cost of at\nmost $t+l$ after the first $X^\\alpha$ passage. This proves the $Q_X$\nestimate. For the optional uniform law, use the same two couplings\nand Mazur's comparison between uniform and harmonic \\emph{odd}\nsources at the lower scale. No uniformity assumption on a conditioned\norbit has been used.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_tao.tex#proof-267",
+      "labels": [],
+      "line": 267,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nDraw $k=K_z$ and put $X_i=z^{\\alpha^{-i-2}}$ for $i\\ge0$.\nThe first passage to $X_0$ has law $\\nu_{X_0}$.\nFix a large constant $H$ and stop at the last $m$ with $X_m\\ge H$,\nso $X_m<H^\\alpha$. Fix $l$ independently of $z$ and take $z$ large\nenough that $m>l$. Use ordinary passage through $X_l$ and the\nbudgeted maps $Q_{X_i}$ thereafter. By contraction of total variation\nand Theorem~\\ref{land:tv} the final law differs from $\\nu_{X_m}$ by\n\\[\n O\\left(\\sum_{i=0}^m(\\log X_i)^{-c}\\right)\n       =O((\\log H)^{-c}).\n\\]\nThe estimate includes the optional error at $X_0$ for a uniform\nsample. The absorbing symbol therefore has probability\n$O((\\log H)^{-c})$. Off this event, after the first $X_l$ passage,\nat most\n\\[\n \\sum_{i=l+1}^m\\lceil0.06\\log_2 X_i\\rceil\n \\le C_\\alpha\\log_2 X_l\n\\]\nmore shortcut steps, and at most as many jumps, suffice to reach the\nfinal level. Eventually $f(k)>H^\\alpha$ throughout the starting block.\n\nFor clarity, the fixed-power input says that for $x=27k+20$ and\nany fixed $0<b<1$, the first landing at or below $x^b$ takes\n\\[\n ((1-b)/d+o(1))\\log_2 x\\ \\text{jumps},\\qquad\n ((1-b)/\\Delta+o(1))\\log_2 x\\ \\text{shortcut steps}\n\\]\nin probability. The second estimate follows by substituting the\nfirst in the simultaneous clock estimate of the note. Its exponentially\nsmall exceptional fractions for fixed tolerances on dyadic blocks\ngive $o(1)$ under both sampling laws, by splitting into dyadic\nblocks and bounding the two partial blocks by whole blocks.\n\nChoose $l$ large enough to make $C_\\alpha\\alpha^{-l-2}$ arbitrarily\nsmall. Take fixed $0<b<\\alpha^{-l-3}$. Then $x^b<X_l$ uniformly for\nlarge $z$. Hence the time to $X_l$ is at most that to $x^b$. This\ngives the two upper bounds since $\\log_2 x=\\log_2 k+O(1)$.\nConversely $27f(k)+20<x^\\epsilon$ eventually for every fixed\n$\\epsilon>0$. The fixed-power estimate at $\\epsilon$ gives both\nlower bounds on letting $\\epsilon$ decrease. First send $z$ to\ninfinity and then $H$ to infinity. For global logarithmic density,\npartition $[1,Z]$ backwards into the blocks with endpoints\n$Z,Z^{1/\\alpha},Z^{1/\\alpha^2},\\ldots$, assigning shared endpoints\nonce. The bounded bottom part has negligible harmonic mass.\nFor natural density the top block alone misses only $o(Z)$ starts.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_tao.tex#proof-325",
+      "labels": [],
+      "line": 325,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nFix one residue $0\\le b<M$. Write $k=M n+b$. Draw $n$ on\n$[y,y^\\alpha]$ with $y=(z^\\alpha/M)^{1/\\alpha}$. This has the right\nupper endpoint up to one term and omits at most $O(1+\\log M)$\nharmonic mass in the $n$ variable near the lower endpoint. Replacing\n$1/(n+b/M)$ by $1/n$ costs $o(1)$ after normalization. The omitted\nuniform fraction is also $o(1)$. Couple $n$ to $N_y+e$ as before.\nWith $u=27b+20$, parity lifting gives\n\\[\n T^a(27k+20)=3^{q+3+o_a(u)}(N_y+e)+T^a u ,\n\\]\nwhere $o_a$ counts odd inputs. The exponent and the logarithm of the\nadditive term after expanding the right side are $O(1+a+q)$.\nUse Theorem~\\ref{dec:A} at the initial scale $X_0=y^{1/\\alpha^2}$\nas in the coupling above. The error is $O((1+a+q)/\\sqrt{\\log y})=o(1)$.\nThe extra $a$ steps cannot touch the threshold. The coupled paths\ngive the same first-passage value even with different elapsed times.\nOnly the initial comparison requires this extra error. The budgeted\ntail uses the unconditioned laws. The fixed-power clock estimates still\napply because their polynomially small dyadic exceptions absorb the\nfactor $O(M)$, and $\\log y\\sim\\log z$. The estimates are uniform in\n$b$, hence hold for mixtures. For uniform starts up to $Z$ take\n$z=Z^{1/\\alpha}$, for which the omitted bottom fraction tends to zero\neven in a single class.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_tao.tex#proof-359",
+      "labels": [],
+      "line": 359,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nSection~\\ref{land:seed} gives a positive-time visit or termination\nfrom any $v$ within $O(1+\\log v)$ steps. Since a step at most doubles\nthe value, the output is at most $C v^D$ for some absolute $C,D>0$.\nTake $0<\\eta<\\min(1/4,\\epsilon/(4D))$ and put $B=d\\log_2 3$.\nThe starts $27k+20$ on $B_d$ form a progression of step $3^{Q_d+3}$\nand length $\\Theta(3^{d-Q_d})$. Enlarge the parameter interval to\nthe next power of two, extending to the right. Then $p=Q_d+3$ and\n$\\ell=(d-Q_d)\\log_2 3+O(1)$ in Theorem~\\ref{dec:E}. For horizon\n$t=\\lfloor(1-\\eta)B/\\Delta\\rfloor$, both $\\ell$ and\n$\\ell+p\\log_2 3-\\Delta t=\\eta B+O(1)$ have positive linear margins.\nTaking odd-count tolerance $\\delta$ with $\\delta\\log_2 3<\\eta/4$\nand additive exponent $\\zeta<\\eta$ bounds $T^t(27k+20)$ by\n$2^{2\\eta B}$ off the stated exceptional fraction. The visit from\nthere has size at most $C2^{2D\\eta B}<k^\\epsilon$ eventually.\nA prior termination already counts as success. Otherwise all the\nsection visits are recorded by $F$ and adaptive visits by its induced\nreturn.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
       "id": "research_report/sections/families_parsers.tex#proof-63",
       "labels": [],
       "line": 63,
@@ -6254,8 +6314,8 @@
     }
   ],
   "scope": "Literal statement/proof environments in the current compiled report input graph. This is not a new proof audit.",
-  "snapshot": "b12f9bcb8f16c79f87b1c5accd45747ff9e24d79",
-  "statement_count": 500,
+  "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+  "statement_count": 505,
   "statements": [
     {
       "environment": "lemma",
@@ -12235,6 +12295,70 @@
       "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
       "tex": "\\begin{theorem}[Recurrent set on arbitrary intervals]\nThere is a decidable \\(\\mathcal U\\subseteq\\mathcal A\\)\nvisited infinitely often by every \\(F\\)-orbit avoiding zero, with\n\n\\[\n \\#(\\mathcal U\\cap[a,a+H))=O(H^{\\theta-10^{-12}})\n \\qquad (H\\ge1).\n\\]\n\\end{theorem}",
       "title_tex": "Recurrent set on arbitrary intervals"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/landing_tao.tex#proposition-93",
+      "immediately_following_proof_id": "research_report/sections/landing_tao.tex#proof-103",
+      "labels": [],
+      "line": 93,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[Passing fixed targets to indices]\nFor each fixed $a\\ge0$, the fractions of $1\\le k\\le X$ for which\nthe shortcut orbit of $k$ reaches $27a+20$ and for which the $F$ orbit\nof $k$ reaches $a$ differ by $O_a(1/\\sqrt{\\log X})$ if $a>0$.\nFor $a=0$ compare reaching one under the shortcut to reaching zero\nunder $F$. Under the fixed-target input above, each $F$ target has\npositive lower natural density of predecessors. In particular, under\nthat input convergence on a set of indices of upper natural density\none would imply Collatz.\n\\end{proposition}",
+      "title_tex": "Passing fixed targets to indices"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_tao.tex#theorem-156",
+      "immediately_following_proof_id": "research_report/sections/landing_tao.tex#proof-169",
+      "labels": [
+        "land:tv"
+      ],
+      "line": 156,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Transport on the section]\\label{land:tv}\nFor some $c>0$, as $X\\to\\infty$,\n\\[\n d_{\\rm TV}\\big((P_X)_*\\nu_{X^\\alpha},\\nu_X\\big)\n +d_{\\rm TV}\\big((Q_X)_*\\nu_{X^\\alpha},\\nu_X\\big)\n       \\ll(\\log X)^{-c}.\n\\]\nIn addition $\\nu_X(\\partial)\\ll X^{-c}$. If one assumes the\nnatural-counting comparison (13) of Mazur's Theorem 3.1 cited in\nSection~\\ref{land:talk}, replacing $K_{X^{\\alpha^2}}$ in $\\nu_X$\nby a uniform integer of the same interval changes that law by\n$O((\\log X)^{-c})$, with a possibly smaller $c$.\n\\end{theorem}",
+      "title_tex": "Transport on the section"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_tao.tex#theorem-253",
+      "immediately_following_proof_id": "research_report/sections/landing_tao.tex#proof-267",
+      "labels": [
+        "land:clock"
+      ],
+      "line": 253,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Time to an almost bounded landing]\\label{land:clock}\nFor every real function $f(k)\\to\\infty$ such that\n$\\log f(k)=o(\\log k)$, we have, in logarithmic density,\n\\[\n \\left(\\frac{h_f(k)}{\\log_2 k},\\frac{\\sigma_f(k)}{\\log_2 k}\\right)\n \\longrightarrow\n \\left(\\frac1d,\\frac1\\Delta\\right)\n =(0.63471069\\ldots,\\,4.81884168\\ldots).\n\\]\nThus for each fixed tolerance the exceptional set has logarithmic\ndensity zero. Assuming the uniform-source comparison in\nTheorem~\\ref{land:tv}, the same convergence holds in natural density.\nThe threshold may vary nonmonotonically. It cannot be fixed at zero.\n\\end{theorem}",
+      "title_tex": "Time to an almost bounded landing"
+    },
+    {
+      "environment": "corollary",
+      "id": "research_report/sections/landing_tao.tex#corollary-317",
+      "immediately_following_proof_id": "research_report/sections/landing_tao.tex#proof-325",
+      "labels": [],
+      "line": 317,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{corollary}[Slowly growing moduli]\nThe conclusion about both clocks holds in probability on each harmonic\nblock $[z,z^\\alpha]$ restricted to any nonempty union of classes modulo\n$M=2^a3^q$ with $a+q=o(\\sqrt{\\log z})$. With the external uniform\ncomparison it holds for the uniform law on this restricted block and\non $[1,Z]$ with $a+q=o(\\sqrt{\\log Z})$. In particular we may condition\non the nested tests at any such ternary depth.\n\\end{corollary}",
+      "title_tex": "Slowly growing moduli"
+    },
+    {
+      "environment": "corollary",
+      "id": "research_report/sections/landing_tao.tex#corollary-351",
+      "immediately_following_proof_id": "research_report/sections/landing_tao.tex#proof-359",
+      "labels": [],
+      "line": 351,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{corollary}[Power descent within the adaptive family]\nFor each fixed $\\epsilon>0$, all but an $O(e^{-c_\\epsilon d})$\nrelative fraction of $k\\in B_d$ from Section~\\ref{land:partners}\nreach zero or an index in $\\mathcal J\\subseteq\\mathcal A$ below\n$k^\\epsilon$ in $O_\\epsilon(d)$ shortcut steps at positive time.\nHere $d$ denotes ternary depth. This assertion uses neither of\nMazur's inputs.\n\\end{corollary}",
+      "title_tex": "Power descent within the adaptive family"
     },
     {
       "environment": "theorem",

@@ -1,6 +1,6 @@
 # Complete component register
 
-This register covers every one of the **2,175 tracked files outside the guide directory** at baseline `b12f9bcb8f16c79f87b1c5accd45747ff9e24d79`, grouped into **131 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
+This register covers every one of the **2,176 tracked files outside the guide directory** at baseline `27c546d45036738731a2209d131194b2eab386c1`, grouped into **131 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
 
 The companion [source_index.md](source_index.md) lists every file; [source_manifest.json](source_manifest.json) records its Git blob, byte count and SHA-256. Chapter references are navigation hints, not a claim that the guide reproduces every specialized proof.
 
@@ -133,7 +133,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 |---|---:|---|
 | [research_report](../research_report/README.md) | 13 | all |
 | [history](../research_report/history/README-2026-12-07.md) | 44 | 8; 9 |
-| [sections](../research_report/sections/actual_parity.tex) | 182 | all |
+| [sections](../research_report/sections/actual_parity.tex) | 183 | all |
 
 ## Historical archive
 

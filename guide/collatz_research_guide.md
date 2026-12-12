@@ -10,7 +10,7 @@ lang: en
 
 **12 December edition.** Start with Chapters 3 and 4 for the landing map and its sparse first return. Chapter 6 explains the role of modified maps and the new counting argument. The companion report gives the detailed proofs in Parts VIII and IX.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: The guide catalogues the report checkpoint at `b12f9bcb8f16c79f87b1c5accd45747ff9e24d79`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `27c546d45036738731a2209d131194b2eab386c1`.
 
 ## Reading map
 
@@ -97,7 +97,7 @@ then develops the current sufficient-set program and the older
 arithmetic program. It finishes with density and symbolic methods,
 a complete repository map, and a concrete resumption protocol.
 
-This edition follows the [571-page report](../research_report/collatz_ordinal_report.pdf). Read Chapters 4–6 here for the examples and choices of comparison. Parts VIII and IX of the report give detailed arguments and finite certificates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
+This edition follows the [577-page report](../research_report/collatz_ordinal_report.pdf). Read Chapters 4–6 here for the examples and choices of comparison. Parts VIII and IX of the report give detailed arguments and finite certificates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
 
 | Question | Guide results | Report sections |
 |---|---|---|
@@ -106,6 +106,7 @@ This edition follows the [571-page report](../research_report/collatz_ordinal_re
 | What do earlier results say? | Chapter 3, D14 | 67–69 |
 | Which actual sources have smaller partners? | S34–S35 | 70–71 |
 | How do past and future constraints interact? | D15 | 72–73 |
+| How many starts reach a target, and how soon? | D17–D18 | 77–78 |
 | Which prefixes could survive, and for how long? | S24–S26 | 52–56 |
 | Can we choose a smaller member of the same set? | S27–S29 | 60 |
 | Does a different ascent length help? | E24–E26, D11 | 57–59 |
@@ -3899,6 +3900,47 @@ The first two intermediate indices are adaptive but fail the new test. The least
 
 These exponent differences are tiny. Their significance is that the single-word counting exponent can be crossed. The estimates give no practical threshold and cannot eliminate a final exceptional point.
 
+## 6.16. Reading the estimates in Tao's lecture
+
+The decimals in [Tao's 2020 slides](https://terrytao.wordpress.com/wp-content/uploads/2020/02/collatz.pdf) answer different questions. For $X$ possible starts, draw one arrow from each start to the first point where its orbit passes below a chosen height. Some arrows may be missing, and many can have the same endpoint.
+
+| Question | Quantity | Example |
+|---|---|---|
+| How many arrows lead to 1? | Lower bound on starts | Slide 38 gives at least $X^{0.84}$ for large $X$. |
+| How low does an arrow go? | Height for almost all starts | Slide 53 uses $n^{0.7925}$. Slides 54–55 allow any growing threshold in logarithmic density. |
+| How many different endpoints are there? | Upper bound on distinct values | D15 counts common-time images. D16 counts eligible return values. |
+
+For example, a million starts could share a single endpoint. This would increase the first count and leave the last count at one. The fact that $0.7925<0.94996$ tells us nothing about which estimate is stronger.
+
+[Report §77](../research_report/sections/landing_tao.tex) follows the other leads as well, including the finite verification and cycle clocks, the sign of the additive term, the gap between powers, FRACTRAN and the drift heuristic. On slide 47, $3/4$ is a geometric factor. For a geometric division count $G$ with probability $2^{-j}$ at $j\ge1$, the arithmetic mean of $3/2^G$ is one. An analogous distinction holds in the [landing law](../research_directions/landing-dynamics-2026-12-12/LAW.md).
+
+**Proposition D17 (predecessors of a fixed index).** The classical lower bound gives at least $\Omega(X^{0.84})$ indices below $X$ reaching zero. Under [Mazur's 2026 fixed-target result](https://www.proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf), every fixed index has a set of predecessors of positive lower natural density.
+
+**Why.** Write $n=2^t m$ with $m$ odd. If $3\mid n$, replace $m$ by $4m+1$. The replacement preserves convergence because $T(4m+1)=4T(m)$. Now multiply by a power of two with exponent less than 18 to enter $S$. At most 36 inputs give the same output and the size increases by a bounded factor. This transfers the historical bound. For the second assertion D10 couples $k$ with $27k+20$ before either can reach a fixed target, with an exceptional fraction tending to zero. The external result then applies to each target separately. A fixed positive lower density depending on the target gives no uniform bound as the target moves.
+
+**Why this matters for Collatz.** Under that fixed-target result, even one index whose orbit avoided zero would force positive lower density of such indices. Proving that a set of upper natural density one reaches zero would then suffice. Reaching a slowly growing bound leaves this step open.
+
+## 6.17. From a growing height to a sharp time for $F$
+
+Slides 58–62 contain the most useful additional idea. Compare two samples **at their first crossing of a level**. Comparing them after a fixed number of steps would treat early and late crossings differently.
+
+**Theorem D18 (first passage to a slowly growing index).** Suppose $f(k)\to\infty$ and $\log f(k)=o(\log k)$. Write $h_f(k)$ for the first number of jumps until $F^{h_f(k)}(k)\le f(k)$, and $\sigma_f(k)$ for the shortcut time spent. Count any failure as infinite. The limits below hold in logarithmic density. The fraction outside any fixed tolerance tends to zero under weights $1/k$.
+
+$$
+ \frac{h_f(k)}{\log_2 k}\longrightarrow 0.634710694\ldots,\qquad
+ \frac{\sigma_f(k)}{\log_2 k}\longrightarrow 4.818841679\ldots .
+$$
+
+The same conclusions in natural density use the additional [uniform-to-logarithmic comparison of Mazur, Theorem 3.1](https://www.proofatlas.ai/papers/natural-density-log-time-collatz/Mazur_Natural_Density_Collatz_Orbits_in_Logarithmic_Time_v2.pdf#page=5). These are mathematical arguments. We checked the cited statements without replaying the external formalizations.
+
+**Example.** For $f(k)=\log\log k$ the number of bits remaining at the threshold is negligible compared to the original bit length. The same leading time applies to $\log k$ or $\sqrt{\log k}$. A threshold of $\sqrt{k}$ is different. It leaves half the original bits, so the fixed-power estimate gives half the leading time, about $0.31736\log_2 k$ jumps.
+
+**Check the constants.** Half the shortcut inputs are odd in the typical prefix. The resulting drop in bits per shortcut step is $\Delta=1-(\log_2 3)/2$. The first clock constant is $1/(\mu\Delta)$ and the second is $1/\Delta$, where $\mu=262143/34528$ is the mean gap from the return law. The assertion is asymptotic and supplies no numerical cutoff. Substituting a fixed target such as zero is invalid.
+
+**What controls the last part of the descent?** The [fixed-power estimate](../research_directions/landing-dynamics-2026-12-12/TYPICAL.md) already predicts the time to reach $x^b$ for $x=27k+20$ and any fixed $0<b<1$. Letting $b$ depend on $k$ without further work would lose control of the error. Instead use D10 to couple $27k+20$ to a nearby odd-source experiment, then apply [Tao's Proposition 1.11](https://arxiv.org/pdf/1909.03562v7#page=8). A buffer between the odd threshold and the landing threshold accounts for a possible run of halvings. The first-passage distributions at neighboring scales differ by $O((\log X)^{-c})$ at level $X$. When the logarithms of the levels decrease geometrically, the errors sum to a bound controlled by the final level. The remaining time costs at most a constant times the logarithm of the first level in that tail. Taking this level sufficiently low proves D18.
+
+[Report §78](../research_report/sections/landing_tao.tex) gives the proof, including conditioning on unions of classes modulo $2^a3^q$ with $a+q=o(\sqrt{\log z})$ on the stated blocks at scale $z$. The adaptive depth grows faster. In the explicit family of S34, however, D12 and the logarithmic wait for $\mathcal J$ show that all but an exponentially small relative fraction in the depth reach zero or a member of $\mathcal J$ below $k^\epsilon$ for any fixed $\epsilon>0$. The exceptional inputs still need a pointwise proof.
+
 # 7. Symbolic trajectories, rational generators, and termination certificates
 
 The project's symbolic and ordinal work serves two purposes. It gives exact languages in which a finite trajectory or merger can be certified, and it identifies what a proposed global termination argument would have to prove. These are different achievements. A total constructor may return a coverage gap; a total rational generator may miss a requested integer; an exact ordinal rank may describe a deliberately enlarged call graph rather than a Collatz orbit.
@@ -4209,11 +4251,11 @@ The [general sparse theorem](../lean/Collatz/Sparse.lean) supplies an executable
 
 This chapter connects the tutorial to the older research files. It explains what each program contributed, why later programs changed direction, and which qualifications must travel with a result when it is reused. The uniform historical statements below are **inherited theorems proved in their cited sources**. The experimental results are inherited recorded checks. Preparing this guide does not rerun those experiments or independently recheck every inherited proof.
 
-The [report](../research_report/collatz_ordinal_report.pdf) now has 571 pages. Its [manifest](../research_report/source_manifest.json) identifies 1,269 source files. [Report history](../research_report/history/) retains earlier validation records. The guide indexes that report at its own publication checkpoint in [PUBLICATION.md](PUBLICATION.md). Chapter 11 lists all statement environments in the compiled input graph.
+The [report](../research_report/collatz_ordinal_report.pdf) now has 577 pages. Its [manifest](../research_report/source_manifest.json) identifies 1,269 source files. [Report history](../research_report/history/) retains earlier validation records. The guide indexes that report at its own publication checkpoint in [PUBLICATION.md](PUBLICATION.md). Chapter 11 lists all statement environments in the compiled input graph.
 
 Part VIII incorporates the intervening recursive constructor, six annulus calibrations, fixed-word compiler and the later obstruction, coalescence, direct descent and individual-source results. The earlier parts retain the mathematical development that motivated those questions.
 
-Part IX begins with the [landing map](../research_directions/landing-dynamics-2026-12-12/README.md), then develops the [index restrictions](../research_directions/index-restrictions-2026-12-12/README.md) and [general sparse theorem](../research_directions/sparse-formalization-2026-12-12/README.md). The [new research](../research_directions/sparse-descent-2026-12-12/README.md) gives pointwise comparison families and a strict power saving for a recurrent subset. The full set of eligible sources has no known descent proof.
+Part IX begins with the [landing map](../research_directions/landing-dynamics-2026-12-12/README.md), then develops the [index restrictions](../research_directions/index-restrictions-2026-12-12/README.md) and [general sparse theorem](../research_directions/sparse-formalization-2026-12-12/README.md). The [new research](../research_directions/sparse-descent-2026-12-12/README.md) gives pointwise comparison families and a strict power saving for a recurrent subset. The [lecture comparison and first-passage theorem](../research_report/sections/landing_tao.tex) give a time estimate for reaching small indices. The full set of eligible sources has no known descent proof.
 
 Most earlier sources use $C$ for the shortcut map called $T$ in this guide. Their historical selectors $S_r$ are tiers of a certificate hierarchy; they are unrelated to the sufficient set $S=\{20\bmod27\}$. Always check these conventions before transferring a formula. The guide's [baseline source manifest](source_manifest.json) and accompanying catalogues provide file-level recovery; this chapter supplies the mathematical connections.
 
@@ -4450,6 +4492,8 @@ For the least global failure in $S$ use S35 instead. The most constrained remain
 
 The [image estimate](../research_directions/sparse-descent-2026-12-12/IMAGES.md) yields a computable sieve for mergers with earlier sources in any decidable family. A small image can still contain an exceptional point. Always record what happens to each surviving class.
 
+D18 handles slowly growing moduli. To extend the argument to adaptive depth one would need a first-passage comparison on a much thinner sample or an entirely different reduction. For the family in S34, isolate the exceptional sources left by [the final corollary of §78](../research_report/sections/landing_tao.tex). A late visit to a smaller adaptive value suffices even when the original partner fails.
+
 ## 9.3. The previous stress progression
 
 For $v_3(x-20)=17$ with actual prefix $(111100)^h0000011$, $h\ge15$, keep the exact coordinates of S19. S26 rules out every deadline depending on $h$ alone. S27 supplies $p=(9x-103)/16$, and S28 handles $1^n00$ after the exit. The next test is $1^n01$ for the **actual** remaining parameter $k$.
@@ -4555,7 +4599,7 @@ If a session ends, leave the exact open obligation, the source snapshot, the cur
 
 # 10. Complete component register
 
-This register covers every one of the **2,175 tracked files outside the guide directory** at baseline `b12f9bcb8f16c79f87b1c5accd45747ff9e24d79`, grouped into **131 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
+This register covers every one of the **2,176 tracked files outside the guide directory** at baseline `27c546d45036738731a2209d131194b2eab386c1`, grouped into **131 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
 
 The companion [source_index.md](source_index.md) lists every file; [source_manifest.json](source_manifest.json) records its Git blob, byte count and SHA-256. Chapter references are navigation hints, not a claim that the guide reproduces every specialized proof.
 
@@ -4688,7 +4732,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 |---|---:|---|
 | [research_report](../research_report/README.md) | 13 | all |
 | [history](../research_report/history/README-2026-12-07.md) | 44 | 8; 9 |
-| [sections](../research_report/sections/actual_parity.tex) | 182 | all |
+| [sections](../research_report/sections/actual_parity.tex) | 183 | all |
 
 ## 10.5. Historical archive
 
@@ -4722,7 +4766,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 
 # 11. Report result register
 
-The input graph of the 12 December report contains **183 TeX files**, **500 statement environments** and **476 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
+The input graph of the 12 December report contains **184 TeX files**, **505 statement environments** and **481 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
 
 This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.
 
@@ -5722,7 +5766,17 @@ This index preserves names, labels and source locations. [report_results.json](r
 
 - **Theorem: Recurrent set on arbitrary intervals.** unlabelled.
 
-## 11.117. families parsers
+## 11.117. landing tao
+
+[Complete source](../research_report/sections/landing_tao.tex).
+
+- **Proposition: Passing fixed targets to indices.** unlabelled.
+- **Theorem: Transport on the section.** `land:tv`.
+- **Theorem: Time to an almost bounded landing.** `land:clock`.
+- **Corollary: Slowly growing moduli.** unlabelled.
+- **Corollary: Power descent within the adaptive family.** unlabelled.
+
+## 11.118. families parsers
 
 [Complete source](../research_report/sections/families_parsers.tex).
 
@@ -5733,26 +5787,26 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Direct-tail classes.** `fam:direct-exact-tier`, `fam:direct-family`.
 - **Proposition: Paper-only weighted length lemma.** `residual:paper-multi-connector`, `residual:weighted-budget`.
 
-## 11.118. density
+## 11.119. density
 
 [Complete source](../research_report/sections/density.tex).
 
 - **Lemma: A uniform prefix cover.** `dens:prefix-cover`, `dens:canonical-sum`.
 
-## 11.119. inverse density
+## 11.120. inverse density
 
 [Complete source](../research_report/sections/inverse_density.tex).
 
 - **Theorem: Quantified limits of unbounded one-phase coverage.** `smaller:density-obstruction`, `smaller:target-density`, `smaller:exponent-density`.
 
-## 11.120. call ranks
+## 11.121. call ranks
 
 [Complete source](../research_report/sections/call_ranks.tex).
 
 - **Theorem: Exact arbitrary-reset ranks.** `ord:unbounded`, `ord:unbounded-formula`.
 - **Theorem: Exact natural ranks for quadratic resets.** `ord:bounded`, `ord:rank-zero`, `ord:rank-resolver`, `ord:rank-drain`.
 
-## 11.121. ordinal calibration
+## 11.122. ordinal calibration
 
 [Complete source](../research_report/sections/ordinal_calibration.tex).
 
@@ -5760,7 +5814,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: Unbounded finite copying.** `cal:copying`.
 - **Proposition: Fixed copy cap.** `cal:copy-cap`.
 
-## 11.122. rewriting barriers
+## 11.123. rewriting barriers
 
 [Complete source](../research_report/sections/rewriting_barriers.tex).
 
@@ -5773,19 +5827,19 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Constructive finite-feature collision.** `bar:polynomial-collision`.
 - **Corollary: (no optional title).** `bar:no-fixed-valuation-rank`.
 
-## 11.123. rational rank obstruction
+## 11.124. rational rank obstruction
 
 [Complete source](../research_report/sections/rational_rank_obstruction.tex).
 
 - **Theorem: No fixed finite rational formula ranks every step.** `constraint:rational-rank`.
 
-## 11.124. arithmetic supplement
+## 11.125. arithmetic supplement
 
 [Complete source](../research_report/sections/arithmetic_supplement.tex).
 
 - **Theorem: A fixed two-phase template with one long run.** `arith:one-long`, `arith:resonant-depth`.
 
-## 11.125. paper173 sparse runs
+## 11.126. paper173 sparse runs
 
 [Complete source](../research_report/sections/paper173_sparse_runs.tex).
 
@@ -5794,7 +5848,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Unbounded odd-run count on every linear horizon.** `p173run:theorem`, `p173run:divergence`.
 - **Corollary: Sparse inverse-offset exclusion.** `p173run:sparse-offset`.
 
-## 11.126. paper173 geometry
+## 11.127. paper173 geometry
 
 [Complete source](../research_report/sections/paper173_geometry.tex).
 
@@ -5804,7 +5858,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Lemma: Finite duration bound and existence of every fixed group.** `p173geo:duration`, `p173geo:duration-bound`.
 - **Proposition: A common denominator, a strict real gap, and a telescope.** `p173geo:bridge`, `p173geo:leading-rate`, `p173geo:other-rates`, `p173geo:telescope`.
 
-## 11.127. paper173 algebra
+## 11.128. paper173 algebra
 
 [Complete source](../research_report/sections/paper173_algebra.tex).
 
@@ -5815,27 +5869,27 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Lemma: A basis adapted to real sizes.** `p173alg:weighted-basis`, `p173alg:coefficient-bound`, `p173alg:monomial-bound`.
 - **Lemma: One greatest monomial for every finite cutoff.** `p173alg:greatest-monomial`.
 
-## 11.128. paper173 subspace
+## 11.129. paper173 subspace
 
 [Complete source](../research_report/sections/paper173_subspace.tex).
 
 - **Lemma: Independent replacement rows.** `p173sub:rows`.
 
-## 11.129. tao uniform renewal
+## 11.130. tao uniform renewal
 
 [Complete source](../research_report/sections/tao_uniform_renewal.tex).
 
 - **Theorem: Uniform fixed-sum primitive Fourier decay.** `tiltrenewal:fixed-sum`, `tiltrenewal:eq-1`.
 - **Lemma: Uniform nonnegative damping.** `passage:damping`, `tiltrenewal:eq-6`.
 
-## 11.130. real offsets moments
+## 11.131. real offsets moments
 
 [Complete source](../research_report/sections/real_offsets_moments.tex).
 
 - **Lemma: Uniform real fractional moments.** `realoffset:moment`.
 - **Lemma: Uniform tails after truncation.** `realoffset:tail`.
 
-## 11.131. real offsets profile
+## 11.132. real offsets profile
 
 [Complete source](../research_report/sections/real_offsets_profile.tex).
 
@@ -5846,20 +5900,20 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: A structured resonance profile.** `realoffset:resonance`, `realoffset:character-identity`.
 - **Theorem: Residual-source resonance.** `realoffset:residual-resonance`, `realoffset:source-profile`.
 
-## 11.132. source equidistribution proof
+## 11.133. source equidistribution proof
 
 [Complete source](../research_report/sections/source_equidistribution_proof.tex).
 
 - **Lemma: Elementary Fej\'er bound.** `realsource:fejer`.
 
-## 11.133. source interval windows
+## 11.134. source interval windows
 
 [Complete source](../research_report/sections/source_interval_windows.tex).
 
 - **Proposition: Nonconcentration on short modular progressions.** `sourceinterval:progressions`, `sourceinterval:bound`.
 - **Corollary: Joint integrality and an endpoint window.** `sourceinterval:endpoints`.
 
-## 11.134. real exact mean
+## 11.135. real exact mean
 
 [Complete source](../research_report/sections/real_exact_mean.tex).
 
@@ -5868,7 +5922,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: Means away from two and the transition window.** `realmean:regimes`, `realmean:subcritical-first-moment`, `realmean:finite-mean`, `realmean:critical-window`.
 - **Corollary: A smaller explicit deep-conductor obstruction.** `realmean:finite-resonance`.
 
-## 11.135. real lower tails
+## 11.136. real lower tails
 
 [Complete source](../research_report/sections/real_lower_tails.tex).
 
@@ -5879,7 +5933,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: No Haar periodization.** `realtail:nonhaar`.
 - **Corollary: A finite harmonic detects every compact parameter pair.** `realtail:compact-harmonics`.
 
-## 11.136. real support carries
+## 11.137. real support carries
 
 [Complete source](../research_report/sections/real_support_carries.tex).
 
@@ -5888,7 +5942,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: The exact terminal carry lattice.** `sourcecarry:lattice`, `sourcecarry:exact`.
 - **Proposition: Carry window under the actual path guards.** `sourcecarry:guarded-window`.
 
-## 11.137. deep conductors
+## 11.138. deep conductors
 
 [Complete source](../research_report/sections/deep_conductors.tex).
 
@@ -5898,32 +5952,32 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Near-budget primitive resonances.** `depth:near-budget`, `depth:near-budget-bound`.
 - **Example: Word-length slack without a compact mean bound.** `depth:unbounded-mean`.
 
-## 11.138. carry lifting appendix
+## 11.139. carry lifting appendix
 
 [Complete source](../research_report/sections/carry_lifting_appendix.tex).
 
 - **Proposition: A composition attaining the nonzero spacing.** `carrylift:countermodel`, `carrylift:sharpformula`.
 
-## 11.139. pade specialization
+## 11.140. pade specialization
 
 [Complete source](../research_report/sections/pade_specialization.tex).
 
 - **Example: A Pad\'e replacement with worse dyadic precision.** `chrono:pade-counterexample`, `chrono:pade-errors`.
 
-## 11.140. residual extrema appendix
+## 11.141. residual extrema appendix
 
 [Complete source](../research_report/sections/residual_extrema_appendix.tex).
 
 - **Lemma: Exact twelve-term infimum.** `residualexact:rotationlower`.
 
-## 11.141. residual parameter appendix
+## 11.142. residual parameter appendix
 
 [Complete source](../research_report/sections/residual_parameter_appendix.tex).
 
 - **Proposition: The first missing parameter bit.** `paramcarry:defect`, `paramcarry:defect-identity`.
 - **Proposition: Small-step formal completion.** `paramcarry:small-step`, `paramcarry:near-offset`.
 
-## 11.142. residual slack appendix
+## 11.143. residual slack appendix
 
 [Complete source](../research_report/sections/residual_slack_appendix.tex).
 
@@ -5934,7 +5988,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: A large low-offset formal family.** `slack:spike-family`, `slack:small-formal-offset`.
 - **Lemma: Fixed-modulus saturation in the formal family.** `slack:saturation`.
 
-## 11.143. separated block moduli
+## 11.144. separated block moduli
 
 [Complete source](../research_report/sections/separated_block_moduli.tex).
 

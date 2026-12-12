@@ -52,7 +52,7 @@ lang: en
 
 **12 December edition.** Start with Chapters 3 and 4 for the landing map and its sparse first return. Chapter 6 explains the role of modified maps and the new counting argument. The companion report gives the detailed proofs in Parts VIII and IX.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: The guide catalogues the report checkpoint at `b12f9bcb8f16c79f87b1c5accd45747ff9e24d79`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `27c546d45036738731a2209d131194b2eab386c1`.
 
 ## Reading map
 

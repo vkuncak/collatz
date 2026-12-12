@@ -1,17 +1,17 @@
 # Baseline source index
 
-Snapshot: `b12f9bcb8f16c79f87b1c5accd45747ff9e24d79`. Generated for 2026-12-12.
+Snapshot: `27c546d45036738731a2209d131194b2eab386c1`. Generated for 2026-12-12.
 
-This lists all **2,175 tracked baseline files**. Each exact byte count, Git blob and SHA-256 is retained in [source_manifest.json](source_manifest.json). The count excludes the guide directory to avoid indexing the preceding edition of this guide.
+This lists all **2,176 tracked baseline files**. Each exact byte count, Git blob and SHA-256 is retained in [source_manifest.json](source_manifest.json). The count excludes the guide directory to avoid indexing the preceding edition of this guide.
 
 ## (root)
 
 Entry point: [Research continuation checkpoint](../CONTINUATION.md). Guide chapters: 1; 9.
 
 - [.gitignore](../.gitignore) (other; 165 bytes).
-- [AGENTS.md](../AGENTS.md) (narrative; 10,658 bytes).
-- [CONTINUATION.md](../CONTINUATION.md) (narrative; 30,720 bytes).
-- [README.md](../README.md) (narrative; 12,203 bytes).
+- [AGENTS.md](../AGENTS.md) (narrative; 11,538 bytes).
+- [CONTINUATION.md](../CONTINUATION.md) (narrative; 34,949 bytes).
+- [README.md](../README.md) (narrative; 13,060 bytes).
 
 ## collatz_ordinal/actual_parity
 
@@ -1498,7 +1498,7 @@ Entry point: [Collatz cycles and first returns in Lean 4](../lean/README.md). Gu
 
 Entry point: [Consolidated branch map](../research_directions/BRANCHES.md). Guide chapters: 8; 9.
 
-- [research_directions/BRANCHES.md](../research_directions/BRANCHES.md) (narrative; 13,264 bytes).
+- [research_directions/BRANCHES.md](../research_directions/BRANCHES.md) (narrative; 15,153 bytes).
 
 ## research_directions/affine-coalescence-2026-12-12
 
@@ -2576,17 +2576,17 @@ Entry point: [Tree approximation and the subsequent research plan](../research_d
 Entry point: [Collatz reduction certificates and rational coverage](../research_report/README.md). Guide chapters: all.
 
 - [research_report/.gitignore](../research_report/.gitignore) (other; 76 bytes).
-- [research_report/README.md](../research_report/README.md) (narrative; 5,819 bytes).
+- [research_report/README.md](../research_report/README.md) (narrative; 6,346 bytes).
 - [research_report/RELATED_WORK_NOTES.md](../research_report/RELATED_WORK_NOTES.md) (narrative; 8,389 bytes).
 - [research_report/RESULT_WEIGHT_ANALYSIS.md](../research_report/RESULT_WEIGHT_ANALYSIS.md) (narrative; 21,822 bytes).
 - [research_report/REVIEW.md](../research_report/REVIEW.md) (narrative; 116,761 bytes).
 - [research_report/build.sh](../research_report/build.sh) (sh; 594 bytes).
 - [research_report/check_sources.py](../research_report/check_sources.py) (Python; 3,381 bytes).
-- [research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf) (PDF; 4,388,395 bytes).
+- [research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf) (PDF; 4,423,069 bytes).
 - [research_report/dependency_review.md](../research_report/dependency_review.md) (narrative; 99,332 bytes).
-- [research_report/main.tex](../research_report/main.tex) (TeX; 9,446 bytes).
+- [research_report/main.tex](../research_report/main.tex) (TeX; 9,475 bytes).
 - [research_report/references.bib](../research_report/references.bib) (bibliography; 26,334 bytes).
-- [research_report/report_validation.json](../research_report/report_validation.json) (data or receipt; 3,526 bytes).
+- [research_report/report_validation.json](../research_report/report_validation.json) (data or receipt; 3,693 bytes).
 - [research_report/source_manifest.json](../research_report/source_manifest.json) (data or receipt; 212,721 bytes).
 
 ## research_report/history
@@ -2727,6 +2727,7 @@ Entry point: [research_report/sections](../research_report/sections/actual_parit
 - [research_report/sections/landing_prior.tex](../research_report/sections/landing_prior.tex) (TeX; 8,395 bytes).
 - [research_report/sections/landing_seed.tex](../research_report/sections/landing_seed.tex) (TeX; 4,934 bytes).
 - [research_report/sections/landing_sparse.tex](../research_report/sections/landing_sparse.tex) (TeX; 10,935 bytes).
+- [research_report/sections/landing_tao.tex](../research_report/sections/landing_tao.tex) (TeX; 20,017 bytes).
 - [research_report/sections/landing_uniform.tex](../research_report/sections/landing_uniform.tex) (TeX; 6,623 bytes).
 - [research_report/sections/landing_unit.tex](../research_report/sections/landing_unit.tex) (TeX; 12,924 bytes).
 - [research_report/sections/limits_next_steps.tex](../research_report/sections/limits_next_steps.tex) (TeX; 34,191 bytes).

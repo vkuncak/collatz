@@ -7,8 +7,8 @@ and finite experiments keep their separate scopes.
 
 ## Read or run
 
-* [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [162-page PDF](guide/collatz_research_guide.pdf). Start at §3.12 for the density comparison, §§4.18–4.23 for sparse landings and induction, §§6.13–6.15 for modified maps and counting, and §9.2 for the next problem.
-* [Research report](research_report/README.md) · [571-page PDF](research_report/collatz_ordinal_report.pdf). Part IX, §§65–76, develops the index map and the new results. Part VIII, §§51–64, covers the earlier comparison and first-return theorems.
+* [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [164-page PDF](guide/collatz_research_guide.pdf). Start at §3.12 for the density comparison, §§4.18–4.23 for sparse landings and induction, §§6.13–6.17 for modified maps, counting and first-passage times, and §9.2 for the next problem.
+* [Research report](research_report/README.md) · [577-page PDF](research_report/collatz_ordinal_report.pdf). Part IX, §§65–78, develops the index map and the new results. Part VIII, §§51–64, covers the earlier comparison and first-return theorems.
 * [Lean project](lean/README.md) · [Formal cycle theorem](lean/Collatz/Hit.lean) · [First returns](lean/Collatz/Return.lean) · [Loop correspondence](lean/Collatz/Loops.lean). The project uses Lean 4.37.0-rc1 with the bundled standard library.
 * [Landing on natural indices](research_directions/landing-dynamics-2026-12-12/README.md) · [Lean proofs](lean/DYNAMICS.md) · [Cycle lower bound](research_directions/landing-dynamics-2026-12-12/CYCLES.md). See also [the sparse theorem](lean/Collatz/Sparse.lean) and [formal proofs about modified maps](lean/MODIFICATION.md).
 * [Resume here](CONTINUATION.md) · [Branch and review history](research_directions/BRANCHES.md).
@@ -39,6 +39,13 @@ where $\theta=H_2(\log_3 2)$. These are ordinary mathematical proofs.
 The tiny improvement in exponent comes with ineffective constants.
 The bound counts targets and gives no bound on the density of starting
 integers that fail to converge.
+
+[The lecture comparison and first-passage theorem](research_report/sections/landing_tao.tex)
+separate counts of starts, reached heights and numbers of distinct
+values. For any $f(k)\to\infty$ with $\log f(k)=o(\log k)$, the
+first time to an index at most $f(k)$ is asymptotic to
+$0.634710694\ldots\log_2 k$ jumps in logarithmic density. The
+natural-density version uses a separate external transport estimate.
 
 ## The map on indices
 
@@ -104,7 +111,7 @@ charge-to-small-pair mechanism. The relative long-ascent estimate is now proved.
 
 ## Verify
 
-The [report validation](research_report/report_validation.json) records 1,269 source hashes and the comparison with the predecessor edition. The guide indexes 2,175 files outside its own directory and retains all 500 statement and 476 proof environments. Run `python3 guide/validate.py` for the assembled guide. See the [guide verification record](guide/VERIFICATION.md), [survivor checks](research_directions/survivor-constraints-2026-12-12/CHECKS.md), [affine checks](research_directions/affine-coalescence-2026-12-12/CHECKS.md) and [Lean replay commands](lean/README.md).
+The [report validation](research_report/report_validation.json) records 1,269 source hashes and the comparison with the predecessor edition. The guide indexes 2,176 files outside its own directory and retains all 505 statement and 481 proof environments. Run `python3 guide/validate.py` for the assembled guide. See the [guide verification record](guide/VERIFICATION.md), [survivor checks](research_directions/survivor-constraints-2026-12-12/CHECKS.md), [affine checks](research_directions/affine-coalescence-2026-12-12/CHECKS.md) and [Lean replay commands](lean/README.md).
 
 Use Python 3.10 or newer. From the repository root:
 

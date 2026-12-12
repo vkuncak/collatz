@@ -11,17 +11,21 @@
     89,
     90,
     91,
-    109
+    92,
+    93,
+    111
   ],
   "focus": [
     "Literature comparison and reading order",
     "Index examples, nested residues, Lean evaluation and first returns",
     "Modified maps, two-sided counts and return tests",
-    "Next pointwise problem"
+    "Next pointwise problem",
+    "Lecture comparison and the two first-passage clocks"
   ],
   "adjustments": [
     "Transposed the residue table to keep all six depths together.",
-    "Kept the Lean example and its output together on page 47."
+    "Kept the Lean example and its output together on page 47.",
+    "Separated the density comparison from the calculation of the time constants."
   ],
   "limits": "Sample visual review. Automated text, link and page boundary checks cover the whole PDF."
 }

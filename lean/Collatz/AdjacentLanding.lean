@@ -1,0 +1,78 @@
+import Collatz.Adjacent
+import Collatz.Index
+
+/-! # Adjacent runs agree at the first landing
+
+The first visit here includes the starting point. An input congruent to
+8 modulo 9 stays in that class during an odd run, and the first halving
+leads to 4 modulo 9. Neither residue can be a stop. Thus the adjacent
+merger occurs before or at the first stop of each participating orbit.
+-/
+
+namespace Collatz
+
+/-- First encounter with 1 or the section, allowing time zero. -/
+def entry (x : Nat) : Nat := walk (hitTime x) x
+
+theorem entry_T (x : Nat) : entry (T x) = landing x := rfl
+
+theorem entry_step {x : Nat} (hx : 1 < x) (hs : ¬ InS x) :
+    entry x = entry (T x) := by
+  obtain ⟨_,hit,first⟩ := first_hit (x := x) (by omega)
+  obtain ⟨_,_,stop,least⟩ := gap_spec (x := x) (by omega)
+  have pos : 0 < hitTime x := by
+    by_cases e : hitTime x = 0
+    · rw [e] at hit
+      have no : ¬ Stop x := fun h => hs (h.resolve_left (by omega))
+      exact (no hit).elim
+    · omega
+  have left : hitTime x ≤ gap x := Nat.le_of_not_lt (fun lt => first _ lt stop)
+  have right : gap x ≤ hitTime x := Nat.le_of_not_lt (fun lt => least _ pos lt hit)
+  rw [entry_T,entry,Nat.le_antisymm left right]
+  rfl
+
+theorem entry_inS {x : Nat} (hs : InS x) : entry x = x := by
+  have hx : 0 < x := by unfold InS at hs; omega
+  have zero : hitTime x = 0 := by
+    have h : ¬ 0 < hitTime x := fun lt => (first_hit hx).2.2 0 lt (.inr hs)
+    omega
+  rw [entry,zero]
+  rfl
+
+/-- The first r steps are odd. The following step is also safe whether
+or not the given run was maximal. -/
+theorem entry_run {x r w : Nat} (hx : x%9 = 8) (e : x+1 = 2^r*w) :
+    entry x = entry (walk (r+2) x) := by
+  induction r generalizing x w with
+  | zero =>
+    have h : T x%9 = 4 ∨ T x%9 = 8 := by unfold T; split <;> omega
+    exact (entry_step (x := x) (by omega) (by unfold InS; omega)).trans
+      (entry_step (x := T x) (by omega) (by unfold InS; omega))
+  | succ r ih =>
+    rw [Nat.pow_succ',Nat.mul_assoc] at e
+    have next : T x%9 = 8 := by unfold T; split <;> omega
+    have tail : T x+1 = 2^r*(3*w) := by
+      rw [Nat.mul_left_comm]
+      unfold T
+      split <;> omega
+    exact (entry_step (x := x) (by omega) (by unfold InS; omega)).trans (ih next tail)
+
+/-- All three possible starting residues 8, 17 and 26 modulo 27 work. -/
+theorem adjacent_entry_mod9 {u : Nat} (hu : u%9 = 8) (odd : u%2 = 1) :
+    entry u = entry ((u-1)/2) ∨ entry u = entry (2*u+1) := by
+  obtain ⟨r,w,e,hw⟩ := split_twos_odd (x := (u+1)/2) (by omega)
+  have mid : u+1 = 2^(r+1)*w := by rw [Nat.pow_succ',Nat.mul_assoc]; omega
+  have start := entry_run hu mid
+  rcases adjacent_merger mid hw (Nat.succ_pos _) with eq | eq
+  · have lo : (u-1)/2+1 = 2^r*w := by omega
+    rw [eq] at start
+    exact .inl (start.trans (entry_run (by omega) lo).symm)
+  · have hi : 2*u+1+1 = 2^(r+1+1)*w := by rw [Nat.pow_succ',Nat.mul_assoc]; omega
+    rw [eq] at start
+    exact .inr (start.trans (entry_run (by omega) hi).symm)
+
+theorem adjacent_entry {u : Nat} (hu : u%27 = 8) (odd : u%2 = 1) :
+    entry u = entry ((u-1)/2) ∨ entry u = entry (2*u+1) :=
+  adjacent_entry_mod9 (by omega) odd
+
+end Collatz

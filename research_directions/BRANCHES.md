@@ -1,6 +1,23 @@
 # Consolidated branch map
 
-## Local collection · 12 December 2026 · Related work
+## Adjacent runs · 12 December 2026
+
+[PR #55](https://github.com/vkuncak/collatz/pull/55) merged at
+`436f841ac22a42983c8990e753fa2f5c469e8aaa`. Its tree agrees with
+the published second parent `787e3b64e178e77dc4956255530c57c8d655853a`.
+The [follow-up branch](https://github.com/vkuncak/collatz/compare/main...research/adjacent-runs-2026-12-12)
+`research/adjacent-runs-2026-12-12` starts at that verified merge.
+The only import is the post-merge checkpoint
+`7742cc87d3b4fca5414593c95c427a21e1e60848` from
+`docs/related-work-notes-2026-12-12`, carried forward with its
+subsequent refinements. The lead owns the Lean proofs, integration,
+navigation and reading editions. Parallel work covers the three-halving
+argument, inverse bounds, adaptive partners, passage times and independent
+checks. Publish these together in one follow-up PR to main.
+See the [proofs and commands](adjacent-runs-2026-12-12/README.md)
+and the [continuation](../CONTINUATION.md).
+
+## Archive · [PR #55](https://github.com/vkuncak/collatz/pull/55) · 12 December 2026 · Related work
 
 The working branch `docs/related-work-notes-2026-12-12` is based on
 verified main at `2ea3ea9718634e5f823d425676bbe3a44c380fe8`, the merge
@@ -14,7 +31,7 @@ checks. Commit `4765e85` records the first five reviews. Commit
 `64cba3a` adds four parallel reviews of Chang, Asli, Liu and Ramzy
 with a shared arithmetic checker. The lead integrates the guide, its
 bibliography and reading editions at `17d35d8` and `2a79853`. The [handoff](../CONTINUATION.md)
-records scope and limitations. Local only, with one future PR planned.
+records scope and limitations. Published through `787e3b6` in #55.
 
 ## Archive · 12 December 2026 · #54
 

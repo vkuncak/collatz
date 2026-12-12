@@ -1,6 +1,42 @@
 # Research continuation checkpoint
 
-## 12 December 2026 · Related work, local collection
+## 12 December 2026 · Adjacent runs and the least failing landing
+
+[PR #55](https://github.com/vkuncak/collatz/pull/55) merged at
+`436f841ac22a42983c8990e753fa2f5c469e8aaa`. Its tree agrees with
+the published second parent `787e3b64e178e77dc4956255530c57c8d655853a`.
+The [follow-up branch](https://github.com/vkuncak/collatz/compare/main...research/adjacent-runs-2026-12-12)
+`research/adjacent-runs-2026-12-12` starts at that verified merge.
+The only import is the post-merge checkpoint
+`7742cc87d3b4fca5414593c95c427a21e1e60848` from
+`docs/related-work-notes-2026-12-12`, carried forward with its
+subsequent refinements. The lead owns the Lean proofs, integration,
+navigation and reading editions. Parallel work covers the three-halving
+argument, inverse bounds, adaptive partners, passage times and independent
+checks. Publish these together in one follow-up PR to main.
+
+[The new theorem and replay](research_directions/adjacent-runs-2026-12-12/README.md)
+close the case left by S35. When $k\equiv4\bmod16$, either $F(k)<k$
+or some smaller index outside the class has exactly the same image.
+Use `FourHalves.earlier_image` for the latter and
+`FourHalves.index_sufficient_iff` for induction. A least failure in
+$S$ now has at most three initial halvings. No cycle-length bound follows.
+
+**Resume with the [two three-halving families](research_directions/adjacent-runs-2026-12-12/THREE.md).**
+Keep $x=8u$, the exact $r$, and the inherited class of $w$ in
+each row. Compare $z_0=(3^{r+1}w-1)/4$ after its own initial odd run
+with the known converging companions $z_k$ or a fresh smaller source.
+Any fixed bound on both clocks misses infinitely many admissible inputs.
+The [passage estimates](research_directions/adjacent-runs-2026-12-12/RECORDS.md)
+give a typical lag but cannot exclude a single exceptional trajectory.
+For the adaptive family S34 use the [new smaller partner](research_directions/adjacent-runs-2026-12-12/PARTNERS.md)
+and keep the unresolved classes. For uniform inverse bounds consult
+[the sharpness hypotheses](research_directions/adjacent-runs-2026-12-12/BOUND.md).
+Only the adjacent-run theorem and its consequences in S36 have a
+new Lean proof. S37 and the other extensions have ordinary proofs.
+The report remains the earlier edition through §78.
+
+## 12 December 2026 · Related work, published in #55
 
 [PR #54](https://github.com/vkuncak/collatz/pull/54) merged at
 `2ea3ea9718634e5f823d425676bbe3a44c380fe8`. The tree agrees with its
@@ -10,15 +46,14 @@ merge without other branch imports. The lead owns the
 [collection](research_directions/related-work-notes-2026-12-12/README.md),
 proof integration and numerical checks. Parallel work covered the
 operator note, the second-largest minimum, crown statistics, inverse
-paths and source checks. Keep the collection local until requested.
-It is intended for a single future PR. Local commit `4765e85` collects
+paths and source checks. Commit `4765e85` collects
 the first five reviews and `64cba3a` adds four more. Parallel reviews
 covered Chang, Asli, Liu, Ramzy and earlier sources. The lead owns the
 guide and its rebuild. See Chapter 3 for the literature, the paragraph
 after S27 for Hercher and the supplement to D17 for moving targets.
 The report and Lean sources are unchanged. The [publication record](guide/PUBLICATION.md)
 identifies the integrated text at `17d35d8` and the rendered edition at
-`2a79853`, the source for the PDF links. Publication is pending.
+`2a79853`, the source for the PDF links. The reviewed snapshots are on GitHub.
 
 * Cite Halbeisen and Hungerbühler (1997), Lemmas 4–5, for the
   Christoffel maximum. See the notes for the exact second maximum

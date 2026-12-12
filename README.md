@@ -10,11 +10,24 @@ and finite experiments keep their separate scopes.
 * [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [153-page PDF](guide/collatz_research_guide.pdf). Start at §4.18 for cycle visits, §§4.14–4.17 for survivor restrictions and comparisons, §§5.13–5.16 for Mersenne inputs, and §§6.10–6.12 for relative density and descent.
 * [Research report](research_report/README.md) · [535-page PDF](research_report/collatz_ordinal_report.pdf). Part VIII, §§51–64, gives the detailed arguments.
 * [Lean project](lean/README.md) · [Formal cycle theorem](lean/Collatz/Hit.lean) · [First returns](lean/Collatz/Return.lean) · [Loop correspondence](lean/Collatz/Loops.lean). The project uses Lean 4.37.0-rc1 with the bundled standard library.
+* [Landing on natural indices](research_directions/landing-dynamics-2026-12-12/README.md) · [Lean proofs](lean/DYNAMICS.md) · [Cycle lower bound](research_directions/landing-dynamics-2026-12-12/CYCLES.md). This extends the two pinned reading editions.
 * [Resume here](CONTINUATION.md) · [Branch and review history](research_directions/BRANCHES.md).
 
 ## What is proved about cycles
 
 Every nontrivial positive cycle **visits** $S=20+27\mathbb Z_{\ge0}$. The Lean proof covers the ordinary and shortcut maps. A decreasing natural-number rank gives a terminating search for one or a member of $S$. From a visit on a nontrivial cycle, `cycleStep` returns the first later visit on the same cycle. The executable evaluator `next?` also works on concrete members of $S$. For example `next? 47` gives `some 182`, while `next? 20` gives `none`. A positive return loop is equivalent to a nontrivial shortcut cycle. No such cycle is known.
+
+## The map on indices
+
+Write $x=27k+20$. The self-map $F(k)=\lfloor L(x)/27\rfloor$ uses the
+first positive landing in this class or at 1. Lean proves that Collatz
+holds if and only if every index eventually reaches 0. The
+[branch table](research_directions/landing-dynamics-2026-12-12/README.md)
+includes $F(8m+7)=9m+8$ and $F(64m+33)=81m+42$. The
+[return law](research_directions/landing-dynamics-2026-12-12/LAW.md)
+gives about 7.59 shortcut steps per jump on average. A separate
+[proof with exact arithmetic checks](research_directions/landing-dynamics-2026-12-12/CYCLES.md)
+gives at least 90 jumps per nontrivial cycle using published inputs.
 
 ## Research through 12 December
 

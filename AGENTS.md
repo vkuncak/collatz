@@ -12,6 +12,14 @@ Do not infer closeness to a proof from the number of intermediate results.
 
 ## Current research priority
 
+Use the [landing index](research_directions/landing-dynamics-2026-12-12/README.md)
+and [additional Lean modules](lean/DYNAMICS.md) to study branch switches.
+Keep the terminal state distinct from a visit to 20 when exact timing
+matters. Retain the source index and elapsed shortcut times through
+every jump. The written 90-jump lower bound relies on external results.
+The Lean verification covers the relative period bound, exact affine
+rules and convergence equivalence. Universal convergence remains open.
+
 The [12 December results](research_directions/affine-coalescence-2026-12-12/README.md)
 and the [survivor study](research_directions/survivor-constraints-2026-12-12/README.md)
 redirect the pointwise search. Keep the actual source, both clocks and
@@ -74,7 +82,12 @@ unbounded parameter set; the existing endpoint deadline is not mandatory.
 
 ## Consolidated checkpoint workflow
 
-The mathematics and the new Lean project are on main through
+[PR #51](https://github.com/vkuncak/collatz/pull/51) records the landing
+study on `research/landing-dynamics-2026-12-12` from the verified merge
+of #50 at `ced21eeea7921fabcb2b3e350f1adcdcede06036`. See the
+[registry](research_directions/BRANCHES.md) for scope and checkpoints.
+
+The earlier mathematics and initial Lean project are on main through
 [PR #49](https://github.com/vkuncak/collatz/pull/49).
 [PR #50](https://github.com/vkuncak/collatz/pull/50) updates navigation
 and pins the guide links on `docs/december-reading-links-2026-12-12`,

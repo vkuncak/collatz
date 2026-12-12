@@ -13,16 +13,37 @@ Parallel work supplied the formal split, compressed map, exact first
 fibers, earlier mergers, rank and count arguments, companion comparisons
 and cross-checks. These checkpoints share one follow-up PR to main.
 
-[New results and proof status](research_directions/three-halvings-2026-12-12/README.md)
-extend guide S37. `ThreeHalves.least` proves the two rows and
-`DeleteEight.replace_index` gives a same-image representative outside
-$4\bmod8$ through $4k+3$ whenever the deleted input does not descend.
-The numerical least-failure question is separate. Every member of
-either row is the **smallest** source for its first landing. Allowing
-arbitrarily many landings on the incoming arm still misses most of
-each row. Keep the original size bound $8u$ and allow the original
-path to go beyond its first landing. The new tests count candidates
-and leave individual exceptions.
+The [first checkpoint](https://github.com/vkuncak/collatz/commit/989807a55a44e476642fe6e5b656c3f22ba8dbfa)
+proves the S37 split and the $4\bmod8$ replacement. The
+[second checkpoint](https://github.com/vkuncak/collatz/commit/35ce50239e2dd123078e3422325a24625c10479d)
+extends the deletion to every positive multiple of four, implements
+both maps and supplies sharpness proofs and joint counts. Both are
+published on this branch. The guide adds S38–S39 in §4.25.
+
+[Proofs, checks and limitations](research_directions/three-halvings-2026-12-12/README.md).
+For $k>0$ divisible by four, `Collatz.DeleteFour.replace_index` gives
+$F(k)<k$ or an input $j$ with $4\nmid j$, $j\le24k+19$ and
+$F(j)=F(k)$. The [compressed map](lean/Collatz/Retained.lean)
+always returns zero or one of the three nonzero classes modulo four.
+Convergence at each input and existence of positive cycles are
+equivalent to the corresponding statements for $F$. The replacement
+can leave the original orbit. There is no bound on cycle lengths.
+
+**Next steps.** Keep the two problems distinct.
+
+1. For the reduced map, study $k\equiv2\bmod4$. Try to construct
+   an odd source of the same image when $F(k)\ge k$. Track the
+   first stop at each inverse step. If the rule needs exceptions,
+   classify them and test whether further iteration gives a valid
+   decrease in rank. Include the even replacements from S38.
+2. In numerical order each candidate of S37 is the smallest source
+   for its first landing. Arbitrarily many incoming steps still miss
+   most candidates at that landing. Follow the [unmarked classes](research_directions/three-halvings-2026-12-12/JOINT.md)
+   beyond it, keeping the threshold $8u$ and allowing unequal clocks.
+   Use the [companion comparisons](research_directions/three-halvings-2026-12-12/COMPANIONS.md)
+   when the second odd run is long. The 256-step test leaves less
+   than one in 326,800 of the original S37 candidates in relative
+   density, without proving the absence of individual exceptions.
 
 ## 12 December 2026 · Adjacent runs and the least failing landing
 

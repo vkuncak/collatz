@@ -12,11 +12,14 @@ Do not infer closeness to a proof from the number of intermediate results.
 
 ## Current research priority
 
-Start with [adjacent runs](research_directions/adjacent-runs-2026-12-12/README.md)
-and guide §9.2. S36 excludes four or more initial halvings at a least
-failure in the full progression. For exactly three, carry both surviving
-classes of S37 past the next exact odd run, with unequal clocks.
-For the adaptive set, track the remaining classes after the new
+Start with the [compressed map](research_directions/three-halvings-2026-12-12/README.md)
+and guide §§4.25 and 9.2. S38–S39 remove positive multiples of four
+from the induction. Seek an odd replacement for the remaining even
+indices, preserving convergence. In numerical order, S36 excludes four
+or more initial halvings at a least failure in the full progression.
+For exactly three, follow the unmarked S37 classes past the first
+landing. Keep the original size threshold, including when the second
+odd run is long. For the adaptive set, track the remaining classes after the new
 12-step and 5-step comparison. Distinguish population estimates from
 pointwise induction and original trajectories from the two
 [modified maps](lean/MODIFICATION.md) verified in Lean.

@@ -2132,7 +2132,46 @@ Every positive $z_i$ for $i\ge1$ converges by minimality. In the first case $9z_
 
 The same method gives [a sharper bound for arbitrary units](../research_directions/adjacent-runs-2026-12-12/BOUND.md). In S35 one can replace $y\le48u+26$ with $3y\le128u+28$ by allowing up to $\max(5,v_2(u+1)+2)$ steps from $u$ and a variable incoming time. The note specifies the separate sharpness hypotheses.
 
-## 4.25. Reading and continuation map
+## 4.25. Omitting every positive multiple of four
+
+The [Lean split](../lean/Collatz/ThreeHalves.lean) verifies the two cases of S37, including the exact valuation $v_3(4z_0+1)=r+1$. The [classification of first landings](../research_directions/three-halvings-2026-12-12/FIBERS.md) shows why S36 does not extend directly. Each candidate in these rows is already the **smallest** source in $S$ for its first landing. How can we still omit both rows?
+
+Two sources with the same image have identical futures after one step. We can settle one of them by proving convergence of the other, even when the other is larger. We need an order in which the replacement comes first.
+
+**Theorem S38 (bounded replacement).** Let $k>0$. Each row below gives a set of indices to omit. For any $k$ in that set, either $F(k)<k$ or there is an index $j$ outside it with $F(j)=F(k)$ and the indicated bound.
+
+| Omitted indices | Bound on $j$ | Example attaining the bound |
+|---|---|---|
+| $k\equiv4\bmod8$ | $4k+3$ | $F(492)=F(1971)=789$ |
+| $4\mid k$ | $24k+19$ | $F(2872)=F(68947)=6135$ |
+
+For the first row, write $27k+20=8u$ with $u$ odd. An [adjacent-run comparison and nine inverse classes](../research_directions/three-halvings-2026-12-12/RANK.md) give a source $y$ in $S$ with the same landing and $8\nmid y$, $y\le4(8u)+21$. The [stronger form](../lean/Collatz/DeleteEight.lean) also guarantees that $4\mid y$ implies $y<8u$.
+
+For the second row write $x=27k+20$. If $16\mid x$, use S36. If $8\mid x$ but $16\nmid x$, use the stronger form above. In either case we can apply strong induction to any smaller replacement still divisible by four. This avoids multiplying the bounds.
+
+The new case is $x=4u$ with $u$ odd and $u\equiv5\bmod27$. Look at the parities starting at $u$. For example, $11$ leads to $(9u+5)/4$. Doubling six times and applying the odd inverse gives $y=96u+53=24x+53$. The paths from $x$ and $y$ meet before an earlier stop is possible. The prefixes $101$ and $1001$ give a descent and a replacement respectively. The last possibility, $1000$, leads to $v=(3u+1)/16\equiv1\bmod81$. Here the block $10$ can repeat. It sends $v-1$ to $3(v-1)/4$, so the block cannot repeat forever above 1. The [exit table](../research_directions/three-halvings-2026-12-12/TWO.md) and [Lean proof](../lean/Collatz/DeleteFour.lean) give descent or a source $y$ with $4\nmid y$ and $y\le24x+53$. On indices this is $24k+19$.
+
+**Why the order matters.** In the second row give an omitted index rank $24k+20$ and every other index rank $k$. Both a descent from an omitted index and its replacement strictly decrease rank. This proves that convergence on the three nonzero classes modulo four suffices. It leaves open which index would be the least failure in numerical order. In fact [an exhaustive inverse calculation](../research_directions/three-halvings-2026-12-12/TWO_SHARP.md) shows that throughout $k=2872+27648m$, $m\ge0$, the image increases and the smallest allowed replacement equals $24k+19$.
+
+**Theorem S39 (compressed landing).** Keep zero and the three nonzero classes modulo four. To compute $N(k)$, follow $F$ while the current index is omitted and its image is smaller. If an omitted index remains, replace it by the least retained source of its image. S38 makes this a bounded search. Put $R(k)=N(F(k))$. Then $R$ takes values in the retained set and
+
+$$
+ \exists t\ge0,\ R^t(k)=0
+ \quad\Longleftrightarrow\quad
+ \exists t\ge0,\ F^t(k)=0 .
+$$
+
+Reaching zero takes at most as many iterations of $R$. For example $29\to16\to4\to0$ becomes $29\to0$. The search within a step can cost more. The two maps also agree on the existence of positive cycles.
+
+Here are the two directions of the [Lean argument](../lean/Collatz/Retained.lean). Each original step projects either to equality of the normalized indices or to a step of $R$. A positive period has at least one step that does not decrease, so it projects to a positive period of at most the original length. Conversely, a replacement can leave the original trajectory, but its $F$ successor is on it. Iteration gives $F(R^t(k))=F^j(k)$ for some $j>t$. Thus convergence under $R$ implies convergence under $F$, and the $F$ successor of an $R$-periodic point is $F$-periodic. There is no upper bound on possible cycle lengths from this argument.
+
+### Returning to numerical order
+
+For either row of S37 allow a smaller source to take arbitrarily many steps to reach $z_0$. Even this [larger search](../research_directions/three-halvings-2026-12-12/THREE_COVER.md) covers less than $36.1\%$ and $42.5\%$ of the respective rows for each fixed $r$. To go further, follow the original path beyond $z_0$. Combining an incoming search with a test at **every** shortcut step through 256 leaves less than one in 326,800 of the S37 candidates in relative natural density. The [count](../research_directions/three-halvings-2026-12-12/JOINT.md) uses the Chinese remainder theorem separately for each row. Both still admit arbitrarily long odd runs.
+
+For verification through $K$, the same note gives a computable sublinear list of additional retained starts above $K$ and at most $24K+19$. For $0\le k<10^6$ the list is empty after testing through 155 steps. The remaining 750,000 retained positive inputs still need to be verified.
+
+## 4.26. Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.
 
@@ -4525,7 +4564,7 @@ The [9 December assessment](../research_directions/strategy-assessment-2026-12-0
 
 The [survivor study](../research_directions/survivor-constraints-2026-12-12/README.md) rules out through-exit coverage on the exact stress classes, adds the correction product and shortest-word test, and constructs positive-density aligned mergers. The [affine comparison study](../research_directions/affine-coalescence-2026-12-12/README.md) extends the delay to arbitrary further odd runs. Its explicit smaller source reduces the complementary branch to an orbit intersection problem. On the analytic side it proves the relative descent test and a sharp coalescence estimate. Restrictions on one input and simultaneous delays show why both statistical results still leave pointwise work.
 
-The [Lean project](../lean/README.md) proves first returns, nested ternary tests and sparse changes to the map. The [latest kernel replay](../lean/adjacent_verification.txt) covers 41 modules, including [the four-halving theorem](../lean/Collatz/FourHalves.lean). The earlier receipts keep their own scope. [Verification details](VERIFICATION.md) identify the ordinary proofs and separate finite checks.
+The [Lean project](../lean/README.md) proves first returns, nested ternary tests and sparse changes to the map. The [latest kernel replay](../lean/three_verification.txt) covers 46 modules, including [bounded replacement](../lean/Collatz/DeleteFour.lean) and [the compressed maps](../lean/Collatz/Retained.lean). The earlier receipts keep their own scope. [Verification details](VERIFICATION.md) identify the ordinary proofs and separate finite checks.
 
 ## 8.9. Complex dynamics and the numerical explorer
 
@@ -4592,7 +4631,9 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 ## 9.2. The next pointwise problem
 
-Start with the [two rows of S37](../research_directions/adjacent-runs-2026-12-12/THREE.md). S36 settled four initial halvings by allowing the full odd run plus two steps. For exactly three halvings write $x=8u$ and keep the actual $r,w$ in each row. The first landing $z_0$ has companions $z_i$ satisfying $z_{i-1}=9z_i+2$. Every positive lower companion converges under the minimality hypothesis. Seek a meeting after the next exact odd run, carrying the inherited residue of $w$ and retaining the original size threshold $8u$. A fixed deadline on both paths misses infinitely many inputs satisfying the two rows.
+For the least failure in numerical order, start with [the remaining classes of S37](../research_directions/three-halvings-2026-12-12/JOINT.md). Keep $x=8u$ as the size threshold and follow the trajectory beyond $z_0$. Carry the actual $r,w$ into the next odd run. The companions $z_{i-1}=9z_i+2$ have [six explicit comparisons](../research_directions/three-halvings-2026-12-12/COMPANIONS.md). A second long odd run can delay even unequal-time meetings. Record the unhandled classes after each comparison.
+
+For the compressed map, the remaining even indices are $2\bmod4$. Seek an odd source with the same image when $F(k)\ge k$, allowing a bound larger than $k$ as in S38. A further deletion must also account for the even replacements used by S38. Check the induced rank and whether the resulting operation preserves convergence on every input.
 
 For induction in the adaptive set, follow S34. Where $x\equiv227\bmod4096$ use [the second partner](../research_directions/adjacent-runs-2026-12-12/PARTNERS.md) with unequal clocks 12 and 5. Retain the actual classes where both the original six-step comparison and this new one fail. An earlier source in $S$ suffices for S36, but here it also needs an adaptive history.
 
@@ -4676,15 +4717,17 @@ To inspect only the deterministic catalogues without writing them:
     python3 guide/catalogue.py --check
     python3 guide/bibliography.py --check
 
-For the executable cycle map of Theorem S30 and the reduction of Theorem S36, use the [pinned Lean project](../lean/README.md). The following commands build the library, run examples, print the axiom audit and replay the 41 project modules.
+For the executable cycle map of Theorem S30 and the reductions of S36–S39, use the [pinned Lean project](../lean/README.md). The following commands build the library, run examples, print the axiom audit and replay the 46 project modules.
 
     cd lean
     lake build Collatz Collatz.Sparse Collatz.BinaryCount
     lake build Collatz.PeriodicBounds Collatz.FourHalves
+    lake build Collatz.ThreeHalves Collatz.Retained
     lake env lean Check.lean
     lake env lean CheckSparse.lean
     lake env lean CheckModification.lean
     lake env lean CheckAdjacent.lean
+    lake env lean CheckThree.lean
     lake env leanchecker -v Collatz
     cd ..
 

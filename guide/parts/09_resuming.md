@@ -6,7 +6,9 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 ## The next pointwise problem
 
-Start with the [two rows of S37](../research_directions/adjacent-runs-2026-12-12/THREE.md). S36 settled four initial halvings by allowing the full odd run plus two steps. For exactly three halvings write $x=8u$ and keep the actual $r,w$ in each row. The first landing $z_0$ has companions $z_i$ satisfying $z_{i-1}=9z_i+2$. Every positive lower companion converges under the minimality hypothesis. Seek a meeting after the next exact odd run, carrying the inherited residue of $w$ and retaining the original size threshold $8u$. A fixed deadline on both paths misses infinitely many inputs satisfying the two rows.
+For the least failure in numerical order, start with [the remaining classes of S37](../research_directions/three-halvings-2026-12-12/JOINT.md). Keep $x=8u$ as the size threshold and follow the trajectory beyond $z_0$. Carry the actual $r,w$ into the next odd run. The companions $z_{i-1}=9z_i+2$ have [six explicit comparisons](../research_directions/three-halvings-2026-12-12/COMPANIONS.md). A second long odd run can delay even unequal-time meetings. Record the unhandled classes after each comparison.
+
+For the compressed map, the remaining even indices are $2\bmod4$. Seek an odd source with the same image when $F(k)\ge k$, allowing a bound larger than $k$ as in S38. A further deletion must also account for the even replacements used by S38. Check the induced rank and whether the resulting operation preserves convergence on every input.
 
 For induction in the adaptive set, follow S34. Where $x\equiv227\bmod4096$ use [the second partner](../research_directions/adjacent-runs-2026-12-12/PARTNERS.md) with unequal clocks 12 and 5. Retain the actual classes where both the original six-step comparison and this new one fail. An earlier source in $S$ suffices for S36, but here it also needs an adaptive history.
 
@@ -90,15 +92,17 @@ To inspect only the deterministic catalogues without writing them:
     python3 guide/catalogue.py --check
     python3 guide/bibliography.py --check
 
-For the executable cycle map of Theorem S30 and the reduction of Theorem S36, use the [pinned Lean project](../lean/README.md). The following commands build the library, run examples, print the axiom audit and replay the 41 project modules.
+For the executable cycle map of Theorem S30 and the reductions of S36–S39, use the [pinned Lean project](../lean/README.md). The following commands build the library, run examples, print the axiom audit and replay the 46 project modules.
 
     cd lean
     lake build Collatz Collatz.Sparse Collatz.BinaryCount
     lake build Collatz.PeriodicBounds Collatz.FourHalves
+    lake build Collatz.ThreeHalves Collatz.Retained
     lake env lean Check.lean
     lake env lean CheckSparse.lean
     lake env lean CheckModification.lean
     lake env lean CheckAdjacent.lean
+    lake env lean CheckThree.lean
     lake env leanchecker -v Collatz
     cd ..
 

@@ -1,6 +1,19 @@
 # Publication record
 
-## Adjacent runs · 12 December 2026
+## Compressed landing · 12 December 2026
+
+[PR #56](https://github.com/vkuncak/collatz/pull/56) merged at
+`258566f9c91004b967797db10483ec528383b58d`.
+The [next branch](../research_directions/BRANCHES.md) adds guide
+§4.25, the Lean proof of the S37 split, Theorems S38–S39 and the
+revised §9.2. New research and Lean links in the PDF point to the
+[proof checkpoint](https://github.com/vkuncak/collatz/tree/35ce50239e2dd123078e3422325a24625c10479d/research_directions/three-halvings-2026-12-12).
+The report and its catalogues keep their prior scope. See the
+[verification record](VERIFICATION.md) for details and the
+[earlier guide](https://github.com/vkuncak/collatz/tree/258566f9c91004b967797db10483ec528383b58d/guide)
+for the preceding edition.
+
+## Adjacent runs · PR #56 · 12 December 2026
 
 [PR #55](https://github.com/vkuncak/collatz/pull/55) merged at
 `436f841ac22a42983c8990e753fa2f5c469e8aaa`. The follow-up branch

@@ -7,7 +7,7 @@ One researcher owns this branch and the shared guidance. No other heads are impo
 ## Decision
 
 Keep the shortcut map $T(2m)=m$, $T(2m+1)=3m+2$, and
-$S=20+27\\mathbb Z_{\\ge0}$. The [global bridge](../../research_report/sections/sufficient_global.tex)
+$S=20+27\mathbb Z_{\ge0}$. The [global bridge](../../research_report/sections/sufficient_global.tex)
 still applies. If any positive orbit fails to reach 1, there is a least such
 $x$ in $S$. Every positive integer sharing a future iterate with $x$ also
 fails to reach 1. In particular every such member of $S$ is at least $x$.
@@ -17,7 +17,7 @@ merging ancestors**. A local certificate can exclude a class of candidates.
 It is also valuable to prove a uniform constraint on the complement.
 Retain the original $x$ across changes of coordinates and repeated visits.
 For any merging integer $v$ coprime to 3, its [least dyadic representative](../../research_report/sections/sufficient_arithmetic.tex)
-$\\pi(v)$ satisfies $x\\le\\pi(v)\\le 2^{17}v$.
+$\pi(v)$ satisfies $x\le\pi(v)\le 2^{17}v$.
 
 The [previous assessment](../strategy-assessment-2026-12-09/README.md)
 prioritized a finite early cover of a particular expanding family.
@@ -36,28 +36,28 @@ Several developments motivate changing that priority.
 
 ## A quantitative control for the new strategy
 
-Fix $h\\ge45$ and either of the two classes $x=20+u3^{17}\\pmod{3^{18}}$,
+Fix $h\ge45$ and either of the two classes $x=20+u3^{17}\pmod{3^{18}}$,
 $u=1,2$, with actual prefix $(111100)^h0000011$. Among its $2^{6h}$
 binary refinements of another $6h$ steps, the fraction with a smaller
-$S$ merger by source time $12h+7$ is at least $1-\\exp(-0.03h)$.
+$S$ merger by source time $12h+7$ is at least $1-\exp(-0.03h)$.
 
 **Proof.** By the [exact exit coordinates](../sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md),
-$17x+65$ is a positive multiple of $81\\cdot64^h$, so $x>64^h$.
+$17x+65$ is a positive multiple of $81\cdot64^h$, so $x>64^h$.
 Set $A=6h+7$, $a=81/64$ and
 $z=T^A(x)=(9/128)a^h(x+65/17)+2135/2176<a^h x$.
 For any length $t$ word with $R$ odd inputs, expanding the affine
-recurrence gives $T^t(z)\\le 3^R(z/2^t+1)$, since the additive terms
+recurrence gives $T^t(z)\le 3^R(z/2^t+1)$, since the additive terms
 after division by $3^R$ are bounded by the geometric sum
-$\\sum_{i=1}^t2^{-i}<1$. Every iterate stays coprime to 3.
-If $R\\le33h/10$ for $t=6h$, then
+$\sum_{i=1}^t2^{-i}<1$. Every iterate stays coprime to 3.
+If $R\le33h/10$ for $t=6h$, then
 $$
-\\frac{\\pi(T^t z)}x < 2^{18}3^{7.3h}2^{-12h}<2^{18-0.4h}\\le1,
+\frac{\pi(T^t z)}x < 2^{18}3^{7.3h}2^{-12h}<2^{18-0.4h}\le1,
 $$
 using $3^{73}<2^{116}$. This gives an actual smaller member of
 $S$ on the same dyadic ray as the endpoint. Each tail word occurs on
 one lift by parity coding and CRT. Under the uniform count on lifts,
-$R$ has law $\\mathrm{Bin}(6h,1/2)$. Hoeffding's inequality bounds the
-upper tail by $\\exp(-2(0.3h)^2/(6h))$. $\\square$
+$R$ has law $\mathrm{Bin}(6h,1/2)$. Hoeffding's inequality bounds the
+upper tail by $\exp(-2(0.3h)^2/(6h))$. $\square$
 
 For example the all-odd continuation is still possible at every depth.
 This proof concerns complete refinements. It gives no fresh random
@@ -65,9 +65,9 @@ bits to a fixed integer and does not settle the [long-ascent sample](../../resea
 
 ## Research program
 
-1. Audit the proposed odd-count obstruction from the preceding chat.
-   Until the proof and finite reductions are published here, treat it
-   as provisional.
+1. [Theorem 1](EARLY.md) proves the proposed odd-count obstruction
+   through the specified exit. See [reproduction and scope](CHECKS.md).
+   Unbounded incoming arms remain a real issue.
 2. Derive a new restriction on the actual surviving orbit, using the
    original height and ordered digits. Aim for a statement uniform in
    the source, with an explicit account of what can still survive.

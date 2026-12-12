@@ -1,9 +1,25 @@
 # Consolidated branch map
 
+## Active checkpoint · 12 December 2026
+
+The single active research branch is `research/survivor-constraints-2026-12-12`
+from main at `7e7fa809a5ff6d4d70744f4e0aa1b261d0bf077d`, following the merge of
+[PR #46](https://github.com/vkuncak/collatz/pull/46). The lead owns
+the proposals, proofs, checks, shared guidance and publication in
+[PR #47](https://github.com/vkuncak/collatz/pull/47). No other branch
+heads are imported. The first published checkpoint is
+`e7c89c473b11cc016318f32333a9f34fb65cb421`. The guide and report remain frozen.
+
+[Research and checkpoint status](survivor-constraints-2026-12-12/README.md)
+and [continuation](../CONTINUATION.md). Keep new work in this PR until
+merge. All active designations below are historical.
+
+## Archive · 9 December 2026
+
 Updated: **9 December 2026**, after PR #45 was merged and the new
 research guide was prepared from main.
 
-## One active research point
+### Research point at that date
 
 | Branch | Exact base or imported head | Current role |
 |---|---|---|

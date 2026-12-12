@@ -1,5 +1,30 @@
 # Research continuation checkpoint
 
+## 12 December 2026 · Least counterexamples
+
+The single active research branch is `research/survivor-constraints-2026-12-12`
+from main at `7e7fa809a5ff6d4d70744f4e0aa1b261d0bf077d`, following the merge of
+[PR #46](https://github.com/vkuncak/collatz/pull/46). The lead owns
+the proposals, proofs, checks, shared guidance and publication in
+[PR #47](https://github.com/vkuncak/collatz/pull/47). No other branch
+heads are imported. The first published checkpoint is
+`e7c89c473b11cc016318f32333a9f34fb65cb421`. The guide and report remain frozen.
+
+Start with [the current research component](research_directions/survivor-constraints-2026-12-12/README.md).
+Keep the smaller-S induction contract. Work with necessary conditions on
+one actual surviving orbit and all its merging ancestors. Proving coverage
+on most binary lifts is insufficient. The [early merger theorem](research_directions/survivor-constraints-2026-12-12/EARLY.md)
+excludes bounded odd excess through the prescribed exit on the exact
+annulus. Its finite checks are part of the proof. Universal coverage
+and the long-ascent relative theorem remain open.
+
+---
+
+## Historical checkpoint of 9 December 2026
+
+Branch status, user requests and next tasks below refer to that date.
+The newer checkpoint takes precedence.
+
 Date: **9 December 2026 — complete research guide and continuation handbook**.
 
 ## Current repository state

@@ -7,6 +7,9 @@ combine into a well-founded argument over actual transitions.
 
 ## Where to start
 
+* [How many letters must change?](MECHANICAL.md) and
+  [distinct factors on a cycle](TWO_SIDED.md) use a low state
+  and the earlier complexity window to rule out near-mechanical cycles.
 * [Digit counts and ordinal rankings](WINDOW_RANK.md) resolves
   the earlier fixed-window question for every length. The same
   obstruction works on a single genuine landing, even in indices.

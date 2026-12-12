@@ -56,7 +56,7 @@ $$
 $$
 
 Thus $r\ge s+\min(q-1,\lceil 4a\ln q\rceil)$ suffices for
-$q>1$. The logarithmic bound controls the number of odd moves,
+$q>1$. The bound quadratic in $\log q$ controls the number of odd moves,
 not the size of the starting integer or the time threshold.
 
 For an example take all seven classes modulo 7, $y=5$, $k=d=0$,
@@ -106,7 +106,7 @@ with a one in the last $J$ positions costs $O(t^{r-1})$,
 proving (1).
 
 For eventual quasipolynomiality partition instead by the exact last
-$J'$ bits with $2^{J'}>6^{o+r}\max(x,y)$. Reject any suffix
+$J'$ bits with $2^{J'}>6^{o+r}\max(x,y)$ and at most $r$ ones. Reject any suffix
 whose inverse values up to its beginning fail strict passage.
 If it succeeds, its starting value is at least
 $2^{J'-j}y/3^j$ with $j$ odd inverses. The remaining at most

@@ -359,9 +359,9 @@ digits of section values and one for digits of indices.
 
 **Any fixed number of returns.** For each $j\ge1$ replace the word by
 
-$
+$$
  (1100)^{j-1}(100)^s1^{o-2(j-1)-s}00,\qquad s=(t-o-2j)/2.
-$
+$$
 
 The exponent of the final odd run eventually exceeds one.
 Each new 1100 visits residues $17,26,13,20$ in that order.

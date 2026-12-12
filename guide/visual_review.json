@@ -37,7 +37,25 @@
     134,
     135
   ],
-  "focus": "Title, section map, S24–S30, E24–E29, D10–D13, Lean examples, resumption and catalogues.",
+  "focus": "Title, section map, S24\u2013S30, E24\u2013E29, D10\u2013D13, Lean examples, resumption and catalogues.",
   "changes": "Corrected a misencoded arrow in a code span and an author-name dash in a link. Kept the transfer table together and gave the descent result room on a new page.",
-  "scope": "Sampled visual review. Full-file PDF text and compiler checks are separate."
+  "scope": "Sampled visual review. Full-file PDF text and compiler checks are separate.",
+  "final_section_link_recheck": [
+    40,
+    41,
+    43,
+    68,
+    69,
+    70,
+    84,
+    85
+  ],
+  "annotation_checks": {
+    "report_blob_or_tree_links": 816,
+    "guide_blob_or_tree_links": 582,
+    "broken_repo_paths": 0,
+    "navigation_markdown_files": 9,
+    "navigation_relative_links": 174,
+    "scope": "Compared repository PDF annotations against pinned Git trees and the recorded main tree. Checked file paths, not external sites or anchors."
+  }
 }

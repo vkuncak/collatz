@@ -12,14 +12,15 @@ Do not infer closeness to a proof from the number of intermediate results.
 
 ## Current research priority
 
-The 12 December change of direction is in the
-[survivor research](research_directions/survivor-constraints-2026-12-12/README.md).
-Investigate simultaneous restrictions on a hypothetical least
-counterexample, including its shortest prefix representations, and
-source-preserving mergers after long ascents. The earlier fixed-clock
-cover cannot work on the designated stress progressions even with
-unbounded incoming arms. Keep the induction domain and the chronology
-of each claim explicit.
+The [12 December results](research_directions/affine-coalescence-2026-12-12/README.md)
+and the [survivor study](research_directions/survivor-constraints-2026-12-12/README.md)
+redirect the pointwise search. Keep the actual source, both clocks and
+the shortest-prefix restrictions. At the specified exit, the smaller
+member `(9x-103)/16` handles the continuation `1^n00`. For `1^n01` keep
+the inherited restrictions on the pair `k,9k+2` and allow unequal
+clocks or other smaller sources. The unrestricted pair problem is
+equivalent to Collatz. No deadline depending only on the initial
+return count covers the two stress classes.
 
 The December 8 strategy uses induction inside the sufficient set
 `S={x>0:x=20 mod27}`. Verify and
@@ -46,10 +47,14 @@ pilot found no uniform contracting word through length 30 at clocks
 1 through 5. The new density bound supersedes that finite test for
 the specified stress progressions through their exit. Meetings after that exit remain available.
 
-The secondary long-ascent objective now has an explicit sample-specific
-parity-tail criterion. The inherited all-time ambient-density transfer
-has incompatible exponents, so extracting better constants from that
-same statement cannot prove the proposed deadline.
+The relative long-ascent objective is settled by Theorems D12–D13
+in the guide. The density-one Mersenne comparison also leaves
+pointwise exceptions. All smaller Mersenne gaps can be delayed.
+The [Lean project](lean/README.md) proves cycle sufficiency and an
+executable first-return correspondence. Its rank bounds one search
+and may increase on the next return. Keep its scope separate from
+the historical set-coded formal projects and the ordinary research
+proofs.
 
 The preceding request was to generalize the sequence-existence techniques
 and check relevant primary literature. Use the
@@ -69,12 +74,13 @@ unbounded parameter set; the existing endpoint deadline is not mandatory.
 
 ## Consolidated checkpoint workflow
 
-The guide was merged in PR #46. The active checkpoint is
-[PR #47](https://github.com/vkuncak/collatz/pull/47) on
-`research/survivor-constraints-2026-12-12`, based on main at
-`7e7fa809a5ff6d4d70744f4e0aa1b261d0bf077d`. Main remains the canonical
-resume point after merge. See [guide/PUBLICATION.md](guide/PUBLICATION.md)
-for the earlier guide checkpoint.
+The mathematics and the new Lean project are on main through
+[PR #49](https://github.com/vkuncak/collatz/pull/49).
+[PR #50](https://github.com/vkuncak/collatz/pull/50) updates navigation
+and pins the guide links on `docs/december-reading-links-2026-12-12`,
+based on main at `cfcb4dc77275c3effb416106c43908006b104b2b`. The report and guide have
+separately pinned inputs, described in [guide/PUBLICATION.md](guide/PUBLICATION.md).
+After merge, resume from the consolidated main branch.
 
 Use [guide/README.md](guide/README.md) as the new onboarding entry
 point. Preserve its status distinctions and source catalogues when

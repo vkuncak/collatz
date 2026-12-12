@@ -1,6 +1,6 @@
 -- Keep local research links usable when the PDF is opened outside the checkout.
 local baseline = 'bcde9ab0154024779db0d7970cc2959f23690932'
-local branch = 'docs/december-results-2026-12-12'
+local guide_snapshot = '1c061551830a9fa17e3f81859b0ed8ed7bf07140'
 local live = {['README.md']=true,['CONTINUATION.md']=true,['AGENTS.md']=true,
               ['research_directions/BRANCHES.md']=true,['research_report/README.md']=true}
 local function normalize(path)
@@ -21,7 +21,7 @@ function Link(el)
   local kind=path:sub(-1)=='/' and 'tree/' or 'blob/'
   path=normalize('guide/'..path)
   local ref=baseline
-  if path:match('^guide/') then ref=branch elseif live[path] then ref='main' end
+  if path:match('^guide/') then ref=guide_snapshot elseif live[path] then ref='main' end
   el.target='https://github.com/vkuncak/collatz/'..kind..ref..'/'..path..fragment
   return el
 end

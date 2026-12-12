@@ -40,4 +40,12 @@ combine into a well-founded argument over actual transitions.
    a rotation formula for escaping trajectories and the exact
    cycle correspondence. [Direct checks](check_record.py).
 
+6. [The joint binary and ternary estimate](JOINT.md) bounds the sum
+   of the logarithms of the $2,3$-parts, including at the entries
+   of separated guarded runs. [Checks](check_joint.py). The fixed
+   event count includes hidden events. Separately, Lean now verifies
+   [the canonical suffix](../../lean/Collatz/Canonical.lean),
+   [the least inverse and induced map](../../lean/Collatz/Induced.lean)
+   and [the exact record period](../../lean/Collatz/RecordPeriod.lean).
+
 These are partial results. Universal convergence remains open.

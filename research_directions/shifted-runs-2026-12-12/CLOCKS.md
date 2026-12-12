@@ -62,3 +62,35 @@ and correction estimates use the written proofs and their stated
 inputs. Neither clock moves the entire trajectory into two growing
 branches. Arbitrary **finite** strings of growth survive and the
 frequency of contractions along an infinite trajectory remains open.
+
+## Executable smallest predecessor and exact timing
+
+The new [suffix proof](../../lean/Collatz/Canonical.lean) places the
+canonical source on the given trajectory, with an exact prefix of
+balance zero. In [Induced.lean](../../lean/Collatz/Induced.lean),
+`Record.least` proves `first m` is the smallest predecessor of a
+positive image $m$. For example `first 18 = 12` even though
+`step 21 = 18`. The initial 0011 takes 188 to 107, corresponding
+to 12, and the final 1 takes 107 to 161.
+
+Let $P$ denote `step`, $C(n)$ denote `core n = first (step n)`
+and $U(n)$ denote `induced n = core (step n)`. The canonical
+domain, including zero, is the set of fixed points of $C$.
+We have $P(C(n))=P(n)$ and $C(n)\le n$. For every $t>0$,
+
+$$
+ U^t(n)=C(P^t(n))\le P^t(n),\qquad P(U^t(n))=P^{t+1}(n).
+$$
+
+These are `project_pos`, `no_larger` and `after`. In particular
+the first hitting times of zero, when finite, differ by at most
+one, with $U$ no slower. The induced map on the canonical domain
+is sufficient by `induced_conjecture_iff`.
+
+[RecordPeriod.lean](../../lean/Collatz/RecordPeriod.lean) verifies
+`project_least_period`, `step_least_period` and `same_cycle_iff`.
+For a nontrivial shortcut cycle of least period $p$ with $q$ odd
+inputs, the record cycle has least period $2q-p>0$ and its full lap
+takes $p$ shortcut steps. The inverse formula recovering $p$ from
+the record period in [the note](RECORD.md) uses a separate written
+bound on the additive correction.

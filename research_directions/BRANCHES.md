@@ -1,6 +1,19 @@
 # Consolidated branch map
 
-## Active checkpoint · 12 December 2026 · #54
+## Local collection · 12 December 2026 · Related work
+
+The working branch `docs/related-work-notes-2026-12-12` is based on
+verified main at `2ea3ea9718634e5f823d425676bbe3a44c380fe8`, the merge
+of [#54](https://github.com/vkuncak/collatz/pull/54), with the same
+tree as second parent `1b8102905333833ad2966aedfc363258f12a76d8`.
+No other heads were imported. The lead owns the
+[notes, mathematical conclusions and checks](related-work-notes-2026-12-12/README.md).
+Parallel work contributed the operator review, the second extremum,
+crown statistics, the local finiteness criterion and independent
+checks. The [handoff](../CONTINUATION.md) records scope and limitations.
+Local only, with one future PR planned for the collection.
+
+## Archive · 12 December 2026 · #54
 
 [PR #53](https://github.com/vkuncak/collatz/pull/53) merged at
 `bbed05035c6a3c9ea3f3a148054ee7205b342bf5`. The tree agrees with

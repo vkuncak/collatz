@@ -114,6 +114,13 @@ Extract once more to fix the list of labels, their reuse pattern
 and every short-base designation. No actual word is required to
 be constant along this sequence.
 
+[LastCopy.lean](../../lean/Collatz/LastCopy.lean) formalizes the
+combinatorial parse. The factor at each start is supplied as a
+label. Theorems `last_copy` and `window` verify the fresh count,
+the two parse certificates and the transfer of a rational inequality
+from the truncated word to the full window. The asymptotic splitting
+into powers and the Diophantine arguments remain written proofs.
+
 ## 2. Use the whole orbit to separate one term in real size
 
 Put $b_i=x_i\bmod 2$, $h_i=\sum_{j<i}b_j$ and $M_i=2^i/3^{h_i}$.
@@ -172,7 +179,8 @@ $S=\{\infty,2,3\}$ after deleting zero terms. Their heights and
 those of the multiplying units $M_i$ are $2^{O(H)}$. Equation (3)
 and the two piece identities give the required real gap relative
 to $Y_0$. The coefficients are fixed signs, and the number of terms
-is fixed after extraction. Thus (3) of that estimate applies at
+is fixed after extraction, taking each label's offset to vanish
+identically or stay nonzero on the chosen subsequence. Thus (3) of that estimate applies at
 integer scale $H$.
 
 The leading coordinate contributes $v_2(Y_0)$ plus the log of its
@@ -275,6 +283,9 @@ small sample to all $r$.
 For a separate elementary inequality in the presence of a plateau
 in the factor counts, see [PLATEAU.md](PLATEAU.md). That proof
 gives an explicit alternative involving a short cycle.
+
+[RATIONAL.md](RATIONAL.md) gives an explicit multiplier when the
+reduced odd denominator may grow as a fixed power of the input size.
 
 ## Assessment
 

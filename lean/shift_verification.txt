@@ -1,6 +1,5 @@
 Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
-✔ [130/131] Built Collatz.InducedPeriod (475ms)
-Build completed successfully (131 jobs).
+Build completed successfully (133 jobs).
 'Collatz.Shifted.arbitrarily_long' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Shifted.dropH' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Shifted.least_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,6 +50,9 @@ Build completed successfully (131 jobs).
 'Collatz.Record.induced_project_least' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Record.from_induced_least' depends on axioms: [propext, Classical.choice, Quot.sound]
 (12, 12, 23)
+'Collatz.LastCopy.last_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LastCopy.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LastCopy.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Collatz.Loops
 replaying Collatz.Sparse.Time
 replaying Collatz.Sparse.Small
@@ -89,6 +91,7 @@ replaying Collatz.FourHalves
 replaying Collatz.InducedPeriod
 replaying Collatz.Inverse
 replaying Collatz.RecordPeriod
+replaying Collatz.LastCopy
 replaying Collatz.BinaryCount
 replaying Collatz.BinaryWords
 replaying Collatz.SkipShift

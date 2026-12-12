@@ -1,3 +1,4 @@
+import Collatz.LastCopy
 import Collatz.Replay
 import Collatz.RecordBound
 import Collatz.InducedBound
@@ -61,3 +62,7 @@ example : Shifted.compress.skip (Shifted.B (8^3 * 5)) = Shifted.B (9^3 * 5) :=
 #print axioms Record.induced_project_least
 #print axioms Record.from_induced_least
 #eval (Record.core 21, Record.induced 14, Record.induced 27)
+
+#print axioms LastCopy.last_copy
+#print axioms LastCopy.window
+#print axioms LastCopy.transfer

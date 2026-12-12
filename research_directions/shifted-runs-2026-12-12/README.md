@@ -62,4 +62,12 @@ combine into a well-founded argument over actual transitions.
    factor-count test. A [plateau argument](PLATEAU.md) gives an
    elementary alternative with a short cycle. [Checks](check_plateau.py).
 
+9. [Rational extension](RATIONAL.md) to the report's full
+   denominator range $d\le|x|^b$, with a sufficient multiplier
+   $K>1+\kappa A+(3\lfloor A\rfloor+3)b$, $\kappa=\log_2 3$.
+   [Graph checks](check_rational.py). Lean verifies the
+   [last-copy parse](../../lean/Collatz/LastCopy.lean) and the
+   arithmetic transfer of its bound, independently of the
+   asymptotic estimates.
+
 These are partial results. Universal convergence remains open.

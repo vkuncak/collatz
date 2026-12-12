@@ -1,0 +1,115 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+lake build Collatz Collatz.Sparse Collatz.BinaryCount Collatz.PeriodicBounds
+✔ [3/79] Built Collatz.Basic (467ms)
+✔ [5/79] Built Collatz.Modification (965ms)
+✔ [7/79] Built Collatz.Rank (1.4s)
+✔ [9/79] Built Collatz.Hit (442ms)
+✔ [11/79] Built Collatz.Return (352ms)
+✔ [13/79] Built Collatz.Loops (323ms)
+✔ [15/79] Built Collatz (529ms)
+✔ [18/79] Built Collatz.Landing (1.7s)
+✔ [20/79] Built Collatz.Branches (3.2s)
+✔ [22/79] Built Collatz.Compression (3.5s)
+✔ [24/79] Built Collatz.Index (825ms)
+✔ [26/79] Built Collatz.Lift (903ms)
+✔ [28/79] Built Collatz.Peaks (1.3s)
+✔ [30/79] Built Collatz.Dynamics (266ms)
+✔ [32/79] Built Collatz.Sparse.Small (7.5s)
+✔ [34/79] Built Collatz.Repetitions (397ms)
+✔ [36/79] Built Collatz.IndexHits (417ms)
+✔ [38/79] Built Collatz.Residues (1.9s)
+✔ [40/79] Built Collatz.Six (795ms)
+✔ [42/79] Built Collatz.Sparse.Basic (335ms)
+✔ [44/79] Built Collatz.Sparse.Counting (772ms)
+✔ [46/79] Built Collatz.Sparse.Depth (1.0s)
+✔ [48/79] Built Collatz.Sparse.Words (1.3s)
+✔ [50/79] Built Collatz.Sparse.Growth (995ms)
+✔ [52/79] Built Collatz.BinaryWords (848ms)
+✔ [54/79] Built Collatz.Sparse.Interval (859ms)
+✔ [56/79] Built Collatz.BinaryCount (718ms)
+✔ [58/79] Built Collatz.Periodic (952ms)
+✔ [60/79] Built Collatz.Sparse.Time (3.5s)
+✔ [62/79] Built Collatz.PeriodicUniform (403ms)
+✔ [64/79] Built Collatz.Sparse.Potential (3.6s)
+✔ [66/79] Built Collatz.PeriodicBounds (541ms)
+✔ [68/79] Built Collatz.Sparse.Search (1.1s)
+✔ [70/79] Built Collatz.Sparse.Recurrence (300ms)
+✔ [72/79] Built Collatz.Sparse.Cycle (264ms)
+✔ [74/79] Built Collatz.Sparse.Density (276ms)
+✔ [76/79] Built Collatz.Sparse.Waiting (378ms)
+✔ [78/79] Built Collatz.Sparse (280ms)
+Build completed successfully (79 jobs).
+lake env lean CheckModification.lean
+[1, 1, 2, 3, 4, 8, 13, 19, 38, 64, 128, 226]
+[97, 146, 73, 110, 55, 83, 125, 188, 94, 47, 24, 12, 6, 3]
+'Collatz.Modification.Budget.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.Budget.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.Budget.hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.recurrentWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.change_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.changed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.Change.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.convergence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.binary_weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.binary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.change_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.change_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodic_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodicStep_changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodicStep_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodicChange_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodicEdge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodic_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodic_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodic_closed_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodic_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodic_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodic_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Modification.periodic_cycle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env leanchecker -v Collatz
+replaying Collatz.Loops
+replaying Collatz.Sparse.Time
+replaying Collatz.Sparse.Small
+replaying Collatz.Sparse.Density
+replaying Collatz.Sparse.Waiting
+replaying Collatz.Sparse.Potential
+replaying Collatz.Sparse.Recurrence
+replaying Collatz.Sparse.Cycle
+replaying Collatz.Sparse.Search
+replaying Collatz.Sparse.Words
+replaying Collatz.Sparse.Depth
+replaying Collatz.Sparse.Growth
+replaying Collatz.Sparse.Counting
+replaying Collatz.Sparse.Interval
+replaying Collatz.Sparse.Basic
+replaying Collatz.Lift
+replaying Collatz.PeriodicBounds
+replaying Collatz.Repetitions
+replaying Collatz.Landing
+replaying Collatz.Sparse
+replaying Collatz.Rank
+replaying Collatz.Modification
+replaying Collatz.Periodic
+replaying Collatz.BinaryCount
+replaying Collatz.BinaryWords
+replaying Collatz.Dynamics
+replaying Collatz.Residues
+replaying Collatz.Return
+replaying Collatz.Index
+replaying Collatz.Compression
+replaying Collatz.Basic
+replaying Collatz.IndexHits
+replaying Collatz.Hit
+replaying Collatz.Branches
+replaying Collatz.Six
+replaying Collatz.Peaks
+replaying Collatz.PeriodicUniform
+replaying Collatz

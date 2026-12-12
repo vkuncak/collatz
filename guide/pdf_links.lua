@@ -1,6 +1,6 @@
 -- Keep local research links usable when the PDF is opened outside the checkout.
-local baseline = 'bcde9ab0154024779db0d7970cc2959f23690932'
-local guide_snapshot = '1c061551830a9fa17e3f81859b0ed8ed7bf07140'
+local baseline = '27c546d45036738731a2209d131194b2eab386c1'
+local guide_snapshot = '47f82969d930ca93d9b9c81c21e6e0fb53aa5d5f'
 local live = {['README.md']=true,['CONTINUATION.md']=true,['AGENTS.md']=true,
               ['research_directions/BRANCHES.md']=true,['research_report/README.md']=true}
 local function normalize(path)
@@ -32,7 +32,7 @@ function Header(el)
     el.identifier=s
   end
   local title = pandoc.utils.stringify(el.content)
-  if el.level==2 and (title:match('^5%.14%.') or title:match('^6%.12%.')) then
+  if el.level==2 and (title:match('^5%.14%.') or title:match('^6%.12%.') or title:match('^6%.1[67]%.')) then
     return {pandoc.RawBlock('latex','\\Needspace{36\\baselineskip}'),el}
   end
   if el.level==2 and title:match('^11%.') then
@@ -64,6 +64,14 @@ end
 function Para(el)
   if pandoc.utils.stringify(el.content):match('^Theorem E19') then
     return {pandoc.RawBlock('latex','\\Needspace{15\\baselineskip}'),el}
+  end
+  return el
+end
+
+-- Keep the executable example and its output on the same page.
+function CodeBlock(el)
+  if el.text:match('^import Collatz%.Sparse') then
+    return {pandoc.RawBlock('latex','\\Needspace{10\\baselineskip}'),el}
   end
   return el
 end

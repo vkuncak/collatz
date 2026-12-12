@@ -1,0 +1,141 @@
+\clearpage
+\section{Sufficiency in the literature and a backward obstruction}
+\label{land:prior}
+There are three different notions of sufficiency in
+\citet[Sections 2 and 6]{Monks2012}. Ordinary sufficiency asks that
+every orbit merge with one issued from the set. Forward and cycle
+sufficiency ask that every divergent trajectory and every nontrivial
+cycle actually visit it. Strong sufficiency adds visits by every
+infinite backward path of units with irrational backward parity vector.
+Theorem~\ref{land:general} supplies the middle property in shortcut
+coordinates. The last one fails even for $S$ itself.
+\source{research_directions/sparse-formalization-2026-12-12/LITERATURE.md}
+\begin{itemize}
+\item
+  For the earlier progression reductions, see
+  \href{https://arxiv.org/pdf/math/0309224v13}{Lagarias's bibliography, entry 104 on Korec and Znám},
+  \href{https://www.fq.math.ca/Scanned/38-1/andaloro.pdf}{Andaloro, Theorem 2}
+  (verification on \(1\bmod16\) for the odd-only map), and
+  \href{https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf}{Kenneth M. Monks, Theorem 1.1}
+  (every nonconstant arithmetic progression is sufficient).
+\item
+  The four authors' Theorem 2.1 and Corollary 2.2 already give sufficient
+  sets of density zero. The sets \(\{2^{f(n)}(a+dn)\}\) work for any
+  positive \(a,d\) and any natural-valued \(f\). For example, \(a=20,d=27\)
+  and \(f(n)=18n\) give a very sparse subset of \(S\), since
+  \(2^{18}\equiv1\bmod27\). Halving from a chosen point reaches the
+  progression. The direction matters. With \(a=d=3\) the same construction
+  gives a sufficient set consisting of multiples of 3, while a trajectory
+  starting coprime to 3 can never visit such a point.
+\end{itemize}
+
+\subsection{Residue graphs and histories}
+
+Theorem 6.4 of the four authors (pp.~22--23) gives the result for \(S\).
+Deleting 20 from the unit graph modulo 27 forces the remaining infinite
+paths to have upper odd frequency at most \(1/2\). Proposition 6.5(a)
+tests the odd fractions of surviving simple cycles against \(\log_3 2\).
+Part (c) gives a separate cycle test. Their Proposition 6.1(d,e) already
+describes the two branch graphs modulo powers of 3. Their Theorem 7.3
+uses folding over powers of \textbf{two} under a cycle-length condition.
+
+The \href{\repobase research_directions/index-restrictions-2026-12-12/GRAPH.md}{six-class proof} also uses
+a finite residue graph, now modulo 729. For \href{\repobase research_directions/index-restrictions-2026-12-12/SPARSE.md}{higher depths}
+one can reuse this fixed graph. At record visits for the score
+\(317o-200t\) (\(o\) odd inputs in \(t\) steps), the graph bounds the score
+deficit of every incoming suffix. A finite search for such a history
+with \(d-3\) odd inversions gives the level-\(d\) test. Truncation proves
+nesting. The same records eventually have enough past for the adaptive
+depth. On a positive cycle one position works at every depth. On an
+escaping orbit the positions may depend on depth.
+
+The underlying arithmetic of parity words is classical.
+\href{https://arxiv.org/pdf/1907.00775v4}{Stérin, Theorem 8 and Appendix B}
+reformulates Wirsching's Lemma 3.1. A length-\(t\) word with \(o\) ones
+occurs on one progression of starts of step \(2^t\) and gives a progression
+of endpoints of step \(3^o\). Equivalently, the endpoint modulo \(3^m\)
+depends on the start only modulo \(3^{\max(m-o,0)}\) for this word.
+\href{https://arxiv.org/pdf/1608.03600v8}{Pratiher, Lemma 3.1 and Theorems 3.2, 4.1}
+uses this automaton to study distributions over starting values. The six
+forms there are all six units modulo 9. Here all six selected shortcut
+residues are \(2\bmod9\).
+
+\subsection{Sparsity and the exponent}
+
+Even the existence of a density-zero target for forward orbits and
+cycles follows from the classical \href{https://doi.org/10.4064/aa-30-3-241-252}{Terras stopping-time theorem}.
+Every tail avoiding 1 attains a minimum \(n\ge2\). Such a value satisfies
+\(T^j(n)\ge n\) for \textbf{all} \(j\), so it belongs to the density-zero set of
+starts without a strict drop. See also
+\href{https://doi.org/10.3390/axioms14040297}{Tutaj and Tutaj-Gasinska, Section 4, Definition 5 and Theorem 5}
+for the odd-only formulation. The universal condition on \(j\) gives no
+finite membership test by itself. Binary tests of finite prefixes also
+give computable sparse targets, as in the \href{\repobase research_directions/sparse-formalization-2026-12-12/VASILYEV.md}{appendix}.
+
+Two comparisons with other Lean projects are useful. These links refer
+to source statements at specific commits. We have not independently
+rebuilt those projects.
+
+\begin{itemize}
+\item
+  \href{https://github.com/BuraChuhadar/collatz-natural-density/blob/fd0ff340b54d5cddfce79ce3ed072b11d92e288f/CollatzMoonshot/StatementCheck.lean\#L80-L81}{\texttt{IsFutureMin}}
+  in the \href{https://github.com/BuraChuhadar/collatz-natural-density}{natural density project} uses ordinary Collatz steps.
+  Extra intermediate values \(3n+1\) preserve the same future minima.
+  \href{https://github.com/BuraChuhadar/collatz-natural-density/blob/fd0ff340b54d5cddfce79ce3ed072b11d92e288f/CollatzMoonshot/StatementCheck.lean\#L399-L410}{The project's ballot theorem}
+  gives a uniform \(O(H^\theta/(\log H)^{3/2})\) count for these minima.
+\item
+  \href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/b6fd38083225b70c15892fb9eeefd48c8f42a965/lean/MainResults.lean\#L167-L173}{\texttt{aarnav9/lean-collatz-checkpoints}, \texttt{adaptive\_frequency}}
+  assumes escape and \(o(n)\) visits to \(20\bmod27\) in the first \(n\)
+  inputs. It yields a growing depth \(d_n\) with at least \(n/8\) hits of
+  \(6^{d_n}\mid x+1\) in that prefix for all sufficiently large \(n\).
+  This is a conditional frequency estimate for a different target.
+\end{itemize}
+
+The constructions are related by the entropy value
+$\theta=H_2(\log_3 2)=0.949955527\ldots$.
+Here $H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$. Future minima are
+defined by a universal condition on the future. Our ternary test
+uses finite past histories at actual landings. The compared statements
+were read at the cited revisions without rebuilding the external
+Lean projects. The comparison supplies no claim of priority.
+\paragraph{What is being counted?}
+\href{https://arxiv.org/pdf/2105.14697v3}{Yolcu, Aaronson and Heule,
+Theorems 4.9--4.10}, force each nonconvergent ordinary trajectory to
+meet every class modulo 4 and each of $2,3,4,6\bmod 8$. Apply the
+same statements to each tail for recurrence. These targets have
+positive density. Our shortcut visits survive insertion of the intermediate
+$3n+1$ at odd steps, so the density-zero target also works for the
+ordinary map. Separately, \citet[Theorem~1.3]{tao2022} counts
+\emph{starts}. For every $f(N)\to\infty$, the trajectory minimum is
+below $f(N)$ for logarithmic-density-one $N$. A single exceptional
+trajectory is invisible to such an estimate. Conversely, many
+starts may merge before a sparse visit. Counting targets in an interval
+gives no such bound on the number of starts reaching them.
+
+\subsection{Why backward sufficiency fails}
+
+Here is a direct counterexample to backward sufficiency for \(S\) and hence
+for \textbf{every} subset of it. This argument is independent of the Lean proof.
+
+Start at 19. At the start of each block let \(x\bmod27\in\{1,14,19\}\).
+Double until the residue reaches 2, following a suffix of
+
+\[
+19\to11\to22\to17\to7\to14\to1\to2 \pmod{27}.
+\]
+
+Call the result \(y\). If \(y\bmod81\) is 2 or 29, take the odd predecessor
+\((2y-1)/3\), giving 1 or 19 modulo 27 respectively. If it is 56, double
+twice more, through 4 and 8 modulo 27, then take the odd predecessor
+\((8y-1)/3\), giving 14 modulo 27. This starts the next block.
+All values are units modulo 3 and avoid \(20\bmod27\).
+The next block starts at least at \((4x-1)/3>x\), so the sequence stays
+away from the trivial cycle and tends to infinity.
+
+The backward parity vector contains infinitely many ones. If it were
+eventually periodic with period \(p\) containing \(q>0\) ones, consider two
+terms a period apart in that tail. Their difference after each further
+period is multiplied by \(2^p/3^q\). Integrality through arbitrarily many
+periods forces their original difference to be zero. This contradicts
+escape. Hence the vector is irrational as a 2-adic integer, precisely
+the condition in the definition on p.~16 of Monks et al.

@@ -1,5 +1,81 @@
 # Research continuation checkpoint
 
+## 12 December 2026 · Smaller adaptive partners and sparse mandatory visits
+
+[PR #53](https://github.com/vkuncak/collatz/pull/53) merged at
+`bbed05035c6a3c9ea3f3a148054ee7205b342bf5`. The tree agrees with
+its second parent `cd50ca7fabaa5f288918d6c59ff99aeceaf5cdf2`.
+[PR #54](https://github.com/vkuncak/collatz/pull/54) uses a single branch
+`research/sparse-descent-2026-12-12` from this verified main. No other
+branch heads were imported. The lead owns the modified maps, integration
+of the counting and recurrence arguments, review, both reading editions
+and publication. Parallel contributions cover the Lean counting and
+periodic bounds, adaptive partners, inverse certificates, the two-sided
+estimate, implementation of returns and independent proof checks.
+
+| Checkpoint | Scope |
+|---|---|
+| [7f7bd4e](https://github.com/vkuncak/collatz/commit/7f7bd4e3aeb4b3070c80f7e34c0cf7d1e5de72fb) | Sparse changes to the map and periodic modifications in Lean 4.37.0-rc1. |
+| [a0d77cf](https://github.com/vkuncak/collatz/commit/a0d77cf31a7e9c129ae6536d3e59f3751932f473) | Smaller adaptive partners, bounded mergers, image estimates and two recurrent subsets. |
+| [5ae875d](https://github.com/vkuncak/collatz/commit/5ae875d43ecc6f3bc34eab13f7d33453c91ed3bf) | Part IX of the report, §§65–76. |
+| [b12f9bc](https://github.com/vkuncak/collatz/commit/b12f9bcb8f16c79f87b1c5accd45747ff9e24d79) | Report with the comparison to Yolcu, Aaronson and Heule and to Tao. |
+| [bb2fb94](https://github.com/vkuncak/collatz/commit/bb2fb943f1eef149d03fe488b2812d79d0ae7276) | Guide examples S31–S35 and D14–D16. |
+| [27c546d](https://github.com/vkuncak/collatz/commit/27c546d45036738731a2209d131194b2eab386c1) | Final report with the 63-slide lecture review and first-passage proofs in §§77–78. This is the catalogue snapshot for the guide. |
+| [47f8296](https://github.com/vkuncak/collatz/commit/47f82969d930ca93d9b9c81c21e6e0fb53aa5d5f) | Guide §§6.16–6.17 and the two time constants. The PDF uses this checkpoint for links within the guide. |
+
+### Where to resume
+
+Start with [guide §§4.19–4.23, 6.13–6.15 and 9.2](guide/README.md),
+[report Part IX](research_report/README.md) and the
+[proof notes with reproduction commands](research_directions/sparse-descent-2026-12-12/README.md).
+Keep the induction domains separate.
+
+1. **Inside the adaptive set.** For $3^d\le k<3^{d+1}$ and
+   $3^{\lceil349d/700\rceil+19}\mid 4k+3$, the index $a=(k-6)/9$
+   is a smaller adaptive partner. The [explicit conditions](research_directions/sparse-descent-2026-12-12/adaptive/README.md)
+   give $\Omega(X^{351/700})$ strict adaptive descents below $X$ in
+   exactly two steps of $F$. Try unequal clocks on the remaining
+   dyadic classes with this same partner. Preserve the test on both
+   indices. The relative estimate in this family leaves exceptions,
+   and increasing runs can be arbitrarily long.
+2. **Inside all of $20\bmod27$.** [The bounded merger](research_directions/sparse-descent-2026-12-12/inverse/README.md)
+   gives $y\le48u+26$ and improves $v_2(x)\le17$ to $v_2(x)\le4$
+   for the least nonconverging member $x$ of the whole progression.
+   With $x=16u$, retain the eleven classes of $u\bmod2187$ and
+   $u\equiv-1\bmod256$. Write $u+1=2^r w$ with $w$ odd. Test
+   later comparisons using the landing $4L(x)+1=3^{r+b}w$ with final
+   parity $b$. A fixed deadline on the original side fails even
+   with unbounded time on the incoming side.
+3. **Use the image bound to count exceptions.** For
+   $\theta=H_2(\log_3 2)$ the [image theorem](research_directions/sparse-descent-2026-12-12/IMAGES.md)
+   gives $O(H^{\theta-10^{-10}})$ distinct values of any single
+   orbit in any interval of $H$ integers. A [seed test](research_directions/sparse-descent-2026-12-12/RECURRENT.md)
+   gives logarithmic access with an initial-interval count. A
+   [different test](research_directions/sparse-descent-2026-12-12/UNIFORM.md)
+   gives a computable recurrent subset with $O(H^{\theta-10^{-12}})$
+   candidates in **every** interval of $H$ indices. No effective
+   threshold follows. Even one unresolved point matters for induction.
+
+4. **Separate height and density.** The [lecture audit and new
+   clock theorem](research_report/sections/landing_tao.tex) transfer
+   Tao's first-passage transport to the landing map. On slowly growing
+   congruence moduli the same clock survives. Full adaptive depth lies
+   outside that argument. On the special family $B_d$, almost all
+   sources reach zero or a $\mathcal J$ index below $k^\epsilon$
+   for each fixed $\epsilon>0$, with exponentially small relative
+   exceptions in $d$. Study the remaining classes. The time theorem in
+   logarithmic density uses Tao's Proposition 1.11. Its natural-density
+   extension and the positive lower density of predecessors use two
+   separate Mazur inputs. The external proofs have not been replayed here.
+
+The [formalized general theorem](lean/Collatz/Sparse.lean) and
+[modified-map results](lean/MODIFICATION.md) have separate Lean
+receipts. The latest kernel replay covers 38 modules. The new
+pointwise and asymptotic arguments above are ordinary proofs with
+finite checks where indicated. Report §67 and guide §3.12 distinguish
+the density of mandatory targets from the density of starts in
+Tao's theorem. No convergence proof for the original map is claimed.
+
 ## 12 December 2026 · Lean proof of the general sparse theorem
 
 [PR #52](https://github.com/vkuncak/collatz/pull/52) merged on main at

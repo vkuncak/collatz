@@ -15,7 +15,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'guide'
-BASELINE = 'bcde9ab0154024779db0d7970cc2959f23690932'
+BASELINE = '27c546d45036738731a2209d131194b2eab386c1'
 STAMP = '2026-12-12'
 BT = chr(96)
 
@@ -81,9 +81,11 @@ def file_kind(path):
 
 def chapter(comp):
     if comp == 'lean':
-        return '2, 4, 9'
+        return '2, 4, 6, 7, 9'
     if comp.startswith('research_directions/'):
         name = comp.split('/')[1]
+        if name.startswith(('landing-dynamics-', 'index-restrictions-', 'sparse-formalization-', 'sparse-descent-')):
+            return '3, 4, 6, 9'
         if name.startswith(('survivor-constraints-', 'affine-coalescence-')):
             return '4–6, 9'
         if any(w in name for w in ['sufficient-set', 'annulus', 'sequence-existence']):

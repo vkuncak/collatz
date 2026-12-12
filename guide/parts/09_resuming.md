@@ -6,6 +6,16 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 ## The next pointwise problem
 
+The best immediate test is a **smaller adaptive partner**, as in S34. Write $x=27k+20$, $k=9a+6$, $y=27a+20$, so $x=9y+2$. First certify both indices using the valuation condition. Retain the actual parameters where the two six-step words fail. In each remaining class ask whether another pair of times gives agreement with $y$ or with another smaller adaptive source. Increasing the number of verified examples alone will not settle this family.
+
+For the least global failure in $S$ use S35 instead. The most constrained remaining case is $x=16u$ with $u+1=2^r w$, $w$ odd. Carry the inherited ternary residue of $w$ past the exact initial odd run. At the next landing $4L(x)+1=3^{r+b}w$ where $b$ is the last parity. Keep the target $16u$ and allow both clocks to vary. The [four-halving obstruction](../research_directions/sparse-descent-2026-12-12/inverse/README.md) explains why stopping at time $4+r$ loses candidates.
+
+The [image estimate](../research_directions/sparse-descent-2026-12-12/IMAGES.md) yields a computable sieve for mergers with earlier sources in any decidable family. A small image can still contain an exceptional point. Always record what happens to each surviving class.
+
+D18 handles slowly growing moduli. To extend the argument to adaptive depth one would need a first-passage comparison on a much thinner sample or an entirely different reduction. For the family in S34, isolate the exceptional sources left by [the final corollary of §78](../research_report/sections/landing_tao.tex). A late visit to a smaller adaptive value suffices even when the original partner fails.
+
+## The previous stress progression
+
 For $v_3(x-20)=17$ with actual prefix $(111100)^h0000011$, $h\ge15$, keep the exact coordinates of S19. S26 rules out every deadline depending on $h$ alone. S27 supplies $p=(9x-103)/16$, and S28 handles $1^n00$ after the exit. The next test is $1^n01$ for the **actual** remaining parameter $k$.
 
 1. Recover $k$ from $x$ and keep its inherited constraints. Preserve the original target $x$, both clocks and the precise odd run length.
@@ -80,11 +90,13 @@ To inspect only the deterministic catalogues without writing them:
     python3 guide/catalogue.py --check
     python3 guide/bibliography.py --check
 
-For the executable cycle map of Theorem S30, use the [pinned Lean project](../lean/README.md). The following commands build the library, run examples, print the axiom audit and replay the six project modules.
+For the executable cycle map of Theorem S30, use the [pinned Lean project](../lean/README.md). The following commands build the library, run examples, print the axiom audit and replay the 38 project modules.
 
     cd lean
-    lake build
+    lake build Collatz Collatz.Sparse Collatz.BinaryCount Collatz.PeriodicBounds
     lake env lean Check.lean
+    lake env lean CheckSparse.lean
+    lake env lean CheckModification.lean
     lake env leanchecker -v Collatz
     cd ..
 

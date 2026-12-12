@@ -1,6 +1,31 @@
 # Consolidated branch map
 
-## Active checkpoint · 12 December 2026 · #53
+## Active checkpoint · 12 December 2026 · #54
+
+[PR #53](https://github.com/vkuncak/collatz/pull/53) merged at
+`bbed05035c6a3c9ea3f3a148054ee7205b342bf5`. The tree agrees with
+its second parent `cd50ca7fabaa5f288918d6c59ff99aeceaf5cdf2`.
+[PR #54](https://github.com/vkuncak/collatz/pull/54) uses a single branch
+`research/sparse-descent-2026-12-12` from this verified main. No other
+branch heads were imported. The lead owns the modified maps, integration
+of the counting and recurrence arguments, review, both reading editions
+and publication. Parallel contributions cover the Lean counting and
+periodic bounds, adaptive partners, inverse certificates, the two-sided
+estimate, implementation of returns and independent proof checks.
+
+| Checkpoint | Scope |
+|---|---|
+| [7f7bd4e](https://github.com/vkuncak/collatz/commit/7f7bd4e3aeb4b3070c80f7e34c0cf7d1e5de72fb) | Sparse changes to the map and periodic modifications in Lean 4.37.0-rc1. |
+| [a0d77cf](https://github.com/vkuncak/collatz/commit/a0d77cf31a7e9c129ae6536d3e59f3751932f473) | Smaller adaptive partners, bounded mergers, image estimates and two recurrent subsets. |
+| [5ae875d](https://github.com/vkuncak/collatz/commit/5ae875d43ecc6f3bc34eab13f7d33453c91ed3bf) | Part IX of the report, §§65–76. |
+| [b12f9bc](https://github.com/vkuncak/collatz/commit/b12f9bcb8f16c79f87b1c5accd45747ff9e24d79) | Report with the comparison to Yolcu, Aaronson and Heule and to Tao. |
+| [bb2fb94](https://github.com/vkuncak/collatz/commit/bb2fb943f1eef149d03fe488b2812d79d0ae7276) | Guide examples S31–S35 and D14–D16. |
+| [27c546d](https://github.com/vkuncak/collatz/commit/27c546d45036738731a2209d131194b2eab386c1) | Final report with the 63-slide lecture review and first-passage proofs in §§77–78. This is the catalogue snapshot for the guide. |
+| [47f8296](https://github.com/vkuncak/collatz/commit/47f82969d930ca93d9b9c81c21e6e0fb53aa5d5f) | Guide §§6.16–6.17 and the two time constants. The PDF uses this checkpoint for links within the guide. |
+
+[Proofs and checks](sparse-descent-2026-12-12/README.md) · [Lean](../lean/MODIFICATION.md) · [Reading editions](../guide/PUBLICATION.md) · [Handoff](../CONTINUATION.md) · [All checkpoints](https://github.com/vkuncak/collatz/pull/54/commits)
+
+## Archive · 12 December 2026 · #53
 
 [PR #52](https://github.com/vkuncak/collatz/pull/52) merged on main at
 `ac2ed3fd5fa5bf434d74f228dfb1001e85d3944c`. Its tree agrees with

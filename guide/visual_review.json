@@ -1,61 +1,31 @@
 {
   "date": "2026-12-12",
-  "method": "Rendered sample pages with PyMuPDF and inspected contact sheets. Inspected the cycle tutorial at reading size. Page indices are one-based PDF pages, including the title page.",
-  "initial_build_pages": [
-    1,
-    3,
-    4,
-    40,
-    41,
-    42,
-    43,
-    44,
-    68,
-    69,
-    70,
-    81,
-    82,
-    83,
-    84,
-    102,
-    106,
-    110,
-    133,
-    134
+  "method": "Poppler page renders, inspected visually. Numbers count PDF pages from the title page.",
+  "reviewed_pages": [
+    20,
+    21,
+    45,
+    46,
+    47,
+    48,
+    89,
+    90,
+    91,
+    92,
+    93,
+    111
   ],
-  "revised_layout_pages": [
-    43,
-    64,
-    68,
-    69,
-    82,
-    83,
-    84,
-    85,
-    103,
-    107,
-    134,
-    135
+  "focus": [
+    "Literature comparison and reading order",
+    "Index examples, nested residues, Lean evaluation and first returns",
+    "Modified maps, two-sided counts and return tests",
+    "Next pointwise problem",
+    "Lecture comparison and the two first-passage clocks"
   ],
-  "focus": "Title, section map, S24\u2013S30, E24\u2013E29, D10\u2013D13, Lean examples, resumption and catalogues.",
-  "changes": "Corrected a misencoded arrow in a code span and an author-name dash in a link. Kept the transfer table together and gave the descent result room on a new page.",
-  "scope": "Sampled visual review. Full-file PDF text and compiler checks are separate.",
-  "final_section_link_recheck": [
-    40,
-    41,
-    43,
-    68,
-    69,
-    70,
-    84,
-    85
+  "adjustments": [
+    "Transposed the residue table to keep all six depths together.",
+    "Kept the Lean example and its output together on page 47.",
+    "Separated the density comparison from the calculation of the time constants."
   ],
-  "annotation_checks": {
-    "report_blob_or_tree_links": 816,
-    "guide_blob_or_tree_links": 582,
-    "broken_repo_paths": 0,
-    "navigation_markdown_files": 9,
-    "navigation_relative_links": 174,
-    "scope": "Compared repository PDF annotations against pinned Git trees and the recorded main tree. Checked file paths, not external sites or anchors."
-  }
+  "limits": "Sample visual review. Automated text, link and page boundary checks cover the whole PDF."
 }

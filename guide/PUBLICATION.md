@@ -1,5 +1,28 @@
 # Publication record
 
+## Sparse visits and smaller sources · PR #54
+
+[PR #54](https://github.com/vkuncak/collatz/pull/54) starts from
+[the verified merge of #53](https://github.com/vkuncak/collatz/commit/bbed05035c6a3c9ea3f3a148054ee7205b342bf5)
+on `research/sparse-descent-2026-12-12` with no imported branch heads.
+The [branch registry](../research_directions/BRANCHES.md) records ownership.
+The new sections incorporate the landing map, the nested theorem and
+literature from #51–53 alongside the work on descent and counting in #54.
+
+| Snapshot | What it fixes |
+|---|---|
+| [7f7bd4e](https://github.com/vkuncak/collatz/commit/7f7bd4e3aeb4b3070c80f7e34c0cf7d1e5de72fb) | Kernel replay for the Lean project including the two modifications. |
+| [a0d77cf](https://github.com/vkuncak/collatz/commit/a0d77cf31a7e9c129ae6536d3e59f3751932f473) | Mathematical sources for the report, including the new finite checks. |
+| [b12f9bc](https://github.com/vkuncak/collatz/commit/b12f9bcb8f16c79f87b1c5accd45747ff9e24d79) | Initial reading edition with the comparison of two notions of density. |
+| [bb2fb94](https://github.com/vkuncak/collatz/commit/bb2fb943f1eef149d03fe488b2812d79d0ae7276) | Guide examples S31–S35 and D14–D16. |
+| [27c546d](https://github.com/vkuncak/collatz/commit/27c546d45036738731a2209d131194b2eab386c1) | Final report with the 63-slide lecture review and first-passage proofs in §§77–78. This is the catalogue snapshot for the guide. |
+| [47f8296](https://github.com/vkuncak/collatz/commit/47f82969d930ca93d9b9c81c21e6e0fb53aa5d5f) | Guide §§6.16–6.17 and the two time constants. The PDF uses this checkpoint for links within the guide. |
+
+The guide uses live links for shared navigation. The [verification record](VERIFICATION.md)
+separates what was checked in Lean from the new mathematical arguments.
+
+## Earlier 12 December editions · PRs #49 and #50
+
 The 12 December edition follows the merge of [#47](https://github.com/vkuncak/collatz/pull/47) and [#48](https://github.com/vkuncak/collatz/pull/48). The [follow-up PR #49](https://github.com/vkuncak/collatz/pull/49) on branch `docs/december-results-2026-12-12` starts from [main at 552f66ba8f9b](https://github.com/vkuncak/collatz/commit/552f66ba8f9be0a5febe29b5930c9dec6b2fed17). Its tree was verified against the merged research head. No other branch heads were imported.
 
 | Checkpoint | Scope |

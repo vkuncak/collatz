@@ -1,10 +1,20 @@
 # Collatz reduction certificates and rational coverage
 
-[Read the 535-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+[Read the 577-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
 
-The **12 December 2026** edition adds Part VIII, pages 367–416. It brings the results since the [8 December edition](https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_report/collatz_ordinal_report.pdf) into the report. The [previous reading notes](history/README-2026-12-08-residual.md), [source manifest](history/source_manifest-2026-12-08-residual.json) and [verification record](history/report_validation-2026-12-08-residual.json) preserve that edition's scope.
+**Part IX, pages 418–457**, follows the [previous 535-page edition](https://github.com/vkuncak/collatz/tree/bbed05035c6a3c9ea3f3a148054ee7205b342bf5/research_report). Its main formal result reduces convergence to a computable set of density zero. The later two-sided estimates give a strict power saving in ordinary mathematics. The conjecture remains open.
 
-**Collatz remains open.** The relative long-ascent descent question has an affirmative answer. A statistical estimate cannot discard one possible least counterexample. On the two specified stress progressions even the time of a smaller-member merger cannot be bounded in terms of the number of initial expanding blocks alone.
+## Reading Part IX
+
+| Pages | Question | Main argument |
+|---|---|---|
+| 419–425 | What does the new map remember? | [§65](sections/landing_index.tex) defines the index map. [§66](sections/landing_sparse.tex) proves the nested theorem, a common cycle witness and a terminating adaptive return. |
+| 425–432 | How does this relate to prior work? | [§67](sections/landing_prior.tex) distinguishes mergers, visits and backward paths. [§68](sections/landing_modify.tex) answers the two modification questions. [§69](sections/landing_ballot.tex) sharpens the counting estimate. |
+| 433–440 | Which actual starts descend? | [§70](sections/landing_partners.tex) gives smaller adaptive partners. [§71](sections/landing_unit.tex) proves the sharp bounded comparison and a four-halving obstruction for induction in the entire progression. |
+| 441–446 | How many distinct endpoints survive? | [§72](sections/landing_energy.tex) combines binary and ternary constraints using additive energy. [§73](sections/landing_images.tex) proves a uniform estimate for images and single trajectories. |
+| 447–451 | Can one force visits below the entropy exponent? | [§74](sections/landing_seed.tex) gives a second return map. [§75](sections/landing_past.tex) counts histories. [§76](sections/landing_uniform.tex) gives a recurrent set with uniform sparsity on translated intervals. |
+| 452–453 | How do the density estimates in [Tao’s talk](https://terrytao.wordpress.com/wp-content/uploads/2020/02/collatz.pdf) compare? | [§77](sections/landing_tao.tex) separates predecessor counts, heights and distinct values. It also transfers fixed targets to indices. |
+| 454–457 | How long until a very small landing? | [§78](sections/landing_tao.tex) transfers first-passage laws to the index map and derives a sharp time in logarithmic density. The natural-density extension uses a separate external result. |
 
 ## Reading Part VIII
 
@@ -12,14 +22,14 @@ The result codes below follow the research notes. R0–R7 in this part are local
 
 | Pages | Question | Main argument |
 |---|---|---|
-| 368–378 | What does the induction require? | [§51](sections/december_strategy.tex) gives the exact fixed-pair domains, recursive inverse families, failure at valuation 17, six forward returns and the conditions on a complete resolver. |
-| 379–381 | What must a least counterexample satisfy? | [§52](sections/december_least.tex) bounds the cumulative correction by $5/4$ above an explicit height and derives the shortest representation test at each eligible prefix. It also gives a separate count on full binary refinements. |
-| 382–392 | How long could a merger take? | [§53](sections/december_early.tex) bounds the odd-count excess. [§54](sections/december_late.tex) controls arbitrarily long incoming paths. [§55](sections/december_density.tex) and [§56](sections/december_delay.tex) bound the relative density of early success, including any further prescribed run of odd steps. |
-| 393–401 | How can two ascents be compared? | [§57](sections/december_align.tex) gives the explicit finite families. [§58](sections/december_coalescence.tex) proves the affine coalescence theorem. [§59](sections/december_applications.tex) transfers it to actual Mersenne parameters and a separate comparison inside $S$. |
-| 402–404 | Can one choose the smaller member before seeing the tail? | [§60](sections/december_bridge.tex) gives $(9x-103)/16$, the two continuations after the exact odd run and the equivalence of unrestricted $k,9k+2$ intersection with Collatz. |
-| 405–408 | What happens beyond the free digits? | [§61](sections/december_descent.tex) proves the relative test in guide equation (6.11), first descent concentration and the progression theorem. The asymptotic threshold is ineffective. |
-| 409–414 | What can be proved at individual exceptions? | [§62](sections/december_individual.tex) restricts repeated factors and unequal clocks. [§63](sections/december_allgaps.tex) constructs actual parameter classes delaying every smaller Mersenne comparison simultaneously. |
-| 415–416 | How does one compute the next visit to 20 modulo 27? | [§64](sections/december_return.tex) proves termination of the search and exact preservation of cycles. See the [Lean project](../lean/README.md) for the executable map and its formal proofs. |
+| 369–379 | What does the induction require? | [§51](sections/december_strategy.tex) gives the exact fixed-pair domains, recursive inverse families, failure at valuation 17, six forward returns and the conditions on a complete resolver. |
+| 380–382 | What must a least counterexample satisfy? | [§52](sections/december_least.tex) bounds the cumulative correction by $5/4$ above an explicit height and derives the shortest representation test at each eligible prefix. It also gives a separate count on full binary refinements. |
+| 383–393 | How long could a merger take? | [§53](sections/december_early.tex) bounds the odd-count excess. [§54](sections/december_late.tex) controls arbitrarily long incoming paths. [§55](sections/december_density.tex) and [§56](sections/december_delay.tex) bound the relative density of early success, including any further prescribed run of odd steps. |
+| 394–402 | How can two ascents be compared? | [§57](sections/december_align.tex) gives the explicit finite families. [§58](sections/december_coalescence.tex) proves the affine coalescence theorem. [§59](sections/december_applications.tex) transfers it to actual Mersenne parameters and a separate comparison inside $S$. |
+| 403–405 | Can one choose the smaller member before seeing the tail? | [§60](sections/december_bridge.tex) gives $(9x-103)/16$, the two continuations after the exact odd run and the equivalence of unrestricted $k,9k+2$ intersection with Collatz. |
+| 406–409 | What happens beyond the free digits? | [§61](sections/december_descent.tex) proves the relative test in guide equation (6.11), first descent concentration and the progression theorem. The asymptotic threshold is ineffective. |
+| 410–415 | What can be proved at individual exceptions? | [§62](sections/december_individual.tex) restricts repeated factors and unequal clocks. [§63](sections/december_allgaps.tex) constructs actual parameter classes delaying every smaller Mersenne comparison simultaneously. |
+| 416–417 | How does one compute the next visit to 20 modulo 27? | [§64](sections/december_return.tex) proves termination of the search and exact preservation of cycles. See the [Lean project](../lean/README.md) for the executable map and its formal proofs. |
 
 The development in Parts I–VII and the appendices retains the earlier hypotheses, conditional results and historical questions. The introduction and §51 point to the later answers. All 444 earlier statement environments and 423 proof environments are preserved verbatim.
 
@@ -33,8 +43,6 @@ python3 tools/check_historical.py
 bash research_report/build.sh
 ```
 
-The [source manifest](source_manifest.json) pins 1,185 files at [the Lean checkpoint](https://github.com/vkuncak/collatz/tree/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150), including all five research checkpoints merged in #48. The [build and validation record](report_validation.json) includes the page map, hashes, scope of review and comparison with the earlier report. See the [survivor checks](../research_directions/survivor-constraints-2026-12-12/CHECKS.md) and [affine comparison checks](../research_directions/affine-coalescence-2026-12-12/CHECKS.md) for the exact commands and the distinction between finite proof inputs and diagnostic examples.
+The [source manifest](source_manifest.json) pins 1,269 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/a0d77cf31a7e9c129ae6536d3e59f3751932f473). The [build record](report_validation.json) covers all 184 TeX inputs, including all 484 statement and 463 proof environments of the preceding edition verbatim. The present totals are 505 and 481 respectively.
 
-The report describes ordinary proofs and computer-assisted arguments. The integrity checks verify files and stored receipts. They do not replay Lean, repeat the published external convergence bound or certify the new proofs.
-
-The new [Lean 4.37.0-rc1 project](../lean/README.md) is separate from the 11 historical receipts. All six modules passed kernel replay. [Verification output](../lean/verification.txt) records the checks for the material in §64.
+The [sparse verification](../lean/sparse_verification.txt) and [modification verification](../lean/modification_verification.txt) are separate Lean 4.37.0-rc1 runs. The latest kernel replay covers 38 modules. The [new proof notes and commands](../research_directions/sparse-descent-2026-12-12/README.md) identify the finite certificates and the ordinary mathematical arguments. Historical integrity checks do not rerun the historical Lean projects or any external verification of convergence.

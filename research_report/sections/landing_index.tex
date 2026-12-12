@@ -1,0 +1,87 @@
+\clearpage
+\section{Landings on natural indices}
+\label{land:index}
+This part studies the original shortcut dynamics in a smaller set of
+coordinates. The letters $T$ and $o_t$ refer to shortcut steps and
+their odd inputs. The clock of $F$ counts whole returns, which can
+take different numbers of shortcut steps. Keep the two clocks separate
+in any comparison.
+
+\begin{definition}[Landing index]
+Let $P(k)=27k+20$ and let $L$ be the first positive-time landing
+in $S\cup\{1\}$ from Section~\ref{dec:return}. Set
+\[
+ F(k)=\left\lfloor L(P(k))/27\right\rfloor .
+\]
+This is a total function on the natural numbers including zero.
+\end{definition}
+A landing at 20 and a landing at 1 both give zero. Their next indices
+agree. The exact function \texttt{indexStep?} distinguishes them.
+For example $7\to8\to3\to0$ represents $209\to236\to101\to20$.
+The next landing from 20 is one.
+\source{lean/Collatz/Index.lean}
+\source{research_directions/landing-dynamics-2026-12-12/README.md}
+
+\begin{proposition}[Exact sampling and lifting]
+Convergence of every index to zero is equivalent to Collatz.
+Positive index cycles are the sampled nontrivial shortcut cycles.
+For a branch returning to $S$ with word of length $g$ and $o$
+odd inputs there are $0\le a<2^g$ and $b\ge0$ with
+\[
+ F(2^g m+a)=3^o m+b\quad(m\ge0).
+\]
+\end{proposition}
+\begin{proof}
+Every positive start reaches one or $S$. Applying the first-return
+specification successively samples all visits to $S$ until one.
+Positive loops lift by concatenating the intervening words.
+The zero identification cannot create a positive loop because zero
+is absorbing. For the branch identity, a displacement $27\cdot2^g$
+at the start becomes $27\cdot2^{g-i}3^{o_i}$ at step $i$.
+Thus every tested parity and residue before the landing agrees,
+including on the least representative of the progression. Earlier
+arrival at one is impossible since a trajectory through one can
+never subsequently hit $S$. Dividing the final displacement by 27
+gives the formula.
+\end{proof}
+
+\subsection{Six classes as a new section}
+Write $R$ for the residues $182,263,425,506,668,722$ modulo 729.
+These are precisely the points $P(k)$ with
+$k\bmod27\in\{6,9,15,18,24,26\}$.
+\source{research_directions/index-restrictions-2026-12-12/GRAPH.md}
+\source{lean/Collatz/Six.lean}
+\source{lean/Collatz/Sparse/Time.lean}
+
+\begin{lemma}[Access to the section]
+From every positive integer $x$ one reaches one or $R$ in at most
+$192(\lfloor\log_2 x\rfloor+1)$ shortcut steps, allowing time zero.
+Every trajectory avoiding one visits $R$ infinitely often.
+\end{lemma}
+\begin{proof}
+We describe the certificate and specify the formal check for the
+numerical bound. On ordinary residues use integer weights on the 729
+vertices. With weights initially 4, raise the input weight as needed
+until $w(x)x>w(Tx)T(x)$ for every $x\ge2$ outside $R$ and residues
+728 and 364. It suffices to check $2\le x\le1459$ since adding
+1458 fixes the branch and both residues and cannot increase $T(x)/x$.
+The first certificate has $4\le w\le516$. An odd step at 728 stays
+there and decreases $v_2(x+1)$ by one. An even step enters 364, and
+either branch there goes to 182. This proves termination.
+For the displayed constant, the second table starts at 512. In 27
+passes in increasing input order over the same representatives use
+\[
+ w(x)\gets\max\{w(x),\lceil165 w(Tx)T(x)/(164x)\rceil\}.
+\]
+The weights are indexed by residues, with the same exceptions.
+The formal proof checks every edge inequality and the weight bounds,
+uses $(164/165)^{115}<1/2$ for ordinary blocks, and includes the final
+valuation countdown. The precise arithmetic is in
+\texttt{six\_soon}. Apply termination again after taking one step
+to get infinitely many visits.
+\end{proof}
+
+Passing to the first later visit or zero now gives a computable
+return on the six classes. The same construction will apply to a
+much thinner set. Its termination for a single call will give no
+upper bound on the period of a return cycle.

@@ -1,12 +1,12 @@
 {
   "date": "2026-12-12",
   "environment_counts": {
-    "corollary": 69,
-    "definition": 12,
-    "example": 6,
-    "lemma": 83,
-    "proposition": 129,
-    "theorem": 185
+    "corollary": 72,
+    "definition": 13,
+    "example": 7,
+    "lemma": 85,
+    "proposition": 132,
+    "theorem": 196
   },
   "input_edges": [
     {
@@ -542,6 +542,58 @@
       "parent": "research_report/main.tex"
     },
     {
+      "child": "research_report/sections/landing_index.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_sparse.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_prior.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_modify.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_ballot.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_partners.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_unit.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_energy.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_images.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_seed.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_past.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_uniform.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/landing_tao.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
       "child": "research_report/sections/families_parsers.tex",
       "parent": "research_report/main.tex"
     },
@@ -825,6 +877,19 @@
     "research_report/sections/december_individual.tex",
     "research_report/sections/december_allgaps.tex",
     "research_report/sections/december_return.tex",
+    "research_report/sections/landing_index.tex",
+    "research_report/sections/landing_sparse.tex",
+    "research_report/sections/landing_prior.tex",
+    "research_report/sections/landing_modify.tex",
+    "research_report/sections/landing_ballot.tex",
+    "research_report/sections/landing_partners.tex",
+    "research_report/sections/landing_unit.tex",
+    "research_report/sections/landing_energy.tex",
+    "research_report/sections/landing_images.tex",
+    "research_report/sections/landing_seed.tex",
+    "research_report/sections/landing_past.tex",
+    "research_report/sections/landing_uniform.tex",
+    "research_report/sections/landing_tao.tex",
     "research_report/sections/families_parsers.tex",
     "research_report/sections/density.tex",
     "research_report/sections/inverse_density.tex",
@@ -863,7 +928,7 @@
     "research_report/sections/residual_slack_appendix.tex",
     "research_report/sections/separated_block_moduli.tex"
   ],
-  "proof_count": 463,
+  "proof_count": 481,
   "proofs": [
     {
       "environment": "proof",
@@ -5125,6 +5190,204 @@
     },
     {
       "environment": "proof",
+      "id": "research_report/sections/landing_index.tex#proof-34",
+      "labels": [],
+      "line": 34,
+      "source": "research_report/sections/landing_index.tex",
+      "source_sha256": "51d425bc87babf4c8fc1048ecfd4bf13a5bc2d09320c1869844a466713cafffa",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nEvery positive start reaches one or $S$. Applying the first-return\nspecification successively samples all visits to $S$ until one.\nPositive loops lift by concatenating the intervening words.\nThe zero identification cannot create a positive loop because zero\nis absorbing. For the branch identity, a displacement $27\\cdot2^g$\nat the start becomes $27\\cdot2^{g-i}3^{o_i}$ at step $i$.\nThus every tested parity and residue before the landing agrees,\nincluding on the least representative of the progression. Earlier\narrival at one is impossible since a trajectory through one can\nnever subsequently hit $S$. Dividing the final displacement by 27\ngives the formula.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_index.tex#proof-61",
+      "labels": [],
+      "line": 61,
+      "source": "research_report/sections/landing_index.tex",
+      "source_sha256": "51d425bc87babf4c8fc1048ecfd4bf13a5bc2d09320c1869844a466713cafffa",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nWe describe the certificate and specify the formal check for the\nnumerical bound. On ordinary residues use integer weights on the 729\nvertices. With weights initially 4, raise the input weight as needed\nuntil $w(x)x>w(Tx)T(x)$ for every $x\\ge2$ outside $R$ and residues\n728 and 364. It suffices to check $2\\le x\\le1459$ since adding\n1458 fixes the branch and both residues and cannot increase $T(x)/x$.\nThe first certificate has $4\\le w\\le516$. An odd step at 728 stays\nthere and decreases $v_2(x+1)$ by one. An even step enters 364, and\neither branch there goes to 182. This proves termination.\nFor the displayed constant, the second table starts at 512. In 27\npasses in increasing input order over the same representatives use\n\\[\n w(x)\\gets\\max\\{w(x),\\lceil165 w(Tx)T(x)/(164x)\\rceil\\}.\n\\]\nThe weights are indexed by residues, with the same exceptions.\nThe formal proof checks every edge inequality and the weight bounds,\nuses $(164/165)^{115}<1/2$ for ordinary blocks, and includes the final\nvaluation countdown. The precise arithmetic is in\n\\texttt{six\\_soon}. Apply termination again after taking one step\nto get infinitely many visits.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_sparse.tex#proof-24",
+      "labels": [],
+      "line": 24,
+      "source": "research_report/sections/landing_sparse.tex",
+      "source_sha256": "d6eba5032c74d264e30cd33e11773ee855bc12b7d3757c4456419a81aa01e28f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nWe give the argument in stages. The constants above and the waiting\nbound below are checked in the cited Lean files. All residue tests\nin this part are on the index unless shortcut coordinates are indicated.\n\\subsection{Finding distinguished visits}\n\nWrite \\(R=\\{182,263,425,506,668,722\\}\\bmod729\\) in shortcut coordinates.\nThe \\href{\\repobase research_directions/index-restrictions-2026-12-12/GRAPH.md}{six-class theorem} supplies infinitely many visits to\n\\(R\\) whenever the positive trajectory avoids 1. Start the clock at its\nfirst such visit. All subsequent values are units modulo 3.\n\nGive a shortcut step with parity \\(b\\) the integer score \\(317b-200\\).\nWrite \\(s(t)=317o_t-200t\\) for the running sum, where \\(o_t\\) counts the\nodd inputs before time \\(t\\). This score strictly overestimates\n200 times the logarithmic gain in base two on odd inputs of a\nnonconverging orbit. Indeed for \\(n>16384\\),\n\n\\[\n (3+1/n)^{200} < 2^{317}.\n\\]\n\nThe checker verifies this inequality at 16384 with integer powers.\nIt verifies descent for every start from 2 through 16384 in at most\n105 shortcut steps. Strong induction gives convergence there. Thus on\nan orbit avoiding 1, for a fixed \\(\\delta=317-200\\log_2(3+1/16384)>0\\),\n\n\\[\n s(t)-s(i)\\ge 200\\log_2(x_t/x_i)+\\delta(o_t-o_i),\n \\qquad 0\\le i\\le t. \\tag{1}\n\\]\n\nThere are infinitely many odd inputs, since an infinite tail of\nhalvings is impossible. Consequently \\(s(t)\\to+\\infty\\) even for a\nhypothetical positive cycle. Select the visits to \\(R\\) at which \\(s\\)\nis at least as large as at all earlier \\(R\\) visits. There are\ninfinitely many of them. We call these score records.\n\n\\subsection{Controlling the part between two visits}\n\nThe following small integer table is defined and checked in\n\\texttt{potential()} in \\href{\\repobase research_directions/index-restrictions-2026-12-12/sparse.py}{sparse.py}. Start with value \\(p=0\\)\non \\(R\\), leave other residues unset, and propagate maxima along\n\\(u\\to v=365(3^b u+b)\\bmod729\\). Do not update entries of \\(R\\) or\npropagate out of 728 or 364. After stabilization, every unit except\n364 is assigned. Verify for every edge with \\(u\\ne728,364\\) among\nthese units and \\(v\\notin R\\) that\n\n\\[\n p(v)\\ \\ge\\ p(u)+317b-200 .\n\\]\n\nSet \\(P=p\\) except for \\(P(728)=400\\) and \\(P(364)=200\\). The maximum of\n\\(P\\) is 502. The checker tests the inequalities on \\(p\\) \\textbf{before}\nchanging these two values. It checks all 486 unit residues or their\nstated exclusions, so the relaxation need not be trusted.\n\nFor any score record at time \\(t\\) and any \\(0\\le i\\le t\\) we have\n\n\\[\n 200(t-i)-317(o_t-o_i)\\le P(x_i\\bmod729). \\tag{2}\n\\]\n\nFor an ordinary residue, start at the last \\(R\\) visit at or before\n\\(i\\). The segment to \\(i\\) cannot contain 728 or 364 because escaping\nthem leads directly to \\(R\\). The potential bounds the gain on this\nsegment, and the score at its start is at most \\(s(t)\\). For 728\nthe remaining path to \\(R\\) has some number of odd steps and then\ntwo steps, with total score at least \\(-400\\). For 364 just one step\nremains. Apply the record inequality at this next visit, which is\nno later than \\(t\\). This proves (2) in all cases.\n\n\\subsection{An algorithm using only the low ternary digits of the index}\n\nGiven \\(k\\bmod3^d\\), take the representative \\(0\\le k<3^d\\).\nStart at \\(v=27k+20\\) and reject if \\(v\\bmod729\\notin R\\). Run a\nbackward search, branching at each step as follows.\n\n\\begin{itemize}\n\\item\n  The even predecessor is \\(2v\\).\n\\item\n  For \\(v\\equiv2\\bmod3\\), also try the odd predecessor \\((2v-1)/3\\).\n\\item\n  At each node, with \\(\\ell\\) steps taken and \\(j\\) odd inversions,\n  require \\(3\\nmid v\\) and \\(200\\ell-317j\\le P(v\\bmod729)\\).\n\\item\n  Accept the index as soon as any path passes these tests with\n  \\(h=d-3\\) odd inversions. Otherwise reject.\n\\end{itemize}\n\nThe score bound gives \\(200\\ell\\le317h+502\\), so the test is finite.\nIt depends only on the initial residue. After \\(j\\) odd inversions\na change of \\(3^d\\) in \\(k\\) changes the current \\(v\\) by\n\\(2^\\ell 3^{d+3-j}\\), a multiple of 729 through \\(j=h\\). All guards,\nincluding the odd inversion, are therefore unchanged. Positivity\nholds even with the least representative because an allowed odd\ninversion has input at least 2. Truncating a successful path proves\nthe nesting assertion.\n\nA score record with at least \\(h\\) preceding odd inputs supplies the\nrequired path by (2). This proves recurrence for every fixed depth.\nFor the adaptive depth use \\(x_t\\le 2^{o_t}x_0\\). It implies\n\n\\[\n \\log_3 k_t \\le \\log_3 x_0+o_t\\log_3 2\n\\]\n\nat a visit with index \\(k_t>0\\). As \\(\\log_3 2<1\\), eventually\n\\(D(k_t)-3\\le o_t\\). Thus the \\textbf{same} records eventually pass the\nadaptive test too.\n\n\\subsection{Counting the possible endpoints}\n\nFor \\(h\\ge1\\) stop the reverse path just at its \\(h\\)th odd inversion.\nWritten forward, its first letter is odd. Its length is at most\n\\(L=\\lfloor(317h+502)/200\\rfloor\\). The number of such binary words\nis at most\n\n\\[\n \\sum_{\\ell=h}^L\\binom{\\ell-1}{h-1}=\\binom{L}{h}.\n\\]\n\nA word of length \\(\\ell\\) and odd count \\(h\\) has affine equation\n\n\\[\n 2^\\ell x_{\\rm end}=3^h x_{\\rm start}+B.\n\\]\n\nThe word determines the endpoint modulo \\(3^h\\) since \\(2^\\ell\\) is\ninvertible there. There are at most \\(3^6\\) lifts to the full endpoint\nmodulus \\(3^{d+3}=3^{h+6}\\), and hence at most as many possible\nindices per word. This is where the ternary modulus enters.\n\nFor \\(\\alpha=317/200\\), put\n\\(\\beta_\\alpha=\\alpha^\\alpha/(\\alpha-1)^{\\alpha-1}\\).\nThe binomial theorem with \\(z=1/(\\alpha-1)\\) gives\n\n\\[\n \\binom{L}{h}\\le(1+z)^L z^{-h}=O(\\beta_\\alpha^h).\n\\]\n\nThe strict inequality \\(\\beta_\\alpha<3^{0.95}\\) is the integer\ncomparison \\(317^{317}<3^{190}117^{117}200^{200}\\), included in\nthe checker. This proves the bound on \\(|A_d|\\).\n\nOn \\(3^d\\le k<3^{d+1}\\) the adaptive test takes at most\n\\(2|A_d|\\) indices for \\(d\\ge3\\). Geometric summation bounds the count\nbelow \\(X\\) by \\(O(X^{0.95})\\). In an arbitrary interval of length\n\\(X\\ge27\\), take \\(d=\\lfloor\\log_3 X\\rfloor\\). Points below \\(X\\)\nare already accounted for. Every remaining candidate reduces\ninto \\(A_d\\) by nesting, and each such residue occurs at most\nthree times in the interval. This proves the uniform statement.\n\n\\subsection{Search time and the outstanding quantifier}\n\nThere is a uniform \\(O(d+\\log(x+1))\\) shortcut time to reach 1 or a\nlevel-\\(d\\) candidate from any positive start \\(x\\). For the adaptive\ntest the bound is \\(O(\\log(x+1))\\). These count shortcut steps and\nexclude the cost of running the membership test.\n\nIndeed the first \\(R\\) visit or 1 takes \\(O(\\log(x+1))\\) steps by\n\\href{\\repobase research_directions/index-restrictions-2026-12-12/GRAPH.md}{the graph bound}. At a first visit \\(x_0\\) its logarithm\nis \\(O(\\log(x+1))\\), since a step at most doubles the value.\nWork from there, stopping the estimate if a value at most 16384\nis reached, since those starts have a uniform finite time to 1.\nUntil that happens, (1) holds. It gives\n\\(o_t\\ge(200/317)(t-\\log_2 x_0)\\) and\n\\(s(t)\\ge\\delta o_t-200\\log_2 x_0\\). Thus after a sufficiently large\nconstant times \\(d+\\log_2(x_0+1)\\), the score is at least \\(317d\\).\nWithin another \\(O(d+\\log(x+1))\\) steps there is an \\(R\\) visit or a\nsmall value, again by the graph bound. The highest score among the\nvisits up through that visit is a record with at least \\(d\\) prior\nodds. For the adaptive test replace \\(d\\) in this argument by\n\\(\\lceil3\\log_2(x_0+1)\\rceil+3\\). At this many prior odds the\ninequality in the reverse search guarantees enough history for the adaptive\ntest. A strictly positive return can be found by starting one\nshortcut step later.\n\nThe preceding proof gives \\(\\forall d\\) infinitely many suitable\nvisits. For a periodic orbit a maximum among its \\(R\\) visits works at\nall depths by extending the past periodically. For an unbounded\norbit the selected index may change with \\(d\\). A density tending\nto zero does not eliminate these orbits.\n\nThe precise factors arise by absorbing the two-step allowance:\nthe weighted word count to the power $200$ is at most\n$3^{190(d-3)+502}\\le3^{190d}$. For an initial interval ending at\n$3^d$ induction gives a factor $2187$, since the next block has at\nmost two copies of the preceding list and $2^{20}<3^{19}$. For a\ngeneral interval of length $n$ take $3^d\\le n<3^{d+1}$, split at\n$3^d$ and allow three copies in the upper part. The two bounds add\nto the factor $4374$. Smaller intervals follow by counting everything.\n\nChoose the score threshold large enough to cover both the fixed\ndepth and the actual adaptive depth at the selected record. Restart\non each tail. On a finite cycle, if each position failed at some\ndepth then all positions would fail at the largest of these depths,\ncontrary to recurrence. Finally a failing trajectory supplies an\nadaptive visit which itself fails. This proves sufficiency.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_modify.tex#proof-19",
+      "labels": [],
+      "line": 19,
+      "source": "research_report/sections/landing_modify.tex",
+      "source_sha256": "336ef3429b8c903e63b40864dbea83864cc3601b0c863ee5d0a4bbe97a96b7f6",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nVasilyev\ndefines \\(T_S\\) to send \\(x\\) to \\(\\lceil3x/2\\rceil\\) on \\(S\\) and\n\\(\\lceil x/2\\rceil\\) elsewhere. The shortcut map \\(T\\) has \\(S\\) equal to\nthe positive odd integers \\(O\\). Question 7.12 on p.~33 asks about the\ncost of changing \\(S\\).\n\n\\begin{itemize}\n\\item\n  Let \\(\\delta_k\\) be the minimum density of \\(S\\mathbin{\\triangle}O\\)\n  among \\(2^k\\)-periodic \\(S\\) giving \\textbf{uniform descent}. This means\n  every cycle of the residue graph has multiplier below one\n  (Definition 5.10, p.~24).\n  Let \\(\\delta_k^-\\) be the minimum restricted to \\(S\\subseteq O\\)\n  (p.~30, above Table 6.2). Do these densities tend to zero?\n\\item\n  Is there a single density-zero set of changes for which all orbits\n  provably reach the cycle \\((1,2)\\) or at least stay bounded?\n\\end{itemize}\n\nOnly odd inputs need to be changed. The key is\nthat a \\textbf{first} drop from \\(x\\) certifies a drop for every earlier point\non the way. The test deciding which steps to change can therefore be\nrun on the original map, even though the conclusion concerns the\nmodified map.\n\n\\subsection{Periodic changes giving uniform descent}\n\nWrite \\(o_j(x)\\) for the number of odd inputs in the first \\(j\\) steps of\n\\(T\\) and \\(M_j(x)=3^{o_j(x)}/2^j\\), with \\(M_0=1\\). For \\(k\\ge1\\) remove\nthe classes\n\n\\[\nR_k=\\{x\\ge1:M_j(x)>1 \\text{ for every } 1\\le j\\le k\\}\n\\]\n\nfrom \\(O\\). The first test forces odd parity. The first \\(k\\) parities\nare determined by \\(x\\bmod2^k\\) and all words occur once. Indeed two\nrepresentatives differing by \\(2^k\\) have the same first \\(k\\) parities,\nand differ by the odd number \\(3^{o_k}\\) after \\(k\\) steps. This proves\nthe bijection by induction starting at \\(k=0\\).\n\nThis is exactly the classical test that the \\textbf{coefficient stopping\ntime} exceeds \\(k\\). \\href{https://doi.org/10.4064/aa-30-3-241-252}{Terras (1976), Theorem 1.2, Definitions 1.5 and\n1.12, and Theorem 1.17}\ngives the parity structure, calls the surviving words active, and\nalready proves that their proportion tends to zero. The next step\nis to check what happens when their starting classes are changed.\n\nConsider any path of \\(k\\) steps in the modified residue graph. From a\nremoved class its first step has multiplier \\(1/2\\). Otherwise choose a\npositive representative \\(x\\) of the initial class. Let \\(t\\le k\\) be the\nfirst \\(j\\ge1\\) with \\(M_j(x)<1\\). Equality is impossible at positive times.\nFor every \\(0\\le i<t\\),\n\n\\[\nM_{t-i}(T^i x)=M_t(x)/M_i(x)<1.\n\\]\n\nThus no step up to this first drop is changed. To see this even with\nthe graph's multiple successors, at time \\(i\\) the residue agrees with\n\\(T^i x\\) modulo \\(2^{k-i}\\) by induction. These bits suffice for the\n\\(t-i\\) remaining parities of the original map, so every lift passes the\nsame drop test and avoids \\(R_k\\). Taking the original step loses at most\none more bit of agreement.\n\nEvery path therefore has a contracting prefix of length at most \\(k\\).\nIf a cycle had product at least one, repeat it indefinitely. Cutting\nthis path into successive contracting prefixes would force its product\nat the cut points to tend to zero, since only finitely many prefix\nproducts occur. A repeated cycle with product at least one has prefix\nproducts bounded away from zero. This proves uniform descent, in the\nsense of Vasilyev's Theorem 5.11. The argument leaves open which small\ncycles a particular periodic modification has.\n\nPut \\(\\rho=\\log_3 2\\), \\(\\theta=H_2(\\rho)\\) and \\(\\lambda=2^\\theta\\),\nwhere \\(H_2\\) denotes binary entropy. Here \\(1/2<\\rho<1\\) and \\(\\lambda<2\\).\nLet \\(W_k\\) count length-\\(k\\) words with \\(o_j-\\rho j>0\\) at every nonempty\nprefix, where \\(o_j\\) counts the ones in that prefix. These are precisely\nthe removed classes. With \\(z=\\rho/(1-\\rho)>1\\), counting just the last\ninequality gives \\(W_k\\le(1+z)^k z^{-\\rho k}=\\lambda^k\\). Hence\n\n\\[\n0\\le\\delta_k\\le\\delta_k^-\\le W_k/2^k\\le(\\lambda/2)^k\\longrightarrow0 .\n\\]\n\n\\subsection{A single computable change giving convergence}\n\nFor \\(x\\ge2\\) put \\(h(x)=\\lfloor\\log_2 x\\rfloor\\). This time use actual\nvalues and remove\n\n\\[\nR=\\{x\\ge2:T^j(x)\\ge x \\text{ for every }1\\le j\\le h(x)\\}.\n\\]\n\nAgain every removed input is odd. It now drops immediately to\n\\((x+1)/2<x\\). For any other \\(x\\ge2\\), let \\(t\\le h(x)\\) be the first\nstrict drop. For \\(0\\le i<t\\) write \\(y=T^i(x)\\). Then\n\\(T^{t-i}(y)<x\\le y\\) and \\(t-i\\le h(x)\\le h(y)\\). Thus \\(y\\notin R\\).\nThe entire first descent survives. Strong induction proves convergence\nfor \\(T_{O\\setminus R}\\), and the steps at 1 and 2 are unchanged.\n\nTo count changes, take \\(x\\in R\\) and \\(1\\le j\\le h(x)\\). All inputs\nin these steps are at least \\(x\\). Consequently\n\n\\[\n1\\le \\frac{T^j(x)}x\\le 2^{-j}(3+1/x)^{o_j},\n\\qquad\no_j-\\rho j\\ge -j\\log_3(1+1/(3x))>-(1-\\rho).\n\\]\n\nThe last estimate uses \\(j\\le x\\) and \\(1/3<\\log(3/2)\\) with natural log.\nFor the same product estimate under strict increase above the start, see\n\\href{https://arxiv.org/pdf/2310.08749v1}{Assani and Ebbighausen, Section 2, equations (3)--(4)}.\nPrepending a single 1 therefore turns any such prefix into a word\ncounted by \\(W_{j+1}\\). On \\([2^j,2^{j+1})\\) the parity bijection gives\nat most \\(W_{j+1}\\le\\lambda^{j+1}\\) changes. Summing over scales gives\n\\(O(H^\\theta)\\) changes below \\(H\\), in particular density zero.\nThe same bound is uniform in intervals of \\(H\\ge2\\) consecutive integers.\nFor the portion at or above \\(H\\) use \\(j=\\lfloor\\log_2 H\\rfloor\\).\nEach word of length \\(j\\) occurs at most twice there.\n\nFor the \\textbf{original} map, every tail avoiding 1 has a minimum, which\nnecessarily belongs to \\(R\\). Thus this binary construction also gives a\ncomputable recurrent set without imposing any ternary address.\n\n\\subsection{The ballot estimate}\n\nIn fact \\(W_n=\\Theta(\\lambda^n/n^{3/2})\\). Here is a proof for the\nirrational slope \\(\\rho\\). The generating function is the strict\npositivity case of \\href{https://doi.org/10.7146/math.scand.a-10407}{E. Sparre Andersen, \\emph{On the fluctuations of sums of\nrandom variables II}, Theorem 1, equation (3.6)}\nwith independent fair bits and increments \\(b-\\rho\\). We derive it\ndirectly to keep the counting convention explicit.\n\nLet \\(A_n\\) count words with \\(o_n-\\rho n>0\\) just at the endpoint.\nFor \\(r=\\lceil\\rho n\\rceil\\) the binomial tail starting at \\(r\\) is bounded\nabove and below by constant multiples of \\(\\binom nr\\), since successive\nratios are at most \\((1-\\rho)/\\rho<1\\). Stirling's formula gives\n\n\\[\nA_n=\\Theta\\!\\left(\\binom nr\\right)=\\Theta(\\lambda^n/\\sqrt n).\n\\]\n\nLet \\(P_+(u,v)\\) and \\(P_-(u,v)\\) count words by zeros and ones whose\nnonempty prefixes all have strictly positive, respectively strictly\nnegative, weight \\(o_j-\\rho j\\). Include the empty word in both. Split\nan arbitrary word at its unique minimum prefix weight, allowing the\nempty prefix, and reverse the first part. Irrationality excludes ties.\nThe two resulting words have negative and positive prefixes respectively,\nand reversing the construction recovers the original word. Hence\n\n\\[\nP_-P_+=\\frac1{1-u-v}.\n\\]\n\nOn taking formal logarithms, all monomials in \\(\\log P_+\\) have positive\nweight and those in \\(\\log P_-\\) have negative weight. Extracting positive\nweights from \\(\\sum_{n\\ge1}(u+v)^n/n\\) and then putting \\(u=v=z\\) gives\n\n\\[\n1+\\sum_{n\\ge1}W_nz^n=\\exp\\!\\left(\\sum_{n\\ge1}\\frac{A_n}{n}z^n\\right).\n\\]\n\nScale \\(z\\) by \\(1/\\lambda\\) and write \\(a_n=A_n/(n\\lambda^n)\\),\n\\(B=\\sum_{n\\ge1}a_n<\\infty\\). In any composition of \\(n\\) into \\(m\\)\npositive parts some part is at least \\(n/m\\). Choose its position in\nat most \\(m\\) ways. Given the remaining parts its size is determined,\nso its factor is at most \\(C(m/n)^{3/2}\\). Therefore\n\n\\[\na_n\\le W_n/\\lambda^n\n\\le Cn^{-3/2}\\sum_{m\\ge1}\\frac{m^{5/2}B^{m-1}}{m!}.\n\\]\n\nThis proves the claimed order. In the interval estimate above one may\nnow replace \\(H^\\theta\\) by \\(H^\\theta/(\\log H)^{3/2}\\), since the bounds\non consecutive dyadic scales grow geometrically for large \\(j\\).\nOn a full dyadic block of width \\(2^j\\) at least \\(W_j\\) inputs are removed,\nbecause positive prefix weights imply actual increase at every prefix.\n\n\\subsection{Matching lower bound for periodic modifications}\n\nVasilyev's disjoint-cycle observation on p.~30 also gives the correct\norder here. The ordinary graph modulo \\(2^k\\) in parity coordinates has\nedges that shift off the first bit and append either bit. Indeed the\ntwo lifts of the start modulo \\(2^{k+1}\\) give both choices for the next\nparity. Each rotation class of length-\\(k\\) words with\n\\(r=\\lceil\\rho k\\rceil\\) ones therefore gives a cycle by repeating the\nword. Even for a shorter primitive period its up fraction is\n\\(r/k>\\rho\\). These expanding cycles have pairwise disjoint vertex sets.\nChanging steps away from a cycle leaves it intact. So at least one\nvertex per rotation class must be changed, allowing changes of either\nparity. We obtain\n\n\\[\n\\frac{\\binom kr}{k\\,2^k}\\le\\delta_k\\le\\delta_k^-\n \\le\\frac{W_k}{2^k},\n\\qquad\n\\delta_k,\\ \\delta_k^-=\\Theta\\!\\left(\\frac{2^{-(1-\\theta)k}}{k^{3/2}}\\right).\n\\]\n\nThis concerns uniform descent of periodic modifications. It gives no\ncriterion for convergence of the unmodified map.\n\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_ballot.tex#proof-18",
+      "labels": [],
+      "line": 18,
+      "source": "research_report/sections/landing_ballot.tex",
+      "source_sha256": "2d32ffd05ca8d29f9024b3daaed9f11a594508dc8f5222f91b7cf88c835a72dd",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nThe second construction selects endpoints at actual maxima among\nvisits to $R$ and uses the bounded product of the additive corrections\nproved in the cited exponent study. The first construction uses the\nsame test as before. The ballot identity of \\citet{andersen1954sums}\nprovides the extra factor in the count.\n\\subsection{Counting every prefix}\n\nWrite \\(o_j\\) for the number of ones in the first \\(j\\) letters. For fixed\n\\(c\\) and \\(C\\ge0\\) the number of binary words of length \\(n\\) satisfying\n\n\\[\n c\\,o_j-j\\ge -C\\qquad(1\\le j\\le n)\n\\]\n\nis \\(O(\\lambda^n/(1+n)^{3/2})\\), where\n\\(\\lambda=2^{H_2(1/c)}\\) and \\(H_2\\) is binary entropy. Prepend a fixed\nnumber \\(b\\) of ones with \\(b(c-1)>C\\). The resulting word has strictly\npositive weight on every nonempty prefix, so the\n\\href{\\repobase research_directions/sparse-formalization-2026-12-12/VASILYEV.md}{ballot estimate} applies with\nthreshold \\(1/c\\).\n\nFor clarity, the upper estimate works also for rational \\(1/c\\).\nSplit a word at its \\textbf{last} prefix minimum, including the empty prefix.\nReverse the first part. Its prefixes have nonpositive weight, and the\nsecond part has strictly positive nonempty prefixes. This is a bijection\nwith pairs of such words. In the logarithm of the two-variable generating\nfunction the nonpositive monomials belong to the first factor and the\npositive ones to the second. Thus the same formula for the strict\npositive factor holds with ties. The binomial tail starts at\n\\(\\lfloor n/c\\rfloor+1\\) and still has order \\(\\lambda^n/\\sqrt n\\) by\nStirling and the geometric ratio bound since \\(1/c>1/2\\).\n\nSumming the prefix estimate over lengths up to \\(L\\) gives\n\\(O(\\lambda^L/(1+L)^{3/2})\\). The lengths above \\(L/2\\) form a geometric\nsum after bounding the denominator below. The shorter lengths cost\n\\(O(\\lambda^{L/2})\\). For \\(L=cd+O(1)\\) use \\(\\lambda^c=B(c)\\).\n\n\\subsection{The existing practical test}\n\nThe search accepts only when \\textbf{each} node on a successful path\nsatisfies \\(200j-317o_j\\le P(v\\bmod729)\\le502\\). Read the successive\ninverse steps as a word. Thus the preceding estimate holds with\n\\(c=317/200\\) and \\(C=502/200\\). We can prepend five ones.\nThe length is at most \\(\\lfloor c(d-3)+C\\rfloor\\). Once the \\(d-3\\) odd\ninversions have been made, the word determines the shortcut endpoint\nmodulo \\(3^{d-3}\\). At most \\(3^6\\) lifts give that endpoint modulo\n\\(3^{d+3}\\), each giving at most one index residue modulo \\(3^d\\).\nThis proves the practical test's fixed-depth bound with the exact same test.\n\n\\subsection{A refinement at the limiting exponent}\n\nUse Sections 2--4 of \\href{\\repobase research_directions/index-restrictions-2026-12-12/EXPONENT.md}{the graph exponent proof}.\nWith \\(h=d+3\\), form two lists and intersect each level with the\nlifts of every earlier level. The first lists \\(R\\) endpoints modulo\n\\(3^h\\) of words beginning with 1, containing \\(h\\) ones and satisfying\n\\(2^g\\le 2^{109}3^h\\) at length \\(g\\).\nThe second lists positive integer fixed points in \\(R\\), reduced modulo\n\\(3^h\\), for length-\\(g\\) words with \\(1\\le o\\le h\\) ones and\n\\(2^g\\le 2^{100}3^o\\). Each fixed point is determined by the affine\nformula. Read the addresses as indices after subtracting 20 and\ndividing by 27. Add to \\textbf{both} lists\nthe finite integer test\n\n\\[\n 2^j\\le 2^{109}3^{o_j}\n \\quad\\text{for every suffix of length }j,\n\\]\n\nwhere \\(o_j\\) now counts ones in that suffix. In the fixed-point list\norient the word so that the selected endpoint is the end of the period.\nHere is why these extra tests preserve the required visits.\n\n\\begin{itemize}\n\\item\n  For a mixed expanding closed walk, choose the record among the six\n  classes as in Section 2 of the cited exponent study. Every suffix ending there has logarithmic\n  multiplier at least \\(-9\\) in base two.\n\\item\n  For an escaping positive trajectory choose an actual maximum so far\n  among the six classes. For the selected history ending at \\(y\\),\n  every suffix starts at \\(u\\le 2^9y\\). The inputs are distinct.\n  The multiplicative correction is below \\(2^{100}\\) by Section 3 of the cited exponent study, so\n  \\(2^j=3^{o_j}(u/y)\\prod_{n\\text{ odd}}(1+1/(3n))\\le 2^{109}3^{o_j}\\)\n  for \\textbf{each} suffix.\n\\item\n  On a positive nontrivial cycle take a maximum among its visits to\n  the six classes. If its least period has more than \\(h\\) odd inputs,\n  take the suffix beginning at the \\(h\\)th latest odd input. Otherwise\n  take exactly one least period ending at that maximum in the second\n  list. In either case every suffix uses distinct inputs and the same\n  argument applies. The period itself satisfies the original second\n  list bound since \\(u=y\\).\n\\end{itemize}\n\nConsequently the selected visit still passes the required lower levels.\nThe history needed on an escaping orbit is eventually available even\nat the adaptive depth by Section 4 of the cited exponent study. Reverse the words in the two lists.\nThe new suffix guard gives the prefix estimate with \\(c=\\log_2 3\\) and\n\\(C=109\\) (187 initial ones suffice). Both lists have length of word\nat most \\(ch+109\\). Every first-list word fixes an endpoint modulo \\(3^h\\),\nand every oriented second-list word fixes at most one rational point.\nCounting all words up to this length proves the refinement's\nfixed-depth bound. This improves the previous cover's upper estimate\nby a factor of \\(d\\).\n\n\\subsection{Passing to any interval}\n\nFor \\(H\\ge27\\) take \\(d=\\lfloor\\log_3 H\\rfloor\\). Above or at \\(3^d\\),\nall adaptive points project into level \\(d\\). Each residue occurs at most\nthree times in \\(H\\) consecutive integers. Below \\(3^d\\), each block\n\\([3^j,3^{j+1})\\) with \\(j\\ge3\\) costs at most twice the level-\\(j\\) count.\nInclude the bounded initial segment and sum as before, since \\(B(c)>1\\).\nReplacing \\(d\\) by \\(\\lfloor\\log_3 H\\rfloor\\) proves both uniform bounds\nafter adjusting constants for \\(1\\le H<27\\).\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_partners.tex#proof-47",
+      "labels": [],
+      "line": 47,
+      "source": "research_report/sections/landing_partners.tex",
+      "source_sha256": "0f1ee4637156cce53b49d6b344030898ea8230722420b1c3c3e26594cfa1fc53",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\n\\emph{Extending an adaptive history.}\n\nPut \\(R=\\{182,263,425,506,668,722\\}\\bmod729\\). At a shortcut endpoint\nin \\(R\\) with index \\(k\\), the adaptive test at \\(D(k)=\\max(3,\\lfloor\n\\log_3 k\\rfloor)\\) needs \\(D(k)-3\\) odd inversions. Each reversed prefix\nof length \\(t\\) with \\(o\\) odd inversions must stay among units modulo 3\nand have debt \\(200t-317o\\) at most the residue potential \\(P\\) of its\ncurrent node. The \\href{\\repobase research_directions/index-restrictions-2026-12-12/SPARSE.md}{original test}\ncan equally use the actual endpoint or its low-digit representative.\n\n\\textbf{Extension lemma.} Start at an adaptive index \\(k\\). Any subsequent\n\\(R\\) visit with index \\(j\\) setting a record for the cumulative score\n\\(317o-200t\\) among \\(R\\) visits since departure is adaptive. Include\ntime zero in the record comparison.\n\nIndeed all reversed prefixes back to departure satisfy the debt guard\nby \\href{\\repobase lean/Collatz/Sparse/Potential.lean}{the record inequality}.\nThe debt on arrival back at the starting point is nonpositive.\nAppend the original successful history. Its guards still hold, since\nonly a nonpositive debt was added. There are enough odd inversions:\neach odd step multiplies the shifted point \\(x+1\\) by \\(3/2\\) and each\neven step decreases it. Hence\n\n\\[\n 27j+21\\le(3/2)^o(27k+21)<27\\cdot 3^{D(k)+1+o},\n \\qquad D(j)\\le D(k)+o.\n\\]\n\nTruncate when \\(D(j)-3\\) odd inversions have been taken. This proof\nalso works when the departure history has length zero.\n\n\\subsection{A uniform budget for continuing backwards}\n\n\\textbf{Finite lemma.} From any positive unit \\(v\\) there is a choice of\nsuccessive unit-preserving odd inversions, with doublings inserted,\nfor which every prefix ending at the \\(j\\)th odd inversion uses at most\n\\((7j+47)/6\\) doublings.\n\nHere and below unit means coprime to three. The\n\\href{\\repobase research_directions/sparse-descent-2026-12-12/adaptive/inverse_budget.cpp}{certificate} uses \\(M=3^{12}\\) and constructs\nan integer table \\(0\\le H\\le47\\) on units modulo \\(M\\). For each of the\n\\(1,062,882\\) units \\(u\\) modulo \\(3M\\) it verifies that there is an\n\\(e\\in\\{0,\\ldots,9\\}\\) with\n\n\\[\n 2^e u\\equiv 2\\text{ or }8\\pmod9,\\qquad\n 6e+H((2^{e+1}u-1)/3\\bmod M)\\le7+H(u\\bmod M).\n\\]\n\nThis is a complete finite check. To produce the table, initialize\n\\(H=0\\). For each lift of each entry find the minimum of\n\\(6e+H(\\text{child})-7\\) over legal choices, then raise the entry\nto at least the maximum of these minima over its three lifts.\nThe code computes the minima by sweeping the cycle of inverse\ndoubling twice and \\textbf{independently checks} the displayed inequalities\nin ordinary residue order. The construction need not be optimal.\nThe reported maximum is 47 and no checked choice needs more than\nseven doublings.\n\nFor an actual \\(v\\), use the choice for \\(u=v\\bmod3M\\). After doubling\n\\(e\\) times, the odd predecessor \\((2^{e+1}v-1)/3\\) is a positive odd\nunit. Its residue modulo \\(M\\) is exactly the checked one. Summing\nthe inequalities along any number of such choices proves the lemma.\n\n\\textbf{High valuation criterion.} Suppose \\(D(k)\\le d\\), \\(k>0\\), and\n\\(3^q\\mid 4x+1\\) for an integer \\(q\\ge349d/700+20\\). Then \\(k\\)\nis adaptive.\n\nIndeed \\(x\\equiv182\\bmod729\\) and the first two inverse doublings\nreach residues 364 and 728 with allowed debts 200 and 400. The next\n\\(q-6\\) odd inversions are possible and stay in residue 728: after\n\\(j\\) of them the value plus one is \\(2^j(4x+1)/3^j\\). The debt only\ndecreases on these inversions. Stop earlier if enough odds have\nalready been obtained.\n\nOtherwise at most \\(d+3-q\\) further odd inversions are required.\nContinue by the finite lemma. At any intermediate node through the\n\\(j\\)th additional odd inversion, including just before that inversion,\nthe debt in its block is bounded above by\n\n\\[\n 400-117(q-6)+200(7j+47)/6-117(j-1).\n\\]\n\nThis increases with \\(j\\). At \\(j=d+3-q\\) it is\n\\((18808+698d-1400q)/6\\), at most \\(-1366\\), the minimum of \\(P\\).\nThus all nodes pass. This is a uniform certificate on actual integers\nwith no assumed distribution of past histories.\n\n\\subsection{A smaller adaptive comparison and a strict return descent}\n\nNow take \\(k\\in B_d\\). Since \\(4k+3\\) is divisible by nine,\n\\(k=9a+6\\) with \\(0<a<k\\). Put \\(y=27a+20\\). Then\n\n\\[\n x=9y+2,\\quad 4x+1=27(4k+3)=9(4y+1).\n\\]\n\nBoth indices meet the preceding criterion, even after losing two\nternary digits at \\(y\\).\n\nSuppose \\(y=46+64m\\), so \\(x=416+576m\\). Both paths land at the same\npoint in six steps:\n\n\\[\n y\\xrightarrow{011100}20+27m,\n \\qquad x\\xrightarrow{000001}20+27m.\n\\]\n\nThe residues strictly between the endpoints are respectively\n\\(10,2,17,26,13\\) and \\(10,5,16,8,4\\) modulo 27. Thus these are actual\nfirst landings. Neither arm can hit one before arriving in \\(S\\).\nAlso \\(m\\equiv19\\bmod27\\) since \\(y\\in S\\). Therefore \\(m\\) is not\nadaptive. Both \\(G\\)-returns continue from the identical intermediate\npoint and have equal destinations. This is a smaller adaptive\nmerger even when the common return is large.\n\nFor a strict descent require \\(20+27m\\) to have next word \\(1^r00\\),\n\\(6\\le r\\le10\\). This is a single additional class modulo \\(2^{r+2}\\)\nof \\(m\\): \\(21+27m\\equiv 2^r3^{-r}\\bmod2^{r+2}\\). Its endpoint \\(z\\)\nsatisfies\n\n\\[\n 4z+1=(3/2)^r(21+27m).\n\\]\n\nAfter departure the residues are 17, then 26 until the first\nhalving, then 13 and 20. This is the next first landing and\n\\(z\\equiv182\\bmod729\\) since \\(r\\ge6\\). The score from \\(y\\) to \\(z\\) is\n\\(317(r+3)-200(r+8)=117r-649>0\\). There was no intervening \\(R\\)\nvisit. The extension lemma on the \\textbf{smaller arm} makes the index of\n\\(z\\) adaptive. Since \\((3/2)^{10}<60\\),\n\n\\[\n z<15(21+27m)<416+576m=x.\n\\]\n\nConsequently \\(G(k)=G(a)=(z-20)/27<k\\) and both first positive\nadaptive returns take exactly two \\(F\\) steps. For instance,\n\n\\[\n \\begin{aligned}\n k&=147808897907859906496664038427613742116,\\\\\n G(k)&=19730106184356055634045669680248489624 .\n \\end{aligned}\n\\]\n\n\\subsection{How often the comparison works}\n\nThe indices in \\(B_d\\) form a progression with step \\(3^{Q_d}\\), of\nlength \\(N_d=2\\cdot3^{d-Q_d}\\) for all sufficiently large \\(d\\).\nThe corresponding \\(y\\) have odd step \\(3^{Q_d+1}\\). Hence the early\nmerger class has fraction \\(1/64+O(1/N_d)\\). The disjoint strict\ndescent classes just proved have combined fraction\n\\(\\sum_{r=6}^{10}2^{-(r+8)}+O(1/N_d)\\). Applying this to the previous\ncomplete ternary interval below \\(X\\) gives the stated lower count.\n\nApply \\href{\\repobase research_directions/affine-coalescence-2026-12-12/COALESCENCE.md}{Theorem A}\nto \\(y,9y+2\\) through \\(n=\\lfloor\\log_2 N_d\\rfloor\\) steps. Among\n\\(N_d\\) consecutive terms of an odd-step progression at most\n\\(O(N_d/\\sqrt n)\\) fail the class identity at time \\(n\\). This is the\nclaimed \\(O(d^{-1/2})\\) exceptional fraction. A shortcut meeting suffices\nfor induction: follow the common path to the next adaptive visit or\none using the \\href{\\repobase lean/Collatz/Sparse.lean}{hitting theorem}.\nThe two adaptive clocks may differ.\n\n\\subsection{Long initial ascents and a limit of this comparison}\n\nFor a prescribed binary parity word of length \\(L\\) there is exactly\none class of \\(x\\bmod2^L\\) following it, by successively lifting the\nparity bits. The \\(x\\) in \\(B_d\\) run with odd step. If \\(N_d\\ge2^L\\),\nthe prefix occurs, and for fixed \\(L\\) it occurs infinitely often.\nThe first realization in these sets therefore has size at most\n\\(O(2^{700L/351})\\). The same statements hold for the adaptive source\n\\(a\\) of the comparison when the desired word is prescribed on its arm.\n\nIn particular \\(h\\) successive words \\texttt{111100} occur for arbitrary\n\\(h\\). Each is an actual first return\n\\(64m+33\\mapsto81m+42\\) on indices. Its target is \\(15\\bmod27\\)\nand its score gain is 68. Thus the extension lemma gives \\textbf{every}\none of these \\(h\\) returns as an immediate \\(G\\) step. Each strictly\nincreases the index. The run length can be proportional to the\nbinary length of the starting point. This precludes any fixed bound\non the number of forward adaptive returns needed for direct descent.\nA later point in the run already has a smaller adaptive predecessor.\n\nThere are also arbitrarily long waits for the \\textbf{particular partner}\n\\(y\\) above. Choose \\(L=\\lfloor d/2\\rfloor\\) and require the first \\(L\\)\ninputs of \\(x\\) to be odd. For large \\(d\\), \\(N_d\\ge 2^L\\) and\n\\(y=3k+2>4\\cdot6^L\\). A meeting with both shortcut clocks \\(i,j\\le L\\)\nwould give\n\n\\[\n \\frac{3^{i+2}y+3^{i+1}-2^i}{2^i}\n =\\frac{3^o y+B}{2^j},\n \\qquad 0\\le o\\le j,\\quad 0\\le B<3^j.\n\\]\n\nIndeed \\(B\\le 3^j-2^j\\) by induction, since the next offset is\neither \\(B\\) or \\(3B+2^j\\).\nThe slopes cannot agree: their powers of two force \\(i=j\\), after\nwhich \\(o=i+2\\) is impossible. Clearing denominators would then give\n\\(y<4\\cdot6^L\\), a contradiction. This allows unequal clocks and\ngives no obstruction to other smaller adaptive sources.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_unit.tex#proof-73",
+      "labels": [],
+      "line": 73,
+      "source": "research_report/sections/landing_unit.tex",
+      "source_sha256": "a797c6b6cfd9a2e99f73a9235a5190627fe044ad6aefd01f694cc8e7cb83dcf0",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}[Proof of the comparison bound and corollary]\n\nThe inverse letters are \\(E(v)=2v\\) and \\(O(v)=(2v-1)/3\\). For a fixed\npositive integer input, integrality of the final result ensures\nintegrality throughout, since a first failed odd inversion leaves\na power of three in the denominator that cannot cancel. Thus every\ninverse step is positive and reverses an actual shortcut step.\n\nFor every unit residue modulo \\(27\\cdot3^h\\) keep an inverse word\ntaking all its members to \\(S\\), represented by\n\\((av+b)/3^h\\). At \\(h=0\\) use the unique number of doublings between\n0 and 17. At stage \\(h>0\\) keep the old candidate and also try \\(i\\)\ndoublings followed by an odd inversion, \\(0\\le i\\le17\\). Skip\nnonintegral results and multiples of three. The resulting residue\nmodulo \\(27\\cdot3^{h-1}\\) is fixed. If its previous entry is \\((c,d)\\),\nthe new coefficients are \\((2^{i+1}c,3d-c)\\). Retain the least pair\nin lexicographic order. This constructs witnesses and needs no\noptimality assumption on the search.\n\nAt \\(h=4\\) take all 1,458 unit residues modulo 2187 and the 32\npossible first five forward parities of \\(u\\). At each time \\(0\\le t\\le5\\)\nthe current residue is determined since 2 is invertible modulo\n2187. Compose the corresponding inverse entry with that prefix and\nagain minimize slope, breaking ties by intercept. The checker verifies\nboth words at two consecutive representatives of each joint class\nmodulo \\(2187\\cdot32\\). Parity coding fixes the forward word on this\nclass. The inverse guards then hold throughout by the table construction.\n\nFor \\(D=81\\cdot32\\), write the resulting member of \\(S\\) as\n\\((Au+B)/D\\). The 46,656 comparisons give \\(A\\le48D\\) and\n\\(A+B\\le74D\\). These imply the stated bound for all \\(u\\ge1\\).\nEquality of slopes occurs only for \\(u\\equiv1504\\bmod2187\\) and\nfirst four parities odd. There the clocks are \\((2,6)\\) and the\ninverse word is \\(EEEEOE\\), yielding exactly \\(48u+26\\). All other\nslopes are at most \\(128/3\\).\n\nIf \\(u\\) merges with a least \\(x\\), its odd part also merges and all\nthe table witnesses are at least \\(x\\). For \\(32\\mid x\\), apply the\ntable at \\(u=x/32\\). Every cell with \\(32u\\equiv20\\bmod27\\) gives\n\\(y<32u\\), checked at its least positive ternary representative\nwith slope below 32. This rules out all \\(v_2(x)\\ge5\\). For \\(x=16u\\)\nwith \\(u\\) odd, the same comparison leaves only the eleven indicated\nresidues with the first four odd steps.\n\nIn this last case \\(u\\equiv8\\bmod27\\) and \\(u\\ge35\\). Write\n\\(u+1=2^r w\\) with \\(w\\) odd. The four halvings from \\(x\\) reach \\(u\\)\nwithout an earlier return. The first odd step enters 26 modulo 27,\nthen the remaining odd steps stay there. One even step and a final\nstep of parity \\(b\\) return to \\(S\\), giving\n\\(4L(x)+1=3^{r+b}w\\). Were \\(r\\le7\\), the inequality\n\\(3(3/2)^7(36/35)<64\\) would give \\(L(x)<16u=x\\).\nThis proves \\(r\\ge8\\).\n\n\\end{proof}",
+      "title_tex": "Proof of the comparison bound and corollary"
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_unit.tex#proof-128",
+      "labels": [],
+      "line": 128,
+      "source": "research_report/sections/landing_unit.tex",
+      "source_sha256": "a797c6b6cfd9a2e99f73a9235a5190627fe044ad6aefd01f694cc8e7cb83dcf0",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}[Proof of sharpness and of the four-halving obstruction]\n\nUse either of the following triples, with \\(a\\) an integer anchor\nand \\(Gu+B\\) the comparison value.\n\n\\[ (a,G,B)=(3691,48,26)\\quad\\text{or}\\quad(224,16,0). \\]\n\nSuppose \\(u\\ge a\\), \\(u\\equiv a\\bmod3^N\\), \\(N\\ge3\\), and its first \\(t\\)\nsteps are odd. Write \\(q=o_d(y)\\) for a merger of \\(u\\) with \\(y\\in S\\)\nat clocks \\((t,d)\\). We claim\n\n\\[\n q-t\\le N-3\\quad\\Longrightarrow\\quad y\\ge Gu+B. \\tag{1}\n\\]\n\nThe common value is \\((3/2)^t(u+1)-1\\). Reverse the incoming word.\nAt any prefix with \\(j\\le t\\) odd inversions and \\(e\\) even inversions\nthe value is\n\\[\n 2^e(3/2)^{t-j}(u+1)-c .\n\\]\nThe integer \\(c\\) starts at 1 and is updated by doubling or by\n\\(c\\mapsto(2c+1)/3\\). Integrality follows by subtraction, since\n\\(2^t\\mid u+1\\). Thus \\(1\\le c\\le2^e\\). For fixed \\(e\\) all possibilities\nare found by starting with \\(\\{1\\}\\), alternating one doubling of\nthe list and closure under the integral odd update. That closure\nterminates because the update strictly decreases \\(c>1\\).\n\n\\textbf{Fewer than \\(t\\) odd inversions.} Put \\(r=t-q>0\\),\n\\(\\rho=2^e(3/2)^r\\). Then \\(y=\\rho(u+1)-c\\ge\\rho u\\).\nIf \\(e\\ge6\\) or \\(r\\ge11\\) the bound follows immediately. In the\nremaining cases with \\(\\rho>G\\) one checks \\((\\rho-G)a>B\\).\nFor \\(\\rho\\le G\\) require \\(\\rho(a+1)-c\\equiv20\\bmod27\\) using the\ninverse of 2. Only the first triple has a solution,\n\\((e,r,c)=(5,1,22)\\), giving \\(48u+26\\).\n\n\\textbf{At least \\(t\\) odd inversions.} Split immediately after inversion\nnumber \\(t\\) among the odd ones, using the empty split at \\(t=0\\).\nAt the split the value on replacing \\(u\\) by \\(a\\) is the positive integer\n\\(V=2^e(a+1)-c\\ge2^e a\\). The final value \\(Y\\) under the same replacement\nis in \\(S\\), because\n\\[\n y-Y=\\rho(u-a),\\qquad \\rho=2^{d-t}/3^{q-t},\n\\]\nand the right side is divisible by 27. Inverting from \\(V\\) verifies\npositivity and gives an actual path from \\(Y\\) to \\(V\\). Moreover\n\\(Y<\\rho(a+1)\\) since the split has a strictly negative offset and\neach later inverse step has nonpositive offset.\n\nFor \\(Y\\ge G(a+1)\\) this implies \\(\\rho>G\\), and progression spacing\ngives \\(Y\\ge Ga+B\\) in both rows. To check the remaining \\(Y\\), follow\nevery member of \\(S\\) below \\(G(a+1)\\) to 1. Their respective highest\nvalues are 296,639,576 and 638,468, so only finitely many \\(e\\) with\n\\(2^e a\\) at most that high need checking. The first triple never meets\na \\(V\\). In the second triple the only hits have \\(Y=16a\\), \\(0\\le e\\le4\\),\n\\(c=2^e\\), and the path from \\(Y\\) consists of \\(4-e\\) halvings.\nThus \\(\\rho=16\\) and \\(y=16u\\). The subsequent cycle at 1 misses every\n\\(V\\). This proves (1).\n\nFor any finite menu of word pairs take \\(N\\) at least three more\nthan the largest odd excess, and force enough initial odd steps\nto cover all its forward clocks. CRT gives arbitrarily large such\n\\(u\\) in the first triple. This proves optimality in the comparison theorem.\nIn the second triple a merger before the fourth halving can be extended\nto that halving, preserving odd excess by appending common steps.\nEquation (1) therefore gives the pointwise assertion of the obstruction theorem.\n\n\\subsection{An unlimited incoming search}\n\nPad any proposed merger from the four-halving progression to the\ncommon forward time \\(4+H\\). Apply\n\\href{\\repobase research_directions/survivor-constraints-2026-12-12/LATE.md}{the unrestricted density theorem}\nwith this fixed word and progression. It suffices to bound ternary\ncylinder mass for the successful inverse words of overall slope\n\\(\\le1\\) relative to \\(x\\). Equation (1) permits a cut at the\n\\((H+36)\\)th odd inversion. Its total length is \\(H+e\\) for some\n\\(e\\ge36\\). At the anchor \\(a=224\\) its value \\(v\\) is an odd positive\nunit with\n\\[\n v < 225R_e,\\qquad R_e=2^e/3^{36}.\n\\]\nSplit after \\(H\\) odd inversions as above,\nand the argument for \\(Y\\) works at the cut since \\(N=39\\).\nOn the full progression the cut value is \\(v+R_e(u-224)\\).\nThis has step 27 times a power of two, so paths with the same\n\\((v,e)\\) need be counted only once.\n\nFor \\(36\\le e\\le75\\) the following procedure includes all possible\ncuts simultaneously. Enumerate odd units up to\n\\(\\lfloor225\\cdot2^{75}/3^{36}\\rfloor=56\\,632\\,668\\). Follow each\nforward to the 36th odd step, using \\(\\ell\\le75\\) steps in total.\nIf such a step is absent, skip the candidate. Any doublings between\nthe split and the first subsequent odd inversion can be absorbed\ninto the split. Thus the new value must equal \\(225\\cdot2^r-c\\)\nfor \\(r=e-\\ell\\ge0\\) and \\(1\\le c\\le2^r\\). The possible intervals\n\\([224\\cdot2^r,225\\cdot2^r)\\) are disjoint.\n\nTest \\(c\\) backwards to 1 by halving when even and using \\((3c-1)/2\\)\nwhen odd. Exactly \\(r\\) halvings are required. Reject if \\(c\\) exceeds\n2 to the power of the remaining halving count. This eliminates\nonly impossible centers, independently of \\(H\\). The checker uses\nunsigned 64-bit arithmetic. In the first loop the value plus one\nis bounded by \\(56\\,632\\,669(3/2)^{36}<2^{63}\\), and \\(r\\le39\\)\nin the center test.\n\nFinally apply the \\href{\\repobase research_directions/survivor-constraints-2026-12-12/DENSITY.md}{inverse weights}\n\\(f_i=W_i/W_{20}\\) from the earlier merger analysis. The checker\nverifies \\(4W_i=W_{2i}+3\\sum_{3j+1=2i\\bmod27}W_j\\) with indices\nmodulo 27. A node at slope \\(\\sigma\\) relative to \\(x\\), residue \\(i\\),\nand relative cylinder measure \\(p\\) has weight \\(pf_i/\\sigma^2\\).\nDoubling multiplies the slope by 2. An odd inversion multiplies it\nby \\(2/3\\) and splits into three equal cylinders when allowed.\nThese identities conserve total weight. Multiples of three have\nzero weight and cannot return to \\(S\\). Stopping at the first visit\nto \\(S\\) of slope at most one bounds the union of successes by the\ninitial weight, first for every finite tree and then in the limit.\n\nEach cut costs at most \\(f_{v\\bmod27}(16/R_e)^2\\). The finite sum\nis below \\(0.0033\\). For larger \\(e\\) there are at most\n\\(225R_e/54+1\\) odd candidates per residue. With \\(I=3^{36}/2^{75}\\)\nthe tail costs at most\n\\[\n 16^2\\left(\\sum_i f_i\\right)\n \\left(225I/54+I^2/3\\right)<0.0301.\n\\]\nThis proves the obstruction. It allows every fixed \\(H\\) with the same\nupper bound. It does not bound mergers after the prescribed clock.\n\n\\end{proof}",
+      "title_tex": "Proof of sharpness and of the four-halving obstruction"
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_energy.tex#proof-47",
+      "labels": [],
+      "line": 47,
+      "source": "research_report/sections/landing_energy.tex",
+      "source_sha256": "85240aeb72b45e65f8b15b77f63f0c3123f99b865f26ba1c4a429cd85d3b9c02",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\n\\emph{Why the two directions interact.}\n\nThe first \\(s\\) forward parities leave few choices for the low \\(s\\)\nbinary digits \\(x\\) of \\(y\\). Once these digits are fixed, the next \\(s\\)\nbinary digits must pass \\textbf{two} tests. The forward test constrains a\ntranslate modulo \\(P\\) and the past constrains a translate modulo \\(Q\\).\nBoth tests have about \\(P^{0.95}\\) possibilities. A large overlap would\nbe harmless for a single choice of \\(x\\).\n\nTranslation differences have small multiplicity by the Subspace Theorem. A bound on additive energy then controls the average overlap.\n\n\\subsection{Writing both tests on one variable}\n\nFor a parity word \\(w\\) of length \\(j\\) with \\(m\\) ones, write its formal\ncomposition as\n\n\\[\n T_w(t)=\\frac{3^m t+F_w}{2^j},\\qquad\n F_w=3^m\\sum_{i:w_i=1}\\frac{2^i}{3^{o_i+1}},\n\\]\n\nwhere positions start at 0 and \\(o_i\\) counts earlier ones. A word of\nlength \\(j\\) corresponds to exactly one start modulo \\(2^j\\). Indeed\nadding \\(2^j\\) preserves its parities and changes the endpoint by\n\\(3^m\\), so the two lifts give opposite next bits. Induction starts\nwith the empty word. In the other direction an endpoint of this\nword lies in the single residue class \\(2^{-j}F_w\\bmod 3^m\\).\n\nLet the interval start at \\(a\\). Write\n\n\\[\n y=x+P(Z+z),\\qquad 0\\le x<P,\\quad Z=\\lfloor a/P\\rfloor,\\quad 0\\le z\\le P.\n\\]\n\nGroup the count by \\(m=o_s(y)=o_s(x)\\) and set \\(L=3^m\\).\nUse \\(T(0)=0\\) at a zero representative. Let \\(U\\) be the set of low\nrepresentatives \\(x\\) satisfying condition 2 with this \\(m\\).\nFor \\(x\\in U\\) define\n\n\\[\n a_x=T^s(x),\\quad F_x=P a_x-Lx,\\qquad\n A_x=[L^{-1}a_x]_P,\\quad B_x=[P^{-1}x]_Q,\\quad d_x=A_x-B_x,\n\\]\n\nwhere \\([t]_M\\) denotes the least nonnegative residue. We may assume\n\\(s\\ge2\\), since bounded \\(s\\) can be covered by the implied constant.\nDefine two sets of representatives, independent of \\(x\\),\n\n\\[\n \\begin{aligned}\n D&=\\{0\\le b<P:o_s([Lb]_P)\\ge(\\rho-\\varepsilon)s\\},\\\\\n C&=\\{[P^{-1}2^{-j}F_w]_Q:\\ |w|=j\\le(1+\\varepsilon)s,\\\n                      w\\text{ has }v\\text{ ones}\\}.\n \\end{aligned}\n\\]\n\nCondition 3 and \\(T^s(y)=a_x+L(Z+z)\\) give \\(b=[Z+z+A_x]_P\\in D\\).\nCondition 1 gives \\(c=[Z+z+B_x]_Q\\in C\\).\nPut \\(Z_P=[Z]_P\\), \\(Z_Q=[Z]_Q\\). Since \\(P/3<Q\\le P\\), we have\n\n\\[\n b-c=d_x+Z_P-Z_Q-iP+jQ,\\qquad 0\\le i\\le2,\\quad 0\\le j\\le4.\n\\]\n\nHere \\(i,j\\) are the quotients when reducing \\(Z_P+z+A_x\\) and\n\\(Z_Q+z+B_x\\). For fixed \\(x,i,j\\), the pair \\((b,c)\\) determines \\(z\\).\nThus it is enough to bound, for any integer \\(h\\),\n\n\\[\n \\sum_{x\\in U}r(d_x+h),\\qquad\n r(t)=\\#\\{(b,c)\\in D\\times C:b-c=t\\}.\n \\tag{1}\n\\]\n\n\\subsection{Few low representatives give the same translation difference}\n\nWe claim that uniformly in \\(m\\) and \\(d\\),\n\n\\[\n \\#\\{x\\in U:d_x=d\\}=O(2^{0.001s}).\n \\tag{2}\n\\]\n\nBy condition 2 and the formula for \\(F_x\\),\n\n\\[\n P\\,3^{-\\varepsilon s}\\le L\\le P\\,3^{\\varepsilon s},\n \\qquad 0\\le F_x\\le (s/3)L\\,3^{\\varepsilon s}\n                    \\le sP\\,3^{2\\varepsilon s}.\n\\]\n\nThe integers \\(u_x=(P B_x-x)/Q\\) and \\(t_x=(L A_x-a_x)/P\\) give\n\n\\[\n F_x=PLd_x+LQ u_x-P^2 t_x.\n \\tag{3}\n\\]\n\nEach \\(u_x\\) lies in \\((-3,P)\\) and determines \\(x\\) because\n\\(x\\equiv -Q u_x\\bmod P\\). For two different \\(x\\) giving the same \\(d\\),\nwrite \\(u,t\\) for the differences of their \\(u_x,t_x\\). Then \\(u\\ne0\\).\nSet \\(X=LQ u\\) and \\(Y=P^2 t\\). We have\n\n\\[\n 0<|X-Y|\\le sP\\,3^{2\\varepsilon s}.\n \\tag{4}\n\\]\n\nEquality \\(X=Y\\) would force \\(P^2\\mid u\\) since \\(LQ\\) is odd, impossible\nfor \\(s\\) large. Also \\(|X|\\ge LQ>P^2 3^{-1-\\varepsilon s}\\), so\n\\(Y/X\\to1\\) uniformly as \\(s\\) grows.\n\nSuppose \\(|u|\\le P\\,2^{-0.001s}\\). Apply Schlickewei's Subspace Theorem,\nas stated in \\href{https://arxiv.org/pdf/0907.2098v1}{Bilu, the obstruction theorem.3},\nto the two independent forms \\(X-Y,X\\) at infinity and \\(X,Y\\) at each\nof 2 and 3. The forms are fixed throughout. With \\(|p|_p=1/p\\),\nthe product of the six absolute values is at most\n\n\\[\n \\frac{|X-Y|\\,|X|}{P^2 LQ}\n =\\frac{|X-Y|\\,|u|}{P^2}\n \\le s\\,3^{2\\varepsilon s}2^{-0.001s}\n \\le s\\,2^{-0.0006s}.\n\\]\n\nHere \\(P^2\\mid Y\\) and \\(LQ\\mid X\\). For all sufficiently large \\(s\\) the\nlast bound is at most \\(\\max(|X|,|Y|)^{-0.0001}\\), since this height\nis at most \\(2^{4s}\\). The theorem puts every such pair on finitely many\nfixed rational lines through the origin. This is impossible for\narbitrarily large \\(s\\), since \\(Y/X\\) approaches 1 and never equals 1.\n\nConsequently the different \\(u_x\\) for a given \\(d\\) are separated by more\nthan \\(P\\,2^{-0.001s}\\) for all sufficiently large \\(s\\). Packing them in\n\\((-3,P)\\) proves (2).\n\n\\subsection{The forward test has small additive energy}\n\nFor a finite set \\(D\\) of integers let \\(E(D)\\) count ordered quadruples\nin \\(D\\) with \\(b_1+b_2=b_3+b_4\\). Passing to the same equation modulo\n\\(P\\) only increases the count. Multiplying all four residues by \\(L\\)\npermutes the group and preserves the equation. Thus it suffices to\nbound the modular energy of the ordinary set with at least\n\\((\\rho-\\varepsilon)s\\) odd inputs.\n\nBuild a solution one binary digit at a time. From any solution\nmodulo \\(2^i\\), the four next lift bits satisfy one prescribed XOR,\nand every such choice gives a solution modulo \\(2^{i+1}\\). In each\ncoordinate the next parity of the trajectory equals the lift bit\nXOR a fixed bit, by the parity bijection above. Thus the four next\nparities also satisfy one XOR, depending on the node. For \\(w>1\\),\nweight a parity 1 by \\(w\\) and a parity 0 by 1. The total factor\nat a node is at most\n\n\\[\n \\max(1+6w^2+w^4,\\ 4w+4w^3)=1+6w^2+w^4,\n\\]\n\nsince the difference is \\((w-1)^4\\). Every quadruple of interest has\nweight at least \\(w^{4(\\rho-\\varepsilon)s}\\). Therefore\n\n\\[\n E(D)\\le\\big((1+6w^2+w^4)w^{-4(\\rho-\\varepsilon)}\\big)^s .\n\\]\n\n\\subsection{Summing the overlaps}\n\nUse \\(w=5/3\\). The bounds \\(0.6309<\\rho<0.631\\) and the following rate\nestimates can all be checked by integer powers, as in the checker.\n\n\\[\n \\begin{aligned}\n |U| &\\le (1+w)^s w^{-(\\rho-\\varepsilon)s}\n                 \\le 2^{0.9503s},\\\\\n |C| &\\le \\sum_{j=0}^{\\lfloor(1+\\varepsilon)s\\rfloor}\n                       (1+w)^j w^{-v}\n                 = O(2^{0.9503s}),\\\\\n E(D)&\\le 2^{2.8063s}.\n \\end{aligned}\n\\]\n\nThe first two lines use the binary word count, and the second sum\nis geometric. For the past set use the trivial \\(E(C)\\le |C|^3\\).\nExpanding the square of \\(r\\) and grouping by the common difference\n\\(b-b'=c-c'\\) gives \\(\\sum_t r(t)^2\\le\\sqrt{E(D)E(C)}\\) by\nCauchy--Schwarz. A second application to (1) and then (2) gives\n\n\\[\n \\sum_{x\\in U}r(d_x+h)\n \\le |U|^{1/2}\\Big(\\max_d\\#\\{x\\in U:d_x=d\\}\\Big)^{1/2}\n            (E(D)E(C))^{1/4}\n =O(2^{1.88995s}).\n\\]\n\nIndeed the exponent is\n\\((0.9503+0.001)/2+(2.8063+3\\cdot0.9503)/4\\).\nThe bounded number of quotient choices and the at most \\(s+1\\)\npossible \\(m\\) give \\(O(2^{1.89s})\\) as claimed.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_images.tex#proof-43",
+      "labels": [],
+      "line": 43,
+      "source": "research_report/sections/landing_images.tex",
+      "source_sha256": "fa5ebfc3c16d2aa6314913485f4fad0a36b6b2b7f7aaf32aba89e90a452559b9",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\n\\emph{Classify actual prefixes.}\n\nWrite \\(o_t(x)\\) for the number of odd inputs up to step \\(t\\), excluding\nthe endpoint. Define\n\n\\[\n \\Delta_t(x)=o_t(x)-\\rho t,\\qquad r=10^{-10},\\qquad q=2\\cdot10^{-5}.\n\\]\n\nCall a start low if \\(\\Delta_t<-rs\\) at some \\(t\\le3s\\).\nWe first prove the shorter image bound\n\n\\[\n \\#\\{T^s x:x\\in I,\\ x\\text{ is not low}\\}=O(4^{ps}). \\tag{1}\n\\]\n\n\\textbf{Exceptional positive deviations.} Count non-low starts for which\n\\(\\Delta_s>qs\\) or \\(\\Delta_{2s}>qs\\). Every length-\\(2s\\) parity\nword occurs once in \\(I\\). Give the letters independent Bernoulli\nweights with probability \\(\\rho\\) for 1. This is a device to count\nwords. A word ending at \\(\\Delta_{2s}\\ge-rs\\) has weight at least\n\n\\[\n 2^{-2\\theta s}\\left(\\frac{\\rho}{1-\\rho}\\right)^{-rs}\n \\ge 2^{-(2\\theta+r)s}.\n\\]\n\nThe two upper tails have combined weight at most \\(2\\exp(-q^2s)\\)\nby Hoeffding's inequality. The count is therefore at most\n\\(2\\cdot 2^{(2\\theta+r-q^2/\\log 2)s}=O(4^{ps})\\) since\n\\(q^2/\\log 2>r+2\\cdot10^{-10}\\), with natural logarithm here.\nThis pays even for every such start separately.\n\n\\textbf{Balanced cases.} Now \\(-rs\\le\\Delta_s,\\Delta_{2s}\\le qs\\) and\nall \\(\\Delta_t\\ge-rs\\) up to \\(3s\\). Set\n\\(b=\\lfloor(1-10^{-5})s\\rfloor\\) and \\(y=T^s x\\). For large \\(s\\) we\ncan apply the \\href{\\repobase research_directions/sparse-descent-2026-12-12/entropy/BRIDGE.md}{two-sided bound} at scale \\(b\\).\n\n\\begin{itemize}\n\\item\n  Since \\(o_s(x)\\ge\\rho s-rs\\ge\\lfloor\\rho b\\rfloor\\), end a\n  history at \\(y\\) by taking the suffix starting at the\n  \\(\\lfloor\\rho b\\rfloor\\)th last odd input. Its length is at most\n  \\(s\\le(1+10^{-4})b\\).\n\\item\n  At \\(y\\), \\(\\Delta_j(y)=\\Delta_{s+j}(x)-\\Delta_s(x)\\ge-(r+q)s\\)\n  for \\(j\\le2b\\). Also\n  \\(\\Delta_b(y)\\le(q+r)s+\\rho(s-b)\\) since \\(s+b\\le2s\\).\n\\item\n  In particular \\(\\Delta_b(y)\\le10^{-4} b\\) and\n  \\(\\Delta_{2b}(y)-\\Delta_b(y)\\ge-2(q+r)s-\\rho(s-b)\\ge-10^{-4}b\\).\n  These prove both forward tests with room for rounding.\n\\end{itemize}\n\nFor a fixed count \\(m=o_s(x)\\) the endpoint lies in one interval\ncontaining at most\n\n\\[\n 4^s\\,3^m/2^s+(3/2)^m+1\n \\le 2^{(2+2q)s}+2^s+1\n\\]\n\nintegers. Indeed the slope is \\(3^m/2^s=3^{\\Delta_s}\\) and the\nadditive term is at most \\((3/2)^m-1\\), by putting the odd letters last.\nSubdivide into intervals of \\(4^b\\) integers. The resulting count is\n\n\\[\n O\\left((s+1)2^{(2+2q)s-2b}2^{1.89b}\\right)=O(2^{1.891s}).\n\\]\n\nHere \\(s+1\\) pays for the odd count. This proves (1) since \\(1.891<2p\\).\nWe count distinct endpoints in this step. There is no assumption on\nhow many starting values share an endpoint.\n\n\\subsection{Recycle intervals which contract}\n\nProve the image theorem by strong induction on \\(s\\) with a constant\n\\(C\\) independent of the interval. Non-low starts cost at most\n\\(C_0 4^{ps}\\) by (1). For each low start choose a violating time \\(t\\)\nand group these starts by \\(t,m=o_t(x)\\). There are \\(O(s^2)\\) groups.\nAfter \\(t\\) steps each group lies in an interval containing at most\n\n\\[\n 4^s 3^{-rs}+(3/2)^{3\\rho s}+1\\le 4^{s'},\n \\qquad s'=s-\\lfloor rs/2\\rfloor ,\n\\]\n\nfor all sufficiently large \\(s\\), because \\(\\log_2 3>1\\) and\n\\(3\\rho\\log_2(3/2)<1.2\\). The endpoint estimate is valid also when\n\\(t>2s\\). We do not count a word of that length as a free choice.\nFor large \\(s\\) we have \\(s'<s\\) and\n\\(K(s-s')\\ge3s\\ge t\\). From that interval there is enough time to\napply the induction hypothesis, then iterate to time \\(Ks\\).\n\nThe low starts together cost at most \\(C\\,O(s^2)4^{ps'}\\), bounded\nby \\((C/2)4^{ps}\\) for large \\(s\\). Take \\(C\\ge2C_0\\) and enlarge it\nto handle the remaining bounded range by \\(4^s\\). The thresholds\nused to absorb the polynomial are independent of \\(C\\). This closes\nthe induction.\n\n\\paragraph{A computable sieve for mergers.}\n\nFor any decidable family \\(B\\) of positive sources, retain \\(x\\in B\\)\nonly if no \\(u\\in B\\) with \\(u<x\\) satisfies\n\n\\[\n T^{K\\lceil\\log_4 x\\rceil}u = T^{K\\lceil\\log_4 x\\rceil}x.\n\\]\n\nThe test is finite. Every rejected source has a smaller source\nin the \\textbf{same family} with the same future. By induction convergence\non the retained set is equivalent to convergence on \\(B\\).\nWhenever \\(B\\) contains a nonconverging point, its least one survives.\n\nOn an interval of length \\(H\\ge2\\), two retained points at or above\n\\(H\\) cannot have the same image after \\(K\\lceil\\log_4 H\\rceil\\)\nsteps, since that equality persists to the larger point's test time.\nTheir count is \\(O(H^p)\\). Below \\(H\\) apply the same argument separately\nto \\([2^j,2^{j+1})\\) and sum the geometric series. This proves the\n\\textbf{uniform interval bound} for the retained set. It applies also in\nindex coordinates with \\(B=\\{27k+20:k\\in\\mathcal A\\}\\) by using an\ninterval of length \\(27H\\) in shortcut coordinates.\n\nThis sieve certifies mergers. Actual visits to the retained set\nare a separate question. For a different construction guaranteeing\nvisits see \\href{\\repobase research_directions/sparse-descent-2026-12-12/RECURRENT.md}{the recurrent subset}.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_seed.tex#proof-32",
+      "labels": [],
+      "line": 32,
+      "source": "research_report/sections/landing_seed.tex",
+      "source_sha256": "5875c5784ff4d2ee4cdf090f7aeb9815672dbbfc3b7ffcf04ab14fd53d530c65",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\n\\emph{A finite rule.}\n\nFor a seed \\(x\\ge2\\) let \\(s=\\lceil\\log_4 x\\rceil\\),\n\\(b=\\lfloor s/10^{11}\\rfloor\\). These are integer tests, with\n\\(4^{s-1}<x\\le4^s\\). Use the following rule.\n\n\\begin{enumerate}\n\n\\item\n  Run \\(3s\\) shortcut steps. Stop on 1. Discard the seed if any\n  value \\(w\\) in these steps satisfies \\(2^b w<x\\).\n\\item\n  From \\(T^{3s}x\\) take the first \\textbf{strictly later} visit to 1 or\n  to \\(z=27k+20\\) with \\(k\\in\\mathcal A\\). Theorem~\\ref{land:general} ensures\n  termination. Stop on 1. Keep \\(k\\) only if \\(2^b z\\ge x\\).\n\\end{enumerate}\n\nDefine \\(\\mathcal J\\) as the union of the kept outputs. For a proposed\nindex \\(k\\) only finitely many seeds need checking. Indeed an accepted\noutput at height \\(z\\) has\n\\(2^{(2-10^{-11})s-2}<z\\).\nOne can stop enumerating shells as soon as\n\\(4^{s-1}\\ge2^{b}z\\), since \\(4^{s-1}/2^b\\) increases strictly.\nThe \\href{\\repobase research_directions/sparse-descent-2026-12-12/recurrent.py}{implementation} uses the same constant and also\ncomputes the first positive return on \\(\\mathcal J\\cup\\{0\\}\\).\n\n\\subsection{Why the count improves}\n\nOn a seed passing step 1, every input of this short segment is at\nleast \\(x2^{-b}\\). At all \\(t\\le3s\\) the ratio between the actual\nmultiplier and \\(3^{o_t}/2^t\\) is at most\n\n\\[\n (1+2^b/(3x))^{3s}\\le\\exp(s2^b/x)<2\n\\]\n\nfor large \\(s\\). Hence \\(3^{\\Delta_t}\\ge2^{-b-1}\\) and\n\\(\\Delta_t\\ge-\\rho(b+1)\\ge-10^{-10}s\\). The seed is not low in\nthe sense of Section~\\ref{land:images}. There are \\(O(4^{ps})\\) distinct values after\n\\(s\\) steps among these seeds. At this scale the remaining \\(2s\\)\nsteps and the next adaptive visit depend only on this intermediate\nvalue. The last guard can only discard outputs. The same bound\ntherefore holds for distinct kept indices.\n\nFor \\(k\\le H\\) use \\(z\\le27H+20\\) and the shell bound above. Summing a\ngeometric series gives \\(O((1+H)^{2p/(2-10^{-11})})\\).\nSince \\(p<1\\) the exponent is less than \\(\\theta-9\\cdot10^{-11}\\).\nThe implied constant inherits the ineffective threshold in the\ntwo-sided estimate. Membership itself uses no such threshold.\n\n\\subsection{Why the wait is logarithmic}\n\nFollow the seed rule on the actual orbit. If a guard fails, restart\nat that very value \\(w\\), so \\(w<2^{-b}x\\). No clock goes backwards.\nIf a visit is accepted it belongs to \\(\\mathcal J\\) by construction.\nOne attempt costs \\(O(s)\\) shortcut steps since a step at most doubles\nthe state and the existing adaptive return costs at most a constant\ntimes the bit length. For \\(s\\ge2\\cdot10^{11}\\) a restart reduces\n\\(\\log_2 x\\) by at least \\(s/(2\\cdot10^{11})\\), a fixed fraction of\n\\(\\log_2 x\\). The costs sum geometrically in that range. At smaller\nscales every restart strictly lowers the positive integer, so the\nremaining cost has an absolute finite upper bound. This gives the\nasymptotic wait, with deliberately impractical constants. For \\(x=1\\)\nthe next visit to 1 takes two steps.\n\nApplying this claim to every tail proves recurrence. It bounds\nshortcut time only. Testing membership by enumeration can be far\nmore expensive. A smaller set of mandatory visits gives no descent\nbetween successive visits.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_past.tex#proof-26",
+      "labels": [],
+      "line": 26,
+      "source": "research_report/sections/landing_past.tex",
+      "source_sha256": "76b41836b15ae12a5464134c2c6874af484c0a28cce3a18ab717826dcb7e2f01",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\n\\emph{Exact correction along a reverse path.}\n\nFor \\(b_i=y_i\\bmod2\\) the reverse step is\n\\(y_i=(2y_{i-1}-b_i)/3^{b_i}\\). Divide by \\(r_i\\) and sum to obtain\n\n\\[\n y_i=r_i y-\\frac13\\sum_{\\substack{1\\le l\\le i\\\\ b_l=1}}\\frac{r_i}{r_l}.\n \\tag{1}\n\\]\n\nA small \\(r_l\\) can amplify a correction at a later time. We therefore\nfirst handle paths with a small minimum by cutting precisely there.\n\\subsection{Endpoints at or above the interval length}\n\nTake \\(H\\ge2\\) and consider only \\(y\\ge H\\) in the interval. Put\n\\(j=K\\lceil\\log_4 H\\rceil\\le J(y)\\). The same \\(j\\) now works throughout.\n\n\\begin{itemize}\n\\item\n  If \\(\\min_{0\\le i\\le j} r_i < H^{-1/10}\\), take the first minimizing\n  \\(i\\). All ratios \\(r_i/r_l\\) in (1) are at most one. With \\(i,m_i\\)\n  fixed, the possible \\(y_i\\) lie in one interval containing at most\n  \\(H^{9/10}+j/3+1\\) integers. The value \\(y=T^i(y_i)\\) is determined\n  by such a predecessor. Summing over \\(O(j^2)\\) pairs gives\n  \\(O(H^{9/10}\\log^2(2H)+\\log^3(2H))=O(H^p)\\).\n\\item\n  Otherwise fix \\(m_j=m\\) and write \\(r=2^j/3^m\\). Every correction\n  in (1) uses \\(r/r_l\\le r H^{1/10}\\). Hence the \\(y_j\\) lie in one\n  interval containing at most\n  \\[\n    r(H+jH^{1/10}/3)+1=O(r H)\n  \\]\n  integers, since \\(r H\\ge H^{9/10}\\) and \\(j=O(\\log H)\\).\n  Restrict to positive integers. Split into intervals of length at\n  most \\(H\\) if necessary. The number of pieces is bounded independently\n  of \\(H\\) since \\(r\\le 2^{109}\\). On each piece \\(j\\) is at least the\n  common time required by the \\href{\\repobase research_directions/sparse-descent-2026-12-12/IMAGES.md}{image theorem}, so there\n  are \\(O((rH)^p)\\) distinct images \\(y=T^j(y_j)\\) in total for this \\(m\\).\n  As \\(m\\) increases by one, \\(r\\) decreases by a factor of three.\n  The sum of \\(r^p\\) over all the allowed \\(m\\) is bounded by\n  \\(2^{109p}/(1-3^{-p})\\). This gives \\(O(H^p)\\) without a logarithmic loss.\n\\end{itemize}\n\n\\emph{Smaller endpoints.}\n\nBelow \\(H\\) group the endpoints into \\([2^a,2^{a+1})\\) for \\(a\\ge0\\).\nThe preceding argument applies on each such block with its own\nlength \\(2^a\\), treating length one directly. Sum the geometric bounds\n\\(O(2^{ap})\\) to get \\(O(H^p)\\) there as well.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_uniform.tex#proof-31",
+      "labels": [],
+      "line": 31,
+      "source": "research_report/sections/landing_uniform.tex",
+      "source_sha256": "05a1d1759848079ae27f9e4b888d32acd1aeb0fcc9990ae9f90aa97b46a095d3",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\n\\emph{Definition.}\n\nRequire \\(k\\in\\mathcal A\\) and put \\(y=27k+20\\), \\(J=K\\lceil\\log_4 y\\rceil\\)\nand \\(h=\\lfloor\\log_3 y\\rfloor\\). In a backward history of positive\nintegers starting at \\(y\\) let \\(m_i\\) be the number of odd predecessors\namong the first \\(i\\) steps, \\(r_i=2^i/3^{m_i}\\). Accept any of these tests.\n\n\\begin{enumerate}\n\n\\item\n  \\(T^j y=y\\) for some \\(1\\le j\\le J\\).\n\\item\n  There is a backward history of length \\(J\\) with \\(r_i\\le2^{109}\\)\n  at every step.\n\\item\n  There is a backward history through the \\(h\\)th odd predecessor with\n  \\(r_i\\le2^{109-\\eta i}\\) at every step up to and including that one.\n\\end{enumerate}\n\nThese are finite tests. In the third test one needs fewer than\n\\(110+2h\\) steps since \\((1+\\eta)i\\le109+m_i\\log_2 3\\).\nAll comparisons can use integer powers after clearing \\(K\\).\nEach positive integer has at most two shortcut predecessors.\n\n\\subsection{Counting}\n\nIt suffices to count \\(y\\) in intervals of length \\(H\\), since the coordinate\nchange from indices costs only a fixed factor of 27. The first set is\ncontained in all periodic points. On their union every \\(T^j\\) is\ninjective, by going forward to a common multiple of the two periods\nat least \\(j\\). The \\href{\\repobase research_directions/sparse-descent-2026-12-12/IMAGES.md}{image theorem} therefore gives\n\\(O(H^{\\theta-10^{-10}})\\). For the second set use the\n\\href{\\repobase research_directions/sparse-descent-2026-12-12/entropy/SLOW.md}{long-history bound} with the same exponent.\n\nFor the third, restrict first to \\(y\\ge H\\ge3\\) and put\n\\(n=\\lfloor\\log_3 H\\rfloor\\). Truncate at the \\(n\\)th odd predecessor.\nWith \\(\\kappa=\\log_2 3\\) its length is at most\n\\(L=\\lfloor(\\kappa n+109)/(1+\\eta)\\rfloor\\).\nEach forward word with \\(n\\) odd steps determines one endpoint modulo\n\\(3^n\\), hence at most three candidates in the interval.\nPut \\(w=1/(\\kappa-1)>1\\). The number of words of all these lengths is\n\n\\[\n \\le w^{-n}\\sum_{i=0}^L(1+w)^i\n =O\\left(3^{\\theta n}(1+w)^{-\\kappa n\\eta/(1+\\eta)}\\right),\n\\]\n\nusing \\((1+w)^\\kappa/w=3^\\theta\\). The exponent saving in \\(H\\)\nis \\(\\log_2(1+w)\\eta/(1+\\eta)>10^{-12}\\). For \\(y<H\\), sum the same\nbound over consecutive dyadic shells. This proves the uniform count.\n\n\\subsection{Why actual orbits visit}\n\nLet \\(R\\) denote the six shortcut residues modulo 729. Begin time at\na first visit to \\(R\\) on an orbit avoiding one. Write \\(x_t=T^t x_0\\).\nThere are infinitely many \\(R\\) visits by the six-class theorem.\n\nWe use two estimates proved in Sections 2--3 of\n\\href{\\repobase research_directions/index-restrictions-2026-12-12/EXPONENT.md}{the exponent study}.\nThe product of \\(1+1/(3u)\\) over the odd inputs of any segment using\ndistinct inputs on a nonrepeating trajectory or entirely on a single cycle is below \\(2^{100}\\).\nBetween consecutive \\(R\\) visits, up to the first entry at residue\n728 or 364, the value is at most \\(2^9\\) times the preceding visit.\nIndeed allow a factor 2 for departure and telescope the rank weights\nfrom 4 to 516. From 728 or 364 the rest is a run of odd steps and at\nmost two halvings up to the next visit.\n\nTake \\(\\lambda=0\\) or \\(\\eta\\). At an \\(R\\) visit \\(t\\) setting a record\nfor \\(\\log_2 x_t-\\lambda t\\) among \\(R\\) visits, every \\(0\\le i\\le t\\)\nsatisfies\n\n\\[\n x_{t-i}/x_t\\le2^{9-\\lambda i}.\n\\]\n\nTo see this, a point before the exceptional residues is controlled by\nthe preceding visit, whose time is at most \\(t-i\\). For a point in the\nexceptional part use the following visit. Over \\(l\\) remaining steps\nthe ratio of that point to the visit is at most\n\\(4(2/3)^{\\max(0,l-2)}\\le 2^{9-\\lambda l}\\). Combine with the\nrecord inequality for the following visit. Thus on every suffix of\ndistinct inputs the exact multiplier identity gives\n\n\\[\n r_i=(x_{t-i}/x_t)\\prod_{u\\ {\\rm odd\\ input\\ of\\ suffix}}(1+1/(3u))\n \\le 2^{109-\\lambda i}.\n\\]\n\nSuch a record is also a record of \\(317o_t-200t\\) at \\(R\\) visits,\nsince the actual value is a record and inequality (1) of\n\\href{\\repobase research_directions/index-restrictions-2026-12-12/SPARSE.md}{the practical test}\napplies to every suffix on this orbit. Sufficiently late such visits\ntherefore pass \\(\\mathcal A\\). In fact \\(x_t\\le2^{o_t}x_0\\) and\n\\(o_t\\to\\infty\\), so eventually \\(h\\le o_t\\) too.\n\n\\begin{itemize}\n\\item\n  On a nonrepeating orbit, if \\(\\log_2 x_t-\\eta t\\) is unbounded\n  above at the visits, take successive records with \\(\\lambda=\\eta\\).\n  All sufficiently late ones pass test 3.\n\\item\n  Otherwise \\(\\log_2 x_t\\le\\eta t+C\\) at the visits. For all large\n  \\(t\\), \\(K\\lceil\\log_4 x_t\\rceil\\le t/2+O_C(K)\\le t\\). Actual\n  record values among the visits occur infinitely often since the\n  values are distinct. Take \\(\\lambda=0\\) and apply test 2.\n\\item\n  On an eventual cycle take a maximum among its \\(R\\) visits.\n  Each occurrence sufficiently far into the cyclic part passes\n  \\(\\mathcal A\\) by starting the proof on that part. If the least\n  period is at most \\(J\\) use test 1. Otherwise the last \\(J\\) inputs\n  are distinct, so test 2 holds with \\(\\lambda=0\\).\n\\end{itemize}\n\nThis handles every tail. The simultaneous tests use the same visit,\nso the conclusion holds inside the original adaptive set.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_tao.tex#proof-103",
+      "labels": [],
+      "line": 103,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nUse Theorem~\\ref{dec:A} at $n=\\lfloor(\\log_2 X)/4\\rfloor$ to\ncouple $k$ to $27k+20$. Except for $O(X/\\sqrt{\\log X})$ starts\nthe trajectories agree from time $n$ onwards, by counting complete\nbinary blocks and one remainder. Discard $k\\le\\sqrt X$. Both orbits\nstay above $X^{1/4}$ through time $n$, hence above any fixed target\neventually. Positive section targets are sampled exactly, since\nneither 20 nor one has a later positive-index visit. Reaching one\ncorresponds to reaching zero. If some index fails, every predecessor\nof it fails. Its positive lower density contradicts upper density one\nof convergence. This argument has no uniformity in a moving target.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_tao.tex#proof-169",
+      "labels": [],
+      "line": 169,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nWrite $R_X(n)$ for the first shortcut value in $S$ at most $X$,\nconverted to its index, with a visit to one also accepted as zero.\nUse $\\partial$ on failure. Thus $P_X(k)=R_X(27k+20)$. We use the\ntwo source scales $z=X^{\\alpha^2},X^{\\alpha^3}$ and the intermediate\nthreshold $Y=X^\\alpha$.\n\n\\paragraph{Short prefixes.}\nUnder either the harmonic or the uniform law on a block $[z,z^\\alpha]$,\nany prescribed residue modulo $2^h$ for $2^h\\le z$ has probability\n$O(2^{-h})$. For harmonic weights sum over successive complete blocks,\nwhere the weights vary by a factor at most two, and charge the last\nincomplete block to a complete one. Conditioning on odd inputs costs\na bounded factor. This applies to the parity words of $N_z$ and\n$27K_z+20$, since each word prescribes one residue and 27 is odd.\n\nFor either source take $t=\\lfloor0.05\\log_2 X\\rfloor$ and\n$l=\\lfloor0.0005\\log_2 X\\rfloor$. Outside a set of probability\n$O(X^{-c_1})$, $c_1>0$, the first $t$ letters contain at most\n$0.55t$ ones and at least one. This follows by a binomial bound.\nFor the input $n\\le28X^{\\alpha^4}$, the affine formula gives\n\\[\n T^t n\\le (n+2^t)3^{0.55t}/2^t\\le X^{0.998}\n\\]\nfor all sufficiently large $X$, since\n$\\alpha^4-0.05(1-0.55\\log_2 3)<0.9976$. The next $l$ values stay\nbelow $X$ even at a factor two per step. They are units modulo three.\nA run of 18 even inputs forces a visit to $S$. The chance of no such\nrun in these $l$ letters is at most a constant times\n$(1-2^{-18})^{\\lfloor l/18\\rfloor}$, by counting disjoint blocks\nin fair words. This gives a qualifying visit by $t+l$ with polynomially\nsmall failure probability. The exponent may be tiny.\n\n\\paragraph{Coupling the two initial laws.}\nIf $e$ is a fair independent bit, $N_z+e$ has distance $O(1/z)$\nin total variation from $K_z$. Pair adjacent odd and even integers,\nusing $1/n-1/(n+1)=O(n^{-2})$ and accounting for the two boundary\npoints. The same argument works for uniform samples. Apply\nTheorem~\\ref{dec:A} to $N_z$ and $27N_z+20+27e$ for each $e$ at\ntime $h=\\lfloor0.0004\\log_2 X\\rfloor$. The residue bound gives\nfailure probability $O((\\log X)^{-1/2})$. Both trajectories stay\nabove $Y$ through $h$, since every step keeps at least half the input\nand $\\alpha^2-0.0004>\\alpha$. Thus the laws of $P_X(K_z)$ and\n$R_X(N_z)$ differ by at most this error. The clocks need not agree\nafter projection.\n\n\\paragraph{Coupling after the first small odd value.}\nLet $\\mathrm{Pass}_Y$ be Tao's first odd Syracuse value at most $Y$,\nset to one on failure. Usually\n\\[\n R_X(N_z)=R_X(\\mathrm{Pass}_Y(N_z)).\n\\]\nIndeed both events can be examined through the first qualifying\nshortcut visit if it occurs by $t+l$. If that visit precedes the first\nodd value at most $Y$, it is even. The last odd value before it\nexceeds $Y$, and its next shortcut output is even larger than $Y$.\nReaching a value at most $X$ without an intervening odd input now\nrequires at least $\\lfloor0.001\\log_2 X\\rfloor$ consecutive halvings.\nA union bound over the first $t+l$ positions makes the probability\nof this event $O((t+l)2^{-\\lfloor0.001\\log_2 X\\rfloor})$. The\nprevious prefix estimate covers late or missing visits, including\nany failure concealed by Tao's convention.\n\nApply \\citet[Proposition~1.11, equation (1.20)]{tao2022} at $Y$ to\nthe odd sources $N_{Y^\\alpha}$ and $N_{Y^{\\alpha^2}}$. Total variation\ndoes not increase under $R_X$. The two couplings therefore compare\nthe laws of $P_X(K_z)$ at our two scales with the claimed error.\nComposition of first passages gives the assertion for $P_X$.\nWith the higher source a hit by $t+l$ leaves a remaining cost of at\nmost $t+l$ after the first $X^\\alpha$ passage. This proves the $Q_X$\nestimate. For the optional uniform law, use the same two couplings\nand Mazur's comparison between uniform and harmonic \\emph{odd}\nsources at the lower scale. No uniformity assumption on a conditioned\norbit has been used.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_tao.tex#proof-267",
+      "labels": [],
+      "line": 267,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nDraw $k=K_z$ and put $X_i=z^{\\alpha^{-i-2}}$ for $i\\ge0$.\nThe first passage to $X_0$ has law $\\nu_{X_0}$.\nFix a large constant $H$ and stop at the last $m$ with $X_m\\ge H$,\nso $X_m<H^\\alpha$. Fix $l$ independently of $z$ and take $z$ large\nenough that $m>l$. Use ordinary passage through $X_l$ and the\nbudgeted maps $Q_{X_i}$ thereafter. By contraction of total variation\nand Theorem~\\ref{land:tv} the final law differs from $\\nu_{X_m}$ by\n\\[\n O\\left(\\sum_{i=0}^m(\\log X_i)^{-c}\\right)\n       =O((\\log H)^{-c}).\n\\]\nThe estimate includes the optional error at $X_0$ for a uniform\nsample. The absorbing symbol therefore has probability\n$O((\\log H)^{-c})$. Off this event, after the first $X_l$ passage,\nat most\n\\[\n \\sum_{i=l+1}^m\\lceil0.06\\log_2 X_i\\rceil\n \\le C_\\alpha\\log_2 X_l\n\\]\nmore shortcut steps, and at most as many jumps, suffice to reach the\nfinal level. Eventually $f(k)>H^\\alpha$ throughout the starting block.\n\nFor clarity, the fixed-power input says that for $x=27k+20$ and\nany fixed $0<b<1$, the first landing at or below $x^b$ takes\n\\[\n ((1-b)/d+o(1))\\log_2 x\\ \\text{jumps},\\qquad\n ((1-b)/\\Delta+o(1))\\log_2 x\\ \\text{shortcut steps}\n\\]\nin probability. The second estimate follows by substituting the\nfirst in the simultaneous clock estimate of the note. Its exponentially\nsmall exceptional fractions for fixed tolerances on dyadic blocks\ngive $o(1)$ under both sampling laws, by splitting into dyadic\nblocks and bounding the two partial blocks by whole blocks.\n\nChoose $l$ large enough to make $C_\\alpha\\alpha^{-l-2}$ arbitrarily\nsmall. Take fixed $0<b<\\alpha^{-l-3}$. Then $x^b<X_l$ uniformly for\nlarge $z$. Hence the time to $X_l$ is at most that to $x^b$. This\ngives the two upper bounds since $\\log_2 x=\\log_2 k+O(1)$.\nConversely $27f(k)+20<x^\\epsilon$ eventually for every fixed\n$\\epsilon>0$. The fixed-power estimate at $\\epsilon$ gives both\nlower bounds on letting $\\epsilon$ decrease. First send $z$ to\ninfinity and then $H$ to infinity. For global logarithmic density,\npartition $[1,Z]$ backwards into the blocks with endpoints\n$Z,Z^{1/\\alpha},Z^{1/\\alpha^2},\\ldots$, assigning shared endpoints\nonce. The bounded bottom part has negligible harmonic mass.\nFor natural density the top block alone misses only $o(Z)$ starts.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_tao.tex#proof-325",
+      "labels": [],
+      "line": 325,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nFix one residue $0\\le b<M$. Write $k=M n+b$. Draw $n$ on\n$[y,y^\\alpha]$ with $y=(z^\\alpha/M)^{1/\\alpha}$. This has the right\nupper endpoint up to one term and omits at most $O(1+\\log M)$\nharmonic mass in the $n$ variable near the lower endpoint. Replacing\n$1/(n+b/M)$ by $1/n$ costs $o(1)$ after normalization. The omitted\nuniform fraction is also $o(1)$. Couple $n$ to $N_y+e$ as before.\nWith $u=27b+20$, parity lifting gives\n\\[\n T^a(27k+20)=3^{q+3+o_a(u)}(N_y+e)+T^a u ,\n\\]\nwhere $o_a$ counts odd inputs. The exponent and the logarithm of the\nadditive term after expanding the right side are $O(1+a+q)$.\nUse Theorem~\\ref{dec:A} at the initial scale $X_0=y^{1/\\alpha^2}$\nas in the coupling above. The error is $O((1+a+q)/\\sqrt{\\log y})=o(1)$.\nThe extra $a$ steps cannot touch the threshold. The coupled paths\ngive the same first-passage value even with different elapsed times.\nOnly the initial comparison requires this extra error. The budgeted\ntail uses the unconditioned laws. The fixed-power clock estimates still\napply because their polynomially small dyadic exceptions absorb the\nfactor $O(M)$, and $\\log y\\sim\\log z$. The estimates are uniform in\n$b$, hence hold for mixtures. For uniform starts up to $Z$ take\n$z=Z^{1/\\alpha}$, for which the omitted bottom fraction tends to zero\neven in a single class.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/landing_tao.tex#proof-359",
+      "labels": [],
+      "line": 359,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nSection~\\ref{land:seed} gives a positive-time visit or termination\nfrom any $v$ within $O(1+\\log v)$ steps. Since a step at most doubles\nthe value, the output is at most $C v^D$ for some absolute $C,D>0$.\nTake $0<\\eta<\\min(1/4,\\epsilon/(4D))$ and put $B=d\\log_2 3$.\nThe starts $27k+20$ on $B_d$ form a progression of step $3^{Q_d+3}$\nand length $\\Theta(3^{d-Q_d})$. Enlarge the parameter interval to\nthe next power of two, extending to the right. Then $p=Q_d+3$ and\n$\\ell=(d-Q_d)\\log_2 3+O(1)$ in Theorem~\\ref{dec:E}. For horizon\n$t=\\lfloor(1-\\eta)B/\\Delta\\rfloor$, both $\\ell$ and\n$\\ell+p\\log_2 3-\\Delta t=\\eta B+O(1)$ have positive linear margins.\nTaking odd-count tolerance $\\delta$ with $\\delta\\log_2 3<\\eta/4$\nand additive exponent $\\zeta<\\eta$ bounds $T^t(27k+20)$ by\n$2^{2\\eta B}$ off the stated exceptional fraction. The visit from\nthere has size at most $C2^{2D\\eta B}<k^\\epsilon$ eventually.\nA prior termination already counts as success. Otherwise all the\nsection visits are recorded by $F$ and adaptive visits by its induced\nreturn.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
       "id": "research_report/sections/families_parsers.tex#proof-63",
       "labels": [],
       "line": 63,
@@ -6051,8 +6314,8 @@
     }
   ],
   "scope": "Literal statement/proof environments in the current compiled report input graph. This is not a new proof audit.",
-  "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
-  "statement_count": 484,
+  "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+  "statement_count": 505,
   "statements": [
     {
       "environment": "lemma",
@@ -11849,6 +12112,253 @@
       "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
       "tex": "\\begin{theorem}[A first-return map preserving exactly the cycles]\n\\label{dec:formalreturn}\nFrom $x\\in S$ let $\\tau(x)$ be the first \\emph{positive} time\nwith $T^{\\tau(x)}x\\in S\\cup\\{1\\}$. Define $J(x)$ to be the landing\npoint if it belongs to $S$, and a terminal symbol otherwise.\nIteration propagates the terminal symbol. Then\n$\\tau(x)\\le1+R(Tx)$ and\n\\[\n x\\text{ is periodic under }T\n \\quad\\Longleftrightarrow\\quad\n \\exists j>0,\\ J^j(x)=x.\n\\]\nOn visits to $S$ within nontrivial cycles the same algorithm gives a\ntotal self-map, landing at the first positive return on the same cycle.\n\\end{theorem}",
       "title_tex": "A first-return map preserving exactly the cycles"
+    },
+    {
+      "environment": "definition",
+      "id": "research_report/sections/landing_index.tex#definition-10",
+      "labels": [],
+      "line": 10,
+      "source": "research_report/sections/landing_index.tex",
+      "source_sha256": "51d425bc87babf4c8fc1048ecfd4bf13a5bc2d09320c1869844a466713cafffa",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{definition}[Landing index]\nLet $P(k)=27k+20$ and let $L$ be the first positive-time landing\nin $S\\cup\\{1\\}$ from Section~\\ref{dec:return}. Set\n\\[\n F(k)=\\left\\lfloor L(P(k))/27\\right\\rfloor .\n\\]\nThis is a total function on the natural numbers including zero.\n\\end{definition}",
+      "title_tex": "Landing index"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/landing_index.tex#proposition-25",
+      "immediately_following_proof_id": "research_report/sections/landing_index.tex#proof-34",
+      "labels": [],
+      "line": 25,
+      "source": "research_report/sections/landing_index.tex",
+      "source_sha256": "51d425bc87babf4c8fc1048ecfd4bf13a5bc2d09320c1869844a466713cafffa",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[Exact sampling and lifting]\nConvergence of every index to zero is equivalent to Collatz.\nPositive index cycles are the sampled nontrivial shortcut cycles.\nFor a branch returning to $S$ with word of length $g$ and $o$\nodd inputs there are $0\\le a<2^g$ and $b\\ge0$ with\n\\[\n F(2^g m+a)=3^o m+b\\quad(m\\ge0).\n\\]\n\\end{proposition}",
+      "title_tex": "Exact sampling and lifting"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/landing_index.tex#lemma-56",
+      "immediately_following_proof_id": "research_report/sections/landing_index.tex#proof-61",
+      "labels": [],
+      "line": 56,
+      "source": "research_report/sections/landing_index.tex",
+      "source_sha256": "51d425bc87babf4c8fc1048ecfd4bf13a5bc2d09320c1869844a466713cafffa",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Access to the section]\nFrom every positive integer $x$ one reaches one or $R$ in at most\n$192(\\lfloor\\log_2 x\\rfloor+1)$ shortcut steps, allowing time zero.\nEvery trajectory avoiding one visits $R$ infinitely often.\n\\end{lemma}",
+      "title_tex": "Access to the section"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_sparse.tex#theorem-11",
+      "immediately_following_proof_id": "research_report/sections/landing_sparse.tex#proof-24",
+      "labels": [
+        "land:general"
+      ],
+      "line": 11,
+      "source": "research_report/sections/landing_sparse.tex",
+      "source_sha256": "d6eba5032c74d264e30cd33e11773ee855bc12b7d3757c4456419a81aa01e28f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Nested ternary landing tests]\\label{land:general}\nThe lists $A_d\\subseteq[0,3^d)$ contain distinct residues. They\nstart with $6,9,15,18,24,26$ and reduce into every earlier list\ndown to depth three. For every fixed $d\\ge3$, each index orbit\navoiding zero visits $\\mathcal A$ and $A_d$ simultaneously infinitely\noften. On a positive cycle a single position passes all depths.\nFor every $a,n\\ge0$,\n\\[\n |A_d|^{20}\\le729^{20}(3^d)^{19},\\qquad\n |\\mathcal A\\cap[a,a+n)|^{20}\\le4374^{20}n^{19}.\n\\]\nConvergence on $\\mathcal A$ alone is equivalent to Collatz.\n\\end{theorem}",
+      "title_tex": "Nested ternary landing tests"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_modify.tex#theorem-11",
+      "immediately_following_proof_id": "research_report/sections/landing_modify.tex#proof-19",
+      "labels": [],
+      "line": 11,
+      "source": "research_report/sections/landing_modify.tex",
+      "source_sha256": "336ef3429b8c903e63b40864dbea83864cc3601b0c863ee5d0a4bbe97a96b7f6",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Changing only odd inputs]\nBoth questions have affirmative answers. With $\\theta=H_2(\\log_3 2)$\nthe minimum periodic change densities, allowing arbitrary changes or\nonly removals, both have order $2^{-(1-\\theta)k}/k^{3/2}$.\nOne computable change set of uniform density zero gives a map\nwhose only positive cycle is $(1,2)$ and which reaches it from every\npositive input.\n\\end{theorem}",
+      "title_tex": "Changing only odd inputs"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/landing_ballot.tex#proposition-7",
+      "immediately_following_proof_id": "research_report/sections/landing_ballot.tex#proof-18",
+      "labels": [],
+      "line": 7,
+      "source": "research_report/sections/landing_ballot.tex",
+      "source_sha256": "2d32ffd05ca8d29f9024b3daaed9f11a594508dc8f5222f91b7cf88c835a72dd",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[A ballot correction for landing indices]\nPut $B(c)=c^c/(c-1)^{c-1}$ and $\\theta(c)=\\log_3 B(c)$.\nFor the unchanged tests of Section~\\ref{land:sparse} take $c=317/200$.\nA refined version of the earlier exponential cover takes\n$c=\\log_2 3$. In both cases the respective bounds are\n\\[\n O(B(c)^d/d^{3/2}),\\qquad O(H^{\\theta(c)}/\\log^{3/2}(2H))\n\\]\nfor the fixed list and the adaptive count on every interval of length\n$H$. The exponents are $0.9499895495\\ldots$ and $0.9499555271\\ldots$.\n\\end{proposition}",
+      "title_tex": "A ballot correction for landing indices"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_partners.tex#theorem-20",
+      "labels": [],
+      "line": 20,
+      "source": "research_report/sections/landing_partners.tex",
+      "source_sha256": "0f1ee4637156cce53b49d6b344030898ea8230722420b1c3c3e26594cfa1fc53",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Descent in the adaptive set]\nFor every \\(k\\in B_d\\) the indices \\(k\\) and \\(a=(k-6)/9\\)\nare adaptive, and \\(0<a<k\\). There are\n\\(\\Theta(3^{351d/700})\\) such pairs in the indicated interval.\n\n\\begin{itemize}\n\\item\n  An explicit fraction tending to \\(1/64\\) has \\(F(k)=F(a)\\) and\n  \\(G(k)=G(a)\\). Five further dyadic conditions give \\(G(k)<k\\) after\n  exactly two \\(F\\) steps. This gives \\(\\Omega(X^{351/700})\\) certified\n  strict adaptive descents below \\(X\\).\n\\item\n  All but an \\(O(d^{-1/2})\\) fraction of \\(B_d\\) have a certified merger\n  with this same smaller partner in \\(O(d)\\) shortcut steps. This\n  estimate uses the earlier affine coalescence theorem.\n\\item\n  Every fixed finite shortcut prefix occurs infinitely often in these\n  sets, including arbitrarily long sequences of \\textbf{strictly increasing\n  first adaptive returns} with word \\texttt{111100}. There are also inputs\n  requiring \\(\\Omega(\\log k)\\) steps for the specified partner comparison,\n  even allowing unequal clocks.\n\\end{itemize}\n\\end{theorem}",
+      "title_tex": "Descent in the adaptive set"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_unit.tex#theorem-14",
+      "labels": [],
+      "line": 14,
+      "source": "research_report/sections/landing_unit.tex",
+      "source_sha256": "a797c6b6cfd9a2e99f73a9235a5190627fe044ad6aefd01f694cc8e7cb83dcf0",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Sharp bounded comparisons]\nFor every positive \\(u\\) coprime to 3 there is a merger\nwith a positive \\(y\\in S\\) satisfying\n\n\\[\n y\\le48u+26,\\qquad t\\le5,\\qquad d\\le11,\\qquad o_d(y)\\le4.\n\\]\n\nHere \\(o_d\\) is the odd count before step \\(d\\). The constants 48 and\n26 are optimal, in that order, even allowing \\textbf{any finite collection}\nof pairs of shortcut words.\n\\end{theorem}",
+      "title_tex": "Sharp bounded comparisons"
+    },
+    {
+      "environment": "corollary",
+      "id": "research_report/sections/landing_unit.tex#corollary-30",
+      "labels": [],
+      "line": 30,
+      "source": "research_report/sections/landing_unit.tex",
+      "source_sha256": "a797c6b6cfd9a2e99f73a9235a5190627fe044ad6aefd01f694cc8e7cb83dcf0",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{corollary}[Initial halvings]\nSuppose \\(x=27k+20\\) is\nthe least nonconverging member of \\(S\\), equivalently \\(k\\) is the\nleast index whose landing orbit misses zero. Then\n\n\\begin{itemize}\n\\item\n  For every positive unit \\(u\\) sharing any future point with \\(x\\),\n  \\(48\\,\\operatorname{oddpart}(u)+26\\ge x\\).\n\\item\n  \\(v_2(x)\\le4\\). In the equality case \\(x=16u\\), the odd part \\(u\\)\n  must be \\(-1\\bmod256\\), with\n  \\(u\\bmod2187\\) in\n  \\(\\{35,224,278,548,710,764,953,1007,1736,1763,2006\\}\\).\n\\end{itemize}\n\\end{corollary}",
+      "title_tex": "Initial halvings"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_unit.tex#theorem-53",
+      "labels": [],
+      "line": 53,
+      "source": "research_report/sections/landing_unit.tex",
+      "source_sha256": "a797c6b6cfd9a2e99f73a9235a5190627fe044ad6aefd01f694cc8e7cb83dcf0",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[The four-halving obstruction]\nThe four-halving case cannot be eliminated by any\nfixed source deadline, even allowing unrestricted incoming arms.\nFor every integer \\(H\\ge1\\), take the progression\n\n\\[\n x=16u,\\qquad u\\equiv224\\bmod 3^{39},\\qquad\n u\\equiv-1\\bmod2^H,\\qquad u>0.\n\\]\n\nEach \\(x\\) belongs to \\(S\\). Among these \\(x\\), the relative natural\ndensity admitting any merger \\(T^a x=T^d y\\) with \\(y\\in S\\), \\(0<y<x\\),\n\\(a\\le4+H\\) and arbitrary \\(d\\) is \\textbf{less than 0.0334}. Pointwise,\nevery such merger needs \\(o_d(y)-o_a(x)\\ge37\\).\n\\end{theorem}",
+      "title_tex": "The four-halving obstruction"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_energy.tex#theorem-21",
+      "labels": [],
+      "line": 21,
+      "source": "research_report/sections/landing_energy.tex",
+      "source_sha256": "85240aeb72b45e65f8b15b77f63f0c3123f99b865f26ba1c4a429cd85d3b9c02",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Two-sided history estimate]\nFor each positive integer \\(s\\), any interval of \\(2^{2s}\\)\nconsecutive integers contains \\(O(2^{1.89s})\\) positive integers \\(y\\)\nsatisfying all three conditions below.\n\n\\begin{enumerate}\n\n\\item\n  Some actual history ending at \\(y\\) has exactly \\(v\\) odd inputs and\n  length at most \\((1+\\varepsilon)s\\).\n\\item\n  \\(o_j(y)\\ge\\rho j-\\varepsilon s\\) for every \\(1\\le j\\le s\\) and\n  \\(o_s(y)\\le\\rho s+\\varepsilon s\\).\n\\item\n  \\(o_{2s}(y)-o_s(y)\\ge(\\rho-\\varepsilon)s\\).\n\\end{enumerate}\n\\end{theorem}",
+      "title_tex": "Two-sided history estimate"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_images.tex#theorem-19",
+      "labels": [],
+      "line": 19,
+      "source": "research_report/sections/landing_images.tex",
+      "source_sha256": "fa5ebfc3c16d2aa6314913485f4fad0a36b6b2b7f7aaf32aba89e90a452559b9",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Image theorem]\nFor every integer \\(s\\ge1\\) and every interval \\(I\\)\nof \\(4^s\\) consecutive positive integers,\n\n\\[\n |T^{Ks}(I)|=O(4^{ps}).\n\\]\n\\end{theorem}",
+      "title_tex": "Image theorem"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_seed.tex#theorem-14",
+      "labels": [],
+      "line": 14,
+      "source": "research_report/sections/landing_seed.tex",
+      "source_sha256": "5875c5784ff4d2ee4cdf090f7aeb9815672dbbfc3b7ffcf04ab14fd53d530c65",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[First return via a seed]\nThere is an explicit decidable \\(\\mathcal J\\subseteq\\mathcal A\\)\nsuch that\n\n\\[\n \\#(\\mathcal J\\cap[0,H])=O(H^{\\theta-9\\cdot10^{-11}}).\n\\]\n\nEvery positive shortcut trajectory starting at \\(x\\) reaches 1 or\nsome \\(27k+20\\) with \\(k\\in\\mathcal J\\) in a strictly positive number\nof steps \\(O(1+\\log x)\\). Every \\(F\\)-orbit avoiding 0 therefore visits\n\\(\\mathcal J\\) infinitely often. Testing convergence only there is\nequivalent to Collatz.\n\\end{theorem}",
+      "title_tex": "First return via a seed"
+    },
+    {
+      "environment": "example",
+      "id": "research_report/sections/landing_seed.tex#example-104",
+      "labels": [],
+      "line": 104,
+      "source": "research_report/sections/landing_seed.tex",
+      "source_sha256": "5875c5784ff4d2ee4cdf090f7aeb9815672dbbfc3b7ffcf04ab14fd53d530c65",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{example}[A first return skipping two adaptive visits]\nThe least witnessing seeds for indices 69 and 188 are respectively\n927 and 495. From 69 the successive $F$ values are $117,198,167,188$.\nThe first two pass $\\mathcal A$ but fail $\\mathcal J$.\nThe first positive return to $\\mathcal J$ therefore takes four\nindex steps and sixteen shortcut steps.\n\\end{example}",
+      "title_tex": "A first return skipping two adaptive visits"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/landing_past.tex#lemma-9",
+      "labels": [],
+      "line": 9,
+      "source": "research_report/sections/landing_past.tex",
+      "source_sha256": "76b41836b15ae12a5464134c2c6874af484c0a28cce3a18ab717826dcb7e2f01",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Reverse histories]\nConsider the positive integers \\(y\\) admitting a history\n\n\\[\n y_0=y,\\quad T(y_i)=y_{i-1}\\quad (1\\le i\\le J(y)).\n\\]\n\nLet \\(m_i\\) count odd inputs among \\(y_1,\\ldots,y_i\\), and put\n\\(r_i=2^i/3^{m_i}\\). Require that \\(r_i\\le 2^{109}\\) for every\n\\(0\\le i\\le J(y)\\) in that history. Every interval of \\(H\\) consecutive\nintegers contains \\(O(H^p)\\) such endpoints. Any fixed positive upper\nbound in place of \\(2^{109}\\) works with a corresponding implied constant.\n\\end{lemma}",
+      "title_tex": "Reverse histories"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_uniform.tex#theorem-13",
+      "labels": [],
+      "line": 13,
+      "source": "research_report/sections/landing_uniform.tex",
+      "source_sha256": "05a1d1759848079ae27f9e4b888d32acd1aeb0fcc9990ae9f90aa97b46a095d3",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Recurrent set on arbitrary intervals]\nThere is a decidable \\(\\mathcal U\\subseteq\\mathcal A\\)\nvisited infinitely often by every \\(F\\)-orbit avoiding zero, with\n\n\\[\n \\#(\\mathcal U\\cap[a,a+H))=O(H^{\\theta-10^{-12}})\n \\qquad (H\\ge1).\n\\]\n\\end{theorem}",
+      "title_tex": "Recurrent set on arbitrary intervals"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/landing_tao.tex#proposition-93",
+      "immediately_following_proof_id": "research_report/sections/landing_tao.tex#proof-103",
+      "labels": [],
+      "line": 93,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[Passing fixed targets to indices]\nFor each fixed $a\\ge0$, the fractions of $1\\le k\\le X$ for which\nthe shortcut orbit of $k$ reaches $27a+20$ and for which the $F$ orbit\nof $k$ reaches $a$ differ by $O_a(1/\\sqrt{\\log X})$ if $a>0$.\nFor $a=0$ compare reaching one under the shortcut to reaching zero\nunder $F$. Under the fixed-target input above, each $F$ target has\npositive lower natural density of predecessors. In particular, under\nthat input convergence on a set of indices of upper natural density\none would imply Collatz.\n\\end{proposition}",
+      "title_tex": "Passing fixed targets to indices"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_tao.tex#theorem-156",
+      "immediately_following_proof_id": "research_report/sections/landing_tao.tex#proof-169",
+      "labels": [
+        "land:tv"
+      ],
+      "line": 156,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Transport on the section]\\label{land:tv}\nFor some $c>0$, as $X\\to\\infty$,\n\\[\n d_{\\rm TV}\\big((P_X)_*\\nu_{X^\\alpha},\\nu_X\\big)\n +d_{\\rm TV}\\big((Q_X)_*\\nu_{X^\\alpha},\\nu_X\\big)\n       \\ll(\\log X)^{-c}.\n\\]\nIn addition $\\nu_X(\\partial)\\ll X^{-c}$. If one assumes the\nnatural-counting comparison (13) of Mazur's Theorem 3.1 cited in\nSection~\\ref{land:talk}, replacing $K_{X^{\\alpha^2}}$ in $\\nu_X$\nby a uniform integer of the same interval changes that law by\n$O((\\log X)^{-c})$, with a possibly smaller $c$.\n\\end{theorem}",
+      "title_tex": "Transport on the section"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/landing_tao.tex#theorem-253",
+      "immediately_following_proof_id": "research_report/sections/landing_tao.tex#proof-267",
+      "labels": [
+        "land:clock"
+      ],
+      "line": 253,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Time to an almost bounded landing]\\label{land:clock}\nFor every real function $f(k)\\to\\infty$ such that\n$\\log f(k)=o(\\log k)$, we have, in logarithmic density,\n\\[\n \\left(\\frac{h_f(k)}{\\log_2 k},\\frac{\\sigma_f(k)}{\\log_2 k}\\right)\n \\longrightarrow\n \\left(\\frac1d,\\frac1\\Delta\\right)\n =(0.63471069\\ldots,\\,4.81884168\\ldots).\n\\]\nThus for each fixed tolerance the exceptional set has logarithmic\ndensity zero. Assuming the uniform-source comparison in\nTheorem~\\ref{land:tv}, the same convergence holds in natural density.\nThe threshold may vary nonmonotonically. It cannot be fixed at zero.\n\\end{theorem}",
+      "title_tex": "Time to an almost bounded landing"
+    },
+    {
+      "environment": "corollary",
+      "id": "research_report/sections/landing_tao.tex#corollary-317",
+      "immediately_following_proof_id": "research_report/sections/landing_tao.tex#proof-325",
+      "labels": [],
+      "line": 317,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{corollary}[Slowly growing moduli]\nThe conclusion about both clocks holds in probability on each harmonic\nblock $[z,z^\\alpha]$ restricted to any nonempty union of classes modulo\n$M=2^a3^q$ with $a+q=o(\\sqrt{\\log z})$. With the external uniform\ncomparison it holds for the uniform law on this restricted block and\non $[1,Z]$ with $a+q=o(\\sqrt{\\log Z})$. In particular we may condition\non the nested tests at any such ternary depth.\n\\end{corollary}",
+      "title_tex": "Slowly growing moduli"
+    },
+    {
+      "environment": "corollary",
+      "id": "research_report/sections/landing_tao.tex#corollary-351",
+      "immediately_following_proof_id": "research_report/sections/landing_tao.tex#proof-359",
+      "labels": [],
+      "line": 351,
+      "source": "research_report/sections/landing_tao.tex",
+      "source_sha256": "ec8ba135dc8ff4f30c54d9a5533d0ee302f8f435a71d15db850633a4daee3920",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{corollary}[Power descent within the adaptive family]\nFor each fixed $\\epsilon>0$, all but an $O(e^{-c_\\epsilon d})$\nrelative fraction of $k\\in B_d$ from Section~\\ref{land:partners}\nreach zero or an index in $\\mathcal J\\subseteq\\mathcal A$ below\n$k^\\epsilon$ in $O_\\epsilon(d)$ shortcut steps at positive time.\nHere $d$ denotes ternary depth. This assertion uses neither of\nMazur's inputs.\n\\end{corollary}",
+      "title_tex": "Power descent within the adaptive family"
     },
     {
       "environment": "theorem",

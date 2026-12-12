@@ -2,7 +2,7 @@
 
 [Read the guide](collatz_research_guide.md) · [Open the PDF](collatz_research_guide.pdf) · [Read the research report](../research_report/README.md) · [Run the Lean project](../lean/README.md) · [Resume the research](../CONTINUATION.md)
 
-The **12 December 2026** edition explains the research through #48 and the new Lean development. **The conjecture remains open.** The guide keeps original targets, actual parity guards and the difference between relative density and coverage of each input visible throughout.
+The **12 December 2026** edition includes the landing dynamics, the general Lean theorem and the new work on sparse visits and smaller sources. **The conjecture remains open.** The guide keeps original targets, actual parity guards and the difference between relative density and coverage of each input visible throughout.
 
 ## Where to start
 
@@ -10,13 +10,18 @@ The **12 December 2026** edition explains the research through #48 and the new L
 |---|---|---|
 | Learn the shortcut map, actual words and induction | Chapters 1–3 and §4.1 | [Basic definitions in Lean](../lean/Collatz/Basic.lean) |
 | Compute the first return to 20 modulo 27 | §4.18, Theorem S30, including examples and a proof of termination | [Report §64](../research_report/sections/december_return.tex) and the [Lean evaluator](../lean/Collatz/Return.lean) |
+| Compare the densities in the literature | §3.12 | [Report §67](../research_report/sections/landing_prior.tex) and [literature notes](../research_directions/sparse-formalization-2026-12-12/LITERATURE.md) |
+| Compute $F$, the nested ternary tests and the adaptive first return | §§4.19–4.21, S31–S33 | [General theorem in Lean](../lean/Collatz/Sparse.lean) and [worked tests](../research_directions/sparse-formalization-2026-12-12/README.md) |
+| Find a smaller adaptive source and test four initial halvings | §§4.22–4.23, S34–S35 | [Adaptive partners](../research_directions/sparse-descent-2026-12-12/adaptive/README.md) and [bounded mergers](../research_directions/sparse-descent-2026-12-12/inverse/README.md) |
+| Compare the modified maps and the two new return tests | §§6.13–6.15, D14–D16 | [Formal modifications](../lean/MODIFICATION.md) and [proofs and commands](../research_directions/sparse-descent-2026-12-12/README.md) |
+| Compare the lecture estimates and compute both time constants | §§6.16–6.17, D17–D18 | [Tao’s slides](https://terrytao.wordpress.com/wp-content/uploads/2020/02/collatz.pdf) and [report §§77–78](../research_report/sections/landing_tao.tex) |
 | Test a possible least counterexample | §§4.14–4.15, S24–S26 | [Survivor study](../research_directions/survivor-constraints-2026-12-12/README.md) and [extended delays](../research_directions/affine-coalescence-2026-12-12/DELAYS.md) |
 | Choose a smaller source and follow both remaining cases | §§4.16–4.17, S27–S29 | [Comparison](../research_directions/affine-coalescence-2026-12-12/BRIDGE.md) and [equivalence](../research_directions/affine-coalescence-2026-12-12/GLOBAL.md) |
 | Compare Mersenne ascents and understand the exceptions | §§5.13–5.16, E24–E29 | [Explicit reductions](../research_directions/survivor-constraints-2026-12-12/GAPS.md), [individual restrictions](../research_directions/affine-coalescence-2026-12-12/POINTWISE.md) and [simultaneous delays](../research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md) |
 | Prove the long-ascent estimate and the coalescence law | §§6.8–6.12, D8–D13 | [Affine pairs](../research_directions/affine-coalescence-2026-12-12/COALESCENCE.md) and [progressions](../research_directions/affine-coalescence-2026-12-12/DESCENT.md) |
 | Understand symbolic methods and continue the investigation | Chapters 7–9 | [Handoff](../CONTINUATION.md) and [branch history](../research_directions/BRANCHES.md) |
 
-Chapter 10 registers 127 components. The [file index](source_index.md) and [manifest](source_manifest.json) cover all 2,079 tracked files outside the guide at the [report checkpoint](https://github.com/vkuncak/collatz/tree/bcde9ab0154024779db0d7970cc2959f23690932). The guide's own generated files are checked separately. Chapter 11 and the [report catalogue](report_results.json) retain 484 statement and 463 proof environments from all 171 report inputs. These include definitions, examples, conditional results and remarks. Chapter 12 preserves the [bibliography](references.bib) and [source variants](bibliography_catalogue.json).
+Chapter 10 registers 131 components. The [file index](source_index.md) and [manifest](source_manifest.json) cover all 2,176 tracked files outside the guide at the [report checkpoint](https://github.com/vkuncak/collatz/tree/27c546d45036738731a2209d131194b2eab386c1). The guide's own generated files are checked separately. Chapter 11 and the [report catalogue](report_results.json) retain 505 statement and 481 proof environments from all 184 report inputs. These include definitions, examples, conditional results and remarks. Chapter 12 preserves the [bibliography](references.bib) and [source variants](bibliography_catalogue.json).
 
 ## Reproduce
 

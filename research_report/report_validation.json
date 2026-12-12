@@ -1,10 +1,10 @@
 {
   "date": "2026-12-12",
-  "snapshot": "2fca611c0b427e2e8ec12379f6f2d1d21cfeb150",
-  "baseline_main": "552f66ba8f9be0a5febe29b5930c9dec6b2fed17",
-  "pdf_sha256": "aa2570678ae5ae78026433bdba359966cddc073caf4c27bf8a4e1d391456c65c",
-  "pages": 535,
-  "compiler": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+  "snapshot": "a0d77cf31a7e9c129ae6536d3e59f3751932f473",
+  "baseline_main": "bbed05035c6a3c9ea3f3a148054ee7205b342bf5",
+  "pdf_sha256": "2b2dd25e9b05e3822eb3fcaa09cdbece4b28b42275ea148197147d8a67463ead",
+  "pages": 577,
+  "compiler": "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.20",
   "build": "latexmk via research_report/build.sh with TeX Live",
   "log_counts": {
     "Overfull": 0,
@@ -12,125 +12,76 @@
     "LaTeX Warning": 0,
     "Missing character": 0,
     "Undefined control sequence": 0,
-    "There were undefined references": 0
+    "There were undefined references": 0,
+    "Citation `": 0
   },
-  "metadata": "Source counts are integrity and coverage checks. They are not counts of independently verified results.",
-  "compiled_inputs": 171,
+  "compiled_tex_inputs": 184,
+  "prior_preserved_verbatim": {
+    "statements": 484,
+    "proofs": 463,
+    "source": "bbed05035c6a3c9ea3f3a148054ee7205b342bf5:guide/report_results.json"
+  },
+  "statement_environments": 505,
+  "proof_environments": 481,
   "uncompiled_sections": [],
-  "statement_environments": 484,
-  "proof_environments": 463,
-  "inherited_statements_byte_identical": 444,
-  "inherited_proofs_byte_identical": 423,
-  "comparison": "Ordered (file, literal TeX) for statements and proofs, via guide/catalogue.py report_catalogue, excluding the 14 new december_ files in the updated tree.",
-  "first_page_by_new_section": {
-    "strategy": {
-      "section": 51,
-      "page": 368
-    },
-    "least": {
-      "section": 52,
-      "page": 379
-    },
-    "early": {
-      "section": 53,
-      "page": 382
-    },
-    "late": {
-      "section": 54,
-      "page": 384
-    },
-    "density": {
-      "section": 55,
-      "page": 386
-    },
-    "delay": {
-      "section": 56,
-      "page": 389
-    },
-    "align": {
-      "section": 57,
-      "page": 393
-    },
-    "coalescence": {
-      "section": 58,
-      "page": 396
-    },
-    "applications": {
-      "section": 59,
-      "page": 400
-    },
-    "bridge": {
-      "section": 60,
-      "page": 402
-    },
-    "descent": {
-      "section": 61,
-      "page": 405
-    },
-    "individual": {
-      "section": 62,
-      "page": 409
-    },
-    "allgaps": {
-      "section": 63,
-      "page": 412
-    },
-    "return": {
-      "section": 64,
-      "page": 415
-    }
-  },
-  "linked_distinct_source_files_at_snapshot": 462,
-  "missing_linked_source_files": [],
-  "links_check": "Extract PDF annotations with PyMuPDF. Resolve the pinned repository blob paths in the Git tree. External sites not retested.",
-  "text_blocks_outside_page": 0,
-  "source_hashes": 1185,
-  "source_macro_paths": 439,
-  "research_replay": [
-    "check_centers.py",
-    "check_anchors.cpp",
-    "check_density.py",
-    "check_gaps.py",
-    "check_product.py",
-    "check_pairs.py",
-    "check_mersenne.py",
-    "check_delays.py"
+  "pdf_local_links_checked_at_snapshot": 827,
+  "layout": "Scanned all text blocks for page overflow and unresolved or corrupted text. Rendered representative pages with Poppler.",
+  "rendered_pages": [
+    1,
+    421,
+    425,
+    426,
+    427,
+    433,
+    441,
+    447,
+    450,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457
   ],
-  "scope": "Finite controls, source integrity and typesetting. The asymptotic proofs require mathematical review. Six Lean modules replayed in lean/, 15 axiom audits and 13 executable guards. No external convergence verification or formal replay of earlier research components.",
-  "visual_review": {
-    "initial_part_VIII_sample": [
-      1,
-      368,
-      373,
-      379,
-      382,
-      384,
-      386,
-      389,
-      393,
-      396,
-      400,
-      402,
-      404,
-      405,
-      409,
-      412,
-      414
-    ],
-    "final_build_sample": [
-      1,
-      414,
-      415,
-      416
-    ],
-    "method": "Rendered title, section starts and selected proofs as contact sheets. Page 414 also inspected at reading size in the first build. Rechecked title, transition and new section 64 after adding the formalization. No clipping or overlap observed."
+  "page_map": {
+    "VIII Survivor constraints, affine comparisons and direct descent": 368,
+    "Exact certificate domains and the change of strategy": 369,
+    "A simultaneous restriction at every prefix": 380,
+    "A lower bound for every meeting through the exit": 383,
+    "A density theorem for unrestricted incoming arms": 385,
+    "Uniform early density bounds on the two stress progressions": 387,
+    "Unbounded delay after the prescribed exit": 390,
+    "Matching different ascent lengths on the residual branch": 394,
+    "Coalescence of affine pairs": 397,
+    "From binary classes to the residual sequence": 401,
+    "One smaller source for every repetition count": 403,
+    "Direct descent beyond the free binary digits": 406,
+    "Pointwise separation on an individual post-ascent word": 410,
+    "Simultaneous delay for every smaller Mersenne exponent": 413,
+    "A computable first return and a formal cycle theorem": 416,
+    "IX Sparse visits, smaller sources and two-sided counting": 418,
+    "Landings on natural indices": 419,
+    "Nested ternary tests and a sparse first return": 421,
+    "Sufficiency in the literature and a backward obstruction": 425,
+    "Convergence after sparse changes to the map": 427,
+    "A sharper count using every suffix": 431,
+    "Smaller adaptive partners and strict return descent": 433,
+    "Sharp bounded comparisons and four initial halvings": 437,
+    "Counting balanced incoming and outgoing histories": 441,
+    "Common-time images and the number of values on one orbit": 444,
+    "A smaller recurrent set with logarithmic access": 447,
+    "Counting endpoints with a controlled past": 449,
+    "Uniform sparsity below the entropy exponent": 450,
+    "What the density estimates count": 452,
+    "First-passage transport and the time to a small landing": 454,
+    "Appendices": 458,
+    "Certified families and complete finite parsers": 458
   },
-  "lean_replay": {
-    "toolchain": "leanprover/lean4:v4.37.0-rc1",
-    "module_count": 6,
-    "axiom_audits": 15,
-    "examples_checked": 13,
-    "record": "lean/verification.txt",
-    "scope": "Section 64 and the basic maps. Separate from archived proof artifacts."
-  }
+  "checks": [
+    "python3 research_report/check_sources.py",
+    "python3 tools/check_historical.py",
+    "Lean 4.37.0-rc1 clean run in lean/modification_verification.txt",
+    "Research checks in research_directions/sparse-descent-2026-12-12/README.md"
+  ],
+  "scope": "Only the indicated Lean theorems are formal. The Subspace Theorem arguments, sharper exponents and finite certificates are ordinary mathematics. No replay of historical Lean receipts or published external convergence computations."
 }

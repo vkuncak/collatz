@@ -1,6 +1,6 @@
 # 4. Smaller-source mergers on a sufficient set
 
-The strongest global connection presently available to the project's explicit certificate machinery is the set
+Our starting point for explicit certificates is the progression
 
 $$
 S=\{27k+20:k\ge0\}.
@@ -993,7 +993,127 @@ open Collatz
 
 The rank may increase on leaving $S$. It bounds the time to **one** decision. It gives no bound on the number of successive visits before convergence. Finding an actual member of `CycleVisit` would itself settle the conjecture negatively. See [report §64](../research_report/sections/december_return.tex) and the [Lean checks](../lean/verification.txt).
 
-## 4.19. Reading and continuation map
+## From a visit to an index
+
+Theorem S30 lets us work entirely with natural numbers again. In the rest of this chapter, $F$ denotes the **landing index map**. This convention is local, since some earlier examples used $F$ for a particular affine branch. Write
+
+$$
+P(k)=27k+20,\qquad F(k)=\left\lfloor L(P(k))/27\right\rfloor,
+$$
+
+where $L$ stops at the next member of $S$ or at 1. We combine a landing at 20 with termination at 1. Both give the absorbing index 0. Keep `indexStep?` if the distinction matters.
+
+| Start $k$ | $P(k)$ | Shortcut steps | $L(P(k))$ | $F(k)$ |
+|---:|---:|---:|---:|---:|
+| 7 | 209 | 3 | 236 | 8 |
+| 8 | 236 | 6 | 101 | 3 |
+| 3 | 101 | 12 | 20 | 0 |
+| 0 | 20 | 6 | 1 | 0 |
+
+**Proposition S31 (what survives compression).** Every positive start converges if and only if every index reaches zero. Any positive cycle of $F$ lifts to a nontrivial shortcut cycle, and conversely every nontrivial shortcut cycle gives such an index cycle. On a branch returning to $S$ in $g$ steps with $o$ odd inputs we have
+
+$$
+ F(2^g m+a)=3^o m+b,\qquad m\ge0,
+$$
+
+for the appropriate residue $a$ and output $b$.
+
+**Reason.** First enter $S$ or finish at 1. A positive index loop concatenates actual words. Conversely, sampling at all visits around a cycle returns to the same index. For the formula, increase the original input by $27\cdot2^g$. After $i$ steps the difference is $27\cdot2^{g-i}3^{o_i}$. Every earlier parity and tested residue agrees. A path ending in $S$ cannot first hit 1. See [the index development](../lean/Collatz/Index.lean) and [report §65](../research_report/sections/landing_index.tex).
+
+## A test on more and more ternary digits
+
+Six indices modulo 27 correspond to six values modulo 729. For example $k=6$ represents $182$. Let $R$ be the union of the shortcut classes $182,263,425,506,668,722\bmod729$. Every trajectory avoiding 1 visits $R$ infinitely often by [the six-class rank](../lean/Collatz/Six.lean). What more can we demand of a visit?
+
+**Theorem S32 (the nested theorem in Lean).** There are explicit lists $A_d$ of distinct residues modulo $3^d$, $d\ge3$, with
+
+$$
+ A_3=\{6,9,15,18,24,26\},\qquad A_{d+1}\bmod 3^d\subseteq A_d.
+$$
+
+For each fixed $d$, every $F$-orbit avoiding 0 visits $A_d$ infinitely often. On a positive cycle **one position passes every depth**. Moreover $|A_d|\le729(3^d)^{19/20}$.
+
+| Depth $d$ | 3 | 4 | 6 | 8 | 10 | 13 |
+|:---|---:|---:|---:|---:|---:|---:|
+| Modulus | 27 | 81 | 729 | 6,561 | 59,049 | 1,594,323 |
+| Survivors | 6 | 15 | 69 | 348 | 2,177 | 31,516 |
+
+**How to run the test.** Start at $27k+20$ in $R$. To construct a possible history backwards, either double $v$ or, when $v\equiv2\bmod3$, replace it by $(2v-1)/3$. Both choices undo an actual step. After $j$ choices including $o$ odd inversions, keep the node only if it is coprime to 3 and
+
+$$
+ 200j-317o\le P_{\rm tab}(v\bmod729).
+$$
+
+The [fixed table](../lean/Collatz/Sparse/Potential.lean) has maximum 502. The goal is $d-3$ odd inversions. Thus a finite search of depth $\lfloor(317(d-3)+502)/200\rfloor$ suffices. At depth three the search succeeds immediately. One more odd inversion costs one extra ternary digit. Dividing by three loses that digit, and the remaining six digits of the shortcut value suffice for the table. Truncating a successful history proves nesting.
+
+**Why visits are guaranteed.** Score a forward segment by $317o-200j$. Above 16,384 this score dominates 200 times the base-two logarithm of the actual gain, with a strictly positive margin at every odd step. Lean checks convergence below this threshold directly. Thus the score eventually exceeds any fixed threshold along a trajectory avoiding 1. At a visit to $R$ with the largest score seen so far among such visits, the table bounds the negative score of every incoming suffix. That very trajectory supplies the inverse choices. Restart on each tail. For a finite cycle, if every position failed at some depth, the maximum of those depths would exclude them all. This proves the common-witness claim without any bound on cycle length.
+
+The count uses the other end of a parity word. A word with $h=d-3$ odd inputs fixes one endpoint modulo $3^h$. It allows at most $3^6$ lifts to the full modulus. The length budget bounds the number of words by a binomial coefficient. [Report §66](../research_report/sections/landing_sparse.tex) explains the exact integer estimate and [§69](../research_report/sections/landing_ballot.tex) uses the restriction on every suffix for a sharper ordinary proof.
+
+## One decidable set and its first return
+
+Choosing a larger depth once and for all leaves a periodic set of positive density. To get density zero, choose the depth **at the current visit**. Define
+
+$$
+ D(k)=\max(3,\lfloor\log_3 k\rfloor),\qquad
+ \mathcal A=\{k:k\bmod3^{D(k)}\in A_{D(k)}\},
+$$
+
+with $D(0)=3$.
+
+**Theorem S33 (adaptive visits in Lean).** An index orbit avoiding zero visits $\mathcal A$ infinitely often, even if it must also pass any one prescribed depth at the same visit. In every interval of $H$ consecutive indices the number of candidates is at most $4374H^{19/20}$. The Collatz conjecture is equivalent to convergence just on $\mathcal A$.
+
+**Reason.** After $o$ odd steps the value is at most $2^o x$ from start $x$. Since $\log_3 2<1$, late records have enough history to pay for their own depth. For the interval estimate take $d=\lfloor\log_3 H\rfloor$. Above $3^d$ a candidate projects into $A_d$, and each residue occurs at most three times. Below $3^d$ use successive ternary shells and sum the geometric bounds. Handle $H<27$ by counting everything.
+
+The [Lean theorem](../lean/Collatz/Sparse.lean) gives a strictly positive time $O(d+\log(x+1))$ in shortcut steps to 1 or a simultaneous visit from **every** positive start. The bound excludes the work of evaluating the predicate. There is no bound here on how many returns a cycle may have. Let $G$ be the first positive $F$-return to $\mathcal A$ or zero.
+
+```lean
+import Collatz.Sparse
+open Collatz Collatz.Sparse
+
+#eval A 3                          -- [6, 9, 15, 18, 24, 26]
+#eval decide (Ad 4 42)             -- true
+#eval adaptive_hits.gap 20149203   -- 3 steps of F
+#eval sparseStep 20149203          -- 168099
+```
+
+The table counts candidate indices. It gives no visit frequency and no reason to expect that every state on a hypothetical cycle passes the test.
+
+## How a smaller adaptive partner works
+
+For induction within $\mathcal A$, returning to a smaller member of $S$ is insufficient by itself. We need a smaller **adaptive** index or another proof of termination. Here is a family where the smaller partner can be chosen in advance.
+
+**Theorem S34 (actual adaptive descents).** Let $d\ge3$ and restrict to
+
+$$
+ 3^d\le k<3^{d+1},\qquad
+ 3^{\lceil349d/700\rceil+19}\mid 4k+3.
+$$
+
+Then $a=(k-6)/9$ and $k$ are both adaptive, with $0<a<k$. At least $\Omega(X^{351/700})$ indices below $X$ have a certified strict descent under $G$ in exactly two $F$ steps. Arbitrarily long runs of increasing $G$ steps also occur.
+
+**Worked comparison.** Write $y=27a+20$, so $x=27k+20=9y+2$. The high ternary valuation supplies two inverse doublings and a long string of odd inversions. A [finite certificate](../research_directions/sparse-descent-2026-12-12/adaptive/inverse_budget.cpp) verifies how to finish both histories for every lift. If $y=46+64m$ then $x=416+576m$. The shortcut words `011100` from $y$ and `000001` from $x$ have the same first landing $20+27m$. Its index is $19\bmod27$, so both adaptive searches continue. If the next word is $1^r00$ with $6\le r\le10$, then the common endpoint $z$ satisfies
+
+$$
+ 4z+1=(3/2)^r(21+27m),\qquad z<15(21+27m)<x .
+$$
+
+The score increase on the smaller arm is $117r-649>0$. Extending its successful history proves that $z$ is an adaptive visit. These are fixed binary conditions in a ternary progression and therefore account for a positive proportion there. The progression has order $3^{351d/700}$ members. See [report §70](../research_report/sections/landing_partners.tex) for the proof and the complementary increasing runs. The estimate for this progression alone leaves other adaptive classes open.
+
+## What a least failure in the full progression must look like
+
+**Theorem S35 (four initial halvings).** For every positive $u$ coprime to three, some $y\in S$ satisfies
+
+$$
+ T^t u=T^j y,\qquad t\le5,\quad j\le11,\quad y\le48u+26.
+$$
+
+The coefficient 48 and then the offset 26 are sharp over finite families of word pairs. Consequently the least nonconverging $x\in S$, if it exists, satisfies $v_2(x)\le4$.
+
+**How to use the bound.** The odd part of every merging unit is also a failing input. Apply the table to that odd part and use minimality to get $x\le48\,\mathrm{oddpart}(u)+26$. For $v_2(x)=5$ the odd part is $4\bmod27$, where the table improves the slope below 32. At $v_2(x)=4$, write $x=16u$. Only eleven classes of $u\bmod2187$ survive and $u\equiv-1\bmod256$. This argument uses minimality in all of $S$.
+
+The [proof and checker](../research_directions/sparse-descent-2026-12-12/inverse/README.md) explain a remaining difficulty. Prescribe $u\equiv224\bmod3^{39}$ and $u\equiv-1\bmod2^H$. For every $H\ge1$, less than $3.34\%$ in relative natural density admit a smaller $S$ merger by source time $4+H$, even allowing an arbitrarily long incoming arm. Later meetings remain possible. See [report §71](../research_report/sections/landing_unit.tex).
+
+## Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.
 

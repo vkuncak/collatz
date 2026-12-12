@@ -68,11 +68,16 @@ then develops the current sufficient-set program and the older
 arithmetic program. It finishes with density and symbolic methods,
 a complete repository map, and a concrete resumption protocol.
 
-This edition follows the [535-page report](../research_report/collatz_ordinal_report.pdf), including the research merged in pull requests 47 and 48. The two books serve different purposes. Read Chapters 4–6 here for the working examples and choices of comparison. Turn to Part VIII of the report for the full proofs, finite tables and estimates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
+This edition follows the [577-page report](../research_report/collatz_ordinal_report.pdf). Read Chapters 4–6 here for the examples and choices of comparison. Parts VIII and IX of the report give detailed arguments and finite certificates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
 
 | Question | Guide results | Report sections |
 |---|---|---|
 | How do I compute a first return to the sufficient set? | S1, S30 | 64 |
+| How sparse can the landing set be? | S31–S33, D16 | 65–66, 74–76 |
+| What do earlier results say? | Chapter 3, D14 | 67–69 |
+| Which actual sources have smaller partners? | S34–S35 | 70–71 |
+| How do past and future constraints interact? | D15 | 72–73 |
+| How many starts reach a target, and how soon? | D17–D18 | 77–78 |
 | Which prefixes could survive, and for how long? | S24–S26 | 52–56 |
 | Can we choose a smaller member of the same set? | S27–S29 | 60 |
 | Does a different ascent length help? | E24–E26, D11 | 57–59 |

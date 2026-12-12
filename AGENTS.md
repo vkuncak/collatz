@@ -12,6 +12,15 @@ Do not infer closeness to a proof from the number of intermediate results.
 
 ## Current research priority
 
+Start with [the pointwise questions](research_directions/sparse-descent-2026-12-12/README.md)
+and guide §9.2. For induction on the adaptive set, follow the exceptional
+dyadic classes for the smaller partner $(k-6)/9$ with unequal clocks.
+For the least failure in the whole progression, keep the four-halving
+obstruction and try comparisons past the exact odd run. The new image
+bound limits the number of exceptional endpoints. It does not eliminate
+individual exceptions. Separate original trajectories from the two
+[modified maps](lean/MODIFICATION.md) verified in Lean.
+
 Use [the general sparse theorem](lean/Collatz/Sparse.lean) and
 [its proof outline](research_directions/sparse-formalization-2026-12-12/README.md).
 The nested tests, adaptive sufficient set, uniform $19/20$ bound and
@@ -93,6 +102,12 @@ offers original-target descent or a smaller-source merger on an explicit
 unbounded parameter set; the existing endpoint deadline is not mandatory.
 
 ## Consolidated checkpoint workflow
+
+[PR #54](https://github.com/vkuncak/collatz/pull/54) uses
+`research/sparse-descent-2026-12-12` from verified main at
+`bbed05035c6a3c9ea3f3a148054ee7205b342bf5`, the merge of #53.
+The [registry](research_directions/BRANCHES.md) and
+[handoff](CONTINUATION.md) record the proofs, checkpoints and ownership.
 
 [PR #53](https://github.com/vkuncak/collatz/pull/53) uses
 `lean/sparse-index-2026-12-12` from verified main at

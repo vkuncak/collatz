@@ -1,0 +1,58 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+lake build Collatz Collatz.Six
+Build completed successfully (37 jobs).
+lake env lean CheckSix.lean
+[(0, 0, 1, 0, 0),
+ (1, 6, 2, 9, 2),
+ (2, 9, 1, 24, 5),
+ (3, 15, 2, 33, 7),
+ (4, 18, 1, 6, 1),
+ (5, 24, 1, 15, 3),
+ (6, 26, 3, 0, 0),
+ (7, 33, 1, 42, 9),
+ (8, 36, 2, 6, 1),
+ (9, 42, 1, 0, 0),
+ (10, 45, 3, 36, 8),
+ (11, 51, 2, 0, 0)]
+[1, 2, 5, 3, 7, 9, 0, 0, 0, 0, 0, 0]
+'Collatz.sixRank_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.sixRank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.one_or_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.recurrent_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.cycle_hits_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.six_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.IndexHits.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.IndexHits.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.IndexHits.enumerates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.IndexHits.reaches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.IndexHits.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.good_recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.good_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.good_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.sixStep_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.label_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.expand_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.packed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.packed_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.packed_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.packed_conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env leanchecker -v Collatz
+replaying Collatz.Loops
+replaying Collatz.Lift
+replaying Collatz.Repetitions
+replaying Collatz.Landing
+replaying Collatz.Rank
+replaying Collatz.Dynamics
+replaying Collatz.Residues
+replaying Collatz.Return
+replaying Collatz.Index
+replaying Collatz.Compression
+replaying Collatz.Basic
+replaying Collatz.IndexHits
+replaying Collatz.Hit
+replaying Collatz.Branches
+replaying Collatz.Six
+replaying Collatz.Peaks
+replaying Collatz

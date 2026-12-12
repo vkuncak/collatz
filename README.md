@@ -17,6 +17,15 @@ and finite experiments keep their separate scopes.
 
 Every nontrivial positive cycle **visits** $S=20+27\mathbb Z_{\ge0}$. The Lean proof covers the ordinary and shortcut maps. A decreasing natural-number rank gives a terminating search for one or a member of $S$. From a visit on a nontrivial cycle, `cycleStep` returns the first later visit on the same cycle. The executable evaluator `next?` also works on concrete members of $S$. For example `next? 47` gives `some 182`, while `next? 20` gives `none`. A positive return loop is equivalent to a nontrivial shortcut cycle. No such cycle is known.
 
+## Which indices matter?
+
+Every nonconverging index orbit visits the union of 6, 9, 15, 18,
+24 and 26 modulo 27 infinitely often. The [Lean return map](lean/Collatz/Six.lean)
+works on their consecutive labels. The new [index restrictions](research_directions/index-restrictions-2026-12-12/README.md)
+include a separate proof of a computable sufficient set of density
+zero and an exact test for a smaller one-jump predecessor. These
+extend the published guide and report.
+
 ## The map on indices
 
 Write $x=27k+20$. The self-map $F(k)=\lfloor L(x)/27\rfloor$ uses the

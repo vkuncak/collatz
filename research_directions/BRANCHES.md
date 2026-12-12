@@ -1,6 +1,27 @@
 # Consolidated branch map
 
-## Active checkpoint · 12 December 2026 · #51
+## Active checkpoint · 12 December 2026 · #52
+
+[PR #51](https://github.com/vkuncak/collatz/pull/51) merged on main at
+`a65cdcc6bcd38c97f6f5f9ff0b51ac8f7d423d40`, with the same tree as
+published second parent `6a8beac0d12ffaa84a51759d86c206205795108a`.
+The single branch `research/index-restrictions-2026-12-12` starts
+there, with no other imports. Publication is through
+[PR #52](https://github.com/vkuncak/collatz/pull/52). The lead owns
+the packed map, nested and asymptotic results, integration, checks
+and publication. Parallel contributions cover the Lean rank, the
+general first-return construction, finite graph covers and the
+least-counterexample sieve.
+
+| Checkpoint | Result |
+|---|---|
+| [39c20a8](https://github.com/vkuncak/collatz/commit/39c20a895e1800b699f58044cd502c9dcb785a04) | Six recurrent classes, first return and consecutive labels in Lean. |
+| [2e407b9](https://github.com/vkuncak/collatz/commit/2e407b9312439bbb7092626068f71e27b4e64452) | Matching upper and lower certificates for twelve finite residue graphs. |
+| [3bb6e18](https://github.com/vkuncak/collatz/commit/3bb6e1885db71c031635f987a33f7972aa597825) | Nested ternary tests, graph exponent, least-counterexample restrictions and checks. |
+
+[Index restrictions](index-restrictions-2026-12-12/README.md) · [Lean](../lean/Collatz/Six.lean) · [Handoff](../CONTINUATION.md) · [All checkpoints](https://github.com/vkuncak/collatz/pull/52/commits)
+
+## Archive · 12 December 2026 · #51
 
 [PR #50](https://github.com/vkuncak/collatz/pull/50) merged on main at
 `ced21eeea7921fabcb2b3e350f1adcdcede06036`. Its tree matches published

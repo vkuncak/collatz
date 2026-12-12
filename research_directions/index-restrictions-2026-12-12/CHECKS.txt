@@ -1,0 +1,55 @@
+Python 3.12.14
+python3 -B make_weights.py
+Matched 729 weights after 103 sweeps, maximum 516
+python3 -B check_graph.py
+m=  2 minimum= 2 edges=   96 max weight=  19
+m=  3 minimum= 2 edges=  154 max weight=  39
+m=  4 minimum= 4 edges=  192 max weight=  18
+m=  6 minimum= 3 edges=  310 max weight=  42
+m=  8 minimum= 8 edges=  384 max weight=  18
+m=  9 minimum= 3 edges=  476 max weight= 127
+m= 12 minimum= 5 edges=  622 max weight=  47
+m= 18 minimum= 5 edges=  954 max weight= 244
+m= 27 minimum= 6 edges= 1442 max weight= 516
+m= 81 minimum=12 edges= 4346 max weight= 776
+m=243 minimum=29 edges=13060 max weight= 791
+m=729 minimum=66 edges=39230 max weight=1288
+python3 -B check_minimum.py
+One jump: 4489 expanding words through 19 odd steps, 134 disjoint classes covering 9334988 / 43046721
+Two-jump construction checked in every ternary class through depth six
+Any number of jumps. Covered through each odd depth
+2 1 / 9
+3 4 / 27
+4 15 / 81
+5 48 / 243
+6 154 / 729
+7 501 / 2187
+8 1541 / 6561
+9 4763 / 19683
+10 14425 / 59049
+11 43876 / 177147
+12 134532 / 531441
+13 406456 / 1594323
+14 1231974 / 4782969
+15 3708292 / 14348907
+16 11185745 / 43046721
+17 33617201 / 129140163
+18 101168550 / 387420489
+Infinite ternary mass strictly between 0.2611 and 0.2714
+python3 -B sparse.py --check --depth 13
+16384 small starts checked, maximum steps to descent 105
+Potential range -1366 502
+Exact lifts through depth 8 and the strict exponent bound verified
+d= 3, modulus=       27, count=      6, fraction=0.2222222
+d= 4, modulus=       81, count=     15, fraction=0.1851852
+d= 5, modulus=      243, count=     30, fraction=0.1234568
+d= 6, modulus=      729, count=     69, fraction=0.0946502
+d= 7, modulus=     2187, count=    140, fraction=0.0640146
+d= 8, modulus=     6561, count=    348, fraction=0.0530407
+d= 9, modulus=    19683, count=    944, fraction=0.0479602
+d=10, modulus=    59049, count=   2177, fraction=0.0368677
+d=11, modulus=   177147, count=   5387, fraction=0.0304098
+d=12, modulus=   531441, count=  12104, fraction=0.0227758
+d=13, modulus=  1594323, count=  31516, fraction=0.0197676
+python3 -B jump.py --check
+First 12 packed outputs match Lean, 10000 labels and 15000 first returns verified.

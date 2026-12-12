@@ -1,5 +1,52 @@
 # Research continuation checkpoint
 
+## 12 December 2026 · Nested restrictions on landing indices
+
+[PR #51](https://github.com/vkuncak/collatz/pull/51) merged on main at
+`a65cdcc6bcd38c97f6f5f9ff0b51ac8f7d423d40`, with the same tree as
+published second parent `6a8beac0d12ffaa84a51759d86c206205795108a`.
+The single branch `research/index-restrictions-2026-12-12` starts
+there, with no other imports. Publication is through
+[PR #52](https://github.com/vkuncak/collatz/pull/52). The lead owns
+the packed map, nested and asymptotic results, integration, checks
+and publication. Parallel contributions cover the Lean rank, the
+general first-return construction, finite graph covers and the
+least-counterexample sieve.
+
+| Checkpoint | Result |
+|---|---|
+| [39c20a8](https://github.com/vkuncak/collatz/commit/39c20a895e1800b699f58044cd502c9dcb785a04) | Six recurrent classes, first return and consecutive labels in Lean. |
+| [2e407b9](https://github.com/vkuncak/collatz/commit/2e407b9312439bbb7092626068f71e27b4e64452) | Matching upper and lower certificates for twelve finite residue graphs. |
+| [3bb6e18](https://github.com/vkuncak/collatz/commit/3bb6e1885db71c031635f987a33f7972aa597825) | Nested ternary tests, graph exponent, least-counterexample restrictions and checks. |
+
+### Resume here
+
+Read the [restriction study](research_directions/index-restrictions-2026-12-12/README.md)
+and [Lean development](lean/Collatz/Six.lean). The first return to
+the six index residues `6,9,15,18,24,26 mod 27` or zero is total.
+Its packed labels are consecutive positive integers with terminal
+label 0. The kernel replay includes 17 modules and the 22 new
+dependency checks use only the three standard axioms.
+
+The [nested test](research_directions/index-restrictions-2026-12-12/SPARSE.md)
+retains 31,516 of 1,594,323 classes at depth 13. Choose depth
+`max(3, floor(log_3 k))` at each positive index for a computable
+set with at most $O(X^{0.95})$ candidates on every interval of
+length $X$. Every nonconverging orbit visits this set infinitely
+often. The [sharp graph exponent](research_directions/index-restrictions-2026-12-12/EXPONENT.md)
+bounds a method of proving sufficiency. Its lower bound is on
+projected walks, not on actual positive cycles.
+
+For the next step, distinguish induction on all indices from induction
+on the new set. The [one-jump test](research_directions/index-restrictions-2026-12-12/MINIMUM.md)
+gives an exact 134-class exclusion for the least counterexample
+among **all** indices. In the sparse set seek a landing at zero or
+a meeting with a smaller **sparse** source, keeping unequal clocks
+and the original size target. The sparse visiting theorem alone
+does not imply such a reduction. The extensions beyond the six
+classes have ordinary proofs with separate integer checks. Earlier
+guide and report snapshots are unchanged.
+
 ## 12 December 2026 · Dynamics of the landing index
 
 [PR #50](https://github.com/vkuncak/collatz/pull/50) merged on main at

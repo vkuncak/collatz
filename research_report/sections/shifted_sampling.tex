@@ -1,0 +1,171 @@
+\clearpage
+\section{A shift, a first return and a record}
+\label{shift:sampling}
+
+Two reductions answer different questions. A representative of a
+landing image can help prove \emph{universal} convergence even if it is
+larger than the source. To certify all starts up to a cutoff by
+strong induction, a larger representative requires a separate proof.
+We give the two sampling rules first and then turn to this size issue.
+
+\subsection{Compressing the index map}
+
+Keep $F$ from Section~65. The proofs linked below establish that if
+$k>0$ and $F(k)\ge k$, the image has a unique representative
+$j\equiv83\bmod128$ with $F(j)=F(k)$. We have $j\le192k+147$,
+improved to $144k+115$ for even $k$. On this class $F$ is bijective
+onto $f\not\equiv1\bmod3$. To invert, set $t=4f+3$, replace $t$
+by $2t/3$ while $3\mid t$, and halve once if the resulting value
+is $1\bmod3$. Return $128\lfloor t/3\rfloor+83$.
+For example $F(30)=F(4435)=87$.
+\source{research_directions/odd-landing-2026-12-12/UNIVERSAL.md}
+\source{lean/Collatz/ClassImage.lean}
+
+Retain either the entire class or just the representatives $H$ of
+images of nondecreasing positive steps. The latter consists of
+111 arithmetic progressions. At an omitted positive index follow
+strict descents until reaching a retained index, zero or an omitted
+nondecreasing step. In the last case replace its source by the unique
+retained representative of its image. This normalization terminates
+by induction on the index. Write $R$ for $F$ followed by normalization
+and set $R(0)=0$. The formal equivalence to convergence of the original
+map uses equality of the next image at a replacement.
+\source{research_directions/odd-landing-2026-12-12/TIGHTER.md}
+\source{lean/Collatz/SingleClass.lean}
+
+\begin{proposition}[Local descent in shifted coordinates]
+For $q>0$ write $A(q)=8q-1$ and $B(q)=1536q-45$. Then
+\[
+ F(A(q))=F(B(q))=9q-1,\qquad R(B(8q))=B(9q).
+\]
+While the second rule applies, $v_2(j+45)+v_3(j+45)$ drops by one
+per step even though $j$ increases.
+\end{proposition}
+\begin{proof}
+The physical path from $27A(q)+20$ has successive values
+$216q-7,324q-10,162q-5,243q-7$. The middle residues are 17 and 22.
+Inverting $9q-1$ as above gives $B(q)\in H$. Now
+$F(B(8q))=72q-1=A(9q)$, an omitted growing source. Its replacement
+is $B(9q)$. Thus $8(R(j)+45)=9(j+45)$, giving valuation changes
+$-3$ and $+2$.
+\end{proof}
+
+This uses a factorization into powers of two, powers of three and
+the remaining cofactor, as in the coordinates of \citet{williams2026}.
+Here the shift comes from the return map itself. The sum can rise
+at a switch, for example from 8 to 9 under $339\mapsto1107$.
+\source{research_directions/related-work-notes-2026-12-12/04-williams.md}
+\source{research_directions/shifted-runs-2026-12-12/RUN.md}
+
+A stronger obstruction survives skipping these runs. Both rows
+in the following table are actual 24-step first returns, with
+$D=2^{24}$ and $r\ge0$.
+\[
+\begin{array}{c|r|r}
+ & k & F(k)\\\hline
+0 &1398099+Dr&3587226+43046721r\\
+1 &9786707+Dr&75331761+129140163r
+\end{array}
+\]
+Each row grows and is retained. Start with a progression of sources
+congruent to 6 modulo 9 with odd stride divisible by nine. Either
+row can be selected by fixing the parameter modulo $D$. Its output
+again has these properties since the new stride is the old stride
+times the odd output coefficient and both intercepts are 6 modulo 9.
+Prescribe one more row to fix the final vertex. Consequently any
+finite sequence of these two row choices is realizable above any
+lower bound, with successive ratios in $(2,3)$ or $(7,8)$ as specified. Throughout,
+the shifted valuations are 7 and 1, respectively. The initial
+integer can change with the prescribed word.
+\source{lean/Collatz/Replay.lean}
+
+\subsection{Sampling at a new balance record}
+
+At the physical value $v=9n-1$ use $n\ge1$, with zero reserved
+for termination at 1. One clock waits for the next visit to
+$8\bmod9$. A second clock $P$ waits for the odd count minus the
+even count to reach $+1$ for the first time. Both stop at 1.
+For example the sequence
+\[
+ 188,\ 94,\ 47,\ 71,\ 107,\ 161
+\]
+returns at 71 but reaches its first balance record at 161.
+
+\begin{proposition}[A total record clock]
+Every positive input reaches 1 or the section $8\bmod9$.
+From the section the record search ends at 1 or on that section
+in $O(1+\log v)$ steps.
+\end{proposition}
+\begin{proof}
+On $v+1$ an odd step multiplies by $3/2$. An even step avoiding 1
+multiplies by at most $3/5$ because then $v\ge4$.
+A prefix with nonpositive balance and $e$ even steps has multiplier
+at most $(9/10)^e$ and length at most $2e$. This proves termination
+and the logarithmic bound. A record on the first step from the
+section remains there by the odd formula. A later record must end
+in two odd inputs, since reaching balance zero from above would
+already require a record. Two odd steps give $(9v+5)/4\equiv8\bmod9$.
+From any positive start avoiding 1, take two successive records.
+Reaching total balance two forces some pair of consecutive odd inputs.
+\end{proof}
+
+The Lean proofs give both clocks exactly two growing branches,
+$n\mapsto3n/2$ for even $n$ and $n\mapsto(9n+1)/8$ for
+$n\equiv7\bmod8$. For every other positive source with output $m$,
+the return has $7(m+1)\le6(n+1)$ and the record has $7m\le6n$.
+Replacing a source by the smallest preimage of its record output
+gives $C(n)\le n$, with $7C(n)\le4n$ if the inequality is strict.
+For instance $P(21)=P(12)=18$. A nontrivial cycle of least shortcut
+period $p$ with $q$ odd inputs has least record period $2q-p$.
+These results count different events from visits to $20\bmod27$.
+\source{research_directions/shifted-runs-2026-12-12/CLOCKS.md}
+\source{lean/Collatz/InducedBound.lean}
+\source{lean/Collatz/RecordPeriod.lean}
+
+\clearpage
+\subsection{Growth outside the repeated branch}
+
+We record three consequences of the accompanying ordinary proofs.
+Only the indicated finite identities and combinatorial steps have Lean
+proofs. Write $\kappa=\log_2 3$.
+
+\paragraph{Cycles.}
+Count as one event each maximal block of returns with parity word
+101, and as one each return passing through residue 26 modulo 27.
+The estimate from the Subspace Theorem for $m$ events gives
+$N\ll_\epsilon 2^{\epsilon m}\log x$ for every $\epsilon>0$,
+where $N$ is the total shortcut time from a section start $x$.
+On a cycle of least period $N$, minimum $v$ and odd count $q$,
+the logarithmic forms estimate used in the cycle notes gives
+$N^{-13.3}\le N\ln2-q\ln3\le N/(3v)$. The first section visit
+from $v$ has $x\ll v^\kappa$, hence $\log x\ll\log N$.
+Taking logarithms for each fixed $\epsilon$ shows that the
+number $J\ge m$ of section visits satisfies $J/\log N\to\infty$
+along families with $N\to\infty$. There is no upper bound on
+cycle length from this argument.
+\source{research_directions/shifted-runs-2026-12-12/TRANSITIONS.md}
+
+\paragraph{Concentration.}
+For a fixed positive start, let $O$ count the odd inputs in the
+first $h$ steps. For any fixed number of the longest odd runs,
+their total length in the window is at most
+$(1-1/\kappa+o(1))O$ as $h\to\infty$. This controls concentration
+within the odd inputs. The proof permits arbitrarily many switches
+between the selected runs. Growth spread across many short runs
+still occurs for finite horizons comparable to the input bit length.
+\source{research_directions/shifted-runs-2026-12-12/SWITCHES.md}
+\source{research_directions/shifted-runs-2026-12-12/SPREAD.md}
+
+\paragraph{A finite complexity test.}
+In the rational descent theorem of the earlier report one can use
+$K>1+\kappa A+(3\lfloor A\rfloor+3)b$, for fixed $A>0$, $b\ge0$
+and $0<\eta\le1$. For reduced signed $x$ with odd positive
+denominator at most $|x|^b$, let $L=\lfloor\log_2|x|\rfloor$.
+If the first $\lfloor KL\rfloor$ parities contain at most $AL$
+distinct contiguous factors of length $L$, some positive iterate
+in that window has absolute value below $|x|^\eta$, for sufficiently
+large $|x|$. The threshold is ineffective. For integers take $b=0$.
+The required repetition concerns the actual input beyond its first
+$L$ bits.
+\source{research_directions/shifted-runs-2026-12-12/RATIONAL.md}
+\source{lean/Collatz/LastCopy.lean}

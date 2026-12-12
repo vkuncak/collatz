@@ -1,0 +1,157 @@
+\clearpage
+\section{An absolute interval and smaller sources at unequal times}
+\label{prefix:absolute}
+
+Fix the original shortcut map $T$ on positive integers. Let $o_j(x)$
+be the number of odd inputs to the first $j$ steps from $x$. The
+induction order in this section includes \emph{every} positive integer.
+In particular, a smaller source outside the landing section is allowed.
+
+\begin{lemma}[Lifting two paths with different clocks]
+Suppose $0<p<x$, $T^k(x)=T^t(p)$,
+$o_k(x)=o_t(p)+d$ with $d\ge0$, and $2^t3^d\le2^k$.
+For every $m\ge0$,
+\[
+ p+2^t3^d m < x+2^k m,\qquad
+ T^t(p+2^t3^d m)=T^k(x+2^k m).
+\]
+\end{lemma}
+\begin{proof}
+A displacement of $2^j u$ preserves $j$ input parities.
+Each step consumes a factor of two in the displacement and each odd
+step contributes a factor of three. Thus the two final displacements
+are $3^{o_t(p)}3^d m$ and $3^{o_k(x)}m$. The two size inequalities
+on the constant term and the stride prove strict ordering.
+If the smaller orbit already passed through 1 before the meeting,
+the meeting lies on the trivial cycle and still leads to 1.
+\end{proof}
+\source{lean/Collatz/PrefixLift.lean}
+
+For example $T^{22}(22687)=77618=T^{14}(21535)$, with odd counts
+15 and 10. Since $2^{14}3^5=3981312<4194304$, the entire class
+$22687\bmod2^{22}$ has such a certificate. This example and the
+general implication are formalized independently of any interval run.
+
+\begin{theorem}[A kernel-checked interval]
+For every integer $1\le x\le2^{22}$, some iterate of $T$ reaches 1.
+The same holds for the ordinary Collatz map.
+\end{theorem}
+\begin{proof}
+Induct strongly on $x$, starting at 1. Even inputs and inputs
+$1\bmod4$ above 1 drop in one or two steps. For $x\equiv3\bmod4$
+write $x+1=2^a u$ with $a\ge2$ and $u$ odd. Then $T^a(x)=3^a u-1$.
+If $3^a u\equiv1\bmod4$, the next two steps are even and
+\[
+ T^{a+2}(x)=T^{a+1}((x-1)/2)=T^{a+2}(x-1).
+\]
+This uses the adjacent-run identity of \citet[Lemma 9]{hercher2023}.
+Indeed, putting $w=3^{a-1}u\equiv3\bmod4$, the two runs end at
+$3w-1$ and $w-1$. From either endpoint two steps give $(3w-1)/4$.
+
+For the remaining choice of $u=b+4m$ with $b\in\{1,3\}$,
+begin at $a+2$ steps from $r=2^a b-1$. The possible sources
+$r+2^{a+2}m$ have $0\le m<2^{\max(0,22-a-2)}$. A tree node tracks
+a source $x_0+D m$ and its image $y_0+E m$. The guard
+$y_0<x_0$, $E\le D$ closes the whole progression. Otherwise split
+$m=2q+i$ for $i=0,1$. The new source is $x_0+Di+2Dq$, and one
+shortcut step sends the current value to
+\[
+ T(y_0+Ei)+(1+2((y_0+Ei)\bmod2))E q.
+\]
+At singletons the two preimage rules are
+$3s+2=T(2s+1)$ and $9s+4=T^3(8s+3)$. A remaining singleton must
+drop below its original source within 400 further steps. Insufficient
+fuel rejects the check. All accepted leaves therefore use only
+smaller positive inputs. The Lean kernel verifies the Boolean result
+\texttt{checked22} and the implication \texttt{sieve\_sound}.
+Expanding each odd shortcut into two ordinary steps gives the corollary.
+\end{proof}
+\source{lean/Collatz/PrefixMerge.lean}
+\source{lean/prefix_merge_verification.txt}
+
+\subsection{Comparison with published sieves}
+
+\citet[Section 4, footnote 4]{barina2021} credits \citet{roosendaalTech}
+for pruning a binary class that joins a smaller start. We compared
+the public masks byte by byte. For each residue $x$ in the first block,
+discard a class as soon as $3^{o_j(x)}<2^j$ for a positive prefix.
+Then compare $(o_k(x),T^k(x))$ with all earlier residues, including
+ones already discarded. At 16 bits this takes 2,114 classes down to
+1,720, all 394 extra cuts being explained by the initial odd run and
+two halvings. At 34 bits this single rule accounts for 26,440,966
+of the 27,431,196 equal-time eliminations. Comparison only with
+earlier surviving residues eliminates five.
+
+The standard 24-bit mask retains 234,156 classes. The separate
+\href{https://github.com/xbarin02/collatz-sieve/tree/e5f0c264ba1f5f9c0a7d32a10c3aa61b225c70d1}{GPU mask}
+\texttt{h2esieve-24} retains 173,181. To apply the lemma at $k=24$,
+run backward from $T^k(x)$ using $y\mapsto2y$ or, if $y\equiv2\bmod3$,
+$y\mapsto(2y-1)/3$. Begin with $d=o_k(x)$ and spend one unit of
+$d$ on each odd inversion. At depth $t$ the proposed source has
+stride $2^t3^d$. The best possible continuation can reduce this
+to at least $2^{t+d}$, so $t+d>k$ prunes the search. The exact test
+also requires the positive source to be smaller than $x$.
+The resulting mask has 172,868 classes and is contained in the GPU
+mask. Thus all 60,975 additional cuts of the GPU mask admit witnesses
+and another 313 classes close. The comparison identifies containment without
+assuming how the files were generated. These enumerations used C++
+and Python. The interval theorem uses no bitmap.
+\source{research_directions/certified-prefix-2026-12-12/BARINA.md}
+\source{research_directions/certified-prefix-2026-12-12/check_inverse24.cpp}
+\source{research_directions/certified-prefix-2026-12-12/inverse_counts.txt}
+
+\clearpage
+\subsection{A limitation after 64 steps}
+
+\citet[Sections 2--4]{angeltveit2026} describes further tests along
+the trajectory. In addition to the stronger 24-bit mask, strict descent
+and the initial mod-9 omissions, use these rules through step 64.
+At any odd input $v$ with $(v-1)/2<x$, use the adjacent-run rule
+if the run and its two following halvings fit. At $y=T^j(x)$
+allow any strictly smaller positive source in the following table.
+The odd count guards ensure the residue is determined by the prefix.
+\[
+\begin{array}{c|c|c}
+\text{residue}& o_j(x)\text{ at least} & \text{source}\\\hline
+2\bmod3&1&(2y-1)/3\\
+4\bmod9&2&(8y-5)/9\\
+8\bmod9&2&(4y-5)/9
+\end{array}
+\]
+
+\begin{proposition}[Survivors of the specified tests]
+Among the integers in $[2,2^{64}]$, at least
+$1\,689\,937\,342\,306\,752$ remain after 64 steps.
+\end{proposition}
+\begin{proof}
+Restrict the retained 24-bit residues to those beginning with two
+odd steps and with initial odd run of length at most 22 followed
+by a halving and an odd step. Impose $4\cdot3^{o_j}\ge9\cdot2^j$
+at every $2\le j\le64$. The trajectory then stays at or above
+$9x/4$ from time two. None of the three integral sources can be
+smaller, since for example $4y\ge9x$ and
+$4y\equiv5\bmod9$ imply $4y-5\ge9x$. No eligible adjacent run
+starts from time two onward. The initial condition handles times
+zero and one, and the first odd image has $x$ itself as its
+one-step odd predecessor.
+
+The counts after imposing the conditions through time 24, in
+order of odd count $16,\ldots,23$, are
+\[
+ (13848,26604,19987,10086,3631,945,170,19).
+\]
+Every binary lift splits the next parity equally because the
+displacement after $j$ steps is odd for a shift of $2^j$.
+Thus at time $j+1$ add the counts at $o$ and $o-1$ and set the
+sum to zero when $4\cdot3^o<9\cdot2^{j+1}$. At time 61 retain
+only $4\cdot3^o\ge9\cdot2^{64}$, leaving $422\,484\,335\,576\,688$
+prefixes by the finite recurrence. All eight extensions work.
+Their spacings $2^{61}$ are units modulo nine, so at least four
+pass the initial mod-9 test. Multiplication gives the claim.
+\end{proof}
+\source{research_directions/certified-prefix-2026-12-12/compare24.py}
+
+This is a count of unfinished starts for a specified sieve. It gives
+no lower bound on the number of machine instructions or subsequent
+proof steps if work is shared across starts. Longer lookahead can
+use additional information.

@@ -11,7 +11,7 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Sparse Visits and Smaller Sources},
+  pdftitle={Collatz Reduction Certificates: Return Maps and Verified Intervals},
   pdfauthor={Collatz Ordinal Research Project},
   pdfsubject={Pointwise restrictions, affine comparisons and relative density in Collatz dynamics}
 }
@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/a0d77cf31a7e9c129ae6536d3e59f3751932f473/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/0eb4a1ff094f27b0448b4cb3e9006e07bae4bf81/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,12 +50,12 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{a0d77cf31a7e}}
+\newcommand{\snapshot}{\texttt{0eb4a1ff094f}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Sparse visits and smaller sources}
+  \large Return maps and verified intervals}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{12 December 2026\\[3pt]\small Landing indices and two-sided counting\\
+\date{12 December 2026\\[3pt]\small Return maps, mergers and computational verification\\
   \small Research snapshot \snapshot}
 
 \begin{document}
@@ -77,6 +77,10 @@ For counting distinct endpoints, a two-sided argument combines the
 $p$-adic Subspace Theorem with a bound on additive energy.
 It gives an interval exponent strictly below $H_2(\log_3 2)$
 on a further recurrent subset. This last estimate is ineffective.
+
+Part X compares two further sampling rules and proves convergence
+through $2^{22}$ in Lean. It separates the effects of smaller-source
+sieves, proof evaluation and distributed computation.
 
 The original universal convergence problem remains open. We distinguish
 it from convergence after sparse changes to the map, for which Part IX
@@ -210,6 +214,12 @@ validation are supplied alongside this document in
 \input{sections/landing_past}
 \input{sections/landing_uniform}
 \input{sections/landing_tao}
+
+\clearpage
+\part{Return maps and verified intervals}
+\input{sections/shifted_sampling}
+\input{sections/prefix_verification}
+\input{sections/verification_cost}
 
 \clearpage
 \part*{Appendices}

@@ -1,9 +1,9 @@
 {
   "date": "2026-12-12",
-  "snapshot": "a0d77cf31a7e9c129ae6536d3e59f3751932f473",
-  "baseline_main": "bbed05035c6a3c9ea3f3a148054ee7205b342bf5",
-  "pdf_sha256": "2b2dd25e9b05e3822eb3fcaa09cdbece4b28b42275ea148197147d8a67463ead",
-  "pages": 577,
+  "snapshot": "0eb4a1ff094f27b0448b4cb3e9006e07bae4bf81",
+  "baseline_main": "ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631",
+  "pdf_sha256": "ca5ef83fc82e2d7bb85379dbdcb87b581be997765c30b3f35243dc459b4c10e0",
+  "pages": 586,
   "compiler": "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.20",
   "build": "latexmk via research_report/build.sh with TeX Live",
   "log_counts": {
@@ -15,33 +15,27 @@
     "There were undefined references": 0,
     "Citation `": 0
   },
-  "compiled_tex_inputs": 184,
+  "compiled_tex_inputs": 187,
   "prior_preserved_verbatim": {
-    "statements": 484,
-    "proofs": 463,
-    "source": "bbed05035c6a3c9ea3f3a148054ee7205b342bf5:guide/report_results.json"
+    "statements": 505,
+    "proofs": 481,
+    "source": "ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631:guide/report_results.json"
   },
-  "statement_environments": 505,
-  "proof_environments": 481,
+  "statement_environments": 510,
+  "proof_environments": 486,
   "uncompiled_sections": [],
-  "pdf_local_links_checked_at_snapshot": 827,
+  "pdf_local_links_checked_at_snapshot": 852,
   "layout": "Scanned all text blocks for page overflow and unresolved or corrupted text. Rendered representative pages with Poppler.",
   "rendered_pages": [
     1,
-    421,
-    425,
-    426,
-    427,
-    433,
-    441,
-    447,
-    450,
-    452,
-    453,
-    454,
-    455,
-    456,
-    457
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466
   ],
   "page_map": {
     "VIII Survivor constraints, affine comparisons and direct descent": 368,
@@ -74,14 +68,16 @@
     "Uniform sparsity below the entropy exponent": 450,
     "What the density estimates count": 452,
     "First-passage transport and the time to a small landing": 454,
-    "Appendices": 458,
-    "Certified families and complete finite parsers": 458
+    "X Return maps and verified intervals": 458,
+    "A shift, a first return and a record": 459,
+    "An absolute interval and smaller sources at unequal times": 462,
+    "What the computational cutoffs measure": 465
   },
   "checks": [
     "python3 research_report/check_sources.py",
     "python3 tools/check_historical.py",
-    "Lean 4.37.0-rc1 clean run in lean/modification_verification.txt",
-    "Research checks in research_directions/sparse-descent-2026-12-12/README.md"
+    "Existing kernel receipts in lean/prefix_merge_verification.txt and lean/prefix_lift_verification.txt",
+    "Native timing in research_directions/certified-prefix-2026-12-12/timings.txt"
   ],
-  "scope": "Only the indicated Lean theorems are formal. The Subspace Theorem arguments, sharper exponents and finite certificates are ordinary mathematics. No replay of historical Lean receipts or published external convergence computations."
+  "scope": "Only the indicated Lean theorems are formal. The Subspace Theorem arguments and full mask counts are separate from the formal verification. The optional native check uses its own axiom. No new kernel replay of the interval or external computations."
 }

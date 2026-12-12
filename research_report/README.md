@@ -1,6 +1,18 @@
 # Collatz reduction certificates and rational coverage
 
-[Read the 577-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+[Read the 586-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+
+**Part X, pages 458–466**, develops the return maps and verified
+interval after the [577-page edition](https://github.com/vkuncak/collatz/tree/ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631/research_report).
+The [computation comparison](../research_directions/certified-prefix-2026-12-12/COST.md) distinguishes
+the original kernel theorem, a separately timed native check and
+published distributed verification.
+
+| Pages | Question | Main argument |
+|---|---|---|
+| 459–461 | Which sampling rules control growth? | [§79](sections/shifted_sampling.tex) gives the shifted branch, the record clock and the limits of fixed-run arguments. |
+| 462–464 | Which starts can we eliminate together? | [§80](sections/prefix_verification.tex) lifts unequal clocks, proves the interval through $2^{22}$ and counts a residual family at 64 bits. |
+| 465–466 | What explains the difference in cutoffs? | [§81](sections/verification_cost.tex) compares identical predicates and published work units. It checks the lookahead guard and the recursive-sufficiency argument. |
 
 **Part IX, pages 418–457**, follows the [previous 535-page edition](https://github.com/vkuncak/collatz/tree/bbed05035c6a3c9ea3f3a148054ee7205b342bf5/research_report). Its main formal result reduces convergence to a computable set of density zero. The later two-sided estimates give a strict power saving in ordinary mathematics. The conjecture remains open.
 
@@ -43,6 +55,6 @@ python3 tools/check_historical.py
 bash research_report/build.sh
 ```
 
-The [source manifest](source_manifest.json) pins 1,269 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/a0d77cf31a7e9c129ae6536d3e59f3751932f473). The [build record](report_validation.json) covers all 184 TeX inputs, including all 484 statement and 463 proof environments of the preceding edition verbatim. The present totals are 505 and 481 respectively.
+The [source manifest](source_manifest.json) pins 1,423 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/0eb4a1ff094f27b0448b4cb3e9006e07bae4bf81). The [build record](report_validation.json) covers all 187 TeX inputs, including all 505 statement and 481 proof environments of the preceding edition verbatim. The present totals are 510 and 486 respectively.
 
-The [sparse verification](../lean/sparse_verification.txt) and [modification verification](../lean/modification_verification.txt) are separate Lean 4.37.0-rc1 runs. The latest kernel replay covers 38 modules. The [new proof notes and commands](../research_directions/sparse-descent-2026-12-12/README.md) identify the finite certificates and the ordinary mathematical arguments. Historical integrity checks do not rerun the historical Lean projects or any external verification of convergence.
+The [sparse verification](../lean/sparse_verification.txt) and [modification verification](../lean/modification_verification.txt) are separate Lean 4.37.0-rc1 runs. That earlier replay covers 38 modules. The new part uses [the shifted-run receipt](../lean/shift_verification.txt) and the separate [interval](../lean/prefix_merge_verification.txt) and [lifting](../lean/prefix_lift_verification.txt) replays. The [new proof notes and commands](../research_directions/sparse-descent-2026-12-12/README.md) identify the finite certificates and the ordinary mathematical arguments. Historical integrity checks do not rerun the historical Lean projects or any external verification of convergence.

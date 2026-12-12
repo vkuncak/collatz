@@ -1,6 +1,6 @@
 -- Keep local research links usable when the PDF is opened outside the checkout.
 local baseline = '27c546d45036738731a2209d131194b2eab386c1'
-local guide_snapshot = 'edca5de354b4ca76a7555f595aac19355ea25177'
+local guide_snapshot = 'dd643807f1d30588ef2a297b32fbe8d7871eb0bd'
 local reading_snapshot = '2a79853d42f3c49bfbbd39df0c18b5dfff6726b8'
 local three_snapshot = '35ce50239e2dd123078e3422325a24625c10479d'
 local adjacent_snapshot = '7cddb9cc43cb0860512f42ffeaeaaf0adc067ea6'

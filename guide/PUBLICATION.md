@@ -8,6 +8,7 @@ The [next branch](../research_directions/BRANCHES.md) adds guide
 §4.25, the Lean proof of the S37 split, Theorems S38–S39 and the
 revised §9.2. New research and Lean links in the PDF point to the
 [proof checkpoint](https://github.com/vkuncak/collatz/tree/35ce50239e2dd123078e3422325a24625c10479d/research_directions/three-halvings-2026-12-12).
+Links within the guide use the [reviewed edition](https://github.com/vkuncak/collatz/tree/dd643807f1d30588ef2a297b32fbe8d7871eb0bd/guide).
 The report and its catalogues keep their prior scope. See the
 [verification record](VERIFICATION.md) for details and the
 [earlier guide](https://github.com/vkuncak/collatz/tree/258566f9c91004b967797db10483ec528383b58d/guide)

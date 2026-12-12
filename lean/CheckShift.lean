@@ -1,4 +1,4 @@
-import Collatz.SkipShift
+import Collatz.Replay
 
 open Collatz
 #print axioms Shifted.arbitrarily_long
@@ -14,3 +14,5 @@ open Collatz
 
 example : Shifted.compress.skip (Shifted.B (8^3 * 5)) = Shifted.B (9^3 * 5) :=
   (Shifted.skip (u := 5) (by decide) 3).1
+
+#print axioms Replay.arbitrary

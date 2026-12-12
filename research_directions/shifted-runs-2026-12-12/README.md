@@ -16,4 +16,10 @@ combine into a well-founded argument over actual transitions.
    any number of guarded steps, preserves the convergence and cycle
    questions, and projects the least period by counting visits.
 
+3. [Arbitrary finite expansion choices in Lean](REPLAY.md) with
+   constant shifted valuations, even after acceleration. A
+   [general obstruction](OBSTRUCTION.md) applies to finitely many
+   polynomial valuations and congruence guards. It concerns a
+   specified class of ranks and deadlines. [Checks](check_obstruction.py).
+
 These are partial results. Universal convergence remains open.

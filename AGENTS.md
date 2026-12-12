@@ -12,6 +12,15 @@ Do not infer closeness to a proof from the number of intermediate results.
 
 ## Current research priority
 
+Use the [new restriction study](research_directions/index-restrictions-2026-12-12/README.md)
+and [Lean return on six classes](lean/Collatz/Six.lean). The nested
+adaptive test gives an ordinary proof of a computable density-zero
+sufficient set. Distinguish mandatory visits from restrictions on
+a least global counterexample. In induction inside a new subset,
+the smaller comparison source must also belong to that subset.
+Independent finite graph covers need not be nested. The graph
+lower bound concerns projected walks only.
+
 Use the [landing index](research_directions/landing-dynamics-2026-12-12/README.md)
 and [additional Lean modules](lean/DYNAMICS.md) to study branch switches.
 Keep the terminal state distinct from a visit to 20 when exact timing
@@ -81,6 +90,11 @@ offers original-target descent or a smaller-source merger on an explicit
 unbounded parameter set; the existing endpoint deadline is not mandatory.
 
 ## Consolidated checkpoint workflow
+
+[PR #52](https://github.com/vkuncak/collatz/pull/52) uses
+`research/index-restrictions-2026-12-12` from verified main at
+`a65cdcc6bcd38c97f6f5f9ff0b51ac8f7d423d40`, the merge of #51.
+The registry and continuation record the new proofs and checks.
 
 [PR #51](https://github.com/vkuncak/collatz/pull/51) records the landing
 study on `research/landing-dynamics-2026-12-12` from the verified merge

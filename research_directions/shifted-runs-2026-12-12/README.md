@@ -5,6 +5,21 @@ introduced two compressed maps, one on the class $83\bmod128$ and
 one on its subset $H$. The question now is whether local decreases
 combine into a well-founded argument over actual transitions.
 
+## Where to start
+
+* For the new computable map, see [the two clocks](CLOCKS.md).
+  It uses $9n-1$ as the physical state and admits exactly two
+  growing branches. The [inverse and period formula](RECORD.md)
+  are especially useful for following a candidate cycle.
+* For the strongest consequence for the original $20\bmod27$
+  section, see [the cycle bound](TRANSITIONS.md#a-stronger-asymptotic-bound-on-cycles).
+  The number of visits grows faster than the logarithm of the
+  period along any family of longer and longer hypothetical cycles.
+* For pointwise descent, [the explicit window](WINDOW.md) applies
+  to all sufficiently large integers under a local complexity
+  hypothesis. [The estimate for unrestricted switches](SWITCHES.md)
+  needs no such hypothesis, and limits concentration of odd steps.
+
 ## Research log
 
 1. [A shifted exponent drop](RUN.md) on arbitrarily long increasing
@@ -70,4 +85,45 @@ combine into a well-founded argument over actual transitions.
    arithmetic transfer of its bound, independently of the
    asymptotic estimates.
 
+10. [Unrestricted intervening switches](SWITCHES.md) control
+    any fixed number of selected odd runs and, by a counting
+    argument, all runs above a fixed macroscopic threshold.
+    On any orbit from a fixed integer, the largest fixed number of
+    runs together occupy at most $1-1/\log_2 3+o(1)$ of the odd
+    steps. [Lean identities](../../lean/Collatz/ShiftBridge.lean)
+    and [exact checks](check_switches.py) support the written
+    asymptotic argument.
+
 These are partial results. Universal convergence remains open.
+
+## Reproduce
+
+From `lean/` with the pinned Lean 4.37.0-rc1 toolchain, run
+
+```sh
+lean --version
+lake build Collatz Collatz.Sparse Collatz.BinaryCount Collatz.PeriodicBounds Collatz.ThreeHalves Collatz.SingleClass Collatz.Replay Collatz.InducedBound Collatz.InducedPeriod Collatz.LastCopy Collatz.ShiftBridge
+lake env lean CheckShift.lean
+lake env leanchecker -v Collatz
+```
+
+[The receipt](../../lean/shift_verification.txt) covers the
+66-module kernel replay. All 57 reports in
+[CheckShift.lean](../../lean/CheckShift.lean) list only the standard
+axioms `propext`, `Classical.choice` and `Quot.sound`.
+The analytic proofs in this folder are outside that verification.
+
+From this directory, with Python 3.12 and the standard library, run
+
+```sh
+set -e
+for check in check_*.py
+do
+  printf '\n%s\n' "$check"
+  python3 -B "$check"
+done
+```
+
+[Recorded output](checks.txt) for all eleven checks. These finite
+runs test the formulas and sample paths. They cannot supply the
+ineffective thresholds in the Diophantine arguments.

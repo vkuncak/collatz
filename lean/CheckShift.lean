@@ -1,3 +1,4 @@
+import Collatz.ShiftBridge
 import Collatz.LastCopy
 import Collatz.Replay
 import Collatz.RecordBound
@@ -66,3 +67,10 @@ example : Shifted.compress.skip (Shifted.B (8^3 * 5)) = Shifted.B (9^3 * 5) :=
 #print axioms LastCopy.last_copy
 #print axioms LastCopy.window
 #print axioms LastCopy.transfer
+
+#print axioms ShiftBridge.identity
+#print axioms ShiftBridge.positive
+#print axioms ShiftBridge.even_bound
+#print axioms ShiftBridge.bound
+#print axioms ShiftBridge.after_run
+#print axioms ShiftBridge.bridge

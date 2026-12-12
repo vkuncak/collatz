@@ -11,9 +11,9 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Uniform Reductions Inside the Sufficient-Set Remainder},
+  pdftitle={Collatz Reduction Certificates: Affine Coalescence and Direct Descent},
   pdfauthor={Collatz Ordinal Research Project},
-  pdfsubject={Sufficient-set residual families, necessary certificate lengths, actual parity guards, and remaining coverage}
+  pdfsubject={Pointwise restrictions, affine comparisons and relative density in Collatz dynamics}
 }
 \urlstyle{tt}
 \setlength{\emergencystretch}{2em}
@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,52 +50,43 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{5cca3fd8ec9f}}
+\newcommand{\snapshot}{\texttt{a8cef786017a}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Uniform reductions inside the sufficient-set remainder}
+  \large Affine coalescence and direct descent}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{8 December 2026\\[3pt]\small Variable-length certificates and explicit remaining classes\\
+\date{12 December 2026\\[3pt]\small Survivor constraints and source-dependent meeting times\\
   \small Research snapshot \snapshot}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-The main research objective is now a smaller-source merger proof inside
-$S=\{x>0:x\equiv20\pmod{27}\}$. A theorem of Monks, Monks, Monks and
-Monks places every divergent positive orbit and every nontrivial positive
-cycle in this set. If each nonbase member merges with a strictly smaller
-member of the same set, strong induction and this coverage theorem prove
-Collatz. The universal merger statement remains open.
+A sufficient set for the Collatz conjecture is $S=20+27\mathbb Z_{\ge0}$.
+If each member beyond the base merges with a smaller member of $S$,
+induction and a theorem of Monks, Monks, Monks and Monks imply
+convergence for every positive integer. The universal step remains open.
 
-This continuation works inside the earlier remaining class
-$x\equiv20\pmod{3^{12}}$. An explicit inverse prefix followed by
-unbounded odd inverse runs gives new smaller-$S$ ancestors under
-exact valuation and unit conditions. Every one of the 63 ways to
-exit the repeated expanding word $111100$ also has a descending
-return refinement, obtained by imposing a sufficiently long even
-run. This covers one binary refinement per exit class, with a
-fraction that tends to zero as the repetition depth grows.
+Part VIII studies what a failure of this step would require. For
+the prescribed prefix $(111100)^h0000011$, the same smaller source
+$(9x-103)/16$ works on half the binary refinements after each exact
+additional odd run. On two designated ternary progressions with
+$h\ge15$, no function of $h$ alone bounds the source time of a
+merger, even allowing arbitrary incoming lengths. The other half
+leads to the pair $k,9k+2$. The unrestricted intersection problem
+for these pairs is equivalent to Collatz.
 
-Two limitations sharpen the next task. In the neighborhood
-$x\equiv20\pmod{3^N}$, a direct smaller-$S$ ancestor needs more
-than $N-3$ odd inversions; no fixed finite list of direct words can
-cover $S$. Separately, a merger whose common checkpoint is at or
-after $h$ expanding returns needs a total remaining arm length
-greater than $h/3$. These statements do not exclude earlier
-two-arm mergers or variable-length constructions.
+For fixed integers $d\ge0,b$, a proportion $1-O_{d,b}(n^{-1/2})$
+of binary classes give a common identity for the orbits of $X$ and
+$3^d X+b$ by time $n$. A valuation argument transfers the result
+to the residual Mersenne sequence. Almost every exponent there
+admits a merger with its immediate predecessor. We also exhibit
+classes that delay every smaller Mersenne comparison simultaneously.
 
-An explicit common remainder has source congruence
-$x\equiv20\pmod{3^{13}}$ and initial word
-$(111100)^h0000011$. For $h\ge15$ it stays above its own start
-through time $6h+7$. This is a finite-prefix result, not a
-nonconvergence claim. The earlier sufficient-set families,
-secondary long-ascent analysis and conditional endpoint criteria
-are preserved with their open premises. Further generic endpoint
-lattice optimization remains paused. Ordinary proofs, exact
-controls, independent internal reviews, frozen source hashes and
-focused rendered-page review accompany this checkpoint. No
-complete Collatz proof is claimed.
+Finally, among $B$-scale inputs $2^B\le x<2^{B+1}$ with at least
+$\lfloor B/3\rfloor$ initial odd steps, the relative fraction failing
+direct descent by $2B$ is exponentially small. A Subspace Theorem
+argument controls parity after the freely varying digits run out.
+The estimate is asymptotic and leaves individual exceptions unresolved.
 \end{abstract}
 
 \vfill
@@ -190,6 +181,22 @@ validation are supplied alongside this document in
 \input{sections/complex_extensions}
 \input{sections/limits_next_steps}
 \input{sections/critical_reassessment}
+
+\clearpage
+\part{Survivor constraints, affine comparisons and direct descent}
+\input{sections/december_strategy}
+\input{sections/december_least}
+\input{sections/december_early}
+\input{sections/december_late}
+\input{sections/december_density}
+\input{sections/december_delay}
+\input{sections/december_align}
+\input{sections/december_coalescence}
+\input{sections/december_applications}
+\input{sections/december_bridge}
+\input{sections/december_descent}
+\input{sections/december_individual}
+\input{sections/december_allgaps}
 
 \clearpage
 \part*{Appendices}

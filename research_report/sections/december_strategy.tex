@@ -1,0 +1,556 @@
+\clearpage
+\section{Exact certificate domains and the change of strategy}
+\label{dec:strategy}
+The earlier questions in Sections~\ref{intro:section}--\ref{sufficientresidual:section}
+led to a sharper distinction between finding one family and covering
+every prescribed source. This part records the subsequent results
+through 12 December 2026. It supersedes the status of the open
+long-ascent test in Section~\ref{sufficientascent:section}. The main
+question of pointwise coverage is still open.
+
+We use $T=\C$, $S=20+27\mathbb Z_{\ge0}$ and $\kappa=\log_2 3$.
+The letters $E(v)=2v$, $O(v)=(2v-1)/3$ are written in order of
+application, and $W=111100$ has map $F(x)=(81x+65)/64$. Write
+$o_t(x)$ for the number of odd inputs through $t$ steps.
+The codes S5--S23 refer to selected results in Chapter~4 of the guide.
+R1--R7 identify the subsequent survivor results, and A--L identify
+the affine comparison and direct descent results. Numbered formula
+tags and proof steps are local to their arguments.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.34\linewidth}p{.60\linewidth}@{}}
+\toprule
+Question & Where this part answers it\\
+\midrule
+Which earlier reductions survive? & Here and Section~\ref{dec:least}, including the exact missing annulus.\\
+Why move beyond the exit? & Sections~\ref{dec:early}--\ref{dec:delay} bound even arbitrarily long incoming arms.\\
+How does a later comparison work? & Sections~\ref{dec:align}--\ref{dec:bridge} give constructions, distribution and the pointwise gap.\\
+What about direct descent? & Section~\ref{dec:descent} settles the relative test.\\
+Can the exceptional integers be discarded? & No. Sections~\ref{dec:individual}--\ref{dec:allgaps} give restrictions and simultaneous delays.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The previous guide supplies the exposition for the intervening results.
+The linked research records supply the precise guards and finite controls.
+
+\source{research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md}
+\source{research_directions/strategy-assessment-2026-12-09/README.md}
+
+\subsection{Least counterexamples and complete fixed pairs}
+\begin{theorem}[S5. Restrictions on a least counterexample]
+\label{dec:S5}
+Write \(\pi\) for the projection of Section~\ref{smerger:projection}. If \(x\) is the least nonconvergent member of \(S\), then \(\pi(x)=x\) and \(v_2(x)<18\). Every iterate \(z=T^t(x)\) satisfies
+
+\[
+\pi(z)\ge x,\qquad \operatorname{oddpart}(z)\ge x/2^{17}.
+\]
+
+The same conclusions hold for any positive merging source \(z\) coprime to \(3\).
+\end{theorem}
+
+\begin{proof}
+All iterates of \(x\) remain coprime to \(3\). If \(\pi(z)<x\), minimality makes \(\pi(z)\) converge, so its merger with \(x\) makes \(x\) converge. Combine \(\pi(z)\ge x\) with the projection bound in Section~\ref{smerger:projection}. Applied to \(x\), the explicit formula for \(\pi(x)\) excludes \(v_2(x)\ge18\).
+\end{proof}
+
+These are valid guards for a search restricted to hypothetical least counterexamples. They are not monotonicity of \(\pi\) along arbitrary trajectories. A useful consequence retains the affine additive correction. For a fixed hypothetical least counterexample \(x\in S\), define \(n_j=T^j(x)\) for \(j\ge0\), use \(O_t(x)\) (also denoted by \(o_t(x)\)) for the number of odd inputs before shortcut time \(t\), and put \(\kappa=\log_2 3\). The exact product identity and \(n_j\ge x/2^{17}\) give
+
+\[
+\log_2(n_t/x)
+=\kappa O_t(x)-t+
+\sum_{\substack{j<t\\n_j\text{ odd}}}
+\log_2\left(1+\frac1{3n_j}\right)
+\le\kappa O_t-t+\frac{2^{17}t}{3x\ln2}.
+\]
+
+Hence the inequality
+
+\[
+t-\kappa O_t(x)>17+\frac{2^{17}t}{3x\ln2}
+\]
+
+would contradict Theorem S5 by forcing \(n_t<x/2^{17}\). What is missing is a theorem forcing such drift on every surviving source. The bounded residue correction in \(\pi\) does not itself create that drift.
+
+\textbf{Exact arithmetic for complete fixed-word certificates.}
+
+\begin{theorem}[S6. Terminal integrality]
+\label{dec:S6}
+Let \(d\ge0\) and let \(J\in\{E,O\}^d\) be an inverse word containing exactly \(k\) occurrences of \(O\). Let \(C_J\ge0\) be its affine intercept, so
+
+\[
+J(z)=\frac{2^d z-C_J}{3^k}.
+\]
+
+For every positive integer \(z\), the terminal value \(J(z)\) is integral if and only if every intermediate value in the prescribed inverse word is integral. In that case all intermediate states are positive and the reversed forward word is actual.
+\end{theorem}
+
+\begin{proof}
+Appending \(E\) doubles \(C\); appending \(O\) at current odd count \(k\) replaces it by \(2C+3^k\). At a first failed odd inversion the reduced denominator contains \(3\). Thereafter a nonintegral value \(u/3^j\), with \(3\nmid u\), becomes either \(2u/3^j\) or \((2u-3^j)/3^{j+1}\). Neither operation cancels the denominator. Thus terminal integrality prevents every earlier failure. An integral \(O\) applied to a positive integer has input at least \(2\), positive odd output, and reverses an odd shortcut step; \(E\) creates an even positive predecessor.
+\end{proof}
+
+A fixed forward word similarly is actual at an integer source exactly when its formal endpoint is integral. If a prefix of length \(j\) has numerator \(A_Px+B_P\), then the full numerator is
+
+\[
+A_Q(A_Px+B_P)+2^jB_Q,
+\]
+
+where \(A_Q\) is odd. Divisibility by the full power of two forces divisibility of every prefix numerator by \(2^j\). Integrality of the next branch enforces its stated parity. This result concerns the complete specified word; one sample or an equality of formal rational expressions is not a universal guard certificate.
+
+\begin{theorem}[S7. A fixed pair of words]
+\label{dec:S7}
+Fix forward parity words \(U,V\), with affine triples
+
+\[
+T_U(x)=\frac{Ax+B}{D},\qquad
+T_V(y)=\frac{Cy+E}{F},
+\]
+
+where \(A,C\) are powers of \(3\) and \(D,F\) powers of \(2\). All pairs \(x,y\in S\) satisfying \(0<y<x\), both actual words, and \(T_U(x)=T_V(y)\) form either the empty set or one arithmetic progression in the plane restricted to an integer interval or ray. The same conclusion is effectively computable after any additional source congruence.
+\end{theorem}
+
+\begin{proof}
+Intersect the two parity cylinders with \(S\) by CRT, obtaining unique positive representatives \(0<a<27D\), \(0<b<27F\) and
+
+\[
+x=a+27Di,\qquad y=b+27Fj,\qquad i,j\ge0.
+\]
+
+The merger equation becomes
+
+\[
+27DF(Ai-Cj)=D(Cb+E)-F(Aa+B).
+\]
+
+If the right side is not divisible by \(27DF\), there is no solution. Otherwise denote the quotient by \(Q\). Put \(g=\gcd(A,C)\). If \(g\nmid Q\), again there is none. In the remaining case write \(A'=A/g\), \(C'=C/g\), \(Q'=Q/g\). Choose
+
+\[
+i_0\equiv Q'(A')^{-1}\pmod{C'},\qquad
+j_0=(A'i_0-Q')/C',
+\]
+
+with \(0\le i_0<C'\); when \(C'=1\), use \(i_0=0\). All integer solutions are
+
+\[
+i=i_0+C'v,\qquad j=j_0+A'v,\qquad v\in\mathbb Z.
+\]
+
+The inequalities \(i,j\ge0\) give lower bounds on \(v\). The condition \(x-y\ge1\) is linear and contributes a lower bound, upper bound, no restriction, or an inconsistency. Their intersection is the asserted interval or ray. After shifting its first parameter to zero, write \(x=x_0+d_xv\), \(y=y_0+d_yv\). An additional source congruence \(x\equiv r\pmod m\) is the linear congruence \(d_xv\equiv r-x_0\pmod m\); its gcd test gives no solutions or one parameter class, which is intersected with the existing interval. Every step is reversible, proving completeness.
+\end{proof}
+
+\textbf{Interpretation.} Completeness here quantifies over sources for the fixed words. Enumerating all word pairs is only a semidecision procedure for a particular source: a witness is found if one exists, while indefinite failure says nothing. The implementation and ordinary proof are \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md}{the generalized certificate compiler} and \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/sequence-existence-literature-2026-12-08/sequence_certificates.py}{\nolinkurl{sequence_certificates.py}}.
+
+For a known actual source word followed by a formal inverse arm, a useful direct interface is \(y=(Ax+B)/D\), \(D>0\), with exact test
+
+\[
+Ax+B\equiv20D\pmod{27D},\qquad 0<Ax+B<Dx.
+\]
+
+The congruence simultaneously certifies integrality and target membership. It does not replace the source-word cylinder.
+
+\subsection{Recursive prefixes and exact coverage}
+Start at depth \(N=3\) with \(P_3=EE\), \(D_3=2\), and \(P_3(20)=80=27U_3-1\), so \(U_3=3\). At each step append \(OE^v\), choosing \(v=0,6,12\) according as \(U_N\equiv0,2,1\pmod3\). The exact recursion is
+
+\[
+U_{N+1}=\begin{cases}
+2U_N/3,&U_N\equiv0\pmod3,\\
+(128U_N-7)/3,&U_N\equiv2\pmod3,\\
+(8192U_N-455)/3,&U_N\equiv1\pmod3,
+\end{cases}
+\]
+
+and \(D_{N+1}-D_N=1,7,13\), respectively. The prefix has \(k_N=N-3\) odd inversions. Put
+
+\[
+r_0(N)=\max(3,2D_N-3k_N).
+\]
+
+\begin{theorem}[S15. Families in every ternary neighborhood]
+\label{dec:S15}
+For every integer \(N\ge3\) the recursion is defined, \(D_N\le2+13(N-3)\), and on \(x=20+3^Ns\), with integer \(s\ge0\),
+
+\[
+P_N(x)=27(U_N+2^{D_N}s)-1
+\]
+
+is an actual positive inverse prefix. If integers \(r\ge r_0(N)\) and \(w>0\) satisfy
+
+\[
+U_N+2^{D_N}s=3^{r-2}w,\qquad w>0,\qquad2^rw\equiv7\pmod9,
+\]
+
+then \(y=3\,2^rw-1\) belongs to \(S\), \(0<y<x\), and \(T^{D_N+r}(y)=x\).
+\end{theorem}
+
+\begin{proof}
+If a base value is \(Z=27U-1\), its possible residues modulo \(81\) are \(80,53,26\). Applying \(O\) gives residues \(26,8,17\) modulo \(27\), respectively. Multiplication by \(2^0,2^6,2^{12}\) restores residue \(26\). These are precisely the displayed updates, and every base inverse step is positive integral.
+
+For the whole source progression, after \(i\) recursive odd inversions the perturbation of the base is \(2^{D_{3+i}}3^{N-i}s\). Before each next odd inversion it remains divisible by \(3\), so the same guard holds; at \(i=N-3\) the perturbation is \(27\,2^{D_N}s\). This proves actualness and the prefix identity. Each stage adds at most 13 steps.
+
+The prefix endpoint under the hypotheses is \(3^{r+1}w-1\). Its next \(j\) odd inverse values are \(2^j3^{r+1-j}w-1\), \(0\le j\le r\), proving positivity, actualness, and the target formula. Write \(P_N(x)=(2^Dx-C)/3^k\), \(C\ge0\). The complete expression is
+
+\[
+y=\frac{2^{D+r}x-\left(2^rC+3^k(3^r-2^r)\right)}{3^{k+r}}.
+\]
+
+The offset is strictly negative. From \(r\ge2D-3k\) we obtain \(2(D+r)\le3(k+r)\) and therefore
+
+\[
+2^{2(D+r)}\le8^{k+r}<9^{k+r}=3^{2(k+r)}.
+\]
+
+Its slope is below one, proving strict size.
+\end{proof}
+
+For fixed \(N,r\), the hypotheses select exactly
+
+\[
+s\equiv(7\,3^{r-2}2^{-r}-U_N)2^{-D_N}\pmod{3^r}.
+\]
+
+The source progression has step \(3^{N+r}\) and the target step is \(27\,2^{D_N+r}\). It is nonempty and infinite. The choice \(r_*=4+23(N-3)\) always works as a sufficient budget and yields selected certificates of length at most \(6+36(N-3)\), with \(4+24(N-3)\) odd inversions. These bounds concern the selected class; they are not bounds for a certificate at every source.
+
+For a fixed depth \(N\ge3\) and a specified integer parameter \(s\ge0\), define \(H=U_N+2^{D_N}s\), \(b=v_3(H)\), and \(w=H/3^b\). The exact eligible-family test is
+
+\[
+b+2\ge r_0(N),\qquad2^{b+2}w\equiv7\pmod9.
+\]
+
+There are always fixed-\(N\) leftovers with \(b=0\). Different depths can describe the same certificate: \(N=3,r=4\) and \(N=4,r=3\) both give \(EEOOOO\) and
+
+\[
+x=1154+2187v,\qquad y=911+1728v.
+\]
+
+The inadmissible choice \(N=3,r=3\) instead includes \(x=587\), \(y=695>x\), so membership alone cannot replace the budget.
+
+Every selected ternary progression intersects every finite binary word by CRT. For \(N\ge13\), choosing the word \(W^h0000011\), \(h\ge15\), gives sources with a direct smaller ancestor while their own orbit stays above the source through \(6h+7\). For fixed \(N,r\), the direct certificate's length is independent of \(h\). Moving its meeting point to the exit lengthens the smaller source's arm by the intervening forward steps. These statements and full source coefficients are in \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/recursive-sufficient-set-2026-12-08/arithmetic/RECURSIVE_PREFIX_FAMILIES.md}{Recursive prefix families}.
+
+\begin{theorem}[S16. Collapse to the deepest eligible test]
+\label{dec:S16}
+Let \(x\in S\), \(x>20\), and \(M=v_3(x-20)\). Among all depths and all eligible appended runs of Theorem S15, success occurs if and only if the single deepest test \(N=M\) succeeds. Explicitly, set
+
+\[
+s=(x-20)/3^M,\quad H=U_M+2^{D_M}s,\quad b=v_3(H),\quad r=b+2.
+\]
+
+The test is \(r\ge r_0(M)\) and \(2^rH/3^b\equiv7\pmod9\). Every successful depth gives the same complete inverse word and the same target. If \(3\mid U_M\), every eligible depth fails.
+\end{theorem}
+
+\begin{proof}
+Put \(e_N=v_3(U_N)\) and \(M_N=N+e_N\). First,
+
+\[
+e_N\le r_0(N)-3.
+\]
+
+Indeed, the formal affine map \(P_NO^{r_0(N)}\) has slope below one and negative offset, so its value at \(20\) is below \(20\). If \(e_N\ge r_0(N)-2\), that same value is an actual positive integer \(3\,2^{r_0(N)}w-1\ge23\), a contradiction.
+
+At any successful depth, the valuation of \(H_N=U_N+2^{D_N}s\) is \(r-2>e_N\). Therefore \(v_3(s)=e_N\) and
+
+\[
+v_3(x-20)=N+e_N=M_N.
+\]
+
+If \(e_N>0\), the next update is \(U_{N+1}=2U_N/3\), appending only \(O\) and decreasing \(e_N\) by one. If \(e_N=0\), \(M_N=N\) and the next \(M\) is at least \(N+1\). Thus \(M_N\) is nondecreasing, and a nonempty interval on which \(M_N=M\) ends at \(N=M\).
+
+Suppose depth \(N\) succeeds and put \(d=M-N=e_N\). Along those \(d\) updates,
+
+\[
+P_M=P_NO^d,\quad D_M=D_N+d,\quad k_M=k_N+d,\quad
+H_M=(2/3)^dH_N.
+\]
+
+The forced run at \(M\) is \(r'=r-d\), with unit \(w'=2^dw\). The preceding bound gives \(r'\ge3\); also \(2D_M-3k_M=2D_N-3k_N-d\), so \(r'\ge r_0(M)\). Its unit test is unchanged and \(P_NO^r=P_MO^{r'}\). This proves the collapse. The converse is immediate. If \(3\mid U_M\), the source parameter \(s\) is a unit, so \(H\) is a unit and its forced run is \(2<r_0(M)\).
+
+Finally, depths \(N>M\) cannot rescue the source even if one attempts to use the prefix beyond its prescribed progression. The affine identity gives
+
+\[
+P_N(x)+1=
+\frac{3^NU_N+2^{D_N}(x-20)}{3^{N-3}}.
+\]
+
+Its valuation, if the prefix is integral, is \(M-N+3<3\). An appended run \(O^r\), \(r\ge3\), ending in \(S\) would require that valuation to equal \(r+1\ge4\), since \(v_3(y+1)=1\). This is impossible.
+\end{proof}
+
+\textbf{Interpretation.} ``A family at every depth'' does not give infinitely many independent attempts for one source. On a constant-\(M\) interval, increasing depth merely moves odd inversions from the appended run into the prefix. The theorem quantifies over all eligible run lengths, not merely the convenient \(r_*\).
+
+The recurrence gives
+
+\[
+D_{17}=118,\qquad
+U_{17}=50648833853554746743572187667\equiv3\pmod9.
+\]
+
+Consequently every source with
+
+\[
+v_3(x-20)=17
+\]
+
+fails the entire eligible EE-seeded constructor. This is an infinite exclusion theorem for that construction. It does not exclude other inverse words, shorter runs outside the stated sufficient budget, or forward/two-arm mergers.
+
+The annulus consists of two classes \(x\equiv20+u3^{17}\pmod{3^{18}}\), \(u=1,2\). Either class intersects any prescribed finite binary word in one infinite progression. In particular the unresolved stress sources can have \(W^h0000011\) for any \(h\ge15\). Full details are in \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/recursive-sufficient-set-2026-12-08/global/EXACT_SOURCE_COVERAGE.md}{Exact source coverage}, Theorem 2 and Corollaries 3.1--3.2.
+
+\source{research_directions/recursive-sufficient-set-2026-12-08/arithmetic/RECURSIVE_PREFIX_FAMILIES.md}
+\source{research_directions/recursive-sufficient-set-2026-12-08/global/EXACT_SOURCE_COVERAGE.md}
+
+\subsection{Six calibrated annulus returns}
+The later calibration chose the least positive source for each \(h\in\{15,16,53\}\) and \(u\in\{1,2\}\) satisfying the exact annulus unit condition and initial word \(W^h0000011\). It followed at most 5,000 actual steps, stopping at the first smaller-\(S\) return or an earlier meeting with the orbit of \(20\).
+
+All six first events were smaller-\(S\) forward returns; none was an earlier meeting with the orbit of \(20\). The target arm was therefore empty.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+$(h,u)$ & Return time $t$ & Odd inputs $o$ & Extra binary depth $t-(6h+7)$ \\
+\midrule
+$(15,1)$ & 120 & 75 & 23 \\
+$(15,2)$ & 128 & 80 & 31 \\
+$(16,1)$ & 117 & 72 & 14 \\
+$(16,2)$ & 123 & 75 & 20 \\
+$(53,1)$ & 397 & 249 & 72 \\
+$(53,2)$ & 460 & 290 & 135 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[S17. Six infinite extensions]
+\label{dec:S17}
+Let \((x_0,y_0)\) be any of these recorded source/return pairs, and let its word have length \(t\) and odd count \(o\). For every integer \(v\ge0\),
+
+\[
+X=x_0+3^{18}2^tv,\qquad
+Y=y_0+3^{18+o}v
+\]
+
+satisfy the same actual word, the same source annulus unit, and \(T^t(X)=Y\in S\), \(0<Y<X\).
+\end{theorem}
+
+\begin{proof}
+The source increment is divisible by the complete parity modulus and by \(3^{18}\). Its endpoint increment is exactly \(3^{18+o}\), preserving target membership. Every recorded base has \(0<y_0<x_0\) and the exact integer inequality \(3^o<2^t\). These two comparisons prove strict size for all \(v\ge0\).
+\end{proof}
+
+Each family covers one of \(2^{t-(6h+7)}\) binary refinements of its original input class. ``First return'' applies only to the six least sources; the other lifts have a return by that time. No trajectory after the first certificate was needed, and convergence of the smaller target was not established by this calibration alone. Exact integers, words, and progression coefficients are in \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/annulus-forward-mergers-2026-12-08/TWO_ARM_ANNULUS_CALIBRATION.md}{the calibration note} and \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/annulus-forward-mergers-2026-12-08/calibration.json}{calibration.json}.
+
+\source{research_directions/annulus-forward-mergers-2026-12-08/TWO_ARM_ANNULUS_CALIBRATION.md}
+
+\subsection{Normalized coordinates and necessary budgets}
+\begin{theorem}[S18. An expanding block]
+\label{dec:S18}
+Let a nonempty word \(V\) have affine map \((Az+B)/D\), where \(A>D\), and put \(g=A-D\). For \(h\ge1\) and positive integer \(x\), the word \(V^h\) is actual exactly when \(D^h\mid gx+B\). In that case
+
+\[
+q=(gx+B)/D^h>0,\qquad
+x=\frac{D^hq-B}{g},\qquad
+T^{h|V|}(x)=\frac{A^hq-B}{g}.
+\]
+\end{theorem}
+
+\begin{proof}
+Affine iteration gives
+
+\[
+T_{V^h}(x)=\frac{A^h(gx+B)-BD^h}{gD^h}.
+\]
+
+Both \(A\) and \(g\) are odd and hence invertible modulo \(D^h\), a power of two. Terminal integrality is therefore equivalent to the displayed divisibility, and the forward integrality argument preceding Theorem S7 supplies every guard.
+\end{proof}
+
+For fixed \(x\), the number of repetitions is at most \(\lfloor v_2(gx+B)/|V|\rfloor\). Infinite repetition by one ordinary integer would require \(gx+B=0\), the negative rational fixed point. Arbitrarily long finite realizations obtained by varying \(x\) do not produce one positive infinite realization.
+
+\begin{theorem}[S19. Exit coordinates]
+\label{dec:S19}
+Fix an integer \(h\ge1\) and \(u\in\{1,2\}\). The positive sources in the exact annulus unit class with actual word \(W^h0000011\) correspond exactly to positive integers \(q\) satisfying
+
+\[
+\begin{aligned}
+64^hq&\equiv65\pmod{17},\\
+81^hq&\equiv33\pmod{128},\\
+64^hq&\equiv405+17\,3^{17}u\pmod{3^{18}}.
+\end{aligned}
+\]
+
+Their source and post-exit endpoint are
+
+\[
+x=\frac{64^hq-65}{17},\qquad
+z_h=\frac{9\,81^hq+2135}{2176}.
+\]
+
+Moreover \(v_3(q)=4\). Writing \(q=81r\) gives
+
+\[
+x=\frac{81\,64^hr-65}{17},\qquad
+z_h=\frac{3^{4h+6}r+2135}{2176},\qquad3\nmid r,
+\]
+
+with complete guards
+
+\[
+\begin{aligned}
+r&\equiv5\,64^{-h}\pmod{17},\\
+r&\equiv33\,81^{-(h+1)}\pmod{128},\\
+r&\equiv(5+17\,3^{13}u)64^{-h}\pmod{3^{14}}.
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Theorem S18 with \((A,B,D,g)=(81,65,64,17)\). The seven-step exit has affine map \(G(z)=(9z+160)/128\) and cylinder \(z\equiv96\pmod{128}\). Substituting the block endpoint gives the second congruence; source integrality gives the first and the exact annulus gives the third. CRT applies because the three moduli are coprime. The third condition has exact valuation four, since \(405=5\cdot81\) and the additional term is divisible by \(3^{17}\). Divide it by \(81\) and substitute \(q=81r\) to obtain the formulas and guards.
+\end{proof}
+
+In particular,
+
+\[
+v_3(2176z_h-2135)=4h+6.
+\]
+
+The guard dependence on \(h\) has period \(8\cdot3^{12}=4251528\): the relevant orders are \(4\) for \(64\pmod{17}\), \(8\) for \(81\pmod{128}\), and \(3^{12}\) for \(64\pmod{3^{14}}\), the last following from \(v_3(64^j-1)=2+v_3(j)\). The size factors \(64^h\) and \(81^h\) do not repeat. These coordinates simplify exact residue bookkeeping while retaining the original target \(x\); descent below \(z_h\) alone is insufficient. See \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md}{Generalized certificates, Sections 3--4}.
+
+\textbf{Necessary budgets and the role of ancestor languages.}
+
+\begin{theorem}[S20. Time and odd-count budgets]
+\label{dec:S20}
+Suppose the positive integer \(x\) has actual prefix \(W^h\), with integer \(h\ge1\). If \(0<y<x\) is an integer, \(d,t\ge0\) are integers, and \(T^d(y)=T^{6h+t}(x)\), then
+
+\[
+81^h<2^{6h+t+d},\qquad t+d\ge\lfloor h/3\rfloor+1.
+\]
+
+If the longer prefix \(W^h0000011\) is actual, put \(z_h=T^{6h+7}(x)\). If \(T^d(y)=T^\sigma(z_h)\) for an integer \(\sigma\ge0\) and the \(y\)-arm has \(k\) odd inputs, then
+
+\[
+2^\sigma(3/2)^k>
+A_h,\qquad A_h=\frac{3^{4h+2}}{2^{6h+7}}.
+\]
+\end{theorem}
+
+\begin{proof}
+Every positive step satisfies \(n/2\le T(n)\le2n\), while \(F^h(x)>(81/64)^hx\). Comparing the two arms gives the first strict inequality. Since \((81/64)^3>2\), the integer length bound follows.
+
+For the second assertion, \(z_h=A_hx+B_h\) with \(B_h>0\). Odd steps satisfy \(T(n)+1=\frac32(n+1)\) and even steps satisfy \(T(n)+1\le n+1\). Hence
+
+\[
+T^d(y)+1\le(3/2)^k(y+1)\le(3/2)^kx.
+\]
+
+On the other arm, \(T^\sigma(z_h)+1>z_h/2^\sigma>A_hx/2^\sigma\). Combine the bounds.
+\end{proof}
+
+The immediate post-exit meeting requires at least three odd inputs when \(h=15\) or \(16\), and at least 25 when \(h=53\). Fixed odd budget and fixed extra forward delay cannot cover unbounded \(h\), even with unrestricted even runs. These conditions do not restrict an earlier meeting during the original expanding stretch.
+
+\subsection{Inverse centers and a conditional early criterion}
+The normalized endpoint has increasing ternary agreement with a fixed rational number. This is useful uniform guard information. It is not yet a mechanism forcing a smaller ancestor.
+
+\begin{theorem}[S21. Uniform inverse guards]
+\label{dec:S21}
+Let \(z\) be a positive integer and let \(a\) be rational with denominator coprime to \(3\). Suppose \(v_3(z-a)\ge m\) for an integer \(m\ge0\). Let \(J(z)=(2^dz-C)/3^k\) be an inverse word with \(k+3\le m\). Then \(J(z)\equiv20\pmod{27}\) if and only if \(J(a)\equiv20\pmod{27}\). Here the rational congruence includes \(3\)-adic integrality. When it holds, \(J(z)\) is an actual positive \(S\)-ancestor of \(z\).
+\end{theorem}
+
+\begin{proof}
+Their difference is \(2^d3^{-k}(z-a)\), divisible by \(27\) in the \(3\)-adic sense. For the integer input \(z\), the only possible denominator of \(J(z)\) is a power of \(3\). Its \(3\)-adic integrality therefore makes it an ordinary integer. Apply Theorem S6.
+\end{proof}
+
+For the common post-exit center \(a=2135/2176\) and \(k+3\le4h+6\), its uniform guard is the finite congruence
+
+\[
+H:=2135\,2^d-2176C
+\equiv20\cdot2176\cdot3^k\pmod{3^{k+3}}.
+\]
+
+Set \(\eta=H/3^k\). Exact subtraction from the original source gives
+
+\[
+2176(x-J(z_h))=
+\left(81\,2^{6h+7}-2^d3^{4h+6-k}\right)r-8320-\eta.
+\]
+
+The intercept \(\eta\) can be negative and must be retained. The ratio of leading coefficients is
+
+\[
+\rho=2^{d-6h-7}3^{4h+2-k}.
+\]
+
+For \(\rho<1\), checking the exact size inequality at the least admissible \(r\) in a class proves it throughout that class. The stronger condition \(\rho\le1/2\), \(h\ge1\) suffices for all \(r\ge1\): the coefficient difference is at least \(81\,2^{6h+6}\), whereas
+
+\[
+\eta\le2135\,2^d/3^k
+\le\frac{2135}{3^{4h+2}}2^{6h+6}<3\,2^{6h+6}.
+\]
+
+Thus the difference exceeds \(78\,2^{6h+6}-8320>0\). The candidate \(k=4h+3\), \(d\le6h+7\), with the guard, would have \(\rho\le1/3\). For \(h\ge15\) it would give odd excess one on the exact annulus, contradicting Theorem R1.
+
+\begin{theorem}[S22. The refined-anchor criterion]
+\label{dec:S22}
+Fix an integer \(c\ge1\). Let \(a_c=F^c(20)\). Consider all positive integers \(x\) with \(v_3(x-20)=17\) and actual prefix \(W^c\). Let an inverse word \(J\) have \(k\le4c+14\) odd inversions and total length \(d\), and suppose \(J(a_c)\equiv20\pmod{27}\). Put
+
+\[
+s=J(a_c),\qquad \rho=2^{d-6c}3^{4c-k}.
+\]
+
+If \(\rho<1\) and
+
+\[
+\rho(x_{\min}-20)+s<x_{\min},\qquad x_{\min}=20+3^{17},
+\]
+
+then every such source has the actual smaller-\(S\) ancestor \(J(F^c(x))\) of \(F^c(x)\). The same conclusion holds when \(\rho=1\) and \(s<20\). A sharper test can use the least admissible CRT source in each unit class instead of \(x_{\min}\).
+\end{theorem}
+
+\begin{proof}
+The full annulus gives
+
+\[
+v_3(F^c(x)-F^c(20))=4c+17.
+\]
+
+Theorem S21 supplies uniform integrality, positivity, and \(S\) membership. Affine composition gives
+
+\[
+J(F^c(x))=\rho(x-20)+s.
+\]
+
+For \(\rho<1\), the difference from \(x\) decreases as \(x\) increases, so its negative value at the lower bound proves strict size. The equality-slope case has constant displacement \(s-20<0\).
+\end{proof}
+
+\textbf{Interpretation.} One successful fixed \(c\) and word would handle every stressed prefix with \(h\ge\max(c,15)\), using an earlier meeting point. The delay bound below rules out such a word. The center \(F^c(20)\) need not be an actual iterate of \(20\): it is an affine rational anchor. Actualness belongs to \(x\) and its proved prefix.
+
+The fixed center \(a_*=-65/17\) gives only \(v_3(F^c(x)-a_*)=4c+4\), hence the weaker guard range \(k\le4c+1\). In particular a word with \(k=4c+1\), \(d\le6c\), and \(J(a_*)\equiv20\pmod{27}\) would have \(\rho\le1/3\) and be smaller, since
+
+\[
+J(F^c(x))=\rho(x+65/17)+J(a_*)
+<\tfrac13(x+65/17)<x.
+\]
+
+The refined anchor retains thirteen extra ternary digits. Similarly the post-exit anchor \(G(F^h(20))\) has precision \(4h+19\), allowing uniform guards through \(k\le4h+16\), compared with \(k\le4h+3\) at \(2135/2176\).
+
+The December 9 pilot explored inverse words through length 30. At \(-65/17\), it retained 8,912 states at depth 30 and found 1,999 terminal-\(S\) records over all depths, none with a contracting coefficient at its smallest supported early clock. Equality was the original reverse cycle \((EEOOOO)^c\), returning \(x\) unchanged.
+
+The refined-center pilot used \(c=1,\ldots,5\), full guard range \(k\le4c+14\), and the same length bound. Terminal-\(S\) counts were \(1991,1983,2002,1998,1999\), respectively. None had \(\rho<1\). All equality-slope records had \(J(a_c)=20\), so none gave a decreasing displacement. Both exact-annulus CRT bases were prepared for the size check, but no strict-contraction candidate reached it.
+
+The pilot was limited to these clocks and words. Theorems R3 and F go further by allowing arbitrary incoming lengths. The checked driver and receipt are \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/strategy-assessment-2026-12-09/bounded_center_probe.py}{\nolinkurl{bounded_center_probe.py}} and \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/strategy-assessment-2026-12-09/bounded_center_probe.json}{\nolinkurl{bounded_center_probe.json}}; proofs and exact search scope are in \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/strategy-assessment-2026-12-09/POST_REPORT.md}{\nolinkurl{POST_REPORT.md}} and \href{https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_directions/strategy-assessment-2026-12-09/REVIEW.md}{the review}.
+
+The simplest repeating center macro supplies no additional gain: \(OOEEEEE(EEOOOO)^h\) applied at the exit just reconstructs \(x\). A small exact rational-center check found 16 admissible seven-letter inverse prefixes from \(2135/2176\). Of their terminal centers, only \(-65/17\), \(1/17\), and \(71/17\) are periodic under the natural shortcut map on rationals with odd denominator. Their cycles have length/odd-count pairs \((6,4)\), \((7,2)\), and \((31,18)\). The two positive cycles have expanding inverse multipliers; the negative cycle reproduces the original density. This limits the obvious closed-macro construction, not all source-dependent inverse arguments.
+
+\subsection{The complete resolver obligation}
+The arithmetic above can close individual leaves of a search. A proof needs a precise statement that every initial source reaches a closed leaf, or that every infinite unresolved branch fails to represent a positive integer.
+
+A source-preserving resolver should retain the original \(x\) or its exact parameter domain, the actual accumulated forward word or block coordinate, ternary and binary guards, the entire remaining parameter range, and the original target inequality. A split into residue classes must retain every nonempty alternative. A leaf can close by an independently proved convergent base, an actual merger with such a base, or a smaller-\(S\) certificate satisfying the exact compiler conditions.
+
+\begin{theorem}[S23. A complete resolver]
+\label{dec:S23}
+Suppose every \(x\in S\) belongs to an initial resolver domain. Suppose its transitions preserve the actual-source meaning of states, cover every source represented by each nonterminal state, and leave no unresolved terminal state. Suppose every terminal certificate proves convergence independently or supplies an actual merger with an \(S\)-member smaller than the original source \(x\). Finally suppose no infinite resolver path represents one fixed positive source. Then Collatz holds.
+\end{theorem}
+
+\begin{proof}
+Fix \(x\in S\). Coverage and sound transitions preserve a resolver path for that source; termination and the no-dead-end condition produce a valid terminal certificate. Well-founded induction on the ordinary size of the source now proves convergence of every member of \(S\), as in Section~\ref{sufficientbridge:global}. The coverage theorem there finishes the argument.
+\end{proof}
+
+Termination is a premise, not a consequence of having finite local operations. A well-founded rank can establish it, but a system permitting weak transitions must also exclude an infinite path consisting only of weak transitions. Theorem R9 in Chapter 7 of the guide states and proves that general weak/strict transition criterion. Conversely, requiring a finite complete cover of every infinite-adic branch can be stronger than necessary: it is also legitimate to prove that all infinite unresolved branches are unrealizable by ordinary positive integers. The exact valuation countdown for repeated \(111100\) is one example of such an exclusion. No forcing theorem presently reduces every unresolved Collatz branch to that one word or to an already controlled symbolic class.
+
+The conditional criterion S22 would give a fixed early clock.
+Theorem R1 below shows that no such criterion can have its premises
+met on the full stress class. A later meeting genuinely changes
+the question. We therefore track a single original source and ask
+what failure of \emph{all} available reductions would imply.

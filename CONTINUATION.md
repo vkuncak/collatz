@@ -1,5 +1,29 @@
 # Research continuation checkpoint
 
+## 12 December 2026 · Three initial halvings
+
+[PR #56](https://github.com/vkuncak/collatz/pull/56) merged at
+`258566f9c91004b967797db10483ec528383b58d`. Its tree agrees with
+second parent `ef486f75080356d1ca591ed6baf7ab7489aca419`.
+The [working branch](https://github.com/vkuncak/collatz/compare/main...research/three-halvings-2026-12-12)
+`research/three-halvings-2026-12-12` starts at this verified merge,
+without other branch imports. The lead owns the Lean replacement
+theorem, small inverse table, combined tests, integration and publication.
+Parallel work supplied the formal split, compressed map, exact first
+fibers, earlier mergers, rank and count arguments, companion comparisons
+and cross-checks. These checkpoints share one follow-up PR to main.
+
+[New results and proof status](research_directions/three-halvings-2026-12-12/README.md)
+extend guide S37. `ThreeHalves.least` proves the two rows and
+`DeleteEight.replace_index` gives a same-image representative outside
+$4\bmod8$ through $4k+3$ whenever the deleted input does not descend.
+The numerical least-failure question is separate. Every member of
+either row is the **smallest** source for its first landing. Allowing
+arbitrarily many landings on the incoming arm still misses most of
+each row. Keep the original size bound $8u$ and allow the original
+path to go beyond its first landing. The new tests count candidates
+and leave individual exceptions.
+
 ## 12 December 2026 · Adjacent runs and the least failing landing
 
 [PR #55](https://github.com/vkuncak/collatz/pull/55) merged at

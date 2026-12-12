@@ -1,6 +1,21 @@
 # Consolidated branch map
 
-## Adjacent runs · 12 December 2026
+## Three initial halvings · 12 December 2026
+
+[PR #56](https://github.com/vkuncak/collatz/pull/56) merged at
+`258566f9c91004b967797db10483ec528383b58d`. Its tree agrees with
+second parent `ef486f75080356d1ca591ed6baf7ab7489aca419`.
+The [working branch](https://github.com/vkuncak/collatz/compare/main...research/three-halvings-2026-12-12)
+`research/three-halvings-2026-12-12` starts at this verified merge,
+without other branch imports. The lead owns the Lean replacement
+theorem, small inverse table, combined tests, integration and publication.
+Parallel work supplied the formal split, compressed map, exact first
+fibers, earlier mergers, rank and count arguments, companion comparisons
+and cross-checks. These checkpoints share one follow-up PR to main.
+See the [research notes](three-halvings-2026-12-12/README.md) and
+[resumption plan](../CONTINUATION.md).
+
+## Archive · #56 · Adjacent runs · 12 December 2026
 
 [PR #55](https://github.com/vkuncak/collatz/pull/55) merged at
 `436f841ac22a42983c8990e753fa2f5c469e8aaa`. Its tree agrees with

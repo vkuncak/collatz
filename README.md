@@ -16,29 +16,29 @@ project record for subsequent researchers. Its catalogues cover all
 2,024 baseline files and the report's 444 statement and 423 proof
 environments, including access to the later work outside the report.
 
-## Consolidated working state
+## December 12 research supplement
 
-PRs [#42](https://github.com/vkuncak/collatz/pull/42),
-[#43](https://github.com/vkuncak/collatz/pull/43),
-[#44](https://github.com/vkuncak/collatz/pull/44), and
-[#45](https://github.com/vkuncak/collatz/pull/45) are merged. Main is
-verified at `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`; the complete
-assessment head `c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5` is an
-ancestor. The older branch audit found no outstanding research import.
+[PR #47](https://github.com/vkuncak/collatz/pull/47) starts at main
+`7e7fa809a5ff6d4d70744f4e0aa1b261d0bf077d` after the [guide merge](https://github.com/vkuncak/collatz/pull/46).
+The [current research](research_directions/survivor-constraints-2026-12-12/README.md) studies what a hypothetical
+least counterexample must satisfy and constructs reductions by comparing
+different initial ascent lengths. The guide and 484-page report retain
+their published scope.
 
-The active guide branch is `research/guide-2026-12-09`, based directly
-on that main head. Its [publication record](guide/PUBLICATION.md) and
-the [branch map](research_directions/BRANCHES.md) retain the checkpoint
-and exact ancestry. Keep one active branch and one PR to main.
+| Result | What changes |
+|---|---|
+| [Three aligned trajectories](research_directions/survivor-constraints-2026-12-12/GAPS.md) | After 59 steps past the respective ascents the comparison values are $Z+2$ and $3Z-5$. This gives a smaller-source merger on over 35% of the prescribed Mersenne parameter classes and a separate same-set theorem. |
+| [Unrestricted early mergers](research_directions/survivor-constraints-2026-12-12/DENSITY.md) | In the two stress progressions even unlimited incoming arms cover less than 0.9% and 2.4% respectively by the exit, in relative natural density. |
+| [Actual prefix restrictions](research_directions/survivor-constraints-2026-12-12/SHORTEST.md) | An explicit correction bound forces a shortest representation at each odd count for prefixes with distinct inputs of a least counterexample, using the published verification range. |
 
-The [strategy assessment](research_directions/strategy-assessment-2026-12-09/README.md)
-and [CONTINUATION.md](CONTINUATION.md) preserve the current mathematical
-priorities. Main remains the canonical resume point after each checkpoint
-is merged.
+See [scope and checks](research_directions/survivor-constraints-2026-12-12/CHECKS.md), [continuation](CONTINUATION.md)
+and the [branch map](research_directions/BRANCHES.md). The
+[December 9 assessment](research_directions/strategy-assessment-2026-12-09/README.md)
+records the previous strategy.
 
 ## Current proof direction
 
-The main search is smaller-source mergers inside
+The induction domain for the main search is
 `S={x>0:x=20 modulo 27}`. Monks et al.,
 [Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22), proves that every
 divergent positive orbit and nontrivial positive cycle visits S. A valid
@@ -54,7 +54,7 @@ pure smaller-ancestor descent cannot cover infinite S.
 
 | Read | Established content and scope |
 |---|---|
-| [Current comparative assessment](research_directions/strategy-assessment-2026-12-09/README.md) | Ranked proof directions, exact report/supplement boundary, source-preserving merger criteria, and the relative parity-tail target. |
+| [December 9 comparative assessment](research_directions/strategy-assessment-2026-12-09/README.md) | Ranked proof directions, exact report/supplement boundary, source-preserving merger criteria, and the relative parity-tail target. |
 | [Report and reading guide](research_report/README.md) | Verified 484-page PDF, its frozen sources, and links to the later components. |
 | [Sufficient-set merger program](research_directions/sufficient-set-mergers-2026-12-08/README.md) | Exact induction bridge, an unbounded one-sixth family, additional merger classes, and explicit remaining inputs. |
 | [Residual reductions](research_directions/sufficient-set-residuals-2026-12-08/README.md) | Uniform inverse and forward-return refinements, scoped length barriers, and a common remainder. |
@@ -84,7 +84,8 @@ finite checks do not establish universal coverage.
 
 ## Verify
 
-For this guide checkpoint, run `python guide/validate.py`; its
+For the new component, follow the [replay instructions](research_directions/survivor-constraints-2026-12-12/CHECKS.md).
+For the earlier guide checkpoint, run `python guide/validate.py`; its
 [verification record](guide/VERIFICATION.md) distinguishes document checks
 from inherited mathematical experiments and formal replays.
 

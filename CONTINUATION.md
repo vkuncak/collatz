@@ -1,5 +1,53 @@
 # Research continuation checkpoint
 
+## 12 December 2026 · Least counterexamples
+
+The single active research branch is `research/survivor-constraints-2026-12-12`
+from main at `7e7fa809a5ff6d4d70744f4e0aa1b261d0bf077d`, following the merge of
+[PR #46](https://github.com/vkuncak/collatz/pull/46). The lead owns
+the proposals, proofs, checks, shared guidance and publication in
+[PR #47](https://github.com/vkuncak/collatz/pull/47). No other branch
+heads are imported. The first published checkpoint is
+`e7c89c473b11cc016318f32333a9f34fb65cb421`. The guide and report remain frozen.
+
+Start with the [current component](research_directions/survivor-constraints-2026-12-12/README.md)
+and [replay record](research_directions/survivor-constraints-2026-12-12/CHECKS.md). The same-set induction
+contract remains intact. Universal coverage and the relative parity
+tail beyond the free-bit window remain open.
+
+* [Early proof](research_directions/survivor-constraints-2026-12-12/EARLY.md), checkpoint `52ccaf4f`. Odd
+  excess must grow with the source valuation at either anchor.
+* [Unrestricted incoming arms](research_directions/survivor-constraints-2026-12-12/DENSITY.md), checkpoint
+  `9740a38e`. The old early-clock objective fails even allowing a
+  different, arbitrarily long word for each source. The two relative
+  upper bounds through the exit are 0.009 and 0.024.
+* [Aligned ascents](research_directions/survivor-constraints-2026-12-12/GAPS.md), checkpoint `d2da16df`.
+  For $r=4+2^{54}j$, $L=2\cdot3^r+1$, the target is $2^{L-g}-1$
+  for $g=9$ or 7 on 91,890 classes modulo $2^{18}$ of $j$.
+  A deeper gap-one class includes $j=1$. This is a reduction to a
+  smaller positive integer. The separate transfer to $S$ requires
+  its own source guard. The new formula uses a later clock than the
+  old inverse templates.
+* [Shortest representations](research_directions/survivor-constraints-2026-12-12/SHORTEST.md). The actual
+  prefix of a putative least counterexample must be shortest at its
+  odd count and terminal ternary address, and must maximize the
+  offset among ties, for every prefix with distinct inputs under the
+  stated height premise.
+
+Next attack the three affine forms on the complement of the
+synchronized mergers. Preserve the exact parameter and the original
+start. A uniform transition on the remaining classes or a structural
+theorem about prefix optimality would advance the program. The
+Mersenne complement is distinct from the earlier annulus. Keep the
+lattice work paused pending an actual-source implication.
+
+---
+
+## Historical checkpoint of 9 December 2026
+
+Branch status, user requests and next tasks below refer to that date.
+The newer checkpoint takes precedence.
+
 Date: **9 December 2026 — complete research guide and continuation handbook**.
 
 ## Current repository state

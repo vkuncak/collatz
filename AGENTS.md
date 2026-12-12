@@ -12,8 +12,17 @@ Do not infer closeness to a proof from the number of intermediate results.
 
 ## Current research priority
 
-The user's latest steering on 8 December 2026 makes smaller-source mergers
-inside the sufficient set `S={x>0:x=20 mod27}` the main search. Verify and
+The 12 December change of direction is in the
+[survivor research](research_directions/survivor-constraints-2026-12-12/README.md).
+Investigate simultaneous restrictions on a hypothetical least
+counterexample, including its shortest prefix representations, and
+source-preserving mergers after long ascents. The earlier fixed-clock
+cover cannot work on the designated stress progressions even with
+unbounded incoming arms. Keep the induction domain and the chronology
+of each claim explicit.
+
+The December 8 strategy uses induction inside the sufficient set
+`S={x>0:x=20 mod27}`. Verify and
 retain the precise Monks et al. Theorem 6.4 coverage statement. A successful
 induction certificate must reach one or merge with a strictly smaller
 **member of S**. An arbitrary smaller predecessor outside S is not a
@@ -34,7 +43,8 @@ tools, not the proof objective. Retain the full annulus anchor 20,
 early as well as post-exit meeting clocks, the original size target,
 and the canonical least-counterexample guard. The bounded early-clock
 pilot found no uniform contracting word through length 30 at clocks
-c=1,...,5; it excludes only that recorded finite search.
+1 through 5. The new density bound supersedes that finite test for
+the specified stress progressions through their exit. Meetings after that exit remain available.
 
 The secondary long-ascent objective now has an explicit sample-specific
 parity-tail criterion. The inherited all-time ambient-density transfer
@@ -59,16 +69,14 @@ unbounded parameter set; the existing endpoint deadline is not mandatory.
 
 ## Consolidated checkpoint workflow
 
-The branch consolidation is complete. PRs #42, #43, #44 and #45 are merged.
-The verified main baseline is
-`59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`, containing the assessment
-head `c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5`. Main is the canonical
-home of merged work. The current documentation checkpoint is on
-`research/guide-2026-12-09`, based directly on that main head; see
-[guide/PUBLICATION.md](guide/PUBLICATION.md).
+The guide was merged in PR #46. The active checkpoint is
+[PR #47](https://github.com/vkuncak/collatz/pull/47) on
+`research/survivor-constraints-2026-12-12`, based on main at
+`7e7fa809a5ff6d4d70744f4e0aa1b261d0bf077d`. Main remains the canonical
+resume point after merge. See [guide/PUBLICATION.md](guide/PUBLICATION.md)
+for the earlier guide checkpoint.
 
-The user's latest request is a self-contained rigorous research guide in
-`guide/`. Use [guide/README.md](guide/README.md) as the new onboarding entry
+Use [guide/README.md](guide/README.md) as the new onboarding entry
 point. Preserve its status distinctions and source catalogues when
 extending it. Edit chapter sources under `guide/parts/` and rebuild;
 links in those fragments are relative to the assembled `guide/` directory.

@@ -1,18 +1,22 @@
-# Verification for the 12 December guide
+# Verification of the sparse visits edition
 
-The [153-page PDF](collatz_research_guide.pdf) and [Markdown](collatz_research_guide.md) contain 89 numbered guide results. Counts include conditional statements and corollaries. See [build details](build_summary.json), [catalogue validation](guide_validation.json), the [reviewed pages](visual_review.json) and [publication record](PUBLICATION.md).
+The [162-page PDF](collatz_research_guide.pdf) and [Markdown](collatz_research_guide.md)
+contain 97 numbered results, including conditional statements and corollaries.
+See the [build details](build_summary.json), [validation](guide_validation.json),
+[page review](visual_review.json) and [publication record](PUBLICATION.md).
 
-## What was checked
+## Reading editions
 
-* Built the guide with Pandoc 3.1.11.1 and TeX Live via `latexmk`. The final log has no overfull boxes, missing characters, undefined controls or unresolved references. One underfull box remains. Checked for replacement characters and two observed character-encoding errors in extracted text.
-* Rebuilt the source and bibliography catalogues. The report graph has 171 inputs and no omitted section files. The result register retains full source text for 484 statement and 463 proof environments. It does not reclassify the status of the arguments.
-* Checked the assembled Markdown against its chapters, result identifiers and references, display delimiters and all 531 relative-link occurrences representing 345 distinct targets. This tests local file existence. It does not verify the content of external sites.
-* Verified the 2,079 inherited paths outside `guide/` against the pinned report checkpoint, allowing the explicitly recorded active navigation files to differ. The [report verification](../research_report/report_validation.json) separately compares the preceding 444 statements and 423 proofs byte for byte.
-* Replayed the [survivor controls](../research_directions/survivor-constraints-2026-12-12/CHECKS.md), the [affine controls](../research_directions/affine-coalescence-2026-12-12/CHECKS.md), historical archive integrity and the report source manifest. The research records distinguish finite proof inputs from diagnostic examples.
-* Built the new [Lean project](../lean/README.md) with 4.37.0-rc1. All 13 executable guards passed. All six project modules passed kernel replay. The 15 selected declarations in [the audit](../lean/verification.txt) use at most `propext`, `Classical.choice` and `Quot.sound`. The finite edge table needs no axioms. This proof concerns the Collatz maps, hitting and first returns.
+* Used Pandoc 3.1.11.1 and TeX Live via `latexmk`. The final guide log records one underfull box, no overfull boxes, missing glyphs, undefined controls or unresolved references.
+* Checked chapter assembly, result identifiers, references and display delimiters. All 574 relative-link occurrences resolve to existing local targets, representing 371 distinct links. The checks do not certify external websites.
+* Checked 2,175 files outside the guide against the [report snapshot](https://github.com/vkuncak/collatz/tree/b12f9bcb8f16c79f87b1c5accd45747ff9e24d79). The validation lists the shared navigation files changed since that snapshot.
+* Rebuilt both catalogues. The 183 report inputs contain 500 statement and 476 proof environments. All section files are included. The [report validation](../research_report/report_validation.json) also checks that all 484 earlier statements and 463 earlier proofs are preserved verbatim.
+* Checked the source manifest and the historical archive integrity. Reproduction commands are in the [report instructions](../research_report/README.md).
 
-## Limits
+## Mathematical scope
 
-There is no new replay of the historical Lean projects or the published external convergence computation. The statistical, Diophantine and computer-assisted arguments in the research notes remain ordinary mathematics, subject to review. The current replay does not prove the Collatz conjecture.
+* [General sparse theorem](../lean/Collatz/Sparse.lean) and [earlier replay](../lean/sparse_verification.txt) cover the nested restrictions, recurrence, the common cycle witness and uniform interval count. The [new replay](../lean/modification_verification.txt) with Lean 4.37.0-rc1 covers all 38 project modules. The 31 declarations selected for the modification audit use at most `propext`, `Classical.choice` and `Quot.sound`. See the [exact statements and commands](../lean/MODIFICATION.md).
+* Ran the [new finite checks](../research_directions/sparse-descent-2026-12-12/README.md), including the inverse and adaptive certificates, exponent inequalities and return examples. The executable examples illustrate the return tests. The asymptotic arguments and pointwise comparisons in S34–S35 and D15–D16 remain ordinary mathematical proofs. The sharper ballot estimates also lie outside the Lean replay.
+* Neither modification establishes global convergence of the original map. No historical Lean projects or external verification of convergence were rerun.
 
-See [build commands](README.md) and the [earlier verification record](https://github.com/vkuncak/collatz/blob/552f66ba8f9be0a5febe29b5930c9dec6b2fed17/guide/VERIFICATION.md).
+See [build commands](README.md) and the [previous verification record](https://github.com/vkuncak/collatz/blob/bbed05035c6a3c9ea3f3a148054ee7205b342bf5/guide/VERIFICATION.md).

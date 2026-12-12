@@ -112,6 +112,24 @@ Chamberland's [cosine interpolation](https://chamberland.math.grinnell.edu/paper
 
 The project's [holomorphic audit](../research_directions/related-work-dyadic-holomorphic-2026-12-08/HOLOMORPHIC_EXTENSIONS.md) and [explorer](../complex-explorer/README.md) preserve exact formulas, an instructive family of arbitrarily large nonreal points that return to zero, and numerical limitations. Chapter 8 records the conditional proof route. A picture of basins or a large modulus excursion does not certify an integer orbit's permanent escape or convergence.
 
+## Which meaning of sufficiency is needed?
+
+Suppose every trajectory merges with the trajectory of some member of $B$. Convergence on $B$ then suffices. A stronger statement says a divergent trajectory or a nontrivial cycle actually **visits** $B$. It implies another visit on every tail. Monks et al. [distinguish both properties](https://arxiv.org/pdf/1204.3904v2#page=16) and reserve strong sufficiency for the additional backward condition on irrational parity paths.
+
+Theorem 2.1 of Monks et al. already gives density-zero sufficient sets. For instance, starting at $2^{18n}(20+27n)$ and halving $18n$ times reaches the original progression. Even though the selected starting points lie in that progression, the other trajectory may meet only their later iterates. The distinction matters when computing a return.
+
+**Which density?** [Theorems 4.9–4.10 of Yolcu, Aaronson and Heule](https://arxiv.org/pdf/2105.14697v3#page=34) force visits to each class modulo 4 and each of $2,3,4,6\bmod8$ on every nonconverging ordinary trajectory. Each class modulo 8 has density $1/8$. S33 instead gives a single computable target of density zero that every such trajectory must visit infinitely often. The ordinary map retains every shortcut visit. [Tao’s Theorem 1.3](https://arxiv.org/pdf/1909.03562v7#page=3) counts **starts** whose minimum falls below a growing threshold. Many starts can share one landing, and a hypothetical exceptional orbit still has to visit the target.
+
+An explicit reverse path shows why the backward requirement fails for the whole class $20\bmod27$. Start at 19 and double to reach residue 2 following
+
+$$
+19\to11\to22\to17\to7\to14\to1\to2\pmod{27}.
+$$
+
+At that value $y$, residues 2 or 29 modulo 81 allow the odd predecessor $(2y-1)/3$ in class 1 or 19 modulo 27. At residue 56 double twice first, then take the odd predecessor, reaching 14 modulo 27. Repeat from the appropriate suffix. No value is $20\bmod27$. The starts of the blocks grow strictly. Eventual periodicity with $q>0$ odd inversions in a period of length $p$ would multiply differences by $2^p/3^q$ at each repetition. Integrality forces the original difference to vanish, impossible here.
+
+Terras's stopping-time theorem gives density zero for values that never drop below their starting point. Every tail avoiding 1 has such a minimum. The [comparison with other formal projects](../research_directions/sparse-formalization-2026-12-12/LITERATURE.md) records a sharper count on future minima and a conditional frequency result for a different target. The specific contribution of S32–S33 is a computable nested test on actual landings. D14–D16 explain subsequent modifications and sharper counts. No priority claim follows from this comparison.
+
 ## A practical reading order
 
 For the primary research direction, read Monks et al. first, then the exact compiler in Chapter 4, then Stérin and complete tree certificates. Compare the early-clock obstruction of Theorem S26 with the later comparison in Theorems S27–S29. Theorem S30 gives a constructive proof of cycle sufficiency.

@@ -1,5 +1,5 @@
 -- Keep local research links usable when the PDF is opened outside the checkout.
-local baseline = 'bcde9ab0154024779db0d7970cc2959f23690932'
+local baseline = 'b12f9bcb8f16c79f87b1c5accd45747ff9e24d79'
 local guide_snapshot = '1c061551830a9fa17e3f81859b0ed8ed7bf07140'
 local live = {['README.md']=true,['CONTINUATION.md']=true,['AGENTS.md']=true,
               ['research_directions/BRANCHES.md']=true,['research_report/README.md']=true}
@@ -64,6 +64,14 @@ end
 function Para(el)
   if pandoc.utils.stringify(el.content):match('^Theorem E19') then
     return {pandoc.RawBlock('latex','\\Needspace{15\\baselineskip}'),el}
+  end
+  return el
+end
+
+-- Keep the executable example and its output on the same page.
+function CodeBlock(el)
+  if el.text:match('^import Collatz%.Sparse') then
+    return {pandoc.RawBlock('latex','\\Needspace{10\\baselineskip}'),el}
   end
   return el
 end

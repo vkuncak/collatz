@@ -297,3 +297,7 @@ The historical internal Lean work is carried out in the set-coded universe of th
 The independent [Lean 4.37 project](../lean/README.md) uses natural numbers in the standard library. It proves the bounded first-hit search, cycle sufficiency and the executable first-return correspondence of S30. The rank decreases up to the next stop. It can grow again after a return, so the search does not prove global termination.
 
 The next symbolic research milestone is consequently specific: exhibit a complete residual transition system and prove either its well-founded progress under R9, or that every unresolved infinite branch fails ordinary positive-integer realization under R1. Existing one-block countdowns, low-complexity exclusions and finite language decisions are useful components. A new argument must connect them to all actual surviving sources and account for changes of block, counter resets and target transport.
+
+## What termination of a return search gives
+
+The [general sparse theorem](../lean/Collatz/Sparse.lean) supplies an executable return for each index, including any index on a hypothetical nontrivial cycle. The rank or time bound used by one call can increase again on the following call. In particular S34 exhibits arbitrarily long increasing runs. The [modified map](../lean/Collatz/Modification.lean) has a different termination argument. From every start above 1 an actual value drops below the start within the allowed budget. Iterating this descent proves convergence for that modified map.

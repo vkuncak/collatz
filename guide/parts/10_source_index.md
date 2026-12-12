@@ -1,6 +1,6 @@
 # Complete component register
 
-This register covers every one of the **2,079 tracked files outside the guide directory** at baseline `bcde9ab0154024779db0d7970cc2959f23690932`, grouped into **127 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
+This register covers every one of the **2,175 tracked files outside the guide directory** at baseline `b12f9bcb8f16c79f87b1c5accd45747ff9e24d79`, grouped into **131 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
 
 The companion [source_index.md](source_index.md) lists every file; [source_manifest.json](source_manifest.json) records its Git blob, byte count and SHA-256. Chapter references are navigation hints, not a claim that the guide reproduces every specialized proof.
 
@@ -25,7 +25,9 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | [endpoint-height-selection-2026-12-08](../research_directions/endpoint-height-selection-2026-12-08/README.md) | 28 | 5 |
 | [entry-cutoff-envelope-2026-12-08](../research_directions/entry-cutoff-envelope-2026-12-08/README.md) | 22 | 5 |
 | [first-passage-offsets](../research_directions/first-passage-offsets/README.md) | 23 | 6 |
+| [index-restrictions-2026-12-12](../research_directions/index-restrictions-2026-12-12/README.md) | 11 | 3, 4, 6, 9 |
 | [interior-block-phase-defects](../research_directions/interior-block-phase-defects/README.md) | 17 | 5 |
+| [landing-dynamics-2026-12-12](../research_directions/landing-dynamics-2026-12-12/README.md) | 11 | 3, 4, 6, 9 |
 | [occupation-and-switch-extensions-2026-12-08](../research_directions/occupation-and-switch-extensions-2026-12-08/README.md) | 17 | 5 |
 | [orbit-code-separation](../research_directions/orbit-code-separation/README.md) | 16 | 5; 7 |
 | [phase-dictionary-units](../research_directions/phase-dictionary-units/README.md) | 14 | 5 |
@@ -51,6 +53,8 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | [source-cover-continuation-2026-12-08](../research_directions/source-cover-continuation-2026-12-08/README.md) | 22 | 5 |
 | [source-height-gap](../research_directions/source-height-gap/README.md) | 25 | 5 |
 | [source-occupation-2026-12-08](../research_directions/source-occupation-2026-12-08/README.md) | 29 | 5 |
+| [sparse-descent-2026-12-12](../research_directions/sparse-descent-2026-12-12/README.md) | 14 | 3, 4, 6, 9 |
+| [sparse-formalization-2026-12-12](../research_directions/sparse-formalization-2026-12-12/README.md) | 6 | 3, 4, 6, 9 |
 | [strategy-assessment-2026-12-09](../research_directions/strategy-assessment-2026-12-09/README.md) | 7 | 8; 9 |
 | [structured-parity-approximation](../research_directions/structured-parity-approximation/README.md) | 32 | 5 |
 | [sufficient-set-mergers-2026-12-08](../research_directions/sufficient-set-mergers-2026-12-08/README.md) | 41 | 4; 7 |
@@ -129,7 +133,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 |---|---:|---|
 | [research_report](../research_report/README.md) | 13 | all |
 | [history](../research_report/history/README-2026-12-07.md) | 44 | 8; 9 |
-| [sections](../research_report/sections/actual_parity.tex) | 170 | all |
+| [sections](../research_report/sections/actual_parity.tex) | 182 | all |
 
 ## Historical archive
 
@@ -158,5 +162,5 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | Component and entry point | Files | Guide |
 |---|---:|---|
 | [complex-explorer](../complex-explorer/README.md) | 3 | 8 |
-| [lean](../lean/README.md) | 13 | 2, 4, 9 |
+| [lean](../lean/README.md) | 55 | 2, 4, 6, 7, 9 |
 | [tools](../tools/check_consolidation.py) | 4 | 9 |

@@ -50,9 +50,9 @@ lang: en
 
 **Collatz remains unproved.** This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**12 December edition.** Chapters 4–6 explain the new results on smaller sources, exceptional Mersenne inputs and direct descent. The companion report gives the detailed proofs in Part VIII.[^guide-source-snapshot]
+**12 December edition.** Start with Chapters 3 and 4 for the landing map and its sparse first return. Chapter 6 explains the role of modified maps and the new counting argument. The companion report gives the detailed proofs in Parts VIII and IX.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: The guide catalogues the report checkpoint at `bcde9ab0154024779db0d7970cc2959f23690932`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `b12f9bcb8f16c79f87b1c5accd45747ff9e24d79`.
 
 ## Reading map
 

@@ -499,3 +499,72 @@ $$
 The additive correction to the ratio is between zero and $2^{-b/2}$. Choose $\delta$ small relative to $\epsilon$. Before the lower edge of the window the ratio exceeds one, and by the upper edge it is below one. Adding the initial $h$ steps to the crossing time gives the stated center. At $F$ the ratio is exponentially small. $\square$
 
 For any fixed $0<\alpha<1$, the concentration statement extends to $h=\lfloor\alpha b\rfloor$ by choosing $F$ just beyond $(\kappa-1)h/\Delta$. The $2b$ deadline above concerns $\alpha=1/3$. Restricting to $S$ costs a bounded factor in relative density. An endpoint below $n_a/2^{17}$ then lifts into $S$ by at most 17 doublings. No such estimate follows for a single prescribed Mersenne input from D12, since it has no free parameter interval. The [research proof](../research_directions/affine-coalescence-2026-12-12/DESCENT.md) also explains the uniformity when $\alpha$ stays in a compact subinterval of $(0,1)$.
+
+## What can be achieved by changing a sparse set of steps?
+
+Vasilyev's [Question 7.12](https://arxiv.org/pdf/2611.20344v2#page=33) separates two tasks. One asks for a periodic choice with small change density that contracts on every cycle of its residue graph. The other asks for one change set of density zero whose modified trajectories all reach 1 or at least stay bounded.
+
+**Theorem D14 (two modifications verified in Lean).** Both tasks have affirmative answers using only changes at odd inputs. In both constructions the new step at a changed input is $(x+1)/2$.
+
+For the first task fix $k\ge1$. Remove every up-step whose ordinary shortcut prefixes obey $317o_j\ge200j$ for every $1\le j\le k$. The parities depend only on the residue modulo $2^k$. At most a fraction $2^{-k/20}$ of all residues are changed. From any unchanged residue consider the **first** negative score. The remaining suffix from each earlier position also has negative score, so that position is unchanged. This works for every lift since the remaining binary digits determine the suffix parities. Thus every graph path has a negative prefix within $k$ steps. Repeating an expanding cycle would contradict this via successive negative prefixes. The formal proof also bounds every eventual orbit by $6^k$.
+
+For global convergence use actual integer values. Change $x\ge2$ if the ordinary shortcut values through $\lfloor\log_2 x\rfloor$ steps all stay at least $x$. Every changed input drops immediately. For any other $x\ge2$ let $t$ be its first drop. At every earlier position $y\ge x$ the remaining time is at most $\lfloor\log_2 y\rfloor$ and the same endpoint is below $y$. Thus none of the steps through the drop is changed. Strong induction gives convergence. For example, the modified orbit from 27 begins
+
+$$
+ 27\to14\to7\to4\to2\to1 .
+$$
+
+Lean bounds the changes by $7H^{19/20}$ in every interval of length $H$. For the original map a trajectory avoiding one must keep encountering changes because each tail attains a minimum. After a changed input the original and modified trajectories separate. This explains why convergence for the modified map leaves the main question open.
+
+The [Lean proofs and reproduction commands](../lean/MODIFICATION.md) cover both constructions. A separate [ordinary argument](../research_report/sections/landing_modify.tex) using the exact multiplier test, a ballot count and disjoint cycles gives the optimal periodic change density up to constants,
+
+$$
+ \Theta\left(2^{-(1-\theta)k}/k^{3/2}\right),
+ \qquad \theta=H_2(\log_3 2)=0.949955527\ldots .
+$$
+
+Here $H_2$ is binary entropy. The same ballot count on **reversed** ternary histories improves the earlier asymptotic cover by a factor of the depth. [Report §69](../research_report/sections/landing_ballot.tex) separates that refinement from the practical test of S32.
+
+## Why counting both sides of a visit helps
+
+A length-$s$ word determines one binary class of starts. If it has $v$ odd inputs it also determines one ternary class of endpoints modulo $3^v$. These facts apply to the **same** intermediate value when we inspect a past word ending there and a future word beginning there. We cannot multiply the two densities as if the events were independent.
+
+**Theorem D15 (common-time images).** Put $p=\theta-10^{-10}$ and $K=10^{11}$. For every interval $I$ of $4^s$ consecutive positive integers,
+
+$$
+ |T^{Ks}(I)|=O(4^{ps}).
+$$
+
+As a consequence the number of distinct values of any one orbit in any $H$ consecutive integers is $O(H^p)$, uniformly in the orbit and the location. The estimate is an ordinary proof and the constant is ineffective.
+
+**Main idea.** Write $\rho=\log_3 2$. If a prefix of length $t\le3s$ has substantially fewer than $\rho t$ odd steps, group inputs by $t$ and the odd count. The common slope maps each group into a shorter interval. This pays for induction. If the first $s$ or $2s$ steps have substantially more than the target and there was no deficit, a weighted binomial estimate already gives a strict saving.
+
+What remains is a visit $y=T^s x$ with a nearly balanced past and future. The [two-sided bound](../research_report/sections/landing_energy.tex) counts such $y$ on a slightly shorter scale $b$. Write $y=u+2^b v$. For fixed low bits $u$, the past restricts $v$ modulo a power of three and the future restricts it modulo $2^b$. The difference of the two shifts has small multiplicity by the $p$-adic Subspace Theorem. To control average overlap, count quadruples of permitted binary residues with the same pair sum. At each bit, three lifted parities determine the fourth. This saves a fixed power. [Report §73](../research_report/sections/landing_images.tex) puts the three cases together.
+
+The passage to a single orbit is important. On an orbit without repetitions an iterate is injective. It also permutes each cycle. If an orbit has a preperiod, discard at most its last $Ks$ preperiodic states before comparing images. The remaining preperiodic states land injectively outside the cycle.
+
+## Two new return tests
+
+**Corollary D16 (sparser mandatory visits).** Two decidable subsets of $\mathcal A$ are each visited infinitely often by every index orbit avoiding zero.
+
+| Set | Candidate bound | Time to one or a visit |
+|---|---|---|
+| $\mathcal J$ | $O(H^{\theta-9\cdot10^{-11}})$ up to $H$ | $O(1+\log x)$ shortcut steps |
+| $\mathcal U$ | $O(H^{\theta-10^{-12}})$ in any interval of length $H$ | Finite |
+
+**Compute the first set.** For a seed $x\ge2$ put $s=\lceil\log_4 x\rceil$ and $b=\lfloor s/10^{11}\rfloor$. Run $3s$ steps, then take the first later adaptive visit. Stop if 1 is reached. Require $2^b w\ge x$ at every one of the first $3s$ steps and at the selected visit. Keep the output index. Only finitely many seeds can contribute a given output because $x/2^b$ tends to infinity. A failed guard gives a smaller seed at which to restart. At large scales its bit length falls by a fixed fraction. The [full argument](../research_report/sections/landing_seed.tex) uses the short image estimate from D15.
+
+For example, follow the original indices
+
+$$
+ 69\to117\to198\to167\to188.
+$$
+
+The first two intermediate indices are adaptive but fail the new test. The least witnessing seeds for 69 and 188 are 927 and 495. The first $\mathcal J$ return uses four $F$ steps, or sixteen shortcut steps. To reproduce this example from the repository root, run
+
+    cd research_directions/sparse-descent-2026-12-12
+    python3 -B recurrent.py --seed 927 --index 69 --steps 4
+
+**Count uniformly with the second set.** Allow a short period, a long backward path with controlled multipliers, or a shorter history with sustained growth. In an escaping orbit look at the records of $\log_2 x_t-t/K$ among visits to the six classes. If unbounded above they provide the fast histories. Otherwise late actual maxima have enough time to supply long histories. On a cycle take a maximum among these visits. [Report §§75–76](../research_report/sections/landing_uniform.tex) supplies the exact guards, including the reverse additive correction.
+
+These exponent differences are tiny. Their significance is that the single-word counting exponent can be crossed. The estimates give no practical threshold and cannot eliminate a final exceptional point.

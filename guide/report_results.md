@@ -1,6 +1,6 @@
 # Report result register
 
-The input graph of the 12 December report contains **171 TeX files**, **484 statement environments** and **463 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
+The input graph of the 12 December report contains **183 TeX files**, **500 statement environments** and **476 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
 
 This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.
 
@@ -928,6 +928,77 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: A bounded search for the first visit.** `dec:rankbound`.
 - **Corollary: Cycle sufficiency in both conventions.** `dec:formalhit`.
 - **Theorem: A first-return map preserving exactly the cycles.** `dec:formalreturn`.
+
+## landing index
+
+[Complete source](../research_report/sections/landing_index.tex).
+
+- **Definition: Landing index.** unlabelled.
+- **Proposition: Exact sampling and lifting.** unlabelled.
+- **Lemma: Access to the section.** unlabelled.
+
+## landing sparse
+
+[Complete source](../research_report/sections/landing_sparse.tex).
+
+- **Theorem: Nested ternary landing tests.** `land:general`.
+
+## landing modify
+
+[Complete source](../research_report/sections/landing_modify.tex).
+
+- **Theorem: Changing only odd inputs.** unlabelled.
+
+## landing ballot
+
+[Complete source](../research_report/sections/landing_ballot.tex).
+
+- **Proposition: A ballot correction for landing indices.** unlabelled.
+
+## landing partners
+
+[Complete source](../research_report/sections/landing_partners.tex).
+
+- **Theorem: Descent in the adaptive set.** unlabelled.
+
+## landing unit
+
+[Complete source](../research_report/sections/landing_unit.tex).
+
+- **Theorem: Sharp bounded comparisons.** unlabelled.
+- **Corollary: Initial halvings.** unlabelled.
+- **Theorem: The four-halving obstruction.** unlabelled.
+
+## landing energy
+
+[Complete source](../research_report/sections/landing_energy.tex).
+
+- **Theorem: Two-sided history estimate.** unlabelled.
+
+## landing images
+
+[Complete source](../research_report/sections/landing_images.tex).
+
+- **Theorem: Image theorem.** unlabelled.
+
+## landing seed
+
+[Complete source](../research_report/sections/landing_seed.tex).
+
+- **Theorem: First return via a seed.** unlabelled.
+- **Example: A first return skipping two adaptive visits.** unlabelled.
+
+## landing past
+
+[Complete source](../research_report/sections/landing_past.tex).
+
+- **Lemma: Reverse histories.** unlabelled.
+
+## landing uniform
+
+[Complete source](../research_report/sections/landing_uniform.tex).
+
+- **Theorem: Recurrent set on arbitrary intervals.** unlabelled.
 
 ## families parsers
 

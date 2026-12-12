@@ -7,10 +7,10 @@ and finite experiments keep their separate scopes.
 
 ## Read or run
 
-* [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [153-page PDF](guide/collatz_research_guide.pdf). Start at §4.18 for cycle visits, §§4.14–4.17 for survivor restrictions and comparisons, §§5.13–5.16 for Mersenne inputs, and §§6.10–6.12 for relative density and descent.
-* [Research report](research_report/README.md) · [535-page PDF](research_report/collatz_ordinal_report.pdf). Part VIII, §§51–64, gives the detailed arguments.
+* [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [162-page PDF](guide/collatz_research_guide.pdf). Start at §3.12 for the density comparison, §§4.18–4.23 for sparse landings and induction, §§6.13–6.15 for modified maps and counting, and §9.2 for the next problem.
+* [Research report](research_report/README.md) · [571-page PDF](research_report/collatz_ordinal_report.pdf). Part IX, §§65–76, develops the index map and the new results. Part VIII, §§51–64, covers the earlier comparison and first-return theorems.
 * [Lean project](lean/README.md) · [Formal cycle theorem](lean/Collatz/Hit.lean) · [First returns](lean/Collatz/Return.lean) · [Loop correspondence](lean/Collatz/Loops.lean). The project uses Lean 4.37.0-rc1 with the bundled standard library.
-* [Landing on natural indices](research_directions/landing-dynamics-2026-12-12/README.md) · [Lean proofs](lean/DYNAMICS.md) · [Cycle lower bound](research_directions/landing-dynamics-2026-12-12/CYCLES.md). This extends the two pinned reading editions.
+* [Landing on natural indices](research_directions/landing-dynamics-2026-12-12/README.md) · [Lean proofs](lean/DYNAMICS.md) · [Cycle lower bound](research_directions/landing-dynamics-2026-12-12/CYCLES.md). See also [the sparse theorem](lean/Collatz/Sparse.lean) and [formal proofs about modified maps](lean/MODIFICATION.md).
 * [Resume here](CONTINUATION.md) · [Branch and review history](research_directions/BRANCHES.md).
 
 ## What is proved about cycles
@@ -27,7 +27,18 @@ The [proof and runnable examples](research_directions/sparse-formalization-2026-
 include a first-return map on the adaptive set. See also the
 [literature comparison](research_directions/sparse-formalization-2026-12-12/LITERATURE.md)
 and the [earlier index study](research_directions/index-restrictions-2026-12-12/README.md).
-These results extend the pinned guide and report.
+
+The [new research](research_directions/sparse-descent-2026-12-12/README.md) gives explicit
+families of smaller adaptive partners and strict first-return descents.
+In the full progression the least nonconverging member could have at
+most four initial halvings. A second counting argument gives a
+[computable subset](research_directions/sparse-descent-2026-12-12/UNIFORM.md)
+visited infinitely often by every nonconverging index orbit, with
+$O(H^{\theta-10^{-12}})$ candidates in every interval of $H$ indices,
+where $\theta=H_2(\log_3 2)$. These are ordinary mathematical proofs.
+The tiny improvement in exponent comes with ineffective constants.
+The bound counts targets and gives no bound on the density of starting
+integers that fail to converge.
 
 ## The map on indices
 
@@ -93,7 +104,7 @@ charge-to-small-pair mechanism. The relative long-ascent estimate is now proved.
 
 ## Verify
 
-The [report validation](research_report/report_validation.json) records 1,185 source hashes and the comparison with the predecessor edition. The guide indexes 2,079 files outside its own directory and retains all 484 statement and 463 proof environments. Run `python3 guide/validate.py` for the assembled guide. See the [guide verification record](guide/VERIFICATION.md), [survivor checks](research_directions/survivor-constraints-2026-12-12/CHECKS.md), [affine checks](research_directions/affine-coalescence-2026-12-12/CHECKS.md) and [Lean replay commands](lean/README.md).
+The [report validation](research_report/report_validation.json) records 1,269 source hashes and the comparison with the predecessor edition. The guide indexes 2,175 files outside its own directory and retains all 500 statement and 476 proof environments. Run `python3 guide/validate.py` for the assembled guide. See the [guide verification record](guide/VERIFICATION.md), [survivor checks](research_directions/survivor-constraints-2026-12-12/CHECKS.md), [affine checks](research_directions/affine-coalescence-2026-12-12/CHECKS.md) and [Lean replay commands](lean/README.md).
 
 Use Python 3.10 or newer. From the repository root:
 

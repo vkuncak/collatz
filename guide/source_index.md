@@ -1,17 +1,17 @@
 # Baseline source index
 
-Snapshot: `bcde9ab0154024779db0d7970cc2959f23690932`. Generated for 2026-12-12.
+Snapshot: `b12f9bcb8f16c79f87b1c5accd45747ff9e24d79`. Generated for 2026-12-12.
 
-This lists all **2,079 tracked baseline files**. Each exact byte count, Git blob and SHA-256 is retained in [source_manifest.json](source_manifest.json). The count excludes the guide directory to avoid indexing the preceding edition of this guide.
+This lists all **2,175 tracked baseline files**. Each exact byte count, Git blob and SHA-256 is retained in [source_manifest.json](source_manifest.json). The count excludes the guide directory to avoid indexing the preceding edition of this guide.
 
 ## (root)
 
 Entry point: [Research continuation checkpoint](../CONTINUATION.md). Guide chapters: 1; 9.
 
 - [.gitignore](../.gitignore) (other; 165 bytes).
-- [AGENTS.md](../AGENTS.md) (narrative; 8,184 bytes).
-- [CONTINUATION.md](../CONTINUATION.md) (narrative; 17,137 bytes).
-- [README.md](../README.md) (narrative; 8,960 bytes).
+- [AGENTS.md](../AGENTS.md) (narrative; 10,658 bytes).
+- [CONTINUATION.md](../CONTINUATION.md) (narrative; 30,720 bytes).
+- [README.md](../README.md) (narrative; 12,203 bytes).
 
 ## collatz_ordinal/actual_parity
 
@@ -1436,27 +1436,69 @@ Entry point: [historical/verification_cycle9](../historical/verification_cycle9/
 
 ## lean
 
-Entry point: [Collatz cycles and first returns in Lean 4](../lean/README.md). Guide chapters: 2, 4, 9.
+Entry point: [Collatz cycles and first returns in Lean 4](../lean/README.md). Guide chapters: 2, 4, 6, 7, 9.
 
 - [lean/.gitignore](../lean/.gitignore) (other; 8 bytes).
 - [lean/Check.lean](../lean/Check.lean) (Lean; 1,101 bytes).
+- [lean/CheckDynamics.lean](../lean/CheckDynamics.lean) (Lean; 1,905 bytes).
+- [lean/CheckModification.lean](../lean/CheckModification.lean) (Lean; 2,053 bytes).
+- [lean/CheckSix.lean](../lean/CheckSix.lean) (Lean; 1,393 bytes).
+- [lean/CheckSparse.lean](../lean/CheckSparse.lean) (Lean; 1,734 bytes).
 - [lean/Collatz.lean](../lean/Collatz.lean) (Lean; 21 bytes).
 - [lean/Collatz/Basic.lean](../lean/Collatz/Basic.lean) (Lean; 4,864 bytes).
+- [lean/Collatz/BinaryCount.lean](../lean/Collatz/BinaryCount.lean) (Lean; 6,679 bytes).
+- [lean/Collatz/BinaryWords.lean](../lean/Collatz/BinaryWords.lean) (Lean; 6,529 bytes).
+- [lean/Collatz/Branches.lean](../lean/Collatz/Branches.lean) (Lean; 5,043 bytes).
+- [lean/Collatz/Compression.lean](../lean/Collatz/Compression.lean) (Lean; 13,318 bytes).
+- [lean/Collatz/Dynamics.lean](../lean/Collatz/Dynamics.lean) (Lean; 1,397 bytes).
 - [lean/Collatz/Hit.lean](../lean/Collatz/Hit.lean) (Lean; 4,671 bytes).
+- [lean/Collatz/Index.lean](../lean/Collatz/Index.lean) (Lean; 4,632 bytes).
+- [lean/Collatz/IndexHits.lean](../lean/Collatz/IndexHits.lean) (Lean; 7,910 bytes).
+- [lean/Collatz/Landing.lean](../lean/Collatz/Landing.lean) (Lean; 14,479 bytes).
+- [lean/Collatz/Lift.lean](../lean/Collatz/Lift.lean) (Lean; 5,135 bytes).
 - [lean/Collatz/Loops.lean](../lean/Collatz/Loops.lean) (Lean; 3,009 bytes).
+- [lean/Collatz/Modification.lean](../lean/Collatz/Modification.lean) (Lean; 11,411 bytes).
+- [lean/Collatz/Peaks.lean](../lean/Collatz/Peaks.lean) (Lean; 2,088 bytes).
+- [lean/Collatz/Periodic.lean](../lean/Collatz/Periodic.lean) (Lean; 9,415 bytes).
+- [lean/Collatz/PeriodicBounds.lean](../lean/Collatz/PeriodicBounds.lean) (Lean; 5,951 bytes).
+- [lean/Collatz/PeriodicUniform.lean](../lean/Collatz/PeriodicUniform.lean) (Lean; 5,371 bytes).
 - [lean/Collatz/Rank.lean](../lean/Collatz/Rank.lean) (Lean; 5,021 bytes).
+- [lean/Collatz/Repetitions.lean](../lean/Collatz/Repetitions.lean) (Lean; 6,603 bytes).
+- [lean/Collatz/Residues.lean](../lean/Collatz/Residues.lean) (Lean; 8,952 bytes).
 - [lean/Collatz/Return.lean](../lean/Collatz/Return.lean) (Lean; 4,826 bytes).
-- [lean/README.md](../lean/README.md) (narrative; 4,480 bytes).
+- [lean/Collatz/Six.lean](../lean/Collatz/Six.lean) (Lean; 5,362 bytes).
+- [lean/Collatz/Sparse.lean](../lean/Collatz/Sparse.lean) (Lean; 2,800 bytes).
+- [lean/Collatz/Sparse/Basic.lean](../lean/Collatz/Sparse/Basic.lean) (Lean; 626 bytes).
+- [lean/Collatz/Sparse/Counting.lean](../lean/Collatz/Sparse/Counting.lean) (Lean; 4,763 bytes).
+- [lean/Collatz/Sparse/Cycle.lean](../lean/Collatz/Sparse/Cycle.lean) (Lean; 2,232 bytes).
+- [lean/Collatz/Sparse/Density.lean](../lean/Collatz/Sparse/Density.lean) (Lean; 3,026 bytes).
+- [lean/Collatz/Sparse/Depth.lean](../lean/Collatz/Sparse/Depth.lean) (Lean; 4,261 bytes).
+- [lean/Collatz/Sparse/Growth.lean](../lean/Collatz/Sparse/Growth.lean) (Lean; 4,615 bytes).
+- [lean/Collatz/Sparse/Interval.lean](../lean/Collatz/Sparse/Interval.lean) (Lean; 4,877 bytes).
+- [lean/Collatz/Sparse/Potential.lean](../lean/Collatz/Sparse/Potential.lean) (Lean; 6,998 bytes).
+- [lean/Collatz/Sparse/Recurrence.lean](../lean/Collatz/Sparse/Recurrence.lean) (Lean; 3,678 bytes).
+- [lean/Collatz/Sparse/Search.lean](../lean/Collatz/Sparse/Search.lean) (Lean; 9,570 bytes).
+- [lean/Collatz/Sparse/Small.lean](../lean/Collatz/Sparse/Small.lean) (Lean; 2,233 bytes).
+- [lean/Collatz/Sparse/Time.lean](../lean/Collatz/Sparse/Time.lean) (Lean; 10,403 bytes).
+- [lean/Collatz/Sparse/Waiting.lean](../lean/Collatz/Sparse/Waiting.lean) (Lean; 3,680 bytes).
+- [lean/Collatz/Sparse/Words.lean](../lean/Collatz/Sparse/Words.lean) (Lean; 6,856 bytes).
+- [lean/DYNAMICS.md](../lean/DYNAMICS.md) (narrative; 3,928 bytes).
+- [lean/MODIFICATION.md](../lean/MODIFICATION.md) (narrative; 2,631 bytes).
+- [lean/README.md](../lean/README.md) (narrative; 4,920 bytes).
+- [lean/dynamics_verification.txt](../lean/dynamics_verification.txt) (text; 3,940 bytes).
 - [lean/lake-manifest.json](../lean/lake-manifest.json) (data or receipt; 139 bytes).
 - [lean/lakefile.toml](../lean/lakefile.toml) (toml; 95 bytes).
 - [lean/lean-toolchain](../lean/lean-toolchain) (other; 29 bytes).
+- [lean/modification_verification.txt](../lean/modification_verification.txt) (text; 6,245 bytes).
+- [lean/six_verification.txt](../lean/six_verification.txt) (text; 2,838 bytes).
+- [lean/sparse_verification.txt](../lean/sparse_verification.txt) (text; 5,373 bytes).
 - [lean/verification.txt](../lean/verification.txt) (text; 1,768 bytes).
 
 ## research_directions
 
 Entry point: [Consolidated branch map](../research_directions/BRANCHES.md). Guide chapters: 8; 9.
 
-- [research_directions/BRANCHES.md](../research_directions/BRANCHES.md) (narrative; 6,419 bytes).
+- [research_directions/BRANCHES.md](../research_directions/BRANCHES.md) (narrative; 13,264 bytes).
 
 ## research_directions/affine-coalescence-2026-12-12
 
@@ -1683,6 +1725,22 @@ Entry point: [First passage and offsets with prescribed drift](../research_direc
 - [research_directions/first-passage-offsets/verify_source_filter.py](../research_directions/first-passage-offsets/verify_source_filter.py) (Python; 3,192 bytes).
 - [research_directions/first-passage-offsets/verify_uniform_renewal.py](../research_directions/first-passage-offsets/verify_uniform_renewal.py) (Python; 5,392 bytes).
 
+## research_directions/index-restrictions-2026-12-12
+
+Entry point: [Further restrictions on the Collatz landing index](../research_directions/index-restrictions-2026-12-12/README.md). Guide chapters: 3, 4, 6, 9.
+
+- [research_directions/index-restrictions-2026-12-12/CHECKS.txt](../research_directions/index-restrictions-2026-12-12/CHECKS.txt) (text; 2,198 bytes).
+- [research_directions/index-restrictions-2026-12-12/EXPONENT.md](../research_directions/index-restrictions-2026-12-12/EXPONENT.md) (narrative; 9,483 bytes).
+- [research_directions/index-restrictions-2026-12-12/GRAPH.md](../research_directions/index-restrictions-2026-12-12/GRAPH.md) (narrative; 7,307 bytes).
+- [research_directions/index-restrictions-2026-12-12/MINIMUM.md](../research_directions/index-restrictions-2026-12-12/MINIMUM.md) (narrative; 14,461 bytes).
+- [research_directions/index-restrictions-2026-12-12/README.md](../research_directions/index-restrictions-2026-12-12/README.md) (narrative; 6,102 bytes).
+- [research_directions/index-restrictions-2026-12-12/SPARSE.md](../research_directions/index-restrictions-2026-12-12/SPARSE.md) (narrative; 9,248 bytes).
+- [research_directions/index-restrictions-2026-12-12/check_graph.py](../research_directions/index-restrictions-2026-12-12/check_graph.py) (Python; 4,873 bytes).
+- [research_directions/index-restrictions-2026-12-12/check_minimum.py](../research_directions/index-restrictions-2026-12-12/check_minimum.py) (Python; 7,444 bytes).
+- [research_directions/index-restrictions-2026-12-12/jump.py](../research_directions/index-restrictions-2026-12-12/jump.py) (Python; 3,356 bytes).
+- [research_directions/index-restrictions-2026-12-12/make_weights.py](../research_directions/index-restrictions-2026-12-12/make_weights.py) (Python; 2,236 bytes).
+- [research_directions/index-restrictions-2026-12-12/sparse.py](../research_directions/index-restrictions-2026-12-12/sparse.py) (Python; 4,389 bytes).
+
 ## research_directions/interior-block-phase-defects
 
 Entry point: [Interior carry cells and the remaining exact source condition](../research_directions/interior-block-phase-defects/README.md). Guide chapters: 5.
@@ -1704,6 +1762,22 @@ Entry point: [Interior carry cells and the remaining exact source condition](../
 - [research_directions/interior-block-phase-defects/review_cell_precision.py](../research_directions/interior-block-phase-defects/review_cell_precision.py) (Python; 9,227 bytes).
 - [research_directions/interior-block-phase-defects/shared_benchmark_comparison.json](../research_directions/interior-block-phase-defects/shared_benchmark_comparison.json) (data or receipt; 14,464 bytes).
 - [research_directions/interior-block-phase-defects/verify_cell_precision.py](../research_directions/interior-block-phase-defects/verify_cell_precision.py) (Python; 6,994 bytes).
+
+## research_directions/landing-dynamics-2026-12-12
+
+Entry point: [Collatz by the index of a return](../research_directions/landing-dynamics-2026-12-12/README.md). Guide chapters: 3, 4, 6, 9.
+
+- [research_directions/landing-dynamics-2026-12-12/CHECKS.txt](../research_directions/landing-dynamics-2026-12-12/CHECKS.txt) (text; 1,682 bytes).
+- [research_directions/landing-dynamics-2026-12-12/CYCLES.md](../research_directions/landing-dynamics-2026-12-12/CYCLES.md) (narrative; 9,092 bytes).
+- [research_directions/landing-dynamics-2026-12-12/GROWTH.md](../research_directions/landing-dynamics-2026-12-12/GROWTH.md) (narrative; 4,195 bytes).
+- [research_directions/landing-dynamics-2026-12-12/INVERSE.md](../research_directions/landing-dynamics-2026-12-12/INVERSE.md) (narrative; 8,209 bytes).
+- [research_directions/landing-dynamics-2026-12-12/LAW.md](../research_directions/landing-dynamics-2026-12-12/LAW.md) (narrative; 16,492 bytes).
+- [research_directions/landing-dynamics-2026-12-12/README.md](../research_directions/landing-dynamics-2026-12-12/README.md) (narrative; 8,808 bytes).
+- [research_directions/landing-dynamics-2026-12-12/TYPICAL.md](../research_directions/landing-dynamics-2026-12-12/TYPICAL.md) (narrative; 9,043 bytes).
+- [research_directions/landing-dynamics-2026-12-12/check_cycles.py](../research_directions/landing-dynamics-2026-12-12/check_cycles.py) (Python; 2,938 bytes).
+- [research_directions/landing-dynamics-2026-12-12/check_inverse.py](../research_directions/landing-dynamics-2026-12-12/check_inverse.py) (Python; 3,379 bytes).
+- [research_directions/landing-dynamics-2026-12-12/check_law.py](../research_directions/landing-dynamics-2026-12-12/check_law.py) (Python; 3,405 bytes).
+- [research_directions/landing-dynamics-2026-12-12/index_map.py](../research_directions/landing-dynamics-2026-12-12/index_map.py) (Python; 3,970 bytes).
 
 ## research_directions/occupation-and-switch-extensions-2026-12-08
 
@@ -2254,6 +2328,36 @@ Entry point: [Source carry, delayed entry, and multiplicative coverage](../resea
 - [research_directions/source-occupation-2026-12-08/validate.py](../research_directions/source-occupation-2026-12-08/validate.py) (Python; 5,430 bytes).
 - [research_directions/source-occupation-2026-12-08/validation.json](../research_directions/source-occupation-2026-12-08/validation.json) (data or receipt; 12,281 bytes).
 
+## research_directions/sparse-descent-2026-12-12
+
+Entry point: [From sparse visits to smaller sources](../research_directions/sparse-descent-2026-12-12/README.md). Guide chapters: 3, 4, 6, 9.
+
+- [research_directions/sparse-descent-2026-12-12/IMAGES.md](../research_directions/sparse-descent-2026-12-12/IMAGES.md) (narrative; 6,286 bytes).
+- [research_directions/sparse-descent-2026-12-12/README.md](../research_directions/sparse-descent-2026-12-12/README.md) (narrative; 3,670 bytes).
+- [research_directions/sparse-descent-2026-12-12/RECURRENT.md](../research_directions/sparse-descent-2026-12-12/RECURRENT.md) (narrative; 3,905 bytes).
+- [research_directions/sparse-descent-2026-12-12/UNIFORM.md](../research_directions/sparse-descent-2026-12-12/UNIFORM.md) (narrative; 5,870 bytes).
+- [research_directions/sparse-descent-2026-12-12/adaptive/README.md](../research_directions/sparse-descent-2026-12-12/adaptive/README.md) (narrative; 10,266 bytes).
+- [research_directions/sparse-descent-2026-12-12/adaptive/check.py](../research_directions/sparse-descent-2026-12-12/adaptive/check.py) (Python; 2,702 bytes).
+- [research_directions/sparse-descent-2026-12-12/adaptive/inverse_budget.cpp](../research_directions/sparse-descent-2026-12-12/adaptive/inverse_budget.cpp) (cpp; 2,129 bytes).
+- [research_directions/sparse-descent-2026-12-12/entropy/BRIDGE.md](../research_directions/sparse-descent-2026-12-12/entropy/BRIDGE.md) (narrative; 8,018 bytes).
+- [research_directions/sparse-descent-2026-12-12/entropy/SLOW.md](../research_directions/sparse-descent-2026-12-12/entropy/SLOW.md) (narrative; 2,996 bytes).
+- [research_directions/sparse-descent-2026-12-12/entropy/check_bridge.py](../research_directions/sparse-descent-2026-12-12/entropy/check_bridge.py) (Python; 5,103 bytes).
+- [research_directions/sparse-descent-2026-12-12/inverse/README.md](../research_directions/sparse-descent-2026-12-12/inverse/README.md) (narrative; 11,561 bytes).
+- [research_directions/sparse-descent-2026-12-12/inverse/check.py](../research_directions/sparse-descent-2026-12-12/inverse/check.py) (Python; 6,477 bytes).
+- [research_directions/sparse-descent-2026-12-12/inverse/cut.cpp](../research_directions/sparse-descent-2026-12-12/inverse/cut.cpp) (cpp; 1,772 bytes).
+- [research_directions/sparse-descent-2026-12-12/recurrent.py](../research_directions/sparse-descent-2026-12-12/recurrent.py) (Python; 5,434 bytes).
+
+## research_directions/sparse-formalization-2026-12-12
+
+Entry point: [The sparse landing theorem in Lean](../research_directions/sparse-formalization-2026-12-12/README.md). Guide chapters: 3, 4, 6, 9.
+
+- [research_directions/sparse-formalization-2026-12-12/BALLOT.md](../research_directions/sparse-formalization-2026-12-12/BALLOT.md) (narrative; 5,978 bytes).
+- [research_directions/sparse-formalization-2026-12-12/LITERATURE.md](../research_directions/sparse-formalization-2026-12-12/LITERATURE.md) (narrative; 9,530 bytes).
+- [research_directions/sparse-formalization-2026-12-12/README.md](../research_directions/sparse-formalization-2026-12-12/README.md) (narrative; 7,027 bytes).
+- [research_directions/sparse-formalization-2026-12-12/VASILYEV.md](../research_directions/sparse-formalization-2026-12-12/VASILYEV.md) (narrative; 9,415 bytes).
+- [research_directions/sparse-formalization-2026-12-12/check_binary.py](../research_directions/sparse-formalization-2026-12-12/check_binary.py) (Python; 2,242 bytes).
+- [research_directions/sparse-formalization-2026-12-12/check_tables.py](../research_directions/sparse-formalization-2026-12-12/check_tables.py) (Python; 2,299 bytes).
+
 ## research_directions/strategy-assessment-2026-12-09
 
 Entry point: [Which directions remain most promising?](../research_directions/strategy-assessment-2026-12-09/README.md). Guide chapters: 8; 9.
@@ -2472,18 +2576,18 @@ Entry point: [Tree approximation and the subsequent research plan](../research_d
 Entry point: [Collatz reduction certificates and rational coverage](../research_report/README.md). Guide chapters: all.
 
 - [research_report/.gitignore](../research_report/.gitignore) (other; 76 bytes).
-- [research_report/README.md](../research_report/README.md) (narrative; 5,129 bytes).
+- [research_report/README.md](../research_report/README.md) (narrative; 5,819 bytes).
 - [research_report/RELATED_WORK_NOTES.md](../research_report/RELATED_WORK_NOTES.md) (narrative; 8,389 bytes).
 - [research_report/RESULT_WEIGHT_ANALYSIS.md](../research_report/RESULT_WEIGHT_ANALYSIS.md) (narrative; 21,822 bytes).
 - [research_report/REVIEW.md](../research_report/REVIEW.md) (narrative; 116,761 bytes).
 - [research_report/build.sh](../research_report/build.sh) (sh; 594 bytes).
 - [research_report/check_sources.py](../research_report/check_sources.py) (Python; 3,381 bytes).
-- [research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf) (PDF; 4,219,716 bytes).
+- [research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf) (PDF; 4,388,395 bytes).
 - [research_report/dependency_review.md](../research_report/dependency_review.md) (narrative; 99,332 bytes).
-- [research_report/main.tex](../research_report/main.tex) (TeX; 9,409 bytes).
-- [research_report/references.bib](../research_report/references.bib) (bibliography; 25,804 bytes).
-- [research_report/report_validation.json](../research_report/report_validation.json) (data or receipt; 3,671 bytes).
-- [research_report/source_manifest.json](../research_report/source_manifest.json) (data or receipt; 201,900 bytes).
+- [research_report/main.tex](../research_report/main.tex) (TeX; 9,446 bytes).
+- [research_report/references.bib](../research_report/references.bib) (bibliography; 26,334 bytes).
+- [research_report/report_validation.json](../research_report/report_validation.json) (data or receipt; 3,526 bytes).
+- [research_report/source_manifest.json](../research_report/source_manifest.json) (data or receipt; 212,721 bytes).
 
 ## research_report/history
 
@@ -2611,8 +2715,20 @@ Entry point: [research_report/sections](../research_report/sections/actual_parit
 - [research_report/sections/height_selection_and_debt.tex](../research_report/sections/height_selection_and_debt.tex) (TeX; 10,205 bytes).
 - [research_report/sections/interior_cell_arithmetic.tex](../research_report/sections/interior_cell_arithmetic.tex) (TeX; 9,760 bytes).
 - [research_report/sections/interrupted_envelopes.tex](../research_report/sections/interrupted_envelopes.tex) (TeX; 40,078 bytes).
-- [research_report/sections/introduction.tex](../research_report/sections/introduction.tex) (TeX; 39,455 bytes).
+- [research_report/sections/introduction.tex](../research_report/sections/introduction.tex) (TeX; 40,038 bytes).
 - [research_report/sections/inverse_density.tex](../research_report/sections/inverse_density.tex) (TeX; 3,826 bytes).
+- [research_report/sections/landing_ballot.tex](../research_report/sections/landing_ballot.tex) (TeX; 6,611 bytes).
+- [research_report/sections/landing_energy.tex](../research_report/sections/landing_energy.tex) (TeX; 8,777 bytes).
+- [research_report/sections/landing_images.tex](../research_report/sections/landing_images.tex) (TeX; 6,955 bytes).
+- [research_report/sections/landing_index.tex](../research_report/sections/landing_index.tex) (TeX; 3,984 bytes).
+- [research_report/sections/landing_modify.tex](../research_report/sections/landing_modify.tex) (TeX; 11,134 bytes).
+- [research_report/sections/landing_partners.tex](../research_report/sections/landing_partners.tex) (TeX; 10,930 bytes).
+- [research_report/sections/landing_past.tex](../research_report/sections/landing_past.tex) (TeX; 3,284 bytes).
+- [research_report/sections/landing_prior.tex](../research_report/sections/landing_prior.tex) (TeX; 8,395 bytes).
+- [research_report/sections/landing_seed.tex](../research_report/sections/landing_seed.tex) (TeX; 4,934 bytes).
+- [research_report/sections/landing_sparse.tex](../research_report/sections/landing_sparse.tex) (TeX; 10,935 bytes).
+- [research_report/sections/landing_uniform.tex](../research_report/sections/landing_uniform.tex) (TeX; 6,623 bytes).
+- [research_report/sections/landing_unit.tex](../research_report/sections/landing_unit.tex) (TeX; 12,924 bytes).
 - [research_report/sections/limits_next_steps.tex](../research_report/sections/limits_next_steps.tex) (TeX; 34,191 bytes).
 - [research_report/sections/orbit_code_separation.tex](../research_report/sections/orbit_code_separation.tex) (TeX; 8,895 bytes).
 - [research_report/sections/orbit_codes.tex](../research_report/sections/orbit_codes.tex) (TeX; 1,175 bytes).

@@ -7,6 +7,11 @@ combine into a well-founded argument over actual transitions.
 
 ## Where to start
 
+* [Prescribed first arrivals](PASSAGE.md) strengthens the expansion
+  construction. All five maps can terminate after any finite
+  choice of growth branches. Lean also fixes the odd count and
+  allows every sufficiently late exact physical time.
+
 * For the new computable map, see [the two clocks](CLOCKS.md).
   It uses $9n-1$ as the physical state and admits exactly two
   growing branches. The [inverse and period formula](RECORD.md)

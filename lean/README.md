@@ -4,6 +4,15 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Prescribed first arrivals
+
+[`Ternary.prescribed`](Collatz/Ternary.lean) fixes a parity prefix
+and a ternary residue, then reaches a target coprime to 3 with one
+more odd input at every sufficiently late exact time.
+[`Replay.terminating`](Collatz/Replay.lean) realizes every finite
+expansion word on paths terminating under all five maps.
+[Read the precise quantifiers and build instructions](../research_directions/shifted-runs-2026-12-12/PASSAGE.md).
+
 ## Absolute initial interval
 
 Import [`Collatz.PrefixMerge`](Collatz/PrefixMerge.lean) for the

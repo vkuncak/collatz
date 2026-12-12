@@ -1,5 +1,23 @@
 # Research continuation checkpoint
 
+## 12 December 2026 · Odd sources on the same section
+
+[PR #57](https://github.com/vkuncak/collatz/pull/57) merged at
+`92f4d61ae7e02e8f8ba66d55f98e7e2d0732ddc7`, with the same tree as
+second parent `bb6e22e4febc0944d82199bca87e7631e6f0a62e`. The
+[working branch](https://github.com/vkuncak/collatz/compare/main...research/odd-landing-2026-12-12)
+`research/odd-landing-2026-12-12` starts there without other imports.
+The lead owns the potential argument in Lean, the executable maps,
+integration and publication. Parallel work supplied the direct
+selection API, formal odd section, analytic reductions, optimality
+calculations, counts and checks. All checkpoints use one PR to main.
+
+[Proofs and implementation](research_directions/odd-landing-2026-12-12/README.md).
+Every positive even index either descends or has an odd representative
+of its image through $144k+115$. This handles $2\bmod4$ and the even
+replacements used by S38. Separately, every target has an odd first
+preimage in at most 25 shortcut steps.
+
 ## 12 December 2026 · Three initial halvings
 
 [PR #56](https://github.com/vkuncak/collatz/pull/56) merged at

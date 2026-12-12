@@ -1,6 +1,20 @@
 # Consolidated branch map
 
-## Three initial halvings · 12 December 2026
+## 12 December 2026 · Odd sources on the same section
+
+[PR #57](https://github.com/vkuncak/collatz/pull/57) merged at
+`92f4d61ae7e02e8f8ba66d55f98e7e2d0732ddc7`, with the same tree as
+second parent `bb6e22e4febc0944d82199bca87e7631e6f0a62e`. The
+[working branch](https://github.com/vkuncak/collatz/compare/main...research/odd-landing-2026-12-12)
+`research/odd-landing-2026-12-12` starts there without other imports.
+The lead owns the potential argument in Lean, the executable maps,
+integration and publication. Parallel work supplied the direct
+selection API, formal odd section, analytic reductions, optimality
+calculations, counts and checks. All checkpoints use one PR to main.
+
+See the [component](odd-landing-2026-12-12/README.md) and [continuation](../CONTINUATION.md).
+
+## Archive · #57 · Three initial halvings · 12 December 2026
 
 [PR #56](https://github.com/vkuncak/collatz/pull/56) merged at
 `258566f9c91004b967797db10483ec528383b58d`. Its tree agrees with

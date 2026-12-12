@@ -1,8 +1,25 @@
 # Publication record
 
-## Related work · local draft of 12 December 2026
+## Adjacent runs · 12 December 2026
 
-The local branch `docs/related-work-notes-2026-12-12` continues from
+[PR #55](https://github.com/vkuncak/collatz/pull/55) merged at
+`436f841ac22a42983c8990e753fa2f5c469e8aaa`. The follow-up branch
+`research/adjacent-runs-2026-12-12` carries forward the post-merge
+proof checkpoint `7742cc8`. See the [branch record](../research_directions/BRANCHES.md)
+for ownership and the exact import.
+
+The PDF pins new research and Lean links to [the theorem checkpoint](https://github.com/vkuncak/collatz/tree/7cddb9cc43cb0860512f42ffeaeaaf0adc067ea6/research_directions/adjacent-runs-2026-12-12).
+The [reading notes](https://github.com/vkuncak/collatz/tree/2a79853d42f3c49bfbbd39df0c18b5dfff6726b8/research_directions/related-work-notes-2026-12-12)
+retain the #55 snapshot. Links within the guide point to the
+[verified reading edition](https://github.com/vkuncak/collatz/tree/edca5de354b4ca76a7555f595aac19355ea25177/guide).
+The report and inherited research remain at
+the prior report baseline. The guide adds S36–S37 in §4.24, the new
+adaptive partner in §4.22, D19 in §6.18 and a revised §9.2.
+See [verification](VERIFICATION.md) for scope.
+
+## Related work · PR #55, 12 December 2026
+
+The branch `docs/related-work-notes-2026-12-12` continues from
 `2ea3ea9718634e5f823d425676bbe3a44c380fe8`, the merge of #54. There
 are no other imports. The [registry](../research_directions/BRANCHES.md)
 and [handoff](../CONTINUATION.md) record ownership and publication status.
@@ -16,9 +33,8 @@ and [handoff](../CONTINUATION.md) record ownership and publication status.
   guide, verification record and collection for the PDF's internal
   repository links. The final build changes those destinations only.
 
-This draft is local. Links from the PDF to the new Git objects require
-publication of the branch. The relative links in the Markdown work in
-the checkout. The [prior guide](https://github.com/vkuncak/collatz/tree/2ea3ea9718634e5f823d425676bbe3a44c380fe8/guide)
+The [pull request](https://github.com/vkuncak/collatz/pull/55)
+includes the published reading edition at `787e3b6`. The [prior guide](https://github.com/vkuncak/collatz/tree/2ea3ea9718634e5f823d425676bbe3a44c380fe8/guide)
 and its verification record remain available.
 
 ## Sparse visits and smaller sources · PR #54

@@ -1101,6 +1101,8 @@ $$
 
 The score increase on the smaller arm is $117r-649>0$. Extending its successful history proves that $z$ is an adaptive visit. These are fixed binary conditions in a ternary progression and therefore account for a positive proportion there. The progression has order $3^{351d/700}$ members. See [report §70](../research_report/sections/landing_partners.tex) for the proof and the complementary increasing runs. The estimate for this progression alone leaves other adaptive classes open.
 
+**A different adaptive partner.** Still in S34, suppose $x\equiv227\bmod4096$. Then $c=(9k-69)/128$ is a smaller adaptive index. For $w=27c+20=(9x+517)/128$ one has $T^{12}x=T^5w$ and $G(k)=G(c)$. There are inputs in this class for which the original partner $y$ takes time proportional to $\log x$ to meet $x$, even if the two step counts can differ. The [proof and examples](../research_directions/adjacent-runs-2026-12-12/PARTNERS.md) explain how to certify the new index and rule out an earlier adaptive visit on either path.
+
 ## What a least failure in the full progression must look like
 
 **Theorem S35 (four initial halvings).** For every positive $u$ coprime to three, some $y\in S$ satisfies
@@ -1114,6 +1116,43 @@ The coefficient 48 and then the offset 26 are sharp over finite families of word
 **How to use the bound.** The odd part of every merging unit is also a failing input. Apply the table to that odd part and use minimality to get $x\le48\,\mathrm{oddpart}(u)+26$. For $v_2(x)=5$ the odd part is $4\bmod27$, where the table improves the slope below 32. At $v_2(x)=4$, write $x=16u$. Only eleven classes of $u\bmod2187$ survive and $u\equiv-1\bmod256$. This argument uses minimality in all of $S$.
 
 The [proof and checker](../research_directions/sparse-descent-2026-12-12/inverse/README.md) explain a remaining difficulty. Prescribe $u\equiv224\bmod3^{39}$ and $u\equiv-1\bmod2^H$. For every $H\ge1$, less than $3.34\%$ in relative natural density admit a smaller $S$ merger by source time $4+H$, even allowing an arbitrarily long incoming arm. Later meetings remain possible. See [report §71](../research_report/sections/landing_unit.tex).
+
+## How one landing eliminates the four-halving case
+
+**Theorem S36 (descent or an earlier image).** For $x\in S$ divisible by 16, there exists $y\in S$, $0<y<x$, with $L(x)=y$ or $L(x)=L(y)$, where $L$ stops at the next visit to $S$ or to 1. Equivalently for induction, every $k\equiv4\bmod16$ satisfies
+
+$$
+ F(k)<k\quad\text{or}\quad
+ F(k)=F(j)\ \text{for some }j<k,\quad j\not\equiv4\bmod16 .
+$$
+
+**Example.** $F(25940)=31164$ increases. Yet $F(2161)=31164$ too. The original starts $700400$ and $58367$ first land at $841448$ after 14 and 12 shortcut steps. Convergence of the smaller index settles the larger one.
+
+**Why this works.** For exactly four halvings write $x=16u$ with $u$ odd and $u\equiv8\bmod27$. Write $u+1=2^r w$ with $w$ odd and put $A=3^r w$. The neighboring starts $(u-1)/2$ and $2u+1$ have initial odd runs of lengths $r-1$ and $r+1$. Extend each run by two steps. One of them must agree with the original.
+
+$$
+\begin{aligned}
+ A\equiv1\bmod4 &\implies T^{r+2}u=T^{r+1}((u-1)/2)=(A-1)/4,\\
+ A\equiv3\bmod4 &\implies T^{r+2}u=T^{r+3}(2u+1)=(3A-1)/4.
+\end{aligned}
+$$
+
+These are two applications of [Hercher's Lemma 9](../research_directions/related-work-notes-2026-12-12/03-hercher.md). Each odd step multiplies the input plus one by $3/2$. The longer run ends with two halvings, the shorter with a halving and an odd step. During the odd steps the inputs stay at $8\bmod9$, then the first halving gives $4\bmod9$. Neither is a stop. On the original path the last three residues are $26,13,20\bmod27$, so the meeting point is the first landing.
+
+The [inverse tables](../research_directions/adjacent-runs-2026-12-12/README.md) reach $u$ directly from a smaller member of $S$ or supply smaller starts for **both** neighbors, without intermediate stops. For exactly five halvings the next odd step already lands below $x$. For six or more, the second table reaches $x/64$ directly. Both tables check affine expressions on 27 progressions. The unbounded part is $r$. Waiting two steps past the actual run resolves the fixed-time obstruction of S35.
+
+If $F(k)\ge k$, take the least index $j$ with the same image. Were $j$ in the deleted class, the result just proved would give a still smaller representative. Thus $j<k$ lies outside it. By [the Lean proof](../lean/Collatz/FourHalves.lean), convergence on the remaining 15 classes is equivalent to Collatz. A least failure in $S$ can have at most three initial halvings. A cycle might still visit the deleted class.
+
+**Theorem S37 (three initial halvings).** Suppose the least failure in $S$ is $x=8u$ with $u$ odd. Put $a=u$ if $u\equiv63\bmod64$, or $a=(3u+1)/4$ if $u\equiv169\bmod512$. One of these two cases must occur. With $a+1=2^r w$ and $w$ odd, $r$ is at least 6 or 7 respectively, $3^r w\equiv3\bmod4$, and
+
+$$
+ L(x)=z_0,\qquad z_i=(3^{r+1-2i}w-1)/4,\qquad
+ 0\le i\le\lfloor(r+1)/2\rfloor .
+$$
+
+Every positive $z_i$ for $i\ge1$ converges by minimality. In the first case $9z_0+2$ converges too. The [ordinary proof](../research_directions/adjacent-runs-2026-12-12/THREE.md) applies the adjacent-run comparison at successive positions and supplies smaller sources for the companions. The two congruence classes account for $1/32+1/256$ of odd $u$. At each exact length the condition on $w$ halves that proportion. Thus the necessary conditions retain $9/512$ of the exact three-halving case. This is a density of candidates for a least failure.
+
+The same method gives [a sharper bound for arbitrary units](../research_directions/adjacent-runs-2026-12-12/BOUND.md). In S35 one can replace $y\le48u+26$ with $3y\le128u+28$ by allowing up to $\max(5,v_2(u+1)+2)$ steps from $u$ and a variable incoming time. The note specifies the separate sharpness hypotheses.
 
 ## Reading and continuation map
 

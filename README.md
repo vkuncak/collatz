@@ -7,7 +7,7 @@ and finite experiments keep their separate scopes.
 
 ## Read or run
 
-* [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [169-page PDF](guide/collatz_research_guide.pdf). Chapter 3 links to the [nine related-work notes](research_directions/related-work-notes-2026-12-12/README.md). Start at §3.12 for the density comparison, §§4.18–4.23 for sparse landings and induction, §§6.13–6.17 for modified maps, counting and first-passage times, and §9.2 for the next problem.
+* [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [171-page PDF](guide/collatz_research_guide.pdf). Chapter 3 links to the [nine related-work notes](research_directions/related-work-notes-2026-12-12/README.md). Start at §3.12 for the density comparison, §§4.18–4.24 for sparse landings and induction, §§6.13–6.18 for modified maps, counting and first-passage times, and §9.2 for the next problem.
 * [Research report](research_report/README.md) · [577-page PDF](research_report/collatz_ordinal_report.pdf). Part IX, §§65–78, develops the index map and the new results. Part VIII, §§51–64, covers the earlier comparison and first-return theorems.
 * [Lean project](lean/README.md) · [Formal cycle theorem](lean/Collatz/Hit.lean) · [First returns](lean/Collatz/Return.lean) · [Loop correspondence](lean/Collatz/Loops.lean). The project uses Lean 4.37.0-rc1 with the bundled standard library.
 * [Landing on natural indices](research_directions/landing-dynamics-2026-12-12/README.md) · [Lean proofs](lean/DYNAMICS.md) · [Cycle lower bound](research_directions/landing-dynamics-2026-12-12/CYCLES.md). See also [the sparse theorem](lean/Collatz/Sparse.lean) and [formal proofs about modified maps](lean/MODIFICATION.md).
@@ -30,8 +30,13 @@ and the [earlier index study](research_directions/index-restrictions-2026-12-12/
 
 The [new research](research_directions/sparse-descent-2026-12-12/README.md) gives explicit
 families of smaller adaptive partners and strict first-return descents.
-In the full progression the least nonconverging member could have at
-most four initial halvings. A second counting argument gives a
+[Lean proves](lean/Collatz/FourHalves.lean) that for $k\equiv4\bmod16$,
+$F(k)$ decreases or duplicates the image of an earlier index outside
+the class. A least failure in the full progression has at most three
+initial halvings. See the [proof and example](research_directions/adjacent-runs-2026-12-12/README.md)
+and the [two remaining three-halving families](research_directions/adjacent-runs-2026-12-12/THREE.md).
+
+A second counting argument gives a
 [computable subset](research_directions/sparse-descent-2026-12-12/UNIFORM.md)
 visited infinitely often by every nonconverging index orbit, with
 $O(H^{\theta-10^{-12}})$ candidates in every interval of $H$ indices,

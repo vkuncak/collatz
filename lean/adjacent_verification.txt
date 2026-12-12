@@ -1,0 +1,57 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Build completed successfully (85 jobs).
+'Collatz.adjacent_lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.adjacent_upper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.adjacent_merger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.adjacent_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.entry_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.adjacent_entry_mod9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FourHalves.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FourHalves.index_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FourHalves.earlier_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FourHalves.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FourHalves.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FourHalves.sufficient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FourHalves.index_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FourHalves.index_sufficient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Collatz.Loops
+replaying Collatz.Sparse.Time
+replaying Collatz.Sparse.Small
+replaying Collatz.Sparse.Density
+replaying Collatz.Sparse.Waiting
+replaying Collatz.Sparse.Potential
+replaying Collatz.Sparse.Recurrence
+replaying Collatz.Sparse.Cycle
+replaying Collatz.Sparse.Search
+replaying Collatz.Sparse.Words
+replaying Collatz.Sparse.Depth
+replaying Collatz.Sparse.Growth
+replaying Collatz.Sparse.Counting
+replaying Collatz.Sparse.Interval
+replaying Collatz.Sparse.Basic
+replaying Collatz.Lift
+replaying Collatz.PeriodicBounds
+replaying Collatz.Repetitions
+replaying Collatz.Landing
+replaying Collatz.Sparse
+replaying Collatz.Rank
+replaying Collatz.Modification
+replaying Collatz.Periodic
+replaying Collatz.FourHalves
+replaying Collatz.BinaryCount
+replaying Collatz.BinaryWords
+replaying Collatz.Dynamics
+replaying Collatz.Residues
+replaying Collatz.Return
+replaying Collatz.Index
+replaying Collatz.Adjacent
+replaying Collatz.Compression
+replaying Collatz.Basic
+replaying Collatz.IndexHits
+replaying Collatz.Hit
+replaying Collatz.Branches
+replaying Collatz.Six
+replaying Collatz.Peaks
+replaying Collatz.PeriodicUniform
+replaying Collatz.AdjacentLanding
+replaying Collatz

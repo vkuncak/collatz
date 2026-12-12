@@ -75,7 +75,7 @@ This edition follows the [577-page report](../research_report/collatz_ordinal_re
 | How do I compute a first return to the sufficient set? | S1, S30 | 64 |
 | How sparse can the landing set be? | S31–S33, D16 | 65–66, 74–76 |
 | What do earlier results say? | Chapter 3, D14 | 67–69 |
-| Which actual sources have smaller partners? | S34–S35 | 70–71 |
+| Which actual sources have smaller partners? | S34–S37 | 70–71 and §4.24 of this guide |
 | How do past and future constraints interact? | D15 | 72–73 |
 | How many starts reach a target, and how soon? | D17–D18 | 77–78 |
 | Which prefixes could survive, and for how long? | S24–S26 | 52–56 |

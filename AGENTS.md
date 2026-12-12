@@ -12,13 +12,13 @@ Do not infer closeness to a proof from the number of intermediate results.
 
 ## Current research priority
 
-Start with [the pointwise questions](research_directions/sparse-descent-2026-12-12/README.md)
-and guide §9.2. For induction on the adaptive set, follow the exceptional
-dyadic classes for the smaller partner $(k-6)/9$ with unequal clocks.
-For the least failure in the whole progression, keep the four-halving
-obstruction and try comparisons past the exact odd run. The new image
-bound limits the number of exceptional endpoints. It does not eliminate
-individual exceptions. Separate original trajectories from the two
+Start with [adjacent runs](research_directions/adjacent-runs-2026-12-12/README.md)
+and guide §9.2. S36 excludes four or more initial halvings at a least
+failure in the full progression. For exactly three, carry both surviving
+classes of S37 past the next exact odd run, with unequal clocks.
+For the adaptive set, track the remaining classes after the new
+12-step and 5-step comparison. Distinguish population estimates from
+pointwise induction and original trajectories from the two
 [modified maps](lean/MODIFICATION.md) verified in Lean.
 
 Use [the general sparse theorem](lean/Collatz/Sparse.lean) and
@@ -102,6 +102,10 @@ offers original-target descent or a smaller-source merger on an explicit
 unbounded parameter set; the existing endpoint deadline is not mandatory.
 
 ## Consolidated checkpoint workflow
+
+The adjacent-run branch `research/adjacent-runs-2026-12-12` starts at
+`436f841ac22a42983c8990e753fa2f5c469e8aaa`, the merge of [#55](https://github.com/vkuncak/collatz/pull/55).
+See the registry for the post-merge import and scope.
 
 [PR #54](https://github.com/vkuncak/collatz/pull/54) uses
 `research/sparse-descent-2026-12-12` from verified main at

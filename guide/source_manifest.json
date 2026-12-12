@@ -1,5 +1,5 @@
 {
-  "component_count": 124,
+  "component_count": 127,
   "components": [
     {
       "component": "(root)",
@@ -541,11 +541,25 @@
       "title": "historical/verification_cycle9"
     },
     {
+      "component": "lean",
+      "count": 13,
+      "entrypoint": "lean/README.md",
+      "guide_chapters": "2, 4, 9",
+      "title": "Collatz cycles and first returns in Lean 4"
+    },
+    {
       "component": "research_directions",
       "count": 1,
       "entrypoint": "research_directions/BRANCHES.md",
       "guide_chapters": "8; 9",
       "title": "Consolidated branch map"
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "count": 12,
+      "entrypoint": "research_directions/affine-coalescence-2026-12-12/README.md",
+      "guide_chapters": "4–6, 9",
+      "title": "Affine coalescence and the residual Mersenne family"
     },
     {
       "component": "research_directions/annulus-forward-mergers-2026-12-08",
@@ -821,6 +835,13 @@
       "title": "Uniform reductions inside the sufficient-set remainder"
     },
     {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "count": 13,
+      "entrypoint": "research_directions/survivor-constraints-2026-12-12/README.md",
+      "guide_chapters": "4–6, 9",
+      "title": "What can a least counterexample look like?"
+    },
+    {
       "component": "research_directions/switch-defect-continuation-2026-12-08",
       "count": 21,
       "entrypoint": "research_directions/switch-defect-continuation-2026-12-08/README.md",
@@ -846,18 +867,18 @@
       "count": 13,
       "entrypoint": "research_report/README.md",
       "guide_chapters": "all",
-      "title": "Collatz research report"
+      "title": "Collatz reduction certificates and rational coverage"
     },
     {
       "component": "research_report/history",
-      "count": 41,
+      "count": 44,
       "entrypoint": "research_report/history/README-2026-12-07.md",
       "guide_chapters": "8; 9",
       "title": "Collatz Reduction Certificates and Rational Coverage"
     },
     {
       "component": "research_report/sections",
-      "count": 156,
+      "count": 170,
       "entrypoint": "research_report/sections/actual_parity.tex",
       "guide_chapters": "all",
       "title": "research_report/sections"
@@ -870,8 +891,8 @@
       "title": "tools"
     }
   ],
-  "date": "2026-12-09",
-  "file_count": 2024,
+  "date": "2026-12-12",
+  "file_count": 2079,
   "files": [
     {
       "component": "(root)",
@@ -884,30 +905,30 @@
     },
     {
       "component": "(root)",
-      "git_blob": "9c2de1f84641fc2d80a008274258299933355233",
+      "git_blob": "7ef1fe1058a95d438a245c1b5c133110908faf87",
       "kind": "narrative",
       "mode": "100644",
       "path": "AGENTS.md",
-      "sha256": "e03865cd12125ca13da28863fa10509547bf52c644aba9da029a05797f546f37",
-      "size": 7192
+      "sha256": "33424597d2919c85e52c0370d194e2a3564d4cd98cbcb0084fabe3ef93413f65",
+      "size": 8184
     },
     {
       "component": "(root)",
-      "git_blob": "ecaad53389935d80dec3ed2c01edae094b7c72cb",
+      "git_blob": "a5ee3d47280df4ab25338976b404d31228bf30d8",
       "kind": "narrative",
       "mode": "100644",
       "path": "CONTINUATION.md",
-      "sha256": "97603252ec3f1ef00ea6084ae0cc5f96c301616b4c401a9eb9b6448bd55b2d16",
-      "size": 11037
+      "sha256": "b772a2ef917c67bff178441de4c55f54c933972aec029345b7ba92d49c50106a",
+      "size": 17137
     },
     {
       "component": "(root)",
-      "git_blob": "b80cc38a825cc51cf4672948bed2afe20bd80f3c",
+      "git_blob": "ea52723e5de80371208b49720924562abb8cf777",
       "kind": "narrative",
       "mode": "100644",
       "path": "README.md",
-      "sha256": "0886c63657d6bccd5243cd4a770010644772574061206e219db6797709715ab9",
-      "size": 7459
+      "sha256": "986526c4b68932ad44f7557ac93dd80b9c61675ae5014fef32d37c25e2e5646b",
+      "size": 8960
     },
     {
       "component": "collatz_ordinal/actual_parity",
@@ -10279,13 +10300,238 @@
       "size": 2271
     },
     {
+      "component": "lean",
+      "git_blob": "4080d07dfc31f2b8ff0a971431e329a34ae3674c",
+      "kind": "other",
+      "mode": "100644",
+      "path": "lean/.gitignore",
+      "sha256": "5375c2c5e323f40c0031aa8c82f66bb9197214001039e6a8c9ff2a5eb3aa24a9",
+      "size": 8
+    },
+    {
+      "component": "lean",
+      "git_blob": "30f661f0482134a854d9449b11cecf5a6735b404",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Check.lean",
+      "sha256": "a532e2804049b667ff4a7c05b345e22f9a14f68e5830811ed0774a6806d49035",
+      "size": 1101
+    },
+    {
+      "component": "lean",
+      "git_blob": "92efbb80e1db1f81196d848df43632440bbe5666",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz.lean",
+      "sha256": "899fa886daa7a05e6dd28e5b62ca78a7ef832c949e0601582c2a9c00cea54c31",
+      "size": 21
+    },
+    {
+      "component": "lean",
+      "git_blob": "c44e91c281de8aa32af159f6f881b06f3ffa979b",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Basic.lean",
+      "sha256": "66e92eb231df930af1deb9e3fb9730b311cf222e697580b69778a49d0cb8dd0b",
+      "size": 4864
+    },
+    {
+      "component": "lean",
+      "git_blob": "192c558238a0ce408d996079ad92aeccbe3e7d34",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Hit.lean",
+      "sha256": "61d591258ac454489680bf60db82107c7ccd42143af33a4366be748af90fd0bf",
+      "size": 4671
+    },
+    {
+      "component": "lean",
+      "git_blob": "3ba59b6d57e2fd31f51e1bcfe48115ae375a5fd2",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Loops.lean",
+      "sha256": "b677cfb6648a5c9c51e53151d5ad8e4fd06ae412a6686fd3143c50682f308f3c",
+      "size": 3009
+    },
+    {
+      "component": "lean",
+      "git_blob": "459a4aa2efda5a82c62f39e34ab8128b4c870aa4",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Rank.lean",
+      "sha256": "c0ef8d85164e3ab832a272dca6c9d65bba94f6114a6541ee5ffc34575c8ce188",
+      "size": 5021
+    },
+    {
+      "component": "lean",
+      "git_blob": "d2c55d5377738cc4d8861c1c5732918d42830c86",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Return.lean",
+      "sha256": "5c39487890df0416b56d71b55307afd2c351d77359286f98874d97550d209c3c",
+      "size": 4826
+    },
+    {
+      "component": "lean",
+      "git_blob": "05263338d9f01a10311df509a1003e6215a6e745",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "lean/README.md",
+      "sha256": "eb4363497fbf0744a37086c9639538c9d927326ffd48f2ee3c145b8515244ffa",
+      "size": 4480
+    },
+    {
+      "component": "lean",
+      "git_blob": "1168417f1a42dd9cd2d65c22b05010f3404beac3",
+      "kind": "data or receipt",
+      "mode": "100644",
+      "path": "lean/lake-manifest.json",
+      "sha256": "360c58abd7ff3beda1334481178676547c6a0381e90cba7a7a57e74f3e6571f7",
+      "size": 139
+    },
+    {
+      "component": "lean",
+      "git_blob": "1efdeb5fbbac25268f37590f1a816a304c2cea31",
+      "kind": "toml",
+      "mode": "100644",
+      "path": "lean/lakefile.toml",
+      "sha256": "b2b9a6bc90b811ab8a77063599a4b540d11f1b87210ac0a5ab5a01d8d05d75b1",
+      "size": 95
+    },
+    {
+      "component": "lean",
+      "git_blob": "0e037f58f9a1aa2d5139277bcc4be0061ebeeb05",
+      "kind": "other",
+      "mode": "100644",
+      "path": "lean/lean-toolchain",
+      "sha256": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
+      "size": 29
+    },
+    {
+      "component": "lean",
+      "git_blob": "096411fa5b53d11caf8ec2d001dc4d57fccf835c",
+      "kind": "text",
+      "mode": "100644",
+      "path": "lean/verification.txt",
+      "sha256": "7a10effd90be9212515db53391a27913a3339575925ab4c6c3e2b1a893fb752b",
+      "size": 1768
+    },
+    {
       "component": "research_directions",
-      "git_blob": "f516ad0b7c3571e24f22d8e244f2e56c70c93a51",
+      "git_blob": "3da373b242c17e1b1a35dbfe6614f14c961b4189",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_directions/BRANCHES.md",
-      "sha256": "e0ba7c6fcf7c59b7313e0f69fda01e04c476f51ef5765da493d2c8e471a83a9c",
-      "size": 4412
+      "sha256": "32ba8d016a24e683ea46f93f31fd47ad5636b012ae9f1d008d7450b5e3118951",
+      "size": 6419
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "7abea917a6ef0712964f299e74bf8bb7c00d0f6e",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md",
+      "sha256": "3754d7a33121239e5016299039b6bc5382dc4393546bd54f9b2789111dfdb254",
+      "size": 7970
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "40e0ed17e8073a6c59d986e03267ad4adf1ab02e",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/BRIDGE.md",
+      "sha256": "70f09e1d93286c2000024d7d899574734e5474265fc3151be1644dc01e4ee104",
+      "size": 5807
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "df045861f6595f02cae74ffe176f0620c5ca2b07",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/CHECKS.md",
+      "sha256": "6755bc913f11933a6cfb3f07fe757f7039c88812a1f114fb6795c6e3881bfa1d",
+      "size": 3692
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "0c7ca7d460239701a121e78d97f2cf5d6300d832",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/COALESCENCE.md",
+      "sha256": "b812dfccf9a07cc1621c5fcaa55ca10f5cb9850f86055244c33684177b9a1e10",
+      "size": 9626
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "6824787034416746cce86e30e380ba1e21999664",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/DELAYS.md",
+      "sha256": "166ad85de851f1cea5180ac01b29d7a0dff001c95dc9717ebe7c2d02b64154fa",
+      "size": 11246
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "5898b27242a69a6b36679f4f1e374b4854036b1e",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/DESCENT.md",
+      "sha256": "5aac9dcf3b8406e919ef988a35f42df78072e1ff477716de5d49da8820cf5c69",
+      "size": 10486
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "2ecd015ce51f7eb99b8c318cefa7ebc92dda255c",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/GLOBAL.md",
+      "sha256": "a7c0a31796cf2a7e61ba7f32a6d4fac3003f78f0c7d85724b02a82846d78ca1b",
+      "size": 3663
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "4c7205c524206b0558e1b95d46ed43d19404a8aa",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/POINTWISE.md",
+      "sha256": "f68055a13edea175e414be8f7bb5cd933731bf2144265d6918384af86ca65931",
+      "size": 8339
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "917d3b17e160ce2723624893f36e71e21cc7799a",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/README.md",
+      "sha256": "e717b994d0a797699cf7d66e1b76ae98f78a21f4fab0e0eacf05ad4287a85c24",
+      "size": 7506
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "6683076c9a05fc91472b566cabcb3175ded7e4a8",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/check_delays.py",
+      "sha256": "99ba7b08d4a2cf1960819d102cf8ffb3f973b6f8746a508b89db9dd9e63e7761",
+      "size": 5918
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "a872e0d07040f1121f8712d2fc00196e27ab4b7b",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/check_mersenne.py",
+      "sha256": "54581123d3dae2b02004d67054f637ae8dd88d265be21ec269a5768e61a63060",
+      "size": 2263
+    },
+    {
+      "component": "research_directions/affine-coalescence-2026-12-12",
+      "git_blob": "c77eee5aff43c051c58ef1cc750f63cb7c9a78e6",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/affine-coalescence-2026-12-12/check_pairs.py",
+      "sha256": "fbb19d4507fce1daec369272f5ad644ec15bb3a86fa79084f12a53fda6bbdc02",
+      "size": 4667
     },
     {
       "component": "research_directions/annulus-forward-mergers-2026-12-08",
@@ -16696,6 +16942,123 @@
       "size": 16813
     },
     {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "df193142d0a2307901940459342e91aa1e1568d8",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/CHECKS.md",
+      "sha256": "56d774ac6e840a541bc4312f52ce9cfbb326f75f99be8716b84e039ab2985a78",
+      "size": 4633
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "af50c8e17470afb8088dd5ba5170e2beee6ece70",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/DENSITY.md",
+      "sha256": "30046a81b9cc88bca3c1388bf383423e0c9e3973d0b34f2a7d9030ebb319d3ad",
+      "size": 9178
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "99cc5020b64aead0c4a3e3c2a8da0ef83ed084c6",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/EARLY.md",
+      "sha256": "81abf2352ca11bf6f2c96983d25505cc4ece2bebee2fa181997de5de38952f53",
+      "size": 6373
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "a97ebd38250ed3bd343facaae9ac9e5fa3a1c9d0",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/GAPS.md",
+      "sha256": "960a12e0d7b6f849871a9a7386e96f7a0983fe165b4185d836258aed2051f38f",
+      "size": 8165
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "7d11b3f4bf47ee58ab88b9fd19a8abfd5e99c7e2",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/LATE.md",
+      "sha256": "99fc8a97ba061acfda090b826839398b997163ff847379a8b8eccc5fde339273",
+      "size": 5772
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "65d47cecd43bb1e998da859f68e277a3ae14382b",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/README.md",
+      "sha256": "39b2654ffcb0fd370021fcce62a3850d6b5ac5e99edb7a8800683d16c732b975",
+      "size": 6560
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "4fe732922fe4f3bd27326ca85f4f43a296f6bebd",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/SHORTEST.md",
+      "sha256": "15c5d9288336f3c76221269cc4c6b4faf9365b413c297e7ba233dc5e599b7743",
+      "size": 7670
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "96f84526ab9233a39f705a11a49cb624c062c996",
+      "kind": "cpp",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/check_anchors.cpp",
+      "sha256": "c23bba347a9c58ec47b256c30070d22464aef6c624303a3759b63697c226dca7",
+      "size": 1869
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "c693d127677ce9f22b80b5c419d213e79ad57fc1",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/check_centers.py",
+      "sha256": "93d382000f93076b6300d24d93798d2f90bc27784ca78e1cd80842d82311ea0b",
+      "size": 3368
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "f08029c2fd61ef37331da1bea9cdf6b1c30f290e",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/check_density.py",
+      "sha256": "4286df5122054ca55cce6fdae01b09ce114fbed37e5b4159d484b3c4ff40ee8e",
+      "size": 4434
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "2002050f954557c6f8590870c9b0b0397b7e8d6f",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/check_gaps.py",
+      "sha256": "72a983f8e4d9cc81bd8576090592994c75c3ba010c778ec0e8e01a1458ab67c1",
+      "size": 4160
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "4c9649a83a72f7b9c566f30c73a21d01bcb0bea1",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/check_product.py",
+      "sha256": "8d94afee97c059546da2c5145c93ebe3ab89b00b1ad7537b152a51c290a7402f",
+      "size": 1687
+    },
+    {
+      "component": "research_directions/survivor-constraints-2026-12-12",
+      "git_blob": "04670fbe5b1503427eeb40ee11015ce2839418fc",
+      "kind": "cpp",
+      "mode": "100644",
+      "path": "research_directions/survivor-constraints-2026-12-12/count_windows.cpp",
+      "sha256": "de5edb2029a885df2a1333e580b2dd11b90ee449eff152fdfa17eac1fbbd80b0",
+      "size": 1552
+    },
+    {
       "component": "research_directions/switch-defect-continuation-2026-12-08",
       "git_blob": "8085b593356920e226942be40033c3deee8a3106",
       "kind": "narrative",
@@ -17174,12 +17537,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "ccaa1762cd8b3f31d36e99a3dd6602c4c115c200",
+      "git_blob": "c21117f2a37d7b97e4679bfc462da5c6942cf795",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_report/README.md",
-      "sha256": "48936e92004d3970c86af34c5d7211eac9dfb096245ef6a3eb54515d4fd4cef6",
-      "size": 8140
+      "sha256": "4b0acc50b0a8dc882bb25fd1ebfa46bb789ddc51535751828b0f1239332edb42",
+      "size": 5129
     },
     {
       "component": "research_report",
@@ -17228,12 +17591,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "bada3845e05cde8acf7556ed5473ffb7fd2afcef",
+      "git_blob": "5ab5f78da76021a0d3007c5362bc876265169b26",
       "kind": "PDF",
       "mode": "100644",
       "path": "research_report/collatz_ordinal_report.pdf",
-      "sha256": "c9904417850ffd57f333c122b1daa0be096f9ddde833e92b034b2af52c46c0ec",
-      "size": 3453369
+      "sha256": "aa2570678ae5ae78026433bdba359966cddc073caf4c27bf8a4e1d391456c65c",
+      "size": 4219716
     },
     {
       "component": "research_report",
@@ -17324,6 +17687,15 @@
       "path": "research_report/history/README-2026-12-08-reassessment.md",
       "sha256": "a01e0f895b78a136c6dd67254e1c9c9aaa4cf77fafb222b1673ee7b2bbb732db",
       "size": 4318
+    },
+    {
+      "component": "research_report/history",
+      "git_blob": "aba49becd1801b05745d2ebb534df0b15a253f59",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_report/history/README-2026-12-08-residual.md",
+      "sha256": "09a1596bd44e12a3b7a0125366c319a03945ad8eac83cf8e5e5cb4ffb938ba7e",
+      "size": 8622
     },
     {
       "component": "research_report/history",
@@ -17453,6 +17825,15 @@
     },
     {
       "component": "research_report/history",
+      "git_blob": "ded0b45f43f629d5aab8d45f8a471291d6903e3f",
+      "kind": "data or receipt",
+      "mode": "100644",
+      "path": "research_report/history/report_validation-2026-12-08-residual.json",
+      "sha256": "cb4e3de1230fac9ae032b1300483e80644ec31c13a19aae687c3813db9f212c4",
+      "size": 39083
+    },
+    {
+      "component": "research_report/history",
       "git_blob": "b0cf704f407096a94b904e292cc33435fcdcf4a3",
       "kind": "data or receipt",
       "mode": "100644",
@@ -17570,6 +17951,15 @@
     },
     {
       "component": "research_report/history",
+      "git_blob": "8471fd067422317daf65d7c59a90b88abea7d0d1",
+      "kind": "data or receipt",
+      "mode": "100644",
+      "path": "research_report/history/source_manifest-2026-12-08-residual.json",
+      "sha256": "2b2b6ca3e9046cd0a8a7d37794edee15ca99d4bfec101bf41ca6fe9176437611",
+      "size": 190072
+    },
+    {
+      "component": "research_report/history",
       "git_blob": "d85ac7168012f4fb13070424c6d8c46b8b6f2741",
       "kind": "data or receipt",
       "mode": "100644",
@@ -17615,12 +18005,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "f98d99441360dcbb556ffa87ff1f882e298ce06a",
+      "git_blob": "05fa1c79ec2de9ae67c2b5154da5a8732a45a128",
       "kind": "TeX",
       "mode": "100644",
       "path": "research_report/main.tex",
-      "sha256": "878455eb5505e2ded6d4c6a2e0282e803bf178f359219bdfb1db85f8bbd95d78",
-      "size": 9242
+      "sha256": "bd3c85af9fdf26ac2aea2a537ee7e0168630cffc26d0ea3cc39135c8660ceb59",
+      "size": 9409
     },
     {
       "component": "research_report",
@@ -17633,12 +18023,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "ded0b45f43f629d5aab8d45f8a471291d6903e3f",
+      "git_blob": "1a6869d68acd014cfbbd76064b6c510e037201f0",
       "kind": "data or receipt",
       "mode": "100644",
       "path": "research_report/report_validation.json",
-      "sha256": "cb4e3de1230fac9ae032b1300483e80644ec31c13a19aae687c3813db9f212c4",
-      "size": 39083
+      "sha256": "33e2fcecaa7ddf6115e211273b5df74e460cfcbc6c171ed65f4ff3007be23e7d",
+      "size": 3671
     },
     {
       "component": "research_report/sections",
@@ -18002,6 +18392,132 @@
     },
     {
       "component": "research_report/sections",
+      "git_blob": "d9f5a12a8f3bf62539741fcef350c7873cefa639",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_align.tex",
+      "sha256": "30f20cfe0fa8873fbe39cd809868ef6372b4981167823f2bd4f6181a7f0b0d41",
+      "size": 9280
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "9b241cbc7eb1a4c4ff91090660992300ba6d4280",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_allgaps.tex",
+      "sha256": "30f3518bb964d8e3b6d0ef478042808c409fc40c4c821a405eda05877afd8507",
+      "size": 10609
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "653a438d32f3a48f138adbb47d48807b99b6d02b",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_applications.tex",
+      "sha256": "d523c1b544b18bdf83140e54d1a52b344f881a9cc98f1aff8edad47187476055",
+      "size": 5431
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "b59ff848b306158752adbcd2a52b69320b06cd1e",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_bridge.tex",
+      "sha256": "4feb1a2477a629eeb19f50942a818e326c0a27929e65a107a4baaa6fbb91971e",
+      "size": 11313
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "74a17397a4a7e9546f86d3cabb2347fbc09c0a81",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_coalescence.tex",
+      "sha256": "9cc602eb164b201a481b5064c801067c8c19f6ba62f41110e3b5797f16172253",
+      "size": 10224
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "ab4c537ec329eb5219ebd2abeb4418f49e9c5061",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_delay.tex",
+      "sha256": "dbec3c094c3b2657fb75706a7c5f6ce0a6d55adb14e8ac1fa78c9adb99b1f655",
+      "size": 12484
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "2458e5b0ab3ff6f026d460563f60477d537dd28b",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_density.tex",
+      "sha256": "6283bfbfc79d984aaae22aef2d08604aa4101b1180084679bc301b5d18e006fc",
+      "size": 10439
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "005131ccb00033feaf4aa2a44cb9412865ec9115",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_descent.tex",
+      "sha256": "59e24ff0c4ab9535e1b57dab7fa149aad6244b3e3c73f81895efaee1302724e8",
+      "size": 11598
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "7eb3296337efa53195c9ccdfa55563ee4fc66956",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_early.tex",
+      "sha256": "4aaa9847d0cc1cbb9ff529fc0833af39f3a190a708b04b73895c1d1152e54326",
+      "size": 7625
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "6ee6d66f84d0069e1658c5138e3747be4ad2daec",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_individual.tex",
+      "sha256": "d4bbc19c6c71034e7b26a27bdeeb94c3cf60c4eb17e92485d647fb1df54d8247",
+      "size": 9254
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "959245e56948f734101f077e4c6d0b76448db063",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_late.tex",
+      "sha256": "9ca84c33ee8bdd0abf509967670c384e53646810e12aa5d4c65621ac086d0af2",
+      "size": 6522
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "a97a527038c4e0f2067b9800007cd703462d6279",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_least.tex",
+      "sha256": "f7deb75d1022f9f1020a6627f2a065c775cfb32d58cc37f40753a7633d6c76e5",
+      "size": 10604
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "d4c2abf7943ad6c6fb8ed3e1a4b1e7a6b56213e9",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_return.tex",
+      "sha256": "6f0299adcb1f90a7553dbcd7059e7f724854e950a57d95fef6ba20aa695af974",
+      "size": 4958
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "6ddcc732d2a1dcf717e098d887fc1aadd6519ad2",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/december_strategy.tex",
+      "sha256": "1154e10a8b6ee33379d441ea24f34749e79059bca1eae22214eb53b0987d677e",
+      "size": 32201
+    },
+    {
+      "component": "research_report/sections",
       "git_blob": "df8b9d09d3625c02707dc428727c413156fd0147",
       "kind": "TeX",
       "mode": "100644",
@@ -18173,12 +18689,12 @@
     },
     {
       "component": "research_report/sections",
-      "git_blob": "12424ee6fb65e474af1d1e2b4104e844ec4b750b",
+      "git_blob": "44790995325f07bf01a97daf5d1fcf3b67ac868e",
       "kind": "TeX",
       "mode": "100644",
       "path": "research_report/sections/introduction.tex",
-      "sha256": "438d0719a548750acc0e26a4f61967d81cee55e51d40e6307588c033128002f0",
-      "size": 38786
+      "sha256": "5b8cf8ae49cdac17cf97763f2e7fb8a99a89478964f321c4ff8e7ed32b66c85b",
+      "size": 39455
     },
     {
       "component": "research_report/sections",
@@ -18974,12 +19490,12 @@
     },
     {
       "component": "research_report/sections",
-      "git_blob": "17680125dd7df1d31afb8813fe10c8faf67d7fbf",
+      "git_blob": "d04756d6def3f79b4cf03ed9ea917e9f07fc56e2",
       "kind": "TeX",
       "mode": "100644",
       "path": "research_report/sections/sufficient_ascent.tex",
-      "sha256": "b8ff3e37a38a5e70670e743e4e7300b3173039fe3b2ff4bd7957f8f18f57401f",
-      "size": 5741
+      "sha256": "336ef477c0b27d3007c30ab2226864176f267bfe85d2046959d9c5ff9550f6a7",
+      "size": 5853
     },
     {
       "component": "research_report/sections",
@@ -19010,12 +19526,12 @@
     },
     {
       "component": "research_report/sections",
-      "git_blob": "23c3f6e1551dbf18025dc5cbb45f73a813789899",
+      "git_blob": "ec8c1384172e8dda19ac043c8a4bf6400b351c68",
       "kind": "TeX",
       "mode": "100644",
       "path": "research_report/sections/sufficient_residual_progress.tex",
-      "sha256": "ad65ca164dd49fd6d7ab8abae75e156c3c5f70807aab5d7268ca6adfc85fb7c3",
-      "size": 1659
+      "sha256": "a2ff76c1e1d2d5ef2f36a5564ca6b46638619b6e70e9fc4f9114f830b56a7f70",
+      "size": 1874
     },
     {
       "component": "research_report/sections",
@@ -19046,12 +19562,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "8471fd067422317daf65d7c59a90b88abea7d0d1",
+      "git_blob": "03ed47094272fa601180e1b53175e15ff701ed78",
       "kind": "data or receipt",
       "mode": "100644",
       "path": "research_report/source_manifest.json",
-      "sha256": "2b2b6ca3e9046cd0a8a7d37794edee15ca99d4bfec101bf41ca6fe9176437611",
-      "size": 190072
+      "sha256": "90dc10949185f2e0d6af2686a9b05aa6203e8449bd3b5b442900d91099bd42c8",
+      "size": 201900
     },
     {
       "component": "tools",
@@ -19090,7 +19606,7 @@
       "size": 6004
     }
   ],
-  "scope": "All tracked baseline files, excluding this newly created guide by construction.",
-  "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
-  "total_bytes": 55791266
+  "scope": "All tracked baseline files outside guide/, whose own inputs and outputs are indexed separately by guide_validation.json.",
+  "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
+  "total_bytes": 57109736
 }

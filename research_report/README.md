@@ -1,136 +1,40 @@
-# Collatz research report
+# Collatz reduction certificates and rational coverage
 
-Current edition: **8 December 2026 — uniform reductions inside the sufficient-set remainder**, **484 pages**.
+[Read the 535-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
 
-## New comprehensive research guide
+The **12 December 2026** edition adds Part VIII, pages 367–416. It brings the results since the [8 December edition](https://github.com/vkuncak/collatz/blob/a8cef786017a193080fd4c3193190e198a4abd06/research_report/collatz_ordinal_report.pdf) into the report. The [previous reading notes](history/README-2026-12-08-residual.md), [source manifest](history/source_manifest-2026-12-08-residual.json) and [verification record](history/report_validation-2026-12-08-residual.json) preserve that edition's scope.
 
-The [research guide](../guide/README.md) now supplies a self-contained
-tutorial, literature survey, theorem-based synthesis and complete handoff,
-including the results outside this PDF. Read its
-[Markdown edition](../guide/collatz_research_guide.md) or
-[typeset PDF](../guide/collatz_research_guide.pdf). Its catalogues preserve
-the full source tree and original statement/proof text. The 484-page
-report below remains unchanged.
+**Collatz remains open.** The relative long-ascent descent question has an affirmative answer. A statistical estimate cannot discard one possible least counterexample. On the two specified stress progressions even the time of a smaller-member merger cannot be bounded in terms of the number of initial expanding blocks alone.
 
-## Consolidated sources after this PDF edition
+## Reading Part VIII
 
-PRs #42, #43, #44 and #45 are merged into main. The consolidated baseline is
-`59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`, including all later recursive,
-annulus-forward and sequence-existence work described below. See the
-[branch map](../research_directions/BRANCHES.md).
+The result codes below follow the research notes. R0–R7 in this part are local to the report. The guide uses its own chapter identifiers.
 
-The new [9 December comparative assessment](../research_directions/strategy-assessment-2026-12-09/README.md)
-distinguishes what the report proves from the subsequent results and
-ranks the continuation directions. Its detailed notes cover
-[older endpoint routes](../research_directions/strategy-assessment-2026-12-09/REPORT_ROUTES.md),
-[post-report coverage and center criteria](../research_directions/strategy-assessment-2026-12-09/POST_REPORT.md),
-and [global induction and relative-density targets](../research_directions/strategy-assessment-2026-12-09/GLOBAL_AND_DENSITY.md).
-It includes bounded early-clock nonfindings and conditional criteria,
-not a new uniform merger theorem. The assessment is a separate
-supplement; the PDF and its mathematical sources remain unchanged.
-
-The PDF below remains the verified #42 edition. The later
-[recursive construction and exact source-coverage theorem](../research_directions/recursive-sufficient-set-2026-12-08/README.md)
-and [six forward-return progression calibrations](../research_directions/annulus-forward-mergers-2026-12-08/README.md)
-are available in this same repository but are not yet incorporated into
-the compiled document. The earlier provisional recursive note mentioned
-in the PDF was subsequently developed into the separate full proof.
-This reading-guide update does not claim a new PDF build or page review.
-
-The subsequent [sequence-existence supplement](../research_directions/sequence-existence-literature-2026-12-08/README.md)
-adds a primary-source literature review, complete fixed-word-pair arithmetic,
-and normalized repeated-block/exit coordinates. It identifies ancestor
-regular languages, exhaustive residue covers and guarded termination
-certificates as concrete next methods. It is also outside this compiled
-edition; its uniform coverage obligation remains open.
-
-## Compiled edition
-
-- [Read the report PDF](collatz_ordinal_report.pdf).
-- [Resume from the current checkpoint](../CONTINUATION.md).
-- [Read the frozen residual component](../research_directions/sufficient-set-residuals-2026-12-08/README.md).
-- [Read the preceding sufficient-set component](../research_directions/sufficient-set-mergers-2026-12-08/README.md).
-- [Inspect build, preservation and verification](report_validation.json).
-
-The main search is smaller-source mergers inside S={x>0:x=20 modulo 27}.
-The inherited Monks theorem proves that every divergent positive orbit and
-nontrivial positive cycle visits this set. A merger with a strictly smaller
-member of the same set gives an induction step. **Universal smaller-S
-merger coverage remains unproved.**
-
-## New results and their limits
-
-| Result | Proved conclusion | Remaining scope |
+| Pages | Question | Main argument |
 |---|---|---|
-| Direct-ancestor depth barrier | For x=20 modulo 3^N, a direct smaller-S ancestor requires more than N−3 odd inversions, regardless of the even inversions. No fixed finite list of direct words covers S. | General two-arm mergers and growing word families remain possible. |
-| Residual inverse family | A fixed 19-step inverse prefix followed by r>=9 odd inversions gives actual smaller-S ancestors under explicit valuation and unit tests. Each r-class meets every expanding depth h. | The sources are selected subclasses of 20 modulo 3^12. In particular, 20 modulo 3^13 fails this rule. |
-| Descending exit refinements | Each of the 63 exits after h repetitions of 111100 has a descending same-set return after an imposed even run. | Exactly one binary refinement per exit is selected; the fraction tends to zero with h. No whole-exit cover is proved. |
-| Remaining merger lengths | If the common checkpoint is at or after time 6h, the remaining two arm lengths have sum at least floor(h/3)+1. | Earlier mergers and variable-length rules are outside this obstruction. |
-| Explicit common remainder | Sources 20 modulo 3^13 with prefix (111100)^h0000011 avoid the displayed rules and, for h>=15, remain above their original start through time 6h+7. | This is a finite-prefix statement, not nonconvergence or absence of a later merger. |
+| 368–378 | What does the induction require? | [`51](sections/december_strategy.tex) gives the exact fixed-pair domains, recursive inverse families, failure at valuation 17, six forward returns and the conditions on a complete resolver. |
+| 379–381 | What must a least counterexample satisfy? | [`52](sections/december_least.tex) bounds the cumulative correction by $5/4$ above an explicit height and derives the shortest representation test at each eligible prefix. It also gives a separate count on full binary refinements. |
+| 382–392 | How long could a merger take? | [`53](sections/december_early.tex) bounds the odd-count excess. [`54](sections/december_late.tex) controls arbitrarily long incoming paths. [`55](sections/december_density.tex) and [`56](sections/december_delay.tex) bound the relative density of early success, including any further prescribed run of odd steps. |
+| 393–401 | How can two ascents be compared? | [`57](sections/december_align.tex) gives the explicit finite families. [`58](sections/december_coalescence.tex) proves the affine coalescence theorem. [`59](sections/december_applications.tex) transfers it to actual Mersenne parameters and a separate comparison inside $S$. |
+| 402–404 | Can one choose the smaller member before seeing the tail? | [`60](sections/december_bridge.tex) gives $(9x-103)/16$, the two continuations after the exact odd run and the equivalence of unrestricted $k,9k+2$ intersection with Collatz. |
+| 405–408 | What happens beyond the free digits? | [`61](sections/december_descent.tex) proves the relative test in guide equation (6.11), first descent concentration and the progression theorem. The asymptotic threshold is ineffective. |
+| 409–414 | What can be proved at individual exceptions? | [`62](sections/december_individual.tex) restricts repeated factors and unequal clocks. [`63](sections/december_allgaps.tex) constructs actual parameter classes delaying every smaller Mersenne comparison simultaneously. |
+| 415–416 | How does one compute the next visit to 20 modulo 27? | [§64](sections/december_return.tex) proves termination of the search and exact preservation of cycles. See the [Lean project](../lean/README.md) for the executable map and its formal proofs. |
 
-The earlier one-sixth family, endpoint mergers, relative long-ascent
-analysis and conditional endpoint criteria retain their original scopes.
-Generic endpoint-lattice optimization remains paused. In this compiled
-edition, the late recursive-prefix idea is preserved only as a candidate
-and is unused by its proofs. The later full proof is linked above and
-keeps its own verification record.
+The development in Parts I–VII and the appendices retains the earlier hypotheses, conditional results and historical questions. The introduction and `51 point to the later answers. All 444 earlier statement environments and 423 proof environments are preserved verbatim.
 
-## Reading route
+## Reproduction and scope
 
-| Topic | Compiled location | Source |
-|---|---|---|
-| Priority, new residual work, preserved endpoint criteria | Sections 1.1–1.3, pp. 11–12 | [introduction.tex](sections/introduction.tex) |
-| Sufficient-set induction and preceding families | Section 2, pp. 22–28 | [sufficient_progress.tex](sections/sufficient_progress.tex) |
-| Direct-depth barrier and inverse family | Section 3.1, pp. 29–30 | [residual_inverse.tex](sections/residual_inverse.tex) |
-| Exit refinements and necessary arm lengths | Section 3.2, pp. 30–31 | [residual_exits.tex](sections/residual_exits.tex) |
-| Common remainder and next obligation | Section 3.3, p. 32 | [sufficient_residual_progress.tex](sections/sufficient_residual_progress.tex) |
-| Preserved endpoint continuation | Section 16, pp. 150–158 | [endpoint_progress.tex](sections/endpoint_progress.tex) |
-| Current reassessment | Section 50, pp. 353–354 | [critical_reassessment.tex](sections/critical_reassessment.tex) |
-| Current verification scope | Appendix G.2, p. 397 | [evidence.tex](sections/evidence.tex) |
+Run from the repository root with Python 3 and either TeX Live with `latexmk` or Tectonic.
 
-## Proof and verification
+```sh
+python3 research_report/check_sources.py
+python3 tools/check_historical.py
+bash research_report/build.sh
+```
 
-The 28-file residual component has **19,454 primary exact controls** and
-**814 separate independent review controls**, with **31 review bindings**.
-Ordinary proofs establish uniform claims. Checker reruns are not new
-samples or additional proofs; reviews are internal assistant reviews.
+The [source manifest](source_manifest.json) pins 1,185 files at [the Lean checkpoint](https://github.com/vkuncak/collatz/tree/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150), including all five research checkpoints merged in #48. The [build and validation record](report_validation.json) includes the page map, hashes, scope of review and comparison with the earlier report. See the [survivor checks](../research_directions/survivor-constraints-2026-12-12/CHECKS.md) and [affine comparison checks](../research_directions/affine-coalescence-2026-12-12/CHECKS.md) for the exact commands and the distinction between finite proof inputs and diagnostic examples.
 
-The manifest preserves all **1,079** parent source hashes and adds 28 files,
-giving **1,107 frozen sources** pinned to
-**5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146**. Each source is compared
-with its committed blob; all **411 compiled source URLs** are checked in
-the PDF. All **1,467 prior labels**, **439 statement environments** and
-**418 proof environments** are preserved. Two fragment copies are
-byte-identical; the inverse fragment moves its unchanged fixed word
-into a display to remove an overfull line.
+The report describes ordinary proofs and computer-assisted arguments. The integrity checks verify files and stored receipts. They do not replay Lean, repeat the published external convergence bound or certify the new proofs.
 
-The Monks and Inselmann primary-source checks are inherited from the
-preceding edition; this checkpoint claims no new external-paper audit.
-No historical research-suite or Lean replay is asserted. The historical
-188 formal-artifact hashes, 11 receipts and 464 recorded declarations
-retain their original scope.
-
-Direct image review covers all four new chapter pages, **29–32**, and
-selected changed/context pages: **19 distinct pages** in total. The
-exact page, image and PDF hash record is in the report receipt. The full
-484-page report was not visually reinspected. Only two inherited
-underfull paragraphs remain as build warnings; there are no overfull
-boxes or unresolved references.
-
-## Build and source checks
-
-Run from the repository root:
-
-    bash research_report/build.sh
-    python research_report/check_sources.py
-    python tools/check_historical.py
-    python research_directions/sufficient-set-residuals-2026-12-08/validate.py
-
-## Archived prior edition
-
-The 479-page sufficient-set edition's records are preserved byte for byte:
-[README](history/README-2026-12-08-sufficient-set.md),
-[source manifest](history/source_manifest-2026-12-08-sufficient-set.json), and
-[report validation](history/report_validation-2026-12-08-sufficient-set.json).
-Earlier reports and historical workflow records retain their dates
-and original scope.
+The new [Lean 4.37.0-rc1 project](../lean/README.md) is separate from the 11 historical receipts. All six modules passed kernel replay. [Verification output](../lean/verification.txt) records the checks for the material in §64.

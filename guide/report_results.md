@@ -1,6 +1,6 @@
-# Inherited report result register
+# Report result register
 
-The input graph of the preserved report contains **157 TeX files**, **444 statement environments** and **423 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
+The input graph of the 12 December report contains **171 TeX files**, **484 statement environments** and **463 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
 
 This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.
 
@@ -818,6 +818,116 @@ This index preserves names, labels and source locations. [report_results.json](r
 [Complete source](../research_report/sections/critical_reassessment.tex).
 
 - **Proposition: Fixed-base three-bit decoder.** `reassess:three-bit`, `reassess:decoder-recurrence`.
+
+## december strategy
+
+[Complete source](../research_report/sections/december_strategy.tex).
+
+- **Theorem: S5. Restrictions on a least counterexample.** `dec:S5`.
+- **Theorem: S6. Terminal integrality.** `dec:S6`.
+- **Theorem: S7. A fixed pair of words.** `dec:S7`.
+- **Theorem: S15. Families in every ternary neighborhood.** `dec:S15`.
+- **Theorem: S16. Collapse to the deepest eligible test.** `dec:S16`.
+- **Theorem: S17. Six infinite extensions.** `dec:S17`.
+- **Theorem: S18. An expanding block.** `dec:S18`.
+- **Theorem: S19. Exit coordinates.** `dec:S19`.
+- **Theorem: S20. Time and odd-count budgets.** `dec:S20`.
+- **Theorem: S21. Uniform inverse guards.** `dec:S21`.
+- **Theorem: S22. The refined-anchor criterion.** `dec:S22`.
+- **Theorem: S23. A complete resolver.** `dec:S23`.
+
+## december least
+
+[Complete source](../research_report/sections/december_least.tex).
+
+- **Theorem: R6. A uniform correction product.** `dec:R6`.
+- **Theorem: R7. A shortest ternary representation.** `dec:R7`.
+- **Proposition: R0. Post-exit coverage on full refinements.** `dec:R0`.
+
+## december early
+
+[Complete source](../research_report/sections/december_early.tex).
+
+- **Theorem: R1. Odd excess at the two anchors.** `dec:R1`.
+- **Lemma: Lemma 1. Control independent of length.** `dec:earlycontrol`.
+
+## december late
+
+[Complete source](../research_report/sections/december_late.tex).
+
+- **Lemma: Lemma 2. Few distinct late endpoints.** `dec:latecontrol`.
+- **Theorem: R2. Density for every fixed forward word.** `dec:R2`.
+
+## december density
+
+[Complete source](../research_report/sections/december_density.tex).
+
+- **Theorem: R3. All incoming lengths at the exit.** `dec:R3`.
+
+## december delay
+
+[Complete source](../research_report/sections/december_delay.tex).
+
+- **Theorem: F. An arbitrary further odd run.** `dec:F`.
+
+## december align
+
+[Complete source](../research_report/sections/december_align.tex).
+
+- **Theorem: R4. A smaller Mersenne comparison.** `dec:R4`.
+- **Lemma: R4a. Three coordinates.** `dec:R4a`.
+- **Theorem: R5. The separate construction inside the sufficient set.** `dec:R5`.
+
+## december coalescence
+
+[Complete source](../research_report/sections/december_coalescence.tex).
+
+- **Theorem: A. The tail of the identity time.** `dec:A`.
+
+## december applications
+
+[Complete source](../research_report/sections/december_applications.tex).
+
+- **Theorem: B. Density one with a fixed smaller exponent.** `dec:B`.
+- **Theorem: C. Uniformity in the initial ascent length.** `dec:C`.
+
+## december bridge
+
+[Complete source](../research_report/sections/december_bridge.tex).
+
+- **Theorem: G. Tracking the expanding block.** `dec:G`.
+- **Theorem: H. Waiting after the exact odd run.** `dec:H`.
+- **Theorem: I. An equivalent global problem.** `dec:I`.
+
+## december descent
+
+[Complete source](../research_report/sections/december_descent.tex).
+
+- **Theorem: D. The long-ascent test.** `dec:D`.
+- **Lemma: D1. The arithmetic estimate.** `dec:D1`.
+- **Theorem: E. A uniform progression theorem.** `dec:E`.
+
+## december individual
+
+[Complete source](../research_report/sections/december_individual.tex).
+
+- **Theorem: J. Repeated factors and the preceding multiplier.** `dec:J`.
+- **Proposition: J1. Proximity to rational centers.** `dec:J1`.
+- **Theorem: K. The necessity of aligned tail clocks.** `dec:K`.
+
+## december allgaps
+
+[Complete source](../research_report/sections/december_allgaps.tex).
+
+- **Theorem: L. No uniform early choice of gap.** `dec:L`.
+
+## december return
+
+[Complete source](../research_report/sections/december_return.tex).
+
+- **Theorem: A bounded search for the first visit.** `dec:rankbound`.
+- **Corollary: Cycle sufficiency in both conventions.** `dec:formalhit`.
+- **Theorem: A first-return map preserving exactly the cycles.** `dec:formalreturn`.
 
 ## families parsers
 

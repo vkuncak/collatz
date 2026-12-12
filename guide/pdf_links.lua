@@ -1,6 +1,6 @@
 -- Keep local research links usable when the PDF is opened outside the checkout.
-local baseline = '59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2'
-local branch = 'research/guide-2026-12-09'
+local baseline = 'bcde9ab0154024779db0d7970cc2959f23690932'
+local branch = 'docs/december-results-2026-12-12'
 local live = {['README.md']=true,['CONTINUATION.md']=true,['AGENTS.md']=true,
               ['research_directions/BRANCHES.md']=true,['research_report/README.md']=true}
 local function normalize(path)
@@ -13,7 +13,7 @@ local function normalize(path)
 end
 function Link(el)
   local label=pandoc.utils.stringify(el.content)
-  if #label>=30 and not label:match('%s') then
+  if #label>=30 and not label:match('%s') and not label:match('[\128-\255]') then
     el.content={pandoc.RawInline('latex','\\nolinkurl{'..label..'}')}
   end
   if el.target:match('^[A-Za-z][A-Za-z0-9+.-]*:') or el.target:sub(1,1)=='#' then return el end
@@ -31,7 +31,11 @@ function Header(el)
     s=s:gsub('[^%w%s%-_]',''):gsub('%s+','-')
     el.identifier=s
   end
-  if el.level==2 and pandoc.utils.stringify(el.content):match('^11%.') then
+  local title = pandoc.utils.stringify(el.content)
+  if el.level==2 and (title:match('^5%.14%.') or title:match('^6%.12%.')) then
+    return {pandoc.RawBlock('latex','\\Needspace{36\\baselineskip}'),el}
+  end
+  if el.level==2 and title:match('^11%.') then
     return {pandoc.RawBlock('latex','\\Needspace{8\\baselineskip}'),el}
   end
   return el

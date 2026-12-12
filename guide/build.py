@@ -44,15 +44,15 @@ def assembled():
 title: "Collatz: A Research Guide and Continuation Handbook"
 subtitle: "Foundations, conditional theorems, literature, and the complete project record"
 author: "Collatz Research Project"
-date: "9 December 2026"
+date: "12 December 2026"
 lang: en
 ---
 
-**Research status:** Collatz remains unproved. This guide distinguishes established results, implications with open premises, and finite evidence.
+**Collatz remains unproved.** This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**Source snapshot:** consolidated main after PR 45.[^guide-source-snapshot] The companion source and result catalogues preserve exact provenance. The new guide does not replace or revise the frozen 484-page report.
+**12 December edition.** Chapters 4–6 explain the new results on smaller sources, exceptional Mersenne inputs and direct descent. The companion report gives the detailed proofs in Part VIII.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: Exact source commit: `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `bcde9ab0154024779db0d7970cc2959f23690932`.
 
 ## Reading map
 

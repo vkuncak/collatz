@@ -1,0 +1,129 @@
+\clearpage
+\section{From binary classes to the residual sequence}
+\label{dec:applications}
+The previous section concerns a full set of binary lifts. To use it
+on a specified sequence one has to prove that the sequence fills
+the relevant lifts with controlled multiplicity.
+
+\source{research_directions/affine-coalescence-2026-12-12/README.md}
+
+\begin{theorem}[B. Density one with a fixed smaller exponent]
+\label{dec:B}
+Write \(N_L=2^L-1\). Fix \(g\ge1\). In each of the following rows,
+among \(M\) consecutive values of the parameter with \(L>g\), all except
+\(O_g(M/\sqrt{\log M})\) admit
+\[
+ T^{L+t}N_L=T^{L-g+t}N_{L-g},\quad
+ 0\le t\le\lfloor\log_2 M\rfloor,\quad 0<N_{L-g}<N_L. \tag{1}
+\]
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr}
+\toprule
+Parameter & Exponent \\
+\midrule
+$L$ & All integer $L>g$ \\
+$r$ & $L=2\cdot3^r+1$, $r\ge0$ \\
+$j$ & $r=4+2^{54}j$, $L=2\cdot3^r+1$, $j\ge0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular \textbf{gap one alone suffices in natural density one} on
+the \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_report/sections/limits_next_steps.tex}{report's residual sequence}.
+A fixed finite list of gaps works simultaneously in density one.
+This includes the complement of the earlier test, in relative density
+one, even inside each one of its 170,254 remaining classes of \(j\).
+This last assertion follows by restricting a zero-density exception
+set to any fixed positive-density progression.
+\end{theorem}
+
+\begin{proof}
+The first \(L\) odd steps give \(3^L-1\). After the respective
+ascents the pair, in increasing order of exponent, is
+\[
+ X=3^{L-g}-1,\qquad 3^gX+(3^g-1)=3^L-1 .
+\]
+Theorem A applies with \(d=g,b=3^g-1\). We must justify sampling its
+binary classes on these particular powers. For even \(e>0\) one has
+\(v_2(3^e-1)=2+v_2(e)\) by successive squaring. For distinct
+parameters \(s,s'\) in each row below this gives
+\[
+ v_2(X_s-X_{s'})=m+v_2(s-s').
+\]
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Row & Parameter & $m$ \\
+\midrule
+1 & $L=2s+i$, $i=0,1$ fixed & 3 \\
+2 & $r=2s+i$, $i=0,1$ fixed & 6 \\
+3 & $s=j$ & 59 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the second and third rows use the valuation twice, first on
+\(L-L'=2(3^r-3^{r'})\), then on \(X-X'\). In particular, for \(n>m\) a
+given binary class of \(X\) fixes \(s\) modulo \(2^{n-m}\). For
+\(n=\lfloor\log_2 M\rfloor\) it occurs at most \(2^{m+1}+1\) times
+in the parameter interval on a fixed row and parity. Multiplying by
+the bound for unsuccessful classes proves the assertion, absorbing
+\(n\le m\) into the constant. For row 3 one can also restart with \(Z\)
+in the earlier lemma to avoid the large fixed factor for gaps 7 and 9,
+at the cost of 59 extra steps.
+\end{proof}
+
+For the first \(M\) parameters, apart from \(O(\log M)\) initial terms
+we have \((3/2)^L>2^{\lfloor\log_2 M\rfloor}\). Thus the original orbit
+has stayed strictly above its start through the meeting, even allowing
+all the post-ascent steps to be halvings. This certificate does not
+require direct descent.
+
+\begin{theorem}[C. Uniformity in the initial ascent length]
+\label{dec:C}
+Let \(h\ge10\), \(x=2^h a-1\), \(a>0\), and require \(x\equiv20\pmod{27}\).
+On any \(M\) consecutive choices of \(a\) in the resulting progression
+modulo 27, all except \(O(M/\sqrt{\log M})\) admit a merger with
+\[
+ y=4(2^{h-9}a-1)\equiv20\pmod{27},\qquad 0<y<x,
+\]
+by source time \(h+\lfloor\log_2 M\rfloor\). The implied constant is
+\textbf{independent of \(h\)}.
+\end{theorem}
+
+\begin{proof}
+Since \(2^h a\equiv21\pmod{27}\) and \(2^9\equiv-1\),
+\(2^{h-9}a-1\equiv5\). The size comparison follows from
+\(y=(x+1)/128-4\). Halve \(y\) twice, then take \(h-9\) odd steps.
+At times \(h-7\) on \(y\) and \(h\) on \(x\) the ordered comparison is
+\[
+ X=3^{h-9}a-1,\qquad 3^9X+(3^9-1).
+\]
+These identities require only the indicated number of odd steps,
+even if the ascent continues. The input \(X\) runs in a progression of
+odd step \(27\cdot3^{h-9}\). Apply Theorem A.
+\end{proof}
+
+For the \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_report/sections/sufficient_ascent.tex}{long-ascent sample}
+\(n\in[2^B,2^{B+1})\), \(n\equiv-1\pmod{2^h}\), take \(h\ge10\),
+\(B-h\to\infty\). On its intersection with \(S\), the relative fraction
+missing this smaller-\(S\) certificate by time \(B\) is
+\(O(1/\sqrt{B-h})\). Indeed \(2^{B-h}<a\le2^{B-h+1}\), leaving
+\(M=2^{B-h}/27+O(1)\) choices. On the entire sample the same bound holds
+with the positive-integer comparison \(2^{h-1}a-1\) using gap one.
+This addresses a different event from \textbf{direct descent} by time \(2B\),
+handled separately in \href{https://github.com/vkuncak/collatz/blob/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150/research_directions/affine-coalescence-2026-12-12/DESCENT.md}{Theorem D}. In that regime, for
+\(h=\lfloor B/3\rfloor\),
+the earlier free-digit argument proves that direct descent by \(B\) is exponentially rare.
+
+\paragraph{What these estimates allow.}
+Theorem B gives a smaller positive integer. Theorem C gives a
+smaller member of the induction domain $S$. Neither conclusion
+implies convergence of the target. Even a uniform bound on the number
+of exceptions in every interval is compatible with isolated failures.
+Section~\ref{sufficientbridge:global} requires a reduction for each
+individual source.

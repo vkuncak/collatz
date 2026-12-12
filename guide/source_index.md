@@ -1,17 +1,17 @@
 # Baseline source index
 
-Snapshot: `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`. Generated for 2026-12-09.
+Snapshot: `bcde9ab0154024779db0d7970cc2959f23690932`. Generated for 2026-12-12.
 
-This lists all **2,024 tracked baseline files**. Each exact byte count, Git blob and SHA-256 is retained in [source_manifest.json](source_manifest.json). New guide files are deliberately outside that baseline.
+This lists all **2,079 tracked baseline files**. Each exact byte count, Git blob and SHA-256 is retained in [source_manifest.json](source_manifest.json). The count excludes the guide directory to avoid indexing the preceding edition of this guide.
 
 ## (root)
 
 Entry point: [Research continuation checkpoint](../CONTINUATION.md). Guide chapters: 1; 9.
 
 - [.gitignore](../.gitignore) (other; 165 bytes).
-- [AGENTS.md](../AGENTS.md) (narrative; 7,192 bytes).
-- [CONTINUATION.md](../CONTINUATION.md) (narrative; 11,037 bytes).
-- [README.md](../README.md) (narrative; 7,459 bytes).
+- [AGENTS.md](../AGENTS.md) (narrative; 8,184 bytes).
+- [CONTINUATION.md](../CONTINUATION.md) (narrative; 17,137 bytes).
+- [README.md](../README.md) (narrative; 8,960 bytes).
 
 ## collatz_ordinal/actual_parity
 
@@ -1434,11 +1434,46 @@ Entry point: [historical/verification_cycle9](../historical/verification_cycle9/
 - [historical/verification_cycle9/two_burst_experiments.log](../historical/verification_cycle9/two_burst_experiments.log) (log; 355 bytes).
 - [historical/verification_cycle9/two_burst_tests.log](../historical/verification_cycle9/two_burst_tests.log) (log; 1,510 bytes).
 
+## lean
+
+Entry point: [Collatz cycles and first returns in Lean 4](../lean/README.md). Guide chapters: 2, 4, 9.
+
+- [lean/.gitignore](../lean/.gitignore) (other; 8 bytes).
+- [lean/Check.lean](../lean/Check.lean) (Lean; 1,101 bytes).
+- [lean/Collatz.lean](../lean/Collatz.lean) (Lean; 21 bytes).
+- [lean/Collatz/Basic.lean](../lean/Collatz/Basic.lean) (Lean; 4,864 bytes).
+- [lean/Collatz/Hit.lean](../lean/Collatz/Hit.lean) (Lean; 4,671 bytes).
+- [lean/Collatz/Loops.lean](../lean/Collatz/Loops.lean) (Lean; 3,009 bytes).
+- [lean/Collatz/Rank.lean](../lean/Collatz/Rank.lean) (Lean; 5,021 bytes).
+- [lean/Collatz/Return.lean](../lean/Collatz/Return.lean) (Lean; 4,826 bytes).
+- [lean/README.md](../lean/README.md) (narrative; 4,480 bytes).
+- [lean/lake-manifest.json](../lean/lake-manifest.json) (data or receipt; 139 bytes).
+- [lean/lakefile.toml](../lean/lakefile.toml) (toml; 95 bytes).
+- [lean/lean-toolchain](../lean/lean-toolchain) (other; 29 bytes).
+- [lean/verification.txt](../lean/verification.txt) (text; 1,768 bytes).
+
 ## research_directions
 
 Entry point: [Consolidated branch map](../research_directions/BRANCHES.md). Guide chapters: 8; 9.
 
-- [research_directions/BRANCHES.md](../research_directions/BRANCHES.md) (narrative; 4,412 bytes).
+- [research_directions/BRANCHES.md](../research_directions/BRANCHES.md) (narrative; 6,419 bytes).
+
+## research_directions/affine-coalescence-2026-12-12
+
+Entry point: [Affine coalescence and the residual Mersenne family](../research_directions/affine-coalescence-2026-12-12/README.md). Guide chapters: 4–6, 9.
+
+- [research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md](../research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md) (narrative; 7,970 bytes).
+- [research_directions/affine-coalescence-2026-12-12/BRIDGE.md](../research_directions/affine-coalescence-2026-12-12/BRIDGE.md) (narrative; 5,807 bytes).
+- [research_directions/affine-coalescence-2026-12-12/CHECKS.md](../research_directions/affine-coalescence-2026-12-12/CHECKS.md) (narrative; 3,692 bytes).
+- [research_directions/affine-coalescence-2026-12-12/COALESCENCE.md](../research_directions/affine-coalescence-2026-12-12/COALESCENCE.md) (narrative; 9,626 bytes).
+- [research_directions/affine-coalescence-2026-12-12/DELAYS.md](../research_directions/affine-coalescence-2026-12-12/DELAYS.md) (narrative; 11,246 bytes).
+- [research_directions/affine-coalescence-2026-12-12/DESCENT.md](../research_directions/affine-coalescence-2026-12-12/DESCENT.md) (narrative; 10,486 bytes).
+- [research_directions/affine-coalescence-2026-12-12/GLOBAL.md](../research_directions/affine-coalescence-2026-12-12/GLOBAL.md) (narrative; 3,663 bytes).
+- [research_directions/affine-coalescence-2026-12-12/POINTWISE.md](../research_directions/affine-coalescence-2026-12-12/POINTWISE.md) (narrative; 8,339 bytes).
+- [research_directions/affine-coalescence-2026-12-12/README.md](../research_directions/affine-coalescence-2026-12-12/README.md) (narrative; 7,506 bytes).
+- [research_directions/affine-coalescence-2026-12-12/check_delays.py](../research_directions/affine-coalescence-2026-12-12/check_delays.py) (Python; 5,918 bytes).
+- [research_directions/affine-coalescence-2026-12-12/check_mersenne.py](../research_directions/affine-coalescence-2026-12-12/check_mersenne.py) (Python; 2,263 bytes).
+- [research_directions/affine-coalescence-2026-12-12/check_pairs.py](../research_directions/affine-coalescence-2026-12-12/check_pairs.py) (Python; 4,667 bytes).
 
 ## research_directions/annulus-forward-mergers-2026-12-08
 
@@ -2347,6 +2382,24 @@ Entry point: [Uniform reductions inside the sufficient-set remainder](../researc
 - [research_directions/sufficient-set-residuals-2026-12-08/validate.py](../research_directions/sufficient-set-residuals-2026-12-08/validate.py) (Python; 7,518 bytes).
 - [research_directions/sufficient-set-residuals-2026-12-08/validation.json](../research_directions/sufficient-set-residuals-2026-12-08/validation.json) (data or receipt; 16,813 bytes).
 
+## research_directions/survivor-constraints-2026-12-12
+
+Entry point: [What can a least counterexample look like?](../research_directions/survivor-constraints-2026-12-12/README.md). Guide chapters: 4–6, 9.
+
+- [research_directions/survivor-constraints-2026-12-12/CHECKS.md](../research_directions/survivor-constraints-2026-12-12/CHECKS.md) (narrative; 4,633 bytes).
+- [research_directions/survivor-constraints-2026-12-12/DENSITY.md](../research_directions/survivor-constraints-2026-12-12/DENSITY.md) (narrative; 9,178 bytes).
+- [research_directions/survivor-constraints-2026-12-12/EARLY.md](../research_directions/survivor-constraints-2026-12-12/EARLY.md) (narrative; 6,373 bytes).
+- [research_directions/survivor-constraints-2026-12-12/GAPS.md](../research_directions/survivor-constraints-2026-12-12/GAPS.md) (narrative; 8,165 bytes).
+- [research_directions/survivor-constraints-2026-12-12/LATE.md](../research_directions/survivor-constraints-2026-12-12/LATE.md) (narrative; 5,772 bytes).
+- [research_directions/survivor-constraints-2026-12-12/README.md](../research_directions/survivor-constraints-2026-12-12/README.md) (narrative; 6,560 bytes).
+- [research_directions/survivor-constraints-2026-12-12/SHORTEST.md](../research_directions/survivor-constraints-2026-12-12/SHORTEST.md) (narrative; 7,670 bytes).
+- [research_directions/survivor-constraints-2026-12-12/check_anchors.cpp](../research_directions/survivor-constraints-2026-12-12/check_anchors.cpp) (cpp; 1,869 bytes).
+- [research_directions/survivor-constraints-2026-12-12/check_centers.py](../research_directions/survivor-constraints-2026-12-12/check_centers.py) (Python; 3,368 bytes).
+- [research_directions/survivor-constraints-2026-12-12/check_density.py](../research_directions/survivor-constraints-2026-12-12/check_density.py) (Python; 4,434 bytes).
+- [research_directions/survivor-constraints-2026-12-12/check_gaps.py](../research_directions/survivor-constraints-2026-12-12/check_gaps.py) (Python; 4,160 bytes).
+- [research_directions/survivor-constraints-2026-12-12/check_product.py](../research_directions/survivor-constraints-2026-12-12/check_product.py) (Python; 1,687 bytes).
+- [research_directions/survivor-constraints-2026-12-12/count_windows.cpp](../research_directions/survivor-constraints-2026-12-12/count_windows.cpp) (cpp; 1,552 bytes).
+
 ## research_directions/switch-defect-continuation-2026-12-08
 
 Entry point: [Interrupted cumulative envelopes and stronger survivor conditions](../research_directions/switch-defect-continuation-2026-12-08/README.md). Guide chapters: 5.
@@ -2416,21 +2469,21 @@ Entry point: [Tree approximation and the subsequent research plan](../research_d
 
 ## research_report
 
-Entry point: [Collatz research report](../research_report/README.md). Guide chapters: all.
+Entry point: [Collatz reduction certificates and rational coverage](../research_report/README.md). Guide chapters: all.
 
 - [research_report/.gitignore](../research_report/.gitignore) (other; 76 bytes).
-- [research_report/README.md](../research_report/README.md) (narrative; 8,140 bytes).
+- [research_report/README.md](../research_report/README.md) (narrative; 5,129 bytes).
 - [research_report/RELATED_WORK_NOTES.md](../research_report/RELATED_WORK_NOTES.md) (narrative; 8,389 bytes).
 - [research_report/RESULT_WEIGHT_ANALYSIS.md](../research_report/RESULT_WEIGHT_ANALYSIS.md) (narrative; 21,822 bytes).
 - [research_report/REVIEW.md](../research_report/REVIEW.md) (narrative; 116,761 bytes).
 - [research_report/build.sh](../research_report/build.sh) (sh; 594 bytes).
 - [research_report/check_sources.py](../research_report/check_sources.py) (Python; 3,381 bytes).
-- [research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf) (PDF; 3,453,369 bytes).
+- [research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf) (PDF; 4,219,716 bytes).
 - [research_report/dependency_review.md](../research_report/dependency_review.md) (narrative; 99,332 bytes).
-- [research_report/main.tex](../research_report/main.tex) (TeX; 9,242 bytes).
+- [research_report/main.tex](../research_report/main.tex) (TeX; 9,409 bytes).
 - [research_report/references.bib](../research_report/references.bib) (bibliography; 25,804 bytes).
-- [research_report/report_validation.json](../research_report/report_validation.json) (data or receipt; 39,083 bytes).
-- [research_report/source_manifest.json](../research_report/source_manifest.json) (data or receipt; 190,072 bytes).
+- [research_report/report_validation.json](../research_report/report_validation.json) (data or receipt; 3,671 bytes).
+- [research_report/source_manifest.json](../research_report/source_manifest.json) (data or receipt; 201,900 bytes).
 
 ## research_report/history
 
@@ -2445,6 +2498,7 @@ Entry point: [Collatz Reduction Certificates and Rational Coverage](../research_
 - [research_report/history/README-2026-12-08-post-stopping.md](../research_report/history/README-2026-12-08-post-stopping.md) (narrative; 8,946 bytes).
 - [research_report/history/README-2026-12-08-precision.md](../research_report/history/README-2026-12-08-precision.md) (narrative; 8,225 bytes).
 - [research_report/history/README-2026-12-08-reassessment.md](../research_report/history/README-2026-12-08-reassessment.md) (narrative; 4,318 bytes).
+- [research_report/history/README-2026-12-08-residual.md](../research_report/history/README-2026-12-08-residual.md) (narrative; 8,622 bytes).
 - [research_report/history/README-2026-12-08-source-cofactor.md](../research_report/history/README-2026-12-08-source-cofactor.md) (narrative; 8,728 bytes).
 - [research_report/history/README-2026-12-08-source-cutoff.md](../research_report/history/README-2026-12-08-source-cutoff.md) (narrative; 9,121 bytes).
 - [research_report/history/README-2026-12-08-source-occupation.md](../research_report/history/README-2026-12-08-source-occupation.md) (narrative; 9,108 bytes).
@@ -2459,6 +2513,7 @@ Entry point: [Collatz Reduction Certificates and Rational Coverage](../research_
 - [research_report/history/report_validation-2026-12-08-post-stopping.json](../research_report/history/report_validation-2026-12-08-post-stopping.json) (data or receipt; 40,731 bytes).
 - [research_report/history/report_validation-2026-12-08-precision.json](../research_report/history/report_validation-2026-12-08-precision.json) (data or receipt; 38,101 bytes).
 - [research_report/history/report_validation-2026-12-08-reassessment.json](../research_report/history/report_validation-2026-12-08-reassessment.json) (data or receipt; 68,369 bytes).
+- [research_report/history/report_validation-2026-12-08-residual.json](../research_report/history/report_validation-2026-12-08-residual.json) (data or receipt; 39,083 bytes).
 - [research_report/history/report_validation-2026-12-08-source-cofactor.json](../research_report/history/report_validation-2026-12-08-source-cofactor.json) (data or receipt; 36,224 bytes).
 - [research_report/history/report_validation-2026-12-08-source-cutoff.json](../research_report/history/report_validation-2026-12-08-source-cutoff.json) (data or receipt; 41,379 bytes).
 - [research_report/history/report_validation-2026-12-08-source-occupation.json](../research_report/history/report_validation-2026-12-08-source-occupation.json) (data or receipt; 34,942 bytes).
@@ -2472,6 +2527,7 @@ Entry point: [Collatz Reduction Certificates and Rational Coverage](../research_
 - [research_report/history/source_manifest-2026-12-08-post-stopping.json](../research_report/history/source_manifest-2026-12-08-post-stopping.json) (data or receipt; 142,340 bytes).
 - [research_report/history/source_manifest-2026-12-08-precision.json](../research_report/history/source_manifest-2026-12-08-precision.json) (data or receipt; 174,739 bytes).
 - [research_report/history/source_manifest-2026-12-08-reassessment.json](../research_report/history/source_manifest-2026-12-08-reassessment.json) (data or receipt; 109,315 bytes).
+- [research_report/history/source_manifest-2026-12-08-residual.json](../research_report/history/source_manifest-2026-12-08-residual.json) (data or receipt; 190,072 bytes).
 - [research_report/history/source_manifest-2026-12-08-source-cofactor.json](../research_report/history/source_manifest-2026-12-08-source-cofactor.json) (data or receipt; 168,803 bytes).
 - [research_report/history/source_manifest-2026-12-08-source-cutoff.json](../research_report/history/source_manifest-2026-12-08-source-cutoff.json) (data or receipt; 163,145 bytes).
 - [research_report/history/source_manifest-2026-12-08-source-occupation.json](../research_report/history/source_manifest-2026-12-08-source-occupation.json) (data or receipt; 131,486 bytes).
@@ -2522,6 +2578,20 @@ Entry point: [research_report/sections](../research_report/sections/actual_parit
 - [research_report/sections/cutoff_envelope.tex](../research_report/sections/cutoff_envelope.tex) (TeX; 7,643 bytes).
 - [research_report/sections/cutoff_progress.tex](../research_report/sections/cutoff_progress.tex) (TeX; 710 bytes).
 - [research_report/sections/cutoff_source_task.tex](../research_report/sections/cutoff_source_task.tex) (TeX; 6,682 bytes).
+- [research_report/sections/december_align.tex](../research_report/sections/december_align.tex) (TeX; 9,280 bytes).
+- [research_report/sections/december_allgaps.tex](../research_report/sections/december_allgaps.tex) (TeX; 10,609 bytes).
+- [research_report/sections/december_applications.tex](../research_report/sections/december_applications.tex) (TeX; 5,431 bytes).
+- [research_report/sections/december_bridge.tex](../research_report/sections/december_bridge.tex) (TeX; 11,313 bytes).
+- [research_report/sections/december_coalescence.tex](../research_report/sections/december_coalescence.tex) (TeX; 10,224 bytes).
+- [research_report/sections/december_delay.tex](../research_report/sections/december_delay.tex) (TeX; 12,484 bytes).
+- [research_report/sections/december_density.tex](../research_report/sections/december_density.tex) (TeX; 10,439 bytes).
+- [research_report/sections/december_descent.tex](../research_report/sections/december_descent.tex) (TeX; 11,598 bytes).
+- [research_report/sections/december_early.tex](../research_report/sections/december_early.tex) (TeX; 7,625 bytes).
+- [research_report/sections/december_individual.tex](../research_report/sections/december_individual.tex) (TeX; 9,254 bytes).
+- [research_report/sections/december_late.tex](../research_report/sections/december_late.tex) (TeX; 6,522 bytes).
+- [research_report/sections/december_least.tex](../research_report/sections/december_least.tex) (TeX; 10,604 bytes).
+- [research_report/sections/december_return.tex](../research_report/sections/december_return.tex) (TeX; 4,958 bytes).
+- [research_report/sections/december_strategy.tex](../research_report/sections/december_strategy.tex) (TeX; 32,201 bytes).
 - [research_report/sections/deep_conductors.tex](../research_report/sections/deep_conductors.tex) (TeX; 8,617 bytes).
 - [research_report/sections/density.tex](../research_report/sections/density.tex) (TeX; 14,541 bytes).
 - [research_report/sections/endpoint_band.tex](../research_report/sections/endpoint_band.tex) (TeX; 5,010 bytes).
@@ -2541,7 +2611,7 @@ Entry point: [research_report/sections](../research_report/sections/actual_parit
 - [research_report/sections/height_selection_and_debt.tex](../research_report/sections/height_selection_and_debt.tex) (TeX; 10,205 bytes).
 - [research_report/sections/interior_cell_arithmetic.tex](../research_report/sections/interior_cell_arithmetic.tex) (TeX; 9,760 bytes).
 - [research_report/sections/interrupted_envelopes.tex](../research_report/sections/interrupted_envelopes.tex) (TeX; 40,078 bytes).
-- [research_report/sections/introduction.tex](../research_report/sections/introduction.tex) (TeX; 38,786 bytes).
+- [research_report/sections/introduction.tex](../research_report/sections/introduction.tex) (TeX; 39,455 bytes).
 - [research_report/sections/inverse_density.tex](../research_report/sections/inverse_density.tex) (TeX; 3,826 bytes).
 - [research_report/sections/limits_next_steps.tex](../research_report/sections/limits_next_steps.tex) (TeX; 34,191 bytes).
 - [research_report/sections/orbit_code_separation.tex](../research_report/sections/orbit_code_separation.tex) (TeX; 8,895 bytes).
@@ -2630,11 +2700,11 @@ Entry point: [research_report/sections](../research_report/sections/actual_parit
 - [research_report/sections/structured_word_obstruction.tex](../research_report/sections/structured_word_obstruction.tex) (TeX; 5,178 bytes).
 - [research_report/sections/subsequent_plan.tex](../research_report/sections/subsequent_plan.tex) (TeX; 12,628 bytes).
 - [research_report/sections/sufficient_arithmetic.tex](../research_report/sections/sufficient_arithmetic.tex) (TeX; 5,295 bytes).
-- [research_report/sections/sufficient_ascent.tex](../research_report/sections/sufficient_ascent.tex) (TeX; 5,741 bytes).
+- [research_report/sections/sufficient_ascent.tex](../research_report/sections/sufficient_ascent.tex) (TeX; 5,853 bytes).
 - [research_report/sections/sufficient_expanding.tex](../research_report/sections/sufficient_expanding.tex) (TeX; 5,283 bytes).
 - [research_report/sections/sufficient_global.tex](../research_report/sections/sufficient_global.tex) (TeX; 3,297 bytes).
 - [research_report/sections/sufficient_progress.tex](../research_report/sections/sufficient_progress.tex) (TeX; 1,898 bytes).
-- [research_report/sections/sufficient_residual_progress.tex](../research_report/sections/sufficient_residual_progress.tex) (TeX; 1,659 bytes).
+- [research_report/sections/sufficient_residual_progress.tex](../research_report/sections/sufficient_residual_progress.tex) (TeX; 1,874 bytes).
 - [research_report/sections/tao_uniform_renewal.tex](../research_report/sections/tao_uniform_renewal.tex) (TeX; 23,165 bytes).
 - [research_report/sections/trajectory_bridges.tex](../research_report/sections/trajectory_bridges.tex) (TeX; 24,577 bytes).
 - [research_report/sections/tree_approximation.tex](../research_report/sections/tree_approximation.tex) (TeX; 7,846 bytes).

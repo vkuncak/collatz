@@ -1,30 +1,12 @@
-# Guide checkpoint publication
+# Publication record
 
-Date: **9 December 2026**.
+The 12 December edition follows the merge of [#47](https://github.com/vkuncak/collatz/pull/47) and [#48](https://github.com/vkuncak/collatz/pull/48). The single follow-up branch `docs/december-results-2026-12-12` starts from [main at 552f66ba8f9b](https://github.com/vkuncak/collatz/commit/552f66ba8f9be0a5febe29b5930c9dec6b2fed17). Its tree was verified against the merged research head. No other branch heads were imported.
 
-- Pull request: [#46 — Add comprehensive Collatz research guide and continuation handbook](https://github.com/vkuncak/collatz/pull/46).
-- Active branch: research/guide-2026-12-09.
-- Target: main.
-- Exact main base: 59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2.
-- Initial published guide head: dd257e4d5dd4358f08e81f5c0bb9f9d5a3914ef3.
-- The remote branch head was verified to equal that initial commit before the PR was opened.
-- The base contains merged PR 45 and its complete assessment head c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5.
+| Checkpoint | Scope |
+|---|---|
+| [a8cef786017a](https://github.com/vkuncak/collatz/commit/a8cef786017a193080fd4c3193190e198a4abd06) | Last research commit in #48. Includes the five new checkpoints and all earlier components. |
+| [f917de8e6557](https://github.com/vkuncak/collatz/commit/f917de8e655701999291d28c155441c9e560a6a7) | First report build with ``51–63. |
+| [2fca611c0b42](https://github.com/vkuncak/collatz/commit/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150) | Lean 4.37.0-rc1 project and replay record. The report pins its mathematical sources here. |
+| [bcde9ab01540](https://github.com/vkuncak/collatz/commit/bcde9ab0154024779db0d7970cc2959f23690932) | Report with `64. The guide's component, source, report and bibliography catalogues use this commit. |
 
-The following publication-record commit was metadata on that branch. PR #46 was subsequently merged into `main`.
-No historical branch reference or published commit was rewritten by the original checkpoint.
-
-## Post-merge editorial revision package
-
-This guide-only archive was revised on **9 December 2026** after PR #46 was merged. The revision is editorial and not a new mathematical checkpoint. It tightens notation and variable binding throughout the guide, adds Pandoc explicitly to the build prerequisites, moves narrative commit provenance to Pandoc footnotes where appropriate, and removes unnecessary uses of the flagged adverb. Technically meaningful uses of the adjective “actual” are retained when they distinguish genuine orbit data from formal candidates.
-
-Because this package contains only the `guide/` subtree, the full-repository baseline/catalogue validator was not rerun here. After copying this directory into the repository, run `python guide/build.py` and `python guide/validate.py` from the repository root to regenerate and verify the full baseline-dependent catalogues.
-
-## Bound reading artifacts
-
-- Revised complete Markdown SHA-256: `032abdafda9b35a78f353fd413debff7975bd42a25d1b0cba0136558c883d3c4`.
-- Revised 140-page PDF SHA-256: `ee21f5ca294bcf3318d3272806bb33df80d1a88c5447287f031cb528fd57f6d3`.
-- Original PR #46 Markdown/PDF hashes remain available in Git history.
-- Scope: the new guide and complete catalogues, plus five active navigation updates.
-- Verification: [VERIFICATION.md](VERIFICATION.md), [guide_validation.json](guide_validation.json), [build_summary.json](build_summary.json), and [visual_review.json](visual_review.json).
-
-All inherited mathematical sources, historical receipts and the 484-page report PDF retain their bytes. The guide's universal coverage premises remain open.
+The lead maintains both reading editions, their generated catalogues, the Lean project and shared navigation. [Current branch and publication](../research_directions/BRANCHES.md) identify the active review. The [9 December guide](https://github.com/vkuncak/collatz/tree/552f66ba8f9be0a5febe29b5930c9dec6b2fed17/guide) retains its [original publication record](https://github.com/vkuncak/collatz/blob/552f66ba8f9be0a5febe29b5930c9dec6b2fed17/guide/PUBLICATION.md), [earlier verification scope](https://github.com/vkuncak/collatz/blob/552f66ba8f9be0a5febe29b5930c9dec6b2fed17/guide/VERIFICATION.md) and [rendered-page review](https://github.com/vkuncak/collatz/blob/552f66ba8f9be0a5febe29b5930c9dec6b2fed17/guide/visual_review.json).

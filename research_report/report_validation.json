@@ -1,620 +1,136 @@
 {
-  "schema_version": 29,
-  "status": "passed",
-  "validated_at_utc": "2026-12-08T22:27:23.674212+00:00",
-  "validated_at_client": "2026-12-08T23:27:23.674212+01:00",
-  "client_review_date": "2026-12-08",
-  "branch": "research/sufficient-set-residuals-2026-12-08",
-  "stack": {
-    "parent_pr": 41,
-    "parent_head": "cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f",
-    "base_branch": "main",
-    "exact_branch_base": "cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f",
-    "frozen_research": "5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146",
-    "intended_merge_order": "Follows merged PR #41 from its exact published head; targets main without a rebase or force-push.",
-    "parent_pr_merged": true,
-    "parent_merge_commit": "8042f26e96133594af5ccc49a6105df9de6989e1",
-    "fetched_main": "8042f26e96133594af5ccc49a6105df9de6989e1",
-    "parent_head_ancestry_in_main_verified": true
+  "date": "2026-12-12",
+  "snapshot": "2fca611c0b427e2e8ec12379f6f2d1d21cfeb150",
+  "baseline_main": "552f66ba8f9be0a5febe29b5930c9dec6b2fed17",
+  "pdf_sha256": "aa2570678ae5ae78026433bdba359966cddc073caf4c27bf8a4e1d391456c65c",
+  "pages": 535,
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+  "build": "latexmk via research_report/build.sh with TeX Live",
+  "log_counts": {
+    "Overfull": 0,
+    "Underfull": 0,
+    "LaTeX Warning": 0,
+    "Missing character": 0,
+    "Undefined control sequence": 0,
+    "There were undefined references": 0
   },
-  "prior_report_integration": "cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f",
-  "research_snapshot": "5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146",
-  "revision_scope": "Uniform inverse and descending-return families inside the sufficient-set remainder, scoped necessary certificate lengths, and an explicit remaining class with a finite no-descent prefix; prior proofs preserved.",
-  "previous_edition": {
-    "commit": "cf12e99a0c3d66a4ac6e58bccc695c7a2d9aad0f",
-    "pages": 479,
-    "pdf_sha256": "84304fcbea3f2c132cd8711c4cbf3e28e5712a1c5e2f7a95fe72efe1ddd9ebdd",
-    "archived_records": {
-      "README.md": {
-        "path": "research_report/history/README-2026-12-08-sufficient-set.md",
-        "sha256": "218726644c07a86f8aa02c7f8a333613ae646e56232f80b41aafae1c0992b7e0"
-      },
-      "source_manifest.json": {
-        "path": "research_report/history/source_manifest-2026-12-08-sufficient-set.json",
-        "sha256": "c4677332c242b1d03e8b1436b320fd6a39f40df6a01338331c628277139e5a28"
-      },
-      "report_validation.json": {
-        "path": "research_report/history/report_validation-2026-12-08-sufficient-set.json",
-        "sha256": "40650e3fcf0e09ff46e9b01fb59671cb2caf05238acc3d87cbb0fa357c668d29"
-      }
+  "metadata": "Source counts are integrity and coverage checks. They are not counts of independently verified results.",
+  "compiled_inputs": 171,
+  "uncompiled_sections": [],
+  "statement_environments": 484,
+  "proof_environments": 463,
+  "inherited_statements_byte_identical": 444,
+  "inherited_proofs_byte_identical": 423,
+  "comparison": "Ordered (file, literal TeX) for statements and proofs, via guide/catalogue.py report_catalogue, excluding the 14 new december_ files in the updated tree.",
+  "first_page_by_new_section": {
+    "strategy": {
+      "section": 51,
+      "page": 368
     },
-    "archived_records_byte_identical": true
-  },
-  "build": {
-    "command": [
-      "bash",
-      "research_report/build.sh"
-    ],
-    "exit_code": 0,
-    "compiler": "Tectonic 0.17.0",
-    "pdf": "research_report/collatz_ordinal_report.pdf",
-    "pages": 484,
-    "pdf_bytes": 3453369,
-    "pdf_sha256": "c9904417850ffd57f333c122b1daa0be096f9ddde833e92b034b2af52c46c0ec",
-    "log_warnings": [
-      "Underfull \\hbox (badness 2351) in paragraph at lines 154--159",
-      "Underfull \\hbox (badness 1028) in paragraph at lines 198--204"
-    ],
-    "warning_review": "The only warnings are two inherited underfull paragraphs, directly viewed on pages 45 and 87 and still readable. No overfull box or unresolved reference remains.",
-    "undefined_references": false,
-    "overfull_boxes": false,
-    "compiled_sources_sha256": {
-      "research_report/main.tex": "878455eb5505e2ded6d4c6a2e0282e803bf178f359219bdfb1db85f8bbd95d78",
-      "research_report/sections/introduction.tex": "438d0719a548750acc0e26a4f61967d81cee55e51d40e6307588c033128002f0",
-      "research_report/sections/sufficient_progress.tex": "856585182f0e2c277e0c18a2fa22b099c49555c151a0ee29e5f440383e335f08",
-      "research_report/sections/sufficient_global.tex": "69633fec4c23dd9ef17001e5f1e48ebd1ae341ce239921f67fff6f404e05f824",
-      "research_report/sections/sufficient_arithmetic.tex": "87971358d50dccd6a5a65d76c1dd4850adc5369a75ff192b0c2a7c53ce7dcceb",
-      "research_report/sections/sufficient_expanding.tex": "ca11354db93d60ed916a005285d3ce5592de18ca827dad903b5817c2b979cf06",
-      "research_report/sections/sufficient_ascent.tex": "b8ff3e37a38a5e70670e743e4e7300b3173039fe3b2ff4bd7957f8f18f57401f",
-      "research_report/sections/sufficient_residual_progress.tex": "ad65ca164dd49fd6d7ab8abae75e156c3c5f70807aab5d7268ca6adfc85fb7c3",
-      "research_report/sections/residual_inverse.tex": "df86e229bcb85889749f3bc760de7d7e38bab84127b59a7eea030813e7690c63",
-      "research_report/sections/residual_exits.tex": "500dec289b45bc63af7787b4ceca50d88793e34ff1916766b4ab00f652a4d778",
-      "research_report/sections/growing_switch_exclusion.tex": "4b23a67df0833b97e3ae7fc0d1b92a9170c4592435f593a27d5bee42b0234ac9",
-      "research_report/sections/interrupted_envelopes.tex": "2cb031df5357f72825a778188332522dc4cda92b6187ad2721358c23919a3ab3",
-      "research_report/sections/source_cover_progress.tex": "e6493fa9e64334668207cfe567adc30785b8aaedac2d740e035212197388631f",
-      "research_report/sections/source_cover_dynamics.tex": "23994de18daea1b52088d32ecece0e2c1673e209f6fd9fd7d895152674ca7ce6",
-      "research_report/sections/source_cover_geometry.tex": "cdb155355dd7462644fe0ebf79ca65c4a21d6fc1083a99157306dbef6b8dc577",
-      "research_report/sections/source_cover_prime_escape.tex": "09c4b3c9a41b78e84eb4a096cc77064861a15985a153ac5edfbc3af377aae906",
-      "research_report/sections/source_occupation_progress.tex": "abc55178bb2594d44f8250408233c13656a78255b446db424311bf786d4255e7",
-      "research_report/sections/source_occupation_arithmetic.tex": "8b9a4617022d9ed7f8f80dd8857c27c23a67c62c809c4e52d1f43515c905db43",
-      "research_report/sections/source_occupation_ramps.tex": "b24de41d21dc2101f9dc2829a0352290812aa06a3f269f9e89db6d19d350cf36",
-      "research_report/sections/source_occupation_carry.tex": "f99a607b3caf1287be5b67be377b448822acbbea8ecca62b1726c4168fe9c455",
-      "research_report/sections/source_occupation_rank.tex": "6c59efd57ef7896acebad5b34f036a9d8165052300b74cf7ccbaca03332d6f91",
-      "research_report/sections/source_upper_progress.tex": "89fff6168fab1770ca97fcd3eb2155ba18db7eedaf976a1826926c1cf835d6f0",
-      "research_report/sections/source_upper_dynamics.tex": "be8c58b0f0fadbb197bed215ede1687257324701bdc9ab7d9e205cbecd6ac106",
-      "research_report/sections/source_upper_precision.tex": "fb745f04669289c4ef5ffd5424355895cd9192aa81777e3c89dfcd3e57d14414",
-      "research_report/sections/source_upper_transfer.tex": "e10fd7f8b6d9b66abb8afdf1b52fa6a4f5bb3a2b4c0127eb43b65ca034bb65b4",
-      "research_report/sections/source_upper_arithmetic.tex": "47065f2ace06ec4c826bf7d1392ee902c614f309cbe06188c4b2b1b3c41a5295",
-      "research_report/sections/post_stopping_progress.tex": "44c5764b242e1699bab93e23bae97a0a426a9a03a78bc2541be663648129c942",
-      "research_report/sections/post_stopping_arithmetic.tex": "9c04e1a9e658036ed9789ba5e6905cb51525aec9ad956932f7a48b6517132f92",
-      "research_report/sections/post_stopping_renewal.tex": "95754eeb8d3085023cf7edd0e87329d4ab2e04924c5e70afa3155a541dafb29e",
-      "research_report/sections/post_stopping_precision.tex": "3e2d56795e99c955e168c326ea074aa4f5f63e10846169007246aab920b88d94",
-      "research_report/sections/changing_slack_progress.tex": "a4e3e7e0afb77060cada6027a09ecd3f32fbea259b7fa563c6daecbba707e0fd",
-      "research_report/sections/renewal_depth_budget.tex": "dc43febe6e4f6bedb44675874e672ee3089876d0ea31061178a99b5ceffe75e4",
-      "research_report/sections/changing_slack_renewal.tex": "44b47abea2a1bc8f2e94206ecef5b771a0b696a1106cb931d1f822343f1add1e",
-      "research_report/sections/changing_slack_arithmetic.tex": "9d94b57ec87562a7fe26fa231de17698a8ee7511a8db2682d6af12ee1e54ab48",
-      "research_report/sections/proof_completion_contract.tex": "e0179dfdd927a062dc6931d58eee1bdb72315c17071bbe4f6c7475a0645ebf1e",
-      "research_report/sections/bounded_entry_progress.tex": "c88b963a490e9a51b3c2a4c881003aceadd14df65443b94ccb9d25b728eee833",
-      "research_report/sections/bounded_entry_arithmetic.tex": "e2a38561f95ef25eb891220b194ecf8d5104a8fd9c58ff06c3fc24a27ad800bd",
-      "research_report/sections/bounded_entry_dynamics.tex": "97ee78b342a6f302060c0949c410380bb7dc426d39cc73ba5728639ccf7dbd47",
-      "research_report/sections/bounded_entry_formal.tex": "ffef1b823564fbeb12165db2c6586a215ecd3be3be9f2b978cbd801a89414d34",
-      "research_report/sections/source_bit_progress.tex": "716cd7cd41e6b9ea696afffe7778a5e1696f79bf3004dd7ff2237aad90ed7210",
-      "research_report/sections/first_block_credit.tex": "b3572326afae74c6280279d9771ff498b2fd5a168f03755ead2629f4c9236cc4",
-      "research_report/sections/source_curvature.tex": "7aec19c8ef03971ede2ba600ff8fd3419f6b66d13778195d2ef3d492271ce264",
-      "research_report/sections/source_ramp_exclusion.tex": "9e582a10245245e2a8d26e64a3049eaa354fbcbbd396eded5a90d92aea14f164",
-      "research_report/sections/cutoff_progress.tex": "87fe45b71416d0d107ca66c0a5da1d4aaa844cd281e1c88d9e878f71c94d5de8",
-      "research_report/sections/cutoff_envelope.tex": "131f47e2c71ad22f862e653d436a6fcf1de165d6827b2f7aa95b9211348caff5",
-      "research_report/sections/cutoff_source_task.tex": "f9239af4c6bb801ab4c179448af87360314ee4aaf5c5a470a2cbaac94e03437d",
-      "research_report/sections/cofactor_progress.tex": "3448a354b0ed3815ff147d9994015509babaa98aefcf1474aebbaa9e80b586ff",
-      "research_report/sections/cofactor_potential.tex": "92cf9f4eea10caab8ea8e2bb147c78c125bc736465e64c58c9f0daafbdfde8cc",
-      "research_report/sections/cofactor_elimination.tex": "3371dcc51359d89da3893b3129ab434891be2d80d8d384c04744090d965a488f",
-      "research_report/sections/cofactor_odd_gcd.tex": "26a531eae0e9ec1c341f67a744cfe712552686fb627224cc5ee58485f50683cb",
-      "research_report/sections/cofactor_certificate.tex": "1643e9f31f79bedd79663d805b3c7b02371feabb9be8269da39cfb362f78e56b",
-      "research_report/sections/precision_progress.tex": "0453881ec1d9edecfad270b83b62fbd2cb8a279ef6578334280d6fe76e85f713",
-      "research_report/sections/precision_lattice.tex": "58be6608274fe706874696d7f9205b796b4fba70536a0d03cf746303f0eb6d99",
-      "research_report/sections/precision_geometry.tex": "4f4b6f5a3ee17c805c045aab45f1db9a04ce2a652e8f1bb04918d9f130a86cb7",
-      "research_report/sections/precision_selection.tex": "6d2eb36e0f58da3f966a7212b656961b77900e594a237c4de2cab0dc7eb278dd",
-      "research_report/sections/endpoint_progress.tex": "cc87fbe3a4638179cc3d5a5a6bd0e6fbb1e43a2fb133348a7f81d667b02b1d5f",
-      "research_report/sections/endpoint_exposure.tex": "5645be64e145be561c1fcaeb551f3d5bb139727f1e9a18bf603ce0bf4542f4a9",
-      "research_report/sections/endpoint_height.tex": "90af14df6c804eea80bb7c5bf3ac746333ee79bc76069c33ab3b57b8d7342467",
-      "research_report/sections/endpoint_band.tex": "f6ca48c6443d7eed00ce5aff60c5aa5a9b643757a13cec40c4f83264e2f6e120",
-      "research_report/sections/endpoint_selection.tex": "1731e3eb84cfa7177af93ea86fb8383fdef71856bbe613b0a23075d28618c810",
-      "research_report/sections/background_dyadic.tex": "c3e511af04033e7b14df98dd403d806f5872c643f2bf017c8dbf627f1721d121",
-      "research_report/sections/guarded_descent.tex": "c64fb78d2cff6b816cf7188198c61b6880e5d83e9cdb02d29ff0e498d7a0d069",
-      "research_report/sections/background_termination.tex": "f88dc19796b1136564d5069c8d4ca70a1a74ba1f09ea357867c4247cbe4993a2",
-      "research_report/sections/rational_coverage.tex": "e072371f415507ebfd4aaf22c35c5d116a996b7d574b955ce0c63301f5328aa0",
-      "research_report/sections/tree_approximation.tex": "a8c183b702cdbf010e01dcc6492a9f3f2923684df315e0836e5ccf720124ada0",
-      "research_report/sections/selectors.tex": "152bdbd011a41b7ea0e48ffbc276c79628f252c31823ba1e8dd7858844be4240",
-      "research_report/sections/actual_phases.tex": "2f847c7e7baa845a8681604a71ca8b8889ca367bf7cb2507e53bcb9e7bca2dcc",
-      "research_report/sections/structured_families.tex": "f0dbb38e332d28b8bcd9ee40d00e31075dcc8a32c3d294ad1e2bd23d31710e9e",
-      "research_report/sections/smaller_obligations.tex": "cd3840a6f4bcb620e30ca4426e960568b40768238a711808c431b6a47cf1fe73",
-      "research_report/sections/background_approximation.tex": "e9b36e26a0d71d5ec7c9ecbbd1613a529846a53daab99465a546dd9d8c4ef5d8",
-      "research_report/sections/background_reconstruction.tex": "430554b8d847799a2c188147b029039df0565196e02b860cd3c6cc174fd0cfec",
-      "research_report/sections/arithmetic_reductions.tex": "fb1aa866237fda50d30846b7eb734d5f65d4c93095ba9900296793058b07aef7",
-      "research_report/sections/arithmetic_approximation.tex": "dc7b2252023531bb8faca756497349a8538a86c5162477fabb1081f515aa0ede",
-      "research_report/sections/background_density.tex": "3cf568967458086f09cf60ffcf7b031ba23711030ddfb3a70622eab5b0fd5f2f",
-      "research_report/sections/rational_constraints.tex": "96cd17fc3b78af71dfaec1b36460fe8865eed3eb0b97578f15ef38f8a1f38be3",
-      "research_report/sections/actual_parity.tex": "32d2db12eac2cddb420502c49f671baf9c82c6e6f709ef349ef6738815a7c6b2",
-      "research_report/sections/parity_gap.tex": "416d792d8142efff65924ae1a671498dbdde1bed27004e06bf449f6a888cc9fa",
-      "research_report/sections/background_words.tex": "35f41029a8e527fc8a688bac8b741faa667d1972ea8c3f6a02893ba45b4874b6",
-      "research_report/sections/structured_word_obstruction.tex": "28d97f2d8638e7a965ff500a7037c31eaeaffbec2d7a36697c2cf1ec543fa752",
-      "research_report/sections/rational_tails.tex": "ea8a0f109aa5587bf180a05582121089800cc49bf752b2b025975253fc7de2e2",
-      "research_report/sections/rstation_review.tex": "68625eee94673f9ab3820eed52d2635e3f064fe56a995b443fb311ec60626d27",
-      "research_report/sections/paper173_descent.tex": "fcae192f714b7f7013822178b9149fc91c1fb6dbe7fd19b753b6009d13d1b14e",
-      "research_report/sections/paper173_application.tex": "9572340e776ea9fb413de5111d8b7dbd513a4a0affd649cc4a6bff1a3a4267c9",
-      "research_report/sections/paper173_effective_runs.tex": "7c3b658b7a76afa7ec2503b59e080ca4165572683b6271957ad17bbace6d5b7d",
-      "research_report/sections/paper173_interface.tex": "6948c6d20aec5df552d5f913d23eee39b277fd080ba9a0e8436cf359c6084201",
-      "research_report/sections/first_passage_offsets.tex": "3a03eeace0718e8cc2cf3cfe6c4c34265e50499ff8b191867b3b1a02bd52664f",
-      "research_report/sections/conductor_corollary.tex": "77fbee2c290397352ffc570e8d3311b18299895d547f3a8fe7ec706509c25550",
-      "research_report/sections/paired_bridges.tex": "859cb1a695bac5001ba57a991048679ed77ff0b787aab22e7828151403360d50",
-      "research_report/sections/conditional_obstructions.tex": "24eb9b02f7c6e47da86b398e489524bbeaf111be56d62b6ae93afb9a7f5ddc62",
-      "research_report/sections/source_cylinders.tex": "f113de0f6c4deee916fc32376eb45aee244fc80b4c5364d8aeb9a237396f489c",
-      "research_report/sections/source_cylinders_core.tex": "38e33391f46c4dde2544932aa663b12443e8751a8ad828c71991cb03e9ba7a91",
-      "research_report/sections/source_logarithmic_precision.tex": "eb270a4e1741a2ba932111ca426afff4249afebd24a995bf4d6a76f5a89c9c0d",
-      "research_report/sections/source_equidistribution.tex": "5ebcdd011c46e89370bb2de3fa33564800c16439317a08d63b7e0b48d4bd0d72",
-      "research_report/sections/exact_source_descent.tex": "39d1e04a3f9f7c5deb37a891b44fbe6bc1fdced879a6f17fdcf54a3ad48b4abe",
-      "research_report/sections/source_height_gap.tex": "825cb9f04370b22ded551ac2b3dd85739f7665708ef425e3386cb9342973d20a",
-      "research_report/sections/height_selection_and_debt.tex": "d1f13482206e6f9209b4326fdb9b0f56492d5e897c929d6e4d03bafbf665bfa5",
-      "research_report/sections/residual_carry_pruning.tex": "5b77400104e10419edef7fe5eb58500d3ea5ce8422844e1564a4a4b2e3cbc5c0",
-      "research_report/sections/carry_lifting.tex": "de6c6b75085aa3beccdcfab62f47397f7c7a34b1c1dd0595e8d7997cda816a9c",
-      "research_report/sections/residual_bridge_problem.tex": "b03e2432ce8f9589e934e951306a66540cd438061f5e69e33d11dda868d9f015",
-      "research_report/sections/separated_block_certificates.tex": "602f84b985643c52a7d9d9d7c4db587ec5012f6e6c027ca3142c2366763ba68e",
-      "research_report/sections/orbit_codes.tex": "b5d45b8a49377aaaead0bf41e8418be94084569b6db55a0f904680956717e0a5",
-      "research_report/sections/affine_completions_background.tex": "f62202f0249ee62ca2aca8cdca9dd490287d5332b27b718dc8bf03692c3a7911",
-      "research_report/sections/orbit_code_separation.tex": "de5e963b1d172173a89ecf19d2080b51ddd9167a3c4739c433701af4d68448a2",
-      "research_report/sections/forward_two_completions.tex": "b792d432e4264e2575c3af426f795e5504639c6bdc560d9f57362a7bc6c0739f",
-      "research_report/sections/paper19_scope.tex": "2791bec057cf2203c32b2aa4d998a6a4319531250fdec96dc12e194a5b418384",
-      "research_report/sections/chronological_series.tex": "d4666a00b1a9fcdf2eb452ac2ae6986ae1bd7259cba35272c8615276b4995b0f",
-      "research_report/sections/chronological_approximants.tex": "5f07f1ab3216a64d7674e5140954a1af63b832874fa10d6674a6d6faa902bbec",
-      "research_report/sections/shifted_state_units.tex": "45867c03f6dc28e1d345753465f91bc488bbc9ae2fccf9aa590d178bfa81669b",
-      "research_report/sections/positive_center_units.tex": "9f50d7a424e1e0b7354fa9d7f50e222be827e7e04776413c8977e1699cbd7448",
-      "research_report/sections/trajectory_bridges.tex": "0e0f64f780e2e68b3e4cd6f2c05b081fc29767a1e6b7075aff8c30b42971af24",
-      "research_report/sections/finite_phase_units.tex": "186b11e8382ab3c63945afe673b3cbfb0acf9ee0e96b4c8f8c1b811c67bd933c",
-      "research_report/sections/approximation_height_round.tex": "e6c2958b07fcbd5d57c5cb74569d4a186c34028075e168bbffc7199345f62eb6",
-      "research_report/sections/interior_cell_arithmetic.tex": "cd91cccbbc7b0c4672ec5acc6abfb9c26f77f5639ef2630ebc1e54d3a473799f",
-      "research_report/sections/classical_connections.tex": "c84c4105b58c9d0ecdde9db13237ab0e907ff890bf76f00561d03c68857bd950",
-      "research_report/sections/complex_extensions.tex": "af473b19425b8a16c551654c0771adcd07f18a8eb2289cd7363a04f8e792f68b",
-      "research_report/sections/limits_next_steps.tex": "6d33fe2e5882bc466d6503b5a3ee798a43dcc4d971f3af4c4f6793207b343385",
-      "research_report/sections/paper173_compression_target.tex": "fc31e45c4462d674e1b91fbe1187c530e0c2084adc6e2677f72aaed00329dc56",
-      "research_report/sections/subsequent_plan.tex": "fbd73aeac2ae49ddceb4d9003a4b3fc57a6e38aa302559b0f69533a85158a13f",
-      "research_report/sections/source_selection_next.tex": "ad48e436f874f342f3bde3eea364c502c408857de7e3497ea21b31c39b70bcdd",
-      "research_report/sections/critical_reassessment.tex": "e32d7f18287f70dab33ab8f1ce8b87c4ea0525ac2effb631af82ab351f7250c0",
-      "research_report/sections/families_parsers.tex": "14686d15f6e0e67c2f8e4dc8e6d2d3810c5f63f4b3f495a99199086ef536b5e5",
-      "research_report/sections/density.tex": "57752a35cb8b5a1d9b7c02785114ee57088e43f8bbd7271107735b99646efeef",
-      "research_report/sections/inverse_density.tex": "af89dc025217f09d5fe79e06cbd7402fd4813c654a1aa7c346cc14ccd5ee9607",
-      "research_report/sections/call_ranks.tex": "4d5c4e783ee261406a6742bc215695437991b9b8d806a7001a9a384fbcc6e03b",
-      "research_report/sections/ordinal_calibration.tex": "97fe4102d69d50a2ca020338a442f4f89f174c6c0983ccbd1a762c03a18ec85a",
-      "research_report/sections/rewriting_barriers.tex": "6860cbefaf1f9b51c6d9c683443d4fb5f804bf502d38a2904f2d89736999d4db",
-      "research_report/sections/rational_rank_obstruction.tex": "c02ecfbc90fd892e9fc8743b9634fe2d3806d01c6a992f1737cd19cd99d201f0",
-      "research_report/sections/search_evidence.tex": "4ec13979b785a050ffaa0f0b032f5c93e36ecd9fac95a7ff80840065aa1bd747",
-      "research_report/sections/evidence.tex": "a3b666c8b4b326e3c91a1f5033a11c4df1b4f9ad5205d9150dadb67673dcd3dc",
-      "research_report/sections/arithmetic_supplement.tex": "ed27fdd66cda40194bec18c606347c37748a3ce108371b10a3aee32bcf7e566b",
-      "research_report/sections/approximation_audit.tex": "8582ff468f412428fc5ba49d1074af12d438e6a7835ead320c7654a4c448a602",
-      "research_report/sections/paper173_sparse_runs.tex": "c31a152b690a118262e18f7d18ae71e32b3e10cd200ea2d6f88d073b01930727",
-      "research_report/sections/paper173_proof.tex": "ec2c6a5ff6f55413e8ba583503db53822f2e19318226fc51e9df626d80f960a6",
-      "research_report/sections/paper173_geometry.tex": "0075bb36886138657c7eb60abc912f5da47d6ffa756583dcd3ef75e10dc6c194",
-      "research_report/sections/paper173_algebra.tex": "2bc55d76d529b7dd9497767f8d59a5e83a91fce9722c1236f02075443492a56d",
-      "research_report/sections/paper173_subspace.tex": "b51efbb2287b4aa90aac6806411d40ac840dcd41ba266ed808953b9fcca94928",
-      "research_report/sections/tao_uniform_renewal.tex": "0e5edbb89bb524800771ec5d6c648cae4fb8440195c995f176ef33e385447020",
-      "research_report/sections/source_arithmetic_appendix.tex": "f67919d6be048a18736b6df12ac0ba3598e347826ddac13c8156a859518c3d37",
-      "research_report/sections/real_offsets_moments.tex": "3f1883744b6cdff3b587b1eaf79edba3f929796c2a463a250f0ce5cb24f5e1c9",
-      "research_report/sections/real_offsets_profile.tex": "d4e05fc70374534961158abfe844538d9189159b3a3273b87b3f6c48591dbf06",
-      "research_report/sections/source_equidistribution_proof.tex": "30a79ba2de7b968f4a8faca4f27fa43bbbcb228985bcf8dce6f2535bce7a7769",
-      "research_report/sections/source_interval_windows.tex": "3c82682c7dab80864152cb63948017aa23229f483028b18d8a7b99bb0b6912f3",
-      "research_report/sections/source_gap_appendix.tex": "88f0e8ae712e5ad3dd368a527f917b920c1b551c302ba6e129e520eade60f642",
-      "research_report/sections/real_exact_mean.tex": "cdf8a554338ad630b586f302153cfe5b56d993fcbbba002f15a4c35319971b62",
-      "research_report/sections/real_lower_tails.tex": "9d4486399a8bc76e1103a85cc09ae48137b9659aba15d39eb15246aef0b444c8",
-      "research_report/sections/real_support_carries.tex": "3cbcb52b13b4f43acde92b7b43d41098c1b1bd5a8bbd1fcdd91c9bab799ff727",
-      "research_report/sections/deep_conductors.tex": "a2627a4099f792a3cdce486e254ea602d201d4b9b717585d2c00f55d8ffc2eba",
-      "research_report/sections/orbit_sparsity_appendix.tex": "6663db85206f85d6f712024d1ea8aa3d4f4d8f67aafc754b0ee42058576e8fe4",
-      "research_report/sections/orbit_sparsity_proof.tex": "36a67c5bdd1c78cd8907b59442ae37504d52152fb30e7d3c973d93f93373ce0a",
-      "research_report/sections/carry_precision_appendix.tex": "8c1e1cb417649ec14682b55f5088ffc0fc02076cfe4895b21c322ecd482b332a",
-      "research_report/sections/carry_lifting_appendix.tex": "f2a7537a5bc2ad22f3ad05d73d0ed13f6fc5d493452023044d86d7d5ee0315e3",
-      "research_report/sections/pade_specialization_appendix.tex": "34630c5d28ddfe7afe70a08fca1e7344c055c947fbad3e977d514c6e5d41de33",
-      "research_report/sections/pade_specialization.tex": "3382ed1addd2f8c7cb585242a9c98f1df623cd6c3265aa5c6fd176f15314aa52",
-      "research_report/sections/residual_extrema_appendix.tex": "f2166690bfe5e9a40c4867e11c058d1d9e3859230b30a25d9805e7c57f9a3d7f",
-      "research_report/sections/residual_parameter_appendix.tex": "de387978e4f57a70e57d7f565253efd96213a41caf20d5b4f5ba06874d56a9d0",
-      "research_report/sections/residual_slack_appendix.tex": "b5a6d4822c71ade29c9363e8080ca269cf05ee74bb78142a9ec568d8e9e67ce6",
-      "research_report/sections/separated_block_moduli.tex": "8a4792dc272079fb3eca556fe554a186d23155dea5d4c13e4d491e23ed6d45c5",
-      "research_report/references.bib": "f6a1767ff00cb4d116657f5aa4f9e5c1c28b5af9a1299601614bbe31a962fd76"
+    "least": {
+      "section": 52,
+      "page": 379
     },
-    "logs": {
-      "main.log": "906113187aa3a560beb7c51ed70892d7ed125f7c7219ca89a9958a2317de473e",
-      "main.blg": "f7f776f61e365e48ef4e36e855330a84656940380f2bed652c3c9060f7936d1a",
-      "main.aux": "2fd0492307482f4214146555e78b2b2857c9ff75c3988a83824cf65dfe1cfb5e"
+    "early": {
+      "section": 53,
+      "page": 382
     },
-    "section_and_theorem_locations": {
-      "intro:residual": {
-        "number": "1.2",
-        "page": 11
-      },
-      "sufficientresidual:section": {
-        "number": "3",
-        "page": 29
-      },
-      "sresidual:inverse": {
-        "number": "3.1",
-        "page": 29
-      },
-      "sresidual:depth": {
-        "number": "3.1",
-        "page": 29
-      },
-      "sresidual:family": {
-        "number": "3.2",
-        "page": 29
-      },
-      "sresidual:intersection": {
-        "number": "3.3",
-        "page": 30
-      },
-      "sufficientresidualdynamics:section": {
-        "number": "3.2",
-        "page": 30
-      },
-      "sufficientresidualdynamics:refinements": {
-        "number": "3.4",
-        "page": 31
-      },
-      "sufficientresidualdynamics:length": {
-        "number": "3.5",
-        "page": 31
-      },
-      "sufficientresidual:remaining": {
-        "number": "3.3",
-        "page": 32
-      },
-      "residualreconcile:section": {
-        "number": "40",
-        "page": 290
-      },
-      "residualexact:extrema": {
-        "number": "40.2",
-        "page": 291
-      },
-      "residualexact:fullfilter": {
-        "number": "40.2",
-        "page": 291
-      },
-      "residualexact:censoredextrema": {
-        "number": "40.1",
-        "page": 291
-      },
-      "residualexact:feasible": {
-        "number": "40.3",
-        "page": 291
-      },
-      "residualexact:hull": {
-        "number": "40.4",
-        "page": 291
-      },
-      "residualexact:thirteen": {
-        "number": "40.2",
-        "page": 292
-      },
-      "residualexact:fourteen": {
-        "number": "40.3",
-        "page": 292
-      },
-      "residualreconcile:spectrum": {
-        "number": "40.5",
-        "page": 292
-      },
-      "residualreconcile:alternatives": {
-        "number": "40.6",
-        "page": 295
-      },
-      "reassess:residual": {
-        "number": "50",
-        "page": 353
-      },
-      "residual:next-stages": {
-        "number": "A.6",
-        "page": 372
-      },
-      "residual:reset-input": {
-        "number": "A.15",
-        "page": 372
-      },
-      "residual:second-connector": {
-        "number": "A.16",
-        "page": 372
-      },
-      "residual:paper-multi-connector": {
-        "number": "A.6",
-        "page": 373
-      },
-      "residual:weighted-budget": {
-        "number": "A.17",
-        "page": 373
-      },
-      "evid:residual-edition": {
-        "number": "G.2",
-        "page": 397
-      },
-      "residualexact:appendix": {
-        "number": "R",
-        "page": 467
-      },
-      "residualexact:rotationappendix": {
-        "number": "R.1",
-        "page": 467
-      },
-      "residualexact:rotationlower": {
-        "number": "R.1",
-        "page": 467
-      }
+    "late": {
+      "section": 54,
+      "page": 384
     },
-    "frozen_fragment_transcriptions": {
-      "research_report/sections/residual_inverse.tex": {
-        "frozen_source": "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/report_fragment.tex",
-        "frozen_source_sha256": "b74ab78483a1a3daf31a0b33b254f98f93cfd6118d1d9d46cfba0f372e110c45",
-        "report_sha256": "df86e229bcb85889749f3bc760de7d7e38bab84127b59a7eea030813e7690c63",
-        "byte_identical": false,
-        "presentation_and_citation_adjustments": [
-          {
-            "old": "Set $P=\\mathtt{OEOOOEEEOEOEOOEEEOE}$.  For integers $r\\ge9$,",
-            "new": "Set\n\\[\n P=\\mathtt{OEOOOEEEOEOEOOEEEOE}.\n\\]\nFor integers $r\\ge9$,",
-            "reason": "Display the unchanged fixed inverse word to remove an overfull line."
-          }
-        ]
-      },
-      "research_report/sections/residual_exits.tex": {
-        "frozen_source": "research_directions/sufficient-set-residuals-2026-12-08/dynamics/report_fragment.tex",
-        "frozen_source_sha256": "500dec289b45bc63af7787b4ceca50d88793e34ff1916766b4ab00f652a4d778",
-        "report_sha256": "500dec289b45bc63af7787b4ceca50d88793e34ff1916766b4ab00f652a4d778",
-        "byte_identical": true,
-        "presentation_and_citation_adjustments": []
-      },
-      "research_report/sections/sufficient_residual_progress.tex": {
-        "frozen_source": "research_directions/sufficient-set-residuals-2026-12-08/progress_fragment.tex",
-        "frozen_source_sha256": "ad65ca164dd49fd6d7ab8abae75e156c3c5f70807aab5d7268ca6adfc85fb7c3",
-        "report_sha256": "ad65ca164dd49fd6d7ab8abae75e156c3c5f70807aab5d7268ca6adfc85fb7c3",
-        "byte_identical": true,
-        "presentation_and_citation_adjustments": []
-      }
+    "density": {
+      "section": 55,
+      "page": 386
+    },
+    "delay": {
+      "section": 56,
+      "page": 389
+    },
+    "align": {
+      "section": 57,
+      "page": 393
+    },
+    "coalescence": {
+      "section": 58,
+      "page": 396
+    },
+    "applications": {
+      "section": 59,
+      "page": 400
+    },
+    "bridge": {
+      "section": 60,
+      "page": 402
+    },
+    "descent": {
+      "section": 61,
+      "page": 405
+    },
+    "individual": {
+      "section": 62,
+      "page": 409
+    },
+    "allgaps": {
+      "section": 63,
+      "page": 412
+    },
+    "return": {
+      "section": 64,
+      "page": 415
     }
   },
-  "references": {
-    "compiled_tex_files": 157,
-    "labels": 1479,
-    "references": 1325,
-    "duplicate_labels": [],
-    "unresolved_references": [],
-    "bibliography_entries": 66,
-    "cited_bibliography_entries": 66,
-    "active_markdown_local_links": {
-      "AGENTS.md": 2,
-      "README.md": 28,
-      "CONTINUATION.md": 32,
-      "research_directions/BRANCHES.md": 4,
-      "research_report/README.md": 16,
-      "research_report/REVIEW.md": 0,
-      "research_report/dependency_review.md": 0,
-      "research_directions/sufficient-set-residuals-2026-12-08/REVIEW.md": 4,
-      "research_directions/sufficient-set-residuals-2026-12-08/NEXT_SOURCE_STEP.md": 0,
-      "research_directions/sufficient-set-residuals-2026-12-08/PROVENANCE.md": 0,
-      "research_directions/sufficient-set-residuals-2026-12-08/README.md": 6,
-      "research_directions/sufficient-set-residuals-2026-12-08/FOLLOWUP_NOTE.md": 0,
-      "research_directions/sufficient-set-residuals-2026-12-08/dynamics/POST_EXIT_RETURN_CYLINDERS.md": 0,
-      "research_directions/sufficient-set-residuals-2026-12-08/arithmetic/RESIDUAL_INVERSE_FAMILY.md": 0,
-      "research_directions/sufficient-set-residuals-2026-12-08/review/global_review.md": 0,
-      "research_directions/sufficient-set-residuals-2026-12-08/review/ARITHMETIC_REVIEW.md": 0,
-      "research_directions/sufficient-set-residuals-2026-12-08/review/DYNAMICS_REVIEW.md": 0
-    },
-    "compiled_source_url_count": 411,
-    "every_source_url_found_in_pdf": true
-  },
-  "source_integrity": {
-    "command": [
-      "python",
-      "research_report/check_sources.py"
-    ],
-    "stdout": "Research snapshot: 5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146\nVerified 1107 source hashes, including 411 cited paths.\nVerified 150 preserved archive files; resolved 5 frozen source paths through the exact relocation ledger.\nVerified 188 recorded formal artifact hashes in 11 receipts.\nRecorded audited Lean declarations: 464.\nIntegrity check only; no new Python research-test or Lean replay claim.\n",
-    "source_hashes_verified": 1107,
-    "earlier_listed_source_hashes_preserved": 1079,
-    "new_source_hashes": 28,
-    "cited_source_paths": 411,
-    "each_compared_with_committed_snapshot": true,
-    "formal_artifact_hashes": 188,
-    "formal_receipts": 11,
-    "recorded_lean_declarations": 464,
-    "new_lean_replay": false,
-    "manifest_sha256": "2b2b6ca3e9046cd0a8a7d37794edee15ca99d4bfec101bf41ca6fe9176437611"
-  },
-  "proof_preservation": {
-    "earlier_labels_preserved": 1467,
-    "earlier_statement_blocks_unchanged": 439,
-    "earlier_proof_environments_unchanged": 418,
-    "environment_counts": {
-      "definition": 12,
-      "theorem": 149,
-      "proof": 418,
-      "lemma": 79,
-      "proposition": 126,
-      "corollary": 67,
-      "example": 6
-    },
-    "changed_blocks": [],
-    "method": "Exact per-file multiset comparison of prior statement/proof environments and inclusion of every prior label."
-  },
-  "new_research_verification": {
-    "research_directions/sufficient-set-residuals-2026-12-08": {
-      "validation_sha256": "31b0cbdec9b37a441e2c4ccd34f727900b9ee7460606837f66dfceb04f3f6e2d",
-      "finite_assertions": {
-        "arithmetic": 1266,
-        "dynamics": 18188
-      },
-      "total_finite_assertions": 19454,
-      "separate_independent_review_controls": 814,
-      "scope": {
-        "uniform_ordinary_proofs_separate_from_finite_controls": true,
-        "direct_ancestor_odd_depth_obstruction_proved": true,
-        "finite_direct_word_list_global_coverage_ruled_out": true,
-        "arbitrary_two_arm_mergers_ruled_out": false,
-        "unbounded_residual_inverse_family_proved": true,
-        "all_exit_words_have_descending_refinements": true,
-        "whole_exit_class_coverage_proved": false,
-        "remaining_arm_length_lower_bound_scope_retained": true,
-        "common_remaining_class_and_finite_no_descent_prefix_proved": true,
-        "no_descent_prefix_claimed_nonconvergent": false,
-        "late_recursive_candidate_in_bound_theorem_set": false,
-        "late_recursive_candidate_used_in_current_proofs": false,
-        "universal_smaller_S_merger_coverage_proved": false,
-        "collatz_conjecture_proved": false,
-        "fresh_external_primary_source_inspection_claimed": false,
-        "historical_research_suites_replayed": false,
-        "lean_replayed": false,
-        "external_peer_review_claimed": false,
-        "duplicate_reruns_counted_again": false,
-        "new_pdf_compiled_by_this_mathematical_component": false
-      }
-    }
-  },
-  "fresh_primary_controls_total": 19454,
-  "separate_independent_review_controls_total": 814,
-  "historical_integrity": {
-    "command": [
-      "python",
-      "tools/check_historical.py",
-      "--output",
-      "research_report/build/residual-archive-integrity.json"
-    ],
-    "receipt_sha256": "f8d444b4b2ba86e6684e0b7865fdbf02149101f2a283180d273ef3caee02c138",
-    "byte_identical_to_existing_integrity_record": true,
-    "archived_files": 150,
-    "archived_bytes": 1058211,
-    "historical_research_suites_replayed": false,
-    "lean_rebuilt": false,
-    "branch_plan_import_manifest": "historical/branch-plans-2026-12-08/IMPORT_MANIFEST.json",
-    "branch_plan_import_sha256": "ef491070c8026ecce491b71edcdfde95f14c83fb3279db552835e14a3a4462ae",
-    "branch_only_plan_files_preserved": 4,
-    "each_import_compared_with_source_commit": true
-  },
-  "proof_review": {
-    "kind": "Internal assistant mathematical, dependency, transcription and visual reviews; not external peer review or formal verification.",
-    "report_review": "research_report/REVIEW.md",
-    "dependency_review": "research_report/dependency_review.md",
-    "fresh_primary_Monks_scope_audit": false,
-    "inherited_primary_Monks_scope_audit_preserved": true,
-    "fresh_primary_Inselmann_stated_transfer_audit": false,
-    "inherited_primary_Inselmann_transfer_audit_preserved": true,
-    "whole_Inselmann_preprint_audited": false,
-    "new_deep_external_input": false,
-    "fresh_primary_Yu_intro_check": false,
-    "inherited_primary_Yu_intro_check_preserved": true
-  },
+  "linked_distinct_source_files_at_snapshot": 462,
+  "missing_linked_source_files": [],
+  "links_check": "Extract PDF annotations with PyMuPDF. Resolve the pinned repository blob paths in the Git tree. External sites not retested.",
+  "text_blocks_outside_page": 0,
+  "source_hashes": 1185,
+  "source_macro_paths": 439,
+  "research_replay": [
+    "check_centers.py",
+    "check_anchors.cpp",
+    "check_density.py",
+    "check_gaps.py",
+    "check_product.py",
+    "check_pairs.py",
+    "check_mersenne.py",
+    "check_delays.py"
+  ],
+  "scope": "Finite controls, source integrity and typesetting. The asymptotic proofs require mathematical review. Six Lean modules replayed in lean/, 15 axiom audits and 13 executable guards. No external convergence verification or formal replay of earlier research components.",
   "visual_review": {
-    "all_pages_rendered": false,
-    "renderer": "PyMuPDF, direct final-PDF page renders, 1400 pixels high.",
-    "pdf_sha256": "c9904417850ffd57f333c122b1daa0be096f9ddde833e92b034b2af52c46c0ec",
-    "pages_actually_viewed": [
+    "initial_part_VIII_sample": [
       1,
-      2,
-      3,
-      4,
-      11,
-      12,
-      28,
-      29,
-      30,
-      31,
-      32,
-      33,
-      45,
-      87,
-      353,
-      354,
-      397,
-      398,
-      484
+      368,
+      373,
+      379,
+      382,
+      384,
+      386,
+      389,
+      393,
+      396,
+      400,
+      402,
+      404,
+      405,
+      409,
+      412,
+      414
     ],
-    "page_count_actually_viewed": 19,
-    "all_new_chapter_pages_viewed": true,
-    "records": [
-      {
-        "reviewer": "lead/integration",
-        "pages": [
-          1,
-          2,
-          3,
-          4,
-          11,
-          12
-        ],
-        "pdf_sha256": "c9904417850ffd57f333c122b1daa0be096f9ddde833e92b034b2af52c46c0ec",
-        "method": "Direct view_image inspection of the final rendered PNGs.",
-        "findings": "Title, contents and new residual summary are readable. Exact source-set induction, finite-prefix limits, remaining-arm scope and preserved endpoint premises are explicit; no clipping or overlap.",
-        "remaining_defects": []
-      },
-      {
-        "reviewer": "arithmetic reviewer",
-        "pages": [
-          28,
-          29,
-          30
-        ],
-        "pdf_sha256": "c9904417850ffd57f333c122b1daa0be096f9ddde833e92b034b2af52c46c0ec",
-        "method": "Direct view_image inspection of the final rendered PNGs.",
-        "findings": "Direct-ancestor scope, r>=9 family, exact valuation/unit condition, negative offset, r=8 control and CRT intersections are correct and readable. Displayed fixed word fits.",
-        "remaining_defects": []
-      },
-      {
-        "reviewer": "dynamics reviewer",
-        "pages": [
-          31,
-          32,
-          33,
-          45,
-          87
-        ],
-        "pdf_sha256": "c9904417850ffd57f333c122b1daa0be096f9ddde833e92b034b2af52c46c0ec",
-        "method": "Direct view_image inspection of the final rendered PNGs.",
-        "findings": "All-exit source/parity guards, one-refinement fraction, post-stretch arm-length scope and finite-prefix remainder are explicit. New/old part transition and inherited underfull paragraphs are readable.",
-        "remaining_defects": []
-      },
-      {
-        "reviewer": "global-source reviewer",
-        "pages": [
-          353,
-          354,
-          397,
-          398,
-          484
-        ],
-        "pdf_sha256": "c9904417850ffd57f333c122b1daa0be096f9ddde833e92b034b2af52c46c0ec",
-        "method": "Direct view_image inspection of the final rendered PNGs.",
-        "findings": "Current reassessment retains all source, path and finite-prefix limits. Evidence counts, inherited audits, late candidate exclusion and historical scopes are correct and readable. Two identical fragment copies and the third layout adjustment were independently confirmed; no outstanding defect.",
-        "remaining_defects": []
-      }
+    "final_build_sample": [
+      1,
+      414,
+      415,
+      416
     ],
-    "final_render_sha256": {
-      "1": "2bda583f24db64d720365daf411c2fdb2ddacd0ff89d785fb1503795716fd9e5",
-      "2": "b0ce589bf991a6d3df408323c51abb39935d121130e98359859b7734a6904107",
-      "3": "13ab91abf12954f11b8d697929bf832510b93755d770d1b4eafd7629b4f96972",
-      "4": "42d94f31b67e96f3b468bfc8ac309427c5fde3a35e8cbbf488d0da43f39566e0",
-      "11": "1f754d231d64fbc18d554467d6f92ecec57310226cc3cee658eed3ce0283c88f",
-      "12": "61f4ea594f9b762de2ac790e20857c3dd9953e5fcc5289928448ec593606a94d",
-      "28": "be77aabeb3e7cec4161036be376f5b1cc9ad227f021c172bf46806aebf8cfba5",
-      "29": "019569b153ea64a8565aeba11cdc9347ff3bc249ea30a20b80c2b22e2800d622",
-      "30": "e783072c37f79ae82447bcd95db1826548d8781920562e5f905bdb0c6d004c4d",
-      "31": "d79408e85f09f740323ac27e1521ee04c166c2d78cf0ba9287854516cdbcee19",
-      "32": "d2d5387ed2d94c7d903c81a576498a79006b102352d0e55e073f160af4d38f49",
-      "33": "b872dad655316e44903a39218138c719d8dc936352f0d90262307183c661dd09",
-      "45": "284d10512cc0a84d29c00c6e39994927b94b95401ab697fa54cf15e20b6c47e9",
-      "87": "bf219f61e6817dd56a21fd68a63c9fbd4b24773ef9d13821d38e038c6223147b",
-      "353": "482f06ab13956254e7140fdb953b2052f6006a89b2636210980cd0cfe082db57",
-      "354": "34ab2482eb8d0ac13873ef81aecb3c130335dd69ae526fa369836e173d1b246a",
-      "397": "7ddd61299efe46829cebbefeb22a2f1f5094c057bea6266780972f0581861f9a",
-      "398": "e4346613a4fd2d4cf92dba3da8804f66138460cf17cdb65061960ce9261c21c2",
-      "484": "360508589245a0c3651c60aeb49a21f7ed99781c2663d2f7b2818622ac7bb477"
-    }
+    "method": "Rendered title, section starts and selected proofs as contact sheets. Page 414 also inspected at reading size in the first build. Rechecked title, transition and new section 64 after adding the formalization. No clipping or overlap observed."
   },
-  "credential_marker_scan_passed": true,
-  "limitations": [
-    "The complete 484-page report was not visually reinspected; every new chapter page and selected changed/context pages were inspected.",
-    "Historical research suites and Lean were not replayed. No full nonbase trajectory of the earlier prescribed tower family was materialized.",
-    "Universal smaller-S merger coverage, relative time-2b descent in the long-ascent sample, and the earlier prescribed-source charge bounds remain unproved.",
-    "The inverse family and all-exit descending refinements leave an explicit common unresolved class. The direct-word and remaining-arm bounds have distinct scopes; neither excludes all variable-length or earlier two-arm mergers. The no-descent prefix is finite, and the late recursive candidate is outside the current bound theorem set."
-  ]
+  "lean_replay": {
+    "toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "module_count": 6,
+    "axiom_audits": 15,
+    "examples_checked": 13,
+    "record": "lean/verification.txt",
+    "scope": "Section 64 and the basic maps. Separate from archived proof artifacts."
+  }
 }

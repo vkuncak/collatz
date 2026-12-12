@@ -21,6 +21,7 @@ The chapter develops the program in the order needed to resume it:
 5. State the successive upper-bound criteria, preserving their different ledgers.
 6. Explain what source arithmetic and Diophantine approximation currently add.
 7. Identify the missing implication in each proposed contradiction.
+8. Compare smaller exponents, then test what can still fail at one exceptional input.
 
 The current primary project is smaller-source mergers in the sufficient set described in the preceding chapters. This older program remains useful as an actual-integer test and as a source of precise arithmetic subproblems. Its most flexible continuation target is first coefficient crossing within a generous proved budget, not necessarily the original linear deadline.
 
@@ -1124,9 +1125,110 @@ where $D$, the finite rational coefficient set $\mathcal A$, and a height consta
 
 With $M_t=2^t3^{-e(t)}$, the exact formula $g(W)=\sum_{[a,b)}(M_b-M_a)$ over maximal odd runs already gives the required size and height bounds with coefficients $\pm1$, but its term count grows with the number of runs. The missing conclusion is fixed-term compression, not boundedly many odd runs. If proved, the inherited sparse-offset exclusion would give eventual descent in that specified window. Effective exceptional indices and their finite certificates would remain separate. See [compression target](../research_report/sections/paper173_compression_target.tex) and [structured approximation program](../research_directions/structured-parity-approximation/README.md).
 
-## 5.13. Resume the program without changing its quantifiers
+## A smaller exponent can work before descent
 
-The strongest remaining pointwise milestone is original-target descent or a valid smaller-source merger on an explicit unbounded parameter set. For a forward argument, the broad safe crossing budget should be the default quantitative objective. A new polynomial-in-$L$ theorem would fit it eventually; extending old carry estimates beyond $n\le3L-2$ requires new proofs.
+A second orbit can give a reduction while the first orbit remains high. In Sections 5.13–5.16 the subscript is the **exponent itself**, so $N_L=2^L-1$. The earlier notation indexed the family by $r$. After $L$ odd steps its state is $3^L-1$. With a smaller exponent $L-g$, take only $L-g$ initial steps on that arm. This difference in clocks is essential.
+
+**Theorem E24 (explicit aligned families).** Put $r=4+2^{54}j$, $L=2\cdot3^r+1$, $j\ge0$. On exactly 91,890 of the 262,144 classes of $j\bmod 2^{18}$ the specified two-gap identity test succeeds. For some $g\in\{9,7\}$ and $0\le t\le18$,
+
+$$
+T^{L+59+t}N_L=T^{L-g+59+t}N_{L-g}.
+$$
+
+The original path has stayed strictly above $N_L$ at every positive time through this meeting. A separate gap-one identity after 173 tail steps covers the disjoint class $j\equiv1\bmod2^{114}$.
+
+**Worked example.** Let $Z=T^{59}(3^L-1)$. Tracking the signed numerator, starting at $-1$ and replacing $C$ by $3C+2^i$ on odd step $i$ counted from zero, gives
+
+$$
+Z=\frac{3^{L+19}+1017098322077811559}{2^{59}}.
+$$
+
+The two other states after 59 steps are $Z+2$ for gap nine and $3Z-5$ for gap seven. Successive squaring gives $v_2(3^e-1)=2+v_2(e)$ for positive even $e$. Applying this twice shows that $v_2(Z_j-Z_{j'})=v_2(j-j')$. Thus $Z$ permutes the classes at each binary precision. In fact $Z_j\equiv167758+99889j\bmod 2^{18}$. For $j\equiv10\bmod16$ we have $Z=16m+8$, and
+
+$$
+\begin{aligned}
+16m+8&\to8m+4\to4m+2\to2m+1\to3m+2,\\
+16m+10&\to8m+5\to12m+8\to6m+4\to3m+2.
+\end{aligned}
+$$
+
+The [finite certificate](../research_directions/survivor-constraints-2026-12-12/GAPS.md) repeats the affine identity test on every lift through depth 18 and separately checks the 173-step identity. Even 77 halvings after the larger ascent leave the orbit above its source, since $L\ge163$. The no-descent conclusion here concerns the shorter test.
+
+**Corollary E25 (a separate version inside the sufficient set).** For each $L\ge163$ let $x=2^L a-1$ with $a>0$, $3^La\equiv3^{163}\bmod2^{59}$ and $2^La\equiv21\bmod27$. The same fraction $45945/131072$ of the $2^{18}$ further binary lifts gives a smaller-$S$ meeting by $L+77$.
+
+**Transfer.** In the definition of $Z$, replace $3^L$ by $3^La$. As $a$ varies by $27\cdot2^{59}$, the step of $Z$ is odd. This restores the same count. The comparison $y_g=2^{L-g}a-1$ must be lifted into $S$. At gap nine use $4y_9$. At gap seven, $y_7\equiv23\bmod27$ and the five inverse words in [report `57](../research_report/sections/december_align.tex) cover its nine lifts modulo 243. Their slopes are below 128 with nonpositive offsets. The lifted member is therefore smaller than $128y_7=x-127$. This extra argument is necessary because $N_L$ itself lies outside $S$.
+
+## Transferring a binary estimate to the thin sequence
+
+**Theorem E26 (a fixed gap in relative density one).** Fix $g\ge1$. For any $M\ge2$ consecutive admissible parameters in any of the following rows with $L>g$, all but $O_g(M/\sqrt{\log M})$ admit
+
+$$
+T^{L+t}N_L=T^{L-g+t}N_{L-g},\qquad 0\le t\le\lfloor\log_2 M\rfloor .
+$$
+
+| Parameter varied | Exponent | Coordinate used | Lost bits $m$ |
+|---|---|---|---:|
+| $L$ | $L$ | $L=2s+i$ | 3 |
+| $r\ge0$ | $2\cdot3^r+1$ | $r=2s+i$ | 6 |
+| $j\ge0$ | $2\cdot3^{4+2^{54}j}+1$ | $s=j$ | 59 |
+
+**Proof.** Fix parity $i$ in the first two rows. The smaller state after its ascent is $X=3^{L-g}-1$, and the larger state is $3^gX+3^g-1$. Theorem D10 counts failed binary classes of $X$. Transferring that bound requires knowing how often each class occurs in the parameter interval. Successive squaring as above gives
+
+$$
+v_2(X_s-X_{s'})=m+v_2(s-s')
+$$
+
+with the values in the table. For $n=\lfloor\log_2 M\rfloor>m$ each class modulo $2^n$ fixes $s\bmod 2^{n-m}$, allowing at most $2^{m+1}+1$ occurrences on each row and parity. Multiply by the number of failed classes. Bounded $n\le m$ is absorbed in the constant. $\square$
+
+In particular **gap one alone suffices in density one**, even within each of the 170,254 classes missed by the short two-gap test. Each such progression has a fixed positive proportion of all parameters. Any fixed finite list of gaps works simultaneously in density one by a union bound. For the first $M$ parameters, except for $O(\log M)$ initial terms, $(3/2)^L>2^{\lfloor\log_2 M\rfloor}$. Thus these mergers can occur before descent. The gap-one failure order at this deadline is sharp on the $r$ and $j$ rows, even allowing both tail clocks through the deadline. [Report `63](../research_report/sections/december_allgaps.tex) gives the matching lower bound.
+
+## What one prescribed exceptional input must satisfy
+
+Consider now the actual states $v_t=T^t(3^L-1)$ with no averaging. Let $j_t$ count odd inputs in the tail through $t$ steps. Put
+
+$$
+D_t=\kappa j_t-t,\qquad W_t=D_t-\min_{0\le s\le t}D_s .
+$$
+
+Here $W_t$ is the largest base-two logarithm of the multiplier over suffixes ending at $t$. If $D_t$ is a new minimum then $W_t=0$. This makes the next statement particularly restrictive.
+
+**Theorem E27 (repeated factors and rational centers).** For fixed $C,\epsilon>0$ and all sufficiently large $L$, simultaneously for $0\le i<j\le CL$ with $v_i\ne v_j$,
+
+$$
+v_2(v_j-v_i)\le \max(W_i,W_j)+\epsilon L.
+$$
+
+For $1\le t\le CL$, odd $b>0$, $H=\max(|a|,b)\le2^{CL}$ and $bv_t\ne a$,
+
+$$
+v_2(bv_t-a)\le W_t+2\log_2 H+\epsilon L .
+$$
+
+By parity coding the first left side is the common prefix length of the two future words, even if they overlap. In an interval starting at zero and staying above or at $N_L$, a repeated state is impossible on this linear horizon for large $L$. If also $W_t\le\gamma L$, all factors of length $\lfloor(\gamma+\epsilon)L\rfloor+1$ starting there are distinct. Taking $a=0,-1$, $b=1$ gives runs of length $o(L)$ following positive-time minima. For periods of length $o(L)$ use their rational fixed point, excluding exact equality.
+
+**Proof idea.** Expand $v_t=3^{L+j_t}/2^t+E_t$ with $|E_t|\le(t+1)2^{W_t}$. A long common prefix makes $Z=2^{i+j}(v_j-v_i)$ highly divisible by two, yet close in the real absolute value to $X-Y$, where $X=2^i3^{L+j_j}$ and $Y=2^j3^{L+j_i}$. With coordinate forms at 2 and 3, and $X,Y,X-Y-Z$ at infinity, a violation gives an exponentially small product. The Subspace Theorem forces a fixed relation on a subsequence. Valuations then fix $j-i$, hence after subdivision $X/Y$. A second two-dimensional argument rules out that remaining fixed ratio. [The full argument](../research_directions/affine-coalescence-2026-12-12/POINTWISE.md) treats the rational-center bound and short cycles as well. No bound on $W_t$ itself follows. A lower bound on factor complexity does not establish the upper bound required by the earlier descent criterion.
+
+**Theorem E28 (unequal tail clocks require a low state).** For fixed $C,\eta>0$, all sufficiently large $L$ and any $1\le g<L$, suppose $T^i(3^L-1)=T^j(3^{L-g}-1)$ with $0\le i,j\le CL$. If both paths stay at least $2^{\eta L}$ after their ascents through the meeting, then $i=j$, the shorter ascent's tail has exactly $g$ more odd inputs, and the meeting is an identity on the full binary class modulo $2^i$.
+
+**Reason.** The products correcting the two leading terms differ from one by $O_C((L+1)2^{-\eta L})$. Two products of powers of two and three of at most exponential height cannot have ratio this close to one infinitely often without equality, by the fixed two-dimensional Subspace Theorem argument in `62. Unique factorization matches both exponents. Slopes agree, and agreement at one input matches the intercepts. For fixed $g$ and $0<\eta<\kappa/2$, the height hypothesis is automatic through $\lfloor(\kappa-2\eta)L\rfloor$ tail steps. The **total** clocks still differ by $g$.
+
+## Why trying every smaller exponent has no constant deadline
+
+**Theorem E29 (simultaneous delay).** On the $j$ row of E26, for each $n\ge0$ a computable class of $j\bmod2^n$ excludes **every** $1\le g<L$ from
+
+$$
+T^{L+i}N_L=T^{L-g+u}N_{L-g},\quad 0\le i\le59+n,\quad 0\le u\le\lfloor L/2\rfloor .
+$$
+
+For fixed $0<\epsilon<1/\log_2(3/2)$ and all sufficiently large $L$ in these classes, the exclusion starts at time zero on both arms, with deadlines $L+59+n$ and $L-g+\lfloor(1/\log_2(3/2)-\epsilon)L\rfloor$. This latter threshold is ineffective and independent of $g,n$.
+
+**Construction.** Choose the unique lift $Z_j\equiv-1\bmod2^n$. At depth 18 it is $j\equiv225921\bmod262144$. The next $n$ source inputs are odd. For an aligned identity, the comparison must have an excess $d=l-g-19\ge0$ after 59 steps, where $l$ is its odd count. Thus $g\le40$. The [finite calculation](../research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md) leaves only gaps 1 through 10, with companion state $3^d(Z+1)-m$. Each has $m\le0$ or $m>2^d$. At the signed center $Z=-1$, agreement requires $T^t(-m)=-1$ with exactly $d$ even steps. In the first case the path is nonnegative. In the second, $d$ halvings cannot reduce the magnitude to one.
+
+For the elementary window, clearing powers of two makes the difference of leading powers divisible by a higher power of three than the signed offsets can reach. Both differences must vanish, forcing aligned clocks. The longer window uses the high-state argument of E28 with the exact formulas during the ascents. [Report `63](../research_report/sections/december_allgaps.tex) gives both bounds. These are ordinary integers with arbitrarily long finite delays. Choosing compatible lifts forever does not produce a single nonnegative integer parameter. Other smaller positive comparison sources remain available.
+
+## 5.17. Resume the program without changing its quantifiers
+
+Theorems E24 and E26 supply explicit unbounded merger families. A pointwise theorem must still handle the exceptional parameters. Theorem E29 rules out a universal constant tail deadline even if one can choose any smaller exponent. For a forward argument, the broad safe crossing budget should be the default quantitative objective. A new polynomial-in-$L$ theorem would fit it eventually; extending old carry estimates beyond $n\le3L-2$ requires new proofs.
 
 Within the restricted endpoint case, there are three concrete reopening conditions:
 

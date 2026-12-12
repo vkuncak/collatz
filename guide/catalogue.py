@@ -15,8 +15,8 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'guide'
-BASELINE = '59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2'
-STAMP = '2026-12-09'
+BASELINE = 'bcde9ab0154024779db0d7970cc2959f23690932'
+STAMP = '2026-12-12'
 BT = chr(96)
 
 
@@ -31,6 +31,9 @@ def get_sources():
         if not item:
             continue
         meta, name = item.split(b'\t', 1)
+        # The guide catalogues its inputs, excluding its own previous outputs.
+        if name.startswith(b'guide/'):
+            continue
         mode, kind, blob, size = meta.split()
         if kind != b'blob':
             raise ValueError(f'Non-blob tree entry: {name!r}')
@@ -77,8 +80,12 @@ def file_kind(path):
 
 
 def chapter(comp):
+    if comp == 'lean':
+        return '2, 4, 9'
     if comp.startswith('research_directions/'):
         name = comp.split('/')[1]
+        if name.startswith(('survivor-constraints-', 'affine-coalescence-')):
+            return '4–6, 9'
         if any(w in name for w in ['sufficient-set', 'annulus', 'sequence-existence']):
             return '4; 7'
         if any(w in name for w in ['offset', 'first-passage']):
@@ -236,19 +243,19 @@ def build():
                                title=head.group(1) if head else group,
                                guide_chapters=chapter(group)))
     manifest = dict(snapshot=BASELINE, date=STAMP,
-                    scope='All tracked baseline files, excluding this newly created guide by construction.',
+                    scope='All tracked baseline files outside guide/, whose own inputs and outputs are indexed separately by guide_validation.json.',
                     file_count=len(records), total_bytes=sum(r['size'] for r in records),
                     component_count=len(components), components=components, files=records)
     results = report_catalogue(contents)
     intro = [f'# Baseline source index\n',f'Snapshot: {BT}{BASELINE}{BT}. Generated for {STAMP}.\n',
-             f'This lists all **{len(records):,} tracked baseline files**. Each exact byte count, Git blob and SHA-256 is retained in [source_manifest.json](source_manifest.json). New guide files are deliberately outside that baseline.\n']
+             f'This lists all **{len(records):,} tracked baseline files**. Each exact byte count, Git blob and SHA-256 is retained in [source_manifest.json](source_manifest.json). The count excludes the guide directory to avoid indexing the preceding edition of this guide.\n']
     for comp in components:
         intro += [f"## {comp['component']}\n", f"Entry point: [{clean_heading(comp['title'])}](../{comp['entrypoint']}). Guide chapters: {comp['guide_chapters']}.\n"]
         for item in groups[comp['component']]:
             intro.append(f"- [{item['path']}](../{item['path']}) ({item['kind']}; {item['size']:,} bytes).")
         intro.append('')
     compact = ['# Complete component register\n',
-               f'This register covers every one of the **{len(records):,} tracked files** at baseline {BT}{BASELINE}{BT}, grouped into **{len(components)} components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.\n',
+               f'This register covers every one of the **{len(records):,} tracked files outside the guide directory** at baseline {BT}{BASELINE}{BT}, grouped into **{len(components)} components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.\n',
                'The companion [source_index.md](source_index.md) lists every file; [source_manifest.json](source_manifest.json) records its Git blob, byte count and SHA-256. Chapter references are navigation hints, not a claim that the guide reproduces every specialized proof.\n']
     for prefix,title in [('(root)','Root and operational files'),('research_directions','Research directions'),('collatz_ordinal','Original arithmetic and termination program'),('research_report','Report and report history'),('historical','Historical archive'),('other','Additional components')]:
         selected = [c for c in components if (c['component']==prefix or c['component'].startswith(prefix+'/'))] if prefix!='other' else [c for c in components if c['component'].split('/')[0] not in {'(root)','research_directions','collatz_ordinal','research_report','historical'}]
@@ -259,8 +266,8 @@ def build():
             label=c['component'].removeprefix(prefix+'/')
             compact.append(f"| [{label}](../{c['entrypoint']}) | {c['count']} | {c['guide_chapters']} |")
         compact.append('')
-    index = ['# Inherited report result register\n',
-             f'The input graph of the preserved report contains **{len(results["input_order"])} TeX files**, **{results["statement_count"]} statement environments** and **{results["proof_count"]} proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.\n',
+    index = ['# Report result register\n',
+             f'The input graph of the 12 December report contains **{len(results["input_order"])} TeX files**, **{results["statement_count"]} statement environments** and **{results["proof_count"]} proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.\n',
              'This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.\n']
     by_source=collections.defaultdict(list)
     for item in results['statements']:

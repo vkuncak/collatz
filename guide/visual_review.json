@@ -1,127 +1,43 @@
 {
-  "date": "2026-12-09",
-  "image_storage": "Images are reproducible build intermediates; their hashes identify the viewed renders.",
-  "reviews": [
-    {
-      "findings": [
-        "No clipping or unreadable mathematics in the nineteen sampled pages.",
-        "E19 leaves a standalone If at the end of page55; reserve room for the theorem.",
-        "The report-index heading on page113 is separated from its first entry; reserve room for each index heading."
-      ],
-      "images": {
-        "page-001.png": "c0242c2aa9cc4e37fc072c6369462f753153d44024a42e9e3b6ae3b03a283c23",
-        "page-002.png": "5e4cbcf69c0956c451dee17ae66aa60857d3cc50e728db6783950c041cb7eef8",
-        "page-009.png": "bba83c9ac4c9b022672bc8767eec17382038aa33361d32f3c35eb83111de8aac",
-        "page-019.png": "5f3274456bc9d911a207d42f86a605264c6020fd5ec74e518a0b6ee1ff39559c",
-        "page-020.png": "3b638bf4b82420868f47057b8b0c2e9360b6a210e5d2078cb2f535d6273aa39a",
-        "page-023.png": "58fb45e980e9b7874d57fe9419effcc68b0e1e2d52de8f31f7d26ce7a4c87b50",
-        "page-031.png": "233e4f4c94e98bed88495155c487f22c970e593183bb0b5a39d69f1256796f1c",
-        "page-040.png": "d4ae597309b64966e0c5fad78d365958f5f7e55a247ac208a17db20bedcbd02b",
-        "page-051.png": "ad08a5f383900d2c407fbb68e9880e48e9f66df724ad6c4b8979d4590e018ea3",
-        "page-055.png": "1d341a4e1e868b91d39c16d4689a869bf2206088fb0fde048650ee4c97d9a3a3",
-        "page-070.png": "b1f4b84cdb8748fa779298ae6f803f0bd792fb048d1490073a534aa186dc85d8",
-        "page-071.png": "e40b6a520d577aab99aa20a174da026f9fc43ed574116df5893065246cd9df95",
-        "page-080.png": "492af98bc73b701d0d27e26198a7d5096afc777740c5bf8b87d2c39298a1affd",
-        "page-088.png": "d677dfab665a52891f86991fac925f63c65cbf020f4c05026781fa89c791a459",
-        "page-095.png": "35d750e65ee16718080cb28b2e0a8d1d20b49bbf240db6beee320d06f1e7dd15",
-        "page-099.png": "89a8ba3097992e5231df1a31b545e9387203da22bf215f0aa6ed850c3a45b50b",
-        "page-113.png": "0175b3f3652e3918e8b908e8b9c71851e94bae0e9565334d24dbd20135b249f3",
-        "page-128.png": "18451033be61a1044c72e7398cd9e4cb71a87e996af2469eb2b6f0bbf0a7d849",
-        "page-137.png": "5ed00d834c5e821368903711b9107ec9aa491a5b00e33908cf9d2066ab7a4efe"
-      },
-      "pdf_pages": 137,
-      "pdf_sha256": "0447eec5861c10ccaaa8be457772dfab4c93de64b4067f57e6680a7350f64310",
-      "rendering": "pdftoppm at 100 dpi",
-      "stage": "First complete reviewed build",
-      "viewed_pages": [
-        1,
-        2,
-        9,
-        19,
-        20,
-        23,
-        31,
-        40,
-        51,
-        55,
-        70,
-        71,
-        80,
-        88,
-        95,
-        99,
-        113,
-        128,
-        137
-      ]
-    },
-    {
-      "findings": [
-        "The E19 theorem now starts with adequate space on page56.",
-        "The report-index heading and its first entries stay together on page115.",
-        "No clipping, missing glyphs, or overlapping text in the seven final sampled pages.",
-        "Ordinary paragraph/display continuation across pages56\u201357 remains readable."
-      ],
-      "images": {
-        "page-055.png": "55f80d90c6f0c95afd912f51852faa01c66d799a9fb344bc71777676746e4c6c",
-        "page-056.png": "06b3f1db08468fe106b4e4452ed64122c5caaeb5c214b74e56793abe603110b9",
-        "page-057.png": "bbbcc8800eadcbe86e2c80056e89ac6c0a917adb035aab2a6d69f0eb4982b442",
-        "page-114.png": "2c00b0dcf993130d2ccb51eb76158960c3823ea2e1b47fbdf2998dea0badc421",
-        "page-115.png": "027852a9ae717e1d3a6b6d979a0c55f865679f4c2f52b42543ccd170a249f19f",
-        "page-116.png": "fcaafe4a1edab0e77723191b8ba47164c8107041691233163212d7d7f6e86fa8",
-        "page-139.png": "17bbcfc66113ccd35b80c1c2a35c41d33133d930d6003e80283e487d58f4ecc4"
-      },
-      "pdf_pages": 139,
-      "pdf_sha256": "8060c60b3b6053f9e0a2cd8053a58d10bdab41baec971feae822c6ece848932c",
-      "rendering": "pdftoppm at 100 dpi",
-      "stage": "Final layout review",
-      "viewed_pages": [
-        55,
-        56,
-        57,
-        114,
-        115,
-        116,
-        139
-      ]
-    },
-    {
-      "stage": "Post-merge editorial precision revision",
-      "pdf_pages": 140,
-      "pdf_sha256": "ee21f5ca294bcf3318d3272806bb33df80d1a88c5447287f031cb528fd57f6d3",
-      "rendering": "pdftoppm at 120 dpi",
-      "viewed_pages": [
-        4,
-        5,
-        8,
-        9,
-        10,
-        83,
-        91,
-        94,
-        95,
-        140
-      ],
-      "images": {
-        "page-004.png": "665cb0c3942f4d842192b6a40fe9b0a45b33257a5ae7be74de5d8249568e2d58",
-        "page-005.png": "870d38dc1f82f973d6c2911e87e43e62bdb3cb54e7e1f4dc94fa45f0ce3b74c5",
-        "page-008.png": "1af1ea658cd9c48963c3a4789adbdd27e1b9fe8b45da3c10cc259c45bf77b450",
-        "page-009.png": "485e270d6ba3b4be5fb36c6c89eb986296d0044ddf2a231d51e3bafdef49c042",
-        "page-010.png": "6f05f725aa4439bc7a1bff804030a282e2fe2a9c1a15aabbf9979b73718b0eaf",
-        "page-083.png": "cddca2deccd44d89ade203db4d608980ee17418bc622e667d51fbb4ecc46d896",
-        "page-091.png": "c5d588ebe436ea5dc7e471fb0b13405cc42b2b35f5e37696c911c6b5bed37931",
-        "page-094.png": "187481abf6a3eab7621f24485fb2abb07cabbf929a6c2659c0f044b1f971d880",
-        "page-095.png": "f1476843664027267c1b7729abb7c76c26832800bb9513954d3e6eda46e71644",
-        "page-140.png": "0f5d079422031962dd8f25ace065b59d0259adda2311a1153ae2b40e2e06d5a7"
-      },
-      "findings": [
-        "Rewritten parity-word and accelerated-orbit definitions render legibly with their variables explicitly introduced.",
-        "Delta_t(n) notation and composition conventions render correctly.",
-        "Narrative commit hashes render as unobtrusive footnotes on the reviewed provenance pages.",
-        "The build/reproduction page lists Pandoc explicitly as a prerequisite.",
-        "No clipping, overlap, missing glyphs or broken mathematics observed on the ten reviewed pages."
-      ]
-    }
+  "date": "2026-12-12",
+  "method": "Rendered sample pages with PyMuPDF and inspected contact sheets. Inspected the cycle tutorial at reading size. Page indices are one-based PDF pages, including the title page.",
+  "initial_build_pages": [
+    1,
+    3,
+    4,
+    40,
+    41,
+    42,
+    43,
+    44,
+    68,
+    69,
+    70,
+    81,
+    82,
+    83,
+    84,
+    102,
+    106,
+    110,
+    133,
+    134
   ],
-  "scope": "Internal rendered-page samples, not a visual review of every page."
+  "revised_layout_pages": [
+    43,
+    64,
+    68,
+    69,
+    82,
+    83,
+    84,
+    85,
+    103,
+    107,
+    134,
+    135
+  ],
+  "focus": "Title, section map, S24–S30, E24–E29, D10–D13, Lean examples, resumption and catalogues.",
+  "changes": "Corrected a misencoded arrow in a code span and an author-name dash in a link. Kept the transfer table together and gave the descent result room on a new page.",
+  "scope": "Sampled visual review. Full-file PDF text and compiler checks are separate."
 }

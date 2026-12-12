@@ -1,0 +1,121 @@
+\clearpage
+\section{A computable first return and a formal cycle theorem}
+\label{dec:return}
+The hitting theorem of Monks et al.\ in Section~\ref{sufficientbridge:global}
+admits a direct decreasing integer rank. This makes the next visit
+computable without a period as input. We give the construction and
+its formal scope here. Work with positive integers and shortcut time,
+using $S=20+27\mathbb Z_{\ge0}$.
+
+\source{lean/Collatz/Basic.lean}
+\source{lean/Collatz/Rank.lean}
+
+\begin{theorem}[A bounded search for the first visit]
+\label{dec:rankbound}
+There is an explicit $R$ with $0\le R(x)\le128x$ such that
+$R(Tx)<R(x)$ whenever $x\notin S\cup\{1\}$. Hence the orbit
+reaches $S\cup\{1\}$ by time $R(x)$.
+\end{theorem}
+
+\begin{proof}
+Use the following weights on $r=x\bmod 27$.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+$r$ & $w(r)$ & $R(x)$\\
+\midrule
+$1,7,19,25$ & 48 & $48x$\\
+$2,11,14,23$ & 28 & $28x$\\
+$4,8,17,22$ & 16 & $16x$\\
+$5,10,16$ & 64 & $64x$\\
+$0,3,6,9,12,15,18,21,24$ & 128 & $128x$\\
+$13,20,26$ & 4 & $1,0,2+v_2(x+1)$ respectively\\
+\bottomrule
+\end{tabular}
+\end{center}
+Always $R(x)\le w(r)x$, since $v_2(x+1)\le x+1$ for the last
+case. Outside the last row put $w'=w(Tx\bmod27)$. The edge
+inequalities are
+\[
+  w'<2w(r)\quad(x\ \text{even}),\qquad
+  5w'<3w(r)\quad(x\ \text{odd}).
+\]
+They follow by running $i=0,\ldots,53$, setting $r=i\bmod27$
+and using $T(i)\bmod27$ for the image residue. This is a complete
+test since shifting by 54 changes the image by 27 or 81.
+The declaration \nolinkurl{Collatz.edges} checks the finite
+implication by kernel reduction. The even ratio is $1/2$, and the
+odd ratio for $x>1$ is at most $5/3$. Thus either inequality gives
+strict decrease.
+
+Residue 13 maps to 20. From residue 26, an even step goes to 13.
+An odd step stays at 26 but $T(x)+1=3(x+1)/2$, so its valuation
+drops by one. This finishes the decrease proof. Each step before
+a hit consumes at least one unit of the initial nonnegative rank.
+\end{proof}
+
+\begin{corollary}[Cycle sufficiency in both conventions]
+\label{dec:formalhit}
+Every positive shortcut cycle except $1,2$ and every positive ordinary
+cycle except $1,4,2$ visits $S$. Convergence for every member of $S$
+is equivalent to the Collatz conjecture.
+\end{corollary}
+\begin{proof}
+A periodic point reaching one lies on the corresponding trivial
+cycle. Every shortcut path is a subsequence of the ordinary path.
+Conversely, the step omitted after an odd input has even input
+$3x+1$, which cannot be one. Hence both maps agree on reaching
+one. Apply the bounded search to a point of the proposed cycle,
+or to any positive start for the convergence equivalence.
+\end{proof}
+
+\source{lean/Collatz/Hit.lean}
+\source{lean/Collatz/Return.lean}
+\source{lean/Collatz/Loops.lean}
+
+\begin{theorem}[A first-return map preserving exactly the cycles]
+\label{dec:formalreturn}
+From $x\in S$ let $\tau(x)$ be the first \emph{positive} time
+with $T^{\tau(x)}x\in S\cup\{1\}$. Define $J(x)$ to be the landing
+point if it belongs to $S$, and a terminal symbol otherwise.
+Iteration propagates the terminal symbol. Then
+$\tau(x)\le1+R(Tx)$ and
+\[
+ x\text{ is periodic under }T
+ \quad\Longleftrightarrow\quad
+ \exists j>0,\ J^j(x)=x.
+\]
+On visits to $S$ within nontrivial cycles the same algorithm gives a
+total self-map, landing at the first positive return on the same cycle.
+\end{theorem}
+\begin{proof}
+Take one step before running the bounded search. A terminal answer
+is exact, since the orbit of one stays outside $S$. From a periodic
+point in $S$ the search cannot reach one. Every period $p>0$
+supplies a visit at time $p$, so $\tau(x)\le p$. In fact each
+visit at time $t>0$ appears among the first $t$ iterates of $J$.
+Subtract the first positive gap and apply induction to $t-\tau(x)$
+from the new visit, counting time zero there if the remainder
+vanishes. Hence a period gives a positive return loop. Conversely,
+concatenating the positive gaps around a loop yields a positive
+shortcut period. Every nontrivial shortcut cycle has an entry by
+Corollary~\ref{dec:formalhit}.
+\end{proof}
+
+\paragraph{Implementation and boundary.}
+In Lean 4.37.0-rc1 the declarations \nolinkurl{cycleStep} and
+\nolinkurl{next?} implement the restricted self-map and the evaluator
+with a terminal outcome. The proofs of periodicity and membership
+in the restricted domain are erased. For example the evaluator
+takes 47 to 182 in six shortcut steps, while from 20 it terminates
+at one. These are ordinary examples. A nontrivial positive cycle
+is not known. The rank can increase on leaving $S$, so its local
+decrease gives no bound on the number of returns.
+
+\source{lean/Check.lean}
+\source{lean/verification.txt}
+The six modules were replayed with Lean's kernel checker. The
+verification file records the examples and axiom audits. This
+formalization concerns the maps, hitting and returns only. The
+asymptotic and computer-assisted results in Sections 51--63 retain
+their separate proof status.

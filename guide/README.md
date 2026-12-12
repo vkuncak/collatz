@@ -1,61 +1,32 @@
 # Collatz research guide
 
-A self-contained tutorial and research handoff, dated **9 December 2026**.
+[Read the guide](collatz_research_guide.md) · [Open the PDF](collatz_research_guide.pdf) · [Read the research report](../research_report/README.md) · [Run the Lean project](../lean/README.md) · [Resume the research](../CONTINUATION.md)
 
-- [Read the complete guide](collatz_research_guide.md).
-- [Read the typeset PDF](collatz_research_guide.pdf).
-- [Resume the live project](../CONTINUATION.md).
+The **12 December 2026** edition explains the research through #48 and the new Lean development. **The conjecture remains open.** The guide keeps original targets, actual parity guards and the difference between relative density and coverage of each input visible throughout.
 
-The guide introduces the conjecture and its iteration conventions, develops the exact certificate and source machinery, surveys relevant primary literature, and states the main conditional results as theorems with their open premises visible. It then preserves the older research families, experiments, formal scope and current next tasks. It includes the later results that are outside the frozen 484-page report.
+## Where to start
 
-## Contents
+| Goal | Guide | Full argument |
+|---|---|---|
+| Learn the shortcut map, actual words and induction | Chapters 1–3 and `4.1 | [Basic definitions in Lean](../lean/Collatz/Basic.lean) |
+| Compute the first return to 20 modulo 27 | `4.18, Theorem S30, including examples and a proof of termination | [Report `64](../research_report/sections/december_return.tex) and the [Lean evaluator](../lean/Collatz/Return.lean) |
+| Test a possible least counterexample | ``4.14–4.15, S24–S26 | [Survivor study](../research_directions/survivor-constraints-2026-12-12/README.md) and [extended delays](../research_directions/affine-coalescence-2026-12-12/DELAYS.md) |
+| Choose a smaller source and follow both remaining cases | ``4.16–4.17, S27–S29 | [Comparison](../research_directions/affine-coalescence-2026-12-12/BRIDGE.md) and [equivalence](../research_directions/affine-coalescence-2026-12-12/GLOBAL.md) |
+| Compare Mersenne ascents and understand the exceptions | ``5.13–5.16, E24–E29 | [Explicit reductions](../research_directions/survivor-constraints-2026-12-12/GAPS.md), [individual restrictions](../research_directions/affine-coalescence-2026-12-12/POINTWISE.md) and [simultaneous delays](../research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md) |
+| Prove the long-ascent estimate and the coalescence law | ``6.8–6.12, D8–D13 | [Affine pairs](../research_directions/affine-coalescence-2026-12-12/COALESCENCE.md) and [progressions](../research_directions/affine-coalescence-2026-12-12/DESCENT.md) |
+| Understand symbolic methods and continue the investigation | Chapters 7–9 | [Handoff](../CONTINUATION.md) and [branch history](../research_directions/BRANCHES.md) |
 
-1. The problem, proof routes and reading plan.
-2. Shared language: clocks, affine words, parity cylinders, inverse guards, descent and mergers.
-3. Literature organized by the proof obligation each technique can address.
-4. Smaller-source mergers on the sufficient set 20 modulo 27, including recursive coverage, explicit remaining classes and the complete fixed-pair compiler.
-5. The Mersenne and endpoint program, first-crossing budgets, all distinct charge ledgers, source constraints and approximation interfaces.
-6. Density, source conditioning, long initial ascents and the relative tail criterion.
-7. Symbolic realization, rational generation, ordinal and feature barriers, and the complete-resolver theorem.
-8. Older families, grammar bounds, recorded computations, formal verification and complex dynamics.
-9. Concrete continuation targets, reproduction and branch continuity.
-10. Complete component register.
-11. Inherited report result register.
-12. Bibliography and provenance.
+Chapter 10 registers 127 components. The [file index](source_index.md) and [manifest](source_manifest.json) cover all 2,079 tracked files outside the guide at the [report checkpoint](https://github.com/vkuncak/collatz/tree/bcde9ab0154024779db0d7970cc2959f23690932). The guide's own generated files are checked separately. Chapter 11 and the [report catalogue](report_results.json) retain 484 statement and 463 proof environments from all 171 report inputs. These include definitions, examples, conditional results and remarks. Chapter 12 preserves the [bibliography](references.bib) and [source variants](bibliography_catalogue.json).
 
-The guide distinguishes full elementary proofs, inherited proof outlines with exact source links, conditional implications, open targets, finite experiments and formal results under their documented assumptions. It does not claim a proof of Collatz or a fresh audit of every inherited proof.
+## Reproduce
 
-## Complete companion catalogues
+Edit the chapter sources under [parts](parts/). Relative links there are interpreted from the assembled guide directory. From a Git checkout containing the pinned report commit, run the following commands at the repository root.
 
-The frozen baseline is main after PR 45 was merged.[^readme-baseline] The catalogue covers all **2,024 tracked files** in **124 components**. The compiled report input graph has **157 TeX files**, **444 statement environments** and **423 proof environments**. Statement counts include definitions and examples; they are not counts of independent theorems.
+```sh
+python3 guide/build.py
+python3 guide/validate.py
+python3 guide/catalogue.py --check
+python3 guide/bibliography.py --check
+```
 
-[^readme-baseline]: Exact baseline commit: `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`.
-
-- [Every baseline file](source_index.md) and [exact file manifest](source_manifest.json).
-- [Report result index](report_results.md) and [complete original statement/proof TeX](report_results.json).
-- [Consolidated bibliography](references.bib) and [all inherited bibliography variants](bibliography_catalogue.json): 66 inherited keys plus 11 added entries.
-- [Guide theorem index](guide_theorems.json).
-- [Verification scope](VERIFICATION.md), [machine-readable validation](guide_validation.json), and [publication record](PUBLICATION.md).
-
-These are deterministic catalogues of the named baseline. They preserve historical files and provenance without treating every artifact as a separate mathematical result. The original report PDF and all mathematical components remain unchanged.
-
-## Edit and rebuild
-
-Edit the chapter files in [parts/](parts/), then run from the repository root:
-
-    python guide/build.py
-    python guide/validate.py
-
-Prerequisites:
-
-- a Git checkout containing the pinned baseline;
-- Python 3;
-- **Pandoc** (required; the reviewed build used Pandoc 3.1.11.1);
-- PyMuPDF for validation; and
-- either Tectonic or a complete LaTeX installation with `latexmk` and the packages listed in [header.tex](header.tex).
-
-The bibliography conversion also uses Pandoc. Intermediate files stay in the ignored build directory. To assemble Markdown and catalogues alone:
-
-    python guide/build.py --markdown-only
-
-All chapter-fragment links are relative to the final guide directory. The PDF rewrites research links to the pinned baseline, current navigation to main, and new guide links to its publication branch, so references remain useful outside a local checkout. Read the source Markdown for local links.
+Use Python 3, Pandoc, PyMuPDF and a complete TeX Live installation with `latexmk` or Tectonic. The `--markdown-only` option to `build.py` skips typesetting. See [verification](VERIFICATION.md) for the exact scope and [publication](PUBLICATION.md) for the earlier edition and commit history.

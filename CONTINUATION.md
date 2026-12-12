@@ -1,5 +1,57 @@
 # Research continuation checkpoint
 
+## 12 December 2026 · Dynamics of the landing index
+
+[PR #50](https://github.com/vkuncak/collatz/pull/50) merged on main at
+`ced21eeea7921fabcb2b3e350f1adcdcede06036`. Its tree matches published
+second parent `587aeed8f1a47894f54b2b1c046783afde3d2596`. The single
+research branch `research/landing-dynamics-2026-12-12` starts at that
+merge and imports no other heads. Publication is through
+[PR #51](https://github.com/vkuncak/collatz/pull/51).
+The lead owns the index map, growth proof, evaluator, integration,
+checks and publication. The four parallel contributions cover orbit
+sampling and typical descent, compression and cycles, inverse paths
+and affine lifts, and the return law. All use this same branch.
+
+| Checkpoint | Scope |
+|---|---|
+| [30139b8](https://github.com/vkuncak/collatz/commit/30139b8eaeed03a88e1569928f28c4fce4fa9f80) | Lean landing dynamics, compression and the two exits. |
+| [34c90c4](https://github.com/vkuncak/collatz/commit/34c90c404b1d72bfe91b9888649ebc4e2af2cf81) | Index map, equivalences, affine branches and growing examples. |
+| [838f909](https://github.com/vkuncak/collatz/commit/838f909139f853c71add44796115f9084c669bbf) | Repeated branches, checks and kernel replay. |
+| [a5d23e6](https://github.com/vkuncak/collatz/commit/a5d23e6563b6f52758500751592ee7e208da1f1d) | Written proofs, cycle certificate, index evaluator and exact checks. |
+
+### Resume with a natural self-map
+
+Start with the [index map and branch table](research_directions/landing-dynamics-2026-12-12/README.md)
+and the [Lean theorem map](lean/DYNAMICS.md). Set `point k = 27*k+20`.
+The exact evaluator returns no index only at 0 and 4. The self-map
+`F k = landing (point k) / 27` identifies 20 and 1 at the absorbing
+index 0. Convergence of every index to zero is equivalent to Collatz.
+Positive periodic indices correspond to nontrivial shortcut cycles.
+The kernel replay covers 14 project modules. All 35 printed axiom lists
+for the extension use only the standard three axioms.
+
+A returning branch takes `2^g*m+a` to `3^o*m+b`. Keep the jump count
+and the elapsed shortcut time separate. The shortest branch has
+`8^h | k+1` as its exact repetition test. The stress branch
+`64m+33 -> 81m+42` repeats at least `h` times iff `64^h | 17*k+15`.
+Every exact finite run length occurs. The next pointwise task is to
+control a **switch** of branches on a prescribed source progression,
+keeping the original comparison index. Seek descent or a common
+landing with a smaller index at possibly unequal jump counts. Carry
+the actual guards and the shortest-prefix restrictions from the
+survivor study through the switch.
+
+The [cycle argument](research_directions/landing-dynamics-2026-12-12/CYCLES.md)
+gives a lower bound of 90 jumps using Barina's verification and Rhin's
+estimate as stated by Siefken. It uses a reciprocal sum bounded per
+return and several cuts at small points. It is an ordinary proof
+with an exact rational checker. The [typical trajectory theorem](research_directions/landing-dynamics-2026-12-12/TYPICAL.md)
+uses the earlier Subspace Theorem estimate and leaves exceptional
+orbits open. Neither the cycle lower bound nor typical descent
+controls every source. The new material is an extension to the
+pinned guide and report. Their published snapshots are unchanged.
+
 ## 12 December 2026 · First returns and the integrated editions
 
 [PR #49](https://github.com/vkuncak/collatz/pull/49) merged at

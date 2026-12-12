@@ -1,6 +1,28 @@
 # Consolidated branch map
 
-## Active checkpoint · 12 December 2026 · #50
+## Active checkpoint · 12 December 2026 · #51
+
+[PR #50](https://github.com/vkuncak/collatz/pull/50) merged on main at
+`ced21eeea7921fabcb2b3e350f1adcdcede06036`. Its tree matches published
+second parent `587aeed8f1a47894f54b2b1c046783afde3d2596`. The single
+research branch `research/landing-dynamics-2026-12-12` starts at that
+merge and imports no other heads. Publication is through
+[PR #51](https://github.com/vkuncak/collatz/pull/51).
+The lead owns the index map, growth proof, evaluator, integration,
+checks and publication. The four parallel contributions cover orbit
+sampling and typical descent, compression and cycles, inverse paths
+and affine lifts, and the return law. All use this same branch.
+
+| Checkpoint | Scope |
+|---|---|
+| [30139b8](https://github.com/vkuncak/collatz/commit/30139b8eaeed03a88e1569928f28c4fce4fa9f80) | Lean landing dynamics, compression and the two exits. |
+| [34c90c4](https://github.com/vkuncak/collatz/commit/34c90c404b1d72bfe91b9888649ebc4e2af2cf81) | Index map, equivalences, affine branches and growing examples. |
+| [838f909](https://github.com/vkuncak/collatz/commit/838f909139f853c71add44796115f9084c669bbf) | Repeated branches, checks and kernel replay. |
+| [a5d23e6](https://github.com/vkuncak/collatz/commit/a5d23e6563b6f52758500751592ee7e208da1f1d) | Written proofs, cycle certificate, index evaluator and exact checks. |
+
+[Landing dynamics](landing-dynamics-2026-12-12/README.md) · [Lean](../lean/DYNAMICS.md) · [Handoff](../CONTINUATION.md) · [All checkpoints](https://github.com/vkuncak/collatz/pull/51/commits)
+
+## Archive · 12 December 2026 · #50
 
 [PR #49](https://github.com/vkuncak/collatz/pull/49) merged at
 `cfcb4dc77275c3effb416106c43908006b104b2b` with published second parent

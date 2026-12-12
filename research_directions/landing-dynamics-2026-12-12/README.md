@@ -125,7 +125,7 @@ Moving from one branch to another is the outstanding issue.
 
 ### Two exceptional points for binary approximation
 
-At every other natural index, knowing the input modulo $2^{g+d}$
+At every index except 0 and 4, knowing the input modulo $2^{g+d}$
 determines the output modulo $2^d$. Moreover on any returning branch
 the output attains **every** residue modulo $2^d$, because $3^o$ is
 odd. In contrast, fix $k=0$ or $4$ and any number of prescribed low
@@ -142,7 +142,7 @@ power of two. Exactly 0 and 4 are discontinuities of $F$ for the
 | Question | Answer and proof |
 |---|---|
 | What does a jump preserve? | [Lean](../../lean/Collatz/Landing.lean) proves exact sampling times, convergence, periodicity, escape to infinity and orbit intersection. The inputs $20(2^{18})^h$ first reach 1 in exactly $h+1$ jumps. |
-| How many predecessors? | [Inverse paths](INVERSE.md) give infinitely many for every index, including zero. For example $F(262144k+194180)=k$. The full distribution by odd count and a sparsity bound are proved there. |
+| How many predecessors? | [Inverse paths](INVERSE.md) give infinitely many for every index, including zero. For example $F(262144k+194180)=k$. A counting procedure, the exact mean by odd count and a sparsity bound are proved there. |
 | How much can one jump grow? | [Worst case](GROWTH.md) gives a sharp power bound with exponent $\log_2 3$, all equality cases, and logarithmic step cost. The ratio is unbounded. |
 | What happens on average? | [Exact return law](LAW.md) gives mean gap $262143/34528$, one-jump descent density $0.661332742116731\ldots$, geometric mean ratio $0.33552\ldots$, arithmetic mean ratio 1 and the power-law tail. These ratios use $L(x)/x$. |
 | How long does the typical trend last? | [Growing horizons](TYPICAL.md) gives first landing below or at $\sqrt{x}$ near $0.31736\log_2 x$ jumps, outside an exponentially small fraction in the bit length. This uses the Subspace Theorem estimate from the earlier study. |

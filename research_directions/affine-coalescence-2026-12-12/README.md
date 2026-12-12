@@ -8,7 +8,14 @@ follow the exponent difference and the affine offset for arbitrary time.
 The argument applies directly at the top of the ascents, so it also
 removes the original 59-step guard in the density result.
 
-**Main argument.** [Theorem A](COALESCENCE.md) proves that $X$ and
+**Direct descent.** [Theorems D and E](DESCENT.md) resolve the report's
+relative long-ascent test. For $h=\lfloor B/3\rfloor$ the fraction
+without direct descent by $2B$ is exponentially small in $B$. The proof
+combines a two-dimensional Subspace Theorem estimate with counts of
+short blocks of parity digits. It extends to arbitrary fixed initial
+ascent fractions strictly between zero and one.
+
+**Coalescence.** [Theorem A](COALESCENCE.md) proves that $X$ and
 $3^dX+b$ coalesce at equal shortcut time on a fraction
 $1-O_{d,b}(n^{-1/2})$ of the full binary classes modulo $2^n$.
 The equality is an identity on the class. The proof uses a recurrent
@@ -105,7 +112,8 @@ $O(1/\sqrt{B-h})$. Indeed $2^{B-h}<a\le2^{B-h+1}$, leaving
 $M=2^{B-h}/27+O(1)$ choices. On the entire sample the same bound holds
 with the positive-integer comparison $2^{h-1}a-1$ using gap one.
 This addresses a different event from **direct descent** by time $2B$,
-which is still open here for $h=\lfloor B/3\rfloor$. In that regime
+handled separately in [Theorem D](DESCENT.md). In that regime, for
+$h=\lfloor B/3\rfloor$,
 the report proves that direct descent by $B$ is exponentially rare.
 
 ## What is missing for Collatz

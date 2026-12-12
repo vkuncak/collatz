@@ -1,6 +1,35 @@
 # Research continuation checkpoint
 
-## 12 December 2026 · Least counterexamples
+## 12 December 2026 · Affine pairs and direct descent
+
+The active branch is `research/affine-coalescence-2026-12-12` based directly on main at
+`c8d95ce40461909dc6ffd09900d6669e8022cfe5`. This is the merge commit
+of [PR #47](https://github.com/vkuncak/collatz/pull/47). Its second parent
+is the verified published head `c453c088eee2def5af9d8ec1e1f76205083cc5b1`.
+No other branch heads are imported. The lead owns the new research,
+proofs, checks and publication in [PR #48](https://github.com/vkuncak/collatz/pull/48).
+The first published checkpoint is `c7d97d27027b312c97534952e7f544fc2db53981`.
+
+* [Coalescence](research_directions/affine-coalescence-2026-12-12/COALESCENCE.md) gives a sharp order of
+  the exceptional fraction for affine identities on binary classes.
+  [Applications](research_directions/affine-coalescence-2026-12-12/README.md) include density-one
+  gap-one mergers on the full residual sequence, also within each
+  remaining parameter class in #47.
+* [Relative descent](research_directions/affine-coalescence-2026-12-12/DESCENT.md) gives the tail
+  estimate sought in Guide Section 6.8. The arithmetic input is a
+  fixed two-dimensional Subspace Theorem inequality. The argument
+  applies uniformly to arbitrary prescribed prefixes with a positive
+  linear number of free digits under the stated horizon condition.
+
+The report and guide are historical. The relative benchmark is now
+addressed in this supplement. Neither result supplies a pointwise
+induction rule. Seek a deterministic restriction on simultaneous
+failures, retaining the actual start. A density-zero exceptional set
+can still contain a particular parameter or a least counterexample.
+
+---
+
+## Historical checkpoint · 12 December 2026 · Least counterexamples
 
 The single active research branch is `research/survivor-constraints-2026-12-12`
 from main at `7e7fa809a5ff6d4d70744f4e0aa1b261d0bf077d`, following the merge of

@@ -42,12 +42,13 @@ def counts(n, selected=None):
     """Yield counts at each prefix length i, discarding unfinished splits.
 
     For selected=(row, r) seed just that row and exact run.
+    With r=None include all lengths for the selected row.
     All prefixes use the same M=max(2^20,64*n).
     """
     assert n >= 11
     if selected is not None:
         row, r = selected
-        assert row in ("A", "B") and r >= (6 if row == "A" else 7)
+        assert row in ("A", "B") and (r is None or r >= (6 if row == "A" else 7))
     M = max(BASE, 64*n)
     D = costs()
     minimum, maximum = min(D.values()), max(D.values())
@@ -62,9 +63,9 @@ def counts(n, selected=None):
                 b, c = nxt[a]
                 lo[b] += count
                 hi[c] += count
-        if selected is None or selected == ("A", i-5):
+        if selected is None or selected in (("A", None), ("A", i-5)):
             stage[i-4][SEED] += 1
-        if i >= 14 and (selected is None or selected == ("B", i-7)):
+        if i >= 14 and (selected is None or selected in (("B", None), ("B", i-7))):
             stage[i-5][SEED] += 1
         curr = {}
         for j, cs in stage.items():

@@ -1,0 +1,81 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Build completed successfully (95 jobs).
+'Collatz.ThreeHalves.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ThreeHalves.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ThreeHalves.Rows.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ThreeHalves.Run.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.replace_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.normalize_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.normalize_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.normalize_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.retainedStep_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.retainedStep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.stutter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.normalize_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.no_slower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.reaches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.normalize_reaches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.normalize_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.periodic_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.positive_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteEight.replace_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteFour.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteFour.replace_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteFour.normalize_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteFour.retainedStep_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteFour.no_slower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteFour.reaches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteFour.conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteFour.positive_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.DeleteFour.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Collatz.Loops
+replaying Collatz.Sparse.Time
+replaying Collatz.Sparse.Small
+replaying Collatz.Sparse.Density
+replaying Collatz.Sparse.Waiting
+replaying Collatz.Sparse.Potential
+replaying Collatz.Sparse.Recurrence
+replaying Collatz.Sparse.Cycle
+replaying Collatz.Sparse.Search
+replaying Collatz.Sparse.Words
+replaying Collatz.Sparse.Depth
+replaying Collatz.Sparse.Growth
+replaying Collatz.Sparse.Counting
+replaying Collatz.Sparse.Interval
+replaying Collatz.Sparse.Basic
+replaying Collatz.Lift
+replaying Collatz.PeriodicBounds
+replaying Collatz.Repetitions
+replaying Collatz.Landing
+replaying Collatz.DeleteEight
+replaying Collatz.Sparse
+replaying Collatz.Rank
+replaying Collatz.Modification
+replaying Collatz.ThreeSmall
+replaying Collatz.Retained
+replaying Collatz.Periodic
+replaying Collatz.FourHalves
+replaying Collatz.BinaryCount
+replaying Collatz.BinaryWords
+replaying Collatz.Dynamics
+replaying Collatz.ThreeHalves
+replaying Collatz.Residues
+replaying Collatz.Return
+replaying Collatz.Index
+replaying Collatz.Adjacent
+replaying Collatz.Compression
+replaying Collatz.Basic
+replaying Collatz.IndexHits
+replaying Collatz.Hit
+replaying Collatz.Branches
+replaying Collatz.DeleteFour
+replaying Collatz.Six
+replaying Collatz.Peaks
+replaying Collatz.PeriodicUniform
+replaying Collatz.AdjacentLanding
+replaying Collatz

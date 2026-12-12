@@ -75,14 +75,14 @@ private theorem lower {u : Nat} (hu : u%27 = 16) (h : u%4 = 3) :
     via (even (v := (3*u-1)/4) (by omega)) (by omega) (by omega)]
 
 private def Has (x z : Nat) : Prop :=
-  ∃ y, InS y ∧ y%8 ≠ 0 ∧ y ≤ 4*x+21 ∧ landing y = z
+  ∃ y, InS y ∧ y%8 ≠ 0 ∧ y ≤ 4*x+21 ∧ (y%4 ≠ 0 ∨ y < x) ∧ landing y = z
 
 private theorem prev {m n x : Nat} (e : T m = n) (hn : 1 < m) (hs : m%27 ≠ 20)
     (h : Has x (entry m)) : Has x (entry n) := by rwa [via e hn hs] at h
 
 private theorem finish {m n x : Nat} (e : T m = n) (hs : m%27 = 20)
-    (hm : m%8 ≠ 0) (cost : m ≤ 4*x+21) : Has x (entry n) :=
-  ⟨m,hs,hm,cost,Lvia e⟩
+    (hm : m%8 ≠ 0) (cost : m ≤ 4*x+21 ∧ (m%4 ≠ 0 ∨ m < x)) : Has x (entry n) :=
+  ⟨m,hs,hm,cost.1,cost.2,Lvia e⟩
 
 -- The prefix 10000 from u gives n = 80 mod 81. Each row is one
 -- progression modulo 729. The intermediate points must all avoid S.
@@ -225,7 +225,7 @@ private theorem one {v : Nat} (h : (8*v+1)%27 = 16) :
 private theorem left100 {u c : Nat} (hu : u%27 = 16) (e : 8*c = 3*u+1)
     (hc : c%2 = 1) : Has (8*u) (entry ((c-1)/2)) := by
   have r : c%27 = 23 := by omega
-  refine ⟨(u-3)/2,by unfold InS; omega,by omega,by omega,?_⟩
+  refine ⟨(u-3)/2,by unfold InS; omega,by omega,by omega,.inl (by omega),?_⟩
   have p : landing ((u-3)/2) = entry (2*c-2) := Lvia (odd (by omega))
   have q : entry (2*c-2) = entry (c-1) := via (even (by omega)) (by omega) (by omega)
   have z : entry (c-1) = entry ((c-1)/2) := via (even (by omega)) (by omega) (by omega)
@@ -241,7 +241,7 @@ private theorem down100 {u v : Nat} (hu : u%27 = 16) (e : 8*(4*v) = 3*u+1) :
 
 private theorem upper100 {u c : Nat} (hc : c%27 = 23) (e : 8*c = 3*u+1) :
     Has (8*u) (landing (2*c+1)) :=
-  ⟨2*c+1,by unfold InS; omega,by omega,by omega,rfl⟩
+  ⟨2*c+1,by unfold InS; omega,by omega,by omega,.inl (by omega),rfl⟩
 
 private theorem swap {x a b : Nat} (h : Has x b) (e : a = b) : Has x a :=
   e.symm ▸ h
@@ -268,12 +268,13 @@ private theorem after100 {u c : Nat} (hu : u%27 = 16) (e : 8*c = 3*u+1) :
     exact gen c hc (by omega)
   exact swap (upper100 hc e) ht
 
+set_option maxHeartbeats 500000 in
 private theorem main {u : Nat} (hu : u%27 = 16) (h : u%2 = 1) :
     Has (8*u) (entry u) := by
   induction u using Nat.strongRecOn with
   | ind u ih =>
     have high (eq : entry u = entry (3*u+2)) : Has (8*u) (entry u) :=
-      ⟨32*u+21,by unfold InS; omega,by omega,by omega,(upper hu).trans eq.symm⟩
+      ⟨32*u+21,by unfold InS; omega,by omega,by omega,.inl (by omega),(upper hu).trans eq.symm⟩
     by_cases h3 : u%4 = 3
     · let b := (3*u+1)/2
       have be : 2*b = 3*u+1 := by unfold b; omega
@@ -282,12 +283,12 @@ private theorem main {u : Nat} (hu : u%27 = 16) (h : u%2 = 1) :
       · have ep : landing (3*u-1) = entry u := by
           rw [lower hu h3,eb,lo,show (3*u-1)/4 = (b-1)/2 by omega]
         by_cases clear8 : (3*u-1)%8 ≠ 0
-        · exact ⟨3*u-1,by unfold InS; omega,clear8,by omega,ep⟩
+        · exact ⟨3*u-1,by unfold InS; omega,clear8,by omega,.inr (by omega),ep⟩
         let v := (3*u-1)/8
         have ev : 8*v = 3*u-1 := by unfold v; omega
         have hv : v%27 = 16 := by omega
-        obtain ⟨y,hy,ret,cost,eq⟩ := ih v (by omega) hv (by omega)
-        exact ⟨y,hy,ret,by omega,eq.trans ((start hv).symm.trans (by rw [ev,ep]))⟩
+        obtain ⟨y,hy,ret,cost,extra,eq⟩ := ih v (by omega) hv (by omega)
+        exact ⟨y,hy,ret,by omega,by omega,eq.trans ((start hv).symm.trans (by rw [ev,ep]))⟩
       · apply high
         rw [eb,hi,show 2*b+1 = 3*u+2 by omega]
         exact (entry_step (x := 3*u+2) (by omega) (by unfold InS; omega)).symm
@@ -305,14 +306,19 @@ private theorem main {u : Nat} (hu : u%27 = 16) (h : u%2 = 1) :
 
 /-- Every source with exactly three halvings has the same first landing
 as a retained source at most four times as large, plus 21. -/
-theorem replace {x : Nat} (hs : InS x) (h : x%16 = 8) :
-    ∃ y, InS y ∧ y%8 ≠ 0 ∧ y ≤ 4*x+21 ∧ landing y = landing x := by
+theorem replace_strong {x : Nat} (hs : InS x) (h : x%16 = 8) :
+    ∃ y, InS y ∧ y%8 ≠ 0 ∧ y ≤ 4*x+21 ∧ (y%4 ≠ 0 ∨ y < x) ∧ landing y = landing x := by
   unfold InS at hs
   let u := x/8
   have hu : u%27 = 16 := by unfold u; omega
   have h8 : x = 8*u := by unfold u; omega
   rw [h8,start hu]
   exact main hu (by omega)
+
+theorem replace {x : Nat} (hs : InS x) (h : x%16 = 8) :
+    ∃ y, InS y ∧ y%8 ≠ 0 ∧ y ≤ 4*x+21 ∧ landing y = landing x := by
+  obtain ⟨y,hy,clear8,cost,_,e⟩ := replace_strong hs h
+  exact ⟨y,hy,clear8,cost,e⟩
 
 theorem outside (k : Nat) : point k % 8 = 0 ↔ k%8 = 4 := by
   unfold point

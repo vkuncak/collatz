@@ -8,6 +8,15 @@ follow the exponent difference and the affine offset for arbitrary time.
 The argument applies directly at the top of the ascents, so it also
 removes the original 59-step guard in the density result.
 
+**Explicit comparison inside S.** [Theorems G–H](BRIDGE.md) give the
+smaller start $p=(9x-103)/16$ for every designated expanding prefix,
+at every repetition count. The comparison reduces to $Y,3Y+2$ at
+the exit. Half the classes after any exact additional odd run merge
+two steps later. On the other half the remaining pair is $k,9k+2$.
+[Theorem I](GLOBAL.md) shows why this pair matters. Proving ordinary
+orbit intersection for it for all positive $k$ is equivalent to
+Collatz. [Checks and scope](CHECKS.md) explain the finite calculations.
+
 **Pointwise obstruction.** [Theorem F](DELAYS.md) rules out every
 deadline depending only on the number of initial expanding returns
 in the prescribed stress family. The proof includes arbitrary

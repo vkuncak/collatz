@@ -26,6 +26,14 @@ The first published checkpoint is `c7d97d27027b312c97534952e7f544fc2db53981`.
   only on the initial repetition count can suffice, even allowing
   unbounded incoming arms.
 
+* [Explicit comparison](research_directions/affine-coalescence-2026-12-12/BRIDGE.md) gives a single
+  smaller member of S at every repetition count and an immediate
+  merger for the entire family with continuation `1^n00`. On
+  `1^n01` the comparison becomes k versus 9k+2. [Global proof
+  obligation](research_directions/affine-coalescence-2026-12-12/GLOBAL.md) shows the unrestricted
+  all-k intersection problem is equivalent to Collatz. Two examples
+  prove the need to allow unequal meeting times.
+
 The report and guide are historical. The relative benchmark is now
 addressed in this supplement. Neither result supplies a pointwise
 induction rule. Seek a deterministic restriction on simultaneous

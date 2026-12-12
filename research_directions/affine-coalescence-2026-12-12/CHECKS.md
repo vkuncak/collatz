@@ -6,6 +6,7 @@ Run from this directory in a checkout containing the component from
 
 ```sh
 python3 -B check_pairs.py
+python3 -B check_mersenne.py
 python3 -B check_delays.py
 g++ -std=c++17 -O3 -Wall -Wextra -Werror ../survivor-constraints-2026-12-12/check_anchors.cpp -o /tmp/collatz48-anchors
 /tmp/collatz48-anchors
@@ -64,6 +65,18 @@ disabled is rejected.
 The arbitrary number of additional odd letters is handled in the
 [proof](DELAYS.md) before the finite recurrences. No cap on that
 number is imposed in the proof or tested by extrapolation.
+
+## Pointwise restrictions and the simultaneous gap test
+
+[Theorems J and K](POINTWISE.md) use the rational Subspace Theorem.
+[Theorem L](ALL_GAPS.md) uses a finite table of all 40 possible gaps
+on the 59-bit cylinder and integer inequalities, with a separate
+asymptotic extension using the Subspace Theorem. The
+[checker](check_mersenne.py) recovers the ten rows before grouping,
+the delay class 225921 modulo 262144, and the three initial states
+for the sharpness argument. An early draft of the test expected the
+same intercept on both six-bit classes. Direct iteration gives -2
+and -1 respectively, as recorded in the proof.
 
 These checks are internal. There has been no external review or formal
 verification of this supplement. The earlier guide and report have

@@ -17,6 +17,16 @@ two steps later. On the other half the remaining pair is $k,9k+2$.
 orbit intersection for it for all positive $k$ is equivalent to
 Collatz. [Checks and scope](CHECKS.md) explain the finite calculations.
 
+**Individual Mersenne inputs.** [Theorems J and K](POINTWISE.md)
+restrict repeated factors of the actual parity word and prove that
+two high post-ascent paths meeting within linear time must agree at
+equal tail clocks on their full binary class. This is a necessity
+result and leaves existence open at individual exceptions.
+[Theorem L](ALL_GAPS.md) constructs classes that delay **every**
+smaller Mersenne comparison simultaneously, with unequal clocks
+allowed. In particular the early gap search has no uniform constant
+post-ascent deadline.
+
 **Pointwise obstruction.** [Theorem F](DELAYS.md) rules out every
 deadline depending only on the number of initial expanding returns
 in the prescribed stress family. The proof includes arbitrary

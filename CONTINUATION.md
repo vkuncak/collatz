@@ -34,7 +34,12 @@ The first published checkpoint is `c7d97d27027b312c97534952e7f544fc2db53981`.
   all-k intersection problem is equivalent to Collatz. Two examples
   prove the need to allow unequal meeting times.
 
-The report and guide are historical. The relative benchmark is now
+* [Individual Mersenne words](research_directions/affine-coalescence-2026-12-12/POINTWISE.md) restrict
+  long repeated factors and high meetings. The [all-gap delay](research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md)
+  rules out a constant post-ascent time even with a variable smaller
+  exponent. All three new scripts are listed in the [verification record](research_directions/affine-coalescence-2026-12-12/CHECKS.md).
+
+The earlier report and guide are historical. The relative benchmark is now
 addressed in this supplement. Neither result supplies a pointwise
 induction rule. Seek a deterministic restriction on simultaneous
 failures, retaining the actual start. A density-zero exceptional set

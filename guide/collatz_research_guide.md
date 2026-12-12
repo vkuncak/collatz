@@ -2,15 +2,15 @@
 title: "Collatz: A Research Guide and Continuation Handbook"
 subtitle: "Foundations, conditional theorems, literature, and the complete project record"
 author: "Collatz Research Project"
-date: "9 December 2026"
+date: "12 December 2026"
 lang: en
 ---
 
-**Research status:** Collatz remains unproved. This guide distinguishes established results, implications with open premises, and finite evidence.
+**Collatz remains unproved.** This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**Source snapshot:** consolidated main after PR 45.[^guide-source-snapshot] The companion source and result catalogues preserve exact provenance. The new guide does not replace or revise the frozen 484-page report.
+**12 December edition.** Chapters 4–6 explain the new results on smaller sources, exceptional Mersenne inputs and direct descent. The companion report gives the detailed proofs in Part VIII.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: Exact source commit: `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `bcde9ab0154024779db0d7970cc2959f23690932`.
 
 ## Reading map
 
@@ -24,7 +24,7 @@ lang: en
 8. [The project record: families, experiments, and verification](#8-the-project-record-families-experiments-and-verification)
 9. [Resuming the research](#9-resuming-the-research)
 10. [Complete component register](#10-complete-component-register)
-11. [Inherited report result register](#11-inherited-report-result-register)
+11. [Report result register](#11-report-result-register)
 12. [Bibliography and external-source provenance](#12-bibliography-and-external-source-provenance)
 
 # 1. The problem, the project, and how to read this guide
@@ -97,21 +97,22 @@ then develops the current sufficient-set program and the older
 arithmetic program. It finishes with density and symbolic methods,
 a complete repository map, and a concrete resumption protocol.
 
-The comparison baseline is consolidated main after PRs 42 through 45
-were merged.[^comparison-baseline] The compiled predecessor is the
-484-page report at
-[research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf).
-Its source snapshot is separately pinned in its manifest. Its later
-supplements are integrated here as mathematical content; its original
-PDF and frozen records are preserved.
+This edition follows the [535-page report](../research_report/collatz_ordinal_report.pdf), including the research merged in pull requests 47 and 48. The two books serve different purposes. Read Chapters 4–6 here for the working examples and choices of comparison. Turn to Part VIII of the report for the full proofs, finite tables and estimates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
 
-[^comparison-baseline]: Exact comparison commit:
-    [59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2](https://github.com/vkuncak/collatz/commit/59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2).
+| Question | Guide results | Report sections |
+|---|---|---|
+| How do I compute a first return to the sufficient set? | S1, S30 | 64 |
+| Which prefixes could survive, and for how long? | S24–S26 | 52–56 |
+| Can we choose a smaller member of the same set? | S27–S29 | 60 |
+| Does a different ascent length help? | E24–E26, D11 | 57–59 |
+| What holds for an individual exceptional input? | E27–E29 | 62–63 |
+| Why do the affine starts usually meet? | D10 | 58 |
+| What controls parity beyond the free digits? | D12–D13 | 61 |
 
 “Complete” has two meanings in this guide. The tutorial gives a
 coherent account of every project strand and the principal theorems
 needed to work on it. The accompanying source and result catalogues
-make every baseline file and every compiled result statement
+make every baseline file outside the guide and every compiled result statement
 recoverable, including details and historical proofs too specialized
 to repeat in the main narrative. The guide does not claim a new
 independent verification of every inherited proof.
@@ -186,8 +187,7 @@ before implying Collatz.
 Parity coding gives exact finite distributions over complete residue
 classes. Published almost-all theorems go much further, but they allow
 exceptions. A prescribed sparse family, or samples whose modulus grows with the
-scale, can lie inside ambient exceptional sets. The long-ascent project therefore asks for a
-**relative** estimate within a specified sample.
+scale, can lie inside ambient exceptional sets. Theorem D13 gives a **relative** estimate within the specified long-ascent sample.
 
 Symbolic and rational methods pursue a different kind of control:
 perhaps a surviving parity word must be too simple, too repetitive,
@@ -212,9 +212,9 @@ the literature map in Chapter 3 before selecting a technical chapter.
 - **To investigate a pointwise arithmetic contradiction:** read
   Chapter 5 in order. The exact actual-source contract comes before
   the carry and lattice criteria.
-- **To pursue a tractable analytic theorem:** read Chapter 6,
+- **To understand the relative descent result:** read Chapter 6,
   especially the distinction between free digits, ambient transfer
-  and the proposed sample-specific parity tail.
+  and the proved sample-specific parity bound.
 - **To investigate automated proof or ordinals:** read Chapter 7
   together with the formal-scope records in the catalogue. Identify
   which relation is being ranked before choosing a codomain.
@@ -905,9 +905,9 @@ The project's [holomorphic audit](../research_directions/related-work-dyadic-hol
 
 ## 3.12. A practical reading order
 
-For the primary research direction, read Monks et al. first, then the exact compiler in Chapter 4, then Stérin and complete tree certificates. Keep the annulus-17 family and early-clock options visible while designing a new language.
+For the primary research direction, read Monks et al. first, then the exact compiler in Chapter 4, then Stérin and complete tree certificates. Compare the early-clock obstruction of Theorem S26 with the later comparison in Theorems S27–S29. Theorem S30 gives a constructive proof of cycle sufficiency.
 
-For the secondary analytic direction, begin with the finite parity argument and the exact sample in Chapter 6. Read Inselmann's transfer lemma and Tao's first-passage framework with that sample's modulus and size written alongside every estimate. The first needed result is relative control of an explicitly defined bad event.
+For the secondary analytic direction, begin with the finite parity argument and the exact sample in Chapter 6. Read Inselmann's transfer lemma and Tao's first-passage framework with that sample's modulus and size written alongside every estimate. Theorems D12–D13 supply the relative estimate via the Subspace Theorem. The earlier ambient obstruction remains relevant to other transfers.
 
 For the older endpoint program, read the first-crossing identity, source-cylinder theorem and all remaining hypotheses in Chapter 5 before optimizing a lattice or invoking a Diophantine theorem. The next useful input has to connect actual-source behavior to the missing small-height witness or otherwise prove original-target descent.
 
@@ -990,6 +990,8 @@ $$
 This contradicts positive integrality. An orbit entering a nontrivial cycle or diverging would supply precisely such an infinite tail if it avoided $S$. $\square$
 
 **Interpretation.** The graph argument supplies a global hitting theorem. It does not make the successive visits to $S$ decrease. The independent reconstruction, its exact edge checks, and the primary-source audit are in [the global bridge](../research_directions/sufficient-set-mergers-2026-12-08/global/SUFFICIENT_SET_GLOBAL_BRIDGE.md) and [the source audit](../research_directions/sufficient-set-mergers-2026-12-08/global/PRIMARY_SOURCE_AUDIT.md).
+
+For a constructive version, Theorem S30 gives an explicit rank, a terminating first-return algorithm and its Lean proof. A visit to $S$ need not itself be smaller than the starting point.
 
 **Theorem S2 (proved implication; strong induction within $S$).** Suppose that for every integer $k\ge1$ there exist $0\le\ell<k$ and $a,b\ge0$ such that
 
@@ -1689,7 +1691,7 @@ Stérin's [*Binary expression of ancestors in the Collatz graph*, Theorem 1](htt
 
 The displayed construction has $2^k3^{k(k-1)/2}$ branches and alphabetic width $O(2^k3^{k(k+1)/2})$. At $k=25$, indiscriminate expansion is not a promising next experiment. This is a cost of the explicit construction, not a complexity lower bound on every implementation. Small complete pilots, lazy filtering, and reusable source families may be useful. The project has specified this language intersection, but has not implemented a uniform ancestor-language engine or proved its eventual success. See [Inverse and sufficient sets](../research_directions/sequence-existence-literature-2026-12-08/INVERSE_AND_SUFFICIENT_SETS.md).
 
-## 4.12. Rational centers, refined anchors, and the latest nonfindings
+## 4.12. Rational centers, refined anchors, and the early search
 
 The normalized endpoint has increasing ternary agreement with a fixed rational number. This is useful uniform guard information. It is not yet a mechanism forcing a smaller ancestor.
 
@@ -1724,7 +1726,7 @@ $$
 \le\frac{2135}{3^{4h+2}}2^{6h+6}<3\,2^{6h+6}.
 $$
 
-Thus the difference exceeds $78\,2^{6h+6}-8320>0$. One unproved word-family target is $k=4h+3$, $d\le6h+7$, plus the guard; it would have $\rho\le1/3$.
+Thus the difference exceeds $78\,2^{6h+6}-8320>0$. The candidate $k=4h+3$, $d\le6h+7$ with the guard would have $\rho\le1/3$. Its odd excess is just one, so Theorem S26 rules it out on the full stress classes for $h\ge15$.
 
 **Theorem S22 (proved conditional criterion; an early-clock uniform reduction).** Fix an integer $c\ge1$. Let $a_c=F^c(20)$. Consider all positive integers $x$ with $v_3(x-20)=17$ and actual prefix $W^c$. Let an inverse word $J$ have $k\le4c+14$ odd inversions and total length $d$, and suppose $J(a_c)\equiv20\pmod{27}$. Put
 
@@ -1754,7 +1756,7 @@ $$
 
 For $\rho<1$, the difference from $x$ decreases as $x$ increases, so its negative value at the lower bound proves strict size. The equality-slope case has constant displacement $s-20<0$. $\square$
 
-**Interpretation.** One successful fixed $c$ and word would handle every stressed prefix with $h\ge\max(c,15)$, using an earlier meeting point. Existence of such a word is unproved. The center $F^c(20)$ need not be an actual iterate of $20$: it is an affine rational anchor. Actualness belongs to $x$ and its proved prefix.
+**Interpretation.** One successful fixed $c$ and word would handle every stressed prefix with $h\ge\max(c,15)$, using an earlier meeting point. Theorem S26 below rules out such a word on the full stress classes. The center $F^c(20)$ need not be an actual iterate of $20$: it is an affine rational anchor. Actualness belongs to $x$ and its proved prefix.
 
 The fixed center $a_*=-65/17$ gives only $v_3(F^c(x)-a_*)=4c+4$, hence the weaker guard range $k\le4c+1$. In particular a word with $k=4c+1$, $d\le6c$, and $J(a_*)\equiv20\pmod{27}$ would have $\rho\le1/3$ and be smaller, since
 
@@ -1765,7 +1767,7 @@ $$
 
 The refined anchor retains thirteen extra ternary digits. Similarly the post-exit anchor $G(F^h(20))$ has precision $4h+19$, allowing uniform guards through $k\le4h+16$, compared with $k\le4h+3$ at $2135/2176$.
 
-The latest bounded pilot explored inverse words through length 30. At $-65/17$, it retained 8,912 states at depth 30 and found 1,999 terminal-$S$ records over all depths, none with a contracting coefficient at its smallest supported early clock. Equality was the original reverse cycle $(EEOOOO)^c$, returning $x$ unchanged.
+The December 9 pilot explored inverse words through length 30. At $-65/17$, it retained 8,912 states at depth 30 and found 1,999 terminal-$S$ records over all depths, none with a contracting coefficient at its smallest supported early clock. Equality was the original reverse cycle $(EEOOOO)^c$, returning $x$ unchanged.
 
 The refined-center pilot used $c=1,\ldots,5$, full guard range $k\le4c+14$, and the same length bound. Terminal-$S$ counts were $1991,1983,2002,1998,1999$, respectively. None had $\rho<1$. All equality-slope records had $J(a_c)=20$, so none gave a decreasing displacement. Both exact-annulus CRT bases were prepared for the size check, but no strict-contraction candidate reached it.
 
@@ -1785,19 +1787,128 @@ A source-preserving resolver should retain the original $x$ or its exact paramet
 
 Termination is a premise, not a consequence of having finite local operations. A well-founded rank can establish it, but a system permitting weak transitions must also exclude an infinite path consisting only of weak transitions. Theorem R9 in Chapter 7 states and proves that general weak/strict transition criterion. Conversely, requiring a finite complete cover of every infinite-adic branch can be stronger than necessary: it is also legitimate to prove that all infinite unresolved branches are unrealizable by ordinary positive integers. The exact valuation countdown for repeated $111100$ is one example of such an exclusion. No forcing theorem presently reduces every unresolved Collatz branch to that one word or to an already controlled symbolic class.
 
-**Open objective S-A (local unbounded-family milestone).** Find a fixed early clock $c$ and a finite, exhaustive partition of the sources
+The original objective of covering both annulus classes at a fixed early clock is impossible by Theorem S26 below. The global objective remains Theorem S2 or an appropriate closed-domain variant of S3. We now derive restrictions on a least counterexample and a smaller source that succeeds on an explicit family at every depth.
+
+## 4.14. Which prefixes can a least counterexample have?
+
+An actual orbit supplies a different test at every time. Suppose $x$ is the least nonconvergent member of $S$. Write $U$ for the first $t$ parities, $k$ for its odd count and $z=T^t x$. A competing word $V$ of length $d$ with $l$ odd inputs has formal map $T_V(y)=(3^l y+B_V)/2^d$. Its **terminal address** is $T_V(20)$ modulo $3^{l+3}$, with powers of two inverted modulo this power of three. Matching the address of $z$ makes the inverse start an integer in $S$ by Theorem S6. Minimality then forces $y\ge x$.
+
+**Theorem S24 (the correction product and a shortest word).** On a single positive shortcut orbit the product of $1+1/(3v)$ over any set of distinct odd states $v$ coprime to three and at least $3\cdot2^{69}$ is below $5/4$. Suppose the $t$ inputs in $U$ are distinct and its odd inputs satisfy this height hypothesis. If $T_V(20)\equiv z\bmod 3^{l+3}$, then
 
 $$
-v_3(x-20)=17,\qquad \text{actual prefix }W^c,
+\frac{3^l}{2^d}<\frac54\,\frac{3^k}{2^t}.
 $$
 
-with a valid smaller-$S$ merger rule on every part. Alternatively, construct an explicit unbounded-$h$ rule for the exact stress coordinates of Theorem S19, or a proved decreasing transition on every remaining parameter class. A single word satisfying Theorem S22 would be a particularly transparent solution. No such cover is presently known in this project.
+Among all words with $k$ odd inputs and the address of $U$, the actual word is shortest. Among these shortest words it uniquely maximizes the numerator offset.
 
-This milestone is smaller than the global objective: it covers a specific residual class, not every member of $S$. Success should be measured by an exhaustive family theorem or a well-founded transition retaining its complement. An increasing success percentage at fixed depth, a new isolated CRT cylinder, or a longer list of examples does not supply that implication.
+**Why the product matters.** Bounding every correction by a constant slightly larger than one would introduce an uncontrolled power of $t$. Instead, [report `52](../research_report/sections/december_least.tex) bounds the sum of their logarithms by $21/100$ over the whole set. In each interval of $3\cdot2^j$ consecutive integers, sort states by the odd count during the next $j$ steps. Each word allows at most two starting units. Each fixed count puts the endpoints in a shorter interval when the multiplier is small. Take the better of the word count and the recursive interval bound. At most $j$ states immediately preceding cycle entry need removal to make $T^j$ injective, charged once over all counts. The [exact recurrence and tail estimate](../research_directions/survivor-constraints-2026-12-12/SHORTEST.md) prove the uniform bound. The height hypothesis may be kept explicit, or deduced for a counterexample from the published verification below $2^{71}$ discussed in Chapter 3.
 
-**Open objective S-B (global completion).** Establish the hypothesis of Theorem S2, or a generalized closed-domain version of Theorem S3, by a source-complete resolver satisfying Theorem S23. This must handle the complement of every displayed family, including sources without the selected expanding prefix. The report and supplements provide exact leaf verifiers, useful whole-family leaves, and several rigorous obstructions to incomplete proposals. The remaining theorem is the existence and completeness of the decreasing resolution itself.
+Now $x\le y\le 2^dz/3^l$, while the product gives $z<(5/4)x3^k/2^t$. These two inequalities prove the claim. With $l=k$, shortening the word by even one step gains a factor two. At tied length a larger offset lowers $y$. Equal offsets force $y=x$, whose actual word is unique. The test must hold at **all** eligible prefixes of the same source.
 
-## 4.14. Reading and continuation map
+## 4.15. Why an early meeting cannot cover the stress classes
+
+Return to $W=111100$ and put $A=6h+7$. The exact annulus has two units, specified by
+
+$$
+X_u=20+u3^{17},\qquad x\equiv X_u\pmod{3^{18}},\qquad u=1,2.
+$$
+
+Assume $h\ge15$ and the actual prefix $W^h0000011$. A smaller-$S$ meeting means $T^a x=T^b y$ with $0<y<x$ and $y\in S$. A bound on $a$ leaves $b$ unrestricted.
+
+**Theorem S25 (density with no bound on the incoming arm).** On any infinite positive progression with a fixed actual word of length $A$ and odd count $B$, the relative natural density admitting a smaller-$S$ meeting through time $A$ exists and is computable. Extend each meeting to time $A$ on the source. For each inverse word of length $d$ with $k$ odd inversions at the resulting endpoint, write $y=\rho x+\beta$, where $\rho=2^{d-A}3^{B-k}$. Retain $\rho<1$, or $\rho=1$ and $\beta<0$. The answer is the increasing limit of finite unions of the resulting integrality and membership congruences in the progression parameter.
+
+**Why infinite incoming lengths are legitimate.** The fixed-pair compiler alone only proves the finite part. In a block $H\le x<2H$ with $H=2^m$, count distinct endpoints from $y\le2H$ after at least $\lfloor m/4\rfloor$ steps. Up to height $4H^{1+1/2000}$ there are $O(mH^{0.995})$ of them by the [late endpoint lemma](../research_directions/survivor-constraints-2026-12-12/LATE.md). The map from $x$ to its endpoint is injective. Shorter words cost at most $2^{m/4}$ in rounding errors. For positive excess $q=k-B$, the sum of the remaining congruence weights at $q$ is bounded by a progression-dependent constant times $((8/3)^{8/5}/5)^q$. The base is strictly below one. This controls the discarded tail while finite unions handle overlaps exactly.
+
+**Theorem S26 (delay even after more odd steps).** Fix $h,u$ as above and prescribe $n\ge0$ more odd steps. One may further fix any finite binary continuation. For **every** meeting through $a\le A+n$,
+
+$$
+o_b(y)-o_a(x)\ge \max\{21,v_3(x-X_u)-2\}.
+$$
+
+The relative natural density of sources with any such meeting is strictly below $\delta_1=0.009$ for unit one and $\delta_2=0.024$ for unit two. With no further continuation the same upper bounds hold as upper limits in $[2^m,2^{m+1})$ for varying $h+n\le m/2000$ with $h\ge15$.
+
+**How to use the bound.** For $n=0$, [``53–55](../research_report/sections/december_density.tex) use the two small anchors $X_u$ to force excess and then count the permitted inverse congruences using S25. At the first $4h+2+15$ odd inversions from the padded exit the depth must already be at least $A+27$. [The extended calculation](../research_directions/affine-coalescence-2026-12-12/DELAYS.md) treats all $n$ by removing the odd run in the inverse calculation. The finite center, anchor and residue tables are proof inputs. They are documented in the [survivor](../research_directions/survivor-constraints-2026-12-12/CHECKS.md) and [delay](../research_directions/affine-coalescence-2026-12-12/CHECKS.md) checks.
+
+Fix $h$ and any proposed deadline $f(h)$. Choose $n$ so that $A+n\ge f(h)$. S26 leaves infinitely many integers without a meeting by that deadline. Even at $h=15$ the moving bound gives infinitely many inputs needing more than $\lfloor\log_2(x)/2000\rfloor$ source steps, with infinite waiting allowed. Thus the premises of S22 cannot hold on the full family.
+
+There is a useful check in the opposite direction. If $h\ge45$ and we count **all** $2^{6h}$ refinements after the exit, a fraction of at least $1-e^{-0.03h}$ have a smaller-$S$ meeting by $12h+7$. Indeed $x>64^h$, the exit value is below $(81/64)^h x$, and $R\le3.3h$ odd inputs in the next $6h$ steps suffice. Lift the endpoint into $S$ by at most 17 doublings. The ratio to $x$ is below $2^{18}3^{7.3h}2^{-12h}<1$. Hoeffding's inequality gives the stated fraction. An all-odd refinement can remain exceptional at each $h$. This explains how high coverage and unbounded delays coexist.
+
+## 4.16. Choose a smaller source before looking at the continuation
+
+**Theorem S27 (a comparison for every repetition count).** For $h\ge1$ and any $x\in S$ with actual prefix $W^h0000011$, define
+
+$$
+p=(9x-103)/16,\qquad Z=T^A x,\qquad Y=T^{A-4}p.
+$$
+
+Then $0<p<x$, $p\in S$ and $Z=3Y+2$. There is no annulus restriction.
+
+**Proof.** The companion $v=(x-14)/3$ has residue 43 modulo 64 when $x$ has residue 15. Its word $110101$ sends it to $(81v+101)/64=(F(x)-14)/3$. This preserves the relation across each expanding block. Four steps from the initial $v$ give $p$. Its formula proves positivity and strict size, and $9\cdot20-103\equiv16\cdot20\bmod27$ proves membership. At the exit the source and companion residues are 96 and 70 modulo 128. The words $0000011$ and $0110000$ send the states $r$ and $(r-14)/3$ to $(9r+160)/128$ and $(3r-32)/128$. Substitution gives $Z=3Y+2$. $\square$
+
+Write $n=v_2(Z+1)=v_2(Y+1)$. Both paths take $n$ odd steps, preserving the relation. The new companion $Y_n$ is even. There are exactly two possibilities.
+
+| $Y_n$ | Source continuation | Pair two steps later, source first |
+|---|---|---|
+| $4k+2$ | $1^n00$ | $3k+2,\ 3k+2$ |
+| $4k$ | $1^n01$ | $9k+2,\ k$ |
+
+For example, the first row follows by halving $12k+8$ twice and applying one even and one odd step to $4k+2$. The actual equality is $T^{A+n+2}x=T^{A+n-2}p$. The original clocks differ by four.
+
+**Theorem S28 (waiting after an exact run).** Fix $h,n$ and any ternary class refining $20\bmod27$. On the resulting progression with exactly $n$ additional odd steps, the fraction missing $T^{A+n+t}x=T^{A+n-4+t}p$ has relative natural density between $c/\sqrt t$ and $C/\sqrt t$ for $t\ge1$, with absolute positive constants. Exactly half succeed at $t=2$.
+
+**Proof.** With ternary modulus $3^a$, the source step is $3^a2^{A+n+1}$, since the first even input is fixed. Thus $P=Y_n/2$ runs with odd step $3^{a+4h+1+n}$. Its parity gives the two rows equally often. After one step the pair is $3P+1,P$. Apply Theorem D10 in Chapter 6 to the remaining $t-1$ steps. On a failed binary class the nonzero affine difference vanishes at most once, contributing zero density at fixed $t$. The first-step pair is distinct. $\square$
+
+On an interval of $M$ successive parameters the failure fraction is $O(t^{-1/2}+2^t/M)$. On the annulus with $h\ge15$, let $\mu$ be the earliest possible source clock over **all** smaller members of $S$. Subtracting S26 gives relative density at least $1-\delta_u-C/\sqrt t$ for $A+n<\mu\le A+n+t$, and at least $1/2-\delta_u$ for $t=2$. No independence is needed.
+
+## 4.17. Why the remaining pair is a global problem
+
+Write $a\sim b$ if the two trajectories intersect at any two nonnegative times. For $k=2$, the remaining pair $2,20$ reaches one after one and six steps respectively. Both converge, yet the two-cycle keeps them out of phase forever. [Two actual annulus examples](../research_directions/affine-coalescence-2026-12-12/BRIDGE.md) show the same effect at $h=15$.
+
+**Theorem S29 (unrestricted intersection).** Each of the following statements is equivalent to Collatz.
+
+1. $k\sim9k+2$ for every positive $k$.
+2. $v\sim3v+2$ for every positive $v$.
+
+**Proof.** Convergence implies the first statement. Starting from $v,3v+2$, strip their common initial odd run. The two rows above prove that the first statement implies the second.
+
+Assume the second and choose the least nonconvergent positive $m$ coprime to three. Such a unit would exist if Collatz failed, by taking one odd step. It must be odd and greater than one. If $m=3v+2$, then $v$ is smaller and nonconvergent. If $3\mid v$, use the smaller unit $2v+1$ mapping to $m$ instead. In the remaining case $m\equiv1\bmod3$, put $v=(2m-2)/3$. Now $3v+2=2m$, so $v$ is nonconvergent. Its odd part $z$ is at most $v/2$ because $v$ is even. The unit $(3z+1)/2\le m/2$ contradicts minimality again. $\square$
+
+For any fixed clock bound $D$, take $k$ in the positive multiples of $2^D$. Through time $D$, one arm only halves, while the other has a positive constant term $T^t(2)$. Each time pair can give equality for at most one $k$. Thus a finite list of time pairs cannot suffice. The [global equivalence](../research_directions/affine-coalescence-2026-12-12/GLOBAL.md) concerns every positive $k$. The stress program can keep the exact restrictions on $k$ inherited from $x$, or switch to another smaller member of $S$. This is why the restriction to actual sources matters.
+
+## 4.18. A first-return map on the cycle visits
+
+A visit to $S$ need not be a return. Take $x=20$. It goes to $10,5,8,4,2,1$ and never visits $S$ again. On the other hand,
+
+$$
+47\to71\to107\to161\to242\to121\to182
+$$
+
+goes from one member of $S$ to another in six steps. Neither example requires a nontrivial cycle. The issue is how to decide when to stop searching without a known period.
+
+**Theorem S30 (Lean-verified first returns).** Every positive $x$ reaches $\{1\}\cup S$ in at most $R(x)$ shortcut steps for the rank below. From $x\in S$, take one step before running the search. This gives the first **positive** return or a proof that there is no return, within $1+R(Tx)$ steps. On visits belonging to nontrivial positive cycles the result is always a member of the same cycle in $S$. The resulting self-map preserves periodicity. Conversely any positive loop of the return evaluator gives a nontrivial shortcut cycle.
+
+**Proof.** For residues with $f=2,1,0$ in the table in Section 4.1 use $R(x)=48x,28x,16x$ respectively. For residues $5,10,16$ use $64x$, and for multiples of three use $128x$. Use $1,0,2+v_2(x+1)$ at residues $13,20,26$ respectively. These last three ranks are bounded by $4x$ for positive $x$.
+
+Outside the last three residues, let $w,w'$ be the current and following weights, using 4 as an upper weight for the last three. Checking residues modulo 54 gives $w'<2w$ on even steps and $5w'<3w$ on odd steps. For odd $x>1$ we have $T(x)\le5x/3$. Thus the rank strictly decreases. Residue 13 leads to 20. At 26 an even step leads to 13, and an odd step keeps the residue but removes one factor of two from $x+1$. The rank therefore decreases until a stop.
+
+Reaching one precludes any later visit to $S$. A nontrivial cycle cannot reach one. Its next visit occurs at or before any given positive period. Subtracting this first gap from the period and repeating recovers all visits. Conversely the positive gaps along a return loop add to a shortcut period. The trivial cycle never visits $S$. $\square$
+
+**Using the formalization.** The [Lean 4.37.0-rc1 project](../lean/README.md) proves the conclusion of S1 for both time conventions. The proof of `reaches_one_iff` justifies compressing the ordinary map. The type `CycleVisit` carries the hypotheses that a point lies on a nontrivial shortcut cycle and belongs to $S$. The function `enter` finds the first visit from any point of such a cycle. The function `cycleStep` maps `CycleVisit` to itself. Proofs are erased during execution.
+
+For concrete inputs use `next?`, the evaluator that requires no period witness. It rejects inputs outside $S$. On $S$ it returns `none` exactly when there is no later visit. A positive loop of `jumps` exists exactly when a nontrivial shortcut cycle exists, by [the formal loop theorem](../lean/Collatz/Loops.lean). A single successful return says nothing about periodicity.
+
+```lean
+import Collatz
+open Collatz
+#eval next? 47    -- some 182
+#eval gap 47      -- 6
+#eval next? 20    -- none
+#eval jumps 2 74  -- none, since 74 returns to 20
+```
+
+The rank may increase on leaving $S$. It bounds the time to **one** decision. It gives no bound on the number of successive visits before convergence. Finding an actual member of `CycleVisit` would itself settle the conjecture negatively. See [report `64](../research_report/sections/december_return.tex) and the [Lean checks](../lean/verification.txt).
+
+## 4.19. Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.
 
@@ -1808,7 +1919,7 @@ The sources below are the most direct entry points for continuing this chapter's
 - [Recursive prefix families](../research_directions/recursive-sufficient-set-2026-12-08/arithmetic/RECURSIVE_PREFIX_FAMILIES.md) and [exact source coverage](../research_directions/recursive-sufficient-set-2026-12-08/global/EXACT_SOURCE_COVERAGE.md): all eligible EE-seeded families, their fixed-source collapse, the excluded seventeenth annulus, and the finite-base obstruction.
 - [Generalized certificates](../research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md): the complete fixed-word compiler and normalized source coordinates.
 - [Inverse-language literature](../research_directions/sequence-existence-literature-2026-12-08/INVERSE_AND_SUFFICIENT_SETS.md): Stérin's exact fixed-budget language, the odd-budget barrier, and source-preserving graph requirements.
-- [Latest assessment](../research_directions/strategy-assessment-2026-12-09/POST_REPORT.md): uniform-center criteria, refined anchors, bounded nonfindings, and precise continuation conditions.
+- [December 9 assessment](../research_directions/strategy-assessment-2026-12-09/POST_REPORT.md): uniform-center criteria, refined anchors, bounded nonfindings, and precise continuation conditions.
 
 For external background on finite parity coding and its $2$-adic interpretation, see [Bernstein–Lagarias](https://websites.umich.edu/lagarias/doc/bernstein.pdf) and [Laarhoven–de Weger, *The Collatz conjecture and De Bruijn graphs*](https://arxiv.org/pdf/1209.3495). For proof-producing complete-cover and rewriting methods, see [Applegate–Lagarias](https://arxiv.org/pdf/math/0103054) and [Yolcu–Aaronson–Heule](https://arxiv.org/pdf/2105.14697v3). Those methods motivate possible resolvers; none supplies the missing order-sensitive cover for the current annulus without an additional argument.
 
@@ -1835,6 +1946,7 @@ The chapter develops the program in the order needed to resume it:
 5. State the successive upper-bound criteria, preserving their different ledgers.
 6. Explain what source arithmetic and Diophantine approximation currently add.
 7. Identify the missing implication in each proposed contradiction.
+8. Compare smaller exponents, then test what can still fail at one exceptional input.
 
 The current primary project is smaller-source mergers in the sufficient set described in the preceding chapters. This older program remains useful as an actual-integer test and as a source of precise arithmetic subproblems. Its most flexible continuation target is first coefficient crossing within a generous proved budget, not necessarily the original linear deadline.
 
@@ -2938,9 +3050,110 @@ where $D$, the finite rational coefficient set $\mathcal A$, and a height consta
 
 With $M_t=2^t3^{-e(t)}$, the exact formula $g(W)=\sum_{[a,b)}(M_b-M_a)$ over maximal odd runs already gives the required size and height bounds with coefficients $\pm1$, but its term count grows with the number of runs. The missing conclusion is fixed-term compression, not boundedly many odd runs. If proved, the inherited sparse-offset exclusion would give eventual descent in that specified window. Effective exceptional indices and their finite certificates would remain separate. See [compression target](../research_report/sections/paper173_compression_target.tex) and [structured approximation program](../research_directions/structured-parity-approximation/README.md).
 
-## 5.13. Resume the program without changing its quantifiers
+## 5.13. A smaller exponent can work before descent
 
-The strongest remaining pointwise milestone is original-target descent or a valid smaller-source merger on an explicit unbounded parameter set. For a forward argument, the broad safe crossing budget should be the default quantitative objective. A new polynomial-in-$L$ theorem would fit it eventually; extending old carry estimates beyond $n\le3L-2$ requires new proofs.
+A second orbit can give a reduction while the first orbit remains high. In Sections 5.13–5.16 the subscript is the **exponent itself**, so $N_L=2^L-1$. The earlier notation indexed the family by $r$. After $L$ odd steps its state is $3^L-1$. With a smaller exponent $L-g$, take only $L-g$ initial steps on that arm. This difference in clocks is essential.
+
+**Theorem E24 (explicit aligned families).** Put $r=4+2^{54}j$, $L=2\cdot3^r+1$, $j\ge0$. On exactly 91,890 of the 262,144 classes of $j\bmod 2^{18}$ the specified two-gap identity test succeeds. For some $g\in\{9,7\}$ and $0\le t\le18$,
+
+$$
+T^{L+59+t}N_L=T^{L-g+59+t}N_{L-g}.
+$$
+
+The original path has stayed strictly above $N_L$ at every positive time through this meeting. A separate gap-one identity after 173 tail steps covers the disjoint class $j\equiv1\bmod2^{114}$.
+
+**Worked example.** Let $Z=T^{59}(3^L-1)$. Tracking the signed numerator, starting at $-1$ and replacing $C$ by $3C+2^i$ on odd step $i$ counted from zero, gives
+
+$$
+Z=\frac{3^{L+19}+1017098322077811559}{2^{59}}.
+$$
+
+The two other states after 59 steps are $Z+2$ for gap nine and $3Z-5$ for gap seven. Successive squaring gives $v_2(3^e-1)=2+v_2(e)$ for positive even $e$. Applying this twice shows that $v_2(Z_j-Z_{j'})=v_2(j-j')$. Thus $Z$ permutes the classes at each binary precision. In fact $Z_j\equiv167758+99889j\bmod 2^{18}$. For $j\equiv10\bmod16$ we have $Z=16m+8$, and
+
+$$
+\begin{aligned}
+16m+8&\to8m+4\to4m+2\to2m+1\to3m+2,\\
+16m+10&\to8m+5\to12m+8\to6m+4\to3m+2.
+\end{aligned}
+$$
+
+The [finite certificate](../research_directions/survivor-constraints-2026-12-12/GAPS.md) repeats the affine identity test on every lift through depth 18 and separately checks the 173-step identity. Even 77 halvings after the larger ascent leave the orbit above its source, since $L\ge163$. The no-descent conclusion here concerns the shorter test.
+
+**Corollary E25 (a separate version inside the sufficient set).** For each $L\ge163$ let $x=2^L a-1$ with $a>0$, $3^La\equiv3^{163}\bmod2^{59}$ and $2^La\equiv21\bmod27$. The same fraction $45945/131072$ of the $2^{18}$ further binary lifts gives a smaller-$S$ meeting by $L+77$.
+
+**Transfer.** In the definition of $Z$, replace $3^L$ by $3^La$. As $a$ varies by $27\cdot2^{59}$, the step of $Z$ is odd. This restores the same count. The comparison $y_g=2^{L-g}a-1$ must be lifted into $S$. At gap nine use $4y_9$. At gap seven, $y_7\equiv23\bmod27$ and the five inverse words in [report `57](../research_report/sections/december_align.tex) cover its nine lifts modulo 243. Their slopes are below 128 with nonpositive offsets. The lifted member is therefore smaller than $128y_7=x-127$. This extra argument is necessary because $N_L$ itself lies outside $S$.
+
+## 5.14. Transferring a binary estimate to the thin sequence
+
+**Theorem E26 (a fixed gap in relative density one).** Fix $g\ge1$. For any $M\ge2$ consecutive admissible parameters in any of the following rows with $L>g$, all but $O_g(M/\sqrt{\log M})$ admit
+
+$$
+T^{L+t}N_L=T^{L-g+t}N_{L-g},\qquad 0\le t\le\lfloor\log_2 M\rfloor .
+$$
+
+| Parameter varied | Exponent | Coordinate used | Lost bits $m$ |
+|---|---|---|---:|
+| $L$ | $L$ | $L=2s+i$ | 3 |
+| $r\ge0$ | $2\cdot3^r+1$ | $r=2s+i$ | 6 |
+| $j\ge0$ | $2\cdot3^{4+2^{54}j}+1$ | $s=j$ | 59 |
+
+**Proof.** Fix parity $i$ in the first two rows. The smaller state after its ascent is $X=3^{L-g}-1$, and the larger state is $3^gX+3^g-1$. Theorem D10 counts failed binary classes of $X$. Transferring that bound requires knowing how often each class occurs in the parameter interval. Successive squaring as above gives
+
+$$
+v_2(X_s-X_{s'})=m+v_2(s-s')
+$$
+
+with the values in the table. For $n=\lfloor\log_2 M\rfloor>m$ each class modulo $2^n$ fixes $s\bmod 2^{n-m}$, allowing at most $2^{m+1}+1$ occurrences on each row and parity. Multiply by the number of failed classes. Bounded $n\le m$ is absorbed in the constant. $\square$
+
+In particular **gap one alone suffices in density one**, even within each of the 170,254 classes missed by the short two-gap test. Each such progression has a fixed positive proportion of all parameters. Any fixed finite list of gaps works simultaneously in density one by a union bound. For the first $M$ parameters, except for $O(\log M)$ initial terms, $(3/2)^L>2^{\lfloor\log_2 M\rfloor}$. Thus these mergers can occur before descent. The gap-one failure order at this deadline is sharp on the $r$ and $j$ rows, even allowing both tail clocks through the deadline. [Report `63](../research_report/sections/december_allgaps.tex) gives the matching lower bound.
+
+## 5.15. What one prescribed exceptional input must satisfy
+
+Consider now the actual states $v_t=T^t(3^L-1)$ with no averaging. Let $j_t$ count odd inputs in the tail through $t$ steps. Put
+
+$$
+D_t=\kappa j_t-t,\qquad W_t=D_t-\min_{0\le s\le t}D_s .
+$$
+
+Here $W_t$ is the largest base-two logarithm of the multiplier over suffixes ending at $t$. If $D_t$ is a new minimum then $W_t=0$. This makes the next statement particularly restrictive.
+
+**Theorem E27 (repeated factors and rational centers).** For fixed $C,\epsilon>0$ and all sufficiently large $L$, simultaneously for $0\le i<j\le CL$ with $v_i\ne v_j$,
+
+$$
+v_2(v_j-v_i)\le \max(W_i,W_j)+\epsilon L.
+$$
+
+For $1\le t\le CL$, odd $b>0$, $H=\max(|a|,b)\le2^{CL}$ and $bv_t\ne a$,
+
+$$
+v_2(bv_t-a)\le W_t+2\log_2 H+\epsilon L .
+$$
+
+By parity coding the first left side is the common prefix length of the two future words, even if they overlap. In an interval starting at zero and staying above or at $N_L$, a repeated state is impossible on this linear horizon for large $L$. If also $W_t\le\gamma L$, all factors of length $\lfloor(\gamma+\epsilon)L\rfloor+1$ starting there are distinct. Taking $a=0,-1$, $b=1$ gives runs of length $o(L)$ following positive-time minima. For periods of length $o(L)$ use their rational fixed point, excluding exact equality.
+
+**Proof idea.** Expand $v_t=3^{L+j_t}/2^t+E_t$ with $|E_t|\le(t+1)2^{W_t}$. A long common prefix makes $Z=2^{i+j}(v_j-v_i)$ highly divisible by two, yet close in the real absolute value to $X-Y$, where $X=2^i3^{L+j_j}$ and $Y=2^j3^{L+j_i}$. With coordinate forms at 2 and 3, and $X,Y,X-Y-Z$ at infinity, a violation gives an exponentially small product. The Subspace Theorem forces a fixed relation on a subsequence. Valuations then fix $j-i$, hence after subdivision $X/Y$. A second two-dimensional argument rules out that remaining fixed ratio. [The full argument](../research_directions/affine-coalescence-2026-12-12/POINTWISE.md) treats the rational-center bound and short cycles as well. No bound on $W_t$ itself follows. A lower bound on factor complexity does not establish the upper bound required by the earlier descent criterion.
+
+**Theorem E28 (unequal tail clocks require a low state).** For fixed $C,\eta>0$, all sufficiently large $L$ and any $1\le g<L$, suppose $T^i(3^L-1)=T^j(3^{L-g}-1)$ with $0\le i,j\le CL$. If both paths stay at least $2^{\eta L}$ after their ascents through the meeting, then $i=j$, the shorter ascent's tail has exactly $g$ more odd inputs, and the meeting is an identity on the full binary class modulo $2^i$.
+
+**Reason.** The products correcting the two leading terms differ from one by $O_C((L+1)2^{-\eta L})$. Two products of powers of two and three of at most exponential height cannot have ratio this close to one infinitely often without equality, by the fixed two-dimensional Subspace Theorem argument in `62. Unique factorization matches both exponents. Slopes agree, and agreement at one input matches the intercepts. For fixed $g$ and $0<\eta<\kappa/2$, the height hypothesis is automatic through $\lfloor(\kappa-2\eta)L\rfloor$ tail steps. The **total** clocks still differ by $g$.
+
+## 5.16. Why trying every smaller exponent has no constant deadline
+
+**Theorem E29 (simultaneous delay).** On the $j$ row of E26, for each $n\ge0$ a computable class of $j\bmod2^n$ excludes **every** $1\le g<L$ from
+
+$$
+T^{L+i}N_L=T^{L-g+u}N_{L-g},\quad 0\le i\le59+n,\quad 0\le u\le\lfloor L/2\rfloor .
+$$
+
+For fixed $0<\epsilon<1/\log_2(3/2)$ and all sufficiently large $L$ in these classes, the exclusion starts at time zero on both arms, with deadlines $L+59+n$ and $L-g+\lfloor(1/\log_2(3/2)-\epsilon)L\rfloor$. This latter threshold is ineffective and independent of $g,n$.
+
+**Construction.** Choose the unique lift $Z_j\equiv-1\bmod2^n$. At depth 18 it is $j\equiv225921\bmod262144$. The next $n$ source inputs are odd. For an aligned identity, the comparison must have an excess $d=l-g-19\ge0$ after 59 steps, where $l$ is its odd count. Thus $g\le40$. The [finite calculation](../research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md) leaves only gaps 1 through 10, with companion state $3^d(Z+1)-m$. Each has $m\le0$ or $m>2^d$. At the signed center $Z=-1$, agreement requires $T^t(-m)=-1$ with exactly $d$ even steps. In the first case the path is nonnegative. In the second, $d$ halvings cannot reduce the magnitude to one.
+
+For the elementary window, clearing powers of two makes the difference of leading powers divisible by a higher power of three than the signed offsets can reach. Both differences must vanish, forcing aligned clocks. The longer window uses the high-state argument of E28 with the exact formulas during the ascents. [Report `63](../research_report/sections/december_allgaps.tex) gives both bounds. These are ordinary integers with arbitrarily long finite delays. Choosing compatible lifts forever does not produce a single nonnegative integer parameter. Other smaller positive comparison sources remain available.
+
+## 5.17. Resume the program without changing its quantifiers
+
+Theorems E24 and E26 supply explicit unbounded merger families. A pointwise theorem must still handle the exceptional parameters. Theorem E29 rules out a universal constant tail deadline even if one can choose any smaller exponent. For a forward argument, the broad safe crossing budget should be the default quantitative objective. A new polynomial-in-$L$ theorem would fit it eventually; extending old carry estimates beyond $n\le3L-2$ requires new proofs.
 
 Within the restricted endpoint case, there are three concrete reopening conditions:
 
@@ -3292,7 +3505,7 @@ The simultaneous Lemma 2.13 application requires the still stronger $D>2\kappa/(
 
 ## 6.8. A source-specific tail criterion for descent by time $2b$
 
-The following implication was isolated in the strategy assessment. It gives a precise theorem to seek without assuming independence beyond time $b$.
+The following implication was isolated in the strategy assessment. Theorem D13 below establishes its tail hypothesis without assuming independence beyond time $b$.
 
 **Theorem D8 — a sufficient relative tail or exponential-moment estimate.** Let $h=\lfloor b/3\rfloor$, $N=2^{b-h}$, $q=2b-h$, and let $R_a$ count odd inputs during the first $q$ steps from $m_a=3^h a-1$, $N<a\le2N$. Put
 
@@ -3342,13 +3555,13 @@ This proves (6.10) and the implication from (6.11). Applying exponential Markov 
 
 For example, the **unproved** estimate (6.12) with $\lambda=0.2$ and $c=0.01$ would give decay rate approximately $0.0090385681b$. The theorem proves the implication, not this moment estimate. A valid relative estimate could leave every individual Mersenne input exceptional.
 
-An earlier cut offers an exact framework for attacking (6.11). At $t_0=b-\ell\ge h$, each parity cylinder has inputs $n=a_w+2^{t_0}r$ and images
+An earlier cut helps explain the proof of (6.11). At $t_0=b-\ell\ge h$, each parity cylinder has inputs $n=a_w+2^{t_0}r$ and images
 
 $$
 T^{t_0}(n)=c_w+3^{o_w}r,
 $$
 
-over an interval of $2^\ell$ parameters. No previous descent imposes linear inequalities in $r$, leaving an exact, possibly empty, interval. Retain each interval, its original source expression, and its prefix odd-count weight. The new task is an averaged discrepancy or moment bound over this family of affine progressions. A single interval supplies only $\ell$ additional free bits, ending again at time $b$. Cutting earlier alone does not extend the independent-bit window.
+over an interval of $2^\ell$ parameters. No previous descent imposes linear inequalities in $r$, leaving an exact, possibly empty, interval. Retain each interval, its original source expression, and its prefix odd-count weight. Theorem D12 uses a short-block discrepancy estimate on affine progressions. A single interval supplies only $\ell$ additional free bits, ending again at time $b$. Cutting earlier alone does not extend the independent-bit window.
 
 ## 6.9. Densities of certificate families and the interpretation of experiments
 
@@ -3364,7 +3577,116 @@ The final hypothesis is essential: an infinite union of finite exception sets ca
 
 There are also proved limitations. The complete one-odd-run inverse template covers a set of odd targets congruent to one modulo three with absolute natural density at most $79/1404$. Its complement in that ambient residue class has density at least $155/1404$. For Mersenne exponents the report separately controls the number of active rules and proves a positive lower density of missed exponents. A bare sum of cylinder weights would not justify that second infinite-union statement. See [inverse_density.tex](../research_report/sections/inverse_density.tex).
 
-Finite trajectory tables, numerical Fourier averages, scatter plots, and branch-frequency summaries are useful controls and conjecture generators. Their evidential content is their stated sample and stopping rule. Exact rational density enclosures become theorems only through a proved remainder estimate; a floating average is illustrative. Likewise, many scattered occurrences of a favorable phase pattern do not imply the estimate for one long initial block: order affects both offsets and accumulated size. Chapter 5 treats the project's explicit scattered-switch countermodels. The forward research criterion is a relative bound such as (6.11), or a source-arithmetic exclusion strong enough to remove a specified surviving word.
+Finite trajectory tables, numerical Fourier averages, scatter plots, and branch-frequency summaries are useful controls and conjecture generators. Their evidential content is their stated sample and stopping rule. Exact rational density enclosures become theorems only through a proved remainder estimate; a floating average is illustrative. Likewise, many scattered occurrences of a favorable phase pattern do not imply the estimate for one long initial block: order affects both offsets and accumulated size. Chapter 5 treats the project's explicit scattered-switch countermodels. The next sections prove the required relative bound and distinguish it from a statement about one specified source.
+
+## 6.10. Coalescence of two affine starts
+
+The question in Chapters 4 and 5 is whether two trajectories meet. At a fixed tail clock $n$, the stronger test of **identical equality on a binary class** makes this a counting problem. Two affine expressions agree on a whole class exactly when both slopes and both intercepts agree. A single accidental equality need not pass this test.
+
+**Theorem D10 (affine coalescence).** Let $d\ge0$ and $b$ be integers. Write $p_n$ for the fraction of classes $X\bmod2^n$ on which $T^nX=T^n(3^dX+b)$ fails to hold identically. For $n\ge1$,
+
+$$
+p_n\le C\frac{1+d+\log(1+|b|)}{\sqrt n}.
+$$
+
+Unless $(d,b)=(0,0)$ we also have $p_n\ge c/\sqrt n$, with absolute positive $C,c$. Among any $M\ge2$ consecutive terms of an odd-step progression, at most $O(M(1+d+\log(1+|b|))/\sqrt{\log M})$ fail the test at $\lfloor\log_2 M\rfloor$. Use positive starts for the orbit interpretation.
+
+**Where the square root comes from.** Reveal the binary digits of $X$ from low to high. After each step the two states are affine functions of the unused digits with odd slopes $3^i,3^j$. Sort by exponent and write $Q=3^D P+B$ with $D=|i-j|$, $H=|B|/3^D$. Both parities are individually fair, but their relation is already known. When $D>0$, an even $B$ keeps $D$ unchanged. An odd $B$ moves it up or down by one with equal probability. Ignoring waits gives a symmetric walk until it first hits zero.
+
+The waiting time through the next move at level $k>0$ has conditional mean at most $w_k=v_2(3^k-1)+2$, since waiting for $s$ equal parities requires $(3^k-1)P+B\equiv0\bmod 2^s$. We have $\sum_{k\le m}w_k\le5m$. From $d>0$ the embedded walk visits $k$ an expected $2\min(d,k)$ times before zero. Stop at zero or $m=\lceil\sqrt n\rceil$. Reaching $m$ first costs probability $d/m$ when $d<m$. Hence the expected time truncated at $n$ to hit zero is $O(d\sqrt n)$, and a return from zero costs $O(\sqrt n)$ after truncation.
+
+**Equal slopes still leave an intercept.** Let $\lambda=(1+\sqrt3)/(2\sqrt2)<1$, choose $\lambda<q<1$, and put $V=q^D\sqrt H$. The two parity cases give
+
+$$
+\mathbb E(V'\mid\text{past})\le (\lambda/q)V+q^{D-1}.
+$$
+
+The expected additive cost until a return is bounded by $q^{-1}+\sum_{k\ge1}2kw_kq^{k-1}<\infty$. The weight $q^D$ is crucial because the untruncated return time can have infinite mean. At returns, $\sqrt{|B|}$ therefore has a contracting conditional expectation up to an absolute additive constant. Applying the logarithm to one plus this quantity gives a uniformly negative expected increment outside a finite set.
+
+At a tie orient the pair as $P,P+b'$ with $b'>0$. For even $b'$ take $P$ even to halve the offset. For $b'\equiv3\bmod4$ two suitable digits reduce it to $(3b'-1)/4$. For $b'\equiv1\bmod4$, $b'>1$, they reduce it to $(3b'+1)/4$. Finally $8u+4$ and $8u+5$ both reach $3u+2$ in three steps. Thus from the finite set a bounded number of returns gives a uniformly positive chance of absorption. The drift controls the expected cost of a failed attempt. The [stopped expectation calculation](../research_directions/affine-coalescence-2026-12-12/COALESCENCE.md) gives $O(1+\log(1+|b|))$ expected further returns.
+
+Truncating each excursion at $n$ now proves the upper bound. For the lower bound, the embedded walk from one avoids zero for $n$ moves with probability $2^{-n}\binom{n}{\lfloor n/2\rfloor}$ by reflection. At zero with nonzero offset the pair must first leave for level one after stripping the offset's powers of two. Finally each class occurs at most twice among $M$ consecutive terms at depth $\lfloor\log_2 M\rfloor$. This transfers the estimate to ordinary integers. Chapter 5 proves a separate transfer for the much thinner Mersenne sequence.
+
+**Corollary D11 (an ascent of arbitrary length).** For $h\ge10$, $x=2^ha-1\in S$, $a>0$, a smaller member is
+
+$$
+y=4(2^{h-9}a-1)=(x+1)/128-4 .
+$$
+
+Among $M$ consecutive choices of $a$ in the resulting progression modulo 27, all but $O(M/\sqrt{\log M})$ merge with $y$ by source time $h+\lfloor\log_2 M\rfloor$, uniformly in $h$.
+
+**Proof.** Since $2^9\equiv-1\bmod27$, the expression in parentheses is 5 modulo 27. Halve $y$ twice, then take $h-9$ odd steps. At clocks $h-7$ and $h$ the states are $X=3^{h-9}a-1$ and $3^9X+3^9-1$. The step of $X$ is odd, so D10 applies. $\square$
+
+On the long-ascent sample intersected with $S$ this gives failure fraction $O(1/\sqrt{b-h})$ by time $b$ when $b-h\to\infty$. On the entire sample the same estimate holds using $2^{h-1}a-1$ and gap one. When $h=\lfloor b/3\rfloor$, direct descent by $b$ is exponentially rare. A merger can already have succeeded.
+
+## 6.11. Going beyond the freely varying digits
+
+After an initial word of length $h$ with $p$ odd inputs on $x=x_0+2^ha$, the endpoint has the form $m=3^pa+c$. Varying $a$ over $2^\ell$ consecutive integers gives exactly $\ell$ freely distributed parity digits. What permits estimates on a longer tail is an arithmetic bound for a **short later block**, averaged over the original interval of parameters. Put $\Delta=1-\kappa/2$.
+
+**Theorem D12 (uniform progression estimate).** Fix $C,\rho>0$. For nonnegative integers $p,\ell,F\le Cb$ assume
+
+$$
+\ell\ge\rho b,\qquad \ell+\kappa p-\Delta F\ge\rho b.
+$$
+
+Let $m=3^pa+c$ be positive throughout any $2^\ell$ consecutive integer parameters $a$, with arbitrary common integer $c$. For any fixed $\delta,\zeta>0$, outside a relative fraction $O(e^{-c_0b})$ with $c_0>0$, simultaneously for $0\le t\le F$,
+
+$$
+|o_t(m)-t/2|<\delta b,\qquad
+0\le T^t m-3^{o_t(m)}m/2^t\le2^{\zeta b}.
+$$
+
+The constants are uniform in the translate and the parameter interval. The threshold is ineffective.
+
+**The arithmetic step.** Write $N=2^\ell$, $Q=2^s$ and $\alpha=3^u/2^{t+s}$, where $t,s\ge1$, $u\ge0$, and all exponents are $O(b)$. Suppose for fixed $\gamma>0$ that
+
+$$
+s\le\ell-\gamma b,\qquad t+s\le\ell+\kappa u-\gamma b .
+$$
+
+Every arc of length $1/Q$ contains at most $8N/Q$ of the fractional parts $\{\alpha a+\beta\}$ for all large $b$, uniformly in the shift. To see why, suppose $1\le l\le Q$ and $|\alpha l-r|\le1/N$ for an integer $r$. Then $r>0$ by the second margin. Put $X=3^u l$, $Y=2^{t+s}r$. They differ since $l<2^{t+s}$. The product for $X,X-Y$ at infinity and the coordinate forms at two and three satisfies
+
+$$
+|X|\,|X-Y|\,|XY|_2\,|XY|_3\le l/N\le2^{-\gamma b}.
+$$
+
+The height is at most exponential in $b$. The [rational Subspace Theorem](../research_report/sections/paper173_algebra.tex) forces finitely many possible lines. Along unbounded violations $Y/X\to1$, forcing the excluded line $Y=X$. Dirichlet approximation therefore gives a reduced denominator $Q<l\le N$ with error at most $1/(Nl)$. Absorb the interval start into the shift. The rational grid moves each point by at most $1/l$, giving at most $(N/l+1)(l/Q+3)\le8N/Q$ hits.
+
+**Counting a later block.** Let $j=o_t(m)$. If the past word has maximum suffix log multiplier $W\le R$, the additive correction to $3^j m/2^t$ is at most $t2^R$. A specified next word of length $s$ prescribes the endpoint modulo $2^s$. Divide by $2^s$ and use the arc estimate with $u=p+j$. For a bad set $\mathcal B$ of such words the proportion of the original sample retained so far and now failing is at most
+
+$$
+8(t+1)(2+t2^R)\,|\mathcal B|/2^s.
+$$
+
+The factor $t+1$ counts odd totals. For each total we enlarge the count to the original interval, avoiding a sum over past words. At $t=0$ ordinary parity coding applies.
+
+**Iterating without an independence assumption.** Use a fixed number $J$ of blocks of length at most $\lfloor\rho b/4\rfloor$. Keep all prefix deviations within $\beta b$ on each block with $J\beta<\min(\delta,\rho/(4\kappa))$. This preserves both arithmetic margins with $\gamma=\rho/2$. Starting at $R_0=0$, prescribe $R_{i+1}=2R_i+rb$ and require the suffix bound $R_i+rb$ on **every prefix** of block $i+1$. Suffix log multipliers are subadditive under concatenation. For a fixed suffix the mean multiplier over binary words is one. Markov and a union bound therefore give an exponentially small tail in the permitted suffix bound. Combining this with Hoeffding's prefix bound, the loss at stage $i+1$ is at most
+
+$$
+\operatorname{poly}(b)\left(2^{-rb}+2^{R_i}e^{-2\beta^2 b/C}\right).
+$$
+
+Choose $r>0$ so small that $(2^J-1)r<\min(\zeta/2,\beta^2/(C\ln2))$. The sum is exponentially small, and $t2^{R_J}\le2^{\zeta b}$ eventually. This proves D12. [Report `61](../research_report/sections/december_descent.tex) records the full argument.
+
+## 6.12. The relative descent question is settled
+
+**Theorem D13 (first descent on the specified sample).** In Theorem D8, (6.11) holds with $O(Ne^{-c_0 b})$ in place of $o(N)$ for each fixed $\delta>0$. Outside an exponentially small relative exception, $T^{2b}n_a<n_a$. For every fixed $\epsilon>0$, the first descent time $\tau$, set to infinity on failure, satisfies
+
+$$
+\left|\tau(n_a)-\frac{\kappa}{2-\kappa}h\right|\le\epsilon b
+$$
+
+with an exponentially small relative exception. Thus the center of $\tau/b$ is about $1.273$.
+
+**Proof.** Use $p=h$, $\ell=b-h$, $F=2b-h$, $c=-1$. The second margin in D12 is $(7\kappa-6)b/6+O(1)$, so $\rho=1/2$ works eventually. This proves (6.11). For the first descent take $\zeta=1/2$. The initial $h$ steps strictly increase. After those steps the leading term divided by the **original** source has base-two logarithm
+
+$$
+(\kappa-1)h-\Delta t+O(1)\ \pm\ \kappa\delta b,\qquad 0\le t\le F.
+$$
+
+The additive correction to the ratio is between zero and $2^{-b/2}$. Choose $\delta$ small relative to $\epsilon$. Before the lower edge of the window the ratio exceeds one, and by the upper edge it is below one. Adding the initial $h$ steps to the crossing time gives the stated center. At $F$ the ratio is exponentially small. $\square$
+
+For any fixed $0<\alpha<1$, the concentration statement extends to $h=\lfloor\alpha b\rfloor$ by choosing $F$ just beyond $(\kappa-1)h/\Delta$. The $2b$ deadline above concerns $\alpha=1/3$. Restricting to $S$ costs a bounded factor in relative density. An endpoint below $n_a/2^{17}$ then lifts into $S$ by at most 17 doublings. No such estimate follows for a single prescribed Mersenne input from D12, since it has no free parameter interval. The [research proof](../research_directions/affine-coalescence-2026-12-12/DESCENT.md) also explains the uniformity when $\alpha$ stays in a compact subinterval of $(0,1)$.
 
 # 7. Symbolic trajectories, rational generators, and termination certificates
 
@@ -3660,7 +3982,9 @@ The project has several distinct verification layers:
 | Internal Lean developments | First-descent/termination equivalences, basin and checkpoint interfaces, affine transport, call ranks, actual phase guards and quadratic reset bounds | These implications do not discharge universal first descent or selector success |
 | Receipts, hashes and build logs | Identify files, versions, execution results and preservation scope | A receipt is provenance, not a mathematical proof |
 
-The internal Lean work is carried out in the set-coded universe of the pinned `jech-formal` development, with explicit `[ConLeche.SetTheory V]` hypotheses and its documented bootstrap assumptions. The audit records report no added `sorry` or new axioms in those modules; the usual reported kernel dependencies include `propext`, `Classical.choice`, and `Quot.sound`. The representation audit is not a consistency or conservativity theorem for the ambient set theory. The phase interface does not implement every concrete selector choice, clipping policy or coverage decision. See the initial [FORMAL_RESULTS.md](../collatz_ordinal/formal/FORMAL_RESULTS.md), subsequent cycle reports, and their individual receipts.
+The historical internal Lean work is carried out in the set-coded universe of the pinned `jech-formal` development, with explicit `[ConLeche.SetTheory V]` hypotheses and its documented bootstrap assumptions. The audit records report no added `sorry` or new axioms in those modules; the usual reported kernel dependencies include `propext`, `Classical.choice`, and `Quot.sound`. The representation audit is not a consistency or conservativity theorem for the ambient set theory. The phase interface does not implement every concrete selector choice, clipping policy or coverage decision. See the initial [FORMAL_RESULTS.md](../collatz_ordinal/formal/FORMAL_RESULTS.md), subsequent cycle reports, and their individual receipts.
+
+The independent [Lean 4.37 project](../lean/README.md) uses natural numbers in the standard library. It proves the bounded first-hit search, cycle sufficiency and the executable first-return correspondence of S30. The rank decreases up to the next stop. It can grow again after a return, so the search does not prove global termination.
 
 The next symbolic research milestone is consequently specific: exhibit a complete residual transition system and prove either its well-founded progress under R9, or that every unresolved infinite branch fails ordinary positive-integer realization under R1. Existing one-block countdowns, low-complexity exclusions and finite language decisions are useful components. A new argument must connect them to all actual surviving sources and account for changes of block, counter resets and target transport.
 
@@ -3670,14 +3994,9 @@ The next symbolic research milestone is consequently specific: exhibit a complet
 
 This chapter connects the tutorial to the older research files. It explains what each program contributed, why later programs changed direction, and which qualifications must travel with a result when it is reused. The uniform historical statements below are **inherited theorems proved in their cited sources**. The experimental results are inherited recorded checks. Preparing this guide does not rerun those experiments or independently recheck every inherited proof.
 
-The consolidated baseline is main after PRs 42–45.[^project-baseline] The [484-page report](../research_report/collatz_ordinal_report.pdf) remains the PR 42 edition. Its [source manifest](../research_report/source_manifest.json) freezes 1,107 sources at a separately pinned report snapshot.[^report-baseline] A file being present on current main therefore does not imply that its results appear in that PDF. The [report description and validation scope](../research_report/README.md) preserve that distinction.
+The report grew from 484 pages in the 8 December edition to [535 pages](../research_report/collatz_ordinal_report.pdf) on 12 December. Its [manifest](../research_report/source_manifest.json) now identifies 1,185 source files. [Report history](../research_report/history/) retains the earlier validation records. The guide indexes that report at its own publication checkpoint, identified in [PUBLICATION.md](PUBLICATION.md). Chapter 11 lists all statement environments in the compiled input graph.
 
-[^project-baseline]: Consolidated guide baseline:
-    [59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2](https://github.com/vkuncak/collatz/commit/59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2).
-
-[^report-baseline]: Frozen report source commit: `5cca3fd8ec9ff6c33f8fc05e6f0092652e52c146`.
-
-The PDF already includes the sufficient-set induction bridge, genuine two-arm merger examples, residual inverse families, refinements of all 63 exits from the repeated expanding block, and the endpoint, source-charge, lattice, density, and symbolic work. The later recursive constructor and exact coverage analysis, six annulus calibrations, fixed-word-pair compiler, and comparative assessment have separate records. Section 8.8 locates those additions.
+Part VIII incorporates the intervening recursive constructor, six annulus calibrations, fixed-word compiler and the later obstruction, coalescence, direct descent and individual-source results. The earlier parts retain the mathematical development that motivated those questions.
 
 Most earlier sources use $C$ for the shortcut map called $T$ in this guide. Their historical selectors $S_r$ are tiers of a certificate hierarchy; they are unrelated to the sufficient set $S=\{20\bmod27\}$. Always check these conventions before transferring a formula. The guide's [baseline source manifest](source_manifest.json) and accompanying catalogues provide file-level recovery; this chapter supplies the mathematical connections.
 
@@ -3819,7 +4138,7 @@ The [switching barriers](../collatz_ordinal/switching_barriers/REPORT.md) and [s
 
 ## 8.7. The precise scope of the formal development
 
-The Lean development works with an internal set-coded carrier under an explicit ambient set-theory hypothesis, using the pinned upstream Jech development. The [initial formal record](../collatz_ordinal/formal/FORMAL_RESULTS.md) proves equivalences among the appropriate basin, first-descent, and stopped well-foundedness properties, with the universal premises visible. The [second-cycle record](../collatz_ordinal/formal_cycle2/FORMAL_RESULTS_CYCLE2.md) gives intrinsic basin ranks and conditional checkpoint transfers. Neither supplies universal Collatz convergence.
+The earlier Lean development works with an internal set-coded carrier under an explicit ambient set-theory hypothesis, using the pinned upstream Jech development. The [initial formal record](../collatz_ordinal/formal/FORMAL_RESULTS.md) proves equivalences among the appropriate basin, first-descent, and stopped well-foundedness properties, with the universal premises visible. The [second-cycle record](../collatz_ordinal/formal_cycle2/FORMAL_RESULTS_CYCLE2.md) gives intrinsic basin ranks and conditional checkpoint transfers. Neither supplies universal Collatz convergence.
 
 Later modules formalize arithmetic and dependency interfaces. The [cycle-eight record](../collatz_ordinal/formal_cycle8/FORMAL_RESULTS_CYCLE8.md) includes exact ranks for unrestricted and quadratically bounded calls. The [cycle-ten record](../collatz_ordinal/formal_cycle10/FORMAL_RESULTS_CYCLE10.md) supplies actual maximal odd/even phases, their guards, and the squared-input bound. The [cycle-eleven record](../collatz_ordinal/formal_cycle11/FORMAL_RESULTS_CYCLE11.md) constructs the least positive crossing of a retained target $N\le n$ within an actual phase, or keeps its full endpoint if no crossing exists.
 
@@ -3829,17 +4148,19 @@ The recorded cycle-eleven replay used Lean 4.36.0 and audited 39 public declarat
 
 Cycle 12 has a [formal-preservation receipt](../historical/verification_cycle12/formal_preservation.json), not a new `formal_cycle12` theorem development. Its grammar and arithmetic additions have ordinary proofs and exact executable checks. Keeping that boundary explicit lets future formal work target the remaining refinement obligations precisely.
 
-## 8.8. The additions after the frozen report
+## 8.8. From the earlier report to Part VIII
 
-The [recursive sufficient-set component](../research_directions/recursive-sufficient-set-2026-12-08/README.md) upgrades a provisional idea in the PDF to full ordinary proofs. It constructs selected smaller-$S$ ancestors in arbitrarily deep neighborhoods $x\equiv20\pmod{3^N}$. Its [exact source-coverage theorem](../research_directions/recursive-sufficient-set-2026-12-08/global/EXACT_SOURCE_COVERAGE.md) is equally important: for a fixed source, eligible depths collapse to one deepest test, and the entire annulus $v_3(x-20)=17$ is missed. Reindexing overlapping descriptions does not create new chances for that source. A finite-base scheme using only direct ancestors cannot cover an infinite sufficient set, because it would place it inside the finite forward orbits of those convergent bases.
+The [recursive sufficient-set component](../research_directions/recursive-sufficient-set-2026-12-08/README.md) upgrades a provisional idea in the 8 December PDF to full ordinary proofs. It constructs selected smaller-$S$ ancestors in arbitrarily deep neighborhoods $x\equiv20\pmod{3^N}$. Its [exact source-coverage theorem](../research_directions/recursive-sufficient-set-2026-12-08/global/EXACT_SOURCE_COVERAGE.md) is equally important: for a fixed source, eligible depths collapse to one deepest test, and the entire annulus $v_3(x-20)=17$ is missed. Reindexing overlapping descriptions does not create new chances for that source. A finite-base scheme using only direct ancestors cannot cover an infinite sufficient set, because it would place it inside the finite forward orbits of those convergent bases.
 
 The [annulus calibration](../research_directions/annulus-forward-mergers-2026-12-08/README.md) finds six actual smaller-$S$ forward returns for the remaining stress classes. Each finite sample extends to an infinite progression by a contracting affine word. These are genuine uniform progression certificates, but each fixes extra binary digits; they neither cover the complementary refinements nor give a rule uniform in the repeated-block count.
 
 The [sequence-existence supplement](../research_directions/sequence-existence-literature-2026-12-08/README.md) makes fixed-word arithmetic complete: for supplied words on two orbit arms, it computes every same-set positive solution with a strictly smaller source. It also derives exact repeated-block/exit coordinates and reviews regular ancestor languages, exhaustive prefix codes, residue graphs, and mixed-base termination. Completeness for fixed words leaves the unbounded existence of suitable words unresolved.
 
-Finally, the [9 December assessment](../research_directions/strategy-assessment-2026-12-09/README.md) compares report and post-report work. It recommends a source-preserving forward/two-arm resolver on the sufficient set as the main global direction, the sample-specific long-ascent estimate as an independent analytic target, and actual Mersenne descent under the wider crossing budget as a secondary pointwise project. Its bounded probes and conditional criteria do not constitute a new uniform merger theorem.
+The [9 December assessment](../research_directions/strategy-assessment-2026-12-09/README.md) compares report and post-report work. It recommends a source-preserving forward/two-arm resolver on the sufficient set as the main global direction, the sample-specific long-ascent estimate as an independent analytic target, and actual Mersenne descent under the wider crossing budget as a secondary pointwise project. Its bounded probes and conditional criteria do not constitute a new uniform merger theorem.
 
-These additions sharpen the remaining obligation. A proposed continuation should say which actual sources it resolves, which residue classes remain, why its recursive obligations terminate, and where it uses independently known convergence. The catalogue preserves all earlier families; the next proof needs a mechanism connecting them to exhaustive coverage.
+The [survivor study](../research_directions/survivor-constraints-2026-12-12/README.md) rules out through-exit coverage on the exact stress classes, adds the correction product and shortest-word test, and constructs positive-density aligned mergers. The [affine comparison study](../research_directions/affine-coalescence-2026-12-12/README.md) extends the delay to arbitrary further odd runs. Its explicit smaller source reduces the complementary branch to an orbit intersection problem. On the analytic side it proves the relative descent test and a sharp coalescence estimate. Restrictions on one input and simultaneous delays show why both statistical results still leave pointwise work.
+
+The new finite controls were replayed for this edition. The [Lean project](../lean/README.md) separately proves cycle sufficiency and preservation under the return map of Theorem S30. Its six modules were replayed with the Lean kernel. The older verification receipts keep their original scope. [Verification details](VERIFICATION.md) distinguish these checks from the historical experiments.
 
 ## 8.9. Complex dynamics and the numerical explorer
 
@@ -3900,91 +4221,30 @@ The [explorer](../complex-explorer/index.html) implements these two functions, f
 
 # 9. Resuming the research
 
-## 9.1. The exact state of the project
+## 9.1. The current state of the proof
 
-The project has rigorous local reductions, explicit infinite families, source-dependent conditional implications, finite experimental controls, and several proved obstructions to simple globalizations. It does not have a proof that every positive integer descends, a proof that every sufficient-set member obtains a smaller-source merger, or a complete terminating resolver for the remaining classes.
+Collatz remains open. The sufficient-set induction of S2 still needs a valid reduction for each nonbase member. A smaller positive source outside $S$ is useful for ordinary induction, but cannot be substituted in S2. The [research log](../CONTINUATION.md) records the branch and any developments since this edition. [Publication details](PUBLICATION.md) separate the mathematics, the report and the guide.
 
-The current global objective is unchanged: prove Collatz. The most direct route in this repository is now the induction on $S$ in Theorem S2. The older Mersenne and endpoint work remains valuable where it can deliver descent below the original source or a usable merger. The long-ascent sample is a secondary test of whether a statistical argument controls the actual integers that motivated it. This priority follows the user's steering and the [9 December assessment](../research_directions/strategy-assessment-2026-12-09/README.md); it is a research judgment, not a theorem that one route must succeed.
+## 9.2. The next pointwise problem
 
-The guide is built from main after PR 45 was merged.[^resume-baseline] Its predecessor research head is an ancestor of that main.[^resume-predecessor] The guide's own publication is recorded in [PUBLICATION.md](PUBLICATION.md). Subsequent researchers should read the live [CONTINUATION.md](../CONTINUATION.md) before treating this dated snapshot as the current state.
+For $v_3(x-20)=17$ with actual prefix $(111100)^h0000011$, $h\ge15$, keep the exact coordinates of S19. S26 rules out every deadline depending on $h$ alone. S27 supplies $p=(9x-103)/16$, and S28 handles $1^n00$ after the exit. The next test is $1^n01$ for the **actual** remaining parameter $k$.
 
-[^resume-baseline]: Guide baseline commit: `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`.
+1. Recover $k$ from $x$ and keep its inherited constraints. Preserve the original target $x$, both clocks and the precise odd run length.
+2. Permit ordinary intersection of $k,9k+2$ at different times or exhibit a different smaller member of $S$. Requiring equal tail clocks can fail even for convergent trajectories.
+3. Apply S24 to every eligible prefix when arguing about a least counterexample. If a proof uses a convergence cutoff, identify its source and its exact role.
+4. Record the remaining classes after each rule. A complete recursive solution also needs total transitions, valid leaves and termination for each ordinary source, as in S23 and R9.
 
-[^resume-predecessor]: Predecessor research head: `c38ffb1d8e4f9e50948881e68ef15661d2ea9ff5`.
+Extending the claim to **every** positive $k$ would be equivalent to Collatz by S29. A proof restricted to the inherited $k$ would close one branch. The remaining members of $S$ would still require coverage.
 
-## 9.2. Priority 1: a source-preserving merger that survives unbounded expansion
+## 9.3. What the statistical results settle
 
-The next primary theorem should address a genuinely unbounded family of actual sources. The most discriminating current test is the exact annulus
+Theorems D12–D13 prove (6.11) with an exponential bound on the relative exception. The earlier obstruction D7 remains valid for the specific ambient transfer it analyzed. A new argument on the exceptional parameters must work when averaging over the interval is unavailable. Improving the rate alone leaves the same logical gap.
 
-$$
-v_3(x-20)=17,
-$$
+## 9.4. What to try on a Mersenne exception
 
-combined with an actual initial word
+Theorems E24–E26 give usable reductions, including gap one on a density-one subset of the residual sequence. E29 constructs simultaneous delays for **all** smaller exponents. A new comparison should allow a source-dependent clock or another smaller source. E27 and E28 are necessary conditions, with ineffective thresholds. Do not assume that high factor complexity forces descent.
 
-$$
-(111100)^h0000011,\qquad h\ge15.
-$$
-
-The family consists of positive ordinary integers satisfying the full CRT conditions in Theorem S19. It defeats the eligible recursive EE-seeded constructor and remains above its original start through the displayed prefix. Those statements do not exclude other inverse constructions, earlier meeting points, or later descent. They explain why a fixed-depth forward search or an improvement of the same constructor is not an adequate next theorem.
-
-A useful first result could take either form:
-
-1. An explicit rule, with parameters allowed to grow with $h$, producing $y\in S$, $0<y<x$, and actual words that meet from $x$ and $y$ for an entire source class. It must state the complement left by its guards and how that complement behaves as $h$ grows.
-2. A complete state transition system that retains every unresolved alternative and satisfies Theorem R9, or a corresponding well-founded proof-tree theorem. A residue split is complete only after all its cases have been discharged.
-
-Covering this annulus would still be an intermediate result. To finish the proof, the resulting reductions must combine with the other proved families to cover every unresolved member of $S$, or establish a domain-wide resolver. A successful stress test is not a substitute for the final coverage ledger.
-
-### Choose the certificate representation before searching
-
-A direct ancestor, an orbit meeting at an early forward checkpoint, and an orbit meeting after the expanding stretch are distinct search spaces. The direct-depth barrier applies to the first. The post-prefix length and odd-budget barriers apply to their stated meeting clocks. Neither justifies discarding early two-arm mergers.
-
-The full-anchor center identity in Theorem S22 is a promising organizer because it preserves thirteen additional ternary digits compared with the coarse periodic center. Use it to derive guards and size inequalities before enumeration. Retain $x$ as the strict comparison target. If a candidate has slope one, check its displacement instead of silently treating every slope-one word as identity; the recorded bounded experiment found only identity cases, which is a finite fact.
-
-The fixed-word-pair compiler is the reference semantics. Any acceleration by automata, inverse regular expressions, a solver or a macro language should produce data that can be expanded back into that semantics. A complete grammar needs a proof about all of its words and a proof that its successful source classes cover the required inputs. Those are separate obligations.
-
-### Keep the least-counterexample information
-
-The canonical representative on a dyadic ray supplies additional inequalities for a hypothetical least bad member of $S$. Theorems S4 and S5 retain those restrictions. They are usable information about the prescribed orbit, unlike independently choosing favorable residue representatives at later checkpoints.
-
-A new potential or rank should state where it uses that least-counterexample premise. It may depend on the original source, a guarded checkpoint, accumulated history or unresolved obligations. The fixed-feature no-go results in Chapter 7 do not rule out every such enriched state. Conversely, declaring the value to be an ordinal does not repair an unproved decrease.
-
-## 9.3. Priority 2: a relative theorem for the long-ascent sample
-
-Fix
-
-$$
-h=\lfloor b/3\rfloor,\quad N=2^{b-h},\quad
-n_a=2^ha-1,\quad N<a\le2N.
-$$
-
-The target is that the fraction failing to descend below $n_a$ by shortcut time $2b$ tends to zero. The exact prefix lands at $m_a=3^ha-1$. Theorem D8 reduces the target to a tail estimate for the odd count during the remaining $q=2b-h$ steps.
-
-One explicit sufficient estimate is
-
-$$
-\frac1N\sum_{N<a\le2N}
-\exp\!\left(0.2\left[R_a-\frac q2\right]\right)
-\le C e^{0.01b}
-$$
-
-for a constant $C$ independent of $b$. This estimate is unproved. It is useful because it names the exact deterministic sample and the exact statistic to control. Proving a weaker upper-tail estimate above any fixed $0<\delta<2/\log_2 3-7/6$ would already establish the relative density-one target.
-
-A concrete continuation is to expose a partial parity word, retain the exact interval of parameters surviving the original-target inequalities, and study the weighted affine pushforwards of those intervals. Chapter 6 explains why merely splitting earlier does not create more independent bits: without new arithmetic information the free window still ends at time $b$.
-
-Do not try to rescue the incompatible ambient exponents of Theorem D7 solely by improving numerical constants. A new theorem needs a different scope, such as a sample-specific bad-event estimate or a deadline estimate that avoids the all-time exceptional-set obstruction. Even success here could leave every pure Mersenne source exceptional; its significance would be relative control beyond the automatic parity window.
-
-## 9.4. Priority 3: retain a broad pointwise descent objective
-
-For the Mersenne program, the simplest useful continuation is not necessarily the old endpoint deadline. The first-crossing theorem permits a generous explicit odd-count budget. A polynomial bound in $L$ for the actual first crossing would eventually fit that budget and yield original-target descent.
-
-The two missing parts remain distinct: establish that the source has a crossing, and place it inside a proved offset budget. A theorem about every word that does cross need not establish the first part. A theorem about a family of formal words need not establish either part for the source.
-
-The inverse alternative remains concrete: provide an explicit unbounded set of parameters for which the candidate's divisibility, actual guards, positivity and strict size conditions all hold. A congruence solvable at every finite precision does not itself identify an ordinary parameter with the required unbounded property. The original [inverse targets](../historical/branch-plans-2026-12-08/inverse-certificates/TARGETS.md) remain available, with the historical branch assignment superseded by the current shared workflow.
-
-Further generic endpoint-lattice optimization is paused. Theorem E18 explains that four eligible rows already generate the entire congruence lattice at fixed position and precision. The reopening condition is a theorem connecting excessive charge on the prescribed orbit to the exceptionally small odd coefficient pair required by the endpoint exclusion. Changing the search algorithm or adding more generators at the same position does not establish that connection.
-
-The other constructive reopening condition is a source-specific occupation bound in one of the exact ledgers of E14 or E15. Choose the ledger first and retain its endpoint, entry, threshold and clock definitions. The older cutoff-nine weight, the full-exposure cutoff-nine weight and the full-exposure all-charge weight cannot be interchanged.
+Keep generic endpoint lattice optimization paused unless an argument connects excessive charge on the actual orbit to the required tiny odd pair. A direct descent proof below the original source or an exact smaller-source certificate can instead bypass that endpoint. The older quantitative alternatives remain in Chapter 5.
 
 ## 9.5. A standard record for a new result
 
@@ -4009,14 +4269,14 @@ Use the guide's theorem identifiers for the tutorial account. Use the original l
 |---|---|
 | [collatz_research_guide.md](collatz_research_guide.md) | The complete assembled guide, including all chapters and registers |
 | [collatz_research_guide.pdf](collatz_research_guide.pdf) | Typeset reading edition with contents, searchable mathematics and source links |
-| [source_index.md](source_index.md) | Every tracked file in the baseline, grouped by component |
+| [source_index.md](source_index.md) | Every baseline file outside the guide, grouped by component |
 | [source_manifest.json](source_manifest.json) | Exact source paths, byte counts, Git blobs and SHA-256 hashes |
 | [report_results.md](report_results.md) | Compact inherited statement index by original source and label |
 | [report_results.json](report_results.json) | Complete original statement and proof TeX from the compiled report input graph |
 | [bibliography_catalogue.json](bibliography_catalogue.json) | Consolidated references with every inherited bibliography variant and its provenance |
 | [VERIFICATION.md](VERIFICATION.md) | The checks performed for this guide and their limits |
 
-The catalogue is fixed to the stated main baseline. It does not silently absorb later changes. The complete source register includes old reports, logs and receipts as artifacts; it does not count them as independent discoveries or proofs. Bibliography inclusion likewise does not imply that every external note has been established.
+The catalogue is fixed to the report checkpoint outside the guide directory. It does not silently absorb later changes. The complete source register includes old reports, logs and receipts as artifacts; it does not count them as independent discoveries or proofs. Bibliography inclusion likewise does not imply that every external note has been established.
 
 ## 9.7. Build, inspect and reproduce
 
@@ -4024,8 +4284,8 @@ The guide is assembled from the ordered chapter files in [parts/](parts/). Their
 
 From the repository root, the guide's documented build is:
 
-    python guide/build.py
-    python guide/validate.py
+    python3 guide/build.py
+    python3 guide/validate.py
 
 The build prerequisites are:
 
@@ -4038,15 +4298,23 @@ A Git checkout containing the pinned baseline is also required because the catal
 
 To inspect only the deterministic catalogues without writing them:
 
-    python guide/catalogue.py --check
-    python guide/bibliography.py --check
+    python3 guide/catalogue.py --check
+    python3 guide/bibliography.py --check
+
+For the executable cycle map of Theorem S30, use the [pinned Lean project](../lean/README.md). The following commands build the library, run examples, print the axiom audit and replay the six project modules.
+
+    cd lean
+    lake build
+    lake env lean Check.lean
+    lake env leanchecker -v Collatz
+    cd ..
 
 Each research component retains its own validation instructions. For example, the recursive sufficient-set and sequence-existence READMEs describe their exact control suites. Run the relevant component's checks after modifying its mathematics or checker, rather than interpreting an unrelated suite's success as evidence for the change.
 
 Historical replay is deliberately separate:
 
-    python tools/check_historical.py
-    python tools/replay_historical.py --cycle 12
+    python3 tools/check_historical.py
+    python3 tools/replay_historical.py --cycle 12
 
 The first command checks archive integrity. The second reconstructs the old layout in a fresh workspace and reruns that cycle's frozen Python driver. Do not run the archived drivers directly inside the historical directory: their original path assumptions and receipts were preserved byte for byte. Neither command rebuilds the external Lean development. Its toolchain, set-theory assumptions and original replay receipts must be consulted separately.
 
@@ -4060,7 +4328,7 @@ If a session ends, leave the exact open obligation, the source snapshot, the cur
 
 # 10. Complete component register
 
-This register covers every one of the **2,024 tracked files** at baseline `59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2`, grouped into **124 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
+This register covers every one of the **2,079 tracked files outside the guide directory** at baseline `bcde9ab0154024779db0d7970cc2959f23690932`, grouped into **127 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
 
 The companion [source_index.md](source_index.md) lists every file; [source_manifest.json](source_manifest.json) records its Git blob, byte count and SHA-256. Chapter references are navigation hints, not a claim that the guide reproduces every specialized proof.
 
@@ -4075,6 +4343,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | Component and entry point | Files | Guide |
 |---|---:|---|
 | [research_directions](../research_directions/BRANCHES.md) | 1 | 8; 9 |
+| [affine-coalescence-2026-12-12](../research_directions/affine-coalescence-2026-12-12/README.md) | 12 | 4–6, 9 |
 | [annulus-forward-mergers-2026-12-08](../research_directions/annulus-forward-mergers-2026-12-08/README.md) | 4 | 4; 7 |
 | [approximation-benchmark](../research_directions/approximation-benchmark/README.md) | 12 | 5 |
 | [approximation-height-diagnostics](../research_directions/approximation-height-diagnostics/README.md) | 9 | 5 |
@@ -4114,6 +4383,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | [structured-parity-approximation](../research_directions/structured-parity-approximation/README.md) | 32 | 5 |
 | [sufficient-set-mergers-2026-12-08](../research_directions/sufficient-set-mergers-2026-12-08/README.md) | 41 | 4; 7 |
 | [sufficient-set-residuals-2026-12-08](../research_directions/sufficient-set-residuals-2026-12-08/README.md) | 28 | 4; 7 |
+| [survivor-constraints-2026-12-12](../research_directions/survivor-constraints-2026-12-12/README.md) | 13 | 4–6, 9 |
 | [switch-defect-continuation-2026-12-08](../research_directions/switch-defect-continuation-2026-12-08/README.md) | 21 | 5 |
 | [trajectory-bridges](../research_directions/trajectory-bridges/README.md) | 23 | 5 |
 | [tree-approximation-plan](../research_directions/tree-approximation-plan/README.md) | 8 | 5; 7 |
@@ -4186,8 +4456,8 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | Component and entry point | Files | Guide |
 |---|---:|---|
 | [research_report](../research_report/README.md) | 13 | all |
-| [history](../research_report/history/README-2026-12-07.md) | 41 | 8; 9 |
-| [sections](../research_report/sections/actual_parity.tex) | 156 | all |
+| [history](../research_report/history/README-2026-12-07.md) | 44 | 8; 9 |
+| [sections](../research_report/sections/actual_parity.tex) | 170 | all |
 
 ## 10.5. Historical archive
 
@@ -4216,11 +4486,12 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | Component and entry point | Files | Guide |
 |---|---:|---|
 | [complex-explorer](../complex-explorer/README.md) | 3 | 8 |
+| [lean](../lean/README.md) | 13 | 2, 4, 9 |
 | [tools](../tools/check_consolidation.py) | 4 | 9 |
 
-# 11. Inherited report result register
+# 11. Report result register
 
-The input graph of the preserved report contains **157 TeX files**, **444 statement environments** and **423 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
+The input graph of the 12 December report contains **171 TeX files**, **484 statement environments** and **463 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
 
 This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.
 
@@ -5039,7 +5310,117 @@ This index preserves names, labels and source locations. [report_results.json](r
 
 - **Proposition: Fixed-base three-bit decoder.** `reassess:three-bit`, `reassess:decoder-recurrence`.
 
-## 11.92. families parsers
+## 11.92. december strategy
+
+[Complete source](../research_report/sections/december_strategy.tex).
+
+- **Theorem: S5. Restrictions on a least counterexample.** `dec:S5`.
+- **Theorem: S6. Terminal integrality.** `dec:S6`.
+- **Theorem: S7. A fixed pair of words.** `dec:S7`.
+- **Theorem: S15. Families in every ternary neighborhood.** `dec:S15`.
+- **Theorem: S16. Collapse to the deepest eligible test.** `dec:S16`.
+- **Theorem: S17. Six infinite extensions.** `dec:S17`.
+- **Theorem: S18. An expanding block.** `dec:S18`.
+- **Theorem: S19. Exit coordinates.** `dec:S19`.
+- **Theorem: S20. Time and odd-count budgets.** `dec:S20`.
+- **Theorem: S21. Uniform inverse guards.** `dec:S21`.
+- **Theorem: S22. The refined-anchor criterion.** `dec:S22`.
+- **Theorem: S23. A complete resolver.** `dec:S23`.
+
+## 11.93. december least
+
+[Complete source](../research_report/sections/december_least.tex).
+
+- **Theorem: R6. A uniform correction product.** `dec:R6`.
+- **Theorem: R7. A shortest ternary representation.** `dec:R7`.
+- **Proposition: R0. Post-exit coverage on full refinements.** `dec:R0`.
+
+## 11.94. december early
+
+[Complete source](../research_report/sections/december_early.tex).
+
+- **Theorem: R1. Odd excess at the two anchors.** `dec:R1`.
+- **Lemma: Lemma 1. Control independent of length.** `dec:earlycontrol`.
+
+## 11.95. december late
+
+[Complete source](../research_report/sections/december_late.tex).
+
+- **Lemma: Lemma 2. Few distinct late endpoints.** `dec:latecontrol`.
+- **Theorem: R2. Density for every fixed forward word.** `dec:R2`.
+
+## 11.96. december density
+
+[Complete source](../research_report/sections/december_density.tex).
+
+- **Theorem: R3. All incoming lengths at the exit.** `dec:R3`.
+
+## 11.97. december delay
+
+[Complete source](../research_report/sections/december_delay.tex).
+
+- **Theorem: F. An arbitrary further odd run.** `dec:F`.
+
+## 11.98. december align
+
+[Complete source](../research_report/sections/december_align.tex).
+
+- **Theorem: R4. A smaller Mersenne comparison.** `dec:R4`.
+- **Lemma: R4a. Three coordinates.** `dec:R4a`.
+- **Theorem: R5. The separate construction inside the sufficient set.** `dec:R5`.
+
+## 11.99. december coalescence
+
+[Complete source](../research_report/sections/december_coalescence.tex).
+
+- **Theorem: A. The tail of the identity time.** `dec:A`.
+
+## 11.100. december applications
+
+[Complete source](../research_report/sections/december_applications.tex).
+
+- **Theorem: B. Density one with a fixed smaller exponent.** `dec:B`.
+- **Theorem: C. Uniformity in the initial ascent length.** `dec:C`.
+
+## 11.101. december bridge
+
+[Complete source](../research_report/sections/december_bridge.tex).
+
+- **Theorem: G. Tracking the expanding block.** `dec:G`.
+- **Theorem: H. Waiting after the exact odd run.** `dec:H`.
+- **Theorem: I. An equivalent global problem.** `dec:I`.
+
+## 11.102. december descent
+
+[Complete source](../research_report/sections/december_descent.tex).
+
+- **Theorem: D. The long-ascent test.** `dec:D`.
+- **Lemma: D1. The arithmetic estimate.** `dec:D1`.
+- **Theorem: E. A uniform progression theorem.** `dec:E`.
+
+## 11.103. december individual
+
+[Complete source](../research_report/sections/december_individual.tex).
+
+- **Theorem: J. Repeated factors and the preceding multiplier.** `dec:J`.
+- **Proposition: J1. Proximity to rational centers.** `dec:J1`.
+- **Theorem: K. The necessity of aligned tail clocks.** `dec:K`.
+
+## 11.104. december allgaps
+
+[Complete source](../research_report/sections/december_allgaps.tex).
+
+- **Theorem: L. No uniform early choice of gap.** `dec:L`.
+
+## 11.105. december return
+
+[Complete source](../research_report/sections/december_return.tex).
+
+- **Theorem: A bounded search for the first visit.** `dec:rankbound`.
+- **Corollary: Cycle sufficiency in both conventions.** `dec:formalhit`.
+- **Theorem: A first-return map preserving exactly the cycles.** `dec:formalreturn`.
+
+## 11.106. families parsers
 
 [Complete source](../research_report/sections/families_parsers.tex).
 
@@ -5050,26 +5431,26 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Direct-tail classes.** `fam:direct-exact-tier`, `fam:direct-family`.
 - **Proposition: Paper-only weighted length lemma.** `residual:paper-multi-connector`, `residual:weighted-budget`.
 
-## 11.93. density
+## 11.107. density
 
 [Complete source](../research_report/sections/density.tex).
 
 - **Lemma: A uniform prefix cover.** `dens:prefix-cover`, `dens:canonical-sum`.
 
-## 11.94. inverse density
+## 11.108. inverse density
 
 [Complete source](../research_report/sections/inverse_density.tex).
 
 - **Theorem: Quantified limits of unbounded one-phase coverage.** `smaller:density-obstruction`, `smaller:target-density`, `smaller:exponent-density`.
 
-## 11.95. call ranks
+## 11.109. call ranks
 
 [Complete source](../research_report/sections/call_ranks.tex).
 
 - **Theorem: Exact arbitrary-reset ranks.** `ord:unbounded`, `ord:unbounded-formula`.
 - **Theorem: Exact natural ranks for quadratic resets.** `ord:bounded`, `ord:rank-zero`, `ord:rank-resolver`, `ord:rank-drain`.
 
-## 11.96. ordinal calibration
+## 11.110. ordinal calibration
 
 [Complete source](../research_report/sections/ordinal_calibration.tex).
 
@@ -5077,7 +5458,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: Unbounded finite copying.** `cal:copying`.
 - **Proposition: Fixed copy cap.** `cal:copy-cap`.
 
-## 11.97. rewriting barriers
+## 11.111. rewriting barriers
 
 [Complete source](../research_report/sections/rewriting_barriers.tex).
 
@@ -5090,19 +5471,19 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Constructive finite-feature collision.** `bar:polynomial-collision`.
 - **Corollary: (no optional title).** `bar:no-fixed-valuation-rank`.
 
-## 11.98. rational rank obstruction
+## 11.112. rational rank obstruction
 
 [Complete source](../research_report/sections/rational_rank_obstruction.tex).
 
 - **Theorem: No fixed finite rational formula ranks every step.** `constraint:rational-rank`.
 
-## 11.99. arithmetic supplement
+## 11.113. arithmetic supplement
 
 [Complete source](../research_report/sections/arithmetic_supplement.tex).
 
 - **Theorem: A fixed two-phase template with one long run.** `arith:one-long`, `arith:resonant-depth`.
 
-## 11.100. paper173 sparse runs
+## 11.114. paper173 sparse runs
 
 [Complete source](../research_report/sections/paper173_sparse_runs.tex).
 
@@ -5111,7 +5492,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Unbounded odd-run count on every linear horizon.** `p173run:theorem`, `p173run:divergence`.
 - **Corollary: Sparse inverse-offset exclusion.** `p173run:sparse-offset`.
 
-## 11.101. paper173 geometry
+## 11.115. paper173 geometry
 
 [Complete source](../research_report/sections/paper173_geometry.tex).
 
@@ -5121,7 +5502,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Lemma: Finite duration bound and existence of every fixed group.** `p173geo:duration`, `p173geo:duration-bound`.
 - **Proposition: A common denominator, a strict real gap, and a telescope.** `p173geo:bridge`, `p173geo:leading-rate`, `p173geo:other-rates`, `p173geo:telescope`.
 
-## 11.102. paper173 algebra
+## 11.116. paper173 algebra
 
 [Complete source](../research_report/sections/paper173_algebra.tex).
 
@@ -5132,27 +5513,27 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Lemma: A basis adapted to real sizes.** `p173alg:weighted-basis`, `p173alg:coefficient-bound`, `p173alg:monomial-bound`.
 - **Lemma: One greatest monomial for every finite cutoff.** `p173alg:greatest-monomial`.
 
-## 11.103. paper173 subspace
+## 11.117. paper173 subspace
 
 [Complete source](../research_report/sections/paper173_subspace.tex).
 
 - **Lemma: Independent replacement rows.** `p173sub:rows`.
 
-## 11.104. tao uniform renewal
+## 11.118. tao uniform renewal
 
 [Complete source](../research_report/sections/tao_uniform_renewal.tex).
 
 - **Theorem: Uniform fixed-sum primitive Fourier decay.** `tiltrenewal:fixed-sum`, `tiltrenewal:eq-1`.
 - **Lemma: Uniform nonnegative damping.** `passage:damping`, `tiltrenewal:eq-6`.
 
-## 11.105. real offsets moments
+## 11.119. real offsets moments
 
 [Complete source](../research_report/sections/real_offsets_moments.tex).
 
 - **Lemma: Uniform real fractional moments.** `realoffset:moment`.
 - **Lemma: Uniform tails after truncation.** `realoffset:tail`.
 
-## 11.106. real offsets profile
+## 11.120. real offsets profile
 
 [Complete source](../research_report/sections/real_offsets_profile.tex).
 
@@ -5163,20 +5544,20 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: A structured resonance profile.** `realoffset:resonance`, `realoffset:character-identity`.
 - **Theorem: Residual-source resonance.** `realoffset:residual-resonance`, `realoffset:source-profile`.
 
-## 11.107. source equidistribution proof
+## 11.121. source equidistribution proof
 
 [Complete source](../research_report/sections/source_equidistribution_proof.tex).
 
 - **Lemma: Elementary Fej\'er bound.** `realsource:fejer`.
 
-## 11.108. source interval windows
+## 11.122. source interval windows
 
 [Complete source](../research_report/sections/source_interval_windows.tex).
 
 - **Proposition: Nonconcentration on short modular progressions.** `sourceinterval:progressions`, `sourceinterval:bound`.
 - **Corollary: Joint integrality and an endpoint window.** `sourceinterval:endpoints`.
 
-## 11.109. real exact mean
+## 11.123. real exact mean
 
 [Complete source](../research_report/sections/real_exact_mean.tex).
 
@@ -5185,7 +5566,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: Means away from two and the transition window.** `realmean:regimes`, `realmean:subcritical-first-moment`, `realmean:finite-mean`, `realmean:critical-window`.
 - **Corollary: A smaller explicit deep-conductor obstruction.** `realmean:finite-resonance`.
 
-## 11.110. real lower tails
+## 11.124. real lower tails
 
 [Complete source](../research_report/sections/real_lower_tails.tex).
 
@@ -5196,7 +5577,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: No Haar periodization.** `realtail:nonhaar`.
 - **Corollary: A finite harmonic detects every compact parameter pair.** `realtail:compact-harmonics`.
 
-## 11.111. real support carries
+## 11.125. real support carries
 
 [Complete source](../research_report/sections/real_support_carries.tex).
 
@@ -5205,7 +5586,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: The exact terminal carry lattice.** `sourcecarry:lattice`, `sourcecarry:exact`.
 - **Proposition: Carry window under the actual path guards.** `sourcecarry:guarded-window`.
 
-## 11.112. deep conductors
+## 11.126. deep conductors
 
 [Complete source](../research_report/sections/deep_conductors.tex).
 
@@ -5215,32 +5596,32 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Near-budget primitive resonances.** `depth:near-budget`, `depth:near-budget-bound`.
 - **Example: Word-length slack without a compact mean bound.** `depth:unbounded-mean`.
 
-## 11.113. carry lifting appendix
+## 11.127. carry lifting appendix
 
 [Complete source](../research_report/sections/carry_lifting_appendix.tex).
 
 - **Proposition: A composition attaining the nonzero spacing.** `carrylift:countermodel`, `carrylift:sharpformula`.
 
-## 11.114. pade specialization
+## 11.128. pade specialization
 
 [Complete source](../research_report/sections/pade_specialization.tex).
 
 - **Example: A Pad\'e replacement with worse dyadic precision.** `chrono:pade-counterexample`, `chrono:pade-errors`.
 
-## 11.115. residual extrema appendix
+## 11.129. residual extrema appendix
 
 [Complete source](../research_report/sections/residual_extrema_appendix.tex).
 
 - **Lemma: Exact twelve-term infimum.** `residualexact:rotationlower`.
 
-## 11.116. residual parameter appendix
+## 11.130. residual parameter appendix
 
 [Complete source](../research_report/sections/residual_parameter_appendix.tex).
 
 - **Proposition: The first missing parameter bit.** `paramcarry:defect`, `paramcarry:defect-identity`.
 - **Proposition: Small-step formal completion.** `paramcarry:small-step`, `paramcarry:near-offset`.
 
-## 11.117. residual slack appendix
+## 11.131. residual slack appendix
 
 [Complete source](../research_report/sections/residual_slack_appendix.tex).
 
@@ -5251,7 +5632,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: A large low-offset formal family.** `slack:spike-family`, `slack:small-formal-offset`.
 - **Lemma: Fixed-modulus saturation in the formal family.** `slack:saturation`.
 
-## 11.118. separated block moduli
+## 11.132. separated block moduli
 
 [Complete source](../research_report/sections/separated_block_moduli.tex).
 

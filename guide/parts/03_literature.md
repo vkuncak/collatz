@@ -114,9 +114,9 @@ The project's [holomorphic audit](../research_directions/related-work-dyadic-hol
 
 ## A practical reading order
 
-For the primary research direction, read Monks et al. first, then the exact compiler in Chapter 4, then Stérin and complete tree certificates. Keep the annulus-17 family and early-clock options visible while designing a new language.
+For the primary research direction, read Monks et al. first, then the exact compiler in Chapter 4, then Stérin and complete tree certificates. Compare the early-clock obstruction of Theorem S26 with the later comparison in Theorems S27–S29. Theorem S30 gives a constructive proof of cycle sufficiency.
 
-For the secondary analytic direction, begin with the finite parity argument and the exact sample in Chapter 6. Read Inselmann's transfer lemma and Tao's first-passage framework with that sample's modulus and size written alongside every estimate. The first needed result is relative control of an explicitly defined bad event.
+For the secondary analytic direction, begin with the finite parity argument and the exact sample in Chapter 6. Read Inselmann's transfer lemma and Tao's first-passage framework with that sample's modulus and size written alongside every estimate. Theorems D12–D13 supply the relative estimate via the Subspace Theorem. The earlier ambient obstruction remains relevant to other transfers.
 
 For the older endpoint program, read the first-crossing identity, source-cylinder theorem and all remaining hypotheses in Chapter 5 before optimizing a lattice or invoking a Diophantine theorem. The next useful input has to connect actual-source behavior to the missing small-height witness or otherwise prove original-target descent.
 

@@ -76,6 +76,8 @@ This contradicts positive integrality. An orbit entering a nontrivial cycle or d
 
 **Interpretation.** The graph argument supplies a global hitting theorem. It does not make the successive visits to $S$ decrease. The independent reconstruction, its exact edge checks, and the primary-source audit are in [the global bridge](../research_directions/sufficient-set-mergers-2026-12-08/global/SUFFICIENT_SET_GLOBAL_BRIDGE.md) and [the source audit](../research_directions/sufficient-set-mergers-2026-12-08/global/PRIMARY_SOURCE_AUDIT.md).
 
+For a constructive version, Theorem S30 gives an explicit rank, a terminating first-return algorithm and its Lean proof. A visit to $S$ need not itself be smaller than the starting point.
+
 **Theorem S2 (proved implication; strong induction within $S$).** Suppose that for every integer $k\ge1$ there exist $0\le\ell<k$ and $a,b\ge0$ such that
 
 $$
@@ -774,7 +776,7 @@ Stérin's [*Binary expression of ancestors in the Collatz graph*, Theorem 1](htt
 
 The displayed construction has $2^k3^{k(k-1)/2}$ branches and alphabetic width $O(2^k3^{k(k+1)/2})$. At $k=25$, indiscriminate expansion is not a promising next experiment. This is a cost of the explicit construction, not a complexity lower bound on every implementation. Small complete pilots, lazy filtering, and reusable source families may be useful. The project has specified this language intersection, but has not implemented a uniform ancestor-language engine or proved its eventual success. See [Inverse and sufficient sets](../research_directions/sequence-existence-literature-2026-12-08/INVERSE_AND_SUFFICIENT_SETS.md).
 
-## 4.12. Rational centers, refined anchors, and the latest nonfindings
+## 4.12. Rational centers, refined anchors, and the early search
 
 The normalized endpoint has increasing ternary agreement with a fixed rational number. This is useful uniform guard information. It is not yet a mechanism forcing a smaller ancestor.
 
@@ -809,7 +811,7 @@ $$
 \le\frac{2135}{3^{4h+2}}2^{6h+6}<3\,2^{6h+6}.
 $$
 
-Thus the difference exceeds $78\,2^{6h+6}-8320>0$. One unproved word-family target is $k=4h+3$, $d\le6h+7$, plus the guard; it would have $\rho\le1/3$.
+Thus the difference exceeds $78\,2^{6h+6}-8320>0$. The candidate $k=4h+3$, $d\le6h+7$ with the guard would have $\rho\le1/3$. Its odd excess is just one, so Theorem S26 rules it out on the full stress classes for $h\ge15$.
 
 **Theorem S22 (proved conditional criterion; an early-clock uniform reduction).** Fix an integer $c\ge1$. Let $a_c=F^c(20)$. Consider all positive integers $x$ with $v_3(x-20)=17$ and actual prefix $W^c$. Let an inverse word $J$ have $k\le4c+14$ odd inversions and total length $d$, and suppose $J(a_c)\equiv20\pmod{27}$. Put
 
@@ -839,7 +841,7 @@ $$
 
 For $\rho<1$, the difference from $x$ decreases as $x$ increases, so its negative value at the lower bound proves strict size. The equality-slope case has constant displacement $s-20<0$. $\square$
 
-**Interpretation.** One successful fixed $c$ and word would handle every stressed prefix with $h\ge\max(c,15)$, using an earlier meeting point. Existence of such a word is unproved. The center $F^c(20)$ need not be an actual iterate of $20$: it is an affine rational anchor. Actualness belongs to $x$ and its proved prefix.
+**Interpretation.** One successful fixed $c$ and word would handle every stressed prefix with $h\ge\max(c,15)$, using an earlier meeting point. Theorem S26 below rules out such a word on the full stress classes. The center $F^c(20)$ need not be an actual iterate of $20$: it is an affine rational anchor. Actualness belongs to $x$ and its proved prefix.
 
 The fixed center $a_*=-65/17$ gives only $v_3(F^c(x)-a_*)=4c+4$, hence the weaker guard range $k\le4c+1$. In particular a word with $k=4c+1$, $d\le6c$, and $J(a_*)\equiv20\pmod{27}$ would have $\rho\le1/3$ and be smaller, since
 
@@ -850,7 +852,7 @@ $$
 
 The refined anchor retains thirteen extra ternary digits. Similarly the post-exit anchor $G(F^h(20))$ has precision $4h+19$, allowing uniform guards through $k\le4h+16$, compared with $k\le4h+3$ at $2135/2176$.
 
-The latest bounded pilot explored inverse words through length 30. At $-65/17$, it retained 8,912 states at depth 30 and found 1,999 terminal-$S$ records over all depths, none with a contracting coefficient at its smallest supported early clock. Equality was the original reverse cycle $(EEOOOO)^c$, returning $x$ unchanged.
+The December 9 pilot explored inverse words through length 30. At $-65/17$, it retained 8,912 states at depth 30 and found 1,999 terminal-$S$ records over all depths, none with a contracting coefficient at its smallest supported early clock. Equality was the original reverse cycle $(EEOOOO)^c$, returning $x$ unchanged.
 
 The refined-center pilot used $c=1,\ldots,5$, full guard range $k\le4c+14$, and the same length bound. Terminal-$S$ counts were $1991,1983,2002,1998,1999$, respectively. None had $\rho<1$. All equality-slope records had $J(a_c)=20$, so none gave a decreasing displacement. Both exact-annulus CRT bases were prepared for the size check, but no strict-contraction candidate reached it.
 
@@ -870,19 +872,128 @@ A source-preserving resolver should retain the original $x$ or its exact paramet
 
 Termination is a premise, not a consequence of having finite local operations. A well-founded rank can establish it, but a system permitting weak transitions must also exclude an infinite path consisting only of weak transitions. Theorem R9 in Chapter 7 states and proves that general weak/strict transition criterion. Conversely, requiring a finite complete cover of every infinite-adic branch can be stronger than necessary: it is also legitimate to prove that all infinite unresolved branches are unrealizable by ordinary positive integers. The exact valuation countdown for repeated $111100$ is one example of such an exclusion. No forcing theorem presently reduces every unresolved Collatz branch to that one word or to an already controlled symbolic class.
 
-**Open objective S-A (local unbounded-family milestone).** Find a fixed early clock $c$ and a finite, exhaustive partition of the sources
+The original objective of covering both annulus classes at a fixed early clock is impossible by Theorem S26 below. The global objective remains Theorem S2 or an appropriate closed-domain variant of S3. We now derive restrictions on a least counterexample and a smaller source that succeeds on an explicit family at every depth.
+
+## Which prefixes can a least counterexample have?
+
+An actual orbit supplies a different test at every time. Suppose $x$ is the least nonconvergent member of $S$. Write $U$ for the first $t$ parities, $k$ for its odd count and $z=T^t x$. A competing word $V$ of length $d$ with $l$ odd inputs has formal map $T_V(y)=(3^l y+B_V)/2^d$. Its **terminal address** is $T_V(20)$ modulo $3^{l+3}$, with powers of two inverted modulo this power of three. Matching the address of $z$ makes the inverse start an integer in $S$ by Theorem S6. Minimality then forces $y\ge x$.
+
+**Theorem S24 (the correction product and a shortest word).** On a single positive shortcut orbit the product of $1+1/(3v)$ over any set of distinct odd states $v$ coprime to three and at least $3\cdot2^{69}$ is below $5/4$. Suppose the $t$ inputs in $U$ are distinct and its odd inputs satisfy this height hypothesis. If $T_V(20)\equiv z\bmod 3^{l+3}$, then
 
 $$
-v_3(x-20)=17,\qquad \text{actual prefix }W^c,
+\frac{3^l}{2^d}<\frac54\,\frac{3^k}{2^t}.
 $$
 
-with a valid smaller-$S$ merger rule on every part. Alternatively, construct an explicit unbounded-$h$ rule for the exact stress coordinates of Theorem S19, or a proved decreasing transition on every remaining parameter class. A single word satisfying Theorem S22 would be a particularly transparent solution. No such cover is presently known in this project.
+Among all words with $k$ odd inputs and the address of $U$, the actual word is shortest. Among these shortest words it uniquely maximizes the numerator offset.
 
-This milestone is smaller than the global objective: it covers a specific residual class, not every member of $S$. Success should be measured by an exhaustive family theorem or a well-founded transition retaining its complement. An increasing success percentage at fixed depth, a new isolated CRT cylinder, or a longer list of examples does not supply that implication.
+**Why the product matters.** Bounding every correction by a constant slightly larger than one would introduce an uncontrolled power of $t$. Instead, [report `52](../research_report/sections/december_least.tex) bounds the sum of their logarithms by $21/100$ over the whole set. In each interval of $3\cdot2^j$ consecutive integers, sort states by the odd count during the next $j$ steps. Each word allows at most two starting units. Each fixed count puts the endpoints in a shorter interval when the multiplier is small. Take the better of the word count and the recursive interval bound. At most $j$ states immediately preceding cycle entry need removal to make $T^j$ injective, charged once over all counts. The [exact recurrence and tail estimate](../research_directions/survivor-constraints-2026-12-12/SHORTEST.md) prove the uniform bound. The height hypothesis may be kept explicit, or deduced for a counterexample from the published verification below $2^{71}$ discussed in Chapter 3.
 
-**Open objective S-B (global completion).** Establish the hypothesis of Theorem S2, or a generalized closed-domain version of Theorem S3, by a source-complete resolver satisfying Theorem S23. This must handle the complement of every displayed family, including sources without the selected expanding prefix. The report and supplements provide exact leaf verifiers, useful whole-family leaves, and several rigorous obstructions to incomplete proposals. The remaining theorem is the existence and completeness of the decreasing resolution itself.
+Now $x\le y\le 2^dz/3^l$, while the product gives $z<(5/4)x3^k/2^t$. These two inequalities prove the claim. With $l=k$, shortening the word by even one step gains a factor two. At tied length a larger offset lowers $y$. Equal offsets force $y=x$, whose actual word is unique. The test must hold at **all** eligible prefixes of the same source.
 
-## 4.14. Reading and continuation map
+## Why an early meeting cannot cover the stress classes
+
+Return to $W=111100$ and put $A=6h+7$. The exact annulus has two units, specified by
+
+$$
+X_u=20+u3^{17},\qquad x\equiv X_u\pmod{3^{18}},\qquad u=1,2.
+$$
+
+Assume $h\ge15$ and the actual prefix $W^h0000011$. A smaller-$S$ meeting means $T^a x=T^b y$ with $0<y<x$ and $y\in S$. A bound on $a$ leaves $b$ unrestricted.
+
+**Theorem S25 (density with no bound on the incoming arm).** On any infinite positive progression with a fixed actual word of length $A$ and odd count $B$, the relative natural density admitting a smaller-$S$ meeting through time $A$ exists and is computable. Extend each meeting to time $A$ on the source. For each inverse word of length $d$ with $k$ odd inversions at the resulting endpoint, write $y=\rho x+\beta$, where $\rho=2^{d-A}3^{B-k}$. Retain $\rho<1$, or $\rho=1$ and $\beta<0$. The answer is the increasing limit of finite unions of the resulting integrality and membership congruences in the progression parameter.
+
+**Why infinite incoming lengths are legitimate.** The fixed-pair compiler alone only proves the finite part. In a block $H\le x<2H$ with $H=2^m$, count distinct endpoints from $y\le2H$ after at least $\lfloor m/4\rfloor$ steps. Up to height $4H^{1+1/2000}$ there are $O(mH^{0.995})$ of them by the [late endpoint lemma](../research_directions/survivor-constraints-2026-12-12/LATE.md). The map from $x$ to its endpoint is injective. Shorter words cost at most $2^{m/4}$ in rounding errors. For positive excess $q=k-B$, the sum of the remaining congruence weights at $q$ is bounded by a progression-dependent constant times $((8/3)^{8/5}/5)^q$. The base is strictly below one. This controls the discarded tail while finite unions handle overlaps exactly.
+
+**Theorem S26 (delay even after more odd steps).** Fix $h,u$ as above and prescribe $n\ge0$ more odd steps. One may further fix any finite binary continuation. For **every** meeting through $a\le A+n$,
+
+$$
+o_b(y)-o_a(x)\ge \max\{21,v_3(x-X_u)-2\}.
+$$
+
+The relative natural density of sources with any such meeting is strictly below $\delta_1=0.009$ for unit one and $\delta_2=0.024$ for unit two. With no further continuation the same upper bounds hold as upper limits in $[2^m,2^{m+1})$ for varying $h+n\le m/2000$ with $h\ge15$.
+
+**How to use the bound.** For $n=0$, [``53–55](../research_report/sections/december_density.tex) use the two small anchors $X_u$ to force excess and then count the permitted inverse congruences using S25. At the first $4h+2+15$ odd inversions from the padded exit the depth must already be at least $A+27$. [The extended calculation](../research_directions/affine-coalescence-2026-12-12/DELAYS.md) treats all $n$ by removing the odd run in the inverse calculation. The finite center, anchor and residue tables are proof inputs. They are documented in the [survivor](../research_directions/survivor-constraints-2026-12-12/CHECKS.md) and [delay](../research_directions/affine-coalescence-2026-12-12/CHECKS.md) checks.
+
+Fix $h$ and any proposed deadline $f(h)$. Choose $n$ so that $A+n\ge f(h)$. S26 leaves infinitely many integers without a meeting by that deadline. Even at $h=15$ the moving bound gives infinitely many inputs needing more than $\lfloor\log_2(x)/2000\rfloor$ source steps, with infinite waiting allowed. Thus the premises of S22 cannot hold on the full family.
+
+There is a useful check in the opposite direction. If $h\ge45$ and we count **all** $2^{6h}$ refinements after the exit, a fraction of at least $1-e^{-0.03h}$ have a smaller-$S$ meeting by $12h+7$. Indeed $x>64^h$, the exit value is below $(81/64)^h x$, and $R\le3.3h$ odd inputs in the next $6h$ steps suffice. Lift the endpoint into $S$ by at most 17 doublings. The ratio to $x$ is below $2^{18}3^{7.3h}2^{-12h}<1$. Hoeffding's inequality gives the stated fraction. An all-odd refinement can remain exceptional at each $h$. This explains how high coverage and unbounded delays coexist.
+
+## Choose a smaller source before looking at the continuation
+
+**Theorem S27 (a comparison for every repetition count).** For $h\ge1$ and any $x\in S$ with actual prefix $W^h0000011$, define
+
+$$
+p=(9x-103)/16,\qquad Z=T^A x,\qquad Y=T^{A-4}p.
+$$
+
+Then $0<p<x$, $p\in S$ and $Z=3Y+2$. There is no annulus restriction.
+
+**Proof.** The companion $v=(x-14)/3$ has residue 43 modulo 64 when $x$ has residue 15. Its word $110101$ sends it to $(81v+101)/64=(F(x)-14)/3$. This preserves the relation across each expanding block. Four steps from the initial $v$ give $p$. Its formula proves positivity and strict size, and $9\cdot20-103\equiv16\cdot20\bmod27$ proves membership. At the exit the source and companion residues are 96 and 70 modulo 128. The words $0000011$ and $0110000$ send the states $r$ and $(r-14)/3$ to $(9r+160)/128$ and $(3r-32)/128$. Substitution gives $Z=3Y+2$. $\square$
+
+Write $n=v_2(Z+1)=v_2(Y+1)$. Both paths take $n$ odd steps, preserving the relation. The new companion $Y_n$ is even. There are exactly two possibilities.
+
+| $Y_n$ | Source continuation | Pair two steps later, source first |
+|---|---|---|
+| $4k+2$ | $1^n00$ | $3k+2,\ 3k+2$ |
+| $4k$ | $1^n01$ | $9k+2,\ k$ |
+
+For example, the first row follows by halving $12k+8$ twice and applying one even and one odd step to $4k+2$. The actual equality is $T^{A+n+2}x=T^{A+n-2}p$. The original clocks differ by four.
+
+**Theorem S28 (waiting after an exact run).** Fix $h,n$ and any ternary class refining $20\bmod27$. On the resulting progression with exactly $n$ additional odd steps, the fraction missing $T^{A+n+t}x=T^{A+n-4+t}p$ has relative natural density between $c/\sqrt t$ and $C/\sqrt t$ for $t\ge1$, with absolute positive constants. Exactly half succeed at $t=2$.
+
+**Proof.** With ternary modulus $3^a$, the source step is $3^a2^{A+n+1}$, since the first even input is fixed. Thus $P=Y_n/2$ runs with odd step $3^{a+4h+1+n}$. Its parity gives the two rows equally often. After one step the pair is $3P+1,P$. Apply Theorem D10 in Chapter 6 to the remaining $t-1$ steps. On a failed binary class the nonzero affine difference vanishes at most once, contributing zero density at fixed $t$. The first-step pair is distinct. $\square$
+
+On an interval of $M$ successive parameters the failure fraction is $O(t^{-1/2}+2^t/M)$. On the annulus with $h\ge15$, let $\mu$ be the earliest possible source clock over **all** smaller members of $S$. Subtracting S26 gives relative density at least $1-\delta_u-C/\sqrt t$ for $A+n<\mu\le A+n+t$, and at least $1/2-\delta_u$ for $t=2$. No independence is needed.
+
+## Why the remaining pair is a global problem
+
+Write $a\sim b$ if the two trajectories intersect at any two nonnegative times. For $k=2$, the remaining pair $2,20$ reaches one after one and six steps respectively. Both converge, yet the two-cycle keeps them out of phase forever. [Two actual annulus examples](../research_directions/affine-coalescence-2026-12-12/BRIDGE.md) show the same effect at $h=15$.
+
+**Theorem S29 (unrestricted intersection).** Each of the following statements is equivalent to Collatz.
+
+1. $k\sim9k+2$ for every positive $k$.
+2. $v\sim3v+2$ for every positive $v$.
+
+**Proof.** Convergence implies the first statement. Starting from $v,3v+2$, strip their common initial odd run. The two rows above prove that the first statement implies the second.
+
+Assume the second and choose the least nonconvergent positive $m$ coprime to three. Such a unit would exist if Collatz failed, by taking one odd step. It must be odd and greater than one. If $m=3v+2$, then $v$ is smaller and nonconvergent. If $3\mid v$, use the smaller unit $2v+1$ mapping to $m$ instead. In the remaining case $m\equiv1\bmod3$, put $v=(2m-2)/3$. Now $3v+2=2m$, so $v$ is nonconvergent. Its odd part $z$ is at most $v/2$ because $v$ is even. The unit $(3z+1)/2\le m/2$ contradicts minimality again. $\square$
+
+For any fixed clock bound $D$, take $k$ in the positive multiples of $2^D$. Through time $D$, one arm only halves, while the other has a positive constant term $T^t(2)$. Each time pair can give equality for at most one $k$. Thus a finite list of time pairs cannot suffice. The [global equivalence](../research_directions/affine-coalescence-2026-12-12/GLOBAL.md) concerns every positive $k$. The stress program can keep the exact restrictions on $k$ inherited from $x$, or switch to another smaller member of $S$. This is why the restriction to actual sources matters.
+
+## A first-return map on the cycle visits
+
+A visit to $S$ need not be a return. Take $x=20$. It goes to $10,5,8,4,2,1$ and never visits $S$ again. On the other hand,
+
+$$
+47\to71\to107\to161\to242\to121\to182
+$$
+
+goes from one member of $S$ to another in six steps. Neither example requires a nontrivial cycle. The issue is how to decide when to stop searching without a known period.
+
+**Theorem S30 (Lean-verified first returns).** Every positive $x$ reaches $\{1\}\cup S$ in at most $R(x)$ shortcut steps for the rank below. From $x\in S$, take one step before running the search. This gives the first **positive** return or a proof that there is no return, within $1+R(Tx)$ steps. On visits belonging to nontrivial positive cycles the result is always a member of the same cycle in $S$. The resulting self-map preserves periodicity. Conversely any positive loop of the return evaluator gives a nontrivial shortcut cycle.
+
+**Proof.** For residues with $f=2,1,0$ in the table in Section 4.1 use $R(x)=48x,28x,16x$ respectively. For residues $5,10,16$ use $64x$, and for multiples of three use $128x$. Use $1,0,2+v_2(x+1)$ at residues $13,20,26$ respectively. These last three ranks are bounded by $4x$ for positive $x$.
+
+Outside the last three residues, let $w,w'$ be the current and following weights, using 4 as an upper weight for the last three. Checking residues modulo 54 gives $w'<2w$ on even steps and $5w'<3w$ on odd steps. For odd $x>1$ we have $T(x)\le5x/3$. Thus the rank strictly decreases. Residue 13 leads to 20. At 26 an even step leads to 13, and an odd step keeps the residue but removes one factor of two from $x+1$. The rank therefore decreases until a stop.
+
+Reaching one precludes any later visit to $S$. A nontrivial cycle cannot reach one. Its next visit occurs at or before any given positive period. Subtracting this first gap from the period and repeating recovers all visits. Conversely the positive gaps along a return loop add to a shortcut period. The trivial cycle never visits $S$. $\square$
+
+**Using the formalization.** The [Lean 4.37.0-rc1 project](../lean/README.md) proves the conclusion of S1 for both time conventions. The proof of `reaches_one_iff` justifies compressing the ordinary map. The type `CycleVisit` carries the hypotheses that a point lies on a nontrivial shortcut cycle and belongs to $S$. The function `enter` finds the first visit from any point of such a cycle. The function `cycleStep` maps `CycleVisit` to itself. Proofs are erased during execution.
+
+For concrete inputs use `next?`, the evaluator that requires no period witness. It rejects inputs outside $S$. On $S$ it returns `none` exactly when there is no later visit. A positive loop of `jumps` exists exactly when a nontrivial shortcut cycle exists, by [the formal loop theorem](../lean/Collatz/Loops.lean). A single successful return says nothing about periodicity.
+
+```lean
+import Collatz
+open Collatz
+#eval next? 47    -- some 182
+#eval gap 47      -- 6
+#eval next? 20    -- none
+#eval jumps 2 74  -- none, since 74 returns to 20
+```
+
+The rank may increase on leaving $S$. It bounds the time to **one** decision. It gives no bound on the number of successive visits before convergence. Finding an actual member of `CycleVisit` would itself settle the conjecture negatively. See [report `64](../research_report/sections/december_return.tex) and the [Lean checks](../lean/verification.txt).
+
+## 4.19. Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.
 
@@ -893,6 +1004,6 @@ The sources below are the most direct entry points for continuing this chapter's
 - [Recursive prefix families](../research_directions/recursive-sufficient-set-2026-12-08/arithmetic/RECURSIVE_PREFIX_FAMILIES.md) and [exact source coverage](../research_directions/recursive-sufficient-set-2026-12-08/global/EXACT_SOURCE_COVERAGE.md): all eligible EE-seeded families, their fixed-source collapse, the excluded seventeenth annulus, and the finite-base obstruction.
 - [Generalized certificates](../research_directions/sequence-existence-literature-2026-12-08/GENERALIZED_CERTIFICATES.md): the complete fixed-word compiler and normalized source coordinates.
 - [Inverse-language literature](../research_directions/sequence-existence-literature-2026-12-08/INVERSE_AND_SUFFICIENT_SETS.md): Stérin's exact fixed-budget language, the odd-budget barrier, and source-preserving graph requirements.
-- [Latest assessment](../research_directions/strategy-assessment-2026-12-09/POST_REPORT.md): uniform-center criteria, refined anchors, bounded nonfindings, and precise continuation conditions.
+- [December 9 assessment](../research_directions/strategy-assessment-2026-12-09/POST_REPORT.md): uniform-center criteria, refined anchors, bounded nonfindings, and precise continuation conditions.
 
 For external background on finite parity coding and its $2$-adic interpretation, see [Bernstein–Lagarias](https://websites.umich.edu/lagarias/doc/bernstein.pdf) and [Laarhoven–de Weger, *The Collatz conjecture and De Bruijn graphs*](https://arxiv.org/pdf/1209.3495). For proof-producing complete-cover and rewriting methods, see [Applegate–Lagarias](https://arxiv.org/pdf/math/0103054) and [Yolcu–Aaronson–Heule](https://arxiv.org/pdf/2105.14697v3). Those methods motivate possible resolvers; none supplies the missing order-sensitive cover for the current annulus without an additional argument.

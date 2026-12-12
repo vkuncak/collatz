@@ -68,21 +68,22 @@ then develops the current sufficient-set program and the older
 arithmetic program. It finishes with density and symbolic methods,
 a complete repository map, and a concrete resumption protocol.
 
-The comparison baseline is consolidated main after PRs 42 through 45
-were merged.[^comparison-baseline] The compiled predecessor is the
-484-page report at
-[research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf).
-Its source snapshot is separately pinned in its manifest. Its later
-supplements are integrated here as mathematical content; its original
-PDF and frozen records are preserved.
+This edition follows the [535-page report](../research_report/collatz_ordinal_report.pdf), including the research merged in pull requests 47 and 48. The two books serve different purposes. Read Chapters 4–6 here for the working examples and choices of comparison. Turn to Part VIII of the report for the full proofs, finite tables and estimates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
 
-[^comparison-baseline]: Exact comparison commit:
-    [59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2](https://github.com/vkuncak/collatz/commit/59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2).
+| Question | Guide results | Report sections |
+|---|---|---|
+| How do I compute a first return to the sufficient set? | S1, S30 | 64 |
+| Which prefixes could survive, and for how long? | S24–S26 | 52–56 |
+| Can we choose a smaller member of the same set? | S27–S29 | 60 |
+| Does a different ascent length help? | E24–E26, D11 | 57–59 |
+| What holds for an individual exceptional input? | E27–E29 | 62–63 |
+| Why do the affine starts usually meet? | D10 | 58 |
+| What controls parity beyond the free digits? | D12–D13 | 61 |
 
 “Complete” has two meanings in this guide. The tutorial gives a
 coherent account of every project strand and the principal theorems
 needed to work on it. The accompanying source and result catalogues
-make every baseline file and every compiled result statement
+make every baseline file outside the guide and every compiled result statement
 recoverable, including details and historical proofs too specialized
 to repeat in the main narrative. The guide does not claim a new
 independent verification of every inherited proof.
@@ -157,8 +158,7 @@ before implying Collatz.
 Parity coding gives exact finite distributions over complete residue
 classes. Published almost-all theorems go much further, but they allow
 exceptions. A prescribed sparse family, or samples whose modulus grows with the
-scale, can lie inside ambient exceptional sets. The long-ascent project therefore asks for a
-**relative** estimate within a specified sample.
+scale, can lie inside ambient exceptional sets. Theorem D13 gives a **relative** estimate within the specified long-ascent sample.
 
 Symbolic and rational methods pursue a different kind of control:
 perhaps a surviving parity word must be too simple, too repetitive,
@@ -183,9 +183,9 @@ the literature map in Chapter 3 before selecting a technical chapter.
 - **To investigate a pointwise arithmetic contradiction:** read
   Chapter 5 in order. The exact actual-source contract comes before
   the carry and lattice criteria.
-- **To pursue a tractable analytic theorem:** read Chapter 6,
+- **To understand the relative descent result:** read Chapter 6,
   especially the distinction between free digits, ambient transfer
-  and the proposed sample-specific parity tail.
+  and the proved sample-specific parity bound.
 - **To investigate automated proof or ordinals:** read Chapter 7
   together with the formal-scope records in the catalogue. Identify
   which relation is being ranked before choosing a codomain.

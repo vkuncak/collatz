@@ -73,6 +73,7 @@ def main():
     assert len(doc)>20,'Unexpectedly short PDF'
     assert 'Collatz' in content and 'Bibliography' in content
     assert '\ufffd' not in content,'Replacement glyph in PDF text'
+    assert not any(s in content for s in ('âĘŠ', 'âĂŞ')), 'Misencoded arrow or dash in PDF'
     summary=json.loads((OUT/'build_summary.json').read_text())
     assert summary['pdf_sha256']==digest(pdf),'PDF differs from its build record'
     for name,expected in summary['render_inputs'].items():
@@ -97,7 +98,7 @@ def main():
         relative_link_occurrences_checked=len(local),unique_relative_links=len(set(local)),
         external_link_occurrences=len(external),broken_relative_links=[],overfull_boxes=[],
         guide_markdown_sha256=digest(guide),guide_pdf_sha256=digest(pdf),
-        proof_scope='Documentation/catalogue build and internal mathematical cross-review. No new Lean replay or historical-suite replay.',
+        proof_scope='Documentation and catalogue checks. The new Lean project and research controls were tested separately. No historical suite replay.',
         artifact_hashes={str(p.relative_to(OUT)):digest(p) for p in sorted(OUT.rglob('*'))
                         if p.is_file() and 'build' not in p.relative_to(OUT).parts and '__pycache__' not in p.parts
                         and p.name not in {'guide_validation.json','PUBLICATION.md','VERIFICATION.md'}})

@@ -76,7 +76,7 @@
       },
       "note": "Theorem 1.1 and inverse-tree definitions inspected in the author-hosted preprint dated 15 December 1993 at https://websites.umich.edu/lagarias/doc/applegateI.pdf; the report uses the conservative growth base 1.359",
       "page": "411-426",
-      "title": "Density bounds for the $3x+1$ problem. I. Tree-search method",
+      "title": "Density bounds for the 3x+1 problem. I. Tree-search method",
       "type": "article-journal",
       "volume": "64"
     },
@@ -103,7 +103,7 @@
       },
       "note": "Primary preprint arXiv:math/0103054, 2001",
       "page": "1035-1049",
-      "title": "Lower bounds for the total stopping time of $3x+1$ iterates",
+      "title": "Lower bounds for the total stopping time of 3x+1 iterates",
       "type": "article-journal",
       "volume": "72"
     },
@@ -150,7 +150,7 @@
         ]
       },
       "page": "405-408",
-      "title": "A non-iterative $2$-adic statement of the $3N+1$ conjecture",
+      "title": "A non-iterative 2-adic statement of the 3N+1 conjecture",
       "type": "article-journal",
       "volume": "121"
     },
@@ -178,7 +178,7 @@
         ]
       },
       "page": "1154-1169",
-      "title": "The $3x+1$ conjugacy map",
+      "title": "The 3x+1 conjugacy map",
       "type": "article-journal",
       "volume": "48"
     },
@@ -207,7 +207,7 @@
       },
       "note": "Theorem 1.1; statement checked in the accessible author manuscript, whose typesetting date is 8 January 2007",
       "page": "189-199",
-      "title": "The equation $x+y=1$ in finitely generated groups",
+      "title": "The equation x+y=1 in finitely generated groups",
       "type": "article-journal",
       "volume": "78"
     },
@@ -308,7 +308,7 @@
       },
       "note": "Author-hosted paper; the specialization hypotheses are retained in the report’s audit",
       "page": "929-946",
-      "title": "Hankel determinants, Padé approximations, and irrationality exponents for $p$-adic numbers",
+      "title": "Hankel determinants, Padé approximations, and irrationality exponents for p-adic numbers",
       "type": "article-journal",
       "volume": "196"
     },
@@ -330,7 +330,7 @@
         ]
       },
       "page": "495-509",
-      "title": "A continuous extension of the $3x+1$ problem to the real line",
+      "title": "A continuous extension of the 3x+1 problem to the real line",
       "type": "article-journal",
       "volume": "2"
     },
@@ -394,7 +394,7 @@
       },
       "note": "Theorem 3.1, pp. 3–5; undated",
       "publisher": "Author’s expository notes, University of Connecticut",
-      "title": "The $p$-adic expansion of rational numbers",
+      "title": "The p-adic expansion of rational numbers",
       "type": ""
     },
     {
@@ -439,7 +439,7 @@
         ]
       },
       "note": "Author-posted, AI-assisted manuscript; version 4 page refers to the 25 November 2026 revision. Recorded as an unaudited lead, not a dependency of the guide’s proved results",
-      "title": "Realizer bounds and repetition constraints at the first coefficient crossing in the $3x+1$ problem",
+      "title": "Realizer bounds and repetition constraints at the first coefficient crossing in the 3x+1 problem",
       "type": ""
     },
     {
@@ -561,7 +561,7 @@
         ]
       },
       "page": "42-45",
-      "title": "Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$",
+      "title": "Iteration of the number-theoretic function f(2n)=n, f(2n+1)=3n+2",
       "type": "article-journal",
       "volume": "25"
     },
@@ -649,7 +649,7 @@
       },
       "note": "Complete primary paper inspected; equation (6) and Corollary 1 give the classical orbit-sparsity antecedent. The report supplies its own elementary proof",
       "page": "245-250",
-      "title": "A note on the generalized $3n+1$ problem",
+      "title": "A note on the generalized 3n+1 problem",
       "type": "article-journal",
       "volume": "90"
     },
@@ -671,7 +671,7 @@
         ]
       },
       "page": "Article 23.3.5",
-      "title": "There are no Collatz $m$-cycles with $m\\leq 91$",
+      "title": "There are no Collatz m-cycles with m\\leq 91",
       "type": "article-journal",
       "volume": "26"
     },
@@ -693,7 +693,7 @@
       },
       "note": "Correction to the proof of Theorem 21; accessed 6 December 2026",
       "publisher": "Journal of Integer Sequences, correction to the 2023 article",
-      "title": "Corrigendum to article 23.3.5: There are no Collatz $m$-cycles with $m\\leq91$",
+      "title": "Corrigendum to article 23.3.5: There are no Collatz m-cycles with m\\leq91",
       "title-short": "Corrigendum to article 23.3.5",
       "type": ""
     },
@@ -810,7 +810,7 @@
         ]
       },
       "page": "237-258",
-      "title": "Bounds for the $3x+1$ problem using difference inequalities",
+      "title": "Bounds for the 3x+1 problem using difference inequalities",
       "type": "article-journal",
       "volume": "109"
     },
@@ -863,7 +863,7 @@
         ]
       },
       "page": "3-23",
-      "title": "The $3x+1$ problem and its generalizations",
+      "title": "The 3x+1 problem and its generalizations",
       "type": "article-journal",
       "volume": "92"
     },
@@ -887,7 +887,7 @@
         ]
       },
       "page": "33-53",
-      "title": "The set of rational cycles for the $3x+1$ problem",
+      "title": "The set of rational cycles for the 3x+1 problem",
       "type": "article-journal",
       "volume": "56"
     },
@@ -908,8 +908,8 @@
         ]
       },
       "note": "Consult the version history when using the bibliography",
-      "title": "The $3x+1$ problem: An annotated bibliography (1963–1999)",
-      "title-short": "The $3x+1$ problem",
+      "title": "The 3x+1 problem: An annotated bibliography (1963–1999)",
+      "title-short": "The 3x+1 problem",
       "type": ""
     },
     {
@@ -929,8 +929,8 @@
         ]
       },
       "note": "First arXiv submission 2006; the title and coverage reflect later revisions",
-      "title": "The $3x+1$ problem: An annotated bibliography, II (2000–2009)",
-      "title-short": "The $3x+1$ problem",
+      "title": "The 3x+1 problem: An annotated bibliography, II (2000–2009)",
+      "title-short": "The 3x+1 problem",
       "type": ""
     },
     {
@@ -950,8 +950,8 @@
         ]
       },
       "note": "Overview of the state as of 2010; arXiv upload 2021",
-      "title": "The $3x+1$ problem: An overview",
-      "title-short": "The $3x+1$ problem",
+      "title": "The 3x+1 problem: An overview",
+      "title-short": "The 3x+1 problem",
       "type": ""
     },
     {
@@ -983,7 +983,7 @@
       },
       "note": "For the exact chosen extension and integer Fatou containment, see also Schleicher (2010), Question 8.12 and Remark 8.13",
       "page": "241-251",
-      "title": "The $3n+1$-problem and holomorphic dynamics",
+      "title": "The 3n+1-problem and holomorphic dynamics",
       "type": "article-journal",
       "volume": "8"
     },
@@ -1010,7 +1010,7 @@
         ]
       },
       "page": "141-162",
-      "title": "The $3x+1$ conjugacy map over a Sturmian word",
+      "title": "The 3x+1 conjugacy map over a Sturmian word",
       "type": "article-journal",
       "volume": "9"
     },
@@ -1078,7 +1078,7 @@
       },
       "note": "Primary text inspected, especially equations (8) and (10). Historical context for distinct real and dyadic limits; its integer map has a different even branch",
       "page": "313-321",
-      "title": "An unsolved problem on the powers of $3/2$",
+      "title": "An unsolved problem on the powers of 3/2",
       "type": "article-journal",
       "volume": "8"
     },
@@ -1099,7 +1099,7 @@
         ]
       },
       "note": "Author-hosted primary manuscript; sufficient sets in the merger sense",
-      "title": "The sufficiency of arithmetic progressions for the $3x+1$ conjecture",
+      "title": "The sufficiency of arithmetic progressions for the 3x+1 conjecture",
       "type": "article-journal"
     },
     {
@@ -1132,7 +1132,7 @@
       },
       "note": "Version dated 20 April 2012; Theorem 6.4 and definitions, printed pages 16 and 22–23",
       "publisher": "arXiv:1204.3904v2",
-      "title": "Strongly sufficient sets and the distribution of arithmetic sequences in the $3x+1$ graph",
+      "title": "Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph",
       "type": ""
     },
     {
@@ -1213,7 +1213,7 @@
       },
       "note": "The hypotheses of the explicit bound fail for the direct log(4) encodings inspected in the report",
       "publisher": "arXiv:2107.00971, version 2",
-      "title": "A $p$-adic lower bound for a linear form in logarithms",
+      "title": "A p-adic lower bound for a linear form in logarithms",
       "type": ""
     },
     {
@@ -1524,8 +1524,8 @@
         ]
       },
       "note": "rStation paper 170, version 1, 18 November 2026; statement comparison, not a proof dependency; accessed 7 December 2026",
-      "title": "Binary windows of Collatz orbits are asymptotically invariant under $\\times2$ and $\\times3$: What measure rigidity gives, and why it does not constrain the density of odd steps",
-      "title-short": "Binary windows of Collatz orbits are asymptotically invariant under $\\times2$ and $\\times3$",
+      "title": "Binary windows of Collatz orbits are asymptotically invariant under \\times2 and \\times3: What measure rigidity gives, and why it does not constrain the density of odd steps",
+      "title-short": "Binary windows of Collatz orbits are asymptotically invariant under \\times2 and \\times3",
       "type": ""
     },
     {
@@ -1599,7 +1599,7 @@
       },
       "note": "Updated author version, 2010, available at math.deweger.net",
       "page": "51-70",
-      "title": "Theoretical and computational bounds for $m$-cycles of the $3n+1$-problem",
+      "title": "Theoretical and computational bounds for m-cycles of the 3n+1-problem",
       "type": "article-journal",
       "volume": "117"
     },
@@ -1757,7 +1757,7 @@
       },
       "note": "Publisher text inspected: the prime-set definition on page 3, Theorem 1.2 and Conjecture 3.2. The report gives a direct classical unit-equation proof of that specified prime-support assertion",
       "page": "1-9",
-      "title": "Divergent trajectories in the $3x+1$ problem and a S-units equation",
+      "title": "Divergent trajectories in the 3x+1 problem and a S-units equation",
       "type": "article-journal",
       "volume": "21"
     },
@@ -1836,7 +1836,7 @@
       },
       "note": "Complete two-page paper inspected via the university-hosted copy at https://www.cecm.sfu.ca/personal/monaganm/teaching/TopicsinCA13/GuyDavenWang.pdf",
       "page": "2-3",
-      "title": "$p$-adic reconstruction of rational numbers",
+      "title": "p-adic reconstruction of rational numbers",
       "type": "article-journal",
       "volume": "16"
     },
@@ -1891,13 +1891,13 @@
       },
       "note": "The introductory bound on printed pages 241–242 is used",
       "page": "241-276",
-      "title": "Linear forms in $p$-adic logarithms III",
+      "title": "Linear forms in p-adic logarithms III",
       "type": "article-journal",
       "volume": "91"
     }
   ],
   "inherited_unique": 66,
-  "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+  "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
   "total": 77,
   "variants": {
     "Inselmann2024": [
@@ -1923,7 +1923,7 @@
           "title": "An approximation of the collatz map and a lower bound for its average total stopping time",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -1959,10 +1959,10 @@
           },
           "note": "Version dated 20 April 2012; Theorem 6.4 and definitions, printed pages 16 and 22–23",
           "publisher": "arXiv:1204.3904v2",
-          "title": "Strongly sufficient sets and the distribution of arithmetic sequences in the $3x+1$ graph",
+          "title": "Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2009,7 +2009,7 @@
           "title": "The ubiquitous Prouhet–Thue–Morse sequence",
           "type": "chapter"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2041,11 +2041,11 @@
           },
           "note": "Theorem 1.1 and inverse-tree definitions inspected in the author-hosted preprint dated 15 December 1993 at https://websites.umich.edu/lagarias/doc/applegateI.pdf; the report uses the conservative growth base 1.359",
           "page": "411-426",
-          "title": "Density bounds for the $3x+1$ problem. I. Tree-search method",
+          "title": "Density bounds for the 3x+1 problem. I. Tree-search method",
           "type": "article-journal",
           "volume": "64"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2074,7 +2074,7 @@
           },
           "note": "Primary preprint arXiv:math/0103054, 2001",
           "page": "1035-1049",
-          "title": "Lower bounds for the total stopping time of $3x+1$ iterates",
+          "title": "Lower bounds for the total stopping time of 3x+1 iterates",
           "type": "article-journal",
           "volume": "72"
         },
@@ -2106,7 +2106,7 @@
           "type": "article-journal",
           "volume": "81"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2132,11 +2132,11 @@
             ]
           },
           "page": "405-408",
-          "title": "A non-iterative $2$-adic statement of the $3N+1$ conjecture",
+          "title": "A non-iterative 2-adic statement of the 3N+1 conjecture",
           "type": "article-journal",
           "volume": "121"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -2160,11 +2160,11 @@
             ]
           },
           "page": "405-408",
-          "title": "A non-iterative $2$-adic statement of the $3N+1$ conjecture",
+          "title": "A non-iterative 2-adic statement of the 3N+1 conjecture",
           "type": "article-journal",
           "volume": "121"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
       }
     ],
@@ -2194,11 +2194,11 @@
             ]
           },
           "page": "1154-1169",
-          "title": "The $3x+1$ conjugacy map",
+          "title": "The 3x+1 conjugacy map",
           "type": "article-journal",
           "volume": "48"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2229,11 +2229,11 @@
           },
           "note": "Theorem 1.1; statement checked in the accessible author manuscript, whose typesetting date is 8 January 2007",
           "page": "189-199",
-          "title": "The equation $x+y=1$ in finitely generated groups",
+          "title": "The equation x+y=1 in finitely generated groups",
           "type": "article-journal",
           "volume": "78"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2264,7 +2264,7 @@
           "type": "chapter",
           "volume": "317"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2295,7 +2295,7 @@
           "type": "article-journal",
           "volume": "56"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2325,7 +2325,7 @@
           "type": "article-journal",
           "volume": "61"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2354,11 +2354,11 @@
           },
           "note": "Author-hosted paper; the specialization hypotheses are retained in the report’s audit",
           "page": "929-946",
-          "title": "Hankel determinants, Padé approximations, and irrationality exponents for $p$-adic numbers",
+          "title": "Hankel determinants, Padé approximations, and irrationality exponents for p-adic numbers",
           "type": "article-journal",
           "volume": "196"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2382,11 +2382,11 @@
             ]
           },
           "page": "495-509",
-          "title": "A continuous extension of the $3x+1$ problem to the real line",
+          "title": "A continuous extension of the 3x+1 problem to the real line",
           "type": "article-journal",
           "volume": "2"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -2408,11 +2408,11 @@
             ]
           },
           "page": "495-509",
-          "title": "A continuous extension of the $3x+1$ problem to the real line",
+          "title": "A continuous extension of the 3x+1 problem to the real line",
           "type": "article-journal",
           "volume": "2"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
       }
     ],
@@ -2447,7 +2447,7 @@
           "title": "Termination analysis of probabilistic programs through Positivstellensatz’s",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2470,7 +2470,7 @@
           "title": "Hensel’s lemma",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -2491,7 +2491,7 @@
           "title": "Hensel’s lemma",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "collatz_ordinal/expository_foundations/approximation/references_fragment.bib"
       }
     ],
@@ -2511,10 +2511,10 @@
           },
           "note": "Theorem 3.1, pp. 3–5; undated",
           "publisher": "Author’s expository notes, University of Connecticut",
-          "title": "The $p$-adic expansion of rational numbers",
+          "title": "The p-adic expansion of rational numbers",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -2532,10 +2532,10 @@
           },
           "note": "Theorem 3.1, pp. 3–5; undated",
           "publisher": "Author’s expository notes, University of Connecticut",
-          "title": "The $p$-adic expansion of rational numbers",
+          "title": "The p-adic expansion of rational numbers",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "collatz_ordinal/expository_foundations/dyadic/references.bib"
       }
     ],
@@ -2566,7 +2566,7 @@
           "type": "article-journal",
           "volume": "49"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2589,7 +2589,7 @@
             ]
           },
           "note": "Author-posted, AI-assisted manuscript; version 4 page refers to the 25 November 2026 revision. Recorded as an unaudited lead, not a dependency of the guide’s proved results",
-          "title": "Realizer bounds and repetition constraints at the first coefficient crossing in the $3x+1$ problem",
+          "title": "Realizer bounds and repetition constraints at the first coefficient crossing in the 3x+1 problem",
           "type": ""
         },
         "source": "guide/additional_references.bib"
@@ -2625,7 +2625,7 @@
           "type": "article-journal",
           "volume": "41"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2682,7 +2682,7 @@
           "type": "article-journal",
           "volume": "12"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2713,7 +2713,7 @@
           "type": "chapter",
           "volume": "23"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -2740,7 +2740,7 @@
           "type": "chapter",
           "volume": "23"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
       }
     ],
@@ -2766,11 +2766,11 @@
             ]
           },
           "page": "42-45",
-          "title": "Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$",
+          "title": "Iteration of the number-theoretic function f(2n)=n, f(2n+1)=3n+2",
           "type": "article-journal",
           "volume": "25"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2808,7 +2808,7 @@
           "type": "article-journal",
           "volume": "155"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2841,7 +2841,7 @@
           "type": "article-journal",
           "volume": "16"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -2872,7 +2872,7 @@
           "type": "article-journal",
           "volume": "16"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_directions/structured-parity-approximation/paper173/geometry/references.bib"
       }
     ],
@@ -2903,11 +2903,11 @@
           },
           "note": "Complete primary paper inspected; equation (6) and Corollary 1 give the classical orbit-sparsity antecedent. The report supplies its own elementary proof",
           "page": "245-250",
-          "title": "A note on the generalized $3n+1$ problem",
+          "title": "A note on the generalized 3n+1 problem",
           "type": "article-journal",
           "volume": "90"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2931,11 +2931,11 @@
             ]
           },
           "page": "Article 23.3.5",
-          "title": "There are no Collatz $m$-cycles with $m\\leq 91$",
+          "title": "There are no Collatz m-cycles with m\\leq 91",
           "type": "article-journal",
           "volume": "26"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2959,11 +2959,11 @@
           },
           "note": "Correction to the proof of Theorem 21; accessed 6 December 2026",
           "publisher": "Journal of Integer Sequences, correction to the 2023 article",
-          "title": "Corrigendum to article 23.3.5: There are no Collatz $m$-cycles with $m\\leq91$",
+          "title": "Corrigendum to article 23.3.5: There are no Collatz m-cycles with m\\leq91",
           "title-short": "Corrigendum to article 23.3.5",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -2993,7 +2993,7 @@
           "title-short": "Set theory",
           "type": "book"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3020,7 +3020,7 @@
           "title-short": "jech-formal",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3050,7 +3050,7 @@
           "type": "article-journal",
           "volume": "349"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3079,7 +3079,7 @@
             ]
           },
           "page": "237-258",
-          "title": "Bounds for the $3x+1$ problem using difference inequalities",
+          "title": "Bounds for the 3x+1 problem using difference inequalities",
           "type": "article-journal",
           "volume": "109"
         },
@@ -3142,11 +3142,11 @@
             ]
           },
           "page": "3-23",
-          "title": "The $3x+1$ problem and its generalizations",
+          "title": "The 3x+1 problem and its generalizations",
           "type": "article-journal",
           "volume": "92"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3172,11 +3172,11 @@
             ]
           },
           "page": "33-53",
-          "title": "The set of rational cycles for the $3x+1$ problem",
+          "title": "The set of rational cycles for the 3x+1 problem",
           "type": "article-journal",
           "volume": "56"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -3200,11 +3200,11 @@
             ]
           },
           "page": "33-53",
-          "title": "The set of rational cycles for the $3x+1$ problem",
+          "title": "The set of rational cycles for the 3x+1 problem",
           "type": "article-journal",
           "volume": "56"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "collatz_ordinal/expository_foundations/dyadic/references.bib"
       }
     ],
@@ -3227,8 +3227,8 @@
             ]
           },
           "note": "Consult the version history when using the bibliography",
-          "title": "The $3x+1$ problem: An annotated bibliography (1963–1999)",
-          "title-short": "The $3x+1$ problem",
+          "title": "The 3x+1 problem: An annotated bibliography (1963–1999)",
+          "title-short": "The 3x+1 problem",
           "type": ""
         },
         "source": "guide/additional_references.bib"
@@ -3253,8 +3253,8 @@
             ]
           },
           "note": "First arXiv submission 2006; the title and coverage reflect later revisions",
-          "title": "The $3x+1$ problem: An annotated bibliography, II (2000–2009)",
-          "title-short": "The $3x+1$ problem",
+          "title": "The 3x+1 problem: An annotated bibliography, II (2000–2009)",
+          "title-short": "The 3x+1 problem",
           "type": ""
         },
         "source": "guide/additional_references.bib"
@@ -3279,8 +3279,8 @@
             ]
           },
           "note": "Overview of the state as of 2010; arXiv upload 2021",
-          "title": "The $3x+1$ problem: An overview",
-          "title-short": "The $3x+1$ problem",
+          "title": "The 3x+1 problem: An overview",
+          "title-short": "The 3x+1 problem",
           "type": ""
         },
         "source": "guide/additional_references.bib"
@@ -3317,11 +3317,11 @@
           },
           "note": "For the exact chosen extension and integer Fatou containment, see also Schleicher (2010), Question 8.12 and Remark 8.13",
           "page": "241-251",
-          "title": "The $3n+1$-problem and holomorphic dynamics",
+          "title": "The 3n+1-problem and holomorphic dynamics",
           "type": "article-journal",
           "volume": "8"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -3354,11 +3354,11 @@
           },
           "note": "For the exact chosen extension and integer Fatou containment, see also Schleicher (2010), Question 8.12 and Remark 8.13",
           "page": "241-251",
-          "title": "The $3n+1$-problem and holomorphic dynamics",
+          "title": "The 3n+1-problem and holomorphic dynamics",
           "type": "article-journal",
           "volume": "8"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
       }
     ],
@@ -3387,11 +3387,11 @@
             ]
           },
           "page": "141-162",
-          "title": "The $3x+1$ conjugacy map over a Sturmian word",
+          "title": "The 3x+1 conjugacy map over a Sturmian word",
           "type": "article-journal",
           "volume": "9"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3421,7 +3421,7 @@
           "title": "Sturmian words",
           "type": "chapter"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -3449,7 +3449,7 @@
           "title": "Sturmian words",
           "type": "chapter"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "collatz_ordinal/expository_foundations/words/references_additions.bib"
       }
     ],
@@ -3474,7 +3474,7 @@
           "title": "A subspace criterion and factor-complexity barrier for Collatz parity words",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3501,11 +3501,11 @@
           },
           "note": "Primary text inspected, especially equations (8) and (10). Historical context for distinct real and dyadic limits; its integer map has a different even branch",
           "page": "313-321",
-          "title": "An unsolved problem on the powers of $3/2$",
+          "title": "An unsolved problem on the powers of 3/2",
           "type": "article-journal",
           "volume": "8"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3528,7 +3528,7 @@
             ]
           },
           "note": "Author-hosted primary manuscript; sufficient sets in the merger sense",
-          "title": "The sufficiency of arithmetic progressions for the $3x+1$ conjecture",
+          "title": "The sufficiency of arithmetic progressions for the 3x+1 conjecture",
           "type": "article-journal"
         },
         "source": "guide/additional_references.bib"
@@ -3564,7 +3564,7 @@
           "type": "article-journal",
           "volume": "60"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -3596,7 +3596,7 @@
           "type": "article-journal",
           "volume": "60"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "collatz_ordinal/expository_foundations/words/references_additions.bib"
       }
     ],
@@ -3630,7 +3630,7 @@
           "type": "article-journal",
           "volume": "62"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -3662,7 +3662,7 @@
           "type": "article-journal",
           "volume": "62"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "collatz_ordinal/expository_foundations/words/references_additions.bib"
       }
     ],
@@ -3690,10 +3690,10 @@
           },
           "note": "The hypotheses of the explicit bound fail for the direct log(4) encodings inspected in the report",
           "publisher": "arXiv:2107.00971, version 2",
-          "title": "A $p$-adic lower bound for a linear form in logarithms",
+          "title": "A p-adic lower bound for a linear form in logarithms",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3722,7 +3722,7 @@
           "type": "article-journal",
           "volume": "96"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3764,7 +3764,7 @@
           "title": "An introduction to continued fractions",
           "type": "chapter"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -3804,7 +3804,7 @@
           "title": "An introduction to continued fractions",
           "type": "chapter"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "collatz_ordinal/expository_foundations/approximation/references_fragment.bib"
       }
     ],
@@ -3842,7 +3842,7 @@
           "type": "chapter",
           "volume": "71"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3900,7 +3900,7 @@
           "title": "About rStation",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3925,7 +3925,7 @@
           "title": "Automatic, primitive, and nonprimitive parity in rational Collatz dynamics",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3950,7 +3950,7 @@
           "title": "Finite descent and superlinear factor complexity in rational Collatz dynamics",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -3975,7 +3975,7 @@
           "title": "Height and periodic-dictionary complexity for rational Collatz trajectories",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4001,7 +4001,7 @@
           "title-short": "Drift certificates for Collatz residue avoidance",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4026,7 +4026,7 @@
           "title": "Inverse minima and escape to smaller Collatz sources",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4051,7 +4051,7 @@
           "title": "Geometry, integer fibres, and dyadic equidistribution of the joint Collatz affine law",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4076,7 +4076,7 @@
           "title": "Finite approximation bounds for mechanical Collatz itineraries",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4102,7 +4102,7 @@
           "title-short": "Mahler’s reduction for the Collatz map",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4124,11 +4124,11 @@
             ]
           },
           "note": "rStation paper 170, version 1, 18 November 2026; statement comparison, not a proof dependency; accessed 7 December 2026",
-          "title": "Binary windows of Collatz orbits are asymptotically invariant under $\\times2$ and $\\times3$: What measure rigidity gives, and why it does not constrain the density of odd steps",
-          "title-short": "Binary windows of Collatz orbits are asymptotically invariant under $\\times2$ and $\\times3$",
+          "title": "Binary windows of Collatz orbits are asymptotically invariant under \\times2 and \\times3: What measure rigidity gives, and why it does not constrain the density of odd steps",
+          "title-short": "Binary windows of Collatz orbits are asymptotically invariant under \\times2 and \\times3",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4159,7 +4159,7 @@
           "type": "chapter",
           "volume": "1998"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -4188,7 +4188,7 @@
           "type": "chapter",
           "volume": "1998"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
       }
     ],
@@ -4214,7 +4214,7 @@
           "title": "A minimal subsystem of the Kari–Culik tilings",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4246,11 +4246,11 @@
           },
           "note": "Updated author version, 2010, available at math.deweger.net",
           "page": "51-70",
-          "title": "Theoretical and computational bounds for $m$-cycles of the $3n+1$-problem",
+          "title": "Theoretical and computational bounds for m-cycles of the 3n+1-problem",
           "type": "article-journal",
           "volume": "117"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4275,7 +4275,7 @@
           "title": "Every positively realized fixed Thue–Morse valuation morphism starts on a cycle",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4330,7 +4330,7 @@
           "type": "article-journal",
           "volume": "10"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4360,7 +4360,7 @@
           "type": "article-journal",
           "volume": "30"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4390,7 +4390,7 @@
           "type": "article-journal",
           "volume": "35"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4418,7 +4418,7 @@
           "title-short": "Collatz, but stop at the drop",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4445,11 +4445,11 @@
           },
           "note": "Publisher text inspected: the prime-set definition on page 3, Theorem 1.2 and Conjecture 3.2. The report gives a direct classical unit-equation proof of that specified prime-support assertion",
           "page": "1-9",
-          "title": "Divergent trajectories in the $3x+1$ problem and a S-units equation",
+          "title": "Divergent trajectories in the 3x+1 problem and a S-units equation",
           "type": "article-journal",
           "volume": "21"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4479,7 +4479,7 @@
           "type": "article-journal",
           "volume": "11"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4506,7 +4506,7 @@
           "title": "Linear independence of logarithms of algebraic numbers",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       },
       {
@@ -4531,7 +4531,7 @@
           "title": "Linear independence of logarithms of algebraic numbers",
           "type": ""
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "collatz_ordinal/expository_foundations/approximation/references_fragment.bib"
       }
     ],
@@ -4567,11 +4567,11 @@
           },
           "note": "Complete two-page paper inspected via the university-hosted copy at https://www.cecm.sfu.ca/personal/monaganm/teaching/TopicsinCA13/GuyDavenWang.pdf",
           "page": "2-3",
-          "title": "$p$-adic reconstruction of rational numbers",
+          "title": "p-adic reconstruction of rational numbers",
           "type": "article-journal",
           "volume": "16"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4608,7 +4608,7 @@
           "type": "article-journal",
           "volume": "67"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ],
@@ -4634,11 +4634,11 @@
           },
           "note": "The introductory bound on printed pages 241–242 is used",
           "page": "241-276",
-          "title": "Linear forms in $p$-adic logarithms III",
+          "title": "Linear forms in p-adic logarithms III",
           "type": "article-journal",
           "volume": "91"
         },
-        "snapshot": "59b2ffe9185bb72d2fff44e9c85cc4d72f9f7ee2",
+        "snapshot": "bcde9ab0154024779db0d7970cc2959f23690932",
         "source": "research_report/references.bib"
       }
     ]

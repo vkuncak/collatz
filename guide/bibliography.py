@@ -21,7 +21,7 @@ def plain(s):
 
 
 def build():
-    paths=[p for p in git('ls-tree','-r','--name-only',BASELINE).decode().splitlines() if p.endswith('.bib')]
+    paths=[p for p in git('ls-tree','-r','--name-only',BASELINE).decode().splitlines() if p.endswith('.bib') and not p.startswith('guide/')]
     paths.sort(key=lambda p:(p!='research_report/references.bib',p))
     canonical={}
     variants=collections.defaultdict(list)

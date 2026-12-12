@@ -317,7 +317,7 @@ The simultaneous Lemma 2.13 application requires the still stronger $D>2\kappa/(
 
 ## 6.8. A source-specific tail criterion for descent by time $2b$
 
-The following implication was isolated in the strategy assessment. It gives a precise theorem to seek without assuming independence beyond time $b$.
+The following implication was isolated in the strategy assessment. Theorem D13 below establishes its tail hypothesis without assuming independence beyond time $b$.
 
 **Theorem D8 — a sufficient relative tail or exponential-moment estimate.** Let $h=\lfloor b/3\rfloor$, $N=2^{b-h}$, $q=2b-h$, and let $R_a$ count odd inputs during the first $q$ steps from $m_a=3^h a-1$, $N<a\le2N$. Put
 
@@ -367,13 +367,13 @@ This proves (6.10) and the implication from (6.11). Applying exponential Markov 
 
 For example, the **unproved** estimate (6.12) with $\lambda=0.2$ and $c=0.01$ would give decay rate approximately $0.0090385681b$. The theorem proves the implication, not this moment estimate. A valid relative estimate could leave every individual Mersenne input exceptional.
 
-An earlier cut offers an exact framework for attacking (6.11). At $t_0=b-\ell\ge h$, each parity cylinder has inputs $n=a_w+2^{t_0}r$ and images
+An earlier cut helps explain the proof of (6.11). At $t_0=b-\ell\ge h$, each parity cylinder has inputs $n=a_w+2^{t_0}r$ and images
 
 $$
 T^{t_0}(n)=c_w+3^{o_w}r,
 $$
 
-over an interval of $2^\ell$ parameters. No previous descent imposes linear inequalities in $r$, leaving an exact, possibly empty, interval. Retain each interval, its original source expression, and its prefix odd-count weight. The new task is an averaged discrepancy or moment bound over this family of affine progressions. A single interval supplies only $\ell$ additional free bits, ending again at time $b$. Cutting earlier alone does not extend the independent-bit window.
+over an interval of $2^\ell$ parameters. No previous descent imposes linear inequalities in $r$, leaving an exact, possibly empty, interval. Retain each interval, its original source expression, and its prefix odd-count weight. Theorem D12 uses a short-block discrepancy estimate on affine progressions. A single interval supplies only $\ell$ additional free bits, ending again at time $b$. Cutting earlier alone does not extend the independent-bit window.
 
 ## 6.9. Densities of certificate families and the interpretation of experiments
 
@@ -389,4 +389,113 @@ The final hypothesis is essential: an infinite union of finite exception sets ca
 
 There are also proved limitations. The complete one-odd-run inverse template covers a set of odd targets congruent to one modulo three with absolute natural density at most $79/1404$. Its complement in that ambient residue class has density at least $155/1404$. For Mersenne exponents the report separately controls the number of active rules and proves a positive lower density of missed exponents. A bare sum of cylinder weights would not justify that second infinite-union statement. See [inverse_density.tex](../research_report/sections/inverse_density.tex).
 
-Finite trajectory tables, numerical Fourier averages, scatter plots, and branch-frequency summaries are useful controls and conjecture generators. Their evidential content is their stated sample and stopping rule. Exact rational density enclosures become theorems only through a proved remainder estimate; a floating average is illustrative. Likewise, many scattered occurrences of a favorable phase pattern do not imply the estimate for one long initial block: order affects both offsets and accumulated size. Chapter 5 treats the project's explicit scattered-switch countermodels. The forward research criterion is a relative bound such as (6.11), or a source-arithmetic exclusion strong enough to remove a specified surviving word.
+Finite trajectory tables, numerical Fourier averages, scatter plots, and branch-frequency summaries are useful controls and conjecture generators. Their evidential content is their stated sample and stopping rule. Exact rational density enclosures become theorems only through a proved remainder estimate; a floating average is illustrative. Likewise, many scattered occurrences of a favorable phase pattern do not imply the estimate for one long initial block: order affects both offsets and accumulated size. Chapter 5 treats the project's explicit scattered-switch countermodels. The next sections prove the required relative bound and distinguish it from a statement about one specified source.
+
+## Coalescence of two affine starts
+
+The question in Chapters 4 and 5 is whether two trajectories meet. At a fixed tail clock $n$, the stronger test of **identical equality on a binary class** makes this a counting problem. Two affine expressions agree on a whole class exactly when both slopes and both intercepts agree. A single accidental equality need not pass this test.
+
+**Theorem D10 (affine coalescence).** Let $d\ge0$ and $b$ be integers. Write $p_n$ for the fraction of classes $X\bmod2^n$ on which $T^nX=T^n(3^dX+b)$ fails to hold identically. For $n\ge1$,
+
+$$
+p_n\le C\frac{1+d+\log(1+|b|)}{\sqrt n}.
+$$
+
+Unless $(d,b)=(0,0)$ we also have $p_n\ge c/\sqrt n$, with absolute positive $C,c$. Among any $M\ge2$ consecutive terms of an odd-step progression, at most $O(M(1+d+\log(1+|b|))/\sqrt{\log M})$ fail the test at $\lfloor\log_2 M\rfloor$. Use positive starts for the orbit interpretation.
+
+**Where the square root comes from.** Reveal the binary digits of $X$ from low to high. After each step the two states are affine functions of the unused digits with odd slopes $3^i,3^j$. Sort by exponent and write $Q=3^D P+B$ with $D=|i-j|$, $H=|B|/3^D$. Both parities are individually fair, but their relation is already known. When $D>0$, an even $B$ keeps $D$ unchanged. An odd $B$ moves it up or down by one with equal probability. Ignoring waits gives a symmetric walk until it first hits zero.
+
+The waiting time through the next move at level $k>0$ has conditional mean at most $w_k=v_2(3^k-1)+2$, since waiting for $s$ equal parities requires $(3^k-1)P+B\equiv0\bmod 2^s$. We have $\sum_{k\le m}w_k\le5m$. From $d>0$ the embedded walk visits $k$ an expected $2\min(d,k)$ times before zero. Stop at zero or $m=\lceil\sqrt n\rceil$. Reaching $m$ first costs probability $d/m$ when $d<m$. Hence the expected time truncated at $n$ to hit zero is $O(d\sqrt n)$, and a return from zero costs $O(\sqrt n)$ after truncation.
+
+**Equal slopes still leave an intercept.** Let $\lambda=(1+\sqrt3)/(2\sqrt2)<1$, choose $\lambda<q<1$, and put $V=q^D\sqrt H$. The two parity cases give
+
+$$
+\mathbb E(V'\mid\text{past})\le (\lambda/q)V+q^{D-1}.
+$$
+
+The expected additive cost until a return is bounded by $q^{-1}+\sum_{k\ge1}2kw_kq^{k-1}<\infty$. The weight $q^D$ is crucial because the untruncated return time can have infinite mean. At returns, $\sqrt{|B|}$ therefore has a contracting conditional expectation up to an absolute additive constant. Applying the logarithm to one plus this quantity gives a uniformly negative expected increment outside a finite set.
+
+At a tie orient the pair as $P,P+b'$ with $b'>0$. For even $b'$ take $P$ even to halve the offset. For $b'\equiv3\bmod4$ two suitable digits reduce it to $(3b'-1)/4$. For $b'\equiv1\bmod4$, $b'>1$, they reduce it to $(3b'+1)/4$. Finally $8u+4$ and $8u+5$ both reach $3u+2$ in three steps. Thus from the finite set a bounded number of returns gives a uniformly positive chance of absorption. The drift controls the expected cost of a failed attempt. The [stopped expectation calculation](../research_directions/affine-coalescence-2026-12-12/COALESCENCE.md) gives $O(1+\log(1+|b|))$ expected further returns.
+
+Truncating each excursion at $n$ now proves the upper bound. For the lower bound, the embedded walk from one avoids zero for $n$ moves with probability $2^{-n}\binom{n}{\lfloor n/2\rfloor}$ by reflection. At zero with nonzero offset the pair must first leave for level one after stripping the offset's powers of two. Finally each class occurs at most twice among $M$ consecutive terms at depth $\lfloor\log_2 M\rfloor$. This transfers the estimate to ordinary integers. Chapter 5 proves a separate transfer for the much thinner Mersenne sequence.
+
+**Corollary D11 (an ascent of arbitrary length).** For $h\ge10$, $x=2^ha-1\in S$, $a>0$, a smaller member is
+
+$$
+y=4(2^{h-9}a-1)=(x+1)/128-4 .
+$$
+
+Among $M$ consecutive choices of $a$ in the resulting progression modulo 27, all but $O(M/\sqrt{\log M})$ merge with $y$ by source time $h+\lfloor\log_2 M\rfloor$, uniformly in $h$.
+
+**Proof.** Since $2^9\equiv-1\bmod27$, the expression in parentheses is 5 modulo 27. Halve $y$ twice, then take $h-9$ odd steps. At clocks $h-7$ and $h$ the states are $X=3^{h-9}a-1$ and $3^9X+3^9-1$. The step of $X$ is odd, so D10 applies. $\square$
+
+On the long-ascent sample intersected with $S$ this gives failure fraction $O(1/\sqrt{b-h})$ by time $b$ when $b-h\to\infty$. On the entire sample the same estimate holds using $2^{h-1}a-1$ and gap one. When $h=\lfloor b/3\rfloor$, direct descent by $b$ is exponentially rare. A merger can already have succeeded.
+
+## Going beyond the freely varying digits
+
+After an initial word of length $h$ with $p$ odd inputs on $x=x_0+2^ha$, the endpoint has the form $m=3^pa+c$. Varying $a$ over $2^\ell$ consecutive integers gives exactly $\ell$ freely distributed parity digits. What permits estimates on a longer tail is an arithmetic bound for a **short later block**, averaged over the original interval of parameters. Put $\Delta=1-\kappa/2$.
+
+**Theorem D12 (uniform progression estimate).** Fix $C,\rho>0$. For nonnegative integers $p,\ell,F\le Cb$ assume
+
+$$
+\ell\ge\rho b,\qquad \ell+\kappa p-\Delta F\ge\rho b.
+$$
+
+Let $m=3^pa+c$ be positive throughout any $2^\ell$ consecutive integer parameters $a$, with arbitrary common integer $c$. For any fixed $\delta,\zeta>0$, outside a relative fraction $O(e^{-c_0b})$ with $c_0>0$, simultaneously for $0\le t\le F$,
+
+$$
+|o_t(m)-t/2|<\delta b,\qquad
+0\le T^t m-3^{o_t(m)}m/2^t\le2^{\zeta b}.
+$$
+
+The constants are uniform in the translate and the parameter interval. The threshold is ineffective.
+
+**The arithmetic step.** Write $N=2^\ell$, $Q=2^s$ and $\alpha=3^u/2^{t+s}$, where $t,s\ge1$, $u\ge0$, and all exponents are $O(b)$. Suppose for fixed $\gamma>0$ that
+
+$$
+s\le\ell-\gamma b,\qquad t+s\le\ell+\kappa u-\gamma b .
+$$
+
+Every arc of length $1/Q$ contains at most $8N/Q$ of the fractional parts $\{\alpha a+\beta\}$ for all large $b$, uniformly in the shift. To see why, suppose $1\le l\le Q$ and $|\alpha l-r|\le1/N$ for an integer $r$. Then $r>0$ by the second margin. Put $X=3^u l$, $Y=2^{t+s}r$. They differ since $l<2^{t+s}$. The product for $X,X-Y$ at infinity and the coordinate forms at two and three satisfies
+
+$$
+|X|\,|X-Y|\,|XY|_2\,|XY|_3\le l/N\le2^{-\gamma b}.
+$$
+
+The height is at most exponential in $b$. The [rational Subspace Theorem](../research_report/sections/paper173_algebra.tex) forces finitely many possible lines. Along unbounded violations $Y/X\to1$, forcing the excluded line $Y=X$. Dirichlet approximation therefore gives a reduced denominator $Q<l\le N$ with error at most $1/(Nl)$. Absorb the interval start into the shift. The rational grid moves each point by at most $1/l$, giving at most $(N/l+1)(l/Q+3)\le8N/Q$ hits.
+
+**Counting a later block.** Let $j=o_t(m)$. If the past word has maximum suffix log multiplier $W\le R$, the additive correction to $3^j m/2^t$ is at most $t2^R$. A specified next word of length $s$ prescribes the endpoint modulo $2^s$. Divide by $2^s$ and use the arc estimate with $u=p+j$. For a bad set $\mathcal B$ of such words the proportion of the original sample retained so far and now failing is at most
+
+$$
+8(t+1)(2+t2^R)\,|\mathcal B|/2^s.
+$$
+
+The factor $t+1$ counts odd totals. For each total we enlarge the count to the original interval, avoiding a sum over past words. At $t=0$ ordinary parity coding applies.
+
+**Iterating without an independence assumption.** Use a fixed number $J$ of blocks of length at most $\lfloor\rho b/4\rfloor$. Keep all prefix deviations within $\beta b$ on each block with $J\beta<\min(\delta,\rho/(4\kappa))$. This preserves both arithmetic margins with $\gamma=\rho/2$. Starting at $R_0=0$, prescribe $R_{i+1}=2R_i+rb$ and require the suffix bound $R_i+rb$ on **every prefix** of block $i+1$. Suffix log multipliers are subadditive under concatenation. For a fixed suffix the mean multiplier over binary words is one. Markov and a union bound therefore give an exponentially small tail in the permitted suffix bound. Combining this with Hoeffding's prefix bound, the loss at stage $i+1$ is at most
+
+$$
+\operatorname{poly}(b)\left(2^{-rb}+2^{R_i}e^{-2\beta^2 b/C}\right).
+$$
+
+Choose $r>0$ so small that $(2^J-1)r<\min(\zeta/2,\beta^2/(C\ln2))$. The sum is exponentially small, and $t2^{R_J}\le2^{\zeta b}$ eventually. This proves D12. [Report `61](../research_report/sections/december_descent.tex) records the full argument.
+
+## The relative descent question is settled
+
+**Theorem D13 (first descent on the specified sample).** In Theorem D8, (6.11) holds with $O(Ne^{-c_0 b})$ in place of $o(N)$ for each fixed $\delta>0$. Outside an exponentially small relative exception, $T^{2b}n_a<n_a$. For every fixed $\epsilon>0$, the first descent time $\tau$, set to infinity on failure, satisfies
+
+$$
+\left|\tau(n_a)-\frac{\kappa}{2-\kappa}h\right|\le\epsilon b
+$$
+
+with an exponentially small relative exception. Thus the center of $\tau/b$ is about $1.273$.
+
+**Proof.** Use $p=h$, $\ell=b-h$, $F=2b-h$, $c=-1$. The second margin in D12 is $(7\kappa-6)b/6+O(1)$, so $\rho=1/2$ works eventually. This proves (6.11). For the first descent take $\zeta=1/2$. The initial $h$ steps strictly increase. After those steps the leading term divided by the **original** source has base-two logarithm
+
+$$
+(\kappa-1)h-\Delta t+O(1)\ \pm\ \kappa\delta b,\qquad 0\le t\le F.
+$$
+
+The additive correction to the ratio is between zero and $2^{-b/2}$. Choose $\delta$ small relative to $\epsilon$. Before the lower edge of the window the ratio exceeds one, and by the upper edge it is below one. Adding the initial $h$ steps to the crossing time gives the stated center. At $F$ the ratio is exponentially small. $\square$
+
+For any fixed $0<\alpha<1$, the concentration statement extends to $h=\lfloor\alpha b\rfloor$ by choosing $F$ just beyond $(\kappa-1)h/\Delta$. The $2b$ deadline above concerns $\alpha=1/3$. Restricting to $S$ costs a bounded factor in relative density. An endpoint below $n_a/2^{17}$ then lifts into $S$ by at most 17 doublings. No such estimate follows for a single prescribed Mersenne input from D12, since it has no free parameter interval. The [research proof](../research_directions/affine-coalescence-2026-12-12/DESCENT.md) also explains the uniformity when $\alpha$ stays in a compact subinterval of $(0,1)$.

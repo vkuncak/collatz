@@ -8,11 +8,11 @@
 
 | Pages | Question | Main argument |
 |---|---|---|
-| 420–425 | What does the new map remember? | [`65](sections/landing_index.tex) defines the index map. [`66](sections/landing_sparse.tex) proves the nested theorem, a common cycle witness and a terminating adaptive return. |
-| 425–432 | How does this relate to prior work? | [`67](sections/landing_prior.tex) distinguishes mergers, visits and backward paths. [`68](sections/landing_modify.tex) answers the two modification questions. [`69](sections/landing_ballot.tex) sharpens the counting estimate. |
-| 433–440 | Which actual starts descend? | [`70](sections/landing_partners.tex) gives smaller adaptive partners. [`71](sections/landing_unit.tex) proves the sharp bounded comparison and a four-halving obstruction for induction in the entire progression. |
-| 441–446 | How many distinct endpoints survive? | [`72](sections/landing_energy.tex) combines binary and ternary constraints using additive energy. [`73](sections/landing_images.tex) proves a uniform estimate for images and single trajectories. |
-| 447–451 | Can one force visits below the entropy exponent? | [`74](sections/landing_seed.tex) gives a second return map. [`75](sections/landing_past.tex) counts histories. [`76](sections/landing_uniform.tex) gives a recurrent set with uniform sparsity on translated intervals. |
+| 419–425 | What does the new map remember? | [§65](sections/landing_index.tex) defines the index map. [§66](sections/landing_sparse.tex) proves the nested theorem, a common cycle witness and a terminating adaptive return. |
+| 425–432 | How does this relate to prior work? | [§67](sections/landing_prior.tex) distinguishes mergers, visits and backward paths. [§68](sections/landing_modify.tex) answers the two modification questions. [§69](sections/landing_ballot.tex) sharpens the counting estimate. |
+| 433–440 | Which actual starts descend? | [§70](sections/landing_partners.tex) gives smaller adaptive partners. [§71](sections/landing_unit.tex) proves the sharp bounded comparison and a four-halving obstruction for induction in the entire progression. |
+| 441–446 | How many distinct endpoints survive? | [§72](sections/landing_energy.tex) combines binary and ternary constraints using additive energy. [§73](sections/landing_images.tex) proves a uniform estimate for images and single trajectories. |
+| 447–451 | Can one force visits below the entropy exponent? | [§74](sections/landing_seed.tex) gives a second return map. [§75](sections/landing_past.tex) counts histories. [§76](sections/landing_uniform.tex) gives a recurrent set with uniform sparsity on translated intervals. |
 
 ## Reading Part VIII
 

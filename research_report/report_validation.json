@@ -2,9 +2,9 @@
   "date": "2026-12-12",
   "snapshot": "a0d77cf31a7e9c129ae6536d3e59f3751932f473",
   "baseline_main": "bbed05035c6a3c9ea3f3a148054ee7205b342bf5",
-  "pdf_sha256": "22bcb1a983150c08852610c4188dab0d6d3ae760a0a554ca93c1f2a06cc57304",
+  "pdf_sha256": "7cbac4ea05c4a1d4bb4ea64baeb8e5c8128b7e9e6d8995c459134a776ebec070",
   "pages": 571,
-  "compiler": "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+  "compiler": "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.20",
   "build": "latexmk via research_report/build.sh with TeX Live",
   "log_counts": {
     "Overfull": 0,
@@ -29,6 +29,8 @@
   "rendered_pages": [
     1,
     421,
+    425,
+    426,
     427,
     433,
     441,

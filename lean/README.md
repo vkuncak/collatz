@@ -1,0 +1,68 @@
+# Collatz cycles and first returns in Lean 4
+
+**Every nontrivial positive cycle visits a number congruent to 20 modulo 27.** A visit is enough. Other states on the cycle can lie outside this class. The ordinary cycle $1,4,2$ and its shortcut version $1,2$ avoid the class.
+
+This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
+
+## Run the project
+
+With Elan installed, from the repository root run
+
+```sh
+cd lean
+lake build
+lake env lean Check.lean
+lake env leanchecker -v Collatz
+```
+
+The [toolchain](lean-toolchain) is **Lean 4.37.0-rc1**. Only the bundled standard library is needed. The last command asks Lean to replay all six project modules through its kernel. The [check file](Check.lean) exercises the functions and prints axiom dependencies. A [record of the run](verification.txt) is included.
+
+## Which map should I call?
+
+Let $S$ be the positive integers $x\equiv20\bmod27$. From $x\in S$, take one shortcut step and then stop at the first visit to $S$ or to 1. Taking one step first prevents the immediate time-zero answer.
+
+* `cycleStep : CycleVisit → CycleVisit` is the requested self-map on visits to $S$ on a nontrivial shortcut cycle. `enter` turns any point on such a cycle into a visit. The input carries proofs of membership and periodicity. Lean erases those proofs. The algorithm never needs the period or a test deciding whether an arbitrary start is periodic.
+* `next? : Nat → Option Nat` runs the same search on concrete numbers. Inputs outside $S$ are rejected. On $S$, `none` means there is no later visit, proved by `none_iff_no_return`. A successful return by itself says nothing about periodicity.
+* `gap x` counts shortcut steps to the next stop. `jumps i x` computes $i$ successive returns, propagating `none`.
+
+```lean
+import Collatz
+open Collatz
+
+#eval next? 47     -- some 182
+#eval gap 47       -- 6
+#eval jumps 3 47   -- some 263
+#eval next? 74     -- some 20
+#eval next? 20     -- none
+```
+
+For instance $47\to71\to107\to161\to242\to121\to182$ has its first positive visit at step six. These are examples of the total evaluator. No nontrivial positive cycle is known.
+
+## Proof in five files
+
+| File | What is proved |
+|---|---|
+| [Basic](Collatz/Basic.lean) | `ordinary`, `T`, iteration, positive periodic orbits and the two conjectures. `reaches_one_iff` proves pointwise convergence equivalence. |
+| [Rank](Collatz/Rank.lean) | `rank_drop` gives a strict natural-number decrease outside $\{1\}\cup S$. The finite certificate `edges` is checked by kernel reduction. |
+| [Hit](Collatz/Hit.lean) | `first_hit` proves the bound and minimality. `cycle_hits_20` and `ordinary_cycle_hits_20` treat both conventions. `sufficient` reduces the conjecture to convergence on $S$. |
+| [Return](Collatz/Return.lean) | `first_return` proves membership, first positive time, a return within any period and a path back. `all_visits` and `returns_periodic` show that no visits are skipped and periodicity survives. |
+| [Loops](Collatz/Loops.lean) | `cycle_iff_return_loop` gives the local equivalence. `exists_cycle_iff` proves that a nontrivial shortcut cycle exists exactly when the executable return map has a positive loop on $S$. |
+
+### Why the search always stops
+
+For most residues use $R(x)=w(x\bmod27)x$ with the following weights.
+
+| Residues | Weight |
+|---|---:|
+| $1,7,19,25$ | 48 |
+| $2,11,14,23$ | 28 |
+| $4,8,17,22$ | 16 |
+| $5,10,16$ | 64 |
+| Multiples of 3 | 128 |
+| $13,20,26$ | 4 as an upper bound only |
+
+For the last row take ranks $1,0,2+v_2(x+1)$ respectively. They are at most $4x$ for positive $x$. An input at residue 13 leads to 20. At residue 26 an even input leads to 13, while an odd input stays at 26 and consumes one factor of two from $x+1$.
+
+For every other residue, the 54 parity and residue cases give $w'<2w$ on even steps and $5w'<3w$ on odd steps. Since $T(x)\le5x/3$ for odd $x>1$, the rank drops strictly until a stop. Thus the initial search takes at most $R(x)$ steps and the positive return search at most $1+R(Tx)$. Neither search needs to guess a cutoff.
+
+The rank can increase again when leaving $S$. The construction gives a finite computation for one return. It does not establish convergence of all iterates, decide whether all cycles are trivial, or exclude a divergent orbit.

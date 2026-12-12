@@ -1,0 +1,138 @@
+import Std
+
+/-!
+# Positive Collatz orbits
+
+We use natural numbers for executable arithmetic. All orbit theorems about
+the Collatz problem require positive starts. The value at zero is harmless.
+-/
+
+namespace Collatz
+
+/-- The ordinary map, with no division on an odd step. -/
+def ordinary (x : Nat) : Nat := if x % 2 = 0 then x / 2 else 3 * x + 1
+
+/-- The shortcut map includes the obligatory halving following an odd step. -/
+def T (x : Nat) : Nat := if x % 2 = 0 then x / 2 else (3 * x + 1) / 2
+
+/-- Iteration counted in applications of the supplied map. -/
+def orbit (f : Nat → Nat) : Nat → Nat → Nat
+  | 0, x => x
+  | t+1, x => orbit f t (f x)
+
+abbrev walk := orbit T
+
+def Reaches (f : Nat → Nat) (x y : Nat) : Prop := ∃ t, orbit f t x = y
+
+def Conjecture (f : Nat → Nat) : Prop := ∀ x, 0 < x → Reaches f x 1
+
+def CollatzConjecture : Prop := Conjecture ordinary
+
+def ShortcutConjecture : Prop := Conjecture T
+
+/-- A period need not be minimal. Time zero alone does not witness a cycle. -/
+def Periodic (f : Nat → Nat) (x : Nat) : Prop :=
+  ∃ p, 0 < p ∧ orbit f p x = x
+
+def NontrivialCycle (x : Nat) : Prop :=
+  0 < x ∧ Periodic T x ∧ x ≠ 1 ∧ x ≠ 2
+
+def NontrivialOrdinaryCycle (x : Nat) : Prop :=
+  0 < x ∧ Periodic ordinary x ∧ x ≠ 1 ∧ x ≠ 2 ∧ x ≠ 4
+
+/-- The full residue class, including its even members. -/
+def InS (x : Nat) : Prop := x % 27 = 20
+
+instance (x : Nat) : Decidable (InS x) := inferInstanceAs (Decidable (x % 27 = 20))
+
+theorem T_pos {x : Nat} (hx : 0 < x) : 0 < T x := by
+  unfold T
+  split <;> omega
+
+theorem orbit_add (f : Nat → Nat) (i j x : Nat) :
+    orbit f (i+j) x = orbit f j (orbit f i x) := by
+  induction i generalizing x with
+  | zero => simp [orbit]
+  | succ i ih => rw [Nat.succ_add, orbit, orbit, ih]
+
+theorem orbit_succ (f : Nat → Nat) (i x : Nat) :
+    orbit f (i+1) x = f (orbit f i x) := orbit_add f i 1 x
+
+theorem orbit_comm (f : Nat → Nat) (i j x : Nat) :
+    orbit f i (orbit f j x) = orbit f j (orbit f i x) := by
+  rw [← orbit_add, Nat.add_comm, orbit_add]
+
+theorem walk_pos {x : Nat} (hx : 0 < x) (i : Nat) : 0 < walk i x := by
+  induction i generalizing x with
+  | zero => exact hx
+  | succ i ih => exact ih (T_pos hx)
+
+theorem Periodic.forward {f : Nat → Nat} {x : Nat} (h : Periodic f x) (t : Nat) :
+    Periodic f (orbit f t x) := by
+  obtain ⟨p,hp,e⟩ := h
+  exact ⟨p,hp,by rw [orbit_comm, e]⟩
+
+/-- Every forward point of a periodic orbit leads back to the start. -/
+theorem Periodic.back {f : Nat → Nat} {x : Nat} (h : Periodic f x) (t : Nat) :
+    Reaches f (orbit f t x) x := by
+  obtain ⟨p,hp,e⟩ := h
+  have many : orbit f (p*t) x = x := by
+    induction t with
+    | zero => rfl
+    | succ t ih => rw [Nat.mul_succ, orbit_add, ih, e]
+  refine ⟨p*t-t, ?_⟩
+  rw [← orbit_add, Nat.add_sub_of_le (Nat.le_mul_of_pos_left t hp), many]
+
+theorem Reaches.trans {f : Nat → Nat} {x y z : Nat}
+    (h : Reaches f x y) (g : Reaches f y z) : Reaches f x z := by
+  obtain ⟨i,hi⟩ := h
+  obtain ⟨j,hj⟩ := g
+  exact ⟨i+j,by rw [orbit_add,hi,hj]⟩
+
+theorem shortcut_step (x : Nat) : Reaches ordinary x (T x) := by
+  by_cases h : x % 2 = 0
+  · exact ⟨1,by simp [orbit, ordinary, T, h]⟩
+  · have h' : (3*x+1) % 2 = 0 := by omega
+    exact ⟨2,by simp [orbit, ordinary, T, h, h']⟩
+
+theorem shortcut_simulation (x t : Nat) : Reaches ordinary x (walk t x) := by
+  induction t generalizing x with
+  | zero => exact ⟨0,rfl⟩
+  | succ t ih => exact (shortcut_step x).trans (ih (T x))
+
+/-- Only the forced halving can be skipped. Its input is even, hence not 1. -/
+theorem reaches_one_iff (x : Nat) : Reaches ordinary x 1 ↔ Reaches T x 1 := by
+  constructor
+  · rintro ⟨t,h⟩
+    induction t using Nat.strongRecOn generalizing x with
+    | ind t ih =>
+      cases t with
+      | zero => exact ⟨0,h⟩
+      | succ t =>
+        have next : Reaches T (T x) 1 := by
+          by_cases he : x % 2 = 0
+          · have eq : ordinary x = T x := by simp [ordinary,T,he]
+            rw [orbit,eq] at h
+            exact ih t (by omega) (T x) h
+          · have ho : ordinary x = 3*x+1 := by simp [ordinary,he]
+            have he' : (3*x+1) % 2 = 0 := by omega
+            cases t with
+            | zero =>
+              rw [orbit,orbit,ho] at h
+              omega
+            | succ t =>
+              have eq : ordinary (ordinary x) = T x := by simp [ordinary,T,he,he']
+              rw [orbit,orbit,eq] at h
+              exact ih t (by omega) (T x) h
+        obtain ⟨j,hj⟩ := next
+        exact ⟨j+1,hj⟩
+  · rintro ⟨t,h⟩
+    have sim := shortcut_simulation x t
+    rw [show walk t x = 1 from h] at sim
+    exact sim
+
+theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture := by
+  exact ⟨fun h x hx => (reaches_one_iff x).mp (h x hx),
+    fun h x hx => (reaches_one_iff x).mpr (h x hx)⟩
+
+end Collatz

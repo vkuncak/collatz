@@ -33,4 +33,11 @@ combine into a well-founded argument over actual transitions.
    nontrivial cycles of growing period. [Checks](check_transitions.py)
    cover the elementary formulas only.
 
+5. [Two clocks at $9n-1$](CLOCKS.md) isolate exactly two expanding
+   rules. Lean verifies sharp contraction bounds for all remaining
+   branches and convergence equivalence for each map. The
+   [record decomposition](RECORD.md) gives the smallest inverse,
+   a rotation formula for escaping trajectories and the exact
+   cycle correspondence. [Direct checks](check_record.py).
+
 These are partial results. Universal convergence remains open.

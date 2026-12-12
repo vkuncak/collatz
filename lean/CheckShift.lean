@@ -1,4 +1,6 @@
 import Collatz.Replay
+import Collatz.RecordBound
+import Collatz.Inverse
 
 open Collatz
 #print axioms Shifted.arbitrarily_long
@@ -16,3 +18,20 @@ example : Shifted.compress.skip (Shifted.B (8^3 * 5)) = Shifted.B (9^3 * 5) :=
   (Shifted.skip (u := 5) (by decide) 3).1
 
 #print axioms Replay.arbitrary
+
+#print axioms Nine.step_conjecture_iff
+#print axioms Nine.positive_cycle_iff
+#print axioms Nine.step_growth_iff
+#print axioms Nine.step_contracts
+#print axioms Nine.step_sharp_iff
+#print axioms Record.spec
+#print axioms Record.deadline
+#print axioms Record.step_conjecture_iff
+#print axioms Record.excess_bound
+#print axioms Record.step_growth_iff
+#print axioms Record.step_contracts
+#print axioms Record.step_sharp_iff
+#print axioms Record.ratio_sharp_iff
+#print axioms Record.edge_iff
+#print axioms Record.range_test
+#eval (Nine.step 21, Record.step 21, Record.first 18)

@@ -1,0 +1,36 @@
+Python 3.12.14
+python3 -B index_map.py --check
+Verified 36 edges, 100000 indices, branches through depth 9 and 100 peaks.
+python3 -B check_law.py
+Three bivariate determinants and the dominant root bracket verified.
+Mean gap 262143/34528 mean odd and even counts 262143/69056
+First-return counts, depths 1-9 [0, 0, 1, 2, 4, 8, 13, 21, 35]
+Descent density lies strictly between 661332742116731024350313932/1000000000000000000000000000 and 661332742116731024350313933/1000000000000000000000000000.
+Unresolved mass at depth 256 24573176652431322068871978200932354834071722404003/115792089237316195423570985008687907853269984665640564039457584007913129639936
+python3 -B check_inverse.py
+Terminal fibre verified for inputs 1 through 100000
+81 targets: construction through k=64, independent enumeration through k=4
+k=1, targets=1, mean=6
+k=2, targets=3, mean=14
+k=3, targets=9, mean=86/3
+k=4, targets=27, mean=518/9
+k=5, targets=81, mean=3110/27
+k=6, targets=243, mean=18662/81
+k=7, targets=729, mean=111974/243
+k=8, targets=2187, mean=671846/729
+python3 -B check_cycles.py
+36 unit edges and the reciprocal weights verified
+P < 12587715785705330118969 implies M * Lambda > 21/100
+P < 325919355854421968365 implies M * Lambda > 8
+P < 123139092617126647266 implies M * Lambda > 23
+P < 43497921996957973433 implies M * Lambda > 63
+P < 7354673373747273033 implies M * Lambda > 358
+h = 0..0, B = 1024, pair 1 verified
+h = 1..1, B = 83, pair 1 verified
+h = 1..1, B = 77, pair 2 verified
+h = 2..2, B = 83, pair 2 verified
+h = 3..3, B = 83, pair 2 verified
+h = 3..3, B = 74, pair 3 verified
+h = 4..6, B = 83, pair 3 verified
+h = 7..17, B = 83, pair 4 verified
+h = 18..89, B = 83, pair 5 verified

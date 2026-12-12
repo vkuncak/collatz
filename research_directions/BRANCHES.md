@@ -1,8 +1,28 @@
 # Consolidated branch map
 
-## Active checkpoint · 12 December 2026
+## Active checkpoint · 12 December 2026 · #49
 
-The active branch is `research/affine-coalescence-2026-12-12` based directly on main at
+[PR #49](https://github.com/vkuncak/collatz/pull/49) uses the single branch
+`docs/december-results-2026-12-12` from main at
+`552f66ba8f9be0a5febe29b5930c9dec6b2fed17`. This merge of
+[PR #48](https://github.com/vkuncak/collatz/pull/48) contains the published
+research head `a8cef786017a193080fd4c3193190e198a4abd06` as its second
+parent. Its tree was verified identical to that head. No other heads
+were imported. The lead owns the Lean project, both reading editions,
+the generated catalogues, shared navigation and publication.
+
+| Commit | Contents |
+|---|---|
+| [f917de8](https://github.com/vkuncak/collatz/commit/f917de8e655701999291d28c155441c9e560a6a7) | Integrate the mathematical results through #48 in §§51–63. |
+| [2fca611](https://github.com/vkuncak/collatz/commit/2fca611c0b427e2e8ec12379f6f2d1d21cfeb150) | Lean 4.37.0-rc1 cycle sufficiency, first returns, finite loop equivalence and replay. |
+| [bcde9ab](https://github.com/vkuncak/collatz/commit/bcde9ab0154024779db0d7970cc2959f23690932) | Report with verified cycle proof in §64 and separate scope for earlier formal records. |
+| [1c06155](https://github.com/vkuncak/collatz/commit/1c061551830a9fa17e3f81859b0ed8ed7bf07140) | Guide tutorial, resumption plan, statement catalogue and validation. |
+
+[Guide publication](../guide/PUBLICATION.md) · [Continuation](../CONTINUATION.md) · [All published checkpoints](https://github.com/vkuncak/collatz/pull/49/commits)
+
+## Archive · 12 December 2026 · PR #48
+
+The research branch was `research/affine-coalescence-2026-12-12` based directly on main at
 `c8d95ce40461909dc6ffd09900d6669e8022cfe5`. This is the merge commit
 of [PR #47](https://github.com/vkuncak/collatz/pull/47). Its second parent
 is the verified published head `c453c088eee2def5af9d8ec1e1f76205083cc5b1`.

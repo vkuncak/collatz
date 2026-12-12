@@ -478,7 +478,7 @@ $$
 \operatorname{poly}(b)\left(2^{-rb}+2^{R_i}e^{-2\beta^2 b/C}\right).
 $$
 
-Choose $r>0$ so small that $(2^J-1)r<\min(\zeta/2,\beta^2/(C\ln2))$. The sum is exponentially small, and $t2^{R_J}\le2^{\zeta b}$ eventually. This proves D12. [Report `61](../research_report/sections/december_descent.tex) records the full argument.
+Choose $r>0$ so small that $(2^J-1)r<\min(\zeta/2,\beta^2/(C\ln2))$. The sum is exponentially small, and $t2^{R_J}\le2^{\zeta b}$ eventually. This proves D12. [Report §61](../research_report/sections/december_descent.tex) records the full argument.
 
 ## The relative descent question is settled
 

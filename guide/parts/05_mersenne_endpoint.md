@@ -1156,7 +1156,7 @@ The [finite certificate](../research_directions/survivor-constraints-2026-12-12/
 
 **Corollary E25 (a separate version inside the sufficient set).** For each $L\ge163$ let $x=2^L a-1$ with $a>0$, $3^La\equiv3^{163}\bmod2^{59}$ and $2^La\equiv21\bmod27$. The same fraction $45945/131072$ of the $2^{18}$ further binary lifts gives a smaller-$S$ meeting by $L+77$.
 
-**Transfer.** In the definition of $Z$, replace $3^L$ by $3^La$. As $a$ varies by $27\cdot2^{59}$, the step of $Z$ is odd. This restores the same count. The comparison $y_g=2^{L-g}a-1$ must be lifted into $S$. At gap nine use $4y_9$. At gap seven, $y_7\equiv23\bmod27$ and the five inverse words in [report `57](../research_report/sections/december_align.tex) cover its nine lifts modulo 243. Their slopes are below 128 with nonpositive offsets. The lifted member is therefore smaller than $128y_7=x-127$. This extra argument is necessary because $N_L$ itself lies outside $S$.
+**Transfer.** In the definition of $Z$, replace $3^L$ by $3^La$. As $a$ varies by $27\cdot2^{59}$, the step of $Z$ is odd. This restores the same count. The comparison $y_g=2^{L-g}a-1$ must be lifted into $S$. At gap nine use $4y_9$. At gap seven, $y_7\equiv23\bmod27$ and the five inverse words in [report §57](../research_report/sections/december_align.tex) cover its nine lifts modulo 243. Their slopes are below 128 with nonpositive offsets. The lifted member is therefore smaller than $128y_7=x-127$. This extra argument is necessary because $N_L$ itself lies outside $S$.
 
 ## Transferring a binary estimate to the thin sequence
 
@@ -1180,7 +1180,7 @@ $$
 
 with the values in the table. For $n=\lfloor\log_2 M\rfloor>m$ each class modulo $2^n$ fixes $s\bmod 2^{n-m}$, allowing at most $2^{m+1}+1$ occurrences on each row and parity. Multiply by the number of failed classes. Bounded $n\le m$ is absorbed in the constant. $\square$
 
-In particular **gap one alone suffices in density one**, even within each of the 170,254 classes missed by the short two-gap test. Each such progression has a fixed positive proportion of all parameters. Any fixed finite list of gaps works simultaneously in density one by a union bound. For the first $M$ parameters, except for $O(\log M)$ initial terms, $(3/2)^L>2^{\lfloor\log_2 M\rfloor}$. Thus these mergers can occur before descent. The gap-one failure order at this deadline is sharp on the $r$ and $j$ rows, even allowing both tail clocks through the deadline. [Report `63](../research_report/sections/december_allgaps.tex) gives the matching lower bound.
+In particular **gap one alone suffices in density one**, even within each of the 170,254 classes missed by the short two-gap test. Each such progression has a fixed positive proportion of all parameters. Any fixed finite list of gaps works simultaneously in density one by a union bound. For the first $M$ parameters, except for $O(\log M)$ initial terms, $(3/2)^L>2^{\lfloor\log_2 M\rfloor}$. Thus these mergers can occur before descent. The gap-one failure order at this deadline is sharp on the $r$ and $j$ rows, even allowing both tail clocks through the deadline. [Report §63](../research_report/sections/december_allgaps.tex) gives the matching lower bound.
 
 ## What one prescribed exceptional input must satisfy
 
@@ -1210,7 +1210,7 @@ By parity coding the first left side is the common prefix length of the two futu
 
 **Theorem E28 (unequal tail clocks require a low state).** For fixed $C,\eta>0$, all sufficiently large $L$ and any $1\le g<L$, suppose $T^i(3^L-1)=T^j(3^{L-g}-1)$ with $0\le i,j\le CL$. If both paths stay at least $2^{\eta L}$ after their ascents through the meeting, then $i=j$, the shorter ascent's tail has exactly $g$ more odd inputs, and the meeting is an identity on the full binary class modulo $2^i$.
 
-**Reason.** The products correcting the two leading terms differ from one by $O_C((L+1)2^{-\eta L})$. Two products of powers of two and three of at most exponential height cannot have ratio this close to one infinitely often without equality, by the fixed two-dimensional Subspace Theorem argument in `62. Unique factorization matches both exponents. Slopes agree, and agreement at one input matches the intercepts. For fixed $g$ and $0<\eta<\kappa/2$, the height hypothesis is automatic through $\lfloor(\kappa-2\eta)L\rfloor$ tail steps. The **total** clocks still differ by $g$.
+**Reason.** The products correcting the two leading terms differ from one by $O_C((L+1)2^{-\eta L})$. Two products of powers of two and three of at most exponential height cannot have ratio this close to one infinitely often without equality, by the fixed two-dimensional Subspace Theorem argument in §62. Unique factorization matches both exponents. Slopes agree, and agreement at one input matches the intercepts. For fixed $g$ and $0<\eta<\kappa/2$, the height hypothesis is automatic through $\lfloor(\kappa-2\eta)L\rfloor$ tail steps. The **total** clocks still differ by $g$.
 
 ## Why trying every smaller exponent has no constant deadline
 
@@ -1224,7 +1224,7 @@ For fixed $0<\epsilon<1/\log_2(3/2)$ and all sufficiently large $L$ in these cla
 
 **Construction.** Choose the unique lift $Z_j\equiv-1\bmod2^n$. At depth 18 it is $j\equiv225921\bmod262144$. The next $n$ source inputs are odd. For an aligned identity, the comparison must have an excess $d=l-g-19\ge0$ after 59 steps, where $l$ is its odd count. Thus $g\le40$. The [finite calculation](../research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md) leaves only gaps 1 through 10, with companion state $3^d(Z+1)-m$. Each has $m\le0$ or $m>2^d$. At the signed center $Z=-1$, agreement requires $T^t(-m)=-1$ with exactly $d$ even steps. In the first case the path is nonnegative. In the second, $d$ halvings cannot reduce the magnitude to one.
 
-For the elementary window, clearing powers of two makes the difference of leading powers divisible by a higher power of three than the signed offsets can reach. Both differences must vanish, forcing aligned clocks. The longer window uses the high-state argument of E28 with the exact formulas during the ascents. [Report `63](../research_report/sections/december_allgaps.tex) gives both bounds. These are ordinary integers with arbitrarily long finite delays. Choosing compatible lifts forever does not produce a single nonnegative integer parameter. Other smaller positive comparison sources remain available.
+For the elementary window, clearing powers of two makes the difference of leading powers divisible by a higher power of three than the signed offsets can reach. Both differences must vanish, forcing aligned clocks. The longer window uses the high-state argument of E28 with the exact formulas during the ascents. [Report §63](../research_report/sections/december_allgaps.tex) gives both bounds. These are ordinary integers with arbitrarily long finite delays. Choosing compatible lifts forever does not produce a single nonnegative integer parameter. Other smaller positive comparison sources remain available.
 
 ## 5.17. Resume the program without changing its quantifiers
 

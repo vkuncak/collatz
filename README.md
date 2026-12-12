@@ -5,28 +5,28 @@ arithmetic toward a complete Collatz proof. **Universal smaller-source
 merger coverage remains open.** Proved families, conditional implications
 and finite experiments keep their separate scopes.
 
-## Research guide
+## Read or run
 
-Start with the new [self-contained guide](guide/README.md), available as
-[complete Markdown](guide/collatz_research_guide.md) and a
-[typeset PDF](guide/collatz_research_guide.pdf). It introduces the problem,
-develops the main proof strategies as a rigorous tutorial, surveys the
-literature, states the conditional theorems, and preserves the complete
-project record for subsequent researchers. Its catalogues cover all
-2,024 baseline files and the report's 444 statement and 423 proof
-environments, including access to the later work outside the report.
+* [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [153-page PDF](guide/collatz_research_guide.pdf). Start at §4.18 for cycle visits, §§4.14–4.17 for survivor restrictions and comparisons, §§5.13–5.16 for Mersenne inputs, and §§6.10–6.12 for relative density and descent.
+* [Research report](research_report/README.md) · [535-page PDF](research_report/collatz_ordinal_report.pdf). Part VIII, §§51–64, gives the detailed arguments.
+* [Lean project](lean/README.md) · [Formal cycle theorem](lean/Collatz/Hit.lean) · [First returns](lean/Collatz/Return.lean) · [Loop correspondence](lean/Collatz/Loops.lean). The project uses Lean 4.37.0-rc1 with the bundled standard library.
+* [Resume here](CONTINUATION.md) · [Branch and review history](research_directions/BRANCHES.md).
 
-## December 12 research supplement
+## What is proved about cycles
 
-[PR #47](https://github.com/vkuncak/collatz/pull/47) starts at main
-`7e7fa809a5ff6d4d70744f4e0aa1b261d0bf077d` after the [guide merge](https://github.com/vkuncak/collatz/pull/46).
-The [current research](research_directions/survivor-constraints-2026-12-12/README.md) studies what a hypothetical
-least counterexample must satisfy and constructs reductions by comparing
-different initial ascent lengths. The guide and 484-page report retain
-their published scope.
+Every nontrivial positive cycle **visits** $S=20+27\mathbb Z_{\ge0}$. The Lean proof covers the ordinary and shortcut maps. A decreasing natural-number rank gives a terminating search for one or a member of $S$. From a visit on a nontrivial cycle, `cycleStep` returns the first later visit on the same cycle. The executable evaluator `next?` also works on concrete members of $S$. For example `next? 47` gives `some 182`, while `next? 20` gives `none`. A positive return loop is equivalent to a nontrivial shortcut cycle. No such cycle is known.
+
+## Research through 12 December
+
+The [survivor study](research_directions/survivor-constraints-2026-12-12/README.md) and [affine comparison study](research_directions/affine-coalescence-2026-12-12/README.md) are merged in [#47](https://github.com/vkuncak/collatz/pull/47) and [#48](https://github.com/vkuncak/collatz/pull/48). [#49](https://github.com/vkuncak/collatz/pull/49) integrates these results into both reading editions and adds the Lean proof.
 
 | Result | What changes |
 |---|---|
+| [Explicit smaller member](research_directions/affine-coalescence-2026-12-12/BRIDGE.md) | For every repetition count the same formula gives a smaller member of $S$. One of the two continuations after an exact further odd run merges two steps later. |
+| [Delays](research_directions/affine-coalescence-2026-12-12/DELAYS.md) | No source deadline depending only on the initial repetition count can cover either designated stress progression. |
+| [Affine coalescence](research_directions/affine-coalescence-2026-12-12/COALESCENCE.md) | The class failure rate is of order $1/\sqrt n$ for a fixed nontrivial affine pair. Gap one gives a smaller Mersenne merger in relative density one. |
+| [Direct descent](research_directions/affine-coalescence-2026-12-12/DESCENT.md) | With $\lfloor B/3\rfloor$ initial odd inputs, the fraction failing descent by $2B$ is exponentially small in the specified sample. |
+| [Individual exceptions](research_directions/affine-coalescence-2026-12-12/POINTWISE.md) | Repeated factors and unequal tail clocks are restricted. [All gaps](research_directions/affine-coalescence-2026-12-12/ALL_GAPS.md) can be delayed simultaneously. |
 | [Three aligned trajectories](research_directions/survivor-constraints-2026-12-12/GAPS.md) | After 59 steps past the respective ascents the comparison values are $Z+2$ and $3Z-5$. This gives a smaller-source merger on over 35% of the prescribed Mersenne parameter classes and a separate same-set theorem. |
 | [Unrestricted early mergers](research_directions/survivor-constraints-2026-12-12/DENSITY.md) | In the two stress progressions even unlimited incoming arms cover less than 0.9% and 2.4% respectively by the exit, in relative natural density. |
 | [Actual prefix restrictions](research_directions/survivor-constraints-2026-12-12/SHORTEST.md) | An explicit correction bound forces a shortest representation at each odd count for prefixes with distinct inputs of a least counterexample, using the published verification range. |
@@ -55,7 +55,7 @@ pure smaller-ancestor descent cannot cover infinite S.
 | Read | Established content and scope |
 |---|---|
 | [December 9 comparative assessment](research_directions/strategy-assessment-2026-12-09/README.md) | Ranked proof directions, exact report/supplement boundary, source-preserving merger criteria, and the relative parity-tail target. |
-| [Report and reading guide](research_report/README.md) | Verified 484-page PDF, its frozen sources, and links to the later components. |
+| [Report and reading guide](research_report/README.md) | Current reading map, source pins and verification scope. |
 | [Sufficient-set merger program](research_directions/sufficient-set-mergers-2026-12-08/README.md) | Exact induction bridge, an unbounded one-sixth family, additional merger classes, and explicit remaining inputs. |
 | [Residual reductions](research_directions/sufficient-set-residuals-2026-12-08/README.md) | Uniform inverse and forward-return refinements, scoped length barriers, and a common remainder. |
 | [Recursive families and exact coverage](research_directions/recursive-sufficient-set-2026-12-08/README.md) | Selected reductions at every ternary depth; the full eligible constructor collapses to one exact source test and misses annulus 17. |
@@ -64,30 +64,11 @@ pure smaller-ancestor descent cannot cover infinite S.
 | [Preserved endpoint criteria](research_directions/endpoint-height-selection-2026-12-08/README.md) | Conditional full-exposure charge bounds and exact height limitations; the actual-source premise remains open. |
 
 Generic endpoint-lattice optimization is paused pending a source-specific
-charge-to-small-pair mechanism. The prescribed long-initial-ascent
-relative-density problem remains a secondary direction.
-
-## Report status
-
-The compiled PDF is the **484-page PR #42 edition**, with residual
-results in Section 3, pp. 29–32. Its compiled sources, PDF, manifest and
-build receipt are unchanged by this consolidation. The completed
-recursive proofs from #43 and the subsequent forward calibration are
-available in the same source tree and linked from the reading guide;
-they are not yet integrated into the PDF.
-
-The report pins 1,107 sources and verifies 411 compiled source URLs.
-Its receipt records exact proof preservation and the pages actually
-viewed. The component receipts distinguish primary, co-developer and
-author-independent controls. Ordinary proofs establish uniform claims;
-finite checks do not establish universal coverage.
+charge-to-small-pair mechanism. The relative long-ascent estimate is now proved. The remaining obligation is pointwise.
 
 ## Verify
 
-For the new component, follow the [replay instructions](research_directions/survivor-constraints-2026-12-12/CHECKS.md).
-For the earlier guide checkpoint, run `python guide/validate.py`; its
-[verification record](guide/VERIFICATION.md) distinguishes document checks
-from inherited mathematical experiments and formal replays.
+The [report validation](research_report/report_validation.json) records 1,185 source hashes and the comparison with the predecessor edition. The guide indexes 2,079 files outside its own directory and retains all 484 statement and 463 proof environments. Run `python3 guide/validate.py` for the assembled guide. See the [guide verification record](guide/VERIFICATION.md), [survivor checks](research_directions/survivor-constraints-2026-12-12/CHECKS.md), [affine checks](research_directions/affine-coalescence-2026-12-12/CHECKS.md) and [Lean replay commands](lean/README.md).
 
 Use Python 3.10 or newer. From the repository root:
 
@@ -103,8 +84,7 @@ python tools/check_historical.py
 
 The consolidation check verifies source preservation and the disposition
 of the audited branch heads. The other drivers reproduce their declared
-mathematical or integrity scopes. No historical research-suite or Lean
-replay is implied. Build the report separately with Tectonic or a full
+mathematical or integrity scopes. The new Lean project has a separate verification record. Build the report separately with Tectonic or a full
 TeX installation:
 
 ```sh
@@ -115,6 +95,8 @@ bash research_report/build.sh
 
 | Directory | Contents |
 |---|---|
+| `lean/` | Standalone executable maps, cycle sufficiency, first returns and exact loop correspondence. |
+| `guide/` | Tutorial, source catalogue, complete report result register and build scripts. |
 | `research_report/` | Compiled PDF, LaTeX sources, reading guide, source manifest and build receipt. |
 | `research_directions/` | Focused research proofs, exact computations, reviews and current branch map. |
 | `collatz_ordinal/` | Certificate implementations and historical formal modules with frozen receipts. |

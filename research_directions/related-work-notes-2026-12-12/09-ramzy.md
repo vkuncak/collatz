@@ -98,9 +98,9 @@ In fact this last comparison also follows from the same external input
 as in Ramzy's follow-up. Let $u=j-1$. For $u\ge28$,
 [Ellison (1971), Theorem 3, p. 12-05](https://www.numdam.org/item/STNB_1970-1971____A10_0.pdf#page=6)
 gives
-$
+$$
  \Delta>2^u e^{-u/10}>(3/2)^u>(3/2)^a.
-$
+$$
 Here $a<u$ by success and the largest exceptional exponent in
 Ellison's list is 27. For $u<28$ the small powers below suffice.
 

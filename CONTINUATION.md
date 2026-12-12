@@ -11,8 +11,12 @@ merge without other branch imports. The lead owns the
 proof integration and numerical checks. Parallel work covered the
 operator note, the second-largest minimum, crown statistics, inverse
 paths and source checks. Keep the collection local until requested.
-It is intended for a single future PR. The published guide, report
-and Lean sources are unchanged.
+It is intended for a single future PR. Local commit `4765e85` collects
+the first five reviews and `64cba3a` adds four more. Parallel reviews
+covered Chang, Asli, Liu, Ramzy and earlier sources. The lead owns the
+guide and its rebuild. See Chapter 3 for the literature, the paragraph
+after S27 for Hercher and the supplement to D17 for moving targets.
+The report and Lean sources are unchanged.
 
 * Cite Halbeisen and Hungerbühler (1997), Lemmas 4–5, for the
   Christoffel maximum. See the notes for the exact second maximum
@@ -27,11 +31,25 @@ and Lean sources are unchanged.
   for the first coefficient test and its external numerical inputs.
   The [local finiteness criterion](research_directions/related-work-notes-2026-12-12/05-finiteness.md)
   treats arbitrary lengths. Establishing local finiteness remains open.
-* The two checkers in the index passed, including the optional SymPy
+* [Chang](research_directions/related-work-notes-2026-12-12/06-chang.md)
+  asks for universal balance of two labels. Every finite string can
+  occur even at landings on trajectories to 1. The note gives two
+  alternative pointwise criteria. Their universal estimates remain open.
+* The [phase calculation](research_directions/related-work-notes-2026-12-12/07-rotation.md)
+  gives a decidable shrinking target reached by every shortcut orbit.
+  A phase visit alone does not certify descent.
+* The [inverse calculation](research_directions/related-work-notes-2026-12-12/08-liu.md)
+  transfers the classical bound to moving targets given a large height
+  allowance. The [dyadic counts](research_directions/related-work-notes-2026-12-12/09-ramzy.md)
+  quantify the overlap and failure of two additional finite tests,
+  even inside the section. Cite Ramzy's 2026 follow-up for the 2023
+  coefficient conjecture.
+* The three checkers in the index passed, including the optional SymPy
   reproduction. The proofs are ordinary mathematics. No new Lean
   verification or replay of the external computations is claimed.
 
-For the next literature check, add a numbered note to this collection.
+For the next review, add a numbered note and update the guide's
+literature discussion and bibliography.
 For the original research direction retain the first-passage question
 at adaptive depth and the pointwise questions below.
 

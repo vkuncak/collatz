@@ -10,8 +10,11 @@ No other heads were imported. The lead owns the
 [notes, mathematical conclusions and checks](related-work-notes-2026-12-12/README.md).
 Parallel work contributed the operator review, the second extremum,
 crown statistics, the local finiteness criterion and independent
-checks. The [handoff](../CONTINUATION.md) records scope and limitations.
-Local only, with one future PR planned for the collection.
+checks. Commit `4765e85` records the first five reviews. Commit
+`64cba3a` adds four parallel reviews of Chang, Asli, Liu and Ramzy
+with a shared arithmetic checker. The lead integrates the guide, its
+bibliography and reading editions. The [handoff](../CONTINUATION.md)
+records scope and limitations. Local only, with one future PR planned.
 
 ## Archive · 12 December 2026 · #54
 

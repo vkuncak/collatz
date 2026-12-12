@@ -1,8 +1,8 @@
 # Collatz reduction certificates and rational coverage
 
-[Read the 571-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+[Read the 577-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
 
-**Part IX, pages 418–451**, follows the [previous 535-page edition](https://github.com/vkuncak/collatz/tree/bbed05035c6a3c9ea3f3a148054ee7205b342bf5/research_report). Its main formal result reduces convergence to a computable set of density zero. The later two-sided estimates give a strict power saving in ordinary mathematics. The conjecture remains open.
+**Part IX, pages 418–457**, follows the [previous 535-page edition](https://github.com/vkuncak/collatz/tree/bbed05035c6a3c9ea3f3a148054ee7205b342bf5/research_report). Its main formal result reduces convergence to a computable set of density zero. The later two-sided estimates give a strict power saving in ordinary mathematics. The conjecture remains open.
 
 ## Reading Part IX
 
@@ -13,6 +13,8 @@
 | 433–440 | Which actual starts descend? | [§70](sections/landing_partners.tex) gives smaller adaptive partners. [§71](sections/landing_unit.tex) proves the sharp bounded comparison and a four-halving obstruction for induction in the entire progression. |
 | 441–446 | How many distinct endpoints survive? | [§72](sections/landing_energy.tex) combines binary and ternary constraints using additive energy. [§73](sections/landing_images.tex) proves a uniform estimate for images and single trajectories. |
 | 447–451 | Can one force visits below the entropy exponent? | [§74](sections/landing_seed.tex) gives a second return map. [§75](sections/landing_past.tex) counts histories. [§76](sections/landing_uniform.tex) gives a recurrent set with uniform sparsity on translated intervals. |
+| 452–453 | How do the density estimates in [Tao’s talk](https://terrytao.wordpress.com/wp-content/uploads/2020/02/collatz.pdf) compare? | [§77](sections/landing_tao.tex) separates predecessor counts, heights and distinct values. It also transfers fixed targets to indices. |
+| 454–457 | How long until a very small landing? | [§78](sections/landing_tao.tex) transfers first-passage laws to the index map and derives a sharp time in logarithmic density. The natural-density extension uses a separate external result. |
 
 ## Reading Part VIII
 
@@ -41,6 +43,6 @@ python3 tools/check_historical.py
 bash research_report/build.sh
 ```
 
-The [source manifest](source_manifest.json) pins 1,269 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/a0d77cf31a7e9c129ae6536d3e59f3751932f473). The [build record](report_validation.json) covers all 183 TeX inputs, including all 484 statement and 463 proof environments of the preceding edition verbatim. The present totals are 500 and 476 respectively.
+The [source manifest](source_manifest.json) pins 1,269 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/a0d77cf31a7e9c129ae6536d3e59f3751932f473). The [build record](report_validation.json) covers all 184 TeX inputs, including all 484 statement and 463 proof environments of the preceding edition verbatim. The present totals are 505 and 481 respectively.
 
 The [sparse verification](../lean/sparse_verification.txt) and [modification verification](../lean/modification_verification.txt) are separate Lean 4.37.0-rc1 runs. The latest kernel replay covers 38 modules. The [new proof notes and commands](../research_directions/sparse-descent-2026-12-12/README.md) identify the finite certificates and the ordinary mathematical arguments. Historical integrity checks do not rerun the historical Lean projects or any external verification of convergence.

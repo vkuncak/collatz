@@ -1,0 +1,384 @@
+\clearpage
+\section{What the density estimates count}
+\label{land:talk}
+The \href{https://terrytao.wordpress.com/wp-content/uploads/2020/02/collatz.pdf}{2020
+lecture by Terence Tao, \emph{The Notorious Collatz conjecture}},
+uses the ordinary map. Here is a reading of all its research leads in
+our conventions. Page numbers in this section refer to the slides.
+
+\subsection{Verification, cycles and other maps}
+\begin{itemize}
+\item
+Pages 1--29 set up iteration, the trivial cycle, partial results and
+obstructions. An ordinary trajectory inserts $3n+1$ after each odd
+shortcut input $n$. The two minima coincide, but the two clocks differ.
+Pages 30--32 report historical finite checks and Eliahou's cycle
+lower bound. We use the
+\href{https://doi.org/10.1007/s11227-025-07337-0}{published verification
+below $2^{71}$} as external input where indicated. If a cycle has $P$
+shortcut steps and $o$ odd inputs, its ordinary length is $P+o$.
+Neither measures the number of returns. Our
+\href{\repobase research_directions/landing-dynamics-2026-12-12/CYCLES.md}{separate
+90-return lower bound} uses both the checked range and a linear
+form estimate. There is no period upper bound here.
+\item
+Pages 33--36 show why the sign matters. With $3n-1$ there is the
+ordinary cycle $5,14,7,20,10,5$. In the longer example $61$ goes to
+$182$, then $91$. The slope $3^o/2^P$ misses the sign. The offset in
+the integer cycle equation $(2^P-3^o)x=b$ retains it. A small nonzero
+gap alone does not supply an integral solution. See
+\href{https://terrytao.wordpress.com/2011/08/25/the-collatz-conjecture-littlewood-offord-theory-and-powers-of-2-and-3/}{Tao's
+Propositions 4 and 6} for the divisibility criterion and the
+implication from cycle exclusion to $2^P-3^o\gg o$ on the positive
+side. Full Baker estimates are stronger. Section~\ref{land:modify}
+also illustrates the difference between changing a map and proving
+something about the original one.
+\item
+Pages 39--43 give Conway's FRACTRAN obstruction to general decision
+procedures. It leaves this one fixed map open. Our inverse words
+need actual parity and integrality guards. A universal certificate
+would also need complete coverage and a well-founded decrease.
+Pages 44--49 give a drift heuristic and the $5n+1$ contrast. In the
+random odd-step model $\Pr(G=j)=2^{-j}$ for $j\ge1$. Thus
+$\mathbb E G=2$, the geometric factors are $3/4$ and $5/4$, and
+$\mathbb E(3/2^G)=1$. The distinction recurs in the
+\href{\repobase research_directions/landing-dynamics-2026-12-12/LAW.md}{exact
+landing calculation}, with geometric factor about $0.33552$ and
+arithmetic mean one. No independence along a fixed exceptional orbit
+follows.
+\end{itemize}
+
+\subsection{Three exponents with different units}
+\begin{enumerate}
+\item
+Pages 37--38 count \emph{ancestors}. For every fixed $a>0$ prime
+to three, \href{https://arxiv.org/pdf/math/0205002}{Krasikov and
+Lagarias, Theorem 6.1}, give at least $X^{0.84}$ starts up to $X$
+reaching $a$ for all sufficiently large $X$ depending on $a$. This
+is a lower bound on starts. In particular one can take $a=1$.
+\item
+Pages 50--57 concern \emph{height}. The strict drop of Terras and
+Everett holds in natural density one. Allouche and Korec give
+thresholds $n^\beta$ for any fixed $\beta$ strictly above
+$3/2-\log_3 2$ and $\log_4 3$, respectively, as summarized by
+\citet[p.~2]{tao2022}. The two rounded decimals on the slides are
+height exponents. Theorem~1.3 there allows any $f(n)\to\infty$ with
+logarithmic density one. A constant cutoff is excluded.
+\item
+Sections~\ref{land:images}--\ref{land:uniform} count \emph{distinct
+values} in any interval of length $H$. Here $\theta=H_2(\log_3 2)$
+is the reference exponent. One can have many starts and few landing
+values because starts may merge. No comparison of the three decimal
+exponents orders the theorems by strength.
+\end{enumerate}
+
+\paragraph{Two more recent external inputs.}
+The 2026 manuscripts of Lech Mazur report stronger results with
+accompanying formalizations. We inspected the statements and use
+them only in implications explicitly marked below. We did not replay
+the external projects. The
+\href{https://www.proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf}{fixed-target
+manuscript, Theorem 1.1}, reports positive lower natural density for
+every fixed target prime to three. Its equation (1.3) passes from
+ordinary hits of $2a$ to shortcut hits of $a$. The separate
+\href{https://www.proofatlas.ai/formalizations/positive-density-log-time-collatz/}{explicit
+time estimate} concerns the target one. The
+\href{https://www.proofatlas.ai/papers/natural-density-log-time-collatz/Mazur_Natural_Density_Collatz_Orbits_in_Logarithmic_Time_v2.pdf}{natural-density
+manuscript, Theorems 1.1 and 3.1}, reports almost-boundedness in
+logarithmic time and a comparison of first-passage laws. We use the
+latter comparison separately in the next section. See also
+\href{https://github.com/BuraChuhadar/collatz-natural-density/blob/fd0ff340b54d5cddfce79ce3ed072b11d92e288f/CollatzMoonshot/StatementCheck.lean\#L204-L229}{Chuhadar's
+formal statements} on natural density and tails.
+
+\begin{proposition}[Passing fixed targets to indices]
+For each fixed $a\ge0$, the fractions of $1\le k\le X$ for which
+the shortcut orbit of $k$ reaches $27a+20$ and for which the $F$ orbit
+of $k$ reaches $a$ differ by $O_a(1/\sqrt{\log X})$ if $a>0$.
+For $a=0$ compare reaching one under the shortcut to reaching zero
+under $F$. Under the fixed-target input above, each $F$ target has
+positive lower natural density of predecessors. In particular, under
+that input convergence on a set of indices of upper natural density
+one would imply Collatz.
+\end{proposition}
+\begin{proof}
+Use Theorem~\ref{dec:A} at $n=\lfloor(\log_2 X)/4\rfloor$ to
+couple $k$ to $27k+20$. Except for $O(X/\sqrt{\log X})$ starts
+the trajectories agree from time $n$ onwards, by counting complete
+binary blocks and one remainder. Discard $k\le\sqrt X$. Both orbits
+stay above $X^{1/4}$ through time $n$, hence above any fixed target
+eventually. Positive section targets are sampled exactly, since
+neither 20 nor one has a later positive-index visit. Reaching one
+corresponds to reaching zero. If some index fails, every predecessor
+of it fails. Its positive lower density contradicts upper density one
+of convergence. This argument has no uniformity in a moving target.
+\end{proof}
+
+\paragraph{What follows already from the historical lower bound?}
+The preceding error would swamp $X^{0.84}$. For convergence to one
+there is a bounded-multiplicity comparison instead. Write $n=2^t m$
+with $m$ odd. Keep $n$ if it is prime to three. Otherwise use
+$u=2^t(4m+1)$, which is prime to three, is at most $5n$ and has the
+same convergence status since $T(4m+1)=4T(m)$. This map has at most
+two preimages. Multiply the resulting unit by $2^j$, $0\le j<18$,
+to reach residue 20 modulo 27, using the order of 2. This second map
+has at most 18 preimages. Thus at least $X^{0.84}/36$ distinct
+section values up to $5\cdot2^{17}X$ converge, giving
+$\Omega(X^{0.84})$ converging indices up to $X$ by rescaling.
+The two maps also preserve nonconvergence.
+
+\clearpage
+\section{First-passage transport and the time to a small landing}
+\label{land:transport}
+Pages 58--62 of the lecture suggest using a family of approximate
+invariant measures, inspired by Bourgain. The useful statement is a
+comparison \emph{after crossing a level}, with a variable clock.
+A fixed-time image bound alone loses multiplicities. We give a transfer
+to the actual index map and use it to measure the first passage below
+an arbitrarily slowly growing height. The clock includes all excursions
+between recorded visits. These are ordinary mathematical arguments.
+
+\subsection{A passage law for the index map}
+Set $\alpha=1.001$. Let $K_z$ be an integer sampled on $[z,z^\alpha]$
+with weights proportional to $1/k$. Use $N_z$ for the corresponding
+odd-only sample. For $X\ge20$ let $P_X(k)$ return the first index $j$
+along the $F$ orbit of $k$ with $27j+20\le X$, allowing time zero.
+The output is the \emph{value}, not the time. Use a separate
+absorbing symbol $\partial$ for failure. Then $P_XP_Y=P_X$ for
+$X\le Y$. Count shortcut time to the first qualifying visit, taking
+one or 20 as index zero. Let $Q_X$ do the same with a budget of
+$\lceil0.06\log_2 X\rceil$ shortcut steps, returning $\partial$ on
+timeout. Define the probability measure
+\[
+ \nu_X=\mathcal L\big(P_X(K_{X^{\alpha^2}})\big).
+\]
+Here $\mathcal L$ denotes law and a subscript $*$ denotes pushforward.
+
+\begin{theorem}[Transport on the section]\label{land:tv}
+For some $c>0$, as $X\to\infty$,
+\[
+ d_{\rm TV}\big((P_X)_*\nu_{X^\alpha},\nu_X\big)
+ +d_{\rm TV}\big((Q_X)_*\nu_{X^\alpha},\nu_X\big)
+       \ll(\log X)^{-c}.
+\]
+In addition $\nu_X(\partial)\ll X^{-c}$. If one assumes the
+natural-counting comparison (13) of Mazur's Theorem 3.1 cited in
+Section~\ref{land:talk}, replacing $K_{X^{\alpha^2}}$ in $\nu_X$
+by a uniform integer of the same interval changes that law by
+$O((\log X)^{-c})$, with a possibly smaller $c$.
+\end{theorem}
+\begin{proof}
+Write $R_X(n)$ for the first shortcut value in $S$ at most $X$,
+converted to its index, with a visit to one also accepted as zero.
+Use $\partial$ on failure. Thus $P_X(k)=R_X(27k+20)$. We use the
+two source scales $z=X^{\alpha^2},X^{\alpha^3}$ and the intermediate
+threshold $Y=X^\alpha$.
+
+\paragraph{Short prefixes.}
+Under either the harmonic or the uniform law on a block $[z,z^\alpha]$,
+any prescribed residue modulo $2^h$ for $2^h\le z$ has probability
+$O(2^{-h})$. For harmonic weights sum over successive complete blocks,
+where the weights vary by a factor at most two, and charge the last
+incomplete block to a complete one. Conditioning on odd inputs costs
+a bounded factor. This applies to the parity words of $N_z$ and
+$27K_z+20$, since each word prescribes one residue and 27 is odd.
+
+For either source take $t=\lfloor0.05\log_2 X\rfloor$ and
+$l=\lfloor0.0005\log_2 X\rfloor$. Outside a set of probability
+$O(X^{-c_1})$, $c_1>0$, the first $t$ letters contain at most
+$0.55t$ ones and at least one. This follows by a binomial bound.
+For the input $n\le28X^{\alpha^4}$, the affine formula gives
+\[
+ T^t n\le (n+2^t)3^{0.55t}/2^t\le X^{0.998}
+\]
+for all sufficiently large $X$, since
+$\alpha^4-0.05(1-0.55\log_2 3)<0.9976$. The next $l$ values stay
+below $X$ even at a factor two per step. They are units modulo three.
+A run of 18 even inputs forces a visit to $S$. The chance of no such
+run in these $l$ letters is at most a constant times
+$(1-2^{-18})^{\lfloor l/18\rfloor}$, by counting disjoint blocks
+in fair words. This gives a qualifying visit by $t+l$ with polynomially
+small failure probability. The exponent may be tiny.
+
+\paragraph{Coupling the two initial laws.}
+If $e$ is a fair independent bit, $N_z+e$ has distance $O(1/z)$
+in total variation from $K_z$. Pair adjacent odd and even integers,
+using $1/n-1/(n+1)=O(n^{-2})$ and accounting for the two boundary
+points. The same argument works for uniform samples. Apply
+Theorem~\ref{dec:A} to $N_z$ and $27N_z+20+27e$ for each $e$ at
+time $h=\lfloor0.0004\log_2 X\rfloor$. The residue bound gives
+failure probability $O((\log X)^{-1/2})$. Both trajectories stay
+above $Y$ through $h$, since every step keeps at least half the input
+and $\alpha^2-0.0004>\alpha$. Thus the laws of $P_X(K_z)$ and
+$R_X(N_z)$ differ by at most this error. The clocks need not agree
+after projection.
+
+\paragraph{Coupling after the first small odd value.}
+Let $\mathrm{Pass}_Y$ be Tao's first odd Syracuse value at most $Y$,
+set to one on failure. Usually
+\[
+ R_X(N_z)=R_X(\mathrm{Pass}_Y(N_z)).
+\]
+Indeed both events can be examined through the first qualifying
+shortcut visit if it occurs by $t+l$. If that visit precedes the first
+odd value at most $Y$, it is even. The last odd value before it
+exceeds $Y$, and its next shortcut output is even larger than $Y$.
+Reaching a value at most $X$ without an intervening odd input now
+requires at least $\lfloor0.001\log_2 X\rfloor$ consecutive halvings.
+A union bound over the first $t+l$ positions makes the probability
+of this event $O((t+l)2^{-\lfloor0.001\log_2 X\rfloor})$. The
+previous prefix estimate covers late or missing visits, including
+any failure concealed by Tao's convention.
+
+Apply \citet[Proposition~1.11, equation (1.20)]{tao2022} at $Y$ to
+the odd sources $N_{Y^\alpha}$ and $N_{Y^{\alpha^2}}$. Total variation
+does not increase under $R_X$. The two couplings therefore compare
+the laws of $P_X(K_z)$ at our two scales with the claimed error.
+Composition of first passages gives the assertion for $P_X$.
+With the higher source a hit by $t+l$ leaves a remaining cost of at
+most $t+l$ after the first $X^\alpha$ passage. This proves the $Q_X$
+estimate. For the optional uniform law, use the same two couplings
+and Mazur's comparison between uniform and harmonic \emph{odd}
+sources at the lower scale. No uniformity assumption on a conditioned
+orbit has been used.
+\end{proof}
+
+\subsection{A sharp clock for slowly growing thresholds}
+Write $\Delta=1-\tfrac12\log_2 3$, $\mu=262143/34528$ and $d=\mu\Delta$.
+Let $h_f(k)$ be the first number of $F$ steps needed to reach an index
+at most $f(k)$, with $\sigma_f(k)$ the corresponding shortcut time.
+Both are infinite on failure. We use the fixed-power first-passage
+and elapsed-time estimates of the following note.
+\source{research_directions/landing-dynamics-2026-12-12/TYPICAL.md}
+
+\begin{theorem}[Time to an almost bounded landing]\label{land:clock}
+For every real function $f(k)\to\infty$ such that
+$\log f(k)=o(\log k)$, we have, in logarithmic density,
+\[
+ \left(\frac{h_f(k)}{\log_2 k},\frac{\sigma_f(k)}{\log_2 k}\right)
+ \longrightarrow
+ \left(\frac1d,\frac1\Delta\right)
+ =(0.63471069\ldots,\,4.81884168\ldots).
+\]
+Thus for each fixed tolerance the exceptional set has logarithmic
+density zero. Assuming the uniform-source comparison in
+Theorem~\ref{land:tv}, the same convergence holds in natural density.
+The threshold may vary nonmonotonically. It cannot be fixed at zero.
+\end{theorem}
+\begin{proof}
+Draw $k=K_z$ and put $X_i=z^{\alpha^{-i-2}}$ for $i\ge0$.
+The first passage to $X_0$ has law $\nu_{X_0}$.
+Fix a large constant $H$ and stop at the last $m$ with $X_m\ge H$,
+so $X_m<H^\alpha$. Fix $l$ independently of $z$ and take $z$ large
+enough that $m>l$. Use ordinary passage through $X_l$ and the
+budgeted maps $Q_{X_i}$ thereafter. By contraction of total variation
+and Theorem~\ref{land:tv} the final law differs from $\nu_{X_m}$ by
+\[
+ O\left(\sum_{i=0}^m(\log X_i)^{-c}\right)
+       =O((\log H)^{-c}).
+\]
+The estimate includes the optional error at $X_0$ for a uniform
+sample. The absorbing symbol therefore has probability
+$O((\log H)^{-c})$. Off this event, after the first $X_l$ passage,
+at most
+\[
+ \sum_{i=l+1}^m\lceil0.06\log_2 X_i\rceil
+ \le C_\alpha\log_2 X_l
+\]
+more shortcut steps, and at most as many jumps, suffice to reach the
+final level. Eventually $f(k)>H^\alpha$ throughout the starting block.
+
+For clarity, the fixed-power input says that for $x=27k+20$ and
+any fixed $0<b<1$, the first landing at or below $x^b$ takes
+\[
+ ((1-b)/d+o(1))\log_2 x\ \text{jumps},\qquad
+ ((1-b)/\Delta+o(1))\log_2 x\ \text{shortcut steps}
+\]
+in probability. The second estimate follows by substituting the
+first in the simultaneous clock estimate of the note. Its exponentially
+small exceptional fractions for fixed tolerances on dyadic blocks
+give $o(1)$ under both sampling laws, by splitting into dyadic
+blocks and bounding the two partial blocks by whole blocks.
+
+Choose $l$ large enough to make $C_\alpha\alpha^{-l-2}$ arbitrarily
+small. Take fixed $0<b<\alpha^{-l-3}$. Then $x^b<X_l$ uniformly for
+large $z$. Hence the time to $X_l$ is at most that to $x^b$. This
+gives the two upper bounds since $\log_2 x=\log_2 k+O(1)$.
+Conversely $27f(k)+20<x^\epsilon$ eventually for every fixed
+$\epsilon>0$. The fixed-power estimate at $\epsilon$ gives both
+lower bounds on letting $\epsilon$ decrease. First send $z$ to
+infinity and then $H$ to infinity. For global logarithmic density,
+partition $[1,Z]$ backwards into the blocks with endpoints
+$Z,Z^{1/\alpha},Z^{1/\alpha^2},\ldots$, assigning shared endpoints
+once. The bounded bottom part has negligible harmonic mass.
+For natural density the top block alone misses only $o(Z)$ starts.
+\end{proof}
+
+\subsection{Which growing congruence tests are covered?}
+\begin{corollary}[Slowly growing moduli]
+The conclusion about both clocks holds in probability on each harmonic
+block $[z,z^\alpha]$ restricted to any nonempty union of classes modulo
+$M=2^a3^q$ with $a+q=o(\sqrt{\log z})$. With the external uniform
+comparison it holds for the uniform law on this restricted block and
+on $[1,Z]$ with $a+q=o(\sqrt{\log Z})$. In particular we may condition
+on the nested tests at any such ternary depth.
+\end{corollary}
+\begin{proof}
+Fix one residue $0\le b<M$. Write $k=M n+b$. Draw $n$ on
+$[y,y^\alpha]$ with $y=(z^\alpha/M)^{1/\alpha}$. This has the right
+upper endpoint up to one term and omits at most $O(1+\log M)$
+harmonic mass in the $n$ variable near the lower endpoint. Replacing
+$1/(n+b/M)$ by $1/n$ costs $o(1)$ after normalization. The omitted
+uniform fraction is also $o(1)$. Couple $n$ to $N_y+e$ as before.
+With $u=27b+20$, parity lifting gives
+\[
+ T^a(27k+20)=3^{q+3+o_a(u)}(N_y+e)+T^a u ,
+\]
+where $o_a$ counts odd inputs. The exponent and the logarithm of the
+additive term after expanding the right side are $O(1+a+q)$.
+Use Theorem~\ref{dec:A} at the initial scale $X_0=y^{1/\alpha^2}$
+as in the coupling above. The error is $O((1+a+q)/\sqrt{\log y})=o(1)$.
+The extra $a$ steps cannot touch the threshold. The coupled paths
+give the same first-passage value even with different elapsed times.
+Only the initial comparison requires this extra error. The budgeted
+tail uses the unconditioned laws. The fixed-power clock estimates still
+apply because their polynomially small dyadic exceptions absorb the
+factor $O(M)$, and $\log y\sim\log z$. The estimates are uniform in
+$b$, hence hold for mixtures. For uniform starts up to $Z$ take
+$z=Z^{1/\alpha}$, for which the omitted bottom fraction tends to zero
+even in a single class.
+\end{proof}
+
+\begin{corollary}[Power descent within the adaptive family]
+For each fixed $\epsilon>0$, all but an $O(e^{-c_\epsilon d})$
+relative fraction of $k\in B_d$ from Section~\ref{land:partners}
+reach zero or an index in $\mathcal J\subseteq\mathcal A$ below
+$k^\epsilon$ in $O_\epsilon(d)$ shortcut steps at positive time.
+Here $d$ denotes ternary depth. This assertion uses neither of
+Mazur's inputs.
+\end{corollary}
+\begin{proof}
+Section~\ref{land:seed} gives a positive-time visit or termination
+from any $v$ within $O(1+\log v)$ steps. Since a step at most doubles
+the value, the output is at most $C v^D$ for some absolute $C,D>0$.
+Take $0<\eta<\min(1/4,\epsilon/(4D))$ and put $B=d\log_2 3$.
+The starts $27k+20$ on $B_d$ form a progression of step $3^{Q_d+3}$
+and length $\Theta(3^{d-Q_d})$. Enlarge the parameter interval to
+the next power of two, extending to the right. Then $p=Q_d+3$ and
+$\ell=(d-Q_d)\log_2 3+O(1)$ in Theorem~\ref{dec:E}. For horizon
+$t=\lfloor(1-\eta)B/\Delta\rfloor$, both $\ell$ and
+$\ell+p\log_2 3-\Delta t=\eta B+O(1)$ have positive linear margins.
+Taking odd-count tolerance $\delta$ with $\delta\log_2 3<\eta/4$
+and additive exponent $\zeta<\eta$ bounds $T^t(27k+20)$ by
+$2^{2\eta B}$ off the stated exceptional fraction. The visit from
+there has size at most $C2^{2D\eta B}<k^\epsilon$ eventually.
+A prior termination already counts as success. Otherwise all the
+section visits are recorded by $F$ and adaptive visits by its induced
+return.
+\end{proof}
+
+This gives a small adaptive value without specifying the partner or
+requiring descent on the first return. The family $B_d$ is a particular
+progression. The argument does not cover all adaptive indices. The
+modulus estimate above also stops short of the adaptive depth
+$\lfloor\log_3 k\rfloor$. A residual set, however small, still needs
+a pointwise argument.

@@ -2,8 +2,8 @@
   "date": "2026-12-12",
   "snapshot": "a0d77cf31a7e9c129ae6536d3e59f3751932f473",
   "baseline_main": "bbed05035c6a3c9ea3f3a148054ee7205b342bf5",
-  "pdf_sha256": "7cbac4ea05c4a1d4bb4ea64baeb8e5c8128b7e9e6d8995c459134a776ebec070",
-  "pages": 571,
+  "pdf_sha256": "2b2dd25e9b05e3822eb3fcaa09cdbece4b28b42275ea148197147d8a67463ead",
+  "pages": 577,
   "compiler": "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.20",
   "build": "latexmk via research_report/build.sh with TeX Live",
   "log_counts": {
@@ -15,16 +15,16 @@
     "There were undefined references": 0,
     "Citation `": 0
   },
-  "compiled_tex_inputs": 183,
+  "compiled_tex_inputs": 184,
   "prior_preserved_verbatim": {
     "statements": 484,
     "proofs": 463,
     "source": "bbed05035c6a3c9ea3f3a148054ee7205b342bf5:guide/report_results.json"
   },
-  "statement_environments": 500,
-  "proof_environments": 476,
+  "statement_environments": 505,
+  "proof_environments": 481,
   "uncompiled_sections": [],
-  "pdf_local_links_checked_at_snapshot": 824,
+  "pdf_local_links_checked_at_snapshot": 827,
   "layout": "Scanned all text blocks for page overflow and unresolved or corrupted text. Rendered representative pages with Poppler.",
   "rendered_pages": [
     1,
@@ -35,7 +35,13 @@
     433,
     441,
     447,
-    450
+    450,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457
   ],
   "page_map": {
     "VIII Survivor constraints, affine comparisons and direct descent": 368,
@@ -66,8 +72,10 @@
     "A smaller recurrent set with logarithmic access": 447,
     "Counting endpoints with a controlled past": 449,
     "Uniform sparsity below the entropy exponent": 450,
-    "Appendices": 452,
-    "Certified families and complete finite parsers": 452
+    "What the density estimates count": 452,
+    "First-passage transport and the time to a small landing": 454,
+    "Appendices": 458,
+    "Certified families and complete finite parsers": 458
   },
   "checks": [
     "python3 research_report/check_sources.py",

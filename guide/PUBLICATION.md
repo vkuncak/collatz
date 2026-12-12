@@ -1,5 +1,23 @@
 # Publication record
 
+## Related work · local draft of 12 December 2026
+
+The local branch `docs/related-work-notes-2026-12-12` continues from
+`2ea3ea9718634e5f823d425676bbe3a44c380fe8`, the merge of #54. There
+are no other imports. The [registry](../research_directions/BRANCHES.md)
+and [handoff](../CONTINUATION.md) record ownership and publication status.
+
+* `4765e85` and `64cba3a` collect [nine reading notes](../research_directions/related-work-notes-2026-12-12/README.md)
+  and their checks. Chapter 3 groups the comparisons by proof method.
+* `17d35d83ff8aa624efc35bab09136b27ecaeafb8` records the assembled
+  Markdown, references and the final mathematical text of the notes.
+  The original report catalogue remains pinned to `27c546d`.
+
+This draft is local. Links from the PDF to the new Git objects require
+publication of the branch. The relative links in the Markdown work in
+the checkout. The [prior guide](https://github.com/vkuncak/collatz/tree/2ea3ea9718634e5f823d425676bbe3a44c380fe8/guide)
+and its verification record remain available.
+
 ## Sparse visits and smaller sources · PR #54
 
 [PR #54](https://github.com/vkuncak/collatz/pull/54) starts from

@@ -1,6 +1,6 @@
 -- Keep local research links usable when the PDF is opened outside the checkout.
 local baseline = '27c546d45036738731a2209d131194b2eab386c1'
-local guide_snapshot = '47f82969d930ca93d9b9c81c21e6e0fb53aa5d5f'
+local guide_snapshot = '17d35d83ff8aa624efc35bab09136b27ecaeafb8'
 local live = {['README.md']=true,['CONTINUATION.md']=true,['AGENTS.md']=true,
               ['research_directions/BRANCHES.md']=true,['research_report/README.md']=true}
 local function normalize(path)
@@ -21,7 +21,9 @@ function Link(el)
   local kind=path:sub(-1)=='/' and 'tree/' or 'blob/'
   path=normalize('guide/'..path)
   local ref=baseline
-  if path:match('^guide/') then ref=guide_snapshot elseif live[path] then ref='main' end
+  if path:match('^guide/') or path:match('^research_directions/related%-work%-notes%-2026%-12%-12/') then
+    ref=guide_snapshot
+  elseif live[path] then ref='main' end
   el.target='https://github.com/vkuncak/collatz/'..kind..ref..'/'..path..fragment
   return el
 end
@@ -62,6 +64,13 @@ function Pandoc(doc)
 end
 
 function Para(el)
+  local text=pandoc.utils.stringify(el.content)
+  if text:match('^A circle rotation with positive error') then
+    return {pandoc.RawBlock('latex','\\Needspace{21\\baselineskip}'),el}
+  end
+  if text:match('^A valid pointwise criterion uses') then
+    return {pandoc.RawBlock('latex','\\Needspace{13\\baselineskip}'),el}
+  end
   if pandoc.utils.stringify(el.content):match('^Theorem E19') then
     return {pandoc.RawBlock('latex','\\Needspace{15\\baselineskip}'),el}
   end

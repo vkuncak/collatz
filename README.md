@@ -19,12 +19,15 @@ Every nontrivial positive cycle **visits** $S=20+27\mathbb Z_{\ge0}$. The Lean p
 
 ## Which indices matter?
 
-Every nonconverging index orbit visits the union of 6, 9, 15, 18,
-24 and 26 modulo 27 infinitely often. The [Lean return map](lean/Collatz/Six.lean)
-works on their consecutive labels. The new [index restrictions](research_directions/index-restrictions-2026-12-12/README.md)
-include a separate proof of a computable sufficient set of density
-zero and an exact test for a smaller one-jump predecessor. These
-extend the published guide and report.
+[Lean proves](lean/Collatz/Sparse.lean) that every nonconverging
+index orbit visits a **computable set of density zero** infinitely
+often. The tests start at $6,9,15,18,24,26\bmod27$ and refine with
+each ternary digit. On a positive cycle one point passes every depth.
+The [proof and runnable examples](research_directions/sparse-formalization-2026-12-12/README.md)
+include a first-return map on the adaptive set. See also the
+[literature comparison](research_directions/sparse-formalization-2026-12-12/LITERATURE.md)
+and the [earlier index study](research_directions/index-restrictions-2026-12-12/README.md).
+These results extend the pinned guide and report.
 
 ## The map on indices
 

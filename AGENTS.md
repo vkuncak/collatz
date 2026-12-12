@@ -12,10 +12,13 @@ Do not infer closeness to a proof from the number of intermediate results.
 
 ## Current research priority
 
-Use the [new restriction study](research_directions/index-restrictions-2026-12-12/README.md)
-and [Lean return on six classes](lean/Collatz/Six.lean). The nested
-adaptive test gives an ordinary proof of a computable density-zero
-sufficient set. Distinguish mandatory visits from restrictions on
+Use [the general sparse theorem](lean/Collatz/Sparse.lean) and
+[its proof outline](research_directions/sparse-formalization-2026-12-12/README.md).
+The nested tests, adaptive sufficient set, uniform $19/20$ bound and
+waiting times have Lean proofs. The sharper ballot estimates and
+the literature appendices have ordinary proofs. Retain the
+[earlier index restrictions](research_directions/index-restrictions-2026-12-12/README.md).
+Distinguish mandatory visits from restrictions on
 a least global counterexample. In induction inside a new subset,
 the smaller comparison source must also belong to that subset.
 Independent finite graph covers need not be nested. The graph
@@ -90,6 +93,11 @@ offers original-target descent or a smaller-source merger on an explicit
 unbounded parameter set; the existing endpoint deadline is not mandatory.
 
 ## Consolidated checkpoint workflow
+
+[PR #53](https://github.com/vkuncak/collatz/pull/53) uses
+`lean/sparse-index-2026-12-12` from verified main at
+`ac2ed3fd5fa5bf434d74f228dfb1001e85d3944c`, the merge of #52.
+The registry and continuation record ownership and replay details.
 
 [PR #52](https://github.com/vkuncak/collatz/pull/52) uses
 `research/index-restrictions-2026-12-12` from verified main at

@@ -1,5 +1,8 @@
 """Regenerate both packed tables and compare sample counts with Lean's run."""
+import argparse
+import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -31,9 +34,29 @@ def time_weights():
     return w
 
 
+def compare_classes():
+    expr = """import Collatz.Sparse
+open Collatz.Sparse
+#eval (List.range 8).map fun i => A (i+3)
+"""
+    result = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=LEAN,
+                            input=expr, text=True, stdout=subprocess.PIPE, check=True)
+    lists = json.loads(result.stdout)
+    assert len(lists) == 8
+    for d, classes in enumerate(lists, 3):
+        assert classes == [k for k in range(3**d) if survives(k, d)], d
+        print(f"All classes agree at depth {d} ({len(classes)} residues)")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live", action="store_true",
+                        help="also compare every accepted residue at depths 3 to 10 with Lean")
+    args = parser.parse_args()
     check_packed("Potential", [502-P.get(r, 0) for r in range(M)], 11)
     check_packed("Time", time_weights(), 14)
     counts = [(d, sum(survives(k, d) for k in range(3**d))) for d in range(3, 10)]
     assert str(counts) in (LEAN / "sparse_verification.txt").read_text().splitlines()
     print("Matching sizes", counts)
+    if args.live:
+        compare_classes()

@@ -15,7 +15,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'guide'
-BASELINE = '27c546d45036738731a2209d131194b2eab386c1'
+BASELINE = 'b1259e77e5164b436bc9c23fdebc13180fd88f77'
 STAMP = '2026-12-12'
 BT = chr(96)
 
@@ -84,6 +84,10 @@ def chapter(comp):
         return '2, 4, 6, 7, 9'
     if comp.startswith('research_directions/'):
         name = comp.split('/')[1]
+        if name.startswith(('adjacent-runs-', 'three-halvings-', 'odd-landing-', 'shifted-runs-')):
+            return '4, 6, 9'
+        if name.startswith('certified-prefix-'):
+            return '3, 4, 9'
         if name.startswith(('landing-dynamics-', 'index-restrictions-', 'sparse-formalization-', 'sparse-descent-')):
             return '3, 4, 6, 9'
         if name.startswith(('survivor-constraints-', 'affine-coalescence-')):

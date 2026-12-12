@@ -32,6 +32,9 @@ below were checked after each push.
 | `81e2793` | Unrestricted switches and Lean replay |
 | `c053280` | Distributed growth and resumption notes |
 | `c271f99` | First absolute prefix proof through $2^{20}$ |
+| `4582b23` | Merger theorem, interval through $2^{22}$ and Barina mask comparison |
+| `0eb4a1f` | Matched Lean and C++ timings, published work units and lookahead correction |
+| `b1259e7` | Part X and the expanded report bibliography |
 
 The [certified prefix](certified-prefix-2026-12-12/README.md)
 extends the same branch with [the merger checker through $2^{22}$](certified-prefix-2026-12-12/BARINA.md),

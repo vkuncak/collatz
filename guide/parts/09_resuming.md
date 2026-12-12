@@ -6,6 +6,10 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 ## The next pointwise problem
 
+The [shifted runs](../research_directions/shifted-runs-2026-12-12/README.md) give a test for a proposed argument. Can it handle growth spread among short runs after the initial binary digits of a specified source are exhausted? The [finite stress family](../research_directions/shifted-runs-2026-12-12/SPREAD.md) shows why low complexity cannot simply be assumed. Preserve the source and its elapsed shortcut time when changing clocks.
+
+For finite verification, use the [short timing comparison](../research_directions/certified-prefix-2026-12-12/COST.md) and the existing interval receipt. The next change worth testing is a proof of the entry state for grouped lookahead. Count the extra classes settled and the cost of certifying one block before scaling the computation.
+
 For the least failure in numerical order, start with [the remaining classes of S37](../research_directions/three-halvings-2026-12-12/JOINT.md). Keep $x=8u$ as the size threshold and follow the trajectory beyond $z_0$. Carry the actual $r,w$ into the next odd run. The companions $z_{i-1}=9z_i+2$ have [six explicit comparisons](../research_directions/three-halvings-2026-12-12/COMPANIONS.md). A second long odd run can delay even unequal-time meetings. Record the unhandled classes after each comparison.
 
 For the compressed map, use S40–S42. A source in $H$ is already unique within $83\bmod128$ for its image. Follow the actual next steps instead of seeking another source of that image within the same class. Write $j=128m+83$, compute $f=F(j)$ by S41, and keep the initial threshold $j$. Can one reach a smaller retained representative after the next nondecreasing step, or identify the exact obstruction? For any such rule, control arbitrarily long stretches of descent between replacements.

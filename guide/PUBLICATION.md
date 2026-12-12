@@ -1,5 +1,14 @@
 # Publication record
 
+## Return maps and interval verification · 12 December 2026
+
+[PR #59](https://github.com/vkuncak/collatz/pull/59) follows the merge
+of #58 at `ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631`. The [timing checkpoint](https://github.com/vkuncak/collatz/tree/0eb4a1ff094f27b0448b4cb3e9006e07bae4bf81/research_directions/certified-prefix-2026-12-12)
+is the frozen research input for [Part X](../research_report/README.md).
+The [report checkpoint](https://github.com/vkuncak/collatz/tree/b1259e77e5164b436bc9c23fdebc13180fd88f77/research_report)
+is the new catalogue source. See [the checks](VERIFICATION.md) and the
+[earlier edition](https://github.com/vkuncak/collatz/tree/ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631/guide).
+
 ## Odd sources and one binary class · 12 December 2026
 
 [PR #57](https://github.com/vkuncak/collatz/pull/57) merged at

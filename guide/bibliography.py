@@ -51,6 +51,8 @@ def build():
         year=str(dates[0][0]) if dates and dates[0] else 'n.d.'
         title=plain(e.get('title',key))
         # Pandoc retains raw TeX inside this mixed prose and math title.
+        if key == 'angeltveit2026':
+            title=title.replace('n < 2^N', '$n < 2^N$')
         if key == 'ramzy2026':
             title=e['title']
             for expr in (r'L \in [1,2^k]', r'2^{\lceil\log_2(L)\rceil}/2'):
@@ -63,7 +65,7 @@ def build():
         scope='Inherited bibliography' if key in inherited else 'Added in this guide'
         if key.startswith('rstation') or key in {'lyapunov2026','sodelin2026','dejesus2026'}:
             scope+='; external research/software note, not automatically a verified dependency'
-        body=f"{'; '.join(authors) or 'Author not specified'}. {year}. *{title}*."
+        body=f"{'; '.join(authors) or 'Author not specified'}. {str(year).rstrip('.')}. *{title}*."
         if where: body+=' '+where+'.'
         if url: body+=f' [Primary/source record]({url}).'
         lines += [f'## [{i}] {key}\n',body+'\n',scope+'.\n']

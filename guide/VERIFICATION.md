@@ -1,9 +1,39 @@
-# Verification of the single-class edition
+# Verification of the return maps and interval edition
 
-The [176-page PDF](collatz_research_guide.pdf) and [Markdown](collatz_research_guide.md)
+[PR #59](https://github.com/vkuncak/collatz/pull/59) expands the guide
+to [181 pages](collatz_research_guide.pdf) and 111 numbered results.
+[§3.10](parts/03_literature.md) compares the verification methods.
+[S43–S46](parts/04_sufficient_set.md) cover the shifted branch,
+record clock, lifting rule and interval theorem.
+
+* Checked the [187-input report catalogue](report_results.json) against
+  [the report checkpoint](https://github.com/vkuncak/collatz/tree/b1259e77e5164b436bc9c23fdebc13180fd88f77/research_report).
+  It contains 510 statements and 486 proofs. [Report validation](../research_report/report_validation.json)
+  preserves every previous statement and proof verbatim.
+* Reviewed the [sample renders](visual_review.json) and scanned both PDFs
+  for page overflow and corrupted text. All 665 local guide links in the
+  assembled Markdown resolve, covering 440 unique targets. Checked 731
+  repository links in the guide PDF and 922 in the report PDF against
+  the respective Git trees, using the verified base for live paths.
+* The [guide build](build_summary.json) uses Pandoc and TeX Live with
+  latexmk. There is one underfull box, no overfull boxes, missing
+  characters or unresolved references. The [validation](guide_validation.json)
+  checks the catalogues and all 2,333 files outside the guide at the
+  report snapshot, with three subsequent navigation updates.
+* The 102 bibliography entries comprise 73 inherited keys and 29
+  supplementary entries. The Williams reference moved into the report.
+* The [native comparison](../research_directions/certified-prefix-2026-12-12/timings.txt)
+  ran on cached imports alongside a C++ control. The extra axiom belongs
+  only to the optional measurement. The [interval](../lean/prefix_merge_verification.txt)
+  and [merger](../lean/prefix_lift_verification.txt) kernel receipts are
+  from the preceding research checkpoint. No lengthy Lean run or
+  external verification was repeated for this edition.
+
+## Earlier single-class edition
+
+The [previous 176-page PDF](https://github.com/vkuncak/collatz/blob/ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631/guide/collatz_research_guide.pdf) and [Markdown](https://github.com/vkuncak/collatz/blob/ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631/guide/collatz_research_guide.md)
 contain 107 numbered results, including conditional statements and corollaries.
-See the [build details](build_summary.json), [validation](guide_validation.json),
-[page review](visual_review.json) and [publication record](PUBLICATION.md).
+See [the previous verification record](https://github.com/vkuncak/collatz/blob/ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631/guide/VERIFICATION.md).
 
 ## Reading editions
 

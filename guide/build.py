@@ -50,9 +50,9 @@ lang: en
 
 **Collatz remains unproved.** This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**12 December edition.** Start with Chapters 3 and 4 for the landing map and its sparse first return. Chapter 6 explains the role of modified maps and the new counting argument. The companion report gives the detailed proofs in Parts VIII and IX.[^guide-source-snapshot]
+**12 December edition.** Start with Chapters 3 and 4 for the landing map and its sparse first return. Chapter 6 explains the role of modified maps and the new counting argument. For the finite interval proof and the computational cost, see §§3.10 and 4.30. The companion report gives the detailed arguments in Parts VIII–X.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: The guide catalogues the report checkpoint at `27c546d45036738731a2209d131194b2eab386c1`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `b1259e77e5164b436bc9c23fdebc13180fd88f77`.
 
 ## Reading map
 

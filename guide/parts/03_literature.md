@@ -130,6 +130,40 @@ For future computation, exact integer or rational arithmetic should remain the c
 
 Barina's [2025 verification paper](https://doi.org/10.1007/s11227-025-07337-0) reports complete convergence verification below $2^{71}$. The author maintains a [live project dashboard](https://pcbarina.fit.vut.cz/), but the stable published bound is the reproducible reference used here. A verified interval supplies base cases for an induction theorem; it does not supply the induction step.
 
+### Why the cutoffs differ by 49 bits
+
+Verifying an interval means accounting for every start. One need only find a first drop or a meeting with the trajectory of a smaller positive start. Strong induction supplies the rest. [Roosendaal](https://www.ericr.nl/wondrous/techpage.html) describes both tests and [Barina 2021, §4, footnote 4](https://doi.org/10.1007/s11227-020-03368-x) credits him for the merger improvement. A start already removed by the descent sieve can still serve as a smaller witness. At depth 34, comparing only surviving residues discovers five equal-time mergers. Comparing every earlier residue finds 27,431,196.
+
+The [2025 paper, §§3–5](https://doi.org/10.1007/s11227-025-07337-0) uses four economies.
+
+1. Count trailing zero bits of $n+1$ to process a run of odd inputs and of $n$ to process a run of even inputs. The familiar identity $2^a u-1\mapsto3^a u-1$ is the odd half of this algorithm.
+2. Use a binary sieve repeatedly across blocks. After $k$ steps the high bits enter only through the common multiplier $3^{o_k}$. The CPU can advance many lifts of the same low bits together.
+3. Skip $2,4,5,8\bmod9$, each with a smaller predecessor. This is already the rule in [our checker](../lean/Collatz/Prefix.lean). Moving to 27 gives no additional initial exclusions in Barina's table. The necessary cycle visit at $20\bmod27$ concerns a different set of points.
+4. Send independent intervals to parallel workers, compact the masks, check overflow and redo exceptional arithmetic exactly. The checksum of a work unit helps check execution. It does not prove a Lean theorem.
+
+Here is a [controlled comparison](../research_directions/certified-prefix-2026-12-12/COST.md). Keep the same Boolean sieve, the same bound $2^{22}$ and the same 400-step tail budget.
+
+| What ran | Time on this interval |
+|---|---:|
+| Previously recorded kernel proof, whole module build | 87 s |
+| `native_decide` with cached imports | 332 ms |
+| `native_decide` with the compiled checker loaded | 9.44 ms |
+| Single-threaded C++ translation with overflow checks | 1.77 ms |
+
+The medians cover five tactic calls and 51 control runs. Excluding startup, imports and compilation, loading compiled code sped up the tactic by a factor of 35. The compiled tactic took 5.3 times as long as C++. The [optional native example](../lean/CheckPrefixNative.lean) prints its extra axiom. The [kernel proof](../lean/prefix_merge_verification.txt) remains independent of this experiment.
+
+Barina's Tables 8–9 report 220.0285 seconds per $2^{40}$ starts on a CPU core and 4.2248 seconds on a GPU. The within-worker optimizations improve the respective baselines by factors of 25.65 and 3.05. Both baselines already group runs. Counting every start covered, the quoted GPU rate is about 585 times the rate of the compiled Lean tactic on our small interval. This cross-machine ratio mixes algorithm, hardware and input width.
+
+**The time budget matters just as much.** To cover $2^{71}$ at $2^{40}$ starts per work unit takes $2^{31}$ units. At 4.2248 seconds per unit this amounts to 287.5 GPU-years. The analogous estimate at $2^{64}$ is 2.25 GPU-years. The actual heterogeneous project reported 12,395 CPU-years and 159 GPU-years. The interval ratio of $2^{49}$ compares a short proof experiment with that entire project. There is no basis for reading it as a language slowdown.
+
+### What can safely be reused
+
+[Angeltveit 2026, §§2–4](https://arxiv.org/abs/2602.10466v1) adds one source bit at a time and uses bit vectors to look beyond the last unknown bits. An intermediate $y\equiv2\bmod3$ has predecessor $(2y-1)/3$. Compare this predecessor with the **original** start. If the lookahead starts with halvings, the state inherited from the previous block matters. Carry the residue or wait until an odd step determines it. The author's [November correction](https://github.com/vigleik0/collatz/commit/414cf394bedfd7739afd2430988b77bb0687fff5) describes false exclusions caused by assuming an even incoming run of halvings.
+
+There is a separate pitfall in [Ansari 2025, Lemma 3.1, p. 478](https://nntdm.net/papers/nntdm-31/NNTDM-31-3-471-480.pdf#page=8). In the ternary digits of $(x-3)/4$, removing only the pair $(2,2)$ from nine possibilities leaves eight. Requiring each digit to be zero or one leaves four. Thus $F_{n+1}=F'_n\setminus A'$ fails already for $n=1$ and $x=27$, since $(27-3)/4=(20)_3$. This invalidates that proof of the proposed extension. The smaller-source induction in §2 remains valid. The [later worker](https://github.com/xbarin02/collatz/blob/e98d0294a7ff77e783907e307a80e83b92f4a164/src/rs-worker/rs-worker.c) enumerates the same family. The published $2^{71}$ result predates it.
+
+### Large individual inputs and cycle bounds
+
 Elsenhans's [2026 paper](https://doi.org/10.1007/s40993-026-00811-5) studies verification for extremely large random integers, including billion-digit inputs. Testing large individual inputs is different from testing every integer in an interval. The near-linear complexity conclusion has an explicit quantitative-Collatz assumption. It should not be used as an unconditional bound on the present source's stopping time.
 
 Hercher's [cycle paper](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html), together with its [14 June 2026 corrigendum](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf), excludes nontrivial cycles with at most 91 local minima under its stated computational input. Knight's [2026 high-cycle paper](https://doi.org/10.1016/j.disc.2025.114812) excludes a particular extremal class of cycles. Neither result excludes every positive cycle or a divergent positive orbit. The distinct meanings of “cycle length,” “number of odd terms,” “number of local minima” and “high cycle” must survive any comparison.

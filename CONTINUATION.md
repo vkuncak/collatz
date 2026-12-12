@@ -14,6 +14,8 @@ and publication. Parallel contributors own the shifted run identities,
 general acceleration, transition comparisons, valuation obstructions
 and Diophantine bounds.
 
+A short [matched timing experiment](research_directions/certified-prefix-2026-12-12/COST.md) in `0eb4a1f` uses the existing $2^{22}$ predicate. The median compiled native tactic took 9.44 ms versus 1.77 ms for a C++ control on the same small problem. It has a separate native axiom. Keep large kernel runs out of routine technique comparisons. [Report Part X](research_report/README.md) at `b1259e7` and [guide §§3.10, 4.28–4.30](guide/README.md) cover the shifted and record clocks, unequal-time mergers, work units, related work and scope of the measurements. The research goal is still a proof for the specified source beyond its initial binary precision.
+
 The [Barina comparison](research_directions/certified-prefix-2026-12-12/BARINA.md)
 extends the kernel proof in `c271f99` to $2^{22}$ for both maps.
 [The first-run pruning rule](lean/Collatz/PrefixMerge.lean) does most

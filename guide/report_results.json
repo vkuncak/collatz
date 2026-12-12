@@ -4,9 +4,9 @@
     "corollary": 72,
     "definition": 13,
     "example": 7,
-    "lemma": 85,
-    "proposition": 132,
-    "theorem": 196
+    "lemma": 86,
+    "proposition": 135,
+    "theorem": 197
   },
   "input_edges": [
     {
@@ -594,6 +594,18 @@
       "parent": "research_report/main.tex"
     },
     {
+      "child": "research_report/sections/shifted_sampling.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/prefix_verification.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/verification_cost.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
       "child": "research_report/sections/families_parsers.tex",
       "parent": "research_report/main.tex"
     },
@@ -890,6 +902,9 @@
     "research_report/sections/landing_past.tex",
     "research_report/sections/landing_uniform.tex",
     "research_report/sections/landing_tao.tex",
+    "research_report/sections/shifted_sampling.tex",
+    "research_report/sections/prefix_verification.tex",
+    "research_report/sections/verification_cost.tex",
     "research_report/sections/families_parsers.tex",
     "research_report/sections/density.tex",
     "research_report/sections/inverse_density.tex",
@@ -928,7 +943,7 @@
     "research_report/sections/residual_slack_appendix.tex",
     "research_report/sections/separated_block_moduli.tex"
   ],
-  "proof_count": 481,
+  "proof_count": 486,
   "proofs": [
     {
       "environment": "proof",
@@ -5388,6 +5403,61 @@
     },
     {
       "environment": "proof",
+      "id": "research_report/sections/shifted_sampling.tex#proof-44",
+      "labels": [],
+      "line": 44,
+      "source": "research_report/sections/shifted_sampling.tex",
+      "source_sha256": "bda9f663dc9fdf158e7f7fb7d06e166f44c318dab3aaa788046e33d1644722d1",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nThe physical path from $27A(q)+20$ has successive values\n$216q-7,324q-10,162q-5,243q-7$. The middle residues are 17 and 22.\nInverting $9q-1$ as above gives $B(q)\\in H$. Now\n$F(B(8q))=72q-1=A(9q)$, an omitted growing source. Its replacement\nis $B(9q)$. Thus $8(R(j)+45)=9(j+45)$, giving valuation changes\n$-3$ and $+2$.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/shifted_sampling.tex#proof-99",
+      "labels": [],
+      "line": 99,
+      "source": "research_report/sections/shifted_sampling.tex",
+      "source_sha256": "bda9f663dc9fdf158e7f7fb7d06e166f44c318dab3aaa788046e33d1644722d1",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nOn $v+1$ an odd step multiplies by $3/2$. An even step avoiding 1\nmultiplies by at most $3/5$ because then $v\\ge4$.\nA prefix with nonpositive balance and $e$ even steps has multiplier\nat most $(9/10)^e$ and length at most $2e$. This proves termination\nand the logarithmic bound. A record on the first step from the\nsection remains there by the odd formula. A later record must end\nin two odd inputs, since reaching balance zero from above would\nalready require a record. Two odd steps give $(9v+5)/4\\equiv8\\bmod9$.\nFrom any positive start avoiding 1, take two successive records.\nReaching total balance two forces some pair of consecutive odd inputs.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/prefix_verification.tex#proof-19",
+      "labels": [],
+      "line": 19,
+      "source": "research_report/sections/prefix_verification.tex",
+      "source_sha256": "6d2ca17d87fe7fa025d6af8b077051dd3917b8cfc9721299b007b7ff9dff2b52",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nA displacement of $2^j u$ preserves $j$ input parities.\nEach step consumes a factor of two in the displacement and each odd\nstep contributes a factor of three. Thus the two final displacements\nare $3^{o_t(p)}3^d m$ and $3^{o_k(x)}m$. The two size inequalities\non the constant term and the stride prove strict ordering.\nIf the smaller orbit already passed through 1 before the meeting,\nthe meeting lies on the trivial cycle and still leads to 1.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/prefix_verification.tex#proof-39",
+      "labels": [],
+      "line": 39,
+      "source": "research_report/sections/prefix_verification.tex",
+      "source_sha256": "6d2ca17d87fe7fa025d6af8b077051dd3917b8cfc9721299b007b7ff9dff2b52",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nInduct strongly on $x$, starting at 1. Even inputs and inputs\n$1\\bmod4$ above 1 drop in one or two steps. For $x\\equiv3\\bmod4$\nwrite $x+1=2^a u$ with $a\\ge2$ and $u$ odd. Then $T^a(x)=3^a u-1$.\nIf $3^a u\\equiv1\\bmod4$, the next two steps are even and\n\\[\n T^{a+2}(x)=T^{a+1}((x-1)/2)=T^{a+2}(x-1).\n\\]\nThis uses the adjacent-run identity of \\citet[Lemma 9]{hercher2023}.\nIndeed, putting $w=3^{a-1}u\\equiv3\\bmod4$, the two runs end at\n$3w-1$ and $w-1$. From either endpoint two steps give $(3w-1)/4$.\n\nFor the remaining choice of $u=b+4m$ with $b\\in\\{1,3\\}$,\nbegin at $a+2$ steps from $r=2^a b-1$. The possible sources\n$r+2^{a+2}m$ have $0\\le m<2^{\\max(0,22-a-2)}$. A tree node tracks\na source $x_0+D m$ and its image $y_0+E m$. The guard\n$y_0<x_0$, $E\\le D$ closes the whole progression. Otherwise split\n$m=2q+i$ for $i=0,1$. The new source is $x_0+Di+2Dq$, and one\nshortcut step sends the current value to\n\\[\n T(y_0+Ei)+(1+2((y_0+Ei)\\bmod2))E q.\n\\]\nAt singletons the two preimage rules are\n$3s+2=T(2s+1)$ and $9s+4=T^3(8s+3)$. A remaining singleton must\ndrop below its original source within 400 further steps. Insufficient\nfuel rejects the check. All accepted leaves therefore use only\nsmaller positive inputs. The Lean kernel verifies the Boolean result\n\\texttt{checked22} and the implication \\texttt{sieve\\_sound}.\nExpanding each odd shortcut into two ordinary steps gives the corollary.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/prefix_verification.tex#proof-126",
+      "labels": [],
+      "line": 126,
+      "source": "research_report/sections/prefix_verification.tex",
+      "source_sha256": "6d2ca17d87fe7fa025d6af8b077051dd3917b8cfc9721299b007b7ff9dff2b52",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nRestrict the retained 24-bit residues to those beginning with two\nodd steps and with initial odd run of length at most 22 followed\nby a halving and an odd step. Impose $4\\cdot3^{o_j}\\ge9\\cdot2^j$\nat every $2\\le j\\le64$. The trajectory then stays at or above\n$9x/4$ from time two. None of the three integral sources can be\nsmaller, since for example $4y\\ge9x$ and\n$4y\\equiv5\\bmod9$ imply $4y-5\\ge9x$. No eligible adjacent run\nstarts from time two onward. The initial condition handles times\nzero and one, and the first odd image has $x$ itself as its\none-step odd predecessor.\n\nThe counts after imposing the conditions through time 24, in\norder of odd count $16,\\ldots,23$, are\n\\[\n (13848,26604,19987,10086,3631,945,170,19).\n\\]\nEvery binary lift splits the next parity equally because the\ndisplacement after $j$ steps is odd for a shift of $2^j$.\nThus at time $j+1$ add the counts at $o$ and $o-1$ and set the\nsum to zero when $4\\cdot3^o<9\\cdot2^{j+1}$. At time 61 retain\nonly $4\\cdot3^o\\ge9\\cdot2^{64}$, leaving $422\\,484\\,335\\,576\\,688$\nprefixes by the finite recurrence. All eight extensions work.\nTheir spacings $2^{61}$ are units modulo nine, so at least four\npass the initial mod-9 test. Multiplication gives the claim.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
       "id": "research_report/sections/families_parsers.tex#proof-63",
       "labels": [],
       "line": 63,
@@ -6314,8 +6384,8 @@
     }
   ],
   "scope": "Literal statement/proof environments in the current compiled report input graph. This is not a new proof audit.",
-  "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
-  "statement_count": 505,
+  "snapshot": "b1259e77e5164b436bc9c23fdebc13180fd88f77",
+  "statement_count": 510,
   "statements": [
     {
       "environment": "lemma",
@@ -12359,6 +12429,66 @@
       "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
       "tex": "\\begin{corollary}[Power descent within the adaptive family]\nFor each fixed $\\epsilon>0$, all but an $O(e^{-c_\\epsilon d})$\nrelative fraction of $k\\in B_d$ from Section~\\ref{land:partners}\nreach zero or an index in $\\mathcal J\\subseteq\\mathcal A$ below\n$k^\\epsilon$ in $O_\\epsilon(d)$ shortcut steps at positive time.\nHere $d$ denotes ternary depth. This assertion uses neither of\nMazur's inputs.\n\\end{corollary}",
       "title_tex": "Power descent within the adaptive family"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/shifted_sampling.tex#proposition-36",
+      "immediately_following_proof_id": "research_report/sections/shifted_sampling.tex#proof-44",
+      "labels": [],
+      "line": 36,
+      "source": "research_report/sections/shifted_sampling.tex",
+      "source_sha256": "bda9f663dc9fdf158e7f7fb7d06e166f44c318dab3aaa788046e33d1644722d1",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[Local descent in shifted coordinates]\nFor $q>0$ write $A(q)=8q-1$ and $B(q)=1536q-45$. Then\n\\[\n F(A(q))=F(B(q))=9q-1,\\qquad R(B(8q))=B(9q).\n\\]\nWhile the second rule applies, $v_2(j+45)+v_3(j+45)$ drops by one\nper step even though $j$ increases.\n\\end{proposition}",
+      "title_tex": "Local descent in shifted coordinates"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/shifted_sampling.tex#proposition-94",
+      "immediately_following_proof_id": "research_report/sections/shifted_sampling.tex#proof-99",
+      "labels": [],
+      "line": 94,
+      "source": "research_report/sections/shifted_sampling.tex",
+      "source_sha256": "bda9f663dc9fdf158e7f7fb7d06e166f44c318dab3aaa788046e33d1644722d1",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[A total record clock]\nEvery positive input reaches 1 or the section $8\\bmod9$.\nFrom the section the record search ends at 1 or on that section\nin $O(1+\\log v)$ steps.\n\\end{proposition}",
+      "title_tex": "A total record clock"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/prefix_verification.tex#lemma-10",
+      "immediately_following_proof_id": "research_report/sections/prefix_verification.tex#proof-19",
+      "labels": [],
+      "line": 10,
+      "source": "research_report/sections/prefix_verification.tex",
+      "source_sha256": "6d2ca17d87fe7fa025d6af8b077051dd3917b8cfc9721299b007b7ff9dff2b52",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Lifting two paths with different clocks]\nSuppose $0<p<x$, $T^k(x)=T^t(p)$,\n$o_k(x)=o_t(p)+d$ with $d\\ge0$, and $2^t3^d\\le2^k$.\nFor every $m\\ge0$,\n\\[\n p+2^t3^d m < x+2^k m,\\qquad\n T^t(p+2^t3^d m)=T^k(x+2^k m).\n\\]\n\\end{lemma}",
+      "title_tex": "Lifting two paths with different clocks"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/prefix_verification.tex#theorem-35",
+      "immediately_following_proof_id": "research_report/sections/prefix_verification.tex#proof-39",
+      "labels": [],
+      "line": 35,
+      "source": "research_report/sections/prefix_verification.tex",
+      "source_sha256": "6d2ca17d87fe7fa025d6af8b077051dd3917b8cfc9721299b007b7ff9dff2b52",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[A kernel-checked interval]\nFor every integer $1\\le x\\le2^{22}$, some iterate of $T$ reaches 1.\nThe same holds for the ordinary Collatz map.\n\\end{theorem}",
+      "title_tex": "A kernel-checked interval"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/prefix_verification.tex#proposition-122",
+      "immediately_following_proof_id": "research_report/sections/prefix_verification.tex#proof-126",
+      "labels": [],
+      "line": 122,
+      "source": "research_report/sections/prefix_verification.tex",
+      "source_sha256": "6d2ca17d87fe7fa025d6af8b077051dd3917b8cfc9721299b007b7ff9dff2b52",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[Survivors of the specified tests]\nAmong the integers in $[2,2^{64}]$, at least\n$1\\,689\\,937\\,342\\,306\\,752$ remain after 64 steps.\n\\end{proposition}",
+      "title_tex": "Survivors of the specified tests"
     },
     {
       "environment": "theorem",

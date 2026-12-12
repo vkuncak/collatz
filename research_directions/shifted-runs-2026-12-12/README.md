@@ -7,6 +7,9 @@ combine into a well-founded argument over actual transitions.
 
 ## Where to start
 
+* [Exact counts in arbitrary progressions](COUNTS.md) gives the
+  extension to every modulus, a counting formula and a quantitative
+  estimate of residue bias.
 * [Prescribed first arrivals](PASSAGE.md) strengthens the expansion
   construction. All five maps can terminate after any finite
   choice of growth branches. Lean also fixes the odd count and

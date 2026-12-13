@@ -103,6 +103,9 @@ give [all seven formulas](../research_directions/spaced-inverses-2026-12-13/STAT
 for rivals with one or two fewer rises. See the [transition](rival_states_verification.txt)
 and [classification](two_deficits_verification.txt) checks.
 
+[FiveSources](Collatz/FiveSources.lean) proves [the complete list in a time or size bound](../research_directions/spaced-inverses-2026-12-13/SECTION.md),
+including the extra visit. See the [checks](five_sources_verification.txt).
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

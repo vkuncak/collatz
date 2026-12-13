@@ -21,8 +21,12 @@ for review. At `139425b7f738033e36674bd51efecf12caf55ff1` the
 [other clocks](research_directions/spaced-inverses-2026-12-13/DEPTH.md) now include
 the exact optimum at every odd count up to the reference count.
 The [state comparison](research_directions/spaced-inverses-2026-12-13/STATES.md)
-gives the next two deficits. Apply this to rivals at equal
-balance and four more steps, then compare the section sources.
+at `633f5c034a8d1cedccffbe78273e32e2255f9754` gives the next two
+deficits. The [section comparison](research_directions/spaced-inverses-2026-12-13/SECTION.md)
+finds all rivals within four extra steps or a factor 16/9 in size.
+For equal arrival counts too, determine the sharp delay after the
+book audit. Preserve the distinction between shortcut time, rise count,
+balance and visits throughout.
 
 ## 13 December 2026 · Word growth and the fixed-time maximum
 

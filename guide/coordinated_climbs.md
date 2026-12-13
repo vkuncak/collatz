@@ -558,3 +558,17 @@ two integers without knowing $x$. Lean verifies a closed set
 of 57 impossible pairs. This excludes whole families for arbitrary
 word lengths. See [the seven exact tests](../research_directions/spaced-inverses-2026-12-13/STATES.md)
 and [the example in Lean](../lean/Collatz/TwoDeficits.lean).
+
+## Can the other start be another visit?
+
+A visit means a value of $20$ modulo 27 (`InS`). With the same
+spacing of falls, start at such an $x>26$ and keep both the
+endpoint and the difference between rises and falls (`Padded.Meets`).
+There is only one way for a different visit to join us with up to
+four extra steps, or from a start at most $16x/9$. It must take
+the four steps $1100$ to $x$. For example, from 1235 one visits
+1853, 2780, 1390 and 695. In indices this reads $F(45)=25$.
+In general it is $F(16m+13)=9m+7$. Counting visits too rules out
+this alternative because it inserts one extra visit.
+[All nearby sources](../research_directions/spaced-inverses-2026-12-13/SECTION.md) ·
+[Lean](../lean/Collatz/FiveSources.lean).

@@ -162,6 +162,10 @@
     {
       "path": "Collatz/TwoDeficits.lean",
       "title": "All rivals losing one or two rises"
+    },
+    {
+      "path": "Collatz/FiveSources.lean",
+      "title": "Which of the first five sources can be a landing?"
     }
   ],
   "expected_exercises": [

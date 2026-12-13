@@ -51,6 +51,7 @@ opens the statements and their Lean proofs.
 | [11.37](Chapter11.html#module-collatz-oddfront-ddae23d07a) | Fix only the number of rises and the endpoint. | [Odd depth](results.html#r-odd-front) |
 | [11.38](Chapter11.html#module-collatz-risedeficit-8805ea8d52) | What does losing a rise cost? | [Price](results.html#r-rise-deficit) · [Extra time](results.html#r-all-pairs) |
 | [11.39–40](Chapter11.html#module-collatz-rivalstates-1146851114) | Which slightly larger starts can actually meet us? | [Transitions](results.html#r-rival-automaton) · [Seven formulas](results.html#r-two-deficits) |
+| [11.41](Chapter11.html#module-collatz-fivesources-6d2d7f9e93) | Which of the nearby starts is itself a visit? | [Delay](results.html#r-prefix-delay) · [Sources in the section](results.html#r-section-five) |
 
 Try the exercise in each chapter before expanding **Solution**. Click
 a Lean name once to see its documentation, statement and proof together.

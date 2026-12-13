@@ -494,3 +494,15 @@ are 5, 6, 7, 9 and 10. Each has an exact word condition.
 [Table and comparison with Leen and Lee](../research_directions/spaced-inverses-2026-12-13/STATES.md) ·
 [State transition](../lean/Collatz/RivalStates.lean) ·
 [Classification](../lean/Collatz/TwoDeficits.lean).
+
+## Equal balance inside the section
+
+At the same balance and endpoint a safe path from $x>26$
+requires $(64/51)^e x\le y+1$ from any rival $y$ using $2e$
+extra steps. For spaced words from $x\in S$, the full list
+up to four extra steps **or** $y\le16x/9$ contains only one
+possible other member of $S$. It is $(16x-5)/9$, present
+exactly if $x\equiv209\bmod243$. It adds the first return
+$F(16m+13)=9m+7$ and so disappears when the number of
+visits is fixed as well. [Proof and comparison](../research_directions/spaced-inverses-2026-12-13/SECTION.md) ·
+[Lean](../lean/Collatz/FiveSources.lean).

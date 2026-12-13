@@ -19,7 +19,8 @@ $3x+1$ takes just one step to $T(x)$.
 [Other arrival clocks and two sharp prices](DEPTH.md) cover
 arbitrary duration at prescribed odd depth, and the cost of
 extra steps at prescribed balance. [A finite comparison](STATES.md)
-classifies every rival losing just one or two rises.
+classifies every rival losing just one or two rises. The [application to the section](SECTION.md)
+leaves one possible extra first return.
 
 ## Why the first source wins
 

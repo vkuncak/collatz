@@ -10,7 +10,7 @@
 <main><h1>Lemma index</h1><p>Browse theorems by chapter. Documentation appears alongside the Lean statements when available. Select a Lean name to open the checked declaration.</p>
 <div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
 <label>Chapter <select id="lemma-chapter"><option value="">All chapters</option><option value="Chapter01.html">1. Two ways to count steps</option><option value="Chapter02.html">2. A return map modulo 27</option><option value="Chapter03.html">3. How high can we climb?</option><option value="Chapter04.html">4. Search with a certificate</option><option value="Chapter05.html">5. Sparser sets of visits</option><option value="Chapter06.html">6. Smaller sources for a return</option><option value="Chapter07.html">7. Changing the sampling rule</option><option value="Chapter08.html">8. Records and competing histories</option><option value="Chapter09.html">9. Optimal prefixes</option><option value="Chapter10.html">10. Ranking selected excursions</option><option value="Chapter11.html">11. Counting marks on a cycle</option></select></label></div>
-<p id="lemma-count" role="status">1355 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
+<p id="lemma-count" role="status">1368 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
 <article id="decl-Collatz.Lesson.mem_trajectory" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.mem_trajectory">Collatz.Lesson.mem_trajectory</a></h3><div class="english-statement"><p>List membership is equivalent to hitting the value by the given time.</p></div><pre><code>theorem mem_trajectory (x t y : Nat) :
     y ∈ trajectory x t ↔ ∃ i ≤ t, walk i x = y</code></pre></article>
 <article id="decl-Collatz.Lesson.remove_twos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.remove_twos">Collatz.Lesson.remove_twos</a></h3><div class="english-statement"><p>A power of two prepends the corresponding number of halving steps.</p></div><pre><code>theorem remove_twos (r x : Nat) : walk r (2^r * x) = x</code></pre></article>
@@ -2275,7 +2275,7 @@ relation on its values can witness a strict drop at every step.</p></div><pre><c
     (List.range 19).map (fun i =&gt; walk i 2101375 % 2) =
       [1,1,1,1,1,1,1,0,1,0,0,0,0,1,1,1,0,0,1] ∧
     walk 18 2101375 = 1420031 ∧
-    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(347)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
+    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(360)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
 <article id="decl-Collatz.Arrivals.landing_or_repeat" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.landing_or_repeat">Collatz.Arrivals.landing_or_repeat</a></h3><div class="english-statement"><p>A sufficiently low landing either spends a source or creates a
 bounded repetition. No hypothesis about other visits to the section.</p></div><pre><code>theorem landing_or_repeat (gap : a+4 &lt; j) (hit : InS (walk j n))
     (eq : missing n L j B = missing n L a B) :
@@ -3037,6 +3037,13 @@ the rival's first step to be a rise too.</p></div><pre><code>theorem equal_up {x
     (cnt : oddCount (t+1) x=oddCount (t+1) y) :
     y%2=1 ∧ oddCount t (T x)=oddCount t (T y)</code></pre></article>
 <article id="decl-Collatz.Spread.excludes" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.excludes">Collatz.Spread.excludes</a></h3><pre><code>theorem excludes : closed excluded=true</code></pre></article>
+<article id="decl-Collatz.Spread.extra_four" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.extra_four">Collatz.Spread.extra_four</a></h3><pre><code>theorem extra_four {t x y : Nat} (p : Spaced t x) (a : InS x) :
+    Meets x t y (t+4) ↔ 9*y+14=16*x ∨ 9*y+5=16*x</code></pre></article>
+<article id="decl-Collatz.Spread.extra_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.extra_iff">Collatz.Spread.extra_iff</a></h3><pre><code>theorem extra_iff {t x y e : Nat} (p : Spaced t x) :
+    Meets x t y (t+2*e) ↔ ∃ r, r≤e ∧ oddCount (2*e) y=e+r ∧
+      Missing t x (walk (2*e) y) r</code></pre></article>
+<article id="decl-Collatz.Spread.extra_two" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.extra_two">Collatz.Spread.extra_two</a></h3><pre><code>theorem extra_two {t x y : Nat} (p : Spaced t x) (a : InS x) :
+    Meets x t y (t+2) ↔ 3*y+2=4*x ∨ (3*y=4*x+1 ∧ early t x)</code></pre></article>
 <article id="decl-Collatz.Spread.first_halvings" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.first_halvings">Collatz.Spread.first_halvings</a></h3><pre><code>theorem first_halvings {x r t : Nat} (len : r≤t) (upwards : falls r x=0) :
     ∃ y, 3^r*(x+1)=y+2^r ∧ walk t y=walk t x ∧
       oddCount t x=oddCount t y+r</code></pre></article>
@@ -3067,10 +3074,14 @@ leaves a factor of at least 3/2 to spare.</p></div><pre><code>theorem initial_lo
 <article id="decl-Collatz.Spread.one_zero" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.one_zero">Collatz.Spread.one_zero</a></h3><pre><code>theorem one_zero {t x : Nat} (p : Spaced t x) : Possible ⟨1,0⟩ t x ↔ 0&lt;t</code></pre></article>
 <article id="decl-Collatz.Spread.optimal" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.optimal">Collatz.Spread.optimal</a></h3><pre><code>theorem optimal {t x : Nat} (h : Safe t x) :
     Dominates t x ∧ (Head t x → Unique t x)</code></pre></article>
+<article id="decl-Collatz.Spread.Safe.after" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Safe.after">Collatz.Spread.Safe.after</a></h3><pre><code>theorem Safe.after {x t y u b : Nat} (p : Safe t x) (big : 26&lt;x)
+    (m : Meets x t y u) (late : t+2*b≤u) : 64^b*x≤51^b*(y+1)</code></pre></article>
 <article id="decl-Collatz.Spread.Safe.ahead" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Safe.ahead">Collatz.Spread.Safe.ahead</a></h3><pre><code>theorem Safe.ahead {t x y : Nat} (ok : Safe t x)
     (ep : walk t y=walk t x) : Ahead t x y</code></pre></article>
 <article id="decl-Collatz.Spread.Safe.balance_price" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Safe.balance_price">Collatz.Spread.Safe.balance_price</a></h3><pre><code>theorem Safe.balance_price {t x y e : Nat} (ok : Safe t x)
     (m : Meets x t y (t+2*e)) : 4^e*(x+1) ≤ 3^e*(y+2^e)</code></pre></article>
+<article id="decl-Collatz.Spread.Safe.delay" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Safe.delay">Collatz.Spread.Safe.delay</a></h3><pre><code>theorem Safe.delay {x t y e : Nat} (p : Safe t x) (big : 26&lt;x)
+    (m : Meets x t y (t+2*e)) : 64^e*x ≤ 51^e*(y+1)</code></pre></article>
 <article id="decl-Collatz.Spread.Safe.drop" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Safe.drop">Collatz.Spread.Safe.drop</a></h3><pre><code>theorem Safe.drop {t x : Nat} (h : Safe t x) {i : Nat} (le : i≤t) :
     Safe (t-i) (walk i x)</code></pre></article>
 <article id="decl-Collatz.Spread.Safe.exact_balance" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Safe.exact_balance">Collatz.Spread.Safe.exact_balance</a></h3><pre><code>theorem Safe.exact_balance {t x e : Nat} (ok : Safe t x) (pos : 0&lt;x) :
@@ -3090,23 +3101,40 @@ leaves a factor of at least 3/2 to spare.</p></div><pre><code>theorem initial_lo
     (eq : walk t y=walk t x) (cnt : oddCount t x=oddCount t y) : y&lt;x+4</code></pre></article>
 <article id="decl-Collatz.Spread.same_floor" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.same_floor">Collatz.Spread.same_floor</a></h3><pre><code>theorem same_floor {x t y : Nat} (dom : Dominates t x)
     (eq : walk t y=walk t x) (cnt : oddCount t x=oddCount t y) : x≤y</code></pre></article>
+<article id="decl-Collatz.Spread.same_visits" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.same_visits">Collatz.Spread.same_visits</a></h3><pre><code>theorem same_visits {t x y u : Nat} (p : Spaced t x) (big : 26&lt;x) (a : InS x)
+    (b : InS y) (m : Meets x t y u) (v : arrivals u y=arrivals t x) :
+    (y=x ∧ u=t) ∨ (t+6≤u ∧ 64^3*x≤51^3*(y+1))</code></pre></article>
 <article id="decl-Collatz.Spread.second_states" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.second_states">Collatz.Spread.second_states</a></h3><pre><code>theorem second_states {t x y : Nat} (p : Spaced t x)
     (ep : walk t y=walk t x) (cnt : oddCount t x=oddCount t y+2) :
     y=9*x+5 ∨ y=9*x+6 ∨ y=9*x+7 ∨ y=9*x+9 ∨ y=9*x+10</code></pre></article>
+<article id="decl-Collatz.Spread.section_list" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.section_list">Collatz.Spread.section_list</a></h3><pre><code>theorem section_list {t x y u : Nat} (p : Spaced t x) (big : 26&lt;x) (a : InS x)
+    (b : InS y) (limit : u≤t+4 ∨ 9*y≤16*x) :
+    Meets x t y u ↔ (u=t ∧ y=x) ∨ (u=t+4 ∧ ∃ k, x=point (9*k+7) ∧ y=point (16*k+13))</code></pre></article>
+<article id="decl-Collatz.Spread.section_return" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.section_return">Collatz.Spread.section_return</a></h3><pre><code>theorem section_return (k : Nat) :
+    let y := point (16*k+13)
+    gap y=4 ∧ landing y=point (9*k+7) ∧ indexStep (16*k+13)=9*k+7 ∧
+      arrivals 4 y=1</code></pre></article>
 <article id="decl-Collatz.Spread.Spaced.above" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.above">Collatz.Spread.Spaced.above</a></h3><pre><code>theorem Spaced.above {x t i : Nat} (s : Spaced t x) (p : 0&lt;i) (le : i≤t) :
     x&lt;walk i x</code></pre></article>
 <article id="decl-Collatz.Spread.Spaced.count" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.count">Collatz.Spread.Spaced.count</a></h3><pre><code>theorem Spaced.count {t x : Nat} (s : Spaced t x) {i : Nat} (le : i≤t) :
     3*falls i x≤i</code></pre></article>
+<article id="decl-Collatz.Spread.Spaced.fastest" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.fastest">Collatz.Spread.Spaced.fastest</a></h3><pre><code>theorem Spaced.fastest {t x y u : Nat} (p : Spaced t x)
+    (m : Meets x t y u) (short : u≤t) : y=x ∧ u=t</code></pre></article>
+<article id="decl-Collatz.Spread.Spaced.first_five" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.first_five">Collatz.Spread.Spaced.first_five</a></h3><pre><code>theorem Spaced.first_five {x t : Nat} (p : Spaced t x) (big : 26&lt;x) (a : InS x) :
+    FirstFive x t</code></pre></article>
 <article id="decl-Collatz.Spread.Spaced.first_two" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.first_two">Collatz.Spread.Spaced.first_two</a></h3><pre><code>theorem Spaced.first_two {t x : Nat} (h : Spaced t x) {i : Nat} (pos : 0&lt;i) (le : i≤t) :
     x&lt;3*x+1 ∧ walk i (3*x+1)=walk i x ∧
     ∀ y, walk i y=walk i x → y≠x → 3*x+1≤y</code></pre></article>
 <article id="decl-Collatz.Spread.Spaced.head" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.head">Collatz.Spread.Spaced.head</a></h3><pre><code>theorem Spaced.head {t x : Nat} (h : Spaced t x) : Head t x</code></pre></article>
+<article id="decl-Collatz.Spread.Spaced.least" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.least">Collatz.Spread.Spaced.least</a></h3><pre><code>theorem Spaced.least {x t : Nat} (p : Spaced t x) (big : 26&lt;x) : Least x t</code></pre></article>
 <article id="decl-Collatz.Spread.Spaced.level_min" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.level_min">Collatz.Spread.Spaced.level_min</a></h3><pre><code>theorem Spaced.level_min {t x : Nat} (s : Spaced t x) {i : Nat} (p : 0&lt;i) (le : i≤t) :
     walk (block t x) x ≤ walk i x</code></pre></article>
 <article id="decl-Collatz.Spread.Spaced.next" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.next">Collatz.Spread.Spaced.next</a></h3><pre><code>theorem Spaced.next {t x : Nat} (s : Spaced t x) (pos : 0&lt;t) :
     let j := block t x
     0&lt;j ∧ j≤t ∧ 3*falls j x≤j ∧ Spaced (t-j) (walk j x) ∧
     x&lt;walk j x ∧ walk j x≤T x ∧ ∀ i, 0&lt;i → i≤j → walk j x≤walk i x</code></pre></article>
+<article id="decl-Collatz.Spread.Spaced.prefix" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.prefix">Collatz.Spread.Spaced.prefix</a></h3><pre><code>theorem Spaced.prefix {t x i : Nat} (p : Spaced t x) (le : i≤t) :
+    Spaced i x</code></pre></article>
 <article id="decl-Collatz.Spread.Spaced.safe" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.safe">Collatz.Spread.Spaced.safe</a></h3><pre><code>theorem Spaced.safe {t x : Nat} (h : Spaced t x) : Safe t x</code></pre></article>
 <article id="decl-Collatz.Spread.Spaced.shallower" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.Spaced.shallower">Collatz.Spread.Spaced.shallower</a></h3><pre><code>theorem Spaced.shallower {t x : Nat} (s : Spaced t x) (pos : 0&lt;t) :
     let j := block t x
@@ -3167,6 +3195,8 @@ leaves a factor of at least 3/2 to spare.</p></div><pre><code>theorem initial_lo
     Possible ⟨2,2⟩ t x ↔ early t x</code></pre></article>
 <article id="decl-Collatz.Spread.two_zero" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.two_zero">Collatz.Spread.two_zero</a></h3><pre><code>theorem two_zero {t x : Nat} (p : Spaced t x) :
     Possible ⟨2,0⟩ t x ↔ 2≤t</code></pre></article>
+<article id="decl-Collatz.Spread.zero_missing" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.zero_missing">Collatz.Spread.zero_missing</a></h3><pre><code>theorem zero_missing {t x z : Nat} (p : Spaced t x) :
+    Missing t x z 0 ↔ z=x</code></pre></article>
 <article id="decl-Collatz.Spread.zero_ok" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spread.zero_ok">Collatz.Spread.zero_ok</a></h3><pre><code>theorem zero_ok (t x : Nat) : Possible ⟨0,0⟩ t x</code></pre></article>
 <article id="decl-Collatz.VisitPieces.arrivals_add" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.VisitPieces.arrivals_add">Collatz.VisitPieces.arrivals_add</a></h3><pre><code>theorem arrivals_add (s t x : Nat) :
     arrivals (s+t) x = arrivals s x + arrivals t (walk s x)</code></pre></article>

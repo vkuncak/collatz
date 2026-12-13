@@ -4,6 +4,13 @@ import Collatz.Adjacent
 /-!
 # Certifying smaller sources with different clocks
 
+Suppose $x$ and a smaller $p$ meet at times $k$ and $t$. To handle the
+whole progression $x+2^k m$, adjust the progression through $p$ until
+the two endpoint strides agree. The counts of odd inputs tell us how
+many factors of three to supply. `merge22687` proves that the 22-step
+image of every $22687+2^{22}m$ has a smaller positive source just 14
+steps away. The different clocks are essential to this certificate.
+
 A merger at one pair of base points gives a whole binary progression
 when the comparison path needs no more factors of 3, and the source
 step on its side is no larger. The source ordering is on all positives.

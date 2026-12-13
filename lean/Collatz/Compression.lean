@@ -1,6 +1,17 @@
 import Collatz.Loops
 
-/-! # Shortcut time consumed by first returns
+/-!
+# Shortcut time consumed by first returns
+
+Count the odd **inputs** among the first $t$ arrows by $h$. Whenever
+both ends of a positive-length segment lie in $S$, we have
+$t\ge3$ and $t+3h\ge9$. In particular an early return needs enough odd
+steps. At the shortest delay, $x\equiv1\pmod 8$ and
+$8(L(x)+7)=9(x+7)$, so even the fastest return increases the value.
+
+Summing the costs along a period of $p$ shortcut steps gives a return
+loop with $28i<9p$ for its jump count $i$. This compares two lengths.
+It gives no absolute upper bound on either one.
 
 Charge one unit per step and three more per odd input. The least possible
 cost from S back to S in positive time is nine. Combining this with

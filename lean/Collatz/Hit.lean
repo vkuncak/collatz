@@ -1,6 +1,22 @@
 import Collatz.Rank
 
-/-! # Certified bounded search and cycle sufficiency -/
+/-!
+# Certified bounded search and cycle sufficiency
+
+## Turning a proof into an algorithm
+
+`Stop` accepts 1 or any member of $S$. Test the current value first.
+On failure, spend one unit of fuel and continue at $T(x)$. The recursion
+terminates for any fuel, but a reliable answer requires enough fuel.
+Each failure lowers the rank by at least one, so the initial rank suffices.
+
+The contract `FirstHit` contains three facts. The reported time is at
+most the initial rank, the value then passes the test, and all earlier
+values fail. Thus `hitTime 7` is 5, whereas `hitTime 20` is zero. A
+timeout with an arbitrary smaller budget carries no such guarantee.
+The section theorem used here is due to Monks, Monks, Monks and Monks
+([Theorem 6.4](https://arxiv.org/abs/1204.3904)).
+-/
 
 namespace Collatz
 

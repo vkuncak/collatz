@@ -2,7 +2,16 @@ import Collatz.Peaks
 import Collatz.Adjacent
 import Collatz.PowerLift
 
-/-! # Growth in shortcut time and a second climb after an extremal landing -/
+/-!
+# Growth in shortcut time and a second climb after an extremal landing
+
+The bound and its exact rising condition appear together below. To
+prove `envelope`, multiply the one-step inequalities
+$2(T(x)+1)\le3(x+1)$ along the walk. Equality holds on odd steps.
+Conversely, after a rise the next shifted value is three times half the
+previous one. Since three is odd, each further rise requires another
+factor of two in the original shifted value.
+-/
 
 namespace Collatz.PeakTail
 
@@ -54,6 +63,31 @@ theorem climb_iff (x r : Nat) :
       exact Nat.mul_dvd_mul_left _ tail
     have unit : Nat.Coprime (2^(r+1)) 3 := Nat.Coprime.pow_left _ (by decide)
     exact unit.dvd_of_dvd_mul_left dvd
+
+/-!
+## Choosing the next run of odd steps
+
+One step beyond the first landing we are at
+$U_n=(729^{n+1}-1)/8$. The next $r$ steps rise exactly when
+$U_n\equiv-1\pmod{2^r}$. In fact `prescribe` realizes **every**
+remainder in every interval of $2^r$ consecutive parameters $n$.
+
+<details class="proof" markdown="1">
+<summary>Proof</summary>
+
+To lift a solution modulo $2^j$, compare $n$ and $n+2^j$. The difference
+of their $U$ values is $729^{n+1}(729^{2^j}-1)/8$. The power calculation
+gives exactly $j$ factors of two in this difference. The lower $j$ bits
+stay fixed and the next bit flips. Choose the desired half of the
+interval at each stage. For exactly $r$ rises, set the next bit of
+$U_n$ to zero after its $r$ trailing ones.
+
+</details>
+
+For instance $n=0$ gives $U_0=91$, so the second climb is
+$91\to137\to206$, then a fall to 103. The theorem chooses a new
+starting point for each requested length.
+-/
 
 def after (n : Nat) := T (landing (peak n))
 

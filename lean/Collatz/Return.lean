@@ -1,6 +1,21 @@
 import Collatz.Hit
 
-/-! # The first-return map on visits to S
+/-!
+# The first-return map on visits to S
+
+A point in $S$ already passes the test. To make progress force one step,
+then use `hitTime`. Write $g(x)=1+\mathrm{hitTime}(T(x))$ for the delay
+and $L(x)=T^{g(x)}(x)$ for the landing. The theorem `gap_spec` rules out
+an intervening stop at any strictly positive earlier time.
+
+| Time | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Value | 47 | 71 | 107 | 161 | 242 | 121 | 182 |
+| Remainder modulo 27 | 20 | 17 | 26 | 26 | 26 | 13 | 20 |
+
+Thus $g(47)=6$ and $L(47)=182$. By contrast $L(20)=1$. For callers
+interested only in moves within $S$, `next?` reports `some y` for a
+return to $y$ and `none` for an exit or an input outside $S$.
 
 The algorithm consumes no period witness. Starting one step later avoids
 the vacuous time-zero return. On general inputs it also allows reaching
@@ -53,6 +68,14 @@ theorem next_none_iff {x : Nat} (hx : InS x) : next? x = none ↔ landing x = 1 
   · simp [next?,e,InS]
   · have ne : landing x ≠ 1 := by unfold InS at e; omega
     simp [next?,hx,e,ne]
+
+/-!
+For a hypothetical cycle we can use a more precise type. A `CycleVisit`
+packages a value with proofs that it lies in the section and on a
+nontrivial cycle. `cycleStep` stays in this type. Neither computing
+`landing` nor checking one return requires us to decide whether such a
+cycle exists.
+-/
 
 /-- An actual visit on a nontrivial positive shortcut cycle. Existence
 of an inhabitant would already give a counterexample to Collatz. -/

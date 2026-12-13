@@ -1,6 +1,24 @@
 import Collatz.Return
 
-/-! # The optional evaluator detects exactly the return loops on S -/
+/-!
+# The optional evaluator detects exactly the return loops on S
+
+`jumps i x` attempts $i$ successful returns in succession. Zero jumps
+just report the input. One failed return propagates `none`. Starting
+in $S$, the equation `jumps i x = some x` with $i>0$ detects precisely
+a return loop.
+
+<details class="proof" markdown="1">
+<summary>Proof</summary>
+
+Expand a loop of successful jumps into its positive-length shortcut
+segments. Conversely choose a visit to $S$ on the supposed cycle,
+travel one full lap and list every visit in order. Consecutive entries
+are first returns, including the final move back to the chosen start.
+This proves `exists_cycle_iff` without imposing any bound on $i$.
+
+</details>
+-/
 
 namespace Collatz
 

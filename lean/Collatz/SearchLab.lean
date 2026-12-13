@@ -1,0 +1,158 @@
+import Collatz.Dynamics
+import Collatz.Trace
+
+/-!
+# What can a finite search tell us?
+
+Suppose we want the first time $i$ at which $T^i(x)<x$. A program that
+keeps stepping until it finds a decrease needs a termination argument.
+Instead, let the caller supply an upper limit $B$. We can then specify
+**both** possible answers.
+
+* `some i` means that $i$ is the least successful test and $i \le B$.
+* `none` rules out every $i$ from 0 through $B$, inclusive. A later
+  success remains possible.
+
+We separate the search from the test. `P : Nat → Bool` is any executable
+yes-or-no question about a natural number. The algorithm checks the
+shorter interval first. Only if that fails does it test the new endpoint.
+Even the interval with bound 0 contains one candidate.
+-/
+
+namespace Collatz.Lesson
+
+def first? (P : Nat → Bool) : Nat → Option Nat
+  | 0 => if P 0 then some 0 else none
+  | b+1 => match first? P b with
+    | some i => some i
+    | none => if P (b+1) then some (b+1) else none
+
+def LeastThrough (P : Nat → Bool) (b i : Nat) : Prop :=
+  i ≤ b ∧ P i = true ∧ ∀ j, j < i → P j = false
+
+/-!
+## One induction for success and failure
+
+The statement `first_spec` follows the shape of the result. This way the
+inductive hypothesis tells us exactly what we need in either branch.
+
+<details class="proof" markdown="1">
+<summary>Proof</summary>
+
+Check 0 directly. If the smaller interval already contains a first hit,
+enlarging it preserves that hit and its minimality. Otherwise every
+earlier test failed. A successful last test is therefore minimal. If the
+last test also fails, split any candidate into the last point or a member
+of the smaller interval.
+
+</details>
+-/
+
+theorem first_spec (P : Nat → Bool) (b : Nat) :
+    match first? P b with
+    | some i => LeastThrough P b i
+    | none => ∀ i, i ≤ b → P i = false := by
+  induction b with
+  | zero =>
+    cases h : P 0 <;> simp [first?, LeastThrough, h]
+  | succ b ih =>
+    rw [first?]
+    cases e : first? P b with
+    | some i =>
+      rw [e] at ih
+      change LeastThrough P b i at ih
+      exact ⟨Nat.le.step ih.1, ih.2⟩
+    | none =>
+      rw [e] at ih
+      change ∀ i, i ≤ b → P i = false at ih
+      cases h : P (b+1) with
+      | true =>
+        simp only [ite_true]
+        exact ⟨Nat.le_refl _, h, fun j hj => ih j (by omega)⟩
+      | false =>
+        simp only [Bool.false_eq_true, ite_false]
+        intro i hi
+        by_cases e : i = b+1
+        · exact e.symm ▸ h
+        · exact ih i (by omega)
+
+/-!
+## Two uses of the same algorithm
+
+For a forward search, give `first?` the test “is the value at this step
+below its start?” For an inverse search, enumerate
+**indices** $k$ and test $F(k)=j$, where $F$ is `indexStep`. The bound in
+the second problem measures source size. It has no units of time.
+
+The two searches below are deliberately small. `by decide` evaluates a
+decidable proposition, so a wrong numeral prevents the file from building.
+Try `#eval dropTime? 7 6`, then change the last argument to 7.
+-/
+
+def dropTime? (x b : Nat) : Option Nat :=
+  first? (fun i => decide (walk i x < x)) b
+
+def source? (j b : Nat) : Option Nat :=
+  first? (fun k => decide (indexStep k = j)) b
+
+theorem one_more_test : dropTime? 7 6 = none ∧ dropTime? 7 7 = some 7 := by decide
+
+theorem forty_seven :
+    trajectory 47 6 = [47,71,107,161,242,121,182] ∧ gap 47 = 6 ∧ landing 47 = 182 := by
+  decide
+
+/-- One computed branch gives infinitely many inputs to the inverse search. -/
+theorem forty_seven_branch (m : Nat) : indexStep (1+64*m) = 6+243*m := by
+  have h := (index_branch 1 m (by decide) (by decide)).2
+  rw [show gap (point 1) = 6 by decide, show oddCount 6 (point 1) = 5 by decide,
+    show indexStep 1 = 6 by decide] at h
+  exact h
+
+theorem six_source : source? 6 1 = some 1 := by decide
+
+theorem first_drop {x b i : Nat} (h : dropTime? x b = some i) :
+    i ≤ b ∧ walk i x < x ∧ ∀ j, j < i → x ≤ walk j x := by
+  have s := first_spec (fun j => decide (walk j x < x)) b
+  unfold dropTime? at h
+  rw [h] at s
+  simpa [LeastThrough] using s
+
+/-!
+## Exercise 4.1
+
+**Statement.** Suppose that for every $x>1$ there is some time, possibly
+depending on $x$, when its orbit goes below $x$. Does that suffice to
+prove the conjecture? What about the converse?
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+Use strong induction on the **starting value**. The orbit from 1 has
+already succeeded. Otherwise the first smaller value is still positive,
+so the induction hypothesis supplies a path from there to 1. Concatenate
+the two paths. In the other direction, reaching 1 gives a smaller value
+for every $x>1$.
+
+The theorem below proves this equivalence. The hard part is still to
+supply a witness time for every start. No finite table in this chapter
+does that.
+
+</details>
+-/
+
+theorem descent_iff :
+    ShortcutConjecture ↔ ∀ x, 1 < x → ∃ i, walk i x < x := by
+  constructor
+  · intro h x hx
+    obtain ⟨i, hi⟩ := h x (by omega)
+    exact ⟨i, by change walk i x = 1 at hi; omega⟩
+  · intro h x
+    induction x using Nat.strongRecOn with
+    | ind x ih =>
+      intro hx
+      by_cases e : x = 1
+      · exact ⟨0, e⟩
+      obtain ⟨i, hi⟩ := h x (by omega)
+      exact Reaches.trans ⟨i, rfl⟩ (ih _ hi (walk_pos hx i))
+
+end Collatz.Lesson

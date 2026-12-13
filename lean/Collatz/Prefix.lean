@@ -1,6 +1,23 @@
 import Collatz.Basic
 
-/-! # A certified initial interval for the original shortcut map
+/-!
+# A certified initial interval for the original shortcut map
+
+## Certifying a binary progression
+
+Recomputing a whole walk for every test in `dropTime?` is convenient
+for a lesson. To verify millions of starts, share work. Represent a
+family by the original values $x+dj$ and their current images $y+sj$
+for natural $j$ in a finite interval. If $y<x$ and $s\le d$, every
+image is smaller than its source and the entire family is finished.
+
+Otherwise split $j$ into $2i$ and $2i+1$. In the first half the new
+source begins at $x$, in the second at $x+d$. The current values in
+each half have fixed parity. Applying $T$ changes their stride $2s$
+to either $s$ or $3s$. This explains the parameters of `tree`.
+
+For instance $x=4j+1$ goes to $6j+2$ and then $3j+1$, smaller when
+$j>0$. The exceptional start 1 is already solved.
 
 This is a finite computation. The proof checks whole binary progressions
 until their affine images are smaller than their sources. At singleton
@@ -11,6 +28,21 @@ namespace Collatz.Prefix
 
 /-- Branch-free formula used during kernel reduction. -/
 def fast (y : Nat) : Nat := y / 2 + y%2*(y+1)
+/-!
+## Why skip a number?
+
+A smaller **predecessor** is also a certificate. If $x=3m+2$, then
+$T(2m+1)=x$. If $x=9m+4$, use the smaller
+start $8m+3$. Its next three values are $12m+5$, $18m+8$ and $9m+4$.
+A trajectory known to reach 1 also reaches 1 again from any later
+point, because the familiar loop repeats.
+
+The proof of `through` uses strong induction. For a singleton that
+neither shortcut handles, `tail` checks a bounded continuation. A true
+answer certifies the interval. Failure of the chosen budget leaves the
+interval undecided.
+-/
+
 /-- The two congruence classes have explicit smaller predecessors. -/
 def omitted (x : Nat) : Bool :=
   (x%3 == 2) || (x%9 == 4)

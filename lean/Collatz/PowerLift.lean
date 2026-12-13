@@ -1,6 +1,13 @@
 import Std
 
-/-! # Lifting powers of three through binary digits
+/-!
+# Lifting powers of three through binary digits
+
+To prescribe a second climb we need to control low bits of powers.
+Start with $3^2=9=1+2^3$. Squaring $1+2^a u$ with $u$ odd and
+$a\ge3$ gives $1+2^{a+1}u(1+2^{a-1}u)$. The new coefficient is odd
+again. Each squaring gives exactly one additional factor of two in
+the difference from 1. This is the mechanism behind `period`.
 
 A shift of 2^(l-2) in the exponent fixes the residue modulo 2^l
 and toggles the next bit. This works from any starting exponent.

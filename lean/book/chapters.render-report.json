@@ -50,16 +50,16 @@
       "distinct": 1370
     },
     "results.html": {
-      "elements": 1707,
-      "distinct": 702
+      "elements": 1725,
+      "distinct": 717
     },
     "related-work.html": {
       "elements": 3,
       "distinct": 3
     },
     "statements.html": {
-      "elements": 223,
-      "distinct": 148
+      "elements": 229,
+      "distinct": 153
     },
     "sources.html": {
       "elements": 6576,
@@ -67,36 +67,36 @@
     }
   },
   "results": {
-    "entries": 133,
+    "entries": 138,
     "highlights": 10,
     "proofs": {
       "lean": 89,
       "mixed": 5,
-      "written": 17,
+      "written": 22,
       "analysis": 22
     },
-    "linked_lemmas": 342,
-    "linked_definitions": 62,
+    "linked_lemmas": 345,
+    "linked_definitions": 74,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 636
+    "expressions": 732
   },
   "register": {
     "guide": 135,
     "report": 544,
-    "notes": 40,
+    "notes": 54,
     "topics": 22,
     "labels": {
       "lean": 41,
-      "partial": 25,
-      "written": 645,
+      "partial": 27,
+      "written": 657,
       "history": 8
     },
-    "expressions": 5604
+    "expressions": 5729
   },
   "sources": {
     "core": 1790,
@@ -300,9 +300,9 @@
   "index_sha256": {
     "index.html": "281b378a36926eeada1d91301ee4f1dd34dfc0852607ebba92421ef0a6b205fd",
     "lemma-index.html": "667a9c14252f8369ad285cf9b1d56af030809424bbbe95142ceca4c2992a9e45",
-    "results.html": "e19dace492c18d7f07a4c0f274a3d969c3e359782b70d9610eed04013c1967cd",
+    "results.html": "e53caff09204046f387eaa6235efbbfd46dbd7b03a82687272068208ffb636f6",
     "related-work.html": "63583815a6f2a4f8308d83381f8b05f72fef952cc8cc2aa9bc687a0b2332211c",
-    "statements.html": "36628ecc5762eda4ad8eca038c285f804f8477d9d58398aef9dff72b3a80e4ea",
+    "statements.html": "92a73330c0936fd3eb749496f1855e1b90ba15023fcbaa47441907f32555001b",
     "sources.html": "990ea10a79f18cd42d43f0437e6ac1baeedddc3aa8bbf6bb7894d15495be2896"
   }
 }

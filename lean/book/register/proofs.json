@@ -57,5 +57,10 @@
   {"ids":"N1","partial":"Prefix.reaches22 Prefix.ordinary22","related":"verify","detail":"The links establish the later convergence bound. The maximum waiting time and the two gaps come from the earlier experiment."},
   {"ids":"N11","related":"verify"},
   {"ids":"N15","history":"1/CollatzFirstDescent.firstDescent_iff_terminates 1/CollatzFirstDescent.stopped_wellFounded_iff_terminates 1/CollatzFirstDescent.firstDescent_iff_stopped_wellFounded"},
-  {"ids":"N25","open":"Does that adaptive cap accept every input accepted by some finite cap in the full burst language?"}
+  {"ids":"N25","open":"Does that adaptive cap accept every input accepted by some finite cap in the full burst language?"},
+  {"ids":"N41","related":"many-losers"},
+  {"ids":"N42","partial":"MinimumRules.size MinimumRules.feasible MinimumRules.coverage_short MinimumRules.exists_short_source","detail":"The table, coverage and construction are in Lean. The minimality comparisons and sharpness examples use the written proof and exact checker.","related":"minimum"},
+  {"ids":"N43","partial":"Arrivals.unchanged_iff FloorRank.miss_iff","detail":"The links prove the criteria for unchanged counts and missed decreases. The reduction to primitive recursive time also uses the tuple argument.","open":"Can such a bound be proved for one choice of the three functions, including the possibility of repeated states?"},
+  {"ids":"N44","related":"floor"},
+  {"ids":"N45","related":"shift-exit"}
 ]

@@ -1,0 +1,66 @@
+{
+  "chapter": 9,
+  "title": "Optimal prefixes",
+  "subtitle": "Compare two paths at equal balance. Investigate how much of their histories can coincide before they meet.",
+  "modules": [
+    {
+      "path": "Collatz/Optimum.lean",
+      "title": "The shortest path at a fixed balance"
+    },
+    {
+      "path": "Collatz/Inflation.lean",
+      "title": "Bounding the accumulated effect of the added ones"
+    },
+    {
+      "path": "Collatz/Deficit.lean",
+      "title": "Prefix restrictions at a least positive counterexample"
+    },
+    {
+      "path": "Collatz/Gain.lean",
+      "title": "Growth at an equal-balance meeting"
+    },
+    {
+      "path": "Collatz/Shadow.lean",
+      "title": "A bound on inverse paths with nonzero signed disagreement"
+    },
+    {
+      "path": "Collatz/Premerge.lean",
+      "title": "The signed orbit before a merger"
+    },
+    {
+      "path": "Collatz/TwoSided.lean",
+      "title": "Distinct parity factors on both sides of a low state"
+    },
+    {
+      "path": "Collatz/Horizon.lean",
+      "title": "A finite horizon for equal-balance comparisons"
+    },
+    {
+      "path": "Collatz/ValuationGate.lean",
+      "title": "An exclusion at every height on a least-source path"
+    },
+    {
+      "path": "Collatz/LastCopy.lean",
+      "title": "Parsing up to the last repeated factor"
+    },
+    {
+      "path": "Collatz/Capped.lean",
+      "title": "Capped"
+    },
+    {
+      "path": "Collatz/Gap.lean",
+      "title": "Meetings across a gap in finite stopping times"
+    },
+    {
+      "path": "Collatz/FirstOverrun.lean",
+      "title": "The first input exceeding a cumulative deadline"
+    },
+    {
+      "path": "Collatz/Valley.lean",
+      "title": "A low point before a large increase"
+    }
+  ],
+  "expected_exercises": [
+    "9.1"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "chapter": 10,
+  "title": "Ranking selected excursions",
+  "subtitle": "Select pieces of a parity string. Test decreasing tuples and see why local statistics can miss order.",
+  "modules": [
+    {
+      "path": "Collatz/Excursion.lean",
+      "title": "Time spent before reaching the verified base"
+    },
+    {
+      "path": "Collatz/ExcursionGain.lean",
+      "title": "A contraction estimate on a finite shortcut segment"
+    },
+    {
+      "path": "Collatz/ExcursionRank.lean",
+      "title": "A well-founded rank only at exceptional visits"
+    },
+    {
+      "path": "Collatz/ExcursionReturn.lean",
+      "title": "Executable return map for the ordered parity test"
+    },
+    {
+      "path": "Collatz/TupleBound.lean",
+      "title": "A finite bound for lexicographic descent"
+    },
+    {
+      "path": "Collatz/FiniteRank.lean",
+      "title": "A fixed tuple on just the selected trajectories"
+    },
+    {
+      "path": "Collatz/Resets.lean",
+      "title": "How often must a fixed tuple fail to decrease?"
+    },
+    {
+      "path": "Collatz/WindowRank.lean",
+      "title": "A finite obstruction to ranking by binary substring counts"
+    },
+    {
+      "path": "Collatz/Thin.lean",
+      "title": "One selected marked state per prescribed band"
+    },
+    {
+      "path": "Collatz/ThinReturn.lean",
+      "title": "A selected set with prescribed gaps and prescribed ascent lengths"
+    },
+    {
+      "path": "Collatz/FloorRank.lean",
+      "title": "Ranking excursions between finite tests for a new low"
+    }
+  ],
+  "expected_exercises": [
+    "10.1"
+  ]
+}

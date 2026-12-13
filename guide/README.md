@@ -1,5 +1,7 @@
 # Collatz research guide
 
+[Collatz in Lean](../lean/book/README.md) · [Offline reader](../lean/book/Collatz-in-Lean.zip?raw=true). Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–11 connect the research to its Lean statements.
+
 [Read the guide](collatz_research_guide.md) · [Open the PDF](collatz_research_guide.pdf) · [Read the research report](../research_report/README.md) · [Run the Lean project](../lean/README.md) · [Resume the research](../CONTINUATION.md)
 
 The **13 December 2026** edition includes sparse returns, finite tuples, finite horizons, signed mergers, inverse competition, exact image rates, prescribed arrivals, digit windows and cycle words. **The conjecture remains open.** The guide keeps original targets, actual parity guards and the difference between relative density and coverage of each input visible throughout.

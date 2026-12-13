@@ -4,6 +4,18 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Read the Lean book
+
+[Collatz in Lean](book/README.md) starts from the two maps, derives the
+modular return test and sharp growth bound, and develops certified search
+before the research chapters. [Download the offline reader](book/Collatz-in-Lean.zip?raw=true),
+unzip it and open `index.html`. The prose lives in the Lean files.
+
+The new [trace](Collatz/Trace.lean), [growth](Collatz/GrowthLab.lean)
+and [search](Collatz/SearchLab.lean) lessons share the namespace
+`Collatz.Lesson`. See the [19 axiom checks](lessons_verification.txt)
+and [rebuild instructions](book/README.md#rebuild-and-check).
+
 ## Two long climbs
 
 [PeakTail](Collatz/PeakTail.lean) proves the shifted exponential

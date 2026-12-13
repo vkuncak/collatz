@@ -1,0 +1,26 @@
+{
+  "chapter": 4,
+  "title": "Search with a certificate",
+  "subtitle": "Find a first decrease or an incoming edge. Use one inequality to check a whole progression of starts.",
+  "modules": [
+    {
+      "path": "Collatz/SearchLab.lean",
+      "title": "What can a finite search tell us?"
+    },
+    {
+      "path": "Collatz/Prefix.lean",
+      "title": "Checking many starts together"
+    },
+    {
+      "path": "Collatz/PrefixLift.lean",
+      "title": "Certifying smaller sources with different clocks"
+    },
+    {
+      "path": "Collatz/PrefixMerge.lean",
+      "title": "Pruning a whole family of mergers before splitting binary classes"
+    }
+  ],
+  "expected_exercises": [
+    "4.1"
+  ]
+}

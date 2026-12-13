@@ -1,0 +1,93 @@
+# Collatz in Lean
+
+[Download the offline reader](Collatz-in-Lean.zip?raw=true) and unzip it.
+Open **index.html** in a browser. If you have a checkout, open
+[the contents](index.html) locally. GitHub's file viewer displays the HTML
+source. Keep the HTML files together for navigation between chapters.
+Reading requires neither a Lean installation nor network access.
+
+## How to read it
+
+Start with a positive integer and follow the arrows. All arithmetic
+notation, the two clocks and the meaning of convergence are introduced
+in Chapter 1. The first four chapters form a short course. The remaining
+chapters are a guided tour of the research, with links to the actual
+definitions and theorems. The conjecture is open.
+
+| Chapter | Question | A place to start in the source |
+| --- | --- | --- |
+| [1](Chapter01.html) | Does taking a shortcut change whether we reach 1? | [Basic](../Collatz/Basic.lean), [Trace](../Collatz/Trace.lean) |
+| [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean) |
+| [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean) |
+| [4](Chapter04.html) | What does a finite search certify? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean) |
+| [5](Chapter05.html) | How sparse can a sufficient set be? | [Sparse](../Collatz/Sparse.lean) |
+| [6](Chapter06.html) | Which inputs can share a first landing? | [MinimumRules](../Collatz/MinimumRules.lean) |
+| [7](Chapter07.html) | Which changes preserve the convergence question? | [Accelerate](../Collatz/Accelerate.lean), [Modification](../Collatz/Modification.lean) |
+| [8](Chapter08.html) | Can the same source keep winning at every record depth? | [Record](../Collatz/Record.lean), [Competition](../Collatz/Competition.lean) |
+| [9](Chapter09.html) | When can a shorter history replace a longer one? | [Optimum](../Collatz/Optimum.lean) |
+| [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
+| [11](Chapter11.html) | What controls the number of marked visits? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean) |
+
+Try the exercise in each chapter before expanding **Solution**. Open
+**Formal statements and proofs** to inspect the code. **Complete Lean
+source** contains the original module, including imports and comments.
+Press `/` inside a chapter to search both layers, or use the
+[lemma index](lemma-index.html) to look up a theorem across the book.
+
+## Rebuild and check
+
+Run from `lean/`. The renderer uses the pinned dependencies in the repository.
+It was tested with Python 3.12, including isolated mode without site packages.
+
+```sh
+python3 -I -S scripts/render_chapters.py
+python3 -I -S scripts/render_chapters.py --check
+python3 -I -S scripts/check_reader.py
+```
+
+The build renders all chapters before replacing any published pages. It
+checks module coverage, duplicate public names, Markdown math accounting
+and the visible statement and folded solution of each listed exercise.
+`--check` renders in a temporary directory and compares the pages, report
+and uncompressed archive entries. `check_reader.py` checks local links and
+each embedded source byte for byte. The [summary](chapters.render-report.json)
+counts declarations recognized by the source parser. It does not certify Lean proofs.
+
+Use Lean 4.37.0-rc1 for the mathematical checks. For the new lessons alone
+use the first two commands. The third builds every library module, including
+the existing finite certificates, without rerunning separate benchmark drivers.
+
+```sh
+lake build Collatz.GrowthLab Collatz.SearchLab
+lake env lean CheckLessons.lean
+lake build Collatz $(find Collatz -name '*.lean' | sort | sed -e 's|/|.|g' -e 's/\.lean$//')
+```
+
+The [axiom receipt](../lessons_verification.txt) covers the 19 theorems in
+the three lessons. The module inventory includes all of `lean/Collatz/`.
+The import-only root, the standalone `Check*.lean` drivers and the historical
+projects under `collatz_ordinal/` remain separate.
+
+## Extend a lesson
+
+1. Write top-level `/-! ... -/` comments between complete declarations.
+   Begin with the question, define the notation, and give a small example.
+   Keep `/-- ... -/` immediately attached to its Lean declaration. The
+   renderer retains these notes in the formal layer and uses them in previews.
+2. Use dollar delimiters for math and backticks for Lean names. Unambiguous
+   names link to their declarations. The chapter manifest supplies the
+   section title, replacing the first level-one heading in the opening note.
+3. Follow [Trace](../Collatz/Trace.lean) for folded proofs and exercises.
+   Use `## Exercise 1.1`, a visible `**Statement.**` paragraph and a
+   `<details class="proof" markdown="1">` block with `<summary>Solution</summary>`.
+   Add the number to `expected_exercises` in the corresponding
+   [chapter manifest](chapter01.json). Include a new module exactly once.
+4. Build changed Lean modules, regenerate the book, run both checks, and
+   commit the comments, manifests, pages, archive and summary together.
+
+The [chapter renderer](../scripts/render_textbook.py), [book driver](../scripts/render_chapters.py)
+and bundled assets come from [vkuncak/jech-formal at d1e620e](https://github.com/vkuncak/jech-formal/tree/d1e620e5f5ba43c73579f1689542a2fde6886944/scripts).
+This adaptation uses the Collatz module inventory and Lake commands above.
+Jech's separate compiled inventory and book-specific audit are outside
+this project. The [dependency inventory](../scripts/textbook_assets/dependencies.json)
+and bundled licenses accompany the reader.

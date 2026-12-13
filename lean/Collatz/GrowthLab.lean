@@ -17,6 +17,16 @@ number of steps. This says nothing about how long a trajectory can run
 before reaching 1. It supplies no bound on the global maximum as a
 function of $x$ alone.
 
+<details class="proof" markdown="1">
+<summary>Proof</summary>
+
+If $x$ is odd, then $T(x)+1=3(x+1)/2$. If $x$ is even, then
+$T(x)+1=(x+2)/2<3(x+1)/2$. Use the inequality at each step. After
+$t$ steps we have picked up at most $t$ factors of $3/2$. The Lean
+statement multiplies by $2^t$ to avoid fractions.
+
+</details>
+
 ## A family reaching the ceiling
 
 Write $x+1$ as $2^{k+s}$. During the first $k$ steps we have
@@ -32,11 +42,13 @@ initial increases. At $s=0$ we get a particularly simple family.
 
 namespace Collatz.Lesson
 
+/-- Each step replaces one factor of two in the shifted start by a three. -/
 theorem ones_prefix (k s : Nat) :
     walk k (2^(k+s)-1) + 1 = 3^k * 2^s := by
   apply odd_run_shift
   rw [← Nat.pow_add, Nat.sub_add_cancel (Nat.one_le_pow _ _ (by decide))]
 
+/-- A start with k binary ones reaches three to the k minus one at time k. -/
 theorem mersenne (k : Nat) : walk k (2^k-1) = 3^k-1 := by
   have h := ones_prefix k 0
   simp only [Nat.add_zero, Nat.pow_zero, Nat.mul_one] at h
@@ -58,11 +70,18 @@ By `climb_iff` we need $16$ to divide $x+1$, so the smallest start is
 $15$. Its shifted values are $16,24,36,54,81$. The last unshifted value
 is 80, so it drops to 40. In general $2^r$ must divide a positive
 integer $x+1$, and hence $x \ge 2^r-1$. The family above realizes this
-minimum. The next value after $3^r-1$ is always half as large.
+minimum. Here is the whole run for four rises.
+
+$
+15\to23\to35\to53\to80 .
+$
+
+The next value after $3^r-1$ is always half as large.
 
 </details>
 -/
 
+/-- Every start that rises for r steps is at least two to the r minus one. -/
 theorem least_climb (r x : Nat) (h : ∀ i, i < r → walk i x < walk (i+1) x) :
     2^r-1 ≤ x := by
   have le := Nat.le_of_dvd (Nat.succ_pos x) ((PeakTail.climb_iff x r).mp h)

@@ -1,0 +1,30 @@
+{
+  "chapter": 3,
+  "title": "How high can we climb?",
+  "subtitle": "Find the sharp exponential bound in shortcut time, attain it and arrange another climb after a return.",
+  "modules": [
+    {
+      "path": "Collatz/GrowthLab.lean",
+      "title": "The sharp bound and the all-ones family"
+    },
+    {
+      "path": "Collatz/Adjacent.lean",
+      "title": "Mergers between adjacent lengths of an odd run"
+    },
+    {
+      "path": "Collatz/Peaks.lean",
+      "title": "An explicit family of arbitrarily large relative jumps"
+    },
+    {
+      "path": "Collatz/PowerLift.lean",
+      "title": "Lifting powers of three through binary digits"
+    },
+    {
+      "path": "Collatz/PeakTail.lean",
+      "title": "Growth in shortcut time and a second climb after an extremal landing"
+    }
+  ],
+  "expected_exercises": [
+    "3.1"
+  ]
+}

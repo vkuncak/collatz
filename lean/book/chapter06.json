@@ -1,0 +1,58 @@
+{
+  "chapter": 6,
+  "title": "Smaller sources for a return",
+  "subtitle": "Trace a landing backwards and ask which sources could be minimal. Separate a feasible inverse rule from a winning one.",
+  "modules": [
+    {
+      "path": "Collatz/AdjacentLanding.lean",
+      "title": "Adjacent runs agree at the first landing"
+    },
+    {
+      "path": "Collatz/FourHalves.lean",
+      "title": "A smaller source after four initial halvings"
+    },
+    {
+      "path": "Collatz/ThreeSmall.lean",
+      "title": "Small inverse table for the three-halving reduction"
+    },
+    {
+      "path": "Collatz/ThreeHalves.lean",
+      "title": "Necessary conditions after three initial halvings"
+    },
+    {
+      "path": "Collatz/DeleteEight.lean",
+      "title": "A sharp first-landing replacement outside the multiples of eight"
+    },
+    {
+      "path": "Collatz/DeleteFour.lean",
+      "title": "Removing positive multiples of four from index induction"
+    },
+    {
+      "path": "Collatz/OddSection.lean",
+      "title": "Odd sources for every landing index"
+    },
+    {
+      "path": "Collatz/OddSource.lean",
+      "title": "An odd source for each nondecreasing first landing of an even input"
+    },
+    {
+      "path": "Collatz/ClassImage.lean",
+      "title": "The image of the one-class replacement"
+    },
+    {
+      "path": "Collatz/Threes.lean",
+      "title": "Multiplicity of three"
+    },
+    {
+      "path": "Collatz/MinimumTail.lean",
+      "title": "The common suffix of the two inverse branches"
+    },
+    {
+      "path": "Collatz/MinimumRules.lean",
+      "title": "Feasibility of the 48 inverse rules for section landings"
+    }
+  ],
+  "expected_exercises": [
+    "6.1"
+  ]
+}

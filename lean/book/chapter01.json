@@ -1,0 +1,18 @@
+{
+  "chapter": 1,
+  "title": "Two ways to count steps",
+  "subtitle": "Follow 7 by hand, translate the conjecture into Lean and learn to read a proof about a finite trajectory.",
+  "modules": [
+    {
+      "path": "Collatz/Basic.lean",
+      "title": "The ordinary map and its shortcut"
+    },
+    {
+      "path": "Collatz/Trace.lean",
+      "title": "Reading a finite trajectory"
+    }
+  ],
+  "expected_exercises": [
+    "1.1"
+  ]
+}

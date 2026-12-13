@@ -48,6 +48,7 @@ of the smaller interval.
 </details>
 -/
 
+/-- Either report the least witness or rule out the entire finite interval. -/
 theorem first_spec (P : Nat → Bool) (b : Nat) :
     match first? P b with
     | some i => LeastThrough P b i
@@ -86,7 +87,21 @@ the second problem measures source size. It has no units of time.
 
 The two searches below are deliberately small. `by decide` evaluates a
 decidable proposition, so a wrong numeral prevents the file from building.
-Try `#eval dropTime? 7 6`, then change the last argument to 7.
+To run the two experiments in a fresh Lean file in this project, use
+the following commands after building the lesson.
+
+```lean
+import Collatz.SearchLab
+open Collatz.Lesson
+
+#eval trajectory 7 7   -- [7, 11, 17, 26, 13, 20, 10, 5]
+#eval dropTime? 7 6    -- none
+#eval dropTime? 7 7    -- some 7
+#eval source? 6 1      -- some 1
+```
+
+For 7 the least time is seven. For the inverse problem the least
+index is one, because $F(0)=0$ and $F(1)=6$.
 -/
 
 def dropTime? (x b : Nat) : Option Nat :=
@@ -133,6 +148,7 @@ candidates are different starting values. Later we will exploit the
 affine branches to treat many of them at once.
 -/
 
+/-- Failure excludes exactly the indices up to and including the search bound. -/
 theorem no_source_iff (j b : Nat) :
     source? j b = none ↔ ∀ k, k ≤ b → indexStep k ≠ j := by
   have s := first_spec (fun k => decide (indexStep k = j)) b
@@ -170,6 +186,7 @@ does that.
 </details>
 -/
 
+/-- Universal eventual strict descent above one is equivalent to convergence. -/
 theorem descent_iff :
     ShortcutConjecture ↔ ∀ x, 1 < x → ∃ i, walk i x < x := by
   constructor

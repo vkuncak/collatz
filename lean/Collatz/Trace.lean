@@ -51,6 +51,7 @@ each length, so we can use it at $T(x)$.
 </details>
 -/
 
+/-- List membership is equivalent to hitting the value by the given time. -/
 theorem mem_trajectory (x t y : Nat) :
     y ∈ trajectory x t ↔ ∃ i ≤ t, walk i x = y := by
   induction t generalizing x with
@@ -81,6 +82,7 @@ Try $x=7$ and $r=3$ to add three arrows to the left of our example.
 </details>
 -/
 
+/-- A power of two prepends the corresponding number of halving steps. -/
 theorem remove_twos (r x : Nat) : walk r (2^r * x) = x := by
   induction r with
   | zero => simp [walk, orbit]

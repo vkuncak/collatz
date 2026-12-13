@@ -83,12 +83,17 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
             note += '<p class="scope">Includes ' + ", ".join(
                 f'<a href="{escape(entries[name].target.href(PAGE))}">{escape(name)}</a>'
                 for name in row["subsumes"]) + '.</p>'
+        if row.get("also") and not source:
+            raise reader.RenderError(f"List the main written proof first at {anchor}")
         if source:
             root = book.parents[1]
-            path = (root / source).resolve()
-            if not path.is_relative_to(root) or not path.is_file():
-                raise reader.RenderError(f"Missing written source for {anchor}: {source}")
-            note += f'<p class="scope">Repository proof <code>{escape(source)}</code></p>'
+            for filename in [source] + row.get("also", []):
+                path = (root / filename).resolve()
+                if not path.is_relative_to(root) or not path.is_file():
+                    raise reader.RenderError(f"Missing written source for {anchor}: {filename}")
+                url = "https://github.com/vkuncak/collatz/blob/main/" + filename
+                note += (f'<p class="scope">Written proof · <code><a href="{escape(url)}">'
+                         f'{escape(filename)}</a></code></p>')
         statement, _, _, meta = reader.render_markdown(row["statement"], "result-" + anchor,
                                                         references=references, page=PAGE)
         expressions += meta["rendered_expression_count"]

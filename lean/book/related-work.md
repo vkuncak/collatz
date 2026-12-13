@@ -164,7 +164,8 @@ what happens away from the extremal arrangement.
 [Hercher](cite:hercher2023) counts local minima. Read the paper with its
 [2026 corrigendum](cite:herchercorr2026). A landing counts a visit to
 $20\bmod27$, which can occur inside a run. Lower bounds on the two
-counts cannot simply be interchanged. [Our comparison](note:03-hercher)
+counts cannot simply be interchanged. See [the bound of 90 landings and
+the asymptotic result](results.html#r-lap-length). [Our comparison](note:03-hercher)
 also identifies where Hercher’s Lemma 9 gives a smaller-source meeting.
 
 ## When does the multiplier predict a drop? {#crossing}

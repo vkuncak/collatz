@@ -30,6 +30,10 @@
     {
       "path": "Collatz/ReturnRatio.lean",
       "title": "The exact price of a head start"
+    },
+    {
+      "path": "Collatz/SpacedReturns.lean",
+      "title": "Why one return and two differ"
     }
   ],
   "expected_exercises": [

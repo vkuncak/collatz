@@ -155,6 +155,13 @@ and `Spread.index_ratio_iff` for every return after the first. See the
 Run `lake build Collatz.ReturnRatio`, then `lake env lean CheckReturnRatio.lean`.
 The [50 checks](return_ratio_verification.txt) use at most the standard axioms.
 
+[SpacedReturns](Collatz/SpacedReturns.lean) covers all jump counts,
+including zero and one, and removes the positive-index guard
+(`Spread.all_returns_iff`, `Spread.all_indices_iff`).
+Run `lake build Collatz.SpacedReturns` and
+`lake env lean CheckSpacedReturns.lean`. The
+[eight checks](spaced_returns_verification.txt) need no additional axioms.
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

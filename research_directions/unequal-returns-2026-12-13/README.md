@@ -9,25 +9,24 @@ Only the reference word, starting at $x$, has to be spaced.
 
 ## Theorem 1. The exact threshold at a prescribed return
 
-Fix integers $j\ge2$, $d\ge0$, a rational $R\ge1$ and an arbitrary
+Fix integers $j\ge0$, $d\ge0$, a rational $R\ge1$ and an arbitrary
 lower cutoff $N$. The following statements are equivalent.
 
 1. There exist $x,y\in S$ with $y>N$ and $(x+1)/(y+1)>R$ such that
    $L^j(x)=L^j(y)\in S$, $\tau_j(y)=\tau_j(x)+d$ and the word from
    $x$ to that landing is spaced.
-2. $(3/2)^d>243R$.
+2. $j\ge2$ and $(3/2)^d>243R$.
 
 In particular, a smaller start needs at least **fourteen** extra
 steps. A factor of 100 needs 25 extra steps. Both are sharp at
-every specified return after the first. For $d\ge14$, the supremum
+every specified return after the first. For $j\ge2$ and $d\ge14$, the supremum
 of the shifted ratio is $(3/2)^d/243$ and is never attained.
 
 On the index map $F$, set $x=27i+20$, $y=27k+20$. Replace the ratio
-by $(9i+7)/(9k+7)$ and require $F^j(i)=F^j(k)>0$. The same test
-works with $k>N$. A positive common index avoids conflating 1 and
-20. The spaced reference stays strictly above $x$ at every positive
-time, so the witness always meets this condition.
-[Lean](../../lean/Collatz/ReturnRatio.lean) proves both equivalences,
+by $(9i+7)/(9k+7)$ and require $F^j(i)=F^j(k)$. The same test
+works with $k>N$. The common index is automatically positive. The spaced reference stays
+strictly above $x$ at every positive time.
+[Lean](../../lean/Collatz/SpacedReturns.lean) proves both equivalences,
 using $R=a/b$ and cross multiplication.
 
 ## Theorem 2. Time and size at a fixed rise difference
@@ -120,9 +119,22 @@ bound if $y<x$. This proves Theorem 2.
 
 ## Proof of Theorem 1
 
-Theorem 2 implies $32(x+1)<(3/2)^r(y+1)$ and $r\le d-5$.
-Multiplying by $(3/2)^5$ gives the strict threshold. This part
-works for any number of visits, including one.
+### Why there must be at least two jumps
+
+At zero jumps the two inputs would coincide. On a spaced word from $S$,
+an initial rise gives residue 17 and further rises give 26. A fall
+takes these to 22 and 13, respectively. Since neither is in $S$, a
+path ending in $S$ has room for the next rise, which gives 20. If
+another step follows, spacing makes it a rise too. Thus each visit
+uses exactly one fall. More precisely, the cumulative fall count
+equals the visit count at every landing. Subtract at consecutive
+landings. Each source is therefore the least first predecessor by
+[the one-fall theorem](../../lean/Collatz/CleanReturn.lean). For one
+jump a different source $y$ must satisfy $49(x+1)<48(y+1)$. A smaller
+one is impossible.
+
+For $j\ge2$, Theorem 2 implies $32(x+1)<(3/2)^r(y+1)$ and $r\le d-5$.
+Multiplying by $(3/2)^5$ gives the strict threshold.
 
 Conversely write $R=a/b$ and suppose $243a2^d<b3^d$. Then
 $d\ge14$. Set $r=d-5$ and $t=3j+1$.
@@ -177,8 +189,8 @@ It does not strengthen that one-orbit bound. In the witness, the
 two paths can already have merged by their second return. Requiring
 the first common landing to be number $j$ would be a stronger problem.
 
-**Open question** How does the threshold change at the first return?
-The construction needs two returns. Also, the family pays $3j+6$
+**Open question** What if the pair must still disagree after two jumps?
+The family above pays $3j+6$
 binary digits in the factor search. To improve the forward growth
 exponent one needs effective savings in such a search, or another
 way to align the climbs.
@@ -196,7 +208,7 @@ or native evaluation is needed.
 * [ReturnFactor](../../lean/Collatz/ReturnFactor.lean) gives the two-return
   example and the unbounded ratio. [ReturnChain](../../lean/Collatz/ReturnChain.lean)
   gives the construction for all $j\ge2$.
-* [ReturnRatio](../../lean/Collatz/ReturnRatio.lean) proves Theorem 1,
+* [ReturnRatio](../../lean/Collatz/ReturnRatio.lean) proves Theorem 1 for $j\ge2$,
   including `Spread.index_ratio_iff` and the hundredfold threshold.
 
 From `lean/` run `lake build Collatz.ReturnRatio` and
@@ -204,3 +216,9 @@ From `lean/` run `lake build Collatz.ReturnRatio` and
 [All 50 axiom checks](../../lean/return_ratio_verification.txt) used
 at most the standard axioms. Each of the seven modules was replayed
 with `lake env leanchecker -v Collatz.ModuleName`.
+
+For the complete statement including the first return use
+[SpacedReturns](../../lean/Collatz/SpacedReturns.lean),
+`Spread.all_returns_iff` and `Spread.all_indices_iff`.
+The [eight checks](../../lean/spaced_returns_verification.txt)
+use at most the standard axioms.

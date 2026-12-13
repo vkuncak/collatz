@@ -1,0 +1,8 @@
+'Collatz.Spread.Safe.count_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.Spaced.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.Spaced.landing_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.Spaced.greedy_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.Spaced.first_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.two_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.all_returns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.all_indices_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

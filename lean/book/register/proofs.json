@@ -63,9 +63,10 @@
   {"ids":"N43","partial":"Arrivals.unchanged_iff FloorRank.miss_iff","detail":"The links prove the criteria for unchanged counts and missed decreases. The reduction to primitive recursive time also uses the tuple argument.","open":"Can such a bound be proved for one choice of the three functions, including the possibility of repeated states?"},
   {"ids":"N44","related":"floor"},
   {"ids":"N45","related":"shift-exit"},
-  {"ids":"N55","lean":"Spread.landing_ratio_iff Spread.index_ratio_iff","related":"landing-ratio"},
+  {"ids":"N55","lean":"Spread.all_returns_iff Spread.all_indices_iff","related":"landing-ratio"},
   {"ids":"N56","lean":"Spread.smaller_gap Spread.surplus_gap Spread.five_iff","related":"extra-rises"},
   {"ids":"N57","lean":"Spread.return_factor Spread.repeat_block Spread.chained","related":"chained"},
   {"ids":"N58","lean":"RationalDigits.column RationalDigits.halve_spec RationalDigits.even_step RationalDigits.three_states","related":"rational-digits"},
-  {"ids":"N59","lean":"RationalDigits.digits_iff RationalDigits.section_iff RationalDigits.enters RationalDigits.extra_digits RationalDigits.three_rises RationalDigits.opposite","related":"rational-digits"}
+  {"ids":"N59","lean":"RationalDigits.digits_iff RationalDigits.section_iff RationalDigits.enters RationalDigits.extra_digits RationalDigits.three_rises RationalDigits.opposite","related":"rational-digits"},
+  {"ids":"N60","lean":"Spread.Spaced.landing_falls Spread.Spaced.greedy_returns Spread.Spaced.first_gap","related":"landing-ratio"}
 ]

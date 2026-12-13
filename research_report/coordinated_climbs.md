@@ -574,20 +574,27 @@ the two-deficit comparison. The
 [full proof](../research_directions/unequal-returns-2026-12-13/README.md)
 also excludes $r<3$ at smaller starts.
 
-**Exact threshold.** Let $j\ge2$, $R\ge1$ rational and $d\ge0$.
+**Exact threshold.** Let $j\ge0$, $R\ge1$ rational and $d\ge0$.
 For every cutoff $N$ there exist $x,y$ as above, $y>N$,
 $t=\tau_j(x)$, $u=\tau_j(y)=t+d$ and $L^j(x)=L^j(y)\in S$
 with $(x+1)/(y+1)>R$ if and only if
 $$
-                   (3/2)^d>243R .
+                   j\ge2 \quad\text{and}\quad (3/2)^d>243R .
 $$
-Necessity follows by $r\le d-5$. For sufficiency take $t=3j+1$,
+At $j=0$ the starts would be equal. On the spaced path, rises from $S$
+give residues 17 and then 26. A fall leads to 22 or 13 and the next
+rise returns to $S$. Spacing forces this rise and also the next one
+whenever present. Each jump thus uses one fall, so the larger path is
+locally least by [the one-fall theorem](../lean/Collatz/CleanReturn.lean).
+This rules out $j=1$. The numerical bound follows by $r\le d-5$. For sufficiency take $t=3j+1$,
 $r=d-5$ and solve $2^rw\equiv21\bmod27$,
 $3^rw\equiv-125\bmod 2^{t+5}$ with arbitrarily large $w$.
 Then $y+1=2^rw$, $32x+35=3^rw$. The reference word $(110)^j1$
 makes exactly $j$ visits and matches by the converse above.
 At $R=1$ the threshold is $d=14$. For the index map use the
-ratio $(9i+7)/(9k+7)$ and a positive common image.
+ratio $(9i+7)/(9k+7)$ with automatic positivity of the common image. See
+[all jump counts in Lean](../lean/Collatz/SpacedReturns.lean) and the
+[eight checks](../lean/spaced_returns_verification.txt).
 
 [Lee](https://zenodo.org/records/24912676/files/CSFS_P1_v1.0.pdf)
 and [Leen](https://zenodo.org/records/23268751/files/collatz-synchronization-rates.pdf)

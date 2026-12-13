@@ -70,10 +70,13 @@ The [50 checks](lean/return_ratio_verification.txt) include the
 two clocks and index coordinates. Replay from `lean/` with
 `lake build Collatz.ReturnRatio` and `lake env lean CheckReturnRatio.lean`.
 
-**Open question** What if the meeting has to be the first one?
+For the one-jump case and all indices see [the complete test](lean/Collatz/SpacedReturns.lean).
+A smaller start can never meet at the first jump. Every jump on the
+spaced path has one fall, so each immediate predecessor is least.
+
+**Open question** What if the paths must stay distinct through two jumps?
 Do not infer that paths sharing their $j$-th return were disjoint
-earlier. Inspect the one-jump case and the point of first agreement
-in the construction. For the growth problem track the size of $w$
+earlier. For the growth problem track the size of $w$
 in $3^rw\equiv-125\bmod 2^{3j+6}$. Counting increasingly many
 shared jumps alone gives no gain in the exponent.
 

@@ -66,6 +66,7 @@ opens the statements and their Lean proofs.
 | [12.1–4](Chapter12.html) | What is the smallest delay for a smaller start if the balances can differ? | [Fourteen steps](results.html#r-extra-rises) |
 | [12.5–6](Chapter12.html#module-collatz-returnfactor-5b682f0704) | How can the same construction work at any return after the first? | [Prescribed visits](results.html#r-chained) |
 | [12.7](Chapter12.html#module-collatz-returnratio-c84d6f2c2d) | How much of a head start can the rival erase? | [Exact threshold](results.html#r-landing-ratio) |
+| [12.8](../Collatz/SpacedReturns.lean) | Why must a smaller rival use at least two jumps? | [One fall per jump](statements.html#note-N60) |
 
 Try the exercise in each chapter before expanding **Solution**. Click
 a Lean name once to see its documentation, statement and proof together.

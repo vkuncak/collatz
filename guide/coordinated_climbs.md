@@ -651,3 +651,18 @@ different from a prescribed **first** meeting.
 [Proof and construction](../research_directions/unequal-returns-2026-12-13/README.md) ·
 [Chapter 12](../lean/book/Chapter12.html) ·
 [Exact threshold in Lean](../lean/Collatz/ReturnRatio.lean).
+
+## Why can’t we do this with just one jump?
+
+Follow the residues on the larger path. There is an initial rise.
+It sends $20$ to $17$, and any further rises give $26$. The next
+fall sends $17$ to $22$ or $26$ to $13$. A rise then gives $20$.
+These two steps cannot be separated by another fall because of the
+spacing assumption. Every completed jump therefore costs one fall.
+
+The [one-fall result](../lean/Collatz/CleanReturn.lean) says that the
+source of such a jump is the smallest possible. So it is impossible
+to beat the larger path at jump one. At jump two a smaller rival
+can take a different route. In fact the choice of least predecessor
+can be locally correct at **every** jump and lose by an arbitrarily
+large factor overall. See [the complete test](../lean/Collatz/SpacedReturns.lean).

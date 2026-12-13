@@ -27,17 +27,18 @@ for any ordering of the odd and even steps.
 
 namespace Collatz.Coordinated
 
-theorem score {x t k p q : Nat} (pos : 0 < x) (size : x ≤ 2^k)
-    (win : 53*(p*t+q*k) < 84*(p*oddCount t x)) :
+theorem score_base {a b x t k p q : Nat} (base : 2^a ≤ 3^b)
+    (pos : 0 < x) (size : x ≤ 2^k)
+    (win : b*(p*t+q*k) < a*(p*oddCount t x)) :
     x^(p+q) < (walk t x)^p := by
   have big : 2^(p*t+q*k) < 3^(p*oddCount t x) := by
     apply Nat.lt_of_not_ge
     intro bad
-    have b := Nat.pow_le_pow_left bad 53
-    rw [← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_comm _ 53, Nat.mul_comm (p*t+q*k) 53] at b
-    have c := Nat.pow_le_pow_left (show 2^84 ≤ 3^53 by decide) (p*oddCount t x)
+    have large := Nat.pow_le_pow_left bad b
+    rw [← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_comm _ b, Nat.mul_comm (p*t+q*k) b] at large
+    have c := Nat.pow_le_pow_left base (p*oddCount t x)
     rw [← Nat.pow_mul, ← Nat.pow_mul] at c
-    exact Nat.not_lt_of_ge (Nat.le_trans c b) (Nat.pow_lt_pow_right (by decide) win)
+    exact Nat.not_lt_of_ge (Nat.le_trans c large) (Nat.pow_lt_pow_right (by decide) win)
   have g := Nat.pow_le_pow_left (TwoSided.backward t x) p
   rw [Nat.mul_pow, Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul,
       Nat.mul_comm (oddCount t x), Nat.mul_comm t] at g
@@ -51,6 +52,11 @@ theorem score {x t k p q : Nat} (pos : 0 < x) (size : x ≤ 2^k)
       rw [← Nat.pow_add]
       exact Nat.mul_lt_mul_of_pos_right big (Nat.pow_pos pos)
     _ ≤ _ := g
+
+theorem score {x t k p q : Nat} (pos : 0 < x) (size : x ≤ 2^k)
+    (win : 53*(p*t+q*k) < 84*(p*oddCount t x)) :
+    x^(p+q) < (walk t x)^p := by
+  exact score_base (by decide : 2^84 ≤ 3^53) pos size win
 
 /-!
 ## One fall in twenty
@@ -193,8 +199,10 @@ unbounded number of successive climbs and a gain of $(9/8)^n$ over
 $x^{\log_2 3}$. The proportion concerns bit lengths, so there is
 no prediction that a random start of that length will do this.
 
-The counting theorem is a paper proof. Its exception bound may
-include every $m\le100n$. For a fixed improvement in the exponent
+This particular Fourier argument is a paper proof. Chapter 11
+gives a stronger count using a different family, checked through
+the density and real powers in the companion Mathlib project.
+Both exception bounds may still include every $m\le100n$. For a fixed improvement in the exponent
 we still need to find successes in that short initial interval or
 another construction with comparable growth.
 -/

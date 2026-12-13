@@ -74,6 +74,14 @@
     {
       "path": "Collatz/Sparse.lean",
       "title": "What survives all the tests?"
+    },
+    {
+      "path": "Collatz/DigitCover.lean",
+      "title": "Counting exceptions by exposing digits"
+    },
+    {
+      "path": "Collatz/FallLengths.lean",
+      "title": "How often can one fall nearly attain the bound?"
     }
   ],
   "expected_exercises": [

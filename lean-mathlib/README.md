@@ -1,0 +1,133 @@
+# Collatz with Mathlib
+
+Use this second Lake project for the steps involving real analysis,
+finite sets of exceptions and number theory. It depends on
+[the elementary development](../lean/README.md), which can still be
+built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
+The [manifest](lake-manifest.json) pins the corresponding Mathlib
+release candidate.
+
+## What is checked
+
+[Forms.lean](CollatzAnalysis/Forms.lean) isolates one external input,
+`SubspaceAtTwo : Prop`. It is the rational Subspace Theorem with a
+single linear combination at the place 2. The local-product calculation
+and reference are in [the written argument](../research_directions/word-growth-2026-12-13/BOUNDED.md#2-the-arithmetic-step).
+The finite list of exceptional relations may include relations solely
+among the smaller coordinates. The proof of `separated_budget` eliminates
+one variable at a time in that case. The dimension, coefficients and
+requested precision are fixed before the cutoff is chosen.
+`list_budget` specializes to sums with a bounded number of terms.
+Both take the theorem as an **explicit argument**. No global axiom
+is introduced. Float or real logarithms are unnecessary for this step.
+
+[Columns.lean](CollatzAnalysis/Columns.lean) imports the elementary
+[piece construction](../lean/Collatz/VisitPieces.lean) directly.
+It checks the arithmetic of all the correction terms and proves
+that they are relatively small for all sufficiently large endpoints.
+The finite bound `chain_budget` combines these steps with `list_budget`.
+
+[Visits.lean](CollatzAnalysis/Visits.lean) completes the upper bound
+on the actual shortcut and landing maps under that single hypothesis.
+`visits_refined` retains the valuation, self-step and duration estimates.
+`bounded_visits` lets the stopping time vary arbitrarily.
+`fixed_landings` applies to the iterated first return and `many_visits`
+rules out every fixed visit budget for a fixed extra exponent.
+
+[Scale.lean](CollatzAnalysis/Scale.lean) takes real logarithms of
+the explicit lower bounds at a prescribed second landing.
+[Greedy.lean](CollatzAnalysis/Greedy.lean) defines the minimum for
+a fixed number of returns and its greedy analogue, and proves the
+upper exponent and both kinds of lower bound from
+[the shortest-path examples](../research_directions/word-growth-2026-12-13/SHORTEST.md).
+Only the upper exponent uses `SubspaceAtTwo`.
+
+[Heights.lean](CollatzAnalysis/Heights.lean) proves the two sharp
+real-power bounds for a single landing and all equality cases.
+`pure_power_iff` proves the exact change at depth three for inverse
+optimization. These theorems need no external hypothesis.
+
+[Cost.lean](CollatzAnalysis/Cost.lean) proves the uniform
+[fall bound and two-thirds gap](../research_directions/word-growth-2026-12-13/COST.md).
+The proof is by induction on the actual first-return time and
+uses no outside hypothesis.
+
+[Family.lean](CollatzAnalysis/Family.lean) imports
+[Extremal.lean](../lean/Collatz/Extremal.lean). It identifies
+every equality case, proves unboundedness for each prescribed
+positive fall count and shows that two thirds is optimal even for
+three falls alone.
+
+[Rhin.lean](CollatzAnalysis/Rhin.lean) takes a second, independent
+input `RhinTwo` for a different question. It proves the separation
+of powers in the earlier report using the [finite verification](../lean/Collatz/PowerGap.lean)
+and rules out adjacent perfect returns. See the [derivation and citation](../research_directions/word-growth-2026-12-13/PAIR.md).
+
+[Positive.lean](CollatzAnalysis/Positive.lean) states a more general
+instance `SubspaceHeight` of the same Subspace Theorem. It implies
+`SubspaceAtTwo`. The proof of `positive_budget` eliminates exceptional
+relations without requiring the first summand to dominate.
+[Sparse.lean](CollatzAnalysis/Sparse.lean) uses the [shared expansion
+arithmetic](../lean/Collatz/Sums.lean) for new bounds on the growth
+of starting values with few digits and on the next excursions after
+a large landing. See [the proof and scope](../research_directions/word-growth-2026-12-13/SPARSE.md).
+
+[Words.lean](CollatzAnalysis/Words.lean) uses the same
+`SubspaceHeight` for the cost of a parity word. It drops the
+visit restriction, including in [the interval bound](../research_directions/word-growth-2026-12-13/WORD_COST.md).
+
+Read [the statements and axiom checks](verification.txt) together.
+A parameter of a theorem appears in its type, outside the list reported
+by `#print axioms`. The checks do not supply that parameter.
+
+[Bucket](CollatzAnalysis/Bucket.lean), [Variance](CollatzAnalysis/Variance.lean)
+and [Shift](CollatzAnalysis/Shift.lean) count simultaneous hits of
+a bin, control the exceptional set and remove the auxiliary shift.
+[Trials](CollatzAnalysis/Trials.lean) turns that count into actual
+starts. See [the unconditional theorem](../research_directions/word-growth-2026-12-13/HASH.md).
+
+[Spaced](CollatzAnalysis/Spaced.lean) and [Binomial](CollatzAnalysis/Binomial.lean)
+count families with controlled falls. [Supply](CollatzAnalysis/Supply.lean)
+proves the finite tradeoff and [Density](CollatzAnalysis/Density.lean)
+the power saving up to every sufficiently large cutoff.
+[Excursions](CollatzAnalysis/Excursions.lean) proves the gains at
+individual starts and for the fixed-time maximum. See
+[the four parameter choices](../research_directions/word-growth-2026-12-13/DENSITY.md).
+
+[Progressions](CollatzAnalysis/Progressions.lean) and [Residues](CollatzAnalysis/Residues.lean)
+prescribe all initial classes modulo any odd modulus in the stated range.
+[Returning](CollatzAnalysis/Returning.lean) specializes to both ends in
+the section. [IndexGains](CollatzAnalysis/IndexGains.lean) checks the
+[gains on the index map](../research_directions/word-growth-2026-12-13/INDEX.md),
+including the direct formulation `index_records`.
+
+The same starts satisfy the [equal-balance comparisons](../research_directions/word-growth-2026-12-13/SECOND.md).
+Look for `Padded.Least` in `Excursions` and `Padded.FirstThree`
+in `Returning`. The comparison itself is in the fast project.
+
+## Reproduce
+
+From this directory with the checked-in manifest, populate the package
+cache and build. The optional list of modules avoids fetching all of
+Mathlib's precompiled files.
+
+```sh
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics \
+  Mathlib.Analysis.SpecialFunctions.Log.Base \
+  Mathlib.Tactic.Linarith \
+  Mathlib.Tactic.FieldSimp \
+  Mathlib.Tactic.Positivity \
+  Mathlib.Tactic.GCongr \
+  Mathlib.Tactic.Ring \
+  Mathlib.Tactic.NormNum \
+  Mathlib.Data.Nat.Choose.Bounds \
+  Mathlib.NumberTheory.Padics.PadicVal.Basic
+lake build
+lake env lean Check.lean
+```
+
+[Check.lean](Check.lean) produces the checked-in verification output.
+For the fast development alone use `cd ../lean` and its usual commands.
+The HTML reader includes direct disclosures for selected Mathlib
+statements and proofs. Its generator reads the source files directly
+and does not run either compiler.

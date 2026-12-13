@@ -1,0 +1,772 @@
+def CollatzAnalysis.SubspaceAtTwo : Prop :=
+∀ (I : Finset ℕ) (L : CollatzAnalysis.Form) (r : ℕ),
+  L.1 ≠ 0 →
+    0 < r →
+      ∃ K exceptions,
+        ∀ (u h U H t : ℕ) (f : ℕ → CollatzAnalysis.Column),
+          0 < u →
+            u ≤ 2 ^ U →
+              K < u * 3 ^ h →
+                u * 3 ^ h ≤ 2 ^ H →
+                  (∀ i ∈ I, (f i).valid ∧ (f i).val ≤ u * 3 ^ h) →
+                    2 ^ t ∣ CollatzAnalysis.evalForm I L (u * 3 ^ h) f →
+                      r * (U + ∑ i ∈ I, (f i).cost) + H < r * t →
+                        ∃ E ∈ exceptions, CollatzAnalysis.relation I E (u * 3 ^ h) f
+def CollatzAnalysis.SubspaceHeight : Prop :=
+∀ (I : Finset ℕ) (L : CollatzAnalysis.Form) (r : ℕ),
+  L.1 ≠ 0 →
+    0 < r →
+      ∃ K exceptions,
+        ∀ (u h U H t : ℕ) (f : ℕ → CollatzAnalysis.Column),
+          0 < u →
+            u ≤ 2 ^ U →
+              K < max (u * 3 ^ h) (CollatzAnalysis.evalForm I L (u * 3 ^ h) f).natAbs →
+                u * 3 ^ h ≤ 2 ^ H →
+                  (∀ i ∈ I, (f i).valid ∧ (f i).val ≤ 2 ^ H) →
+                    2 ^ t ∣ CollatzAnalysis.evalForm I L (u * 3 ^ h) f →
+                      r * (U + ∑ i ∈ I, (f i).cost) + H < r * t →
+                        ∃ E ∈ exceptions, CollatzAnalysis.relation I E (u * 3 ^ h) f
+def CollatzAnalysis.Expansion.val : CollatzAnalysis.Expansion → ℕ :=
+fun e => e.u * 3 ^ e.h + (List.map CollatzAnalysis.Column.val e.terms).sum
+def CollatzAnalysis.Expansion.cost : CollatzAnalysis.Expansion → ℕ :=
+fun e => e.bits + (List.map CollatzAnalysis.Column.cost e.terms).sum
+def CollatzAnalysis.RhinTwo : Prop :=
+∀ (P K : ℕ), 2 ≤ K → K ≤ P → 1 ≤ ↑P ^ 14 * |↑P * Real.log 2 - ↑K * Real.log 3|
+def Collatz.PowerGap.Separation : Prop :=
+∀ (P K : ℕ), 2 ≤ K → 3 ^ K < 2 ^ P → 3 ^ K < 2 ^ K * (2 ^ P - 3 ^ K)
+def CollatzAnalysis.kappa : ℝ :=
+CollatzAnalysis.lg 3
+def CollatzAnalysis.best : ℕ → ℕ → ℕ :=
+fun j y => sInf {x | Collatz.InS x ∧ Collatz.orbit Collatz.landing j x = y}
+def CollatzAnalysis.greedy : ℕ → ℕ → ℕ :=
+fun j y => Collatz.orbit (CollatzAnalysis.best 1) j y
+def CollatzAnalysis.beta : ℝ :=
+1 - 1 / CollatzAnalysis.kappa
+def CollatzAnalysis.PurePowerBound : ℕ → Prop :=
+fun j =>
+  ∃ C,
+    0 < C ∧
+      ∀ (y : ℕ),
+        Collatz.InS y → ↑(CollatzAnalysis.greedy j y) ≤ C * ↑(CollatzAnalysis.best j y) * ↑y ^ CollatzAnalysis.beta
+def CollatzAnalysis.level : ℕ → ℕ → ℕ :=
+fun c k => k.log2 / c
+def CollatzAnalysis.saving : ℕ → ℕ → ℕ :=
+fun g n => g * n + n / 16
+def CollatzAnalysis.Typical : (ℕ → Prop) → Prop :=
+fun p => ∀ (R : ℕ), ∃ X₀, ∀ (X : ℕ), X₀ ≤ X → R * (CollatzAnalysis.failures p 0 X).card ≤ X
+def CollatzAnalysis.PowerSaving : ℕ → ℕ → (ℕ → Prop) → Prop :=
+fun c g p =>
+  ∃ A X₀, ∀ (X : ℕ), X₀ ≤ X → (CollatzAnalysis.failures p 0 X).card ^ (16 * c) ≤ A * X ^ (16 * c - (16 * g + 1))
+def Collatz.Padded.Meets : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun x t y u => Collatz.walk u y = Collatz.walk t x ∧ Collatz.Record.excess u y = Collatz.Record.excess t x
+def Collatz.Padded.Least : ℕ → ℕ → Prop :=
+fun x t => ∀ i ≤ t, ∀ (y u : ℕ), Collatz.Padded.Meets x i y u → x = y ∧ i = u ∨ x < y ∧ i < u
+def Collatz.Padded.Second : ℕ → ℕ → Prop :=
+fun x t =>
+  Collatz.Padded.Least x t ∧
+    ∃ y,
+      3 * y + 2 = 4 * x ∧
+        Collatz.walk 2 y = x ∧
+          ∀ i ≤ t,
+            Collatz.Padded.Meets x i y (i + 2) ∧
+              ∀ (z u : ℕ), Collatz.Padded.Meets x i z u → x ≠ z → y ≤ z ∧ (y = z → u = i + 2)
+def Collatz.Padded.FirstThree : ℕ → ℕ → Prop :=
+fun x t =>
+  Collatz.Padded.Second x t ∧
+    ∃ y,
+      ∃ a ≤ t,
+        3 * y + 2 = 4 * x ∧
+          ∀ i ≤ t,
+            ∀ (z u : ℕ),
+              u ≤ i + 2 ∨ 3 * (z + 1) ≤ 4 * (x + 1) →
+                (Collatz.Padded.Meets x i z u ↔ z = x ∧ u = i ∨ z = y ∧ u = i + 2 ∨ z = y + 1 ∧ u = i + 2 ∧ a ≤ i)
+def CollatzAnalysis.Returning : ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun q k t n x =>
+  Collatz.WordGrowth.bits k x ∧
+    Collatz.WordGrowth.bits (k - 5) (x / 27) ∧
+      Collatz.WordGrowth.falls t x = n ∧
+        Collatz.CleanReturn.Chain x t n ∧
+          Collatz.Spacing.Paid q (t - 2) x ∧ Collatz.Spacing.Records (t - 2) x ∧ Collatz.Padded.FirstThree x t
+def CollatzAnalysis.Excursions : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun q c b s g d k =>
+  have n := CollatzAnalysis.level c k;
+  have t := k + s * n;
+  3 ^ k * ↑k ^ (1 / ↑d) < 2 * ↑(Collatz.WordGrowth.M k t) ∧
+    ∃ X,
+      2 ^ (CollatzAnalysis.saving g n - 9) ≤ X.card ∧
+        ∀ x ∈ X,
+          Collatz.WordGrowth.bits k x ∧
+            Collatz.WordGrowth.falls t x = b * n ∧
+              Collatz.Spacing.Paid q t x ∧
+                (2 ≤ q → Collatz.Spacing.Records t x) ∧
+                  Collatz.Padded.Least x t ∧
+                    ↑x ^ CollatzAnalysis.kappa * (3 ^ s / (3 ^ b * 2 ^ s)) ^ n < ↑(Collatz.walk t x) ∧
+                      ↑x ^ CollatzAnalysis.kappa * CollatzAnalysis.lg x ^ (1 / ↑d) < ↑(Collatz.walk t x)
+def CollatzAnalysis.Gains : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun q k n s d x =>
+  have t := k + s * n;
+  have i := x / 27;
+  have y := Collatz.orbit Collatz.landing n x;
+  have j := Collatz.orbit Collatz.indexStep n i;
+  CollatzAnalysis.Returning q k t n x ∧
+    ↑x ^ CollatzAnalysis.kappa * (3 ^ s / (3 ^ 1 * 2 ^ s)) ^ n < ↑y ∧
+      ↑x ^ CollatzAnalysis.kappa * CollatzAnalysis.lg x ^ (1 / ↑d) < ↑y ∧
+        2 * ↑i ^ CollatzAnalysis.kappa * (3 ^ s / (3 ^ 1 * 2 ^ s)) ^ n < ↑j ∧
+          2 * ↑i ^ CollatzAnalysis.kappa * CollatzAnalysis.lg i ^ (1 / ↑d) < ↑j
+def CollatzAnalysis.LandingGains : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun q c s g d k =>
+  have n := CollatzAnalysis.level c k;
+  960 ≤ n ∧
+    ∃ X,
+      2 ^ (CollatzAnalysis.saving g n - 19) ≤ X.card ∧
+        (∀ x ∈ X, CollatzAnalysis.Gains q k n s d x) ∧
+          Set.InjOn (Collatz.orbit Collatz.landing n) ↑X ∧
+            Set.InjOn (fun x => x / 27) ↑X ∧ Set.InjOn (fun x => Collatz.orbit Collatz.indexStep n (x / 27)) ↑X
+CollatzAnalysis.absent_anchor {I : Finset ℕ} {E : CollatzAnalysis.Form} {X : ℕ} {f : ℕ → CollatzAnalysis.Column}
+  (large : 0 < X) (small : ∀ i ∈ I, (CollatzAnalysis.mass I E + 1) * (f i).val ≤ X)
+  (vanish : CollatzAnalysis.evalForm I E X f = 0) : E.1 = 0
+'CollatzAnalysis.absent_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.eliminate_dvd {I : Finset ℕ} {L E : CollatzAnalysis.Form} {X : ℕ} {f : ℕ → CollatzAnalysis.Column}
+  {j : ℕ} (mem : j ∈ I) (zero : E.1 = 0) (vanish : CollatzAnalysis.evalForm I E X f = 0) {t : ℕ}
+  (dv : 2 ^ t ∣ CollatzAnalysis.evalForm I L X f) :
+  2 ^ t ∣ CollatzAnalysis.evalForm (I.erase j) (CollatzAnalysis.eliminate L E j) X f
+'CollatzAnalysis.eliminate_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.separated_budget (st : CollatzAnalysis.SubspaceAtTwo) (I : Finset ℕ) (L : CollatzAnalysis.Form) (r : ℕ)
+  (nz : L.1 ≠ 0) (pr : 0 < r) :
+  ∃ K,
+    ∀ (u h U H t : ℕ) (f : ℕ → CollatzAnalysis.Column),
+      0 < u →
+        u ≤ 2 ^ U →
+          u * 3 ^ h ≤ 2 ^ H →
+            CollatzAnalysis.Separated I K (u * 3 ^ h) f →
+              2 ^ t ∣ CollatzAnalysis.evalForm I L (u * 3 ^ h) f → r * t ≤ r * (U + ∑ i ∈ I, (f i).cost) + H
+'CollatzAnalysis.separated_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.list_budget (st : CollatzAnalysis.SubspaceAtTwo) (d r : ℕ) (pr : 0 < r) :
+  ∃ K,
+    ∀ (u h U H t : ℕ) (w : List CollatzAnalysis.Column),
+      w.length ≤ d →
+        0 < u →
+          u ≤ 2 ^ U →
+            K < u * 3 ^ h →
+              u * 3 ^ h ≤ 2 ^ H →
+                (∀ a ∈ w, a.valid ∧ (K + 1) * a.val ≤ u * 3 ^ h) →
+                  2 ^ t ∣ u * 3 ^ h + (List.map CollatzAnalysis.Column.val w).sum →
+                    r * t ≤ r * (U + (List.map CollatzAnalysis.Column.cost w).sum) + H
+'CollatzAnalysis.list_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.column_cost {x z : ℕ} {w : List Collatz.VisitPieces.Piece} (ch : Collatz.VisitPieces.Chain x z w) :
+  CollatzAnalysis.cost w + Collatz.VisitPieces.climbs w ≤ Collatz.VisitPieces.duration w + 9 * w.length
+'CollatzAnalysis.column_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.telescope {x z : ℕ} {w : List Collatz.VisitPieces.Piece} (ch : Collatz.VisitPieces.Chain x z w) :
+  2 ^ Collatz.VisitPieces.duration w * (z + 1) = (x + 1) * 3 ^ Collatz.VisitPieces.rises w + CollatzAnalysis.offset w
+'CollatzAnalysis.telescope' depends on axioms: [propext]
+CollatzAnalysis.piece_growth {x y : ℕ} {a : Collatz.VisitPieces.Piece} (h : Collatz.VisitPieces.Link x y a) :
+  y + 1 ≤ 400 * (x + 1) ^ 2
+'CollatzAnalysis.piece_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.offset_small {x z : ℕ} {w : List Collatz.VisitPieces.Piece} (ch : Collatz.VisitPieces.Chain x z w)
+  {d : ℕ} (len : w.length ≤ d) {K : ℕ} (big : CollatzAnalysis.cutoff d K < z + 1) :
+  K < x + 1 ∧ K * CollatzAnalysis.offset w ≤ w.length * (2 ^ Collatz.VisitPieces.duration w * (z + 1))
+'CollatzAnalysis.offset_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.dominates {x z : ℕ} {w : List Collatz.VisitPieces.Piece} (ch : Collatz.VisitPieces.Chain x z w) {d : ℕ}
+  (len : w.length ≤ d) {K : ℕ} (big : CollatzAnalysis.cutoff d ((K + 2) * (d + 1)) < z + 1) :
+  K < (x + 1) * 3 ^ Collatz.VisitPieces.rises w ∧
+    (K + 1) * CollatzAnalysis.offset w ≤ (x + 1) * 3 ^ Collatz.VisitPieces.rises w
+'CollatzAnalysis.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.chain_budget (st : CollatzAnalysis.SubspaceAtTwo) (d r : ℕ) (pr : 0 < r) :
+  ∃ B,
+    ∀ {x z : ℕ} {w : List Collatz.VisitPieces.Piece},
+      Collatz.VisitPieces.Chain x z w →
+        w.length ≤ d →
+          B < z + 1 →
+            ∀ {u v : ℕ},
+              x + 1 = u * 3 ^ v →
+                r * Collatz.VisitPieces.climbs w ≤
+                    r * (u.log2 + 1 + 9 * d) + ((x + 1).log2 + 1 + 2 * Collatz.VisitPieces.rises w) ∧
+                  2 ^ Collatz.VisitPieces.duration w * (z + 1) ≤ 2 * ((x + 1) * 3 ^ Collatz.VisitPieces.rises w)
+'CollatzAnalysis.chain_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.visits_refined (st : CollatzAnalysis.SubspaceAtTwo) (J : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ B,
+    ∀ {x t : ℕ},
+      Collatz.VisitPieces.arrivals t x ≤ J →
+        B < Collatz.walk t x + 1 →
+          ↑t ≤ 32 * (CollatzAnalysis.lg (x + 1) + CollatzAnalysis.allowance J) ∧
+            ↑(Collatz.VisitPieces.selfSteps t x) + ↑(Collatz.threes (x + 1)) * CollatzAnalysis.kappa ≤
+                (1 + ε) * CollatzAnalysis.lg (x + 1) + 5 * CollatzAnalysis.allowance J ∧
+              CollatzAnalysis.lg (Collatz.walk t x + 1) +
+                    (CollatzAnalysis.kappa - 1) * (↑(Collatz.threes (x + 1)) * CollatzAnalysis.kappa) +
+                  (1 - CollatzAnalysis.kappa / 2) * (↑t - ↑(Collatz.VisitPieces.selfSteps t x)) ≤
+                (CollatzAnalysis.kappa + ε) * CollatzAnalysis.lg (x + 1) + 6 * CollatzAnalysis.allowance J
+'CollatzAnalysis.visits_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.bounded_visits (st : CollatzAnalysis.SubspaceAtTwo) (J : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    0 < N ∧
+      ∀ (x : ℕ),
+        N ≤ x → ∀ (t : ℕ), Collatz.VisitPieces.arrivals t x ≤ J → ↑(Collatz.walk t x) ≤ ↑x ^ (CollatzAnalysis.kappa + ε)
+'CollatzAnalysis.bounded_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.fixed_landings (st : CollatzAnalysis.SubspaceAtTwo) (j : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N, 0 < N ∧ ∀ (x : ℕ), N ≤ x → ↑(Collatz.orbit Collatz.landing j x) ≤ ↑x ^ (CollatzAnalysis.kappa + ε)
+'CollatzAnalysis.fixed_landings' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.many_visits (st : CollatzAnalysis.SubspaceAtTwo) (J : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    ∀ (x : ℕ),
+      N ≤ x → ∀ (t : ℕ), ↑x ^ (CollatzAnalysis.kappa + ε) < ↑(Collatz.walk t x) → J < Collatz.VisitPieces.arrivals t x
+'CollatzAnalysis.many_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.scale_bound {r n x : ℕ} (hx : Collatz.InS x) (gain : 3 ^ (6 * n + r) ≤ 2 ^ r * (2304 * (x + 7))) :
+  CollatzAnalysis.kappa * CollatzAnalysis.lg (Collatz.peak n) + (CollatzAnalysis.kappa - 1) * ↑r ≤
+    CollatzAnalysis.lg x + 23
+'CollatzAnalysis.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.log_gain {r D n x : ℕ} (hx : Collatz.InS x) (gain : 3 ^ (6 * n + r) ≤ 2 ^ r * (2304 * (x + 7)))
+  (size : n < 2 ^ (r + D + 1)) :
+  CollatzAnalysis.kappa * CollatzAnalysis.lg (Collatz.peak n) +
+      (CollatzAnalysis.kappa - 1) * CollatzAnalysis.ll (Collatz.peak n) ≤
+    CollatzAnalysis.lg x + (↑D + 27)
+'CollatzAnalysis.log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.gain_landings (h : ℕ) :
+  ∃ C,
+    ∀ (N : ℕ),
+      ∃ p,
+        N ≤ p ∧
+          Collatz.InS p ∧
+            Collatz.InS (Collatz.orbit Collatz.landing (h + 2) p) ∧
+              CollatzAnalysis.kappa * CollatzAnalysis.lg p + (CollatzAnalysis.kappa - 1) * CollatzAnalysis.ll p ≤
+                CollatzAnalysis.lg (Collatz.orbit Collatz.landing (h + 2) p) + C
+'CollatzAnalysis.gain_landings' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.greedy_exact {x j : ℕ} (h : Collatz.CleanReturn.Greedy x j) :
+  CollatzAnalysis.greedy j (Collatz.orbit Collatz.landing j x) = x
+'CollatzAnalysis.greedy_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.greedy_upper (st : CollatzAnalysis.SubspaceAtTwo) (h : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    ∀ (y : ℕ),
+      N ≤ y →
+        Collatz.InS y →
+          CollatzAnalysis.lg (CollatzAnalysis.greedy (h + 1) y) - CollatzAnalysis.lg (CollatzAnalysis.best (h + 1) y) ≤
+            (CollatzAnalysis.beta + ε) * CollatzAnalysis.lg y
+'CollatzAnalysis.greedy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.pair_lower :
+  ∃ C,
+    ∀ (N : ℕ),
+      ∃ y,
+        N ≤ y ∧
+          Collatz.InS y ∧
+            Collatz.ShortestFork.Short (CollatzAnalysis.greedy 2 y) 2 ∧
+              CollatzAnalysis.beta * CollatzAnalysis.lg y ≤
+                CollatzAnalysis.lg (CollatzAnalysis.greedy 2 y) - CollatzAnalysis.lg (CollatzAnalysis.best 2 y) + C
+'CollatzAnalysis.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.greedy_log_gain (h : ℕ) :
+  ∃ C,
+    ∀ (N : ℕ),
+      ∃ y,
+        N ≤ y ∧
+          Collatz.InS y ∧
+            Collatz.ShortestFork.Short (CollatzAnalysis.greedy (h + 3) y) (h + 3) ∧
+              CollatzAnalysis.beta * (CollatzAnalysis.lg y + CollatzAnalysis.ll y) ≤
+                CollatzAnalysis.lg (CollatzAnalysis.greedy (h + 3) y) -
+                    CollatzAnalysis.lg (CollatzAnalysis.best (h + 3) y) +
+                  C
+'CollatzAnalysis.greedy_log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.next_height {x : ℕ} (mem : Collatz.InS x) (other : ¬∃ n, x = Collatz.peak n) :
+  CollatzAnalysis.lg (4 * Collatz.landing x + 1) ≤ CollatzAnalysis.kappa * CollatzAnalysis.lg (x + 2) ∧
+    (CollatzAnalysis.lg (4 * Collatz.landing x + 1) = CollatzAnalysis.kappa * CollatzAnalysis.lg (x + 2) ↔
+      Collatz.FirstHeights.RunnerUp x)
+'CollatzAnalysis.next_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.next_power {x : ℕ} (mem : Collatz.InS x) (other : ¬∃ n, x = Collatz.peak n) :
+  ↑(4 * Collatz.landing x + 1) ≤ ↑(x + 2) ^ CollatzAnalysis.kappa ∧
+    (↑(4 * Collatz.landing x + 1) = ↑(x + 2) ^ CollatzAnalysis.kappa ↔ Collatz.FirstHeights.RunnerUp x)
+'CollatzAnalysis.next_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.top_power {x : ℕ} (mem : Collatz.InS x) :
+  ↑(4 * Collatz.landing x + 1) ≤ 3 ^ (2 - CollatzAnalysis.kappa) * ↑(x + 1) ^ CollatzAnalysis.kappa ∧
+    (↑(4 * Collatz.landing x + 1) = 3 ^ (2 - CollatzAnalysis.kappa) * ↑(x + 1) ^ CollatzAnalysis.kappa ↔
+      ∃ n, x = Collatz.peak n)
+'CollatzAnalysis.top_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.greedy_two_upper {y : ℕ} (hy : Collatz.InS y) :
+  CollatzAnalysis.lg (CollatzAnalysis.greedy 2 y) - CollatzAnalysis.lg (CollatzAnalysis.best 2 y) ≤
+    CollatzAnalysis.beta * CollatzAnalysis.lg y + 40
+'CollatzAnalysis.greedy_two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.pure_power_iff (j : ℕ) : CollatzAnalysis.PurePowerBound j ↔ j ≤ 2
+'CollatzAnalysis.pure_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.alpha_eq : CollatzAnalysis.alpha = 1 / CollatzAnalysis.kappa
+'CollatzAnalysis.alpha_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.cost_dichotomy (x : ℕ) (p : 0 < x) (pre : x % 27 ≠ 13) : CollatzAnalysis.Dichotomy x
+'CollatzAnalysis.cost_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.landing_gap {x : ℕ} (mem : Collatz.InS x) :
+  CollatzAnalysis.value (Collatz.landing x) ≤ CollatzAnalysis.capacity x ∧
+    ((CollatzAnalysis.value (Collatz.landing x) = CollatzAnalysis.capacity x ∧
+        ∃ a, 2 ≤ a ∧ 4 * Collatz.landing x + 1 = 3 ^ (a + 2)) ∨
+      CollatzAnalysis.value (Collatz.landing x) < 2 / 3 * CollatzAnalysis.capacity x)
+'CollatzAnalysis.landing_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.landing_fall_bound {x : ℕ} (mem : Collatz.InS x) :
+  have e := Collatz.WordGrowth.falls (Collatz.gap x) x;
+  have Y := (4 * ↑(Collatz.landing x) + 1) ^ CollatzAnalysis.alpha - 4;
+  have U := 16 / 9 * (3 / 4) ^ e * (↑x - 2);
+  Y ≤ U ∧ (Y = U ∨ Y < 2 / 3 * U)
+'CollatzAnalysis.landing_fall_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.eq_iff_balance {x d a : ℕ} (mem : Collatz.InS x) (cnt : Collatz.LandingCost.count x = d + 1)
+  (hit : 4 * Collatz.landing x + 1 = 3 ^ (a + 2)) :
+  CollatzAnalysis.value (Collatz.landing x) = CollatzAnalysis.capacity x ↔ 3 ^ d * (x - 2) = 3 * 4 ^ d * (2 ^ a - 1)
+'CollatzAnalysis.eq_iff_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.equality_iff {x d : ℕ} (mem : Collatz.InS x) :
+  Collatz.LandingCost.count x = d + 1 ∧ CollatzAnalysis.value (Collatz.landing x) = CollatzAnalysis.capacity x ↔
+    Collatz.Extremal.Family x d
+'CollatzAnalysis.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.every_fall_count (d N : ℕ) :
+  ∃ x,
+    N ≤ x ∧
+      Collatz.InS x ∧
+        Collatz.LandingCost.count x = d + 1 ∧ CollatzAnalysis.value (Collatz.landing x) = CollatzAnalysis.capacity x
+'CollatzAnalysis.every_fall_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.near_gap (n : ℕ) :
+  have x := 2 ^ (18 * n + 11) - 3;
+  Collatz.InS x ∧
+    Collatz.LandingCost.count x = 3 ∧
+      CollatzAnalysis.value (Collatz.landing x) = 2 / 3 * CollatzAnalysis.capacity x - 3 / 2
+'CollatzAnalysis.near_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.optimal_gap (c : ℝ) (lt : c < 2 / 3) (N : ℕ) :
+  ∃ x,
+    N ≤ x ∧
+      Collatz.InS x ∧
+        Collatz.LandingCost.count x = 3 ∧
+          CollatzAnalysis.value (Collatz.landing x) ≠ CollatzAnalysis.capacity x ∧
+            c * CollatzAnalysis.capacity x < CollatzAnalysis.value (Collatz.landing x)
+'CollatzAnalysis.optimal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.log_gap (rh : CollatzAnalysis.RhinTwo) {P K : ℕ} (h : 2 ≤ K) (le : K ≤ P) (s : 3 ^ K < 2 ^ P) :
+  3 ^ K ≤ P ^ 14 * (2 ^ P - 3 ^ K)
+'CollatzAnalysis.log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.separation (rh : CollatzAnalysis.RhinTwo) : Collatz.PowerGap.Separation
+'CollatzAnalysis.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.after_power (rh : CollatzAnalysis.RhinTwo) {y a : ℕ} (mem : Collatz.InS y) (low : 2 ≤ a)
+  (hit : 4 * y + 1 = 3 ^ (a + 2)) : CollatzAnalysis.value (Collatz.landing y) < 2 / 3 * CollatzAnalysis.capacity y
+'CollatzAnalysis.after_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.consecutive (rh : CollatzAnalysis.RhinTwo) {x : ℕ} (mem : Collatz.InS x)
+  (next : Collatz.InS (Collatz.landing x)) :
+  CollatzAnalysis.value (Collatz.landing x) < 2 / 3 * CollatzAnalysis.capacity x ∨
+    CollatzAnalysis.value (Collatz.landing (Collatz.landing x)) < 2 / 3 * CollatzAnalysis.capacity (Collatz.landing x)
+'CollatzAnalysis.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.efficient_pair (rh : CollatzAnalysis.RhinTwo) (x : ℕ) :
+  CollatzAnalysis.efficiency x * CollatzAnalysis.efficiency (Collatz.landing x) < 2 / 3
+'CollatzAnalysis.efficient_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.fraction_bound (rh : CollatzAnalysis.RhinTwo) (n x : ℕ) :
+  CollatzAnalysis.fraction n x ≤ (2 / 3) ^ (n / 2) ∧ (2 ≤ n → CollatzAnalysis.fraction n x < (2 / 3) ^ (n / 2))
+'CollatzAnalysis.fraction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.SubspaceHeight.atTwo (st : CollatzAnalysis.SubspaceHeight) : CollatzAnalysis.SubspaceAtTwo
+'CollatzAnalysis.SubspaceHeight.atTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.choose_term {I : Finset ℕ} {L E : CollatzAnalysis.Form} (good : CollatzAnalysis.PositiveForm I L)
+  (first : E.1 ≤ 0) (existsPos : ∃ j ∈ I, 0 < E.2 j) :
+  ∃ j ∈ I, 0 < E.2 j ∧ CollatzAnalysis.PositiveForm (I.erase j) (CollatzAnalysis.cancelTerm L E j)
+'CollatzAnalysis.choose_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.cancelTerm_value {I : Finset ℕ} {L E : CollatzAnalysis.Form} {X : ℕ} {f : ℕ → CollatzAnalysis.Column}
+  {j : ℕ} (mem : j ∈ I) (vanish : CollatzAnalysis.evalForm I E X f = 0) :
+  CollatzAnalysis.evalForm (I.erase j) (CollatzAnalysis.cancelTerm L E j) X f = E.2 j * CollatzAnalysis.evalForm I L X f
+'CollatzAnalysis.cancelTerm_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.positive_budget (st : CollatzAnalysis.SubspaceHeight) (I : Finset ℕ) (L : CollatzAnalysis.Form) (r : ℕ)
+  (good : CollatzAnalysis.PositiveForm I L) (pr : 0 < r) :
+  ∃ K,
+    ∀ (u h U H t : ℕ) (f : ℕ → CollatzAnalysis.Column),
+      0 < u →
+        u ≤ 2 ^ U →
+          u * 3 ^ h ≤ 2 ^ H →
+            K < (CollatzAnalysis.evalForm I L (u * 3 ^ h) f).natAbs →
+              (∀ i ∈ I, (f i).valid ∧ (f i).val ≤ 2 ^ H) →
+                2 ^ t ∣ CollatzAnalysis.evalForm I L (u * 3 ^ h) f → r * t ≤ r * (U + ∑ i ∈ I, (f i).cost) + H
+'CollatzAnalysis.positive_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.sum_budget (st : CollatzAnalysis.SubspaceHeight) (d r : ℕ) (pr : 0 < r) :
+  ∃ K,
+    ∀ (u h U H t : ℕ) (w : List CollatzAnalysis.Column),
+      w.length ≤ d →
+        0 < u →
+          u ≤ 2 ^ U →
+            (∀ a ∈ w, a.valid) →
+              K < u * 3 ^ h + (List.map CollatzAnalysis.Column.val w).sum →
+                u * 3 ^ h + (List.map CollatzAnalysis.Column.val w).sum ≤ 2 ^ H →
+                  2 ^ t ∣ u * 3 ^ h + (List.map CollatzAnalysis.Column.val w).sum →
+                    r * t ≤ r * (U + (List.map CollatzAnalysis.Column.cost w).sum) + H
+'CollatzAnalysis.sum_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.expansion_budget (st : CollatzAnalysis.SubspaceHeight) (d r : ℕ) (pr : 0 < r) :
+  ∃ K,
+    ∀ {e : CollatzAnalysis.Expansion} {t y : ℕ},
+      e.valid → e.terms.length ≤ d → e.val = 2 ^ t * (y + 1) → K < y + 1 → r * t ≤ r * e.cost + (t + (y + 1).log2 + 1)
+'CollatzAnalysis.expansion_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.sparse_chain (st : CollatzAnalysis.SubspaceHeight) (d m r : ℕ) (pr : 0 < r) :
+  ∃ K,
+    ∀ {x y a : ℕ} {w : List Collatz.VisitPieces.Piece} {e : CollatzAnalysis.Expansion},
+      Collatz.VisitPieces.Chain x y w →
+        w.length ≤ d →
+          e.valid →
+            e.terms.length ≤ m →
+              e.val = 2 ^ a * (x + 1) →
+                K < y + 1 →
+                  r * (a + Collatz.VisitPieces.climbs w) ≤
+                    r * (e.cost + 9 * d) + (a + Collatz.VisitPieces.duration w + (y + 1).log2 + 1)
+'CollatzAnalysis.sparse_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.sparse_visits_int (st : CollatzAnalysis.SubspaceHeight) (J m r : ℕ) (pr : 0 < r) :
+  ∃ K,
+    ∀ {x t a : ℕ} {e : CollatzAnalysis.Expansion},
+      Collatz.VisitPieces.arrivals t x ≤ J →
+        e.valid →
+          e.terms.length ≤ m →
+            e.val = 2 ^ a * (x + 1) →
+              K < Collatz.walk t x + 1 →
+                r * (a + Collatz.VisitPieces.selfSteps t x) ≤
+                  r * (e.cost + 9 * (4 * J + 4)) + (a + t + (Collatz.walk t x + 1).log2 + 1)
+'CollatzAnalysis.sparse_visits_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.gain_self (J : ℕ) :
+  ∃ B,
+    ∀ {x t : ℕ},
+      Collatz.VisitPieces.arrivals t x ≤ J →
+        B < Collatz.walk t x + 1 →
+          CollatzAnalysis.lg (Collatz.walk t x + 1) +
+              (1 - CollatzAnalysis.kappa / 2) * (↑t - ↑(Collatz.VisitPieces.selfSteps t x)) ≤
+            CollatzAnalysis.lg (x + 1) + (CollatzAnalysis.kappa - 1) * ↑(Collatz.VisitPieces.selfSteps t x) +
+              CollatzAnalysis.allowance J
+'CollatzAnalysis.gain_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.sparse_estimate (st : CollatzAnalysis.SubspaceHeight) (J m : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ B,
+    ∀ {x t a : ℕ} {e : CollatzAnalysis.Expansion},
+      Collatz.VisitPieces.arrivals t x ≤ J →
+        e.valid →
+          e.terms.length ≤ m →
+            e.val = 2 ^ a * (x + 1) →
+              B < Collatz.walk t x + 1 →
+                ↑(Collatz.VisitPieces.selfSteps t x) + (1 - ε) * ↑a ≤
+                    ↑e.cost + ε * CollatzAnalysis.lg (x + 1) + 2 * CollatzAnalysis.allowance J ∧
+                  CollatzAnalysis.lg (Collatz.walk t x + 1) +
+                        (1 - CollatzAnalysis.kappa / 2) * (↑t - ↑(Collatz.VisitPieces.selfSteps t x)) +
+                      (CollatzAnalysis.kappa - 1) * ((1 - ε) * ↑a) ≤
+                    (1 + ε) * CollatzAnalysis.lg (x + 1) + (CollatzAnalysis.kappa - 1) * ↑e.cost +
+                      3 * CollatzAnalysis.allowance J
+'CollatzAnalysis.sparse_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.sparse_log (st : CollatzAnalysis.SubspaceHeight) (J m : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    0 < N ∧
+      ∀ {x t a : ℕ} {e : CollatzAnalysis.Expansion},
+        N ≤ x →
+          Collatz.VisitPieces.arrivals t x ≤ J →
+            e.valid →
+              e.terms.length ≤ m →
+                e.val = 2 ^ a * (x + 1) →
+                  CollatzAnalysis.lg (Collatz.walk t x) ≤
+                    (1 + ε) * CollatzAnalysis.lg x + (CollatzAnalysis.kappa - 1) * ↑e.cost
+'CollatzAnalysis.sparse_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.sparse_start (st : CollatzAnalysis.SubspaceHeight) (J m : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    0 < N ∧
+      ∀ {x t : ℕ} {w : List CollatzAnalysis.Column},
+        N ≤ x →
+          Collatz.VisitPieces.arrivals t x ≤ J →
+            (∀ a ∈ w, a.valid) →
+              w.length ≤ m →
+                (List.map CollatzAnalysis.Column.val w).sum = x →
+                  (List.map CollatzAnalysis.Column.cost w).sum = 0 → ↑(Collatz.walk t x) ≤ ↑x ^ (1 + ε)
+'CollatzAnalysis.sparse_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.two_power_plus_one (st : CollatzAnalysis.SubspaceHeight) (J : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ K,
+    ∀ (k : ℕ),
+      K ≤ k →
+        ∀ (t : ℕ),
+          Collatz.VisitPieces.arrivals t (2 ^ k + 1) ≤ J → ↑(Collatz.walk t (2 ^ k + 1)) ≤ ↑(2 ^ k + 1) ^ (1 + ε)
+'CollatzAnalysis.two_power_plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.after_landing_log (st : CollatzAnalysis.SubspaceHeight) (J : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    0 < N ∧
+      ∀ {x t u h : ℕ},
+        N ≤ x →
+          Collatz.VisitPieces.arrivals t x ≤ J →
+            4 * x + 1 = 3 ^ h * u →
+              CollatzAnalysis.lg (Collatz.walk t x) ≤
+                (1 + ε) * CollatzAnalysis.lg x + (CollatzAnalysis.kappa - 1) * CollatzAnalysis.lg u
+'CollatzAnalysis.after_landing_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.after_pure_power (st : CollatzAnalysis.SubspaceHeight) (J : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    0 < N ∧
+      ∀ {x t h : ℕ},
+        N ≤ x → Collatz.VisitPieces.arrivals t x ≤ J → 4 * x + 1 = 3 ^ h → ↑(Collatz.walk t x) ≤ ↑x ^ (1 + ε)
+'CollatzAnalysis.after_pure_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.minimum_start (st : CollatzAnalysis.SubspaceHeight) (J d : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    0 < N ∧
+      ∀ {x t : ℕ},
+        N ≤ x →
+          Collatz.VisitPieces.arrivals t x ≤ J →
+            CollatzAnalysis.lg (Collatz.walk t x) ≤
+              (1 + ε) * CollatzAnalysis.lg x + (CollatzAnalysis.kappa - 1) * ↑(Collatz.DigitCost.least d x)
+'CollatzAnalysis.minimum_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.word_budget (st : CollatzAnalysis.SubspaceHeight) (d e r : ℕ) (pr : 0 < r) :
+  ∃ K,
+    ∀ {x k : ℕ} {w : List Bool},
+      x < 2 ^ k →
+        Collatz.Coordinated.matchesWord x w →
+          K ≤ x ∨ K ≤ w.length →
+            r * w.length ≤ r * (Collatz.DigitCost.least d x + Collatz.WordCost.price e w) + k + 2 * w.length
+'CollatzAnalysis.word_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.correction_budget (st : CollatzAnalysis.SubspaceHeight) (d r : ℕ) (pr : 0 < r) :
+  ∃ K,
+    ∀ {x k : ℕ} {w : List Bool},
+      x < 2 ^ k →
+        Collatz.Coordinated.matchesWord x w →
+          K ≤ w.length → r * w.length ≤ r * (k + Collatz.WordCost.price d w) + k + 2 * w.length
+'CollatzAnalysis.correction_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.linear_price (st : CollatzAnalysis.SubspaceHeight) (d s : ℕ) (positive : 0 < s) :
+  ∃ K,
+    ∀ {x k n : ℕ} {w : List Bool},
+      x < 2 ^ k →
+        Collatz.Coordinated.matchesWord x w →
+          K ≤ w.length → w.length = k + 3 * n → k ≤ 4500 * n → (3 * s - 1) * n ≤ s * Collatz.WordCost.price d w
+'CollatzAnalysis.linear_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.cover_needs_rises (st : CollatzAnalysis.SubspaceHeight) (M : ℕ) :
+  ∃ N,
+    ∀ {x k n : ℕ} {v : List Collatz.WordCost.Block},
+      have w := Collatz.WordCost.flatten v;
+      N ≤ n →
+        k ≤ 4500 * n →
+          x < 2 ^ k →
+            w.length = k + 3 * n →
+              Collatz.Coordinated.matchesWord x w →
+                w.length - Collatz.Coordinated.rises w ≤ n → v.length ≤ M → 63 * n < 50 * Collatz.WordCost.kept v
+'CollatzAnalysis.cover_needs_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.late_price (st : CollatzAnalysis.SubspaceHeight) (d B : ℕ) :
+  ∃ K,
+    ∀ {x k : ℕ} {w : List Bool},
+      x < 2 ^ k →
+        Collatz.Coordinated.matchesWord x w →
+          K ≤ w.length → (B + 1) * k ≤ B * w.length → w.length ≤ 2 * (B + 1) * Collatz.WordCost.price d w
+'CollatzAnalysis.late_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.event_card {Q D : ℕ} (room : 4 * D ≤ Q) (R : ℕ) :
+  (Finset.filter (CollatzAnalysis.event Q D R) (CollatzAnalysis.seeds Q)).card = Q / 2 * D
+'CollatzAnalysis.event_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.pair_card {L H R S : ℕ} (le : L ≤ H) (ne : R ≠ S) (lo : R < 2 ^ H) (hi : S < 2 ^ H) :
+  2 *
+      {s ∈ CollatzAnalysis.seeds (2 ^ H) |
+          CollatzAnalysis.event (2 ^ H) (2 ^ L) R s ∧ CollatzAnalysis.event (2 ^ H) (2 ^ L) S s}.card ≤
+    2 ^ L * 2 ^ L
+'CollatzAnalysis.pair_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.variance_bound {α β : Type} (f : α → β → Prop) [(i : α) → (s : β) → Decidable (f i s)] [DecidableEq α]
+  (S : Finset α) (Ω : Finset β) (B : ℕ) (one : ∀ i ∈ S, B * (Finset.filter (f i) Ω).card = Ω.card)
+  (two : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → B ^ 2 * {s ∈ Ω | f i s ∧ f j s}.card ≤ Ω.card) :
+  ∑ s ∈ Ω, (↑B * ↑(CollatzAnalysis.hits f S s) - ↑S.card) ^ 2 ≤ ↑S.card * ↑B * ↑Ω.card
+'CollatzAnalysis.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.poor_bound {α β : Type} (f : α → β → Prop) [(i : α) → (s : β) → Decidable (f i s)] [DecidableEq α]
+  (S : Finset α) (Ω : Finset β) (B : ℕ) (one : ∀ i ∈ S, B * (Finset.filter (f i) Ω).card = Ω.card)
+  (two : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → B ^ 2 * {s ∈ Ω | f i s ∧ f j s}.card ≤ Ω.card) :
+  S.card * (CollatzAnalysis.poor f S Ω B).card ≤ 4 * B * Ω.card
+'CollatzAnalysis.poor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.few_poor_seeds {L P : ℕ} (p : 2 ≤ P) (S : Finset ℕ) (valid : ∀ R ∈ S, R < 2 ^ (L + P)) :
+  have Q := 2 ^ (L + P);
+  S.card * (CollatzAnalysis.poor (CollatzAnalysis.event Q (2 ^ L)) S (CollatzAnalysis.seeds Q) (2 ^ P)).card ≤
+    4 * 2 ^ P * (CollatzAnalysis.seeds Q).card
+'CollatzAnalysis.few_poor_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.translate_id {D B Q R a : ℕ} (den : Q = D * B) (even : 2 ∣ D) (common : B ∣ R + 1) (odd : a % 2 = 1)
+  (b : ℕ) : CollatzAnalysis.hashed Q R (CollatzAnalysis.translateSeed Q D a b) = (a * R + b % D) % Q
+'CollatzAnalysis.translate_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.absorb_shift {D B Q R a b : ℕ} (den : Q = D * B) (even : 2 ∣ D) (common : B ∣ R + 1) (odd : a % 2 = 1)
+  (room : 4 * D ≤ Q) (p : 0 < D) (hit : CollatzAnalysis.event Q D R (CollatzAnalysis.translateSeed Q D a b)) :
+  CollatzAnalysis.window Q D R a
+'CollatzAnalysis.absorb_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.miss_injection {D B Q : ℕ} (den : Q = D * B) (even : 2 ∣ D) (room : 4 * D ≤ Q) (p : 0 < D)
+  (S I : Finset ℕ) (a : ℕ → ℕ) (common : ∀ R ∈ S, B ∣ R + 1) (good : ∀ m ∈ I, a m % 2 = 1 ∧ a m < Q)
+  (distinct : Set.InjOn a ↑I) :
+  (CollatzAnalysis.misses Q D B S I a).card * Q ≤
+    (CollatzAnalysis.poor (CollatzAnalysis.event Q D) S (CollatzAnalysis.seeds Q) B).card
+'CollatzAnalysis.miss_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.few_misses {L P : ℕ} (low : 1 ≤ L) (high : 2 ≤ P) (S I : Finset ℕ) (a : ℕ → ℕ)
+  (valid : ∀ R ∈ S, R < 2 ^ (L + P)) (common : ∀ R ∈ S, 2 ^ P ∣ R + 1) (good : ∀ m ∈ I, a m % 2 = 1 ∧ a m < 2 ^ (L + P))
+  (distinct : Set.InjOn a ↑I) :
+  have Q := 2 ^ (L + P);
+  S.card * (CollatzAnalysis.misses Q (2 ^ L) (2 ^ P) S I a).card ≤ 4 * 2 ^ P * (Q / 2)
+'CollatzAnalysis.few_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.root_set {L P e : ℕ} {W : Finset (List Bool)} (p : 0 < P) (words : CollatzAnalysis.Suffixes L e W) :
+  (CollatzAnalysis.roots P W).card = W.card ∧
+    (∀ R ∈ CollatzAnalysis.roots P W, R < 2 ^ (L + P)) ∧ ∀ R ∈ CollatzAnalysis.roots P W, 2 ^ P ∣ R + 1
+'CollatzAnalysis.root_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.starts_spec {L P e m : ℕ} {W : Finset (List Bool)} (p : 0 < P) (h : 3 ≤ L + P)
+  (words : CollatzAnalysis.Suffixes L e W) {x : ℕ} (mem : x ∈ CollatzAnalysis.starts L P m W) :
+  Collatz.WordGrowth.bits (m + L + 2) x ∧
+    Collatz.WordGrowth.falls (m + (L + P)) x = e + 1 ∧
+      ∃ w ∈ W, Collatz.Coordinated.matchesWord (Collatz.walk m x) (Collatz.SharedPrefix.lead P ++ w)
+'CollatzAnalysis.starts_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.rare_trials {L P e : ℕ} {W : Finset (List Bool)} (low : 1 ≤ L) (high : 2 ≤ P)
+  (words : CollatzAnalysis.Suffixes L e W) {C : ℕ} (I : Finset ℕ) (width : ∀ m ∈ I, C ≤ m ∧ m < C + 2 ^ (L + P - 2)) :
+  W.card * (CollatzAnalysis.exceptions L P W I).card ≤ 8 * 2 ^ P * 2 ^ (L + P - 2)
+'CollatzAnalysis.rare_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.many_starts {L P e : ℕ} {W : Finset (List Bool)} (low : 1 ≤ L) (high : 2 ≤ P)
+  (words : CollatzAnalysis.Suffixes L e W) (C : ℕ) :
+  have period := 2 ^ (L + P - 2);
+  ∃ bad,
+    W.card * bad.card ≤ 8 * 2 ^ P * period ∧
+      ∀ (m : ℕ),
+        C ≤ m →
+          m < C + period →
+            m ∉ bad →
+              ∃ X,
+                W.card ≤ 2 * 2 ^ P * X.card ∧
+                  ∀ x ∈ X,
+                    Collatz.WordGrowth.bits (m + L + 2) x ∧
+                      Collatz.WordGrowth.falls (m + (L + P)) x = e + 1 ∧
+                        ∃ w ∈ W, Collatz.Coordinated.matchesWord (Collatz.walk m x) (Collatz.SharedPrefix.lead P ++ w)
+'CollatzAnalysis.many_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.spaced_card (q u e : ℕ) : (CollatzAnalysis.spaced q u e).card = u.choose e
+'CollatzAnalysis.spaced_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.spaced_spec {q u e : ℕ} {w : List Bool} (mem : w ∈ CollatzAnalysis.spaced q u e) :
+  Collatz.Spacing.Blocks q w ∧ w.length = u + q * e ∧ Collatz.Coordinated.rises w + e = u + q * e
+'CollatzAnalysis.spaced_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.binomial_lower {a : ℕ} (pos : 0 < a) (n : ℕ) :
+  (a + 1) ^ ((a + 1) * n) ≤ ((a + 1) * n + 1) * (a ^ (a * n) * ((a + 1) * n).choose n)
+'CollatzAnalysis.binomial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.choices {a b s n : ℕ} (pos : 0 < a) (modest : (a + 1) * b ≤ 64) (test : CollatzAnalysis.Rate a b s)
+  (lo : 960 ≤ n) : 2 ^ (s * n + n / 16) ≤ ((a + 1) * (b * n)).choose (b * n)
+'CollatzAnalysis.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.suffix_count {a b s n u : ℕ} (pos : 0 < a) (one : 0 < b) (modest : (a + 1) * b ≤ 64)
+  (test : CollatzAnalysis.Rate a b s) (lo : 960 ≤ n) (le : (a + 1) * (b * n) ≤ u) :
+  2 ^ (s * n + n / 16) ≤ 64 * u.choose (b * n - 1)
+'CollatzAnalysis.suffix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.rate13 : CollatzAnalysis.Rate 12 1 5
+'CollatzAnalysis.rate13' depends on axioms: [propext]
+CollatzAnalysis.rate9 : CollatzAnalysis.Rate 8 4 18
+'CollatzAnalysis.rate9' depends on axioms: [propext]
+CollatzAnalysis.supply {u q s r L e d C : ℕ} (one : 0 < e) (low : 1 ≤ L) (size : u + q * (e - 1) = L) (span : L + s = r)
+  (room : q ≤ s + 1) (surplus : 2 ^ (s + d) ≤ 64 * u.choose (e - 1)) (nine : 9 ≤ d) (lo : L + 2 ≤ C) :
+  2 ^ d * (CollatzAnalysis.failures (CollatzAnalysis.Rich q s e d r) C (C + 2 ^ r)).card ≤ 2 ^ 11 * 2 ^ r
+'CollatzAnalysis.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.periods {q c a b s g : ℕ} (pos : 0 < a) (one : 0 < b) (extra : 0 < s) (modest : (a + 1) * b ≤ 64)
+  (test : CollatzAnalysis.Rate a b (s + g)) (length : (a + 1 + q) * b + s = c) (space : q ≤ 960) :
+  CollatzAnalysis.Periods q c b s g
+'CollatzAnalysis.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.same_time : CollatzAnalysis.Periods 4 20 1 3 2
+'CollatzAnalysis.same_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.four_rises : CollatzAnalysis.Periods 4 21 1 4 1
+'CollatzAnalysis.four_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.two_rises : CollatzAnalysis.Periods 2 20 1 5 0
+'CollatzAnalysis.two_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.arbitrary_falls : CollatzAnalysis.Periods 0 54 4 18 0
+'CollatzAnalysis.arbitrary_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.density_cutoff {c g slack X : ℕ} {p : ℕ → Prop} (law : CollatzAnalysis.OnPeriods c g p slack)
+  (room : g + 2 ≤ c) (lo : 2 ^ (c * 960) ≤ X) :
+  2 ^ CollatzAnalysis.saving g (CollatzAnalysis.level c X) * (CollatzAnalysis.failures p 0 X).card ≤
+    2 ^ (CollatzAnalysis.reserve g slack + c) * X
+'CollatzAnalysis.density_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.Periods.typical {q c b s g : ℕ} (law : CollatzAnalysis.Periods q c b s g) (room : g + 2 ≤ c) :
+  CollatzAnalysis.Typical (CollatzAnalysis.AtScale q c b s g)
+'CollatzAnalysis.Periods.typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.Periods.power {q c b s g : ℕ} (law : CollatzAnalysis.Periods q c b s g) (room : g + 2 ≤ c) :
+  CollatzAnalysis.PowerSaving c g (CollatzAnalysis.AtScale q c b s g)
+'CollatzAnalysis.Periods.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.kappa84 : 84 / 53 < CollatzAnalysis.kappa
+'CollatzAnalysis.kappa84' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.counted_lower {k x n s b : ℕ} (hx : 0 < x) (e : Collatz.WordGrowth.falls (k + s * n) x = b * n) :
+  (CollatzAnalysis.kappa - 1) * ↑k + CollatzAnalysis.lg x + (CollatzAnalysis.kappa * (↑s - ↑b) - ↑s) * ↑n ≤
+    CollatzAnalysis.lg (Collatz.walk (k + s * n) x)
+'CollatzAnalysis.counted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.exact_gain {k x n s b : ℕ} (band : Collatz.WordGrowth.bits k x)
+  (e : Collatz.WordGrowth.falls (k + s * n) x = b * n) :
+  ↑x ^ CollatzAnalysis.kappa * (3 ^ s / (3 ^ b * 2 ^ s)) ^ n < ↑(Collatz.walk (k + s * n) x)
+'CollatzAnalysis.exact_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.high_excursions {q c b s g d k : ℕ} (pos : 0 < c) (ok : CollatzAnalysis.Sufficient c b s d)
+  (bounds : 2 * b ≤ s ∧ b ≤ c) (h : CollatzAnalysis.AtScale q c b s g k) : CollatzAnalysis.Excursions q c b s g d k
+'CollatzAnalysis.high_excursions' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.abundance {q c b s g d : ℕ} (law : CollatzAnalysis.Periods q c b s g) (room : g + 2 ≤ c)
+  (bounds : 2 * b ≤ s ∧ b ≤ c) (ok : CollatzAnalysis.Sufficient c b s d) :
+  CollatzAnalysis.Typical (CollatzAnalysis.Excursions q c b s g d) ∧
+    CollatzAnalysis.PowerSaving c g (CollatzAnalysis.Excursions q c b s g d)
+'CollatzAnalysis.abundance' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.previous_time :
+  CollatzAnalysis.Typical (CollatzAnalysis.Excursions 4 20 1 3 2 120) ∧
+    CollatzAnalysis.PowerSaving 20 2 (CollatzAnalysis.Excursions 4 20 1 3 2 120)
+'CollatzAnalysis.previous_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.abundant_four :
+  CollatzAnalysis.Typical (CollatzAnalysis.Excursions 4 21 1 4 1 28) ∧
+    CollatzAnalysis.PowerSaving 21 1 (CollatzAnalysis.Excursions 4 21 1 4 1 28)
+'CollatzAnalysis.abundant_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.abundant_records :
+  CollatzAnalysis.Typical (CollatzAnalysis.Excursions 2 20 1 5 0 15) ∧
+    CollatzAnalysis.PowerSaving 20 0 (CollatzAnalysis.Excursions 2 20 1 5 0 15)
+'CollatzAnalysis.abundant_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.abundant_any :
+  CollatzAnalysis.Typical (CollatzAnalysis.Excursions 0 54 4 18 0 13) ∧
+    CollatzAnalysis.PowerSaving 54 0 (CollatzAnalysis.Excursions 0 54 4 18 0 13)
+'CollatzAnalysis.abundant_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.solve_residue {a n : ℕ} (cop : n.Coprime a) (pos : 0 < n) (b : ℕ) : ∃ i < n, a * i ≡ b [MOD n]
+'CollatzAnalysis.solve_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.adjusted_injective {L P G u C m n : ℕ} (h : 3 ≤ L + P) (inv : G * u ≡ 1 [MOD 2 ^ (L + P)]) (i : ℕ)
+  (a : C ≤ m) (b : m < C + 2 ^ (L + P - 2)) (c : C ≤ n) (d : n < C + 2 ^ (L + P - 2))
+  (eq : CollatzAnalysis.adjusted L P G u i m = CollatzAnalysis.adjusted L P G u i n) : m = n
+'CollatzAnalysis.adjusted_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.unshift {L P G u i m R v : ℕ} (inv : G * u ≡ 1 [MOD 2 ^ (L + P)]) (common : 2 ^ P ∣ R + 1)
+  (eq : v = CollatzAnalysis.adjusted L P G u i m * R % 2 ^ (L + P)) :
+  G * v + (3 * G + i) * 2 ^ L ≡ Collatz.SharedPrefix.slope (L + P) m * R [MOD 2 ^ (L + P)]
+'CollatzAnalysis.unshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.inner_index {G K x : ℕ} (pos : 0 < G) (h : CollatzAnalysis.Inner G K x) :
+  Collatz.WordGrowth.bits (K + 3) (x / G)
+'CollatzAnalysis.inner_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.inner_section {K x : ℕ} (h : CollatzAnalysis.Inner 27 K x) : Collatz.WordGrowth.bits (K + 8) x
+'CollatzAnalysis.inner_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.original_hit {L P G u i m R : ℕ} (inv : G * u ≡ 1 [MOD 2 ^ (L + P)]) (idx : i < G)
+  (room : 8 * G ≤ 2 ^ P) (common : 2 ^ P ∣ R + 1)
+  (hit : CollatzAnalysis.window (2 ^ (L + P)) (2 ^ L) R (CollatzAnalysis.adjusted L P G u i m)) :
+  have z := Collatz.SharedPrefix.slope (L + P) m * R % 2 ^ (L + P);
+  0 < z ∧ 5 * G * 2 ^ L < z ∧ z < 8 * G * 2 ^ L ∧ z ≡ i * 2 ^ L [MOD G]
+'CollatzAnalysis.original_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.original_start {G z i L m r : ℕ} (lt : r < G) (low : 5 * G * 2 ^ L < z) (high : z < 8 * G * 2 ^ L)
+  (con : z ≡ i * 2 ^ L [MOD G]) (res : 2 ^ (m + L) * i ≡ r + 1 [MOD G]) :
+  have x := 2 ^ m * z - 1;
+  CollatzAnalysis.Inner G (m + L) x ∧ x % G = r ∧ Collatz.WordGrowth.falls m x = 0
+'CollatzAnalysis.original_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.in_class {L P G u i m e r : ℕ} {W : Finset (List Bool)} (p : 0 < P) (h : 3 ≤ L + P)
+  (room : 8 * G ≤ 2 ^ P) (inv : G * u ≡ 1 [MOD 2 ^ (L + P)]) (words : CollatzAnalysis.Suffixes L e W) (idx : i < G)
+  (lt : r < G) (res : 2 ^ (m + L) * i ≡ r + 1 [MOD G])
+  (many :
+    W.card ≤
+      2 * 2 ^ P *
+        CollatzAnalysis.hits (CollatzAnalysis.window (2 ^ (L + P)) (2 ^ L)) (CollatzAnalysis.roots P W)
+          (CollatzAnalysis.adjusted L P G u i m)) :
+  CollatzAnalysis.InClass L P e m G r W
+'CollatzAnalysis.in_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.all_classes {L P e G : ℕ} {W : Finset (List Bool)} (low : 1 ≤ L) (high : 2 ≤ P) (room : 8 * G ≤ 2 ^ P)
+  (odd : Odd G) (words : CollatzAnalysis.Suffixes L e W) (C : ℕ) :
+  have F := 2 ^ (L + P - 2);
+  ∃ bad,
+    W.card * bad.card ≤ G * 8 * 2 ^ P * F ∧
+      ∀ (m : ℕ), C ≤ m → m < C + F → m ∉ bad → ∀ r < G, CollatzAnalysis.InClass L P e m G r W
+'CollatzAnalysis.all_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.count_closed {n u q : ℕ} (lo : 960 ≤ n) (room : 13 * n - 4 ≤ u) :
+  2 ^ (5 * n + n / 16) ≤ 2 ^ 10 * (CollatzAnalysis.closeWords q u (n - 2)).card
+'CollatzAnalysis.count_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.class_returns {m L P n q u : ℕ} (nlo : 2 ≤ n) (min : 2 ≤ q) (room : q + 1 ≤ P) (first : 3 * n + 1 ≤ m)
+  (second : 2 * n ≤ P + 1) (len : u + q * (n - 2) + 2 = L)
+  (ok : CollatzAnalysis.InClass L P (n - 2 + 1) m 27 20 (CollatzAnalysis.closeWords q u (n - 2))) :
+  ∃ X,
+    (CollatzAnalysis.closeWords q u (n - 2)).card ≤ 2 * 2 ^ P * X.card ∧
+      ∀ x ∈ X, CollatzAnalysis.Returning q (m + L + 8) (m + (L + P)) n x
+'CollatzAnalysis.class_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.return_periods {q c s g : ℕ} (min : 2 ≤ q) (max : q ≤ 960) (pos : 2 ≤ s) (sum : s + g = 5)
+  (period : 13 + q + s = c) : CollatzAnalysis.OnPeriods c g (CollatzAnalysis.ReturnScale q c s g) 26
+'CollatzAnalysis.return_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.index_gain {x t n : ℕ} (h : Collatz.CleanReturn.Chain x t n) (p : 0 < n) {A : ℝ} (nonneg : 0 ≤ A)
+  (gain : ↑x ^ CollatzAnalysis.kappa * A < ↑(Collatz.walk t x)) :
+  2 * ↑(x / 27) ^ CollatzAnalysis.kappa * A < ↑(Collatz.orbit Collatz.indexStep n (x / 27))
+'CollatzAnalysis.index_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.lift_returns {q c s g d k : ℕ} (pos : 0 < c) (ok : CollatzAnalysis.Sufficient c 1 s d)
+  (h : CollatzAnalysis.ReturnScale q c s g k) : CollatzAnalysis.LandingGains q c s g d k
+'CollatzAnalysis.lift_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.large_landings :
+  CollatzAnalysis.Typical (CollatzAnalysis.LandingGains 2 20 5 0 15) ∧
+    CollatzAnalysis.PowerSaving 20 0 (CollatzAnalysis.LandingGains 2 20 5 0 15)
+'CollatzAnalysis.large_landings' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.many_landings :
+  CollatzAnalysis.Typical (CollatzAnalysis.LandingGains 4 20 3 2 120) ∧
+    CollatzAnalysis.PowerSaving 20 2 (CollatzAnalysis.LandingGains 4 20 3 2 120)
+'CollatzAnalysis.many_landings' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.large_indices :
+  (CollatzAnalysis.Typical fun K => CollatzAnalysis.LandingGains 2 20 5 0 15 (K + 5)) ∧
+    CollatzAnalysis.PowerSaving 20 0 fun K => CollatzAnalysis.LandingGains 2 20 5 0 15 (K + 5)
+'CollatzAnalysis.large_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.index_records :
+  CollatzAnalysis.Typical fun K =>
+    have n := (K + 5).log2 / 20;
+    ∃ I,
+      2 ^ (n / 16 - 19) ≤ I.card ∧
+        Set.InjOn (Collatz.orbit Collatz.indexStep n) ↑I ∧
+          ∀ i ∈ I,
+            Collatz.WordGrowth.bits K i ∧
+              2 * ↑i ^ CollatzAnalysis.kappa * CollatzAnalysis.lg i ^ (1 / 15) <
+                  ↑(Collatz.orbit Collatz.indexStep n i) ∧
+                ∀ a < n,
+                  have j := Collatz.orbit Collatz.indexStep a i;
+                  j < Collatz.indexStep j ∧ ∀ (u : ℕ), Collatz.indexStep u = Collatz.indexStep j → j ≤ u
+'CollatzAnalysis.index_records' depends on axioms: [propext, Classical.choice, Quot.sound]

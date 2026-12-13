@@ -1,5 +1,36 @@
 # Consolidated branch map
 
+## 13 December 2026 · Word growth and the fixed-time maximum
+
+The lead verified #62's head `610f8a6` in merged main and branched
+from `7a2bbadf265bdd91b0879988cb4a6338f6c7b555` on
+`research/word-growth-2026-12-13` for
+[PR #63](https://github.com/vkuncak/collatz/pull/63). No other heads
+were imported. Published checkpoint `a812e3c8b171aa4f7d77dd4f23008bd5b9e05b47`
+proves the [exact fixed-time growth test](word-growth-2026-12-13/README.md)
+and two conditional exponent bounds. Subsequent checkpoints through
+`08e8ede` cover the maximum just after the bit length, the reader
+index and [arbitrary-depth greedy gaps](word-growth-2026-12-13/GREEDY.md).
+See [fixed visits](word-growth-2026-12-13/BOUNDED.md) for the
+separate Mathlib project and the arithmetic argument. Through
+`6c5bbb1306b96b75b62b7a39867bf494e9750d36` this includes
+[fixed-depth upper and lower powers](word-growth-2026-12-13/SHORTEST.md),
+[the inverse threshold](word-growth-2026-12-13/HEIGHTS.md) and
+[a uniform cost per fall](word-growth-2026-12-13/COST.md).
+
+Checkpoints through `a1a077a66f9b4def0ef4f033758f5380ec07bef2`
+classify [perfect jumps](word-growth-2026-12-13/PAIR.md), bound
+[sparse starts](word-growth-2026-12-13/SPARSE.md) and constrain
+[the cost of any word](word-growth-2026-12-13/WORD_COST.md).
+
+The [shared-prefix count](word-growth-2026-12-13/HASH.md) at
+`1c95012` leads to [large records at almost every bit length](word-growth-2026-12-13/DENSITY.md)
+at `9394e1a7957f26027824ed939986594410c5c14e`. At
+`ee820d6c4ccae0ef2bc49e8de67b5537ac977b85` this includes
+[large index iterates](word-growth-2026-12-13/INDEX.md) on the
+actual first-return clock. The [inverse comparison](word-growth-2026-12-13/SECOND.md)
+also applies to these witnesses.
+
 ## 13 December 2026 · Realizing the count and size together
 
 After verifying #61's head in the merged ancestry, the lead branched

@@ -1,0 +1,8 @@
+'Collatz.VisitPieces.landing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.VisitPieces.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.VisitPieces.Link.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.VisitPieces.Link.self_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.VisitPieces.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.VisitPieces.Chain.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.VisitPieces.visit_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.VisitPieces.score_needs_climbs' depends on axioms: [propext, Classical.choice, Quot.sound]

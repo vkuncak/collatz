@@ -1,0 +1,11 @@
+'Collatz.Spacing.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spacing.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spacing.no_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spacing.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spacing.ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spacing.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spacing.add_rises' does not depend on any axioms
+'Collatz.Spacing.add_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spacing.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spacing.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spacing.full' depends on axioms: [propext, Classical.choice, Quot.sound]

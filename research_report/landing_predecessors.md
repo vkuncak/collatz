@@ -130,3 +130,52 @@ The results give no bound on cycle lengths or the number of
 landings needed to exclude every least counterexample.
 For $M_3(y)$ the budget is on $M_2(p)$, so bounding $P_p$
 requires new information. [Continuation](../CONTINUATION.md).
+
+## Greedy inversion on growing returns
+
+Write $m=M_1$ here to avoid confusion with the fixed-time maximum
+$M(k,t)$. The [one-fall comparison and family](../research_directions/word-growth-2026-12-13/GREEDY.md)
+give the sharp two-step order
+$m(m(z))/M_2(z)\ll z^{1-1/\kappa}$ for $\kappa=\log_2 3$, attained
+up to constants on an infinite sequence. Every greedy jump in these
+examples grows and has one fall. At any fixed depth $h\ge2$ this
+extra condition remains compatible with unbounded $m^h(z)/M_h(z)$.
+[Lean](../lean/Collatz/GreedyGap.lean) proves the arbitrary-factor
+version via an actual competing path. The real-power estimate uses
+the written single-landing bound. The earlier many-intermediate
+separation has a separate multiplicity conclusion.
+
+At every fixed $h\ge2$ the limsup of
+$\log(m^h(z)/M_h(z))/\log z$ is exactly $1-1/\kappa$.
+The [bounded-visit estimate](../research_directions/word-growth-2026-12-13/BOUNDED.md#5-application-to-inverse-optimization)
+controls the optimal path up to the penultimate state, while each
+step of greedy inversion costs at most a constant factor. For
+$h>2$ the exponent statement allows a subpower loss.
+
+## A strict change of order from depth three
+
+Let $\beta=1-1/\kappa$. On infinitely many targets $z$ the ratio
+$m^h(z)/M_h(z)$ is at least a constant times $z^\beta$ for $h=2$
+and $z^\beta(\log z)^\beta$ for every fixed $h\ge3$. These lower
+bounds still hold when all greedy jumps have gap three. The order
+$O(z^\beta)$ therefore fails at every depth from three onwards.
+The [proof](../research_directions/word-growth-2026-12-13/SHORTEST.md) matches a single 17-step
+word to either two or three shortest jumps by the identity
+$2^{17}(L(a)+7)=81(a+11968)$. A long last climb before $a$
+resolves the ternary constraint and the binary digits of $a$ can
+be chosen at will. [Lean](../lean/Collatz/ShortestFork.lean)
+checks the simultaneous path and size requirements. The upper
+exponent remains the same and the upper order beyond depth two
+is open.
+
+[Greedy.lean](../lean-mathlib/CollatzAnalysis/Greedy.lean) now
+checks the ratio bounds in logarithmic form using actual minima
+over the section. The upper exponent uses `SubspaceAtTwo`.
+The two lower bounds and the change of logarithmic scale between
+start and target are unconditional.
+
+The [threshold theorem](../research_directions/word-growth-2026-12-13/HEIGHTS.md#a-threshold-in-the-inverse-problem)
+is unconditional and proved in Lean as `CollatzAnalysis.pure_power_iff`.
+The uniform $O(y^\beta)$ comparison holds exactly for depths
+at most two, with no assumption on the target beyond membership
+in $S$.

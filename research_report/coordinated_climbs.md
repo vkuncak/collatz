@@ -7,7 +7,103 @@ arbitrarily large positive integers $x$ admit a time $t$ with
 $T^t(x)>x^{1.585+\epsilon}$. The distinction between $\kappa$ and
 $1.585$ matters here. The question remains open in this investigation.
 
-## A lower bound at almost every starting size
+## The unrestricted maximum at a fixed time
+
+Define $M(k,t)$ to be the largest value at step $t$ among $k$-bit
+starts. [The exact threshold theorem](../research_directions/word-growth-2026-12-13/README.md)
+gives, for $n+2\le k$,
+
+$$
+ 2\cdot 8^n M(k,k+3n)\ge 3^k9^n
+ \quad\Longleftrightarrow\quad
+ \min_{2^{k-1}\le x<2^k} e(k+3n,x)\le n
+$$
+
+where $e$ is the even count. The reverse exclusion uses the sharp
+estimate $2^t(T^t(x)+1)\le3^{t-e}(x+2^e)$, keeping the additive
+ones. [Lean](../lean/Collatz/WordGrowth.lean) also proves that a
+successful band with $k\le4500n$ supplies a start exceeding exponent
+$47466/29947$. The question is whether such bands are unbounded.
+
+Put $B_k=\sup_t M(k,t)$. The maximal excursion constant of
+[Kontorovich and Lagarias](https://arxiv.org/abs/0910.1944) is
+$\limsup_k(\log_2 B_k)/k$ by the [band comparison](../research_directions/word-growth-2026-12-13/LITERATURE.md).
+Their Theorem 4.3 gives 2 in the random model. For the shortcut on
+integers this is their Conjecture 4.2. [FixedTime.lean](../lean/Collatz/FixedTime.lean)
+formalizes the interchange of the two maxima via integer thresholds.
+
+## A local comparison of competitors
+
+For $0<b\le k-2$ the minimum attained fall count, let $z$ be the
+largest start with that count. Then every winner has $b$ falls
+and lies in $[z+2-2^b,z]$. This follows by comparing the shifted
+lower bound at $z$ with the upper bound at each rival.
+[The proof and algorithm](../research_directions/word-growth-2026-12-13/FIRST.md)
+give $2M(k,k+1)+1=3^k$ and $4M(k,k+2)+1=3^{k+1}$ for odd $k$
+(the first formula holds for every $k\ge1$). For $k\ge3$ and $t>k$,
+a single fall suffices to identify the unique winner whenever the
+list of such candidates is nonempty. The list needs $k+1$ binary
+congruences. Lean proves the comparison and verifies this search.
+
+## A near-sharp maximum for a range of times
+
+Put $H=\lfloor\log_2 k\rfloor$ and let $s=s(H)\ge1$ satisfy
+$2^s=o(H)$. On a set of bit lengths of natural density one,
+
+$
+ M(k,k+v)=(1+o(1))3^{k+v-1}/2^v\qquad(1\le v\le s)
+$
+
+uniformly in $v$. A single start witnesses the lower bounds
+throughout that range. To see the finite mechanism put
+$L=g+s$, $B=2^L$. A hit has $x+1>2^k-2^{k-g}$ and one fall.
+At most $2(B-1)^j$ lengths in an interval of $2B^j$ consecutive
+lengths starting at $C\ge3+g+Lj$ can miss. This and the
+corresponding two-sided estimates are
+[formalized](../lean/Collatz/FallLengths.lean).
+
+The [written proof](../research_directions/word-growth-2026-12-13/NEAR.md)
+obtains the stated range using overlapping groups of exponent bits.
+For $g\ge2$, $s\ge1$ and $k$ uniform on $[2^H,2^{H+1})$, count hits
+whose fall follows $k-r$ rises with $g+3\le r\le H+2-s$.
+As $L\to\infty$ with $(H-L)2^{-L}\to\lambda$ finite, this restricted
+count tends to a Poisson law of mean $\lambda$. Close positions
+exclude one another by congruence and sufficiently separated positions
+use fresh digits. The restriction is essential to the proof.
+The growing extra time is still sublinear in $k$.
+
+## Large winners with prescribed time and multiplicity
+
+**Theorem.** Let $n=\lfloor(\log_2 k)/c\rfloor$ and
+$t=k+sn$. In the table $D=gn+\lfloor n/16\rfloor$. With
+$O(X^{1-\delta})$ exceptions among lengths $k<X$, we have
+$2M(k,t)>3^k k^{1/d}$ and at least $2^{D-9}$ distinct
+$k$-bit starts satisfying
+$
+ T^t(x)>x^\kappa\max\{(3^{s-b}/2^s)^n,(\log_2 x)^{1/d}\}.
+$
+Each has exactly $bn$ falls, each followed by at least $q$
+rises, including at the end. For $q\ge2$ all peaks and the
+endpoint are strict records.
+
+| $c$ | $s$ | $b$ | $q$ | $g$ | $1/d$ | $\delta$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 20 | 3 | 1 | 4 | 2 | $1/120$ | $33/320$ |
+| 21 | 4 | 1 | 4 | 1 | $1/28$ | $17/336$ |
+| 20 | 5 | 1 | 2 | 0 | $1/15$ | $1/320$ |
+| 54 | 18 | 4 | 0 | 0 | $1/13$ | $1/864$ |
+
+[The proof](../research_directions/word-growth-2026-12-13/DENSITY.md)
+joins the shared prefix count below with a binomial lower bound.
+[Spacing](../lean/Collatz/Spacing.lean) proves the composable record
+test. [Density](../lean-mathlib/CollatzAnalysis/Density.lean) handles
+arbitrary cutoffs. [Excursions](../lean-mathlib/CollatzAnalysis/Excursions.lean)
+proves the individual and maximum estimates. The argument is
+unconditional. Its first row improves both the multiplicity and
+the exception exponent of the earlier argument at the same time.
+The earlier construction additionally locates falls in specified blocks.
+
+## Earlier count with one fall per twenty-step block
 
 **Theorem.** For all but $O(X^{49/50})$ integers $1\le k\le X$,
 put $n=\lfloor(\log_2 k)/20\rfloor$. At least $2^{n-7}$ distinct
@@ -106,7 +202,8 @@ one divisibility test on the shifted input suffices and is necessary.
 `correction_append` proves the composition law. `divisibility_replay`
 uses this test to verify the same example without forward iteration.
 [Axiom checks](../lean/coordinated_verification.txt) use only
-standard axioms. Both averaging proofs above are written arguments.
+standard axioms. The two earlier Fourier arguments are written proofs.
+The new count of large winners above is checked through the power bounds.
 
 [Search and literature](../research_directions/coordinated-climbs-2026-12-13/README.md) give the exact
 counts, the relation to the classical parity correspondence and the
@@ -141,3 +238,215 @@ The Lean theorem `wide` gives the power comparison with exponent
 $149/94=1.585+1/9400$ for hits with $m\le100n$ in this variant.
 The phase argument and numerical certificates are outside Lean.
 The averaging result permits every short initial length to fail.
+
+## A uniform bound for finitely many visits
+
+For fixed $J$, all endpoints $y=T^t(x)$ with at most $J$ visits
+to $20\bmod 27$ in steps $1,\ldots,t$ satisfy
+$y\le x^{\kappa+o(1)}$, where $\kappa=\log_2 3$. Even if long
+ordinary pieces contain unboundedly many switches, only $4J+4$
+affine offsets are needed. The rational Subspace Theorem, applied
+once to the whole list with induction on exceptional relations,
+bounds the total length of the $26\to26$ stretches. If $y\ge x^\delta$
+for fixed $\delta>0$, then with $P$ steps outside those stretches,
+$$
+ \log_2(y+1)\le\kappa\log_2(x+1)-\kappa(\kappa-1)v_3(x+1)
+ -(1-\kappa/2)P+o(\log x).
+$$
+The [derivation and sharp families](../research_directions/word-growth-2026-12-13/BOUNDED.md)
+give equality of upper exponents for every fixed positive number
+of landings in either coordinate. Compare the
+[parity-complexity arguments](sections/paper173_descent.tex) and
+[the earlier dictionary bound](../research_directions/shifted-runs-2026-12-12/DICTIONARY.md).
+The dimension depends on the visit count. No estimate uniform in
+that count is claimed. The [Mathlib proof](../lean-mathlib/README.md)
+checks the elimination and finite divisibility bound with the special
+case of the external theorem as a parameter.
+
+The finite [visit inequalities](../research_directions/word-growth-2026-12-13/BOUNDED.md#a-sharper-test-before-using-number-theory)
+are independent of the Subspace Theorem and hold for any arrival
+count. In particular $2h+f(y)\le t+A+2J+f(x)$ for the tabulated grade
+$f$ and self-step count $A$. The [conditional finite estimate](../lean-mathlib/CollatzAnalysis/Columns.lean)
+now takes the actual Lean pieces as input and derives both the
+integer precision bound for $A$ and the product bound for the endpoint.
+
+[Visits.lean](../lean-mathlib/CollatzAnalysis/Visits.lean) proves
+`visits_refined`, `bounded_visits`, `fixed_landings` and `many_visits`
+using the single hypothesis `SubspaceAtTwo`. The refined estimates
+in fact need only $y\to\infty$. The [finite error terms](../research_directions/word-growth-2026-12-13/BOUNDED.md#formal-real-estimates)
+give a uniform linear bound on time above the endpoint cutoff.
+The external theorem remains explicit in the [checked types](../lean-mathlib/verification.txt).
+
+[Prescribing the second landing](../research_directions/word-growth-2026-12-13/SHORTEST.md)
+strengthens the two-climb lower estimate from a selected shortcut
+time to **each fixed landing depth at least two**, including the
+induced map. The extra factor is $(\log x)^{\kappa-1}$ up to
+constants. [PeakReturns.lean](../lean/Collatz/PeakReturns.lean)
+checks the exact return and size tests in each interval of
+$2^{r+D+2}$ peak parameters for second run length $r\ge3$ and any
+$D$ prescribed bits. This accounts for both size and later
+compatibility in a single construction.
+
+## A second sharp envelope
+
+For starts in $S$ outside $3\cdot2^{6n+4}-1$,
+$4L(x)+1\le(x+2)^\kappa$. Equality holds precisely for
+$x=2^{18n+14}-2$. [The proof](../research_directions/word-growth-2026-12-13/HEIGHTS.md) charges
+the first fall separately, giving $16(z+1)\le27(x+2)$ at first
+entry to residue 26. The odd cofactor of $z+1$ is at least 27,
+which cancels the remaining constant exactly.
+[Heights.lean](../lean-mathlib/CollatzAnalysis/Heights.lean)
+now checks the previous sharp envelope and this improvement with
+both equality classifications.
+
+[The uniform fall bound](../research_directions/word-growth-2026-12-13/COST.md) uses
+$\alpha=\log_3 2$ and $U=(16/9)(3/4)^E(x-2)$, with $E$ counting
+all even inputs of the jump. Either $(4L(x)+1)^\alpha-4=U$ or
+the same quantity is strictly below $2U/3$. Subtracting the
+fixed point 54 of the affine upper estimate for $W(x)(x+1)$
+gives exact multiplicative costs until the first visit to 26.
+[Lean](../lean-mathlib/CollatzAnalysis/Cost.lean) proves the
+dichotomy unconditionally as `landing_fall_bound`.
+
+[All equality cases](../research_directions/word-growth-2026-12-13/COST.md#all-equality-cases)
+are parametrized by the fall count $d+1$ and $n\ge0$. They have
+$a=2\cdot3^d(3n+2)$, $x=2+9\cdot4^d(2^a-1)/3^{d+1}$, return word
+$(01)^d1^a01$ and $4L+1=3^{a+2}$. Conversely, clearing the
+equality with its terminal power determines the length progression
+by lifting modulo powers of three. Among the remaining inputs
+$x=2^{18n+11}-3$ satisfies $(4L+1)^\alpha-4=2U/3-3/2$.
+Hence both constants are sharp. The [return calculations](../lean/Collatz/Extremal.lean)
+and [real equivalence and sharpness](../lean-mathlib/CollatzAnalysis/Family.lean)
+are fully formalized.
+
+## Compatibility across jumps
+
+For $y\in S$ with $4y+1=3^{a+2}$ and $a\ge2$, equality at $y$
+would imply $2^P-3^K=4^m-3^m$, where $m$ counts its falls,
+$K=a+m$ and $P\ge4\cdot3^{m-1}+2m$. This contradicts the
+[power separation argument](sections/arithmetic_approximation.tex).
+Thus at least one in each consecutive pair satisfies $R<2U/3$,
+where $R=(4L+1)^\alpha-4$. The product of the positive parts
+of $R/U$ over $n\ge2$ jumps is strictly below $(2/3)^{\lfloor n/2\rfloor}$.
+See the [proof and limitations](../research_directions/word-growth-2026-12-13/PAIR.md).
+[PowerGap.lean](../lean/Collatz/PowerGap.lean) checks the small powers
+and the reduction. [Rhin.lean](../lean-mathlib/CollatzAnalysis/Rhin.lean)
+checks the implications from the weakened universal estimate of Rhin,
+stated explicitly as `RhinTwo`, to `separation` and `fraction_bound`.
+
+## Positive expansions and bounded visits
+
+Fix $J,m$. For $x=\sum_{i=1}^m 2^{a_i}3^{b_i}c_i$ with all terms
+positive integers and exponents nonnegative, the uniform bound at
+all times with at most $J$ arrivals is
+$$
+ T^t x\le x^{1+o(1)}\left(\prod_i c_i\right)^{\kappa-1}.
+$$
+Thus $2^k+1$ has upper exponent one. So do all starts with a bounded
+number of nonzero binary or ternary digits. A positive-length block
+of zeros occupying a fixed fraction of the word also prevents exponent
+$\kappa-o(1)$ at bounded visits. In the landing coordinate $4y+1=3^h u$,
+the future bound becomes $y^{1+o(1)}u^{\kappa-1}$. See the
+[proof, quantifiers and finite estimates](../research_directions/word-growth-2026-12-13/SPARSE.md).
+
+The previous dominance requirement can be dropped for positive sums.
+Orient an exceptional relation $E$ with $e_0\le0$. Given the form $L$
+with $l_0>0$ and other coefficients nonnegative, choose $j$ minimizing
+$l_j/e_j$ among $e_j>0$. Then $e_jL-l_jE$ preserves these sign
+conditions and removes coordinate $j$. This allows a distinguished
+term as small as 1. [Positive.lean](../lean-mathlib/CollatzAnalysis/Positive.lean)
+checks the arithmetic implication of the stated height version of the
+Subspace Theorem. [Sparse.lean](../lean-mathlib/CollatzAnalysis/Sparse.lean)
+composes positive expansions with the corrections from the actual
+walk and proves the growth bounds, including the subsequent gain
+from a perfect landing.
+
+## Correction complexity with no bound on visits
+
+Let $\mu_d(N)$ minimize the sum of $\lceil\log_2 c_i\rceil$ over
+positive expansions of $N$ with at most $d+1$ terms. For fixed
+$d,e,r$ with $r>0$, every sufficiently long word realized at
+$x<2^k$ satisfies
+$$
+ rt\le r(\mu_d(x)+\mu_e(C(w)))+k+2t .
+$$
+Indeed apply the positive sum inequality to $3^h(x+1)+C(w)$,
+distinguishing $3^h$. This bounds the binary divisibility with
+**no restriction on arrivals**. At $t=k+3n$ and $k\le4500n$,
+$\mu_e(C(w))\ge(3-o(1))n$. If there are at most $n$ falls, any
+fixed number of disjoint intervals covering them must contain
+more than $1.26n$ rises for large $n$. See the
+[proof and double-base comparison](../research_directions/word-growth-2026-12-13/WORD_COST.md).
+[DigitCost](../lean/Collatz/DigitCost.lean) and [WordCost](../lean/Collatz/WordCost.lean)
+prove the minimum and its behavior on words. [Words](../lean-mathlib/CollatzAnalysis/Words.lean)
+checks the arithmetic theorem and the cover consequence with
+`SubspaceHeight` explicit.
+
+## Transferring counts to the actual lengths
+
+Take $N$ distinct $L$-bit suffixes with $e$ falls after $1^m01^{P-1}$,
+where $P\ge2$ and $L\ge1$. Put $B=2^P$, $D=2^L$, $Q=BD$. The shifted
+roots of $01^{P-1}w$ agree at $-1\bmod B$. Sample $(aR+b)\bmod Q$
+for uniform odd $a$ and uniform $b$. For the bin $[3D,4D)$ the
+single probability is $1/B$ and the pair probability at most $1/B^2$.
+Writing $b=Dj+c$, replace $a$ by $a+Dj$. The common residue removes
+$Dj$ for all roots and the remaining shift is smaller than $D$.
+
+Consequently in each period $Q/4$ of $3^{-m}\bmod Q$ a fraction
+at most $8B/N$ of the lengths can have fewer than $N/(2B)$ distinct
+$(m+L+2)$-bit starts for this family. This allows arbitrary suffix
+families. See the [finite proof and hashing references](../research_directions/word-growth-2026-12-13/HASH.md),
+[SharedPrefix](../lean/Collatz/SharedPrefix.lean) and
+[`many_starts`](../lean-mathlib/CollatzAnalysis/Trials.lean).
+Both parts are formalized unconditionally.
+
+## Density one on the landing clock
+
+The shared prefix argument extends to any odd modulus $G$ with
+$8G\le B$. Replace the multiplier by $G^{-1}(3^{-m}+(3G+j)D)$
+modulo $BD$. The common residue of the roots turns a hit $v$
+into $Gv+(3G+j)D$ for the original multiplier. Vary $j$ over
+$[0,G)$ to cover every initial class, paying a factor $G$ in
+the exceptional fraction. [Formal proof](../lean-mathlib/CollatzAnalysis/Residues.lean).
+
+For $G=27$ choose class 20 and end in $01$. With
+$n=\lfloor\log_2(K+5)/20\rfloor$, outside $O(X^{319/320})$
+index bit lengths $K<X$ at least $2^{\lfloor n/16\rfloor-19}$
+different indices $i$ satisfy
+$$
+  F^n(i)>2i^\kappa\max\{(81/32)^n,(\log_2 i)^{1/15}\}.
+$$
+The $n$ landings from $27i+20$ take exactly $K+5+5n$ shortcut
+steps. Every landing uses one fall and gives the least previous
+index. The endpoints are distinct. [The derivation](../research_directions/word-growth-2026-12-13/INDEX.md)
+includes a second family at $K+5+3n$ with more witnesses.
+[CleanWords](../lean/Collatz/CleanWords.lean) proves the first-hit
+and inverse statements. [IndexGains](../lean-mathlib/CollatzAnalysis/IndexGains.lean)
+proves both growth statements and the density bounds.
+
+## Simultaneous minima and exact prices of extra time
+
+In all four density-one constructions, for every prefix the
+initial source is uniquely least and the path uniquely fastest
+among arrivals of equal balance. With $t=A+\ell$, assume $A>0$
+initial rises and a tail with $d$ falls that is minimal among
+length-$\ell$ words of identical shifted correction. For $x>26$
+and $A\ge3d$ these two minima hold with unrestricted rival time.
+For $A\ge3d+b$ and $3^b\mid x+1$ the least source with $2e$
+extra steps is $4^e(x+1)/3^e-2^e$, $0\le e\le b$.
+
+In the two families for $F$, the only other sources within
+shifted ratio $4/3$ **or** two extra steps are $(4x-2)/3$
+and $(4x+1)/3$. Both take two extra steps, and the second
+appears only from step $A+2$ onwards. Neither belongs to
+$20\bmod27$. This compares all equal-balance histories, without
+a first-hit condition. It does not order histories of equal
+landing depth with different balances.
+
+[Proof and literature](../research_directions/word-growth-2026-12-13/SECOND.md) ·
+[Time comparison](../lean/Collatz/FixedBalance.lean) ·
+[All durations](../lean/Collatz/BalanceGap.lean) ·
+[Three sources](../lean/Collatz/TwoRivals.lean).
+Both density transfers are unconditional in the Mathlib project
+([arbitrary starts](../lean-mathlib/CollatzAnalysis/Excursions.lean),
+[section starts](../lean-mathlib/CollatzAnalysis/Returning.lean)).

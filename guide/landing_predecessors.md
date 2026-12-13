@@ -113,3 +113,76 @@ is to control the same source through more returns. The lower
 bound on a one-return cost does not transfer to the two-return
 cost. The [Lean inventory](../lean/README.md#two-first-returns)
 separates formal statements from finite certificates.
+
+## A growing greedy path can be arbitrarily expensive
+
+An immediate predecessor can be easy to recognize. If a return
+to 20 modulo 27 has just one fall, every rival starts higher.
+In fact, in the shifted coordinate the rival must start higher by
+a factor greater than $49/48$. Can we just apply this rule twice?
+
+Read these two paths of section values from left to right.
+
+$$
+\begin{aligned}
+11475803&\to19365419\to32679146,\\
+8491007&\to275419298\to32679146.
+\end{aligned}
+$$
+
+The first line has two growing returns with parity word `1101`.
+Working backwards from the target, it gives the smallest predecessor
+at each step. Yet the second line starts lower, by allowing a much
+larger intermediate value. The [general family](../research_directions/word-growth-2026-12-13/GREEDY.md)
+makes the ratio as large as we wish even when all greedy arrows
+grow, at any fixed depth of at least two. Lean checks the
+[one-return comparison](../lean/Collatz/CleanReturn.lean) and the
+[arbitrary-depth construction](../lean/Collatz/GreedyGap.lean).
+This minimum for a given endpoint differs from the
+[maximum at a given time](coordinated_climbs.md).
+
+The [fixed-visit theorem](coordinated_climbs.md#how-many-climbs-must-cooperate)
+even tells us the exponent of the worst possible error. At each
+fixed depth at least two, the ratio can reach $y^{1-1/\log_2 3}$
+up to a constant for infinitely many targets $y$, and no sequence
+can improve the exponent. Minimizing the last jump alone already
+gives an upper bound on the penultimate state of the greedy path.
+Apply the growth theorem to the competing path up to that time.
+
+## Does greed work when every jump is as short as possible?
+
+A shortest jump has the word `101` and takes $x+7$ to $9(x+7)/8$
+in shifted coordinates. Consider 19676. Three such jumps reach it
+from 13817. A 17-step return from 31838528 reaches it in one jump.
+The second path has used two fewer jumps. We can spend those two
+jumps on a pair of long climbs before this return.
+
+To fit the pieces together move the common target along
+$19683v-7$. The 17-step path must then start at
+$2^{17}3^5v-11968$. A long second climb supplies the required
+factors of three. We can arrange the low bits independently.
+This produces infinitely many examples where all the greedy jumps
+are shortest, and the true minimum is much smaller.
+
+There is a [change in the worst error](../research_directions/word-growth-2026-12-13/SHORTEST.md).
+Write $\beta=1-1/\log_2 3$. For two jumps the error ratio is at
+most a constant times $y^\beta$. From three onwards, for every
+fixed depth $j$, it can reach at least $c_j y^\beta(\log y)^\beta$
+at arbitrarily large targets $y$. Its upper exponent stays $\beta$.
+
+To see the precise difference between the two optimizations open
+[the Mathlib definitions](../lean-mathlib/CollatzAnalysis/Greedy.lean).
+`best j` minimizes over the starts of whole paths. `greedy j`
+iterates `best 1`. The lower bounds use the former only through
+the fact that one explicitly constructed rival is eligible.
+
+## A constant works at exactly the first two positive depths
+
+Write $m_j(y)$ for the smallest start after optimizing the whole
+path, and $m=m_1$. Then
+$$
+ \exists C_j>0:\ \forall y\in S,\quad m^j(y)\le C_jm_j(y)y^\beta
+$$
+holds if and only if $j\le2$. The [complete Lean theorem](../lean-mathlib/CollatzAnalysis/Heights.lean)
+combines the one-return upper bound with the extra logarithm.
+It uses no external theorem about linear forms.

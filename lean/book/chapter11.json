@@ -66,6 +66,82 @@
     {
       "path": "Collatz/UnequalClocks.lean",
       "title": "Two affine histories of unequal lengths with the same endpoint"
+    },
+    {
+      "path": "Collatz/CleanReturn.lean",
+      "title": "One fall identifies the least landing source"
+    },
+    {
+      "path": "Collatz/GreedyGap.lean",
+      "title": "Where repeated minimization fails"
+    },
+    {
+      "path": "Collatz/VisitPieces.lean",
+      "title": "Counting visits and grouping the walk"
+    },
+    {
+      "path": "Collatz/PeakReturns.lean",
+      "title": "Prescribing the second landing"
+    },
+    {
+      "path": "Collatz/ShortestFork.lean",
+      "title": "When every greedy return is shortest"
+    },
+    {
+      "path": "Collatz/FirstHeights.lean",
+      "title": "The two largest families of single landings"
+    },
+    {
+      "path": "Collatz/LandingCost.lean",
+      "title": "The exact cost of a fall before landing"
+    },
+    {
+      "path": "Collatz/Extremal.lean",
+      "title": "Every optimal landing, in two parameters"
+    },
+    {
+      "path": "Collatz/PowerGap.lean",
+      "title": "The distance between two powers"
+    },
+    {
+      "path": "Collatz/Sums.lean",
+      "title": "Writing a start as a sum of powers"
+    },
+    {
+      "path": "Collatz/DigitCost.lean",
+      "title": "Computing the least cost of a representation"
+    },
+    {
+      "path": "Collatz/WordCost.lean",
+      "title": "The correction as a number in its own right"
+    },
+    {
+      "path": "Collatz/SharedPrefix.lean",
+      "title": "A common prefix for many coordinated climbs"
+    },
+    {
+      "path": "Collatz/Spacing.lean",
+      "title": "Which falls preserve every peak?"
+    },
+    {
+      "path": "Collatz/CleanWords.lean",
+      "title": "Reading the same word as a chain of first returns"
+    },
+    {
+      "path": "Collatz/Rewind.lean",
+      "title": "A comparison with a rival of any shape"
+    },
+    {
+      "path": "Collatz/FixedBalance.lean",
+      "title": "The exact minimum for each extra pair of steps"
+    },
+    {
+      "path": "Collatz/BalanceGap.lean",
+      "title": "The second-smallest source over all durations"
+    },
+    {
+      "path": "Collatz/TwoRivals.lean",
+      "title": "Exactly two rivals at two extra steps"
     }
   ],
   "expected_exercises": [

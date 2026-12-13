@@ -1,0 +1,6 @@
+'Collatz.PeakTail.half_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.PeakTail.second_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.PeakTail.select_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.PeakTail.second_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.PeakTail.shortest_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.PeakTail.fixed_gain' depends on axioms: [propext, Classical.choice, Quot.sound]

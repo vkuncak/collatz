@@ -16,6 +16,8 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = set()
         self.files = []
+        self.article = None
+        self.result_lemmas = {}
         self.in_disclosure = False
         self.reading_data = False
         self.feed(path.read_text(encoding="utf-8"))
@@ -27,6 +29,9 @@ class Page(HTMLParser):
             if self.in_disclosure:
                 raise ValueError(f"{self.name}: nested disclosure {attr}")
             self.in_disclosure = True
+        if tag == "article" and self.name == "results.html":
+            self.article = attr["id"]
+            self.result_lemmas[self.article] = set()
         if "id" in attr:
             anchor = attr["id"]
             if anchor in self.ids:
@@ -35,7 +40,12 @@ class Page(HTMLParser):
         if tag == "a" and "href" in attr:
             link = urlsplit(attr["href"])
             if not link.scheme:
-                self.links.add((link.path or self.name, unquote(link.fragment)))
+                anchor = unquote(link.fragment)
+                self.links.add((link.path or self.name, anchor))
+                if self.article and anchor.startswith("decl-"):
+                    # The renderer shortens only the root Collatz namespace.
+                    lemma = anchor.removeprefix("decl-").removeprefix("Collatz.")
+                    self.result_lemmas[self.article].add(lemma)
         if ((tag in {"script", "img", "iframe"} and "src" in attr)
                 or (tag == "link" and "href" in attr)):
             raise ValueError(f"{self.name}: unexpected dependency {attr}")
@@ -43,6 +53,8 @@ class Page(HTMLParser):
             self.reading_data = attr.get("id") == "reader-data"
 
     def handle_endtag(self, tag):
+        if tag == "article":
+            self.article = None
         if tag == "details":
             self.in_disclosure = False
         if tag == "script":
@@ -63,12 +75,26 @@ def main():
         for dest, anchor in page.links:
             if dest not in pages or (anchor and anchor not in pages[dest].ids):
                 raise ValueError(f"{page.name}: broken link {dest}#{anchor}")
+    results = json.loads((ROOT / "book/results.json").read_text(encoding="utf-8"))
+    anchors = {"r-" + row["id"] for row in results}
+    actual = {x for x in pages["results.html"].ids if x.startswith("r-")}
+    if len(anchors) != len(results) or anchors != actual:
+        raise ValueError(f"Results index mismatch. Missing {anchors-actual}, extra {actual-anchors}")
+    for row in results:
+        for name in row.get("analysis", []):
+            if f"math-{row['id']}-{name}" not in pages["results.html"].ids:
+                raise ValueError(f"Missing Mathlib disclosure for {name}")
+        expected = set(row.get("lean", [])) | set(row.get("subsumes", []))
+        expected.update(row.get("definitions", []))
+        actual = pages["results.html"].result_lemmas["r-" + row["id"]]
+        if expected != actual:
+            raise ValueError(f"{row['id']}: missing links {expected-actual}, extra {actual-expected}")
     expected = Counter(p.relative_to(ROOT).as_posix() for p in (ROOT / "Collatz").rglob("*.lean"))
     seen = Counter(name for page in pages.values() for name in page.files)
     if expected != seen:
         raise ValueError(f"Missing {expected-seen}, extra {seen-expected}")
     print(f"Checked {len(pages)} pages, {sum(len(p.links) for p in pages.values())} "
-          f"local link targets and {len(seen)} byte-exact Lean sources.")
+          f"local link targets, {len(anchors)} results and {len(seen)} byte-exact Lean sources.")
 
 
 if __name__ == "__main__":

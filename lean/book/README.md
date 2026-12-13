@@ -11,23 +11,25 @@ only the HTML files and stays out of version control.
 
 Start with a positive integer and follow the arrows. All arithmetic
 notation, the two clocks and the meaning of convergence are introduced
-in Chapter 1. The first four chapters form a short course. The remaining
+in Chapter 1. The [fixed-time maximum](../Collatz/FixedTime.lean) appears
+there too, with a [comparison to maximum excursion](../../research_directions/word-growth-2026-12-13/LITERATURE.md).
+The first four chapters form a short course. The remaining
 chapters are a guided tour of the research, with links to the actual
 definitions and theorems. The conjecture is open.
 
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
-| [1](Chapter01.html) | Does taking a shortcut change whether we reach 1? | [Basic](../Collatz/Basic.lean), [Trace](../Collatz/Trace.lean) |
+| [1](Chapter01.html) | Does taking a shortcut change whether we reach 1? | [Basic](../Collatz/Basic.lean), [Trace](../Collatz/Trace.lean), [FixedTime](../Collatz/FixedTime.lean) |
 | [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean) |
-| [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean), [Coordinated](../Collatz/Coordinated.lean), [Realize](../Collatz/Realize.lean) |
-| [4](Chapter04.html) | What does a finite search certify? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean) |
-| [5](Chapter05.html) | How sparse can a sufficient set be? | [Sparse](../Collatz/Sparse.lean) |
+| [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean), [Coordinated](../Collatz/Coordinated.lean), [Realize](../Collatz/Realize.lean), [WordGrowth](../Collatz/WordGrowth.lean), [OneFall](../Collatz/OneFall.lean) |
+| [4](Chapter04.html) | What does a finite search certify? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean), [BinaryRoot](../Collatz/BinaryRoot.lean) |
+| [5](Chapter05.html) | How sparse can a sufficient set be? | [Sparse](../Collatz/Sparse.lean), [DigitCover](../Collatz/DigitCover.lean), [FallLengths](../Collatz/FallLengths.lean) |
 | [6](Chapter06.html) | Which inputs can share a first landing? | [MinimumRules](../Collatz/MinimumRules.lean) |
 | [7](Chapter07.html) | Which changes preserve the convergence question? | [Accelerate](../Collatz/Accelerate.lean), [Modification](../Collatz/Modification.lean) |
 | [8](Chapter08.html) | Can the same source keep winning at every record depth? | [Record](../Collatz/Record.lean), [Competition](../Collatz/Competition.lean) |
 | [9](Chapter09.html) | When can a shorter history replace a longer one? | [Optimum](../Collatz/Optimum.lean) |
 | [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
-| [11](Chapter11.html) | What controls the number of marked visits? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean) |
+| [11](Chapter11.html) | What controls the number of marked visits? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 
 Try the exercise in each chapter before expanding **Solution**. Click
 a Lean name once to see its documentation, statement and proof together.
@@ -37,6 +39,28 @@ proofs and source files. **Complete Lean
 source** contains the original module, including imports and comments.
 Press `/` inside a chapter to search both layers, or use the
 [lemma index](lemma-index.html) to look up a theorem across the book.
+
+## Results by question
+
+The [index of non-subsumed results](results.html) is a reading guide.
+Search by topic or Lean name and filter by chapter or proof type.
+A written proof has a repository path. A mixed entry lists the formal
+lemmas used in the written argument. Read the hypotheses of conditional
+results before using them.
+
+When adding a result, update [results.json](results.json). Use a stable
+anchor, chapter number, title and a short statement with its hypotheses.
+Give Lean theorem names without the initial `Collatz.` and/or the path
+of a written proof from the repository root. Use `definitions` for
+one-click links to the underlying definitions and hypotheses, with
+the same namespace convention. Use `analysis` for theorems or
+definitions in the optional Mathlib project, in the form `File.name`.
+Those declarations are embedded for offline reading.
+If the new result implies
+an older one in the same scope, replace the older entry and list its
+name in `subsumes`. Keep incomparable hypotheses or conclusions separate.
+The renderer checks names, paths, chapter coverage and links. Deciding
+whether the mathematical implication holds is an editorial task.
 
 ## Rebuild and check
 

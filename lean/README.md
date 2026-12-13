@@ -4,17 +4,121 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+The optional [second Lake project](../lean-mathlib/README.md) imports
+Mathlib for the analysis of growth. The ordinary build in this directory
+stays independent of Mathlib.
+
 ## Read the Lean book
 
 [Collatz in Lean](book/README.md) starts from the two maps, derives the
 modular return test and sharp growth bound, and develops certified search
 before the research chapters. Open `book/index.html` locally and click any
 Lean name for its statement and proof. The prose lives in the Lean files.
+[Results by question](book/results.html) groups non-subsumed conclusions
+separately from the complete [lemma index](book/lemma-index.html).
 
 The new [trace](Collatz/Trace.lean), [growth](Collatz/GrowthLab.lean)
 and [search](Collatz/SearchLab.lean) lessons share the namespace
 `Collatz.Lesson`. See the [19 axiom checks](lessons_verification.txt)
 and [rebuild instructions](book/README.md#rebuild-and-check).
+
+[VisitPieces](Collatz/VisitPieces.lean) in Chapter 11 relates the
+number of visits to $20\bmod 27$ to the duration of the stretches
+$26\to26$ needed for a large endpoint. Its decomposition and
+[eight checks](visit_pieces_verification.txt) are elementary.
+The analysis of the resulting integer linear forms continues
+in [the separate project](../lean-mathlib/README.md).
+
+[PeakReturns](Collatz/PeakReturns.lean) prescribes a long second
+climb and any binary class at the second landing. [ShortestFork](Collatz/ShortestFork.lean)
+uses this choice to compare two inverse paths even when **all**
+greedy jumps have gap three. See the [six](peak_returns_verification.txt)
+and [seven](shortest_fork_verification.txt) axiom checks and
+[the order comparison](../research_directions/word-growth-2026-12-13/SHORTEST.md).
+
+[FirstHeights](Collatz/FirstHeights.lean) supplies the integer cases
+for [two sharp real-power bounds](../lean-mathlib/CollatzAnalysis/Heights.lean),
+including the second equality family $2^{18n+14}-2$. See the
+[case checks](first_heights_verification.txt) and [proof](../research_directions/word-growth-2026-12-13/HEIGHTS.md).
+
+[LandingCost](Collatz/LandingCost.lean) keeps the whole fall count.
+The [seven checks](landing_cost_verification.txt) cover the steps and
+final run. [The real inequality and gap](../lean-mathlib/CollatzAnalysis/Cost.lean)
+are unconditional.
+
+[Extremal](Collatz/Extremal.lean) checks all equality parameters,
+the exact jumps and an infinite family approaching the two-thirds
+boundary. See the [twelve checks](extremal_verification.txt) and
+[real equivalences](../lean-mathlib/CollatzAnalysis/Family.lean).
+
+[PowerGap](Collatz/PowerGap.lean) proves that perfect jumps cannot
+repeat, assuming a distance estimate between powers of two and three.
+See the [seven checks](power_gap_verification.txt). The [separate derivation](../lean-mathlib/CollatzAnalysis/Rhin.lean)
+uses a published lower bound on two logarithms as an explicit input.
+
+[Sums](Collatz/Sums.lean) provides positive representations shared
+between the two projects. The [nine checks](sums_verification.txt)
+cover their arithmetic. See [the exponent-one bound](../research_directions/word-growth-2026-12-13/SPARSE.md)
+for its use in the companion project.
+
+[DigitCost](Collatz/DigitCost.lean) certifies a recursive minimum
+at fixed term count. [WordCost](Collatz/WordCost.lean) applies it
+to corrections on parity words. See the [fourteen](digit_cost_verification.txt)
+and [nine](word_cost_verification.txt) checks and the [unrestricted-time
+constraint](../research_directions/word-growth-2026-12-13/WORD_COST.md).
+
+[SharedPrefix](Collatz/SharedPrefix.lean) shows how to fit many
+parity words into prescribed bit lengths. See the [twelve checks](shared_prefix_verification.txt)
+and the [finite counting theorem](../lean-mathlib/CollatzAnalysis/Trials.lean).
+
+[Spacing](Collatz/Spacing.lean) proves that two rises after each
+fall make every peak a record, even relative to starts inside the
+blocks. See the [eleven checks](spacing_verification.txt) and the
+[stronger density theorem](../research_directions/word-growth-2026-12-13/DENSITY.md).
+
+[CleanWords](Collatz/CleanWords.lean) turns the spaced falls into
+chains of first returns. See the [fourteen checks](clean_words_verification.txt)
+and [the index growth theorem](../research_directions/word-growth-2026-12-13/INDEX.md).
+
+[Rewind](Collatz/Rewind.lean) and [FixedBalance](Collatz/FixedBalance.lean)
+compare arrivals at the same balance. [BalanceGap](Collatz/BalanceGap.lean)
+handles unrestricted durations and [TwoRivals](Collatz/TwoRivals.lean)
+gives [the complete list near the minimum](../research_directions/word-growth-2026-12-13/SECOND.md).
+See the [signed comparison](rewind_verification.txt), [price](fixed_balance_verification.txt),
+[all times](balance_gap_verification.txt) and [first three](two_rivals_verification.txt)
+axiom checks.
+
+## Growth at fixed time
+
+[FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1
+and relates it to maximum excursion via integer thresholds.
+[WordGrowth](Collatz/WordGrowth.lean) in Chapter 3 proves
+the maximum through time $k$. For $n+2\le k$ it establishes the
+equivalence at $t=k+3n$ between the endpoint threshold and at most
+$n$ even inputs. The additive score keeps the exact state at each cut.
+See [the formulas and scope](../research_directions/word-growth-2026-12-13/README.md)
+and [axiom checks](word_growth_verification.txt).
+
+[OneFall](Collatz/OneFall.lean) bounds the interval of possible winners
+from the least even count and proves the next exact maximum.
+[BinaryRoot](Collatz/BinaryRoot.lean) certifies the complete one-fall
+search and the winning value at eight bits and ten steps. See the
+[proof](../research_directions/word-growth-2026-12-13/FIRST.md) and
+[checks](one_fall_verification.txt). Rebuild with `lake build Collatz.BinaryRoot`
+and `lake env lean CheckBinaryRoot.lean`.
+
+[DigitCover](Collatz/DigitCover.lean) and [FallLengths](Collatz/FallLengths.lean)
+bound exceptions to a simultaneous estimate after the first compulsory
+fall. [The asymptotic and Poisson arguments](../research_directions/word-growth-2026-12-13/NEAR.md)
+are written proofs. [Checks](fall_lengths_verification.txt) cover
+`lake build Collatz.FallLengths` and `lake env lean CheckFallLengths.lean`.
+
+[CleanReturn](Collatz/CleanReturn.lean) compares paths with a common
+section endpoint. [GreedyGap](Collatz/GreedyGap.lean) proves arbitrarily
+bad greedy inversion at every fixed depth of at least two, even when
+all greedy arrows grow with a single fall. See the
+[formulas](../research_directions/word-growth-2026-12-13/GREEDY.md) and
+[axiom checks](greedy_gap_verification.txt).
 
 ## Coordinated climbs
 

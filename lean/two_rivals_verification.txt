@@ -1,0 +1,8 @@
+'Collatz.Padded.exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.third_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.section_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.Setup.first_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.lead_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.lead_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.lead_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.forty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]

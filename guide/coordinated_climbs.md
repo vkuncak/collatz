@@ -6,6 +6,18 @@ Use the shortcut $T$. Halve an even input. For an odd input, multiply
 by three, add one and halve, all in a single step. A climb is a run of
 odd inputs. The next even input makes the value fall by half.
 
+## A maximum with a clock
+
+Write $M(k,t)$ for the largest value after **exactly** $t$ steps
+from any starting number with $k$ binary digits. The winner can
+change. Among five-bit numbers, 31 reaches 242 at step 5. At step
+8 it is 27 that reaches 242, while 31 has fallen to 91. See
+[Chapter 1](../lean/Collatz/FixedTime.lean) for the definition
+and Lean checks. If we also maximize over time we recover the
+largest [maximum excursion](../research_directions/word-growth-2026-12-13/LITERATURE.md)
+in the band. The exponent 2 predicted for maximum excursion remains
+conjectural for the integer map.
+
 ## One climb sets the scale
 
 When $x$ is odd, $T(x)+1=3(x+1)/2$. This explains the start $2^r-1$.
@@ -19,6 +31,74 @@ A fall looks expensive. Why put one in deliberately? It gives us
 choices about the trajectory. Some of the resulting trajectories
 begin with much smaller numbers than the length of their parity
 description might suggest.
+
+## A new gain for almost every length
+
+Here is a target to keep in mind while reading the examples.
+Write $n=\lfloor(\log_2 k)/20\rfloor$. At almost every bit length
+$k$ there are many starts with exactly $n$ falls by step $k+5n$ and
+$
+ T^{k+5n}(x)>x^\kappa(\log_2 x)^{1/15},
+ \qquad 2M(k,k+5n)>3^k k^{1/15}.
+$
+
+Each time we fall, we climb at least twice before falling again or
+finishing. Two rises more than recover a halving since $9/8>1$.
+So every peak and the endpoint beat every earlier value. If we
+give up this spacing rule, we can increase $1/15$ to $1/13$ at
+time $k+18\lfloor(\log_2 k)/54\rfloor$.
+
+[The proof](../research_directions/word-growth-2026-12-13/DENSITY.md)
+and the [Mathlib checks](../lean-mathlib/CollatzAnalysis/Excursions.lean)
+are unconditional. The word “almost” refers to the lengths $k$.
+Within one successful length the guaranteed starts can form a tiny
+fraction of the $2^{k-1}$ possibilities. Also, a power of $\log x$
+still falls short of any fixed positive power of $x$.
+
+## Looking for the next winner
+
+At step $k+1$ the best possible value is exactly $(3^k-1)/2$.
+Every start must have fallen by then. Can a different start arrange
+its one fall earlier and take the lead later? At eight bits, compare
+ten steps. The top start 255 is down to 1640. But 239 starts with
+four rises, falls once and then rises five more times to 4616.
+
+There is a [short search](../lean/Collatz/BinaryRoot.lean) for all
+the starts with a single fall. Try each position $a$ of the fall,
+counting from zero. Write $x+1=2^a d$. Solve $3^a d+1=0$ modulo
+$2^{t-a}$ one bit at a time. Keep $x$ if it fits the band. Here
+there are just two candidates, 239 and 159. For $k\ge3$, $t>k$
+and a nonempty list, [the largest candidate wins](../research_directions/word-growth-2026-12-13/FIRST.md).
+Lean proves both the rule and this numerical example.
+
+## How much does the compulsory fall cost?
+
+Without a fall, continuing $s$ steps after the first $k$ would
+suggest about $3^k(3/2)^s$. One fall replaces a factor $3/2$ by
+$1/2$, costing a factor of three. How closely can actual integers
+approach the resulting bound?
+
+For each fixed $s\ge1$, at almost every bit length $k$ we have
+
+$
+ M(k,k+s)\sim\frac{3^k(3/2)^s}{3}.
+$
+
+Almost every **length** can have a very special winner. The proof
+picks a fall position and solves for the low digits of the odd
+part of $x+1$. We can require its high digits to be all ones.
+Now reveal a few more binary digits of $k$. One choice guarantees
+the extra rises. If this fails, move the prescribed fall earlier
+and try the next group of digits. The fraction of lengths where
+every attempt fails tends to zero.
+
+[Chapter 5](../lean/Collatz/FallLengths.lean) proves a finite count
+in Lean. The [limit argument](../research_directions/word-growth-2026-12-13/NEAR.md)
+also works for a slowly growing number of extra steps. With
+overlapping groups the tested positions have a Poisson limit
+in a specific range. Putting a single fall in the right place
+can give nearly the best possible short continuation. Much longer
+continuations may need several coordinated falls.
 
 ## A twenty-step example
 
@@ -62,6 +142,24 @@ fixes the starting value modulo $2^{20n}$. Finding a small representative
 is the hard part. In a test of all $16^{10}$ patterns, exactly 526 fit
 the desired bit length. The [Lean example](../lean/Collatz/Coordinated.lean)
 goes further, from a 238-bit start to a 380-bit endpoint in 14 blocks.
+
+## A test without blocks
+
+Let $k$ be the number of bits of the start. After $k$ steps put
+three marks on a sheet for each fall so far. Continue on the same
+trajectory. Each rise erases one mark and each fall adds two. Allow
+a negative number of marks so that an early surplus is remembered.
+
+For example, 31 has five bits. Its first five steps take it to 242,
+with no marks. The next nine steps lead through
+$121,182,91,137,206,103,155,233,350$. Six rises cancel the cost of
+three falls. At time 14 the balance is exactly zero.
+
+For $n+2\le k$, having no marks left or a surplus at time $k+3n$ is
+**equivalent** to reaching at least $\frac12 3^k(9/8)^n$ at that time.
+The [explanation](../research_directions/word-growth-2026-12-13/README.md)
+uses a sharp upper estimate as well as a lower one. It works for
+any ordering of rises and falls, including ones the block search skips.
 
 ## Buying more choices with an initial climb
 
@@ -142,3 +240,266 @@ The test plus direct gap checks establish coverage at $m=0$ for
 $n=1,\ldots,6$. If this continues for unbounded $n$, the wider blocks
 still give $149/94=1.585+1/9400$. The computation only proves those
 six sizes.
+
+## How many climbs must cooperate?
+
+A way to count is to mark each arrival at $20\bmod 27$, even if it
+repeats an earlier value. Stop anywhere. With any fixed budget of
+marks, the largest possible growth exponent is still $\log_2 3$.
+The single run starting at $2^k-1$ shows why this is sharp even
+with zero marks when $6\mid k$ and we stop at the end of the run.
+Its first two outputs have residues 14 and 8 modulo 27. From
+step three through step $k$ all outputs have residue 26.
+
+Why can we avoid raising the exponent to a power at every return?
+The only stretch that can keep growing indefinitely in the residue
+graph without a mark is a repeated step from 26 to 26. Group the
+intervening portions as whole affine maps. Their additive terms
+may be large, but each costs at most its duration plus a constant
+in binary digits. Those same durations reappear on the other side
+of the divisibility test. The remaining cost is the **total** time
+spent repeating the step from 26 to 26, paid for once from the
+starting value.
+
+The [proof](../research_directions/word-growth-2026-12-13/BOUNDED.md) uses the Subspace Theorem.
+The [optional Lean project](../lean-mathlib/README.md) makes the
+number-theoretic input explicit. This is a restriction on candidates
+for a fixed extra power of growth. Such candidates must visit the
+section an unbounded number of times, even when a bounded number
+of visits permits arbitrarily complicated parity words.
+
+One part already works for **any** number of arrivals. Suppose $x$
+has $k$ bits and at time $k+3n$ the score is nonnegative. Write $J$
+for the actual arrival count. The walk must spend at least
+$\max(k+n-2J-3,k-n-3)$ steps going from 26 to 26 modulo 27.
+[Lean proves this](../lean/Collatz/VisitPieces.lean) using only the
+residue table and the score. A proposed construction has to find
+these repeated steps as well as the marks.
+
+The [real-log proof in Lean](../lean-mathlib/CollatzAnalysis/Visits.lean)
+gives two tests for approaching this exponent with a fixed number
+of visits. Almost all the steps must be $26\to26$, and $x+1$
+can have only $o(\log x)$ factors of three. Either a positive
+proportion of other steps or a positive proportion of such factors
+forces a smaller exponent. The cutoff in this argument is ineffective.
+
+## The exponent hides an unbounded factor
+
+A single landing satisfies a constant times $x^\kappa$. With two,
+one can already attain $c x^\kappa(\log x)^{\kappa-1}$ infinitely
+often. In fact this remains true after any fixed number of additional
+landings, with a constant depending on the number of jumps.
+[Prescribe the low bits](../lean/Collatz/PeakReturns.lean) of the
+second landing to arrange that all these extra jumps have the
+shortest possible gap. The same freedom also changes the
+[worst error in greedy inversion](landing_predecessors.md#does-greed-work-when-every-jump-is-as-short-as-possible).
+
+## A second sharp family on the landing clock
+
+For a single jump from $S$, the largest family is
+$x=3\cdot2^{6n+4}-1$. It attains
+$4L(x)+1=3^{2-\kappa}(x+1)^\kappa$. What happens when we exclude
+all these starts? The next [sharp inequality](../research_directions/word-growth-2026-12-13/HEIGHTS.md)
+is particularly easy to remember,
+$$
+ 4L(x)+1\le (x+2)^\kappa .
+$$
+Equality means $x=2^{18n+14}-2$, starting at 16382. Instead of
+starting the climb immediately, first halve $x$ to get a number
+whose binary digits are all ones. This explains the change from
+$x+1$ to $x+2$. The two inequalities concern a single landing.
+We have seen why repeating the jump can already introduce
+an additional logarithm at the second visit.
+
+## A gap that works for every fall count
+
+Keep the number $E$ of falls from $x\in S$ all the way to its
+landing $L(x)$. Taking a logarithmic exponent $\alpha=\log_3 2$
+converts the powers of three at the end of a climb back to powers
+of two. The [result](../research_directions/word-growth-2026-12-13/COST.md) is
+$$
+ (4L(x)+1)^\alpha-4\le U,\qquad
+ U=\frac{16}{9}(3/4)^E(x-2).
+$$
+There are **no values** between $2U/3$ (included) and $U$ (excluded).
+A fall can fit exactly into the optimal pattern. The first fall
+that breaks it costs a factor strictly below $1/2$ instead of
+$3/4$. The jump can also lose at its last two steps. This explains
+why the gap persists even when the number of falls is large.
+
+## What does a perfect jump look like?
+
+Write `0` for a fall and `1` for a rise. Every perfect jump has the
+same simple shape
+$$
+ \underbrace{01\ldots01}_{d\text{ pairs}}\quad
+ \underbrace{11\ldots1}_{a\text{ rises}}\quad01.
+$$
+The useful coordinate is $x-2$. Each of the first $d$ pairs
+multiplies it by exactly $3/4$. To end up at $3\cdot2^a-1$ we
+therefore need
+$$
+ x=2+9\cdot4^d\frac{2^a-1}{3^{d+1}}.
+$$
+For which $a$ is this an integer in $S$? The answer is exactly
+$a=2\cdot3^d(3n+2)$ with $n\ge0$. This gives infinitely many
+perfect jumps for each $E=d+1$. At the other edge of the gap,
+$x=2^{18n+11}-3$ misses $2U/3$ by just $3/2$ however large $n$ is.
+See the [arithmetic and examples](../research_directions/word-growth-2026-12-13/COST.md#all-equality-cases)
+and the [Lean equivalence](../lean-mathlib/CollatzAnalysis/Family.lean).
+
+## Can two perfect jumps fit together?
+
+No. If the first ends at $y$, then $4y+1$ is a power of three.
+If the second were perfect too, its starting formula would give
+$$
+ 2^{b+2m}-3^{a+m}=4^m-3^m
+$$
+where $m$ is the second fall count, $b\ge4\cdot3^{m-1}$, and
+$4y+1=3^{a+2}$. The right side is too small. This is exactly
+where the [power gap](../research_directions/word-growth-2026-12-13/PAIR.md)
+from the older Mersenne work helps.
+
+Each pair loses a factor strictly better than $2/3$ against the
+product of the two bounds. A small fraction can still mean a very
+large landing because the bound itself grows as a power.
+The [Mathlib proof](../lean-mathlib/CollatzAnalysis/Rhin.lean)
+shows the published logarithm estimate as an argument, including
+in the theorem about arbitrarily many successive pairs.
+
+## Why a plus sign changes the exponent
+
+Start from $2^k-1$ and the first $k$ steps are rises. They reach
+$3^k-1$. Start from $2^k+1$ and even if you may choose **any** time
+with at most $J$ visits to $20\bmod27$, the largest possible
+exponent is only one, in the limit with $J$ fixed.
+
+The [general result](../research_directions/word-growth-2026-12-13/SPARSE.md)
+explains why the sign matters. Write $x$ as a sum of a fixed number
+of positive terms $2^a3^b c$. Powers of two and three are free.
+Pay $\log_2 c$ for every cofactor. The total cost $C$ gives
+$$
+ \log_2 T^t(x)\le\log_2 x+(\kappa-1)C+o(\log x).
+$$
+For instance a bounded number of nonzero binary or ternary digits
+costs zero. Subtraction would let $2^k-1$ cost zero as well. That
+would be false as a growth bound. The [Mathlib proof](../lean-mathlib/CollatzAnalysis/Positive.lean)
+shows where positivity is needed in applying the Subspace Theorem.
+
+This also explains a property of the large jumps above.
+If $4y+1=3^h u$, then $4(y+1)=3+3^h u$. The same reasoning gives
+$T^t(y)\le y^{1+o(1)}u^{\kappa-1}$ for bounded further visits.
+A perfect jump has $u=1$. It can be followed by a logarithmic gain
+even though a further fixed power is impossible. The [formal theorem](../lean-mathlib/CollatzAnalysis/Sparse.lean)
+holds for every shortcut date with the visit bound, including
+dates strictly between landings.
+
+## A price for the word even when the visits are unbounded
+
+Define $\mu_d(N)$ by allowing at most $d+1$ positive terms and
+rounding each cofactor's bit cost up. For one term strip all
+factors of two and three. For one more term try every split into
+a first term and a remainder. For example $\mu_0(104)=4$ since
+$104=8\cdot13$. Yet $\mu_1(104)=0$ since $104=96+8$.
+
+Now look at the **correction** in the word formula
+$2^t(T^t(x)+1)=3^h(x+1)+C(w)$. Use $\mu_d(C(w))$ as a price.
+It obeys a useful rule for joining words,
+$$
+ \mu_{d+e+1}(C(uv))\le\mu_d(C(u))+\mu_e(C(v)).
+$$
+The powers by which we scale the two halves are free.
+
+For $x<2^k$ and $t\ge k$, sufficiently long words need price
+at least $t-k-o(t)$ at every fixed term budget. This time there
+is **no visit bound**. At $t=k+3n$, $k\le4500n$, the price is
+at least $(3-o(1))n$. In particular if a word with at most $n$
+falls covers all its falls by a fixed number of intervals, those
+intervals must contain more than $1.26n$ rises for large $n$.
+Covering a cluster of falls gives a cheap term because all the
+rises outside it can be trimmed for free.
+
+See [the proof and the double-base literature](../research_directions/word-growth-2026-12-13/WORD_COST.md),
+[the certified minimum](../lean/Collatz/DigitCost.lean) and
+[the implications in Mathlib](../lean-mathlib/CollatzAnalysis/Words.lean).
+This test excludes some possible shapes for a fast-growing word.
+A high price does not guarantee that the word has a small start.
+
+## How many lengths will realize a useful word?
+
+Suppose we like $N$ words with $e$ falls in $L\ge1$ steps. Take
+$m$ initial rises, a fall, $P-1$ rises with $P\ge2$, and any one
+of those words. For a start of $k=m+L+2$ bits we get $P-2$ extra
+steps past the bit length. Can we fit the start into this band?
+
+Yes for many $m$ when $N$ is large enough. In **every** interval
+of $2^{L+P-2}$ consecutive nonnegative $m$, at most a fraction
+$8\cdot2^P/N$ fail to give at least $N/2^{P+1}$ distinct starts.
+The suffixes may be chosen for their other properties, such as
+a minimum number of rises between falls.
+
+The trick is to first translate the desired interval at random.
+Two different words then have a helpful bound on the probability
+of both succeeding. The common prefix lets us remove the translation
+for all words at once. See [the proof and comparison with hashing](../research_directions/word-growth-2026-12-13/HASH.md)
+and [the unconditional counting theorem](../lean-mathlib/CollatzAnalysis/Trials.lean).
+The length of the interval still matters for the fixed-power question.
+
+## Do the same climbs occur on the landing map?
+
+Yes. Start with $x=27i+20$. A positive number of rises followed
+by $01$ makes exactly one return. The residues after the rises
+are 17 and then 26. A fall gives 22 or 13, respectively, and
+one more rise gives 20. Thus if two rises separate the falls
+we can cut just after the first rise following each fall.
+
+For example, the words $1101$, $101$, $101$ take index
+$37\to63\to71\to80$ under $F$. Each arrow increases the index
+and uses the smallest immediate predecessor when read backwards.
+[Lean checks](../lean/Collatz/CleanWords.lean) this and a larger
+example with a 17-step middle jump.
+
+Write $K$ for the bit length of the **index** and put
+$n=\lfloor\log_2(K+5)/20\rfloor$. At almost every $K$ there
+are at least $2^{\lfloor n/16\rfloor-19}$ distinct indices
+with distinct endpoints and
+$$
+ F^n(i)>2i^\kappa(\log_2 i)^{1/15}.
+$$
+They have the same increasing and local minimum properties.
+[The counting trick](../research_directions/word-growth-2026-12-13/INDEX.md)
+lets us prescribe the initial residue modulo any odd number
+large or small, with a corresponding cost. For 27 we need just
+a constant number of additional bits. The
+[theorem about $F$](../lean-mathlib/CollatzAnalysis/IndexGains.lean)
+is unconditional. Minimizing the input of an entire chain can
+give a different answer from minimizing each immediate source.
+
+## Who else could reach the same point?
+
+Match both the endpoint and the balance, counting one for a rise
+and minus one for a fall. Starting at 47, six steps give
+$$
+ 47\to71\to107\to161\to242\to121\to182 .
+$$
+The balance is four. Another way to get there starts at 62. Take
+$62\to31\to47$ and follow the same path. This adds two steps
+without changing the balance. Starting at 63 also works. Six
+rises lead to 728 and two falls give 364 and 182. This competitor
+misses the earlier meeting at 121.
+
+These are the three smallest starts that work, **even allowing
+unlimited time**. The example is an instance of a general rule.
+Take $x>26$ with $3\mid x+1$. If the whole path has $d$ falls,
+start with $A\ge3d+1$ rises, one fall and at least
+$\max(1,2d-2)$ rises. At every prefix $x$ is both the fastest
+and the smallest source. The next smallest is $(4x-2)/3$.
+Its neighbor $(4x+1)/3$ joins from step $A+2$ onwards.
+Each takes exactly two extra steps.
+
+The same theorem applies to the two families on the landing map
+above. Neither extra source is in the section. This explains how
+these fast-growing paths can be extremal in a second sense, even
+when the comparison looks back to the very start. The balance
+requirement is essential. See [the proof](../research_directions/word-growth-2026-12-13/SECOND.md)
+and [the Lean example](../lean/Collatz/TwoRivals.lean).

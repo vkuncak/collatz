@@ -1,5 +1,78 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Word growth and the fixed-time maximum
+
+[PR #63](https://github.com/vkuncak/collatz/pull/63) began on
+`research/word-growth-2026-12-13` at the merge of #62,
+`7a2bbadf265bdd91b0879988cb4a6338f6c7b555`. The lead published
+`a812e3c8b171aa4f7d77dd4f23008bd5b9e05b47` without imported heads.
+See the [research log](research_directions/word-growth-2026-12-13/README.md).
+
+Start with [the definition of the maximum](lean/Collatz/FixedTime.lean).
+The [exact budget test](lean/Collatz/WordGrowth.lean) trades the
+threshold at time $k+3n$ for at most $n$ falls when $k\ge n+2$.
+Keep the actual intermediate endpoint when adding the two word scores.
+A successful band with $k\le4500n$ suffices for exponent $47466/29947$.
+The question is whether there are arbitrarily large such bands.
+Check fixed overheads separately, compare recursive approaches against
+the old dictionary obstruction and follow the [guide](guide/coordinated_climbs.md).
+Update [the book's non-subsumed statements](lean/book/results.json)
+when the implications change.
+
+The [early lesson](lean/Collatz/FixedTime.lean) and non-subsumed
+index landed at `f9ba62a`. The [winner window](research_directions/word-growth-2026-12-13/FIRST.md)
+and certified one-fall search landed at `ebb577d`. The
+[finite density argument and written limits](research_directions/word-growth-2026-12-13/NEAR.md)
+explain the leading term at slowly growing offsets, with a Poisson
+law for a restricted set of positions. Prefix tests can use the
+digits of the **length**. Their number is logarithmic in the length,
+which limits this approach alone.
+
+The [arbitrary-depth greedy gap](research_directions/word-growth-2026-12-13/GREEDY.md) is
+at `08e8ede`. The [bounded-visit argument](research_directions/word-growth-2026-12-13/BOUNDED.md)
+bounds the exponent at **every fixed return depth** by $\log_2 3$
+and identifies the worst-case exponent of the greedy error.
+[The separate project](lean-mathlib/README.md) isolates the
+Subspace Theorem and checks the arithmetic induction. The [finite piece connection](lean-mathlib/CollatzAnalysis/Columns.lean)
+landed at `6ff2c3f`. [Visits.lean](lean-mathlib/CollatzAnalysis/Visits.lean)
+takes the proof through to actual powers on the shortcut and landing
+maps under the single external hypothesis. The [all-shortest construction](research_directions/word-growth-2026-12-13/SHORTEST.md)
+is at `3350671`, followed by [Mathlib checks](lean-mathlib/CollatzAnalysis/Greedy.lean)
+of the upper and lower exponents with the true inverse minima.
+A key target is a growing number of arrivals with controlled source size.
+
+At `035be2b` the [two sharp envelopes](research_directions/word-growth-2026-12-13/HEIGHTS.md)
+settled when the inverse error needs more than a constant times
+the critical power. [The fall bound](research_directions/word-growth-2026-12-13/COST.md)
+is at `6c5bbb1306b96b75b62b7a39867bf494e9750d36`. See
+[all equality cases](lean-mathlib/CollatzAnalysis/Family.lean)
+for the exact progression and sharpness of the two-thirds gap.
+The classification is at `c211241`.
+[The compatibility obstruction](research_directions/word-growth-2026-12-13/PAIR.md)
+uses `RhinTwo` from Siefken's statement of Rhin to exclude adjacent
+perfect jumps. Distinguish a loss against the single-jump envelope
+from any absolute upper bound over many visits.
+
+The [non-repetition proof](lean-mathlib/CollatzAnalysis/Rhin.lean)
+is at `677d9ef`. [Positive sums](research_directions/word-growth-2026-12-13/SPARSE.md)
+now give upper exponent one at bounded visits for starts with a
+bounded number of binary or ternary digits and after a perfect
+jump. The explicit input is `SubspaceHeight`. At `34f9f36` the
+analysis uses a fixed visit bound. [The recursive minimum](research_directions/word-growth-2026-12-13/WORD_COST.md)
+applied to a whole word now gives necessary conditions with no visit
+bound, including the interval-cover test. These remain compatible
+with well-spaced falls. See `a1a077a`. The [positive counting theorem](research_directions/word-growth-2026-12-13/HASH.md)
+is at `1c950120d96e83b5d0ac6806476224b900b9ac44`. See the
+[stronger density estimates](research_directions/word-growth-2026-12-13/DENSITY.md)
+for the gains this buys at typical lengths. These are at
+`9394e1a7957f26027824ed939986594410c5c14e`. [The same growth on the
+index map](research_directions/word-growth-2026-12-13/INDEX.md)
+uses actual first returns and is at `ee820d6c4ccae0ef2bc49e8de67b5537ac977b85`.
+The [first three sources](research_directions/word-growth-2026-12-13/SECOND.md) show that the
+growth families also minimize time and source at equal balance.
+Try cutting the rival again at the second long climb. The period
+still allows all early lengths to be bad.
+
 ## 13 December 2026 · Realizing the count and size together
 
 [PR #62](https://github.com/vkuncak/collatz/pull/62) follows the merge

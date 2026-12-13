@@ -90,6 +90,10 @@
     {
       "path": "Collatz/FirstHeights.lean",
       "title": "The two largest families of single landings"
+    },
+    {
+      "path": "Collatz/LandingCost.lean",
+      "title": "The exact cost of a fall before landing"
     }
   ],
   "expected_exercises": [

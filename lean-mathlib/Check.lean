@@ -59,3 +59,11 @@ import CollatzAnalysis
 #print axioms CollatzAnalysis.greedy_two_upper
 #check CollatzAnalysis.pure_power_iff
 #print axioms CollatzAnalysis.pure_power_iff
+#check CollatzAnalysis.alpha_eq
+#print axioms CollatzAnalysis.alpha_eq
+#check CollatzAnalysis.cost_dichotomy
+#print axioms CollatzAnalysis.cost_dichotomy
+#check CollatzAnalysis.landing_gap
+#print axioms CollatzAnalysis.landing_gap
+#check CollatzAnalysis.landing_fall_bound
+#print axioms CollatzAnalysis.landing_fall_bound

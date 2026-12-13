@@ -41,6 +41,11 @@ for [two sharp real-power bounds](../lean-mathlib/CollatzAnalysis/Heights.lean),
 including the second equality family $2^{18n+14}-2$. See the
 [case checks](first_heights_verification.txt) and [proof](../research_directions/word-growth-2026-12-13/HEIGHTS.md).
 
+[LandingCost](Collatz/LandingCost.lean) keeps the whole fall count.
+The [seven checks](landing_cost_verification.txt) cover the steps and
+final run. [The real inequality and gap](../lean-mathlib/CollatzAnalysis/Cost.lean)
+are unconditional.
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

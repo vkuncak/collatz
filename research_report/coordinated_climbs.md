@@ -266,3 +266,12 @@ which cancels the remaining constant exactly.
 [Heights.lean](../lean-mathlib/CollatzAnalysis/Heights.lean)
 now checks the previous sharp envelope and this improvement with
 both equality classifications.
+
+[The uniform fall bound](../research_directions/word-growth-2026-12-13/COST.md) uses
+$\alpha=\log_3 2$ and $U=(16/9)(3/4)^E(x-2)$, with $E$ counting
+all even inputs of the jump. Either $(4L(x)+1)^\alpha-4=U$ or
+the same quantity is strictly below $2U/3$. Subtracting the
+fixed point 54 of the affine upper estimate for $W(x)(x+1)$
+gives exact multiplicative costs until the first visit to 26.
+[Lean](../lean-mathlib/CollatzAnalysis/Cost.lean) proves the
+dichotomy unconditionally as `landing_fall_bound`.

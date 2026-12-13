@@ -287,3 +287,19 @@ whose binary digits are all ones. This explains the change from
 $x+1$ to $x+2$. The two inequalities concern a single landing.
 We have seen why repeating the jump can already introduce
 an additional logarithm at the second visit.
+
+## A gap that works for every fall count
+
+Keep the number $E$ of falls from $x\in S$ all the way to its
+landing $L(x)$. Taking a logarithmic exponent $\alpha=\log_3 2$
+converts the powers of three at the end of a climb back to powers
+of two. The [result](../research_directions/word-growth-2026-12-13/COST.md) is
+$$
+ (4L(x)+1)^\alpha-4\le U,\qquad
+ U=\frac{16}{9}(3/4)^E(x-2).
+$$
+There are **no values** between $2U/3$ (included) and $U$ (excluded).
+A fall can fit exactly into the optimal pattern. The first fall
+that breaks it costs a factor strictly below $1/2$ instead of
+$3/4$. The jump can also lose at its last two steps. This explains
+why the gap persists even when the number of falls is large.

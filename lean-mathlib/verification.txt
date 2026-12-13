@@ -187,3 +187,19 @@ CollatzAnalysis.greedy_two_upper {y : ℕ} (hy : Collatz.InS y) :
 'CollatzAnalysis.greedy_two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 CollatzAnalysis.pure_power_iff (j : ℕ) : CollatzAnalysis.PurePowerBound j ↔ j ≤ 2
 'CollatzAnalysis.pure_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.alpha_eq : CollatzAnalysis.alpha = 1 / CollatzAnalysis.kappa
+'CollatzAnalysis.alpha_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.cost_dichotomy (x : ℕ) (p : 0 < x) (pre : x % 27 ≠ 13) : CollatzAnalysis.Dichotomy x
+'CollatzAnalysis.cost_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.landing_gap {x : ℕ} (mem : Collatz.InS x) :
+  CollatzAnalysis.value (Collatz.landing x) ≤ CollatzAnalysis.capacity x ∧
+    ((CollatzAnalysis.value (Collatz.landing x) = CollatzAnalysis.capacity x ∧
+        ∃ a, 2 ≤ a ∧ 4 * Collatz.landing x + 1 = 3 ^ (a + 2)) ∨
+      CollatzAnalysis.value (Collatz.landing x) < 2 / 3 * CollatzAnalysis.capacity x)
+'CollatzAnalysis.landing_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.landing_fall_bound {x : ℕ} (mem : Collatz.InS x) :
+  have e := Collatz.WordGrowth.falls (Collatz.gap x) x;
+  have Y := (4 * ↑(Collatz.landing x) + 1) ^ CollatzAnalysis.alpha - 4;
+  have U := 16 / 9 * (3 / 4) ^ e * (↑x - 2);
+  Y ≤ U ∧ (Y = U ∨ Y < 2 / 3 * U)
+'CollatzAnalysis.landing_fall_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

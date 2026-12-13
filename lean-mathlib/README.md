@@ -47,6 +47,11 @@ real-power bounds for a single landing and all equality cases.
 `pure_power_iff` proves the exact change at depth three for inverse
 optimization. These theorems need no external hypothesis.
 
+[Cost.lean](CollatzAnalysis/Cost.lean) proves the uniform
+[fall bound and two-thirds gap](../research_directions/word-growth-2026-12-13/COST.md).
+The proof is by induction on the actual first-return time and
+uses no outside hypothesis.
+
 Read [the statements and axiom checks](verification.txt) together.
 A parameter of a theorem appears in its type, outside the list reported
 by `#print axioms`. The checks do not supply that parameter.

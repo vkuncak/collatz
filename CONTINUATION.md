@@ -13,6 +13,12 @@ equal-balance and landing clocks. Continue the fixed-power
 investigation on the new branch. Verify ancestry on main after
 the user merges #63.
 
+[PR #64](https://github.com/vkuncak/collatz/pull/64) starts with
+the verified remote checkpoint `875193f900f54d34e1790adc206ba7cdefefa988`.
+Its comparison base is temporarily #63 for a clean diff. The
+[other clocks](research_directions/spaced-inverses-2026-12-13/DEPTH.md) now include
+the exact optimum at every odd count up to the reference count.
+
 ## 13 December 2026 · Word growth and the fixed-time maximum
 
 [PR #63](https://github.com/vkuncak/collatz/pull/63) began on

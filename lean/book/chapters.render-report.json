@@ -1,25 +1,25 @@
 {
   "results": {
-    "entries": 113,
+    "entries": 116,
     "proofs": {
-      "lean": 81,
+      "lean": 84,
       "analysis": 22,
       "mixed": 3,
       "written": 7
     },
-    "linked_lemmas": 311,
-    "linked_definitions": 38,
+    "linked_lemmas": 319,
+    "linked_definitions": 41,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 400
+    "expressions": 419
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 152,
-  "public_declarations": 1710,
+  "modules": 154,
+  "public_declarations": 1732,
   "chapters": [
     {
       "module_count": 3,
@@ -172,16 +172,16 @@
       ]
     },
     {
-      "module_count": 36,
-      "public_declaration_count": 401,
+      "module_count": 38,
+      "public_declaration_count": 423,
       "source_coverage_exact": true,
-      "narrative_word_count": 6231,
+      "narrative_word_count": 6604,
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
-      "manifest_sha256": "75261f1f7914e59c304d0c8b25f962ae5150d80b525fb5ef3af6f72e548529c4",
-      "html_sha256": "5e0a39842d69017230a2d63139fd76c30f4d3ba1221434f90e2a2e782dc3cf4d",
+      "manifest_sha256": "be0eb6212c78fbc5afa4f35c6d1a9d10621c13e1320c9e1d0b0e002c22c71ed2",
+      "html_sha256": "1d871a00b95f4e0ca3f16782257ec71c5f65e52f7e5238065459506b9e46dc05",
       "page": "Chapter11.html",
-      "expressions": 434,
+      "expressions": 448,
       "exercises": [
         "11.1"
       ]
@@ -189,7 +189,7 @@
   ],
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
-    "lemma-index.html": "034f375f99889629c11e98561502df3b3b99dcb53c9744eb12b66b07d06df60f",
-    "results.html": "8685841da3d314aff42797f4c3a555d1ee3b8733577ac21b8d09fddbe96fd01b"
+    "lemma-index.html": "fc006f66f9794c202ded7f3faf242208c6aecfcf0534e5f7f0834ae04cbddf68",
+    "results.html": "3f71f37a5d6f41ef99989dd8412b4dac8128ae2c7148019fc9dd430874c38756"
   }
 }

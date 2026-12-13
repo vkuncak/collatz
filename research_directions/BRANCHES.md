@@ -9,6 +9,12 @@ No additional heads were imported. [The first comparison](spaced-inverses-2026-1
 keeps the shortcut time fixed. All future changes go on the new
 branch while #63 stays at the review checkpoint.
 
+[PR #64](https://github.com/vkuncak/collatz/pull/64) starts with
+the verified remote checkpoint `875193f900f54d34e1790adc206ba7cdefefa988`.
+Its comparison base is temporarily #63 for a clean diff. The
+[other clocks](spaced-inverses-2026-12-13/DEPTH.md) now include
+the exact optimum at every odd count up to the reference count.
+
 ## 13 December 2026 · Word growth and the fixed-time maximum
 
 The lead verified #62's head `610f8a6` in merged main and branched

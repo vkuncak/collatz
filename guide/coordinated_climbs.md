@@ -519,3 +519,22 @@ less than four. With fewer rises it needs at least triple our
 start. The [inductive proof](../research_directions/spaced-inverses-2026-12-13/README.md)
 also shows that more rises are impossible. This works even
 when there are many falls for each initial rise.
+
+## What if we fix the number of rises?
+
+Trace back from the endpoint to the input of the last rise,
+then to the input of the previous rise, and so on. Each stop
+gives the smallest possible start and the shortest possible time
+for that many rises. You can allow arbitrary extra halvings.
+
+For the path $7\to11\to17\to26\to13\to20$ the answers at rise
+counts $0,1,2,3,4$ are $20,13,17,11,7$. Notice that going from
+one rise to two increases the least start. The extra rise also
+forces us to include a fall.
+
+If we allow **at most** four rises, the first two sources are
+now 7 and 11. In general the second is $T^3(x)$ when the word
+starts with $110$, and $T(x)$ otherwise. This extends Lee's
+comparison for the repeated word $110$ to unequal climbs.
+[Proof and reference](../research_directions/spaced-inverses-2026-12-13/DEPTH.md) ·
+[Formalization](../lean/Collatz/OddFront.lean).

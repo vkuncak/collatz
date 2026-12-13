@@ -93,6 +93,11 @@ starts at a fixed shortcut time for words with spaced falls.
 See the [argument](../research_directions/spaced-inverses-2026-12-13/README.md) and
 [axiom checks](dominance_verification.txt).
 
+[OddFront](Collatz/OddFront.lean) and [RiseDeficit](Collatz/RiseDeficit.lean)
+cover [other arrival clocks](../research_directions/spaced-inverses-2026-12-13/DEPTH.md).
+See the [odd depth](odd_front_verification.txt) and
+[price](rise_deficit_verification.txt) checks.
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

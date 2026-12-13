@@ -16,6 +16,10 @@ on the last two steps. This includes arbitrary mixtures of
 longer and shorter climbs. The second source is elementary since
 $3x+1$ takes just one step to $T(x)$.
 
+[Other arrival clocks and two sharp prices](DEPTH.md) cover
+arbitrary duration at prescribed odd depth, and the cost of
+extra steps at prescribed balance.
+
 ## Why the first source wins
 
 Use the slightly larger class of **safe** paths. They need the

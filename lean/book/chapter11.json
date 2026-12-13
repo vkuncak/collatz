@@ -146,6 +146,14 @@
     {
       "path": "Collatz/Dominance.lean",
       "title": "When a greedy inverse is globally optimal"
+    },
+    {
+      "path": "Collatz/OddFront.lean",
+      "title": "All shorter odd depths, with no time limit"
+    },
+    {
+      "path": "Collatz/RiseDeficit.lean",
+      "title": "What does losing a rise cost?"
     }
   ],
   "expected_exercises": [

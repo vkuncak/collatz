@@ -462,3 +462,21 @@ length a tie in counts forces equal starts. The two smallest
 sources at each positive prefix length are $x$ and $3x+1$.
 [Proof and comparison with Lee](../research_directions/spaced-inverses-2026-12-13/README.md) ·
 [Lean](../lean/Collatz/Dominance.lean).
+
+## Arbitrary duration and sharp bounds from suffix order
+
+For every $0\le r\le h$ the suffix starting at the input of the
+$r$th rise counted from the end gives the least source and least
+duration at exactly $r$ rises. For zero use the endpoint.
+Allowing at most $h$ rises, the first two sources are $x$ and the end
+of the initial $110$ block, or $T(x)$ if the word begins otherwise.
+This extends Lee's Theorem 7.1 beyond periodic reference words.
+
+For every aligned suffix order with $r$ surplus rises and the
+first endpoint no higher than the second,
+$3^r(x+1)\le y+2^r$. For the spaced family at equal balance and
+$2e$ additional steps, $4^e(x+1)\le3^e(y+2^e)$ for all $e$,
+with equality attainable exactly when $3^e\mid x+1$.
+[Proof and literature](../research_directions/spaced-inverses-2026-12-13/DEPTH.md) ·
+[Odd depth](../lean/Collatz/OddFront.lean) ·
+[Prices](../lean/Collatz/RiseDeficit.lean).

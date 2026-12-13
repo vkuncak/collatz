@@ -450,3 +450,15 @@ landing depth with different balances.
 Both density transfers are unconditional in the Mathlib project
 ([arbitrary starts](../lean-mathlib/CollatzAnalysis/Excursions.lean),
 [section starts](../lean-mathlib/CollatzAnalysis/Returning.lean)).
+
+## Fixed time with no balance restriction
+
+Assume two initial rises and at least two rises between falls.
+Take any two paths to the same state at the same time, one
+satisfying this rule and one unrestricted. At every aligned
+suffix the first path has $r\ge0$ more rises and the second
+suffix source is at least $3^r$ times the first. At the full
+length a tie in counts forces equal starts. The two smallest
+sources at each positive prefix length are $x$ and $3x+1$.
+[Proof and comparison with Lee](../research_directions/spaced-inverses-2026-12-13/README.md) ·
+[Lean](../lean/Collatz/Dominance.lean).

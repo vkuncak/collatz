@@ -1,5 +1,18 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Inverse comparison with spaced falls
+
+At the user's request the lead froze #63 for review at
+`46c97697c7f55a88ff3e62a5c6c90a250dd5a4ea`. The new branch
+`research/spaced-inverses-2026-12-13` starts at that exact head.
+No other heads were imported. See [the theorem](research_directions/spaced-inverses-2026-12-13/README.md)
+and [Lean](lean/Collatz/Dominance.lean). Its proof uses the
+normalized correction and induction over suffixes. Compare
+arbitrary durations at fixed odd count, then return to the
+equal-balance and landing clocks. Continue the fixed-power
+investigation on the new branch. Verify ancestry on main after
+the user merges #63.
+
 ## 13 December 2026 · Word growth and the fixed-time maximum
 
 [PR #63](https://github.com/vkuncak/collatz/pull/63) began on

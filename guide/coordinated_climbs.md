@@ -503,3 +503,19 @@ these fast-growing paths can be extremal in a second sense, even
 when the comparison looks back to the very start. The balance
 requirement is essential. See [the proof](../research_directions/word-growth-2026-12-13/SECOND.md)
 and [the Lean example](../lean/Collatz/TwoRivals.lean).
+
+## What if we keep only the time and endpoint?
+
+A surprisingly short test works. Start with two rises and put at
+least two rises between each pair of falls. At every positive
+time $i$ along this path, the two smallest starts reaching
+$T^i(x)$ in $i$ steps are exactly $x$ and $3x+1$.
+
+For example, 7 takes five steps to 20 via 11, 17, 26 and 13.
+The next smallest start is 22. It joins at 11. Why can no
+start from 8 through 21 join in time? With the same number of
+rises a rival must have the same first two bits and differ by
+less than four. With fewer rises it needs at least triple our
+start. The [inductive proof](../research_directions/spaced-inverses-2026-12-13/README.md)
+also shows that more rises are impossible. This works even
+when there are many falls for each initial rise.

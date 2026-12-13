@@ -88,6 +88,11 @@ See the [signed comparison](rewind_verification.txt), [price](fixed_balance_veri
 [all times](balance_gap_verification.txt) and [first three](two_rivals_verification.txt)
 axiom checks.
 
+[Dominance](Collatz/Dominance.lean) gives the two smallest
+starts at a fixed shortcut time for words with spaced falls.
+See the [argument](../research_directions/spaced-inverses-2026-12-13/README.md) and
+[axiom checks](dominance_verification.txt).
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

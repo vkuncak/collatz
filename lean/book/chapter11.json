@@ -142,6 +142,10 @@
     {
       "path": "Collatz/TwoRivals.lean",
       "title": "Exactly two rivals at two extra steps"
+    },
+    {
+      "path": "Collatz/Dominance.lean",
+      "title": "When a greedy inverse is globally optimal"
     }
   ],
   "expected_exercises": [

@@ -1,5 +1,14 @@
 # Consolidated branch map
 
+## 13 December 2026 · Inverse comparison with spaced falls
+
+The user requested a fresh PR while preparing to merge #63.
+The lead's active branch is `research/spaced-inverses-2026-12-13`,
+based on #63's published head `46c97697c7f55a88ff3e62a5c6c90a250dd5a4ea`.
+No additional heads were imported. [The first comparison](spaced-inverses-2026-12-13/README.md)
+keeps the shortcut time fixed. All future changes go on the new
+branch while #63 stays at the review checkpoint.
+
 ## 13 December 2026 · Word growth and the fixed-time maximum
 
 The lead verified #62's head `610f8a6` in merged main and branched

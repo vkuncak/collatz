@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "48e9ceb0dc7ea19953f897e289148dd5e19d59de",
-  "scope": "Previous research paths plus the sequence, record and digit arguments and new Lean modules. Previous versions of changed files remain accessible via the prior manifest.",
+  "research_snapshot": "b714e8dee13b23d0b893ebb4d3773f1cf7b9a30f",
+  "scope": "Previous research paths plus the inverse competition, entropy and record density arguments and new Lean modules. Previous versions of changed files remain accessible via the prior manifest.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -1183,7 +1183,7 @@
     "lean/Collatz/Loops.lean": "b677cfb6648a5c9c51e53151d5ad8e4fd06ae412a6686fd3143c50682f308f3c",
     "lean/Collatz/Rank.lean": "c0ef8d85164e3ab832a272dca6c9d65bba94f6114a6541ee5ffc34575c8ce188",
     "lean/Collatz/Return.lean": "5c39487890df0416b56d71b55307afd2c351d77359286f98874d97550d209c3c",
-    "lean/README.md": "23d3e94d2e57237d4a9cee7784c47d08940156f5a873d1a5d4f56c505c619c47",
+    "lean/README.md": "8a985993ad858421b162e5cc26e75240194e248ba352921bd02c0120a10b2e45",
     "lean/lake-manifest.json": "360c58abd7ff3beda1334481178676547c6a0381e90cba7a7a57e74f3e6571f7",
     "lean/lakefile.toml": "b2b9a6bc90b811ab8a77063599a4b540d11f1b87210ac0a5ab5a01d8d05d75b1",
     "lean/lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
@@ -1447,7 +1447,32 @@
     "research_directions/shifted-runs-2026-12-12/check_strip.py": "5f4f118a216cacad6640c9f378f9ba9df8fb4bd6000786c278a80ae887bd633f",
     "research_directions/shifted-runs-2026-12-12/check_triple.py": "f4c271c0d045f5fa550654ffc4721f1f3abc5d95407db4f808964ca73d59fbc9",
     "research_directions/shifted-runs-2026-12-12/check_window_rank.py": "9d82f2fcfe3d18b855b80fef0f888a42c4735a409d7a81e78b0d899642b7e521",
-    "research_directions/shifted-runs-2026-12-12/exact_counts.py": "72696b7529142abfb11ac9e4c0eccd3b805275b4cf24e16bec110c6e6961b855"
+    "research_directions/shifted-runs-2026-12-12/exact_counts.py": "72696b7529142abfb11ac9e4c0eccd3b805275b4cf24e16bec110c6e6961b855",
+    "lean/CheckCompetition.lean": "4fcfbec18e87263c8582286449c35ecedd52af47e70d02fc4a0d89d9f2e3dfba",
+    "lean/Collatz/Competition.lean": "920888c34eb57eef63f019c2b5cc0bc4718a4e61cc080b32e45d189d8047b61f",
+    "lean/Collatz/Deficit.lean": "3e086bcc81ee24ab2548054993f6f1f3f79b46fc7f19735ca588814ae1c82630",
+    "lean/Collatz/PositiveCompetition.lean": "b406498fdc23e492c1fb5dc61d32a3de3d5706dcc5b315e2c2f0dc53a33069cc",
+    "lean/Collatz/ResidueProduct.lean": "1da6ecf2c902da33913e2fa037865eb1e8f8a5f4095266088eeec9a7ac70fe2d",
+    "lean/Collatz/Shadow.lean": "c5fa1fcec94f521e722213175dbb535e87f690e295d6eee0215563a2f0357a43",
+    "lean/Collatz/StripOne.lean": "c0f4cd768eccf226c6e15ce5b5ee98dd7cb294b1c55c4cc715ccf72d73e7f653",
+    "lean/Collatz/ValuationGate.lean": "92775692a3e99b064a649ce0ee56f3918598837b4bbdaa8b737702d8556a4758",
+    "lean/competition_verification.txt": "26cba48aa87448f99ebf747922ac7289a689a8012cc4b35567a0976e8389896e",
+    "research_directions/inverse-competition-2026-12-13/COMPETITION.md": "bf4384e72013e70453e31a6a90e481152f4293f4c935ca5a0fc214f1c57e02d0",
+    "research_directions/inverse-competition-2026-12-13/CORRECTION.md": "b5805fec7def5ee70af02f5b43a9ba64045412d627ee144720f31ad596346cf5",
+    "research_directions/inverse-competition-2026-12-13/ENTROPY.md": "456c3d860e4433767a78aeccfde6ba4aeb166b7a47b6645c069239fe77ca0fce",
+    "research_directions/inverse-competition-2026-12-13/LEAST_GROWTH.md": "4d11f7ce75b1dbeeb6303b5c068fc119c201568187adfc43283f8da60c3ac3d0",
+    "research_directions/inverse-competition-2026-12-13/LITERATURE.md": "866e730c99846518834feb105c291bbd2d501927214b60eec9155304591c381d",
+    "research_directions/inverse-competition-2026-12-13/LOWER.md": "a6f1fd58acf738e514ce147379807c6101143c2be59d1f21ef6e3cfe6fdf8e9d",
+    "research_directions/inverse-competition-2026-12-13/ODD_RATE.md": "c2a94e106ace17754819e1b37b2dae1a8e42a86001a5873a129a91530652d309",
+    "research_directions/inverse-competition-2026-12-13/ONE.md": "33e7c6d14720f855d6b514b343d6a8427873041079b60a855f8168532e03aa8d",
+    "research_directions/inverse-competition-2026-12-13/PADDING.md": "89c9e73640ac9a9d9434d4d1f3bdf876b1cc315a42f8453bde455f3b1c585609",
+    "research_directions/inverse-competition-2026-12-13/RATE.md": "564a6db5920a76359ae8e106490fea526ae3b62e838a8a64a4bc507aed5ff433",
+    "research_directions/inverse-competition-2026-12-13/README.md": "228d2ea5ae5296c94ed8e0275d179eec2af699355df04c195ca7e5baf110e9b2",
+    "research_directions/inverse-competition-2026-12-13/check_competition.py": "a4a234e5f172c270f830d3aef516b698669a61724952b3baab005d65c91646b3",
+    "research_directions/inverse-competition-2026-12-13/check_correction.py": "d7668745246243922f214c998df4f66683c51bd49996432d487a52e730fc7bcf",
+    "research_directions/inverse-competition-2026-12-13/check_least_growth.py": "a84573f31efdc76fd53d54ed992e2e0aa138fd0960f7f41b7d66bcd4943bf3d1",
+    "research_directions/inverse-competition-2026-12-13/check_padding.py": "fbaaa2243177b8caafb256cbf64ec1e893bca746b3517fa6f8ea72f8efe5b00b",
+    "research_directions/inverse-competition-2026-12-13/check_rates.py": "68205f1bd040b0e68eb3fec2265a0f6eb77335a60c90cafefbdbc22261ce9d74"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -2095,5 +2120,15 @@
     "new_paths": 22,
     "lean_receipt": "lean/transitions_verification.txt",
     "status": "Incremental Lean checks for the named theorems. The all-depth path argument, counting and all-window proofs are written mathematics."
+  },
+  "inverse_competition": {
+    "part": "XII",
+    "previous_manifest": "6ecda36918e14a55f3557c481b76c067361ec8ac:research_report/source_manifest.json",
+    "previous_hashes": {
+      "lean/README.md": "23d3e94d2e57237d4a9cee7784c47d08940156f5a873d1a5d4f56c505c619c47"
+    },
+    "new_paths": 25,
+    "lean_receipt": "lean/competition_verification.txt",
+    "status": "Incremental Lean checks for the named theorems. The tail classification, correction, entropy and rate proofs are written mathematics."
   }
 }

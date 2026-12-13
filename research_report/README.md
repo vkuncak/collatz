@@ -1,6 +1,15 @@
 # Collatz reduction certificates and rational coverage
 
-[Read the 594-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+[Read the 600-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+
+**Part XII, pages 475–480**, follows the [594-page edition](https://github.com/vkuncak/collatz/tree/6ecda36918e14a55f3557c481b76c067361ec8ac/research_report). Read [the new sections](sections/inverse_competition.tex) alongside the [literature comparison](../research_directions/inverse-competition-2026-12-13/LITERATURE.md) and [Lean inventory](../lean/README.md#inverse-competition).
+
+| Pages | Question | Result |
+|---|---|---|
+| 475–476 | Can a source lose without descending? | §86 gives a smaller competitor at every depth on an infinite family and sharpens the prefix bound to one. |
+| 476–477 | Does being least forbid an interior word? | §87 embeds every word of length $m$ in $7m+5$ bits. |
+| 477–479 | How many distinct odd images are there? | §88 proves the upper exponential endpoint of Alhawarat and Schimmelpfennig is exact using Leen's entropy theorem. |
+| 479–480 | Can density identify a least failure? | §89 distinguishes the exact survival rate from the smaller rate for outputs bounded below by a fixed proportion of the start. |
 
 **Part XI, pages 467–474**, follows the [586-page edition](https://github.com/vkuncak/collatz/tree/5fa789f84dd7b5a8860a43b18c86b23c20943a84/research_report).
 The [Lean inventory](../lean/README.md#sequences-and-record-predecessors) and [axiom check](../lean/transitions_verification.txt) distinguish formal statements from the general written arguments.
@@ -65,6 +74,6 @@ python3 tools/check_historical.py
 bash research_report/build.sh
 ```
 
-The [source manifest](source_manifest.json) pins 1,445 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/48e9ceb0dc7ea19953f897e289148dd5e19d59de). The [build record](report_validation.json) covers all 189 TeX inputs, including all 510 statement and 486 proof environments of the preceding edition verbatim. The present totals are 519 and 495 respectively.
+The [source manifest](source_manifest.json) pins 1,470 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/b714e8dee13b23d0b893ebb4d3773f1cf7b9a30f). The [build record](report_validation.json) covers all 190 TeX inputs, including all 519 statement and 495 proof environments of the preceding edition verbatim. The present totals are 529 and 505 respectively.
 
 The [sparse verification](../lean/sparse_verification.txt) and [modification verification](../lean/modification_verification.txt) are separate Lean 4.37.0-rc1 runs. That earlier replay covers 38 modules. Part X uses [the shifted-run receipt](../lean/shift_verification.txt) and the separate [interval](../lean/prefix_merge_verification.txt) and [lifting](../lean/prefix_lift_verification.txt) replays. The [new proof notes and commands](../research_directions/sparse-descent-2026-12-12/README.md) identify the finite certificates and the ordinary mathematical arguments. Historical integrity checks do not rerun the historical Lean projects or any external verification of convergence.

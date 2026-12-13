@@ -1,0 +1,280 @@
+\section{First arrival at an exact time}
+\label{seq:exact}
+
+Choose a target $y>0$ with $3\nmid y$. A strict arrival at time
+$t$ means $T^t(a)=y$ with $T^i(a)>y$ for $0\le i<t$.
+Count odd inputs, excluding the endpoint. A multiple of three cannot
+be a target after an odd step.
+
+\begin{lemma}[Move one odd input]\label{seq:one}
+Fix $n,d,x\ge0$. Let $o$ count the odd inputs among the
+first $n$ steps from $x$.
+For every sufficiently large $t$ some $a=x+2^n3^d m$ arrives
+strictly at $y$ at time $n+t$ with exactly $o+1$ odd inputs.
+One may impose any fixed lower bound on $m$.
+\end{lemma}
+\begin{proof}
+Write $z=T^n x$, $D=o+d$. Lifting preserves the first $n$ bits and
+gives endpoint $z+3^D m$. Choose $0\le w<2\cdot3^D$ with
+\[
+ 2^w\equiv2^t y-3z\pmod{3^{D+1}}.
+\]
+Indeed $2^{2\cdot3^j}=1+3^{j+1}u_j$, $u_j\equiv1\bmod3$, by
+cubing. Adding the old period zero, one or two times lifts every
+unit to the next digit. Thus $3(z+3^Dm)+2^w=2^t y$ for integral
+$m$ tending to infinity. This forces $w$ even inputs, one odd
+input and $t-w-1$ even inputs. For $t\ge w+3$ the odd input
+itself exceeds $y$. All earlier lifted prefix values grow with $m$.
+\end{proof}
+
+\begin{corollary}[Terminating growth words]
+Every finite choice of the expansion factors $(2,3)$ and $(7,8)$
+in the five index maps from \S79 can occur on arbitrarily large
+common starts where all five terminate. One can fix a total odd
+count and still prescribe every sufficiently late exact first
+arrival at 1 on the physical shortcut clock.
+\end{corollary}
+\begin{proof}
+The replay construction retains an entire progression of indices
+$k+2^{24(\ell+1)}9m$ for a word of length $\ell$. The extra block
+fixes the last vertex as well. In $27k+20$ the stride is
+$2^{24(\ell+1)}3^5$. Apply \cref{seq:one} and the five termination
+equivalences. The post-prefix times on the index clocks may differ.
+\end{proof}
+Lean verifies these statements in \texttt{Ternary.prescribed} and
+\texttt{Replay.terminating}, in namespace \texttt{Collatz}.
+\source{lean/Collatz/Ternary.lean}
+\source{lean/Collatz/Replay.lean}
+
+\subsection{Every progression and both counts}
+
+\begin{theorem}[Joint first passage]\label{seq:counts}
+In every progression $x+2^k3^d q\N$ of positive integers with
+$\gcd(q,6)=1$, for every sufficiently large fixed odd count, every
+sufficiently late shortcut time occurs as a strict arrival at $y$.
+For each such odd count the number of starts is eventually a
+quasipolynomial of the time, with positive leading coefficient on
+each time class.
+\end{theorem}
+
+Here are the degree, threshold on odd counts and a quantitative
+comparison of leading coefficients. Put $z=T^k x$ and let $o$
+be the odd count of this prefix. Put $D=d+o$, $f=\operatorname{ord}_q2$
+($f=1$ for $q=1$), $s=1+v_3(f)$. For $r\ge1$ additional odd
+inputs put $P_0=2\cdot3^{D+r-1}$ and $H=\operatorname{lcm}(P_0,f)$.
+At time $k+t$ with odd count $o+r$ the count is
+\[
+ \frac{C(t)t^r}{H^r r!}+O(t^{r-1}),\qquad
+ C(t)=\#\left\{p\in(\mathbb Z/H)^r:
+ \sum_{i=1}^r3^{r-i}2^{p_i}\equiv 2^t y-3^rz\pmod{q3^{D+r}}
+ \right\}.
+\]
+In particular $C(t)>0$ for $r\ge s+q-1$. For $q=1$ we have
+$C(t)/H^r=1/P_0$. For $q>1$, $a=\lceil\log_2 q\rceil$ and
+$r\ge s$ we obtain
+\begin{equation}\label{seq:mix}
+ \left|P_0 q C(t)/H^r-1\right|
+ \le(q-1)\exp(-(r-s)/(4a)).
+\end{equation}
+Thus $s+\lceil4a\ln q\rceil$ is another sufficient bound on $r$.
+
+\begin{proof}
+Use the increasing positions $0\le p_1<\cdots<p_r<t$ of the
+additional ones. The displayed congruence says precisely that the
+progression parameter is integral. A wrong parity would introduce
+a denominator two that all remaining steps increase. For each
+residue vector take the least possible successive positions, the
+last being $b$. Increasing the first position and each successive
+gap independently by multiples of $H$ gives
+$\binom{\lfloor(t-1-b)/H\rfloor+r}{r}$ lists when $t>b$.
+
+Only lists with a one in a bounded terminal strip can affect the
+leading term. Indeed choose $J$ with $2^J>6^{o+r}\max(x,y)$.
+Reverse the last $J$ bits from $y$, checking strict passage.
+If they succeed with $j$ odd inverses, the current value is at
+least $2^{J-j}y/3^j$. All preceding inverse steps together lose at
+most another factor $3^{o+r-j}$. This ensures positivity, the
+progression cutoff and strict passage throughout. Lists with an
+all-even suffix always pass this test. Fixing any other suffix
+of length $J$ leaves a binomial count in fewer free positions on
+each time class. This proves eventual quasipolynomiality.
+
+Sample the positions independently modulo $H$ before ordering.
+The ternary constraint fixes $p_r$ uniquely modulo $P_0$, at
+probability cost $1/P_0$ regardless of the earlier residues.
+Its class modulo $\gcd(P_0,f)$ uses only the solution modulo
+$3^s$, so only the last $s-1$ earlier positions can affect it.
+Expose these positions and $p_r\bmod f$. By the Chinese remainder
+theorem the first $r-s$ positions remain independent uniform
+residues. Changing each from 0 to 1 adds a unit modulo $q$.
+A nonempty proper subset of a cyclic group grows on adjoining
+its translate by a generator. Thus $q-1$ such choices cover all
+residues. Lean proves this last sequence lemma as
+\texttt{Collatz.subset\_sum\_mod}.
+
+For any nontrivial character modulo $q$ the contribution $V$ of
+one free term is uniform on a doubling orbit of nontrivial roots
+of unity. Every $a$ successive terms include a phase at distance
+at least $1/4$ turn from an integer, since smaller distances at
+least $1/q$ double. Thus $\mu=\mathbb E V$ has
+$1-\Re\mu\ge1/a$. As $V^2$ has the same law,
+\[
+ 2(1-\Re\mu)=\mathbb E|V-V^2|^2\le4(1-|\mu|^2).
+\]
+Hence $|\mu|\le e^{-1/(4a)}$. Multiply over the free positions
+and sum over the $q-1$ nontrivial characters by Fourier inversion.
+The bound is uniform in the exposed suffix, giving \eqref{seq:mix}.
+\end{proof}
+
+\paragraph{Relation to prior results.}
+\href{https://arxiv.org/pdf/1204.3904v2}{Monks et al., Theorem 4.1}
+give a progression hit with a bound on odd inverse moves.
+\href{https://arxiv.org/pdf/1907.00775v4}{St\'erin} treats regular
+languages at fixed odd count, and Wirsching studies predecessor
+counts. The joint refinement keeps the starting progression,
+the odd count and the exact first arrival time together.
+The earlier separated-block argument already realizes modular
+sums by switches. Here reserving the last exponent for the
+ternary equation leaves a sequence of independent positions.
+The general argument is a written proof.
+\source{research_directions/shifted-runs-2026-12-12/PASSAGE.md}
+\source{research_directions/shifted-runs-2026-12-12/COUNTS.md}
+
+\section{Which digit statistics can support an ordinal rank?}
+\label{seq:digits}
+
+The explicit binary witnesses in the earlier rewriting analysis
+reached window size five. Here $H_k$ counts all contiguous
+substrings of lengths one through $k$, with overlap. This is the
+usual $k$-abelian equivalence test. We use the ordinary expansion
+in any one fixed radix $b\ge2$, optionally with boundary markers.
+
+\begin{theorem}[No fixed window suffices]\label{seq:norank}
+Fix $b,k$, a modulus and finitely many nonzero polynomials over
+possibly different $\mathbb Q_p$. There are arbitrarily large
+odd $n$ and a fixed nonempty shortcut word sending $n$ to an odd
+$m>n$, with all intermediate states at least $n$. The endpoints
+agree in length, first and last $k$ digits, $H_k$, residue and
+every tested polynomial valuation. All tested values are nonzero.
+Separate families give these endpoint equalities across any fixed
+positive number of genuine landings, on section values or on
+indices. Thus no function of these statistics into any well-founded
+order can decrease at every such step above a fixed cutoff.
+\end{theorem}
+
+\begin{proof}
+We give the carry argument because the order of the letters is the
+essential issue. Let $F(n)$ count nonzero length-$k$ windows of
+the digits padded by zeros on both sides, least significant digit
+first. A nonzero window has at least one nonzero digit. Then
+$F(bn)=F(n)$ and separated blocks add. For coprime $A,B>1$
+with $\gcd(A-B,b-1)=1$ we claim that
+\[
+ \{F(Ax)-F(Bx):x\ge0\}=\langle F(n):n\ge0\rangle_{\mathbb Z}.
+\]
+
+Put $P=AB$. Read a digit $z$ from carry $c<P$ and move to
+$\lfloor(c+Pz)/b\rfloor$, emitting the two digits
+$\lfloor c/B\rfloor+Az$ and $\lfloor c/A\rfloor+Bz$ modulo $b$.
+This computes both products. Zero inputs drain every carry and
+all carries are reachable from zero. Every vertex has $b$ edges
+in and out. Take length-$(k-1)$ walks as vertices and length-$k$
+walks as edges, with weight the difference of output window vectors.
+The sum of all weights is zero. Indeed each output block occurs
+$AB$ times, by counting $\lfloor c/B\rfloor+Ax\bmod b^k$ for
+$0\le x<b^k$ and all carries, and likewise for the other product.
+Closed walks at the zero history give exactly the differences.
+They add by concatenation. To negate a walk delete its traversals
+from sufficiently many copies of the entire graph, leaving every
+edge present. An Euler circuit in the balanced remainder realizes
+the negative.
+
+Write $g(n)$ for the class of $F(n)$ modulo this group. Then
+$g(ax)=g(dx)$ for $a=A^r,d=B^r$. Put $J=b^{k-1}$. At a digit cut,
+\[
+ g(b^L u+v)=g(u)+g(v)+Q(u\bmod J,\lfloor Jv/b^L\rfloor),
+ \qquad L\ge k-1,\quad 0\le v<b^L.
+\]
+Only crossing windows change, and $Q$ vanishes if either argument
+is zero. Subtract the equality for $v$ from that for $b^L n+v$.
+Writing $\theta=v/b^L$, $i=\lfloor a\theta\rfloor$,
+$s=\lfloor Ja\theta\rfloor-Ji$, we find that
+\[
+ g(an+i)-g(i)+Q(an+i,s)-Q(i,s)
+\]
+is unchanged on replacing $a$ throughout by $d$. The first argument
+of $Q$ is taken modulo $J$. Density of the fractions $\theta$
+gives equality on all open intervals between grid points.
+
+For $1\le s<J$ and each class of $i\bmod J$ choose $0\le i<a$
+with $a\nmid Ji+s$. This is possible for large $r$ because at most
+$J$ indices are excluded. At $(Ji+s)/(Ja)$ only the $a$ grid
+can jump, by coprimality. Comparing the sides and inducting in
+$s$ gives $Q(an+i,s)=Q(i,s)$. Interchange $a,d$ to get both
+periods in the first argument. Thus $Q=0$. The remaining grids
+of denominators $a,d$ have no common interior point, giving
+$g(an+i)=g(an)+g(i)$ for $0\le i<a$, and likewise for $d$.
+Compare increments at an integer congruent to $i$ modulo $a$ and
+zero modulo $d$ for $i<a-1$. This gives $g(j)=jg(1)$ up to $j=b$.
+Cutting off one digit at a time after padding by a shift extends
+it to every $j$, since $(b-1)g(1)=0$. Now $(A-B)g(1)=0$ as well,
+proving the claim.
+
+Choose $A=2^t,B=3^o$ with $B/A$ arbitrarily close to one from
+above, $o\equiv0,t\equiv2\bmod h$, where $h$ is a multiple of
+18 and of $p-1$ for all relevant primes above three, including
+those dividing $b(b-1)$. Irrational rotation supplies such pairs.
+Then $A-B$ is a unit at every relevant prime. For the word
+$1^o0^{t-o}$ put $C=3^o-2^o$. Its fixed point $-C/(B-A)$
+tends to minus infinity, so avoid the finitely many roots.
+Choose $R$ divisible by $2b^k$, the modulus and sufficiently
+high powers of the test primes to fix all valuations by continuity.
+Solve $(A-B)n_0\equiv C\bmod AR$. Then $m_0=(Bn_0+C)/A$
+agrees with $n_0$ modulo $R$, and $n=n_0+Az,m=m_0+Bz$
+follow the required word by integrality.
+
+Take a large multiple $U$ of $R$ with $AU,BU$ starting with one
+and $k$ zeros in the same position. Round $b^j/A$ upwards to a
+multiple of $R$ for large $j$, taking $B/A<1+b^{-k}/4$.
+Correct the middle digits with $w$ satisfying
+\[
+ F(Aw)-F(Bw)=F(m_0)-F(n_0)-F(AU)+F(BU).
+\]
+For the part $R_*$ of $R$ prime to $b$, the pairs of differences
+and $w\bmod R_*$ form a group. Add by separated shifts congruent
+to one modulo $R_*$, and invert using the difference group and
+finiteness of the second coordinate. Comparing $w$ and $bw$
+allows all zero differences of residue $(b-1)w$. Digit sums
+modulo $b-1$ in the displayed equation give
+$(A-B)w\equiv0\bmod\gcd(R_*,b-1)$. Thus one may arrange
+$R_*\mid w$. Place $w,U$ in that order above the low digits,
+with sufficiently many intervening zeros and shifts absorbing
+the remaining factors of $R$. This gives $R\mid z$ and $F(n)=F(m)$.
+The matching boundary digits remove padding, equal lengths recover
+the zero window count and shorter counts follow by extension.
+
+For $j$ landings use
+$(1100)^{j-1}(100)^s1^{o-2(j-1)-s}00$ with $s=(t-o-2j)/2$.
+From residue 20 each 1100 visits $17,26,13,20$. The 100 blocks
+pass through $17,22,11$, including from 11. The final odds reach
+17 then 26 and remain there until the last 00 goes via 13 to 20.
+If $C_W$ is the offset, use it on section values with $27\mid R$,
+or use $(20B+C_W-20A)/27$ on indices. Both offsets are odd and
+at least $B/81$, so the fixed-point and digit arguments persist.
+Every intermediate value grows without bound with the source.
+Equality of endpoint profiles contradicts strict descent in any
+well-founded order.
+\end{proof}
+
+This includes Cantor normal forms with arbitrary functions of the
+profile as coefficients and exponents. The detailed note counts
+at least $b^N/N^{O(1)}$ witnesses at each sufficiently large digit
+length $N$ and treats several powers of one radix together.
+For the mixed-base system of Yolcu, Aaronson and Heule~\citep{yolcu2023},
+administrative normalization gives the binary endpoints.
+\texttt{WindowRank.no\_rank} checks the separate segment
+$2101375\to2130047$ in 19 steps. Its plain profiles agree through
+length seven and the rewrite profiles through six. Its cutoff is
+at most 1,420,031. The general theorem is a written proof.
+\source{research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md}
+\source{lean/Collatz/WindowRank.lean}

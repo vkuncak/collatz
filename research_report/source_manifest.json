@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "0eb4a1ff094f27b0448b4cb3e9006e07bae4bf81",
-  "scope": "All previous research paths plus the reading notes, adjacent runs, compressed returns, shifted runs and interval proof. Earlier Lean module proofs and historical receipts are preserved.",
+  "research_snapshot": "48e9ceb0dc7ea19953f897e289148dd5e19d59de",
+  "scope": "Previous research paths plus the sequence, record and digit arguments and new Lean modules. Previous versions of changed files remain accessible via the prior manifest.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -1183,7 +1183,7 @@
     "lean/Collatz/Loops.lean": "b677cfb6648a5c9c51e53151d5ad8e4fd06ae412a6686fd3143c50682f308f3c",
     "lean/Collatz/Rank.lean": "c0ef8d85164e3ab832a272dca6c9d65bba94f6114a6541ee5ffc34575c8ce188",
     "lean/Collatz/Return.lean": "5c39487890df0416b56d71b55307afd2c351d77359286f98874d97550d209c3c",
-    "lean/README.md": "3543c771b14e5376bc10a980eacae4893d5f35dd8c0b625a2879c8632eeb11d8",
+    "lean/README.md": "23d3e94d2e57237d4a9cee7784c47d08940156f5a873d1a5d4f56c505c619c47",
     "lean/lake-manifest.json": "360c58abd7ff3beda1334481178676547c6a0381e90cba7a7a57e74f3e6571f7",
     "lean/lakefile.toml": "b2b9a6bc90b811ab8a77063599a4b540d11f1b87210ac0a5ab5a01d8d05d75b1",
     "lean/lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
@@ -1303,7 +1303,7 @@
     "lean/Collatz/Record.lean": "778f4227eb11cffbb6cf2941ce0e5bc1e0ac755fba3b26bacf52d575fdf2d340",
     "lean/Collatz/RecordBound.lean": "50a66a14f8539535375af525047964a80258338c9c6cd9fe83318ea845dd7dac",
     "lean/Collatz/RecordPeriod.lean": "fce81eb64a03f8a36361284d74af1bfa00f1aee2d5a56b0a156472a30dfc3372",
-    "lean/Collatz/Replay.lean": "fc9a50b275347fb8621da3d4b3ee8532393731ad81879473e90daa47a08c9cd0",
+    "lean/Collatz/Replay.lean": "d3e2d4b85b909adb2d83cfefcc9e0a45ac820300ebf0cb902e9377e7dd0c4928",
     "lean/Collatz/Retained.lean": "9016d98a147c36be6530bd403592484754416ccbf27bba92a479adb75a8665c1",
     "lean/Collatz/ShiftBridge.lean": "ff2e04fa6ba46555fcabd30f1cfff1e0591fb830b880c920136c1d697f3db7cb",
     "lean/Collatz/Shifted.lean": "1a1c5c5f61401e839c43c550adc8666d895115df5d1775b43f568df7dbad3b61",
@@ -1388,7 +1388,7 @@
     "research_directions/shifted-runs-2026-12-12/OBSTRUCTION.md": "59753109dc75fd2b2a399977ca14d747308baab92fbbaa1c464bb8c650cfe983",
     "research_directions/shifted-runs-2026-12-12/PLATEAU.md": "ef6560b5fc88eadc77aa909dc24f0d064d66c2836b7797fc43a61d03097a2cd1",
     "research_directions/shifted-runs-2026-12-12/RATIONAL.md": "bb2f0df8be749e108af16f5f52392590b2e1ee96a83150d0af1c8bdddcd021af",
-    "research_directions/shifted-runs-2026-12-12/README.md": "201499720904b57326fba5a45eaec0d4a5a0c5d0b4fe72b66a79194d06726705",
+    "research_directions/shifted-runs-2026-12-12/README.md": "7ec46deee6db40fae09a88a47757b404c18cd3ba249afad8bf65587a14586238",
     "research_directions/shifted-runs-2026-12-12/RECORD.md": "b2f8894a26d862e865100128a41fad35ff6b7aefa6d5a554d4e095adfe522dfd",
     "research_directions/shifted-runs-2026-12-12/REPLAY.md": "ea8672f932b57ff3bf136c3fb5b1c20b7987cff7656c2ce7642363deeb3de860",
     "research_directions/shifted-runs-2026-12-12/RUN.md": "438149599f2711fa3550d28bfd031d7044ffa95a6eab7be0ed9303d5a89e43b9",
@@ -1425,7 +1425,29 @@
     "research_directions/three-halvings-2026-12-12/check_joint.py": "0bed6cbf24cfbb72db62754182eb4fd0309164f9da8c0793ab36275b815b11b9",
     "research_directions/three-halvings-2026-12-12/check_rank.py": "c91e3fc39ac4fb9a75027e6208e8e892cbc8b469ec038e98ce737dd46cfe910f",
     "research_directions/three-halvings-2026-12-12/check_three_cover.py": "ed761a8e5c6d452b937b0a9e62d18b62bd6a6ca77b7f39af964710f7b3ec23f5",
-    "research_directions/three-halvings-2026-12-12/check_two_sharp.py": "a26bdf363b014ef821a476c2944d87ed8ba4df609341524595d46081debd5e2c"
+    "research_directions/three-halvings-2026-12-12/check_two_sharp.py": "a26bdf363b014ef821a476c2944d87ed8ba4df609341524595d46081debd5e2c",
+    "lean/CheckTransitions.lean": "7c018d19825024d20b1fc69750077f33c9580f1d58c9e5f29213bc6141d2505d",
+    "lean/Collatz/Double.lean": "bcf7039b339af6d7f126f67b071bb13e744b8d099f7cb42b5c56bffa27eb4d91",
+    "lean/Collatz/Strip.lean": "c2deb9cfdb7cc5ea14baa057b65ea9b44317b028aa0033e1d3fbfd8bcb42c466",
+    "lean/Collatz/Subset.lean": "c5265abfcc775e8fc738e5d51ccb40e4088adf4b51b8b0760f5c49e4be2cc520",
+    "lean/Collatz/Ternary.lean": "8712cccbbe9e2ecd9f486c449f87a219364e090791065a9a6fbda319f5841b9e",
+    "lean/Collatz/TwoSided.lean": "f7ac82769bdb7114b1fae62b23a7f83e5a233b9159af138c6c7fa6f8d59482d2",
+    "lean/Collatz/WindowRank.lean": "71577169b1cf44f0acd967d36b1a989f0ea294b77be7d213cbde300baf0fa24f",
+    "lean/transitions_verification.txt": "f9381495ac7d3ef494ba4fbc2185bdc232411085c2637439a931ed842e69ce60",
+    "research_directions/shifted-runs-2026-12-12/COUNTS.md": "fe0395bb4fa02f89607a72059f0627f090171f957545eb8097aa426a4ba16027",
+    "research_directions/shifted-runs-2026-12-12/DOUBLE.md": "d54b7eefab5b0a5984527c7ba1279243e5dccefcc300547798361dad541ba1b0",
+    "research_directions/shifted-runs-2026-12-12/MECHANICAL.md": "da6ef456500e824fecd362d37d60984b9dde60da3ccb57da27fd92f0a2ab6a5c",
+    "research_directions/shifted-runs-2026-12-12/PASSAGE.md": "8f5b2817fa04733551668875dcca91009a319395341d348259670724a76cc3cd",
+    "research_directions/shifted-runs-2026-12-12/STRIP.md": "ec6e0467a6dbe58667a71462e85fbfdd7e840b0054e012271112c97feb182e3b",
+    "research_directions/shifted-runs-2026-12-12/TRIPLE.md": "ab3386b6086f8e3b2204a08d2bf7750405adff12c3b29cc86c0fb6e7d4bb6b9c",
+    "research_directions/shifted-runs-2026-12-12/TWO_SIDED.md": "736fba872f2c3d1394e567264c27199770c93990e04ffe7a2a21aa2d876b41b8",
+    "research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md": "8a9885ed76247565dd01527f605d381056bbdac77ebac3f2837254ac4da7aedb",
+    "research_directions/shifted-runs-2026-12-12/check_double.py": "d132ce5f7cdbd7768246882df2f75ee42108d137009bb8542a6dd49e5e3ca08b",
+    "research_directions/shifted-runs-2026-12-12/check_mechanical.py": "2a1a4515fe2676042dc8b2ca23d4a9e73dd85497485650469d6b04c97480e1bb",
+    "research_directions/shifted-runs-2026-12-12/check_strip.py": "5f4f118a216cacad6640c9f378f9ba9df8fb4bd6000786c278a80ae887bd633f",
+    "research_directions/shifted-runs-2026-12-12/check_triple.py": "f4c271c0d045f5fa550654ffc4721f1f3abc5d95407db4f808964ca73d59fbc9",
+    "research_directions/shifted-runs-2026-12-12/check_window_rank.py": "9d82f2fcfe3d18b855b80fef0f888a42c4735a409d7a81e78b0d899642b7e521",
+    "research_directions/shifted-runs-2026-12-12/exact_counts.py": "72696b7529142abfb11ac9e4c0eccd3b805275b4cf24e16bec110c6e6961b855"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -2061,5 +2083,17 @@
       "lean/prefix_lift_verification.txt"
     ],
     "status": "Only named Lean statements are formal. Native timing is separate from the existing kernel proof. No external verification range has been replayed."
+  },
+  "sequences_and_records": {
+    "part": "XI",
+    "previous_manifest": "5fa789f84dd7b5a8860a43b18c86b23c20943a84:research_report/source_manifest.json",
+    "previous_hashes": {
+      "lean/Collatz/Replay.lean": "fc9a50b275347fb8621da3d4b3ee8532393731ad81879473e90daa47a08c9cd0",
+      "lean/README.md": "3543c771b14e5376bc10a980eacae4893d5f35dd8c0b625a2879c8632eeb11d8",
+      "research_directions/shifted-runs-2026-12-12/README.md": "201499720904b57326fba5a45eaec0d4a5a0c5d0b4fe72b66a79194d06726705"
+    },
+    "new_paths": 22,
+    "lean_receipt": "lean/transitions_verification.txt",
+    "status": "Incremental Lean checks for the named theorems. The all-depth path argument, counting and all-window proofs are written mathematics."
   }
 }

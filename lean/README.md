@@ -4,6 +4,35 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Optimal prefixes
+
+[Compare endpoints at equal balance](../research_directions/optimal-prefixes-2026-12-13/README.md),
+allowing either path to have crossed that balance earlier.
+A prefix is optimal if the pair of elapsed time and source index
+is lexicographically least. The source is $9n-1$ for index $n$.
+
+| Lean module | What is verified |
+|---|---|
+| [Optimum](Collatz/Optimum.lean) | Decidable comparison, existence of an optimum, preservation on all prefixes, transfer of failure |
+| [Gain](Collatz/Gain.lean) and [Inflation](Collatz/Inflation.lean) | Growth of the winning source, rational block bound |
+| [Horizon](Collatz/Horizon.lean) | `Collatz.Optimum.criterion22` reduces Collatz to reaching 1 or losing optimality by $2^{22}$ times the bit length of each positive index. It proves the implication only. |
+| [Premerge](Collatz/Premerge.lean) | `Collatz.Premerge.classification` characterizes arms with common bits followed by a 0 versus 1 merger using a signed trajectory to −1 |
+| [PowerLift](Collatz/PowerLift.lean) | `Collatz.PowerLift.exists_pow` finds a power of three for every target 3 modulo 8 in any full period at binary precision at least three |
+
+Reproduce the [20 axiom checks](optimum_verification.txt) with
+the existing interval build available.
+
+```sh
+lake build Collatz.Horizon Collatz.Premerge Collatz.PowerLift
+lean --version
+lake env lean CheckOptimum.lean
+```
+
+Only standard axioms occur. The cycle refinements using Bařina's
+bound, the prefix counts, sparse examples, first-entry estimates
+and one-mismatch enumeration use written arguments or separate
+checks. The new modules use no native decision procedure.
+
 ## Inverse competition
 
 For the [record clock on 9n−1](../research_directions/inverse-competition-2026-12-13/README.md)

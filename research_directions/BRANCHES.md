@@ -1,5 +1,14 @@
 # Consolidated branch map
 
+## 13 December 2026 · Inverse competition
+
+[PR #59](https://github.com/vkuncak/collatz/pull/59) merged at
+`6ecda36918e14a55f3557c481b76c067361ec8ac` with the tree of head `e32b361`.
+The one active branch `research/inverse-competition-2026-12-13` starts there
+without imports. The lead owns [the direction](inverse-competition-2026-12-13/README.md),
+integration, guide, report and publication. Parallel work covers the
+Lean criterion, deficit, inverse bounds, sequence tests and literature.
+
 ## 13 December 2026 · Same PR and branch
 
 The lead maintained the single branch and integrated the additions

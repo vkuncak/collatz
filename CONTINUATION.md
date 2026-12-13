@@ -1,5 +1,15 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Inverse competition
+
+[PR #59](https://github.com/vkuncak/collatz/pull/59) merged at
+`6ecda36918e14a55f3557c481b76c067361ec8ac`, matching its head `e32b361`.
+The new branch `research/inverse-competition-2026-12-13` starts at that
+merge with no imports. Begin with [the motivation and first
+results](research_directions/inverse-competition-2026-12-13/README.md). The least-source deficit bound is now
+one. Track the same integer through the nested tests and check
+whether any local restriction really extends to a long path.
+
 ## 13 December 2026 · Sequences and least predecessors
 
 Continue on [draft PR #59](https://github.com/vkuncak/collatz/pull/59).

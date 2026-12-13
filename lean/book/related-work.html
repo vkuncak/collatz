@@ -160,18 +160,25 @@ finite sequence of the two labels as the entire sample before
 termination, even with the sampled inputs in <span class="math-inline" data-math-id="math-lit-density-jechprotectedmath0e59a527bed38d74x10end-21fc71dc59" data-tex="S">S</span>.</p></section>
 <section class="topic" id="lit-computation"><h2><a href="#lit-computation">Which steps certify an interval of convergence?</a></h2><p><a href="https://www.ericr.nl/wondrous/techpage.html">Roosendaal</a><sup><a href="#ref-roosendaalTech" title="The convergence algorithm">109</a></sup> and <a href="https://doi.org/10.1007/s11227-025-07337-0">Bařina</a><sup><a href="#ref-barina2025" title="Improved verification limit for the convergence of the Collatz conjecture">12</a></sup>
 explain how to discard starts already accounted for by smaller ones.
-Bařina reports verification below <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmath6d512a4d47d402d3x0end-31a927abe5" data-tex="2^{71}">2^{71}</span>. The calculation groups
+Bařina reports verification below <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmath4d7c26ec4b77284ax0end-4bf8c72749" data-tex="2^{71}">2^{71}</span>. The calculation groups
 runs by trailing bits, reuses a sieve across blocks, removes residue
 classes with smaller predecessors and divides the remaining work
 among processors. <a href="https://arxiv.org/abs/2602.10466v1">Angeltveit</a><sup><a href="#ref-angeltveit2026" title="An improved algorithm for checking the Collatz conjecture for all n &lt; 2^N">5</a></sup> treats the
-algorithmic question of verifying an entire binary interval.</p>
-<p>Our <a href="results.html#r-verify">Lean certificate</a> reaches <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmath6d512a4d47d402d3x1end-ac931b9ea0" data-tex="2^{22}">2^{22}</span>
+algorithmic question of verifying an entire binary interval.
+See the <a href="statements.html#note-N13">incoming residue required for lookahead</a>
+and the author's <a href="https://github.com/vigleik0/collatz/commit/414cf394bedfd7739afd2430988b77bb0687fff5">correction</a>.
+<a href="https://doi.org/10.7546/nntdm.2025.31.3.471-480">Ansari</a><sup><a href="#ref-ansari2025" title="Recursive sufficiency for the Collatz conjecture and computational verification">6</a></sup> uses induction on smaller sources.
+A separate equality for pairs of ternary digits in Lemma 3.1 fails at
+<a href="statements.html#note-N14">the integer 27</a>. The induction itself remains valid.</p>
+<p>Our <a href="results.html#r-verify">Lean certificate</a> reaches <span class="math-inline" data-math-id="math-lit-computation-jechprotectedmath4d7c26ec4b77284ax1end-625825f9a6" data-tex="2^{22}">2^{22}</span>
 inclusively. Rechecking one finite Boolean computation quickly
 with <code>native_decide</code> helps with execution cost. The number of
 residual cases still matters. The <a href="results.html#r-merge">two-path sieve</a>
 uses meetings with smaller starts even when the two paths take
 different numbers of steps. Bařina’s larger bound is an external
-input wherever a written argument invokes it.</p></section>
+input wherever a written argument invokes it. Compare
+<a href="statements.html#note-N11">the same predicate under different evaluators</a>
+and <a href="statements.html#note-N12">the cost per block in Bařina's tables</a>.</p></section>
 <section class="topic" id="lit-inverse"><h2><a href="#lit-inverse">How do we compare two paths to the same value?</a></h2><p><a href="https://arxiv.org/abs/2512.13760v2">Liu</a><sup><a href="#ref-liu2025counting" title="Counting the Collatz numbers">79</a></sup> encodes predecessors by choices of divisions.
 Our <a href="https://github.com/vkuncak/collatz/blob/main/research_directions/related-work-notes-2026-12-12/08-liu.md">check of the encoding</a> finds a failure of uniqueness
 already at level one. <a href="https://arxiv.org/abs/math/0205002">Krasikov and Lagarias</a><sup><a href="#ref-krasikovlagarias2003" title="Bounds for the 3x+1 problem using difference inequalities">63</a></sup>
@@ -198,7 +205,7 @@ images. <a href="statements.html#guide-D22">Guide D22</a> combines their estimat
 <span class="math-inline" data-math-id="math-lit-inverse-jechprotectedmath33f8505d5a41a346x8end-585913356f" data-tex="0.9613731257\ldots">0.9613731257\ldots</span>. Counting first records of the balance gives a
 different problem in <a href="statements.html#guide-D23">D23</a>. These comparisons use the stated results of
 the cited manuscripts.</p></section>
-<section class="topic" id="lit-cycles"><h2><a href="#lit-cycles">What can a cycle word tell us?</a></h2><p>With <span class="math-inline" data-math-id="math-lit-cycles-jechprotectedmatha9a4b52ff3f2667ex0end-dfab3b6e60" data-tex="r">r</span> odd inputs in a cyclic word of length <span class="math-inline" data-math-id="math-lit-cycles-jechprotectedmatha9a4b52ff3f2667ex1end-d58f99053f" data-tex="N">N</span> and <span class="math-inline" data-math-id="math-lit-cycles-jechprotectedmatha9a4b52ff3f2667ex2end-80a0b8ffc5" data-tex="3^r&lt;2^N">3^r&lt;2^N</span>,
+<section class="topic" id="lit-cycles"><h2><a href="#lit-cycles">What can a cycle word tell us?</a></h2><p>With <span class="math-inline" data-math-id="math-lit-cycles-jechprotectedmath3a5933b4fcf9c29cx0end-0c33a5a83f" data-tex="r">r</span> odd inputs in a cyclic word of length <span class="math-inline" data-math-id="math-lit-cycles-jechprotectedmath3a5933b4fcf9c29cx1end-8333b4d8cd" data-tex="N">N</span> and <span class="math-inline" data-math-id="math-lit-cycles-jechprotectedmath3a5933b4fcf9c29cx2end-18aac2c865" data-tex="3^r&lt;2^N">3^r&lt;2^N</span>,
 one can solve the affine return equation over the rationals.
 <a href="https://doi.org/10.4064/aa-78-3-227-239">Halbeisen and Hungerbühler (1997)</a><sup><a href="#ref-halbeisen1997" title="Optimal bounds for the length of rational Collatz cycles">49</a></sup> already
 identify the maximum possible minimum over rotations and an extremal
@@ -206,9 +213,14 @@ word. Read <a href="https://arxiv.org/abs/2607.24844v1">Fernández and Ibáñez<
 this result. The <a href="https://github.com/vkuncak/collatz/blob/main/research_directions/related-work-notes-2026-12-12/02-second.md">second maximum</a> and the
 <a href="https://github.com/vkuncak/collatz/blob/main/research_directions/related-work-notes-2026-12-12/02-cycle-words.md">separation of integer cycles</a> address
 what happens away from the extremal arrangement.</p>
+<p><a href="https://doi.org/10.1016/j.disc.2025.114812">Knight</a><sup><a href="#ref-knight2026" title="Collatz high cycles do not exist">58</a></sup> excludes nontrivial integer cycles for
+a balanced class of words. In <a href="statements.html#note-N10">the compressed period experiment</a>,
+the eighteen balanced examples check the calculation. Three
+further words perturb that balance and require their own arithmetic
+tests.</p>
 <p><a href="https://arxiv.org/abs/2201.00406v3">Hercher</a><sup><a href="#ref-hercher2023" title="There are no Collatz m-cycles with m≤ 91">51</a></sup> counts local minima. Read the paper with its
 <a href="https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf">2026 corrigendum</a><sup><a href="#ref-herchercorr2026" title="Corrigendum to article 23.3.5: There are no Collatz m-cycles with m≤91">52</a></sup>. A landing counts a visit to
-<span class="math-inline" data-math-id="math-lit-cycles-jechprotectedmatha9a4b52ff3f2667ex3end-b21bebfc05" data-tex="20\bmod27">20\bmod27</span>, which can occur inside a run. Lower bounds on the two
+<span class="math-inline" data-math-id="math-lit-cycles-jechprotectedmath3a5933b4fcf9c29cx3end-18f1cf40a1" data-tex="20\bmod27">20\bmod27</span>, which can occur inside a run. Lower bounds on the two
 counts cannot simply be interchanged. See <a href="results.html#r-lap-length">the bound of 90 landings and
 the asymptotic result</a>. <a href="https://github.com/vkuncak/collatz/blob/main/research_directions/related-work-notes-2026-12-12/03-hercher.md">Our comparison</a>
 also identifies where Hercher’s Lemma 9 gives a smaller-source meeting.</p></section>

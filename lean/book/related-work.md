@@ -109,6 +109,11 @@ runs by trailing bits, reuses a sieve across blocks, removes residue
 classes with smaller predecessors and divides the remaining work
 among processors. [Angeltveit](cite:angeltveit2026) treats the
 algorithmic question of verifying an entire binary interval.
+See the [incoming residue required for lookahead](statements.html#note-N13)
+and the author's [correction](https://github.com/vigleik0/collatz/commit/414cf394bedfd7739afd2430988b77bb0687fff5).
+[Ansari](cite:ansari2025) uses induction on smaller sources.
+A separate equality for pairs of ternary digits in Lemma 3.1 fails at
+[the integer 27](statements.html#note-N14). The induction itself remains valid.
 
 Our [Lean certificate](results.html#r-verify) reaches $2^{22}$
 inclusively. Rechecking one finite Boolean computation quickly
@@ -116,7 +121,9 @@ with `native_decide` helps with execution cost. The number of
 residual cases still matters. The [two-path sieve](results.html#r-merge)
 uses meetings with smaller starts even when the two paths take
 different numbers of steps. Bařina’s larger bound is an external
-input wherever a written argument invokes it.
+input wherever a written argument invokes it. Compare
+[the same predicate under different evaluators](statements.html#note-N11)
+and [the cost per block in Bařina's tables](statements.html#note-N12).
 
 ## How do we compare two paths to the same value? {#inverse}
 
@@ -160,6 +167,12 @@ word. Read [Fernández and Ibáñez](cite:fernandezibanez2026) alongside
 this result. The [second maximum](note:02-second) and the
 [separation of integer cycles](note:02-cycle-words) address
 what happens away from the extremal arrangement.
+
+[Knight](cite:knight2026) excludes nontrivial integer cycles for
+a balanced class of words. In [the compressed period experiment](statements.html#note-N10),
+the eighteen balanced examples check the calculation. Three
+further words perturb that balance and require their own arithmetic
+tests.
 
 [Hercher](cite:hercher2023) counts local minima. Read the paper with its
 [2026 corrigendum](cite:herchercorr2026). A landing counts a visit to

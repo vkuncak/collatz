@@ -53,5 +53,9 @@
   {"ids":"S60 95.1 95.2","partial":"TupleBound.reaches_before Thin.from_resets","related":"tuples","detail":"The Lean development constructs finite deadlines. Closure under primitive recursion and the uniform PR assertions are written arguments."},
   {"ids":"S61 96.1","partial":"Thin.separated Thin.high Thin.global_bound","related":"thin","detail":"The spacing, height and conditional transfer are formalized. The full assertion about primitive recursive complexity is written."},
   {"ids":"S62 96.2","partial":"FloorRank.first FloorRank.miss_iff","related":"floor","detail":"These lemmas concern testing a first drop. The all-smaller-sources comparison and PR conclusion are additional steps."},
-  {"ids":"D26 94.2","detail":"This argument invokes the external natural-density theorem of Inselmann. A typical trajectory estimate cannot exclude a single exceptional orbit."}
+  {"ids":"D26 94.2","detail":"This argument invokes the external natural-density theorem of Inselmann. A typical trajectory estimate cannot exclude a single exceptional orbit."},
+  {"ids":"N1","partial":"Prefix.reaches22 Prefix.ordinary22","related":"verify","detail":"The links establish the later convergence bound. The maximum waiting time and the two gaps come from the earlier experiment."},
+  {"ids":"N11","related":"verify"},
+  {"ids":"N15","history":"1/CollatzFirstDescent.firstDescent_iff_terminates 1/CollatzFirstDescent.stopped_wellFounded_iff_terminates 1/CollatzFirstDescent.firstDescent_iff_stopped_wellFounded"},
+  {"ids":"N25","open":"Does that adaptive cap accept every input accepted by some finite cap in the full burst language?"}
 ]

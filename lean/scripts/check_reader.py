@@ -50,12 +50,13 @@ class Page(HTMLParser):
             guide = json.loads((register / "guide-ranges.json").read_text())
             printed = json.loads((register / "report-locations.json").read_text())["locations"]
             expected = {"guide-" + key for key in guide} | {"report-" + num for num, _ in printed.values()}
+            expected |= {"note-" + r["number"] for r in json.loads((register / "notes.json").read_text())}
             mapped = {label: item for item in json.loads((register / "proofs.json").read_text())
                       for label in item["ids"].split()}
             entries = re.findall(r'<details id="([^"]+)"[^>]* data-kind="(\w+)">'
                                  r'<summary>(.*?)</summary>(.*?)</details>', raw, re.S)
             if len(entries) != len(expected) or {key for key, *_ in entries} != expected:
-                raise ValueError("The statement register must include every report and guide entry once")
+                raise ValueError("The statement register must include each numbered entry and note once")
             for key, status, heading, body in entries:
                 labels = mapped.get(key.split("-", 1)[1], {})
                 exact = "lean" in labels or "history" in labels

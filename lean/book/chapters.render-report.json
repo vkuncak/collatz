@@ -58,8 +58,8 @@
       "distinct": 3
     },
     "statements.html": {
-      "elements": 218,
-      "distinct": 145
+      "elements": 223,
+      "distinct": 148
     },
     "sources.html": {
       "elements": 6576,
@@ -88,14 +88,15 @@
   "register": {
     "guide": 135,
     "report": 544,
+    "notes": 40,
     "topics": 22,
     "labels": {
       "lean": 41,
-      "partial": 24,
-      "written": 607,
-      "history": 7
+      "partial": 25,
+      "written": 645,
+      "history": 8
     },
-    "expressions": 5272
+    "expressions": 5604
   },
   "sources": {
     "core": 1790,
@@ -111,7 +112,7 @@
   "related_work": {
     "topics": 10,
     "bibliography_entries": 136,
-    "cited": 46,
+    "cited": 48,
     "notes": [
       "01-soileau",
       "02-cycle-words",
@@ -300,8 +301,8 @@
     "index.html": "281b378a36926eeada1d91301ee4f1dd34dfc0852607ebba92421ef0a6b205fd",
     "lemma-index.html": "667a9c14252f8369ad285cf9b1d56af030809424bbbe95142ceca4c2992a9e45",
     "results.html": "e19dace492c18d7f07a4c0f274a3d969c3e359782b70d9610eed04013c1967cd",
-    "related-work.html": "0fd333e861b5a76722d2adc9b6be435acacdb8f111e98d4bd56a87dd80307131",
-    "statements.html": "d8e0bb16b840505e49fd4636bc52c65ae4ddb6777136f1d0c76a05bc5b5a2450",
+    "related-work.html": "63583815a6f2a4f8308d83381f8b05f72fef952cc8cc2aa9bc687a0b2332211c",
+    "statements.html": "36628ecc5762eda4ad8eca038c285f804f8477d9d58398aef9dff72b3a80e4ea",
     "sources.html": "990ea10a79f18cd42d43f0437e6ac1baeedddc3aa8bbf6bb7894d15495be2896"
   }
 }

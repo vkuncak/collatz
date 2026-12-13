@@ -37,7 +37,7 @@
   {
     "id":"templates","chapter":3,"title":"Climbs built from repeated blocks",
     "report":"23,26,32,A,H,Q","guide":"E20-E21",
-    "intro":"Repeating an affine branch brings in a rational fixed point. The number of possible repetitions from one integer depends on how many low digits it shares with that point. A phase is a run of odd inputs followed by a run of even inputs. A template fixes the pattern of blocks and leaves some repetition counts free. An upper bound for one template need not cover more complicated words."
+    "intro":"Repeating an affine branch brings in a rational fixed point. The number of possible repetitions from one integer depends on how many low digits it shares with that point. A phase is a run of odd inputs followed by a run of even inputs. A template fixes the pattern of blocks and leaves some repetition counts free. In the historical certificate tests $P_a=1^a0$ for $a\\ge2$, $T_q=(10)^q$ and a burst is a nonempty list of $P_a$ followed by $T_q$. Here $T_q$ names a word. A connector is a maximal run of extra halvings. A word of length $K$ with affine numerator $Ax+b$ and $A<2^K$ certifies descent for starts in its class above $b/(2^K-A)$. A tier is the least depth of calls to earlier certificates, relative to the [fixed base](#report-21.1). The original start remains the target between calls. A gap means the chosen test could not certify descent."
   },
   {
     "id":"checks","chapter":4,"title":"What a finite computation can certify",

@@ -143,6 +143,12 @@ Opening a row reveals the statement and its proof links in one click.
   any needed setup for each of the [135 guide headings](../../guide/guide_theorems.json)
   from the assembled Markdown. These are references into existing text.
   Check the boundaries when changing the guide.
+* [Notes](register/notes.json) give the content of selected unnumbered
+  results, counterexamples and measurements from the longer sources.
+  Search by N-number, for instance [N27](statements.html#note-N27)
+  for an example of the extra bit needed to check the end of a run.
+  Use a stable number and a distinctive line of the cited file in
+  `at`. The renderer finds the line number or asks for a new anchor.
 * [Topics](register/topics.json) supply short introductions to the
   notation. [Proof links](register/proofs.json) distinguish full and
   partial formalizations. Historical results link to the original

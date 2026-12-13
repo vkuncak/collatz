@@ -67,7 +67,7 @@ output{margin-right:auto}
 <nav><a href="index.html">Collatz in Lean</a><a href="results.html">Results by question</a><a href="related-work.html">Related work</a><a href="lemma-index.html">Lean names</a><a href="sources.html">Find a source</a></nav>
 <main>
 <header><h1>Statement register</h1>
-<p>Begin with the <a href="results.html">ten highlights</a> for a short route. This register also includes intermediate results and earlier versions. It collects the <!-- guide --> numbered statements from the guide and the <!-- report --> numbered entries from the report, including definitions and examples. The numbers and notation belong to the respective sources. Follow a source link for the surrounding definitions and hypotheses.</p>
+<p>Begin with the <a href="results.html">ten highlights</a> for a short route. This register also includes intermediate results and earlier versions. It collects the <!-- guide --> numbered statements from the guide and the <!-- report --> numbered entries from the report, including definitions and examples. Another <!-- notes --> notes bring together unnumbered results, examples, counterexamples and experiments. Their identifiers start with N. Report and guide numbers and notation belong to the respective sources. Follow a source link for the surrounding definitions and hypotheses.</p>
 <div class="key"><p><strong>Lean</strong> links to the formal statement or the lemmas that together give it. A conditional theorem still needs its hypotheses. <strong class="history">Historical Lean</strong> points to the earlier set-theoretic formalization under its ambient assumptions, outside this book’s Lean build.</p>
 <p><strong class="written">[NoLean]</strong> means the project gives no full Lean proof here. Partial links identify component results you can check. This label also appears on unformalized definitions and examples. A written proof and an open question have different status.</p></div>
 </header>
@@ -75,7 +75,7 @@ output{margin-right:auto}
 <label class="wide">Find a statement<input type="search" id="find" placeholder="S55, 64.1, density, rank_linear…" autocomplete="off"></label>
 <label>Chapter<select id="chapter"><option value="">All chapters</option><!-- chapters --></select></label>
 <label class="wide">Topic<select id="topic"><option value="">All topics</option><!-- options --></select></label>
-<label>Source<select id="corpus"><option value="">Both sources</option><option value="guide">Guide</option><option value="report">Report</option></select></label>
+<label>Source<select id="corpus"><option value="">All sources</option><option value="guide">Guide</option><option value="report">Report</option><option value="note">Notes</option></select></label>
 <label>Formalization<select id="kind"><option value="">All</option><option value="lean">Lean</option><option value="history">Historical Lean</option><option value="partial">Partial Lean</option><option value="written">Written only</option><option value="unformalized">All [NoLean]</option></select></label>
 <div class="stats"><output id="count" for="find chapter topic corpus kind"></output><button id="clear" type="button">Reset</button><button id="expand" type="button">Open shown</button><button id="fold" type="button">Fold all</button></div>
 </div>
@@ -108,7 +108,7 @@ output{margin-right:auto}
  function filter(){
    const key=norm(query.value).trim();
    const words=key.split(/\s+/);
-   const exact=key.match(/^(?:(?:guide|report)[- ])?([a-z]\d+|(?:[a-z]|\d+)\.\d+)$/);
+   const exact=key.match(/^(?:(?:guide|report|note)[- ])?([a-z]\d+|(?:[a-z]|\d+)\.\d+)$/);
    let total=0;
    for(const {s,items} of sections){
      const eligible=(!chapter.value || chapter.value===s.dataset.chapter) && (!topic.value || topic.value===s.id);

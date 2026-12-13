@@ -35,6 +35,27 @@ def expand(spec, guide):
             yield prefix + str(i)
 
 
+def supplements(book):
+    """Short statements drawn from notes and unnumbered discussions.
+
+    Resolve a distinctive line of the cited source at build time. Moving a
+    paragraph updates the link, and editing the anchor prompts another look.
+    """
+    root = book.parents[1]
+    records = json.loads((book / "register/notes.json").read_text())
+    for row in records:
+        number = row["number"]
+        path = (root / row["source"]).resolve()
+        if not re.fullmatch(r"N[1-9]\d*", number) or not path.is_relative_to(root):
+            raise reader.RenderError(f"Invalid note {number}")
+        lines = path.read_text().splitlines()
+        loc = [i for i, s in enumerate(lines, 1) if row["at"] in s]
+        if len(loc) != 1:
+            raise reader.RenderError(f"Check the citation for {number} in {row['source']}")
+        row.update(id="note-" + number, line=loc[0])
+    return records
+
+
 def assignments(book, rows):
     topics = json.loads((book / "register/topics.json").read_text())
     seen = {}
@@ -45,7 +66,11 @@ def assignments(book, rows):
                 if n in seen:
                     raise reader.RenderError(f"Duplicate topic for {n}")
                 seen[n] = t
+    by_id = {t["id"]: t for t in topics}
     for item in rows:
+        if "topic" in item:
+            by_id[item["topic"]]["rows"].append(item)
+            continue
         label = item["number"].split(".")[0]
         if label not in seen:
             raise reader.RenderError(f"Missing topic for {label}")
@@ -100,7 +125,8 @@ def formal_links(root, refs, proof):
 def write(book, refs, output):
     guide = guide_statements.collect(book)
     report = report_statements.collect(book)
-    rows = guide + report
+    notes = supplements(book)
+    rows = guide + report + notes
     topics = assignments(book, rows)
     proofs = proof_map(book, rows)
     results = {r["id"] for r in json.loads((book / "results.json").read_text())}
@@ -125,7 +151,7 @@ def write(book, refs, output):
             raise reader.RenderError("Unexpected formatting in " + key)
         title = title.removeprefix("<p>").removesuffix("</p>")
         mark = f'<span class="designation {kind}">{LABELS[kind]}</span>'
-        where = BLOB + row["source"] + "#L"
+        where = source_index.github(row["source"]) + "#L"
         source = f'<a href="{where}{row["line"]}">Source</a>'
         if row.get("proof_line"):
             source += f' · <a href="{where}{row["proof_line"]}">Written proof</a>'
@@ -172,10 +198,11 @@ def write(book, refs, output):
     fields = {"topics": "\n".join(parts), "options": "".join(options),
               "chapters": "".join(f'<option value="{n}">{n}</option>' for n in chapters),
               "katex-css": reader.embedded_katex_css(), "katex-js": reader.embedded_katex_js(),
-              "open-css": reader.OPEN_QUESTION_STYLE, "guide": str(len(guide)), "report": str(len(report))}
+              "open-css": reader.OPEN_QUESTION_STYLE, "guide": str(len(guide)), "report": str(len(report)),
+              "notes": str(len(notes))}
     template = (Path(__file__).parent / PAGE).read_text()
     for name, value in fields.items():
         template = template.replace(f"<!-- {name} -->", value)
     output.write_text(template)
-    return {"guide": len(guide), "report": len(report), "topics": len(topics),
+    return {"guide": len(guide), "report": len(report), "notes": len(notes), "topics": len(topics),
             "labels": dict(counters), "expressions": expressions}

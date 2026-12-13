@@ -185,7 +185,7 @@ def render(dest: Path) -> None:
     related = literature.write(BOOK, refs, dest / literature.PAGE)
     print(f"{related['topics']} literature topics, {related['bibliography_entries']} references")
     register = statement_index.write(BOOK, refs, dest / statement_index.PAGE)
-    print(f"{register['guide']} guide entries, {register['report']} report entries")
+    print(f"{register['guide']} guide entries, {register['report']} report entries, {register['notes']} notes")
     sources = source_index.write(BOOK, modules, refs, dest / source_index.PAGE)
     print(f"{sum(sources.values())} declaration and source lookups")
     for filename in (reader.LEMMA_INDEX_PAGE, results_index.PAGE, literature.PAGE, statement_index.PAGE,

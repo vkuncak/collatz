@@ -19,6 +19,8 @@ input,select,button{font:inherit;color:inherit;background:#fff;border:1px solid 
 h2 a{color:#804425}article{border-top:1px solid #c7d5cb;padding:1.1rem 0;scroll-margin-top:1.2rem}
 article:target{box-shadow:inset 3px 0 #41775e;padding-left:.8rem;background:#f0f4ee}
 .no-lean{font:650 .8rem/1.4 system-ui,sans-serif;color:#784322}
+.views{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0 .5rem}.views button{font:600 .86rem system-ui,sans-serif;min-height:2.4rem;height:auto}
+.views button[aria-pressed=true]{color:white;background:#285a45;border-color:#285a45}
 h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inherit;text-decoration:none}h3 a:hover{text-decoration:underline}
 .type{float:right;margin:.1em 0 .5em 1em;color:#275d46;font-size:.74rem;border-radius:.23rem;padding:.16em .6em;background:#dfede2}
 .mixed,.written{color:#71411c;background:#f2e7d8}.body{clear:both}.body p{margin:.55em 0}.theorems{display:flex;gap:.38rem .8rem;flex-wrap:wrap}.theorems a,code{font: .8rem/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.scope{margin:.45em 0;color:#58665b;font-weight:400}.math-display{overflow:auto}.katex{font-size:1.06em}
@@ -29,8 +31,11 @@ h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inheri
 </style></head><body>
 <nav aria-label="Book navigation"><a href="index.html">Collatz in Lean</a><a href="lemma-index.html">Full lemma index</a></nav>
 <main><header><h1>Results by question</h1>
-<p>This index of non-subsumed results gives the strongest conclusion we have checked for each question in the book. We keep results with different hypotheses, clocks or size bounds separate. These are editorial judgments about subsumption. The <a href="lemma-index.html">full index</a> keeps intermediate lemmas and earlier bounds.</p>
+<p>The highlights give a first route through the book. Select <strong>All questions</strong> for the strongest statements under different hypotheses. Search and filters always use the whole index. Earlier bounds and intermediate lemmas remain in the <a href="lemma-index.html">lemma index</a>.</p>
 <p>Select a Lean name to open its statement and proof. <strong class="no-lean">[NoLean]</strong> means that the full statement still relies on a written argument. Some of its steps may have Lean proofs, listed below it. “Lean with Mathlib” refers to the separate analysis project. When a proof takes a named hypothesis, Lean checks the implication and the assumption remains explicit.</p></header>
+<div class="views" role="group" aria-label="Which results to show" hidden>
+<button id="highlights" aria-pressed="true">Highlights (<!-- featured -->)</button>
+<button id="everything" aria-pressed="false">All questions (<!-- count -->)</button></div>
 <div class="filters">
 <label>Search this index<input id="query" type="search" autocomplete="off" placeholder="Topic or Lean name"></label>
 <label>Chapter<select id="chapter"><option value="">All chapters</option><!-- options --></select></label>
@@ -51,13 +56,18 @@ h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inheri
   for (const m of document.querySelectorAll("[data-tex]")) {
     katex.render(m.dataset.tex,m,{displayMode:m.classList.contains("math-display"),trust:false,throwOnError:true});
   }
+  let highlights = true;
+  const views=document.querySelector(".views");
+  views.hidden=false;
   const filter = () => {
+    el("highlights").setAttribute("aria-pressed", String(highlights));
+    el("everything").setAttribute("aria-pressed", String(!highlights));
     let n=0;
     const words=query.value.trim().toLowerCase().split(/\s+/);
     for (const {section,rows} of groups) {
       const before=n;
       for (const {node,text} of rows) {
-        node.hidden = !!((kind.value && kind.value !== node.dataset.kind)
+        node.hidden = !!((highlights && !node.dataset.featured) || (kind.value && kind.value !== node.dataset.kind)
           || (chapter.value && chapter.value !== section.dataset.chapter)
           || !words.every(w=>text.includes(w)));
         if (!node.hidden) n++;
@@ -66,17 +76,31 @@ h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inheri
     }
     el("total").textContent = n === 0 ? "No matches. Try a shorter term or reset the filters." : n + (n === 1 ? " result" : " results");
   };
-  const reset = () => { query.value=chapter.value=kind.value="";filter(); };
+  const reset = (featured = true) => {
+    highlights = featured;
+    query.value=chapter.value=kind.value="";
+    filter();
+  };
   const reveal = () => {
     const target=el(location.hash.slice(1));
-    if (!target || target.tagName !== "ARTICLE") return;
-    if (target.hidden) reset();
+    if (!target) return;
+    if (target.tagName === "SECTION") {
+      highlights=false;
+      chapter.value=target.dataset.chapter;
+      query.value=kind.value="";
+      filter();
+    } else if (target.tagName === "ARTICLE") {
+      if (target.hidden) reset(false);
+    } else return;
     document.fonts.ready.then(()=>target.scrollIntoView());
   };
-  query.addEventListener("input",filter);
-  chapter.addEventListener("change",filter);
-  kind.addEventListener("change",filter);
-  el("clear").addEventListener("click",reset);
+  const allFiltered = () => {highlights=false; filter();};
+  query.addEventListener("input",allFiltered);
+  chapter.addEventListener("change",allFiltered);
+  kind.addEventListener("change",allFiltered);
+  el("clear").addEventListener("click",()=>reset());
+  el("highlights").addEventListener("click",()=>reset());
+  el("everything").addEventListener("click",()=>reset(false));
   addEventListener("hashchange",reveal);
   filter(); reveal();
 })();

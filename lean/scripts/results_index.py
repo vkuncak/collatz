@@ -45,6 +45,7 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
     sections, totals = defaultdict(list), Counter()
     definitions = set()
     expressions = 0
+    featured = 0
     for row in paths:
         anchor = row["id"]
         chapter = row["chapter"]
@@ -88,11 +89,14 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
             if not path.is_relative_to(root) or not path.is_file():
                 raise reader.RenderError(f"Missing written source for {anchor}: {source}")
             note += f'<p class="scope">Repository proof <code>{escape(source)}</code></p>'
-        statement, _, _, meta = reader.render_markdown(row["statement"], "result-" + anchor)
+        statement, _, _, meta = reader.render_markdown(row["statement"], "result-" + anchor,
+                                                        references=references, page=PAGE)
         expressions += meta["rendered_expression_count"]
+        feature = ' data-featured="true"' if row.get("featured") else ""
+        featured += bool(feature)
         label = '<span class="no-lean">[NoLean]</span> ' if source else ""
         sections[chapter].append(
-            f'<article id="r-{anchor}" data-kind="{kind}">'
+            f'<article id="r-{anchor}" data-kind="{kind}"{feature}>'
             f'<div class="type {kind}">{KINDS[kind]}</div>'
             f'<h3><a href="#r-{anchor}">{label}{escape(row["title"])}</a></h3>'
             f'<div class="body">{statement}</div>'
@@ -108,9 +112,9 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
     template = (Path(__file__).parent / "results.html").read_text(encoding="utf-8")
     for key, value in {
         "katex-css": reader.embedded_katex_css(), "katex-js": reader.embedded_katex_js(),
-        "count": str(len(seen)), "options": options, "sections": blocks,
+        "count": str(len(seen)), "featured": str(featured), "options": options, "sections": blocks,
     }.items():
         template = template.replace(f"<!-- {key} -->", value)
     output.write_text(template, encoding="utf-8")
-    return {"entries": len(seen), "proofs": dict(totals), "linked_lemmas": len(linked),
+    return {"entries": len(seen), "highlights": featured, "proofs": dict(totals), "linked_lemmas": len(linked),
             "linked_definitions": len(definitions), "subsumed": sorted(covered), "expressions": expressions}

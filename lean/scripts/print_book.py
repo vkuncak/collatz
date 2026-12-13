@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""Produce the optional print edition from the generated HTML, without a PDF manuscript."""
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+from html import escape
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from urllib.parse import quote, unquote, urlsplit
+
+sys.dont_write_bytecode = True
+import fitz
+from lxml import html
+from playwright.sync_api import sync_playwright
+
+import render_textbook as reader
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+BOOK = ROOT / "book"
+DEFAULT = BOOK / "Collatz-in-Lean.pdf"
+STYLE = HERE / "book_print.css"
+
+
+def digest():
+    h = sha256()
+    for p in sorted(BOOK.glob("*.html")) + [STYLE, Path(__file__)]:
+        h.update(p.name.encode() + b"\0" + p.read_bytes())
+    return h.hexdigest()
+
+
+def page(name):
+    return html.parse(str(BOOK / name), html.HTMLParser(encoding="utf-8")).getroot()
+
+
+def markup(node):
+    return html.tostring(node, encoding="unicode", with_tail=False)
+
+
+def one(node, xpath):
+    child, = node.xpath(xpath)
+    return child
+
+
+def toc(rows):
+    return '<div class="toc">' + "".join(
+        f'<a href="#{key}"><span class="num">{n}</span>{escape(title)}'
+        f'<span class="page" data-page="{key}">000</span></a>'
+        for key, n, title in rows) + "</div>"
+
+
+class Edition:
+    def __init__(self, ref):
+        self.repo = "https://github.com/vkuncak/collatz/blob/" + quote(ref, safe="/") + "/"
+        self.chapters = []
+        self.destinations = {}
+        self.bookmarks = []
+        self.highlights = []
+        self.register = []
+        self.lean = {}
+        self.book_title = reader.BOOK_TITLE
+        self.sections = 0
+        self.results = 0
+
+    def front(self):
+        index = page("index.html")
+        figure = markup(one(index, "//figure"))
+        routes = markup(one(index, "//aside[@class='routes']"))
+        question = escape(one(index, "//header/div/p").text_content())
+        chapters = [(key, n, title) for key, n, title, _ in self.chapters]
+        back = [("questions", "A", "Results by question")] + self.register
+        highlights = [(key, str(i), title) for i, (key, title) in enumerate(self.highlights, 1)]
+        return f"""
+        <div class="title-page" id="cover">
+          <div><p class="kicker">Number theory &nbsp; / &nbsp; Lean 4</p>
+          <h1>{escape(self.book_title)}</h1><p class="question">{question}</p></div>
+          {figure}
+          <div class="authority"><p><strong>The HTML book and Lean sources are authoritative.</strong></p>
+          <p>This PDF is a conventional fallback for reading or printing. It is generated from the
+          same material. The <a href="{self.repo}lean/book/README.md">HTML edition</a> has the searchable
+          text and expandable Lean proofs. The Collatz conjecture remains open.</p>
+          <p><a href="#contents">Contents</a> &nbsp; · &nbsp; <a href="#paths">Reading paths</a></p></div>
+        </div>
+        <div class="front" id="contents"><p class="kicker">Reading guide</p><h1>Contents</h1>
+        {toc(chapters)}<h2>Reference</h2>{toc(back)}
+        <p>Select a title or page number to jump to it. In the chapters, names in
+        parentheses link to the corresponding Lean source. The proofs and definitions
+        use the notation shown in the HTML book.</p></div>
+        <div class="front" id="paths"><p class="kicker">Reading guide</p><h1>Two ways into the book</h1>
+        {routes}<h2>Highlights</h2>
+        {toc(highlights)}
+        <p><strong class="no-lean">[NoLean]</strong> means that the full statement needs a written argument.
+        An implication proved in Lean can still have an explicit mathematical hypothesis.</p>
+        </div>"""
+
+    def read_chapter(self, path):
+        root = page(path.name)
+        num = int(path.stem[-2:])
+        key = f"ch-{num}"
+        self.destinations[path.name] = key
+        title = one(root, "//h1[@class='book-title']")
+        one(title, "./span").drop_tree()
+        title = title.text_content().strip()
+        self.bookmarks.append((1, f"{num}. {title}", key))
+        subtitle = one(root, "//p[@class='book-subtitle']").text_content()
+        overview = one(root, "//section[@id='overview']")
+        overview.set("id", f"intro-{num}")
+        overview.set("aria-labelledby", f"intro-title-{num}")
+        one(overview, "./h2").set("id", f"intro-title-{num}")
+        pieces = [f'<div class="print-chapter" id="{key}"><p class="kicker">Chapter {num}</p>'
+                  f'<h1>{escape(title)}</h1><p class="subtitle">{escape(subtitle)}</p>',
+                  markup(overview)]
+        for j, section in enumerate(root.xpath("//section[@class='book-module']"), 1):
+            sid = section.get("id")
+            heading = one(section, "./header/h2").text_content().strip()
+            self.bookmarks.append((2, f"{num}.{j}  {heading}", sid))
+            for item in section.xpath(".//details[@id and contains(@class,'lean-code')]"):
+                loc = one(item, ".//span[@class='code-locator']").text_content()
+                file, lines = loc.rsplit(":", 1)
+                self.lean[item.get("id")] = self.repo + "lean/" + file + "#L" + re.split(r"[-–]", lines)[0]
+            pieces.append(f'<div class="lesson" id="{sid}"><h2><span class="section-no">'
+                          f'<a href="#{sid}">{num}.{j}</a></span>{escape(heading)}</h2>')
+            for p in section.xpath("./div[@class='narrative']"):
+                for node in p.xpath(".//details"):
+                    node.tag = "div"
+                    one(node, "./summary").tag = "h4"
+                pieces.append(markup(p))
+            pieces.append("</div>")
+            self.sections += 1
+        pieces.append("</div>")
+        self.chapters.append((key, str(num).zfill(2), title, "".join(pieces)))
+
+    def questions(self):
+        self.bookmarks.append((1, "Results by question", "questions"))
+        root = page("results.html")
+        pieces = ['<div class="results" id="questions"><p class="kicker">Reference A</p>'
+                  '<h1>Results by question</h1>',
+                  markup(one(root, "//main/header/p[last()]"))]
+        for s in root.xpath("//main/section"):
+            heading = one(s, "./h2").text_content().strip()
+            self.bookmarks.append((2, heading, s.get("id")))
+            pieces.append(f'<div class="results-section" id="{s.get("id")}">{markup(one(s, "./h2"))}')
+            for item in s.xpath("./article"):
+                key = item.get("id")
+                title = one(item, "./h3").text_content()
+                if item.get("data-featured"):
+                    self.highlights.append((key, title))
+                pieces.append(f'<div class="result" id="{key}">')
+                for p in item.xpath("./div[contains(@class,'type ')] | ./h3 | ./div[@class='body']"):
+                    pieces.append(markup(p))
+                links = [markup(a) for a in item.xpath("./div[@class='theorems']/a")]
+                for d in item.xpath("./details[@class='analysis-code']"):
+                    loc = one(d, "./p[@class='scope']").text_content()
+                    name = one(d, "./summary").text_content()
+                    declaration = one(d, "./pre/code").text_content()
+                    source = (ROOT.parent / loc).read_text()
+                    if source.count(declaration) != 1:
+                        raise ValueError(f"Cannot locate {name} in {loc}")
+                    line = source.count("\n", 0, source.index(declaration)) + 1
+                    links.append(f'<a href="{self.repo}{escape(loc)}#L{line}">{escape(name)}</a>')
+                if links:
+                    pieces.append('<div class="proof-links">' + " · ".join(links) + '</div>')
+                for p in item.xpath("./p[@class='scope']/code"):
+                    loc = p.text_content()
+                    pieces.append(f'<p class="source"><a href="{self.repo}{escape(loc)}">{escape(loc)}</a></p>')
+                pieces.append("</div>")
+                self.results += 1
+            pieces.append("</div>")
+        pieces.append("</div>")
+        return "".join(pieces)
+
+    def document(self):
+        self.bookmarks = [(1, self.book_title, "cover"), (1, "Contents", "contents"),
+                          (1, "Reading paths", "paths")]
+        for path in sorted(BOOK.glob("Chapter??.html")):
+            self.read_chapter(path)
+        results = self.questions()
+        raw = self.front() + "".join(c[3] for c in self.chapters) + results
+        root = html.fragment_fromstring(raw, create_parent="main")
+        ids = set()
+        for n in root.xpath(".//*[@id]"):
+            key = n.get("id")
+            if key in ids:
+                raise ValueError("Duplicate print anchor " + key)
+            ids.add(key)
+        for node in root.xpath(".//a[@href]"):
+            link = urlsplit(node.get("href"))
+            if link.scheme:
+                continue
+            key = unquote(link.fragment) or self.destinations.get(link.path)
+            if key in self.lean:
+                node.set("href", self.lean[key])
+            elif key in ids:
+                node.set("href", "#" + key)
+            else:
+                raise ValueError(f"Missing print destination {node.get('href')}")
+        return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                f'<title>{escape(self.book_title)}</title><style>{reader.embedded_katex_css()}</style>'
+                f'<style>{STYLE.read_text()}</style></head><body>{markup(root)}'
+                f'<script>{reader.embedded_katex_js()}</script></body></html>')
+
+# Constrain each single unbreakable formula to its own column. A display
+# can be shorter than the text measure when it sits in a list or a table.
+PREPARE = r"""async () => {
+  for (const m of document.querySelectorAll("[data-tex]")) {
+    katex.render(m.dataset.tex, m, {output:"html",strict:"ignore",throwOnError:true,trust:false,
+      displayMode:m.classList.contains("math-display")});
+  }
+  for (const f of document.fonts) if(f.status==="loading")await f.loaded;
+  await document.fonts.ready;
+  const small=[];
+  for(const formula of document.querySelectorAll(".katex")){
+    const block = formula.closest("p,td,th,li,pre,div,h1,h2,h3,summary") || document.body;
+    const available = block.clientWidth - 3;
+    const width = Math.max(...Array.from(formula.querySelectorAll(".katex-html>.base"), b=>b.offsetWidth),0);
+    const zone = formula.closest("[data-tex]");
+    if(!zone)continue;
+    const display = zone.classList.contains("math-display");
+    const total = display ? zone.scrollWidth : width;
+    if(total > available+4) {
+      const factor = (available-1)/total;
+      if (factor < .998) {
+        formula.style.fontSize = (parseFloat(getComputedStyle(formula).fontSize)*factor)+"px";
+        if(factor < .77)small.push([factor.toFixed(2),zone.dataset.tex.slice(0,100)]);
+      }
+    }
+  }
+  return {count:document.querySelectorAll("[data-tex]").length,small};
+}"""
+
+
+def print_bytes(edition, chromium):
+    document = edition.document()
+    with sync_playwright() as engine:
+        b = engine.chromium.launch(executable_path=chromium, headless=True)
+        try:
+            p = b.new_page(viewport={"width": 1024, "height": 1440})
+            p.set_default_timeout(120000)
+            p.emulate_media(media="print")
+            p.route("**/*", lambda route: route.abort())
+            p.set_content(document)
+            diagnostics = p.evaluate(PREPARE)
+            print(f"{edition.sections} lessons, {edition.results} results, {diagnostics['count']} expressions",
+                  flush=True)
+            for factor, tex in diagnostics["small"][:12]:
+                print(f"Review scale {factor} for {tex}")
+            previous = {}
+            for _ in range(4):
+                pdf = p.pdf(print_background=True, prefer_css_page_size=True)
+                with fitz.open(stream=pdf, filetype="pdf") as draft:
+                    names = draft.resolve_names()
+                    pagination = {name: item["page"] + 1 for name, item in names.items()}
+                keys = p.eval_on_selector_all("[data-page]", "a=>a.map(n=>n.dataset.page)")
+                pages = {key: pagination[key] for key in keys}
+                if pages == previous:
+                    return pdf
+                p.evaluate("""num=>document.querySelectorAll('[data-page]').forEach(
+                    n=>n.textContent=String(num[n.dataset.page]))""", pages)
+                previous = pages
+            raise ValueError("Unstable table of contents")
+        finally:
+            b.close()
+
+
+def publish(edition, pdf, path):
+    with fitz.open(stream=pdf, filetype="pdf") as doc:
+        names = doc.resolve_names()
+        toc_rows = []
+        for level, title, anchor in edition.bookmarks:
+            if anchor == "cover":
+                toc_rows.append([level, title, 1])
+                continue
+            if anchor not in names:
+                raise ValueError("Missing bookmark target " + anchor)
+            loc = names[anchor]
+            height = doc[loc["page"]].rect.height
+            toc_rows.append([level, title, loc["page"]+1, max(0, height-loc["to"][1]-10)])
+        doc.set_toc(toc_rows, collapse=1)
+        doc.set_metadata({"title": edition.book_title, "subject": "Print fallback for the HTML book",
+                          "producer": "Chromium and PyMuPDF", "keywords": f"reader-sha256={digest()}"})
+        doc.save(path, garbage=3, deflate=True, no_new_id=True)
+
+
+def check(path):
+    with fitz.open(path) as doc:
+        if doc.metadata.get("keywords") != "reader-sha256=" + digest():
+            raise ValueError("Stale PDF. Regenerate it after the HTML or print code changes.")
+        if not all(t in doc[0].get_text() for t in ("authoritative", "conventional fallback")):
+            raise ValueError("The print edition must state its scope on page one")
+        internal = external = 0
+        for i, pg in enumerate(doc):
+            for link in pg.get_links():
+                if link.get("uri", "").startswith(("https://", "http://")):
+                    external += 1
+                elif 0 <= link.get("page", -1) < len(doc):
+                    internal += 1
+                else:
+                    raise ValueError(f"Unresolved PDF link on page {i+1}: {link}")
+        print(f"Checked {len(doc)} pages, {len(doc.get_toc())} bookmarks, "
+              f"{internal} internal and {external} source links")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=DEFAULT)
+    parser.add_argument("--check", action="store_true", help="Check the published edition against its inputs")
+    parser.add_argument("--ref", default="main", help="Git revision for source links")
+    parser.add_argument("--chromium", default=shutil.which("chromium") or shutil.which("google-chrome"))
+    args = parser.parse_args()
+    subprocess.run([sys.executable, "-I", "-S", str(HERE / "render_chapters.py"), "--check"], check=True)
+    if args.check:
+        check(args.output)
+        return
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    edition = Edition(args.ref)
+    data = print_bytes(edition, args.chromium)
+    with TemporaryDirectory(dir=args.output.parent) as temp:
+        fresh = Path(temp) / args.output.name
+        publish(edition, data, fresh)
+        check(fresh)
+        fresh.replace(args.output)
+    print(args.output)
+
+
+if __name__ == "__main__":
+    main()

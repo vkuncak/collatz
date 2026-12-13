@@ -1,5 +1,9 @@
 # Collatz in Lean
 
+**The HTML book and Lean sources are authoritative.** The PDF is a
+conventional fallback for reading and printing. It comes from the same
+generated pages. See [Print edition](#print-edition) below.
+
 Open [index.html](index.html) locally in your browser. GitHub's file
 viewer displays the HTML source. Keep the HTML files together for
 navigation between chapters. Reading requires neither Lean nor a network
@@ -65,7 +69,10 @@ Press `/` inside a chapter to search both layers, or use the
 ## Results by question
 
 The [index of non-subsumed results](results.html) is a reading guide.
-Search by topic or Lean name and filter by chapter or proof type.
+The [contents](index.html) suggest two paths, one through examples
+and one through the main questions. The result list opens with ten
+highlights. Choose **All questions** to browse farther, or search across
+the entire list by topic or Lean name and filter by chapter or proof type.
 The title carries **[NoLean]** when a written argument is still
 needed for the full statement. A mixed entry also lists the formal
 lemmas used in that argument. The optional Mathlib project distinguishes
@@ -119,6 +126,36 @@ The [axiom receipt](../lessons_verification.txt) covers the 19 theorems in
 the three lessons. The module inventory includes all of `lean/Collatz/`.
 The import-only root, the standalone `Check*.lean` drivers and the historical
 projects under `collatz_ordinal/` remain separate.
+
+## Print edition
+
+The PDF generator reads the same HTML pages, including the introduction,
+diagrams, exercises, solutions and result statements. It adds page
+numbers, a linked table of contents and bookmarks. Select a linked Lean
+name to visit the source at the corresponding line on GitHub. The HTML
+edition lets you open the proofs offline. Make content changes in the
+Lean comments, manifests or result entries, then rebuild the HTML first.
+
+Only printing requires extra packages. From `lean/`, use Python 3.12
+in a virtual environment with [these dependencies](../scripts/requirements-print.txt).
+The script uses system Chromium if available. For a separate browser run
+`python3 -m playwright install chromium` and specify its path with
+`--chromium` if necessary. Noto Serif, Noto Sans and DejaVu Sans Mono
+are the preferred fonts. KaTeX is already in the repository.
+
+```sh
+python3 -m pip install -r scripts/requirements-print.txt
+python3 -I -S scripts/render_chapters.py --check
+python3 scripts/print_book.py --ref "$(git rev-parse HEAD)"
+python3 scripts/print_book.py --check
+```
+
+Use the commit that contains the HTML and Lean sources for `--ref`
+so line links survive later edits. The output is `book/Collatz-in-Lean.pdf`.
+Use `--output .lake/preview.pdf` to review a build without changing the
+published copy. The check verifies the HTML, the PDF input fingerprint,
+the authority notice and the structure of the links. It does not need
+network access.
 
 ## Extend a lesson
 

@@ -1,21 +1,22 @@
 {
   "results": {
     "entries": 120,
+    "highlights": 10,
     "proofs": {
       "lean": 88,
       "analysis": 22,
       "mixed": 3,
       "written": 7
     },
-    "linked_lemmas": 336,
-    "linked_definitions": 51,
+    "linked_lemmas": 339,
+    "linked_definitions": 60,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 454
+    "expressions": 488
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
   "modules": 157,
@@ -188,8 +189,8 @@
     }
   ],
   "index_sha256": {
-    "index.html": "27450b652dd11cf0530bbdba86aaaa0799b72ccd527d6f2b4d186c34fb309fff",
+    "index.html": "3757a4aa9bb0e1c7295b0163268c1d56935dcd6a5c4460fab42c4c27969505e9",
     "lemma-index.html": "391d6db83ac39dbe20154b7ecc545cbacc00a9c7c69685179790c053f8faf81f",
-    "results.html": "1dec8da3f27eaf434ec0be5449084a52c4b64c9561f2c982c535a14b950a6044"
+    "results.html": "7ae8d37159783d11f3b1fd3512f5fe69396f71cfd417ccf08a5bb2c5a07e028b"
   }
 }

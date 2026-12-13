@@ -1,5 +1,16 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Landing weights
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues with
+[the shared weight](research_directions/landing-weights-2026-12-13/README.md) and
+[the sharp single gap](research_directions/landing-weights-2026-12-13/SINGLE.md).
+At an incoming landing of index $k$ the weight $1+v_3(4k+3)$
+pays for every mark in the gap shifted one step to the left.
+Across section points the balance is total weight minus explicit
+losses. Read [the 23 verified results](lean/README.md#landing-weights).
+Control of weight over many returns remains open.
+
 ## 13 December 2026 · Comparing the three clocks
 
 On [PR #60](https://github.com/vkuncak/collatz/pull/60) read

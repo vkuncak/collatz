@@ -60,7 +60,7 @@ theorem score_bound {x t : Nat} (endpt : Exceptional (walk t x))
         rw [Nat.add_sub_of_le (by omega)] at add
         omega
 
-private theorem factor_bound {x t : Nat} (above : ∀ i, i < t → 32 < walk i x) :
+theorem factor_bound {x t : Nat} (above : ∀ i, i < t → 32 < walk i x) :
     2^t * 33^(oddCount t x) * walk t x ≤ 100^(oddCount t x) * x := by
   induction t generalizing x with
   | zero => simp [walk,orbit,oddCount]

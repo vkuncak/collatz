@@ -4,6 +4,22 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Landing weights
+
+[One weight controls both clocks](../research_directions/landing-weights-2026-12-13/README.md).
+[LandingMarks](Collatz/LandingMarks.lean) bounds every mark in
+a shifted landing gap using the ternary digits of the endpoint.
+[LandingBalance](Collatz/LandingBalance.lean) proves the exact
+balance identity and the bounds on growing segments and cycles.
+[All 23 checks](landing_balance_verification.txt) use standard
+axioms. The examples attaining both gap bounds are written proofs.
+
+```sh
+lake build Collatz.LandingMarks
+lake env lean CheckLandingBalance.lean
+python3 ../research_directions/landing-weights-2026-12-13/check_single.py
+```
+
 ## Ranking marked returns
 
 [Comparison with shortcut steps, cycles and landings](../research_directions/optimal-prefixes-2026-12-13/CYCLE_RANKS.md)

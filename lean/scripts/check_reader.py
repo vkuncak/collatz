@@ -32,6 +32,15 @@ class Page(HTMLParser):
         self.in_code = False
         self.blocks = {}
         raw = path.read_text(encoding="utf-8")
+        if self.name == "index.html":
+            navs = re.findall(r"<nav\b[^>]*>(.*?)</nav>", raw, re.S)
+            if len(navs) != 2 or navs[0] != navs[1] or "related-work.html" in navs[0]:
+                raise ValueError("Keep the contents page navigation identical at both ends")
+            main = re.search(r"<main>(.*)</main>", raw, re.S)[1]
+            expected = ["related-work.html", "related-work.html#bibliography", "results.html",
+                        "statements.html", "lemma-index.html", "sources.html", "../../complex-explorer/index.html"]
+            if re.findall(r'<a class="chapter" href="([^"]+)">', main)[-len(expected):] != expected:
+                raise ValueError("Missing literature, index or explorer entry in the contents")
         if self.name.startswith("Chapter"):
             overview = re.findall(r'<section class="chapter-overview narrative".*?</section>', raw, re.S)
             if len(overview) != 1 or raw.index(overview[0]) > raw.index('<section class="book-module"'):

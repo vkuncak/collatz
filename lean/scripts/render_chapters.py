@@ -30,21 +30,26 @@ def write_lemma_index(progress: dict, references: reader.ReferenceIndex, output:
     esc = html.escape
     chapters = {f"Chapter{row['chapter']:02d}.html": f"{row['chapter']}. {row['title']}"
                 for row in progress["chapters"] if row["status"] != "pending"}
-    by_chapter: dict[str, list[reader.LemmaEntry]] = {}
-    for entry in sorted(references.lemmas.values(), key=lambda item: item.name.casefold()):
-        by_chapter.setdefault(entry.target.page, []).append(entry)
-    options = ['<option value="">All chapters</option>']
+    # Keep the old file name and all theorem anchors stable for external links.
+    # The same data supply the hover help and the searchable statements.
+    chapters[lean_previews.SOURCE_PAGE] = "Mathlib development"
+    by_chapter = {}
+    for key, (_, decl, target) in references.library.nodes.items():
+        if decl.is_private or decl.kind in {"instance", "example"}:
+            continue
+        by_chapter.setdefault(target.page, []).append((target, references.library.preview(key)))
+    options = ['<option value="">All sections</option>']
     sections = []
     for page, entries in sorted(by_chapter.items()):
         options.append(f'<option value="{esc(page)}">{esc(chapters[page])}</option>')
         articles = []
-        for entry in entries:
-            statement = (f'<div class="english-statement">{entry.statement_html}</div>' if entry.statement_html
-                         else "")
-            lean = (f'<pre><code>{esc(entry.lean)}</code></pre>' if entry.lean else
-                    '<p class="missing">The Lean statement is available in its chapter.</p>')
-            articles.append(f'<article id="{esc(entry.target.anchor)}" class="lemma-entry">'
-                            f'<h3><a class="lemma-name" href="{esc(entry.target.href(""))}">{esc(entry.name)}</a></h3>'
+        for target, entry in sorted(entries, key=lambda pair: pair[1]["title"].casefold()):
+            prose = entry["statementHtml"]
+            statement = f'<div class="english-statement">{prose}</div>' if prose else ""
+            lean = f'<pre><code>{esc(entry["lean"])}</code></pre>'
+            kind = "result" if entry["kind"].split()[-1] in lean_previews.THEOREMS else "definition"
+            articles.append(f'<article id="{esc(target.anchor)}" class="lemma-entry" data-kind="{kind}">'
+                            f'<h3><a class="lemma-name" href="{esc(target.href(""))}">{esc(entry["title"])}</a></h3>'
                             f'{statement}{lean}</article>')
         sections.append(f'<details class="lemma-chapter" data-chapter="{esc(page)}">'
                         f'<summary>{esc(chapters[page])} <span>({len(entries)})</span></summary>'
@@ -54,6 +59,7 @@ def write_lemma_index(progress: dict, references: reader.ReferenceIndex, output:
   const search = document.getElementById("lemma-filter");
   const chapter = document.getElementById("lemma-chapter");
   const status = document.getElementById("lemma-count");
+  const kind = document.getElementById("lemma-kind");
   const groups = Array.from(document.querySelectorAll(".lemma-chapter"), group => ({
     group,
     entries: Array.from(group.querySelectorAll(".lemma-entry"), entry => ({
@@ -77,16 +83,18 @@ def write_lemma_index(progress: dict, references: reader.ReferenceIndex, output:
       const inChapter = !chapter.value || chapter.value === group.dataset.chapter;
       let matches = 0;
       for (const {entry, name} of entries) {
-        const visible = inChapter && name.includes(query);
+        const visible = inChapter && (!kind.value || kind.value === entry.dataset.kind)
+          && name.includes(query);
         entry.hidden = !visible;
         if (visible) matches++;
       }
       group.hidden = !matches;
+      group.querySelector("summary span").textContent = "(" + matches + ")";
       if (matches && (query || chapter.value)) group.open = true;
       if (matches && group.open) typeset(group);
       count += matches;
     }
-    status.textContent = count + (count === 1 ? " statement" : " statements");
+    status.textContent = count + (count === 1 ? " declaration" : " declarations");
   };
   for (const {group} of groups) group.addEventListener("toggle", () => {
     if (group.open) typeset(group);
@@ -97,7 +105,7 @@ def write_lemma_index(progress: dict, references: reader.ReferenceIndex, output:
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const entry = document.getElementById(id);
     if (!entry?.classList.contains("lemma-entry")) return;
-    search.value = chapter.value = "";
+    search.value = chapter.value = kind.value = "";
     filter();
     entry.closest("details").open = true;
     typeset(entry);
@@ -105,24 +113,28 @@ def write_lemma_index(progress: dict, references: reader.ReferenceIndex, output:
   };
   search.addEventListener("input", filter);
   chapter.addEventListener("change", filter);
+  kind.addEventListener("change", filter);
   window.addEventListener("hashchange", showTarget);
   showTarget();
 })();
 '''
     css = '''
-:root{color-scheme:light}*{box-sizing:border-box}body{max-width:1050px;margin:0 auto;padding:32px 24px 70px;background:#fcfbf8;color:#26332c;font:18px/1.6 Georgia,serif}a{color:#275f4b;text-underline-offset:.2em}h1{margin-bottom:.3rem}h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere;font-family:monospace}.filters{display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin:1.25rem 0}.filters label{display:grid;font:600 .9rem/1.5 system-ui,sans-serif}.filters input,.filters select{font:inherit;padding:.45rem;border:1px solid #aab8af;border-radius:.25rem;max-width:100%}.filters input{width:min(28rem,80vw)}.lemma-chapter{border-top:1px solid #d9dfd8;padding:.7rem 0}.lemma-chapter summary{cursor:pointer;font-weight:700}.lemma-chapter summary span,#lemma-count,.missing{color:#526056}.lemma-entry{padding:1rem 0;border-bottom:1px solid #e7e9e3;scroll-margin-top:1rem}.lemma-entry:target{outline:2px solid #69917e;outline-offset:4px}.lemma-entry pre{font-size:.83rem;line-height:1.5;overflow:auto;padding:.6rem .8rem;background:#f0f1ec;border-radius:.25rem;margin:.5rem 0 0;tab-size:2}.english-statement p,.missing{margin:.45rem 0}.math-display{overflow:auto}[hidden]{display:none!important}@media(max-width:600px){body{padding:20px 18px}}
+:root{color-scheme:light}*{box-sizing:border-box}nav{display:flex;flex-wrap:wrap;gap:.65rem 1rem;justify-content:space-between;padding:1.25rem 0;border-bottom:1px solid #b4c6bc;font:600 .86rem/1.4 system-ui,sans-serif}
+body{max-width:1050px;margin:0 auto;padding:0 24px 70px;background:#fcfbf8;color:#26332c;font:18px/1.6 Georgia,serif}a{color:#275f4b;text-underline-offset:.2em}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;letter-spacing:-.04em;font-weight:400;margin:1.5rem 0 .6rem}
+main>p{max-width:78ch}h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere;font-family:monospace}.filters{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem;padding:.85rem;margin:1.25rem 0;background:#eaf1eb;border-top:2px solid #41775e}.filters label{display:grid;gap:.15rem;flex:1 1 11rem;min-width:0;max-width:100%;font:600 .9rem/1.5 system-ui,sans-serif}.filters input,.filters select{font:inherit;padding:.45rem;border:1px solid #aab8af;border-radius:.25rem;max-width:100%}.filters label:first-child{flex-grow:1.5}.filters label:nth-child(2){flex-grow:2.3}.filters input{width:100%;min-width:0}.filters select{min-width:0;width:100%}.lemma-chapter{border-top:1px solid #d9dfd8;padding:.7rem 0}.lemma-chapter summary{cursor:pointer;font-weight:700}.lemma-chapter summary span,#lemma-count,.missing{color:#526056}.lemma-entry{overflow-wrap:anywhere;padding:1rem 0;border-bottom:1px solid #e7e9e3;scroll-margin-top:1rem}.lemma-entry:target{outline:2px solid #69917e;outline-offset:4px}.lemma-entry pre{font-size:.83rem;line-height:1.5;overflow:auto;padding:.6rem .8rem;background:#f0f1ec;border-radius:.25rem;margin:.5rem 0 0;tab-size:2}.english-statement p,.missing{margin:.45rem 0}.math-display{overflow:auto}[hidden]{display:none!important}@media(max-width:600px){body{padding:0 16px 4rem}.filters{gap:.38rem;padding:.65rem}}
 '''
-    count = len(references.lemmas)
+    count = sum(map(len, by_chapter.values()))
     document = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Lemma index · {reader.BOOK_TITLE}</title>
+<title>Search Lean · {reader.BOOK_TITLE}</title>
 <style>{reader.embedded_katex_css()}</style><style>{css}</style></head>
-<body><nav aria-label="Book navigation"><a href="index.html">{reader.BOOK_TITLE} contents</a> · <a href="results.html">Results by question</a> · <a href="statements.html">Statement register</a> · <a href="sources.html">All declarations and files</a></nav>
-<main><h1>Lemma index</h1><p>Browse theorems by chapter. Documentation appears alongside the Lean statements when available. Select a Lean name to open the checked declaration.</p>
+<body><nav aria-label="Book navigation"><a href="index.html">{reader.BOOK_TITLE}</a><a href="results.html">Results</a><a href="statements.html">Statement register</a><a href="sources.html">Source index</a></nav>
+<main><h1>Search Lean</h1><p>Find a definition or theorem by name. Try <code>landing</code> or <code>mersenne_rises</code>. Select a name to read it in context. For private names or earlier projects, <a href="sources.html#tools">search all sources</a>.</p>
 <div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
-<label>Chapter <select id="lemma-chapter">{"".join(options)}</select></label></div>
-<p id="lemma-count" role="status">{count} statements</p>{"".join(sections)}</main>
+<label>Section <select id="lemma-chapter">{"".join(options)}</select></label>
+<label>Kind <select id="lemma-kind"><option value="">All kinds</option><option value="definition">Definitions</option><option value="result">Theorems and lemmas</option></select></label></div>
+<p id="lemma-count" role="status">{count} declarations</p>{"".join(sections)}</main>
 <script>{reader.embedded_katex_js()}</script><script>{index_js}</script></body></html>
 '''
     output.write_text(document, encoding="utf-8")
@@ -139,6 +151,11 @@ def contents(chapters: list[dict]) -> str:
                     f'<span>{n:02d}</span><div><strong>{html.escape(manifest["title"])}</strong>'
                     f'<p>{html.escape(manifest["subtitle"])}</p></div><span aria-hidden="true">→</span></a>')
     template = (Path(__file__).parent / "contents.html").read_text(encoding="utf-8")
+    quick_links = [("results.html", "Results"), ("lemma-index.html", "Search Lean"),
+                   ("statements.html", "Statement register"),
+                   ("../../complex-explorer/index.html", "Complex explorer")]
+    links = "".join(f'<a href="{url}">{label}</a>' for url, label in quick_links)
+    template = template.replace("<!-- quick-links -->", links)
     template = template.replace("<!-- open-css -->", reader.OPEN_QUESTION_STYLE)
     return template.replace("<!-- chapters -->", "\n".join(rows))
 

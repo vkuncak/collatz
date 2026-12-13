@@ -70,8 +70,26 @@ Nearby names remain available and wrap across the width of the page.
 **Open all Lean** reveals the whole chapter. **Fold all** closes code,
 proofs and source files. **Complete Lean
 source** contains the original module, including imports and comments.
-Press `/` inside a chapter to search both layers, or use the
-[lemma index](lemma-index.html) to look up a theorem across the book.
+Press `/` inside a chapter to search both layers, or use
+[Search Lean](lemma-index.html) to look across the book.
+
+### Choosing an index
+
+After [Related work and bibliography](index.html#literature), the
+[Indices](index.html#indices) part gives four ways to find a result.
+The same shortcuts appear at the top and bottom of the contents page.
+
+| If you know… | Start here |
+| --- | --- |
+| A mathematical question | [Results by question](results.html) starts with ten highlights and groups stronger and weaker versions. |
+| A numbered statement or a result from the notes | The [statement register](statements.html) gives its wording, status and source, including results without a Lean proof. |
+| A Lean name such as `landing` | [Search Lean](lemma-index.html) covers public definitions, theorems and lemmas in the chapters and the optional Mathlib development. Filter by section or kind. The old lemma links still work. |
+| A file, a private helper or a historical declaration | The [source index](sources.html) locates the file or declaration. Use **Used by** to follow a name into later arguments. |
+
+The appendix ends with [Bonus: Complex Extension Fractal](../../complex-explorer/index.html).
+Pick a point and follow its iterates. The two maps agree on integers
+and can behave differently away from them. The colors record finite
+numerical experiments. See the [mathematical conventions](../../complex-explorer/README.md#the-two-maps).
 
 ## Results by question
 
@@ -161,7 +179,7 @@ Opening a row reveals the statement and its proof links in one click.
 
 ## Finding a source
 
-[Find a source](sources.html) searches all public names in the core,
+The [source index](sources.html) searches all public names in the core,
 [optional Mathlib](../../lean-mathlib/README.md) and historical Lean projects.
 Private core helpers have a separate group. Names in the core open
 in their chapters. For the two other collections
@@ -202,7 +220,8 @@ checks module coverage, duplicate public names, Markdown math accounting
 and the visible statement and folded solution of each listed exercise.
 `--check` renders in a temporary directory and compares the pages and report.
 `check_reader.py` rejects nested disclosures and checks local links and
-each embedded source byte for byte. It also checks that each preview
+each embedded source byte for byte. It compares the two navigation bars
+on the contents page and checks the appendix destinations. It checks that each preview
 has a target and that cross-references leave the displayed Lean text
 unchanged. The [summary](chapters.render-report.json)
 counts declarations recognized by the source parser. It does not certify Lean proofs.

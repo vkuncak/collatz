@@ -14,8 +14,9 @@ stays independent of Mathlib.
 modular return test and sharp growth bound, and develops certified search
 before the research chapters. Open `book/index.html` locally and click any
 Lean name for its statement and proof. The prose lives in the Lean files.
-[Results by question](book/results.html) groups non-subsumed conclusions
-separately from the complete [lemma index](book/lemma-index.html).
+[Results by question](book/results.html) groups the strongest conclusions
+under each set of hypotheses. [Search Lean](book/lemma-index.html) includes public definitions,
+theorems and lemmas in the core and Mathlib projects.
 [Related work](book/related-work.html) has a thematic reading guide and
 [searchable references](book/related-work.html#bibliography).
 The HTML book and Lean sources are authoritative. The [print edition](book/README.md#print-edition)

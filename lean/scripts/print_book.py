@@ -61,7 +61,6 @@ class Edition:
         self.destinations = {}
         self.bookmarks = []
         self.highlights = []
-        self.register = []
         self.lean = {}
         self.book_title = reader.BOOK_TITLE
         self.sections = 0
@@ -73,13 +72,27 @@ class Edition:
         figure = markup(one(index, "//figure"))
         routes = markup(one(index, "//aside[@class='routes']"))
         question = "".join(markup(p) for p in index.xpath("//header/div/p"))
-        chapters = [(key, n, title) for key, n, title, _ in self.chapters]
-        back = [("questions", "A", "Results by question")] + self.register
+        # Follow the HTML part order and numbering, including the web-only tools.
+        parts, online = [], []
+        for node in one(index, "//main"):
+            if node.tag == "h2":
+                parts.append((node.text_content(), []))
+            elif node.tag == "a" and node.get("class") == "chapter":
+                link = urlsplit(node.get("href"))
+                key = link.fragment or self.destinations.get(link.path)
+                number = one(node, "./span[1]").text_content()
+                label = one(node, ".//strong").text_content()
+                if key:
+                    parts[-1][1].append((key, number, label))
+                else:
+                    url = ((self.repo + "complex-explorer/README.md") if link.path.startswith("../")
+                           else self.repo + "lean/book/" + link.path)
+                    online.append(f'<a href="{url}">{number} · {escape(label)}</a>')
+        contents = "".join(f"<h2>{escape(heading)}</h2>{toc(items)}" for heading, items in parts)
         highlights = [(key, str(i), title) for i, (key, title) in enumerate(self.highlights, 1)]
         return f"""
         <div class="title-page" id="cover">
-          <div><p class="kicker">Number theory &nbsp; / &nbsp; Lean 4</p>
-          <h1>{escape(self.book_title)}</h1><div class="question">{question}</div></div>
+          <div><h1>{escape(self.book_title)}</h1><div class="question">{question}</div></div>
           {figure}
           <div class="authority"><p><strong>The HTML book and Lean sources are authoritative.</strong></p>
           <p>This PDF is a conventional fallback for reading or printing. It is generated from the
@@ -88,10 +101,9 @@ class Edition:
           <p><a href="#contents">Contents</a> &nbsp; · &nbsp; <a href="#paths">Reading paths</a></p></div>
         </div>
         <div class="front" id="contents"><p class="kicker">Reading guide</p><h1>Contents</h1>
-        {toc(chapters)}<h2>Reference</h2>{toc(back)}
-        <p>Select a title or page number to jump to it. In the chapters, names in
-        parentheses link to the corresponding Lean source. The proofs and definitions
-        use the notation shown in the HTML book.</p></div>
+        {contents}
+        <p class="web-only"><strong>In the HTML edition</strong><br>{" &nbsp; / &nbsp; ".join(online)}</p>
+        <p>Select a title or page number to jump to it. Names in parentheses link to the Lean source.</p></div>
         <div class="front" id="paths"><p class="kicker">Reading guide</p><h1>Two ways into the book</h1>
         {routes}<h2>Highlights</h2>
         {toc(highlights)}
@@ -140,7 +152,7 @@ class Edition:
         self.bookmarks.append((1, "Results by question", "questions"))
         root = page("results.html")
         self.destinations["results.html"] = "questions"
-        pieces = ['<div class="results" id="questions"><p class="kicker">Reference A</p>'
+        pieces = ['<div class="results" id="questions"><p class="kicker">Index C</p>'
                   '<h1>Results by question</h1>',
                   markup(one(root, "//main/header/p[last()]"))]
         for s in root.xpath("//main/section"):
@@ -181,10 +193,8 @@ class Edition:
     def literature(self):
         root = page("related-work.html")
         self.destinations["related-work.html"] = "related-work"
-        self.register.extend([("related-work", "B", "Related work"),
-                              ("bibliography", "C", "Bibliography")])
         self.bookmarks.append((1, "Related work", "related-work"))
-        pieces = ['<div class="register literature" id="related-work"><p class="kicker">Reference B</p>',
+        pieces = ['<div class="register literature" id="related-work"><p class="kicker">Appendix A</p>',
                   markup(one(root, "//main/header"))]
         for item in root.xpath("//section[@class='topic']"):
             self.bookmarks.append((2, one(item, "./h2").text_content(), item.get("id")))
@@ -192,7 +202,7 @@ class Edition:
         self.bookmarks.append((1, "Bibliography", "bibliography"))
         citations = one(root, "//section[@id='bibliography']")
         one(citations, ".//div[@class='filter']").drop_tree()
-        pieces.append('</div><div class="register citations"><p class="kicker">Reference C</p>')
+        pieces.append('</div><div class="register citations"><p class="kicker">Appendix B</p>')
         pieces.append(markup(citations))
         pieces.append("</div>")
         return "".join(pieces)
@@ -200,7 +210,6 @@ class Edition:
     def statements(self):
         root = page("statements.html")
         self.destinations["statements.html"] = "statements"
-        self.register.append(("statements", "D", "Statement register"))
         self.bookmarks.append((1, "Statement register", "statements"))
         entries, contents = [], []
         for section in root.xpath("//main/section"):
@@ -217,7 +226,7 @@ class Edition:
                 corpus, number = item.get("id").split("-", 1)
                 link.text = corpus.title() + " " + number
             entries.append(markup(section))
-        return ('<div class="register statements" id="statements"><p class="kicker">Reference D</p>'
+        return ('<div class="register statements" id="statements"><p class="kicker">Index D</p>'
                 + markup(one(root, "//main/header")) + '<p class="context">By chapter and topic</p>'
                 + toc(contents) + "".join(entries) + '</div>')
 
@@ -226,10 +235,10 @@ class Edition:
                           (1, "Reading paths", "paths")]
         for path in sorted(BOOK.glob("Chapter??.html")):
             self.read_chapter(path)
-        results = self.questions()
         references = self.literature()
+        results = self.questions()
         register = self.statements()
-        raw = self.front() + "".join(c[3] for c in self.chapters) + results + references + register
+        raw = self.front() + "".join(c[3] for c in self.chapters) + references + results + register
         root = html.fragment_fromstring(raw, create_parent="main")
         ids = set()
         for n in root.xpath(".//*[@id]"):

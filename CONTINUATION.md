@@ -1,5 +1,15 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Two-return obstruction
+
+[The two-return theorem](research_directions/landing-weights-2026-12-13/TWO.md)
+rules out retaining just a growing initial segment of the
+predecessors in numerical order. The best intermediate can have
+large height and large ternary valuation. [Lean](lean/README.md#two-first-returns)
+formalizes the unequal lengths argument and its two-return cost.
+Try using the divisibility of $4p+1$ to reconstruct a costly
+intermediate $p$ without walking all cheaper branches.
+
 ## 13 December 2026 · The least source of every first landing
 
 [The exact inverse](research_directions/landing-weights-2026-12-13/MINIMUM.md) computes the

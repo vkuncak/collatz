@@ -4,6 +4,21 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Two first returns
+
+[UnequalClocks](Collatz/UnequalClocks.lean) proves a divisibility
+obstruction on two affine paths of unequal lengths, the resulting
+bound on the shorter path's initial weight and the combined
+inequality for two actual first returns.
+[Three axiom reports](unequal_verification.txt) use standard axioms.
+[The polynomial separation](../research_directions/landing-weights-2026-12-13/TWO.md) has a written proof.
+
+```sh
+lake build Collatz.UnequalClocks
+lake env lean CheckUnequal.lean
+python3 -B ../research_directions/landing-weights-2026-12-13/check_two.py
+```
+
 ## Least first predecessors
 
 [The 48-rule formula](../research_directions/landing-weights-2026-12-13/MINIMUM.md) uses

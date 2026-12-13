@@ -22,6 +22,11 @@ gives the smallest input in the section with a prescribed first
 return. Its word has the form $U1^d0b$, where $d=c(y)-1$ and
 $|U|\le20$. At most eleven inputs are even. Both bounds are sharp.
 
+**Two returns.** [A polynomial separation](TWO.md) shows why
+choosing the smallest predecessor repeatedly fails. Even the
+first $\lfloor y^{1/500}\rfloor$ predecessors in numerical order
+can all cost more than $y^{1/4}$ times the optimal two-step source.
+
 ## The shifted interval
 
 If $a<b$ are consecutive visits to $S$ and $y=x_b$, then

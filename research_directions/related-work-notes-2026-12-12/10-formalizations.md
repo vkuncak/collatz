@@ -104,3 +104,22 @@ isolation would miss the interactions.
 An orbit minimum, a meeting and a first return to the same marked class
 are three different events. Neither density statement settles what one
 particular exceptional orbit does.
+
+## Two other projects that inform the period bound
+
+[Justin Alick](https://github.com/justinalick/collatz-m-cycles-101-lean/tree/d18959450f9acb5c0fa8c54310bc799a636d7db4)
+works with consecutive odd runs from local minima. [Lee Marshall’s
+archived extension](https://doi.org/10.5281/zenodo.24425005)
+explains the [chain of overlapping estimates](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/METHOD.md).
+Our [cycle comparison](../landing-period-2026-12-13/PERIOD.md) adapts
+the idea of constraining growth over several runs. The segments run
+between section visits and can contain many local minima. A low-bit
+test can restart at any intermediate point as soon as enough visits
+have occurred and the potential is small enough.
+
+Marshall’s [`effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63)
+gives an alternative to Rhin for the large-period reduction. At least
+$10^{100}$ odd steps are needed to apply this version. A separate
+Farey comparison handles the entire middle range. This is a use of
+the stated logarithm theorem. We did not rebuild the two developments
+or use their numerical lower bounds on local minima as assumptions.

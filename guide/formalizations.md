@@ -65,3 +65,21 @@ also be checked. This is why the
 rule. In [the digit lesson](../lean/Collatz/RationalDigits.lean),
 `RationalDigits.enters` checks the two tests and `RationalDigits.extra_digits`
 gives the exact count for longer words.
+
+## Following several climbs in succession
+
+[Justin Alick](https://github.com/justinalick/collatz-m-cycles-101-lean)
+and [Lee Marshall](https://doi.org/10.5281/zenodo.24425005) look at
+successive odd runs between local minima. Suppose an unusually long
+run just occurred. The next odd run has to start from an integer
+with very specific arithmetic. Bounding the two runs independently
+throws away this information.
+
+The [period calculation](../research_directions/landing-period-2026-12-13/PERIOD.md)
+applies this idea to a different count. We follow climbs at residue
+26 and record every visit to $20\bmod27$. The proof allows a variable
+number of visits before restarting the estimate. The same source
+gives a second option for the large-period logarithm input, using
+Marshall’s [`effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63).
+See also the [older four-count comparison](../research_directions/related-work-notes-2026-12-12/03-hercher.md)
+for the distinction between local minima and landings.

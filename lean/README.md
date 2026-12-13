@@ -173,6 +173,16 @@ maps (`Spread.later_returns_iff`, `Spread.later_indices_iff`).
 Run `lake build Collatz.LaterRatio` and `lake env lean CheckLaterRatio.lean`.
 All [27 checks](later_ratio_verification.txt) use only standard axioms.
 
+[MinimumStarts](Collatz/MinimumStarts.lean) separates a least failure
+in the section from the minimum on a cycle. It proves a bound for
+five extra falls and an explicit progression, conditional on a
+consecutive verified interval. Run `lake build Collatz.MinimumStarts`
+and `lake env lean CheckMinimumStarts.lean`. See the
+[12 checks](minimum_starts_verification.txt) and
+[exact hypotheses](../research_directions/unequal-returns-2026-12-13/MINIMUM.md).
+The separate [96-landing proof](../research_directions/landing-period-2026-12-13/PERIOD.md)
+uses two external inputs and finite calculations outside Lean.
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

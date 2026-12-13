@@ -1,5 +1,7 @@
 # Collatz research guide
 
+[What does a common return say about cycles and least counterexamples?](cycle_bound.md) This supplement separates the bound of 96 landings from the restricted convergence results beyond $2^{71}$.
+
 [Where else is Collatz being formalized?](formalizations.md) This supplement to the related work follows [the papers behind the code](../research_directions/related-work-notes-2026-12-12/10-formalizations.md) and explains how to recognize a visit by its last three digits in base $3/2$.
 
 [Can a trajectory climb higher by falling occasionally?](coordinated_climbs.md) The new supplement to the guide works through the twenty-step example, successive peaks and the question about a fixed power gain.

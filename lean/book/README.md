@@ -69,6 +69,7 @@ opens the statements and their Lean proofs.
 | [12.8](../Collatz/SpacedReturns.lean) | Why must a smaller rival use at least two jumps? | [One fall per jump](statements.html#note-N60) |
 | [12.9–11](../Collatz/AgreementLimit.lean) | Can the last ten steps control when two paths must agree? | [Bound on falls](statements.html#note-N62) |
 | [12.12–13](../Collatz/LaterRatio.lean) | How much does staying apart through jump two cost? | [Nineteen steps](results.html#r-later-ratio) |
+| [12.14](../Collatz/MinimumStarts.lean) | Which starts beyond the verified interval can we exclude? | [A progression past the next power of two](results.html#r-minimum-starts) |
 
 Try the exercise in each chapter before expanding **Solution**. Click
 a Lean name once to see its documentation, statement and proof together.

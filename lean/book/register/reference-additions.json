@@ -359,6 +359,27 @@
       "venue": "Snapshot on 13 December 2026 · ff09874",
       "kind": "Lean repository",
       "url": "https://github.com/theswordofthemorning/gao-palomar"
+    },
+    {
+      "id": "alick101",
+      "authors": "Justin Alick",
+      "sort": "Alick",
+      "year": 2026,
+      "title": "collatz-m-cycles-101-lean",
+      "venue": "Two consecutive rises and a bound on local minima · d189594",
+      "kind": "Lean repository",
+      "url": "https://github.com/justinalick/collatz-m-cycles-101-lean/tree/d18959450f9acb5c0fa8c54310bc799a636d7db4"
+    },
+    {
+      "id": "marshall111",
+      "authors": "Lee Marshall",
+      "sort": "Marshall",
+      "year": 2026,
+      "title": "collatz-m-cycles: no nontrivial positive Collatz cycle has 111 or fewer local minima (Lean 4)",
+      "venue": "Zenodo",
+      "kind": "Lean repository",
+      "doi": "10.5281/zenodo.24425005",
+      "url": "https://github.com/LeeMarshall1113/collatz-m-cycles/tree/4c5dfafd793e408578ef41d1608aee876587e40d"
     }
   ]
 }

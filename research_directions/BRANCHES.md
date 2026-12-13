@@ -35,6 +35,20 @@ requires different second landings and raises the minimum extra
 time from 14 to 19. The [27 checks](../lean/later_ratio_verification.txt)
 cover both the landing and index formulations.
 
+The [previous checkpoint](https://github.com/vkuncak/collatz/commit/275375d219122be975b3b9cddd16bfb7a2c57470)
+passed [reader CI](https://github.com/vkuncak/collatz/actions/runs/49171376403).
+The publication pass on #67 adds [the cycle bound](landing-period-2026-12-13/PERIOD.md)
+and [the restricted size bounds](unequal-returns-2026-12-13/MINIMUM.md).
+See the [guide](../guide/cycle_bound.md), [report](../research_report/cycle_bound.md)
+and Chapters 2 and 12. The period calculation gives $J\ge96$
+under the published interval and a logarithm bound. Both C++ checks
+matched every row in `windows.txt` and the Python inequalities passed.
+This part is outside Lean. The [12 Lean checks](../lean/minimum_starts_verification.txt)
+include the result for five extra falls, the progression beyond
+$2^{72}$ and the shorter predecessor for seven extra falls.
+There is no claim to enlarge the absolute verified interval.
+The book now lists 146 results, 746 register entries and 151 references.
+
 ## 13 December 2026 · Matching section arrivals
 
 The user merged [#64](https://github.com/vkuncak/collatz/pull/64)

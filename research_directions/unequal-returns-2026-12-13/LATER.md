@@ -33,7 +33,8 @@ $y$, and $f=d-r$ its extra falls. Then
 $$
   f\ge7,\qquad 3^r(y+1)\ge 2^r(128x+167).
 $$
-When $f=7$ the third landings already agree and
+When $f=7$ the displayed size inequality is an equality, the third
+landings already agree and
 $\tau_3(y)=\tau_3(x)+d$. In particular, remaining apart at the
 third landing requires at least eight extra falls.
 
@@ -71,7 +72,21 @@ closed set and agreement by the second landing.
 These are necessary candidates. Each has exactly $s+3$ rises.
 Consequently $f=7$, the preceding $r-3$ steps are all rises and,
 writing $v$ for the ten-step input, $27(v+1)=8(128x+c)$.
-Thus $3^r(y+1)=2^r(128x+c)$. For $f\ge8$ the earlier
+Thus $3^r(y+1)=2^r(128x+c)$.
+
+**Why only 167 survives.** The second row forces $z=27x+41$ and
+the next seven reference steps to be $1101101$. Those steps give
+two visits from $x$ and none from $z$. The resulting values are
+$u,3u+2$ with $u\in S$ and the remaining visit counts agree by
+`Spread.three_visits`. Thus the initial $d$ steps from $y$ must
+already have supplied two visits. No initial rise from $S$ can
+return while the sequence of rises continues. The ten steps from
+815 modulo 1024 supply only one visit, a contradiction
+([the count in Lean](../../lean/Collatz/LastTen.lean)).
+The surviving row also [forces a three-step predecessor](MINIMUM.md)
+in $S$.
+
+For $f\ge8$ the earlier
 estimate $(56/29)^8x\le (3/2)^r(y+1)$ suffices, since
 $x\ge47$. This proves Theorem 4. Theorem 3's necessary inequality
 follows from $128(x+1)<128x+167$ and $r+7\le d$.

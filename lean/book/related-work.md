@@ -206,9 +206,24 @@ tests.
 [Hercher](cite:hercher2023) counts local minima. Read the paper with its
 [2026 corrigendum](cite:herchercorr2026). A landing counts a visit to
 $20\bmod27$, which can occur inside a run. Lower bounds on the two
-counts cannot simply be interchanged. See [the bound of 90 landings and
-the asymptotic result](results.html#r-lap-length). [Our comparison](note:03-hercher)
+counts cannot simply be interchanged. [Our comparison](note:03-hercher)
 also identifies where Hercher’s Lemma 9 gives a smaller-source meeting.
+
+Two Lean projects use the dependence between **successive** runs
+of odd inputs. [Alick](cite:alick101) bounds two consecutive rises.
+[Marshall](cite:marshall111) extends this approach to longer windows.
+Their bounds concern local minima. An idea carries over to our
+[bound of 96 landings](results.html#r-lap-length). At the end of a
+long climb we already know some of the arithmetic of the start of
+the next one. To exploit it we track a residue and a height between
+visits and allow the length of the window to vary.
+
+For very large periods the proof also needs a lower bound on a
+linear form in two logarithms. One route uses [Rhin](cite:rhin1987)
+as quoted by [Siefken, Proposition 31](cite:siefken2015).
+Another uses [Marshall’s theorem `effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63).
+We use the stated input explicitly. The numerical result for landings
+has a written proof and separate computer checks [NoLean].
 
 ## When does the multiplier predict a drop? {#crossing}
 

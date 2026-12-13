@@ -54,6 +54,10 @@
     {
       "path": "Collatz/LaterRatio.lean",
       "title": "The second sharp threshold"
+    },
+    {
+      "path": "Collatz/MinimumStarts.lean",
+      "title": "What the meetings exclude"
     }
   ],
   "expected_exercises": [

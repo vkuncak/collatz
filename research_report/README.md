@@ -1,5 +1,7 @@
 # Collatz reduction certificates and rational coverage
 
+[What does a common return say about cycles and least counterexamples?](cycle_bound.md) This supplement separates the bound of 96 landings from the restricted convergence results beyond $2^{71}$.
+
 [Halving in base 3/2](rational_digits.md) supplements §64. It gives an optimal three-state rule for right-to-left immediate output and the exact number of matching digits after a parity word. See [the other Lean projects and underlying literature](../research_directions/related-work-notes-2026-12-12/10-formalizations.md).
 
 [Coordinated climbs of the shortcut map](coordinated_climbs.md) supplements the PDF with an almost-every-size theorem, upper and lower bounds on windows of initial climbs, a 238-bit witness and the precise scope of the Lean proofs.

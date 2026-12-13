@@ -1,0 +1,63 @@
+# A cycle, a smaller source and an interval
+
+There are two different uses of the word *return*. Return to a
+particular number and you have found a cycle. Return to the set
+$S=20+27\mathbb N$ and you have completed one jump. A hypothetical
+nontrivial positive cycle must visit this set. How many jumps
+would it take for such a cycle to repeat?
+
+## At least 96 landings [NoLean]
+
+Count the initial visit just once. The previous answer of 90
+rises to **96**, conditional on the same published interval and a
+bound for a linear form in two logarithms. This counts the least
+period on the landing map $L$. It also counts the period on
+indices for $F(k)$ defined by $L(27k+20)=27F(k)+20$ when the
+return succeeds. We are discussing cycles away from the stopping
+value. The [book](../lean/Collatz/Loops.lean) proves the qualitative
+correspondence in Lean.
+
+One difficulty is that a single jump can take many steps. For
+example a large climb can spend $r$ steps at residue 26, going
+from $27\cdot2^ru-1$ to $27\cdot3^ru-1$ with $u$ odd. If the
+start is bounded and $r$ is almost as large as possible, $u$ must
+be small. For $u=1$ there is no remaining freedom in the next
+steps. More generally, try both choices for one binary digit of
+$u$ at a time. Each choice determines one more step. Stop testing
+a branch the moment the bound on subsequent growth is good
+enough. This can happen between visits to $S$.
+
+This is where [the idea from the other formalizations](formalizations.md#following-several-climbs-in-succession)
+enters. The count of local minima in those projects differs from
+our count of visits to $S$. The [report](../research_report/cycle_bound.md)
+gives the two external inputs and explains where the finite checks
+enter the proof.
+
+## What can a meeting with a smaller start exclude?
+
+Suppose a trajectory from $y<x$ meets the one from $x$. If $x$
+never reaches 1, neither does $y$. So $x$ cannot be the least
+failure. When both are in $S$ the same argument excludes a least
+failure **in the section**. By contrast $y$ might join a cycle
+from outside, so the difference in their arrival times tells
+us no period.
+
+A further saving comes from starting four steps earlier. Every
+$27k+20$ is reached from $16k+11$. Check $k=0$ to see the word
+$11\to17\to26\to13\to20$. Adding $16k$ to the first number adds
+$27k$ to the last. Thus the entire verified interval through
+$2^{71}$ also covers many larger numbers in $S$.
+
+Combine this observation with [the shortest delay](coordinated_climbs.md#how-much-can-a-smaller-start-catch-up).
+It gives the equality
+$$
+       T^7(43598459+68024448n)=T^{25}(21505819+2^{25}n).
+$$
+The start on the right is below $2^{71}$ whenever $0\le n<2^{46}$.
+So all $2^{46}$ starts on the left reach 1, including some above
+$2^{72}$. There are gaps of more than 68 million between them.
+This is why the calculation does not establish a longer initial
+interval of convergence.
+
+[General lower bounds under the five- and seven-fall hypotheses](../research_directions/unequal-returns-2026-12-13/MINIMUM.md)
+· [Lean proofs with the interval assumption](../lean/Collatz/MinimumStarts.lean).

@@ -27,6 +27,13 @@ It checks the arithmetic of all the correction terms and proves
 that they are relatively small for all sufficiently large endpoints.
 The finite bound `chain_budget` combines these steps with `list_budget`.
 
+[Visits.lean](CollatzAnalysis/Visits.lean) completes the upper bound
+on the actual shortcut and landing maps under that single hypothesis.
+`visits_refined` retains the valuation, self-step and duration estimates.
+`bounded_visits` lets the stopping time vary arbitrarily.
+`fixed_landings` applies to the iterated first return and `many_visits`
+rules out every fixed visit budget for a fixed extra exponent.
+
 Read [the statements and axiom checks](verification.txt) together.
 A parameter of a theorem appears in its type, outside the list reported
 by `#print axioms`. The checks do not supply that parameter.

@@ -1,11 +1,11 @@
 {
   "results": {
-    "entries": 91,
+    "entries": 92,
     "proofs": {
       "lean": 77,
       "written": 9,
       "mixed": 3,
-      "analysis": 2
+      "analysis": 3
     },
     "linked_lemmas": 246,
     "subsumed": [
@@ -13,7 +13,7 @@
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 247
+    "expressions": 248
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
   "modules": 135,
@@ -188,6 +188,6 @@
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
     "lemma-index.html": "27fa5e6539641d002d15e3a2a846b7516d851d2eff857261b1bf117014402cb9",
-    "results.html": "401daff9ec1449ac912507815b164e2a2ebb0849dc77f9c01660a0a0f726f4f7"
+    "results.html": "b6d962df168d2b5716f5a44226706719a507107bb3062e2cb8139c74efb39087"
   }
 }

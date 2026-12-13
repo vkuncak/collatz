@@ -237,3 +237,10 @@ count. In particular $2h+f(y)\le t+A+2J+f(x)$ for the tabulated grade
 $f$ and self-step count $A$. The [conditional finite estimate](../lean-mathlib/CollatzAnalysis/Columns.lean)
 now takes the actual Lean pieces as input and derives both the
 integer precision bound for $A$ and the product bound for the endpoint.
+
+[Visits.lean](../lean-mathlib/CollatzAnalysis/Visits.lean) proves
+`visits_refined`, `bounded_visits`, `fixed_landings` and `many_visits`
+using the single hypothesis `SubspaceAtTwo`. The refined estimates
+in fact need only $y\to\infty$. The [finite error terms](../research_directions/word-growth-2026-12-13/BOUNDED.md#formal-real-estimates)
+give a uniform linear bound on time above the endpoint cutoff.
+The external theorem remains explicit in the [checked types](../lean-mathlib/verification.txt).

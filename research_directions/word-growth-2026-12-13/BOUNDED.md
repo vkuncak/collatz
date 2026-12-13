@@ -231,6 +231,29 @@ This is enough for the exponent argument. The imprecision $2h/r$
 can be absorbed in the same estimate as the decrease from ordinary
 steps, since $r$ can be arbitrarily large.
 
+### Formal real estimates
+
+[Visits.lean](../../lean-mathlib/CollatzAnalysis/Visits.lean) proves
+the full upper bound given only `SubspaceAtTwo`. It obtains a slightly
+stronger uniformity statement. Given $J$ and $\epsilon>0$, put
+$D=1+9(4J+4)$. Once $y+1$ exceeds a cutoff depending only on those
+parameters, all three inequalities hold, with $X_0=\log(x+1)$ and
+$v=v_3(x+1)$,
+$
+\begin{aligned}
+ t &\le 32(X_0+D),\\
+ A+\kappa v &\le (1+\epsilon)X_0+5D,\\
+ \log(y+1)+\kappa(\kappa-1)v+\Delta P
+   &\le(\kappa+\epsilon)X_0+6D.
+\end{aligned}
+$
+One can therefore take the refined asymptotics along **any**
+sequence with $y\to\infty$. Indeed, take $r\ge20$ and
+$\epsilon r\ge65$ in the finite version. Use $h\le t$ and
+$\kappa\le5/3$ to get the coarse time bound, then substitute it
+back to make $2h/r$ affordable. This avoids a rate assumption on
+the intermediate values. See the [checked theorem types](../../lean-mathlib/verification.txt).
+
 ## 4. Attainment at any fixed depth
 
 Fix $j\ge1$, write $i=j-1$, and let $m\ge6$ tend to infinity

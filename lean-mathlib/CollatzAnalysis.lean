@@ -1,1 +1,1 @@
-import CollatzAnalysis.Columns
+import CollatzAnalysis.Visits

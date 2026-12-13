@@ -20,3 +20,11 @@ import CollatzAnalysis
 #print axioms CollatzAnalysis.dominates
 #check CollatzAnalysis.chain_budget
 #print axioms CollatzAnalysis.chain_budget
+#check CollatzAnalysis.visits_refined
+#print axioms CollatzAnalysis.visits_refined
+#check CollatzAnalysis.bounded_visits
+#print axioms CollatzAnalysis.bounded_visits
+#check CollatzAnalysis.fixed_landings
+#print axioms CollatzAnalysis.fixed_landings
+#check CollatzAnalysis.many_visits
+#print axioms CollatzAnalysis.many_visits

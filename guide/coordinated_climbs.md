@@ -252,3 +252,10 @@ $\max(k+n-2J-3,k-n-3)$ steps going from 26 to 26 modulo 27.
 [Lean proves this](../lean/Collatz/VisitPieces.lean) using only the
 residue table and the score. A proposed construction has to find
 these repeated steps as well as the marks.
+
+The [real-log proof in Lean](../lean-mathlib/CollatzAnalysis/Visits.lean)
+gives two tests for approaching this exponent with a fixed number
+of visits. Almost all the steps must be $26\to26$, and $x+1$
+can have only $o(\log x)$ factors of three. Either a positive
+proportion of other steps or a positive proportion of such factors
+forces a smaller exponent. The cutoff in this argument is ineffective.

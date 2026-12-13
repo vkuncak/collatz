@@ -59,3 +59,30 @@ CollatzAnalysis.chain_budget (st : CollatzAnalysis.SubspaceAtTwo) (d r : ℕ) (p
                     r * (u.log2 + 1 + 9 * d) + ((x + 1).log2 + 1 + 2 * Collatz.VisitPieces.rises w) ∧
                   2 ^ Collatz.VisitPieces.duration w * (z + 1) ≤ 2 * ((x + 1) * 3 ^ Collatz.VisitPieces.rises w)
 'CollatzAnalysis.chain_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.visits_refined (st : CollatzAnalysis.SubspaceAtTwo) (J : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ B,
+    ∀ {x t : ℕ},
+      Collatz.VisitPieces.arrivals t x ≤ J →
+        B < Collatz.walk t x + 1 →
+          ↑t ≤ 32 * (CollatzAnalysis.lg (x + 1) + CollatzAnalysis.allowance J) ∧
+            ↑(Collatz.VisitPieces.selfSteps t x) + ↑(Collatz.threes (x + 1)) * CollatzAnalysis.kappa ≤
+                (1 + ε) * CollatzAnalysis.lg (x + 1) + 5 * CollatzAnalysis.allowance J ∧
+              CollatzAnalysis.lg (Collatz.walk t x + 1) +
+                    (CollatzAnalysis.kappa - 1) * (↑(Collatz.threes (x + 1)) * CollatzAnalysis.kappa) +
+                  (1 - CollatzAnalysis.kappa / 2) * (↑t - ↑(Collatz.VisitPieces.selfSteps t x)) ≤
+                (CollatzAnalysis.kappa + ε) * CollatzAnalysis.lg (x + 1) + 6 * CollatzAnalysis.allowance J
+'CollatzAnalysis.visits_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.bounded_visits (st : CollatzAnalysis.SubspaceAtTwo) (J : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    0 < N ∧
+      ∀ (x : ℕ),
+        N ≤ x → ∀ (t : ℕ), Collatz.VisitPieces.arrivals t x ≤ J → ↑(Collatz.walk t x) ≤ ↑x ^ (CollatzAnalysis.kappa + ε)
+'CollatzAnalysis.bounded_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.fixed_landings (st : CollatzAnalysis.SubspaceAtTwo) (j : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N, 0 < N ∧ ∀ (x : ℕ), N ≤ x → ↑(Collatz.orbit Collatz.landing j x) ≤ ↑x ^ (CollatzAnalysis.kappa + ε)
+'CollatzAnalysis.fixed_landings' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.many_visits (st : CollatzAnalysis.SubspaceAtTwo) (J : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    ∀ (x : ℕ),
+      N ≤ x → ∀ (t : ℕ), ↑x ^ (CollatzAnalysis.kappa + ε) < ↑(Collatz.walk t x) → J < Collatz.VisitPieces.arrivals t x
+'CollatzAnalysis.many_visits' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -33,7 +33,10 @@ at `08e8ede`. The [bounded-visit argument](research_directions/word-growth-2026-
 bounds the exponent at **every fixed return depth** by $\log_2 3$
 and identifies the worst-case exponent of the greedy error.
 [The separate project](lean-mathlib/README.md) isolates the
-Subspace Theorem and checks the arithmetic induction. The next
+Subspace Theorem and checks the arithmetic induction. The [finite piece connection](lean-mathlib/CollatzAnalysis/Columns.lean)
+landed at `6ff2c3f`. [Visits.lean](lean-mathlib/CollatzAnalysis/Visits.lean)
+takes the proof through to actual powers on the shortcut and landing
+maps under the single external hypothesis. The next
 target is a growing number of arrivals with controlled source size.
 
 ## 13 December 2026 · Realizing the count and size together

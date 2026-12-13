@@ -3,9 +3,9 @@ import Collatz.Loops
 /-!
 # Two exits and arbitrarily large expanding jumps
 
-The two exceptional inputs in the section are 20 and 128. Their next
-stop is 1. To verify the latter, halve 128 repeatedly. All intermediate
-powers of two miss $S$. At the opposite extreme, $x+1$ containing many
+Among the marked inputs (`InS`), exactly 20 and 128 lead directly
+to 1 (`landing_exits`). To verify the latter, halve 128 repeatedly.
+All intermediate powers of two miss $S$. At the opposite extreme, $x+1$ containing many
 factors of 2 can force a long upward run before the next visit. The
 calculation `landing_burst` isolates the last two steps of that run.
 
@@ -96,6 +96,91 @@ theorem landing_stays {x : Nat} (hx : InS x) :
   have stop := (gap_spec pos).2.2.1
   unfold Stop InS at *
   omega
+
+/-!
+## Which numbers land directly at 1?
+
+Here is a small inverse problem we can solve completely. Fix the output
+1 and ask for all the possible starting values of **one** jump
+(`landing`). This set is the *fibre over 1*. Reaching 1 after many jumps
+is a different question.
+
+Start at 1 and undo one step (`T`) at a time. We may double, and when
+$y\equiv2\bmod3$ we can also go back to $(2y-1)/3$. A branch ends as
+soon as we encounter a mark (`InS`). Pure doubling reaches 128. One
+branch from 8 goes back through 5 and 10 to 20. The two other
+branches reach 3 and 21. These last two are multiples of three, so
+every further inverse step has to double. No such doubling can reach
+a mark. Starting from 1 itself is allowed because its first **positive**
+return goes through 2.
+
+The full list (`TerminalFibre`) therefore has a finite part and two
+infinite sequences. The equivalence (`terminal_fibre`) proves both that
+the list works and that it is exhaustive. For example, $42$ goes
+through $21,32,16,8,4,2$ to 1. By contrast, the next stop from 40 is
+20, even though 40 also eventually reaches 1.
+-/
+
+/-- All candidates for a single landing at 1, without restricting the source. -/
+def TerminalFibre (x : Nat) : Prop :=
+  x ∈ [1, 2, 4, 8, 16, 32, 64, 128, 5, 10, 20] ∨
+  ∃ j : Nat, x = 3 * 2^j ∨ x = 21 * 2^j
+
+private theorem multiple_continue {x : Nat} (pos : 0 < x) (dvd : x % 3 = 0) :
+    landing (2*x) = landing x := by
+  have step : T (2*x) = x := by unfold T; split <;> omega
+  have no : ¬ Stop (T (2*x)) := by rw [step]; unfold Stop InS; omega
+  exact (gap_continue (by omega) no).2.trans (congrArg landing step)
+
+private theorem multiple_terminal {x : Nat} (pos : 0 < x) (dvd : x % 3 = 0) :
+    landing x = 1 ↔ ∃ j : Nat, x = 3 * 2^j ∨ x = 21 * 2^j := by
+  constructor
+  · intro last
+    induction x using Nat.strongRecOn with
+    | ind x ih =>
+      by_cases even : x % 2 = 0
+      · have h : 2*(x/2) = x := by omega
+        have sub := multiple_continue (x:=x/2) (by omega) (by omega)
+        rw [h] at sub
+        obtain ⟨j,hj⟩ := ih (x/2) (by omega) (by omega) (by omega) (sub.symm.trans last)
+        exact ⟨j+1, by rw [Nat.pow_succ]; omega⟩
+      · have step : 2*T x = 3*x+1 := by rw [T, ite_eq_right even]; omega
+        have no : ¬ Stop (T x) := by
+          intro s
+          have := (gap_stop pos s).2
+          omega
+        have tail := (gap_continue pos no).2.symm.trans last
+        have pre := back_to_exit (x:=T x) (t:=gap (T x)) (by omega) tail
+          (gap_spec (T_pos pos)).2.2.2
+        unfold Interior at pre
+        unfold Stop InS at no
+        exact ⟨0, by rw [Nat.pow_zero]; omega⟩
+  · rintro ⟨j,h⟩
+    induction j generalizing x with
+    | zero => rcases h with rfl | rfl <;> decide
+    | succ j ih =>
+      rw [Nat.pow_succ] at h
+      have eq : 2*(x/2) = x := by omega
+      have sub := multiple_continue (x:=x/2) (by omega) (by omega)
+      rw [eq] at sub
+      exact sub.trans (ih (by omega) (by omega) (by omega))
+
+theorem terminal_fibre {x : Nat} (hx : 0 < x) :
+    landing x = 1 ↔ TerminalFibre x := by
+  constructor
+  · intro h
+    by_cases dvd : x % 3 = 0
+    · exact Or.inr ((multiple_terminal hx dvd).mp h)
+    · have pre := back_to_exit (x:=x) (t:=gap x) dvd h (gap_spec hx).2.2.2
+      unfold Interior at pre
+      left
+      simp only [List.mem_cons, List.not_mem_nil]
+      omega
+  · rintro (h | ⟨j,h⟩)
+    · have finite : ∀ y ∈ [1, 2, 4, 8, 16, 32, 64, 128, 5, 10, 20], landing y = 1 := by
+        decide
+      exact finite x h
+    · exact (multiple_terminal hx (by omega)).mpr ⟨j,h⟩
 
 /-- The entire self-loop at residue 26, then 13 and the compulsory return. -/
 theorem run26 (r u x : Nat) (ho : u % 2 = 1) (hr : x%27 = 26)

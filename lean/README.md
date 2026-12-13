@@ -21,6 +21,15 @@ separately from the complete [lemma index](book/lemma-index.html).
 The HTML book and Lean sources are authoritative. The [print edition](book/README.md#print-edition)
 is a conventional PDF fallback generated from the same pages.
 
+The [statement register](book/statements.html) links the guide and report
+back to the book. In Chapter 2, [`rank_linear`](Collatz/Rank.lean)
+bounds the initial search by $128x$. [`terminal_fibre`](Collatz/Branches.lean)
+proves the [inverse description](../research_directions/landing-dynamics-2026-12-12/INVERSE.md)
+of all positive inputs that land at 1 in one jump. Only 20 and 128 are
+in the section. Use `lake build Collatz.Index` and
+`lake env lean CheckReader.lean` to reproduce the
+[axiom inventory](reader_verification.txt).
+
 The new [trace](Collatz/Trace.lean), [growth](Collatz/GrowthLab.lean)
 and [search](Collatz/SearchLab.lean) lessons share the namespace
 `Collatz.Lesson`. See the [19 axiom checks](lessons_verification.txt)

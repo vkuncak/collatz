@@ -1,0 +1,5 @@
+'Collatz.rank_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.terminal_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.landing_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.index_section' depends on axioms: [propext, Classical.choice, Quot.sound]

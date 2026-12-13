@@ -1,22 +1,22 @@
 {
   "results": {
-    "entries": 120,
+    "entries": 121,
     "highlights": 10,
     "proofs": {
-      "lean": 88,
+      "lean": 89,
       "analysis": 22,
       "mixed": 3,
       "written": 7
     },
-    "linked_lemmas": 339,
-    "linked_definitions": 60,
+    "linked_lemmas": 342,
+    "linked_definitions": 62,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 496
+    "expressions": 500
   },
   "register": {
     "guide": 135,
@@ -50,7 +50,7 @@
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
   "modules": 157,
-  "public_declarations": 1788,
+  "public_declarations": 1790,
   "chapters": [
     {
       "module_count": 3,
@@ -69,15 +69,15 @@
     },
     {
       "module_count": 10,
-      "public_declaration_count": 124,
+      "public_declaration_count": 126,
       "source_coverage_exact": true,
-      "narrative_word_count": 1465,
+      "narrative_word_count": 1653,
       "proof_disclosure_count": 3,
       "solution_disclosure_count": 1,
       "manifest_sha256": "debbabdd43b3e9ef6c84fc461b42ad19c504a269f751e6ba705c3806c71ba34a",
-      "html_sha256": "5f8bfdc8754e5aa0fc458231fba257e49826b668dd97460ba5cc9311655fc4dd",
+      "html_sha256": "c5d9b8cc4efa68208647e0d8221f1cdeb90af4bac79d55cf2ee3c25b9b57b5a1",
       "page": "Chapter02.html",
-      "expressions": 85,
+      "expressions": 91,
       "exercises": [
         "2.1"
       ]
@@ -220,8 +220,8 @@
   ],
   "index_sha256": {
     "index.html": "4fd1747a9b90edd672ac9a7d9ae8024467047c71ec56bd210952bd4709890d4c",
-    "lemma-index.html": "7d9d7f681b659f4c1795363d04d2a005da487c335e0672872428f60ae3606b18",
-    "results.html": "238475e4222edfb1ad231b3ff1606df4422adc574611e264a960f7df047d0378",
+    "lemma-index.html": "d9c61b35c27a5611b5541feb97d4cbe2092486d22ef70c1f0270dc4f7948c97b",
+    "results.html": "3036fbed4fb766d88d079c1ba0e367229d4c891f1f706bc510be96b5ca245abb",
     "related-work.html": "e4a9012373a7ebdd2f1bdb5b4af1d38b24f9c645ff7524af3f86186c3b801e1e",
     "statements.html": "f274ce890036544453c5c0b5d86b972d3cc18da9397a1201ae0d78516eec9c98"
   }

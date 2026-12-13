@@ -17,6 +17,11 @@ The first remains valid even if the gap contracts. The second
 accounts for intermediate rises and falls over any number of
 landings.
 
+**The least source of each landing.** [The 48-rule formula](MINIMUM.md)
+gives the smallest input in the section with a prescribed first
+return. Its word has the form $U1^d0b$, where $d=c(y)-1$ and
+$|U|\le20$. At most eleven inputs are even. Both bounds are sharp.
+
 ## The shifted interval
 
 If $a<b$ are consecutive visits to $S$ and $y=x_b$, then

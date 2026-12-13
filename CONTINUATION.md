@@ -1,5 +1,17 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · The least source of every first landing
+
+[The exact inverse](research_directions/landing-weights-2026-12-13/MINIMUM.md) computes the
+least predecessor from the normalized parameter $P=2^d w$,
+where $4f+3=3^d w$ and $3$ does not divide $w$.
+[Lean](lean/README.md#least-first-predecessors) covers all 48
+first-return rules and the existence of a matching rule. Strict
+minimality uses the prefix tree and affine comparison certificate.
+The least failing section member would have at most 11 even
+steps in its first gap. Keep the terminal convention at index zero.
+Test how much one loses by iterating the least predecessor.
+
 ## 13 December 2026 · Visiting the same endpoint
 
 [The short visitor](research_directions/landing-weights-2026-12-13/VISITOR.md)

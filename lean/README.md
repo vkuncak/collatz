@@ -4,6 +4,25 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Least first predecessors
+
+[The 48-rule formula](../research_directions/landing-weights-2026-12-13/MINIMUM.md) uses
+[MinimumTail](Collatz/MinimumTail.lean) for the arbitrary odd run.
+[MinimumRules](Collatz/MinimumRules.lean) proves correctness as a
+first return for every matching row (`feasible`) and existence of a
+matching row (`coverage`). Some row always costs at most $d+11$
+steps, with $d=v_3(4f+3)$ (`exists_short_source`). The first match
+costs at most $d+22$. [Eight axiom reports](minimum_verification.txt)
+use no additional axioms. The first match's **minimality**,
+the sharp bound of 11 even inputs and the densities are written
+arguments with an exact Python certificate.
+
+```sh
+lake build Collatz.MinimumRules
+lake env lean CheckMinimum.lean
+python3 -B ../research_directions/landing-weights-2026-12-13/check_minimum.py
+```
+
 ## Visitors to a landing
 
 [The height estimate](../research_directions/landing-weights-2026-12-13/VISITOR.md) controls all even

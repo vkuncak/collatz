@@ -1,8 +1,12 @@
 # Collatz research guide
 
+[What does a common return say about cycles and least counterexamples?](cycle_bound.md) This supplement separates the bound of 96 landings from the restricted convergence results beyond $2^{71}$.
+
+[Where else is Collatz being formalized?](formalizations.md) This supplement to the related work follows [the papers behind the code](../research_directions/related-work-notes-2026-12-12/10-formalizations.md) and explains how to recognize a visit by its last three digits in base $3/2$.
+
 [Can a trajectory climb higher by falling occasionally?](coordinated_climbs.md) The new supplement to the guide works through the twenty-step example, successive peaks and the question about a fixed power gain.
 
-[Collatz in Lean](../lean/book/README.md) is an offline HTML textbook. Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–11 connect the research to its Lean statements.
+[Collatz in Lean](../lean/book/README.md) is an offline HTML textbook. Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–12 connect the research to its Lean statements.
 
 [Read the guide](collatz_research_guide.md) · [Open the PDF](collatz_research_guide.pdf) · [Read the research report](../research_report/README.md) · [Run the Lean project](../lean/README.md) · [Resume the research](../CONTINUATION.md)
 
@@ -27,7 +31,7 @@ The **13 December 2026** edition includes sparse returns, finite tuples, finite 
 | Compare a landing with a balance record | §§4.28–4.29 | [Report §79](../research_report/sections/shifted_sampling.tex) |
 | Learn the shortcut map, actual words and induction | Chapters 1–3 and §4.1 | [Basic definitions in Lean](../lean/Collatz/Basic.lean) |
 | Compute the first return to 20 modulo 27 | §4.18, Theorem S30, including examples and a proof of termination | [Report §64](../research_report/sections/december_return.tex) and the [Lean evaluator](../lean/Collatz/Return.lean) |
-| Find the nine paper reviews and their mathematical consequences | Chapter 3, the discussion after S27, and the height estimate after D17 | [Individual notes, proofs and checkers](../research_directions/related-work-notes-2026-12-12/README.md) |
+| Find the original nine paper reviews and their mathematical consequences | Chapter 3, the discussion after S27, and the height estimate after D17 | [Individual notes, proofs and checkers](../research_directions/related-work-notes-2026-12-12/README.md) |
 | Compare the densities in the literature | §3.12 | [Report §67](../research_report/sections/landing_prior.tex) and [literature notes](../research_directions/sparse-formalization-2026-12-12/LITERATURE.md) |
 | Compute $F$, the nested ternary tests and the adaptive first return | §§4.19–4.21, S31–S33 | [General theorem in Lean](../lean/Collatz/Sparse.lean) and [worked tests](../research_directions/sparse-formalization-2026-12-12/README.md) |
 | Find a smaller adaptive source and test four initial halvings | §§4.22–4.23, S34–S35 | [Adaptive partners](../research_directions/sparse-descent-2026-12-12/adaptive/README.md) and [bounded mergers](../research_directions/sparse-descent-2026-12-12/inverse/README.md) |

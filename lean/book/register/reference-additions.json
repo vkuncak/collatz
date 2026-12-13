@@ -229,6 +229,157 @@
       "title": "Smaller Collatz sources along the climb leave a positive 3-adic share unpaid",
       "url": "https://rstation.ai/problems/collatz/papers/100/v1",
       "kind": "Agent manuscript"
+    },
+    {
+      "id": "bohm1978",
+      "authors": "Corrado Böhm, Giovanna Sontacchi",
+      "sort": "Böhm",
+      "year": 1978,
+      "title": "On the existence of cycles of given length in integer sequences like xₙ₊₁ = xₙ/2 if xₙ even, and xₙ₊₁ = 3xₙ + 1 otherwise",
+      "venue": "Atti Accad. Naz. Lincei, Rend. Cl. Sci. Fis. Mat. Nat. (8) 64, 260–264",
+      "url": "https://geodesic.mathdoc.fr/item/RLINA_1978_8_64_3_a1/",
+      "label": "Mathdoc archive"
+    },
+    {
+      "id": "gao1993",
+      "authors": "Guo-Gang Gao",
+      "sort": "Gao",
+      "year": 1993,
+      "title": "On consecutive numbers of the same height in the Collatz problem",
+      "venue": "Discrete Mathematics 112, 261–267",
+      "doi": "10.1016/0012-365X(93)90240-T",
+      "url": "https://zbmath.org/179604",
+      "label": "zbMATH review"
+    },
+    {
+      "id": "akiyama2008",
+      "authors": "Shigeki Akiyama, Christiane Frougny, Jacques Sakarovitch",
+      "sort": "Akiyama",
+      "year": 2008,
+      "title": "Powers of rationals modulo 1 and rational base number systems",
+      "venue": "Israel Journal of Mathematics 168, 53–91",
+      "doi": "10.1007/s11856-008-1056-4"
+    },
+    {
+      "id": "marsault2013",
+      "authors": "Victor Marsault, Jacques Sakarovitch",
+      "sort": "Marsault",
+      "year": 2013,
+      "title": "On sets of numbers rationally represented in a rational base number system",
+      "venue": "Algebraic Informatics, 89–100",
+      "url": "https://arxiv.org/abs/1208.5412v2",
+      "doi": "10.1007/978-3-642-40663-8_10"
+    },
+    {
+      "id": "sterinwoods2020",
+      "authors": "Tristan Stérin, Damien Woods",
+      "sort": "Stérin",
+      "year": 2020,
+      "title": "The Collatz process embeds a base conversion algorithm",
+      "venue": "Reachability Problems, 131–147 · expanded arXiv version 2022",
+      "url": "https://arxiv.org/abs/2007.06979v4",
+      "doi": "10.1007/978-3-030-61739-4_9"
+    },
+    {
+      "id": "eliahou2025digits",
+      "authors": "Shalom Eliahou, Jean-Louis Verger-Gaugry",
+      "sort": "Eliahou",
+      "year": 2025,
+      "title": "The number system in rational base 3/2 and the 3x + 1 problem",
+      "venue": "Comptes Rendus. Mathématique 363, 329–336",
+      "url": "https://arxiv.org/abs/2504.13716v1",
+      "doi": "10.5802/crmath.662",
+      "publisher": "https://comptes-rendus.academie-sciences.fr/mathematique/item/10.5802/crmath.662.pdf"
+    },
+    {
+      "id": "andrieu2026",
+      "authors": "Mélodie Andrieu, Shalom Eliahou, Léo Vivion",
+      "sort": "Andrieu",
+      "year": 2026,
+      "title": "A normality conjecture on rational base number systems",
+      "venue": "Mathematics of Computation, published online",
+      "url": "https://arxiv.org/abs/2510.11723v2",
+      "doi": "10.1090/mcom/4288"
+    },
+    {
+      "id": "said2026gao",
+      "authors": "Omar Javier Said Duran",
+      "sort": "Said Duran",
+      "year": 2026,
+      "title": "Consecutive integers coalesce with density one under the Collatz map: a formally verified proof of a conjecture of Gao",
+      "doi": "10.5281/zenodo.23003524",
+      "kind": "Companion preprint"
+    },
+    {
+      "id": "ccchallenge",
+      "authors": "CCChallenge",
+      "year": 2026,
+      "title": "The Collatz Conjecture Challenge",
+      "kind": "Project index",
+      "venue": "Status on 13 December 2026",
+      "url": "https://ccchallenge.org/",
+      "label": "Tracker"
+    },
+    {
+      "id": "leanbasics",
+      "authors": "Ralf Stephan (rwst)",
+      "sort": "Stephan",
+      "year": 2026,
+      "title": "rwst/Collatz-Map-Basics",
+      "venue": "Snapshot on 13 December 2026 · 96e063f",
+      "kind": "Lean repository",
+      "url": "https://github.com/rwst/Collatz-Map-Basics"
+    },
+    {
+      "id": "leanrwst",
+      "authors": "Ralf Stephan (rwst)",
+      "sort": "Stephan",
+      "year": 2026,
+      "title": "rwst/lean-code",
+      "venue": "Snapshot on 13 December 2026 · a58c1a4",
+      "kind": "Lean repository",
+      "url": "https://github.com/rwst/lean-code"
+    },
+    {
+      "id": "leantao",
+      "authors": "Trevor Morris",
+      "sort": "Morris",
+      "year": 2026,
+      "title": "gotrevor/tao-collatz",
+      "venue": "Snapshot on 13 December 2026 · 907302e",
+      "kind": "Lean repository",
+      "url": "https://github.com/gotrevor/tao-collatz"
+    },
+    {
+      "id": "leangao",
+      "authors": "Omar Javier Said Duran",
+      "sort": "Said Duran",
+      "year": 2026,
+      "title": "theswordofthemorning/gao-palomar",
+      "venue": "Snapshot on 13 December 2026 · ff09874",
+      "kind": "Lean repository",
+      "url": "https://github.com/theswordofthemorning/gao-palomar"
+    },
+    {
+      "id": "alick101",
+      "authors": "Justin Alick",
+      "sort": "Alick",
+      "year": 2026,
+      "title": "collatz-m-cycles-101-lean",
+      "venue": "Two consecutive rises and a bound on local minima · d189594",
+      "kind": "Lean repository",
+      "url": "https://github.com/justinalick/collatz-m-cycles-101-lean/tree/d18959450f9acb5c0fa8c54310bc799a636d7db4"
+    },
+    {
+      "id": "marshall111",
+      "authors": "Lee Marshall",
+      "sort": "Marshall",
+      "year": 2026,
+      "title": "collatz-m-cycles: no nontrivial positive Collatz cycle has 111 or fewer local minima (Lean 4)",
+      "venue": "Zenodo",
+      "kind": "Lean repository",
+      "doi": "10.5281/zenodo.24425005",
+      "url": "https://github.com/LeeMarshall1113/collatz-m-cycles/tree/4c5dfafd793e408578ef41d1608aee876587e40d"
     }
   ]
 }

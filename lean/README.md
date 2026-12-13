@@ -31,6 +31,16 @@ in the section. Use `lake build Collatz.Index` and
 `lake env lean CheckReader.lean` to reproduce the
 [axiom inventory](reader_verification.txt).
 
+The [other formalizations](book/related-work.html#lit-formalization)
+section links to the relevant papers and implementations.
+[RationalDigits](Collatz/RationalDigits.lean) develops the base $3/2$
+example from that review. It proves that three states suffice and are
+necessary for immediate right-to-left halving and that the suffix
+$121$ detects a visit. For a parity word with $h$ rises it gives
+the exact gain of $h$ matching digits. See the
+[15 axiom checks](rational_digits_verification.txt) and
+[replay commands](../research_report/rational_digits.md#lean-scope).
+
 The new [trace](Collatz/Trace.lean), [growth](Collatz/GrowthLab.lean)
 and [search](Collatz/SearchLab.lean) lessons share the namespace
 `Collatz.Lesson`. See the [19 axiom checks](lessons_verification.txt)
@@ -128,6 +138,50 @@ gives infinitely many pairs attaining equality in just two jumps.
 Use `lake build Collatz.EqualReturns` and `lake env lean CheckTenSteps.lean`.
 [All 26 checks](ten_steps_verification.txt) use only standard axioms.
 The three finite prefix tables use kernel reduction.
+
+## Unequal balances
+
+In [Chapter 12](book/Chapter12.html) two paths agree on their endpoint
+and number of visits. [Surplus](Collatz/Surplus.lean) bounds the cost of
+extra falls. [LastEight](Collatz/LastEight.lean) reduces an unbounded
+rise surplus to one kernel-checked table of $256\cdot5$ cases.
+[RiseLaw](Collatz/RiseLaw.lean) and [FiveFalls](Collatz/FiveFalls.lean)
+give the sharp bounds and converse. [ReturnFactor](Collatz/ReturnFactor.lean)
+and [ReturnChain](Collatz/ReturnChain.lean) give infinite families.
+
+[ReturnRatio](Collatz/ReturnRatio.lean) proves `Spread.landing_ratio_iff`
+and `Spread.index_ratio_iff` for every return after the first. See the
+[full statements](../research_directions/unequal-returns-2026-12-13/README.md).
+Run `lake build Collatz.ReturnRatio`, then `lake env lean CheckReturnRatio.lean`.
+The [50 checks](return_ratio_verification.txt) use at most the standard axioms.
+
+[SpacedReturns](Collatz/SpacedReturns.lean) covers all jump counts,
+including zero and one, and removes the positive-index guard
+(`Spread.all_returns_iff`, `Spread.all_indices_iff`).
+Run `lake build Collatz.SpacedReturns` and
+`lake env lean CheckSpacedReturns.lean`. The
+[eight checks](spaced_returns_verification.txt) need no additional axioms.
+
+When second landings differ, [AgreementLimit](Collatz/AgreementLimit.lean)
+bounds the number of remaining falls. [LastTen](Collatz/LastTen.lean)
+uses the digit rule to check $1024\cdot7$ cases by kernel reduction.
+[LaterGap](Collatz/LaterGap.lean) obtains the seven extra falls,
+[ThirdReturn](Collatz/ThirdReturn.lean) builds an infinite family,
+and [LaterRatio](Collatz/LaterRatio.lean) proves the sharp delay
+of 19 (`Spread.later_time_iff`) and the exact ratio tests for both
+maps (`Spread.later_returns_iff`, `Spread.later_indices_iff`).
+Run `lake build Collatz.LaterRatio` and `lake env lean CheckLaterRatio.lean`.
+All [27 checks](later_ratio_verification.txt) use only standard axioms.
+
+[MinimumStarts](Collatz/MinimumStarts.lean) separates a least failure
+in the section from the minimum on a cycle. It proves a bound for
+five extra falls and an explicit progression, conditional on a
+consecutive verified interval. Run `lake build Collatz.MinimumStarts`
+and `lake env lean CheckMinimumStarts.lean`. See the
+[12 checks](minimum_starts_verification.txt) and
+[exact hypotheses](../research_directions/unequal-returns-2026-12-13/MINIMUM.md).
+The separate [96-landing proof](../research_directions/landing-period-2026-12-13/PERIOD.md)
+uses two external inputs and finite calculations outside Lean.
 
 ## Growth at fixed time
 

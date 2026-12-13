@@ -101,4 +101,40 @@ theorem exists_cycle_iff :
     unfold InS at hx
     exact ⟨x,by omega,period,by omega,by omega⟩
 
+/-!
+## [NoLean] Could two visits already make a cycle?
+
+The Lean result above lets us count a cycle in two ways. Start at
+a visited point `x` and stop at its **first** repetition. Let $P$
+count shortcut steps (`walk`) and $J$ count positive returns to
+$S=20+27\mathbb N$ (`jumps`). One jump may use many steps, so a
+large lower bound for $P$ leaves the question about $J$ open.
+
+**Bound.** Under [the two external inputs](related-work.html#lit-cycles)
+every nontrivial positive cycle must have $J\ge96$. We use
+Bařina’s verification below $2^{71}$ and a lower bound on
+$|P\ln 2-O\ln 3|$ for very large periods, where $O$ counts odd
+inputs. The numerical bound has a written proof and two computer
+checks outside Lean. The equivalence with return loops above is
+proved in Lean.
+
+**Why looking ahead helps.** Between visits, the only place where
+a long climb can accumulate without another visit is a run of
+odd steps at residue 26. If it lasts $r$ steps, it looks like
+$$
+       27\cdot 2^r u-1 \ \longmapsto\ 27\cdot 3^r u-1
+$$
+with $u$ odd. Given a height limit on the left, increasing $r$
+leaves fewer choices for $u$. The right side then fixes bits of
+the next steps. Treating each new climb as if we could choose it
+freely wastes that information. Checking until a new height bound
+applies, sometimes **between** visits, raises the earlier bound
+from 90 to 96. See the [calculation and its limits](results.html#r-lap-length).
+
+The least value in a cycle, the least positive integer that never
+reaches 1, and the least such integer in $S$ need not coincide by
+definition. [Chapter 12](results.html#r-minimum-starts) explains
+which one a meeting with a smaller start can exclude.
+-/
+
 end Collatz

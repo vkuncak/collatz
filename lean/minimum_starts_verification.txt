@@ -1,0 +1,12 @@
+'Collatz.Spread.missing_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.one_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.VisitPair.seven_or_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.CheckedThrough' does not depend on any axioms
+'Collatz.Spread.section_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.VisitPair.five_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.five_floor_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.VisitPair.seven_predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.seven_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.extended_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.progression_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Spread.beyond_72' depends on axioms: [propext, Classical.choice, Quot.sound]

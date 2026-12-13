@@ -29,6 +29,86 @@ history, including the archived branch heads for the consolidation.
 All three passed at those revisions. Later Lean edits and report
 editions change the recorded hashes. Preserve the original manifests.
 
+## 13 December 2026 · Unequal balances and prescribed returns
+
+The user merged [#66](https://github.com/vkuncak/collatz/pull/66)
+through `f8ca63e6271a90cd55d7622829c4ef66a12fdf07`. The lead verified that
+the merge at `58da77a4990c4541b2f88830bcf2feb8dfe712c7` has the same tree.
+The [Pages deployment](https://github.com/vkuncak/collatz/actions/runs/49164459136)
+succeeded and all 19 live files matched the site build. The lead owns
+`research/unequal-returns-2026-12-13` from that exact main commit,
+including the research, guide, report, Lean modules and reader. No
+other heads were imported. The matched-returns branch is inactive.
+[PR #67](https://github.com/vkuncak/collatz/pull/67) opened at
+the verified remote head `c49b2cd092608fc0f31606c0dd7f891ebdd9e8e8`.
+The [reader validation](https://github.com/vkuncak/collatz/actions/runs/49165836831)
+passed for 18 pages, with 143 result entries, 736 statements and
+167 embedded Lean modules. The print fallback has 352 pages.
+The [print checkpoint](https://github.com/vkuncak/collatz/commit/fcaf1d0930121a2c9b42a3da07c823ace60eed63)
+also [passed the Pages check](https://github.com/vkuncak/collatz/actions/runs/49166323607).
+
+The same branch adds [the comparison of public Lean projects](research_directions/related-work-notes-2026-12-12/10-formalizations.md).
+Follow the [guide’s example](guide/formalizations.md) and
+[report supplement](research_report/rational_digits.md). The
+[15 checks](lean/rational_digits_verification.txt) cover the three-state
+halving rule, its immediate-output lower bound and the exact digit count.
+After three rises a prescribed parity word fixes the endpoint’s membership
+in the section. Earlier hits and the parity of the next input still
+require separate checks. External Lean projects are cited for comparison
+and supply no dependencies.
+
+[Theorem and proof](research_directions/unequal-returns-2026-12-13/README.md)
+· [Guide](guide/coordinated_climbs.md#how-much-can-a-smaller-start-catch-up)
+· [Report](research_report/coordinated_climbs.md#a-sharp-comparison-without-equal-balance)
+· [Chapter 12](lean/book/Chapter12.html).
+
+At any prescribed $j\ge2$, the same $j$-th landing in the section
+is possible from arbitrarily large $x>y$ with $(x+1)/(y+1)>R\ge1$
+and $d$ extra shortcut steps from $y$ exactly if $(3/2)^d>243R$.
+The reference from $x$ must have two rises before every fall.
+The [50 checks](lean/return_ratio_verification.txt) include the
+two clocks and index coordinates. Replay from `lean/` with
+`lake build Collatz.ReturnRatio` and `lake env lean CheckReturnRatio.lean`.
+
+For the one-jump case and all indices see [the complete test](lean/Collatz/SpacedReturns.lean).
+A smaller start can never meet at the first jump. Every jump on the
+spaced path has one fall, so each immediate predecessor is least.
+
+[Different second landings](research_directions/unequal-returns-2026-12-13/LATER.md)
+give the new exact test $j\ge3$ and $(3/2)^d>2187R$. The first
+feasible delay is 19. Seven extra falls force agreement by jump
+three. The [27 checks](lean/later_ratio_verification.txt) include the
+bounds, construction and both coordinates. Run `lake build Collatz.LaterRatio`
+and `lake env lean CheckLaterRatio.lean`.
+
+The [previous checkpoint](https://github.com/vkuncak/collatz/commit/275375d219122be975b3b9cddd16bfb7a2c57470)
+passed [reader CI](https://github.com/vkuncak/collatz/actions/runs/49171376403).
+The publication pass on #67 adds [the cycle bound](research_directions/landing-period-2026-12-13/PERIOD.md)
+and [the restricted size bounds](research_directions/unequal-returns-2026-12-13/MINIMUM.md).
+See the [guide](guide/cycle_bound.md), [report](research_report/cycle_bound.md)
+and Chapters 2 and 12. The period calculation gives $J\ge96$
+under the published interval and a logarithm bound. Both C++ checks
+matched every row in `windows.txt` and the Python inequalities passed.
+This part is outside Lean. The [12 Lean checks](lean/minimum_starts_verification.txt)
+include the result for five extra falls, the progression beyond
+$2^{72}$ and the shorter predecessor for seven extra falls.
+There is no claim to enlarge the absolute verified interval.
+The book now lists 146 results, 746 register entries and 151 references.
+The [source checkpoint](https://github.com/vkuncak/collatz/commit/fcad4c234e5c679c6b8aba18056af6ce45612f6e)
+passed [Pages validation](https://github.com/vkuncak/collatz/actions/runs/49175009845).
+The 365-page fallback points to that revision. It passed the print
+checks on 240 bookmarks, 1,670 internal links and 3,152 source links.
+HTML and Lean remain authoritative. Keep #67 for publication and
+use a separate PR for further research.
+
+**Open question** Can a fixed number of extra falls permit an
+arbitrarily late first common landing? Check conservation of visits
+on any proposed cycle of comparison states.
+Do not infer that paths sharing their $j$-th return were disjoint
+earlier. For the growth problem track the size of $w$
+in $3^rw\equiv-125\bmod 2^{3j+6}$. Counting increasingly many
+shared jumps alone gives no gain in the exponent.
+
 ## 13 December 2026 · Matching section arrivals
 
 The user merged [#64](https://github.com/vkuncak/collatz/pull/64)

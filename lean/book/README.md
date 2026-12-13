@@ -28,7 +28,7 @@ definitions and theorems. The conjecture is open.
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
 | [1](Chapter01.html) | Does taking a shortcut change whether we reach 1? | [Basic](../Collatz/Basic.lean), [Trace](../Collatz/Trace.lean), [FixedTime](../Collatz/FixedTime.lean) |
-| [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean) |
+| [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean), [RationalDigits](../Collatz/RationalDigits.lean) |
 | [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean), [Coordinated](../Collatz/Coordinated.lean), [Realize](../Collatz/Realize.lean), [WordGrowth](../Collatz/WordGrowth.lean), [OneFall](../Collatz/OneFall.lean) |
 | [4](Chapter04.html) | What does a finite search certify? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean), [BinaryRoot](../Collatz/BinaryRoot.lean) |
 | [5](Chapter05.html) | How sparse can a sufficient set be? | [Sparse](../Collatz/Sparse.lean), [DigitCover](../Collatz/DigitCover.lean), [FallLengths](../Collatz/FallLengths.lean) |
@@ -38,6 +38,7 @@ definitions and theorems. The conjecture is open.
 | [9](Chapter09.html) | When can a shorter history replace a longer one? | [Optimum](../Collatz/Optimum.lean) |
 | [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
 | [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
+| [12](Chapter12.html) | How much can a smaller start catch up in a given number of extra steps? | [RiseLaw](../Collatz/RiseLaw.lean), [ReturnChain](../Collatz/ReturnChain.lean), [ReturnRatio](../Collatz/ReturnRatio.lean) |
 
 ### Reading path for growth and competing starts
 
@@ -47,7 +48,7 @@ ask how a word of rises and falls produces a high endpoint.
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)
 ask when two paths can reach the same state at the same balance.
 
-The two questions meet at the end of Chapter 11. Here is a direct
+The two questions meet in Chapters 11 and 12. Here is a direct
 route from the construction to the comparisons. The last column
 opens the statements and their Lean proofs.
 
@@ -62,6 +63,13 @@ opens the statements and their Lean proofs.
 | [11.41](Chapter11.html#module-collatz-fivesources-6d2d7f9e93) | Which of the nearby starts is itself a visit? | [Delay](results.html#r-prefix-delay) · [Sources in the section](results.html#r-section-five) |
 | [11.42–43](Chapter11.html#module-collatz-arrivalscreen-8dc80f6c92) | Can a rival match the visit count as well? | [Ten extra steps](results.html#r-ten-steps) |
 | [11.44](Chapter11.html#module-collatz-equalreturns-78304f12c5) | What does the gap mean for two returns of $F$? | [Sharp family](results.html#r-return-match) |
+| [12.1–4](Chapter12.html) | What is the smallest delay for a smaller start if the balances can differ? | [Fourteen steps](results.html#r-extra-rises) |
+| [12.5–6](Chapter12.html#module-collatz-returnfactor-5b682f0704) | How can the same construction work at any return after the first? | [Prescribed visits](results.html#r-chained) |
+| [12.7](Chapter12.html#module-collatz-returnratio-c84d6f2c2d) | How much of a head start can the rival erase? | [Exact threshold](results.html#r-landing-ratio) |
+| [12.8](../Collatz/SpacedReturns.lean) | Why must a smaller rival use at least two jumps? | [One fall per jump](statements.html#note-N60) |
+| [12.9–11](../Collatz/AgreementLimit.lean) | Can the last ten steps control when two paths must agree? | [Bound on falls](statements.html#note-N62) |
+| [12.12–13](../Collatz/LaterRatio.lean) | How much does staying apart through jump two cost? | [Nineteen steps](results.html#r-later-ratio) |
+| [12.14](../Collatz/MinimumStarts.lean) | Which starts beyond the verified interval can we exclude? | [A progression past the next power of two](results.html#r-minimum-starts) |
 
 Try the exercise in each chapter before expanding **Solution**. Click
 a Lean name once to see its documentation, statement and proof together.
@@ -137,6 +145,12 @@ chapters. Author names link to papers when available. The numbers lead
 to the [bibliography](related-work.html#bibliography), searchable by
 author, title, DOI, arXiv identifier and year, including unaccented spellings.
 A bibliographic record is labelled when no full text was identified.
+
+[Other formalizations](related-work.html#lit-formalization) links the
+published mathematics, external Lean projects and corresponding topics
+here. The [reading note](../../research_directions/related-work-notes-2026-12-12/10-formalizations.md)
+pins the versions. The [base 3/2 lesson](../Collatz/RationalDigits.lean)
+takes up a question from that literature.
 
 Edit the [reading guide](related-work.md) and use `[author](cite:key)` or
 `[discussion](note:04-williams)`. The renderer resolves citation keys from

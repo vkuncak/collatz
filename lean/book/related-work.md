@@ -8,8 +8,8 @@ claim about every orbit can still supply just one visit.
 For a first reading, try [Lagarias’s overview](cite:lagariasoverview2010),
 which describes the subject as of 2010, and [Tao’s illustrated
 lecture](cite:taoSlides). The links on author names lead to the cited
-works. Superscript numbers lead to the bibliography. A reference records
-a source. Only the indicated project statements have been checked in Lean.
+works. Superscript numbers lead to the bibliography. For implementations, see [other formalizations](#lit-formalization).
+Our proof links identify the statements checked in this project.
 
 ## What does a parity word determine? {#parity}
 
@@ -27,6 +27,13 @@ An ordinary positive start requires the least nonnegative representatives
 to stabilize at a positive value. For example, the words $1^t$ have least
 representatives $2^t-1$. These approach $-1$ in the 2-adic sense.
 No positive integer realizes the infinite string of ones.
+
+There are two different maps here. The parity code sends $x$ to the
+bits of its trajectory. Applying $T$ deletes the first bit.
+[Bernstein and Lagarias, Theorem 3.1](cite:bernstein1996) study what
+happens when we instead **iterate the inverse coding permutation**
+modulo $2^n$. Their theorem about cycles doubling in length concerns
+that permutation. Its doubling conclusion cannot be applied directly to a cycle of $T$.
 
 ## Which maximum are we trying to improve? {#growth}
 
@@ -148,6 +155,15 @@ $1$ in any order. We obtain the [first two sources at fixed time](results.html#r
 and the [first two with a bound on rises](results.html#r-odd-front).
 Changing the clock changes the second source.
 
+In [Chapter 12](results.html#r-landing-ratio) we prescribe the number
+of visits to $20\bmod27$ instead. The two paths may use different
+numbers of steps and rises. For every return after the first, the
+same strict bound $(3/2)^d/243$ on the ratio of shifted starts is
+sharp when the smaller start takes $d$ extra steps and the larger
+one has two rises before each fall. The witness uses Lee's repeated
+block followed by a final rise. The bounds in the other direction
+apply to all words with the stated spacing.
+
 **[NoLean] A counting comparison.** For a fixed number of odd-map
 steps, [Alhawarat and Schimmelpfennig](cite:alhawaratSchimmelpfennig2026costs)
 give an interval for the exponential rate of the density of distinct
@@ -159,8 +175,21 @@ the cited manuscripts.
 
 ## What can a cycle word tell us? {#cycles}
 
-With $r$ odd inputs in a cyclic word of length $N$ and $3^r<2^N$,
-one can solve the affine return equation over the rationals.
+[Böhm and Sontacchi, Propositions 4–5](cite:bohm1978) write down the
+affine iterate and test for an integer cycle. [Lagarias, Theorem 2.1](cite:lagarias1990cycles)
+gives the precise correspondence. Repeat any nonempty parity word of
+length $N$. There is a unique rational number with odd denominator
+having this itinerary and fixed by $T^N$. Its least period can divide
+$N$ properly. Positivity and integrality still need checking.
+
+For example, $110$ gives $-5\to-7\to-10\to-5$, as in
+[Stérin and Woods, arXiv Example 47](cite:sterinwoods2020). Why should
+a negative cycle matter for positive starts? On this branch
+$8(T^3(x)+5)=9(x+5)$. Making $x+5$ divisible by a large power of two
+lets a positive input repeat the block many times. This is how we
+build [late meetings](results.html#r-landing-ratio) (`Spread.repeat_block`).
+
+Now fix $r$ odd inputs with $3^r<2^N$.
 [Halbeisen and Hungerbühler (1997)](cite:halbeisen1997) already
 identify the maximum possible minimum over rotations and an extremal
 word. Read [Fernández and Ibáñez](cite:fernandezibanez2026) alongside
@@ -177,9 +206,24 @@ tests.
 [Hercher](cite:hercher2023) counts local minima. Read the paper with its
 [2026 corrigendum](cite:herchercorr2026). A landing counts a visit to
 $20\bmod27$, which can occur inside a run. Lower bounds on the two
-counts cannot simply be interchanged. See [the bound of 90 landings and
-the asymptotic result](results.html#r-lap-length). [Our comparison](note:03-hercher)
+counts cannot simply be interchanged. [Our comparison](note:03-hercher)
 also identifies where Hercher’s Lemma 9 gives a smaller-source meeting.
+
+Two Lean projects use the dependence between **successive** runs
+of odd inputs. [Alick](cite:alick101) bounds two consecutive rises.
+[Marshall](cite:marshall111) extends this approach to longer windows.
+Their bounds concern local minima. An idea carries over to our
+[bound of 96 landings](results.html#r-lap-length). At the end of a
+long climb we already know some of the arithmetic of the start of
+the next one. To exploit it we track a residue and a height between
+visits and allow the length of the window to vary.
+
+For very large periods the proof also needs a lower bound on a
+linear form in two logarithms. One route uses [Rhin](cite:rhin1987)
+as quoted by [Siefken, Proposition 31](cite:siefken2015).
+Another uses [Marshall’s theorem `effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63).
+We use the stated input explicitly. The numerical result for landings
+has a written proof and separate computer checks [NoLean].
 
 ## When does the multiplier predict a drop? {#crossing}
 
@@ -187,6 +231,10 @@ A word with $h$ rises in $t$ steps has multiplier $3^h/2^t$.
 The added ones contribute a positive correction whenever $h>0$.
 [Rozier and Terracol](cite:rozierterracol2026) study segments
 whose multiplier is below one but whose endpoint has not dropped.
+Their Theorem 3.2 turns a failure ever to drop below $n\ge2$ into
+infinitely many such segments starting at numbers of the form $2^k n$.
+So finiteness would suffice for Collatz (Corollary 3.3). A count
+over a bounded range leaves that finiteness question open.
 [Niu’s preprint](cite:niu2026withdrawn) was withdrawn.
 
 **[NoLean] A restricted comparison.** Under the external numerical and
@@ -200,7 +248,14 @@ its hypothesis from [Rhin](cite:rhin1987) explicit in Lean.
 ## What would a successful rank have to do? {#ranking}
 
 [Yolcu, Aaronson and Heule](cite:yolcu2023) encode the conjecture as
-termination of a rewrite system. Our [window example](results.html#r-profile)
+termination of a rewrite system (Theorem 3.17). Their method of
+**relative termination** suggests a test for [ranks on returns](results.html#r-floor).
+A label that never increases and strictly drops on selected steps
+proves that those steps occur only finitely often. To repeat this
+argument after removing them, we must still account for every path
+connecting the remaining steps.
+
+Our [window example](results.html#r-profile)
 compares actual shortcut states. Two ends of a growing path have the
 same chosen substring counts. Any label using only those counts takes
 equal values at the two ends. The [general obstruction](results.html#r-general-profile)
@@ -217,6 +272,27 @@ tree games. A failure of a particular finite list of statistics
 supplies no lower bound on the ordinal required by Collatz.
 
 ## What survives a change of coordinates? {#coordinates}
+
+[Stérin and Woods, arXiv Theorem 16](cite:sterinwoods2020) read
+ternary and binary representations of the same number from a column
+and a row of a grid. A different choice is to use one alphabet
+$0,1,2$ with place values in the ratio $3/2$, as in the rational bases
+of [Akiyama, Frougny and Sakarovitch](cite:akiyama2008).
+
+[Eliahou and Verger-Gaugry](cite:eliahou2025digits) show that an odd
+shortcut step appends $1$. They ask how to halve an even input
+(Question 20 in the journal, 4.4 on arXiv). We can run the doubling
+rule of [Marsault and Sakarovitch, arXiv Definition 16](cite:marsault2013)
+backwards. [Chapter 2](results.html#r-rational-digits) gives the
+three-state rule, proves minimality for immediate output from right
+to left and recognizes $20\bmod27$ by the suffix $121$.
+
+The same paper by Eliahou and Verger-Gaugry proves that a limiting
+even fraction of $1/2$ **along every positive shortcut orbit** is
+equivalent to Collatz (Proposition 6). Their auxiliary map $U$
+instead appends $2$ at an even input. For the distinction between
+normality questions about rational-base words and the actual
+Collatz itinerary, see [Andrieu, Eliahou and Vivion, §3.3](cite:andrieu2026).
 
 [Asli’s rotation model](cite:asli2026) gives a useful way to track
 phase. [Our analysis](note:07-rotation) separates the bounded error
@@ -240,3 +316,42 @@ cycle $F$ has multiplier $3/4$ while $G$ has multiplier zero. The
 multiplier is the derivative of the two-step map at the cycle. The
 difference affects how nearby points approach it. The colours show
 a finite numerical test. A pixel alone cannot establish convergence.
+
+## Where else is Collatz being formalized? {#formalization}
+
+The [Collatz Conjecture Challenge](cite:ccchallenge) tracks papers
+through [formalization, audit and acceptance](https://ccchallenge.org/method).
+On 13 December 2026 it listed 1 of 417 target papers as formalized,
+[Böhm and Sontacchi](cite:bohm1978) ([audit](https://github.com/orgs/ccchallenge-org/discussions/5)).
+It also showed 29 papers in progress and 16 formalizations ready
+for audit. One paper can have several implementations. For instance,
+the [Tao entry](https://ccchallenge.org/#Tao2022) listed three.
+
+**Following a paper in Lean.** Ralf Stephan’s [Collatz Map Basics](cite:leanbasics)
+has a [blueprint](https://rwst.github.io/Collatz-Map-Basics/).
+His wider [lean-code collection](cite:leanrwst) includes proofs,
+cited assumptions and open statements. These links give starting
+points for comparing definitions with this book.
+
+| Code | Paper and question | In this book |
+| --- | --- | --- |
+| [CC](https://github.com/rwst/lean-code/tree/main/CC) | [Terras](cite:terras1976) and [Everett](cite:everett1977) on parity words | [Lifting one trajectory](results.html#r-lift) |
+| [BL](https://github.com/rwst/lean-code/tree/main/BL) | [Bernstein and Lagarias](cite:bernstein1996) on the coding permutation | [Finite prefixes and 2-adic starts](#lit-parity) |
+| [L90](https://github.com/rwst/lean-code/tree/main/L90) | [Lagarias, §2](cite:lagarias1990cycles) on rational cycles | [Repeating a block](#lit-cycles) |
+| [EVG25](https://github.com/rwst/lean-code/tree/main/EVG25) | [Eliahou and Verger-Gaugry](cite:eliahou2025digits) on base $3/2$ | [Digits of a landing](results.html#r-rational-digits) |
+| [RT](https://github.com/rwst/lean-code/tree/main/RT) | [Rozier and Terracol](cite:rozierterracol2026) on paradoxical segments | [Actual descent at a return](#lit-crossing) |
+| [SRS](https://github.com/rwst/lean-code/tree/main/SRS) | [Yolcu, Aaronson and Heule](cite:yolcu2023) on string rewriting | [Removing selected transitions](#lit-ranking) |
+
+**Results about many starts.** Trevor Morris’s [tao-collatz](cite:leantao)
+formalizes [Tao’s theorem](cite:tao2022) on small orbit minima
+for logarithmic density one of the starts.
+For [Gao’s question](cite:gao1993) in [Lagarias’s formulation, entry 68](cite:lagariasbib1),
+Omar Javier Said Duran’s [gao-palomar](cite:leangao) and
+[companion preprint](cite:said2026gao) concern a different event.
+For a set of $n$ of natural density one, the orbits of $n$ and $n+1$
+meet at the same time $k\le\log_2 n$ on the **ordinary** clock.
+Two paths can meet before we know whether either reaches 1.
+
+Our [reading note](note:10-formalizations) records the versions and
+the scope of the comparison. The links describe other projects.
+The proof links in our [register](statements.html) refer to this repository.

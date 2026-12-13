@@ -1,0 +1,67 @@
+# From simultaneous returns to cycle and size bounds
+
+[Guide](../guide/cycle_bound.md) · [Full period proof and replay](../research_directions/landing-period-2026-12-13/PERIOD.md)
+· [Source comparisons](../research_directions/unequal-returns-2026-12-13/MINIMUM.md)
+
+## Period of a first-return cycle [NoLean]
+
+Let $P$ be the least shortcut period of a nontrivial positive
+cycle, $O$ its odd count and $J$ its number of visits to
+$S=20+27\mathbb N$. Then **$J\ge96$** under two inputs.
+
+* [Bařina](https://doi.org/10.1007/s11227-025-07337-0) for the
+  verification below $M=2^{71}$.
+* $|P\ln 2-O\ln 3|\ge 2^{-P/2^{79}}$ when $P\ge2\cdot10^{100}$
+  and $P/2<O\le P$. Either the explicit estimate attributed to
+  [Rhin via Siefken, Proposition 31](https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf)
+  or [Marshall’s `effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63)
+  suffices. We use the statements as external inputs.
+
+The [earlier result of 90](../research_directions/landing-dynamics-2026-12-12/CYCLES.md)
+controls $\Lambda=P\ln 2-O\ln 3$ by a sum of reciprocal minima
+over sections of the cycle. A second inequality reduces a bound on
+$P$ to one on the total time spent taking odd steps at residue 26.
+At a cut of potential $H$, the earlier geometric estimate for this
+time over $d$ visits is $(H+2)(k^d-1)/(k-1)$ with $k=317/200$.
+
+We now exploit the dependence between runs, following an idea from
+[Alick and Marshall](../research_directions/related-work-notes-2026-12-12/10-formalizations.md#two-other-projects-that-inform-the-period-bound)
+while changing the count from local minima to section visits.
+Put a cut where the section minimum is below $19M\cdot2^{s_\ell}$
+for $s_\ell=0,4,8,15$. Twelve bounded calculations let us restart
+the geometric estimate with a smaller coefficient. The new bound
+on the loop time until the next cut after $d$ visits is
+$$
+                     10^7+\frac{4.7}{k-1} k^{d+\ell}.
+$$
+Two implementations, lifting binary digits of an odd factor and
+inverting the parity word, agree on all 282,857,881,702 nodes.
+A rational calculation then uses seven comparisons between adjacent
+Farey fractions to exclude every $P$ when $J\le95$. See
+[the finite tree](../research_directions/landing-period-2026-12-13/windows.txt)
+and [exact arithmetic](../research_directions/landing-period-2026-12-13/check_period.py).
+The computation requires neither an upper bound on the size of a
+cycle element nor an assumption about typical paths.
+
+## Restricted bounds on failures
+
+[The Lean module](../lean/Collatz/MinimumStarts.lean) assumes
+`Spread.CheckedThrough B`. A failure $y\in S$ has $16y\ge27B+50$
+by the four-step predecessor. Suppose $x>y$ in $S$ meet with equal
+visit counts, the path from $x$ has two rises before every fall,
+and $y$ uses exactly five extra falls. Then failure of $x$ implies
+$262144x\ge531441B+1012358$. At $B=2^{71}$ this gives
+$x\ge531441\cdot 2^{53}+4>2^{72}$. The implication includes
+meetings outside $S$.
+
+Under the [later-return hypotheses](../research_directions/unequal-returns-2026-12-13/LATER.md)
+with seven extra falls, counting visits excludes the second
+candidate in the ten-bit table. The surviving equation forces
+$x\equiv-7\bmod243$, so an earlier three-step predecessor already
+gives $128x\ge243B+562$ for any such failure. These bounds apply to
+specified classes. A least failure in the section admits no smaller
+section source with a common future. The interval supplied by
+Bařina remains an input to each numerical conclusion.
+
+[12 Lean checks](../lean/minimum_starts_verification.txt) ·
+[Further discussion of first meetings](coordinated_climbs.md).

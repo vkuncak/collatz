@@ -1,5 +1,28 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Matching section arrivals
+
+The user merged [#64](https://github.com/vkuncak/collatz/pull/64)
+through `a20125346f9c151f75d853d9158f25d4a9da3938`. The lead confirmed
+that its tree equals the new baseline on main,
+`142a3042b3a3e528284a79e26ba66a9c61021567`. The active branch is
+`research/return-rivals-2026-12-13`. The print checkpoint
+`d5103a07eb3c834a56d875c54273058ee1a7c5b3` reached the old branch after
+the merge. The lead imported only that change as
+`094eea2f62920d5c9554a11c4ba8ba42a8ec4a3e` and verified tree equality.
+
+This [print edition](lean/book/Collatz-in-Lean.pdf) comes from the merged
+HTML. Its 341 pages, 218 bookmarks and local links were checked. The
+[reader](lean/book/README.md) includes all indices and the complex
+explorer. Keep HTML and Lean as the authoritative sources.
+
+**Open question** With the endpoint, rise-minus-fall balance and number
+of arrivals in $20\bmod27$ fixed, how much extra time must a second
+start in that class use? The [previous list](research_directions/spaced-inverses-2026-12-13/SECTION.md)
+settles the first four extra steps for a reference with two rises before
+every fall. Try cutting off the extra steps and comparing the remaining
+paths with the [finite exclusion proof](lean/Collatz/TwoDeficits.lean).
+
 ## 13 December 2026 · Inverse comparison with spaced falls
 
 At the user's request the lead froze #63 for review at
@@ -25,12 +48,23 @@ at `633f5c034a8d1cedccffbe78273e32e2255f9754` gives the next two
 deficits. The [section comparison](research_directions/spaced-inverses-2026-12-13/SECTION.md)
 finds all rivals within four extra steps or a factor 16/9 in size.
 Remote head `523944c0b1fd7839bf174026135c7866dc8768f5` contains that
-proof. The reader pass now introduces the question behind each chapter
-and links the key definitions in the opening prose. The next task is
-an explicit comparison with the 544 report statements and the notes.
-For equal arrival counts too, determine the sharp delay after the
-book audit. Preserve the distinction between shortcut time, rise count,
-balance and visits throughout.
+proof. At `a20125346f9c151f75d853d9158f25d4a9da3938` the lead verified
+the [book sources](lean/book/README.md) used for the print edition.
+All 157 lessons have links to the Lean development in their prose.
+The [register](lean/book/statements.html) covers the 544 report entries,
+135 numbered guide statements and 54 selections from the notes. Use
+the [source index](lean/book/sources.html) for additional working notes
+and earlier statements. The [PDF](lean/book/Collatz-in-Lean.pdf) is a
+conventional fallback. HTML and Lean remain authoritative.
+
+The core and Mathlib builds, axiom checks for the two new comparison
+examples and the Mathlib project, reference table, HTML and PDF checks
+passed. Both examples are in `Optimum.comparison_examples`. The higher
+starting point that wins on time in the second example relies on
+allowing visits to 1. The reader changes complete #64 for review.
+
+Keep shortcut time, rise count, balance and visits distinct. Test the
+effect on the fixed-power question before increasing the search depth.
 
 ## 13 December 2026 · Word growth and the fixed-time maximum
 

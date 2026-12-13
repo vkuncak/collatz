@@ -1,8 +1,9 @@
 # Collatz in Lean
 
-**The HTML book and Lean sources are authoritative.** The PDF is a
-conventional fallback for reading and printing. It comes from the same
-generated pages. See [Print edition](#print-edition) below.
+**The HTML book and Lean sources are authoritative.** The
+[PDF](Collatz-in-Lean.pdf) is a conventional fallback for reading and
+printing. It comes from the same generated pages. See
+[Print edition](#print-edition) below.
 
 Open [index.html](index.html) locally in your browser. GitHub's file
 viewer displays the HTML source. Keep the HTML files together for

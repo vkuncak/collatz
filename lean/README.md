@@ -19,8 +19,8 @@ under each set of hypotheses. [Search Lean](book/lemma-index.html) includes publ
 theorems and lemmas in the core and Mathlib projects.
 [Related work](book/related-work.html) has a thematic reading guide and
 [searchable references](book/related-work.html#bibliography).
-The HTML book and Lean sources are authoritative. The [print edition](book/README.md#print-edition)
-is a conventional PDF fallback generated from the same pages.
+The HTML book and Lean sources are authoritative. The [PDF](book/Collatz-in-Lean.pdf)
+is a conventional fallback [generated from the same pages](book/README.md#print-edition).
 
 The [statement register](book/statements.html) links the guide and report
 back to the book. In Chapter 2, [`rank_linear`](Collatz/Rank.lean)

@@ -13,7 +13,9 @@ even, or triple it and add one if it is odd. Must the sequence reach 1?
 * **Learn the problem.** Open [Collatz in Lean](lean/book/README.md)
   locally. Begin with the example starting at 7, then choose a question
   in the [highlights](lean/book/results.html). You can read the book without
-  installing Lean. Try the [complex explorer](complex-explorer/README.md)
+  installing Lean. The HTML and Lean sources are authoritative. A
+  [PDF for printing](lean/book/Collatz-in-Lean.pdf) is available as a
+  conventional fallback. Try the [complex explorer](complex-explorer/README.md)
   to see how two extensions of the same integer map differ.
 * **Find prior work.** The [related work chapter](lean/book/related-work.html)
   links to papers and compares their conclusions. The

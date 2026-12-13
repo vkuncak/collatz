@@ -1,5 +1,17 @@
 # Consolidated branch map
 
+## 13 December 2026 · Matching section arrivals
+
+The user merged [#64](https://github.com/vkuncak/collatz/pull/64)
+through `a20125346f9c151f75d853d9158f25d4a9da3938`. The lead confirmed
+that its tree equals the new baseline on main,
+`142a3042b3a3e528284a79e26ba66a9c61021567`. The active branch is
+`research/return-rivals-2026-12-13`. The print checkpoint
+`d5103a07eb3c834a56d875c54273058ee1a7c5b3` reached the old branch after
+the merge. The lead imported only that change as
+`094eea2f62920d5c9554a11c4ba8ba42a8ec4a3e` and verified tree equality.
+No other heads were imported. The previous branch is inactive.
+
 ## 13 December 2026 · Inverse comparison with spaced falls
 
 The user requested a fresh PR while preparing to merge #63.
@@ -21,8 +33,9 @@ The [state comparison](spaced-inverses-2026-12-13/STATES.md)
 at `633f5c034a8d1cedccffbe78273e32e2255f9754` gives the next two
 deficits. The [section comparison](spaced-inverses-2026-12-13/SECTION.md)
 at `523944c0b1fd7839bf174026135c7866dc8768f5` identifies the only
-nearby section rival. The same branch now carries the requested
-HTML book review.
+nearby section rival. The lead verified the
+[book sources](../lean/book/README.md) at
+`a20125346f9c151f75d853d9158f25d4a9da3938`. This is the final merged head.
 
 ## 13 December 2026 · Word growth and the fixed-time maximum
 

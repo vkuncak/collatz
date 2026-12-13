@@ -16,12 +16,21 @@ HTML. Its 341 pages, 218 bookmarks and local links were checked. The
 [reader](lean/book/README.md) includes all indices and the complex
 explorer. Keep HTML and Lean as the authoritative sources.
 
-**Open question** With the endpoint, rise-minus-fall balance and number
-of arrivals in $20\bmod27$ fixed, how much extra time must a second
-start in that class use? The [previous list](research_directions/spaced-inverses-2026-12-13/SECTION.md)
-settles the first four extra steps for a reference with two rises before
-every fall. Try cutting off the extra steps and comparing the remaining
-paths with the [finite exclusion proof](lean/Collatz/TwoDeficits.lean).
+[PR #65](https://github.com/vkuncak/collatz/pull/65) opened at the
+verified remote head `9ff95b3128286641b86a5e739fd736fe8a104d29`.
+The [ten-step theorem](research_directions/return-rivals-2026-12-13/README.md) is proved.
+For two section starts matching endpoint, balance and number of visits,
+with two rises before each reference fall, the sharper bounds are
+$u\ge t+10$ and $243y\ge1024x+877$ unless the paths are identical.
+The [26 checks](lean/ten_steps_verification.txt) include a sharp
+two-return family on $F$. The [guide](guide/coordinated_climbs.md),
+[report](research_report/coordinated_climbs.md) and book §§11.42–44
+explain the proof.
+
+**Open question** What happens when the balances differ? Investigate how
+the length of the initial climb affects the set of possible rivals.
+Test whether the comparison gives information about the unusually high
+endpoints without assuming that every optimal path has spaced falls.
 
 ## 13 December 2026 · Inverse comparison with spaced falls
 

@@ -120,6 +120,15 @@ and [classification](two_deficits_verification.txt) checks.
 [FiveSources](Collatz/FiveSources.lean) proves [the complete list in a time or size bound](../research_directions/spaced-inverses-2026-12-13/SECTION.md),
 including the extra visit. See the [checks](five_sources_verification.txt).
 
+[ArrivalScreen](Collatz/ArrivalScreen.lean) and [TenSteps](Collatz/TenSteps.lean)
+prove the [sharp ten-step gap](../research_directions/return-rivals-2026-12-13/README.md)
+for competitors with a common endpoint, balance and number of visits.
+[EqualReturns](Collatz/EqualReturns.lean) translates it to the index map and
+gives infinitely many pairs attaining equality in just two jumps.
+Use `lake build Collatz.EqualReturns` and `lake env lean CheckTenSteps.lean`.
+[All 26 checks](ten_steps_verification.txt) use only standard axioms.
+The three finite prefix tables use kernel reduction.
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

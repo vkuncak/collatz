@@ -166,6 +166,18 @@
     {
       "path": "Collatz/FiveSources.lean",
       "title": "Which of the first five sources can be a landing?"
+    },
+    {
+      "path": "Collatz/ArrivalScreen.lean",
+      "title": "What can the extra steps tell us?"
+    },
+    {
+      "path": "Collatz/TenSteps.lean",
+      "title": "Matching the number of visits costs ten extra steps"
+    },
+    {
+      "path": "Collatz/EqualReturns.lean",
+      "title": "A sharp example on the landing map"
     }
   ],
   "expected_exercises": [

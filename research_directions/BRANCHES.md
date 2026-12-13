@@ -11,6 +11,10 @@ that its tree equals the new baseline on main,
 the merge. The lead imported only that change as
 `094eea2f62920d5c9554a11c4ba8ba42a8ec4a3e` and verified tree equality.
 No other heads were imported. The previous branch is inactive.
+[PR #65](https://github.com/vkuncak/collatz/pull/65) opened at the
+verified remote head `9ff95b3128286641b86a5e739fd736fe8a104d29`.
+The lead owns the [matching visits](return-rivals-2026-12-13/README.md)
+investigation, Lean and shared reader updates.
 
 ## 13 December 2026 · Inverse comparison with spaced falls
 

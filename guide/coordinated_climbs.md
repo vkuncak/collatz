@@ -32,6 +32,22 @@ choices about the trajectory. Some of the resulting trajectories
 begin with much smaller numbers than the length of their parity
 description might suggest.
 
+## Looking for the next winner
+
+At step $k+1$ the best possible value is exactly $(3^k-1)/2$.
+Every start must have fallen by then. Can a different start arrange
+its one fall earlier and take the lead later? At eight bits, compare
+ten steps. The top start 255 is down to 1640. But 239 starts with
+four rises, falls once and then rises five more times to 4616.
+
+There is a [short search](../lean/Collatz/BinaryRoot.lean) for all
+the starts with a single fall. Try each position $a$ of the fall,
+counting from zero. Write $x+1=2^a d$. Solve $3^a d+1=0$ modulo
+$2^{t-a}$ one bit at a time. Keep $x$ if it fits the band. Here
+there are just two candidates, 239 and 159. For $k\ge3$, $t>k$
+and a nonempty list, [the largest candidate wins](../research_directions/word-growth-2026-12-13/FIRST.md).
+Lean proves both the rule and this numerical example.
+
 ## A twenty-step example
 
 Start at 116507. The first steps are

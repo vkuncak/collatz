@@ -10,7 +10,7 @@
 <main><h1>Lemma index</h1><p>Browse theorems by chapter. Documentation appears alongside the Lean statements when available. Select a Lean name to open the checked declaration.</p>
 <div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
 <label>Chapter <select id="lemma-chapter"><option value="">All chapters</option><option value="Chapter01.html">1. Two ways to count steps</option><option value="Chapter02.html">2. A return map modulo 27</option><option value="Chapter03.html">3. How high can we climb?</option><option value="Chapter04.html">4. Search with a certificate</option><option value="Chapter05.html">5. Sparser sets of visits</option><option value="Chapter06.html">6. Smaller sources for a return</option><option value="Chapter07.html">7. Changing the sampling rule</option><option value="Chapter08.html">8. Records and competing histories</option><option value="Chapter09.html">9. Optimal prefixes</option><option value="Chapter10.html">10. Ranking selected excursions</option><option value="Chapter11.html">11. Counting marks on a cycle</option></select></label></div>
-<p id="lemma-count" role="status">1054 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
+<p id="lemma-count" role="status">1082 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
 <article id="decl-Collatz.Lesson.mem_trajectory" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.mem_trajectory">Collatz.Lesson.mem_trajectory</a></h3><div class="english-statement"><p>List membership is equivalent to hitting the value by the given time.</p></div><pre><code>theorem mem_trajectory (x t y : Nat) :
     y ∈ trajectory x t ↔ ∃ i ≤ t, walk i x = y</code></pre></article>
 <article id="decl-Collatz.Lesson.remove_twos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.remove_twos">Collatz.Lesson.remove_twos</a></h3><div class="english-statement"><p>A power of two prepends the corresponding number of halving steps.</p></div><pre><code>theorem remove_twos (r x : Nat) : walk r (2^r * x) = x</code></pre></article>
@@ -271,7 +271,7 @@ Each odd step contributes a factor of 3 to the final displacement.</p></div><pre
       walk t x + 27 * (3^(oddCount t x) * (2^(n-t) * m))</code></pre></article>
 <article id="decl-Collatz.weighted_drop" class="lemma-entry"><h3><a class="lemma-name" href="Chapter02.html#decl-Collatz.weighted_drop">Collatz.weighted_drop</a></h3><pre><code>theorem weighted_drop {x : Nat} (hx : 1 &lt; x)
     (hs : x%27 ≠ 20) (h13 : x%27 ≠ 13) (h26 : x%27 ≠ 26) :
-    weight (T x % 27) * T x &lt; weight (x%27) * x</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter03.html"><summary>3. How high can we climb? <span>(67)</span></summary><article id="decl-Collatz.adjacent_eventually" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.adjacent_eventually">Collatz.adjacent_eventually</a></h3><div class="english-statement"><p>For an odd start above one, it suffices to establish convergence of the
+    weight (T x % 27) * T x &lt; weight (x%27) * x</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter03.html"><summary>3. How high can we climb? <span>(82)</span></summary><article id="decl-Collatz.adjacent_eventually" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.adjacent_eventually">Collatz.adjacent_eventually</a></h3><div class="english-statement"><p>For an odd start above one, it suffices to establish convergence of the
 two adjacent starts, even when their merge times are unknown.</p></div><pre><code>theorem adjacent_eventually {u : Nat} (hu : 1 &lt; u) (odd : u%2 = 1)
     (lower : Reaches T ((u-1)/2) 1) (upper : Reaches T (2*u+1) 1) :
     Reaches T u 1</code></pre></article>
@@ -410,17 +410,34 @@ The target residue condition already implies oddness.</p></div><pre><code>theore
     (h : Reaches T y 1) : Reaches T x 1</code></pre></article>
 <article id="decl-Collatz.split_twos_odd" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.split_twos_odd">Collatz.split_twos_odd</a></h3><pre><code>theorem split_twos_odd {x : Nat} (hx : 0 &lt; x) :
     ∃ r w, x = 2^r*w ∧ w%2 = 1</code></pre></article>
+<article id="decl-Collatz.WordGrowth.after_first" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.after_first">Collatz.WordGrowth.after_first</a></h3><pre><code>theorem after_first {x a d : Nat} (factor : x+1 = 2^a*d) (odd : d%2 = 1) :
+    falls (a+1) x = 1 ∧ 2*(walk (a+1) x+1) = 3^a*d+1</code></pre></article>
 <article id="decl-Collatz.WordGrowth.before_cut" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.before_cut">Collatz.WordGrowth.before_cut</a></h3><pre><code>theorem before_cut {k t : Nat} (hk : 0 &lt; k) (ht : t ≤ k) :
     M k t + 1 = 3^t * 2^(k-t)</code></pre></article>
+<article id="decl-Collatz.WordGrowth.behind" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.behind">Collatz.WordGrowth.behind</a></h3><pre><code>theorem behind {x z t b : Nat} (paid : b ≤ falls t x) (exactly : falls t z = b)
+    (positive : 0 &lt; b) (gap : x+2^b ≤ z+1) : walk t x &lt; walk t z</code></pre></article>
 <article id="decl-Collatz.WordGrowth.budget_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.budget_iff">Collatz.WordGrowth.budget_iff</a></h3><pre><code>theorem budget_iff {k b x : Nat} (size : bits k x) (room : b+2 ≤ k) (t : Nat) :
     falls t x ≤ b ↔ 3^(t-b)*2^(k-1) ≤ 2^t * walk t x</code></pre></article>
+<article id="decl-Collatz.WordGrowth.charged_upper" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.charged_upper">Collatz.WordGrowth.charged_upper</a></h3><pre><code>theorem charged_upper {t x b : Nat} (paid : b ≤ falls t x) :
+    2^t*(walk t x+1) ≤ 3^(t-b)*(x+2^b)</code></pre></article>
+<article id="decl-Collatz.WordGrowth.compulsory" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.compulsory">Collatz.WordGrowth.compulsory</a></h3><pre><code>theorem compulsory {k t x : Nat} (hi : x &lt; 2^k) (late : k &lt; t) :
+    0 &lt; falls t x</code></pre></article>
 <article id="decl-Collatz.WordGrowth.envelope" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.envelope">Collatz.WordGrowth.envelope</a></h3><pre><code>theorem envelope (t x : Nat) :
     2^t * (walk t x + 1) ≤ 3^(oddCount t x) * (x + 2^(falls t x))</code></pre></article>
 <article id="decl-Collatz.WordGrowth.falls_add" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.falls_add">Collatz.WordGrowth.falls_add</a></h3><pre><code>theorem falls_add (s t x : Nat) :
     falls (s+t) x = falls s x + falls t (walk s x)</code></pre></article>
+<article id="decl-Collatz.WordGrowth.first_extra" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.first_extra">Collatz.WordGrowth.first_extra</a></h3><pre><code>theorem first_extra {k : Nat} (hk : 0 &lt; k) :
+    2*M k (k+1)+1 = 3^k</code></pre></article>
+<article id="decl-Collatz.WordGrowth.later_upper" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.later_upper">Collatz.WordGrowth.later_upper</a></h3><pre><code>theorem later_upper {k : Nat} (hk : 0 &lt; k) (u : Nat) :
+    2^(u+1)*(M k (k+1+u)+1) ≤ 3^u*(3^k+1)</code></pre></article>
 <article id="decl-Collatz.WordGrowth.maximum_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.maximum_iff">Collatz.WordGrowth.maximum_iff</a></h3><pre><code>theorem maximum_iff {k n : Nat} (room : n+2 ≤ k) :
     3^k*9^n ≤ 2*8^n*M k (k+3*n) ↔
       ∃ x, bits k x ∧ 0 ≤ score k (k+3*n) x</code></pre></article>
+<article id="decl-Collatz.WordGrowth.no_falls" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.no_falls">Collatz.WordGrowth.no_falls</a></h3><pre><code>theorem no_falls (t x : Nat) :
+    falls t x = 0 ↔ 2^t ∣ x+1</code></pre></article>
+<article id="decl-Collatz.WordGrowth.one_leader" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.one_leader">Collatz.WordGrowth.one_leader</a></h3><pre><code>theorem one_leader {k t z x : Nat} (late : k &lt; t) (smaller : x &lt; z)
+    (hi : z ≤ 2^k) (one : falls t z = 1) :
+    walk t x &lt; walk t z</code></pre></article>
 <article id="decl-Collatz.WordGrowth.power_of_maximum" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.power_of_maximum">Collatz.WordGrowth.power_of_maximum</a></h3><pre><code>theorem power_of_maximum {k n : Nat} (room : n+2 ≤ k)
     (short : 2*k &lt; 261*n) (hit : 3^k*9^n ≤ 2*8^n*M k (k+3*n)) :
     ∃ x, bits k x ∧ x^46 &lt; (walk (k+3*n) x)^29</code></pre></article>
@@ -433,14 +450,36 @@ The target residue condition already implies oddness.</p></div><pre><code>theore
     score k (s+t) x = score k s x + weight t (walk s x)</code></pre></article>
 <article id="decl-Collatz.WordGrowth.score_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.score_iff">Collatz.WordGrowth.score_iff</a></h3><pre><code>theorem score_iff (k n x : Nat) :
     0 ≤ score k (k+3*n) x ↔ falls (k+3*n) x ≤ n</code></pre></article>
+<article id="decl-Collatz.WordGrowth.second_extra" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.second_extra">Collatz.WordGrowth.second_extra</a></h3><pre><code>theorem second_extra {k : Nat} (odd : k%2 = 1) :
+    4*M k (k+2)+1 = 3^(k+1)</code></pre></article>
+<article id="decl-Collatz.WordGrowth.shifted_lower" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.shifted_lower">Collatz.WordGrowth.shifted_lower</a></h3><pre><code>theorem shifted_lower (t x : Nat) :
+    3^(oddCount t x)*(x+1) + falls t x ≤ 2^t*(walk t x+1)</code></pre></article>
+<article id="decl-Collatz.WordGrowth.single_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.single_iff">Collatz.WordGrowth.single_iff</a></h3><pre><code>theorem single_iff {x a d : Nat} (factor : x+1 = 2^a*d) (odd : d%2 = 1)
+    (u : Nat) : falls (a+1+u) x = 1 ↔ 2^(u+1) ∣ 3^a*d+1</code></pre></article>
+<article id="decl-Collatz.WordGrowth.single_value" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.single_value">Collatz.WordGrowth.single_value</a></h3><pre><code>theorem single_value {x a d u : Nat} (factor : x+1 = 2^a*d)
+    (odd : d%2 = 1) (test : 2^(u+1) ∣ 3^a*d+1) :
+    2^(u+1)*(walk (a+1+u) x+1) = 3^u*(3^a*d+1)</code></pre></article>
+<article id="decl-Collatz.WordGrowth.single_winner" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.single_winner">Collatz.WordGrowth.single_winner</a></h3><pre><code>theorem single_winner {k t z : Nat} (hk : 3 ≤ k) (late : k &lt; t)
+    (sz : bits k z) (one : falls t z = 1)
+    (last : ∀ x, bits k x → falls t x = 1 → x ≤ z) :
+    ∀ x, bits k x → (walk t x = M k t ↔ x = z)</code></pre></article>
 <article id="decl-Collatz.WordGrowth.split_count" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.split_count">Collatz.WordGrowth.split_count</a></h3><pre><code>theorem split_count (t x : Nat) : oddCount t x + falls t x = t</code></pre></article>
 <article id="decl-Collatz.WordGrowth.target_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.target_iff">Collatz.WordGrowth.target_iff</a></h3><div class="english-statement"><p>At time <span class="math-inline" data-math-id="math-llatz-wordgrowth-target-iff-statement-jechprotectedmath25e23202ed7ad86bx0end-da04716961" data-tex="k+3n">k+3n</span> the score tests exactly the stated endpoint threshold.</p></div><pre><code>theorem target_iff {k n x : Nat} (size : bits k x) (room : n+2 ≤ k) :
     0 ≤ score k (k+3*n) x ↔ 3^k*9^n ≤ 2*8^n*walk (k+3*n) x</code></pre></article>
+<article id="decl-Collatz.WordGrowth.top_wins" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.top_wins">Collatz.WordGrowth.top_wins</a></h3><pre><code>theorem top_wins {k u : Nat} (hk : 0 &lt; k) (test : 2^(u+1) ∣ 3^k+1) :
+    (∀ x, bits k x → (walk (k+1+u) x = M k (k+1+u) ↔ x = 2^k-1)) ∧
+      2^(u+1)*(M k (k+1+u)+1) = 3^u*(3^k+1)</code></pre></article>
 <article id="decl-Collatz.WordGrowth.unbounded_maxima" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.unbounded_maxima">Collatz.WordGrowth.unbounded_maxima</a></h3><pre><code>theorem unbounded_maxima {n : Nat} (hn : 0 &lt; n) (C : Nat) :
     ∃ k, C+17*n ≤ k ∧ k &lt; C+17*n+2^(20*n-4) ∧
       3^k*9^n ≤ 2*8^n*M k (k+3*n)</code></pre></article>
 <article id="decl-Collatz.WordGrowth.weight_add" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.weight_add">Collatz.WordGrowth.weight_add</a></h3><pre><code>theorem weight_add (s t x : Nat) :
-    weight (s+t) x = weight s x + weight t (walk s x)</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter04.html"><summary>4. Search with a certificate <span>(26)</span></summary><article id="decl-Collatz.Lesson.descent_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.Lesson.descent_iff">Collatz.Lesson.descent_iff</a></h3><div class="english-statement"><p>Universal eventual strict descent above one is equivalent to convergence.</p></div><pre><code>theorem descent_iff :
+    weight (s+t) x = weight s x + weight t (walk s x)</code></pre></article>
+<article id="decl-Collatz.WordGrowth.winner_window" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.WordGrowth.winner_window">Collatz.WordGrowth.winner_window</a></h3><pre><code>theorem winner_window {k t b z x : Nat} (room : b+2 ≤ k) (positive : 0 &lt; b)
+    (sz : bits k z) (exactly : falls t z = b)
+    (least : ∀ u, bits k u → b ≤ falls t u)
+    (last : ∀ u, bits k u → falls t u = b → u ≤ z)
+    (sx : bits k x) (wins : walk t x = M k t) :
+    falls t x = b ∧ x ≤ z ∧ z+1 &lt; x+2^b</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter04.html"><summary>4. Search with a certificate <span>(39)</span></summary><article id="decl-Collatz.Lesson.descent_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.Lesson.descent_iff">Collatz.Lesson.descent_iff</a></h3><div class="english-statement"><p>Universal eventual strict descent above one is equivalent to convergence.</p></div><pre><code>theorem descent_iff :
     ShortcutConjecture ↔ ∀ x, 1 &lt; x → ∃ i, walk i x &lt; x</code></pre></article>
 <article id="decl-Collatz.Lesson.first_drop" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.Lesson.first_drop">Collatz.Lesson.first_drop</a></h3><pre><code>theorem first_drop {x b i : Nat} (h : dropTime? x b = some i) :
     i ≤ b ∧ walk i x &lt; x ∧ ∀ j, j &lt; i → x ≤ walk j x</code></pre></article>
@@ -497,7 +536,32 @@ The initial progression actually covers 2 through 2^k+1.</p></div><pre><code>the
 <article id="decl-Collatz.Prefix.tree_sound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.Prefix.tree_sound">Collatz.Prefix.tree_sound</a></h3><div class="english-statement"><p>A node describes the source x+d<em>m and the current orbit value y+s</em>m
 for 0 ≤ m &lt; 2^k. The low and high children take one genuine shortcut step.</p></div><pre><code>theorem tree_sound {fuel k x d y s : Nat} (ok : tree fuel k x d y s = true)
     (m : Nat) (lt : m &lt; 2^k) (keep : omitted (x+d*m) ≠ true) :
-    ∃ j, walk j (y+s*m) &lt; x+d*m</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter05.html"><summary>5. Sparser sets of visits <span>(109)</span></summary><article id="decl-Collatz.cycle_hits_six" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.cycle_hits_six">Collatz.cycle_hits_six</a></h3><pre><code>theorem cycle_hits_six {x : Nat} (h : NontrivialCycle x) :
+    ∃ j, walk j (y+s*m) &lt; x+d*m</code></pre></article>
+<article id="decl-Collatz.WordGrowth.binaryRoot_dvd" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.binaryRoot_dvd">Collatz.WordGrowth.binaryRoot_dvd</a></h3><pre><code>theorem binaryRoot_dvd {A : Nat} (odd : A%2 = 1) (B n : Nat) :
+    2^n ∣ A*binaryRoot A B n+B</code></pre></article>
+<article id="decl-Collatz.WordGrowth.binaryRoot_eq" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.binaryRoot_eq">Collatz.WordGrowth.binaryRoot_eq</a></h3><pre><code>theorem binaryRoot_eq {A B n d : Nat} (odd : A%2 = 1) (hi : d &lt; 2^n) :
+    binaryRoot A B n = d ↔ 2^n ∣ A*d+B</code></pre></article>
+<article id="decl-Collatz.WordGrowth.binaryRoot_lt" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.binaryRoot_lt">Collatz.WordGrowth.binaryRoot_lt</a></h3><pre><code>theorem binaryRoot_lt (A B n : Nat) : binaryRoot A B n &lt; 2^n</code></pre></article>
+<article id="decl-Collatz.WordGrowth.candidate_factor" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.candidate_factor">Collatz.WordGrowth.candidate_factor</a></h3><pre><code>theorem candidate_factor (k u a : Nat) :
+    candidate k u a+1 = 2^a*binaryRoot (3^a) 1 (k-a+u+1)</code></pre></article>
+<article id="decl-Collatz.WordGrowth.candidate_one" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.candidate_one">Collatz.WordGrowth.candidate_one</a></h3><pre><code>theorem candidate_one {k a : Nat} (ha : a ≤ k) (u : Nat) :
+    falls (k+1+u) (candidate k u a) = 1</code></pre></article>
+<article id="decl-Collatz.WordGrowth.eight_bits" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.eight_bits">Collatz.WordGrowth.eight_bits</a></h3><pre><code>theorem eight_bits : M 8 10 = 4616 ∧ walk 10 255 = 1640</code></pre></article>
+<article id="decl-Collatz.WordGrowth.odd_three_pow" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.odd_three_pow">Collatz.WordGrowth.odd_three_pow</a></h3><pre><code>theorem odd_three_pow (a : Nat) : 3^a%2 = 1</code></pre></article>
+<article id="decl-Collatz.WordGrowth.residue_eq" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.residue_eq">Collatz.WordGrowth.residue_eq</a></h3><pre><code>theorem residue_eq {A B n d z : Nat} (odd : A%2 = 1)
+    (hi : d &lt; 2^n) (hz : z &lt; 2^n) (dv : 2^n ∣ A*d+B) (zv : 2^n ∣ A*z+B) :
+    d = z</code></pre></article>
+<article id="decl-Collatz.WordGrowth.root_odd" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.root_odd">Collatz.WordGrowth.root_odd</a></h3><pre><code>theorem root_odd (a n : Nat) : binaryRoot (3^a) 1 (n+1)%2 = 1</code></pre></article>
+<article id="decl-Collatz.WordGrowth.single_complete" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.single_complete">Collatz.WordGrowth.single_complete</a></h3><pre><code>theorem single_complete {k x u : Nat} (hi : x &lt; 2^k)
+    (one : falls (k+1+u) x = 1) :
+    ∃ a, a ≤ k ∧ candidate k u a = x</code></pre></article>
+<article id="decl-Collatz.WordGrowth.single_empty" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.single_empty">Collatz.WordGrowth.single_empty</a></h3><pre><code>theorem single_empty (k u : Nat) :
+    singleStarts k u = [] ↔ ∀ x, bits k x → 2 ≤ falls (k+1+u) x</code></pre></article>
+<article id="decl-Collatz.WordGrowth.single_search" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.single_search">Collatz.WordGrowth.single_search</a></h3><pre><code>theorem single_search {k u z : Nat} (hk : 3 ≤ k)
+    (found : (singleStarts k u).max? = some z) :
+    bits k z ∧ ∀ x, bits k x → (walk (k+1+u) x = M k (k+1+u) ↔ x = z)</code></pre></article>
+<article id="decl-Collatz.WordGrowth.singleStarts_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.singleStarts_iff">Collatz.WordGrowth.singleStarts_iff</a></h3><pre><code>theorem singleStarts_iff (k u x : Nat) :
+    x ∈ singleStarts k u ↔ bits k x ∧ falls (k+1+u) x = 1</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter05.html"><summary>5. Sparser sets of visits <span>(109)</span></summary><article id="decl-Collatz.cycle_hits_six" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.cycle_hits_six">Collatz.cycle_hits_six</a></h3><pre><code>theorem cycle_hits_six {x : Nat} (h : NontrivialCycle x) :
     ∃ t, InSix (walk t x)</code></pre></article>
 <article id="decl-Collatz.expand_label" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.expand_label">Collatz.expand_label</a></h3><pre><code>theorem expand_label {k : Nat} (mem : k = 0 ∨ GoodIndex k) :
     expandSix (labelSix k) = k</code></pre></article>

@@ -32,6 +32,19 @@ Their Theorem 4.3 gives 2 in the random model. For the shortcut on
 integers this is their Conjecture 4.2. [FixedTime.lean](../lean/Collatz/FixedTime.lean)
 formalizes the interchange of the two maxima via integer thresholds.
 
+## A local comparison of competitors
+
+For $0<b\le k-2$ the minimum attained fall count, let $z$ be the
+largest start with that count. Then every winner has $b$ falls
+and lies in $[z+2-2^b,z]$. This follows by comparing the shifted
+lower bound at $z$ with the upper bound at each rival.
+[The proof and algorithm](../research_directions/word-growth-2026-12-13/FIRST.md)
+give $2M(k,k+1)+1=3^k$ and $4M(k,k+2)+1=3^{k+1}$ for odd $k$
+(the first formula holds for every $k\ge1$). For $k\ge3$ and $t>k$,
+a single fall suffices to identify the unique winner whenever the
+list of such candidates is nonempty. The list needs $k+1$ binary
+congruences. Lean proves the comparison and verifies this search.
+
 ## A lower bound at almost every starting size
 
 **Theorem.** For all but $O(X^{49/50})$ integers $1\le k\le X$,

@@ -29,6 +29,14 @@ $n$ even inputs. The additive score keeps the exact state at each cut.
 See [the formulas and scope](../research_directions/word-growth-2026-12-13/README.md)
 and [axiom checks](word_growth_verification.txt).
 
+[OneFall](Collatz/OneFall.lean) bounds the interval of possible winners
+from the least even count and proves the next exact maximum.
+[BinaryRoot](Collatz/BinaryRoot.lean) certifies the complete one-fall
+search and the winning value at eight bits and ten steps. See the
+[proof](../research_directions/word-growth-2026-12-13/FIRST.md) and
+[checks](one_fall_verification.txt). Rebuild with `lake build Collatz.BinaryRoot`
+and `lake env lean CheckBinaryRoot.lean`.
+
 ## Coordinated climbs
 
 [Coordinated](Collatz/Coordinated.lean) proves growth from counts of

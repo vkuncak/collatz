@@ -34,6 +34,10 @@
     {
       "path": "Collatz/WordGrowth.lean",
       "title": "The maximum at fixed size and time"
+    },
+    {
+      "path": "Collatz/OneFall.lean",
+      "title": "The first fall and the next winner"
     }
   ],
   "expected_exercises": [

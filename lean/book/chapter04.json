@@ -18,6 +18,10 @@
     {
       "path": "Collatz/PrefixMerge.lean",
       "title": "Pruning a whole family of mergers before splitting binary classes"
+    },
+    {
+      "path": "Collatz/BinaryRoot.lean",
+      "title": "Selecting a binary residue one bit at a time"
     }
   ],
   "expected_exercises": [

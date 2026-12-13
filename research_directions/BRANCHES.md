@@ -47,9 +47,15 @@ odd inputs. Keep the minimum hypothesis separate from Bařina’s
 verification. See [the six modules](../research_report/inverse_word.md#formal-scope)
 and [the guide](../guide/inverse_word.md).
 
+[7e1d911](https://github.com/vkuncak/collatz/commit/7e1d9115a5e6d336a9fe53e089233db5b29444cc)
+passed [Pages validation](https://github.com/vkuncak/collatz/actions/runs/49180554737).
+The [binary windows](landing-period-2026-12-13/PERIOD.md#what-lean-checks-for-the-finite-windows)
+now have a Lean soundness proof through the restart. Of 858 roots,
+48 use kernel reduction and 810 remain explicit in `Windows.Remaining`.
+See [the 22 checks](../lean/windows_verification.txt). Keep the large
+run external. Next connect the local charge and the cycle estimates.
+
 **Open question** Can trimming preserve the starting section?
-For the bound on landings check the binary search and restart
-rule without repeating the large numerical run inside Lean.
 
 ## 13 December 2026 · Unequal balances and prescribed returns
 

@@ -8,6 +8,18 @@ The optional [second Lake project](../lean-mathlib/README.md) imports
 Mathlib for the analysis of growth. The ordinary build in this directory
 stays independent of Mathlib.
 
+## Binary windows and restarts
+
+[WindowBits](Collatz/WindowBits.lean) proves the low-bit tree
+sound. [WindowBound](Collatz/WindowBound.lean) replaces the
+logarithmic potential by comparisons of powers.
+[WindowSchedule](Collatz/WindowSchedule.lean) derives the restart
+rule from 810 explicit tests after checking 48 small trees in the
+kernel. Build with `lake build Collatz.WindowSchedule` and compare
+`lake env lean CheckWindows.lean` with [the axiom log](windows_verification.txt).
+The [proof of 96](../research_directions/landing-period-2026-12-13/PERIOD.md)
+uses additional arguments and external computation.
+
 ## Whole words and suffixes
 
 [LastSource](Collatz/LastSource.lean) isolates when some suffix can

@@ -57,6 +57,20 @@ and [exact arithmetic](../research_directions/landing-period-2026-12-13/check_pe
 The computation requires neither an upper bound on the size of a
 cycle element nor an assumption about typical paths.
 
+## The restart implication in Lean
+
+[Three modules](../lean/windows_verification.txt) prove the
+low-bit invariant, score inequalities and the restart implication
+using only integer arithmetic. The register gives one fewer
+reliable bit per division. The height comparison is exponentiated
+in base two after scaling by 1000. The proof permits restarting
+at any position and gives the exact index $I\in[12,19]$ with
+$I-\ell$ new visits and $B_I+2000<4700 k^I$.
+[The formal input](../lean/Collatz/WindowSchedule.lean) is
+success at 810 specific roots. Another 48 short roots were
+checked by kernel reduction. See [the scope and remaining computation](../research_directions/landing-period-2026-12-13/PERIOD.md#what-lean-checks-for-the-finite-windows).
+The full numerical bound still uses external computation.
+
 ## Restricted bounds on failures
 
 [The Lean module](../lean/Collatz/MinimumStarts.lean) assumes

@@ -82,5 +82,7 @@
   {"ids":"N72","lean":"LastSource.suffix_precise LastSource.trimming LastSource.trimming_three CollatzAnalysis.Suffix.suffix CollatzAnalysis.Suffix.criterion","related":"suffix-gain"},
   {"ids":"N73","lean":"CollatzAnalysis.Suffix.long_gap CollatzAnalysis.Suffix.growing","related":"suffix-gain"},
   {"ids":"N74","lean":"CollatzAnalysis.CyclePair.price CollatzAnalysis.CyclePair.interval CollatzAnalysis.CyclePair.split CollatzAnalysis.CyclePair.counts","related":"cycle-pairs"},
-  {"ids":"N75","lean":"CollatzAnalysis.CyclePair.cap CollatzAnalysis.CyclePair.above_cap CollatzAnalysis.CyclePair.transfer","related":"cycle-pairs"}
+  {"ids":"N75","lean":"CollatzAnalysis.CyclePair.cap CollatzAnalysis.CyclePair.above_cap CollatzAnalysis.CyclePair.transfer","related":"cycle-pairs"},
+  {"ids":"N76","lean":"Windows.cover_next Windows.check_sound Windows.from_loop Windows.Bound.after Windows.root_width","related":"binary-window"},
+  {"ids":"N77","lean":"Windows.examples Windows.root_count Windows.widths Windows.trees_iff Windows.remaining_count Windows.complete Windows.small_restart","related":"binary-window"}
 ]

@@ -192,6 +192,40 @@ Neither happens. The [receipt](windows.txt) records the largest
 depth, 120, and the largest visit count, six. No probabilistic
 assumption or upper bound on a cycle value is involved.
 
+### What Lean checks for the finite windows
+
+[WindowBits](../../lean/Collatz/WindowBits.lean) defines the residue,
+height, integer charge, tree nodes and Boolean check. A node covers
+$x$ with $128-t$ bits left when $x\bmod27=v$ and
+$x\equiv n+A m\pmod{2^{128-t}}$ for a free parameter $m$ below
+the remaining power of two. The theorem `Windows.cover_next` picks
+a legal child with the correct charge and visit count. An induction
+on remaining precision gives `check_sound` for every covered integer.
+The C++ version can skip updating $A$ when no free bits remain.
+In that case $m=0$.
+
+[WindowBound](../../lean/Collatz/WindowBound.lean) uses
+$(x+1)^{1000}2^{585h(x\bmod27)}\le 27^{1000}2^B$ for a bound $B$.
+Signed exponents are handled by clearing powers of two. All
+one-step comparisons hold already at $x\ge2048$.
+`Windows.root_width` justifies the exact bit range.
+
+[WindowSchedule](../../lean/Collatz/WindowSchedule.lean) includes
+the initial credits, the trivial cases and the reduction to
+**858** required pairs $(i,r)$ with width at most 72. Kernel
+reduction checks the four largest $r$ in each row. In
+`Windows.small_restart` the explicit hypothesis `Windows.Remaining`
+is success at the remaining **810** roots. On a closed path with
+all values at least 2048, from $x<19\cdot2^{71+s_\ell}$ the
+theorem obtains a later position at row $12\le I\le19$ satisfying
+the new bound $B_I$, with exactly $I-\ell$ visits, and checks
+$B_I+2000<4700 k^I$. [Axiom checks](../../lean/windows_verification.txt)
+and kernel replay cover all three modules. This proves soundness
+of the Lean checker and the restart implication. It does not
+identify the C++ binaries with the Lean function or execute the
+810 larger trees in Lean. The 48 checked roots account for only
+a tiny share of the work.
+
 ### An inverse calculation of the same rows
 
 There is a way to check the identical tree without computing any

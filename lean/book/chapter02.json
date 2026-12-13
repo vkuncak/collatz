@@ -46,6 +46,18 @@
     {
       "path": "Collatz/RationalDigits.lean",
       "title": "Reading a return in base three halves"
+    },
+    {
+      "path": "Collatz/WindowBits.lean",
+      "title": "Checking many possible paths with low bits"
+    },
+    {
+      "path": "Collatz/WindowBound.lean",
+      "title": "Integer bounds in place of rounded logarithms"
+    },
+    {
+      "path": "Collatz/WindowSchedule.lean",
+      "title": "When to stop a search and where to restart it"
     }
   ],
   "expected_exercises": [

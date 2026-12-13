@@ -41,6 +41,26 @@ coarse inequalities hold. This is small enough to handle by
 comparing a few rational fractions. No enumeration of that many
 periods is needed.
 
+## What makes a low-bit check safe?
+
+Suppose you know only the last ten bits of an integer. Addition
+and multiplication preserve those ten bits. After halving you
+know nine, so you can still read the next parity. We keep the
+residue modulo 27 separately. A [node in the search](../lean/Collatz/WindowBits.lean)
+also describes how exposing the next bit of an unknown factor
+changes the current value. This lets us follow all the integers
+represented by that node.
+
+The [Lean proof](../lean/Collatz/WindowSchedule.lean) shows
+that after a successful check we can restart even between visits.
+A window pays for one to eight visits. Stop once the total row
+number reaches 12. It is then at most 19. The next part of the
+argument has a smaller growth bound than it would have had at
+the beginning. There are 858 trees to check. Lean evaluates
+48 short ones and takes success for the remaining 810 as an
+explicit assumption. The two external programs handle all 858.
+This is why the full result above still carries a qualification.
+
 ## What can a meeting with a smaller start exclude?
 
 Suppose a trajectory from $y<x$ meets the one from $x$. If $x$

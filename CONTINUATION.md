@@ -1,5 +1,26 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Realizing the count and size together
+
+[PR #62](https://github.com/vkuncak/collatz/pull/62) follows the merge
+of #61 at `fd2d174bbc03d0b1189aa776c195b977a740ced4`. The lead published
+`bc8f1f1` on `research/realizing-climbs-2026-12-13` without imported heads.
+
+[Realize.lean](lean/Collatz/Realize.lean) proves `count_witness` at
+every $m,n$ without a size constraint. More importantly, `exists_gain`
+chooses $m$ in any interval of $2^{20n-4}$ consecutive nonnegative
+lengths for each $n>0$. It produces the exact $m+17n$ bit length,
+isolated falls at offset 2 and the integer gain, with no odd-count
+assumption remaining. [Six checks](lean/realize_verification.txt) use
+standard axioms. See the [guide](guide/coordinated_climbs.md#can-we-always-get-the-right-number-of-odd-steps)
+and [report](research_report/coordinated_climbs.md#existence-with-the-count-and-the-size-simultaneously).
+
+This settles existence with a freely chosen length. The almost-every-size
+theorem remains a written proof. For the fixed power question continue
+to exploit the choice of word or shifted factor to keep $m$ short.
+The particular lift with both fixed already gives $m=45811$ for one
+block, even though another start achieves $m=0$.
+
 ## 13 December 2026 · Coordinated climbs
 
 After [PR #60](https://github.com/vkuncak/collatz/pull/60) merged at

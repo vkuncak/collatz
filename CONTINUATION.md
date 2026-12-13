@@ -1,5 +1,17 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Side note on hydras and typical speed
+
+[Ordered parity excursions](research_directions/optimal-prefixes-2026-12-13/HYDRA.md)
+give a sparse return map $J$. Read [the executable Lean definition](lean/Collatz/ExcursionReturn.lean)
+and [the time estimate](lean/Collatz/Excursion.lean). The bound is
+$32\log_2 n+33V$ steps to the base through 32, charging each marked
+visit once. Inselmann's simultaneous estimate implies that for fixed
+$0<\epsilon<1$ almost all starts see no mark before reaching
+$[1,n^\epsilon]$. Finding a rank that decreases at the actual
+returns is open. The note follows the Part XIII reading edition.
+It is a separate experiment from the inverse competition below.
+
 ## 13 December 2026 · Optimal prefixes on PR #60
 
 Continue on [PR #60](https://github.com/vkuncak/collatz/pull/60).

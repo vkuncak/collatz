@@ -1,0 +1,13 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+'Collatz.Excursion.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.visits_add' depends on axioms: [propext, Quot.sound]
+'Collatz.Excursion.time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.next_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.natural_rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.jump_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.jump_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.nat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

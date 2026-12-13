@@ -19,6 +19,15 @@ the old dictionary obstruction and follow the [guide](guide/coordinated_climbs.m
 Update [the book's non-subsumed statements](lean/book/results.json)
 when the implications change.
 
+The [early lesson](lean/Collatz/FixedTime.lean) and non-subsumed
+index landed at `f9ba62a`. The [winner window](research_directions/word-growth-2026-12-13/FIRST.md)
+and certified one-fall search landed at `ebb577d`. The
+[finite density argument and written limits](research_directions/word-growth-2026-12-13/NEAR.md)
+explain the leading term at slowly growing offsets, with a Poisson
+law for a restricted set of positions. Prefix tests can use the
+digits of the **length**. Their number is logarithmic in the length,
+which limits this approach alone.
+
 ## 13 December 2026 · Realizing the count and size together
 
 [PR #62](https://github.com/vkuncak/collatz/pull/62) follows the merge

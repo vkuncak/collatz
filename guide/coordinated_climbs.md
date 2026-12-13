@@ -48,6 +48,35 @@ there are just two candidates, 239 and 159. For $k\ge3$, $t>k$
 and a nonempty list, [the largest candidate wins](../research_directions/word-growth-2026-12-13/FIRST.md).
 Lean proves both the rule and this numerical example.
 
+## How much does the compulsory fall cost?
+
+Without a fall, continuing $s$ steps after the first $k$ would
+suggest about $3^k(3/2)^s$. One fall replaces a factor $3/2$ by
+$1/2$, costing a factor of three. How closely can actual integers
+approach the resulting bound?
+
+For each fixed $s\ge1$, at almost every bit length $k$ we have
+
+$
+ M(k,k+s)\sim\frac{3^k(3/2)^s}{3}.
+$
+
+Almost every **length** can have a very special winner. The proof
+picks a fall position and solves for the low digits of the odd
+part of $x+1$. We can require its high digits to be all ones.
+Now reveal a few more binary digits of $k$. One choice guarantees
+the extra rises. If this fails, move the prescribed fall earlier
+and try the next group of digits. The fraction of lengths where
+every attempt fails tends to zero.
+
+[Chapter 5](../lean/Collatz/FallLengths.lean) proves a finite count
+in Lean. The [limit argument](../research_directions/word-growth-2026-12-13/NEAR.md)
+also works for a slowly growing number of extra steps. With
+overlapping groups the tested positions have a Poisson limit
+in a specific range. Putting a single fall in the right place
+can give nearly the best possible short continuation. Much longer
+continuations may need several coordinated falls.
+
 ## A twenty-step example
 
 Start at 116507. The first steps are

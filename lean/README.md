@@ -37,6 +37,12 @@ search and the winning value at eight bits and ten steps. See the
 [checks](one_fall_verification.txt). Rebuild with `lake build Collatz.BinaryRoot`
 and `lake env lean CheckBinaryRoot.lean`.
 
+[DigitCover](Collatz/DigitCover.lean) and [FallLengths](Collatz/FallLengths.lean)
+bound exceptions to a simultaneous estimate after the first compulsory
+fall. [The asymptotic and Poisson arguments](../research_directions/word-growth-2026-12-13/NEAR.md)
+are written proofs. [Checks](fall_lengths_verification.txt) cover
+`lake build Collatz.FallLengths` and `lake env lean CheckFallLengths.lean`.
+
 ## Coordinated climbs
 
 [Coordinated](Collatz/Coordinated.lean) proves growth from counts of

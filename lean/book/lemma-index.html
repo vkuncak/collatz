@@ -10,7 +10,7 @@
 <main><h1>Lemma index</h1><p>Browse theorems by chapter. Documentation appears alongside the Lean statements when available. Select a Lean name to open the checked declaration.</p>
 <div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
 <label>Chapter <select id="lemma-chapter"><option value="">All chapters</option><option value="Chapter01.html">1. Two ways to count steps</option><option value="Chapter02.html">2. A return map modulo 27</option><option value="Chapter03.html">3. How high can we climb?</option><option value="Chapter04.html">4. Search with a certificate</option><option value="Chapter05.html">5. Sparser sets of visits</option><option value="Chapter06.html">6. Smaller sources for a return</option><option value="Chapter07.html">7. Changing the sampling rule</option><option value="Chapter08.html">8. Records and competing histories</option><option value="Chapter09.html">9. Optimal prefixes</option><option value="Chapter10.html">10. Ranking selected excursions</option><option value="Chapter11.html">11. Counting marks on a cycle</option></select></label></div>
-<p id="lemma-count" role="status">1082 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
+<p id="lemma-count" role="status">1094 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
 <article id="decl-Collatz.Lesson.mem_trajectory" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.mem_trajectory">Collatz.Lesson.mem_trajectory</a></h3><div class="english-statement"><p>List membership is equivalent to hitting the value by the given time.</p></div><pre><code>theorem mem_trajectory (x t y : Nat) :
     y ∈ trajectory x t ↔ ∃ i ≤ t, walk i x = y</code></pre></article>
 <article id="decl-Collatz.Lesson.remove_twos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.remove_twos">Collatz.Lesson.remove_twos</a></h3><div class="english-statement"><p>A power of two prepends the corresponding number of halving steps.</p></div><pre><code>theorem remove_twos (r x : Nat) : walk r (2^r * x) = x</code></pre></article>
@@ -561,8 +561,20 @@ for 0 ≤ m &lt; 2^k. The low and high children take one genuine shortcut step.<
     (found : (singleStarts k u).max? = some z) :
     bits k z ∧ ∀ x, bits k x → (walk (k+1+u) x = M k (k+1+u) ↔ x = z)</code></pre></article>
 <article id="decl-Collatz.WordGrowth.singleStarts_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter04.html#decl-Collatz.WordGrowth.singleStarts_iff">Collatz.WordGrowth.singleStarts_iff</a></h3><pre><code>theorem singleStarts_iff (k u x : Nat) :
-    x ∈ singleStarts k u ↔ bits k x ∧ falls (k+1+u) x = 1</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter05.html"><summary>5. Sparser sets of visits <span>(109)</span></summary><article id="decl-Collatz.cycle_hits_six" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.cycle_hits_six">Collatz.cycle_hits_six</a></h3><pre><code>theorem cycle_hits_six {x : Nat} (h : NontrivialCycle x) :
+    x ∈ singleStarts k u ↔ bits k x ∧ falls (k+1+u) x = 1</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter05.html"><summary>5. Sparser sets of visits <span>(121)</span></summary><article id="decl-Collatz.cycle_hits_six" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.cycle_hits_six">Collatz.cycle_hits_six</a></h3><pre><code>theorem cycle_hits_six {x : Nat} (h : NontrivialCycle x) :
     ∃ t, InSix (walk t x)</code></pre></article>
+<article id="decl-Collatz.DigitCover.count" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.DigitCover.count">Collatz.DigitCover.count</a></h3><pre><code>theorem count {P : Nat → Prop} {C w B D n : Nat} (pos : 0 &lt; B) (stride : 0 &lt; w)
+    (h : Branches P C w B D n) (a : List Nat) (distinct : a.Nodup)
+    (fails : ∀ x ∈ a, C ≤ x ∧ x &lt; C+w*B^n ∧ ¬P x) :
+    a.length ≤ w*D^n</code></pre></article>
+<article id="decl-Collatz.DigitCover.cover" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.DigitCover.cover">Collatz.DigitCover.cover</a></h3><pre><code>theorem cover {P : Nat → Prop} {C w B D n : Nat} (pos : 0 &lt; B)
+    (h : Branches P C w B D n) :
+    ∃ a : List Nat, a.length ≤ D^n ∧
+      ∀ j, j &lt; B^n → ¬P (C+w*j) → C+w*j ∈ a</code></pre></article>
+<article id="decl-Collatz.DigitCover.one_choice" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.DigitCover.one_choice">Collatz.DigitCover.one_choice</a></h3><pre><code>theorem one_choice {P : Nat → Prop} {C w B n : Nat}
+    (h : ∀ i, i &lt; n → ∀ c, C ≤ c →
+      ∃ d, d &lt; B ∧ ∀ q, P (c+w*B^i*d+w*B^(i+1)*q)) :
+    Branches P C w B (B-1) n</code></pre></article>
 <article id="decl-Collatz.expand_label" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.expand_label">Collatz.expand_label</a></h3><pre><code>theorem expand_label {k : Nat} (mem : k = 0 ∨ GoodIndex k) :
     expandSix (labelSix k) = k</code></pre></article>
 <article id="decl-Collatz.expandSix_mem" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.expandSix_mem">Collatz.expandSix_mem</a></h3><pre><code>theorem expandSix_mem {n : Nat} (hn : 0 &lt; n) : GoodIndex (expandSix n)</code></pre></article>
@@ -780,7 +792,34 @@ one bit per odd input, up to a fixed cost for the starting value.</p></div><pre>
     ∀ i, 0 &lt; i → i &lt; adaptive_hits.gap k →
       ¬(orbit indexStep i k = 0 ∨ Adaptive (orbit indexStep i k))</code></pre></article>
 <article id="decl-Collatz.Sparse.walk_le_twos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.Sparse.walk_le_twos">Collatz.Sparse.walk_le_twos</a></h3><div class="english-statement"><p>Each odd step multiplies the current value by at most two.</p></div><pre><code>theorem walk_le_twos (x t : Nat) : walk t x ≤ 2^(oddCount t x) * x</code></pre></article>
-<article id="decl-Collatz.Sparse.walk_unit" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.Sparse.walk_unit">Collatz.Sparse.walk_unit</a></h3><pre><code>theorem walk_unit {x : Nat} (hx : InSix x) (i : Nat) : walk i x % 3 ≠ 0</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter06.html"><summary>6. Smaller sources for a return <span>(56)</span></summary><article id="decl-Collatz.adjacent_entry" class="lemma-entry"><h3><a class="lemma-name" href="Chapter06.html#decl-Collatz.adjacent_entry">Collatz.adjacent_entry</a></h3><pre><code>theorem adjacent_entry {u : Nat} (hu : u%27 = 8) (odd : u%2 = 1) :
+<article id="decl-Collatz.Sparse.walk_unit" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.Sparse.walk_unit">Collatz.Sparse.walk_unit</a></h3><pre><code>theorem walk_unit {x : Nat} (hx : InSix x) (i : Nat) : walk i x % 3 ≠ 0</code></pre></article>
+<article id="decl-Collatz.WordGrowth.choose_digits" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.WordGrowth.choose_digits">Collatz.WordGrowth.choose_digits</a></h3><pre><code>theorem choose_digits {n A B a : Nat} (odd : A%2 = 1)
+    (hit : 2^(n+3) ∣ A*3^a+B) (L : Nat) :
+    ∃ d, d &lt; 2^L ∧ ∀ q,
+      2^(n+3+L) ∣ A*3^(a+2^(n+1)*d+2^(n+1+L)*q)+B</code></pre></article>
+<article id="decl-Collatz.WordGrowth.close_count" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.WordGrowth.close_count">Collatz.WordGrowth.close_count</a></h3><pre><code>theorem close_count {g s j C : Nat} (hg : 0 &lt; g) (hs : 0 &lt; s)
+    (base : 3+g+(g+s)*j ≤ C) (bad : List Nat) (distinct : bad.Nodup)
+    (fails : ∀ k ∈ bad, C ≤ k ∧ k &lt; C+2*(2^(g+s))^j ∧ ¬Close g s k) :
+    bad.length ≤ 2*(2^(g+s)-1)^j</code></pre></article>
+<article id="decl-Collatz.WordGrowth.earlier_near" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.WordGrowth.earlier_near">Collatz.WordGrowth.earlier_near</a></h3><pre><code>theorem earlier_near {g s k v : Nat} (near : Near g s k) (pos : 0 &lt; v) (le : v ≤ s) :
+    Near g v k</code></pre></article>
+<article id="decl-Collatz.WordGrowth.hit_digit" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.WordGrowth.hit_digit">Collatz.WordGrowth.hit_digit</a></h3><pre><code>theorem hit_digit {n g s k : Nat} (hg : 0 &lt; g) (hs : 0 &lt; s)
+    (hk : n+3+g ≤ k) :
+    ∃ i, i &lt; 2^(g+s) ∧ ∀ q, Near g s (k+2^(n+1)*i+2^(n+1+(g+s))*q)</code></pre></article>
+<article id="decl-Collatz.WordGrowth.near_count" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.WordGrowth.near_count">Collatz.WordGrowth.near_count</a></h3><pre><code>theorem near_count {g s j C : Nat} (hg : 0 &lt; g) (hs : 0 &lt; s)
+    (base : 3+g+(g+s)*j ≤ C) (bad : List Nat) (distinct : bad.Nodup)
+    (fails : ∀ k ∈ bad, C ≤ k ∧ k &lt; C+2*(2^(g+s))^j ∧ ¬Near g s k) :
+    bad.length ≤ 2*(2^(g+s)-1)^j</code></pre></article>
+<article id="decl-Collatz.WordGrowth.near_intro" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.WordGrowth.near_intro">Collatz.WordGrowth.near_intro</a></h3><pre><code>theorem near_intro {N g s a d : Nat} (hg : 0 &lt; g) (hs : 0 &lt; s)
+    (odd : d%2 = 1) (lo : 2^(N+g) &lt; d+2^N) (hi : d &lt; 2^(N+g))
+    (dv : 2^(N+g+s) ∣ d*3^a+1) : Near g s (a+(N+g))</code></pre></article>
+<article id="decl-Collatz.WordGrowth.near_lower" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.WordGrowth.near_lower">Collatz.WordGrowth.near_lower</a></h3><pre><code>theorem near_lower {g s k : Nat} (hg : g ≤ k) (hk : 0 &lt; k) (near : Near g s k) :
+    (2^g-1)*3^(k+s-1) ≤ 2^(g+s)*M k (k+s)</code></pre></article>
+<article id="decl-Collatz.WordGrowth.power_stable" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.WordGrowth.power_stable">Collatz.WordGrowth.power_stable</a></h3><pre><code>theorem power_stable {n A B a : Nat} (hit : 2^(n+3) ∣ A*3^a+B) (q : Nat) :
+    2^(n+3) ∣ A*3^(a+2^(n+1)*q)+B</code></pre></article>
+<article id="decl-Collatz.WordGrowth.top_residue" class="lemma-entry"><h3><a class="lemma-name" href="Chapter05.html#decl-Collatz.WordGrowth.top_residue">Collatz.WordGrowth.top_residue</a></h3><pre><code>theorem top_residue (n g a : Nat) :
+    ∃ d, d%2 = 1 ∧ 2^(n+3+g) &lt; d+2^(n+3) ∧ d &lt; 2^(n+3+g) ∧
+      2^(n+3) ∣ d*3^a+1</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter06.html"><summary>6. Smaller sources for a return <span>(56)</span></summary><article id="decl-Collatz.adjacent_entry" class="lemma-entry"><h3><a class="lemma-name" href="Chapter06.html#decl-Collatz.adjacent_entry">Collatz.adjacent_entry</a></h3><pre><code>theorem adjacent_entry {u : Nat} (hu : u%27 = 8) (odd : u%2 = 1) :
     entry u = entry ((u-1)/2) ∨ entry u = entry (2*u+1)</code></pre></article>
 <article id="decl-Collatz.adjacent_entry_mod9" class="lemma-entry"><h3><a class="lemma-name" href="Chapter06.html#decl-Collatz.adjacent_entry_mod9">Collatz.adjacent_entry_mod9</a></h3><div class="english-statement"><p>All three possible starting residues 8, 17 and 26 modulo 27 work.</p></div><pre><code>theorem adjacent_entry_mod9 {u : Nat} (hu : u%9 = 8) (odd : u%2 = 1) :
     entry u = entry ((u-1)/2) ∨ entry u = entry (2*u+1)</code></pre></article>

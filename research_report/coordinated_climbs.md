@@ -45,6 +45,33 @@ a single fall suffices to identify the unique winner whenever the
 list of such candidates is nonempty. The list needs $k+1$ binary
 congruences. Lean proves the comparison and verifies this search.
 
+## A near-sharp maximum for a range of times
+
+Put $H=\lfloor\log_2 k\rfloor$ and let $s=s(H)\ge1$ satisfy
+$2^s=o(H)$. On a set of bit lengths of natural density one,
+
+$
+ M(k,k+v)=(1+o(1))3^{k+v-1}/2^v\qquad(1\le v\le s)
+$
+
+uniformly in $v$. A single start witnesses the lower bounds
+throughout that range. To see the finite mechanism put
+$L=g+s$, $B=2^L$. A hit has $x+1>2^k-2^{k-g}$ and one fall.
+At most $2(B-1)^j$ lengths in an interval of $2B^j$ consecutive
+lengths starting at $C\ge3+g+Lj$ can miss. This and the
+corresponding two-sided estimates are
+[formalized](../lean/Collatz/FallLengths.lean).
+
+The [written proof](../research_directions/word-growth-2026-12-13/NEAR.md)
+obtains the stated range using overlapping groups of exponent bits.
+For $g\ge2$, $s\ge1$ and $k$ uniform on $[2^H,2^{H+1})$, count hits
+whose fall follows $k-r$ rises with $g+3\le r\le H+2-s$.
+As $L\to\infty$ with $(H-L)2^{-L}\to\lambda$ finite, this restricted
+count tends to a Poisson law of mean $\lambda$. Close positions
+exclude one another by congruence and sufficiently separated positions
+use fresh digits. The restriction is essential to the proof.
+The growing extra time is still sublinear in $k$.
+
 ## A lower bound at almost every starting size
 
 **Theorem.** For all but $O(X^{49/50})$ integers $1\le k\le X$,

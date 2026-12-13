@@ -1,22 +1,22 @@
 {
   "results": {
-    "entries": 80,
+    "entries": 84,
     "proofs": {
-      "lean": 72,
-      "written": 7,
-      "mixed": 1
+      "lean": 74,
+      "written": 8,
+      "mixed": 2
     },
-    "linked_lemmas": 223,
+    "linked_lemmas": 231,
     "subsumed": [
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 173
+    "expressions": 206
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 130,
-  "public_declarations": 1400,
+  "modules": 132,
+  "public_declarations": 1415,
   "chapters": [
     {
       "module_count": 3,
@@ -79,16 +79,16 @@
       ]
     },
     {
-      "module_count": 18,
-      "public_declaration_count": 138,
+      "module_count": 20,
+      "public_declaration_count": 153,
       "source_coverage_exact": true,
-      "narrative_word_count": 1498,
+      "narrative_word_count": 2030,
       "proof_disclosure_count": 2,
       "solution_disclosure_count": 1,
-      "manifest_sha256": "2224981bd032d23e844178c4893b81b1b56583156bc486f946d3645aa14bb5af",
-      "html_sha256": "9c6f95d9aeaaa8d2bedebf5ffc9cf3734a2c01151b8bfa3eeba1f1d8f10a563f",
+      "manifest_sha256": "78a0d523d308d84adb94163e8884ea94305e689972d4613d3be9cf87618c70c0",
+      "html_sha256": "b849e4ca64460ac3fd5210d1296a3d7f5308004cad1d13540f7e8fb13a72793d",
       "page": "Chapter05.html",
-      "expressions": 46,
+      "expressions": 105,
       "exercises": [
         "5.1"
       ]
@@ -186,7 +186,7 @@
   ],
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
-    "lemma-index.html": "55c11a7ed9c2f0ba6f0872380f30ccf6dbdedb672d6733f88c3c9b89ba816719",
-    "results.html": "94e35f6b349be60d5b43b895c6404285901fd80373c2a2f98b5fed861f074fd0"
+    "lemma-index.html": "f503e3e21648abd5f142f76d91232d4b82e2210200099aa66203ac3f8a341a8e",
+    "results.html": "2e272457e026a4c27f9c37bebd15373b63d6639c0d5484cdd6ea9c630cd38703"
   }
 }

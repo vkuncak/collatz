@@ -19,6 +19,7 @@ import results_index
 import literature
 import statement_index
 import source_index
+import lean_previews
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
@@ -159,6 +160,7 @@ def render(dest: Path) -> None:
         raise reader.RenderError(f"Duplicate public names {sorted(k for k,v in names.items() if v > 1)}")
     pages = [(reader.chapter_page(path), group) for path, (_, group) in zip(paths, loaded)]
     refs = reader.ReferenceIndex(pages)
+    refs.library = lean_previews.Library(pages)
     summary = []
     for path, chapter in zip(paths, loaded):
         page = reader.chapter_page(path)
@@ -186,7 +188,13 @@ def render(dest: Path) -> None:
     print(f"{register['guide']} guide entries, {register['report']} report entries")
     sources = source_index.write(BOOK, modules, refs, dest / source_index.PAGE)
     print(f"{sum(sources.values())} declaration and source lookups")
-    report = {"results": results, "register": register, "sources": sources, "related_work": related, "scope": "Source and rendering checks only. Compile the Lean modules separately.",
+    for filename in (reader.LEMMA_INDEX_PAGE, results_index.PAGE, literature.PAGE, statement_index.PAGE,
+                     source_index.PAGE):
+        output = dest / filename
+        output.write_text(refs.library.decorate(filename, output.read_text()))
+    usages = sum(map(len, refs.library.links.values()))
+    print(f"{usages} uses resolved by Lean, {sum(r['elements'] for r in refs.library.counts.values())} previews")
+    report = {"code_references": usages, "previews": refs.library.counts, "results": results, "register": register, "sources": sources, "related_work": related, "scope": "Source and rendering checks only. Compile the Lean modules separately.",
               "modules": len(modules), "public_declarations": len(names), "chapters": summary,
               "index_sha256": {n: hashlib.sha256((dest / n).read_bytes()).hexdigest()
                                for n in ("index.html", reader.LEMMA_INDEX_PAGE, results_index.PAGE, literature.PAGE, statement_index.PAGE, source_index.PAGE)}}

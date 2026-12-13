@@ -15,7 +15,7 @@ KINDS = {"lean": "Lean", "written": "Written proof", "mixed": "Written proof wit
          "analysis": "Lean with Mathlib"}
 
 
-def analysis_panel(root: Path, name: str, anchor: str) -> str:
+def analysis_panel(root: Path, name: str, anchor: str, library) -> str:
     """Include a self-contained, offline disclosure from the optional project."""
     file, _, theorem = name.partition(".")
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", file) or not theorem:
@@ -28,9 +28,9 @@ def analysis_panel(root: Path, name: str, anchor: str) -> str:
     if len(found) != 1:
         raise reader.RenderError(f"Missing or ambiguous Mathlib declaration {name} for {anchor}")
     decl = found[0]
-    code = escape(text[decl.start:decl.end].rstrip())
+    code = library.code('lookup-' + decl.qualified_name, PAGE)
     return (f'<details class="analysis-code" id="math-{anchor}-{escape(name)}">'
-            f'<summary><code>{escape(theorem)}</code></summary>'
+            f'<summary data-analysis="{escape(decl.qualified_name)}"><code>{escape(theorem)}</code></summary>'
             f'<p class="scope">{escape(path)}</p><pre><code>{code}</code></pre></details>')
 
 
@@ -77,7 +77,7 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
             entry = entries[name]
             linked.add(name)
             links.append(f'<a href="{escape(entry.target.href(PAGE))}">{escape(name)}</a>')
-        note = "".join(analysis_panel(book.parents[1], name, anchor) for name in analysis)
+        note = "".join(analysis_panel(book.parents[1], name, anchor, references.library) for name in analysis)
         if row.get("subsumes"):
             covered.update(row["subsumes"])
             note += '<p class="scope">Includes ' + ", ".join(

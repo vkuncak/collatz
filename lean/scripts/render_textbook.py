@@ -27,6 +27,7 @@ from xml.etree.ElementTree import Element
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 ASSETS = Path(__file__).resolve().parent / "textbook_assets"
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ASSETS / "python"))
 try:
     import markdown
@@ -43,7 +44,7 @@ try:
 except ImportError as exc:
     raise SystemExit("Textbook dependency unavailable. Run: python3 -m pip install -r scripts/requirements-textbook.txt\n" + str(exc)) from exc
 
-RENDERER_VERSION = "1.4.0-collatz.2"
+RENDERER_VERSION = "1.5.0-collatz.2"
 BOOK_TITLE = "Collatz in Lean"
 LEMMA_INDEX_PAGE = "lemma-index.html"
 
@@ -947,6 +948,7 @@ def source_locator(module: ParsedModule, start: int, end: int) -> str:
 class ReferenceIndex:
     def __init__(self, pages: list[tuple[str, list[ParsedModule]]],
                  numbered_lemma_overrides: dict[str, list[str]] | None = None):
+        self.library = None
         self.declarations: dict[str, list[ReferenceTarget]] = {}
         self.names: dict[str, str | None] = {}
         self.pages = {page for page, _ in pages}
@@ -1118,16 +1120,17 @@ class BookRenderer:
                                      "rendered_expression_count", "source_dollar_accounting", "all_math_accounted", "expressions")}})
 
     def highlight_declaration(self, code: str, declaration: Declaration) -> str:
-        if not QUALIFIED_LEAN_NAME.search(code):
-            return highlight(code, self.lexer, self.formatter)
         visual_code = code.replace("\r\n", "\n").replace("\r", "\n")
-        masked, _ = lex_lean(visual_code)
         refs = []
-        for match in QUALIFIED_LEAN_NAME.finditer(masked):
-            anchor = "decl-" + match[0].removeprefix("_root_.")
-            href = self.references.declaration_href(anchor, self.page)
-            if href and anchor != declaration.anchor:
-                refs.append((match.start(), match.end(), href))
+        if self.references.library:
+            refs = self.references.library.spans(declaration.anchor, self.page)
+        else:
+            masked, _ = lex_lean(visual_code)
+            for match in QUALIFIED_LEAN_NAME.finditer(masked):
+                anchor = "decl-" + match[0].removeprefix("_root_.")
+                href = self.references.declaration_href(anchor, self.page)
+                if href and anchor != declaration.anchor:
+                    refs.append((match.start(), match.end(), href))
         if not refs:
             return highlight(code, self.lexer, self.formatter)
         starts = [start for start, _, _ in refs]
@@ -1137,8 +1140,20 @@ class BookRenderer:
             return index if index >= 0 and token[0] < refs[index][1] else None
 
         parts = []
-        tokens = self.lexer.get_tokens_unprocessed(visual_code)
-        for index, group in groupby(tokens, reference_at):
+        def split_tokens():
+            # A field name can begin partway through a lexer token.
+            boundaries = [x for a, b, _ in refs for x in (a, b)]
+            for start, kind, text in self.lexer.get_tokens_unprocessed(visual_code):
+                end = start + len(text)
+                i = bisect.bisect_right(boundaries, start)
+                j = bisect.bisect_left(boundaries, end)
+                cursor = start
+                for right in boundaries[i:j] + [end]:
+                    if cursor < right:
+                        yield cursor, kind, text[cursor-start:right-start]
+                    cursor = right
+
+        for index, group in groupby(split_tokens(), reference_at):
             chunk = [(kind, text) for _, kind, text in group]
             markup = pygments.format(chunk, self.formatter)
             if not chunk[-1][1].endswith("\n"):
@@ -1146,7 +1161,7 @@ class BookRenderer:
             if index is not None:
                 href = refs[index][2]
                 attr = self.references.lemma_attribute(href, self.page)
-                markup = f'<a href="{html.escape(href)}"{attr}>{markup}</a>'
+                markup = f'<a class="code-ref" href="{html.escape(href)}"{attr}>{markup}</a>'
             parts.append(markup)
         return "".join(parts)
 
@@ -1497,7 +1512,12 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
                       "proofCount": len(renderer.proofs),
                       "solutionCount": sum(proof["kind"] == "Solution" for proof in renderer.proofs)})
     chapter_lemma_index = render_chapter_lemma_index(renderer)
-    previews = safe_json(renderer.references.lemma_previews(renderer.page))
+    previews = ""
+    if not renderer.references.library:
+        css += (ASSETS / "previews.css").read_text()
+        js += "\n" + (ASSETS / "previews.js").read_text()
+        data_json = safe_json(renderer.references.lemma_previews(renderer.page))
+        previews = f'<script id="lemma-previews" type="application/json">{data_json}</script>'
     license_text = "\n\n".join(path.read_text(encoding="utf-8") for path in sorted((ASSETS / "licenses").glob("*")))
     license_text += "\n\nKaTeX:\n" + (ASSETS / "katex" / "LICENSE").read_text(encoding="utf-8")
     # License text is inert JSON data rather than an HTML comment that a source
@@ -1537,7 +1557,7 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script id="reader-data" type="application/json">{data}</script>
-<script id="lemma-previews" type="application/json">{previews}</script>
+{previews}
 <script id="dependency-licenses" type="application/json">{licenses}</script>
 <script>{katex_js}</script>
 <script>{js}</script>
@@ -1558,6 +1578,9 @@ def build(manifest_path: Path, output: Path, check: bool = False, strict: bool =
                   else load_manifest(path, project_root)[1])
                  for path in sorted(book.glob("chapter*.json")) if chapter_page(path)]
         references = ReferenceIndex(pages, load_numbered_lemma_overrides(project_root))
+        if (book / "register/lean-references.json").exists():
+            import lean_previews
+            references.library = lean_previews.Library(pages)
     renderer = BookRenderer(modules, references, page)
     renderer.chapter = int(manifest["chapter"])
     body = renderer.render_body()
@@ -1638,6 +1661,8 @@ def build(manifest_path: Path, output: Path, check: bool = False, strict: bool =
               "compiled_audit_comparison": comparison, "dependencies": dependencies, "modules": renderer.reports}
     if not check:
         html_text = make_html(manifest, renderer, body)
+        if renderer.references.library:
+            html_text = renderer.references.library.decorate(page, html_text)
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(html_text.encode("utf-8"))
         report["html_bytes"] = len(html_text.encode("utf-8"))

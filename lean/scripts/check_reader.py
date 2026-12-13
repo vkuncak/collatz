@@ -21,6 +21,13 @@ class Page(HTMLParser):
         self.result_lemmas = {}
         self.in_disclosure = False
         self.reading_data = False
+        self.reading_previews = False
+        self.references = Counter()
+        self.previews = {}
+        self.code_links = 0
+        self.code_key = None
+        self.in_code = False
+        self.blocks = {}
         raw = path.read_text(encoding="utf-8")
         if self.name.startswith("Chapter"):
             overview = re.findall(r'<section class="chapter-overview narrative".*?</section>', raw, re.S)
@@ -58,6 +65,12 @@ class Page(HTMLParser):
             self.statements = len(entries)
         self.feed(raw)
         self.close()
+        if self.previews.keys() != self.references.keys():
+            diff = self.previews.keys() ^ self.references.keys()
+            raise ValueError(f"{self.name}: unmatched preview keys {sorted(diff)[:5]}")
+        for key, item in self.previews.items():
+            if not (item.get("kind") and item.get("title") and item.get("lean")):
+                raise ValueError(f"{self.name}: incomplete preview of {key}")
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
@@ -73,12 +86,26 @@ class Page(HTMLParser):
             if anchor in self.ids:
                 raise ValueError(f"{self.name}: duplicate anchor {anchor}")
             self.ids.add(anchor)
+        if "data-lemma" in attr:
+            self.references[attr["data-lemma"]] += 1
+        if tag == "a" and attr.get("class") == "code-ref":
+            self.code_links += 1
+            if "data-lemma" not in attr:
+                raise ValueError(f"{self.name}: unresolved reference inside a code block {attr}")
+        if tag == "button" and "data-copy" in attr:
+            self.code_key = attr["data-copy"]
+        if tag == "code" and self.code_key and attr.get("class") == "language-lean":
+            self.in_code = True
+            self.blocks[self.code_key] = []
         if tag == "a" and "href" in attr:
             link = urlsplit(attr["href"])
             if not link.scheme:
                 anchor = unquote(link.fragment)
                 self.links.add((link.path or self.name, anchor))
-                if self.article and anchor.startswith("decl-"):
+                if anchor.startswith(("decl-Collatz.", "lookup-CollatzAnalysis.", "lookup-CollatzOrdinal.")):
+                    if "data-lemma" not in attr:
+                        raise ValueError(f"{self.name}: no preview of {anchor}")
+                if self.article and not self.in_disclosure and anchor.startswith("decl-"):
                     # The renderer shortens only the root Collatz namespace.
                     lemma = anchor.removeprefix("decl-").removeprefix("Collatz.")
                     self.result_lemmas[self.article].add(lemma)
@@ -87,6 +114,7 @@ class Page(HTMLParser):
             raise ValueError(f"{self.name}: unexpected dependency {attr}")
         if tag == "script":
             self.reading_data = attr.get("id") == "reader-data"
+            self.reading_previews = attr.get("id") == "lemma-previews"
 
     def handle_endtag(self, tag):
         if tag == "article":
@@ -94,11 +122,24 @@ class Page(HTMLParser):
         if tag == "details":
             self.in_disclosure = False
         if tag == "script":
-            self.reading_data = False
+            self.reading_data = self.reading_previews = False
+        if tag == "code" and self.in_code:
+            self.in_code = False
+            self.code_key = None
 
     def handle_data(self, text):
+        if self.in_code:
+            self.blocks[self.code_key].append(text)
+        if self.reading_previews:
+            self.previews = json.loads(text)
         if self.reading_data:
-            for record in json.loads(text)["files"].values():
+            data = json.loads(text)
+            if data["code"].keys() != self.blocks.keys():
+                raise ValueError(f"{self.name}: mismatch between displayed and copyable Lean")
+            for key, code in data["code"].items():
+                if "".join(self.blocks[key]).rstrip("\n") != code.rstrip("\n"):
+                    raise ValueError(f"{self.name}: linked code differs at {key}")
+            for record in data["files"].values():
                 name = record["path"]
                 if (ROOT / name).read_bytes() != record["source"].encode("utf-8"):
                     raise ValueError(f"{self.name}: stale file {name}")
@@ -115,6 +156,14 @@ def main():
                 continue
             if dest not in pages or (anchor and anchor not in pages[dest].ids):
                 raise ValueError(f"{page.name}: broken link {dest}#{anchor}")
+    report = json.loads((ROOT / "book/chapters.render-report.json").read_text())
+    if report["previews"] != {
+            p.name: {"elements": sum(p.references.values()), "distinct": len(p.references)}
+            for p in pages.values() if p.references}:
+        raise ValueError("Preview coverage differs from the reader report")
+    # The results page repeats selected Mathlib statements from sources.html.
+    if sum(p.code_links for p in pages.values() if p.name != "results.html") != report["code_references"]:
+        raise ValueError("Missing or duplicate links resolved by Lean")
     results = json.loads((ROOT / "book/results.json").read_text(encoding="utf-8"))
     anchors = {"r-" + row["id"] for row in results}
     actual = {x for x in pages["results.html"].ids if x.startswith("r-")}
@@ -138,6 +187,8 @@ def main():
     seen = Counter(name for page in pages.values() for name in page.files)
     if expected != seen:
         raise ValueError(f"Missing {expected-seen}, extra {seen-expected}")
+    print(f"Checked {sum(sum(p.references.values()) for p in pages.values())} preview targets, "
+          f"{sum(len(p.blocks) for p in pages.values())} code blocks.")
     print(f"Checked {len(pages)} pages, {sum(len(p.links) for p in pages.values())} "
           f"local link targets, {len(anchors)} results, {pages['statements.html'].statements} register entries "
           f"and {len(seen)} byte-exact Lean sources.")

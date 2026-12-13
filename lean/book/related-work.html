@@ -53,6 +53,28 @@ input,button{font:inherit;border:1px solid #719584;padding:.43rem .55rem;border-
 input{flex:1 1 12em}button{cursor:pointer}
 @media(max-width:640px){body{padding:0 1rem 4rem}nav{gap:.65rem}main{margin-top:1.6rem}.map ol{columns:1}
 #refs>li{grid-template-columns:2.65rem 1fr;padding:.78rem 0}.status{margin:0}h2{font-size:1.4rem}}
+</style><style>/* Shared by the chapter, topic, bibliography and lookup pages. */
+#lemma-preview {
+  position:fixed;z-index:500;box-sizing:border-box;
+  width:min(33rem,calc(100vw - 20px));overflow:auto;overscroll-behavior:contain;
+  border:1px solid #87a99a;border-radius:8px;box-shadow:0 6px 25px #102e2426;
+  background:#fff;color:#25352f;font:400 .94rem/1.5 Georgia,serif;
+  overflow-wrap:anywhere;text-align:left;
+}
+#lemma-preview[hidden]{display:none}
+#lemma-preview .preview-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .7rem;background:#e8f2ec;padding:.57rem .87rem}
+#lemma-preview .preview-heading span{font:600 .75rem/1.4 system-ui,sans-serif;color:#34634e}
+#lemma-preview .preview-heading code{font:600 .8rem/1.45 ui-monospace,monospace;background:none;color:#183e32;padding:0}
+#lemma-preview .preview-description{padding:.62rem .9rem}
+#lemma-preview .preview-description p{margin:0}
+#lemma-preview .preview-description p+p{margin-top:.45rem}
+#lemma-preview pre{display:block;width:auto;max-width:100%;padding:.7rem .9rem;margin:0;
+  background:#f6f7f5;color:#192f33;white-space:pre-wrap;overflow-wrap:anywhere;
+  font:400 .8rem/1.5 ui-monospace,monospace;tab-size:2;border:0;border-radius:0}
+a.code-ref,.code-pane a.code-ref{color:inherit;text-decoration:underline dotted #5e9582;text-underline-offset:.2em;text-decoration-thickness:1px}
+a.code-ref:hover,a.code-ref:focus-visible,.code-pane a.code-ref:hover,.code-pane a.code-ref:focus-visible{color:#153c2d;background:#d7ebdf;text-decoration:underline;text-decoration-style:solid;outline-offset:2px}
+@media(hover:none){a.code-ref,.code-pane a.code-ref{text-decoration-line:underline}}
+@media print{#lemma-preview{display:none!important}}
 </style></head>
 <body>
 <nav aria-label="Book navigation"><a href="index.html">Collatz in Lean</a><a href="results.html">Results by question</a><a href="statements.html">Statement register</a><a href="#bibliography">Bibliography ↓</a></nav>
@@ -82,7 +104,7 @@ No positive integer realizes the infinite string of ones.</p></section>
 <a href="https://arxiv.org/abs/0910.1944">Kontorovich and Lagarias, Definitions 2.6–2.7</a><sup><a href="#ref-arxiv0910.1944" title="Stochastic Models for the 3x+1 and 5x+1 Problems">60</a></sup>
 let the time vary for one input. Write that maximum excursion as
 <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath68095d593d0c681cx0end-597290715e" data-tex="H(x)=\sup_{t\ge0}T^t(x)">H(x)=\sup_{t\ge0}T^t(x)</span>, allowing infinity. We also hold time
-fixed and let the start vary over <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath68095d593d0c681cx1end-bb98be41c5" data-tex="k">k</span>-bit integers (<code><a href="Chapter01.html#decl-Collatz.WordGrowth.M">WordGrowth.M</a></code>).
+fixed and let the start vary over <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath68095d593d0c681cx1end-bb98be41c5" data-tex="k">k</span>-bit integers (<code><a href="Chapter01.html#decl-Collatz.WordGrowth.M" data-lemma="Collatz.WordGrowth.M">WordGrowth.M</a></code>).
 At <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath68095d593d0c681cx2end-b850399f97" data-tex="k=5">k=5</span>, <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath68095d593d0c681cx3end-db59670728" data-tex="31">31</span> wins at time five, but <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath68095d593d0c681cx4end-527d6e76f5" data-tex="27">27</span> beats it at time eight.
 <a href="results.html#r-fixed-time">Chapter 1</a> explains the exact connection.</p>
 <p>Starting from <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath68095d593d0c681cx5end-78db434029" data-tex="2^k-1">2^k-1</span>, all <span class="math-inline" data-math-id="math-lit-growth-jechprotectedmath68095d593d0c681cx6end-3bc5ce43aa" data-tex="k">k</span> inputs are odd. The last output
@@ -101,8 +123,8 @@ corresponding statement for the integers is Conjecture 4.2.</p></section>
 the specific class <span class="math-inline" data-math-id="math-lit-visits-jechprotectedmathe4e65dd7625f22e0x0end-b75f2097a4" data-tex="S=20+27\mathbb N">S=20+27\mathbb N</span>. Every divergent orbit and every
 nontrivial positive cycle meets <span class="math-inline" data-math-id="math-lit-visits-jechprotectedmathe4e65dd7625f22e0x1end-164a330767" data-tex="S">S</span>. It would be wrong to put every
 point of a cycle in that class. The <a href="results.html#r-first-hit">formal reconstruction</a>
-gives an explicit bound on finding 1 or a visit (<code><a href="Chapter02.html#decl-Collatz.rank">rank</a></code>). The first
-positive return (<code><a href="Chapter02.html#decl-Collatz.landing">landing</a></code>) gives a new clock.</p>
+gives an explicit bound on finding 1 or a visit (<code><a href="Chapter02.html#decl-Collatz.rank" data-lemma="Collatz.rank">rank</a></code>). The first
+positive return (<code><a href="Chapter02.html#decl-Collatz.landing" data-lemma="Collatz.landing">landing</a></code>) gives a new clock.</p>
 <p><a href="https://arxiv.org/abs/2105.14697v3">Yolcu, Aaronson and Heule, Theorems 4.9–4.10</a><sup><a href="#ref-yolcu2023" title="An automated approach to the Collatz conjecture">135</a></sup>
 force visits to particular classes modulo four and eight for the
 ordinary rule. In <a href="results.html#r-adaptive">Chapter 5</a> we choose the
@@ -419,4 +441,154 @@ a finite numerical test. A pixel alone cannot establish convergence.</p></sectio
  show();
 })();
 </script>
-</body></html>
+<script type="application/json" id="lemma-previews">{"Collatz.WordGrowth.M":{"title":"Collatz.WordGrowth.M","kind":"def","lean":"def M (k t : Nat) := scan (walk t) (2^(k-1)) (2^(k-1)-1)","statementHtml":"\u003cp\u003eMaximum at time \u003cspan class=\"math-inline\" data-math-id=\"math-decl-collatz-wordgrowth-m-statement-jechprotectedmatha345a3ebfbe193f2x0end-049170e103\" data-tex=\"t\"\u003et\u003c/span\u003e among \u003cspan class=\"math-inline\" data-math-id=\"math-decl-collatz-wordgrowth-m-statement-jechprotectedmatha345a3ebfbe193f2x1end-2167df57bf\" data-tex=\"k\"\u003ek\u003c/span\u003e-bit positive starts. We use \u003cspan class=\"math-inline\" data-math-id=\"math-decl-collatz-wordgrowth-m-statement-jechprotectedmatha345a3ebfbe193f2x2end-56ec36bcf3\" data-tex=\"k\u0026gt;0\"\u003ek\u0026gt;0\u003c/span\u003e.\u003c/p\u003e"},"Collatz.rank":{"title":"Collatz.rank","kind":"def","lean":"def rank (x : Nat) : Nat :=\n  if x % 27 = 20 then 0 else\n  if x % 27 = 13 then 1 else\n  if x % 27 = 26 then twos (x+1) + 2 else weight (x%27) * x","statementHtml":"\u003cp\u003eThe odd self-loop at residue 26 consumes exactly one factor of two\nfrom x+1. An even input there goes to 13, then to the target.\u003c/p\u003e"},"Collatz.landing":{"title":"Collatz.landing","kind":"def","lean":"def landing (x : Nat) : Nat := walk (gap x) x","statementHtml":null}}</script><script>// A single popup per page. The link itself still navigates in one click.
+(() => {
+  "use strict";
+  const source = document.getElementById("lemma-previews");
+  if (!source) return;
+  const entries = JSON.parse(source.textContent);
+  const selector = "a[data-lemma],details:not([open])>summary[data-lemma]";
+  const popup = document.createElement("div");
+  popup.id = "lemma-preview";
+  popup.className = "lemma-preview";
+  popup.setAttribute("role", "tooltip");
+  popup.hidden = true;
+  document.body.append(popup);
+  let active = null, prior = null, hovering = null, opening, closing, frame;
+  let usingPointer = false;
+
+  function hide() {
+    clearTimeout(opening);
+    clearTimeout(closing);
+    if (active) {
+      if (prior === null) active.removeAttribute("aria-describedby");
+      else active.setAttribute("aria-describedby", prior);
+    }
+    active = null;
+    popup.hidden = true;
+  }
+
+  function place() {
+    if (!active) return;
+    const box = active.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    const vh = document.documentElement.clientHeight;
+    const margin = 10, gap = 7;
+    const toolbar = document.querySelector(".reader-toolbar");
+    const chapter = document.getElementById("chapter-navigation");
+    let top = Math.max(margin, (toolbar?.getBoundingClientRect().bottom || 0) + gap);
+    if (chapter && !chapter.contains(active) && getComputedStyle(chapter).position === "sticky")
+      top = Math.max(top, chapter.getBoundingClientRect().bottom + gap);
+    const list = active.closest("#chapter-lemma-matches");
+    if (list) {
+      const clip = list.getBoundingClientRect();
+      if (box.bottom <= clip.top || box.top >= clip.bottom) return hide();
+    }
+    if (!box.width || box.top >= vh || box.bottom < top - gap || box.left >= vw || box.right < 0)
+      return hide();
+    const below = vh - margin - box.bottom - gap;
+    const above = box.top - gap - top;
+    const available = Math.max(below, above);
+    if (available < 56) return hide();
+    popup.style.maxHeight = Math.min(available, vh * .52, 400) + "px";
+    const {width, height} = popup.getBoundingClientRect();
+    const y = below >= height || below >= above ? box.bottom + gap : box.top - gap - height;
+    popup.style.left = Math.max(margin, Math.min(box.left, vw - margin - width)) + "px";
+    popup.style.top = Math.max(top, Math.min(y, vh - margin - height)) + "px";
+  }
+
+  function reposition() {
+    if (!active || frame) return;
+    frame = requestAnimationFrame(() => { frame = null; place(); });
+  }
+
+  function show(link) {
+    if (!link || !link.matches(selector) || !Object.hasOwn(entries, link.dataset.lemma)) return;
+    clearTimeout(closing);
+    if (active === link) return;
+    hide();
+    active = link;
+    const item = entries[link.dataset.lemma];
+    const heading = document.createElement("div");
+    heading.className = "preview-heading";
+    const kind = document.createElement("span");
+    kind.textContent = item.kind || "Lean";
+    const title = document.createElement("code");
+    title.textContent = item.title || link.dataset.lemma;
+    heading.append(kind, title);
+    popup.replaceChildren(heading);
+    if (item.statementHtml || item.statement) {
+      const english = document.createElement("div");
+      english.className = "preview-description";
+      if (item.statementHtml) english.innerHTML = item.statementHtml;
+      else english.textContent = item.statement;
+      for (const el of english.querySelectorAll("[id]")) el.removeAttribute("id");
+      for (const a of english.querySelectorAll("a")) a.removeAttribute("href");
+      for (const el of english.querySelectorAll("[data-tex]")) {
+        if (typeof katex !== "undefined") katex.render(el.dataset.tex, el, {
+          displayMode:el.classList.contains("math-display"), throwOnError:false, strict:"ignore", trust:false
+        });
+      }
+      popup.append(english);
+    }
+    const lean = document.createElement("pre");
+    lean.textContent = item.lean;
+    popup.append(lean);
+    prior = link.getAttribute("aria-describedby");
+    link.setAttribute("aria-describedby", [prior, popup.id].filter(Boolean).join(" "));
+    popup.hidden = false;
+    popup.scrollTop = 0;
+    place();
+  }
+
+  function scheduleHide() {
+    clearTimeout(opening);
+    clearTimeout(closing);
+    closing = setTimeout(() => {
+      if (active && !active.matches(":hover, :focus") && !popup.matches(":hover")) hide();
+    }, 175);
+  }
+
+  document.addEventListener("pointerover", event => {
+    if (event.pointerType === "touch") return;
+    if (popup.contains(event.target)) { clearTimeout(closing); return; }
+    const link = event.target.closest(selector);
+    if (!link || link === hovering) return;
+    hovering = link;
+    clearTimeout(opening);
+    opening = setTimeout(() => { if (hovering === link) show(link); }, 220);
+  });
+  document.addEventListener("pointerout", event => {
+    if (event.pointerType === "touch") return;
+    const next = event.relatedTarget;
+    if (hovering && !hovering.contains(next)) {
+      hovering = null;
+      clearTimeout(opening);
+    }
+    if (active && !active.contains(next) && !popup.contains(next)) scheduleHide();
+  });
+  document.addEventListener("pointerdown", event => {
+    usingPointer = true;
+    if (!popup.contains(event.target)) hide();
+  });
+  document.addEventListener("click", event => {
+    if (!popup.contains(event.target)) hide();
+  });
+  document.addEventListener("keydown", event => {
+    usingPointer = false;
+    if (event.key === "Escape" && active) { event.preventDefault(); hide(); }
+  });
+  document.addEventListener("focusin", event => {
+    const link = event.target.closest(selector);
+    if (!usingPointer && link) show(link);
+    else if (!popup.contains(event.target)) hide();
+  });
+  document.addEventListener("focusout", event => {
+    if (event.target === active) scheduleHide();
+  });
+  window.addEventListener("scroll", reposition, {passive:true, capture:true});
+  window.addEventListener("resize", reposition);
+  window.addEventListener("blur", hide);
+  window.addEventListener("hashchange", hide);
+})();
+</script></body></html>

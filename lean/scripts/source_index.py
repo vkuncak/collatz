@@ -28,7 +28,7 @@ def declaration_id(name):
     return "lookup-" + name
 
 
-def optional_library(root, files, historical):
+def optional_library(root, files, historical, library):
     """Publish declaration slices verbatim. Keep file context and its assumptions visible."""
     entries = []
     receipts = {}
@@ -57,7 +57,11 @@ def optional_library(root, files, historical):
                 counts[record] += 1
             line = reader.line_number(module.source, d.start)
             caption = f"{cycle}{path.stem} · {d.kind}"
-            body = module.source[d.start:d.end].rstrip()
+            body = escape(module.source[d.start:d.end].rstrip())
+            if historical:
+                library.save(module, d, declaration_id(name), PAGE)
+            else:
+                body = library.code(declaration_id(name), PAGE)
             if d.kind in {"lemma", "theorem"} and not reader.lean_statement(module, d):
                 raise reader.RenderError(f"Check the declaration boundary of {name}")
             link = f'<a href="{github(relative)}#L{line}">File and context</a>'
@@ -65,7 +69,7 @@ def optional_library(root, files, historical):
             text = (f'<details class="entry" id="{identifier}"><summary>'
                     f'<code>{escape(name)}</code> <span>{escape(caption)}</span></summary>'
                     f'<p class="locator"><a href="#{identifier}">Permalink</a> · {link}{receipt}</p>'
-                    f'<pre><code>{escape(body)}</code></pre></details>')
+                    f'<pre><code>{body}</code></pre></details>')
             entries.append((name, text))
     for record, log in receipts.items():
         if counts[record] != log["public_declarations_audited"]:
@@ -122,9 +126,9 @@ def write(book, modules, refs, output):
     root = book.parents[1]
     collections = [("core", "Lean in the chapters", core(modules, refs)),
                    ("mathlib", "Lean with Mathlib",
-                    optional_library(root, (root / "lean-mathlib/CollatzAnalysis").rglob("*.lean"), False)),
+                    optional_library(root, (root / "lean-mathlib/CollatzAnalysis").rglob("*.lean"), False, refs.library)),
                    ("earlier", "Historical Lean",
-                    optional_library(root, (root / OLD).glob("formal*/Collatz*.lean"), True))]
+                    optional_library(root, (root / OLD).glob("formal*/Collatz*.lean"), True, refs.library))]
     for key, folder, title in (("research", "research_directions", "Research directions"),
                                ("original", OLD, "Earlier projects"),
                                ("history", "historical", "Historical records")):

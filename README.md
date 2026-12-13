@@ -1,4 +1,7 @@
-# Collatz research
+# Collatz research starter, First public edition, 2026-12-13 (13 December)
+
+Constructed using Codex and ChatGPT under the guidance of 
+[Viktor Kuncak](https://people.epfl.ch/viktor.kuncak) .
 
 This repository helps researchers and AI agents start investigating the
 Collatz conjecture quickly. It brings together the literature,

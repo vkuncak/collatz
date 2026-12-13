@@ -3,7 +3,7 @@ import Collatz.Coordinated
 /-!
 # Does a short start actually exist?
 
-The theorem `gain` assumes a count of odd inputs. The proof answers
+The theorem `Coordinated.gain` assumes a count of odd inputs. The proof answers
 two existence questions about this count.
 
 1. Given $m,n$, can we realize the count? Yes. Start with
@@ -150,7 +150,7 @@ $$
 
 This gives exactly $m+17n$ bits, and $d$ is 5 modulo 8 as required.
 If $w$ completes our first five parities to $20n$ bits with $19n$
-rises, we get the hypotheses of `gain`. We can arrange this inside
+rises, we get the hypotheses of `Coordinated.gain`. We can arrange this inside
 any interval of $2^{20n-4}$ consecutive choices for $m$.
 -/
 

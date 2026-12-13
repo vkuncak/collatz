@@ -221,8 +221,8 @@ At a successful length, the gain over $x^\kappa$ is greater
 than $(81/32)^n$. Since $\log_2(81/32)>20/15$, eventually
 this beats $(\log_2 x)^{1/15}$. The companion project verifies
 the binomial inequality, the density calculation, the individual
-growth and the bound for $M$. Look for `abundant_records` in the
-results index. There is no outside number theoretic assumption.
+growth and the bound for $M$. Its theorem (`CollatzAnalysis.abundant_records`) has
+no outside number theoretic assumption.
 
 This construction uses a number of falls logarithmic in $k$.
 A fixed power improvement by this route would need that number

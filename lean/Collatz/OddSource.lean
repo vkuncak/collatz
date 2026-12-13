@@ -3,16 +3,15 @@ import Collatz.Retained
 /-!
 # An odd source for each nondecreasing first landing of an even input
 
-The target in a replacement problem already comes with a known source.
-Use that extra information to bound the size of the new one. For a
-positive even index $k$, we either descend immediately or can find an
-odd index $j\le144k+115$ with $F(j)=F(k)$. Compare this with computing
-a preimage of an arbitrary target from scratch.
+In a replacement problem we already know a source $k$. Use it to control the
+size of the new one. If $k$ is positive and even and $F(k)\ge k$, the function
+(`OddSource.pick`) computes an odd $j\le144k+115$ with $F(j)=F(k)$
+(`OddSource.pick_spec`). There is no interval search.
 
-The potential decreases weakly until the first visit to residue 26.
-Reversing odd steps there, followed by an adjacent run comparison,
-gives one source class for all nondecreasing returns.
-We compute the witness directly, without scanning an interval of indices.
+A second result handles **any** positive $k$ with $F(k)\ge k$. It buys the
+stronger congruence $j\equiv83\bmod128$ at the price of the larger bound
+$j\le192k+147$ (`OddSource.single_class`). The next section asks exactly which
+targets have a source in that class.
 -/
 
 namespace Collatz.OddSource

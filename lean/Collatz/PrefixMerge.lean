@@ -5,20 +5,21 @@ import Collatz.Adjacent
 /-!
 # Pruning a whole family of mergers before splitting binary classes
 
-Write $x+1=2^a u$ with $u$ odd and $a>0$. When $3^a u\equiv1\pmod4$,
-the walks from $x$ and $x-1$ agree at time $a+2$. For example, from
-3 and 2 the values at time four are both 2. The test can eliminate a
-whole branch before it splits again.
+Write $x+1=2^a u$ with $u$ odd and $a>0$. When $3^a u\equiv1\bmod4$, two
+halvings follow the first odd run. The walks from $x$ and $x-1$ then agree at
+time $a+2$ (`Prefix.merge_previous`). For example, from 3 and 2 the values at
+time four are both 2. A single test can thus remove a whole branch of the
+search.
 
-`checked22` evaluates the optimized sieve in the kernel. `reaches22`
-and `ordinary22` then certify all positive starts through $2^{22}$.
-The separate native driver uses a faster evaluator and its additional
-trust assumption. The general soundness implication is independent
-of the choice of evaluator.
+Otherwise the sieve (`Prefix.sieve`) resumes the progression check at time
+$a+2$ on the appropriate residue of $u$ modulo 4. The starting value used for
+comparison is still $x$.
 
-For x = 2^a u - 1 with u odd, two even steps after the first odd run
-give a meeting with x-1. Otherwise start the prefix checker at time a+2
-on the appropriate residue of u mod 4. All comparisons use the original x.
+The kernel evaluates this sieve (`Prefix.checked22`). Its soundness theorem
+(`Prefix.sieve_sound`) then gives convergence through $2^{22}$ for the
+shortcut and ordinary maps (`Prefix.reaches22` and `Prefix.ordinary22`). The
+separate native driver uses a faster evaluator with an additional trust
+assumption. The same soundness proof applies to either evaluator.
 -/
 
 namespace Collatz.Prefix

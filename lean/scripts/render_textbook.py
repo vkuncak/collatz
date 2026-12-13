@@ -1042,6 +1042,10 @@ class ReferenceIndex:
 
     def name_href(self, name: str, page: str) -> str | None:
         name = re.sub(r"«([^»]+)»", r"\1", name)
+        if name.startswith("CollatzAnalysis.") and self.library is not None:
+            analysis = self.library.nodes.get("lookup-" + name)
+            if analysis:
+                return analysis[2].href(page)
         anchor = "decl-" + name.removeprefix("_root_.")
         # Single-character names in prose usually denote local mathematical variables.
         alias = self.names.get(name) if len(name) > 1 else None

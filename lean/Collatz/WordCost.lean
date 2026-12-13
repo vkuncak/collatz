@@ -120,7 +120,7 @@ theorem block_price (a b : Nat) (w : List Bool) {k : Nat}
 
 Give each block a free run of rises at each end. The middle
 is one of the covering intervals. It can be empty. Only the
-rises **inside** the intervals are counted by `kept`.
+rises **inside** the intervals are counted by `WordCost.kept`.
 
 We use $3^{200}<2^{317}$ so the upper bound is entirely in
 integers. Rounding up costs at most $199/200$ per block.

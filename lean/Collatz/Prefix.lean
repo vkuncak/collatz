@@ -37,7 +37,7 @@ start $8m+3$. Its next three values are $12m+5$, $18m+8$ and $9m+4$.
 A trajectory known to reach 1 also reaches 1 again from any later
 point, because the familiar loop repeats.
 
-The proof of `through` uses strong induction. For a singleton that
+The proof of `Prefix.through` uses strong induction. For a singleton that
 neither shortcut handles, `tail` checks a bounded continuation. A true
 answer certifies the interval. Failure of the chosen budget leaves the
 interval undecided.

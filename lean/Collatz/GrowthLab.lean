@@ -31,7 +31,7 @@ different questions. This distinction drives the later examples.
 # How big can the value get in a given time?
 
 We measure time in applications of `T`. For every start $x$ and every
-time $t$, `envelope` gives the sharp bound
+time $t$, `PeakTail.envelope` gives the sharp bound
 
 $$
 T^t(x)+1 \le (3/2)^t (x+1).

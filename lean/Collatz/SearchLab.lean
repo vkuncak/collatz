@@ -60,7 +60,7 @@ def LeastThrough (P : Nat → Bool) (b i : Nat) : Prop :=
 /-!
 ## One induction for success and failure
 
-The statement `first_spec` follows the shape of the result. This way the
+The statement `Lesson.first_spec` follows the shape of the result. This way the
 inductive hypothesis tells us exactly what we need in either branch.
 
 <details class="proof" markdown="1">

@@ -34,7 +34,7 @@ correctness argument.
 Start with skipping. A **guard** says which states may be skipped.
 A natural-number rank dropping at every guarded step ensures that we
 eventually reach an unguarded state. The rank may increase there. The
-function `skip` allows no steps, while the accelerated step advances
+function `Acceleration.skip` allows no steps, while the accelerated step advances
 at least once. Recovering the number of original steps lets us transfer
 a positive period in either direction.
 

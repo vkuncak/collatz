@@ -8,7 +8,7 @@ Pick a nondecreasing deadline $D$. Call $x>32$ hard if it fails to
 drop below itself by time $D(x)$. Find the first hard value or the
 verified base. Use the pair (value found, time to it) as a label.
 Before arriving, the first coordinate stays fixed and the second
-counts down. For sufficiently long deadlines `miss_iff` pinpoints
+counts down. For sufficiently long deadlines `FloorRank.miss_iff` pinpoints
 the remaining obstruction on marked jumps, a hard start whose next
 such target is at least as high.
 

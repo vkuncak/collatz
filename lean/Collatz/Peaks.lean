@@ -5,10 +5,10 @@ import Collatz.Branches
 
 ## One tick can conceal a long climb
 
-The starts $p_n=3\cdot2^{6n+4}-1$ belong to the section. Indeed $p_0=47$
-and multiplying $p_n+1$ by 64 preserves the required remainder because
-$63(p_n+1)$ is divisible by 27. The first $6n+4$ steps rise. The first
-return takes two additional steps, giving
+Consider the starts $p_n=3\cdot2^{6n+4}-1$ (`peak`). Each belongs to the
+section $S$ (`InS`). Indeed $p_0=47$ and multiplying $p_n+1$ by 64 preserves
+the required remainder because $63(p_n+1)$ is divisible by 27. The first
+$6n+4$ steps rise. The first return takes two additional steps, giving
 
 $$
 g(p_n)=6n+6,\qquad L(p_n)=\frac{3^{6n+6}-1}{4}.

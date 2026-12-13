@@ -3,11 +3,11 @@ import Collatz.OddSource
 /-!
 # The image of the one-class replacement
 
-Restrict sources further to $k=128m+83$. On this progression $F$ is
-injective and its image is exactly the targets $f$ with
-$f\not\equiv1\pmod3$. The two inverse identities have different jobs.
-Recovering $m$ proves uniqueness, while recovering $f$ proves existence
-on the specified image.
+Restrict the source to $128m+83$. A target $f$ occurs exactly when
+$f\not\equiv1\bmod3$ (`ClassImage.image_iff`). In that case the parameter $m$
+is unique. The inverse (`ClassImage.inverse`) recovers $m$ after applying $F$,
+proving uniqueness, and applying $F$ to the reconstructed source recovers $f$,
+proving existence in the stated range.
 
 ## Exercise 6.1
 

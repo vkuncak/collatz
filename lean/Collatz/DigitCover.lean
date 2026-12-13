@@ -3,10 +3,11 @@ import Std
 /-!
 # A counting principle for sequences of tests
 
-Suppose we test a property of an integer by exposing its digits
-from right to left in base $B$. For each prefix of digits, at most
-$D$ choices of the next digit can still lead to failure. The list
-of these choices can depend on all the earlier digits.
+Suppose we test a property of an integer by exposing digits from right to left
+in base $B$. After any allowed lower digits, at most $D$ choices of the next
+digit can still lead to failure (`DigitCover.Branches`). The list of these
+choices may depend on all the digits already seen. Every other choice
+guarantees success whatever the higher digits are.
 
 After $j$ digits there are at most $D^j$ possible failures out of
 $B^j$ trials. No probability law is needed. The important condition

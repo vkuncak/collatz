@@ -4,21 +4,18 @@ import Collatz.Sparse.Waiting
 /-!
 # Nested ternary restrictions on the Collatz landing index
 
-Read `general_theorem` as a checklist. Finite computation specifies
-the sets, the record argument forces visits, and the counting argument
-proves sparsity. Together they reduce the conjecture to convergence
-from the adaptive set. Even a set of density zero can contain an entire
-infinite sequence of exceptional points. The reduction still leaves
-a pointwise problem.
+The combined theorem (`Sparse.general_theorem`) collects the following facts.
+Finite computation specifies the sets, the record argument forces visits, and
+the counting argument proves sparsity. Together they reduce the conjecture to
+convergence from the adaptive set. Even a set of density zero can contain an
+infinite sequence of exceptional points. The remaining obligation is to prove
+convergence from **every** member.
 
-`A d` lists the admissible indices in [0, 3^d) without repetitions.
-`Ad d k` tests membership directly, without materializing the list.
-`Adaptive` chooses d from the current index. Times in `orbit indexStep`
-count landings. Times in `walk` count shortcut steps.
-
-See `general_theorem` for the combined statement and `sparseStep` for
-an executable first return. There are no hypotheses about the Collatz
-conjecture or about upper bounds on cycle lengths.
+For a given $d$, list the admissible indices in $[0,3^d)$ without repetitions
+(`Sparse.A`) or test a single index directly (`Sparse.Ad`). To choose $d$ from
+the current index use `Sparse.Adaptive`. One step of the resulting return map
+(`Sparse.sparseStep`) can take many landings, each of which may take many
+shortcut steps. No upper bound on cycle lengths is assumed.
 -/
 
 namespace Collatz.Sparse

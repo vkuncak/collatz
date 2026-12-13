@@ -36,10 +36,10 @@ $$
 k\bmod 27\ \in\ \{6,9,15,18,24,26\}.
 $$
 
-Multiply each entry by 27 and add 20 to obtain the six raw residues
-modulo 729. Thus the first landing from index 1, namely index 6, already
-passes. Every positive trajectory reaches 1 or a member of these six
-classes. The proof reuses the idea of `rank_drop` with a larger table.
+Multiply each entry by 27 and add 20 to get six residues modulo 729 (`InSix`).
+The landing from index 1 to index 6, or from 47 to 182 on the original scale,
+already passes the new test. The rank for this smaller target (`sixRank`)
+explains why every positive path reaches a target or 1.
 
 The long hexadecimal integer in `sixWeight` packs a table of 729 small
 integers. The proof checks the inequalities for the entries, so its

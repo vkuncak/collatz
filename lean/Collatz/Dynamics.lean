@@ -5,11 +5,27 @@ import Collatz.Peaks
 /-!
 # The affine branches of the map on indices
 
-A single short jump increases the shifted index $k+1$ by the factor
-$9/8$. For another short jump the new shifted index must again be
-divisible by 8. Coprimality of 8 and 9 makes $8^h\mid k+1$ the exact
-condition for $h$ successive short jumps. The formula gives arbitrarily
-long finite runs, but no fixed natural index supports all lengths.
+Look at the shortest jump. The formula $F(8m+7)=9m+8$ (`index_short`)
+multiplies the shifted index $k+1$ by $9/8$. After that jump, another short
+jump is possible exactly when the new shifted index is again divisible by 8.
+Since 8 and 9 are coprime, $8^h\mid k+1$ characterizes $h$ successive short
+jumps (`short_run_iff`). Such runs have no common finite bound, although each
+individual run ends.
+
+Longer jumps also repeat on arithmetic progressions. Start from an index $k$
+other than the exits 0 and 4. Let $g$ be the delay (`gap`) at $27k+20$ and $h$
+the number of odd inputs before landing (`oddCount`). The same delay works for
+every $k+2^g m$, with $m$ a natural number. The index map (`indexStep`)
+satisfies
+
+$$
+F(k+2^g m)=F(k)+3^h m.
+$$
+
+For instance, $F(1)=6$ has $g=6$ and $h=5$, giving $F(1+64m)=6+243m$
+(`index_branch`). We will explain the two powers next. Every desired output
+also has a preimage (`index_surjective`), so a restriction on **cycles**
+cannot follow merely from deleting outputs that $F$ never takes.
 -/
 namespace Collatz
 

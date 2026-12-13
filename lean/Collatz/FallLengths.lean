@@ -4,12 +4,16 @@ import Collatz.BinaryRoot
 /-!
 # Fix the extra time and vary the bit length
 
-Choose $s\ge1$ extra steps and $g\ge1$ bits of precision. We want
-a $k$-bit start $x$ which falls just once in $k+s$ steps and satisfies
+Choose $s\ge1$ extra steps and $g\ge1$ bits of precision. We want a $k$-bit
+start $x$ with just one even input in $k+s$ steps and
+
 $$
-   x+1>2^k-2^{k-g}.
+x+1>2^k-2^{k-g}.
 $$
-Call this a hit. We will count bit lengths for which no hit exists.
+
+Call this a hit (`WordGrowth.Near`), with $k-g$ truncated at zero as in Lean.
+We count the bit lengths $k$ with no hit. The point is to bound the maximum at
+fixed time (`WordGrowth.M`) for most lengths.
 
 First we need a way to make a divisibility test pass. Suppose $A$
 is odd and $A3^a+B$ already vanishes modulo $2^{n+3}$. Adding

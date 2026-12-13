@@ -110,7 +110,7 @@ If $2^{17n-1}<z<2^{17n}$ then the start has $m+17n$ bits.
 
 There is a useful guarantee even without a cap on $m$. With exactly
 $n$ falls in the $m+20n$ steps, the endpoint exceeds
-$x^{\log_2 3}\,(9/8)^n$. The statement `gain` below uses the
+$x^{\log_2 3}\,(9/8)^n$. The statement `Coordinated.gain` below uses the
 equivalent sufficient integer comparison. Indeed $x<2^{m+17n}$
 implies $x^{\log_2 3-1}<(3/2)^{m+17n}$.
 -/

@@ -4,14 +4,21 @@ import Collatz.Sparse.Small
 /-!
 # Linear growth of the score along every orbit avoiding one
 
-The integer ratio $317/200$ lies just above $\log_2 3$. On a path that
-never reaches 1, the small-input check lets us absorb the error term
-in that gap. Too few odd steps for too long would drive the orbit
-below the allowed range. `score_linear` quantifies the resulting
-lower bound with a term depending on the initial size.
+The ratio $317/200$ lies just above $\log_2 3$. On a path that never reaches
+1, every value exceeds 16384, so the error from the added 1 fits inside this
+small gap. Too few odd steps for too long would drive the path below that
+threshold.
 
-Clearing denominators and raising to the power 200 * 614 gives a
-whole bit of slack per odd input. All comparisons use natural powers.
+The resulting estimate (`Sparse.score_linear`) says that for every $t$ the
+score $s$ from a positive start $x$ avoiding 1 satisfies
+
+$$
+194637s \ge 200t - 38927600(\lfloor\log_2 x\rfloor+1).
+$$
+
+Only the last term depends on the start. Thus the score eventually stays above
+any fixed level. Combined with repeated visits to the six classes, this gives
+arbitrarily late records.
 -/
 
 namespace Collatz.Sparse

@@ -4,15 +4,15 @@ import Collatz.Sparse.Depth
 /-!
 # From periodic covers to a uniform bound on arbitrary intervals
 
-Pick a power of three comparable to the **length** of the interval.
-Counting whole blocks and the possible remainder gives a bound of the
-form $C n^{19/20}$. Raising to the twentieth power keeps Lean's
-arithmetic integral. Dividing by $n$ leaves a factor $n^{-1/20}$
-which tends to zero, uniformly in the starting position.
+A set may use a different depth at each index. Suppose that, for every
+$d\ge3$, members at least $3^d$ must fall in at most $729(3^d)^{19/20}$
+residue classes modulo $3^d$. Then in any interval $[a,a+n)$ the number of
+members is at most $4374 n^{19/20}$ (`Sparse.interval_bound`).
 
-Only membership above 3^d needs to imply the depth-d test. The earlier
-indices are counted separately by induction on the ternary scale.
-All inequalities use natural numbers and twentieth powers.
+Choose a power of three comparable to the **length** $n$. Count full and
+partial periods on the part above the threshold. Handle the smaller indices by
+induction on the ternary scale. After division by $n>0$ the bound is
+$4374 n^{-1/20}$, which tends to zero uniformly in $a$.
 -/
 
 namespace Collatz.Sparse

@@ -6,15 +6,16 @@ import Collatz.Sparse.Cycle
 /-!
 # Counting the nested classes and the adaptive candidates
 
-Write $A_d$ for the surviving indices below $3^d$. The bound
-$|A_d|\le729(3^d)^{19/20}$ implies $|A_d|/3^d\to0$. Separately,
-at most $4374 n^{19/20}$ indices in any interval of length $n$ pass
-the adaptive test. The constants make these asymptotic guarantees
-weak on short intervals. They are upper bounds, not predictions of
-the actual counts.
+For $d\ge3$, let $A_d$ be the list of surviving indices below $3^d$
+(`Sparse.A`). The estimate $|A_d|\le729(3^d)^{19/20}$ (`Sparse.A_bound`)
+implies $|A_d|/3^d\to0$.
 
-All exponents and constants are exact. For example, a count c is at most
-4374 times n^(19/20) precisely when c^20 ≤ 4374^20 * n^19.
+The adaptive test varies with the index. By nesting it satisfies the
+hypothesis of the interval estimate, so at most $4374 n^{19/20}$ indices in
+**any** interval of length $n$ pass it (`Sparse.adaptive_bound`). The
+constants make these guarantees weak on short intervals. Lean states the
+bounds with integer powers. For example, $c\le4374 n^{19/20}$ is equivalent to
+$c^{20}\le4374^{20} n^{19}$ for nonnegative counts.
 -/
 namespace Collatz.Sparse
 

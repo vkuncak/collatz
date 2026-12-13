@@ -36,13 +36,15 @@ different use for a merger. Two starts sharing the **next landing**
 can represent the same outgoing edge. For that purpose we must also
 check that neither path passed a stop on the way to the meeting.
 
-We use `entry` for the first stop allowing time zero. Thus
-$\mathrm{entry}(T(x))=L(x)$, even for a start already in the section.
+The first stop allowing time zero (`entry`) differs from the next landing
+(`landing`) by one preliminary step. In symbols, $\mathrm{entry}(T(x))=L(x)$.
 
-The first visit here includes the starting point. An input congruent to
-8 modulo 9 stays in that class during an odd run, and the first halving
-leads to 4 modulo 9. Neither residue can be a stop. Thus the adjacent
-merger occurs before or at the first stop of each participating orbit.
+For odd $u\equiv8\bmod9$, the first stop from $u$ agrees with that from at
+least one of $(u-1)/2$ and $2u+1$ (`adjacent_entry_mod9`). These two
+alternatives shorten or lengthen the initial odd run. The residue 8 modulo 9
+persists on odd steps, and the first halving from that residue leads to 4
+modulo 9. Neither can be a stop. This is why the meeting is early enough to
+preserve the first stop.
 -/
 
 namespace Collatz

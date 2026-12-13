@@ -3,19 +3,23 @@ import Collatz.Loops
 /-!
 # Shortcut time consumed by first returns
 
-Count the odd **inputs** among the first $t$ arrows by $h$. Whenever
-both ends of a positive-length segment lie in $S$, we have
-$t\ge3$ and $t+3h\ge9$. In particular an early return needs enough odd
-steps. At the shortest delay, $x\equiv1\pmod 8$ and
-$8(L(x)+7)=9(x+7)$, so even the fastest return increases the value.
+A jump can cover several shortcut steps. How much does this shorten a cycle?
+Count one unit for each arrow and three extra units for each odd input. For
+example, $209\to314\to157\to236$ costs $4+1+4=9$. Both endpoints are in $S$,
+the class $20\bmod27$.
 
-Summing the costs along a period of $p$ shortcut steps gives a return
-loop with $28i<9p$ for its jump count $i$. This compares two lengths.
-It gives no absolute upper bound on either one.
+In a segment of $t$ arrows write $h$ for the number of odd **inputs**
+(`oddCount`), omitting the endpoint. Every positive-length segment between two
+members of $S$ satisfies $t\ge3$ and $t+3h\ge9$ (`return_cost`). A table of
+the 54 possible combinations of parity and remainder modulo 27 certifies both
+bounds. At the shortest delay, $x\equiv1\bmod8$ and $8(L(x)+7)=9(x+7)$
+(`landing_gap_three`). In particular the fastest return increases the value.
 
-Charge one unit per step and three more per odd input. The least possible
-cost from S back to S in positive time is nine. Combining this with
-the growth constraint on a cycle gives a strict rational compression bound.
+If a cycle contains a member of $S$ and has period $p$ in shortcut steps,
+split it into $i$ jumps there. Their costs add to at least $9i$. On the other
+hand a period has $84h<53p$ (`period_odd_bound`). Substituting in $9i\le p+3h$
+gives $28i<9p$ (`jump_period_bound`). This compares the two lengths. It gives
+no absolute upper bound on either one.
 -/
 
 namespace Collatz

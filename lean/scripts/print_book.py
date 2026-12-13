@@ -246,6 +246,11 @@ class Edition:
             if key in ids:
                 raise ValueError("Duplicate print anchor " + key)
             ids.add(key)
+        # A chapter may cite the standalone analysis project directly in prose.
+        for item in page("sources.html").xpath("//details[starts-with(@id,'lookup-CollatzAnalysis.')]"):
+            link = one(item, "./p[@class='locator']/a[contains(@href,'/lean-mathlib/')]")
+            loc = link.get("href").split("/blob/main/", 1)[1]
+            self.lean[item.get("id")] = self.repo + loc
         for node in root.xpath(".//a[@href]"):
             if node.get("data-print-source"):
                 node.set("href", node.attrib.pop("data-print-source"))

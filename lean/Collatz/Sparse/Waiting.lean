@@ -4,13 +4,18 @@ import Collatz.Sparse.Time
 /-!
 # Waiting time for the nested and adaptive sets
 
-To reach a deeper test, allow additional time to accumulate enough odd
-steps for the backwards search. `joint_return` gives a positive waiting
-time bounded by a linear expression in the requested depth and the
-initial bit length. The large coefficients come from uniform estimates.
+Allow extra time to accumulate the odd steps needed by the backwards test. A
+joint stop (`Sparse.JointStop`) is 1 or a member of $S$ whose index passes
+both the requested depth $d$ and its adaptive test. For every $d\ge3$ and
+positive start $x$ the delay to such a stop, counting from the **next**
+shortcut step, is positive and at most
 
-These are deliberately loose bounds on the number of shortcut steps.
-They do not include the time to evaluate the membership predicate.
+$$
+60000000d+43000000000(\lfloor\log_2 x\rfloor+2)+1
+$$
+
+(`Sparse.joint_return`). The large coefficients come from uniform estimates.
+The guarantee concerns waiting time and permits the new value to exceed $x$.
 -/
 
 namespace Collatz.Sparse

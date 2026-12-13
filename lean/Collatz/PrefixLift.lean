@@ -4,16 +4,16 @@ import Collatz.Adjacent
 /-!
 # Certifying smaller sources with different clocks
 
-Suppose $x$ and a smaller $p$ meet at times $k$ and $t$. To handle the
-whole progression $x+2^k m$, adjust the progression through $p$ until
-the two endpoint strides agree. The counts of odd inputs tell us how
-many factors of three to supply. `merge22687` proves that the 22-step
-image of every $22687+2^{22}m$ has a smaller positive source just 14
-steps away. The different clocks are essential to this certificate.
+Two paths **merge** if they reach the same number, even if they use different
+numbers of steps. Suppose $T^k(x)=T^t(p)$ with $0<p<x$. If all smaller starts
+converge, then the common tail carries $x$ to 1 too. We would like one such
+meeting to handle the entire progression $x+2^k m$.
 
-A merger at one pair of base points gives a whole binary progression
-when the comparison path needs no more factors of 3, and the source
-step on its side is no larger. The source ordering is on all positives.
+Suppose the first path uses $d$ more odd inputs than the second. To match the
+endpoint strides, pair $x+2^k m$ with $p+2^t3^d m$. The second source stays
+smaller for every $m\ge0$ provided $2^t3^d\le2^k$ (`Prefix.lift_meeting`). For
+example, the 22-step image of every $22687+2^{22}m$ has a smaller positive
+source just 14 steps away (`Prefix.merge22687`).
 -/
 
 namespace Collatz.Prefix

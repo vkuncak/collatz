@@ -30,6 +30,10 @@
     {
       "path": "Collatz/Realize.lean",
       "title": "Finding a start that realizes the gain"
+    },
+    {
+      "path": "Collatz/WordGrowth.lean",
+      "title": "The maximum at fixed size and time"
     }
   ],
   "expected_exercises": [

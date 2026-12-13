@@ -7,6 +7,24 @@ arbitrarily large positive integers $x$ admit a time $t$ with
 $T^t(x)>x^{1.585+\epsilon}$. The distinction between $\kappa$ and
 $1.585$ matters here. The question remains open in this investigation.
 
+## The unrestricted maximum at a fixed time
+
+Define $M(k,t)$ to be the largest value at step $t$ among $k$-bit
+starts. [The exact threshold theorem](../research_directions/word-growth-2026-12-13/README.md)
+gives, for $n+2\le k$,
+
+$$
+ 2\cdot 8^n M(k,k+3n)\ge 3^k9^n
+ \quad\Longleftrightarrow\quad
+ \min_{2^{k-1}\le x<2^k} e(k+3n,x)\le n
+$$
+
+where $e$ is the even count. The reverse exclusion uses the sharp
+estimate $2^t(T^t(x)+1)\le3^{t-e}(x+2^e)$, keeping the additive
+ones. [Lean](../lean/Collatz/WordGrowth.lean) also proves that a
+successful band with $k\le4500n$ supplies a start exceeding exponent
+$47466/29947$. The question is whether such bands are unbounded.
+
 ## A lower bound at almost every starting size
 
 **Theorem.** For all but $O(X^{49/50})$ integers $1\le k\le X$,

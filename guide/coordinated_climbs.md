@@ -63,6 +63,24 @@ is the hard part. In a test of all $16^{10}$ patterns, exactly 526 fit
 the desired bit length. The [Lean example](../lean/Collatz/Coordinated.lean)
 goes further, from a 238-bit start to a 380-bit endpoint in 14 blocks.
 
+## A test without blocks
+
+Let $k$ be the number of bits of the start. After $k$ steps put
+three marks on a sheet for each fall so far. Continue on the same
+trajectory. Each rise erases one mark and each fall adds two. Allow
+a negative number of marks so that an early surplus is remembered.
+
+For example, 31 has five bits. Its first five steps take it to 242,
+with no marks. The next nine steps lead through
+$121,182,91,137,206,103,155,233,350$. Six rises cancel the cost of
+three falls. At time 14 the balance is exactly zero.
+
+For $n+2\le k$, having no marks left or a surplus at time $k+3n$ is
+**equivalent** to reaching at least $\frac12 3^k(9/8)^n$ at that time.
+The [explanation](../research_directions/word-growth-2026-12-13/README.md)
+uses a sharp upper estimate as well as a lower one. It works for
+any ordering of rises and falls, including ones the block search skips.
+
 ## Buying more choices with an initial climb
 
 We may begin with $m$ extra odd steps and allow $m$ extra starting bits.

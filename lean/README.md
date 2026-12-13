@@ -16,6 +16,15 @@ and [search](Collatz/SearchLab.lean) lessons share the namespace
 `Collatz.Lesson`. See the [19 axiom checks](lessons_verification.txt)
 and [rebuild instructions](book/README.md#rebuild-and-check).
 
+## Growth at fixed time
+
+[WordGrowth](Collatz/WordGrowth.lean) defines $M(k,t)$ and proves
+the maximum through time $k$. For $n+2\le k$ it establishes the
+equivalence at $t=k+3n$ between the endpoint threshold and at most
+$n$ even inputs. The additive score keeps the exact state at each cut.
+See [the formulas and scope](../research_directions/word-growth-2026-12-13/README.md)
+and [axiom checks](word_growth_verification.txt).
+
 ## Coordinated climbs
 
 [Coordinated](Collatz/Coordinated.lean) proves growth from counts of

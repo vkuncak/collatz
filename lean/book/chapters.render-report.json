@@ -1,24 +1,24 @@
 {
   "results": {
-    "entries": 96,
+    "entries": 98,
     "proofs": {
       "lean": 77,
       "written": 8,
       "mixed": 3,
-      "analysis": 8
+      "analysis": 10
     },
-    "linked_lemmas": 259,
+    "linked_lemmas": 265,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 282
+    "expressions": 293
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 140,
-  "public_declarations": 1531,
+  "modules": 141,
+  "public_declarations": 1539,
   "chapters": [
     {
       "module_count": 3,
@@ -171,16 +171,16 @@
       ]
     },
     {
-      "module_count": 24,
-      "public_declaration_count": 222,
+      "module_count": 25,
+      "public_declaration_count": 230,
       "source_coverage_exact": true,
-      "narrative_word_count": 3402,
+      "narrative_word_count": 3556,
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
-      "manifest_sha256": "b7ba8fce2ec06a16309b2a9758bd752b7d42c8f295287dd3fe1287317a9af985",
-      "html_sha256": "510d05593759a6a8bbf6fbdf7b493dc209910770bdbc6cfa201494b933053f45",
+      "manifest_sha256": "413c1069d8634f548f2b0e53375e59a4f3377c4e01ec3bab9e828fdda2a2ac25",
+      "html_sha256": "a001f2558dc634b4b84ad16970e807681289036344b72dc4c32f553e64b83047",
       "page": "Chapter11.html",
-      "expressions": 232,
+      "expressions": 254,
       "exercises": [
         "11.1"
       ]
@@ -188,7 +188,7 @@
   ],
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
-    "lemma-index.html": "5ce6c607017fb2373adffa53785ede27ebe54799ef299657eeeae8aa66bf07ff",
-    "results.html": "3853f9d568f2fb0c1d9b175705cfbe80510fc28b4322a181e2ebca65f16ec33e"
+    "lemma-index.html": "c5edbdeec93a67e5927d9f2d2feb9864cc2bbd7ffa6e03fb3bd60dcc599dbe10",
+    "results.html": "5852b3ef7d3ba44cb56425dbf568f5aee256be60b19d158e64e4e8895b1d5831"
   }
 }

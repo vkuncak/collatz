@@ -58,6 +58,11 @@ every equality case, proves unboundedness for each prescribed
 positive fall count and shows that two thirds is optimal even for
 three falls alone.
 
+[Rhin.lean](CollatzAnalysis/Rhin.lean) takes a second, independent
+input `RhinTwo` for a different question. It proves the separation
+of powers in the earlier report using the [finite verification](../lean/Collatz/PowerGap.lean)
+and rules out adjacent perfect returns. See the [derivation and citation](../research_directions/word-growth-2026-12-13/PAIR.md).
+
 Read [the statements and axiom checks](verification.txt) together.
 A parameter of a theorem appears in its type, outside the list reported
 by `#print axioms`. The checks do not supply that parameter.

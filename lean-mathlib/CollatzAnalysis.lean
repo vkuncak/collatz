@@ -1,1 +1,1 @@
-import CollatzAnalysis.Family
+import CollatzAnalysis.Rhin

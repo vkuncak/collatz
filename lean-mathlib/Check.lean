@@ -1,6 +1,8 @@
 import CollatzAnalysis
 
 #print CollatzAnalysis.SubspaceAtTwo
+#print CollatzAnalysis.RhinTwo
+#print Collatz.PowerGap.Separation
 #print CollatzAnalysis.kappa
 #print CollatzAnalysis.best
 #print CollatzAnalysis.greedy
@@ -77,3 +79,15 @@ import CollatzAnalysis
 #print axioms CollatzAnalysis.near_gap
 #check CollatzAnalysis.optimal_gap
 #print axioms CollatzAnalysis.optimal_gap
+#check CollatzAnalysis.log_gap
+#print axioms CollatzAnalysis.log_gap
+#check CollatzAnalysis.separation
+#print axioms CollatzAnalysis.separation
+#check CollatzAnalysis.after_power
+#print axioms CollatzAnalysis.after_power
+#check CollatzAnalysis.consecutive
+#print axioms CollatzAnalysis.consecutive
+#check CollatzAnalysis.efficient_pair
+#print axioms CollatzAnalysis.efficient_pair
+#check CollatzAnalysis.fraction_bound
+#print axioms CollatzAnalysis.fraction_bound

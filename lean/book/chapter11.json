@@ -98,6 +98,10 @@
     {
       "path": "Collatz/Extremal.lean",
       "title": "Every optimal landing, in two parameters"
+    },
+    {
+      "path": "Collatz/PowerGap.lean",
+      "title": "The distance between two powers"
     }
   ],
   "expected_exercises": [

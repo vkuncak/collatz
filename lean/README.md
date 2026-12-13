@@ -51,6 +51,11 @@ the exact jumps and an infinite family approaching the two-thirds
 boundary. See the [twelve checks](extremal_verification.txt) and
 [real equivalences](../lean-mathlib/CollatzAnalysis/Family.lean).
 
+[PowerGap](Collatz/PowerGap.lean) proves that perfect jumps cannot
+repeat, assuming a distance estimate between powers of two and three.
+See the [seven checks](power_gap_verification.txt). The [separate derivation](../lean-mathlib/CollatzAnalysis/Rhin.lean)
+uses a published lower bound on two logarithms as an explicit input.
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

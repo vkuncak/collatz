@@ -12,6 +12,10 @@ def CollatzAnalysis.SubspaceAtTwo : Prop :=
                     2 ^ t ∣ CollatzAnalysis.evalForm I L (u * 3 ^ h) f →
                       r * (U + ∑ i ∈ I, (f i).cost) + H < r * t →
                         ∃ E ∈ exceptions, CollatzAnalysis.relation I E (u * 3 ^ h) f
+def CollatzAnalysis.RhinTwo : Prop :=
+∀ (P K : ℕ), 2 ≤ K → K ≤ P → 1 ≤ ↑P ^ 14 * |↑P * Real.log 2 - ↑K * Real.log 3|
+def Collatz.PowerGap.Separation : Prop :=
+∀ (P K : ℕ), 2 ≤ K → 3 ^ K < 2 ^ P → 3 ^ K < 2 ^ K * (2 ^ P - 3 ^ K)
 def CollatzAnalysis.kappa : ℝ :=
 CollatzAnalysis.lg 3
 def CollatzAnalysis.best : ℕ → ℕ → ℕ :=
@@ -231,3 +235,22 @@ CollatzAnalysis.optimal_gap (c : ℝ) (lt : c < 2 / 3) (N : ℕ) :
           CollatzAnalysis.value (Collatz.landing x) ≠ CollatzAnalysis.capacity x ∧
             c * CollatzAnalysis.capacity x < CollatzAnalysis.value (Collatz.landing x)
 'CollatzAnalysis.optimal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.log_gap (rh : CollatzAnalysis.RhinTwo) {P K : ℕ} (h : 2 ≤ K) (le : K ≤ P) (s : 3 ^ K < 2 ^ P) :
+  3 ^ K ≤ P ^ 14 * (2 ^ P - 3 ^ K)
+'CollatzAnalysis.log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.separation (rh : CollatzAnalysis.RhinTwo) : Collatz.PowerGap.Separation
+'CollatzAnalysis.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.after_power (rh : CollatzAnalysis.RhinTwo) {y a : ℕ} (mem : Collatz.InS y) (low : 2 ≤ a)
+  (hit : 4 * y + 1 = 3 ^ (a + 2)) : CollatzAnalysis.value (Collatz.landing y) < 2 / 3 * CollatzAnalysis.capacity y
+'CollatzAnalysis.after_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.consecutive (rh : CollatzAnalysis.RhinTwo) {x : ℕ} (mem : Collatz.InS x)
+  (next : Collatz.InS (Collatz.landing x)) :
+  CollatzAnalysis.value (Collatz.landing x) < 2 / 3 * CollatzAnalysis.capacity x ∨
+    CollatzAnalysis.value (Collatz.landing (Collatz.landing x)) < 2 / 3 * CollatzAnalysis.capacity (Collatz.landing x)
+'CollatzAnalysis.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.efficient_pair (rh : CollatzAnalysis.RhinTwo) (x : ℕ) :
+  CollatzAnalysis.efficiency x * CollatzAnalysis.efficiency (Collatz.landing x) < 2 / 3
+'CollatzAnalysis.efficient_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.fraction_bound (rh : CollatzAnalysis.RhinTwo) (n x : ℕ) :
+  CollatzAnalysis.fraction n x ≤ (2 / 3) ^ (n / 2) ∧ (2 ≤ n → CollatzAnalysis.fraction n x < (2 / 3) ^ (n / 2))
+'CollatzAnalysis.fraction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

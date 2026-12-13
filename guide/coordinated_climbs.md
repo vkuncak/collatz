@@ -324,3 +324,22 @@ perfect jumps for each $E=d+1$. At the other edge of the gap,
 $x=2^{18n+11}-3$ misses $2U/3$ by just $3/2$ however large $n$ is.
 See the [arithmetic and examples](../research_directions/word-growth-2026-12-13/COST.md#all-equality-cases)
 and the [Lean equivalence](../lean-mathlib/CollatzAnalysis/Family.lean).
+
+## Can two perfect jumps fit together?
+
+No. If the first ends at $y$, then $4y+1$ is a power of three.
+If the second were perfect too, its starting formula would give
+$$
+ 2^{b+2m}-3^{a+m}=4^m-3^m
+$$
+where $m$ is the second fall count, $b\ge4\cdot3^{m-1}$, and
+$4y+1=3^{a+2}$. The right side is too small. This is exactly
+where the [power gap](../research_directions/word-growth-2026-12-13/PAIR.md)
+from the older Mersenne work helps.
+
+Each pair loses a factor strictly better than $2/3$ against the
+product of the two bounds. A small fraction can still mean a very
+large landing because the bound itself grows as a power.
+The [Mathlib proof](../lean-mathlib/CollatzAnalysis/Rhin.lean)
+shows the published logarithm estimate as an argument, including
+in the theorem about arbitrarily many successive pairs.

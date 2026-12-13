@@ -286,3 +286,18 @@ $x=2^{18n+11}-3$ satisfies $(4L+1)^\alpha-4=2U/3-3/2$.
 Hence both constants are sharp. The [return calculations](../lean/Collatz/Extremal.lean)
 and [real equivalence and sharpness](../lean-mathlib/CollatzAnalysis/Family.lean)
 are fully formalized.
+
+## Compatibility across jumps
+
+For $y\in S$ with $4y+1=3^{a+2}$ and $a\ge2$, equality at $y$
+would imply $2^P-3^K=4^m-3^m$, where $m$ counts its falls,
+$K=a+m$ and $P\ge4\cdot3^{m-1}+2m$. This contradicts the
+[power separation argument](sections/arithmetic_approximation.tex).
+Thus at least one in each consecutive pair satisfies $R<2U/3$,
+where $R=(4L+1)^\alpha-4$. The product of the positive parts
+of $R/U$ over $n\ge2$ jumps is strictly below $(2/3)^{\lfloor n/2\rfloor}$.
+See the [proof and limitations](../research_directions/word-growth-2026-12-13/PAIR.md).
+[PowerGap.lean](../lean/Collatz/PowerGap.lean) checks the small powers
+and the reduction. [Rhin.lean](../lean-mathlib/CollatzAnalysis/Rhin.lean)
+checks the implications from the weakened universal estimate of Rhin,
+stated explicitly as `RhinTwo`, to `separation` and `fraction_bound`.

@@ -47,9 +47,10 @@ the critical power. [The fall bound](research_directions/word-growth-2026-12-13/
 is at `6c5bbb1306b96b75b62b7a39867bf494e9750d36`. See
 [all equality cases](lean-mathlib/CollatzAnalysis/Family.lean)
 for the exact progression and sharpness of the two-thirds gap.
-Study compatibility of these families across successive jumps.
-The earlier [power gap](research_report/sections/arithmetic_approximation.tex)
-is relevant. Distinguish a loss against the single-jump envelope
+The classification is at `c211241`.
+[The compatibility obstruction](research_directions/word-growth-2026-12-13/PAIR.md)
+uses `RhinTwo` from Siefken's statement of Rhin to exclude adjacent
+perfect jumps. Distinguish a loss against the single-jump envelope
 from any absolute upper bound over many visits.
 
 ## 13 December 2026 · Realizing the count and size together

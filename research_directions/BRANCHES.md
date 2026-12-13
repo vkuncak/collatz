@@ -48,6 +48,12 @@ include the result for five extra falls, the progression beyond
 $2^{72}$ and the shorter predecessor for seven extra falls.
 There is no claim to enlarge the absolute verified interval.
 The book now lists 146 results, 746 register entries and 151 references.
+The [source checkpoint](https://github.com/vkuncak/collatz/commit/fcad4c234e5c679c6b8aba18056af6ce45612f6e)
+passed [Pages validation](https://github.com/vkuncak/collatz/actions/runs/49175009845).
+The 365-page fallback points to that revision. It passed the print
+checks on 240 bookmarks, 1,670 internal links and 3,152 source links.
+HTML and Lean remain authoritative. Keep #67 for publication and
+use a separate PR for further research.
 
 ## 13 December 2026 · Matching section arrivals
 

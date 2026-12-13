@@ -9,7 +9,9 @@ includes six more Lean modules, three Python checks and written
 proofs. [Report Part XIII](https://github.com/vkuncak/collatz/tree/18707332f54206ef0605b0fbc4335155057c25e8/research_report)
 is the catalogue baseline for S55–S58 and D24–D25. Read §§3.15,
 4.36–4.38, 6.23 and 9.2 for context. [Verification](VERIFICATION.md)
-records the scope and checks.
+records the scope and checks. The 21 guide-internal PDF links
+point to the [reviewed guide](https://github.com/vkuncak/collatz/tree/20921cad91db0e927456ca2d7264771b4b74d859/guide).
+The second build preserves all page text and rendered pixels.
 
 ## Inverse competition and exact rates · 13 December 2026
 

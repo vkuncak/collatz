@@ -70,6 +70,24 @@ while $T^t(x)+1\le(3/2)^t(x+1)$ always holds.
 cover the bound and the construction. The inverse comparison
 is a written proof.
 
+**Equality in shortcut time.** For every $t\ge0$,
+
+$$
+2^t(T^t(x)+1)=3^t(x+1)
+\quad\Longleftrightarrow\quad 2^t\mid x+1
+\quad\Longleftrightarrow\quad
+\forall i<t,\ T^i(x)<T^{i+1}(x).
+$$
+
+The equality implies the divisibility by coprimality. For the converse
+write $x+1=2^t w$ and replace one factor of two by three at each step.
+A single even input gives strict inequality in the one-step bound,
+so equality requires all steps to rise. This elementary consequence
+of the odd-run identity is included for teaching. It gives no upper
+bound on the time until descent. See
+[`ceiling_iff` and `ceiling_iff_rises`](../lean/Collatz/GrowthLab.lean)
+and the [new lesson checks](../lean/lessons_verification.txt).
+
 ## Relation to earlier work
 
 The section comes from [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22).

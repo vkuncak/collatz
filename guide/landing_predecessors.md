@@ -81,8 +81,22 @@ in a basin without excluding a point of the cycle itself.
 
 ## How fast can an actual trajectory grow?
 
-Each odd shortcut step multiplies the shifted value $x+1$ by
-$3/2$. This is the fastest possible growth. Starting at
+Write the values in two rows. The second adds one to each entry.
+
+| Shortcut steps | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| From 15 | 15 | 23 | 35 | 53 | 80 |
+| Shifted | 16 | 24 | 36 | 54 | 81 |
+
+The shifted row multiplies by $3/2$ at every step. An even input would
+give a strictly smaller factor. In general, starting at $2^r-1$ gives
+$r$ rises ending at $3^r-1$. This is the smallest positive start that
+works for each $r\ge1$. [Chapter 3 of the Lean book](../lean/book/README.md)
+proves the exact equality test. To explore waiting times instead,
+[Chapter 4](../lean/Collatz/SearchLab.lean) searches for the first value
+below the start. Four rises say little about how soon that happens.
+
+For an example with two climbs, starting at
 $3\cdot2^{172}-1$, the orbit rises for 172 steps. Three steps
 later it begins nine more increases and reaches a peak over
 14 times the first. The [general construction](../research_directions/landing-weights-2026-12-13/PEAKS.md)

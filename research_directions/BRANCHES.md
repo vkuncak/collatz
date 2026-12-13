@@ -1,5 +1,14 @@
 # Consolidated branch map
 
+## 13 December 2026 · Literate Lean project
+
+On [PR #60](https://github.com/vkuncak/collatz/pull/60), the lead continued
+`research/inverse-competition-2026-12-13` at `096df5d`. The teaching
+checkpoints are `0407ebd` and `1d7fb81` followed by the offline renderer
+at `9375a6c` and [eleven chapters](../lean/book/README.md) at `22bb8ad`.
+The renderer was adapted from `vkuncak/jech-formal` at `d1e620e`.
+The research branch and its base are unchanged.
+
 ## 13 December 2026 · First-return optimization
 
 [PR #60](https://github.com/vkuncak/collatz/pull/60) continues on

@@ -1,5 +1,22 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Collatz in Lean
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues the same
+research branch from `096df5d`. At `0407ebd` and `1d7fb81` the active
+library gained three teaching modules and prose throughout. The
+[reader scripts](lean/scripts/render_chapters.py) at `9375a6c` adapt the Jech
+exporter. The [book](lean/book/README.md) and [portable ZIP](lean/book/Collatz-in-Lean.zip?raw=true)
+are published at `22bb8ad`. All 124 library modules built with Lean
+4.37.0-rc1. [The 19 lesson statements](lean/lessons_verification.txt)
+use only standard axioms. The original 121 modules have unchanged Lean
+code outside narrative comments. No higher cutoff was attempted.
+
+When adding a library file, include it in a chapter manifest, keep the
+natural-language statement with the Lean code and [refresh the export](lean/book/README.md#rebuild-and-check).
+The equality characterization in Chapter 3 is elementary. The open
+three-return question in the next entry remains the research priority.
+
 ## 13 December 2026 · Two climbs on the shortcut clock
 
 [PR #60](https://github.com/vkuncak/collatz/pull/60) continues from

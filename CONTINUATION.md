@@ -1,27 +1,79 @@
 # Research continuation checkpoint
 
+## Reading, resuming and publishing
+
+Start with [Collatz in Lean](https://vkuncak.github.io/collatz/).
+The [extended research map](historical/first-public-edition.md) preserves
+the first edition's reading order, earlier targets and
+[verification commands](historical/first-public-edition.md#verify).
+For current work use the [guide](guide/README.md), [report](research_report/README.md)
+and [agent instructions](AGENTS.md). In particular, preserve the original
+smaller-source target in the `20 mod 27` induction and test the
+`v_3(x−20)=17` family even when a density estimate improves.
+
+[PR #66](https://github.com/vkuncak/collatz/pull/66) adds the
+[Pages workflow](.github/workflows/pages.yml). Follow the
+[staging and verification steps](lean/book/README.md#github-pages)
+when updating the book. Run the [Lean checks](lean/README.md) for
+mathematical changes and `python3 tools/check_historical.py` for
+the relocated files. Three earlier validators compare entire snapshots.
+Replay each in a separate checkout at the indicated commit with full
+history, including the archived branch heads for the consolidation.
+
+| Snapshot | Command from that checkout's root |
+|---|---|
+| [Guide](https://github.com/vkuncak/collatz/tree/9f48e049886188959f43baecd367dd60c5f99a31) | `python3 guide/validate.py` |
+| [Report](https://github.com/vkuncak/collatz/tree/fd7a73bc099b11c8e57a134a18887daa99a6d1e4) | `python3 research_report/check_sources.py` |
+| [Consolidation](https://github.com/vkuncak/collatz/tree/95abeae77084b9ba9130c5ee426ea4e5318d18b1) | `python3 tools/check_consolidation.py` |
+
+All three passed at those revisions. Later Lean edits and report
+editions change the recorded hashes. Preserve the original manifests.
+
 ## 13 December 2026 · Matching section arrivals
 
 The user merged [#64](https://github.com/vkuncak/collatz/pull/64)
 through `a20125346f9c151f75d853d9158f25d4a9da3938`. The lead confirmed
 that its tree equals the new baseline on main,
-`142a3042b3a3e528284a79e26ba66a9c61021567`. The active branch is
+`142a3042b3a3e528284a79e26ba66a9c61021567`. The print branch was
 `research/return-rivals-2026-12-13`. The print checkpoint
 `d5103a07eb3c834a56d875c54273058ee1a7c5b3` reached the old branch after
 the merge. The lead imported only that change as
 `094eea2f62920d5c9554a11c4ba8ba42a8ec4a3e` and verified tree equality.
 
-This [print edition](lean/book/Collatz-in-Lean.pdf) comes from the merged
+The first [print edition](lean/book/Collatz-in-Lean.pdf) came from the merged
 HTML. Its 341 pages, 218 bookmarks and local links were checked. The
 [reader](lean/book/README.md) includes all indices and the complex
 explorer. Keep HTML and Lean as the authoritative sources.
 
-**Open question** With the endpoint, rise-minus-fall balance and number
-of arrivals in $20\bmod27$ fixed, how much extra time must a second
-start in that class use? The [previous list](research_directions/spaced-inverses-2026-12-13/SECTION.md)
-settles the first four extra steps for a reference with two rises before
-every fall. Try cutting off the extra steps and comparing the remaining
-paths with the [finite exclusion proof](lean/Collatz/TwoDeficits.lean).
+[PR #65](https://github.com/vkuncak/collatz/pull/65) opened at the
+verified remote head `9ff95b3128286641b86a5e739fd736fe8a104d29`.
+The user merged that head into main as
+`3ba90c12e413ce2a617c2ca987568c29c7063a09`. The lead verified
+ancestry and identical trees. The new active branch is
+`research/matched-returns-2026-12-13` from the public edition
+`fd0507fbc374483e512c8fd9871e0db8a4098327`. The ten-step proof reached the
+previous branch after the merge at `946b9957c121f3fa6406190464fcf13f5e8693bc`.
+The lead carried it over as `5a9bc1721662422239fd3844c45a4c7a200b499f`
+and verified that the sole tree difference is the new README on main.
+No other heads were imported. The print branch is inactive.
+[PR #66](https://github.com/vkuncak/collatz/pull/66) opened with the
+verified remote head `b8a9c036054eac33db834904d03be93303211a78`. It
+contains the ten-step proof and book §§11.42–44. The corresponding
+print edition has 344 pages and 221 bookmarks.
+
+The [ten-step theorem](research_directions/return-rivals-2026-12-13/README.md) is proved.
+For two section starts matching endpoint, balance and number of visits,
+with two rises before each reference fall, the sharper bounds are
+$u\ge t+10$ and $243y\ge1024x+877$ unless the paths are identical.
+The [26 checks](lean/ten_steps_verification.txt) include a sharp
+two-return family on $F$. The [guide](guide/coordinated_climbs.md),
+[report](research_report/coordinated_climbs.md) and book §§11.42–44
+explain the proof.
+
+**Open question** What happens when the balances differ? Investigate how
+the length of the initial climb affects the set of possible rivals.
+Test whether the comparison gives information about the unusually high
+endpoints without assuming that every optimal path has spaced falls.
 
 ## 13 December 2026 · Inverse comparison with spaced falls
 

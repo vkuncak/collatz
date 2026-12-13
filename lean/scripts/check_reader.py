@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check the generated offline pages using the Python standard library."""
+"""Check the offline reader or staged GitHub Pages site using the Python standard library."""
+import argparse
 from collections import Counter
 from html.parser import HTMLParser
 import json
@@ -8,10 +9,11 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+BOOK = ROOT / "book"
 
 
 class Page(HTMLParser):
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, explorer: str):
         super().__init__()
         self.name = path.name
         self.ids = set()
@@ -38,7 +40,7 @@ class Page(HTMLParser):
                 raise ValueError("Keep the contents page navigation identical at both ends")
             main = re.search(r"<main>(.*)</main>", raw, re.S)[1]
             expected = ["related-work.html", "related-work.html#bibliography", "results.html",
-                        "statements.html", "lemma-index.html", "sources.html", "../../complex-explorer/index.html"]
+                        "statements.html", "lemma-index.html", "sources.html", explorer]
             if re.findall(r'<a class="chapter" href="([^"]+)">', main)[-len(expected):] != expected:
                 raise ValueError("Missing literature, index or explorer entry in the contents")
         if self.name.startswith("Chapter"):
@@ -55,7 +57,7 @@ class Page(HTMLParser):
                 r'<article id="r-([^"]+)"[^>]*>.*?<h3>(.*?)</h3>', raw, re.S)
                 if "[NoLean]" in heading}
         if self.name == "statements.html":
-            register = path.parent / "register"
+            register = BOOK / "register"
             guide = json.loads((register / "guide-ranges.json").read_text())
             printed = json.loads((register / "report-locations.json").read_text())["locations"]
             expected = {"guide-" + key for key in guide} | {"report-" + num for num, _ in printed.values()}
@@ -170,11 +172,26 @@ class Page(HTMLParser):
 
 
 def main():
-    pages = {p.name: Page(p) for p in (ROOT / "book").glob("*.html")}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pages", metavar="DIR", type=Path, help="Check a staged project site")
+    args = parser.parse_args()
+    root = args.pages or BOOK
+    app = "complex-explorer/index.html"
+    explorer = app if args.pages else "../../" + app
+    if args.pages:
+        pdf = "Collatz-in-Lean.pdf"
+        expected = {p.name for p in BOOK.glob("*.html")} | {app, pdf}
+        actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+        if actual != expected:
+            raise ValueError(f"Unexpected Pages contents. Missing {expected-actual}, extra {actual-expected}")
+        for name, src in [(app, ROOT.parent / app), (pdf, BOOK / pdf)]:
+            if (root / name).read_bytes() != src.read_bytes():
+                raise ValueError(f"Stale copy of {name}")
+    pages = {p.name: Page(p, explorer) for p in root.glob("*.html")}
     for page in pages.values():
         for dest, anchor in page.links:
-            if dest == "../../complex-explorer/index.html" and not anchor:
-                if not (ROOT / "book" / dest).is_file():
+            if dest == explorer and not anchor:
+                if not (root / dest).is_file():
                     raise ValueError("The complex explorer is missing")
                 continue
             if dest not in pages or (anchor and anchor not in pages[dest].ids):

@@ -19,6 +19,20 @@ with existing build artifacts. Native evaluation is welcome. Record its
 extra axiom separately from kernel reduction. Avoid long Lean runs to
 raise a cutoff when the question concerns the method.
 
+## Book and public entry point
+
+Keep the [README](README.md) focused on the [published book](https://vkuncak.github.io/collatz/).
+Use the [extended reading list](historical/first-public-edition.md) for
+the first edition's research map and [verification commands](historical/first-public-edition.md#verify).
+Record new work in the guide, report, book and continuation record.
+
+Follow the [book checks](lean/book/README.md#rebuild-and-check) before
+pushing changes to the lessons, indices or indexed documents. Rebuild
+the HTML and the render report together. The [Pages checks](lean/book/README.md#github-pages)
+exercise the public layout. They do not compile Lean or verify the
+mathematics. Keep the HTML and Lean sources authoritative and refresh
+the [print fallback](lean/book/README.md#print-edition) at publication.
+
 ## Current research priority
 
 For ordinal questions read [the finite tuple test](research_directions/optimal-prefixes-2026-12-13/TUPLES.md)
@@ -124,6 +138,12 @@ coverage percentages do not account for the residue classes left as the
 number of expanding returns grows. Keep long-initial-ascent samples as a
 secondary actual-integer test. Any density theorem used on those samples
 must give a relative estimate on the specified progression.
+
+Retain the explicit test `v_3(x−20)=17` with prefix
+`(111100)^h0000011` for `h≥15`. Failure to descend on that prefix
+leaves the rest of the orbit undecided. With finitely many convergent
+bases, smaller ancestors alone cannot cover all of S. Include forward
+steps or genuine two-arm mergers in any proposed complete system.
 
 The 9 December comparison of the report and later work is recorded in
 [the strategy assessment](research_directions/strategy-assessment-2026-12-09/README.md).

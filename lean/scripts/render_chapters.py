@@ -7,6 +7,7 @@ from collections import Counter
 import hashlib
 import html
 import json
+import shutil
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -218,6 +219,22 @@ def render(dest: Path) -> None:
     (dest / "chapters.render-report.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
 
 
+def stage_pages(rendered: Path, site: Path) -> None:
+    """Put just the reader, its print fallback and the explorer at a project-site root."""
+    site.mkdir(parents=True, exist_ok=False)
+    app = "complex-explorer/index.html"
+    for page in rendered.glob("*.html"):
+        # The offline book lives two levels below the repository root.
+        # On Pages these links must also work under a prefix such as /collatz/.
+        html = page.read_text(encoding="utf-8")
+        (site / page.name).write_text(
+            html.replace(f'href="../../{app}"', f'href="{app}"'), encoding="utf-8")
+    (site / app).parent.mkdir()
+    shutil.copyfile(ROOT.parent / app, site / app)
+    shutil.copyfile(BOOK / "Collatz-in-Lean.pdf", site / "Collatz-in-Lean.pdf")
+    print(f"Staged GitHub Pages in {site}")
+
+
 def package(dest: Path) -> None:
     """Create a portable, local copy only when explicitly requested."""
     ARCHIVE.parent.mkdir(exist_ok=True)
@@ -237,6 +254,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Compare a fresh render with the committed reader")
     parser.add_argument("--zip", action="store_true", help="Also export a portable ZIP under .lake/")
+    parser.add_argument("--pages", metavar="DIR", type=Path, help="Stage GitHub Pages in a new directory")
     args = parser.parse_args()
     with TemporaryDirectory() as temp:
         dest = Path(temp)
@@ -253,6 +271,8 @@ def main() -> None:
                 (BOOK / path.name).write_bytes(path.read_bytes())
         if args.zip:
             package(dest)
+        if args.pages:
+            stage_pages(dest, args.pages)
 
 
 if __name__ == "__main__":

@@ -1,22 +1,22 @@
 {
   "results": {
-    "entries": 84,
+    "entries": 86,
     "proofs": {
-      "lean": 74,
+      "lean": 76,
       "written": 8,
       "mixed": 2
     },
-    "linked_lemmas": 231,
+    "linked_lemmas": 240,
     "subsumed": [
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 206
+    "expressions": 216
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 132,
-  "public_declarations": 1415,
+  "modules": 134,
+  "public_declarations": 1436,
   "chapters": [
     {
       "module_count": 3,
@@ -169,16 +169,16 @@
       ]
     },
     {
-      "module_count": 16,
-      "public_declaration_count": 106,
+      "module_count": 18,
+      "public_declaration_count": 127,
       "source_coverage_exact": true,
-      "narrative_word_count": 1369,
+      "narrative_word_count": 1948,
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
-      "manifest_sha256": "3cc521d8afeda6aaf80644b06fec855b9bf63ec1761788caee80e3c11e6a1e6d",
-      "html_sha256": "abe52b9ded92c56d68afe6382e5ec8253880b2faf8525ba7c496e64f3441d00c",
+      "manifest_sha256": "c0407d053a2acd1cca0d1defbd9a5d8cea92440642616590dd689e62f3fe79fd",
+      "html_sha256": "eb4e13f244d40ca84e3cbe0a4e9ad5efdd9aafda91b4498f3a5be26ba643a7cc",
       "page": "Chapter11.html",
-      "expressions": 66,
+      "expressions": 116,
       "exercises": [
         "11.1"
       ]
@@ -186,7 +186,7 @@
   ],
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
-    "lemma-index.html": "f503e3e21648abd5f142f76d91232d4b82e2210200099aa66203ac3f8a341a8e",
-    "results.html": "2e272457e026a4c27f9c37bebd15373b63d6639c0d5484cdd6ea9c630cd38703"
+    "lemma-index.html": "6b96fc577fd84eacac68ab643af12f37515a78e30c830a662a5d511a4e164f63",
+    "results.html": "b428efc8bd86be9912870a065fa6253cf18e6103f887edc17a942f60d7dbf404"
   }
 }

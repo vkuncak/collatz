@@ -43,6 +43,13 @@ fall. [The asymptotic and Poisson arguments](../research_directions/word-growth-
 are written proofs. [Checks](fall_lengths_verification.txt) cover
 `lake build Collatz.FallLengths` and `lake env lean CheckFallLengths.lean`.
 
+[CleanReturn](Collatz/CleanReturn.lean) compares paths with a common
+section endpoint. [GreedyGap](Collatz/GreedyGap.lean) proves arbitrarily
+bad greedy inversion at every fixed depth of at least two, even when
+all greedy arrows grow with a single fall. See the
+[formulas](../research_directions/word-growth-2026-12-13/GREEDY.md) and
+[axiom checks](greedy_gap_verification.txt).
+
 ## Coordinated climbs
 
 [Coordinated](Collatz/Coordinated.lean) proves growth from counts of

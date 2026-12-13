@@ -66,6 +66,14 @@
     {
       "path": "Collatz/UnequalClocks.lean",
       "title": "Two affine histories of unequal lengths with the same endpoint"
+    },
+    {
+      "path": "Collatz/CleanReturn.lean",
+      "title": "One fall identifies the least landing source"
+    },
+    {
+      "path": "Collatz/GreedyGap.lean",
+      "title": "Where repeated minimization fails"
     }
   ],
   "expected_exercises": [

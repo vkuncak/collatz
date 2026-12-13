@@ -130,3 +130,17 @@ The results give no bound on cycle lengths or the number of
 landings needed to exclude every least counterexample.
 For $M_3(y)$ the budget is on $M_2(p)$, so bounding $P_p$
 requires new information. [Continuation](../CONTINUATION.md).
+
+## Greedy inversion on growing returns
+
+Write $m=M_1$ here to avoid confusion with the fixed-time maximum
+$M(k,t)$. The [one-fall comparison and family](../research_directions/word-growth-2026-12-13/GREEDY.md)
+give the sharp two-step order
+$m(m(z))/M_2(z)\ll z^{1-1/\kappa}$ for $\kappa=\log_2 3$, attained
+up to constants on an infinite sequence. Every greedy jump in these
+examples grows and has one fall. At any fixed depth $h\ge2$ this
+extra condition remains compatible with unbounded $m^h(z)/M_h(z)$.
+[Lean](../lean/Collatz/GreedyGap.lean) proves the arbitrary-factor
+version via an actual competing path. The real-power estimate uses
+the written single-landing bound. The earlier many-intermediate
+separation has a separate multiplicity conclusion.

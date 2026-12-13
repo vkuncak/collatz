@@ -29,7 +29,7 @@ definitions and theorems. The conjecture is open.
 | [8](Chapter08.html) | Can the same source keep winning at every record depth? | [Record](../Collatz/Record.lean), [Competition](../Collatz/Competition.lean) |
 | [9](Chapter09.html) | When can a shorter history replace a longer one? | [Optimum](../Collatz/Optimum.lean) |
 | [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
-| [11](Chapter11.html) | What controls the number of marked visits? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean) |
+| [11](Chapter11.html) | What controls the number of marked visits? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 
 Try the exercise in each chapter before expanding **Solution**. Click
 a Lean name once to see its documentation, statement and proof together.

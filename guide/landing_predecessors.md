@@ -113,3 +113,30 @@ is to control the same source through more returns. The lower
 bound on a one-return cost does not transfer to the two-return
 cost. The [Lean inventory](../lean/README.md#two-first-returns)
 separates formal statements from finite certificates.
+
+## A growing greedy path can be arbitrarily expensive
+
+An immediate predecessor can be easy to recognize. If a return
+to 20 modulo 27 has just one fall, every rival starts higher.
+In fact, in the shifted coordinate the rival must start higher by
+a factor greater than $49/48$. Can we just apply this rule twice?
+
+Read these two paths of section values from left to right.
+
+$$
+\begin{aligned}
+11475803&\to19365419\to32679146,\\
+8491007&\to275419298\to32679146.
+\end{aligned}
+$$
+
+The first line has two growing returns with parity word `1101`.
+Working backwards from the target, it gives the smallest predecessor
+at each step. Yet the second line starts lower, by allowing a much
+larger intermediate value. The [general family](../research_directions/word-growth-2026-12-13/GREEDY.md)
+makes the ratio as large as we wish even when all greedy arrows
+grow, at any fixed depth of at least two. Lean checks the
+[one-return comparison](../lean/Collatz/CleanReturn.lean) and the
+[arbitrary-depth construction](../lean/Collatz/GreedyGap.lean).
+This minimum for a given endpoint differs from the
+[maximum at a given time](coordinated_climbs.md).

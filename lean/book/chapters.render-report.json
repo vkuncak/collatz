@@ -1,24 +1,24 @@
 {
   "results": {
-    "entries": 95,
+    "entries": 96,
     "proofs": {
       "lean": 77,
       "written": 8,
       "mixed": 3,
-      "analysis": 7
+      "analysis": 8
     },
-    "linked_lemmas": 254,
+    "linked_lemmas": 259,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 272
+    "expressions": 282
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 139,
-  "public_declarations": 1517,
+  "modules": 140,
+  "public_declarations": 1531,
   "chapters": [
     {
       "module_count": 3,
@@ -171,16 +171,16 @@
       ]
     },
     {
-      "module_count": 23,
-      "public_declaration_count": 208,
+      "module_count": 24,
+      "public_declaration_count": 222,
       "source_coverage_exact": true,
-      "narrative_word_count": 3177,
+      "narrative_word_count": 3402,
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
-      "manifest_sha256": "b382fd6db2884000a6ac3ed960c7b0067e12bd8ee2aa0364ed7bc0f8dc0951b4",
-      "html_sha256": "06905a1f9561a2b19dcc2907f9f40b090d8422bed775325a2b95bd428887954e",
+      "manifest_sha256": "b7ba8fce2ec06a16309b2a9758bd752b7d42c8f295287dd3fe1287317a9af985",
+      "html_sha256": "510d05593759a6a8bbf6fbdf7b493dc209910770bdbc6cfa201494b933053f45",
       "page": "Chapter11.html",
-      "expressions": 208,
+      "expressions": 232,
       "exercises": [
         "11.1"
       ]
@@ -188,7 +188,7 @@
   ],
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
-    "lemma-index.html": "f2b805de979803933130018db458b6d8ef7d87428a39cc45697b221b8fd608ef",
-    "results.html": "099362a317cc0c13ee9bdc3df096f6ce3924347596ed8e0959f8b4029bea7a8d"
+    "lemma-index.html": "5ce6c607017fb2373adffa53785ede27ebe54799ef299657eeeae8aa66bf07ff",
+    "results.html": "3853f9d568f2fb0c1d9b175705cfbe80510fc28b4322a181e2ebca65f16ec33e"
   }
 }

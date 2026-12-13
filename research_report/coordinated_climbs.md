@@ -275,3 +275,14 @@ fixed point 54 of the affine upper estimate for $W(x)(x+1)$
 gives exact multiplicative costs until the first visit to 26.
 [Lean](../lean-mathlib/CollatzAnalysis/Cost.lean) proves the
 dichotomy unconditionally as `landing_fall_bound`.
+
+[All equality cases](../research_directions/word-growth-2026-12-13/COST.md#all-equality-cases)
+are parametrized by the fall count $d+1$ and $n\ge0$. They have
+$a=2\cdot3^d(3n+2)$, $x=2+9\cdot4^d(2^a-1)/3^{d+1}$, return word
+$(01)^d1^a01$ and $4L+1=3^{a+2}$. Conversely, clearing the
+equality with its terminal power determines the length progression
+by lifting modulo powers of three. Among the remaining inputs
+$x=2^{18n+11}-3$ satisfies $(4L+1)^\alpha-4=2U/3-3/2$.
+Hence both constants are sharp. The [return calculations](../lean/Collatz/Extremal.lean)
+and [real equivalence and sharpness](../lean-mathlib/CollatzAnalysis/Family.lean)
+are fully formalized.

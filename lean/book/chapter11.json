@@ -94,6 +94,10 @@
     {
       "path": "Collatz/LandingCost.lean",
       "title": "The exact cost of a fall before landing"
+    },
+    {
+      "path": "Collatz/Extremal.lean",
+      "title": "Every optimal landing, in two parameters"
     }
   ],
   "expected_exercises": [

@@ -12,7 +12,11 @@ and two conditional exponent bounds. Subsequent checkpoints through
 `08e8ede` cover the maximum just after the bit length, the reader
 index and [arbitrary-depth greedy gaps](word-growth-2026-12-13/GREEDY.md).
 See [fixed visits](word-growth-2026-12-13/BOUNDED.md) for the
-separate Mathlib project and the arithmetic argument.
+separate Mathlib project and the arithmetic argument. Through
+`6c5bbb1306b96b75b62b7a39867bf494e9750d36` this includes
+[fixed-depth upper and lower powers](word-growth-2026-12-13/SHORTEST.md),
+[the inverse threshold](word-growth-2026-12-13/HEIGHTS.md) and
+[a uniform cost per fall](word-growth-2026-12-13/COST.md).
 
 ## 13 December 2026 · Realizing the count and size together
 

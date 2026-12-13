@@ -303,3 +303,24 @@ A fall can fit exactly into the optimal pattern. The first fall
 that breaks it costs a factor strictly below $1/2$ instead of
 $3/4$. The jump can also lose at its last two steps. This explains
 why the gap persists even when the number of falls is large.
+
+## What does a perfect jump look like?
+
+Write `0` for a fall and `1` for a rise. Every perfect jump has the
+same simple shape
+$$
+ \underbrace{01\ldots01}_{d\text{ pairs}}\quad
+ \underbrace{11\ldots1}_{a\text{ rises}}\quad01.
+$$
+The useful coordinate is $x-2$. Each of the first $d$ pairs
+multiplies it by exactly $3/4$. To end up at $3\cdot2^a-1$ we
+therefore need
+$$
+ x=2+9\cdot4^d\frac{2^a-1}{3^{d+1}}.
+$$
+For which $a$ is this an integer in $S$? The answer is exactly
+$a=2\cdot3^d(3n+2)$ with $n\ge0$. This gives infinitely many
+perfect jumps for each $E=d+1$. At the other edge of the gap,
+$x=2^{18n+11}-3$ misses $2U/3$ by just $3/2$ however large $n$ is.
+See the [arithmetic and examples](../research_directions/word-growth-2026-12-13/COST.md#all-equality-cases)
+and the [Lean equivalence](../lean-mathlib/CollatzAnalysis/Family.lean).

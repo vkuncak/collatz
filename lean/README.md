@@ -46,6 +46,11 @@ The [seven checks](landing_cost_verification.txt) cover the steps and
 final run. [The real inequality and gap](../lean-mathlib/CollatzAnalysis/Cost.lean)
 are unconditional.
 
+[Extremal](Collatz/Extremal.lean) checks all equality parameters,
+the exact jumps and an infinite family approaching the two-thirds
+boundary. See the [twelve checks](extremal_verification.txt) and
+[real equivalences](../lean-mathlib/CollatzAnalysis/Family.lean).
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

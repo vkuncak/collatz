@@ -97,3 +97,66 @@ section comes from [Monks et al., Theorem 6.4](https://arxiv.org/pdf/1204.3904v2
 This is a statement about one jump. Bounds on several jumps
 need a compatibility argument, as [the two-climb examples](SHORTEST.md)
 show.
+
+## All equality cases
+
+Take any $d\ge0$. For $x\in S$ we have $E(x)=d+1$ and $R(x)=U(x)$
+**if and only if**, for some $n\ge0$,
+$$
+ a=2\cdot3^d(3n+2),\qquad
+ w=\frac{2^a-1}{3^{d+1}},\qquad x=2+9\cdot4^d w.
+$$
+The first-return word is $(01)^d1^a01$ and $4L(x)+1=3^{a+2}$.
+In particular every positive fall count occurs at equality at
+arbitrarily large starts. The first examples are as follows.
+
+| Falls | $a$ | Start | Landing |
+|---:|---:|---:|---:|
+| 1 | 4 | 47 | 182 |
+| 2 | 12 | 16382 | 1195742 |
+| 3 | 36 | $2+16(2^{36}-1)/3$ | $(3^{38}-1)/4$ |
+
+To prove necessity, insert the terminal power supplied by the gap
+theorem and clear denominators. This gives
+$$
+ 3^d(x-2)=3\cdot4^d(2^a-1).
+$$
+Write $x=2+9v$ with $v\equiv2\bmod 3$. By coprimality $4^d\mid v$,
+so $v=4^d w$ where $w\equiv2\bmod3$. Then $2^a=1+3^{d+1}w$.
+Reduction modulo 3 forces $a$ even. By induction,
+$4^{3^d}=1+3^{d+1}u$ with $u\equiv1\bmod3$, since cubing keeps
+the first nonzero digit. Raising to the power $j$ gives
+$(4^{3^d j}-1)/3^{d+1}\equiv j\bmod3$. Thus every additional factor
+of three required from $2^a-1$ forces another factor of three in
+$a/2$. At the last stage we need $a/(2\cdot3^d)\equiv2\bmod3$,
+as claimed. The same calculation gives integrality and the correct
+residue of $w$ for every displayed parameter pair.
+
+Conversely, one pair `01` multiplies $x-2$ by $3/4$. The first
+$d$ pairs are legal since each input has the form $2+4v'$ with
+$9\mid v'$ and $v'>0$. Its next two states are $1+2v'$ and
+$2+3v'$. Neither is a stop. This leads to $z+1=3\cdot2^a$.
+The first two rises reach residues 17 and 26. The run ends at
+$3^{a+1}-1$, with $3^{a+1}\equiv3\bmod4$. The next two steps
+have parities `01` and give the asserted landing. Substitution
+gives equality.
+
+## The gap is sharp
+
+Set $m=18n+11$ and $x=2^m-3$. Because $2^m\equiv23\bmod27$,
+$x\in S$. The first three steps `100` visit residues 17, 22 and
+11 and end at $3\cdot2^{m-3}-1$. Apply the preceding climb with
+$a=m-3$. The whole word has three falls and $4L(x)+1=3^{m-1}$.
+Consequently
+$$
+ R(x)=2^{m-1}-4=\tfrac23U(x)-\tfrac32 .
+$$
+This shows that no constant smaller than $2/3$ works uniformly
+off the equality families, even if we insist on exactly three falls.
+
+[Extremal.lean](../../lean/Collatz/Extremal.lean) proves the
+arithmetic progression, return times, endpoints and fall counts,
+including the three-fall example. See the [checks](../../lean/extremal_verification.txt).
+[Family.lean](../../lean-mathlib/CollatzAnalysis/Family.lean)
+proves `equality_iff`, `every_fall_count`, `near_gap` and `optimal_gap`.
+No external number-theoretic hypothesis is used.

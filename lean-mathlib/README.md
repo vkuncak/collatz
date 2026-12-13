@@ -52,6 +52,12 @@ optimization. These theorems need no external hypothesis.
 The proof is by induction on the actual first-return time and
 uses no outside hypothesis.
 
+[Family.lean](CollatzAnalysis/Family.lean) imports
+[Extremal.lean](../lean/Collatz/Extremal.lean). It identifies
+every equality case, proves unboundedness for each prescribed
+positive fall count and shows that two thirds is optimal even for
+three falls alone.
+
 Read [the statements and axiom checks](verification.txt) together.
 A parameter of a theorem appears in its type, outside the list reported
 by `#print axioms`. The checks do not supply that parameter.

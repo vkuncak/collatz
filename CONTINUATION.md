@@ -41,6 +41,17 @@ is at `3350671`, followed by [Mathlib checks](lean-mathlib/CollatzAnalysis/Greed
 of the upper and lower exponents with the true inverse minima.
 A key target is a growing number of arrivals with controlled source size.
 
+At `035be2b` the [two sharp envelopes](research_directions/word-growth-2026-12-13/HEIGHTS.md)
+settled when the inverse error needs more than a constant times
+the critical power. [The fall bound](research_directions/word-growth-2026-12-13/COST.md)
+is at `6c5bbb1306b96b75b62b7a39867bf494e9750d36`. See
+[all equality cases](lean-mathlib/CollatzAnalysis/Family.lean)
+for the exact progression and sharpness of the two-thirds gap.
+Study compatibility of these families across successive jumps.
+The earlier [power gap](research_report/sections/arithmetic_approximation.tex)
+is relevant. Distinguish a loss against the single-jump envelope
+from any absolute upper bound over many visits.
+
 ## 13 December 2026 · Realizing the count and size together
 
 [PR #62](https://github.com/vkuncak/collatz/pull/62) follows the merge

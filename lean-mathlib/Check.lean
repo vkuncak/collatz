@@ -67,3 +67,13 @@ import CollatzAnalysis
 #print axioms CollatzAnalysis.landing_gap
 #check CollatzAnalysis.landing_fall_bound
 #print axioms CollatzAnalysis.landing_fall_bound
+#check CollatzAnalysis.eq_iff_balance
+#print axioms CollatzAnalysis.eq_iff_balance
+#check CollatzAnalysis.equality_iff
+#print axioms CollatzAnalysis.equality_iff
+#check CollatzAnalysis.every_fall_count
+#print axioms CollatzAnalysis.every_fall_count
+#check CollatzAnalysis.near_gap
+#print axioms CollatzAnalysis.near_gap
+#check CollatzAnalysis.optimal_gap
+#print axioms CollatzAnalysis.optimal_gap

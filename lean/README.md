@@ -10,11 +10,15 @@ This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Mon
 obstruction on two affine paths of unequal lengths, the resulting
 bound on the shorter path's initial weight and the combined
 inequality for two actual first returns.
-[Three axiom reports](unequal_verification.txt) use standard axioms.
+[ReturnSuffix](Collatz/ReturnSuffix.lean) verifies the exact
+suffix identity and odd-count bound used by the
+[polynomial-time reconstruction](../research_directions/landing-weights-2026-12-13/RECONSTRUCT.md).
+[Five axiom reports](unequal_verification.txt) use standard axioms.
+The reconstruction algorithm itself has a written proof.
 [The polynomial separation](../research_directions/landing-weights-2026-12-13/TWO.md) has a written proof.
 
 ```sh
-lake build Collatz.UnequalClocks
+lake build Collatz.UnequalClocks Collatz.ReturnSuffix
 lake env lean CheckUnequal.lean
 python3 -B ../research_directions/landing-weights-2026-12-13/check_two.py
 ```

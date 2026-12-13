@@ -27,6 +27,13 @@ choosing the smallest predecessor repeatedly fails. Even the
 first $\lfloor y^{1/500}\rfloor$ predecessors in numerical order
 can all cost more than $y^{1/4}$ times the optimal two-step source.
 
+**Recovering the optimum.** [The exact algorithm](RECONSTRUCT.md)
+computes the minimum over two returns in time polynomial in the
+target's bit length. A bound on every suffix controls the affine
+constant. Strong divisibility then identifies the possible return
+times in geometrically growing intervals. Run
+`python3 -B two.py 29787490175` here.
+
 ## The shifted interval
 
 If $a<b$ are consecutive visits to $S$ and $y=x_b$, then

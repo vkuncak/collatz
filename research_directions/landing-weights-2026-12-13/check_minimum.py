@@ -139,7 +139,8 @@ def verify_rules(stops):
         data = line(word, 3**(3-bit), 1)
         assert congruence(data) == (m, r) and N % m == 0 and r % 3
         A, D, H = data
-        assert 2*A > D > 0 and 4*D > H and 3*A <= 512*H
+        assert 4*D > H and 3*A <= 512*H
+        assert A >= 6*H and 2*A-D >= 11*H
         lines.append(data)
         for s in range(r, N, m):
             winner.setdefault(s, i)

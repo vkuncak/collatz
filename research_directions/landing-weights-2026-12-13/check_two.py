@@ -1,4 +1,7 @@
 """Examples and integer inequalities for TWO.md. No trajectory cutoff."""
+from collections import Counter
+
+from two import blocks, least_two
 from least import affine, least_index, least_section
 
 if not __debug__:
@@ -26,7 +29,10 @@ def concrete(d):
     assert (4*f+3) % 243 == 95 and (4*p+3) % 9 == 8
     r = least_index(q)
     assert r < f < g < p < q
+    optimum, middle = least_two(27*f+20)
+    assert optimum <= 27*r+20
     if d == 25:
+        assert (optimum, middle) == (27*r+20, 27*q+20)
         print("Target index", f, "greedy pair", g, p, "better pair", r, q)
 
 
@@ -52,11 +58,45 @@ def construct(t):
     assert len(short) < t and (4*p+1) % 3**(t+2)
     assert 2**(len(short)+len(first))*y**5 <= 2**(4*t)*r**5
     assert r**4 > y*cheap**4
+    data = Counter()
+    assert least_two(y, data) == (cheap, q)
     print("t", t, "target bits", y.bit_length(), "greedy bits", r.bit_length(),
-          "better source bits", cheap.bit_length())
+          "optimal source bits", cheap.bit_length(), dict(data))
+
+
+def forward(x):
+    while True:
+        x = (3*x+1)//2 if x % 2 else x//2
+        if x == 1 or x % 27 == 20:
+            return x
+
+
+def scan():
+    # The first time a target is reached gives its exact minimum.
+    first = {}
+    for x in range(20, 27*14000, 27):
+        p = forward(x)
+        if p != 1:
+            first.setdefault(forward(p), (x, p))
+    for y in range(20, 27*512, 27):
+        assert least_two(y) == first[y]
+    print("Direct scan of 14000 section sources agrees on all 512 targets")
 
 
 if __name__ == "__main__":
+    scan()
+    for d in (0, 1, 20, 252, 1000):
+        limit = d+1500
+        times = []
+        for u, v, m in blocks(d, limit):
+            assert m == min(abs(t-d) for t in range(u, v+1))
+            assert v-u <= m//6
+            times.extend(range(u, v+1))
+        assert sorted(times) == list(range(1, limit+1))
+    for d in (0, 6, 500):
+        y = 27*((3**(2*d+1)-3)//4)+20
+        x, p = least_two(y)
+        assert forward(x) == p and forward(p) == y
     assert 3**12 > 2**19 and 5*3**25 < 4*2**40
     assert 100**2*4**101 < 5**101
     assert pow(3, 64, 256) == 1 and (3**25-3)//4 % 64 == 40

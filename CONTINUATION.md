@@ -1,5 +1,24 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Exact two-return optimization
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues with
+[the reconstruction theorem](research_directions/landing-weights-2026-12-13/RECONSTRUCT.md).
+Use polynomial time in the target's bit length to compute the
+minimum source over two landings. Run `python3 -B two.py 29787490175`
+in [the direction](research_directions/landing-weights-2026-12-13/README.md).
+The moduli grow with the proposed return times, and the suffix
+bound controls all possible affine constants. This overcomes the
+previous size obstruction. It gives no bound on the required
+number of landings. [Lean scope](lean/README.md#two-first-returns).
+
+For three returns a candidate intermediate $p$ now needs a bound
+on $M_2(p)$ rather than $M(p)$. The example below makes a linear
+lower bound in $P_p$ impossible. Study the two signed corrections
+simultaneously. Track the original source for every admissible
+schedule. Compare the [one-return proof](research_directions/landing-weights-2026-12-13/MINIMUM.md)
+with the unequal-length argument before extending any finite search.
+
 ## 13 December 2026 · Two-return obstruction
 
 [The two-return theorem](research_directions/landing-weights-2026-12-13/TWO.md)

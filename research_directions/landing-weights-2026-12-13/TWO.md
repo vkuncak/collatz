@@ -39,8 +39,8 @@ $$
 \end{aligned}
 $$
 Each reverse choice on the first line is the smallest available.
-The second line starts below the target. No optimality assertion
-is needed about this second line.
+The second line starts below the target. The [reconstruction algorithm](RECONSTRUCT.md) also establishes
+that this second line attains the optimum.
 
 In fact put $d=25+64j$, $q=(3^d-3)/4$, $f=(9q-40)/64$.
 Here $q\equiv40\bmod64$, so $q\to f$ has word `001100`.
@@ -80,7 +80,7 @@ $$
 $$
 [UnequalClocks](../../lean/Collatz/UnequalClocks.lean) proves the
 arithmetic lemma, the weight bound on actual walks and (1).
-[Three axiom reports](../../lean/unequal_verification.txt).
+[Axiom reports](../../lean/unequal_verification.txt).
 
 ## Building many competitors which are all too expensive
 
@@ -150,6 +150,7 @@ decreases of a fixed forward trajectory.
 
 For two returns minimize the exact cost $M(p)$ over $L(p)=y$.
 Its argument $P=(4p+1)(2/3)^{c(p)-1}/27$ discounts large ternary
-valuations exactly. Seek a finite method to bound entire families
-of long incoming words using this parameter. Any proof based on
-truncating by ordinary height alone must account for (2).
+valuations exactly. [The next result](RECONSTRUCT.md) uses this
+parameter to reconstruct entire families of long incoming words
+in time polynomial in the bit length of $y$. The next issue
+is how to carry this argument through a third landing.

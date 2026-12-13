@@ -146,6 +146,11 @@ can already prescribe $w\equiv3\bmod4$ at $d=0$ by CRT.
 This proves the two boxes and leaves the maximum counts to the
 48 short words.
 
+The same table gives $6P-1\le M(y)<171P$. For the lower bound
+check slope at least 6 and value at $P=2$ at least 11 on every
+line. These estimates give the budget for the
+[two-return algorithm](RECONSTRUCT.md).
+
 ## Consequences and comparison
 
 A least failing section member $x$, if it exists, must satisfy

@@ -1,6 +1,30 @@
 import Collatz.Basic
 
 /-!
+# Chapter overview
+
+Imagine marking every positive integer with remainder 20 on
+division by 27. Call this set the **section** $S$ (`InS`).
+Starting at 7, five shortcut steps bring us to the mark 20.
+Why focus on these particular numbers? Every positive trajectory
+must reach 1 or a mark. It therefore suffices to prove convergence
+from the marks, and a cycle avoiding 1 must visit one of them.
+
+From a mark, take at least one step, then stop on reaching 1 or
+the next mark. The destination is the **landing** (`landing`).
+The number of shortcut steps taken is the **gap** (`gap`).
+A decreasing integer (`rank`) proves this search always finishes.
+It can increase when we set off again. The search for one landing
+therefore tells us nothing yet about how many landings we need.
+
+For example, 47 lands at 182 after six steps. Writing $27k+20$
+(`point`) turns this into $F(1)=6$ (`indexStep`). The index 0
+stands for both the last mark 20 and the terminal value 1.
+Use the version with an explicit exit (`indexStep?`) to distinguish
+them. This convention matters when counting visits in Chapter 11.
+-/
+
+/-!
 # A computable rank for reaching 1 or 20 modulo 27
 
 Take $S$ to be the numbers congruent to 20 modulo 27. Our first goal is

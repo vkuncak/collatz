@@ -2,6 +2,29 @@ import Collatz.StripOne
 import Collatz.Adjacent
 
 /-!
+# Chapter overview
+
+Keep $9n-1$ as the starting coordinate (`Nine.point`). After
+any number of shortcut steps, write down the endpoint and the
+balance, the number of odd inputs minus the number of even
+inputs (`Record.excess`). Two paths **match** (`Optimum.Matches`)
+when both entries agree. They need not arrive at a record.
+
+Among paths from positive indices, choose the one taking the
+fewest steps. Break ties by the smaller starting index
+(`Optimum.Best`). A shorter path starting higher can win this
+comparison. This differs from minimizing the source at a
+prescribed record in Chapter 8.
+
+A **prefix** is an initial stretch of a path. If a prefix could
+be beaten, the winning rival could follow exactly the same
+remaining steps and beat the whole path. This gives tests at
+every earlier time. We ask how long an optimal path can pass
+them, and which extra assumptions let us turn this into a
+finite search (`Optimum.Pass`).
+-/
+
+/-!
 ## Two ways to compare histories
 
 Previously we fixed a number of records and minimized the starting

@@ -51,17 +51,27 @@
     document.getElementById('chapter-lemma-index').addEventListener('toggle',measureHeaders);
   }
   function announce(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);}
-  function reveal(id){
+  function openTarget(id){
     const target=document.getElementById(id);
+    for(let node=target;node;node=node.parentElement){
+      if(node.tagName==='DETAILS')node.open=true;
+    }
+    return target;
+  }
+  function reveal(id){
+    const target=openTarget(id);
     if(!target)return;
-    let node=target;
-    while(node){if(node.tagName==='DETAILS')node.open=true;node=node.parentElement;}
     target.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     target.classList.remove('search-flash');void target.offsetWidth;target.classList.add('search-flash');
     if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
     target.focus({preventScroll:true});
   }
-  function followHash(){if(location.hash){const id=decodeURIComponent(location.hash.slice(1));reveal(id);}}
+  function fragment(){
+    try{return decodeURIComponent(location.hash.slice(1));}catch{return '';}
+  }
+  // Open a linked declaration immediately. Scroll once equations have their final dimensions.
+  if(location.hash)openTarget(fragment());
+  function followHash(){if(location.hash)reveal(fragment());}
   window.addEventListener('hashchange',followHash);
   function jumpTo(match){
     if(!match)return;

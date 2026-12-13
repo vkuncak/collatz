@@ -18,8 +18,11 @@ for review. At `139425b7f738033e36674bd51efecf12caf55ff1` the
 [other clocks](spaced-inverses-2026-12-13/DEPTH.md) now include
 the exact optimum at every odd count up to the reference count.
 The [state comparison](spaced-inverses-2026-12-13/STATES.md)
-gives the next two deficits. Apply this to rivals at equal
-balance and four more steps, then compare the section sources.
+at `633f5c034a8d1cedccffbe78273e32e2255f9754` gives the next two
+deficits. The [section comparison](spaced-inverses-2026-12-13/SECTION.md)
+at `523944c0b1fd7839bf174026135c7866dc8768f5` identifies the only
+nearby section rival. The same branch now carries the requested
+HTML book review.
 
 ## 13 December 2026 · Word growth and the fixed-time maximum
 

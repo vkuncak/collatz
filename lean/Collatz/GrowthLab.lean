@@ -2,6 +2,32 @@ import Collatz.PeakTail
 import Collatz.Trace
 
 /-!
+# Chapter overview
+
+The conjecture asks whether each trajectory eventually comes
+down to 1. A different question is how high it can climb first.
+We can ask about height even when we have no bound on the
+return time. Fix a bit length $k$ (`WordGrowth.bits`) and a time
+$t$. Compare the endpoints of all those starts using $M(k,t)$
+(`WordGrowth.M`).
+
+Write 1 for a step with odd input and 0 for a step with even
+input. A **word** is this string in order of execution
+(`Coordinated.matchesWord`). The start $2^k-1$ begins with $k$
+rises and reaches $3^k-1$. This sets a natural scale
+$x^{\log_2 3}$. What if we tolerate a fall, then arrange another
+long climb? The output of the first climb has to supply the
+low binary digits that make the second one possible.
+
+The last sections put a number on this trade. Count the falls
+(`WordGrowth.falls`), subtract three times this count from the
+time, then subtract $k$. The result (`WordGrowth.score`) tells
+us when combinations of climbs cross a specific height threshold.
+A bound in **time** and a bound in **starting size** answer
+different questions. This distinction drives the later examples.
+-/
+
+/-!
 # How big can the value get in a given time?
 
 We measure time in applications of `T`. For every start $x$ and every

@@ -185,7 +185,7 @@ theorem unbounded_of_hits
   exact ⟨x,m+20*n,lt,with_initial (by omega) (by omega) cap (Nat.le_of_lt hi) h⟩
 
 /-!
-## How often do the required words occur?
+## [NoLean] How often do the required words occur?
 
 The accompanying written argument fixes the first offset at 2. It
 counts the possible shifted residues $R$ for the remaining blocks.
@@ -303,11 +303,18 @@ The extra three saved bits give the same factor $9/8$ as before, but
 we now spread this gain over more bits. Even allowing $100n$ preliminary
 steps, the exponent $149/94$ works. It exceeds $1.585$ by $1/9400$.
 
-The written argument tests all the choices together through short
+### [NoLean] The finite coverage test
+
+The [written argument](results.html#r-phase-test) tests all the choices together through short
 sums of complex phases. For one through six blocks with no preliminary
 steps, every interval of the required width contains a representative.
 It is open whether this continues for arbitrarily many blocks. The
 theorem below checks the implication from size and parity counts.
+
+### The conditional gain in Lean
+
+The size and odd-count inequalities in `Coordinated.wide` are explicit
+hypotheses. It applies to any word satisfying both of them.
 -/
 
 theorem wide {x n m : Nat} (pos : 0 < x) (hn : 0 < n) (cap : m ≤ 100*n)

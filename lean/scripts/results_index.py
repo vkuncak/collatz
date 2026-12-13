@@ -90,10 +90,11 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
             note += f'<p class="scope">Repository proof <code>{escape(source)}</code></p>'
         statement, _, _, meta = reader.render_markdown(row["statement"], "result-" + anchor)
         expressions += meta["rendered_expression_count"]
+        label = '<span class="no-lean">[NoLean]</span> ' if source else ""
         sections[chapter].append(
             f'<article id="r-{anchor}" data-kind="{kind}">'
             f'<div class="type {kind}">{KINDS[kind]}</div>'
-            f'<h3><a href="#r-{anchor}">{escape(row["title"])}</a></h3>'
+            f'<h3><a href="#r-{anchor}">{label}{escape(row["title"])}</a></h3>'
             f'<div class="body">{statement}</div>'
             f'<div class="theorems">{"".join(links)}</div>{note}</article>')
     if covered & linked:
@@ -102,7 +103,7 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
         raise reader.RenderError("The results index must cover every chapter")
     options = "".join(f'<option value="{c}">{c}. {escape(labels[c])}</option>' for c in labels)
     blocks = "".join(
-        f'<section data-chapter="{c}"><h2><a href="Chapter{c:02d}.html">'
+        f'<section data-chapter="{c}" id="chapter-{c}"><h2><a href="Chapter{c:02d}.html">'
         f'{c:02d} &nbsp; {escape(labels[c])}</a></h2>{"".join(sections[c])}</section>' for c in labels)
     template = (Path(__file__).parent / "results.html").read_text(encoding="utf-8")
     for key, value in {

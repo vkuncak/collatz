@@ -1,6 +1,32 @@
 import Collatz.ExcursionGain
 
 /-!
+# Chapter overview
+
+One way to prove convergence would be to label each positive
+integer by a quantity that strictly decreases on the way to 1
+and cannot decrease for ever. Such a label is a **rank**.
+The value of the integer itself fails this test at every odd
+input above 1. Instead we can mark troublesome states and
+ask for a decrease only between successive marks.
+
+We first mark states with too many odd inputs in every short
+initial stretch (`Excursion.Exceptional`). We can bound the
+time away from these states and compute a jump to the next
+one or to the already checked range (`Excursion.jump`).
+Later we change the test. A state above 32 is **hard**
+(`FloorRank.Hard`) if a specified number of steps fails to
+show a value below the start.
+
+A list of natural numbers (`TupleBound.Tuple`) gives a more
+flexible rank. Compare the first position that differs
+(`TupleBound.Lex`). A decrease there permits later entries to
+increase. What matters is how these labels can be computed
+from the current state. A bound on the time between marks
+still leaves us the task of proving a decrease at the marks.
+-/
+
+/-!
 # Time spent before reaching the verified base
 
 ## Ranking only the difficult steps

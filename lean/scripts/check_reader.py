@@ -3,6 +3,7 @@
 from collections import Counter
 from html.parser import HTMLParser
 import json
+import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -20,7 +21,18 @@ class Page(HTMLParser):
         self.result_lemmas = {}
         self.in_disclosure = False
         self.reading_data = False
-        self.feed(path.read_text(encoding="utf-8"))
+        raw = path.read_text(encoding="utf-8")
+        if self.name.startswith("Chapter"):
+            overview = re.findall(r'<section class="chapter-overview narrative".*?</section>', raw, re.S)
+            if len(overview) != 1 or raw.index(overview[0]) > raw.index('<section class="book-module"'):
+                raise ValueError(f"{self.name}: expected one opening explanation before the first lesson")
+            if len(re.findall(r'<code><a href="[^"]*#decl-', overview[0])) < 2:
+                raise ValueError(f"{self.name}: introduce the key definitions in the opening prose")
+        if self.name == "results.html":
+            self.unformalized = {key for key, heading in re.findall(
+                r'<article id="r-([^"]+)"[^>]*>.*?<h3>(.*?)</h3>', raw, re.S)
+                if "[NoLean]" in heading}
+        self.feed(raw)
         self.close()
 
     def handle_starttag(self, tag, attrs):
@@ -80,6 +92,9 @@ def main():
     actual = {x for x in pages["results.html"].ids if x.startswith("r-")}
     if len(anchors) != len(results) or anchors != actual:
         raise ValueError(f"Results index mismatch. Missing {anchors-actual}, extra {actual-anchors}")
+    unformalized = {row["id"] for row in results if row.get("source")}
+    if pages["results.html"].unformalized != unformalized:
+        raise ValueError("Results without a complete Lean proof need [NoLean] in the title")
     for row in results:
         for name in row.get("analysis", []):
             if f"math-{row['id']}-{name}" not in pages["results.html"].ids:

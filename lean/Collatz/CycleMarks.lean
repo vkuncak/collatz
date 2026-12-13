@@ -1,6 +1,36 @@
 import Collatz.FloorRank
 
 /-!
+# Chapter overview
+
+Two questions meet here. How many times would a hypothetical
+cycle have to pass a difficult state? How many visits are
+needed for a positive trajectory to climb unusually high?
+Both require us to say **what** we count and **when**.
+
+**Sections 1–8.** Start with a cycle at its minimum
+(`FloorRank.MinCycle`). A mark can signal a failure to find a
+smaller value in the allotted time (`FloorRank.Hard`). We count
+occurrences, so going round the same cycle twice counts each
+mark twice. The cycle is an assumption in these arguments.
+
+**Sections 9–28.** Return to $S=27\mathbb N+20$ (`InS`).
+Now count visits after the start, including the endpoint
+(`VisitPieces.arrivals`). A single landing (`landing`) may take
+many shortcut steps. We ask how high it can go, and how the
+digits of the starting number and the arrangement of falls
+limit a succession of climbs.
+
+**From Section 29.** Construct many paths that climb high, then
+ask which other starts could reach the same endpoint. Two
+rises before each fall (`Spread.Spaced`) give a useful family
+for testing this question. Prescribing shortcut time, the
+number of rises, the balance (`Record.excess`), or the number
+of visits gives different answers. We finish by asking when
+a competing path can start in $S$ too.
+-/
+
+/-!
 # Mark counts and missed rank decreases on cycles
 
 ## What a failed rank decrease would mean on a cycle

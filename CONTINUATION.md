@@ -24,6 +24,10 @@ The [state comparison](research_directions/spaced-inverses-2026-12-13/STATES.md)
 at `633f5c034a8d1cedccffbe78273e32e2255f9754` gives the next two
 deficits. The [section comparison](research_directions/spaced-inverses-2026-12-13/SECTION.md)
 finds all rivals within four extra steps or a factor 16/9 in size.
+Remote head `523944c0b1fd7839bf174026135c7866dc8768f5` contains that
+proof. The reader pass now introduces the question behind each chapter
+and links the key definitions in the opening prose. The next task is
+an explicit comparison with the 544 report statements and the notes.
 For equal arrival counts too, determine the sharp delay after the
 book audit. Preserve the distinction between shortcut time, rise count,
 balance and visits throughout.

@@ -29,7 +29,7 @@ definitions and theorems. The conjecture is open.
 | [8](Chapter08.html) | Can the same source keep winning at every record depth? | [Record](../Collatz/Record.lean), [Competition](../Collatz/Competition.lean) |
 | [9](Chapter09.html) | When can a shorter history replace a longer one? | [Optimum](../Collatz/Optimum.lean) |
 | [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
-| [11](Chapter11.html) | What controls the number of marked visits? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
+| [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 
 ### Reading path for growth and competing starts
 
@@ -66,8 +66,10 @@ Press `/` inside a chapter to search both layers, or use the
 
 The [index of non-subsumed results](results.html) is a reading guide.
 Search by topic or Lean name and filter by chapter or proof type.
-A written proof has a repository path. A mixed entry lists the formal
-lemmas used in the written argument. Read the hypotheses of conditional
+The title carries **[NoLean]** when a written argument is still
+needed for the full statement. A mixed entry also lists the formal
+lemmas used in that argument. The optional Mathlib project distinguishes
+a formally checked implication from its explicitly assumed hypotheses. Read the hypotheses of conditional
 results before using them.
 
 When adding a result, update [results.json](results.json). Use a stable
@@ -120,19 +122,25 @@ projects under `collatz_ordinal/` remain separate.
 
 ## Extend a lesson
 
-1. Write top-level `/-! ... -/` comments between complete declarations.
+1. Start each chapter with a `/-!` block headed `# Chapter overview`
+   in its first module. Introduce the question, give the reader a reason to
+   care about it and explain the vocabulary in ordinary language. Put the
+   Lean name in parentheses beside a definition, as in (`WordGrowth.M`).
+   Use one name per link. The renderer places this block before the first
+   lesson and checks the parenthesized names.
+2. Write top-level `/-! ... -/` comments between complete declarations.
    Begin with the question, define the notation, and give a small example.
    Keep `/-- ... -/` immediately attached to its Lean declaration. The
    renderer retains these notes in the formal layer and uses them in previews.
-2. Use dollar delimiters for math and backticks for Lean names. Unambiguous
+3. Use dollar delimiters for math and backticks for Lean names. Unambiguous
    names link to their declarations. The chapter manifest supplies the
    section title, replacing the first level-one heading in the opening note.
-3. Follow [Trace](../Collatz/Trace.lean) for folded proofs and exercises.
+4. Follow [Trace](../Collatz/Trace.lean) for folded proofs and exercises.
    Use `## Exercise 1.1`, a visible `**Statement.**` paragraph and a
    `<details class="proof" markdown="1">` block with `<summary>Solution</summary>`.
    Add the number to `expected_exercises` in the corresponding
    [chapter manifest](chapter01.json). Include a new module exactly once.
-4. Build changed Lean modules, regenerate the book, run both checks, and
+5. Build changed Lean modules, regenerate the book, run both checks, and
    commit the comments, manifests, pages and summary together.
 
 The [chapter renderer](../scripts/render_textbook.py), [book driver](../scripts/render_chapters.py)

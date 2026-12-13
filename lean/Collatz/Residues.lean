@@ -1,6 +1,31 @@
 import Collatz.Repetitions
 
 /-!
+# Chapter overview
+
+Chapter 2 reduced the convergence question to the marks
+$27k+20$ (`point`). Could we test just a small fraction of
+these indices $k$? A set is **sufficient** if convergence from
+all of its members implies convergence from every positive
+integer. We need a reason that a trajectory avoiding 1 cannot
+avoid the selected set for ever.
+
+Begin with six residues of $k$ modulo 27 (`GoodIndex`). Then
+inspect more digits in base three. The test at depth $d$
+(`Sparse.Ad`) accepts a list of residues (`Sparse.A`) modulo
+$3^d$. Every deeper test refines the preceding one. Allowing
+the depth to depend on $k$ (`Sparse.Adaptive`) gives a single
+sufficient set of density zero.
+
+The proof has two jobs. Counting shows the set is small.
+Recurrence shows that every trajectory still in question
+visits it repeatedly. Neither statement supplies the missing
+descent from each of these starts. In the last two sections we
+return to $M(k,t)$ and count a different population, the bit
+lengths admitting a near-maximal climb.
+-/
+
+/-!
 # Six sufficient residue classes modulo 729
 
 The first section had one representative out of every 27 positive

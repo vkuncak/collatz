@@ -1030,7 +1030,12 @@ class ReferenceIndex:
         anchor = "decl-" + name.removeprefix("_root_.")
         # Single-character names in prose usually denote local mathematical variables.
         alias = self.names.get(name) if len(name) > 1 else None
-        return self.declaration_href(anchor, page) or (self.declaration_href(alias, page) if alias else None)
+        # The book spells names relative to the project namespace. Resolve e.g.
+        # WordGrowth.M even though the declaration lives in Collatz.WordGrowth.
+        direct = self.declaration_href(anchor, page)
+        if not direct and (len(name) > 1 or name == "T"):
+            direct = self.declaration_href("decl-Collatz." + name, page)
+        return direct or (self.declaration_href(alias, page) if alias else None)
 
     def result_href(self, name: str, page: str) -> str | None:
         return self.target_href(self.results.get(name, []), page)
@@ -1091,6 +1096,8 @@ class BookRenderer:
         self.lexer = get_lexer_by_name("lean4", stripnl=False, stripall=False, ensurenl=False)
         self.formatter = HtmlFormatter(nowrap=True)
         self.group_count = 0
+        self.overview = ""
+        self.chapter = 0
 
     def record_math(self, module: ParsedModule, context: str, scope: str, stats: dict) -> None:
         self.math_reports.append({"path": module.path, "context": context, "scope": scope,
@@ -1203,6 +1210,7 @@ class BookRenderer:
         group: list[Span] = []
         group_index = 0
         narrative_index = 0
+        has_overview = False
         narrative_words = 0
         visible_words = 0
         current_exercise = None
@@ -1221,9 +1229,15 @@ class BookRenderer:
                 pieces.append(self.render_group(module, group, group_index))
                 group = []
             narrative_index += 1
-            narrative_id = f"{module.anchor}-prose-{narrative_index}"
             text = comment_body(module.source, span)
-            if narrative_index == 1:
+            overview = text.startswith("# Chapter overview\n")
+            if overview:
+                if number != 1 or narrative_index != 1 or self.overview or appendix:
+                    raise RenderError(f"Chapter overview must be the first comment in the first lesson of {self.page}")
+                has_overview = True
+            index = narrative_index - int(has_overview)
+            narrative_id = "overview" if overview else f"{module.anchor}-prose-{index}"
+            if overview or index == 1:
                 # The manifest already gives the module its visible heading.
                 text = re.sub(r"^# [^\n]+(?:\n|$)", "", text, count=1).lstrip()
             rendered, headings, words, math = render_markdown(text, module.anchor, self.heading_ids,
@@ -1234,6 +1248,23 @@ class BookRenderer:
             self.record_math(module, narrative_id, "narrative", math)
             for key in math_counts:
                 math_counts[key] += math[key]
+            if overview:
+                if headings or math["proofs"]:
+                    raise RenderError("Keep headings and disclosures in the lessons")
+                for name in re.findall(r"\(`([A-Za-z0-9_.?']+)`\)", text):
+                    if not self.references.name_href(name, self.page):
+                        raise RenderError(f"Unresolved name {name} in overview of {self.page}")
+                self.overview = (
+                    '<section class="chapter-overview narrative" id="overview" data-toc="true" '
+                    'aria-labelledby="overview-heading" tabindex="-1">'
+                    '<h2 id="overview-heading">Why this chapter matters</h2>'
+                    + rendered + f'<p class="overview-links"><a href="results.html#chapter-{self.chapter}">'
+                    'Results and proof status for this chapter →</a></p></section>')
+                self.toc.insert(0, {"id": "overview", "title": "Why this chapter matters", "level": 2,
+                                    "module": False, "appendix": False})
+                self.search.append({"id": "overview", "title": "Why this chapter matters",
+                                    "kind": "Narrative", "section": "Overview", "text": text})
+                continue
             pieces.append(f'<div class="narrative" id="{narrative_id}" tabindex="-1">{rendered}</div>')
             for heading in headings:
                 self.toc.append(dict(heading, module=False, appendix=appendix))
@@ -1312,7 +1343,7 @@ class BookRenderer:
             else:
                 main_number += 1
                 pieces.append(self.render_module(module, main_number, None))
-        return "".join(pieces)
+        return self.overview + "".join(pieces)
 
     def render_toc(self) -> str:
         parts = ['<ul class="toc-list">']
@@ -1513,6 +1544,7 @@ def build(manifest_path: Path, output: Path, check: bool = False, strict: bool =
                  for path in sorted(book.glob("chapter*.json")) if chapter_page(path)]
         references = ReferenceIndex(pages, load_numbered_lemma_overrides(project_root))
     renderer = BookRenderer(modules, references, page)
+    renderer.chapter = int(manifest["chapter"])
     body = renderer.render_body()
     public = [decl.qualified_name for module in modules for decl in module.declarations if not decl.is_private]
     private = [decl.qualified_name for module in modules for decl in module.declarations if decl.is_private]

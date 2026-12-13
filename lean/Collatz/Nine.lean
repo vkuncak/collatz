@@ -2,6 +2,31 @@ import Collatz.Accelerate
 import Collatz.Hit
 
 /-!
+# Chapter overview
+
+If a trajectory never reached 1, it would keep giving us longer
+histories. Could the same starting point remain the smallest
+one producing each of those outcomes? Chapter 6 asked a similar
+question about one landing. Here we compare ever longer paths.
+
+The new coordinate is $9n-1$ for $n>0$ (`Nine.point`), so the
+selected numbers have remainder 8 modulo 9. This is a different
+section from $27k+20$. We also introduce a different clock.
+Give an odd input a score of $+1$ and an even input $-1$.
+The running sum is the **balance** (`Record.excess`).
+Stop at 1 or the first time the balance reaches $+1$.
+This is a **record** of the balance, even when the current
+number is smaller than a number visited earlier.
+
+One record step on indices (`Record.step`) can pass earlier
+visits to the section. When we compare starts after $k$ record
+steps (`Record.K`), we must therefore preserve this count.
+We will see what a least starting point would force and why
+even a very small proportion of surviving starts could still
+contain the one we need to exclude.
+-/
+
+/-!
 # First return to 8 modulo 9
 
 We now use a **different section and different indices**. A positive

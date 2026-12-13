@@ -122,3 +122,14 @@ html{scroll-padding-top:calc(var(--toolbar-height) + var(--chapter-navigation-he
 .lean-body .metadata-body p{margin:.25rem 0 .55rem}
 @media(max-width:640px){.formal-group summary{padding:.58rem .52rem}.formal-group{gap:.32rem}.decl-kind{font-size:.69rem}.formal-group .decl-name{font-size:.8rem}}
 @media(max-width:640px){.formal-group .code-pane :is(pre,code){white-space:pre-wrap;overflow-wrap:anywhere}}
+
+/* Chapter questions and explanations stay visible above the first lesson. */
+.chapter-overview{margin:1.65rem 0 2.4rem;padding:.2rem 0 .15rem 1.25rem;border-left:3px solid #54816c}
+.chapter-overview h2{margin:0 0 .68rem;font:650 .89rem/1.4 var(--sans);color:var(--accent)}
+.chapter-overview p{margin:.7em 0}
+.chapter-overview p:last-child{margin-bottom:0}
+.narrative code,.narrative code a{overflow-wrap:anywhere;white-space:normal}
+.narrative pre code,.narrative pre code a{white-space:pre}
+@media(max-width:560px){.chapter-overview{padding-left:.88rem;margin:1.2rem 0 1.8rem}}
+
+.chapter-overview .overview-links{font:600 .87rem/1.5 var(--sans)}

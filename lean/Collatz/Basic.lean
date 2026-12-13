@@ -1,6 +1,30 @@
 import Std
 
 /-!
+# Chapter overview
+
+Does every positive integer eventually reach 1? That is the
+Collatz conjecture (`CollatzConjecture`). Starting with 7,
+the usual rule gives $7\to22\to11$. Since the step from 22 is
+forced, we can count those two arrows as a single step from 7
+to 11. This shortcut (`T`) is the map we use throughout the book.
+
+This choice of clock matters. The question of reaching 1
+(`Reaches`) has the same answer under either convention, but
+the value after exactly $t$ steps (`walk`) can change. Later
+we will count whole trips between selected numbers as single
+steps. Each time we do that we must explain what the new clock
+preserves.
+
+For a different question, give every start with $k$ binary
+digits the same time $t$. The largest endpoint is $M(k,t)$
+(`WordGrowth.M`). It lets us study large climbs without assuming
+that the trajectories ever come back down. In Chapter 3 we
+will see why knowing this maximum for $t\le k$ leaves the most
+interesting part of the race open.
+-/
+
+/-!
 # Positive Collatz orbits
 
 Write down a positive integer. If it is even, divide it by two. If it is

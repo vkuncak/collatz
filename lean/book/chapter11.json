@@ -1,7 +1,7 @@
 {
   "chapter": 11,
-  "title": "Counting marks on a cycle",
-  "subtitle": "Translate between shortcut steps and visits to the section. Count incoming paths and compare their arithmetic costs.",
+  "title": "Cycles, high climbs and competing starts",
+  "subtitle": "Count marks on a hypothetical cycle, study how high successive landings can go and compare the starts reaching the same endpoint.",
   "modules": [
     {
       "path": "Collatz/CycleMarks.lean",

@@ -18,6 +18,7 @@ input,select,button{font:inherit;color:inherit;background:#fff;border:1px solid 
 #total{color:#54685d;margin:.7rem 0}h2{margin:1.9rem 0 0;padding-bottom:.6rem;letter-spacing:.08em;text-transform:uppercase}
 h2 a{color:#804425}article{border-top:1px solid #c7d5cb;padding:1.1rem 0;scroll-margin-top:1.2rem}
 article:target{box-shadow:inset 3px 0 #41775e;padding-left:.8rem;background:#f0f4ee}
+.no-lean{font:650 .8rem/1.4 system-ui,sans-serif;color:#784322}
 h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inherit;text-decoration:none}h3 a:hover{text-decoration:underline}
 .type{float:right;margin:.1em 0 .5em 1em;color:#275d46;font-size:.74rem;border-radius:.23rem;padding:.16em .6em;background:#dfede2}
 .mixed,.written{color:#71411c;background:#f2e7d8}.body{clear:both}.body p{margin:.55em 0}.theorems{display:flex;gap:.38rem .8rem;flex-wrap:wrap}.theorems a,code{font: .8rem/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.scope{margin:.45em 0;color:#58665b;font-weight:400}.math-display{overflow:auto}.katex{font-size:1.06em}
@@ -29,7 +30,7 @@ h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inheri
 <nav aria-label="Book navigation"><a href="index.html">Collatz in Lean</a><a href="lemma-index.html">Full lemma index</a></nav>
 <main><header><h1>Results by question</h1>
 <p>This index of non-subsumed results gives the strongest conclusion we have checked for each question in the book. We keep results with different hypotheses, clocks or size bounds separate. These are editorial judgments about subsumption. The <a href="lemma-index.html">full index</a> keeps intermediate lemmas and earlier bounds.</p>
-<p>Open a Lean name to read its statement and proof. Written arguments are identified by their path in the repository. The optional Mathlib project is separate. Its disclosures include the external hypotheses where needed. A Lean proof of an implication leaves its hypotheses to be proved.</p></header>
+<p>Select a Lean name to open its statement and proof. <strong class="no-lean">[NoLean]</strong> means that the full statement still relies on a written argument. Some of its steps may have Lean proofs, listed below it. “Lean with Mathlib” refers to the separate analysis project. When a proof takes a named hypothesis, Lean checks the implication and the assumption remains explicit.</p></header>
 <div class="filters">
 <label>Search this index<input id="query" type="search" autocomplete="off" placeholder="Topic or Lean name"></label>
 <label>Chapter<select id="chapter"><option value="">All chapters</option><!-- options --></select></label>

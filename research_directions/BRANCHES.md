@@ -10,6 +10,12 @@ succeeded and all 19 live files matched the site build. The lead owns
 `research/unequal-returns-2026-12-13` from that exact main commit,
 including the research, guide, report, Lean modules and reader. No
 other heads were imported. The matched-returns branch is inactive.
+[PR #67](https://github.com/vkuncak/collatz/pull/67) opened at
+the verified remote head `c49b2cd092608fc0f31606c0dd7f891ebdd9e8e8`.
+The [reader validation](https://github.com/vkuncak/collatz/actions/runs/49165836831)
+passed for 18 pages, with 143 result entries, 736 statements and
+167 embedded Lean modules. The print fallback has 352 pages.
+The lead is comparing public Collatz formalizations at the user's request.
 
 The [new results](unequal-returns-2026-12-13/README.md) concern the
 sharp ratio of input sizes when only the visit count and endpoint

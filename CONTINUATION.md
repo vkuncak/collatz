@@ -1,5 +1,19 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Finite tuples and very sparse tests
+
+Read [the tuple and reset argument](research_directions/optimal-prefixes-2026-12-13/TUPLES.md),
+[the simultaneous progression transfer](research_directions/optimal-prefixes-2026-12-13/PROGRESSIONS.md)
+and [the formal inventory](lean/README.md#finite-tuples-and-sparse-tests).
+A fixed tuple with primitive recursive coordinates gives a primitive
+recursive time bound, even allowing a primitive recursive number of
+missed decreases. Test any proposed hierarchy by bounding the number
+of times its low coefficients fail to decrease. The sparse selected
+states already have a smaller visitor and are distinct from the fresh
+original starts of the other test. Preserve the separate no-cycle
+assumption in the sparse selection argument. No trajectory requiring
+unbounded ordinal degree has been identified.
+
 ## 13 December 2026 · Side note on hydras and typical speed
 
 [Ordered parity excursions](research_directions/optimal-prefixes-2026-12-13/HYDRA.md)

@@ -4,6 +4,38 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Finite tuples and sparse tests
+
+[Which sequences could need unbounded degree?](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md)
+separates the proof of an explicit time bound from its interpretation
+using closure of primitive recursion. The finite bounds and the
+following reductions were checked in Lean.
+
+| Module | Verified result |
+|---|---|
+| [ExcursionGain](Collatz/ExcursionGain.lean), [Excursion](Collatz/Excursion.lean) | A prefix before the base through 32 costs at most $32\log_2 x+33V$ steps with $V$ marked inputs |
+| [ExcursionRank](Collatz/ExcursionRank.lean), [ExcursionReturn](Collatz/ExcursionReturn.lean) | Executable `Collatz.Excursion.jump` and sufficient well-founded label on the returns |
+| [TupleBound](Collatz/TupleBound.lean) | A bound on descent of any fixed-length tuple sequence |
+| [Gap](Collatz/Gap.lean), [FirstOverrun](Collatz/FirstOverrun.lean) | A bounded test for smaller visitors transfers a time bound to all starts via `Collatz.Gap.reduce` |
+| [Capped](Collatz/Capped.lean), [Valley](Collatz/Valley.lean) | Escape in the absence of nontrivial cycles and extraction of a minimum before a high point |
+| [Thin](Collatz/Thin.lean), [ThinReturn](Collatz/ThinReturn.lean) | A decidable family of marked states with prescribed gaps and protected prefixes |
+| [FiniteRank](Collatz/FiniteRank.lean), [Resets](Collatz/Resets.lean) | `Collatz.Thin.from_resets` bounds all stopping times from a bound on missed tuple decreases on the selected trajectories, assuming no nontrivial cycle |
+
+Reproduce [12 checks](excursion_verification.txt) and
+[28 further checks](thin_verification.txt) using the existing interval build.
+
+```sh
+lake build Collatz.ExcursionReturn Collatz.FirstOverrun Collatz.Resets
+lean --version
+lake env lean CheckExcursion.lean
+lake env lean CheckThin.lean
+```
+
+Only standard axioms occur. The hydra analogy, typical-trajectory
+application, recursion-theoretic conclusions and simultaneous
+progression transfer have written arguments. No decreasing ordinal
+rank or unconditional upper bound on all stopping times is supplied.
+
 ## Optimal prefixes
 
 [Compare endpoints at equal balance](../research_directions/optimal-prefixes-2026-12-13/README.md),

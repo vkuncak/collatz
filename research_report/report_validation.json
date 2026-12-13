@@ -1,9 +1,9 @@
 {
   "date": "2026-12-13",
-  "snapshot": "24f929377544ae616865df9eac5d38e6b4b05648",
-  "prior_edition": "6326e3cd2207a630d2dde2fb1f9e5d42c9241efd",
-  "pdf_sha256": "7a8e0d1a39c915cf990dc055271dcfaf450c783f4c56d991ccd0a73f87438ce5",
-  "pages": 605,
+  "snapshot": "b356cdfdd4a8b8b57424101dc4e7f3b4148c1eeb",
+  "prior_edition": "edcf37d97a57742d87ff505f150f6fa300dbbf1c",
+  "pdf_sha256": "c5de5d4a6af4ee92bc76276420e5b3b816d14f351ea42f6398a4e249dd840f1a",
+  "pages": 609,
   "compiler": "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.20",
   "build": "latexmk via research_report/build.sh with TeX Live",
   "log_counts": {
@@ -15,24 +15,23 @@
     "There were undefined references": 0,
     "Citation `": 0
   },
-  "compiled_tex_inputs": 191,
+  "compiled_tex_inputs": 192,
   "prior_preserved_verbatim": {
-    "statements": 529,
-    "proofs": 505,
-    "source": "6326e3cd2207a630d2dde2fb1f9e5d42c9241efd:guide/report_results.json"
+    "statements": 537,
+    "proofs": 513,
+    "source": "edcf37d97a57742d87ff505f150f6fa300dbbf1c:guide/report_results.json"
   },
-  "statement_environments": 537,
-  "proof_environments": 513,
+  "statement_environments": 544,
+  "proof_environments": 520,
   "uncompiled_sections": [],
-  "pdf_local_links_checked_at_snapshot": 895,
+  "pdf_local_links_checked_at_snapshot": 902,
   "layout": "Scanned all text blocks for page overflow and unresolved or corrupted text. Rendered representative pages with Poppler.",
   "rendered_pages": [
     1,
-    481,
-    482,
-    483,
-    484,
-    485
+    486,
+    487,
+    488,
+    489
   ],
   "page_map": {
     "VIII Survivor constraints, affine comparisons and direct descent": 368,
@@ -83,13 +82,16 @@
     "A finite horizon for one source": 481,
     "Optimality past the input bits": 482,
     "How two competing paths can meet": 483,
-    "Counting optimal prefixes and first entries": 484
+    "Counting optimal prefixes and first entries": 484,
+    "XIV Sparse returns and ordinal degree": 486,
+    "Ordered excursions and the time between them": 486,
+    "What a fixed ordinal degree can buy": 487,
+    "Selecting widely separated trajectories": 488
   },
   "checks": [
     "python3 research_report/check_sources.py",
     "python3 tools/check_historical.py",
-    "lean/CheckOptimum.lean on the short incremental builds, see lean/optimum_verification.txt",
-    "Three short Python checkers in optimal-prefixes-2026-12-13"
+    "lean/CheckExcursion.lean and lean/CheckThin.lean on short incremental builds, see lean/excursion_verification.txt and lean/thin_verification.txt"
   ],
-  "scope": "Only the indicated Lean theorems are formal. The cycle refinements, sparse examples, mismatch enumeration, entry estimates and density proofs are written arguments. No new kernel replay of the interval or external computations."
+  "scope": "Only the indicated Lean theorems are formal. The primitive recursive closure, ordinal interpretation, trajectory distribution and progression proofs are written arguments. No new kernel replay of the interval or external computations."
 }

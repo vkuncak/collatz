@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "24f929377544ae616865df9eac5d38e6b4b05648",
-  "scope": "Previous research paths plus the optimal prefix, merger and density arguments and new Lean modules. Previous versions of changed files remain accessible via the prior manifest.",
+  "research_snapshot": "b356cdfdd4a8b8b57424101dc4e7f3b4148c1eeb",
+  "scope": "Previous research paths plus the marked return and finite tuple arguments and new Lean modules. Previous versions of changed files remain accessible via the prior manifest.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -1183,7 +1183,7 @@
     "lean/Collatz/Loops.lean": "b677cfb6648a5c9c51e53151d5ad8e4fd06ae412a6686fd3143c50682f308f3c",
     "lean/Collatz/Rank.lean": "c0ef8d85164e3ab832a272dca6c9d65bba94f6114a6541ee5ffc34575c8ce188",
     "lean/Collatz/Return.lean": "5c39487890df0416b56d71b55307afd2c351d77359286f98874d97550d209c3c",
-    "lean/README.md": "786785e4674765ac883690a1ffcc841620c47a3902f28d946bd61edf07c68f13",
+    "lean/README.md": "3e807c732da72c9787a48b1eae03cfa0e43f720410c2093d564d6c65f61bcb57",
     "lean/lake-manifest.json": "360c58abd7ff3beda1334481178676547c6a0381e90cba7a7a57e74f3e6571f7",
     "lean/lakefile.toml": "b2b9a6bc90b811ab8a77063599a4b540d11f1b87210ac0a5ab5a01d8d05d75b1",
     "lean/lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
@@ -1491,7 +1491,27 @@
     "research_directions/optimal-prefixes-2026-12-13/UNIFORM.md": "8d0b0a3ef173b2d8698201658ccd66cb7b9fc4479baeb18e06e4aabb7cc995f1",
     "research_directions/optimal-prefixes-2026-12-13/check_beyond.py": "ddca7ee94d8e3a3298ad86dafbdecc5376fa482c5ec3d9801d78bc693ca9cbbe",
     "research_directions/optimal-prefixes-2026-12-13/check_cycle.py": "e1cf014d8e1d50b783770813f9940d8a48c7ee3f9a87e9adf2179ec51d734c80",
-    "research_directions/optimal-prefixes-2026-12-13/check_edit.py": "8ef816b9289a48c93cf5800fd8d20c738c9f3a88019dee87bae447652e1ea33c"
+    "research_directions/optimal-prefixes-2026-12-13/check_edit.py": "8ef816b9289a48c93cf5800fd8d20c738c9f3a88019dee87bae447652e1ea33c",
+    "lean/CheckExcursion.lean": "245ce7d59e6d0977846424906657ea1d34663f029e1bd797e23a8428c6736835",
+    "lean/CheckThin.lean": "fc904071dd55953348100a3fd0d18614fccafff9060cb04f51eb3180c9ded219",
+    "lean/Collatz/Capped.lean": "97579e433f9b92f52734211b14ab124283c76995cd365b9d9f3ee206c9c6a887",
+    "lean/Collatz/Excursion.lean": "a39ab2e2e956cc39a78cf1dbb99351b0933128399ba1f02fb0b54f009b925247",
+    "lean/Collatz/ExcursionGain.lean": "f729a9c8683a6a3b6ea949656bbf4d75af44f1a7d5caacf2bcff86b3016aa96d",
+    "lean/Collatz/ExcursionRank.lean": "5e9897758815694dd019069ea4990e5ad00a15add51c38d716b093536d4a7e64",
+    "lean/Collatz/ExcursionReturn.lean": "224d6439935c5728896c31c64d24fd881cec3572e3fd7a0f67453daa08769f62",
+    "lean/Collatz/FiniteRank.lean": "62e906565c9e3ff5abcb050739c8f4a91d536008d7255c461b6db5b783a3974c",
+    "lean/Collatz/FirstOverrun.lean": "0d13532befad6431e484cf3e4b84b08fc27baf92db543da853cc1621d5d28f4d",
+    "lean/Collatz/Gap.lean": "91201e541cef0c36b1d0cde6b5be653744da86bd6afd33e00ca29ced47af0425",
+    "lean/Collatz/Resets.lean": "2dc27943b4f92c3506b989951364b95622835973811563dbc3078be456b0d52e",
+    "lean/Collatz/Thin.lean": "aab4e4868fd595bea505ac8413d6baa209303b7ee54e106987307580e9f5976b",
+    "lean/Collatz/ThinReturn.lean": "2a82d989d726b80d0cc26267088c8fd638e68e853ec31504b8628eb2a0720af2",
+    "lean/Collatz/TupleBound.lean": "2f3ac4fdb4cc509e2833096d8aa27067dde6f4a23c6f556179b9cbb76f5b27b0",
+    "lean/Collatz/Valley.lean": "27a7e15951cfc20b2776026d332fb2250223eadbfcbf35f9e119b67268bf87ac",
+    "lean/excursion_verification.txt": "75c2642259c3371126d73486bdf5d0085f198388f80eab451f2318b62f3e8911",
+    "lean/thin_verification.txt": "6518ffaa5e0e5b5679af10c73e9aa94fe9c0ce205f9029eba3d66e67930a7ce3",
+    "research_directions/optimal-prefixes-2026-12-13/HYDRA.md": "c7804bb63de9c953b0ac9fa34ed987cfdadb8afc4be5c78bddb5ad89ceee2082",
+    "research_directions/optimal-prefixes-2026-12-13/PROGRESSIONS.md": "3b4fb5828839d6eaf826a31b8bf86b7830bb5c5c798cafba49f74f12dbf0c0ed",
+    "research_directions/optimal-prefixes-2026-12-13/TUPLES.md": "6140b3057a78028d5aa6d3b046df7308295de33ad0a3d67350107f199c8c099d"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -2159,5 +2179,18 @@
     "new_paths": 19,
     "lean_receipt": "lean/optimum_verification.txt",
     "status": "Incremental Lean checks for the named theorems. The cycle refinements, prefix counts, sparse examples, entry estimates and one-mismatch classification are written mathematics."
+  },
+  "finite_tuples": {
+    "part": "XIV",
+    "previous_manifest": "edcf37d97a57742d87ff505f150f6fa300dbbf1c:research_report/source_manifest.json",
+    "previous_hashes": {
+      "lean/README.md": "786785e4674765ac883690a1ffcc841620c47a3902f28d946bd61edf07c68f13"
+    },
+    "new_paths": 20,
+    "lean_receipts": [
+      "lean/excursion_verification.txt",
+      "lean/thin_verification.txt"
+    ],
+    "status": "Incremental Lean checks for the named theorems. Ordinal interpretations, primitive recursive closure, progression lifting and typical behavior are written arguments."
   }
 }

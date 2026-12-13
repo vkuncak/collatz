@@ -1,6 +1,14 @@
 # Collatz reduction certificates and rational coverage
 
-[Read the 605-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+[Read the 609-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+
+**Part XIV, pages 486–489**, continues the [605-page edition](https://github.com/vkuncak/collatz/tree/edcf37d97a57742d87ff505f150f6fa300dbbf1c/research_report). Read [the new sections](sections/finite_tuples.tex), [the tuple analysis](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md) and [the Lean inventory](../lean/README.md#finite-tuples-and-sparse-tests).
+
+| Pages | Question | Result |
+|---|---|---|
+| 486–487 | Where might a tree rank apply? | §94 defines ordered marks, accounts for shortcut time, and applies Inselmann's trajectory estimate. |
+| 487 | What follows from a rank below a fixed $\omega^k$? | §95 gives an explicit time budget even with a bounded number of missed decreases. The effectiveness interpretation assumes primitive recursive coordinates and budget. |
+| 488–489 | Can hard trajectories be isolated? | §96 selects widely spaced marked states under a separate no-cycle hypothesis, then gives a test on original sources without that hypothesis and a simultaneous residue transfer. |
 
 **Part XIII, pages 481–485**, continues the [600-page edition](https://github.com/vkuncak/collatz/tree/6326e3cd2207a630d2dde2fb1f9e5d42c9241efd/research_report). The [new proofs](sections/optimal_prefixes.tex) separate a sufficient condition checked in Lean from the open task of verifying its premise. See the [Lean inventory](../lean/README.md#optimal-prefixes) and [literature comparison](../research_directions/optimal-prefixes-2026-12-13/RELATED.md).
 
@@ -83,6 +91,6 @@ python3 tools/check_historical.py
 bash research_report/build.sh
 ```
 
-The [source manifest](source_manifest.json) pins 1,489 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/24f929377544ae616865df9eac5d38e6b4b05648). The [build record](report_validation.json) covers all 191 TeX inputs, including all 529 statement and 505 proof environments of the preceding edition verbatim. The present totals are 537 and 513 respectively.
+The [source manifest](source_manifest.json) pins 1,509 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/b356cdfdd4a8b8b57424101dc4e7f3b4148c1eeb). The [build record](report_validation.json) covers all 192 TeX inputs, including all 537 statement and 513 proof environments of the preceding edition verbatim. The present totals are 544 and 520 respectively.
 
 The [sparse verification](../lean/sparse_verification.txt) and [modification verification](../lean/modification_verification.txt) are separate Lean 4.37.0-rc1 runs. That earlier replay covers 38 modules. Part X uses [the shifted-run receipt](../lean/shift_verification.txt) and the separate [interval](../lean/prefix_merge_verification.txt) and [lifting](../lean/prefix_lift_verification.txt) replays. The [new proof notes and commands](../research_directions/sparse-descent-2026-12-12/README.md) identify the finite certificates and the ordinary mathematical arguments. Historical integrity checks do not rerun the historical Lean projects or any external verification of convergence.

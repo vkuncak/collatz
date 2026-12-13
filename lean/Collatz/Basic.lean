@@ -3,9 +3,11 @@ import Std
 /-!
 # Chapter overview
 
-Does every positive integer eventually reach 1? That is the
-Collatz conjecture (`CollatzConjecture`). Starting with 7,
-the usual rule gives $7\to22\to11$. Since the step from 22 is
+**Open question** Does every positive integer eventually reach 1?
+This is the Collatz conjecture (`CollatzConjecture`).
+
+**What we prove.** Two ways of counting steps lead to equivalent
+statements of the conjecture. Starting with 7, the usual rule gives $7\to22\to11$. Since the step from 22 is
 forced, we can count those two arrows as a single step from 7
 to 11. This shortcut (`T`) is the map we use throughout the book.
 
@@ -20,8 +22,8 @@ For a different question, give every start with $k$ binary
 digits the same time $t$. The largest endpoint is $M(k,t)$
 (`WordGrowth.M`). It lets us study large climbs without assuming
 that the trajectories ever come back down. In Chapter 3 we
-will see why knowing this maximum for $t\le k$ leaves the most
-interesting part of the race open.
+compute this maximum for $t\le k$ and investigate what happens
+when the clock runs longer.
 -/
 
 /-!
@@ -48,7 +50,7 @@ x/2 & x\text{ even},\\
 \end{cases}
 $$
 
-Open the Lean layer below. `Nat` includes 0, `%` computes a remainder,
+In Lean, `Nat` includes 0, `%` computes a remainder,
 and division of natural numbers rounds down. Both divisions here are
 exact. `def` introduces a definition. `theorem` gives a statement and,
 after `:= by`, instructions that build a proof checked by Lean.

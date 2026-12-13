@@ -880,6 +880,14 @@ def count_words(text: str) -> int:
     return len(re.findall(r"\b[^\W\d_]+(?:['’][^\W\d_]+)*\b", text, re.UNICODE))
 
 
+OPEN_QUESTION_STYLE = """
+p.open-question{border-left:3px solid #ab632e;background:#fbf1e4;padding:.7rem 1rem;
+  margin:1.35rem 0;break-inside:avoid}
+p.open-question>strong:first-child{display:block;color:#7c3c17;font:700 .88rem/1.5 system-ui,sans-serif;
+  margin-bottom:.25rem}
+"""
+
+
 def render_markdown(text: str, prefix: str, heading_ids: dict[str, int] | None = None,
                     collect: bool = True, context_id: str | None = None,
                     references: ReferenceIndex | None = None, page: str = "") -> tuple[str, list[dict], int, dict]:
@@ -894,6 +902,11 @@ def render_markdown(text: str, prefix: str, heading_ids: dict[str, int] | None =
     safe.feed(rendered)
     safe.close()
     result = "".join(safe.parts)
+    label = "<strong>Open question</strong>"
+    if label in result:
+        if result.count(label) != result.count("<p>" + label):
+            raise RenderError("Start each open question in a separate paragraph")
+        result = result.replace("<p>" + label, '<p class="open-question">' + label)
     math_inventory = MathOutputInventory()
     math_inventory.feed(result)
     expected_math = [(stable_anchor("math", context_id + ":" + entry.token), entry.tex) for entry in protected.expressions]
@@ -1472,6 +1485,7 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
     subtitle = html.escape(manifest.get("subtitle", ""))
     chapter = html.escape(str(manifest.get("chapter", "")))
     css = (ASSETS / "reader.css").read_text(encoding="utf-8")
+    css += OPEN_QUESTION_STYLE
     css += "\n.narrative pre code {font-size: .9rem; line-height: 1.55;}\n"
     css += "\n" + HtmlFormatter(style="friendly").get_style_defs(".code-pane")
     katex_css = embedded_katex_css()

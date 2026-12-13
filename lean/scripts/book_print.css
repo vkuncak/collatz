@@ -75,3 +75,6 @@ th{font-weight:600;color:var(--green);background:var(--mist)}
 .no-lean{font:650 8.8pt/1.4 var(--sans)}
 .source,.proof-links{font:8.1pt/1.45 var(--sans);color:#466155;overflow-wrap:anywhere}
 .proof-links a{font:7.7pt/1.4 var(--mono)}
+.open-question{border-left:2pt solid #a86130;background:#faf1e8;padding:2mm 3.5mm;margin:4mm 0;break-inside:avoid}
+.open-question>strong:first-child{font:700 9.5pt/1.4 var(--sans);display:block;color:#7f3f18;margin-bottom:1mm}
+.title-page .open-question{font-size:12.5pt}

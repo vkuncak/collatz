@@ -92,6 +92,13 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
         statement, _, _, meta = reader.render_markdown(row["statement"], "result-" + anchor,
                                                         references=references, page=PAGE)
         expressions += meta["rendered_expression_count"]
+        if "open" in row:
+            if not row["open"].endswith("?") or "\n" in row["open"]:
+                raise reader.RenderError(f"Expected one question after {anchor}")
+            prompt, _, _, q = reader.render_markdown("**Open question** " + row["open"],
+                                                       "question-" + anchor, references=references, page=PAGE)
+            note += prompt
+            expressions += q["rendered_expression_count"]
         feature = ' data-featured="true"' if row.get("featured") else ""
         featured += bool(feature)
         label = '<span class="no-lean">[NoLean]</span> ' if source else ""
@@ -112,6 +119,7 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
     template = (Path(__file__).parent / "results.html").read_text(encoding="utf-8")
     for key, value in {
         "katex-css": reader.embedded_katex_css(), "katex-js": reader.embedded_katex_js(),
+        "open-css": reader.OPEN_QUESTION_STYLE,
         "count": str(len(seen)), "featured": str(featured), "options": options, "sections": blocks,
     }.items():
         template = template.replace(f"<!-- {key} -->", value)

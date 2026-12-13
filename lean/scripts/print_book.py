@@ -71,14 +71,14 @@ class Edition:
         index = page("index.html")
         figure = markup(one(index, "//figure"))
         routes = markup(one(index, "//aside[@class='routes']"))
-        question = escape(one(index, "//header/div/p").text_content())
+        question = "".join(markup(p) for p in index.xpath("//header/div/p"))
         chapters = [(key, n, title) for key, n, title, _ in self.chapters]
         back = [("questions", "A", "Results by question")] + self.register
         highlights = [(key, str(i), title) for i, (key, title) in enumerate(self.highlights, 1)]
         return f"""
         <div class="title-page" id="cover">
           <div><p class="kicker">Number theory &nbsp; / &nbsp; Lean 4</p>
-          <h1>{escape(self.book_title)}</h1><p class="question">{question}</p></div>
+          <h1>{escape(self.book_title)}</h1><div class="question">{question}</div></div>
           {figure}
           <div class="authority"><p><strong>The HTML book and Lean sources are authoritative.</strong></p>
           <p>This PDF is a conventional fallback for reading or printing. It is generated from the
@@ -168,6 +168,8 @@ class Edition:
                 for p in item.xpath("./p[@class='scope']/code"):
                     loc = p.text_content()
                     pieces.append(f'<p class="source"><a href="{self.repo}{escape(loc)}">{escape(loc)}</a></p>')
+                for prompt in item.xpath("./p[@class='open-question']"):
+                    pieces.append(markup(prompt))
                 pieces.append("</div>")
                 self.results += 1
             pieces.append("</div>")

@@ -228,8 +228,14 @@ $$
 
 The closer estimate $2^{1054}<3^{665}$ is verified with ordinary
 integer arithmetic. These are implications at each successful size.
-We still need such sizes to be unbounded. The last theorem gives
-hits with arbitrarily many falls and a much weaker bound on $k$.
+The last theorem (`WordGrowth.unbounded_maxima`) gives hits with
+arbitrarily many falls and a much weaker bound on $k$.
+
+**Open question** Can we produce hits at unbounded sizes satisfying
+either of these two linear bounds on $k$?
+
+**What Lean checks.** The next two implications take the hit and
+the size comparison as hypotheses.
 -/
 theorem power_of_maximum {k n : Nat} (room : n+2 ≤ k)
     (short : 2*k < 261*n) (hit : 3^k*9^n ≤ 2*8^n*M k (k+3*n)) :

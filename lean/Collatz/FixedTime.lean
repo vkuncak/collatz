@@ -125,9 +125,12 @@ theorem excursion_iff {k : Nat} (hk : 0 < k) (B : Nat) :
     exact ⟨t,Nat.le_trans h ((maximum hk t).2 x size)⟩
 
 /-!
-## Which questions are open?
+## Models and the actual integers
 
-For large $x$, how large can the exponent $\log H(x)/\log x$ get?
+**Open question** Is $\limsup_{x\to\infty}\log H(x)/\log x=2$?
+The limit superior asks how large the exponent can be along
+arbitrarily large starting values.
+
 Kontorovich and Lagarias report a limiting upper exponent of 2
 for a **random walk model** (Theorem 4.3, after Lagarias and Weiss).
 For the actual integers that value is their Conjecture 4.2. A
@@ -151,10 +154,13 @@ $$
 holds precisely when some start in the interval encounters at most
 $n$ even inputs in those $k+3n$ steps. We construct examples for
 every $n$, with $k$ potentially very large compared with $n$.
-Making $n$ a fixed positive fraction of $k$ for arbitrarily large
-$k$ would beat the exponent $\log_2 3$. The fixed-time test and
+The fixed-time test and
 construction are our contributions here. We make no claim of
 priority for the definition of $M$ or the elementary run formula.
+
+**Open question** Can we attain this threshold for arbitrarily
+large $k$ with $n$ at least a fixed positive fraction of $k$?
+That would improve the exponent $\log_2 3$ by a fixed amount.
 
 **A preview of the counting result.** How much can the best
 column beat $3^k$ by, at a typical length? Write

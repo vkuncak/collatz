@@ -79,6 +79,11 @@ lemmas used in that argument. The optional Mathlib project distinguishes
 a formally checked implication from its explicitly assumed hypotheses. Read the hypotheses of conditional
 results before using them.
 
+**Open question** marks an unresolved problem in a box of its own.
+In the results index these boxes come after the proof links. The
+proofs cover the preceding statements. An exercise with a solution
+and a question used to introduce the next explanation are different.
+
 When adding a result, update [results.json](results.json). Use a stable
 anchor, chapter number, title and a short statement with its hypotheses.
 Give Lean theorem names without the initial `Collatz.` and/or the path
@@ -86,7 +91,10 @@ of a written proof from the repository root. Use `definitions` for
 one-click links to the underlying definitions and hypotheses, with
 the same namespace convention. Use `analysis` for theorems or
 definitions in the optional Mathlib project, in the form `File.name`.
-Those declarations are embedded for offline reading.
+Those declarations are embedded for offline reading. Use the optional
+`open` field for one unresolved follow-up question. In chapter prose,
+begin a separate paragraph with `**Open question**` and state exactly
+what is missing.
 If the new result implies
 an older one in the same scope, replace the older entry and list its
 name in `subsumes`. Keep incomparable hypotheses or conclusions separate.

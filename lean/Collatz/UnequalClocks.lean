@@ -12,10 +12,16 @@ divisibility under the bounds in `unequal_clocks`. Align the two powers
 of two in the equations and compare the remaining small constants
 modulo $3^{t+2}$.
 
-The last theorem applies this comparison to two consecutive returns.
-It requires, among other hypotheses, a second landing of weight one.
-The open issue is how to force useful comparisons along an arbitrary
-trajectory. None of the local bounds proves universal convergence.
+The last theorem (`LandingBalance.two_returns`) applies this
+comparison to two consecutive returns. It requires, among other
+hypotheses, a second landing of weight one.
+
+**Open question** How could we force such comparisons along an
+arbitrary trajectory that avoids 1?
+
+**Scope of the proofs.** Each proof takes a particular pair of
+paths as input. The conditions on their lengths, heights and
+divisibility are hypotheses.
 -/
 
 namespace Collatz.LandingBalance

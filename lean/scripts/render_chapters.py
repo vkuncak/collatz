@@ -135,6 +135,7 @@ def contents(chapters: list[dict]) -> str:
                     f'<span>{n:02d}</span><div><strong>{html.escape(manifest["title"])}</strong>'
                     f'<p>{html.escape(manifest["subtitle"])}</p></div><span aria-hidden="true">→</span></a>')
     template = (Path(__file__).parent / "contents.html").read_text(encoding="utf-8")
+    template = template.replace("<!-- open-css -->", reader.OPEN_QUESTION_STYLE)
     return template.replace("<!-- chapters -->", "\n".join(rows))
 
 

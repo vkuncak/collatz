@@ -29,6 +29,9 @@ class Page(HTMLParser):
             if len(re.findall(r'<code><a href="[^"]*#decl-', overview[0])) < 2:
                 raise ValueError(f"{self.name}: introduce the key definitions in the opening prose")
         if self.name == "results.html":
+            self.open_questions = {key for key, body in re.findall(
+                r'<article id="r-([^"]+)"[^>]*>(.*?)</article>', raw, re.S)
+                if '<p class="open-question"><strong>Open question</strong>' in body}
             self.unformalized = {key for key, heading in re.findall(
                 r'<article id="r-([^"]+)"[^>]*>.*?<h3>(.*?)</h3>', raw, re.S)
                 if "[NoLean]" in heading}
@@ -92,6 +95,8 @@ def main():
     actual = {x for x in pages["results.html"].ids if x.startswith("r-")}
     if len(anchors) != len(results) or anchors != actual:
         raise ValueError(f"Results index mismatch. Missing {anchors-actual}, extra {actual-anchors}")
+    if pages["results.html"].open_questions != {row["id"] for row in results if row.get("open")}:
+        raise ValueError("Open questions must be separate from the proof statements")
     unformalized = {row["id"] for row in results if row.get("source")}
     if pages["results.html"].unformalized != unformalized:
         raise ValueError("Results without a complete Lean proof need [NoLean] in the title")

@@ -6,9 +6,12 @@ import Collatz.PowerLift
 # Can several climbs beat the one-climb exponent?
 
 The first climb from $2^r-1$ ends at $3^r-1$. Its exponent in the
-**size of the start** tends to $\log_2 3=1.58496\ldots$. We now ask for
-a larger fixed exponent along an unbounded sequence of starts. Time
+**size of the start** tends to $\log_2 3=1.58496\ldots$. Time
 still counts applications of the original shortcut $T$.
+
+**Open question** Is there a fixed $\epsilon>0$ and an unbounded
+sequence of starts $x$ for which some iterate of $T$ exceeds
+$x^{1.585+\epsilon}$? We allow a different time for each $x$.
 
 ## A test using just three integers
 
@@ -150,10 +153,11 @@ at time 280. The list records only the position of each even input.
 inputs per block. The certificate uses only forward computation, so
 it can be checked independently of the search.
 
-The theorem `unbounded_of_hits` isolates what is missing. It would
-suffice to find a sufficiently short start at arbitrarily large block
-counts, with a lower bound to ensure that the starts themselves grow.
-The finite example alone cannot do this.
+**What the proof checks.** The example gives one success. The
+separate implication (`Coordinated.unbounded_of_hits`) says what
+would follow from successes at arbitrarily large block counts.
+The lower bound on the starting size ensures that the starts
+themselves grow.
 -/
 
 def seed := 394071981061160176502396635572488461072534024194876561084989397864441855
@@ -202,9 +206,11 @@ no prediction that a random start of that length will do this.
 This particular Fourier argument is a paper proof. Chapter 11
 gives a stronger count using a different family, checked through
 the density and real powers in the companion Mathlib project.
-Both exception bounds may still include every $m\le100n$. For a fixed improvement in the exponent
-we still need to find successes in that short initial interval or
-another construction with comparable growth.
+Both exception bounds may still include every $m\le100n$.
+
+**Open question** For arbitrarily large $n$, does even one choice
+of $m\le100n$ work? A single success at each such $n$ would
+give the desired fixed improvement in the exponent.
 -/
 
 /-!
@@ -256,8 +262,8 @@ Here is the counting principle in a reusable form. Label the $R$
 words by $i<R$. Each chooses an exponent $a(i)$ in a window of width
 $W$ and a start $x(i)$. We assume that words using the same exponent
 have the common prefix, and that an exponent and a start together
-determine the label. The fixed power question only needs **one** word
-to succeed, so this lower bound leaves it open.
+determine the label. The lower bound concerns covering **every**
+ending. A single successful word would suffice at a given size.
 -/
 
 theorem window_lower {R M W n : Nat} {a x : Nat → Nat}
@@ -308,8 +314,9 @@ steps, the exponent $149/94$ works. It exceeds $1.585$ by $1/9400$.
 The [written argument](results.html#r-phase-test) tests all the choices together through short
 sums of complex phases. For one through six blocks with no preliminary
 steps, every interval of the required width contains a representative.
-It is open whether this continues for arbitrarily many blocks. The
-theorem below checks the implication from size and parity counts.
+
+**Open question** Does this coverage of every interval continue
+for arbitrarily many blocks?
 
 ### The conditional gain in Lean
 

@@ -3,8 +3,8 @@ import Collatz.Coordinated
 /-!
 # Does a short start actually exist?
 
-The theorem `gain` assumes a count of odd inputs. There are three
-different existence questions behind that assumption.
+The theorem `gain` assumes a count of odd inputs. The proof answers
+two existence questions about this count.
 
 1. Given $m,n$, can we realize the count? Yes. Start with
    $2^n(2^{m+19n}-1)$. There are $n$ halvings followed by $m+19n$
@@ -12,10 +12,15 @@ different existence questions behind that assumption.
 2. Given $n>0$, can we **choose** $m$ and realize the count with
    just $m+17n$ bits? Yes, even with a prescribed pattern of falls.
    The proof below gives such an $m$ in every sufficiently long interval.
-3. Can we do this with $m\le100n$ for arbitrarily large $n$?
-   This would give the fixed exponent $46/29$ and remains open.
 
-We first check the elementary construction. The count is taken at
+**Open question** Can we meet the second size bound with
+$m\le100n$ for arbitrarily large $n$? This would give the fixed
+exponent $46/29$.
+
+## What the witnesses establish
+
+First we check the elementary construction (`Coordinated.count_witness`).
+The count is taken at
 departure times, so the value immediately after the final rise is
 not counted.
 -/

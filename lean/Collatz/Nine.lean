@@ -5,9 +5,8 @@ import Collatz.Hit
 # Chapter overview
 
 If a trajectory never reached 1, it would keep giving us longer
-histories. Could the same starting point remain the smallest
-one producing each of those outcomes? Chapter 6 asked a similar
-question about one landing. Here we compare ever longer paths.
+histories. In Chapter 6 we compared starts that gave the same
+first landing. Here we compare ever longer paths.
 
 The new coordinate is $9n-1$ for $n>0$ (`Nine.point`), so the
 selected numbers have remainder 8 modulo 9. This is a different
@@ -21,9 +20,11 @@ number is smaller than a number visited earlier.
 One record step on indices (`Record.step`) can pass earlier
 visits to the section. When we compare starts after $k$ record
 steps (`Record.K`), we must therefore preserve this count.
-We will see what a least starting point would force and why
-even a very small proportion of surviving starts could still
-contain the one we need to exclude.
+We will see what a least starting point would force.
+
+**Open question** Can one fixed start stay least for a positive
+output at every record depth? We prove that ruling this out is
+equivalent to the Collatz conjecture (`Record.intersection_empty_iff`).
 -/
 
 /-!

@@ -4,6 +4,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>Collatz in Lean</title>
 <style>
+
+p.open-question{border-left:3px solid #ab632e;background:#fbf1e4;padding:.7rem 1rem;
+  margin:1.35rem 0;break-inside:avoid}
+p.open-question>strong:first-child{display:block;color:#7c3c17;font:700 .88rem/1.5 system-ui,sans-serif;
+  margin-bottom:.25rem}
+
 *{box-sizing:border-box}body{margin:0 auto;background:#fcfbf8;color:#26332c;font:18px/1.55 Georgia,serif;max-width:990px;padding:0 5% 4rem}
 a{color:#235d49;text-underline-offset:.22em}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:1.45rem 0;font:600 .87rem system-ui}
 nav{flex-wrap:wrap;border-bottom:1px solid #b4c6bc}nav span,h2,.chapter>span:first-child{color:#885033;font:600 .8rem system-ui;letter-spacing:.13em;text-transform:uppercase}
@@ -27,7 +33,8 @@ h2{margin:3em 0 .75em}main{border-bottom:1px solid #ccd7cf}
 </style></head><body>
 <nav><span>Number theory &nbsp; / &nbsp; Lean 4</span><a href="results.html">Results by question</a><a href="lemma-index.html">Lemma index →</a></nav>
 <header><div><h1>Collatz in Lean</h1>
-<p>Start with 7. Halve an even number, or triple an odd number, add one and halve the result. Will every positive integer eventually reach 1?</p>
+<p>Start with 7. Halve an even number, or triple an odd number, add one and halve the result.</p>
+<p class="open-question"><strong>Open question</strong> Will every positive integer eventually reach 1?</p>
 <a class="start" href="Chapter01.html">Begin with the two maps &nbsp; →</a></div>
 <figure><svg viewBox="0 0 340 190" role="img" aria-label="Starting at 7, the shortcut visits 11, 17, 26, 13, 20, 10 and 5.">
 <path d="M22 132H319" fill="none" stroke="#b77c50" stroke-dasharray="4 4"/>

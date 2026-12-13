@@ -1,5 +1,28 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Matching section arrivals
+
+The user merged [#64](https://github.com/vkuncak/collatz/pull/64)
+through `a20125346f9c151f75d853d9158f25d4a9da3938`. The lead confirmed
+that its tree equals the new baseline on main,
+`142a3042b3a3e528284a79e26ba66a9c61021567`. The active branch is
+`research/return-rivals-2026-12-13`. The print checkpoint
+`d5103a07eb3c834a56d875c54273058ee1a7c5b3` reached the old branch after
+the merge. The lead imported only that change as
+`094eea2f62920d5c9554a11c4ba8ba42a8ec4a3e` and verified tree equality.
+
+This [print edition](lean/book/Collatz-in-Lean.pdf) comes from the merged
+HTML. Its 341 pages, 218 bookmarks and local links were checked. The
+[reader](lean/book/README.md) includes all indices and the complex
+explorer. Keep HTML and Lean as the authoritative sources.
+
+**Open question** With the endpoint, rise-minus-fall balance and number
+of arrivals in $20\bmod27$ fixed, how much extra time must a second
+start in that class use? The [previous list](research_directions/spaced-inverses-2026-12-13/SECTION.md)
+settles the first four extra steps for a reference with two rises before
+every fall. Try cutting off the extra steps and comparing the remaining
+paths with the [finite exclusion proof](lean/Collatz/TwoDeficits.lean).
+
 ## 13 December 2026 · Inverse comparison with spaced falls
 
 At the user's request the lead froze #63 for review at
@@ -40,8 +63,6 @@ passed. Both examples are in `Optimum.comparison_examples`. The higher
 starting point that wins on time in the second example relies on
 allowing visits to 1. The reader changes complete #64 for review.
 
-At the user's request continue research on a new PR. Determine the
-sharp delay when a rival must also match the number of section arrivals.
 Keep shortcut time, rise count, balance and visits distinct. Test the
 effect on the fixed-power question before increasing the search depth.
 

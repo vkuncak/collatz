@@ -6,11 +6,11 @@ import Collatz.FallLengths
 /-!
 # Two optimal steps can lose to a different pair
 
-Consider two successive returns with parity word `1101` on each.
-Each starts with two rises, a fall and one rise. Each has just
-one fall, so each is the smallest possible source for its endpoint.
-For instance, the upper line below can be reconstructed by choosing
-the smallest predecessor twice, from right to left.
+It need not. Call a chain greedy (`CleanReturn.Greedy`) here when each return
+has just one fall and starts at the least source for its own endpoint.
+Consider two returns with word $1101$ on each, two rises followed by a fall
+and one rise. The upper line below can be reconstructed by choosing the
+smallest predecessor twice, from right to left.
 
 $$
 \begin{aligned}
@@ -73,6 +73,8 @@ The second start $p$ belongs to $S$. After $a$ rises and two
 halvings it reaches exactly $q=24x+26$.
 -/
 
+/-- The number of rises in the competing first climb, chosen in a progression that
+keeps the required residues fixed. -/
 def run (j : Nat) := 12+6144*j
 
 set_option exponentiation.threshold 6200 in
@@ -199,6 +201,8 @@ theorem shortest_single {x : Nat} (hx : InS x) (h : gap x = 3) : Single x := by
     simp only [oddCount,e,o]
     omega
 
+/-- Each of the first $h$ landings uses one fall and starts at the least possible
+predecessor of its target. -/
 def Greedy (x h : Nat) : Prop :=
   ∀ i, i < h → Single (orbit landing i x) ∧
     Least (orbit landing i x) (orbit landing (i+1) x)

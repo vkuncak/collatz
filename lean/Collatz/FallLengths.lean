@@ -4,12 +4,16 @@ import Collatz.BinaryRoot
 /-!
 # Fix the extra time and vary the bit length
 
-Choose $s\ge1$ extra steps and $g\ge1$ bits of precision. We want
-a $k$-bit start $x$ which falls just once in $k+s$ steps and satisfies
+Choose $s\ge1$ extra steps and $g\ge1$ bits of precision. We want a $k$-bit
+start $x$ with just one even input in $k+s$ steps and
+
 $$
-   x+1>2^k-2^{k-g}.
+x+1>2^k-2^{k-g}.
 $$
-Call this a hit. We will count bit lengths for which no hit exists.
+
+Call this a hit (`WordGrowth.Near`), with $k-g$ truncated at zero as in Lean.
+We count the bit lengths $k$ with no hit. The point is to bound the maximum at
+fixed time (`WordGrowth.M`) for most lengths.
 
 First we need a way to make a divisibility test pass. Suppose $A$
 is odd and $A3^a+B$ already vanishes modulo $2^{n+3}$. Adding
@@ -20,6 +24,8 @@ of the exponent. Every higher bit can then be chosen freely.
 
 namespace Collatz.WordGrowth
 
+/-- Some $k$-bit start near the top of its band has just one even input through
+$k+s$ steps. Larger $g$ requires a closer start. -/
 def Near (g s k : Nat) : Prop :=
   ∃ x, bits k x ∧ 2^k < x+1+2^(k-g) ∧ falls (k+s) x = 1
 
@@ -202,6 +208,8 @@ theorem near_lower {g s k : Nat} (hg : g ≤ k) (hk : 0 < k) (near : Near g s k)
   exact Nat.le_trans (Nat.mul_le_mul_left _ scale)
     (Nat.le_trans h (Nat.mul_le_mul_left _ ((maximum hk _).2 _ sz)))
 
+/-- The maximum at every time from $k+1$ through $k+s$ lies between the displayed
+bounds. The lower estimate loses a fraction $2^{-g}$ from the leading term. -/
 def Close (g s k : Nat) : Prop :=
   ∀ v, 0 < v → v ≤ s →
     (2^g-1)*3^(k+v-1) ≤ 2^(g+v)*M k (k+v) ∧

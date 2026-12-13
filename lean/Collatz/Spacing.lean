@@ -3,32 +3,36 @@ import Collatz.SharedPrefix
 /-!
 # Local rules that guarantee records
 
-Here is a way of making a large family of words without losing
-control of the peaks. Allow the two blocks $1$ and $01^q$.
-Each fall is followed by at least $q$ rises, even the last fall.
-For $q=2$ we already have $3^2>2^3$. We shall prove that every
-peak and the endpoint beat **every earlier value**.
+How do we guarantee record heights without checking every intermediate value?
+Build the word from $1$ and $01^q$ (`Spacing.Blocks`). Each fall is followed
+by at least $q$ rises, even the last fall. For $q=2$ we already have
+$3^2>2^3$. We shall prove that every peak and the endpoint beat **every
+earlier value** (`Spacing.Records`).
 
-It helps to prove a little more. Count from any step $i$ up to
-an even input $j$ or the endpoint. Every fall in this interval
-brings its own $q$ rises with it. Thus the number of steps is at
-least $q+1$ times the number of falls, even when $i$ is in the
-middle of a block. This numerical condition composes at a cut.
+It helps to prove a little more. Count from any step $i$ up to an even input
+$j$ or the endpoint. Every fall in this interval brings its own $q$ rises with
+it. Thus the number of steps is at least $q+1$ times the number of falls, even
+when $i$ is in the middle of a block (`Spacing.Paid`). This numerical
+condition composes at a cut.
 -/
 
 namespace Collatz.Spacing
 
 open Coordinated WordGrowth
 
+/-- Each fall in this word is followed by at least $q$ rises before the end or the next fall. -/
 inductive Blocks (q : Nat) : List Bool → Prop
   | nil : Blocks q []
   | up {w} : Blocks q w → Blocks q (true :: w)
   | down {w} : Blocks q w → Blocks q (false :: (List.replicate q true ++ w))
 
+/-- In every interval ending at a fall or at the cutoff, the number of steps pays
+at least $q+1$ per earlier fall in the interval. -/
 def Paid (q t x : Nat) : Prop :=
   ∀ i j : Nat, i ≤ j → j ≤ t → (j = t ∨ walk j x % 2 = 0) →
     i+(q+1)*falls j x ≤ j+(q+1)*falls i x
 
+/-- Each input about to fall and the last state are strictly higher than every earlier state. -/
 def Records (t x : Nat) : Prop :=
   ∀ i j : Nat, i < j → j ≤ t → (j = t ∨ walk j x % 2 = 0) →
     walk i x < walk j x
@@ -217,8 +221,8 @@ At a successful length, the gain over $x^\kappa$ is greater
 than $(81/32)^n$. Since $\log_2(81/32)>20/15$, eventually
 this beats $(\log_2 x)^{1/15}$. The companion project verifies
 the binomial inequality, the density calculation, the individual
-growth and the bound for $M$. Look for `abundant_records` in the
-results index. There is no outside number theoretic assumption.
+growth and the bound for $M$. Its theorem (`CollatzAnalysis.abundant_records`) has
+no outside number theoretic assumption.
 
 This construction uses a number of falls logarithmic in $k$.
 A fixed power improvement by this route would need that number

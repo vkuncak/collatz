@@ -12,30 +12,6 @@
 .book-navigation{display:flex;min-width:0;flex-wrap:wrap;align-items:center;gap:.4rem .9rem}
 .book-navigation .lemma-index-link{white-space:nowrap}
 @media(max-width:540px){.toolbar-inner{flex-wrap:wrap}.book-navigation{flex-basis:100%}}
-.lemma-preview{
-  position:fixed;
-  z-index:50;
-  width:min(34rem,calc(100vw - 24px));
-  max-height:min(62vh,30rem);
-  overflow:auto;
-  overscroll-behavior:contain;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:var(--panel);
-  color:var(--ink);
-  box-shadow:0 8px 30px rgba(24,38,35,.18);
-  font:400 .95rem/1.55 var(--serif);
-}
-.lemma-preview[hidden]{display:none}
-.lemma-preview section{padding:.75rem 1rem}
-.lemma-preview section + section{border-top:1px solid var(--line);background:var(--code)}
-.lemma-preview section:has(>pre){background:var(--code)}
-.lemma-preview-label{display:block;margin:0 0 .25rem;color:var(--accent);font:650 .75rem/1.4 var(--sans)}
-.lemma-preview-english{overflow-wrap:anywhere}
-.lemma-preview-english p{margin:.25rem 0 0}
-.lemma-preview pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:.77rem/1.6 var(--mono)}
-@media print{.lemma-preview{display:none!important}}
-
 :root{--toolbar-height:58px;--chapter-navigation-height:140px}
 html{scroll-padding-top:calc(var(--toolbar-height) + var(--chapter-navigation-height) + .7rem)}
 .book-layout{padding-top:1.1rem}
@@ -122,3 +98,14 @@ html{scroll-padding-top:calc(var(--toolbar-height) + var(--chapter-navigation-he
 .lean-body .metadata-body p{margin:.25rem 0 .55rem}
 @media(max-width:640px){.formal-group summary{padding:.58rem .52rem}.formal-group{gap:.32rem}.decl-kind{font-size:.69rem}.formal-group .decl-name{font-size:.8rem}}
 @media(max-width:640px){.formal-group .code-pane :is(pre,code){white-space:pre-wrap;overflow-wrap:anywhere}}
+
+/* Chapter questions and explanations stay visible above the first lesson. */
+.chapter-overview{margin:1.65rem 0 2.4rem;padding:.2rem 0 .15rem 1.25rem;border-left:3px solid #54816c}
+.chapter-overview h2{margin:0 0 .68rem;font:650 .89rem/1.4 var(--sans);color:var(--accent)}
+.chapter-overview p{margin:.7em 0}
+.chapter-overview p:last-child{margin-bottom:0}
+.narrative code,.narrative code a{overflow-wrap:anywhere;white-space:normal}
+.narrative pre code,.narrative pre code a{white-space:pre}
+@media(max-width:560px){.chapter-overview{padding-left:.88rem;margin:1.2rem 0 1.8rem}}
+
+.chapter-overview .overview-links{font:600 .87rem/1.5 var(--sans)}

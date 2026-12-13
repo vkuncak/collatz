@@ -1,7 +1,7 @@
 {
   "chapter": 11,
-  "title": "Counting marks on a cycle",
-  "subtitle": "Translate between shortcut steps and visits to the section. Count incoming paths and compare their arithmetic costs.",
+  "title": "Cycles, high climbs and competing starts",
+  "subtitle": "Count marks on a hypothetical cycle, study how high successive landings can go and compare the starts reaching the same endpoint.",
   "modules": [
     {
       "path": "Collatz/CycleMarks.lean",
@@ -142,6 +142,30 @@
     {
       "path": "Collatz/TwoRivals.lean",
       "title": "Exactly two rivals at two extra steps"
+    },
+    {
+      "path": "Collatz/Dominance.lean",
+      "title": "When a greedy inverse is globally optimal"
+    },
+    {
+      "path": "Collatz/OddFront.lean",
+      "title": "All shorter odd depths, with no time limit"
+    },
+    {
+      "path": "Collatz/RiseDeficit.lean",
+      "title": "What does losing a rise cost?"
+    },
+    {
+      "path": "Collatz/RivalStates.lean",
+      "title": "A finite comparison along arbitrarily long words"
+    },
+    {
+      "path": "Collatz/TwoDeficits.lean",
+      "title": "All rivals losing one or two rises"
+    },
+    {
+      "path": "Collatz/FiveSources.lean",
+      "title": "Which of the first five sources can be a landing?"
     }
   ],
   "expected_exercises": [

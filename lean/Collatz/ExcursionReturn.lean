@@ -5,11 +5,15 @@ import Collatz.Prefix
 /-!
 # Executable return map for the ordered parity test
 
-The executable jump takes a step and then scans to the next mark or
-value at most 32. Its fuel comes from `deadline`. Existence of some
-natural number label decreasing on these jumps is equivalent to the
-conjecture. If convergence were known, the remaining time would work.
-The challenge is to compute useful labels independently of convergence.
+The executable jump (`Excursion.jump`) takes one shortcut step and then scans
+for the next mark or value at most 32. The finite budget comes from
+`Excursion.deadline`. On reaching a new mark we ask the label to decrease.
+Reaching the base ends the test.
+
+Existence of **some** natural-number label decreasing on all these marked
+jumps is equivalent to the conjecture (`Excursion.nat_iff`). One direction can
+use the actual remaining time if convergence is known. For a proof in the
+other direction we still need a label with a justified decrease.
 -/
 
 namespace Collatz.Excursion

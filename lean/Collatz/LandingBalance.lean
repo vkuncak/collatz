@@ -7,19 +7,26 @@ import Collatz.Index
 
 ## Where the capacities come from
 
-Give each integer $y$ the weight
-$w(y)=\max(0,\nu_3(4y+1)-2)$. It is positive exactly on the section
-$S$. Since $4(27k+20)+1=27(4k+3)$, the weight there is
-$1+\nu_3(4k+3)$. For a segment between section points with $t$ arrows
-and $h$ odd inputs, `section_balance` gives the exact identity
+For a positive integer $u$, write $\nu_3(u)$ for the number of factors of
+three in $u$ (`threes`). Give each arrival at $y$ weight
+$w(y)=\max(0,\nu_3(4y+1)-2)$ (`LandingBalance.weight`). This is positive
+exactly on $S$. Indeed $4(27k+20)+1=27(4k+3)$, so a section point has weight
+$1+\nu_3(4k+3)$.
+
+Each step also contributes a nonnegative loss at its **input**
+(`LandingBalance.loss`). A third quantity, the reserve
+(`LandingBalance.reserve`), carries forward the factors still present. The
+one-step equation (`LandingBalance.balance_step`) adds twice the odd-input
+indicator, the incoming reserve and the loss. This equals one plus the arrival
+weight and the outgoing reserve.
+
+For a segment between section points with $t$ arrows and $h$ odd inputs, the
+two endpoint reserves are both 1. Summing cancels all reserves
+(`LandingBalance.section_balance`) and gives
 
 $$
-2h + \text{total loss} = t + \text{total arrival weight}.
+2h+\text{total loss}=t+\text{total arrival weight}.
 $$
-
-The losses are nonnegative local quantities. The proof also keeps a
-reserve at each endpoint, which is 1 on the section and cancels in
-the sum.
 
 ## Exercise 11.1
 
@@ -34,18 +41,20 @@ visit to the section. Five inputs are odd, giving $10+\text{loss}=6+4$.
 The total loss is zero.
 
 </details>
-
-The weight is charged on arrival, the loss on departure. The reserve
-accounts for the contribution still present after the final step.
-On a return between section points the reserves cancel.
 -/
 
 namespace Collatz.LandingBalance
 
+/-- Count factors of 3 in $4x+1$ beyond the first two. This is positive precisely
+at a section value. -/
 def weight (x : Nat) := threes (4*x+1) - 2
 
+/-- The part of the ternary valuation carried across the boundary of a segment. It
+equals one on the section. -/
 def reserve (x : Nat) := threes (x+1) + (threes (2*x+1) - 1)
 
+/-- An adjustment to the odd-minus-even count, zero on odd inputs. Positive losses
+reduce the balance supported by the arrivals. -/
 def loss (x : Nat) :=
   if x%2 = 0 then
     if x%3 = 1 then threes (T x+1) + (2 - threes (2*x+1))

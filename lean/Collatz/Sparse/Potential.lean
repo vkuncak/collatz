@@ -3,15 +3,16 @@ import Collatz.Sparse.Basic
 /-!
 # A score bound backwards from a record visit
 
-Read a walk backwards from a record. At an earlier visit to the six
-classes the intervening score must be nonnegative. Between visits we
-need slack. The potential is a table indexed by the remainder modulo
-729. It vanishes on the six targets and bounds the possible shortfall
-by at most 502 throughout the backwards walk.
+Start in the six classes (`InSix`) and read the path backwards from a record
+at time $t$. At an earlier time $i$ the **debt** is the earlier score minus
+the record score. A positive debt means the intervening segment lost points.
+At earlier visits to the six classes the debt is at most zero. What about in
+between?
 
-Between visits to the six classes a finite residue table bounds the
-score gained so far. The two residues 728 and 364 instead have a forced
-exit to 182 and a lower bound on the remaining score.
+The residue table (`Sparse.potential`) bounds the debt at $i$ using only
+$T^i(x)\bmod729$ (`Sparse.record_bound`). It vanishes on the six target
+classes and is everywhere at most 502. We can reject a proposed past as soon
+as its debt exceeds the table entry.
 -/
 namespace Collatz.Sparse
 

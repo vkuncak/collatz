@@ -1,6 +1,32 @@
 import Std
 
 /-!
+# Chapter overview
+
+**Open question** Does every positive integer eventually reach 1?
+This is the Collatz conjecture (`CollatzConjecture`).
+
+**What we prove.** Two ways of counting steps lead to equivalent
+statements of the conjecture. Starting with 7, the usual rule gives $7\to22\to11$. Since the step from 22 is
+forced, we can count those two arrows as a single step from 7
+to 11. This shortcut (`T`) is the map we use throughout the book.
+
+This choice of clock matters. The question of reaching 1
+(`Reaches`) has the same answer under either convention, but
+the value after exactly $t$ steps (`walk`) can change. Later
+we will count whole trips between selected numbers as single
+steps. Each time we do that we must explain what the new clock
+preserves.
+
+For a different question, give every start with $k$ binary
+digits the same time $t$. The largest endpoint is $M(k,t)$
+(`WordGrowth.M`). It lets us study large climbs without assuming
+that the trajectories ever come back down. In Chapter 3 we
+compute this maximum for $t\le k$ and investigate what happens
+when the clock runs longer.
+-/
+
+/-!
 # Positive Collatz orbits
 
 Write down a positive integer. If it is even, divide it by two. If it is
@@ -24,7 +50,7 @@ x/2 & x\text{ even},\\
 \end{cases}
 $$
 
-Open the Lean layer below. `Nat` includes 0, `%` computes a remainder,
+In Lean, `Nat` includes 0, `%` computes a remainder,
 and division of natural numbers rounds down. Both divisions here are
 exact. `def` introduces a definition. `theorem` gives a statement and,
 after `:= by`, instructions that build a proof checked by Lean.
@@ -60,14 +86,20 @@ def orbit (f : Nat → Nat) : Nat → Nat → Nat
   | 0, x => x
   | t+1, x => orbit f t (f x)
 
+/-- The value after exactly $t$ shortcut steps from $x$. For example, `walk 2 7` is 17. -/
 abbrev walk := orbit T
 
+/-- Some finite number of applications of $f$ takes $x$ to $y$. Zero steps are allowed. -/
 def Reaches (f : Nat → Nat) (x y : Nat) : Prop := ∃ t, orbit f t x = y
 
+/-- Every positive start eventually visits 1 under the chosen map. The time may
+depend on the start. -/
 def Conjecture (f : Nat → Nat) : Prop := ∀ x, 0 < x → Reaches f x 1
 
+/-- Every positive start reaches 1 under the ordinary rule, where $3x+1$ is one step and halving its result takes another. -/
 def CollatzConjecture : Prop := Conjecture ordinary
 
+/-- Every positive start reaches 1 with the forced division included in each odd step. -/
 def ShortcutConjecture : Prop := Conjecture T
 
 /-!
@@ -86,9 +118,12 @@ membership. The next chapter explains why it is useful.
 def Periodic (f : Nat → Nat) (x : Nat) : Prop :=
   ∃ p, 0 < p ∧ orbit f p x = x
 
+/-- A positive point returning to itself under the shortcut, outside the loop through 1 and 2. -/
 def NontrivialCycle (x : Nat) : Prop :=
   0 < x ∧ Periodic T x ∧ x ≠ 1 ∧ x ≠ 2
 
+/-- A positive point returning to itself under the ordinary rule, outside the loop
+through 1, 4 and 2. -/
 def NontrivialOrdinaryCycle (x : Nat) : Prop :=
   0 < x ∧ Periodic ordinary x ∧ x ≠ 1 ∧ x ≠ 2 ∧ x ≠ 4
 

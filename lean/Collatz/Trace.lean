@@ -3,9 +3,9 @@ import Collatz.Basic
 /-!
 # Reading a finite trajectory
 
-On paper we draw an arrow for each step. A list stores the same experiment.
-The leftmost entry is the initial value and each new arrow contributes **one
-more** entry. For instance, seven steps give
+Follow one arrow for each shortcut step. The trajectory (`Lesson.trajectory`)
+lists the values in order, including the starting point. Seven steps therefore
+give eight entries.
 
 $$
 7 \to 11 \to 17 \to 26 \to 13 \to 20 \to 10 \to 5 .
@@ -21,6 +21,7 @@ starting value and the number of arrows, in that order.
 
 namespace Collatz.Lesson
 
+/-- The list from $x$ through the value after $t$ shortcut steps, including both ends. -/
 def trajectory (x : Nat) : Nat → List Nat
   | 0 => [x]
   | t+1 => x :: trajectory (T x) t

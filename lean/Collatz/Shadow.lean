@@ -3,18 +3,21 @@ import Std
 /-!
 # A bound on inverse paths with nonzero signed disagreement
 
-Keeping only the absolute distance between paths can lose information.
-A signed discrepancy can be positive or negative. In the inverse
-calculation two updates occur, $3z=2w$ or $z=2w-1$, where $w$ is
-the current discrepancy and $z$ the previous one. The integer equation
-encodes the divisibility condition as well as the size change.
+A signed difference carries information that its absolute value loses.
+Consider a sequence of backwards updates from a nonzero integer $v$. Each
+update from $w$ to $z$ satisfies either $3z=2w$ or $z=2w-1$. The first
+equation also imposes divisibility. The relation (`Record.Shadow`) records the
+starting and ending differences and the two counts.
 
-The counts i and j record odd and even inverse steps respectively.
-No sign assumption is made on the initial discrepancy.
+If $0<|v|\le2^s$, and we use the first update $i>0$ times and the second $j$
+times, then $i<2(s+j)$ (`Record.Shadow.sharp`). The sign of $v$ is
+unrestricted.
 -/
 
 namespace Collatz.Record
 
+/-- An inverse path of signed discrepancies, with the odd and even inverse steps
+counted separately. -/
 inductive Shadow : Nat → Nat → Int → Int → Prop where
   | refl (v : Int) : Shadow 0 0 v v
   | odd {i j v w z} (h : Shadow i j v w) (e : 3*z = 2*w) : Shadow (i+1) j v z

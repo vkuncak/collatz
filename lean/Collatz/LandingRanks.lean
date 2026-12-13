@@ -5,15 +5,16 @@ import Collatz.Landing
 /-!
 # The two ranks on shortcut steps and on visits to residue 20
 
-A mark tests the upcoming parities. A landing tests a remainder of
-the value itself. The two clocks agree in a useful special sense.
-A nondecreasing jump of more than three steps between consecutive marks,
-with all intermediate values above 32, includes a visit to $S$ after
-its start and at or before its end.
+A mark tests the upcoming parities (`Excursion.Exceptional`). A landing tests
+a remainder of the value itself (`InS`). A nondecreasing jump of more than
+three steps between consecutive marks, staying above 32, must include a visit
+to $S$ after its start and at or before its end (`Excursion.long_jump_lands`).
 
-The marked return and the mod-27 landing use distinct sections.
-A nondecreasing long marked return necessarily crosses the landing
-section. Bounded arrival times are always measured in shortcut steps.
+There is a converse connection for rank failures. Use a nondecreasing deadline
+at least as long as the binary logarithm. Suppose all inputs before a landing
+exceed 32. If the label from Chapter 10 fails to decrease across this landing,
+some mark before the endpoint also fails its comparison with the next
+marked-or-base jump (`FloorRank.landing_miss`).
 -/
 
 namespace Collatz.FloorRank

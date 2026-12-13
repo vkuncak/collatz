@@ -1,11 +1,11 @@
 import Std
 
 /-!
-Every odd input $x\ge N>0$ contributes a relative correction
-$1+1/(3x)\le1+1/(3N)$ compared with pure multiplication by $3/2$.
-Over at most $Nk$ such inputs the product of corrections is at most
-$2^k$. The proof works with integer powers throughout. This estimate
-is useful precisely when we know a floor for the values on a path.
+Each odd input $x\ge N>0$ contributes a factor $1+1/(3x)\le1+1/(3N)$ beyond
+pure multiplication by $3/2$. With at most $Nk$ such inputs, the product of
+corrections is at most $2^k$ (`Optimum.inflation`). Clearing denominators
+expresses the estimate entirely in integer powers. We use it when comparing
+paths whose values stay above a known minimum.
 -/
 
 namespace Collatz.Optimum

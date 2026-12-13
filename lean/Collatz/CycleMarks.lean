@@ -1,26 +1,60 @@
 import Collatz.FloorRank
 
 /-!
+# Chapter overview
+
+Two questions meet here. How many times would a hypothetical
+cycle have to pass a difficult state? How many visits are
+needed for a positive trajectory to climb unusually high?
+Both require us to say **what** we count and **when**.
+
+**Sections 1–8.** Start with a cycle at its minimum
+(`FloorRank.MinCycle`). A mark can signal a failure to find a
+smaller value in the allotted time (`FloorRank.Hard`). We count
+occurrences, so going round the same cycle twice counts each
+mark twice. The cycle is an assumption in these arguments.
+
+**Sections 9–28.** Return to $S=27\mathbb N+20$ (`InS`).
+Now count visits after the start, including the endpoint
+(`VisitPieces.arrivals`). A single landing (`landing`) may take
+many shortcut steps. We ask how high it can go, and how the
+digits of the starting number and the arrangement of falls
+limit a succession of climbs.
+
+**From Section 29.** Construct many paths that climb high, then
+ask which other starts could reach the same endpoint. Two
+rises before each fall (`Spread.Spaced`) give a useful family
+for testing this question. Prescribing shortcut time, the
+number of rises, the balance (`Record.excess`), or the number
+of visits gives different answers. We finish by asking when
+a competing path can start in $S$ too.
+-/
+
+/-!
 # Mark counts and missed rank decreases on cycles
 
 ## What a failed rank decrease would mean on a cycle
 
-Assume a cycle above 32 and start at its minimum $x$. Let $p$ be a
-period and let $D$ be nondecreasing with $D(x)\ge p-1$. From every
-other value a smaller one is visible within that many steps. From
-$x$ it never is. Thus the hard **value** is unique even if the chosen
-period goes around more than once. This is a conditional argument
-about a hypothetical cycle.
+Assume a cycle above 32. Start at its smallest value $x$, and let $p>0$ be a
+period, possibly covering several laps (`FloorRank.MinCycle`). If the deadline
+$D$ is nondecreasing and $D(x)\ge p-1$, every value other than $x$ can see a
+smaller one by its deadline. Only $x$ is hard (`FloorRank.MinCycle.hard_iff`).
+If $D$ also dominates the binary logarithm, the rank misses a decrease on a
+marked jump exactly at a visit to $x$ (`FloorRank.MinCycle.miss_iff`).
 
-We start at a minimum above the base. The chosen period may cover
-several laps. Counts refer to visits, while uniqueness of a hard
-point refers to its value.
+Counts refer to visits, so the minimum may occur more than once. If $h$ is the
+number of odd inputs and $v$ the number of marks during the period, then
+$5p<8h$ and $5h\le3p+2v$. In particular $p+5\le16v$
+(`FloorRank.MinCycle.counts`). These are necessary conditions on a
+hypothetical cycle.
 -/
 
 namespace Collatz.FloorRank
 
 open Excursion TupleBound
 
+/-- A positive lap of length $p$ from $x>32$, with $x$ a minimum. The lap need not
+have least period. -/
 structure MinCycle (x p : Nat) : Prop where
   big : 32 < x
   pos : 0 < p

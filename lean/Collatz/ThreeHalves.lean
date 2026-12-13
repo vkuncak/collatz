@@ -4,16 +4,22 @@ import Collatz.Lift
 /-!
 # Necessary conditions after three initial halvings
 
-The remaining target has the form $8u$ with $u$ odd. In particular
-$u\equiv16\pmod{27}$. Open `Rows` for the two necessary cases. One
+Suppose the least member of $S$ that fails to reach 1 has the
+form $8u$ with $u$ odd. This means that the trajectory starts with
+exactly three halvings. Since $8u\equiv20\pmod{27}$, we have
+$u\equiv16\pmod{27}$. The two necessary cases (`ThreeHalves.Rows`)
+restrict the next odd run. One
 requires $u\equiv63\pmod{64}$ and a run of length at least six. The
 other requires $u\equiv169\pmod{512}$ and at least seven odd inputs
-after a preliminary pair of steps. Passing either test leaves an
-unresolved case.
+after a preliminary pair of steps.
 
-Write x = 8u. The only surviving trials start an odd run at u itself
-or at (3u+1)/4 after the prefix 10. In either trial a shorter adjacent
-run already converges via the smaller section member 3u−1. This fixes
+**Open question** Can both cases be excluded for a least
+nonconverging member of $S$?
+
+**What Lean proves.** The two cases are necessary
+(`ThreeHalves.least`). The odd run starts at $u$ itself or at
+$(3u+1)/4$ after the prefix `10`. In either case a shorter adjacent
+run already converges via the smaller section member $3u-1$. This fixes
 the residue of the shifted value at the end of the run. The exact
 landing and its lower bound then force the stated minimum lengths.
 -/

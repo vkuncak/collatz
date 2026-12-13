@@ -3,12 +3,14 @@ import Std
 /-!
 # A low point before a large increase
 
-This last lemma only needs a sequence with $a_{i+1}\le2a_i$. From
-$a_0\le B$ to a value above $2B\cdot2^L$, one must pass through
-$(B,2B]$. Choose a low point after the last crossing of $B$, using
-the last occurrence in a tie. All remaining values are higher, and
-more than $L$ steps remain. This extracts an interval where a lower
-bound can be used without assuming it globally.
+Here is a lemma about general sequences (`Valley.extract`). Suppose
+$a_{i+1}\le2a_i$, $a_0\le B$ and $a_t>2B\cdot2^L$. After the last time at or
+below $B$, take the minimum through time $t$, choosing its last occurrence
+$i$. Then $B<a_i\le2B$, and all later values through $t$ are strictly larger.
+
+Even repeated doubling would require more than $L$ steps from this minimum to
+reach $a_t$. This supplies a stretch with a known lower bound without imposing
+that bound on the whole walk.
 -/
 
 namespace Collatz.Valley

@@ -5,26 +5,28 @@ import Collatz.Lift
 /-!
 # Growing jumps close to a protected starting value
 
-Call an endpoint protected at level $n$ if every positive source
-reaching it within ten steps is at least $n$. Consider a nondecreasing
-jump between consecutive marks above the base with start at least
-$n$. If the endpoint $y$ is protected and $8y<9n+5$, the length must
-be exactly 11 and the start must pass the six-residue test modulo
-2048. These binary residues serve a different role from Chapter 5.
+An endpoint $y$ is protected at level $n$ (`JumpBand.Protected`) if every
+positive source reaching it within ten shortcut steps is at least $n$.
+Consider a nondecreasing jump from a mark $x\ge n$ to the next mark $y$ with
+all intermediate values above 32. Suppose $y$ is protected and $8y<9n+5$.
 
-A small table of competing arms is checked on residues. The lifting
-argument works on the full progressions and compares the competitor
-with the original source, which may precede the jump being tested.
+Only the eleven-step case survives (`JumpBand.low`), and $x\bmod2048$ must be
+one of $191,303,927,935,1095,2031$ (`JumpBand.Six`). This test concerns the
+start of a **marked jump**. The six classes in Chapter 5 concern the landing
+index on a different clock.
 -/
 
 namespace Collatz.JumpBand
 
 open Excursion
 
+/-- One of six residues modulo 2048 allowed at the start of a protected low jump. -/
 def Six (r : Nat) : Prop := r ∈ [191,303,927,935,1095,2031]
 
 instance (r : Nat) : Decidable (Six r) := by unfold Six; infer_instance
 
+/-- Three exceptional pairs of jump length and starting residue that are handled
+before the eleven-step case. -/
 def Short (t r : Nat) : Prop :=
   (t = 1 ∧ r = 1) ∨ (t = 3 ∧ r = 3) ∨ (t = 6 ∧ r = 7)
 

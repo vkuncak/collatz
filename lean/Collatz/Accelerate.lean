@@ -1,6 +1,29 @@
 import Collatz.Basic
 
 /-!
+# Chapter overview
+
+Suppose we want fewer starting values to check. Erasing a
+line in a diary of a trajectory leaves the trajectory itself
+unchanged. Replacing that line with a different value can
+change everything that comes next. Both operations occur here.
+
+First, skip visits while a specified test holds. The test is
+called a **guard**. A decreasing integer guarantees that the
+skipping procedure (`Acceleration.skip`) finishes. Second, if
+two starting points give the same landing, we may choose one
+to represent that outgoing edge (`Deletion`). We have to prove
+which convergence and cycle questions survive each change.
+
+Finally we study a rule that changes the next value on selected
+inputs (`Modification.step`). Its convergence theorem concerns
+the changed rule. For an actual Collatz trajectory we must
+still justify every original step (`T`). In the final sections,
+writing $X=x+1$ makes it easier to see exactly what remains
+unchanged when we abbreviate a string of steps.
+-/
+
+/-!
 # First returns past a decreasing guard
 
 There are three different ways to simplify a walk. We can skip some
@@ -8,15 +31,15 @@ values along the same walk, choose a different source for a known
 edge, or change a step of the rule itself. Each requires its own
 correctness argument.
 
-Start with skipping. A **guard** says which states may be skipped.
-A natural-number rank dropping at every guarded step ensures that we
-eventually reach an unguarded state. The rank may increase there. The
-function `skip` allows no steps, while the accelerated step advances
-at least once. Recovering the number of original steps lets us transfer
-a positive period in either direction.
+Start with skipping. A **guard** is a test for which states to skip. A
+natural-number rank must drop at every guarded step (`Acceleration`). It may
+rise elsewhere. The decreasing steps ensure that we eventually reach an
+unguarded state.
 
-A natural-valued rank only has to decrease on guarded inputs. The accelerated
-map follows the original orbit up to its first positive unguarded visit.
+From an unguarded state the skip operation (`Acceleration.skip`) takes zero
+steps. The accelerated map (`Acceleration.step`) first advances once, then
+skips. This distinction matters on a cycle. The number of unguarded inputs in
+a segment (`Acceleration.count`) gives the length on the accelerated clock.
 -/
 
 namespace Collatz

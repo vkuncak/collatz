@@ -3,10 +3,11 @@ import Collatz.Basic
 /-!
 # A finite convergence certificate up to 16384
 
-A path avoiding 1 cannot enter an interval whose convergence has already
-been certified. Here the smaller cutoff 16384 suffices. Removing these
-small values makes the relative contribution of the added 1 uniformly
-small on every remaining odd step.
+A path that never reaches 1 cannot enter the positive interval through 16384.
+From each $x$ in it the certificate (`Sparse.small_reaches_bound`) gives a
+visit to 1 within $105x$ shortcut steps. We use the smaller cutoff here
+because it already makes the extra $+1$ in an odd step sufficiently small
+relative to the current value.
 
 Even inputs drop immediately. Inputs above one congruent to 1 modulo 4
 drop in two steps. The kernel checks the remaining 4096 inputs.

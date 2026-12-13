@@ -6,20 +6,18 @@ import Collatz.Nine
 
 ## A walk of heights
 
-Draw an up-step for each odd input and a down-step for each even
-input. With $h$ odd inputs among $t$ steps the height, or balance,
-is $h-(t-h)=2h-t$. Stop on reaching 1 or first attaining height
-$+1$. This is a new kind of record. The earlier score with coefficients
-317 and 200 is no longer used to define the sampling times.
+Draw an up-step for each odd input and a down-step for each even one. With $h$
+odd inputs in $t$ steps the **balance** (`Record.excess`) is $h-(t-h)=2h-t$.
+Stop on reaching 1 or first attaining balance $+1$. This is a different record
+from the score with coefficients 317 and 200 in Chapter 5.
 
-For $n=7$ the raw walk is $62\to31\to47\to71$. The heights after
-each step are $-1,0,1$. Thus the record step sends 7 to 8.
+For $n=7$ the raw walk is $62\to31\to47\to71$. The balances are $-1,0,1$, so
+the delay (`Record.gap`) is three. The endpoint (`Record.landing`) is 71, and
+the step on indices (`Record.step`) takes 7 to 8.
 
-Starting at a positive point congruent to 8 modulo 9, follow the shortcut
-orbit until it reaches 1 or the number of odd inputs first exceeds the
-number of even inputs. The latter event returns to 8 modulo 9. Earlier
-visits to that class are allowed. The search carries a signed count and
-uses only logarithmically many steps.
+Why can we keep using these indices? From $8\bmod9$ a nonterminal record ends
+in the same class (`Record.spec`). Earlier visits are allowed. There is a
+finite deadline for the search (`Record.deadline`).
 -/
 
 namespace Collatz.Record
@@ -50,6 +48,8 @@ private def pairs (x : Nat) := 7 * (x.log2 + 1)
 /-- Search for the first record or 1, allowing time zero at 1. -/
 def gap (x : Nat) : Nat := seek (2*pairs x + 1) 0 x 0
 
+/-- The state when the odd count first exceeds the even count by one, or when the
+path stops at 1. -/
 def landing (x : Nat) := walk (gap x) x
 
 private theorem seek_spec (x fuel i : Nat) :

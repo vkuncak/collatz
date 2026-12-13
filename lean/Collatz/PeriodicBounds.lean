@@ -3,14 +3,15 @@ import Collatz.PeriodicUniform
 /-!
 # Explicit bounds for the periodic modifications
 
-For this fixed-horizon modification every orbit eventually enters a
-bounded region. In particular every periodic point is at most $6^k$.
-A finite deterministic orbit must repeat a value, but a bound on the
-region alone does not identify which loop is reached.
+For the fixed horizon $k>0$ the modified orbit from $x$ falls strictly below
+$\max(x,3^k)$ within the next $k$ steps (`Modification.periodic_block`).
+Iterating the argument and allowing for rises between drops gives a bound at
+**every** time $t\ge kx$. The value then stays at most $6^k$
+(`Modification.periodic_eventual`).
 
-A contracting prefix controls the real trajectory once the starting value
-is large compared with its affine correction. At smaller inputs the same
-estimate gives a return below a fixed threshold within k steps.
+Every periodic point is consequently at most $6^k$. This gives a finite region
+in which to look for cycles of the modified rule. Repetition in that region
+alone does not imply a visit to 1.
 -/
 
 namespace Collatz.Modification

@@ -7,12 +7,16 @@ This loss of leastness occurs at every depth and arbitrarily far
 out. Given $k$ and a lower bound, two starts $m<n$ above it can be
 chosen so that $n$ survives depth $k$, yet both paths meet at a
 positive output at depth $k+1$ and $m$ wins there. The construction
-varies the starts with $k$. It leaves open the fate of any one
-indefinitely surviving path.
+(`Record.positive_competition`) varies the starts with $k$.
 
-Both starting indices realize the maximal expansion for k records.
-Then a balanced block of k+2 even and k+2 odd steps takes the larger
-path to the smaller. The next odd step gives the same positive record.
+**Proof of the finite-depth result.** Both starting indices realize the
+maximal expansion for $k$ records. Then a balanced block of $k+2$ even and
+$k+2$ odd steps takes the larger path to the smaller. The next odd step gives
+the same positive record.
+
+**Open question** Is there a single positive index $n$ in every set $K_k$
+(`Record.K`)? The construction for each finite depth changes $n$ with $k$,
+leaving this order of quantifiers undecided.
 -/
 
 namespace Collatz.Record

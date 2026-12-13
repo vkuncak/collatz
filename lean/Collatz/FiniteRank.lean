@@ -5,23 +5,25 @@ import Collatz.ExcursionReturn
 /-!
 # A fixed tuple on just the selected trajectories
 
-Evaluate the label only along the jump path from the selected input.
-The tuple bound limits the number of successful comparisons before
-exit. To convert that to shortcut time, sum the costs of the jumps.
-This conversion is needed even for a label with just one coordinate.
+Choose one starting mark and evaluate a fixed tuple of natural numbers at
+successive jumps. Require descent while the entire initial sequence of visits
+remains marked (`Thin.Along`). The tuple bound gives a deadline in jumps. To
+convert to shortcut steps, sum their actual costs (`Thin.cost`) and add 100
+steps to finish from the verified base.
 
-The label is queried along the jump orbit of a chosen state. No
-comparison is required after the first visit to the verified base,
-nor between unrelated trajectories. See the note for the separate
-closure argument about primitive recursive functions.
+This allowance (`Thin.allowance`) is a bound on time to 1 whenever the chosen
+path satisfies the descent condition (`Thin.rank_bound`). There is no
+requirement to prove it for unrelated starts.
 -/
 
 namespace Collatz.Thin
 
 open Gap TupleBound Excursion
 
+/-- The value after $i$ applications of the marked jump from $x$. -/
 def atJump (x i : Nat) := iterate jump x i
 
+/-- Add the shortcut search allowances of the first $i$ marked jumps. -/
 def cost (x : Nat) : Nat → Nat
   | 0 => 0
   | i+1 => cost x i + (1 + budget (T (atJump x i)))
@@ -42,10 +44,13 @@ theorem arrive (x i : Nat) (pre : ∀ j, j < i → Exceptional (atJump x j)) :
     rw [show walk (t+s) x = walk s (walk t x) from orbit_add T _ _ _, e]
     exact eq
 
+/-- For as long as all successive values remain marked, each jump strictly lowers
+the tuple in lexicographic order. -/
 def Along {k : Nat} (label : Nat → Tuple k) (x : Nat) : Prop :=
   ∀ i, (∀ j, j ≤ i+1 → Exceptional (atJump x j)) →
     Lex (label (atJump x (i+1))) (label (atJump x i))
 
+/-- A time allowance for the ranked jumps plus 100 steps to finish once the base is reached. -/
 def allowance {k : Nat} (label : Nat → Tuple k) (x : Nat) : Nat :=
   cost x (TupleBound.deadline jump label x) + 100
 

@@ -3,11 +3,14 @@ import Collatz.ScaleCost
 /-!
 # An upper bound of twelve even steps from the scale estimate
 
-Specialize the lower bound on shifted values to 1000. Each additional
-even step introduces a factor $4000/3003$ on the restrictive side of
-the comparison. If the visitor $m$ also satisfies
-$3(x+1)\le128(m+1)$, thirteen even steps are already impossible.
-This is a numerical implication with explicit assumptions.
+Take $M=1000$ in the preceding estimate. Each even input contributes a factor
+$4000/3003$ to the left after dividing out the right-hand power. If
+$3(x+1)\le128(m+1)$, the resulting inequality forces $(4000/3003)^e<1024/27$.
+Already the thirteenth power exceeds this threshold, so $e\le12$
+(`LandingBalance.even_cap`).
+
+This numerical implication needs both inequalities. We still have to construct
+a visitor and justify the lower bound on its size.
 -/
 
 namespace Collatz.LandingBalance

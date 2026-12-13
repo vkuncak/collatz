@@ -3,15 +3,16 @@ import Collatz.FourHalves
 /-!
 # Small inverse table for the three-halving reduction
 
-For three initial halvings the inverse calculation needs more cases.
-Read a parity word from left to right, with 1 for an odd input and 0 for
-an even one. To check a proposed inverse, read it backwards and apply
-$v\mapsto 2v$ for 0 or $v\mapsto(2v-1)/3$ for 1. In the latter case
-the remainder condition must hold at that particular step.
+After three initial halvings we may need to work backwards. Write 1 for an odd
+input and 0 for an even input. To undo the word, read it from right to left.
+Undo 0 by $v\mapsto2v$. Undo 1 by $v\mapsto(2v-1)/3$ only when
+$v\equiv2\bmod3$ at that particular step.
 
-The prefix 10000 from u = 16 mod 27 ends at n = (3u+1)/32,
-which is 80 mod 81. Nine progressions modulo 729 suffice to give
-a smaller section source for every such n.
+For example, take $u\equiv16\bmod27$ with $32\mid3u+1$. The word $10000$ leads
+from $u$ to $n=(3u+1)/32\equiv80\bmod81$. The nine possible residues of $n$
+modulo 729 each yield a smaller positive section source than $8u$. If all such
+smaller sources converge, then $n$ converges (`ThreeHalves.small`). This
+finite table handles one branch of the next argument.
 -/
 
 namespace Collatz.ThreeHalves

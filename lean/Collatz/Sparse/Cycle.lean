@@ -5,8 +5,10 @@ import Collatz.Sparse.Search
 
 ## Switching the order of the quantifiers
 
-On a cycle a single point passes **every** depth. This is stronger than
-finding a potentially different point for each depth.
+Suppose a positive index returns to itself after $p>0$ applications of $F$.
+Some index on that lap passes the backwards test (`Sparse.Ad`) at **every**
+depth $d\ge3$ (`Sparse.A_cycle`). The point is that the same index works at
+all depths.
 
 <details class="proof" markdown="1">
 <summary>Proof</summary>

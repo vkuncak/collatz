@@ -1,5 +1,37 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Inverse comparison with spaced falls
+
+At the user's request the lead froze #63 for review at
+`46c97697c7f55a88ff3e62a5c6c90a250dd5a4ea`. The new branch
+`research/spaced-inverses-2026-12-13` starts at that exact head.
+No other heads were imported. See [the theorem](research_directions/spaced-inverses-2026-12-13/README.md)
+and [Lean](lean/Collatz/Dominance.lean). Its proof uses the
+normalized correction and induction over suffixes. Compare
+arbitrary durations at fixed odd count, then return to the
+equal-balance and landing clocks. Continue the fixed-power
+investigation on the new branch.
+
+[PR #64](https://github.com/vkuncak/collatz/pull/64) starts with
+the verified remote checkpoint `875193f900f54d34e1790adc206ba7cdefefa988`.
+The user merged #63. The lead verified that its published head
+is an ancestor of main at `94b698932e99c2f8ea4e11177e2ea7a927c1d39e`
+and that their trees agree. PR #64 now targets main and is ready
+for review. At `139425b7f738033e36674bd51efecf12caf55ff1` the
+[other clocks](research_directions/spaced-inverses-2026-12-13/DEPTH.md) now include
+the exact optimum at every odd count up to the reference count.
+The [state comparison](research_directions/spaced-inverses-2026-12-13/STATES.md)
+at `633f5c034a8d1cedccffbe78273e32e2255f9754` gives the next two
+deficits. The [section comparison](research_directions/spaced-inverses-2026-12-13/SECTION.md)
+finds all rivals within four extra steps or a factor 16/9 in size.
+Remote head `523944c0b1fd7839bf174026135c7866dc8768f5` contains that
+proof. The reader pass now introduces the question behind each chapter
+and links the key definitions in the opening prose. The next task is
+an explicit comparison with the 544 report statements and the notes.
+For equal arrival counts too, determine the sharp delay after the
+book audit. Preserve the distinction between shortcut time, rise count,
+balance and visits throughout.
+
 ## 13 December 2026 · Word growth and the fixed-time maximum
 
 [PR #63](https://github.com/vkuncak/collatz/pull/63) began on

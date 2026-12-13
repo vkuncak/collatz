@@ -3,15 +3,15 @@ import Collatz.Compression
 /-!
 # Distinct parity factors on both sides of a low state
 
-If two inputs share the same first $L$ parities then their difference
-is divisible by $2^L$. Thus a length-$L$ parity word can occur at most
-once among distinct inputs in an interval of $2^L$ consecutive integers.
-Moreover, throughout their common choices the two inputs keep their
-order. These facts control repeated blocks near a low point.
+Two inputs with the same first $L$ parities (`TwoSided.Agree`) differ by a
+multiple of $2^L$. In any interval of width strictly below $2^L$, matching
+words therefore force equality.
 
-A factor of length L determines a state uniquely inside any interval
-of 2^L consecutive integers. Bound the values on the left of a minimum
-by going backwards and those on the right by going forwards.
+Suppose a walk has minimum $m$ at time $a$ in a segment of $a+b$ steps.
+Backwards, each step can at most double the value. Forwards, the shifted value
+grows by at most $3/2$. If $2^a m<m+2^L$ and $(3/2)^b(m+1)<m+1+2^L$, all
+values in the segment lie in $[m,m+2^L)$. The same test then works across both
+sides of the minimum (`TwoSided.two_sided`).
 -/
 
 namespace Collatz.TwoSided

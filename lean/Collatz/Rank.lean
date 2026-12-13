@@ -1,6 +1,30 @@
 import Collatz.Basic
 
 /-!
+# Chapter overview
+
+Imagine marking every positive integer with remainder 20 on
+division by 27. Call this set the **section** $S$ (`InS`).
+Starting at 7, five shortcut steps bring us to the mark 20.
+Why focus on these particular numbers? Every positive trajectory
+must reach 1 or a mark. It therefore suffices to prove convergence
+from the marks, and a cycle avoiding 1 must visit one of them.
+
+From a mark, take at least one step, then stop on reaching 1 or
+the next mark. The destination is the **landing** (`landing`).
+The number of shortcut steps taken is the **gap** (`gap`).
+A decreasing integer (`rank`) proves this search always finishes.
+It can increase when we set off again. The search for one landing
+therefore tells us nothing yet about how many landings we need.
+
+For example, 47 lands at 182 after six steps. Writing $27k+20$
+(`point`) turns this into $F(1)=6$ (`indexStep`). The index 0
+stands for both the last mark 20 and the terminal value 1.
+Use the version with an explicit exit (`indexStep?`) to distinguish
+them. This convention matters when counting visits in Chapter 11.
+-/
+
+/-!
 # A computable rank for reaching 1 or 20 modulo 27
 
 Take $S$ to be the numbers congruent to 20 modulo 27. Our first goal is
@@ -118,6 +142,24 @@ theorem rank_le {x : Nat} (hx : 0 < x) : rank x ≤ weight (x%27) * x := by
     have := twos_le (x+1)
     omega
   exact Nat.le_refl _
+
+/-!
+## A single bound for all starts
+
+The table of weights (`Collatz.weight`) has largest entry 128.
+Even the special rule at residue 26 fits under its entry by
+(`Collatz.rank_le`). Consequently $128x$ steps always suffice
+to find 1 or a mark from a positive $x$, once we prove the
+rank decreases at every other input. This is the numerical
+bound in report 64.1. It pays for one search only.
+-/
+
+/-- The uniform linear bound in the first-visit theorem. -/
+theorem rank_linear {x : Nat} (hx : 0 < x) : rank x ≤ 128*x := by
+  have cap (r : Nat) : weight r ≤ 128 := by
+    unfold weight
+    split <;> decide
+  exact Nat.le_trans (rank_le hx) (Nat.mul_le_mul_right x (cap (x%27)))
 
 /-- Parity and the residue of the image are both determined modulo 54. -/
 theorem step_mod (x : Nat) : T x % 27 = T (x%54) % 27 := by

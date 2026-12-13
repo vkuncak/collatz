@@ -5,20 +5,22 @@ import Collatz.Basic
 
 ## How local pattern counts can lose order
 
-Two concrete integers, 2101375 and 2130047, have the same profile of
-short binary substrings, including boundary information. The second
-is reached from the first after 19 shortcut steps. Every input along
-that path is at least 1420031. Any label computed from this profile
-would start and finish equal. It cannot decrease strictly on every
-one of those steps, even with ordinals as labels.
+The two integers $2101375$ and $2130047$ have the same binary length and the
+same first and last six bits. They also have identical counts of **every
+overlapping substring through length seven**, both in the binary strings and
+with boundary markers added. If we omit the initial bit between the markers,
+the counts still agree through length six. These data form the profile
+(`WindowRank.profile`).
 
-The witness concerns the specified profile and cutoff. A label that
-uses more order information or compares only selected visits poses
-a different question.
+The second integer is reached from the first in 19 shortcut steps. Every input
+along that path is at least $1420031$ (`WindowRank.segment`). A label computed
+only from the profile would start and finish equal (`WindowRank.profile_eq`).
+No well-founded order, even on ordinals, can let it decrease strictly at every
+step above a cutoff at most $1420031$ (`WindowRank.no_rank`).
 
-The witness is a 19-step shortcut path. Its endpoints have the same
-overlapping substring counts through length six, both before and after
-adding boundary markers. The path dips to 1420031 at step 18.
+This witness fixes both the information available to the label and the steps
+at which it must decrease. A test that keeps more order information or
+compares only selected visits poses a different question.
 -/
 
 namespace Collatz.WindowRank
@@ -103,6 +105,8 @@ structure Profile where
   withMarkers : List Nat → Nat
   rewrite : List Nat → Nat
 
+/-- A summary of a binary string by its length, boundary digits and short
+substring counts under three conventions. -/
 def profile (x : Nat) : Profile :=
   let w := digits x
   ⟨w.length,w.take 6,w.drop (w.length-6),

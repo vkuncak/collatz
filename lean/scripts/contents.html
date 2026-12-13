@@ -4,20 +4,35 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>Collatz in Lean</title>
 <style>
+<!-- open-css -->
 *{box-sizing:border-box}body{margin:0 auto;background:#fcfbf8;color:#26332c;font:18px/1.55 Georgia,serif;max-width:990px;padding:0 5% 4rem}
-a{color:#235d49;text-underline-offset:.22em}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:1.45rem 0;font:600 .87rem system-ui}
-nav{flex-wrap:wrap;border-bottom:1px solid #b4c6bc}nav span,h2,.chapter>span:first-child{color:#885033;font:600 .8rem system-ui;letter-spacing:.13em;text-transform:uppercase}
+a{color:#235d49;text-underline-offset:.22em}nav{display:flex;align-items:center;justify-content:space-between;gap:.35rem 1rem;padding:1rem 0;font:600 .88rem/1.4 system-ui,sans-serif}
+nav a{padding:.45rem 0}body>nav{border-bottom:1px solid #b4c6bc}
+h2,.chapter>span:first-child{color:#885033;font:600 .8rem system-ui;letter-spacing:.13em;text-transform:uppercase}
 header{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:2em;padding:3em 0 2em}h1{font-size:clamp(2.7rem,5.6vw,4.35rem);font-weight:400;letter-spacing:-.045em;line-height:1;margin:0}
 p{margin:.85em 0 0}figure{margin:0;text-align:center;font:italic 1rem Georgia,serif;color:#446355}svg{width:100%}svg text{font:16px system-ui;fill:#26332c}
 .start{display:inline-block;margin-top:1.35rem;background:#24573f;color:white;padding:.73em 1.25em;border-radius:.22rem;text-decoration:none;font:600 .95rem system-ui}
-aside{font-size:1rem;background:#eaf1eb;padding:1em 1.4em;border-left:3px solid #59816e}h2{margin:3em 0 .75em}main{border-bottom:1px solid #ccd7cf}
+h2{margin:3em 0 .75em}main{border-bottom:1px solid #ccd7cf}
 .chapter{display:grid;grid-template-columns:2.7rem 1fr auto;gap:.65rem;border-top:1px solid #ccd7cf;padding:1.15em .35em;text-decoration:none;align-items:baseline}
 .chapter:hover,.chapter:focus-visible{background:#eff4ee}.chapter strong{font-size:1.45rem;font-weight:400;line-height:1.24}.chapter p{font-size:1.05rem;color:#3e4943;margin:.25em 0 0}
-@media(max-width:720px){header{display:block;padding:2rem 0}figure{max-width:340px;margin:1.2em auto 0}.chapter{grid-template-columns:1.65em 1fr auto;padding-inline:0}nav span{font-size:.69rem}nav a{white-space:nowrap}}
+@media(max-width:720px){header{display:block;padding:2rem 0}figure{max-width:340px;margin:1.2em auto 0}.chapter{grid-template-columns:1.65em 1fr auto;padding-inline:0}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.84rem;padding:.75rem 0;gap:0 .5rem}
+nav a:nth-child(even){text-align:right}}
+@media(max-width:330px){nav{font-size:.8rem}}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.route{border-top:3px solid #54816c;padding:1em 1.1em;background:#eaf1eb;font-size:1rem}
+.route+.route{background:#f4eee5;border-color:#ae7752}
+.route h2{margin:0 0 .6rem;color:#24573f}
+.route+.route h2{color:#814526}
+.route ol{padding:0 0 0 1.18em;margin:0}
+.route li{padding:.23rem 0 .23rem .1rem}
+.route li::marker{font:500 .82rem system-ui,sans-serif}
+.reading-note{font-size:.96rem;color:#48584d;margin:1.2rem 0 0}
+@media(max-width:550px){header{padding:.1rem 0 1.6rem}header h1{margin-top:1.5rem}.route{padding:.85em}}
 </style></head><body>
-<nav><span>Number theory &nbsp; / &nbsp; Lean 4</span><a href="results.html">Results by question</a><a href="lemma-index.html">Lemma index →</a></nav>
+<nav aria-label="Book navigation"><!-- quick-links --></nav>
 <header><div><h1>Collatz in Lean</h1>
-<p>Start with 7. Halve an even number, or triple an odd number, add one and halve the result. Will every positive integer eventually reach 1?</p>
+<p>Start with 7. Halve an even number, or triple an odd number, add one and halve the result.</p>
+<p class="open-question"><strong>Open question</strong> Will every positive integer eventually reach 1?</p>
 <a class="start" href="Chapter01.html">Begin with the two maps &nbsp; →</a></div>
 <figure><svg viewBox="0 0 340 190" role="img" aria-label="Starting at 7, the shortcut visits 11, 17, 26, 13, 20, 10 and 5.">
 <path d="M22 132H319" fill="none" stroke="#b77c50" stroke-dasharray="4 4"/>
@@ -25,7 +40,32 @@ aside{font-size:1rem;background:#eaf1eb;padding:1em 1.4em;border-left:3px solid 
 <g fill="#29624c"><circle cx="22" cy="132" r="5"/><circle cx="64" cy="112" r="5"/><circle cx="106" cy="82" r="5"/><circle cx="148" cy="37" r="5"/><circle cx="190" cy="102" r="5"/><circle cx="232" cy="67" r="5"/><circle cx="274" cy="117" r="5"/><circle cx="316" cy="142" r="6" fill="#a55c30"/></g>
 <g text-anchor="middle"><text x="22" y="119">7</text><text x="64" y="99">11</text><text x="106" y="69">17</text><text x="148" y="24">26</text><text x="190" y="124">13</text><text x="232" y="54">20</text><text x="274" y="105">10</text><text x="316" y="167">5</text></g>
 </svg><figcaption>Seven steps to the first value below 7</figcaption></figure></header>
-<aside>Curious how high an orbit can climb? Start with <a href="Chapter01.html#module-collatz-fixedtime-878a848667">the fixed-time maximum <em>M</em>(<em>k</em>, <em>t</em>)</a> in Chapter 1. Select any Lean name to see its statement, notes and proof in one click. Each chapter ends with links to its neighbours. The conjecture remains open.</aside>
-<main><!-- chapters --></main>
-<footer><a href="Chapter01.html">Start reading →</a><a href="lemma-index.html">Search by Lean name</a></footer>
+<aside aria-label="Two reading paths" class="routes">
+<section class="route"><h2>Start with examples</h2>
+<ol>
+<li><a href="Chapter01.html#module-collatz-fixedtime-878a848667">Compare the four three-bit starts</a></li>
+<li><a href="Chapter02.html#module-collatz-index-d9cfe1cff0">Turn six steps from 47 into one jump</a></li>
+<li><a href="Chapter04.html#module-collatz-searchlab-82e022a8ea">Check exactly when 7 drops below 7</a></li>
+</ol></section>
+<section class="route"><h2>Explore the main results</h2>
+<ol>
+<li><a href="results.html#r-sparse">How few visits suffice for convergence?</a></li>
+<li><a href="results.html#r-typical-gain">Can several climbs beat a single rise?</a></li>
+<li><a href="results.html#r-bounded-visits">How many returns would a higher power require?</a></li>
+</ol></section>
+</aside>
+<p class="reading-note">Hover over a linked Lean name or focus it with Tab for a preview. Select it to read the definition or proof. This works inside Lean code too. The <a href="results.html">highlights</a> give a short route through the research.</p>
+<main>
+<!-- chapters -->
+<h2 id="literature">Related work and bibliography</h2>
+<a class="chapter" href="related-work.html"><span>A</span><div><strong>Related work</strong><p>Compare what is known about typical orbits, exceptional climbs and possible cycles. See which questions the proofs in this book address.</p></div><span aria-hidden="true">→</span></a>
+<a class="chapter" href="related-work.html#bibliography"><span>B</span><div><strong>Bibliography</strong><p>Find a paper by author, title or DOI and follow the link to the source.</p></div><span aria-hidden="true">→</span></a>
+<h2 id="indices">Indices</h2>
+<a class="chapter" href="results.html"><span>C</span><div><strong>Results by question</strong><p>Start with ten highlights, then browse the strongest results for each question and see what remains open.</p></div><span aria-hidden="true">→</span></a>
+<a class="chapter" href="statements.html"><span>D</span><div><strong>Statement register</strong><p>Find a result from the guide, report or research notes. Check the hypotheses, proof status and source.</p></div><span aria-hidden="true">→</span></a>
+<a class="chapter" href="lemma-index.html"><span>E</span><div><strong>Search Lean</strong><p>Look up a definition, theorem or lemma by name in the chapters or the Mathlib project.</p></div><span aria-hidden="true">→</span></a>
+<a class="chapter" href="sources.html"><span>F</span><div><strong>Source index</strong><p>Find declarations and files, including private lemmas, older Lean projects and research notes. See which proofs use a definition.</p></div><span aria-hidden="true">→</span></a>
+<a class="chapter" href="../../complex-explorer/index.html"><span>G</span><div><strong>Bonus: Complex Extension Fractal</strong><p>Zoom into the boundary between basins of attraction. Pick a point to follow its orbit and compare two extensions of the shortcut to the complex plane.</p></div><span aria-hidden="true">→</span></a>
+</main>
+<footer><nav aria-label="Book navigation"><!-- quick-links --></nav></footer>
 </body></html>

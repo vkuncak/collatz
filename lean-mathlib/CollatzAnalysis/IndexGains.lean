@@ -44,6 +44,8 @@ theorem index_gain {x t n : ℕ} (h : Chain x t n) (p : 0<n) {A : ℝ}
   change 2*(i:ℝ)^kappa*A < (j:ℝ)
   linarith only [both,jpos]
 
+/-- The same witness yields growth estimates for the section values and for the
+corresponding indices. -/
 def Gains (q k n s d x : ℕ) : Prop :=
   let t := k+s*n
   let i := x/27
@@ -74,6 +76,8 @@ theorem to_gains {q c k s n d x : ℕ} (ok : Sufficient c 1 s d)
   exact ⟨h,ep.symm ▸ a,ep.symm ▸ b,index_gain chain (by omega) (by positivity) a,
     index_gain chain (by omega) (by positivity) t⟩
 
+/-- Many starts at the chosen scale achieve the stated growth, with distinct final
+values and distinct final indices. -/
 def LandingGains (q c s g d k : ℕ) : Prop :=
   let n := level c k
   960 ≤ n ∧ ∃ X : Finset ℕ, 2^(saving g n-19) ≤ X.card ∧

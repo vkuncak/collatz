@@ -5,19 +5,25 @@ import Collatz.Six
 
 ## From a finite table to all depths
 
-We will mark selected visits by a score. On a segment of $t$ steps
-with $h$ odd inputs, set $s=317h-200t$. An odd input adds 117 and an
-even one subtracts 200. These integers approximate logarithmic growth
-because $317/200$ is close to $\log_2 3$.
+Why should a visit have a special past? On a segment of $t$ shortcut steps
+with $h$ odd inputs, set $s=317h-200t$ (`Sparse.score`). An odd input adds 117
+and an even one subtracts 200. Dividing by 200 gives an approximation to the
+base-two logarithm of the multiplier $3^h/2^t$.
 
-We call a visit to the six classes a **record** if no earlier such visit
-has a higher score. Ties count. Additivity lets us read the difference
-between two scores as the score of the intervening segment.
+A **record** (`Sparse.Record`) is a visit to the six classes whose score from
+the start is at least as high as at every earlier such visit. Ties count. The
+difference of two scores is the score of the intervening segment. Hence every
+segment from an earlier visit to a record has nonnegative score. This
+restriction on the past is what the backwards search will test.
 -/
 namespace Collatz.Sparse
 
+/-- Add 117 at each odd input and subtract 200 at each even one to approximate
+logarithmic growth. -/
 def score (x t : Nat) : Int := 317 * (oddCount t x : Int) - 200 * (t : Int)
 
+/-- Time $t$ is a visit to the six classes with score at least as high as every
+earlier such visit. Ties count. -/
 def Record (x t : Nat) : Prop :=
   InSix (walk t x) ∧ ∀ i, i ≤ t → InSix (walk i x) → score x i ≤ score x t
 

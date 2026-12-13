@@ -1,16 +1,47 @@
 # Collatz research
 
-[Coordinated climbs](guide/coordinated_climbs.md) · [Theorems and proofs](research_report/coordinated_climbs.md) · [Lean](lean/Collatz/Coordinated.lean). Almost every bit length admits many starts beating the one-climb scale by a growing logarithmic factor. A fixed improvement in the exponent remains open.
+This repository helps researchers and AI agents start investigating the
+Collatz conjecture quickly. It brings together the literature,
+worked examples, Lean proofs, reproducible experiments and open problems.
+The long-term goal is a proof for every positive integer.
 
-This repository studies exact reduction certificates and actual-source
-arithmetic toward a complete Collatz proof. **Universal smaller-source
-merger coverage remains open.** Proved families, conditional implications
-and finite experiments keep their separate scopes.
+**Open question** Start with any positive integer. Halve it if it is
+even, or triple it and add one if it is odd. Must the sequence reach 1?
 
-## Read or run
+## Where to start
 
-* **[Collatz in Lean](lean/book/README.md)**. Open `lean/book/index.html` locally. Eleven chapters connect worked examples and exercises to searchable Lean proofs.
-* [Current research log](research_directions/optimal-prefixes-2026-12-13/README.md) · [Literature comparison](research_directions/optimal-prefixes-2026-12-13/RELATED.md) · [Formal scope](lean/README.md#optimal-prefixes) · [PR #60](https://github.com/vkuncak/collatz/pull/60). See also [inverse competition](research_directions/inverse-competition-2026-12-13/README.md) and [shifted runs](research_directions/shifted-runs-2026-12-12/README.md).
+* **Learn the problem.** Open [Collatz in Lean](lean/book/README.md)
+  locally. Begin with the example starting at 7, then choose a question
+  in the [highlights](lean/book/results.html). You can read the book without
+  installing Lean. Try the [complex explorer](complex-explorer/README.md)
+  to see how two extensions of the same integer map differ.
+* **Find prior work.** The [related work chapter](lean/book/related-work.html)
+  links to papers and compares their conclusions. The
+  [guide](guide/README.md) introduces the arguments and the
+  [report](research_report/README.md) gives details and proofs.
+* **Continue an investigation.** Start with the [current checkpoint](CONTINUATION.md)
+  and [project instructions](AGENTS.md). They identify the open obligations,
+  earlier attempts and verification commands. Use the [branch history](research_directions/BRANCHES.md)
+  to locate a particular result.
+* **Check a claim.** Follow its Lean name to the proof, or its reference
+  to the written argument. The [core project](lean/README.md) and the
+  [Mathlib project](lean-mathlib/README.md) build separately. Check the
+  hypotheses before applying a result to a new family of starts.
+
+**Open question** Can every trajectory starting at a positive integer
+congruent to $20\bmod 27$ reach 1 or meet the trajectory of a smaller
+positive integer in that same class?
+
+**Open question** How high can a trajectory climb relative to its
+starting value? The [coordinated climbs](guide/coordinated_climbs.md)
+construction beats a single long climb by a growing logarithmic
+factor at almost every bit length. A fixed increase in the exponent
+remains open.
+
+## Research by topic
+
+* [Climbs with spaced falls](research_directions/spaced-inverses-2026-12-13/README.md) · [Growth of parity words](research_directions/word-growth-2026-12-13/README.md) · [Theorems and proofs](research_report/coordinated_climbs.md) · [Lean](lean/Collatz/Coordinated.lean).
+* [Optimal prefixes](research_directions/optimal-prefixes-2026-12-13/README.md) · [Literature comparison](research_directions/optimal-prefixes-2026-12-13/RELATED.md) · [Formal scope](lean/README.md#optimal-prefixes) · [PR #60](https://github.com/vkuncak/collatz/pull/60). See also [inverse competition](research_directions/inverse-competition-2026-12-13/README.md) and [shifted runs](research_directions/shifted-runs-2026-12-12/README.md).
 * [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [197-page PDF](guide/collatz_research_guide.pdf). Chapter 3 links to the [nine related-work notes](research_directions/related-work-notes-2026-12-12/README.md). Start at §3.12 for the density comparison, §§4.18–4.27 for sparse landings and induction, §§6.13–6.18 for modified maps, counting and first-passage times, and §9.2 for the next problem.
 * [One class of landing indices](research_directions/odd-landing-2026-12-12/README.md) · [Lean inverse](lean/Collatz/ClassImage.lean) · [Executable maps](lean/Collatz/SingleClass.lean). Convergence on $83\bmod128$ suffices. Restricting to targets of nondecreasing steps gives [111 progressions](research_directions/odd-landing-2026-12-12/TIGHTER.md). The stopping condition remains $20\bmod27$ or 1.
 * [Omitting every positive multiple of four](research_directions/three-halvings-2026-12-12/README.md) · [Lean dynamics](lean/Collatz/Retained.lean). The reduced map preserves convergence and the existence of positive cycles. This reduction changes the induction order. The numerically least failure could still start with three halvings.
@@ -117,7 +148,7 @@ and the [branch map](research_directions/BRANCHES.md). The
 [December 9 assessment](research_directions/strategy-assessment-2026-12-09/README.md)
 records the previous strategy.
 
-## Current proof direction
+## Induction on visits to 20 modulo 27
 
 The induction domain for the main search is
 `S={x>0:x=20 modulo 27}`. Monks et al.,
@@ -149,7 +180,7 @@ charge-to-small-pair mechanism. The relative long-ascent estimate is now proved.
 
 ## Verify
 
-The [report validation](research_report/report_validation.json) records 1,445 source hashes and the comparison with the predecessor edition. The guide indexes 2,357 files outside its own directory and retains all 519 statement and 495 proof environments. Run `python3 guide/validate.py` for the assembled guide. See the [guide verification record](guide/VERIFICATION.md), [survivor checks](research_directions/survivor-constraints-2026-12-12/CHECKS.md), [affine checks](research_directions/affine-coalescence-2026-12-12/CHECKS.md) and [Lean replay commands](lean/README.md).
+The [report validation](research_report/report_validation.json) records 544 numbered statements and 520 proof environments across 192 TeX inputs. The [guide catalogue](guide/guide_theorems.json) lists its 135 numbered statements. Run `python3 guide/validate.py` for the assembled guide. See the [guide verification record](guide/VERIFICATION.md), [survivor checks](research_directions/survivor-constraints-2026-12-12/CHECKS.md), [affine checks](research_directions/affine-coalescence-2026-12-12/CHECKS.md) and [Lean replay commands](lean/README.md).
 
 Use Python 3.10 or newer. From the repository root:
 

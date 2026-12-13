@@ -2,6 +2,30 @@ import Collatz.Dynamics
 import Collatz.Trace
 
 /-!
+# Chapter overview
+
+If every $x>1$ eventually reaches a smaller positive number,
+strong induction proves convergence. The first such time is
+called the **stopping time** here. For 7 the first drop is
+to 5 after seven shortcut steps. A bounded search
+(`Lesson.dropTime?`) run for six steps correctly reports no
+answer. The meaning of that report is limited to those six steps.
+
+To check a whole interval we want to avoid repeating the same
+argument for every start. A **certificate** is information that
+lets Lean verify a claim. For example, on a progression with the
+same first few parities, the endpoint is an affine function of
+the start. A single comparison of slopes and one endpoint check
+can then prove a drop for every member. The branching search
+(`Prefix.tree`) subdivides a progression when this test fails.
+
+A second way to save work is to join a path from a smaller
+start whose convergence is already known. We will use that
+idea again in Chapter 6. At the end we run a different search,
+for the starts that can maximize the height in Chapter 3.
+-/
+
+/-!
 # What can a finite search tell us?
 
 Suppose we want the first time $i$ at which $T^i(x)<x$. A program that
@@ -21,19 +45,22 @@ Even the interval with bound 0 contains one candidate.
 
 namespace Collatz.Lesson
 
+/-- Search $0$ through $b$, including both ends. Return the first number passing
+the test, or `none`. -/
 def first? (P : Nat → Bool) : Nat → Option Nat
   | 0 => if P 0 then some 0 else none
   | b+1 => match first? P b with
     | some i => some i
     | none => if P (b+1) then some (b+1) else none
 
+/-- The test succeeds at $i$ within the budget $b$ and fails at every smaller index. -/
 def LeastThrough (P : Nat → Bool) (b i : Nat) : Prop :=
   i ≤ b ∧ P i = true ∧ ∀ j, j < i → P j = false
 
 /-!
 ## One induction for success and failure
 
-The statement `first_spec` follows the shape of the result. This way the
+The statement `Lesson.first_spec` follows the shape of the result. This way the
 inductive hypothesis tells us exactly what we need in either branch.
 
 <details class="proof" markdown="1">
@@ -104,9 +131,11 @@ For 7 the least time is seven. For the inverse problem the least
 index is one, because $F(0)=0$ and $F(1)=6$.
 -/
 
+/-- The earliest time up to $b$ at which the shortcut trajectory is strictly below its own start. -/
 def dropTime? (x b : Nat) : Option Nat :=
   first? (fun i => decide (walk i x < x)) b
 
+/-- The least index $k$ through $b$ whose next index is $j$, if such a $k$ exists. -/
 def source? (j b : Nat) : Option Nat :=
   first? (fun k => decide (indexStep k = j)) b
 

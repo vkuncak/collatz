@@ -1,0 +1,4 @@
+# Optional PDF build only. The HTML reader uses no installed Python packages.
+lxml==6.1.1
+playwright==1.62.0
+PyMuPDF==1.26.6

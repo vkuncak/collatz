@@ -15,6 +15,7 @@ namespace CollatzAnalysis
 open Finset Collatz Collatz.Spacing Collatz.WordGrowth
 open scoped Classical
 
+/-- The integers in $[a,b)$ at which the required property does not hold. -/
 noncomputable def failures (p : ℕ → Prop) (a b : ℕ) :=
   (Ico a b).filter (fun i => ¬p i)
 

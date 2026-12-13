@@ -5,15 +5,15 @@ import Collatz.Adjacent
 /-!
 # Short incoming paths to landings and the first lap of a cycle
 
-On the first lap of a least-period cycle, the same point cannot
-occur at two distinct dates before the final return. A short incoming
-path on an interval where the missing count stays constant can force
-just such a repetition. Check the time allowance before applying the
-argument near the end of a lap.
+Suppose the reference start lies on a cycle of least period $p$
+(`Arrivals.Lap`). A short incoming path to a late point, if already present at
+an earlier date, can force a repetition before a full period. The period
+assumption therefore gives a lower bound on the later value.
 
-The gap between the two equal values in repeat_of_short is at most
-the later date plus the slack. The equality may cross the end of a
-lap without invalidating the argument.
+Precisely, keep $B,L$ fixed. Suppose the missing count is unchanged from $a$
+to $j$, where $a+4<j$ and $j+L<p+4$. If $y=T^j(n)$ belongs to $S$, then
+$27B+50\le16y$ (`Arrivals.Lap.landing_bound`). The bound on $j+L$ specifies
+how close to the end of the lap this reasoning still applies.
 -/
 
 namespace Collatz.Arrivals

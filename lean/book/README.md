@@ -1,11 +1,17 @@
 # Collatz in Lean
 
+**The HTML book and Lean sources are authoritative.** The PDF is a
+conventional fallback for reading and printing. It comes from the same
+generated pages. See [Print edition](#print-edition) below.
+
 Open [index.html](index.html) locally in your browser. GitHub's file
 viewer displays the HTML source. Keep the HTML files together for
 navigation between chapters. Reading requires neither Lean nor a network
 connection. To share a copy, run `python3 -I -S scripts/render_chapters.py --zip`
 from `lean/`. The optional archive at `.lake/Collatz-in-Lean.zip` contains
-only the HTML files and stays out of version control.
+the HTML files and the self-contained [complex explorer](../../complex-explorer/index.html).
+Extract the whole archive and open `lean/book/index.html` to keep all
+relative links working. The archive stays out of version control.
 
 ## How to read it
 
@@ -29,24 +35,79 @@ definitions and theorems. The conjecture is open.
 | [8](Chapter08.html) | Can the same source keep winning at every record depth? | [Record](../Collatz/Record.lean), [Competition](../Collatz/Competition.lean) |
 | [9](Chapter09.html) | When can a shorter history replace a longer one? | [Optimum](../Collatz/Optimum.lean) |
 | [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
-| [11](Chapter11.html) | What controls the number of marked visits? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
+| [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
+
+### Reading path for growth and competing starts
+
+Start at [§1.3](Chapter01.html#module-collatz-fixedtime-878a848667)
+for the definition of $M(k,t)$. [§§3.6–9](Chapter03.html#module-collatz-coordinated-fa5b662ee2)
+ask how a word of rises and falls produces a high endpoint.
+[§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)
+ask when two paths can reach the same state at the same balance.
+
+The two questions meet at the end of Chapter 11. Here is a direct
+route from the construction to the comparisons. The last column
+opens the statements and their Lean proofs.
+
+| Sections | What changes at this step? | Results by question |
+| --- | --- | --- |
+| [11.29–31](Chapter11.html#module-collatz-sharedprefix-fe1c798483) | Construct many climbs sharing a beginning, then read them as first returns. | [Many starts](results.html#r-many-starts) · [First returns](results.html#r-return-word) · [Growth of F](results.html#r-large-f) |
+| [11.32–35](Chapter11.html#module-collatz-rewind-a8e468339c) | Allow extra time while keeping the same number of rises minus falls. | [Minimum](results.html#r-padded) · [First three](results.html#r-three-sources) |
+| [11.36](Chapter11.html#module-collatz-dominance-1111d7a0ff) | Fix time and endpoint. What does spacing the falls buy us? | [First two](results.html#r-spaced-dominance) |
+| [11.37](Chapter11.html#module-collatz-oddfront-ddae23d07a) | Fix only the number of rises and the endpoint. | [Odd depth](results.html#r-odd-front) |
+| [11.38](Chapter11.html#module-collatz-risedeficit-8805ea8d52) | What does losing a rise cost? | [Price](results.html#r-rise-deficit) · [Extra time](results.html#r-all-pairs) |
+| [11.39–40](Chapter11.html#module-collatz-rivalstates-1146851114) | Which slightly larger starts can actually meet us? | [Transitions](results.html#r-rival-automaton) · [Seven formulas](results.html#r-two-deficits) |
+| [11.41](Chapter11.html#module-collatz-fivesources-6d2d7f9e93) | Which of the nearby starts is itself a visit? | [Delay](results.html#r-prefix-delay) · [Sources in the section](results.html#r-section-five) |
 
 Try the exercise in each chapter before expanding **Solution**. Click
 a Lean name once to see its documentation, statement and proof together.
+Hover over a linked name or move to it with Tab to preview the
+definition or theorem statement. Escape closes the preview. Try
+[Chapter 2](Chapter02.html#decl-Collatz.indexStep) and follow the
+dotted underline on `landing` inside `indexStep`. On a touchscreen a
+tap goes straight to the declaration. Long previews have an ellipsis.
 Nearby names remain available and wrap across the width of the page.
 **Open all Lean** reveals the whole chapter. **Fold all** closes code,
 proofs and source files. **Complete Lean
 source** contains the original module, including imports and comments.
-Press `/` inside a chapter to search both layers, or use the
-[lemma index](lemma-index.html) to look up a theorem across the book.
+Press `/` inside a chapter to search both layers, or use
+[Search Lean](lemma-index.html) to look across the book.
+
+### Choosing an index
+
+After [Related work and bibliography](index.html#literature), the
+[Indices](index.html#indices) part gives four ways to find a result.
+The same shortcuts appear at the top and bottom of the contents page.
+
+| If you know… | Start here |
+| --- | --- |
+| A mathematical question | [Results by question](results.html) starts with ten highlights and groups stronger and weaker versions. |
+| A numbered statement or a result from the notes | The [statement register](statements.html) gives its wording, status and source, including results without a Lean proof. |
+| A Lean name such as `landing` | [Search Lean](lemma-index.html) covers public definitions, theorems and lemmas in the chapters and the optional Mathlib development. Filter by section or kind. The old lemma links still work. |
+| A file, a private helper or a historical declaration | The [source index](sources.html) locates the file or declaration. Use **Used by** to follow a name into later arguments. |
+
+The appendix ends with [Bonus: Complex Extension Fractal](../../complex-explorer/index.html).
+Pick a point and follow its iterates. The two maps agree on integers
+and can behave differently away from them. The colors record finite
+numerical experiments. See the [mathematical conventions](../../complex-explorer/README.md#the-two-maps).
 
 ## Results by question
 
 The [index of non-subsumed results](results.html) is a reading guide.
-Search by topic or Lean name and filter by chapter or proof type.
-A written proof has a repository path. A mixed entry lists the formal
-lemmas used in the written argument. Read the hypotheses of conditional
+The [contents](index.html) suggest two paths, one through examples
+and one through the main questions. The result list opens with ten
+highlights. Choose **All questions** to browse farther, or search across
+the entire list by topic or Lean name and filter by chapter or proof type.
+The title carries **[NoLean]** when a written argument is still
+needed for the full statement. A mixed entry also lists the formal
+lemmas used in that argument. The optional Mathlib project distinguishes
+a formally checked implication from its explicitly assumed hypotheses. Read the hypotheses of conditional
 results before using them.
+
+**Open question** marks an unresolved problem in a box of its own.
+In the results index these boxes come after the proof links. The
+proofs cover the preceding statements. An exercise with a solution
+and a question used to introduce the next explanation are different.
 
 When adding a result, update [results.json](results.json). Use a stable
 anchor, chapter number, title and a short statement with its hypotheses.
@@ -55,12 +116,93 @@ of a written proof from the repository root. Use `definitions` for
 one-click links to the underlying definitions and hypotheses, with
 the same namespace convention. Use `analysis` for theorems or
 definitions in the optional Mathlib project, in the form `File.name`.
-Those declarations are embedded for offline reading.
+Those declarations are embedded for offline reading. Use the optional
+`open` field for one unresolved follow-up question. In chapter prose,
+begin a separate paragraph with `**Open question**` and state exactly
+what is missing.
 If the new result implies
 an older one in the same scope, replace the older entry and list its
 name in `subsumes`. Keep incomparable hypotheses or conclusions separate.
 The renderer checks names, paths, chapter coverage and links. Deciding
 whether the mathematical implication holds is an editorial task.
+
+## Related work
+
+The [literature review](related-work.html) follows the questions in the
+chapters. Author names link to papers when available. The numbers lead
+to the [bibliography](related-work.html#bibliography), searchable by
+author, title, DOI, arXiv identifier and year, including unaccented spellings.
+A bibliographic record is labelled when no full text was identified.
+
+Edit the [reading guide](related-work.md) and use `[author](cite:key)` or
+`[discussion](note:04-williams)`. The renderer resolves citation keys from
+the guide’s [canonical catalogue](../../guide/bibliography_catalogue.json)
+and [later references and link updates](register/reference-additions.json).
+It prefers an arXiv copy, then a DOI, then a journal, archive or author
+link. The offline pages include the references and the discussion. Opening
+external articles or repository notes requires a connection.
+
+## Statement register
+
+The [register](statements.html) keeps the full catalogue at the back.
+The opening of each chapter links to the corresponding topics. Search
+for [S55](statements.html#guide-S55) to find a conditional theorem with
+an open premise, [64.1](statements.html#report-64.1) for a numerical
+bound, or [D22](statements.html#guide-D22) for a written argument.
+Opening a row reveals the statement and its proof links in one click.
+
+* The [report catalogue](../../guide/report_results.json) supplies the
+  544 statements. The renderer checks the TeX and the PDF hashes.
+  [Report locations](register/report-locations.json) associate the internal
+  labels with printed numbers and pages. After publishing a new report,
+  run `python3 scripts/report_locations.py` with PyMuPDF installed and
+  the matching report build under `research_report/build/`.
+* [Guide ranges](register/guide-ranges.json) select the statement and
+  any needed setup for each of the [135 guide headings](../../guide/guide_theorems.json)
+  from the assembled Markdown. These are references into existing text.
+  Check the boundaries when changing the guide.
+* [Notes](register/notes.json) give the content of selected unnumbered
+  results, counterexamples and measurements from the longer sources.
+  Search by N-number, for instance [N27](statements.html#note-N27)
+  for an example of the extra bit needed to check the end of a run.
+  Use a stable number and a distinctive line of the cited file in
+  `at`. The renderer finds the line number or asks for a new anchor.
+* [Topics](register/topics.json) supply short introductions to the
+  notation. [Proof links](register/proofs.json) distinguish full and
+  partial formalizations. Historical results link to the original
+  set-theoretic Lean projects under their own assumptions. They are
+  outside the Lean 4.37 build. An entry without a formalization defaults
+  to **[NoLean]**. This classification concerns the statement as a whole.
+  The original source gives the proof or assumptions, including results
+  imported from the literature. The number of rows counts repeated
+  formulations as separate entries.
+
+## Finding a source
+
+The [source index](sources.html) searches all public names in the core,
+[optional Mathlib](../../lean-mathlib/README.md) and historical Lean projects.
+Private core helpers have a separate group. Names in the core open
+in their chapters. For the two other collections
+the offline reader shows the declaration, including its proof or body,
+and links to the enclosing file. For historical declarations it checks
+each input file's SHA-256 and the total public count in its original
+verification receipt. Those files were compiled against a separate
+set-theoretic development. The receipts record their original scope.
+
+Follow **Used by** from an open declaration to see its direct uses in
+the current chapters and displayed Mathlib declarations. For example,
+search the [users of landing](sources.html#uses-decl-Collatz.landing)
+for `indexStep`. Each result is one declaration, regardless of the
+number of occurrences. This is a list of references in source code.
+It does not include all dependencies introduced during elaboration.
+**Reset** returns to the full index.
+
+This lookup also covers Markdown files under `research_directions`,
+`collatz_ordinal` and `historical`, the guide and report supplements,
+and the report's TeX inputs in reading order. Source files include old
+plans and finite experiments as well as proofs. The complete lookup
+tables are part of the HTML edition. The printed register links to the
+corresponding sources on GitHub.
 
 ## Rebuild and check
 
@@ -78,7 +220,10 @@ checks module coverage, duplicate public names, Markdown math accounting
 and the visible statement and folded solution of each listed exercise.
 `--check` renders in a temporary directory and compares the pages and report.
 `check_reader.py` rejects nested disclosures and checks local links and
-each embedded source byte for byte. The [summary](chapters.render-report.json)
+each embedded source byte for byte. It compares the two navigation bars
+on the contents page and checks the appendix destinations. It checks that each preview
+has a target and that cross-references leave the displayed Lean text
+unchanged. The [summary](chapters.render-report.json)
 counts declarations recognized by the source parser. It does not certify Lean proofs.
 
 Use Lean 4.37.0-rc1 for the mathematical checks. For the new lessons alone
@@ -91,26 +236,97 @@ lake env lean CheckLessons.lean
 lake build Collatz $(find Collatz -name '*.lean' | sort | sed -e 's|/|.|g' -e 's/\.lean$//')
 ```
 
+### Links generated by Lean
+
+An ordinary HTML rebuild uses the checked-in
+[reference table](register/lean-references.json). The table records
+project identifiers resolved by Lean 4.37's `.ilean` files. Positions
+are relative to non-comment text so that editing a paragraph or
+docstring leaves the references intact. If Lean code changes, rebuild
+the affected modules before regenerating the table and HTML.
+
+```sh
+# After the fast Lean build above, if only that library changed
+python3 -I -S scripts/lean_references.py --core
+
+# For changes to both libraries or to lean-mathlib
+(cd ../lean-mathlib && lake build CollatzAnalysis)
+python3 -I -S scripts/lean_references.py
+python3 -I -S scripts/lean_references.py --check
+```
+
+Then run the three HTML commands above. The last reference check
+needs both builds. The `--core` option leaves the unchanged analysis
+rows in place, so it does not revalidate Mathlib dependencies. It
+rejects edited analysis code or missing destinations.
+
+In individual declaration panels, dotted links follow resolved uses
+to their project declarations. A field or constructor may lead to
+the structure or inductive type that defines it. We omit self-links,
+locals, library names outside the book and private Mathlib helpers.
+The historical projects have previews of their recorded declarations.
+Their internals and the complete-file views are plain source.
+Names in prose link by unambiguous book lookup, so qualify
+ambiguous names. The [formal-arithmetic example](https://vkuncak.github.io/formal-arithmetic/Chapter02.html)
+uses theorem previews on prose links. Here the previews also cover
+definitions, unopened declarations, links in code and the indexes.
+
 The [axiom receipt](../lessons_verification.txt) covers the 19 theorems in
 the three lessons. The module inventory includes all of `lean/Collatz/`.
 The import-only root, the standalone `Check*.lean` drivers and the historical
 projects under `collatz_ordinal/` remain separate.
 
+## Print edition
+
+The PDF generator reads the same HTML pages, including the introduction,
+diagrams, exercises, solutions and result statements. It adds page
+numbers, a linked table of contents and bookmarks. Select a linked Lean
+name to visit the source at the corresponding line on GitHub. The HTML
+edition lets you open the proofs offline. Make content changes in the
+Lean comments, manifests or result entries, then rebuild the HTML first.
+
+Only printing requires extra packages. From `lean/`, use Python 3.12
+in a virtual environment with [these dependencies](../scripts/requirements-print.txt).
+The script uses system Chromium if available. For a separate browser run
+`python3 -m playwright install chromium` and specify its path with
+`--chromium` if necessary. Noto Serif, Noto Sans and DejaVu Sans Mono
+are the preferred fonts. KaTeX is already in the repository.
+
+```sh
+python3 -m pip install -r scripts/requirements-print.txt
+python3 -I -S scripts/render_chapters.py --check
+python3 scripts/print_book.py --ref "$(git rev-parse HEAD)"
+python3 scripts/print_book.py --check
+```
+
+Use the commit that contains the HTML and Lean sources for `--ref`
+so line links survive later edits. The output is `book/Collatz-in-Lean.pdf`.
+Use `--output .lake/preview.pdf` to review a build without changing the
+published copy. The check verifies the HTML, the PDF input fingerprint,
+the authority notice and the structure of the links. It does not need
+network access.
+
 ## Extend a lesson
 
-1. Write top-level `/-! ... -/` comments between complete declarations.
+1. Start each chapter with a `/-!` block headed `# Chapter overview`
+   in its first module. Introduce the question, give the reader a reason to
+   care about it and explain the vocabulary in ordinary language. Put the
+   Lean name in parentheses beside a definition, as in (`WordGrowth.M`).
+   Use one name per link. The renderer places this block before the first
+   lesson and checks the parenthesized names.
+2. Write top-level `/-! ... -/` comments between complete declarations.
    Begin with the question, define the notation, and give a small example.
    Keep `/-- ... -/` immediately attached to its Lean declaration. The
    renderer retains these notes in the formal layer and uses them in previews.
-2. Use dollar delimiters for math and backticks for Lean names. Unambiguous
+3. Use dollar delimiters for math and backticks for Lean names. Unambiguous
    names link to their declarations. The chapter manifest supplies the
    section title, replacing the first level-one heading in the opening note.
-3. Follow [Trace](../Collatz/Trace.lean) for folded proofs and exercises.
+4. Follow [Trace](../Collatz/Trace.lean) for folded proofs and exercises.
    Use `## Exercise 1.1`, a visible `**Statement.**` paragraph and a
    `<details class="proof" markdown="1">` block with `<summary>Solution</summary>`.
    Add the number to `expected_exercises` in the corresponding
    [chapter manifest](chapter01.json). Include a new module exactly once.
-4. Build changed Lean modules, regenerate the book, run both checks, and
+5. Build changed Lean modules, regenerate the book, run both checks, and
    commit the comments, manifests, pages and summary together.
 
 The [chapter renderer](../scripts/render_textbook.py), [book driver](../scripts/render_chapters.py)

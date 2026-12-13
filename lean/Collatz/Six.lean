@@ -4,18 +4,20 @@ import Collatz.IndexHits
 /-!
 # A second return map, now on six index classes
 
-Here $P$ is `GoodIndex`, membership in the six classes above. A tick of
-the resulting map can combine several landings. To interpret a claim
-about a waiting time, check first whether the iteration uses $T$, $F$
-or the map induced on the six classes.
+Now take $P$ to mean membership in the six classes (`GoodIndex`). One step on
+this smaller section (`sixStep`) may take several steps of $F$, each covering
+several steps of $T$. Keep track of which clock measures a waiting time.
 
-The original index is k and its shortcut point is 27*k+20.
-The dense numbering of the six classes starts at 1, reserving 0
-for termination. The proofs do not assume Collatz.
+We can number the accepted indices $6,9,15,18,24,26,33,\ldots$ consecutively
+from 1, reserving 0 for termination. To step on these labels (`packedStep`),
+recover the old index (`expandSix`), apply the return map and convert back
+(`labelSix`).
 -/
 
 namespace Collatz
 
+/-- The index $k$ leaves remainder $6,9,15,18,24$ or $26$ modulo 27. Its section
+value is $27k+20$. -/
 def GoodIndex (k : Nat) : Prop :=
   k % 27 = 6 ∨ k % 27 = 9 ∨ k % 27 = 15 ∨
   k % 27 = 18 ∨ k % 27 = 24 ∨ k % 27 = 26

@@ -4,19 +4,16 @@ import Collatz.ShiftCost
 /-!
 # Do the winners stay optimal on the landing clock?
 
-Chapter 3 compared starts in the same binary band at the same
-time. Now we fix an **endpoint** $y$ in $S=27\mathbb N+20$ and
-ask for the smallest $x$ in $S$ whose first return is $y$.
+Chapter 3 compared starts of the same bit length at the same time. Now fix
+just the endpoint $y$ in $S=27\mathbb N+20$. The least source
+(`CleanReturn.Least`) is the smallest $x\in S$ whose first return is $y$.
 Competing paths may have different lengths.
 
-A single fall again gives a strong conclusion. If a return has
-just one even input, its source is the unique smallest source.
-In fact every different competitor $z$ satisfies
-$$
-  49(x+1)<48(z+1).
-$$
-This is a one-return result. We will see why repeating it poses
-a different question.
+If a return has exactly one even input (`CleanReturn.Single`), its source is
+the unique minimum. Every other source $z$ in the section for the same return
+satisfies $49(x+1)<48(z+1)$ (`CleanReturn.rival_gap`). This is a conclusion
+about one return. Does choosing a least source twice minimize the starting
+value for two returns?
 -/
 
 namespace Collatz.CleanReturn
@@ -24,9 +21,11 @@ namespace Collatz.CleanReturn
 open LandingBalance
 open WordGrowth (falls split_count falls_add shifted_lower behind)
 
+/-- A first return between two section values with precisely one even input. -/
 def Single (x : Nat) : Prop :=
   InS x ∧ InS (landing x) ∧ falls (gap x) x = 1
 
+/-- The section value $x$ is the smallest section start whose next landing is $y$. -/
 def Least (x y : Nat) : Prop :=
   InS x ∧ InS y ∧ landing x = y ∧
     ∀ z, InS z → landing z = y → x ≤ z

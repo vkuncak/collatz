@@ -1,28 +1,54 @@
 import Collatz.ExcursionGain
 
 /-!
+# Chapter overview
+
+One way to prove convergence would be to label each positive
+integer by a quantity that strictly decreases on the way to 1
+and cannot decrease for ever. Such a label is a **rank**.
+The value of the integer itself fails this test at every odd
+input above 1. Instead we can mark troublesome states and
+ask for a decrease only between successive marks.
+
+We first mark states with too many odd inputs in every short
+initial stretch (`Excursion.Exceptional`). We can bound the
+time away from these states and compute a jump to the next
+one or to the already checked range (`Excursion.jump`).
+Later we change the test. A state above 32 is **hard**
+(`FloorRank.Hard`) if a specified number of steps fails to
+show a value below the start.
+
+A list of natural numbers (`TupleBound.Tuple`) gives a more
+flexible rank. Compare the first position that differs
+(`TupleBound.Lex`). A decrease there permits later entries to
+increase. What matters is how these labels can be computed
+from the current state. A bound on the time between marks
+still leaves us the task of proving a decrease at the marks.
+-/
+
+/-!
 # Time spent before reaching the verified base
 
 ## Ranking only the difficult steps
 
-A **mark** is an integer $x>32$ for which **every** nonempty prefix
-of length $j\le\lfloor\log_2 x\rfloor$ has more than $3j/5$ odd
-inputs. Lean calls this predicate `Exceptional`. We have switched from
-the earlier test for a first decrease to an ordered test on parities.
+A **mark** (`Excursion.Exceptional`) is an integer $x>32$ for which **every**
+nonempty prefix of length $j\le\lfloor\log_2 x\rfloor$ has more than $3j/5$
+odd inputs. Here the order of the parities matters. We test a count in each
+prefix, whereas Chapter 7 tested for a drop below $x$.
 
-For example the inputs starting at 47 are odd, odd, odd, odd, even.
-All five prefixes pass. By contrast, a single even first step already
-rules out a mark. The theorem `time_bound` says that a segment of $t$
-steps above 32 with $v$ marks satisfies
-$t\le\lfloor\log_2(x^{32})\rfloor+33v$. Thus the long segments must
-spend time at marks.
+For instance the first five inputs from 47 are odd, odd, odd, odd, even. All
+five prefixes pass. A single even first step would rule out a mark.
 
-An exceptional start has more than 3/5 odd inputs in every prefix
-through its floor binary logarithm. We count visits with multiplicity.
+Suppose the first $t$ inputs from $x$ stay above 32. If $v$ of them are marks,
+counting repeated visits (`Excursion.visits`), then
+$t\le\lfloor\log_2(x^{32})\rfloor+33v$ (`Excursion.time_bound`). A long walk
+avoiding the base must therefore spend time at marks.
 -/
 
 namespace Collatz.Excursion
 
+/-- Mark $x>32$ when more than three fifths of the inputs are odd in every
+nonempty prefix through $\lfloor\log_2 x\rfloor$. -/
 def Exceptional (x : Nat) : Prop :=
   32 < x ∧ ¬ ∃ j < x.log2+1, 0 < j ∧ 5 * oddCount j x ≤ 3 * j
 
@@ -30,10 +56,14 @@ instance (x : Nat) : Decidable (Exceptional x) := by
   unfold Exceptional
   infer_instance
 
+/-- Count marked inputs among the next $t$ steps, including the start and
+excluding the final output. -/
 def visits : Nat → Nat → Nat
   | 0, _ => 0
   | t+1, x => (if Exceptional x then 1 else 0) + visits t (T x)
 
+/-- The integer $\lfloor 32\log_2 x\rfloor$ for positive $x$. It bounds a stretch
+without marks above the base. -/
 def budget (x : Nat) : Nat := (x^32).log2
 
 theorem visits_add (s t x : Nat) :

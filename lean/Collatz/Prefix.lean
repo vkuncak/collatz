@@ -37,7 +37,7 @@ start $8m+3$. Its next three values are $12m+5$, $18m+8$ and $9m+4$.
 A trajectory known to reach 1 also reaches 1 again from any later
 point, because the familiar loop repeats.
 
-The proof of `through` uses strong induction. For a singleton that
+The proof of `Prefix.through` uses strong induction. For a singleton that
 neither shortcut handles, `tail` checks a bounded continuation. A true
 answer certifies the interval. Failure of the chosen budget leaves the
 interval undecided.
@@ -47,10 +47,13 @@ interval undecided.
 def omitted (x : Nat) : Bool :=
   (x%3 == 2) || (x%9 == 4)
 
+/-- Test whether the current value $y$, or one of its next few iterates, is below
+the original $x$. -/
 def tail (x : Nat) : Nat → Nat → Bool
   | 0, y => Nat.blt y x
   | t+1, y => Nat.blt y x || tail x t (fast y)
 
+/-- Update the numerator of the slope by a factor of 3 on an odd branch and 1 on an even branch. -/
 def slope (y s : Nat) : Nat := (1+2*(y%2))*s
 
 /-- Split only while the whole progression has no descent certificate.

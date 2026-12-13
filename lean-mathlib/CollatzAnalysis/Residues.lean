@@ -11,6 +11,8 @@ namespace CollatzAnalysis
 
 open Finset Collatz Collatz.SharedPrefix Collatz.WordGrowth Collatz.Coordinated
 
+/-- A large finite collection of starts in the required residue class realizes the
+specified suffix data. -/
 def InClass (L P e m G r : ℕ) (W : Finset (List Bool)) : Prop :=
   ∃ X : Finset ℕ, W.card ≤ 2*2^P*X.card ∧ ∀ x ∈ X,
     Inner G (m+L) x ∧ x%G=r ∧ falls m x=0 ∧ falls (m+(L+P)) x=e+1 ∧

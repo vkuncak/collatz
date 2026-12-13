@@ -3,11 +3,12 @@ import Collatz.Basic
 /-!
 # A well-founded rank only at exceptional visits
 
-A relation is well founded if descent cannot continue forever.
-Suppose every orbit visits the verified base or a mark. It suffices
-to decrease a label under a well-founded relation between successive
-marks reached before the base. No label comparison is needed inside
-the intervening excursions.
+A relation is well founded if descent cannot continue forever. Suppose every
+positive walk reaches the base or a mark (`Excursion.Covered`). A first return
+(`Excursion.FirstReturn`) joins two marks above the cutoff with no base value
+or other mark between them. It suffices for convergence to verify the base and
+find labels that decrease under a well-founded relation at each such return
+(`Excursion.compression`).
 
 <details class="proof" markdown="1">
 <summary>Proof</summary>

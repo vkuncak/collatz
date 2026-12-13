@@ -3,8 +3,8 @@ import Collatz.Coordinated
 /-!
 # Does a short start actually exist?
 
-The theorem `gain` assumes a count of odd inputs. There are three
-different existence questions behind that assumption.
+The theorem `Coordinated.gain` assumes a count of odd inputs. The proof answers
+two existence questions about this count.
 
 1. Given $m,n$, can we realize the count? Yes. Start with
    $2^n(2^{m+19n}-1)$. There are $n$ halvings followed by $m+19n$
@@ -12,10 +12,15 @@ different existence questions behind that assumption.
 2. Given $n>0$, can we **choose** $m$ and realize the count with
    just $m+17n$ bits? Yes, even with a prescribed pattern of falls.
    The proof below gives such an $m$ in every sufficiently long interval.
-3. Can we do this with $m\le100n$ for arbitrarily large $n$?
-   This would give the fixed exponent $46/29$ and remains open.
 
-We first check the elementary construction. The count is taken at
+**Open question** Can we meet the second size bound with
+$m\le100n$ for arbitrarily large $n$? This would give the fixed
+exponent $46/29$.
+
+## What the witnesses establish
+
+First we check the elementary construction (`Coordinated.count_witness`).
+The count is taken at
 departure times, so the value immediately after the final rise is
 not counted.
 -/
@@ -100,6 +105,7 @@ This lets us prescribe every bit after the first five, even if we
 require $m$ to exceed a given threshold.
 -/
 
+/-- Put two rises, a fall and two more rises in front of the chosen suffix. -/
 def withFall (w : List Bool) := [true,true,false,true,true] ++ w
 
 theorem prescribe {d : Nat} (hd : d%8 = 5) (w : List Bool) (C : Nat) :
@@ -144,7 +150,7 @@ $$
 
 This gives exactly $m+17n$ bits, and $d$ is 5 modulo 8 as required.
 If $w$ completes our first five parities to $20n$ bits with $19n$
-rises, we get the hypotheses of `gain`. We can arrange this inside
+rises, we get the hypotheses of `Coordinated.gain`. We can arrange this inside
 any interval of $2^{20n-4}$ consecutive choices for $m$.
 -/
 
@@ -193,6 +199,7 @@ rises. Each additional block adds two rises, one fall and seventeen
 rises. Thus successive falls are separated by nineteen rises.
 -/
 
+/-- Begin with fifteen rises, then add $k$ twenty-step blocks each with one fall. -/
 def tailBlocks : Nat → List Bool
   | 0 => List.replicate 15 true
   | k+1 => tailBlocks k ++ withFall (List.replicate 15 true)

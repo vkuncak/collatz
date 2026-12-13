@@ -13,8 +13,11 @@ namespace CollatzAnalysis
 
 open Finset Collatz Collatz.Spacing Collatz.Coordinated Collatz.WordGrowth
 
+/-- Prepend a fall and $q$ rises to the word. -/
 def expanded (q : ℕ) (w : List Bool) := false :: (List.replicate q true ++ w)
 
+/-- Choose $e$ of $u$ positions for a fall followed by $q$ rises. Every other
+position gives a single rise. -/
 def spaced (q : ℕ) : ℕ → ℕ → Finset (List Bool)
   | 0, 0 => {[]}
   | 0, _+1 => ∅

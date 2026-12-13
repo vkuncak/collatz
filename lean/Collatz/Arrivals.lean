@@ -3,20 +3,21 @@ import Collatz.Basic
 /-!
 # A natural rank on pairs of dates
 
-Fix a reference walk, an upper bound $B$ on sources and a time allowance
-$L$. At time $t$ count sources $1\le m\le B$ that have yet to reach
-the reference value by their own time $t+L$. Once a source qualifies,
-one more step on each path preserves its qualification. The number
-missing can only decrease. An unchanged count therefore excludes
-**every** new arrival in that interval.
+Fix a reference start $n$, a source limit $B$ and an allowance $L$. At date
+$t$, a visitor $m$ has joined the path (`Arrivals.Joined`) if it reaches
+$T^t(n)$ using at most $t+L$ of its own steps. Count the sources $1\le m\le B$
+that have **yet to join** (`Arrivals.missing`).
 
-Count the still missing sources in [1,B]. A meeting that uses at
-most t+L steps on the visitor's clock at date t remains valid at
-every later date. The slack L and the source limit B stay fixed.
+Once a visitor qualifies, advancing both paths by one step preserves its
+qualification. The missing count can only decrease. Equal counts at dates
+$a\le j$ mean that **every** visitor present by $j$ had already joined at $a$
+(`Arrivals.unchanged_iff`). The same $B$ and $L$ are used at both dates.
 -/
 
 namespace Collatz.Arrivals
 
+/-- The visitor $m$ reaches the position of the reference path from $n$ at date
+$t$, using at most $t+L$ steps of its own. -/
 def Joined (n L t m : Nat) := ∃ j < t+L+1, walk j m = walk t n
 
 instance (n L t m : Nat) : Decidable (Joined n L t m) := by
@@ -32,6 +33,8 @@ theorem persists (le : i ≤ j) (a : Joined n L i m) : Joined n L j m := by
   rw [show walk (s+d) m = walk d (walk s m) from orbit_add T _ _ _,
       show walk (i+d) n = walk d (walk i n) from orbit_add T _ _ _,e]
 
+/-- Count the positive visitors up to the chosen bound that have yet to join by
+date $t$ with slack $L$. -/
 def missing (n L t : Nat) : Nat → Nat
   | 0 => 0
   | b+1 => missing n L t b + if Joined n L t (b+1) then 0 else 1

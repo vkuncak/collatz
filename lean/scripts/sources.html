@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Find a source · Collatz in Lean</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#fcfbf8;color:#24342d;font:18px/1.58 Georgia,serif;--line:#bdcec3;--sans:system-ui,sans-serif}
+body{max-width:1120px;padding:0 5% 5rem;margin:auto}
+main{margin:2rem auto;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:.58rem 1rem;justify-content:space-between;padding:1.25rem 0;border-bottom:1px solid var(--line);font:600 .86rem/1.4 var(--sans)}
+a{color:#245c46;text-underline-offset:.2em}
+a:hover{color:#873f17}
+h1,h2{font-weight:400;line-height:1.18;letter-spacing:-.03em}
+h1{font-size:clamp(2.2rem,5vw,3.25rem);margin:0}
+h2{font-size:1.55rem;margin:2rem 0 .65rem}h2 span{font:500 .95rem var(--sans);color:#67796c}
+p{margin:.62rem 0}header{max-width:80ch}
+header p:last-child{font:.85rem/1.55 var(--sans);margin:1rem 0;padding:.75rem 1rem;background:#f8efe3;border-left:3px solid #965633}
+.entry{display:block;border-top:1px solid var(--line);text-decoration:none}
+.entry[hidden]{display:none}
+.entry[open]{background:#edf3ec}
+.entry:target{box-shadow:inset 3px 0 #a75e28}
+a.entry,summary{padding:.48rem .62rem;cursor:pointer;color:#285843}
+a.entry:hover,summary:hover{background:#edf3ec}
+a.entry span,summary span,.locator{font:400 .78rem/1.55 var(--sans);color:#43594d}
+.entry span{display:block}.locator{margin:0 .65rem .66rem}
+strong{font-weight:600}
+a.entry strong{font-weight:400}
+code{font:.8rem/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+pre{padding:.8rem 1rem;margin:0;background:#192d29;color:#f1f6f3;white-space:pre-wrap;overflow-wrap:anywhere}
+.tools{display:flex;align-items:end;gap:.68rem;flex-wrap:wrap;padding:1rem;margin:1.1rem 0;background:#e7efe8;font:600 .8rem/1.4 var(--sans)}
+.tools[hidden]{display:none}
+label{min-width:0;flex:1 1 16rem}
+input,select,button{font:400 .9rem/1.35 var(--sans);background:white;border:1px solid #7d9e89;border-radius:.23rem;padding:.44rem .53rem;color:inherit}
+button{cursor:pointer}select,input{width:100%;height:2.23rem;margin-top:.24rem}
+output,#using{flex:1 1 100%}
+#using{font:400 .88rem/1.55 var(--sans);padding:.2rem 0 .5rem;border-bottom:1px solid var(--line)}
+#using a{font-weight:600}
+#tools{scroll-margin-block-start:1rem}
+section{scroll-margin-top:1rem}
+details{scroll-margin-top:1.5rem}
+@media(min-width:800px){a.entry,summary{padding:.52rem .8rem}.entry span{display:inline;margin-left:1em}}
+@media(max-width:500px){body{padding:0 .95rem 3rem}pre{padding:.7rem .65rem}pre code{font-size:.72rem}main{margin-top:1.5rem}}
+</style></head><body>
+<nav><a href="index.html">Collatz in Lean</a><a href="results.html">Results by question</a><a href="statements.html">Statement register</a><a href="lemma-index.html">Search Lean</a></nav>
+<main>
+<header>
+<h1>Source index</h1>
+<p>Look up a Lean declaration by name, or a research file by heading or path.
+For the mathematics behind a name, start with the <a href="results.html">main results</a>
+or the <a href="statements.html">statement register</a>.</p>
+<p>Core names open at their definitions in the book. For the other libraries,
+select a name to read its source here. Follow the file link for imports, local
+notation, section variables and private lemmas. Repository documents and
+verification records open on GitHub. In a declaration, <strong>Used by</strong>
+finds the other declarations that refer to it directly.</p>
+<p><strong>How to read the older work.</strong> The 11 historical Lean projects use a universe
+<code>V</code> with <code>[ConLeche.SetTheory V]</code> and the assumptions of their
+pinned Jech development. Their natural numbers are finite ordinals inside this
+universe. Files are matched to the original Lean 4.36 receipts and kept separate
+from the current Lean 4.37 build. Historical plans, experiments and reviews retain
+their original scope.</p>
+</header>
+<div class="tools" id="tools" hidden>
+<div id="using" hidden></div>
+<label>Search names, titles and paths<input type="search" id="find" placeholder="terminal_fibre, call height, offset…" autocomplete="off"></label>
+<label>Collection<select id="kind"><option value="">All collections</option><!-- options --></select></label>
+<button id="reset" type="button">Reset</button>
+<output id="count" for="find kind"></output>
+</div>
+<!-- groups -->
+<a href="#tools">Back to search ↑</a>
+</main>
+<script>
+(() => {
+ const get=id=>document.getElementById(id);
+ const query=get("find"),kind=get("kind");
+ const using=get("using");
+ let current=null;
+ const normalize=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+ const groups=Array.from(document.querySelectorAll("main>section"),s=>{
+   const label=s.querySelector("h2").textContent;
+   const items=Array.from(s.querySelectorAll(".entry"),el=>{
+     const lines=el.querySelector("summary") || el;
+     const words=normalize([label,lines.textContent].join(" "));
+     const references=lines.querySelector("code[data-refs]");
+     const dependencies=references ? new Set(references.dataset.refs.split(" ")) : null;
+     return {el,words,dependencies};
+   });
+   return {s,items};
+ });
+ function update(){
+   const words=normalize(query.value).trim().split(/\s+/);
+   let total=0;
+   for(const {s,items} of groups){
+     let visible=0;
+     const include=!kind.value || kind.value===s.dataset.kind;
+     for(const {el,words:keys,dependencies} of items){
+       el.hidden=!(include && (!current || dependencies?.has(current)) && words.every(w=>keys.includes(w)));
+       if(!el.hidden)visible++;
+     }
+     s.hidden=!visible;
+     s.querySelector("h2 span").textContent=String(visible);
+     total+=visible;
+   }
+   get("count").textContent=total+(total===1?" match":" matches");
+ }
+ function route(){
+   let id;
+   try { id=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+   const dest=get(id);
+   current=null;
+   using.hidden=true;
+   if(dest?.matches("code[data-refs]")){
+     current=id.slice(5);
+     const record=dest.closest(".entry");
+     const original=record.matches("a")?record:record.querySelector("a");
+     const target=original.cloneNode(false);
+     target.removeAttribute("class");
+     target.textContent=dest.textContent;
+     using.replaceChildren("Direct uses of ",target,
+       ". Each declaration counts once. Includes field and constructor uses of the defining type.");
+     using.hidden=false;
+     query.value=kind.value="";
+     update();
+     get("tools").scrollIntoView();
+     return;
+   }
+   if(!dest?.matches("section,details")){update();return;}
+   query.value="";
+   kind.value=dest.closest("section").dataset.kind;
+   update();
+   if(dest.matches("details"))dest.open=true;
+   dest.scrollIntoView();
+ }
+ query.addEventListener("input",update);
+ kind.addEventListener("change",update);
+ get("reset").addEventListener("click",()=>{
+   if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+   current=null;
+   using.hidden=true;
+   query.value=kind.value="";
+   update();
+   query.focus();
+ });
+ document.addEventListener("click",ev=>{
+   const a=ev.target.closest('a[href^="#"]');
+   if(a && a.hash===location.hash)route();
+ });
+ get("tools").hidden=false;
+ addEventListener("hashchange",route);
+ route();
+})();
+</script>
+</body></html>

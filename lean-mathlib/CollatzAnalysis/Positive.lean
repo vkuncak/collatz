@@ -35,6 +35,7 @@ theorem SubspaceHeight.atTwo (st : SubspaceHeight) : SubspaceAtTwo := by
   exact exc u h U H t f p lo (large.trans_le (le_max_left _ _)) hi
     (fun i hi' => ⟨(val i hi').1,(val i hi').2.trans hi⟩)
 
+/-- A positive leading coefficient and nonnegative coefficients on all the selected columns. -/
 def PositiveForm (I : Finset ℕ) (L : Form) : Prop :=
   0 < L.1 ∧ ∀ i ∈ I, 0 ≤ L.2 i
 

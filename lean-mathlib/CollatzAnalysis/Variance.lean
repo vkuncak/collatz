@@ -21,9 +21,11 @@ section Count
 
 variable {α β : Type} (f : α → β → Prop) [∀ i s, Decidable (f i s)]
 
+/-- Count members of the finite set passing the test for this parameter. -/
 def hits (S : Finset α) (s : β) : ℕ :=
   (S.filter (fun i => f i s)).card
 
+/-- The parameters with fewer than the required number of hits. -/
 def poor (S : Finset α) (Ω : Finset β) (B : ℕ) :=
   Ω.filter fun s => 2*B*hits f S s < S.card
 

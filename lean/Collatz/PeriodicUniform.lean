@@ -3,16 +3,15 @@ import Collatz.Periodic
 /-!
 # Uniform descent on the periodic residue graph
 
-A closed walk in the modified residue graph has multiplier strictly
-below one. In symbols $3^h<2^q$ for its $q$ steps and $h$ retained odd
-multiplications. The additive constants still matter when translating
-this slope estimate into a statement about small integers.
+Take any nonempty closed walk in the residue graph for horizon $k>0$. Let $q$
+be its length and $h$ count only the retained odd multiplications
+(`Modification.periodicOdds`). Its multiplier satisfies $3^h<2^q$
+(`Modification.periodic_closed_walk`). This bounds the slope. The additive
+constants still matter for small inputs.
 
-Score an up step by 117 and a down step by -200. On every path,
-successive contracting prefixes lose at least one point per k steps,
-up to a bounded final segment. Repeating a closed walk removes the
-boundary error. The resulting strict inequality compares its exact
-multiplier with one.
+Give a retained odd step 117 points and any other step $-200$. On every path
+successive contracting prefixes lose at least one point per $k$ steps, up to a
+bounded final segment. Repeating a closed walk removes the boundary error.
 -/
 
 namespace Collatz.Modification

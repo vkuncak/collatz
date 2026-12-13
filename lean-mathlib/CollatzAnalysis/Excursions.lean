@@ -35,6 +35,8 @@ theorem counted_lower {k x n s b : ℕ} (hx : 0<x)
   unfold kappa
   linarith only [m,congrArg (fun z => z*lg 3) h]
 
+/-- A numerical condition making the gain from the chosen counts larger than the
+required power of the bit length. -/
 def Sufficient (c b s d : ℕ) : Prop :=
   0<d ∧ (c:ℝ)*961 ≤ 960*d*(kappa*((s:ℝ)-b)-s)
 
@@ -104,6 +106,8 @@ theorem exact_gain {k x n s b : ℕ} (band : bits k x) (e : falls (k+s*n) x=b*n)
   change kappa*lg x+n*(s*kappa-(b*kappa+s*(1:ℝ))) < lg (walk (k+s*n) x)
   linarith only [plus,h]
 
+/-- At length $k$ the fixed-time maximum exceeds the stated threshold and a large
+set of starts realizes the specified counts and growth properties. -/
 def Excursions (q c b s g d k : ℕ) : Prop :=
   let n := level c k
   let t := k+s*n

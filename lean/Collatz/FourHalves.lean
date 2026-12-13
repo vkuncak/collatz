@@ -3,21 +3,21 @@ import Collatz.AdjacentLanding
 /-!
 # A smaller source after four initial halvings
 
-A least failing section point cannot be divisible by 16. The proof
-constructs a smaller section point whose walk meets it. Translating back
-to indices gives a residue exclusion by solving
-$27k+20\equiv0\pmod{16}$. The word “least” does real work here. A
-merger transfers convergence from the smaller source only once we know
-that source converges.
+Suppose a section point $x$ is divisible by 16. There exists a smaller
+positive section point $y$ such that $L(x)=y$ or $L(x)=L(y)$
+(`FourHalves.first`). In both cases the two paths meet (`HasSmallerMeeting`).
+If all smaller section points reach 1, so does $x$.
 
-For every x = 20 mod 27 divisible by 16 we find a smaller positive
-member of the same section with a common future point. The finite
-part checks inverse paths on two lists of 27 arithmetic progressions.
-The adjacent-run lemma handles unbounded forward clocks.
+Writing $x=27k+20$ turns divisibility by 16 into $k\equiv4\bmod16$. Thus the
+**least** index failing to reach zero cannot be in that class
+(`FourHalves.index_least`). Another member of the same hypothetical cycle
+could still lie there.
 -/
 
 namespace Collatz
 
+/-- A smaller positive section value reaches a point on the trajectory from $x$.
+The two arrival times may differ. -/
 def HasSmallerMeeting (x : Nat) : Prop :=
   ∃ y z, 0 < y ∧ y < x ∧ InS y ∧ Reaches T x z ∧ Reaches T y z
 

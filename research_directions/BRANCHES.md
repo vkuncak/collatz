@@ -1,5 +1,29 @@
 # Consolidated branch map
 
+## 13 December 2026 · Inverse comparison with spaced falls
+
+The user requested a fresh PR while preparing to merge #63.
+The lead's active branch is `research/spaced-inverses-2026-12-13`,
+based on #63's published head `46c97697c7f55a88ff3e62a5c6c90a250dd5a4ea`.
+No additional heads were imported. [The first comparison](spaced-inverses-2026-12-13/README.md)
+keeps the shortcut time fixed. All future changes go on the new
+branch while #63 stays at the review checkpoint.
+
+[PR #64](https://github.com/vkuncak/collatz/pull/64) starts with
+the verified remote checkpoint `875193f900f54d34e1790adc206ba7cdefefa988`.
+The user merged #63. The lead verified that its published head
+is an ancestor of main at `94b698932e99c2f8ea4e11177e2ea7a927c1d39e`
+and that their trees agree. PR #64 now targets main and is ready
+for review. At `139425b7f738033e36674bd51efecf12caf55ff1` the
+[other clocks](spaced-inverses-2026-12-13/DEPTH.md) now include
+the exact optimum at every odd count up to the reference count.
+The [state comparison](spaced-inverses-2026-12-13/STATES.md)
+at `633f5c034a8d1cedccffbe78273e32e2255f9754` gives the next two
+deficits. The [section comparison](spaced-inverses-2026-12-13/SECTION.md)
+at `523944c0b1fd7839bf174026135c7866dc8768f5` identifies the only
+nearby section rival. The same branch now carries the requested
+HTML book review.
+
 ## 13 December 2026 · Word growth and the fixed-time maximum
 
 The lead verified #62's head `610f8a6` in merged main and branched

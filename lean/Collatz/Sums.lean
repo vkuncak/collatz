@@ -3,19 +3,21 @@ module
 /-!
 # Can the digits of a start limit an excursion?
 
-We are interested in large values reached with a **fixed budget of
-visits** to $20\bmod27$. A single climb from $2^k-1$ can attain
-the exponent $\kappa=\log_2 3$. A surprisingly different case is
-$2^k+1$. If we keep the number of visits bounded, the best upper
-exponent from these starts is just **one**.
+Can the digits of $x$ predict how high its trajectory goes before it has
+visited $20\bmod27$ more than $J$ times? A single climb from $2^k-1$ can
+attain the exponent $\kappa=\log_2 3$. Add two to the start. For $x=2^k+1$,
+any fixed $J$ and any $\epsilon>0$, every such endpoint is at most
+$x^{1+\epsilon}$ once $k$ is large enough
+(`CollatzAnalysis.two_power_plus_one`). This conclusion uses an explicit
+Subspace Theorem assumption (`CollatzAnalysis.SubspaceHeight`).
 
-More generally, write a start as a sum of a bounded number of
-positive terms $2^a3^b c$. Powers of two and three are free.
-We pay $u$ bits for a cofactor $c$ when $1\le c\le2^u$.
-Adding these costs gives a limit on the time available for
-long climbs. The analytic step uses the Subspace Theorem in the
-companion Mathlib project. Here we build the arithmetic shared
-by both projects.
+The difference is the availability of a short **positive** sum. Write $x$ as a
+bounded number of terms $2^a3^b c$ (`CollatzAnalysis.Column`). Powers of two
+and three are free. We pay $u$ bits for a cofactor $c$ when $1\le c\le2^u$.
+Add the costs, keeping a separate term for the extra one in $x+1$
+(`CollatzAnalysis.Expansion.cost`). The resulting budget limits the time
+available for long climbs. Here we develop the arithmetic used in the analytic
+proof.
 
 For example $104=2^3\cdot13=2^5\cdot3+2^3$. The first expression
 costs four bits. The second costs zero bits, but requires two terms.
@@ -27,14 +29,18 @@ would let every number get cost zero simply by using binary digits.
 
 namespace CollatzAnalysis
 
+/-- A positive summand written as powers of two and three times a cofactor, with a
+declared cost in bits. -/
 structure Column where
   two : Nat
   three : Nat
   core : Nat
   cost : Nat
 
+/-- The integer represented by this term, including both prime powers. -/
 def Column.val (a : Column) : Nat := 2^a.two * 3^a.three * a.core
 
+/-- The cofactor is positive and at most two to the declared cost. -/
 def Column.valid (a : Column) : Prop := 0 < a.core ∧ a.core ≤ 2^a.cost
 
 /-!
@@ -52,19 +58,26 @@ in $u$ contribute to its cost. All other terms have the ordinary
 form. This distinction is needed in the arithmetic theorem.
 -/
 
+/-- A leading multiple of a power of three followed by a list of additional terms,
+each with its own bit allowance. -/
 structure Expansion where
   u : Nat
   h : Nat
   bits : Nat
   terms : List Column
 
+/-- Add the leading term and the values of all the additional terms. -/
 def Expansion.val (e : Expansion) : Nat := e.u*3^e.h + (e.terms.map Column.val).sum
 
+/-- The leading coefficient and every cofactor are positive and fit their declared
+bit allowances. -/
 def Expansion.valid (e : Expansion) : Prop :=
   0 < e.u ∧ e.u ≤ 2^e.bits ∧ ∀ a ∈ e.terms, a.valid
 
+/-- Add all the bit allowances, charging nothing for the displayed powers of two and three. -/
 def Expansion.cost (e : Expansion) : Nat := e.bits + (e.terms.map Column.cost).sum
 
+/-- Form one plus the sum of these terms by using 1 as the leading term. -/
 def Expansion.shift (w : List Column) : Expansion := ⟨1,0,0,w⟩
 
 theorem Expansion.shift_val (w : List Column) :
@@ -78,6 +91,7 @@ theorem Expansion.shift_cost (w : List Column) :
 theorem Expansion.shift_valid {w : List Column} (h : ∀ a ∈ w, a.valid) :
     (shift w).valid := ⟨Nat.zero_lt_one,Nat.le_refl 1,h⟩
 
+/-- Increase the exponents of two and three without changing the cofactor or its cost. -/
 def Column.bump (p q : Nat) (a : Column) : Column :=
   {a with two:=p+a.two, three:=q+a.three}
 

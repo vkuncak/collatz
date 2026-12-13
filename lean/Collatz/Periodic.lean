@@ -4,16 +4,17 @@ import Collatz.Sparse.Interval
 /-!
 # A periodic modification with a contracting prefix on every graph path
 
-Fix a horizon $k>0$ instead of varying it with the input size. Test
-whether every prefix through $k$ satisfies $317h\ge200t$. Since the
-first $k$ parities depend only on the low $k$ bits, this modification
-is periodic in the choice of branch. The values of the map itself
-remain unbounded as its input varies.
+Fix a horizon $k>0$. From $x$, count the odd inputs $h$ in each prefix of
+length $t\le k$. If $317h\ge200t$ for **every** such prefix
+(`Modification.periodicChange`), replace the next step by
+$\lfloor(x+1)/2\rfloor$. Otherwise take the original shortcut
+(`Modification.periodicStep`).
 
-Keep the original step if any original prefix of length at most k loses
-score. Otherwise remove the up step at this residue. A path may choose
-different lifts at different steps. Each lift preserves the odd count
-for the remaining part of the prefix under consideration.
+The decision repeats modulo $2^k$ because the parities depend only on the low
+$k$ bits. Draw an edge between two residues whenever some actual input
+realizes that transition (`Modification.periodicEdge`). Different edges along
+a path may come from different integers, so a bound for every graph path has
+to allow this extra choice.
 -/
 
 namespace Collatz.Modification
@@ -33,6 +34,8 @@ instance (k x : Nat) : Decidable (periodicChange k x) := by
 def periodicUp (k x : Nat) : Nat :=
   if periodicChange k x then 0 else x%2
 
+/-- At positions selected by the length-$k$ prefix test round half the input up.
+Elsewhere use the shortcut. -/
 def periodicStep (k x : Nat) : Nat :=
   if periodicChange k x then (x+1)/2 else T x
 
@@ -40,6 +43,7 @@ def periodicStep (k x : Nat) : Nat :=
 def periodicEdge (k x y : Nat) : Prop :=
   ∃ z : Nat, z%2^k = x ∧ periodicStep k z % 2^k = y
 
+/-- Every successive pair follows the specified edge relation at depth $k$. -/
 def periodicPath (k : Nat) (p : Nat → Nat) : Prop :=
   ∀ i, periodicEdge k (p i) (p (i+1))
 

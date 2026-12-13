@@ -4,13 +4,14 @@ import Collatz.Index
 /-!
 # The common suffix of the two inverse branches
 
-Let $4f+3=3^d w$ with $3\nmid w$. An inverse construction can use
-one of two final pairs of parities after $d$ odd inputs. The proof
-`suffix` checks both the endpoint and the absence of intermediate stops.
-The latter is essential when we want $F(k)=f$ in **one** return.
+Let $4f+3=3^d w$ with $3\nmid w$, and put $P=2^d w$. To reach $27f+20$ we can
+join the path at one of two values $u$, given by $u+1=27P$ or $u+1=9P$. Both
+paths begin with $d$ odd inputs. They finish with $00$ or $01$ respectively.
 
-A run of d odd steps reaches one of two states whose last two steps
-are 00 or 01. Both end at the same point of the section.
+The suffix theorem (`MinimumTail.suffix`) checks the endpoint and rules out
+every earlier stop from $u$ onwards. This second check is essential. A route
+passing a section point earlier could require more than one landing to reach
+the target.
 -/
 
 namespace Collatz.MinimumTail

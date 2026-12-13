@@ -3,14 +3,13 @@ import Collatz.BalanceGap
 /-!
 # A second and a third source, one unit apart
 
-Suppose the original path starts $1^A01$. We can meet the path
-at the same balance in two extra steps in two ways. One path
-begins with $01$ and joins at the start. The other begins with
-$1^{A+2}00$ and joins just after the displayed $01$.
+Keep $b=1$ and $x>26$ in `Padded.Setup`, and let the tail begin with `01`. We
+can meet the path at the same balance in two extra steps in two ways. One path
+begins with `01` and joins at $x$. The other begins with $1^{A+2}00$ and joins
+just after the displayed `01` of the original $1^A01$.
 
-For the long climbs considered here **these are all the
-possibilities** at two extra steps. In particular the second
-and third sources differ by exactly one. We will also see why
+These are **all the possibilities** at two extra steps. The second and third
+sources differ by exactly one (`Padded.FirstThree`). We will also see why
 neither starts in the landing section when the original path does.
 -/
 

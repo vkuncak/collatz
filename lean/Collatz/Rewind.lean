@@ -6,11 +6,11 @@ import Collatz.Record
 /-!
 # Why would two paths meet?
 
-We now fix the endpoint and the balance (number of rises minus
-number of falls). Equal balances allow different durations. Every
-extra fall in the rival costs it one more rise, hence two extra
-steps. No condition is imposed on where it started, how it got
-to this balance, or how many times it passed the endpoint.
+We now look for a second path to the same endpoint with the same **balance**,
+the number of rises minus the number of falls (`Padded.Meets`). Equal balances
+allow different durations. Every extra fall in the rival costs it one more
+rise, hence two extra steps. No condition is imposed on where it started, how
+it got to this balance, or how many times it passed the endpoint.
 
 A useful way of comparing the two paths is to run part of a
 rival backwards. Use the shifted coordinate $X=x+1$. Subtract
@@ -28,6 +28,8 @@ namespace Collatz.Padded
 
 open WordGrowth ShiftBridge Record
 
+/-- Both paths end at the same value with the same number of rises minus falls.
+Their durations may differ. -/
 def Meets (x t y u : Nat) : Prop :=
   walk u y = walk t x ∧ excess u y = excess t x
 
@@ -47,6 +49,7 @@ theorem Meets.diff {x t y u : Nat} (m : Meets x t y u) :
   have := split_count u y
   omega
 
+/-- Signed subtraction of two natural numbers, retaining negative answers. -/
 def difference (a b : Nat) : Int := (a : Int)-b
 
 theorem rewind (y p U : Nat) :
@@ -172,6 +175,8 @@ at least $h+1$ rises. Its first contribution alone would be at
 least $3^{h+1}$. This proves minimality whenever $C<3^{h+1}$.
 -/
 
+/-- Among paths of length $\ell$ with the same shifted correction, the one
+starting at $a$ uses as few falls as possible. -/
 def Minimal (l a : Nat) : Prop :=
   ∀ z : Nat, C l z = C l a → falls l a ≤ falls l z
 

@@ -5,17 +5,20 @@ import Collatz.LandingBalance
 
 ## When two paths meet at different times
 
-Write down the affine endpoint equations for two paths of lengths
-$s<t$ ending at $y$. If the longer source $q$ satisfies
-$3^{t+2}\mid4q+1$, the shorter source cannot satisfy the same
-divisibility under the bounds in `unequal_clocks`. Align the two powers
-of two in the equations and compare the remaining small constants
-modulo $3^{t+2}$.
+Suppose $T^s(p)=T^t(q)$ with $s<t$. If $3^{t+2}\mid4q+1$, then the shorter
+source $p$ has weight strictly below $t$ (`LandingBalance.shorter_weight`). To
+see the arithmetic obstruction, align the powers of two in the two affine
+equations and compare the remaining constants modulo $3^{t+2}$
+(`LandingBalance.unequal_clocks`).
 
-The last theorem applies this comparison to two consecutive returns.
-It requires, among other hypotheses, a second landing of weight one.
-The open issue is how to force useful comparisons along an arbitrary
-trajectory. None of the local bounds proves universal convergence.
+Now let $x,p=L(x)$ be in $S$, put $y=L(p)$, assume $w(y)=1$ and take $s=g(p)$,
+where $g$ is the landing delay. Retain the meeting and divisibility conditions
+above, and suppose every input on both returns exceeds 32. Then
+$2^{s+g(x)}y^5\le2^{4t}x^5$ (`LandingBalance.two_returns`). These are
+hypotheses about particular paths.
+
+**Open question** How could we force comparisons with these hypotheses along
+an arbitrary trajectory avoiding 1?
 -/
 
 namespace Collatz.LandingBalance

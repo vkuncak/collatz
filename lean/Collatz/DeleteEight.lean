@@ -3,11 +3,14 @@ import Collatz.FourHalves
 /-!
 # A sharp first-landing replacement outside the multiples of eight
 
-Now allow a replacement to be larger, provided that it lies outside the
-class being removed and has exactly the same image. For $k\equiv4$
-modulo 8, either $F(k)<k$ or there is such a replacement $j\le4k+3$.
-The bound makes a search for $j$ finite. A replacement larger than $k$
-cannot be fed into the previous least-counterexample argument.
+We now ask a different question. Can we remove a class of sources and still
+represent its nondecreasing edges? A replacement for $k$ must lie outside the
+omitted class and have exactly the same image under $F$ (`indexStep`).
+
+For $k\equiv4\bmod8$, either $F(k)<k$ or some $j\not\equiv4\bmod8$ satisfies
+$j\le4k+3$ and $F(j)=F(k)$ (`DeleteEight.replace_index`). This makes a search
+for $j$ finite. If $j$ is larger than $k$, knowing that all smaller indices
+converge says nothing about $j$.
 -/
 
 namespace Collatz.DeleteEight

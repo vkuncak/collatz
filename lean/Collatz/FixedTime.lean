@@ -3,16 +3,15 @@ import Collatz.Basic
 /-!
 # How high can we be at a fixed time?
 
-Imagine a race. Put every positive number with $k$ binary digits on
-the starting line. Advance them all by the shortcut rule $T$, one
-step at a time. At the sound of a bell, read off the largest number
-on the board. For $k\ge 1$ we call this number
+Write down all the positive integers with $k$ binary digits. Advance each one
+by the shortcut rule $T$, one step at a time. After step $t$, which value is
+largest? For $k\ge1$ the **fixed-time maximum** (`WordGrowth.M`) is
 
 $$
 \boxed{M(k,t)=\max_{2^{k-1}\le x<2^k} T^t(x).}
 $$
 
-Here $t$ counts **exactly** how many steps elapsed when the bell rang.
+We read the largest value after **exactly** $t$ steps.
 We keep applying $T$ even after a visit to 1. For example, with three
 binary digits the possible starts are 4, 5, 6 and 7. Read each row
 across for a single orbit and each column down for a single time.
@@ -36,17 +35,18 @@ to 91, while 27 has just reached 242.
 
 ## Defining a maximum in Lean
 
-The predicate `bits k x` says that $x$ belongs to the starting
-interval. The function `scan f a r` compares the values of $f$ from
-$a$ through $a+r$, including both ends. For our race we set
-$f(x)=T^t(x)$ and scan $2^{k-1}$ starts. The proof has two jobs.
-Some start must attain the answer and every start must be bounded
-by it. This specification leaves room for ties and for faster
-searches later.
+The starting interval is the set of $k$-bit numbers (`WordGrowth.bits`). The
+helper `scan f a r` compares the values of $f$ from $a$ through $a+r$,
+including both ends. Here $f(x)=T^t(x)$ and we scan $2^{k-1}$ starts. The
+proof has two jobs. Some start must attain the answer and every start must be
+bounded by it (`WordGrowth.maximum`). This specification leaves room for ties
+and for faster searches later.
 -/
 
 namespace Collatz.WordGrowth
 
+/-- The positive integer $x$ has exactly $k$ binary digits. For $k=3$ the
+possibilities are 4 through 7. -/
 def bits (k x : Nat) : Prop := 2^(k-1) ≤ x ∧ x < 2^k
 
 private def scan (f : Nat → Nat) (a : Nat) : Nat → Nat
@@ -125,14 +125,17 @@ theorem excursion_iff {k : Nat} (hk : 0 < k) (B : Nat) :
     exact ⟨t,Nat.le_trans h ((maximum hk t).2 x size)⟩
 
 /-!
-## Which questions are open?
+## Models and the actual integers
 
-For large $x$, how large can the exponent $\log H(x)/\log x$ get?
+**Open question** Is $\limsup_{x\to\infty}\log H(x)/\log x=2$?
+The limit superior asks how large the exponent can be along
+arbitrarily large starting values.
+
 Kontorovich and Lagarias report a limiting upper exponent of 2
 for a **random walk model** (Theorem 4.3, after Lagarias and Weiss).
 For the actual integers that value is their Conjecture 4.2. A
 theorem about typical starts, such as [Inselmann's Theorem 1.1](https://arxiv.org/abs/2402.03276),
-allows rare starts to win the race.
+allows rare starts to grow much higher.
 
 **A familiar starting point.** The run from $2^k-1$ is elementary.
 Every odd input multiplies the shifted value $x+1$ by $3/2$.
@@ -141,8 +144,8 @@ $t\le k$. Compare [Helmdach, §3](https://doi.org/10.5281/zenodo.20006877)
 for the odd-to-odd version. Our clock counts one more rise, the
 arrow into the even number $3^k-1$.
 
-**What we develop here.** Chapter 3 asks what happens when the bell
-rings later. We prove an exact test. For $n+2\le k$,
+**What we develop here.** Chapter 3 asks what happens after the first
+$k$ steps. We prove an exact test. For $n+2\le k$,
 
 $$
 M(k,k+3n)\ge \tfrac12 3^k(9/8)^n
@@ -151,10 +154,13 @@ $$
 holds precisely when some start in the interval encounters at most
 $n$ even inputs in those $k+3n$ steps. We construct examples for
 every $n$, with $k$ potentially very large compared with $n$.
-Making $n$ a fixed positive fraction of $k$ for arbitrarily large
-$k$ would beat the exponent $\log_2 3$. The fixed-time test and
+The fixed-time test and
 construction are our contributions here. We make no claim of
 priority for the definition of $M$ or the elementary run formula.
+
+**Open question** Can we attain this threshold for arbitrarily
+large $k$ with $n$ at least a fixed positive fraction of $k$?
+That would improve the exponent $\log_2 3$ by a fixed amount.
 
 **A preview of the counting result.** How much can the best
 column beat $3^k$ by, at a typical length? Write

@@ -5,15 +5,15 @@ import Collatz.Repetitions
 
 ## A reusable return algorithm
 
-Give the algorithm a decidable property $P$ of indices. `IndexHits`
-supplies the missing termination argument, saying that each index
-eventually reaches zero or a point satisfying $P$. Advance once, then
-search. This construction works with many different $P$ and lets us
-prove the first-return properties once.
+Give the algorithm a decidable property $P$ of indices. The hypothesis
+(`IndexHits`) says that every positive shortcut orbit avoiding 1 has a visit
+to $S$ whose index satisfies $P$. Applied after any finite beginning, this
+guarantees termination of the following search.
 
-A proof that every nonconvergent shortcut orbit visits an index satisfying
-`P` suffices to define a total first-return algorithm. Search ends at zero
-on a converging orbit if no earlier index satisfies `P`.
+Start at an index $k$. Take one step of $F$, then continue until the index is
+zero or satisfies $P$. The delay (`IndexHits.gap`) counts applications of $F$.
+The output (`IndexHits.step`) is the index found. Proving this construction
+once lets us reuse the same return algorithm for each new test.
 -/
 
 namespace Collatz

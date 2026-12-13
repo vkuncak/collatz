@@ -13,9 +13,12 @@ namespace CollatzAnalysis
 
 open Finset Collatz Collatz.SharedPrefix Collatz.Coordinated Collatz.WordGrowth
 
+/-- The set of binary residue classes of the shifted starts after adjoining the
+common prefix to each suffix. -/
 def roots (P : ℕ) (W : Finset (List Bool)) :=
   W.image (fun w => root (lead P ++ w))
 
+/-- Every word in the family has length $L$ with exactly $e$ falls. -/
 def Suffixes (L e : ℕ) (W : Finset (List Bool)) : Prop :=
   ∀ w ∈ W, w.length = L ∧ rises w + e = L
 
@@ -32,11 +35,14 @@ theorem root_set {L P e : ℕ} {W : Finset (List Bool)} (p : 0 < P)
   intro w hw v hv h
   exact root_inj p ((words w hw).1.trans (words v hv).1.symm) h
 
+/-- Reconstruct a starting integer from a shifted residue and the number $m$ of initial rises. -/
 def start (L P m R : ℕ) := 2^m*(slope (L+P) m*R % 2^(L+P))-1
 
+/-- Keep the roots whose transformed residues fall inside the required size window. -/
 def selected (L P m : ℕ) (W : Finset (List Bool)) :=
   (roots P W).filter (fun R => window (2^(L+P)) (2^L) R (slope (L+P) m))
 
+/-- Convert the selected residues to the set of actual starting integers. -/
 def starts (L P m : ℕ) (W : Finset (List Bool)) :=
   (selected L P m W).image (start L P m)
 

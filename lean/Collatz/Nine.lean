@@ -2,29 +2,55 @@ import Collatz.Accelerate
 import Collatz.Hit
 
 /-!
+# Chapter overview
+
+If a trajectory never reached 1, it would keep giving us longer
+histories. In Chapter 6 we compared starts that gave the same
+first landing. Here we compare ever longer paths.
+
+The new coordinate is $9n-1$ for $n>0$ (`Nine.point`), so the
+selected numbers have remainder 8 modulo 9. This is a different
+section from $27k+20$. We also introduce a different clock.
+Give an odd input a score of $+1$ and an even input $-1$.
+The running sum is the **balance** (`Record.excess`).
+Stop at 1 or the first time the balance reaches $+1$.
+This is a **record** of the balance, even when the current
+number is smaller than a number visited earlier.
+
+One record step on indices (`Record.step`) can pass earlier
+visits to the section. When we compare starts after $k$ record
+steps (`Record.K`), we must therefore preserve this count.
+We will see what a least starting point would force.
+
+**Open question** Can one fixed start stay least for a positive
+output at every record depth? We prove that ruling this out is
+equivalent to the Collatz conjecture (`Record.intersection_empty_iff`).
+-/
+
+/-!
 # First return to 8 modulo 9
 
-We now use a **different section and different indices**. A positive
-index $n$ represents $9n-1$, in the class 8 modulo 9. Zero stands for
-termination at 1. For example $n=2$ represents 17. Its next value 26
-is already in this section and has index 3.
+We change section and indices here. A positive $n$ now represents $9n-1$
+(`Nine.point`). Zero represents 1. For example $n=2$ stands for 17. Its
+shortcut successor 26 is already in the class $8\bmod9$ and has index 3.
 
-There are two useful times to sample such a walk. The first is the
-first positive return to this class or to 1. The second depends on
-the entire list of parities seen so far.
-
-The section is parameterized by `v + 1 = 9*n`. A first positive return
-can increase only along the parity words 1 and 011 (in chronological
-order). All other words contract, uniformly in their length.
+There are two ways to sample this walk. First take the next positive-time
+visit to 1 or to this class (`Nine.landing`). On indices the resulting map
+(`Nine.step`) grows exactly for positive even $n$ and for $n\equiv7\bmod8$
+(`Nine.step_growth_iff`). These cases give the words $1$ and $011$ in
+execution order. The second sampling rule, below, may pass over earlier
+visits.
 -/
 
 namespace Collatz.Nine
 
+/-- The state is 1 or lies in the residue class $8\bmod9$. -/
 def Stops (x : Nat) : Prop := x = 1 ∨ x%9 = 8
 
 instance (x : Nat) : Decidable (Stops x) :=
   inferInstanceAs (Decidable (x = 1 ∨ x%9 = 8))
 
+/-- The earliest strictly positive time at which we reach 1 or the class $8\bmod9$. -/
 def First (v t : Nat) : Prop :=
   0 < t ∧ Stops (walk t v) ∧ ∀ i, 0 < i → i < t → ¬ Stops (walk i v)
 
@@ -59,6 +85,7 @@ theorem rank_drop {x : Nat} (hx : 0 < x) (h : ¬ Stops x) :
   unfold Stops T at *
   split <;> repeat' first | split | omega
 
+/-- Skip intermediate states until the shortcut reaches 1 or the residue class $8\bmod9$. -/
 def rule : Acceleration T where
   guard x := 0 < x ∧ ¬ Stops x
   test x := inferInstanceAs (Decidable (0 < x ∧ ¬ Stops x))
@@ -241,8 +268,10 @@ The terminal point 1 has index zero. All other points on the section have
 the form `9*n-1` with positive `n`.
 -/
 
+/-- Decode a positive index $n$ as $9n-1$. Index zero represents the terminal state 1. -/
 def point (n : Nat) : Nat := if n=0 then 1 else 9*n-1
 
+/-- Take the first positive visit to 1 or $8\bmod9$ and return its index. -/
 def step (n : Nat) : Nat := index (landing (point n))
 
 theorem point_pos (n : Nat) : 0 < point n := by unfold point; split <;> omega

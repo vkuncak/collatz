@@ -3,16 +3,15 @@ import Collatz.Sparse.Basic
 /-!
 # Counting ternary addresses of shortcut endpoints
 
-For a fixed word of parities, $2^t y=3^h x+c$, with $c$ determined
-by the word. Reducing modulo $3^h$ erases the initial value $x$.
-Division by $2^t$ is legal here because 2 and 3 are coprime. We
-can therefore count possible endpoint remainders by counting words.
-Different words can give the same remainder, which only helps an
-upper bound.
+Fix a word of $t$ parities with $h$ odd inputs. Its endpoint $y$ satisfies
+$2^t y=3^h x+c$, where the word determines $c$. Modulo $3^h$ the initial value
+$x$ disappears and $2^t$ is invertible. The word therefore specifies a single
+remainder of $y$.
 
-With h odd inputs, a parity word determines the endpoint modulo 3^h.
-Enumeration proceeds from the last letter so an odd step gains one
-ternary digit of precision. Leading even steps can be omitted.
+Call this remainder an **address**. At depth $d$ we use $h=d-3$ and list the
+addresses allowed by the length bound (`Sparse.addresses`). Different words
+may give the same address. Even counting repetitions, the twentieth power of
+the list length is at most $3^{19d}$ (`Sparse.address_bound`).
 -/
 
 namespace Collatz.Sparse

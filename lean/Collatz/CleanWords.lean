@@ -12,10 +12,12 @@ any further rises. Halving gives 22 or 13 respectively. The
 following rise gives 20 in both cases. None of the intermediate
 residues is 1 or 20.
 
-The rule works repeatedly. Start with at least one rise, put at
-least two rises between falls, and stop one rise after the last
-fall. Each fall and the very next rise finish one return. Every
-remaining rise belongs to the next return. For example
+The rule works repeatedly. Start with at least one rise, put at least two
+rises between falls, and stop one rise after the last fall
+(`CleanReturn.script`). Each fall and the next rise finish one return. Every
+remaining rise belongs to the next return. This identifies the shortcut time
+and the number of iterations of `landing` on the same path
+(`CleanReturn.Chain`). For example
 
 $$
           11101\,1101\,01
@@ -31,6 +33,7 @@ namespace Collatz.CleanReturn
 
 open Coordinated WordGrowth Spacing
 
+/-- Add $r+1$ initial rises and finish with a fall and a rise around the chosen word. -/
 def script (r : Nat) (w : List Bool) :=
   List.replicate (r+1) true ++ (w ++ [false,true])
 
@@ -91,6 +94,8 @@ theorem from_script {x r : Nat} (p : InS x) (h : matchesWord x (script r [])) :
   have len : gap x=(script r []).length := by omega
   exact ⟨len,p,by rwa [c.2],by rw [len,falls,count]; omega⟩
 
+/-- Exactly $n$ first returns in $t$ shortcut steps, with each departure the least
+one-fall predecessor of its landing. -/
 def Chain (x t n : Nat) : Prop :=
   InS x ∧ landingTime x n=t ∧ InS (orbit landing n x) ∧ Greedy x n
 

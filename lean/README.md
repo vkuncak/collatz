@@ -14,8 +14,22 @@ stays independent of Mathlib.
 modular return test and sharp growth bound, and develops certified search
 before the research chapters. Open `book/index.html` locally and click any
 Lean name for its statement and proof. The prose lives in the Lean files.
-[Results by question](book/results.html) groups non-subsumed conclusions
-separately from the complete [lemma index](book/lemma-index.html).
+[Results by question](book/results.html) groups the strongest conclusions
+under each set of hypotheses. [Search Lean](book/lemma-index.html) includes public definitions,
+theorems and lemmas in the core and Mathlib projects.
+[Related work](book/related-work.html) has a thematic reading guide and
+[searchable references](book/related-work.html#bibliography).
+The HTML book and Lean sources are authoritative. The [print edition](book/README.md#print-edition)
+is a conventional PDF fallback generated from the same pages.
+
+The [statement register](book/statements.html) links the guide and report
+back to the book. In Chapter 2, [`rank_linear`](Collatz/Rank.lean)
+bounds the initial search by $128x$. [`terminal_fibre`](Collatz/Branches.lean)
+proves the [inverse description](../research_directions/landing-dynamics-2026-12-12/INVERSE.md)
+of all positive inputs that land at 1 in one jump. Only 20 and 128 are
+in the section. Use `lake build Collatz.Index` and
+`lake env lean CheckReader.lean` to reproduce the
+[axiom inventory](reader_verification.txt).
 
 The new [trace](Collatz/Trace.lean), [growth](Collatz/GrowthLab.lean)
 and [search](Collatz/SearchLab.lean) lessons share the namespace
@@ -87,6 +101,24 @@ gives [the complete list near the minimum](../research_directions/word-growth-20
 See the [signed comparison](rewind_verification.txt), [price](fixed_balance_verification.txt),
 [all times](balance_gap_verification.txt) and [first three](two_rivals_verification.txt)
 axiom checks.
+
+[Dominance](Collatz/Dominance.lean) gives the two smallest
+starts at a fixed shortcut time for words with spaced falls.
+See the [argument](../research_directions/spaced-inverses-2026-12-13/README.md) and
+[axiom checks](dominance_verification.txt).
+
+[OddFront](Collatz/OddFront.lean) and [RiseDeficit](Collatz/RiseDeficit.lean)
+cover [other arrival clocks](../research_directions/spaced-inverses-2026-12-13/DEPTH.md).
+See the [odd depth](odd_front_verification.txt) and
+[price](rise_deficit_verification.txt) checks.
+
+[RivalStates](Collatz/RivalStates.lean) and [TwoDeficits](Collatz/TwoDeficits.lean)
+give [all seven formulas](../research_directions/spaced-inverses-2026-12-13/STATES.md)
+for rivals with one or two fewer rises. See the [transition](rival_states_verification.txt)
+and [classification](two_deficits_verification.txt) checks.
+
+[FiveSources](Collatz/FiveSources.lean) proves [the complete list in a time or size bound](../research_directions/spaced-inverses-2026-12-13/SECTION.md),
+including the extra visit. See the [checks](five_sources_verification.txt).
 
 ## Growth at fixed time
 
@@ -304,13 +336,13 @@ is lexicographically least. The source is $9n-1$ for index $n$.
 
 | Lean module | What is verified |
 |---|---|
-| [Optimum](Collatz/Optimum.lean) | Decidable comparison, existence of an optimum, preservation on all prefixes, transfer of failure |
+| [Optimum](Collatz/Optimum.lean) | Two explicit unequal-time matches (`comparison_examples`), decidable comparison, existence of an optimum, preservation on all prefixes, transfer of failure |
 | [Gain](Collatz/Gain.lean) and [Inflation](Collatz/Inflation.lean) | Growth of the winning source, rational block bound |
 | [Horizon](Collatz/Horizon.lean) | `Collatz.Optimum.criterion22` reduces Collatz to reaching 1 or losing optimality by $2^{22}$ times the bit length of each positive index. It proves the implication only. |
 | [Premerge](Collatz/Premerge.lean) | `Collatz.Premerge.classification` characterizes arms with common bits followed by a 0 versus 1 merger using a signed trajectory to −1 |
 | [PowerLift](Collatz/PowerLift.lean) | `Collatz.PowerLift.exists_pow` finds a power of three for every target 3 modulo 8 in any full period at binary precision at least three |
 
-Reproduce the [20 axiom checks](optimum_verification.txt) with
+Reproduce the [21 axiom checks](optimum_verification.txt) with
 the existing interval build available.
 
 ```sh

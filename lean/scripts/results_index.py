@@ -15,7 +15,7 @@ KINDS = {"lean": "Lean", "written": "Written proof", "mixed": "Written proof wit
          "analysis": "Lean with Mathlib"}
 
 
-def analysis_panel(root: Path, name: str, anchor: str) -> str:
+def analysis_panel(root: Path, name: str, anchor: str, library) -> str:
     """Include a self-contained, offline disclosure from the optional project."""
     file, _, theorem = name.partition(".")
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", file) or not theorem:
@@ -28,10 +28,11 @@ def analysis_panel(root: Path, name: str, anchor: str) -> str:
     if len(found) != 1:
         raise reader.RenderError(f"Missing or ambiguous Mathlib declaration {name} for {anchor}")
     decl = found[0]
-    code = escape(text[decl.start:decl.end].rstrip())
+    code = library.code('lookup-' + decl.qualified_name, PAGE)
+    users = library.used_by('lookup-' + decl.qualified_name, PAGE)
     return (f'<details class="analysis-code" id="math-{anchor}-{escape(name)}">'
-            f'<summary><code>{escape(theorem)}</code></summary>'
-            f'<p class="scope">{escape(path)}</p><pre><code>{code}</code></pre></details>')
+            f'<summary data-analysis="{escape(decl.qualified_name)}"><code>{escape(theorem)}</code></summary>'
+            f'<p class="scope">{escape(path)}</p>{users}<pre><code>{code}</code></pre></details>')
 
 
 def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, output: Path) -> dict:
@@ -45,6 +46,7 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
     sections, totals = defaultdict(list), Counter()
     definitions = set()
     expressions = 0
+    featured = 0
     for row in paths:
         anchor = row["id"]
         chapter = row["chapter"]
@@ -76,24 +78,40 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
             entry = entries[name]
             linked.add(name)
             links.append(f'<a href="{escape(entry.target.href(PAGE))}">{escape(name)}</a>')
-        note = "".join(analysis_panel(book.parents[1], name, anchor) for name in analysis)
+        note = "".join(analysis_panel(book.parents[1], name, anchor, references.library) for name in analysis)
         if row.get("subsumes"):
             covered.update(row["subsumes"])
             note += '<p class="scope">Includes ' + ", ".join(
                 f'<a href="{escape(entries[name].target.href(PAGE))}">{escape(name)}</a>'
                 for name in row["subsumes"]) + '.</p>'
+        if row.get("also") and not source:
+            raise reader.RenderError(f"List the main written proof first at {anchor}")
         if source:
             root = book.parents[1]
-            path = (root / source).resolve()
-            if not path.is_relative_to(root) or not path.is_file():
-                raise reader.RenderError(f"Missing written source for {anchor}: {source}")
-            note += f'<p class="scope">Repository proof <code>{escape(source)}</code></p>'
-        statement, _, _, meta = reader.render_markdown(row["statement"], "result-" + anchor)
+            for filename in [source] + row.get("also", []):
+                path = (root / filename).resolve()
+                if not path.is_relative_to(root) or not path.is_file():
+                    raise reader.RenderError(f"Missing written source for {anchor}: {filename}")
+                url = "https://github.com/vkuncak/collatz/blob/main/" + filename
+                note += (f'<p class="scope">Written proof · <code><a href="{escape(url)}">'
+                         f'{escape(filename)}</a></code></p>')
+        statement, _, _, meta = reader.render_markdown(row["statement"], "result-" + anchor,
+                                                        references=references, page=PAGE)
         expressions += meta["rendered_expression_count"]
+        if "open" in row:
+            if not row["open"].endswith("?") or "\n" in row["open"]:
+                raise reader.RenderError(f"Expected one question after {anchor}")
+            prompt, _, _, q = reader.render_markdown("**Open question** " + row["open"],
+                                                       "question-" + anchor, references=references, page=PAGE)
+            note += prompt
+            expressions += q["rendered_expression_count"]
+        feature = ' data-featured="true"' if row.get("featured") else ""
+        featured += bool(feature)
+        label = '<span class="no-lean">[NoLean]</span> ' if source else ""
         sections[chapter].append(
-            f'<article id="r-{anchor}" data-kind="{kind}">'
+            f'<article id="r-{anchor}" data-kind="{kind}"{feature}>'
             f'<div class="type {kind}">{KINDS[kind]}</div>'
-            f'<h3><a href="#r-{anchor}">{escape(row["title"])}</a></h3>'
+            f'<h3><a href="#r-{anchor}">{label}{escape(row["title"])}</a></h3>'
             f'<div class="body">{statement}</div>'
             f'<div class="theorems">{"".join(links)}</div>{note}</article>')
     if covered & linked:
@@ -102,14 +120,15 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
         raise reader.RenderError("The results index must cover every chapter")
     options = "".join(f'<option value="{c}">{c}. {escape(labels[c])}</option>' for c in labels)
     blocks = "".join(
-        f'<section data-chapter="{c}"><h2><a href="Chapter{c:02d}.html">'
+        f'<section data-chapter="{c}" id="chapter-{c}"><h2><a href="Chapter{c:02d}.html">'
         f'{c:02d} &nbsp; {escape(labels[c])}</a></h2>{"".join(sections[c])}</section>' for c in labels)
     template = (Path(__file__).parent / "results.html").read_text(encoding="utf-8")
     for key, value in {
         "katex-css": reader.embedded_katex_css(), "katex-js": reader.embedded_katex_js(),
-        "count": str(len(seen)), "options": options, "sections": blocks,
+        "open-css": reader.OPEN_QUESTION_STYLE,
+        "count": str(len(seen)), "featured": str(featured), "options": options, "sections": blocks,
     }.items():
         template = template.replace(f"<!-- {key} -->", value)
     output.write_text(template, encoding="utf-8")
-    return {"entries": len(seen), "proofs": dict(totals), "linked_lemmas": len(linked),
+    return {"entries": len(seen), "highlights": featured, "proofs": dict(totals), "linked_lemmas": len(linked),
             "linked_definitions": len(definitions), "subsumed": sorted(covered), "expressions": expressions}

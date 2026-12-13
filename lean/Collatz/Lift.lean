@@ -9,15 +9,13 @@ Adding $2^t m$ to the input preserves each of these choices. A halving
 divides the difference by two, and an odd step also triples it. After
 $t$ steps with $h$ odd inputs the difference is $3^h m$.
 
-To keep the same remainders modulo 27 as well, start with a difference
-of $27\cdot2^t m$. For our example this yields
-$F(1+64m)=6+243m$ for every natural $m$. Check the exponent 5 by
-counting the odd inputs in the row for 47. The nonterminal hypothesis
-of `landing_branch` matters because equality to 1 is a separate test.
-
-A first return to the section persists on a whole arithmetic progression.
-The extra factor of 27 preserves section membership at every intermediate
-time. Increasing the initial value also prevents an earlier stop at 1.
+For a jump, the intermediate remainders modulo 27 matter too. Start with a
+difference of $27\cdot 2^t m$ to preserve them through time $t$. The larger
+path cannot hit 1 earlier. If the original landing belongs to $S$, the larger
+path returns to $S$ at the same time (`landing_lift`). Dividing the output
+difference by 27 proves the formula for $F$ (`landing_branch`). A terminal
+landing at 1 needs separate treatment because being equal to 1 is stronger
+than having its remainder.
 -/
 
 namespace Collatz

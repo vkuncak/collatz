@@ -503,3 +503,72 @@ these fast-growing paths can be extremal in a second sense, even
 when the comparison looks back to the very start. The balance
 requirement is essential. See [the proof](../research_directions/word-growth-2026-12-13/SECOND.md)
 and [the Lean example](../lean/Collatz/TwoRivals.lean).
+
+## What if we keep only the time and endpoint?
+
+A surprisingly short test works. Start with two rises and put at
+least two rises between each pair of falls. At every positive
+time $i$ along this path, the two smallest starts reaching
+$T^i(x)$ in $i$ steps are exactly $x$ and $3x+1$.
+
+For example, 7 takes five steps to 20 via 11, 17, 26 and 13.
+The next smallest start is 22. It joins at 11. Why can no
+start from 8 through 21 join in time? With the same number of
+rises a rival must have the same first two bits and differ by
+less than four. With fewer rises it needs at least triple our
+start. The [inductive proof](../research_directions/spaced-inverses-2026-12-13/README.md)
+also shows that more rises are impossible. This works even
+when there are many falls for each initial rise.
+
+## What if we fix the number of rises?
+
+Trace back from the endpoint to the input of the last rise,
+then to the input of the previous rise, and so on. Each stop
+gives the smallest possible start and the shortest possible time
+for that many rises. You can allow arbitrary extra halvings.
+
+For the path $7\to11\to17\to26\to13\to20$ the answers at rise
+counts $0,1,2,3,4$ are $20,13,17,11,7$. Notice that going from
+one rise to two increases the least start. The extra rise also
+forces us to include a fall.
+
+If we allow **at most** four rises, the first two sources are
+now 7 and 11. In general the second is $T^3(x)$ when the word
+starts with $110$, and $T(x)$ otherwise. This extends Lee's
+comparison for the repeated word $110$ to unequal climbs.
+[Proof and reference](../research_directions/spaced-inverses-2026-12-13/DEPTH.md) ·
+[Formalization](../lean/Collatz/OddFront.lean).
+
+## A hole between two possible starts
+
+Go from 27 to 182 in ten steps. The reference word $1101111101$
+has eight rises. We can also reach 182 in ten steps from 250
+and 252, each with six rises. Why is 251 missing?
+
+For any word with two rises before every fall, the complete menu
+at two fewer rises is $9x+5,9x+6,9x+7,9x+9,9x+10$. Which ones
+work depends only on the beginning and on whether the word has a
+fall followed by a rise, sometimes after the first block. The
+omission of $9x+8$ explains 251.
+
+Here is the useful trick. Remember the number of missing rises
+and the difference between the proposed start and its theoretical
+minimum. After reading either $1$ or $110$ we can update those
+two integers without knowing $x$. Lean verifies a closed set
+of 57 impossible pairs. This excludes whole families for arbitrary
+word lengths. See [the seven exact tests](../research_directions/spaced-inverses-2026-12-13/STATES.md)
+and [the example in Lean](../lean/Collatz/TwoDeficits.lean).
+
+## Can the other start be another visit?
+
+A visit means a value of $20$ modulo 27 (`InS`). With the same
+spacing of falls, start at such an $x>26$ and keep both the
+endpoint and the difference between rises and falls (`Padded.Meets`).
+There is only one way for a different visit to join us with up to
+four extra steps, or from a start at most $16x/9$. It must take
+the four steps $1100$ to $x$. For example, from 1235 one visits
+1853, 2780, 1390 and 695. In indices this reads $F(45)=25$.
+In general it is $F(16m+13)=9m+7$. Counting visits too rules out
+this alternative because it inserts one extra visit.
+[All nearby sources](../research_directions/spaced-inverses-2026-12-13/SECTION.md) ·
+[Lean](../lean/Collatz/FiveSources.lean).

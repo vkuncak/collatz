@@ -36,6 +36,8 @@ theorem solve_residue {a n : ℕ} (cop : Nat.Coprime n a) (pos : 0<n) (b : ℕ) 
   obtain ⟨i,hi,h⟩ := mem_image.mp mem
   exact ⟨i,mem_range.mp hi,h⟩
 
+/-- Adjust a binary residue to meet an additional congruence, allowing a
+controlled translation before reducing. -/
 def adjusted (L P G u i m : ℕ) :=
   (u * (slope (L+P) m + (3*G+i)*2^L)) % 2^(L+P)
 
@@ -87,6 +89,7 @@ theorem unshift {L P G u i m R v : ℕ} (inv : G*u ≡ 1 [MOD 2^(L+P)])
   rw [show (slope (L+P) m+d)*R+d = slope (L+P) m*R+d*(R+1) by ring]
   exact (Nat.left_modEq_add_iff.mpr dv).symm
 
+/-- A smaller interval inside the chosen size range, leaving room for the residue adjustment. -/
 def Inner (G K x : ℕ) : Prop := 5*G*2^K ≤ x ∧ x < 8*G*2^K
 
 theorem inner_index {G K x : ℕ} (pos : 0<G) (h : Inner G K x) :

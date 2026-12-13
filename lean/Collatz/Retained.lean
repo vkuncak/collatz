@@ -4,15 +4,16 @@ import Collatz.DeleteFour
 /-!
 # Executable compression of the landing map on indices
 
-A `Deletion` packages a test for omitted indices, a size bound and a
-replacement proof. Normalization either follows a decreasing arrow or
-finds a retained source with the same successor. This operation can move
-sideways to a different history, so its simulation proof depends on
-equality of successors. Applying normalization twice gives the same
-result as applying it once.
+Choose some indices to omit. A deletion rule (`Deletion`) supplies a test, a
+size bound and a replacement proof. At an omitted $k$ with $F(k)<k$, follow
+that decreasing step and try again. Otherwise find a retained $j$ with
+$F(j)=F(k)$. This process of choosing a retained representative
+(`Deletion.normalize`) terminates because each recursive call decreases the
+index.
 
-When an omitted input has a strictly smaller image, follow that step and
-normalize again. Otherwise find a retained input with the same successor.
+One compressed step (`Deletion.retainedStep`) applies $F$ and then normalizes.
+The proof must account for both ways of arriving at the representative. A
+replacement can reach the same next state from a different starting point.
 -/
 
 namespace Collatz
@@ -289,7 +290,10 @@ def rule : Deletion where
   mono := by intro k j le; omega
   replace_index := replace_index
 
+/-- Skip decreases from indices $4\bmod8$ or replace them by a retained index with
+the same image. -/
 def normalize := rule.normalize
+/-- Apply $F$ once, then remove indices congruent to 4 modulo 8. -/
 def retainedStep := rule.retainedStep
 
 theorem normalize_fixed {k : Nat} (h : k%8 ≠ 4) : normalize k = k :=
@@ -393,7 +397,9 @@ def rule : Deletion where
     · exact .inl lt
     · exact .inr ⟨j,fun m => hj m.1,le,eq⟩
 
+/-- Remove positive multiples of four by following a decrease or replacing the source. -/
 def normalize := rule.normalize
+/-- Apply $F$ and move to a retained index or zero, omitting positive multiples of four. -/
 def retainedStep := rule.retainedStep
 
 private theorem keep (k : Nat) : ¬ rule.omitted k ↔ k = 0 ∨ k%4 ≠ 0 := by

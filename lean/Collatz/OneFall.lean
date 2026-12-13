@@ -232,8 +232,15 @@ $$
   2^{u+1}\big(M(k,k+1+u)+1\big) \le 3^u(3^k+1).
 $$
 Compared with a fictitious continuation by rises from time $k$,
-one compulsory fall cuts the leading term to a third. Can an
-actual trajectory approach this new upper bound?
+one compulsory fall cuts the leading term to a third.
+The inequality (`WordGrowth.later_upper`) holds for every
+$k\ge1$ and $u\ge0$.
+
+An actual trajectory can approach the bound. For fixed $u$,
+Chapter 5 gives [a finite count](results.html#r-near) of bit
+lengths admitting a start near the top with just one fall.
+The [density-one consequence](results.html#r-near-limit) uses
+a written limiting argument.
 -/
 
 theorem later_upper {k : Nat} (hk : 0 < k) (u : Nat) :

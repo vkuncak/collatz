@@ -6,7 +6,7 @@ import Collatz.PowerLift
 # Growth in shortcut time and a second climb after an extremal landing
 
 The bound and its exact rising condition appear together below. To
-prove `envelope`, multiply the one-step inequalities
+prove `PeakTail.envelope`, multiply the one-step inequalities
 $2(T(x)+1)\le3(x+1)$ along the walk. Equality holds on odd steps.
 Conversely, after a rise the next shifted value is three times half the
 previous one. Since three is odd, each further rise requires another
@@ -69,7 +69,7 @@ theorem climb_iff (x r : Nat) :
 
 One step beyond the first landing we are at
 $U_n=(729^{n+1}-1)/8$. The next $r$ steps rise exactly when
-$U_n\equiv-1\pmod{2^r}$. In fact `prescribe` realizes **every**
+$U_n\equiv-1\pmod{2^r}$. In fact `PeakTail.prescribe` realizes **every**
 remainder in every interval of $2^r$ consecutive parameters $n$.
 
 <details class="proof" markdown="1">
@@ -89,6 +89,7 @@ $91\to137\to206$, then a fall to 103. The theorem chooses a new
 starting point for each requested length.
 -/
 
+/-- The state one shortcut step after the first landing from `peak n`. -/
 def after (n : Nat) := T (landing (peak n))
 
 theorem after_peak (n : Nat) :

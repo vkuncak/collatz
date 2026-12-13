@@ -3,11 +3,16 @@ import Std
 /-!
 # A finite bound for lexicographic descent
 
-Lexicographic comparison checks the first different coordinate. Thus
-$(1,1000)<(2,0)$, regardless of the second coordinate. Tuples of
-length $k$ in this order represent ordinals below $\omega^k$. To
-obtain a finite bound on the length of a descent we need access to
-the labels along the sequence, including the values after resets.
+Lexicographic comparison (`TupleBound.Lex`) uses the first coordinate that
+differs. Thus $(1,1000)<(2,0)$. Tuples of length $k$ in this order represent
+ordinals below $\omega^k$.
+
+A finite bound on the number of decreases needs access to the label sequence.
+If the first coordinate begins at $c$, it can strictly decrease at most $c$
+times. In each intervening block the remaining coordinates must descend. Bound
+their duration recursively, allowing the later coordinates to start afresh
+each time (`TupleBound.stop`). This bounds any run of strict decreases
+(`TupleBound.length_bound`).
 
 ## Exercise 10.1
 
@@ -33,6 +38,8 @@ with dimension as an input.
 
 namespace Collatz.TupleBound
 
+/-- A list of exactly $k$ natural numbers represented by nested pairs, compared
+from the first coordinate. -/
 def Tuple : Nat → Type
   | 0 => Unit
   | k+1 => Nat × Tuple k
@@ -42,6 +49,7 @@ def Lex : {k : Nat} → Tuple k → Tuple k → Prop
   | 0, _, _ => False
   | k+1, y, x => y.1 < x.1 ∨ (y.1 = x.1 ∧ Lex (k := k) y.2 x.2)
 
+/-- Apply the function $g$ repeatedly, starting at $s$. Zero iterations return $s$. -/
 def iterate (g : Nat → Nat) (s : Nat) : Nat → Nat
   | 0 => s
   | n+1 => g (iterate g s n)

@@ -28,11 +28,16 @@ this product below X^(-1/r). No Collatz dynamics enter the hypothesis.
 
 namespace CollatzAnalysis
 
+/-- Integer coefficients for one distinguished variable and a finite selection of
+other coordinates. -/
 abbrev Form := ℤ × (ℕ → ℤ)
 
+/-- The integer obtained by evaluating the linear form on the leading value $X$
+and the selected columns. -/
 def evalForm (I : Finset ℕ) (L : Form) (X : ℕ) (f : ℕ → Column) : ℤ :=
   L.1 * X + ∑ i ∈ I, L.2 i * (f i).val
 
+/-- A nonzero list of coefficients gives an exact zero linear combination of the selected values. -/
 def relation (I : Finset ℕ) (E : Form) (X : ℕ) (f : ℕ → Column) : Prop :=
   (E.1 ≠ 0 ∨ ∃ i ∈ I, E.2 i ≠ 0) ∧ evalForm I E X f = 0
 
@@ -79,6 +84,8 @@ theorem absent_anchor {I : Finset ℕ} {E : Form} {X : ℕ} {f : ℕ → Column}
   rw [Nat.succ_mul] at contra
   omega
 
+/-- If the leading coefficient of $E$ is zero, combine the forms to cancel
+coordinate $j$ without dividing. -/
 def eliminate (L E : Form) (j : ℕ) : Form :=
   (E.2 j * L.1, fun i => E.2 j * L.2 i - L.2 j * E.2 i)
 
@@ -157,6 +164,7 @@ theorem separated_budget (st : SubspaceAtTwo) (I : Finset ℕ) (L : Form)
     exact fail.not_ge (Classical.choose_spec (sub E) u h U H t f pos lo hi
       (sep.shrink (Finset.Subset.refl I) le) div rel)
 
+/-- Read one term by position, returning a zero term for an index beyond the list. -/
 def col (w : List Column) (i : ℕ) := w.getD i ⟨0,0,0,0⟩
 
 theorem col_mem {w : List Column} {i : ℕ} (hi : i < w.length) :

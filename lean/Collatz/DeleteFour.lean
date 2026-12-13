@@ -3,14 +3,15 @@ import Collatz.DeleteEight
 /-!
 # Removing positive multiples of four from index induction
 
-Enlarging the omitted set to positive multiples of four gives another
-tradeoff. Every nondecreasing edge has a source outside this larger set
-with index at most $24k+19$. The bound controls the cost of recovering
-an edge after deletion.
+Enlarge the omitted set to all positive multiples of four. For each such $k$,
+either $F(k)<k$ or some $j$ with $4\nmid j$ satisfies $j\le24k+19$ and
+$F(j)=F(k)$ (`DeleteFour.replace_index`). We remove more indices at the cost
+of a larger bound for the replacement.
 
-Starting at x = 4u with u odd, an initial block 1000 can lead
-into arbitrarily many repeats of 10. These repeats strictly decrease
-the input until 1 or an exit. All other cases use fixed words.
+In the original coordinates, one case begins with $x=4u$ for odd $u$. After
+the two halvings, the block $1000$ can be followed by many repeats of $10$.
+Each repeat maps its input $v$ to $(3v+1)/4$, strictly smaller for $v>1$. This
+handles a variable number of repeats in one argument.
 -/
 
 namespace Collatz.DeleteFour

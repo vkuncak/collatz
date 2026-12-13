@@ -4,16 +4,15 @@ import Collatz.Record
 /-!
 # Sharp contraction for first positive parity records
 
-The record index increases exactly when $n$ is even or
-$n\equiv7\pmod8$. The former makes $9n-1$ odd and gives an immediate
-record. The latter gives the word 011 just seen. All other positive
-indices contract to at most $6n/7$. Equality in this last ratio occurs
-at 21. Keeping the exceptional branches visible is essential when
-trying to iterate the estimate.
+The record step (`Record.step`) increases the positive index $n$ exactly when
+$n$ is even or $n\equiv7\bmod8$ (`Record.step_growth_iff`). The former makes
+$9n-1$ odd and gives an immediate record. The latter gives the word $011$ just
+seen.
 
-Each nonterminal record has one more odd step than even steps. If an
-even input on a successful path is a unit modulo 3, it must be at least
-10. This gives a uniform product estimate for the long branches.
+All other positive indices contract to at most $6n/7$. Equality occurs
+precisely at 21 (`Record.ratio_sharp_iff`). To turn the estimate into descent
+over many records we would still need to control how the increasing cases
+recur.
 -/
 
 namespace Collatz.Record

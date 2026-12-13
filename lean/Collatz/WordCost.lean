@@ -4,27 +4,29 @@ import Collatz.Coordinated
 /-!
 # The cost of a parity word
 
-A parity word $w$ of length $t$ with $h$ rises has a correction $C(w)$.
-The shifted affine formula is
+A parity word $w$ of length $t$ with $h$ rises has an integer correction
+$C(w)$ (`Coordinated.correction`). The shifted affine formula is
 $$
- 2^t(T^t(x)+1)=3^h(x+1)+C(w).
+2^t(T^t(x)+1)=3^h(x+1)+C(w).
 $$
-The right side is divisible by $2^t$ exactly when the word is
-realized at $x$. This makes $C(w)$ an integer we can study without
-knowing $x$. Each fall contributes one term $2^a3^b$,
-where $a$ counts earlier steps and $b$ counts later rises.
+The right side is divisible by $2^t$ exactly when the word is realized at $x$.
+We can compute $C(w)$ before we know $x$. Each fall contributes one term
+$2^a3^b$, where $a$ counts earlier steps and $b$ counts later rises.
 
-If $x$ has few bits for the length of the word, there is a
-constraint. No positive representation of $C(w)$ using a fixed
-number of terms may be too cheap. This time there is **no bound
-on the number of visits**. We check the needed finite identities
-first and then use the positive sum theorem in the Mathlib project.
+Apply the previous search to $C(w)$ (`WordCost.price`). Suppose a $k$-bit
+start realizes a long word of length $k+3n$ with $k\le4500n$. For a fixed term
+allowance, the cost is then at least $(3-1/s)n$ for any fixed positive integer
+$s$, once the word is sufficiently long. This uses the same Subspace Theorem
+assumption (`CollatzAnalysis.linear_price`). There is **no bound on the number
+of visits** in this argument.
 -/
 
 namespace Collatz.WordCost
 
 open Coordinated DigitCost
 
+/-- The least cost of splitting the shifted correction of a word into at most
+$d+1$ terms. Zero costs nothing. -/
 def price (d : Nat) (w : List Bool) := least d (correction w)
 
 /-- Join two bounds on subwords. Both factors in the composition
@@ -118,7 +120,7 @@ theorem block_price (a b : Nat) (w : List Bool) {k : Nat}
 
 Give each block a free run of rises at each end. The middle
 is one of the covering intervals. It can be empty. Only the
-rises **inside** the intervals are counted by `kept`.
+rises **inside** the intervals are counted by `WordCost.kept`.
 
 We use $3^{200}<2^{317}$ so the upper bound is entirely in
 integers. Rounding up costs at most $199/200$ per block.
@@ -132,16 +134,20 @@ theorem decimal (h : Nat) : 3^h ≤ 2^((317*h+199)/200) := by
   rw [← Nat.pow_mul,← Nat.pow_mul] at le
   exact Nat.le_trans le (Nat.pow_le_pow_right (by decide) (by omega))
 
+/-- A middle word together with the number of rises to place before and after it. -/
 structure Block where
   before : Nat
   middle : List Bool
   after : Nat
 
+/-- Restore the leading and trailing rises around the middle word. -/
 def Block.word (b : Block) :=
   List.replicate b.before true ++ b.middle ++ List.replicate b.after true
 
+/-- Assemble the complete parity word by concatenating the expanded blocks. -/
 def flatten (v : List Block) := (v.map Block.word).flatten
 
+/-- Count only the rises inside the middle words of the blocks. -/
 def kept (v : List Block) := (v.map (fun b => rises b.middle)).sum
 
 theorem block_count (b : Block) :

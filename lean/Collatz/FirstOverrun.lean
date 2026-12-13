@@ -4,22 +4,25 @@ import Collatz.ExcursionRank
 /-!
 # The first input exceeding a cumulative deadline
 
-Give each start a time allowance that includes the costs of all
-smaller starts. If any start exceeds its allowance, choose the least
-one that does. Its early path cannot meet the walk of a smaller
-source, since that walk already has a time bound. `reduce` turns
-a bound on the resulting restricted inputs into a global bound.
+Call $n>0$ fresh for a budget $D$ (`Gap.Fresh`) if it has no meeting with a
+smaller positive start in the first $D(n)$ steps of **both** walks, including
+time zero. Suppose a nondecreasing function $F$ bounds the time to 1 from
+every fresh input. Here $F$ is a time allowance, unrelated to the index map of
+Chapter 2.
 
-The schedule sums charges over all smaller starts. The competing arm
-may reach a protected prefix at an arbitrarily late date. Both arms
-must have bounded duration only for the simultaneous deadline claim.
+Assign each $x$ a charge $F(x2^{2D(x)})+D(x)+2$ (`Gap.charge`). Summing these
+charges for $1\le x\le n$ (`Gap.total`) gives a deadline for **every**
+positive $n$ (`Gap.reduce`). If any input exceeded its deadline, the least
+such input would have to be fresh. The assumed bound rules this out.
 -/
 
 namespace Collatz.Gap
 
+/-- The extra allowance at $x$, using the local time estimate $F$ and the lookahead $D$. -/
 def charge (F D : Nat → Nat) (x : Nat) : Nat :=
   F (x * 2^(D x + D x)) + D x + 2
 
+/-- The initial allowance $c$ plus the charges for every positive start up to the given index. -/
 def total (F D : Nat → Nat) (c : Nat) : Nat → Nat
   | 0 => c
   | n+1 => total F D c n + charge F D (n+1)

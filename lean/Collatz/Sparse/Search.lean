@@ -11,16 +11,18 @@ odd step divides by three, consuming one ternary digit of precision.
 To test an index at depth $d\ge3$, start at $27k+20$ and ask for a
 permitted backwards path with $d-3$ odd steps.
 
-An even inversion adds 200 to the debt and an odd inversion subtracts
-117. Reject multiples of three and excessive debt. The bound of 502
-gives the finite budget $\lfloor(317(d-3)+502)/200\rfloor$.
-`Ad` is the resulting yes-or-no test. A longer successful search can be
-cut off earlier, giving the nesting property. A possible past under this
-test need not be part of a cycle.
+Read one step backwards. Undoing an even step adds 200 to the debt. Undoing an
+odd step subtracts 117. Reject multiples of three and debt above the table
+entry. After $t$ inversions with $h$ odd ones the debt is $200t-317h$. The
+bound of 502 therefore supplies a finite budget of
+$\lfloor(317(d-3)+502)/200\rfloor$ steps.
 
-The search consumes one unit of fuel per shortcut step. It stops at
-the requested number of odd inversions. At each node the debt is
-200 times the steps taken minus 317 times the odd steps taken.
+The test (`Sparse.Ad`) requires the starting value $27k+20$ to lie in the six
+classes. It accepts when some search branch reaches $d-3$ odd inversions.
+Cutting a successful branch short proves nesting (`Sparse.ad_nested`).
+Conversely, a record reached from the six classes after at least $d-3$ odd
+inputs supplies a genuine history that passes this test (`Sparse.record_ad`).
+A candidate found by the search need not be part of a cycle.
 -/
 
 namespace Collatz.Sparse

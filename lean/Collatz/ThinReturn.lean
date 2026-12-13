@@ -4,26 +4,35 @@ import Collatz.Capped
 /-!
 # A selected set with prescribed gaps and prescribed ascent lengths
 
-Assign a separate band to each original input. Choose the next band
-above the entire previous band plus a prescribed gap. Under the
-monotonicity assumption on $G$, two selected points $y<z$ then satisfy
-$G(y)<z$. Transferring a time bound from these sparse points to all
-starts in `global_bound` assumes **absence of nontrivial cycles**.
-A bounded cycle could stay below its assigned band forever.
+Assign each positive input its own band. Retain a nonzero output of its
+bounded search (`Thin.Chosen`). With nondecreasing $G$, two selected points
+$y<z$ satisfy $G(y)<z$ (`Thin.separated`). With nondecreasing $L$, the next
+$y+L(y)$ values after a selected $y$ are all strictly above it (`Thin.high`).
+
+The transfer of a convergence bound on selected points to all positive starts
+(`Thin.global_bound`) assumes **absence of nontrivial cycles**
+(`Capped.NoCycles`). A bounded cycle could stay below its assigned band
+forever.
 -/
 
 namespace Collatz.Thin
 open Gap
 
+/-- The lower endpoint of the band reserved for this input. Successive bands are
+separated using $G$. -/
 def band (G : Nat → Nat) : Nat → Nat
   | 0 => 33
   | n+1 => 2*band G n + 1 + G (2*band G n)
 
+/-- How many subsequent values must exceed a selected point in this band. The
+length accounts for the requested function $L$. -/
 def width (L : Nat → Nat) (B : Nat) := 2*B + L (2*B)
 
+/-- Search from $x$ for a suitable low point in its assigned band, returning zero on failure. -/
 def selectAt (G L : Nat → Nat) (x : Nat) : Nat :=
   pick x (band G x) (width L (band G x))
 
+/-- Some positive start smaller than $y$ selects $y$. This gives a bounded membership test. -/
 def Chosen (G L : Nat → Nat) (y : Nat) : Prop :=
   0 < y ∧ ∃ x < y, 0 < x ∧ selectAt G L x = y
 

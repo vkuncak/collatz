@@ -17,6 +17,7 @@ namespace CollatzAnalysis
 open Finset Collatz Collatz.WordGrowth Collatz.Spacing Collatz.CleanReturn
 open Collatz.SharedPrefix Collatz.Coordinated
 
+/-- Append a fall and a rise to every spaced word, preparing the last visit to the section. -/
 def closeWords (q u e : ℕ) := (spaced q u e).image (fun w => w ++ [false,true])
 
 theorem close_card (q u e : ℕ) : (closeWords q u e).card=u.choose e := by
@@ -76,6 +77,8 @@ theorem reduce_blocks {q : ℕ} {w : List Bool} (min : 2 ≤ q) (b : Blocks q w)
     rw [eq,List.append_assoc]
     exact .down (add_rises ih _)
 
+/-- A $k$-bit start makes $n$ greedy first returns in $t$ steps with the stated
+records, spacing and three-source comparison. -/
 def Returning (q k t n x : ℕ) : Prop :=
   bits k x ∧ bits (k-5) (x/27) ∧ falls t x=n ∧ Chain x t n ∧
     Paid q (t-2) x ∧ Records (t-2) x ∧ Padded.FirstThree x t
@@ -109,6 +112,7 @@ theorem class_returns {m L P n q u : ℕ} (nlo : 2 ≤ n) (min : 2 ≤ q)
       (inner_section inn).1
   exact Padded.lead_three init (by omega) (by omega) first second (by omega) hit num
 
+/-- At least the specified number of distinct starts realize these $n$ returns at the same time. -/
 def ManyReturns (q s g n k : ℕ) : Prop :=
   ∃ X : Finset ℕ, 2^(saving g n-19) ≤ X.card ∧
     ∀ x ∈ X, Returning q k (k+s*n) n x
@@ -130,6 +134,8 @@ private theorem failure_count {N Y s d r : ℕ} (cap : 2^(s+d) ≤ 2^10*N)
   rw [a] at t
   exact (le_of_mul_le_mul_left t (by positivity)).trans (Nat.mul_le_mul_right _ (by decide))
 
+/-- At bit length $k$ the selected level is large enough and has sufficiently many
+returning starts. -/
 def ReturnScale (q c s g k : ℕ) : Prop :=
   let n := level c k
   960≤n ∧ ManyReturns q s g n k

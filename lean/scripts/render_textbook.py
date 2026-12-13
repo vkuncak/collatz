@@ -27,6 +27,7 @@ from xml.etree.ElementTree import Element
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 ASSETS = Path(__file__).resolve().parent / "textbook_assets"
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ASSETS / "python"))
 try:
     import markdown
@@ -43,7 +44,7 @@ try:
 except ImportError as exc:
     raise SystemExit("Textbook dependency unavailable. Run: python3 -m pip install -r scripts/requirements-textbook.txt\n" + str(exc)) from exc
 
-RENDERER_VERSION = "1.4.0-collatz.2"
+RENDERER_VERSION = "1.5.0-collatz.2"
 BOOK_TITLE = "Collatz in Lean"
 LEMMA_INDEX_PAGE = "lemma-index.html"
 
@@ -880,6 +881,14 @@ def count_words(text: str) -> int:
     return len(re.findall(r"\b[^\W\d_]+(?:['’][^\W\d_]+)*\b", text, re.UNICODE))
 
 
+OPEN_QUESTION_STYLE = """
+p.open-question{border-left:3px solid #ab632e;background:#fbf1e4;padding:.7rem 1rem;
+  margin:1.35rem 0;break-inside:avoid}
+p.open-question>strong:first-child{display:block;color:#7c3c17;font:700 .88rem/1.5 system-ui,sans-serif;
+  margin-bottom:.25rem}
+"""
+
+
 def render_markdown(text: str, prefix: str, heading_ids: dict[str, int] | None = None,
                     collect: bool = True, context_id: str | None = None,
                     references: ReferenceIndex | None = None, page: str = "") -> tuple[str, list[dict], int, dict]:
@@ -894,6 +903,11 @@ def render_markdown(text: str, prefix: str, heading_ids: dict[str, int] | None =
     safe.feed(rendered)
     safe.close()
     result = "".join(safe.parts)
+    label = "<strong>Open question</strong>"
+    if label in result:
+        if result.count(label) != result.count("<p>" + label):
+            raise RenderError("Start each open question in a separate paragraph")
+        result = result.replace("<p>" + label, '<p class="open-question">' + label)
     math_inventory = MathOutputInventory()
     math_inventory.feed(result)
     expected_math = [(stable_anchor("math", context_id + ":" + entry.token), entry.tex) for entry in protected.expressions]
@@ -934,6 +948,7 @@ def source_locator(module: ParsedModule, start: int, end: int) -> str:
 class ReferenceIndex:
     def __init__(self, pages: list[tuple[str, list[ParsedModule]]],
                  numbered_lemma_overrides: dict[str, list[str]] | None = None):
+        self.library = None
         self.declarations: dict[str, list[ReferenceTarget]] = {}
         self.names: dict[str, str | None] = {}
         self.pages = {page for page, _ in pages}
@@ -1027,10 +1042,19 @@ class ReferenceIndex:
 
     def name_href(self, name: str, page: str) -> str | None:
         name = re.sub(r"«([^»]+)»", r"\1", name)
+        if name.startswith("CollatzAnalysis.") and self.library is not None:
+            analysis = self.library.nodes.get("lookup-" + name)
+            if analysis:
+                return analysis[2].href(page)
         anchor = "decl-" + name.removeprefix("_root_.")
         # Single-character names in prose usually denote local mathematical variables.
         alias = self.names.get(name) if len(name) > 1 else None
-        return self.declaration_href(anchor, page) or (self.declaration_href(alias, page) if alias else None)
+        # The book spells names relative to the project namespace. Resolve e.g.
+        # WordGrowth.M even though the declaration lives in Collatz.WordGrowth.
+        direct = self.declaration_href(anchor, page)
+        if not direct and (len(name) > 1 or name == "T"):
+            direct = self.declaration_href("decl-Collatz." + name, page)
+        return direct or (self.declaration_href(alias, page) if alias else None)
 
     def result_href(self, name: str, page: str) -> str | None:
         return self.target_href(self.results.get(name, []), page)
@@ -1091,6 +1115,8 @@ class BookRenderer:
         self.lexer = get_lexer_by_name("lean4", stripnl=False, stripall=False, ensurenl=False)
         self.formatter = HtmlFormatter(nowrap=True)
         self.group_count = 0
+        self.overview = ""
+        self.chapter = 0
 
     def record_math(self, module: ParsedModule, context: str, scope: str, stats: dict) -> None:
         self.math_reports.append({"path": module.path, "context": context, "scope": scope,
@@ -1098,16 +1124,17 @@ class BookRenderer:
                                      "rendered_expression_count", "source_dollar_accounting", "all_math_accounted", "expressions")}})
 
     def highlight_declaration(self, code: str, declaration: Declaration) -> str:
-        if not QUALIFIED_LEAN_NAME.search(code):
-            return highlight(code, self.lexer, self.formatter)
         visual_code = code.replace("\r\n", "\n").replace("\r", "\n")
-        masked, _ = lex_lean(visual_code)
         refs = []
-        for match in QUALIFIED_LEAN_NAME.finditer(masked):
-            anchor = "decl-" + match[0].removeprefix("_root_.")
-            href = self.references.declaration_href(anchor, self.page)
-            if href and anchor != declaration.anchor:
-                refs.append((match.start(), match.end(), href))
+        if self.references.library:
+            refs = self.references.library.spans(declaration.anchor, self.page)
+        else:
+            masked, _ = lex_lean(visual_code)
+            for match in QUALIFIED_LEAN_NAME.finditer(masked):
+                anchor = "decl-" + match[0].removeprefix("_root_.")
+                href = self.references.declaration_href(anchor, self.page)
+                if href and anchor != declaration.anchor:
+                    refs.append((match.start(), match.end(), href))
         if not refs:
             return highlight(code, self.lexer, self.formatter)
         starts = [start for start, _, _ in refs]
@@ -1117,8 +1144,20 @@ class BookRenderer:
             return index if index >= 0 and token[0] < refs[index][1] else None
 
         parts = []
-        tokens = self.lexer.get_tokens_unprocessed(visual_code)
-        for index, group in groupby(tokens, reference_at):
+        def split_tokens():
+            # A field name can begin partway through a lexer token.
+            boundaries = [x for a, b, _ in refs for x in (a, b)]
+            for start, kind, text in self.lexer.get_tokens_unprocessed(visual_code):
+                end = start + len(text)
+                i = bisect.bisect_right(boundaries, start)
+                j = bisect.bisect_left(boundaries, end)
+                cursor = start
+                for right in boundaries[i:j] + [end]:
+                    if cursor < right:
+                        yield cursor, kind, text[cursor-start:right-start]
+                    cursor = right
+
+        for index, group in groupby(split_tokens(), reference_at):
             chunk = [(kind, text) for _, kind, text in group]
             markup = pygments.format(chunk, self.formatter)
             if not chunk[-1][1].endswith("\n"):
@@ -1126,7 +1165,7 @@ class BookRenderer:
             if index is not None:
                 href = refs[index][2]
                 attr = self.references.lemma_attribute(href, self.page)
-                markup = f'<a href="{html.escape(href)}"{attr}>{markup}</a>'
+                markup = f'<a class="code-ref" href="{html.escape(href)}"{attr}>{markup}</a>'
             parts.append(markup)
         return "".join(parts)
 
@@ -1167,6 +1206,8 @@ class BookRenderer:
                             f'<span class="decl-name">{html.escape(name)}</span></summary>'
                             f'<div id="{html.escape(code_id)}" class="lean-body">'
                             f'<a class="decl-permalink" href="#{anchor_attribute}">{html.escape(decl.qualified_name)}</a>')
+                if self.references.library:
+                    body.append(self.references.library.used_by(decl.anchor, self.page))
                 metadata = "\n\n".join(comment_body(module.source, token) for token in decl.docs)
                 if metadata:
                     note_html, _, _, note_stats = render_markdown(metadata, decl.anchor, collect=False,
@@ -1203,6 +1244,7 @@ class BookRenderer:
         group: list[Span] = []
         group_index = 0
         narrative_index = 0
+        has_overview = False
         narrative_words = 0
         visible_words = 0
         current_exercise = None
@@ -1221,9 +1263,15 @@ class BookRenderer:
                 pieces.append(self.render_group(module, group, group_index))
                 group = []
             narrative_index += 1
-            narrative_id = f"{module.anchor}-prose-{narrative_index}"
             text = comment_body(module.source, span)
-            if narrative_index == 1:
+            overview = text.startswith("# Chapter overview\n")
+            if overview:
+                if number != 1 or narrative_index != 1 or self.overview or appendix:
+                    raise RenderError(f"Chapter overview must be the first comment in the first lesson of {self.page}")
+                has_overview = True
+            index = narrative_index - int(has_overview)
+            narrative_id = "overview" if overview else f"{module.anchor}-prose-{index}"
+            if overview or index == 1:
                 # The manifest already gives the module its visible heading.
                 text = re.sub(r"^# [^\n]+(?:\n|$)", "", text, count=1).lstrip()
             rendered, headings, words, math = render_markdown(text, module.anchor, self.heading_ids,
@@ -1234,6 +1282,24 @@ class BookRenderer:
             self.record_math(module, narrative_id, "narrative", math)
             for key in math_counts:
                 math_counts[key] += math[key]
+            if overview:
+                if headings or math["proofs"]:
+                    raise RenderError("Keep headings and disclosures in the lessons")
+                for name in re.findall(r"\(`([A-Za-z0-9_.?']+)`\)", text):
+                    if not self.references.name_href(name, self.page):
+                        raise RenderError(f"Unresolved name {name} in overview of {self.page}")
+                self.overview = (
+                    '<section class="chapter-overview narrative" id="overview" data-toc="true" '
+                    'aria-labelledby="overview-heading" tabindex="-1">'
+                    '<h2 id="overview-heading">Why this chapter matters</h2>'
+                    + rendered + f'<p class="overview-links"><a href="results.html#chapter-{self.chapter}">'
+                    'Results and proof status for this chapter →</a> · '
+                    f'<a href="statements.html#register-{self.chapter}">Guide and report statements</a></p></section>')
+                self.toc.insert(0, {"id": "overview", "title": "Why this chapter matters", "level": 2,
+                                    "module": False, "appendix": False})
+                self.search.append({"id": "overview", "title": "Why this chapter matters",
+                                    "kind": "Narrative", "section": "Overview", "text": text})
+                continue
             pieces.append(f'<div class="narrative" id="{narrative_id}" tabindex="-1">{rendered}</div>')
             for heading in headings:
                 self.toc.append(dict(heading, module=False, appendix=appendix))
@@ -1312,7 +1378,7 @@ class BookRenderer:
             else:
                 main_number += 1
                 pieces.append(self.render_module(module, main_number, None))
-        return "".join(pieces)
+        return self.overview + "".join(pieces)
 
     def render_toc(self) -> str:
         parts = ['<ul class="toc-list">']
@@ -1441,6 +1507,7 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
     subtitle = html.escape(manifest.get("subtitle", ""))
     chapter = html.escape(str(manifest.get("chapter", "")))
     css = (ASSETS / "reader.css").read_text(encoding="utf-8")
+    css += OPEN_QUESTION_STYLE
     css += "\n.narrative pre code {font-size: .9rem; line-height: 1.55;}\n"
     css += "\n" + HtmlFormatter(style="friendly").get_style_defs(".code-pane")
     katex_css = embedded_katex_css()
@@ -1451,7 +1518,12 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
                       "proofCount": len(renderer.proofs),
                       "solutionCount": sum(proof["kind"] == "Solution" for proof in renderer.proofs)})
     chapter_lemma_index = render_chapter_lemma_index(renderer)
-    previews = safe_json(renderer.references.lemma_previews(renderer.page))
+    previews = ""
+    if not renderer.references.library:
+        css += (ASSETS / "previews.css").read_text()
+        js += "\n" + (ASSETS / "previews.js").read_text()
+        data_json = safe_json(renderer.references.lemma_previews(renderer.page))
+        previews = f'<script id="lemma-previews" type="application/json">{data_json}</script>'
     license_text = "\n\n".join(path.read_text(encoding="utf-8") for path in sorted((ASSETS / "licenses").glob("*")))
     license_text += "\n\nKaTeX:\n" + (ASSETS / "katex" / "LICENSE").read_text(encoding="utf-8")
     # License text is inert JSON data rather than an HTML comment that a source
@@ -1479,7 +1551,7 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to the chapter</a>
-<header class="reader-toolbar"><div class="toolbar-inner"><nav class="book-navigation" aria-label="Book navigation"><a href="index.html" class="brand">{BOOK_TITLE}</a><a href="results.html" class="lemma-index-link">Results</a><a href="{LEMMA_INDEX_PAGE}" class="lemma-index-link">Lemmas</a></nav><div class="toolbar-actions"><button type="button" id="expand-formal">Open all Lean</button><button type="button" id="collapse-formal">Fold all</button><button type="button" id="print-prose" class="print-button">Print prose</button></div></div></header>
+<header class="reader-toolbar"><div class="toolbar-inner"><nav class="book-navigation" aria-label="Book navigation"><a href="index.html" class="brand">{BOOK_TITLE}</a><a href="results.html" class="lemma-index-link">Results</a><a href="{LEMMA_INDEX_PAGE}" class="lemma-index-link">Search Lean</a></nav><div class="toolbar-actions"><button type="button" id="expand-formal">Open all Lean</button><button type="button" id="collapse-formal">Fold all</button><button type="button" id="print-prose" class="print-button">Print prose</button></div></div></header>
 <div class="book-layout">
 <aside class="sidebar"><details class="contents-panel" id="contents-panel" open><summary>Contents and search</summary><div class="contents-inner"><p class="contents-title">In this chapter</p><label for="chapter-search" class="search-label">Find in the full text</label><div class="search-wrap"><input id="chapter-search" class="search-input" type="search" placeholder="A topic, theorem, or Lean name" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-hint"></div><p class="search-hint" id="search-hint">Search prose, proof notes, and Lean. Press / to focus.</p><p id="search-status" class="search-status" role="status" aria-live="polite"></p><div id="search-navigation" class="search-nav" hidden><button id="previous-result" type="button" aria-label="Previous search result">Previous</button><button id="next-result" type="button" aria-label="Next search result">Next</button></div><ul id="search-results" class="search-results" aria-label="Search results"></ul><nav aria-label="Chapter contents">{renderer.render_toc()}</nav></div></details></aside>
 <main class="book-main" id="main-content">
@@ -1491,7 +1563,7 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script id="reader-data" type="application/json">{data}</script>
-<script id="lemma-previews" type="application/json">{previews}</script>
+{previews}
 <script id="dependency-licenses" type="application/json">{licenses}</script>
 <script>{katex_js}</script>
 <script>{js}</script>
@@ -1512,7 +1584,11 @@ def build(manifest_path: Path, output: Path, check: bool = False, strict: bool =
                   else load_manifest(path, project_root)[1])
                  for path in sorted(book.glob("chapter*.json")) if chapter_page(path)]
         references = ReferenceIndex(pages, load_numbered_lemma_overrides(project_root))
+        if (book / "register/lean-references.json").exists():
+            import lean_previews
+            references.library = lean_previews.Library(pages)
     renderer = BookRenderer(modules, references, page)
+    renderer.chapter = int(manifest["chapter"])
     body = renderer.render_body()
     public = [decl.qualified_name for module in modules for decl in module.declarations if not decl.is_private]
     private = [decl.qualified_name for module in modules for decl in module.declarations if decl.is_private]
@@ -1591,6 +1667,8 @@ def build(manifest_path: Path, output: Path, check: bool = False, strict: bool =
               "compiled_audit_comparison": comparison, "dependencies": dependencies, "modules": renderer.reports}
     if not check:
         html_text = make_html(manifest, renderer, body)
+        if renderer.references.library:
+            html_text = renderer.references.library.decorate(page, html_text)
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(html_text.encode("utf-8"))
         report["html_bytes"] = len(html_text.encode("utf-8"))

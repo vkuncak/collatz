@@ -1,0 +1,24 @@
+/* Shared by the chapter, topic, bibliography and lookup pages. */
+#lemma-preview {
+  position:fixed;z-index:500;box-sizing:border-box;
+  width:min(33rem,calc(100vw - 20px));overflow:auto;overscroll-behavior:contain;
+  border:1px solid #87a99a;border-radius:8px;box-shadow:0 6px 25px #102e2426;
+  background:#fff;color:#25352f;font:400 .94rem/1.5 Georgia,serif;
+  overflow-wrap:anywhere;text-align:left;
+}
+#lemma-preview[hidden]{display:none}
+#lemma-preview .preview-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .7rem;background:#e8f2ec;padding:.57rem .87rem}
+#lemma-preview .preview-heading span{font:600 .75rem/1.4 system-ui,sans-serif;color:#34634e}
+#lemma-preview .preview-heading code{font:600 .8rem/1.45 ui-monospace,monospace;background:none;color:#183e32;padding:0}
+#lemma-preview .preview-description{padding:.62rem .9rem}
+#lemma-preview .preview-description p{margin:0}
+#lemma-preview .preview-description p+p{margin-top:.45rem}
+#lemma-preview pre{display:block;width:auto;max-width:100%;padding:.7rem .9rem;margin:0;
+  background:#f6f7f5;color:#192f33;white-space:pre-wrap;overflow-wrap:anywhere;
+  font:400 .8rem/1.5 ui-monospace,monospace;tab-size:2;border:0;border-radius:0}
+a.code-ref,.code-pane a.code-ref{color:inherit;text-decoration:underline dotted #5e9582;text-underline-offset:.2em;text-decoration-thickness:1px}
+a.code-ref:hover,a.code-ref:focus-visible,.code-pane a.code-ref:hover,.code-pane a.code-ref:focus-visible{color:#153c2d;background:#d7ebdf;text-decoration:underline;text-decoration-style:solid;outline-offset:2px}
+@media(hover:none){a.code-ref,.code-pane a.code-ref{text-decoration-line:underline}}
+.used-by{font:500 .77rem/1.45 system-ui,sans-serif;white-space:normal}
+.analysis-code>.used-by,.lean-body>.used-by{display:inline-block;max-width:100%;padding:.2rem .85rem .4rem}
+@media print{#lemma-preview{display:none!important}}

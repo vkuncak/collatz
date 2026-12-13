@@ -5,9 +5,11 @@ import Collatz.ShiftCost
 /-!
 # What if there is no limit on the rival's time?
 
-For the histories we are constructing, the minimum at two
-extra steps is actually the **second-smallest source over all
-durations**. And it works at every earlier endpoint as well.
+Take the same hypotheses with $b=1$ and $x>26$. Even if we give the rival as
+much time as it wants, $x$ remains the least source (`Padded.Least`). The
+minimum at two extra steps, $(4x-2)/3$, is the **second-smallest source over
+all durations** (`Padded.Second`). This ranking holds at every earlier
+endpoint of the path as well.
 
 Write $d$ for the original number of falls and $e$ for the
 extra falls on the rival path. We need to handle $e\ge2$.

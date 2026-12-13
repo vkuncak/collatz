@@ -3,15 +3,15 @@ import Collatz.Record
 /-!
 # The exact period of the record map
 
-If a nontrivial shortcut cycle has least period $p$ with $q$ odd
-inputs, its net height gain per lap is $2q-p$. The record clock counts
-unit gains, which explains why that difference is its period. Proving
-that this is the **least** period also requires ruling out a shorter
-lap after projection.
+Consider a nontrivial cycle of $T$ with **least period** $p$
+(`Record.LeastPeriod`) and $q$ odd inputs per lap. Its balance gain $2q-p$ is
+positive. Each nonterminal record increases the balance by one. The record
+clock (`Record.clock`) adds the original step counts for successive records.
 
-On a nontrivial shortcut cycle of least period `p` with `q` odd inputs,
-the record cycle has least period `2*q-p`. The proof counts first hits of
-integer heights in the odd-minus-even walk. It needs no growth estimates.
+There is a choice of starting point on the cycle at which $2q-p$ records take
+exactly $p$ shortcut steps. The record cycle has least period $2q-p$
+(`Record.project_least_period`). The word “least” requires a proof that
+projection cannot identify a shorter lap.
 -/
 
 namespace Collatz.Record

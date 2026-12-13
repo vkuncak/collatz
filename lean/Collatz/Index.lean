@@ -14,7 +14,12 @@ reads simply $F(1)=6$.
 
 Dividing both 1 and 20 by 27 gives zero. This deliberate identification
 works because 20 goes to 1 and $F(0)=0$. Use `indexStep?` when the
-distinction matters. It returns `none` exactly at indices 0 and 4.
+distinction matters. It returns `none` exactly at indices 0 and 4
+(`index_exit`), the two inputs corresponding to 20 and 128. In
+contrast, $194180$ represents $2^{18}\cdot20$. Eighteen halvings
+bring it to 20. Its output is `some 0` (`index_section`). The
+total version gives zero in all three examples.
+
 The universal assertion “every index reaches zero” is equivalent to
 Collatz, and positive periodic indices correspond to nontrivial cycles.
 
@@ -38,6 +43,7 @@ successors, so this identification commutes with every iterate.
 -/
 namespace Collatz
 
+/-- The actual value $27k+20$ at section index $k$. For example, index 1 denotes 47. -/
 def point (k : Nat) : Nat := 27*k + 20
 
 theorem point_mem (k : Nat) : InS (point k) := by unfold point InS; omega

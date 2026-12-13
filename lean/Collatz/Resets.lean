@@ -3,15 +3,15 @@ import Collatz.FiniteRank
 /-!
 # How often must a fixed tuple fail to decrease?
 
-A reset is a step at which the proposed label fails to decrease. Divide
-the path into successive blocks, each long enough to force a reset if
-the path continues. A finite allowance of resets gives a finite
-deadline by composing the block bounds. The allowance itself needs
-a separate proof.
+Count a **miss** whenever the next tuple does not strictly decrease, including
+equality (`TupleBound.misses`). Each finite block determined by the tuple
+bound forces at least one miss (`TupleBound.forced`). If at most $r$ misses
+can occur while the path stays marked (`Thin.Within`), then it must leave the
+marks by the end of $r+1$ such blocks.
 
-Each disjoint block up to the next lexicographic deadline must
-contain a nondecrease. A budget on the number of such steps buys
-a corresponding number of blocks.
+The converted deadline (`Thin.reset_bound`) uses the actual shortcut cost of
+the blocks and 100 further steps for the base. The bound $r$ is an assumption
+on the chosen label and start.
 -/
 
 namespace Collatz.TupleBound
@@ -24,6 +24,8 @@ instance decLex {k : Nat} (x y : Tuple k) : Decidable (Lex x y) := by
     have dec := ih x.2 y.2
     infer_instance
 
+/-- Count the transitions on which a tuple fails to become strictly smaller.
+Equality counts as a miss. -/
 def misses {k : Nat} (a : Nat → Tuple k) : Nat → Nat
   | 0 => 0
   | i+1 => misses a i + if Lex (a (i+1)) (a i) then 0 else 1
@@ -57,6 +59,7 @@ unless we have reached the base. -/
 def blocksUntil {k : Nat} (label : Nat → Tuple k) (x r : Nat) : Nat :=
   iterate (stop k (fun i => label (atJump x i))) 0 r
 
+/-- Every marked prefix from $x$ has at most $r$ failures of strict decrease. -/
 def Within {k : Nat} (label : Nat → Tuple k) (x r : Nat) : Prop :=
   ∀ t, (∀ j, j ≤ t → Exceptional (atJump x j)) →
     misses (fun i => label (atJump x i)) t ≤ r

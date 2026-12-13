@@ -4,6 +4,7 @@ import Collatz.PowerLift
 
 open Collatz
 
+#print axioms Optimum.comparison_examples
 #print axioms Optimum.Matches.time_iff
 #print axioms Optimum.Matches.extend
 #print axioms Optimum.Best.prefix

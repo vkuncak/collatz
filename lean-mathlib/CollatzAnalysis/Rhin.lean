@@ -13,6 +13,7 @@ namespace CollatzAnalysis
 
 open Collatz Collatz.PowerGap Collatz.LandingCost
 
+/-- External hypothesis bounding $|P\log 2-K\log 3|$ from below by $P^{-14}$ for $2\le K\le P$. -/
 def RhinTwo : Prop :=
   ∀ P K : ℕ, 2 ≤ K → K ≤ P →
     1 ≤ (P:ℝ)^14 * |(P:ℝ)*Real.log 2 - (K:ℝ)*Real.log 3|
@@ -74,6 +75,8 @@ A jump to 1 earns zero. Setting the function to zero away from
 the section also handles any indices after such a jump.
 -/
 
+/-- The nonnegative fraction of the one-landing bound attained at a section value.
+Use zero outside the section. -/
 noncomputable def efficiency (x : ℕ) : ℝ :=
   if x%27 = 20 then max 0 (value (landing x) / capacity x) else 0
 
@@ -105,6 +108,7 @@ theorem efficient_pair (rh : RhinTwo) (x : ℕ) :
     norm_num [efficiency,next]
   norm_num [efficiency,mem]
 
+/-- Multiply the efficiencies of the first $n$ landings. -/
 noncomputable def fraction (n x : ℕ) : ℝ :=
   ∏ i ∈ Finset.range n, efficiency (orbit landing i x)
 

@@ -14,6 +14,7 @@ namespace CollatzAnalysis
 
 open Collatz Collatz.FirstHeights Collatz.LandingCost
 
+/-- The inverse of the one-climb growth exponent, $\log_3 2$. -/
 noncomputable def alpha := Real.logb 3 2
 
 theorem alpha_pos : 0 < alpha := Real.logb_pos (by norm_num) (by norm_num)
@@ -43,12 +44,16 @@ theorem root_comparison {y : ℝ} {n : ℕ} (low : 3^n ≤ y) :
   rw [mul_left_comm, cancel p,← mul_assoc, cancel (by positivity), root_three] at grow
   exact grow
 
+/-- Apply the power $\log_3 2$ to $4y+1$ and subtract the boundary constant 4. -/
 noncomputable def value (y : ℕ) : ℝ := ((4*y+1:ℕ):ℝ)^alpha-4
 
+/-- The transformed landing value adjusted by a factor $4/3$ for each even input before it. -/
 noncomputable def price (x : ℕ) : ℝ := (4/3:ℝ)^count x * value (landing x)
 
+/-- The upper allowance determined by the starting residue and size. -/
 noncomputable def budget (x : ℕ) : ℝ := 8/81*((potential x:ℝ)-54)
 
+/-- The corresponding allowance when the state is treated as the last point of the estimate. -/
 noncomputable def finishBudget (x : ℕ) : ℝ := 8/81*((finalPotential x:ℝ)-54)
 
 theorem value_one : value 1 < 0 := by
@@ -79,6 +84,8 @@ theorem final_value {y : ℕ} (mem : InS y) (big : y ≠ 20) :
 def ExactCost (x : ℕ) : Prop :=
   price x = budget x ∧ ∃ a : ℕ, 2 ≤ a ∧ 4*landing x+1 = 3^(a+2)
 
+/-- The price fits the allowance. At an aligned starting point, either equality
+holds in the specified way or less than two thirds is used. -/
 def Dichotomy (x : ℕ) : Prop :=
   price x ≤ budget x ∧ (Aligned x → ExactCost x ∨ price x < (2/3)*budget x)
 
@@ -130,6 +137,7 @@ theorem last_cost {x : ℕ} (hit : x%27=26) : Dichotomy x := by
     rw [bd,price_last e y]
     linarith only [c]
 
+/-- The endpoint allowance after one step, including the factor $4/3$ on an even input. -/
 noncomputable def debit (x : ℕ) : ℝ := (4/3:ℝ)^fall x * finishBudget (T x)
 
 private theorem inequalities {x : ℕ} (p : 0 < x) (out : x%27 ≠ 26) (pre : x%27 ≠ 13) :
@@ -214,6 +222,7 @@ theorem cost_dichotomy (x : ℕ) (p : 0 < x) (pre : x%27 ≠ 13) : Dichotomy x :
     exact mul_lt_mul_of_pos_left small positive
 termination_by gap x
 
+/-- The section bound for the transformed landing value after charging all falls. -/
 noncomputable def capacity (x : ℕ) : ℝ :=
   16/9 * (3/4:ℝ)^count x * ((x:ℝ)-2)
 

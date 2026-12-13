@@ -3,11 +3,11 @@ import Collatz.Sparse.Basic
 /-!
 # The depth chosen from the size of the index
 
-Instead of specifying one depth for everybody, let
-$d(k)=\max(3,\lfloor\log_3 k\rfloor)$ for positive $k$ and take
-$d(0)=3$. At index 80 we use depth 3, and at 81 we use depth 4.
-A later record can be larger, so we also need to bound how fast this
-requested depth can grow relative to the available odd steps.
+We can ask each index for a number of ternary digits appropriate to its own
+size. The depth (`Sparse.depth`) is $d(k)=\max(3,\lfloor\log_3 k\rfloor)$ for
+$k>0$ and $d(0)=3$. Thus 80 uses depth 3 and 81 uses depth 4. A later record
+might be larger, so we must compare the increase in requested depth with the
+accumulated number of odd steps.
 -/
 namespace Collatz.Sparse
 

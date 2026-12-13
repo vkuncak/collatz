@@ -3,14 +3,16 @@ import Collatz.InducedBound
 /-!
 # Competition between sources at equal record depth
 
-Define $K(k,n)$ by requiring that $k$ record steps from $n$ end at a
-positive index and that no smaller source gives the same output in
-$k$ steps. The question is whether a **fixed** $n$ can survive at
-every depth. For example 52 survives depth two and fails depth three.
+A source $n$ survives depth $k$ (`Record.K`) if $k$ record steps end at a
+positive index and no smaller source gives the same output in $k$ steps. For
+example, 52 survives depth two and fails depth three
+(`Record.strict_at_three`).
 
-At depth k we keep the least source of each positive output of the
-k-th iterate. Every finite level contains arbitrarily large numbers.
-Emptiness of the intersection is equivalent to convergence.
+Survival implies survival at every smaller depth (`Record.K.nested`). If some
+index never reached zero, the least such index would survive at every depth
+(`Record.least_failure`). Conversely a survivor at every depth could never
+reach zero. An empty intersection of the survivor sets is therefore equivalent
+to the original conjecture (`Record.intersection_empty_iff`).
 -/
 
 namespace Collatz.Record

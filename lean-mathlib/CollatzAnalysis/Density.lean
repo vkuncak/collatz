@@ -18,6 +18,7 @@ open scoped Classical
 def Typical (p : ℕ → Prop) : Prop :=
   ∀ R : ℕ, ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → R * (failures p 0 X).card ≤ X
 
+/-- Group the bit length $k$ by its binary logarithm divided by the scale parameter $c$. -/
 def level (c k : ℕ) := k.log2/c
 
 theorem band_iff {c k n : ℕ} (pos : 0<c) (hk : k ≠ 0) :
@@ -56,8 +57,11 @@ theorem Typical.mono {p p' : ℕ → Prop} (h : Typical p) (step : ∀ i, p i �
   exact ⟨X₀,fun X hx => (Nat.mul_le_mul_left R (failures_le le_rfl
     (fun i _ => step i))).trans (ok X hx)⟩
 
+/-- The exponent used to measure multiplicity and the fraction of exceptions at level $n$. -/
 def saving (g n : ℕ) := g*n+n/16
 
+/-- In each full interval of the specified length inside a large level, bound the
+fraction of failures by $2^{\mathrm{slack}-\mathrm{saving}}$. -/
 def OnPeriods (c g : ℕ) (p : ℕ → Prop) (slack : ℕ) : Prop :=
   ∀ n : ℕ, 960 ≤ n → ∀ C : ℕ, 2^(c*n) ≤ C → C+2^(c*n) ≤ 2^(c*(n+1)) →
     2^(saving g n) * (failures p C (C+2^(c*n))).card ≤ 2^slack*2^(c*n)
@@ -88,6 +92,8 @@ theorem band_failures {c g slack n : ℕ} {p : ℕ → Prop} (law : OnPeriods c 
   rw [eq] at h
   exact h.trans (Nat.mul_le_mul_left _ ((Nat.le_add_left _ _).trans eq.le))
 
+/-- A constant allowing for the initial small levels and for rounding when
+combining bounds over whole periods. -/
 def reserve (g slack : ℕ) := saving g 960 + g + slack + 2
 
 theorem budget_step {c g slack n U V : ℕ} (room : g+2≤c)
@@ -173,6 +179,8 @@ theorem OnPeriods.typical {c g slack : ℕ} {p : ℕ → Prop} (law : OnPeriods 
   rw [← mul_assoc]
   exact (Nat.mul_le_mul_right _ enough).trans (density_cutoff law room x)
 
+/-- The level selected by $k$ is large enough and admits the required number of
+starts with the chosen counts and spacing. -/
 def AtScale (q c b s g k : ℕ) : Prop :=
   let n := level c k
   960 ≤ n ∧ Rich q (s*n) (b*n) (saving g n) (c*n) k

@@ -3,21 +3,29 @@ import Std
 /-!
 # Products of odd-numerator residue codes
 
-The constant $c$ in $2^t y=3^h x+c$ encodes a word of parities
-modulo $3^h$. When two words are concatenated, the second multiplies
-the first constant by its slope numerator and contributes its own
-constant scaled by the first denominator. This gives a way to assemble
-residue information for long words from shorter calculations.
+For a word $u$ of parities, let $h(u)$ count odd inputs
+(`ResidueProduct.ones`). The constant $C(u)$ (`ResidueProduct.C`) satisfies
+$2^{|u|}y=3^{h(u)}x+C(u)$. Here we use the original coordinate $x$.
+Concatenating $u$ and $v$ in execution order gives
 
-Words are in execution order. The residue is the unshifted affine
-numerator modulo three to the number of odd steps. No restriction on
-the intermediate parity balances or on the terminal letter is imposed.
+$$
+C(uv)=3^{h(v)}C(u)+2^{|u|}C(v).
+$$
+
+Suppose a family of words has the same odd count $h$, and the residues of
+their constants modulo $3^h$ distinguish them (`ResidueProduct.Code`). We can
+combine two such families when the first family also has a common **length**
+(`ResidueProduct.Code.product`). Reduce first modulo $3^{h(v)}$ to identify
+the second word. Subtract its contribution and divide by $3^{h(v)}$ to
+identify the first.
 -/
 
 namespace Collatz.ResidueProduct
 
+/-- A list of parities in execution order. A true entry denotes an odd input. -/
 abbrev Word := List Bool
 
+/-- The number of odd inputs, which determines the power of three in the affine numerator. -/
 def ones (w : Word) : Nat := w.count true
 
 /-- Each true letter at zero-based position p contributes 2^p times

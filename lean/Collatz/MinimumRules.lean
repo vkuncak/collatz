@@ -4,13 +4,15 @@ import Collatz.Threes
 /-!
 # Feasibility of the 48 inverse rules for section landings
 
-A rule specifies a short beginning and a congruence condition on
-$P=2^d w$. `feasible` verifies a matching row, and `coverage` finds a
-row for every eligible $P$. Together they show that every target
-$27f+20$ has a section source at distance at most $\nu_3(4f+3)+11$
-in shortcut steps. For $f=6$ this gives 14, whereas our known source
-47 needs only six. Existence of a short source does not identify the
-smallest source.
+A rule (`MinimumRules.Rule`) specifies a short beginning and a congruence
+condition on $P=2^d w$. Each matching row works (`MinimumRules.feasible`), and
+the list of 48 rules (`MinimumRules.rules`) covers all eligible $P$ with a
+sufficiently short beginning (`MinimumRules.coverage_short`).
+
+Every target $27f+20$ therefore has a section source landing there in at most
+$\nu_3(4f+3)+11$ shortcut steps (`MinimumRules.exists_short_source`). For
+$f=6$ this gives 14, whereas the source 47 needs only six. A short path need
+not start at the smallest possible source.
 
 The list is in the order of rules.tsv, with bits in execution order.
 The finite check acts on pairs of coefficients and covers all inputs
@@ -20,6 +22,8 @@ length. We check first returns without assuming minimality.
 
 namespace Collatz.MinimumRules
 
+/-- A row records an initial parity word, the last bit and a residue test on the
+stripped target parameter $P$. -/
 structure Rule where
   word : List Nat
   b : Nat
@@ -35,14 +39,19 @@ def affine : List Nat → Nat × Nat × Nat
     let (a,c,q) := affine tail
     if bit = 1 then (3*a,a+2*c,2*q) else (a,2*c,2*q)
 
+/-- The multiplier taking $P$ to the shifted value at the end of the initial word. -/
 def Rule.factor (r : Rule) := 3^(3-r.b)
 
+/-- Solve the affine equation backwards to obtain the section source on the
+matching parameter class. -/
 def Rule.source (r : Rule) (P : Nat) : Nat :=
   let (a,c,q) := affine r.word
   (q*(r.factor*P-1)-c)/a
 
+/-- The starting value of the progression of sources for this row. -/
 def Rule.x0 (r : Rule) := r.source r.residue
 
+/-- The amount added to the source when $P$ advances by one full period of this row's congruence. -/
 def Rule.stride (r : Rule) : Nat :=
   let (a,_,q) := affine r.word
   q * (r.factor * 3^r.depth) / a

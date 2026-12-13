@@ -3,10 +3,10 @@ import Collatz.Sparse.Basic
 /-!
 # Logarithmic time to reach one or the six classes
 
-For a positive start $x$, 1 or one of the six classes occurs within
-$192(\lfloor\log_2 x\rfloor+1)$ shortcut steps. This is linear in the
-bit length. A bound for reaching a section allows the new value to be
-larger than the old one.
+A positive start $x$ reaches 1 or one of the six classes (`InSix`) within
+$192(\lfloor\log_2 x\rfloor+1)$ shortcut steps (`Sparse.six_soon`). This is
+linear in the bit length. The target can be larger than the start, so this
+time bound by itself supplies no descent.
 
 A second set of weights gives a uniform contraction on every ordinary
 edge. After at most 115 steps per halving of the weighted value, the

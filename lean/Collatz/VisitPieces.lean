@@ -5,23 +5,37 @@ import Collatz.WordGrowth
 /-!
 # How many returns are needed for a large excursion?
 
-Count visits to $S=27\mathbb N+20$ at times $1,\ldots,t$. The
-starting point is free. Stop the clock wherever you like. We will
-turn a bound on this count into a bound on the number of terms in
-one equation about the endpoint, regardless of the elapsed time.
+Count visits to $S$ at times $1,\ldots,t$ (`VisitPieces.arrivals`). The
+starting point is free, and we can stop between visits. At most $J$ visits let
+us split the path into at most $4J+4$ pieces (`VisitPieces.bounded`). The
+chain (`VisitPieces.Chain`) preserves the endpoint, duration and number of odd
+inputs.
 
-To see why this is useful, consider two climbs with a long, complicated
-walk in between. The second climb has to start at the right low
-binary digits. The intervening walk affects these digits, but it can
-be represented by **one integer** whose bit length we can bound.
-That bound is what lets the analysis in the separate Mathlib project
-charge both climbs to the same initial supply of bits.
+Consider two climbs with a complicated walk between them. The second climb
+requires the right low binary digits. The intervening walk affects those
+digits, but one integer of controlled bit length can represent its effect.
+This lets us account for both climbs using the same initial supply of bits.
+
+Here is the resulting implication in the Mathlib project
+(`CollatzAnalysis.many_visits`). Assume the stated form of the Subspace
+Theorem (`CollatzAnalysis.SubspaceAtTwo`). For fixed $J$ and $\epsilon>0$, all
+sufficiently large $x$ satisfy
+
+$$
+T^t(x)>x^{\log_2 3+\epsilon}\quad\Longrightarrow\quad
+\text{more than }J\text{ arrivals by time }t.
+$$
+
+The assumption concerns approximation by linear forms. The implication holds
+uniformly over $t$.
 -/
 
 namespace Collatz.VisitPieces
 
+/-- One if this step ends in the section and zero otherwise. -/
 def arriving (x : Nat) := if (T x)%27 = 20 then 1 else 0
 
+/-- Count outputs in the section during $t$ steps from $x$. The initial state is excluded. -/
 def arrivals : Nat → Nat → Nat
   | 0, _ => 0
   | t+1, x => arriving x + arrivals t (T x)
@@ -73,11 +87,15 @@ residues. A grade pays for extra rises. A second weight bounds the
 additive term in the equation for a whole ordinary stretch.
 -/
 
+/-- Classify a step from its two residues as an arrival, departure from 26, move
+within 26, or another step. -/
 def code (a b : Nat) :=
   if b = 20 then 1 else if a = 26 then (if b = 26 then 3 else 2) else 4
 
+/-- The type of the actual shortcut step out of $x$, read modulo 27. -/
 def kind (x : Nat) := code (x%27) (T x%27)
 
+/-- A small integer assigned to each residue to control excess rises away from 26. -/
 def levelOf (r : Nat) : Nat :=
   match r with
   | 26 => 0
@@ -85,14 +103,17 @@ def levelOf (r : Nat) : Nat :=
   | 2 | 5 | 11 | 14 | 20 | 23 => 2
   | _ => 3
 
+/-- The level of $x$ modulo 27. Differences of levels cancel between successive steps. -/
 def grade (x : Nat) := levelOf (x%27)
 
+/-- The weight associated to a level for bounding the additive term in a piece of the path. -/
 def weightOf : Nat → Nat
   | 0 => 343
   | 1 => 196
   | 2 => 112
   | _ => 64
 
+/-- The weight of the actual state. Its largest possible value is 343. -/
 def pot (x : Nat) := weightOf (grade x)
 
 theorem ranges (x : Nat) : 1 ≤ kind x ∧ kind x ≤ 4 ∧ grade x ≤ 3 ∧ pot x ≤ 343 := by
@@ -139,12 +160,14 @@ $C\le343\cdot 2^p$, even for arbitrarily many switches of parity.
 The two singleton types satisfy this bound directly.
 -/
 
+/-- A segment summarized by its length, number of odd inputs, shifted correction and type. -/
 structure Piece where
   len : Nat
   odds : Nat
   corr : Nat
   tag : Nat
 
+/-- The equations and inequalities a piece must satisfy to certify a transition from $x$ to $y$. -/
 structure Link (x y : Nat) (a : Piece) : Prop where
   positive : 0 < a.len
   count : a.odds ≤ a.len
@@ -192,6 +215,7 @@ theorem Link.correction {x y : Nat} {a : Piece} (h : Link x y a) :
     rw [l]
     exact Nat.le_trans k (by decide)
 
+/-- Summarize the single shortcut step from $x$ as a piece. -/
 def one (x : Nat) : Piece := ⟨1,x%2,1-x%2,kind x⟩
 
 theorem one_link (x : Nat) : Link x (T x) (one x) := by
@@ -209,6 +233,8 @@ theorem one_link (x : Nat) : Link x (T x) (one x) := by
   · intro _
     omega
 
+/-- Prepend the step from $x$ to an existing piece, updating its length, odd count
+and correction. -/
 def extend (x : Nat) (a : Piece) : Piece :=
   ⟨a.len+1,a.odds+x%2,3^a.odds*(1-x%2)+2*a.corr,kind x⟩
 
@@ -261,19 +287,25 @@ $26\to26$. The latter distinguishes long runs of rises from other
 ways of producing an odd input.
 -/
 
+/-- A sequence of certified links in which each endpoint is the start of the next link. -/
 inductive Chain : Nat → Nat → List Piece → Prop
   | nil (x : Nat) : Chain x x []
   | cons {x y z : Nat} {a : Piece} {w : List Piece} :
       Link x y a → Chain y z w → Chain x z (a::w)
 
+/-- Total shortcut time in a list of pieces. -/
 def duration (w : List Piece) := (w.map Piece.len).sum
 
+/-- Total number of odd inputs across the list of pieces. -/
 def rises (w : List Piece) := (w.map Piece.odds).sum
 
+/-- Count the length of this piece only if it stays in residue 26. -/
 def charged (a : Piece) := if a.tag = 3 then a.len else 0
 
+/-- Total time in pieces tagged as climbs within residue 26. -/
 def climbs (w : List Piece) := (w.map charged).sum
 
+/-- Count actual shortcut steps going from residue 26 back to 26. -/
 def selfSteps : Nat → Nat → Nat
   | 0, _ => 0
   | t+1,x => (if kind x = 3 then 1 else 0) + selfSteps t (T x)
@@ -358,11 +390,13 @@ steps. We will use the actual count in the divisibility argument.
 
 open WordGrowth (falls split_count score)
 
+/-- Flag the three residues from which some choice of parity gives an arrival in one step. -/
 def readyCode (r : Nat) : Nat :=
   match r with
   | 4 | 13 | 22 => 1
   | _ => 0
 
+/-- The flag for the current state. It records an opportunity to enter the section. -/
 def ready (x : Nat) := readyCode (x%27)
 
 private theorem count_table : ∀ i : Fin 54,

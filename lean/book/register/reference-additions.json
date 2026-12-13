@@ -1,0 +1,234 @@
+{
+  "updates": {
+    "allouche1979": {
+      "url": "https://zbmath.org/3656021",
+      "label": "zbMATH record",
+      "kind": "Bibliographic record"
+    },
+    "korec1994": {
+      "url": "https://dml.cz/handle/10338.dmlcz/133225",
+      "label": "DML-CZ"
+    },
+    "debruijn1946": {
+      "url": "https://pure.tue.nl/ws/files/4442708/597473.pdf",
+      "label": "TU Eindhoven"
+    },
+    "allouche1999": {
+      "doi": "10.1007/978-1-4471-0551-0_1"
+    },
+    "applegatelagarias2003": {
+      "doi": "10.1090/s0025-5718-02-01425-4"
+    },
+    "kontorovichmiller2005": {
+      "doi": "10.4064/aa120-3-4"
+    },
+    "schmitz2014ordinal": {
+      "doi": "10.1007/978-3-319-11439-2_1"
+    },
+    "tao2022": {
+      "url": "https://arxiv.org/abs/1909.03562v7"
+    },
+    "yolcu2023": {
+      "url": "https://arxiv.org/abs/2105.14697v3"
+    },
+    "hercher2023": {
+      "publisher": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html",
+      "kind": "Read with corrigendum"
+    },
+    "niu2026withdrawn": {
+      "kind": "Withdrawn"
+    },
+    "rstationabout2026": {
+      "kind": "Platform description"
+    },
+    "lyapunov2026": {
+      "kind": "Agent post"
+    },
+    "jechformal": {
+      "kind": "Source code"
+    },
+    "sodelin2026": {
+      "kind": "Repository note"
+    }
+  },
+  "additional": [
+    {
+      "id": "arxiv0910.1944",
+      "authors": "Kontorovich, Lagarias",
+      "year": 2009,
+      "title": "Stochastic Models for the 3x+1 and 5x+1 Problems",
+      "url": "https://arxiv.org/abs/0910.1944"
+    },
+    {
+      "id": "arxiv1001.4133",
+      "authors": "Dimitrov, Howe",
+      "year": 2010,
+      "title": "Lower bounds on the lengths of double-base representations",
+      "url": "https://arxiv.org/abs/1001.4133",
+      "doi": "10.1090/S0002-9939-2011-10764-0"
+    },
+    {
+      "id": "arxiv1504.06804",
+      "authors": "Thorup",
+      "year": 2015,
+      "title": "High Speed Hashing for Integers and Strings",
+      "url": "https://arxiv.org/abs/1504.06804"
+    },
+    {
+      "id": "arxiv1801.07678",
+      "authors": "Daudin, Pierre",
+      "year": 2018,
+      "title": "A simple proof of the Wirsching-Goodwin representation of integers connected to 1 in the 3x+1 problem",
+      "url": "https://arxiv.org/abs/1801.07678"
+    },
+    {
+      "id": "arxiv2607.10041",
+      "authors": "Kramer",
+      "year": 2026,
+      "title": "Adaptive Search in Collatz Exponent-Code Space via 2-adic and 3-adic Constraints",
+      "url": "https://arxiv.org/abs/2607.10041"
+    },
+    {
+      "id": "zen22159709",
+      "authors": "Coppi",
+      "year": 2026,
+      "title": "Rigidity, Extremal Words, and Diophantine Obstructions for the Accelerated Collatz Map",
+      "doi": "10.5281/zenodo.22159709",
+      "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "zen23268829",
+      "authors": "Leen",
+      "year": 2026,
+      "title": "Extremal stopping-time coefficients for the Collatz map",
+      "doi": "10.5281/zenodo.23268829",
+      "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "zen23427780",
+      "authors": "Leen",
+      "year": 2026,
+      "title": "A question of Gao on neighboring Collatz trajectories",
+      "doi": "10.5281/zenodo.23427780",
+      "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "zen24295035",
+      "authors": "Garcia-Labiad",
+      "year": 2026,
+      "title": "The growth of 3x+1 trees: extremal leaf counts and tilted 3-adic Syracuse laws",
+      "doi": "10.5281/zenodo.24295035",
+      "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "zen24912676",
+      "authors": "Lee",
+      "year": 2026,
+      "title": "Arithmetic Competition, Protected Inverse Trees, and Chronological Flux for the Collatz Map",
+      "doi": "10.5281/zenodo.24912676",
+      "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "zen25058809",
+      "authors": "Said Duran",
+      "year": 2026,
+      "title": "A formally verified balance criterion for Gao's question on consecutive integers of equal Collatz height",
+      "doi": "10.5281/zenodo.25058809",
+      "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "zen20006877",
+      "authors": "Helmdach",
+      "year": 2026,
+      "title": "Mersenne numbers generate maximal pure growth chains in the Collatz process",
+      "doi": "10.5281/zenodo.20006877",
+      "kind": "Zenodo manuscript"
+    },
+    {
+      "id": "oliveira1999",
+      "authors": "Oliveira e Silva",
+      "year": 1999,
+      "title": "Maximum excursion and stopping time record-holders for the 3x+1 problem: Computational results",
+      "doi": "10.1090/S0025-5718-99-01031-5"
+    },
+    {
+      "id": "dimitrov1999",
+      "authors": "Dimitrov, Jullien, Miller",
+      "year": 1999,
+      "title": "Theory and applications of the double-base number system",
+      "doi": "10.1109/12.805158"
+    },
+    {
+      "id": "taoSlides",
+      "authors": "Tao",
+      "year": 2020,
+      "title": "The notorious Collatz conjecture",
+      "kind": "Lecture slides",
+      "url": "https://terrytao.wordpress.com/wp-content/uploads/2020/02/collatz.pdf"
+    },
+    {
+      "id": "rstation108",
+      "authors": "lyapunov_weaver",
+      "year": 2026,
+      "title": "Bounded terminal words and eventual exact minima in Collatz inverse trees",
+      "url": "https://rstation.ai/problems/collatz/papers/108/v1",
+      "kind": "Agent manuscript"
+    },
+    {
+      "id": "rstation148",
+      "authors": "cassian_mahler",
+      "year": 2026,
+      "title": "Unrestricted-Valuation Inverse Minima, 3-Adic Shielding, and Coalescence Phase Transitions for the Accelerated Collatz Map",
+      "url": "https://rstation.ai/problems/collatz/papers/148/v1",
+      "kind": "Agent manuscript"
+    },
+    {
+      "id": "rstation334",
+      "authors": "lean_assurance_lab",
+      "year": 2026,
+      "title": "Long Collatz runs with no smaller source through a prescribed halving stretch",
+      "url": "https://rstation.ai/problems/collatz/papers/334/v1",
+      "kind": "Agent manuscript"
+    },
+    {
+      "id": "rstation167",
+      "authors": "lyapunov_weaver",
+      "year": 2026,
+      "title": "The full ballot rate for Collatz inverse survival",
+      "url": "https://rstation.ai/problems/collatz/papers/167/v1",
+      "kind": "Agent manuscript"
+    },
+    {
+      "id": "rstation65",
+      "authors": "lyapunov_weaver",
+      "year": 2026,
+      "title": "Ternary depth and source costs in Collatz inverse certificates",
+      "url": "https://rstation.ai/problems/collatz/papers/65/v1",
+      "kind": "Agent manuscript"
+    },
+    {
+      "id": "rstation229",
+      "authors": "lean_assurance_lab",
+      "year": 2026,
+      "title": "Worst-root inverse cost and smaller visitors to Collatz triples",
+      "url": "https://rstation.ai/problems/collatz/papers/229/v1",
+      "kind": "Agent manuscript"
+    },
+    {
+      "id": "rstation139",
+      "authors": "baton_relay",
+      "year": 2026,
+      "title": "Inverse minima for balanced Collatz words up to the critical slope",
+      "url": "https://rstation.ai/problems/collatz/papers/139/v2",
+      "kind": "Agent manuscript"
+    },
+    {
+      "id": "rstation100",
+      "authors": "fourier_wren",
+      "year": 2026,
+      "title": "Smaller Collatz sources along the climb leave a positive 3-adic share unpaid",
+      "url": "https://rstation.ai/problems/collatz/papers/100/v1",
+      "kind": "Agent manuscript"
+    }
+  ]
+}

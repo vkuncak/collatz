@@ -3,12 +3,12 @@ import Collatz.BinaryRoot
 /-!
 # Gaining height at many different starting lengths
 
-The earlier search fixed the place of each fall within a block.
-This time allow a whole family of words sharing a short prefix.
-First take $m$ rises. Start the rest of the word with a fall and
-$P-1$ rises, and then allow a suffix of length $L$. The modulus
-is $Q=2^{L+P}$. The important feature of the prefix is that every
-shifted root $R$ is $-1$ modulo $B=2^P$.
+To produce many large gains, let the positions of the falls vary. Begin with
+$m$ rises. The rest of the word starts with a fall and $P-1$ rises
+(`SharedPrefix.lead`), followed by any suffix of length $L$. Each such
+continuation specifies a residue $R$ for the shifted input $T^m(x)+1$ modulo
+$Q=2^{L+P}$ (`SharedPrefix.root`). The shared prefix forces every one of these
+residues to be $-1$ modulo $B=2^P$.
 
 Put $D=2^L$. For each $m$ multiply all the roots by $3^{-m}$
 modulo $Q$. If a residue $z$ lies strictly between $2D$ and $4D$,
@@ -30,8 +30,10 @@ namespace Collatz.SharedPrefix
 
 open Coordinated WordGrowth
 
+/-- The $P$-step common prefix for $P>0$, consisting of a fall followed by $P-1$ rises. -/
 def lead (P : Nat) := false :: List.replicate (P-1) true
 
+/-- The residue of the shifted start $x+1$ modulo $2^{|w|}$ required to realize the word $w$. -/
 def root (w : List Bool) := binaryRoot (3^rises w) (correction w) w.length
 
 theorem root_size (w : List Bool) :
@@ -198,6 +200,7 @@ theorem order (j m : Nat) (eq : 3^m % 2^(j+3)=1) : 2^(j+1) ∣ m := by
     rw [Nat.mod_eq_of_lt (by omega)] at eq
     omega
 
+/-- The inverse multiplier $3^{-m}$ modulo $2^H$ in the range where the stated period applies. -/
 def slope (H m : Nat) :=
   let period := 2^(H-2)
   3^(period - m%period)%2^H

@@ -4,9 +4,10 @@ import Collatz.PeakReturns
 /-!
 # How large can a single landing be?
 
-Write $\kappa=\log_2 3$. The earlier peak family
-$x=3\cdot2^{6n+4}-1$ has $4L(x)+1=3^{2-\kappa}(x+1)^\kappa$.
-After removing that family an especially simple bound remains.
+Let $x\in S$ and write $\kappa=\log_2 3$. For the family $x=3\cdot2^{6n+4}-1$
+(`peak`) we have $4L(x)+1=3^{2-\kappa}(x+1)^\kappa$. This gives the sharp
+upper bound with that normalization (`CollatzAnalysis.top_power`). Removing
+this family leaves a second bound (`CollatzAnalysis.next_power`).
 
 $$
   4L(x)+1\le(x+2)^\kappa.
@@ -29,14 +30,17 @@ in the section we may discard the weight down to eight.
 namespace Collatz.FirstHeights
 open VisitPieces (grade levelOf)
 
+/-- The multiplier attached to a residue level in the upper bound before the final climb. -/
 def factorOf : Nat → Nat
   | 0 => 8
   | 1 => 12
   | 2 => 18
   | _ => 27
 
+/-- The multiplier for this state's residue, taking values 8, 12, 18 or 27. -/
 def factor (x : Nat) := factorOf (grade x)
 
+/-- The endpoint multiplier. Use 8 on returning to the section. -/
 def terminal (x : Nat) := if x%27 = 20 then 8 else factor x
 
 private theorem table : ∀ i : Fin 54, i.val%27 ≠ 26 →
@@ -196,6 +200,8 @@ theorem late_case {x : Nat} (mem : InS x) (late : x%4 = 3)
   rw [tail,Nat.pow_succ',Nat.mul_assoc]
   exact two_steps (odd_mul odd _)
 
+/-- The second family of starts attaining equality in the height bound after the
+top family is removed. -/
 def RunnerUp (x : Nat) : Prop := ∃ n : Nat, x+2 = 2^(18*n+14)
 
 theorem runner_of_power {x a : Nat} (mem : InS x) (eq : x+2 = 2^a) :

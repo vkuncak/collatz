@@ -27,6 +27,8 @@ namespace Collatz
 /-- Time to the first positive visit to {1} ∪ S. -/
 def gap (x : Nat) : Nat := hitTime (T x) + 1
 
+/-- Take at least one shortcut step, then stop at the first 1 or the next value
+congruent to 20 modulo 27. For example, 47 lands at 182. -/
 def landing (x : Nat) : Nat := walk (gap x) x
 
 theorem gap_spec {x : Nat} (hx : 0 < x) :
@@ -107,6 +109,7 @@ theorem first_return (x : CycleVisit) {p : Nat} (hp : 0 < p) (loop : walk p x.va
     rfl, (cycleStep x).property.2, x.property.1.2.1.back _,
     fun j hj lt mem => spec.2.2.2 j hj lt (.inr mem)⟩
 
+/-- Apply the first-return map $i$ times to a marked point on a nontrivial cycle. -/
 def returns : Nat → CycleVisit → CycleVisit
   | 0, x => x
   | i+1, x => returns i (cycleStep x)

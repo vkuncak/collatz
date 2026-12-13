@@ -4,17 +4,14 @@ import Collatz.RecordBound
 /-!
 # Sharp contraction for canonical record dynamics
 
-Projection can improve contraction by removing a balanced segment.
-The sharp equality $32\,\mathrm{induced}(n)=27n+7$ needs both
-$n\equiv27\pmod{32}$ and a next record that is already canonical.
-The second requirement prevents a slope calculation alone from proving
-sharpness.
+When projection really decreases $n$, the result is at most $4n/7$
+(`Record.core_ratio`). For the induced map, every nonincreasing step contracts
+a positive input to at most $6n/7$. Equality holds exactly at 14 and 21
+(`Record.induced_ratio_iff`).
 
-A balanced segment between two section points has multiplier at most
-3/5. For a strict reduction to the canonical predecessor the case
-5 to 3 is unavailable, since the record at 5 terminates. This improves
-the multiplier to 4/7. It follows that the induced map has the same
-sharp 6/7 contraction bound as the original record map outside growth.
+A finer equality, $32\,\mathrm{induced}(n)=27n+7$, needs both
+$n\equiv27\bmod32$ and a next record already fixed by the projection
+(`Record.canonical_sharp_iff`). The congruence alone cannot guarantee it.
 -/
 
 namespace Collatz.Record

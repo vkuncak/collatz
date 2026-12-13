@@ -3,10 +3,11 @@ import Collatz.Sparse.Basic
 /-!
 # Counting ternary residues and their lifts on integer intervals
 
-A depth-$d$ remainder occurs exactly once per block of $3^d$ indices.
-For a shorter final block it occurs at most once. This converts a
-finite list of surviving remainders into a bound on the number of
-survivors in an interval, even if that interval starts far from zero.
+We want a bound that works even very far from zero. In the interval $[a,a+n)$,
+the count (`Sparse.countIn`) includes $a$ and excludes $a+n$. A given
+remainder modulo $3^d$ occurs once per complete block of $3^d$ consecutive
+indices and at most once in the final partial block. Summing over permitted
+remainders turns a list of addresses into an interval estimate.
 -/
 
 namespace Collatz.Sparse

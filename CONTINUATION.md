@@ -1,5 +1,15 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Optimal prefixes on PR #60
+
+Continue on [PR #60](https://github.com/vkuncak/collatz/pull/60).
+Start with [the new finite horizon](research_directions/optimal-prefixes-2026-12-13/README.md).
+Lean proves that defeating the time-first comparison or reaching
+one within $2^{22}$ steps per binary digit would suffice for
+Collatz. A shorter match is allowed to start higher. The
+implication covers cycles, without limiting their periods.
+The earlier edition at `6326e3c` is preserved below.
+
 ## 13 December 2026 · Inverse competition
 
 [PR #59](https://github.com/vkuncak/collatz/pull/59) merged at

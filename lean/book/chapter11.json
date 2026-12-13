@@ -122,6 +122,10 @@
     {
       "path": "Collatz/Spacing.lean",
       "title": "Which falls preserve every peak?"
+    },
+    {
+      "path": "Collatz/CleanWords.lean",
+      "title": "Reading the same word as a chain of first returns"
     }
   ],
   "expected_exercises": [

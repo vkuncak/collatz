@@ -23,6 +23,10 @@ classify [perfect jumps](word-growth-2026-12-13/PAIR.md), bound
 [sparse starts](word-growth-2026-12-13/SPARSE.md) and constrain
 [the cost of any word](word-growth-2026-12-13/WORD_COST.md).
 
+The [shared-prefix count](word-growth-2026-12-13/HASH.md) at
+`1c95012` leads to [large records at almost every bit length](word-growth-2026-12-13/DENSITY.md)
+at `9394e1a7957f26027824ed939986594410c5c14e`.
+
 ## 13 December 2026 · Realizing the count and size together
 
 After verifying #61's head in the merged ancestry, the lead branched

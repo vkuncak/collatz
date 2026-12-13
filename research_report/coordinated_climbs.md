@@ -399,3 +399,27 @@ families. See the [finite proof and hashing references](../research_directions/w
 [SharedPrefix](../lean/Collatz/SharedPrefix.lean) and
 [`many_starts`](../lean-mathlib/CollatzAnalysis/Trials.lean).
 Both parts are formalized unconditionally.
+
+## Density one on the landing clock
+
+The shared prefix argument extends to any odd modulus $G$ with
+$8G\le B$. Replace the multiplier by $G^{-1}(3^{-m}+(3G+j)D)$
+modulo $BD$. The common residue of the roots turns a hit $v$
+into $Gv+(3G+j)D$ for the original multiplier. Vary $j$ over
+$[0,G)$ to cover every initial class, paying a factor $G$ in
+the exceptional fraction. [Formal proof](../lean-mathlib/CollatzAnalysis/Residues.lean).
+
+For $G=27$ choose class 20 and end in $01$. With
+$n=\lfloor\log_2(K+5)/20\rfloor$, outside $O(X^{319/320})$
+index bit lengths $K<X$ at least $2^{\lfloor n/16\rfloor-19}$
+different indices $i$ satisfy
+$$
+  F^n(i)>2i^\kappa\max\{(81/32)^n,(\log_2 i)^{1/15}\}.
+$$
+The $n$ landings from $27i+20$ take exactly $K+5+5n$ shortcut
+steps. Every landing uses one fall and gives the least previous
+index. The endpoints are distinct. [The derivation](../research_directions/word-growth-2026-12-13/INDEX.md)
+includes a second family at $K+5+3n$ with more witnesses.
+[CleanWords](../lean/Collatz/CleanWords.lean) proves the first-hit
+and inverse statements. [IndexGains](../lean-mathlib/CollatzAnalysis/IndexGains.lean)
+proves both growth statements and the density bounds.

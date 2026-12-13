@@ -16,6 +16,8 @@ import CollatzAnalysis
 #print CollatzAnalysis.Typical
 #print CollatzAnalysis.PowerSaving
 #print CollatzAnalysis.Excursions
+#print CollatzAnalysis.Gains
+#print CollatzAnalysis.LandingGains
 
 #check CollatzAnalysis.absent_anchor
 #print axioms CollatzAnalysis.absent_anchor
@@ -217,3 +219,39 @@ import CollatzAnalysis
 #print axioms CollatzAnalysis.abundant_records
 #check CollatzAnalysis.abundant_any
 #print axioms CollatzAnalysis.abundant_any
+#check CollatzAnalysis.solve_residue
+#print axioms CollatzAnalysis.solve_residue
+#check CollatzAnalysis.adjusted_injective
+#print axioms CollatzAnalysis.adjusted_injective
+#check CollatzAnalysis.unshift
+#print axioms CollatzAnalysis.unshift
+#check CollatzAnalysis.inner_index
+#print axioms CollatzAnalysis.inner_index
+#check CollatzAnalysis.inner_section
+#print axioms CollatzAnalysis.inner_section
+#check CollatzAnalysis.original_hit
+#print axioms CollatzAnalysis.original_hit
+#check CollatzAnalysis.original_start
+#print axioms CollatzAnalysis.original_start
+#check CollatzAnalysis.in_class
+#print axioms CollatzAnalysis.in_class
+#check CollatzAnalysis.all_classes
+#print axioms CollatzAnalysis.all_classes
+#check CollatzAnalysis.count_closed
+#print axioms CollatzAnalysis.count_closed
+#check CollatzAnalysis.class_returns
+#print axioms CollatzAnalysis.class_returns
+#check CollatzAnalysis.return_periods
+#print axioms CollatzAnalysis.return_periods
+#check CollatzAnalysis.index_gain
+#print axioms CollatzAnalysis.index_gain
+#check CollatzAnalysis.lift_returns
+#print axioms CollatzAnalysis.lift_returns
+#check CollatzAnalysis.large_landings
+#print axioms CollatzAnalysis.large_landings
+#check CollatzAnalysis.many_landings
+#print axioms CollatzAnalysis.many_landings
+#check CollatzAnalysis.large_indices
+#print axioms CollatzAnalysis.large_indices
+#check CollatzAnalysis.index_records
+#print axioms CollatzAnalysis.index_records

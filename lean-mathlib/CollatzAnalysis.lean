@@ -1,3 +1,3 @@
 import CollatzAnalysis.Rhin
 import CollatzAnalysis.Words
-import CollatzAnalysis.Excursions
+import CollatzAnalysis.IndexGains

@@ -94,6 +94,13 @@ the power saving up to every sufficiently large cutoff.
 individual starts and for the fixed-time maximum. See
 [the four parameter choices](../research_directions/word-growth-2026-12-13/DENSITY.md).
 
+[Progressions](CollatzAnalysis/Progressions.lean) and [Residues](CollatzAnalysis/Residues.lean)
+prescribe all initial classes modulo any odd modulus in the stated range.
+[Returning](CollatzAnalysis/Returning.lean) specializes to both ends in
+the section. [IndexGains](CollatzAnalysis/IndexGains.lean) checks the
+[gains on the index map](../research_directions/word-growth-2026-12-13/INDEX.md),
+including the direct formulation `index_records`.
+
 ## Reproduce
 
 From this directory with the checked-in manifest, populate the package

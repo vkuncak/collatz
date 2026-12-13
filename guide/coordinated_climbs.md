@@ -444,3 +444,33 @@ of both succeeding. The common prefix lets us remove the translation
 for all words at once. See [the proof and comparison with hashing](../research_directions/word-growth-2026-12-13/HASH.md)
 and [the unconditional counting theorem](../lean-mathlib/CollatzAnalysis/Trials.lean).
 The length of the interval still matters for the fixed-power question.
+
+## Do the same climbs occur on the landing map?
+
+Yes. Start with $x=27i+20$. A positive number of rises followed
+by $01$ makes exactly one return. The residues after the rises
+are 17 and then 26. A fall gives 22 or 13, respectively, and
+one more rise gives 20. Thus if two rises separate the falls
+we can cut just after the first rise following each fall.
+
+For example, the words $1101$, $101$, $101$ take index
+$37\to63\to71\to80$ under $F$. Each arrow increases the index
+and uses the smallest immediate predecessor when read backwards.
+[Lean checks](../lean/Collatz/CleanWords.lean) this and a larger
+example with a 17-step middle jump.
+
+Write $K$ for the bit length of the **index** and put
+$n=\lfloor\log_2(K+5)/20\rfloor$. At almost every $K$ there
+are at least $2^{\lfloor n/16\rfloor-19}$ distinct indices
+with distinct endpoints and
+$$
+ F^n(i)>2i^\kappa(\log_2 i)^{1/15}.
+$$
+They have the same increasing and local minimum properties.
+[The counting trick](../research_directions/word-growth-2026-12-13/INDEX.md)
+lets us prescribe the initial residue modulo any odd number
+large or small, with a corresponding cost. For 27 we need just
+a constant number of additional bits. The
+[theorem about $F$](../lean-mathlib/CollatzAnalysis/IndexGains.lean)
+is unconditional. Minimizing the input of an entire chain can
+give a different answer from minimizing each immediate source.

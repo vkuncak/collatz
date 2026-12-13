@@ -76,6 +76,10 @@ fall make every peak a record, even relative to starts inside the
 blocks. See the [eleven checks](spacing_verification.txt) and the
 [stronger density theorem](../research_directions/word-growth-2026-12-13/DENSITY.md).
 
+[CleanWords](Collatz/CleanWords.lean) turns the spaced falls into
+chains of first returns. See the [fourteen checks](clean_words_verification.txt)
+and [the index growth theorem](../research_directions/word-growth-2026-12-13/INDEX.md).
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

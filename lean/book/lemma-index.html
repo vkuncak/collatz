@@ -10,7 +10,7 @@
 <main><h1>Lemma index</h1><p>Browse theorems by chapter. Documentation appears alongside the Lean statements when available. Select a Lean name to open the checked declaration.</p>
 <div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
 <label>Chapter <select id="lemma-chapter"><option value="">All chapters</option><option value="Chapter01.html">1. Two ways to count steps</option><option value="Chapter02.html">2. A return map modulo 27</option><option value="Chapter03.html">3. How high can we climb?</option><option value="Chapter04.html">4. Search with a certificate</option><option value="Chapter05.html">5. Sparser sets of visits</option><option value="Chapter06.html">6. Smaller sources for a return</option><option value="Chapter07.html">7. Changing the sampling rule</option><option value="Chapter08.html">8. Records and competing histories</option><option value="Chapter09.html">9. Optimal prefixes</option><option value="Chapter10.html">10. Ranking selected excursions</option><option value="Chapter11.html">11. Counting marks on a cycle</option></select></label></div>
-<p id="lemma-count" role="status">1239 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
+<p id="lemma-count" role="status">1253 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
 <article id="decl-Collatz.Lesson.mem_trajectory" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.mem_trajectory">Collatz.Lesson.mem_trajectory</a></h3><div class="english-statement"><p>List membership is equivalent to hitting the value by the given time.</p></div><pre><code>theorem mem_trajectory (x t y : Nat) :
     y ∈ trajectory x t ↔ ∃ i ≤ t, walk i x = y</code></pre></article>
 <article id="decl-Collatz.Lesson.remove_twos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.remove_twos">Collatz.Lesson.remove_twos</a></h3><div class="english-statement"><p>A power of two prepends the corresponding number of halving steps.</p></div><pre><code>theorem remove_twos (r x : Nat) : walk r (2^r * x) = x</code></pre></article>
@@ -2275,7 +2275,7 @@ relation on its values can witness a strict drop at every step.</p></div><pre><c
     (List.range 19).map (fun i =&gt; walk i 2101375 % 2) =
       [1,1,1,1,1,1,1,0,1,0,0,0,0,1,1,1,0,0,1] ∧
     walk 18 2101375 = 1420031 ∧
-    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(231)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
+    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(245)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
 <article id="decl-Collatz.Arrivals.landing_or_repeat" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.landing_or_repeat">Collatz.Arrivals.landing_or_repeat</a></h3><div class="english-statement"><p>A sufficiently low landing either spends a source or creates a
 bounded repetition. No hypothesis about other visits to the section.</p></div><pre><code>theorem landing_or_repeat (gap : a+4 &lt; j) (hit : InS (walk j n))
     (eq : missing n L j B = missing n L a B) :
@@ -2326,6 +2326,21 @@ must be shorter than the interval between the two dates.</p></div><pre><code>the
 <article id="decl-Collatz.CleanReturn.all_depths" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.all_depths">Collatz.CleanReturn.all_depths</a></h3><pre><code>theorem all_depths (h C : Nat) :
     ∃ x p, Greedy x (h+2) ∧ InS p ∧
       orbit landing (h+2) p = orbit landing (h+2) x ∧ 2^C*(p+1) &lt; x</code></pre></article>
+<article id="decl-Collatz.CleanReturn.chain" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.chain">Collatz.CleanReturn.chain</a></h3><pre><code>theorem chain {x r : Nat} {w : List Bool} (b : Blocks 2 w) (p : InS x)
+    (h : matchesWord x (script r w)) :
+    Chain x (script r w).length (falls (script r w).length x)</code></pre></article>
+<article id="decl-Collatz.CleanReturn.Chain.increasing" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.Chain.increasing">Collatz.CleanReturn.Chain.increasing</a></h3><pre><code>theorem Chain.increasing {x t n : Nat} (h : Chain x t n) {i j : Nat}
+    (lt : i &lt; j) (last : j≤n) : orbit landing i x &lt; orbit landing j x</code></pre></article>
+<article id="decl-Collatz.CleanReturn.Chain.slice" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.Chain.slice">Collatz.CleanReturn.Chain.slice</a></h3><pre><code>theorem Chain.slice {x t n i j : Nat} (h : Chain x t n) (le : i+j≤n) :
+    Chain (orbit landing i x) (landingTime (orbit landing i x) j) j</code></pre></article>
+<article id="decl-Collatz.CleanReturn.chain_of_suffix" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.chain_of_suffix">Collatz.CleanReturn.chain_of_suffix</a></h3><div class="english-statement"><p>The modular counting theorem supplies the initial rises,
+the shared prefix and a freely chosen suffix ending in 01.</p></div><pre><code>theorem chain_of_suffix {x m P L e : Nat} {w : List Bool}
+    (p : InS x) (first_pos : 0&lt;m) (initial : falls m x=0) (long : 3≤P)
+    (b : Blocks 2 w) (len : (w ++ [false,true]).length=L)
+    (hit : matchesWord (walk m x) (SharedPrefix.lead P ++ (w ++ [false,true])))
+    (num : falls (m+(L+P)) x=e) : Chain x (m+(L+P)) e</code></pre></article>
+<article id="decl-Collatz.CleanReturn.first" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.first">Collatz.CleanReturn.first</a></h3><pre><code>theorem first {x t : Nat} (a : Single x) (g : gap x=t) :
+    Chain x t (falls t x)</code></pre></article>
 <article id="decl-Collatz.CleanReturn.fork" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.fork">Collatz.CleanReturn.fork</a></h3><pre><code>theorem fork (t : Nat) :
     let x := 1883+6912*t
     let y := 3179+11664*t
@@ -2333,6 +2348,8 @@ must be shorter than the interval between the two dates.</p></div><pre><code>the
     let q := 24*x+26
     Single x ∧ Single y ∧ landing x = y ∧ landing y = z ∧
       InS q ∧ landing q = z ∧ gap x = 4 ∧ gap y = 4 ∧ gap q = 11</code></pre></article>
+<article id="decl-Collatz.CleanReturn.from_script" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.from_script">Collatz.CleanReturn.from_script</a></h3><pre><code>theorem from_script {x r : Nat} (p : InS x) (h : matchesWord x (script r [])) :
+    gap x=(script r []).length ∧ Single x</code></pre></article>
 <article id="decl-Collatz.CleanReturn.greedy_gap" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.greedy_gap">Collatz.CleanReturn.greedy_gap</a></h3><pre><code>theorem greedy_gap (j : Nat) :
     ∃ x y z p q, Least x y ∧ Least y z ∧ Single x ∧ Single y ∧
       InS p ∧ landing p = q ∧ InS q ∧ landing q = z ∧
@@ -2342,8 +2359,31 @@ must be shorter than the interval between the two dates.</p></div><pre><code>the
 <article id="decl-Collatz.CleanReturn.improvement" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.improvement">Collatz.CleanReturn.improvement</a></h3><pre><code>theorem improvement {j x p : Nat} (eq : 32*x+35 = 691*3^run j)
     (cp : p+1 = 2073*2^run j) :
     2^(3072*j)*(p+1) &lt; x</code></pre></article>
+<article id="decl-Collatz.CleanReturn.index_chain" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.index_chain">Collatz.CleanReturn.index_chain</a></h3><pre><code>theorem index_chain {x t n : Nat} (h : Chain x t n) :
+    point (orbit indexStep n (x/27))=walk t x ∧
+    ∀ i, i&lt;n →
+      let j := orbit indexStep i (x/27)
+      j &lt; indexStep j ∧ ∀ u, indexStep u = indexStep j → j≤u</code></pre></article>
+<article id="decl-Collatz.CleanReturn.index_example" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.index_example">Collatz.CleanReturn.index_example</a></h3><pre><code>theorem index_example :
+    indexStep 37=63 ∧ indexStep 63=71 ∧ indexStep 71=80 ∧
+    Chain (point 37) 10 3</code></pre></article>
+<article id="decl-Collatz.CleanReturn.index_long" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.index_long">Collatz.CleanReturn.index_long</a></h3><pre><code>theorem index_long :
+    indexStep 274729=695409 ∧ indexStep 695409=228386769 ∧
+    indexStep 228386769=1300734024 ∧
+    gap (point 274729)=5 ∧ gap (point 695409)=17 ∧ gap (point 228386769)=7 ∧
+    (orbit indexStep 3 274729)^29 &gt; 3^29 * 274729^46</code></pre></article>
+<article id="decl-Collatz.CleanReturn.index_single" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.index_single">Collatz.CleanReturn.index_single</a></h3><pre><code>theorem index_single {x : Nat} (a : Single x) :
+    x/27 &lt; indexStep (x/27) ∧
+    ∀ u, indexStep u = indexStep (x/27) → x/27 ≤ u</code></pre></article>
+<article id="decl-Collatz.CleanReturn.match_append" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.match_append">Collatz.CleanReturn.match_append</a></h3><pre><code>theorem match_append {x : Nat} {u v : List Bool} :
+    matchesWord x (u ++ v) ↔ matchesWord x u ∧ matchesWord (walk u.length x) v</code></pre></article>
 <article id="decl-Collatz.CleanReturn.no_loss" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.no_loss">Collatz.CleanReturn.no_loss</a></h3><pre><code>theorem no_loss {t x : Nat} (h : falls t x = 0 ∨ (x%3 = 2 ∧ falls t x ≤ 1)) :
     losses t x = 0</code></pre></article>
+<article id="decl-Collatz.CleanReturn.no_merger" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.no_merger">Collatz.CleanReturn.no_merger</a></h3><pre><code>theorem no_merger {x y t u n : Nat} (a : Chain x t n) (b : Chain y u n)
+    (same : walk t x = walk u y) : x=y</code></pre></article>
+<article id="decl-Collatz.CleanReturn.prepend" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.prepend">Collatz.CleanReturn.prepend</a></h3><pre><code>theorem prepend {x t v : Nat} (a : Single x) (g : gap x=t)
+    (h : Chain (landing x) v (falls v (landing x))) :
+    Chain x (t+v) (falls (t+v) x)</code></pre></article>
 <article id="decl-Collatz.CleanReturn.rival_cost" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.rival_cost">Collatz.CleanReturn.rival_cost</a></h3><pre><code>theorem rival_cost {z : Nat} (hz : InS z) (hit : InS (landing z)) :
     let e := falls (gap z) z
     let r := LandingBalance.weight (landing z)
@@ -2369,6 +2409,8 @@ must be shorter than the interval between the two dates.</p></div><pre><code>the
     9*(x+1) &lt; 8*(landing x+1)</code></pre></article>
 <article id="decl-Collatz.CleanReturn.single_score" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.single_score">Collatz.CleanReturn.single_score</a></h3><pre><code>theorem single_score {x : Nat} (single : Single x) :
     0 ≤ WordGrowth.weight (gap x) x</code></pre></article>
+<article id="decl-Collatz.CleanReturn.start_run" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.start_run">Collatz.CleanReturn.start_run</a></h3><pre><code>theorem start_run {m x : Nat} (h : falls m x=0) :
+    matchesWord x (List.replicate m true)</code></pre></article>
 <article id="decl-Collatz.CleanReturn.via_burst" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.via_burst">Collatz.CleanReturn.via_burst</a></h3><pre><code>theorem via_burst {a x : Nat} (ha : 2 ≤ a) (six : 6 ∣ a)
     (eq : 32*x+35 = 691*3^a) :
     ∃ p, p+1 = 2073*2^a ∧ InS p ∧ landing p = 24*x+26 ∧ gap p = a+2</code></pre></article>

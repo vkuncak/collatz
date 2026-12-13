@@ -1,24 +1,24 @@
 {
   "results": {
-    "entries": 107,
+    "entries": 110,
     "proofs": {
-      "lean": 78,
-      "analysis": 19,
+      "lean": 79,
+      "analysis": 21,
       "mixed": 3,
       "written": 7
     },
-    "linked_lemmas": 286,
+    "linked_lemmas": 293,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 349
+    "expressions": 367
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 146,
-  "public_declarations": 1627,
+  "modules": 147,
+  "public_declarations": 1643,
   "chapters": [
     {
       "module_count": 3,
@@ -171,16 +171,16 @@
       ]
     },
     {
-      "module_count": 30,
-      "public_declaration_count": 318,
+      "module_count": 31,
+      "public_declaration_count": 334,
       "source_coverage_exact": true,
-      "narrative_word_count": 4748,
+      "narrative_word_count": 5030,
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
-      "manifest_sha256": "482805877baa5e4763abb8875c6e3c6e57ac53826d73078ec95d8e94b77bbc7a",
-      "html_sha256": "1d6e6bae8349b76d5861bdc5a0b88e2ee5a0aa4f89c4c5a3c8e59a80fd389c25",
+      "manifest_sha256": "b7f886c762f213bf0bab632828a578d2a0a50f101dfc29856c37c28dd9d3e2cf",
+      "html_sha256": "460e278aa6c8097b26e06dadd2270e27b538e559573cc77d6a306ee819110731",
       "page": "Chapter11.html",
-      "expressions": 366,
+      "expressions": 379,
       "exercises": [
         "11.1"
       ]
@@ -188,7 +188,7 @@
   ],
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
-    "lemma-index.html": "c27e2b48ed1a44f91ece5c53244f4648033c3151a1b6034093ea7bb02e0d3732",
-    "results.html": "e6cf09dd381dad28f30926494fa6b8db4ae806e96bb14ed51314daae60b32b19"
+    "lemma-index.html": "f17a610759e004a37029580d7cf2b535e60575c69abf6f7dc7de9fd5ee5c84c7",
+    "results.html": "f7ca954a1d19beb8b6d6b97311a80100655317c35efa61ff8a949c4c8b1221dc"
   }
 }

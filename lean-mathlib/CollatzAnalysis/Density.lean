@@ -58,18 +58,18 @@ theorem Typical.mono {p p' : ℕ → Prop} (h : Typical p) (step : ∀ i, p i �
 
 def saving (g n : ℕ) := g*n+n/16
 
-def OnPeriods (c g : ℕ) (p : ℕ → Prop) : Prop :=
+def OnPeriods (c g : ℕ) (p : ℕ → Prop) (slack : ℕ) : Prop :=
   ∀ n : ℕ, 960 ≤ n → ∀ C : ℕ, 2^(c*n) ≤ C → C+2^(c*n) ≤ 2^(c*(n+1)) →
-    2^(saving g n) * (failures p C (C+2^(c*n))).card ≤ 2^11*2^(c*n)
+    2^(saving g n) * (failures p C (C+2^(c*n))).card ≤ 2^slack*2^(c*n)
 
 /-- A period at level n divides the width of the whole band. -/
-theorem band_failures {c g n : ℕ} {p : ℕ → Prop} (law : OnPeriods c g p)
+theorem band_failures {c g slack n : ℕ} {p : ℕ → Prop} (law : OnPeriods c g p slack)
     (lo : 960 ≤ n) :
     2^(saving g n) * (failures p (2^(c*n)) (2^(c*(n+1)))).card ≤
-      2^11*2^(c*(n+1)) := by
+      2^slack*2^(c*(n+1)) := by
   let F := 2^(c*n)
   have pieces (j : ℕ) (endpt : F+j*F ≤ 2^(c*(n+1))) :
-      2^(saving g n)*(failures p F (F+j*F)).card ≤ 2^11*(j*F) := by
+      2^(saving g n)*(failures p F (F+j*F)).card ≤ 2^slack*(j*F) := by
     induction j with
     | zero => simp [failures]
     | succ j ih =>
@@ -88,12 +88,12 @@ theorem band_failures {c g n : ℕ} {p : ℕ → Prop} (law : OnPeriods c g p)
   rw [eq] at h
   exact h.trans (Nat.mul_le_mul_left _ ((Nat.le_add_left _ _).trans eq.le))
 
-def reserve (g : ℕ) := saving g 960 + g + 13
+def reserve (g slack : ℕ) := saving g 960 + g + slack + 2
 
-theorem budget_step {c g n U V : ℕ} (room : g+2≤c)
-    (old : 2^(saving g n)*U ≤ 2^(reserve g)*2^(c*n))
-    (new : 2^(saving g n)*V ≤ 2^11*2^(c*(n+1))) :
-    2^(saving g (n+1))*(U+V) ≤ 2^(reserve g)*2^(c*(n+1)) := by
+theorem budget_step {c g slack n U V : ℕ} (room : g+2≤c)
+    (old : 2^(saving g n)*U ≤ 2^(reserve g slack)*2^(c*n))
+    (new : 2^(saving g n)*V ≤ 2^slack*2^(c*(n+1))) :
+    2^(saving g (n+1))*(U+V) ≤ 2^(reserve g slack)*2^(c*(n+1)) := by
   have more : saving g (n+1) ≤ g+1+saving g n := by
     unfold saving
     rw [mul_add,mul_one]
@@ -102,28 +102,28 @@ theorem budget_step {c g n U V : ℕ} (room : g+2≤c)
   have rate : 2*2^(g+1) ≤ 2^c := by
     rw [← pow_succ']
     exact Nat.pow_le_pow_right (by decide) room
-  have cost : 2*2^(g+1)*2^11 ≤ 2^(reserve g) := by
+  have cost : 2*2^(g+1)*2^slack ≤ 2^(reserve g slack) := by
     rw [← pow_succ',← pow_add]
     exact Nat.pow_le_pow_right (by decide) (by unfold reserve; omega)
-  have h₁ : 2*2^(saving g (n+1))*U ≤ 2^(reserve g)*2^(c*(n+1)) := by
+  have h₁ : 2*2^(saving g (n+1))*U ≤ 2^(reserve g slack)*2^(c*(n+1)) := by
     calc
       _ ≤ 2*2^(g+1+saving g n)*U := by gcongr
       _ = (2*2^(g+1))*(2^(saving g n)*U) := by rw [pow_add]; ring
-      _ ≤ 2^c*(2^(reserve g)*2^(c*n)) := Nat.mul_le_mul rate old
+      _ ≤ 2^c*(2^(reserve g slack)*2^(c*n)) := Nat.mul_le_mul rate old
       _ = _ := by rw [mul_add c,mul_one,pow_add]; ring
-  have h₂ : 2*2^(saving g (n+1))*V ≤ 2^(reserve g)*2^(c*(n+1)) := by
+  have h₂ : 2*2^(saving g (n+1))*V ≤ 2^(reserve g slack)*2^(c*(n+1)) := by
     calc
       _ ≤ 2*2^(g+1+saving g n)*V := by gcongr
       _ = (2*2^(g+1))*(2^(saving g n)*V) := by rw [pow_add]; ring
-      _ ≤ (2*2^(g+1))*(2^11*2^(c*(n+1))) := Nat.mul_le_mul_left _ new
+      _ ≤ (2*2^(g+1))*(2^slack*2^(c*(n+1))) := Nat.mul_le_mul_left _ new
       _ ≤ _ := by rw [← mul_assoc]; exact Nat.mul_le_mul_right _ cost
   rw [mul_assoc 2] at h₁ h₂
   rw [mul_add]
   omega
 
-theorem initial_failures {c g n : ℕ} {p : ℕ → Prop}
-    (law : OnPeriods c g p) (room : g+2≤c) (lo : 960≤n) :
-    2^(saving g n)*(failures p 0 (2^(c*n))).card ≤ 2^(reserve g)*2^(c*n) := by
+theorem initial_failures {c g slack n : ℕ} {p : ℕ → Prop}
+    (law : OnPeriods c g p slack) (room : g+2≤c) (lo : 960≤n) :
+    2^(saving g n)*(failures p 0 (2^(c*n))).card ≤ 2^(reserve g slack)*2^(c*n) := by
   induction n, lo using Nat.le_induction with
   | base =>
     apply Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) (by unfold reserve; omega))
@@ -133,9 +133,9 @@ theorem initial_failures {c g n : ℕ} {p : ℕ → Prop}
       (budget_step room ih (band_failures law h))
 
 /-- The cutoff may be in the middle of any period. -/
-theorem density_cutoff {c g X : ℕ} {p : ℕ → Prop} (law : OnPeriods c g p)
+theorem density_cutoff {c g slack X : ℕ} {p : ℕ → Prop} (law : OnPeriods c g p slack)
     (room : g+2≤c) (lo : 2^(c*960) ≤ X) :
-    2^(saving g (level c X))*(failures p 0 X).card ≤ 2^(reserve g+c)*X := by
+    2^(saving g (level c X))*(failures p 0 X).card ≤ 2^(reserve g slack+c)*X := by
   have pos : 0<c := by omega
   have nz : X ≠ 0 := ((Nat.two_pow_pos _).trans_le lo).ne'
   let n := level c X
@@ -148,15 +148,15 @@ theorem density_cutoff {c g X : ℕ} {p : ℕ → Prop} (law : OnPeriods c g p)
   have less := failures_le (p:=p) (p':=p) rhs.le (fun _ _ h => h)
   refine (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) inc) less).trans
     ((initial_failures law room (Nat.le.step big)).trans ?_)
-  rw [Nat.mul_succ,pow_add 2 (c*n),pow_add 2 (reserve g)]
+  rw [Nat.mul_succ,pow_add 2 (c*n),pow_add 2 (reserve g slack)]
   calc
-    _ = 2^(reserve g)*2^c*2^(c*n) := by ring
+    _ = 2^(reserve g slack)*2^c*2^(c*n) := by ring
     _ ≤ _ := Nat.mul_le_mul_left _ lhs
 
-theorem OnPeriods.typical {c g : ℕ} {p : ℕ → Prop} (law : OnPeriods c g p)
+theorem OnPeriods.typical {c g slack : ℕ} {p : ℕ → Prop} (law : OnPeriods c g p slack)
     (room : g+2≤c) : Typical p := by
   intro R
-  let A := reserve g+c
+  let A := reserve g slack+c
   let n := 960+16*(R+A)
   refine ⟨2^(c*n),?_⟩
   intro X lo
@@ -178,7 +178,7 @@ def AtScale (q c b s g k : ℕ) : Prop :=
   960 ≤ n ∧ Rich q (s*n) (b*n) (saving g n) k
 
 theorem Periods.on_periods {q c b s g : ℕ} (law : Periods q c b s g) (pos : 0<c) :
-    OnPeriods c g (AtScale q c b s g) := by
+    OnPeriods c g (AtScale q c b s g) 11 := by
   intro n lo C low high
   refine (Nat.mul_le_mul_left _ (card_le_card ?_)).trans
     (law n lo C (Nat.lt_two_pow_self.trans_le low))
@@ -209,12 +209,12 @@ def PowerSaving (c g : ℕ) (p : ℕ → Prop) : Prop :=
   ∃ A X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
     (failures p 0 X).card^(16*c) ≤ A*X^(16*c-(16*g+1))
 
-theorem OnPeriods.power {c g : ℕ} {p : ℕ → Prop} (law : OnPeriods c g p)
+theorem OnPeriods.power {c g slack : ℕ} {p : ℕ → Prop} (law : OnPeriods c g p slack)
     (room : g+2≤c) : PowerSaving c g p := by
   let r := 16*c
   let d := 16*g+1
   let K := 2^(c*(d+16))
-  let A := 2^(reserve g+c)
+  let A := 2^(reserve g slack+c)
   refine ⟨K*A^r,2^(c*960),?_⟩
   intro X lo
   have positive := (Nat.two_pow_pos _).trans_le lo

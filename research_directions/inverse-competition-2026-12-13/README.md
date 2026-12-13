@@ -155,3 +155,28 @@ The next issue is the role of arbitrary contractions. Keeping a
 minimum for every **subinterval** is stronger than keeping the same
 source at every depth. Do not transfer a necessary condition from
 one problem to the other without proof.
+
+## Third checkpoint — arbitrary factors and a fixed source
+
+[Every binary word occurs](PADDING.md) on a surviving first record
+path with at most $7m+5$ steps for $m$ prescribed bits. The start
+can be chosen from a whole arithmetic progression. No smaller
+positive integer can meet the segment at the same balance.
+An exact criterion using two tail numerators proves this, with the
+key integer lemma `Shadow.sharp` in [Lean](../../lean/Collatz/Shadow.lean).
+[Earlier results](LITERATURE.md) already suggest qualitative
+existence. The length bound and the exact criterion are important.
+
+A consequence for the proposed strategy is that even an arbitrarily
+complicated finite *interior* word is compatible with being least.
+The relationship of the word to the same start is essential.
+[Ordering by odd count](CORRECTION.md) gives such a test. Every simple
+prefix from a permanent survivor above $2^{71}$ must minimize odd count
+among section paths to the same state at equal balance. The correction
+is below $1/10$, checked using exact fractions. Applying the height
+hypothesis automatically to a nonconverging trajectory relies on
+Barina's computation.
+
+[Counting least sources](LOWER.md) gives a complementary lower
+bound on the survivor density. The comparison to manuscript 178
+is conditional on the stated result there. Our proof is independent.

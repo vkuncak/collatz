@@ -259,3 +259,14 @@ of visits. Almost all the steps must be $26\to26$, and $x+1$
 can have only $o(\log x)$ factors of three. Either a positive
 proportion of other steps or a positive proportion of such factors
 forces a smaller exponent. The cutoff in this argument is ineffective.
+
+## The exponent hides an unbounded factor
+
+A single landing satisfies a constant times $x^\kappa$. With two,
+one can already attain $c x^\kappa(\log x)^{\kappa-1}$ infinitely
+often. In fact this remains true after any fixed number of additional
+landings, with a constant depending on the number of jumps.
+[Prescribe the low bits](../lean/Collatz/PeakReturns.lean) of the
+second landing to arrange that all these extra jumps have the
+shortest possible gap. The same freedom also changes the
+[worst error in greedy inversion](landing_predecessors.md#does-greed-work-when-every-jump-is-as-short-as-possible).

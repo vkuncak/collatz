@@ -256,6 +256,11 @@ the intermediate values. See the [checked theorem types](../../lean-mathlib/veri
 
 ## 4. Attainment at any fixed depth
 
+The elementary argument here attains the exponent. A subsequent
+[stronger construction](SHORTEST.md) adds an unbounded logarithmic
+factor at every depth from two onwards and shows this matters for
+the greedy comparison from depth three onwards.
+
 Fix $j\ge1$, write $i=j-1$, and let $m\ge6$ tend to infinity
 through multiples of six. Choose a positive odd $w\le9\cdot2^{2+3i}$
 satisfying

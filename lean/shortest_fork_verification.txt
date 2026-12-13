@@ -1,0 +1,7 @@
+'Collatz.ShortestFork.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ShortestFork.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ShortestFork.short_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ShortestFork.two_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ShortestFork.three_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ShortestFork.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ShortestFork.long_fork' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -244,3 +244,13 @@ using the single hypothesis `SubspaceAtTwo`. The refined estimates
 in fact need only $y\to\infty$. The [finite error terms](../research_directions/word-growth-2026-12-13/BOUNDED.md#formal-real-estimates)
 give a uniform linear bound on time above the endpoint cutoff.
 The external theorem remains explicit in the [checked types](../lean-mathlib/verification.txt).
+
+[Prescribing the second landing](../research_directions/word-growth-2026-12-13/SHORTEST.md)
+strengthens the two-climb lower estimate from a selected shortcut
+time to **each fixed landing depth at least two**, including the
+induced map. The extra factor is $(\log x)^{\kappa-1}$ up to
+constants. [PeakReturns.lean](../lean/Collatz/PeakReturns.lean)
+checks the exact return and size tests in each interval of
+$2^{r+D+2}$ peak parameters for second run length $r\ge3$ and any
+$D$ prescribed bits. This accounts for both size and later
+compatibility in a single construction.

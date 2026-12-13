@@ -151,3 +151,19 @@ The [bounded-visit estimate](../research_directions/word-growth-2026-12-13/BOUND
 controls the optimal path up to the penultimate state, while each
 step of greedy inversion costs at most a constant factor. For
 $h>2$ the exponent statement allows a subpower loss.
+
+## A strict change of order from depth three
+
+Let $\beta=1-1/\kappa$. On infinitely many targets $z$ the ratio
+$m^h(z)/M_h(z)$ is at least a constant times $z^\beta$ for $h=2$
+and $z^\beta(\log z)^\beta$ for every fixed $h\ge3$. These lower
+bounds still hold when all greedy jumps have gap three. The order
+$O(z^\beta)$ therefore fails at every depth from three onwards.
+The [proof](../research_directions/word-growth-2026-12-13/SHORTEST.md) matches a single 17-step
+word to either two or three shortest jumps by the identity
+$2^{17}(L(a)+7)=81(a+11968)$. A long last climb before $a$
+resolves the ternary constraint and the binary digits of $a$ can
+be chosen at will. [Lean](../lean/Collatz/ShortestFork.lean)
+checks the simultaneous path and size requirements. The upper
+exponent remains the same and the upper order beyond depth two
+is open.

@@ -29,6 +29,13 @@ $26\to26$ needed for a large endpoint. Its decomposition and
 The analysis of the resulting integer linear forms continues
 in [the separate project](../lean-mathlib/README.md).
 
+[PeakReturns](Collatz/PeakReturns.lean) prescribes a long second
+climb and any binary class at the second landing. [ShortestFork](Collatz/ShortestFork.lean)
+uses this choice to compare two inverse paths even when **all**
+greedy jumps have gap three. See the [six](peak_returns_verification.txt)
+and [seven](shortest_fork_verification.txt) axiom checks and
+[the order comparison](../research_directions/word-growth-2026-12-13/SHORTEST.md).
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

@@ -78,6 +78,14 @@
     {
       "path": "Collatz/VisitPieces.lean",
       "title": "Counting visits and grouping the walk"
+    },
+    {
+      "path": "Collatz/PeakReturns.lean",
+      "title": "Prescribing the second landing"
+    },
+    {
+      "path": "Collatz/ShortestFork.lean",
+      "title": "When every greedy return is shortest"
     }
   ],
   "expected_exercises": [

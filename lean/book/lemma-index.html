@@ -10,7 +10,7 @@
 <main><h1>Lemma index</h1><p>Browse theorems by chapter. Documentation appears alongside the Lean statements when available. Select a Lean name to open the checked declaration.</p>
 <div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
 <label>Chapter <select id="lemma-chapter"><option value="">All chapters</option><option value="Chapter01.html">1. Two ways to count steps</option><option value="Chapter02.html">2. A return map modulo 27</option><option value="Chapter03.html">3. How high can we climb?</option><option value="Chapter04.html">4. Search with a certificate</option><option value="Chapter05.html">5. Sparser sets of visits</option><option value="Chapter06.html">6. Smaller sources for a return</option><option value="Chapter07.html">7. Changing the sampling rule</option><option value="Chapter08.html">8. Records and competing histories</option><option value="Chapter09.html">9. Optimal prefixes</option><option value="Chapter10.html">10. Ranking selected excursions</option><option value="Chapter11.html">11. Counting marks on a cycle</option></select></label></div>
-<p id="lemma-count" role="status">1127 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
+<p id="lemma-count" role="status">1140 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
 <article id="decl-Collatz.Lesson.mem_trajectory" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.mem_trajectory">Collatz.Lesson.mem_trajectory</a></h3><div class="english-statement"><p>List membership is equivalent to hitting the value by the given time.</p></div><pre><code>theorem mem_trajectory (x t y : Nat) :
     y ∈ trajectory x t ↔ ∃ i ≤ t, walk i x = y</code></pre></article>
 <article id="decl-Collatz.Lesson.remove_twos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.remove_twos">Collatz.Lesson.remove_twos</a></h3><div class="english-statement"><p>A power of two prepends the corresponding number of halving steps.</p></div><pre><code>theorem remove_twos (r x : Nat) : walk r (2^r * x) = x</code></pre></article>
@@ -2275,7 +2275,7 @@ relation on its values can witness a strict drop at every step.</p></div><pre><c
     (List.range 19).map (fun i =&gt; walk i 2101375 % 2) =
       [1,1,1,1,1,1,1,0,1,0,0,0,0,1,1,1,0,0,1] ∧
     walk 18 2101375 = 1420031 ∧
-    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(119)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
+    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(132)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
 <article id="decl-Collatz.Arrivals.landing_or_repeat" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.landing_or_repeat">Collatz.Arrivals.landing_or_repeat</a></h3><div class="english-statement"><p>A sufficiently low landing either spends a source or creates a
 bounded repetition. No hypothesis about other visits to the section.</p></div><pre><code>theorem landing_or_repeat (gap : a+4 &lt; j) (hit : InS (walk j n))
     (eq : missing n L j B = missing n L a B) :
@@ -2588,6 +2588,51 @@ have its shifted value divisible by the full power of three.</p></div><pre><code
 <article id="decl-Collatz.LandingBalance.weights_last" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.LandingBalance.weights_last">Collatz.LandingBalance.weights_last</a></h3><pre><code>theorem weights_last {t x : Nat} (pos : 0 &lt; t)
     (miss : ∀ i, 0 &lt; i → i &lt; t → ¬ InS (walk i x)) :
     weights t x = weight (walk t x)</code></pre></article>
+<article id="decl-Collatz.PeakTail.fixed_gain" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.PeakTail.fixed_gain">Collatz.PeakTail.fixed_gain</a></h3><pre><code>theorem fixed_gain (r h C : Nat) (hr : 3 ≤ r) :
+    ∃ n, C ≤ n ∧ n &lt; C+2^(r+(3*h+2)) ∧
+      3^(6*n+r) ≤ 2^r * orbit landing (h+2) (peak n) ∧
+      InS (orbit landing (h+2) (peak n))</code></pre></article>
+<article id="decl-Collatz.PeakTail.half_after" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.PeakTail.half_after">Collatz.PeakTail.half_after</a></h3><pre><code>theorem half_after (n : Nat) :
+    InS (landing (peak n)) ∧ landing (peak n) = 2*after n</code></pre></article>
+<article id="decl-Collatz.PeakTail.second_run" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.PeakTail.second_run">Collatz.PeakTail.second_run</a></h3><div class="english-statement"><p>The intermediate residues after the initial fall are 10, 2,
+17 and 26. All further rises stay at residue 26.</p></div><pre><code>theorem second_run {y u r w : Nat} (mem : InS y) (first : y = 2*u)
+    (hr : 3 ≤ r) (div : u+1 = 2^r*w) (last : 3^r*w % 4 = 1) :
+    gap y = r+3 ∧ 4*landing y+1 = 3^r*w ∧ InS (landing y)</code></pre></article>
+<article id="decl-Collatz.PeakTail.second_size" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.PeakTail.second_size">Collatz.PeakTail.second_size</a></h3><div class="english-statement"><p>The excursion is still large at the landing itself.</p></div><pre><code>theorem second_size {r n w z : Nat} (fac : after n+1 = 2^r*w)
+    (land : 4*z+1 = 3^r*w) (mem : InS z) :
+    3^(6*n+r) ≤ 2^r*z</code></pre></article>
+<article id="decl-Collatz.PeakTail.select_second" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.PeakTail.select_second">Collatz.PeakTail.select_second</a></h3><pre><code>theorem select_second (r L b C : Nat) (hr : 3 ≤ r) :
+    ∃ n w, C ≤ n ∧ n &lt; C+2^(r+(L+2)) ∧
+      after n+1 = 2^r*w ∧ gap (landing (peak n)) = r+3 ∧
+      4*landing (landing (peak n))+1 = 3^r*w ∧ InS (landing (landing (peak n))) ∧
+      2^L ∣ landing (landing (peak n))+(b+1)</code></pre></article>
+<article id="decl-Collatz.PeakTail.shortest_tail" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.PeakTail.shortest_tail">Collatz.PeakTail.shortest_tail</a></h3><pre><code>theorem shortest_tail {z h : Nat} (mem : InS z) (dv : 8^h ∣ z+7) :
+    (∀ i, i &lt; h → gap (orbit landing i z) = 3) ∧
+    8^h*(orbit landing h z+7) = 9^h*(z+7) ∧
+    z ≤ orbit landing h z ∧ InS (orbit landing h z)</code></pre></article>
+<article id="decl-Collatz.ShortestFork.align" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.ShortestFork.align">Collatz.ShortestFork.align</a></h3><pre><code>theorem align {q h : Nat} (hi : 243 ∣ 4*q+1)
+    (lo : 2^(17+3*h) ∣ q+11968) :
+    ∃ t, 0 &lt; t ∧ q+11968 = 31850496*(8^h*t)</code></pre></article>
+<article id="decl-Collatz.ShortestFork.bridge" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.ShortestFork.bridge">Collatz.ShortestFork.bridge</a></h3><pre><code>theorem bridge {q u : Nat} (eq : q+11968 = 31850496*u) :
+    gap q = 17 ∧ landing q+7 = 19683*u</code></pre></article>
+<article id="decl-Collatz.ShortestFork.long_fork" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.ShortestFork.long_fork">Collatz.ShortestFork.long_fork</a></h3><pre><code>theorem long_fork (r h C : Nat) (hr : 5 ≤ r) :
+    ∃ n x, C ≤ n ∧ n &lt; C+2^(r+(17+3*h+2)) ∧
+      Short x (h+3) ∧ orbit landing (h+3) x = orbit landing (h+3) (peak n) ∧
+      3^(6*n+r) ≤ 2^r*(2304*(x+7))</code></pre></article>
+<article id="decl-Collatz.ShortestFork.pair" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.ShortestFork.pair">Collatz.ShortestFork.pair</a></h3><pre><code>theorem pair (C : Nat) :
+    ∃ n x, C ≤ n ∧ n &lt; C+2^16 ∧ Short x 2 ∧
+      orbit landing 2 x = orbit landing 2 (peak n) ∧
+      3^(6*n) ≤ 2304*(x+7)</code></pre></article>
+<article id="decl-Collatz.ShortestFork.short_path" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.ShortestFork.short_path">Collatz.ShortestFork.short_path</a></h3><pre><code>theorem short_path {x j u : Nat} (eq : x+7 = 8^j*(27*u)) :
+    Short x j ∧ orbit landing j x+7 = 9^j*(27*u)</code></pre></article>
+<article id="decl-Collatz.ShortestFork.three_short" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.ShortestFork.three_short">Collatz.ShortestFork.three_short</a></h3><div class="english-statement"><p>Three shortest jumps, then an arbitrary common tail of shortest
+returns. The relation of the two sources is independent of the depth.</p></div><pre><code>theorem three_short {q u h : Nat} (pos : 0 &lt; u)
+    (eq : q+11968 = 31850496*(8^h*u)) :
+    ∃ x, Short x (h+3) ∧ orbit landing (h+3) x = orbit landing h (landing q) ∧
+      q+11968 = 2304*(x+7)</code></pre></article>
+<article id="decl-Collatz.ShortestFork.two_short" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.ShortestFork.two_short">Collatz.ShortestFork.two_short</a></h3><div class="english-statement"><p>Two shortest jumps can compete with any route through q.</p></div><pre><code>theorem two_short {q u : Nat} (eq : q+11968 = 31850496*u) :
+    ∃ x, Short x 2 ∧ orbit landing 2 x = landing q ∧
+      q+11968 = 2048*(x+7)</code></pre></article>
 <article id="decl-Collatz.SlotCount.count_eq" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.SlotCount.count_eq">Collatz.SlotCount.count_eq</a></h3><pre><code>theorem count_eq (P : Nat → Prop) [DecidablePred P] (t : Nat) :
     count P t = ((List.range t).filter (fun i =&gt; decide (P i))).length</code></pre></article>
 <article id="decl-Collatz.SlotCount.count_le" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.SlotCount.count_le">Collatz.SlotCount.count_le</a></h3><div class="english-statement"><p>Bound marked indices by the sum of the capacities. The relation

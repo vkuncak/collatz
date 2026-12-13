@@ -572,3 +572,36 @@ In general it is $F(16m+13)=9m+7$. Counting visits too rules out
 this alternative because it inserts one extra visit.
 [All nearby sources](../research_directions/spaced-inverses-2026-12-13/SECTION.md) ·
 [Lean](../lean/Collatz/FiveSources.lean).
+
+## What if both paths make the same number of visits?
+
+Try $F$ twice. Starting at index 14629 we get index 27773. Starting
+at 61649 gives the **same** second image. In ordinary section values
+the paths are
+$$
+\begin{array}{rcl}
+395003&\xrightarrow{1101\mid101}&749891,\\
+1664543&\xrightarrow{1111101\mid0101001100}&749891 .
+\end{array}
+$$
+The bars mark the first returns. Both paths have three more rises
+than falls. One uses 7 shortcut steps, the other 17.
+
+The difference of ten steps is the **least possible** under the
+following conditions. The starts are different members of $S$. They
+reach the same endpoint with the same balance and the same number of
+visits, excluding the start. The first path has at least two rises
+before its first fall and between successive falls. We put no such
+condition on the second path. Calling the starts $x$ and $y$, even
+an arbitrarily long rival must have $243y\ge1024x+877$.
+
+Why ten? Cut off the extra steps at the start of the rival path.
+The only surviving ten-step prefix ends at $9x+10$ and adds one visit.
+Over the next four steps the reference goes from 20 back to 20 modulo
+27. The rival goes from 1 to 8 modulo 27, missing the visit. Thereafter
+their remaining visit counts agree. This also explains why the previous
+four-step construction fails. Its extra visit cannot disappear.
+
+[Proof and infinite family](../research_directions/return-rivals-2026-12-13/README.md) ·
+[Sharp bound](../lean/Collatz/TenSteps.lean) ·
+[Return indices](../lean/Collatz/EqualReturns.lean).

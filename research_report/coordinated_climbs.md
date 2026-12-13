@@ -506,3 +506,32 @@ exactly if $x\equiv209\bmod243$. It adds the first return
 $F(16m+13)=9m+7$ and so disappears when the number of
 visits is fixed as well. [Proof and comparison](../research_directions/spaced-inverses-2026-12-13/SECTION.md) ·
 [Lean](../lean/Collatz/FiveSources.lean).
+
+## Sharp gap at equal balance and equal visit count
+
+Let $x,y\in S$, let the $t$-step path from $x$ be spaced as above,
+and let the $u$-step path from $y$ have the same endpoint, balance
+and number of visits to $S$ at positive times. Either $(y,u)=(x,t)$,
+or $u\ge t+10$ and $243y\ge1024x+877$. Equality in either bound holds
+precisely for
+$$
+ x=1343+6561k,\quad y=5663+27648k,\quad u=t+10
+$$
+when the reference starts with $110$ and the remaining suffix contains
+$01$. The endpoint itself need not be in the section.
+
+After deleting the excess $2e$ steps of the rival, the resulting
+same-time comparison has a positive deficit $r$. The residue of the
+cut value modulo $27\cdot3^r$ determines the entire offset. Combining
+the exclusion set with $e=3,4,5$ leaves two prefixes, both of length
+ten and each adding one visit. Only the cut value $9x+10$ cancels it.
+For larger $e$ the two earlier bounds on the price of time suffice.
+
+For equal positive $j$-th index images and equal balances the bound
+reads $243b\ge1024a+611$ for distinct starts $a,b$, with spacing on
+the path from $27a+20$. It is attained for $j=2$ at the pairs
+$(14629+31104m,61649+131072m)$ for all $m\ge0$.
+[Proof and relation to Lee and Leen](../research_directions/return-rivals-2026-12-13/README.md) ·
+[Lean prefix test](../lean/Collatz/ArrivalScreen.lean) ·
+[Sharp theorem](../lean/Collatz/TenSteps.lean) ·
+[Indices](../lean/Collatz/EqualReturns.lean).

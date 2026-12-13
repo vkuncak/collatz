@@ -5,7 +5,7 @@
 The user merged [#64](https://github.com/vkuncak/collatz/pull/64)
 through `a20125346f9c151f75d853d9158f25d4a9da3938`. The lead confirmed
 that its tree equals the new baseline on main,
-`142a3042b3a3e528284a79e26ba66a9c61021567`. The active branch is
+`142a3042b3a3e528284a79e26ba66a9c61021567`. The print branch was
 `research/return-rivals-2026-12-13`. The print checkpoint
 `d5103a07eb3c834a56d875c54273058ee1a7c5b3` reached the old branch after
 the merge. The lead imported only that change as
@@ -13,6 +13,16 @@ the merge. The lead imported only that change as
 No other heads were imported. The previous branch is inactive.
 [PR #65](https://github.com/vkuncak/collatz/pull/65) opened at the
 verified remote head `9ff95b3128286641b86a5e739fd736fe8a104d29`.
+The user merged that head into main as
+`3ba90c12e413ce2a617c2ca987568c29c7063a09`. The lead verified
+ancestry and identical trees. The new active branch is
+`research/matched-returns-2026-12-13` from the public edition
+`fd0507fbc374483e512c8fd9871e0db8a4098327`. The ten-step proof reached the
+previous branch after the merge at `946b9957c121f3fa6406190464fcf13f5e8693bc`.
+The lead carried it over as `5a9bc1721662422239fd3844c45a4c7a200b499f`
+and verified that the sole tree difference is the new README on main.
+No other heads were imported. The print branch is inactive.
+
 The lead owns the [matching visits](return-rivals-2026-12-13/README.md)
 investigation, Lean and shared reader updates.
 

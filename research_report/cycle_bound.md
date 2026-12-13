@@ -7,7 +7,7 @@
 
 Let $P$ be the least shortcut period of a nontrivial positive
 cycle, $O$ its odd count and $J$ its number of visits to
-$S=20+27\mathbb N$. Then **$J\ge96$** under two inputs.
+$S=20+27\mathbb N$. The proof of **$J\ge96$** uses the following.
 
 * [Bařina](https://doi.org/10.1007/s11227-025-07337-0) for the
   verification below $M=2^{71}$.
@@ -15,7 +15,19 @@ $S=20+27\mathbb N$. Then **$J\ge96$** under two inputs.
   and $P/2<O\le P$. Either the explicit estimate attributed to
   [Rhin via Siefken, Proposition 31](https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf)
   or [Marshall’s `effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63)
-  suffices. We use the statements as external inputs.
+  suffices. We now use the second route, proved in the [local
+  port](../lean-mathlib/CollatzAnalysis/Gelfond/README.md). Only
+  the interval remains an external mathematical input.
+
+For $O\ge10^{100}$, Marshall proves $|\Lambda|>\exp(-O/2^{80})$.
+Use $O\le P$ and $1/2<\ln 2$ for the stated lower bound.
+[`LandingLog.period_lt`](../lean-mathlib/CollatzAnalysis/LandingLog.lean)
+uses $|\Lambda|\le333/m$ and $P\le2^{68}(\log_2(m+1)+2)$ with
+$m>0$ to deduce $P<2\cdot10^{100}$. Otherwise
+$\log_2(m+1)<10+P/2^{79}$, contradicting the latter inequality.
+The [axiom queries](../lean-mathlib/landing_log_verification.txt)
+include the estimate and this reduction. Deriving the two coarse
+inequalities and the finite computation below remain separate.
 
 The [earlier result of 90](../research_directions/landing-dynamics-2026-12-12/CYCLES.md)
 controls $\Lambda=P\ln 2-O\ln 3$ by a sum of reciprocal minima

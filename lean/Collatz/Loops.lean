@@ -110,13 +110,13 @@ count shortcut steps (`walk`) and $J$ count positive returns to
 $S=20+27\mathbb N$ (`jumps`). One jump may use many steps, so a
 large lower bound for $P$ leaves the question about $J$ open.
 
-**Bound.** Under [the two external inputs](related-work.html#lit-cycles)
-every nontrivial positive cycle must have $J\ge96$. We use
-Bařina’s verification below $2^{71}$ and a lower bound on
-$|P\ln 2-O\ln 3|$ for very large periods, where $O$ counts odd
-inputs. The numerical bound has a written proof and two computer
-checks outside Lean. The equivalence with return loops above is
-proved in Lean.
+**Bound.** Assuming [Bařina’s verification](related-work.html#lit-cycles)
+below $2^{71}$, every nontrivial positive cycle must have $J\ge96$.
+The proof needs a lower bound on $|P\ln 2-O\ln3|$ for very large
+periods, where $O$ counts odd inputs. The optional Mathlib project
+[proves this part](results.html#r-period-log) using Lee Marshall’s
+argument (`CollatzAnalysis.LandingLog.large_gap`). The complete
+numerical result still uses finite checks outside Lean.
 
 **Why looking ahead helps.** Between visits, the only place where
 a long climb can accumulate without another visit is a run of

@@ -9,8 +9,7 @@ would it take for such a cycle to repeat?
 ## At least 96 landings [NoLean]
 
 Count the initial visit just once. The previous answer of 90
-rises to **96**, conditional on the same published interval and a
-bound for a linear form in two logarithms. This counts the least
+rises to **96**, conditional on Bařina’s verification below $2^{71}$. This counts the least
 period on the landing map $L$. It also counts the period on
 indices for $F(k)$ defined by $L(27k+20)=27F(k)+20$ when the
 return succeeds. We are discussing cycles away from the stopping
@@ -30,8 +29,15 @@ enough. This can happen between visits to $S$.
 This is where [the idea from the other formalizations](formalizations.md#following-several-climbs-in-succession)
 enters. The count of local minima in those projects differs from
 our count of visits to $S$. The [report](../research_report/cycle_bound.md)
-gives the two external inputs and explains where the finite checks
-enter the proof.
+explains the finite checks. There is also an analytic issue. The
+period and the odd count would make $P\ln2-O\ln3$ extremely small.
+How small could it be? [Lee Marshall’s proof](../lean-mathlib/CollatzAnalysis/Gelfond/README.md)
+answers this for huge counts. We replayed it locally. The [Lean
+application](../lean-mathlib/CollatzAnalysis/LandingLog.lean)
+reduces the arithmetic to periods below $2\cdot10^{100}$ once two
+coarse inequalities hold. This is small enough to handle by
+comparing a few rational fractions. No enumeration of that many
+periods is needed.
 
 ## What can a meeting with a smaller start exclude?
 

@@ -7,6 +7,19 @@ built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
 The [manifest](lake-manifest.json) pins the corresponding Mathlib
 release candidate.
 
+## A separate target for the logarithm estimate
+
+[Marshall’s Gelfond proof](CollatzAnalysis/Gelfond/README.md)
+supplies the large-period estimate used in the
+[cycle bound](../research_report/cycle_bound.md). Our
+[application](CollatzAnalysis/LandingLog.lean) proves `large_gap`
+and `period_lt` without `RhinTwo`. The latter takes two coarse
+inequalities about cycle minima as hypotheses. Use
+`lake build CollatzAnalysis.LandingLog` and
+`lake env lean CheckLandingLog.lean`. The [replay instructions](CollatzAnalysis/Gelfond/README.md#reproduction)
+include the full list of modules and [the axiom queries](landing_log_verification.txt).
+The default build stays independent of this optional target.
+
 ## What is checked
 
 [Forms.lean](CollatzAnalysis/Forms.lean) isolates one external input,

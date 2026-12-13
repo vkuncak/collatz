@@ -114,7 +114,8 @@ def formal_links(root, refs, proof):
             url = source_index.PAGE + "#" + source_index.declaration_id("CollatzOrdinal." + name)
         else:
             name = identifier
-            url = refs.name_href("Collatz." + name, PAGE)
+            full = name if name.startswith("CollatzAnalysis.") else "Collatz." + name
+            url = refs.name_href(full, PAGE)
             if not url:
                 raise reader.RenderError(f"Unknown Lean reference {name}")
         links.append(f'<a href="{escape(url)}"{attrs}>{escape(name)}</a>')

@@ -181,7 +181,9 @@ and `lake env lean CheckMinimumStarts.lean`. See the
 [12 checks](minimum_starts_verification.txt) and
 [exact hypotheses](../research_directions/unequal-returns-2026-12-13/MINIMUM.md).
 The separate [96-landing proof](../research_directions/landing-period-2026-12-13/PERIOD.md)
-uses two external inputs and finite calculations outside Lean.
+uses the verified interval and finite calculations outside Lean.
+The [logarithm estimate](../lean-mathlib/CollatzAnalysis/Gelfond/README.md)
+is checked in the optional Mathlib project.
 
 ## Growth at fixed time
 

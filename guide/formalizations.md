@@ -81,5 +81,7 @@ applies this idea to a different count. We follow climbs at residue
 number of visits before restarting the estimate. The same source
 gives a second option for the large-period logarithm input, using
 Marshall’s [`effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63).
+The [five adapted modules](../lean-mathlib/CollatzAnalysis/Gelfond/README.md)
+prove that logarithm estimate in the separate Mathlib project.
 See also the [older four-count comparison](../research_directions/related-work-notes-2026-12-12/03-hercher.md)
 for the distinction between local minima and landings.

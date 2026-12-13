@@ -74,5 +74,6 @@
   {"ids":"N63","lean":"Spread.solve_third Spread.third_words Spread.third_family Spread.shared_tail","related":"later-ratio"},
   {"ids":"N64","lean":"Spread.section_floor Spread.VisitPair.five_floor Spread.five_floor_71","related":"minimum-starts"},
   {"ids":"N65","lean":"Spread.extended_pair Spread.progression_71 Spread.beyond_72","related":"minimum-starts"},
-  {"ids":"N66","lean":"Spread.missing_visits Spread.one_of_two Spread.VisitPair.seven_predecessor Spread.seven_floor","related":"minimum-starts"}
+  {"ids":"N66","lean":"Spread.missing_visits Spread.one_of_two Spread.VisitPair.seven_predecessor Spread.seven_floor","related":"minimum-starts"},
+  {"ids":"N68","lean":"CollatzAnalysis.Gelfond.effMeasure100 CollatzAnalysis.LandingLog.large_gap CollatzAnalysis.LandingLog.period_lt","related":"period-log"}
 ]

@@ -69,11 +69,12 @@ def optional_library(root, files, historical, library):
             label = (f'<code>{escape(name)}</code>' if historical
                      else library.source_label(declaration_id(name), name))
             users = library.used_by(declaration_id(name), PAGE)
-            if users:
-                receipt += " · " + users
+            more = " · " + users if users else ""
+            if relative.startswith("lean-mathlib/CollatzAnalysis/Gelfond/"):
+                more += ' · <a href="#gelfond-credit">Marshall · Apache 2.0</a>'
             text = (f'<details class="entry" id="{identifier}"><summary>'
                     f'{label} <span>{escape(caption)}</span></summary>'
-                    f'<p class="locator"><a href="#{identifier}">Permalink</a> · {link}{receipt}</p>'
+                    f'<p class="locator"><a href="#{identifier}">Permalink</a> · {link}{receipt}{more}</p>'
                     f'<pre><code>{body}</code></pre></details>')
             entries.append((name, text))
     for record, log in receipts.items():
@@ -141,7 +142,8 @@ def write(book, modules, refs, output):
                        if not any(s.startswith(".") for s in p.relative_to(root).parts))
         collections.append((key, title, [note_link(root, p) for p in files]))
     supplements = [root / folder / name for folder in ("guide", "research_report")
-                   for name in ("landing_predecessors.md", "coordinated_climbs.md")]
+                   for name in ("landing_predecessors.md", "coordinated_climbs.md", "cycle_bound.md")]
+    supplements.extend((root / "guide/formalizations.md", root / "research_report/rational_digits.md"))
     collections.append(("supplements", "Guide and report supplements", [note_link(root, p) for p in supplements]))
     collections.append(("report", "Report sources in reading order", report_files(root)))
     summary = {k: len(v) for k, _, v in collections}
@@ -151,6 +153,11 @@ def write(book, modules, refs, output):
         sections.append(f'<section id="group-{key}" data-kind="{key}"><h2>{title} '
                         f'<span>{len(rows)}</span></h2>\n' + "\n".join(rows) + '</section>')
     template = (Path(__file__).parent / PAGE).read_text()
+    # Distribute the attribution and terms with the offline declaration excerpts.
+    port = root / "lean-mathlib/CollatzAnalysis/Gelfond"
+    for name in ("NOTICE", "LICENSE"):
+        template = template.replace(f"<!-- gelfond-{name} -->",
+                                    escape((port / name).read_text(encoding="utf-8")))
     template = template.replace("<!-- groups -->", "\n".join(sections))
     template = template.replace("<!-- options -->", "".join(options))
     output.write_text(template)

@@ -3,8 +3,8 @@
 **Theorem.** Let $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$.
 In one traversal of any nontrivial positive integer cycle let $P$ be its
 least period, $O$ the number of odd inputs and $J$ the number of inputs
-in $S=20+27\mathbb N$. Count the starting point once. Under the two
-inputs below,
+in $S=20+27\mathbb N$. Count the starting point once. Assuming the published
+verification below $2^{71}$,
 
 $$
                                J\ge96 .
@@ -31,8 +31,8 @@ is **not a Lean theorem**. See the replay instructions below.
    below $M=2^{71}$, together with halving $M$ to 1. In particular every
    value in the cycle exceeds $M$.
 2. Only for $P\ge 2\cdot10^{100}$, $P/2<O\le P$, we need
-   $|P\ln2-O\ln3|\ge 2^{-P/2^{79}}$. There are two routes to this
-   input. The estimate $P^{-13.3}$ attributed to Rhin by
+   $|P\ln2-O\ln3|\ge 2^{-P/2^{79}}$. The estimate is now proved
+   locally, with two ways to justify the step. The estimate $P^{-13.3}$ attributed to Rhin by
    [Siefken, Proposition 31](https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf)
    suffices, even weakened to $P^{-14}$. Indeed
    $14\log_2 P<P/2^{79}$ at the lower endpoint and thereafter by
@@ -40,10 +40,11 @@ is **not a Lean theorem**. See the replay instructions below.
    and [explicit Lean hypothesis](../../lean-mathlib/CollatzAnalysis/Rhin.lean).
    Alternatively, [Lee Marshall's `effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63)
    gives a lower bound $\exp(-O/2^{80})$ because $O\ge10^{100}$.
-   This suffices by $\ln 2>1/2$. We read the statement in the
-   [archived project](https://doi.org/10.5281/zenodo.24425005).
-   We have not rebuilt that project or independently verified the
-   large interval.
+   This suffices by $\ln 2>1/2$. The [local port](../../lean-mathlib/CollatzAnalysis/Gelfond/README.md)
+   of this part of the [archived project](https://doi.org/10.5281/zenodo.24425005)
+   and the [application](../../lean-mathlib/CollatzAnalysis/LandingLog.lean)
+   have passed Lean and kernel replay. Thus the logarithm estimate
+   requires no external hypothesis. The large interval remains an input.
 
 [Hercher](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html)
 and the [corrigendum](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf)
@@ -267,9 +268,16 @@ $B_*=\log_2(m_*+1)$. The crude estimate (3) with one cut and
 $$
  P< \frac{190+(B_*+2)k^{95}/a}{\delta} <2^{68}(B_*+2).
 $$
-Here $G(m_*)<B_*$. If $P\ge2\cdot10^{100}$, the external logarithm
-input and (1) give $B_*<10+P/2^{79}$. Substitution contradicts
+Here $G(m_*)<B_*$. If $P\ge2\cdot10^{100}$, the logarithm
+estimate and (1) give $B_*<10+P/2^{79}$. Substitution contradicts
 $P<2^{68}(B_*+2)$.
+
+[`LandingLog.period_lt`](../../lean-mathlib/CollatzAnalysis/LandingLog.lean)
+checks this last implication in Lean with $333$ in the numerator
+of the reciprocal bound, since $(7/2)95<333$. Its hypotheses are
+the two inequalities, positivity of $m_*$ and $P/2<O\le P$.
+It includes the proof of the logarithm estimate. The estimates
+above that connect these hypotheses to $J\le95$ remain separate.
 
 For smaller $P$ the checker supplies rational bounds on $\Lambda$
 directly. For positive integers $p,q,r,s$ with

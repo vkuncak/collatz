@@ -222,8 +222,13 @@ For very large periods the proof also needs a lower bound on a
 linear form in two logarithms. One route uses [Rhin](cite:rhin1987)
 as quoted by [Siefken, Proposition 31](cite:siefken2015).
 Another uses [Marshall’s theorem `effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63).
-We use the stated input explicitly. The numerical result for landings
-has a written proof and separate computer checks [NoLean].
+We adapted [the five relevant modules](https://github.com/vkuncak/collatz/tree/main/lean-mathlib/CollatzAnalysis/Gelfond)
+from Marshall’s project under the [Apache 2.0 license](sources.html#gelfond-credit).
+The [logarithm bound and its application](results.html#r-period-log)
+have been checked in the local Mathlib project. This removes a
+separate logarithm assumption from the 96-landing proof. The full
+numerical result still uses the verified interval and finite checks
+outside Lean [NoLean].
 
 ## When does the multiplier predict a drop? {#crossing}
 

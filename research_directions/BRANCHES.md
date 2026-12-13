@@ -1,5 +1,34 @@
 # Consolidated branch map
 
+## 13 December 2026 · Checking the landing-period argument
+
+The user merged [#67](https://github.com/vkuncak/collatz/pull/67) through
+`8217b31b4b9b532fe2eade1b7fb41abb1b2d54e3`. The lead verified ancestry and
+tree equality with `84cfd6f30df27ed0b1b55514ad706bba867c501c`.
+The [deployment](https://github.com/vkuncak/collatz/actions/runs/49175413621)
+succeeded. All 20 live files matched, including the PDF. The
+previous branch is inactive. The lead owns
+`research/landing-window-lean-2026-12-13` from that merge, including
+the Lean code, research notes, reader, report and guide. No other
+branch heads were imported.
+
+For [the period proof](landing-period-2026-12-13/PERIOD.md) see
+[the port notes and license](../lean-mathlib/CollatzAnalysis/Gelfond/README.md)
+and [the application](../lean-mathlib/CollatzAnalysis/LandingLog.lean).
+The five modules from Lee Marshall’s commit
+`4c5dfafd793e408578ef41d1608aee876587e40d` and the local
+application passed Lean 4.37.0-rc1 and kernel replay.
+[The twelve axiom queries](../lean-mathlib/landing_log_verification.txt)
+show only standard Lean axioms. A separate logarithm hypothesis is
+no longer needed for $J\ge96$. The full proof uses Bařina’s
+verification and computations outside Lean. See the
+[guide](../guide/cycle_bound.md) and [report](../research_report/cycle_bound.md).
+
+**Open question** Can the same estimate remove the earlier power-gap
+hypothesis? For intermediate exponents compare adjacent rational
+approximations. For the cycle bound, prioritize correctness of the
+binary search and its restart rule over a large computation in Lean.
+
 ## 13 December 2026 · Unequal balances and prescribed returns
 
 The user merged [#66](https://github.com/vkuncak/collatz/pull/66)

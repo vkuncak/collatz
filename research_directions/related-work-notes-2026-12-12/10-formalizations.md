@@ -120,6 +120,8 @@ have occurred and the potential is small enough.
 Marshall’s [`effMeasure100`](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Gelfond/Main.lean#L20-L63)
 gives an alternative to Rhin for the large-period reduction. At least
 $10^{100}$ odd steps are needed to apply this version. A separate
-Farey comparison handles the entire middle range. This is a use of
-the stated logarithm theorem. We did not rebuild the two developments
+Farey comparison handles the entire middle range. The [local port](../../lean-mathlib/CollatzAnalysis/Gelfond/README.md)
+replays the five relevant modules through L10, with the original
+license and notice. [The deduction for landings](../../lean-mathlib/CollatzAnalysis/LandingLog.lean)
+is new to this project. We did not rebuild either full development
 or use their numerical lower bounds on local minima as assumptions.

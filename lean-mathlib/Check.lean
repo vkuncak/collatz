@@ -136,3 +136,29 @@ import CollatzAnalysis
 #print axioms CollatzAnalysis.cover_needs_rises
 #check CollatzAnalysis.late_price
 #print axioms CollatzAnalysis.late_price
+#check CollatzAnalysis.event_card
+#print axioms CollatzAnalysis.event_card
+#check CollatzAnalysis.pair_card
+#print axioms CollatzAnalysis.pair_card
+#check CollatzAnalysis.variance_bound
+#print axioms CollatzAnalysis.variance_bound
+#check CollatzAnalysis.poor_bound
+#print axioms CollatzAnalysis.poor_bound
+#check CollatzAnalysis.few_poor_seeds
+#print axioms CollatzAnalysis.few_poor_seeds
+#check CollatzAnalysis.translate_id
+#print axioms CollatzAnalysis.translate_id
+#check CollatzAnalysis.absorb_shift
+#print axioms CollatzAnalysis.absorb_shift
+#check CollatzAnalysis.miss_injection
+#print axioms CollatzAnalysis.miss_injection
+#check CollatzAnalysis.few_misses
+#print axioms CollatzAnalysis.few_misses
+#check CollatzAnalysis.root_set
+#print axioms CollatzAnalysis.root_set
+#check CollatzAnalysis.starts_spec
+#print axioms CollatzAnalysis.starts_spec
+#check CollatzAnalysis.rare_trials
+#print axioms CollatzAnalysis.rare_trials
+#check CollatzAnalysis.many_starts
+#print axioms CollatzAnalysis.many_starts

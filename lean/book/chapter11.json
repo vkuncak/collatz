@@ -114,6 +114,10 @@
     {
       "path": "Collatz/WordCost.lean",
       "title": "The correction as a number in its own right"
+    },
+    {
+      "path": "Collatz/SharedPrefix.lean",
+      "title": "A common prefix for many coordinated climbs"
     }
   ],
   "expected_exercises": [

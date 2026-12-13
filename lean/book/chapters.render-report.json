@@ -1,24 +1,24 @@
 {
   "results": {
-    "entries": 104,
+    "entries": 105,
     "proofs": {
       "lean": 78,
       "written": 8,
       "mixed": 3,
-      "analysis": 15
+      "analysis": 16
     },
-    "linked_lemmas": 280,
+    "linked_lemmas": 282,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 320
+    "expressions": 331
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 144,
-  "public_declarations": 1598,
+  "modules": 145,
+  "public_declarations": 1613,
   "chapters": [
     {
       "module_count": 3,
@@ -171,16 +171,16 @@
       ]
     },
     {
-      "module_count": 28,
-      "public_declaration_count": 289,
+      "module_count": 29,
+      "public_declaration_count": 304,
       "source_coverage_exact": true,
-      "narrative_word_count": 4222,
+      "narrative_word_count": 4439,
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
-      "manifest_sha256": "2fa551793c163cc5f8b30f4b393c615618f631d442d72525a758dbf9984ca84d",
-      "html_sha256": "0e9fdca4420df98445683ca5dc6a4dd0173c573958d88c8acabe1ed6fa62cbce",
+      "manifest_sha256": "e792aa071ffcc68dae08c33da255f74658dd1e7cda3cdfe17ef8502f70c5c1d0",
+      "html_sha256": "fe1adeddc2caf1275e9c8174cf385d85d36ede9d895d061a6e9cd9cba2171781",
       "page": "Chapter11.html",
-      "expressions": 299,
+      "expressions": 329,
       "exercises": [
         "11.1"
       ]
@@ -188,7 +188,7 @@
   ],
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
-    "lemma-index.html": "941f7eb86013fb01b4d0549c37918ee757412159e6051d7d3e09a59dc077ffa5",
-    "results.html": "5ae300db614ea8d2d64e1d4694f4ea298398591ca62507138fef41ec25a67469"
+    "lemma-index.html": "46e00c3033b1e6325dd334028bf8860a4079a03504c92e08776d79389a009501",
+    "results.html": "2eb385aac1e3330184c65d4565ba3617914e5f874e4fcc1876d7f85f07020bf5"
   }
 }

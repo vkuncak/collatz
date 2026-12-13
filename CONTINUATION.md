@@ -61,8 +61,10 @@ jump. The explicit input is `SubspaceHeight`. At `34f9f36` the
 analysis uses a fixed visit bound. [The recursive minimum](research_directions/word-growth-2026-12-13/WORD_COST.md)
 applied to a whole word now gives necessary conditions with no visit
 bound, including the interval-cover test. These remain compatible
-with well-spaced falls. Try a positive construction with many such
-words. Check finite and infinite conclusions separately.
+with well-spaced falls. See `a1a077a`. The [positive counting theorem](research_directions/word-growth-2026-12-13/HASH.md)
+works for any such family. Next quantify how much gain the
+cardinality alone can buy at typical lengths. Check the effect of
+the period on any claim about a fixed power.
 
 ## 13 December 2026 · Realizing the count and size together
 

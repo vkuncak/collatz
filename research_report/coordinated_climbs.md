@@ -349,3 +349,21 @@ more than $1.26n$ rises for large $n$. See the
 prove the minimum and its behavior on words. [Words](../lean-mathlib/CollatzAnalysis/Words.lean)
 checks the arithmetic theorem and the cover consequence with
 `SubspaceHeight` explicit.
+
+## Transferring counts to the actual lengths
+
+Take $N$ distinct $L$-bit suffixes with $e$ falls after $1^m01^{P-1}$,
+where $P\ge2$ and $L\ge1$. Put $B=2^P$, $D=2^L$, $Q=BD$. The shifted
+roots of $01^{P-1}w$ agree at $-1\bmod B$. Sample $(aR+b)\bmod Q$
+for uniform odd $a$ and uniform $b$. For the bin $[3D,4D)$ the
+single probability is $1/B$ and the pair probability at most $1/B^2$.
+Writing $b=Dj+c$, replace $a$ by $a+Dj$. The common residue removes
+$Dj$ for all roots and the remaining shift is smaller than $D$.
+
+Consequently in each period $Q/4$ of $3^{-m}\bmod Q$ a fraction
+at most $8B/N$ of the lengths can have fewer than $N/(2B)$ distinct
+$(m+L+2)$-bit starts for this family. This allows arbitrary suffix
+families. See the [finite proof and hashing references](../research_directions/word-growth-2026-12-13/HASH.md),
+[SharedPrefix](../lean/Collatz/SharedPrefix.lean) and
+[`many_starts`](../lean-mathlib/CollatzAnalysis/Trials.lean).
+Both parts are formalized unconditionally.

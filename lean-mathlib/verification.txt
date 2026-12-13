@@ -454,3 +454,76 @@ CollatzAnalysis.late_price (st : CollatzAnalysis.SubspaceHeight) (d B : ℕ) :
         Collatz.Coordinated.matchesWord x w →
           K ≤ w.length → (B + 1) * k ≤ B * w.length → w.length ≤ 2 * (B + 1) * Collatz.WordCost.price d w
 'CollatzAnalysis.late_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.event_card {Q D : ℕ} (room : 4 * D ≤ Q) (R : ℕ) :
+  (Finset.filter (CollatzAnalysis.event Q D R) (CollatzAnalysis.seeds Q)).card = Q / 2 * D
+'CollatzAnalysis.event_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.pair_card {L H R S : ℕ} (le : L ≤ H) (ne : R ≠ S) (lo : R < 2 ^ H) (hi : S < 2 ^ H) :
+  2 *
+      {s ∈ CollatzAnalysis.seeds (2 ^ H) |
+          CollatzAnalysis.event (2 ^ H) (2 ^ L) R s ∧ CollatzAnalysis.event (2 ^ H) (2 ^ L) S s}.card ≤
+    2 ^ L * 2 ^ L
+'CollatzAnalysis.pair_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.variance_bound {α β : Type} (f : α → β → Prop) [(i : α) → (s : β) → Decidable (f i s)] [DecidableEq α]
+  (S : Finset α) (Ω : Finset β) (B : ℕ) (one : ∀ i ∈ S, B * (Finset.filter (f i) Ω).card = Ω.card)
+  (two : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → B ^ 2 * {s ∈ Ω | f i s ∧ f j s}.card ≤ Ω.card) :
+  ∑ s ∈ Ω, (↑B * ↑(CollatzAnalysis.hits f S s) - ↑S.card) ^ 2 ≤ ↑S.card * ↑B * ↑Ω.card
+'CollatzAnalysis.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.poor_bound {α β : Type} (f : α → β → Prop) [(i : α) → (s : β) → Decidable (f i s)] [DecidableEq α]
+  (S : Finset α) (Ω : Finset β) (B : ℕ) (one : ∀ i ∈ S, B * (Finset.filter (f i) Ω).card = Ω.card)
+  (two : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → B ^ 2 * {s ∈ Ω | f i s ∧ f j s}.card ≤ Ω.card) :
+  S.card * (CollatzAnalysis.poor f S Ω B).card ≤ 4 * B * Ω.card
+'CollatzAnalysis.poor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.few_poor_seeds {L P : ℕ} (p : 2 ≤ P) (S : Finset ℕ) (valid : ∀ R ∈ S, R < 2 ^ (L + P)) :
+  have Q := 2 ^ (L + P);
+  S.card * (CollatzAnalysis.poor (CollatzAnalysis.event Q (2 ^ L)) S (CollatzAnalysis.seeds Q) (2 ^ P)).card ≤
+    4 * 2 ^ P * (CollatzAnalysis.seeds Q).card
+'CollatzAnalysis.few_poor_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.translate_id {D B Q R a : ℕ} (den : Q = D * B) (even : 2 ∣ D) (common : B ∣ R + 1) (odd : a % 2 = 1)
+  (b : ℕ) : CollatzAnalysis.hashed Q R (CollatzAnalysis.translateSeed Q D a b) = (a * R + b % D) % Q
+'CollatzAnalysis.translate_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.absorb_shift {D B Q R a b : ℕ} (den : Q = D * B) (even : 2 ∣ D) (common : B ∣ R + 1) (odd : a % 2 = 1)
+  (room : 4 * D ≤ Q) (p : 0 < D) (hit : CollatzAnalysis.event Q D R (CollatzAnalysis.translateSeed Q D a b)) :
+  CollatzAnalysis.window Q D R a
+'CollatzAnalysis.absorb_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.miss_injection {D B Q : ℕ} (den : Q = D * B) (even : 2 ∣ D) (room : 4 * D ≤ Q) (p : 0 < D)
+  (S I : Finset ℕ) (a : ℕ → ℕ) (common : ∀ R ∈ S, B ∣ R + 1) (good : ∀ m ∈ I, a m % 2 = 1 ∧ a m < Q)
+  (distinct : Set.InjOn a ↑I) :
+  (CollatzAnalysis.misses Q D B S I a).card * Q ≤
+    (CollatzAnalysis.poor (CollatzAnalysis.event Q D) S (CollatzAnalysis.seeds Q) B).card
+'CollatzAnalysis.miss_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.few_misses {L P : ℕ} (low : 1 ≤ L) (high : 2 ≤ P) (S I : Finset ℕ) (a : ℕ → ℕ)
+  (valid : ∀ R ∈ S, R < 2 ^ (L + P)) (common : ∀ R ∈ S, 2 ^ P ∣ R + 1) (good : ∀ m ∈ I, a m % 2 = 1 ∧ a m < 2 ^ (L + P))
+  (distinct : Set.InjOn a ↑I) :
+  have Q := 2 ^ (L + P);
+  S.card * (CollatzAnalysis.misses Q (2 ^ L) (2 ^ P) S I a).card ≤ 4 * 2 ^ P * (Q / 2)
+'CollatzAnalysis.few_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.root_set {L P e : ℕ} {W : Finset (List Bool)} (p : 0 < P) (words : CollatzAnalysis.Suffixes L e W) :
+  (CollatzAnalysis.roots P W).card = W.card ∧
+    (∀ R ∈ CollatzAnalysis.roots P W, R < 2 ^ (L + P)) ∧ ∀ R ∈ CollatzAnalysis.roots P W, 2 ^ P ∣ R + 1
+'CollatzAnalysis.root_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.starts_spec {L P e m : ℕ} {W : Finset (List Bool)} (p : 0 < P) (h : 3 ≤ L + P)
+  (words : CollatzAnalysis.Suffixes L e W) {x : ℕ} (mem : x ∈ CollatzAnalysis.starts L P m W) :
+  Collatz.WordGrowth.bits (m + L + 2) x ∧
+    Collatz.WordGrowth.falls (m + (L + P)) x = e + 1 ∧
+      ∃ w ∈ W, Collatz.Coordinated.matchesWord (Collatz.walk m x) (Collatz.SharedPrefix.lead P ++ w)
+'CollatzAnalysis.starts_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.rare_trials {L P e : ℕ} {W : Finset (List Bool)} (low : 1 ≤ L) (high : 2 ≤ P)
+  (words : CollatzAnalysis.Suffixes L e W) {C : ℕ} (I : Finset ℕ) (width : ∀ m ∈ I, C ≤ m ∧ m < C + 2 ^ (L + P - 2)) :
+  W.card * (CollatzAnalysis.exceptions L P W I).card ≤ 8 * 2 ^ P * 2 ^ (L + P - 2)
+'CollatzAnalysis.rare_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.many_starts {L P e : ℕ} {W : Finset (List Bool)} (low : 1 ≤ L) (high : 2 ≤ P)
+  (words : CollatzAnalysis.Suffixes L e W) (C : ℕ) :
+  have period := 2 ^ (L + P - 2);
+  ∃ bad,
+    W.card * bad.card ≤ 8 * 2 ^ P * period ∧
+      ∀ (m : ℕ),
+        C ≤ m →
+          m < C + period →
+            m ∉ bad →
+              ∃ X,
+                W.card ≤ 2 * 2 ^ P * X.card ∧
+                  ∀ x ∈ X,
+                    Collatz.WordGrowth.bits (m + L + 2) x ∧
+                      Collatz.WordGrowth.falls (m + (L + P)) x = e + 1 ∧
+                        ∃ w ∈ W, Collatz.Coordinated.matchesWord (Collatz.walk m x) (Collatz.SharedPrefix.lead P ++ w)
+'CollatzAnalysis.many_starts' depends on axioms: [propext, Classical.choice, Quot.sound]

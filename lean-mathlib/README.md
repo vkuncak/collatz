@@ -80,6 +80,12 @@ Read [the statements and axiom checks](verification.txt) together.
 A parameter of a theorem appears in its type, outside the list reported
 by `#print axioms`. The checks do not supply that parameter.
 
+[Bucket](CollatzAnalysis/Bucket.lean), [Variance](CollatzAnalysis/Variance.lean)
+and [Shift](CollatzAnalysis/Shift.lean) count simultaneous hits of
+a bin, control the exceptional set and remove the auxiliary shift.
+[Trials](CollatzAnalysis/Trials.lean) turns that count into actual
+starts. See [the unconditional theorem](../research_directions/word-growth-2026-12-13/HASH.md).
+
 ## Reproduce
 
 From this directory with the checked-in manifest, populate the package

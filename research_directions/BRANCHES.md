@@ -18,6 +18,11 @@ separate Mathlib project and the arithmetic argument. Through
 [the inverse threshold](word-growth-2026-12-13/HEIGHTS.md) and
 [a uniform cost per fall](word-growth-2026-12-13/COST.md).
 
+Checkpoints through `a1a077a66f9b4def0ef4f033758f5380ec07bef2`
+classify [perfect jumps](word-growth-2026-12-13/PAIR.md), bound
+[sparse starts](word-growth-2026-12-13/SPARSE.md) and constrain
+[the cost of any word](word-growth-2026-12-13/WORD_COST.md).
+
 ## 13 December 2026 · Realizing the count and size together
 
 After verifying #61's head in the merged ancestry, the lead branched

@@ -67,6 +67,10 @@ to corrections on parity words. See the [fourteen](digit_cost_verification.txt)
 and [nine](word_cost_verification.txt) checks and the [unrestricted-time
 constraint](../research_directions/word-growth-2026-12-13/WORD_COST.md).
 
+[SharedPrefix](Collatz/SharedPrefix.lean) shows how to fit many
+parity words into prescribed bit lengths. See the [twelve checks](shared_prefix_verification.txt)
+and the [finite counting theorem](../lean-mathlib/CollatzAnalysis/Trials.lean).
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

@@ -401,3 +401,23 @@ See [the proof and the double-base literature](../research_directions/word-growt
 [the implications in Mathlib](../lean-mathlib/CollatzAnalysis/Words.lean).
 This test excludes some possible shapes for a fast-growing word.
 A high price does not guarantee that the word has a small start.
+
+## How many lengths will realize a useful word?
+
+Suppose we like $N$ words with $e$ falls in $L\ge1$ steps. Take
+$m$ initial rises, a fall, $P-1$ rises with $P\ge2$, and any one
+of those words. For a start of $k=m+L+2$ bits we get $P-2$ extra
+steps past the bit length. Can we fit the start into this band?
+
+Yes for many $m$ when $N$ is large enough. In **every** interval
+of $2^{L+P-2}$ consecutive nonnegative $m$, at most a fraction
+$8\cdot2^P/N$ fail to give at least $N/2^{P+1}$ distinct starts.
+The suffixes may be chosen for their other properties, such as
+a minimum number of rises between falls.
+
+The trick is to first translate the desired interval at random.
+Two different words then have a helpful bound on the probability
+of both succeeding. The common prefix lets us remove the translation
+for all words at once. See [the proof and comparison with hashing](../research_directions/word-growth-2026-12-13/HASH.md)
+and [the unconditional counting theorem](../lean-mathlib/CollatzAnalysis/Trials.lean).
+The length of the interval still matters for the fixed-power question.

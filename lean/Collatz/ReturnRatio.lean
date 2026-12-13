@@ -30,18 +30,20 @@ namespace Collatz.Spread
 
 open VisitPieces WordGrowth
 
-theorem five_shift (r a b : Nat) :
-    2^(r+5)*(243*a)<3^(r+5)*b ↔ 2^r*(32*a)<3^r*b := by
-  have aa : 2^(r+5)*(243*a)=243*(2^r*(32*a)) := by
-    rw [Nat.pow_add,show 2^5=32 by decide]
-    ac_rfl
-  have bb : 3^(r+5)*b=243*(3^r*b) := by
-    rw [Nat.pow_add,show 3^5=243 by decide]
-    ac_rfl
+/-- Each required extra fall replaces one possible rise by a halving.
+In the ratio bound that costs a factor of three. -/
+theorem fall_shift (r f a b : Nat) :
+    2^(r+f)*(3^f*a)<3^(r+f)*b ↔ 2^r*(2^f*a)<3^r*b := by
+  have aa : 2^(r+f)*(3^f*a)=3^f*(2^r*(2^f*a)) := by rw [Nat.pow_add]; ac_rfl
+  have bb : 3^(r+f)*b=3^f*(3^r*b) := by rw [Nat.pow_add]; ac_rfl
   rw [aa,bb]
-  exact Nat.mul_lt_mul_left (by decide : 0<243)
+  exact Nat.mul_lt_mul_left (Nat.pow_pos (by decide : 0<3))
 
-private theorem extend {n d a b : Nat} (low : n≤d) (h : 2^n*a<3^n*b) :
+theorem five_shift (r a b : Nat) :
+    2^(r+5)*(243*a)<3^(r+5)*b ↔ 2^r*(32*a)<3^r*b :=
+  fall_shift r 5 a b
+
+theorem extend_ratio {n d a b : Nat} (low : n≤d) (h : 2^n*a<3^n*b) :
     2^d*a<3^d*b := by
   obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le low
   induction k with
@@ -57,9 +59,24 @@ theorem shifted_ratio {x y t d : Nat} (p : Spaced t x)
   obtain ⟨r,h⟩ := Nat.exists_eq_add_of_le (show oddCount t x≤oddCount (t+d) y by omega)
   have cost : r+5≤d ∧ 2^r*(32*x+35)≤3^r*(y+1) := by
     rcases surplus_gap p v (by omega) h with a|a <;> omega
-  apply extend cost.1
+  apply extend_ratio cost.1
   apply (five_shift r _ _).mpr
   exact Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left (by omega) (Nat.two_pow_pos _)) cost.2
+
+theorem compare_ratio {x y d a b c : Nat} (pos : 0<c)
+    (bound : 2^d*(c*(x+1))<3^d*(y+1)) (beats : a*(y+1)<b*(x+1)) :
+    2^d*(c*a)<3^d*b := by
+  apply Nat.lt_of_mul_lt_mul_right (a:=y+1)
+  calc
+    _ = 2^d*(c*(a*(y+1))) := by ac_rfl
+    _ < 2^d*(c*(b*(x+1))) := Nat.mul_lt_mul_of_pos_left
+      (Nat.mul_lt_mul_of_pos_left beats pos) (Nat.two_pow_pos _)
+    _ = b*(2^d*(c*(x+1))) := by ac_rfl
+    _ < b*(3^d*(y+1)) := Nat.mul_lt_mul_of_pos_left bound (by
+      by_cases bad : b=0
+      · rw [bad,Nat.zero_mul] at beats; omega
+      omega)
+    _ = _ := by ac_rfl
 
 theorem necessary_ratio {x y t d a b : Nat} (p : Spaced t x)
     (v : VisitPair x t y (t+d)) (ab : b≤a) (beats : a*(y+1)<b*(x+1)) :
@@ -69,17 +86,7 @@ theorem necessary_ratio {x y t d a b : Nat} (p : Spaced t x)
     · exact h
     exact False.elim ((Nat.not_le_of_gt beats) (Nat.mul_le_mul ab (by omega)))
   have bound := shifted_ratio p v smaller
-  apply Nat.lt_of_mul_lt_mul_right (a:=y+1)
-  calc
-    _ = 2^d*(243*(a*(y+1))) := by ac_rfl
-    _ < 2^d*(243*(b*(x+1))) := Nat.mul_lt_mul_of_pos_left
-      (Nat.mul_lt_mul_of_pos_left beats (by decide)) (Nat.two_pow_pos _)
-    _ = b*(2^d*(243*(x+1))) := by ac_rfl
-    _ < b*(3^d*(y+1)) := Nat.mul_lt_mul_of_pos_left bound (by
-      by_cases bad : b=0
-      · rw [bad,Nat.zero_mul] at beats; omega
-      omega)
-    _ = _ := by ac_rfl
+  exact compare_ratio (by decide) bound beats
 
 /-!
 ## Approaching the bound from below
@@ -106,19 +113,23 @@ theorem time_floor {d a b : Nat} (ab : b≤a) (test : 2^d*(243*a)<3^d*b) : 14≤
   rw [← Nat.mul_assoc] at test
   exact False.elim ((Nat.not_le_of_gt test) (Nat.mul_le_mul h ab))
 
-theorem gain {x y w r a b : Nat} (ex : 32*x+35=3^r*w) (ey : y+1=2^r*w)
-    (large : 3*b<w) (test : 2^r*(32*a)<3^r*b) :
+/-- When the factor equation has a fixed additive error e, it suffices
+to choose w larger than e times the denominator. -/
+theorem gain_of_error {x y w r a b c e : Nat} (ex : c*(x+1)+e=3^r*w) (ey : y+1=2^r*w)
+    (large : e*b<w) (test : 2^r*(c*a)<3^r*b) :
     a*(y+1)<b*(x+1) := by
-  have h : 32*(a*(y+1))+w ≤ 32*(b*(x+1))+3*b := by
+  have h : c*(a*(y+1))+w ≤ c*(b*(x+1))+e*b := by
     calc
-      _ = (2^r*(32*a)+1)*w := by rw [ey,Nat.add_mul,Nat.one_mul]; ac_rfl
+      _ = (2^r*(c*a)+1)*w := by rw [ey,Nat.add_mul,Nat.one_mul]; ac_rfl
       _ ≤ 3^r*b*w := Nat.mul_le_mul_right _ (Nat.succ_le_of_lt test)
       _ = b*(3^r*w) := by ac_rfl
-      _ = _ := by
-        rw [← ex,Nat.mul_add b,Nat.mul_left_comm b 32,Nat.mul_comm b 35,
-            Nat.mul_add b,Nat.mul_one,Nat.mul_add 32]
-        omega
-  omega
+      _ = _ := by rw [← ex,Nat.mul_add b,Nat.mul_left_comm b c,Nat.mul_comm b e]
+  exact Nat.lt_of_mul_lt_mul_left (a:=c) (by omega)
+
+theorem gain {x y w r a b : Nat} (ex : 32*x+35=3^r*w) (ey : y+1=2^r*w)
+    (large : 3*b<w) (test : 2^r*(32*a)<3^r*b) :
+    a*(y+1)<b*(x+1) :=
+  gain_of_error (c:=32) (by omega) ey large test
 
 theorem sufficient_ratio {d a b : Nat} (ab : b≤a) (test : 2^d*(243*a)<3^d*b)
     (j N : Nat) (many : 2≤j) :
@@ -237,9 +248,9 @@ theorem hundred (d : Nat) : 2^d*(243*100)<3^d*1 ↔ 25≤d := by
   constructor
   · intro h
     by_cases low : d≤24
-    · exact False.elim ((by decide : ¬2^24*(243*100)<3^24*1) (extend low h))
+    · exact False.elim ((by decide : ¬2^24*(243*100)<3^24*1) (extend_ratio low h))
     omega
   · intro h
-    exact extend h (by decide)
+    exact extend_ratio h (by decide)
 
 end Collatz.Spread

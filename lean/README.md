@@ -162,6 +162,17 @@ Run `lake build Collatz.SpacedReturns` and
 `lake env lean CheckSpacedReturns.lean`. The
 [eight checks](spaced_returns_verification.txt) need no additional axioms.
 
+When second landings differ, [AgreementLimit](Collatz/AgreementLimit.lean)
+bounds the number of remaining falls. [LastTen](Collatz/LastTen.lean)
+uses the digit rule to check $1024\cdot7$ cases by kernel reduction.
+[LaterGap](Collatz/LaterGap.lean) obtains the seven extra falls,
+[ThirdReturn](Collatz/ThirdReturn.lean) builds an infinite family,
+and [LaterRatio](Collatz/LaterRatio.lean) proves the sharp delay
+of 19 (`Spread.later_time_iff`) and the exact ratio tests for both
+maps (`Spread.later_returns_iff`, `Spread.later_indices_iff`).
+Run `lake build Collatz.LaterRatio` and `lake env lean CheckLaterRatio.lean`.
+All [27 checks](later_ratio_verification.txt) use only standard axioms.
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

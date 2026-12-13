@@ -30,7 +30,10 @@ and supply no dependencies.
 
 The [new results](unequal-returns-2026-12-13/README.md) concern the
 sharp ratio of input sizes when only the visit count and endpoint
-agree. The pair can already have met earlier.
+agree. [The delayed comparison](unequal-returns-2026-12-13/LATER.md)
+requires different second landings and raises the minimum extra
+time from 14 to 19. The [27 checks](../lean/later_ratio_verification.txt)
+cover both the landing and index formulations.
 
 ## 13 December 2026 · Matching section arrivals
 

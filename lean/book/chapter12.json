@@ -34,6 +34,26 @@
     {
       "path": "Collatz/SpacedReturns.lean",
       "title": "Why one return and two differ"
+    },
+    {
+      "path": "Collatz/AgreementLimit.lean",
+      "title": "A bound on falls before agreement"
+    },
+    {
+      "path": "Collatz/LastTen.lean",
+      "title": "A test at ten steps for a later meeting"
+    },
+    {
+      "path": "Collatz/LaterGap.lean",
+      "title": "Keeping the first two landings apart"
+    },
+    {
+      "path": "Collatz/ThirdReturn.lean",
+      "title": "First agreement at jump three"
+    },
+    {
+      "path": "Collatz/LaterRatio.lean",
+      "title": "The second sharp threshold"
     }
   ],
   "expected_exercises": [

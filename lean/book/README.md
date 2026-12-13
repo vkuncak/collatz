@@ -67,6 +67,8 @@ opens the statements and their Lean proofs.
 | [12.5–6](Chapter12.html#module-collatz-returnfactor-5b682f0704) | How can the same construction work at any return after the first? | [Prescribed visits](results.html#r-chained) |
 | [12.7](Chapter12.html#module-collatz-returnratio-c84d6f2c2d) | How much of a head start can the rival erase? | [Exact threshold](results.html#r-landing-ratio) |
 | [12.8](../Collatz/SpacedReturns.lean) | Why must a smaller rival use at least two jumps? | [One fall per jump](statements.html#note-N60) |
+| [12.9–11](../Collatz/AgreementLimit.lean) | Can the last ten steps control when two paths must agree? | [Bound on falls](statements.html#note-N62) |
+| [12.12–13](../Collatz/LaterRatio.lean) | How much does staying apart through jump two cost? | [Nineteen steps](results.html#r-later-ratio) |
 
 Try the exercise in each chapter before expanding **Solution**. Click
 a Lean name once to see its documentation, statement and proof together.

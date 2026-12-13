@@ -189,7 +189,10 @@ It does not strengthen that one-orbit bound. In the witness, the
 two paths can already have merged by their second return. Requiring
 the first common landing to be number $j$ would be a stronger problem.
 
-**Open question** What if the pair must still disagree after two jumps?
+[Theorem 3](LATER.md) settles the next case. Requiring different
+second landings changes the sharp test to $j\ge3$ and
+$(3/2)^d>2187R$. Its examples first meet at jump three.
+
 The family above pays $3j+6$
 binary digits in the factor search. To improve the forward growth
 exponent one needs effective savings in such a search, or another

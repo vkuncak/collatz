@@ -74,7 +74,16 @@ For the one-jump case and all indices see [the complete test](lean/Collatz/Space
 A smaller start can never meet at the first jump. Every jump on the
 spaced path has one fall, so each immediate predecessor is least.
 
-**Open question** What if the paths must stay distinct through two jumps?
+[Different second landings](research_directions/unequal-returns-2026-12-13/LATER.md)
+give the new exact test $j\ge3$ and $(3/2)^d>2187R$. The first
+feasible delay is 19. Seven extra falls force agreement by jump
+three. The [27 checks](lean/later_ratio_verification.txt) include the
+bounds, construction and both coordinates. Run `lake build Collatz.LaterRatio`
+and `lake env lean CheckLaterRatio.lean`.
+
+**Open question** Can a fixed number of extra falls permit an
+arbitrarily late first common landing? Check conservation of visits
+on any proposed cycle of comparison states.
 Do not infer that paths sharing their $j$-th return were disjoint
 earlier. For the growth problem track the size of $w$
 in $3^rw\equiv-125\bmod 2^{3j+6}$. Counting increasingly many

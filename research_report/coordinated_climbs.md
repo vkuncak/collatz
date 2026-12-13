@@ -607,3 +607,37 @@ not increase the known exponent of forward growth.
 [Arbitrary returns](../lean/Collatz/ReturnChain.lean) ·
 [Threshold in both coordinates](../lean/Collatz/ReturnRatio.lean) ·
 [Lean checks](../lean/return_ratio_verification.txt).
+
+## Agreement delayed past the second return
+
+Impose $L^2(x)\ne L^2(y)$ on the preceding comparison at return $j$.
+Then, uniformly in the cutoff on $y$, the exact existence criterion
+for rational $R\ge1$ is
+$$
+   j\ge3,\qquad (3/2)^d>3^7R .
+$$
+Thus for $y<x$ the threshold increases from 14 to 19 steps. This
+also holds on $F$ with the shifted ratio $(9i+7)/(9k+7)$.
+
+With $r$ extra rises the new bounds are $d\ge r+7$ and
+$3^r(y+1)\ge 2^r(128x+167)$. Equality in time forces agreement
+by jump three. At eight or more extra falls the preceding product
+estimate suffices. Otherwise the [digit theorem](rational_digits.md)
+fixes $s+3$ endpoint digits from ten steps, where $s$ is the
+rise deficit after cutting the first $d$ steps. A kernel-checked
+table with a decreasing bound on remaining falls leaves just two
+candidates, 807 and 815 modulo 1024. The proof tracks the jump
+number by subtracting the shared remaining visits.
+
+Sharpness uses $3^rw=128x+167$, $2^rw=y+1$ and the word
+$1110\,1110\,(110)^{j-2}1$ from $x$. After eight steps the
+shift by five from [Stérin and Woods, Example 47](https://arxiv.org/abs/2007.06979v4)
+gives $2^{15}(T^8x+5)=3^{r+6}w+146673$. Prescribing the low
+$3j+10$ bits of the right side, together with $2^rw\equiv21\bmod27$,
+produces arbitrarily large examples. Their first common landing is
+always the third. At fixed $d$ these comparisons give no improvement
+to the one-orbit growth bound.
+
+[Proof and comparison](../research_directions/unequal-returns-2026-12-13/LATER.md) ·
+[Lean](../lean/Collatz/LaterRatio.lean) ·
+[27 checks](../lean/later_ratio_verification.txt).

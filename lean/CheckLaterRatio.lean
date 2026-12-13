@@ -1,0 +1,29 @@
+import Collatz.LaterRatio
+
+#print axioms Collatz.Spread.fall_shift
+#print axioms Collatz.Spread.extend_ratio
+#print axioms Collatz.Spread.compare_ratio
+#print axioms Collatz.Spread.gain_of_error
+#print axioms Collatz.Spread.blocked_closed
+#print axioms Collatz.Spread.check_limits
+#print axioms Collatz.Spread.limit_next
+#print axioms Collatz.Spread.Spaced.after_fall
+#print axioms Collatz.Spread.agree_by
+#print axioms Collatz.Spread.VisitPair.trim
+#print axioms Collatz.Spread.VisitPair.agree_at
+#print axioms Collatz.Spread.ten_checked
+#print axioms Collatz.Spread.fixed_suffix
+#print axioms Collatz.Spread.ten_cases
+#print axioms Collatz.Spread.VisitPair.seven_or_less
+#print axioms Collatz.Spread.VisitPair.later_gap
+#print axioms Collatz.Spread.VisitPair.later_ratio
+#print axioms Collatz.Spread.later_floor
+#print axioms Collatz.Spread.third_words
+#print axioms Collatz.Spread.solve_third
+#print axioms Collatz.Spread.Spaced.join
+#print axioms Collatz.Spread.shared_tail
+#print axioms Collatz.Spread.third_family
+#print axioms Collatz.Spread.later_returns_iff
+#print axioms Collatz.Spread.Spaced.index_meeting
+#print axioms Collatz.Spread.later_indices_iff
+#print axioms Collatz.Spread.later_time_iff

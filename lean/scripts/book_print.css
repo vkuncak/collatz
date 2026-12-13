@@ -97,7 +97,7 @@ th{font-weight:600;color:var(--green);background:var(--mist)}
 .statements{font-size:9.95pt;line-height:1.45}
 .statements .context,.statements .key,.statements .scope,.statements .location,.statements .designation{font:600 8.6pt/1.4 var(--sans);color:var(--green)}
 .statements .key,.statements .scope{font-weight:400;color:var(--ink)}
-.statements .toc a{font-size:9.6pt;padding:1mm 0}
+.statements .toc a{font-size:9.6pt;padding:.64mm 0}
 .statements section:first-of-type{break-before:page}
 .statements h2{border-top:1.4pt solid var(--green);padding-top:3mm;margin-top:7mm}
 .statements section>p{font-size:10.2pt;break-after:avoid}

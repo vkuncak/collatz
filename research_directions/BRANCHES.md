@@ -21,8 +21,11 @@ The [state comparison](spaced-inverses-2026-12-13/STATES.md)
 at `633f5c034a8d1cedccffbe78273e32e2255f9754` gives the next two
 deficits. The [section comparison](spaced-inverses-2026-12-13/SECTION.md)
 at `523944c0b1fd7839bf174026135c7866dc8768f5` identifies the only
-nearby section rival. The same branch now carries the requested
-HTML book review.
+nearby section rival. The lead verified the
+[book sources](../lean/book/README.md) at
+`a20125346f9c151f75d853d9158f25d4a9da3938`. This branch concludes with
+the print edition and reader checks. The user requested that subsequent
+research use a new PR. Leave merging #64 to the user.
 
 ## 13 December 2026 · Word growth and the fixed-time maximum
 

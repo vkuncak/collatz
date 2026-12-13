@@ -86,6 +86,14 @@ a bin, control the exceptional set and remove the auxiliary shift.
 [Trials](CollatzAnalysis/Trials.lean) turns that count into actual
 starts. See [the unconditional theorem](../research_directions/word-growth-2026-12-13/HASH.md).
 
+[Spaced](CollatzAnalysis/Spaced.lean) and [Binomial](CollatzAnalysis/Binomial.lean)
+count families with controlled falls. [Supply](CollatzAnalysis/Supply.lean)
+proves the finite tradeoff and [Density](CollatzAnalysis/Density.lean)
+the power saving up to every sufficiently large cutoff.
+[Excursions](CollatzAnalysis/Excursions.lean) proves the gains at
+individual starts and for the fixed-time maximum. See
+[the four parameter choices](../research_directions/word-growth-2026-12-13/DENSITY.md).
+
 ## Reproduce
 
 From this directory with the checked-in manifest, populate the package

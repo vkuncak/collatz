@@ -62,9 +62,11 @@ analysis uses a fixed visit bound. [The recursive minimum](research_directions/w
 applied to a whole word now gives necessary conditions with no visit
 bound, including the interval-cover test. These remain compatible
 with well-spaced falls. See `a1a077a`. The [positive counting theorem](research_directions/word-growth-2026-12-13/HASH.md)
-works for any such family. Next quantify how much gain the
-cardinality alone can buy at typical lengths. Check the effect of
-the period on any claim about a fixed power.
+is at `1c950120d96e83b5d0ac6806476224b900b9ac44`. See the
+[stronger density estimates](research_directions/word-growth-2026-12-13/DENSITY.md)
+for the gains this buys at typical lengths. Investigate the
+relation of spaced falls to both section clocks. The period still
+allows all early lengths to be bad.
 
 ## 13 December 2026 · Realizing the count and size together
 

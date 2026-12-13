@@ -118,6 +118,10 @@
     {
       "path": "Collatz/SharedPrefix.lean",
       "title": "A common prefix for many coordinated climbs"
+    },
+    {
+      "path": "Collatz/Spacing.lean",
+      "title": "Which falls preserve every peak?"
     }
   ],
   "expected_exercises": [

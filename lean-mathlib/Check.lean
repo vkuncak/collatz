@@ -11,6 +11,11 @@ import CollatzAnalysis
 #print CollatzAnalysis.greedy
 #print CollatzAnalysis.beta
 #print CollatzAnalysis.PurePowerBound
+#print CollatzAnalysis.level
+#print CollatzAnalysis.saving
+#print CollatzAnalysis.Typical
+#print CollatzAnalysis.PowerSaving
+#print CollatzAnalysis.Excursions
 
 #check CollatzAnalysis.absent_anchor
 #print axioms CollatzAnalysis.absent_anchor
@@ -162,3 +167,53 @@ import CollatzAnalysis
 #print axioms CollatzAnalysis.rare_trials
 #check CollatzAnalysis.many_starts
 #print axioms CollatzAnalysis.many_starts
+#check CollatzAnalysis.spaced_card
+#print axioms CollatzAnalysis.spaced_card
+#check CollatzAnalysis.spaced_spec
+#print axioms CollatzAnalysis.spaced_spec
+#check CollatzAnalysis.binomial_lower
+#print axioms CollatzAnalysis.binomial_lower
+#check CollatzAnalysis.choices
+#print axioms CollatzAnalysis.choices
+#check CollatzAnalysis.suffix_count
+#print axioms CollatzAnalysis.suffix_count
+#check CollatzAnalysis.rate13
+#print axioms CollatzAnalysis.rate13
+#check CollatzAnalysis.rate9
+#print axioms CollatzAnalysis.rate9
+#check CollatzAnalysis.supply
+#print axioms CollatzAnalysis.supply
+#check CollatzAnalysis.periods
+#print axioms CollatzAnalysis.periods
+#check CollatzAnalysis.same_time
+#print axioms CollatzAnalysis.same_time
+#check CollatzAnalysis.four_rises
+#print axioms CollatzAnalysis.four_rises
+#check CollatzAnalysis.two_rises
+#print axioms CollatzAnalysis.two_rises
+#check CollatzAnalysis.arbitrary_falls
+#print axioms CollatzAnalysis.arbitrary_falls
+#check CollatzAnalysis.density_cutoff
+#print axioms CollatzAnalysis.density_cutoff
+#check CollatzAnalysis.Periods.typical
+#print axioms CollatzAnalysis.Periods.typical
+#check CollatzAnalysis.Periods.power
+#print axioms CollatzAnalysis.Periods.power
+#check CollatzAnalysis.kappa84
+#print axioms CollatzAnalysis.kappa84
+#check CollatzAnalysis.counted_lower
+#print axioms CollatzAnalysis.counted_lower
+#check CollatzAnalysis.exact_gain
+#print axioms CollatzAnalysis.exact_gain
+#check CollatzAnalysis.high_excursions
+#print axioms CollatzAnalysis.high_excursions
+#check CollatzAnalysis.abundance
+#print axioms CollatzAnalysis.abundance
+#check CollatzAnalysis.previous_time
+#print axioms CollatzAnalysis.previous_time
+#check CollatzAnalysis.abundant_four
+#print axioms CollatzAnalysis.abundant_four
+#check CollatzAnalysis.abundant_records
+#print axioms CollatzAnalysis.abundant_records
+#check CollatzAnalysis.abundant_any
+#print axioms CollatzAnalysis.abundant_any

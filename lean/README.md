@@ -71,6 +71,11 @@ constraint](../research_directions/word-growth-2026-12-13/WORD_COST.md).
 parity words into prescribed bit lengths. See the [twelve checks](shared_prefix_verification.txt)
 and the [finite counting theorem](../lean-mathlib/CollatzAnalysis/Trials.lean).
 
+[Spacing](Collatz/Spacing.lean) proves that two rises after each
+fall make every peak a record, even relative to starts inside the
+blocks. See the [eleven checks](spacing_verification.txt) and the
+[stronger density theorem](../research_directions/word-growth-2026-12-13/DENSITY.md).
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

@@ -32,6 +32,29 @@ choices about the trajectory. Some of the resulting trajectories
 begin with much smaller numbers than the length of their parity
 description might suggest.
 
+## A new gain for almost every length
+
+Here is a target to keep in mind while reading the examples.
+Write $n=\lfloor(\log_2 k)/20\rfloor$. At almost every bit length
+$k$ there are many starts with exactly $n$ falls by step $k+5n$ and
+$
+ T^{k+5n}(x)>x^\kappa(\log_2 x)^{1/15},
+ \qquad 2M(k,k+5n)>3^k k^{1/15}.
+$
+
+Each time we fall, we climb at least twice before falling again or
+finishing. Two rises more than recover a halving since $9/8>1$.
+So every peak and the endpoint beat every earlier value. If we
+give up this spacing rule, we can increase $1/15$ to $1/13$ at
+time $k+18\lfloor(\log_2 k)/54\rfloor$.
+
+[The proof](../research_directions/word-growth-2026-12-13/DENSITY.md)
+and the [Mathlib checks](../lean-mathlib/CollatzAnalysis/Excursions.lean)
+are unconditional. The word “almost” refers to the lengths $k$.
+Within one successful length the guaranteed starts can form a tiny
+fraction of the $2^{k-1}$ possibilities. Also, a power of $\log x$
+still falls short of any fixed positive power of $x$.
+
 ## Looking for the next winner
 
 At step $k+1$ the best possible value is exactly $(3^k-1)/2$.

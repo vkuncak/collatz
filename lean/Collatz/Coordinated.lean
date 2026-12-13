@@ -199,8 +199,10 @@ unbounded number of successive climbs and a gain of $(9/8)^n$ over
 $x^{\log_2 3}$. The proportion concerns bit lengths, so there is
 no prediction that a random start of that length will do this.
 
-The counting theorem is a paper proof. Its exception bound may
-include every $m\le100n$. For a fixed improvement in the exponent
+This particular Fourier argument is a paper proof. Chapter 11
+gives a stronger count using a different family, checked through
+the density and real powers in the companion Mathlib project.
+Both exception bounds may still include every $m\le100n$. For a fixed improvement in the exponent
 we still need to find successes in that short initial interval or
 another construction with comparable growth.
 -/

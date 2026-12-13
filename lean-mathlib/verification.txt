@@ -48,6 +48,29 @@ fun j =>
     0 < C ∧
       ∀ (y : ℕ),
         Collatz.InS y → ↑(CollatzAnalysis.greedy j y) ≤ C * ↑(CollatzAnalysis.best j y) * ↑y ^ CollatzAnalysis.beta
+def CollatzAnalysis.level : ℕ → ℕ → ℕ :=
+fun c k => k.log2 / c
+def CollatzAnalysis.saving : ℕ → ℕ → ℕ :=
+fun g n => g * n + n / 16
+def CollatzAnalysis.Typical : (ℕ → Prop) → Prop :=
+fun p => ∀ (R : ℕ), ∃ X₀, ∀ (X : ℕ), X₀ ≤ X → R * (CollatzAnalysis.failures p 0 X).card ≤ X
+def CollatzAnalysis.PowerSaving : ℕ → ℕ → (ℕ → Prop) → Prop :=
+fun c g p =>
+  ∃ A X₀, ∀ (X : ℕ), X₀ ≤ X → (CollatzAnalysis.failures p 0 X).card ^ (16 * c) ≤ A * X ^ (16 * c - (16 * g + 1))
+def CollatzAnalysis.Excursions : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun q c b s g d k =>
+  have n := CollatzAnalysis.level c k;
+  have t := k + s * n;
+  3 ^ k * ↑k ^ (1 / ↑d) < 2 * ↑(Collatz.WordGrowth.M k t) ∧
+    ∃ X,
+      2 ^ (CollatzAnalysis.saving g n - 9) ≤ X.card ∧
+        ∀ x ∈ X,
+          Collatz.WordGrowth.bits k x ∧
+            Collatz.WordGrowth.falls t x = b * n ∧
+              Collatz.Spacing.Paid q t x ∧
+                (2 ≤ q → Collatz.Spacing.Records t x) ∧
+                  ↑x ^ CollatzAnalysis.kappa * (3 ^ s / (3 ^ b * 2 ^ s)) ^ n < ↑(Collatz.walk t x) ∧
+                    ↑x ^ CollatzAnalysis.kappa * CollatzAnalysis.lg x ^ (1 / ↑d) < ↑(Collatz.walk t x)
 CollatzAnalysis.absent_anchor {I : Finset ℕ} {E : CollatzAnalysis.Form} {X : ℕ} {f : ℕ → CollatzAnalysis.Column}
   (large : 0 < X) (small : ∀ i ∈ I, (CollatzAnalysis.mass I E + 1) * (f i).val ≤ X)
   (vanish : CollatzAnalysis.evalForm I E X f = 0) : E.1 = 0
@@ -527,3 +550,83 @@ CollatzAnalysis.many_starts {L P e : ℕ} {W : Finset (List Bool)} (low : 1 ≤ 
                       Collatz.WordGrowth.falls (m + (L + P)) x = e + 1 ∧
                         ∃ w ∈ W, Collatz.Coordinated.matchesWord (Collatz.walk m x) (Collatz.SharedPrefix.lead P ++ w)
 'CollatzAnalysis.many_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.spaced_card (q u e : ℕ) : (CollatzAnalysis.spaced q u e).card = u.choose e
+'CollatzAnalysis.spaced_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.spaced_spec {q u e : ℕ} {w : List Bool} (mem : w ∈ CollatzAnalysis.spaced q u e) :
+  Collatz.Spacing.Blocks q w ∧ w.length = u + q * e ∧ Collatz.Coordinated.rises w + e = u + q * e
+'CollatzAnalysis.spaced_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.binomial_lower {a : ℕ} (pos : 0 < a) (n : ℕ) :
+  (a + 1) ^ ((a + 1) * n) ≤ ((a + 1) * n + 1) * (a ^ (a * n) * ((a + 1) * n).choose n)
+'CollatzAnalysis.binomial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.choices {a b s n : ℕ} (pos : 0 < a) (modest : (a + 1) * b ≤ 64) (test : CollatzAnalysis.Rate a b s)
+  (lo : 960 ≤ n) : 2 ^ (s * n + n / 16) ≤ ((a + 1) * (b * n)).choose (b * n)
+'CollatzAnalysis.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.suffix_count {a b s n u : ℕ} (pos : 0 < a) (one : 0 < b) (modest : (a + 1) * b ≤ 64)
+  (test : CollatzAnalysis.Rate a b s) (lo : 960 ≤ n) (le : (a + 1) * (b * n) ≤ u) :
+  2 ^ (s * n + n / 16) ≤ 64 * u.choose (b * n - 1)
+'CollatzAnalysis.suffix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.rate13 : CollatzAnalysis.Rate 12 1 5
+'CollatzAnalysis.rate13' depends on axioms: [propext]
+CollatzAnalysis.rate9 : CollatzAnalysis.Rate 8 4 18
+'CollatzAnalysis.rate9' depends on axioms: [propext]
+CollatzAnalysis.supply {u q s r L e d C : ℕ} (one : 0 < e) (low : 1 ≤ L) (size : u + q * (e - 1) = L) (span : L + s = r)
+  (room : q ≤ s + 1) (surplus : 2 ^ (s + d) ≤ 64 * u.choose (e - 1)) (nine : 9 ≤ d) (lo : L + 2 ≤ C) :
+  2 ^ d * (CollatzAnalysis.failures (CollatzAnalysis.Rich q s e d) C (C + 2 ^ r)).card ≤ 2 ^ 11 * 2 ^ r
+'CollatzAnalysis.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.periods {q c a b s g : ℕ} (pos : 0 < a) (one : 0 < b) (extra : 0 < s) (modest : (a + 1) * b ≤ 64)
+  (test : CollatzAnalysis.Rate a b (s + g)) (length : (a + 1 + q) * b + s = c) (space : q ≤ 960) :
+  CollatzAnalysis.Periods q c b s g
+'CollatzAnalysis.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.same_time : CollatzAnalysis.Periods 4 20 1 3 2
+'CollatzAnalysis.same_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.four_rises : CollatzAnalysis.Periods 4 21 1 4 1
+'CollatzAnalysis.four_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.two_rises : CollatzAnalysis.Periods 2 20 1 5 0
+'CollatzAnalysis.two_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.arbitrary_falls : CollatzAnalysis.Periods 0 54 4 18 0
+'CollatzAnalysis.arbitrary_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.density_cutoff {c g X : ℕ} {p : ℕ → Prop} (law : CollatzAnalysis.OnPeriods c g p) (room : g + 2 ≤ c)
+  (lo : 2 ^ (c * 960) ≤ X) :
+  2 ^ CollatzAnalysis.saving g (CollatzAnalysis.level c X) * (CollatzAnalysis.failures p 0 X).card ≤
+    2 ^ (CollatzAnalysis.reserve g + c) * X
+'CollatzAnalysis.density_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.Periods.typical {q c b s g : ℕ} (law : CollatzAnalysis.Periods q c b s g) (room : g + 2 ≤ c) :
+  CollatzAnalysis.Typical (CollatzAnalysis.AtScale q c b s g)
+'CollatzAnalysis.Periods.typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.Periods.power {q c b s g : ℕ} (law : CollatzAnalysis.Periods q c b s g) (room : g + 2 ≤ c) :
+  CollatzAnalysis.PowerSaving c g (CollatzAnalysis.AtScale q c b s g)
+'CollatzAnalysis.Periods.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.kappa84 : 84 / 53 < CollatzAnalysis.kappa
+'CollatzAnalysis.kappa84' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.counted_lower {k x n s b : ℕ} (hx : 0 < x) (e : Collatz.WordGrowth.falls (k + s * n) x = b * n) :
+  (CollatzAnalysis.kappa - 1) * ↑k + CollatzAnalysis.lg x + (CollatzAnalysis.kappa * (↑s - ↑b) - ↑s) * ↑n ≤
+    CollatzAnalysis.lg (Collatz.walk (k + s * n) x)
+'CollatzAnalysis.counted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.exact_gain {k x n s b : ℕ} (band : Collatz.WordGrowth.bits k x)
+  (e : Collatz.WordGrowth.falls (k + s * n) x = b * n) :
+  ↑x ^ CollatzAnalysis.kappa * (3 ^ s / (3 ^ b * 2 ^ s)) ^ n < ↑(Collatz.walk (k + s * n) x)
+'CollatzAnalysis.exact_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.high_excursions {q c b s g d k : ℕ} (pos : 0 < c) (ok : CollatzAnalysis.Sufficient c b s d)
+  (h : CollatzAnalysis.AtScale q c b s g k) : CollatzAnalysis.Excursions q c b s g d k
+'CollatzAnalysis.high_excursions' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.abundance {q c b s g d : ℕ} (law : CollatzAnalysis.Periods q c b s g) (room : g + 2 ≤ c)
+  (ok : CollatzAnalysis.Sufficient c b s d) :
+  CollatzAnalysis.Typical (CollatzAnalysis.Excursions q c b s g d) ∧
+    CollatzAnalysis.PowerSaving c g (CollatzAnalysis.Excursions q c b s g d)
+'CollatzAnalysis.abundance' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.previous_time :
+  CollatzAnalysis.Typical (CollatzAnalysis.Excursions 4 20 1 3 2 120) ∧
+    CollatzAnalysis.PowerSaving 20 2 (CollatzAnalysis.Excursions 4 20 1 3 2 120)
+'CollatzAnalysis.previous_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.abundant_four :
+  CollatzAnalysis.Typical (CollatzAnalysis.Excursions 4 21 1 4 1 28) ∧
+    CollatzAnalysis.PowerSaving 21 1 (CollatzAnalysis.Excursions 4 21 1 4 1 28)
+'CollatzAnalysis.abundant_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.abundant_records :
+  CollatzAnalysis.Typical (CollatzAnalysis.Excursions 2 20 1 5 0 15) ∧
+    CollatzAnalysis.PowerSaving 20 0 (CollatzAnalysis.Excursions 2 20 1 5 0 15)
+'CollatzAnalysis.abundant_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.abundant_any :
+  CollatzAnalysis.Typical (CollatzAnalysis.Excursions 0 54 4 18 0 13) ∧
+    CollatzAnalysis.PowerSaving 54 0 (CollatzAnalysis.Excursions 0 54 4 18 0 13)
+'CollatzAnalysis.abundant_any' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -234,7 +234,8 @@ The lower size bound makes the starts unbounded as $n$ increases.
 For a fixed $n$, choosing the threshold $C$ arbitrarily large also
 gives arbitrarily large starts. This proof chooses the bit length
 along with the start. Covering almost every prescribed bit length
-is a separate, stronger counting question.
+is a separate counting question. The shared prefix construction
+in Chapter 11 answers it with many choices per successful length.
 -/
 
 end Collatz.Coordinated

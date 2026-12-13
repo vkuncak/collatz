@@ -155,6 +155,20 @@ Making $n$ a fixed positive fraction of $k$ for arbitrarily large
 $k$ would beat the exponent $\log_2 3$. The fixed-time test and
 construction are our contributions here. We make no claim of
 priority for the definition of $M$ or the elementary run formula.
+
+**A preview of the counting result.** How much can the best
+column beat $3^k$ by, at a typical length? Write
+$n=\lfloor(\log_2 k)/20\rfloor$. Except on a set of lengths of
+natural density zero, our construction gives
+$
+          2M(k,k+5n)>3^k k^{1/15}.
+$
+The witnessing walks have $n$ falls. All their peaks are records.
+Removing the spacing requirement gives exponent $1/13$ at a
+different time. Chapter 11 explains the count. The proofs in
+the companion Mathlib project are available in Results by question.
+This concerns which **lengths** have a high winner. Even one
+extra power of $k$ would still be only a logarithmic factor in $x$.
 -/
 
 end Collatz.WordGrowth

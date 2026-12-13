@@ -72,7 +72,38 @@ exclude one another by congruence and sufficiently separated positions
 use fresh digits. The restriction is essential to the proof.
 The growing extra time is still sublinear in $k$.
 
-## A lower bound at almost every starting size
+## Large winners with prescribed time and multiplicity
+
+**Theorem.** Let $n=\lfloor(\log_2 k)/c\rfloor$ and
+$t=k+sn$. In the table $D=gn+\lfloor n/16\rfloor$. With
+$O(X^{1-\delta})$ exceptions among lengths $k<X$, we have
+$2M(k,t)>3^k k^{1/d}$ and at least $2^{D-9}$ distinct
+$k$-bit starts satisfying
+$
+ T^t(x)>x^\kappa\max\{(3^{s-b}/2^s)^n,(\log_2 x)^{1/d}\}.
+$
+Each has exactly $bn$ falls, each followed by at least $q$
+rises, including at the end. For $q\ge2$ all peaks and the
+endpoint are strict records.
+
+| $c$ | $s$ | $b$ | $q$ | $g$ | $1/d$ | $\delta$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 20 | 3 | 1 | 4 | 2 | $1/120$ | $33/320$ |
+| 21 | 4 | 1 | 4 | 1 | $1/28$ | $17/336$ |
+| 20 | 5 | 1 | 2 | 0 | $1/15$ | $1/320$ |
+| 54 | 18 | 4 | 0 | 0 | $1/13$ | $1/864$ |
+
+[The proof](../research_directions/word-growth-2026-12-13/DENSITY.md)
+joins the shared prefix count below with a binomial lower bound.
+[Spacing](../lean/Collatz/Spacing.lean) proves the composable record
+test. [Density](../lean-mathlib/CollatzAnalysis/Density.lean) handles
+arbitrary cutoffs. [Excursions](../lean-mathlib/CollatzAnalysis/Excursions.lean)
+proves the individual and maximum estimates. The argument is
+unconditional. Its first row improves both the multiplicity and
+the exception exponent of the earlier argument at the same time.
+The earlier construction additionally locates falls in specified blocks.
+
+## Earlier count with one fall per twenty-step block
 
 **Theorem.** For all but $O(X^{49/50})$ integers $1\le k\le X$,
 put $n=\lfloor(\log_2 k)/20\rfloor$. At least $2^{n-7}$ distinct
@@ -171,7 +202,8 @@ one divisibility test on the shifted input suffices and is necessary.
 `correction_append` proves the composition law. `divisibility_replay`
 uses this test to verify the same example without forward iteration.
 [Axiom checks](../lean/coordinated_verification.txt) use only
-standard axioms. Both averaging proofs above are written arguments.
+standard axioms. The two earlier Fourier arguments are written proofs.
+The new count of large winners above is checked through the power bounds.
 
 [Search and literature](../research_directions/coordinated-climbs-2026-12-13/README.md) give the exact
 counts, the relation to the classical parity correspondence and the

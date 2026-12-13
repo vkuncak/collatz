@@ -10,7 +10,7 @@
 <main><h1>Lemma index</h1><p>Browse theorems by chapter. Documentation appears alongside the Lean statements when available. Select a Lean name to open the checked declaration.</p>
 <div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
 <label>Chapter <select id="lemma-chapter"><option value="">All chapters</option><option value="Chapter01.html">1. Two ways to count steps</option><option value="Chapter02.html">2. A return map modulo 27</option><option value="Chapter03.html">3. How high can we climb?</option><option value="Chapter04.html">4. Search with a certificate</option><option value="Chapter05.html">5. Sparser sets of visits</option><option value="Chapter06.html">6. Smaller sources for a return</option><option value="Chapter07.html">7. Changing the sampling rule</option><option value="Chapter08.html">8. Records and competing histories</option><option value="Chapter09.html">9. Optimal prefixes</option><option value="Chapter10.html">10. Ranking selected excursions</option><option value="Chapter11.html">11. Counting marks on a cycle</option></select></label></div>
-<p id="lemma-count" role="status">1228 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
+<p id="lemma-count" role="status">1239 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
 <article id="decl-Collatz.Lesson.mem_trajectory" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.mem_trajectory">Collatz.Lesson.mem_trajectory</a></h3><div class="english-statement"><p>List membership is equivalent to hitting the value by the given time.</p></div><pre><code>theorem mem_trajectory (x t y : Nat) :
     y ∈ trajectory x t ↔ ∃ i ≤ t, walk i x = y</code></pre></article>
 <article id="decl-Collatz.Lesson.remove_twos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.remove_twos">Collatz.Lesson.remove_twos</a></h3><div class="english-statement"><p>A power of two prepends the corresponding number of halving steps.</p></div><pre><code>theorem remove_twos (r x : Nat) : walk r (2^r * x) = x</code></pre></article>
@@ -2275,7 +2275,7 @@ relation on its values can witness a strict drop at every step.</p></div><pre><c
     (List.range 19).map (fun i =&gt; walk i 2101375 % 2) =
       [1,1,1,1,1,1,1,0,1,0,0,0,0,1,1,1,0,0,1] ∧
     walk 18 2101375 = 1420031 ∧
-    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(220)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
+    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(231)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
 <article id="decl-Collatz.Arrivals.landing_or_repeat" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.landing_or_repeat">Collatz.Arrivals.landing_or_repeat</a></h3><div class="english-statement"><p>A sufficiently low landing either spends a source or creates a
 bounded repetition. No hypothesis about other visits to the section.</p></div><pre><code>theorem landing_or_repeat (gap : a+4 &lt; j) (hit : InS (walk j n))
     (eq : missing n L j B = missing n L a B) :
@@ -2819,6 +2819,30 @@ need not be decidable and need not specify a unique choice of slot.</p></div><pr
     total f t ≤ total g t</code></pre></article>
 <article id="decl-Collatz.SlotCount.total_swap" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.SlotCount.total_swap">Collatz.SlotCount.total_swap</a></h3><pre><code>theorem total_swap (f : Nat → Nat → Nat) (t u : Nat) :
     total (fun i =&gt; total (f i) u) t = total (fun j =&gt; total (fun i =&gt; f i j) t) u</code></pre></article>
+<article id="decl-Collatz.Spacing.add_lead" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spacing.add_lead">Collatz.Spacing.add_lead</a></h3><pre><code>theorem add_lead {q P : Nat} {w : List Bool} (b : Blocks q w) (h : q+1 ≤ P) :
+    Blocks q (SharedPrefix.lead P ++ w)</code></pre></article>
+<article id="decl-Collatz.Spacing.add_rises" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spacing.add_rises">Collatz.Spacing.add_rises</a></h3><pre><code>theorem add_rises {q : Nat} {w : List Bool} (b : Blocks q w) (r : Nat) :
+    Blocks q (List.replicate r true ++ w)</code></pre></article>
+<article id="decl-Collatz.Spacing.block" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spacing.block">Collatz.Spacing.block</a></h3><pre><code>theorem block {q x : Nat} (h : falls q (T x)=0) : Paid q (q+1) x</code></pre></article>
+<article id="decl-Collatz.Spacing.full" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spacing.full">Collatz.Spacing.full</a></h3><div class="english-statement"><p>When the family theorem gives the total count, its prescribed
+tail has already used up all the falls. The whole word therefore
+obeys the same rule, including the initial rises.</p></div><pre><code>theorem full {m P L q e x : Nat} {w : List Bool} (space : q+1 ≤ P)
+    (b : Blocks q w) (len : w.length=L) (count : rises w+e=L)
+    (h : matchesWord (walk m x) (SharedPrefix.lead P ++ w))
+    (total : falls (m+(L+P)) x=e+1) : Paid q (m+(L+P)) x</code></pre></article>
+<article id="decl-Collatz.Spacing.join" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spacing.join">Collatz.Spacing.join</a></h3><pre><code>theorem join {q s t x : Nat} (a : Paid q s x) (b : Paid q t (walk s x)) :
+    Paid q (s+t) x</code></pre></article>
+<article id="decl-Collatz.Spacing.monotone" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spacing.monotone">Collatz.Spacing.monotone</a></h3><pre><code>theorem monotone {s t : Nat} (h : s ≤ t) (x : Nat) : falls s x ≤ falls t x</code></pre></article>
+<article id="decl-Collatz.Spacing.no_cost" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spacing.no_cost">Collatz.Spacing.no_cost</a></h3><pre><code>theorem no_cost {t x : Nat} (q : Nat) (h : falls t x=0) : Paid q t x</code></pre></article>
+<article id="decl-Collatz.Spacing.ones" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spacing.ones">Collatz.Spacing.ones</a></h3><pre><code>theorem ones {x r : Nat} {w : List Bool}
+    (h : matchesWord x (List.replicate r true ++ w)) :
+    falls r x=0 ∧ matchesWord (walk r x) w</code></pre></article>
+<article id="decl-Collatz.Spacing.paid" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spacing.paid">Collatz.Spacing.paid</a></h3><pre><code>theorem paid {q x : Nat} {w : List Bool} (b : Blocks q w)
+    (h : matchesWord x w) : Paid q w.length x</code></pre></article>
+<article id="decl-Collatz.Spacing.positive" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spacing.positive">Collatz.Spacing.positive</a></h3><pre><code>theorem positive {t x : Nat} (hx : 0 &lt; x) (ht : 0 &lt; t)
+    (h : 3*falls t x ≤ t) : x &lt; walk t x</code></pre></article>
+<article id="decl-Collatz.Spacing.records" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Spacing.records">Collatz.Spacing.records</a></h3><pre><code>theorem records {q t x : Nat} (hx : 0 &lt; x) (min : 2 ≤ q)
+    (h : Paid q t x) : Records t x</code></pre></article>
 <article id="decl-Collatz.VisitPieces.arrivals_add" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.VisitPieces.arrivals_add">Collatz.VisitPieces.arrivals_add</a></h3><pre><code>theorem arrivals_add (s t x : Nat) :
     arrivals (s+t) x = arrivals s x + arrivals t (walk s x)</code></pre></article>
 <article id="decl-Collatz.VisitPieces.before_last" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.VisitPieces.before_last">Collatz.VisitPieces.before_last</a></h3><pre><code>theorem before_last {x t : Nat} (h : ∀ i, 0 &lt; i → i &lt; t → ¬ InS (walk i x)) :

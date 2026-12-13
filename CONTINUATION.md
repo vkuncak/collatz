@@ -25,12 +25,25 @@ at `633f5c034a8d1cedccffbe78273e32e2255f9754` gives the next two
 deficits. The [section comparison](research_directions/spaced-inverses-2026-12-13/SECTION.md)
 finds all rivals within four extra steps or a factor 16/9 in size.
 Remote head `523944c0b1fd7839bf174026135c7866dc8768f5` contains that
-proof. The reader pass now introduces the question behind each chapter
-and links the key definitions in the opening prose. The next task is
-an explicit comparison with the 544 report statements and the notes.
-For equal arrival counts too, determine the sharp delay after the
-book audit. Preserve the distinction between shortcut time, rise count,
-balance and visits throughout.
+proof. At `a20125346f9c151f75d853d9158f25d4a9da3938` the lead verified
+the [book sources](lean/book/README.md) used for the print edition.
+All 157 lessons have links to the Lean development in their prose.
+The [register](lean/book/statements.html) covers the 544 report entries,
+135 numbered guide statements and 54 selections from the notes. Use
+the [source index](lean/book/sources.html) for additional working notes
+and earlier statements. The [PDF](lean/book/Collatz-in-Lean.pdf) is a
+conventional fallback. HTML and Lean remain authoritative.
+
+The core and Mathlib builds, axiom checks for the two new comparison
+examples and the Mathlib project, reference table, HTML and PDF checks
+passed. Both examples are in `Optimum.comparison_examples`. The higher
+starting point that wins on time in the second example relies on
+allowing visits to 1. The reader changes complete #64 for review.
+
+At the user's request continue research on a new PR. Determine the
+sharp delay when a rival must also match the number of section arrivals.
+Keep shortcut time, rise count, balance and visits distinct. Test the
+effect on the fixed-power question before increasing the search depth.
 
 ## 13 December 2026 · Word growth and the fixed-time maximum
 

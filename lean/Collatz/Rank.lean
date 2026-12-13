@@ -143,6 +143,24 @@ theorem rank_le {x : Nat} (hx : 0 < x) : rank x ≤ weight (x%27) * x := by
     omega
   exact Nat.le_refl _
 
+/-!
+## A single bound for all starts
+
+The table of weights (`Collatz.weight`) has largest entry 128.
+Even the special rule at residue 26 fits under its entry by
+(`Collatz.rank_le`). Consequently $128x$ steps always suffice
+to find 1 or a mark from a positive $x$, once we prove the
+rank decreases at every other input. This is the numerical
+bound in report 64.1. It pays for one search only.
+-/
+
+/-- The uniform linear bound in the first-visit theorem. -/
+theorem rank_linear {x : Nat} (hx : 0 < x) : rank x ≤ 128*x := by
+  have cap (r : Nat) : weight r ≤ 128 := by
+    unfold weight
+    split <;> decide
+  exact Nat.le_trans (rank_le hx) (Nat.mul_le_mul_right x (cap (x%27)))
+
 /-- Parity and the residue of the image are both determined modulo 54. -/
 theorem step_mod (x : Nat) : T x % 27 = T (x%54) % 27 := by
   unfold T

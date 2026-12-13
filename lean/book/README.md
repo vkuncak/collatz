@@ -9,7 +9,9 @@ viewer displays the HTML source. Keep the HTML files together for
 navigation between chapters. Reading requires neither Lean nor a network
 connection. To share a copy, run `python3 -I -S scripts/render_chapters.py --zip`
 from `lean/`. The optional archive at `.lake/Collatz-in-Lean.zip` contains
-only the HTML files and stays out of version control.
+the HTML files and the self-contained [complex explorer](../../complex-explorer/index.html).
+Extract the whole archive and open `lean/book/index.html` to keep all
+relative links working. The archive stays out of version control.
 
 ## How to read it
 

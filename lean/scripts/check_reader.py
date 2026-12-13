@@ -88,6 +88,10 @@ def main():
     pages = {p.name: Page(p) for p in (ROOT / "book").glob("*.html")}
     for page in pages.values():
         for dest, anchor in page.links:
+            if dest == "../../complex-explorer/index.html" and not anchor:
+                if not (ROOT / "book" / dest).is_file():
+                    raise ValueError("The complex explorer is missing")
+                continue
             if dest not in pages or (anchor and anchor not in pages[dest].ids):
                 raise ValueError(f"{page.name}: broken link {dest}#{anchor}")
     results = json.loads((ROOT / "book/results.json").read_text(encoding="utf-8"))

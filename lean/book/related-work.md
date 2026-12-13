@@ -217,3 +217,11 @@ whole convergence problem.
 holomorphic extensions. These maps agree with the shortcut at integer
 inputs. They can have very different behaviour away from the integers.
 The guide’s H1 and H2 compare the derivatives and the basin formulations.
+
+Try the [complex explorer](../../complex-explorer/index.html).
+Select **Basin boundary**, then switch between $F$ and $G$ without
+changing the view. Both send $1$ to $2$ and $2$ to $1$. Near that
+cycle $F$ has multiplier $3/4$ while $G$ has multiplier zero. The
+multiplier is the derivative of the two-step map at the cycle. The
+difference affects how nearby points approach it. The colours show
+a finite numerical test. A pixel alone cannot establish convergence.

@@ -212,6 +212,9 @@ class Edition:
             ids.add(key)
         for node in root.xpath(".//a[@href]"):
             link = urlsplit(node.get("href"))
+            if link.path == "../../complex-explorer/index.html":
+                node.set("href", self.repo + "complex-explorer/index.html")
+                continue
             if link.scheme:
                 continue
             key = unquote(link.fragment) or self.destinations.get(link.path)

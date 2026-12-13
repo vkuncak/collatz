@@ -191,8 +191,11 @@ def package(dest: Path) -> None:
     """Create a portable, local copy only when explicitly requested."""
     ARCHIVE.parent.mkdir(exist_ok=True)
     with ZipFile(ARCHIVE, "w") as z:
-        for path in sorted(dest.glob("*.html")):
-            info = ZipInfo(path.name)
+        app = ROOT.parent / "complex-explorer/index.html"
+        files = [("lean/book/" + path.name, path) for path in sorted(dest.glob("*.html"))]
+        files.append(("complex-explorer/index.html", app))
+        for relative, path in files:
+            info = ZipInfo(relative)
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             z.writestr(info, path.read_bytes(), compress_type=ZIP_DEFLATED)

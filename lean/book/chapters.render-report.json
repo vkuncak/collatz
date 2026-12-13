@@ -34,11 +34,11 @@
       "08-liu",
       "09-ramzy"
     ],
-    "expressions": 60
+    "expressions": 69
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
   "modules": 157,
-  "public_declarations": 1787,
+  "public_declarations": 1788,
   "chapters": [
     {
       "module_count": 3,
@@ -57,15 +57,15 @@
     },
     {
       "module_count": 10,
-      "public_declaration_count": 123,
+      "public_declaration_count": 124,
       "source_coverage_exact": true,
-      "narrative_word_count": 1406,
+      "narrative_word_count": 1465,
       "proof_disclosure_count": 3,
       "solution_disclosure_count": 1,
       "manifest_sha256": "debbabdd43b3e9ef6c84fc461b42ad19c504a269f751e6ba705c3806c71ba34a",
-      "html_sha256": "9659786f569106aadeac3f7ee4ae1972e9250a3d71dd8d4b216ee15cbe92f0e5",
+      "html_sha256": "bc4621331bd4b6cdac4331c1610a127b2e8ebb95400123fc8138c02ca3ef2401",
       "page": "Chapter02.html",
-      "expressions": 83,
+      "expressions": 85,
       "exercises": [
         "2.1"
       ]
@@ -207,9 +207,9 @@
     }
   ],
   "index_sha256": {
-    "index.html": "f6666437bd83e31eb941f81ef619bf1a4541a8bdfd3485325aadf2c9510c040c",
-    "lemma-index.html": "391d6db83ac39dbe20154b7ecc545cbacc00a9c7c69685179790c053f8faf81f",
+    "index.html": "40ce849da739e02bb1ee013f47cace76133eb9456271f4aeb09553d75435d4d7",
+    "lemma-index.html": "1eaf46d1fa9fbfa6b8923c44b177e2f9b7f1e9a2aeeda7f01293a1a7fc19d500",
     "results.html": "632695ea0af8753093023f55ae77ca411f049f0f0dff824c9ebd4dc7a80483b3",
-    "related-work.html": "67f0b8ada6ececcb8d1f3b1264574d3cfdaea824dca3c2ab77dc4c365c2e1e00"
+    "related-work.html": "5810dbe5664a8acbef30042843eee48f54b271eabe1f131e0300b818bacc0b69"
   }
 }

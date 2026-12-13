@@ -71,7 +71,7 @@ def optional_library(root, files, historical, library):
             users = library.used_by(declaration_id(name), PAGE)
             more = " · " + users if users else ""
             if relative.startswith("lean-mathlib/CollatzAnalysis/Gelfond/"):
-                more += ' · <a href="#gelfond-credit">Marshall · Apache 2.0</a>'
+                more += ' · <a href="#gelfond-credit">Alick and Marshall · Apache 2.0</a>'
             text = (f'<details class="entry" id="{identifier}"><summary>'
                     f'{label} <span>{escape(caption)}</span></summary>'
                     f'<p class="locator"><a href="#{identifier}">Permalink</a> · {link}{receipt}{more}</p>'

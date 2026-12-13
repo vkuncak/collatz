@@ -280,12 +280,12 @@ have been checked in the local Mathlib project. This removes a
 separate logarithm assumption from the 96-landing proof. The full
 numerical result still uses the verified interval and finite checks
 outside Lean [NoLean].</p></section>
-<section class="topic" id="lit-crossing"><h2><a href="#lit-crossing">When does the multiplier predict a drop?</a></h2><p>A word with <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath6457862deeaae423x0end-ec91bcb800" data-tex="h">h</span> rises in <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath6457862deeaae423x1end-501d3b4f8a" data-tex="t">t</span> steps has multiplier <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath6457862deeaae423x2end-acb0ff5bdf" data-tex="3^h/2^t">3^h/2^t</span>.
-The added ones contribute a positive correction whenever <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath6457862deeaae423x3end-e9f8f32dbc" data-tex="h&gt;0">h&gt;0</span>.
+<section class="topic" id="lit-crossing"><h2><a href="#lit-crossing">When does the multiplier predict a drop?</a></h2><p>A word with <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath0cab44e393090dd6x0end-80d286a73f" data-tex="h">h</span> rises in <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath0cab44e393090dd6x1end-1128460457" data-tex="t">t</span> steps has multiplier <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath0cab44e393090dd6x2end-1556ce4ac7" data-tex="3^h/2^t">3^h/2^t</span>.
+The added ones contribute a positive correction whenever <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath0cab44e393090dd6x3end-1859deccf3" data-tex="h&gt;0">h&gt;0</span>.
 <a href="https://arxiv.org/abs/2502.00948v5">Rozier and Terracol</a><sup><a href="#ref-rozierterracol2026" title="Paradoxical behavior in Collatz sequences">120</a></sup> study segments
 whose multiplier is below one but whose endpoint has not dropped.
-Their Theorem 3.2 turns a failure ever to drop below <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath6457862deeaae423x4end-d43da797ca" data-tex="n\ge2">n\ge2</span> into
-infinitely many such segments starting at numbers of the form <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath6457862deeaae423x5end-6d55c103bf" data-tex="2^k n">2^k n</span>.
+Their Theorem 3.2 turns a failure ever to drop below <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath0cab44e393090dd6x4end-4d7df17925" data-tex="n\ge2">n\ge2</span> into
+infinitely many such segments starting at numbers of the form <span class="math-inline" data-math-id="math-lit-crossing-jechprotectedmath0cab44e393090dd6x5end-38e4238f5f" data-tex="2^k n">2^k n</span>.
 So finiteness would suffice for Collatz (Corollary 3.3). A count
 over a bounded range leaves that finiteness question open.
 <a href="https://arxiv.org/abs/2605.13886">Niu’s preprint</a><sup><a href="#ref-niu2026withdrawn" title="Parity vectors and paradoxical sequences in the accelerated Collatz map">111</a></sup> was withdrawn.</p>
@@ -294,8 +294,13 @@ logarithmic inputs in our <a href="https://github.com/vkuncak/collatz/blob/main/
 first multiplier crossing observed at a return and the first return
 below the starting value coincide through the first 32 returns, if
 either occurs. This does not guarantee a drop within that many returns.
-The separate <a href="results.html#r-power-distance">power inequality</a> makes
-its hypothesis from <a href="https://doi.org/10.1007/978-1-4757-4267-1_11">Rhin</a><sup><a href="#ref-rhin1987" title="Approximants de Padé et mesures effectives d’irrationalité">118</a></sup> explicit in Lean.</p></section>
+For the separate <a href="results.html#r-power-distance">power inequality</a>
+the earlier proof uses an explicit estimate of <a href="https://doi.org/10.1007/978-1-4757-4267-1_11">Rhin</a><sup><a href="#ref-rhin1987" title="Approximants de Padé et mesures effectives d’irrationalité">118</a></sup>.
+Two interval comparisons and Marshall’s theorem now give
+<a href="results.html#r-no-repeat">an unconditional proof</a>. We ported the
+logarithm series used by <a href="https://github.com/justinalick/collatz-m-cycles-101-lean/tree/d18959450f9acb5c0fa8c54310bc799a636d7db4">Alick</a><sup><a href="#ref-alick101" title="collatz-m-cycles-101-lean">3</a></sup> and the 215-digit
+enclosure of <a href="https://doi.org/10.5281/zenodo.24425005">Marshall</a><sup><a href="#ref-marshall111" title="collatz-m-cycles: no nontrivial positive Collatz cycle has 111 or fewer local minima (Lean 4)">104</a></sup>. The much stronger
+polynomial bound quoted from Rhin is unnecessary for this conclusion.</p></section>
 <section class="topic" id="lit-ranking"><h2><a href="#lit-ranking">What would a successful rank have to do?</a></h2><p><a href="https://arxiv.org/abs/2105.14697v3">Yolcu, Aaronson and Heule</a><sup><a href="#ref-yolcu2023" title="An automated approach to the Collatz conjecture">150</a></sup> encode the conjecture as
 termination of a rewrite system (Theorem 3.17). Their method of
 <strong>relative termination</strong> suggests a test for <a href="results.html#r-floor">ranks on returns</a>.

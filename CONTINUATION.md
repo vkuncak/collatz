@@ -53,10 +53,23 @@ no longer needed for $J\ge96$. The full proof uses Bařina’s
 verification and computations outside Lean. See the
 [guide](guide/cycle_bound.md) and [report](research_report/cycle_bound.md).
 
-**Open question** Can the same estimate remove the earlier power-gap
-hypothesis? For intermediate exponents compare adjacent rational
-approximations. For the cycle bound, prioritize correctness of the
-binary search and its restart rule over a large computation in Lean.
+[PR #68](https://github.com/vkuncak/collatz/pull/68) opened at
+`62d3395bea58ab34b9b61bfa06127dec72612beb` and passed
+[Pages validation](https://github.com/vkuncak/collatz/actions/runs/49176236216).
+The [seven comparisons](lean-mathlib/CollatzAnalysis/Farey.lean)
+use a [215-digit enclosure](lean-mathlib/CollatzAnalysis/Gelfond/Enclosure.lean)
+adapted from Alick and Marshall. The two largest ranges also
+[remove the power-gap hypothesis](research_directions/word-growth-2026-12-13/PAIR.md)
+from [the loss over consecutive jumps](lean-mathlib/CollatzAnalysis/NoRepeat.lean).
+See the [17 axiom checks](lean-mathlib/no_repeat_verification.txt).
+The previous conditional statements still pass their original checks.
+
+**Open question** For a smaller source of $3^h2^L-1$, when does
+a suffix certify a smaller source by its multiplier alone? Use
+`ShiftBridge.even_bound` if no suffix does. Keep a statement about
+the entire word distinct from one about a possibly shorter suffix.
+For the cycle bound check the binary search and restart rule
+without repeating the large numerical run inside Lean.
 
 ## 13 December 2026 · Unequal balances and prescribed returns
 

@@ -18,7 +18,11 @@ inequalities about cycle minima as hypotheses. Use
 `lake build CollatzAnalysis.LandingLog` and
 `lake env lean CheckLandingLog.lean`. The [replay instructions](CollatzAnalysis/Gelfond/README.md#reproduction)
 include the full list of modules and [the axiom queries](landing_log_verification.txt).
-The default build stays independent of this optional target.
+[NoRepeat.lean](CollatzAnalysis/NoRepeat.lean) also eliminates the
+logarithm hypothesis from the power gap and the product theorem for
+pairs of landings. Run `lake build CollatzAnalysis.NoRepeat` then
+`lake env lean CheckNoRepeat.lean` for [the second set of checks](no_repeat_verification.txt).
+The default build stays independent of both optional targets.
 
 ## What is checked
 

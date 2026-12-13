@@ -20,9 +20,9 @@ $\eta(x)=\max(0,R(x)/U(x))$ on $S$, zero elsewhere. A jump to
    \prod_{i=0}^{n-1}\eta(L^i(x))<(2/3)^{\lfloor n/2\rfloor}.
   $$
 
-This is an application of a published number-theoretic bound. Lean
-proves the implications from the explicit hypothesis `RhinTwo`.
-This argument needs no instance of the Subspace Theorem.
+Both results now have [Lean proofs without an external assumption](../../lean-mathlib/CollatzAnalysis/NoRepeat.lean).
+The earlier proof from the explicit hypothesis `RhinTwo` is
+retained. Neither proof uses the Subspace Theorem.
 
 ## Proof
 
@@ -59,8 +59,38 @@ For $2\le K<128$ check the first power of two above $3^K$.
 by kernel reduction and proves $(2K)^{14}<2^K$ for $K\ge128$
 by induction, using $129^{14}<2\cdot128^{14}$.
 
-For larger $K$, failure would give $K<P\le2K$.
-For these exponents we use
+## Discharging the hypothesis with two of the cycle comparisons
+
+For larger $K$, failure would give $K<P\le2K$. Write
+$\Lambda=P\ln2-K\ln3$. Failure of the separation yields
+$$
+       0<\Lambda=\ln(2^P/3^K)\le(2^P-3^K)/3^K\le 2^{-K}.
+$$
+The following three estimates give a contradiction in every range.
+
+| Exponent $K$ of 3 | Why the period bound applies | Strict lower bound for $\Lambda$ |
+|---|---|---|
+| $128\le K<341$ | $P\le2K<2^{77}$ | $9/(10000\cdot2^{71})>2^{-128}$ |
+| $341\le K<10^{100}$ | $P\le2K<2\cdot10^{100}$ | $2^{-341}$ |
+| $K\ge10^{100}$ | [Marshall’s theorem](../../lean-mathlib/CollatzAnalysis/Gelfond/README.md) | $\exp(-K/2^{80})>2^{-K}$ |
+
+The first two rows use [neighboring fractions](../../lean-mathlib/CollatzAnalysis/Farey.lean)
+from [the landing-period proof](../landing-period-2026-12-13/PERIOD.md#5-eliminating-all-periods).
+The final comparison uses $\ln 2>1/2$. This checks precisely the
+gap we need. It does not establish a polynomial irrationality measure
+or the full inequality attributed to Rhin.
+
+[PowerSeparation.lean](../../lean-mathlib/CollatzAnalysis/PowerSeparation.lean)
+supplies `power_gap`. The consequences in
+[NoRepeat.lean](../../lean-mathlib/CollatzAnalysis/NoRepeat.lean)
+need no verification interval, cycle or logarithm premise.
+From `lean-mathlib/` run `lake build CollatzAnalysis.NoRepeat`
+then `lake env lean CheckNoRepeat.lean`. See the
+[17 axiom queries](../../lean-mathlib/no_repeat_verification.txt).
+
+## The earlier proof using Rhin
+
+For $K\ge128$ the earlier proof uses
 $$
  1\le P^{14}|P\ln 2-K\ln 3|.
 $$

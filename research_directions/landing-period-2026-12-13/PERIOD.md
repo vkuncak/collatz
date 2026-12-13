@@ -288,6 +288,14 @@ $\Lambda\ge p\ln2-q\ln3$. The checker uses the first 400 terms
 of the atanh series for each logarithm. Its tail bound is
 $2z^{801}/(801(1-z^2))$ with $z=(x-1)/(x+1)$ for $\ln x$.
 
+[The Lean proof](../../lean-mathlib/CollatzAnalysis/Farey.lean)
+checks all seven of these comparisons independently. It uses the
+[series of Alick and Marshall](../../lean-mathlib/CollatzAnalysis/Gelfond/README.md#alick-and-marshalls-rational-bounds)
+with a 215-digit enclosure of $\log_2 3$. All seven exact rational
+checks use kernel reduction. In particular the two largest ranges
+also [rule out consecutive perfect jumps](../word-growth-2026-12-13/PAIR.md).
+
+
 * A pair with $p+r>2\cdot10^{100}$ gives $M\Lambda>2^{-270}$.
   By (1) this gives $B_*<350$, whence $P<2^{77}$.
 * A pair with $p+r>2^{77}$ gives $M\Lambda>9/10000$.

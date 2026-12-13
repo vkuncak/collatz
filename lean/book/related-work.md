@@ -247,8 +247,13 @@ logarithmic inputs in our [return calculation](note:05-returns), the
 first multiplier crossing observed at a return and the first return
 below the starting value coincide through the first 32 returns, if
 either occurs. This does not guarantee a drop within that many returns.
-The separate [power inequality](results.html#r-power-distance) makes
-its hypothesis from [Rhin](cite:rhin1987) explicit in Lean.
+For the separate [power inequality](results.html#r-power-distance)
+the earlier proof uses an explicit estimate of [Rhin](cite:rhin1987).
+Two interval comparisons and Marshall’s theorem now give
+[an unconditional proof](results.html#r-no-repeat). We ported the
+logarithm series used by [Alick](cite:alick101) and the 215-digit
+enclosure of [Marshall](cite:marshall111). The much stronger
+polynomial bound quoted from Rhin is unnecessary for this conclusion.
 
 ## What would a successful rank have to do? {#ranking}
 

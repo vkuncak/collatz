@@ -36,6 +36,20 @@ a numerical lower bound on local minima.
   Vandermonde estimate contradicts a nonzero integer coefficient.
   [Params](Params.lean) checks the explicit constants.
 
+## Alick and Marshall’s rational bounds
+
+[Enclosure.lean](Enclosure.lean) is a separate adaptation of the
+series lemmas in [Justin Alick's LogTwoThreeBounds.lean](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/LogTwoThreeBounds.lean)
+and [Lee Marshall's LogTwoThreeBounds215.lean](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/LogTwoThreeBounds215.lean)
+from the same snapshot, under the same license. We kept the generic
+series lemmas and the 215-digit enclosure. The lower precision
+specializations are omitted. The new module uses specific imports,
+the namespace `CollatzAnalysis.Enclosure` and an exponentiation
+threshold of 800 for the rational powers. Our [seven comparisons](../Farey.lean)
+and the [unconditional power gap](../PowerSeparation.lean)
+use this enclosure. Build `CollatzAnalysis.NoRepeat` and run
+`lake env lean CheckNoRepeat.lean` for the [checks](../../no_repeat_verification.txt).
+
 ## Reproduction
 
 From `lean-mathlib/` with the pinned Mathlib cache, run

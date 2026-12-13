@@ -8,7 +8,9 @@ contains the Lean proofs, written arguments and small independent
 checks. The [Part XI edition](https://github.com/vkuncak/collatz/tree/3d35831e7ecfed6d7f828d70311c48fd6f0471f2/research_report)
 is the catalogue source for S47–S50, D20–D21 and R10.
 [Verification](VERIFICATION.md) identifies the scope and previous
-editions. No historical interval proof was recomputed.
+editions. The 21 PDF links to the guide itself point to the
+[reviewed copy](https://github.com/vkuncak/collatz/tree/8d43007a00b1d1dd588d34378fbd8fbffab29ebe/guide).
+No historical interval proof was recomputed.
 
 ## Return maps and interval verification · 12 December 2026
 

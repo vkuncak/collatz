@@ -9,7 +9,10 @@ contains the seven new Lean modules and the written arguments.
 [Report Part XII](https://github.com/vkuncak/collatz/tree/95bd26a441c7ba9f8e5f1ee2912c35be72866119/research_report)
 is the source for S51–S54 and D22–D23. Section 3.14 compares
 the preprints. [Verification](VERIFICATION.md) records the proof
-scope and the checks on the reading editions.
+scope and the checks on the reading editions. The 21 PDF links
+into the guide point to the [reviewed edition](https://github.com/vkuncak/collatz/tree/ecd46225df6ae77f767139ab9e8a89549a2f95ca/guide).
+The second build changes the destinations and preserves the
+rendered pages.
 
 ## Sequences and least predecessors · 13 December 2026
 

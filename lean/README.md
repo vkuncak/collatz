@@ -4,6 +4,20 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Visitors to a landing
+
+[The height estimate](../research_directions/landing-weights-2026-12-13/VISITOR.md) controls all even
+inputs of a first return. [LandingVisitor](Collatz/LandingVisitor.lean)
+proves `short_visitor`, `protected_cost`, `flat_protected`,
+`lap_protected` and `twelve`. The last takes the floor and
+the numerical merger inequality as hypotheses.
+[Ten axiom reports](landing_visitor_verification.txt) use standard axioms.
+
+```sh
+lake build Collatz.LandingVisitor
+lake env lean CheckLandingVisitor.lean
+```
+
 ## Landing weights
 
 [One weight controls both clocks](../research_directions/landing-weights-2026-12-13/README.md).

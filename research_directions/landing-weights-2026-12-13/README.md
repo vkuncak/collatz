@@ -109,6 +109,11 @@ period $P$ has $P+4L<4C$ as well as $V\le C$. A lower bound
 on the total weight is not a lower bound of the same size on
 the number of landings. The weights are unbounded.
 
+[A short visitor](VISITOR.md) uses the balance to find a second
+source of the same endpoint. Its shifted height falls exponentially
+in the total number of even inputs relative to the original height.
+The visitor requires at most one extra step.
+
 ## Can a bounded weight force progress?
 
 [The signed example](NEGATIVE.md) has alternating returns of lengths

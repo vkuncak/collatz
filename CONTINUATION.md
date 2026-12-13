@@ -1,5 +1,15 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Visiting the same endpoint
+
+[The short visitor](research_directions/landing-weights-2026-12-13/VISITOR.md)
+and [the Lean scope](lean/README.md#visitors-to-a-landing)
+bound all even steps on a return inside a constant arrival interval.
+The necessary height depends on the number of halvings, regardless
+of their positions. A separate application uses minimality among all
+failing section members. Seek the least actual first predecessor
+in the section for every target.
+
 ## 13 December 2026 · Landing weights
 
 [PR #60](https://github.com/vkuncak/collatz/pull/60) continues with

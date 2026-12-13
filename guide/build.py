@@ -50,9 +50,9 @@ lang: en
 
 **Collatz remains unproved.** This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**13 December edition.** Start with §§4.31–4.33 for terminating replays and least record sources, §§6.19–6.20 for exact counts and cycle words, and §7.10 for the limits of ordinal rankings. The companion report develops the proofs in Part XI. For the finite interval and its computational cost see §§3.10 and 4.30.[^guide-source-snapshot]
+**13 December edition.** Start at §§4.39–4.40 for ordered marks and finite ordinal degree. See §§3.16 and 6.24 for related work and typical trajectories. Report Part XIV gives the proofs. The earlier finite horizon and mergers are in §§4.36–4.38.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: The guide catalogues the report checkpoint at `3d35831e7ecfed6d7f828d70311c48fd6f0471f2`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `fd7a73bc099b11c8e57a134a18887daa99a6d1e4`.
 
 ## Reading map
 

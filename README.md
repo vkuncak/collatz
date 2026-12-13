@@ -7,14 +7,35 @@ and finite experiments keep their separate scopes.
 
 ## Read or run
 
-* [Current research log](research_directions/shifted-runs-2026-12-12/README.md) · [Record map and sharp contractions](research_directions/shifted-runs-2026-12-12/CLOCKS.md) · [Explicit parity window](research_directions/shifted-runs-2026-12-12/WINDOW.md) · [Large runs across unrestricted switches](research_directions/shifted-runs-2026-12-12/SWITCHES.md). Working notes in [PR #59](https://github.com/vkuncak/collatz/pull/59) after the guide and report editions linked below.
-* [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [185-page PDF](guide/collatz_research_guide.pdf). Chapter 3 links to the [nine related-work notes](research_directions/related-work-notes-2026-12-12/README.md). Start at §3.12 for the density comparison, §§4.18–4.27 for sparse landings and induction, §§6.13–6.18 for modified maps, counting and first-passage times, and §9.2 for the next problem.
+* **[Collatz in Lean](lean/book/README.md)** · [Download the offline textbook](lean/book/Collatz-in-Lean.zip?raw=true). Unzip and open `index.html`. Eleven chapters connect worked examples and exercises to searchable Lean proofs.
+* [Current research log](research_directions/optimal-prefixes-2026-12-13/README.md) · [Literature comparison](research_directions/optimal-prefixes-2026-12-13/RELATED.md) · [Formal scope](lean/README.md#optimal-prefixes) · [PR #60](https://github.com/vkuncak/collatz/pull/60). See also [inverse competition](research_directions/inverse-competition-2026-12-13/README.md) and [shifted runs](research_directions/shifted-runs-2026-12-12/README.md).
+* [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [197-page PDF](guide/collatz_research_guide.pdf). Chapter 3 links to the [nine related-work notes](research_directions/related-work-notes-2026-12-12/README.md). Start at §3.12 for the density comparison, §§4.18–4.27 for sparse landings and induction, §§6.13–6.18 for modified maps, counting and first-passage times, and §9.2 for the next problem.
 * [One class of landing indices](research_directions/odd-landing-2026-12-12/README.md) · [Lean inverse](lean/Collatz/ClassImage.lean) · [Executable maps](lean/Collatz/SingleClass.lean). Convergence on $83\bmod128$ suffices. Restricting to targets of nondecreasing steps gives [111 progressions](research_directions/odd-landing-2026-12-12/TIGHTER.md). The stopping condition remains $20\bmod27$ or 1.
 * [Omitting every positive multiple of four](research_directions/three-halvings-2026-12-12/README.md) · [Lean dynamics](lean/Collatz/Retained.lean). The reduced map preserves convergence and the existence of positive cycles. This reduction changes the induction order. The numerically least failure could still start with three halvings.
-* [Research report](research_report/README.md) · [594-page PDF](research_report/collatz_ordinal_report.pdf). Part XI, §§82–85, studies exact first arrivals, ordinal ranks, least record paths and cycle words. Part X, §§79–81, covers the record clock, the Lean proof through $2^{22}$ and [verification costs](research_directions/certified-prefix-2026-12-12/COST.md). Part IX, §§65–78, develops the index map and the new results. Part VIII, §§51–64, covers the earlier comparison and first-return theorems.
+* [Research report](research_report/README.md) · [609-page PDF](research_report/collatz_ordinal_report.pdf). Part XIV, §§94–96, treats marked returns and ordinal degree. Part XIII, §§90–93, studies optimal prefixes and finite horizons. Part XII, §§86–89, gives the proofs on inverse competition and exact rates. Part XI, §§82–85, studies exact first arrivals, ordinal ranks, least record paths and cycle words. Part X, §§79–81, covers the record clock, the Lean proof through $2^{22}$ and [verification costs](research_directions/certified-prefix-2026-12-12/COST.md). Part IX, §§65–78, develops the index map and the new results. Part VIII, §§51–64, covers the earlier comparison and first-return theorems.
 * [Lean project](lean/README.md) · [Formal cycle theorem](lean/Collatz/Hit.lean) · [First returns](lean/Collatz/Return.lean) · [Loop correspondence](lean/Collatz/Loops.lean). The project uses Lean 4.37.0-rc1 with the bundled standard library.
 * [Landing on natural indices](research_directions/landing-dynamics-2026-12-12/README.md) · [Lean proofs](lean/DYNAMICS.md) · [Cycle lower bound](research_directions/landing-dynamics-2026-12-12/CYCLES.md). See also [the sparse theorem](lean/Collatz/Sparse.lean) and [formal proofs about modified maps](lean/MODIFICATION.md).
 * [Resume here](CONTINUATION.md) · [Branch and review history](research_directions/BRANCHES.md).
+
+## What could force high ordinal degree?
+
+[Guide §§4.39–4.40](guide/collatz_research_guide.pdf#page=64) · [Report Part XIV](research_report/collatz_ordinal_report.pdf#page=486) · [Lean inventory](lean/README.md#finite-tuples-and-sparse-tests)
+
+The [marked return](research_directions/optimal-prefixes-2026-12-13/HYDRA.md) separates the cost of ordinary steps from visits requiring a new comparison. [Fixed finite tuples](research_directions/optimal-prefixes-2026-12-13/TUPLES.md) give a primitive recursive time bound if their coordinates and the allowance for missed decreases are primitive recursive. Under a separate no-cycle hypothesis this test can be restricted to trajectories from arbitrarily widely separated marks. No need for unbounded degree has been established.
+
+## How long can the same source remain optimal?
+
+[Guide §§4.36–4.38](guide/collatz_research_guide.pdf#page=62) · [Report Part XIII](research_report/collatz_ordinal_report.pdf#page=481) · [Lean theorem](lean/Collatz/Horizon.lean)
+
+It would suffice if every positive index $n$ reached 1 from $9n-1$ or lost a comparison within $2^{22}$ times its bit length in shortcut steps. At equal endpoint and balance, a faster rival wins even from a higher source. Lean checks the implication, including repeated laps. Its premise remains open. [Sparse examples](research_directions/optimal-prefixes-2026-12-13/BEYOND.md) survive beyond the input bits. [Signed mergers](research_directions/optimal-prefixes-2026-12-13/EDIT.md) reduce the one-mismatch search to three tests under the stated floor. See §§3.15 and 6.23 of the guide for the comparison to prior work and the new counts.
+
+## Inverse competition and exact rates
+
+Read §§3.14, 4.34–4.35 and 6.21–6.22 of the guide. A smaller source can reach the same record at a different shortcut time. On the $9n-1$ section, indices 52 and 39 have the same third record even though every recorded value from 52 exceeds 52.
+
+* [Every binary factor](research_directions/inverse-competition-2026-12-13/PADDING.md) of length $m$ occurs on a least path of $7m+5$ steps. A restriction on interior patterns alone cannot settle the problem.
+* [The distinct odd-image rate](research_directions/inverse-competition-2026-12-13/ODD_RATE.md) is $0.9613731257\ldots$. Combining Leen and Alhawarat–Schimmelpfennig proves that the latter upper endpoint is exact.
+* [The least-source density](research_directions/inverse-competition-2026-12-13/RATE.md) has exponential rate $0.8958590683\ldots$, falling to $0.8759303612\ldots$ for outputs at least a fixed positive fraction of the input. These written limits do not exclude a fixed exceptional source.
 
 ## Sequences and least predecessors
 

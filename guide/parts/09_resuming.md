@@ -6,7 +6,13 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 ## The next pointwise problem
 
-Start with [the all-depth comparison](../research_directions/shifted-runs-2026-12-12/STRIP.md) and S48–S50. Follow one fixed source in the $9n-1$ record coordinate. To exclude a least failure it suffices to find one later record with a smaller competing start at the same depth. Keep the forward path and the reverse search tied to the same integer. The 17-step deficit bound and exponentially small population still permit an exceptional survivor.
+For the ordinal question in S59–S62, try bounding missed decreases of a concrete tuple along the marked returns. A bound by any primitive recursive function of the initial state would suffice if established on every marked start. Restricting to the separated set in S61 requires a separate no-cycle theorem. Do not impose freshness on that set. Each selected state was reached by a smaller source. See [the quantifiers and comparison](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md).
+
+For inverse competition start with [the horizon proof](../research_directions/optimal-prefixes-2026-12-13/README.md) and S55. The comparison is at equal endpoint and balance. The winning time can come from a higher start. The same test covers a cycle traversed arbitrarily often.
+
+The next question is how to certify a shorter rival when the two words differ in many places. Work backwards from one endpoint, keeping the exact ternary divisibility and the remaining balance. Try bounding the least possible odd count for **all** continuations of a partial reverse path together. Compare any proposed pruning rule against [the one-mismatch classification](../research_directions/optimal-prefixes-2026-12-13/EDIT.md) and the known positive mergers. A late merger on a nonrepeating trajectory may require arbitrarily many edits by S58. Raising a fixed edit cutoff will keep encountering a finite horizon.
+
+Two checks matter before scaling a calculation. S56 realizes any prescribed pattern past the input bits. D24 leaves the exponential rate unchanged even with both minima at every prefix. A useful new restriction must control a specified start. For D25, an upper bound of zero qualifying entries in a test range would remove potential rivals there. Producing a rival needs an existence argument.
 
 Three earlier directions now have sharper tests. S47 and D20 show how much a terminating start can imitate. R10 excludes ranks using fixed digit counts even with valuations. D21 rules out long cycle words close to the mechanical control. The [Lean inventory](../lean/README.md#sequences-and-record-predecessors) and [Part XI](../research_report/README.md) distinguish the formal and written portions. The next useful representation should keep the order of widely separated digits, for example by tracking the actual ternary carries of successive inverse comparisons.
 

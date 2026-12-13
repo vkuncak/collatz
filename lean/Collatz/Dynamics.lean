@@ -2,7 +2,15 @@ import Collatz.Index
 import Collatz.Lift
 import Collatz.Peaks
 
-/-! # The affine branches of the map on indices -/
+/-!
+# The affine branches of the map on indices
+
+A single short jump increases the shifted index $k+1$ by the factor
+$9/8$. For another short jump the new shifted index must again be
+divisible by 8. Coprimality of 8 and 9 makes $8^h\mid k+1$ the exact
+condition for $h$ successive short jumps. The formula gives arbitrarily
+long finite runs, but no fixed natural index supports all lengths.
+-/
 namespace Collatz
 
 /-- Apart from the two exits, advancing the input by a multiple of

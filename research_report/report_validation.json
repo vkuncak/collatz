@@ -1,9 +1,9 @@
 {
   "date": "2026-12-13",
-  "snapshot": "48e9ceb0dc7ea19953f897e289148dd5e19d59de",
-  "prior_edition": "5fa789f84dd7b5a8860a43b18c86b23c20943a84",
-  "pdf_sha256": "efadf5bf4e76c1bb4aa699b963b198c1f90189e30dd5fc45ea876b39130e8149",
-  "pages": 594,
+  "snapshot": "b356cdfdd4a8b8b57424101dc4e7f3b4148c1eeb",
+  "prior_edition": "edcf37d97a57742d87ff505f150f6fa300dbbf1c",
+  "pdf_sha256": "c5de5d4a6af4ee92bc76276420e5b3b816d14f351ea42f6398a4e249dd840f1a",
+  "pages": 609,
   "compiler": "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.20",
   "build": "latexmk via research_report/build.sh with TeX Live",
   "log_counts": {
@@ -15,27 +15,23 @@
     "There were undefined references": 0,
     "Citation `": 0
   },
-  "compiled_tex_inputs": 189,
+  "compiled_tex_inputs": 192,
   "prior_preserved_verbatim": {
-    "statements": 510,
-    "proofs": 486,
-    "source": "5fa789f84dd7b5a8860a43b18c86b23c20943a84:guide/report_results.json"
+    "statements": 537,
+    "proofs": 513,
+    "source": "edcf37d97a57742d87ff505f150f6fa300dbbf1c:guide/report_results.json"
   },
-  "statement_environments": 519,
-  "proof_environments": 495,
+  "statement_environments": 544,
+  "proof_environments": 520,
   "uncompiled_sections": [],
-  "pdf_local_links_checked_at_snapshot": 867,
+  "pdf_local_links_checked_at_snapshot": 902,
   "layout": "Scanned all text blocks for page overflow and unresolved or corrupted text. Rendered representative pages with Poppler.",
   "rendered_pages": [
     1,
-    467,
-    468,
-    469,
-    470,
-    471,
-    472,
-    473,
-    474
+    486,
+    487,
+    488,
+    489
   ],
   "page_map": {
     "VIII Survivor constraints, affine comparisons and direct descent": 368,
@@ -76,13 +72,26 @@
     "First arrival at an exact time": 467,
     "Which digit statistics can support an ordinal rank?": 469,
     "Least predecessors at any record depth": 470,
-    "Distance from a balanced cycle word": 473
+    "Distance from a balanced cycle word": 473,
+    "XII Inverse competition and exact rates": 475,
+    "When a smaller source can win": 475,
+    "Arbitrary factors on least paths": 476,
+    "The exact rate for distinct odd images": 477,
+    "How a typical least source behaves": 479,
+    "XIII Optimal prefixes and finite horizons": 481,
+    "A finite horizon for one source": 481,
+    "Optimality past the input bits": 482,
+    "How two competing paths can meet": 483,
+    "Counting optimal prefixes and first entries": 484,
+    "XIV Sparse returns and ordinal degree": 486,
+    "Ordered excursions and the time between them": 486,
+    "What a fixed ordinal degree can buy": 487,
+    "Selecting widely separated trajectories": 488
   },
   "checks": [
     "python3 research_report/check_sources.py",
     "python3 tools/check_historical.py",
-    "lean/CheckTransitions.lean on the short incremental builds, see lean/transitions_verification.txt",
-    "Five short independent Python checkers in shifted-runs-2026-12-12"
+    "lean/CheckExcursion.lean and lean/CheckThin.lean on short incremental builds, see lean/excursion_verification.txt and lean/thin_verification.txt"
   ],
-  "scope": "Only the indicated Lean theorems are formal. The general first-passage count, all-window, density and asymptotic cycle proofs are written arguments. The optional native check uses its own axiom. No new kernel replay of the interval or external computations."
+  "scope": "Only the indicated Lean theorems are formal. The primitive recursive closure, ordinal interpretation, trajectory distribution and progression proofs are written arguments. No new kernel replay of the interval or external computations."
 }

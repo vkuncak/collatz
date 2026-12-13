@@ -1,7 +1,13 @@
 import Collatz.Residues
 import Collatz.IndexHits
 
-/-! # A second return map, now on six index classes
+/-!
+# A second return map, now on six index classes
+
+Here $P$ is `GoodIndex`, membership in the six classes above. A tick of
+the resulting map can combine several landings. To interpret a claim
+about a waiting time, check first whether the iteration uses $T$, $F$
+or the map induced on the six classes.
 
 The original index is k and its shortcut point is 27*k+20.
 The dense numbering of the six classes starts at 1, reserving 0

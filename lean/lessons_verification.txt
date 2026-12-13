@@ -1,0 +1,19 @@
+'Collatz.Lesson.seven' does not depend on any axioms
+'Collatz.Lesson.trajectory_length' depends on axioms: [propext]
+'Collatz.Lesson.mem_trajectory' depends on axioms: [propext, Quot.sound]
+'Collatz.Lesson.remove_twos' depends on axioms: [propext]
+'Collatz.Lesson.ones_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.mersenne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.fifteen' does not depend on any axioms
+'Collatz.Lesson.least_climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.mersenne_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.ceiling_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.ceiling_iff_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.first_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.one_more_test' does not depend on any axioms
+'Collatz.Lesson.forty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.forty_seven_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.six_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.first_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.no_source_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Lesson.descent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

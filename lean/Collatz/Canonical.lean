@@ -3,6 +3,12 @@ import Collatz.Record
 /-!
 # Canonical predecessors of positive record outputs
 
+A canonical source is the least one for its next record. To recognize
+the path structure, remove factors of four from $3n-1$. Each such
+factor accounts for an initial pair 01 of balance zero. Replacing the
+remaining balanced beginning by a shorter history can preserve the
+record output even though the source changes.
+
 Write 3n−1 = 4^s u, with 4 not dividing u. Every path starts with
 s copies of 01. Odd u then gives the record immediately. Otherwise
 the next two steps are even. On a successful path the first return

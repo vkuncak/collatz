@@ -1,6 +1,13 @@
 import Collatz.Sparse.Basic
 
-/-! # Counting ternary residues and their lifts on integer intervals -/
+/-!
+# Counting ternary residues and their lifts on integer intervals
+
+A depth-$d$ remainder occurs exactly once per block of $3^d$ indices.
+For a shorter final block it occurs at most once. This converts a
+finite list of surviving remainders into a bound on the number of
+survivors in an interval, even if that interval starts far from zero.
+-/
 
 namespace Collatz.Sparse
 

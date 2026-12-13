@@ -1,6 +1,14 @@
 import Collatz.AdjacentLanding
 
-/-! # A smaller source after four initial halvings
+/-!
+# A smaller source after four initial halvings
+
+A least failing section point cannot be divisible by 16. The proof
+constructs a smaller section point whose walk meets it. Translating back
+to indices gives a residue exclusion by solving
+$27k+20\equiv0\pmod{16}$. The word “least” does real work here. A
+merger transfers convergence from the smaller source only once we know
+that source converges.
 
 For every x = 20 mod 27 divisible by 16 we find a smaller positive
 member of the same section with a common future point. The finite

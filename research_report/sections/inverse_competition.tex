@@ -1,0 +1,423 @@
+\section{When a smaller source can win}
+\label{competition:source}
+
+Keep the clock $P$ of \S84. Starting from $x=9n-1$, stop at the
+first balance $+1$ (odd inputs minus even inputs) or at 1. Write
+the new section index or zero respectively, with $P(0)=0$. Iteration
+to a positive $P^k(n)$ gives the first visit to balance $k$.
+Write $K_k$ for the least positive sources of positive $k$th outputs.
+For example
+\[
+ 52\to78\to117\to99,\qquad 39\to44\to66\to99 .
+\]
+The physical paths from 467 and 350 already meet at 263 after
+$1100$ and $01$. They agree in balance, despite different durations.
+The first row never falls below 52. A smaller competitor can be
+useful even in the absence of a numerical drop. The comparison keeps
+the order of the letters lost by the ranks in \S83.
+
+\begin{theorem}[Competition at every depth]
+The $K_k$ decrease and their intersection is empty exactly when
+Collatz holds. Every positive multiple of $2^k$ belongs to $K_k$.
+At every depth $k\ge0$ a whole progression of difference $2^{3k+5}$
+belongs to $K_k\setminus K_{k+1}$ by a positive collision.
+\end{theorem}
+\begin{proof}
+A loss persists by determinism. A least nonterminating index would
+have no smaller competitor at any depth, while every terminating
+index eventually leaves. Use the record equivalence in \S79.
+A multiple of $2^k$ attains the maximal ratio $(3/2)^k$.
+Set $a=k+2$ and solve $3^a t+2^a-1=4^a s$ for positive $t$ with
+$s$ even. This fixes one class modulo $2\cdot4^a$ since 3 is odd.
+Then $m=2^k s<n=2^k t$. After $k$ records the physical value for
+$n$ is $2^a(2^a s-1)$, which reaches the value $3^a s-1$ for
+$m$ by $0^a1^a$, never exceeding the old balance. The next bit
+is a common one. The claimed progression follows.
+\end{proof}
+
+\begin{theorem}[Sharp prefix restriction]
+For $n\in K_k$, every prefix through the record has balance
+$b\ge-1$. After at least one even input the current value $y$
+satisfies $v_3(y+1)\le b+1$.
+\end{theorem}
+\begin{proof}
+In shifted values $X=x+1$, an odd step multiplies by $3/2$,
+an even step by at most $6/11$ on a successful path. Indeed
+2, 4, 6 and 8 cannot yield the required further positive record
+on such an even step. If balance ever reaches $-2$, the next
+return to zero ends in two odd steps, hence at $8\bmod9$.
+The nonempty balanced prefix strictly contracted $X$. Deleting
+it gives a smaller source for the same first hit. The bound is
+sharp since $P(7)=8$ with least source 7 and word $011$.
+For $b\ge0$ a violation of the valuation bound allows the replacement
+by $b$ ones from index $2^b(y+1)/3^{b+2}$. This is smaller because
+each extra balanced pair strictly contracted the multiplier.
+For $b=-1$ a violation forces a section visit at the next step,
+which has to be odd. Delete the balanced prefix again.
+\end{proof}
+
+If a fixed source survives every depth, a replacement may even
+have overshot the balance of the meeting. Continue both paths
+until they first reach a balance higher than both earlier maxima.
+Unbounded records on the common future justify this step. For a
+least shortcut failure $4n-1$, the projected $n$ must survive
+and $9P^k(n)-1\ge4n-1$. The verified small interval gives the
+stronger prefix inequality $200(t+2)\le317(o+2)$ with $o$ odd
+inputs in $t$ steps from $9n-1$, since every odd multiplier from
+the original start is at most $(3+1/16384)/2$ and
+$(3+1/16384)^{200}<2^{317}$. Only the first step can have negative
+balance and the first record is $1$ or $011$.
+\source{research_directions/inverse-competition-2026-12-13/ONE.md}
+\source{research_directions/inverse-competition-2026-12-13/COMPETITION.md}
+\source{lean/Collatz/Deficit.lean}
+
+\begin{proposition}[A length comparison on simple arcs]
+For a shortcut segment with distinct inputs all at least $2^{71}$,
+\[
+ S=\sum_{x\ {\rm odd\ input}}\log(1+1/(3x))<1/10 .
+\]
+At the same endpoint and balance, a path with fewer odd steps
+therefore starts below $5/6$ of the original start.
+\end{proposition}
+\begin{proof}
+First take units modulo three. Write $A(X),B(X)$ for counts
+of all and of odd inputs below $X$. For the next $t$ steps,
+words with at most $j$ ones land below
+$U=\lceil3^jX/2^t+(3/2)^j\rceil$, by moving ones to the end
+to maximize the offset. Except for the last $t$ positions these
+endpoints are distinct arc inputs. Each remaining word has at
+most $M=L-\lfloor L/3\rfloor$ unit representatives, where
+$L=\lceil X/2^t\rceil$. Thus for $e=0,1$ respectively bound
+$A(X),B(X)$ by
+\[
+ A(U)+t+M\sum_{i>j}\binom{t-e}{i-e}.
+\]
+Start at $2^{71}$ with zero counts. On the increasing grid
+$3r\,2^q$ for $8\le r\le15$, $q\ge66$ up to $3\cdot2^{600}$,
+round $U$ up to an earlier grid point when possible. Minimize
+over $q\le t\le q+5$ and $\lfloor3t/5\rfloor-5\le j\le
+\lfloor63t/100\rfloor$ and the trivial bound $X$.
+The linked rational computation sums the right endpoint bounds
+for $\frac13\int B(y)y^{-2}\,dy$, obtaining less than $0.0996$.
+For $X=3\cdot2^t$, $t>600$, take $j=\lfloor0.61t\rfloor$,
+bound $A(U)\le4\cdot3^j$ and weight the binomial sum by $(3/2)^i$.
+This gives $B(X)\le7(1.96)^t$, contributing less than $0.0003$
+on the remaining dyadic intervals. At most one extra odd input
+precedes entry into the units. Finally, two paths at common
+balance with odd counts differing by $d>0$ have start ratio
+$(4/3)^d\exp(S_{\rm short}-S_{\rm long})>6/5$.
+\end{proof}
+
+Thus each simple prefix of a permanent survivor above this height
+must minimize odd count among all matching section paths. Using
+the height automatically requires
+\href{https://doi.org/10.1007/s11227-025-07337-0}{Ba\v rina's
+external computation}. The bound covers one lap, not repeated laps.
+\source{research_directions/inverse-competition-2026-12-13/CORRECTION.md}
+\source{research_directions/inverse-competition-2026-12-13/check_correction.py}
+
+\section{Arbitrary factors on least paths}
+
+The growing words made of $1$ and $011$ are least on every
+consecutive record interval, with a factor $4/3$ separating
+distinct competitors. The linked proof adapts the discrepancy
+argument of \href{https://rstation.ai/problems/collatz/papers/1/v3}{Weaver}.
+Even long contractions inside a path are possible.
+\source{research_directions/inverse-competition-2026-12-13/LEAST_GROWTH.md}
+
+\begin{lemma}[Signed inverse steps]
+From $0<|v|\le2^s$ perform $i$ operations $v\mapsto2v/3$ and
+$j$ operations $v\mapsto2v-1$ in any order, staying integral.
+If $i>0$ then $i<2(s+j)$.
+\end{lemma}
+\begin{proof}
+For positive $v$ put $Q(v)=4v^2$. For negative $v$ put $Q(v)=8$
+at residue $1\bmod3$, $Q(-6)=50$ and otherwise $Q(v)=(|v|+1)^2$.
+Then $Q(v)\le4v^2$, $Q(2v-1)\le4Q(v)$ and
+$2Q(2v/3)\le Q(v)$ whenever integral. For the last inequality
+check $-3,-6,-9$ directly and use
+$(2a/3+1)/(a+1)\le9/13$ for $a\ge12$.
+After the first division the absolute value stays at least two,
+so $8\cdot2^i\le4^{s+j+1}$. The cycle $-9,-6,-4,-9$
+shows sharpness of the coefficient.
+\end{proof}
+
+\begin{theorem}[A finite equality test]
+Suppose $1^A W$ is an actual word, $W$ starts with zero and has
+$h$ ones and $d$ zeros, $A\ge3d$. For a word $w$ define
+$D_w=\sum_{p:w_p=0}2^p3^{\#\text{ later ones}}$, indexing from zero.
+A smaller positive source reaches the endpoint at equal balance
+if and only if a word $V$ of length $|W|$ with fewer zeros has
+$D_V=D_W$. For first hits require positive balance on every
+nonempty suffix of each tail. A source in the section then has
+a rival in the section whenever it has any such rival.
+\end{theorem}
+\begin{proof}
+The shifted action of $W$ is $(3^hX+D_W)/2^{|W|}$ with
+$0\le D_W/3^h\le2^d-1$ by summing over successive zeros.
+Here $2^A\mid X$. If the rival tail saves $r$ zeros, take
+$1^{A-2r}V$ from $(3/4)^r X$. It gives the same shifted
+endpoint $Y$. Integrality at the end forces the parities since
+an incorrect step introduces a dyadic denominator that keeps
+growing. Divisibility by nine is preserved.
+
+Conversely let the rival have $d'$ zeros and shifted start $X'<X$.
+The original path stays strictly above its start after time zero
+since $(3/2)^A2^{-d}>1$, and $Y>9$. Even inputs to the rival
+are at least 10. With $k=A+h-d$, compare
+$(3/2)^k(3/4)^d X\le Y\le(3/2)^k(9/11)^{d'}X'$.
+Thus $d'<2d$. If $d'>d$, the offset bound gives
+$X'>(4/3)^{d'-d}X-2^{d'}>X$. Put $r=d-d'\ge0$.
+Write the last $|W|$ rival letters as $V$, with $q$ ones and
+$s$ zeros. The remaining prefix has $i=A-2r-j$ ones and $j$
+zeros with $j+s=d-r$.
+
+Undo $V$ on the formal value $D_W/2^{|W|}$ to obtain
+$v=(D_W-D_V)/3^q$. Its difference from the actual inverse
+value is $3^{A+h-q}X/2^A$ in absolute value, an integer supplying
+all $i$ remaining factors of three. Thus $v$ and all further
+reverse steps are integral. The offset bound gives $|v|\le2^s$
+since $(2^d-1)3^{s-d}\le2^s$. As $i\ge2(s+j)$ and $i>0$,
+the lemma forces $v=0$. If $s=d$, then $r=j=0$ and the
+source is unchanged. Finally, a first hit is equivalent to
+strictly positive balance on every nonempty suffix.
+\end{proof}
+
+\begin{corollary}[Linear length for any factor]
+Every $m$-bit word $U$ with $m\ge1$ occurs on a least first-record
+path of $7m+5$ bits, for a whole progression of sources. No smaller
+positive integer meets any point of the path at matching balance.
+\end{corollary}
+\begin{proof}
+Set $A=3(m+1)$ and $W=0\,1^{2m}U\,1^{m+1}$. Suffix balances are
+positive and $D_W/3^h\le1+2(2/3)^{2m}(2^m-1)<3$. The numerator
+is odd. A matching tail with fewer zeros must begin with zero,
+already contributing at least $3^{h+1}$. An earlier meeting would
+extend to the endpoint. Parity coding fixes one class of section
+indices modulo $2^{7m+5}$.
+\end{proof}
+
+Qualitative occurrence also follows from the survival estimate
+stated in \href{https://rstation.ai/problems/collatz/papers/178/v1}{rStation 178}
+by the comparison below. The construction gives the length,
+progression and equality test directly.
+\source{research_directions/inverse-competition-2026-12-13/PADDING.md}
+\source{research_directions/inverse-competition-2026-12-13/LITERATURE.md}
+
+\section{The exact rate for distinct odd images}
+
+Take the odd-to-odd map $S(x)=(3x+1)/2^{v_2(3x+1)}$ and let
+$D_X$ be the odd positives up to $X$ prime to three. Put
+$\rho_r=\lim_{X\to\infty}|S^r(D_X)|/X$. With binary entropy $H_2$,
+write $\kappa=\log_2 3$, $f(a)=aH_2(1/a)$ for $a\ge1$,
+$f(a_*)=\kappa$, $p_*=1/a_*=0.6090897679\ldots$.
+The following deduction combines
+\href{https://doi.org/10.5281/zenodo.23268832}{Leen, Theorem C}
+with \href{https://doi.org/10.5281/zenodo.24998185}{Alhawarat and
+Schimmelpfennig, Theorems 3.1--3.3 and 3.8}. The latter interval
+runs from $0.8956628798$ to $3\,2^{-a_*}$. We identify the root.
+The polynomial correction remains open.
+
+\begin{theorem}[Exact odd-image rate]
+$\displaystyle\lim_{r\to\infty}\rho_r^{1/r}=3\,2^{-a_*}
+=0.9613731257\ldots$.
+\end{theorem}
+\begin{proof}
+Let $F_r(b)$ be the least total division count for an inverse word
+of $r$ odd steps to a gate $b\bmod3^r$. Write $E_r(c)$ for the
+minimum requiring a unit ancestor, on lifts modulo $3^{r+1}$.
+Missing classes cost infinity. Each word has two unit-ancestor
+lifts since varying a gate by $3^r$ varies its ancestor by a power
+of two. Their counting formula gives
+$6\rho_r=\sum_c2^{-E_r(c)}\ge2\sum_b2^{-F_r(b)}$.
+For independent positive geometric gaps $g_i$ of parameter $p_*$
+take the law $Q$ of
+$\sum_{i=1}^r3^{i-1}2^{-(g_1+\cdots+g_i)}\bmod3^r$.
+Reversing the gaps gives the gate congruence in their equation (3).
+Thus $\mathbb E_Q F_r\le r/p_*$. Leen's Theorem 6.1 gives entropy
+$H(Q)=r\kappa-o(r)$ in bits. Jensen's inequality now yields
+\[
+ \log_2(3\rho_r)\ge
+ \mathbb E_Q\log_2(2^{-F_r(b)}/Q(b))
+ \ge r(\kappa-a_*)-o(r).
+\]
+This reaches their entropy upper bound.
+\end{proof}
+
+Their Proposition 3.4 gives uniform error $O(3^r)$ in the count.
+For every fixed $0<\epsilon<p_*$ the relative error therefore
+vanishes uniformly through $(p_*-\epsilon)\log_2 X$, raising
+the coefficient $0.5734159393\ldots$ in Proposition 3.9. Indeed
+$\rho_r\gg b^r$ for any positive $b$ just below the root and
+$(p_*-\epsilon)\log_2(3/b)<1$. At the optimizing exponent
+$s_*=\log_2(a_* /(a_*-1))$ the mean logarithmic defect in their
+\S3.3 vanishes. For $c=[3(2^{s_*}-1)]^{-1}$ their Theorem 3.6
+forces matching roots in
+$\|g_n\|_1\le\|g_n\|_{s_*}\le c^{n/s_*}$. Their exact product
+$\|g_n\|_{s_*}^{s_*}=c^n\prod_{j<n}(1-d_j)$ gives
+$n^{-1}\sum_{j<n}\log(1-d_j)\to0$.
+\source{research_directions/inverse-competition-2026-12-13/ODD_RATE.md}
+
+\begin{theorem}[Fixed counts and varying costs]
+For all binary words of length $t$ with $h$ ones at positions
+$p_i$ (zero based), let $U(h,t)$ count distinct residues of
+$C_w=\sum_{i=1}^h2^{p_i}3^{h-i}$ modulo $3^h$.
+As $t\to\infty$ with $h/t\to p$,
+\[
+ t^{-1}\log_2 U(h,t)\longrightarrow\min(H_2(p),p\kappa).
+\]
+For $s>0$ the root of $\sum_c2^{-sE_r(c)}$ as $r\to\infty$
+is $3\,2^{-sa_*}$ for $s\le s_*$ and $(2^s-1)^{-1}$ for
+$s\ge s_*$.
+\end{theorem}
+\begin{proof}
+The word and residue counts give the upper bound. Each word is
+a string of leading zeros followed by groups of a one and its
+following zeros. Group lengths give the division counts. Thus
+$2^{-t}C_w$ ranges over precisely the gates with $F_h\le t$.
+For $0<p<1$, use Leen's law with fixed parameter $\theta>p$.
+With probability tending to one the total of $h$ gaps is at
+most $t$. This part of the distribution has support size at most
+$U(h,t)$. The entropy is at most $1+\log_2 U(h,t)+o(h)$ by
+conditioning on this event. Divide by $t$, apply Theorem C and
+let $\theta\downarrow p$. The endpoints follow from the upper
+bound. For the weighted sum each cost threshold $t$ gives a
+lower bound $2\,2^{-st}U(r,t)$ and the sum over $r\le t\le4r$
+of $3\,2^{-st}U(r,t)$ bounds it above by their Theorem 3.1.
+Maximizing $\min(f(a),\kappa)-sa$ on $[1,4]$ gives the two
+branches. Only linearly many terms are involved.
+\end{proof}
+
+A self-contained version uses independent fixed-size blocks.
+For clarity we give the key step of the argument, following the
+entropy-growth method of Leen's \S6.
+\begin{lemma}[Block entropy]
+For $M$ distinct blocks of fixed $t,h$ with $h>0$, draw independent
+uniform blocks $W_j$ and let
+$Y=\sum_{j\ge0}(3^h/2^t)^j C_{W_j}/2^t$ on ternary digits.
+The limiting entropy per digit in trits is $\min(1,\log_3 M/h)$.
+\end{lemma}
+\begin{proof}
+Write $H_i$ for the entropy of the lower $i$ digits. Conditioning
+on $W_0$ gives $H_{i+h+1}-H_{i+h}\ge H_{i+1}-H_i$ by cancelling
+the first affine map. Each subsequence of increments modulo $h$
+has a limit. Write $D$ for their mean. Thus $H_i=Di+o(i)$ and
+$H_{i+h}-H_i\le hD$. The stated upper bounds are immediate.
+
+Suppose $D$ falls strictly below both. Put $L=hn,N=tn$.
+Write $S_n$ for the first $n$ terms and $\beta=Y\bmod3^L$.
+The integer $2^N S_n$ is the numerator of the reversed sequence
+of blocks. Its $M^n$ possibilities are distinct by recovering
+successive positions from two-adic valuations and are below
+$3^{L+N}$. Put $X=2^N(S_n-\beta)/3^L$. Given $\beta$, its first
+$N$ digits have entropy $n\log_3 M-H_L$, linear in $n$. Adding
+an independent copy $Y'$ gives $2^N(Y-\beta)/3^L$, with conditional
+entropy $H_{L+N}-H_L=H_N+o(n)$ at that precision.
+
+There are linearly many positions where the next $X$ digit given
+$\beta$ and lower digits has mean entropy at least some fixed
+$\delta>0$. Select linearly many disjoint $h$-digit blocks
+starting there and fill gaps with individual digits. On each block
+condition on $\beta$ and both lower prefixes, fixing the carry.
+Convolution adds nonnegative entropy relative to the $Y'$ block.
+On selected blocks, with probability bounded below the conditional
+lowest $X$ digit has entropy at least $\delta/2$ and independently
+the conditional $Y'$ block has entropy at most $h(1+D)/2$ by its
+mean bound. The gain is uniformly positive by compactness.
+Equality in concavity would force invariance of the second law
+under a difference prime to three, hence uniformity. Summing the
+conditional lower bounds contradicts the $o(n)$ surplus.
+\end{proof}
+Use all $\binom th$ blocks. The support through $nh$ digits is
+bounded by $U(nh,nt)$. Pack arbitrarily large fixed blocks with
+ratio near $p$ into the target counts until one letter runs out,
+then fill the remaining positions by a common word. The covered
+fraction tends to one as the ratios approach $p$. Stirling gives
+the fixed-count theorem. The algebraic injection uses
+$C_{uv}=3^{\#1(v)}C_u+2^{|u|}C_v$ and cancellation of a unit.
+\source{research_directions/inverse-competition-2026-12-13/ENTROPY.md}
+\source{lean/Collatz/ResidueProduct.lean}
+
+\section{How a typical least source behaves}
+
+\begin{theorem}[Two different record rates]
+Write $d_k=d(K_k)$ and $\alpha=1/\kappa$. Then $d_{k+l}\ge d_kd_l$
+and for every fixed $c>0$,
+\begin{align*}
+ \lim d_k^{1/k}&=2^{(p_*\kappa-1)/(2p_*-1)}
+ =0.8958590683\ldots=:R,\\
+ \lim d\{n\in K_k:P^k(n)\ge cn\}^{1/k}
+ &=2^{(H_2(\alpha)-1)/(2\alpha-1)}
+ =0.8759303612\ldots .
+\end{align*}
+Under density conditioned on $K_k$, shortcut time divided by $k$
+concentrates exponentially at $(2p_*-1)^{-1}=4.5833812787\ldots$
+and $k^{-1}\log_2(P^k(n)/n)$ at $\log_2 R$.
+\end{theorem}
+\begin{proof}
+Each first-hit word with $h$ ones and length $t=2h-k$ maps
+$n=a+2^t j$ to $m=b+3^h j$ apart from finitely many small
+exceptions. Count distinct positive outputs from starts up to $X$.
+This counts least sources exactly. For finitely many words refine
+the target classes to a common ternary precision. The union on
+each class has density contribution equal to its fraction times
+the largest available slope $3^h/2^t$. The error from $h>H$
+is bounded in density by $(3/2)^k(9/10)^{H-k}$ by \S84.
+This justifies truncation. For supermultiplicativity choose shortest
+words of depth $l$ with a fixed tie rule. A winner occupies its
+whole class modulo $3^h$, since every earlier choice uses at most
+that much precision. Its predecessor runs uniformly over ternary
+classes because $2^t$ is a unit. Prepend a best depth-$k$ word
+there. The product of slopes is attained. Average first at finite
+cutoffs and then pass to the limit.
+
+Let $B(k,t)$ count terminal index classes at this length. Then
+\[
+ \max_t B(k,t)2^{-t}\le d_k\le\sum_t B(k,t)2^{-t}.
+\]
+For $h/t\to p>1/2$, $B$ has the same exponent as $U$.
+The word and ternary bounds still apply. In the block proof reserve
+a final run of ones longer than one fixed block, put any unused
+zeros then unused ones first, and use blocks of positive balance.
+The last height exceeds every earlier height. The resulting final
+ones restore the section. Distinct product residues stay distinct
+after both fixed additions, hence give different terminal classes.
+The run costs a vanishing fraction.
+
+The exponent per record of a single term is therefore
+\[
+ G(p)=\frac{\min(H_2(p),p\kappa)-1}{2p-1}.
+\]
+It increases to $p_*$ and decreases thereafter, as the derivative
+on the entropy branch has sign $\log_2(4p(1-p))$. The slope sum
+for $t>Ck$ has arbitrarily small exponential base for large $C$.
+Only linearly many other terms remain. Taking a maximizing
+subsequence and rounding the optimal length to the required parity
+gives the first limit. A fixed deviation from the optimal length
+has a strict exponent gap. At each fixed length the limiting
+logarithmic ratio is determined by the slope, giving both
+concentration claims.
+
+With $m\ge cn$, slopes below $c$ contribute zero density. A
+smaller source can only improve the ratio. The limiting requirement
+is $p\ge\alpha$ and every fixed $p>\alpha$ contributes for large
+$k$. Let $p$ decrease to $\alpha$ to obtain the second limit.
+\end{proof}
+
+The linked estimates give $d_k\ll R^k k^{-0.42751}$ and a
+polynomial lower factor $k^{-3/2}$ for the second rate at $c=1$.
+The least shortcut failure requires $c=4/9$ at every depth.
+Counting takes the large-source limit first. It cannot eliminate
+a particular exceptional integer. The next question is whether a
+fixed path can keep minimizing odd count at its own successive
+targets, beyond the binary length of its start.
+\source{research_directions/inverse-competition-2026-12-13/RATE.md}
+\source{research_directions/inverse-competition-2026-12-13/LOWER.md}
+
+\paragraph{Formal scope.}
+Lean checks the intersection criterion, strict progressions, sharp
+strip, first valuation test, projected minimum restrictions, signed
+inverse lemma and residue products. The full classification, simple
+arc computation, entropy and rate proofs are written mathematics.
+\source{lean/CheckCompetition.lean}
+\source{lean/competition_verification.txt}

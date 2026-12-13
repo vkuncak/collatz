@@ -1,0 +1,74 @@
+{
+  "chapter": 11,
+  "title": "Counting marks on a cycle",
+  "subtitle": "Translate between shortcut steps and visits to the section. Count incoming paths and compare their arithmetic costs.",
+  "modules": [
+    {
+      "path": "Collatz/CycleMarks.lean",
+      "title": "Mark counts and missed rank decreases on cycles"
+    },
+    {
+      "path": "Collatz/JumpGrowth.lean",
+      "title": "Growth over a sequence of marked returns"
+    },
+    {
+      "path": "Collatz/JumpBand.lean",
+      "title": "Growing jumps close to a protected starting value"
+    },
+    {
+      "path": "Collatz/MarkRun.lean",
+      "title": "Initial odd runs of marked inputs"
+    },
+    {
+      "path": "Collatz/Arrivals.lean",
+      "title": "A natural rank on pairs of dates"
+    },
+    {
+      "path": "Collatz/LandingRanks.lean",
+      "title": "The two ranks on shortcut steps and on visits to residue 20"
+    },
+    {
+      "path": "Collatz/LapArrivals.lean",
+      "title": "Short incoming paths to landings and the first lap of a cycle"
+    },
+    {
+      "path": "Collatz/SlotCount.lean",
+      "title": "Counting marked indices by available slots"
+    },
+    {
+      "path": "Collatz/LandingBalance.lean",
+      "title": "A valuation identity for returns to 20 modulo 27"
+    },
+    {
+      "path": "Collatz/LandingMarks.lean",
+      "title": "Charging every mark to ternary digits of a landing"
+    },
+    {
+      "path": "Collatz/ReturnSuffix.lean",
+      "title": "Odd counts on suffixes of a first return"
+    },
+    {
+      "path": "Collatz/ShiftCost.lean",
+      "title": "Shifted growth between landings"
+    },
+    {
+      "path": "Collatz/ScaleCost.lean",
+      "title": "Comparing the cost of a segment with the scale of its meeting point"
+    },
+    {
+      "path": "Collatz/EvenCap.lean",
+      "title": "An upper bound of twelve even steps from the scale estimate"
+    },
+    {
+      "path": "Collatz/LandingVisitor.lean",
+      "title": "A short visitor to a landing"
+    },
+    {
+      "path": "Collatz/UnequalClocks.lean",
+      "title": "Two affine histories of unequal lengths with the same endpoint"
+    }
+  ],
+  "expected_exercises": [
+    "11.1"
+  ]
+}

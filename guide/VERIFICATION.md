@@ -1,4 +1,87 @@
-# Verification of the sequences and least predecessors edition
+# Verification of sparse returns and ordinal degree
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) now has a
+[197-page guide](collatz_research_guide.pdf), 135 numbered statements
+and 113 references. The current additions are S59–S62 and D26.
+
+* The [validation record](guide_validation.json) checks 750 relative
+  links to 500 targets. Compared with the [Part XIV checkpoint](https://github.com/vkuncak/collatz/tree/fd7a73bc099b11c8e57a134a18887daa99a6d1e4)
+  four navigation files changed out of 2,424 files outside the guide.
+  All 544 statements and 520 proofs in 192 report inputs are indexed.
+* [Visual review](visual_review.json) covers the new guide sections.
+  Text bounds and repository paths were checked on all pages, including
+  820 guide and 972 report links. Both builds have zero overfull boxes,
+  unresolved references and missing characters. One underfull line
+  remains in the guide's chronological approximants entry.
+* [12 excursion checks](../lean/excursion_verification.txt) and
+  [28 checks on tuples and sparse selection](../lean/thin_verification.txt)
+  use at most the standard axioms in Lean 4.37.0-rc1. The finite
+  time estimates and transfers are formal. The interpretation in
+  terms of primitive recursion, the application of Inselmann's theorem
+  and the simultaneous progression transfer are written proofs.
+  No high-cutoff computation was rerun.
+
+## Optimal prefixes and finite horizons
+
+These figures refer to the [earlier edition](https://github.com/vkuncak/collatz/tree/edcf37d97a57742d87ff505f150f6fa300dbbf1c/guide).
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues
+with a [195-page guide](collatz_research_guide.pdf), 130 numbered
+statements and 109 references. See S55–S58 and D24–D25.
+
+* The [receipt](guide_validation.json) checks 736 relative links
+  to 490 targets. Of 2,403 files outside the guide at the
+  [Part XIII snapshot](https://github.com/vkuncak/collatz/tree/18707332f54206ef0605b0fbc4335155057c25e8),
+  four navigation files changed. All 537 statements and 513
+  proofs in the 191 report inputs are catalogued.
+* The [sample renders](visual_review.json) cover the literature
+  comparison, examples, estimates and continuation plan. Text
+  bounds and repository paths were checked throughout both PDFs,
+  including 805 guide links and 965 report links. The guide retains
+  one underfull line in the chronological approximants entry.
+  Both builds have zero overfull boxes, missing glyphs or unresolved
+  references.
+* [20 Lean checks](../lean/optimum_verification.txt) use at most
+  standard axioms on Lean 4.37.0-rc1. The implication in S55,
+  the signed parametrization in S57 and the modular lifting step
+  in S56 are formal. The rest of S56, S58, D24 and D25 have
+  written proofs. Three short [Python checks](../research_directions/optimal-prefixes-2026-12-13/README.md)
+  cover cycle constants, sparse examples and the merger classification.
+  No new high-cutoff run. The external height and the cited
+  matching lower bound with the floor were not replayed.
+
+## Inverse competition and exact rates
+
+The following figures refer to the [earlier edition](https://github.com/vkuncak/collatz/tree/6326e3cd2207a630d2dde2fb1f9e5d42c9241efd/guide).
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) includes the
+[191-page guide](collatz_research_guide.pdf), 124 numbered statements
+and 106 bibliography entries. S51–S54 concern smaller sources.
+D22–D23 give the two counting arguments.
+
+* The [validation receipt](guide_validation.json) checks 722 local
+  links to 475 targets. Of 2,383 files outside the guide at the
+  [Part XII snapshot](https://github.com/vkuncak/collatz/tree/95bd26a441c7ba9f8e5f1ee2912c35be72866119),
+  only four navigation files changed. All 529 statements and
+  505 proofs in the 190 report inputs are catalogued.
+* The [sample renders](visual_review.json) include the comparison
+  of the two clocks, the worked collision and its Lean check.
+  Text bounds and repository links were checked throughout both
+  PDFs, with 791 guide and 952 report links checked against the
+  relevant trees. The guide retains one underfull line in the
+  chronological approximants entry. Neither build has overfull
+  boxes, unresolved references or missing characters.
+* The [Lean receipt](../lean/competition_verification.txt)
+  reports 21 declarations with at most the three standard axioms.
+  The three examples for 39 in §6.22 also passed kernel reduction
+  on Lean 4.37.0-rc1. The [direction](../research_directions/inverse-competition-2026-12-13/README.md) has
+  five short Python checks, including the rational simple-arc bound.
+  The entropy arguments and rates are written mathematics. No
+  new high-cutoff interval or external computation was replayed.
+
+## Sequences and least predecessors edition
+
+The figures immediately below refer to the [previous edition](https://github.com/vkuncak/collatz/tree/6ecda36918e14a55f3557c481b76c067361ec8ac/guide).
 
 [PR #59](https://github.com/vkuncak/collatz/pull/59) now includes
 [185 pages](collatz_research_guide.pdf) and 118 numbered statements.

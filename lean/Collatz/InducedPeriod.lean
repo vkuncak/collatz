@@ -1,7 +1,13 @@
 import Collatz.Induced
 import Collatz.RecordPeriod
 
-/-! # Conjugacy on the two periodic parts
+/-!
+# Conjugacy on the two periodic parts
+
+A map can identify distinct inputs, but two distinct points on the same
+least-period cycle cannot have the same successor. On the periodic
+parts the two projections compose to forward shifts. A shift on a cycle
+is invertible, which lets us recover the least period.
 
 The maps core and step send periodic points to periodic points.
 Their composites there are forward shifts. This preserves *least*

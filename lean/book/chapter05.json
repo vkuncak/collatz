@@ -1,0 +1,82 @@
+{
+  "chapter": 5,
+  "title": "Sparser sets of visits",
+  "subtitle": "Pass from six classes of indices to a nested family of ternary tests. Compare counting, recurrence and waiting time.",
+  "modules": [
+    {
+      "path": "Collatz/Residues.lean",
+      "title": "Six classes of indices"
+    },
+    {
+      "path": "Collatz/IndexHits.lean",
+      "title": "Inducing the index map on a smaller set"
+    },
+    {
+      "path": "Collatz/Six.lean",
+      "title": "A second return map, now on six index classes"
+    },
+    {
+      "path": "Collatz/Sparse/Basic.lean",
+      "title": "A score for shortcut segments and record visits to the six classes"
+    },
+    {
+      "path": "Collatz/Sparse/Small.lean",
+      "title": "A finite convergence certificate up to 16384"
+    },
+    {
+      "path": "Collatz/Sparse/Growth.lean",
+      "title": "Linear growth of the score along every orbit avoiding one"
+    },
+    {
+      "path": "Collatz/Sparse/Potential.lean",
+      "title": "A score bound backwards from a record visit"
+    },
+    {
+      "path": "Collatz/Sparse/Search.lean",
+      "title": "Backward tests for the nested sets of landing indices"
+    },
+    {
+      "path": "Collatz/Sparse/Words.lean",
+      "title": "Counting ternary addresses of shortcut endpoints"
+    },
+    {
+      "path": "Collatz/Sparse/Counting.lean",
+      "title": "Counting ternary residues and their lifts on integer intervals"
+    },
+    {
+      "path": "Collatz/Sparse/Interval.lean",
+      "title": "From periodic covers to a uniform bound on arbitrary intervals"
+    },
+    {
+      "path": "Collatz/Sparse/Depth.lean",
+      "title": "The depth chosen from the size of the index"
+    },
+    {
+      "path": "Collatz/Sparse/Recurrence.lean",
+      "title": "Recurrence at every prescribed depth and at the current index's own depth"
+    },
+    {
+      "path": "Collatz/Sparse/Density.lean",
+      "title": "Counting the nested classes and the adaptive candidates"
+    },
+    {
+      "path": "Collatz/Sparse/Cycle.lean",
+      "title": "One point passes every depth on a periodic orbit"
+    },
+    {
+      "path": "Collatz/Sparse/Time.lean",
+      "title": "Logarithmic time to reach one or the six classes"
+    },
+    {
+      "path": "Collatz/Sparse/Waiting.lean",
+      "title": "Waiting time for the nested and adaptive sets"
+    },
+    {
+      "path": "Collatz/Sparse.lean",
+      "title": "What survives all the tests?"
+    }
+  ],
+  "expected_exercises": [
+    "5.1"
+  ]
+}

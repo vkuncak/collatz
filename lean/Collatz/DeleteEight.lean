@@ -1,6 +1,14 @@
 import Collatz.FourHalves
 
-/-! # A sharp first-landing replacement outside the multiples of eight -/
+/-!
+# A sharp first-landing replacement outside the multiples of eight
+
+Now allow a replacement to be larger, provided that it lies outside the
+class being removed and has exactly the same image. For $k\equiv4$
+modulo 8, either $F(k)<k$ or there is such a replacement $j\le4k+3$.
+The bound makes a search for $j$ finite. A replacement larger than $k$
+cannot be fed into the previous least-counterexample argument.
+-/
 
 namespace Collatz.DeleteEight
 

@@ -1,6 +1,21 @@
 import Collatz.Basic
 
-/-! # Mergers between adjacent lengths of an odd run
+/-!
+# Mergers between adjacent lengths of an odd run
+
+## Why shifting by one helps
+
+For an odd input $u$, the added one in the rule disappears in the
+coordinate $u+1$. If $u+1=2^r w$, then
+$T^r(u)+1=3^r w$. This identity, `odd_run_shift`, powered the preceding
+family. When $w$ is odd, $r$ is exactly the number of rises.
+
+A **merger** means that two trajectories contain a common value. They
+share their future from then on. The neighbours here are obtained by appending a binary 1 or deleting the final 1.
+For $u=7$, compare 3, 7 and 15. After five steps from 7 we are at 20,
+as we are after six from 15. In general `adjacent_merger` gives a
+choice between the lower and upper neighbour. The upper one is larger,
+so the existence of a merger alone does not prove descent.
 
 The points 2^r w − 1 have r initial odd steps when w is odd. Two
 steps after the end of the run, one of its two neighbors in r has

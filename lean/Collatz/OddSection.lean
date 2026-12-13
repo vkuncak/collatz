@@ -4,6 +4,13 @@ import Collatz.Lift
 /-!
 # Odd sources for every landing index
 
+## Can we prescribe the parity of the source?
+
+Yes. For any target index $f$, `preimage` constructs an odd index $k$
+with $F(k)=f$. This is a right inverse. It selects one member from
+each set of possible inputs. Applying the inverse to $F(k)$ need not
+recover the particular $k$ we started with.
+
 Thirteen first-return branches cover all target indices. The branch with
 source index j, time d and q odd steps lifts an increment of 2^d in the
 source index to an increment of 3^q in the target index. The construction

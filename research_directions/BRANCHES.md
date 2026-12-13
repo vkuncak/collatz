@@ -1,5 +1,62 @@
 # Consolidated branch map
 
+## 13 December 2026 · Literate Lean project
+
+On [PR #60](https://github.com/vkuncak/collatz/pull/60), the lead continued
+`research/inverse-competition-2026-12-13` at `096df5d`. The teaching
+checkpoints are `0407ebd` and `1d7fb81` followed by the offline renderer
+at `9375a6c` and [eleven chapters](../lean/book/README.md) at `22bb8ad`.
+The renderer was adapted from `vkuncak/jech-formal` at `d1e620e`.
+The research branch and its base are unchanged.
+
+## 13 December 2026 · First-return optimization
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues on
+`research/inverse-competition-2026-12-13` from `48e0522` with
+no imports. The lead integrates [the direction](landing-weights-2026-12-13/README.md)
+and the [guide](../guide/landing_predecessors.md) and
+[report](../research_report/landing_predecessors.md) supplements.
+Parallel work checked Lean lemmas, sharpness constructions and
+inverse comparisons. Checkpoints are `e1cdced` (weights), `9e7d54b`
+(missed jumps), `521680d` (short visitors), `fb25217` (least
+predecessors), `43789be` (two-return obstruction) and `8df168a`
+(polynomial-time reconstruction).
+
+## 13 December 2026 · Sparse returns and ordinal degree
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues from
+`edcf37d` with [marked returns](optimal-prefixes-2026-12-13/HYDRA.md)
+at `372c1a1`, the [fixed tuple and sparsity results](optimal-prefixes-2026-12-13/TUPLES.md)
+at `b356cdf` and report Part XIV at `fd7a73b`. See guide §§3.16,
+4.39–4.40, 6.24 and 9.2.
+
+## 13 December 2026 · Optimal prefixes
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues
+on `research/inverse-competition-2026-12-13` from `6326e3c`.
+See [the new direction](optimal-prefixes-2026-12-13/README.md) and
+[continuation notes](../CONTINUATION.md). The subsequent checkpoints
+are `a290cf1` (finite horizon), `b4888ed` (sparse inputs and counts),
+`24f9293` (signed mergers and Lean receipt) and `1870733` (Part XIII).
+The guide indexes that report snapshot. No change of default branch.
+
+## 13 December 2026 · Inverse competition
+
+[PR #59](https://github.com/vkuncak/collatz/pull/59) merged at
+`6ecda36918e14a55f3557c481b76c067361ec8ac` with the tree of head `e32b361`.
+The one active branch `research/inverse-competition-2026-12-13` starts there
+without imports. The lead owns [the direction](inverse-competition-2026-12-13/README.md),
+integration, guide, report and publication. Parallel work covers the
+Lean criterion, deficit, inverse bounds, sequence tests and literature.
+
+The active [PR #60](https://github.com/vkuncak/collatz/pull/60)
+contains `ce2e699` (strip), `742f03c` (progressions), `779818b`
+(factors), `b714e8d` (exact rates and research snapshot) and
+`95bd26a` (report). The guide catalogues this report, including
+the [comparison to earlier work](inverse-competition-2026-12-13/LITERATURE.md).
+The [resumption log](../CONTINUATION.md) records how each finding
+changes the next test.
+
 ## 13 December 2026 · Same PR and branch
 
 The lead maintained the single branch and integrated the additions

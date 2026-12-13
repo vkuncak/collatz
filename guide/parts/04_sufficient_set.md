@@ -1371,7 +1371,7 @@ Why does the last row change? Two possible inverse paths can survive together. T
 
 ## One bound for every record depth
 
-**Theorem S50 (bounded deficit).** If $n$ is the least source of a positive $k$-th record, no prefix through that record has more than **17 extra even inputs**. Both densities in the table are computable for every $k$, and
+**Theorem S50 (earlier bounded deficit, sharpened in S52).** If $n$ is the least source of a positive $k$-th record, no prefix through that record has more than **17 extra even inputs**. Both densities in the table are computable for every $k$, and
 
 $$
  d(K_k)\le e^{-k/10}+(27/32)^k .
@@ -1386,6 +1386,398 @@ $$
 When $b=k-2+16$, the available exponents cover a full period of 2 modulo 27. One more block suffices to return to a valid start. Two more blocks would cost more, because each multiplies $Y$ by at least $6/5$ and less than $4/3$. [Lean checks this arithmetic](../lean/Collatz/Strip.lean). [The written proof](../research_directions/shifted-runs-2026-12-12/STRIP.md) also explains the density bound. Fast records are rare among binary strings. Slow ones end low enough that distinct least sources run out of possible outputs.
 
 A least nonterminating source would belong to all $K_k$. The density estimate alone cannot eliminate that one source. A test for the absence of any predecessor at a given target may also run forever. The [formalization inventory](../lean/README.md#sequences-and-record-predecessors) lists what is checked.
+
+## A smaller rival while every record grows
+
+Run the record map on these two rows of **indices**.
+
+| Source | First record | Second | Third |
+|---:|---:|---:|---:|
+| 52 | 78 | 117 | 99 |
+| 39 | 44 | 66 | 99 |
+
+The top row stays above its start. Yet to prove convergence for 52
+it would suffice to know it for 39. On physical shortcut values the
+paths start at 467 and 350. The words $1100$ and $01$ take them
+both to 263 at balance zero. The next three odd steps reach 890,
+which is $9\cdot99-1$. The two paths have spent different amounts
+of time. Requiring synchronized shortcut times would miss this pair.
+
+**Theorem S51 (competition).** Let $K_k$ consist of the least
+positive sources of positive $k$th outputs of $P$. The sets decrease,
+and Collatz is equivalent to
+
+$$
+ \bigcap_{k\ge1}K_k=\varnothing .
+$$
+
+Every positive multiple of $2^k$ survives depth $k$. For every
+$k\ge0$ a whole progression of difference $2^{3k+5}$ survives
+depth $k$ and loses at the next positive record to a smaller rival.
+
+If a source loses once, it keeps losing because the two continuations
+agree. A least nonterminating source could never lose. This proves
+the criterion using S44. [Lean checks the equivalence and the
+example](../lean/Collatz/Competition.lean), along with the
+[whole progression](../lean/Collatz/PositiveCompetition.lean).
+
+**Theorem S52 (a sharp replacement for 17).** A source in $K_k$
+can have at most **one** extra even input at any time through its
+$k$th record. After an even input has occurred, every current value
+$y$ at balance $b$ satisfies $v_3(y+1)\le b+1$.
+
+Suppose balance reaches $-2$. Its next return to zero ends in
+two ones. These restore the section $8\bmod9$. Each balanced pair
+shrinks the shifted value, so restarting there gives a smaller
+source at the same record depth. The first step of $7\mapsto8$
+shows why we must allow $-1$. In the valuation test the possible
+replacement is even simpler. A sufficiently large power of three
+would allow us to reach the same state using only ones when
+$b\ge0$. See [the proof](../research_directions/inverse-competition-2026-12-13/ONE.md), including $b=-1$,
+and the [Lean strip](../lean/Collatz/StripOne.lean) and
+[valuation lemma](../lean/Collatz/ValuationGate.lean).
+
+For a least shortcut failure $4n-1$ the first two steps take it
+to $9n-1$. [Lean checks](../lean/Collatz/Deficit.lean) that the
+first record from there is $1$ or $011$. For every depth we need
+both $n\in K_k$ and $P^k(n)\ge4n/9$. Section 6.22 explains why
+keeping the second requirement matters.
+
+## How much can a least source imitate?
+
+**Theorem S53 (every interior word).** Every prescribed $m$-bit
+shortcut pattern with $m\ge1$ fits inside a first-record path of
+length $7m+5$ from an entire progression of least sources. Every
+later state on this segment exceeds its start. No smaller positive
+integer can meet any of these states at matching balance.
+
+For a pattern $U$, take
+
+$$
+ 1^{3(m+1)}\,0\,1^{2m}\,U\,1^{m+1}.
+$$
+
+The initial ones give room for the later contractions. The less
+obvious part is why a rival cannot take a shorter route. In the
+shifted value $X=x+1$ the two rules are $3X/2$ and $(X+1)/2$.
+For a tail $W$ after $A$ initial ones, let $D_W$ be the numerator
+obtained by applying its rules formally from $X=0$ over denominator
+$2^{|W|}$. When $W$ begins with zero and has at most $A/3$ zeros,
+a smaller rival at equal balance exists exactly when a tail of
+the same length with fewer zeros has the same numerator. In this
+construction the first zero alone would give any such rival too
+large a numerator. The [full proof](../research_directions/inverse-competition-2026-12-13/PADDING.md) uses a
+[Lean lemma about signed inverse steps](../lean/Collatz/Shadow.lean).
+
+A fixed forbidden substring anywhere in the path cannot explain
+eventual loss. The construction changes the start with the word.
+The question still open is what happens long after the initial
+bits of **one specified source** have been read.
+
+**Proposition S54 (shorter paths).** Suppose a source survives
+every depth. Consider any prefix with distinct shortcut inputs all
+at least $2^{71}$. No path from the section can reach its endpoint
+at the same balance with fewer odd steps.
+
+Indeed the longer path would have to start more than $6/5$ as
+high. Either path might have overshot the meeting balance.
+Continue until the first record above both earlier maxima to see
+why that smaller start is impossible. [The written proof](../research_directions/inverse-competition-2026-12-13/CORRECTION.md)
+bounds the cumulative logarithmic correction by $1/10$, using an
+exact rational computation. Applying the height hypothesis to an
+unknown nonconverging trajectory uses Bařina's external verification.
+The estimate permits a single traversal of a cycle. Repeated laps
+can accumulate further correction.
+
+## How long must a single source defend its record?
+
+The temptation after S54 is to ask whether one source wins
+forever. We can ask a finite question at each input. Use ordinary
+shortcut steps from $9n-1$, with balance equal to odd inputs minus
+even inputs. A path is **optimal** if no path from another positive
+section index, or from the same index at a different time, reaches
+its endpoint with equal balance and a better pair
+
+$$
+ (\text{number of steps},\ \text{starting index}).
+$$
+
+Compare the number of steps first. A shorter path wins even from
+a higher index. Either path may have crossed the final balance
+earlier. For endpoint $z$ and elapsed time $t$ we need only consider
+starts at most $2^t z$. Alternatively go backwards from $z$ for at
+most $t$ steps, keeping the valid branches. This is finite, though
+it can be expensive.
+
+**Theorem S55 (a sufficient horizon, Lean).** Write
+$\ell(n)=1+\lfloor\log_2 n\rfloor$. Suppose that for **each**
+positive $n$ the path from $9n-1$ reaches 1 or loses optimality
+by time $2^{22}\ell(n)$. Then Collatz holds.
+
+The universal premise is open. The measured length is that of
+the index $n$, and the clock counts individual shortcut steps.
+For example, at $n=52$ the path $467,701,1052,526,263$ ends
+at balance zero. Index 39 gives $350,175,263$ at balance zero
+in just two steps. Once the first path loses, appending any
+common continuation preserves its loss. Thus every prefix of
+a winning path also wins.
+
+**Why this handles a cycle.** Assume a failure from $X=9n-1$.
+Take its first visit to a very high balance $k$. Choose the best
+path there at that balance, starting at $Y=9m-1$ and taking $u$
+steps. This path also fails and $u\ge k$. Suppose all failures
+stay at least $N$. Each excess odd step of the original is paired
+with an excess even step, costing a factor at most $(3+1/N)/4$.
+The remaining odd steps give
+
+$$
+ Y\le X(1+1/(3N))^u,\qquad
+ \ell(m)\le\lfloor u/N\rfloor+1+\ell(X).
+$$
+
+The second estimate follows by grouping $N$ factors at a time.
+Eventually $u\ge(N-1)\ell(m)$. The winning path therefore defeats
+the proposed test at **its own** index $m$. The winners may change
+as $k$ increases. Repeated laps cause no problem. Take $N=2^{22}+1$
+from the verified interval.
+
+[Horizon.lean](../lean/Collatz/Horizon.lean) proves the implication
+as `Collatz.Optimum.criterion22`. The [cycle refinement](../research_directions/optimal-prefixes-2026-12-13/CYCLE.md)
+uses Bařina's external verification for a longer allowed horizon.
+It also treats an alternative rule allowing a longer rival from
+a smaller start. Neither result bounds convergence times or
+cycle lengths.
+
+## What happens after the input bits run out?
+
+**Theorem S56 (sparse starts).** Infinitely many powers of two
+$n$ remain optimal for more than $4\ell(n)/3$ steps, by a margin
+growing at least logarithmically in $\ell(n)$. In a separate
+family $n=5\cdot2^A$, any prescribed binary word can occur
+strictly after the first $\ell(n)$ steps while optimality persists.
+Both results hold even if the time and the starting value are
+required to be separately minimal among all positive visitors
+at equal balance. The path stays above its start after time zero.
+
+Here is the selection trick. Index $2^A$ starts with $A$ odd
+inputs, reaching $9\cdot3^A-1$. Follow its next $t$ steps and
+count their zeros $d$. Provided $A\ge3d$, try each exponent from
+$A-d+1$ to $A$ and keep the first that matches **both** the
+endpoint and the total odd count after its own initial run and
+$t$ more steps. At $A=30,t=10$ this gives exponent 27. We get
+37 protected steps with only 28 input bits.
+
+Why does changing the exponent help? Those two equalities leave
+the tail numerator of S53 unchanged. Choosing the earliest match
+gives the fewest tail zeros at that numerator. S53 now excludes
+a smaller source. A faster path even from a higher start would
+overshoot the endpoint by the multiplier estimate in
+[the construction](../research_directions/optimal-prefixes-2026-12-13/BEYOND.md).
+The selection changes balance when it changes the exponent.
+The comparison selects a new example. It does not defeat the original one at equal balance.
+
+For a prescribed $m$-bit word $U$, instead choose the tail
+$0\,1^{2m+1}U1^{m+1}$. Adjust the exponent of $5\cdot2^A$ so
+that $45\cdot3^A-1$ starts this tail. The initial 011 makes
+the required power of three congruent to 3 modulo 8, precisely
+the residue that odd powers can lift to arbitrary binary precision.
+[PowerLift.lean](../lean/Collatz/PowerLift.lean) checks this lifting
+step. The full theorem uses written arguments. S56 rules out
+a short universal deadline at the factor $4/3$ and also any
+position-independent forbidden factor after the input bits.
+
+## A negative orbit inside a pair of positive paths
+
+Cancel any common final letters of two paths meeting at equal
+balance. If the final digits now differ, the two inputs there
+satisfy $u=3v+1$. A shared digit immediately before them must
+be zero, since two odd steps would have put both at 2 modulo 3.
+
+**Theorem S57 (signed parametrization).** Suppose the two
+remaining tails are $U00,U01$, with $U$ of length $L$ and
+containing $h$ ones. Their possible positive starts are exactly
+
+$$
+ A=3\cdot2^Ld-a,\qquad B=2^Ld-a,\qquad 3^hd\equiv3\pmod4,
+$$
+
+where $d,a$ are positive integers and the signed shortcut from
+$-a$ follows $U$ to $-1$.
+
+The signed starting value is $(3B-A)/2$. The common affine
+map preserves this combination because its coefficients add to one.
+Immediately before the last two steps the combination equals
+$-1$. [Premerge.lean](../lean/Collatz/Premerge.lean) checks both
+directions in `Collatz.Premerge.classification`. In the example
+of 52 and 39 the tails begin at $1052$ and $350$, so $a=1$,
+$d=351$ and $U$ is empty.
+
+**Proposition S58 (a late merger needs edits).** Let two positive
+starts at most $X$ meet at a nonperiodic value with distinct final
+bits. Write $D$ for the edit distance of their parity words, charging
+one per insertion, deletion or substitution. With $\kappa=\log_2 3$
+their longer duration is at most
+
+$$
+ (1+\log_2(X+1))\,\frac{\kappa^D-1}{\kappa-1}.
+$$
+
+Each matching run of length $r$ needs a difference of states
+divisible by $2^r$. The states cannot coincide earlier. Unequal
+remaining times would make the endpoint periodic, and equal
+remaining times would force equal final bits. At maximum clock
+$p$ the two states are below $(X+1)(3/2)^p$. The next edit
+therefore leaves the clock at most $\kappa p+1+\log_2(X+1)$.
+Iterate this inequality from zero.
+
+A different count ignores the leading length excess and compares
+the remaining letters from the right. Assume a shorter section
+rival and the floor $4n-1\ge16384$ throughout the original path.
+With exactly one mismatch, the [classification and finite proof](../research_directions/optimal-prefixes-2026-12-13/EDIT.md)
+leave four possible pairs $R,j$ for the two words
+$R\,0^j1^u00$ and $0^j1^u01$.
+
+| $R$ | $j$ | Example indices $n,m$ with $u=4$ |
+|---|---:|---:|
+| 11 | 0 | 4160, 3120 |
+| 0111 | 0 | 4295, 2416 |
+| 110011 | 0 | 7092, 2992 |
+| 11101010 | 1 | 15496, 4903 |
+
+The third row already loses on its first four letters, 1100,
+by the first row with $u=0$. Three tests suffice for existence.
+The finite proof uses [an exact checker](../research_directions/optimal-prefixes-2026-12-13/check_edit.py).
+The existence of a rival with any number of differences remains open.
+
+## Marking the steps that might need a tree rank
+
+Write $h_j$ for the number of odd inputs among the first $j$
+shortcut steps from $x$. Start at score zero and add two at an
+odd input, subtract three at an even one. Mark $x>32$ if the score
+stays strictly positive at every step through $\lfloor\log_2 x\rfloor$.
+The three-letter test accepts 110 and rejects 101, although they
+have the same counts.
+
+**Theorem S59 (time between marks).** Suppose the first $t$
+inputs from $x$ exceed 32. If $V$ of them are marked, then
+
+$$
+ t\le b(x)+33V,\qquad b(x)=\lfloor\log_2(x^{32})\rfloor .
+$$
+
+At an unmarked input above 32 there is a prefix of length
+$j\le\lfloor\log_2 x\rfloor$ with $5h_j\le3j$. As long as the
+inputs exceed 32, every odd multiplier is at most $97/64$.
+Together the steps give $2^j(T^jx)^{32}\le x^{32}$, so the budget
+$b$ pays for the whole prefix. If the clock ends earlier, its
+remaining length is already covered by $b(x)$. At a mark we spend
+one step and the budget can rise by at most 32. See the
+[proof in Lean](../lean/Collatz/Excursion.lean).
+
+Thus a positive input reaches a mark or the base $[1,32]$ within
+$b(x)$ steps. From a mark take one step, then perform the same
+bounded search. Call the result $J(x)$. For example,
+
+$$
+ 63\longrightarrow95\longrightarrow91\longrightarrow103 .
+$$
+
+This is a separate clock from the landing map and the record map.
+[Lean checks](../lean/Collatz/ExcursionReturn.lean) that a well-founded
+decrease on all mark-to-mark jumps suffices. Given positive ordinal
+labels on marks and zero on the base, let $z$ be the next mark
+or base point including the current input, and let $d$ be its
+distance. Then $\omega\cdot\alpha(z)+d$ decreases on every step
+before the base. A jump may reset the finite part.
+
+**A test for a tree encoding.** In binary the first jump inserts
+a zero, taking 111111 to 1011111. For every $m\ge6$ the same
+immediate jump takes $1^m$ to $10\,1^{m-1}$. Both points are
+marked. A rank that can only increase or stay equal on digit
+insertion fails this test. A useful tree construction would have
+to let arithmetic reorganize the tree. [The full note](../research_directions/optimal-prefixes-2026-12-13/HYDRA.md)
+explains why the order of siblings also matters.
+
+## What would force unbounded ordinal degree?
+
+A single terminating run has a finite countdown. If all runs
+terminate, one can compute a rank simply by running to 1.
+To ask a noncircular question we choose **primitive recursive**
+(PR) rank computations. These allow composition, iteration for
+a specified number of steps and bounded search. This is one
+precise choice of permitted computations.
+
+**Theorem S60 (fixed tuples and missed decreases).** A PR
+bound on all shortcut stopping times is equivalent to a PR rank
+below $\omega^k$ for some fixed $k$ on the marked returns. In
+that case a PR natural-valued rank already suffices. The time
+bound still follows if a PR $k$-tuple is allowed to fail to
+decrease on at most $r(y)$ mark-to-mark transitions from each
+initial mark $y$, with $r$ primitive recursive.
+
+A rank below $\omega^k$ has $k$ natural coefficients. Compare them
+from highest to lowest. For example, a pair $(a,b)$ represents
+$\omega a+b$. If it decreases at every jump, then within $b+1$
+jumps the first coordinate must drop or the run must end. Read
+the new second coordinate and repeat. At most $a+1$ such blocks
+are needed, even if the second coordinate can reset very high.
+The same argument works by induction on any **fixed** dimension.
+Iterate the resulting deadline $r(y)+1$ times. A path continuing
+through all those blocks would miss at least one decrease per
+block. Convert the deadline back to shortcut time by S59.
+Conversely bounded search gives the exact remaining time once
+a PR time bound is available.
+
+**Theorem S61 (widely separated states).** Fix any nondecreasing
+PR functions $G,L$. One can select a PR decidable set $S$ of marks
+such that
+
+$$
+ y<z\text{ in }S\implies z>G(y),\qquad
+ y\in S\implies T^j y>y\quad(1\le j\le y+L(y)).
+$$
+
+**Assuming no nontrivial cycles**, a PR bound on the missed
+decreases of one fixed PR tuple just on paths starting in $S$
+would give a global PR time bound. The comparisons include later
+marks outside $S$.
+
+For example set $G(y)=L(y)=2^y$. Assign to each input $x$ its
+own band $(B,2B]$ above $x$, with successive bands as far apart
+as required. If the trajectory reaches a sufficiently high value,
+take the minimum after the last visit at or below $B$ before that
+rise. It is at most $2B$ and has a long excursion ahead, since
+no step more than doubles. A bounded search selects one such
+witness per band. If it finds none, either the original path has
+finished within the bound or a state repeats. This is where the
+cycle hypothesis enters. The search is intentionally enormous.
+
+Suppose now that all starts terminate but no fixed PR tuple
+works. Write a proposed decreasing ordinal as $\omega^k Q+R$
+with $R<\omega^k$ and PR low coefficients. Whenever $R$ fails
+to decrease, $Q$ must strictly drop. For each fixed $k$ and
+every proposed PR budget $r$, infinitely many $y$ in the selected
+set would need **more than $r(y)$ changes in the high part**.
+Finitely many exceptions could be absorbed by a constant.
+This conditional conclusion does not establish that any such
+starts exist.
+
+**Theorem S62 (a test on original sources).** Choose a PR horizon
+$D(n)$. Retain $n$ if no smaller positive start reaches any of its
+states through time $D(n)$ within that same time allowance on the
+other path. A PR time bound on the retained starts implies a
+global PR time bound, with no cycle hypothesis.
+
+Indeed either a start is retained or it meets a smaller start
+within the budget. In the latter case add the budget to the time
+already sufficient for smaller starts, allowing one extra step
+if the meeting is on the cycle of 1. Sum the bounds by primitive
+recursion. The [first overrun proof](../lean/Collatz/FirstOverrun.lean)
+also excludes late visitors. This test concerns starting points.
+Each selected state in S61 already has a smaller visitor in its
+own history. The [extended argument](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md)
+and [Lean inventory](../lean/README.md#finite-tuples-and-sparse-tests)
+distinguish these reductions.
 
 ## Reading and continuation map
 

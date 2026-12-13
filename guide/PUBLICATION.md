@@ -1,5 +1,44 @@
 # Publication record
 
+## Sparse returns and ordinal degree · 13 December 2026
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues with
+[the marked return](https://github.com/vkuncak/collatz/tree/372c1a1d1cf79e75d4becaff473f29d245a0af62/lean)
+and [the tuple and sparsity proofs](https://github.com/vkuncak/collatz/tree/b356cdfdd4a8b8b57424101dc4e7f3b4148c1eeb/lean).
+[Report Part XIV](https://github.com/vkuncak/collatz/tree/fd7a73bc099b11c8e57a134a18887daa99a6d1e4/research_report)
+is the new catalogue baseline for S59–S62 and D26. See §§3.16,
+4.39–4.40, 6.24 and 9.2. [Verification](VERIFICATION.md)
+records the scope of the numerical and logical checks.
+The 21 guide-internal PDF links point to the [reviewed edition](https://github.com/vkuncak/collatz/tree/1ef68810f3d3fea7152682d8c7d4b3a3d535455c/guide).
+Pinning them preserves the text and rendered pages.
+
+## Optimal prefixes and finite horizons · 13 December 2026
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues from
+[the earlier edition](https://github.com/vkuncak/collatz/tree/6326e3cd2207a630d2dde2fb1f9e5d42c9241efd/guide).
+[Research checkpoint](https://github.com/vkuncak/collatz/tree/24f929377544ae616865df9eac5d38e6b4b05648)
+includes six more Lean modules, three Python checks and written
+proofs. [Report Part XIII](https://github.com/vkuncak/collatz/tree/18707332f54206ef0605b0fbc4335155057c25e8/research_report)
+is the catalogue baseline for S55–S58 and D24–D25. Read §§3.15,
+4.36–4.38, 6.23 and 9.2 for context. [Verification](VERIFICATION.md)
+records the scope and checks. The 21 guide-internal PDF links
+point to the [reviewed guide](https://github.com/vkuncak/collatz/tree/20921cad91db0e927456ca2d7264771b4b74d859/guide).
+The second build preserves all page text and rendered pixels.
+
+## Inverse competition and exact rates · 13 December 2026
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) starts at the
+[merge of #59](https://github.com/vkuncak/collatz/commit/6ecda36918e14a55f3557c481b76c067361ec8ac).
+[Research snapshot](https://github.com/vkuncak/collatz/tree/b714e8dee13b23d0b893ebb4d3773f1cf7b9a30f)
+contains the seven new Lean modules and the written arguments.
+[Report Part XII](https://github.com/vkuncak/collatz/tree/95bd26a441c7ba9f8e5f1ee2912c35be72866119/research_report)
+is the source for S51–S54 and D22–D23. Section 3.14 compares
+the preprints. [Verification](VERIFICATION.md) records the proof
+scope and the checks on the reading editions. The 21 PDF links
+into the guide point to the [reviewed edition](https://github.com/vkuncak/collatz/tree/ecd46225df6ae77f767139ab9e8a89549a2f95ca/guide).
+The second build changes the destinations and preserves the
+rendered pages.
+
 ## Sequences and least predecessors · 13 December 2026
 
 [PR #59](https://github.com/vkuncak/collatz/pull/59) continues on the

@@ -11,7 +11,7 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Sequences and Least Predecessors},
+  pdftitle={Collatz Reduction Certificates: Sparse Returns and Ordinal Degree},
   pdfauthor={Collatz Ordinal Research Project},
   pdfsubject={Pointwise restrictions, affine comparisons and relative density in Collatz dynamics}
 }
@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/48e9ceb0dc7ea19953f897e289148dd5e19d59de/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/b356cdfdd4a8b8b57424101dc4e7f3b4148c1eeb/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,12 +50,12 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{48e9ceb0dc7e}}
+\newcommand{\snapshot}{\texttt{b356cdfdd4a8}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Sequences and least predecessors}
+  \large Sparse returns and ordinal degree}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{13 December 2026\\[3pt]\small Exact first arrivals, digit counts and record paths\\
+\date{13 December 2026\\[3pt]\small Ordered excursions and the cost of a missed decrease\\
   \small Research snapshot \snapshot}
 
 \begin{document}
@@ -84,7 +84,13 @@ sieves, proof evaluation and distributed computation.
 
 Part XI specifies two clocks on terminating paths, rules out ranks
 based on fixed digit windows and bounds the deficit on least record
-paths independently of depth.
+paths independently of depth. Part XII sharpens the deficit to one,
+embeds arbitrary words on least paths and determines the exponential
+rates for least sources and distinct odd images. Part XIII gives
+a sufficient finite test at each index, examples that survive
+past the input bits and a signed description of mergers.
+Part XIV isolates the cost of exceptional visits and bounds the
+time allowed by fixed ordinal degree on selected trajectories.
 
 The original universal convergence problem remains open. We distinguish
 it from convergence after sparse changes to the map, for which Part IX
@@ -103,7 +109,7 @@ validation are supplied alongside this document in
 \normalsize
 \newpage
 \begingroup
-\small
+\linespread{0.96}\small
 \setlength{\parskip}{0pt}
 \setcounter{tocdepth}{2}
 \tableofcontents
@@ -229,6 +235,18 @@ validation are supplied alongside this document in
 \part{Sequences and least predecessors}
 \input{sections/sequence_patterns}
 \input{sections/record_sequences}
+
+\clearpage
+\part{Inverse competition and exact rates}
+\input{sections/inverse_competition}
+
+\clearpage
+\part{Optimal prefixes and finite horizons}
+\input{sections/optimal_prefixes}
+
+\clearpage
+\part{Sparse returns and ordinal degree}
+\input{sections/finite_tuples}
 
 \clearpage
 \part*{Appendices}

@@ -3,6 +3,12 @@ import Collatz.Loops
 /-!
 # Two exits and arbitrarily large expanding jumps
 
+The two exceptional inputs in the section are 20 and 128. Their next
+stop is 1. To verify the latter, halve 128 repeatedly. All intermediate
+powers of two miss $S$. At the opposite extreme, $x+1$ containing many
+factors of 2 can force a long upward run before the next visit. The
+calculation `landing_burst` isolates the last two steps of that run.
+
 These computations use only the first-hit contract, without assumptions
 on convergence or on the existence of cycles.
 -/

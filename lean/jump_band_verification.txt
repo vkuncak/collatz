@@ -1,0 +1,43 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+'Collatz.Excursion.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.growth_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.suffix_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.jump_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.jump_prefix_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Excursion.jump_growth_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FloorRank.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FloorRank.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FloorRank.First.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FloorRank.target_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FloorRank.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FloorRank.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FloorRank.miss_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FloorRank.miss_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.JumpBand.cases_of_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.JumpBand.table._native.native_decide.ax_1_1✝]
+'Collatz.JumpBand.low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.JumpBand.table._native.native_decide.ax_1_1✝]
+'Collatz.JumpBand.low_miss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.JumpBand.table._native.native_decide.ax_1_1✝]
+'Collatz.JumpBand.low_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.JumpBand.table._native.native_decide.ax_1_1✝]
+'Collatz.JumpBand.flat_miss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Collatz.JumpBand.table._native.native_decide.ax_1_1✝]
+'Collatz.Arrivals.persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Arrivals.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Arrivals.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Arrivals.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Arrivals.unchanged_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Arrivals.period_of_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Arrivals.repeat_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Arrivals.protected_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]

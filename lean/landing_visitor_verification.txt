@@ -1,0 +1,11 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+'Collatz.LandingBalance.shifted_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.has_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.scale_cost_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.scale_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.even_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.short_visitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.protected_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.flat_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.lap_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]

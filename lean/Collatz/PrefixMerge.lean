@@ -5,6 +5,17 @@ import Collatz.Adjacent
 /-!
 # Pruning a whole family of mergers before splitting binary classes
 
+Write $x+1=2^a u$ with $u$ odd and $a>0$. When $3^a u\equiv1\pmod4$,
+the walks from $x$ and $x-1$ agree at time $a+2$. For example, from
+3 and 2 the values at time four are both 2. The test can eliminate a
+whole branch before it splits again.
+
+`checked22` evaluates the optimized sieve in the kernel. `reaches22`
+and `ordinary22` then certify all positive starts through $2^{22}$.
+The separate native driver uses a faster evaluator and its additional
+trust assumption. The general soundness implication is independent
+of the choice of evaluator.
+
 For x = 2^a u - 1 with u odd, two even steps after the first odd run
 give a meeting with x-1. Otherwise start the prefix checker at time a+2
 on the appropriate residue of u mod 4. All comparisons use the original x.

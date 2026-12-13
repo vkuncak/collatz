@@ -1,0 +1,6 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+'Collatz.LandingBalance.unequal_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.shorter_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.two_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.suffix_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.LandingBalance.suffix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

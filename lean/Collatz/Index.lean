@@ -2,7 +2,35 @@ import Collatz.Landing
 import Collatz.Compression
 import Collatz.Branches
 
-/-! # Return dynamics on natural indices
+/-!
+# Return dynamics on natural indices
+
+## A map on ordinary indices
+
+Every visit is uniquely $x=27k+20$. Its index is the quotient
+$\lfloor x/27\rfloor$. Send $k$ to the quotient of $L(27k+20)$ and call
+the resulting map $F$, written `indexStep`. The return from 47 to 182
+reads simply $F(1)=6$.
+
+Dividing both 1 and 20 by 27 gives zero. This deliberate identification
+works because 20 goes to 1 and $F(0)=0$. Use `indexStep?` when the
+distinction matters. It returns `none` exactly at indices 0 and 4.
+The universal assertion “every index reaches zero” is equivalent to
+Collatz, and positive periodic indices correspond to nontrivial cycles.
+
+## Exercise 2.1
+
+**Statement.** The shortest branch sends $8m+7$ to $9m+8$. What raw
+numbers and shortcut steps does the case $m=0$ represent?
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+The input is $27\cdot7+20=209$. We get
+$209\to314\to157\to236$. The two intermediate remainders are 17 and
+22, so this is a first return. The output is $27\cdot8+20$.
+
+</details>
 
 The exact map distinguishes a visit to 20 from termination at 1.
 The natural self-map identifies those two states. They have identical

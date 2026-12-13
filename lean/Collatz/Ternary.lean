@@ -3,6 +3,12 @@ import Collatz.Lift
 /-!
 # Moving the endpoint of an actual word
 
+Fix any finite initial parity word by keeping the input unchanged
+modulo $2^n$. A multiple of $3^d$ in the displacement also preserves
+ternary information. `terminating_lift` gives arbitrarily large
+convergent starts $x+2^n3^d m$ in that progression. A finite observation
+can therefore be shared by a convergent path even if it looks unusual.
+
 Powers of two times any unit visit every unit residue modulo 3^d.
 We use natural numbers throughout. The arithmetic statement gives
 an *upward* lift, with an arbitrarily large lift parameter.

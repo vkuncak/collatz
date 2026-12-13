@@ -3,6 +3,32 @@ import Std
 /-!
 # Positive Collatz orbits
 
+Write down a positive integer. If it is even, divide it by two. If it is
+odd, multiply by three and add one. Repeat. The **Collatz conjecture**
+says that every positive start eventually visits 1. We keep applying the
+rule even at 1, so a visit to 1 begins the familiar loop
+$1\to4\to2\to1$. No general proof is known.
+
+An odd input always gives an even output. The shortcut map $T$ does the
+forced division immediately. Compare the two clocks starting at 7.
+
+| Map | Successive values | Steps to 26 |
+| --- | --- | --- |
+| ordinary | 7, 22, 11, 34, 17, 52, 26 | 6 |
+| shortcut | 7, 11, 17, 26 | 3 |
+
+$$
+T(x)=\begin{cases}
+x/2 & x\text{ even},\\
+(3x+1)/2 & x\text{ odd}.
+\end{cases}
+$$
+
+Open the Lean layer below. `Nat` includes 0, `%` computes a remainder,
+and division of natural numbers rounds down. Both divisions here are
+exact. `def` introduces a definition. `theorem` gives a statement and,
+after `:= by`, instructions that build a proof checked by Lean.
+
 We use natural numbers for executable arithmetic. All orbit theorems about
 the Collatz problem require positive starts. The value at zero is harmless.
 -/
@@ -14,6 +40,20 @@ def ordinary (x : Nat) : Nat := if x % 2 = 0 then x / 2 else 3 * x + 1
 
 /-- The shortcut map includes the obligatory halving following an odd step. -/
 def T (x : Nat) : Nat := if x % 2 = 0 then x / 2 else (3 * x + 1) / 2
+
+/-!
+## From a computation to a conjecture
+
+The notation $f^t(x)$ means “apply $f$ exactly $t$ times to $x$.”
+`orbit f t x` implements that instruction. Time zero leaves $x$ alone.
+We abbreviate `orbit T` to `walk` throughout the book.
+
+Read `Reaches f x y` as “some time takes $x$ to $y$.” In Lean `∃` means
+“there exists” and `∀` means “for every.” In the conjecture the time is
+chosen **after** the start. There is no requirement that one time work
+for all starts. `Prop` is the type of statements, and `↔` means that
+each side implies the other.
+-/
 
 /-- Iteration counted in applications of the supplied map. -/
 def orbit (f : Nat → Nat) : Nat → Nat → Nat
@@ -29,6 +69,18 @@ def Conjecture (f : Nat → Nat) : Prop := ∀ x, 0 < x → Reaches f x 1
 def CollatzConjecture : Prop := Conjecture ordinary
 
 def ShortcutConjecture : Prop := Conjecture T
+
+/-!
+A point is periodic if it comes back to itself after a **positive**
+number of steps. One return suffices, since the same deterministic rule
+then repeats. The shortcut's familiar loop contains just 1 and 2.
+A positive periodic point outside that loop would refute the conjecture.
+An orbit growing beyond every bound would also refute it.
+
+We will pay particular attention to $S=\{20,47,74,101,\ldots\}$, the
+numbers leaving remainder 20 on division by 27. In Lean `InS` expresses
+membership. The next chapter explains why it is useful.
+-/
 
 /-- A period need not be minimal. Time zero alone does not witness a cycle. -/
 def Periodic (f : Nat → Nat) (x : Nat) : Prop :=
@@ -48,6 +100,25 @@ instance (x : Nat) : Decidable (InS x) := inferInstanceAs (Decidable (x % 27 = 2
 theorem T_pos {x : Nat} (hx : 0 < x) : 0 < T x := by
   unfold T
   split <;> omega
+
+/-!
+## Cutting a walk in two
+
+The key identity is $f^{i+j}(x)=f^j(f^i(x))$. For example, starting
+at 7 we can take three steps to 26, then two to 20, or take all five
+at once. The intermediate point makes a witness for `Reaches.trans`.
+
+<details class="proof" markdown="1">
+<summary>Proof</summary>
+
+Induct on $i$. If it is zero, both sides are $f^j(x)$. Otherwise take
+one step and use the shorter identity at $f(x)$. This explains
+`generalizing x` in `orbit_add`. Since adding the times commutes, the
+two blocks of steps also commute. In particular, moving forward along a
+cycle preserves its period.
+
+</details>
+-/
 
 theorem orbit_add (f : Nat → Nat) (i j x : Nat) :
     orbit f (i+j) x = orbit f j (orbit f i x) := by
@@ -88,6 +159,24 @@ theorem Reaches.trans {f : Nat → Nat} {x y z : Nat}
   obtain ⟨i,hi⟩ := h
   obtain ⟨j,hj⟩ := g
   exact ⟨i+j,by rw [orbit_add,hi,hj]⟩
+
+/-!
+## Does the shortcut change the question?
+
+`reaches_one_iff` says that either clock reaches 1 exactly when the other
+one does. We will therefore work in shortcut time unless specified.
+
+<details class="proof" markdown="1">
+<summary>Proof</summary>
+
+Expand each shortcut arrow into one or two ordinary arrows. Conversely,
+in a finite ordinary walk ending at 1, pair each odd step with the
+following division. Its intermediate even value cannot be the final 1.
+Every remaining arrow is already a shortcut arrow. This pairing need
+not preserve visits to an arbitrary target, as 22 in our table shows.
+
+</details>
+-/
 
 theorem shortcut_step (x : Nat) : Reaches ordinary x (T x) := by
   by_cases h : x % 2 = 0

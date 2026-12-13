@@ -1,6 +1,49 @@
 # Collatz reduction certificates and rational coverage
 
-[Read the 594-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+[Collatz in Lean](../lean/book/README.md) · [Offline reader](../lean/book/Collatz-in-Lean.zip?raw=true). Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–11 connect the research to its Lean statements.
+
+[Read the 609-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+
+**[First-return predecessors and inverse optimization](landing_predecessors.md)**
+continues Part XIV outside the PDF. It includes the sharp bound of
+eleven even steps for the least predecessor, the failure of greedy
+descent and the polynomial-time inverse for two landings. See the
+[proofs](../research_directions/landing-weights-2026-12-13/README.md) and [Lean scope](../lean/README.md#two-first-returns).
+
+**Follow-up to §95, outside this PDF.** [Ranking marked returns](../research_directions/optimal-prefixes-2026-12-13/RANKING.md)
+gives an executable pair, a rank on the set of incoming sources
+and a six-class restriction on low missed jumps. [The cycle and
+landing comparison](../research_directions/optimal-prefixes-2026-12-13/CYCLE_RANKS.md) relates
+three clocks and gives bounds within a first lap. Read the
+[Lean scope](../lean/README.md#ranking-marked-returns) for the
+finite table and its axiom dependency. A uniform bound on missed
+decreases remains open.
+
+**Part XIV, pages 486–489**, continues the [605-page edition](https://github.com/vkuncak/collatz/tree/edcf37d97a57742d87ff505f150f6fa300dbbf1c/research_report). Read [the new sections](sections/finite_tuples.tex), [the tuple analysis](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md) and [the Lean inventory](../lean/README.md#finite-tuples-and-sparse-tests).
+
+| Pages | Question | Result |
+|---|---|---|
+| 486–487 | Where might a tree rank apply? | §94 defines ordered marks, accounts for shortcut time, and applies Inselmann's trajectory estimate. |
+| 487 | What follows from a rank below a fixed $\omega^k$? | §95 gives an explicit time budget even with a bounded number of missed decreases. The effectiveness interpretation assumes primitive recursive coordinates and budget. |
+| 488–489 | Can hard trajectories be isolated? | §96 selects widely spaced marked states under a separate no-cycle hypothesis, then gives a test on original sources without that hypothesis and a simultaneous residue transfer. |
+
+**Part XIII, pages 481–485**, continues the [600-page edition](https://github.com/vkuncak/collatz/tree/6326e3cd2207a630d2dde2fb1f9e5d42c9241efd/research_report). The [new proofs](sections/optimal_prefixes.tex) separate a sufficient condition checked in Lean from the open task of verifying its premise. See the [Lean inventory](../lean/README.md#optimal-prefixes) and [literature comparison](../research_directions/optimal-prefixes-2026-12-13/RELATED.md).
+
+| Pages | Question | Result |
+|---|---|---|
+| 481–482 | How long do we have to test one source? | §90 proves a sufficient linear horizon in its bit length, including repeated laps. |
+| 482–483 | Can optimality outlast the input bits? | §91 gives powers of two past the factor $4/3$ and indices of binary weight two with any prescribed later factor. |
+| 483–484 | What can two paths share before meeting? | §92 gives the signed orbit, an edit bound and three tests under a physical floor for one aligned mismatch. |
+| 484–485 | How rare are these prefixes and entry dates? | §93 proves the same root under two simultaneous minima and bounds first entries at fixed charge. |
+
+**Part XII, pages 475–480**, follows the [594-page edition](https://github.com/vkuncak/collatz/tree/6ecda36918e14a55f3557c481b76c067361ec8ac/research_report). Read [the new sections](sections/inverse_competition.tex) alongside the [literature comparison](../research_directions/inverse-competition-2026-12-13/LITERATURE.md) and [Lean inventory](../lean/README.md#inverse-competition).
+
+| Pages | Question | Result |
+|---|---|---|
+| 475–476 | Can a source lose without descending? | §86 gives a smaller competitor at every depth on an infinite family and sharpens the prefix bound to one. |
+| 476–477 | Does being least forbid an interior word? | §87 embeds every word of length $m$ in $7m+5$ bits. |
+| 477–479 | How many distinct odd images are there? | §88 proves the upper exponential endpoint of Alhawarat and Schimmelpfennig is exact using Leen's entropy theorem. |
+| 479–480 | Can density identify a least failure? | §89 distinguishes the exact survival rate from the smaller rate for outputs bounded below by a fixed proportion of the start. |
 
 **Part XI, pages 467–474**, follows the [586-page edition](https://github.com/vkuncak/collatz/tree/5fa789f84dd7b5a8860a43b18c86b23c20943a84/research_report).
 The [Lean inventory](../lean/README.md#sequences-and-record-predecessors) and [axiom check](../lean/transitions_verification.txt) distinguish formal statements from the general written arguments.
@@ -65,6 +108,6 @@ python3 tools/check_historical.py
 bash research_report/build.sh
 ```
 
-The [source manifest](source_manifest.json) pins 1,445 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/48e9ceb0dc7ea19953f897e289148dd5e19d59de). The [build record](report_validation.json) covers all 189 TeX inputs, including all 510 statement and 486 proof environments of the preceding edition verbatim. The present totals are 519 and 495 respectively.
+The [source manifest](source_manifest.json) pins 1,509 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/b356cdfdd4a8b8b57424101dc4e7f3b4148c1eeb). The [build record](report_validation.json) covers all 192 TeX inputs, including all 537 statement and 513 proof environments of the preceding edition verbatim. The present totals are 544 and 520 respectively.
 
 The [sparse verification](../lean/sparse_verification.txt) and [modification verification](../lean/modification_verification.txt) are separate Lean 4.37.0-rc1 runs. That earlier replay covers 38 modules. Part X uses [the shifted-run receipt](../lean/shift_verification.txt) and the separate [interval](../lean/prefix_merge_verification.txt) and [lifting](../lean/prefix_lift_verification.txt) replays. The [new proof notes and commands](../research_directions/sparse-descent-2026-12-12/README.md) identify the finite certificates and the ordinary mathematical arguments. Historical integrity checks do not rerun the historical Lean projects or any external verification of convergence.

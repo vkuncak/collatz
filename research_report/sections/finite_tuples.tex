@@ -1,0 +1,274 @@
+\section{Ordered excursions and the time between them}
+
+Could a tree rank be needed only at rare events, leaving typical
+trajectories to ordinary drift? We give such a division of the
+work, without constructing the missing rank. Throughout this part
+$\tau(x)$ is the first shortcut time at 1, possibly infinite. The
+return here differs from both the landing map and the record clock.
+
+Write $h_j(x)$ for the odd count in the first $j$ steps and
+$k(x)=\lfloor\log_2 x\rfloor$. Mark $x$ when
+\[
+ x>32,\qquad 5h_j(x)>3j\quad(1\le j\le k(x)).
+\]
+Call the set of marks $E$. In order, add two for each odd
+input and subtract three for each even one. The score must stay
+positive. For example $110$ passes the length-three test and
+$101$ fails it.
+
+\begin{theorem}[Time charged to visits]
+Let the first $t$ inputs from $x>0$ all exceed 32. With $V$ visits
+to $E$ among those inputs, counted with multiplicity,
+\[
+ t\le b(x)+33V,\qquad b(x)=\lfloor\log_2(x^{32})\rfloor.
+\]
+\end{theorem}
+\begin{proof}
+At an unmarked input above 32 choose a witness $j\le k(x)$
+with $5h_j\le3j$, $j>0$. If the remaining time is shorter, $b(x)$
+covers it. Otherwise, since $97^{96}\le32^{96}2^{155}$,
+\[
+ (T^j x)^{96}\le 2^{-96j}(97/32)^{96h_j}x^{96}
+ \le2^{-3j}x^{96}.
+\]
+Taking cube roots gives $j+b(T^jx)\le b(x)$. At a mark take one
+step and use $b(Tx)\le b(x)+32$. Induction on the remaining time
+proves the estimate, with any skipped visits increasing the allowance.
+\end{proof}
+
+Every positive input therefore reaches $[1,32]\cup E$ by time
+$b(x)$. From a mark take one step and search for at most $b(Tx)$
+further steps. Denote the returned value by $J(x)$. This always
+terminates. A well-founded decrease from $x$ to $J(x)$ whenever
+$J(x)>32$ suffices. For positive ordinal labels $\alpha$ on marks,
+extended by zero on the base, the label at any positive input can
+be taken as $\omega\cdot\alpha(z)+d$, where $z$ is its next mark
+or base point, including the input itself, and $d$ its distance.
+An unmarked step decreases $d$. A marked step lowers the leading
+part.
+
+The executable map begins $63\to95\to91\to103$ on one example.
+For every $m\ge6$, $2^m-1$ and its successor $3\cdot2^{m-1}-1$
+are marked. Their tested parity words are $1^{m-1}$ and $1^{m-1}0$.
+Their ordinary binaries are $1^m$ and $10\,1^{m-1}$. Thus a
+label monotone under binary insertion cannot suffice, even if
+it stores the full order. In the
+\href{https://doi.org/10.1112/blms/14.4.285}{Kirby--Paris hydra}
+a cut can replace one branch by many lower-ranked copies.
+A comparable construction here would have to reorganize the tree
+on the actual transitions.
+
+\begin{proposition}[Typical trajectories before the first small value]
+For every fixed $0<\epsilon<1$, on a natural-density-one set of
+$n$ the trajectory reaches $[1,n^\epsilon]$ within $O(\log n)$
+steps without a marked input before that visit.
+\end{proposition}
+\begin{proof}
+Use \href{https://arxiv.org/abs/2402.03276v3}{Inselmann's Theorem 1.1}
+with $\delta=\epsilon/100$, $L=\log_2 n$ and
+$\gamma=1-\log_2\sqrt3$. The bounds
+$2^{-\gamma i}n^{1-\delta}\le x_i=T^i n\le
+2^{-\gamma i}n^{1+\delta}$ hold simultaneously through $L/\gamma$.
+The final integer time gives $x_i\le 2^\gamma n^\delta<n^\epsilon$
+for large $n$. If $x_i>n^\epsilon$, put $r=\lfloor\epsilon L/2\rfloor$.
+Then $1\le r\le k(x_i)$ and $i+r\le L/\gamma$ since
+$\gamma i<(1+\delta-\epsilon)L$. A mark would imply
+\[
+ 2^{-\gamma r}3^{r/10}<3^{h_r(x_i)}2^{-r}
+ \le x_{i+r}/x_i\le 2^{-\gamma r}n^{2\delta}.
+\]
+This contradicts $(\epsilon/20)\log_2 3>2\delta$ for large $n$.
+No density-one statement at the dynamically selected smaller
+input is used.
+\end{proof}
+\source{research_directions/optimal-prefixes-2026-12-13/HYDRA.md}
+\source{lean/Collatz/ExcursionReturn.lean}
+
+\section{What a fixed ordinal degree can buy}
+
+Each terminating trajectory admits a finite countdown. If all
+trajectories terminate, unrestricted simulation computes their
+remaining times. A question about necessary ordinal size therefore
+needs a restriction on the computation. We choose primitive recursive
+(PR) coefficients. A value below $\omega^k$ is represented by a
+$k$-tuple of natural numbers, most significant coefficient first.
+The dimension $k$ is fixed across inputs.
+
+\begin{lemma}[Missed decreases]
+For a PR sequence of such tuples, including any PR dependence on
+an input parameter, one can compute a PR time by which at least
+$r$ transitions have failed to decrease lexicographically. Here
+$r$ can itself depend on the input by a PR rule.
+\end{lemma}
+\begin{proof}
+For zero coordinates put $b_0(s)=s+1$. If the bound for the
+sequence of tails is $g(s)$, define the next bound at $s$ by
+iterating $g$ from $s$ one more time than the first coordinate
+at $s$. If the whole sequence decreased strictly at every step
+in that interval, every block $[t,g(t))$ would force at least
+one strict decrease of the first coordinate, since the tail
+cannot decrease throughout. The first coordinate would be
+exhausted. This constructs $b_k$ by primitive recursion at each
+fixed dimension. Iterating $b_k$ from zero $r$ times gives $r$
+disjoint blocks with a missed decrease in each.
+\end{proof}
+
+Compare \href{https://arxiv.org/abs/1407.4692}{Berardi, Oliva and
+Steila, Lemma 3.3} for one block, and
+\href{https://arxiv.org/abs/1512.08622}{Steila and Yokoyama,
+Corollary 6.6} on transition invariants with PR bounds.
+The length theorem of
+\href{https://arxiv.org/abs/1407.5896}{Schmitz, Theorem 3.3}
+treats controlled ordinal descents. Allowing variable finite
+degree below $\omega^\omega$ can already produce Ackermannian
+lengths in abstract examples. This does not give a lower bound
+for Collatz.
+
+\begin{theorem}[Fixed-degree equivalence]
+A PR bound on $\tau$ on the positive integers, a PR natural
+countdown decreasing before 1, and a PR fixed-dimensional tuple
+decreasing between successive marks are equivalent. In the third
+condition one may even allow a PR bound in the initial mark on
+the number of missed decreases before the base.
+\end{theorem}
+\begin{proof}
+A bound permits bounded search for the exact time, which works
+on steps and jumps. Conversely reach the first mark or base by
+the preceding deadline. On the sequence of successive jumps
+apply the lemma with one more than the allowed misses. The base
+must have been reached by then. For the calculation extend the
+jump and tuple functions after exit by any PR rules. Each jump
+has a PR time bound and a PR value by bounded iteration. Sum
+the individual time allowances up to the computed deadline
+and add 100 for the verified base.
+\end{proof}
+
+\section{Selecting widely separated trajectories}
+
+\begin{theorem}[Arbitrary prescribed gaps and ascent lengths]
+For any nondecreasing PR functions $G,L$, there is a PR decidable
+set $S$ of marks such that
+\[
+ y,z\in S,\ y<z\ \Longrightarrow\ G(y)<z,\qquad
+ y\in S\ \Longrightarrow\ T^j y>y\quad(1\le j\le y+L(y)).
+\]
+Assuming absence of nontrivial positive cycles, a PR bound on $\tau$
+restricted to $S$ gives a global PR bound. So does a PR bound on
+missed decreases of one fixed PR tuple on the jump paths starting
+in $S$, including their subsequent marks outside $S$.
+\end{theorem}
+\begin{proof}
+Put $B_0=33$, $B_{x+1}=2B_x+1+G(2B_x)$. For $x>0$ use
+$B=B_x$, $l=2B+L(2B)$ and $H=2B\,2^l+1$. Select the latest
+state through time $H$ from $x$ lying in $(B,2B]$ and followed
+by $l$ strictly higher values. Return zero when absent. This
+bounded search gives at most one positive choice per band.
+For membership of $y$ in the set of positive choices, test only
+$x<y$. The band spacing gives the gaps and the strict floor
+forces the mark by the contraction estimate of \S94.
+
+If $\tau(x)>H$, the first $H+1$ states are distinct by the cycle
+hypothesis. Some $T^t x$ with $t\le H$ is at least $H$. After the
+last visit at or below $B$ before that time, take the rightmost
+minimum through time $t$. The first step across $B$ gives the
+upper bound $2B$ on this minimum. More than $l$ steps remain,
+since no step more than doubles. Hence a choice exists. With
+$f$ bounding $\tau$ on $S$, use $H+f(y)$ for the global budget,
+where $y$ is the returned value, possibly zero. The preceding
+lemma gives the variant for missed decreases.
+\end{proof}
+
+Suppose all trajectories terminate but no fixed PR tuple suffices.
+For every choice of $G,L$, every fixed PR tuple and every PR
+budget $r$, infinitely many $y\in S$ must incur more than $r(y)$
+missed decreases. A constant would absorb finitely many exceptions.
+In a decreasing label $\omega^k Q+R$ with $R<\omega^k$, a missed
+decrease of the $k$ low coefficients forces a strict decrease of
+$Q$. Thus for PR-coded Cantor polynomials it is the frequency of
+higher changes that would have to defeat every PR allowance.
+This implication does not assert that such inputs exist.
+\source{research_directions/optimal-prefixes-2026-12-13/TUPLES.md}
+\source{lean/Collatz/Resets.lean}
+
+\begin{proposition}[A second test without a cycle hypothesis]
+Fix a PR horizon $D(n)$. Retain $n$ if its first $D(n)+1$ states
+avoid all states through time $D(n)$ from any smaller positive
+start. A PR time bound on retained starts implies one on all starts.
+\end{proposition}
+\begin{proof}
+Replace the proposed bound by its running maximum $F$. Put $A(0)=0$
+and $A(n)=A(n-1)+F(n2^{2D(n)})+D(n)+2$. If there is a least
+$n$ missing $A(n)$, no smaller start can visit any of the indicated
+states even at an unrestricted time. It finishes by $A(n-1)$,
+so at a meeting either that much time suffices from the meeting
+or the state is already 1 or 2. This contradicts the missed
+deadline. Thus $n$ is retained and $\tau(n)\le F(n)\le A(n)$,
+also impossible.
+\end{proof}
+
+A stronger exclusion holds at the first overrun. Write $d=D(n)$.
+Any positive $m$ meeting a state of $n$ through time $d$ within
+$d$ steps of its own must also miss $F(m)$. Indeed $m\le n2^{2d}$
+by the two stepwise size bounds. The same comparison from the
+meeting gives the claim. Changing the additive constant $A(0)$
+forces the first overrun beyond any finite list if all starts
+terminate and no PR bound exists.
+
+\paragraph{Two different uses of sparsity.}
+Every selected $y$ in the band construction has a smaller visitor
+to $y$ itself, namely its source $x$. The finite competitor test
+works on the original inputs. It does not demand fresh starts
+inside the selected set. With horizon at least
+$10^{11}\lceil\log_4 n\rceil$, the uniform image sieve of Part IX
+bounds the retained count in every interval of length $h\ge2$
+by $O(h^{H_2(\log_3 2)-10^{-10}})$.
+
+\begin{proposition}[The same stopping time in every residue class]
+For each modulus $M\ge1$ there are explicit PR constants $A,C$
+depending on $M$ such that if $\tau(n)>v_2(n)+A+1$, every
+class modulo $M$ contains a positive $u\le Cn$ with
+$\tau(u)=\tau(n)$. The representatives can all meet $n$ at
+the same clock time with a common odd count among themselves.
+\end{proposition}
+\begin{proof}
+Factor $M=2^k3^dq$, $\gcd(q,6)=1$, let $f$ be the order of
+2 modulo $q$ (one for $q=1$), and set
+\[
+ s=1+v_3(f),\quad H=k+s+q,\quad
+ R=\operatorname{lcm}(2\cdot3^{d+H-1},f).
+\]
+Take $J$ least with $2^J>3^HM$, $A=k+HR+J$,
+$b=v_2(n)+1$ and $y=T^{b+A}n$. At least one odd step has
+occurred, so $3\nmid y$. For each $1\le a\le M$ put
+$z=T^k a$, $o=h_k(a)$, $r=H-o$ and $t=b+A-k$.
+By the two-count construction of \S82, since $r\ge s+q-1$,
+there are positions modulo $R$ satisfying
+\[
+ \sum_{i=1}^r3^{r-i}2^{p_i}
+ \equiv2^ty-3^rz\pmod{q3^{d+H}} .
+\]
+Choose the least nonnegative first position and then least
+strictly increasing representatives. The last is below $rR$.
+The affine equation then gives an integral start congruent to
+$a$ modulo $M$ with legal parity bits. There are at least $J$
+final even steps. Undoing them gives $2^Jy$. Each inverse odd
+step retains at least a third of its input, so all values before
+this run exceed $\max(M,y)$. Arrival at $y>1$ is therefore first
+and there has been no earlier 1. Finally
+$2^bT^b n=3n+2^{v_2(n)}\le4n$, so the starting value is at most
+$2^{b+A}y\le4^{A+1}n$. The order and position searches are
+bounded, giving the claimed effectivity.
+\end{proof}
+A PR time bound on any one complete progression therefore gives
+a global one by taking a running maximum through $Cn$ and allowing
+the initial $b+A$ steps. This does not preserve the property
+of having no smaller visitor.
+
+The Lean checks cover the finite inequalities, deadlines, selection
+and time transfers. The interpretation using closure of primitive
+recursion, the typical-trajectory application and the progression
+argument use written proofs. No proof-theoretic ordinal for the
+conjecture is identified.
+\source{research_directions/optimal-prefixes-2026-12-13/PROGRESSIONS.md}
+\source{lean/excursion_verification.txt}
+\source{lean/thin_verification.txt}

@@ -1,0 +1,358 @@
+\section{A finite horizon for one source}
+\label{optimal:horizon}
+
+The small density in \S89 does not decide what happens to a single
+integer. Ask instead how long the same source can keep winning
+comparisons, measured against the number of bits that specify it.
+The following change lets cycle laps enter the comparison on the
+same terms as simple paths.
+
+Start the shortcut at $X=9n-1$ for $n>0$. At time $t$ let $h$ count
+the odd inputs and put $b=2h-t$. A rival starts at $Y=9m-1$ for
+$m>0$ and reaches the same endpoint at the same balance $b$.
+It may have crossed $b$ before. Call the prefix \emph{optimal}
+if $(t,n)$ is lexicographically minimal among all such paths.
+At equal balance, saving one odd input saves two steps. A faster
+rival wins even if it starts higher. Write $\ell(n)=1+\lfloor
+\log_2 n\rfloor$. We include the empty prefix.
+
+\begin{lemma}[Prefix closure]
+Every path has an optimal representative for its final comparison.
+Every prefix of that representative is optimal. The test at a
+specified finite time is decidable.
+\end{lemma}
+\begin{proof}
+To reach $z$ in at most $t$ steps a source is at most $2^tz$.
+Minimize over the resulting finite set, which contains the given
+path. A better prefix would give a better whole path by appending
+the common suffix. This uses the absence of first-hit constraints.
+\end{proof}
+
+\begin{theorem}[Finite horizon, checked in Lean]
+Suppose all positive integers below $N\ge2$ converge. It suffices
+for Collatz that for each $n>0$, by time $(N-1)\ell(n)$ the path
+from $9n-1$ has reached 1 or lost optimality. In particular one
+can take the time $2^{22}\ell(n)$ unconditionally in this implication.
+\end{theorem}
+\begin{proof}
+If Collatz fails there is a failing section start $X$ by \S84.
+Choose its first visit to an arbitrarily high balance $k$.
+Select an optimal representative from $Y$ of length $u$ with $a$
+odd inputs. It also fails, and $u\ge k$. The original has $a+r$
+odd inputs and length $u+2r$ for $r\ge0$. Its odd factors are at
+most $(3+1/N)/2$, those of the winner at least $3/2$. Thus
+\[
+ Y\le X(1+1/(3N))^a ((3+1/N)/4)^r
+   \le X(1+1/(3N))^a .
+\]
+The factor in $r$ has disappeared even for arbitrarily many laps.
+Since $(1+1/(3N))^N<3/2$, grouping the factors in blocks of $N$
+gives $\ell(m)\le\lfloor u/N\rfloor+1+\ell(X)$. For $k$ large
+enough we have $(N-1)\ell(m)\le u$. Prefix closure now produces
+a failing test at $m$. This argument permits $m$ to change with
+$k$. Use the checked inclusive interval through $2^{22}$ of \S80
+for the last assertion.
+\end{proof}
+
+\paragraph{What the quantifiers buy.}
+The theorem proves a sufficient implication. Its universal premise
+remains open. A higher winner need not allow induction on the
+integer being tested. The proof instead finds a new failing path
+long enough relative to its own starting size. Alhawarat and
+Schimmelpfennig, \S4 and Proposition 6.8, already minimize a
+multiplicative cost along an acyclic component. Frosio Roncalli,
+Theorem 6.1, studies divisions at fixed odd count. Equal balance
+allows the odd count to change, and the block estimate does not
+require a convergent infinite correction product.
+
+\paragraph{External height and two versions.}
+With Ba\v rina's verification below $2^{71}$ the companion proof
+gives a longer allowed time $9\cdot2^{70}\ell(n)$.
+If we also count any visit from a smaller source at equal
+balance as a loss, even when it takes longer, the companion gives
+$\lfloor 2^{71}/71\rfloor\ell(n)$ instead. Restricting the extra
+rivals to any specified finite budget preserves sufficiency.
+The key cycle estimate bounds the logarithmic correction of
+one lap with $q$ odd inputs and minimum $M$ by $73q/(300M)$,
+averaging over blocks of 53 consecutive odd inputs. In the
+second version, take the first lap admitting a faster rival
+against the smallest section source in the basin. Its optimal
+replacement cannot repeat a state, since deleting a lap would
+give the earlier saving. The time before it enters the cycle
+exceeds the required horizon. The linked proof treats also the
+cases of no saving and of a divergent path.
+\source{research_directions/optimal-prefixes-2026-12-13/README.md}
+\source{research_directions/optimal-prefixes-2026-12-13/CYCLE.md}
+\source{research_directions/optimal-prefixes-2026-12-13/RELATED.md}
+\source{lean/Collatz/Horizon.lean}
+
+\section{Optimality past the input bits}
+
+The first $\ell(n)$ parity bits can vary freely if the source
+is allowed to range through a full binary residue system.
+Later bits of a fixed sparse input pose a different question.
+Here we require the source and the time to be \emph{separately}
+minimal, even against positive starts outside the section.
+
+\begin{lemma}[Selecting an exponent]
+Let $u$ be odd and positive. From $n=2^A u$ take the first $A$
+odd steps and then the actual word $W$ of length $t\ge1$ with
+$d$ zeros. If $A\ge3d$ there is an exponent
+$A-d+1\le B\le A$ such that the path from index $2^Bu$
+has both minima at every prefix up to $B+t$. Every subsequent
+state through that time is higher than the start.
+\end{lemma}
+\begin{proof}
+In shifted coordinates $x+1$, write the numerator after a word
+of length $t$ as $3^h(x+1)+D_W$, as in \S87. Here the input
+to $W$ is $x_A=9\cdot3^A u-1$. Pick $V$ of length $t$ with
+$D_V=D_W$ and the fewest zeros $d'=d-r$. The numerator constant
+is odd, forcing an initial zero. Put $B=A-r$. Then $B\ge3d'$
+and $B+h(V)=A+h(W)$. Hence $V$ from $x_B$ gives the same
+integral output, forcing all parities. A first wrong bit would
+produce a dyadic denominator that could only grow. These two
+paths have different final balances when $r>0$.
+
+For the new path, \S87 gives the strict floor and excludes all
+smaller sources at its balance $b$. Write $Z=9\cdot2^Bu$.
+A faster rival would start at shifted value at least $Z$ and
+have at most $d'-1$ zeros. Its shifted endpoint is at least
+$Z(3/2)^b(3/4)^{d'-1}$. The actual endpoint is at most
+$Z(3/2)^b(3/4)^{d'}(1+1/Z)^{d'}$, strictly smaller because
+$Z\ge8^{d'}$. Continue a putative prefix improvement to the end.
+\end{proof}
+
+One can find $B$ by testing the candidate exponents in increasing
+order for equality of both endpoint and total odd count with the
+original path. Those equalities force the same numerator constant.
+For $A=30,u=1,t=10$ the first match is $B=27$, giving 37 steps on
+a 28-bit index.
+
+\begin{theorem}[Sparse examples]
+Infinitely many power-of-two indices retain both minima for at
+least $4\ell(n)/3+\Omega(\log\ell(n))$ steps. Separately, any
+given nonempty binary word occurs strictly after the input bits
+while both minima still hold, for infinitely many $n=5\cdot2^A$.
+\end{theorem}
+\begin{proof}
+Take $s\ge6$, $A=2^{s-2}-1$, $u=1$ and
+$t=\lfloor A/3\rfloor+\lfloor s/2\rfloor$. Squaring gives
+$9\cdot3^A\equiv3\bmod 2^s$, so the first $s$ tail bits are
+the alternating bits of 2. Since $t\ge s$, we have $3d\le A$.
+The preceding lemma gives $2A/3<B\le A$ and
+$B+t-4(B+1)/3\ge\lfloor s/2\rfloor-2$.
+
+For a word $U$ of length $m\ge1$ take
+$W=0\,1^{2m+1}U1^{m+1}$ of length $t=4m+3$.
+The first zero contributes one to $D_W/3^h$, all others at
+most $2(2/3)^{2m+1}(2^m-1)<2$. A word with the same odd
+numerator constant and fewer zeros would contribute at least
+$3^{h+1}$ from its first zero. Hence no exponent adjustment is
+needed. The initial 011 puts the prescribed input class $a$
+of $W$ at $6\bmod8$. Solve $3^A\equiv(a+1)/45\bmod2^t$.
+The right side is $3\bmod8$. Odd powers of three give exactly
+these residues since $v_2(3^{2^j}-1)=j+2$ for $j\ge1$.
+Choose any such $A\ge3(m+1)$. The tail from $45\cdot3^A-1$
+is correct and $U$ begins at zero-based position $A+2m+2>A+3$.
+Every nonempty suffix has positive balance, giving a first record.
+\end{proof}
+
+Thus replacing the horizon coefficient by $4/3$, even rounded
+up, would give a false premise. No position-independent forbidden
+factor appears just by crossing the bit length. Neither construction
+gives one indefinitely optimal start.
+\source{research_directions/optimal-prefixes-2026-12-13/BEYOND.md}
+\source{lean/Collatz/PowerLift.lean}
+
+\section{How two competing paths can meet}
+
+Cancel common final letters from the two paths. Each branch is
+injective, so the endpoint and balance still agree. Suppose the
+remaining words end in different letters and have a common letter
+immediately before them. That common letter must be 0. Indeed the
+two last inputs satisfy $u=3v+1$ and cannot both be $2\bmod3$.
+
+\begin{theorem}[The signed path before a merger]
+Two positive integers $A,B$ follow $U00,U01$ to the same $z$,
+where $U$ has length $L$ and $h$ ones, precisely when there
+are positive integers $a,d$ such that the signed shortcut from
+$-a$ follows $U$ to $-1$ and
+\[
+ 3^h d\equiv3\pmod4,\qquad
+ A=3\cdot2^L d-a,\quad B=2^L d-a,\quad z=(3^{h+1}d-1)/4 .
+\]
+\end{theorem}
+\begin{proof}
+The first shared letter makes $(3B-A)/2$ integral. The affine
+map of $U$ preserves this affine combination and sends it to
+$-1$, since the two values after $U$ are $4z$ and $(4z-2)/3$.
+Integrality forces legal parities. Write the initial combination
+as $-a$ and use the common $L$ bits to deduce $B+a=2^Ld$.
+Substitution gives the formulas. Conversely a shift by $2^Ld$
+before $U$ adds $3^hd$ after it. The asserted congruence puts
+the two values at $0,2\bmod4$ and the two final steps agree.
+\end{proof}
+
+For example $U$ empty gives the arms from 1052 and 350 to
+263 in \S86. The common block in general is determined by an
+integer orbit in the negative half-line. Inverting from $-1$
+gives $a\le2^{L-h}$. For section paths we also have $3\nmid a$.
+The companion bounds the number of possible blocks by
+$(67/25)(141/100)^L$ using nine residue weights.
+
+\begin{proposition}[Cost of a late merger]
+Let positive starts $X>Y$ reach the same point at times $t,s$
+with different final letters. Put $J=\log_2(X+1)$,
+$\kappa=\log_2 3$, $g=|t-s|$, and let $D$ count differences
+in the right-aligned overlap. Then
+\[
+ \max(t,s)\le\kappa^Dg+(J+1)(\kappa^D-1)/(\kappa-1).
+\]
+For a nonperiodic meeting point one may set $g=0$ on the right
+and use the ordinary edit distance, counting all insertions,
+deletions and substitutions.
+\end{proposition}
+\begin{proof}
+At a matching run with larger clock $p$ the states are distinct.
+The shared $r$ bits imply a difference divisible by $2^r$, while
+both inputs are below $(X+1)(3/2)^p$. The next mismatch therefore
+leaves the clock at most $\kappa p+J+1$. Start at $g$ and iterate
+$D$ times. In an arbitrary alignment of the two paths an earlier
+equality with unequal remaining times would make the endpoint
+periodic. Equal remaining times would force equal last bits.
+Thus the same bound applies to each matching run followed by
+one edit, now starting at zero. There is no trailing match.
+\end{proof}
+
+\paragraph{One difference under a floor.}
+Suppose $p=4n-1\ge16384$ and the original stays at least $p$
+through the comparison, including its two steps to $9n-1$.
+For a shorter section rival at equal balance, write $2r$ for
+the length excess. At elapsed time $t$ from the section we have
+$200(t+2)\le317(h_t+2)$ by the odd multiplier bound from $p$.
+At time $2r$ this gives $83r\le317D+234$. In particular bounded
+$D$ bounds the excess. With $D=1$ the full list of words after
+cancellation is
+\[
+ R\,0^j1^u00\quad\hbox{against}\quad0^j1^u01,\qquad
+ (R,j)\in\{(11,0),(0111,0),(110011,0),(11101010,1)\}.
+\]
+Here $u\ge0$ and legality of the original is required. In the
+third case $1100$ already gives the first type. Three tests
+therefore detect existence. The finite proof below the signed
+cutoff 4096, the bound giving that cutoff, and the exact checker
+are linked below. This classification does not establish that
+a shorter rival always exists.
+\source{research_directions/optimal-prefixes-2026-12-13/EDIT.md}
+\source{research_directions/optimal-prefixes-2026-12-13/check_edit.py}
+\source{lean/Collatz/Premerge.lean}
+
+\section{Counting optimal prefixes and first entries}
+
+\begin{theorem}[Two minima at every prefix]
+Inside $K_k$ of \S89 let $L_k$ require both the minimum source
+and the minimum time against all section arrivals at equal balance
+at every prefix through the first record of height $k$. Then
+\[
+ d(L_k)^{1/k}\longrightarrow 0.8958590683\ldots,\qquad
+ |L_k\cap[1,X]|=Xd(L_k)+O(3^{(k+\log_2 X)/2}).
+\]
+The root is the exact $R$ of \S89. The same conclusions hold for
+any of the three tests in the linked proof, including the test
+requiring only time minimality in addition to $K_k$.
+\end{theorem}
+\begin{proof}
+At odd count $h$, time $2h-k$, one admissible word prescribes
+a single terminal class modulo $3^h$ in the index. Unrestricted
+words may have no admissible class. First minimize the odd count
+on the terminal class, then maximize the physical inverse offset
+$D=\sum_{a=1}^h2^{p_a}/3^a$ with zero-based odd positions $p_a$.
+This leaves at most $3^h$ binary classes. Impose the first-hit
+condition on the tested word. The test is exact for $x=9n-1>
+12(4/3)^{h-k}$. Indeed a least source stays at balance at least
+$-1$ by the restart in \S86, also for unrestricted visits.
+Hence $D<3(4/3)^{h-k}$ from $p_a\le\min(2a-1,a-1+h-k)$.
+A smaller minimum using $r>0$ extra odd inputs would imply
+$x\le(3/4)^r(x'+D')<(3/4)x+3(4/3)^{h-k}$, impossible.
+A shorter rival to an actual first-hit minimum is strictly
+smaller under the same cutoff. For the intermediate test,
+use first hits for equal-count ties and all arrivals for shorter
+rivals. Prefix comparisons follow by splicing.
+
+Through $h\le H$ the class rounding and small-source exceptions
+cost $O(3^H)$ in total. Larger $h$ give distinct terminal indices
+at most $2^k(3/4)^H X+O((3/2)^k)$ by the same offset estimate.
+First let $X$, then $H$, tend to infinity for existence of the
+density. Taking $H=\lfloor(k+\log_2 X)/2\rfloor$ gives the error
+when $X\ge2^k$, and the remaining range is trivial.
+
+For the lower root, partition the distinct first-hit classes
+counted by $B(k,2h-k)$ according to the minimum unrestricted
+odd count $a$. Let $b_a$ count winning classes at that count
+modulo $3^a$. Truncating each winner at its own first hit
+preserves optimality. Every sufficiently large lift therefore
+belongs to $L_k$ by the cutoff argument. Consequently
+\[
+ 2^{k-2h} B(k,2h-k)
+ \le\sum_{a=k}^h(3/4)^{h-a} b_a 2^{k-2a}\le4d(L_k).
+\]
+Use the optimization of \S89 for the left side and the inclusion
+$L_k\subseteq K_k$ for the reverse rate bound.
+\end{proof}
+
+Adding the physical floor from $4n-1$ gives a finite dyadic density
+of order $\eta^k k^{-3/2}$, $\eta=0.8759303612\ldots$. The upper
+bound and uniform error in the companion are independent. The
+matching lower bound invokes rStation manuscript 178/v1, Theorem 1,
+on absence of any smaller visitor through a specified date.
+\source{research_directions/optimal-prefixes-2026-12-13/UNIFORM.md}
+
+\begin{proposition}[Localization at fixed charge]
+Let $x_j=T^j(x)$ be nonrepeating. Put $c(y)=\log(1+1/(3y))$
+for odd $y$ and zero otherwise. Set $\Xi(z)=z\exp\sum_{i\ge0}
+c(T^i z)$ for paths eventually meeting this ray.
+Let $\Delta_I$ be the variation of the tail sums
+$\sum_{j\ge k}c(x_j)$ for $k$ in a date interval $I$.
+The number of distinct first-entry dates in $I$ for starts
+of charge $Y$ is
+\[
+ O((\sqrt Y+Y\Delta_I)^p\log(2Y)),\qquad
+ p=H_2(\log_3 2)-10^{-10}.
+\]
+\end{proposition}
+\begin{proof}
+Select one incoming path per date. Before entry these arms
+are disjoint. The uniform interval image bound of Part IX maps
+any interval of length $H\ge2$ to $O(H^p)$ points in $O(\log H)$
+steps. On the union of the chosen arms and the ray, multiplicity
+at this common time is $O(\log H)$. Off the ray there is at most
+one preimage, and on it at most one for each possible first-entry
+delay. Thus $O(H^p\log H)$ selected points lie in the interval.
+On the ray alone multiplicity is one, giving convergence of the
+tail sums by dyadic summation.
+
+Discard the arms visiting below $H$ before entry. The remaining
+arms have total pre-entry correction $O(H^{p-1}\log H)$ by dyadic
+summation. Discard those individually exceeding $1/H$ as well.
+Together this costs $O(H^p\log H)$ dates. All surviving starts
+lie in an interval of width $Y(\Delta_I+1/H)$ because $e^{-v}$
+is 1-Lipschitz for $v\ge0$. Apply the interval bound again with
+$H=\max(2,\lceil\sqrt Y\rceil)$.
+\end{proof}
+
+For a ray staying above its start and fixed excess odd count $d$
+at equal balance, $Y=(4/3)^d\Xi(x)$ and the full variation is
+$O(x^{p-1})$. This gives $O_d(x^{p^2}\log(2x))$ dates. For a
+fixed ray and arbitrarily large $d$, a global saving still needs
+further information. These estimates count possible dates without
+producing even one required merger.
+\source{research_directions/optimal-prefixes-2026-12-13/ENTRIES.md}
+\source{research_directions/optimal-prefixes-2026-12-13/DIMENSION.md}
+
+\paragraph{Formal boundary.}
+The finite criterion, prefix closure, signed parametrization
+of the two starts and binary power lifting have Lean proofs.
+The sparse constructions, counts, cycle refinements and mismatch
+enumeration use written arguments or the cited separate checks.
+The axiom receipt records the exact scope of the twenty checks.
+\source{lean/optimum_verification.txt}

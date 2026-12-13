@@ -1,6 +1,28 @@
 import Collatz.Basic
 
-/-! # A computable modification giving descent at every start above one
+/-!
+# A computable modification giving descent at every start above one
+
+At an exceptional input replace $T(x)$ by $\lfloor(x+1)/2\rfloor$.
+Every positive start reaches 1 under this modified rule. For the
+original rule any nonconvergent trajectory must hit the change set
+again and again, or its tail would agree with the convergent rule.
+
+## Exercise 7.1
+
+**Statement.** Is 7 exceptional? Compare the first modified arrow
+with the first original arrow. What does this tell us about the
+original trajectory?
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+The budget is two. Both 11 and 17 exceed 7, so the modified arrow
+goes to 4 while the original one goes to 11. Convergence from 4 alone
+cannot certify the branch through 11. Our earlier trace separately
+shows the original trajectory descending to 5.
+
+</details>
 
 Test the original shortcut map for a strict descent within a prescribed
 number of steps. If the test fails, change the first step to a rounded-up

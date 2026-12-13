@@ -1,6 +1,13 @@
 import Std
 
-/-! # Parsing up to the last repeated factor
+/-!
+# Parsing up to the last repeated factor
+
+Replace each length-$\ell$ substring by a label identifying its
+contents. At the last position whose label occurred earlier, reserve a
+whole copy of that substring. Parse the preceding part separately.
+All later labels are new, so their number is bounded by the number of
+distinct labels. This argument applies to arbitrary words.
 
 For a word of length `N`, `w i` labels the length-`ℓ` factor starting at
 `i`. Only equality of labels matters. A copy may overlap its source.

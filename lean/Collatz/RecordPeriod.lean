@@ -1,6 +1,13 @@
 import Collatz.Record
 
-/-! # The exact period of the record map
+/-!
+# The exact period of the record map
+
+If a nontrivial shortcut cycle has least period $p$ with $q$ odd
+inputs, its net height gain per lap is $2q-p$. The record clock counts
+unit gains, which explains why that difference is its period. Proving
+that this is the **least** period also requires ruling out a shorter
+lap after projection.
 
 On a nontrivial shortcut cycle of least period `p` with `q` odd inputs,
 the record cycle has least period `2*q-p`. The proof counts first hits of

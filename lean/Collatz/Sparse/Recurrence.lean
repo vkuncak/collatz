@@ -2,7 +2,15 @@ import Collatz.Sparse.Search
 import Collatz.Sparse.Growth
 import Collatz.Sparse.Depth
 
-/-! # Recurrence at every prescribed depth and at the current index's own depth -/
+/-!
+# Recurrence at every prescribed depth and at the current index's own depth
+
+The predicate `Adaptive` uses the depth of the index being tested.
+On an orbit avoiding zero we can find arbitrarily late visits that
+meet both a requested fixed test and their own adaptive test. Restarting
+after any finite prefix explains why a hitting result gives recurrence.
+The function `sparseStep` computes the next adaptive visit or zero.
+-/
 namespace Collatz.Sparse
 
 def Adaptive (k : Nat) : Prop := Ad (depth k) k

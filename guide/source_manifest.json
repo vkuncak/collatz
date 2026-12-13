@@ -1,5 +1,5 @@
 {
-  "component_count": 137,
+  "component_count": 139,
   "components": [
     {
       "component": "(root)",
@@ -542,7 +542,7 @@
     },
     {
       "component": "lean",
-      "count": 109,
+      "count": 143,
       "entrypoint": "lean/README.md",
       "guide_chapters": "2, 4, 6, 7, 9",
       "title": "Collatz cycles and first returns in Lean 4"
@@ -653,6 +653,13 @@
       "title": "Interior carry cells and the remaining exact source condition"
     },
     {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "count": 16,
+      "entrypoint": "research_directions/inverse-competition-2026-12-13/README.md",
+      "guide_chapters": "3, 4, 6, 8, 9",
+      "title": "Inverse competition at equal record depth"
+    },
+    {
       "component": "research_directions/landing-dynamics-2026-12-12",
       "count": 11,
       "entrypoint": "research_directions/landing-dynamics-2026-12-12/README.md",
@@ -672,6 +679,13 @@
       "entrypoint": "research_directions/odd-landing-2026-12-12/README.md",
       "guide_chapters": "4, 6, 9",
       "title": "Odd first-return sources"
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "count": 14,
+      "entrypoint": "research_directions/optimal-prefixes-2026-12-13/README.md",
+      "guide_chapters": "3, 4, 6, 8, 9",
+      "title": "How long can a single source stay optimal?"
     },
     {
       "component": "research_directions/orbit-code-separation",
@@ -948,7 +962,7 @@
     },
     {
       "component": "research_report/sections",
-      "count": 188,
+      "count": 191,
       "entrypoint": "research_report/sections/actual_parity.tex",
       "guide_chapters": "all",
       "title": "research_report/sections"
@@ -962,7 +976,7 @@
     }
   ],
   "date": "2026-12-13",
-  "file_count": 2357,
+  "file_count": 2424,
   "files": [
     {
       "component": "(root)",
@@ -975,30 +989,30 @@
     },
     {
       "component": "(root)",
-      "git_blob": "054489f83160104eefb5e17a38154daefb68c3db",
+      "git_blob": "ea628f87dce49d116f9dabec6ce126203500b8a6",
       "kind": "narrative",
       "mode": "100644",
       "path": "AGENTS.md",
-      "sha256": "37b306f81018eed60637b770fe3aada6c2b431c57357ac8fc387496656a77dad",
-      "size": 13136
+      "sha256": "a5a31896d20646037294e5a7816161601569b7c8e62fa7485b281bac4bc0cf74",
+      "size": 14657
     },
     {
       "component": "(root)",
-      "git_blob": "67455c5165b4c1f452ae78341983bbaa5b246cf9",
+      "git_blob": "748e1b6d30564ecb3ce91671a19f271972b6f736",
       "kind": "narrative",
       "mode": "100644",
       "path": "CONTINUATION.md",
-      "sha256": "b34059b514ffc77304e7cf3419927a4cad50eb2accec6565315d9c211e803660",
-      "size": 52504
+      "sha256": "89b4406703b05df2880b79f0743b6869c932134cf55542a28e71b7be7bba6831",
+      "size": 62256
     },
     {
       "component": "(root)",
-      "git_blob": "0263d01710344c4d640c30fa0682fb3c110f403b",
+      "git_blob": "4ce25630fb1c4b35363f60932e09bb27fd6b90bf",
       "kind": "narrative",
       "mode": "100644",
       "path": "README.md",
-      "sha256": "dab2ec6c86b42232e5868921505b88a8dac5b226a0f681afaf608e4b7826d197",
-      "size": 15304
+      "sha256": "d28cae9df8ad3da3697906eb909fb7d108b3c9a62ec697a174ec7e6dc5aea77e",
+      "size": 18544
     },
     {
       "component": "collatz_ordinal/actual_parity",
@@ -10398,12 +10412,30 @@
     },
     {
       "component": "lean",
+      "git_blob": "2e7a80e0295b0160ff0f441b4b9fd504e8d09e4c",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/CheckCompetition.lean",
+      "sha256": "4fcfbec18e87263c8582286449c35ecedd52af47e70d02fc4a0d89d9f2e3dfba",
+      "size": 996
+    },
+    {
+      "component": "lean",
       "git_blob": "177f6e58c440652dbffbd89168fc3b4f51fe31f9",
       "kind": "Lean",
       "mode": "100644",
       "path": "lean/CheckDynamics.lean",
       "sha256": "fede8fe0f5a7eb26020504fc2d71e352002ae9c36b336d6bc20a1614e847e21a",
       "size": 1905
+    },
+    {
+      "component": "lean",
+      "git_blob": "2f3c6ad6884bda622b527ef61306069e0557c6a8",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/CheckExcursion.lean",
+      "sha256": "245ce7d59e6d0977846424906657ea1d34663f029e1bd797e23a8428c6736835",
+      "size": 551
     },
     {
       "component": "lean",
@@ -10422,6 +10454,15 @@
       "path": "lean/CheckOdd.lean",
       "sha256": "1ee51a26d21ef22eda9fc81721444d4b8565a9369ff436accd21e706896c014c",
       "size": 2862
+    },
+    {
+      "component": "lean",
+      "git_blob": "159d5fd6d1b47e2afa9b2349f8dc29d8bb9e3377",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/CheckOptimum.lean",
+      "sha256": "027fa8a1eb46c47211fbe1a607d7e3ba5d335d3f2e63bc37f3cff65d55086009",
+      "size": 765
     },
     {
       "component": "lean",
@@ -10485,6 +10526,15 @@
       "path": "lean/CheckSparse.lean",
       "sha256": "7f4ed7cb338081937b70d989a3dc2e0b00a0d6b3d8c8c30b3645c19e698ce5a6",
       "size": 1734
+    },
+    {
+      "component": "lean",
+      "git_blob": "6f5dad292744d65698560816c1eef1d55e49fea9",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/CheckThin.lean",
+      "sha256": "fc904071dd55953348100a3fd0d18614fccafff9060cb04f51eb3180c9ded219",
+      "size": 1104
     },
     {
       "component": "lean",
@@ -10587,6 +10637,15 @@
     },
     {
       "component": "lean",
+      "git_blob": "34e5c72efe44964f146f586e6d53cabb4154095c",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Capped.lean",
+      "sha256": "97579e433f9b92f52734211b14ab124283c76995cd365b9d9f3ee206c9c6a887",
+      "size": 3261
+    },
+    {
+      "component": "lean",
       "git_blob": "29e567ac11741ab0e17ea339b842bcc9004fd50d",
       "kind": "Lean",
       "mode": "100644",
@@ -10596,12 +10655,30 @@
     },
     {
       "component": "lean",
+      "git_blob": "3c700241f987cdc0a0728da4b9a423ba96ace81a",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Competition.lean",
+      "sha256": "920888c34eb57eef63f019c2b5cc0bc4718a4e61cc080b32e45d189d8047b61f",
+      "size": 6271
+    },
+    {
+      "component": "lean",
       "git_blob": "ef5dad955df20456915196d5976282e42641770b",
       "kind": "Lean",
       "mode": "100644",
       "path": "lean/Collatz/Compression.lean",
       "sha256": "038d927808b6516900dcbabf91d1aba799ea995dc0e604ebcdd73392249f2e9b",
       "size": 13318
+    },
+    {
+      "component": "lean",
+      "git_blob": "202c2155c243b26e1311692a57aa31566f8c85dd",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Deficit.lean",
+      "sha256": "3e086bcc81ee24ab2548054993f6f1f3f79b46fc7f19735ca588814ae1c82630",
+      "size": 5913
     },
     {
       "component": "lean",
@@ -10650,6 +10727,60 @@
     },
     {
       "component": "lean",
+      "git_blob": "23eda8b2975ff5189e26bbc7566a7f04081f3c0f",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Excursion.lean",
+      "sha256": "a39ab2e2e956cc39a78cf1dbb99351b0933128399ba1f02fb0b54f009b925247",
+      "size": 4142
+    },
+    {
+      "component": "lean",
+      "git_blob": "8063876cdfaabb1f06280687c268124eab44188b",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/ExcursionGain.lean",
+      "sha256": "f729a9c8683a6a3b6ea949656bbf4d75af44f1a7d5caacf2bcff86b3016aa96d",
+      "size": 2430
+    },
+    {
+      "component": "lean",
+      "git_blob": "173a0173b19734117e54a924154e7df2f2a4ccb4",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/ExcursionRank.lean",
+      "sha256": "5e9897758815694dd019069ea4990e5ad00a15add51c38d716b093536d4a7e64",
+      "size": 5819
+    },
+    {
+      "component": "lean",
+      "git_blob": "dcb8be2bc1e2ec936933b0fcd361f970f11c434e",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/ExcursionReturn.lean",
+      "sha256": "224d6439935c5728896c31c64d24fd881cec3572e3fd7a0f67453daa08769f62",
+      "size": 4023
+    },
+    {
+      "component": "lean",
+      "git_blob": "fc7121782206c5215ecd2aa1c76d30a0cd714ad9",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/FiniteRank.lean",
+      "sha256": "62e906565c9e3ff5abcb050739c8f4a91d536008d7255c461b6db5b783a3974c",
+      "size": 3444
+    },
+    {
+      "component": "lean",
+      "git_blob": "77ec757e13a9653a3e96e52afb36d8f8a9411b19",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/FirstOverrun.lean",
+      "sha256": "0d13532befad6431e484cf3e4b84b08fc27baf92db543da853cc1621d5d28f4d",
+      "size": 3636
+    },
+    {
+      "component": "lean",
       "git_blob": "30a60b9198ac747259d5ce054e0d464f86e58f37",
       "kind": "Lean",
       "mode": "100644",
@@ -10659,12 +10790,39 @@
     },
     {
       "component": "lean",
+      "git_blob": "2c92a016e134440ed5707d1234e24c12e70dd06b",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Gain.lean",
+      "sha256": "a241d9eb15e844a8561d2c08c5a4e76c9d3e1ad222deedcd21b6d15b8333e1ef",
+      "size": 3454
+    },
+    {
+      "component": "lean",
+      "git_blob": "02c65e082bb9fe3a5539d0b6a3b067e499208135",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Gap.lean",
+      "sha256": "91201e541cef0c36b1d0cde6b5be653744da86bd6afd33e00ca29ced47af0425",
+      "size": 3326
+    },
+    {
+      "component": "lean",
       "git_blob": "192c558238a0ce408d996079ad92aeccbe3e7d34",
       "kind": "Lean",
       "mode": "100644",
       "path": "lean/Collatz/Hit.lean",
       "sha256": "61d591258ac454489680bf60db82107c7ccd42143af33a4366be748af90fd0bf",
       "size": 4671
+    },
+    {
+      "component": "lean",
+      "git_blob": "c215c6029af9ab16d2a345ce09614bcdef008bc4",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Horizon.lean",
+      "sha256": "9ba0e222bc98d21dd4b3a143b3759c96674b618d44c9329824d9532a8cf93f7b",
+      "size": 4571
     },
     {
       "component": "lean",
@@ -10710,6 +10868,15 @@
       "path": "lean/Collatz/InducedPeriod.lean",
       "sha256": "bf7c571782fdff65e5065b43b28df0841bb06846b54fa74ecac963da91ee0f3a",
       "size": 3042
+    },
+    {
+      "component": "lean",
+      "git_blob": "acf0d0047f8cd7a16a4a7fa41cf73172b1ba50fa",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Inflation.lean",
+      "sha256": "d622869da7e0637a917a2d2eb3e852cb58179c852b8436b9c4fe0684e8e3e6aa",
+      "size": 2171
     },
     {
       "component": "lean",
@@ -10794,6 +10961,15 @@
     },
     {
       "component": "lean",
+      "git_blob": "e7a541d871f28e050ea9890c238366b37153b9b4",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Optimum.lean",
+      "sha256": "bda4f4e738d0af06e6aad7ff7e5ce7bb04fc2244eeeddc039a5ef72c7354c53d",
+      "size": 4036
+    },
+    {
+      "component": "lean",
       "git_blob": "d4205aa2e6eb26799d8c7c3a009ae58a7151d759",
       "kind": "Lean",
       "mode": "100644",
@@ -10830,6 +11006,24 @@
     },
     {
       "component": "lean",
+      "git_blob": "1b6065548f1cb3adb641b2ca358b841f1256a7ca",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/PositiveCompetition.lean",
+      "sha256": "b406498fdc23e492c1fb5dc61d32a3de3d5706dcc5b315e2c2f0dc53a33069cc",
+      "size": 8022
+    },
+    {
+      "component": "lean",
+      "git_blob": "86b9041cfea3ef284561d3f4520ad379fbc049ea",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/PowerLift.lean",
+      "sha256": "72b995e4899d499057206b52f5e20d27c13ccf183ff089bdcc344241e5a08193",
+      "size": 2753
+    },
+    {
+      "component": "lean",
       "git_blob": "cc614429a5a38f2b8024dea81982548ee1acdb80",
       "kind": "Lean",
       "mode": "100644",
@@ -10854,6 +11048,15 @@
       "path": "lean/Collatz/PrefixMerge.lean",
       "sha256": "b05aa2a252b18abf6a3cfd4b9167744fda369ebc9ec3fa54968f807dcb5e3efd",
       "size": 5030
+    },
+    {
+      "component": "lean",
+      "git_blob": "84c44cd910f28dffe675538a3f3ee38ee697562f",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Premerge.lean",
+      "sha256": "e2a4b5fe7ea7f2d07b90a2ea5697b3dd95c1884ca5da9703bcdfe8232630ef5e",
+      "size": 9006
     },
     {
       "component": "lean",
@@ -10911,6 +11114,24 @@
     },
     {
       "component": "lean",
+      "git_blob": "f76dedc78adceea9e4f45bfc82e635a8f988c7e7",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Resets.lean",
+      "sha256": "2dc27943b4f92c3506b989951364b95622835973811563dbc3078be456b0d52e",
+      "size": 2520
+    },
+    {
+      "component": "lean",
+      "git_blob": "5f12213c71f4aaa05a19de9f434fdaca032cc18b",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/ResidueProduct.lean",
+      "sha256": "1da6ecf2c902da33913e2fa037865eb1e8f8a5f4095266088eeec9a7ac70fe2d",
+      "size": 4964
+    },
+    {
+      "component": "lean",
       "git_blob": "2470e2f8e2f3115a4148f5cc399027ac0c058dc4",
       "kind": "Lean",
       "mode": "100644",
@@ -10935,6 +11156,15 @@
       "path": "lean/Collatz/Return.lean",
       "sha256": "5c39487890df0416b56d71b55307afd2c351d77359286f98874d97550d209c3c",
       "size": 4826
+    },
+    {
+      "component": "lean",
+      "git_blob": "dec7540053f831507addc543121d44d6713b4979",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Shadow.lean",
+      "sha256": "c5fa1fcec94f521e722213175dbb535e87f690e295d6eee0215563a2f0357a43",
+      "size": 7239
     },
     {
       "component": "lean",
@@ -11127,6 +11357,15 @@
     },
     {
       "component": "lean",
+      "git_blob": "a4e6c52806f89e8e9416883356c4ee16d1447d7c",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/StripOne.lean",
+      "sha256": "c0f4cd768eccf226c6e15ce5b5ee98dd7cb294b1c55c4cc715ccf72d73e7f653",
+      "size": 6446
+    },
+    {
+      "component": "lean",
       "git_blob": "4f8aa34360444ac14deb30887be3df544ee801c3",
       "kind": "Lean",
       "mode": "100644",
@@ -11142,6 +11381,24 @@
       "path": "lean/Collatz/Ternary.lean",
       "sha256": "8712cccbbe9e2ecd9f486c449f87a219364e090791065a9a6fbda319f5841b9e",
       "size": 8891
+    },
+    {
+      "component": "lean",
+      "git_blob": "e461096155ebcbe430ab09cfe7f5cc220a74c289",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Thin.lean",
+      "sha256": "aab4e4868fd595bea505ac8413d6baa209303b7ee54e106987307580e9f5976b",
+      "size": 3891
+    },
+    {
+      "component": "lean",
+      "git_blob": "9971816e1450000027a406968e7e3d743cb12af6",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/ThinReturn.lean",
+      "sha256": "2a82d989d726b80d0cc26267088c8fd638e68e853ec31504b8628eb2a0720af2",
+      "size": 3381
     },
     {
       "component": "lean",
@@ -11163,12 +11420,39 @@
     },
     {
       "component": "lean",
+      "git_blob": "bf50eae2ac0e43ca696a484e4285932b08b14b0d",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/TupleBound.lean",
+      "sha256": "2f3ac4fdb4cc509e2833096d8aa27067dde6f4a23c6f556179b9cbb76f5b27b0",
+      "size": 5172
+    },
+    {
+      "component": "lean",
       "git_blob": "bfb2decde42300e2f11f1da7d81ede7e786f036d",
       "kind": "Lean",
       "mode": "100644",
       "path": "lean/Collatz/TwoSided.lean",
       "sha256": "f7ac82769bdb7114b1fae62b23a7f83e5a233b9159af138c6c7fa6f8d59482d2",
       "size": 6153
+    },
+    {
+      "component": "lean",
+      "git_blob": "6f147d294c460db670bfc72b5b315e0c9d5df5a2",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Valley.lean",
+      "sha256": "27a7e15951cfc20b2776026d332fb2250223eadbfcbf35f9e119b67268bf87ac",
+      "size": 2070
+    },
+    {
+      "component": "lean",
+      "git_blob": "f58bbbbec37caa5ca3dc646e79f1bed9416a1873",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/ValuationGate.lean",
+      "sha256": "92775692a3e99b064a649ce0ee56f3918598837b4bbdaa8b737702d8556a4758",
+      "size": 4977
     },
     {
       "component": "lean",
@@ -11199,12 +11483,12 @@
     },
     {
       "component": "lean",
-      "git_blob": "54d8bed678571aaf700bb7a06d2cf07cf300da90",
+      "git_blob": "159b9a317639f4eba296997a287f0fd24c688447",
       "kind": "narrative",
       "mode": "100644",
       "path": "lean/README.md",
-      "sha256": "23d3e94d2e57237d4a9cee7784c47d08940156f5a873d1a5d4f56c505c619c47",
-      "size": 8899
+      "sha256": "3e807c732da72c9787a48b1eae03cfa0e43f720410c2093d564d6c65f61bcb57",
+      "size": 14284
     },
     {
       "component": "lean",
@@ -11217,12 +11501,30 @@
     },
     {
       "component": "lean",
+      "git_blob": "a70b0afa957ca72f562caf6a738845bd2319cc2a",
+      "kind": "text",
+      "mode": "100644",
+      "path": "lean/competition_verification.txt",
+      "sha256": "26cba48aa87448f99ebf747922ac7289a689a8012cc4b35567a0976e8389896e",
+      "size": 1968
+    },
+    {
+      "component": "lean",
       "git_blob": "58ebec1a5d035e9022fb3e50e59a13094ea6ad40",
       "kind": "text",
       "mode": "100644",
       "path": "lean/dynamics_verification.txt",
       "sha256": "e98418776c7d616f8cbfc1b27cc3c18eb546895012eae7c130cad8ba547b2e28",
       "size": 3940
+    },
+    {
+      "component": "lean",
+      "git_blob": "c7f23058a248303258be83a891fdbefea5d2b202",
+      "kind": "text",
+      "mode": "100644",
+      "path": "lean/excursion_verification.txt",
+      "sha256": "75c2642259c3371126d73486bdf5d0085f198388f80eab451f2318b62f3e8911",
+      "size": 1168
     },
     {
       "component": "lean",
@@ -11268,6 +11570,15 @@
       "path": "lean/odd_verification.txt",
       "sha256": "5517d3072fc026a966d8f7ee1da0bc718ad158a5f6f3babdca051d1960aac892",
       "size": 5734
+    },
+    {
+      "component": "lean",
+      "git_blob": "f46c4f8f2ab1de6080e24311a266b1c17c193606",
+      "kind": "text",
+      "mode": "100644",
+      "path": "lean/optimum_verification.txt",
+      "sha256": "b78e41601f439860d8e4b0ea41e4e5f2e90cf1247eebaad7f0e7432fce206568",
+      "size": 1858
     },
     {
       "component": "lean",
@@ -11325,6 +11636,15 @@
     },
     {
       "component": "lean",
+      "git_blob": "451e66c86102fde15d4883045b62c145f3499de2",
+      "kind": "text",
+      "mode": "100644",
+      "path": "lean/thin_verification.txt",
+      "sha256": "6518ffaa5e0e5b5679af10c73e9aa94fe9c0ce205f9029eba3d66e67930a7ce3",
+      "size": 2510
+    },
+    {
+      "component": "lean",
       "git_blob": "61110202d9725c3a89a616356bb08493d45936dc",
       "kind": "text",
       "mode": "100644",
@@ -11352,12 +11672,12 @@
     },
     {
       "component": "research_directions",
-      "git_blob": "05dfad0ec675a437b5cfe344a835b5f1c98fb748",
+      "git_blob": "b04b4e7eb940fab4b813a03ba88b7fc25acc5850",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_directions/BRANCHES.md",
-      "sha256": "d73b713a85527352ac567cfd73b8bdf0fbf2a688e5ad5829bacc8815983dc4bf",
-      "size": 22489
+      "sha256": "ede41e35ff86db24d00b98978653c5c83bf6a084c5d65a572f6d7e990da32d43",
+      "size": 24914
     },
     {
       "component": "research_directions/adjacent-runs-2026-12-12",
@@ -13430,6 +13750,150 @@
       "size": 6994
     },
     {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "28ffd13d071e56c9d77937a6abb7ca033f1fd6fb",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/COMPETITION.md",
+      "sha256": "bf4384e72013e70453e31a6a90e481152f4293f4c935ca5a0fc214f1c57e02d0",
+      "size": 6147
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "4ab7d751d32e857a42a753da2a946cccb7cf3cdf",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/CORRECTION.md",
+      "sha256": "b5805fec7def5ee70af02f5b43a9ba64045412d627ee144720f31ad596346cf5",
+      "size": 5740
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "8a39e26a5988c457fb1139ecf999bb110a66e6d9",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/ENTROPY.md",
+      "sha256": "456c3d860e4433767a78aeccfde6ba4aeb166b7a47b6645c069239fe77ca0fce",
+      "size": 6209
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "b5650acd7ab8408b5d2913f246ccca9a84f28b8f",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/LEAST_GROWTH.md",
+      "sha256": "4d11f7ce75b1dbeeb6303b5c068fc119c201568187adfc43283f8da60c3ac3d0",
+      "size": 10208
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "f0fe5b2f4e55dc7ff31fdc4b3b81ae65c50cfa8f",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/LITERATURE.md",
+      "sha256": "866e730c99846518834feb105c291bbd2d501927214b60eec9155304591c381d",
+      "size": 5651
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "a57db40e195389eee2f329e2d379e809ae663465",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/LOWER.md",
+      "sha256": "a6f1fd58acf738e514ce147379807c6101143c2be59d1f21ef6e3cfe6fdf8e9d",
+      "size": 5912
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "5bbeda4d74593ee6694930d366f76dc7279b4f0d",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/ODD_RATE.md",
+      "sha256": "c2a94e106ace17754819e1b37b2dae1a8e42a86001a5873a129a91530652d309",
+      "size": 5101
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "6f9865f3f836629208babcc336851505d94bc61d",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/ONE.md",
+      "sha256": "33e7c6d14720f855d6b514b343d6a8427873041079b60a855f8168532e03aa8d",
+      "size": 5077
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "c3dcd795c87a7e8c1dbc0c4662d9f282a708a4d4",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/PADDING.md",
+      "sha256": "89c9e73640ac9a9d9434d4d1f3bdf876b1cc315a42f8453bde455f3b1c585609",
+      "size": 8729
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "a78e110d9ec71e0f7dec28301a7439e498b0c583",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/RATE.md",
+      "sha256": "564a6db5920a76359ae8e106490fea526ae3b62e838a8a64a4bc507aed5ff433",
+      "size": 7121
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "69e372c3dd5189e5d37f6c7a6675b0b7279cb907",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/README.md",
+      "sha256": "228d2ea5ae5296c94ed8e0275d179eec2af699355df04c195ca7e5baf110e9b2",
+      "size": 9934
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "14414b0bc616cd05cc1912a97536c218df44ae63",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/check_competition.py",
+      "sha256": "a4a234e5f172c270f830d3aef516b698669a61724952b3baab005d65c91646b3",
+      "size": 2498
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "83d8420b7cf6b07f02fd23df3f5f2b2e60ae004d",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/check_correction.py",
+      "sha256": "d7668745246243922f214c998df4f66683c51bd49996432d487a52e730fc7bcf",
+      "size": 2109
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "85e14be21001884c4c37ed712860eda27aa68889",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/check_least_growth.py",
+      "sha256": "a84573f31efdc76fd53d54ed992e2e0aa138fd0960f7f41b7d66bcd4943bf3d1",
+      "size": 2806
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "0c4a63bb2e78d6ffc92be54fabbad4fcefdd41a7",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/check_padding.py",
+      "sha256": "fbaaa2243177b8caafb256cbf64ec1e893bca746b3517fa6f8ea72f8efe5b00b",
+      "size": 2729
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "00cf7cd96543ed36be01db4d51b774d4bbd8280c",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/check_rates.py",
+      "sha256": "68205f1bd040b0e68eb3fec2265a0f6eb77335a60c90cafefbdbc22261ce9d74",
+      "size": 2445
+    },
+    {
       "component": "research_directions/landing-dynamics-2026-12-12",
       "git_blob": "e3f5e4e301dcc41f94aad2938cbb9a1600ce147a",
       "kind": "text",
@@ -13842,6 +14306,132 @@
       "path": "research_directions/odd-landing-2026-12-12/check_window.py",
       "sha256": "f48546c0d76c2d384afb3085429c60de0ef7ab692e729dae5919fdc0aec2601a",
       "size": 1981
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "fc2c26c5b012a2c45a6a8f9086fd7b80ab6bd494",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/BEYOND.md",
+      "sha256": "9c1abc1a3fa5d68c15ec4ce781242e015063bf2f58b0abba112f64798a7c85f6",
+      "size": 6377
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "d4b13e417adaaaa8ddcf6d457040c872c0aad749",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/CYCLE.md",
+      "sha256": "f7cc1cd1a4746c0b88d1bdc704d43f5e83fe9d2d5e83a565c0344b80cea2f510",
+      "size": 12814
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "f372b6738fe2998e0494f73eb61f7896609b3eac",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/DIMENSION.md",
+      "sha256": "1c73fd4b60b545502e24e36193184ef2ec9848b684713c032fc15a29304e8c4c",
+      "size": 1880
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "b4dbfabcb6219da1c5766e18c36454401a67b8bb",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/EDIT.md",
+      "sha256": "8fa52bd25a8dbed5d240e170e515415ca575774c12bdf08c22304fb9a5f3128c",
+      "size": 17383
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "eeeafb9cb67f7ab506ecd0b64a36c20937f9d2ac",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/ENTRIES.md",
+      "sha256": "f0cbfd52183bb65afaf70da9fe38650979dcfe9faf0a261cba5db5753d2cd8ab",
+      "size": 4314
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "ee96bfed287c7875445d67386114665e02290791",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/HYDRA.md",
+      "sha256": "c7804bb63de9c953b0ac9fa34ed987cfdadb8afc4be5c78bddb5ad89ceee2082",
+      "size": 8796
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "10e3cd12bd35c207c234ee171a2c89a6924cd0df",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/PROGRESSIONS.md",
+      "sha256": "3b4fb5828839d6eaf826a31b8bf86b7830bb5c5c798cafba49f74f12dbf0c0ed",
+      "size": 3663
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "43e05512de43e6834663947e8b564f5ddb2d5d64",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/README.md",
+      "sha256": "b6fa4c16dcf9b3a7bdb75b6c1bfe57dafb1623fcaedc36223a203689a9649c6f",
+      "size": 5516
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "7eeb2a244a1e56ad6310792baa0e6234f89b930b",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/RELATED.md",
+      "sha256": "7b0bcb6e0f218eadc966ef8536dc0489bfb0b5937dfb6604382a54949d3b0124",
+      "size": 4431
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "151707f2eda22ab9b9ff6d62c96949214e0106bd",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/TUPLES.md",
+      "sha256": "6140b3057a78028d5aa6d3b046df7308295de33ad0a3d67350107f199c8c099d",
+      "size": 11123
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "0ff1a150e955af5e89d1c47a66641dc987711e0e",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/UNIFORM.md",
+      "sha256": "8d0b0a3ef173b2d8698201658ccd66cb7b9fc4479baeb18e06e4aabb7cc995f1",
+      "size": 13815
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "fc3ba9dc8c5b5c4b63969d4bcca9878631d50cbf",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/check_beyond.py",
+      "sha256": "ddca7ee94d8e3a3298ad86dafbdecc5376fa482c5ec3d9801d78bc693ca9cbbe",
+      "size": 3080
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "2391253bb47108dab856729853a72a1c43296a3b",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/check_cycle.py",
+      "sha256": "e1cf014d8e1d50b783770813f9940d8a48c7ee3f9a87e9adf2179ec51d734c80",
+      "size": 801
+    },
+    {
+      "component": "research_directions/optimal-prefixes-2026-12-13",
+      "git_blob": "1be4a83ae076f55edede494687b941deabf8182b",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/optimal-prefixes-2026-12-13/check_edit.py",
+      "sha256": "8ef816b9289a48c93cf5800fd8d20c738c9f3a88019dee87bae447652e1ea33c",
+      "size": 6306
     },
     {
       "component": "research_directions/orbit-code-separation",
@@ -19947,12 +20537,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "35e6eff003013171a2113b7cf8919c3aad8529f7",
+      "git_blob": "8e5e239c2edf85a865b4dc39c52eb9733a5e9230",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_report/README.md",
-      "sha256": "d76ad70792f985dcae03033c018f0bc94cface891fc0013bce005646ec2fd1b0",
-      "size": 8781
+      "sha256": "62722d18898bf4851a657be4862badc5ad23c41861cbc92b6e02f31d7e3319f3",
+      "size": 12024
     },
     {
       "component": "research_report",
@@ -20001,12 +20591,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "acf3c9385e2ea50f3a785f478dbcfc2099752d69",
+      "git_blob": "01ac916eb69303c79eb4f14bf52314b4feb897db",
       "kind": "PDF",
       "mode": "100644",
       "path": "research_report/collatz_ordinal_report.pdf",
-      "sha256": "efadf5bf4e76c1bb4aa699b963b198c1f90189e30dd5fc45ea876b39130e8149",
-      "size": 4510188
+      "sha256": "c5de5d4a6af4ee92bc76276420e5b3b816d14f351ea42f6398a4e249dd840f1a",
+      "size": 4612373
     },
     {
       "component": "research_report",
@@ -20415,12 +21005,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "2a2a7e7944793b65109c17cedb86cca7ece44623",
+      "git_blob": "1400870e6d371d83359a7b2fa8d58b124a34ebc4",
       "kind": "TeX",
       "mode": "100644",
       "path": "research_report/main.tex",
-      "sha256": "e93e42716517d23b9334e1f193c2aa0254846fc6f7acb479bee2dba84e3b15af",
-      "size": 10123
+      "sha256": "d78f735e4f6b439f533a3d937c4d4dc24ff440c50bfe3745b8613007c89aa834",
+      "size": 10827
     },
     {
       "component": "research_report",
@@ -20433,12 +21023,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "0d0b6a8cd70bb3d2f2110e4fa2728ca49a3499ae",
+      "git_blob": "f8193e59e703b19ee8c975c2e6443c1491261f61",
       "kind": "data or receipt",
       "mode": "100644",
       "path": "research_report/report_validation.json",
-      "sha256": "49b06f4be9c8279f448fb6d95ea8393ee723a71a44932bd819c15c6b98ede1e8",
-      "size": 4082
+      "sha256": "3a1e8838f397a6a899485aaebe705bd59c512501f2b253d2a9d6a85da077ff92",
+      "size": 4683
     },
     {
       "component": "research_report/sections",
@@ -21027,6 +21617,15 @@
     },
     {
       "component": "research_report/sections",
+      "git_blob": "23957a842a3e2459b7b9ac541f80ba47411e9f7a",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/finite_tuples.tex",
+      "sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "size": 12769
+    },
+    {
+      "component": "research_report/sections",
       "git_blob": "a404514f1e1f64c7b62d7ad9be78e2f805b1c54d",
       "kind": "TeX",
       "mode": "100644",
@@ -21105,6 +21704,15 @@
       "path": "research_report/sections/introduction.tex",
       "sha256": "0fb8de1f1188fe59f41df3ec7c704823212464cabd2afb8e5709adc55dc6d731",
       "size": 40038
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "ab13fe0c806b9bab25681a85186b4839567ec0f4",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/inverse_competition.tex",
+      "sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "size": 20388
     },
     {
       "component": "research_report/sections",
@@ -21240,6 +21848,15 @@
       "path": "research_report/sections/limits_next_steps.tex",
       "sha256": "6d33fe2e5882bc466d6503b5a3ee798a43dcc4d971f3af4c4f6793207b343385",
       "size": 34191
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "1a72788a60a448dd675c6cb9719f773de87457de",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/optimal_prefixes.tex",
+      "sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "size": 17096
     },
     {
       "component": "research_report/sections",
@@ -22134,12 +22751,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "f06771425734f6e55bdaf8e5ad78927db635d1e5",
+      "git_blob": "d7cd740f0239edfbbcbc90e72ffca6387014c699",
       "kind": "data or receipt",
       "mode": "100644",
       "path": "research_report/source_manifest.json",
-      "sha256": "946fd319c6e8fbbc221dd7636022d98fb01af31541e593edd6d1f1ef23db491f",
-      "size": 236370
+      "sha256": "99e36c341715a1fa6e03f37bbd41fc5f1c840b01c9030cb851fb1c604468ead9",
+      "size": 245633
     },
     {
       "component": "tools",
@@ -22179,6 +22796,6 @@
     }
   ],
   "scope": "All tracked baseline files outside guide/, whose own inputs and outputs are indexed separately by guide_validation.json.",
-  "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
-  "total_bytes": 59231637
+  "snapshot": "fd7a73bc099b11c8e57a134a18887daa99a6d1e4",
+  "total_bytes": 59736782
 }

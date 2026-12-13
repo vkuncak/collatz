@@ -3,6 +3,19 @@ import Collatz.Loops
 /-!
 # Dynamics of the total landing map
 
+## A second clock
+
+One tick of $L$ costs $g(x)$ ticks of $T$. To recover the elapsed shortcut
+time, sum the gaps at successive landings. Every gap is positive, so
+the total increases strictly. `landing_sample` identifies the two
+descriptions of the endpoint. This is the first example of a technique
+we will use repeatedly, sampling a trajectory at selected times.
+
+Sampling could hide information. Here the stop test forces every visit
+to 1 to be noticed. Also $L(1)=1$. Further results below compare repeated
+values, escape to infinity and mergers (two walks sharing some future
+value, possibly at different times).
+
 The positive-time samples are exactly the visits to {1} ∪ S, even after
 arrival at one. This identifies the basin, periodic points and divergent
 orbits of the induced map. It also preserves arbitrary-clock mergers.

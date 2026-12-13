@@ -1,0 +1,50 @@
+{
+  "chapter": 2,
+  "title": "A return map modulo 27",
+  "subtitle": "Why every positive start reaches 1 or the class of 20, and what a cycle would have to do there.",
+  "modules": [
+    {
+      "path": "Collatz/Rank.lean",
+      "title": "Why 20 modulo 27?"
+    },
+    {
+      "path": "Collatz/Hit.lean",
+      "title": "From descent to a stopping algorithm"
+    },
+    {
+      "path": "Collatz/Return.lean",
+      "title": "The first positive return"
+    },
+    {
+      "path": "Collatz/Landing.lean",
+      "title": "Dynamics of the total landing map"
+    },
+    {
+      "path": "Collatz/Loops.lean",
+      "title": "Recognizing a cycle from its visits"
+    },
+    {
+      "path": "Collatz/Branches.lean",
+      "title": "Two exits and arbitrarily large expanding jumps"
+    },
+    {
+      "path": "Collatz/Compression.lean",
+      "title": "Shortcut time consumed by first returns"
+    },
+    {
+      "path": "Collatz/Index.lean",
+      "title": "Writing a visit as 27k + 20"
+    },
+    {
+      "path": "Collatz/Dynamics.lean",
+      "title": "The affine branches of the map on indices"
+    },
+    {
+      "path": "Collatz/Lift.lean",
+      "title": "From one calculation to a whole branch"
+    }
+  ],
+  "expected_exercises": [
+    "2.1"
+  ]
+}

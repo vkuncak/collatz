@@ -3,6 +3,11 @@ import Collatz.Sparse.Basic
 /-!
 # Logarithmic time to reach one or the six classes
 
+For a positive start $x$, 1 or one of the six classes occurs within
+$192(\lfloor\log_2 x\rfloor+1)$ shortcut steps. This is linear in the
+bit length. A bound for reaching a section allows the new value to be
+larger than the old one.
+
 A second set of weights gives a uniform contraction on every ordinary
 edge. After at most 115 steps per halving of the weighted value, the
 remaining cases need only a countdown of the factors of two in x+1.

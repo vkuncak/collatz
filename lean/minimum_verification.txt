@@ -1,0 +1,9 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+'Collatz.MinimumTail.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.MinimumRules.size' does not depend on any axioms
+'Collatz.MinimumRules.source_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.MinimumRules.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.MinimumRules.coverage_short' depends on axioms: [propext, Quot.sound]
+'Collatz.MinimumRules.coverage' depends on axioms: [propext, Quot.sound]
+'Collatz.MinimumRules.exists_short_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.MinimumRules.exists_source' depends on axioms: [propext, Classical.choice, Quot.sound]

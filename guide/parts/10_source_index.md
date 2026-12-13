@@ -1,6 +1,6 @@
 # Complete component register
 
-This register covers every one of the **2,357 tracked files outside the guide directory** at baseline `3d35831e7ecfed6d7f828d70311c48fd6f0471f2`, grouped into **137 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
+This register covers every one of the **2,424 tracked files outside the guide directory** at baseline `fd7a73bc099b11c8e57a134a18887daa99a6d1e4`, grouped into **139 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
 
 The companion [source_index.md](source_index.md) lists every file; [source_manifest.json](source_manifest.json) records its Git blob, byte count and SHA-256. Chapter references are navigation hints, not a claim that the guide reproduces every specialized proof.
 
@@ -29,9 +29,11 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | [first-passage-offsets](../research_directions/first-passage-offsets/README.md) | 23 | 6 |
 | [index-restrictions-2026-12-12](../research_directions/index-restrictions-2026-12-12/README.md) | 11 | 3, 4, 6, 9 |
 | [interior-block-phase-defects](../research_directions/interior-block-phase-defects/README.md) | 17 | 5 |
+| [inverse-competition-2026-12-13](../research_directions/inverse-competition-2026-12-13/README.md) | 16 | 3, 4, 6, 8, 9 |
 | [landing-dynamics-2026-12-12](../research_directions/landing-dynamics-2026-12-12/README.md) | 11 | 3, 4, 6, 9 |
 | [occupation-and-switch-extensions-2026-12-08](../research_directions/occupation-and-switch-extensions-2026-12-08/README.md) | 17 | 5 |
 | [odd-landing-2026-12-12](../research_directions/odd-landing-2026-12-12/README.md) | 18 | 4, 6, 9 |
+| [optimal-prefixes-2026-12-13](../research_directions/optimal-prefixes-2026-12-13/README.md) | 14 | 3, 4, 6, 8, 9 |
 | [orbit-code-separation](../research_directions/orbit-code-separation/README.md) | 16 | 5; 7 |
 | [phase-dictionary-units](../research_directions/phase-dictionary-units/README.md) | 14 | 5 |
 | [post-stopping-carry-2026-12-08](../research_directions/post-stopping-carry-2026-12-08/README.md) | 23 | 5 |
@@ -139,7 +141,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 |---|---:|---|
 | [research_report](../research_report/README.md) | 13 | all |
 | [history](../research_report/history/README-2026-12-07.md) | 44 | 8; 9 |
-| [sections](../research_report/sections/actual_parity.tex) | 188 | all |
+| [sections](../research_report/sections/actual_parity.tex) | 191 | all |
 
 ## Historical archive
 
@@ -168,5 +170,5 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | Component and entry point | Files | Guide |
 |---|---:|---|
 | [complex-explorer](../complex-explorer/README.md) | 3 | 8 |
-| [lean](../lean/README.md) | 109 | 2, 4, 6, 7, 9 |
+| [lean](../lean/README.md) | 143 | 2, 4, 6, 7, 9 |
 | [tools](../tools/check_consolidation.py) | 4 | 9 |

@@ -4,6 +4,229 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Read the Lean book
+
+[Collatz in Lean](book/README.md) starts from the two maps, derives the
+modular return test and sharp growth bound, and develops certified search
+before the research chapters. [Download the offline reader](book/Collatz-in-Lean.zip?raw=true),
+unzip it and open `index.html`. The prose lives in the Lean files.
+
+The new [trace](Collatz/Trace.lean), [growth](Collatz/GrowthLab.lean)
+and [search](Collatz/SearchLab.lean) lessons share the namespace
+`Collatz.Lesson`. See the [19 axiom checks](lessons_verification.txt)
+and [rebuild instructions](book/README.md#rebuild-and-check).
+
+## Two long climbs
+
+[PeakTail](Collatz/PeakTail.lean) proves the shifted exponential
+upper bound, the exact rising-prefix test, the residue lift after
+an extremal landing, and the existence and size of a second climb.
+[Seven axiom checks](peak_tail_verification.txt) use standard axioms.
+[The two-return optimality proof](../research_directions/landing-weights-2026-12-13/PEAKS.md)
+uses the written minimum theorem and the sharp first-landing bound.
+
+```sh
+lake build Collatz.PeakTail
+lake env lean CheckPeakTail.lean
+python3 -B ../research_directions/landing-weights-2026-12-13/check_peaks.py
+```
+
+## Two first returns
+
+[UnequalClocks](Collatz/UnequalClocks.lean) proves a divisibility
+obstruction on two affine paths of unequal lengths, the resulting
+bound on the shorter path's initial weight and the combined
+inequality for two actual first returns.
+[ReturnSuffix](Collatz/ReturnSuffix.lean) verifies the exact
+suffix identity and odd-count bound used by the
+[polynomial-time reconstruction](../research_directions/landing-weights-2026-12-13/RECONSTRUCT.md).
+[Five axiom reports](unequal_verification.txt) use standard axioms.
+The reconstruction algorithm itself has a written proof.
+[The polynomial separation](../research_directions/landing-weights-2026-12-13/TWO.md) has a written proof.
+
+```sh
+lake build Collatz.UnequalClocks Collatz.ReturnSuffix
+lake env lean CheckUnequal.lean
+python3 -B ../research_directions/landing-weights-2026-12-13/check_two.py
+```
+
+## Least first predecessors
+
+[The 48-rule formula](../research_directions/landing-weights-2026-12-13/MINIMUM.md) uses
+[MinimumTail](Collatz/MinimumTail.lean) for the arbitrary odd run.
+[MinimumRules](Collatz/MinimumRules.lean) proves correctness as a
+first return for every matching row (`feasible`) and existence of a
+matching row (`coverage`). Some row always costs at most $d+11$
+steps, with $d=v_3(4f+3)$ (`exists_short_source`). The first match
+costs at most $d+22$. [Eight axiom reports](minimum_verification.txt)
+use no additional axioms. The first match's **minimality**,
+the sharp bound of 11 even inputs and the densities are written
+arguments with an exact Python certificate.
+
+```sh
+lake build Collatz.MinimumRules
+lake env lean CheckMinimum.lean
+python3 -B ../research_directions/landing-weights-2026-12-13/check_minimum.py
+```
+
+## Visitors to a landing
+
+[The height estimate](../research_directions/landing-weights-2026-12-13/VISITOR.md) controls all even
+inputs of a first return. [LandingVisitor](Collatz/LandingVisitor.lean)
+proves `short_visitor`, `protected_cost`, `flat_protected`,
+`lap_protected` and `twelve`. The last takes the floor and
+the numerical merger inequality as hypotheses.
+[Ten axiom reports](landing_visitor_verification.txt) use standard axioms.
+
+```sh
+lake build Collatz.LandingVisitor
+lake env lean CheckLandingVisitor.lean
+```
+
+## Landing weights
+
+[One weight controls both clocks](../research_directions/landing-weights-2026-12-13/README.md).
+[LandingMarks](Collatz/LandingMarks.lean) bounds every mark in
+a shifted landing gap using the ternary digits of the endpoint.
+[LandingBalance](Collatz/LandingBalance.lean) proves the exact
+balance identity and the bounds on growing segments and cycles.
+[All 23 checks](landing_balance_verification.txt) use standard
+axioms. The examples attaining both gap bounds are written proofs.
+
+```sh
+lake build Collatz.LandingMarks
+lake env lean CheckLandingBalance.lean
+python3 ../research_directions/landing-weights-2026-12-13/check_single.py
+```
+
+## Ranking marked returns
+
+[Comparison with shortcut steps, cycles and landings](../research_directions/optimal-prefixes-2026-12-13/CYCLE_RANKS.md)
+continues the argument below. [LandingRanks](Collatz/LandingRanks.lean)
+identifies the same missed departures on $T$ and $J$ and proves
+that long growing marked jumps cross the mod-27 section.
+[CycleMarks](Collatz/CycleMarks.lean) counts marked visits and
+isolates the reset at the minimum for a long deadline.
+[LapArrivals](Collatz/LapArrivals.lean) bounds landings on constant
+arrival intervals of a first lap. [All 19 checks](cycle_ranks_verification.txt)
+use only standard Lean axioms.
+
+```sh
+lake build Collatz.LandingRanks Collatz.CycleMarks Collatz.LapArrivals
+lake env lean CheckCycleRanks.lean
+```
+
+[The arithmetic ranking argument](../research_directions/optimal-prefixes-2026-12-13/RANKING.md)
+continues Part XIV. [JumpGrowth](Collatz/JumpGrowth.lean) bounds
+paths of $r$ jumps ending no lower than their start by $16r-5$ steps.
+[FloorRank](Collatz/FloorRank.lean) characterizes all missed decreases
+of an executable pair. [Arrivals](Collatz/Arrivals.lean) proves a
+second rank never increases, with a repetition witness for short
+visitors during a constant interval. [JumpBand](Collatz/JumpBand.lean)
+restricts low missed jumps on such intervals to six residues.
+The number of high misses per interval remains open.
+
+[The 27 axiom checks](jump_band_verification.txt) use only standard
+axioms for 22 results and one additional `native_decide` axiom for the five JumpBand
+results. [Two jump examples](CheckJumpBand.lean) use kernel
+reduction. Reproduce with Lean 4.37.0-rc1.
+
+```sh
+lake build Collatz.JumpBand
+lake env lean CheckJumpBand.lean
+python3 ../research_directions/optimal-prefixes-2026-12-13/check_jump_band.py
+```
+
+## Finite tuples and sparse tests
+
+[Which sequences could need unbounded degree?](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md)
+separates the proof of an explicit time bound from its interpretation
+using closure of primitive recursion. The finite bounds and the
+following reductions were checked in Lean.
+
+| Module | Verified result |
+|---|---|
+| [ExcursionGain](Collatz/ExcursionGain.lean), [Excursion](Collatz/Excursion.lean) | A prefix before the base through 32 costs at most $32\log_2 x+33V$ steps with $V$ marked inputs |
+| [ExcursionRank](Collatz/ExcursionRank.lean), [ExcursionReturn](Collatz/ExcursionReturn.lean) | Executable `Collatz.Excursion.jump` and sufficient well-founded label on the returns |
+| [TupleBound](Collatz/TupleBound.lean) | A bound on descent of any fixed-length tuple sequence |
+| [Gap](Collatz/Gap.lean), [FirstOverrun](Collatz/FirstOverrun.lean) | A bounded test for smaller visitors transfers a time bound to all starts via `Collatz.Gap.reduce` |
+| [Capped](Collatz/Capped.lean), [Valley](Collatz/Valley.lean) | Escape in the absence of nontrivial cycles and extraction of a minimum before a high point |
+| [Thin](Collatz/Thin.lean), [ThinReturn](Collatz/ThinReturn.lean) | A decidable family of marked states with prescribed gaps and protected prefixes |
+| [FiniteRank](Collatz/FiniteRank.lean), [Resets](Collatz/Resets.lean) | `Collatz.Thin.from_resets` bounds all stopping times from a bound on missed tuple decreases on the selected trajectories, assuming no nontrivial cycle |
+
+Reproduce [12 checks](excursion_verification.txt) and
+[28 further checks](thin_verification.txt) using the existing interval build.
+
+```sh
+lake build Collatz.ExcursionReturn Collatz.FirstOverrun Collatz.Resets
+lean --version
+lake env lean CheckExcursion.lean
+lake env lean CheckThin.lean
+```
+
+Only standard axioms occur. The hydra analogy, typical-trajectory
+application, recursion-theoretic conclusions and simultaneous
+progression transfer have written arguments. No decreasing ordinal
+rank or unconditional upper bound on all stopping times is supplied.
+
+## Optimal prefixes
+
+[Compare endpoints at equal balance](../research_directions/optimal-prefixes-2026-12-13/README.md),
+allowing either path to have crossed that balance earlier.
+A prefix is optimal if the pair of elapsed time and source index
+is lexicographically least. The source is $9n-1$ for index $n$.
+
+| Lean module | What is verified |
+|---|---|
+| [Optimum](Collatz/Optimum.lean) | Decidable comparison, existence of an optimum, preservation on all prefixes, transfer of failure |
+| [Gain](Collatz/Gain.lean) and [Inflation](Collatz/Inflation.lean) | Growth of the winning source, rational block bound |
+| [Horizon](Collatz/Horizon.lean) | `Collatz.Optimum.criterion22` reduces Collatz to reaching 1 or losing optimality by $2^{22}$ times the bit length of each positive index. It proves the implication only. |
+| [Premerge](Collatz/Premerge.lean) | `Collatz.Premerge.classification` characterizes arms with common bits followed by a 0 versus 1 merger using a signed trajectory to −1 |
+| [PowerLift](Collatz/PowerLift.lean) | `Collatz.PowerLift.exists_pow` finds a power of three for every target 3 modulo 8 in any full period at binary precision at least three |
+
+Reproduce the [20 axiom checks](optimum_verification.txt) with
+the existing interval build available.
+
+```sh
+lake build Collatz.Horizon Collatz.Premerge Collatz.PowerLift
+lean --version
+lake env lean CheckOptimum.lean
+```
+
+Only standard axioms occur. The cycle refinements using Bařina's
+bound, the prefix counts, sparse examples, first-entry estimates
+and one-mismatch enumeration use written arguments or separate
+checks. The new modules use no native decision procedure.
+
+## Inverse competition
+
+For the [record clock on 9n−1](../research_directions/inverse-competition-2026-12-13/README.md)
+write K for least sources of positive outputs at a given depth.
+
+| Lean module | What is verified |
+|---|---|
+| [Competition](Collatz/Competition.lean) | Nested K, the empty-intersection equivalence, powers-of-two families, 52 against 39 |
+| [StripOne](Collatz/StripOne.lean) | A balanced meeting and the sharp prefix bound −1 |
+| [Deficit](Collatz/Deficit.lean) | Prefix score and first word for a least shortcut failure |
+| [PositiveCompetition](Collatz/PositiveCompetition.lean) | A progression beaten at the next depth, for every depth |
+| [ValuationGate](Collatz/ValuationGate.lean) | The first valuation exclusion after an even input |
+| [Shadow](Collatz/Shadow.lean) | Signed integer inequality and the extremal cycle used in the tail test |
+| [ResidueProduct](Collatz/ResidueProduct.lean) | Affine numerator, cancellation and product of two residue codes |
+
+Reproduce the [axiom receipt](competition_verification.txt) with
+the following short incremental checks in this directory.
+
+```sh
+lake build Collatz.Competition Collatz.StripOne Collatz.Deficit Collatz.PositiveCompetition Collatz.ValuationGate Collatz.Shadow Collatz.ResidueProduct
+lean --version
+lake env lean CheckCompetition.lean
+```
+
+The [full tail test](../research_directions/inverse-competition-2026-12-13/PADDING.md), simple-arc correction,
+entropy arguments and exact rates use written proofs. The receipt
+lists 21 checks with at most the standard axioms. It requires
+neither a rerun of the large interval verification nor native evaluation.
+
 ## Prescribed first arrivals
 
 [`Ternary.prescribed`](Collatz/Ternary.lean) fixes a parity prefix

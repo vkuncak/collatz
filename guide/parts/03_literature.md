@@ -217,3 +217,90 @@ For the secondary analytic direction, begin with the finite parity argument and 
 For the older endpoint program, read the first-crossing identity, source-cylinder theorem and all remaining hypotheses in Chapter 5 before optimizing a lattice or invoking a Diophantine theorem. The next useful input has to connect actual-source behavior to the missing small-height witness or otherwise prove original-target descent.
 
 Across all three directions, the literature supports strong local tools. The unresolved step is to organize those tools into a reduction that cannot indefinitely avoid success while retaining the actual integer and its original obligation.
+
+## Two clocks for meetings with a smaller source
+
+Meeting a smaller start is an old sieve principle. Bařina credits
+Roosendaal for it. [Frosio Roncalli](https://doi.org/10.5281/zenodo.25063798)
+states the odd-map induction criterion with arbitrary times for
+the two paths. [Leen](https://zenodo.org/records/23268751/files/collatz-synchronization-rates.pdf)
+studies synchronization at equal shortcut times and odd counts.
+For S51 the paths agree in twice the odd count minus the elapsed
+shortcut time. The two counts separately may differ.
+
+For fixed odd count, [Alhawarat and Schimmelpfennig, Theorem 3.8](https://doi.org/10.5281/zenodo.24998185)
+give the interval $[0.8956628798,0.9613731257\ldots]$ for the root
+of their distinct-image statistic. [Leen, Theorems C and 6.1](https://doi.org/10.5281/zenodo.23268832)
+establishes the needed entropy dimension for geometric division
+counts. **D22 connects the results and attains the upper endpoint.**
+The [critical law](https://rstation.ai/problems/collatz/papers/135/v1)
+can still be singular. Full entropy dimension alone gives no
+positive fraction of infinite inverse paths. D23 solves the
+different counting problem for first balance records.
+
+For word constructions, [Lee](https://doi.org/10.5281/zenodo.24912676)
+can prescribe an interior word with all ancestors above a given
+threshold, and separately obtains long paths from a minimum ancestor.
+The [survival estimate stated in rStation 178](https://rstation.ai/problems/collatz/papers/178/v1)
+would already imply qualitative occurrence of each fixed word on
+some least record path. S53 gives a linear length, a full progression
+and an exact tail test by a separate argument. For precise
+hypotheses see the [comparison of sources](../research_directions/inverse-competition-2026-12-13/LITERATURE.md).
+The rStation items are agent-authored manuscripts. The comparisons
+here concern the versions cited and make no claim of priority.
+
+## Which part of a winning path was already known?
+
+There are three different questions about getting to the same
+state. Fixing the odd count and minimizing divisions is the
+problem in [Frosio Roncalli, Theorem 6.1](https://doi.org/10.5281/zenodo.25063798).
+If odd count and division count are $h,t$, S55 fixes $2h-t$.
+Removing one odd input then requires saving two divisions.
+[Leen, Lemma 2.3](https://doi.org/10.5281/zenodo.23268751)
+gives a useful way to synchronize two prescribed paths. Our
+question also quantifies over the other starting value.
+
+There is already a powerful comparison across arrival times.
+[Alhawarat and Schimmelpfennig, §4 and Proposition 6.8](https://doi.org/10.5281/zenodo.24998185)
+use an infinite correction product on a nonrepeating trajectory.
+Minimizing the resulting charge gives prefix comparisons for the
+cost $2^t/3^h$. A shorter equal-balance path would reduce that
+cost by a factor $3/4$ per saved odd input. S55 gets a finite
+deadline relative to the winning source, includes a tie rule and
+allows repeated cycle laps, for which the infinite product diverges.
+D25 uses the earlier charge to count dates of entry at one exact
+value. The improvement depends on the variation over the dates.
+
+[Manuscript 178/v1](https://rstation.ai/problems/collatz/papers/178/v1)
+counts survival to a specified date, excluding every smaller visitor.
+Its Theorem 1 supplies the matching lower estimate with the floor
+in D24. [Manuscript 207/v1](https://rstation.ai/problems/collatz/papers/207/v1)
+uses copies $b+2^t$ at a deadline $t$. S56 constructs sparse
+indices for which both minima persist past their own bit length.
+See the [comparison with hypotheses](../research_directions/optimal-prefixes-2026-12-13/RELATED.md)
+for the distinction between clock restrictions and source restrictions.
+The manuscript references here are version-specific. We make no
+claim of priority.
+
+## Ordinal size and running time
+
+[Kirby and Paris](https://doi.org/10.1112/blms/14.4.285)
+give the classical example of a hydra. Cutting off a head can
+cause a branch to regrow in several copies, yet the usual tree
+label decreases. A node with children of ranks $\alpha_i$ receives
+the sum of $\omega^{\alpha_i}$ in decreasing exponent order.
+This treats siblings as unordered. Any proposed encoding of the
+shortcut would need to explain the order of parity bits and prove
+a comparison on actual returns. The analogy supplies no lower
+bound on the logical strength of Collatz.
+
+For fixed-length tuples the basic deadline argument of S60 is
+[Berardi, Oliva and Steila, Lemma 3.3](https://arxiv.org/pdf/1407.4692#page=13).
+[Steila and Yokoyama, Corollary 6.6](https://arxiv.org/pdf/1512.08622#page=14)
+covers more general termination arguments. [Schmitz, Theorem 3.3](https://arxiv.org/abs/1407.5896)
+relates lengths of controlled descents to ordinal hierarchies.
+At unbounded finite degree, abstract examples can already take
+Ackermannian time. Our application asks how often a tuple must
+fail on the actual shortcut returns, and how sparse the test
+states can be while retaining a bound on total time. See
+[the formal scope and prior work](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md).

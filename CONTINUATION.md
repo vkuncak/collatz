@@ -1,8 +1,224 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Collatz in Lean
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues the same
+research branch from `096df5d`. At `0407ebd` and `1d7fb81` the active
+library gained three teaching modules and prose throughout. The
+[reader scripts](lean/scripts/render_chapters.py) at `9375a6c` adapt the Jech
+exporter. The [book](lean/book/README.md) and [portable ZIP](lean/book/Collatz-in-Lean.zip?raw=true)
+are published at `22bb8ad`. All 124 library modules built with Lean
+4.37.0-rc1. [The 19 lesson statements](lean/lessons_verification.txt)
+use only standard axioms. The original 121 modules have unchanged Lean
+code outside narrative comments. No higher cutoff was attempted.
+
+When adding a library file, include it in a chapter manifest, keep the
+natural-language statement with the Lean code and [refresh the export](lean/book/README.md#rebuild-and-check).
+The equality characterization in Chapter 3 is elementary. The open
+three-return question in the next entry remains the research priority.
+
+## 13 December 2026 · Two climbs on the shortcut clock
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues from
+`004cf2b` with [a prescribed second climb](research_directions/landing-weights-2026-12-13/PEAKS.md)
+and [the Lean results](lean/README.md#two-long-climbs).
+The greedy choice is optimal here because the first landing
+attains the sharp height bound and the second predecessor wins
+its affine comparison. Further growth can be prescribed for
+arbitrary finite lengths with changing starts. Keep the original
+time scale and distinguish immediate growth from staying above
+the initial value. For the three-return problem below, investigate
+whether near equality at the first landing suffices to control
+the next two predecessors.
+
+## 13 December 2026 · Exact two-return optimization
+
+[Guide example](guide/landing_predecessors.md) · [Report supplement](research_report/landing_predecessors.md) · [Checkpoints](research_directions/BRANCHES.md)
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues with
+[the reconstruction theorem](research_directions/landing-weights-2026-12-13/RECONSTRUCT.md).
+Use polynomial time in the target's bit length to compute the
+minimum source over two landings. Run `python3 -B two.py 29787490175`
+in [the direction](research_directions/landing-weights-2026-12-13/README.md).
+The moduli grow with the proposed return times, and the suffix
+bound controls all possible affine constants. This overcomes the
+previous size obstruction. It gives no bound on the required
+number of landings. [Lean scope](lean/README.md#two-first-returns).
+
+For three returns a candidate intermediate $p$ now needs a bound
+on $M_2(p)$ rather than $M(p)$. The example below makes a linear
+lower bound in $P_p$ impossible. Study the two signed corrections
+simultaneously. Track the original source for every admissible
+schedule. Compare the [one-return proof](research_directions/landing-weights-2026-12-13/MINIMUM.md)
+with the unequal-length argument before extending any finite search.
+
+## 13 December 2026 · Two-return obstruction
+
+[The two-return theorem](research_directions/landing-weights-2026-12-13/TWO.md)
+rules out retaining just a growing initial segment of the
+predecessors in numerical order. The best intermediate can have
+large height and large ternary valuation. [Lean](lean/README.md#two-first-returns)
+formalizes the unequal lengths argument and its two-return cost.
+Try using the divisibility of $4p+1$ to reconstruct a costly
+intermediate $p$ without walking all cheaper branches.
+
+## 13 December 2026 · The least source of every first landing
+
+[The exact inverse](research_directions/landing-weights-2026-12-13/MINIMUM.md) computes the
+least predecessor from the normalized parameter $P=2^d w$,
+where $4f+3=3^d w$ and $3$ does not divide $w$.
+[Lean](lean/README.md#least-first-predecessors) covers all 48
+first-return rules and the existence of a matching rule. Strict
+minimality uses the prefix tree and affine comparison certificate.
+The least failing section member would have at most 11 even
+steps in its first gap. Keep the terminal convention at index zero.
+Test how much one loses by iterating the least predecessor.
+
+## 13 December 2026 · Visiting the same endpoint
+
+[The short visitor](research_directions/landing-weights-2026-12-13/VISITOR.md)
+and [the Lean scope](lean/README.md#visitors-to-a-landing)
+bound all even steps on a return inside a constant arrival interval.
+The necessary height depends on the number of halvings, regardless
+of their positions. A separate application uses minimality among all
+failing section members. Seek the least actual first predecessor
+in the section for every target.
+
+## 13 December 2026 · Landing weights
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues with
+[the shared weight](research_directions/landing-weights-2026-12-13/README.md) and
+[the sharp single gap](research_directions/landing-weights-2026-12-13/SINGLE.md).
+At an incoming landing of index $k$ the weight $1+v_3(4k+3)$
+pays for every mark in the gap shifted one step to the left.
+Across section points the balance is total weight minus explicit
+losses. Read [the 23 verified results](lean/README.md#landing-weights).
+[Bounded weights](research_directions/landing-weights-2026-12-13/NEGATIVE.md)
+can coexist with long runs of misses. Even
+[arbitrary finite lists of growing jumps](research_directions/landing-weights-2026-12-13/PADDED.md)
+fit inside an interval without new arrivals as the starting
+point varies. Use the actual heights and available time for
+incoming paths to address a fixed start.
+
+## 13 December 2026 · Comparing the three clocks
+
+On [PR #60](https://github.com/vkuncak/collatz/pull/60) read
+[the cycle and landing comparison](research_directions/optimal-prefixes-2026-12-13/CYCLE_RANKS.md).
+The floor pair misses at the same departures on $T$ and $J$.
+Each growing $J$ jump of length 6 or 11 crosses the mod-27
+section. On a cycle, many marks can coexist with only one
+reset per lap. Use the actual shortcut dates when comparing
+landing indices. Study ternary factors of $4k+3$ in the gaps
+without new arrivals. The short visitor may start off the
+cycle, even below its minimum. Use least period to control
+repetitions in the first lap.
+
+## 13 December 2026 · Applying ranking functions to whole returns
+
+Continue on [PR #60](https://github.com/vkuncak/collatz/pull/60).
+The [ranking note](research_directions/optimal-prefixes-2026-12-13/RANKING.md)
+follows Part XIV and guide §§4.40 and 7.6. Start with
+[the Lean inventory](lean/README.md#ranking-marked-returns).
+Keep the original start, absolute dates and source limit $B$ fixed.
+After $d$ dates without a new arrival, a visitor from $[1,B]$ in
+fewer than $d$ steps forces an explicit repetition. Low missed jumps
+on a sufficiently long constant interval without repetition are
+confined to six classes. Seek a bound on **high misses per such
+interval** using inverse paths whose available length grows with
+the interval. Any rank between misses must cover all connecting
+jumps. Keep the possible cycle case. All finite concatenations of
+the 27 growth words occur on unrestricted jumps.
+
+## 13 December 2026 · Finite tuples and very sparse tests
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) now includes
+[Part XIV](research_report/sections/finite_tuples.tex) at `fd7a73b`
+and guide §§3.16, 4.39–4.40, 6.24 and 9.2. The marked map is
+at `372c1a1` and the finite tuple transfer at `b356cdf`.
+
+Read [the tuple and reset argument](research_directions/optimal-prefixes-2026-12-13/TUPLES.md),
+[the simultaneous progression transfer](research_directions/optimal-prefixes-2026-12-13/PROGRESSIONS.md)
+and [the formal inventory](lean/README.md#finite-tuples-and-sparse-tests).
+A fixed tuple with primitive recursive coordinates gives a primitive
+recursive time bound, even allowing a primitive recursive number of
+missed decreases. Test any proposed hierarchy by bounding the number
+of times its low coefficients fail to decrease. The sparse selected
+states already have a smaller visitor and are distinct from the fresh
+original starts of the other test. Preserve the separate no-cycle
+assumption in the sparse selection argument. No trajectory requiring
+unbounded ordinal degree has been identified.
+
+## 13 December 2026 · Side note on hydras and typical speed
+
+[Ordered parity excursions](research_directions/optimal-prefixes-2026-12-13/HYDRA.md)
+give a sparse return map $J$. Read [the executable Lean definition](lean/Collatz/ExcursionReturn.lean)
+and [the time estimate](lean/Collatz/Excursion.lean). The bound is
+$32\log_2 n+33V$ steps to the base through 32, charging each marked
+visit once. Inselmann's simultaneous estimate implies that for fixed
+$0<\epsilon<1$ almost all starts see no mark before reaching
+$[1,n^\epsilon]$. Finding a rank that decreases at the actual
+returns is open. The note follows the Part XIII reading edition.
+It is a separate experiment from the inverse competition below.
+
+## 13 December 2026 · Optimal prefixes on PR #60
+
+Continue on [PR #60](https://github.com/vkuncak/collatz/pull/60).
+Start with [the new finite horizon](research_directions/optimal-prefixes-2026-12-13/README.md).
+Lean proves that defeating the time-first comparison or reaching
+one within $2^{22}$ steps per binary digit would suffice for
+Collatz. A shorter match is allowed to start higher. The
+implication covers cycles, without limiting their periods.
+
+### What changed and what to try next
+
+* `a290cf1` gives the [finite criterion](research_directions/optimal-prefixes-2026-12-13/README.md), including the cycle cases, and [fixed-charge first entries](research_directions/optimal-prefixes-2026-12-13/ENTRIES.md). Compare [the literature](research_directions/optimal-prefixes-2026-12-13/RELATED.md).
+* `b4888ed` shows that [both prefix minima](research_directions/optimal-prefixes-2026-12-13/UNIFORM.md) preserve the exponential rate. [Sparse indices](research_directions/optimal-prefixes-2026-12-13/BEYOND.md) can remain optimal strictly past $4/3$ of their bit length. Arbitrary prescribed factors can occur past the input bits.
+* `24f9293` checks the [signed parametrization](lean/Collatz/Premerge.lean) and records [the mismatch proof and checker](research_directions/optimal-prefixes-2026-12-13/EDIT.md). Under the physical floor only three tests are needed for a new one-mismatch loss. See [20 axiom checks](lean/optimum_verification.txt). From the new research directory run `python3 -B check_cycle.py`, `python3 -B check_beyond.py` and `python3 -B check_edit.py`.
+* `1870733` adds [report §§90–93](research_report/sections/optimal_prefixes.tex). Read guide §§3.15, 4.36–4.38, 6.23 and 9.2. The section here is $9n-1$, distinct from the first landing at $27k+20$.
+
+**Next experiment.** For one forward prefix, retain the true endpoint, balance and remaining odd-step budget in the inverse search. Look for a certificate of attainable balances applying to a whole family of inverse branches with different parity words. Keep integral reverse steps and the section congruence. Test it against 52 and 39, the four one-mismatch examples and the protected sparse inputs. Prefix closure allows stopping after the first winning rival. On a fixed nonrepeating path a bounded edit distance from bounded sources can only discover new mergers for finitely many steps. Increasing one such cutoff or refining density alone cannot settle the pointwise condition. The cycle alternative needs its own control of repeated states.
+
+The earlier edition at `6326e3c` is preserved below.
+
+## 13 December 2026 · Inverse competition
+
+[PR #59](https://github.com/vkuncak/collatz/pull/59) merged at
+`6ecda36918e14a55f3557c481b76c067361ec8ac`, matching its head `e32b361`.
+The new branch `research/inverse-competition-2026-12-13` starts at that
+merge with no imports. Begin with [the motivation and first
+results](research_directions/inverse-competition-2026-12-13/README.md). The least-source deficit bound is now
+one. Track the same integer through the nested tests and check
+whether any local restriction really extends to a long path.
+
+### Checkpoints on [PR #60](https://github.com/vkuncak/collatz/pull/60)
+
+| Commit | Result and consequence for the strategy |
+|---|---|
+| `ce2e699` | [A balance deficit of one](research_directions/inverse-competition-2026-12-13/ONE.md) is sharp. The least possible failure already obeys stronger growth inequalities. |
+| `742f03c` | Every depth eliminates a progression, while every finite growth word survives. Refining the modulus alone leaves the same quantifier problem. |
+| `779818b` | [Every factor occurs](research_directions/inverse-competition-2026-12-13/PADDING.md) even on positive paths protected against all smaller sources at equal balance. Focus on one specified starting integer. |
+| `b714e8d` | [Leen and Alhawarat–Schimmelpfennig](research_directions/inverse-competition-2026-12-13/ODD_RATE.md) give the sharp odd-image root. [Record rates](research_directions/inverse-competition-2026-12-13/RATE.md) show most survivors have already decreased. |
+| `95bd26a` | [Report Part XII](research_report/sections/inverse_competition.tex) preserves the previous edition's statements and proofs. Start in the guide at §§3.14, 4.34–4.35 and 6.21–6.22. |
+
+**Next pointwise test.** At the endpoints of the actual simple
+prefixes of a permanent survivor, the number of odd letters must
+be minimal among all section paths with the same balance, assuming
+the height in [the correction estimate](research_directions/inverse-competition-2026-12-13/CORRECTION.md).
+Look for a shorter integral replacement as those targets evolve.
+For a repeating path separate the first traversal from later laps.
+A rare set of ternary targets may still contain the entire sequence
+from one integer. A first obstruction to an approach should be
+tested against [the common-prefix constraint](research_directions/inverse-competition-2026-12-13/COMPETITION.md)
+and against terminating lifts with arbitrary finite patterns.
+
+The [Lean receipt](lean/competition_verification.txt) covers 21
+declarations. Five `check_*.py` files in the direction passed.
+For scope and external inputs see the [inventory](lean/README.md#inverse-competition)
+and [source comparison](research_directions/inverse-competition-2026-12-13/LITERATURE.md). No long interval run.
+
 ## 13 December 2026 · Sequences and least predecessors
 
-Continue on [draft PR #59](https://github.com/vkuncak/collatz/pull/59).
+The following earlier checkpoints were on [PR #59](https://github.com/vkuncak/collatz/pull/59).
 The branch and merge base below are unchanged. [Report Part XI](research_report/README.md)
 at `3d35831` pins the research at `48e9ceb`. Start with guide S47–S50,
 D20–D21 and R10. These checkpoints follow the verification edition at

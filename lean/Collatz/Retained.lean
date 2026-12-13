@@ -1,7 +1,15 @@
 import Collatz.DeleteEight
 import Collatz.DeleteFour
 
-/-! # Executable compression of the landing map on indices
+/-!
+# Executable compression of the landing map on indices
+
+A `Deletion` packages a test for omitted indices, a size bound and a
+replacement proof. Normalization either follows a decreasing arrow or
+finds a retained source with the same successor. This operation can move
+sideways to a different history, so its simulation proof depends on
+equality of successors. Applying normalization twice gives the same
+result as applying it once.
 
 When an omitted input has a strictly smaller image, follow that step and
 normalize again. Otherwise find a retained input with the same successor.

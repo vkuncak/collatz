@@ -1,7 +1,15 @@
 import Collatz.Nine
 import Collatz.Record
 
-/-! # Sharp contraction for first positive parity records
+/-!
+# Sharp contraction for first positive parity records
+
+The record index increases exactly when $n$ is even or
+$n\equiv7\pmod8$. The former makes $9n-1$ odd and gives an immediate
+record. The latter gives the word 011 just seen. All other positive
+indices contract to at most $6n/7$. Equality in this last ratio occurs
+at 21. Keeping the exceptional branches visible is essential when
+trying to iterate the estimate.
 
 Each nonterminal record has one more odd step than even steps. If an
 even input on a successful path is a unit modulo 3, it must be at least

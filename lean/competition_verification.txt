@@ -1,0 +1,22 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+'Collatz.Record.K.nested' depends on axioms: [propext]
+'Collatz.Record.intersection_empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.K.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.strict_at_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.least_at_three' does not depend on any axioms
+'Collatz.Record.balanced_meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.K.strip_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.survives_strip_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.minimum_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.minimum_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.minimum_first_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.minimum_projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.competition_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.K.valuation_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.Shadow.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Record.Shadow.cycle' does not depend on any axioms
+'Collatz.ResidueProduct.C_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.suffix_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.prefix_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.Code.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.Code.mul' depends on axioms: [propext, Classical.choice, Quot.sound]

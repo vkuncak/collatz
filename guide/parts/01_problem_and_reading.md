@@ -68,10 +68,12 @@ then develops the current sufficient-set program and the older
 arithmetic program. It finishes with density and symbolic methods,
 a complete repository map, and a concrete resumption protocol.
 
-This edition follows the [594-page report](../research_report/collatz_ordinal_report.pdf). Read Chapters 4–6 here for the examples and choices of comparison. Parts VIII–XI of the report give detailed arguments and finite certificates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
+This edition follows the [609-page report](../research_report/collatz_ordinal_report.pdf). Read Chapters 4–6 here for the examples and choices of comparison. Parts VIII–XIV of the report give detailed arguments and finite certificates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
 
 | Question | Guide results | Report sections |
 |---|---|---|
+| Can a smaller start win while every recorded value grows? | S51–S54 | 86–87 |
+| What is the exact exponential rate for distinct images? | D22–D23, §3.14 | 88–89 |
 | Which growing steps can be skipped? | S43–S44 | 79 |
 | How can an interval be checked in Lean? | S45–S46, §3.10 | 80–81 |
 | How do I compute a first return to the sufficient set? | S1, S30 | 64 |

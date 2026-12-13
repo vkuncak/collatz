@@ -1,0 +1,70 @@
+{
+  "chapter": 7,
+  "title": "Changing the sampling rule",
+  "subtitle": "Skip intermediate visits, then compare that operation with changing the dynamics. See how parity words constrain both approaches.",
+  "modules": [
+    {
+      "path": "Collatz/Accelerate.lean",
+      "title": "First returns past a decreasing guard"
+    },
+    {
+      "path": "Collatz/Retained.lean",
+      "title": "Executable compression of the landing map on indices"
+    },
+    {
+      "path": "Collatz/SingleClass.lean",
+      "title": "Executable landing maps on odd indices or on a single binary class"
+    },
+    {
+      "path": "Collatz/Direct.lean",
+      "title": "Direct replacements in the compressed index map"
+    },
+    {
+      "path": "Collatz/BinaryCount.lean",
+      "title": "Uniform sparsity of the binary modification"
+    },
+    {
+      "path": "Collatz/BinaryWords.lean",
+      "title": "Counting binary classes with many odd steps"
+    },
+    {
+      "path": "Collatz/Subset.lean",
+      "title": "Subset sums of units modulo q"
+    },
+    {
+      "path": "Collatz/Modification.lean",
+      "title": "A computable modification giving descent at every start above one"
+    },
+    {
+      "path": "Collatz/Periodic.lean",
+      "title": "A periodic modification with a contracting prefix on every graph path"
+    },
+    {
+      "path": "Collatz/PeriodicBounds.lean",
+      "title": "Explicit bounds for the periodic modifications"
+    },
+    {
+      "path": "Collatz/PeriodicUniform.lean",
+      "title": "Uniform descent on the periodic residue graph"
+    },
+    {
+      "path": "Collatz/Shifted.lean",
+      "title": "Strictly increasing runs of the two compressed maps"
+    },
+    {
+      "path": "Collatz/ShiftBridge.lean",
+      "title": "Shifted affine identity along an actual shortcut segment"
+    },
+    {
+      "path": "Collatz/Replay.lean",
+      "title": "Arbitrary finite choices of expansion outside the shifted guard"
+    },
+    {
+      "path": "Collatz/SkipShift.lean",
+      "title": "Skipping the whole expanding family"
+    }
+  ],
+  "expected_exercises": [
+    "7.1"
+  ]
+}

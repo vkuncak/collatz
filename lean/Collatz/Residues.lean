@@ -3,6 +3,38 @@ import Collatz.Repetitions
 /-!
 # Six sufficient residue classes modulo 729
 
+The first section had one representative out of every 27 positive
+integers. Can we sample its visits more selectively? Write $x=27k+20$
+as before. Our next test accepts
+
+$$
+k\bmod 27\ \in\ \{6,9,15,18,24,26\}.
+$$
+
+Multiply each entry by 27 and add 20 to obtain the six raw residues
+modulo 729. Thus the first landing from index 1, namely index 6, already
+passes. Every positive trajectory reaches 1 or a member of these six
+classes. The proof reuses the idea of `rank_drop` with a larger table.
+
+The long hexadecimal integer in `sixWeight` packs a table of 729 small
+integers. The proof checks the inequalities for the entries, so its
+validity is independent of the procedure used to find the weights.
+
+## Exercise 5.1
+
+**Statement.** What fraction of section indices pass? What fraction of
+all starting integers belong to these six raw classes?
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+In a block of 729 consecutive integers, 27 are in the original section
+and six satisfy the new test. Hence the fractions are $6/27$ and
+$6/729$. These are counts of possible representatives. A trajectory
+starting elsewhere may enter the set.
+
+</details>
+
 The weights are a finite certificate. For each residue and each parity
 we check the least input above one and the increment on adding 1458.
 Residue 728 instead uses the number of remaining odd steps.

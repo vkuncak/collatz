@@ -1,6 +1,12 @@
 import Collatz.Basic
 
-/-! # A finite convergence certificate up to 16384
+/-!
+# A finite convergence certificate up to 16384
+
+A path avoiding 1 cannot enter an interval whose convergence has already
+been certified. Here the smaller cutoff 16384 suffices. Removing these
+small values makes the relative contribution of the added 1 uniformly
+small on every remaining odd step.
 
 Even inputs drop immediately. Inputs above one congruent to 1 modulo 4
 drop in two steps. The kernel checks the remaining 4096 inputs.

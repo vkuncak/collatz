@@ -3,7 +3,15 @@ import Collatz.Sparse.Words
 import Collatz.Sparse.Recurrence
 import Collatz.Sparse.Cycle
 
-/-! # Counting the nested classes and the adaptive candidates
+/-!
+# Counting the nested classes and the adaptive candidates
+
+Write $A_d$ for the surviving indices below $3^d$. The bound
+$|A_d|\le729(3^d)^{19/20}$ implies $|A_d|/3^d\to0$. Separately,
+at most $4374 n^{19/20}$ indices in any interval of length $n$ pass
+the adaptive test. The constants make these asymptotic guarantees
+weak on short intervals. They are upper bounds, not predictions of
+the actual counts.
 
 All exponents and constants are exact. For example, a count c is at most
 4374 times n^(19/20) precisely when c^20 ≤ 4374^20 * n^19.

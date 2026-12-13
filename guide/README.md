@@ -1,13 +1,22 @@
 # Collatz research guide
 
+[Collatz in Lean](../lean/book/README.md) · [Offline reader](../lean/book/Collatz-in-Lean.zip?raw=true). Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–11 connect the research to its Lean statements.
+
 [Read the guide](collatz_research_guide.md) · [Open the PDF](collatz_research_guide.pdf) · [Read the research report](../research_report/README.md) · [Run the Lean project](../lean/README.md) · [Resume the research](../CONTINUATION.md)
 
-The **13 December 2026** edition includes prescribed arrivals, least predecessors, digit windows and cycle words. **The conjecture remains open.** The guide keeps original targets, actual parity guards and the difference between relative density and coverage of each input visible throughout.
+The **13 December 2026** edition includes sparse returns, finite tuples, finite horizons, signed mergers, inverse competition, exact image rates, prescribed arrivals, digit windows and cycle words. **The conjecture remains open.** The guide keeps original targets, actual parity guards and the difference between relative density and coverage of each input visible throughout.
 
 ## Where to start
 
 | Goal | Guide | Full argument |
 |---|---|---|
+| Find the least source of one or two landings | [Worked supplement to §§4.40 and 7.6](landing_predecessors.md), outside the PDF | [48 rules](../research_directions/landing-weights-2026-12-13/MINIMUM.md), [two-return algorithm](../research_directions/landing-weights-2026-12-13/RECONSTRUCT.md) and [report supplement](../research_report/landing_predecessors.md) |
+| Apply rule removal to arithmetic returns | Follow-up to §§4.40 and 7.6, outside the PDF | [Rank and six-class theorem](../research_directions/optimal-prefixes-2026-12-13/RANKING.md), [cycles and landings](../research_directions/optimal-prefixes-2026-12-13/CYCLE_RANKS.md) and [Lean checks](../lean/README.md#ranking-marked-returns) |
+| Locate exceptional visits and test an ordinal rank | §§3.16, 4.39–4.40 and 6.24, S59–S62 and D26 | [Excursions](../research_directions/optimal-prefixes-2026-12-13/HYDRA.md), [finite tuples](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md) and [Lean](../lean/README.md#finite-tuples-and-sparse-tests) |
+| Compare a single source with all shorter rivals | §§4.36–4.38, S55–S58 | [Optimality](../research_directions/optimal-prefixes-2026-12-13/README.md), [examples](../research_directions/optimal-prefixes-2026-12-13/BEYOND.md) and [Lean](../lean/README.md#optimal-prefixes) |
+| Check the relation to prior work and the density refinements | §§3.15 and 6.23, D24–D25 | [Literature](../research_directions/optimal-prefixes-2026-12-13/RELATED.md), [counts](../research_directions/optimal-prefixes-2026-12-13/UNIFORM.md) and [first entries](../research_directions/optimal-prefixes-2026-12-13/ENTRIES.md) |
+| Follow a least source through first records | §§4.34–4.35, S51–S54 | [Competition](../research_directions/inverse-competition-2026-12-13/README.md) and [Lean scope](../lean/README.md#inverse-competition) |
+| Understand the exact rates and the literature | §§3.14 and 6.21–6.22, D22–D23 | [Odd images](../research_directions/inverse-competition-2026-12-13/ODD_RATE.md) and [first records](../research_directions/inverse-competition-2026-12-13/RATE.md) |
 | Prescribe exact first arrivals and growth words | §§4.31 and 6.19, S47 and D20 | [Report §82](../research_report/sections/sequence_patterns.tex) and [terminating replay in Lean](../lean/Collatz/Replay.lean) |
 | Compute least record sources | §§4.32–4.33, S48–S50 | [Depth three](../research_directions/shifted-runs-2026-12-12/TRIPLE.md) and [every depth](../research_directions/shifted-runs-2026-12-12/STRIP.md) |
 | Compare a cycle with an extremal word | §6.20, D21 | [Effective and asymptotic estimates](../research_directions/shifted-runs-2026-12-12/MECHANICAL.md) |
@@ -31,7 +40,7 @@ The **13 December 2026** edition includes prescribed arrivals, least predecessor
 | Prove the long-ascent estimate and the coalescence law | §§6.8–6.12, D8–D13 | [Affine pairs](../research_directions/affine-coalescence-2026-12-12/COALESCENCE.md) and [progressions](../research_directions/affine-coalescence-2026-12-12/DESCENT.md) |
 | Understand symbolic methods and continue the investigation | Chapters 7–9 | [Handoff](../CONTINUATION.md) and [branch history](../research_directions/BRANCHES.md) |
 
-Chapter 10 registers 137 components. The [file index](source_index.md) and [manifest](source_manifest.json) cover all 2,357 tracked files outside the guide at the [report checkpoint](https://github.com/vkuncak/collatz/tree/3d35831e7ecfed6d7f828d70311c48fd6f0471f2). The guide's own generated files are checked separately. Chapter 11 and the [report catalogue](report_results.json) retain 519 statement and 495 proof environments from all 189 report inputs. These include definitions, examples, conditional results and remarks. Chapter 12 preserves the [bibliography](references.bib) and [source variants](bibliography_catalogue.json).
+Chapter 10 registers 139 components. The [file index](source_index.md) and [manifest](source_manifest.json) cover all 2,424 tracked files outside the guide at the [report checkpoint](https://github.com/vkuncak/collatz/tree/fd7a73bc099b11c8e57a134a18887daa99a6d1e4). The guide's own generated files are checked separately. Chapter 11 and the [report catalogue](report_results.json) retain 544 statement and 520 proof environments from all 192 report inputs. These include definitions, examples, conditional results and remarks. Chapter 12 preserves the [bibliography](references.bib) and [source variants](bibliography_catalogue.json).
 
 ## Reproduce
 

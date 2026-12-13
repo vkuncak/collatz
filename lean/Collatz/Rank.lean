@@ -3,6 +3,22 @@ import Collatz.Basic
 /-!
 # A computable rank for reaching 1 or 20 modulo 27
 
+Take $S$ to be the numbers congruent to 20 modulo 27. Our first goal is
+a **hitting theorem**. Starting anywhere positive, a finite number of
+shortcut steps suffices to see 1 or a member of $S$. A nontrivial cycle
+cannot visit 1. Consequently every such cycle would contain **at least
+one** member of $S$. We may choose a representative there, although
+other points on the same cycle have different remainders.
+
+A remainder modulo 27 does not determine parity. Both 26 and 53 have
+remainder 26, yet $T(26)=13$ and $T(53)=80$. The second answer still has
+remainder 26. An argument using only a decreasing label on the 27
+remainders would have to label 26 strictly below itself.
+
+The missing information is the number of factors of two in $x+1$,
+written $\nu_2(x+1)$ and computed by `twos`. For $x=53$ it is 1.
+At 80 it is 0. The next two steps give $40$ and then $20$.
+
 This gives a proof of the hitting property of Monks, Monks, Monks and
 Monks, Theorem 6.4. It uses a direct integer decrease, including the
 transient residues. The rank may increase when we leave the target.
@@ -41,6 +57,35 @@ theorem twos_three (a : Nat) : twos (3*a) = twos a := by
           hd, ih (a/2) (by omega)]
     · have he' : (3*a)%2 ≠ 0 := by omega
       rw [twos.eq_def (3*a), twos.eq_def a, ite_eq_right h3, ite_eq_right ha, ite_eq_right he', ite_eq_right he]
+
+/-!
+## A decreasing integer
+
+For most remainders $a$, multiply $x$ by a positive weight $w_a$ from
+the table below. For three remainders, replace the product as follows.
+
+| Remainder | Rank | Reason |
+| --- | --- | --- |
+| 20 | $0$ | We have arrived. |
+| 13 | $1$ | Either parity reaches 20 modulo 27. |
+| 26 | $2+\nu_2(x+1)$ | Each odd step consumes one factor of two. |
+
+<details class="proof" markdown="1">
+<summary>Proof</summary>
+
+On an odd step, $2(T(x)+1)=3(x+1)$. At remainder 26 this keeps the
+remainder fixed and decreases the valuation by one. An even step there
+goes to remainder 13. For the other rows, write $x=54q+b$ with
+$0\le b<54$ to fix both parity and remainder. For example, from $b=2$
+the weighted value changes from $28x$ to $48(x/2)=24x$. Lean checks
+the remaining linear inequalities in `rank_drop`. There is no infinite
+strictly decreasing sequence of natural numbers.
+
+</details>
+
+The return to $S$ starts a new problem. The rank can increase on the
+very next step, which is why this argument stops short of convergence.
+-/
 
 /-- Weights for a residue in [0,27). The exceptional three weights give
 upper bounds only. The other cases include the incoming transient chain. -/

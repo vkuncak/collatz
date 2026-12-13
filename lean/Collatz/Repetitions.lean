@@ -1,6 +1,13 @@
 import Collatz.Dynamics
 
-/-! # Repeating an affine branch
+/-!
+# Repeating an affine branch
+
+Return briefly to $F$. For a branch $F(Am+a)=Bm+b$ with coprime
+$A,B$, subtract the affine fixed-point equation without dividing.
+The resulting integer defect changes by the factor $B/A$ on each
+use of the branch. Hence $h$ repeated uses are detected by divisibility
+by $A^h$. The earlier short branch with $A=8,B=9$ is one instance.
 
 For F(A m + a) = B m + b, the quantity below is A times the absolute
 distance between k and its image under the affine extension of F.

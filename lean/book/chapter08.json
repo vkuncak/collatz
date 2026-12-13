@@ -1,0 +1,78 @@
+{
+  "chapter": 8,
+  "title": "Records and competing histories",
+  "subtitle": "Count odd steps against even steps. Invert a record path and look for a cheaper way to the same value.",
+  "modules": [
+    {
+      "path": "Collatz/Nine.lean",
+      "title": "First return to 8 modulo 9"
+    },
+    {
+      "path": "Collatz/Record.lean",
+      "title": "The first record of odd steps over even steps"
+    },
+    {
+      "path": "Collatz/RecordBound.lean",
+      "title": "Sharp contraction for first positive parity records"
+    },
+    {
+      "path": "Collatz/RecordPeriod.lean",
+      "title": "The exact period of the record map"
+    },
+    {
+      "path": "Collatz/Inverse.lean",
+      "title": "Arithmetic inverse for record paths"
+    },
+    {
+      "path": "Collatz/Canonical.lean",
+      "title": "Canonical predecessors of positive record outputs"
+    },
+    {
+      "path": "Collatz/Double.lean",
+      "title": "Two successive canonical records"
+    },
+    {
+      "path": "Collatz/Induced.lean",
+      "title": "Sampling only canonical inputs"
+    },
+    {
+      "path": "Collatz/InducedBound.lean",
+      "title": "Sharp contraction for canonical record dynamics"
+    },
+    {
+      "path": "Collatz/InducedPeriod.lean",
+      "title": "Conjugacy on the two periodic parts"
+    },
+    {
+      "path": "Collatz/Ternary.lean",
+      "title": "Moving the endpoint of an actual word"
+    },
+    {
+      "path": "Collatz/ResidueProduct.lean",
+      "title": "Products of odd-numerator residue codes"
+    },
+    {
+      "path": "Collatz/Repetitions.lean",
+      "title": "Repeating an affine branch"
+    },
+    {
+      "path": "Collatz/Strip.lean",
+      "title": "Arithmetic of backwards blocks in the record clock"
+    },
+    {
+      "path": "Collatz/StripOne.lean",
+      "title": "Least sources stay at or above balance minus one"
+    },
+    {
+      "path": "Collatz/Competition.lean",
+      "title": "Competition between sources at equal record depth"
+    },
+    {
+      "path": "Collatz/PositiveCompetition.lean",
+      "title": "Positive competition at every depth"
+    }
+  ],
+  "expected_exercises": [
+    "8.1"
+  ]
+}

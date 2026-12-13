@@ -1,12 +1,12 @@
 {
   "date": "2026-12-13",
   "environment_counts": {
-    "corollary": 73,
+    "corollary": 74,
     "definition": 13,
     "example": 7,
-    "lemma": 88,
-    "proposition": 136,
-    "theorem": 202
+    "lemma": 93,
+    "proposition": 142,
+    "theorem": 215
   },
   "input_edges": [
     {
@@ -614,6 +614,18 @@
       "parent": "research_report/main.tex"
     },
     {
+      "child": "research_report/sections/inverse_competition.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/optimal_prefixes.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/finite_tuples.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
       "child": "research_report/sections/families_parsers.tex",
       "parent": "research_report/main.tex"
     },
@@ -915,6 +927,9 @@
     "research_report/sections/verification_cost.tex",
     "research_report/sections/sequence_patterns.tex",
     "research_report/sections/record_sequences.tex",
+    "research_report/sections/inverse_competition.tex",
+    "research_report/sections/optimal_prefixes.tex",
+    "research_report/sections/finite_tuples.tex",
     "research_report/sections/families_parsers.tex",
     "research_report/sections/density.tex",
     "research_report/sections/inverse_density.tex",
@@ -953,7 +968,7 @@
     "research_report/sections/residual_slack_appendix.tex",
     "research_report/sections/separated_block_moduli.tex"
   ],
-  "proof_count": 495,
+  "proof_count": 520,
   "proofs": [
     {
       "environment": "proof",
@@ -5567,6 +5582,281 @@
     },
     {
       "environment": "proof",
+      "id": "research_report/sections/inverse_competition.tex#proof-25",
+      "labels": [],
+      "line": 25,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nA loss persists by determinism. A least nonterminating index would\nhave no smaller competitor at any depth, while every terminating\nindex eventually leaves. Use the record equivalence in \\S79.\nA multiple of $2^k$ attains the maximal ratio $(3/2)^k$.\nSet $a=k+2$ and solve $3^a t+2^a-1=4^a s$ for positive $t$ with\n$s$ even. This fixes one class modulo $2\\cdot4^a$ since 3 is odd.\nThen $m=2^k s<n=2^k t$. After $k$ records the physical value for\n$n$ is $2^a(2^a s-1)$, which reaches the value $3^a s-1$ for\n$m$ by $0^a1^a$, never exceeding the old balance. The next bit\nis a common one. The claimed progression follows.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/inverse_competition.tex#proof-43",
+      "labels": [],
+      "line": 43,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nIn shifted values $X=x+1$, an odd step multiplies by $3/2$,\nan even step by at most $6/11$ on a successful path. Indeed\n2, 4, 6 and 8 cannot yield the required further positive record\non such an even step. If balance ever reaches $-2$, the next\nreturn to zero ends in two odd steps, hence at $8\\bmod9$.\nThe nonempty balanced prefix strictly contracted $X$. Deleting\nit gives a smaller source for the same first hit. The bound is\nsharp since $P(7)=8$ with least source 7 and word $011$.\nFor $b\\ge0$ a violation of the valuation bound allows the replacement\nby $b$ ones from index $2^b(y+1)/3^{b+2}$. This is smaller because\neach extra balanced pair strictly contracted the multiplier.\nFor $b=-1$ a violation forces a section visit at the next step,\nwhich has to be odd. Delete the balanced prefix again.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/inverse_competition.tex#proof-82",
+      "labels": [],
+      "line": 82,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nFirst take units modulo three. Write $A(X),B(X)$ for counts\nof all and of odd inputs below $X$. For the next $t$ steps,\nwords with at most $j$ ones land below\n$U=\\lceil3^jX/2^t+(3/2)^j\\rceil$, by moving ones to the end\nto maximize the offset. Except for the last $t$ positions these\nendpoints are distinct arc inputs. Each remaining word has at\nmost $M=L-\\lfloor L/3\\rfloor$ unit representatives, where\n$L=\\lceil X/2^t\\rceil$. Thus for $e=0,1$ respectively bound\n$A(X),B(X)$ by\n\\[\n A(U)+t+M\\sum_{i>j}\\binom{t-e}{i-e}.\n\\]\nStart at $2^{71}$ with zero counts. On the increasing grid\n$3r\\,2^q$ for $8\\le r\\le15$, $q\\ge66$ up to $3\\cdot2^{600}$,\nround $U$ up to an earlier grid point when possible. Minimize\nover $q\\le t\\le q+5$ and $\\lfloor3t/5\\rfloor-5\\le j\\le\n\\lfloor63t/100\\rfloor$ and the trivial bound $X$.\nThe linked rational computation sums the right endpoint bounds\nfor $\\frac13\\int B(y)y^{-2}\\,dy$, obtaining less than $0.0996$.\nFor $X=3\\cdot2^t$, $t>600$, take $j=\\lfloor0.61t\\rfloor$,\nbound $A(U)\\le4\\cdot3^j$ and weight the binomial sum by $(3/2)^i$.\nThis gives $B(X)\\le7(1.96)^t$, contributing less than $0.0003$\non the remaining dyadic intervals. At most one extra odd input\nprecedes entry into the units. Finally, two paths at common\nbalance with odd counts differing by $d>0$ have start ratio\n$(4/3)^d\\exp(S_{\\rm short}-S_{\\rm long})>6/5$.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/inverse_competition.tex#proof-133",
+      "labels": [],
+      "line": 133,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nFor positive $v$ put $Q(v)=4v^2$. For negative $v$ put $Q(v)=8$\nat residue $1\\bmod3$, $Q(-6)=50$ and otherwise $Q(v)=(|v|+1)^2$.\nThen $Q(v)\\le4v^2$, $Q(2v-1)\\le4Q(v)$ and\n$2Q(2v/3)\\le Q(v)$ whenever integral. For the last inequality\ncheck $-3,-6,-9$ directly and use\n$(2a/3+1)/(a+1)\\le9/13$ for $a\\ge12$.\nAfter the first division the absolute value stays at least two,\nso $8\\cdot2^i\\le4^{s+j+1}$. The cycle $-9,-6,-4,-9$\nshows sharpness of the coefficient.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/inverse_competition.tex#proof-155",
+      "labels": [],
+      "line": 155,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nThe shifted action of $W$ is $(3^hX+D_W)/2^{|W|}$ with\n$0\\le D_W/3^h\\le2^d-1$ by summing over successive zeros.\nHere $2^A\\mid X$. If the rival tail saves $r$ zeros, take\n$1^{A-2r}V$ from $(3/4)^r X$. It gives the same shifted\nendpoint $Y$. Integrality at the end forces the parities since\nan incorrect step introduces a dyadic denominator that keeps\ngrowing. Divisibility by nine is preserved.\n\nConversely let the rival have $d'$ zeros and shifted start $X'<X$.\nThe original path stays strictly above its start after time zero\nsince $(3/2)^A2^{-d}>1$, and $Y>9$. Even inputs to the rival\nare at least 10. With $k=A+h-d$, compare\n$(3/2)^k(3/4)^d X\\le Y\\le(3/2)^k(9/11)^{d'}X'$.\nThus $d'<2d$. If $d'>d$, the offset bound gives\n$X'>(4/3)^{d'-d}X-2^{d'}>X$. Put $r=d-d'\\ge0$.\nWrite the last $|W|$ rival letters as $V$, with $q$ ones and\n$s$ zeros. The remaining prefix has $i=A-2r-j$ ones and $j$\nzeros with $j+s=d-r$.\n\nUndo $V$ on the formal value $D_W/2^{|W|}$ to obtain\n$v=(D_W-D_V)/3^q$. Its difference from the actual inverse\nvalue is $3^{A+h-q}X/2^A$ in absolute value, an integer supplying\nall $i$ remaining factors of three. Thus $v$ and all further\nreverse steps are integral. The offset bound gives $|v|\\le2^s$\nsince $(2^d-1)3^{s-d}\\le2^s$. As $i\\ge2(s+j)$ and $i>0$,\nthe lemma forces $v=0$. If $s=d$, then $r=j=0$ and the\nsource is unchanged. Finally, a first hit is equivalent to\nstrictly positive balance on every nonempty suffix.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/inverse_competition.tex#proof-191",
+      "labels": [],
+      "line": 191,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nSet $A=3(m+1)$ and $W=0\\,1^{2m}U\\,1^{m+1}$. Suffix balances are\npositive and $D_W/3^h\\le1+2(2/3)^{2m}(2^m-1)<3$. The numerator\nis odd. A matching tail with fewer zeros must begin with zero,\nalready contributing at least $3^{h+1}$. An earlier meeting would\nextend to the endpoint. Parity coding fixes one class of section\nindices modulo $2^{7m+5}$.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/inverse_competition.tex#proof-225",
+      "labels": [],
+      "line": 225,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nLet $F_r(b)$ be the least total division count for an inverse word\nof $r$ odd steps to a gate $b\\bmod3^r$. Write $E_r(c)$ for the\nminimum requiring a unit ancestor, on lifts modulo $3^{r+1}$.\nMissing classes cost infinity. Each word has two unit-ancestor\nlifts since varying a gate by $3^r$ varies its ancestor by a power\nof two. Their counting formula gives\n$6\\rho_r=\\sum_c2^{-E_r(c)}\\ge2\\sum_b2^{-F_r(b)}$.\nFor independent positive geometric gaps $g_i$ of parameter $p_*$\ntake the law $Q$ of\n$\\sum_{i=1}^r3^{i-1}2^{-(g_1+\\cdots+g_i)}\\bmod3^r$.\nReversing the gaps gives the gate congruence in their equation (3).\nThus $\\mathbb E_Q F_r\\le r/p_*$. Leen's Theorem 6.1 gives entropy\n$H(Q)=r\\kappa-o(r)$ in bits. Jensen's inequality now yields\n\\[\n \\log_2(3\\rho_r)\\ge\n \\mathbb E_Q\\log_2(2^{-F_r(b)}/Q(b))\n \\ge r(\\kappa-a_*)-o(r).\n\\]\nThis reaches their entropy upper bound.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/inverse_competition.tex#proof-273",
+      "labels": [],
+      "line": 273,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nThe word and residue counts give the upper bound. Each word is\na string of leading zeros followed by groups of a one and its\nfollowing zeros. Group lengths give the division counts. Thus\n$2^{-t}C_w$ ranges over precisely the gates with $F_h\\le t$.\nFor $0<p<1$, use Leen's law with fixed parameter $\\theta>p$.\nWith probability tending to one the total of $h$ gaps is at\nmost $t$. This part of the distribution has support size at most\n$U(h,t)$. The entropy is at most $1+\\log_2 U(h,t)+o(h)$ by\nconditioning on this event. Divide by $t$, apply Theorem C and\nlet $\\theta\\downarrow p$. The endpoints follow from the upper\nbound. For the weighted sum each cost threshold $t$ gives a\nlower bound $2\\,2^{-st}U(r,t)$ and the sum over $r\\le t\\le4r$\nof $3\\,2^{-st}U(r,t)$ bounds it above by their Theorem 3.1.\nMaximizing $\\min(f(a),\\kappa)-sa$ on $[1,4]$ gives the two\nbranches. Only linearly many terms are involved.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/inverse_competition.tex#proof-300",
+      "labels": [],
+      "line": 300,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nWrite $H_i$ for the entropy of the lower $i$ digits. Conditioning\non $W_0$ gives $H_{i+h+1}-H_{i+h}\\ge H_{i+1}-H_i$ by cancelling\nthe first affine map. Each subsequence of increments modulo $h$\nhas a limit. Write $D$ for their mean. Thus $H_i=Di+o(i)$ and\n$H_{i+h}-H_i\\le hD$. The stated upper bounds are immediate.\n\nSuppose $D$ falls strictly below both. Put $L=hn,N=tn$.\nWrite $S_n$ for the first $n$ terms and $\\beta=Y\\bmod3^L$.\nThe integer $2^N S_n$ is the numerator of the reversed sequence\nof blocks. Its $M^n$ possibilities are distinct by recovering\nsuccessive positions from two-adic valuations and are below\n$3^{L+N}$. Put $X=2^N(S_n-\\beta)/3^L$. Given $\\beta$, its first\n$N$ digits have entropy $n\\log_3 M-H_L$, linear in $n$. Adding\nan independent copy $Y'$ gives $2^N(Y-\\beta)/3^L$, with conditional\nentropy $H_{L+N}-H_L=H_N+o(n)$ at that precision.\n\nThere are linearly many positions where the next $X$ digit given\n$\\beta$ and lower digits has mean entropy at least some fixed\n$\\delta>0$. Select linearly many disjoint $h$-digit blocks\nstarting there and fill gaps with individual digits. On each block\ncondition on $\\beta$ and both lower prefixes, fixing the carry.\nConvolution adds nonnegative entropy relative to the $Y'$ block.\nOn selected blocks, with probability bounded below the conditional\nlowest $X$ digit has entropy at least $\\delta/2$ and independently\nthe conditional $Y'$ block has entropy at most $h(1+D)/2$ by its\nmean bound. The gain is uniformly positive by compactness.\nEquality in concavity would force invariance of the second law\nunder a difference prime to three, hence uniformity. Summing the\nconditional lower bounds contradicts the $o(n)$ surplus.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/inverse_competition.tex#proof-357",
+      "labels": [],
+      "line": 357,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nEach first-hit word with $h$ ones and length $t=2h-k$ maps\n$n=a+2^t j$ to $m=b+3^h j$ apart from finitely many small\nexceptions. Count distinct positive outputs from starts up to $X$.\nThis counts least sources exactly. For finitely many words refine\nthe target classes to a common ternary precision. The union on\neach class has density contribution equal to its fraction times\nthe largest available slope $3^h/2^t$. The error from $h>H$\nis bounded in density by $(3/2)^k(9/10)^{H-k}$ by \\S84.\nThis justifies truncation. For supermultiplicativity choose shortest\nwords of depth $l$ with a fixed tie rule. A winner occupies its\nwhole class modulo $3^h$, since every earlier choice uses at most\nthat much precision. Its predecessor runs uniformly over ternary\nclasses because $2^t$ is a unit. Prepend a best depth-$k$ word\nthere. The product of slopes is attained. Average first at finite\ncutoffs and then pass to the limit.\n\nLet $B(k,t)$ count terminal index classes at this length. Then\n\\[\n \\max_t B(k,t)2^{-t}\\le d_k\\le\\sum_t B(k,t)2^{-t}.\n\\]\nFor $h/t\\to p>1/2$, $B$ has the same exponent as $U$.\nThe word and ternary bounds still apply. In the block proof reserve\na final run of ones longer than one fixed block, put any unused\nzeros then unused ones first, and use blocks of positive balance.\nThe last height exceeds every earlier height. The resulting final\nones restore the section. Distinct product residues stay distinct\nafter both fixed additions, hence give different terminal classes.\nThe run costs a vanishing fraction.\n\nThe exponent per record of a single term is therefore\n\\[\n G(p)=\\frac{\\min(H_2(p),p\\kappa)-1}{2p-1}.\n\\]\nIt increases to $p_*$ and decreases thereafter, as the derivative\non the entropy branch has sign $\\log_2(4p(1-p))$. The slope sum\nfor $t>Ck$ has arbitrarily small exponential base for large $C$.\nOnly linearly many other terms remain. Taking a maximizing\nsubsequence and rounding the optimal length to the required parity\ngives the first limit. A fixed deviation from the optimal length\nhas a strict exponent gap. At each fixed length the limiting\nlogarithmic ratio is determined by the slope, giving both\nconcentration claims.\n\nWith $m\\ge cn$, slopes below $c$ contribute zero density. A\nsmaller source can only improve the ratio. The limiting requirement\nis $p\\ge\\alpha$ and every fixed $p>\\alpha$ contributes for large\n$k$. Let $p$ decrease to $\\alpha$ to obtain the second limit.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-24",
+      "labels": [],
+      "line": 24,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nTo reach $z$ in at most $t$ steps a source is at most $2^tz$.\nMinimize over the resulting finite set, which contains the given\npath. A better prefix would give a better whole path by appending\nthe common suffix. This uses the absence of first-hit constraints.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-37",
+      "labels": [],
+      "line": 37,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nIf Collatz fails there is a failing section start $X$ by \\S84.\nChoose its first visit to an arbitrarily high balance $k$.\nSelect an optimal representative from $Y$ of length $u$ with $a$\nodd inputs. It also fails, and $u\\ge k$. The original has $a+r$\nodd inputs and length $u+2r$ for $r\\ge0$. Its odd factors are at\nmost $(3+1/N)/2$, those of the winner at least $3/2$. Thus\n\\[\n Y\\le X(1+1/(3N))^a ((3+1/N)/4)^r\n   \\le X(1+1/(3N))^a .\n\\]\nThe factor in $r$ has disappeared even for arbitrarily many laps.\nSince $(1+1/(3N))^N<3/2$, grouping the factors in blocks of $N$\ngives $\\ell(m)\\le\\lfloor u/N\\rfloor+1+\\ell(X)$. For $k$ large\nenough we have $(N-1)\\ell(m)\\le u$. Prefix closure now produces\na failing test at $m$. This argument permits $m$ to change with\n$k$. Use the checked inclusive interval through $2^{22}$ of \\S80\nfor the last assertion.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-105",
+      "labels": [],
+      "line": 105,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nIn shifted coordinates $x+1$, write the numerator after a word\nof length $t$ as $3^h(x+1)+D_W$, as in \\S87. Here the input\nto $W$ is $x_A=9\\cdot3^A u-1$. Pick $V$ of length $t$ with\n$D_V=D_W$ and the fewest zeros $d'=d-r$. The numerator constant\nis odd, forcing an initial zero. Put $B=A-r$. Then $B\\ge3d'$\nand $B+h(V)=A+h(W)$. Hence $V$ from $x_B$ gives the same\nintegral output, forcing all parities. A first wrong bit would\nproduce a dyadic denominator that could only grow. These two\npaths have different final balances when $r>0$.\n\nFor the new path, \\S87 gives the strict floor and excludes all\nsmaller sources at its balance $b$. Write $Z=9\\cdot2^Bu$.\nA faster rival would start at shifted value at least $Z$ and\nhave at most $d'-1$ zeros. Its shifted endpoint is at least\n$Z(3/2)^b(3/4)^{d'-1}$. The actual endpoint is at most\n$Z(3/2)^b(3/4)^{d'}(1+1/Z)^{d'}$, strictly smaller because\n$Z\\ge8^{d'}$. Continue a putative prefix improvement to the end.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-137",
+      "labels": [],
+      "line": 137,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nTake $s\\ge6$, $A=2^{s-2}-1$, $u=1$ and\n$t=\\lfloor A/3\\rfloor+\\lfloor s/2\\rfloor$. Squaring gives\n$9\\cdot3^A\\equiv3\\bmod 2^s$, so the first $s$ tail bits are\nthe alternating bits of 2. Since $t\\ge s$, we have $3d\\le A$.\nThe preceding lemma gives $2A/3<B\\le A$ and\n$B+t-4(B+1)/3\\ge\\lfloor s/2\\rfloor-2$.\n\nFor a word $U$ of length $m\\ge1$ take\n$W=0\\,1^{2m+1}U1^{m+1}$ of length $t=4m+3$.\nThe first zero contributes one to $D_W/3^h$, all others at\nmost $2(2/3)^{2m+1}(2^m-1)<2$. A word with the same odd\nnumerator constant and fewer zeros would contribute at least\n$3^{h+1}$ from its first zero. Hence no exponent adjustment is\nneeded. The initial 011 puts the prescribed input class $a$\nof $W$ at $6\\bmod8$. Solve $3^A\\equiv(a+1)/45\\bmod2^t$.\nThe right side is $3\\bmod8$. Odd powers of three give exactly\nthese residues since $v_2(3^{2^j}-1)=j+2$ for $j\\ge1$.\nChoose any such $A\\ge3(m+1)$. The tail from $45\\cdot3^A-1$\nis correct and $U$ begins at zero-based position $A+2m+2>A+3$.\nEvery nonempty suffix has positive balance, giving a first record.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-185",
+      "labels": [],
+      "line": 185,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nThe first shared letter makes $(3B-A)/2$ integral. The affine\nmap of $U$ preserves this affine combination and sends it to\n$-1$, since the two values after $U$ are $4z$ and $(4z-2)/3$.\nIntegrality forces legal parities. Write the initial combination\nas $-a$ and use the common $L$ bits to deduce $B+a=2^Ld$.\nSubstitution gives the formulas. Conversely a shift by $2^Ld$\nbefore $U$ adds $3^hd$ after it. The asserted congruence puts\nthe two values at $0,2\\bmod4$ and the two final steps agree.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-215",
+      "labels": [],
+      "line": 215,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nAt a matching run with larger clock $p$ the states are distinct.\nThe shared $r$ bits imply a difference divisible by $2^r$, while\nboth inputs are below $(X+1)(3/2)^p$. The next mismatch therefore\nleaves the clock at most $\\kappa p+J+1$. Start at $g$ and iterate\n$D$ times. In an arbitrary alignment of the two paths an earlier\nequality with unequal remaining times would make the endpoint\nperiodic. Equal remaining times would force equal last bits.\nThus the same bound applies to each matching run followed by\none edit, now starting at zero. There is no trailing match.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-264",
+      "labels": [],
+      "line": 264,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nAt odd count $h$, time $2h-k$, one admissible word prescribes\na single terminal class modulo $3^h$ in the index. Unrestricted\nwords may have no admissible class. First minimize the odd count\non the terminal class, then maximize the physical inverse offset\n$D=\\sum_{a=1}^h2^{p_a}/3^a$ with zero-based odd positions $p_a$.\nThis leaves at most $3^h$ binary classes. Impose the first-hit\ncondition on the tested word. The test is exact for $x=9n-1>\n12(4/3)^{h-k}$. Indeed a least source stays at balance at least\n$-1$ by the restart in \\S86, also for unrestricted visits.\nHence $D<3(4/3)^{h-k}$ from $p_a\\le\\min(2a-1,a-1+h-k)$.\nA smaller minimum using $r>0$ extra odd inputs would imply\n$x\\le(3/4)^r(x'+D')<(3/4)x+3(4/3)^{h-k}$, impossible.\nA shorter rival to an actual first-hit minimum is strictly\nsmaller under the same cutoff. For the intermediate test,\nuse first hits for equal-count ties and all arrivals for shorter\nrivals. Prefix comparisons follow by splicing.\n\nThrough $h\\le H$ the class rounding and small-source exceptions\ncost $O(3^H)$ in total. Larger $h$ give distinct terminal indices\nat most $2^k(3/4)^H X+O((3/2)^k)$ by the same offset estimate.\nFirst let $X$, then $H$, tend to infinity for existence of the\ndensity. Taking $H=\\lfloor(k+\\log_2 X)/2\\rfloor$ gives the error\nwhen $X\\ge2^k$, and the remaining range is trivial.\n\nFor the lower root, partition the distinct first-hit classes\ncounted by $B(k,2h-k)$ according to the minimum unrestricted\nodd count $a$. Let $b_a$ count winning classes at that count\nmodulo $3^a$. Truncating each winner at its own first hit\npreserves optimality. Every sufficiently large lift therefore\nbelongs to $L_k$ by the cutoff argument. Consequently\n\\[\n 2^{k-2h} B(k,2h-k)\n \\le\\sum_{a=k}^h(3/4)^{h-a} b_a 2^{k-2a}\\le4d(L_k).\n\\]\nUse the optimization of \\S89 for the left side and the inclusion\n$L_k\\subseteq K_k$ for the reverse rate bound.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-323",
+      "labels": [],
+      "line": 323,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nSelect one incoming path per date. Before entry these arms\nare disjoint. The uniform interval image bound of Part IX maps\nany interval of length $H\\ge2$ to $O(H^p)$ points in $O(\\log H)$\nsteps. On the union of the chosen arms and the ray, multiplicity\nat this common time is $O(\\log H)$. Off the ray there is at most\none preimage, and on it at most one for each possible first-entry\ndelay. Thus $O(H^p\\log H)$ selected points lie in the interval.\nOn the ray alone multiplicity is one, giving convergence of the\ntail sums by dyadic summation.\n\nDiscard the arms visiting below $H$ before entry. The remaining\narms have total pre-entry correction $O(H^{p-1}\\log H)$ by dyadic\nsummation. Discard those individually exceeding $1/H$ as well.\nTogether this costs $O(H^p\\log H)$ dates. All surviving starts\nlie in an interval of width $Y(\\Delta_I+1/H)$ because $e^{-v}$\nis 1-Lipschitz for $v\\ge0$. Apply the interval bound again with\n$H=\\max(2,\\lceil\\sqrt Y\\rceil)$.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-26",
+      "labels": [],
+      "line": 26,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nAt an unmarked input above 32 choose a witness $j\\le k(x)$\nwith $5h_j\\le3j$, $j>0$. If the remaining time is shorter, $b(x)$\ncovers it. Otherwise, since $97^{96}\\le32^{96}2^{155}$,\n\\[\n (T^j x)^{96}\\le 2^{-96j}(97/32)^{96h_j}x^{96}\n \\le2^{-3j}x^{96}.\n\\]\nTaking cube roots gives $j+b(T^jx)\\le b(x)$. At a mark take one\nstep and use $b(Tx)\\le b(x)+32$. Induction on the remaining time\nproves the estimate, with any skipped visits increasing the allowance.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-66",
+      "labels": [],
+      "line": 66,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nUse \\href{https://arxiv.org/abs/2402.03276v3}{Inselmann's Theorem 1.1}\nwith $\\delta=\\epsilon/100$, $L=\\log_2 n$ and\n$\\gamma=1-\\log_2\\sqrt3$. The bounds\n$2^{-\\gamma i}n^{1-\\delta}\\le x_i=T^i n\\le\n2^{-\\gamma i}n^{1+\\delta}$ hold simultaneously through $L/\\gamma$.\nThe final integer time gives $x_i\\le 2^\\gamma n^\\delta<n^\\epsilon$\nfor large $n$. If $x_i>n^\\epsilon$, put $r=\\lfloor\\epsilon L/2\\rfloor$.\nThen $1\\le r\\le k(x_i)$ and $i+r\\le L/\\gamma$ since\n$\\gamma i<(1+\\delta-\\epsilon)L$. A mark would imply\n\\[\n 2^{-\\gamma r}3^{r/10}<3^{h_r(x_i)}2^{-r}\n \\le x_{i+r}/x_i\\le 2^{-\\gamma r}n^{2\\delta}.\n\\]\nThis contradicts $(\\epsilon/20)\\log_2 3>2\\delta$ for large $n$.\nNo density-one statement at the dynamically selected smaller\ninput is used.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-103",
+      "labels": [],
+      "line": 103,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nFor zero coordinates put $b_0(s)=s+1$. If the bound for the\nsequence of tails is $g(s)$, define the next bound at $s$ by\niterating $g$ from $s$ one more time than the first coordinate\nat $s$. If the whole sequence decreased strictly at every step\nin that interval, every block $[t,g(t))$ would force at least\none strict decrease of the first coordinate, since the tail\ncannot decrease throughout. The first coordinate would be\nexhausted. This constructs $b_k$ by primitive recursion at each\nfixed dimension. Iterating $b_k$ from zero $r$ times gives $r$\ndisjoint blocks with a missed decrease in each.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-134",
+      "labels": [],
+      "line": 134,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nA bound permits bounded search for the exact time, which works\non steps and jumps. Conversely reach the first mark or base by\nthe preceding deadline. On the sequence of successive jumps\napply the lemma with one more than the allowed misses. The base\nmust have been reached by then. For the calculation extend the\njump and tuple functions after exit by any PR rules. Each jump\nhas a PR time bound and a PR value by bounded iteration. Sum\nthe individual time allowances up to the computed deadline\nand add 100 for the verified base.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-160",
+      "labels": [],
+      "line": 160,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nPut $B_0=33$, $B_{x+1}=2B_x+1+G(2B_x)$. For $x>0$ use\n$B=B_x$, $l=2B+L(2B)$ and $H=2B\\,2^l+1$. Select the latest\nstate through time $H$ from $x$ lying in $(B,2B]$ and followed\nby $l$ strictly higher values. Return zero when absent. This\nbounded search gives at most one positive choice per band.\nFor membership of $y$ in the set of positive choices, test only\n$x<y$. The band spacing gives the gaps and the strict floor\nforces the mark by the contraction estimate of \\S94.\n\nIf $\\tau(x)>H$, the first $H+1$ states are distinct by the cycle\nhypothesis. Some $T^t x$ with $t\\le H$ is at least $H$. After the\nlast visit at or below $B$ before that time, take the rightmost\nminimum through time $t$. The first step across $B$ gives the\nupper bound $2B$ on this minimum. More than $l$ steps remain,\nsince no step more than doubles. Hence a choice exists. With\n$f$ bounding $\\tau$ on $S$, use $H+f(y)$ for the global budget,\nwhere $y$ is the returned value, possibly zero. The preceding\nlemma gives the variant for missed decreases.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-198",
+      "labels": [],
+      "line": 198,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nReplace the proposed bound by its running maximum $F$. Put $A(0)=0$\nand $A(n)=A(n-1)+F(n2^{2D(n)})+D(n)+2$. If there is a least\n$n$ missing $A(n)$, no smaller start can visit any of the indicated\nstates even at an unrestricted time. It finishes by $A(n-1)$,\nso at a meeting either that much time suffices from the meeting\nor the state is already 1 or 2. This contradicts the missed\ndeadline. Thus $n$ is retained and $\\tau(n)\\le F(n)\\le A(n)$,\nalso impossible.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-233",
+      "labels": [],
+      "line": 233,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nFactor $M=2^k3^dq$, $\\gcd(q,6)=1$, let $f$ be the order of\n2 modulo $q$ (one for $q=1$), and set\n\\[\n s=1+v_3(f),\\quad H=k+s+q,\\quad\n R=\\operatorname{lcm}(2\\cdot3^{d+H-1},f).\n\\]\nTake $J$ least with $2^J>3^HM$, $A=k+HR+J$,\n$b=v_2(n)+1$ and $y=T^{b+A}n$. At least one odd step has\noccurred, so $3\\nmid y$. For each $1\\le a\\le M$ put\n$z=T^k a$, $o=h_k(a)$, $r=H-o$ and $t=b+A-k$.\nBy the two-count construction of \\S82, since $r\\ge s+q-1$,\nthere are positions modulo $R$ satisfying\n\\[\n \\sum_{i=1}^r3^{r-i}2^{p_i}\n \\equiv2^ty-3^rz\\pmod{q3^{d+H}} .\n\\]\nChoose the least nonnegative first position and then least\nstrictly increasing representatives. The last is below $rR$.\nThe affine equation then gives an integral start congruent to\n$a$ modulo $M$ with legal parity bits. There are at least $J$\nfinal even steps. Undoing them gives $2^Jy$. Each inverse odd\nstep retains at least a third of its input, so all values before\nthis run exceed $\\max(M,y)$. Arrival at $y>1$ is therefore first\nand there has been no earlier 1. Finally\n$2^bT^b n=3n+2^{v_2(n)}\\le4n$, so the starting value is at most\n$2^{b+A}y\\le4^{A+1}n$. The order and position searches are\nbounded, giving the claimed effectivity.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
       "id": "research_report/sections/families_parsers.tex#proof-63",
       "labels": [],
       "line": 63,
@@ -6493,8 +6783,8 @@
     }
   ],
   "scope": "Literal statement/proof environments in the current compiled report input graph. This is not a new proof audit.",
-  "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
-  "statement_count": 519,
+  "snapshot": "fd7a73bc099b11c8e57a134a18887daa99a6d1e4",
+  "statement_count": 544,
   "statements": [
     {
       "environment": "lemma",
@@ -12713,6 +13003,306 @@
       "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
       "tex": "\\begin{theorem}[Separation from mechanical words]\nCompare with any rotation of the upper mechanical word of slope\n$\\rho=O/N$, whose letters are consecutive increments of\n$\\lceil i\\rho\\rceil$. Let $H$ count mismatches and let an interval\nof $t$ consecutive cyclic positions cover them. Along any family\nwith $N\\to\\infty$,\n\\[\n H/\\sqrt N\\to\\infty,\\qquad\n \\sum_i1/\\log_2 x_i=o(H),\\qquad\n t\\ge N/(2-1/\\kappa)-o(N).\n\\]\nThese asymptotic bounds use the earlier finite complexity estimate\nand the qualified logarithm bound of Rhin~\\citep{rhin1987}.\n\\end{theorem}",
       "title_tex": "Separation from mechanical words"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/inverse_competition.tex#theorem-19",
+      "immediately_following_proof_id": "research_report/sections/inverse_competition.tex#proof-25",
+      "labels": [],
+      "line": 19,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Competition at every depth]\nThe $K_k$ decrease and their intersection is empty exactly when\nCollatz holds. Every positive multiple of $2^k$ belongs to $K_k$.\nAt every depth $k\\ge0$ a whole progression of difference $2^{3k+5}$\nbelongs to $K_k\\setminus K_{k+1}$ by a positive collision.\n\\end{theorem}",
+      "title_tex": "Competition at every depth"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/inverse_competition.tex#theorem-38",
+      "immediately_following_proof_id": "research_report/sections/inverse_competition.tex#proof-43",
+      "labels": [],
+      "line": 38,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Sharp prefix restriction]\nFor $n\\in K_k$, every prefix through the record has balance\n$b\\ge-1$. After at least one even input the current value $y$\nsatisfies $v_3(y+1)\\le b+1$.\n\\end{theorem}",
+      "title_tex": "Sharp prefix restriction"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/inverse_competition.tex#proposition-74",
+      "immediately_following_proof_id": "research_report/sections/inverse_competition.tex#proof-82",
+      "labels": [],
+      "line": 74,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[A length comparison on simple arcs]\nFor a shortcut segment with distinct inputs all at least $2^{71}$,\n\\[\n S=\\sum_{x\\ {\\rm odd\\ input}}\\log(1+1/(3x))<1/10 .\n\\]\nAt the same endpoint and balance, a path with fewer odd steps\ntherefore starts below $5/6$ of the original start.\n\\end{proposition}",
+      "title_tex": "A length comparison on simple arcs"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/inverse_competition.tex#lemma-128",
+      "immediately_following_proof_id": "research_report/sections/inverse_competition.tex#proof-133",
+      "labels": [],
+      "line": 128,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Signed inverse steps]\nFrom $0<|v|\\le2^s$ perform $i$ operations $v\\mapsto2v/3$ and\n$j$ operations $v\\mapsto2v-1$ in any order, staying integral.\nIf $i>0$ then $i<2(s+j)$.\n\\end{lemma}",
+      "title_tex": "Signed inverse steps"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/inverse_competition.tex#theorem-145",
+      "immediately_following_proof_id": "research_report/sections/inverse_competition.tex#proof-155",
+      "labels": [],
+      "line": 145,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[A finite equality test]\nSuppose $1^A W$ is an actual word, $W$ starts with zero and has\n$h$ ones and $d$ zeros, $A\\ge3d$. For a word $w$ define\n$D_w=\\sum_{p:w_p=0}2^p3^{\\#\\text{ later ones}}$, indexing from zero.\nA smaller positive source reaches the endpoint at equal balance\nif and only if a word $V$ of length $|W|$ with fewer zeros has\n$D_V=D_W$. For first hits require positive balance on every\nnonempty suffix of each tail. A source in the section then has\na rival in the section whenever it has any such rival.\n\\end{theorem}",
+      "title_tex": "A finite equality test"
+    },
+    {
+      "environment": "corollary",
+      "id": "research_report/sections/inverse_competition.tex#corollary-186",
+      "immediately_following_proof_id": "research_report/sections/inverse_competition.tex#proof-191",
+      "labels": [],
+      "line": 186,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{corollary}[Linear length for any factor]\nEvery $m$-bit word $U$ with $m\\ge1$ occurs on a least first-record\npath of $7m+5$ bits, for a whole progression of sources. No smaller\npositive integer meets any point of the path at matching balance.\n\\end{corollary}",
+      "title_tex": "Linear length for any factor"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/inverse_competition.tex#theorem-221",
+      "immediately_following_proof_id": "research_report/sections/inverse_competition.tex#proof-225",
+      "labels": [],
+      "line": 221,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Exact odd-image rate]\n$\\displaystyle\\lim_{r\\to\\infty}\\rho_r^{1/r}=3\\,2^{-a_*}\n=0.9613731257\\ldots$.\n\\end{theorem}",
+      "title_tex": "Exact odd-image rate"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/inverse_competition.tex#theorem-261",
+      "immediately_following_proof_id": "research_report/sections/inverse_competition.tex#proof-273",
+      "labels": [],
+      "line": 261,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Fixed counts and varying costs]\nFor all binary words of length $t$ with $h$ ones at positions\n$p_i$ (zero based), let $U(h,t)$ count distinct residues of\n$C_w=\\sum_{i=1}^h2^{p_i}3^{h-i}$ modulo $3^h$.\nAs $t\\to\\infty$ with $h/t\\to p$,\n\\[\n t^{-1}\\log_2 U(h,t)\\longrightarrow\\min(H_2(p),p\\kappa).\n\\]\nFor $s>0$ the root of $\\sum_c2^{-sE_r(c)}$ as $r\\to\\infty$\nis $3\\,2^{-sa_*}$ for $s\\le s_*$ and $(2^s-1)^{-1}$ for\n$s\\ge s_*$.\n\\end{theorem}",
+      "title_tex": "Fixed counts and varying costs"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/inverse_competition.tex#lemma-294",
+      "immediately_following_proof_id": "research_report/sections/inverse_competition.tex#proof-300",
+      "labels": [],
+      "line": 294,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Block entropy]\nFor $M$ distinct blocks of fixed $t,h$ with $h>0$, draw independent\nuniform blocks $W_j$ and let\n$Y=\\sum_{j\\ge0}(3^h/2^t)^j C_{W_j}/2^t$ on ternary digits.\nThe limiting entropy per digit in trits is $\\min(1,\\log_3 M/h)$.\n\\end{lemma}",
+      "title_tex": "Block entropy"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/inverse_competition.tex#theorem-343",
+      "immediately_following_proof_id": "research_report/sections/inverse_competition.tex#proof-357",
+      "labels": [],
+      "line": 343,
+      "source": "research_report/sections/inverse_competition.tex",
+      "source_sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Two different record rates]\nWrite $d_k=d(K_k)$ and $\\alpha=1/\\kappa$. Then $d_{k+l}\\ge d_kd_l$\nand for every fixed $c>0$,\n\\begin{align*}\n \\lim d_k^{1/k}&=2^{(p_*\\kappa-1)/(2p_*-1)}\n =0.8958590683\\ldots=:R,\\\\\n \\lim d\\{n\\in K_k:P^k(n)\\ge cn\\}^{1/k}\n &=2^{(H_2(\\alpha)-1)/(2\\alpha-1)}\n =0.8759303612\\ldots .\n\\end{align*}\nUnder density conditioned on $K_k$, shortcut time divided by $k$\nconcentrates exponentially at $(2p_*-1)^{-1}=4.5833812787\\ldots$\nand $k^{-1}\\log_2(P^k(n)/n)$ at $\\log_2 R$.\n\\end{theorem}",
+      "title_tex": "Two different record rates"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/optimal_prefixes.tex#lemma-19",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-24",
+      "labels": [],
+      "line": 19,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Prefix closure]\nEvery path has an optimal representative for its final comparison.\nEvery prefix of that representative is optimal. The test at a\nspecified finite time is decidable.\n\\end{lemma}",
+      "title_tex": "Prefix closure"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/optimal_prefixes.tex#theorem-31",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-37",
+      "labels": [],
+      "line": 31,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Finite horizon, checked in Lean]\nSuppose all positive integers below $N\\ge2$ converge. It suffices\nfor Collatz that for each $n>0$, by time $(N-1)\\ell(n)$ the path\nfrom $9n-1$ has reached 1 or lost optimality. In particular one\ncan take the time $2^{22}\\ell(n)$ unconditionally in this implication.\n\\end{theorem}",
+      "title_tex": "Finite horizon, checked in Lean"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/optimal_prefixes.tex#lemma-97",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-105",
+      "labels": [],
+      "line": 97,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Selecting an exponent]\nLet $u$ be odd and positive. From $n=2^A u$ take the first $A$\nodd steps and then the actual word $W$ of length $t\\ge1$ with\n$d$ zeros. If $A\\ge3d$ there is an exponent\n$A-d+1\\le B\\le A$ such that the path from index $2^Bu$\nhas both minima at every prefix up to $B+t$. Every subsequent\nstate through that time is higher than the start.\n\\end{lemma}",
+      "title_tex": "Selecting an exponent"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/optimal_prefixes.tex#theorem-131",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-137",
+      "labels": [],
+      "line": 131,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Sparse examples]\nInfinitely many power-of-two indices retain both minima for at\nleast $4\\ell(n)/3+\\Omega(\\log\\ell(n))$ steps. Separately, any\ngiven nonempty binary word occurs strictly after the input bits\nwhile both minima still hold, for infinitely many $n=5\\cdot2^A$.\n\\end{theorem}",
+      "title_tex": "Sparse examples"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/optimal_prefixes.tex#theorem-175",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-185",
+      "labels": [],
+      "line": 175,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[The signed path before a merger]\nTwo positive integers $A,B$ follow $U00,U01$ to the same $z$,\nwhere $U$ has length $L$ and $h$ ones, precisely when there\nare positive integers $a,d$ such that the signed shortcut from\n$-a$ follows $U$ to $-1$ and\n\\[\n 3^h d\\equiv3\\pmod4,\\qquad\n A=3\\cdot2^L d-a,\\quad B=2^L d-a,\\quad z=(3^{h+1}d-1)/4 .\n\\]\n\\end{theorem}",
+      "title_tex": "The signed path before a merger"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/optimal_prefixes.tex#proposition-203",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-215",
+      "labels": [],
+      "line": 203,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[Cost of a late merger]\nLet positive starts $X>Y$ reach the same point at times $t,s$\nwith different final letters. Put $J=\\log_2(X+1)$,\n$\\kappa=\\log_2 3$, $g=|t-s|$, and let $D$ count differences\nin the right-aligned overlap. Then\n\\[\n \\max(t,s)\\le\\kappa^Dg+(J+1)(\\kappa^D-1)/(\\kappa-1).\n\\]\nFor a nonperiodic meeting point one may set $g=0$ on the right\nand use the ordinary edit distance, counting all insertions,\ndeletions and substitutions.\n\\end{proposition}",
+      "title_tex": "Cost of a late merger"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/optimal_prefixes.tex#theorem-252",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-264",
+      "labels": [],
+      "line": 252,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Two minima at every prefix]\nInside $K_k$ of \\S89 let $L_k$ require both the minimum source\nand the minimum time against all section arrivals at equal balance\nat every prefix through the first record of height $k$. Then\n\\[\n d(L_k)^{1/k}\\longrightarrow 0.8958590683\\ldots,\\qquad\n |L_k\\cap[1,X]|=Xd(L_k)+O(3^{(k+\\log_2 X)/2}).\n\\]\nThe root is the exact $R$ of \\S89. The same conclusions hold for\nany of the three tests in the linked proof, including the test\nrequiring only time minimality in addition to $K_k$.\n\\end{theorem}",
+      "title_tex": "Two minima at every prefix"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/optimal_prefixes.tex#proposition-310",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-323",
+      "labels": [],
+      "line": 310,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[Localization at fixed charge]\nLet $x_j=T^j(x)$ be nonrepeating. Put $c(y)=\\log(1+1/(3y))$\nfor odd $y$ and zero otherwise. Set $\\Xi(z)=z\\exp\\sum_{i\\ge0}\nc(T^i z)$ for paths eventually meeting this ray.\nLet $\\Delta_I$ be the variation of the tail sums\n$\\sum_{j\\ge k}c(x_j)$ for $k$ in a date interval $I$.\nThe number of distinct first-entry dates in $I$ for starts\nof charge $Y$ is\n\\[\n O((\\sqrt Y+Y\\Delta_I)^p\\log(2Y)),\\qquad\n p=H_2(\\log_3 2)-10^{-10}.\n\\]\n\\end{proposition}",
+      "title_tex": "Localization at fixed charge"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/finite_tuples.tex#theorem-19",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-26",
+      "labels": [],
+      "line": 19,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Time charged to visits]\nLet the first $t$ inputs from $x>0$ all exceed 32. With $V$ visits\nto $E$ among those inputs, counted with multiplicity,\n\\[\n t\\le b(x)+33V,\\qquad b(x)=\\lfloor\\log_2(x^{32})\\rfloor.\n\\]\n\\end{theorem}",
+      "title_tex": "Time charged to visits"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/finite_tuples.tex#proposition-61",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-66",
+      "labels": [],
+      "line": 61,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[Typical trajectories before the first small value]\nFor every fixed $0<\\epsilon<1$, on a natural-density-one set of\n$n$ the trajectory reaches $[1,n^\\epsilon]$ within $O(\\log n)$\nsteps without a marked input before that visit.\n\\end{proposition}",
+      "title_tex": "Typical trajectories before the first small value"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/finite_tuples.tex#lemma-97",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-103",
+      "labels": [],
+      "line": 97,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Missed decreases]\nFor a PR sequence of such tuples, including any PR dependence on\nan input parameter, one can compute a PR time by which at least\n$r$ transitions have failed to decrease lexicographically. Here\n$r$ can itself depend on the input by a PR rule.\n\\end{lemma}",
+      "title_tex": "Missed decreases"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/finite_tuples.tex#theorem-127",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-134",
+      "labels": [],
+      "line": 127,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Fixed-degree equivalence]\nA PR bound on $\\tau$ on the positive integers, a PR natural\ncountdown decreasing before 1, and a PR fixed-dimensional tuple\ndecreasing between successive marks are equivalent. In the third\ncondition one may even allow a PR bound in the initial mark on\nthe number of missed decreases before the base.\n\\end{theorem}",
+      "title_tex": "Fixed-degree equivalence"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/finite_tuples.tex#theorem-148",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-160",
+      "labels": [],
+      "line": 148,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Arbitrary prescribed gaps and ascent lengths]\nFor any nondecreasing PR functions $G,L$, there is a PR decidable\nset $S$ of marks such that\n\\[\n y,z\\in S,\\ y<z\\ \\Longrightarrow\\ G(y)<z,\\qquad\n y\\in S\\ \\Longrightarrow\\ T^j y>y\\quad(1\\le j\\le y+L(y)).\n\\]\nAssuming absence of nontrivial positive cycles, a PR bound on $\\tau$\nrestricted to $S$ gives a global PR bound. So does a PR bound on\nmissed decreases of one fixed PR tuple on the jump paths starting\nin $S$, including their subsequent marks outside $S$.\n\\end{theorem}",
+      "title_tex": "Arbitrary prescribed gaps and ascent lengths"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/finite_tuples.tex#proposition-193",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-198",
+      "labels": [],
+      "line": 193,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[A second test without a cycle hypothesis]\nFix a PR horizon $D(n)$. Retain $n$ if its first $D(n)+1$ states\navoid all states through time $D(n)$ from any smaller positive\nstart. A PR time bound on retained starts implies one on all starts.\n\\end{proposition}",
+      "title_tex": "A second test without a cycle hypothesis"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/finite_tuples.tex#proposition-226",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-233",
+      "labels": [],
+      "line": 226,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[The same stopping time in every residue class]\nFor each modulus $M\\ge1$ there are explicit PR constants $A,C$\ndepending on $M$ such that if $\\tau(n)>v_2(n)+A+1$, every\nclass modulo $M$ contains a positive $u\\le Cn$ with\n$\\tau(u)=\\tau(n)$. The representatives can all meet $n$ at\nthe same clock time with a common odd count among themselves.\n\\end{proposition}",
+      "title_tex": "The same stopping time in every residue class"
     },
     {
       "environment": "theorem",

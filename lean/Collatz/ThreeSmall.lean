@@ -1,6 +1,13 @@
 import Collatz.FourHalves
 
-/-! # Small inverse table for the three-halving reduction
+/-!
+# Small inverse table for the three-halving reduction
+
+For three initial halvings the inverse calculation needs more cases.
+Read a parity word from left to right, with 1 for an odd input and 0 for
+an even one. To check a proposed inverse, read it backwards and apply
+$v\mapsto 2v$ for 0 or $v\mapsto(2v-1)/3$ for 1. In the latter case
+the remainder condition must hold at that particular step.
 
 The prefix 10000 from u = 16 mod 27 ends at n = (3u+1)/32,
 which is 80 mod 81. Nine progressions modulo 729 suffice to give

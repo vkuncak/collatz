@@ -1,6 +1,12 @@
 import Collatz.Periodic
 
-/-! # Uniform descent on the periodic residue graph
+/-!
+# Uniform descent on the periodic residue graph
+
+A closed walk in the modified residue graph has multiplier strictly
+below one. In symbols $3^h<2^q$ for its $q$ steps and $h$ retained odd
+multiplications. The additive constants still matter when translating
+this slope estimate into a statement about small integers.
 
 Score an up step by 117 and a down step by -200. On every path,
 successive contracting prefixes lose at least one point per k steps,

@@ -1,4 +1,31 @@
-# Verification of the return maps and interval edition
+# Verification of the sequences and least predecessors edition
+
+[PR #59](https://github.com/vkuncak/collatz/pull/59) now includes
+[185 pages](collatz_research_guide.pdf) and 118 numbered statements.
+S47–S50, D20–D21 and R10 distinguish Lean results, written arguments,
+explicit examples and asymptotic statements using external inputs.
+
+* [Guide validation](guide_validation.json) checked 698 relative links
+  to 456 unique targets and the hashes of 2,357 files outside the
+  guide at the [Part XI snapshot](https://github.com/vkuncak/collatz/tree/3d35831e7ecfed6d7f828d70311c48fd6f0471f2).
+  Four navigation files subsequently changed. The report catalogue
+  preserves all 519 statements and 495 proofs in 189 inputs.
+* [Selected page renders](visual_review.json) were inspected with
+  Poppler. Text bounds and repository paths were checked on every
+  page, covering 764 guide and 937 report links. The guide had one
+  underfull line in the earlier chronological approximants entry.
+  Neither build had overfull boxes, unresolved references or missing
+  characters.
+* The [incremental Lean checks](../lean/transitions_verification.txt)
+  list the dependencies of 16 declarations. Only the standard three
+  axioms occurred. No new high-cutoff interval check was attempted.
+  [The research log](../research_directions/shifted-runs-2026-12-12/README.md) links the
+  proofs and small Python checks for the counts, digits, mechanical
+  comparison and inverse records.
+
+## Return maps and interval edition
+
+The figures below describe the [archived guide](https://github.com/vkuncak/collatz/tree/5fa789f84dd7b5a8860a43b18c86b23c20943a84/guide).
 
 [PR #59](https://github.com/vkuncak/collatz/pull/59) expands the guide
 to [181 pages](collatz_research_guide.pdf) and 111 numbered results.

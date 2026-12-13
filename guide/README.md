@@ -2,12 +2,16 @@
 
 [Read the guide](collatz_research_guide.md) · [Open the PDF](collatz_research_guide.pdf) · [Read the research report](../research_report/README.md) · [Run the Lean project](../lean/README.md) · [Resume the research](../CONTINUATION.md)
 
-The **12 December 2026** edition includes the record clock, interval verification and timings alongside the landing dynamics and sparse visits. **The conjecture remains open.** The guide keeps original targets, actual parity guards and the difference between relative density and coverage of each input visible throughout.
+The **13 December 2026** edition includes prescribed arrivals, least predecessors, digit windows and cycle words. **The conjecture remains open.** The guide keeps original targets, actual parity guards and the difference between relative density and coverage of each input visible throughout.
 
 ## Where to start
 
 | Goal | Guide | Full argument |
 |---|---|---|
+| Prescribe exact first arrivals and growth words | §§4.31 and 6.19, S47 and D20 | [Report §82](../research_report/sections/sequence_patterns.tex) and [terminating replay in Lean](../lean/Collatz/Replay.lean) |
+| Compute least record sources | §§4.32–4.33, S48–S50 | [Depth three](../research_directions/shifted-runs-2026-12-12/TRIPLE.md) and [every depth](../research_directions/shifted-runs-2026-12-12/STRIP.md) |
+| Compare a cycle with an extremal word | §6.20, D21 | [Effective and asymptotic estimates](../research_directions/shifted-runs-2026-12-12/MECHANICAL.md) |
+| Test a proposed ordinal rank | §7.10, R10 | [Digit profiles](../research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md) and [formal scope](../lean/README.md#sequences-and-record-predecessors) |
 | Understand verification costs and the 49-bit gap | §3.10 and §4.30 | [Matched measurements](../research_directions/certified-prefix-2026-12-12/COST.md) and [report §81](../research_report/sections/verification_cost.tex) |
 | Compare a landing with a balance record | §§4.28–4.29 | [Report §79](../research_report/sections/shifted_sampling.tex) |
 | Learn the shortcut map, actual words and induction | Chapters 1–3 and §4.1 | [Basic definitions in Lean](../lean/Collatz/Basic.lean) |
@@ -27,7 +31,7 @@ The **12 December 2026** edition includes the record clock, interval verificatio
 | Prove the long-ascent estimate and the coalescence law | §§6.8–6.12, D8–D13 | [Affine pairs](../research_directions/affine-coalescence-2026-12-12/COALESCENCE.md) and [progressions](../research_directions/affine-coalescence-2026-12-12/DESCENT.md) |
 | Understand symbolic methods and continue the investigation | Chapters 7–9 | [Handoff](../CONTINUATION.md) and [branch history](../research_directions/BRANCHES.md) |
 
-Chapter 10 registers 137 components. The [file index](source_index.md) and [manifest](source_manifest.json) cover all 2,333 tracked files outside the guide at the [report checkpoint](https://github.com/vkuncak/collatz/tree/b1259e77e5164b436bc9c23fdebc13180fd88f77). The guide's own generated files are checked separately. Chapter 11 and the [report catalogue](report_results.json) retain 510 statement and 486 proof environments from all 187 report inputs. These include definitions, examples, conditional results and remarks. Chapter 12 preserves the [bibliography](references.bib) and [source variants](bibliography_catalogue.json).
+Chapter 10 registers 137 components. The [file index](source_index.md) and [manifest](source_manifest.json) cover all 2,357 tracked files outside the guide at the [report checkpoint](https://github.com/vkuncak/collatz/tree/3d35831e7ecfed6d7f828d70311c48fd6f0471f2). The guide's own generated files are checked separately. Chapter 11 and the [report catalogue](report_results.json) retain 519 statement and 495 proof environments from all 189 report inputs. These include definitions, examples, conditional results and remarks. Chapter 12 preserves the [bibliography](references.bib) and [source variants](bibliography_catalogue.json).
 
 ## Reproduce
 

@@ -1,5 +1,25 @@
 # Consolidated branch map
 
+## 13 December 2026 · Same PR and branch
+
+The lead maintained the single branch and integrated the additions
+below without branch imports. Parallel work covered the sequence
+lemma, terminating replays, digit corrections, record minima,
+cycle words and literature checks. The lead owns the joint counts,
+all-depth comparison, editions and publication. Each head was
+verified after push. The PR head is the live guide reference.
+
+| Commit | Scope |
+|---|---|
+| `5fa789f` | Reviewed interval and timing guide |
+| `6f9034d` | Lean exact first arrivals and terminating growth words |
+| `a5fb63a` | Counts in arbitrary progressions and Fourier bound |
+| `d9165e0` | Every fixed digit window, including genuine landings |
+| `26eda47` | Two-sided factors and distance from the mechanical word |
+| `d6a360f` | Two canonical records and exact densities at three |
+| `48e9ceb` | Deficit bound for every depth, densities and Lean checks |
+| `3d35831` | [Part XI](../research_report/README.md), §§82–85 |
+
 ## 12 December 2026 · Shifted runs and transitions
 
 [PR #58](https://github.com/vkuncak/collatz/pull/58) merged at

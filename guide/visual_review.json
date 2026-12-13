@@ -1,22 +1,24 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "method": "Poppler sample renders inspected visually. Page numbers count the title page.",
   "reviewed_pages": [
-    21,
-    22,
-    57,
+    16,
     58,
-    123,
-    165
+    59,
+    60,
+    106,
+    107,
+    116,
+    117,
+    126
   ],
   "focus": [
-    "Published computational verification and matched tactic measurements",
-    "S43–S46, clock comparison, worked unequal-time merger and initial interval",
-    "Resumption plan and bibliography"
+    "First passage and record densities, including the two-column comparison",
+    "The leading coefficient and cycle separation",
+    "Binary window example, formal proof scope and resumption instructions"
   ],
   "adjustments": [
-    "Kept the end of the complexity criterion with the discussion of the record clock.",
-    "Shortened the text accompanying the timing table."
+    "Updated running heads to the publication date and clarified the sufficient odd-count threshold."
   ],
-  "limits": "Visual inspection of selected pages. Automated checks cover text bounds and repository link targets on every page."
+  "limits": "Inspection of selected pages. Text bounds, internal file paths and repository link targets checked separately."
 }

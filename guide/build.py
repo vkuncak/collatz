@@ -44,15 +44,15 @@ def assembled():
 title: "Collatz: A Research Guide and Continuation Handbook"
 subtitle: "Foundations, conditional theorems, literature, and the complete project record"
 author: "Collatz Research Project"
-date: "12 December 2026"
+date: "13 December 2026"
 lang: en
 ---
 
 **Collatz remains unproved.** This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**12 December edition.** Start with Chapters 3 and 4 for the landing map and its sparse first return. Chapter 6 explains the role of modified maps and the new counting argument. For the finite interval proof and the computational cost, see §§3.10 and 4.30. The companion report gives the detailed arguments in Parts VIII–X.[^guide-source-snapshot]
+**13 December edition.** Start with §§4.31–4.33 for terminating replays and least record sources, §§6.19–6.20 for exact counts and cycle words, and §7.10 for the limits of ordinal rankings. The companion report develops the proofs in Part XI. For the finite interval and its computational cost see §§3.10 and 4.30.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: The guide catalogues the report checkpoint at `b1259e77e5164b436bc9c23fdebc13180fd88f77`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `3d35831e7ecfed6d7f828d70311c48fd6f0471f2`.
 
 ## Reading map
 

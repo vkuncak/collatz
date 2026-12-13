@@ -6,6 +6,10 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 ## The next pointwise problem
 
+Start with [the all-depth comparison](../research_directions/shifted-runs-2026-12-12/STRIP.md) and S48–S50. Follow one fixed source in the $9n-1$ record coordinate. To exclude a least failure it suffices to find one later record with a smaller competing start at the same depth. Keep the forward path and the reverse search tied to the same integer. The 17-step deficit bound and exponentially small population still permit an exceptional survivor.
+
+Three earlier directions now have sharper tests. S47 and D20 show how much a terminating start can imitate. R10 excludes ranks using fixed digit counts even with valuations. D21 rules out long cycle words close to the mechanical control. The [Lean inventory](../lean/README.md#sequences-and-record-predecessors) and [Part XI](../research_report/README.md) distinguish the formal and written portions. The next useful representation should keep the order of widely separated digits, for example by tracking the actual ternary carries of successive inverse comparisons.
+
 The [shifted runs](../research_directions/shifted-runs-2026-12-12/README.md) give a test for a proposed argument. Can it handle growth spread among short runs after the initial binary digits of a specified source are exhausted? The [finite stress family](../research_directions/shifted-runs-2026-12-12/SPREAD.md) shows why low complexity cannot simply be assumed. Preserve the source and its elapsed shortcut time when changing clocks.
 
 For finite verification, use the [short timing comparison](../research_directions/certified-prefix-2026-12-12/COST.md) and the existing interval receipt. The next change worth testing is a proof of the entry state for grouped lookahead. Count the extra classes settled and the cost of certifying one block before scaling the computation.

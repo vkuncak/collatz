@@ -1335,6 +1335,58 @@ $$
 
 One entire progression is settled by the previous integer. The remaining tree tests whole classes for descent. At a singleton the checker uses a smaller preimage or continues until the first drop, rejecting the check if the budget runs out. [Report §80](../research_report/sections/prefix_verification.tex) gives the induction and a separate lower bound. Even with the stronger 24-bit mask, initial mod-9 exclusions and the specified later-stage mergers, at least $1{,}689{,}937{,}342{,}306{,}752$ starts remain after 64 steps through $2^{64}$. One shared computation can still handle many survivors.
 
+## How much can a terminating path imitate?
+
+**Theorem S47 (terminating growth words, Lean).** Write down any finite string of zeros and ones. Interpret zero as a factor strictly between two and three and one as a factor strictly between seven and eight. There are arbitrarily large indices in $H$ realizing the string simultaneously under $F$, both compressions and both accelerations, from which all five maps reach zero. We can fix a total odd count and choose every sufficiently late exact first arrival time at 1 for the underlying shortcut trajectory.
+
+The older construction picked a start. The [strengthened proof](../lean/Collatz/Replay.lean) keeps a whole progression of them. For $\ell$ choices the physical stride is $2^{24(\ell+1)}3^5$. After the fixed binary prefix, the current state varies as $z+3^D m$. To finish at 1 in exactly $t$ more steps with one odd input, solve
+
+$$
+3(z+3^D m)+2^w=2^t .
+$$
+
+The odd input comes after $w$ halvings. Changing **where** that input occurs can fix all the missing ternary digits, since 2 generates the units modulo $3^{D+1}$. Choose $w<2\cdot3^D$. For large $t$ the path stays strictly above 1 until the end. See [`Ternary.prescribed`](../lean/Collatz/Ternary.lean) and [`Replay.terminating`](../lean/Collatz/Replay.lean). The start changes with $t$. For arbitrary progressions and odd counts see D20.
+
+## When the least predecessor stops iterating
+
+Return to S44 and the **record** map $P$ at $9n-1$. Each odd input earns one unit of balance and each even input spends one. The $k$-th record is the first time the balance reaches $k$, unless the orbit first reaches 1. Write $I(m)$ for the least positive predecessor of a positive output, zero if absent, and $I(0)=0$.
+
+**Theorem S48 (two records, Lean).** A positive $m$ is in the image of $P^2$ exactly when $I^2(m)>0$. Then $I^2(m)$ is its least two-step predecessor. For $D=I^2P^2$ and $V=DP$, termination of $V$ on the fixed points of $D$ suffices for Collatz. On those points every nonincrease under $V$ satisfies $27V(n)\le23n$, sharp at $27\to23$.
+
+The reason is a visit to the section at balance $-1$ inside a nonempty balanced prefix. It supplies the preceding canonical word on the same path. See [the argument](../research_directions/shifted-runs-2026-12-12/DOUBLE.md) and [the Lean declarations](../lean/Collatz/Double.lean). Now try one more step. We have $P^3(59)=36$, yet
+
+$$
+ I(36)=24,\qquad I(24)=16,\qquad I(16)=0.
+$$
+
+**Proposition S49 (three records).** For $k=1,2,3$ the positive image and the set $K_k$ of its least $k$-step sources have the following natural densities.
+
+| $k$ | Outputs of $P^k$ | Least sources $K_k$ |
+|---:|---:|---:|
+| 1 | $1/2$ | $2/3$ |
+| 2 | $1/4$ | $4/9$ |
+| 3 | $3/19$ | $32/101$ |
+
+Why does the last row change? Two possible inverse paths can survive together. Their normalized values are consecutive integers. A single ternary digit moves both, so the [five-state count](../research_directions/shifted-runs-2026-12-12/TRIPLE.md) keeps them together. The row follows by solving five linear equations. Lean verifies the counterexample to the third canonical inverse. The count is a written proof.
+
+## One bound for every record depth
+
+**Theorem S50 (bounded deficit).** If $n$ is the least source of a positive $k$-th record, no prefix through that record has more than **17 extra even inputs**. Both densities in the table are computable for every $k$, and
+
+$$
+ d(K_k)\le e^{-k/10}+(27/32)^k .
+$$
+
+The change of coordinates is useful here. Remove the last two canonical words and read backwards. If $b$ is the balance of the part read and $x$ is the current physical value, keep $Y=2^b x$. A whole block of inverse halvings followed by an inverse odd step has the simple form
+
+$$
+ Y\longmapsto(4Y-2^c)/3,\qquad 0\le c\le b+1 .
+$$
+
+When $b=k-2+16$, the available exponents cover a full period of 2 modulo 27. One more block suffices to return to a valid start. Two more blocks would cost more, because each multiplies $Y$ by at least $6/5$ and less than $4/3$. [Lean checks this arithmetic](../lean/Collatz/Strip.lean). [The written proof](../research_directions/shifted-runs-2026-12-12/STRIP.md) also explains the density bound. Fast records are rare among binary strings. Slow ones end low enough that distinct least sources run out of possible outputs.
+
+A least nonterminating source would belong to all $K_k$. The density estimate alone cannot eliminate that one source. A test for the absence of any predecessor at a given target may also run forever. The [formalization inventory](../lean/README.md#sequences-and-record-predecessors) lists what is checked.
+
 ## Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.

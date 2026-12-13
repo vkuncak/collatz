@@ -542,7 +542,7 @@
     },
     {
       "component": "lean",
-      "count": 101,
+      "count": 109,
       "entrypoint": "lean/README.md",
       "guide_chapters": "2, 4, 6, 7, 9",
       "title": "Collatz cycles and first returns in Lean 4"
@@ -794,7 +794,7 @@
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
-      "count": 29,
+      "count": 43,
       "entrypoint": "research_directions/shifted-runs-2026-12-12/README.md",
       "guide_chapters": "4, 6, 9",
       "title": "Shifted runs and the transition problem"
@@ -948,7 +948,7 @@
     },
     {
       "component": "research_report/sections",
-      "count": 186,
+      "count": 188,
       "entrypoint": "research_report/sections/actual_parity.tex",
       "guide_chapters": "all",
       "title": "research_report/sections"
@@ -961,8 +961,8 @@
       "title": "tools"
     }
   ],
-  "date": "2026-12-12",
-  "file_count": 2333,
+  "date": "2026-12-13",
+  "file_count": 2357,
   "files": [
     {
       "component": "(root)",
@@ -984,20 +984,20 @@
     },
     {
       "component": "(root)",
-      "git_blob": "ac104060f99076a43dbcc553f2e2f5dbbf065323",
+      "git_blob": "67455c5165b4c1f452ae78341983bbaa5b246cf9",
       "kind": "narrative",
       "mode": "100644",
       "path": "CONTINUATION.md",
-      "sha256": "7978b3f09a5f0f8f151f4186ea783053ee0e12edc13ee008ddabecd5d4fcc6ed",
-      "size": 51840
+      "sha256": "b34059b514ffc77304e7cf3419927a4cad50eb2accec6565315d9c211e803660",
+      "size": 52504
     },
     {
       "component": "(root)",
-      "git_blob": "ff69ce007ac681fa6f5044dbccc029686c704c47",
+      "git_blob": "0263d01710344c4d640c30fa0682fb3c110f403b",
       "kind": "narrative",
       "mode": "100644",
       "path": "README.md",
-      "sha256": "af1975fe2f7dd30842c6764cf99e053ce372c0dbf9117cc16caf6d73b46ac118",
+      "sha256": "dab2ec6c86b42232e5868921505b88a8dac5b226a0f681afaf608e4b7826d197",
       "size": 15304
     },
     {
@@ -10497,6 +10497,15 @@
     },
     {
       "component": "lean",
+      "git_blob": "eee2c85228a12d8baddf3d7b064978ff635e0707",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/CheckTransitions.lean",
+      "sha256": "7c018d19825024d20b1fc69750077f33c9580f1d58c9e5f29213bc6141d2505d",
+      "size": 724
+    },
+    {
+      "component": "lean",
       "git_blob": "92efbb80e1db1f81196d848df43632440bbe5666",
       "kind": "Lean",
       "mode": "100644",
@@ -10620,6 +10629,15 @@
       "path": "lean/Collatz/Direct.lean",
       "sha256": "86e4a9dbd3a8f7c6676fc30280719573bda036579cbe19a94409b2230986869d",
       "size": 10146
+    },
+    {
+      "component": "lean",
+      "git_blob": "342e3048cf873fa20f31f4ce5100e475e273073e",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Double.lean",
+      "sha256": "bcf7039b339af6d7f126f67b071bb13e744b8d099f7cb42b5c56bffa27eb4d91",
+      "size": 14117
     },
     {
       "component": "lean",
@@ -10884,12 +10902,12 @@
     },
     {
       "component": "lean",
-      "git_blob": "4dc1002d9e21bc244f744e22a1aabd7efff0eb4c",
+      "git_blob": "6ff00a3b246fc4d6dd52e24cc32bfa2f1062936c",
       "kind": "Lean",
       "mode": "100644",
       "path": "lean/Collatz/Replay.lean",
-      "sha256": "fc9a50b275347fb8621da3d4b3ee8532393731ad81879473e90daa47a08c9cd0",
-      "size": 5818
+      "sha256": "d3e2d4b85b909adb2d83cfefcc9e0a45ac820300ebf0cb902e9377e7dd0c4928",
+      "size": 8552
     },
     {
       "component": "lean",
@@ -11100,6 +11118,33 @@
     },
     {
       "component": "lean",
+      "git_blob": "961443bf94ecdf8cb11d06c51e094a6e03c7718a",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Strip.lean",
+      "sha256": "c2deb9cfdb7cc5ea14baa057b65ea9b44317b028aa0033e1d3fbfd8bcb42c466",
+      "size": 1539
+    },
+    {
+      "component": "lean",
+      "git_blob": "4f8aa34360444ac14deb30887be3df544ee801c3",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Subset.lean",
+      "sha256": "c5265abfcc775e8fc738e5d51ccb40e4088adf4b51b8b0760f5c49e4be2cc520",
+      "size": 4790
+    },
+    {
+      "component": "lean",
+      "git_blob": "e26d5868e45e612a6618ec5c363d4f78c582ad68",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Ternary.lean",
+      "sha256": "8712cccbbe9e2ecd9f486c449f87a219364e090791065a9a6fbda319f5841b9e",
+      "size": 8891
+    },
+    {
+      "component": "lean",
       "git_blob": "50a6d1be43bd2538863a0caf73dc7a2b3e6212c2",
       "kind": "Lean",
       "mode": "100644",
@@ -11115,6 +11160,24 @@
       "path": "lean/Collatz/ThreeSmall.lean",
       "sha256": "d1fedfcfe494ccb521d13373af5d4c2c3e7ea3c73a75bcf7b61a7ae110ddb553",
       "size": 5211
+    },
+    {
+      "component": "lean",
+      "git_blob": "bfb2decde42300e2f11f1da7d81ede7e786f036d",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/TwoSided.lean",
+      "sha256": "f7ac82769bdb7114b1fae62b23a7f83e5a233b9159af138c6c7fa6f8d59482d2",
+      "size": 6153
+    },
+    {
+      "component": "lean",
+      "git_blob": "8e0916a38fd541d5cc39ba6fb84787b9e74a4f4c",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/WindowRank.lean",
+      "sha256": "71577169b1cf44f0acd967d36b1a989f0ea294b77be7d213cbde300baf0fa24f",
+      "size": 5666
     },
     {
       "component": "lean",
@@ -11136,12 +11199,12 @@
     },
     {
       "component": "lean",
-      "git_blob": "351bc75b228960a423b25c940d97ac7f6d2cb650",
+      "git_blob": "54d8bed678571aaf700bb7a06d2cf07cf300da90",
       "kind": "narrative",
       "mode": "100644",
       "path": "lean/README.md",
-      "sha256": "3543c771b14e5376bc10a980eacae4893d5f35dd8c0b625a2879c8632eeb11d8",
-      "size": 6710
+      "sha256": "23d3e94d2e57237d4a9cee7784c47d08940156f5a873d1a5d4f56c505c619c47",
+      "size": 8899
     },
     {
       "component": "lean",
@@ -11271,6 +11334,15 @@
     },
     {
       "component": "lean",
+      "git_blob": "8805f69960d1c6c15eb902b5f2b7c668416fff12",
+      "kind": "text",
+      "mode": "100644",
+      "path": "lean/transitions_verification.txt",
+      "sha256": "f9381495ac7d3ef494ba4fbc2185bdc232411085c2637439a931ed842e69ce60",
+      "size": 1562
+    },
+    {
+      "component": "lean",
       "git_blob": "096411fa5b53d11caf8ec2d001dc4d57fccf835c",
       "kind": "text",
       "mode": "100644",
@@ -11280,12 +11352,12 @@
     },
     {
       "component": "research_directions",
-      "git_blob": "6d933024f5033131ef24529614bd0ec7d62f0245",
+      "git_blob": "05dfad0ec675a437b5cfe344a835b5f1c98fb748",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_directions/BRANCHES.md",
-      "sha256": "0230f37571b52fc9284df77e48807cbd5db8a476daa710ca699602f177858b0d",
-      "size": 22252
+      "sha256": "d73b713a85527352ac567cfd73b8bdf0fbf2a688e5ad5829bacc8815983dc4bf",
+      "size": 22489
     },
     {
       "component": "research_directions/adjacent-runs-2026-12-12",
@@ -15852,12 +15924,30 @@
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "d107d4ed290d2c83cb6c0e8db5a0ba20dbad48a4",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/COUNTS.md",
+      "sha256": "fe0395bb4fa02f89607a72059f0627f090171f957545eb8097aa426a4ba16027",
+      "size": 9558
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
       "git_blob": "b5dfab6d59d7d83a031aa36036a28c43549b4f74",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_directions/shifted-runs-2026-12-12/DICTIONARY.md",
       "sha256": "118e2a91694025712b19e32a471b1ed500682a33afcbffd4ede1c888b8a16d05",
       "size": 13444
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "1a5c228566d4b53e3bacf98eb05705ef7a1fd3e1",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/DOUBLE.md",
+      "sha256": "d54b7eefab5b0a5984527c7ba1279243e5dccefcc300547798361dad541ba1b0",
+      "size": 8727
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
@@ -15879,12 +15969,30 @@
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "9b4b9a52a1baf248bb23e83b32348e2bca79f2f0",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/MECHANICAL.md",
+      "sha256": "da6ef456500e824fecd362d37d60984b9dde60da3ccb57da27fd92f0a2ab6a5c",
+      "size": 11721
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
       "git_blob": "75014d9a2286aecea34bdad86ae13bb094a68994",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_directions/shifted-runs-2026-12-12/OBSTRUCTION.md",
       "sha256": "59753109dc75fd2b2a399977ca14d747308baab92fbbaa1c464bb8c650cfe983",
       "size": 9488
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "b9e641731957e76c8dfb10d887743a0db4c9670a",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/PASSAGE.md",
+      "sha256": "8f5b2817fa04733551668875dcca91009a319395341d348259670724a76cc3cd",
+      "size": 5030
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
@@ -15906,12 +16014,12 @@
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
-      "git_blob": "b01ea09f09c95f323f7cbcee018e694927ee0e24",
+      "git_blob": "4ee3c2606e10ee9305a3114abc50eac50e05029e",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_directions/shifted-runs-2026-12-12/README.md",
-      "sha256": "201499720904b57326fba5a45eaec0d4a5a0c5d0b4fe72b66a79194d06726705",
-      "size": 7003
+      "sha256": "7ec46deee6db40fae09a88a47757b404c18cd3ba249afad8bf65587a14586238",
+      "size": 8409
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
@@ -15951,6 +16059,15 @@
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "224308a66ae922485220438faec32c650d69a2b4",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/STRIP.md",
+      "sha256": "ec6e0467a6dbe58667a71462e85fbfdd7e840b0054e012271112c97feb182e3b",
+      "size": 9534
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
       "git_blob": "349ab662aeb1af6725c318dd548ffd05adf5c885",
       "kind": "narrative",
       "mode": "100644",
@@ -15969,6 +16086,24 @@
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "d99e6472f80589c9da73086133ae4174fb7905a6",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/TRIPLE.md",
+      "sha256": "ab3386b6086f8e3b2204a08d2bf7750405adff12c3b29cc86c0fb6e7d4bb6b9c",
+      "size": 11082
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "94ac78ab52296b8abce7a10e1b46c5b613ff6d4e",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/TWO_SIDED.md",
+      "sha256": "736fba872f2c3d1394e567264c27199770c93990e04ffe7a2a21aa2d876b41b8",
+      "size": 5888
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
       "git_blob": "6b717d6c49b8974ea4cb394e979cddb9ff4ef800",
       "kind": "narrative",
       "mode": "100644",
@@ -15978,12 +16113,30 @@
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "791765afa2d00547c0b80c29b603e0f03716075c",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md",
+      "sha256": "8a9885ed76247565dd01527f605d381056bbdac77ebac3f2837254ac4da7aedb",
+      "size": 19911
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
       "git_blob": "459ac7bed83ab5097308930ecbfa0251fcd0aba9",
       "kind": "Python",
       "mode": "100644",
       "path": "research_directions/shifted-runs-2026-12-12/check_dictionary.py",
       "sha256": "62e0f99c6f890e18a8e9ec94f9ec1027c492be5a0d702197c512eb77b3f97fde",
       "size": 2876
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "54a856a55f90703699a76cc48e7d46fd4895a6d5",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/check_double.py",
+      "sha256": "d132ce5f7cdbd7768246882df2f75ee42108d137009bb8542a6dd49e5e3ca08b",
+      "size": 2668
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
@@ -16002,6 +16155,15 @@
       "path": "research_directions/shifted-runs-2026-12-12/check_joint.py",
       "sha256": "468947a0c99690f42f04d3ef1cb79ccb1580583b323cb45ab6c60613b518c66f",
       "size": 3373
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "97e7f9e572de4b61b234d5e93f1444e553d24cbf",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/check_mechanical.py",
+      "sha256": "2a1a4515fe2676042dc8b2ca23d4a9e73dd85497485650469d6b04c97480e1bb",
+      "size": 794
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
@@ -16059,6 +16221,15 @@
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "ac6c2c89310ef7de1fe45815dc94a9fc3d1ab891",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/check_strip.py",
+      "sha256": "5f4f118a216cacad6640c9f378f9ba9df8fb4bd6000786c278a80ae887bd633f",
+      "size": 1932
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
       "git_blob": "ede7d180872aebdad08bbaa689442ac2158576a6",
       "kind": "Python",
       "mode": "100644",
@@ -16077,6 +16248,15 @@
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "8ae5ea444562868c20ae66c9ff716ec2b7517507",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/check_triple.py",
+      "sha256": "f4c271c0d045f5fa550654ffc4721f1f3abc5d95407db4f808964ca73d59fbc9",
+      "size": 3687
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
       "git_blob": "ed5162c0823dd2c51271a7602c8566d6d7caa975",
       "kind": "Python",
       "mode": "100644",
@@ -16086,12 +16266,30 @@
     },
     {
       "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "fe99a98b407a72e044fb3b6319da2027d9a1cc85",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/check_window_rank.py",
+      "sha256": "9d82f2fcfe3d18b855b80fef0f888a42c4735a409d7a81e78b0d899642b7e521",
+      "size": 5040
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
       "git_blob": "fa69f26cf0de2509ab1ba23a0f3e205038b20360",
       "kind": "text",
       "mode": "100644",
       "path": "research_directions/shifted-runs-2026-12-12/checks.txt",
       "sha256": "675c140add15dc99b56784fad9e0fc05719f0706f77f8b1df90c158f7141be47",
       "size": 2114
+    },
+    {
+      "component": "research_directions/shifted-runs-2026-12-12",
+      "git_blob": "db0ea516f530bf36eb809f4d1a99ed07d1385ffc",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/shifted-runs-2026-12-12/exact_counts.py",
+      "sha256": "72696b7529142abfb11ac9e4c0eccd3b805275b4cf24e16bec110c6e6961b855",
+      "size": 4749
     },
     {
       "component": "research_directions/source-bit-forcing-2026-12-08",
@@ -19749,12 +19947,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "2cd576140d754a686ff8fcb623d84f025b06dbe8",
+      "git_blob": "35e6eff003013171a2113b7cf8919c3aad8529f7",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_report/README.md",
-      "sha256": "469f8cb7226fdb02881985679385b47d0a9b861f89ed96d00fb34d719edfa7ef",
-      "size": 7604
+      "sha256": "d76ad70792f985dcae03033c018f0bc94cface891fc0013bce005646ec2fd1b0",
+      "size": 8781
     },
     {
       "component": "research_report",
@@ -19803,12 +20001,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "9b74195dac14af9d3374fad8dbfeb845d04b0157",
+      "git_blob": "acf3c9385e2ea50f3a785f478dbcfc2099752d69",
       "kind": "PDF",
       "mode": "100644",
       "path": "research_report/collatz_ordinal_report.pdf",
-      "sha256": "ca5ef83fc82e2d7bb85379dbdcb87b581be997765c30b3f35243dc459b4c10e0",
-      "size": 4461574
+      "sha256": "efadf5bf4e76c1bb4aa699b963b198c1f90189e30dd5fc45ea876b39130e8149",
+      "size": 4510188
     },
     {
       "component": "research_report",
@@ -20217,12 +20415,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "e1a4a0e760f8227f818ec426824de574d1d74571",
+      "git_blob": "2a2a7e7944793b65109c17cedb86cca7ece44623",
       "kind": "TeX",
       "mode": "100644",
       "path": "research_report/main.tex",
-      "sha256": "e4c9210600d6fe5e526e940821e53edffa8f1d6d9b8e32c0862aa0f51a4f7943",
-      "size": 9840
+      "sha256": "e93e42716517d23b9334e1f193c2aa0254846fc6f7acb479bee2dba84e3b15af",
+      "size": 10123
     },
     {
       "component": "research_report",
@@ -20235,12 +20433,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "df5987d57ba18666d27a76963d53a3097f2a09a3",
+      "git_blob": "0d0b6a8cd70bb3d2f2110e4fa2728ca49a3499ae",
       "kind": "data or receipt",
       "mode": "100644",
       "path": "research_report/report_validation.json",
-      "sha256": "5b8037980e259c21b149b4782e60bb2ef1294ff5514fe5a933f8decba48712ef",
-      "size": 3833
+      "sha256": "49b06f4be9c8279f448fb6d95ea8393ee723a71a44932bd819c15c6b98ede1e8",
+      "size": 4082
     },
     {
       "component": "research_report/sections",
@@ -21405,6 +21603,15 @@
     },
     {
       "component": "research_report/sections",
+      "git_blob": "8864f7141c4ee9cf0133554d5790640c27491d51",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/record_sequences.tex",
+      "sha256": "793f98cc763139fcbaf5461ca80d5a212a99bbb7f95d591cd2b44027def32965",
+      "size": 12999
+    },
+    {
+      "component": "research_report/sections",
       "git_blob": "f172ee6392503228ca7a8950c4990a8ce966ee6a",
       "kind": "TeX",
       "mode": "100644",
@@ -21528,6 +21735,15 @@
       "path": "research_report/sections/separated_block_moduli.tex",
       "sha256": "8a4792dc272079fb3eca556fe554a186d23155dea5d4c13e4d491e23ed6d45c5",
       "size": 6216
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "29c147c4a41ed558970ccb07835d19b2197a5272",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/sequence_patterns.tex",
+      "sha256": "6489fe8a730d0cc87bb18f56f7bb5cf3f24b6584b6621602e04c0c817288920e",
+      "size": 13569
     },
     {
       "component": "research_report/sections",
@@ -21918,12 +22134,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "b1f02df086f762ca6c332a27e3b33dfae78236df",
+      "git_blob": "f06771425734f6e55bdaf8e5ad78927db635d1e5",
       "kind": "data or receipt",
       "mode": "100644",
       "path": "research_report/source_manifest.json",
-      "sha256": "3305e10f6746bf763b8e5b21d4ce713d8d0ff53bd76a7b5414f500c179d5391d",
-      "size": 232967
+      "sha256": "946fd319c6e8fbbc221dd7636022d98fb01af31541e593edd6d1f1ef23db491f",
+      "size": 236370
     },
     {
       "component": "tools",
@@ -21963,6 +22179,6 @@
     }
   ],
   "scope": "All tracked baseline files outside guide/, whose own inputs and outputs are indexed separately by guide_validation.json.",
-  "snapshot": "b1259e77e5164b436bc9c23fdebc13180fd88f77",
-  "total_bytes": 59000350
+  "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
+  "total_bytes": 59231637
 }

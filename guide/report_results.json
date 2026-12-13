@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "environment_counts": {
-    "corollary": 72,
+    "corollary": 73,
     "definition": 13,
     "example": 7,
-    "lemma": 86,
-    "proposition": 135,
-    "theorem": 197
+    "lemma": 88,
+    "proposition": 136,
+    "theorem": 202
   },
   "input_edges": [
     {
@@ -606,6 +606,14 @@
       "parent": "research_report/main.tex"
     },
     {
+      "child": "research_report/sections/sequence_patterns.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
+      "child": "research_report/sections/record_sequences.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
       "child": "research_report/sections/families_parsers.tex",
       "parent": "research_report/main.tex"
     },
@@ -905,6 +913,8 @@
     "research_report/sections/shifted_sampling.tex",
     "research_report/sections/prefix_verification.tex",
     "research_report/sections/verification_cost.tex",
+    "research_report/sections/sequence_patterns.tex",
+    "research_report/sections/record_sequences.tex",
     "research_report/sections/families_parsers.tex",
     "research_report/sections/density.tex",
     "research_report/sections/inverse_density.tex",
@@ -943,7 +953,7 @@
     "research_report/sections/residual_slack_appendix.tex",
     "research_report/sections/separated_block_moduli.tex"
   ],
-  "proof_count": 486,
+  "proof_count": 495,
   "proofs": [
     {
       "environment": "proof",
@@ -5458,6 +5468,105 @@
     },
     {
       "environment": "proof",
+      "id": "research_report/sections/sequence_patterns.tex#proof-16",
+      "labels": [],
+      "line": 16,
+      "source": "research_report/sections/sequence_patterns.tex",
+      "source_sha256": "6489fe8a730d0cc87bb18f56f7bb5cf3f24b6584b6621602e04c0c817288920e",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nWrite $z=T^n x$, $D=o+d$. Lifting preserves the first $n$ bits and\ngives endpoint $z+3^D m$. Choose $0\\le w<2\\cdot3^D$ with\n\\[\n 2^w\\equiv2^t y-3z\\pmod{3^{D+1}}.\n\\]\nIndeed $2^{2\\cdot3^j}=1+3^{j+1}u_j$, $u_j\\equiv1\\bmod3$, by\ncubing. Adding the old period zero, one or two times lifts every\nunit to the next digit. Thus $3(z+3^Dm)+2^w=2^t y$ for integral\n$m$ tending to infinity. This forces $w$ even inputs, one odd\ninput and $t-w-1$ even inputs. For $t\\ge w+3$ the odd input\nitself exceeds $y$. All earlier lifted prefix values grow with $m$.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/sequence_patterns.tex#proof-37",
+      "labels": [],
+      "line": 37,
+      "source": "research_report/sections/sequence_patterns.tex",
+      "source_sha256": "6489fe8a730d0cc87bb18f56f7bb5cf3f24b6584b6621602e04c0c817288920e",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nThe replay construction retains an entire progression of indices\n$k+2^{24(\\ell+1)}9m$ for a word of length $\\ell$. The extra block\nfixes the last vertex as well. In $27k+20$ the stride is\n$2^{24(\\ell+1)}3^5$. Apply \\cref{seq:one} and the five termination\nequivalences. The post-prefix times on the index clocks may differ.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/sequence_patterns.tex#proof-81",
+      "labels": [],
+      "line": 81,
+      "source": "research_report/sections/sequence_patterns.tex",
+      "source_sha256": "6489fe8a730d0cc87bb18f56f7bb5cf3f24b6584b6621602e04c0c817288920e",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nUse the increasing positions $0\\le p_1<\\cdots<p_r<t$ of the\nadditional ones. The displayed congruence says precisely that the\nprogression parameter is integral. A wrong parity would introduce\na denominator two that all remaining steps increase. For each\nresidue vector take the least possible successive positions, the\nlast being $b$. Increasing the first position and each successive\ngap independently by multiples of $H$ gives\n$\\binom{\\lfloor(t-1-b)/H\\rfloor+r}{r}$ lists when $t>b$.\n\nOnly lists with a one in a bounded terminal strip can affect the\nleading term. Indeed choose $J$ with $2^J>6^{o+r}\\max(x,y)$.\nReverse the last $J$ bits from $y$, checking strict passage.\nIf they succeed with $j$ odd inverses, the current value is at\nleast $2^{J-j}y/3^j$. All preceding inverse steps together lose at\nmost another factor $3^{o+r-j}$. This ensures positivity, the\nprogression cutoff and strict passage throughout. Lists with an\nall-even suffix always pass this test. Fixing any other suffix\nof length $J$ leaves a binomial count in fewer free positions on\neach time class. This proves eventual quasipolynomiality.\n\nSample the positions independently modulo $H$ before ordering.\nThe ternary constraint fixes $p_r$ uniquely modulo $P_0$, at\nprobability cost $1/P_0$ regardless of the earlier residues.\nIts class modulo $\\gcd(P_0,f)$ uses only the solution modulo\n$3^s$, so only the last $s-1$ earlier positions can affect it.\nExpose these positions and $p_r\\bmod f$. By the Chinese remainder\ntheorem the first $r-s$ positions remain independent uniform\nresidues. Changing each from 0 to 1 adds a unit modulo $q$.\nA nonempty proper subset of a cyclic group grows on adjoining\nits translate by a generator. Thus $q-1$ such choices cover all\nresidues. Lean proves this last sequence lemma as\n\\texttt{Collatz.subset\\_sum\\_mod}.\n\nFor any nontrivial character modulo $q$ the contribution $V$ of\none free term is uniform on a doubling orbit of nontrivial roots\nof unity. Every $a$ successive terms include a phase at distance\nat least $1/4$ turn from an integer, since smaller distances at\nleast $1/q$ double. Thus $\\mu=\\mathbb E V$ has\n$1-\\Re\\mu\\ge1/a$. As $V^2$ has the same law,\n\\[\n 2(1-\\Re\\mu)=\\mathbb E|V-V^2|^2\\le4(1-|\\mu|^2).\n\\]\nHence $|\\mu|\\le e^{-1/(4a)}$. Multiply over the free positions\nand sum over the $q-1$ nontrivial characters by Fourier inversion.\nThe bound is uniform in the exposed suffix, giving \\eqref{seq:mix}.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/sequence_patterns.tex#proof-165",
+      "labels": [],
+      "line": 165,
+      "source": "research_report/sections/sequence_patterns.tex",
+      "source_sha256": "6489fe8a730d0cc87bb18f56f7bb5cf3f24b6584b6621602e04c0c817288920e",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nWe give the carry argument because the order of the letters is the\nessential issue. Let $F(n)$ count nonzero length-$k$ windows of\nthe digits padded by zeros on both sides, least significant digit\nfirst. A nonzero window has at least one nonzero digit. Then\n$F(bn)=F(n)$ and separated blocks add. For coprime $A,B>1$\nwith $\\gcd(A-B,b-1)=1$ we claim that\n\\[\n \\{F(Ax)-F(Bx):x\\ge0\\}=\\langle F(n):n\\ge0\\rangle_{\\mathbb Z}.\n\\]\n\nPut $P=AB$. Read a digit $z$ from carry $c<P$ and move to\n$\\lfloor(c+Pz)/b\\rfloor$, emitting the two digits\n$\\lfloor c/B\\rfloor+Az$ and $\\lfloor c/A\\rfloor+Bz$ modulo $b$.\nThis computes both products. Zero inputs drain every carry and\nall carries are reachable from zero. Every vertex has $b$ edges\nin and out. Take length-$(k-1)$ walks as vertices and length-$k$\nwalks as edges, with weight the difference of output window vectors.\nThe sum of all weights is zero. Indeed each output block occurs\n$AB$ times, by counting $\\lfloor c/B\\rfloor+Ax\\bmod b^k$ for\n$0\\le x<b^k$ and all carries, and likewise for the other product.\nClosed walks at the zero history give exactly the differences.\nThey add by concatenation. To negate a walk delete its traversals\nfrom sufficiently many copies of the entire graph, leaving every\nedge present. An Euler circuit in the balanced remainder realizes\nthe negative.\n\nWrite $g(n)$ for the class of $F(n)$ modulo this group. Then\n$g(ax)=g(dx)$ for $a=A^r,d=B^r$. Put $J=b^{k-1}$. At a digit cut,\n\\[\n g(b^L u+v)=g(u)+g(v)+Q(u\\bmod J,\\lfloor Jv/b^L\\rfloor),\n \\qquad L\\ge k-1,\\quad 0\\le v<b^L.\n\\]\nOnly crossing windows change, and $Q$ vanishes if either argument\nis zero. Subtract the equality for $v$ from that for $b^L n+v$.\nWriting $\\theta=v/b^L$, $i=\\lfloor a\\theta\\rfloor$,\n$s=\\lfloor Ja\\theta\\rfloor-Ji$, we find that\n\\[\n g(an+i)-g(i)+Q(an+i,s)-Q(i,s)\n\\]\nis unchanged on replacing $a$ throughout by $d$. The first argument\nof $Q$ is taken modulo $J$. Density of the fractions $\\theta$\ngives equality on all open intervals between grid points.\n\nFor $1\\le s<J$ and each class of $i\\bmod J$ choose $0\\le i<a$\nwith $a\\nmid Ji+s$. This is possible for large $r$ because at most\n$J$ indices are excluded. At $(Ji+s)/(Ja)$ only the $a$ grid\ncan jump, by coprimality. Comparing the sides and inducting in\n$s$ gives $Q(an+i,s)=Q(i,s)$. Interchange $a,d$ to get both\nperiods in the first argument. Thus $Q=0$. The remaining grids\nof denominators $a,d$ have no common interior point, giving\n$g(an+i)=g(an)+g(i)$ for $0\\le i<a$, and likewise for $d$.\nCompare increments at an integer congruent to $i$ modulo $a$ and\nzero modulo $d$ for $i<a-1$. This gives $g(j)=jg(1)$ up to $j=b$.\nCutting off one digit at a time after padding by a shift extends\nit to every $j$, since $(b-1)g(1)=0$. Now $(A-B)g(1)=0$ as well,\nproving the claim.\n\nChoose $A=2^t,B=3^o$ with $B/A$ arbitrarily close to one from\nabove, $o\\equiv0,t\\equiv2\\bmod h$, where $h$ is a multiple of\n18 and of $p-1$ for all relevant primes above three, including\nthose dividing $b(b-1)$. Irrational rotation supplies such pairs.\nThen $A-B$ is a unit at every relevant prime. For the word\n$1^o0^{t-o}$ put $C=3^o-2^o$. Its fixed point $-C/(B-A)$\ntends to minus infinity, so avoid the finitely many roots.\nChoose $R$ divisible by $2b^k$, the modulus and sufficiently\nhigh powers of the test primes to fix all valuations by continuity.\nSolve $(A-B)n_0\\equiv C\\bmod AR$. Then $m_0=(Bn_0+C)/A$\nagrees with $n_0$ modulo $R$, and $n=n_0+Az,m=m_0+Bz$\nfollow the required word by integrality.\n\nTake a large multiple $U$ of $R$ with $AU,BU$ starting with one\nand $k$ zeros in the same position. Round $b^j/A$ upwards to a\nmultiple of $R$ for large $j$, taking $B/A<1+b^{-k}/4$.\nCorrect the middle digits with $w$ satisfying\n\\[\n F(Aw)-F(Bw)=F(m_0)-F(n_0)-F(AU)+F(BU).\n\\]\nFor the part $R_*$ of $R$ prime to $b$, the pairs of differences\nand $w\\bmod R_*$ form a group. Add by separated shifts congruent\nto one modulo $R_*$, and invert using the difference group and\nfiniteness of the second coordinate. Comparing $w$ and $bw$\nallows all zero differences of residue $(b-1)w$. Digit sums\nmodulo $b-1$ in the displayed equation give\n$(A-B)w\\equiv0\\bmod\\gcd(R_*,b-1)$. Thus one may arrange\n$R_*\\mid w$. Place $w,U$ in that order above the low digits,\nwith sufficiently many intervening zeros and shifts absorbing\nthe remaining factors of $R$. This gives $R\\mid z$ and $F(n)=F(m)$.\nThe matching boundary digits remove padding, equal lengths recover\nthe zero window count and shorter counts follow by extension.\n\nFor $j$ landings use\n$(1100)^{j-1}(100)^s1^{o-2(j-1)-s}00$ with $s=(t-o-2j)/2$.\nFrom residue 20 each 1100 visits $17,26,13,20$. The 100 blocks\npass through $17,22,11$, including from 11. The final odds reach\n17 then 26 and remain there until the last 00 goes via 13 to 20.\nIf $C_W$ is the offset, use it on section values with $27\\mid R$,\nor use $(20B+C_W-20A)/27$ on indices. Both offsets are odd and\nat least $B/81$, so the fixed-point and digit arguments persist.\nEvery intermediate value grows without bound with the source.\nEquality of endpoint profiles contradicts strict descent in any\nwell-founded order.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/record_sequences.tex#proof-19",
+      "labels": [],
+      "line": 19,
+      "source": "research_report/sections/record_sequences.tex",
+      "source_sha256": "793f98cc763139fcbaf5461ca80d5a212a99bbb7f95d591cd2b44027def32965",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nThe last canonical word of a successful record starts after a\nbalanced prefix. If this prefix is nonempty its last excursion\nstarts with 00. A lone 01 from the starting residue $2\\bmod3$\nwould end at $2\\bmod9$, outside the section. At the first\nsubsequent return to balance $-1$ the odd input is $2\\bmod3$,\neither immediately after 00 or because the preceding step was\nodd. The output is $8\\bmod9$. From there the next record is\nthe end of the excursion. Its canonical suffix therefore puts\nthe least predecessor of that endpoint on the path at balance\n$-1$. Applying this to the second record gives the claimed pair\nof canonical words. If its prefix was empty, use the first\nrecord's canonical suffix directly. The omitted balanced prefix\ncan only contract. Thus the recovered source is least.\n\nIn particular $P^2D=P^2$, $D^2=D$ and $V^i=DP^i$ for $i>0$.\nOn $K_2\\cup\\{0\\}$ the map $P^2$ conjugates $V$ to the restriction\nof $P$ to its two-step image. If $V(n)<P(n)$ on $K_2$, the\ndeficit-one segment gives $8V(n)\\le3P^2(n)+1$, hence\n$32V(n)\\le27n+4$. For $13V(n)\\ge11n$ both preceding records\nmust attain the maximum multiplier $3/2$. Writing $n=4t$ gives\n$27t<8V(n)\\le27t+1$, $t\\le13$, $t\\equiv5\\bmod8$. Checking\n$t=5,13$ gives $13V(n)\\le11n$, sharp at 52. Otherwise use the\ncanonical formula. A contracting word has $s\\ge2$. At $s=2$\nwe have $32P(n)=27n+7$ with $n\\equiv27\\bmod32$. For $s\\ge3$\nthe shifted multiplier is at most $(3/2)(9/11)^3<27/32$.\nThese give the claimed bound. Finally $P^3(59)=36$ but\n$I(36)=24$, $I^2(36)=16$, $I^3(36)=0$.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/record_sequences.tex#proof-76",
+      "labels": [],
+      "line": 76,
+      "source": "research_report/sections/record_sequences.tex",
+      "source_sha256": "793f98cc763139fcbaf5461ca80d5a212a99bbb7f95d591cd2b44027def32965",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nAt $b=L+16$ choose $0\\le w<18$ with\n$2^{L+w}\\equiv4Y+3\\cdot2^L\\bmod27$. The exponent $c=L+w$\nis legal and yields a finish after one block. Every boundary\nhas $x\\ge5$, initially because $z\\ge2$ and subsequently because\nthe value is odd, prime to three and cannot visit 1. Hence\n$6Y/5\\le V<4Y/3$. Two further blocks would give a larger\nsource than this exit. A least path thus has $b\\le L+17$,\nwhich proves the forward bound. The last two canonical words\nalso satisfy it. The same comparison shows that success within\n$h$ blocks determines the minimum by depth $2h$.\n\nFor the image calculation, depth $h$ uses $z\\bmod3^h$.\nAdding $3^h$ changes the boundary value $Y_h$ by $9\\cdot4^h$.\nEvery legal child thus ranges over three classes modulo 9 with\nits fixed residue modulo 3 as the next ternary digit varies.\nIn any undecided cylinder choose one live child. From its balance\n$b'$ choose $b'$ or $b'+1$ as next exponent by integrality.\nThe next digit lets us prescribe the second child's residue\nmodulo 3. Choose it to allow a further increase of balance by\none. Continue upwards for $L$ such increases, prescribing the\nlast residue $-2^L\\bmod3$ and using a final digit to match it\nmodulo 9. There is an accepted refinement within $J=L+2$ digits.\nThe undecided proportion is at most\n$(1-3^{-J})^{\\lfloor h/J\\rfloor}$. Each pair of canonical suffix\nparameters $s,t$ contributes a target progression of density\n$3^{-s-t-2}$ on which $z$ advances by a power of two. Thus this\nlimiting fraction is multiplied by $1/4$ for the outputs.\n\nFor the sources, truncate the forward path at $u$ steps. On each\nsuccessful binary class the two suffix words recover $z$ affinely.\nCompare inverse paths through depth $2u$ on each ternary refinement.\nAll competing values are affine, so each comparison eventually\nstabilizes. Longer least paths avoid constant blocks of $k+17$\nbits in the strip $[-17,k-1]$. Their upper density is at most\n$(1-2^{1-(k+17)})^{\\lfloor u/(k+17)\\rfloor}$. This proves\neffective approximation. A fair binary walk from zero hits $k$\nbefore $-18$ with probability $18/(k+18)$ by the two-boundary\nrecurrence, proving the first bound.\n\nIf the path has fewer than $3k$ odd steps it reaches $k$ by\ntime $5k$. The exponential moment of a fair walk bounds this\nprobability by $e^{-k/5}(\\cosh(1/5))^{5k}\\le e^{-k/10}$,\nby conditioning on the first hit. Otherwise with $h\\ge3k$ odd\ninputs its multiplier is $3^h/2^{2h-k}\\le(27/32)^k$.\nFor fixed $k$ use the affine formula up to a fixed large cutoff on\n$h$. Beyond it the shifted estimate $(3/2)^k(9/10)^{h-k}$ already\nsuffices. Thus long paths from $n\\le X$ have endpoints at most\n$(27/32)^k X+O_k(1)$. They are distinct for least sources.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/record_sequences.tex#proof-138",
+      "labels": [],
+      "line": 138,
+      "source": "research_report/sections/record_sequences.tex",
+      "source_sha256": "793f98cc763139fcbaf5461ca80d5a212a99bbb7f95d591cd2b44027def32965",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nHere $L=1$. Finish at the first opportunity. Until then $b\\le2$,\nand $b=2$ implies $Y\\equiv1\\bmod3$. Indeed entering 2 requires\na previous residue $4\\bmod9$, since 7 would finish and 1 would\ngive a multiple of three. This excludes a transition to 3.\nAt $b=1$ a longer prefix would strictly contract at balance zero.\nAt $b=2$ an alternative to the single halving has an extra even\nstep and at least one odd step, hence shifted multiplier at most\n$(6/11)(9/11)<1/2$. Here every even input is at least ten,\nsince 2, 4 and 8 cannot return and multiples of three are absent.\nSo the first finish on a branch is least on that branch.\nSince $Y_0\\ge17$, the depth-$h$ interval\n$[(4/3)^h(Y_0-4)+4,(4/3)^h(Y_0-1)+1]$ is strictly below the\nnext one.\n\nWrite $e=[b>0]$. The choices of $2^c$ are $1,2$ and additionally\n4 if $e=1$. Drop dead candidates and denote success by S and\nfailure by X. Substitution in the block formula gives these\nthree refinements per ternary digit.\n\\begin{center}\n\\begin{tabular}{cll}\n\\toprule\nState & $Y\\bmod9$ and flag & Children\\\\\n\\midrule\nA & 1 & A B X\\\\\nB & 2, or 4 with flag zero & B C X\\\\\nC & 8 & A D S\\\\\nD & 4 with flag one & D E S\\\\\nE & consecutive candidates with residues 1 and 2 & B C E\\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}\nThe two children of D differ by one. Their residues move together\nthrough $(1,2),(4,5),(7,8)$. State E keeps this dependence.\nAt least two of nine two-digit refinements decide from every\nstate. Weight each digit by $t$ and each first success by one.\nThe row equations give the initial series\n\\[\n G(t)=C(t)=\\frac{t(1-t)^2}{1-3t+3t^2-3t^3+t^4}.\n\\]\nEach successful cylinder of depth $h$ fixes one least prefix with\n$h$ odds and $h-1$ evens. It has ternary weight $3^{-h}$ and\nbinary weight $2^{1-2h}$. On this binary class $z$ advances by\n$3^h$, so the two canonical source conditions have relative\ndensity $(2/3)^2$. On the target side their weight is $1/4$.\nDistinct first successes are disjoint, and the strip gives\nvanishing source tails. The two densities are $G(1/3)/4$\nand $8G(1/4)/9$.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/record_sequences.tex#proof-205",
+      "labels": [],
+      "line": 205,
+      "source": "research_report/sections/record_sequences.tex",
+      "source_sha256": "793f98cc763139fcbaf5461ca80d5a212a99bbb7f95d591cd2b44027def32965",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nEqual factors force congruence of the two starts modulo $2^\\ell$.\nCount starts in $[m,m+2^\\ell)$ going both ways from the minimum.\nThe backward multiplier is at most two and the forward multiplier\nof the shifted value at most $3/2$. Take at most one period.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/record_sequences.tex#proof-226",
+      "labels": [],
+      "line": 226,
+      "source": "research_report/sections/record_sequences.tex",
+      "source_sha256": "793f98cc763139fcbaf5461ca80d5a212a99bbb7f95d591cd2b44027def32965",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nNormalize the cumulative actual minus mechanical odd counts to\nminimum zero, writing $q_i$ for the height before input $i$.\nIt is at most $H/2$. In the full-period affine equation ending\nat $i$, a suffix of length $u$ contains at most $\\rho u+1+q_i$\nones. With $\\Lambda=N\\ln2-O\\ln3$ this gives\n\\[\n x_i\\le\\frac{N3^{1+q_i}}{2(1-e^{-\\Lambda})},\\qquad\n N^{-13.3}\\le\\Lambda\\le (1+\\ln N)/3 .\n\\]\nThe upper bound sums the corrections $\\ln(1+1/(3x_i))$ over\ndistinct odd inputs.\n\nOn any arc of length $g\\to\\infty$ with at most $B$ mismatches\nfor fixed $B$, let $x$ be its first state. Logarithms vary by\n$O_B(1+\\log g)$ by mechanical discrepancy, the drift\n$g\\Lambda/N$ and the harmonic bound on the local corrections.\nAt scale $\\ell$ there are at most $(B+1)\\ell+1$ factors, counting\nthe $\\ell+1$ mechanical possibilities and all starts touching an\nedit. For $\\ell=\\lfloor\\varepsilon g\\rfloor$ with $\\varepsilon$\nsmall, a repeat forces $\\log_2 x\\gg_B g$ by binary divisibility.\nFor $\\log_2 x\\le g$ the finite window estimate applies with\nguard $x^{1/2}$ throughout, giving\n$g\\le\\log_2 x+\\kappa((B+1)\\ell+1)+o(g)$.\nLetting $\\varepsilon$ decrease gives $g\\le\\log_2 x+o(g)$.\n\nIf $H=O(\\sqrt N)$, then $\\log_2\\max x_i=O(\\sqrt N)$.\nAveraging yields an arc of length $\\lceil2\\log_2\\max x_i\\rceil$\nwith boundedly many mismatches, a contradiction. For the sum,\npartition one lap greedily into arcs of length\n$\\lceil2\\log_2 x\\rceil$, truncating only the last one. The\nminimum tends to infinity since a given integer has at most one\nleast period. On full arcs the mismatch counts tend uniformly\nto infinity. When all logarithms exceed half the initial one\nthe arc contributes $O(1)$. Otherwise the same drift bound\nforces $\\gg\\log x$ mismatches and its weight is\n$O(\\log x/\\log m)$. Summation gives the second claim.\n\nThe unchanged complement has constant height $q$. Splitting\nthe edited interval at a minimum gives $q\\le\\rho a+1$ and\n$q\\le(1-\\rho)(t-a)+1$, hence $q\\le1+\\rho(1-\\rho)t$.\nApply the arc estimate to the complement if its length is a\npositive fraction of $N$. Since $\\rho=1/\\kappa+O(\\log N/N)$\nthis yields $N-t\\le(1-1/\\kappa)t+o(N)$.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
       "id": "research_report/sections/families_parsers.tex#proof-63",
       "labels": [],
       "line": 63,
@@ -6384,8 +6493,8 @@
     }
   ],
   "scope": "Literal statement/proof environments in the current compiled report input graph. This is not a new proof audit.",
-  "snapshot": "b1259e77e5164b436bc9c23fdebc13180fd88f77",
-  "statement_count": 510,
+  "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
+  "statement_count": 519,
   "statements": [
     {
       "environment": "lemma",
@@ -12489,6 +12598,121 @@
       "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
       "tex": "\\begin{proposition}[Survivors of the specified tests]\nAmong the integers in $[2,2^{64}]$, at least\n$1\\,689\\,937\\,342\\,306\\,752$ remain after 64 steps.\n\\end{proposition}",
       "title_tex": "Survivors of the specified tests"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/sequence_patterns.tex#lemma-9",
+      "immediately_following_proof_id": "research_report/sections/sequence_patterns.tex#proof-16",
+      "labels": [
+        "seq:one"
+      ],
+      "line": 9,
+      "source": "research_report/sections/sequence_patterns.tex",
+      "source_sha256": "6489fe8a730d0cc87bb18f56f7bb5cf3f24b6584b6621602e04c0c817288920e",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Move one odd input]\\label{seq:one}\nFix $n,d,x\\ge0$. Let $o$ count the odd inputs among the\nfirst $n$ steps from $x$.\nFor every sufficiently large $t$ some $a=x+2^n3^d m$ arrives\nstrictly at $y$ at time $n+t$ with exactly $o+1$ odd inputs.\nOne may impose any fixed lower bound on $m$.\n\\end{lemma}",
+      "title_tex": "Move one odd input"
+    },
+    {
+      "environment": "corollary",
+      "id": "research_report/sections/sequence_patterns.tex#corollary-30",
+      "immediately_following_proof_id": "research_report/sections/sequence_patterns.tex#proof-37",
+      "labels": [],
+      "line": 30,
+      "source": "research_report/sections/sequence_patterns.tex",
+      "source_sha256": "6489fe8a730d0cc87bb18f56f7bb5cf3f24b6584b6621602e04c0c817288920e",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{corollary}[Terminating growth words]\nEvery finite choice of the expansion factors $(2,3)$ and $(7,8)$\nin the five index maps from \\S79 can occur on arbitrarily large\ncommon starts where all five terminate. One can fix a total odd\ncount and still prescribe every sufficiently late exact first\narrival at 1 on the physical shortcut clock.\n\\end{corollary}",
+      "title_tex": "Terminating growth words"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/sequence_patterns.tex#theorem-51",
+      "labels": [
+        "seq:counts"
+      ],
+      "line": 51,
+      "source": "research_report/sections/sequence_patterns.tex",
+      "source_sha256": "6489fe8a730d0cc87bb18f56f7bb5cf3f24b6584b6621602e04c0c817288920e",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Joint first passage]\\label{seq:counts}\nIn every progression $x+2^k3^d q\\N$ of positive integers with\n$\\gcd(q,6)=1$, for every sufficiently large fixed odd count, every\nsufficiently late shortcut time occurs as a strict arrival at $y$.\nFor each such odd count the number of starts is eventually a\nquasipolynomial of the time, with positive leading coefficient on\neach time class.\n\\end{theorem}",
+      "title_tex": "Joint first passage"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/sequence_patterns.tex#theorem-152",
+      "immediately_following_proof_id": "research_report/sections/sequence_patterns.tex#proof-165",
+      "labels": [
+        "seq:norank"
+      ],
+      "line": 152,
+      "source": "research_report/sections/sequence_patterns.tex",
+      "source_sha256": "6489fe8a730d0cc87bb18f56f7bb5cf3f24b6584b6621602e04c0c817288920e",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[No fixed window suffices]\\label{seq:norank}\nFix $b,k$, a modulus and finitely many nonzero polynomials over\npossibly different $\\mathbb Q_p$. There are arbitrarily large\nodd $n$ and a fixed nonempty shortcut word sending $n$ to an odd\n$m>n$, with all intermediate states at least $n$. The endpoints\nagree in length, first and last $k$ digits, $H_k$, residue and\nevery tested polynomial valuation. All tested values are nonzero.\nSeparate families give these endpoint equalities across any fixed\npositive number of genuine landings, on section values or on\nindices. Thus no function of these statistics into any well-founded\norder can decrease at every such step above a fixed cutoff.\n\\end{theorem}",
+      "title_tex": "No fixed window suffices"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/record_sequences.tex#theorem-13",
+      "immediately_following_proof_id": "research_report/sections/record_sequences.tex#proof-19",
+      "labels": [],
+      "line": 13,
+      "source": "research_report/sections/record_sequences.tex",
+      "source_sha256": "793f98cc763139fcbaf5461ca80d5a212a99bbb7f95d591cd2b44027def32965",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Two successive records]\nFor $m>0$ the two-step predecessor exists exactly when $I^2(m)>0$,\nand then its minimum is $I^2(m)$. Set $D=I^2P^2$, $V=DP$.\nOn $K_2$ every nonincrease satisfies $27V(n)\\le23n$, sharp at\n$n=27$. The assertion about $I^k$ fails for three records.\n\\end{theorem}",
+      "title_tex": "Two successive records"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/record_sequences.tex#theorem-68",
+      "immediately_following_proof_id": "research_report/sections/record_sequences.tex#proof-76",
+      "labels": [
+        "seq:strip"
+      ],
+      "line": 68,
+      "source": "research_report/sections/record_sequences.tex",
+      "source_sha256": "793f98cc763139fcbaf5461ca80d5a212a99bbb7f95d591cd2b44027def32965",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Uniform deficit]\\label{seq:strip}\nFor every $n\\in K_k$ every prefix through its $k$-th record has\nat most 17 more even inputs than odd inputs. Both $K_k$ and\n$\\operatorname{im} P^k$ have computable natural densities, and\n\\[\n d(K_k)\\le\\min\\{18/(k+18),\\ \\exp(-k/10)+(27/32)^k\\}.\n\\]\n\\end{theorem}",
+      "title_tex": "Uniform deficit"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/record_sequences.tex#proposition-134",
+      "immediately_following_proof_id": "research_report/sections/record_sequences.tex#proof-138",
+      "labels": [],
+      "line": 134,
+      "source": "research_report/sections/record_sequences.tex",
+      "source_sha256": "793f98cc763139fcbaf5461ca80d5a212a99bbb7f95d591cd2b44027def32965",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}\nThe densities of $\\operatorname{im} P^3$ and $K_3$ are $3/19$\nand $32/101$, respectively.\n\\end{proposition}",
+      "title_tex": null
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/record_sequences.tex#lemma-198",
+      "immediately_following_proof_id": "research_report/sections/record_sequences.tex#proof-205",
+      "labels": [],
+      "line": 198,
+      "source": "research_report/sections/record_sequences.tex",
+      "source_sha256": "793f98cc763139fcbaf5461ca80d5a212a99bbb7f95d591cd2b44027def32965",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Two sides of a minimum]\nWith $\\lambda=\\kappa-1$ and $R(u)=\\log_2(1+2^\\ell/u)$, the number\nof distinct cyclic length-$\\ell$ factors is at least\n\\[\n \\min\\{N,\\lceil R(m)\\rceil+\\lceil R(m+1)/\\lambda\\rceil-1\\}.\n\\]\n\\end{lemma}",
+      "title_tex": "Two sides of a minimum"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/record_sequences.tex#theorem-212",
+      "immediately_following_proof_id": "research_report/sections/record_sequences.tex#proof-226",
+      "labels": [],
+      "line": 212,
+      "source": "research_report/sections/record_sequences.tex",
+      "source_sha256": "793f98cc763139fcbaf5461ca80d5a212a99bbb7f95d591cd2b44027def32965",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Separation from mechanical words]\nCompare with any rotation of the upper mechanical word of slope\n$\\rho=O/N$, whose letters are consecutive increments of\n$\\lceil i\\rho\\rceil$. Let $H$ count mismatches and let an interval\nof $t$ consecutive cyclic positions cover them. Along any family\nwith $N\\to\\infty$,\n\\[\n H/\\sqrt N\\to\\infty,\\qquad\n \\sum_i1/\\log_2 x_i=o(H),\\qquad\n t\\ge N/(2-1/\\kappa)-o(N).\n\\]\nThese asymptotic bounds use the earlier finite complexity estimate\nand the qualified logarithm bound of Rhin~\\citep{rhin1987}.\n\\end{theorem}",
+      "title_tex": "Separation from mechanical words"
     },
     {
       "environment": "theorem",

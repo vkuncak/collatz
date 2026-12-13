@@ -15,8 +15,8 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'guide'
-BASELINE = 'b1259e77e5164b436bc9c23fdebc13180fd88f77'
-STAMP = '2026-12-12'
+BASELINE = '3d35831e7ecfed6d7f828d70311c48fd6f0471f2'
+STAMP = '2026-12-13'
 BT = chr(96)
 
 
@@ -273,7 +273,7 @@ def build():
             compact.append(f"| [{label}](../{c['entrypoint']}) | {c['count']} | {c['guide_chapters']} |")
         compact.append('')
     index = ['# Report result register\n',
-             f'The input graph of the 12 December report contains **{len(results["input_order"])} TeX files**, **{results["statement_count"]} statement environments** and **{results["proof_count"]} proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.\n',
+             f'The input graph of the 13 December report contains **{len(results["input_order"])} TeX files**, **{results["statement_count"]} statement environments** and **{results["proof_count"]} proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.\n',
              'This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.\n']
     by_source=collections.defaultdict(list)
     for item in results['statements']:

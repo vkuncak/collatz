@@ -2,15 +2,15 @@
 title: "Collatz: A Research Guide and Continuation Handbook"
 subtitle: "Foundations, conditional theorems, literature, and the complete project record"
 author: "Collatz Research Project"
-date: "12 December 2026"
+date: "13 December 2026"
 lang: en
 ---
 
 **Collatz remains unproved.** This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**12 December edition.** Start with Chapters 3 and 4 for the landing map and its sparse first return. Chapter 6 explains the role of modified maps and the new counting argument. For the finite interval proof and the computational cost, see §§3.10 and 4.30. The companion report gives the detailed arguments in Parts VIII–X.[^guide-source-snapshot]
+**13 December edition.** Start with §§4.31–4.33 for terminating replays and least record sources, §§6.19–6.20 for exact counts and cycle words, and §7.10 for the limits of ordinal rankings. The companion report develops the proofs in Part XI. For the finite interval and its computational cost see §§3.10 and 4.30.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: The guide catalogues the report checkpoint at `b1259e77e5164b436bc9c23fdebc13180fd88f77`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `3d35831e7ecfed6d7f828d70311c48fd6f0471f2`.
 
 ## Reading map
 
@@ -97,7 +97,7 @@ then develops the current sufficient-set program and the older
 arithmetic program. It finishes with density and symbolic methods,
 a complete repository map, and a concrete resumption protocol.
 
-This edition follows the [586-page report](../research_report/collatz_ordinal_report.pdf). Read Chapters 4–6 here for the examples and choices of comparison. Parts VIII–X of the report give detailed arguments and finite certificates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
+This edition follows the [594-page report](../research_report/collatz_ordinal_report.pdf). Read Chapters 4–6 here for the examples and choices of comparison. Parts VIII–XI of the report give detailed arguments and finite certificates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
 
 | Question | Guide results | Report sections |
 |---|---|---|
@@ -842,6 +842,8 @@ Three sources give complementary tools.
 
 **Stérin, [Binary expression of ancestors in the Collatz graph](https://arxiv.org/pdf/1907.00775v4).** For a fixed integer descendant and exactly $k$ odd steps, with arbitrary even steps, the binary expansions of its ancestors have a finite regular representation. This suggests symbolic operations on inverse words instead of a fixed depth-first enumeration. The number of odd inversions remains a parameter; a regular representation at each fixed budget is not a uniform bound on the budget. The guide uses this as an implementation lead, not as an implemented or terminating global solver.
 
+**Exact counts and first passage.** [Monks et al., Theorem 4.1](https://arxiv.org/pdf/1204.3904v2#page=7) bound the odd inverse moves needed to reach a progression. Wirsching studies ancestor counts at fixed odd and even lengths ([Lagarias, entries 184 and 186](https://arxiv.org/pdf/math/0309224#page=69)). [Daudin and Pierre, Theorem 4](https://arxiv.org/pdf/1801.07678v3) use the discrete logarithm that determines the remaining exponent. [D20](../research_directions/shifted-runs-2026-12-12/COUNTS.md) combines a prescribed starting progression with an exact odd count and **every** sufficiently late first arrival time. The earlier progression theorem already suffices for existence once a whole progression is known. The new refinement controls both clocks. It does not give a lower bound competitive with inverse-tree counts as a function of the size cutoff.
+
 **Applegate and Lagarias, [Lower bounds for the total stopping time of $3x+1$ iterates](https://arxiv.org/pdf/math/0103054).** Complete prefix codes and tree certificates give a rigorous way to account for all branches of a combinatorial construction. Their application establishes infinitely many long stopping trajectories. The transferable design principle is to record a complete cover with checkable leaves. Their theorem does not itself provide smaller-$S$ mergers. A proposed implementation must prove its own leaf semantics and its own coverage.
 
 **Krasikov and Lagarias, [Bounds for the $3x+1$ problem using difference inequalities](https://arxiv.org/pdf/math/0205002).** For a fixed positive target not divisible by three, inverse-tree counting yields at least $X^{0.84}$ ancestors up to $X$, once $X$ is sufficiently large for that target. This is a strong counting theorem. The sufficient-set project instead needs a prescribed moving target to possess an appropriate ancestor below the original source, or a two-arm merger. Uniformity in the target, congruence membership and strict size cannot be supplied by the fixed-target count alone.
@@ -866,7 +868,7 @@ Dubickas's [On integer sequences generated by linear maps](https://www.cambridge
 
 **The extremal parity word.** At fixed length and number of ones, assign to each circular word the least rational cycle value over its rotations, in the range $3^r<2^N$ for $r$ ones in $N$ steps. [Halbeisen and Hungerbühler (1997), Lemmas 4 and 5](https://doi.org/10.4064/aa-78-3-227-239), give the maximum and the evenly spaced word attaining it up to rotation. This covers [Fernández and Ibáñez, Theorem 7.3](https://arxiv.org/abs/2607.24844v1). The [comparison](../research_directions/related-work-notes-2026-12-12/02-christoffel.md) supplies the ordering step and explains why the exact bound keeps its floors.
 
-For an integer cycle, the gap to the [second maximum](../research_directions/related-work-notes-2026-12-12/02-second.md) alone tells little about the word. Using the logarithm estimate specified in the [separation proof](../research_directions/related-work-notes-2026-12-12/02-cycle-words.md), the Hamming distance $H$ from **every** rotation of the extremizer satisfies $\liminf H/\sqrt N\ge1/\sqrt{\log_2 3}$ along any sequence of positive integer cycles with least periods $N\to\infty$. Repeating one word would invalidate the least-period argument.
+For an integer cycle, the gap to the [second maximum](../research_directions/related-work-notes-2026-12-12/02-second.md) alone tells little about the word. Using the logarithm estimate specified in the [separation proof](../research_directions/related-work-notes-2026-12-12/02-cycle-words.md), the Hamming distance $H$ from **every** rotation of the extremizer satisfies $\liminf H/\sqrt N\ge1/\sqrt{\log_2 3}$ along any sequence of positive integer cycles with least periods $N\to\infty$. Repeating one word would invalidate the least-period argument. The [subsequent separation proof](../research_directions/shifted-runs-2026-12-12/MECHANICAL.md) combines this comparison with the finite complexity window to make the quotient $H/\sqrt N$ tend to infinity. D21 explains the additional hypotheses and the separate finite calculation.
 
 ## 3.6. Coefficient crossing and paradoxical segments
 
@@ -919,6 +921,8 @@ The project's Paper 173 material comes from an external research note whose deta
 ## 3.9. Automated termination and exact symbolic computation
 
 Yolcu, Aaronson and Heule's [An Automated Approach to the Collatz Conjecture](https://arxiv.org/pdf/2105.14697), published in 2023, gives a mixed-base rewriting system whose termination is equivalent to Collatz and investigates automated proofs for related systems. The equivalence is an exact translation of the difficulty, not a proof that a generic termination prover will succeed. Their work also documents barriers for particular matrix-interpretation classes.
+
+The earlier rewrite analysis tested substring counts up to length five. [R10](../research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md) now excludes every fixed length, even with the valuation tests of R6. The relevant notion from combinatorics on words is $k$-abelian equivalence. Here the additional difficulty is to connect equal profiles by actual Collatz steps.
 
 Chapter 7 places the project's ordinal and rational-generator architecture next to this approach. It distinguishes a total certificate checker, a total approximating search, sound successful outputs, and universal successful coverage. These are separate assertions. The project's formal developments prove useful arithmetic and well-founded recursion facts, but the coverage premise is still open.
 
@@ -2349,7 +2353,59 @@ $$
 
 One entire progression is settled by the previous integer. The remaining tree tests whole classes for descent. At a singleton the checker uses a smaller preimage or continues until the first drop, rejecting the check if the budget runs out. [Report §80](../research_report/sections/prefix_verification.tex) gives the induction and a separate lower bound. Even with the stronger 24-bit mask, initial mod-9 exclusions and the specified later-stage mergers, at least $1{,}689{,}937{,}342{,}306{,}752$ starts remain after 64 steps through $2^{64}$. One shared computation can still handle many survivors.
 
-## 4.31. Reading and continuation map
+## 4.31. How much can a terminating path imitate?
+
+**Theorem S47 (terminating growth words, Lean).** Write down any finite string of zeros and ones. Interpret zero as a factor strictly between two and three and one as a factor strictly between seven and eight. There are arbitrarily large indices in $H$ realizing the string simultaneously under $F$, both compressions and both accelerations, from which all five maps reach zero. We can fix a total odd count and choose every sufficiently late exact first arrival time at 1 for the underlying shortcut trajectory.
+
+The older construction picked a start. The [strengthened proof](../lean/Collatz/Replay.lean) keeps a whole progression of them. For $\ell$ choices the physical stride is $2^{24(\ell+1)}3^5$. After the fixed binary prefix, the current state varies as $z+3^D m$. To finish at 1 in exactly $t$ more steps with one odd input, solve
+
+$$
+3(z+3^D m)+2^w=2^t .
+$$
+
+The odd input comes after $w$ halvings. Changing **where** that input occurs can fix all the missing ternary digits, since 2 generates the units modulo $3^{D+1}$. Choose $w<2\cdot3^D$. For large $t$ the path stays strictly above 1 until the end. See [`Ternary.prescribed`](../lean/Collatz/Ternary.lean) and [`Replay.terminating`](../lean/Collatz/Replay.lean). The start changes with $t$. For arbitrary progressions and odd counts see D20.
+
+## 4.32. When the least predecessor stops iterating
+
+Return to S44 and the **record** map $P$ at $9n-1$. Each odd input earns one unit of balance and each even input spends one. The $k$-th record is the first time the balance reaches $k$, unless the orbit first reaches 1. Write $I(m)$ for the least positive predecessor of a positive output, zero if absent, and $I(0)=0$.
+
+**Theorem S48 (two records, Lean).** A positive $m$ is in the image of $P^2$ exactly when $I^2(m)>0$. Then $I^2(m)$ is its least two-step predecessor. For $D=I^2P^2$ and $V=DP$, termination of $V$ on the fixed points of $D$ suffices for Collatz. On those points every nonincrease under $V$ satisfies $27V(n)\le23n$, sharp at $27\to23$.
+
+The reason is a visit to the section at balance $-1$ inside a nonempty balanced prefix. It supplies the preceding canonical word on the same path. See [the argument](../research_directions/shifted-runs-2026-12-12/DOUBLE.md) and [the Lean declarations](../lean/Collatz/Double.lean). Now try one more step. We have $P^3(59)=36$, yet
+
+$$
+ I(36)=24,\qquad I(24)=16,\qquad I(16)=0.
+$$
+
+**Proposition S49 (three records).** For $k=1,2,3$ the positive image and the set $K_k$ of its least $k$-step sources have the following natural densities.
+
+| $k$ | Outputs of $P^k$ | Least sources $K_k$ |
+|---:|---:|---:|
+| 1 | $1/2$ | $2/3$ |
+| 2 | $1/4$ | $4/9$ |
+| 3 | $3/19$ | $32/101$ |
+
+Why does the last row change? Two possible inverse paths can survive together. Their normalized values are consecutive integers. A single ternary digit moves both, so the [five-state count](../research_directions/shifted-runs-2026-12-12/TRIPLE.md) keeps them together. The row follows by solving five linear equations. Lean verifies the counterexample to the third canonical inverse. The count is a written proof.
+
+## 4.33. One bound for every record depth
+
+**Theorem S50 (bounded deficit).** If $n$ is the least source of a positive $k$-th record, no prefix through that record has more than **17 extra even inputs**. Both densities in the table are computable for every $k$, and
+
+$$
+ d(K_k)\le e^{-k/10}+(27/32)^k .
+$$
+
+The change of coordinates is useful here. Remove the last two canonical words and read backwards. If $b$ is the balance of the part read and $x$ is the current physical value, keep $Y=2^b x$. A whole block of inverse halvings followed by an inverse odd step has the simple form
+
+$$
+ Y\longmapsto(4Y-2^c)/3,\qquad 0\le c\le b+1 .
+$$
+
+When $b=k-2+16$, the available exponents cover a full period of 2 modulo 27. One more block suffices to return to a valid start. Two more blocks would cost more, because each multiplies $Y$ by at least $6/5$ and less than $4/3$. [Lean checks this arithmetic](../lean/Collatz/Strip.lean). [The written proof](../research_directions/shifted-runs-2026-12-12/STRIP.md) also explains the density bound. Fast records are rare among binary strings. Slow ones end low enough that distinct least sources run out of possible outputs.
+
+A least nonterminating source would belong to all $K_k$. The density estimate alone cannot eliminate that one source. A test for the absence of any predecessor at a given target may also run forever. The [formalization inventory](../lean/README.md#sequences-and-record-predecessors) lists what is checked.
+
+## 4.34. Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.
 
@@ -4264,6 +4320,39 @@ At a new low of $P_t$ every summand before the factor $1/2$ is at most one. The 
 
 The adaptive set has at most $O(M^{19/20})$ members in each interval of length $M$. Once the predicted size falls far enough that this count is small relative to the sample, a second counting argument rules out adaptive visits for a long interval on most trajectories. One strictly decreasing $G$ step then covers at least $351/665-o(1)$ of the predicted total number of ordinary landings, possibly after earlier adaptive steps. The fraction comes from $(351/700)/(19/20)$. The estimate permits exceptional inputs. Arbitrarily slowly growing targets on these thin samples remain open.
 
+## 6.19. Prescribing both clocks in an inverse tree
+
+**Theorem D20 (exact first arrivals).** Choose any positive arithmetic progression and any positive target $y$ prime to 3. For every sufficiently large fixed odd count, every sufficiently late shortcut time occurs as a first arrival at $y$ from the progression. All earlier states can exceed $y$. In particular take $y=1$. A compatible parity prefix can be included by first intersecting with its binary class.
+
+The order of the choices is important. Write the stride as $2^k3^d q$ with $q$ prime to 6. Let $o$ count the odd inputs forced by the initial $k$ bits, and put $s=1+v_3(\operatorname{ord}_q 2)$, using order one at $q=1$. An odd count of $o+r$ suffices for every $r\ge s+q-1$. For $q>1$ a second sufficient threshold on $r$ is $s+\lceil 4\lceil\log_2 q\rceil\ln q\rceil$.
+
+Think of the $r$ odd positions as movable letters. The final one fixes the ternary congruence. Only $s-1$ preceding positions can affect which exponents are compatible with that last position modulo the order of 2 at $q$. The remaining positions can move independently. Switching any one of them from residue 0 to 1 adds a unit modulo $q$. Each switch adds a translate of the reachable set by a generator, enlarging it until full. [Lean proves the sequence lemma](../lean/Collatz/Subset.lean). To turn residues into letters, give the positions increasing representatives. Extra whole periods fit once the time is large enough.
+
+The [counting proof](../research_directions/shifted-runs-2026-12-12/COUNTS.md) gives a polynomial on each time class for all sufficiently late times. The degree is $r$. For $q=1$ the leading term for $t$ additional steps is
+
+$$
+ \frac{t^r}{r!\,2\cdot3^{d+o+r-1}}.
+$$
+
+Other factors of the modulus can bias this coefficient. For example at exactly two odd inputs and time $3\bmod6$, the relative leading counts for starts modulo 7 reaching 5 are $1,0,1,1,2,0,1$ in residue order. The bias falls exponentially in $r$ for fixed $q$. [Report §82](../research_report/sections/sequence_patterns.tex) gives the Fourier estimate and strict first-passage check. These are written arguments. S47 is the Lean case with one additional odd step and $q=1$.
+
+One can also prescribe any finite list of compatible residue observations at successively lower selected states, ending at 1. Work backwards and require every intermediate class to admit a value prime to 3. Choose the two step counts on each leg in any prescribed congruence classes. The result says how much freedom one has in **choosing** a starting point. It gives no density-one statement for starts below a fixed size.
+
+## 6.20. Changes to the extremal cycle word
+
+**Theorem D21 (separation from the mechanical word).** Let a hypothetical positive cycle have least period $N$ and $O$ odd inputs. Compare its parity sequence with any rotation of the successive differences of $\lceil i O/N\rceil$. If $H$ letters differ and one cyclic interval of length $t$ covers the differences, then along any family with $N\to\infty$,
+
+$$
+ H/\sqrt N\longrightarrow\infty,\qquad
+ t\ge \frac{N}{2-1/\log_2 3}-o(N).
+$$
+
+This means the differing positions must span at least about 73 percent of a long period. It does **not** say that 73 percent of the letters differ.
+
+The basic sequence lemma is that distinct starting values in an interval of $2^\ell$ consecutive integers have different length-$\ell$ parity strings. [Lean proves it and the two-sided estimate](../lean/Collatz/TwoSided.lean). A mechanical sequence has at most $\ell+1$ such strings. Editing $B$ letters introduces at most $B\ell$ more. On long arcs with bounded $B$, this low complexity activates [the finite window](../research_directions/shifted-runs-2026-12-12/WINDOW.md). Such an arc from $x$ has length at most $\log_2 x$ up to a sublinear error. If $H=O(\sqrt N)$ then all bit lengths are $O(\sqrt N)$, and averaging produces a longer arc with bounded $B$.
+
+[The full proof](../research_directions/shifted-runs-2026-12-12/MECHANICAL.md) uses the external logarithm estimate specified there and the earlier Subspace Theorem argument. The threshold is ineffective. A separate elementary calculation for $N=217{,}976{,}794{,}617$ and $O=137{,}528{,}045{,}312$ forces at least 740,726 changes spanning at least 125,406,781,127 cyclic positions. [Report §85](../research_report/sections/record_sequences.tex) separates the finite and asymptotic claims.
+
 # 7. Symbolic trajectories, rational generators, and termination certificates
 
 The project's symbolic and ordinal work serves two purposes. It gives exact languages in which a finite trajectory or merger can be certified, and it identifies what a proposed global termination argument would have to prove. These are different achievements. A total constructor may return a coverage gap; a total rational generator may miss a requested integer; an exact ordinal rank may describe a deliberately enlarged call graph rather than a Collatz orbit.
@@ -4564,7 +4653,29 @@ The independent [Lean 4.37 project](../lean/README.md) uses natural numbers in t
 
 The next symbolic research milestone is consequently specific: exhibit a complete residual transition system and prove either its well-founded progress under R9, or that every unresolved infinite branch fails ordinary positive-integer realization under R1. Existing one-block countdowns, low-complexity exclusions and finite language decisions are useful components. A new argument must connect them to all actual surviving sources and account for changes of block, counter resets and target transport.
 
-## 7.10. What termination of a return search gives
+## 7.10. When a longer window cannot help
+
+A tempting Cantor normal form assigns powers of $\omega$ to digit patterns and uses their counts as coefficients. Longer windows retain more order. Could some fixed length suffice?
+
+**Theorem R10 (equal profiles across growth).** Fix a radix, a maximum window length $k$, a modulus and finitely many nonzero polynomial valuation tests over the relevant $\mathbb Q_p$. There are arbitrarily large pairs $n<m$ on one forward shortcut segment with identical counts of every digit substring of length at most $k$, identical first and last $k$ digits, length, residue and all the tested valuations. Separate pairs work across **a single genuine landing**, either in the section or directly on the index $F$. Any fixed number of landings works as well.
+
+For a small binary example, the 19 steps
+
+$$
+ 2^{21}+2^{12}+127\quad\longrightarrow\quad 2^{21}+2^{15}+127
+$$
+
+move an isolated one by three places. The short windows see a one and its surrounding zeros, but lose its position. [Lean checks](../lean/Collatz/WindowRank.lean) all counts through length seven in ordinary binary and six when the left marker replaces the leading one. The segment dips to 1,420,031, so this example on its own only excludes cutoffs up to that value.
+
+### The reusable argument
+
+Compare multiplication by $A=2^t$ and $B=3^o$. Track both carries as the input digits are read. Recording the last $k-1$ digits turns each edge into a difference of window counts. Summed over all edges the difference is zero. A closed walk of difference $v$ can be subtracted from sufficiently many copies of the whole graph. An Euler circuit of the remainder has difference $-v$. Thus digit blocks can **cancel** one another.
+
+The harder part is showing that the needed correction lies in this group. [Report §83](../research_report/sections/sequence_patterns.tex) uses coprime carry grids to show that every required difference is available. High digits set the common length and prefix, low digits enforce the trajectory, and a separated middle block cancels the count mismatch. The [full construction](../research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md) gives at least $b^N/N^C$ examples at each sufficiently large length $N$ in base $b$, for a constant $C$ depending on the tests. Grouping digits gives simultaneous examples for binary, octal and hexadecimal.
+
+No choice of ordinal codomain can distinguish identical profiles. [`WindowRank.obstruction`](../lean/Collatz/WindowRank.lean) proves this for any well-founded relation. The all-window construction is a written proof. It leaves open representations that retain the order of distant blocks, grow the window with the integer, or combine multiplicatively independent radices. It also leaves open a decrease at suitably chosen variable times.
+
+## 7.11. What termination of a return search gives
 
 The [general sparse theorem](../lean/Collatz/Sparse.lean) supplies an executable return for each index, including any index on a hypothetical nontrivial cycle. The rank or time bound used by one call can increase again on the following call. In particular S34 exhibits arbitrarily long increasing runs. The [modified map](../lean/Collatz/Modification.lean) has a different termination argument. From every start above 1 an actual value drops below the start within the allowed budget. Iterating this descent proves convergence for that modified map.
 
@@ -4574,11 +4685,13 @@ The [general sparse theorem](../lean/Collatz/Sparse.lean) supplies an executable
 
 This chapter connects the tutorial to the older research files. It explains what each program contributed, why later programs changed direction, and which qualifications must travel with a result when it is reused. The uniform historical statements below are **inherited theorems proved in their cited sources**. The experimental results are inherited recorded checks. Preparing this guide does not rerun those experiments or independently recheck every inherited proof.
 
-The [report](../research_report/collatz_ordinal_report.pdf) now has 586 pages. Its [manifest](../research_report/source_manifest.json) identifies 1,423 source files. [Report history](../research_report/history/) retains earlier validation records. The guide indexes that report at its own publication checkpoint in [PUBLICATION.md](PUBLICATION.md). Chapter 11 lists all statement environments in the compiled input graph.
+The [report](../research_report/collatz_ordinal_report.pdf) now has 594 pages. Its [manifest](../research_report/source_manifest.json) identifies 1,445 source files. [Report history](../research_report/history/) retains earlier validation records. The guide indexes that report at its own publication checkpoint in [PUBLICATION.md](PUBLICATION.md). Chapter 11 lists all statement environments in the compiled input graph.
 
 Part VIII incorporates the intervening recursive constructor, six annulus calibrations, fixed-word compiler and the later obstruction, coalescence, direct descent and individual-source results. The earlier parts retain the mathematical development that motivated those questions.
 
 Part IX begins with the [landing map](../research_directions/landing-dynamics-2026-12-12/README.md), then develops the [index restrictions](../research_directions/index-restrictions-2026-12-12/README.md) and [general sparse theorem](../research_directions/sparse-formalization-2026-12-12/README.md). The [new research](../research_directions/sparse-descent-2026-12-12/README.md) gives pointwise comparison families and a strict power saving for a recurrent subset. The [lecture comparison and first-passage theorem](../research_report/sections/landing_tao.tex) give a time estimate for reaching small indices. The full set of eligible sources has no known descent proof.
+
+Part XI uses four earlier results in new ways. The binary expansion words now have [terminating witnesses](../research_directions/shifted-runs-2026-12-12/PASSAGE.md). The block-swap technique controls [two exact step counts](../research_directions/shifted-runs-2026-12-12/COUNTS.md). The rewrite witnesses through length five become an [all-window obstruction](../research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md). The two canonical predecessors lead to a [uniform deficit bound](../research_directions/shifted-runs-2026-12-12/STRIP.md). See [the Lean inventory](../lean/README.md#sequences-and-record-predecessors) for the formal scope.
 
 Part X keeps the [landing and record clocks](../research_directions/shifted-runs-2026-12-12/CLOCKS.md) distinct and uses a separate induction for [all starts through $2^{22}$](../lean/Collatz/PrefixMerge.lean). The [matched timings](../research_directions/certified-prefix-2026-12-12/COST.md) explain the different roles of kernel reduction, compiled execution and parallel work.
 
@@ -4811,6 +4924,10 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 ## 9.2. The next pointwise problem
 
+Start with [the all-depth comparison](../research_directions/shifted-runs-2026-12-12/STRIP.md) and S48–S50. Follow one fixed source in the $9n-1$ record coordinate. To exclude a least failure it suffices to find one later record with a smaller competing start at the same depth. Keep the forward path and the reverse search tied to the same integer. The 17-step deficit bound and exponentially small population still permit an exceptional survivor.
+
+Three earlier directions now have sharper tests. S47 and D20 show how much a terminating start can imitate. R10 excludes ranks using fixed digit counts even with valuations. D21 rules out long cycle words close to the mechanical control. The [Lean inventory](../lean/README.md#sequences-and-record-predecessors) and [Part XI](../research_report/README.md) distinguish the formal and written portions. The next useful representation should keep the order of widely separated digits, for example by tracking the actual ternary carries of successive inverse comparisons.
+
 The [shifted runs](../research_directions/shifted-runs-2026-12-12/README.md) give a test for a proposed argument. Can it handle growth spread among short runs after the initial binary digits of a specified source are exhausted? The [finite stress family](../research_directions/shifted-runs-2026-12-12/SPREAD.md) shows why low complexity cannot simply be assumed. Preserve the source and its elapsed shortcut time when changing clocks.
 
 For finite verification, use the [short timing comparison](../research_directions/certified-prefix-2026-12-12/COST.md) and the existing interval receipt. The next change worth testing is a proof of the entry state for grouped lookahead. Count the extra classes settled and the cost of certifying one block before scaling the computation.
@@ -4934,7 +5051,7 @@ Record the branch, source snapshot, proofs, scope of experiments and open obliga
 
 # 10. Complete component register
 
-This register covers every one of the **2,333 tracked files outside the guide directory** at baseline `b1259e77e5164b436bc9c23fdebc13180fd88f77`, grouped into **137 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
+This register covers every one of the **2,357 tracked files outside the guide directory** at baseline `3d35831e7ecfed6d7f828d70311c48fd6f0471f2`, grouped into **137 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
 
 The companion [source_index.md](source_index.md) lists every file; [source_manifest.json](source_manifest.json) records its Git blob, byte count and SHA-256. Chapter references are navigation hints, not a claim that the guide reproduces every specialized proof.
 
@@ -4983,7 +5100,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | [separated-block-arithmetic](../research_directions/separated-block-arithmetic/README.md) | 11 | 5 |
 | [sequence-existence-literature-2026-12-08](../research_directions/sequence-existence-literature-2026-12-08/README.md) | 9 | 4; 7 |
 | [session-recovery-2026-12-08](../research_directions/session-recovery-2026-12-08/RECOVERY.md) | 3 | 8; 9 |
-| [shifted-runs-2026-12-12](../research_directions/shifted-runs-2026-12-12/README.md) | 29 | 4, 6, 9 |
+| [shifted-runs-2026-12-12](../research_directions/shifted-runs-2026-12-12/README.md) | 43 | 4, 6, 9 |
 | [source-bit-forcing-2026-12-08](../research_directions/source-bit-forcing-2026-12-08/README.md) | 26 | 5 |
 | [source-carry-upper-bound-2026-12-08](../research_directions/source-carry-upper-bound-2026-12-08/README.md) | 25 | 5 |
 | [source-cofactor-relations-2026-12-08](../research_directions/source-cofactor-relations-2026-12-08/README.md) | 32 | 5 |
@@ -5073,7 +5190,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 |---|---:|---|
 | [research_report](../research_report/README.md) | 13 | all |
 | [history](../research_report/history/README-2026-12-07.md) | 44 | 8; 9 |
-| [sections](../research_report/sections/actual_parity.tex) | 186 | all |
+| [sections](../research_report/sections/actual_parity.tex) | 188 | all |
 
 ## 10.5. Historical archive
 
@@ -5102,12 +5219,12 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | Component and entry point | Files | Guide |
 |---|---:|---|
 | [complex-explorer](../complex-explorer/README.md) | 3 | 8 |
-| [lean](../lean/README.md) | 101 | 2, 4, 6, 7, 9 |
+| [lean](../lean/README.md) | 109 | 2, 4, 6, 7, 9 |
 | [tools](../tools/check_consolidation.py) | 4 | 9 |
 
 # 11. Report result register
 
-The input graph of the 12 December report contains **187 TeX files**, **510 statement environments** and **486 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
+The input graph of the 13 December report contains **189 TeX files**, **519 statement environments** and **495 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
 
 This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.
 
@@ -6132,7 +6249,26 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: A kernel-checked interval.** unlabelled.
 - **Proposition: Survivors of the specified tests.** unlabelled.
 
-## 11.120. families parsers
+## 11.120. sequence patterns
+
+[Complete source](../research_report/sections/sequence_patterns.tex).
+
+- **Lemma: Move one odd input.** `seq:one`.
+- **Corollary: Terminating growth words.** unlabelled.
+- **Theorem: Joint first passage.** `seq:counts`.
+- **Theorem: No fixed window suffices.** `seq:norank`.
+
+## 11.121. record sequences
+
+[Complete source](../research_report/sections/record_sequences.tex).
+
+- **Theorem: Two successive records.** unlabelled.
+- **Theorem: Uniform deficit.** `seq:strip`.
+- **Proposition: (no optional title).** unlabelled.
+- **Lemma: Two sides of a minimum.** unlabelled.
+- **Theorem: Separation from mechanical words.** unlabelled.
+
+## 11.122. families parsers
 
 [Complete source](../research_report/sections/families_parsers.tex).
 
@@ -6143,26 +6279,26 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Direct-tail classes.** `fam:direct-exact-tier`, `fam:direct-family`.
 - **Proposition: Paper-only weighted length lemma.** `residual:paper-multi-connector`, `residual:weighted-budget`.
 
-## 11.121. density
+## 11.123. density
 
 [Complete source](../research_report/sections/density.tex).
 
 - **Lemma: A uniform prefix cover.** `dens:prefix-cover`, `dens:canonical-sum`.
 
-## 11.122. inverse density
+## 11.124. inverse density
 
 [Complete source](../research_report/sections/inverse_density.tex).
 
 - **Theorem: Quantified limits of unbounded one-phase coverage.** `smaller:density-obstruction`, `smaller:target-density`, `smaller:exponent-density`.
 
-## 11.123. call ranks
+## 11.125. call ranks
 
 [Complete source](../research_report/sections/call_ranks.tex).
 
 - **Theorem: Exact arbitrary-reset ranks.** `ord:unbounded`, `ord:unbounded-formula`.
 - **Theorem: Exact natural ranks for quadratic resets.** `ord:bounded`, `ord:rank-zero`, `ord:rank-resolver`, `ord:rank-drain`.
 
-## 11.124. ordinal calibration
+## 11.126. ordinal calibration
 
 [Complete source](../research_report/sections/ordinal_calibration.tex).
 
@@ -6170,7 +6306,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: Unbounded finite copying.** `cal:copying`.
 - **Proposition: Fixed copy cap.** `cal:copy-cap`.
 
-## 11.125. rewriting barriers
+## 11.127. rewriting barriers
 
 [Complete source](../research_report/sections/rewriting_barriers.tex).
 
@@ -6183,19 +6319,19 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Constructive finite-feature collision.** `bar:polynomial-collision`.
 - **Corollary: (no optional title).** `bar:no-fixed-valuation-rank`.
 
-## 11.126. rational rank obstruction
+## 11.128. rational rank obstruction
 
 [Complete source](../research_report/sections/rational_rank_obstruction.tex).
 
 - **Theorem: No fixed finite rational formula ranks every step.** `constraint:rational-rank`.
 
-## 11.127. arithmetic supplement
+## 11.129. arithmetic supplement
 
 [Complete source](../research_report/sections/arithmetic_supplement.tex).
 
 - **Theorem: A fixed two-phase template with one long run.** `arith:one-long`, `arith:resonant-depth`.
 
-## 11.128. paper173 sparse runs
+## 11.130. paper173 sparse runs
 
 [Complete source](../research_report/sections/paper173_sparse_runs.tex).
 
@@ -6204,7 +6340,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Unbounded odd-run count on every linear horizon.** `p173run:theorem`, `p173run:divergence`.
 - **Corollary: Sparse inverse-offset exclusion.** `p173run:sparse-offset`.
 
-## 11.129. paper173 geometry
+## 11.131. paper173 geometry
 
 [Complete source](../research_report/sections/paper173_geometry.tex).
 
@@ -6214,7 +6350,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Lemma: Finite duration bound and existence of every fixed group.** `p173geo:duration`, `p173geo:duration-bound`.
 - **Proposition: A common denominator, a strict real gap, and a telescope.** `p173geo:bridge`, `p173geo:leading-rate`, `p173geo:other-rates`, `p173geo:telescope`.
 
-## 11.130. paper173 algebra
+## 11.132. paper173 algebra
 
 [Complete source](../research_report/sections/paper173_algebra.tex).
 
@@ -6225,27 +6361,27 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Lemma: A basis adapted to real sizes.** `p173alg:weighted-basis`, `p173alg:coefficient-bound`, `p173alg:monomial-bound`.
 - **Lemma: One greatest monomial for every finite cutoff.** `p173alg:greatest-monomial`.
 
-## 11.131. paper173 subspace
+## 11.133. paper173 subspace
 
 [Complete source](../research_report/sections/paper173_subspace.tex).
 
 - **Lemma: Independent replacement rows.** `p173sub:rows`.
 
-## 11.132. tao uniform renewal
+## 11.134. tao uniform renewal
 
 [Complete source](../research_report/sections/tao_uniform_renewal.tex).
 
 - **Theorem: Uniform fixed-sum primitive Fourier decay.** `tiltrenewal:fixed-sum`, `tiltrenewal:eq-1`.
 - **Lemma: Uniform nonnegative damping.** `passage:damping`, `tiltrenewal:eq-6`.
 
-## 11.133. real offsets moments
+## 11.135. real offsets moments
 
 [Complete source](../research_report/sections/real_offsets_moments.tex).
 
 - **Lemma: Uniform real fractional moments.** `realoffset:moment`.
 - **Lemma: Uniform tails after truncation.** `realoffset:tail`.
 
-## 11.134. real offsets profile
+## 11.136. real offsets profile
 
 [Complete source](../research_report/sections/real_offsets_profile.tex).
 
@@ -6256,20 +6392,20 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: A structured resonance profile.** `realoffset:resonance`, `realoffset:character-identity`.
 - **Theorem: Residual-source resonance.** `realoffset:residual-resonance`, `realoffset:source-profile`.
 
-## 11.135. source equidistribution proof
+## 11.137. source equidistribution proof
 
 [Complete source](../research_report/sections/source_equidistribution_proof.tex).
 
 - **Lemma: Elementary Fej\'er bound.** `realsource:fejer`.
 
-## 11.136. source interval windows
+## 11.138. source interval windows
 
 [Complete source](../research_report/sections/source_interval_windows.tex).
 
 - **Proposition: Nonconcentration on short modular progressions.** `sourceinterval:progressions`, `sourceinterval:bound`.
 - **Corollary: Joint integrality and an endpoint window.** `sourceinterval:endpoints`.
 
-## 11.137. real exact mean
+## 11.139. real exact mean
 
 [Complete source](../research_report/sections/real_exact_mean.tex).
 
@@ -6278,7 +6414,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: Means away from two and the transition window.** `realmean:regimes`, `realmean:subcritical-first-moment`, `realmean:finite-mean`, `realmean:critical-window`.
 - **Corollary: A smaller explicit deep-conductor obstruction.** `realmean:finite-resonance`.
 
-## 11.138. real lower tails
+## 11.140. real lower tails
 
 [Complete source](../research_report/sections/real_lower_tails.tex).
 
@@ -6289,7 +6425,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: No Haar periodization.** `realtail:nonhaar`.
 - **Corollary: A finite harmonic detects every compact parameter pair.** `realtail:compact-harmonics`.
 
-## 11.139. real support carries
+## 11.141. real support carries
 
 [Complete source](../research_report/sections/real_support_carries.tex).
 
@@ -6298,7 +6434,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: The exact terminal carry lattice.** `sourcecarry:lattice`, `sourcecarry:exact`.
 - **Proposition: Carry window under the actual path guards.** `sourcecarry:guarded-window`.
 
-## 11.140. deep conductors
+## 11.142. deep conductors
 
 [Complete source](../research_report/sections/deep_conductors.tex).
 
@@ -6308,32 +6444,32 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Near-budget primitive resonances.** `depth:near-budget`, `depth:near-budget-bound`.
 - **Example: Word-length slack without a compact mean bound.** `depth:unbounded-mean`.
 
-## 11.141. carry lifting appendix
+## 11.143. carry lifting appendix
 
 [Complete source](../research_report/sections/carry_lifting_appendix.tex).
 
 - **Proposition: A composition attaining the nonzero spacing.** `carrylift:countermodel`, `carrylift:sharpformula`.
 
-## 11.142. pade specialization
+## 11.144. pade specialization
 
 [Complete source](../research_report/sections/pade_specialization.tex).
 
 - **Example: A Pad\'e replacement with worse dyadic precision.** `chrono:pade-counterexample`, `chrono:pade-errors`.
 
-## 11.143. residual extrema appendix
+## 11.145. residual extrema appendix
 
 [Complete source](../research_report/sections/residual_extrema_appendix.tex).
 
 - **Lemma: Exact twelve-term infimum.** `residualexact:rotationlower`.
 
-## 11.144. residual parameter appendix
+## 11.146. residual parameter appendix
 
 [Complete source](../research_report/sections/residual_parameter_appendix.tex).
 
 - **Proposition: The first missing parameter bit.** `paramcarry:defect`, `paramcarry:defect-identity`.
 - **Proposition: Small-step formal completion.** `paramcarry:small-step`, `paramcarry:near-offset`.
 
-## 11.145. residual slack appendix
+## 11.147. residual slack appendix
 
 [Complete source](../research_report/sections/residual_slack_appendix.tex).
 
@@ -6344,7 +6480,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: A large low-offset formal family.** `slack:spike-family`, `slack:small-formal-offset`.
 - **Lemma: Fixed-modulus saturation in the formal family.** `slack:saturation`.
 
-## 11.146. separated block moduli
+## 11.148. separated block moduli
 
 [Complete source](../research_report/sections/separated_block_moduli.tex).
 

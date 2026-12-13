@@ -1,5 +1,53 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Sequences and least predecessors
+
+Continue on [draft PR #59](https://github.com/vkuncak/collatz/pull/59).
+The branch and merge base below are unchanged. [Report Part XI](research_report/README.md)
+at `3d35831` pins the research at `48e9ceb`. Start with guide S47–S50,
+D20–D21 and R10. These checkpoints follow the verification edition at
+`5fa789f`. The [short Lean checks](lean/transitions_verification.txt)
+and [scope table](lean/README.md#sequences-and-record-predecessors)
+cover only the named declarations.
+
+### What changed on revisiting earlier commits
+
+* `26a4fe8` kept one expanding lift. [The new proof](research_directions/shifted-runs-2026-12-12/PASSAGE.md)
+  keeps a progression and moves the final odd input to prescribe
+  every sufficiently late deadline on terminating starts.
+* The independent switches from `b90f53d` now give a
+  [count of exact first passages](research_directions/shifted-runs-2026-12-12/COUNTS.md)
+  on every progression. Expose the ternary constraint before
+  treating the remaining positions as independent.
+* The rewrite table through length five is superseded by
+  [arbitrary fixed digit windows](research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md).
+  The failure persists with valuation features from the shifted-run work.
+  Try order-sensitive data or genuinely independent bases.
+* Applying `3f52536` on short arcs with few mismatches yields
+  [super-square-root separation](research_directions/shifted-runs-2026-12-12/MECHANICAL.md)
+  from a mechanical control. The finite examples use elementary
+  estimates. The asymptotic claims retain the external hypotheses.
+* `2aef8b9` gave the least predecessor of a record. [It works twice](research_directions/shifted-runs-2026-12-12/DOUBLE.md).
+  At three the inverse paths become correlated, giving
+  [densities $3/19$ and $32/101$](research_directions/shifted-runs-2026-12-12/TRIPLE.md).
+  A [single inverse exit](research_directions/shifted-runs-2026-12-12/STRIP.md)
+  now controls the balance deficit for every depth.
+
+### Next test on a fixed source
+
+If $n$ is the least nonterminating index for the $9n-1$ record
+map $P$, then for every $k$ it must be the least source of the
+positive output $P^k(n)$. Track the *same* $n$ in the inverse
+search at successive depths. Compare the known word to shorter
+competitors at the same output and allow different odd counts.
+After stripping the last two canonical words the competing
+coordinates are $Y'= (4Y-2^c)/3$. A candidate that wins at one
+depth excludes this source permanently. Prove a forced win or
+a structural restriction on the whole surviving sequence of
+choices. The density estimate alone has no such implication.
+Keep these records separate from $F$ at $27k+20$. A universal
+argument is still missing.
+
 ## 12 December 2026 · Shifted runs and transitions
 
 [PR #58](https://github.com/vkuncak/collatz/pull/58) merged at

@@ -1649,6 +1649,136 @@ by the first row with $u=0$. Three tests suffice for existence.
 The finite proof uses [an exact checker](../research_directions/optimal-prefixes-2026-12-13/check_edit.py).
 The existence of a rival with any number of differences remains open.
 
+## Marking the steps that might need a tree rank
+
+Write $h_j$ for the number of odd inputs among the first $j$
+shortcut steps from $x$. Start at score zero and add two at an
+odd input, subtract three at an even one. Mark $x>32$ if the score
+stays strictly positive at every step through $\lfloor\log_2 x\rfloor$.
+The three-letter test accepts 110 and rejects 101, although they
+have the same counts.
+
+**Theorem S59 (time between marks).** Suppose the first $t$
+inputs from $x$ exceed 32. If $V$ of them are marked, then
+
+$$
+ t\le b(x)+33V,\qquad b(x)=\lfloor\log_2(x^{32})\rfloor .
+$$
+
+At an unmarked input above 32 there is a prefix of length
+$j\le\lfloor\log_2 x\rfloor$ with $5h_j\le3j$. As long as the
+inputs exceed 32, every odd multiplier is at most $97/64$.
+Together the steps give $2^j(T^jx)^{32}\le x^{32}$, so the budget
+$b$ pays for the whole prefix. If the clock ends earlier, its
+remaining length is already covered by $b(x)$. At a mark we spend
+one step and the budget can rise by at most 32. See the
+[proof in Lean](../lean/Collatz/Excursion.lean).
+
+Thus a positive input reaches a mark or the base $[1,32]$ within
+$b(x)$ steps. From a mark take one step, then perform the same
+bounded search. Call the result $J(x)$. For example,
+
+$$
+ 63\longrightarrow95\longrightarrow91\longrightarrow103 .
+$$
+
+This is a separate clock from the landing map and the record map.
+[Lean checks](../lean/Collatz/ExcursionReturn.lean) that a well-founded
+decrease on all mark-to-mark jumps suffices. Given positive ordinal
+labels on marks and zero on the base, let $z$ be the next mark
+or base point including the current input, and let $d$ be its
+distance. Then $\omega\cdot\alpha(z)+d$ decreases on every step
+before the base. A jump may reset the finite part.
+
+**A test for a tree encoding.** In binary the first jump inserts
+a zero, taking 111111 to 1011111. For every $m\ge6$ the same
+immediate jump takes $1^m$ to $10\,1^{m-1}$. Both points are
+marked. A rank that can only increase or stay equal on digit
+insertion fails this test. A useful tree construction would have
+to let arithmetic reorganize the tree. [The full note](../research_directions/optimal-prefixes-2026-12-13/HYDRA.md)
+explains why the order of siblings also matters.
+
+## What would force unbounded ordinal degree?
+
+A single terminating run has a finite countdown. If all runs
+terminate, one can compute a rank simply by running to 1.
+To ask a noncircular question we choose **primitive recursive**
+(PR) rank computations. These allow composition, iteration for
+a specified number of steps and bounded search. This is one
+precise choice of permitted computations.
+
+**Theorem S60 (fixed tuples and missed decreases).** A PR
+bound on all shortcut stopping times is equivalent to a PR rank
+below $\omega^k$ for some fixed $k$ on the marked returns. In
+that case a PR natural-valued rank already suffices. The time
+bound still follows if a PR $k$-tuple is allowed to fail to
+decrease on at most $r(y)$ mark-to-mark transitions from each
+initial mark $y$, with $r$ primitive recursive.
+
+A rank below $\omega^k$ has $k$ natural coefficients. Compare them
+from highest to lowest. For example, a pair $(a,b)$ represents
+$\omega a+b$. If it decreases at every jump, then within $b+1$
+jumps the first coordinate must drop or the run must end. Read
+the new second coordinate and repeat. At most $a+1$ such blocks
+are needed, even if the second coordinate can reset very high.
+The same argument works by induction on any **fixed** dimension.
+Iterate the resulting deadline $r(y)+1$ times. A path continuing
+through all those blocks would miss at least one decrease per
+block. Convert the deadline back to shortcut time by S59.
+Conversely bounded search gives the exact remaining time once
+a PR time bound is available.
+
+**Theorem S61 (widely separated states).** Fix any nondecreasing
+PR functions $G,L$. One can select a PR decidable set $S$ of marks
+such that
+
+$$
+ y<z\text{ in }S\implies z>G(y),\qquad
+ y\in S\implies T^j y>y\quad(1\le j\le y+L(y)).
+$$
+
+**Assuming no nontrivial cycles**, a PR bound on the missed
+decreases of one fixed PR tuple just on paths starting in $S$
+would give a global PR time bound. The comparisons include later
+marks outside $S$.
+
+For example set $G(y)=L(y)=2^y$. Assign to each input $x$ its
+own band $(B,2B]$ above $x$, with successive bands as far apart
+as required. If the trajectory reaches a sufficiently high value,
+take the minimum after the last visit at or below $B$ before that
+rise. It is at most $2B$ and has a long excursion ahead, since
+no step more than doubles. A bounded search selects one such
+witness per band. If it finds none, either the original path has
+finished within the bound or a state repeats. This is where the
+cycle hypothesis enters. The search is intentionally enormous.
+
+Suppose now that all starts terminate but no fixed PR tuple
+works. Write a proposed decreasing ordinal as $\omega^k Q+R$
+with $R<\omega^k$ and PR low coefficients. Whenever $R$ fails
+to decrease, $Q$ must strictly drop. For each fixed $k$ and
+every proposed PR budget $r$, infinitely many $y$ in the selected
+set would need **more than $r(y)$ changes in the high part**.
+Finitely many exceptions could be absorbed by a constant.
+This conditional conclusion does not establish that any such
+starts exist.
+
+**Theorem S62 (a test on original sources).** Choose a PR horizon
+$D(n)$. Retain $n$ if no smaller positive start reaches any of its
+states through time $D(n)$ within that same time allowance on the
+other path. A PR time bound on the retained starts implies a
+global PR time bound, with no cycle hypothesis.
+
+Indeed either a start is retained or it meets a smaller start
+within the budget. In the latter case add the budget to the time
+already sufficient for smaller starts, allowing one extra step
+if the meeting is on the cycle of 1. Sum the bounds by primitive
+recursion. The [first overrun proof](../lean/Collatz/FirstOverrun.lean)
+also excludes late visitors. This test concerns starting points.
+Each selected state in S61 already has a smaller visitor in its
+own history. The [extended argument](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md)
+and [Lean inventory](../lean/README.md#finite-tuples-and-sparse-tests)
+distinguish these reductions.
+
 ## Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.

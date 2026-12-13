@@ -864,3 +864,33 @@ trajectory is $O_d(x_0^{p^2}\log(2x_0))$. The constants are
 ineffective. See [the localization proof](../research_directions/optimal-prefixes-2026-12-13/ENTRIES.md)
 and [the dependence on orbit growth](../research_directions/optimal-prefixes-2026-12-13/DIMENSION.md).
 A small upper bound on possible dates does not produce a rival.
+
+## How long does a typical orbit avoid marks?
+
+**Proposition D26 (consequence of Inselmann).** For each fixed
+$0<\epsilon<1$, almost every $n$ in natural density reaches
+$[1,n^\epsilon]$ within $O(\log n)$ shortcut steps with no
+marked input before that visit. The marks are those of S59.
+
+Indeed fix the simultaneous approximation of §6.7 with tolerance
+$\delta=\epsilon/100$. At an input $x_i>n^\epsilon$ take a block
+of $r=\lfloor(\epsilon/2)\log_2 n\rfloor$ steps. This fits both
+the mark test and the remaining approximation window. A mark
+requires more than $3r/5$ odd inputs. Compared with the geometric
+factor $(\sqrt3/2)^r$, this gives an excess factor greater than
+$3^{r/10}$. The simultaneous approximation allows at most
+$n^{2\delta}$, a contradiction for large $n$.
+
+See [the details](../research_directions/optimal-prefixes-2026-12-13/HYDRA.md). The first small value is
+selected by the dynamics. Applying the almost-all theorem again
+at that value would need a new distribution argument. This leaves
+room for exceptional behavior later on the trajectory.
+
+A further limit on narrowing the search by congruences comes from
+[the simultaneous progression argument](../research_directions/optimal-prefixes-2026-12-13/PROGRESSIONS.md).
+For fixed $M$, if the time to 1 exceeds $v_2(n)$ plus a constant
+depending only on $M$, every residue class modulo $M$ contains
+a representative with that same stopping time and size at most
+$C(M)n$. Thus even a PR time bound on one entire progression
+would transfer to all inputs. The order of visits in S61 and
+S62 carries information that a fixed residue class misses.

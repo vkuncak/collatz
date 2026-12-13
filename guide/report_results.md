@@ -1,6 +1,6 @@
 # Report result register
 
-The input graph of the 13 December report contains **191 TeX files**, **537 statement environments** and **513 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
+The input graph of the 13 December report contains **192 TeX files**, **544 statement environments** and **520 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
 
 This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.
 
@@ -1071,6 +1071,18 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: Cost of a late merger.** unlabelled.
 - **Theorem: Two minima at every prefix.** unlabelled.
 - **Proposition: Localization at fixed charge.** unlabelled.
+
+## finite tuples
+
+[Complete source](../research_report/sections/finite_tuples.tex).
+
+- **Theorem: Time charged to visits.** unlabelled.
+- **Proposition: Typical trajectories before the first small value.** unlabelled.
+- **Lemma: Missed decreases.** unlabelled.
+- **Theorem: Fixed-degree equivalence.** unlabelled.
+- **Theorem: Arbitrary prescribed gaps and ascent lengths.** unlabelled.
+- **Proposition: A second test without a cycle hypothesis.** unlabelled.
+- **Proposition: The same stopping time in every residue class.** unlabelled.
 
 ## families parsers
 

@@ -21,6 +21,14 @@ raise a cutoff when the question concerns the method.
 
 ## Current research priority
 
+For ordinal questions read [the finite tuple test](research_directions/optimal-prefixes-2026-12-13/TUPLES.md)
+and guide S59–S62. State the computation allowed for the labels.
+Keep the cycle hypothesis in the separated family argument.
+[The Lean inventory](lean/README.md#finite-tuples-and-sparse-tests)
+distinguishes finite time bounds from recursion-theoretic consequences.
+
+## Inverse competition priority
+
 Read [the optimal prefix checkpoint](CONTINUATION.md) and guide
 S55–S58 and D24–D25. A shorter rival at the same balance may
 start higher. Keep prefix optimality distinct from minimizing

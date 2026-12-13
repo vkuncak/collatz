@@ -6,7 +6,9 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 ## The next pointwise problem
 
-Start with [the horizon proof](../research_directions/optimal-prefixes-2026-12-13/README.md) and S55. The comparison is at equal endpoint and balance. The winning time can come from a higher start. The same test covers a cycle traversed arbitrarily often.
+For the ordinal question in S59–S62, try bounding missed decreases of a concrete tuple along the marked returns. A bound by any primitive recursive function of the initial state would suffice if established on every marked start. Restricting to the separated set in S61 requires a separate no-cycle theorem. Do not impose freshness on that set. Each selected state was reached by a smaller source. See [the quantifiers and comparison](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md).
+
+For inverse competition start with [the horizon proof](../research_directions/optimal-prefixes-2026-12-13/README.md) and S55. The comparison is at equal endpoint and balance. The winning time can come from a higher start. The same test covers a cycle traversed arbitrarily often.
 
 The next question is how to certify a shorter rival when the two words differ in many places. Work backwards from one endpoint, keeping the exact ternary divisibility and the remaining balance. Try bounding the least possible odd count for **all** continuations of a partial reverse path together. Compare any proposed pruning rule against [the one-mismatch classification](../research_directions/optimal-prefixes-2026-12-13/EDIT.md) and the known positive mergers. A late merger on a nonrepeating trajectory may require arbitrarily many edits by S58. Raising a fixed edit cutoff will keep encountering a finite horizon.
 

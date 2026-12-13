@@ -50,9 +50,9 @@ lang: en
 
 **Collatz remains unproved.** This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**13 December edition.** Start at §§4.36–4.38 for a finite horizon checked in Lean, examples past the bit length and the signed orbit of a merger. Sections 3.15 and 6.23 compare prior work and the new counts. Part XIII of the report contains the proofs. See §§3.10 and 4.30 for interval verification.[^guide-source-snapshot]
+**13 December edition.** Start at §§4.39–4.40 for ordered marks and finite ordinal degree. See §§3.16 and 6.24 for related work and typical trajectories. Report Part XIV gives the proofs. The earlier finite horizon and mergers are in §§4.36–4.38.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: The guide catalogues the report checkpoint at `18707332f54206ef0605b0fbc4335155057c25e8`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `fd7a73bc099b11c8e57a134a18887daa99a6d1e4`.
 
 ## Reading map
 

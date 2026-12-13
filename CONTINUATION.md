@@ -2,6 +2,11 @@
 
 ## 13 December 2026 · Finite tuples and very sparse tests
 
+[PR #60](https://github.com/vkuncak/collatz/pull/60) now includes
+[Part XIV](research_report/sections/finite_tuples.tex) at `fd7a73b`
+and guide §§3.16, 4.39–4.40, 6.24 and 9.2. The marked map is
+at `372c1a1` and the finite tuple transfer at `b356cdf`.
+
 Read [the tuple and reset argument](research_directions/optimal-prefixes-2026-12-13/TUPLES.md),
 [the simultaneous progression transfer](research_directions/optimal-prefixes-2026-12-13/PROGRESSIONS.md)
 and [the formal inventory](lean/README.md#finite-tuples-and-sparse-tests).

@@ -1,5 +1,15 @@
 # Publication record
 
+## Sparse returns and ordinal degree · 13 December 2026
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues with
+[the marked return](https://github.com/vkuncak/collatz/tree/372c1a1d1cf79e75d4becaff473f29d245a0af62/lean)
+and [the tuple and sparsity proofs](https://github.com/vkuncak/collatz/tree/b356cdfdd4a8b8b57424101dc4e7f3b4148c1eeb/lean).
+[Report Part XIV](https://github.com/vkuncak/collatz/tree/fd7a73bc099b11c8e57a134a18887daa99a6d1e4/research_report)
+is the new catalogue baseline for S59–S62 and D26. See §§3.16,
+4.39–4.40, 6.24 and 9.2. [Verification](VERIFICATION.md)
+records the scope of the numerical and logical checks.
+
 ## Optimal prefixes and finite horizons · 13 December 2026
 
 [PR #60](https://github.com/vkuncak/collatz/pull/60) continues from

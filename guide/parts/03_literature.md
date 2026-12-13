@@ -281,3 +281,26 @@ See the [comparison with hypotheses](../research_directions/optimal-prefixes-202
 for the distinction between clock restrictions and source restrictions.
 The manuscript references here are version-specific. We make no
 claim of priority.
+
+## Ordinal size and running time
+
+[Kirby and Paris](https://doi.org/10.1112/blms/14.4.285)
+give the classical example of a hydra. Cutting off a head can
+cause a branch to regrow in several copies, yet the usual tree
+label decreases. A node with children of ranks $\alpha_i$ receives
+the sum of $\omega^{\alpha_i}$ in decreasing exponent order.
+This treats siblings as unordered. Any proposed encoding of the
+shortcut would need to explain the order of parity bits and prove
+a comparison on actual returns. The analogy supplies no lower
+bound on the logical strength of Collatz.
+
+For fixed-length tuples the basic deadline argument of S60 is
+[Berardi, Oliva and Steila, Lemma 3.3](https://arxiv.org/pdf/1407.4692#page=13).
+[Steila and Yokoyama, Corollary 6.6](https://arxiv.org/pdf/1512.08622#page=14)
+covers more general termination arguments. [Schmitz, Theorem 3.3](https://arxiv.org/abs/1407.5896)
+relates lengths of controlled descents to ordinal hierarchies.
+At unbounded finite degree, abstract examples can already take
+Ackermannian time. Our application asks how often a tuple must
+fail on the actual shortcut returns, and how sparse the test
+states can be while retaining a bound on total time. See
+[the formal scope and prior work](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md).

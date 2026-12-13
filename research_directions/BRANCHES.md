@@ -1,5 +1,13 @@
 # Consolidated branch map
 
+## 13 December 2026 · Sparse returns and ordinal degree
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues from
+`edcf37d` with [marked returns](optimal-prefixes-2026-12-13/HYDRA.md)
+at `372c1a1`, the [fixed tuple and sparsity results](optimal-prefixes-2026-12-13/TUPLES.md)
+at `b356cdf` and report Part XIV at `fd7a73b`. See guide §§3.16,
+4.39–4.40, 6.24 and 9.2.
+
 ## 13 December 2026 · Optimal prefixes
 
 [PR #60](https://github.com/vkuncak/collatz/pull/60) continues

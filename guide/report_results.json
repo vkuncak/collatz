@@ -4,9 +4,9 @@
     "corollary": 74,
     "definition": 13,
     "example": 7,
-    "lemma": 92,
-    "proposition": 139,
-    "theorem": 212
+    "lemma": 93,
+    "proposition": 142,
+    "theorem": 215
   },
   "input_edges": [
     {
@@ -622,6 +622,10 @@
       "parent": "research_report/main.tex"
     },
     {
+      "child": "research_report/sections/finite_tuples.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
       "child": "research_report/sections/families_parsers.tex",
       "parent": "research_report/main.tex"
     },
@@ -925,6 +929,7 @@
     "research_report/sections/record_sequences.tex",
     "research_report/sections/inverse_competition.tex",
     "research_report/sections/optimal_prefixes.tex",
+    "research_report/sections/finite_tuples.tex",
     "research_report/sections/families_parsers.tex",
     "research_report/sections/density.tex",
     "research_report/sections/inverse_density.tex",
@@ -963,7 +968,7 @@
     "research_report/sections/residual_slack_appendix.tex",
     "research_report/sections/separated_block_moduli.tex"
   ],
-  "proof_count": 513,
+  "proof_count": 520,
   "proofs": [
     {
       "environment": "proof",
@@ -5775,6 +5780,83 @@
     },
     {
       "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-26",
+      "labels": [],
+      "line": 26,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nAt an unmarked input above 32 choose a witness $j\\le k(x)$\nwith $5h_j\\le3j$, $j>0$. If the remaining time is shorter, $b(x)$\ncovers it. Otherwise, since $97^{96}\\le32^{96}2^{155}$,\n\\[\n (T^j x)^{96}\\le 2^{-96j}(97/32)^{96h_j}x^{96}\n \\le2^{-3j}x^{96}.\n\\]\nTaking cube roots gives $j+b(T^jx)\\le b(x)$. At a mark take one\nstep and use $b(Tx)\\le b(x)+32$. Induction on the remaining time\nproves the estimate, with any skipped visits increasing the allowance.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-66",
+      "labels": [],
+      "line": 66,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nUse \\href{https://arxiv.org/abs/2402.03276v3}{Inselmann's Theorem 1.1}\nwith $\\delta=\\epsilon/100$, $L=\\log_2 n$ and\n$\\gamma=1-\\log_2\\sqrt3$. The bounds\n$2^{-\\gamma i}n^{1-\\delta}\\le x_i=T^i n\\le\n2^{-\\gamma i}n^{1+\\delta}$ hold simultaneously through $L/\\gamma$.\nThe final integer time gives $x_i\\le 2^\\gamma n^\\delta<n^\\epsilon$\nfor large $n$. If $x_i>n^\\epsilon$, put $r=\\lfloor\\epsilon L/2\\rfloor$.\nThen $1\\le r\\le k(x_i)$ and $i+r\\le L/\\gamma$ since\n$\\gamma i<(1+\\delta-\\epsilon)L$. A mark would imply\n\\[\n 2^{-\\gamma r}3^{r/10}<3^{h_r(x_i)}2^{-r}\n \\le x_{i+r}/x_i\\le 2^{-\\gamma r}n^{2\\delta}.\n\\]\nThis contradicts $(\\epsilon/20)\\log_2 3>2\\delta$ for large $n$.\nNo density-one statement at the dynamically selected smaller\ninput is used.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-103",
+      "labels": [],
+      "line": 103,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nFor zero coordinates put $b_0(s)=s+1$. If the bound for the\nsequence of tails is $g(s)$, define the next bound at $s$ by\niterating $g$ from $s$ one more time than the first coordinate\nat $s$. If the whole sequence decreased strictly at every step\nin that interval, every block $[t,g(t))$ would force at least\none strict decrease of the first coordinate, since the tail\ncannot decrease throughout. The first coordinate would be\nexhausted. This constructs $b_k$ by primitive recursion at each\nfixed dimension. Iterating $b_k$ from zero $r$ times gives $r$\ndisjoint blocks with a missed decrease in each.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-134",
+      "labels": [],
+      "line": 134,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nA bound permits bounded search for the exact time, which works\non steps and jumps. Conversely reach the first mark or base by\nthe preceding deadline. On the sequence of successive jumps\napply the lemma with one more than the allowed misses. The base\nmust have been reached by then. For the calculation extend the\njump and tuple functions after exit by any PR rules. Each jump\nhas a PR time bound and a PR value by bounded iteration. Sum\nthe individual time allowances up to the computed deadline\nand add 100 for the verified base.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-160",
+      "labels": [],
+      "line": 160,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nPut $B_0=33$, $B_{x+1}=2B_x+1+G(2B_x)$. For $x>0$ use\n$B=B_x$, $l=2B+L(2B)$ and $H=2B\\,2^l+1$. Select the latest\nstate through time $H$ from $x$ lying in $(B,2B]$ and followed\nby $l$ strictly higher values. Return zero when absent. This\nbounded search gives at most one positive choice per band.\nFor membership of $y$ in the set of positive choices, test only\n$x<y$. The band spacing gives the gaps and the strict floor\nforces the mark by the contraction estimate of \\S94.\n\nIf $\\tau(x)>H$, the first $H+1$ states are distinct by the cycle\nhypothesis. Some $T^t x$ with $t\\le H$ is at least $H$. After the\nlast visit at or below $B$ before that time, take the rightmost\nminimum through time $t$. The first step across $B$ gives the\nupper bound $2B$ on this minimum. More than $l$ steps remain,\nsince no step more than doubles. Hence a choice exists. With\n$f$ bounding $\\tau$ on $S$, use $H+f(y)$ for the global budget,\nwhere $y$ is the returned value, possibly zero. The preceding\nlemma gives the variant for missed decreases.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-198",
+      "labels": [],
+      "line": 198,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nReplace the proposed bound by its running maximum $F$. Put $A(0)=0$\nand $A(n)=A(n-1)+F(n2^{2D(n)})+D(n)+2$. If there is a least\n$n$ missing $A(n)$, no smaller start can visit any of the indicated\nstates even at an unrestricted time. It finishes by $A(n-1)$,\nso at a meeting either that much time suffices from the meeting\nor the state is already 1 or 2. This contradicts the missed\ndeadline. Thus $n$ is retained and $\\tau(n)\\le F(n)\\le A(n)$,\nalso impossible.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/finite_tuples.tex#proof-233",
+      "labels": [],
+      "line": 233,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nFactor $M=2^k3^dq$, $\\gcd(q,6)=1$, let $f$ be the order of\n2 modulo $q$ (one for $q=1$), and set\n\\[\n s=1+v_3(f),\\quad H=k+s+q,\\quad\n R=\\operatorname{lcm}(2\\cdot3^{d+H-1},f).\n\\]\nTake $J$ least with $2^J>3^HM$, $A=k+HR+J$,\n$b=v_2(n)+1$ and $y=T^{b+A}n$. At least one odd step has\noccurred, so $3\\nmid y$. For each $1\\le a\\le M$ put\n$z=T^k a$, $o=h_k(a)$, $r=H-o$ and $t=b+A-k$.\nBy the two-count construction of \\S82, since $r\\ge s+q-1$,\nthere are positions modulo $R$ satisfying\n\\[\n \\sum_{i=1}^r3^{r-i}2^{p_i}\n \\equiv2^ty-3^rz\\pmod{q3^{d+H}} .\n\\]\nChoose the least nonnegative first position and then least\nstrictly increasing representatives. The last is below $rR$.\nThe affine equation then gives an integral start congruent to\n$a$ modulo $M$ with legal parity bits. There are at least $J$\nfinal even steps. Undoing them gives $2^Jy$. Each inverse odd\nstep retains at least a third of its input, so all values before\nthis run exceed $\\max(M,y)$. Arrival at $y>1$ is therefore first\nand there has been no earlier 1. Finally\n$2^bT^b n=3n+2^{v_2(n)}\\le4n$, so the starting value is at most\n$2^{b+A}y\\le4^{A+1}n$. The order and position searches are\nbounded, giving the claimed effectivity.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
       "id": "research_report/sections/families_parsers.tex#proof-63",
       "labels": [],
       "line": 63,
@@ -6701,8 +6783,8 @@
     }
   ],
   "scope": "Literal statement/proof environments in the current compiled report input graph. This is not a new proof audit.",
-  "snapshot": "18707332f54206ef0605b0fbc4335155057c25e8",
-  "statement_count": 537,
+  "snapshot": "fd7a73bc099b11c8e57a134a18887daa99a6d1e4",
+  "statement_count": 544,
   "statements": [
     {
       "environment": "lemma",
@@ -13137,6 +13219,90 @@
       "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
       "tex": "\\begin{proposition}[Localization at fixed charge]\nLet $x_j=T^j(x)$ be nonrepeating. Put $c(y)=\\log(1+1/(3y))$\nfor odd $y$ and zero otherwise. Set $\\Xi(z)=z\\exp\\sum_{i\\ge0}\nc(T^i z)$ for paths eventually meeting this ray.\nLet $\\Delta_I$ be the variation of the tail sums\n$\\sum_{j\\ge k}c(x_j)$ for $k$ in a date interval $I$.\nThe number of distinct first-entry dates in $I$ for starts\nof charge $Y$ is\n\\[\n O((\\sqrt Y+Y\\Delta_I)^p\\log(2Y)),\\qquad\n p=H_2(\\log_3 2)-10^{-10}.\n\\]\n\\end{proposition}",
       "title_tex": "Localization at fixed charge"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/finite_tuples.tex#theorem-19",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-26",
+      "labels": [],
+      "line": 19,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Time charged to visits]\nLet the first $t$ inputs from $x>0$ all exceed 32. With $V$ visits\nto $E$ among those inputs, counted with multiplicity,\n\\[\n t\\le b(x)+33V,\\qquad b(x)=\\lfloor\\log_2(x^{32})\\rfloor.\n\\]\n\\end{theorem}",
+      "title_tex": "Time charged to visits"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/finite_tuples.tex#proposition-61",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-66",
+      "labels": [],
+      "line": 61,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[Typical trajectories before the first small value]\nFor every fixed $0<\\epsilon<1$, on a natural-density-one set of\n$n$ the trajectory reaches $[1,n^\\epsilon]$ within $O(\\log n)$\nsteps without a marked input before that visit.\n\\end{proposition}",
+      "title_tex": "Typical trajectories before the first small value"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/finite_tuples.tex#lemma-97",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-103",
+      "labels": [],
+      "line": 97,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Missed decreases]\nFor a PR sequence of such tuples, including any PR dependence on\nan input parameter, one can compute a PR time by which at least\n$r$ transitions have failed to decrease lexicographically. Here\n$r$ can itself depend on the input by a PR rule.\n\\end{lemma}",
+      "title_tex": "Missed decreases"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/finite_tuples.tex#theorem-127",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-134",
+      "labels": [],
+      "line": 127,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Fixed-degree equivalence]\nA PR bound on $\\tau$ on the positive integers, a PR natural\ncountdown decreasing before 1, and a PR fixed-dimensional tuple\ndecreasing between successive marks are equivalent. In the third\ncondition one may even allow a PR bound in the initial mark on\nthe number of missed decreases before the base.\n\\end{theorem}",
+      "title_tex": "Fixed-degree equivalence"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/finite_tuples.tex#theorem-148",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-160",
+      "labels": [],
+      "line": 148,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Arbitrary prescribed gaps and ascent lengths]\nFor any nondecreasing PR functions $G,L$, there is a PR decidable\nset $S$ of marks such that\n\\[\n y,z\\in S,\\ y<z\\ \\Longrightarrow\\ G(y)<z,\\qquad\n y\\in S\\ \\Longrightarrow\\ T^j y>y\\quad(1\\le j\\le y+L(y)).\n\\]\nAssuming absence of nontrivial positive cycles, a PR bound on $\\tau$\nrestricted to $S$ gives a global PR bound. So does a PR bound on\nmissed decreases of one fixed PR tuple on the jump paths starting\nin $S$, including their subsequent marks outside $S$.\n\\end{theorem}",
+      "title_tex": "Arbitrary prescribed gaps and ascent lengths"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/finite_tuples.tex#proposition-193",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-198",
+      "labels": [],
+      "line": 193,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[A second test without a cycle hypothesis]\nFix a PR horizon $D(n)$. Retain $n$ if its first $D(n)+1$ states\navoid all states through time $D(n)$ from any smaller positive\nstart. A PR time bound on retained starts implies one on all starts.\n\\end{proposition}",
+      "title_tex": "A second test without a cycle hypothesis"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/finite_tuples.tex#proposition-226",
+      "immediately_following_proof_id": "research_report/sections/finite_tuples.tex#proof-233",
+      "labels": [],
+      "line": 226,
+      "source": "research_report/sections/finite_tuples.tex",
+      "source_sha256": "f1f3341027e3fa47e7329b66675b00fedf2d1ade45191ef5ab3a744855e9ad2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[The same stopping time in every residue class]\nFor each modulus $M\\ge1$ there are explicit PR constants $A,C$\ndepending on $M$ such that if $\\tau(n)>v_2(n)+A+1$, every\nclass modulo $M$ contains a positive $u\\le Cn$ with\n$\\tau(u)=\\tau(n)$. The representatives can all meet $n$ at\nthe same clock time with a common odd count among themselves.\n\\end{proposition}",
+      "title_tex": "The same stopping time in every residue class"
     },
     {
       "environment": "theorem",

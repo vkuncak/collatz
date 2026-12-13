@@ -1,4 +1,29 @@
-# Verification of optimal prefixes and finite horizons
+# Verification of sparse returns and ordinal degree
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) now has a
+[197-page guide](collatz_research_guide.pdf), 135 numbered statements
+and 113 references. The current additions are S59–S62 and D26.
+
+* The [validation record](guide_validation.json) checks 750 relative
+  links to 500 targets. Compared with the [Part XIV checkpoint](https://github.com/vkuncak/collatz/tree/fd7a73bc099b11c8e57a134a18887daa99a6d1e4)
+  four navigation files changed out of 2,424 files outside the guide.
+  All 544 statements and 520 proofs in 192 report inputs are indexed.
+* [Visual review](visual_review.json) covers the new guide sections.
+  Text bounds and repository paths were checked on all pages, including
+  820 guide and 972 report links. Both builds have zero overfull boxes,
+  unresolved references and missing characters. One underfull line
+  remains in the guide's chronological approximants entry.
+* [12 excursion checks](../lean/excursion_verification.txt) and
+  [28 checks on tuples and sparse selection](../lean/thin_verification.txt)
+  use at most the standard axioms in Lean 4.37.0-rc1. The finite
+  time estimates and transfers are formal. The interpretation in
+  terms of primitive recursion, the application of Inselmann's theorem
+  and the simultaneous progression transfer are written proofs.
+  No high-cutoff computation was rerun.
+
+## Optimal prefixes and finite horizons
+
+These figures refer to the [earlier edition](https://github.com/vkuncak/collatz/tree/edcf37d97a57742d87ff505f150f6fa300dbbf1c/guide).
 
 [PR #60](https://github.com/vkuncak/collatz/pull/60) continues
 with a [195-page guide](collatz_research_guide.pdf), 130 numbered

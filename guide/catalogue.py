@@ -15,7 +15,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'guide'
-BASELINE = '18707332f54206ef0605b0fbc4335155057c25e8'
+BASELINE = 'fd7a73bc099b11c8e57a134a18887daa99a6d1e4'
 STAMP = '2026-12-13'
 BT = chr(96)
 

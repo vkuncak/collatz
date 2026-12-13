@@ -3,15 +3,15 @@ import Std
 /-!
 # Counting marked indices by available slots
 
-Imagine assigning each marked input to a later date with limited
-capacity. A date with capacity $c$ has slots numbered $0$ through
-$c-1$. It suffices to give each mark some slot and prove two distinct
-marks cannot claim the same slot. The total number of marks is then
-at most the sum of the capacities. This elementary counting argument
-is independent of Collatz.
+Suppose each selected date $i<t$ can be assigned to some date $j<u$ and some
+slot $d$ with $0\le d<c_j$. More than one assignment for an input is fine.
+What matters is that **no two different inputs can use the same pair**
+$(j,d)$.
 
-Each date j has cap j slots. A marked index may have several possible
-slots. The bound only needs that one slot cannot serve distinct indices.
+The number selected (`SlotCount.count`) is then at most the sum of the
+capacities $c_j$ (`SlotCount.total`). This counting lemma
+(`SlotCount.count_le`) uses no Collatz arithmetic. The next two sections
+supply the capacities and the assignments.
 -/
 
 namespace Collatz.SlotCount

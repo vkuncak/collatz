@@ -3,17 +3,17 @@ import Collatz.SharedPrefix
 /-!
 # Local rules that guarantee records
 
-Here is a way of making a large family of words without losing
-control of the peaks. Allow the two blocks $1$ and $01^q$.
-Each fall is followed by at least $q$ rises, even the last fall.
-For $q=2$ we already have $3^2>2^3$. We shall prove that every
-peak and the endpoint beat **every earlier value**.
+How do we guarantee record heights without checking every intermediate value?
+Build the word from $1$ and $01^q$ (`Spacing.Blocks`). Each fall is followed
+by at least $q$ rises, even the last fall. For $q=2$ we already have
+$3^2>2^3$. We shall prove that every peak and the endpoint beat **every
+earlier value** (`Spacing.Records`).
 
-It helps to prove a little more. Count from any step $i$ up to
-an even input $j$ or the endpoint. Every fall in this interval
-brings its own $q$ rises with it. Thus the number of steps is at
-least $q+1$ times the number of falls, even when $i$ is in the
-middle of a block. This numerical condition composes at a cut.
+It helps to prove a little more. Count from any step $i$ up to an even input
+$j$ or the endpoint. Every fall in this interval brings its own $q$ rises with
+it. Thus the number of steps is at least $q+1$ times the number of falls, even
+when $i$ is in the middle of a block (`Spacing.Paid`). This numerical
+condition composes at a cut.
 -/
 
 namespace Collatz.Spacing

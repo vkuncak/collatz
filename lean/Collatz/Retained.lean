@@ -4,15 +4,16 @@ import Collatz.DeleteFour
 /-!
 # Executable compression of the landing map on indices
 
-A `Deletion` packages a test for omitted indices, a size bound and a
-replacement proof. Normalization either follows a decreasing arrow or
-finds a retained source with the same successor. This operation can move
-sideways to a different history, so its simulation proof depends on
-equality of successors. Applying normalization twice gives the same
-result as applying it once.
+Choose some indices to omit. A deletion rule (`Deletion`) supplies a test, a
+size bound and a replacement proof. At an omitted $k$ with $F(k)<k$, follow
+that decreasing step and try again. Otherwise find a retained $j$ with
+$F(j)=F(k)$. This process of choosing a retained representative
+(`Deletion.normalize`) terminates because each recursive call decreases the
+index.
 
-When an omitted input has a strictly smaller image, follow that step and
-normalize again. Otherwise find a retained input with the same successor.
+One compressed step (`Deletion.retainedStep`) applies $F$ and then normalizes.
+The proof must account for both ways of arriving at the representative. A
+replacement can reach the same next state from a different starting point.
 -/
 
 namespace Collatz

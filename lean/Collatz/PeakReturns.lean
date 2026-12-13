@@ -5,9 +5,12 @@ import Collatz.GreedyGap
 /-!
 # A long second climb with a prescribed landing
 
-The bound with a fixed number of visits leaves room for a factor
-that grows more slowly than every positive power of the start.
-Can the factor really tend to infinity if we stop at a landing?
+A fixed number of visits still allows a factor that tends to infinity more
+slowly than every positive power of the start. This can occur even if we stop
+at a landing (`PeakTail.fixed_gain`). In particular, for every $r\ge3$ there
+are arbitrarily large $n$ for which the second landing from the peak start
+$p_n$ satisfies $2^r L^2(p_n)\ge3^{6n+r}$. Increasing $r$ increases the factor
+relative to $3^{6n}$.
 
 Take the earlier family $x=48\cdot64^n-1$. Its first landing $y$
 satisfies $4y+1=729^{n+1}$. The next input is even. Write $u=y/2$.

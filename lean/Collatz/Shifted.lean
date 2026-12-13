@@ -3,16 +3,13 @@ import Collatz.SingleClass
 /-!
 # Strictly increasing runs of the two compressed maps
 
-Return now to the compressed versions of $F$. Put $B(q)=1536q-45$.
-For $q>0$, starting at $B(8^n q)$ and taking $n$ compressed steps
-gives $B(9^n q)$ in both variants. Adding 45 reveals the repeated
-factor $9/8$. Compression by itself can leave arbitrarily long
-strictly increasing stretches.
+Return to the two compressed maps on landing indices. With $B(q)=1536q-45$
+(`Shifted.B`), each sends $B(8q)$ to $B(9q)$ for $q>0$ (`Shifted.step` and
+`Shifted.stepH`). The shift by 45 reveals the familiar multiplier $9/8$.
 
-The original short branch A(q) and the retained index B(q) have exactly
-the same first landing. At a multiple of eight in the parameter, the
-image is the next short branch. Thus each compressed step multiplies
-the shifted index by 9/8 and consumes exactly three factors of two.
+Starting at $B(8^n q)$ gives $B(9^n q)$ after $n$ steps, with a strict
+increase each time (`Shifted.run` and `Shifted.runH`). There are arbitrarily
+long such runs. Their initial index depends on the requested length.
 -/
 
 namespace Collatz.Shifted

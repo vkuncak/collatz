@@ -3,15 +3,15 @@ import Collatz.Dominance
 /-!
 # Prescribing the number of rises instead of the time
 
-Fix the endpoint. Run the path backwards to the input of its
-last rise. Run further to the input of its second to last rise,
-and so on. Each stop gives the smallest source and the shortest
-time over **all** arrivals with that many rises. We allow any
-number of falls, even before the first rise.
+Fix the endpoint of a path from a positive start. Trace the path backwards to
+the input of its last rise, then to the input of its second to last rise, and
+so on. At each stop we have the smallest source and the shortest time over
+**all** paths to the endpoint with that many rises (`Spread.all_depths`). A
+rival may use any number of falls, even before the first rise.
 
-For this result, we need only the safety condition of the preceding
-section. The first rise of a suffix must be present if its odd
-depth is positive. At depth zero we simply stop at the endpoint.
+The only additional hypothesis is the rule on falls from the preceding section
+(`Spread.Safe`). For a positive number of rises we cut immediately before a
+rise. For zero rises we simply stop at the endpoint.
 -/
 
 namespace Collatz.Spread

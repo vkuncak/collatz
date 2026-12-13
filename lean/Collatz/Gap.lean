@@ -3,14 +3,16 @@ import Collatz.Basic
 /-!
 # Meetings across a gap in finite stopping times
 
-A deadline can be missed even by a convergent orbit. `Late` records
-only the failure to see 1 through a given time. Suppose two paths meet
-by time $d$ on both clocks. Since each step at most doubles and at
-least halves the input, a rival of a start $n$ is bounded by
-$n\,2^{2d}$. This turns a two-sided time bound into a finite search.
+Missing 1 through a specified time (`Gap.Late`) is a finite observation.
+Suppose the path from $n$ misses 1 through time $b+d+2$ and meets the path
+from $m$ by time $d$ on the first clock. Then $m$ misses 1 through time $b$
+(`Gap.inherited`), even if it took many more steps to meet. A visit to 1
+before the meeting would leave that path in the loop through 1 and 2.
 
-A visit to one before the meeting on the competing arm still suffices,
-because that arm then remains in the cycle of one and two.
+If both paths reach the meeting by time $d$, the rival satisfies
+$m\le n 2^{2d}$ (`Gap.competitor_size`). Each step at most doubles and at
+least halves the input. Bounding both clocks therefore turns the search for a
+rival into a finite one.
 -/
 
 namespace Collatz.Gap

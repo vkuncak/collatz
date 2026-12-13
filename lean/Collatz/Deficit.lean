@@ -4,16 +4,16 @@ import Collatz.Sparse.Small
 /-!
 # Prefix restrictions at a least positive counterexample
 
-Suppose $m$ is the least positive integer that never reaches 1.
-Every later value is at least $m$. An even $m$ falls immediately,
-and a start $4a+1>1$ falls after two steps. Thus $m=4n-1$ and its
-first two steps lead to $9n-1$. From that point the balance never
-falls below $-1$. The first record must be one of the two increasing
-branches in the previous chapter.
+Suppose $m$ is the least positive integer that never reaches 1. Every value on
+its path is at least $m$. Even inputs drop immediately and inputs above 1
+congruent to 1 modulo 4 drop within two steps. Thus $m=4n-1$ for some $n>0$.
+Two shortcut steps take it to $9n-1$.
 
-Every point on its orbit is at least the starting value. This supplies
-a uniform lower bound on each input to the multiplicative estimate.
-Removing the first two odd steps gives a point of the 8 mod 9 section.
+Count the balance from this section point. It stays at least $-1$, is
+nonnegative from time 2 and positive from time 5 (`Record.minimum_deficit`).
+The first record uses the word $1$ or $011$ (`Record.minimum_first_record`).
+Moreover $n$ is the least index failing to reach zero for the record map
+(`Record.minimum_projects`).
 -/
 
 namespace Collatz.Record

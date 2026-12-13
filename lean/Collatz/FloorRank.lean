@@ -4,18 +4,18 @@ import Collatz.TupleBound
 /-!
 # Ranking excursions between finite tests for a new low
 
-Pick a nondecreasing deadline $D$. Call $x>32$ hard if it fails to
-drop below itself by time $D(x)$. Find the first hard value or the
-verified base. Use the pair (value found, time to it) as a label.
-Before arriving, the first coordinate stays fixed and the second
-counts down. For sufficiently long deadlines `FloorRank.miss_iff` pinpoints
-the remaining obstruction on marked jumps, a hard start whose next
-such target is at least as high.
+Choose a nondecreasing deadline $D$. Call $x>32$ hard if it fails to drop
+below itself by time $D(x)$ (`FloorRank.Hard`). The first hard value or base
+value is found within $x D(x)$ steps (`FloorRank.deadline`). Use the pair
+consisting of that value and the time to reach it as a label
+(`FloorRank.rank`). Before arrival, the first coordinate stays fixed as the
+second counts down.
 
-A nondecreasing deadline D determines a set of inputs with no strict
-drop by their own deadline. The first visit to this set or to the
-base is computable with bounded search. Its value and distance rank
-all steps except departures from the set that preserve the floor.
+Suppose $D(x)\ge\lfloor\log_2 x\rfloor$ everywhere. At a marked $x$, the label
+fails to decrease on the next marked-or-base jump **exactly** when $x$ is hard
+and the next hard or base value (`FloorRank.next`) is at least $x$
+(`FloorRank.miss_iff`). This tells us which comparisons still require an
+argument.
 -/
 
 namespace Collatz.FloorRank

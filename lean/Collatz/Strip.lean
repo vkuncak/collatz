@@ -3,11 +3,10 @@ import Collatz.Ternary
 /-!
 # Arithmetic of backwards blocks in the record clock
 
-Inverting an actual record path introduces congruence and positivity
-requirements at each stage. For example, `strip_exit` solves
-$3V+2^{L+w}=4Y$ with $V+2^L$ divisible by 9, for large enough $Y$
-coprime to three. Varying $w$ below 18 adjusts the residue while the
-lower bound on $Y$ keeps the solution positive.
+A backwards step on the record clock must preserve integrality and positivity.
+If $3\nmid Y$ and $Y\ge5\cdot 2^{L+16}$, there are $0\le w<18$ and $V>0$
+satisfying $3V+2^{L+w}=4Y$ and $9\mid V+2^L$ (`Record.strip_exit`). Varying
+$w$ adjusts the residue. The lower bound on $Y$ keeps the solution positive.
 -/
 
 namespace Collatz.Record

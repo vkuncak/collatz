@@ -3,11 +3,15 @@ import Std
 /-!
 # Subset sums of units modulo q
 
-A unit modulo $q$ is a number coprime to $q$. Its repeated additions
-visit every residue. Therefore translating any proper nonempty set
-of residues by a unit must add at least one new element to the union.
-Starting with the empty sum 0, add the option of using each successive
-unit. After $q-1$ units the possible subset sums cover every residue.
+Here is another way to count choices in a word. A **unit** modulo $q$ is an
+integer coprime to $q$. Repeatedly adding it visits every residue. Translating
+a nonempty proper set by a unit therefore contributes at least one new residue
+to the union.
+
+Start with the empty sum, which gives 0. At each position include the term or
+skip it. With at least $q-1$ terms, all units, these subset sums attain every
+residue modulo $q>0$ (`subset_sum_mod`). Equal terms in distinct positions may
+be chosen independently.
 -/
 
 namespace Collatz

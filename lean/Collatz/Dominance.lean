@@ -4,22 +4,22 @@ import Collatz.ShiftBridge
 /-!
 # Comparing every inverse history
 
-Suppose a path starts with two rises and has at least two rises
-between consecutive falls. How small a start could get to the
-same endpoint in exactly the same number of steps?
+Require two rises before the first fall and at least two rises between
+consecutive falls (`Spread.Spaced`). How small a start could get to the same
+endpoint in exactly the same number of steps?
 
-The answer is the original start, uniquely. In fact if the two
-sources differ, the rival needs fewer rises and must start at
-least **three times** as high. No unusually long initial run is
-needed. This is a question of maximizing rises at a fixed time.
-Later we will vary the time as well.
+The original start wins, uniquely. In fact, a rival from a different start
+needs fewer rises. For every rise it gives up, it must multiply the starting
+value by at least **three** (`Spread.Dominates`, `Spread.Unique`). This frees
+us from the previous requirement of a long initial climb. Later we will vary
+the time as well.
 
-We also compare suffixes. A suffix may start on a fall. Each
-fall we allow must have an input different from 1 modulo 3.
-This is automatic after any rise. It means the output of that
-fall has no odd immediate predecessor. The permitted paths are
-therefore greedy in reverse, choosing an odd predecessor whenever
-possible.
+We also compare suffixes, which may start on a fall. Use the weaker rule that
+every fall is followed by two rises when there is room, and that its input
+differs from 1 modulo 3 (`Spread.Safe`). This residue condition holds
+automatically after a rise. It means the output of that fall has no odd
+immediate predecessor. Thus the reverse path chooses an odd predecessor
+whenever possible.
 
 Here and below, the two-rise condition is truncated at the end.
 For instance, if the word ends in a fall we make no demand on

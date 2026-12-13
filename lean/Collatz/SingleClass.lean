@@ -5,15 +5,16 @@ import Collatz.OddSection
 /-!
 # Executable landing maps on odd indices or on a single binary class
 
-We can keep just the odd indices together with zero, or choose a
-particular binary class for the representatives. The selected class
-can itself be numbered by natural numbers. The encoding and decoding
-identities translate whole orbits, including the distinguished target
-zero. This is a second use of the idea behind $x=27k+20$.
+We can retain zero and just the odd indices, or zero and the single class
+$83\bmod128$. For the single class, the map on retained indices
+(`SingleClass.R`) still uses the old coordinates. Number the positive
+representatives $83,211,339,\ldots$ consecutively from 1
+(`SingleClass.encode`). The map on those labels (`SingleClass.G`) decodes a
+label, takes one compressed step and encodes the answer.
 
-All three examples use the original first-return map indexStep. Normalization
-skips strictly decreasing omitted inputs and can change the source of the
-next image. The class 83 mod 128 is an index class, not a new stopping rule.
+The more selective test (`Selected.H`) keeps a representative only if its
+image $f$ has some source between 1 and $f$ (`Selected.Target`). That bounded
+condition recognizes targets of nondecreasing edges of the original map.
 -/
 
 namespace Collatz.ClassImage

@@ -3,15 +3,18 @@ import Collatz.Dynamics
 /-!
 # Repeating an affine branch
 
-Return briefly to $F$. For a branch $F(Am+a)=Bm+b$ with coprime
-$A,B$, subtract the affine fixed-point equation without dividing.
-The resulting integer defect changes by the factor $B/A$ on each
-use of the branch. Hence $h$ repeated uses are detected by divisibility
-by $A^h$. The earlier short branch with $A=8,B=9$ is one instance.
+Return briefly to $F$ of Chapter 2. Suppose $F(Am+a)=Bm+b$ for every $m\ge0$,
+with $a<A$ and $A,B$ coprime. The integer
 
-For F(A m + a) = B m + b, the quantity below is A times the absolute
-distance between k and its image under the affine extension of F.
-On this branch a step multiplies that quantity by B/A.
+$$
+D(k)=|B(k-a)-A(k-b)|
+$$
+
+measures the displacement of $k$ under the affine formula after clearing the
+denominator (`branchDefect`). On this branch one step multiplies $D$ by $B/A$.
+Consequently the first $h$ steps all use this branch exactly when
+$A^h\mid D(k)$ (`branch_run_iff`). The short branch $A=8,B=9,a=7,b=8$ gives
+$D(k)=k+1$.
 -/
 namespace Collatz
 

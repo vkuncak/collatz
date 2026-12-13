@@ -27,20 +27,31 @@ finite search (`Optimum.Pass`).
 /-!
 ## Two ways to compare histories
 
-Previously we fixed a number of records and minimized the starting
-index. Now take any shortcut path from $9n-1$ and prescribe both its
-endpoint and its final balance. Among all paths from a positive section
-index which match those data, minimize the **duration** first. Break
-ties by the smaller starting index. This is `Best`. A shorter path may
-start higher. It can still win.
+Here are two paths to the same endpoint.
 
-Every prefix of a best path is best. Otherwise append the unchanged
-suffix to a winning rival. The two suffixes start at the same value
-and the balances add, so the new path beats the original one.
+$$
+\begin{aligned}
+35&\to53\to80\to40\to20,\\
+26&\to13\to20.
+\end{aligned}
+$$
 
-Equal-balance paths, ordered by duration and then source.
-The contenders include paths that have passed higher balances.
-Neither positivity of a record nor a first-hit restriction is imposed.
+Both have balance zero. One uses two odd inputs and two even ones.
+The other uses one of each. Thus index 3 matches index 4 in two
+steps instead of four (`Optimum.Matches`). This rules out optimality
+of the longer path (`Optimum.Best`).
+
+The comparison allows a faster rival even from a larger index.
+For instance, continue from 8 for eleven steps and from 17 for nine.
+Both finish at 1 with balance $-3$ (`Optimum.comparison_examples`).
+The path from 8 first reached 1 after just three steps. The extra
+turns around $1\to2\to1$ leave balance unchanged. This example
+explains the definition and says nothing about such a rival on a
+path avoiding 1.
+
+Every prefix of an optimal path is optimal (`Optimum.Best.prefix`). Otherwise
+append the unchanged suffix to the better rival. The two suffixes start at the
+same value and the balances add, so the new path beats the original one.
 -/
 
 namespace Collatz.Optimum
@@ -60,6 +71,16 @@ instance (n t m u : Nat) : Decidable (Matches n t m u) := by
 def Best (n t : Nat) : Prop :=
   0 < n ∧ ∀ m u, 0 < m → Matches n t m u →
     t ≤ u ∧ (t = u → n ≤ m)
+
+/-- Two matches at unequal times. The larger rival in the second pair
+uses the fact that a path may continue after a visit to 1. -/
+theorem comparison_examples :
+    Matches 4 4 3 2 ∧ ¬ Best 4 4 ∧ Matches 1 11 2 9 ∧ ¬ Best 1 11 := by
+  have a : Matches 4 4 3 2 := by decide
+  have b : Matches 1 11 2 9 := by decide
+  refine ⟨a, fun h => ?_, b, fun h => ?_⟩
+  · exact (by decide : ¬ 4 ≤ 2) (h.2 3 2 (by decide) a).1
+  · exact (by decide : ¬ 11 ≤ 9) (h.2 2 9 (by decide) b).1
 
 theorem Matches.time_iff {n t m u : Nat} (p : Matches n t m u) :
     t ≤ u ↔ oddCount t (Nine.point n) ≤ oddCount u (Nine.point m) := by

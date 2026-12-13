@@ -3,15 +3,18 @@ import Collatz.Gain
 /-!
 # A contraction estimate on a finite shortcut segment
 
-For an unmarked start above 32 take a prefix witnessing failure of the
-test. If the walk stays above the cutoff, then $3x+1\le(97/32)x$
-at each odd input. At most three fifths of the inputs are odd.
-Even after allowing for the added ones, that fraction is small
-enough to give a contracting product.
+From an unmarked input $x>32$, take a nonempty prefix witnessing failure of
+the mark test. At most three fifths of its inputs are odd. If all $t$ inputs
+exceed 32, then at each odd input $v$ we have $3v+1\le(97/32)v$. Multiplying
+the step bounds gives
 
-Above 32, the odd numerator 3x+1 is at most (97/32)x.
-Using the 96th power allows the three-fifths odd budget to be
-absorbed without rounding at the end of the segment.
+$$
+2^t (T^t(x))^{32}\le x^{32}
+$$
+
+(`Excursion.contract`). In particular a stretch without marks or a visit to
+the base consumes the logarithmic budget (`Excursion.budget`). That is how the
+previous section bounds time away from the marks.
 -/
 
 namespace Collatz.Excursion

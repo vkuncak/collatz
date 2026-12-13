@@ -6,11 +6,11 @@ import Collatz.Record
 /-!
 # Why would two paths meet?
 
-We now fix the endpoint and the balance (number of rises minus
-number of falls). Equal balances allow different durations. Every
-extra fall in the rival costs it one more rise, hence two extra
-steps. No condition is imposed on where it started, how it got
-to this balance, or how many times it passed the endpoint.
+We now look for a second path to the same endpoint with the same **balance**,
+the number of rises minus the number of falls (`Padded.Meets`). Equal balances
+allow different durations. Every extra fall in the rival costs it one more
+rise, hence two extra steps. No condition is imposed on where it started, how
+it got to this balance, or how many times it passed the endpoint.
 
 A useful way of comparing the two paths is to run part of a
 rival backwards. Use the shifted coordinate $X=x+1$. Subtract

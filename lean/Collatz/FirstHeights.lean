@@ -4,9 +4,10 @@ import Collatz.PeakReturns
 /-!
 # How large can a single landing be?
 
-Write $\kappa=\log_2 3$. The earlier peak family
-$x=3\cdot2^{6n+4}-1$ has $4L(x)+1=3^{2-\kappa}(x+1)^\kappa$.
-After removing that family an especially simple bound remains.
+Let $x\in S$ and write $\kappa=\log_2 3$. For the family $x=3\cdot2^{6n+4}-1$
+(`peak`) we have $4L(x)+1=3^{2-\kappa}(x+1)^\kappa$. This gives the sharp
+upper bound with that normalization (`CollatzAnalysis.top_power`). Removing
+this family leaves a second bound (`CollatzAnalysis.next_power`).
 
 $$
   4L(x)+1\le(x+2)^\kappa.

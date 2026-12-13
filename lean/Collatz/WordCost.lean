@@ -4,21 +4,21 @@ import Collatz.Coordinated
 /-!
 # The cost of a parity word
 
-A parity word $w$ of length $t$ with $h$ rises has a correction $C(w)$.
-The shifted affine formula is
+A parity word $w$ of length $t$ with $h$ rises has an integer correction
+$C(w)$ (`Coordinated.correction`). The shifted affine formula is
 $$
- 2^t(T^t(x)+1)=3^h(x+1)+C(w).
+2^t(T^t(x)+1)=3^h(x+1)+C(w).
 $$
-The right side is divisible by $2^t$ exactly when the word is
-realized at $x$. This makes $C(w)$ an integer we can study without
-knowing $x$. Each fall contributes one term $2^a3^b$,
-where $a$ counts earlier steps and $b$ counts later rises.
+The right side is divisible by $2^t$ exactly when the word is realized at $x$.
+We can compute $C(w)$ before we know $x$. Each fall contributes one term
+$2^a3^b$, where $a$ counts earlier steps and $b$ counts later rises.
 
-If $x$ has few bits for the length of the word, there is a
-constraint. No positive representation of $C(w)$ using a fixed
-number of terms may be too cheap. This time there is **no bound
-on the number of visits**. We check the needed finite identities
-first and then use the positive sum theorem in the Mathlib project.
+Apply the previous search to $C(w)$ (`WordCost.price`). Suppose a $k$-bit
+start realizes a long word of length $k+3n$ with $k\le4500n$. For a fixed term
+allowance, the cost is then at least $(3-1/s)n$ for any fixed positive integer
+$s$, once the word is sufficiently long. This uses the same Subspace Theorem
+assumption (`CollatzAnalysis.linear_price`). There is **no bound on the number
+of visits** in this argument.
 -/
 
 namespace Collatz.WordCost

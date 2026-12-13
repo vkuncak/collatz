@@ -35,16 +35,18 @@ a competing path can start in $S$ too.
 
 ## What a failed rank decrease would mean on a cycle
 
-Assume a cycle above 32 and start at its minimum $x$. Let $p$ be a
-period and let $D$ be nondecreasing with $D(x)\ge p-1$. From every
-other value a smaller one is visible within that many steps. From
-$x$ it never is. Thus the hard **value** is unique even if the chosen
-period goes around more than once. This is a conditional argument
-about a hypothetical cycle.
+Assume a cycle above 32. Start at its smallest value $x$, and let $p>0$ be a
+period, possibly covering several laps (`FloorRank.MinCycle`). If the deadline
+$D$ is nondecreasing and $D(x)\ge p-1$, every value other than $x$ can see a
+smaller one by its deadline. Only $x$ is hard (`FloorRank.MinCycle.hard_iff`).
+If $D$ also dominates the binary logarithm, the rank misses a decrease on a
+marked jump exactly at a visit to $x$ (`FloorRank.MinCycle.miss_iff`).
 
-We start at a minimum above the base. The chosen period may cover
-several laps. Counts refer to visits, while uniqueness of a hard
-point refers to its value.
+Counts refer to visits, so the minimum may occur more than once. If $h$ is the
+number of odd inputs and $v$ the number of marks during the period, then
+$5p<8h$ and $5h\le3p+2v$. In particular $p+5\le16v$
+(`FloorRank.MinCycle.counts`). These are necessary conditions on a
+hypothetical cycle.
 -/
 
 namespace Collatz.FloorRank

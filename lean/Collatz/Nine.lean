@@ -30,18 +30,16 @@ equivalent to the Collatz conjecture (`Record.intersection_empty_iff`).
 /-!
 # First return to 8 modulo 9
 
-We now use a **different section and different indices**. A positive
-index $n$ represents $9n-1$, in the class 8 modulo 9. Zero stands for
-termination at 1. For example $n=2$ represents 17. Its next value 26
-is already in this section and has index 3.
+We change section and indices here. A positive $n$ now represents $9n-1$
+(`Nine.point`). Zero represents 1. For example $n=2$ stands for 17. Its
+shortcut successor 26 is already in the class $8\bmod9$ and has index 3.
 
-There are two useful times to sample such a walk. The first is the
-first positive return to this class or to 1. The second depends on
-the entire list of parities seen so far.
-
-The section is parameterized by `v + 1 = 9*n`. A first positive return
-can increase only along the parity words 1 and 011 (in chronological
-order). All other words contract, uniformly in their length.
+There are two ways to sample this walk. First take the next positive-time
+visit to 1 or to this class (`Nine.landing`). On indices the resulting map
+(`Nine.step`) grows exactly for positive even $n$ and for $n\equiv7\bmod8$
+(`Nine.step_growth_iff`). These cases give the words $1$ and $011$ in
+execution order. The second sampling rule, below, may pass over earlier
+visits.
 -/
 
 namespace Collatz.Nine

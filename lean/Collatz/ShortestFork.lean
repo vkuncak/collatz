@@ -3,10 +3,10 @@ import Collatz.PeakReturns
 /-!
 # Shortest returns can be costly in reverse
 
-The earlier example used two four-step jumps. Here **every** greedy
-jump has gap three, the shortest possible. A single 17-step return
-from $q$ can end at the same point $z$ as either two or three of
-these short jumps. The key identity is
+The earlier example used two four-step jumps. Here we require each greedy jump
+to take just three shortcut steps (`ShortestFork.Short`), the shortest
+possible delay. A single 17-step return from $q$ can end at the same point $z$
+as either two or three such jumps. The key identity (`ShortestFork.bridge`) is
 
 $$
   q+11968 = 2^{17}3^5 u,\qquad L(q)+7 = 3^9 u.

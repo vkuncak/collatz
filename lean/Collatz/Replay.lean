@@ -5,15 +5,18 @@ import Collatz.Dynamics
 /-!
 # Arbitrary finite choices of expansion outside the shifted guard
 
-Choose any finite string of two requests, growth by a factor between
-2 and 3, or between 7 and 8. The construction realizes these successive
-requests with arbitrarily large indices. `terminating` even supplies
-converging examples. The start may depend on the whole string, so this
-does not construct a single orbit growing forever.
+Request any finite string of expansion factors. Each letter asks that the next
+index be between twice and three times the current one, or between seven and
+eight times it (`Replay.Factor`). The path must also stay in certain residue
+classes (`Replay.Good`) that avoid the guard defined next. Meeting every
+request in order is the predicate `Replay.Plays`.
 
-A common path for the original index map, both compressed maps and
-both accelerations. The final vertex also belongs to the selected
-set and has the same two shifted valuations as every earlier one.
+Arbitrarily large common starts meet the requests under $F$, both compressed
+maps and both versions with the guard skipped. We can require them all to
+terminate (`Replay.terminating`). For each fixed request and lower bound on
+the start, the original shortcut from $27k+20$ can even have any sufficiently
+large first hitting time of 1 with the same fixed count of odd inputs. Such
+growth is compatible with eventual convergence.
 -/
 
 namespace Collatz.Replay

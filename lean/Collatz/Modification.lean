@@ -3,10 +3,15 @@ import Collatz.Basic
 /-!
 # A computable modification giving descent at every start above one
 
-At an exceptional input replace $T(x)$ by $\lfloor(x+1)/2\rfloor$.
-Every positive start reaches 1 under this modified rule. For the
-original rule any nonconvergent trajectory must hit the change set
-again and again, or its tail would agree with the convergent rule.
+Now actually change the rule. At an exceptional input (`Modification.Change`)
+replace $T(x)$ by $\lfloor(x+1)/2\rfloor$ and keep all other steps. This new
+function (`Modification.step`) reaches 1 from any positive $x$ in at most
+$(x-1)\lfloor\log_2 x\rfloor$ steps (`Modification.convergence_bound`).
+
+Until the first change, the two walks agree. The original walk therefore
+reaches 1 **or an exceptional input** within the same budget
+(`Modification.hit_bound`). To settle the original conjecture one must still
+prove convergence from every exceptional input under the original rule.
 
 ## Exercise 7.1
 

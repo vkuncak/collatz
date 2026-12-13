@@ -6,16 +6,16 @@ import Collatz.TwoRivals
 /-!
 # Bringing a competitor back to the section
 
-Return to the section $S$ of numbers congruent to $20$ modulo
-27. Start at $x\in S$ and take $t$ steps, with at least two
-rises before every fall. Consider *all* other starts $y$ from
-which we can reach the same endpoint with the same balance,
-the number of rises minus the number of falls.
+Return to the section $S$ of numbers congruent to $20$ modulo 27 (`InS`).
+Start at $x\in S$ with $x>26$ and take $t$ steps, with at least two rises
+before every fall (`Spread.Spaced`). Consider all other starts $y$ from which
+we can reach the same endpoint with the same balance, the number of rises
+minus the number of falls (`Padded.Meets`).
 
-How soon can such a rival itself belong to $S$? We will obtain
-a full list up through four extra steps. A growth bound on the
-part we cut off then proves that the list is also complete up
-to a given **size**, even with no time limit.
+How soon can such a rival itself belong to $S$? We first list all competitors,
+from any residue class, up through four extra steps (`Spread.Menu`). A growth
+bound on the part we cut off then shows that this list is also complete for
+$9y\le16x$, even with no time limit (`Spread.FirstFive`).
 -/
 
 namespace Collatz.Spread

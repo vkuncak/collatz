@@ -3,14 +3,15 @@ import Collatz.InducedBound
 /-!
 # Two successive canonical records
 
-A right inverse chosen greedily need not compose indefinitely. The
-path $59\to50\to75\to36$ exists in record time. Going backwards by
-least predecessors from 36 gives 24, then 16, then a failure. A choice
-that is optimal for the last edge can leave no extension at all.
+Can we minimize a source by going backwards greedily? For any positive output
+that actually occurs after two record steps, applying the inverse
+(`Record.first`) twice gives the least two-step source
+(`Record.double_least`).
 
-A nonempty balanced prefix between section points contains a section
-point at balance minus one from which its endpoint is the next record.
-Thus the least predecessor formula iterates twice on the whole image.
+The third step can fail. In record time $59\to50\to75\to36$ is a valid path.
+Going backwards by least predecessors from 36 gives 24, then 16, then no
+predecessor (`Record.triple_counterexample`). The last two edges chosen
+greedily admit no extension, although another three-edge path exists.
 -/
 
 namespace Collatz.Record

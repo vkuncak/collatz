@@ -3,20 +3,21 @@ import Collatz.LandingCost
 /-!
 # A family for every number of falls
 
-The cases of equality in the preceding bound have a very rigid
-description. Write $E=d+1$. The first $d$ falls belong to pairs
-`01`, followed by one long climb of length $a$ and the final pair
-`01`. The input and output satisfy
+When can one jump attain the preceding bound? Fix its number $E=d+1$ of falls.
+Equality forces the first $d$ falls into pairs `01`, followed by a long climb
+of length $a$ and a final pair `01`. The input and output satisfy
 $$
- x=2+9\cdot4^d w,\qquad 2^a=1+3^{d+1}w,\qquad
- 4L(x)+1=3^{a+2}.
+x=2+9\cdot4^d w,\qquad 2^a=1+3^{d+1}w,\qquad
+4L(x)+1=3^{a+2}.
 $$
-The condition $x\equiv20\bmod27$ means $w\equiv2\bmod3$.
-We first settle the arithmetic question of which lengths $a$
-are possible. For each $d$ they form one progression,
+The condition $x\equiv20\bmod27$ says $w\equiv2\bmod3$. For each $d$ the
+possible lengths $a$ form one progression (`Extremal.length`),
 $$
- a=2\cdot3^d(3n+2),\qquad n=0,1,2,\ldots .
+a=2\cdot3^d(3n+2),\qquad n=0,1,2,\ldots .
 $$
+These equations give a way to **generate** the starting points
+(`Extremal.Family`). The companion theorem (`CollatzAnalysis.equality_iff`)
+proves both directions, so the list is complete.
 
 ## Lifting one ternary digit
 

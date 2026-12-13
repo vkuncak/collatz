@@ -3,16 +3,16 @@ import Collatz.RivalStates
 /-!
 # Two missing rises
 
-Suppose the reference word has two rises before every fall.
-At the same time and endpoint, the rival with one fewer rise
-can start only at $3x+1$ or $3x+2$. With two fewer rises
-the complete set of possible formulas is
+Suppose the reference word has two rises before every fall (`Spread.Spaced`).
+Which rivals reach the same endpoint at the same time using $r$ fewer rises
+(`Spread.Missing`)? With one fewer rise the rival can start only at $3x+1$ or
+$3x+2$. With two fewer rises the complete set of possible formulas is
 $$
-             9x+5,\quad 9x+6,\quad 9x+7,\quad 9x+9,\quad 9x+10.
+9x+5,\quad 9x+6,\quad 9x+7,\quad 9x+9,\quad 9x+10.
 $$
-In particular $9x+8$ is missing. We will describe exactly
-when each of the others occurs. The calculation allows
-arbitrarily many changes to the rest of the path.
+In particular $9x+8$ is missing. We will describe exactly when each of the
+others occurs. The calculation allows arbitrarily many changes to the rest of
+the path.
 
 ## Fifty-seven impossible states
 

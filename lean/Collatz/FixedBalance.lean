@@ -3,19 +3,20 @@ import Collatz.Rewind
 /-!
 # What does an extra pair of steps buy a rival?
 
-Write the original path as $A$ initial rises followed by a
-tail of length $\ell$ with $d$ falls. Suppose the tail is minimal
-in the sense of the preceding section. Choose $b$ with
+Write the original path as $A>0$ initial rises followed by a tail of length
+$\ell$ with $d$ falls. Among tails of that length with the same correction,
+this one must minimize the number of falls (`Padded.Minimal`). Choose $b$ so
+that
 $$
- A\ge3d+b,\qquad 3^b\mid x+1.
+A\ge3d+b,\qquad 3^b\mid x+1.
 $$
-The only positive-time or zero-time path meeting this path at
-the same balance in at most its own time is the original path.
-Allow two extra steps. The smallest rival now has start
-$(4x-2)/3$ if $b\ge1$. More generally with **exactly** $2e$
-extra steps, $0\le e\le b$, the minimum is
+These are the hypotheses collected in `Padded.Setup`. Only the original path
+can reach its endpoint at the same balance in at most $A+\ell$ steps. Allow
+two extra steps. If $b\ge1$, the smallest rival now starts at $(4x-2)/3$. More
+generally, with **exactly** $2e$ extra steps and $0\le e\le b$, the minimum
+(`Padded.exact_minimum`) is
 $$
-              4^e(x+1)/3^e-2^e.
+4^e(x+1)/3^e-2^e.
 $$
 We do not require the rival to start in a section.
 

@@ -5,15 +5,17 @@ import Collatz.SlotCount
 /-!
 # Charging every mark to ternary digits of a landing
 
-A long odd run supplies powers of three to a later shifted value.
-Its length and final parity tell us which slot to claim there.
-On a loop based in $S$, `cycle_marks` bounds the number of marked
-visits by the sum of the landing weights. The loop assumption lets
-slots near the end wrap around to the beginning.
+A long initial odd run supplies powers of three to a later shifted value.
+Assign a mark at time $i$ a slot $d$ at an arrival at time $j+2$, with $d$
+smaller than the arrival weight. The slot relation (`LandingBalance.Slot`)
+uses the parity at time $j+1$. It requires $j=i+d+2$ for an odd input and
+$j=i+d+3$ for an even input.
 
-Assign each mark to the first visit to the section at least two
-steps later. At a fixed arrival date the last input parity determines
-which of two offsets recovers the date of the mark.
+Thus the date and slot determine $i$ uniquely (`LandingBalance.unique`). The
+coverage argument (`LandingBalance.cover`) shows how to find a slot. On a loop
+based in $S$ assignments may wrap around the end, so the number of marks,
+counting repeated visits, is at most the sum of all arrival weights
+(`LandingBalance.cycle_marks`).
 -/
 
 namespace Collatz.LandingBalance

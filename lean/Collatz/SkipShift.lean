@@ -4,13 +4,17 @@ import Collatz.Accelerate
 /-!
 # Skipping the whole expanding family
 
-A recognizable expanding run can also be skipped. Count how many blocks
-of three factors of two remain in the shifted input. This rank falls
-while the values rise. The acceleration theorem now applies, preserving
-the question of reaching zero and the existence of positive cycles.
+Recognize the expanding family by $12288\mid j+45$ (`Shifted.active`). For
+$j=B(8q)$ with $q>0$ this holds, and one compressed step replaces $8q$ by
+$9q$. Although the value increases, the number of factors of two in $j+45$
+drops by three.
 
-The guard is exactly j = B(8q) with q > 0. We use the binary
-valuation of j+45 as fuel. The exponent of 3 is not needed.
+Use this count as the rank in the two accelerations (`Shifted.compress` and
+`Shifted.compressH`). Starting from $B(8^r u)$ with $8\nmid u$, the skip
+operation goes straight to $B(9^r u)$ (`Shifted.skip`). It is enough for the
+original conjecture to prove termination from the selected representatives
+outside this guard under the second accelerated map
+(`Shifted.conjecture_iff`).
 -/
 
 namespace Collatz.Shifted

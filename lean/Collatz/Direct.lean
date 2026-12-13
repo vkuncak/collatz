@@ -3,16 +3,15 @@ import Collatz.Retained
 /-!
 # Direct replacements in the compressed index map
 
-Finding the first eligible replacement by enumeration can cost many
-tests. A formula for any eligible replacement suffices. At the next
-application of $F$, all representatives of this edge have the same
-image. The computational saving concerns finding a representative.
-It does not imply smaller values along the new orbit.
+Finding the first eligible replacement by enumeration can cost many tests. A
+direct rule (`Deletion.Direct`) provides a formula for a representative from
+the input and its image. It proves that this representative is retained and
+has the required successor whenever the input is omitted and the step is
+nondecreasing.
 
-A replacement can use the input and its already computed successor. The
-successor of the chosen representative is fixed, even when the representative
-is not the least one. In particular, direct and least-representative orbits
-reach zero at precisely the same iterations.
+We can even use a right inverse depending only on the target
+(`Deletion.ofSection`). Different choices can produce different walks. Their
+convergence proofs use the agreement at the next original edge.
 -/
 
 namespace Collatz.Deletion

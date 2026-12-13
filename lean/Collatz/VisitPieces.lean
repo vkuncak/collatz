@@ -5,17 +5,29 @@ import Collatz.WordGrowth
 /-!
 # How many returns are needed for a large excursion?
 
-Count visits to $S=27\mathbb N+20$ at times $1,\ldots,t$. The
-starting point is free. Stop the clock wherever you like. We will
-turn a bound on this count into a bound on the number of terms in
-one equation about the endpoint, regardless of the elapsed time.
+Count visits to $S$ at times $1,\ldots,t$ (`VisitPieces.arrivals`). The
+starting point is free, and we can stop between visits. At most $J$ visits let
+us split the path into at most $4J+4$ pieces (`VisitPieces.bounded`). The
+chain (`VisitPieces.Chain`) preserves the endpoint, duration and number of odd
+inputs.
 
-To see why this is useful, consider two climbs with a long, complicated
-walk in between. The second climb has to start at the right low
-binary digits. The intervening walk affects these digits, but it can
-be represented by **one integer** whose bit length we can bound.
-That bound is what lets the analysis in the separate Mathlib project
-charge both climbs to the same initial supply of bits.
+Consider two climbs with a complicated walk between them. The second climb
+requires the right low binary digits. The intervening walk affects those
+digits, but one integer of controlled bit length can represent its effect.
+This lets us account for both climbs using the same initial supply of bits.
+
+Here is the resulting implication in the Mathlib project
+(`CollatzAnalysis.many_visits`). Assume the stated form of the Subspace
+Theorem (`CollatzAnalysis.SubspaceAtTwo`). For fixed $J$ and $\epsilon>0$, all
+sufficiently large $x$ satisfy
+
+$$
+T^t(x)>x^{\log_2 3+\epsilon}\quad\Longrightarrow\quad
+\text{more than }J\text{ arrivals by time }t.
+$$
+
+The assumption concerns approximation by linear forms. The implication holds
+uniformly over $t$.
 -/
 
 namespace Collatz.VisitPieces

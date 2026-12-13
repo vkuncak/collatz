@@ -5,15 +5,15 @@ import Collatz.ExcursionReturn
 /-!
 # A fixed tuple on just the selected trajectories
 
-Evaluate the label only along the jump path from the selected input.
-The tuple bound limits the number of successful comparisons before
-exit. To convert that to shortcut time, sum the costs of the jumps.
-This conversion is needed even for a label with just one coordinate.
+Choose one starting mark and evaluate a fixed tuple of natural numbers at
+successive jumps. Require descent while the entire initial sequence of visits
+remains marked (`Thin.Along`). The tuple bound gives a deadline in jumps. To
+convert to shortcut steps, sum their actual costs (`Thin.cost`) and add 100
+steps to finish from the verified base.
 
-The label is queried along the jump orbit of a chosen state. No
-comparison is required after the first visit to the verified base,
-nor between unrelated trajectories. See the note for the separate
-closure argument about primitive recursive functions.
+This allowance (`Thin.allowance`) is a bound on time to 1 whenever the chosen
+path satisfies the descent condition (`Thin.rank_bound`). There is no
+requirement to prove it for unrelated starts.
 -/
 
 namespace Collatz.Thin

@@ -3,15 +3,15 @@ import Collatz.FiniteRank
 /-!
 # How often must a fixed tuple fail to decrease?
 
-A reset is a step at which the proposed label fails to decrease. Divide
-the path into successive blocks, each long enough to force a reset if
-the path continues. A finite allowance of resets gives a finite
-deadline by composing the block bounds. The allowance itself needs
-a separate proof.
+Count a **miss** whenever the next tuple does not strictly decrease, including
+equality (`TupleBound.misses`). Each finite block determined by the tuple
+bound forces at least one miss (`TupleBound.forced`). If at most $r$ misses
+can occur while the path stays marked (`Thin.Within`), then it must leave the
+marks by the end of $r+1$ such blocks.
 
-Each disjoint block up to the next lexicographic deadline must
-contain a nondecrease. A budget on the number of such steps buys
-a corresponding number of blocks.
+The converted deadline (`Thin.reset_bound`) uses the actual shortcut cost of
+the blocks and 100 further steps for the base. The bound $r$ is an assumption
+on the chosen label and start.
 -/
 
 namespace Collatz.TupleBound

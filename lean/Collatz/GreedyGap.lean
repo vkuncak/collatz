@@ -6,11 +6,11 @@ import Collatz.FallLengths
 /-!
 # Two optimal steps can lose to a different pair
 
-Consider two successive returns with parity word `1101` on each.
-Each starts with two rises, a fall and one rise. Each has just
-one fall, so each is the smallest possible source for its endpoint.
-For instance, the upper line below can be reconstructed by choosing
-the smallest predecessor twice, from right to left.
+It need not. Call a chain greedy (`CleanReturn.Greedy`) here when each return
+has just one fall and starts at the least source for its own endpoint.
+Consider two returns with word $1101$ on each, two rises followed by a fall
+and one rise. The upper line below can be reconstructed by choosing the
+smallest predecessor twice, from right to left.
 
 $$
 \begin{aligned}

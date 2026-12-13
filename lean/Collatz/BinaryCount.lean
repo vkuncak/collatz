@@ -14,10 +14,11 @@ $n$. A starting point can be exceptional and still converge. The
 following counting tools explain how a local parity condition gives
 a bound uniform in the location of the interval.
 
-An input changed at scale t survives every prefix of length at most t.
-Above a fixed small threshold, its complete length-t word must have
-many odd inputs. We project this necessary condition to residues
-modulo 2^t and sum the resulting estimates over dyadic scales.
+Why is the estimate uniform in the starting position
+(`Modification.change_interval`)? At a fixed binary scale $t$, exceptional
+inputs above the small cases must have many odd inputs in the first $t$ steps.
+This is a condition on remainders modulo $2^t$. Count the surviving
+remainders, then sum the estimates over the relevant binary scales.
 -/
 
 namespace Collatz.Modification

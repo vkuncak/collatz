@@ -3,15 +3,17 @@ import Collatz.LandingBalance
 /-!
 # Odd counts on suffixes of a first return
 
-Take any nonempty suffix of a first return from $S$ back to $S$.
-Only its last value contributes positive weight. If the suffix has
-length $j$ and $h$ odd inputs, the balance gives
-$2h\le j+w(y)+1$, where $y$ is the landing. The extra one accounts
-for the possible difference of reserves.
+Fix a first return from $x\in S$ to $y=L(x)\in S$. Every nonempty final
+segment of this return has just one positive arrival weight, at $y$. If it has
+$j$ steps with $h$ odd inputs, its outgoing reserve is 1 and both its incoming
+reserve and total loss are nonnegative. Hence
 
-Every nonempty suffix earns exactly the weight of the landing.
-The terminal reserve is one, and the incoming reserve and losses
-can only lower the allowed odd count.
+$$
+2h\le j+w(y)+1
+$$
+
+(`LandingBalance.suffix_bound`). The same endpoint controls the balance of
+**every** suffix, including ones that start outside the section.
 -/
 
 namespace Collatz.LandingBalance

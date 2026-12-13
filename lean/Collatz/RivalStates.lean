@@ -5,22 +5,22 @@ import Collatz.Lift
 /-!
 # Testing a candidate without knowing the start
 
-Suppose the reference word has two rises before every fall.
-The reference starts at $x$, the rival at $y$, and both end
-at the same point after $t$ steps. Let $r$ be the number of
-rises lost by the rival. Record the discrepancy $a$ by
+Suppose the reference path has two rises before every fall (`Spread.Spaced`).
+The reference starts at $x$, the rival at $y$, and both end at the same point
+after $t$ steps. Keep just two integers (`Spread.State`). The first, $r$,
+counts the rises lost by the rival. The second, $a$, measures the slack in the
+last inequality,
 $$
-                        y+2^r=3^r(x+1)+a .
+y+2^r=3^r(x+1)+a .
 $$
-The last section showed that $a$ is nonnegative. Also
-$a+1<4\cdot3^r+2^r$, by the correction bound. At $r=0$ the
-only possible value is zero.
+We know $a\ge0$. Also $a+1<4\cdot3^r+2^r$ by the correction bound. At $r=0$
+the only possible value is zero (`Spread.State.Valid`).
 
-After reading one block, either 1 or 110, we can update both
-numbers without knowing $x$. This makes it possible to exclude
-candidates for words of **all** lengths by a finite computation.
-The deficit $r$ can go up as well as down. We will need a proof
-that the particular set used in the exclusion is closed.
+After reading a block, either `1` or `110`, we can update both numbers without
+knowing $x$ (`Spread.State.take`). This lets us exclude candidates for words
+of **all** lengths by a finite computation. The deficit $r$ can go up as well
+as down. We will need a proof that the particular set used in the exclusion is
+closed (`Spread.State.closed`).
 -/
 
 namespace Collatz.Spread

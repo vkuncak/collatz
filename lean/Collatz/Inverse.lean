@@ -5,11 +5,11 @@ import Collatz.Record
 
 ## Solving backwards without enumerating every word
 
-For a positive output $m$, write $2m-1=3^s u$ with $3\nmid u$.
-If $u\equiv2\pmod3$ the least positive record source is
-$(4^s u+1)/3$. Otherwise the inverse function reports zero.
-The exchange of threes for fours comes from pairs of steps containing
-one odd and one even input.
+For a positive output $m$, write $2m-1=3^s u$ with $3\nmid u$. Replace each
+factor 3 by 4 (`Record.swap`). If $u\equiv2\bmod3$, the least positive source
+for $m$ is $(4^s u+1)/3$. Otherwise the inverse function (`Record.first`)
+reports zero. This last value means that no positive predecessor exists. The
+next sections prove minimality.
 
 ## Exercise 8.1
 
@@ -24,9 +24,6 @@ For 16 the input to the test is $31\equiv1\pmod3$ and no positive
 predecessor exists. This last fact will matter when composing inverses.
 
 </details>
-
-In 2m−1 replace each factor 3 by 4. A residue check on what
-remains decides the range. Zero denotes no positive predecessor.
 -/
 
 namespace Collatz.Record

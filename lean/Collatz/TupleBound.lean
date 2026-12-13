@@ -3,11 +3,16 @@ import Std
 /-!
 # A finite bound for lexicographic descent
 
-Lexicographic comparison checks the first different coordinate. Thus
-$(1,1000)<(2,0)$, regardless of the second coordinate. Tuples of
-length $k$ in this order represent ordinals below $\omega^k$. To
-obtain a finite bound on the length of a descent we need access to
-the labels along the sequence, including the values after resets.
+Lexicographic comparison (`TupleBound.Lex`) uses the first coordinate that
+differs. Thus $(1,1000)<(2,0)$. Tuples of length $k$ in this order represent
+ordinals below $\omega^k$.
+
+A finite bound on the number of decreases needs access to the label sequence.
+If the first coordinate begins at $c$, it can strictly decrease at most $c$
+times. In each intervening block the remaining coordinates must descend. Bound
+their duration recursively, allowing the later coordinates to start afresh
+each time (`TupleBound.stop`). This bounds any run of strict decreases
+(`TupleBound.length_bound`).
 
 ## Exercise 10.1
 

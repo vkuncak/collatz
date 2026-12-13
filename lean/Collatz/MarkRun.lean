@@ -4,14 +4,16 @@ import Collatz.Adjacent
 /-!
 # Initial odd runs of marked inputs
 
-The first two inputs at a mark must both be odd. An even first step
-fails the test immediately and 10 would give only one odd input in
-two steps. If two even steps follow the initial odd run, its length
-must be at least four. Indeed $1100$ and $11100$ both fail the strict
-three-fifths test.
+A marked input $x$ must begin with at least two odd steps. A first even step
+fails the test immediately. The word $10$ would give only one odd input in two
+steps.
 
-A mark tests at least five steps. Its initial run of ones has length
-at least two, and a run followed by two zeros has length at least four.
+Write $x+1=2^r w$ with $w$ odd. The first $r$ inputs are odd and the next one
+is even. If $3^r w\equiv1\bmod4$, another even input follows. In that case the
+mark test forces $r\ge4$ (`Excursion.mark_run`). In either case, from time 2
+through time $r+1$ the orbit misses the section $20\bmod27$
+(`Excursion.run_clear`). This locates the earliest possible arrival that can
+be associated with this mark.
 -/
 
 namespace Collatz.Excursion

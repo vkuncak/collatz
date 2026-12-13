@@ -3,16 +3,18 @@ import Std
 /-!
 # Parsing up to the last repeated factor
 
-Replace each length-$\ell$ substring by a label identifying its
-contents. At the last position whose label occurred earlier, reserve a
-whole copy of that substring. Parse the preceding part separately.
-All later labels are new, so their number is bounded by the number of
-distinct labels. This argument applies to arbitrary words.
+For $\ell>0$, label each length-$\ell$ substring of a word of length $N$ by its contents.
+Suppose a label occurs twice. Choose the last position $j$ whose label has
+already occurred (`LastCopy.Last`). Every later substring of that length now
+has a new label.
 
-For a word of length `N`, `w i` labels the length-`ℓ` factor starting at
-`i`. Only equality of labels matters. A copy may overlap its source.
-The final repeated start `j` is reserved for a full copy, so a copy in
-the prefix stops at `j` if it would otherwise cross it.
+Read the earlier part of the word by taking one new symbol at a time or
+copying a segment from an earlier position (`LastCopy.Parse`). A copy can
+overlap its source. Stop any copy that would cross $j$ exactly at $j$
+(`LastCopy.resume`), leaving the final repeated substring available for a full
+copy. With $D$ distinct labels, at most $D-(N-j-\ell)$ single symbols and
+$1+\lfloor j/\ell\rfloor$ copies are needed before the final copy
+(`LastCopy.last_copy`). Only equality of labels enters the argument.
 -/
 
 namespace Collatz.LastCopy

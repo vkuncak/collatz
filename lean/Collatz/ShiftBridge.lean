@@ -4,16 +4,23 @@ import Collatz.Compression
 /-!
 # Shifted affine identity along an actual shortcut segment
 
-For an arbitrary parity word write
-$2^t(T^t(x)+1)=3^h(x+1)+C$. An odd input contributes no new correction
-in this coordinate. An even input contributes a positive term, magnified
-by later odd inputs. Bounding the multipliers of suffixes controls
-how large that accumulated correction can get.
+A useful identity connects different rising runs of the original shortcut. For
+$t$ steps with $h$ odd inputs write
 
-In the coordinate x+1 an odd step multiplies by 3/2. An even
-step contributes 1/2 in addition to its multiplier 1/2.
-The correction after clearing the denominators is a sum of
-nonnegative integers, one for each even input.
+$$
+2^t(T^t(x)+1)=3^h(x+1)+C.
+$$
+
+An odd step multiplies the shifted value by $3/2$. An even step multiplies by
+$1/2$ and adds $1/2$. After clearing denominators, each even input at time $i$
+contributes $2^i$ times a factor of 3 for every later odd step
+(`ShiftBridge.term`). Their sum is the correction (`ShiftBridge.C`).
+
+If every suffix has multiplier at most $W$ (`ShiftBridge.SuffixBound`), the
+sum is at most $t 2^t W$ (`ShiftBridge.bound`). A segment beginning just after
+a complete odd run begins at an even input, so for $t>0$ its correction is
+strictly positive. These bounds help compare the end of one climb with the
+beginning of another (`ShiftBridge.bridge`).
 -/
 
 namespace Collatz.ShiftBridge

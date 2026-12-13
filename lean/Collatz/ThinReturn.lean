@@ -4,12 +4,15 @@ import Collatz.Capped
 /-!
 # A selected set with prescribed gaps and prescribed ascent lengths
 
-Assign a separate band to each original input. Choose the next band
-above the entire previous band plus a prescribed gap. Under the
-monotonicity assumption on $G$, two selected points $y<z$ then satisfy
-$G(y)<z$. Transferring a time bound from these sparse points to all
-starts in `global_bound` assumes **absence of nontrivial cycles**.
-A bounded cycle could stay below its assigned band forever.
+Assign each positive input its own band. Retain a nonzero output of its
+bounded search (`Thin.Chosen`). With nondecreasing $G$, two selected points
+$y<z$ satisfy $G(y)<z$ (`Thin.separated`). With nondecreasing $L$, the next
+$y+L(y)$ values after a selected $y$ are all strictly above it (`Thin.high`).
+
+The transfer of a convergence bound on selected points to all positive starts
+(`Thin.global_bound`) assumes **absence of nontrivial cycles**
+(`Capped.NoCycles`). A bounded cycle could stay below its assigned band
+forever.
 -/
 
 namespace Collatz.Thin

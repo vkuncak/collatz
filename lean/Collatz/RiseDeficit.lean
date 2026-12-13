@@ -4,15 +4,15 @@ import Collatz.FixedBalance
 /-!
 # An order on suffixes
 
-Consider two paths of the same length $t$ to one endpoint.
-Suppose that in every pair of suffixes of the same length the
-first path has at least as many rises. Let $r$ be the excess
-of rises over the whole word. We will show
+Compare two paths from $x$ and $y$ of the same length $t$ to one endpoint.
+Suppose that in every pair of suffixes of equal length the first path has at
+least as many rises (`Spread.Ahead`). Let $r$ be its excess of rises over the
+whole word. Then (`Spread.Ahead.price`)
 $$
-                         3^r(x+1)\le y+2^r .
+3^r(x+1)\le y+2^r .
 $$
-We can use this comparison whenever we know the suffix order,
-regardless of the spacing of the falls.
+This comparison uses only the order on suffixes. No spacing condition on the
+falls is needed.
 
 The constant is sharp. When the first $r$ inputs of the winning
 path are odd, start the rival with $r$ halvings down to the state

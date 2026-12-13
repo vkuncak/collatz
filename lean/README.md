@@ -336,13 +336,13 @@ is lexicographically least. The source is $9n-1$ for index $n$.
 
 | Lean module | What is verified |
 |---|---|
-| [Optimum](Collatz/Optimum.lean) | Decidable comparison, existence of an optimum, preservation on all prefixes, transfer of failure |
+| [Optimum](Collatz/Optimum.lean) | Two explicit unequal-time matches (`comparison_examples`), decidable comparison, existence of an optimum, preservation on all prefixes, transfer of failure |
 | [Gain](Collatz/Gain.lean) and [Inflation](Collatz/Inflation.lean) | Growth of the winning source, rational block bound |
 | [Horizon](Collatz/Horizon.lean) | `Collatz.Optimum.criterion22` reduces Collatz to reaching 1 or losing optimality by $2^{22}$ times the bit length of each positive index. It proves the implication only. |
 | [Premerge](Collatz/Premerge.lean) | `Collatz.Premerge.classification` characterizes arms with common bits followed by a 0 versus 1 merger using a signed trajectory to −1 |
 | [PowerLift](Collatz/PowerLift.lean) | `Collatz.PowerLift.exists_pow` finds a power of three for every target 3 modulo 8 in any full period at binary precision at least three |
 
-Reproduce the [20 axiom checks](optimum_verification.txt) with
+Reproduce the [21 axiom checks](optimum_verification.txt) with
 the existing interval build available.
 
 ```sh

@@ -3,11 +3,17 @@ import Std
 /-!
 # Comparing the cost of a segment with the scale of its meeting point
 
-Suppose an incoming path and a first return meet at $y$. One equation
-relates the visitor to $4y+1$ through a power of three. A second
-inequality bounds the growth of the returning path. Eliminating $y$
-compares the size of the visitor to the starting value. The resulting
-power depends on the number of **even** steps.
+Suppose a visitor $m$ reaches the same target $y$ as the segment from $x$. We
+will construct the visitor so that $(m+1)3^{r+2}=2^{r+1}(4y+1)$ for an integer
+$r\ge0$ with $h\le r+e$. Combine this with the preceding estimate for $M>0$ to
+eliminate $y$ (`LandingBalance.scale_cost_meet`).
+
+$$
+9(m+1)(4M)^e < 8(x+1)\bigl(3(M+1)\bigr)^e.
+$$
+
+The power now counts only **even** inputs. When $M>3$, each additional even
+input tightens the upper bound on $m+1$ relative to $x+1$.
 -/
 
 namespace Collatz.LandingBalance

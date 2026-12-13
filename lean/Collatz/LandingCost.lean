@@ -3,9 +3,10 @@ import Collatz.FirstHeights
 /-!
 # One inequality for every number of falls
 
-The first two equality families have one fall and two falls.
-This suggests including the total number $E$ of falls in the
-statement. In fact, writing $\alpha=\log_3 2$, we have
+The first two equality families have one fall and two falls. Count the even
+inputs $E$ before the landing (`LandingCost.count`), including the final steps
+and excluding the endpoint. For every $x\in S$ and $\alpha=\log_3 2$, the
+result (`CollatzAnalysis.landing_fall_bound`) is
 
 $$
   (4L(x)+1)^\alpha - 4

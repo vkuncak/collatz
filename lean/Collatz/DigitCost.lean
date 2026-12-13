@@ -5,16 +5,16 @@ import Collatz.Threes
 /-!
 # Searching for a cheap representation
 
-We now have a reason to minimize the sum of the bit costs.
-For a single term $2^a3^b c$ strip **all** factors of two
-and three. For $c>1$ the least cost is the bit length of $c-1$.
-For $c=1$ it is zero. This amounts to rounding $\log_2 c$ up.
+For a positive integer $x$, how few bits suffice with **at most** $d+1$
+positive terms (`DigitCost.least`)? Start with one term. Strip **all** factors
+of two and three. If the remaining cofactor is $c>1$, the least cost is the
+bit length of $c-1$. For $c=1$ it is zero. This amounts to rounding $\log_2 c$
+up.
 
-To allow one more term, try every split $x=i+(x-i)$ with
-$0<i<x$ and pay for $i$ as one term. Recurse only on the
-remainder. We will check both sides of this algorithm. It finds
-a representation at its reported cost, and none of the allowed
-representations has smaller cost.
+To allow one more term, try every split $x=i+(x-i)$ with $0<i<x$ and pay for
+$i$ as one term. Recurse only on the remainder. The algorithm finds a
+representation at its reported cost (`DigitCost.attain`), and none of the
+allowed representations has a smaller cost (`DigitCost.optimal`).
 -/
 
 namespace Collatz.DigitCost

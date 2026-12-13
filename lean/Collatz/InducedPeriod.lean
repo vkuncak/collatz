@@ -4,14 +4,15 @@ import Collatz.RecordPeriod
 /-!
 # Conjugacy on the two periodic parts
 
-A map can identify distinct inputs, but two distinct points on the same
-least-period cycle cannot have the same successor. On the periodic
-parts the two projections compose to forward shifts. A shift on a cycle
-is invertible, which lets us recover the least period.
+On a cycle taking one step is invertible. From a periodic point of the record
+map, projection (`Record.core`) gives an induced point of the same least
+period (`Record.to_induced_least`). In the reverse direction take one record
+step (`Record.from_induced_least`).
 
-The maps core and step send periodic points to periodic points.
-Their composites there are forward shifts. This preserves *least*
-periods without choosing a particular origin on the cycle.
+The two operations compose to a forward step on each periodic part. The
+induced map still has least period $2q-p$ on the projection of a nontrivial
+shortcut cycle with $q$ odd inputs in a least period $p$
+(`Record.induced_project_least`).
 -/
 
 namespace Collatz.Record

@@ -4,13 +4,16 @@ import Collatz.Inverse
 /-!
 # Sampling only canonical inputs
 
-Project a source $n$ to the first predecessor of its own record image.
-This is `core`. In the induced map we take one record step and then
-apply that projection. Comparing its iterates with the original record
-iterates explains which information was lost at termination.
+Replace $n$ by the least source for its own next record, using zero on
+termination. This projection (`Record.core`) does not increase the index. Its
+fixed positive points are precisely those with $3n-1=4^s u$ and $u$ odd
+(`Record.core_iff`).
 
-Compute the least preimage by the ternary formula. Its projection
-commutes with the two clocks and loses at most one step at termination.
+One induced step (`Record.induced`) takes a record step and applies the
+projection. After $t$ induced steps, taking one ordinary record step gives
+exactly the result of $t+1$ record steps from the original source
+(`Record.after`). Thus projection can change the index while preserving the
+next record.
 -/
 
 namespace Collatz.Record

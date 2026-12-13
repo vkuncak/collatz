@@ -1,5 +1,24 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Word growth and the fixed-time maximum
+
+[PR #63](https://github.com/vkuncak/collatz/pull/63) began on
+`research/word-growth-2026-12-13` at the merge of #62,
+`7a2bbadf265bdd91b0879988cb4a6338f6c7b555`. The lead published
+`a812e3c8b171aa4f7d77dd4f23008bd5b9e05b47` without imported heads.
+See the [research log](research_directions/word-growth-2026-12-13/README.md).
+
+Start with [the definition of the maximum](lean/Collatz/FixedTime.lean).
+The [exact budget test](lean/Collatz/WordGrowth.lean) trades the
+threshold at time $k+3n$ for at most $n$ falls when $k\ge n+2$.
+Keep the actual intermediate endpoint when adding the two word scores.
+A successful band with $k\le4500n$ suffices for exponent $47466/29947$.
+The question is whether there are arbitrarily large such bands.
+Check fixed overheads separately, compare recursive approaches against
+the old dictionary obstruction and follow the [guide](guide/coordinated_climbs.md).
+Update [the book's non-subsumed statements](lean/book/results.json)
+when the implications change.
+
 ## 13 December 2026 · Realizing the count and size together
 
 [PR #62](https://github.com/vkuncak/collatz/pull/62) follows the merge

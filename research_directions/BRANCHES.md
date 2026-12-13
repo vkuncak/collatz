@@ -1,5 +1,15 @@
 # Consolidated branch map
 
+## 13 December 2026 · Word growth and the fixed-time maximum
+
+The lead verified #62's head `610f8a6` in merged main and branched
+from `7a2bbadf265bdd91b0879988cb4a6338f6c7b555` on
+`research/word-growth-2026-12-13` for
+[PR #63](https://github.com/vkuncak/collatz/pull/63). No other heads
+were imported. Published checkpoint `a812e3c8b171aa4f7d77dd4f23008bd5b9e05b47`
+proves the [exact fixed-time growth test](word-growth-2026-12-13/README.md)
+and two conditional exponent bounds.
+
 ## 13 December 2026 · Realizing the count and size together
 
 After verifying #61's head in the merged ancestry, the lead branched

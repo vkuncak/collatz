@@ -25,6 +25,13 @@ ones. [Lean](../lean/Collatz/WordGrowth.lean) also proves that a
 successful band with $k\le4500n$ supplies a start exceeding exponent
 $47466/29947$. The question is whether such bands are unbounded.
 
+Put $B_k=\sup_t M(k,t)$. The maximal excursion constant of
+[Kontorovich and Lagarias](https://arxiv.org/abs/0910.1944) is
+$\limsup_k(\log_2 B_k)/k$ by the [band comparison](../research_directions/word-growth-2026-12-13/LITERATURE.md).
+Their Theorem 4.3 gives 2 in the random model. For the shortcut on
+integers this is their Conjecture 4.2. [FixedTime.lean](../lean/Collatz/FixedTime.lean)
+formalizes the interchange of the two maxima via integer thresholds.
+
 ## A lower bound at almost every starting size
 
 **Theorem.** For all but $O(X^{49/50})$ integers $1\le k\le X$,

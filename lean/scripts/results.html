@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Results by question · Collatz in Lean</title>
+<style><!-- katex-css --></style>
+<style>
+*{box-sizing:border-box}
+:root{background:#fcfbf8;color:#26332c;font:18px/1.55 Georgia,serif}
+body{max-width:990px;margin:auto;padding:0 1.3rem 4rem}
+nav,.filters,.type,#total,.scope,h2{font:600 .84rem/1.45 system-ui,sans-serif}
+a{color:#245c46;text-underline-offset:.18em}
+nav{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:1.35em 0;border-bottom:1px solid #b4c6bc}
+h1{font-weight:400;letter-spacing:-.045em;line-height:1.1;font-size:clamp(2rem,6vw,3.4rem);margin:1rem 0}
+header p{max-width:79ch}.filters{display:flex;align-items:end;flex-wrap:wrap;gap:.6rem;padding:.85rem;background:#eaf1eb;border-top:2px solid #41775e}
+label{display:grid;gap:.15rem;flex:1 1 11em;min-width:0}label:first-child{flex-grow:1.5}
+input,select,button{font:inherit;color:inherit;background:#fff;border:1px solid #97af9d;border-radius:.25rem;padding:.45rem;min-width:0;width:100%;height:2.35rem}button{width:auto;cursor:pointer}
+#total{color:#54685d;margin:.7rem 0}h2{margin:1.9rem 0 0;padding-bottom:.6rem;letter-spacing:.08em;text-transform:uppercase}
+h2 a{color:#804425}article{border-top:1px solid #c7d5cb;padding:1.1rem 0;scroll-margin-top:1.2rem}
+article:target{box-shadow:inset 3px 0 #41775e;padding-left:.8rem;background:#f0f4ee}
+h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inherit;text-decoration:none}h3 a:hover{text-decoration:underline}
+.type{float:right;margin:.1em 0 .5em 1em;color:#275d46;font-size:.74rem;border-radius:.23rem;padding:.16em .6em;background:#dfede2}
+.mixed,.written{color:#71411c;background:#f2e7d8}.body{clear:both}.body p{margin:.55em 0}.theorems{display:flex;gap:.38rem .8rem;flex-wrap:wrap}.theorems a,code{font: .8rem/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.scope{margin:.45em 0;color:#58665b;font-weight:400}.math-display{overflow:auto}.katex{font-size:1.06em}
+[hidden]{display:none!important}
+@media(max-width:620px){body{padding:0 .94rem 3rem}.filters{gap:.38rem}.type{float:none;display:table;margin:0 0 .55em}.math-inline{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}.katex{white-space:normal}.theorems a{min-width:0}nav{font-size:.77rem}}
+@media print{nav,.filters,#total{display:none}article{break-inside:avoid}}
+</style></head><body>
+<nav aria-label="Book navigation"><a href="index.html">Collatz in Lean</a><a href="lemma-index.html">Full lemma index</a></nav>
+<main><header><h1>Results by question</h1>
+<p>This index of non-subsumed results gives the strongest conclusion we have checked for each question in the book. We keep results with different hypotheses, clocks or size bounds separate. These are editorial judgments about subsumption. The <a href="lemma-index.html">full index</a> keeps intermediate lemmas and earlier bounds.</p>
+<p>Open a Lean name to read its statement and proof. Written arguments are identified by their path in the repository. A Lean proof of an implication leaves its hypotheses to be proved.</p></header>
+<div class="filters">
+<label>Search this index<input id="query" type="search" autocomplete="off" placeholder="Topic or Lean name"></label>
+<label>Chapter<select id="chapter"><option value="">All chapters</option><!-- options --></select></label>
+<label>Proof<select id="kind"><option value="">All proof types</option><option value="lean">Lean</option><option value="written">Written</option><option value="mixed">Written with Lean lemmas</option></select></label>
+<button id="clear" type="button">Reset</button></div>
+<p id="total" role="status"><!-- count --> results</p>
+<!-- sections --></main>
+<script><!-- katex-js --></script>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const query = el("query"), chapter = el("chapter"), kind = el("kind");
+  const groups = Array.from(document.querySelectorAll("section"), section => ({
+    section, rows: Array.from(section.querySelectorAll("article"), node => ({
+      node, text:(node.textContent+" "+Array.from(node.querySelectorAll("[data-tex]"),m=>m.dataset.tex).join(" ")).toLowerCase()
+    }))
+  }));
+  for (const m of document.querySelectorAll("[data-tex]")) {
+    katex.render(m.dataset.tex,m,{displayMode:m.classList.contains("math-display"),trust:false,throwOnError:true});
+  }
+  const filter = () => {
+    let n=0;
+    const words=query.value.trim().toLowerCase().split(/\s+/);
+    for (const {section,rows} of groups) {
+      const before=n;
+      for (const {node,text} of rows) {
+        node.hidden = !!((kind.value && kind.value !== node.dataset.kind)
+          || (chapter.value && chapter.value !== section.dataset.chapter)
+          || !words.every(w=>text.includes(w)));
+        if (!node.hidden) n++;
+      }
+      section.hidden = n === before;
+    }
+    el("total").textContent = n === 0 ? "No matches. Try a shorter term or reset the filters." : n + (n === 1 ? " result" : " results");
+  };
+  const reset = () => { query.value=chapter.value=kind.value="";filter(); };
+  const reveal = () => {
+    const target=el(location.hash.slice(1));
+    if (!target || target.tagName !== "ARTICLE") return;
+    if (target.hidden) reset();
+    document.fonts.ready.then(()=>target.scrollIntoView());
+  };
+  query.addEventListener("input",filter);
+  chapter.addEventListener("change",filter);
+  kind.addEventListener("change",filter);
+  el("clear").addEventListener("click",reset);
+  addEventListener("hashchange",reveal);
+  filter(); reveal();
+})();
+</script></body></html>

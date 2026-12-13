@@ -10,6 +10,8 @@ This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Mon
 modular return test and sharp growth bound, and develops certified search
 before the research chapters. Open `book/index.html` locally and click any
 Lean name for its statement and proof. The prose lives in the Lean files.
+[Results by question](book/results.html) groups non-subsumed conclusions
+separately from the complete [lemma index](book/lemma-index.html).
 
 The new [trace](Collatz/Trace.lean), [growth](Collatz/GrowthLab.lean)
 and [search](Collatz/SearchLab.lean) lessons share the namespace
@@ -18,7 +20,9 @@ and [rebuild instructions](book/README.md#rebuild-and-check).
 
 ## Growth at fixed time
 
-[WordGrowth](Collatz/WordGrowth.lean) defines $M(k,t)$ and proves
+[FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1
+and relates it to maximum excursion via integer thresholds.
+[WordGrowth](Collatz/WordGrowth.lean) in Chapter 3 proves
 the maximum through time $k$. For $n+2\le k$ it establishes the
 equivalence at $t=k+3n$ between the endpoint threshold and at most
 $n$ even inputs. The additive score keeps the exact state at each cut.

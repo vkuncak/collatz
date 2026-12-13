@@ -1,7 +1,7 @@
 {
   "chapter": 1,
   "title": "Two ways to count steps",
-  "subtitle": "Follow 7 by hand, translate the conjecture into Lean and learn to read a proof about a finite trajectory.",
+  "subtitle": "Follow 7 by hand, translate the conjecture into Lean and compare the heights of trajectories at the same time.",
   "modules": [
     {
       "path": "Collatz/Basic.lean",
@@ -10,6 +10,10 @@
     {
       "path": "Collatz/Trace.lean",
       "title": "Reading a finite trajectory"
+    },
+    {
+      "path": "Collatz/FixedTime.lean",
+      "title": "The fixed-time maximum M(k,t)"
     }
   ],
   "expected_exercises": [

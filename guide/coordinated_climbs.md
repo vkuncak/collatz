@@ -6,6 +6,18 @@ Use the shortcut $T$. Halve an even input. For an odd input, multiply
 by three, add one and halve, all in a single step. A climb is a run of
 odd inputs. The next even input makes the value fall by half.
 
+## A maximum with a clock
+
+Write $M(k,t)$ for the largest value after **exactly** $t$ steps
+from any starting number with $k$ binary digits. The winner can
+change. Among five-bit numbers, 31 reaches 242 at step 5. At step
+8 it is 27 that reaches 242, while 31 has fallen to 91. See
+[Chapter 1](../lean/Collatz/FixedTime.lean) for the definition
+and Lean checks. If we also maximize over time we recover the
+largest [maximum excursion](../research_directions/word-growth-2026-12-13/LITERATURE.md)
+in the band. The exponent 2 predicted for maximum excursion remains
+conjectural for the integer map.
+
 ## One climb sets the scale
 
 When $x$ is odd, $T(x)+1=3(x+1)/2$. This explains the start $2^r-1$.

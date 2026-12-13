@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0 auto;background:#fcfbf8;color:#26332c;font:18px/1.55 Georgia,serif;max-width:990px;padding:0 5% 4rem}
 a{color:#235d49;text-underline-offset:.22em}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:1.45rem 0;font:600 .87rem system-ui}
-nav{border-bottom:1px solid #b4c6bc}nav span,h2,.chapter>span:first-child{color:#885033;font:600 .8rem system-ui;letter-spacing:.13em;text-transform:uppercase}
+nav{flex-wrap:wrap;border-bottom:1px solid #b4c6bc}nav span,h2,.chapter>span:first-child{color:#885033;font:600 .8rem system-ui;letter-spacing:.13em;text-transform:uppercase}
 header{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:2em;padding:3em 0 2em}h1{font-size:clamp(2.7rem,5.6vw,4.35rem);font-weight:400;letter-spacing:-.045em;line-height:1;margin:0}
 p{margin:.85em 0 0}figure{margin:0;text-align:center;font:italic 1rem Georgia,serif;color:#446355}svg{width:100%}svg text{font:16px system-ui;fill:#26332c}
 .start{display:inline-block;margin-top:1.35rem;background:#24573f;color:white;padding:.73em 1.25em;border-radius:.22rem;text-decoration:none;font:600 .95rem system-ui}
@@ -15,7 +15,7 @@ aside{font-size:1rem;background:#eaf1eb;padding:1em 1.4em;border-left:3px solid 
 .chapter:hover,.chapter:focus-visible{background:#eff4ee}.chapter strong{font-size:1.45rem;font-weight:400;line-height:1.24}.chapter p{font-size:1.05rem;color:#3e4943;margin:.25em 0 0}
 @media(max-width:720px){header{display:block;padding:2rem 0}figure{max-width:340px;margin:1.2em auto 0}.chapter{grid-template-columns:1.65em 1fr auto;padding-inline:0}nav span{font-size:.69rem}nav a{white-space:nowrap}}
 </style></head><body>
-<nav><span>Number theory &nbsp; / &nbsp; Lean 4</span><a href="lemma-index.html">Lemma index →</a></nav>
+<nav><span>Number theory &nbsp; / &nbsp; Lean 4</span><a href="results.html">Results by question</a><a href="lemma-index.html">Lemma index →</a></nav>
 <header><div><h1>Collatz in Lean</h1>
 <p>Start with 7. Halve an even number, or triple an odd number, add one and halve the result. Will every positive integer eventually reach 1?</p>
 <a class="start" href="Chapter01.html">Begin with the two maps &nbsp; →</a></div>
@@ -25,7 +25,7 @@ aside{font-size:1rem;background:#eaf1eb;padding:1em 1.4em;border-left:3px solid 
 <g fill="#29624c"><circle cx="22" cy="132" r="5"/><circle cx="64" cy="112" r="5"/><circle cx="106" cy="82" r="5"/><circle cx="148" cy="37" r="5"/><circle cx="190" cy="102" r="5"/><circle cx="232" cy="67" r="5"/><circle cx="274" cy="117" r="5"/><circle cx="316" cy="142" r="6" fill="#a55c30"/></g>
 <g text-anchor="middle"><text x="22" y="119">7</text><text x="64" y="99">11</text><text x="106" y="69">17</text><text x="148" y="24">26</text><text x="190" y="124">13</text><text x="232" y="54">20</text><text x="274" y="105">10</text><text x="316" y="167">5</text></g>
 </svg><figcaption>Seven steps to the first value below 7</figcaption></figure></header>
-<aside>Read the prose first. Select any Lean name to see its statement, notes and proof in one click. Each chapter ends with links to its neighbours. The conjecture remains open.</aside>
+<aside>Curious how high an orbit can climb? Start with <a href="Chapter01.html#module-collatz-fixedtime-878a848667">the fixed-time maximum <em>M</em>(<em>k</em>, <em>t</em>)</a> in Chapter 1. Select any Lean name to see its statement, notes and proof in one click. Each chapter ends with links to its neighbours. The conjecture remains open.</aside>
 <main><!-- chapters --></main>
 <footer><a href="Chapter01.html">Start reading →</a><a href="lemma-index.html">Search by Lean name</a></footer>
 </body></html>

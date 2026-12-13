@@ -1,3 +1,4 @@
+import Collatz.FixedTime
 import Collatz.Realize
 import Collatz.PeakTail
 
@@ -17,8 +18,6 @@ We can count falls recursively, without storing a list of parities.
 -/
 
 namespace Collatz.WordGrowth
-
-def bits (k x : Nat) : Prop := 2^(k-1) ≤ x ∧ x < 2^k
 
 def falls (t x : Nat) := t - oddCount t x
 
@@ -181,54 +180,11 @@ theorem target_iff {k n x : Nat} (size : bits k x) (room : n+2 ≤ k) :
 /-!
 ## Turning the test into a theorem about the maximum
 
-The next definition scans an interval of consecutive starts. It
-specifies the maximum without choosing one winner in case of ties.
-We use it to state two facts. Through time $k$ the answer is exact.
-At time $k+3n$ the threshold for $M$ is equivalent to a search
-for a nonnegative score. The scan is a specification. The recursive
-word search will avoid scanning the entire band.
+Use the two properties of $M$ from Chapter 1. The start $2^k-1$
+attains the shifted envelope through time $k$. For later times we
+can test whether $M$ clears our threshold by looking for a single
+start with a nonnegative score.
 -/
-
-private def scan (f : Nat → Nat) (a : Nat) : Nat → Nat
-  | 0 => f a
-  | r+1 => max (scan f a r) (f (a+r+1))
-
-private theorem scan_spec (f : Nat → Nat) (a r : Nat) :
-    (∃ x, a ≤ x ∧ x ≤ a+r ∧ scan f a r = f x) ∧
-    ∀ x, a ≤ x → x ≤ a+r → f x ≤ scan f a r := by
-  induction r with
-  | zero =>
-    refine ⟨⟨a,by omega,by omega,rfl⟩,?_⟩
-    intro x lo hi
-    rw [show x = a by omega, scan]
-    exact Nat.le_refl _
-  | succ r ih =>
-    rw [scan]
-    constructor
-    · obtain ⟨x,lo,hi,e⟩ := ih.1
-      by_cases h : f (a+r+1) ≤ scan f a r
-      · exact ⟨x,lo,by omega,by omega⟩
-      · exact ⟨a+r+1,by omega,by omega,by omega⟩
-    · intro x lo hi
-      by_cases h : x ≤ a+r
-      · have := ih.2 x lo h
-        omega
-      · rw [show x = a+r+1 by omega]
-        omega
-
-/-- Maximum at time $t$ among $k$-bit positive starts. We use $k>0$. -/
-def M (k t : Nat) := scan (walk t) (2^(k-1)) (2^(k-1)-1)
-
-theorem maximum {k : Nat} (hk : 0 < k) (t : Nat) :
-    (∃ x, bits k x ∧ M k t = walk t x) ∧
-    ∀ x, bits k x → walk t x ≤ M k t := by
-  have p := Nat.two_pow_pos (k-1)
-  have q : 2^k = 2^(k-1)*2 := by
-    conv => lhs; rw [show k = k-1+1 by omega, Nat.pow_succ]
-  obtain ⟨⟨x,a,b,h⟩,all⟩ := scan_spec (walk t) (2^(k-1)) (2^(k-1)-1)
-  refine ⟨⟨x,⟨a,by omega⟩,h⟩,?_⟩
-  rintro y ⟨lo,hi⟩
-  exact all y lo (by omega)
 
 theorem before_cut {k t : Nat} (hk : 0 < k) (ht : t ≤ k) :
     M k t + 1 = 3^t * 2^(k-t) := by

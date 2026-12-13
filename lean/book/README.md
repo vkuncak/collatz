@@ -101,6 +101,22 @@ name in `subsumes`. Keep incomparable hypotheses or conclusions separate.
 The renderer checks names, paths, chapter coverage and links. Deciding
 whether the mathematical implication holds is an editorial task.
 
+## Related work
+
+The [literature review](related-work.html) follows the questions in the
+chapters. Author names link to papers when available. The numbers lead
+to the [bibliography](related-work.html#bibliography), searchable by
+author, title, DOI, arXiv identifier and year, including unaccented spellings.
+A bibliographic record is labelled when no full text was identified.
+
+Edit the [reading guide](related-work.md) and use `[author](cite:key)` or
+`[discussion](note:04-williams)`. The renderer resolves citation keys from
+the guide’s [canonical catalogue](../../guide/bibliography_catalogue.json)
+and [later references and link updates](register/reference-additions.json).
+It prefers an arXiv copy, then a DOI, then a journal, archive or author
+link. The offline pages include the references and the discussion. Opening
+external articles or repository notes requires a connection.
+
 ## Rebuild and check
 
 Run from `lean/`. The renderer uses the pinned dependencies in the repository.

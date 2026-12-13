@@ -16,6 +16,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render_textbook as reader
 import results_index
+import literature
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
@@ -177,10 +178,12 @@ def render(dest: Path) -> None:
     (dest / "index.html").write_text(contents(chapters), encoding="utf-8")
     results = results_index.write(BOOK, chapters, refs, dest / results_index.PAGE)
     print(f"{results['entries']} results by question, {results['linked_lemmas']} distinct Lean links")
-    report = {"results": results, "scope": "Source and rendering checks only. Compile the Lean modules separately.",
+    related = literature.write(BOOK, refs, dest / literature.PAGE)
+    print(f"{related['topics']} literature topics, {related['bibliography_entries']} references")
+    report = {"results": results, "related_work": related, "scope": "Source and rendering checks only. Compile the Lean modules separately.",
               "modules": len(modules), "public_declarations": len(names), "chapters": summary,
               "index_sha256": {n: hashlib.sha256((dest / n).read_bytes()).hexdigest()
-                               for n in ("index.html", reader.LEMMA_INDEX_PAGE, results_index.PAGE)}}
+                               for n in ("index.html", reader.LEMMA_INDEX_PAGE, results_index.PAGE, literature.PAGE)}}
     (dest / "chapters.render-report.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
 
 

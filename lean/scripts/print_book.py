@@ -176,13 +176,33 @@ class Edition:
         pieces.append("</div>")
         return "".join(pieces)
 
+    def literature(self):
+        root = page("related-work.html")
+        self.destinations["related-work.html"] = "related-work"
+        self.register.extend([("related-work", "B", "Related work"),
+                              ("bibliography", "C", "Bibliography")])
+        self.bookmarks.append((1, "Related work", "related-work"))
+        pieces = ['<div class="register literature" id="related-work"><p class="kicker">Reference B</p>',
+                  markup(one(root, "//main/header"))]
+        for item in root.xpath("//section[@class='topic']"):
+            self.bookmarks.append((2, one(item, "./h2").text_content(), item.get("id")))
+            pieces.append(markup(item))
+        self.bookmarks.append((1, "Bibliography", "bibliography"))
+        citations = one(root, "//section[@id='bibliography']")
+        one(citations, ".//div[@class='filter']").drop_tree()
+        pieces.append('</div><div class="register citations"><p class="kicker">Reference C</p>')
+        pieces.append(markup(citations))
+        pieces.append("</div>")
+        return "".join(pieces)
+
     def document(self):
         self.bookmarks = [(1, self.book_title, "cover"), (1, "Contents", "contents"),
                           (1, "Reading paths", "paths")]
         for path in sorted(BOOK.glob("Chapter??.html")):
             self.read_chapter(path)
         results = self.questions()
-        raw = self.front() + "".join(c[3] for c in self.chapters) + results
+        references = self.literature()
+        raw = self.front() + "".join(c[3] for c in self.chapters) + results + references
         root = html.fragment_fromstring(raw, create_parent="main")
         ids = set()
         for n in root.xpath(".//*[@id]"):

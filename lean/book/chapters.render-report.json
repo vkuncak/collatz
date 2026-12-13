@@ -18,6 +18,24 @@
     ],
     "expressions": 494
   },
+  "related_work": {
+    "topics": 10,
+    "bibliography_entries": 136,
+    "cited": 46,
+    "notes": [
+      "01-soileau",
+      "02-cycle-words",
+      "02-second",
+      "03-hercher",
+      "04-williams",
+      "05-returns",
+      "06-chang",
+      "07-rotation",
+      "08-liu",
+      "09-ramzy"
+    ],
+    "expressions": 60
+  },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
   "modules": 157,
   "public_declarations": 1787,
@@ -189,8 +207,9 @@
     }
   ],
   "index_sha256": {
-    "index.html": "d78764294df79bfc86c61404c74b1f6218f4d32d6a38a7775635cd84d221b3a9",
+    "index.html": "f6666437bd83e31eb941f81ef619bf1a4541a8bdfd3485325aadf2c9510c040c",
     "lemma-index.html": "391d6db83ac39dbe20154b7ecc545cbacc00a9c7c69685179790c053f8faf81f",
-    "results.html": "b5f7f98beb3499044f35417dcf893b1b0314b9bab2ca7d85e2849ad4a3cdee60"
+    "results.html": "632695ea0af8753093023f55ae77ca411f049f0f0dff824c9ebd4dc7a80483b3",
+    "related-work.html": "67f0b8ada6ececcb8d1f3b1264574d3cfdaea824dca3c2ab77dc4c365c2e1e00"
   }
 }

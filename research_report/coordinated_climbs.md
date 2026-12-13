@@ -301,3 +301,30 @@ See the [proof and limitations](../research_directions/word-growth-2026-12-13/PA
 and the reduction. [Rhin.lean](../lean-mathlib/CollatzAnalysis/Rhin.lean)
 checks the implications from the weakened universal estimate of Rhin,
 stated explicitly as `RhinTwo`, to `separation` and `fraction_bound`.
+
+## Positive expansions and bounded visits
+
+Fix $J,m$. For $x=\sum_{i=1}^m 2^{a_i}3^{b_i}c_i$ with all terms
+positive integers and exponents nonnegative, the uniform bound at
+all times with at most $J$ arrivals is
+$$
+ T^t x\le x^{1+o(1)}\left(\prod_i c_i\right)^{\kappa-1}.
+$$
+Thus $2^k+1$ has upper exponent one. So do all starts with a bounded
+number of nonzero binary or ternary digits. A positive-length block
+of zeros occupying a fixed fraction of the word also prevents exponent
+$\kappa-o(1)$ at bounded visits. In the landing coordinate $4y+1=3^h u$,
+the future bound becomes $y^{1+o(1)}u^{\kappa-1}$. See the
+[proof, quantifiers and finite estimates](../research_directions/word-growth-2026-12-13/SPARSE.md).
+
+The previous dominance requirement can be dropped for positive sums.
+Orient an exceptional relation $E$ with $e_0\le0$. Given the form $L$
+with $l_0>0$ and other coefficients nonnegative, choose $j$ minimizing
+$l_j/e_j$ among $e_j>0$. Then $e_jL-l_jE$ preserves these sign
+conditions and removes coordinate $j$. This allows a distinguished
+term as small as 1. [Positive.lean](../lean-mathlib/CollatzAnalysis/Positive.lean)
+checks the arithmetic implication of the stated height version of the
+Subspace Theorem. [Sparse.lean](../lean-mathlib/CollatzAnalysis/Sparse.lean)
+composes positive expansions with the corrections from the actual
+walk and proves the growth bounds, including the subsequent gain
+from a perfect landing.

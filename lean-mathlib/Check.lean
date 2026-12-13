@@ -1,6 +1,9 @@
 import CollatzAnalysis
 
 #print CollatzAnalysis.SubspaceAtTwo
+#print CollatzAnalysis.SubspaceHeight
+#print CollatzAnalysis.Expansion.val
+#print CollatzAnalysis.Expansion.cost
 #print CollatzAnalysis.RhinTwo
 #print Collatz.PowerGap.Separation
 #print CollatzAnalysis.kappa
@@ -91,3 +94,33 @@ import CollatzAnalysis
 #print axioms CollatzAnalysis.efficient_pair
 #check CollatzAnalysis.fraction_bound
 #print axioms CollatzAnalysis.fraction_bound
+#check CollatzAnalysis.SubspaceHeight.atTwo
+#print axioms CollatzAnalysis.SubspaceHeight.atTwo
+#check CollatzAnalysis.choose_term
+#print axioms CollatzAnalysis.choose_term
+#check CollatzAnalysis.cancelTerm_value
+#print axioms CollatzAnalysis.cancelTerm_value
+#check CollatzAnalysis.positive_budget
+#print axioms CollatzAnalysis.positive_budget
+#check CollatzAnalysis.sum_budget
+#print axioms CollatzAnalysis.sum_budget
+#check CollatzAnalysis.expansion_budget
+#print axioms CollatzAnalysis.expansion_budget
+#check CollatzAnalysis.sparse_chain
+#print axioms CollatzAnalysis.sparse_chain
+#check CollatzAnalysis.sparse_visits_int
+#print axioms CollatzAnalysis.sparse_visits_int
+#check CollatzAnalysis.gain_self
+#print axioms CollatzAnalysis.gain_self
+#check CollatzAnalysis.sparse_estimate
+#print axioms CollatzAnalysis.sparse_estimate
+#check CollatzAnalysis.sparse_log
+#print axioms CollatzAnalysis.sparse_log
+#check CollatzAnalysis.sparse_start
+#print axioms CollatzAnalysis.sparse_start
+#check CollatzAnalysis.two_power_plus_one
+#print axioms CollatzAnalysis.two_power_plus_one
+#check CollatzAnalysis.after_landing_log
+#print axioms CollatzAnalysis.after_landing_log
+#check CollatzAnalysis.after_pure_power
+#print axioms CollatzAnalysis.after_pure_power

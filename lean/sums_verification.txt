@@ -1,0 +1,9 @@
+'CollatzAnalysis.Expansion.shift_val' depends on axioms: [propext]
+'CollatzAnalysis.Expansion.shift_cost' depends on axioms: [propext]
+'CollatzAnalysis.Expansion.shift_valid' does not depend on any axioms
+'CollatzAnalysis.Column.bump_val' depends on axioms: [propext, Classical.choice]
+'CollatzAnalysis.Column.bump_sum' depends on axioms: [propext, Classical.choice]
+'CollatzAnalysis.Expansion.join_val' depends on axioms: [propext, Classical.choice]
+'CollatzAnalysis.Expansion.join_cost' depends on axioms: [propext]
+'CollatzAnalysis.Expansion.join_length' depends on axioms: [propext]
+'CollatzAnalysis.Expansion.join_valid' depends on axioms: [propext, Quot.sound]

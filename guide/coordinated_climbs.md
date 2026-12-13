@@ -343,3 +343,30 @@ large landing because the bound itself grows as a power.
 The [Mathlib proof](../lean-mathlib/CollatzAnalysis/Rhin.lean)
 shows the published logarithm estimate as an argument, including
 in the theorem about arbitrarily many successive pairs.
+
+## Why a plus sign changes the exponent
+
+Start from $2^k-1$ and the first $k$ steps are rises. They reach
+$3^k-1$. Start from $2^k+1$ and even if you may choose **any** time
+with at most $J$ visits to $20\bmod27$, the largest possible
+exponent is only one, in the limit with $J$ fixed.
+
+The [general result](../research_directions/word-growth-2026-12-13/SPARSE.md)
+explains why the sign matters. Write $x$ as a sum of a fixed number
+of positive terms $2^a3^b c$. Powers of two and three are free.
+Pay $\log_2 c$ for every cofactor. The total cost $C$ gives
+$$
+ \log_2 T^t(x)\le\log_2 x+(\kappa-1)C+o(\log x).
+$$
+For instance a bounded number of nonzero binary or ternary digits
+costs zero. Subtraction would let $2^k-1$ cost zero as well. That
+would be false as a growth bound. The [Mathlib proof](../lean-mathlib/CollatzAnalysis/Positive.lean)
+shows where positivity is needed in applying the Subspace Theorem.
+
+This also explains a property of the large jumps above.
+If $4y+1=3^h u$, then $4(y+1)=3+3^h u$. The same reasoning gives
+$T^t(y)\le y^{1+o(1)}u^{\kappa-1}$ for bounded further visits.
+A perfect jump has $u=1$. It can be followed by a logarithmic gain
+even though a further fixed power is impossible. The [formal theorem](../lean-mathlib/CollatzAnalysis/Sparse.lean)
+holds for every shortcut date with the visit bound, including
+dates strictly between landings.

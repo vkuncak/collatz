@@ -1,24 +1,24 @@
 {
   "results": {
-    "entries": 98,
+    "entries": 101,
     "proofs": {
       "lean": 77,
       "written": 8,
       "mixed": 3,
-      "analysis": 10
+      "analysis": 13
     },
-    "linked_lemmas": 265,
+    "linked_lemmas": 268,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 293
+    "expressions": 300
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 141,
-  "public_declarations": 1539,
+  "modules": 142,
+  "public_declarations": 1558,
   "chapters": [
     {
       "module_count": 3,
@@ -171,16 +171,16 @@
       ]
     },
     {
-      "module_count": 25,
-      "public_declaration_count": 230,
+      "module_count": 26,
+      "public_declaration_count": 249,
       "source_coverage_exact": true,
-      "narrative_word_count": 3556,
+      "narrative_word_count": 3806,
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
-      "manifest_sha256": "413c1069d8634f548f2b0e53375e59a4f3377c4e01ec3bab9e828fdda2a2ac25",
-      "html_sha256": "a001f2558dc634b4b84ad16970e807681289036344b72dc4c32f553e64b83047",
+      "manifest_sha256": "67c810c818ab4a9aff1cb217eb510779bf4383882e694ac33e8af0c462d285bc",
+      "html_sha256": "b0063b315d27e7e325c50a1511a056e28defb9e9e64f977392c0ab93edc17944",
       "page": "Chapter11.html",
-      "expressions": 254,
+      "expressions": 271,
       "exercises": [
         "11.1"
       ]
@@ -188,7 +188,7 @@
   ],
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
-    "lemma-index.html": "c5edbdeec93a67e5927d9f2d2feb9864cc2bbd7ffa6e03fb3bd60dcc599dbe10",
-    "results.html": "5852b3ef7d3ba44cb56425dbf568f5aee256be60b19d158e64e4e8895b1d5831"
+    "lemma-index.html": "db6e69e89e4f952dab0fe045996a8d80d6919f7ffe8a86a4f8b626b167f3d029",
+    "results.html": "1fa204b7a8cba73554a43b33f04e9135c8f2b5046eef6fa60c936c09851fa36d"
   }
 }

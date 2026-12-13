@@ -56,6 +56,11 @@ repeat, assuming a distance estimate between powers of two and three.
 See the [seven checks](power_gap_verification.txt). The [separate derivation](../lean-mathlib/CollatzAnalysis/Rhin.lean)
 uses a published lower bound on two logarithms as an explicit input.
 
+[Sums](Collatz/Sums.lean) provides positive representations shared
+between the two projects. The [nine checks](sums_verification.txt)
+cover their arithmetic. See [the exponent-one bound](../research_directions/word-growth-2026-12-13/SPARSE.md)
+for its use in the companion project.
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

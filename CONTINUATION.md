@@ -53,6 +53,14 @@ uses `RhinTwo` from Siefken's statement of Rhin to exclude adjacent
 perfect jumps. Distinguish a loss against the single-jump envelope
 from any absolute upper bound over many visits.
 
+The [non-repetition proof](lean-mathlib/CollatzAnalysis/Rhin.lean)
+is at `677d9ef`. [Positive sums](research_directions/word-growth-2026-12-13/SPARSE.md)
+now give upper exponent one at bounded visits for starts with a
+bounded number of binary or ternary digits and after a perfect
+jump. The explicit input is `SubspaceHeight`. Next, minimize
+the cofactor cost recursively and apply it to the correction of
+a word with an unrestricted number of visits.
+
 ## 13 December 2026 · Realizing the count and size together
 
 [PR #62](https://github.com/vkuncak/collatz/pull/62) follows the merge

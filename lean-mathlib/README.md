@@ -63,6 +63,15 @@ input `RhinTwo` for a different question. It proves the separation
 of powers in the earlier report using the [finite verification](../lean/Collatz/PowerGap.lean)
 and rules out adjacent perfect returns. See the [derivation and citation](../research_directions/word-growth-2026-12-13/PAIR.md).
 
+[Positive.lean](CollatzAnalysis/Positive.lean) states a more general
+instance `SubspaceHeight` of the same Subspace Theorem. It implies
+`SubspaceAtTwo`. The proof of `positive_budget` eliminates exceptional
+relations without requiring the first summand to dominate.
+[Sparse.lean](CollatzAnalysis/Sparse.lean) uses the [shared expansion
+arithmetic](../lean/Collatz/Sums.lean) for new bounds on the growth
+of starting values with few digits and on the next excursions after
+a large landing. See [the proof and scope](../research_directions/word-growth-2026-12-13/SPARSE.md).
+
 Read [the statements and axiom checks](verification.txt) together.
 A parameter of a theorem appears in its type, outside the list reported
 by `#print axioms`. The checks do not supply that parameter.

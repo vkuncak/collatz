@@ -102,6 +102,10 @@
     {
       "path": "Collatz/PowerGap.lean",
       "title": "The distance between two powers"
+    },
+    {
+      "path": "Collatz/Sums.lean",
+      "title": "Writing a start as a sum of powers"
     }
   ],
   "expected_exercises": [

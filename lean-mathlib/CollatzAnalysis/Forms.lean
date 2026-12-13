@@ -1,5 +1,6 @@
 module
 
+public import Collatz.Sums
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -26,16 +27,6 @@ this product below X^(-1/r). No Collatz dynamics enter the hypothesis.
 @[expose] public section
 
 namespace CollatzAnalysis
-
-structure Column where
-  two : ℕ
-  three : ℕ
-  core : ℕ
-  cost : ℕ
-
-def Column.val (a : Column) : ℕ := 2^a.two * 3^a.three * a.core
-
-def Column.valid (a : Column) : Prop := 0 < a.core ∧ a.core ≤ 2^a.cost
 
 abbrev Form := ℤ × (ℕ → ℤ)
 
@@ -166,14 +157,14 @@ theorem separated_budget (st : SubspaceAtTwo) (I : Finset ℕ) (L : Form)
     exact fail.not_ge (Classical.choose_spec (sub E) u h U H t f pos lo hi
       (sep.shrink (Finset.Subset.refl I) le) div rel)
 
-private def col (w : List Column) (i : ℕ) := w.getD i ⟨0,0,0,0⟩
+def col (w : List Column) (i : ℕ) := w.getD i ⟨0,0,0,0⟩
 
-private theorem col_mem {w : List Column} {i : ℕ} (hi : i < w.length) :
+theorem col_mem {w : List Column} {i : ℕ} (hi : i < w.length) :
     col w i ∈ w := by
   simp only [col,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem hi,Option.getD_some]
   exact List.getElem_mem hi
 
-private theorem list_sum (f : Column → ℕ) (w : List Column) :
+theorem list_sum (f : Column → ℕ) (w : List Column) :
     ∑ i ∈ Finset.range w.length, f (col w i) = (w.map f).sum := by
   induction w with
   | nil => simp

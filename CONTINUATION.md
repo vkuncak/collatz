@@ -9,7 +9,12 @@ At an incoming landing of index $k$ the weight $1+v_3(4k+3)$
 pays for every mark in the gap shifted one step to the left.
 Across section points the balance is total weight minus explicit
 losses. Read [the 23 verified results](lean/README.md#landing-weights).
-Control of weight over many returns remains open.
+[Bounded weights](research_directions/landing-weights-2026-12-13/NEGATIVE.md)
+can coexist with long runs of misses. Even
+[arbitrary finite lists of growing jumps](research_directions/landing-weights-2026-12-13/PADDED.md)
+fit inside an interval without new arrivals as the starting
+point varies. Use the actual heights and available time for
+incoming paths to address a fixed start.
 
 ## 13 December 2026 · Comparing the three clocks
 

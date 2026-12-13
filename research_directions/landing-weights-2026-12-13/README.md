@@ -109,6 +109,27 @@ period $P$ has $P+4L<4C$ as well as $V\le C$. A lower bound
 on the total weight is not a lower bound of the same size on
 the number of landings. The weights are unbounded.
 
+## Can a bounded weight force progress?
+
+[The signed example](NEGATIVE.md) has alternating returns of lengths
+4 and 7 with weights 1 and 3, once the first block has passed.
+One pair has seven odd steps, $C=4$, $L=1$, so $t+4L=15$ against
+$4C=16$. The product of the two slopes is $2187/2048>1$.
+This gives arbitrarily many missed decreases with small individual
+weights, even while the set of arrivals from $[1,2x]$ stays fixed
+at exactly 30 sources. Here $x$ is the initial positive input.
+
+[The general construction](PADDED.md) realizes **any finite list**
+of the 27 growing marked jumps from the [ranking note](../optimal-prefixes-2026-12-13/RANKING.md)
+as consecutive misses with no new arrivals on a simple positive
+path. The monitored height and the allowed extra time can both grow.
+A proof that relies on ruling out a finite list solely from those
+conditions cannot succeed. These constructions change the starting
+integer and leave open a bound in terms of that integer. Both are
+written proofs with [signed](check_negative.py) and [general](check_padded.py)
+checks. For the connection to Lee's use of a negative cycle see
+[the signed argument](NEGATIVE.md).
+
 ## Context and verification
 
 The section comes from [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22).

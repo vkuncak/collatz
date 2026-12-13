@@ -11,7 +11,7 @@ that its tree equals the new baseline on main,
 the merge. The lead imported only that change as
 `094eea2f62920d5c9554a11c4ba8ba42a8ec4a3e` and verified tree equality.
 
-This [print edition](lean/book/Collatz-in-Lean.pdf) comes from the merged
+The first [print edition](lean/book/Collatz-in-Lean.pdf) came from the merged
 HTML. Its 341 pages, 218 bookmarks and local links were checked. The
 [reader](lean/book/README.md) includes all indices and the complex
 explorer. Keep HTML and Lean as the authoritative sources.
@@ -27,6 +27,10 @@ previous branch after the merge at `946b9957c121f3fa6406190464fcf13f5e8693bc`.
 The lead carried it over as `5a9bc1721662422239fd3844c45a4c7a200b499f`
 and verified that the sole tree difference is the new README on main.
 No other heads were imported. The print branch is inactive.
+[PR #66](https://github.com/vkuncak/collatz/pull/66) opened with the
+verified remote head `b8a9c036054eac33db834904d03be93303211a78`. It
+contains the ten-step proof and book §§11.42–44. The corresponding
+print edition has 344 pages and 221 bookmarks.
 
 The [ten-step theorem](research_directions/return-rivals-2026-12-13/README.md) is proved.
 For two section starts matching endpoint, balance and number of visits,

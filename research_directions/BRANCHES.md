@@ -22,6 +22,10 @@ previous branch after the merge at `946b9957c121f3fa6406190464fcf13f5e8693bc`.
 The lead carried it over as `5a9bc1721662422239fd3844c45a4c7a200b499f`
 and verified that the sole tree difference is the new README on main.
 No other heads were imported. The print branch is inactive.
+[PR #66](https://github.com/vkuncak/collatz/pull/66) opened with the
+verified remote head `b8a9c036054eac33db834904d03be93303211a78`. It
+contains the ten-step proof and book §§11.42–44. The corresponding
+print edition has 344 pages and 221 bookmarks.
 
 The lead owns the [matching visits](return-rivals-2026-12-13/README.md)
 investigation, Lean and shared reader updates.

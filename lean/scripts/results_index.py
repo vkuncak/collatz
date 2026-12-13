@@ -11,7 +11,27 @@ import render_textbook as reader
 
 
 PAGE = "results.html"
-KINDS = {"lean": "Lean", "written": "Written proof", "mixed": "Written proof with Lean lemmas"}
+KINDS = {"lean": "Lean", "written": "Written proof", "mixed": "Written proof with Lean lemmas",
+         "analysis": "Lean with Mathlib"}
+
+
+def analysis_panel(root: Path, name: str, anchor: str) -> str:
+    """Include a self-contained, offline disclosure from the optional project."""
+    file, _, theorem = name.partition(".")
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", file) or not theorem:
+        raise reader.RenderError(f"Invalid Mathlib reference {name} for {anchor}")
+    path = f"lean-mathlib/CollatzAnalysis/{file}.lean"
+    text = (root / path).read_text(encoding="utf-8")
+    module = reader.parse_module(path, file, text)
+    found = [d for d in module.declarations
+             if d.qualified_name == "CollatzAnalysis." + theorem and not d.is_private]
+    if len(found) != 1:
+        raise reader.RenderError(f"Missing or ambiguous Mathlib declaration {name} for {anchor}")
+    decl = found[0]
+    code = escape(text[decl.start:decl.end].rstrip())
+    return (f'<details class="analysis-code" id="math-{anchor}-{escape(name)}">'
+            f'<summary><code>{escape(theorem)}</code></summary>'
+            f'<p class="scope">{escape(path)}</p><pre><code>{code}</code></pre></details>')
 
 
 def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, output: Path) -> dict:
@@ -33,9 +53,11 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
         seen.add(anchor)
         names = row.get("lean", [])
         source = row.get("source")
-        if not (names or source):
+        analysis = row.get("analysis", [])
+        if not (names or source or analysis):
             raise reader.RenderError(f"No proof for {anchor}")
-        kind = "lean" if not source else "mixed" if names else "written"
+        kind = ("mixed" if names or analysis else "written") if source else (
+            "analysis" if analysis else "lean")
         totals[kind] += 1
         links = []
         for name in names + row.get("subsumes", []):
@@ -45,10 +67,10 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
             entry = entries[name]
             linked.add(name)
             links.append(f'<a href="{escape(entry.target.href(PAGE))}">{escape(name)}</a>')
-        note = ""
+        note = "".join(analysis_panel(book.parents[1], name, anchor) for name in analysis)
         if row.get("subsumes"):
             covered.update(row["subsumes"])
-            note = '<p class="scope">Includes ' + ", ".join(
+            note += '<p class="scope">Includes ' + ", ".join(
                 f'<a href="{escape(entries[name].target.href(PAGE))}">{escape(name)}</a>'
                 for name in row["subsumes"]) + '.</p>'
         if source:

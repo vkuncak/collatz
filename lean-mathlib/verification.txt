@@ -1,0 +1,31 @@
+CollatzAnalysis.absent_anchor {I : Finset ℕ} {E : CollatzAnalysis.Form} {X : ℕ} {f : ℕ → CollatzAnalysis.Column}
+  (large : 0 < X) (small : ∀ i ∈ I, (CollatzAnalysis.mass I E + 1) * (f i).val ≤ X)
+  (vanish : CollatzAnalysis.evalForm I E X f = 0) : E.1 = 0
+'CollatzAnalysis.absent_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.eliminate_dvd {I : Finset ℕ} {L E : CollatzAnalysis.Form} {X : ℕ} {f : ℕ → CollatzAnalysis.Column}
+  {j : ℕ} (mem : j ∈ I) (zero : E.1 = 0) (vanish : CollatzAnalysis.evalForm I E X f = 0) {t : ℕ}
+  (dv : 2 ^ t ∣ CollatzAnalysis.evalForm I L X f) :
+  2 ^ t ∣ CollatzAnalysis.evalForm (I.erase j) (CollatzAnalysis.eliminate L E j) X f
+'CollatzAnalysis.eliminate_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.separated_budget (st : CollatzAnalysis.SubspaceAtTwo) (I : Finset ℕ) (L : CollatzAnalysis.Form) (r : ℕ)
+  (nz : L.1 ≠ 0) (pr : 0 < r) :
+  ∃ K,
+    ∀ (u h U H t : ℕ) (f : ℕ → CollatzAnalysis.Column),
+      0 < u →
+        u ≤ 2 ^ U →
+          u * 3 ^ h ≤ 2 ^ H →
+            CollatzAnalysis.Separated I K (u * 3 ^ h) f →
+              2 ^ t ∣ CollatzAnalysis.evalForm I L (u * 3 ^ h) f → r * t ≤ r * (U + ∑ i ∈ I, (f i).cost) + H
+'CollatzAnalysis.separated_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.list_budget (st : CollatzAnalysis.SubspaceAtTwo) (d r : ℕ) (pr : 0 < r) :
+  ∃ K,
+    ∀ (u h U H t : ℕ) (w : List CollatzAnalysis.Column),
+      w.length ≤ d →
+        0 < u →
+          u ≤ 2 ^ U →
+            K < u * 3 ^ h →
+              u * 3 ^ h ≤ 2 ^ H →
+                (∀ a ∈ w, a.valid ∧ (K + 1) * a.val ≤ u * 3 ^ h) →
+                  2 ^ t ∣ u * 3 ^ h + (List.map CollatzAnalysis.Column.val w).sum →
+                    r * t ≤ r * (U + (List.map CollatzAnalysis.Column.cost w).sum) + H
+'CollatzAnalysis.list_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

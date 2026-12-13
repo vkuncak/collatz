@@ -21,6 +21,7 @@ article:target{box-shadow:inset 3px 0 #41775e;padding-left:.8rem;background:#f0f
 h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inherit;text-decoration:none}h3 a:hover{text-decoration:underline}
 .type{float:right;margin:.1em 0 .5em 1em;color:#275d46;font-size:.74rem;border-radius:.23rem;padding:.16em .6em;background:#dfede2}
 .mixed,.written{color:#71411c;background:#f2e7d8}.body{clear:both}.body p{margin:.55em 0}.theorems{display:flex;gap:.38rem .8rem;flex-wrap:wrap}.theorems a,code{font: .8rem/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.scope{margin:.45em 0;color:#58665b;font-weight:400}.math-display{overflow:auto}.katex{font-size:1.06em}
+.analysis{color:#243f68;background:#e2eaf5}.analysis-code{margin:.18em 0;padding:.08em .6em;background:#edf2f7;border-radius:.2rem}.analysis-code summary{cursor:pointer;color:#243f68}.analysis-code pre{overflow:auto;max-height:68vh;padding:.55rem;background:#fff;line-height:1.3}.analysis-code pre code{line-height:inherit}.scope{overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:620px){body{padding:0 .94rem 3rem}.filters{gap:.38rem}.type{float:none;display:table;margin:0 0 .55em}.math-inline{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}.katex{white-space:normal}.theorems a{min-width:0}nav{font-size:.77rem}}
 @media print{nav,.filters,#total{display:none}article{break-inside:avoid}}
@@ -28,11 +29,11 @@ h3{font-size:1.34rem;font-weight:500;line-height:1.25;margin:0}h3 a{color:inheri
 <nav aria-label="Book navigation"><a href="index.html">Collatz in Lean</a><a href="lemma-index.html">Full lemma index</a></nav>
 <main><header><h1>Results by question</h1>
 <p>This index of non-subsumed results gives the strongest conclusion we have checked for each question in the book. We keep results with different hypotheses, clocks or size bounds separate. These are editorial judgments about subsumption. The <a href="lemma-index.html">full index</a> keeps intermediate lemmas and earlier bounds.</p>
-<p>Open a Lean name to read its statement and proof. Written arguments are identified by their path in the repository. A Lean proof of an implication leaves its hypotheses to be proved.</p></header>
+<p>Open a Lean name to read its statement and proof. Written arguments are identified by their path in the repository. The optional Mathlib project is separate. Its disclosures include the external hypotheses where needed. A Lean proof of an implication leaves its hypotheses to be proved.</p></header>
 <div class="filters">
 <label>Search this index<input id="query" type="search" autocomplete="off" placeholder="Topic or Lean name"></label>
 <label>Chapter<select id="chapter"><option value="">All chapters</option><!-- options --></select></label>
-<label>Proof<select id="kind"><option value="">All proof types</option><option value="lean">Lean</option><option value="written">Written</option><option value="mixed">Written with Lean lemmas</option></select></label>
+<label>Proof<select id="kind"><option value="">All proof types</option><option value="lean">Lean</option><option value="analysis">Lean with Mathlib</option><option value="written">Written</option><option value="mixed">Written with Lean lemmas</option></select></label>
 <button id="clear" type="button">Reset</button></div>
 <p id="total" role="status"><!-- count --> results</p>
 <!-- sections --></main>

@@ -8,7 +8,11 @@ from `7a2bbadf265bdd91b0879988cb4a6338f6c7b555` on
 [PR #63](https://github.com/vkuncak/collatz/pull/63). No other heads
 were imported. Published checkpoint `a812e3c8b171aa4f7d77dd4f23008bd5b9e05b47`
 proves the [exact fixed-time growth test](word-growth-2026-12-13/README.md)
-and two conditional exponent bounds.
+and two conditional exponent bounds. Subsequent checkpoints through
+`08e8ede` cover the maximum just after the bit length, the reader
+index and [arbitrary-depth greedy gaps](word-growth-2026-12-13/GREEDY.md).
+See [fixed visits](word-growth-2026-12-13/BOUNDED.md) for the
+separate Mathlib project and the arithmetic argument.
 
 ## 13 December 2026 · Realizing the count and size together
 

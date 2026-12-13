@@ -217,3 +217,30 @@ The test plus direct gap checks establish coverage at $m=0$ for
 $n=1,\ldots,6$. If this continues for unbounded $n$, the wider blocks
 still give $149/94=1.585+1/9400$. The computation only proves those
 six sizes.
+
+## How many climbs must cooperate?
+
+A way to count is to mark each arrival at $20\bmod 27$, even if it
+repeats an earlier value. Stop anywhere. With any fixed budget of
+marks, the largest possible growth exponent is still $\log_2 3$.
+The single run starting at $2^k-1$ shows why this is sharp even
+with zero marks when $6\mid k$ and we stop at the end of the run.
+Its first two outputs have residues 14 and 8 modulo 27. From
+step three through step $k$ all outputs have residue 26.
+
+Why can we avoid raising the exponent to a power at every return?
+The only stretch that can keep growing indefinitely in the residue
+graph without a mark is a repeated step from 26 to 26. Group the
+intervening portions as whole affine maps. Their additive terms
+may be large, but each costs at most its duration plus a constant
+in binary digits. Those same durations reappear on the other side
+of the divisibility test. The remaining cost is the **total** time
+spent repeating the step from 26 to 26, paid for once from the
+starting value.
+
+The [proof](../research_directions/word-growth-2026-12-13/BOUNDED.md) uses the Subspace Theorem.
+The [optional Lean project](../lean-mathlib/README.md) makes the
+number-theoretic input explicit. This is a restriction on candidates
+for a fixed extra power of growth. Such candidates must visit the
+section an unbounded number of times, even when a bounded number
+of visits permits arbitrarily complicated parity words.

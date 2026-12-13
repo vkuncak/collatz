@@ -69,6 +69,9 @@ def main():
     if len(anchors) != len(results) or anchors != actual:
         raise ValueError(f"Results index mismatch. Missing {anchors-actual}, extra {actual-anchors}")
     for row in results:
+        for name in row.get("analysis", []):
+            if f"math-{row['id']}-{name}" not in pages["results.html"].ids:
+                raise ValueError(f"Missing Mathlib disclosure for {name}")
         for name in row.get("lean", []) + row.get("subsumes", []):
             if not any(a == "decl-Collatz." + name for _, a in pages["results.html"].links):
                 raise ValueError(f"Missing results link for {name}")

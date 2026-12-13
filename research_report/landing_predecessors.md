@@ -144,3 +144,10 @@ extra condition remains compatible with unbounded $m^h(z)/M_h(z)$.
 version via an actual competing path. The real-power estimate uses
 the written single-landing bound. The earlier many-intermediate
 separation has a separate multiplicity conclusion.
+
+At every fixed $h\ge2$ the limsup of
+$\log(m^h(z)/M_h(z))/\log z$ is exactly $1-1/\kappa$.
+The [bounded-visit estimate](../research_directions/word-growth-2026-12-13/BOUNDED.md#5-application-to-inverse-optimization)
+controls the optimal path up to the penultimate state, while each
+step of greedy inversion costs at most a constant factor. For
+$h>2$ the exponent statement allows a subpower loss.

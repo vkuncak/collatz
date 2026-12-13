@@ -206,3 +206,27 @@ The Lean theorem `wide` gives the power comparison with exponent
 $149/94=1.585+1/9400$ for hits with $m\le100n$ in this variant.
 The phase argument and numerical certificates are outside Lean.
 The averaging result permits every short initial length to fail.
+
+## A uniform bound for finitely many visits
+
+For fixed $J$, all endpoints $y=T^t(x)$ with at most $J$ visits
+to $20\bmod 27$ in steps $1,\ldots,t$ satisfy
+$y\le x^{\kappa+o(1)}$, where $\kappa=\log_2 3$. Even if long
+ordinary pieces contain unboundedly many switches, only $4J+4$
+affine offsets are needed. The rational Subspace Theorem, applied
+once to the whole list with induction on exceptional relations,
+bounds the total length of the $26\to26$ stretches. If $y\ge x^\delta$
+for fixed $\delta>0$, then with $P$ steps outside those stretches,
+$$
+ \log_2(y+1)\le\kappa\log_2(x+1)-\kappa(\kappa-1)v_3(x+1)
+ -(1-\kappa/2)P+o(\log x).
+$$
+The [derivation and sharp families](../research_directions/word-growth-2026-12-13/BOUNDED.md)
+give equality of upper exponents for every fixed positive number
+of landings in either coordinate. Compare the
+[parity-complexity arguments](sections/paper173_descent.tex) and
+[the earlier dictionary bound](../research_directions/shifted-runs-2026-12-12/DICTIONARY.md).
+The dimension depends on the visit count. No estimate uniform in
+that count is claimed. The [Mathlib proof](../lean-mathlib/README.md)
+checks the elimination and finite divisibility bound with the special
+case of the external theorem as a parameter.

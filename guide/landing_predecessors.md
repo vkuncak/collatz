@@ -140,3 +140,11 @@ grow, at any fixed depth of at least two. Lean checks the
 [arbitrary-depth construction](../lean/Collatz/GreedyGap.lean).
 This minimum for a given endpoint differs from the
 [maximum at a given time](coordinated_climbs.md).
+
+The [fixed-visit theorem](coordinated_climbs.md#how-many-climbs-must-cooperate)
+even tells us the exponent of the worst possible error. At each
+fixed depth at least two, the ratio can reach $y^{1-1/\log_2 3}$
+up to a constant for infinitely many targets $y$, and no sequence
+can improve the exponent. Minimizing the last jump alone already
+gives an upper bound on the penultimate state of the greedy path.
+Apply the growth theorem to the competing path up to that time.

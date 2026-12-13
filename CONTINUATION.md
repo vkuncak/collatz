@@ -28,6 +28,14 @@ law for a restricted set of positions. Prefix tests can use the
 digits of the **length**. Their number is logarithmic in the length,
 which limits this approach alone.
 
+The [arbitrary-depth greedy gap](research_directions/word-growth-2026-12-13/GREEDY.md) is
+at `08e8ede`. The [bounded-visit argument](research_directions/word-growth-2026-12-13/BOUNDED.md)
+bounds the exponent at **every fixed return depth** by $\log_2 3$
+and identifies the worst-case exponent of the greedy error.
+[The separate project](lean-mathlib/README.md) isolates the
+Subspace Theorem and checks the arithmetic induction. The next
+target is a growing number of arrivals with controlled source size.
+
 ## 13 December 2026 · Realizing the count and size together
 
 [PR #62](https://github.com/vkuncak/collatz/pull/62) follows the merge

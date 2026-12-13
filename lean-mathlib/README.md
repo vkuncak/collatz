@@ -1,0 +1,53 @@
+# Collatz with Mathlib
+
+Use this second Lake project for the steps involving real analysis,
+finite sets of exceptions and number theory. It depends on
+[the elementary development](../lean/README.md), which can still be
+built on its own with no Mathlib dependency. Both use Lean 4.37.0-rc1.
+The [manifest](lake-manifest.json) pins the corresponding Mathlib
+release candidate.
+
+## What is checked
+
+[Forms.lean](CollatzAnalysis/Forms.lean) isolates one external input,
+`SubspaceAtTwo : Prop`. It is the rational Subspace Theorem with a
+single linear combination at the place 2. The local-product calculation
+and reference are in [the written argument](../research_directions/word-growth-2026-12-13/BOUNDED.md#2-the-arithmetic-step).
+The finite list of exceptional relations may include relations solely
+among the smaller coordinates. The proof of `separated_budget` eliminates
+one variable at a time in that case. The dimension, coefficients and
+requested precision are fixed before the cutoff is chosen.
+`list_budget` specializes to sums with a bounded number of terms.
+Both take the theorem as an **explicit argument**. No global axiom
+is introduced. Float or real logarithms are unnecessary for this step.
+
+Read [the statements and axiom checks](verification.txt) together.
+A parameter of a theorem appears in its type, outside the list reported
+by `#print axioms`. The checks do not supply that parameter.
+
+## Reproduce
+
+From this directory with the checked-in manifest, populate the package
+cache and build. The optional list of modules avoids fetching all of
+Mathlib's precompiled files.
+
+```sh
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics \
+  Mathlib.Analysis.SpecialFunctions.Log.Base \
+  Mathlib.Tactic.Linarith \
+  Mathlib.Tactic.FieldSimp \
+  Mathlib.Tactic.Positivity \
+  Mathlib.Tactic.GCongr \
+  Mathlib.Tactic.Ring \
+  Mathlib.Tactic.NormNum \
+  Mathlib.Data.Nat.Choose.Bounds \
+  Mathlib.NumberTheory.Padics.PadicVal.Basic
+lake build
+lake env lean Check.lean
+```
+
+[Check.lean](Check.lean) produces the checked-in verification output.
+For the fast development alone use `cd ../lean` and its usual commands.
+The HTML reader includes direct disclosures for selected Mathlib
+statements and proofs. Its generator reads the source files directly
+and does not run either compiler.

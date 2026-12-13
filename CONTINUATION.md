@@ -1,5 +1,34 @@
 # Research continuation checkpoint
 
+## Reading, resuming and publishing
+
+Start with [Collatz in Lean](https://vkuncak.github.io/collatz/).
+The [extended research map](historical/first-public-edition.md) preserves
+the first edition's reading order, earlier targets and
+[verification commands](historical/first-public-edition.md#verify).
+For current work use the [guide](guide/README.md), [report](research_report/README.md)
+and [agent instructions](AGENTS.md). In particular, preserve the original
+smaller-source target in the `20 mod 27` induction and test the
+`v_3(x−20)=17` family even when a density estimate improves.
+
+[PR #66](https://github.com/vkuncak/collatz/pull/66) adds the
+[Pages workflow](.github/workflows/pages.yml). Follow the
+[staging and verification steps](lean/book/README.md#github-pages)
+when updating the book. Run the [Lean checks](lean/README.md) for
+mathematical changes and `python3 tools/check_historical.py` for
+the relocated files. Three earlier validators compare entire snapshots.
+Replay each in a separate checkout at the indicated commit with full
+history, including the archived branch heads for the consolidation.
+
+| Snapshot | Command from that checkout's root |
+|---|---|
+| [Guide](https://github.com/vkuncak/collatz/tree/9f48e049886188959f43baecd367dd60c5f99a31) | `python3 guide/validate.py` |
+| [Report](https://github.com/vkuncak/collatz/tree/fd7a73bc099b11c8e57a134a18887daa99a6d1e4) | `python3 research_report/check_sources.py` |
+| [Consolidation](https://github.com/vkuncak/collatz/tree/95abeae77084b9ba9130c5ee426ea4e5318d18b1) | `python3 tools/check_consolidation.py` |
+
+All three passed at those revisions. Later Lean edits and report
+editions change the recorded hashes. Preserve the original manifests.
+
 ## 13 December 2026 · Matching section arrivals
 
 The user merged [#64](https://github.com/vkuncak/collatz/pull/64)

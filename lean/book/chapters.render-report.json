@@ -106,7 +106,7 @@
     "earlier": 464,
     "research": 514,
     "original": 137,
-    "history": 49,
+    "history": 50,
     "supplements": 4,
     "report": 192
   },
@@ -304,6 +304,6 @@
     "results.html": "9f2ceae8321cc9793026a69474b96f48559c12dd13dc60a45c0beb8068895571",
     "related-work.html": "42188d0791b94784f40377df0ddd0fb9ca21f79bb3d220a06fa07be1eb7b579c",
     "statements.html": "899365c388a8c426a5358dd22fc23257d150e6d0c2979e541cec08eec90066de",
-    "sources.html": "7ec59ea2cebcac31570ecfe74478bf84c02db08be3190ab52853370b7e466367"
+    "sources.html": "d2f3d9bdfec0641f2cf54b3a58a2ed0ca2c36bae830a17d52889ec5438c13753"
   }
 }

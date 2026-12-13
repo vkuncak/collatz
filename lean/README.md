@@ -29,6 +29,15 @@ The 280-step example has independent forward and divisibility proofs. The [finit
 are written proofs. Reproduce the [eighteen axiom checks](coordinated_verification.txt)
 with `lake build Collatz.Coordinated` and `lake env lean CheckCoordinated.lean`.
 
+[Realize](Collatz/Realize.lean) discharges the count hypothesis in two
+ways. `count_witness` works at any $m,n$ without a size bound.
+`exists_gain` gives the count, the exact $m+17n$ bit length and the
+integer gain together for every $n>0$, choosing $m$ in any interval
+of $2^{20n-4}$ consecutive nonnegative integers. `prescribe` allows an
+arbitrary parity suffix. The linear bound $m\le100n$ remains open for
+unbounded $n$ with the required size. Run `lake build Collatz.Realize`
+and `lake env lean CheckRealize.lean` for [six axiom checks](realize_verification.txt).
+
 ## Two long climbs
 
 [PeakTail](Collatz/PeakTail.lean) proves the shifted exponential

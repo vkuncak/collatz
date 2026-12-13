@@ -19,7 +19,7 @@ definitions and theorems. The conjecture is open.
 | --- | --- | --- |
 | [1](Chapter01.html) | Does taking a shortcut change whether we reach 1? | [Basic](../Collatz/Basic.lean), [Trace](../Collatz/Trace.lean) |
 | [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean) |
-| [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean), [Coordinated](../Collatz/Coordinated.lean) |
+| [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean), [Coordinated](../Collatz/Coordinated.lean), [Realize](../Collatz/Realize.lean) |
 | [4](Chapter04.html) | What does a finite search certify? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean) |
 | [5](Chapter05.html) | How sparse can a sufficient set be? | [Sparse](../Collatz/Sparse.lean) |
 | [6](Chapter06.html) | Which inputs can share a first landing? | [MinimumRules](../Collatz/MinimumRules.lean) |

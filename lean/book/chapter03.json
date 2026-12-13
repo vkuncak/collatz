@@ -26,6 +26,10 @@
     {
       "path": "Collatz/Coordinated.lean",
       "title": "Coordinating many climbs"
+    },
+    {
+      "path": "Collatz/Realize.lean",
+      "title": "Finding a start that realizes the gain"
     }
   ],
   "expected_exercises": [

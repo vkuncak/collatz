@@ -90,6 +90,34 @@ offset 2. No choice for the remaining two blocks works at $m=0$.
 A lead of five steps suffices. The [search](../research_directions/coordinated-climbs-2026-12-13/README.md)
 can reproduce both answers. Try allowing the first fall to move as well.
 
+## Can we always get the right number of odd steps?
+
+Yes. Start with $2^n(2^{m+19n}-1)$. We remove the $n$ trailing zeros
+by halving, then climb for $m+19n$ steps. That gives just the right
+count. The difficulty is that this start has $m+20n$ bits for $n>0$,
+which spends the three bits per block we wanted to save.
+
+Here is a way to save those bits when we can choose $m$. Fix $n>0$
+and try just the starts
+
+$$
+ x=2^m(2^{17n-1}+20)-1.
+$$
+
+Each has $m+17n$ bits. Prescribe the fall at position 2 in each
+block. After $m$ initial rises the shifted value $x+1$ has changed
+to $3^m(2^{17n-1}+20)$. The first five requested steps work for
+odd $m$. For each additional step there is a choice of keeping $m$
+or adding a power of two. The two choices preserve all the parities
+already fixed and give opposite next parities. Choose the one we need.
+
+[Lean proves](../lean/Collatz/Realize.lean) that this always works.
+For every $n$ we get a start with the promised factor $(9/8)^n$.
+The price is that $m$ can be large. With $n=1$ this particular recipe
+gives $m=45811$, although the earlier twenty-step example worked at
+$m=0$ by allowing a different start. This is why the freedom to
+choose the starting residue and the fall positions still matters.
+
 ## Letting all the falls move together
 
 Imagine putting all the possible starting residues on a circle.

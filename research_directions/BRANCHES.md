@@ -1,5 +1,16 @@
 # Consolidated branch map
 
+## 13 December 2026 · Realizing the count and size together
+
+After verifying #61's head in the merged ancestry, the lead branched
+from `fd2d174bbc03d0b1189aa776c195b977a740ced4` on
+`research/realizing-climbs-2026-12-13` for
+[PR #62](https://github.com/vkuncak/collatz/pull/62). No other heads
+were imported. Published checkpoint `bc8f1f1` proves
+[existence for each block count](../lean/Collatz/Realize.lean) with
+a freely chosen lead and updates Chapter 3, the guide and the report.
+A linear bound on the lead remains open for unbounded block counts.
+
 ## 13 December 2026 · Coordinated climbs
 
 After #60 merged, the lead branched from `40838e0` on

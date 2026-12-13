@@ -1,6 +1,15 @@
 # Collatz reduction certificates and rational coverage
 
-[Read the 600-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+[Read the 605-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
+
+**Part XIII, pages 481–485**, continues the [600-page edition](https://github.com/vkuncak/collatz/tree/6326e3cd2207a630d2dde2fb1f9e5d42c9241efd/research_report). The [new proofs](sections/optimal_prefixes.tex) separate a sufficient condition checked in Lean from the open task of verifying its premise. See the [Lean inventory](../lean/README.md#optimal-prefixes) and [literature comparison](../research_directions/optimal-prefixes-2026-12-13/RELATED.md).
+
+| Pages | Question | Result |
+|---|---|---|
+| 481–482 | How long do we have to test one source? | §90 proves a sufficient linear horizon in its bit length, including repeated laps. |
+| 482–483 | Can optimality outlast the input bits? | §91 gives powers of two past the factor $4/3$ and indices of binary weight two with any prescribed later factor. |
+| 483–484 | What can two paths share before meeting? | §92 gives the signed orbit, an edit bound and three tests under a physical floor for one aligned mismatch. |
+| 484–485 | How rare are these prefixes and entry dates? | §93 proves the same root under two simultaneous minima and bounds first entries at fixed charge. |
 
 **Part XII, pages 475–480**, follows the [594-page edition](https://github.com/vkuncak/collatz/tree/6ecda36918e14a55f3557c481b76c067361ec8ac/research_report). Read [the new sections](sections/inverse_competition.tex) alongside the [literature comparison](../research_directions/inverse-competition-2026-12-13/LITERATURE.md) and [Lean inventory](../lean/README.md#inverse-competition).
 
@@ -74,6 +83,6 @@ python3 tools/check_historical.py
 bash research_report/build.sh
 ```
 
-The [source manifest](source_manifest.json) pins 1,470 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/b714e8dee13b23d0b893ebb4d3773f1cf7b9a30f). The [build record](report_validation.json) covers all 190 TeX inputs, including all 519 statement and 495 proof environments of the preceding edition verbatim. The present totals are 529 and 505 respectively.
+The [source manifest](source_manifest.json) pins 1,489 paths at [the research checkpoint](https://github.com/vkuncak/collatz/tree/24f929377544ae616865df9eac5d38e6b4b05648). The [build record](report_validation.json) covers all 191 TeX inputs, including all 529 statement and 505 proof environments of the preceding edition verbatim. The present totals are 537 and 513 respectively.
 
 The [sparse verification](../lean/sparse_verification.txt) and [modification verification](../lean/modification_verification.txt) are separate Lean 4.37.0-rc1 runs. That earlier replay covers 38 modules. Part X uses [the shifted-run receipt](../lean/shift_verification.txt) and the separate [interval](../lean/prefix_merge_verification.txt) and [lifting](../lean/prefix_lift_verification.txt) replays. The [new proof notes and commands](../research_directions/sparse-descent-2026-12-12/README.md) identify the finite certificates and the ordinary mathematical arguments. Historical integrity checks do not rerun the historical Lean projects or any external verification of convergence.

@@ -11,7 +11,7 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \hypersetup{
   colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={Collatz Reduction Certificates: Inverse Competition and Exact Rates},
+  pdftitle={Collatz Reduction Certificates: Optimal Prefixes and Finite Horizons},
   pdfauthor={Collatz Ordinal Research Project},
   pdfsubject={Pointwise restrictions, affine comparisons and relative density in Collatz dynamics}
 }
@@ -40,7 +40,7 @@
 \DeclareMathOperator{\bitlen}{bitlen}
 \DeclareMathOperator{\Inv}{Inv}
 \DeclareMathOperator{\Cov}{Cov}
-\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/b714e8dee13b23d0b893ebb4d3773f1cf7b9a30f/}
+\newcommand{\repobase}{https://github.com/vkuncak/collatz/blob/24f929377544ae616865df9eac5d38e6b4b05648/}
 % Preserve logical source labels while linking their archived paths at this snapshot.
 \newcommand{\sourcepath}[1]{\ifcsname sourceshift@#1\endcsname\csname sourceshift@#1\endcsname\else#1\fi}
 \expandafter\def\csname sourceshift@CHECKPOINT_CYCLE12.md\endcsname{historical/CHECKPOINT_CYCLE12.md}
@@ -50,12 +50,12 @@
 \expandafter\def\csname sourceshift@NEXT_CYCLE13_NOTES.md\endcsname{historical/NEXT_CYCLE13_NOTES.md}
 \newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source: }
   \href{\repobase\sourcepath{#1}}{\nolinkurl{#1}}.}\par\smallskip}
-\newcommand{\snapshot}{\texttt{b714e8dee13b}}
+\newcommand{\snapshot}{\texttt{24f929377544}}
 \title{Collatz Reduction Certificates\\and Rational Coverage\\[6pt]
-  \large Inverse competition and exact rates}
+  \large Optimal prefixes and finite horizons}
 \author{Collatz Ordinal Research Project\\[3pt]
   \small Foundations, established results, and remaining proof obligations}
-\date{13 December 2026\\[3pt]\small First records, smaller sources and odd images\\
+\date{13 December 2026\\[3pt]\small Finite tests, sparse sources and mergers\\
   \small Research snapshot \snapshot}
 
 \begin{document}
@@ -86,7 +86,9 @@ Part XI specifies two clocks on terminating paths, rules out ranks
 based on fixed digit windows and bounds the deficit on least record
 paths independently of depth. Part XII sharpens the deficit to one,
 embeds arbitrary words on least paths and determines the exponential
-rates for least sources and distinct odd images.
+rates for least sources and distinct odd images. Part XIII gives
+a sufficient finite test at each index, examples that survive
+past the input bits and a signed description of mergers.
 
 The original universal convergence problem remains open. We distinguish
 it from convergence after sparse changes to the map, for which Part IX
@@ -105,7 +107,7 @@ validation are supplied alongside this document in
 \normalsize
 \newpage
 \begingroup
-\small
+\linespread{0.975}\small
 \setlength{\parskip}{0pt}
 \setcounter{tocdepth}{2}
 \tableofcontents
@@ -235,6 +237,10 @@ validation are supplied alongside this document in
 \clearpage
 \part{Inverse competition and exact rates}
 \input{sections/inverse_competition}
+
+\clearpage
+\part{Optimal prefixes and finite horizons}
+\input{sections/optimal_prefixes}
 
 \clearpage
 \part*{Appendices}

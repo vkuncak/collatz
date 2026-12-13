@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "research_snapshot": "b714e8dee13b23d0b893ebb4d3773f1cf7b9a30f",
-  "scope": "Previous research paths plus the inverse competition, entropy and record density arguments and new Lean modules. Previous versions of changed files remain accessible via the prior manifest.",
+  "research_snapshot": "24f929377544ae616865df9eac5d38e6b4b05648",
+  "scope": "Previous research paths plus the optimal prefix, merger and density arguments and new Lean modules. Previous versions of changed files remain accessible via the prior manifest.",
   "sources_sha256": {
     "CHECKPOINT_CYCLE12.md": "3ffc6faab4ff24bd5f9daf05974c6aa9487ab9c6f9f4a1162e5f66fa59db722a",
     "COUNTEREXAMPLE_BOUNDS.md": "56dbda67105d681f6006cb7dc660d09c7ca53cd4ca17220ecae34c21926aa383",
@@ -1183,7 +1183,7 @@
     "lean/Collatz/Loops.lean": "b677cfb6648a5c9c51e53151d5ad8e4fd06ae412a6686fd3143c50682f308f3c",
     "lean/Collatz/Rank.lean": "c0ef8d85164e3ab832a272dca6c9d65bba94f6114a6541ee5ffc34575c8ce188",
     "lean/Collatz/Return.lean": "5c39487890df0416b56d71b55307afd2c351d77359286f98874d97550d209c3c",
-    "lean/README.md": "8a985993ad858421b162e5cc26e75240194e248ba352921bd02c0120a10b2e45",
+    "lean/README.md": "786785e4674765ac883690a1ffcc841620c47a3902f28d946bd61edf07c68f13",
     "lean/lake-manifest.json": "360c58abd7ff3beda1334481178676547c6a0381e90cba7a7a57e74f3e6571f7",
     "lean/lakefile.toml": "b2b9a6bc90b811ab8a77063599a4b540d11f1b87210ac0a5ab5a01d8d05d75b1",
     "lean/lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
@@ -1472,7 +1472,26 @@
     "research_directions/inverse-competition-2026-12-13/check_correction.py": "d7668745246243922f214c998df4f66683c51bd49996432d487a52e730fc7bcf",
     "research_directions/inverse-competition-2026-12-13/check_least_growth.py": "a84573f31efdc76fd53d54ed992e2e0aa138fd0960f7f41b7d66bcd4943bf3d1",
     "research_directions/inverse-competition-2026-12-13/check_padding.py": "fbaaa2243177b8caafb256cbf64ec1e893bca746b3517fa6f8ea72f8efe5b00b",
-    "research_directions/inverse-competition-2026-12-13/check_rates.py": "68205f1bd040b0e68eb3fec2265a0f6eb77335a60c90cafefbdbc22261ce9d74"
+    "research_directions/inverse-competition-2026-12-13/check_rates.py": "68205f1bd040b0e68eb3fec2265a0f6eb77335a60c90cafefbdbc22261ce9d74",
+    "lean/CheckOptimum.lean": "027fa8a1eb46c47211fbe1a607d7e3ba5d335d3f2e63bc37f3cff65d55086009",
+    "lean/Collatz/Gain.lean": "a241d9eb15e844a8561d2c08c5a4e76c9d3e1ad222deedcd21b6d15b8333e1ef",
+    "lean/Collatz/Horizon.lean": "9ba0e222bc98d21dd4b3a143b3759c96674b618d44c9329824d9532a8cf93f7b",
+    "lean/Collatz/Inflation.lean": "d622869da7e0637a917a2d2eb3e852cb58179c852b8436b9c4fe0684e8e3e6aa",
+    "lean/Collatz/Optimum.lean": "bda4f4e738d0af06e6aad7ff7e5ce7bb04fc2244eeeddc039a5ef72c7354c53d",
+    "lean/Collatz/PowerLift.lean": "72b995e4899d499057206b52f5e20d27c13ccf183ff089bdcc344241e5a08193",
+    "lean/Collatz/Premerge.lean": "e2a4b5fe7ea7f2d07b90a2ea5697b3dd95c1884ca5da9703bcdfe8232630ef5e",
+    "lean/optimum_verification.txt": "b78e41601f439860d8e4b0ea41e4e5f2e90cf1247eebaad7f0e7432fce206568",
+    "research_directions/optimal-prefixes-2026-12-13/BEYOND.md": "9c1abc1a3fa5d68c15ec4ce781242e015063bf2f58b0abba112f64798a7c85f6",
+    "research_directions/optimal-prefixes-2026-12-13/CYCLE.md": "f7cc1cd1a4746c0b88d1bdc704d43f5e83fe9d2d5e83a565c0344b80cea2f510",
+    "research_directions/optimal-prefixes-2026-12-13/DIMENSION.md": "1c73fd4b60b545502e24e36193184ef2ec9848b684713c032fc15a29304e8c4c",
+    "research_directions/optimal-prefixes-2026-12-13/EDIT.md": "8fa52bd25a8dbed5d240e170e515415ca575774c12bdf08c22304fb9a5f3128c",
+    "research_directions/optimal-prefixes-2026-12-13/ENTRIES.md": "f0cbfd52183bb65afaf70da9fe38650979dcfe9faf0a261cba5db5753d2cd8ab",
+    "research_directions/optimal-prefixes-2026-12-13/README.md": "b6fa4c16dcf9b3a7bdb75b6c1bfe57dafb1623fcaedc36223a203689a9649c6f",
+    "research_directions/optimal-prefixes-2026-12-13/RELATED.md": "7b0bcb6e0f218eadc966ef8536dc0489bfb0b5937dfb6604382a54949d3b0124",
+    "research_directions/optimal-prefixes-2026-12-13/UNIFORM.md": "8d0b0a3ef173b2d8698201658ccd66cb7b9fc4479baeb18e06e4aabb7cc995f1",
+    "research_directions/optimal-prefixes-2026-12-13/check_beyond.py": "ddca7ee94d8e3a3298ad86dafbdecc5376fa482c5ec3d9801d78bc693ca9cbbe",
+    "research_directions/optimal-prefixes-2026-12-13/check_cycle.py": "e1cf014d8e1d50b783770813f9940d8a48c7ee3f9a87e9adf2179ec51d734c80",
+    "research_directions/optimal-prefixes-2026-12-13/check_edit.py": "8ef816b9289a48c93cf5800fd8d20c738c9f3a88019dee87bae447652e1ea33c"
   },
   "formal_receipts": [
     "collatz_ordinal/formal/verification_receipt.json",
@@ -2130,5 +2149,15 @@
     "new_paths": 25,
     "lean_receipt": "lean/competition_verification.txt",
     "status": "Incremental Lean checks for the named theorems. The tail classification, correction, entropy and rate proofs are written mathematics."
+  },
+  "optimal_prefixes": {
+    "part": "XIII",
+    "previous_manifest": "6326e3cd2207a630d2dde2fb1f9e5d42c9241efd:research_report/source_manifest.json",
+    "previous_hashes": {
+      "lean/README.md": "8a985993ad858421b162e5cc26e75240194e248ba352921bd02c0120a10b2e45"
+    },
+    "new_paths": 19,
+    "lean_receipt": "lean/optimum_verification.txt",
+    "status": "Incremental Lean checks for the named theorems. The cycle refinements, prefix counts, sparse examples, entry estimates and one-mismatch classification are written mathematics."
   }
 }

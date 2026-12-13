@@ -1,5 +1,43 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Coordinated climbs
+
+After [PR #60](https://github.com/vkuncak/collatz/pull/60) merged at
+`40838e0`, [PR #61](https://github.com/vkuncak/collatz/pull/61) began
+on `research/coordinated-climbs-2026-12-13`. The [reader](lean/book/README.md)
+now opens any item in one click. At `65d28b1` the duplicate ZIP was
+removed from the tree. It is an optional local export under `lean/.lake`.
+
+**Question.** Are there unbounded positive starts $x$ with some
+shortcut iterate above $x^{1.585+\epsilon}$ for fixed $\epsilon>0$?
+Still open. Start with the [guide](guide/coordinated_climbs.md) and
+[report supplement](research_report/coordinated_climbs.md).
+
+* `30fbdcd` gives [coordinated climbs at almost every bit length](research_directions/coordinated-climbs-2026-12-13/DENSITY.md).
+  The gain over $x^{\log_2 3}$ is a power of the logarithm of $x$.
+  A 238-bit example reaches 380 bits with fourteen falls by step 280.
+* `58bcb35` proves [upper and lower bounds on windows](research_directions/coordinated-climbs-2026-12-13/WINDOW.md).
+  Covering every prescribed word requires exponentially many choices.
+  For a fixed exponent we need one word in a short window.
+* `d0426e0` gives [a sufficient test directly at zero](research_directions/coordinated-climbs-2026-12-13/PHASES.md)
+  with 512 choices per fall. Coverage holds at $m=0$ for $n=1,\ldots,6$.
+  The exceptional fraction over a period is exponentially small.
+  The period is exponentially longer than the required initial window.
+* [Coordinated.lean](lean/Collatz/Coordinated.lean) includes `word_iff`
+  for arbitrary parity lists and independent proofs of the example by
+  forward iteration and divisibility. [Eighteen checks](lean/coordinated_verification.txt)
+  use only standard axioms. The Fourier arguments are written proofs.
+  Run `python3 -B check.py` and `python3 -B phases.py` in the
+  [research directory](research_directions/coordinated-climbs-2026-12-13/README.md) to regenerate both receipts.
+
+**Next.** For the wide blocks, if no $m\le100n$ works then at every such
+$m$ some common $1\le h<2^{3n+2}$ must align more than $n/4-1$ rows
+above amplitude $1/16$. The frequency may vary with $m$. Study these
+simultaneous constraints using the exact neighboring-row recurrence.
+Failure of the sufficient fourth moment test alone does not imply
+a missed arc. Increasing the full-period success fraction alone cannot
+rule out an initial cluster of exceptions.
+
 ## 13 December 2026 · Collatz in Lean
 
 [PR #60](https://github.com/vkuncak/collatz/pull/60) continues the same

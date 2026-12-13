@@ -307,4 +307,138 @@ theorem wide {x n m : Nat} (pos : 0 < x) (hn : 0 < n) (cap : m ≤ 100*n)
     x^149 < (walk (m+516*n) x)^94 := by
   exact score (p := 94) (q := 55) pos size (by omega)
 
+/-!
+## Checking a whole parity word by one congruence
+
+Instead of guessing $x$ and running the walk, prescribe a list $w$
+of input parities, with true for odd. Let $h$ be the number of true
+entries. A single test characterizes all starts that follow the list.
+
+$$
+ 2^{|w|}\ \mid\ 3^h(x+1)+C(w).
+$$
+
+To compute $C$, read the list from right to left starting at zero.
+Double the running value for each entry. At each even entry also add
+three to the power of the number of odd entries already seen.
+
+Why does the test work? The shifted value $x+1$ becomes $3(x+1)/2$
+at an odd step and $(x+2)/2$ at an even step. The lowest bit of the
+test forces the correct first parity. Once that holds, cancel a
+factor of two to obtain the test for the tail starting at $T(x)$.
+For example, two odd inputs followed by an even input require
+$8\mid9(x+1)+4$, or $x\equiv3\bmod8$. Our example $116507$
+satisfies this and lands at $131071$ after those three steps.
+
+The formula also explains why the search splits into separate rows.
+Divide by $3^h$ modulo $2^{|w|}$. An even input at time $t$ contributes
+$2^t/3^s$ to the divided correction when $s$ earlier inputs were odd.
+In the twenty-step construction, $s=19j+i$ for offset $i$ in block
+$j$. Earlier choices of the fall positions have disappeared.
+-/
+
+def matchesWord : Nat → List Bool → Prop
+  | _, [] => True
+  | x, b :: w => x % 2 = b.toNat ∧ matchesWord (T x) w
+
+def rises : List Bool → Nat
+  | [] => 0
+  | b :: w => b.toNat + rises w
+
+def correction : List Bool → Nat
+  | [] => 0
+  | true :: w => 2 * correction w
+  | false :: w => 2 * correction w + 3 ^ rises w
+
+def numerator (x : Nat) (w : List Bool) : Nat :=
+  3 ^ rises w * (x+1) + correction w
+
+private theorem first_bit {x : Nat} {b : Bool} {w : List Bool}
+    (h : 2 ∣ numerator x (b :: w)) : x % 2 = b.toNat := by
+  have odd (a : Nat) : 3^a % 2 = 1 := by
+    rw [Nat.pow_mod, show 3%2 = 1 from rfl, Nat.one_pow]
+  rw [Nat.dvd_iff_mod_eq_zero, numerator, Nat.add_mod, Nat.mul_mod, odd] at h
+  specialize odd (rises w)
+  cases b <;> simp [correction] at h ⊢ <;> omega
+
+private theorem cancel_first {x : Nat} {b : Bool} (w : List Bool)
+    (p : x % 2 = b.toNat) :
+    numerator x (b :: w) = 2 * numerator (T x) w := by
+  cases b with
+  | false =>
+    have e : x+2 = 2*(T x+1) := by
+      simp at p
+      unfold T
+      split <;> omega
+    simp [numerator, correction, rises]
+    grind
+  | true =>
+    have e : 3*(x+1) = 2*(T x+1) := by
+      simp at p
+      unfold T
+      split <;> omega
+    simp [numerator, correction, rises, Nat.pow_add]
+    grind
+
+theorem word_iff (x : Nat) (w : List Bool) :
+    matchesWord x w ↔ 2^w.length ∣ numerator x w := by
+  induction w generalizing x with
+  | nil => simp [matchesWord]
+  | cons b w ih =>
+    rw [matchesWord, List.length_cons, Nat.pow_succ']
+    constructor
+    · rintro ⟨p,h⟩
+      rw [cancel_first w p]
+      exact Nat.mul_dvd_mul_left 2 ((ih _).mp h)
+    · intro h
+      have p := first_bit (Nat.dvd_trans (Nat.dvd_mul_right _ _) h)
+      rw [cancel_first w p] at h
+      exact ⟨p,(ih _).mpr ((Nat.mul_dvd_mul_iff_left (by decide : 0 < 2)).mp h)⟩
+
+theorem word_count {x : Nat} {w : List Bool} (h : 2^w.length ∣ numerator x w) :
+    oddCount w.length x = rises w := by
+  replace h := (word_iff x w).mpr h
+  induction w generalizing x with
+  | nil => rfl
+  | cons b w ih =>
+    rw [matchesWord] at h
+    rw [List.length_cons, oddCount, h.1, ih h.2, rises]
+
+/-!
+## Joining two lists
+
+Appending a suffix with $r$ odd inputs multiplies the earlier correction
+by $3^r$. The contribution of the suffix is shifted left by the entire
+length of the prefix. This is why we can precompute the two halves of
+a search separately when the number of odd inputs in the suffix is fixed.
+-/
+
+theorem rises_append (u v : List Bool) :
+    rises (u ++ v) = rises u + rises v := by
+  induction u with
+  | nil => simp [rises]
+  | cons b u ih => simp [rises, ih, Nat.add_assoc]
+
+theorem correction_append (u v : List Bool) :
+    correction (u ++ v) = 3^rises v * correction u + 2^u.length * correction v := by
+  induction u with
+  | nil => simp [correction]
+  | cons b u ih =>
+    cases b <;> simp [correction, ih, rises_append, Nat.pow_add, Nat.pow_succ] <;> grind
+
+/-!
+We can now check the same 280 steps a second way. Turn each offset
+into a block of twenty Booleans with false at the indicated position.
+This time the proof computes the numerator from the word and tests
+divisibility. It never needs to step through the trajectory.
+-/
+
+def exampleWord : List Bool :=
+  offsets.flatMap fun i => (List.range 20).map fun j => j != i
+
+theorem divisibility_replay : matchesWord seed exampleWord := by
+  apply (word_iff seed exampleWord).mpr
+  rw [Nat.dvd_iff_mod_eq_zero]
+  decide +kernel
+
 end Collatz.Coordinated

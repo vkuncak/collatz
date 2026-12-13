@@ -34,6 +34,12 @@ steps out of a seventeen-bit start, paying for just one fall. Indeed
 $129140162^{32}>116507^{51}$. This comparison checks a high value
 at a specified time. The trajectory may go higher later.
 
+Can we spot the first three steps before running them? For two odd
+inputs and one even input, the shifted value after the three steps is
+$(9(x+1)+4)/8$. This is an integer exactly when $x$ is 3 modulo 8.
+The start 116507 passes. Chapter 3 proves in `word_iff` that the
+same divisibility method characterizes any finite parity list.
+
 Now arrange twenty steps per block, with the single fall anywhere
 from offset 2 to offset 17, counting from zero. The last climb of
 one block joins the first climb of the next. There are at least four

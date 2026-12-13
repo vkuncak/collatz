@@ -61,7 +61,11 @@ $y^{29}>x^{46}$ for $m\le100n$ under the size and odd-count hypotheses,
 the conditional implication for unbounded starts, the stride identity
 and the counting principle for common parity prefixes. It checks the
 238-bit witness, its 14 fall positions and its 380-bit endpoint at step
-280. [Axiom checks](../lean/coordinated_verification.txt) use only
+280. The theorem `word_iff` proves for arbitrary parity words that
+one divisibility test on the shifted input suffices and is necessary.
+`correction_append` proves the composition law. `divisibility_replay`
+uses this test to verify the same example without forward iteration.
+[Axiom checks](../lean/coordinated_verification.txt) use only
 standard axioms. Both averaging proofs above are written arguments.
 
 [Search and literature](../research_directions/coordinated-climbs-2026-12-13/README.md) give the exact

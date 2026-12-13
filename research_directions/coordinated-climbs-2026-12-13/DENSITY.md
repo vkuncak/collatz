@@ -54,6 +54,14 @@ earlier odd inputs. The $2^{20n}$ words therefore account for every
 residue. This is the usual parity-vector correspondence, in shifted
 coordinates.
 
+[Lean](../../lean/Collatz/Coordinated.lean) proves the equivalence
+`word_iff` for every list of input parities using the integer numerator
+$3^h(u+1)+C$. The recursion for $C$ gives a summand $2^t 3^{h-s}$
+for an even input with $s$ previous odd inputs at time $t$.
+`correction_append` proves how these corrections combine when lists
+are joined. The formula for $R$ above divides through by the unit
+$3^h$ and moves the correction to the other side.
+
 Let $S$ be the resulting set of $N$ residues. Every $R\in S$ has
 valuation exactly two. A prefix of $d$ binary digits here means the
 **low** $d$ digits. Two facts will be used.

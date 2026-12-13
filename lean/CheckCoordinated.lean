@@ -15,3 +15,8 @@ open Collatz.Coordinated
 #print axioms window_step
 #print axioms window_lower
 #print axioms wide
+#print axioms word_iff
+#print axioms word_count
+#print axioms rises_append
+#print axioms correction_append
+#print axioms divisibility_replay

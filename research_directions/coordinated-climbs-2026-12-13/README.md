@@ -107,10 +107,12 @@ needs at least $16^{\lfloor3n/20\rfloor}$ exponents, even if they can be
 chosen arbitrarily. It is necessary to exploit the choice of word in
 a linear window.
 
-[The thirteen Lean checks](../../lean/coordinated_verification.txt) cover the
+[The eighteen Lean checks](../../lean/coordinated_verification.txt) cover the
 integer inequalities, block validation, preliminary odd run, 14-block
 witness, conditional implication, wide blocks, linear stride and
-common prefix counting principle. The Fourier arguments, the application to all
+common prefix counting principle. The equivalence between an arbitrary
+parity word and a single divisibility test, the correction for joining
+words and a second certificate of the example are also verified. The Fourier arguments, the application to all
 completions of a fixed prefix and the complexity analysis are written
 mathematics.
 

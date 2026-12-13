@@ -10,7 +10,7 @@
 <main><h1>Lemma index</h1><p>Browse theorems by chapter. Documentation appears alongside the Lean statements when available. Select a Lean name to open the checked declaration.</p>
 <div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
 <label>Chapter <select id="lemma-chapter"><option value="">All chapters</option><option value="Chapter01.html">1. Two ways to count steps</option><option value="Chapter02.html">2. A return map modulo 27</option><option value="Chapter03.html">3. How high can we climb?</option><option value="Chapter04.html">4. Search with a certificate</option><option value="Chapter05.html">5. Sparser sets of visits</option><option value="Chapter06.html">6. Smaller sources for a return</option><option value="Chapter07.html">7. Changing the sampling rule</option><option value="Chapter08.html">8. Records and competing histories</option><option value="Chapter09.html">9. Optimal prefixes</option><option value="Chapter10.html">10. Ranking selected excursions</option><option value="Chapter11.html">11. Counting marks on a cycle</option></select></label></div>
-<p id="lemma-count" role="status">1012 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(16)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
+<p id="lemma-count" role="status">1022 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(16)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
 <article id="decl-Collatz.Lesson.mem_trajectory" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.mem_trajectory">Collatz.Lesson.mem_trajectory</a></h3><div class="english-statement"><p>List membership is equivalent to hitting the value by the given time.</p></div><pre><code>theorem mem_trajectory (x t y : Nat) :
     y ∈ trajectory x t ↔ ∃ i ≤ t, walk i x = y</code></pre></article>
 <article id="decl-Collatz.Lesson.remove_twos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.remove_twos">Collatz.Lesson.remove_twos</a></h3><div class="english-statement"><p>A power of two prepends the corresponding number of halving steps.</p></div><pre><code>theorem remove_twos (r x : Nat) : walk r (2^r * x) = x</code></pre></article>
@@ -263,7 +263,7 @@ Each odd step contributes a factor of 3 to the final displacement.</p></div><pre
       walk t x + 27 * (3^(oddCount t x) * (2^(n-t) * m))</code></pre></article>
 <article id="decl-Collatz.weighted_drop" class="lemma-entry"><h3><a class="lemma-name" href="Chapter02.html#decl-Collatz.weighted_drop">Collatz.weighted_drop</a></h3><pre><code>theorem weighted_drop {x : Nat} (hx : 1 &lt; x)
     (hs : x%27 ≠ 20) (h13 : x%27 ≠ 13) (h26 : x%27 ≠ 26) :
-    weight (T x % 27) * T x &lt; weight (x%27) * x</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter03.html"><summary>3. How high can we climb? <span>(28)</span></summary><article id="decl-Collatz.adjacent_eventually" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.adjacent_eventually">Collatz.adjacent_eventually</a></h3><div class="english-statement"><p>For an odd start above one, it suffices to establish convergence of the
+    weight (T x % 27) * T x &lt; weight (x%27) * x</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter03.html"><summary>3. How high can we climb? <span>(38)</span></summary><article id="decl-Collatz.adjacent_eventually" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.adjacent_eventually">Collatz.adjacent_eventually</a></h3><div class="english-statement"><p>For an odd start above one, it suffices to establish convergence of the
 two adjacent starts, even when their merge times are unknown.</p></div><pre><code>theorem adjacent_eventually {u : Nat} (hu : 1 &lt; u) (odd : u%2 = 1)
     (lower : Reaches T ((u-1)/2) 1) (upper : Reaches T (2*u+1) 1) :
     Reaches T u 1</code></pre></article>
@@ -274,6 +274,32 @@ two adjacent starts, even when their merge times are unknown.</p></div><pre><cod
     walk (r+2) u = walk (r+3) (2*u+1)</code></pre></article>
 <article id="decl-Collatz.adjacent_upper_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.adjacent_upper_iff">Collatz.adjacent_upper_iff</a></h3><div class="english-statement"><p>Comparison to the longer run, including a possible empty short run.</p></div><pre><code>theorem adjacent_upper_iff {u r w : Nat} (h : u+1 = 2^r*w) (hw : w%2 = 1) :
     walk (r+2) u = walk (r+3) (2*u+1) ↔ (3^r*w)%4 = 3</code></pre></article>
+<article id="decl-Collatz.Coordinated.attach" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.Coordinated.attach">Collatz.Coordinated.attach</a></h3><pre><code>theorem attach {x m z : Nat} {w : List Nat} (h : x+1 = 2^m*z)
+    (ok : follows (3^m*z-1) w = true) :
+    oddCount (m+20*w.length) x = m+19*w.length</code></pre></article>
+<article id="decl-Collatz.Coordinated.blocks" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.Coordinated.blocks">Collatz.Coordinated.blocks</a></h3><pre><code>theorem blocks {x n : Nat} (pos : 0 &lt; x) (hn : 0 &lt; n)
+    (size : x ≤ 2^(17*n)) (ones : 19*n ≤ oddCount (20*n) x) :
+    x^51 &lt; (walk (20*n) x)^32</code></pre></article>
+<article id="decl-Collatz.Coordinated.example_peak" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.Coordinated.example_peak">Collatz.Coordinated.example_peak</a></h3><pre><code>theorem example_peak :
+    2^237 ≤ seed ∧ seed &lt; 2^238 ∧ 2^379 ≤ walk 280 seed ∧ walk 280 seed &lt; 2^380 ∧
+    seed^51 &lt; (walk 280 seed)^32</code></pre></article>
+<article id="decl-Collatz.Coordinated.follows_count" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.Coordinated.follows_count">Collatz.Coordinated.follows_count</a></h3><pre><code>theorem follows_count {x : Nat} {w : List Nat} (h : follows x w = true) :
+    oddCount (20*w.length) x = 19*w.length</code></pre></article>
+<article id="decl-Collatz.Coordinated.gain" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.Coordinated.gain">Collatz.Coordinated.gain</a></h3><pre><code>theorem gain {x m n : Nat} (ones : oddCount (m+20*n) x = m+19*n) :
+    3^(m+17*n) * 9^n * x ≤ 2^(m+17*n) * 8^n * walk (m+20*n) x</code></pre></article>
+<article id="decl-Collatz.Coordinated.initial_count" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.Coordinated.initial_count">Collatz.Coordinated.initial_count</a></h3><pre><code>theorem initial_count {x m z : Nat} (h : x+1 = 2^m*z) :
+    oddCount m x = m</code></pre></article>
+<article id="decl-Collatz.Coordinated.replay" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.Coordinated.replay">Collatz.Coordinated.replay</a></h3><pre><code>theorem replay : follows seed offsets = true</code></pre></article>
+<article id="decl-Collatz.Coordinated.score" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.Coordinated.score">Collatz.Coordinated.score</a></h3><pre><code>theorem score {x t k p q : Nat} (pos : 0 &lt; x) (size : x ≤ 2^k)
+    (win : 53*(p*t+q*k) &lt; 84*(p*oddCount t x)) :
+    x^(p+q) &lt; (walk t x)^p</code></pre></article>
+<article id="decl-Collatz.Coordinated.unbounded_of_hits" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.Coordinated.unbounded_of_hits">Collatz.Coordinated.unbounded_of_hits</a></h3><pre><code>theorem unbounded_of_hits
+    (hits : ∀ b : Nat, ∃ n m x : Nat, b &lt; n ∧ m ≤ 100*n ∧
+      2^(m+17*n-1) ≤ x ∧ x &lt; 2^(m+17*n) ∧ m+19*n ≤ oddCount (m+20*n) x) :
+    ∀ B : Nat, ∃ x t : Nat, B &lt; x ∧ x^46 &lt; (walk t x)^29</code></pre></article>
+<article id="decl-Collatz.Coordinated.with_initial" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.Coordinated.with_initial">Collatz.Coordinated.with_initial</a></h3><pre><code>theorem with_initial {x n m : Nat} (pos : 0 &lt; x) (hn : 0 &lt; n) (cap : m ≤ 100*n)
+    (size : x ≤ 2^(m+17*n)) (ones : m+19*n ≤ oddCount (m+20*n) x) :
+    x^46 &lt; (walk (m+20*n) x)^29</code></pre></article>
 <article id="decl-Collatz.landing_peak" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.landing_peak">Collatz.landing_peak</a></h3><pre><code>theorem landing_peak (n : Nat) :
     gap (peak n) = 6*n+6 ∧ 4 * landing (peak n) + 1 = 3^(6*n+6)</code></pre></article>
 <article id="decl-Collatz.landing_peak_large" class="lemma-entry"><h3><a class="lemma-name" href="Chapter03.html#decl-Collatz.landing_peak_large">Collatz.landing_peak_large</a></h3><pre><code>theorem landing_peak_large (n : Nat) : n * peak n &lt; landing (peak n)</code></pre></article>

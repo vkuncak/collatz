@@ -1,0 +1,13 @@
+14 shifted codes, inverse residues, forward orbits and integer power tests passed.
+Direct scans and collision spot checks passed.
+blocks   all offsets   first offset 2   first successful m with first offset 2
+     1             2                1                                          0
+     2             3                1                                          0
+     3             5                0                                          5
+     4             6                0                                          3
+     5            21                1                                          0
+     6            34                5                                          0
+     7            59                9                                          0
+     8           126               11                                          0
+     9           262               24                                          0
+    10           526               30                                          0

@@ -16,12 +16,17 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = set()
         self.files = []
+        self.in_disclosure = False
         self.reading_data = False
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        if tag == "details":
+            if self.in_disclosure:
+                raise ValueError(f"{self.name}: nested disclosure {attr}")
+            self.in_disclosure = True
         if "id" in attr:
             anchor = attr["id"]
             if anchor in self.ids:
@@ -38,6 +43,8 @@ class Page(HTMLParser):
             self.reading_data = attr.get("id") == "reader-data"
 
     def handle_endtag(self, tag):
+        if tag == "details":
+            self.in_disclosure = False
         if tag == "script":
             self.reading_data = False
 

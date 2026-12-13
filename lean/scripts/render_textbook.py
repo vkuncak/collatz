@@ -43,7 +43,7 @@ try:
 except ImportError as exc:
     raise SystemExit("Textbook dependency unavailable. Run: python3 -m pip install -r scripts/requirements-textbook.txt\n" + str(exc)) from exc
 
-RENDERER_VERSION = "1.4.0-collatz.1"
+RENDERER_VERSION = "1.4.0-collatz.2"
 BOOK_TITLE = "Collatz in Lean"
 LEMMA_INDEX_PAGE = "lemma-index.html"
 
@@ -1142,9 +1142,6 @@ class BookRenderer:
         significant = [span for span in spans if module.source[span.start:span.end].strip()]
         if not significant:
             return ""
-        count = sum(span.kind == "declaration" for span in spans)
-        label = "Formal statements and proofs" if count else "Lean context"
-        count_text = f' · {count} declaration' + ("s" if count != 1 else "") if count else " · imports, notation, and scope"
         group_id = f"{module.anchor}-formal-{index}"
         body = []
         context_count = 0
@@ -1159,33 +1156,39 @@ class BookRenderer:
                 decl = module.declarations[span.declaration]
                 code_id = decl.anchor + "-code"
                 anchor_attribute = html.escape(decl.anchor)
-                visibility = '<span class="decl-kind decl-private">private helper</span>' if decl.is_private else ""
-                body.append(f'<article class="declaration" id="{anchor_attribute}" tabindex="-1">'
-                            f'<h4 class="declaration-heading"><span class="decl-kind">{html.escape(decl.kind)}</span>'
-                            f'{visibility}<a class="decl-name" href="#{anchor_attribute}">{html.escape(decl.qualified_name)}</a></h4>')
+                kind = ("private " if decl.is_private else "") + decl.kind
+                name = decl.name
+                if re.fullmatch(r"(instance|example)-[0-9a-f]{10}", name):
+                    # The parser gives anonymous declarations an internal hash.
+                    name = text.split(":=", 1)[0].splitlines()[0].removeprefix(decl.kind).strip() or decl.kind
+                body.append(f'<details class="declaration lean-code" id="{anchor_attribute}">'
+                            f'<summary title="{html.escape(decl.qualified_name)}">'
+                            f'<span class="decl-kind">{html.escape(kind)}</span> '
+                            f'<span class="decl-name">{html.escape(name)}</span></summary>'
+                            f'<div id="{html.escape(code_id)}" class="lean-body">'
+                            f'<a class="decl-permalink" href="#{anchor_attribute}">{html.escape(decl.qualified_name)}</a>')
                 metadata = "\n\n".join(comment_body(module.source, token) for token in decl.docs)
                 if metadata:
                     note_html, _, _, note_stats = render_markdown(metadata, decl.anchor, collect=False,
                                                                  context_id=decl.anchor + "-notes",
                                                                  references=self.references, page=self.page)
                     self.record_math(module, decl.anchor + "-notes", "declaration metadata", note_stats)
-                    body.append(f'<details class="declaration-notes" id="{anchor_attribute}-notes"><summary>Source and proof notes</summary>'
-                                f'<div class="metadata-body">{note_html}</div></details>')
-                body.append(f'<details class="lean-code" id="{html.escape(code_id)}"><summary>Lean declaration and proof</summary>'
-                            + self.code_panel(code_id, text, source_locator(module, span.start, span.end), decl)
-                            + '</details></article>')
+                    body.append(f'<div class="metadata-body" id="{anchor_attribute}-notes">{note_html}</div>')
+                body.append(self.code_panel(code_id, text, source_locator(module, span.start, span.end), decl)
+                            + '</div></details>')
                 self.search.append({"id": decl.anchor, "title": decl.qualified_name, "kind": "Lean declaration",
                                     "section": module.title, "text": decl.qualified_name + "\n" + metadata + "\n" + text})
             else:
                 context_count += 1
                 code_id = f"{group_id}-context-{context_count}"
-                body.append(f'<details class="context-code" id="{code_id}"><summary>Context and scope</summary>'
+                line = text.strip().splitlines()[0].split()
+                label = {"import": "Imports", "namespace": "Namespace", "end": "End", "open": "Open",
+                         "variable": "Variables", "section": "Section"}.get(line[0], "Context")
+                body.append(f'<details class="context-code" id="{code_id}"><summary>{label}</summary>'
                             + self.code_panel(code_id, text, source_locator(module, span.start, span.end)) + '</details>')
                 self.search.append({"id": code_id, "title": module.title + " · Lean context", "kind": "Lean context",
                                     "section": module.title, "text": text})
-        return (f'<details class="formal-group" id="{group_id}"><summary>{label}'
-                f'<span class="formal-count">{count_text}</span></summary><div class="formal-content">'
-                + "".join(body) + '</div></details>')
+        return f'<div class="formal-group" id="{group_id}">' + "".join(body) + '</div>'
 
     def render_module(self, module: ParsedModule, number: int, appendix_number: int | None) -> str:
         appendix = appendix_number is not None
@@ -1476,7 +1479,7 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to the chapter</a>
-<header class="reader-toolbar"><div class="toolbar-inner"><nav class="book-navigation" aria-label="Book navigation"><a href="index.html" class="brand">{BOOK_TITLE}</a><a href="{LEMMA_INDEX_PAGE}" class="lemma-index-link">Full lemma index</a></nav><div class="toolbar-actions"><button type="button" id="expand-formal">Open formal layer</button><button type="button" id="collapse-formal">Read prose</button><button type="button" id="print-prose" class="print-button">Print prose</button></div></div></header>
+<header class="reader-toolbar"><div class="toolbar-inner"><nav class="book-navigation" aria-label="Book navigation"><a href="index.html" class="brand">{BOOK_TITLE}</a><a href="{LEMMA_INDEX_PAGE}" class="lemma-index-link">Full lemma index</a></nav><div class="toolbar-actions"><button type="button" id="expand-formal">Open all Lean</button><button type="button" id="collapse-formal">Fold all</button><button type="button" id="print-prose" class="print-button">Print prose</button></div></div></header>
 <div class="book-layout">
 <aside class="sidebar"><details class="contents-panel" id="contents-panel" open><summary>Contents and search</summary><div class="contents-inner"><p class="contents-title">In this chapter</p><label for="chapter-search" class="search-label">Find in the full text</label><div class="search-wrap"><input id="chapter-search" class="search-input" type="search" placeholder="A topic, theorem, or Lean name" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-hint"></div><p class="search-hint" id="search-hint">Search prose, proof notes, and Lean. Press / to focus.</p><p id="search-status" class="search-status" role="status" aria-live="polite"></p><div id="search-navigation" class="search-nav" hidden><button id="previous-result" type="button" aria-label="Previous search result">Previous</button><button id="next-result" type="button" aria-label="Next search result">Next</button></div><ul id="search-results" class="search-results" aria-label="Search results"></ul><nav aria-label="Chapter contents">{renderer.render_toc()}</nav></div></details></aside>
 <main class="book-main" id="main-content">

@@ -8,13 +8,26 @@ This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Mon
 
 [Collatz in Lean](book/README.md) starts from the two maps, derives the
 modular return test and sharp growth bound, and develops certified search
-before the research chapters. [Download the offline reader](book/Collatz-in-Lean.zip?raw=true),
-unzip it and open `index.html`. The prose lives in the Lean files.
+before the research chapters. Open `book/index.html` locally and click any
+Lean name for its statement and proof. The prose lives in the Lean files.
 
 The new [trace](Collatz/Trace.lean), [growth](Collatz/GrowthLab.lean)
 and [search](Collatz/SearchLab.lean) lessons share the namespace
 `Collatz.Lesson`. See the [19 axiom checks](lessons_verification.txt)
 and [rebuild instructions](book/README.md#rebuild-and-check).
+
+## Coordinated climbs
+
+[Coordinated](Collatz/Coordinated.lean) proves growth from counts of
+odd inputs, checks the 238-bit example through step 280 and proves that
+unbounded hits with $m\le100n$ would give an exponent $46/29$. It also
+verifies the wide block variant with exponent $149/94$, a modular stride
+and a lower bound on window size for words with a shared parity prefix.
+`word_iff` characterizes all starts of a parity word by one divisibility
+test. `correction_append` splits its correction across two subwords.
+The 280-step example has independent forward and divisibility proofs. The [finite Fourier arguments](../research_report/coordinated_climbs.md)
+are written proofs. Reproduce the [eighteen axiom checks](coordinated_verification.txt)
+with `lake build Collatz.Coordinated` and `lake env lean CheckCoordinated.lean`.
 
 ## Two long climbs
 

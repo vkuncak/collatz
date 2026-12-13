@@ -22,6 +22,10 @@
     {
       "path": "Collatz/PeakTail.lean",
       "title": "Growth in shortcut time and a second climb after an extremal landing"
+    },
+    {
+      "path": "Collatz/Coordinated.lean",
+      "title": "Coordinating many climbs"
     }
   ],
   "expected_exercises": [

@@ -1,5 +1,18 @@
 # Consolidated branch map
 
+## 13 December 2026 · Coordinated climbs
+
+After #60 merged, the lead branched from `40838e0` on
+`research/coordinated-climbs-2026-12-13` for
+[PR #61](https://github.com/vkuncak/collatz/pull/61).
+No parallel changes were imported. Reader controls and optional
+ZIP packaging are at `65d28b1`. The [research record](coordinated-climbs-2026-12-13/README.md)
+tracks the bit-length density theorem (`30fbdcd`), the obstruction to
+uniform short windows (`58bcb35`) and a fourth moment test (`d0426e0`).
+[Chapter 3](../lean/Collatz/Coordinated.lean) also gives the general
+word test and an independent divisibility proof of the example.
+The fixed power gain for unbounded starts remains open.
+
 ## 13 December 2026 · Literate Lean project
 
 On [PR #60](https://github.com/vkuncak/collatz/pull/60), the lead continued

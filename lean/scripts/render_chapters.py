@@ -18,7 +18,7 @@ import render_textbook as reader
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
-ARCHIVE = BOOK / "Collatz-in-Lean.zip"
+ARCHIVE = ROOT / ".lake" / "Collatz-in-Lean.zip"
 
 
 def write_lemma_index(progress: dict, references: reader.ReferenceIndex, output: Path) -> None:
@@ -180,31 +180,26 @@ def render(dest: Path) -> None:
     (dest / "chapters.render-report.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
 
 
-def package(dest: Path, check: bool) -> None:
-    """Ship one portable folder. Compare uncompressed data across zlib versions."""
-    files = sorted(dest.glob("*.html"))
-    if check:
-        with ZipFile(ARCHIVE) as z:
-            if z.namelist() != [p.name for p in files] or any(
-                    z.read(p.name) != p.read_bytes() for p in files):
-                raise reader.RenderError(f"Stale archive: {ARCHIVE}")
-    else:
-        with ZipFile(dest / ARCHIVE.name, "w") as z:
-            for path in files:
-                info = ZipInfo(path.name)  # fixed timestamps keep the archive reproducible
-                info.create_system = 3
-                info.external_attr = 0o100644 << 16
-                z.writestr(info, path.read_bytes(), compress_type=ZIP_DEFLATED)
+def package(dest: Path) -> None:
+    """Create a portable, local copy only when explicitly requested."""
+    ARCHIVE.parent.mkdir(exist_ok=True)
+    with ZipFile(ARCHIVE, "w") as z:
+        for path in sorted(dest.glob("*.html")):
+            info = ZipInfo(path.name)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, path.read_bytes(), compress_type=ZIP_DEFLATED)
+    print(ARCHIVE)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Compare a fresh render with the committed reader")
+    parser.add_argument("--zip", action="store_true", help="Also export a portable ZIP under .lake/")
     args = parser.parse_args()
     with TemporaryDirectory() as temp:
         dest = Path(temp)
         render(dest)
-        package(dest, args.check)
         files = sorted(dest.iterdir())
         if args.check:
             stale = [p.name for p in files if not (BOOK / p.name).exists()
@@ -215,6 +210,8 @@ def main() -> None:
         else:
             for path in files:
                 (BOOK / path.name).write_bytes(path.read_bytes())
+        if args.zip:
+            package(dest)
 
 
 if __name__ == "__main__":

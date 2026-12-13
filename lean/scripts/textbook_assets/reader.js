@@ -51,25 +51,22 @@
     document.getElementById('chapter-lemma-index').addEventListener('toggle',measureHeaders);
   }
   function announce(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);}
-  function reveal(id,openContents){
+  function reveal(id){
     const target=document.getElementById(id);
     if(!target)return;
     let node=target;
     while(node){if(node.tagName==='DETAILS')node.open=true;node=node.parentElement;}
-    if(openContents&&target.classList.contains('declaration')){
-      target.querySelectorAll('details').forEach(detail=>detail.open=true);
-    }
     target.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     target.classList.remove('search-flash');void target.offsetWidth;target.classList.add('search-flash');
     if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
     target.focus({preventScroll:true});
   }
-  function followHash(){if(location.hash){const id=decodeURIComponent(location.hash.slice(1));reveal(id,true);}}
+  function followHash(){if(location.hash){const id=decodeURIComponent(location.hash.slice(1));reveal(id);}}
   window.addEventListener('hashchange',followHash);
   function jumpTo(match){
     if(!match)return;
     history.replaceState(null,'','#'+encodeURIComponent(match.id));
-    reveal(match.id,true);
+    reveal(match.id);
     if(compact.matches)panel.open=false;
   }
   function select(index,jump){
@@ -130,12 +127,12 @@
     }
   });
   document.getElementById('expand-formal').addEventListener('click',()=>{
-    document.querySelectorAll('details.formal-group,details.lean-code').forEach(detail=>detail.open=true);
+    document.querySelectorAll('details.lean-code,details.context-code').forEach(detail=>detail.open=true);
     announce('Formal statements and proofs opened');
   });
   document.getElementById('collapse-formal').addEventListener('click',()=>{
-    document.querySelectorAll('details.formal-group,details.lean-code,details.declaration-notes,details.source-details,details.proof').forEach(detail=>detail.open=false);
-    announce('Returned to the prose');
+    document.querySelectorAll('details.lean-code,details.context-code,details.source-details,details.proof').forEach(detail=>detail.open=false);
+    announce('Lean code, sources and proofs folded');
   });
   document.getElementById('print-prose').addEventListener('click',()=>window.print());
   async function copy(text){

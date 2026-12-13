@@ -1,6 +1,8 @@
 # Collatz reduction certificates and rational coverage
 
-[Collatz in Lean](../lean/book/README.md) · [Offline reader](../lean/book/Collatz-in-Lean.zip?raw=true). Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–11 connect the research to its Lean statements.
+[Coordinated climbs of the shortcut map](coordinated_climbs.md) supplements the PDF with an almost-every-size theorem, upper and lower bounds on windows of initial climbs, a 238-bit witness and the precise scope of the Lean proofs.
+
+[Collatz in Lean](../lean/book/README.md) is an offline HTML textbook. Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–11 connect the research to its Lean statements.
 
 [Read the 609-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
 

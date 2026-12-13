@@ -64,12 +64,21 @@ from [the loss over consecutive jumps](lean-mathlib/CollatzAnalysis/NoRepeat.lea
 See the [17 axiom checks](lean-mathlib/no_repeat_verification.txt).
 The previous conditional statements still pass their original checks.
 
-**Open question** For a smaller source of $3^h2^L-1$, when does
-a suffix certify a smaller source by its multiplier alone? Use
-`ShiftBridge.even_bound` if no suffix does. Keep a statement about
-the entire word distinct from one about a possibly shorter suffix.
-For the cycle bound check the binary search and restart rule
-without repeating the large numerical run inside Lean.
+The unconditional power gap at
+[af08a45](https://github.com/vkuncak/collatz/commit/af08a45679dad80d909a2acc7c6bbba80706cbe8)
+passed [Pages validation](https://github.com/vkuncak/collatz/actions/runs/49177436967).
+The [inverse tests](research_directions/word-growth-2026-12-13/INVERSE.md)
+now cover a prescribed word through $t\le L+h$ or
+$37t+1000\le100(L+h)$. When trimming is allowed, use the bound
+of 114,208,327,603 steps for $A\ge2^{71}$. The [three possible
+pairs](research_directions/landing-period-2026-12-13/COUNTS.md) count steps and
+odd inputs. Keep the minimum hypothesis separate from Bařina’s
+verification. See [the six modules](research_report/inverse_word.md#formal-scope)
+and [the guide](guide/inverse_word.md).
+
+**Open question** Can trimming preserve the starting section?
+For the bound on landings check the binary search and restart
+rule without repeating the large numerical run inside Lean.
 
 ## 13 December 2026 · Unequal balances and prescribed returns
 

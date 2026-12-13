@@ -1,5 +1,7 @@
 # A cycle, a smaller source and an interval
 
+[When is the multiplier enough to find a smaller source?](inverse_word.md) The longer inverse word test and the test on a suffix give a formal list of possible step and odd counts for short cycles with large minima.
+
 There are two different uses of the word *return*. Return to a
 particular number and you have found a cycle. Return to the set
 $S=20+27\mathbb N$ and you have completed one jump. A hypothetical

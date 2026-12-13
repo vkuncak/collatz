@@ -1,5 +1,7 @@
 # From simultaneous returns to cycle and size bounds
 
+[When is the multiplier enough to find a smaller source?](inverse_word.md) The longer inverse word test and the test on a suffix give a formal list of possible step and odd counts for short cycles with large minima.
+
 [Guide](../guide/cycle_bound.md) · [Full period proof and replay](../research_directions/landing-period-2026-12-13/PERIOD.md)
 · [Source comparisons](../research_directions/unequal-returns-2026-12-13/MINIMUM.md)
 

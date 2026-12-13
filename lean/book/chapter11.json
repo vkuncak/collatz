@@ -178,6 +178,18 @@
     {
       "path": "Collatz/EqualReturns.lean",
       "title": "A sharp example on the landing map"
+    },
+    {
+      "path": "Collatz/LastSource.lean",
+      "title": "When a shorter ending certifies a smaller start"
+    },
+    {
+      "path": "Collatz/WholePath.lean",
+      "title": "When the multiplier test works for the whole path"
+    },
+    {
+      "path": "Collatz/IntegralWord.lean",
+      "title": "An integral inverse automatically follows the word"
     }
   ],
   "expected_exercises": [

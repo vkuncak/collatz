@@ -22,7 +22,24 @@ include the full list of modules and [the axiom queries](landing_log_verificatio
 logarithm hypothesis from the power gap and the product theorem for
 pairs of landings. Run `lake build CollatzAnalysis.NoRepeat` then
 `lake env lean CheckNoRepeat.lean` for [the second set of checks](no_repeat_verification.txt).
-The default build stays independent of both optional targets.
+The default build stays independent of these optional targets.
+
+## Inverse words and short cycle counts
+
+[Suffix](CollatzAnalysis/Suffix.lean) compares the whole multiplier
+with the effects of discarding a prefix. [Cofactor](CollatzAnalysis/Cofactor.lean)
+proves the two tests for a prescribed word, including the congruence.
+[CyclePair](CollatzAnalysis/CyclePair.lean) uses only the assumption
+on the minimum to isolate three possible pairs of step and odd counts
+before a threshold. The odd-count premise in `transfer` is explicit.
+See the [guide](../guide/inverse_word.md) and [report](../research_report/inverse_word.md).
+
+```sh
+lake build CollatzAnalysis.Cofactor CollatzAnalysis.CyclePair
+lake env lean CheckCofactor.lean | diff -u cofactor_verification.txt -
+lake env lean CheckCyclePair.lean | diff -u cycle_pair_verification.txt -
+lake env leanchecker -v CollatzAnalysis.Suffix CollatzAnalysis.Cofactor CollatzAnalysis.CyclePair
+```
 
 ## What is checked
 

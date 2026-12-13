@@ -57,6 +57,36 @@ fun p => ∀ (R : ℕ), ∃ X₀, ∀ (X : ℕ), X₀ ≤ X → R * (CollatzAnal
 def CollatzAnalysis.PowerSaving : ℕ → ℕ → (ℕ → Prop) → Prop :=
 fun c g p =>
   ∃ A X₀, ∀ (X : ℕ), X₀ ≤ X → (CollatzAnalysis.failures p 0 X).card ^ (16 * c) ≤ A * X ^ (16 * c - (16 * g + 1))
+def Collatz.Padded.Meets : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun x t y u => Collatz.walk u y = Collatz.walk t x ∧ Collatz.Record.excess u y = Collatz.Record.excess t x
+def Collatz.Padded.Least : ℕ → ℕ → Prop :=
+fun x t => ∀ i ≤ t, ∀ (y u : ℕ), Collatz.Padded.Meets x i y u → x = y ∧ i = u ∨ x < y ∧ i < u
+def Collatz.Padded.Second : ℕ → ℕ → Prop :=
+fun x t =>
+  Collatz.Padded.Least x t ∧
+    ∃ y,
+      3 * y + 2 = 4 * x ∧
+        Collatz.walk 2 y = x ∧
+          ∀ i ≤ t,
+            Collatz.Padded.Meets x i y (i + 2) ∧
+              ∀ (z u : ℕ), Collatz.Padded.Meets x i z u → x ≠ z → y ≤ z ∧ (y = z → u = i + 2)
+def Collatz.Padded.FirstThree : ℕ → ℕ → Prop :=
+fun x t =>
+  Collatz.Padded.Second x t ∧
+    ∃ y,
+      ∃ a ≤ t,
+        3 * y + 2 = 4 * x ∧
+          ∀ i ≤ t,
+            ∀ (z u : ℕ),
+              u ≤ i + 2 ∨ 3 * (z + 1) ≤ 4 * (x + 1) →
+                (Collatz.Padded.Meets x i z u ↔ z = x ∧ u = i ∨ z = y ∧ u = i + 2 ∨ z = y + 1 ∧ u = i + 2 ∧ a ≤ i)
+def CollatzAnalysis.Returning : ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun q k t n x =>
+  Collatz.WordGrowth.bits k x ∧
+    Collatz.WordGrowth.bits (k - 5) (x / 27) ∧
+      Collatz.WordGrowth.falls t x = n ∧
+        Collatz.CleanReturn.Chain x t n ∧
+          Collatz.Spacing.Paid q (t - 2) x ∧ Collatz.Spacing.Records (t - 2) x ∧ Collatz.Padded.FirstThree x t
 def CollatzAnalysis.Excursions : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
 fun q c b s g d k =>
   have n := CollatzAnalysis.level c k;
@@ -69,8 +99,9 @@ fun q c b s g d k =>
             Collatz.WordGrowth.falls t x = b * n ∧
               Collatz.Spacing.Paid q t x ∧
                 (2 ≤ q → Collatz.Spacing.Records t x) ∧
-                  ↑x ^ CollatzAnalysis.kappa * (3 ^ s / (3 ^ b * 2 ^ s)) ^ n < ↑(Collatz.walk t x) ∧
-                    ↑x ^ CollatzAnalysis.kappa * CollatzAnalysis.lg x ^ (1 / ↑d) < ↑(Collatz.walk t x)
+                  Collatz.Padded.Least x t ∧
+                    ↑x ^ CollatzAnalysis.kappa * (3 ^ s / (3 ^ b * 2 ^ s)) ^ n < ↑(Collatz.walk t x) ∧
+                      ↑x ^ CollatzAnalysis.kappa * CollatzAnalysis.lg x ^ (1 / ↑d) < ↑(Collatz.walk t x)
 def CollatzAnalysis.Gains : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
 fun q k n s d x =>
   have t := k + s * n;
@@ -591,7 +622,7 @@ CollatzAnalysis.rate9 : CollatzAnalysis.Rate 8 4 18
 'CollatzAnalysis.rate9' depends on axioms: [propext]
 CollatzAnalysis.supply {u q s r L e d C : ℕ} (one : 0 < e) (low : 1 ≤ L) (size : u + q * (e - 1) = L) (span : L + s = r)
   (room : q ≤ s + 1) (surplus : 2 ^ (s + d) ≤ 64 * u.choose (e - 1)) (nine : 9 ≤ d) (lo : L + 2 ≤ C) :
-  2 ^ d * (CollatzAnalysis.failures (CollatzAnalysis.Rich q s e d) C (C + 2 ^ r)).card ≤ 2 ^ 11 * 2 ^ r
+  2 ^ d * (CollatzAnalysis.failures (CollatzAnalysis.Rich q s e d r) C (C + 2 ^ r)).card ≤ 2 ^ 11 * 2 ^ r
 'CollatzAnalysis.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
 CollatzAnalysis.periods {q c a b s g : ℕ} (pos : 0 < a) (one : 0 < b) (extra : 0 < s) (modest : (a + 1) * b ≤ 64)
   (test : CollatzAnalysis.Rate a b (s + g)) (length : (a + 1 + q) * b + s = c) (space : q ≤ 960) :
@@ -627,10 +658,10 @@ CollatzAnalysis.exact_gain {k x n s b : ℕ} (band : Collatz.WordGrowth.bits k x
   ↑x ^ CollatzAnalysis.kappa * (3 ^ s / (3 ^ b * 2 ^ s)) ^ n < ↑(Collatz.walk (k + s * n) x)
 'CollatzAnalysis.exact_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 CollatzAnalysis.high_excursions {q c b s g d k : ℕ} (pos : 0 < c) (ok : CollatzAnalysis.Sufficient c b s d)
-  (h : CollatzAnalysis.AtScale q c b s g k) : CollatzAnalysis.Excursions q c b s g d k
+  (bounds : 2 * b ≤ s ∧ b ≤ c) (h : CollatzAnalysis.AtScale q c b s g k) : CollatzAnalysis.Excursions q c b s g d k
 'CollatzAnalysis.high_excursions' depends on axioms: [propext, Classical.choice, Quot.sound]
 CollatzAnalysis.abundance {q c b s g d : ℕ} (law : CollatzAnalysis.Periods q c b s g) (room : g + 2 ≤ c)
-  (ok : CollatzAnalysis.Sufficient c b s d) :
+  (bounds : 2 * b ≤ s ∧ b ≤ c) (ok : CollatzAnalysis.Sufficient c b s d) :
   CollatzAnalysis.Typical (CollatzAnalysis.Excursions q c b s g d) ∧
     CollatzAnalysis.PowerSaving c g (CollatzAnalysis.Excursions q c b s g d)
 'CollatzAnalysis.abundance' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -696,14 +727,14 @@ CollatzAnalysis.all_classes {L P e G : ℕ} {W : Finset (List Bool)} (low : 1 �
 CollatzAnalysis.count_closed {n u q : ℕ} (lo : 960 ≤ n) (room : 13 * n - 4 ≤ u) :
   2 ^ (5 * n + n / 16) ≤ 2 ^ 10 * (CollatzAnalysis.closeWords q u (n - 2)).card
 'CollatzAnalysis.count_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
-CollatzAnalysis.class_returns {m L P n q u : ℕ} (nlo : 2 ≤ n) (min : 2 ≤ q) (room : q + 1 ≤ P) (pos : 0 < m)
-  (len : u + q * (n - 2) + 2 = L)
+CollatzAnalysis.class_returns {m L P n q u : ℕ} (nlo : 2 ≤ n) (min : 2 ≤ q) (room : q + 1 ≤ P) (first : 3 * n + 1 ≤ m)
+  (second : 2 * n ≤ P + 1) (len : u + q * (n - 2) + 2 = L)
   (ok : CollatzAnalysis.InClass L P (n - 2 + 1) m 27 20 (CollatzAnalysis.closeWords q u (n - 2))) :
   ∃ X,
     (CollatzAnalysis.closeWords q u (n - 2)).card ≤ 2 * 2 ^ P * X.card ∧
       ∀ x ∈ X, CollatzAnalysis.Returning q (m + L + 8) (m + (L + P)) n x
 'CollatzAnalysis.class_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
-CollatzAnalysis.return_periods {q c s g : ℕ} (min : 2 ≤ q) (max : q ≤ 960) (pos : 0 < s) (sum : s + g = 5)
+CollatzAnalysis.return_periods {q c s g : ℕ} (min : 2 ≤ q) (max : q ≤ 960) (pos : 2 ≤ s) (sum : s + g = 5)
   (period : 13 + q + s = c) : CollatzAnalysis.OnPeriods c g (CollatzAnalysis.ReturnScale q c s g) 26
 'CollatzAnalysis.return_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
 CollatzAnalysis.index_gain {x t n : ℕ} (h : Collatz.CleanReturn.Chain x t n) (p : 0 < n) {A : ℝ} (nonneg : 0 ≤ A)

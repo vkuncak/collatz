@@ -67,8 +67,10 @@ is at `1c950120d96e83b5d0ac6806476224b900b9ac44`. See the
 for the gains this buys at typical lengths. These are at
 `9394e1a7957f26027824ed939986594410c5c14e`. [The same growth on the
 index map](research_directions/word-growth-2026-12-13/INDEX.md)
-uses actual first returns. Check which paths also minimize time
-and source against arbitrary equal-balance competitors. The period
+uses actual first returns and is at `ee820d6c4ccae0ef2bc49e8de67b5537ac977b85`.
+The [first three sources](research_directions/word-growth-2026-12-13/SECOND.md) show that the
+growth families also minimize time and source at equal balance.
+Try cutting the rival again at the second long climb. The period
 still allows all early lengths to be bad.
 
 ## 13 December 2026 · Realizing the count and size together

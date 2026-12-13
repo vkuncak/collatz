@@ -25,7 +25,11 @@ classify [perfect jumps](word-growth-2026-12-13/PAIR.md), bound
 
 The [shared-prefix count](word-growth-2026-12-13/HASH.md) at
 `1c95012` leads to [large records at almost every bit length](word-growth-2026-12-13/DENSITY.md)
-at `9394e1a7957f26027824ed939986594410c5c14e`.
+at `9394e1a7957f26027824ed939986594410c5c14e`. At
+`ee820d6c4ccae0ef2bc49e8de67b5537ac977b85` this includes
+[large index iterates](word-growth-2026-12-13/INDEX.md) on the
+actual first-return clock. The [inverse comparison](word-growth-2026-12-13/SECOND.md)
+also applies to these witnesses.
 
 ## 13 December 2026 · Realizing the count and size together
 

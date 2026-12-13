@@ -6,6 +6,7 @@ Let $M(k,t)$ be the largest $T^t(x)$ over $2^{k-1}\le x<2^k$.
 We seek arbitrarily large such $x$ with an iterate greater than
 $x^{1.585+\epsilon}$ for a fixed $\epsilon>0$. **Open.**
 
+[The first three sources at equal balance](SECOND.md) ·
 [Large iterates on the index map](INDEX.md) ·
 [Record walks at almost every bit length](DENSITY.md) ·
 [Many starts from an arbitrary family of suffixes](HASH.md) ·

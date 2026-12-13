@@ -423,3 +423,30 @@ includes a second family at $K+5+3n$ with more witnesses.
 [CleanWords](../lean/Collatz/CleanWords.lean) proves the first-hit
 and inverse statements. [IndexGains](../lean-mathlib/CollatzAnalysis/IndexGains.lean)
 proves both growth statements and the density bounds.
+
+## Simultaneous minima and exact prices of extra time
+
+In all four density-one constructions, for every prefix the
+initial source is uniquely least and the path uniquely fastest
+among arrivals of equal balance. With $t=A+\ell$, assume $A>0$
+initial rises and a tail with $d$ falls that is minimal among
+length-$\ell$ words of identical shifted correction. For $x>26$
+and $A\ge3d$ these two minima hold with unrestricted rival time.
+For $A\ge3d+b$ and $3^b\mid x+1$ the least source with $2e$
+extra steps is $4^e(x+1)/3^e-2^e$, $0\le e\le b$.
+
+In the two families for $F$, the only other sources within
+shifted ratio $4/3$ **or** two extra steps are $(4x-2)/3$
+and $(4x+1)/3$. Both take two extra steps, and the second
+appears only from step $A+2$ onwards. Neither belongs to
+$20\bmod27$. This compares all equal-balance histories, without
+a first-hit condition. It does not order histories of equal
+landing depth with different balances.
+
+[Proof and literature](../research_directions/word-growth-2026-12-13/SECOND.md) ·
+[Time comparison](../lean/Collatz/FixedBalance.lean) ·
+[All durations](../lean/Collatz/BalanceGap.lean) ·
+[Three sources](../lean/Collatz/TwoRivals.lean).
+Both density transfers are unconditional in the Mathlib project
+([arbitrary starts](../lean-mathlib/CollatzAnalysis/Excursions.lean),
+[section starts](../lean-mathlib/CollatzAnalysis/Returning.lean)).

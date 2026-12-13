@@ -110,12 +110,12 @@ def Excursions (q c b s g d k : ℕ) : Prop :=
   (3:ℝ)^k*(k:ℝ)^(1/(d:ℝ)) < 2*(M k t:ℝ) ∧
   ∃ X : Finset ℕ, 2^(saving g n-9) ≤ X.card ∧
     ∀ x ∈ X, bits k x ∧ falls t x=b*n ∧ Paid q t x ∧
-      (2≤q → Records t x) ∧
+      (2≤q → Records t x) ∧ Padded.Least x t ∧
       (x:ℝ)^kappa*((3:ℝ)^s/(3^b*2^s))^n < walk t x ∧
       (x:ℝ)^kappa*(lg x)^(1/(d:ℝ)) < walk t x
 
 theorem high_excursions {q c b s g d k : ℕ} (pos : 0<c) (ok : Sufficient c b s d)
-    (h : AtScale q c b s g k) : Excursions q c b s g d k := by
+    (bounds : 2*b≤s ∧ b≤c) (h : AtScale q c b s g k) : Excursions q c b s g d k := by
   let n := level c k
   obtain ⟨lo,X,count,all⟩ := h
   have kn : k ≠ 0 := by
@@ -130,8 +130,18 @@ theorem high_excursions {q c b s g d k : ℕ} (pos : 0<c) (ok : Sufficient c b s
   obtain ⟨band,e,_,_⟩ := all x hx
   refine ⟨(gain_at ok lo big bnd band e).2,X,count,?_⟩
   intro y hy
-  obtain ⟨by',ey,paid,rec'⟩ := all y hy
-  exact ⟨by',ey,paid,rec',exact_gain by' ey,(gain_at ok lo big bnd by' ey).1⟩
+  obtain ⟨by',ey,paid,rec',least⟩ := all y hy
+  have fit : n ≤ c*n := by simpa using Nat.mul_le_mul_right n pos
+  have room := (absorb_linear (lo.trans fit)).trans
+    ((Nat.pow_le_pow_right (by decide : 0<2) (show c*n/48≤c*n by omega)).trans a)
+  have bigY : 2^5≤y := (Nat.pow_le_pow_right (by decide : 0<2)
+    (show 5≤k-1 by omega)).trans by'.1
+  have one := Nat.mul_le_mul_right n bounds.1
+  rw [mul_assoc] at one
+  have two := Nat.mul_le_mul_right n bounds.2
+  change (26<y → 3*(b*n)+c*n+2 ≤ k+s*n → 2*(b*n)≤s*n+3 → Padded.Least y (k+s*n)) at least
+  exact ⟨by',ey,paid,rec',least (by omega) (by omega) (by omega),
+    exact_gain by' ey,(gain_at ok lo big bnd by' ey).1⟩
 
 theorem PowerSaving.mono {c g : ℕ} {p p' : ℕ → Prop} (h : PowerSaving c g p)
     (step : ∀ i, p i → p' i) : PowerSaving c g p' := by
@@ -141,29 +151,29 @@ theorem PowerSaving.mono {c g : ℕ} {p p' : ℕ → Prop} (h : PowerSaving c g 
   exact (Nat.pow_le_pow_left (failures_le le_rfl (fun i _ => step i)) _).trans (bound X hx)
 
 theorem abundance {q c b s g d : ℕ} (law : Periods q c b s g)
-    (room : g+2≤c) (ok : Sufficient c b s d) :
+    (room : g+2≤c) (bounds : 2*b≤s ∧ b≤c) (ok : Sufficient c b s d) :
     Typical (Excursions q c b s g d) ∧ PowerSaving c g (Excursions q c b s g d) := by
-  have step := fun k => high_excursions (q:=q) (g:=g) (k:=k) (by omega) ok
+  have step := fun k => high_excursions (q:=q) (g:=g) (k:=k) (by omega) ok bounds
   exact ⟨(law.typical room).mono step,(law.power room).mono step⟩
 
 theorem previous_time :
     Typical (Excursions 4 20 1 3 2 120) ∧ PowerSaving 20 2 (Excursions 4 20 1 3 2 120) := by
-  apply abundance same_time (by decide)
+  apply abundance same_time (by decide) (by decide)
   exact ⟨by decide,by push_cast; linarith only [kappa84]⟩
 
 theorem abundant_four :
     Typical (Excursions 4 21 1 4 1 28) ∧ PowerSaving 21 1 (Excursions 4 21 1 4 1 28) := by
-  apply abundance four_rises (by decide)
+  apply abundance four_rises (by decide) (by decide)
   exact ⟨by decide,by push_cast; linarith only [kappa84]⟩
 
 theorem abundant_records :
     Typical (Excursions 2 20 1 5 0 15) ∧ PowerSaving 20 0 (Excursions 2 20 1 5 0 15) := by
-  apply abundance two_rises (by decide)
+  apply abundance two_rises (by decide) (by decide)
   exact ⟨by decide,by push_cast; linarith only [kappa84]⟩
 
 theorem abundant_any :
     Typical (Excursions 0 54 4 18 0 13) ∧ PowerSaving 54 0 (Excursions 0 54 4 18 0 13) := by
-  apply abundance arbitrary_falls (by decide)
+  apply abundance arbitrary_falls (by decide) (by decide)
   exact ⟨by decide,by push_cast; linarith only [kappa84]⟩
 
 end CollatzAnalysis

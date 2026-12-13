@@ -1,0 +1,8 @@
+'Collatz.Padded.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.rival_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.rival_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.Setup.at_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.Setup.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.Setup.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Padded.Setup.second' depends on axioms: [propext, Classical.choice, Quot.sound]

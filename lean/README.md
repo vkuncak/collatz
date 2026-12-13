@@ -80,6 +80,14 @@ blocks. See the [eleven checks](spacing_verification.txt) and the
 chains of first returns. See the [fourteen checks](clean_words_verification.txt)
 and [the index growth theorem](../research_directions/word-growth-2026-12-13/INDEX.md).
 
+[Rewind](Collatz/Rewind.lean) and [FixedBalance](Collatz/FixedBalance.lean)
+compare arrivals at the same balance. [BalanceGap](Collatz/BalanceGap.lean)
+handles unrestricted durations and [TwoRivals](Collatz/TwoRivals.lean)
+gives [the complete list near the minimum](../research_directions/word-growth-2026-12-13/SECOND.md).
+See the [signed comparison](rewind_verification.txt), [price](fixed_balance_verification.txt),
+[all times](balance_gap_verification.txt) and [first three](two_rivals_verification.txt)
+axiom checks.
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

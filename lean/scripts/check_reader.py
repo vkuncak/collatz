@@ -85,6 +85,7 @@ def main():
             if f"math-{row['id']}-{name}" not in pages["results.html"].ids:
                 raise ValueError(f"Missing Mathlib disclosure for {name}")
         expected = set(row.get("lean", [])) | set(row.get("subsumes", []))
+        expected.update(row.get("definitions", []))
         actual = pages["results.html"].result_lemmas["r-" + row["id"]]
         if expected != actual:
             raise ValueError(f"{row['id']}: missing links {expected-actual}, extra {actual-expected}")

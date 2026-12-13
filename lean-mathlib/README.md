@@ -101,6 +101,10 @@ the section. [IndexGains](CollatzAnalysis/IndexGains.lean) checks the
 [gains on the index map](../research_directions/word-growth-2026-12-13/INDEX.md),
 including the direct formulation `index_records`.
 
+The same starts satisfy the [equal-balance comparisons](../research_directions/word-growth-2026-12-13/SECOND.md).
+Look for `Padded.Least` in `Excursions` and `Padded.FirstThree`
+in `Returning`. The comparison itself is in the fast project.
+
 ## Reproduce
 
 From this directory with the checked-in manifest, populate the package

@@ -78,10 +78,10 @@ theorem reduce_blocks {q : ℕ} {w : List Bool} (min : 2 ≤ q) (b : Blocks q w)
 
 def Returning (q k t n x : ℕ) : Prop :=
   bits k x ∧ bits (k-5) (x/27) ∧ falls t x=n ∧ Chain x t n ∧
-    Paid q (t-2) x ∧ Records (t-2) x
+    Paid q (t-2) x ∧ Records (t-2) x ∧ Padded.FirstThree x t
 
 theorem class_returns {m L P n q u : ℕ} (nlo : 2 ≤ n) (min : 2 ≤ q)
-    (room : q+1 ≤ P) (pos : 0<m) (len : u+q*(n-2)+2=L)
+    (room : q+1 ≤ P) (first : 3*n+1 ≤ m) (second : 2*n≤P+1) (len : u+q*(n-2)+2=L)
     (ok : InClass L P (n-2+1) m 27 20 (closeWords q u (n-2))) :
     ∃ X : Finset ℕ, (closeWords q u (n-2)).card ≤ 2*2^P*X.card ∧
       ∀ x ∈ X, Returning q (m+L+8) (m+(L+P)) n x := by
@@ -92,7 +92,7 @@ theorem class_returns {m L P n q u : ℕ} (nlo : 2 ≤ n) (min : 2 ≤ q)
   obtain ⟨w,hw,rfl⟩ := mem_image.mp hv
   obtain ⟨b,wl,_⟩ := spaced_spec hw
   have last : (w ++ [false,true]).length=L := by simp [wl,len]
-  have a := chain_of_suffix (show InS x from res) pos init (by omega) (reduce_blocks min b)
+  have a := chain_of_suffix (show InS x from res) (by omega) init (by omega) (reduce_blocks min b)
     last hit num
   rw [show n-2+1+1=n by omega] at num a
   have t : matchesWord (walk m x) (lead P ++ w) := by
@@ -102,8 +102,12 @@ theorem class_returns {m L P n q u : ℕ} (nlo : 2 ≤ n) (min : 2 ≤ q)
   rw [List.length_append,wl,(leading (show 0<P by omega)).1,
     show m+(P+(u+q*(n-2)))=m+(L+P)-2 by omega] at paid
   have re := records (show 0<x by omega) min paid
-  exact ⟨inner_section inn,by rw [show m+L+8-5=m+L+3 by omega]; exact inner_index (by decide) inn,
-    num,a,paid,re⟩
+  refine ⟨inner_section inn,by rw [show m+L+8-5=m+L+3 by omega]; exact inner_index (by decide) inn,
+    num,a,paid,re,?_⟩
+  have big : 2^5 ≤ x :=
+    (Nat.pow_le_pow_right (by decide : 0<2) (show 5 ≤ m+L+8-1 by omega)).trans
+      (inner_section inn).1
+  exact Padded.lead_three init (by omega) (by omega) first second (by omega) hit num
 
 def ManyReturns (q s g n k : ℕ) : Prop :=
   ∃ X : Finset ℕ, 2^(saving g n-19) ≤ X.card ∧
@@ -131,7 +135,7 @@ def ReturnScale (q c s g k : ℕ) : Prop :=
   960≤n ∧ ManyReturns q s g n k
 
 theorem return_periods {q c s g : ℕ}
-    (min : 2≤q) (max : q≤960) (pos : 0<s) (sum : s+g=5) (period : 13+q+s=c) :
+    (min : 2≤q) (max : q≤960) (pos : 2≤s) (sum : s+g=5) (period : 13+q+s=c) :
     OnPeriods c g (ReturnScale q c s g) 26 := by
   intro n lo C low high
   let u := 13*n+2*q-8
@@ -143,11 +147,14 @@ theorem return_periods {q c s g : ℕ}
     unfold L P u
     omega
   have pl : 1 ≤ L := by unfold L; omega
-  have sl : n≤s*n := by simpa using Nat.mul_le_mul_right n pos
+  have sl : 2*n≤s*n := by simpa using Nat.mul_le_mul_right n pos
   have room : q+1≤P := by unfold P; omega
   have fit : 8*27 ≤ 2^P :=
     (show 8*27 ≤ 2^8 by decide).trans (Nat.pow_le_pow_right (by decide) (by unfold P; omega))
   have hc : c*n<C := Nat.lt_two_pow_self.trans_le low
+  have fitN : n ≤ c*n := by simpa using Nat.mul_le_mul_right n (by omega : 1≤c)
+  have enough := (absorb_linear (lo.trans fitN)).trans
+    ((Nat.pow_le_pow_right (by decide : 0<2) (show c*n/48≤c*n by omega)).trans low)
   have left : L+8<C := by unfold P at span; omega
   let W := closeWords q u (n-2)
   have cap : 2^(s*n+saving g n) ≤ 2^10*W.card := by
@@ -163,7 +170,7 @@ theorem return_periods {q c s g : ℕ}
     by_contra notBad
     have hits := good (k-L-8) (by omega) (by omega) notBad 20 (by decide)
     obtain ⟨X,many,all⟩ := class_returns (by omega : 2≤n) min room
-      (show 0<k-L-8 by omega) rfl hits
+      (show 3*n+1≤k-L-8 by omega) (by unfold P; omega) rfl hits
     have nz : k ≠ 0 := by omega
     have level_k := (band_iff (n:=n) (c:=c) (by omega) nz).mpr
       ⟨low.trans l,r.trans_le high⟩

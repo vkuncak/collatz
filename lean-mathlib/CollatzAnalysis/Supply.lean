@@ -1,3 +1,4 @@
+import Collatz.TwoRivals
 import CollatzAnalysis.Spaced
 import CollatzAnalysis.Binomial
 
@@ -21,10 +22,14 @@ theorem fail_iff {p : ℕ → Prop} {a b i : ℕ} :
     i ∈ failures p a b ↔ a ≤ i ∧ i < b ∧ ¬p i := by
   simp only [failures,mem_filter,mem_Ico,and_assoc]
 
-def Rich (q s e d k : ℕ) : Prop :=
+/-- Keep the period exponent r to recover the length k+s-r-2
+of the initial climb. This lets the same witnesses pass the
+inverse comparison, when there is enough room in both climbs. -/
+def Rich (q s e d r k : ℕ) : Prop :=
   ∃ X : Finset ℕ, 2^(d-9) ≤ X.card ∧
     ∀ x ∈ X, bits k x ∧ falls (k+s) x=e ∧ Paid q (k+s) x ∧
-      (2≤q → Records (k+s) x)
+      (2≤q → Records (k+s) x) ∧
+      (26<x → 3*e+r+2≤k+s → 2*e≤s+3 → Padded.Least x (k+s))
 
 private theorem enough {s d N X : ℕ} (surplus : 2^(s+d) ≤ 64*N)
     (nine : 9≤d) (hits : N ≤ 2*2^(s+2)*X) : 2^(d-9) ≤ X := by
@@ -46,7 +51,7 @@ private theorem shortage {s d r N X : ℕ} (surplus : 2^(s+d) ≤ 64*N)
 theorem supply {u q s r L e d C : ℕ} (one : 0<e) (low : 1≤L)
     (size : u+q*(e-1)=L) (span : L+s=r) (room : q≤s+1)
     (surplus : 2^(s+d) ≤ 64*u.choose (e-1)) (nine : 9≤d) (lo : L+2 ≤ C) :
-    2^d * (failures (Rich q s e d) C (C+2^r)).card ≤ 2^11*2^r := by
+    2^d * (failures (Rich q s e d r) C (C+2^r)).card ≤ 2^11*2^r := by
   have words := spaced_suffixes q u (e-1)
   rw [size] at words
   let W := spaced q u (e-1)
@@ -69,7 +74,18 @@ theorem supply {u q s r L e d C : ℕ} (one : 0<e) (low : 1≤L)
     rw [show k-L-2+L+2=k by omega] at band
     rw [show k-L-2+(L+(s+2))=k+s by omega] at paid total
     rw [Nat.sub_add_cancel one] at total
-    exact ⟨band,total,paid,fun h => records ((Nat.two_pow_pos _).trans_le band.1) h paid⟩
+    refine ⟨band,total,paid,fun h => records ((Nat.two_pow_pos _).trans_le band.1) h paid,?_⟩
+    intro big first second
+    have tt : k-L-2+(L+(s+2))=k+s := by omega
+    rw [← tt] at total ⊢
+    have init : falls (k-L-2) x=0 := by
+      have c := Coordinated.word_count ((Coordinated.word_iff _ _).mp m)
+      obtain ⟨lp,rp,_⟩ := SharedPrefix.leading (show 0<s+2 by omega)
+      rw [List.length_append,lp,len,add_comm (s+2),Coordinated.rises_append,rp] at c
+      rw [falls_add] at total
+      have := split_count (L+(s+2)) (walk (k-L-2) x)
+      omega
+    exact Padded.lead_least init big (by omega) (by omega) (by omega) m total
   · intro k hk j hj eq
     have a := (fail_iff.mp hk).1
     have b := (fail_iff.mp hj).1
@@ -81,7 +97,7 @@ fall count, extra time and multiplicity, respectively. -/
 def Periods (q c b s g : ℕ) : Prop :=
   ∀ n : ℕ, 960 ≤ n → ∀ C : ℕ, c*n < C →
     2^(g*n+n/16) *
-      (failures (Rich q (s*n) (b*n) (g*n+n/16)) C (C+2^(c*n))).card ≤
+      (failures (Rich q (s*n) (b*n) (g*n+n/16) (c*n)) C (C+2^(c*n))).card ≤
       2^11*2^(c*n)
 
 theorem periods {q c a b s g : ℕ} (pos : 0<a) (one : 0<b) (extra : 0<s)

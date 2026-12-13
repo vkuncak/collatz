@@ -1,24 +1,25 @@
 {
   "results": {
-    "entries": 110,
+    "entries": 112,
     "proofs": {
-      "lean": 79,
-      "analysis": 21,
+      "lean": 80,
+      "analysis": 22,
       "mixed": 3,
       "written": 7
     },
-    "linked_lemmas": 293,
+    "linked_lemmas": 306,
+    "linked_definitions": 34,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 367
+    "expressions": 394
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 147,
-  "public_declarations": 1643,
+  "modules": 151,
+  "public_declarations": 1688,
   "chapters": [
     {
       "module_count": 3,
@@ -171,16 +172,16 @@
       ]
     },
     {
-      "module_count": 31,
-      "public_declaration_count": 334,
+      "module_count": 35,
+      "public_declaration_count": 379,
       "source_coverage_exact": true,
-      "narrative_word_count": 5030,
+      "narrative_word_count": 5778,
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
-      "manifest_sha256": "b7f886c762f213bf0bab632828a578d2a0a50f101dfc29856c37c28dd9d3e2cf",
-      "html_sha256": "460e278aa6c8097b26e06dadd2270e27b538e559573cc77d6a306ee819110731",
+      "manifest_sha256": "57e47835ef5229fdd6dd4b392337a3aecb74f99ea9de0a7f25fb89d92a462ba2",
+      "html_sha256": "f176f6955abed407703f97d9cda9eec48a4c7a13112d2f8604dc0f0d4f648e83",
       "page": "Chapter11.html",
-      "expressions": 379,
+      "expressions": 430,
       "exercises": [
         "11.1"
       ]
@@ -188,7 +189,7 @@
   ],
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
-    "lemma-index.html": "f17a610759e004a37029580d7cf2b535e60575c69abf6f7dc7de9fd5ee5c84c7",
-    "results.html": "f7ca954a1d19beb8b6d6b97311a80100655317c35efa61ff8a949c4c8b1221dc"
+    "lemma-index.html": "f1c335958cceb47c7e0c1e5a880f5a956d0daa7a3b50aca818040c10aca38ee7",
+    "results.html": "1d2d1a55b09cdd32d1579be86f152e0b9de6a6b51202128eb37e447b7c8cbe93"
   }
 }

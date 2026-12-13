@@ -138,3 +138,7 @@ For related work see [the comparison of excursion questions](LITERATURE.md),
 The balance-record map in the latter reference samples at different
 times from $L$. We do not transfer a minimizing property between
 these clocks without a separate argument.
+
+The [comparison at equal balance](SECOND.md) gives such a separate
+argument for these starts at every shortcut prefix, with the
+same counts. It also identifies the second and third sources.

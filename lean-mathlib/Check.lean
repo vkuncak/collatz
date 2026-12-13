@@ -15,6 +15,11 @@ import CollatzAnalysis
 #print CollatzAnalysis.saving
 #print CollatzAnalysis.Typical
 #print CollatzAnalysis.PowerSaving
+#print Collatz.Padded.Meets
+#print Collatz.Padded.Least
+#print Collatz.Padded.Second
+#print Collatz.Padded.FirstThree
+#print CollatzAnalysis.Returning
 #print CollatzAnalysis.Excursions
 #print CollatzAnalysis.Gains
 #print CollatzAnalysis.LandingGains

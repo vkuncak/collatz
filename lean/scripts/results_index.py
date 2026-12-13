@@ -43,6 +43,7 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
     labels = {m["chapter"]: m["title"] for m in chapters}
     seen, covered, linked = set(), set(), set()
     sections, totals = defaultdict(list), Counter()
+    definitions = set()
     expressions = 0
     for row in paths:
         anchor = row["id"]
@@ -60,6 +61,14 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
             "analysis" if analysis else "lean")
         totals[kind] += 1
         links = []
+        for name in row.get("definitions", []):
+            root_name = name if name.startswith("CollatzAnalysis.") else "Collatz." + name
+            targets = references.declarations.get("decl-" + root_name, [])
+            if len(targets) != 1 or name in entries:
+                raise reader.RenderError(f"Expected a unique public definition {name} in {anchor}")
+            definitions.add(name)
+            links.append(f'<a class="definition" href="{escape(targets[0].href(PAGE))}">'
+                         f'{escape(name)}</a>')
         for name in names + row.get("subsumes", []):
             if name not in entries:
                 raise reader.RenderError(f"Unknown Lean lemma {name} in {anchor}")
@@ -103,4 +112,4 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
         template = template.replace(f"<!-- {key} -->", value)
     output.write_text(template, encoding="utf-8")
     return {"entries": len(seen), "proofs": dict(totals), "linked_lemmas": len(linked),
-            "subsumed": sorted(covered), "expressions": expressions}
+            "linked_definitions": len(definitions), "subsumed": sorted(covered), "expressions": expressions}

@@ -175,7 +175,7 @@ theorem OnPeriods.typical {c g slack : ℕ} {p : ℕ → Prop} (law : OnPeriods 
 
 def AtScale (q c b s g k : ℕ) : Prop :=
   let n := level c k
-  960 ≤ n ∧ Rich q (s*n) (b*n) (saving g n) k
+  960 ≤ n ∧ Rich q (s*n) (b*n) (saving g n) (c*n) k
 
 theorem Periods.on_periods {q c b s g : ℕ} (law : Periods q c b s g) (pos : 0<c) :
     OnPeriods c g (AtScale q c b s g) 11 := by

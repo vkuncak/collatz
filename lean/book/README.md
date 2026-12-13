@@ -51,7 +51,12 @@ results before using them.
 When adding a result, update [results.json](results.json). Use a stable
 anchor, chapter number, title and a short statement with its hypotheses.
 Give Lean theorem names without the initial `Collatz.` and/or the path
-of a written proof from the repository root. If the new result implies
+of a written proof from the repository root. Use `definitions` for
+one-click links to the underlying definitions and hypotheses, with
+the same namespace convention. Use `analysis` for theorems or
+definitions in the optional Mathlib project, in the form `File.name`.
+Those declarations are embedded for offline reading.
+If the new result implies
 an older one in the same scope, replace the older entry and list its
 name in `subsumes`. Keep incomparable hypotheses or conclusions separate.
 The renderer checks names, paths, chapter coverage and links. Deciding

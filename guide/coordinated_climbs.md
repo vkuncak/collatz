@@ -474,3 +474,32 @@ a constant number of additional bits. The
 [theorem about $F$](../lean-mathlib/CollatzAnalysis/IndexGains.lean)
 is unconditional. Minimizing the input of an entire chain can
 give a different answer from minimizing each immediate source.
+
+## Who else could reach the same point?
+
+Match both the endpoint and the balance, counting one for a rise
+and minus one for a fall. Starting at 47, six steps give
+$$
+ 47\to71\to107\to161\to242\to121\to182 .
+$$
+The balance is four. Another way to get there starts at 62. Take
+$62\to31\to47$ and follow the same path. This adds two steps
+without changing the balance. Starting at 63 also works. Six
+rises lead to 728 and two falls give 364 and 182. This competitor
+misses the earlier meeting at 121.
+
+These are the three smallest starts that work, **even allowing
+unlimited time**. The example is an instance of a general rule.
+Take $x>26$ with $3\mid x+1$. If the whole path has $d$ falls,
+start with $A\ge3d+1$ rises, one fall and at least
+$\max(1,2d-2)$ rises. At every prefix $x$ is both the fastest
+and the smallest source. The next smallest is $(4x-2)/3$.
+Its neighbor $(4x+1)/3$ joins from step $A+2$ onwards.
+Each takes exactly two extra steps.
+
+The same theorem applies to the two families on the landing map
+above. Neither extra source is in the section. This explains how
+these fast-growing paths can be extremal in a second sense, even
+when the comparison looks back to the very start. The balance
+requirement is essential. See [the proof](../research_directions/word-growth-2026-12-13/SECOND.md)
+and [the Lean example](../lean/Collatz/TwoRivals.lean).

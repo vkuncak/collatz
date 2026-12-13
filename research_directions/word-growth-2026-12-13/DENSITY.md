@@ -132,3 +132,7 @@ Our gains are powers of the logarithm of $x$. To improve the exponent
 of $x$ itself by this method we would need successes for $k=O(n)$
 with suitable constants. Every one of those early lengths could still
 be exceptional.
+
+[The inverse comparison](SECOND.md) holds on these very witnesses.
+It adds unique minimality of both time and source for every shortcut
+prefix at matching balance.

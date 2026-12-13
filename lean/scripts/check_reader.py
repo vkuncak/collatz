@@ -35,6 +35,27 @@ class Page(HTMLParser):
             self.unformalized = {key for key, heading in re.findall(
                 r'<article id="r-([^"]+)"[^>]*>.*?<h3>(.*?)</h3>', raw, re.S)
                 if "[NoLean]" in heading}
+        if self.name == "statements.html":
+            register = path.parent / "register"
+            guide = json.loads((register / "guide-ranges.json").read_text())
+            printed = json.loads((register / "report-locations.json").read_text())["locations"]
+            expected = {"guide-" + key for key in guide} | {"report-" + num for num, _ in printed.values()}
+            mapped = {label: item for item in json.loads((register / "proofs.json").read_text())
+                      for label in item["ids"].split()}
+            entries = re.findall(r'<details id="([^"]+)"[^>]* data-kind="(\w+)">'
+                                 r'<summary>(.*?)</summary>(.*?)</details>', raw, re.S)
+            if len(entries) != len(expected) or {key for key, *_ in entries} != expected:
+                raise ValueError("The statement register must include every report and guide entry once")
+            for key, status, heading, body in entries:
+                labels = mapped.get(key.split("-", 1)[1], {})
+                exact = "lean" in labels or "history" in labels
+                if (("[NoLean]" in heading) == exact or not '<div class="wording">' in body
+                        or status != next((k for k in ("lean", "history", "partial") if k in labels), "written")
+                        or ('class="proof-links"' in body) != (status != "written")
+                        or ('<p class="open-question"><strong>Open question</strong>' in body)
+                        != ("open" in labels)):
+                    raise ValueError(f"Check the statement and proof label at {key}")
+            self.statements = len(entries)
         self.feed(raw)
         self.close()
 
@@ -118,7 +139,8 @@ def main():
     if expected != seen:
         raise ValueError(f"Missing {expected-seen}, extra {seen-expected}")
     print(f"Checked {len(pages)} pages, {sum(len(p.links) for p in pages.values())} "
-          f"local link targets, {len(anchors)} results and {len(seen)} byte-exact Lean sources.")
+          f"local link targets, {len(anchors)} results, {pages['statements.html'].statements} register entries "
+          f"and {len(seen)} byte-exact Lean sources.")
 
 
 if __name__ == "__main__":

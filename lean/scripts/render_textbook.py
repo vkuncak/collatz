@@ -1272,7 +1272,8 @@ class BookRenderer:
                     'aria-labelledby="overview-heading" tabindex="-1">'
                     '<h2 id="overview-heading">Why this chapter matters</h2>'
                     + rendered + f'<p class="overview-links"><a href="results.html#chapter-{self.chapter}">'
-                    'Results and proof status for this chapter →</a></p></section>')
+                    'Results and proof status for this chapter →</a> · '
+                    f'<a href="statements.html#register-{self.chapter}">Guide and report statements</a></p></section>')
                 self.toc.insert(0, {"id": "overview", "title": "Why this chapter matters", "level": 2,
                                     "module": False, "appendix": False})
                 self.search.append({"id": "overview", "title": "Why this chapter matters",

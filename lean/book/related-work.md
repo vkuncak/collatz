@@ -144,10 +144,10 @@ Changing the clock changes the second source.
 **[NoLean] A counting comparison.** For a fixed number of odd-map
 steps, [Alhawarat and Schimmelpfennig](cite:alhawaratSchimmelpfennig2026costs)
 give an interval for the exponential rate of the density of distinct
-images. Guide D22 combines their estimate with the entropy theorem of
+images. [Guide D22](statements.html#guide-D22) combines their estimate with the entropy theorem of
 [Leen](cite:leen2026tilted) to attain the upper endpoint
 $0.9613731257\ldots$. Counting first records of the balance gives a
-different problem in D23. These comparisons use the stated results of
+different problem in [D23](statements.html#guide-D23). These comparisons use the stated results of
 the cited manuscripts.
 
 ## What can a cycle word tell us? {#cycles}
@@ -216,7 +216,8 @@ whole convergence problem.
 [Letherman, Schleicher and Wood](cite:letherman1999holomorphic) study
 holomorphic extensions. These maps agree with the shortcut at integer
 inputs. They can have very different behaviour away from the integers.
-The guide’s H1 and H2 compare the derivatives and the basin formulations.
+The guide’s [H1](statements.html#guide-H1) and [H2](statements.html#guide-H2)
+compare the derivatives and the basin formulations.
 
 Try the [complex explorer](../../complex-explorer/index.html).
 Select **Basin boundary**, then switch between $F$ and $G$ without

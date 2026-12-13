@@ -89,3 +89,19 @@ th{font-weight:600;color:var(--green);background:var(--mist)}
 #refs cite{display:block;font:10pt/1.35 "Noto Serif",serif;margin:1mm 0}
 .where{font-weight:400;color:#51645a}
 .urls a{margin-left:1mm;font-weight:600}
+.statements{font-size:9.95pt;line-height:1.45}
+.statements .context,.statements .key,.statements .scope,.statements .location,.statements .designation{font:600 8.6pt/1.4 var(--sans);color:var(--green)}
+.statements .key,.statements .scope{font-weight:400;color:var(--ink)}
+.statements .toc a{font-size:9.6pt;padding:1mm 0}
+.statements section:first-of-type{break-before:page}
+.statements h2{border-top:1.4pt solid var(--green);padding-top:3mm;margin-top:7mm}
+.statements section>p{font-size:10.2pt;break-after:avoid}
+.statements h3{border-top:.65pt solid var(--line);padding-top:2.1mm;margin-top:4.2mm}
+.statements .statement-title{display:block;font:500 12pt/1.35 "Noto Serif",serif;color:var(--ink);padding-top:.65mm}
+.statements .designation{margin-left:2mm}
+.statements .written,.statements .partial{color:var(--brown)}
+.statements .history{color:#464b83}
+.statements .source,.statements .proof-links{break-before:avoid;break-after:auto;break-inside:avoid}
+.statements .source{margin-bottom:0}
+.statements .scope p{break-before:avoid;break-inside:avoid}
+.statements .waypoint{display:block}

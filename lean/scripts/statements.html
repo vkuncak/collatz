@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Statement register · Collatz in Lean</title>
+<style><!-- katex-css --></style>
+<style>
+<!-- open-css -->
+*{box-sizing:border-box}
+:root{background:#fcfbf8;color:#24342d;font:18px/1.6 Georgia,serif;--line:#bdcec3;--sans:system-ui,sans-serif}
+body{max-width:1050px;padding:0 5% 5rem;margin:auto}
+main{max-width:83ch;margin:2.4rem auto;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:.55rem 1rem;justify-content:space-between;padding:1.25rem 0;border-bottom:1px solid var(--line);font:600 .86rem/1.4 var(--sans)}
+a{color:#245c46;text-underline-offset:.2em}
+a:hover{color:#873f17}
+h1,h2{font-weight:400;line-height:1.18;letter-spacing:-.03em}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:0}
+h2{font-size:1.7rem;margin:0 0 .42rem}
+h2 a{text-decoration:none;color:inherit}
+p{margin:.62rem 0}
+header .key,.context,.scope,.source,footer,.proof-links{font:.85rem/1.62 var(--sans);color:#43594d}
+header .key{border-left:3px solid #a67653;padding:0 1rem;margin:1.2rem 0}
+section{border-top:2px solid #51806b;padding:1rem 0 0;margin:2.2rem 0}
+section>p:last-of-type{margin-bottom:1.05rem}
+.waypoint{display:block}
+details{border-top:1px solid var(--line);padding:0 .62rem;scroll-margin-top:1.05rem}
+summary{cursor:pointer;padding:.62rem .1rem .66rem;font:600 .77rem/1.5 var(--sans);color:#285843}
+summary:hover,details[open]{background:#edf3ec}
+details[open]{border-color:#467c5b;padding-bottom:.55rem}
+details:target{box-shadow:inset 3px 0 #a75e28}
+.location{margin-right:.42rem}
+.designation{display:inline-block;font:600 .75rem/1.5 var(--sans);color:#25573e}
+.written,.partial{color:#83421a}
+.history{color:#464b83}
+.statement-title{display:block;font:normal 1.09rem/1.32 Georgia,serif;color:#1f3027;margin:.2rem 0 0 1rem}
+.wording,.scope,.proof-links,.source{margin:.65rem .35rem}
+.wording{margin-top:0}
+.wording p:first-child{margin-top:0}
+.wording ul,.wording ol{padding-left:1.45em}
+.proof-links a,code{font:.79rem/1.55 ui-monospace,monospace;overflow-wrap:anywhere;text-underline-offset:.32em}
+table{display:block;width:max-content;max-width:100%;overflow-x:auto;border-collapse:collapse;font:.88rem/1.5 var(--sans);margin:1rem 0}
+th,td{padding:.45rem .6rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#dce8de}
+.katex{font-size:1.07em;white-space:normal}
+.math-display,.math-inline{position:relative}
+.math-display{display:block;max-width:100%;overflow:auto;text-align:center;margin:.65rem auto}
+.katex-display{margin:.32rem auto;width:max-content;min-width:100%}
+.math-inline{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.64rem .83rem;padding:.95rem;background:#e9f0ea;font:600 .76rem/1.45 var(--sans)}
+.tools[hidden]{display:none}
+label{min-width:0}
+input,select,button{background:white;color:#183d2b;font:400 .9rem/1.4 var(--sans);padding:.48rem .52rem;border:1px solid #7d9e89;border-radius:.23rem}
+select,input{width:100%;margin-top:.2rem}
+button{cursor:pointer;padding:.35rem .7rem}
+.wide{grid-column:span 2}
+@media(min-width:741px){label:first-child{grid-column:span 3}}
+.stats{grid-column:1/-1;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+output{margin-right:auto}
+@media(max-width:740px){
+ body{padding:0 .96rem 3rem}main{margin-top:1.65rem}
+ .tools{grid-template-columns:1fr 1fr;padding:.73rem}
+ label.wide:nth-of-type(3){grid-column:span 1}
+ .proof-links,.wording,.scope,.source{margin-inline:0}
+ .statement-title{margin-left:0}h2{font-size:1.4rem}
+}
+</style></head><body>
+<nav><a href="index.html">Collatz in Lean</a><a href="results.html">Results by question</a><a href="related-work.html">Related work</a><a href="lemma-index.html">Lean names</a></nav>
+<main>
+<header><h1>Statement register</h1>
+<p>Begin with the <a href="results.html">ten highlights</a> for a short route. This register also includes intermediate results and earlier versions. It collects the <!-- guide --> numbered statements from the guide and the <!-- report --> numbered entries from the report, including definitions and examples. The numbers and notation belong to the respective sources. Follow a source link for the surrounding definitions and hypotheses.</p>
+<div class="key"><p><strong>Lean</strong> links to the formal statement or the lemmas that together give it. A conditional theorem still needs its hypotheses. <strong class="history">Historical Lean</strong> points to the earlier set-theoretic formalization under its ambient assumptions, outside this book’s Lean build.</p>
+<p><strong class="written">[NoLean]</strong> means the project gives no full Lean proof here. Partial links identify component results you can check. This label also appears on unformalized definitions and examples. A written proof and an open question have different status.</p></div>
+</header>
+<div id="tools" class="tools" hidden>
+<label class="wide">Find a statement<input type="search" id="find" placeholder="S55, 64.1, density, rank_linear…" autocomplete="off"></label>
+<label>Chapter<select id="chapter"><option value="">All chapters</option><!-- chapters --></select></label>
+<label class="wide">Topic<select id="topic"><option value="">All topics</option><!-- options --></select></label>
+<label>Source<select id="corpus"><option value="">Both sources</option><option value="guide">Guide</option><option value="report">Report</option></select></label>
+<label>Formalization<select id="kind"><option value="">All</option><option value="lean">Lean</option><option value="history">Historical Lean</option><option value="partial">Partial Lean</option><option value="written">Written only</option><option value="unformalized">All [NoLean]</option></select></label>
+<div class="stats"><output id="count" for="find chapter topic corpus kind"></output><button id="clear" type="button">Reset</button><button id="expand" type="button">Open shown</button><button id="fold" type="button">Fold all</button></div>
+</div>
+<!-- topics -->
+<footer><a href="#tools">Back to search ↑</a></footer>
+</main>
+<script><!-- katex-js --></script>
+<script>
+(() => {
+ const get=id=>document.getElementById(id);
+ const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+ const [query,chapter,topic,corpus,kind]=["find","chapter","topic","corpus","kind"].map(get);
+ const math=node=>{
+   for(const el of node.querySelectorAll("[data-tex]:not([data-ready])")){
+     katex.render(el.dataset.tex,el,{displayMode:el.classList.contains("math-display"),trust:false,throwOnError:true,strict:"ignore"});
+     el.dataset.ready="1";
+   }
+ };
+ const sections=Array.from(document.querySelectorAll("main>section"),s=>{
+   const title=s.querySelector("h2").textContent;
+   const items=Array.from(s.querySelectorAll("details"),d=>{
+     const text=norm([d.id,title,d.textContent,...Array.from(d.querySelectorAll("[data-tex]"),el=>el.dataset.tex)].join(" "));
+     d.addEventListener("toggle",()=>{if(d.open)math(d)});
+     math(d.querySelector("summary"));
+     return {d,text};
+   });
+   for(const p of s.querySelectorAll(":scope>p"))math(p);
+   return {s,items};
+ });
+ function filter(){
+   const key=norm(query.value).trim();
+   const words=key.split(/\s+/);
+   const exact=key.match(/^(?:(?:guide|report)[- ])?([a-z]\d+|(?:[a-z]|\d+)\.\d+)$/);
+   let total=0;
+   for(const {s,items} of sections){
+     const eligible=(!chapter.value || chapter.value===s.dataset.chapter) && (!topic.value || topic.value===s.id);
+     let shown=0;
+     for(const {d,text} of items){
+       const k=d.dataset.kind;
+       const proof=!kind.value || (kind.value==="unformalized"?["written","partial"].includes(k):kind.value===k);
+       d.hidden=!(eligible && proof && (!corpus.value || corpus.value===d.dataset.corpus)
+         && (exact?d.id.toLowerCase().endsWith("-"+exact[1]):words.every(w=>text.includes(w))));
+       if(!d.hidden)shown++;
+     }
+     s.hidden=!shown;
+     total+=shown;
+   }
+   get("count").textContent=total+(total===1?" entry":" entries");
+ }
+ function reset(){query.value=chapter.value=topic.value=corpus.value=kind.value="";filter()}
+ function route(){
+   const target=get(location.hash.slice(1));
+   if(!target)return;
+   if(target.matches(".waypoint")){
+     reset();chapter.value=target.closest("section").dataset.chapter;filter();
+     get("tools").scrollIntoView();
+   }else if(target.matches("section,details")){
+     if(target.hidden)reset();
+     if(target.matches("details")){target.open=true;math(target)}
+     target.scrollIntoView();
+   }
+ }
+ get("tools").hidden=false;
+ query.addEventListener("input",filter);
+ chapter.addEventListener("change",()=>{topic.value="";filter()});
+ topic.addEventListener("change",()=>{chapter.value="";filter()});
+ for(const el of [corpus,kind])el.addEventListener("change",filter);
+ get("clear").addEventListener("click",()=>{reset();query.focus()});
+ get("expand").addEventListener("click",()=>{
+   for(const d of document.querySelectorAll("details:not([hidden])")){d.open=true;math(d)}
+ });
+ get("fold").addEventListener("click",()=>{for(const d of document.querySelectorAll("details[open]"))d.open=false});
+ document.addEventListener("click",ev=>{
+   const a=ev.target.closest('a[href^="#"]');
+   if(a && a.hash===location.hash)route();
+ });
+ addEventListener("hashchange",route);
+ filter();route();
+})();
+</script>
+</body></html>

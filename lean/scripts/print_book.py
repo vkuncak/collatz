@@ -66,6 +66,7 @@ class Edition:
         self.book_title = reader.BOOK_TITLE
         self.sections = 0
         self.results = 0
+        self.statements_count = 0
 
     def front(self):
         index = page("index.html")
@@ -138,6 +139,7 @@ class Edition:
     def questions(self):
         self.bookmarks.append((1, "Results by question", "questions"))
         root = page("results.html")
+        self.destinations["results.html"] = "questions"
         pieces = ['<div class="results" id="questions"><p class="kicker">Reference A</p>'
                   '<h1>Results by question</h1>',
                   markup(one(root, "//main/header/p[last()]"))]
@@ -195,6 +197,30 @@ class Edition:
         pieces.append("</div>")
         return "".join(pieces)
 
+    def statements(self):
+        root = page("statements.html")
+        self.destinations["statements.html"] = "statements"
+        self.register.append(("statements", "D", "Statement register"))
+        self.bookmarks.append((1, "Statement register", "statements"))
+        entries, contents = [], []
+        for section in root.xpath("//main/section"):
+            key = section.get("id")
+            title = one(section, "./h2").text_content().strip()
+            self.bookmarks.append((2, title, key))
+            contents.append((key, section.get("data-chapter"), title))
+            for item in section.xpath("./details"):
+                self.statements_count += 1
+                item.tag = "article"
+                title = one(item, "./summary")
+                title.tag = "h3"
+                link = one(item, "./p[@class='source']/a[1]")
+                corpus, number = item.get("id").split("-", 1)
+                link.text = corpus.title() + " " + number
+            entries.append(markup(section))
+        return ('<div class="register statements" id="statements"><p class="kicker">Reference D</p>'
+                + markup(one(root, "//main/header")) + '<p class="context">By chapter and topic</p>'
+                + toc(contents) + "".join(entries) + '</div>')
+
     def document(self):
         self.bookmarks = [(1, self.book_title, "cover"), (1, "Contents", "contents"),
                           (1, "Reading paths", "paths")]
@@ -202,7 +228,8 @@ class Edition:
             self.read_chapter(path)
         results = self.questions()
         references = self.literature()
-        raw = self.front() + "".join(c[3] for c in self.chapters) + results + references
+        register = self.statements()
+        raw = self.front() + "".join(c[3] for c in self.chapters) + results + references + register
         root = html.fragment_fromstring(raw, create_parent="main")
         ids = set()
         for n in root.xpath(".//*[@id]"):
@@ -216,6 +243,9 @@ class Edition:
                 node.set("href", self.repo + "complex-explorer/index.html")
                 continue
             if link.scheme:
+                prefix = "https://github.com/vkuncak/collatz/blob/main/"
+                if node.get("href").startswith(prefix):
+                    node.set("href", self.repo + node.get("href").removeprefix(prefix))
                 continue
             key = unquote(link.fragment) or self.destinations.get(link.path)
             if key in self.lean:
@@ -270,7 +300,8 @@ def print_bytes(edition, chromium):
             p.route("**/*", lambda route: route.abort())
             p.set_content(document)
             diagnostics = p.evaluate(PREPARE)
-            print(f"{edition.sections} lessons, {edition.results} results, {diagnostics['count']} expressions",
+            print(f"{edition.sections} lessons, {edition.results} results, "
+                  f"{edition.statements_count} entries, {diagnostics['count']} expressions",
                   flush=True)
             for factor, tex in diagnostics["small"][:12]:
                 print(f"Review scale {factor} for {tex}")

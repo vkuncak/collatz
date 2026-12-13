@@ -119,6 +119,35 @@ It prefers an arXiv copy, then a DOI, then a journal, archive or author
 link. The offline pages include the references and the discussion. Opening
 external articles or repository notes requires a connection.
 
+## Statement register
+
+The [register](statements.html) keeps the full catalogue at the back.
+The opening of each chapter links to the corresponding topics. Search
+for [S55](statements.html#guide-S55) to find a conditional theorem with
+an open premise, [64.1](statements.html#report-64.1) for a numerical
+bound, or [D22](statements.html#guide-D22) for a written argument.
+Opening a row reveals the statement and its proof links in one click.
+
+* The [report catalogue](../../guide/report_results.json) supplies the
+  544 statements. The renderer checks the TeX and the PDF hashes.
+  [Report locations](register/report-locations.json) associate the internal
+  labels with printed numbers and pages. After publishing a new report,
+  run `python3 scripts/report_locations.py` with PyMuPDF installed and
+  the matching report build under `research_report/build/`.
+* [Guide ranges](register/guide-ranges.json) select the statement and
+  any needed setup for each of the [135 guide headings](../../guide/guide_theorems.json)
+  from the assembled Markdown. These are references into existing text.
+  Check the boundaries when changing the guide.
+* [Topics](register/topics.json) supply short introductions to the
+  notation. [Proof links](register/proofs.json) distinguish full and
+  partial formalizations. Historical results link to the original
+  set-theoretic Lean projects under their own assumptions. They are
+  outside the Lean 4.37 build. An entry without a formalization defaults
+  to **[NoLean]**. This classification concerns the statement as a whole.
+  The original source gives the proof or assumptions, including results
+  imported from the literature. The number of rows counts repeated
+  formulations as separate entries.
+
 ## Rebuild and check
 
 Run from `lean/`. The renderer uses the pinned dependencies in the repository.

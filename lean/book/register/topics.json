@@ -1,0 +1,112 @@
+[
+  {
+    "id":"words","chapter":1,"title":"Two clocks and finite words",
+    "report":"17,25","guide":"F1-F5",
+    "intro":"Our shortcut (`T`) already halves the result of an odd step. In many early report sections $C$ names this shortcut. In the guide $C$ is the ordinary rule. A word lists input parities, most recent step last. With $h$ ones in $t$ positions, it acts by $x\\mapsto(3^h x+B)/2^t$ on one class modulo $2^t$. Two inverse letters, $E(z)=2z$ and $O(z)=(2z-1)/3$, undo the last step when integral. The first descent time $\\sigma(n)$ is the least number of shortcut steps needed to go below $n$, or infinity if no such step exists."
+  },
+  {
+    "id":"rational","chapter":1,"title":"Infinite words and rational orbits",
+    "report":"20,31,33,47","guide":"R1-R4",
+    "intro":"One compatible sequence of low binary digits determines a 2-adic number. A positive ordinary integer has eventually zero higher digits and is nonzero. This extra requirement matters when a sequence of longer parity words describes a solution at every finite depth. For a rational orbit, integrality at one end and eventual periodicity of the word are different questions."
+  },
+  {
+    "id":"complex","chapter":1,"title":"Extending the map away from integers",
+    "report":"48","guide":"H1-H2",
+    "intro":"These two functions of a complex variable agree with the shortcut on the integers. Try the [complex explorer](../../complex-explorer/index.html). The basin of a cycle consists of starting points approaching it. Comparing derivatives explains why two formulas agreeing at every integer can give very different pictures around the integers. Here $F$ and $G$ name the functions in H1."
+  },
+  {
+    "id":"section","chapter":2,"title":"Visits to 20 modulo 27",
+    "report":"64-65","guide":"S1-S3,S30-S31",
+    "intro":"A mark means $x\\in S$, where $S$ consists of the numbers $27k+20$ (`InS`). Write $P(k)=27k+20$ (`point`), $L$ for the next stop (`landing`) and $F$ for its index (`indexStep`). Index zero combines 20 with reaching 1. A visit is enough for induction if every marked start converges. To prove a merger inside this induction, both the old and the smaller start must be in the selected set. In 65.3, $R$ consists of the six residues $182,263,425,506,668,722$ modulo 729."
+  },
+  {
+    "id":"returns","chapter":2,"title":"Repeated returns and their exits",
+    "report":"2-3,51","guide":"S4-S23",
+    "intro":"Here $S=20+27\\mathbb N$. An actual word is the parity string of a positive start. The same meeting can be read forward from that start or backward from the common value. The word $W=111100$ returns to $S$ by $x\\mapsto(81x+65)/64$. In this discussion $F$ can denote that particular branch. An exit is the first block different from $W$. An annulus of depth $d$ fixes $v_3(x-20)=d$, the number of factors of three in $x-20$."
+  },
+  {
+    "id":"ascent","chapter":3,"title":"Long initial climbs and nearby starts",
+    "report":"57-63","guide":"E24-E29,D10-D13",
+    "intro":"A Mersenne start $N_L=2^L-1$ reaches $3^L-1$ in $L$ rises. Compare its later trajectory with the one beginning at $N_{L-g}$ for a smaller exponent. A meeting after the two initial climbs permits induction even if the paths started at different times. A bound for most exponents in a progression can leave out infinitely many exponents."
+  },
+  {
+    "id":"crossings","chapter":3,"title":"Multipliers, first descent and actual tails",
+    "report":"28-30","guide":"L1,E1-E4",
+    "intro":"A first crossing is the first time the product of the linear coefficients is below one. A paradoxical segment has product below one but has not descended at its endpoint. The positive additions on odd steps explain how these tests can differ. In the residual family put $L_r=2\\cdot3^r+1$ and $N_r=2^{L_r}-1$. A tail begins after a specified prefix. Its target remains the original $N_r$."
+  },
+  {
+    "id":"templates","chapter":3,"title":"Climbs built from repeated blocks",
+    "report":"23,26,32,A,H,Q","guide":"E20-E21",
+    "intro":"Repeating an affine branch brings in a rational fixed point. The number of possible repetitions from one integer depends on how many low digits it shares with that point. A phase is a run of odd inputs followed by a run of even inputs. A template fixes the pattern of blocks and leaves some repetition counts free. An upper bound for one template need not cover more complicated words."
+  },
+  {
+    "id":"checks","chapter":4,"title":"What a finite computation can certify",
+    "report":"18-19,21-22,80","guide":"R8-R9,S45-S46",
+    "intro":"A certificate here witnesses descent or a meeting with a smaller start. A search can return an explicit gap when a finite allowance runs out (compare `Lesson.first?`). A stopped phase takes the first crossing of the retained target if there is one. In 80.3, survivors are starts still unresolved by the specified sieve, with no claim that any of them fails to converge."
+  },
+  {
+    "id":"sparsity","chapter":5,"title":"Making the set of required visits smaller",
+    "report":"66,69-70,72-76","guide":"S32-S34,D15-D16",
+    "intro":"At depth $d$ keep certain index remainders modulo $3^d$ (`Sparse.Ad`). The adaptive set $\\mathcal A$ uses depth $\\max(3,\\lfloor\\log_3 k\\rfloor)$ at index $k>0$. Here $G$ is a first return to that set. A seed is an earlier value supplying a qualifying history. In the entropy estimates $H_2$ is binary entropy in bits and $\\theta=H_2(\\log_3 2)$. Bounds for every interval are stronger than bounds for initial intervals only."
+  },
+  {
+    "id":"density","chapter":5,"title":"Counting starts and transporting a sample",
+    "report":"27,77-78,B","guide":"D1-D2,D7-D9,D17-D19",
+    "intro":"Natural density gives equal weight to each start through $X$. Logarithmic density assigns weight $1/x$ and normalizes the sum. A statement about most starts can fail on a small prescribed progression if its modulus grows with the sample. The first passage to a lower target has two times here, the number of returns under $F$ and the elapsed number of shortcut steps."
+  },
+  {
+    "id":"partners","chapter":6,"title":"Meetings with smaller sources",
+    "report":"52-56,71","guide":"S24-S29,S35-S37",
+    "intro":"A meeting means $T^a x=T^b y$ with $0<y<x$. In the restricted test require $x,y\\in S=20+27\\mathbb N$. The source deadline limits $a$. The incoming length $b$ can be unrestricted. A failure of coverage for each fixed deadline allows the uncovered start to depend on that deadline. A unit is a positive integer prime to three."
+  },
+  {
+    "id":"sampling","chapter":7,"title":"Changing an arrow or skipping a visit",
+    "report":"68,79","guide":"S38-S44,D14",
+    "intro":"Deleting an intermediate visit keeps the trajectory and changes the clock. A modification (`Modification.Change`) can change the trajectory itself. The two tasks in section 68 are to achieve a contraction on every cycle of the residue graph by arbitrarily sparse periodic changes and to force global convergence by changing a single set of density zero. A replacement for an index can be larger when all that is required is the same next image. For 79.2 use the section $9n-1$ (`Nine.point`) and count odd inputs minus even inputs."
+  },
+  {
+    "id":"inverses","chapter":8,"title":"First arrivals and least sources at a record",
+    "report":"82,84,86-89","guide":"S47-S54,D20,D22-D23",
+    "intro":"In S47 use $F$ for the landing index map (`indexStep`). The set $H$ (`Selected.H`) keeps indices congruent to 83 modulo 128 whose image can be reached from some positive index at most as large as that image. See [S42](#guide-S42). In the first-arrival statements fix a positive target $y$ prime to three. Strict arrival requires earlier values to exceed $y$. For the record map $P$ (`Record.step`), start at $9n-1$ and stop at the first balance of $+1$ or at 1. Write $I$ for the least positive predecessor, returning 0 if absent, and $K_k$ for the least sources of positive outputs of $P^k$ (`Record.K`). The balance is twice the odd count minus the elapsed shortcut time. A factor is a consecutive subword."
+  },
+  {
+    "id":"optimum","chapter":9,"title":"Comparing every initial part of a path",
+    "report":"90-93","guide":"S55-S58,D24-D25",
+    "intro":"Fix an endpoint and a balance. Minimize elapsed time, then starting index (`Optimum.Best`). Requiring both separate minima can be stronger. An edit is an insertion, deletion or substitution of a parity symbol. Writing $\\ell(n)$ for bit length, the finite test at a given time (`Optimum.Pass`) asks whether we have reached 1 or already lost the time-first comparison."
+  },
+  {
+    "id":"ranks","chapter":10,"title":"Ranks on marked inputs and bounds on running time",
+    "report":"83,94-96","guide":"R6-R7,R10,S59-S62,D26",
+    "intro":"Mark an input above 32 if every nonempty prefix through its floor binary logarithm has more than three fifths odd inputs (`Excursion.Exceptional`). Count a missed decrease when a proposed label fails to drop at a jump. A fixed tuple of $k$ natural numbers in lexicographic order represents an ordinal below $\\omega^k$. PR means primitive recursive. The algorithm computing the rank or the allowance matters as much as the order itself."
+  },
+  {
+    "id":"calls","chapter":10,"title":"Ranks for procedures and stopped relations",
+    "report":"C-E","guide":"R5",
+    "intro":"A procedure can call itself on smaller arguments. A rank that decreases on those calls bounds the procedure, independently of whether the search finds a certificate. Here $R_r$ is a resolver at tier $r$ and $D$ processes pending obligations. Contrast this with a rank on the actual Collatz orbit. A rank on the basin of 1 only applies to starts already known to reach 1."
+  },
+  {
+    "id":"cycles","chapter":11,"title":"A cycle and the best rational word",
+    "report":"85","guide":"D21",
+    "intro":"Let $N$ be the least shortcut period of a hypothetical nontrivial positive integer cycle, $m$ its minimum, and $O$ the number of odd inputs per period. Set $\\kappa=\\log_2 3$. Moving the initial point rotates the parity word. We count distinct factors and compare each rotation with the evenly distributed word of slope $O/N$."
+  },
+  {
+    "id":"exposure","chapter":11,"title":"How much growth can a prescribed source afford?",
+    "report":"4-6,38-40,43,P,R-U","guide":"E5-E8",
+    "intro":"The report also studies one especially rigid Mersenne family. An inverse history of the odd map specifies a sequence of division counts. The total after $i$ odd inputs is $S_i$. A cylinder fixes finitely many low source bits. The source must also have the prescribed size. That condition can exclude most formal completions. An envelope bounds what is possible if some of the arithmetic conditions are temporarily omitted."
+  },
+  {
+    "id":"carry","chapter":11,"title":"Division counts, carries and the retained endpoint",
+    "report":"7-16,45-46","guide":"E9-E19",
+    "intro":"These tests keep the original target $N$ after restarting at an intermediate value. A guard is an inequality the actual trajectory must continue to satisfy. Slack measures distance to the current division threshold. The carry accumulates corrections from the added ones. An occupation count records how often the slack lies in a chosen range. A conditional contradiction still requires a proof of its input estimates."
+  },
+  {
+    "id":"diophantine","chapter":11,"title":"Approximation and limits on short descriptions",
+    "report":"24,35,41-42,44,50,J-K","guide":"E22-E23",
+    "intro":"A long repeated segment makes two parity strings agree to high binary precision. The arithmetic question asks whether a rational number of the allowed height can fit that many digits. The height of a reduced rational is the larger of the absolute numerator and denominator. Some results use deep external theorems, including the Subspace Theorem. An ineffective threshold guarantees existence but gives no numerical cutoff."
+  },
+  {
+    "id":"offsets","chapter":11,"title":"Conditioning on the total number of divisions",
+    "report":"36-37,L-N","guide":"D3-D6",
+    "intro":"List the numbers of halvings following successive odd steps. For a fixed count $m$ of odd steps and total $s$ of divisions, these give a composition of $s$ into $m$ positive parts. Summing the effects of the added ones gives an offset. The mean $s/m$ determines the counting regime. Fourier estimates test distribution modulo powers of three. Requiring a particular source also fixes binary digits, so the exact conditioning is part of the statement."
+  }
+]

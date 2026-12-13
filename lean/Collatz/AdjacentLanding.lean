@@ -1,7 +1,18 @@
 import Collatz.Adjacent
 import Collatz.Index
 
-/-! # Adjacent runs agree at the first landing
+/-!
+# Adjacent runs agree at the first landing
+
+Imagine picking the smallest member of $S$ that fails to converge.
+If another positive member of $S$ is smaller and the two paths meet,
+the supposed counterexample disappears by induction. There is a second,
+different use for a merger. Two starts sharing the **next landing**
+can represent the same outgoing edge. For that purpose we must also
+check that neither path passed a stop on the way to the meeting.
+
+We use `entry` for the first stop allowing time zero. Thus
+$\mathrm{entry}(T(x))=L(x)$, even for a start already in the section.
 
 The first visit here includes the starting point. An input congruent to
 8 modulo 9 stays in that class during an odd run, and the first halving

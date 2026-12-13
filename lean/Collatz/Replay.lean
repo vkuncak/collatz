@@ -2,7 +2,14 @@ import Collatz.Ternary
 import Collatz.SkipShift
 import Collatz.Dynamics
 
-/-! # Arbitrary finite choices of expansion outside the shifted guard
+/-!
+# Arbitrary finite choices of expansion outside the shifted guard
+
+Choose any finite string of two requests, growth by a factor between
+2 and 3, or between 7 and 8. The construction realizes these successive
+requests with arbitrarily large indices. `terminating` even supplies
+converging examples. The start may depend on the whole string, so this
+does not construct a single orbit growing forever.
 
 A common path for the original index map, both compressed maps and
 both accelerations. The final vertex also belongs to the selected

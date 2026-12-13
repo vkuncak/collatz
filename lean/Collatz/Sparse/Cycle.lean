@@ -3,6 +3,21 @@ import Collatz.Sparse.Search
 /-!
 # One point passes every depth on a periodic orbit
 
+## Switching the order of the quantifiers
+
+On a cycle a single point passes **every** depth. This is stronger than
+finding a potentially different point for each depth.
+
+<details class="proof" markdown="1">
+<summary>Proof</summary>
+
+Suppose each point of one lap failed at some depth. Choose the largest
+of those finitely many depths. By nesting, all points would fail there,
+contradicting recurrence at that depth. This argument uses the finiteness
+of the orbit. It does not give a bound on the number of points.
+
+</details>
+
 Nesting permits one common witness on the finite list of visits within
 a period. We do not require that period to be minimal.
 -/

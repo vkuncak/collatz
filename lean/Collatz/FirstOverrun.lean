@@ -1,7 +1,14 @@
 import Collatz.Gap
 import Collatz.ExcursionRank
 
-/-! # The first input exceeding a cumulative deadline
+/-!
+# The first input exceeding a cumulative deadline
+
+Give each start a time allowance that includes the costs of all
+smaller starts. If any start exceeds its allowance, choose the least
+one that does. Its early path cannot meet the walk of a smaller
+source, since that walk already has a time bound. `reduce` turns
+a bound on the resulting restricted inputs into a global bound.
 
 The schedule sums charges over all smaller starts. The competing arm
 may reach a protected prefix at an arbitrarily late date. Both arms

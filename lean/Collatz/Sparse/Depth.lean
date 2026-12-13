@@ -1,6 +1,14 @@
 import Collatz.Sparse.Basic
 
-/-! # The depth chosen from the size of the index -/
+/-!
+# The depth chosen from the size of the index
+
+Instead of specifying one depth for everybody, let
+$d(k)=\max(3,\lfloor\log_3 k\rfloor)$ for positive $k$ and take
+$d(0)=3$. At index 80 we use depth 3, and at 81 we use depth 4.
+A later record can be larger, so we also need to bound how fast this
+requested depth can grow relative to the available odd steps.
+-/
 namespace Collatz.Sparse
 
 /-- Floor of the base-three logarithm, with value zero at zero. -/

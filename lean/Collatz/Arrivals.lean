@@ -1,6 +1,14 @@
 import Collatz.Basic
 
-/-! # A natural rank on pairs of dates
+/-!
+# A natural rank on pairs of dates
+
+Fix a reference walk, an upper bound $B$ on sources and a time allowance
+$L$. At time $t$ count sources $1\le m\le B$ that have yet to reach
+the reference value by their own time $t+L$. Once a source qualifies,
+one more step on each path preserves its qualification. The number
+missing can only decrease. An unchanged count therefore excludes
+**every** new arrival in that interval.
 
 Count the still missing sources in [1,B]. A meeting that uses at
 most t+L steps on the visitor's clock at date t remains valid at

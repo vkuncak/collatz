@@ -1,6 +1,12 @@
 import Collatz.PeriodicUniform
 
-/-! # Explicit bounds for the periodic modifications
+/-!
+# Explicit bounds for the periodic modifications
+
+For this fixed-horizon modification every orbit eventually enters a
+bounded region. In particular every periodic point is at most $6^k$.
+A finite deterministic orbit must repeat a value, but a bound on the
+region alone does not identify which loop is reached.
 
 A contracting prefix controls the real trajectory once the starting value
 is large compared with its affine correction. At smaller inputs the same

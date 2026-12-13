@@ -3,6 +3,12 @@ import Collatz.SingleClass
 /-!
 # Strictly increasing runs of the two compressed maps
 
+Return now to the compressed versions of $F$. Put $B(q)=1536q-45$.
+For $q>0$, starting at $B(8^n q)$ and taking $n$ compressed steps
+gives $B(9^n q)$ in both variants. Adding 45 reveals the repeated
+factor $9/8$. Compression by itself can leave arbitrarily long
+strictly increasing stretches.
+
 The original short branch A(q) and the retained index B(q) have exactly
 the same first landing. At a multiple of eight in the parameter, the
 image is the next short branch. Thus each compressed step multiplies

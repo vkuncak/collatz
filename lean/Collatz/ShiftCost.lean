@@ -1,6 +1,13 @@
 import Collatz.LandingBalance
 
-/-! # Shifted growth between landings
+/-!
+# Shifted growth between landings
+
+The shifted coordinate $x+1$ is exact on odd steps. On even steps
+$2(T(x)+1)=x+2$. A lower bound $M>0$ on the shifted inputs therefore
+bounds the extra factor per even step by $(M+1)/M$. The proof of
+`shifted_cost` clears denominators so it also works directly with
+natural numbers.
 
 For the shifted state x+1, an odd step has exact ratio 3/2.
 Only even steps need an allowance for the additive term.

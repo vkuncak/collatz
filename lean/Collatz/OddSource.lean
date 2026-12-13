@@ -1,6 +1,13 @@
 import Collatz.Retained
 
-/-! # An odd source for each nondecreasing first landing of an even input
+/-!
+# An odd source for each nondecreasing first landing of an even input
+
+The target in a replacement problem already comes with a known source.
+Use that extra information to bound the size of the new one. For a
+positive even index $k$, we either descend immediately or can find an
+odd index $j\le144k+115$ with $F(j)=F(k)$. Compare this with computing
+a preimage of an arbitrary target from scratch.
 
 The potential decreases weakly until the first visit to residue 26.
 Reversing odd steps there, followed by an adjacent run comparison,

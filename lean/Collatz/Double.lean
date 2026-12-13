@@ -3,6 +3,11 @@ import Collatz.InducedBound
 /-!
 # Two successive canonical records
 
+A right inverse chosen greedily need not compose indefinitely. The
+path $59\to50\to75\to36$ exists in record time. Going backwards by
+least predecessors from 36 gives 24, then 16, then a failure. A choice
+that is optimal for the last edge can leave no extension at all.
+
 A nonempty balanced prefix between section points contains a section
 point at balance minus one from which its endpoint is the next record.
 Thus the least predecessor formula iterates twice on the whole image.

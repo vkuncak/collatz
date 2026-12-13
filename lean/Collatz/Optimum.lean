@@ -1,9 +1,24 @@
 import Collatz.StripOne
 import Collatz.Adjacent
 
-/-! Equal-balance paths, ordered by duration and then source.
+/-!
+## Two ways to compare histories
+
+Previously we fixed a number of records and minimized the starting
+index. Now take any shortcut path from $9n-1$ and prescribe both its
+endpoint and its final balance. Among all paths from a positive section
+index which match those data, minimize the **duration** first. Break
+ties by the smaller starting index. This is `Best`. A shorter path may
+start higher. It can still win.
+
+Every prefix of a best path is best. Otherwise append the unchanged
+suffix to a winning rival. The two suffixes start at the same value
+and the balances add, so the new path beats the original one.
+
+Equal-balance paths, ordered by duration and then source.
 The contenders include paths that have passed higher balances.
-Neither positivity of a record nor a first-hit restriction is imposed. -/
+Neither positivity of a record nor a first-hit restriction is imposed.
+-/
 
 namespace Collatz.Optimum
 

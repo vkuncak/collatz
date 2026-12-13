@@ -2,7 +2,15 @@ import Collatz.Excursion
 import Collatz.ExcursionRank
 import Collatz.Prefix
 
-/-! # Executable return map for the ordered parity test -/
+/-!
+# Executable return map for the ordered parity test
+
+The executable jump takes a step and then scans to the next mark or
+value at most 32. Its fuel comes from `deadline`. Existence of some
+natural number label decreasing on these jumps is equivalent to the
+conjecture. If convergence were known, the remaining time would work.
+The challenge is to compute useful labels independently of convergence.
+-/
 
 namespace Collatz.Excursion
 

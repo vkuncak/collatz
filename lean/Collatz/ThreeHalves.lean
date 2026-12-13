@@ -1,7 +1,15 @@
 import Collatz.ThreeSmall
 import Collatz.Lift
 
-/-! # Necessary conditions after three initial halvings
+/-!
+# Necessary conditions after three initial halvings
+
+The remaining target has the form $8u$ with $u$ odd. In particular
+$u\equiv16\pmod{27}$. Open `Rows` for the two necessary cases. One
+requires $u\equiv63\pmod{64}$ and a run of length at least six. The
+other requires $u\equiv169\pmod{512}$ and at least seven odd inputs
+after a preliminary pair of steps. Passing either test leaves an
+unresolved case.
 
 Write x = 8u. The only surviving trials start an odd run at u itself
 or at (3u+1)/4 after the prefix 10. In either trial a shorter adjacent

@@ -1,6 +1,12 @@
 import Collatz.Basic
 
-/-! # Multiplicity of three -/
+/-!
+# Multiplicity of three
+
+Just as `twos` counts factors of two, `threes` counts factors of three
+by repeated exact division. The input $4f+3$ in the inverse calculation
+is always positive. For example $f=6$ gives 27 and hence depth three.
+-/
 
 namespace Collatz
 

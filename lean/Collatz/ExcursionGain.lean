@@ -1,6 +1,13 @@
 import Collatz.Gain
 
-/-! # A contraction estimate on a finite shortcut segment
+/-!
+# A contraction estimate on a finite shortcut segment
+
+For an unmarked start above 32 take a prefix witnessing failure of the
+test. If the walk stays above the cutoff, then $3x+1\le(97/32)x$
+at each odd input. At most three fifths of the inputs are odd.
+Even after allowing for the added ones, that fraction is small
+enough to give a contracting product.
 
 Above 32, the odd numerator 3x+1 is at most (97/32)x.
 Using the 96th power allows the three-fifths odd budget to be

@@ -1,6 +1,13 @@
 import Collatz.Basic
 
-/-! # Meetings across a gap in finite stopping times
+/-!
+# Meetings across a gap in finite stopping times
+
+A deadline can be missed even by a convergent orbit. `Late` records
+only the failure to see 1 through a given time. Suppose two paths meet
+by time $d$ on both clocks. Since each step at most doubles and at
+least halves the input, a rival of a start $n$ is bounded by
+$n\,2^{2d}$. This turns a two-sided time bound into a finite search.
 
 A visit to one before the meeting on the competing arm still suffices,
 because that arm then remains in the cycle of one and two.

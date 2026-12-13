@@ -1,6 +1,14 @@
 import Collatz.StripOne
 
-/-! # An exclusion at every height on a least-source path
+/-!
+# An exclusion at every height on a least-source path
+
+For a least source through a prescribed number of records, consider a
+prefix that has already used an even step. If its height is $b$ and
+its current value $v$, then $3^{b+2}$ cannot divide $v+1$ under the
+hypotheses of `K.valuation_gate`. Excess ternary divisibility would
+provide an earlier competing source. Here leastness refers again to
+the record criterion $K$.
 
 After the first even input, the current section point cannot be
 obtained by a prefix consisting entirely of odd inputs.

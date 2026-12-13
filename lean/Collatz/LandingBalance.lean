@@ -2,7 +2,38 @@ import Collatz.Threes
 import Collatz.JumpGrowth
 import Collatz.Index
 
-/-! # A valuation identity for returns to 20 modulo 27
+/-!
+# A valuation identity for returns to 20 modulo 27
+
+## Where the capacities come from
+
+Give each integer $y$ the weight
+$w(y)=\max(0,\nu_3(4y+1)-2)$. It is positive exactly on the section
+$S$. Since $4(27k+20)+1=27(4k+3)$, the weight there is
+$1+\nu_3(4k+3)$. For a segment between section points with $t$ arrows
+and $h$ odd inputs, `section_balance` gives the exact identity
+
+$$
+2h + \text{total loss} = t + \text{total arrival weight}.
+$$
+
+The losses are nonnegative local quantities. The proof also keeps a
+reserve at each endpoint, which is 1 on the section and cancels in
+the sum.
+
+## Exercise 11.1
+
+**Statement.** Compute the weight at 182. Use the six arrows from 47
+to find the total loss on this first return.
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+Here $4\cdot182+1=729=3^6$, so the weight is 4. There is no intermediate
+visit to the section. Five inputs are odd, giving $10+\text{loss}=6+4$.
+The total loss is zero.
+
+</details>
 
 The weight is charged on arrival, the loss on departure. The reserve
 accounts for the contribution still present after the final step.

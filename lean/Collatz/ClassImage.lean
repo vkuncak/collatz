@@ -3,6 +3,26 @@ import Collatz.OddSource
 /-!
 # The image of the one-class replacement
 
+Restrict sources further to $k=128m+83$. On this progression $F$ is
+injective and its image is exactly the targets $f$ with
+$f\not\equiv1\pmod3$. The two inverse identities have different jobs.
+Recovering $m$ proves uniqueness, while recovering $f$ proves existence
+on the specified image.
+
+## Exercise 6.1
+
+**Statement.** Which of 6 and 7 has a preimage in this progression?
+Does the excluded value have any odd preimage at all?
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+Six leaves remainder 0 and has a unique source in this progression.
+Seven leaves remainder 1, so it has none there. The odd right inverse
+still supplies an odd source for 7 somewhere else.
+
+</details>
+
 On indices 128m+83 the first-return map has an arithmetic inverse.
 For t = 4f+3, strip factors of 3, replacing each by a factor of 2.
 If the result is 1 modulo 3, remove one of the new factors of 2.

@@ -1,6 +1,20 @@
 import Collatz.Basic
 
-/-! # A finite obstruction to ranking by binary substring counts
+/-!
+# A finite obstruction to ranking by binary substring counts
+
+## How local pattern counts can lose order
+
+Two concrete integers, 2101375 and 2130047, have the same profile of
+short binary substrings, including boundary information. The second
+is reached from the first after 19 shortcut steps. Every input along
+that path is at least 1420031. Any label computed from this profile
+would start and finish equal. It cannot decrease strictly on every
+one of those steps, even with ordinals as labels.
+
+The witness concerns the specified profile and cutoff. A label that
+uses more order information or compares only selected visits poses
+a different question.
 
 The witness is a 19-step shortcut path. Its endpoints have the same
 overlapping substring counts through length six, both before and after

@@ -3,6 +3,13 @@ import Collatz.ExcursionReturn
 /-!
 # Growth over a sequence of marked returns
 
+For a segment staying above 32 before its endpoint, finishing at least
+as high as it started requires $5t<8h$, where $h$ counts odd inputs.
+If it ends at a mark then `jump_growth` bounds its duration by
+$16v-5$, where $v$ counts marked inputs before the endpoint. For two
+successive marks $v=1$, so a nondecreasing jump takes at most 11
+shortcut steps.
+
 Up to a marked endpoint, each unmarked input above the base starts
 a block of nonpositive score. A witness extending past the endpoint
 already gives nonpositive score at the endpoint. This bounds the

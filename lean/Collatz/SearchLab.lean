@@ -118,6 +118,36 @@ theorem first_drop {x b i : Nat} (h : dropTime? x b = some i) :
   simpa [LeastThrough] using s
 
 /-!
+## Reading a negative answer
+
+To decide if an incoming edge was missed, test the entire finite
+interval. The theorem `no_source_iff` justifies both directions of
+this test. For instance, $F(0)=0$ and $F(1)=6$. Running
+`#eval source? 6 0` gives `none`. With bound 1 the answer becomes
+`some 1`. This is also a useful way to debug the order of arguments.
+
+The implementation recomputes $T^i(x)$ for each candidate time $i$.
+For a forward search, carrying the current value from step to step
+as in `search` avoids that repeated work. For an inverse search the
+candidates are different starting values. Later we will exploit the
+affine branches to treat many of them at once.
+-/
+
+theorem no_source_iff (j b : Nat) :
+    source? j b = none ↔ ∀ k, k ≤ b → indexStep k ≠ j := by
+  have s := first_spec (fun k => decide (indexStep k = j)) b
+  unfold source?
+  cases e : first? (fun k => decide (indexStep k = j)) b with
+  | none =>
+    rw [e] at s
+    simp_all
+  | some i =>
+    rw [e] at s
+    change LeastThrough _ b i at s
+    have yes : indexStep i = j := of_decide_eq_true s.2.1
+    exact ⟨by simp, fun h => False.elim (h i s.1 yes)⟩
+
+/-!
 ## Exercise 4.1
 
 **Statement.** Suppose that for every $x>1$ there is some time, possibly

@@ -1,7 +1,17 @@
 import Collatz.Accelerate
 import Collatz.Hit
 
-/-! # First return to 8 modulo 9
+/-!
+# First return to 8 modulo 9
+
+We now use a **different section and different indices**. A positive
+index $n$ represents $9n-1$, in the class 8 modulo 9. Zero stands for
+termination at 1. For example $n=2$ represents 17. Its next value 26
+is already in this section and has index 3.
+
+There are two useful times to sample such a walk. The first is the
+first positive return to this class or to 1. The second depends on
+the entire list of parities seen so far.
 
 The section is parameterized by `v + 1 = 9*n`. A first positive return
 can increase only along the parity words 1 and 011 (in chronological

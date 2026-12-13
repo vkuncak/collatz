@@ -2,7 +2,14 @@ import Collatz.Valley
 import Collatz.Excursion
 import Collatz.Gap
 
-/-! # One selected marked state per prescribed band
+/-!
+# One selected marked state per prescribed band
+
+An escaping path has to cross successively higher bands. Search a
+bounded piece for a low value that stays below the subsequent values
+for a prescribed interval. The extraction lemma from Chapter 9 tells
+us why a sufficiently large rise forces such a witness. The bounds
+here serve to make selection effective.
 
 All searches have explicit bounds. The bounds are intentionally
 large, for a primitive recursion argument and not a numerical sieve.

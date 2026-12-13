@@ -6,6 +6,12 @@ import Collatz.PrefixMerge
 /-!
 # A finite horizon for equal-balance comparisons
 
+For a positive section index $n$, `Pass` means reaching 1 by the
+deadline or losing optimality at the deadline. The conditional theorem
+`criterion22` would imply Collatz if every $n$ passed at time
+$2^{22}(\lfloor\log_2 n\rfloor+1)$. The finite prefix checked in
+Chapter 4 supplies the constant. Proving all these tests pass is open.
+
 At the specified horizon a shorter match is allowed to start higher.
 The argument selects a shortest path to a distant record of a hypothetical
 failure. Its own starting height controls its required horizon.

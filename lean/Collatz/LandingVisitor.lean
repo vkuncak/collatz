@@ -2,7 +2,15 @@ import Collatz.ShiftCost
 import Collatz.EvenCap
 import Collatz.LapArrivals
 
-/-! # A short visitor to a landing
+/-!
+# A short visitor to a landing
+
+For a return from $x$ to $y=L(x)$ in $S$, construct a positive visitor
+$m\equiv3\pmod4$ reaching $y$ within $g(x)+1$ steps. If every shifted
+input on the return is at least 1000 and **every** such positive
+source of $y$ satisfies $3(x+1)\le128(m+1)$, `twelve` bounds the
+even inputs by 12. Supplying the lower bound on visitors in an
+application is a separate task.
 
 The balance supplies enough ternary factors to undo the growth contributed
 by the odd inputs. Each even input then saves a fixed factor in the

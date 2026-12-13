@@ -1,6 +1,13 @@
 import Std
 
-/-! # Products of odd-numerator residue codes
+/-!
+# Products of odd-numerator residue codes
+
+The constant $c$ in $2^t y=3^h x+c$ encodes a word of parities
+modulo $3^h$. When two words are concatenated, the second multiplies
+the first constant by its slope numerator and contributes its own
+constant scaled by the first denominator. This gives a way to assemble
+residue information for long words from shorter calculations.
 
 Words are in execution order. The residue is the unshifted affine
 numerator modulo three to the number of odd steps. No restriction on

@@ -1,6 +1,14 @@
 import Std
 
-/-! # Counting marked indices by available slots
+/-!
+# Counting marked indices by available slots
+
+Imagine assigning each marked input to a later date with limited
+capacity. A date with capacity $c$ has slots numbered $0$ through
+$c-1$. It suffices to give each mark some slot and prove two distinct
+marks cannot claim the same slot. The total number of marks is then
+at most the sum of the capacities. This elementary counting argument
+is independent of Collatz.
 
 Each date j has cap j slots. A marked index may have several possible
 slots. The bound only needs that one slot cannot serve distinct indices.

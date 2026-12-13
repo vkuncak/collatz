@@ -3,6 +3,12 @@ import Collatz.Sparse.Basic
 /-!
 # A score bound backwards from a record visit
 
+Read a walk backwards from a record. At an earlier visit to the six
+classes the intervening score must be nonnegative. Between visits we
+need slack. The potential is a table indexed by the remainder modulo
+729. It vanishes on the six targets and bounds the possible shortfall
+by at most 502 throughout the backwards walk.
+
 Between visits to the six classes a finite residue table bounds the
 score gained so far. The two residues 728 and 364 instead have a forced
 exit to 182 and a lower bound on the remaining score.

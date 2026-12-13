@@ -4,6 +4,12 @@ import Collatz.Compression
 /-!
 # Shifted affine identity along an actual shortcut segment
 
+For an arbitrary parity word write
+$2^t(T^t(x)+1)=3^h(x+1)+C$. An odd input contributes no new correction
+in this coordinate. An even input contributes a positive term, magnified
+by later odd inputs. Bounding the multipliers of suffixes controls
+how large that accumulated correction can get.
+
 In the coordinate x+1 an odd step multiplies by 3/2. An even
 step contributes 1/2 in addition to its multiplier 1/2.
 The correction after clearing the denominators is a sum of

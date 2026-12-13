@@ -1,6 +1,12 @@
 import Collatz.DeleteEight
 
-/-! # Removing positive multiples of four from index induction
+/-!
+# Removing positive multiples of four from index induction
+
+Enlarging the omitted set to positive multiples of four gives another
+tradeoff. Every nondecreasing edge has a source outside this larger set
+with index at most $24k+19$. The bound controls the cost of recovering
+an edge after deletion.
 
 Starting at x = 4u with u odd, an initial block 1000 can lead
 into arbitrarily many repeats of 10. These repeats strictly decrease

@@ -1,7 +1,13 @@
 import Collatz.Shifted
 import Collatz.Accelerate
 
-/-! # Skipping the whole expanding family
+/-!
+# Skipping the whole expanding family
+
+A recognizable expanding run can also be skipped. Count how many blocks
+of three factors of two remain in the shifted input. This rank falls
+while the values rise. The acceleration theorem now applies, preserving
+the question of reaching zero and the existence of positive cycles.
 
 The guard is exactly j = B(8q) with q > 0. We use the binary
 valuation of j+45 as fuel. The exponent of 3 is not needed.

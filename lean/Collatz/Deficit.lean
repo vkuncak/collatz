@@ -1,7 +1,15 @@
 import Collatz.Canonical
 import Collatz.Sparse.Small
 
-/-! # Prefix restrictions at a least positive counterexample
+/-!
+# Prefix restrictions at a least positive counterexample
+
+Suppose $m$ is the least positive integer that never reaches 1.
+Every later value is at least $m$. An even $m$ falls immediately,
+and a start $4a+1>1$ falls after two steps. Thus $m=4n-1$ and its
+first two steps lead to $9n-1$. From that point the balance never
+falls below $-1$. The first record must be one of the two increasing
+branches in the previous chapter.
 
 Every point on its orbit is at least the starting value. This supplies
 a uniform lower bound on each input to the multiplicative estimate.

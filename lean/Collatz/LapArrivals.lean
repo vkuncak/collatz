@@ -2,7 +2,14 @@ import Collatz.Arrivals
 import Collatz.Index
 import Collatz.Adjacent
 
-/-! # Short incoming paths to landings and the first lap of a cycle
+/-!
+# Short incoming paths to landings and the first lap of a cycle
+
+On the first lap of a least-period cycle, the same point cannot
+occur at two distinct dates before the final return. A short incoming
+path on an interval where the missing count stays constant can force
+just such a repetition. Check the time allowance before applying the
+argument near the end of a lap.
 
 The gap between the two equal values in repeat_of_short is at most
 the later date plus the slack. The equality may cross the end of a

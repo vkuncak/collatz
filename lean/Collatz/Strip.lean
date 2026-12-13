@@ -1,6 +1,14 @@
 import Collatz.Ternary
 
-/-! # Arithmetic of backwards blocks in the record clock -/
+/-!
+# Arithmetic of backwards blocks in the record clock
+
+Inverting an actual record path introduces congruence and positivity
+requirements at each stage. For example, `strip_exit` solves
+$3V+2^{L+w}=4Y$ with $V+2^L$ divisible by 9, for large enough $Y$
+coprime to three. Varying $w$ below 18 adjusts the residue while the
+lower bound on $Y$ keeps the solution positive.
+-/
 
 namespace Collatz.Record
 

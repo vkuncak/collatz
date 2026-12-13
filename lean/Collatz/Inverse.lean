@@ -1,6 +1,29 @@
 import Collatz.Record
 
-/-! # Arithmetic inverse for record paths
+/-!
+# Arithmetic inverse for record paths
+
+## Solving backwards without enumerating every word
+
+For a positive output $m$, write $2m-1=3^s u$ with $3\nmid u$.
+If $u\equiv2\pmod3$ the least positive record source is
+$(4^s u+1)/3$. Otherwise the inverse function reports zero.
+The exchange of threes for fours comes from pairs of steps containing
+one odd and one even input.
+
+## Exercise 8.1
+
+**Statement.** The record step takes 7 to 8. Does the formula give a
+smaller source? What does it report for output 16?
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+For 8 we factor $15=3\cdot5$, giving $(4\cdot5+1)/3=7$.
+For 16 the input to the test is $31\equiv1\pmod3$ and no positive
+predecessor exists. This last fact will matter when composing inverses.
+
+</details>
 
 In 2m−1 replace each factor 3 by 4. A residue check on what
 remains decides the range. Zero denotes no positive predecessor.

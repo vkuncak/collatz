@@ -1,6 +1,13 @@
 import Collatz.Retained
 
-/-! # Direct replacements in the compressed index map
+/-!
+# Direct replacements in the compressed index map
+
+Finding the first eligible replacement by enumeration can cost many
+tests. A formula for any eligible replacement suffices. At the next
+application of $F$, all representatives of this edge have the same
+image. The computational saving concerns finding a representative.
+It does not imply smaller values along the new orbit.
 
 A replacement can use the input and its already computed successor. The
 successor of the chosen representative is fixed, even when the representative

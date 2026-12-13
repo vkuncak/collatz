@@ -1,6 +1,12 @@
 import Collatz.InducedBound
 
-/-! # Competition between sources at equal record depth
+/-!
+# Competition between sources at equal record depth
+
+Define $K(k,n)$ by requiring that $k$ record steps from $n$ end at a
+positive index and that no smaller source gives the same output in
+$k$ steps. The question is whether a **fixed** $n$ can survive at
+every depth. For example 52 survives depth two and fails depth three.
 
 At depth k we keep the least source of each positive output of the
 k-th iterate. Every finite level contains arbitrarily large numbers.

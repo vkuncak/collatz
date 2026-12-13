@@ -3,6 +3,23 @@ import Collatz.Basic
 /-!
 # A well-founded rank only at exceptional visits
 
+A relation is well founded if descent cannot continue forever.
+Suppose every orbit visits the verified base or a mark. It suffices
+to decrease a label under a well-founded relation between successive
+marks reached before the base. No label comparison is needed inside
+the intervening excursions.
+
+<details class="proof" markdown="1">
+<summary>Proof</summary>
+
+A path missing the base has another mark after its first mark, because
+the same coverage argument applies one step later. Repeating produces
+an infinite descending sequence of labels. Well-founded induction
+formalizes the contradiction without choosing an infinite list of
+witnesses.
+
+</details>
+
 Any positive orbit must first meet the small range or the exceptional
 set. From an exceptional value above the cutoff, apply the same
 hypothesis to the next iterate. Only returns before the small range

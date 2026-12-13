@@ -3,6 +3,15 @@ import Collatz.FloorRank
 /-!
 # Mark counts and missed rank decreases on cycles
 
+## What a failed rank decrease would mean on a cycle
+
+Assume a cycle above 32 and start at its minimum $x$. Let $p$ be a
+period and let $D$ be nondecreasing with $D(x)\ge p-1$. From every
+other value a smaller one is visible within that many steps. From
+$x$ it never is. Thus the hard **value** is unique even if the chosen
+period goes around more than once. This is a conditional argument
+about a hypothetical cycle.
+
 We start at a minimum above the base. The chosen period may cover
 several laps. Counts refer to visits, while uniqueness of a hard
 point refers to its value.

@@ -3,6 +3,12 @@ import Std
 /-!
 # A bound on inverse paths with nonzero signed disagreement
 
+Keeping only the absolute distance between paths can lose information.
+A signed discrepancy can be positive or negative. In the inverse
+calculation two updates occur, $3z=2w$ or $z=2w-1$, where $w$ is
+the current discrepancy and $z$ the previous one. The integer equation
+encodes the divisibility condition as well as the size change.
+
 The counts i and j record odd and even inverse steps respectively.
 No sign assumption is made on the initial discrepancy.
 -/

@@ -1,6 +1,22 @@
 import Collatz.LandingBalance
 
-/-! # Two affine histories of unequal lengths with the same endpoint -/
+/-!
+# Two affine histories of unequal lengths with the same endpoint
+
+## When two paths meet at different times
+
+Write down the affine endpoint equations for two paths of lengths
+$s<t$ ending at $y$. If the longer source $q$ satisfies
+$3^{t+2}\mid4q+1$, the shorter source cannot satisfy the same
+divisibility under the bounds in `unequal_clocks`. Align the two powers
+of two in the equations and compare the remaining small constants
+modulo $3^{t+2}$.
+
+The last theorem applies this comparison to two consecutive returns.
+It requires, among other hypotheses, a second landing of weight one.
+The open issue is how to force useful comparisons along an arbitrary
+trajectory. None of the local bounds proves universal convergence.
+-/
 
 namespace Collatz.LandingBalance
 

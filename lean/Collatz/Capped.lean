@@ -1,7 +1,15 @@
 import Collatz.Basic
 
-/-! Finite escape under the hypothesis that the shortcut has no positive
-cycles outside the orbit of 1. -/
+/-!
+Assume there are no nontrivial cycles. If a positive walk misses 1
+through time $H$, its $H+1$ values are distinct. There are only $H$
+integers from 2 through $H+1$, so at least one value is at least
+$H+2$. The hypothesis about cycles is indispensable to the counting
+argument.
+
+Finite escape under the hypothesis that the shortcut has no positive
+cycles outside the orbit of 1.
+-/
 namespace Collatz.Capped
 
 def NoCycles : Prop :=

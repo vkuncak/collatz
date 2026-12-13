@@ -2,7 +2,15 @@ import Collatz.Arrivals
 import Collatz.FloorRank
 import Collatz.Lift
 
-/-! # Growing jumps close to a protected starting value
+/-!
+# Growing jumps close to a protected starting value
+
+Call an endpoint protected at level $n$ if every positive source
+reaching it within ten steps is at least $n$. Consider a nondecreasing
+jump between consecutive marks above the base with start at least
+$n$. If the endpoint $y$ is protected and $8y<9n+5$, the length must
+be exactly 11 and the start must pass the six-residue test modulo
+2048. These binary residues serve a different role from Chapter 5.
 
 A small table of competing arms is checked on residues. The lifting
 argument works on the full progressions and compares the competitor

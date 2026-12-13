@@ -1,6 +1,15 @@
 import Std
 
-/-! # A low point before a large increase -/
+/-!
+# A low point before a large increase
+
+This last lemma only needs a sequence with $a_{i+1}\le2a_i$. From
+$a_0\le B$ to a value above $2B\cdot2^L$, one must pass through
+$(B,2B]$. Choose a low point after the last crossing of $B$, using
+the last occurrence in a tie. All remaining values are higher, and
+more than $L$ steps remain. This extracts an interval where a lower
+bound can be used without assuming it globally.
+-/
 
 namespace Collatz.Valley
 

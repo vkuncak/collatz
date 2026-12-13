@@ -1,7 +1,13 @@
 import Collatz.Canonical
 import Collatz.Inverse
 
-/-! # Sampling only canonical inputs
+/-!
+# Sampling only canonical inputs
+
+Project a source $n$ to the first predecessor of its own record image.
+This is `core`. In the induced map we take one record step and then
+apply that projection. Comparing its iterates with the original record
+iterates explains which information was lost at termination.
 
 Compute the least preimage by the ternary formula. Its projection
 commutes with the two clocks and loses at most one step at termination.

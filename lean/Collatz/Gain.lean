@@ -1,6 +1,28 @@
 import Collatz.StripOne
 
-/-! # Growth at an equal-balance meeting
+/-!
+# Growth at an equal-balance meeting
+
+If two arms have the same final balance, the longer one has equally
+many extra odd and extra even inputs. Each extra pair contributes
+$3/4$ to the multiplicative part. The preceding floor bound controls
+the additive corrections, giving a limit on how large the shorter
+rival can start.
+
+## Exercise 9.1
+
+**Statement.** One path has length 11 and balance 3. A matching rival
+has length 7. Count the odd and even inputs in each. What is the ratio
+of their pure multipliers, longer divided by shorter?
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+Solve $2h-t=3$. We obtain seven odd and four even inputs versus five
+odd and two even inputs. The ratio is $3^2/2^4=9/16$. The additive
+terms still have to be included before comparing actual endpoints.
+
+</details>
 
 One arm stays above a positive floor N. The additive correction on each
 odd step costs at most a factor (3N+1)/(3N). The extra steps on that arm

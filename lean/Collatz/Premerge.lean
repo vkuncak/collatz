@@ -1,6 +1,13 @@
 import Collatz.Basic
 
-/-! # The signed orbit before a merger
+/-!
+# The signed orbit before a merger
+
+Immediately before a meeting, two distinct inputs must take different
+branches. If the even input is $A$ and the odd one is $B$, equality of
+outputs gives $A=3B+1$. Moving this relation backwards through common
+parities introduces a signed auxiliary path. The negative integers in
+`classification` describe that relation between two positive paths.
 
 Suppose the two arms have L+1 common parity bits. At the next step
 the first uses the even branch, the second the odd branch, and they

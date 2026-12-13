@@ -1,7 +1,14 @@
 import Collatz.Sparse.Basic
 import Collatz.Sparse.Small
 
-/-! # Linear growth of the score along every orbit avoiding one
+/-!
+# Linear growth of the score along every orbit avoiding one
+
+The integer ratio $317/200$ lies just above $\log_2 3$. On a path that
+never reaches 1, the small-input check lets us absorb the error term
+in that gap. Too few odd steps for too long would drive the orbit
+below the allowed range. `score_linear` quantifies the resulting
+lower bound with a term depending on the initial size.
 
 Clearing denominators and raising to the power 200 * 614 gives a
 whole bit of slack per odd input. All comparisons use natural powers.

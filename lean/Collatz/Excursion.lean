@@ -1,6 +1,21 @@
 import Collatz.ExcursionGain
 
-/-! # Time spent before reaching the verified base
+/-!
+# Time spent before reaching the verified base
+
+## Ranking only the difficult steps
+
+A **mark** is an integer $x>32$ for which **every** nonempty prefix
+of length $j\le\lfloor\log_2 x\rfloor$ has more than $3j/5$ odd
+inputs. Lean calls this predicate `Exceptional`. We have switched from
+the earlier test for a first decrease to an ordered test on parities.
+
+For example the inputs starting at 47 are odd, odd, odd, odd, even.
+All five prefixes pass. By contrast, a single even first step already
+rules out a mark. The theorem `time_bound` says that a segment of $t$
+steps above 32 with $v$ marks satisfies
+$t\le\lfloor\log_2(x^{32})\rfloor+33v$. Thus the long segments must
+spend time at marks.
 
 An exceptional start has more than 3/5 odd inputs in every prefix
 through its floor binary logarithm. We count visits with multiplicity.

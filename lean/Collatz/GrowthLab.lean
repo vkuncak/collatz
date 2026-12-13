@@ -74,4 +74,45 @@ theorem mersenne_rises (r : Nat) :
   rw [Nat.sub_add_cancel (Nat.one_le_pow _ _ (by decide))]
   exact Nat.dvd_refl _
 
+/-!
+## Can a fall be made up later?
+
+For fixed $x$ and $t$ the following three statements are equivalent.
+
+1. The shifted value reaches its exponential ceiling at time $t$.
+2. The first $t$ steps all rise strictly.
+3. The binary expansion of $x$ ends with at least $t$ ones, or
+   equivalently $2^t\mid x+1$.
+
+A fall at even one step therefore leaves the value strictly below
+that ceiling at every subsequent finite time.
+
+<details class="proof" markdown="1">
+<summary>Proof</summary>
+
+Equality forces $2^t$ to divide $3^t(x+1)$. Since $2^t$ and $3^t$
+are coprime, all the factors of two must come from $x+1$. Conversely
+write $x+1=2^t w$. After $i\le t$ steps the shifted value is
+$3^i2^{t-i}w$. This rises at each step and reaches $3^t w$ at the end.
+
+</details>
+-/
+
+/-- Equality in the exponential bound is exactly a divisibility test. -/
+theorem ceiling_iff (x t : Nat) :
+    2^t * (walk t x + 1) = 3^t * (x+1) ↔ 2^t ∣ x+1 := by
+  constructor
+  · intro h
+    have cop : Nat.Coprime (2^t) (3^t) :=
+      Nat.Coprime.pow_right _ (Nat.Coprime.pow_left _ (by decide))
+    exact cop.dvd_of_dvd_mul_left ⟨walk t x + 1, h.symm⟩
+  · intro h
+    exact (PeakTail.climb h).2
+
+/-- Even a single non-increasing step prevents equality at the endpoint. -/
+theorem ceiling_iff_rises (x t : Nat) :
+    2^t * (walk t x + 1) = 3^t * (x+1) ↔
+      ∀ i, i < t → walk i x < walk (i+1) x :=
+  (ceiling_iff x t).trans (PeakTail.climb_iff x t).symm
+
 end Collatz.Lesson

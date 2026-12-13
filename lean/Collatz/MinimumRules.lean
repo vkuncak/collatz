@@ -1,7 +1,16 @@
 import Collatz.MinimumTail
 import Collatz.Threes
 
-/-! # Feasibility of the 48 inverse rules for section landings
+/-!
+# Feasibility of the 48 inverse rules for section landings
+
+A rule specifies a short beginning and a congruence condition on
+$P=2^d w$. `feasible` verifies a matching row, and `coverage` finds a
+row for every eligible $P$. Together they show that every target
+$27f+20$ has a section source at distance at most $\nu_3(4f+3)+11$
+in shortcut steps. For $f=6$ this gives 14, whereas our known source
+47 needs only six. Existence of a short source does not identify the
+smallest source.
 
 The list is in the order of rules.tsv, with bits in execution order.
 The finite check acts on pairs of coefficients and covers all inputs

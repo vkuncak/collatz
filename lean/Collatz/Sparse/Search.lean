@@ -3,6 +3,21 @@ import Collatz.Sparse.Potential
 /-!
 # Backward tests for the nested sets of landing indices
 
+## Testing a candidate backwards
+
+The predecessors of $v$ are $2v$ and, only if $v\equiv2\pmod3$,
+$(2v-1)/3$. For instance 182 has predecessors 364 and 121. Each reverse
+odd step divides by three, consuming one ternary digit of precision.
+To test an index at depth $d\ge3$, start at $27k+20$ and ask for a
+permitted backwards path with $d-3$ odd steps.
+
+An even inversion adds 200 to the debt and an odd inversion subtracts
+117. Reject multiples of three and excessive debt. The bound of 502
+gives the finite budget $\lfloor(317(d-3)+502)/200\rfloor$.
+`Ad` is the resulting yes-or-no test. A longer successful search can be
+cut off earlier, giving the nesting property. A possible past under this
+test need not be part of a cycle.
+
 The search consumes one unit of fuel per shortcut step. It stops at
 the requested number of odd inversions. At each node the debt is
 200 times the steps taken minus 317 times the odd steps taken.

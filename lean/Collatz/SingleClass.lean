@@ -2,7 +2,14 @@ import Collatz.Direct
 import Collatz.ClassImage
 import Collatz.OddSection
 
-/-! # Executable landing maps on odd indices or on a single binary class
+/-!
+# Executable landing maps on odd indices or on a single binary class
+
+We can keep just the odd indices together with zero, or choose a
+particular binary class for the representatives. The selected class
+can itself be numbered by natural numbers. The encoding and decoding
+identities translate whole orbits, including the distinguished target
+zero. This is a second use of the idea behind $x=27k+20$.
 
 All three examples use the original first-return map indexStep. Normalization
 skips strictly decreasing omitted inputs and can change the source of the

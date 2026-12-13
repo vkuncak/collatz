@@ -1,6 +1,14 @@
 import Collatz.Competition
 
-/-! # Positive competition at every depth
+/-!
+# Positive competition at every depth
+
+This loss of leastness occurs at every depth and arbitrarily far
+out. Given $k$ and a lower bound, two starts $m<n$ above it can be
+chosen so that $n$ survives depth $k$, yet both paths meet at a
+positive output at depth $k+1$ and $m$ wins there. The construction
+varies the starts with $k$. It leaves open the fate of any one
+indefinitely surviving path.
 
 Both starting indices realize the maximal expansion for k records.
 Then a balanced block of k+2 even and k+2 odd steps takes the larger

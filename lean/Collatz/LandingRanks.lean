@@ -2,7 +2,14 @@ import Collatz.FloorRank
 import Collatz.Arrivals
 import Collatz.Landing
 
-/-! # The two ranks on shortcut steps and on visits to residue 20
+/-!
+# The two ranks on shortcut steps and on visits to residue 20
+
+A mark tests the upcoming parities. A landing tests a remainder of
+the value itself. The two clocks agree in a useful special sense.
+A nondecreasing jump of more than three steps between consecutive marks,
+with all intermediate values above 32, includes a visit to $S$ after
+its start and at or before its end.
 
 The marked return and the mod-27 landing use distinct sections.
 A nondecreasing long marked return necessarily crosses the landing

@@ -2,7 +2,13 @@ import Collatz.TupleBound
 import Collatz.ThinReturn
 import Collatz.ExcursionReturn
 
-/-! # A fixed tuple on just the selected trajectories
+/-!
+# A fixed tuple on just the selected trajectories
+
+Evaluate the label only along the jump path from the selected input.
+The tuple bound limits the number of successful comparisons before
+exit. To convert that to shortcut time, sum the costs of the jumps.
+This conversion is needed even for a label with just one coordinate.
 
 The label is queried along the jump orbit of a chosen state. No
 comparison is required after the first visit to the verified base,

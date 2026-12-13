@@ -2,7 +2,17 @@ import Collatz.Modification
 import Collatz.BinaryWords
 import Collatz.Sparse.Interval
 
-/-! # Uniform sparsity of the binary modification
+/-!
+# Uniform sparsity of the binary modification
+
+## What if we change the map?
+
+Call $x\ge2$ exceptional if its first $\lfloor\log_2 x\rfloor$
+shortcut steps never go below $x$. This is the test `Change`. There
+are at most $7n^{19/20}$ exceptional inputs in any interval of length
+$n$. A starting point can be exceptional and still converge. The
+following counting tools explain how a local parity condition gives
+a bound uniform in the location of the interval.
 
 An input changed at scale t survives every prefix of length at most t.
 Above a fixed small threshold, its complete length-t word must have

@@ -4,6 +4,12 @@ import Collatz.Sparse.Interval
 /-!
 # A periodic modification with a contracting prefix on every graph path
 
+Fix a horizon $k>0$ instead of varying it with the input size. Test
+whether every prefix through $k$ satisfies $317h\ge200t$. Since the
+first $k$ parities depend only on the low $k$ bits, this modification
+is periodic in the choice of branch. The values of the map itself
+remain unbounded as its input varies.
+
 Keep the original step if any original prefix of length at most k loses
 score. Otherwise remove the up step at this residue. A path may choose
 different lifts at different steps. Each lift preserves the odd count

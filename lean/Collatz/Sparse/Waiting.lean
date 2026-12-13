@@ -1,7 +1,13 @@
 import Collatz.Sparse.Recurrence
 import Collatz.Sparse.Time
 
-/-! # Waiting time for the nested and adaptive sets
+/-!
+# Waiting time for the nested and adaptive sets
+
+To reach a deeper test, allow additional time to accumulate enough odd
+steps for the backwards search. `joint_return` gives a positive waiting
+time bounded by a linear expression in the requested depth and the
+initial bit length. The large coefficients come from uniform estimates.
 
 These are deliberately loose bounds on the number of shortcut steps.
 They do not include the time to evaluate the membership predicate.

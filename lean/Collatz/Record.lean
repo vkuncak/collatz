@@ -4,6 +4,17 @@ import Collatz.Nine
 /-!
 # The first record of odd steps over even steps
 
+## A walk of heights
+
+Draw an up-step for each odd input and a down-step for each even
+input. With $h$ odd inputs among $t$ steps the height, or balance,
+is $h-(t-h)=2h-t$. Stop on reaching 1 or first attaining height
+$+1$. This is a new kind of record. The earlier score with coefficients
+317 and 200 is no longer used to define the sampling times.
+
+For $n=7$ the raw walk is $62\to31\to47\to71$. The heights after
+each step are $-1,0,1$. Thus the record step sends 7 to 8.
+
 Starting at a positive point congruent to 8 modulo 9, follow the shortcut
 orbit until it reaches 1 or the number of odd inputs first exceeds the
 number of even inputs. The latter event returns to 8 modulo 9. Earlier

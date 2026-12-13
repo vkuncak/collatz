@@ -4,6 +4,11 @@ import Collatz.RecordPeriod
 /-!
 # Least sources stay at or above balance minus one
 
+Draw the height walk of a least source for a prescribed record output.
+It can go down to $-1$. A dip to $-2$ would expose a balanced initial
+segment that can be removed, leaving a smaller source. The comparison
+uses leastness among sources with this output and record depth.
+
 A dip to minus two forces a later balanced return to the section.
 Discarding the entire balanced prefix preserves the target record
 even if that prefix included some earlier records.

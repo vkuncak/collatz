@@ -1,6 +1,14 @@
 import Std
 
-/-! # Comparing the cost of a segment with the scale of its meeting point -/
+/-!
+# Comparing the cost of a segment with the scale of its meeting point
+
+Suppose an incoming path and a first return meet at $y$. One equation
+relates the visitor to $4y+1$ through a power of three. A second
+inequality bounds the growth of the returning path. Eliminating $y$
+compares the size of the visitor to the starting value. The resulting
+power depends on the number of **even** steps.
+-/
 
 namespace Collatz.LandingBalance
 

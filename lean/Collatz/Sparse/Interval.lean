@@ -1,7 +1,14 @@
 import Collatz.Sparse.Counting
 import Collatz.Sparse.Depth
 
-/-! # From periodic covers to a uniform bound on arbitrary intervals
+/-!
+# From periodic covers to a uniform bound on arbitrary intervals
+
+Pick a power of three comparable to the **length** of the interval.
+Counting whole blocks and the possible remainder gives a bound of the
+form $C n^{19/20}$. Raising to the twentieth power keeps Lean's
+arithmetic integral. Dividing by $n$ leaves a factor $n^{-1/20}$
+which tends to zero, uniformly in the starting position.
 
 Only membership above 3^d needs to imply the depth-d test. The earlier
 indices are counted separately by induction on the ternary scale.

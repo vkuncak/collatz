@@ -1,7 +1,14 @@
 import Collatz.Excursion
 import Collatz.Adjacent
 
-/-! # Initial odd runs of marked inputs
+/-!
+# Initial odd runs of marked inputs
+
+The first two inputs at a mark must both be odd. An even first step
+fails the test immediately and 10 would give only one odd input in
+two steps. If two even steps follow the initial odd run, its length
+must be at least four. Indeed $1100$ and $11100$ both fail the strict
+three-fifths test.
 
 A mark tests at least five steps. Its initial run of ones has length
 at least two, and a run followed by two zeros has length at least four.

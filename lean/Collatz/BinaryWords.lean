@@ -4,6 +4,13 @@ import Collatz.Sparse.Counting
 /-!
 # Counting binary classes with many odd steps
 
+Among all $2^t$ remainders modulo $2^t$, weight a walk with $h$ odd
+inputs by $a^h b^{t-h}$. The total is $(a+b)^t$. Pair two lifts of
+each shorter remainder. Their first choices agree through the shorter
+word, and their final choices differ. This supplies a factor $a+b$ at
+each induction step. Choosing unequal weights penalizes the rare words
+with many odd inputs without any independence assumption.
+
 The two lifts of a residue modulo 2^t choose opposite next parities.
 We sum the weights of these two actual inputs together. This proves
 the binomial identity directly on the full interval of residues.

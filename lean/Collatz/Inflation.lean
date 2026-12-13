@@ -1,5 +1,13 @@
 import Std
 
+/-!
+Every odd input $x\ge N>0$ contributes a relative correction
+$1+1/(3x)\le1+1/(3N)$ compared with pure multiplication by $3/2$.
+Over at most $Nk$ such inputs the product of corrections is at most
+$2^k$. The proof works with integer powers throughout. This estimate
+is useful precisely when we know a floor for the values on a path.
+-/
+
 namespace Collatz.Optimum
 
 /-- One block costs strictly less than a factor of 3/2. -/

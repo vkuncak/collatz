@@ -1,6 +1,19 @@
 import Collatz.Six
 
-/-! # A score for shortcut segments and record visits to the six classes -/
+/-!
+# A score for shortcut segments and record visits to the six classes
+
+## From a finite table to all depths
+
+We will mark selected visits by a score. On a segment of $t$ steps
+with $h$ odd inputs, set $s=317h-200t$. An odd input adds 117 and an
+even one subtracts 200. These integers approximate logarithmic growth
+because $317/200$ is close to $\log_2 3$.
+
+We call a visit to the six classes a **record** if no earlier such visit
+has a higher score. Ties count. Additivity lets us read the difference
+between two scores as the score of the intervening segment.
+-/
 namespace Collatz.Sparse
 
 def score (x t : Nat) : Int := 317 * (oddCount t x : Int) - 200 * (t : Int)

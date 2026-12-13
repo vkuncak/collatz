@@ -3,6 +3,27 @@ import Std
 /-!
 # A finite bound for lexicographic descent
 
+Lexicographic comparison checks the first different coordinate. Thus
+$(1,1000)<(2,0)$, regardless of the second coordinate. Tuples of
+length $k$ in this order represent ordinals below $\omega^k$. To
+obtain a finite bound on the length of a descent we need access to
+the labels along the sequence, including the values after resets.
+
+## Exercise 10.1
+
+**Statement.** Can a descending sequence of pairs starting at $(1,0)$
+have arbitrarily many terms? Can one such sequence continue forever?
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+Choose an arbitrary $N$ for the next pair $(0,N)$, then count down to
+$(0,0)$. This gives $N+2$ terms. Once the first coordinate has fallen,
+only finitely many decreases of the second are possible. A bound
+depending solely on the initial pair would miss the choice of $N$.
+
+</details>
+
 The label sequence can be arbitrary. At a fixed dimension the bound
 uses ordinary primitive recursion if the coordinate sequences are
 primitive recursive. This qualification concerns each fixed dimension

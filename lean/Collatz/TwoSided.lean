@@ -3,6 +3,12 @@ import Collatz.Compression
 /-!
 # Distinct parity factors on both sides of a low state
 
+If two inputs share the same first $L$ parities then their difference
+is divisible by $2^L$. Thus a length-$L$ parity word can occur at most
+once among distinct inputs in an interval of $2^L$ consecutive integers.
+Moreover, throughout their common choices the two inputs keep their
+order. These facts control repeated blocks near a low point.
+
 A factor of length L determines a state uniquely inside any interval
 of 2^L consecutive integers. Bound the values on the left of a minimum
 by going backwards and those on the right by going forwards.

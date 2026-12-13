@@ -4,6 +4,12 @@ import Collatz.RecordBound
 /-!
 # Sharp contraction for canonical record dynamics
 
+Projection can improve contraction by removing a balanced segment.
+The sharp equality $32\,\mathrm{induced}(n)=27n+7$ needs both
+$n\equiv27\pmod{32}$ and a next record that is already canonical.
+The second requirement prevents a slope calculation alone from proving
+sharpness.
+
 A balanced segment between two section points has multiplier at most
 3/5. For a strict reduction to the canonical predecessor the case
 5 to 3 is unavailable, since the record at 5 terminates. This improves

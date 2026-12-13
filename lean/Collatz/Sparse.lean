@@ -1,7 +1,15 @@
 import Collatz.Sparse.Density
 import Collatz.Sparse.Waiting
 
-/-! # Nested ternary restrictions on the Collatz landing index
+/-!
+# Nested ternary restrictions on the Collatz landing index
+
+Read `general_theorem` as a checklist. Finite computation specifies
+the sets, the record argument forces visits, and the counting argument
+proves sparsity. Together they reduce the conjecture to convergence
+from the adaptive set. Even a set of density zero can contain an entire
+infinite sequence of exceptional points. The reduction still leaves
+a pointwise problem.
 
 `A d` lists the admissible indices in [0, 3^d) without repetitions.
 `Ad d k` tests membership directly, without materializing the list.

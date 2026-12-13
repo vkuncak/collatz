@@ -1,6 +1,14 @@
 import Collatz.ScaleCost
 
-/-! # An upper bound of twelve even steps from the scale estimate -/
+/-!
+# An upper bound of twelve even steps from the scale estimate
+
+Specialize the lower bound on shifted values to 1000. Each additional
+even step introduces a factor $4000/3003$ on the restrictive side of
+the comparison. If the visitor $m$ also satisfies
+$3(x+1)\le128(m+1)$, thirteen even steps are already impossible.
+This is a numerical implication with explicit assumptions.
+-/
 
 namespace Collatz.LandingBalance
 

@@ -1,10 +1,18 @@
 import Collatz.FiniteRank
 
-/-! # How often must a fixed tuple fail to decrease?
+/-!
+# How often must a fixed tuple fail to decrease?
+
+A reset is a step at which the proposed label fails to decrease. Divide
+the path into successive blocks, each long enough to force a reset if
+the path continues. A finite allowance of resets gives a finite
+deadline by composing the block bounds. The allowance itself needs
+a separate proof.
 
 Each disjoint block up to the next lexicographic deadline must
 contain a nondecrease. A budget on the number of such steps buys
-a corresponding number of blocks. -/
+a corresponding number of blocks.
+-/
 
 namespace Collatz.TupleBound
 

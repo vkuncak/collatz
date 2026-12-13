@@ -1,6 +1,15 @@
 import Collatz.Repetitions
 
-/-! # Inducing the index map on a smaller set
+/-!
+# Inducing the index map on a smaller set
+
+## A reusable return algorithm
+
+Give the algorithm a decidable property $P$ of indices. `IndexHits`
+supplies the missing termination argument, saying that each index
+eventually reaches zero or a point satisfying $P$. Advance once, then
+search. This construction works with many different $P$ and lets us
+prove the first-return properties once.
 
 A proof that every nonconvergent shortcut orbit visits an index satisfying
 `P` suffices to define a total first-return algorithm. Search ends at zero

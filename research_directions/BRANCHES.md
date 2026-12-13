@@ -11,9 +11,15 @@ branch while #63 stays at the review checkpoint.
 
 [PR #64](https://github.com/vkuncak/collatz/pull/64) starts with
 the verified remote checkpoint `875193f900f54d34e1790adc206ba7cdefefa988`.
-Its comparison base is temporarily #63 for a clean diff. The
+The user merged #63. The lead verified that its published head
+is an ancestor of main at `94b698932e99c2f8ea4e11177e2ea7a927c1d39e`
+and that their trees agree. PR #64 now targets main and is ready
+for review. At `139425b7f738033e36674bd51efecf12caf55ff1` the
 [other clocks](spaced-inverses-2026-12-13/DEPTH.md) now include
 the exact optimum at every odd count up to the reference count.
+The [state comparison](spaced-inverses-2026-12-13/STATES.md)
+gives the next two deficits. Apply this to rivals at equal
+balance and four more steps, then compare the section sources.
 
 ## 13 December 2026 · Word growth and the fixed-time maximum
 

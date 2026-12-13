@@ -480,3 +480,17 @@ with equality attainable exactly when $3^e\mid x+1$.
 [Proof and literature](../research_directions/spaced-inverses-2026-12-13/DEPTH.md) ·
 [Odd depth](../lean/Collatz/OddFront.lean) ·
 [Prices](../lean/Collatz/RiseDeficit.lean).
+
+## Exact classification at the first two deficits
+
+For spaced words at fixed time and endpoint, put
+$y+2^r=3^r(x+1)+a$, with $r$ the rival's shortfall in rises.
+Both coordinates are nonnegative and $a+1<4\cdot3^r+2^r$.
+Reading $1$ or $110$ updates this pair independently of the
+reference source. Kernel reduction and induction on the unread
+length exclude a closed set of 57 states. At $r=1$ the offsets
+from $3x$ are 1 and 2. At $r=2$ the possible offsets from $9x$
+are 5, 6, 7, 9 and 10. Each has an exact word condition.
+[Table and comparison with Leen and Lee](../research_directions/spaced-inverses-2026-12-13/STATES.md) ·
+[State transition](../lean/Collatz/RivalStates.lean) ·
+[Classification](../lean/Collatz/TwoDeficits.lean).

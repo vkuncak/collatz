@@ -154,6 +154,14 @@
     {
       "path": "Collatz/RiseDeficit.lean",
       "title": "What does losing a rise cost?"
+    },
+    {
+      "path": "Collatz/RivalStates.lean",
+      "title": "A finite comparison along arbitrarily long words"
+    },
+    {
+      "path": "Collatz/TwoDeficits.lean",
+      "title": "All rivals losing one or two rises"
     }
   ],
   "expected_exercises": [

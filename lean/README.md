@@ -98,6 +98,11 @@ cover [other arrival clocks](../research_directions/spaced-inverses-2026-12-13/D
 See the [odd depth](odd_front_verification.txt) and
 [price](rise_deficit_verification.txt) checks.
 
+[RivalStates](Collatz/RivalStates.lean) and [TwoDeficits](Collatz/TwoDeficits.lean)
+give [all seven formulas](../research_directions/spaced-inverses-2026-12-13/STATES.md)
+for rivals with one or two fewer rises. See the [transition](rival_states_verification.txt)
+and [classification](two_deficits_verification.txt) checks.
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

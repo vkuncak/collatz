@@ -538,3 +538,23 @@ starts with $110$, and $T(x)$ otherwise. This extends Lee's
 comparison for the repeated word $110$ to unequal climbs.
 [Proof and reference](../research_directions/spaced-inverses-2026-12-13/DEPTH.md) ·
 [Formalization](../lean/Collatz/OddFront.lean).
+
+## A hole between two possible starts
+
+Go from 27 to 182 in ten steps. The reference word $1101111101$
+has eight rises. We can also reach 182 in ten steps from 250
+and 252, each with six rises. Why is 251 missing?
+
+For any word with two rises before every fall, the complete menu
+at two fewer rises is $9x+5,9x+6,9x+7,9x+9,9x+10$. Which ones
+work depends only on the beginning and on whether the word has a
+fall followed by a rise, sometimes after the first block. The
+omission of $9x+8$ explains 251.
+
+Here is the useful trick. Remember the number of missing rises
+and the difference between the proposed start and its theoretical
+minimum. After reading either $1$ or $110$ we can update those
+two integers without knowing $x$. Lean verifies a closed set
+of 57 impossible pairs. This excludes whole families for arbitrary
+word lengths. See [the seven exact tests](../research_directions/spaced-inverses-2026-12-13/STATES.md)
+and [the example in Lean](../lean/Collatz/TwoDeficits.lean).

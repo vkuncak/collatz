@@ -31,6 +31,27 @@ definitions and theorems. The conjecture is open.
 | [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
 | [11](Chapter11.html) | What controls the number of marked visits? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 
+### Reading path for growth and competing starts
+
+Start at [§1.3](Chapter01.html#module-collatz-fixedtime-878a848667)
+for the definition of $M(k,t)$. [§§3.6–9](Chapter03.html#module-collatz-coordinated-fa5b662ee2)
+ask how a word of rises and falls produces a high endpoint.
+[§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)
+ask when two paths can reach the same state at the same balance.
+
+The two questions meet at the end of Chapter 11. Here is a direct
+route from the construction to the comparisons. The last column
+opens the statements and their Lean proofs.
+
+| Sections | What changes at this step? | Results by question |
+| --- | --- | --- |
+| [11.29–31](Chapter11.html#module-collatz-sharedprefix-fe1c798483) | Construct many climbs sharing a beginning, then read them as first returns. | [Many starts](results.html#r-many-starts) · [First returns](results.html#r-return-word) · [Growth of F](results.html#r-large-f) |
+| [11.32–35](Chapter11.html#module-collatz-rewind-a8e468339c) | Allow extra time while keeping the same number of rises minus falls. | [Minimum](results.html#r-padded) · [First three](results.html#r-three-sources) |
+| [11.36](Chapter11.html#module-collatz-dominance-1111d7a0ff) | Fix time and endpoint. What does spacing the falls buy us? | [First two](results.html#r-spaced-dominance) |
+| [11.37](Chapter11.html#module-collatz-oddfront-ddae23d07a) | Fix only the number of rises and the endpoint. | [Odd depth](results.html#r-odd-front) |
+| [11.38](Chapter11.html#module-collatz-risedeficit-8805ea8d52) | What does losing a rise cost? | [Price](results.html#r-rise-deficit) · [Extra time](results.html#r-all-pairs) |
+| [11.39–40](Chapter11.html#module-collatz-rivalstates-1146851114) | Which slightly larger starts can actually meet us? | [Transitions](results.html#r-rival-automaton) · [Seven formulas](results.html#r-two-deficits) |
+
 Try the exercise in each chapter before expanding **Solution**. Click
 a Lean name once to see its documentation, statement and proof together.
 Nearby names remain available and wrap across the width of the page.

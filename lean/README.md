@@ -31,6 +31,16 @@ in the section. Use `lake build Collatz.Index` and
 `lake env lean CheckReader.lean` to reproduce the
 [axiom inventory](reader_verification.txt).
 
+The [other formalizations](book/related-work.html#lit-formalization)
+section links to the relevant papers and implementations.
+[RationalDigits](Collatz/RationalDigits.lean) develops the base $3/2$
+example from that review. It proves that three states suffice and are
+necessary for immediate right-to-left halving and that the suffix
+$121$ detects a visit. For a parity word with $h$ rises it gives
+the exact gain of $h$ matching digits. See the
+[15 axiom checks](rational_digits_verification.txt) and
+[replay commands](../research_report/rational_digits.md#lean-scope).
+
 The new [trace](Collatz/Trace.lean), [growth](Collatz/GrowthLab.lean)
 and [search](Collatz/SearchLab.lean) lessons share the namespace
 `Collatz.Lesson`. See the [19 axiom checks](lessons_verification.txt)

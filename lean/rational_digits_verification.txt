@@ -1,0 +1,15 @@
+'Collatz.RationalDigits.parent_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.section_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.digits_add_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.digits_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.digits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.halve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.even_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.twenty' does not depend on any axioms
+'Collatz.RationalDigits.three_states' does not depend on any axioms
+'Collatz.RationalDigits.enters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.extra_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RationalDigits.three_rises' depends on axioms: [propext, Classical.choice, Quot.sound]

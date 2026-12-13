@@ -42,6 +42,10 @@
     {
       "path": "Collatz/Lift.lean",
       "title": "From one calculation to a whole branch"
+    },
+    {
+      "path": "Collatz/RationalDigits.lean",
+      "title": "Reading a return in base three halves"
     }
   ],
   "expected_exercises": [

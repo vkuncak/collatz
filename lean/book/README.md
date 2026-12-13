@@ -28,7 +28,7 @@ definitions and theorems. The conjecture is open.
 | Chapter | Question | A place to start in the source |
 | --- | --- | --- |
 | [1](Chapter01.html) | Does taking a shortcut change whether we reach 1? | [Basic](../Collatz/Basic.lean), [Trace](../Collatz/Trace.lean), [FixedTime](../Collatz/FixedTime.lean) |
-| [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean) |
+| [2](Chapter02.html) | Why would every nontrivial cycle visit 20 modulo 27? | [Rank](../Collatz/Rank.lean), [Return](../Collatz/Return.lean), [RationalDigits](../Collatz/RationalDigits.lean) |
 | [3](Chapter03.html) | How long can a trajectory rise at the maximal rate? | [GrowthLab](../Collatz/GrowthLab.lean), [PeakTail](../Collatz/PeakTail.lean), [Coordinated](../Collatz/Coordinated.lean), [Realize](../Collatz/Realize.lean), [WordGrowth](../Collatz/WordGrowth.lean), [OneFall](../Collatz/OneFall.lean) |
 | [4](Chapter04.html) | What does a finite search certify? | [SearchLab](../Collatz/SearchLab.lean), [PrefixMerge](../Collatz/PrefixMerge.lean), [BinaryRoot](../Collatz/BinaryRoot.lean) |
 | [5](Chapter05.html) | How sparse can a sufficient set be? | [Sparse](../Collatz/Sparse.lean), [DigitCover](../Collatz/DigitCover.lean), [FallLengths](../Collatz/FallLengths.lean) |
@@ -141,6 +141,12 @@ chapters. Author names link to papers when available. The numbers lead
 to the [bibliography](related-work.html#bibliography), searchable by
 author, title, DOI, arXiv identifier and year, including unaccented spellings.
 A bibliographic record is labelled when no full text was identified.
+
+[Other formalizations](related-work.html#lit-formalization) links the
+published mathematics, external Lean projects and corresponding topics
+here. The [reading note](../../research_directions/related-work-notes-2026-12-12/10-formalizations.md)
+pins the versions. The [base 3/2 lesson](../Collatz/RationalDigits.lean)
+takes up a question from that literature.
 
 Edit the [reading guide](related-work.md) and use `[author](cite:key)` or
 `[discussion](note:04-williams)`. The renderer resolves citation keys from

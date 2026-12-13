@@ -12,7 +12,10 @@ The input $x$ must be 3 modulo 8, and its output $z$ satisfies
 $$
    8z=9x+5,\qquad 8(z+5)=9(x+5).
 $$
-So each block uses three factors of two from $x+5$. Keep one more
+The shift comes from the negative cycle $-5\to-7\to-10\to-5$
+in [Stérin and Woods, arXiv Example 47](related-work.html#ref-sterinwoods2020).
+The positive path follows the same parity choices for a finite time.
+Each block uses three factors of two from $x+5$. Keep one more
 factor of two for the last rise. It suffices that
 $2^{3j+1}$ divide $x+5$. This explains why the seven-bit condition
 for two returns was $x\equiv-5$.

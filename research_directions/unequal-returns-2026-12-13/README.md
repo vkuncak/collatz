@@ -155,6 +155,13 @@ to a large specified return count is needed.
 
 ## Scope and earlier work
 
+The shift by $5$ is classical. For the rational cycle correspondence
+see [Lagarias, Theorem 2.1](https://doi.org/10.4064/aa-56-1-33-53).
+[Stérin and Woods, arXiv Example 47](https://arxiv.org/abs/2007.06979v4)
+use exactly the word $110$ and the cycle through $-5$. Here the
+positive representative must also meet the congruences on $w$ to
+match a second path with a prescribed visit count.
+
 [Lee, Theorems 7.1 and 7.2](https://zenodo.org/records/24912676/files/CSFS_P1_v1.0.pdf)
 studies prefixes of $(110)^\infty$ with a prescribed odd count or
 surplus. [Leen, Lemma 2.3](https://zenodo.org/records/23268751/files/collatz-synchronization-rates.pdf)

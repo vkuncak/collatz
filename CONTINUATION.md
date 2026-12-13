@@ -44,7 +44,18 @@ the verified remote head `c49b2cd092608fc0f31606c0dd7f891ebdd9e8e8`.
 The [reader validation](https://github.com/vkuncak/collatz/actions/runs/49165836831)
 passed for 18 pages, with 143 result entries, 736 statements and
 167 embedded Lean modules. The print fallback has 352 pages.
-The lead is comparing public Collatz formalizations at the user's request.
+The [print checkpoint](https://github.com/vkuncak/collatz/commit/fcaf1d0930121a2c9b42a3da07c823ace60eed63)
+also [passed the Pages check](https://github.com/vkuncak/collatz/actions/runs/49166323607).
+
+The same branch adds [the comparison of public Lean projects](research_directions/related-work-notes-2026-12-12/10-formalizations.md).
+Follow the [guide’s example](guide/formalizations.md) and
+[report supplement](research_report/rational_digits.md). The
+[15 checks](lean/rational_digits_verification.txt) cover the three-state
+halving rule, its immediate-output lower bound and the exact digit count.
+After three rises a prescribed parity word fixes the endpoint’s membership
+in the section. Earlier hits and the parity of the next input still
+require separate checks. External Lean projects are cited for comparison
+and supply no dependencies.
 
 [Theorem and proof](research_directions/unequal-returns-2026-12-13/README.md)
 · [Guide](guide/coordinated_climbs.md#how-much-can-a-smaller-start-catch-up)

@@ -1,10 +1,10 @@
 # Related work on Collatz dynamics
 
-Nine reading notes, started 12 December 2026. The point of each is to
+Ten reading notes, started 12 December 2026. The point of each is to
 identify which claims have earlier proofs, check the derivation and
 extract statements one can actually use for the [landing map](../landing-dynamics-2026-12-12/README.md).
-The deductions here are ordinary mathematical arguments. They carry
-no priority claim or assertion of a new Lean verification.
+The first nine notes give written arguments. Note 10 links to a
+separate Lean development. We make no priority claim.
 
 Unless a note explicitly uses the ordinary map $C$, a step means
 $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$.
@@ -24,6 +24,8 @@ termination at 1 have different clocks.
 | [7. Asli on circle rotations](07-rotation.md) | Each lap of the trivial cycle adds a positive error. The sum stays bounded before repetition. A shrinking interval gives a computable sufficient set for the shortcut map. |
 | [8. Liu on counting predecessors](08-liu.md) | The historical bound is stronger. Repair the free-tuple encoding by ranking choices, obtain two small weighted certificates and transfer the classical bound uniformly to moving targets with a height allowance. |
 | [9. Ramzy on dyadic intervals](09-ramzy.md) | The density statement follows from earlier work. Cite Ramzy's 2026 proof for the coefficient test. Count four kinds of remaining starts even in the landing class and correct the incidental count. |
+
+[10. Other Collatz formalizations](10-formalizations.md) follows the published results behind the code and gives the sources for the base $3/2$ lesson in Chapter 2.
 
 [Chapter 3 of the guide](../../guide/collatz_research_guide.md) places
 the notes with the relevant techniques. The earlier results and their

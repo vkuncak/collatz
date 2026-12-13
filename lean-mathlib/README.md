@@ -72,6 +72,10 @@ arithmetic](../lean/Collatz/Sums.lean) for new bounds on the growth
 of starting values with few digits and on the next excursions after
 a large landing. See [the proof and scope](../research_directions/word-growth-2026-12-13/SPARSE.md).
 
+[Words.lean](CollatzAnalysis/Words.lean) uses the same
+`SubspaceHeight` for the cost of a parity word. It drops the
+visit restriction, including in [the interval bound](../research_directions/word-growth-2026-12-13/WORD_COST.md).
+
 Read [the statements and axiom checks](verification.txt) together.
 A parameter of a theorem appears in its type, outside the list reported
 by `#print axioms`. The checks do not supply that parameter.

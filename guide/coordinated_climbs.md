@@ -370,3 +370,34 @@ A perfect jump has $u=1$. It can be followed by a logarithmic gain
 even though a further fixed power is impossible. The [formal theorem](../lean-mathlib/CollatzAnalysis/Sparse.lean)
 holds for every shortcut date with the visit bound, including
 dates strictly between landings.
+
+## A price for the word even when the visits are unbounded
+
+Define $\mu_d(N)$ by allowing at most $d+1$ positive terms and
+rounding each cofactor's bit cost up. For one term strip all
+factors of two and three. For one more term try every split into
+a first term and a remainder. For example $\mu_0(104)=4$ since
+$104=8\cdot13$. Yet $\mu_1(104)=0$ since $104=96+8$.
+
+Now look at the **correction** in the word formula
+$2^t(T^t(x)+1)=3^h(x+1)+C(w)$. Use $\mu_d(C(w))$ as a price.
+It obeys a useful rule for joining words,
+$$
+ \mu_{d+e+1}(C(uv))\le\mu_d(C(u))+\mu_e(C(v)).
+$$
+The powers by which we scale the two halves are free.
+
+For $x<2^k$ and $t\ge k$, sufficiently long words need price
+at least $t-k-o(t)$ at every fixed term budget. This time there
+is **no visit bound**. At $t=k+3n$, $k\le4500n$, the price is
+at least $(3-o(1))n$. In particular if a word with at most $n$
+falls covers all its falls by a fixed number of intervals, those
+intervals must contain more than $1.26n$ rises for large $n$.
+Covering a cluster of falls gives a cheap term because all the
+rises outside it can be trimmed for free.
+
+See [the proof and the double-base literature](../research_directions/word-growth-2026-12-13/WORD_COST.md),
+[the certified minimum](../lean/Collatz/DigitCost.lean) and
+[the implications in Mathlib](../lean-mathlib/CollatzAnalysis/Words.lean).
+This test excludes some possible shapes for a fast-growing word.
+A high price does not guarantee that the word has a small start.

@@ -405,3 +405,52 @@ CollatzAnalysis.after_pure_power (st : CollatzAnalysis.SubspaceHeight) (J : ℕ)
       ∀ {x t h : ℕ},
         N ≤ x → Collatz.VisitPieces.arrivals t x ≤ J → 4 * x + 1 = 3 ^ h → ↑(Collatz.walk t x) ≤ ↑x ^ (1 + ε)
 'CollatzAnalysis.after_pure_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.minimum_start (st : CollatzAnalysis.SubspaceHeight) (J d : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    0 < N ∧
+      ∀ {x t : ℕ},
+        N ≤ x →
+          Collatz.VisitPieces.arrivals t x ≤ J →
+            CollatzAnalysis.lg (Collatz.walk t x) ≤
+              (1 + ε) * CollatzAnalysis.lg x + (CollatzAnalysis.kappa - 1) * ↑(Collatz.DigitCost.least d x)
+'CollatzAnalysis.minimum_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.word_budget (st : CollatzAnalysis.SubspaceHeight) (d e r : ℕ) (pr : 0 < r) :
+  ∃ K,
+    ∀ {x k : ℕ} {w : List Bool},
+      x < 2 ^ k →
+        Collatz.Coordinated.matchesWord x w →
+          K ≤ x ∨ K ≤ w.length →
+            r * w.length ≤ r * (Collatz.DigitCost.least d x + Collatz.WordCost.price e w) + k + 2 * w.length
+'CollatzAnalysis.word_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.correction_budget (st : CollatzAnalysis.SubspaceHeight) (d r : ℕ) (pr : 0 < r) :
+  ∃ K,
+    ∀ {x k : ℕ} {w : List Bool},
+      x < 2 ^ k →
+        Collatz.Coordinated.matchesWord x w →
+          K ≤ w.length → r * w.length ≤ r * (k + Collatz.WordCost.price d w) + k + 2 * w.length
+'CollatzAnalysis.correction_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.linear_price (st : CollatzAnalysis.SubspaceHeight) (d s : ℕ) (positive : 0 < s) :
+  ∃ K,
+    ∀ {x k n : ℕ} {w : List Bool},
+      x < 2 ^ k →
+        Collatz.Coordinated.matchesWord x w →
+          K ≤ w.length → w.length = k + 3 * n → k ≤ 4500 * n → (3 * s - 1) * n ≤ s * Collatz.WordCost.price d w
+'CollatzAnalysis.linear_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.cover_needs_rises (st : CollatzAnalysis.SubspaceHeight) (M : ℕ) :
+  ∃ N,
+    ∀ {x k n : ℕ} {v : List Collatz.WordCost.Block},
+      have w := Collatz.WordCost.flatten v;
+      N ≤ n →
+        k ≤ 4500 * n →
+          x < 2 ^ k →
+            w.length = k + 3 * n →
+              Collatz.Coordinated.matchesWord x w →
+                w.length - Collatz.Coordinated.rises w ≤ n → v.length ≤ M → 63 * n < 50 * Collatz.WordCost.kept v
+'CollatzAnalysis.cover_needs_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.late_price (st : CollatzAnalysis.SubspaceHeight) (d B : ℕ) :
+  ∃ K,
+    ∀ {x k : ℕ} {w : List Bool},
+      x < 2 ^ k →
+        Collatz.Coordinated.matchesWord x w →
+          K ≤ w.length → (B + 1) * k ≤ B * w.length → w.length ≤ 2 * (B + 1) * Collatz.WordCost.price d w
+'CollatzAnalysis.late_price' depends on axioms: [propext, Classical.choice, Quot.sound]

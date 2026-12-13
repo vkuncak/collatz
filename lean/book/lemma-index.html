@@ -10,7 +10,7 @@
 <main><h1>Lemma index</h1><p>Browse theorems by chapter. Documentation appears alongside the Lean statements when available. Select a Lean name to open the checked declaration.</p>
 <div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
 <label>Chapter <select id="lemma-chapter"><option value="">All chapters</option><option value="Chapter01.html">1. Two ways to count steps</option><option value="Chapter02.html">2. A return map modulo 27</option><option value="Chapter03.html">3. How high can we climb?</option><option value="Chapter04.html">4. Search with a certificate</option><option value="Chapter05.html">5. Sparser sets of visits</option><option value="Chapter06.html">6. Smaller sources for a return</option><option value="Chapter07.html">7. Changing the sampling rule</option><option value="Chapter08.html">8. Records and competing histories</option><option value="Chapter09.html">9. Optimal prefixes</option><option value="Chapter10.html">10. Ranking selected excursions</option><option value="Chapter11.html">11. Counting marks on a cycle</option></select></label></div>
-<p id="lemma-count" role="status">1188 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
+<p id="lemma-count" role="status">1216 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
 <article id="decl-Collatz.Lesson.mem_trajectory" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.mem_trajectory">Collatz.Lesson.mem_trajectory</a></h3><div class="english-statement"><p>List membership is equivalent to hitting the value by the given time.</p></div><pre><code>theorem mem_trajectory (x t y : Nat) :
     y ∈ trajectory x t ↔ ∃ i ≤ t, walk i x = y</code></pre></article>
 <article id="decl-Collatz.Lesson.remove_twos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.remove_twos">Collatz.Lesson.remove_twos</a></h3><div class="english-statement"><p>A power of two prepends the corresponding number of halving steps.</p></div><pre><code>theorem remove_twos (r x : Nat) : walk r (2^r * x) = x</code></pre></article>
@@ -2275,7 +2275,7 @@ relation on its values can witness a strict drop at every step.</p></div><pre><c
     (List.range 19).map (fun i =&gt; walk i 2101375 % 2) =
       [1,1,1,1,1,1,1,0,1,0,0,0,0,1,1,1,0,0,1] ∧
     walk 18 2101375 = 1420031 ∧
-    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(180)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
+    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(208)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
 <article id="decl-Collatz.Arrivals.landing_or_repeat" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.landing_or_repeat">Collatz.Arrivals.landing_or_repeat</a></h3><div class="english-statement"><p>A sufficiently low landing either spends a source or creates a
 bounded repetition. No hypothesis about other visits to the section.</p></div><pre><code>theorem landing_or_repeat (gap : a+4 &lt; j) (hit : InS (walk j n))
     (eq : missing n L j B = missing n L a B) :
@@ -2372,6 +2372,38 @@ must be shorter than the interval between the two dates.</p></div><pre><code>the
 <article id="decl-Collatz.CleanReturn.via_burst" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.CleanReturn.via_burst">Collatz.CleanReturn.via_burst</a></h3><pre><code>theorem via_burst {a x : Nat} (ha : 2 ≤ a) (six : 6 ∣ a)
     (eq : 32*x+35 = 691*3^a) :
     ∃ p, p+1 = 2073*2^a ∧ InS p ∧ landing p = 24*x+26 ∧ gap p = a+2</code></pre></article>
+<article id="decl-Collatz.DigitCost.attain" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.attain">Collatz.DigitCost.attain</a></h3><pre><code>theorem attain (d : Nat) {x : Nat} (p : 0 &lt; x) :
+    ∃ w : List Column, w.length ≤ d+1 ∧ (∀ a ∈ w, a.valid) ∧
+      (w.map Column.val).sum = x ∧ (w.map Column.cost).sum = least d x</code></pre></article>
+<article id="decl-Collatz.DigitCost.bits_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.bits_iff">Collatz.DigitCost.bits_iff</a></h3><pre><code>theorem bits_iff (u n : Nat) : bitCost u ≤ n ↔ u ≤ 2^n</code></pre></article>
+<article id="decl-Collatz.DigitCost.combine" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.combine">Collatz.DigitCost.combine</a></h3><pre><code>theorem combine (d e x y : Nat) :
+    least (d+e+1) (x+y) ≤ least d x + least e y</code></pre></article>
+<article id="decl-Collatz.DigitCost.cut" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.cut">Collatz.DigitCost.cut</a></h3><pre><code>theorem cut {i x : Nat} (d : Nat) (lo : 0 &lt; i) (lt : i &lt; x) :
+    least (d+1) x ≤ single i + least d (x-i)</code></pre></article>
+<article id="decl-Collatz.DigitCost.fallback" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.fallback">Collatz.DigitCost.fallback</a></h3><pre><code>theorem fallback (d x : Nat) : least d x ≤ single x</code></pre></article>
+<article id="decl-Collatz.DigitCost.free_scale" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.free_scale">Collatz.DigitCost.free_scale</a></h3><pre><code>theorem free_scale (d x a b : Nat) : least d (2^a*3^b*x) ≤ bitCost x</code></pre></article>
+<article id="decl-Collatz.DigitCost.list_pos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.list_pos">Collatz.DigitCost.list_pos</a></h3><pre><code>theorem list_pos {w : List Column} (nonempty : w ≠ []) (ok : ∀ a ∈ w, a.valid) :
+    0 &lt; (w.map Column.val).sum</code></pre></article>
+<article id="decl-Collatz.DigitCost.more" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.more">Collatz.DigitCost.more</a></h3><pre><code>theorem more {d e : Nat} (le : d ≤ e) (x : Nat) : least e x ≤ least d x</code></pre></article>
+<article id="decl-Collatz.DigitCost.optimal" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.optimal">Collatz.DigitCost.optimal</a></h3><pre><code>theorem optimal (d : Nat) {w : List Column} (len : w.length ≤ d+1)
+    (ok : ∀ a ∈ w, a.valid) :
+    least d (w.map Column.val).sum ≤ (w.map Column.cost).sum</code></pre></article>
+<article id="decl-Collatz.DigitCost.realizes" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.realizes">Collatz.DigitCost.realizes</a></h3><pre><code>theorem realizes (d x : Nat) :
+    ∃ w : List Column, w.length ≤ d+1 ∧ (∀ a ∈ w, a.valid) ∧
+      (w.map Column.val).sum = x ∧ (w.map Column.cost).sum = least d x</code></pre></article>
+<article id="decl-Collatz.DigitCost.sample" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.sample">Collatz.DigitCost.sample</a></h3><pre><code>theorem sample : least 0 104 = 4 ∧ least 1 104 = 0</code></pre></article>
+<article id="decl-Collatz.DigitCost.scale" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.scale">Collatz.DigitCost.scale</a></h3><pre><code>theorem scale (d x a b : Nat) : least d (2^a*3^b*x) ≤ least d x</code></pre></article>
+<article id="decl-Collatz.DigitCost.scan_spec" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.scan_spec">Collatz.DigitCost.scan_spec</a></h3><pre><code>theorem scan_spec (base : Nat) (f : Nat → Nat) (n : Nat) :
+    scan base f n ≤ base ∧
+    (∀ i, 1 ≤ i → i ≤ n → scan base f n ≤ f i) ∧
+    (scan base f n = base ∨ ∃ i, 1 ≤ i ∧ i ≤ n ∧ scan base f n = f i)</code></pre></article>
+<article id="decl-Collatz.DigitCost.single_le" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.single_le">Collatz.DigitCost.single_le</a></h3><pre><code>theorem single_le {a : Column} (v : a.valid) : single a.val ≤ a.cost</code></pre></article>
+<article id="decl-Collatz.DigitCost.strip_valid" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.strip_valid">Collatz.DigitCost.strip_valid</a></h3><pre><code>theorem strip_valid {x : Nat} (p : 0 &lt; x) : (strip x).valid ∧ (strip x).val = x</code></pre></article>
+<article id="decl-Collatz.DigitCost.stripped" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.stripped">Collatz.DigitCost.stripped</a></h3><pre><code>theorem stripped {x : Nat} (p : 0 &lt; x) :
+    smooth x * rest x = x ∧ 0 &lt; rest x</code></pre></article>
+<article id="decl-Collatz.DigitCost.twos_ge" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.twos_ge">Collatz.DigitCost.twos_ge</a></h3><pre><code>theorem twos_ge {x d : Nat} (hp : 0 &lt; x) : d ≤ twos x ↔ 2^d ∣ x</code></pre></article>
+<article id="decl-Collatz.DigitCost.value_pos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.value_pos">Collatz.DigitCost.value_pos</a></h3><pre><code>theorem value_pos {a : Column} (v : a.valid) : 0 &lt; a.val</code></pre></article>
+<article id="decl-Collatz.DigitCost.zero" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.DigitCost.zero">Collatz.DigitCost.zero</a></h3><pre><code>theorem zero (d : Nat) : least d 0 = 0</code></pre></article>
 <article id="decl-Collatz.Excursion.factor_bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Excursion.factor_bound">Collatz.Excursion.factor_bound</a></h3><pre><code>theorem factor_bound {x t : Nat} (above : ∀ i, i &lt; t → 32 &lt; walk i x) :
     2^t * 33^(oddCount t x) * walk t x ≤ 100^(oddCount t x) * x</code></pre></article>
 <article id="decl-Collatz.Excursion.growth_score" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Excursion.growth_score">Collatz.Excursion.growth_score</a></h3><div class="english-statement"><p>Nondecrease above the base forces strictly more than five eighths
@@ -2798,6 +2830,29 @@ need not be decidable and need not specify a unique choice of slot.</p></div><pr
 <article id="decl-Collatz.VisitPieces.visit_balance" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.VisitPieces.visit_balance">Collatz.VisitPieces.visit_balance</a></h3><pre><code>theorem visit_balance (t x : Nat) :
     2*oddCount t x + grade (walk t x) ≤ t + grade x + selfSteps t x + 2*arrivals t x ∧
     arrivals t x + ready (walk t x) ≤ falls t x + ready x</code></pre></article>
+<article id="decl-Collatz.WordCost.append" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.WordCost.append">Collatz.WordCost.append</a></h3><div class="english-statement"><p>Join two bounds on subwords. Both factors in the composition
+formula are free in the cost.</p></div><pre><code>theorem append (u v : List Bool) (d e : Nat) :
+    price (d+e+1) (u++v) ≤ price d u + price e v</code></pre></article>
+<article id="decl-Collatz.WordCost.block_count" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.WordCost.block_count">Collatz.WordCost.block_count</a></h3><pre><code>theorem block_count (b : Block) :
+    b.word.length - rises b.word = b.middle.length-rises b.middle ∧
+    rises b.word ≤ b.word.length</code></pre></article>
+<article id="decl-Collatz.WordCost.block_price" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.WordCost.block_price">Collatz.WordCost.block_price</a></h3><pre><code>theorem block_price (a b : Nat) (w : List Bool) {k : Nat}
+    (room : 3^rises w ≤ 2^k) :
+    price 0 (List.replicate a true ++ w ++ List.replicate b true) ≤
+      w.length-rises w+k</code></pre></article>
+<article id="decl-Collatz.WordCost.cover_price" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.WordCost.cover_price">Collatz.WordCost.cover_price</a></h3><pre><code>theorem cover_price (v : List Block) :
+    let w := flatten v
+    rises w ≤ w.length ∧
+    200*price v.length w ≤ 200*(w.length-rises w) + 317*kept v + 199*v.length</code></pre></article>
+<article id="decl-Collatz.WordCost.decimal" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.WordCost.decimal">Collatz.WordCost.decimal</a></h3><pre><code>theorem decimal (h : Nat) : 3^h ≤ 2^((317*h+199)/200)</code></pre></article>
+<article id="decl-Collatz.WordCost.max_numerator" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.WordCost.max_numerator">Collatz.WordCost.max_numerator</a></h3><pre><code>theorem max_numerator (w : List Bool) : 3^rises w + correction w ≤ 3^w.length</code></pre></article>
+<article id="decl-Collatz.WordCost.offset_bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.WordCost.offset_bound">Collatz.WordCost.offset_bound</a></h3><pre><code>theorem offset_bound (w : List Bool) :
+    correction w + 3^rises w ≤ 2^(w.length-rises w)*3^rises w</code></pre></article>
+<article id="decl-Collatz.WordCost.size" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.WordCost.size">Collatz.WordCost.size</a></h3><pre><code>theorem size {x k : Nat} (hi : x &lt; 2^k) (w : List Bool) :
+    x &lt; numerator x w ∧ numerator x w ≤ 2^(k+2*w.length)</code></pre></article>
+<article id="decl-Collatz.WordCost.trim" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.WordCost.trim">Collatz.WordCost.trim</a></h3><pre><code>theorem trim (a b : Nat) (w : List Bool) :
+    correction (List.replicate a true ++ w ++ List.replicate b true) =
+      2^a*3^b*correction w</code></pre></article>
 <article id="decl-CollatzAnalysis.Column.bump_sum" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-CollatzAnalysis.Column.bump_sum">CollatzAnalysis.Column.bump_sum</a></h3><pre><code>theorem Column.bump_sum (p q : Nat) (w : List Column) :
     ((w.map (bump p q)).map Column.val).sum = 2^p*3^q*(w.map Column.val).sum</code></pre></article>
 <article id="decl-CollatzAnalysis.Column.bump_val" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-CollatzAnalysis.Column.bump_val">CollatzAnalysis.Column.bump_val</a></h3><pre><code>theorem Column.bump_val (p q : Nat) (a : Column) :

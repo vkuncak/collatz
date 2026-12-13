@@ -61,6 +61,12 @@ between the two projects. The [nine checks](sums_verification.txt)
 cover their arithmetic. See [the exponent-one bound](../research_directions/word-growth-2026-12-13/SPARSE.md)
 for its use in the companion project.
 
+[DigitCost](Collatz/DigitCost.lean) certifies a recursive minimum
+at fixed term count. [WordCost](Collatz/WordCost.lean) applies it
+to corrections on parity words. See the [fourteen](digit_cost_verification.txt)
+and [nine](word_cost_verification.txt) checks and the [unrestricted-time
+constraint](../research_directions/word-growth-2026-12-13/WORD_COST.md).
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

@@ -57,9 +57,12 @@ The [non-repetition proof](lean-mathlib/CollatzAnalysis/Rhin.lean)
 is at `677d9ef`. [Positive sums](research_directions/word-growth-2026-12-13/SPARSE.md)
 now give upper exponent one at bounded visits for starts with a
 bounded number of binary or ternary digits and after a perfect
-jump. The explicit input is `SubspaceHeight`. Next, minimize
-the cofactor cost recursively and apply it to the correction of
-a word with an unrestricted number of visits.
+jump. The explicit input is `SubspaceHeight`. At `34f9f36` the
+analysis uses a fixed visit bound. [The recursive minimum](research_directions/word-growth-2026-12-13/WORD_COST.md)
+applied to a whole word now gives necessary conditions with no visit
+bound, including the interval-cover test. These remain compatible
+with well-spaced falls. Try a positive construction with many such
+words. Check finite and infinite conclusions separately.
 
 ## 13 December 2026 · Realizing the count and size together
 

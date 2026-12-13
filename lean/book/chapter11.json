@@ -106,6 +106,14 @@
     {
       "path": "Collatz/Sums.lean",
       "title": "Writing a start as a sum of powers"
+    },
+    {
+      "path": "Collatz/DigitCost.lean",
+      "title": "Computing the least cost of a representation"
+    },
+    {
+      "path": "Collatz/WordCost.lean",
+      "title": "The correction as a number in its own right"
     }
   ],
   "expected_exercises": [

@@ -1,2 +1,2 @@
 import CollatzAnalysis.Rhin
-import CollatzAnalysis.Sparse
+import CollatzAnalysis.Words

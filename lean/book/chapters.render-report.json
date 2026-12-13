@@ -1,24 +1,24 @@
 {
   "results": {
-    "entries": 101,
+    "entries": 104,
     "proofs": {
-      "lean": 77,
+      "lean": 78,
       "written": 8,
       "mixed": 3,
-      "analysis": 13
+      "analysis": 15
     },
-    "linked_lemmas": 268,
+    "linked_lemmas": 280,
     "subsumed": [
       "CleanReturn.all_depths",
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 300
+    "expressions": 320
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 142,
-  "public_declarations": 1558,
+  "modules": 144,
+  "public_declarations": 1598,
   "chapters": [
     {
       "module_count": 3,
@@ -171,16 +171,16 @@
       ]
     },
     {
-      "module_count": 26,
-      "public_declaration_count": 249,
+      "module_count": 28,
+      "public_declaration_count": 289,
       "source_coverage_exact": true,
-      "narrative_word_count": 3806,
+      "narrative_word_count": 4222,
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
-      "manifest_sha256": "67c810c818ab4a9aff1cb217eb510779bf4383882e694ac33e8af0c462d285bc",
-      "html_sha256": "b0063b315d27e7e325c50a1511a056e28defb9e9e64f977392c0ab93edc17944",
+      "manifest_sha256": "2fa551793c163cc5f8b30f4b393c615618f631d442d72525a758dbf9984ca84d",
+      "html_sha256": "0e9fdca4420df98445683ca5dc6a4dd0173c573958d88c8acabe1ed6fa62cbce",
       "page": "Chapter11.html",
-      "expressions": 271,
+      "expressions": 299,
       "exercises": [
         "11.1"
       ]
@@ -188,7 +188,7 @@
   ],
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
-    "lemma-index.html": "db6e69e89e4f952dab0fe045996a8d80d6919f7ffe8a86a4f8b626b167f3d029",
-    "results.html": "1fa204b7a8cba73554a43b33f04e9135c8f2b5046eef6fa60c936c09851fa36d"
+    "lemma-index.html": "941f7eb86013fb01b4d0549c37918ee757412159e6051d7d3e09a59dc077ffa5",
+    "results.html": "5ae300db614ea8d2d64e1d4694f4ea298398591ca62507138fef41ec25a67469"
   }
 }

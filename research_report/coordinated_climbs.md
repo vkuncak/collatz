@@ -328,3 +328,24 @@ Subspace Theorem. [Sparse.lean](../lean-mathlib/CollatzAnalysis/Sparse.lean)
 composes positive expansions with the corrections from the actual
 walk and proves the growth bounds, including the subsequent gain
 from a perfect landing.
+
+## Correction complexity with no bound on visits
+
+Let $\mu_d(N)$ minimize the sum of $\lceil\log_2 c_i\rceil$ over
+positive expansions of $N$ with at most $d+1$ terms. For fixed
+$d,e,r$ with $r>0$, every sufficiently long word realized at
+$x<2^k$ satisfies
+$$
+ rt\le r(\mu_d(x)+\mu_e(C(w)))+k+2t .
+$$
+Indeed apply the positive sum inequality to $3^h(x+1)+C(w)$,
+distinguishing $3^h$. This bounds the binary divisibility with
+**no restriction on arrivals**. At $t=k+3n$ and $k\le4500n$,
+$\mu_e(C(w))\ge(3-o(1))n$. If there are at most $n$ falls, any
+fixed number of disjoint intervals covering them must contain
+more than $1.26n$ rises for large $n$. See the
+[proof and double-base comparison](../research_directions/word-growth-2026-12-13/WORD_COST.md).
+[DigitCost](../lean/Collatz/DigitCost.lean) and [WordCost](../lean/Collatz/WordCost.lean)
+prove the minimum and its behavior on words. [Words](../lean-mathlib/CollatzAnalysis/Words.lean)
+checks the arithmetic theorem and the cover consequence with
+`SubspaceHeight` explicit.

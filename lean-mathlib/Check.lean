@@ -124,3 +124,15 @@ import CollatzAnalysis
 #print axioms CollatzAnalysis.after_landing_log
 #check CollatzAnalysis.after_pure_power
 #print axioms CollatzAnalysis.after_pure_power
+#check CollatzAnalysis.minimum_start
+#print axioms CollatzAnalysis.minimum_start
+#check CollatzAnalysis.word_budget
+#print axioms CollatzAnalysis.word_budget
+#check CollatzAnalysis.correction_budget
+#print axioms CollatzAnalysis.correction_budget
+#check CollatzAnalysis.linear_price
+#print axioms CollatzAnalysis.linear_price
+#check CollatzAnalysis.cover_needs_rises
+#print axioms CollatzAnalysis.cover_needs_rises
+#check CollatzAnalysis.late_price
+#print axioms CollatzAnalysis.late_price

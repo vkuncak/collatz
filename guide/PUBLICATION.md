@@ -9,6 +9,8 @@ and [the tuple and sparsity proofs](https://github.com/vkuncak/collatz/tree/b356
 is the new catalogue baseline for S59–S62 and D26. See §§3.16,
 4.39–4.40, 6.24 and 9.2. [Verification](VERIFICATION.md)
 records the scope of the numerical and logical checks.
+The 21 guide-internal PDF links point to the [reviewed edition](https://github.com/vkuncak/collatz/tree/1ef68810f3d3fea7152682d8c7d4b3a3d535455c/guide).
+Pinning them preserves the text and rendered pages.
 
 ## Optimal prefixes and finite horizons · 13 December 2026
 

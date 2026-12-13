@@ -2,17 +2,17 @@
   "baseline": "fd7a73bc099b11c8e57a134a18887daa99a6d1e4",
   "compiler": "latexmk",
   "date": "2026-12-13",
-  "log_sha256": "fe4f86a49fb47b5af463031b8927d4e959c92997ec92fb80713119b143fef4a3",
+  "log_sha256": "3f76e83c0457d5a9ad66f28ef4ee9e151036ad059f82157dc82c5c9939ee8a5f",
   "missing_character_count": 0,
   "overfull_box_count": 0,
   "pandoc_version": "pandoc 3.1.11.1",
-  "pdf_sha256": "25a8a74a3870d457fc97cc3ff18718a88a4298398222599bed35592ab97add1f",
+  "pdf_sha256": "d89cc7c79687dbb1f03c9328b57eaede0196b22c38ae033209d2e03666e18d72",
   "render_inputs": {
     "collatz_research_guide.md": "0973cc7f63bbbb04ddd98f69afefbe74f8dd1d7ead80ec1034df4071775569fc",
     "header.tex": "db625a95fdff85cd098bcf778c1e7958c2a25a314ba624756472abf2517a4267",
-    "pdf_links.lua": "e2fc8beae536541d7dd5784fa2cf5d9f75246c609b2f572b9d91cdffa31ffd49"
+    "pdf_links.lua": "0bd63e79642519fddebfe32b8c4a2c8b2079b19a07921ad5eb613e42f027de13"
   },
-  "tex_sha256": "26d4e157406c47749b1fb530bfcc292995b7077d9662efa00db59e819da6d792",
+  "tex_sha256": "668c095f119d7e747338a6dfae1895f29628af90b7e6122d3efb9e97cdba8170",
   "undefined_controls": false,
   "underfull_box_count": 1,
   "unresolved_references": false

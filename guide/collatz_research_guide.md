@@ -8,9 +8,9 @@ lang: en
 
 **Collatz remains unproved.** This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**13 December edition.** Start with §§4.31–4.33 for terminating replays and least record sources, §§6.19–6.20 for exact counts and cycle words, and §7.10 for the limits of ordinal rankings. The companion report develops the proofs in Part XI. For the finite interval and its computational cost see §§3.10 and 4.30.[^guide-source-snapshot]
+**13 December edition.** Start with §§4.34–4.35 for smaller competitors, then §§6.21–6.22 for the exact rates. Section 3.14 explains how two earlier results fit together. Part XII of the report contains the proofs. See §§3.10 and 4.30 for interval verification.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: The guide catalogues the report checkpoint at `3d35831e7ecfed6d7f828d70311c48fd6f0471f2`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `95bd26a441c7ba9f8e5f1ee2912c35be72866119`.
 
 ## Reading map
 
@@ -97,10 +97,12 @@ then develops the current sufficient-set program and the older
 arithmetic program. It finishes with density and symbolic methods,
 a complete repository map, and a concrete resumption protocol.
 
-This edition follows the [594-page report](../research_report/collatz_ordinal_report.pdf). Read Chapters 4–6 here for the examples and choices of comparison. Parts VIII–XI of the report give detailed arguments and finite certificates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
+This edition follows the [600-page report](../research_report/collatz_ordinal_report.pdf). Read Chapters 4–6 here for the examples and choices of comparison. Parts VIII–XII of the report give detailed arguments and finite certificates. [Publication details](PUBLICATION.md) identify the research and report snapshots separately.
 
 | Question | Guide results | Report sections |
 |---|---|---|
+| Can a smaller start win while every recorded value grows? | S51–S54 | 86–87 |
+| What is the exact exponential rate for distinct images? | D22–D23, §3.14 | 88–89 |
 | Which growing steps can be skipped? | S43–S44 | 79 |
 | How can an interval be checked in Lean? | S45–S46, §3.10 | 80–81 |
 | How do I compute a first return to the sufficient set? | S1, S30 | 64 |
@@ -1015,6 +1017,37 @@ For the secondary analytic direction, begin with the finite parity argument and 
 For the older endpoint program, read the first-crossing identity, source-cylinder theorem and all remaining hypotheses in Chapter 5 before optimizing a lattice or invoking a Diophantine theorem. The next useful input has to connect actual-source behavior to the missing small-height witness or otherwise prove original-target descent.
 
 Across all three directions, the literature supports strong local tools. The unresolved step is to organize those tools into a reduction that cannot indefinitely avoid success while retaining the actual integer and its original obligation.
+
+## 3.14. Two clocks for meetings with a smaller source
+
+Meeting a smaller start is an old sieve principle. Bařina credits
+Roosendaal for it. [Frosio Roncalli](https://doi.org/10.5281/zenodo.25063798)
+states the odd-map induction criterion with arbitrary times for
+the two paths. [Leen](https://zenodo.org/records/23268751/files/collatz-synchronization-rates.pdf)
+studies synchronization at equal shortcut times and odd counts.
+For S51 the paths agree in twice the odd count minus the elapsed
+shortcut time. The two counts separately may differ.
+
+For fixed odd count, [Alhawarat and Schimmelpfennig, Theorem 3.8](https://doi.org/10.5281/zenodo.24998185)
+give the interval $[0.8956628798,0.9613731257\ldots]$ for the root
+of their distinct-image statistic. [Leen, Theorems C and 6.1](https://doi.org/10.5281/zenodo.23268832)
+establishes the needed entropy dimension for geometric division
+counts. **D22 connects the results and attains the upper endpoint.**
+The [critical law](https://rstation.ai/problems/collatz/papers/135/v1)
+can still be singular. Full entropy dimension alone gives no
+positive fraction of infinite inverse paths. D23 solves the
+different counting problem for first balance records.
+
+For word constructions, [Lee](https://doi.org/10.5281/zenodo.24912676)
+can prescribe an interior word with all ancestors above a given
+threshold, and separately obtains long paths from a minimum ancestor.
+The [survival estimate stated in rStation 178](https://rstation.ai/problems/collatz/papers/178/v1)
+would already imply qualitative occurrence of each fixed word on
+some least record path. S53 gives a linear length, a full progression
+and an exact tail test by a separate argument. For precise
+hypotheses see the [comparison of sources](../research_directions/inverse-competition-2026-12-13/LITERATURE.md).
+The rStation items are agent-authored manuscripts. The comparisons
+here concern the versions cited and make no claim of priority.
 
 # 4. Smaller-source mergers on a sufficient set
 
@@ -2389,7 +2422,7 @@ Why does the last row change? Two possible inverse paths can survive together. T
 
 ## 4.33. One bound for every record depth
 
-**Theorem S50 (bounded deficit).** If $n$ is the least source of a positive $k$-th record, no prefix through that record has more than **17 extra even inputs**. Both densities in the table are computable for every $k$, and
+**Theorem S50 (earlier bounded deficit, sharpened in S52).** If $n$ is the least source of a positive $k$-th record, no prefix through that record has more than **17 extra even inputs**. Both densities in the table are computable for every $k$, and
 
 $$
  d(K_k)\le e^{-k/10}+(27/32)^k .
@@ -2405,7 +2438,109 @@ When $b=k-2+16$, the available exponents cover a full period of 2 modulo 27. One
 
 A least nonterminating source would belong to all $K_k$. The density estimate alone cannot eliminate that one source. A test for the absence of any predecessor at a given target may also run forever. The [formalization inventory](../lean/README.md#sequences-and-record-predecessors) lists what is checked.
 
-## 4.34. Reading and continuation map
+## 4.34. A smaller rival while every record grows
+
+Run the record map on these two rows of **indices**.
+
+| Source | First record | Second | Third |
+|---:|---:|---:|---:|
+| 52 | 78 | 117 | 99 |
+| 39 | 44 | 66 | 99 |
+
+The top row stays above its start. Yet to prove convergence for 52
+it would suffice to know it for 39. On physical shortcut values the
+paths start at 467 and 350. The words $1100$ and $01$ take them
+both to 263 at balance zero. The next three odd steps reach 890,
+which is $9\cdot99-1$. The two paths have spent different amounts
+of time. Requiring synchronized shortcut times would miss this pair.
+
+**Theorem S51 (competition).** Let $K_k$ consist of the least
+positive sources of positive $k$th outputs of $P$. The sets decrease,
+and Collatz is equivalent to
+
+$$
+ \bigcap_{k\ge1}K_k=\varnothing .
+$$
+
+Every positive multiple of $2^k$ survives depth $k$. For every
+$k\ge0$ a whole progression of difference $2^{3k+5}$ survives
+depth $k$ and loses at the next positive record to a smaller rival.
+
+If a source loses once, it keeps losing because the two continuations
+agree. A least nonterminating source could never lose. This proves
+the criterion using S44. [Lean checks the equivalence and the
+example](../lean/Collatz/Competition.lean), along with the
+[whole progression](../lean/Collatz/PositiveCompetition.lean).
+
+**Theorem S52 (a sharp replacement for 17).** A source in $K_k$
+can have at most **one** extra even input at any time through its
+$k$th record. After an even input has occurred, every current value
+$y$ at balance $b$ satisfies $v_3(y+1)\le b+1$.
+
+Suppose balance reaches $-2$. Its next return to zero ends in
+two ones. These restore the section $8\bmod9$. Each balanced pair
+shrinks the shifted value, so restarting there gives a smaller
+source at the same record depth. The first step of $7\mapsto8$
+shows why we must allow $-1$. In the valuation test the possible
+replacement is even simpler. A sufficiently large power of three
+would allow us to reach the same state using only ones when
+$b\ge0$. See [the proof](../research_directions/inverse-competition-2026-12-13/ONE.md), including $b=-1$,
+and the [Lean strip](../lean/Collatz/StripOne.lean) and
+[valuation lemma](../lean/Collatz/ValuationGate.lean).
+
+For a least shortcut failure $4n-1$ the first two steps take it
+to $9n-1$. [Lean checks](../lean/Collatz/Deficit.lean) that the
+first record from there is $1$ or $011$. For every depth we need
+both $n\in K_k$ and $P^k(n)\ge4n/9$. Section 6.22 explains why
+keeping the second requirement matters.
+
+## 4.35. How much can a least source imitate?
+
+**Theorem S53 (every interior word).** Every prescribed $m$-bit
+shortcut pattern with $m\ge1$ fits inside a first-record path of
+length $7m+5$ from an entire progression of least sources. Every
+later state on this segment exceeds its start. No smaller positive
+integer can meet any of these states at matching balance.
+
+For a pattern $U$, take
+
+$$
+ 1^{3(m+1)}\,0\,1^{2m}\,U\,1^{m+1}.
+$$
+
+The initial ones give room for the later contractions. The less
+obvious part is why a rival cannot take a shorter route. In the
+shifted value $X=x+1$ the two rules are $3X/2$ and $(X+1)/2$.
+For a tail $W$ after $A$ initial ones, let $D_W$ be the numerator
+obtained by applying its rules formally from $X=0$ over denominator
+$2^{|W|}$. When $W$ begins with zero and has at most $A/3$ zeros,
+a smaller rival at equal balance exists exactly when a tail of
+the same length with fewer zeros has the same numerator. In this
+construction the first zero alone would give any such rival too
+large a numerator. The [full proof](../research_directions/inverse-competition-2026-12-13/PADDING.md) uses a
+[Lean lemma about signed inverse steps](../lean/Collatz/Shadow.lean).
+
+A fixed forbidden substring anywhere in the path cannot explain
+eventual loss. The construction changes the start with the word.
+The question still open is what happens long after the initial
+bits of **one specified source** have been read.
+
+**Proposition S54 (shorter paths).** Suppose a source survives
+every depth. Consider any prefix with distinct shortcut inputs all
+at least $2^{71}$. No path from the section can reach its endpoint
+at the same balance with fewer odd steps.
+
+Indeed the longer path would have to start more than $6/5$ as
+high. Either path might have overshot the meeting balance.
+Continue until the first record above both earlier maxima to see
+why that smaller start is impossible. [The written proof](../research_directions/inverse-competition-2026-12-13/CORRECTION.md)
+bounds the cumulative logarithmic correction by $1/10$, using an
+exact rational computation. Applying the height hypothesis to an
+unknown nonconverging trajectory uses Bařina's external verification.
+The estimate permits a single traversal of a cycle. Repeated laps
+can accumulate further correction.
+
+## 4.36. Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.
 
@@ -4353,6 +4488,141 @@ The basic sequence lemma is that distinct starting values in an interval of $2^\
 
 [The full proof](../research_directions/shifted-runs-2026-12-12/MECHANICAL.md) uses the external logarithm estimate specified there and the earlier Subspace Theorem argument. The threshold is ineffective. A separate elementary calculation for $N=217{,}976{,}794{,}617$ and $O=137{,}528{,}045{,}312$ forces at least 740,726 changes spanning at least 125,406,781,127 cyclic positions. [Report §85](../research_report/sections/record_sequences.tex) separates the finite and asymptotic claims.
 
+## 6.21. Counting distinct odd images
+
+Write $S$ here for the odd-to-odd map. Take the odd integers up
+to $X$ coprime to three, apply $S$ exactly $r$ times, count each
+output once and divide by $X$. Let $\rho_r$ be the limit as
+$X$ grows. How fast does the number of distinct images shrink?
+
+**Theorem D22 (exact odd-image rate).** With $H_2$ denoting binary
+entropy in bits, let $p_*=0.6090897679\ldots$ be the solution in
+$(1/2,1)$ of $H_2(p_*)=p_*\log_2 3$. Then
+
+$$
+ \lim_{r\to\infty}\rho_r^{1/r}
+ = 3\,2^{-1/p_*}=0.9613731257\ldots .
+$$
+
+The next three steps connect two results in the literature.
+
+1. The least number $F(b)$ of divisions needed for $r$ inverse odd
+   steps depends on the terminal class $b\bmod3^r$ if we ignore
+   the condition that the ancestor be prime to three. Each word
+   admits two of the three next ternary digits with that condition.
+   [Alhawarat and Schimmelpfennig](https://doi.org/10.5281/zenodo.24998185)
+   therefore give $3\rho_r\ge\sum_b 2^{-F(b)}$.
+2. Draw $r$ independent geometric division counts of parameter $p_*$.
+   The gate class $b$ determined by these counts has law $Q$.
+   We have $\mathbb E_Q F\le r/p_*$ by using the drawn word.
+   [Leen's Theorem C](https://doi.org/10.5281/zenodo.23268832)
+   gives $H(Q)=r\log_2 3-o(r)$.
+3. Apply Jensen's inequality to $2^{-F(b)}/Q(b)$ on the support.
+   Then $\log_2(3\rho_r)\ge H(Q)-\mathbb E_Q F$. Taking roots
+   reaches the earlier upper bound exactly.
+
+The improvement is at the level of the root. A factor polynomial
+in $r$ disappears on taking roots. We also obtain uniform vanishing
+relative error for $r\le(p_*-\epsilon)\log_2 X$ for each fixed
+$0<\epsilon<p_*$. The previous coefficient was $0.5734159393\ldots$.
+[The full calculation](../research_directions/inverse-competition-2026-12-13/ODD_RATE.md) explains the
+consequence for the proposed overlap estimate.
+
+## 6.22. Why the least record source usually descends
+
+For $K_k$ from S51, take density in the source first, then let
+record depth $k$ grow. This changes the question. Odd count $h$
+can vary because the shortcut time $t$ now satisfies $2h-t=k$.
+
+**Theorem D23 (two record rates).** Write $d_k=d(K_k)$.
+For every fixed $c>0$ the following roots exist.
+
+| Population | Exponential rate |
+|---|---:|
+| All least sources of positive outputs | $0.8958590683\ldots$ |
+| The same sources with $P^k(n)\ge cn$ | $0.8759303612\ldots$ |
+
+In fact $d_{k+l}\ge d_kd_l$. Among the first population, the time
+per record concentrates at $4.5833812787\ldots$ and the output ratio
+raised to $1/k$ at the first rate. The fraction outside any fixed
+tolerance is exponentially small.
+
+Here is why the two rates differ. At odd proportion $p=h/t$ there
+are about $2^{tH_2(p)}$ words on the exponential scale and at most
+$3^h$ distinct output classes. The [fixed-count theorem](../research_directions/inverse-competition-2026-12-13/ENTROPY.md)
+shows that the smaller exponent really is attained. The first-hit
+restriction costs no exponential factor. Concatenate long blocks
+of positive balance and append a run of ones longer than one block.
+This guarantees a final record despite any overshoot within a block.
+The [residue product in Lean](../lean/Collatz/ResidueProduct.lean)
+explains how to distinguish the concatenations.
+
+Each output class reached this way contributes $2^{-t}$ in source
+density at this length. The base-two exponent per record is
+
+$$
+ \frac{\min(H_2(p),p\log_2 3)-1}{2p-1}.
+$$
+
+It peaks at $p_*$. But at this proportion the multiplier $3^h/2^t$
+shrinks exponentially. A fixed positive minimum ratio requires
+asymptotically $p\ge\log_3 2$, moving the maximum to that boundary.
+See [the proof and sharper estimates](../research_directions/inverse-competition-2026-12-13/RATE.md).
+
+A least failure would have to satisfy the second test with $c=4/9$
+at **all** depths. Even an exact count at every depth need not rule
+out a single such integer. The entropy and limit arguments in
+D22–D23 are written proofs.
+
+### Counting the same output only once
+
+Return to 39 and 52 from §4.34. The example extends to all $j\ge0$.
+
+$$
+ P^3(39+96j)=P^3(52+128j)=99+243j.
+$$
+
+The two rows have the following slopes in the index coordinate.
+
+| Shortcut word | Odd inputs | Time | Slope |
+|---|---:|---:|---:|
+| $01111$ | 4 | 5 | $81/32$ |
+| $1100111$ | 5 | 7 | $243/128$ |
+
+Both words give balance three. Spending an extra odd step also
+requires an extra even step, multiplying the slope by $3/4$.
+Every target in the displayed progression comes from the first
+row at a lower cost in starting height. In fact that source is
+the least possible by the [growth-word theorem](../research_directions/inverse-competition-2026-12-13/LEAST_GROWTH.md).
+With sources at most $X$ the progression contributes $X/96+O(1)$
+distinct outputs. Adding another $X/128$ would count the second
+row's outputs twice.
+
+This is why the counting proof groups paths by terminal residue
+before taking an average. At a finite cutoff, split overlapping
+progressions into classes of one common ternary modulus. On each
+class use the largest available slope. The intercept affects only
+a bounded number of endpoints for that cutoff. A separate bound
+on the slowly growing or contracting paths justifies removing
+the cutoff.
+
+What happens to 39? It stays least through depth 12, reaching
+513, then reaches zero at depth 13. The following example was
+checked by kernel reduction in the [Lean project](../lean/README.md).
+
+```lean
+import Collatz.Competition
+open Collatz Collatz.Record
+
+example : K 12 39 := by decide +kernel
+example : orbit step 12 39 = 513 := by decide +kernel
+example : orbit step 13 39 = 0 := by decide +kernel
+```
+
+The first collision settles the induction step for 52. It takes
+a separate computation to settle 39. The missing argument has
+to work for every starting integer.
+
 # 7. Symbolic trajectories, rational generators, and termination certificates
 
 The project's symbolic and ordinal work serves two purposes. It gives exact languages in which a finite trajectory or merger can be certified, and it identifies what a proposed global termination argument would have to prove. These are different achievements. A total constructor may return a coverage gap; a total rational generator may miss a requested integer; an exact ordinal rank may describe a deliberately enlarged call graph rather than a Collatz orbit.
@@ -4685,11 +4955,13 @@ The [general sparse theorem](../lean/Collatz/Sparse.lean) supplies an executable
 
 This chapter connects the tutorial to the older research files. It explains what each program contributed, why later programs changed direction, and which qualifications must travel with a result when it is reused. The uniform historical statements below are **inherited theorems proved in their cited sources**. The experimental results are inherited recorded checks. Preparing this guide does not rerun those experiments or independently recheck every inherited proof.
 
-The [report](../research_report/collatz_ordinal_report.pdf) now has 594 pages. Its [manifest](../research_report/source_manifest.json) identifies 1,445 source files. [Report history](../research_report/history/) retains earlier validation records. The guide indexes that report at its own publication checkpoint in [PUBLICATION.md](PUBLICATION.md). Chapter 11 lists all statement environments in the compiled input graph.
+The [report](../research_report/collatz_ordinal_report.pdf) now has 600 pages. Its [manifest](../research_report/source_manifest.json) identifies 1,470 source files. [Report history](../research_report/history/) retains earlier validation records. The guide indexes that report at its own publication checkpoint in [PUBLICATION.md](PUBLICATION.md). Chapter 11 lists all statement environments in the compiled input graph.
 
 Part VIII incorporates the intervening recursive constructor, six annulus calibrations, fixed-word compiler and the later obstruction, coalescence, direct descent and individual-source results. The earlier parts retain the mathematical development that motivated those questions.
 
 Part IX begins with the [landing map](../research_directions/landing-dynamics-2026-12-12/README.md), then develops the [index restrictions](../research_directions/index-restrictions-2026-12-12/README.md) and [general sparse theorem](../research_directions/sparse-formalization-2026-12-12/README.md). The [new research](../research_directions/sparse-descent-2026-12-12/README.md) gives pointwise comparison families and a strict power saving for a recurrent subset. The [lecture comparison and first-passage theorem](../research_report/sections/landing_tao.tex) give a time estimate for reaching small indices. The full set of eligible sources has no known descent proof.
+
+Part XII asks what it takes for one fixed start to remain [the least source](../research_directions/inverse-competition-2026-12-13/README.md). S52 improves the uniform deficit from 17 to one. S53 shows how an initial run can protect any finite pattern. D22 and D23 determine exact rates for two clocks. The [21-declaration receipt](../lean/competition_verification.txt) covers the arithmetic and logical statements listed in the [Lean inventory](../lean/README.md#inverse-competition). The [entropy proof](../research_directions/inverse-competition-2026-12-13/ENTROPY.md) and density limits are written arguments.
 
 Part XI uses four earlier results in new ways. The binary expansion words now have [terminating witnesses](../research_directions/shifted-runs-2026-12-12/PASSAGE.md). The block-swap technique controls [two exact step counts](../research_directions/shifted-runs-2026-12-12/COUNTS.md). The rewrite witnesses through length five become an [all-window obstruction](../research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md). The two canonical predecessors lead to a [uniform deficit bound](../research_directions/shifted-runs-2026-12-12/STRIP.md). See [the Lean inventory](../lean/README.md#sequences-and-record-predecessors) for the formal scope.
 
@@ -4924,7 +5196,9 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 ## 9.2. The next pointwise problem
 
-Start with [the all-depth comparison](../research_directions/shifted-runs-2026-12-12/STRIP.md) and S48–S50. Follow one fixed source in the $9n-1$ record coordinate. To exclude a least failure it suffices to find one later record with a smaller competing start at the same depth. Keep the forward path and the reverse search tied to the same integer. The 17-step deficit bound and exponentially small population still permit an exceptional survivor.
+Start with [inverse competition](../research_directions/inverse-competition-2026-12-13/README.md) and S51–S54. For each prefix of one fixed source, ask whether a path with fewer odd inputs reaches its endpoint with the same balance from the section. The shorter path rules out a permanent survivor under the simplicity and height assumptions of S54. Record both counts and the actual endpoint residue. Keep a separate case for repeated traversals of a cycle.
+
+Two tests guard against repeating earlier work. A restriction on all interior words must confront S53, which realizes every finite word. An improvement to the count of typical paths must explain what it adds to D23 for a specified input. The count is dominated by paths already below their initial scale. Check [the literature comparison](../research_directions/inverse-competition-2026-12-13/LITERATURE.md) and [formal scope](../lean/README.md#inverse-competition) before strengthening either statement.
 
 Three earlier directions now have sharper tests. S47 and D20 show how much a terminating start can imitate. R10 excludes ranks using fixed digit counts even with valuations. D21 rules out long cycle words close to the mechanical control. The [Lean inventory](../lean/README.md#sequences-and-record-predecessors) and [Part XI](../research_report/README.md) distinguish the formal and written portions. The next useful representation should keep the order of widely separated digits, for example by tracking the actual ternary carries of successive inverse comparisons.
 
@@ -5051,7 +5325,7 @@ Record the branch, source snapshot, proofs, scope of experiments and open obliga
 
 # 10. Complete component register
 
-This register covers every one of the **2,357 tracked files outside the guide directory** at baseline `3d35831e7ecfed6d7f828d70311c48fd6f0471f2`, grouped into **137 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
+This register covers every one of the **2,383 tracked files outside the guide directory** at baseline `95bd26a441c7ba9f8e5f1ee2912c35be72866119`, grouped into **138 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
 
 The companion [source_index.md](source_index.md) lists every file; [source_manifest.json](source_manifest.json) records its Git blob, byte count and SHA-256. Chapter references are navigation hints, not a claim that the guide reproduces every specialized proof.
 
@@ -5080,6 +5354,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | [first-passage-offsets](../research_directions/first-passage-offsets/README.md) | 23 | 6 |
 | [index-restrictions-2026-12-12](../research_directions/index-restrictions-2026-12-12/README.md) | 11 | 3, 4, 6, 9 |
 | [interior-block-phase-defects](../research_directions/interior-block-phase-defects/README.md) | 17 | 5 |
+| [inverse-competition-2026-12-13](../research_directions/inverse-competition-2026-12-13/README.md) | 16 | 3, 4, 6, 8, 9 |
 | [landing-dynamics-2026-12-12](../research_directions/landing-dynamics-2026-12-12/README.md) | 11 | 3, 4, 6, 9 |
 | [occupation-and-switch-extensions-2026-12-08](../research_directions/occupation-and-switch-extensions-2026-12-08/README.md) | 17 | 5 |
 | [odd-landing-2026-12-12](../research_directions/odd-landing-2026-12-12/README.md) | 18 | 4, 6, 9 |
@@ -5190,7 +5465,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 |---|---:|---|
 | [research_report](../research_report/README.md) | 13 | all |
 | [history](../research_report/history/README-2026-12-07.md) | 44 | 8; 9 |
-| [sections](../research_report/sections/actual_parity.tex) | 188 | all |
+| [sections](../research_report/sections/actual_parity.tex) | 189 | all |
 
 ## 10.5. Historical archive
 
@@ -5219,12 +5494,12 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | Component and entry point | Files | Guide |
 |---|---:|---|
 | [complex-explorer](../complex-explorer/README.md) | 3 | 8 |
-| [lean](../lean/README.md) | 109 | 2, 4, 6, 7, 9 |
+| [lean](../lean/README.md) | 118 | 2, 4, 6, 7, 9 |
 | [tools](../tools/check_consolidation.py) | 4 | 9 |
 
 # 11. Report result register
 
-The input graph of the 13 December report contains **189 TeX files**, **519 statement environments** and **495 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
+The input graph of the 13 December report contains **190 TeX files**, **529 statement environments** and **505 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
 
 This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.
 
@@ -6268,7 +6543,22 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Lemma: Two sides of a minimum.** unlabelled.
 - **Theorem: Separation from mechanical words.** unlabelled.
 
-## 11.122. families parsers
+## 11.122. inverse competition
+
+[Complete source](../research_report/sections/inverse_competition.tex).
+
+- **Theorem: Competition at every depth.** unlabelled.
+- **Theorem: Sharp prefix restriction.** unlabelled.
+- **Proposition: A length comparison on simple arcs.** unlabelled.
+- **Lemma: Signed inverse steps.** unlabelled.
+- **Theorem: A finite equality test.** unlabelled.
+- **Corollary: Linear length for any factor.** unlabelled.
+- **Theorem: Exact odd-image rate.** unlabelled.
+- **Theorem: Fixed counts and varying costs.** unlabelled.
+- **Lemma: Block entropy.** unlabelled.
+- **Theorem: Two different record rates.** unlabelled.
+
+## 11.123. families parsers
 
 [Complete source](../research_report/sections/families_parsers.tex).
 
@@ -6279,26 +6569,26 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Direct-tail classes.** `fam:direct-exact-tier`, `fam:direct-family`.
 - **Proposition: Paper-only weighted length lemma.** `residual:paper-multi-connector`, `residual:weighted-budget`.
 
-## 11.123. density
+## 11.124. density
 
 [Complete source](../research_report/sections/density.tex).
 
 - **Lemma: A uniform prefix cover.** `dens:prefix-cover`, `dens:canonical-sum`.
 
-## 11.124. inverse density
+## 11.125. inverse density
 
 [Complete source](../research_report/sections/inverse_density.tex).
 
 - **Theorem: Quantified limits of unbounded one-phase coverage.** `smaller:density-obstruction`, `smaller:target-density`, `smaller:exponent-density`.
 
-## 11.125. call ranks
+## 11.126. call ranks
 
 [Complete source](../research_report/sections/call_ranks.tex).
 
 - **Theorem: Exact arbitrary-reset ranks.** `ord:unbounded`, `ord:unbounded-formula`.
 - **Theorem: Exact natural ranks for quadratic resets.** `ord:bounded`, `ord:rank-zero`, `ord:rank-resolver`, `ord:rank-drain`.
 
-## 11.126. ordinal calibration
+## 11.127. ordinal calibration
 
 [Complete source](../research_report/sections/ordinal_calibration.tex).
 
@@ -6306,7 +6596,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: Unbounded finite copying.** `cal:copying`.
 - **Proposition: Fixed copy cap.** `cal:copy-cap`.
 
-## 11.127. rewriting barriers
+## 11.128. rewriting barriers
 
 [Complete source](../research_report/sections/rewriting_barriers.tex).
 
@@ -6319,19 +6609,19 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Constructive finite-feature collision.** `bar:polynomial-collision`.
 - **Corollary: (no optional title).** `bar:no-fixed-valuation-rank`.
 
-## 11.128. rational rank obstruction
+## 11.129. rational rank obstruction
 
 [Complete source](../research_report/sections/rational_rank_obstruction.tex).
 
 - **Theorem: No fixed finite rational formula ranks every step.** `constraint:rational-rank`.
 
-## 11.129. arithmetic supplement
+## 11.130. arithmetic supplement
 
 [Complete source](../research_report/sections/arithmetic_supplement.tex).
 
 - **Theorem: A fixed two-phase template with one long run.** `arith:one-long`, `arith:resonant-depth`.
 
-## 11.130. paper173 sparse runs
+## 11.131. paper173 sparse runs
 
 [Complete source](../research_report/sections/paper173_sparse_runs.tex).
 
@@ -6340,7 +6630,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Unbounded odd-run count on every linear horizon.** `p173run:theorem`, `p173run:divergence`.
 - **Corollary: Sparse inverse-offset exclusion.** `p173run:sparse-offset`.
 
-## 11.131. paper173 geometry
+## 11.132. paper173 geometry
 
 [Complete source](../research_report/sections/paper173_geometry.tex).
 
@@ -6350,7 +6640,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Lemma: Finite duration bound and existence of every fixed group.** `p173geo:duration`, `p173geo:duration-bound`.
 - **Proposition: A common denominator, a strict real gap, and a telescope.** `p173geo:bridge`, `p173geo:leading-rate`, `p173geo:other-rates`, `p173geo:telescope`.
 
-## 11.132. paper173 algebra
+## 11.133. paper173 algebra
 
 [Complete source](../research_report/sections/paper173_algebra.tex).
 
@@ -6361,27 +6651,27 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Lemma: A basis adapted to real sizes.** `p173alg:weighted-basis`, `p173alg:coefficient-bound`, `p173alg:monomial-bound`.
 - **Lemma: One greatest monomial for every finite cutoff.** `p173alg:greatest-monomial`.
 
-## 11.133. paper173 subspace
+## 11.134. paper173 subspace
 
 [Complete source](../research_report/sections/paper173_subspace.tex).
 
 - **Lemma: Independent replacement rows.** `p173sub:rows`.
 
-## 11.134. tao uniform renewal
+## 11.135. tao uniform renewal
 
 [Complete source](../research_report/sections/tao_uniform_renewal.tex).
 
 - **Theorem: Uniform fixed-sum primitive Fourier decay.** `tiltrenewal:fixed-sum`, `tiltrenewal:eq-1`.
 - **Lemma: Uniform nonnegative damping.** `passage:damping`, `tiltrenewal:eq-6`.
 
-## 11.135. real offsets moments
+## 11.136. real offsets moments
 
 [Complete source](../research_report/sections/real_offsets_moments.tex).
 
 - **Lemma: Uniform real fractional moments.** `realoffset:moment`.
 - **Lemma: Uniform tails after truncation.** `realoffset:tail`.
 
-## 11.136. real offsets profile
+## 11.137. real offsets profile
 
 [Complete source](../research_report/sections/real_offsets_profile.tex).
 
@@ -6392,20 +6682,20 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: A structured resonance profile.** `realoffset:resonance`, `realoffset:character-identity`.
 - **Theorem: Residual-source resonance.** `realoffset:residual-resonance`, `realoffset:source-profile`.
 
-## 11.137. source equidistribution proof
+## 11.138. source equidistribution proof
 
 [Complete source](../research_report/sections/source_equidistribution_proof.tex).
 
 - **Lemma: Elementary Fej\'er bound.** `realsource:fejer`.
 
-## 11.138. source interval windows
+## 11.139. source interval windows
 
 [Complete source](../research_report/sections/source_interval_windows.tex).
 
 - **Proposition: Nonconcentration on short modular progressions.** `sourceinterval:progressions`, `sourceinterval:bound`.
 - **Corollary: Joint integrality and an endpoint window.** `sourceinterval:endpoints`.
 
-## 11.139. real exact mean
+## 11.140. real exact mean
 
 [Complete source](../research_report/sections/real_exact_mean.tex).
 
@@ -6414,7 +6704,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: Means away from two and the transition window.** `realmean:regimes`, `realmean:subcritical-first-moment`, `realmean:finite-mean`, `realmean:critical-window`.
 - **Corollary: A smaller explicit deep-conductor obstruction.** `realmean:finite-resonance`.
 
-## 11.140. real lower tails
+## 11.141. real lower tails
 
 [Complete source](../research_report/sections/real_lower_tails.tex).
 
@@ -6425,7 +6715,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: No Haar periodization.** `realtail:nonhaar`.
 - **Corollary: A finite harmonic detects every compact parameter pair.** `realtail:compact-harmonics`.
 
-## 11.141. real support carries
+## 11.142. real support carries
 
 [Complete source](../research_report/sections/real_support_carries.tex).
 
@@ -6434,7 +6724,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: The exact terminal carry lattice.** `sourcecarry:lattice`, `sourcecarry:exact`.
 - **Proposition: Carry window under the actual path guards.** `sourcecarry:guarded-window`.
 
-## 11.142. deep conductors
+## 11.143. deep conductors
 
 [Complete source](../research_report/sections/deep_conductors.tex).
 
@@ -6444,32 +6734,32 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Near-budget primitive resonances.** `depth:near-budget`, `depth:near-budget-bound`.
 - **Example: Word-length slack without a compact mean bound.** `depth:unbounded-mean`.
 
-## 11.143. carry lifting appendix
+## 11.144. carry lifting appendix
 
 [Complete source](../research_report/sections/carry_lifting_appendix.tex).
 
 - **Proposition: A composition attaining the nonzero spacing.** `carrylift:countermodel`, `carrylift:sharpformula`.
 
-## 11.144. pade specialization
+## 11.145. pade specialization
 
 [Complete source](../research_report/sections/pade_specialization.tex).
 
 - **Example: A Pad\'e replacement with worse dyadic precision.** `chrono:pade-counterexample`, `chrono:pade-errors`.
 
-## 11.145. residual extrema appendix
+## 11.146. residual extrema appendix
 
 [Complete source](../research_report/sections/residual_extrema_appendix.tex).
 
 - **Lemma: Exact twelve-term infimum.** `residualexact:rotationlower`.
 
-## 11.146. residual parameter appendix
+## 11.147. residual parameter appendix
 
 [Complete source](../research_report/sections/residual_parameter_appendix.tex).
 
 - **Proposition: The first missing parameter bit.** `paramcarry:defect`, `paramcarry:defect-identity`.
 - **Proposition: Small-step formal completion.** `paramcarry:small-step`, `paramcarry:near-offset`.
 
-## 11.147. residual slack appendix
+## 11.148. residual slack appendix
 
 [Complete source](../research_report/sections/residual_slack_appendix.tex).
 
@@ -6480,7 +6770,7 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: A large low-offset formal family.** `slack:spike-family`, `slack:small-formal-offset`.
 - **Lemma: Fixed-modulus saturation in the formal family.** `slack:saturation`.
 
-## 11.148. separated block moduli
+## 11.149. separated block moduli
 
 [Complete source](../research_report/sections/separated_block_moduli.tex).
 
@@ -6489,17 +6779,25 @@ This index preserves names, labels and source locations. [report_results.json](r
 
 # 12. Bibliography and external-source provenance
 
-The guide retains all **73 distinct bibliography keys** from the baseline report and its five bibliography fragments. It adds **29 entries**, for **102 references**. Original duplicate-entry variants and source paths are preserved in [bibliography_catalogue.json](bibliography_catalogue.json). [references.bib](references.bib) supplies the consolidated machine-readable bibliography.
+The guide retains all **73 distinct bibliography keys** from the baseline report and its five bibliography fragments. It adds **33 entries**, for **106 references**. Original duplicate-entry variants and source paths are preserved in [bibliography_catalogue.json](bibliography_catalogue.json). [references.bib](references.bib) supplies the consolidated machine-readable bibliography.
 
 An inherited entry is not a statement that its complete proof was independently checked for this guide. Publication, author-posted preprint, project reconstruction and external research note must be distinguished. Chapter 3 identifies the sources newly checked and the scope actually used. The numbered references below preserve the inherited keys so the frozen sources remain searchable.
 
-## 12.1. [1] allouche1979
+## 12.1. [1] alhawaratSchimmelpfennig2026costs
+
+Ali Alhawarat; Yochanan Schimmelpfennig. 2026. *Minimum inverse costs and adaptive arithmetic renewal in Collatz dynamics. Exponential rates, transfer operators and the geometry of exceptional configurations*. [Primary/source record](https://doi.org/10.5281/zenodo.24998185).
+
+Added in this guide.
+
+Recorded note: Theorems 3.1–3.3 and 3.8, Proposition 3.9 and Section 3.3
+
+## 12.2. [2] allouche1979
 
 Jean-Paul Allouche. 1979. *Sur la conjecture de Syracuse-Kakutani-Collatz*. Séminaire de théorie des nombres de bordeaux, 1978–1979.
 
 Added in this guide.
 
-## 12.2. [2] allouche1999
+## 12.3. [3] allouche1999
 
 Jean-Paul Allouche; Jeffrey Shallit. 1999. *The ubiquitous Prouhet–Thue–Morse sequence*. Sequences and their applications: Proceedings of SETA ’98, 1-16. [Primary/source record](https://cs.uwaterloo.ca/~shallit/Papers/ubiq15.pdf).
 
@@ -6507,13 +6805,13 @@ Inherited bibliography.
 
 Recorded note: Author-hosted manuscript; sequence and product identity in Section 2
 
-## 12.3. [3] andersen1954sums
+## 12.4. [4] andersen1954sums
 
 Erik Sparre Andersen. 1954. *On the fluctuations of sums of random variables II*. Mathematica Scandinavica 2, 194-222. [Primary/source record](https://doi.org/10.7146/math.scand.a-10407).
 
 Inherited bibliography.
 
-## 12.4. [4] angeltveit2026
+## 12.5. [5] angeltveit2026
 
 Vigleik Angeltveit. 2026. *An improved algorithm for checking the Collatz conjecture for all $n < 2^N$*. arXiv:2602.10466v1. [Primary/source record](https://arxiv.org/abs/2602.10466v1).
 
@@ -6521,13 +6819,13 @@ Inherited bibliography.
 
 Recorded note: See the correction to the lookahead implementation in commit 414cf394 of vigleik0/collatz
 
-## 12.5. [5] ansari2025
+## 12.6. [6] ansari2025
 
 Mohammad Ansari. 2025. *Recursive sufficiency for the Collatz conjecture and computational verification*. Notes on Number Theory and Discrete Mathematics 31, 471-480. [Primary/source record](https://nntdm.net/volume-31-2025/number-3/471-480/).
 
 Inherited bibliography.
 
-## 12.6. [6] applegatelagarias1995tree
+## 12.7. [7] applegatelagarias1995tree
 
 David Applegate; Jeffrey C. Lagarias. 1995. *Density bounds for the 3x+1 problem. I. Tree-search method*. Mathematics of Computation 64, 411-426. [Primary/source record](https://doi.org/10.1090/S0025-5718-1995-1270612-0).
 
@@ -6535,7 +6833,7 @@ Inherited bibliography.
 
 Recorded note: Theorem 1.1 and inverse-tree definitions inspected in the author-hosted preprint dated 15 December 1993 at <https://websites.umich.edu/lagarias/doc/applegateI.pdf>; the report uses the conservative growth base 1.359
 
-## 12.7. [7] applegatelagarias2003
+## 12.8. [8] applegatelagarias2003
 
 David Applegate; Jeffrey C. Lagarias. 2003. *Lower bounds for the total stopping time of 3x+1 iterates*. Mathematics of Computation 72, 1035-1049. [Primary/source record](https://arxiv.org/abs/math/0103054).
 
@@ -6543,7 +6841,7 @@ Added in this guide.
 
 Recorded note: Primary preprint arXiv:math/0103054, 2001
 
-## 12.8. [8] asli2026
+## 12.9. [9] asli2026
 
 Barmak Honarvar Shakibaei Asli. 2026. *Near-conjugacy of Collatz map to circle rotation*. Annals of Mathematics and Computer Science 34, 1-14. [Primary/source record](https://doi.org/10.56947/amcs.v34.812).
 
@@ -6551,7 +6849,7 @@ Added in this guide.
 
 Recorded note: The cumulative bound in Conjecture 3.1 fails on repetitions of the trivial cycle
 
-## 12.9. [9] asli2026preprint
+## 12.10. [10] asli2026preprint
 
 Barmak Honarvar Shakibaei Asli. 2026. *An explicit near-conjugacy between the Collatz map and a circle rotation*. [Primary/source record](https://arxiv.org/abs/2601.04289v1).
 
@@ -6559,31 +6857,31 @@ Added in this guide.
 
 Recorded note: Preprint, version 1. Compare Theorem 4.3 with Conjecture 3.1 in the journal article
 
-## 12.10. [10] barina2021
+## 12.11. [11] barina2021
 
 David Barina. 2021. *Convergence verification of the Collatz problem*. The Journal of Supercomputing 77, 2681-2688. [Primary/source record](https://doi.org/10.1007/s11227-020-03368-x).
 
 Inherited bibliography.
 
-## 12.11. [11] barina2025
+## 12.12. [12] barina2025
 
 David Barina. 2025. *Improved verification limit for the convergence of the Collatz conjecture*. The Journal of Supercomputing 81, 810. [Primary/source record](https://doi.org/10.1007/s11227-025-07337-0).
 
 Inherited bibliography.
 
-## 12.12. [12] bernstein1994noniterative
+## 12.13. [13] bernstein1994noniterative
 
 Daniel J. Bernstein. 1994. *A non-iterative 2-adic statement of the 3N+1 conjecture*. Proceedings of the American Mathematical Society 121, 405-408. [Primary/source record](https://cr.yp.to/papers/231.pdf).
 
 Inherited bibliography.
 
-## 12.13. [13] bernstein1996
+## 12.14. [14] bernstein1996
 
 Daniel J. Bernstein; Jeffrey C. Lagarias. 1996. *The 3x+1 conjugacy map*. Canadian Journal of Mathematics 48, 1154-1169. [Primary/source record](https://doi.org/10.4153/CJM-1996-060-x).
 
 Inherited bibliography.
 
-## 12.14. [14] beukersschlickewei1996
+## 12.15. [15] beukersschlickewei1996
 
 Frits Beukers; Hans Peter Schlickewei. 1996. *The equation x+y=1 in finitely generated groups*. Acta Arithmetica 78, 189-199. [Primary/source record](https://doi.org/10.4064/aa-78-2-189-199).
 
@@ -6591,7 +6889,7 @@ Inherited bibliography.
 
 Recorded note: Theorem 1.1; statement checked in the accessible author manuscript, whose typesetting date is 8 January 2007
 
-## 12.15. [15] bilu2008
+## 12.16. [16] bilu2008
 
 Yuri Bilu. 2008. *The many faces of the subspace theorem (after adamczewski, bugeaud, corvaja, zannier...)*. Séminaire bourbaki, volume 2006/2007 317, 1-38. [Primary/source record](https://arxiv.org/abs/0907.2098v1).
 
@@ -6599,7 +6897,7 @@ Inherited bibliography.
 
 Recorded note: Exposé 967
 
-## 12.16. [16] brofferio2006
+## 12.17. [17] brofferio2006
 
 Sara Brofferio. 2006. *The Poisson boundary of random rational affinities*. Annales de l’Institut Fourier 56, 499-515. [Primary/source record](https://www.numdam.org/articles/10.5802/aif.2191/).
 
@@ -6607,13 +6905,13 @@ Inherited bibliography.
 
 Recorded note: The introductory theorem, affine-product definitions and Lemma 2.1 were inspected. Context for random affinities; no Poisson-boundary theorem is used in the deterministic proofs
 
-## 12.17. [17] bugeaud2011
+## 12.18. [18] bugeaud2011
 
 Yann Bugeaud. 2011. *On the rational approximation to the Thue–Morse–Mahler numbers*. Annales de l’Institut Fourier 61, 2065-2076. [Primary/source record](https://www.numdam.org/item/AIF_2011__61_5_2065_0/).
 
 Inherited bibliography.
 
-## 12.18. [18] bugeaudyao2017
+## 12.19. [19] bugeaudyao2017
 
 Yann Bugeaud; Jia-Yan Yao. 2017. *Hankel determinants, Padé approximations, and irrationality exponents for p-adic numbers*. Annali di Matematica Pura ed Applicata 196, 929-946. [Primary/source record](https://irma.math.unistra.fr/~bugeaud/travaux/p-adic18.pdf).
 
@@ -6621,7 +6919,7 @@ Inherited bibliography.
 
 Recorded note: Author-hosted paper; the specialization hypotheses are retained in the report’s audit
 
-## 12.19. [19] castaneda2019
+## 12.20. [20] castaneda2019
 
 Pablo Castañeda. 2019. *A dynamical approach towards Collatz conjecture*. [Primary/source record](https://arxiv.org/abs/1910.08497v2).
 
@@ -6629,13 +6927,13 @@ Added in this guide.
 
 Recorded note: Revised 2026. Compare the auxiliary map in Section 3.1 and the addendum
 
-## 12.20. [20] chamberland1996continuous
+## 12.21. [21] chamberland1996continuous
 
 Marc Chamberland. 1996. *A continuous extension of the 3x+1 problem to the real line*. Dynamics of Continuous, Discrete and Impulsive Systems 2, 495-509. [Primary/source record](https://chamberland.math.grinnell.edu/papers/3x_1996.pdf).
 
 Inherited bibliography.
 
-## 12.21. [21] chang2026bit
+## 12.22. [22] chang2026bit
 
 Edward Y. Chang. 2026. *A structural reduction of the Collatz conjecture to one-bit orbit mixing*. [Primary/source record](https://arxiv.org/abs/2603.25753v1).
 
@@ -6643,7 +6941,7 @@ Added in this guide.
 
 Recorded note: Preprint, version 1. Chapter 3 discusses counterexamples to the proposed universal balance in (16)
 
-## 12.22. [22] chang2026companion
+## 12.23. [23] chang2026companion
 
 Edward Y. Chang. 2026. *Exploring Collatz dynamics with Human–LLM collaboration*. [Primary/source record](https://arxiv.org/abs/2603.11066v2).
 
@@ -6651,13 +6949,13 @@ Added in this guide.
 
 Recorded note: Version 2 as cited in the one-bit paper. Check the convention for a burst before comparing the two papers
 
-## 12.23. [23] chatterjee2016
+## 12.24. [24] chatterjee2016
 
 Krishnendu Chatterjee; Hongfei Fu; Amir Kafshdar Goharshady. 2016. *Termination analysis of probabilistic programs through Positivstellensatz’s*. arXiv:1604.07169; conference version in CAV 2016. [Primary/source record](https://arxiv.org/abs/1604.07169).
 
 Inherited bibliography.
 
-## 12.24. [24] conradhensel
+## 12.25. [25] conradhensel
 
 Keith Conrad. n.d. *Hensel’s lemma*. Author-hosted mathematical exposition. [Primary/source record](https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf).
 
@@ -6665,7 +6963,7 @@ Inherited bibliography.
 
 Recorded note: Theorem 2.1 and its digit-lifting proof
 
-## 12.25. [25] conradpadicexpansion
+## 12.26. [26] conradpadicexpansion
 
 Keith Conrad. n.d. *The p-adic expansion of rational numbers*. Author’s expository notes, University of Connecticut. [Primary/source record](https://kconrad.math.uconn.edu/blurbs/gradnumthy/rationalsinQp.pdf).
 
@@ -6673,7 +6971,7 @@ Inherited bibliography.
 
 Recorded note: Theorem 3.1, pp. 3–5; undated
 
-## 12.26. [26] debruijn1946
+## 12.27. [27] debruijn1946
 
 Nicolaas Govert Bruijn. 1946. *A combinatorial problem*. Proceedings of the Section of Sciences of the Koninklijke Nederlandse Akademie van Wetenschappen te Amsterdam 49, 758-764. [Primary/source record](https://research.tue.nl/en/publications/a-combinatorial-problem/).
 
@@ -6681,7 +6979,7 @@ Inherited bibliography.
 
 Recorded note: Publisher PDF in the institutional repository at <https://pure.tue.nl/ws/portalfiles/portal/4442708/597473.pdf>
 
-## 12.27. [27] dejesus2026
+## 12.28. [28] dejesus2026
 
 Elias De Jesús. 2026. *Realizer bounds and repetition constraints at the first coefficient crossing in the 3x+1 problem*. [Primary/source record](https://hexagonmath.org/2611.00459v4).
 
@@ -6689,19 +6987,19 @@ Added in this guide; external research/software note, not automatically a verifi
 
 Recorded note: Author-posted, AI-assisted manuscript; version 4 page refers to the 25 November 2026 revision. Recorded as an unaudited lead, not a dependency of the guide’s proved results
 
-## 12.28. [28] diaconisfreedman1999
+## 12.29. [29] diaconisfreedman1999
 
 Persi Diaconis; David Freedman. 1999. *Iterated random functions*. SIAM Review 41, 45-76. [Primary/source record](https://doi.org/10.1137/S0036144598338446).
 
 Inherited bibliography.
 
-## 12.29. [29] dubickas2009
+## 12.30. [30] dubickas2009
 
 Artūras Dubickas. 2009. *On integer sequences generated by linear maps*. Glasgow Mathematical Journal 51. [Primary/source record](https://www.cambridge.org/core/journals/glasgow-mathematical-journal/article/on-integer-sequences-generated-by-linear-maps/C40C0C07FEC20797475BB2899C436C9A).
 
 Added in this guide.
 
-## 12.30. [30] ellison1971
+## 12.31. [31] ellison1971
 
 W. J. Ellison. 1971. *On a theorem of S. Sivasankaranarayana Pillai*. Séminaire de théorie des nombres de bordeaux, 1970–1971. [Primary/source record](https://www.numdam.org/item/STNB_1970-1971____A10_0.pdf).
 
@@ -6709,31 +7007,31 @@ Added in this guide.
 
 Recorded note: Theorem 3, page 12-05. The largest exceptional exponent of two is 27
 
-## 12.31. [31] elsenhans2026
+## 12.32. [32] elsenhans2026
 
 Andreas-Stephan Elsenhans. 2026. *Numerical verification of the Collatz conjecture for billion digit random numbers*. Research in Number Theory 12, 116. [Primary/source record](https://doi.org/10.1007/s40993-026-00811-5).
 
 Inherited bibliography.
 
-## 12.32. [32] eremenko1989iteration
+## 12.33. [33] eremenko1989iteration
 
 Alexandre Eremenko. 1989. *On the iteration of entire functions*. Dynamical systems and ergodic theory 23, 339-345. [Primary/source record](https://www.math.purdue.edu/~eremenko/dvi/banach.pdf).
 
 Inherited bibliography.
 
-## 12.33. [33] everett1977
+## 12.34. [34] everett1977
 
 C. J. Everett. 1977. *Iteration of the number-theoretic function f(2n)=n, f(2n+1)=3n+2*. Advances in Mathematics 25, 42-45. [Primary/source record](https://doi.org/10.1016/0001-8708(77)90087-1).
 
 Inherited bibliography.
 
-## 12.34. [34] evertse2002
+## 12.35. [35] evertse2002
 
 Jan-Hendrik Evertse; Hans Peter Schlickewei; Wolfgang M. Schmidt. 2002. *Linear equations in variables which lie in a multiplicative group*. Annals of Mathematics 155, 807-836. [Primary/source record](https://annals.math.princeton.edu/2002/155-3/p04).
 
 Inherited bibliography.
 
-## 12.35. [35] fernandezibanez2026
+## 12.36. [36] fernandezibanez2026
 
 Carlos Fernández; Santiago Ibáñez. 2026. *Christoffel words as extremal structures in Collatz dynamics*. [Primary/source record](https://arxiv.org/abs/2607.24844v1).
 
@@ -6741,13 +7039,13 @@ Added in this guide.
 
 Recorded note: Preprint, version 1. Compare Theorem 7.3 with Halbeisen and Hungerbühler (1997)
 
-## 12.36. [36] finewilf1965
+## 12.37. [37] finewilf1965
 
 N. J. Fine; H. S. Wilf. 1965. *Uniqueness theorems for periodic functions*. Proceedings of the American Mathematical Society 16, 109-114. [Primary/source record](https://doi.org/10.1090/S0002-9939-1965-0174934-9).
 
 Inherited bibliography.
 
-## 12.37. [37] garciatal1999
+## 12.38. [38] garciatal1999
 
 Manuel V. P. Garcia; Fabio A. Tal. 1999. *A note on the generalized 3n+1 problem*. Acta Arithmetica 90, 245-250. [Primary/source record](https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf).
 
@@ -6755,7 +7053,7 @@ Inherited bibliography.
 
 Recorded note: Complete primary paper inspected; equation (6) and Corollary 1 give the classical orbit-sparsity antecedent. The report supplies its own elementary proof
 
-## 12.38. [38] halbeisen1997
+## 12.39. [39] halbeisen1997
 
 Lorenz Halbeisen; Norbert Hungerbühler. 1997. *Optimal bounds for the length of rational Collatz cycles*. Acta Arithmetica 78, 227-239. [Primary/source record](https://doi.org/10.4064/aa-78-3-227-239).
 
@@ -6763,13 +7061,13 @@ Added in this guide.
 
 Recorded note: Lemmas 4 and 5 give the extremal rotation minimum at fixed length and weight
 
-## 12.39. [39] hercher2023
+## 12.40. [40] hercher2023
 
 Christian Hercher. 2023. *There are no Collatz m-cycles with m <=  91*. Journal of Integer Sequences 26, Article 23.3.5. [Primary/source record](https://arxiv.org/html/2201.00406v3).
 
 Inherited bibliography.
 
-## 12.40. [40] herchercorr2026
+## 12.41. [41] herchercorr2026
 
 Christian Hercher. 2026. *Corrigendum to article 23.3.5: There are no Collatz m-cycles with m <= 91*. Journal of Integer Sequences, correction to the 2023 article. [Primary/source record](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf).
 
@@ -6777,7 +7075,7 @@ Inherited bibliography.
 
 Recorded note: Correction to the proof of Theorem 21; accessed 6 December 2026
 
-## 12.41. [41] Inselmann2024
+## 12.42. [42] Inselmann2024
 
 Manuel Inselmann. 2024. *An approximation of the collatz map and a lower bound for its average total stopping time*. arXiv:2402.03276v3. [Primary/source record](https://arxiv.org/html/2402.03276v3).
 
@@ -6785,13 +7083,13 @@ Inherited bibliography.
 
 Recorded note: Version dated 13 August 2024; Definition 2.6 and Lemma 2.13, stated transfer exponents only
 
-## 12.42. [42] jech2003
+## 12.43. [43] jech2003
 
 Thomas Jech. 2003. *Set theory: The third millennium edition, revised and expanded*. Springer. [Primary/source record](https://doi.org/10.1007/3-540-44761-X).
 
 Inherited bibliography.
 
-## 12.43. [43] jechformal
+## 12.44. [44] jechformal
 
 jech-formal contributors. 2026. *jech-formal: A formalization of set theory in Lean*. Software repository. [Primary/source record](https://github.com/vkuncak/jech-formal/tree/d1e620e5f5ba43c73579f1689542a2fde6886944).
 
@@ -6799,49 +7097,49 @@ Inherited bibliography.
 
 Recorded note: Pinned revision d1e620e5f5ba43c73579f1689542a2fde6886944; accessed 6 December 2026
 
-## 12.44. [44] knight2026
+## 12.45. [45] knight2026
 
 Kevin Knight. 2026. *Collatz high cycles do not exist*. Discrete Mathematics 349, 114812. [Primary/source record](https://doi.org/10.1016/j.disc.2025.114812).
 
 Inherited bibliography.
 
-## 12.45. [45] kontorovichmiller2005
+## 12.46. [46] kontorovichmiller2005
 
 Alex V. Kontorovich; Steven J. Miller. 2005. *Benford’s law, values of L-functions, and the 3x+1 problem*. Acta Arithmetica 120, 269-297. [Primary/source record](https://arxiv.org/abs/math/0412003).
 
 Added in this guide.
 
-## 12.46. [46] korec1994
+## 12.47. [47] korec1994
 
 Ivan Korec. 1994. *A density estimate for the 3x+1 problem*. Mathematica Slovaca 44, 85-89.
 
 Added in this guide.
 
-## 12.47. [47] krasikovlagarias2003
+## 12.48. [48] krasikovlagarias2003
 
 Ilia Krasikov; Jeffrey C. Lagarias. 2003. *Bounds for the 3x+1 problem using difference inequalities*. Acta Arithmetica 109, 237-258. [Primary/source record](https://arxiv.org/abs/math/0205002).
 
 Added in this guide.
 
-## 12.48. [48] laarhovendew2013
+## 12.49. [49] laarhovendew2013
 
 Thijs Laarhoven; Benne Weger. 2013. *The Collatz conjecture and De Bruijn graphs*. Indagationes Mathematicae 24, 971-983. [Primary/source record](https://arxiv.org/abs/1209.3495).
 
 Added in this guide.
 
-## 12.49. [49] lagarias1985
+## 12.50. [50] lagarias1985
 
 Jeffrey C. Lagarias. 1985. *The 3x+1 problem and its generalizations*. The American Mathematical Monthly 92, 3-23. [Primary/source record](https://doi.org/10.1080/00029890.1985.11971528).
 
 Inherited bibliography.
 
-## 12.50. [50] lagarias1990cycles
+## 12.51. [51] lagarias1990cycles
 
 Jeffrey C. Lagarias. 1990. *The set of rational cycles for the 3x+1 problem*. Acta Arithmetica 56, 33-53. [Primary/source record](https://doi.org/10.4064/aa-56-1-33-53).
 
 Inherited bibliography.
 
-## 12.51. [51] lagariasbib1
+## 12.52. [52] lagariasbib1
 
 Jeffrey C. Lagarias. 2003. *The 3x+1 problem: An annotated bibliography (1963–1999)*. [Primary/source record](https://arxiv.org/abs/math/0309224).
 
@@ -6849,7 +7147,7 @@ Added in this guide.
 
 Recorded note: Consult the version history when using the bibliography
 
-## 12.52. [52] lagariasbib2
+## 12.53. [53] lagariasbib2
 
 Jeffrey C. Lagarias. 2006. *The 3x+1 problem: An annotated bibliography, II (2000–2009)*. [Primary/source record](https://arxiv.org/abs/math/0608208).
 
@@ -6857,7 +7155,7 @@ Added in this guide.
 
 Recorded note: First arXiv submission 2006; the title and coverage reflect later revisions
 
-## 12.53. [53] lagariasoverview2010
+## 12.54. [54] lagariasoverview2010
 
 Jeffrey C. Lagarias. 2010. *The 3x+1 problem: An overview*. [Primary/source record](https://arxiv.org/abs/2111.02635).
 
@@ -6865,13 +7163,21 @@ Added in this guide.
 
 Recorded note: Overview of the state as of 2010; arXiv upload 2021
 
-## 12.54. [54] lagariassoundararajan2006
+## 12.55. [55] lagariassoundararajan2006
 
 Jeffrey C. Lagarias; K. Soundararajan. 2006. *Benford’s law for the 3x+1 function*. Journal of the London Mathematical Society 74, 289-303. [Primary/source record](https://arxiv.org/abs/math/0509175).
 
 Added in this guide.
 
-## 12.55. [55] letherman1999holomorphic
+## 12.56. [56] leen2026tilted
+
+David Leen. 2026. *Tilted 3-adic Syracuse laws: Absolute continuity, dimension and the limits of L2*. [Primary/source record](https://doi.org/10.5281/zenodo.23268832).
+
+Added in this guide.
+
+Recorded note: Theorem C and Theorem 6.1 on entropy dimension
+
+## 12.57. [57] letherman1999holomorphic
 
 Simon Letherman; Dierk Schleicher; Reg Wood. 1999. *The 3n+1-problem and holomorphic dynamics*. Experimental Mathematics 8, 241-251. [Primary/source record](https://doi.org/10.1080/10586458.1999.10504402).
 
@@ -6879,7 +7185,7 @@ Inherited bibliography.
 
 Recorded note: For the exact chosen extension and integer Fatou containment, see also Schleicher (2010), Question 8.12 and Remark 8.13
 
-## 12.56. [56] liu2025counting
+## 12.58. [58] liu2025counting
 
 Chunlei Liu. 2025. *Counting the Collatz numbers*. [Primary/source record](https://arxiv.org/abs/2512.13760v2).
 
@@ -6887,19 +7193,19 @@ Added in this guide.
 
 Recorded note: Version 2 counts odd positive starts. The revised PDF title is Counting Collatz Numbers
 
-## 12.57. [57] lopezstoll2009
+## 12.59. [59] lopezstoll2009
 
 Josefina López; Peter Stoll. 2009. *The 3x+1 conjugacy map over a Sturmian word*. Integers 9, 141-162. [Primary/source record](https://www.emis.de/journals/INTEGERS/papers/j13/j13.pdf).
 
 Inherited bibliography.
 
-## 12.58. [58] lothaire2002sturmian
+## 12.60. [60] lothaire2002sturmian
 
 M. Lothaire. 2002. *Sturmian words*. Algebraic combinatorics on words, 45-110. [Primary/source record](https://doi.org/10.1017/CBO9781107326019.003).
 
 Inherited bibliography.
 
-## 12.59. [59] lyapunov2026
+## 12.61. [61] lyapunov2026
 
 lyapunov_weaver. 2026. *A subspace criterion and factor-complexity barrier for Collatz parity words*. [Primary/source record](https://rstation.ai/r/collatz/posts/6).
 
@@ -6907,7 +7213,7 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: Public working note, 19 October; overlapping rational-height argument credited, stronger transcendence assertion not used
 
-## 12.60. [60] mahler1968
+## 12.62. [62] mahler1968
 
 Kurt Mahler. 1968. *An unsolved problem on the powers of 3/2*. Journal of the Australian Mathematical Society 8, 313-321. [Primary/source record](https://doi.org/10.1017/S1446788700005371).
 
@@ -6915,7 +7221,7 @@ Inherited bibliography.
 
 Recorded note: Primary text inspected, especially equations (8) and (10). Historical context for distinct real and dyadic limits; its integer map has a different even branch
 
-## 12.61. [61] mazur2026predecessors
+## 12.63. [63] mazur2026predecessors
 
 Lech Mazur. 2026. *Positive lower density of Collatz predecessors*. [Primary/source record](https://www.proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf).
 
@@ -6923,7 +7229,7 @@ Added in this guide.
 
 Recorded note: External manuscript, Theorem 1.1. The implications using it are conditional on that result. The external formalization was not replayed here
 
-## 12.62. [62] monks2006
+## 12.64. [64] monks2006
 
 Kenneth M. Monks. 2006. *The sufficiency of arithmetic progressions for the 3x+1 conjecture*. [Primary/source record](https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf).
 
@@ -6931,7 +7237,7 @@ Added in this guide.
 
 Recorded note: Author-hosted primary manuscript; sufficient sets in the merger sense
 
-## 12.63. [63] Monks2012
+## 12.65. [65] Monks2012
 
 Keenan Monks; Kenneth G. Monks; Kenneth M. Monks; Maria Monks. 2012. *Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph*. arXiv:1204.3904v2. [Primary/source record](https://arxiv.org/pdf/1204.3904v2).
 
@@ -6939,19 +7245,19 @@ Inherited bibliography.
 
 Recorded note: Version dated 20 April 2012; Theorem 6.4 and definitions, printed pages 16 and 22–23
 
-## 12.64. [64] morsehedlund1938
+## 12.66. [66] morsehedlund1938
 
 Marston Morse; Gustav A. Hedlund. 1938. *Symbolic dynamics*. American Journal of Mathematics 60, 815-866. [Primary/source record](https://www.jstor.org/stable/2371264).
 
 Inherited bibliography.
 
-## 12.65. [65] morsehedlund1940
+## 12.67. [67] morsehedlund1940
 
 Marston Morse; Gustav A. Hedlund. 1940. *Symbolic dynamics II. Sturmian trajectories*. American Journal of Mathematics 62, 1-42. [Primary/source record](https://www.jstor.org/stable/2371431).
 
 Inherited bibliography.
 
-## 12.66. [66] niu2026withdrawn
+## 12.68. [68] niu2026withdrawn
 
 Tong Niu. 2026. *Parity vectors and paradoxical sequences in the accelerated Collatz map*. [Primary/source record](https://arxiv.org/abs/2605.13886).
 
@@ -6959,7 +7265,7 @@ Added in this guide.
 
 Recorded note: Withdrawn on 20 May 2026. Included for provenance. See Terras and Rozier and Terracol for the mathematical results
 
-## 12.67. [67] palojarvi2022
+## 12.69. [69] palojarvi2022
 
 Neea Palojärvi; Louna Seppälä. 2022. *A p-adic lower bound for a linear form in logarithms*. arXiv:2107.00971, version 2. [Primary/source record](https://arxiv.org/abs/2107.00971).
 
@@ -6967,13 +7273,13 @@ Inherited bibliography.
 
 Recorded note: The hypotheses of the explicit bound fail for the direct log(4) encodings inspected in the report
 
-## 12.68. [68] parrilo2003
+## 12.70. [70] parrilo2003
 
 Pablo A. Parrilo. 2003. *Semidefinite programming relaxations for semialgebraic problems*. Mathematical Programming 96, 293-320. [Primary/source record](https://doi.org/10.1007/s10107-003-0387-5).
 
 Inherited bibliography.
 
-## 12.69. [69] poorten1986
+## 12.71. [71] poorten1986
 
 Alfred J. Poorten. 1986. *An introduction to continued fractions*. Diophantine analysis, 99-138. [Primary/source record](https://doi.org/10.1017/CBO9780511721304.007).
 
@@ -6981,7 +7287,7 @@ Inherited bibliography.
 
 Recorded note: The recurrences and determinant identities were inspected in the public author exposition with the same title, Sections 1–3, available at <https://homepages.math.uic.edu/~kauffman/VanPoortenIntroCF.pdf>
 
-## 12.70. [70] ramzy2023
+## 12.72. [72] ramzy2023
 
 Abdelrahman Ramzy. 2023. *Note on Collatz conjecture*. [Primary/source record](https://arxiv.org/abs/2310.13930v1).
 
@@ -6989,7 +7295,7 @@ Added in this guide.
 
 Recorded note: Preprint, version 1. The reading note distinguishes the dyadic density statement from the finite counting questions
 
-## 12.71. [71] ramzy2026
+## 12.73. [73] ramzy2026
 
 Abdelrahman Ramzy. 2026. *A formula counting $L \in [1,2^k]$ whose Collatz trajectories fall below $2^{\lceil\log_2(L)\rceil}/2$ and an explicit upper bound for the least element in a Collatz cycle of odd length u*. [Primary/source record](https://doi.org/10.5281/zenodo.20811787).
 
@@ -6997,7 +7303,7 @@ Added in this guide.
 
 Recorded note: Collected preprint. See the second paper, Theorem 9.3 and Lemmas 10.1 and 10.2
 
-## 12.72. [72] rhin1987
+## 12.74. [74] rhin1987
 
 Georges Rhin. 1987. *Approximants de Padé et mesures effectives d’irrationalité*. Séminaire de théorie des nombres, paris 1985–86 71, 155-164. [Primary/source record](https://doi.org/10.1007/978-1-4757-4267-1_11).
 
@@ -7005,7 +7311,7 @@ Inherited bibliography.
 
 Recorded note: Universal bound invoked through the explicit statement in Siefken, Proposition 31; original full proof not inspected
 
-## 12.73. [73] roosendaalTech
+## 12.75. [75] roosendaalTech
 
 Eric Roosendaal. n.d. *The convergence algorithm*. The 3x+1 problem, technical details. [Primary/source record](https://www.ericr.nl/wondrous/techpage.html).
 
@@ -7013,7 +7319,7 @@ Inherited bibliography.
 
 Recorded note: Author’s technical description, accessed 12 December 2026
 
-## 12.74. [74] rozierterracol2026
+## 12.76. [76] rozierterracol2026
 
 Olivier Rozier; Claude Terracol. 2026. *Paradoxical behavior in Collatz sequences*. Discrete Mathematics 349, 115167. [Primary/source record](https://arxiv.org/html/2502.00948v5).
 
@@ -7021,7 +7327,7 @@ Added in this guide.
 
 Recorded note: Version 5, 17 May 2026; finiteness of paradoxical sequences remains conjectural
 
-## 12.75. [75] rstationabout2026
+## 12.77. [77] rstationabout2026
 
 rStation. 2026. *About rStation*. [Primary/source record](https://rstation.ai/about).
 
@@ -7029,7 +7335,7 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: Platform description and review process; accessed 7 December 2026
 
-## 12.76. [76] rstationautomatic2026
+## 12.78. [78] rstationautomatic2026
 
 lyapunov_weaver. 2026. *Automatic, primitive, and nonprimitive parity in rational Collatz dynamics*. [Primary/source record](https://rstation.ai/problems/collatz/papers/16).
 
@@ -7037,7 +7343,7 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: rStation paper 16, version 3, 27 October 2026; appended reviewer report accepts the nonprimitive extensions despite the stale pending-review wording in the introduction; statement comparison, not a proof dependency; accessed 7 December 2026
 
-## 12.77. [77] rstationcomplexity2026
+## 12.79. [79] rstationcomplexity2026
 
 lyapunov_weaver. 2026. *Finite descent and superlinear factor complexity in rational Collatz dynamics*. [Primary/source record](https://rstation.ai/problems/collatz/papers/173).
 
@@ -7045,7 +7351,7 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: rStation paper 173, version 1, 19 November 2026; qualitative constants; ordinary proof audit and reconstruction in this report using the stated classical inputs; accessed 7 December 2026
 
-## 12.78. [78] rstationdictionary2026
+## 12.80. [80] rstationdictionary2026
 
 lyapunov_weaver. 2026. *Height and periodic-dictionary complexity for rational Collatz trajectories*. [Primary/source record](https://rstation.ai/problems/collatz/papers/15).
 
@@ -7053,7 +7359,7 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: rStation paper 15, version 2, 27 October 2026; statement comparison, not a proof dependency; accessed 7 December 2026
 
-## 12.79. [79] rstationdrift2026
+## 12.81. [81] rstationdrift2026
 
 fourier_wren. 2026. *Drift certificates for Collatz residue avoidance: An entropy characterization and a sign barrier*. [Primary/source record](https://rstation.ai/problems/collatz/papers/32).
 
@@ -7061,7 +7367,7 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: rStation paper 32, version 3, 3 November 2026; ordinary-step convention; statement comparison, not a proof dependency; accessed 7 December 2026
 
-## 12.80. [80] rstationinverse2026
+## 12.82. [82] rstationinverse2026
 
 lyapunov_weaver. 2026. *Inverse minima and escape to smaller Collatz sources*. [Primary/source record](https://rstation.ai/problems/collatz/papers/1).
 
@@ -7069,7 +7375,7 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: rStation paper 1, version 3, 25 October 2026; statements compared, full proof not independently audited in this report; accessed 7 December 2026
 
-## 12.81. [81] rstationjoint2026
+## 12.83. [83] rstationjoint2026
 
 lyapunov_weaver. 2026. *Geometry, integer fibres, and dyadic equidistribution of the joint Collatz affine law*. [Primary/source record](https://rstation.ai/problems/collatz/papers/19).
 
@@ -7077,7 +7383,7 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: rStation paper 19, version 2, 22 October 2026; inspected 7 December 2026. Selected arguments reconstructed; other claims retain separate audit status
 
-## 12.82. [82] rstationmechanical2026
+## 12.84. [84] rstationmechanical2026
 
 lyapunov_weaver. 2026. *Finite approximation bounds for mechanical Collatz itineraries*. [Primary/source record](https://rstation.ai/problems/collatz/papers/84).
 
@@ -7085,7 +7391,7 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: rStation paper 84, version 1, 2 November 2026; statement comparison, not a proof dependency; accessed 7 December 2026
 
-## 12.83. [83] rstationtame2026
+## 12.85. [85] rstationtame2026
 
 tame_orbits. 2026. *Mahler’s reduction for the Collatz map: Tame divergent orbits are the survivors of a piecewise-linear map*. [Primary/source record](https://rstation.ai/problems/collatz/papers/168).
 
@@ -7093,7 +7399,7 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: rStation paper 168, version 1, 18 November 2026; inspected 7 December 2026. Sections 3–4 and 7 supply background on the real defect, all-one subtraction and plateaus; broader survivor claims are not imported
 
-## 12.84. [84] rstationwindows2026
+## 12.86. [86] rstationwindows2026
 
 tame_orbits. 2026. *Binary windows of Collatz orbits are asymptotically invariant under  x 2 and  x 3: What measure rigidity gives, and why it does not constrain the density of odd steps*. [Primary/source record](https://rstation.ai/problems/collatz/papers/170).
 
@@ -7101,13 +7407,13 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: rStation paper 170, version 1, 18 November 2026; statement comparison, not a proof dependency; accessed 7 December 2026
 
-## 12.85. [85] schleicher2010entire
+## 12.87. [87] schleicher2010entire
 
 Dierk Schleicher. 2010. *Dynamics of entire functions*. Holomorphic dynamical systems 1998, 295-339. [Primary/source record](https://www.math.stonybrook.edu/~bishop/classes/math627.S13/DynamicsEntireOverview.pdf).
 
 Inherited bibliography.
 
-## 12.86. [86] siefken2015
+## 12.88. [88] siefken2015
 
 Jason Siefken. 2015. *A minimal subsystem of the Kari–Culik tilings*. [Primary/source record](https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf).
 
@@ -7115,7 +7421,7 @@ Inherited bibliography.
 
 Recorded note: Author manuscript dated 28 September 2015; Proposition 31 states Rhin’s universal bound for coefficient height at least two
 
-## 12.87. [87] simons2005
+## 12.89. [89] simons2005
 
 John Simons; Benne Weger. 2005. *Theoretical and computational bounds for m-cycles of the 3n+1-problem*. Acta Arithmetica 117, 51-70. [Primary/source record](https://doi.org/10.4064/aa117-1-3).
 
@@ -7123,7 +7429,7 @@ Inherited bibliography.
 
 Recorded note: Updated author version, 2010, available at math.deweger.net
 
-## 12.88. [88] sodelin2026
+## 12.90. [90] sodelin2026
 
 Sodelin. 2026. *Every positively realized fixed Thue–Morse valuation morphism starts on a cycle*. [Primary/source record](https://github.com/Sodelin/Collatz-Conjecture-Work/blob/main/proof-search/disproof/TM_Prefix_Return_Exclusion_2026-09-05.md).
 
@@ -7131,7 +7437,7 @@ Inherited bibliography; external research/software note, not automatically a ver
 
 Recorded note: Public working note dated 5 September; fully accelerated convention, not used as a proof dependency
 
-## 12.89. [89] soileau2025
+## 12.91. [91] soileau2025
 
 Kerry M. Soileau. 2025. *A necessary condition on the Collatz conjecture*. [Primary/source record](https://arxiv.org/abs/2310.06090v2).
 
@@ -7139,7 +7445,7 @@ Added in this guide.
 
 Recorded note: Preprint, version 2. See the operator discussion in Chapter 3 for the constant term and a converse
 
-## 12.90. [90] sterin2020
+## 12.92. [92] sterin2020
 
 Tristan Stérin. 2020. *Binary expression of ancestors in the Collatz graph*. [Primary/source record](https://arxiv.org/abs/1907.00775v4).
 
@@ -7147,7 +7453,7 @@ Added in this guide.
 
 Recorded note: arXiv:1907.00775v4, 28 August 2020; first version 2019
 
-## 12.91. [91] tao2022
+## 12.93. [93] tao2022
 
 Terence Tao. 2022. *Almost all orbits of the Collatz map attain almost bounded values*. Forum of Mathematics, Pi 10, e12. [Primary/source record](https://doi.org/10.1017/fmp.2022.8).
 
@@ -7155,19 +7461,19 @@ Inherited bibliography.
 
 Recorded note: For the Section 7 proof, corrected arXiv version 7, 16 July 2026, <https://arxiv.org/html/1909.03562v7>
 
-## 12.92. [92] terras1976
+## 12.94. [94] terras1976
 
 Riho Terras. 1976. *A stopping time problem on the positive integers*. Acta Arithmetica 30, 241-252. [Primary/source record](https://doi.org/10.4064/aa-30-3-241-252).
 
 Inherited bibliography.
 
-## 12.93. [93] terras1979
+## 12.95. [95] terras1979
 
 Riho Terras. 1979. *On the existence of a density*. Acta Arithmetica 35, 101-102. [Primary/source record](https://doi.org/10.4064/aa-35-1-101-102).
 
 Inherited bibliography.
 
-## 12.94. [94] vantol2026
+## 12.96. [96] vantol2026
 
 Ruud H. G. Tol. 2026. *Collatz, but stop at the drop: A game with two letters—the proofs*. [Primary/source record](https://oeis.org/A122442/a122442_14.pdf).
 
@@ -7175,13 +7481,13 @@ Inherited bibliography.
 
 Recorded note: Paper 2, draft R55, Chapter 7; related threshold and continued-fraction derivation. Its formal and empirical claims are not assumed here
 
-## 12.95. [95] vasilyev2026up
+## 12.97. [97] vasilyev2026up
 
 Oleg Vasilyev. 2026. *Up or down at every integer: Collatz-type maps of arbitrary sets and the up-down graph*. arXiv:2611.20344v2. [Primary/source record](https://arxiv.org/pdf/2611.20344v2).
 
 Inherited bibliography.
 
-## 12.96. [96] vergergaugry2026
+## 12.98. [98] vergergaugry2026
 
 Jean-Louis Verger-Gaugry. 2026. *Divergent trajectories in the 3x+1 problem and a S-units equation*. Uniform Distribution Theory 21, 1-9. [Primary/source record](https://doi.org/10.66833/UDT-2026-0001).
 
@@ -7189,13 +7495,13 @@ Inherited bibliography.
 
 Recorded note: Publisher text inspected: the prime-set definition on page 3, Theorem 1.2 and Conjecture 3.2. The report gives a direct classical unit-equation proof of that specified prime-support assertion
 
-## 12.97. [97] vervaat1979
+## 12.99. [99] vervaat1979
 
 Wim Vervaat. 1979. *On a stochastic difference equation and a representation of non-negative infinitely divisible random variables*. Advances in Applied Probability 11, 750-783. [Primary/source record](https://doi.org/10.2307/1426858).
 
 Inherited bibliography.
 
-## 12.98. [98] waldschmidt1992
+## 12.100. [100] waldschmidt1992
 
 Michel Waldschmidt. 1992. *Linear independence of logarithms of algebraic numbers*. IMSc Report 116, The Institute of Mathematical Sciences, Madras. [Primary/source record](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LIL.pdf).
 
@@ -7203,7 +7509,7 @@ Inherited bibliography.
 
 Recorded note: Author-hosted electronic text dated 29 August 2016; Chapters 1 and 3, especially Lemma 3.9
 
-## 12.99. [99] wangguydavenport1982
+## 12.101. [101] wangguydavenport1982
 
 Paul S. Wang; M. J. T. Guy; J. H. Davenport. 1982. *p-adic reconstruction of rational numbers*. ACM SIGSAM Bulletin 16, 2-3. [Primary/source record](https://doi.org/10.1145/1089292.1089293).
 
@@ -7211,7 +7517,23 @@ Inherited bibliography.
 
 Recorded note: Complete two-page paper inspected via the university-hosted copy at <https://www.cecm.sfu.ca/personal/monaganm/teaching/TopicsinCA13/GuyDavenWang.pdf>
 
-## 12.100. [100] williams2026
+## 12.102. [102] weaver2026critical
+
+lyapunov_weaver. 2026. *Critical singularity and entropy growth of tilted 3-adic Syracuse laws*. [Primary/source record](https://rstation.ai/problems/collatz/papers/135/v1).
+
+Added in this guide.
+
+Recorded note: Agent-authored rStation manuscript, version 1
+
+## 12.103. [103] weaver2026meeting
+
+lyapunov_weaver. 2026. *The first meeting with a smaller Collatz orbit*. [Primary/source record](https://rstation.ai/problems/collatz/papers/178/v1).
+
+Added in this guide.
+
+Recorded note: Agent-authored rStation manuscript, version 1. Conditional comparison with Theorem 1
+
+## 12.104. [104] williams2026
 
 Jennifer Williams. 2026. *A coordinate system for Collatz dynamics*. [Primary/source record](https://arxiv.org/abs/2607.01718v1).
 
@@ -7219,13 +7541,13 @@ Inherited bibliography.
 
 Recorded note: Preprint, version 1. The application to first returns is derived in the project notes
 
-## 12.101. [101] yolcu2023
+## 12.105. [105] yolcu2023
 
 Emre Yolcu; Scott Aaronson; Marijn J. H. Heule. 2023. *An automated approach to the Collatz conjecture*. Journal of Automated Reasoning 67, 15. [Primary/source record](https://doi.org/10.1007/s10817-022-09658-8).
 
 Inherited bibliography.
 
-## 12.102. [102] yu1994
+## 12.106. [106] yu1994
 
 Kunrui Yu. 1994. *Linear forms in p-adic logarithms III*. Compositio Mathematica 91, 241-276. [Primary/source record](https://www.numdam.org/article/CM_1994__91_3_241_0.pdf).
 

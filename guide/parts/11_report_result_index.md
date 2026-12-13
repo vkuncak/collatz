@@ -1,6 +1,6 @@
 # Report result register
 
-The input graph of the 13 December report contains **189 TeX files**, **519 statement environments** and **495 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
+The input graph of the 13 December report contains **190 TeX files**, **529 statement environments** and **505 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
 
 This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.
 
@@ -1043,6 +1043,21 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Proposition: (no optional title).** unlabelled.
 - **Lemma: Two sides of a minimum.** unlabelled.
 - **Theorem: Separation from mechanical words.** unlabelled.
+
+## inverse competition
+
+[Complete source](../research_report/sections/inverse_competition.tex).
+
+- **Theorem: Competition at every depth.** unlabelled.
+- **Theorem: Sharp prefix restriction.** unlabelled.
+- **Proposition: A length comparison on simple arcs.** unlabelled.
+- **Lemma: Signed inverse steps.** unlabelled.
+- **Theorem: A finite equality test.** unlabelled.
+- **Corollary: Linear length for any factor.** unlabelled.
+- **Theorem: Exact odd-image rate.** unlabelled.
+- **Theorem: Fixed counts and varying costs.** unlabelled.
+- **Lemma: Block entropy.** unlabelled.
+- **Theorem: Two different record rates.** unlabelled.
 
 ## families parsers
 

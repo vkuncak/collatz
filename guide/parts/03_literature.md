@@ -217,3 +217,34 @@ For the secondary analytic direction, begin with the finite parity argument and 
 For the older endpoint program, read the first-crossing identity, source-cylinder theorem and all remaining hypotheses in Chapter 5 before optimizing a lattice or invoking a Diophantine theorem. The next useful input has to connect actual-source behavior to the missing small-height witness or otherwise prove original-target descent.
 
 Across all three directions, the literature supports strong local tools. The unresolved step is to organize those tools into a reduction that cannot indefinitely avoid success while retaining the actual integer and its original obligation.
+
+## Two clocks for meetings with a smaller source
+
+Meeting a smaller start is an old sieve principle. Bařina credits
+Roosendaal for it. [Frosio Roncalli](https://doi.org/10.5281/zenodo.25063798)
+states the odd-map induction criterion with arbitrary times for
+the two paths. [Leen](https://zenodo.org/records/23268751/files/collatz-synchronization-rates.pdf)
+studies synchronization at equal shortcut times and odd counts.
+For S51 the paths agree in twice the odd count minus the elapsed
+shortcut time. The two counts separately may differ.
+
+For fixed odd count, [Alhawarat and Schimmelpfennig, Theorem 3.8](https://doi.org/10.5281/zenodo.24998185)
+give the interval $[0.8956628798,0.9613731257\ldots]$ for the root
+of their distinct-image statistic. [Leen, Theorems C and 6.1](https://doi.org/10.5281/zenodo.23268832)
+establishes the needed entropy dimension for geometric division
+counts. **D22 connects the results and attains the upper endpoint.**
+The [critical law](https://rstation.ai/problems/collatz/papers/135/v1)
+can still be singular. Full entropy dimension alone gives no
+positive fraction of infinite inverse paths. D23 solves the
+different counting problem for first balance records.
+
+For word constructions, [Lee](https://doi.org/10.5281/zenodo.24912676)
+can prescribe an interior word with all ancestors above a given
+threshold, and separately obtains long paths from a minimum ancestor.
+The [survival estimate stated in rStation 178](https://rstation.ai/problems/collatz/papers/178/v1)
+would already imply qualitative occurrence of each fixed word on
+some least record path. S53 gives a linear length, a full progression
+and an exact tail test by a separate argument. For precise
+hypotheses see the [comparison of sources](../research_directions/inverse-competition-2026-12-13/LITERATURE.md).
+The rStation items are agent-authored manuscripts. The comparisons
+here concern the versions cited and make no claim of priority.

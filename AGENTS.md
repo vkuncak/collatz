@@ -22,13 +22,17 @@ raise a cutoff when the question concerns the method.
 ## Current research priority
 
 Read [the 13 December checkpoint](CONTINUATION.md) and
-[the all-depth proof](research_directions/shifted-runs-2026-12-12/STRIP.md).
+[the inverse competition results](research_directions/inverse-competition-2026-12-13/README.md).
 For the $9n-1$ record clock follow one fixed putative least
 nonterminating index across depths. Its paths must be least
 representatives at every depth. Keep the actual inverse carries
 when seeking a smaller competing source. Consult the
-[formal scope](lean/README.md#sequences-and-record-predecessors)
-and guide S47–S50, D20–D21 and R10 before extending a claim.
+[formal scope](lean/README.md#inverse-competition)
+and guide S51–S54 and D22–D23 before extending a claim.
+Every interior word survives on some path. The exact density rates
+leave a pointwise question. Can the same source continue minimizing
+odd counts as in S54? Track the height and simplicity assumptions,
+especially for cycles.
 The general digit obstruction covers every fixed window.
 Any proposed new ranking must explain what extra information
 distinguishes the equal profiles.

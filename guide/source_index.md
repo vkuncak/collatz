@@ -1,17 +1,17 @@
 # Baseline source index
 
-Snapshot: `3d35831e7ecfed6d7f828d70311c48fd6f0471f2`. Generated for 2026-12-13.
+Snapshot: `95bd26a441c7ba9f8e5f1ee2912c35be72866119`. Generated for 2026-12-13.
 
-This lists all **2,357 tracked baseline files**. Each exact byte count, Git blob and SHA-256 is retained in [source_manifest.json](source_manifest.json). The count excludes the guide directory to avoid indexing the preceding edition of this guide.
+This lists all **2,383 tracked baseline files**. Each exact byte count, Git blob and SHA-256 is retained in [source_manifest.json](source_manifest.json). The count excludes the guide directory to avoid indexing the preceding edition of this guide.
 
 ## (root)
 
 Entry point: [Research continuation checkpoint](../CONTINUATION.md). Guide chapters: 1; 9.
 
 - [.gitignore](../.gitignore) (other; 165 bytes).
-- [AGENTS.md](../AGENTS.md) (narrative; 13,136 bytes).
-- [CONTINUATION.md](../CONTINUATION.md) (narrative; 52,504 bytes).
-- [README.md](../README.md) (narrative; 15,304 bytes).
+- [AGENTS.md](../AGENTS.md) (narrative; 13,821 bytes).
+- [CONTINUATION.md](../CONTINUATION.md) (narrative; 55,839 bytes).
+- [README.md](../README.md) (narrative; 16,541 bytes).
 
 ## collatz_ordinal/actual_parity
 
@@ -1441,6 +1441,7 @@ Entry point: [Collatz cycles and first returns in Lean 4](../lean/README.md). Gu
 - [lean/.gitignore](../lean/.gitignore) (other; 8 bytes).
 - [lean/Check.lean](../lean/Check.lean) (Lean; 1,101 bytes).
 - [lean/CheckAdjacent.lean](../lean/CheckAdjacent.lean) (Lean; 1,017 bytes).
+- [lean/CheckCompetition.lean](../lean/CheckCompetition.lean) (Lean; 996 bytes).
 - [lean/CheckDynamics.lean](../lean/CheckDynamics.lean) (Lean; 1,905 bytes).
 - [lean/CheckModification.lean](../lean/CheckModification.lean) (Lean; 2,053 bytes).
 - [lean/CheckOdd.lean](../lean/CheckOdd.lean) (Lean; 2,862 bytes).
@@ -1463,7 +1464,9 @@ Entry point: [Collatz cycles and first returns in Lean 4](../lean/README.md). Gu
 - [lean/Collatz/Branches.lean](../lean/Collatz/Branches.lean) (Lean; 5,043 bytes).
 - [lean/Collatz/Canonical.lean](../lean/Collatz/Canonical.lean) (Lean; 11,252 bytes).
 - [lean/Collatz/ClassImage.lean](../lean/Collatz/ClassImage.lean) (Lean; 5,307 bytes).
+- [lean/Collatz/Competition.lean](../lean/Collatz/Competition.lean) (Lean; 6,271 bytes).
 - [lean/Collatz/Compression.lean](../lean/Collatz/Compression.lean) (Lean; 13,318 bytes).
+- [lean/Collatz/Deficit.lean](../lean/Collatz/Deficit.lean) (Lean; 5,913 bytes).
 - [lean/Collatz/DeleteEight.lean](../lean/Collatz/DeleteEight.lean) (Lean; 16,518 bytes).
 - [lean/Collatz/DeleteFour.lean](../lean/Collatz/DeleteFour.lean) (Lean; 13,902 bytes).
 - [lean/Collatz/Direct.lean](../lean/Collatz/Direct.lean) (Lean; 10,146 bytes).
@@ -1489,6 +1492,7 @@ Entry point: [Collatz cycles and first returns in Lean 4](../lean/README.md). Gu
 - [lean/Collatz/Periodic.lean](../lean/Collatz/Periodic.lean) (Lean; 9,415 bytes).
 - [lean/Collatz/PeriodicBounds.lean](../lean/Collatz/PeriodicBounds.lean) (Lean; 5,951 bytes).
 - [lean/Collatz/PeriodicUniform.lean](../lean/Collatz/PeriodicUniform.lean) (Lean; 5,371 bytes).
+- [lean/Collatz/PositiveCompetition.lean](../lean/Collatz/PositiveCompetition.lean) (Lean; 8,022 bytes).
 - [lean/Collatz/Prefix.lean](../lean/Collatz/Prefix.lean) (Lean; 6,179 bytes).
 - [lean/Collatz/PrefixLift.lean](../lean/Collatz/PrefixLift.lean) (Lean; 1,527 bytes).
 - [lean/Collatz/PrefixMerge.lean](../lean/Collatz/PrefixMerge.lean) (Lean; 5,030 bytes).
@@ -1498,9 +1502,11 @@ Entry point: [Collatz cycles and first returns in Lean 4](../lean/README.md). Gu
 - [lean/Collatz/RecordPeriod.lean](../lean/Collatz/RecordPeriod.lean) (Lean; 11,443 bytes).
 - [lean/Collatz/Repetitions.lean](../lean/Collatz/Repetitions.lean) (Lean; 6,603 bytes).
 - [lean/Collatz/Replay.lean](../lean/Collatz/Replay.lean) (Lean; 8,552 bytes).
+- [lean/Collatz/ResidueProduct.lean](../lean/Collatz/ResidueProduct.lean) (Lean; 4,964 bytes).
 - [lean/Collatz/Residues.lean](../lean/Collatz/Residues.lean) (Lean; 8,952 bytes).
 - [lean/Collatz/Retained.lean](../lean/Collatz/Retained.lean) (Lean; 18,941 bytes).
 - [lean/Collatz/Return.lean](../lean/Collatz/Return.lean) (Lean; 4,826 bytes).
+- [lean/Collatz/Shadow.lean](../lean/Collatz/Shadow.lean) (Lean; 7,239 bytes).
 - [lean/Collatz/ShiftBridge.lean](../lean/Collatz/ShiftBridge.lean) (Lean; 5,262 bytes).
 - [lean/Collatz/Shifted.lean](../lean/Collatz/Shifted.lean) (Lean; 8,886 bytes).
 - [lean/Collatz/SingleClass.lean](../lean/Collatz/SingleClass.lean) (Lean; 10,024 bytes).
@@ -1522,16 +1528,19 @@ Entry point: [Collatz cycles and first returns in Lean 4](../lean/README.md). Gu
 - [lean/Collatz/Sparse/Waiting.lean](../lean/Collatz/Sparse/Waiting.lean) (Lean; 3,680 bytes).
 - [lean/Collatz/Sparse/Words.lean](../lean/Collatz/Sparse/Words.lean) (Lean; 6,856 bytes).
 - [lean/Collatz/Strip.lean](../lean/Collatz/Strip.lean) (Lean; 1,539 bytes).
+- [lean/Collatz/StripOne.lean](../lean/Collatz/StripOne.lean) (Lean; 6,446 bytes).
 - [lean/Collatz/Subset.lean](../lean/Collatz/Subset.lean) (Lean; 4,790 bytes).
 - [lean/Collatz/Ternary.lean](../lean/Collatz/Ternary.lean) (Lean; 8,891 bytes).
 - [lean/Collatz/ThreeHalves.lean](../lean/Collatz/ThreeHalves.lean) (Lean; 15,017 bytes).
 - [lean/Collatz/ThreeSmall.lean](../lean/Collatz/ThreeSmall.lean) (Lean; 5,211 bytes).
 - [lean/Collatz/TwoSided.lean](../lean/Collatz/TwoSided.lean) (Lean; 6,153 bytes).
+- [lean/Collatz/ValuationGate.lean](../lean/Collatz/ValuationGate.lean) (Lean; 4,977 bytes).
 - [lean/Collatz/WindowRank.lean](../lean/Collatz/WindowRank.lean) (Lean; 5,666 bytes).
 - [lean/DYNAMICS.md](../lean/DYNAMICS.md) (narrative; 3,928 bytes).
 - [lean/MODIFICATION.md](../lean/MODIFICATION.md) (narrative; 2,631 bytes).
-- [lean/README.md](../lean/README.md) (narrative; 8,899 bytes).
+- [lean/README.md](../lean/README.md) (narrative; 10,541 bytes).
 - [lean/adjacent_verification.txt](../lean/adjacent_verification.txt) (text; 2,581 bytes).
+- [lean/competition_verification.txt](../lean/competition_verification.txt) (text; 1,968 bytes).
 - [lean/dynamics_verification.txt](../lean/dynamics_verification.txt) (text; 3,940 bytes).
 - [lean/lake-manifest.json](../lean/lake-manifest.json) (data or receipt; 139 bytes).
 - [lean/lakefile.toml](../lean/lakefile.toml) (toml; 95 bytes).
@@ -1552,7 +1561,7 @@ Entry point: [Collatz cycles and first returns in Lean 4](../lean/README.md). Gu
 
 Entry point: [Consolidated branch map](../research_directions/BRANCHES.md). Guide chapters: 8; 9.
 
-- [research_directions/BRANCHES.md](../research_directions/BRANCHES.md) (narrative; 22,489 bytes).
+- [research_directions/BRANCHES.md](../research_directions/BRANCHES.md) (narrative; 23,979 bytes).
 
 ## research_directions/adjacent-runs-2026-12-12
 
@@ -1853,6 +1862,27 @@ Entry point: [Interior carry cells and the remaining exact source condition](../
 - [research_directions/interior-block-phase-defects/review_cell_precision.py](../research_directions/interior-block-phase-defects/review_cell_precision.py) (Python; 9,227 bytes).
 - [research_directions/interior-block-phase-defects/shared_benchmark_comparison.json](../research_directions/interior-block-phase-defects/shared_benchmark_comparison.json) (data or receipt; 14,464 bytes).
 - [research_directions/interior-block-phase-defects/verify_cell_precision.py](../research_directions/interior-block-phase-defects/verify_cell_precision.py) (Python; 6,994 bytes).
+
+## research_directions/inverse-competition-2026-12-13
+
+Entry point: [Inverse competition at equal record depth](../research_directions/inverse-competition-2026-12-13/README.md). Guide chapters: 3, 4, 6, 8, 9.
+
+- [research_directions/inverse-competition-2026-12-13/COMPETITION.md](../research_directions/inverse-competition-2026-12-13/COMPETITION.md) (narrative; 6,147 bytes).
+- [research_directions/inverse-competition-2026-12-13/CORRECTION.md](../research_directions/inverse-competition-2026-12-13/CORRECTION.md) (narrative; 5,740 bytes).
+- [research_directions/inverse-competition-2026-12-13/ENTROPY.md](../research_directions/inverse-competition-2026-12-13/ENTROPY.md) (narrative; 6,209 bytes).
+- [research_directions/inverse-competition-2026-12-13/LEAST_GROWTH.md](../research_directions/inverse-competition-2026-12-13/LEAST_GROWTH.md) (narrative; 10,208 bytes).
+- [research_directions/inverse-competition-2026-12-13/LITERATURE.md](../research_directions/inverse-competition-2026-12-13/LITERATURE.md) (narrative; 5,651 bytes).
+- [research_directions/inverse-competition-2026-12-13/LOWER.md](../research_directions/inverse-competition-2026-12-13/LOWER.md) (narrative; 5,912 bytes).
+- [research_directions/inverse-competition-2026-12-13/ODD_RATE.md](../research_directions/inverse-competition-2026-12-13/ODD_RATE.md) (narrative; 5,101 bytes).
+- [research_directions/inverse-competition-2026-12-13/ONE.md](../research_directions/inverse-competition-2026-12-13/ONE.md) (narrative; 5,077 bytes).
+- [research_directions/inverse-competition-2026-12-13/PADDING.md](../research_directions/inverse-competition-2026-12-13/PADDING.md) (narrative; 8,729 bytes).
+- [research_directions/inverse-competition-2026-12-13/RATE.md](../research_directions/inverse-competition-2026-12-13/RATE.md) (narrative; 7,121 bytes).
+- [research_directions/inverse-competition-2026-12-13/README.md](../research_directions/inverse-competition-2026-12-13/README.md) (narrative; 9,934 bytes).
+- [research_directions/inverse-competition-2026-12-13/check_competition.py](../research_directions/inverse-competition-2026-12-13/check_competition.py) (Python; 2,498 bytes).
+- [research_directions/inverse-competition-2026-12-13/check_correction.py](../research_directions/inverse-competition-2026-12-13/check_correction.py) (Python; 2,109 bytes).
+- [research_directions/inverse-competition-2026-12-13/check_least_growth.py](../research_directions/inverse-competition-2026-12-13/check_least_growth.py) (Python; 2,806 bytes).
+- [research_directions/inverse-competition-2026-12-13/check_padding.py](../research_directions/inverse-competition-2026-12-13/check_padding.py) (Python; 2,729 bytes).
+- [research_directions/inverse-competition-2026-12-13/check_rates.py](../research_directions/inverse-competition-2026-12-13/check_rates.py) (Python; 2,445 bytes).
 
 ## research_directions/landing-dynamics-2026-12-12
 
@@ -2782,18 +2812,18 @@ Entry point: [Tree approximation and the subsequent research plan](../research_d
 Entry point: [Collatz reduction certificates and rational coverage](../research_report/README.md). Guide chapters: all.
 
 - [research_report/.gitignore](../research_report/.gitignore) (other; 76 bytes).
-- [research_report/README.md](../research_report/README.md) (narrative; 8,781 bytes).
+- [research_report/README.md](../research_report/README.md) (narrative; 9,846 bytes).
 - [research_report/RELATED_WORK_NOTES.md](../research_report/RELATED_WORK_NOTES.md) (narrative; 9,072 bytes).
 - [research_report/RESULT_WEIGHT_ANALYSIS.md](../research_report/RESULT_WEIGHT_ANALYSIS.md) (narrative; 21,822 bytes).
 - [research_report/REVIEW.md](../research_report/REVIEW.md) (narrative; 116,761 bytes).
 - [research_report/build.sh](../research_report/build.sh) (sh; 594 bytes).
 - [research_report/check_sources.py](../research_report/check_sources.py) (Python; 3,381 bytes).
-- [research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf) (PDF; 4,510,188 bytes).
+- [research_report/collatz_ordinal_report.pdf](../research_report/collatz_ordinal_report.pdf) (PDF; 4,558,246 bytes).
 - [research_report/dependency_review.md](../research_report/dependency_review.md) (narrative; 99,332 bytes).
-- [research_report/main.tex](../research_report/main.tex) (TeX; 10,123 bytes).
+- [research_report/main.tex](../research_report/main.tex) (TeX; 10,371 bytes).
 - [research_report/references.bib](../research_report/references.bib) (bibliography; 27,845 bytes).
-- [research_report/report_validation.json](../research_report/report_validation.json) (data or receipt; 4,082 bytes).
-- [research_report/source_manifest.json](../research_report/source_manifest.json) (data or receipt; 236,370 bytes).
+- [research_report/report_validation.json](../research_report/report_validation.json) (data or receipt; 4,253 bytes).
+- [research_report/source_manifest.json](../research_report/source_manifest.json) (data or receipt; 240,084 bytes).
 
 ## research_report/history
 
@@ -2922,6 +2952,7 @@ Entry point: [research_report/sections](../research_report/sections/actual_parit
 - [research_report/sections/interior_cell_arithmetic.tex](../research_report/sections/interior_cell_arithmetic.tex) (TeX; 9,760 bytes).
 - [research_report/sections/interrupted_envelopes.tex](../research_report/sections/interrupted_envelopes.tex) (TeX; 40,078 bytes).
 - [research_report/sections/introduction.tex](../research_report/sections/introduction.tex) (TeX; 40,038 bytes).
+- [research_report/sections/inverse_competition.tex](../research_report/sections/inverse_competition.tex) (TeX; 20,388 bytes).
 - [research_report/sections/inverse_density.tex](../research_report/sections/inverse_density.tex) (TeX; 3,826 bytes).
 - [research_report/sections/landing_ballot.tex](../research_report/sections/landing_ballot.tex) (TeX; 6,611 bytes).
 - [research_report/sections/landing_energy.tex](../research_report/sections/landing_energy.tex) (TeX; 8,777 bytes).

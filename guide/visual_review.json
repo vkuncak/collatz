@@ -2,23 +2,24 @@
   "date": "2026-12-13",
   "method": "Poppler sample renders inspected visually. Page numbers count the title page.",
   "reviewed_pages": [
-    16,
-    58,
-    59,
-    60,
-    106,
-    107,
-    116,
-    117,
-    126
+    24,
+    61,
+    62,
+    110,
+    111,
+    112,
+    123,
+    132,
+    175
   ],
   "focus": [
-    "First passage and record densities, including the two-column comparison",
-    "The leading coefficient and cycle separation",
-    "Binary window example, formal proof scope and resumption instructions"
+    "Comparison with the two earlier rate results",
+    "Arithmetic of the 52 and 39 example, first-hit and growth conditions",
+    "Distinct odd images, record densities and executable example",
+    "Formal scope, resumption instructions and bibliography"
   ],
   "adjustments": [
-    "Updated running heads to the publication date and clarified the sufficient odd-count threshold."
+    "The worked example uses the space following the rate table. The guide shows three standalone Lean checks for index 39."
   ],
-  "limits": "Inspection of selected pages. Text bounds, internal file paths and repository link targets checked separately."
+  "limits": "Sampled visual review. All text bounds and repository link paths were checked separately."
 }

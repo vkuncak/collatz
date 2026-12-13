@@ -10,9 +10,35 @@ results](research_directions/inverse-competition-2026-12-13/README.md). The leas
 one. Track the same integer through the nested tests and check
 whether any local restriction really extends to a long path.
 
+### Checkpoints on [PR #60](https://github.com/vkuncak/collatz/pull/60)
+
+| Commit | Result and consequence for the strategy |
+|---|---|
+| `ce2e699` | [A balance deficit of one](research_directions/inverse-competition-2026-12-13/ONE.md) is sharp. The least possible failure already obeys stronger growth inequalities. |
+| `742f03c` | Every depth eliminates a progression, while every finite growth word survives. Refining the modulus alone leaves the same quantifier problem. |
+| `779818b` | [Every factor occurs](research_directions/inverse-competition-2026-12-13/PADDING.md) even on positive paths protected against all smaller sources at equal balance. Focus on one specified starting integer. |
+| `b714e8d` | [Leen and Alhawarat–Schimmelpfennig](research_directions/inverse-competition-2026-12-13/ODD_RATE.md) give the sharp odd-image root. [Record rates](research_directions/inverse-competition-2026-12-13/RATE.md) show most survivors have already decreased. |
+| `95bd26a` | [Report Part XII](research_report/sections/inverse_competition.tex) preserves the previous edition's statements and proofs. Start in the guide at §§3.14, 4.34–4.35 and 6.21–6.22. |
+
+**Next pointwise test.** At the endpoints of the actual simple
+prefixes of a permanent survivor, the number of odd letters must
+be minimal among all section paths with the same balance, assuming
+the height in [the correction estimate](research_directions/inverse-competition-2026-12-13/CORRECTION.md).
+Look for a shorter integral replacement as those targets evolve.
+For a repeating path separate the first traversal from later laps.
+A rare set of ternary targets may still contain the entire sequence
+from one integer. A first obstruction to an approach should be
+tested against [the common-prefix constraint](research_directions/inverse-competition-2026-12-13/COMPETITION.md)
+and against terminating lifts with arbitrary finite patterns.
+
+The [Lean receipt](lean/competition_verification.txt) covers 21
+declarations. Five `check_*.py` files in the direction passed.
+For scope and external inputs see the [inventory](lean/README.md#inverse-competition)
+and [source comparison](research_directions/inverse-competition-2026-12-13/LITERATURE.md). No long interval run.
+
 ## 13 December 2026 · Sequences and least predecessors
 
-Continue on [draft PR #59](https://github.com/vkuncak/collatz/pull/59).
+The following earlier checkpoints were on [PR #59](https://github.com/vkuncak/collatz/pull/59).
 The branch and merge base below are unchanged. [Report Part XI](research_report/README.md)
 at `3d35831` pins the research at `48e9ceb`. Start with guide S47–S50,
 D20–D21 and R10. These checkpoints follow the verification edition at

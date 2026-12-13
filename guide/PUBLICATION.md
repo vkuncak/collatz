@@ -1,5 +1,16 @@
 # Publication record
 
+## Inverse competition and exact rates · 13 December 2026
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) starts at the
+[merge of #59](https://github.com/vkuncak/collatz/commit/6ecda36918e14a55f3557c481b76c067361ec8ac).
+[Research snapshot](https://github.com/vkuncak/collatz/tree/b714e8dee13b23d0b893ebb4d3773f1cf7b9a30f)
+contains the seven new Lean modules and the written arguments.
+[Report Part XII](https://github.com/vkuncak/collatz/tree/95bd26a441c7ba9f8e5f1ee2912c35be72866119/research_report)
+is the source for S51–S54 and D22–D23. Section 3.14 compares
+the preprints. [Verification](VERIFICATION.md) records the proof
+scope and the checks on the reading editions.
+
 ## Sequences and least predecessors · 13 December 2026
 
 [PR #59](https://github.com/vkuncak/collatz/pull/59) continues on the

@@ -1,5 +1,5 @@
 {
-  "component_count": 137,
+  "component_count": 138,
   "components": [
     {
       "component": "(root)",
@@ -542,7 +542,7 @@
     },
     {
       "component": "lean",
-      "count": 109,
+      "count": 118,
       "entrypoint": "lean/README.md",
       "guide_chapters": "2, 4, 6, 7, 9",
       "title": "Collatz cycles and first returns in Lean 4"
@@ -651,6 +651,13 @@
       "entrypoint": "research_directions/interior-block-phase-defects/README.md",
       "guide_chapters": "5",
       "title": "Interior carry cells and the remaining exact source condition"
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "count": 16,
+      "entrypoint": "research_directions/inverse-competition-2026-12-13/README.md",
+      "guide_chapters": "3, 4, 6, 8, 9",
+      "title": "Inverse competition at equal record depth"
     },
     {
       "component": "research_directions/landing-dynamics-2026-12-12",
@@ -948,7 +955,7 @@
     },
     {
       "component": "research_report/sections",
-      "count": 188,
+      "count": 189,
       "entrypoint": "research_report/sections/actual_parity.tex",
       "guide_chapters": "all",
       "title": "research_report/sections"
@@ -962,7 +969,7 @@
     }
   ],
   "date": "2026-12-13",
-  "file_count": 2357,
+  "file_count": 2383,
   "files": [
     {
       "component": "(root)",
@@ -975,30 +982,30 @@
     },
     {
       "component": "(root)",
-      "git_blob": "054489f83160104eefb5e17a38154daefb68c3db",
+      "git_blob": "202e328390c2a703a37513885e28285c99b6e83c",
       "kind": "narrative",
       "mode": "100644",
       "path": "AGENTS.md",
-      "sha256": "37b306f81018eed60637b770fe3aada6c2b431c57357ac8fc387496656a77dad",
-      "size": 13136
+      "sha256": "fde18b9dc6af5cac7b062370281694c3c22db94a84f97735c5b5e0a3bc61f39e",
+      "size": 13821
     },
     {
       "component": "(root)",
-      "git_blob": "67455c5165b4c1f452ae78341983bbaa5b246cf9",
+      "git_blob": "990834dc34b8e9fe2bac01e27296b89a233373c7",
       "kind": "narrative",
       "mode": "100644",
       "path": "CONTINUATION.md",
-      "sha256": "b34059b514ffc77304e7cf3419927a4cad50eb2accec6565315d9c211e803660",
-      "size": 52504
+      "sha256": "4507deacf2e89e52240da4e1a5a698439959db372f28d3d92fed32b684d6760e",
+      "size": 55839
     },
     {
       "component": "(root)",
-      "git_blob": "0263d01710344c4d640c30fa0682fb3c110f403b",
+      "git_blob": "b48870994a2193c86fe8d1df7f3494b16358ccf9",
       "kind": "narrative",
       "mode": "100644",
       "path": "README.md",
-      "sha256": "dab2ec6c86b42232e5868921505b88a8dac5b226a0f681afaf608e4b7826d197",
-      "size": 15304
+      "sha256": "51ec7da48641692dac747aab680bea0bb9b56c385519b9b8f77e09f2ab1a3ab3",
+      "size": 16541
     },
     {
       "component": "collatz_ordinal/actual_parity",
@@ -10398,6 +10405,15 @@
     },
     {
       "component": "lean",
+      "git_blob": "2e7a80e0295b0160ff0f441b4b9fd504e8d09e4c",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/CheckCompetition.lean",
+      "sha256": "4fcfbec18e87263c8582286449c35ecedd52af47e70d02fc4a0d89d9f2e3dfba",
+      "size": 996
+    },
+    {
+      "component": "lean",
       "git_blob": "177f6e58c440652dbffbd89168fc3b4f51fe31f9",
       "kind": "Lean",
       "mode": "100644",
@@ -10596,12 +10612,30 @@
     },
     {
       "component": "lean",
+      "git_blob": "3c700241f987cdc0a0728da4b9a423ba96ace81a",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Competition.lean",
+      "sha256": "920888c34eb57eef63f019c2b5cc0bc4718a4e61cc080b32e45d189d8047b61f",
+      "size": 6271
+    },
+    {
+      "component": "lean",
       "git_blob": "ef5dad955df20456915196d5976282e42641770b",
       "kind": "Lean",
       "mode": "100644",
       "path": "lean/Collatz/Compression.lean",
       "sha256": "038d927808b6516900dcbabf91d1aba799ea995dc0e604ebcdd73392249f2e9b",
       "size": 13318
+    },
+    {
+      "component": "lean",
+      "git_blob": "202c2155c243b26e1311692a57aa31566f8c85dd",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Deficit.lean",
+      "sha256": "3e086bcc81ee24ab2548054993f6f1f3f79b46fc7f19735ca588814ae1c82630",
+      "size": 5913
     },
     {
       "component": "lean",
@@ -10830,6 +10864,15 @@
     },
     {
       "component": "lean",
+      "git_blob": "1b6065548f1cb3adb641b2ca358b841f1256a7ca",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/PositiveCompetition.lean",
+      "sha256": "b406498fdc23e492c1fb5dc61d32a3de3d5706dcc5b315e2c2f0dc53a33069cc",
+      "size": 8022
+    },
+    {
+      "component": "lean",
       "git_blob": "cc614429a5a38f2b8024dea81982548ee1acdb80",
       "kind": "Lean",
       "mode": "100644",
@@ -10911,6 +10954,15 @@
     },
     {
       "component": "lean",
+      "git_blob": "5f12213c71f4aaa05a19de9f434fdaca032cc18b",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/ResidueProduct.lean",
+      "sha256": "1da6ecf2c902da33913e2fa037865eb1e8f8a5f4095266088eeec9a7ac70fe2d",
+      "size": 4964
+    },
+    {
+      "component": "lean",
       "git_blob": "2470e2f8e2f3115a4148f5cc399027ac0c058dc4",
       "kind": "Lean",
       "mode": "100644",
@@ -10935,6 +10987,15 @@
       "path": "lean/Collatz/Return.lean",
       "sha256": "5c39487890df0416b56d71b55307afd2c351d77359286f98874d97550d209c3c",
       "size": 4826
+    },
+    {
+      "component": "lean",
+      "git_blob": "dec7540053f831507addc543121d44d6713b4979",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/Shadow.lean",
+      "sha256": "c5fa1fcec94f521e722213175dbb535e87f690e295d6eee0215563a2f0357a43",
+      "size": 7239
     },
     {
       "component": "lean",
@@ -11127,6 +11188,15 @@
     },
     {
       "component": "lean",
+      "git_blob": "a4e6c52806f89e8e9416883356c4ee16d1447d7c",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/StripOne.lean",
+      "sha256": "c0f4cd768eccf226c6e15ce5b5ee98dd7cb294b1c55c4cc715ccf72d73e7f653",
+      "size": 6446
+    },
+    {
+      "component": "lean",
       "git_blob": "4f8aa34360444ac14deb30887be3df544ee801c3",
       "kind": "Lean",
       "mode": "100644",
@@ -11172,6 +11242,15 @@
     },
     {
       "component": "lean",
+      "git_blob": "f58bbbbec37caa5ca3dc646e79f1bed9416a1873",
+      "kind": "Lean",
+      "mode": "100644",
+      "path": "lean/Collatz/ValuationGate.lean",
+      "sha256": "92775692a3e99b064a649ce0ee56f3918598837b4bbdaa8b737702d8556a4758",
+      "size": 4977
+    },
+    {
+      "component": "lean",
       "git_blob": "8e0916a38fd541d5cc39ba6fb84787b9e74a4f4c",
       "kind": "Lean",
       "mode": "100644",
@@ -11199,12 +11278,12 @@
     },
     {
       "component": "lean",
-      "git_blob": "54d8bed678571aaf700bb7a06d2cf07cf300da90",
+      "git_blob": "077193568560bcf93288a8fdb323eb43b3d7960a",
       "kind": "narrative",
       "mode": "100644",
       "path": "lean/README.md",
-      "sha256": "23d3e94d2e57237d4a9cee7784c47d08940156f5a873d1a5d4f56c505c619c47",
-      "size": 8899
+      "sha256": "8a985993ad858421b162e5cc26e75240194e248ba352921bd02c0120a10b2e45",
+      "size": 10541
     },
     {
       "component": "lean",
@@ -11214,6 +11293,15 @@
       "path": "lean/adjacent_verification.txt",
       "sha256": "c4e2829937dd8ba2bdaa24808f719be4bd42b25122a2f6322456b1064c2f86de",
       "size": 2581
+    },
+    {
+      "component": "lean",
+      "git_blob": "a70b0afa957ca72f562caf6a738845bd2319cc2a",
+      "kind": "text",
+      "mode": "100644",
+      "path": "lean/competition_verification.txt",
+      "sha256": "26cba48aa87448f99ebf747922ac7289a689a8012cc4b35567a0976e8389896e",
+      "size": 1968
     },
     {
       "component": "lean",
@@ -11352,12 +11440,12 @@
     },
     {
       "component": "research_directions",
-      "git_blob": "05dfad0ec675a437b5cfe344a835b5f1c98fb748",
+      "git_blob": "a4797174541522cae9fe40cd11abc5cfc0f8e3b6",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_directions/BRANCHES.md",
-      "sha256": "d73b713a85527352ac567cfd73b8bdf0fbf2a688e5ad5829bacc8815983dc4bf",
-      "size": 22489
+      "sha256": "db46e15588aeb55a451a3ca2246e4a7367333d138f9b22f74e700c6e102f4a6c",
+      "size": 23979
     },
     {
       "component": "research_directions/adjacent-runs-2026-12-12",
@@ -13428,6 +13516,150 @@
       "path": "research_directions/interior-block-phase-defects/verify_cell_precision.py",
       "sha256": "4e968eeb5696073767dc905ed78298c533d5aac0b0605dbc67c765a314ef92ea",
       "size": 6994
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "28ffd13d071e56c9d77937a6abb7ca033f1fd6fb",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/COMPETITION.md",
+      "sha256": "bf4384e72013e70453e31a6a90e481152f4293f4c935ca5a0fc214f1c57e02d0",
+      "size": 6147
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "4ab7d751d32e857a42a753da2a946cccb7cf3cdf",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/CORRECTION.md",
+      "sha256": "b5805fec7def5ee70af02f5b43a9ba64045412d627ee144720f31ad596346cf5",
+      "size": 5740
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "8a39e26a5988c457fb1139ecf999bb110a66e6d9",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/ENTROPY.md",
+      "sha256": "456c3d860e4433767a78aeccfde6ba4aeb166b7a47b6645c069239fe77ca0fce",
+      "size": 6209
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "b5650acd7ab8408b5d2913f246ccca9a84f28b8f",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/LEAST_GROWTH.md",
+      "sha256": "4d11f7ce75b1dbeeb6303b5c068fc119c201568187adfc43283f8da60c3ac3d0",
+      "size": 10208
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "f0fe5b2f4e55dc7ff31fdc4b3b81ae65c50cfa8f",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/LITERATURE.md",
+      "sha256": "866e730c99846518834feb105c291bbd2d501927214b60eec9155304591c381d",
+      "size": 5651
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "a57db40e195389eee2f329e2d379e809ae663465",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/LOWER.md",
+      "sha256": "a6f1fd58acf738e514ce147379807c6101143c2be59d1f21ef6e3cfe6fdf8e9d",
+      "size": 5912
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "5bbeda4d74593ee6694930d366f76dc7279b4f0d",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/ODD_RATE.md",
+      "sha256": "c2a94e106ace17754819e1b37b2dae1a8e42a86001a5873a129a91530652d309",
+      "size": 5101
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "6f9865f3f836629208babcc336851505d94bc61d",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/ONE.md",
+      "sha256": "33e7c6d14720f855d6b514b343d6a8427873041079b60a855f8168532e03aa8d",
+      "size": 5077
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "c3dcd795c87a7e8c1dbc0c4662d9f282a708a4d4",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/PADDING.md",
+      "sha256": "89c9e73640ac9a9d9434d4d1f3bdf876b1cc315a42f8453bde455f3b1c585609",
+      "size": 8729
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "a78e110d9ec71e0f7dec28301a7439e498b0c583",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/RATE.md",
+      "sha256": "564a6db5920a76359ae8e106490fea526ae3b62e838a8a64a4bc507aed5ff433",
+      "size": 7121
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "69e372c3dd5189e5d37f6c7a6675b0b7279cb907",
+      "kind": "narrative",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/README.md",
+      "sha256": "228d2ea5ae5296c94ed8e0275d179eec2af699355df04c195ca7e5baf110e9b2",
+      "size": 9934
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "14414b0bc616cd05cc1912a97536c218df44ae63",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/check_competition.py",
+      "sha256": "a4a234e5f172c270f830d3aef516b698669a61724952b3baab005d65c91646b3",
+      "size": 2498
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "83d8420b7cf6b07f02fd23df3f5f2b2e60ae004d",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/check_correction.py",
+      "sha256": "d7668745246243922f214c998df4f66683c51bd49996432d487a52e730fc7bcf",
+      "size": 2109
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "85e14be21001884c4c37ed712860eda27aa68889",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/check_least_growth.py",
+      "sha256": "a84573f31efdc76fd53d54ed992e2e0aa138fd0960f7f41b7d66bcd4943bf3d1",
+      "size": 2806
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "0c4a63bb2e78d6ffc92be54fabbad4fcefdd41a7",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/check_padding.py",
+      "sha256": "fbaaa2243177b8caafb256cbf64ec1e893bca746b3517fa6f8ea72f8efe5b00b",
+      "size": 2729
+    },
+    {
+      "component": "research_directions/inverse-competition-2026-12-13",
+      "git_blob": "00cf7cd96543ed36be01db4d51b774d4bbd8280c",
+      "kind": "Python",
+      "mode": "100644",
+      "path": "research_directions/inverse-competition-2026-12-13/check_rates.py",
+      "sha256": "68205f1bd040b0e68eb3fec2265a0f6eb77335a60c90cafefbdbc22261ce9d74",
+      "size": 2445
     },
     {
       "component": "research_directions/landing-dynamics-2026-12-12",
@@ -19947,12 +20179,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "35e6eff003013171a2113b7cf8919c3aad8529f7",
+      "git_blob": "d1b4f7e3b77d9ca774dffc0298ad8f824c392800",
       "kind": "narrative",
       "mode": "100644",
       "path": "research_report/README.md",
-      "sha256": "d76ad70792f985dcae03033c018f0bc94cface891fc0013bce005646ec2fd1b0",
-      "size": 8781
+      "sha256": "c2d2cd7033c96de6aafbe74741a79b1d9b22415cec23e258761c4bc5655c1891",
+      "size": 9846
     },
     {
       "component": "research_report",
@@ -20001,12 +20233,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "acf3c9385e2ea50f3a785f478dbcfc2099752d69",
+      "git_blob": "8a2f783933db99813162d77f5586ba0dd3af4e0d",
       "kind": "PDF",
       "mode": "100644",
       "path": "research_report/collatz_ordinal_report.pdf",
-      "sha256": "efadf5bf4e76c1bb4aa699b963b198c1f90189e30dd5fc45ea876b39130e8149",
-      "size": 4510188
+      "sha256": "307f99c01f545d33e18df26b10cccc28e5ba2b47f4765d51fe82c4ec88a326d2",
+      "size": 4558246
     },
     {
       "component": "research_report",
@@ -20415,12 +20647,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "2a2a7e7944793b65109c17cedb86cca7ece44623",
+      "git_blob": "518710ed3f4c6011ec3444363050cfd79df52570",
       "kind": "TeX",
       "mode": "100644",
       "path": "research_report/main.tex",
-      "sha256": "e93e42716517d23b9334e1f193c2aa0254846fc6f7acb479bee2dba84e3b15af",
-      "size": 10123
+      "sha256": "736b5d8c22764c595baf84eb342a7c65c0899b9e90d8016a8f08cb662fd33287",
+      "size": 10371
     },
     {
       "component": "research_report",
@@ -20433,12 +20665,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "0d0b6a8cd70bb3d2f2110e4fa2728ca49a3499ae",
+      "git_blob": "1b2da66a36956118761822c026b1fee5f4f3bb87",
       "kind": "data or receipt",
       "mode": "100644",
       "path": "research_report/report_validation.json",
-      "sha256": "49b06f4be9c8279f448fb6d95ea8393ee723a71a44932bd819c15c6b98ede1e8",
-      "size": 4082
+      "sha256": "1ba7d0ded378efaa52cb6a331c65c2c804b6960580a6ab7b121f1b9ce3de9d32",
+      "size": 4253
     },
     {
       "component": "research_report/sections",
@@ -21105,6 +21337,15 @@
       "path": "research_report/sections/introduction.tex",
       "sha256": "0fb8de1f1188fe59f41df3ec7c704823212464cabd2afb8e5709adc55dc6d731",
       "size": 40038
+    },
+    {
+      "component": "research_report/sections",
+      "git_blob": "ab13fe0c806b9bab25681a85186b4839567ec0f4",
+      "kind": "TeX",
+      "mode": "100644",
+      "path": "research_report/sections/inverse_competition.tex",
+      "sha256": "bf2e5e04336114f046ae9410a04fdfee90479e0cd15a56221a387fdb08fb5b22",
+      "size": 20388
     },
     {
       "component": "research_report/sections",
@@ -22134,12 +22375,12 @@
     },
     {
       "component": "research_report",
-      "git_blob": "f06771425734f6e55bdaf8e5ad78927db635d1e5",
+      "git_blob": "2b2cd402f96c155c6eb29dcfc16f104de7cd5cde",
       "kind": "data or receipt",
       "mode": "100644",
       "path": "research_report/source_manifest.json",
-      "sha256": "946fd319c6e8fbbc221dd7636022d98fb01af31541e593edd6d1f1ef23db491f",
-      "size": 236370
+      "sha256": "4e70fae8d8e54ea9ccfeb40b386eee91ca3a2ff85da2a27b0f9d286597fe4554",
+      "size": 240084
     },
     {
       "component": "tools",
@@ -22179,6 +22420,6 @@
     }
   ],
   "scope": "All tracked baseline files outside guide/, whose own inputs and outputs are indexed separately by guide_validation.json.",
-  "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
-  "total_bytes": 59231637
+  "snapshot": "95bd26a441c7ba9f8e5f1ee2912c35be72866119",
+  "total_bytes": 59448882
 }

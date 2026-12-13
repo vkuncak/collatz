@@ -6,7 +6,9 @@ Collatz remains open. The sufficient-set induction of S2 still needs a valid red
 
 ## The next pointwise problem
 
-Start with [the all-depth comparison](../research_directions/shifted-runs-2026-12-12/STRIP.md) and S48–S50. Follow one fixed source in the $9n-1$ record coordinate. To exclude a least failure it suffices to find one later record with a smaller competing start at the same depth. Keep the forward path and the reverse search tied to the same integer. The 17-step deficit bound and exponentially small population still permit an exceptional survivor.
+Start with [inverse competition](../research_directions/inverse-competition-2026-12-13/README.md) and S51–S54. For each prefix of one fixed source, ask whether a path with fewer odd inputs reaches its endpoint with the same balance from the section. The shorter path rules out a permanent survivor under the simplicity and height assumptions of S54. Record both counts and the actual endpoint residue. Keep a separate case for repeated traversals of a cycle.
+
+Two tests guard against repeating earlier work. A restriction on all interior words must confront S53, which realizes every finite word. An improvement to the count of typical paths must explain what it adds to D23 for a specified input. The count is dominated by paths already below their initial scale. Check [the literature comparison](../research_directions/inverse-competition-2026-12-13/LITERATURE.md) and [formal scope](../lean/README.md#inverse-competition) before strengthening either statement.
 
 Three earlier directions now have sharper tests. S47 and D20 show how much a terminating start can imitate. R10 excludes ranks using fixed digit counts even with valuations. D21 rules out long cycle words close to the mechanical control. The [Lean inventory](../lean/README.md#sequences-and-record-predecessors) and [Part XI](../research_report/README.md) distinguish the formal and written portions. The next useful representation should keep the order of widely separated digits, for example by tracking the actual ternary carries of successive inverse comparisons.
 

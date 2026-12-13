@@ -9,6 +9,14 @@ without imports. The lead owns [the direction](inverse-competition-2026-12-13/RE
 integration, guide, report and publication. Parallel work covers the
 Lean criterion, deficit, inverse bounds, sequence tests and literature.
 
+The active [PR #60](https://github.com/vkuncak/collatz/pull/60)
+contains `ce2e699` (strip), `742f03c` (progressions), `779818b`
+(factors), `b714e8d` (exact rates and research snapshot) and
+`95bd26a` (report). The guide catalogues this report, including
+the [comparison to earlier work](inverse-competition-2026-12-13/LITERATURE.md).
+The [resumption log](../CONTINUATION.md) records how each finding
+changes the next test.
+
 ## 13 December 2026 · Same PR and branch
 
 The lead maintained the single branch and integrated the additions

@@ -1,4 +1,33 @@
-# Verification of the sequences and least predecessors edition
+# Verification of inverse competition and exact rates
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) includes the
+[191-page guide](collatz_research_guide.pdf), 124 numbered statements
+and 106 bibliography entries. S51–S54 concern smaller sources.
+D22–D23 give the two counting arguments.
+
+* The [validation receipt](guide_validation.json) checks 722 local
+  links to 475 targets. Of 2,383 files outside the guide at the
+  [Part XII snapshot](https://github.com/vkuncak/collatz/tree/95bd26a441c7ba9f8e5f1ee2912c35be72866119),
+  only four navigation files changed. All 529 statements and
+  505 proofs in the 190 report inputs are catalogued.
+* The [sample renders](visual_review.json) include the comparison
+  of the two clocks, the worked collision and its Lean check.
+  Text bounds and repository links were checked throughout both
+  PDFs, with 791 guide and 952 report links checked against the
+  relevant trees. The guide retains one underfull line in the
+  chronological approximants entry. Neither build has overfull
+  boxes, unresolved references or missing characters.
+* The [Lean receipt](../lean/competition_verification.txt)
+  reports 21 declarations with at most the three standard axioms.
+  The three examples for 39 in §6.22 also passed kernel reduction
+  on Lean 4.37.0-rc1. The [direction](../research_directions/inverse-competition-2026-12-13/README.md) has
+  five short Python checks, including the rational simple-arc bound.
+  The entropy arguments and rates are written mathematics. No
+  new high-cutoff interval or external computation was replayed.
+
+## Sequences and least predecessors edition
+
+The figures immediately below refer to the [previous edition](https://github.com/vkuncak/collatz/tree/6ecda36918e14a55f3557c481b76c067361ec8ac/guide).
 
 [PR #59](https://github.com/vkuncak/collatz/pull/59) now includes
 [185 pages](collatz_research_guide.pdf) and 118 numbered statements.

@@ -667,3 +667,138 @@ This means the differing positions must span at least about 73 percent of a long
 The basic sequence lemma is that distinct starting values in an interval of $2^\ell$ consecutive integers have different length-$\ell$ parity strings. [Lean proves it and the two-sided estimate](../lean/Collatz/TwoSided.lean). A mechanical sequence has at most $\ell+1$ such strings. Editing $B$ letters introduces at most $B\ell$ more. On long arcs with bounded $B$, this low complexity activates [the finite window](../research_directions/shifted-runs-2026-12-12/WINDOW.md). Such an arc from $x$ has length at most $\log_2 x$ up to a sublinear error. If $H=O(\sqrt N)$ then all bit lengths are $O(\sqrt N)$, and averaging produces a longer arc with bounded $B$.
 
 [The full proof](../research_directions/shifted-runs-2026-12-12/MECHANICAL.md) uses the external logarithm estimate specified there and the earlier Subspace Theorem argument. The threshold is ineffective. A separate elementary calculation for $N=217{,}976{,}794{,}617$ and $O=137{,}528{,}045{,}312$ forces at least 740,726 changes spanning at least 125,406,781,127 cyclic positions. [Report §85](../research_report/sections/record_sequences.tex) separates the finite and asymptotic claims.
+
+## Counting distinct odd images
+
+Write $S$ here for the odd-to-odd map. Take the odd integers up
+to $X$ coprime to three, apply $S$ exactly $r$ times, count each
+output once and divide by $X$. Let $\rho_r$ be the limit as
+$X$ grows. How fast does the number of distinct images shrink?
+
+**Theorem D22 (exact odd-image rate).** With $H_2$ denoting binary
+entropy in bits, let $p_*=0.6090897679\ldots$ be the solution in
+$(1/2,1)$ of $H_2(p_*)=p_*\log_2 3$. Then
+
+$$
+ \lim_{r\to\infty}\rho_r^{1/r}
+ = 3\,2^{-1/p_*}=0.9613731257\ldots .
+$$
+
+The next three steps connect two results in the literature.
+
+1. The least number $F(b)$ of divisions needed for $r$ inverse odd
+   steps depends on the terminal class $b\bmod3^r$ if we ignore
+   the condition that the ancestor be prime to three. Each word
+   admits two of the three next ternary digits with that condition.
+   [Alhawarat and Schimmelpfennig](https://doi.org/10.5281/zenodo.24998185)
+   therefore give $3\rho_r\ge\sum_b 2^{-F(b)}$.
+2. Draw $r$ independent geometric division counts of parameter $p_*$.
+   The gate class $b$ determined by these counts has law $Q$.
+   We have $\mathbb E_Q F\le r/p_*$ by using the drawn word.
+   [Leen's Theorem C](https://doi.org/10.5281/zenodo.23268832)
+   gives $H(Q)=r\log_2 3-o(r)$.
+3. Apply Jensen's inequality to $2^{-F(b)}/Q(b)$ on the support.
+   Then $\log_2(3\rho_r)\ge H(Q)-\mathbb E_Q F$. Taking roots
+   reaches the earlier upper bound exactly.
+
+The improvement is at the level of the root. A factor polynomial
+in $r$ disappears on taking roots. We also obtain uniform vanishing
+relative error for $r\le(p_*-\epsilon)\log_2 X$ for each fixed
+$0<\epsilon<p_*$. The previous coefficient was $0.5734159393\ldots$.
+[The full calculation](../research_directions/inverse-competition-2026-12-13/ODD_RATE.md) explains the
+consequence for the proposed overlap estimate.
+
+## Why the least record source usually descends
+
+For $K_k$ from S51, take density in the source first, then let
+record depth $k$ grow. This changes the question. Odd count $h$
+can vary because the shortcut time $t$ now satisfies $2h-t=k$.
+
+**Theorem D23 (two record rates).** Write $d_k=d(K_k)$.
+For every fixed $c>0$ the following roots exist.
+
+| Population | Exponential rate |
+|---|---:|
+| All least sources of positive outputs | $0.8958590683\ldots$ |
+| The same sources with $P^k(n)\ge cn$ | $0.8759303612\ldots$ |
+
+In fact $d_{k+l}\ge d_kd_l$. Among the first population, the time
+per record concentrates at $4.5833812787\ldots$ and the output ratio
+raised to $1/k$ at the first rate. The fraction outside any fixed
+tolerance is exponentially small.
+
+Here is why the two rates differ. At odd proportion $p=h/t$ there
+are about $2^{tH_2(p)}$ words on the exponential scale and at most
+$3^h$ distinct output classes. The [fixed-count theorem](../research_directions/inverse-competition-2026-12-13/ENTROPY.md)
+shows that the smaller exponent really is attained. The first-hit
+restriction costs no exponential factor. Concatenate long blocks
+of positive balance and append a run of ones longer than one block.
+This guarantees a final record despite any overshoot within a block.
+The [residue product in Lean](../lean/Collatz/ResidueProduct.lean)
+explains how to distinguish the concatenations.
+
+Each output class reached this way contributes $2^{-t}$ in source
+density at this length. The base-two exponent per record is
+
+$$
+ \frac{\min(H_2(p),p\log_2 3)-1}{2p-1}.
+$$
+
+It peaks at $p_*$. But at this proportion the multiplier $3^h/2^t$
+shrinks exponentially. A fixed positive minimum ratio requires
+asymptotically $p\ge\log_3 2$, moving the maximum to that boundary.
+See [the proof and sharper estimates](../research_directions/inverse-competition-2026-12-13/RATE.md).
+
+A least failure would have to satisfy the second test with $c=4/9$
+at **all** depths. Even an exact count at every depth need not rule
+out a single such integer. The entropy and limit arguments in
+D22–D23 are written proofs.
+
+### Counting the same output only once
+
+Return to 39 and 52 from §4.34. The example extends to all $j\ge0$.
+
+$$
+ P^3(39+96j)=P^3(52+128j)=99+243j.
+$$
+
+The two rows have the following slopes in the index coordinate.
+
+| Shortcut word | Odd inputs | Time | Slope |
+|---|---:|---:|---:|
+| $01111$ | 4 | 5 | $81/32$ |
+| $1100111$ | 5 | 7 | $243/128$ |
+
+Both words give balance three. Spending an extra odd step also
+requires an extra even step, multiplying the slope by $3/4$.
+Every target in the displayed progression comes from the first
+row at a lower cost in starting height. In fact that source is
+the least possible by the [growth-word theorem](../research_directions/inverse-competition-2026-12-13/LEAST_GROWTH.md).
+With sources at most $X$ the progression contributes $X/96+O(1)$
+distinct outputs. Adding another $X/128$ would count the second
+row's outputs twice.
+
+This is why the counting proof groups paths by terminal residue
+before taking an average. At a finite cutoff, split overlapping
+progressions into classes of one common ternary modulus. On each
+class use the largest available slope. The intercept affects only
+a bounded number of endpoints for that cutoff. A separate bound
+on the slowly growing or contracting paths justifies removing
+the cutoff.
+
+What happens to 39? It stays least through depth 12, reaching
+513, then reaches zero at depth 13. The following example was
+checked by kernel reduction in the [Lean project](../lean/README.md).
+
+```lean
+import Collatz.Competition
+open Collatz Collatz.Record
+
+example : K 12 39 := by decide +kernel
+example : orbit step 12 39 = 513 := by decide +kernel
+example : orbit step 13 39 = 0 := by decide +kernel
+```
+
+The first collision settles the induction step for 52. It takes
+a separate computation to settle 39. The missing argument has
+to work for every starting integer.

@@ -1371,7 +1371,7 @@ Why does the last row change? Two possible inverse paths can survive together. T
 
 ## One bound for every record depth
 
-**Theorem S50 (bounded deficit).** If $n$ is the least source of a positive $k$-th record, no prefix through that record has more than **17 extra even inputs**. Both densities in the table are computable for every $k$, and
+**Theorem S50 (earlier bounded deficit, sharpened in S52).** If $n$ is the least source of a positive $k$-th record, no prefix through that record has more than **17 extra even inputs**. Both densities in the table are computable for every $k$, and
 
 $$
  d(K_k)\le e^{-k/10}+(27/32)^k .
@@ -1386,6 +1386,108 @@ $$
 When $b=k-2+16$, the available exponents cover a full period of 2 modulo 27. One more block suffices to return to a valid start. Two more blocks would cost more, because each multiplies $Y$ by at least $6/5$ and less than $4/3$. [Lean checks this arithmetic](../lean/Collatz/Strip.lean). [The written proof](../research_directions/shifted-runs-2026-12-12/STRIP.md) also explains the density bound. Fast records are rare among binary strings. Slow ones end low enough that distinct least sources run out of possible outputs.
 
 A least nonterminating source would belong to all $K_k$. The density estimate alone cannot eliminate that one source. A test for the absence of any predecessor at a given target may also run forever. The [formalization inventory](../lean/README.md#sequences-and-record-predecessors) lists what is checked.
+
+## A smaller rival while every record grows
+
+Run the record map on these two rows of **indices**.
+
+| Source | First record | Second | Third |
+|---:|---:|---:|---:|
+| 52 | 78 | 117 | 99 |
+| 39 | 44 | 66 | 99 |
+
+The top row stays above its start. Yet to prove convergence for 52
+it would suffice to know it for 39. On physical shortcut values the
+paths start at 467 and 350. The words $1100$ and $01$ take them
+both to 263 at balance zero. The next three odd steps reach 890,
+which is $9\cdot99-1$. The two paths have spent different amounts
+of time. Requiring synchronized shortcut times would miss this pair.
+
+**Theorem S51 (competition).** Let $K_k$ consist of the least
+positive sources of positive $k$th outputs of $P$. The sets decrease,
+and Collatz is equivalent to
+
+$$
+ \bigcap_{k\ge1}K_k=\varnothing .
+$$
+
+Every positive multiple of $2^k$ survives depth $k$. For every
+$k\ge0$ a whole progression of difference $2^{3k+5}$ survives
+depth $k$ and loses at the next positive record to a smaller rival.
+
+If a source loses once, it keeps losing because the two continuations
+agree. A least nonterminating source could never lose. This proves
+the criterion using S44. [Lean checks the equivalence and the
+example](../lean/Collatz/Competition.lean), along with the
+[whole progression](../lean/Collatz/PositiveCompetition.lean).
+
+**Theorem S52 (a sharp replacement for 17).** A source in $K_k$
+can have at most **one** extra even input at any time through its
+$k$th record. After an even input has occurred, every current value
+$y$ at balance $b$ satisfies $v_3(y+1)\le b+1$.
+
+Suppose balance reaches $-2$. Its next return to zero ends in
+two ones. These restore the section $8\bmod9$. Each balanced pair
+shrinks the shifted value, so restarting there gives a smaller
+source at the same record depth. The first step of $7\mapsto8$
+shows why we must allow $-1$. In the valuation test the possible
+replacement is even simpler. A sufficiently large power of three
+would allow us to reach the same state using only ones when
+$b\ge0$. See [the proof](../research_directions/inverse-competition-2026-12-13/ONE.md), including $b=-1$,
+and the [Lean strip](../lean/Collatz/StripOne.lean) and
+[valuation lemma](../lean/Collatz/ValuationGate.lean).
+
+For a least shortcut failure $4n-1$ the first two steps take it
+to $9n-1$. [Lean checks](../lean/Collatz/Deficit.lean) that the
+first record from there is $1$ or $011$. For every depth we need
+both $n\in K_k$ and $P^k(n)\ge4n/9$. Section 6.22 explains why
+keeping the second requirement matters.
+
+## How much can a least source imitate?
+
+**Theorem S53 (every interior word).** Every prescribed $m$-bit
+shortcut pattern with $m\ge1$ fits inside a first-record path of
+length $7m+5$ from an entire progression of least sources. Every
+later state on this segment exceeds its start. No smaller positive
+integer can meet any of these states at matching balance.
+
+For a pattern $U$, take
+
+$$
+ 1^{3(m+1)}\,0\,1^{2m}\,U\,1^{m+1}.
+$$
+
+The initial ones give room for the later contractions. The less
+obvious part is why a rival cannot take a shorter route. In the
+shifted value $X=x+1$ the two rules are $3X/2$ and $(X+1)/2$.
+For a tail $W$ after $A$ initial ones, let $D_W$ be the numerator
+obtained by applying its rules formally from $X=0$ over denominator
+$2^{|W|}$. When $W$ begins with zero and has at most $A/3$ zeros,
+a smaller rival at equal balance exists exactly when a tail of
+the same length with fewer zeros has the same numerator. In this
+construction the first zero alone would give any such rival too
+large a numerator. The [full proof](../research_directions/inverse-competition-2026-12-13/PADDING.md) uses a
+[Lean lemma about signed inverse steps](../lean/Collatz/Shadow.lean).
+
+A fixed forbidden substring anywhere in the path cannot explain
+eventual loss. The construction changes the start with the word.
+The question still open is what happens long after the initial
+bits of **one specified source** have been read.
+
+**Proposition S54 (shorter paths).** Suppose a source survives
+every depth. Consider any prefix with distinct shortcut inputs all
+at least $2^{71}$. No path from the section can reach its endpoint
+at the same balance with fewer odd steps.
+
+Indeed the longer path would have to start more than $6/5$ as
+high. Either path might have overshot the meeting balance.
+Continue until the first record above both earlier maxima to see
+why that smaller start is impossible. [The written proof](../research_directions/inverse-competition-2026-12-13/CORRECTION.md)
+bounds the cumulative logarithmic correction by $1/10$, using an
+exact rational computation. Applying the height hypothesis to an
+unknown nonconverging trajectory uses Bařina's external verification.
+The estimate permits a single traversal of a cycle. Repeated laps
+can accumulate further correction.
 
 ## Reading and continuation map
 

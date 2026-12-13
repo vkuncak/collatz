@@ -50,9 +50,9 @@ lang: en
 
 **Collatz remains unproved.** This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**13 December edition.** Start with §§4.31–4.33 for terminating replays and least record sources, §§6.19–6.20 for exact counts and cycle words, and §7.10 for the limits of ordinal rankings. The companion report develops the proofs in Part XI. For the finite interval and its computational cost see §§3.10 and 4.30.[^guide-source-snapshot]
+**13 December edition.** Start with §§4.34–4.35 for smaller competitors, then §§6.21–6.22 for the exact rates. Section 3.14 explains how two earlier results fit together. Part XII of the report contains the proofs. See §§3.10 and 4.30 for interval verification.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: The guide catalogues the report checkpoint at `3d35831e7ecfed6d7f828d70311c48fd6f0471f2`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `95bd26a441c7ba9f8e5f1ee2912c35be72866119`.
 
 ## Reading map
 

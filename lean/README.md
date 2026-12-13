@@ -13,6 +13,26 @@ more odd input at every sufficiently late exact time.
 expansion word on paths terminating under all five maps.
 [Read the precise quantifiers and build instructions](../research_directions/shifted-runs-2026-12-12/PASSAGE.md).
 
+## Sequences and record predecessors
+
+| Module in `Collatz` | Verified statements | Written extensions |
+|---|---|---|
+| [Subset](Collatz/Subset.lean) | `subset_sum_growth` and `subset_sum_mod` for any sequence of units | [Arbitrary progressions and both clocks](../research_directions/shifted-runs-2026-12-12/COUNTS.md) |
+| [WindowRank](Collatz/WindowRank.lean) | `segment`, `profile_eq`, `obstruction`, `no_rank` for an explicit 19-step witness and arbitrary well-founded relations | [All window lengths, polynomial valuations and genuine landings](../research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md) |
+| [TwoSided](Collatz/TwoSided.lean) | `two_sided`, `ordered`, `copy_cost` for finite arcs | [Cycle words and their separation](../research_directions/shifted-runs-2026-12-12/MECHANICAL.md) |
+| [Double](Collatz/Double.lean) | `Record.double_least`, `doubleCore_path`, `double_image_iff`, `double_conjecture_iff`, `doubleStep_contraction`, `triple_counterexample` | [Counting the three-step image and its least sources](../research_directions/shifted-runs-2026-12-12/TRIPLE.md) |
+| [Strip](Collatz/Strip.lean) | `Record.strip_exit`, `strip_growth`, `strip_compare` for the arithmetic of a reverse block | [Uniform path bound and computable densities at every depth](../research_directions/shifted-runs-2026-12-12/STRIP.md) |
+
+Reproduce the [axiom check](transitions_verification.txt) from this
+directory with the pinned Lean 4.37.0-rc1. These modules were checked
+incrementally using the existing imports. This command does not request
+a new interval verification.
+
+```sh
+lake build Collatz.Double Collatz.Replay Collatz.Subset Collatz.TwoSided Collatz.WindowRank Collatz.Strip
+lake env lean CheckTransitions.lean
+```
+
 ## Absolute initial interval
 
 Import [`Collatz.PrefixMerge`](Collatz/PrefixMerge.lean) for the

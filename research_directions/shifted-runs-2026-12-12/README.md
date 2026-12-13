@@ -7,6 +7,13 @@ combine into a well-founded argument over actual transitions.
 
 ## Where to start
 
+[Formal statements and current checks](../../lean/README.md#sequences-and-record-predecessors)
+include a short axiom check. The general counting, carry-graph and
+cycle-complexity arguments below are written proofs.
+
+* [The all-depth result](STRIP.md) bounds the deficit by 17 at
+  every prefix of a least path, independent of the number of
+  records. Least sources have exponentially decreasing density.
 * [Two canonical predecessors](DOUBLE.md) work on the full two-step
   image. [Three records](TRIPLE.md) require a different argument.
   Five states give densities $3/19$ for outputs and $32/101$ for

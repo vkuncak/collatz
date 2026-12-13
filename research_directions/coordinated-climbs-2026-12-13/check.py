@@ -47,6 +47,27 @@ def collisions(n):
             assert max(counts.values())**5 <= 32**5*j
 
 
+def window():
+    # For n=1 the claimed window is a complete period of the multipliers.
+    q = 1 << 20
+    start = z = invert((2,))
+    inv = pow(3, -1, q)
+    hits = 0
+    for m in range(q//4):
+        assert (m % (q//16) == 0) == (z == start)
+        hits += 2**16 < z < 2**17
+        z = z*inv % q
+    assert start == z and hits == 16384 >= 2**11
+    for n in range(1, 21):
+        L = 1 << (10*n)
+        B = L//4
+        for base in (3, pow(3, -1, L**2)):
+            u, r = divmod(pow(base, B, L**2)-1, L)
+            assert not r and u % 2
+            for a in (0, 1, 2, 17, (1 << (3*n+7))-2):
+                assert pow(base, B*a, L**2) == (1+L*(a*u)) % (L**2)
+
+
 if __name__ == "__main__":
     assert 2**84 < 3**53
     assert 84*29*119 > 53*(29*120+17*117)
@@ -64,6 +85,8 @@ if __name__ == "__main__":
     for n in range(1, 4):
         collisions(n)
     print("Direct scans and collision spot checks passed.")
+    window()
+    print("16384 first-window hits at n=1. Forward and inverse stride checks passed.")
     print("blocks   all offsets   first offset 2   first successful m with first offset 2")
     for n in range(1, 11):
         full = find(n, True)[0]

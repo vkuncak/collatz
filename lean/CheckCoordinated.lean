@@ -12,3 +12,5 @@ open Collatz.Coordinated
 #print axioms replay
 #print axioms example_peak
 #print axioms unbounded_of_hits
+#print axioms window_step
+#print axioms window_lower

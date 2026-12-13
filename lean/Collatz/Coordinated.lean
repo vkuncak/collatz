@@ -1,5 +1,6 @@
 import Collatz.TwoSided
 import Collatz.Adjacent
+import Collatz.PowerLift
 
 /-!
 # Can several climbs beat the one-climb exponent?
@@ -197,5 +198,89 @@ include every $m\le100n$. For a fixed improvement in the exponent
 we still need to find successes in that short initial interval or
 another construction with comparable growth.
 -/
+
+/-!
+## Moving the first climb in large steps
+
+Take $L=2^{10n}$, so the full parity modulus is $L^2$. Shifting an
+exponent by $B=2^{10n-2}$ multiplies the residue by $1+Lu$ for an
+odd $u$. After $a$ shifts the factor is simply $1+aLu$ modulo $L^2$.
+For the inverse multiplier replace the plus sign by a minus sign,
+since the product of these two expressions is 1 modulo $L^2$.
+
+This arithmetic explains the choice of stride in the window argument.
+The written proof averages over possible shifts. Here we verify the
+linearity that makes the averaging possible.
+-/
+
+private theorem lift_linear (L u a : Nat) :
+    ∃ v, (1+L*u)^a = 1+L*(a*u)+L^2*v := by
+  induction a with
+  | zero => exact ⟨0, by simp⟩
+  | succ a ih =>
+    obtain ⟨v,h⟩ := ih
+    refine ⟨v+(a*u)*u + L*v*u,?_⟩
+    rw [Nat.pow_succ,h]
+    grind
+
+theorem window_step (n : Nat) (pos : 0 < n) :
+    ∃ u : Nat, u%2 = 1 ∧ ∀ a : Nat,
+      3^(2^(10*n-2)*a) % 2^(20*n) = (1+2^(10*n)*(a*u)) % 2^(20*n) := by
+  obtain ⟨u,odd,h⟩ := PowerLift.period (10*n-3)
+  rw [show 10*n-3+1 = 10*n-2 by omega, show 10*n-3+3 = 10*n by omega] at h
+  refine ⟨u,odd,?_⟩
+  intro a
+  obtain ⟨v,hv⟩ := lift_linear (2^(10*n)) u a
+  rw [Nat.pow_mul 3,h,hv,show (2^(10*n))^2 = 2^(20*n) by
+    rw [← Nat.pow_mul,show 10*n*2 = 20*n by omega],Nat.add_mul_mod_self_left]
+
+/-!
+## Why asking for every word costs too much
+
+Keep the first $n-\lfloor3n/20\rfloor$ blocks fixed and vary the rest.
+For a given $m$ these words agree for at least $m+17n$ steps. But a
+parity prefix of that length identifies at most one start of at most
+$m+17n$ bits. Different endings must therefore use different values
+of $m$. To cover all the endings takes at least
+$16^{\lfloor3n/20\rfloor}$ exponents, already exponential.
+
+Here is the counting principle in a reusable form. Label the $R$
+words by $i<R$. Each chooses an exponent $a(i)$ in a window of width
+$W$ and a start $x(i)$. We assume that words using the same exponent
+have the common prefix, and that an exponent and a start together
+determine the label. The fixed power question only needs **one** word
+to succeed, so this lower bound leaves it open.
+-/
+
+theorem window_lower {R M W n : Nat} {a x : Nat → Nat}
+    (inside : ∀ i < R, M ≤ a i ∧ a i < M+W)
+    (small : ∀ i < R, x i < 2^(a i+17*n))
+    (prefixes : ∀ i < R, ∀ j < R, a i = a j →
+      TwoSided.Agree (a i+17*n) (x i) (x j))
+    (unique : ∀ i < R, ∀ j < R, a i = a j → x i = x j → i = j) :
+    R ≤ W := by
+  let f := fun i => a i - M
+  have inj : ((List.range R).map f).Nodup := by
+    apply List.pairwise_map.mpr
+    refine List.Pairwise.imp_of_mem ?_ List.nodup_range
+    intro i j hi hj ne eq
+    replace hi := List.mem_range.mp hi
+    replace hj := List.mem_range.mp hj
+    have ai := inside i hi
+    have aj := inside j hj
+    have same : a i = a j := by unfold f at eq; omega
+    apply ne
+    apply unique i hi j hj same
+    apply TwoSided.interval (prefixes i hi j hj same) (Nat.zero_le _) _ (Nat.zero_le _)
+    · simpa [same] using small j hj
+    · simpa using small i hi
+  have sub : (List.range R).map f ⊆ List.range W := by
+    intro b hb
+    obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hb
+    have := inside i (List.mem_range.mp hi)
+    apply List.mem_range.mpr
+    unfold f
+    omega
+  simpa using inj.length_le_of_subset sub
 
 end Collatz.Coordinated

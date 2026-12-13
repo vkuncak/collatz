@@ -1,7 +1,7 @@
 # A short start for many coordinated climbs
 
 13 December 2026. [PR #61](https://github.com/vkuncak/collatz/pull/61).
-[Written density proof](DENSITY.md) · [Lean](../../lean/Collatz/Coordinated.lean)
+[Density](DENSITY.md) · [Windows](WINDOW.md) · [Lean](../../lean/Collatz/Coordinated.lean)
 · [Exact counts](check.txt) · [Examples](examples.json).
 
 ## Target and score
@@ -99,10 +99,20 @@ product equation using the low digits of both factors, then applies
 Fourier orthogonality over all dilations. The exceptional set could
 still include all $m$ up to $100n$.
 
-[The ten Lean checks](../../lean/coordinated_verification.txt) cover the
+[The window theorem](WINDOW.md) holds for every prescribed word with
+$i_0=2$. Any $2^{13n+5}$ consecutive exponents contain at least
+$2^{10n+1}$ successes for that word. This uses a stride whose action
+is linear on the upper half of the bits. Conversely, hitting every word
+needs at least $16^{\lfloor3n/20\rfloor}$ exponents, even if they can be
+chosen arbitrarily. It is necessary to exploit the choice of word in
+a linear window.
+
+[The twelve Lean checks](../../lean/coordinated_verification.txt) cover the
 integer inequalities, block validation, preliminary odd run, 14-block
-witness and conditional implication. The Fourier argument, the
-density theorem and the complexity analysis are written mathematics.
+witness, conditional implication, linear stride and common prefix
+counting principle. The Fourier arguments, the application to all
+completions of a fixed prefix and the complexity analysis are written
+mathematics.
 
 ## Literature and scope
 

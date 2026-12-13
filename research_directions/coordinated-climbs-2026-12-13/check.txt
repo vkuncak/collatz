@@ -1,5 +1,6 @@
 14 shifted codes, inverse residues, forward orbits and integer power tests passed.
 Direct scans and collision spot checks passed.
+16384 first-window hits at n=1. Forward and inverse stride checks passed.
 blocks   all offsets   first offset 2   first successful m with first offset 2
      1             2                1                                          0
      2             3                1                                          0

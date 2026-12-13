@@ -1,5 +1,7 @@
 # Collatz research
 
+[Coordinated climbs](guide/coordinated_climbs.md) · [Theorems and proofs](research_report/coordinated_climbs.md) · [Lean](lean/Collatz/Coordinated.lean). Almost every bit length admits many starts beating the one-climb scale by a growing logarithmic factor. A fixed improvement in the exponent remains open.
+
 This repository studies exact reduction certificates and actual-source
 arithmetic toward a complete Collatz proof. **Universal smaller-source
 merger coverage remains open.** Proved families, conditional implications

@@ -1,0 +1,85 @@
+# Can a trajectory climb higher by falling occasionally?
+
+[Chapter 3](../lean/book/Chapter03.html) · [Proofs and limitations](../research_report/coordinated_climbs.md) · [Back to the guide](README.md)
+
+Use the shortcut $T$. Halve an even input. For an odd input, multiply
+by three, add one and halve, all in a single step. A climb is a run of
+odd inputs. The next even input makes the value fall by half.
+
+## One climb sets the scale
+
+When $x$ is odd, $T(x)+1=3(x+1)/2$. This explains the start $2^r-1$.
+Adding one gives $2^r$, so exactly $r$ odd steps take us to $3^r-1$.
+In terms of the size of the **start**, this grows like $x^\kappa$,
+where $\kappa=\log_2 3=1.5849625\ldots$. In terms of **elapsed time**,
+the shifted value grows by at most $3/2$ per step on positive inputs.
+There is no conflict between those statements.
+
+A fall looks expensive. Why put one in deliberately? It gives us
+choices about the trajectory. Some of the resulting trajectories
+begin with much smaller numbers than the length of their parity
+description might suggest.
+
+## A twenty-step example
+
+Start at 116507. The first steps are
+
+$$
+116507\longrightarrow174761\longrightarrow262142\longrightarrow131071.
+$$
+
+The fall leaves $131071=2^{17}-1$. So the next seventeen steps are
+all rises and the endpoint is $3^{17}-1=129140162$. We got twenty
+steps out of a seventeen-bit start, paying for just one fall. Indeed
+$129140162^{32}>116507^{51}$. This comparison checks a high value
+at a specified time. The trajectory may go higher later.
+
+Now arrange twenty steps per block, with the single fall anywhere
+from offset 2 to offset 17, counting from zero. The last climb of
+one block joins the first climb of the next. There are at least four
+rises between successive falls. Already two rises more than repay
+the halving, so each successive peak is higher.
+
+## Why three saved bits matter
+
+One block contributes at least $3^{19}/2^{20}$ to the growth factor.
+Seventeen more bits of starting size cost us $2^{17(\kappa-1)}$
+when comparing the ratio of the final value to $x^\kappa$. The quotient is
+
+$$
+ \frac{3^{19}}{2^{20}\,2^{17(\kappa-1)}}=\frac98.
+$$
+
+So every block wins a factor $9/8$, **provided** we can fit $n$ blocks
+into a $17n$-bit start. A prescribed pattern of odd and even inputs
+fixes the starting value modulo $2^{20n}$. Finding a small representative
+is the hard part. In a test of all $16^{10}$ patterns, exactly 526 fit
+the desired bit length. The [Lean example](../lean/Collatz/Coordinated.lean)
+goes further, from a 238-bit start to a 380-bit endpoint in 14 blocks.
+
+## Buying more choices with an initial climb
+
+We may begin with $m$ extra odd steps and allow $m$ extra starting bits.
+This leaves the factor $(9/8)^n$ intact. It also lets us change the
+required residue by multiplying it by $3^{-m}$ modulo $2^{20n}$.
+This means dividing by a power of three in modular arithmetic.
+
+How big must $m$ be? There are three different answers worth separating.
+
+* **Most sizes.** For almost every bit length $k$, take
+  $n=\lfloor(\log_2 k)/20\rfloor$ and $m=k-17n$. There are many
+  successful starts of that size. The extra factor grows without
+  bound, but only as a power of the logarithm of the start.
+* **Any prescribed pattern** beginning with the fall at offset 2.
+  An interval of $2^{13n+5}$ consecutive choices for $m$ suffices.
+  Requiring every pattern to work somewhere in a common interval
+  forces its length to grow exponentially.
+* **One good pattern.** Finding just one pattern with $m\le100n$
+  for arbitrarily large $n$ would give $T^{m+20n}(x)>x^{46/29}$.
+  Since $46/29>1.585$, this would settle the fixed improvement question.
+  We do not yet know how to do this.
+
+The difference is visible even at $n=3$. Fix the first fall at
+offset 2. No choice for the remaining two blocks works at $m=0$.
+A lead of five steps suffices. The [search](../research_directions/coordinated-climbs-2026-12-13/README.md)
+can reproduce both answers. Try allowing the first fall to move as well.

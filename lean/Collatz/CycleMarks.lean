@@ -1,0 +1,100 @@
+import Collatz.FloorRank
+
+/-!
+# Mark counts and missed rank decreases on cycles
+
+We start at a minimum above the base. The chosen period may cover
+several laps. Counts refer to visits, while uniqueness of a hard
+point refers to its value.
+-/
+
+namespace Collatz.FloorRank
+
+open Excursion TupleBound
+
+structure MinCycle (x p : Nat) : Prop where
+  big : 32 < x
+  pos : 0 < p
+  loop : walk p x = x
+  least : ∀ i, i < p → x ≤ walk i x
+
+namespace MinCycle
+
+variable {x p : Nat} {D : Nat → Nat}
+
+private theorem representative (c : MinCycle x p) (i : Nat) :
+    ∃ j < p, walk i x = walk j x := by
+  induction i using Nat.strongRecOn with
+  | ind i ih =>
+    by_cases lt : i < p
+    · exact ⟨i,lt,rfl⟩
+    have pos := c.pos
+    obtain ⟨j,jp,eq⟩ := ih (i-p) (by omega)
+    refine ⟨j,jp,?_⟩
+    have e : walk (p+(i-p)) x = walk (i-p) (walk p x) := orbit_add T _ _ _
+    rw [Nat.add_sub_of_le (by omega),c.loop] at e
+    exact e.trans eq
+
+theorem lower (c : MinCycle x p) (i : Nat) : x ≤ walk i x := by
+  obtain ⟨j,lt,e⟩ := c.representative i
+  rw [e]
+  exact c.least j lt
+
+theorem hard (c : MinCycle x p) (D : Nat → Nat) : Hard D x := by
+  refine ⟨c.big,?_⟩
+  rintro ⟨i,_,lt⟩
+  exact Nat.not_lt_of_ge (c.lower i) lt
+
+theorem marked (c : MinCycle x p) : Exceptional x :=
+  FloorRank.marked (D := Nat.log2) (fun _ => Nat.le_refl _) (c.hard _)
+
+theorem miss (c : MinCycle x p) (mon : Mono D) (long : Long D) :
+    ¬ Lex (rank D (jump x)) (rank D x) :=
+  (FloorRank.miss_iff mon long c.marked).mpr
+    ⟨c.hard D,c.lower (clock D (T x) + 1)⟩
+
+/-- Count inputs over [0,p), omitting the return at p. -/
+theorem counts (c : MinCycle x p) :
+    5 * p < 8 * oddCount p x ∧
+    5 * oddCount p x ≤ 3 * p + 2 * visits p x ∧
+    p + 5 ≤ 16 * visits p x := by
+  have above (i : Nat) (lt : i < p) : 32 < walk i x :=
+    Nat.lt_of_lt_of_le c.big (c.least i lt)
+  have endpt : Exceptional (walk p x) := by rw [c.loop]; exact c.marked
+  have low := growth_score c.pos above (Nat.le_of_eq c.loop.symm)
+  have high := score_bound endpt above
+  exact ⟨low,high,by omega⟩
+
+/-- Every other value sees the minimum within its deadline. -/
+theorem hard_iff (c : MinCycle x p) (mon : Mono D) (span : p-1 ≤ D x) (i : Nat) :
+    Hard D (walk i x) ↔ walk i x = x := by
+  refine ⟨?_,fun e => e.symm ▸ c.hard D⟩
+  obtain ⟨j,lt,e⟩ := c.representative i
+  rw [e]
+  intro h
+  have le := c.least j lt
+  by_cases z : j = 0
+  · subst j
+    rfl
+  apply Nat.le_antisymm _ le
+  apply Nat.le_of_not_gt
+  intro strict
+  have bound := mon le
+  apply h.2
+  refine ⟨p-j,by omega,?_⟩
+  rw [show walk (p-j) (walk j x) = walk (j+(p-j)) x from (orbit_add T _ _ _).symm,
+    Nat.add_sub_of_le (Nat.le_of_lt lt),c.loop]
+  exact strict
+
+theorem miss_iff (c : MinCycle x p) (mon : Mono D) (long : Long D)
+    (span : p-1 ≤ D x) (i : Nat) (ex : Exceptional (walk i x)) :
+    ¬ Lex (rank D (jump (walk i x))) (rank D (walk i x)) ↔ walk i x = x := by
+  constructor
+  · intro h
+    exact (c.hard_iff mon span i).mp ((FloorRank.miss_iff mon long ex).mp h).1
+  · intro e
+    rw [e]
+    exact c.miss mon long
+
+end MinCycle
+end Collatz.FloorRank

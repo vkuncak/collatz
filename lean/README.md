@@ -6,6 +6,21 @@ This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Mon
 
 ## Ranking marked returns
 
+[Comparison with shortcut steps, cycles and landings](../research_directions/optimal-prefixes-2026-12-13/CYCLE_RANKS.md)
+continues the argument below. [LandingRanks](Collatz/LandingRanks.lean)
+identifies the same missed departures on $T$ and $J$ and proves
+that long growing marked jumps cross the mod-27 section.
+[CycleMarks](Collatz/CycleMarks.lean) counts marked visits and
+isolates the reset at the minimum for a long deadline.
+[LapArrivals](Collatz/LapArrivals.lean) bounds landings on constant
+arrival intervals of a first lap. [All 19 checks](cycle_ranks_verification.txt)
+use only standard Lean axioms.
+
+```sh
+lake build Collatz.LandingRanks Collatz.CycleMarks Collatz.LapArrivals
+lake env lean CheckCycleRanks.lean
+```
+
 [The arithmetic ranking argument](../research_directions/optimal-prefixes-2026-12-13/RANKING.md)
 continues Part XIV. [JumpGrowth](Collatz/JumpGrowth.lean) bounds
 paths of $r$ jumps ending no lower than their start by $16r-5$ steps.

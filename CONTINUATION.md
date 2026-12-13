@@ -1,5 +1,18 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Comparing the three clocks
+
+On [PR #60](https://github.com/vkuncak/collatz/pull/60) read
+[the cycle and landing comparison](research_directions/optimal-prefixes-2026-12-13/CYCLE_RANKS.md).
+The floor pair misses at the same departures on $T$ and $J$.
+Each growing $J$ jump of length 6 or 11 crosses the mod-27
+section. On a cycle, many marks can coexist with only one
+reset per lap. Use the actual shortcut dates when comparing
+landing indices. Study ternary factors of $4k+3$ in the gaps
+without new arrivals. The short visitor may start off the
+cycle, even below its minimum. Use least period to control
+repetitions in the first lap.
+
 ## 13 December 2026 · Applying ranking functions to whole returns
 
 Continue on [PR #60](https://github.com/vkuncak/collatz/pull/60).

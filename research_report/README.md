@@ -4,7 +4,9 @@
 
 **Follow-up to §95, outside this PDF.** [Ranking marked returns](../research_directions/optimal-prefixes-2026-12-13/RANKING.md)
 gives an executable pair, a rank on the set of incoming sources
-and a six-class restriction on low missed jumps. Read the
+and a six-class restriction on low missed jumps. [The cycle and
+landing comparison](../research_directions/optimal-prefixes-2026-12-13/CYCLE_RANKS.md) relates
+three clocks and gives bounds within a first lap. Read the
 [Lean scope](../lean/README.md#ranking-marked-returns) for the
 finite table and its axiom dependency. A uniform bound on missed
 decreases remains open.

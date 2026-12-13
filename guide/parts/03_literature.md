@@ -248,3 +248,36 @@ and an exact tail test by a separate argument. For precise
 hypotheses see the [comparison of sources](../research_directions/inverse-competition-2026-12-13/LITERATURE.md).
 The rStation items are agent-authored manuscripts. The comparisons
 here concern the versions cited and make no claim of priority.
+
+## Which part of a winning path was already known?
+
+There are three different questions about getting to the same
+state. Fixing the odd count and minimizing divisions is the
+problem in [Frosio Roncalli, Theorem 6.1](https://doi.org/10.5281/zenodo.25063798).
+If odd count and division count are $h,t$, S55 fixes $2h-t$.
+Removing one odd input then requires saving two divisions.
+[Leen, Lemma 2.3](https://doi.org/10.5281/zenodo.23268751)
+gives a useful way to synchronize two prescribed paths. Our
+question also quantifies over the other starting value.
+
+There is already a powerful comparison across arrival times.
+[Alhawarat and Schimmelpfennig, §4 and Proposition 6.8](https://doi.org/10.5281/zenodo.24998185)
+use an infinite correction product on a nonrepeating trajectory.
+Minimizing the resulting charge gives prefix comparisons for the
+cost $2^t/3^h$. A shorter equal-balance path would reduce that
+cost by a factor $3/4$ per saved odd input. S55 gets a finite
+deadline relative to the winning source, includes a tie rule and
+allows repeated cycle laps, for which the infinite product diverges.
+D25 uses the earlier charge to count dates of entry at one exact
+value. The improvement depends on the variation over the dates.
+
+[Manuscript 178/v1](https://rstation.ai/problems/collatz/papers/178/v1)
+counts survival to a specified date, excluding every smaller visitor.
+Its Theorem 1 supplies the matching lower estimate with the floor
+in D24. [Manuscript 207/v1](https://rstation.ai/problems/collatz/papers/207/v1)
+uses copies $b+2^t$ at a deadline $t$. S56 constructs sparse
+indices for which both minima persist past their own bit length.
+See the [comparison with hypotheses](../research_directions/optimal-prefixes-2026-12-13/RELATED.md)
+for the distinction between clock restrictions and source restrictions.
+The manuscript references here are version-specific. We make no
+claim of priority.

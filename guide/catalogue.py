@@ -15,7 +15,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'guide'
-BASELINE = '95bd26a441c7ba9f8e5f1ee2912c35be72866119'
+BASELINE = '18707332f54206ef0605b0fbc4335155057c25e8'
 STAMP = '2026-12-13'
 BT = chr(96)
 
@@ -84,7 +84,7 @@ def chapter(comp):
         return '2, 4, 6, 7, 9'
     if comp.startswith('research_directions/'):
         name = comp.split('/')[1]
-        if name.startswith('inverse-competition-'):
+        if name.startswith(('inverse-competition-', 'optimal-prefixes-')):
             return '3, 4, 6, 8, 9'
         if name.startswith(('adjacent-runs-', 'three-halvings-', 'odd-landing-', 'shifted-runs-')):
             return '4, 6, 9'

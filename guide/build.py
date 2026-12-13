@@ -50,9 +50,9 @@ lang: en
 
 **Collatz remains unproved.** This guide distinguishes established results, implications with open premises, and finite evidence.
 
-**13 December edition.** Start with §§4.34–4.35 for smaller competitors, then §§6.21–6.22 for the exact rates. Section 3.14 explains how two earlier results fit together. Part XII of the report contains the proofs. See §§3.10 and 4.30 for interval verification.[^guide-source-snapshot]
+**13 December edition.** Start at §§4.36–4.38 for a finite horizon checked in Lean, examples past the bit length and the signed orbit of a merger. Sections 3.15 and 6.23 compare prior work and the new counts. Part XIII of the report contains the proofs. See §§3.10 and 4.30 for interval verification.[^guide-source-snapshot]
 
-[^guide-source-snapshot]: The guide catalogues the report checkpoint at `95bd26a441c7ba9f8e5f1ee2912c35be72866119`.
+[^guide-source-snapshot]: The guide catalogues the report checkpoint at `18707332f54206ef0605b0fbc4335155057c25e8`.
 
 ## Reading map
 

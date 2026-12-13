@@ -1,5 +1,15 @@
 # Consolidated branch map
 
+## 13 December 2026 · Optimal prefixes
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues
+on `research/inverse-competition-2026-12-13` from `6326e3c`.
+See [the new direction](optimal-prefixes-2026-12-13/README.md) and
+[continuation notes](../CONTINUATION.md). The subsequent checkpoints
+are `a290cf1` (finite horizon), `b4888ed` (sparse inputs and counts),
+`24f9293` (signed mergers and Lean receipt) and `1870733` (Part XIII).
+The guide indexes that report snapshot. No change of default branch.
+
 ## 13 December 2026 · Inverse competition
 
 [PR #59](https://github.com/vkuncak/collatz/pull/59) merged at

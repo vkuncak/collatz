@@ -1,4 +1,33 @@
-# Verification of inverse competition and exact rates
+# Verification of optimal prefixes and finite horizons
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues
+with a [195-page guide](collatz_research_guide.pdf), 130 numbered
+statements and 109 references. See S55–S58 and D24–D25.
+
+* The [receipt](guide_validation.json) checks 736 relative links
+  to 490 targets. Of 2,403 files outside the guide at the
+  [Part XIII snapshot](https://github.com/vkuncak/collatz/tree/18707332f54206ef0605b0fbc4335155057c25e8),
+  four navigation files changed. All 537 statements and 513
+  proofs in the 191 report inputs are catalogued.
+* The [sample renders](visual_review.json) cover the literature
+  comparison, examples, estimates and continuation plan. Text
+  bounds and repository paths were checked throughout both PDFs,
+  including 805 guide links and 965 report links. The guide retains
+  one underfull line in the chronological approximants entry.
+  Both builds have zero overfull boxes, missing glyphs or unresolved
+  references.
+* [20 Lean checks](../lean/optimum_verification.txt) use at most
+  standard axioms on Lean 4.37.0-rc1. The implication in S55,
+  the signed parametrization in S57 and the modular lifting step
+  in S56 are formal. The rest of S56, S58, D24 and D25 have
+  written proofs. Three short [Python checks](../research_directions/optimal-prefixes-2026-12-13/README.md)
+  cover cycle constants, sparse examples and the merger classification.
+  No new high-cutoff run. The external height and the cited
+  matching lower bound with the floor were not replayed.
+
+## Inverse competition and exact rates
+
+The following figures refer to the [earlier edition](https://github.com/vkuncak/collatz/tree/6326e3cd2207a630d2dde2fb1f9e5d42c9241efd/guide).
 
 [PR #60](https://github.com/vkuncak/collatz/pull/60) includes the
 [191-page guide](collatz_research_guide.pdf), 124 numbered statements

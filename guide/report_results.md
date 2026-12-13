@@ -1,6 +1,6 @@
 # Report result register
 
-The input graph of the 13 December report contains **190 TeX files**, **529 statement environments** and **505 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
+The input graph of the 13 December report contains **191 TeX files**, **537 statement environments** and **513 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
 
 This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.
 
@@ -1058,6 +1058,19 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Fixed counts and varying costs.** unlabelled.
 - **Lemma: Block entropy.** unlabelled.
 - **Theorem: Two different record rates.** unlabelled.
+
+## optimal prefixes
+
+[Complete source](../research_report/sections/optimal_prefixes.tex).
+
+- **Lemma: Prefix closure.** unlabelled.
+- **Theorem: Finite horizon, checked in Lean.** unlabelled.
+- **Lemma: Selecting an exponent.** unlabelled.
+- **Theorem: Sparse examples.** unlabelled.
+- **Theorem: The signed path before a merger.** unlabelled.
+- **Proposition: Cost of a late merger.** unlabelled.
+- **Theorem: Two minima at every prefix.** unlabelled.
+- **Proposition: Localization at fixed charge.** unlabelled.
 
 ## families parsers
 

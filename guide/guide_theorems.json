@@ -1,6 +1,6 @@
 {
-  "snapshot": "95bd26a441c7ba9f8e5f1ee2912c35be72866119",
-  "count": 124,
+  "snapshot": "18707332f54206ef0605b0fbc4335155057c25e8",
+  "count": 130,
   "statements": [
     {
       "id": "F1",
@@ -35,592 +35,622 @@
     {
       "id": "S1",
       "heading": "Theorem S1 (published theorem, with an elementary reconstruction; sufficiency of $20\\bmod27$).",
-      "line": 1082
+      "line": 1115
     },
     {
       "id": "S2",
       "heading": "Theorem S2 (proved implication; strong induction within $S$).",
-      "line": 1132
+      "line": 1165
     },
     {
       "id": "S3",
       "heading": "Theorem S3 (proved implication; general sufficient domains).",
-      "line": 1152
+      "line": 1185
     },
     {
       "id": "S4",
       "heading": "Theorem S4 (proved; the least $S$-member on a dyadic ray).",
-      "line": 1170
+      "line": 1203
     },
     {
       "id": "S5",
       "heading": "Theorem S5 (proved conditional constraints; a least-$S$ counterexample).",
-      "line": 1198
+      "line": 1231
     },
     {
       "id": "S6",
       "heading": "Theorem S6 (proved; inverse endpoint integrality supplies every guard).",
-      "line": 1228
+      "line": 1261
     },
     {
       "id": "S7",
       "heading": "Theorem S7 (proved; complete compiler for a fixed pair of words).",
-      "line": 1246
+      "line": 1279
     },
     {
       "id": "S8",
       "heading": "Theorem S8 (proved; the one-run ancestor family).",
-      "line": 1294
+      "line": 1327
     },
     {
       "id": "S9",
       "heading": "Theorem S9 (proved; the complete repeated-return cylinders).",
-      "line": 1365
+      "line": 1398
     },
     {
       "id": "S10",
       "heading": "Theorem S10 (proved; five additional endpoint-merger classes).",
-      "line": 1420
+      "line": 1453
     },
     {
       "id": "S11",
       "heading": "Theorem S11 (proved; odd-inversion barrier near the least member).",
-      "line": 1475
+      "line": 1508
     },
     {
       "id": "S12",
       "heading": "Theorem S12 (proved; no finite-base proof using only direct ancestors).",
-      "line": 1487
+      "line": 1520
     },
     {
       "id": "S13",
       "heading": "Theorem S13 (proved; a variable-length family in the first remainder).",
-      "line": 1495
+      "line": 1528
     },
     {
       "id": "S14",
       "heading": "Theorem S14 (proved; one descending refinement in every exit).",
-      "line": 1534
+      "line": 1567
     },
     {
       "id": "S15",
       "heading": "Theorem S15 (proved; recursive selected families).",
-      "line": 1590
+      "line": 1623
     },
     {
       "id": "S16",
       "heading": "Theorem S16 (proved; complete fixed-source coverage of the eligible recursive constructor).",
-      "line": 1646
+      "line": 1679
     },
     {
       "id": "S17",
       "heading": "Theorem S17 (proved extension of six finite certificates; complete progression for each recorded word).",
-      "line": 1722
+      "line": 1755
     },
     {
       "id": "S18",
       "heading": "Theorem S18 (proved; normalized coordinates for any expanding block).",
-      "line": 1737
+      "line": 1770
     },
     {
       "id": "S19",
       "heading": "Theorem S19 (proved; exact coordinates for the annulus and the exit).",
-      "line": 1755
+      "line": 1788
     },
     {
       "id": "S20",
       "heading": "Theorem S20 (proved necessary conditions; post-prefix length and odd budgets).",
-      "line": 1801
+      "line": 1834
     },
     {
       "id": "S21",
       "heading": "Theorem S21 (proved assessment lemma; uniform inverse guards).",
-      "line": 1834
+      "line": 1867
     },
     {
       "id": "S22",
       "heading": "Theorem S22 (proved conditional criterion; an early-clock uniform reduction).",
-      "line": 1867
+      "line": 1900
     },
     {
       "id": "S23",
       "heading": "Theorem S23 (proved implication; complete resolver criterion).",
-      "line": 1920
+      "line": 1953
     },
     {
       "id": "S24",
       "heading": "Theorem S24 (the correction product and a shortest word).",
-      "line": 1932
+      "line": 1965
     },
     {
       "id": "S25",
       "heading": "Theorem S25 (density with no bound on the incoming arm).",
-      "line": 1954
+      "line": 1987
     },
     {
       "id": "S26",
       "heading": "Theorem S26 (delay even after more odd steps).",
-      "line": 1958
+      "line": 1991
     },
     {
       "id": "S27",
       "heading": "Theorem S27 (a comparison for every repetition count).",
-      "line": 1974
+      "line": 2007
     },
     {
       "id": "S28",
       "heading": "Theorem S28 (waiting after an exact run).",
-      "line": 1995
+      "line": 2028
     },
     {
       "id": "S29",
       "heading": "Theorem S29 (unrestricted intersection).",
-      "line": 2005
+      "line": 2038
     },
     {
       "id": "S30",
       "heading": "Theorem S30 (Lean-verified first returns).",
-      "line": 2026
+      "line": 2059
     },
     {
       "id": "S31",
       "heading": "Proposition S31 (what survives compression).",
-      "line": 2066
+      "line": 2099
     },
     {
       "id": "S32",
       "heading": "Theorem S32 (the nested theorem in Lean).",
-      "line": 2080
+      "line": 2113
     },
     {
       "id": "S33",
       "heading": "Theorem S33 (adaptive visits in Lean).",
-      "line": 2116
+      "line": 2149
     },
     {
       "id": "S34",
       "heading": "Theorem S34 (actual adaptive descents).",
-      "line": 2138
+      "line": 2171
     },
     {
       "id": "S35",
       "heading": "Theorem S35 (four initial halvings).",
-      "line": 2159
+      "line": 2192
     },
     {
       "id": "S36",
       "heading": "Theorem S36 (descent or an earlier image).",
-      "line": 2173
+      "line": 2206
     },
     {
       "id": "S37",
       "heading": "Theorem S37 (three initial halvings).",
-      "line": 2197
+      "line": 2230
     },
     {
       "id": "S38",
       "heading": "Theorem S38 (bounded replacement).",
-      "line": 2214
+      "line": 2247
     },
     {
       "id": "S39",
       "heading": "Theorem S39 (compressed landing).",
-      "line": 2229
+      "line": 2262
     },
     {
       "id": "S40",
       "heading": "Theorem S40 (one class for every nondecreasing step).",
-      "line": 2251
+      "line": 2284
     },
     {
       "id": "S41",
       "heading": "Theorem S41 (exact image).",
-      "line": 2294
+      "line": 2327
     },
     {
       "id": "S42",
       "heading": "Theorem S42 (retaining only needed images).",
-      "line": 2310
+      "line": 2343
     },
     {
       "id": "S43",
       "heading": "Proposition S43 (an exact growing branch).",
-      "line": 2337
+      "line": 2370
     },
     {
       "id": "S44",
       "heading": "Theorem S44 (record clock).",
-      "line": 2353
+      "line": 2386
     },
     {
       "id": "S45",
       "heading": "Lemma S45 (two clocks on a whole progression).",
-      "line": 2369
+      "line": 2402
     },
     {
       "id": "S46",
       "heading": "Theorem S46 (initial interval).",
-      "line": 2379
+      "line": 2412
     },
     {
       "id": "S47",
       "heading": "Theorem S47 (terminating growth words, Lean).",
-      "line": 2391
+      "line": 2424
     },
     {
       "id": "S48",
       "heading": "Theorem S48 (two records, Lean).",
-      "line": 2405
+      "line": 2438
     },
     {
       "id": "S49",
       "heading": "Proposition S49 (three records).",
-      "line": 2413
+      "line": 2446
     },
     {
       "id": "S50",
       "heading": "Theorem S50 (earlier bounded deficit, sharpened in S52).",
-      "line": 2425
+      "line": 2458
     },
     {
       "id": "S51",
       "heading": "Theorem S51 (competition).",
-      "line": 2457
+      "line": 2490
     },
     {
       "id": "S52",
       "heading": "Theorem S52 (a sharp replacement for 17).",
-      "line": 2475
+      "line": 2508
     },
     {
       "id": "S53",
       "heading": "Theorem S53 (every interior word).",
-      "line": 2499
+      "line": 2532
     },
     {
       "id": "S54",
       "heading": "Proposition S54 (shorter paths).",
-      "line": 2528
+      "line": 2561
+    },
+    {
+      "id": "S55",
+      "heading": "Theorem S55 (a sufficient horizon, Lean).",
+      "line": 2596
+    },
+    {
+      "id": "S56",
+      "heading": "Theorem S56 (sparse starts).",
+      "line": 2637
+    },
+    {
+      "id": "S57",
+      "heading": "Theorem S57 (signed parametrization).",
+      "line": 2680
+    },
+    {
+      "id": "S58",
+      "heading": "Proposition S58 (a late merger needs edits).",
+      "line": 2699
     },
     {
       "id": "E1",
       "heading": "Theorem E1 (proved, with an imported logarithmic estimate; first-crossing transfer).",
-      "line": 2599
+      "line": 2792
     },
     {
       "id": "E2",
       "heading": "Theorem E2 (proved; robust multiplier criterion).",
-      "line": 2642
+      "line": 2835
     },
     {
       "id": "E3",
       "heading": "Theorem E3 (proved conditional implication; linear tail balance).",
-      "line": 2691
+      "line": 2884
     },
     {
       "id": "E4",
       "heading": "Theorem E4 (proved; parameter-to-word isometry).",
-      "line": 2710
+      "line": 2903
     },
     {
       "id": "E5",
       "heading": "Theorem E5 (proved; height selector).",
-      "line": 2779
+      "line": 2972
     },
     {
       "id": "E6",
       "heading": "Theorem E6 (proved; remaining height debt).",
-      "line": 2809
+      "line": 3002
     },
     {
       "id": "E7",
       "heading": "Theorem E7 (proved in the stated range; exact survival barriers).",
-      "line": 2880
+      "line": 3073
     },
     {
       "id": "E8",
       "heading": "Theorem E8 (proved; exact interrupted maximum and exclusion).",
-      "line": 2958
+      "line": 3151
     },
     {
       "id": "E9",
       "heading": "Theorem E9 (proved necessary condition and conditional contradiction).",
-      "line": 3044
+      "line": 3237
     },
     {
       "id": "E10",
       "heading": "Theorem E10 (proved; actual shallow-free prefix).",
-      "line": 3089
+      "line": 3282
     },
     {
       "id": "E11",
       "heading": "Theorem E11 (proved; stopped carry).",
-      "line": 3104
+      "line": 3297
     },
     {
       "id": "E12",
       "heading": "Theorem E12 (proved; constant and mechanical residence).",
-      "line": 3134
+      "line": 3327
     },
     {
       "id": "E13",
       "heading": "Theorem E13 (proved; original-scale block budget).",
-      "line": 3155
+      "line": 3348
     },
     {
       "id": "E14",
       "heading": "Theorem E14 (proved conditional criteria; old-cut ledger family).",
-      "line": 3211
+      "line": 3404
     },
     {
       "id": "E15",
       "heading": "Theorem E15 (proved conditional criteria; full exposure).",
-      "line": 3231
+      "line": 3424
     },
     {
       "id": "E16",
       "heading": "Theorem E16 (proved; source curvature).",
-      "line": 3288
+      "line": 3481
     },
     {
       "id": "E17",
       "heading": "Theorem E17 (proved conditional criterion; adjacent-cofactor coverage).",
-      "line": 3305
+      "line": 3498
     },
     {
       "id": "E18",
       "heading": "Theorem E18 (proved; exact precision-constrained lattice).",
-      "line": 3385
+      "line": 3578
     },
     {
       "id": "E19",
       "heading": "Theorem E19 (proved arithmetic bound; the sufficient contradiction threshold).",
-      "line": 3403
+      "line": 3596
     },
     {
       "id": "E20",
       "heading": "Theorem E20 (proved using a published unit-equation theorem; finite-dictionary restriction).",
-      "line": 3551
+      "line": 3744
     },
     {
       "id": "E21",
       "heading": "Theorem E21 (proved, with exact finite polynomial certificates; finite disagreement).",
-      "line": 3592
+      "line": 3785
     },
     {
       "id": "E22",
       "heading": "Theorem E22 (inherited reconstructed theorem; finite local complexity).",
-      "line": 3602
+      "line": 3795
     },
     {
       "id": "E23",
       "heading": "Theorem E23 (proved abstract conditional obstruction; fixed coordinates).",
-      "line": 3620
+      "line": 3813
     },
     {
       "id": "E24",
       "heading": "Theorem E24 (explicit aligned families).",
-      "line": 3689
+      "line": 3882
     },
     {
       "id": "E25",
       "heading": "Corollary E25 (a separate version inside the sufficient set).",
-      "line": 3714
+      "line": 3907
     },
     {
       "id": "E26",
       "heading": "Theorem E26 (a fixed gap in relative density one).",
-      "line": 3720
+      "line": 3913
     },
     {
       "id": "E27",
       "heading": "Theorem E27 (repeated factors and rational centers).",
-      "line": 3752
+      "line": 3945
     },
     {
       "id": "E28",
       "heading": "Theorem E28 (unequal tail clocks require a low state).",
-      "line": 3768
+      "line": 3961
     },
     {
       "id": "E29",
       "heading": "Theorem E29 (simultaneous delay).",
-      "line": 3774
+      "line": 3967
     },
     {
       "id": "D1",
       "heading": "Theorem D1 — finite parity sampling and density-one first descent.",
-      "line": 3858
+      "line": 4051
     },
     {
       "id": "D2",
       "heading": "Theorem D2 — the sharp free-digit threshold.",
-      "line": 3912
+      "line": 4105
     },
     {
       "id": "D3",
       "heading": "Theorem D3 — exact source filter.",
-      "line": 3975
+      "line": 4168
     },
     {
       "id": "D4",
       "heading": "Theorem D4 — exact remaining randomness after a partial source filter.",
-      "line": 3995
+      "line": 4188
     },
     {
       "id": "D5",
       "heading": "Theorem D5 — inherited fixed-total cancellation, with its scope.",
-      "line": 4021
+      "line": 4214
     },
     {
       "id": "D6",
       "heading": "Theorem D6 — descent of least exact source representatives.",
-      "line": 4063
+      "line": 4256
     },
     {
       "id": "D7",
       "heading": "Theorem D7 — an obstruction to the direct ambient transfer for the long-ascent target.",
-      "line": 4104
+      "line": 4297
     },
     {
       "id": "D8",
       "heading": "Theorem D8 — a sufficient relative tail or exponential-moment estimate.",
-      "line": 4142
+      "line": 4335
     },
     {
       "id": "D9",
       "heading": "Theorem D9 — a sufficient condition for summing infinitely many cylinder densities.",
-      "line": 4200
+      "line": 4393
     },
     {
       "id": "D10",
       "heading": "Theorem D10 (affine coalescence).",
-      "line": 4218
+      "line": 4411
     },
     {
       "id": "D11",
       "heading": "Corollary D11 (an ascent of arbitrary length).",
-      "line": 4242
+      "line": 4435
     },
     {
       "id": "D12",
       "heading": "Theorem D12 (uniform progression estimate).",
-      "line": 4258
+      "line": 4451
     },
     {
       "id": "D13",
       "heading": "Theorem D13 (first descent on the specified sample).",
-      "line": 4305
+      "line": 4498
     },
     {
       "id": "D14",
       "heading": "Theorem D14 (two modifications verified in Lean).",
-      "line": 4327
+      "line": 4520
     },
     {
       "id": "D15",
       "heading": "Theorem D15 (common-time images).",
-      "line": 4352
+      "line": 4545
     },
     {
       "id": "D16",
       "heading": "Corollary D16 (sparser mandatory visits).",
-      "line": 4368
+      "line": 4561
     },
     {
       "id": "D17",
       "heading": "Proposition D17 (predecessors of a fixed index).",
-      "line": 4406
+      "line": 4599
     },
     {
       "id": "D18",
       "heading": "Theorem D18 (first passage to a slowly growing index).",
-      "line": 4418
+      "line": 4611
     },
     {
       "id": "D19",
       "heading": "Theorem D19 (polynomial targets on thin progressions).",
-      "line": 4439
+      "line": 4632
     },
     {
       "id": "D20",
       "heading": "Theorem D20 (exact first arrivals).",
-      "line": 4460
+      "line": 4653
     },
     {
       "id": "D21",
       "heading": "Theorem D21 (separation from the mechanical word).",
-      "line": 4478
+      "line": 4671
     },
     {
       "id": "D22",
       "heading": "Theorem D22 (exact odd-image rate).",
-      "line": 4498
+      "line": 4691
     },
     {
       "id": "D23",
       "heading": "Theorem D23 (two record rates).",
-      "line": 4537
+      "line": 4730
+    },
+    {
+      "id": "D24",
+      "heading": "Theorem D24 (both minima).",
+      "line": 4821
+    },
+    {
+      "id": "D25",
+      "heading": "Proposition D25 (first entries at a fixed charge).",
+      "line": 4849
     },
     {
       "id": "R1",
       "heading": "Theorem R1 — the ordinary-integer realization criterion.",
-      "line": 4640
+      "line": 4895
     },
     {
       "id": "R2",
       "heading": "Theorem R2 — complexity required of a nonperiodic rational seed.",
-      "line": 4689
+      "line": 4944
     },
     {
       "id": "R3",
       "heading": "Theorem R3 — exact generator soundness and coverage equivalence.",
-      "line": 4721
+      "line": 4976
     },
     {
       "id": "R4",
       "heading": "Theorem R4 — denominator clearing has an independent natural rank.",
-      "line": 4737
+      "line": 4992
     },
     {
       "id": "R5",
       "heading": "Theorem R5 — exact local countdown and common-center switching.",
-      "line": 4776
+      "line": 5031
     },
     {
       "id": "R6",
       "heading": "Theorem R6 — finite polynomial-valuation features cannot rank every step.",
-      "line": 4812
+      "line": 5067
     },
     {
       "id": "R7",
       "heading": "Theorem R7 — a finite residue-dependent tuple of rational functions cannot rank every step.",
-      "line": 4818
+      "line": 5073
     },
     {
       "id": "R8",
       "heading": "Theorem R8 — independent totality and witness-relative completeness.",
-      "line": 4860
+      "line": 5115
     },
     {
       "id": "R9",
       "heading": "Theorem R9 — complete guarded resolution with weak and strict progress.",
-      "line": 4891
+      "line": 5146
     },
     {
       "id": "R10",
       "heading": "Theorem R10 (equal profiles across growth).",
-      "line": 4930
+      "line": 5185
     },
     {
       "id": "H1",
       "heading": "Theorem H1 (proved elementary identities; integer dynamics and derivatives).",
-      "line": 5148
+      "line": 5405
     },
     {
       "id": "H2",
       "heading": "Theorem H2 (proved; basin formulation and absence of a universal escape radius).",
-      "line": 5167
+      "line": 5424
     }
   ]
 }

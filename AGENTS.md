@@ -21,6 +21,17 @@ raise a cutoff when the question concerns the method.
 
 ## Current research priority
 
+Read [the optimal prefix checkpoint](CONTINUATION.md) and guide
+S55–S58 and D24–D25. A shorter rival at the same balance may
+start higher. Keep prefix optimality distinct from minimizing
+the source at a first record. [The Lean inventory](lean/README.md#optimal-prefixes)
+identifies what is formal, and [the comparison](research_directions/optimal-prefixes-2026-12-13/RELATED.md)
+records prior results. Investigate certificates for families
+of inverse branches with many changes. Check the sparse examples
+and the limits on bounded edits before extending a search.
+
+## Earlier inverse competition priority
+
 Read [the 13 December checkpoint](CONTINUATION.md) and
 [the inverse competition results](research_directions/inverse-competition-2026-12-13/README.md).
 For the $9n-1$ record clock follow one fixed putative least

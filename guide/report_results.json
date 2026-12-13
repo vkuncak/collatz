@@ -4,9 +4,9 @@
     "corollary": 74,
     "definition": 13,
     "example": 7,
-    "lemma": 90,
-    "proposition": 137,
-    "theorem": 208
+    "lemma": 92,
+    "proposition": 139,
+    "theorem": 212
   },
   "input_edges": [
     {
@@ -618,6 +618,10 @@
       "parent": "research_report/main.tex"
     },
     {
+      "child": "research_report/sections/optimal_prefixes.tex",
+      "parent": "research_report/main.tex"
+    },
+    {
       "child": "research_report/sections/families_parsers.tex",
       "parent": "research_report/main.tex"
     },
@@ -920,6 +924,7 @@
     "research_report/sections/sequence_patterns.tex",
     "research_report/sections/record_sequences.tex",
     "research_report/sections/inverse_competition.tex",
+    "research_report/sections/optimal_prefixes.tex",
     "research_report/sections/families_parsers.tex",
     "research_report/sections/density.tex",
     "research_report/sections/inverse_density.tex",
@@ -958,7 +963,7 @@
     "research_report/sections/residual_slack_appendix.tex",
     "research_report/sections/separated_block_moduli.tex"
   ],
-  "proof_count": 505,
+  "proof_count": 513,
   "proofs": [
     {
       "environment": "proof",
@@ -5682,6 +5687,94 @@
     },
     {
       "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-24",
+      "labels": [],
+      "line": 24,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nTo reach $z$ in at most $t$ steps a source is at most $2^tz$.\nMinimize over the resulting finite set, which contains the given\npath. A better prefix would give a better whole path by appending\nthe common suffix. This uses the absence of first-hit constraints.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-37",
+      "labels": [],
+      "line": 37,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nIf Collatz fails there is a failing section start $X$ by \\S84.\nChoose its first visit to an arbitrarily high balance $k$.\nSelect an optimal representative from $Y$ of length $u$ with $a$\nodd inputs. It also fails, and $u\\ge k$. The original has $a+r$\nodd inputs and length $u+2r$ for $r\\ge0$. Its odd factors are at\nmost $(3+1/N)/2$, those of the winner at least $3/2$. Thus\n\\[\n Y\\le X(1+1/(3N))^a ((3+1/N)/4)^r\n   \\le X(1+1/(3N))^a .\n\\]\nThe factor in $r$ has disappeared even for arbitrarily many laps.\nSince $(1+1/(3N))^N<3/2$, grouping the factors in blocks of $N$\ngives $\\ell(m)\\le\\lfloor u/N\\rfloor+1+\\ell(X)$. For $k$ large\nenough we have $(N-1)\\ell(m)\\le u$. Prefix closure now produces\na failing test at $m$. This argument permits $m$ to change with\n$k$. Use the checked inclusive interval through $2^{22}$ of \\S80\nfor the last assertion.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-105",
+      "labels": [],
+      "line": 105,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nIn shifted coordinates $x+1$, write the numerator after a word\nof length $t$ as $3^h(x+1)+D_W$, as in \\S87. Here the input\nto $W$ is $x_A=9\\cdot3^A u-1$. Pick $V$ of length $t$ with\n$D_V=D_W$ and the fewest zeros $d'=d-r$. The numerator constant\nis odd, forcing an initial zero. Put $B=A-r$. Then $B\\ge3d'$\nand $B+h(V)=A+h(W)$. Hence $V$ from $x_B$ gives the same\nintegral output, forcing all parities. A first wrong bit would\nproduce a dyadic denominator that could only grow. These two\npaths have different final balances when $r>0$.\n\nFor the new path, \\S87 gives the strict floor and excludes all\nsmaller sources at its balance $b$. Write $Z=9\\cdot2^Bu$.\nA faster rival would start at shifted value at least $Z$ and\nhave at most $d'-1$ zeros. Its shifted endpoint is at least\n$Z(3/2)^b(3/4)^{d'-1}$. The actual endpoint is at most\n$Z(3/2)^b(3/4)^{d'}(1+1/Z)^{d'}$, strictly smaller because\n$Z\\ge8^{d'}$. Continue a putative prefix improvement to the end.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-137",
+      "labels": [],
+      "line": 137,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nTake $s\\ge6$, $A=2^{s-2}-1$, $u=1$ and\n$t=\\lfloor A/3\\rfloor+\\lfloor s/2\\rfloor$. Squaring gives\n$9\\cdot3^A\\equiv3\\bmod 2^s$, so the first $s$ tail bits are\nthe alternating bits of 2. Since $t\\ge s$, we have $3d\\le A$.\nThe preceding lemma gives $2A/3<B\\le A$ and\n$B+t-4(B+1)/3\\ge\\lfloor s/2\\rfloor-2$.\n\nFor a word $U$ of length $m\\ge1$ take\n$W=0\\,1^{2m+1}U1^{m+1}$ of length $t=4m+3$.\nThe first zero contributes one to $D_W/3^h$, all others at\nmost $2(2/3)^{2m+1}(2^m-1)<2$. A word with the same odd\nnumerator constant and fewer zeros would contribute at least\n$3^{h+1}$ from its first zero. Hence no exponent adjustment is\nneeded. The initial 011 puts the prescribed input class $a$\nof $W$ at $6\\bmod8$. Solve $3^A\\equiv(a+1)/45\\bmod2^t$.\nThe right side is $3\\bmod8$. Odd powers of three give exactly\nthese residues since $v_2(3^{2^j}-1)=j+2$ for $j\\ge1$.\nChoose any such $A\\ge3(m+1)$. The tail from $45\\cdot3^A-1$\nis correct and $U$ begins at zero-based position $A+2m+2>A+3$.\nEvery nonempty suffix has positive balance, giving a first record.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-185",
+      "labels": [],
+      "line": 185,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nThe first shared letter makes $(3B-A)/2$ integral. The affine\nmap of $U$ preserves this affine combination and sends it to\n$-1$, since the two values after $U$ are $4z$ and $(4z-2)/3$.\nIntegrality forces legal parities. Write the initial combination\nas $-a$ and use the common $L$ bits to deduce $B+a=2^Ld$.\nSubstitution gives the formulas. Conversely a shift by $2^Ld$\nbefore $U$ adds $3^hd$ after it. The asserted congruence puts\nthe two values at $0,2\\bmod4$ and the two final steps agree.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-215",
+      "labels": [],
+      "line": 215,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nAt a matching run with larger clock $p$ the states are distinct.\nThe shared $r$ bits imply a difference divisible by $2^r$, while\nboth inputs are below $(X+1)(3/2)^p$. The next mismatch therefore\nleaves the clock at most $\\kappa p+J+1$. Start at $g$ and iterate\n$D$ times. In an arbitrary alignment of the two paths an earlier\nequality with unequal remaining times would make the endpoint\nperiodic. Equal remaining times would force equal last bits.\nThus the same bound applies to each matching run followed by\none edit, now starting at zero. There is no trailing match.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-264",
+      "labels": [],
+      "line": 264,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nAt odd count $h$, time $2h-k$, one admissible word prescribes\na single terminal class modulo $3^h$ in the index. Unrestricted\nwords may have no admissible class. First minimize the odd count\non the terminal class, then maximize the physical inverse offset\n$D=\\sum_{a=1}^h2^{p_a}/3^a$ with zero-based odd positions $p_a$.\nThis leaves at most $3^h$ binary classes. Impose the first-hit\ncondition on the tested word. The test is exact for $x=9n-1>\n12(4/3)^{h-k}$. Indeed a least source stays at balance at least\n$-1$ by the restart in \\S86, also for unrestricted visits.\nHence $D<3(4/3)^{h-k}$ from $p_a\\le\\min(2a-1,a-1+h-k)$.\nA smaller minimum using $r>0$ extra odd inputs would imply\n$x\\le(3/4)^r(x'+D')<(3/4)x+3(4/3)^{h-k}$, impossible.\nA shorter rival to an actual first-hit minimum is strictly\nsmaller under the same cutoff. For the intermediate test,\nuse first hits for equal-count ties and all arrivals for shorter\nrivals. Prefix comparisons follow by splicing.\n\nThrough $h\\le H$ the class rounding and small-source exceptions\ncost $O(3^H)$ in total. Larger $h$ give distinct terminal indices\nat most $2^k(3/4)^H X+O((3/2)^k)$ by the same offset estimate.\nFirst let $X$, then $H$, tend to infinity for existence of the\ndensity. Taking $H=\\lfloor(k+\\log_2 X)/2\\rfloor$ gives the error\nwhen $X\\ge2^k$, and the remaining range is trivial.\n\nFor the lower root, partition the distinct first-hit classes\ncounted by $B(k,2h-k)$ according to the minimum unrestricted\nodd count $a$. Let $b_a$ count winning classes at that count\nmodulo $3^a$. Truncating each winner at its own first hit\npreserves optimality. Every sufficiently large lift therefore\nbelongs to $L_k$ by the cutoff argument. Consequently\n\\[\n 2^{k-2h} B(k,2h-k)\n \\le\\sum_{a=k}^h(3/4)^{h-a} b_a 2^{k-2a}\\le4d(L_k).\n\\]\nUse the optimization of \\S89 for the left side and the inclusion\n$L_k\\subseteq K_k$ for the reverse rate bound.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
+      "id": "research_report/sections/optimal_prefixes.tex#proof-323",
+      "labels": [],
+      "line": 323,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proof}\nSelect one incoming path per date. Before entry these arms\nare disjoint. The uniform interval image bound of Part IX maps\nany interval of length $H\\ge2$ to $O(H^p)$ points in $O(\\log H)$\nsteps. On the union of the chosen arms and the ray, multiplicity\nat this common time is $O(\\log H)$. Off the ray there is at most\none preimage, and on it at most one for each possible first-entry\ndelay. Thus $O(H^p\\log H)$ selected points lie in the interval.\nOn the ray alone multiplicity is one, giving convergence of the\ntail sums by dyadic summation.\n\nDiscard the arms visiting below $H$ before entry. The remaining\narms have total pre-entry correction $O(H^{p-1}\\log H)$ by dyadic\nsummation. Discard those individually exceeding $1/H$ as well.\nTogether this costs $O(H^p\\log H)$ dates. All surviving starts\nlie in an interval of width $Y(\\Delta_I+1/H)$ because $e^{-v}$\nis 1-Lipschitz for $v\\ge0$. Apply the interval bound again with\n$H=\\max(2,\\lceil\\sqrt Y\\rceil)$.\n\\end{proof}",
+      "title_tex": null
+    },
+    {
+      "environment": "proof",
       "id": "research_report/sections/families_parsers.tex#proof-63",
       "labels": [],
       "line": 63,
@@ -6608,8 +6701,8 @@
     }
   ],
   "scope": "Literal statement/proof environments in the current compiled report input graph. This is not a new proof audit.",
-  "snapshot": "95bd26a441c7ba9f8e5f1ee2912c35be72866119",
-  "statement_count": 529,
+  "snapshot": "18707332f54206ef0605b0fbc4335155057c25e8",
+  "statement_count": 537,
   "statements": [
     {
       "environment": "lemma",
@@ -12948,6 +13041,102 @@
       "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
       "tex": "\\begin{theorem}[Two different record rates]\nWrite $d_k=d(K_k)$ and $\\alpha=1/\\kappa$. Then $d_{k+l}\\ge d_kd_l$\nand for every fixed $c>0$,\n\\begin{align*}\n \\lim d_k^{1/k}&=2^{(p_*\\kappa-1)/(2p_*-1)}\n =0.8958590683\\ldots=:R,\\\\\n \\lim d\\{n\\in K_k:P^k(n)\\ge cn\\}^{1/k}\n &=2^{(H_2(\\alpha)-1)/(2\\alpha-1)}\n =0.8759303612\\ldots .\n\\end{align*}\nUnder density conditioned on $K_k$, shortcut time divided by $k$\nconcentrates exponentially at $(2p_*-1)^{-1}=4.5833812787\\ldots$\nand $k^{-1}\\log_2(P^k(n)/n)$ at $\\log_2 R$.\n\\end{theorem}",
       "title_tex": "Two different record rates"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/optimal_prefixes.tex#lemma-19",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-24",
+      "labels": [],
+      "line": 19,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Prefix closure]\nEvery path has an optimal representative for its final comparison.\nEvery prefix of that representative is optimal. The test at a\nspecified finite time is decidable.\n\\end{lemma}",
+      "title_tex": "Prefix closure"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/optimal_prefixes.tex#theorem-31",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-37",
+      "labels": [],
+      "line": 31,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Finite horizon, checked in Lean]\nSuppose all positive integers below $N\\ge2$ converge. It suffices\nfor Collatz that for each $n>0$, by time $(N-1)\\ell(n)$ the path\nfrom $9n-1$ has reached 1 or lost optimality. In particular one\ncan take the time $2^{22}\\ell(n)$ unconditionally in this implication.\n\\end{theorem}",
+      "title_tex": "Finite horizon, checked in Lean"
+    },
+    {
+      "environment": "lemma",
+      "id": "research_report/sections/optimal_prefixes.tex#lemma-97",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-105",
+      "labels": [],
+      "line": 97,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{lemma}[Selecting an exponent]\nLet $u$ be odd and positive. From $n=2^A u$ take the first $A$\nodd steps and then the actual word $W$ of length $t\\ge1$ with\n$d$ zeros. If $A\\ge3d$ there is an exponent\n$A-d+1\\le B\\le A$ such that the path from index $2^Bu$\nhas both minima at every prefix up to $B+t$. Every subsequent\nstate through that time is higher than the start.\n\\end{lemma}",
+      "title_tex": "Selecting an exponent"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/optimal_prefixes.tex#theorem-131",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-137",
+      "labels": [],
+      "line": 131,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Sparse examples]\nInfinitely many power-of-two indices retain both minima for at\nleast $4\\ell(n)/3+\\Omega(\\log\\ell(n))$ steps. Separately, any\ngiven nonempty binary word occurs strictly after the input bits\nwhile both minima still hold, for infinitely many $n=5\\cdot2^A$.\n\\end{theorem}",
+      "title_tex": "Sparse examples"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/optimal_prefixes.tex#theorem-175",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-185",
+      "labels": [],
+      "line": 175,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[The signed path before a merger]\nTwo positive integers $A,B$ follow $U00,U01$ to the same $z$,\nwhere $U$ has length $L$ and $h$ ones, precisely when there\nare positive integers $a,d$ such that the signed shortcut from\n$-a$ follows $U$ to $-1$ and\n\\[\n 3^h d\\equiv3\\pmod4,\\qquad\n A=3\\cdot2^L d-a,\\quad B=2^L d-a,\\quad z=(3^{h+1}d-1)/4 .\n\\]\n\\end{theorem}",
+      "title_tex": "The signed path before a merger"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/optimal_prefixes.tex#proposition-203",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-215",
+      "labels": [],
+      "line": 203,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[Cost of a late merger]\nLet positive starts $X>Y$ reach the same point at times $t,s$\nwith different final letters. Put $J=\\log_2(X+1)$,\n$\\kappa=\\log_2 3$, $g=|t-s|$, and let $D$ count differences\nin the right-aligned overlap. Then\n\\[\n \\max(t,s)\\le\\kappa^Dg+(J+1)(\\kappa^D-1)/(\\kappa-1).\n\\]\nFor a nonperiodic meeting point one may set $g=0$ on the right\nand use the ordinary edit distance, counting all insertions,\ndeletions and substitutions.\n\\end{proposition}",
+      "title_tex": "Cost of a late merger"
+    },
+    {
+      "environment": "theorem",
+      "id": "research_report/sections/optimal_prefixes.tex#theorem-252",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-264",
+      "labels": [],
+      "line": 252,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{theorem}[Two minima at every prefix]\nInside $K_k$ of \\S89 let $L_k$ require both the minimum source\nand the minimum time against all section arrivals at equal balance\nat every prefix through the first record of height $k$. Then\n\\[\n d(L_k)^{1/k}\\longrightarrow 0.8958590683\\ldots,\\qquad\n |L_k\\cap[1,X]|=Xd(L_k)+O(3^{(k+\\log_2 X)/2}).\n\\]\nThe root is the exact $R$ of \\S89. The same conclusions hold for\nany of the three tests in the linked proof, including the test\nrequiring only time minimality in addition to $K_k$.\n\\end{theorem}",
+      "title_tex": "Two minima at every prefix"
+    },
+    {
+      "environment": "proposition",
+      "id": "research_report/sections/optimal_prefixes.tex#proposition-310",
+      "immediately_following_proof_id": "research_report/sections/optimal_prefixes.tex#proof-323",
+      "labels": [],
+      "line": 310,
+      "source": "research_report/sections/optimal_prefixes.tex",
+      "source_sha256": "5bca5dc5b5fef0e067e6f873f456a9dee90c6eab90e5bea52149a0d82a655f2f",
+      "status": "Inherited source statement; hypotheses and proof scope are not reclassified by this index.",
+      "tex": "\\begin{proposition}[Localization at fixed charge]\nLet $x_j=T^j(x)$ be nonrepeating. Put $c(y)=\\log(1+1/(3y))$\nfor odd $y$ and zero otherwise. Set $\\Xi(z)=z\\exp\\sum_{i\\ge0}\nc(T^i z)$ for paths eventually meeting this ray.\nLet $\\Delta_I$ be the variation of the tail sums\n$\\sum_{j\\ge k}c(x_j)$ for $k$ in a date interval $I$.\nThe number of distinct first-entry dates in $I$ for starts\nof charge $Y$ is\n\\[\n O((\\sqrt Y+Y\\Delta_I)^p\\log(2Y)),\\qquad\n p=H_2(\\log_3 2)-10^{-10}.\n\\]\n\\end{proposition}",
+      "title_tex": "Localization at fixed charge"
     },
     {
       "environment": "theorem",

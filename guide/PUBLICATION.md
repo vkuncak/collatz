@@ -1,5 +1,16 @@
 # Publication record
 
+## Optimal prefixes and finite horizons · 13 December 2026
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues from
+[the earlier edition](https://github.com/vkuncak/collatz/tree/6326e3cd2207a630d2dde2fb1f9e5d42c9241efd/guide).
+[Research checkpoint](https://github.com/vkuncak/collatz/tree/24f929377544ae616865df9eac5d38e6b4b05648)
+includes six more Lean modules, three Python checks and written
+proofs. [Report Part XIII](https://github.com/vkuncak/collatz/tree/18707332f54206ef0605b0fbc4335155057c25e8/research_report)
+is the catalogue baseline for S55–S58 and D24–D25. Read §§3.15,
+4.36–4.38, 6.23 and 9.2 for context. [Verification](VERIFICATION.md)
+records the scope and checks.
+
 ## Inverse competition and exact rates · 13 December 2026
 
 [PR #60](https://github.com/vkuncak/collatz/pull/60) starts at the

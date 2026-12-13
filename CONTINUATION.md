@@ -8,6 +8,16 @@ Lean proves that defeating the time-first comparison or reaching
 one within $2^{22}$ steps per binary digit would suffice for
 Collatz. A shorter match is allowed to start higher. The
 implication covers cycles, without limiting their periods.
+
+### What changed and what to try next
+
+* `a290cf1` gives the [finite criterion](research_directions/optimal-prefixes-2026-12-13/README.md), including the cycle cases, and [fixed-charge first entries](research_directions/optimal-prefixes-2026-12-13/ENTRIES.md). Compare [the literature](research_directions/optimal-prefixes-2026-12-13/RELATED.md).
+* `b4888ed` shows that [both prefix minima](research_directions/optimal-prefixes-2026-12-13/UNIFORM.md) preserve the exponential rate. [Sparse indices](research_directions/optimal-prefixes-2026-12-13/BEYOND.md) can remain optimal strictly past $4/3$ of their bit length. Arbitrary prescribed factors can occur past the input bits.
+* `24f9293` checks the [signed parametrization](lean/Collatz/Premerge.lean) and records [the mismatch proof and checker](research_directions/optimal-prefixes-2026-12-13/EDIT.md). Under the physical floor only three tests are needed for a new one-mismatch loss. See [20 axiom checks](lean/optimum_verification.txt). From the new research directory run `python3 -B check_cycle.py`, `python3 -B check_beyond.py` and `python3 -B check_edit.py`.
+* `1870733` adds [report §§90–93](research_report/sections/optimal_prefixes.tex). Read guide §§3.15, 4.36–4.38, 6.23 and 9.2. The section here is $9n-1$, distinct from the first landing at $27k+20$.
+
+**Next experiment.** For one forward prefix, retain the true endpoint, balance and remaining odd-step budget in the inverse search. Look for a certificate of attainable balances applying to a whole family of inverse branches with different parity words. Keep integral reverse steps and the section congruence. Test it against 52 and 39, the four one-mismatch examples and the protected sparse inputs. Prefix closure allows stopping after the first winning rival. On a fixed nonrepeating path a bounded edit distance from bounded sources can only discover new mergers for finitely many steps. Increasing one such cutoff or refining density alone cannot settle the pointwise condition. The cycle alternative needs its own control of repeated states.
+
 The earlier edition at `6326e3c` is preserved below.
 
 ## 13 December 2026 · Inverse competition

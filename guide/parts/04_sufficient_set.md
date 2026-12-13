@@ -1489,6 +1489,166 @@ unknown nonconverging trajectory uses Bařina's external verification.
 The estimate permits a single traversal of a cycle. Repeated laps
 can accumulate further correction.
 
+## How long must a single source defend its record?
+
+The temptation after S54 is to ask whether one source wins
+forever. We can ask a finite question at each input. Use ordinary
+shortcut steps from $9n-1$, with balance equal to odd inputs minus
+even inputs. A path is **optimal** if no path from another positive
+section index, or from the same index at a different time, reaches
+its endpoint with equal balance and a better pair
+
+$$
+ (\text{number of steps},\ \text{starting index}).
+$$
+
+Compare the number of steps first. A shorter path wins even from
+a higher index. Either path may have crossed the final balance
+earlier. For endpoint $z$ and elapsed time $t$ we need only consider
+starts at most $2^t z$. Alternatively go backwards from $z$ for at
+most $t$ steps, keeping the valid branches. This is finite, though
+it can be expensive.
+
+**Theorem S55 (a sufficient horizon, Lean).** Write
+$\ell(n)=1+\lfloor\log_2 n\rfloor$. Suppose that for **each**
+positive $n$ the path from $9n-1$ reaches 1 or loses optimality
+by time $2^{22}\ell(n)$. Then Collatz holds.
+
+The universal premise is open. The measured length is that of
+the index $n$, and the clock counts individual shortcut steps.
+For example, at $n=52$ the path $467,701,1052,526,263$ ends
+at balance zero. Index 39 gives $350,175,263$ at balance zero
+in just two steps. Once the first path loses, appending any
+common continuation preserves its loss. Thus every prefix of
+a winning path also wins.
+
+**Why this handles a cycle.** Assume a failure from $X=9n-1$.
+Take its first visit to a very high balance $k$. Choose the best
+path there at that balance, starting at $Y=9m-1$ and taking $u$
+steps. This path also fails and $u\ge k$. Suppose all failures
+stay at least $N$. Each excess odd step of the original is paired
+with an excess even step, costing a factor at most $(3+1/N)/4$.
+The remaining odd steps give
+
+$$
+ Y\le X(1+1/(3N))^u,\qquad
+ \ell(m)\le\lfloor u/N\rfloor+1+\ell(X).
+$$
+
+The second estimate follows by grouping $N$ factors at a time.
+Eventually $u\ge(N-1)\ell(m)$. The winning path therefore defeats
+the proposed test at **its own** index $m$. The winners may change
+as $k$ increases. Repeated laps cause no problem. Take $N=2^{22}+1$
+from the verified interval.
+
+[Horizon.lean](../lean/Collatz/Horizon.lean) proves the implication
+as `Collatz.Optimum.criterion22`. The [cycle refinement](../research_directions/optimal-prefixes-2026-12-13/CYCLE.md)
+uses Bařina's external verification for a longer allowed horizon.
+It also treats an alternative rule allowing a longer rival from
+a smaller start. Neither result bounds convergence times or
+cycle lengths.
+
+## What happens after the input bits run out?
+
+**Theorem S56 (sparse starts).** Infinitely many powers of two
+$n$ remain optimal for more than $4\ell(n)/3$ steps, by a margin
+growing at least logarithmically in $\ell(n)$. In a separate
+family $n=5\cdot2^A$, any prescribed binary word can occur
+strictly after the first $\ell(n)$ steps while optimality persists.
+Both results hold even if the time and the starting value are
+required to be separately minimal among all positive visitors
+at equal balance. The path stays above its start after time zero.
+
+Here is the selection trick. Index $2^A$ starts with $A$ odd
+inputs, reaching $9\cdot3^A-1$. Follow its next $t$ steps and
+count their zeros $d$. Provided $A\ge3d$, try each exponent from
+$A-d+1$ to $A$ and keep the first that matches **both** the
+endpoint and the total odd count after its own initial run and
+$t$ more steps. At $A=30,t=10$ this gives exponent 27. We get
+37 protected steps with only 28 input bits.
+
+Why does changing the exponent help? Those two equalities leave
+the tail numerator of S53 unchanged. Choosing the earliest match
+gives the fewest tail zeros at that numerator. S53 now excludes
+a smaller source. A faster path even from a higher start would
+overshoot the endpoint by the multiplier estimate in
+[the construction](../research_directions/optimal-prefixes-2026-12-13/BEYOND.md).
+The selection changes balance when it changes the exponent.
+The comparison selects a new example. It does not defeat the original one at equal balance.
+
+For a prescribed $m$-bit word $U$, instead choose the tail
+$0\,1^{2m+1}U1^{m+1}$. Adjust the exponent of $5\cdot2^A$ so
+that $45\cdot3^A-1$ starts this tail. The initial 011 makes
+the required power of three congruent to 3 modulo 8, precisely
+the residue that odd powers can lift to arbitrary binary precision.
+[PowerLift.lean](../lean/Collatz/PowerLift.lean) checks this lifting
+step. The full theorem uses written arguments. S56 rules out
+a short universal deadline at the factor $4/3$ and also any
+position-independent forbidden factor after the input bits.
+
+## A negative orbit inside a pair of positive paths
+
+Cancel any common final letters of two paths meeting at equal
+balance. If the final digits now differ, the two inputs there
+satisfy $u=3v+1$. A shared digit immediately before them must
+be zero, since two odd steps would have put both at 2 modulo 3.
+
+**Theorem S57 (signed parametrization).** Suppose the two
+remaining tails are $U00,U01$, with $U$ of length $L$ and
+containing $h$ ones. Their possible positive starts are exactly
+
+$$
+ A=3\cdot2^Ld-a,\qquad B=2^Ld-a,\qquad 3^hd\equiv3\pmod4,
+$$
+
+where $d,a$ are positive integers and the signed shortcut from
+$-a$ follows $U$ to $-1$.
+
+The signed starting value is $(3B-A)/2$. The common affine
+map preserves this combination because its coefficients add to one.
+Immediately before the last two steps the combination equals
+$-1$. [Premerge.lean](../lean/Collatz/Premerge.lean) checks both
+directions in `Collatz.Premerge.classification`. In the example
+of 52 and 39 the tails begin at $1052$ and $350$, so $a=1$,
+$d=351$ and $U$ is empty.
+
+**Proposition S58 (a late merger needs edits).** Let two positive
+starts at most $X$ meet at a nonperiodic value with distinct final
+bits. Write $D$ for the edit distance of their parity words, charging
+one per insertion, deletion or substitution. With $\kappa=\log_2 3$
+their longer duration is at most
+
+$$
+ (1+\log_2(X+1))\,\frac{\kappa^D-1}{\kappa-1}.
+$$
+
+Each matching run of length $r$ needs a difference of states
+divisible by $2^r$. The states cannot coincide earlier. Unequal
+remaining times would make the endpoint periodic, and equal
+remaining times would force equal final bits. At maximum clock
+$p$ the two states are below $(X+1)(3/2)^p$. The next edit
+therefore leaves the clock at most $\kappa p+1+\log_2(X+1)$.
+Iterate this inequality from zero.
+
+A different count ignores the leading length excess and compares
+the remaining letters from the right. Assume a shorter section
+rival and the floor $4n-1\ge16384$ throughout the original path.
+With exactly one mismatch, the [classification and finite proof](../research_directions/optimal-prefixes-2026-12-13/EDIT.md)
+leave four possible pairs $R,j$ for the two words
+$R\,0^j1^u00$ and $0^j1^u01$.
+
+| $R$ | $j$ | Example indices $n,m$ with $u=4$ |
+|---|---:|---:|
+| 11 | 0 | 4160, 3120 |
+| 0111 | 0 | 4295, 2416 |
+| 110011 | 0 | 7092, 2992 |
+| 11101010 | 1 | 15496, 4903 |
+
+The third row already loses on its first four letters, 1100,
+by the first row with $u=0$. Three tests suffice for existence.
+The finite proof uses [an exact checker](../research_directions/optimal-prefixes-2026-12-13/check_edit.py).
+The existence of a rival with any number of differences remains open.
+
 ## Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.

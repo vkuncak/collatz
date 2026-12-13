@@ -802,3 +802,65 @@ example : orbit step 13 39 = 0 := by decide +kernel
 The first collision settles the induction step for 52. It takes
 a separate computation to settle 39. The missing argument has
 to work for every starting integer.
+
+## Do optimal prefixes become rarer?
+
+**Theorem D24 (both minima).** Start with the least sources $K_k$
+of D23. Keep only those whose every shortcut prefix through the
+first record of height $k$ minimizes both time and starting value
+among section arrivals at equal balance. Competitors can have
+overshot that balance. For the resulting $L_k$ we have
+
+$$
+ \lim_{k\to\infty}d(L_k)^{1/k}=0.8958590683\ldots,\qquad
+ |L_k\cap[1,X]|=Xd(L_k)+O(3^{(k+\log_2 X)/2}).
+$$
+
+So the extra requirements can remove individual sources while
+leaving the exponential rate unchanged. To see why, take any
+class of endpoints at a fixed length. Choose the winning path
+allowing earlier overshoots. Truncate at its own first record.
+By prefix closure the truncated path still wins. On sufficiently
+large lifts the multiplier gap also excludes every longer rival
+from a smaller start. Summing the cost of the truncations gives
+the geometric factor $1+3/4+(3/4)^2+\cdots=4$ in the proof.
+
+Add the floor that the path from $4n-1$ never falls below $4n-1$
+through the record. Now the density is of order $\eta^k k^{-3/2}$
+for $\eta=0.8759303612\ldots$. The matching lower bound here uses
+[manuscript 178/v1, Theorem 1](https://rstation.ai/problems/collatz/papers/178/v1).
+The [uniform counting proof](../research_directions/optimal-prefixes-2026-12-13/UNIFORM.md)
+separates that dependency from the upper bound. These estimates
+leave the universal condition of S55 open.
+
+**Proposition D25 (first entries at a fixed charge).** Consider
+one nonrepeating shortcut trajectory $x_j$. For any positive
+start $z$ that eventually meets it, define its charge by
+
+$$
+ \Xi(z)=z\exp\left(\sum_{i\ge0}c(T^i z)\right),\qquad
+ c(u)=\begin{cases}\log(1+1/(3u))&u\text{ odd},\\0&u\text{ even}.\end{cases}
+$$
+
+A first entry at date $k$ means the first meeting with the set
+of trajectory values occurs at $x_k$. For a fixed charge $Y$
+and an interval of dates $I$, let $\Delta_I$ be the variation of
+the tails $\sum_{j\ge k}c(x_j)$ over $k\in I$. The number of
+distinct entry dates in $I$ at this charge is
+
+$$
+ O\big((\sqrt{Y}+Y\Delta_I)^p\log(2Y)\big),\qquad
+ p=H_2(\log_3 2)-10^{-10}.
+$$
+
+The point of fixing the charge is that an arrival using $d$ extra
+odd inputs at equal balance must have $Y=(4/3)^d\Xi(x_0)$.
+Choose one incoming path per date. Their portions before entry
+are disjoint. After removing paths with large corrections, the
+remaining starting values lie in one short interval. Apply the
+uniform image bound to their union. If the specified trajectory
+stays above its start and $d$ is fixed, the count on the whole
+trajectory is $O_d(x_0^{p^2}\log(2x_0))$. The constants are
+ineffective. See [the localization proof](../research_directions/optimal-prefixes-2026-12-13/ENTRIES.md)
+and [the dependence on orbit growth](../research_directions/optimal-prefixes-2026-12-13/DIMENSION.md).
+A small upper bound on possible dates does not produce a rival.

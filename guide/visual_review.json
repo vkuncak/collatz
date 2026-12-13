@@ -2,24 +2,27 @@
   "date": "2026-12-13",
   "method": "Poppler sample renders inspected visually. Page numbers count the title page.",
   "reviewed_pages": [
-    24,
-    61,
+    25,
     62,
-    110,
-    111,
-    112,
-    123,
-    132,
-    175
+    63,
+    64,
+    114,
+    115,
+    126,
+    135,
+    172,
+    184,
+    194,
+    195
   ],
   "focus": [
-    "Comparison with the two earlier rate results",
-    "Arithmetic of the 52 and 39 example, first-hit and growth conditions",
-    "Distinct odd images, record densities and executable example",
-    "Formal scope, resumption instructions and bibliography"
+    "Literature and relations between the arrival clocks",
+    "Finite horizon, sparse constructions, signed parametrization and the mismatch table",
+    "Prefix counts and localization at fixed charge",
+    "Scope, resumption instructions, report result index and bibliography"
   ],
   "adjustments": [
-    "The worked example uses the space following the rate table. The guide shows three standalone Lean checks for index 39."
+    "Checked the signed parametrization and repeated the 52 and 39 example with the two tail starts. The new table follows the edit estimate."
   ],
   "limits": "Sampled visual review. All text bounds and repository link paths were checked separately."
 }

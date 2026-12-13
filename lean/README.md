@@ -22,6 +22,13 @@ and [search](Collatz/SearchLab.lean) lessons share the namespace
 `Collatz.Lesson`. See the [19 axiom checks](lessons_verification.txt)
 and [rebuild instructions](book/README.md#rebuild-and-check).
 
+[VisitPieces](Collatz/VisitPieces.lean) in Chapter 11 relates the
+number of visits to $20\bmod 27$ to the duration of the stretches
+$26\to26$ needed for a large endpoint. Its decomposition and
+[eight checks](visit_pieces_verification.txt) are elementary.
+The analysis of the resulting integer linear forms continues
+in [the separate project](../lean-mathlib/README.md).
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

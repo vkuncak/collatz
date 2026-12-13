@@ -230,3 +230,10 @@ The dimension depends on the visit count. No estimate uniform in
 that count is claimed. The [Mathlib proof](../lean-mathlib/README.md)
 checks the elimination and finite divisibility bound with the special
 case of the external theorem as a parameter.
+
+The finite [visit inequalities](../research_directions/word-growth-2026-12-13/BOUNDED.md#a-sharper-test-before-using-number-theory)
+are independent of the Subspace Theorem and hold for any arrival
+count. In particular $2h+f(y)\le t+A+2J+f(x)$ for the tabulated grade
+$f$ and self-step count $A$. The [conditional finite estimate](../lean-mathlib/CollatzAnalysis/Columns.lean)
+now takes the actual Lean pieces as input and derives both the
+integer precision bound for $A$ and the product bound for the endpoint.

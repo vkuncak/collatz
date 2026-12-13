@@ -74,6 +74,10 @@
     {
       "path": "Collatz/GreedyGap.lean",
       "title": "Where repeated minimization fails"
+    },
+    {
+      "path": "Collatz/VisitPieces.lean",
+      "title": "Counting visits and grouping the walk"
     }
   ],
   "expected_exercises": [

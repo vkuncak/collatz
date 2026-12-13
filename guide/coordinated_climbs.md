@@ -244,3 +244,11 @@ number-theoretic input explicit. This is a restriction on candidates
 for a fixed extra power of growth. Such candidates must visit the
 section an unbounded number of times, even when a bounded number
 of visits permits arbitrarily complicated parity words.
+
+One part already works for **any** number of arrivals. Suppose $x$
+has $k$ bits and at time $k+3n$ the score is nonnegative. Write $J$
+for the actual arrival count. The walk must spend at least
+$\max(k+n-2J-3,k-n-3)$ steps going from 26 to 26 modulo 27.
+[Lean proves this](../lean/Collatz/VisitPieces.lean) using only the
+residue table and the score. A proposed construction has to find
+these repeated steps as well as the marks.

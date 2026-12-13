@@ -21,6 +21,12 @@ requested precision are fixed before the cutoff is chosen.
 Both take the theorem as an **explicit argument**. No global axiom
 is introduced. Float or real logarithms are unnecessary for this step.
 
+[Columns.lean](CollatzAnalysis/Columns.lean) imports the elementary
+[piece construction](../lean/Collatz/VisitPieces.lean) directly.
+It checks the arithmetic of all the correction terms and proves
+that they are relatively small for all sufficiently large endpoints.
+The finite bound `chain_budget` combines these steps with `list_budget`.
+
 Read [the statements and axiom checks](verification.txt) together.
 A parameter of a theorem appears in its type, outside the list reported
 by `#print axioms`. The checks do not supply that parameter.

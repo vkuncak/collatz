@@ -96,6 +96,32 @@ for constants $c>0,D<\infty$ depending only on $J,\delta$ and large
 enough $x$. Each ordinary piece then has $p=O(\log x)$ by its exponential
 decay bound. Each self stretch has $p\le\log u$. Thus $t=O(\log x)$.
 
+### A sharper test before using number theory
+
+Let $j$ be the actual arrival count, $h$ the odd count, $e=t-h$
+and $q(z)$ the indicator of residues $4,13,22$. Put $f$ as in the
+table. With no assumption on $j$,
+$
+ 2h+f(y)\le t+A+2j+f(x),\qquad
+ j+q(y)\le e+q(x),\qquad f(x)+2q(x)\le3 .
+$
+The first inequality telescopes the grade, paying one for each
+self step and at most two per arrival. For the second, only a point
+with $q=1$ can enter the section and only a fall can reach such a
+point. Thus an arrival spends one stored bit. At most one is stored
+at the start. All three inequalities follow stepwise by reduction
+modulo 54.
+
+Consequently a nonnegative score at $t=k+3n$, which means $e\le n$,
+requires
+$
+ A\ge \max(k+n-2j-3,k-n-3).
+$
+[VisitPieces.lean](../../lean/Collatz/VisitPieces.lean) proves this
+test, the $4j+4$ decomposition and the piece inequalities in the
+fast project. [Eight checks](../../lean/visit_pieces_verification.txt)
+include the link to the landing clock. The table uses kernel reduction.
+
 ## 2. The arithmetic step
 
 Here is the special case of the rational $S$-adic Subspace Theorem
@@ -180,6 +206,30 @@ $$
 $$
 Substitution proves both refined estimates. The upper exponent
 for arbitrary endpoints follows by ignoring values below $x$.
+
+### Finite version checked with Mathlib
+
+[Columns.lean](../../lean-mathlib/CollatzAnalysis/Columns.lean) imports
+the piece proof. It constructs the $Y_i$, proves the composition
+identity, and supplies the dominance estimate for any fixed factor
+when the **endpoint alone** exceeds a cutoff. In particular the
+proof of dominance avoids assuming a lower bound on the trajectory.
+It uses $z_{\rm out}+1\le400(z_{\rm in}+1)^2$ per piece. Backwards
+through a bounded number of pieces this is enough for every boundary
+value to exceed any prescribed constant.
+
+Let $d$ bound the number of pieces and $r$ be a positive integer.
+Given `SubspaceAtTwo`, `chain_budget` proves that there is a cutoff
+depending only on $d,r$ beyond which each factorization $x+1=u3^v$
+gives
+$
+ rA\le r(\lfloor\log u\rfloor+1+9d)+
+           \lfloor\log(x+1)\rfloor+1+2h,\qquad
+ 2^t(y+1)\le 2(x+1)3^h.
+$
+This is enough for the exponent argument. The imprecision $2h/r$
+can be absorbed in the same estimate as the decrease from ordinary
+steps, since $r$ can be arbitrarily large.
 
 ## 4. Attainment at any fixed depth
 

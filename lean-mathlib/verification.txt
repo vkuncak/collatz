@@ -29,3 +29,33 @@ CollatzAnalysis.list_budget (st : CollatzAnalysis.SubspaceAtTwo) (d r : ℕ) (pr
                   2 ^ t ∣ u * 3 ^ h + (List.map CollatzAnalysis.Column.val w).sum →
                     r * t ≤ r * (U + (List.map CollatzAnalysis.Column.cost w).sum) + H
 'CollatzAnalysis.list_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.column_cost {x z : ℕ} {w : List Collatz.VisitPieces.Piece} (ch : Collatz.VisitPieces.Chain x z w) :
+  CollatzAnalysis.cost w + Collatz.VisitPieces.climbs w ≤ Collatz.VisitPieces.duration w + 9 * w.length
+'CollatzAnalysis.column_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.telescope {x z : ℕ} {w : List Collatz.VisitPieces.Piece} (ch : Collatz.VisitPieces.Chain x z w) :
+  2 ^ Collatz.VisitPieces.duration w * (z + 1) = (x + 1) * 3 ^ Collatz.VisitPieces.rises w + CollatzAnalysis.offset w
+'CollatzAnalysis.telescope' depends on axioms: [propext]
+CollatzAnalysis.piece_growth {x y : ℕ} {a : Collatz.VisitPieces.Piece} (h : Collatz.VisitPieces.Link x y a) :
+  y + 1 ≤ 400 * (x + 1) ^ 2
+'CollatzAnalysis.piece_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.offset_small {x z : ℕ} {w : List Collatz.VisitPieces.Piece} (ch : Collatz.VisitPieces.Chain x z w)
+  {d : ℕ} (len : w.length ≤ d) {K : ℕ} (big : CollatzAnalysis.cutoff d K < z + 1) :
+  K < x + 1 ∧ K * CollatzAnalysis.offset w ≤ w.length * (2 ^ Collatz.VisitPieces.duration w * (z + 1))
+'CollatzAnalysis.offset_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.dominates {x z : ℕ} {w : List Collatz.VisitPieces.Piece} (ch : Collatz.VisitPieces.Chain x z w) {d : ℕ}
+  (len : w.length ≤ d) {K : ℕ} (big : CollatzAnalysis.cutoff d ((K + 2) * (d + 1)) < z + 1) :
+  K < (x + 1) * 3 ^ Collatz.VisitPieces.rises w ∧
+    (K + 1) * CollatzAnalysis.offset w ≤ (x + 1) * 3 ^ Collatz.VisitPieces.rises w
+'CollatzAnalysis.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.chain_budget (st : CollatzAnalysis.SubspaceAtTwo) (d r : ℕ) (pr : 0 < r) :
+  ∃ B,
+    ∀ {x z : ℕ} {w : List Collatz.VisitPieces.Piece},
+      Collatz.VisitPieces.Chain x z w →
+        w.length ≤ d →
+          B < z + 1 →
+            ∀ {u v : ℕ},
+              x + 1 = u * 3 ^ v →
+                r * Collatz.VisitPieces.climbs w ≤
+                    r * (u.log2 + 1 + 9 * d) + ((x + 1).log2 + 1 + 2 * Collatz.VisitPieces.rises w) ∧
+                  2 ^ Collatz.VisitPieces.duration w * (z + 1) ≤ 2 * ((x + 1) * 3 ^ Collatz.VisitPieces.rises w)
+'CollatzAnalysis.chain_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

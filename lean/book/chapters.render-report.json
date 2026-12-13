@@ -1,23 +1,23 @@
 {
   "results": {
-    "entries": 89,
+    "entries": 91,
     "proofs": {
-      "lean": 76,
+      "lean": 77,
       "written": 9,
       "mixed": 3,
-      "analysis": 1
+      "analysis": 2
     },
-    "linked_lemmas": 240,
+    "linked_lemmas": 246,
     "subsumed": [
       "MinimumRules.exists_source",
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 236
+    "expressions": 247
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
-  "modules": 134,
-  "public_declarations": 1436,
+  "modules": 135,
+  "public_declarations": 1472,
   "chapters": [
     {
       "module_count": 3,
@@ -170,16 +170,16 @@
       ]
     },
     {
-      "module_count": 18,
-      "public_declaration_count": 127,
+      "module_count": 19,
+      "public_declaration_count": 163,
       "source_coverage_exact": true,
-      "narrative_word_count": 1948,
+      "narrative_word_count": 2407,
       "proof_disclosure_count": 1,
       "solution_disclosure_count": 1,
-      "manifest_sha256": "c0407d053a2acd1cca0d1defbd9a5d8cea92440642616590dd689e62f3fe79fd",
-      "html_sha256": "eb4e13f244d40ca84e3cbe0a4e9ad5efdd9aafda91b4498f3a5be26ba643a7cc",
+      "manifest_sha256": "45ef16411bed44864175b6e93042d711c98f149e1101b7620b461be471f6fd95",
+      "html_sha256": "d6bd3879fb4ce68f5bacf91399a5e4b5ae864e48d51342f4bbfc5238d189c440",
       "page": "Chapter11.html",
-      "expressions": 116,
+      "expressions": 134,
       "exercises": [
         "11.1"
       ]
@@ -187,7 +187,7 @@
   ],
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
-    "lemma-index.html": "6b96fc577fd84eacac68ab643af12f37515a78e30c830a662a5d511a4e164f63",
-    "results.html": "b349e5a3c7dc64944cc95aaea3fc89a52e305db3e99cb1bca4a6ad56ff71b8d8"
+    "lemma-index.html": "27fa5e6539641d002d15e3a2a846b7516d851d2eff857261b1bf117014402cb9",
+    "results.html": "401daff9ec1449ac912507815b164e2a2ebb0849dc77f9c01660a0a0f726f4f7"
   }
 }

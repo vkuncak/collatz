@@ -21,9 +21,9 @@ and [rebuild instructions](book/README.md#rebuild-and-check).
 [Coordinated](Collatz/Coordinated.lean) proves growth from counts of
 odd inputs, checks the 238-bit example through step 280 and proves that
 unbounded hits with $m\le100n$ would give an exponent $46/29$. It also
-verifies a modular stride and a lower bound on window size for words
-with a shared parity prefix. The [two finite Fourier arguments](../research_report/coordinated_climbs.md)
-are written proofs. Reproduce the [twelve axiom checks](coordinated_verification.txt)
+verifies the wide block variant with exponent $149/94$, a modular stride and a lower bound on window size for words
+with a shared parity prefix. The [finite Fourier arguments](../research_report/coordinated_climbs.md)
+are written proofs. Reproduce the [thirteen axiom checks](coordinated_verification.txt)
 with `lake build Collatz.Coordinated` and `lake env lean CheckCoordinated.lean`.
 
 ## Two long climbs

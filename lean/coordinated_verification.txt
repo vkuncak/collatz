@@ -10,3 +10,4 @@
 'Collatz.Coordinated.unbounded_of_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Coordinated.window_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Coordinated.window_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Coordinated.wide' depends on axioms: [propext, Classical.choice, Quot.sound]

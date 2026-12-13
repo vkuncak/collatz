@@ -14,3 +14,4 @@ open Collatz.Coordinated
 #print axioms unbounded_of_hits
 #print axioms window_step
 #print axioms window_lower
+#print axioms wide

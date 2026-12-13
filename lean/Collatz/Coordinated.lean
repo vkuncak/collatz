@@ -283,4 +283,28 @@ theorem window_lower {R M W n : Nat} {a x : Nat → Nat}
     omega
   simpa using inj.length_le_of_subset sub
 
+/-!
+## Giving a fall more possible positions
+
+The short initial climb is still the goal. One way to get more freedom
+is to make each block 516 steps long. A fall at any offset from 2
+through 513 leaves 515 odd inputs and gives 512 choices. Allow 513
+bits per block in the start. We still save three bits per fall.
+
+The extra three saved bits give the same factor $9/8$ as before, but
+we now spread this gain over more bits. Even allowing $100n$ preliminary
+steps, the exponent $149/94$ works. It exceeds $1.585$ by $1/9400$.
+
+The written argument tests all the choices together through short
+sums of complex phases. For one through six blocks with no preliminary
+steps, every interval of the required width contains a representative.
+It is open whether this continues for arbitrarily many blocks. The
+theorem below checks the implication from size and parity counts.
+-/
+
+theorem wide {x n m : Nat} (pos : 0 < x) (hn : 0 < n) (cap : m ≤ 100*n)
+    (size : x ≤ 2^(m+513*n)) (ones : m+515*n ≤ oddCount (m+516*n) x) :
+    x^149 < (walk (m+516*n) x)^94 := by
+  exact score (p := 94) (q := 55) pos size (by omega)
+
 end Collatz.Coordinated

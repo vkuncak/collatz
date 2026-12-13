@@ -70,3 +70,30 @@ distinction from stochastic models of maximum excursion. In particular
 526 of $16^{10}$ words work with $m=0$ when the initial offset is free.
 The deterministic question is whether **some** word works by $100n$
 for unbounded $n$. A uniform theorem for every word cannot do this.
+
+## A sufficient test at fixed initial length
+
+[Proof, arithmetic error analysis and code](../research_directions/coordinated-climbs-2026-12-13/PHASES.md).
+Widen the blocks to 516 steps, with 512 allowed positions per fall.
+Let $Q=2^{516n}$, $K=2^{3n+2}$. For $a=3^{-m}\bmod Q$, let $P(h,a)$
+be the average of $\exp(2\pi i haR/Q)$ over the shifted residues $R$.
+The product decomposition across blocks makes it possible to certify
+that the points $aR$ meet every open arc of length $2Q/K$ by checking
+
+$$
+ 81 K^3 \sum_{h=1}^{K-1}|P(h,a)|^4<1.
+$$
+
+The proof uses a sine polynomial supported in frequency below $K$.
+Distinct unordered pair sums of the offsets within each block give
+a fourth moment estimate conditional on the previously exposed bits.
+Over a full period at most a fraction $2^{21-5n}$ fail the test.
+A missed interval would require one common frequency with amplitude
+above $1/16$ on more than $n/4-1$ of the blocks.
+
+For $m=0$, integer estimates prove the test at $n=3,4,5,6$.
+Direct gap calculations prove coverage at $n=1,2$.
+The Lean theorem `wide` gives the power comparison with exponent
+$149/94=1.585+1/9400$ for hits with $m\le100n$ in this variant.
+The phase argument and numerical certificates are outside Lean.
+The averaging result permits every short initial length to fail.

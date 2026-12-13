@@ -1,7 +1,7 @@
 # A short start for many coordinated climbs
 
 13 December 2026. [PR #61](https://github.com/vkuncak/collatz/pull/61).
-[Density](DENSITY.md) · [Windows](WINDOW.md) · [Lean](../../lean/Collatz/Coordinated.lean)
+[Density](DENSITY.md) · [Windows](WINDOW.md) · [Fixed initial length](PHASES.md) · [Lean](../../lean/Collatz/Coordinated.lean)
 · [Exact counts](check.txt) · [Examples](examples.json).
 
 ## Target and score
@@ -107,12 +107,28 @@ needs at least $16^{\lfloor3n/20\rfloor}$ exponents, even if they can be
 chosen arbitrarily. It is necessary to exploit the choice of word in
 a linear window.
 
-[The twelve Lean checks](../../lean/coordinated_verification.txt) cover the
+[The thirteen Lean checks](../../lean/coordinated_verification.txt) cover the
 integer inequalities, block validation, preliminary odd run, 14-block
-witness, conditional implication, linear stride and common prefix
-counting principle. The Fourier arguments, the application to all
+witness, conditional implication, wide blocks, linear stride and
+common prefix counting principle. The Fourier arguments, the application to all
 completions of a fixed prefix and the complexity analysis are written
 mathematics.
+
+## A test directly at zero
+
+[The phase test](PHASES.md) allows 512 offsets in 516 steps per block.
+It guarantees coverage of **every** translate of the target interval.
+At $m=0$ this is checked for one through six blocks. For $n=6$,
+1,048,575 positive frequencies suffice to test a set of $512^6=2^{54}$
+patterns. The four largest cases use an integer upper bound for
+trigonometric sums. Run `python3 -B phases.py` with a C++17 compiler
+to reproduce [the certificate](phases.txt).
+
+The fraction of exponents failing the sufficient fourth moment test
+over a full period is at most $2^{21-5n}$. A missed interval forces
+one frequency below $2^{3n+2}$ to produce simultaneous bias across
+more than $n/4-1$ rows. For unbounded $n$, finding even one hit at
+$m\le100n$ in this version would give exponent $149/94>1.585$.
 
 ## Literature and scope
 
@@ -135,6 +151,7 @@ mathematics.
   The new guarantee concerns almost every size and many coordinated
   peaks. No priority claim is made.
 
-A promising next test is to study the first successful $m$ directly.
-Counting a larger fraction of a full period cannot settle the question
-unless one also controls how the failures cluster near its beginning.
+The next test is whether the simultaneous bias forced by a missed
+interval can persist for short initial lengths. The exact relation
+$3^{515}D_{j+1,i}=2^{516}D_{j,i}$ ties neighboring rows together,
+whereas the full-period bounds average over all the bits of a multiplier.

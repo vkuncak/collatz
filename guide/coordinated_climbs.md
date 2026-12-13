@@ -83,3 +83,28 @@ The difference is visible even at $n=3$. Fix the first fall at
 offset 2. No choice for the remaining two blocks works at $m=0$.
 A lead of five steps suffices. The [search](../research_directions/coordinated-climbs-2026-12-13/README.md)
 can reproduce both answers. Try allowing the first fall to move as well.
+
+## Letting all the falls move together
+
+Imagine putting all the possible starting residues on a circle.
+Can any gap between neighboring points be wide enough to hide our
+target interval? If every gap is shorter, we can use the answer even
+when we have no preliminary climb at all.
+
+Try wider blocks, each with 512 possible positions for its one fall.
+A direct drawing quickly gets unwieldy. Six blocks already give
+$512^6$ points. Instead, wrap the circle around itself $h$ times and
+look at the center of mass of the points on the unit circle. When the
+points spread out, the arrows from the origin tend to cancel. The
+useful fact is that the average arrow for all patterns is the **product**
+of the average arrows for the individual blocks. This holds because
+the starting residue is the sum of one choice from each block and
+adding angles multiplies their complex exponentials.
+
+The [phase test](../research_directions/coordinated-climbs-2026-12-13/PHASES.md) proves that if
+there is a gap of the required size, some wrapping number below
+$2^{3n+2}$ must produce appreciable alignment in many blocks together.
+The test plus direct gap checks establish coverage at $m=0$ for
+$n=1,\ldots,6$. If this continues for unbounded $n$, the wider blocks
+still give $149/94=1.585+1/9400$. The computation only proves those
+six sizes.

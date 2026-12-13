@@ -1,7 +1,7 @@
 {
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
   "modules": 125,
-  "public_declarations": 1327,
+  "public_declarations": 1328,
   "chapters": [
     {
       "module_count": 2,
@@ -35,15 +35,15 @@
     },
     {
       "module_count": 6,
-      "public_declaration_count": 45,
+      "public_declaration_count": 46,
       "source_coverage_exact": true,
-      "narrative_word_count": 1453,
+      "narrative_word_count": 1590,
       "proof_disclosure_count": 4,
       "solution_disclosure_count": 1,
       "manifest_sha256": "1a67f4fac61c0fc952a8bd1afabc705e3708f565cfbe5c7fe33a9ef34d3ce50a",
-      "html_sha256": "b2efc942b45c304198c2a1b8797cfd56b902e592b8675612a055344b4bb7af11",
+      "html_sha256": "c05b30012dfc9f70ae83fc00fb62653b3a0effa3cf3b8dd29448e818f4d4fd0a",
       "page": "Chapter03.html",
-      "expressions": 151,
+      "expressions": 156,
       "exercises": [
         "3.1"
       ]
@@ -171,6 +171,6 @@
   ],
   "index_sha256": {
     "index.html": "6bd2afe1270103ed83a7b0d6d85fce23c839a31d591d118a1f9825b37165fd46",
-    "lemma-index.html": "f26e4ce1292bc5f77a0a3f9efaeed06a5cb13b5abb8a6682a2d187cba7e411a5"
+    "lemma-index.html": "97975a9caa5f178d33fd89ba6af4d41dbcced67212fd15f0c331503e383e7216"
   }
 }

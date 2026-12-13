@@ -72,3 +72,26 @@ Thus some survivors contain $W$ for every sufficiently large $t$.
 The [direct construction](PADDING.md) gives linear overhead, a whole
 progression of starts and an exact test for fixed tails, independently
 of that estimate.
+
+## The two rate calculations
+
+The key meeting of the literatures is [Leen, Theorems C and
+6.1](https://doi.org/10.5281/zenodo.23268832) with [Alhawarat
+and Schimmelpfennig, Theorems 3.1, 3.2 and 3.8](https://doi.org/10.5281/zenodo.24998185).
+The critical geometric law has full entropy dimension. A single
+entropy inequality then forces their distinct-image root to equal
+their upper bound. [The deduction](ODD_RATE.md) gives a new
+comparison with their stated interval, and a second proof via
+[fixed-count residue sets](ENTROPY.md) gives the whole family of
+positive cost weights. Compare also [Garcia-Labiad, Theorem 1.5](https://doi.org/10.5281/zenodo.24295035)
+for the Rényi spectrum of the underlying measure. Full dimension
+does not imply positive Haar measure of a set of infinite paths
+or a bound on the worst individual root. Compare [Leen, Theorem 4](https://doi.org/10.5281/zenodo.23268829)
+and [rStation 229, §2](https://rstation.ai/problems/collatz/papers/229/v1).
+
+The [record calculation](RATE.md) adds a changing odd depth, a
+first-hit restriction, and the section at both ends. Neither a
+larger verified initial interval nor a stronger almost-all
+convergence theorem follows. Both root calculations concern
+nested limits. We have checked the stated versions and make no
+claim of priority.

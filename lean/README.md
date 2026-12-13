@@ -4,6 +4,35 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Inverse competition
+
+For the [record clock on 9n−1](../research_directions/inverse-competition-2026-12-13/README.md)
+write K for least sources of positive outputs at a given depth.
+
+| Lean module | What is verified |
+|---|---|
+| [Competition](Collatz/Competition.lean) | Nested K, the empty-intersection equivalence, powers-of-two families, 52 against 39 |
+| [StripOne](Collatz/StripOne.lean) | A balanced meeting and the sharp prefix bound −1 |
+| [Deficit](Collatz/Deficit.lean) | Prefix score and first word for a least shortcut failure |
+| [PositiveCompetition](Collatz/PositiveCompetition.lean) | A progression beaten at the next depth, for every depth |
+| [ValuationGate](Collatz/ValuationGate.lean) | The first valuation exclusion after an even input |
+| [Shadow](Collatz/Shadow.lean) | Signed integer inequality and the extremal cycle used in the tail test |
+| [ResidueProduct](Collatz/ResidueProduct.lean) | Affine numerator, cancellation and product of two residue codes |
+
+Reproduce the [axiom receipt](competition_verification.txt) with
+the following short incremental checks in this directory.
+
+```sh
+lake build Collatz.Competition Collatz.StripOne Collatz.Deficit Collatz.PositiveCompetition Collatz.ValuationGate Collatz.Shadow Collatz.ResidueProduct
+lean --version
+lake env lean CheckCompetition.lean
+```
+
+The [full tail test](../research_directions/inverse-competition-2026-12-13/PADDING.md), simple-arc correction,
+entropy arguments and exact rates use written proofs. The receipt
+lists 21 checks with at most the standard axioms. It requires
+neither a rerun of the large interval verification nor native evaluation.
+
 ## Prescribed first arrivals
 
 [`Ternary.prescribed`](Collatz/Ternary.lean) fixes a parity prefix

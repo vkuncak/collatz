@@ -180,3 +180,30 @@ Barina's computation.
 [Counting least sources](LOWER.md) gives a complementary lower
 bound on the survivor density. The comparison to manuscript 178
 is conditional on the stated result there. Our proof is independent.
+
+## Fourth checkpoint — exact exponential rates
+
+* [Ordinary odd map](ODD_RATE.md). Combining Leen's entropy theorem
+  and Alhawarat and Schimmelpfennig's counting formula identifies
+  the exact root $0.9613731257\ldots$, their upper endpoint. The
+  weight can vary. The relative counting range also increases.
+* [Fixed-count residue sets](ENTROPY.md). A self-contained
+  block argument proves the exact exponent. The underlying residue
+  product is formalized in [Lean](../../lean/Collatz/ResidueProduct.lean).
+* [First records](RATE.md). The exact root of $d(K_k)$ is
+  $0.8958590683\ldots$. The rate for the necessary additional
+  condition $P^k(n)\ge4n/9$ is only $0.8759303612\ldots$.
+  The difference is exponential, even though every fixed binary
+  factor can occur.
+
+Run `python3 -B check_rates.py` for the small exact comparisons.
+For all seven Lean modules see [the inventory](../../lean/README.md#inverse-competition)
+and [the axiom receipt](../../lean/competition_verification.txt).
+
+**Next test.** Follow a *specified* starting integer beyond its
+binary length. Its simple prefixes have to minimize the number of
+odd steps at every equal-balance endpoint. In the inverse residue
+description, study the time of the first shorter legal replacement
+along this particular sequence of targets. A uniform result needs
+control of the exceptional targets too. More precise population
+rates alone cannot supply it.

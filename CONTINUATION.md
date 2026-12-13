@@ -1,5 +1,21 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Applying ranking functions to whole returns
+
+Continue on [PR #60](https://github.com/vkuncak/collatz/pull/60).
+The [ranking note](research_directions/optimal-prefixes-2026-12-13/RANKING.md)
+follows Part XIV and guide §§4.40 and 7.6. Start with
+[the Lean inventory](lean/README.md#ranking-marked-returns).
+Keep the original start, absolute dates and source limit $B$ fixed.
+After $d$ dates without a new arrival, a visitor from $[1,B]$ in
+fewer than $d$ steps forces an explicit repetition. Low missed jumps
+on a sufficiently long constant interval without repetition are
+confined to six classes. Seek a bound on **high misses per such
+interval** using inverse paths whose available length grows with
+the interval. Any rank between misses must cover all connecting
+jumps. Keep the possible cycle case. All finite concatenations of
+the 27 growth words occur on unrestricted jumps.
+
 ## 13 December 2026 · Finite tuples and very sparse tests
 
 [PR #60](https://github.com/vkuncak/collatz/pull/60) now includes

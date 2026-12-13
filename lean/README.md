@@ -4,6 +4,29 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Ranking marked returns
+
+[The arithmetic ranking argument](../research_directions/optimal-prefixes-2026-12-13/RANKING.md)
+continues Part XIV. [JumpGrowth](Collatz/JumpGrowth.lean) bounds
+paths of $r$ jumps ending no lower than their start by $16r-5$ steps.
+[FloorRank](Collatz/FloorRank.lean) characterizes all missed decreases
+of an executable pair. [Arrivals](Collatz/Arrivals.lean) proves a
+second rank never increases, with a repetition witness for short
+visitors during a constant interval. [JumpBand](Collatz/JumpBand.lean)
+restricts low missed jumps on such intervals to six residues.
+The number of high misses per interval remains open.
+
+[The 27 axiom checks](jump_band_verification.txt) use only standard
+axioms for 22 results and one additional `native_decide` axiom for the five JumpBand
+results. [Two jump examples](CheckJumpBand.lean) use kernel
+reduction. Reproduce with Lean 4.37.0-rc1.
+
+```sh
+lake build Collatz.JumpBand
+lake env lean CheckJumpBand.lean
+python3 ../research_directions/optimal-prefixes-2026-12-13/check_jump_band.py
+```
+
 ## Finite tuples and sparse tests
 
 [Which sequences could need unbounded degree?](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md)

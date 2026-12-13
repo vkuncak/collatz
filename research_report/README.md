@@ -2,6 +2,13 @@
 
 [Read the 609-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
 
+**Follow-up to §95, outside this PDF.** [Ranking marked returns](../research_directions/optimal-prefixes-2026-12-13/RANKING.md)
+gives an executable pair, a rank on the set of incoming sources
+and a six-class restriction on low missed jumps. Read the
+[Lean scope](../lean/README.md#ranking-marked-returns) for the
+finite table and its axiom dependency. A uniform bound on missed
+decreases remains open.
+
 **Part XIV, pages 486–489**, continues the [605-page edition](https://github.com/vkuncak/collatz/tree/edcf37d97a57742d87ff505f150f6fa300dbbf1c/research_report). Read [the new sections](sections/finite_tuples.tex), [the tuple analysis](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md) and [the Lean inventory](../lean/README.md#finite-tuples-and-sparse-tests).
 
 | Pages | Question | Result |

@@ -1,9 +1,66 @@
-# Verification of the single-class edition
+# Verification of the sequences and least predecessors edition
 
-The [176-page PDF](collatz_research_guide.pdf) and [Markdown](collatz_research_guide.md)
+[PR #59](https://github.com/vkuncak/collatz/pull/59) now includes
+[185 pages](collatz_research_guide.pdf) and 118 numbered statements.
+S47–S50, D20–D21 and R10 distinguish Lean results, written arguments,
+explicit examples and asymptotic statements using external inputs.
+
+* [Guide validation](guide_validation.json) checked 698 relative links
+  to 456 unique targets and the hashes of 2,357 files outside the
+  guide at the [Part XI snapshot](https://github.com/vkuncak/collatz/tree/3d35831e7ecfed6d7f828d70311c48fd6f0471f2).
+  Four navigation files subsequently changed. The report catalogue
+  preserves all 519 statements and 495 proofs in 189 inputs.
+* [Selected page renders](visual_review.json) were inspected with
+  Poppler. Text bounds and repository paths were checked on every
+  page, covering 764 guide and 937 report links. The guide had one
+  underfull line in the earlier chronological approximants entry.
+  Neither build had overfull boxes, unresolved references or missing
+  characters.
+* The [incremental Lean checks](../lean/transitions_verification.txt)
+  list the dependencies of 16 declarations. Only the standard three
+  axioms occurred. No new high-cutoff interval check was attempted.
+  [The research log](../research_directions/shifted-runs-2026-12-12/README.md) links the
+  proofs and small Python checks for the counts, digits, mechanical
+  comparison and inverse records.
+
+## Return maps and interval edition
+
+The figures below describe the [archived guide](https://github.com/vkuncak/collatz/tree/5fa789f84dd7b5a8860a43b18c86b23c20943a84/guide).
+
+[PR #59](https://github.com/vkuncak/collatz/pull/59) expands the guide
+to [181 pages](collatz_research_guide.pdf) and 111 numbered results.
+[§3.10](parts/03_literature.md) compares the verification methods.
+[S43–S46](parts/04_sufficient_set.md) cover the shifted branch,
+record clock, lifting rule and interval theorem.
+
+* Checked the [187-input report catalogue](report_results.json) against
+  [the report checkpoint](https://github.com/vkuncak/collatz/tree/b1259e77e5164b436bc9c23fdebc13180fd88f77/research_report).
+  It contains 510 statements and 486 proofs. [Report validation](../research_report/report_validation.json)
+  preserves every previous statement and proof verbatim.
+* Reviewed the [sample renders](visual_review.json) and scanned both PDFs
+  for page overflow and corrupted text. All 665 local guide links in the
+  assembled Markdown resolve, covering 440 unique targets. Checked 731
+  repository links in the guide PDF and 922 in the report PDF against
+  the respective Git trees, using the verified base for live paths.
+* The [guide build](build_summary.json) uses Pandoc and TeX Live with
+  latexmk. There is one underfull box, no overfull boxes, missing
+  characters or unresolved references. The [validation](guide_validation.json)
+  checks the catalogues and all 2,333 files outside the guide at the
+  report snapshot, with three subsequent navigation updates.
+* The 102 bibliography entries comprise 73 inherited keys and 29
+  supplementary entries. The Williams reference moved into the report.
+* The [native comparison](../research_directions/certified-prefix-2026-12-12/timings.txt)
+  ran on cached imports alongside a C++ control. The extra axiom belongs
+  only to the optional measurement. The [interval](../lean/prefix_merge_verification.txt)
+  and [merger](../lean/prefix_lift_verification.txt) kernel receipts are
+  from the preceding research checkpoint. No lengthy Lean run or
+  external verification was repeated for this edition.
+
+## Earlier single-class edition
+
+The [previous 176-page PDF](https://github.com/vkuncak/collatz/blob/ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631/guide/collatz_research_guide.pdf) and [Markdown](https://github.com/vkuncak/collatz/blob/ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631/guide/collatz_research_guide.md)
 contain 107 numbered results, including conditional statements and corollaries.
-See the [build details](build_summary.json), [validation](guide_validation.json),
-[page review](visual_review.json) and [publication record](PUBLICATION.md).
+See [the previous verification record](https://github.com/vkuncak/collatz/blob/ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631/guide/VERIFICATION.md).
 
 ## Reading editions
 

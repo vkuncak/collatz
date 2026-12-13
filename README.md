@@ -7,13 +7,21 @@ and finite experiments keep their separate scopes.
 
 ## Read or run
 
-* [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [176-page PDF](guide/collatz_research_guide.pdf). Chapter 3 links to the [nine related-work notes](research_directions/related-work-notes-2026-12-12/README.md). Start at §3.12 for the density comparison, §§4.18–4.27 for sparse landings and induction, §§6.13–6.18 for modified maps, counting and first-passage times, and §9.2 for the next problem.
+* [Current research log](research_directions/shifted-runs-2026-12-12/README.md) · [Record map and sharp contractions](research_directions/shifted-runs-2026-12-12/CLOCKS.md) · [Explicit parity window](research_directions/shifted-runs-2026-12-12/WINDOW.md) · [Large runs across unrestricted switches](research_directions/shifted-runs-2026-12-12/SWITCHES.md). Working notes in [PR #59](https://github.com/vkuncak/collatz/pull/59) after the guide and report editions linked below.
+* [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [185-page PDF](guide/collatz_research_guide.pdf). Chapter 3 links to the [nine related-work notes](research_directions/related-work-notes-2026-12-12/README.md). Start at §3.12 for the density comparison, §§4.18–4.27 for sparse landings and induction, §§6.13–6.18 for modified maps, counting and first-passage times, and §9.2 for the next problem.
 * [One class of landing indices](research_directions/odd-landing-2026-12-12/README.md) · [Lean inverse](lean/Collatz/ClassImage.lean) · [Executable maps](lean/Collatz/SingleClass.lean). Convergence on $83\bmod128$ suffices. Restricting to targets of nondecreasing steps gives [111 progressions](research_directions/odd-landing-2026-12-12/TIGHTER.md). The stopping condition remains $20\bmod27$ or 1.
 * [Omitting every positive multiple of four](research_directions/three-halvings-2026-12-12/README.md) · [Lean dynamics](lean/Collatz/Retained.lean). The reduced map preserves convergence and the existence of positive cycles. This reduction changes the induction order. The numerically least failure could still start with three halvings.
-* [Research report](research_report/README.md) · [577-page PDF](research_report/collatz_ordinal_report.pdf). Part IX, §§65–78, develops the index map and the new results. Part VIII, §§51–64, covers the earlier comparison and first-return theorems.
+* [Research report](research_report/README.md) · [594-page PDF](research_report/collatz_ordinal_report.pdf). Part XI, §§82–85, studies exact first arrivals, ordinal ranks, least record paths and cycle words. Part X, §§79–81, covers the record clock, the Lean proof through $2^{22}$ and [verification costs](research_directions/certified-prefix-2026-12-12/COST.md). Part IX, §§65–78, develops the index map and the new results. Part VIII, §§51–64, covers the earlier comparison and first-return theorems.
 * [Lean project](lean/README.md) · [Formal cycle theorem](lean/Collatz/Hit.lean) · [First returns](lean/Collatz/Return.lean) · [Loop correspondence](lean/Collatz/Loops.lean). The project uses Lean 4.37.0-rc1 with the bundled standard library.
 * [Landing on natural indices](research_directions/landing-dynamics-2026-12-12/README.md) · [Lean proofs](lean/DYNAMICS.md) · [Cycle lower bound](research_directions/landing-dynamics-2026-12-12/CYCLES.md). See also [the sparse theorem](lean/Collatz/Sparse.lean) and [formal proofs about modified maps](lean/MODIFICATION.md).
 * [Resume here](CONTINUATION.md) · [Branch and review history](research_directions/BRANCHES.md).
+
+## Sequences and least predecessors
+
+* [Prescribed arrivals](research_directions/shifted-runs-2026-12-12/COUNTS.md) give every sufficiently late first arrival for each sufficiently large fixed odd count in any progression. [Lean verifies terminating growth words](lean/Collatz/Replay.lean).
+* [The digit argument](research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md) excludes every fixed window of substring counts as a strict ordinal rank, even across one genuine landing.
+* [Three records](research_directions/shifted-runs-2026-12-12/TRIPLE.md) give image density $3/19$ and least-source density $32/101$. [The uniform bound](research_directions/shifted-runs-2026-12-12/STRIP.md) controls every depth. The [formal scope](lean/README.md#sequences-and-record-predecessors) and [test receipt](lean/transitions_verification.txt) identify which claims are verified in Lean.
+* [The cycle comparison](research_directions/shifted-runs-2026-12-12/MECHANICAL.md) forces more than square-root many changes to every rotation of the balanced word along any family with growing least periods. Its asymptotic part uses external estimates.
 
 ## What is proved about cycles
 
@@ -118,7 +126,7 @@ charge-to-small-pair mechanism. The relative long-ascent estimate is now proved.
 
 ## Verify
 
-The [report validation](research_report/report_validation.json) records 1,269 source hashes and the comparison with the predecessor edition. The guide indexes 2,176 files outside its own directory and retains all 505 statement and 481 proof environments. Run `python3 guide/validate.py` for the assembled guide. See the [guide verification record](guide/VERIFICATION.md), [survivor checks](research_directions/survivor-constraints-2026-12-12/CHECKS.md), [affine checks](research_directions/affine-coalescence-2026-12-12/CHECKS.md) and [Lean replay commands](lean/README.md).
+The [report validation](research_report/report_validation.json) records 1,445 source hashes and the comparison with the predecessor edition. The guide indexes 2,357 files outside its own directory and retains all 519 statement and 495 proof environments. Run `python3 guide/validate.py` for the assembled guide. See the [guide verification record](guide/VERIFICATION.md), [survivor checks](research_directions/survivor-constraints-2026-12-12/CHECKS.md), [affine checks](research_directions/affine-coalescence-2026-12-12/CHECKS.md) and [Lean replay commands](lean/README.md).
 
 Use Python 3.10 or newer. From the repository root:
 

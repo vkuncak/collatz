@@ -10,9 +10,41 @@ A source-family result or conditional endpoint exclusion is an intermediate
 milestone; completion means a valid argument for every positive integer.
 Do not infer closeness to a proof from the number of intermediate results.
 
+## Maintaining the research record
+
+Include relevant literature and the relation to our results in the
+same checkpoints as new work. Refresh the report and guide at research
+milestones. For algorithm comparisons prefer short, bounded experiments
+with existing build artifacts. Native evaluation is welcome. Record its
+extra axiom separately from kernel reduction. Avoid long Lean runs to
+raise a cutoff when the question concerns the method.
+
 ## Current research priority
 
-Start with [the single-class map](research_directions/odd-landing-2026-12-12/README.md)
+Read [the 13 December checkpoint](CONTINUATION.md) and
+[the all-depth proof](research_directions/shifted-runs-2026-12-12/STRIP.md).
+For the $9n-1$ record clock follow one fixed putative least
+nonterminating index across depths. Its paths must be least
+representatives at every depth. Keep the actual inverse carries
+when seeking a smaller competing source. Consult the
+[formal scope](lean/README.md#sequences-and-record-predecessors)
+and guide S47–S50, D20–D21 and R10 before extending a claim.
+The general digit obstruction covers every fixed window.
+Any proposed new ranking must explain what extra information
+distinguishes the equal profiles.
+
+## Earlier shifted-run priority
+
+Read the [shifted-run research log](research_directions/shifted-runs-2026-12-12/README.md)
+and [latest assessment](research_directions/shifted-runs-2026-12-12/SPREAD.md#assessment)
+with the earlier guidance below. Keep the record clock at $9n-1$
+distinct from the first-return clock at $27k+20$. Even a complete
+set of local growth and reset formulas leaves uncontrolled switches.
+The explicit complexity window still needs a hypothesis on the
+specified source. Track that source when testing high-complexity
+paths beyond the initial binary precision.
+
+The preceding priority starts with [the single-class map](research_directions/odd-landing-2026-12-12/README.md)
 and guide §§4.26–4.27 and 9.2. S40–S42 represent nondecreasing
 first landings by a unique source in $83\bmod128$. For the resulting
 111 progressions keep the original size threshold and study the next

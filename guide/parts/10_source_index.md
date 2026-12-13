@@ -1,6 +1,6 @@
 # Complete component register
 
-This register covers every one of the **2,176 tracked files outside the guide directory** at baseline `27c546d45036738731a2209d131194b2eab386c1`, grouped into **131 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
+This register covers every one of the **2,357 tracked files outside the guide directory** at baseline `3d35831e7ecfed6d7f828d70311c48fd6f0471f2`, grouped into **137 components**. It includes retained historical and generated artifacts, not just active research. Counts are files, not independent results.
 
 The companion [source_index.md](source_index.md) lists every file; [source_manifest.json](source_manifest.json) records its Git blob, byte count and SHA-256. Chapter references are navigation hints, not a claim that the guide reproduces every specialized proof.
 
@@ -15,11 +15,13 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | Component and entry point | Files | Guide |
 |---|---:|---|
 | [research_directions](../research_directions/BRANCHES.md) | 1 | 8; 9 |
+| [adjacent-runs-2026-12-12](../research_directions/adjacent-runs-2026-12-12/README.md) | 9 | 4, 6, 9 |
 | [affine-coalescence-2026-12-12](../research_directions/affine-coalescence-2026-12-12/README.md) | 12 | 4–6, 9 |
 | [annulus-forward-mergers-2026-12-08](../research_directions/annulus-forward-mergers-2026-12-08/README.md) | 4 | 4; 7 |
 | [approximation-benchmark](../research_directions/approximation-benchmark/README.md) | 12 | 5 |
 | [approximation-height-diagnostics](../research_directions/approximation-height-diagnostics/README.md) | 9 | 5 |
 | [bounded-entry-carry-2026-12-08](../research_directions/bounded-entry-carry-2026-12-08/README.md) | 24 | 5 |
+| [certified-prefix-2026-12-12](../research_directions/certified-prefix-2026-12-12/README.md) | 18 | 3, 4, 9 |
 | [changing-slack-renewals-2026-12-08](../research_directions/changing-slack-renewals-2026-12-08/README.md) | 25 | 5 |
 | [chronological-approximants](../research_directions/chronological-approximants/README.md) | 16 | 5 |
 | [endpoint-height-selection-2026-12-08](../research_directions/endpoint-height-selection-2026-12-08/README.md) | 28 | 5 |
@@ -29,12 +31,14 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | [interior-block-phase-defects](../research_directions/interior-block-phase-defects/README.md) | 17 | 5 |
 | [landing-dynamics-2026-12-12](../research_directions/landing-dynamics-2026-12-12/README.md) | 11 | 3, 4, 6, 9 |
 | [occupation-and-switch-extensions-2026-12-08](../research_directions/occupation-and-switch-extensions-2026-12-08/README.md) | 17 | 5 |
+| [odd-landing-2026-12-12](../research_directions/odd-landing-2026-12-12/README.md) | 18 | 4, 6, 9 |
 | [orbit-code-separation](../research_directions/orbit-code-separation/README.md) | 16 | 5; 7 |
 | [phase-dictionary-units](../research_directions/phase-dictionary-units/README.md) | 14 | 5 |
 | [post-stopping-carry-2026-12-08](../research_directions/post-stopping-carry-2026-12-08/README.md) | 23 | 5 |
 | [precision-constrained-lattice-2026-12-08](../research_directions/precision-constrained-lattice-2026-12-08/README.md) | 30 | 5 |
 | [recursive-sufficient-set-2026-12-08](../research_directions/recursive-sufficient-set-2026-12-08/README.md) | 20 | 4; 7 |
 | [related-work-dyadic-holomorphic-2026-12-08](../research_directions/related-work-dyadic-holomorphic-2026-12-08/README.md) | 7 | 3; 8 |
+| [related-work-notes-2026-12-12](../research_directions/related-work-notes-2026-12-12/README.md) | 17 | 3; 8 |
 | [renewal-depth-budget-2026-12-08](../research_directions/renewal-depth-budget-2026-12-08/README.md) | 7 | 5 |
 | [report-reassessment-2026-12-08](../research_directions/report-reassessment-2026-12-08/README.md) | 17 | 8; 9 |
 | [residual-carry-lifting](../research_directions/residual-carry-lifting/README.md) | 14 | 5 |
@@ -45,6 +49,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | [separated-block-arithmetic](../research_directions/separated-block-arithmetic/README.md) | 11 | 5 |
 | [sequence-existence-literature-2026-12-08](../research_directions/sequence-existence-literature-2026-12-08/README.md) | 9 | 4; 7 |
 | [session-recovery-2026-12-08](../research_directions/session-recovery-2026-12-08/RECOVERY.md) | 3 | 8; 9 |
+| [shifted-runs-2026-12-12](../research_directions/shifted-runs-2026-12-12/README.md) | 43 | 4, 6, 9 |
 | [source-bit-forcing-2026-12-08](../research_directions/source-bit-forcing-2026-12-08/README.md) | 26 | 5 |
 | [source-carry-upper-bound-2026-12-08](../research_directions/source-carry-upper-bound-2026-12-08/README.md) | 25 | 5 |
 | [source-cofactor-relations-2026-12-08](../research_directions/source-cofactor-relations-2026-12-08/README.md) | 32 | 5 |
@@ -61,6 +66,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | [sufficient-set-residuals-2026-12-08](../research_directions/sufficient-set-residuals-2026-12-08/README.md) | 28 | 4; 7 |
 | [survivor-constraints-2026-12-12](../research_directions/survivor-constraints-2026-12-12/README.md) | 13 | 4–6, 9 |
 | [switch-defect-continuation-2026-12-08](../research_directions/switch-defect-continuation-2026-12-08/README.md) | 21 | 5 |
+| [three-halvings-2026-12-12](../research_directions/three-halvings-2026-12-12/README.md) | 17 | 4, 6, 9 |
 | [trajectory-bridges](../research_directions/trajectory-bridges/README.md) | 23 | 5 |
 | [tree-approximation-plan](../research_directions/tree-approximation-plan/README.md) | 8 | 5; 7 |
 
@@ -133,7 +139,7 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 |---|---:|---|
 | [research_report](../research_report/README.md) | 13 | all |
 | [history](../research_report/history/README-2026-12-07.md) | 44 | 8; 9 |
-| [sections](../research_report/sections/actual_parity.tex) | 183 | all |
+| [sections](../research_report/sections/actual_parity.tex) | 188 | all |
 
 ## Historical archive
 
@@ -162,5 +168,5 @@ The companion [source_index.md](source_index.md) lists every file; [source_manif
 | Component and entry point | Files | Guide |
 |---|---:|---|
 | [complex-explorer](../complex-explorer/README.md) | 3 | 8 |
-| [lean](../lean/README.md) | 55 | 2, 4, 6, 7, 9 |
+| [lean](../lean/README.md) | 109 | 2, 4, 6, 7, 9 |
 | [tools](../tools/check_consolidation.py) | 4 | 9 |

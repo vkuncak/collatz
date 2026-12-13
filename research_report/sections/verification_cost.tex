@@ -1,0 +1,89 @@
+\clearpage
+\section{What the computational cutoffs measure}
+\label{prefix:cost}
+
+\subsection{Holding the predicate fixed}
+
+The Boolean predicate for the preceding interval traverses 172,529 tree
+nodes. A single-threaded C++ translation with overflow checks counts
+42,395 tails requiring 624,891 extra shortcut steps. The same Lean
+proposition also admits a short \texttt{native\_decide} experiment.
+The original theorem continues to use kernel reduction.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Measurement through $2^{22}$ & Time\\
+\midrule
+Previous kernel-checked module build & 87 s\\
+Native tactic with ordinary cached imports & 331.8 ms\\
+Same tactic with compiled checker loaded & 9.44 ms\\
+C++ control, with counters and arithmetic checks & 1.77 ms\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tactic measurements are medians of five fresh processes, timing
+only the tactic. We compiled the existing Lean-generated C with
+\texttt{leanc -O3} and loaded its exported symbols. The control reports
+the median of 51 timings after warm-up. The machine exposed an AMD EPYC
+9V74. The earlier build includes elaboration and proof checking.
+Only the middle two rows measure the effect of loading the compiled
+checker under otherwise matched conditions. The native proof adds
+an axiom for the evaluated result. The kernel calculation has no such
+dependency, as the printed axiom lists show.
+\source{lean/CheckPrefixNative.lean}
+\source{research_directions/certified-prefix-2026-12-12/timings.txt}
+
+\subsection{Holding the worker fixed}
+
+\citet[Tables 8 and 9]{barina2025} times $2^{40}$ consecutive starts
+per work unit, including those removed by the sieve. The baseline
+already processes whole runs by counting trailing zero bits of $n+1$
+for odd inputs and of $n$ for even inputs. On a Threadripper 2990WX
+core the times in seconds are 5,643.9640 initially, 949.9505 with
+a 34-bit sieve, 320.4502 with grouped lifts and 220.0285 after the
+mod-9 sieve. The RTX 2080 Ti times are 12.8870 initially, 5.0535
+with a 24-bit sieve and 4.2248 with the mod-3 test. The improvements
+over the respective baselines are $25.65$ and $3.05$ times.
+
+The compiled Lean tactic covers approximately $4.45\cdot10^8$
+starts per second on its small example. The published GPU rate
+is about $2.60\cdot10^{11}$. A factor of about 585 in nominal
+throughput accounts for only part of the $2^{49}$ ratio of
+interval sizes. Covering $[0,2^{71})$ takes $2^{31}$ such work units.
+At the quoted rate this equals 287.5 GPU-years, versus 2.25 for
+$[0,2^{64})$. These are constant-rate illustrations. The project
+reports 12,395 CPU-years and 159 GPU-years across heterogeneous
+machines. Comparing these workloads cannot isolate the cost of a
+proof or predict performance at a different bit width.
+\source{research_directions/certified-prefix-2026-12-12/COST.md}
+
+\clearpage
+\subsection{Two checks before extending an interval}
+
+\paragraph{The state at the lookahead boundary.}
+Precomputed bit vectors in \citet[Section 4]{angeltveit2026}
+look ahead beyond the last unknown input bit. In the mod-3 merge
+test an odd step gives residue 2, and each subsequent halving
+switches the residue between 1 and 2. An initial stretch of halvings
+inside the lookahead inherits its state from \emph{before} the
+boundary. Carry the residue across it, or wait until a new odd
+step fixes the residue. The author's
+\href{https://github.com/vigleik0/collatz/commit/414cf394bedfd7739afd2430988b77bb0687fff5}{30 November 2026 correction}
+describes erroneous exclusions from assuming an even incoming run
+of halvings. We use no verification range from the preprint.
+
+\paragraph{Recursive sufficiency.}
+The smaller-source induction of \citet[Section 2]{ansari2025}
+is valid. A separate claim in Section 3 uses a family also enumerated
+by the later
+\href{https://github.com/xbarin02/collatz/blob/e98d0294a7ff77e783907e307a80e83b92f4a164/src/rs-worker/rs-worker.c}{recursive sufficiency worker}.
+For $x=4u+3$, Ansari's $F_n$ requires that the $n$ lowest
+ternary digits of $u$ lie in $\{0,1\}$. In the last step of the
+proof of Lemma 3.1 on page 478, $F'_n$ allows two free successive
+digits and $A'$ removes only the pair $(2,2)$. Eight pairs remain.
+The claimed equality $F_{n+1}=F'_n\setminus A'$ would leave just
+four. For $n=1$, the integer $27=4(20)_3+3$ lies on the right
+and fails the left condition. Thus this proof cannot justify the
+interval extension of Proposition 3.2 and Remark 3.1. The example
+refutes a set equality. It has no bearing on the earlier published
+$2^{71}$ computation.

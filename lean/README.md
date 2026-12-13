@@ -4,6 +4,66 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Prescribed first arrivals
+
+[`Ternary.prescribed`](Collatz/Ternary.lean) fixes a parity prefix
+and a ternary residue, then reaches a target coprime to 3 with one
+more odd input at every sufficiently late exact time.
+[`Replay.terminating`](Collatz/Replay.lean) realizes every finite
+expansion word on paths terminating under all five maps.
+[Read the precise quantifiers and build instructions](../research_directions/shifted-runs-2026-12-12/PASSAGE.md).
+
+## Sequences and record predecessors
+
+| Module in `Collatz` | Verified statements | Written extensions |
+|---|---|---|
+| [Subset](Collatz/Subset.lean) | `subset_sum_growth` and `subset_sum_mod` for any sequence of units | [Arbitrary progressions and both clocks](../research_directions/shifted-runs-2026-12-12/COUNTS.md) |
+| [WindowRank](Collatz/WindowRank.lean) | `segment`, `profile_eq`, `obstruction`, `no_rank` for an explicit 19-step witness and arbitrary well-founded relations | [All window lengths, polynomial valuations and genuine landings](../research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md) |
+| [TwoSided](Collatz/TwoSided.lean) | `two_sided`, `ordered`, `copy_cost` for finite arcs | [Cycle words and their separation](../research_directions/shifted-runs-2026-12-12/MECHANICAL.md) |
+| [Double](Collatz/Double.lean) | `Record.double_least`, `doubleCore_path`, `double_image_iff`, `double_conjecture_iff`, `doubleStep_contraction`, `triple_counterexample` | [Counting the three-step image and its least sources](../research_directions/shifted-runs-2026-12-12/TRIPLE.md) |
+| [Strip](Collatz/Strip.lean) | `Record.strip_exit`, `strip_growth`, `strip_compare` for the arithmetic of a reverse block | [Uniform path bound and computable densities at every depth](../research_directions/shifted-runs-2026-12-12/STRIP.md) |
+
+Reproduce the [axiom check](transitions_verification.txt) from this
+directory with the pinned Lean 4.37.0-rc1. These modules were checked
+incrementally using the existing imports. This command does not request
+a new interval verification.
+
+```sh
+lake build Collatz.Double Collatz.Replay Collatz.Subset Collatz.TwoSided Collatz.WindowRank Collatz.Strip
+lake env lean CheckTransitions.lean
+```
+
+## Absolute initial interval
+
+Import [`Collatz.PrefixMerge`](Collatz/PrefixMerge.lean) for the
+current theorems `Collatz.Prefix.reaches22` and `Collatz.Prefix.ordinary22`
+on all positive inputs through $2^{22}$. [The comparison with Barina](../research_directions/certified-prefix-2026-12-12/BARINA.md)
+includes [the replay](prefix_merge_verification.txt) and a separate
+[unequal-time lifting rule](Collatz/PrefixLift.lean).
+
+[`Collatz.Prefix.reaches20`](Collatz/Prefix.lean) proves convergence
+of the shortcut map on $1\le x\le2^{20}$, with the ordinary-map
+corollary `Collatz.Prefix.ordinary20`. Import `Collatz.Prefix`.
+See the [proof, reproduction commands and 64-bit scaling analysis](../research_directions/certified-prefix-2026-12-12/README.md)
+and [replay receipt](prefix_verification.txt).
+
+[The optional timing example](CheckPrefixNative.lean) imports the
+existing build. Its native axiom is confined to the benchmark.
+See [the measured comparison](../research_directions/certified-prefix-2026-12-12/COST.md)
+for the two ways of running the same tactic and the C++ control.
+
+## Record steps and shifted runs
+
+The [research log and full build commands](../research_directions/shifted-runs-2026-12-12/README.md#reproduce)
+cover the accelerated landing maps and a second sampling rule on
+$9n-1$. Use [`Record.step`](Collatz/Record.lean) for the first
+odd-excess record, [`Record.first`](Collatz/Inverse.lean) for its
+smallest predecessor on the positive range and
+[`Record.induced`](Collatz/Induced.lean) for the induced map on
+canonical inputs. The [clock comparison](../research_directions/shifted-runs-2026-12-12/CLOCKS.md)
+explains the relation to `Nine.step` and the older landing index.
+See [CheckShift.lean](CheckShift.lean) and [the kernel receipt](shift_verification.txt).
+
 ## Sparse visits
 
 The later [general theorem](Collatz/Sparse.lean) gives nested ternary

@@ -298,6 +298,28 @@ The independent [Lean 4.37 project](../lean/README.md) uses natural numbers in t
 
 The next symbolic research milestone is consequently specific: exhibit a complete residual transition system and prove either its well-founded progress under R9, or that every unresolved infinite branch fails ordinary positive-integer realization under R1. Existing one-block countdowns, low-complexity exclusions and finite language decisions are useful components. A new argument must connect them to all actual surviving sources and account for changes of block, counter resets and target transport.
 
+## 7.10. When a longer window cannot help
+
+A tempting Cantor normal form assigns powers of $\omega$ to digit patterns and uses their counts as coefficients. Longer windows retain more order. Could some fixed length suffice?
+
+**Theorem R10 (equal profiles across growth).** Fix a radix, a maximum window length $k$, a modulus and finitely many nonzero polynomial valuation tests over the relevant $\mathbb Q_p$. There are arbitrarily large pairs $n<m$ on one forward shortcut segment with identical counts of every digit substring of length at most $k$, identical first and last $k$ digits, length, residue and all the tested valuations. Separate pairs work across **a single genuine landing**, either in the section or directly on the index $F$. Any fixed number of landings works as well.
+
+For a small binary example, the 19 steps
+
+$$
+ 2^{21}+2^{12}+127\quad\longrightarrow\quad 2^{21}+2^{15}+127
+$$
+
+move an isolated one by three places. The short windows see a one and its surrounding zeros, but lose its position. [Lean checks](../lean/Collatz/WindowRank.lean) all counts through length seven in ordinary binary and six when the left marker replaces the leading one. The segment dips to 1,420,031, so this example on its own only excludes cutoffs up to that value.
+
+### The reusable argument
+
+Compare multiplication by $A=2^t$ and $B=3^o$. Track both carries as the input digits are read. Recording the last $k-1$ digits turns each edge into a difference of window counts. Summed over all edges the difference is zero. A closed walk of difference $v$ can be subtracted from sufficiently many copies of the whole graph. An Euler circuit of the remainder has difference $-v$. Thus digit blocks can **cancel** one another.
+
+The harder part is showing that the needed correction lies in this group. [Report §83](../research_report/sections/sequence_patterns.tex) uses coprime carry grids to show that every required difference is available. High digits set the common length and prefix, low digits enforce the trajectory, and a separated middle block cancels the count mismatch. The [full construction](../research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md) gives at least $b^N/N^C$ examples at each sufficiently large length $N$ in base $b$, for a constant $C$ depending on the tests. Grouping digits gives simultaneous examples for binary, octal and hexadecimal.
+
+No choice of ordinal codomain can distinguish identical profiles. [`WindowRank.obstruction`](../lean/Collatz/WindowRank.lean) proves this for any well-founded relation. The all-window construction is a written proof. It leaves open representations that retain the order of distant blocks, grow the window with the integer, or combine multiplicatively independent radices. It also leaves open a decrease at suitably chosen variable times.
+
 ## What termination of a return search gives
 
 The [general sparse theorem](../lean/Collatz/Sparse.lean) supplies an executable return for each index, including any index on a hypothetical nontrivial cycle. The rank or time bound used by one call can increase again on the following call. In particular S34 exhibits arbitrarily long increasing runs. The [modified map](../lean/Collatz/Modification.lean) has a different termination argument. From every start above 1 an actual value drops below the start within the allowed budget. Iterating this descent proves convergence for that modified map.

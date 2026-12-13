@@ -1,4 +1,8 @@
-# Related-work integration status — 8 December 2026
+# Related work on verification and return maps
+
+[Part X, §79](sections/shifted_sampling.tex) relates the shift to Williams's coordinates. [§80](sections/prefix_verification.tex) compares Hercher's adjacent-run identity with Roosendaal's and Barina's sieves. [§81](sections/verification_cost.tex) distinguishes the two levels of trust in Lean and reviews the lookahead correction in Angeltveit's implementation and the false set identity in Ansari's §3. [The mask files and arithmetic](../research_directions/certified-prefix-2026-12-12/BARINA.md) and [matched timings](../research_directions/certified-prefix-2026-12-12/COST.md) preserve the evidence behind these comparisons.
+
+## Related-work integration status — 8 December 2026
 
 This revision integrates the dyadic and holomorphic related work into the
 report sources through

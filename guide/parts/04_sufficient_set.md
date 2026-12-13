@@ -1281,6 +1281,112 @@ For the middle choice, encode $128m+83$ by $m+1$ and keep zero as zero. The resu
 
 There is also an [odd source for every target](../research_directions/odd-landing-2026-12-12/ODD.md), even for outputs $1\bmod3$. A [formal right inverse](../lean/Collatz/OddSection.lean) takes at most 25 shortcut steps and four odd steps back to the target. Both budgets are optimal. Other choices give the [optimal size in terms of the target](../research_directions/odd-landing-2026-12-12/SHARP_ODD.md) or [many predecessors at prescribed scales](../research_directions/odd-landing-2026-12-12/SPARSE.md). In particular, arbitrarily sparse odd selections are possible when we allow arbitrarily large sources.
 
+## Why shifting the index helps for one run
+
+**Proposition S43 (an exact growing branch).** For $q>0$ write $A(q)=8q-1$ and $B(q)=1536q-45$. For either compression of S40–S42, with step $R$ on the original index coordinates,
+
+$$
+F(A(q))=F(B(q))=9q-1,\qquad R(B(8q))=B(9q).
+$$
+
+The path from $27A(q)+20$ has parities $101$. The inverse in S41 gives $B(q)$ as the retained representative. Since $F(B(8q))=A(9q)$, normalization replaces this omitted growing source by $B(9q)$.
+
+Write $j+45=2^a3^b w$ with $\gcd(w,6)=1$. The identity $8(R(j)+45)=9(j+45)$ changes the coordinates to $(a-3,b+2,w)$. The sum $a+b$ drops even as the index grows. This is where the [coordinate idea of Williams](../research_directions/related-work-notes-2026-12-12/04-williams.md) helps. The shift comes from this particular branch.
+
+One can skip exactly $r$ such steps from $B(8^r u)$ when $8\nmid u$. At a switch the sum can increase. For example both compressions take $339$ to $1107$, raising the sum from 8 to 9. The [Lean construction](../lean/Collatz/Replay.lean) gives a stronger warning. Specify any finite sequence of choices between growth by a factor in $(2,3)$ and one in $(7,8)$. There are arbitrarily large retained starts realizing it with the same shifted valuations 7 and 1 throughout. The starting integer depends on the word.
+
+## A different clock at $9n-1$
+
+Start at $v=9n-1$ and add one to a running balance for each odd shortcut input, subtracting one for each even input. Compare the first positive-time visit to $8\bmod9$ with the first balance of $+1$. Stop either search early at 1 and return index zero.
+
+**Theorem S44 (record clock).** Both searches terminate. On positive indices they have the same two growing rules, $3n/2$ for even $n$ and $(9n+1)/8$ for $n\equiv7\bmod8$. For all other positive sources the first return satisfies $7(m+1)\le6(n+1)$ and the record satisfies $7m\le6n$, with $m$ the output. Convergence of all indices to zero for either map is equivalent to Collatz.
+
+For the record, any prefix with nonpositive balance and $e$ even steps, avoiding 1, multiplies $v+1$ by at most $(9/10)^e$. An odd step multiplies by $3/2$ and an even step avoiding 1 gives at most $3/5$. Such a prefix has length at most $2e$, proving termination. A record after the first step ends in two odd inputs, which return to residue 8. From an arbitrary start avoiding 1, two consecutive records force some adjacent odd inputs, giving entry to the section. See [the proofs of the bounds](../research_directions/shifted-runs-2026-12-12/CLOCKS.md) and [the exact decomposition](../research_directions/shifted-runs-2026-12-12/RECORD.md).
+
+At $n=21$, follow $188,94,47,71,107,161$. The first return ends at 71 with index 8. The record ends at 161 with index 18. Its smallest source is 12, the index at 107. The [canonical projection](../lean/Collatz/InducedBound.lean) satisfies $7C(n)\le4n$ whenever it strictly decreases, with equality here. A nontrivial shortcut cycle of least period $p$ with $q$ odd inputs has [least record period](../lean/Collatz/RecordPeriod.lean) $2q-p$.
+
+[Report §79](../research_report/sections/shifted_sampling.tex) records three further results with ordinary proofs.
+
+* On hypothetical cycles of increasing least shortcut period $N$, the number $J$ of visits to $20\bmod27$ satisfies $J/\log N\to\infty$.
+* For a fixed positive start the largest fixed number of odd runs can contain at most $1-1/\log_2 3+o(1)$ of the odd inputs in a growing window. Growth can still be spread among many short runs.
+* For fixed $A>0$, $K>1+A\log_2 3$, $L=\lfloor\log_2 x\rfloor$ and sufficiently large positive integer $x$, at most $AL$ distinct length-$L$ factors in the first $\lfloor KL\rfloor$ parity bits force a drop below $x$ within that window. The [threshold](../research_directions/shifted-runs-2026-12-12/WINDOW.md) is ineffective. The test needs the actual word beyond bit $L$.
+
+## How to check an absolute interval
+
+For this question induct on **all positive integers**. A smaller source can lie anywhere. A larger representative such as 4,435 for index 30 in S40 cannot be discharged by this induction alone.
+
+**Lemma S45 (two clocks on a whole progression).** Suppose $0<p<x$, $T^k(x)=T^t(p)$ and the first path has $d\ge0$ more odd inputs than the second. If $2^t3^d\le2^k$, every $x+2^k m$ with $m\ge0$ meets the trajectory of the strictly smaller $p+2^t3^d m$.
+
+Each endpoint moves by the same multiple of $m$, since each odd input contributes a factor of three after the input powers of two cancel. The inequality compares the two source strides. The [formal example](../lean/Collatz/PrefixLift.lean) gives
+
+$$
+T^{22}(22687+4194304m)=T^{14}(21535+3981312m).
+$$
+
+At $m=0$ the endpoint is 77,618. The difference in odd counts is five. This closes four classes modulo $2^{24}$ in a single argument. In the [complete mask comparison](../research_directions/certified-prefix-2026-12-12/BARINA.md), the standard mask retains 234,156 of the $2^{24}$ classes. The separate GPU mask retains 173,181. The inverse search using S45 leaves a subset of 172,868, eliminating 313 more. C++ and Python produced those counts. Lean proves S45 and the example.
+
+**Theorem S46 (initial interval).** Every positive start through $2^{22}=4,194,304$ reaches 1 under the shortcut and ordinary Collatz maps.
+
+The [Lean proof](../lean/Collatz/PrefixMerge.lean) uses a cheaper special case. If $x+1=2^a u$ with $a>0$, $u$ odd and $3^a u\equiv1\bmod4$, the first odd run ends with at least two halvings. By Hercher's adjacent-run rule from §3.10 and the discussion after S27,
+
+$$
+T^{a+2}(x)=T^{a+1}((x-1)/2)=T^{a+2}(x-1).
+$$
+
+One entire progression is settled by the previous integer. The remaining tree tests whole classes for descent. At a singleton the checker uses a smaller preimage or continues until the first drop, rejecting the check if the budget runs out. [Report §80](../research_report/sections/prefix_verification.tex) gives the induction and a separate lower bound. Even with the stronger 24-bit mask, initial mod-9 exclusions and the specified later-stage mergers, at least $1{,}689{,}937{,}342{,}306{,}752$ starts remain after 64 steps through $2^{64}$. One shared computation can still handle many survivors.
+
+## How much can a terminating path imitate?
+
+**Theorem S47 (terminating growth words, Lean).** Write down any finite string of zeros and ones. Interpret zero as a factor strictly between two and three and one as a factor strictly between seven and eight. There are arbitrarily large indices in $H$ realizing the string simultaneously under $F$, both compressions and both accelerations, from which all five maps reach zero. We can fix a total odd count and choose every sufficiently late exact first arrival time at 1 for the underlying shortcut trajectory.
+
+The older construction picked a start. The [strengthened proof](../lean/Collatz/Replay.lean) keeps a whole progression of them. For $\ell$ choices the physical stride is $2^{24(\ell+1)}3^5$. After the fixed binary prefix, the current state varies as $z+3^D m$. To finish at 1 in exactly $t$ more steps with one odd input, solve
+
+$$
+3(z+3^D m)+2^w=2^t .
+$$
+
+The odd input comes after $w$ halvings. Changing **where** that input occurs can fix all the missing ternary digits, since 2 generates the units modulo $3^{D+1}$. Choose $w<2\cdot3^D$. For large $t$ the path stays strictly above 1 until the end. See [`Ternary.prescribed`](../lean/Collatz/Ternary.lean) and [`Replay.terminating`](../lean/Collatz/Replay.lean). The start changes with $t$. For arbitrary progressions and odd counts see D20.
+
+## When the least predecessor stops iterating
+
+Return to S44 and the **record** map $P$ at $9n-1$. Each odd input earns one unit of balance and each even input spends one. The $k$-th record is the first time the balance reaches $k$, unless the orbit first reaches 1. Write $I(m)$ for the least positive predecessor of a positive output, zero if absent, and $I(0)=0$.
+
+**Theorem S48 (two records, Lean).** A positive $m$ is in the image of $P^2$ exactly when $I^2(m)>0$. Then $I^2(m)$ is its least two-step predecessor. For $D=I^2P^2$ and $V=DP$, termination of $V$ on the fixed points of $D$ suffices for Collatz. On those points every nonincrease under $V$ satisfies $27V(n)\le23n$, sharp at $27\to23$.
+
+The reason is a visit to the section at balance $-1$ inside a nonempty balanced prefix. It supplies the preceding canonical word on the same path. See [the argument](../research_directions/shifted-runs-2026-12-12/DOUBLE.md) and [the Lean declarations](../lean/Collatz/Double.lean). Now try one more step. We have $P^3(59)=36$, yet
+
+$$
+ I(36)=24,\qquad I(24)=16,\qquad I(16)=0.
+$$
+
+**Proposition S49 (three records).** For $k=1,2,3$ the positive image and the set $K_k$ of its least $k$-step sources have the following natural densities.
+
+| $k$ | Outputs of $P^k$ | Least sources $K_k$ |
+|---:|---:|---:|
+| 1 | $1/2$ | $2/3$ |
+| 2 | $1/4$ | $4/9$ |
+| 3 | $3/19$ | $32/101$ |
+
+Why does the last row change? Two possible inverse paths can survive together. Their normalized values are consecutive integers. A single ternary digit moves both, so the [five-state count](../research_directions/shifted-runs-2026-12-12/TRIPLE.md) keeps them together. The row follows by solving five linear equations. Lean verifies the counterexample to the third canonical inverse. The count is a written proof.
+
+## One bound for every record depth
+
+**Theorem S50 (bounded deficit).** If $n$ is the least source of a positive $k$-th record, no prefix through that record has more than **17 extra even inputs**. Both densities in the table are computable for every $k$, and
+
+$$
+ d(K_k)\le e^{-k/10}+(27/32)^k .
+$$
+
+The change of coordinates is useful here. Remove the last two canonical words and read backwards. If $b$ is the balance of the part read and $x$ is the current physical value, keep $Y=2^b x$. A whole block of inverse halvings followed by an inverse odd step has the simple form
+
+$$
+ Y\longmapsto(4Y-2^c)/3,\qquad 0\le c\le b+1 .
+$$
+
+When $b=k-2+16$, the available exponents cover a full period of 2 modulo 27. One more block suffices to return to a valid start. Two more blocks would cost more, because each multiplies $Y$ by at least $6/5$ and less than $4/3$. [Lean checks this arithmetic](../lean/Collatz/Strip.lean). [The written proof](../research_directions/shifted-runs-2026-12-12/STRIP.md) also explains the density bound. Fast records are rare among binary strings. Slow ones end low enough that distinct least sources run out of possible outputs.
+
+A least nonterminating source would belong to all $K_k$. The density estimate alone cannot eliminate that one source. A test for the absence of any predecessor at a given target may also run forever. The [formalization inventory](../lean/README.md#sequences-and-record-predecessors) lists what is checked.
+
 ## Reading and continuation map
 
 The sources below are the most direct entry points for continuing this chapter's work. Each separates ordinary proofs from finite validation and records the hypotheses that must survive reuse.

@@ -1,0 +1,281 @@
+\section{Least predecessors at any record depth}
+\label{seq:records}
+
+Use $P$ on the indices of $9n-1$ from \S79. The balance of a
+prefix is its odd count minus its even count. Stop at 1 with
+index zero, or at the first balance $+1$. Write $I$ for the
+least positive predecessor, zero if absent. A canonical word is
+$(01)^s1$. An input is canonical exactly when $v_2(3n-1)=2s$.
+For $m>0$ write $2m-1=3^s u$ with $3\nmid u$. Then
+$I(m)=(4^s u+1)/3$ for $u\equiv2\bmod3$ and zero otherwise.
+Write $K_k$ for the least sources of positive outputs of $P^k$.
+
+\begin{theorem}[Two successive records]
+For $m>0$ the two-step predecessor exists exactly when $I^2(m)>0$,
+and then its minimum is $I^2(m)$. Set $D=I^2P^2$, $V=DP$.
+On $K_2$ every nonincrease satisfies $27V(n)\le23n$, sharp at
+$n=27$. The assertion about $I^k$ fails for three records.
+\end{theorem}
+\begin{proof}
+The last canonical word of a successful record starts after a
+balanced prefix. If this prefix is nonempty its last excursion
+starts with 00. A lone 01 from the starting residue $2\bmod3$
+would end at $2\bmod9$, outside the section. At the first
+subsequent return to balance $-1$ the odd input is $2\bmod3$,
+either immediately after 00 or because the preceding step was
+odd. The output is $8\bmod9$. From there the next record is
+the end of the excursion. Its canonical suffix therefore puts
+the least predecessor of that endpoint on the path at balance
+$-1$. Applying this to the second record gives the claimed pair
+of canonical words. If its prefix was empty, use the first
+record's canonical suffix directly. The omitted balanced prefix
+can only contract. Thus the recovered source is least.
+
+In particular $P^2D=P^2$, $D^2=D$ and $V^i=DP^i$ for $i>0$.
+On $K_2\cup\{0\}$ the map $P^2$ conjugates $V$ to the restriction
+of $P$ to its two-step image. If $V(n)<P(n)$ on $K_2$, the
+deficit-one segment gives $8V(n)\le3P^2(n)+1$, hence
+$32V(n)\le27n+4$. For $13V(n)\ge11n$ both preceding records
+must attain the maximum multiplier $3/2$. Writing $n=4t$ gives
+$27t<8V(n)\le27t+1$, $t\le13$, $t\equiv5\bmod8$. Checking
+$t=5,13$ gives $13V(n)\le11n$, sharp at 52. Otherwise use the
+canonical formula. A contracting word has $s\ge2$. At $s=2$
+we have $32P(n)=27n+7$ with $n\equiv27\bmod32$. For $s\ge3$
+the shifted multiplier is at most $(3/2)(9/11)^3<27/32$.
+These give the claimed bound. Finally $P^3(59)=36$ but
+$I(36)=24$, $I^2(36)=16$, $I^3(36)=0$.
+\end{proof}
+\source{lean/Collatz/Double.lean}
+\source{research_directions/shifted-runs-2026-12-12/DOUBLE.md}
+
+\subsection{A common inverse coordinate}
+
+For $k\ge3$ put $L=k-2$. If $z=I^2(m)>0$, the remaining task
+is to reach $9z-1$ from a section point with total balance $L$
+and every prefix balance at most $L+1$. Indeed the two canonical
+words from $z$ then give a first hit of $k$. Trace backwards
+from $x=9z-1$, with reversed balance $b=0$, never allowing
+$b<-1$. At a block boundary set $Y=2^b x$. Undo $j$ even steps,
+then one odd step. Thus
+\[
+ c=b+1-j,\quad 0\le c\le b+1,\qquad
+ V=2^c(2^{j+1}x-1)/3=(4Y-2^c)/3.
+\]
+Keep integral units modulo 3. One can finish at a boundary when
+$b\ge L$ and $Y\equiv-2^L\bmod9$. Undoing $b-L$ halvings then
+gives $9n-1=Y/2^L$.
+
+\begin{theorem}[Uniform deficit]\label{seq:strip}
+For every $n\in K_k$ every prefix through its $k$-th record has
+at most 17 more even inputs than odd inputs. Both $K_k$ and
+$\operatorname{im} P^k$ have computable natural densities, and
+\[
+ d(K_k)\le\min\{18/(k+18),\ \exp(-k/10)+(27/32)^k\}.
+\]
+\end{theorem}
+\begin{proof}
+At $b=L+16$ choose $0\le w<18$ with
+$2^{L+w}\equiv4Y+3\cdot2^L\bmod27$. The exponent $c=L+w$
+is legal and yields a finish after one block. Every boundary
+has $x\ge5$, initially because $z\ge2$ and subsequently because
+the value is odd, prime to three and cannot visit 1. Hence
+$6Y/5\le V<4Y/3$. Two further blocks would give a larger
+source than this exit. A least path thus has $b\le L+17$,
+which proves the forward bound. The last two canonical words
+also satisfy it. The same comparison shows that success within
+$h$ blocks determines the minimum by depth $2h$.
+
+For the image calculation, depth $h$ uses $z\bmod3^h$.
+Adding $3^h$ changes the boundary value $Y_h$ by $9\cdot4^h$.
+Every legal child thus ranges over three classes modulo 9 with
+its fixed residue modulo 3 as the next ternary digit varies.
+In any undecided cylinder choose one live child. From its balance
+$b'$ choose $b'$ or $b'+1$ as next exponent by integrality.
+The next digit lets us prescribe the second child's residue
+modulo 3. Choose it to allow a further increase of balance by
+one. Continue upwards for $L$ such increases, prescribing the
+last residue $-2^L\bmod3$ and using a final digit to match it
+modulo 9. There is an accepted refinement within $J=L+2$ digits.
+The undecided proportion is at most
+$(1-3^{-J})^{\lfloor h/J\rfloor}$. Each pair of canonical suffix
+parameters $s,t$ contributes a target progression of density
+$3^{-s-t-2}$ on which $z$ advances by a power of two. Thus this
+limiting fraction is multiplied by $1/4$ for the outputs.
+
+For the sources, truncate the forward path at $u$ steps. On each
+successful binary class the two suffix words recover $z$ affinely.
+Compare inverse paths through depth $2u$ on each ternary refinement.
+All competing values are affine, so each comparison eventually
+stabilizes. Longer least paths avoid constant blocks of $k+17$
+bits in the strip $[-17,k-1]$. Their upper density is at most
+$(1-2^{1-(k+17)})^{\lfloor u/(k+17)\rfloor}$. This proves
+effective approximation. A fair binary walk from zero hits $k$
+before $-18$ with probability $18/(k+18)$ by the two-boundary
+recurrence, proving the first bound.
+
+If the path has fewer than $3k$ odd steps it reaches $k$ by
+time $5k$. The exponential moment of a fair walk bounds this
+probability by $e^{-k/5}(\cosh(1/5))^{5k}\le e^{-k/10}$,
+by conditioning on the first hit. Otherwise with $h\ge3k$ odd
+inputs its multiplier is $3^h/2^{2h-k}\le(27/32)^k$.
+For fixed $k$ use the affine formula up to a fixed large cutoff on
+$h$. Beyond it the shifted estimate $(3/2)^k(9/10)^{h-k}$ already
+suffices. Thus long paths from $n\le X$ have endpoints at most
+$(27/32)^k X+O_k(1)$. They are distinct for least sources.
+\end{proof}
+\texttt{Record.strip\_exit}, \texttt{strip\_growth} and
+\texttt{strip\_compare} check the block arithmetic in Lean.
+The all-depth path and density arguments are written proofs.
+\source{lean/Collatz/Strip.lean}
+\source{research_directions/shifted-runs-2026-12-12/STRIP.md}
+
+\subsection{The first failure of canonical inversion}
+
+\begin{proposition}
+The densities of $\operatorname{im} P^3$ and $K_3$ are $3/19$
+and $32/101$, respectively.
+\end{proposition}
+\begin{proof}
+Here $L=1$. Finish at the first opportunity. Until then $b\le2$,
+and $b=2$ implies $Y\equiv1\bmod3$. Indeed entering 2 requires
+a previous residue $4\bmod9$, since 7 would finish and 1 would
+give a multiple of three. This excludes a transition to 3.
+At $b=1$ a longer prefix would strictly contract at balance zero.
+At $b=2$ an alternative to the single halving has an extra even
+step and at least one odd step, hence shifted multiplier at most
+$(6/11)(9/11)<1/2$. Here every even input is at least ten,
+since 2, 4 and 8 cannot return and multiples of three are absent.
+So the first finish on a branch is least on that branch.
+Since $Y_0\ge17$, the depth-$h$ interval
+$[(4/3)^h(Y_0-4)+4,(4/3)^h(Y_0-1)+1]$ is strictly below the
+next one.
+
+Write $e=[b>0]$. The choices of $2^c$ are $1,2$ and additionally
+4 if $e=1$. Drop dead candidates and denote success by S and
+failure by X. Substitution in the block formula gives these
+three refinements per ternary digit.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+State & $Y\bmod9$ and flag & Children\\
+\midrule
+A & 1 & A B X\\
+B & 2, or 4 with flag zero & B C X\\
+C & 8 & A D S\\
+D & 4 with flag one & D E S\\
+E & consecutive candidates with residues 1 and 2 & B C E\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two children of D differ by one. Their residues move together
+through $(1,2),(4,5),(7,8)$. State E keeps this dependence.
+At least two of nine two-digit refinements decide from every
+state. Weight each digit by $t$ and each first success by one.
+The row equations give the initial series
+\[
+ G(t)=C(t)=\frac{t(1-t)^2}{1-3t+3t^2-3t^3+t^4}.
+\]
+Each successful cylinder of depth $h$ fixes one least prefix with
+$h$ odds and $h-1$ evens. It has ternary weight $3^{-h}$ and
+binary weight $2^{1-2h}$. On this binary class $z$ advances by
+$3^h$, so the two canonical source conditions have relative
+density $(2/3)^2$. On the target side their weight is $1/4$.
+Distinct first successes are disjoint, and the strip gives
+vanishing source tails. The two densities are $G(1/3)/4$
+and $8G(1/4)/9$.
+\end{proof}
+\source{research_directions/shifted-runs-2026-12-12/TRIPLE.md}
+
+\section{Distance from a balanced cycle word}
+\label{seq:mechanical}
+
+Set $\kappa=\log_2 3$. Halbeisen and Hungerb\"uhler's 1997
+extremum concerns a rational cycle objective at fixed counts.
+Here the question concerns changes to the actual integer parity
+word. Suppose a positive cycle has least period $N$, $O$ odd inputs,
+minimum $m$ and states $x_i$.
+
+\begin{lemma}[Two sides of a minimum]
+With $\lambda=\kappa-1$ and $R(u)=\log_2(1+2^\ell/u)$, the number
+of distinct cyclic length-$\ell$ factors is at least
+\[
+ \min\{N,\lceil R(m)\rceil+\lceil R(m+1)/\lambda\rceil-1\}.
+\]
+\end{lemma}
+\begin{proof}
+Equal factors force congruence of the two starts modulo $2^\ell$.
+Count starts in $[m,m+2^\ell)$ going both ways from the minimum.
+The backward multiplier is at most two and the forward multiplier
+of the shifted value at most $3/2$. Take at most one period.
+\end{proof}
+
+\begin{theorem}[Separation from mechanical words]
+Compare with any rotation of the upper mechanical word of slope
+$\rho=O/N$, whose letters are consecutive increments of
+$\lceil i\rho\rceil$. Let $H$ count mismatches and let an interval
+of $t$ consecutive cyclic positions cover them. Along any family
+with $N\to\infty$,
+\[
+ H/\sqrt N\to\infty,\qquad
+ \sum_i1/\log_2 x_i=o(H),\qquad
+ t\ge N/(2-1/\kappa)-o(N).
+\]
+These asymptotic bounds use the earlier finite complexity estimate
+and the qualified logarithm bound of Rhin~\citep{rhin1987}.
+\end{theorem}
+\begin{proof}
+Normalize the cumulative actual minus mechanical odd counts to
+minimum zero, writing $q_i$ for the height before input $i$.
+It is at most $H/2$. In the full-period affine equation ending
+at $i$, a suffix of length $u$ contains at most $\rho u+1+q_i$
+ones. With $\Lambda=N\ln2-O\ln3$ this gives
+\[
+ x_i\le\frac{N3^{1+q_i}}{2(1-e^{-\Lambda})},\qquad
+ N^{-13.3}\le\Lambda\le (1+\ln N)/3 .
+\]
+The upper bound sums the corrections $\ln(1+1/(3x_i))$ over
+distinct odd inputs.
+
+On any arc of length $g\to\infty$ with at most $B$ mismatches
+for fixed $B$, let $x$ be its first state. Logarithms vary by
+$O_B(1+\log g)$ by mechanical discrepancy, the drift
+$g\Lambda/N$ and the harmonic bound on the local corrections.
+At scale $\ell$ there are at most $(B+1)\ell+1$ factors, counting
+the $\ell+1$ mechanical possibilities and all starts touching an
+edit. For $\ell=\lfloor\varepsilon g\rfloor$ with $\varepsilon$
+small, a repeat forces $\log_2 x\gg_B g$ by binary divisibility.
+For $\log_2 x\le g$ the finite window estimate applies with
+guard $x^{1/2}$ throughout, giving
+$g\le\log_2 x+\kappa((B+1)\ell+1)+o(g)$.
+Letting $\varepsilon$ decrease gives $g\le\log_2 x+o(g)$.
+
+If $H=O(\sqrt N)$, then $\log_2\max x_i=O(\sqrt N)$.
+Averaging yields an arc of length $\lceil2\log_2\max x_i\rceil$
+with boundedly many mismatches, a contradiction. For the sum,
+partition one lap greedily into arcs of length
+$\lceil2\log_2 x\rceil$, truncating only the last one. The
+minimum tends to infinity since a given integer has at most one
+least period. On full arcs the mismatch counts tend uniformly
+to infinity. When all logarithms exceed half the initial one
+the arc contributes $O(1)$. Otherwise the same drift bound
+forces $\gg\log x$ mismatches and its weight is
+$O(\log x/\log m)$. Summation gives the second claim.
+
+The unchanged complement has constant height $q$. Splitting
+the edited interval at a minimum gives $q\le\rho a+1$ and
+$q\le(1-\rho)(t-a)+1$, hence $q\le1+\rho(1-\rho)t$.
+Apply the arc estimate to the complement if its length is a
+positive fraction of $N$. Since $\rho=1/\kappa+O(\log N/N)$
+this yields $N-t\le(1-1/\kappa)t+o(N)$.
+\end{proof}
+
+For the specific counts $N=217976794617$ and $O=137528045312$,
+the elementary height partition in the note gives at least
+740,726 changes, spanning at least 125,406,781,127 cyclic positions,
+without the external asymptotic estimates. These are necessary
+conditions only. Lean checks interval injectivity, growth and
+the local two-sided lemma. The cycle counts are written arguments.
+\source{lean/Collatz/TwoSided.lean}
+\source{research_directions/shifted-runs-2026-12-12/MECHANICAL.md}
+\source{research_directions/shifted-runs-2026-12-12/TWO_SIDED.md}
+\source{research_directions/shifted-runs-2026-12-12/WINDOW.md}

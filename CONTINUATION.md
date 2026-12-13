@@ -1,5 +1,125 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Sequences and least predecessors
+
+Continue on [draft PR #59](https://github.com/vkuncak/collatz/pull/59).
+The branch and merge base below are unchanged. [Report Part XI](research_report/README.md)
+at `3d35831` pins the research at `48e9ceb`. Start with guide S47–S50,
+D20–D21 and R10. These checkpoints follow the verification edition at
+`5fa789f`. The [short Lean checks](lean/transitions_verification.txt)
+and [scope table](lean/README.md#sequences-and-record-predecessors)
+cover only the named declarations.
+
+### What changed on revisiting earlier commits
+
+* `26a4fe8` kept one expanding lift. [The new proof](research_directions/shifted-runs-2026-12-12/PASSAGE.md)
+  keeps a progression and moves the final odd input to prescribe
+  every sufficiently late deadline on terminating starts.
+* The independent switches from `b90f53d` now give a
+  [count of exact first passages](research_directions/shifted-runs-2026-12-12/COUNTS.md)
+  on every progression. Expose the ternary constraint before
+  treating the remaining positions as independent.
+* The rewrite table through length five is superseded by
+  [arbitrary fixed digit windows](research_directions/shifted-runs-2026-12-12/WINDOW_RANK.md).
+  The failure persists with valuation features from the shifted-run work.
+  Try order-sensitive data or genuinely independent bases.
+* Applying `3f52536` on short arcs with few mismatches yields
+  [super-square-root separation](research_directions/shifted-runs-2026-12-12/MECHANICAL.md)
+  from a mechanical control. The finite examples use elementary
+  estimates. The asymptotic claims retain the external hypotheses.
+* `2aef8b9` gave the least predecessor of a record. [It works twice](research_directions/shifted-runs-2026-12-12/DOUBLE.md).
+  At three the inverse paths become correlated, giving
+  [densities $3/19$ and $32/101$](research_directions/shifted-runs-2026-12-12/TRIPLE.md).
+  A [single inverse exit](research_directions/shifted-runs-2026-12-12/STRIP.md)
+  now controls the balance deficit for every depth.
+
+### Next test on a fixed source
+
+If $n$ is the least nonterminating index for the $9n-1$ record
+map $P$, then for every $k$ it must be the least source of the
+positive output $P^k(n)$. Track the *same* $n$ in the inverse
+search at successive depths. Compare the known word to shorter
+competitors at the same output and allow different odd counts.
+After stripping the last two canonical words the competing
+coordinates are $Y'= (4Y-2^c)/3$. A candidate that wins at one
+depth excludes this source permanently. Prove a forced win or
+a structural restriction on the whole surviving sequence of
+choices. The density estimate alone has no such implication.
+Keep these records separate from $F$ at $27k+20$. A universal
+argument is still missing.
+
+## 12 December 2026 · Shifted runs and transitions
+
+[PR #58](https://github.com/vkuncak/collatz/pull/58) merged at
+`ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631`. Its tree matches
+second parent `6cd4be1273ab45ed930c36a2d6143a6a5c6a4bc6`.
+The [working branch](https://github.com/vkuncak/collatz/compare/main...research/shifted-runs-2026-12-12)
+`research/shifted-runs-2026-12-12` starts at this verified merge, with no
+imports. [Draft PR #59](https://github.com/vkuncak/collatz/pull/59) carries all
+checkpoints starting with `0d474d5`. The lead owns
+the acceleration instances, tests of global strategies, integration
+and publication. Parallel contributors own the shifted run identities,
+general acceleration, transition comparisons, valuation obstructions
+and Diophantine bounds.
+
+A short [matched timing experiment](research_directions/certified-prefix-2026-12-12/COST.md) in `0eb4a1f` uses the existing $2^{22}$ predicate. The median compiled native tactic took 9.44 ms versus 1.77 ms for a C++ control on the same small problem. It has a separate native axiom. Keep large kernel runs out of routine technique comparisons. [Report Part X](research_report/README.md) at `b1259e7` and [guide §§3.10, 4.28–4.30](guide/README.md) cover the shifted and record clocks, unequal-time mergers, work units, related work and scope of the measurements. The research goal is still a proof for the specified source beyond its initial binary precision.
+
+The [Barina comparison](research_directions/certified-prefix-2026-12-12/BARINA.md)
+extends the kernel proof in `c271f99` to $2^{22}$ for both maps.
+[The first-run pruning rule](lean/Collatz/PrefixMerge.lean) does most
+of the work of equal-time merging. [Unequal clocks](lean/Collatz/PrefixLift.lean)
+give witnesses for 313 additional classes beyond the public 24-bit
+GPU mask in a separate enumeration. For the specified combined filters
+at least 1,689,937,342,306,752 starts survive at 64 bits. Test shared
+proofs of longer lookahead beyond the source precision. Extra local
+tests alone have shown limited gains. Keep the gap in Ansari's §3
+induction separate from the published verification below $2^{71}$.
+
+After the distributed-growth construction in `c053280`, the
+[absolute prefix checkpoint](research_directions/certified-prefix-2026-12-12/README.md) on the same PR
+verifies all positive inputs through $2^{20}$ in Lean. The previous
+66-module replay is a historical receipt. The additional module
+[`Collatz.Prefix`](lean/Collatz/Prefix.lean) has its own kernel
+[replay](lean/prefix_verification.txt). The calculated node count
+at 64 bits rules out direct scaling on this machine. The follow-up above
+checks affine meetings before splitting further.
+
+Start with the [live research log](research_directions/shifted-runs-2026-12-12/README.md).
+The published research checkpoints on #59 run from `0d474d5` to
+`81e2793` before the finite stress family below. The
+[branch registry](research_directions/BRANCHES.md) lists their scopes.
+
+* The shift gives local termination and a general period projection.
+  [Arbitrary finite growth choices](research_directions/shifted-runs-2026-12-12/REPLAY.md)
+  survive both accelerations, even at constant shifted valuations.
+* [The new record map](research_directions/shifted-runs-2026-12-12/CLOCKS.md)
+  uses $9n-1$. Its clock samples the first positive excess of odd
+  over even steps. The smallest inverse, canonical induced map,
+  sharp contractions and exact cycle-period formula are formalized.
+  For a shortcut cycle with $p$ inputs and $q$ odd, the new period
+  is $2q-p$. Neither period is bounded above here.
+* The [cycle estimate](research_directions/shifted-runs-2026-12-12/TRANSITIONS.md)
+  and [explicit finite window](research_directions/shifted-runs-2026-12-12/WINDOW.md)
+  use ordinary Diophantine proofs. The cycle result is asymptotic
+  and the window leaves its starting-height threshold ineffective.
+  None of the nine residual tests met the low-complexity premise,
+  although every sample descended below its original target.
+* [The joint valuation bound](research_directions/shifted-runs-2026-12-12/SWITCHES.md)
+  allows arbitrary intervening switches. It limits concentration
+  among large runs and still allows growth spread among short ones.
+  See the [verification scope and commands](research_directions/shifted-runs-2026-12-12/README.md#reproduce)
+  for the 66-module Lean kernel replay and twelve Python checks.
+
+**Resume with the specified source.** [The finite stress family](research_directions/shifted-runs-2026-12-12/SPREAD.md)
+has distinct factors, bounded shifted valuations and growth through
+a horizon comparable to input bit length. Its initial integer varies
+with the word. For the [residual middle problem](research_report/sections/residual_bridge_problem.tex),
+retain the exact source after its initial ascent and compare the
+weighted numerator required by a backward suffix with the actual
+admissible numerators. Test at horizons beyond the source bit length.
+An interval hull or a bound on the two symbol counts alone cannot
+handle this example. There is still no universal descent proof.
+
 ## 12 December 2026 · Odd sources on the same section
 
 [PR #57](https://github.com/vkuncak/collatz/pull/57) merged at

@@ -1,6 +1,6 @@
 # Report result register
 
-The input graph of the 12 December report contains **184 TeX files**, **505 statement environments** and **481 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
+The input graph of the 13 December report contains **189 TeX files**, **519 statement environments** and **495 proof environments**. Definitions, examples and remarks are included among statements; these counts are not theorem or verification counts.
 
 This index preserves names, labels and source locations. [report_results.json](report_results.json) additionally contains the complete original TeX of every indexed statement and proof, at the baseline commit. It does not promote conditional implications, observations or definitions to unconditional theorems. Read the surrounding source for notation and hypotheses.
 
@@ -1009,6 +1009,40 @@ This index preserves names, labels and source locations. [report_results.json](r
 - **Theorem: Time to an almost bounded landing.** `land:clock`.
 - **Corollary: Slowly growing moduli.** unlabelled.
 - **Corollary: Power descent within the adaptive family.** unlabelled.
+
+## shifted sampling
+
+[Complete source](../research_report/sections/shifted_sampling.tex).
+
+- **Proposition: Local descent in shifted coordinates.** unlabelled.
+- **Proposition: A total record clock.** unlabelled.
+
+## prefix verification
+
+[Complete source](../research_report/sections/prefix_verification.tex).
+
+- **Lemma: Lifting two paths with different clocks.** unlabelled.
+- **Theorem: A kernel-checked interval.** unlabelled.
+- **Proposition: Survivors of the specified tests.** unlabelled.
+
+## sequence patterns
+
+[Complete source](../research_report/sections/sequence_patterns.tex).
+
+- **Lemma: Move one odd input.** `seq:one`.
+- **Corollary: Terminating growth words.** unlabelled.
+- **Theorem: Joint first passage.** `seq:counts`.
+- **Theorem: No fixed window suffices.** `seq:norank`.
+
+## record sequences
+
+[Complete source](../research_report/sections/record_sequences.tex).
+
+- **Theorem: Two successive records.** unlabelled.
+- **Theorem: Uniform deficit.** `seq:strip`.
+- **Proposition: (no optional title).** unlabelled.
+- **Lemma: Two sides of a minimum.** unlabelled.
+- **Theorem: Separation from mechanical words.** unlabelled.
 
 ## families parsers
 

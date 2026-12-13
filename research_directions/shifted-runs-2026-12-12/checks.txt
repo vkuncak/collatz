@@ -1,0 +1,66 @@
+
+check_dictionary.py
+1022 variable bases checked with repeated powers and later reuse
+UVUWVW with L=8, least start bit length 48
+UVUWVW with L=20, least start bit length 120
+UVUWVW with L=40, least start bit length 238
+UVUWVW with L=400, least start bit length 2400
+Six examples for the input-height qualification passed
+
+check_exit.py
+540 two-run first returns checked.
+Exact meetings, two neighbors, unmarked: 899095 37683 898230
+24 delayed examples checked at both clocks.
+
+check_joint.py
+10,000 starts with 130202 marks, including 25277 empty 26 runs and 68954 optional marks
+80 guarded inputs checked in both alignments
+
+check_obstruction.py
+primes [2, 3] period 1 lambda 32 steps 12 checked starts 4 X bits 596
+primes [2, 3, 5, 7, 13] period 12 lambda 32 steps 36 checked starts 48 X bits 1629
+
+check_plateau.py
+23146 word and factor-length pairs with a plateau and a repeated factor
+
+check_rational.py
+{'graphs': 1374, 'overlap': 688, 'truncated': 434, 'partial': 20, 'powers': 355, 'multiarc': 20, 'disjoint': 686}
+
+check_record.py
+First 50000 inputs {'decrease': 18750, 'A': 25000, 'B': 6250}
+Prescribed growth words checked 2048
+
+check_run.py
+10,000 parameters, six exact exit times through 1000 and the reset at 339 passed.
+
+check_spread.py
+k raw_bits start_bit_length F_increases R_increases
+1 38 56 6 5
+2 120 138 20 19
+3 328 346 56 55
+4 832 849 144 143
+5 2016 2034 352 351
+6 4736 4751 832 831
+7 10880 10897 1920 1919
+
+check_switches.py
+4476 selections, 54688 bridges, 643 runs past the endpoint
+
+check_transitions.py
+20,000 starts through ten returns or termination
+73919 selected stretches, 11807 segments with both shifts
+24 prescribed 101 blocks through length 200 passed
+
+check_window.py
+Word/length pairs, repeated, overlapping copies: 18434 7428 3450
+Checked multiplier, offset and power identities on 24 signed rational starts.
+r L p_L maximum passes_5L/2 first_drop_from_H_within_4L
+1 7 18 22 no 2
+2 19 58 58 no 31
+3 55 166 166 no 74
+4 163 490 490 no 435
+5 487 1462 1462 no 1330
+6 1459 4378 4378 no 4405
+7 4375 13126 13126 no 12694
+8 13123 39370 39370 no 36956
+9 39367 118102 118102 no 112069

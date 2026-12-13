@@ -634,3 +634,36 @@ At a new low of $P_t$ every summand before the factor $1/2$ is at most one. The 
 **Example from S34.** Write $q=\lceil349d/700\rceil+19$. The two starting progressions have steps $3^{q+3}$ and $3^{q+1}$. Both have about $3^{d-q}$ parameters up to constant factors. Thus $\ell/B\to351/700$ for both, and the theorem applies simultaneously after padding the parameter interval to a power of two. The two estimates alone give no reason for the paths to meet.
 
 The adaptive set has at most $O(M^{19/20})$ members in each interval of length $M$. Once the predicted size falls far enough that this count is small relative to the sample, a second counting argument rules out adaptive visits for a long interval on most trajectories. One strictly decreasing $G$ step then covers at least $351/665-o(1)$ of the predicted total number of ordinary landings, possibly after earlier adaptive steps. The fraction comes from $(351/700)/(19/20)$. The estimate permits exceptional inputs. Arbitrarily slowly growing targets on these thin samples remain open.
+
+## Prescribing both clocks in an inverse tree
+
+**Theorem D20 (exact first arrivals).** Choose any positive arithmetic progression and any positive target $y$ prime to 3. For every sufficiently large fixed odd count, every sufficiently late shortcut time occurs as a first arrival at $y$ from the progression. All earlier states can exceed $y$. In particular take $y=1$. A compatible parity prefix can be included by first intersecting with its binary class.
+
+The order of the choices is important. Write the stride as $2^k3^d q$ with $q$ prime to 6. Let $o$ count the odd inputs forced by the initial $k$ bits, and put $s=1+v_3(\operatorname{ord}_q 2)$, using order one at $q=1$. An odd count of $o+r$ suffices for every $r\ge s+q-1$. For $q>1$ a second sufficient threshold on $r$ is $s+\lceil 4\lceil\log_2 q\rceil\ln q\rceil$.
+
+Think of the $r$ odd positions as movable letters. The final one fixes the ternary congruence. Only $s-1$ preceding positions can affect which exponents are compatible with that last position modulo the order of 2 at $q$. The remaining positions can move independently. Switching any one of them from residue 0 to 1 adds a unit modulo $q$. Each switch adds a translate of the reachable set by a generator, enlarging it until full. [Lean proves the sequence lemma](../lean/Collatz/Subset.lean). To turn residues into letters, give the positions increasing representatives. Extra whole periods fit once the time is large enough.
+
+The [counting proof](../research_directions/shifted-runs-2026-12-12/COUNTS.md) gives a polynomial on each time class for all sufficiently late times. The degree is $r$. For $q=1$ the leading term for $t$ additional steps is
+
+$$
+ \frac{t^r}{r!\,2\cdot3^{d+o+r-1}}.
+$$
+
+Other factors of the modulus can bias this coefficient. For example at exactly two odd inputs and time $3\bmod6$, the relative leading counts for starts modulo 7 reaching 5 are $1,0,1,1,2,0,1$ in residue order. The bias falls exponentially in $r$ for fixed $q$. [Report §82](../research_report/sections/sequence_patterns.tex) gives the Fourier estimate and strict first-passage check. These are written arguments. S47 is the Lean case with one additional odd step and $q=1$.
+
+One can also prescribe any finite list of compatible residue observations at successively lower selected states, ending at 1. Work backwards and require every intermediate class to admit a value prime to 3. Choose the two step counts on each leg in any prescribed congruence classes. The result says how much freedom one has in **choosing** a starting point. It gives no density-one statement for starts below a fixed size.
+
+## Changes to the extremal cycle word
+
+**Theorem D21 (separation from the mechanical word).** Let a hypothetical positive cycle have least period $N$ and $O$ odd inputs. Compare its parity sequence with any rotation of the successive differences of $\lceil i O/N\rceil$. If $H$ letters differ and one cyclic interval of length $t$ covers the differences, then along any family with $N\to\infty$,
+
+$$
+ H/\sqrt N\longrightarrow\infty,\qquad
+ t\ge \frac{N}{2-1/\log_2 3}-o(N).
+$$
+
+This means the differing positions must span at least about 73 percent of a long period. It does **not** say that 73 percent of the letters differ.
+
+The basic sequence lemma is that distinct starting values in an interval of $2^\ell$ consecutive integers have different length-$\ell$ parity strings. [Lean proves it and the two-sided estimate](../lean/Collatz/TwoSided.lean). A mechanical sequence has at most $\ell+1$ such strings. Editing $B$ letters introduces at most $B\ell$ more. On long arcs with bounded $B$, this low complexity activates [the finite window](../research_directions/shifted-runs-2026-12-12/WINDOW.md). Such an arc from $x$ has length at most $\log_2 x$ up to a sublinear error. If $H=O(\sqrt N)$ then all bit lengths are $O(\sqrt N)$, and averaging produces a longer arc with bounded $B$.
+
+[The full proof](../research_directions/shifted-runs-2026-12-12/MECHANICAL.md) uses the external logarithm estimate specified there and the earlier Subspace Theorem argument. The threshold is ineffective. A separate elementary calculation for $N=217{,}976{,}794{,}617$ and $O=137{,}528{,}045{,}312$ forces at least 740,726 changes spanning at least 125,406,781,127 cyclic positions. [Report §85](../research_report/sections/record_sequences.tex) separates the finite and asymptotic claims.

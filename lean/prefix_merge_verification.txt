@@ -1,0 +1,9 @@
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+✔ [23/24] Built Collatz.PrefixMerge (87s)
+Build completed successfully (24 jobs).
+'Collatz.Prefix.merge_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Prefix.sieve_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Prefix.checked22' does not depend on any axioms
+'Collatz.Prefix.reaches22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Prefix.ordinary22' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Collatz.PrefixMerge

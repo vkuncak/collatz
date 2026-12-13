@@ -1,5 +1,5 @@
 {
-  "additional": 30,
+  "additional": 29,
   "baseline_bibliography_files": [
     "research_report/references.bib",
     "collatz_ordinal/expository_foundations/approximation/references_fragment.bib",
@@ -91,6 +91,51 @@
       "title": "On the fluctuations of sums of random variables II",
       "type": "article-journal",
       "volume": "2"
+    },
+    {
+      "URL": "https://arxiv.org/abs/2602.10466v1",
+      "author": [
+        {
+          "family": "Angeltveit",
+          "given": "Vigleik"
+        }
+      ],
+      "id": "angeltveit2026",
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "note": "See the correction to the lookahead implementation in commit 414cf394 of vigleik0/collatz",
+      "publisher": "arXiv:2602.10466v1",
+      "title": "An improved algorithm for checking the Collatz conjecture for all n < 2^N",
+      "type": ""
+    },
+    {
+      "DOI": "10.7546/nntdm.2025.31.3.471-480",
+      "URL": "https://nntdm.net/volume-31-2025/number-3/471-480/",
+      "author": [
+        {
+          "family": "Ansari",
+          "given": "Mohammad"
+        }
+      ],
+      "container-title": "Notes on Number Theory and Discrete Mathematics",
+      "id": "ansari2025",
+      "issue": "3",
+      "issued": {
+        "date-parts": [
+          [
+            2025
+          ]
+        ]
+      },
+      "page": "471-480",
+      "title": "Recursive sufficiency for the Collatz conjecture and computational verification",
+      "type": "article-journal",
+      "volume": "31"
     },
     {
       "DOI": "10.1090/S0025-5718-1995-1270612-0",
@@ -191,6 +236,29 @@
       "note": "Preprint, version 1. Compare Theorem 4.3 with Conjecture 3.1 in the journal article",
       "title": "An explicit near-conjugacy between the Collatz map and a circle rotation",
       "type": ""
+    },
+    {
+      "DOI": "10.1007/s11227-020-03368-x",
+      "URL": "https://doi.org/10.1007/s11227-020-03368-x",
+      "author": [
+        {
+          "family": "Barina",
+          "given": "David"
+        }
+      ],
+      "container-title": "The Journal of Supercomputing",
+      "id": "barina2021",
+      "issued": {
+        "date-parts": [
+          [
+            2021
+          ]
+        ]
+      },
+      "page": "2681-2688",
+      "title": "Convergence verification of the Collatz problem",
+      "type": "article-journal",
+      "volume": "77"
     },
     {
       "DOI": "10.1007/s11227-025-07337-0",
@@ -1700,6 +1768,23 @@
       "volume": "71"
     },
     {
+      "URL": "https://www.ericr.nl/wondrous/techpage.html",
+      "author": [
+        {
+          "family": "Roosendaal",
+          "given": "Eric"
+        }
+      ],
+      "id": "roosendaalTech",
+      "issued": {
+        "date-parts": []
+      },
+      "note": "Author’s technical description, accessed 12 December 2026",
+      "publisher": "The 3x+1 problem, technical details",
+      "title": "The convergence algorithm",
+      "type": ""
+    },
+    {
       "DOI": "10.1016/j.disc.2026.115167",
       "URL": "https://arxiv.org/html/2502.00948v5",
       "author": [
@@ -2349,9 +2434,9 @@
       "volume": "91"
     }
   ],
-  "inherited_unique": 68,
-  "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
-  "total": 98,
+  "inherited_unique": 73,
+  "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
+  "total": 102,
   "variants": {
     "Inselmann2024": [
       {
@@ -2376,7 +2461,7 @@
           "title": "An approximation of the collatz map and a lower bound for its average total stopping time",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2415,7 +2500,7 @@
           "title": "Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2486,7 +2571,7 @@
           "title": "The ubiquitous Prouhet–Thue–Morse sequence",
           "type": "chapter"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2515,7 +2600,64 @@
           "type": "article-journal",
           "volume": "2"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "angeltveit2026": [
+      {
+        "entry": {
+          "URL": "https://arxiv.org/abs/2602.10466v1",
+          "author": [
+            {
+              "family": "Angeltveit",
+              "given": "Vigleik"
+            }
+          ],
+          "id": "angeltveit2026",
+          "issued": {
+            "date-parts": [
+              [
+                2026
+              ]
+            ]
+          },
+          "note": "See the correction to the lookahead implementation in commit 414cf394 of vigleik0/collatz",
+          "publisher": "arXiv:2602.10466v1",
+          "title": "An improved algorithm for checking the Collatz conjecture for all n < 2^N",
+          "type": ""
+        },
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "ansari2025": [
+      {
+        "entry": {
+          "DOI": "10.7546/nntdm.2025.31.3.471-480",
+          "URL": "https://nntdm.net/volume-31-2025/number-3/471-480/",
+          "author": [
+            {
+              "family": "Ansari",
+              "given": "Mohammad"
+            }
+          ],
+          "container-title": "Notes on Number Theory and Discrete Mathematics",
+          "id": "ansari2025",
+          "issue": "3",
+          "issued": {
+            "date-parts": [
+              [
+                2025
+              ]
+            ]
+          },
+          "page": "471-480",
+          "title": "Recursive sufficiency for the Collatz conjecture and computational verification",
+          "type": "article-journal",
+          "volume": "31"
+        },
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2551,7 +2693,7 @@
           "type": "article-journal",
           "volume": "64"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2640,6 +2782,35 @@
         "source": "guide/additional_references.bib"
       }
     ],
+    "barina2021": [
+      {
+        "entry": {
+          "DOI": "10.1007/s11227-020-03368-x",
+          "URL": "https://doi.org/10.1007/s11227-020-03368-x",
+          "author": [
+            {
+              "family": "Barina",
+              "given": "David"
+            }
+          ],
+          "container-title": "The Journal of Supercomputing",
+          "id": "barina2021",
+          "issued": {
+            "date-parts": [
+              [
+                2021
+              ]
+            ]
+          },
+          "page": "2681-2688",
+          "title": "Convergence verification of the Collatz problem",
+          "type": "article-journal",
+          "volume": "77"
+        },
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
+        "source": "research_report/references.bib"
+      }
+    ],
     "barina2025": [
       {
         "entry": {
@@ -2665,7 +2836,7 @@
           "type": "article-journal",
           "volume": "81"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2695,7 +2866,7 @@
           "type": "article-journal",
           "volume": "121"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -2723,7 +2894,7 @@
           "type": "article-journal",
           "volume": "121"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
       }
     ],
@@ -2757,7 +2928,7 @@
           "type": "article-journal",
           "volume": "48"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2792,7 +2963,7 @@
           "type": "article-journal",
           "volume": "78"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2823,7 +2994,7 @@
           "type": "chapter",
           "volume": "317"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2854,7 +3025,7 @@
           "type": "article-journal",
           "volume": "56"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2884,7 +3055,7 @@
           "type": "article-journal",
           "volume": "61"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2917,7 +3088,7 @@
           "type": "article-journal",
           "volume": "196"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -2970,7 +3141,7 @@
           "type": "article-journal",
           "volume": "2"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -2996,7 +3167,7 @@
           "type": "article-journal",
           "volume": "2"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
       }
     ],
@@ -3081,7 +3252,7 @@
           "title": "Termination analysis of probabilistic programs through Positivstellensatz’s",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3104,7 +3275,7 @@
           "title": "Hensel’s lemma",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -3125,7 +3296,7 @@
           "title": "Hensel’s lemma",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "collatz_ordinal/expository_foundations/approximation/references_fragment.bib"
       }
     ],
@@ -3148,7 +3319,7 @@
           "title": "The p-adic expansion of rational numbers",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -3169,7 +3340,7 @@
           "title": "The p-adic expansion of rational numbers",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "collatz_ordinal/expository_foundations/dyadic/references.bib"
       }
     ],
@@ -3200,7 +3371,7 @@
           "type": "article-journal",
           "volume": "49"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3259,7 +3430,7 @@
           "type": "article-journal",
           "volume": "41"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3342,7 +3513,7 @@
           "type": "article-journal",
           "volume": "12"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3373,7 +3544,7 @@
           "type": "chapter",
           "volume": "23"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -3400,7 +3571,7 @@
           "type": "chapter",
           "volume": "23"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
       }
     ],
@@ -3430,7 +3601,7 @@
           "type": "article-journal",
           "volume": "25"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3468,7 +3639,7 @@
           "type": "article-journal",
           "volume": "155"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3530,7 +3701,7 @@
           "type": "article-journal",
           "volume": "16"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -3561,7 +3732,7 @@
           "type": "article-journal",
           "volume": "16"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_directions/structured-parity-approximation/paper173/geometry/references.bib"
       }
     ],
@@ -3596,7 +3767,7 @@
           "type": "article-journal",
           "volume": "90"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3657,7 +3828,7 @@
           "type": "article-journal",
           "volume": "26"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3685,7 +3856,7 @@
           "title-short": "Corrigendum to article 23.3.5",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3715,7 +3886,7 @@
           "title-short": "Set theory",
           "type": "book"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3742,7 +3913,7 @@
           "title-short": "jech-formal",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3772,7 +3943,7 @@
           "type": "article-journal",
           "volume": "349"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3926,7 +4097,7 @@
           "type": "article-journal",
           "volume": "92"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -3956,7 +4127,7 @@
           "type": "article-journal",
           "volume": "56"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -3984,7 +4155,7 @@
           "type": "article-journal",
           "volume": "56"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "collatz_ordinal/expository_foundations/dyadic/references.bib"
       }
     ],
@@ -4132,7 +4303,7 @@
           "type": "article-journal",
           "volume": "8"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -4169,7 +4340,7 @@
           "type": "article-journal",
           "volume": "8"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
       }
     ],
@@ -4227,7 +4398,7 @@
           "type": "article-journal",
           "volume": "9"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4257,7 +4428,7 @@
           "title": "Sturmian words",
           "type": "chapter"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -4285,7 +4456,7 @@
           "title": "Sturmian words",
           "type": "chapter"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "collatz_ordinal/expository_foundations/words/references_additions.bib"
       }
     ],
@@ -4310,7 +4481,7 @@
           "title": "A subspace criterion and factor-complexity barrier for Collatz parity words",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4341,7 +4512,7 @@
           "type": "article-journal",
           "volume": "8"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4425,7 +4596,7 @@
           "type": "article-journal",
           "volume": "60"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -4457,7 +4628,7 @@
           "type": "article-journal",
           "volume": "60"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "collatz_ordinal/expository_foundations/words/references_additions.bib"
       }
     ],
@@ -4491,7 +4662,7 @@
           "type": "article-journal",
           "volume": "62"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -4523,7 +4694,7 @@
           "type": "article-journal",
           "volume": "62"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "collatz_ordinal/expository_foundations/words/references_additions.bib"
       }
     ],
@@ -4579,7 +4750,7 @@
           "title": "A p-adic lower bound for a linear form in logarithms",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4608,7 +4779,7 @@
           "type": "article-journal",
           "volume": "96"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4650,7 +4821,7 @@
           "title": "An introduction to continued fractions",
           "type": "chapter"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -4690,7 +4861,7 @@
           "title": "An introduction to continued fractions",
           "type": "chapter"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "collatz_ordinal/expository_foundations/approximation/references_fragment.bib"
       }
     ],
@@ -4778,7 +4949,30 @@
           "type": "chapter",
           "volume": "71"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
+        "source": "research_report/references.bib"
+      }
+    ],
+    "roosendaalTech": [
+      {
+        "entry": {
+          "URL": "https://www.ericr.nl/wondrous/techpage.html",
+          "author": [
+            {
+              "family": "Roosendaal",
+              "given": "Eric"
+            }
+          ],
+          "id": "roosendaalTech",
+          "issued": {
+            "date-parts": []
+          },
+          "note": "Author’s technical description, accessed 12 December 2026",
+          "publisher": "The 3x+1 problem, technical details",
+          "title": "The convergence algorithm",
+          "type": ""
+        },
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4836,7 +5030,7 @@
           "title": "About rStation",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4861,7 +5055,7 @@
           "title": "Automatic, primitive, and nonprimitive parity in rational Collatz dynamics",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4886,7 +5080,7 @@
           "title": "Finite descent and superlinear factor complexity in rational Collatz dynamics",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4911,7 +5105,7 @@
           "title": "Height and periodic-dictionary complexity for rational Collatz trajectories",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4937,7 +5131,7 @@
           "title-short": "Drift certificates for Collatz residue avoidance",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4962,7 +5156,7 @@
           "title": "Inverse minima and escape to smaller Collatz sources",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -4987,7 +5181,7 @@
           "title": "Geometry, integer fibres, and dyadic equidistribution of the joint Collatz affine law",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5012,7 +5206,7 @@
           "title": "Finite approximation bounds for mechanical Collatz itineraries",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5038,7 +5232,7 @@
           "title-short": "Mahler’s reduction for the Collatz map",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5064,7 +5258,7 @@
           "title-short": "Binary windows of Collatz orbits are asymptotically invariant under \\times2 and \\times3",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5095,7 +5289,7 @@
           "type": "chapter",
           "volume": "1998"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -5124,7 +5318,7 @@
           "type": "chapter",
           "volume": "1998"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_directions/related-work-dyadic-holomorphic-2026-12-08/references.bib"
       }
     ],
@@ -5150,7 +5344,7 @@
           "title": "A minimal subsystem of the Kari–Culik tilings",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5186,7 +5380,7 @@
           "type": "article-journal",
           "volume": "117"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5211,7 +5405,7 @@
           "title": "Every positively realized fixed Thue–Morse valuation morphism starts on a cycle",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5291,7 +5485,7 @@
           "type": "article-journal",
           "volume": "10"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5321,7 +5515,7 @@
           "type": "article-journal",
           "volume": "30"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5351,7 +5545,7 @@
           "type": "article-journal",
           "volume": "35"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5379,7 +5573,7 @@
           "title-short": "Collatz, but stop at the drop",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5406,7 +5600,7 @@
           "title-short": "Up or down at every integer",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5437,7 +5631,7 @@
           "type": "article-journal",
           "volume": "21"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5467,7 +5661,7 @@
           "type": "article-journal",
           "volume": "11"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5494,7 +5688,7 @@
           "title": "Linear independence of logarithms of algebraic numbers",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       },
       {
@@ -5519,7 +5713,7 @@
           "title": "Linear independence of logarithms of algebraic numbers",
           "type": ""
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "collatz_ordinal/expository_foundations/approximation/references_fragment.bib"
       }
     ],
@@ -5559,7 +5753,7 @@
           "type": "article-journal",
           "volume": "16"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5585,7 +5779,8 @@
           "title": "A coordinate system for Collatz dynamics",
           "type": ""
         },
-        "source": "guide/additional_references.bib"
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
+        "source": "research_report/references.bib"
       }
     ],
     "yolcu2023": [
@@ -5621,7 +5816,7 @@
           "type": "article-journal",
           "volume": "67"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ],
@@ -5651,7 +5846,7 @@
           "type": "article-journal",
           "volume": "91"
         },
-        "snapshot": "27c546d45036738731a2209d131194b2eab386c1",
+        "snapshot": "3d35831e7ecfed6d7f828d70311c48fd6f0471f2",
         "source": "research_report/references.bib"
       }
     ]

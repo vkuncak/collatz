@@ -1,6 +1,67 @@
 # Consolidated branch map
 
-## 12 December 2026 · Odd sources on the same section
+## 13 December 2026 · Same PR and branch
+
+The lead maintained the single branch and integrated the additions
+below without branch imports. Parallel work covered the sequence
+lemma, terminating replays, digit corrections, record minima,
+cycle words and literature checks. The lead owns the joint counts,
+all-depth comparison, editions and publication. Each head was
+verified after push. The PR head is the live guide reference.
+
+| Commit | Scope |
+|---|---|
+| `5fa789f` | Reviewed interval and timing guide |
+| `6f9034d` | Lean exact first arrivals and terminating growth words |
+| `a5fb63a` | Counts in arbitrary progressions and Fourier bound |
+| `d9165e0` | Every fixed digit window, including genuine landings |
+| `26eda47` | Two-sided factors and distance from the mechanical word |
+| `d6a360f` | Two canonical records and exact densities at three |
+| `48e9ceb` | Deficit bound for every depth, densities and Lean checks |
+| `3d35831` | [Part XI](../research_report/README.md), §§82–85 |
+
+## 12 December 2026 · Shifted runs and transitions
+
+[PR #58](https://github.com/vkuncak/collatz/pull/58) merged at
+`ef9fc8a6dd8fdc7ba4e1d9495cfec8ce93b7b631`. Its tree matches
+second parent `6cd4be1273ab45ed930c36a2d6143a6a5c6a4bc6`.
+The [working branch](https://github.com/vkuncak/collatz/compare/main...research/shifted-runs-2026-12-12)
+`research/shifted-runs-2026-12-12` starts at this verified merge, with no
+imports. [Draft PR #59](https://github.com/vkuncak/collatz/pull/59) carries all
+checkpoints starting with `0d474d5`. The lead owns
+the acceleration instances, tests of global strategies, integration
+and publication. Parallel contributors own the shifted run identities,
+general acceleration, transition comparisons, valuation obstructions
+and Diophantine bounds.
+
+The same branch also carries the $9n-1$ record-clock development,
+local complexity bounds and the concentration theorem. The remote heads
+below were checked after each push.
+
+| Commit | Scope |
+|---|---|
+| `0d474d5` | Shifted run and least-failure threshold |
+| `bd1fcae` | Lean acceleration and least-period projection |
+| `26a4fe8` | Growth words and finite valuation obstruction |
+| `16490d1` | Exit tests, separated expansions and cycle consequence |
+| `eaa9081` | Two clocks with sharp contractions |
+| `2aef8b9` | Smallest predecessor, exact record period and joint estimate |
+| `fc3d1b7` | Canonical projection, periods and repeated-word estimate |
+| `3f52536` | Explicit window for integer starts |
+| `2d36553` | Rational extension and formal parse |
+| `81e2793` | Unrestricted switches and Lean replay |
+| `c053280` | Distributed growth and resumption notes |
+| `c271f99` | First absolute prefix proof through $2^{20}$ |
+| `4582b23` | Merger theorem, interval through $2^{22}$ and Barina mask comparison |
+| `0eb4a1f` | Matched Lean and C++ timings, published work units and lookahead correction |
+| `b1259e7` | Part X and the expanded report bibliography |
+
+The [certified prefix](certified-prefix-2026-12-12/README.md)
+extends the same branch with [the merger checker through $2^{22}$](certified-prefix-2026-12-12/BARINA.md),
+a separate Lean replay and survivor counts. The PR head is the live reference.
+See the [research log](shifted-runs-2026-12-12/README.md) and [continuation](../CONTINUATION.md).
+
+## Archive · #58 · 12 December 2026 · Odd sources on the same section
 
 [PR #57](https://github.com/vkuncak/collatz/pull/57) merged at
 `92f4d61ae7e02e8f8ba66d55f98e7e2d0732ddc7`, with the same tree as

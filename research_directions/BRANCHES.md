@@ -1,5 +1,18 @@
 # Consolidated branch map
 
+## 13 December 2026 · First-return optimization
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues on
+`research/inverse-competition-2026-12-13` from `48e0522` with
+no imports. The lead integrates [the direction](landing-weights-2026-12-13/README.md)
+and the [guide](../guide/landing_predecessors.md) and
+[report](../research_report/landing_predecessors.md) supplements.
+Parallel work checked Lean lemmas, sharpness constructions and
+inverse comparisons. Checkpoints are `e1cdced` (weights), `9e7d54b`
+(missed jumps), `521680d` (short visitors), `fb25217` (least
+predecessors), `43789be` (two-return obstruction) and `8df168a`
+(polynomial-time reconstruction).
+
 ## 13 December 2026 · Sparse returns and ordinal degree
 
 [PR #60](https://github.com/vkuncak/collatz/pull/60) continues from

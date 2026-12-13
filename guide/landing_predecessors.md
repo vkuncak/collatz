@@ -1,0 +1,89 @@
+# What is the smallest starting number for a given landing?
+
+Supplement to §§4.40 and 7.6, 13 December 2026. This page is
+separate from the published PDF. The question here is how **small**
+a starting number can be. All paths must be first visits. Among
+such paths we allow any number of shortcut steps.
+
+## From a missed decrease to a landing
+
+A long path can be sampled at each shortcut step $T$, at each of
+the ordered marks defining $J$, or on return to
+$S=27\mathbb N_0+20$. Use $L$ for the last map on actual
+values and $F$ on the indices. The value $27k+20$ has index $k$.
+Stop at 1 and code that stop by index zero.
+
+Tracking missed rank decreases on $J$ gives the same departure
+dates as on $T$ for the [floor rank](../research_directions/optimal-prefixes-2026-12-13/CYCLE_RANKS.md).
+One $F$ step may contain several such dates.
+At a landing $y=27f+20$ write $4f+3=3^dw$, $3\nmid w$.
+A single integer $d+1$ bounds the number of marks in the
+incoming interval shifted one step earlier. It also bounds the
+time of a growing return by $4d+3$ above the base through 32.
+[Proof and the boundary shift](../research_directions/landing-weights-2026-12-13/README.md).
+
+Why keep looking? Even alternating weights 1 and 3 permit
+[arbitrarily long runs of missed decreases](../research_directions/landing-weights-2026-12-13/NEGATIVE.md).
+The examples change the initial value. A
+[short competing path](../research_directions/landing-weights-2026-12-13/VISITOR.md) brings the original
+height back into the comparison through a factor for each halving.
+
+## Inverting one landing
+
+To find the smallest index mapping to $f>0$, replace **every
+factor of 3** in $4f+3$ by a factor of 2. Call the result
+$P=2^dw$. Take the first matching [table row](../research_directions/landing-weights-2026-12-13/rules.tsv)
+using at most eleven ternary digits of $P$. Its short prefix $U$
+leads to $3^{3-b}P-1$. Invert that prefix to get the source. The
+rest of the path has $d$ odd steps and the last two parities $0,b$.
+
+For $f=87$, $351=27\cdot13$ gives $P=104$. The matching row has
+$U=011$, $b=1$. The prefix ends at $9\cdot104-1=935$.
+Working backwards gives $935\leftarrow623\leftarrow415\leftarrow830$.
+The source index is 30. The full word is `01111101`.
+Index 4435 also reaches 87, but 30 is smallest. Every such
+minimum has at most **eleven halvings** in its first return.
+[Why the first matching row wins](../research_directions/landing-weights-2026-12-13/MINIMUM.md).
+
+## Inverting two landings
+
+Try the target index $29\,787\,490\,175$. The first line below
+uses the smallest available predecessor twice. The second minimizes
+the starting index over the whole pair.
+
+| Choice | Source index | Intermediate index | Target index |
+|---|---:|---:|---:|
+| Greedy | 111577100831 | 125524238435 | 29787490175 |
+| Optimal | 19884107 | 211822152360 | 29787490175 |
+
+The larger intermediate has $4k+3=3^{25}$. Replacing 25 factors
+of 3 by 2 makes its own predecessor cheap. Even keeping a list
+of small predecessors growing as a power of the target can
+[miss every optimum](../research_directions/landing-weights-2026-12-13/TWO.md).
+
+The [exact algorithm](../research_directions/landing-weights-2026-12-13/RECONSTRUCT.md) uses the target
+and a range of possible return times to recover those large
+intermediates. The key is to bound the small additive term in
+the path formula and find it by divisibility. Work grows
+polynomially in the number of bits of the target.
+
+```sh
+cd research_directions/landing-weights-2026-12-13
+python3 -B least.py 87
+python3 -B two.py 29787490175
+```
+
+At target index zero the minimum index is zero. The section
+calculation for a literal visit to 20 is a different question.
+When testing a hypothetical cycle, the cheapest predecessor may
+start outside it. The test can exclude the least failing input
+in a basin without excluding a point of the cycle itself.
+
+## What to carry forward
+
+The [report supplement](../research_report/landing_predecessors.md)
+records the proof dependencies and literature. The main open step
+is to control the same source through more returns. The lower
+bound on a one-return cost does not transfer to the two-return
+cost. The [Lean inventory](../lean/README.md#two-first-returns)
+separates formal statements from finite certificates.

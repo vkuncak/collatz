@@ -2,6 +2,12 @@
 
 [Read the 609-page report](collatz_ordinal_report.pdf) · [Start with the guide](../guide/README.md) · [Resume the investigation](../CONTINUATION.md)
 
+**[First-return predecessors and inverse optimization](landing_predecessors.md)**
+continues Part XIV outside the PDF. It includes the sharp bound of
+eleven even steps for the least predecessor, the failure of greedy
+descent and the polynomial-time inverse for two landings. See the
+[proofs](../research_directions/landing-weights-2026-12-13/README.md) and [Lean scope](../lean/README.md#two-first-returns).
+
 **Follow-up to §95, outside this PDF.** [Ranking marked returns](../research_directions/optimal-prefixes-2026-12-13/RANKING.md)
 gives an executable pair, a rank on the set of incoming sources
 and a six-class restriction on low missed jumps. [The cycle and

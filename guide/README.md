@@ -8,6 +8,7 @@ The **13 December 2026** edition includes sparse returns, finite tuples, finite 
 
 | Goal | Guide | Full argument |
 |---|---|---|
+| Find the least source of one or two landings | [Worked supplement to §§4.40 and 7.6](landing_predecessors.md), outside the PDF | [48 rules](../research_directions/landing-weights-2026-12-13/MINIMUM.md), [two-return algorithm](../research_directions/landing-weights-2026-12-13/RECONSTRUCT.md) and [report supplement](../research_report/landing_predecessors.md) |
 | Apply rule removal to arithmetic returns | Follow-up to §§4.40 and 7.6, outside the PDF | [Rank and six-class theorem](../research_directions/optimal-prefixes-2026-12-13/RANKING.md), [cycles and landings](../research_directions/optimal-prefixes-2026-12-13/CYCLE_RANKS.md) and [Lean checks](../lean/README.md#ranking-marked-returns) |
 | Locate exceptional visits and test an ordinal rank | §§3.16, 4.39–4.40 and 6.24, S59–S62 and D26 | [Excursions](../research_directions/optimal-prefixes-2026-12-13/HYDRA.md), [finite tuples](../research_directions/optimal-prefixes-2026-12-13/TUPLES.md) and [Lean](../lean/README.md#finite-tuples-and-sparse-tests) |
 | Compare a single source with all shorter rivals | §§4.36–4.38, S55–S58 | [Optimality](../research_directions/optimal-prefixes-2026-12-13/README.md), [examples](../research_directions/optimal-prefixes-2026-12-13/BEYOND.md) and [Lean](../lean/README.md#optimal-prefixes) |

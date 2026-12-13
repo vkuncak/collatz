@@ -2,6 +2,8 @@
 
 ## 13 December 2026 · Exact two-return optimization
 
+[Guide example](guide/landing_predecessors.md) · [Report supplement](research_report/landing_predecessors.md) · [Checkpoints](research_directions/BRANCHES.md)
+
 [PR #60](https://github.com/vkuncak/collatz/pull/60) continues with
 [the reconstruction theorem](research_directions/landing-weights-2026-12-13/RECONSTRUCT.md).
 Use polynomial time in the target's bit length to compute the

@@ -97,3 +97,20 @@ bit length. It is especially important to test how far genuine
 finite examples extend before treating that scale as a source
 of rigidity. No efficient search through all such prefixes has
 been established.
+
+## What survives past the input bits?
+
+[Two constructions](BEYOND.md) answer this for finite examples.
+Infinitely many power-of-two indices minimize **both** source and
+time past $4/3$ of their bit length by a logarithmic margin.
+Indices with just two ones can exhibit any prescribed parity
+factor after the bit length while retaining both minima.
+[Prefix counts](UNIFORM.md) show that imposing both minima does
+not change the earlier exponential rate. With the physical floor
+the rate has an additional $k^{-3/2}$ factor, using the specified
+external manuscript for the matching lower bound.
+
+The next constraint to study is the structure of **two** paths
+that can merge. See [the signed orbit and mismatch tests](EDIT.md).
+The [Lean inventory](../../lean/README.md#optimal-prefixes)
+identifies the precise formal scope.

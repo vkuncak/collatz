@@ -1,3 +1,31 @@
+def CollatzAnalysis.SubspaceAtTwo : Prop :=
+∀ (I : Finset ℕ) (L : CollatzAnalysis.Form) (r : ℕ),
+  L.1 ≠ 0 →
+    0 < r →
+      ∃ K exceptions,
+        ∀ (u h U H t : ℕ) (f : ℕ → CollatzAnalysis.Column),
+          0 < u →
+            u ≤ 2 ^ U →
+              K < u * 3 ^ h →
+                u * 3 ^ h ≤ 2 ^ H →
+                  (∀ i ∈ I, (f i).valid ∧ (f i).val ≤ u * 3 ^ h) →
+                    2 ^ t ∣ CollatzAnalysis.evalForm I L (u * 3 ^ h) f →
+                      r * (U + ∑ i ∈ I, (f i).cost) + H < r * t →
+                        ∃ E ∈ exceptions, CollatzAnalysis.relation I E (u * 3 ^ h) f
+def CollatzAnalysis.kappa : ℝ :=
+CollatzAnalysis.lg 3
+def CollatzAnalysis.best : ℕ → ℕ → ℕ :=
+fun j y => sInf {x | Collatz.InS x ∧ Collatz.orbit Collatz.landing j x = y}
+def CollatzAnalysis.greedy : ℕ → ℕ → ℕ :=
+fun j y => Collatz.orbit (CollatzAnalysis.best 1) j y
+def CollatzAnalysis.beta : ℝ :=
+1 - 1 / CollatzAnalysis.kappa
+def CollatzAnalysis.PurePowerBound : ℕ → Prop :=
+fun j =>
+  ∃ C,
+    0 < C ∧
+      ∀ (y : ℕ),
+        Collatz.InS y → ↑(CollatzAnalysis.greedy j y) ≤ C * ↑(CollatzAnalysis.best j y) * ↑y ^ CollatzAnalysis.beta
 CollatzAnalysis.absent_anchor {I : Finset ℕ} {E : CollatzAnalysis.Form} {X : ℕ} {f : ℕ → CollatzAnalysis.Column}
   (large : 0 < X) (small : ∀ i ∈ I, (CollatzAnalysis.mass I E + 1) * (f i).val ≤ X)
   (vanish : CollatzAnalysis.evalForm I E X f = 0) : E.1 = 0
@@ -139,3 +167,23 @@ CollatzAnalysis.greedy_log_gain (h : ℕ) :
                     CollatzAnalysis.lg (CollatzAnalysis.best (h + 3) y) +
                   C
 'CollatzAnalysis.greedy_log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.next_height {x : ℕ} (mem : Collatz.InS x) (other : ¬∃ n, x = Collatz.peak n) :
+  CollatzAnalysis.lg (4 * Collatz.landing x + 1) ≤ CollatzAnalysis.kappa * CollatzAnalysis.lg (x + 2) ∧
+    (CollatzAnalysis.lg (4 * Collatz.landing x + 1) = CollatzAnalysis.kappa * CollatzAnalysis.lg (x + 2) ↔
+      Collatz.FirstHeights.RunnerUp x)
+'CollatzAnalysis.next_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.next_power {x : ℕ} (mem : Collatz.InS x) (other : ¬∃ n, x = Collatz.peak n) :
+  ↑(4 * Collatz.landing x + 1) ≤ ↑(x + 2) ^ CollatzAnalysis.kappa ∧
+    (↑(4 * Collatz.landing x + 1) = ↑(x + 2) ^ CollatzAnalysis.kappa ↔ Collatz.FirstHeights.RunnerUp x)
+'CollatzAnalysis.next_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.top_power {x : ℕ} (mem : Collatz.InS x) :
+  ↑(4 * Collatz.landing x + 1) ≤ 3 ^ (2 - CollatzAnalysis.kappa) * ↑(x + 1) ^ CollatzAnalysis.kappa ∧
+    (↑(4 * Collatz.landing x + 1) = 3 ^ (2 - CollatzAnalysis.kappa) * ↑(x + 1) ^ CollatzAnalysis.kappa ↔
+      ∃ n, x = Collatz.peak n)
+'CollatzAnalysis.top_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.greedy_two_upper {y : ℕ} (hy : Collatz.InS y) :
+  CollatzAnalysis.lg (CollatzAnalysis.greedy 2 y) - CollatzAnalysis.lg (CollatzAnalysis.best 2 y) ≤
+    CollatzAnalysis.beta * CollatzAnalysis.lg y + 40
+'CollatzAnalysis.greedy_two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.pure_power_iff (j : ℕ) : CollatzAnalysis.PurePowerBound j ↔ j ≤ 2
+'CollatzAnalysis.pure_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,12 @@
 import CollatzAnalysis
 
+#print CollatzAnalysis.SubspaceAtTwo
+#print CollatzAnalysis.kappa
+#print CollatzAnalysis.best
+#print CollatzAnalysis.greedy
+#print CollatzAnalysis.beta
+#print CollatzAnalysis.PurePowerBound
+
 #check CollatzAnalysis.absent_anchor
 #print axioms CollatzAnalysis.absent_anchor
 #check CollatzAnalysis.eliminate_dvd
@@ -42,3 +49,13 @@ import CollatzAnalysis
 #print axioms CollatzAnalysis.pair_lower
 #check CollatzAnalysis.greedy_log_gain
 #print axioms CollatzAnalysis.greedy_log_gain
+#check CollatzAnalysis.next_height
+#print axioms CollatzAnalysis.next_height
+#check CollatzAnalysis.next_power
+#print axioms CollatzAnalysis.next_power
+#check CollatzAnalysis.top_power
+#print axioms CollatzAnalysis.top_power
+#check CollatzAnalysis.greedy_two_upper
+#print axioms CollatzAnalysis.greedy_two_upper
+#check CollatzAnalysis.pure_power_iff
+#print axioms CollatzAnalysis.pure_power_iff

@@ -42,6 +42,11 @@ upper exponent and both kinds of lower bound from
 [the shortest-path examples](../research_directions/word-growth-2026-12-13/SHORTEST.md).
 Only the upper exponent uses `SubspaceAtTwo`.
 
+[Heights.lean](CollatzAnalysis/Heights.lean) proves the two sharp
+real-power bounds for a single landing and all equality cases.
+`pure_power_iff` proves the exact change at depth three for inverse
+optimization. These theorems need no external hypothesis.
+
 Read [the statements and axiom checks](verification.txt) together.
 A parameter of a theorem appears in its type, outside the list reported
 by `#print axioms`. The checks do not supply that parameter.

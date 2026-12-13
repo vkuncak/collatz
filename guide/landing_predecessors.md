@@ -175,3 +175,14 @@ To see the precise difference between the two optimizations open
 `best j` minimizes over the starts of whole paths. `greedy j`
 iterates `best 1`. The lower bounds use the former only through
 the fact that one explicitly constructed rival is eligible.
+
+## A constant works at exactly the first two positive depths
+
+Write $m_j(y)$ for the smallest start after optimizing the whole
+path, and $m=m_1$. Then
+$$
+ \exists C_j>0:\ \forall y\in S,\quad m^j(y)\le C_jm_j(y)y^\beta
+$$
+holds if and only if $j\le2$. The [complete Lean theorem](../lean-mathlib/CollatzAnalysis/Heights.lean)
+combines the one-return upper bound with the extra logarithm.
+It uses no external theorem about linear forms.

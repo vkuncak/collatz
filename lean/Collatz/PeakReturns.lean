@@ -42,13 +42,9 @@ theorem half_after (n : Nat) :
 
 /-- The intermediate residues after the initial fall are 10, 2,
 17 and 26. All further rises stay at residue 26. -/
-theorem second_run {y u r w : Nat} (mem : InS y) (first : y = 2*u)
-    (hr : 3 ≤ r) (div : u+1 = 2^r*w) (last : 3^r*w % 4 = 1) :
-    gap y = r+3 ∧ 4*landing y+1 = 3^r*w ∧ InS (landing y) := by
-  have odd : w%2 = 1 := by
-    have := show 3^r*w%2=1 by omega
-    rw [Nat.mul_mod, Nat.pow_mod, show 3%2=1 from rfl, Nat.one_pow] at this
-    omega
+theorem second_prefix {y u r w : Nat} (mem : InS y) (first : y = 2*u)
+    (hr : 3 ≤ r) (div : u+1 = 2^r*w) (odd : w%2 = 1) :
+    gap y = r+3 ∧ landing y = walk 2 (3^r*w-1) := by
   have pow := Nat.sub_add_cancel hr
   rw [← pow,Nat.pow_add,Nat.mul_comm (2^(r-3)),Nat.mul_assoc] at div
   unfold InS at mem
@@ -66,13 +62,23 @@ theorem second_run {y u r w : Nat} (mem : InS y) (first : y = 2*u)
   have mul : 3^(r-3)*(27*w) = 3^r*w := by
     rw [← Nat.mul_assoc,show 27 = 3^3 from rfl,← Nat.pow_add,pow]
   rw [mul] at e
+  exact ⟨by omega,by rw [a.2,b.2,c.2,d.2,e.2]⟩
+
+theorem second_run {y u r w : Nat} (mem : InS y) (first : y = 2*u)
+    (hr : 3 ≤ r) (div : u+1 = 2^r*w) (last : 3^r*w % 4 = 1) :
+    gap y = r+3 ∧ 4*landing y+1 = 3^r*w ∧ InS (landing y) := by
+  have odd : w%2 = 1 := by
+    have := show 3^r*w%2=1 by omega
+    rw [Nat.mul_mod, Nat.pow_mod, show 3%2=1 from rfl, Nat.one_pow] at this
+    omega
+  obtain ⟨time,eq⟩ := second_prefix mem first hr div odd
   have ret : 4*landing y+1 = 3^r*w := by
-    rw [a.2,b.2,c.2,d.2,e.2]
+    rw [eq]
     change 4*T (T (3^r*w - 1))+1 = _
     unfold T
     split <;> split <;> omega
   have dz : 27 ∣ 3^r*w := Nat.dvd_trans (Nat.pow_dvd_pow 3 hr) (Nat.dvd_mul_right _ _)
-  exact ⟨by omega,ret,by unfold InS; omega⟩
+  exact ⟨time,ret,by unfold InS; omega⟩
 
 /-!
 ## Two independent choices

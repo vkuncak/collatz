@@ -270,3 +270,20 @@ landings, with a constant depending on the number of jumps.
 second landing to arrange that all these extra jumps have the
 shortest possible gap. The same freedom also changes the
 [worst error in greedy inversion](landing_predecessors.md#does-greed-work-when-every-jump-is-as-short-as-possible).
+
+## A second sharp family on the landing clock
+
+For a single jump from $S$, the largest family is
+$x=3\cdot2^{6n+4}-1$. It attains
+$4L(x)+1=3^{2-\kappa}(x+1)^\kappa$. What happens when we exclude
+all these starts? The next [sharp inequality](../research_directions/word-growth-2026-12-13/HEIGHTS.md)
+is particularly easy to remember,
+$$
+ 4L(x)+1\le (x+2)^\kappa .
+$$
+Equality means $x=2^{18n+14}-2$, starting at 16382. Instead of
+starting the climb immediately, first halve $x$ to get a number
+whose binary digits are all ones. This explains the change from
+$x+1$ to $x+2$. The two inequalities concern a single landing.
+We have seen why repeating the jump can already introduce
+an additional logarithm at the second visit.

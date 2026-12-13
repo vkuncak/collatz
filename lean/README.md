@@ -36,6 +36,11 @@ greedy jumps have gap three. See the [six](peak_returns_verification.txt)
 and [seven](shortest_fork_verification.txt) axiom checks and
 [the order comparison](../research_directions/word-growth-2026-12-13/SHORTEST.md).
 
+[FirstHeights](Collatz/FirstHeights.lean) supplies the integer cases
+for [two sharp real-power bounds](../lean-mathlib/CollatzAnalysis/Heights.lean),
+including the second equality family $2^{18n+14}-2$. See the
+[case checks](first_heights_verification.txt) and [proof](../research_directions/word-growth-2026-12-13/HEIGHTS.md).
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

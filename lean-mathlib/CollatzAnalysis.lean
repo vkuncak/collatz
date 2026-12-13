@@ -1,1 +1,1 @@
-import CollatzAnalysis.Greedy
+import CollatzAnalysis.Heights

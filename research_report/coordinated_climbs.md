@@ -254,3 +254,15 @@ checks the exact return and size tests in each interval of
 $2^{r+D+2}$ peak parameters for second run length $r\ge3$ and any
 $D$ prescribed bits. This accounts for both size and later
 compatibility in a single construction.
+
+## A second sharp envelope
+
+For starts in $S$ outside $3\cdot2^{6n+4}-1$,
+$4L(x)+1\le(x+2)^\kappa$. Equality holds precisely for
+$x=2^{18n+14}-2$. [The proof](../research_directions/word-growth-2026-12-13/HEIGHTS.md) charges
+the first fall separately, giving $16(z+1)\le27(x+2)$ at first
+entry to residue 26. The odd cofactor of $z+1$ is at least 27,
+which cancels the remaining constant exactly.
+[Heights.lean](../lean-mathlib/CollatzAnalysis/Heights.lean)
+now checks the previous sharp envelope and this improvement with
+both equality classifications.

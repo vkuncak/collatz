@@ -10,7 +10,7 @@
 <main><h1>Lemma index</h1><p>Browse theorems by chapter. Documentation appears alongside the Lean statements when available. Select a Lean name to open the checked declaration.</p>
 <div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
 <label>Chapter <select id="lemma-chapter"><option value="">All chapters</option><option value="Chapter01.html">1. Two ways to count steps</option><option value="Chapter02.html">2. A return map modulo 27</option><option value="Chapter03.html">3. How high can we climb?</option><option value="Chapter04.html">4. Search with a certificate</option><option value="Chapter05.html">5. Sparser sets of visits</option><option value="Chapter06.html">6. Smaller sources for a return</option><option value="Chapter07.html">7. Changing the sampling rule</option><option value="Chapter08.html">8. Records and competing histories</option><option value="Chapter09.html">9. Optimal prefixes</option><option value="Chapter10.html">10. Ranking selected excursions</option><option value="Chapter11.html">11. Counting marks on a cycle</option></select></label></div>
-<p id="lemma-count" role="status">1140 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
+<p id="lemma-count" role="status">1153 statements</p><details class="lemma-chapter" data-chapter="Chapter01.html"><summary>1. Two ways to count steps <span>(19)</span></summary><article id="decl-Collatz.conjecture_iff" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.conjecture_iff">Collatz.conjecture_iff</a></h3><pre><code>theorem conjecture_iff : CollatzConjecture ↔ ShortcutConjecture</code></pre></article>
 <article id="decl-Collatz.Lesson.mem_trajectory" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.mem_trajectory">Collatz.Lesson.mem_trajectory</a></h3><div class="english-statement"><p>List membership is equivalent to hitting the value by the given time.</p></div><pre><code>theorem mem_trajectory (x t y : Nat) :
     y ∈ trajectory x t ↔ ∃ i ≤ t, walk i x = y</code></pre></article>
 <article id="decl-Collatz.Lesson.remove_twos" class="lemma-entry"><h3><a class="lemma-name" href="Chapter01.html#decl-Collatz.Lesson.remove_twos">Collatz.Lesson.remove_twos</a></h3><div class="english-statement"><p>A power of two prepends the corresponding number of halving steps.</p></div><pre><code>theorem remove_twos (r x : Nat) : walk r (2^r * x) = x</code></pre></article>
@@ -2275,7 +2275,7 @@ relation on its values can witness a strict drop at every step.</p></div><pre><c
     (List.range 19).map (fun i =&gt; walk i 2101375 % 2) =
       [1,1,1,1,1,1,1,0,1,0,0,0,0,1,1,1,0,0,1] ∧
     walk 18 2101375 = 1420031 ∧
-    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(132)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
+    ∀ i : Fin 19, 1420031 ≤ walk i.val 2101375</code></pre></article></details><details class="lemma-chapter" data-chapter="Chapter11.html"><summary>11. Counting marks on a cycle <span>(145)</span></summary><article id="decl-Collatz.Arrivals.bound" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.bound">Collatz.Arrivals.bound</a></h3><pre><code>theorem bound (n L t B : Nat) : missing n L t B ≤ B</code></pre></article>
 <article id="decl-Collatz.Arrivals.landing_or_repeat" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Arrivals.landing_or_repeat">Collatz.Arrivals.landing_or_repeat</a></h3><div class="english-statement"><p>A sufficiently low landing either spends a source or creates a
 bounded repetition. No hypothesis about other visits to the section.</p></div><pre><code>theorem landing_or_repeat (gap : a+4 &lt; j) (hit : InS (walk j n))
     (eq : missing n L j B = missing n L a B) :
@@ -2414,6 +2414,34 @@ start at a mark and may include intermediate marks.</p></div><pre><code>theorem 
 <article id="decl-Collatz.Excursion.suffix_drop" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.Excursion.suffix_drop">Collatz.Excursion.suffix_drop</a></h3><div class="english-statement"><p>A segment with no marked input and with a marked endpoint contracts.</p></div><pre><code>theorem suffix_drop {x t : Nat} (pos : 0 &lt; t) (endpt : Exceptional (walk t x))
     (before : ∀ i, i &lt; t → 32 &lt; walk i x ∧ ¬ Exceptional (walk i x)) :
     walk t x &lt; x</code></pre></article>
+<article id="decl-Collatz.FirstHeights.approach" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.approach">Collatz.FirstHeights.approach</a></h3><div class="english-statement"><p>The prefix can end directly at the landing or at the beginning
+of a stretch of steps from residue 26 to itself.</p></div><pre><code>theorem approach (x : Nat) (pos : 0 &lt; x) :
+    ∃ z, (landing x = z ∨ (z%27 = 26 ∧ landing x = landing z)) ∧
+      8*(z+1) ≤ factor x*(x+1)</code></pre></article>
+<article id="decl-Collatz.FirstHeights.early_cases" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.early_cases">Collatz.FirstHeights.early_cases</a></h3><pre><code>theorem early_cases {x : Nat} (mem : InS x) (early : x%4 ≠ 3) :
+    16*(landing x+1) ≤ 27*(x+2) ∨
+    ∃ r q, 27 ≤ q ∧ 16*(2^r*q) ≤ 27*(x+2) ∧ 4*landing x+1 ≤ 3^(r+1)*q</code></pre></article>
+<article id="decl-Collatz.FirstHeights.edge" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.edge">Collatz.FirstHeights.edge</a></h3><pre><code>theorem edge {x : Nat} (pos : 0 &lt; x) (outside : x%27 ≠ 26) :
+    terminal (T x)*(T x+1) ≤ factor x*(x+1)</code></pre></article>
+<article id="decl-Collatz.FirstHeights.first_fall" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.first_fall">Collatz.FirstHeights.first_fall</a></h3><pre><code>theorem first_fall {x : Nat} (mem : InS x) (early : x%4 ≠ 3) :
+    ∃ z, (landing x = z ∨ (z%27 = 26 ∧ landing x = landing z)) ∧
+      16*(z+1) ≤ 27*(x+2)</code></pre></article>
+<article id="decl-Collatz.FirstHeights.last_climb" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.last_climb">Collatz.FirstHeights.last_climb</a></h3><pre><code>theorem last_climb {z : Nat} (hit : z%27 = 26) :
+    ∃ r q, z+1 = 2^r*q ∧ 27 ≤ q ∧ 4*landing z+1 ≤ 3^(r+1)*q</code></pre></article>
+<article id="decl-Collatz.FirstHeights.late_case" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.late_case">Collatz.FirstHeights.late_case</a></h3><div class="english-statement"><p>The two initial rises put the orbit directly at residue 26.
+Once the peak family is excluded, the odd cofactor must be large.</p></div><pre><code>theorem late_case {x : Nat} (mem : InS x) (late : x%4 = 3)
+    (other : ¬ ∃ n, x = peak n) :
+    ∃ a u, x+1 = 2^a*u ∧ 8 ≤ u ∧ 4*landing x+1 ≤ 3^(a+1)*u</code></pre></article>
+<article id="decl-Collatz.FirstHeights.low" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.low">Collatz.FirstHeights.low</a></h3><pre><code>theorem low (x : Nat) : 8 ≤ terminal x</code></pre></article>
+<article id="decl-Collatz.FirstHeights.odd_mul" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.odd_mul">Collatz.FirstHeights.odd_mul</a></h3><pre><code>theorem odd_mul {u : Nat} (odd : u%2 = 1) (n : Nat) : 3^n*u%2 = 1</code></pre></article>
+<article id="decl-Collatz.FirstHeights.peak_from_three" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.peak_from_three">Collatz.FirstHeights.peak_from_three</a></h3><pre><code>theorem peak_from_three {x a : Nat} (mem : InS x) (fac : x+1 = 2^a*3) :
+    ∃ n, x = peak n</code></pre></article>
+<article id="decl-Collatz.FirstHeights.runner_formula" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.runner_formula">Collatz.FirstHeights.runner_formula</a></h3><pre><code>theorem runner_formula {x n : Nat} (eq : x+2 = 2^(18*n+14)) :
+    InS x ∧ gap x = 18*n+16 ∧ 4*landing x+1 = 3^(18*n+14)</code></pre></article>
+<article id="decl-Collatz.FirstHeights.runner_of_power" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.runner_of_power">Collatz.FirstHeights.runner_of_power</a></h3><pre><code>theorem runner_of_power {x a : Nat} (mem : InS x) (eq : x+2 = 2^a) :
+    RunnerUp x</code></pre></article>
+<article id="decl-Collatz.FirstHeights.two_steps" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FirstHeights.two_steps">Collatz.FirstHeights.two_steps</a></h3><pre><code>theorem two_steps {v : Nat} (odd : v%2 = 1) :
+    4*walk 2 (v-1)+1 ≤ 3*v</code></pre></article>
 <article id="decl-Collatz.FloorRank.landing_miss" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.FloorRank.landing_miss">Collatz.FloorRank.landing_miss</a></h3><pre><code>theorem landing_miss (mon : Mono D) (long : Long D) (hx : 0 &lt; x)
     (above : ∀ i, i &lt; gap x → 32 &lt; walk i x)
     (miss : ¬ Lex (rank D (landing x)) (rank D x)) :
@@ -2594,8 +2622,11 @@ have its shifted value divisible by the full power of three.</p></div><pre><code
       InS (orbit landing (h+2) (peak n))</code></pre></article>
 <article id="decl-Collatz.PeakTail.half_after" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.PeakTail.half_after">Collatz.PeakTail.half_after</a></h3><pre><code>theorem half_after (n : Nat) :
     InS (landing (peak n)) ∧ landing (peak n) = 2*after n</code></pre></article>
-<article id="decl-Collatz.PeakTail.second_run" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.PeakTail.second_run">Collatz.PeakTail.second_run</a></h3><div class="english-statement"><p>The intermediate residues after the initial fall are 10, 2,
-17 and 26. All further rises stay at residue 26.</p></div><pre><code>theorem second_run {y u r w : Nat} (mem : InS y) (first : y = 2*u)
+<article id="decl-Collatz.PeakTail.second_prefix" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.PeakTail.second_prefix">Collatz.PeakTail.second_prefix</a></h3><div class="english-statement"><p>The intermediate residues after the initial fall are 10, 2,
+17 and 26. All further rises stay at residue 26.</p></div><pre><code>theorem second_prefix {y u r w : Nat} (mem : InS y) (first : y = 2*u)
+    (hr : 3 ≤ r) (div : u+1 = 2^r*w) (odd : w%2 = 1) :
+    gap y = r+3 ∧ landing y = walk 2 (3^r*w-1)</code></pre></article>
+<article id="decl-Collatz.PeakTail.second_run" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.PeakTail.second_run">Collatz.PeakTail.second_run</a></h3><pre><code>theorem second_run {y u r w : Nat} (mem : InS y) (first : y = 2*u)
     (hr : 3 ≤ r) (div : u+1 = 2^r*w) (last : 3^r*w % 4 = 1) :
     gap y = r+3 ∧ 4*landing y+1 = 3^r*w ∧ InS (landing y)</code></pre></article>
 <article id="decl-Collatz.PeakTail.second_size" class="lemma-entry"><h3><a class="lemma-name" href="Chapter11.html#decl-Collatz.PeakTail.second_size">Collatz.PeakTail.second_size</a></h3><div class="english-statement"><p>The excursion is still large at the landing itself.</p></div><pre><code>theorem second_size {r n w z : Nat} (fac : after n+1 = 2^r*w)

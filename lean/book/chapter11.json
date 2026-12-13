@@ -86,6 +86,10 @@
     {
       "path": "Collatz/ShortestFork.lean",
       "title": "When every greedy return is shortest"
+    },
+    {
+      "path": "Collatz/FirstHeights.lean",
+      "title": "The two largest families of single landings"
     }
   ],
   "expected_exercises": [

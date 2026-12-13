@@ -173,3 +173,9 @@ checks the ratio bounds in logarithmic form using actual minima
 over the section. The upper exponent uses `SubspaceAtTwo`.
 The two lower bounds and the change of logarithmic scale between
 start and target are unconditional.
+
+The [threshold theorem](../research_directions/word-growth-2026-12-13/HEIGHTS.md#a-threshold-in-the-inverse-problem)
+is unconditional and proved in Lean as `CollatzAnalysis.pure_power_iff`.
+The uniform $O(y^\beta)$ comparison holds exactly for depths
+at most two, with no assumption on the target beyond membership
+in $S$.

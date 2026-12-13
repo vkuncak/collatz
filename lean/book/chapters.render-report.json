@@ -3,9 +3,9 @@
     "entries": 93,
     "proofs": {
       "lean": 77,
-      "written": 9,
-      "mixed": 4,
-      "analysis": 3
+      "written": 8,
+      "mixed": 3,
+      "analysis": 5
     },
     "linked_lemmas": 248,
     "subsumed": [
@@ -14,7 +14,7 @@
       "Prefix.ordinary20",
       "Prefix.reaches20"
     ],
-    "expressions": 255
+    "expressions": 260
   },
   "scope": "Source and rendering checks only. Compile the Lean modules separately.",
   "modules": 137,
@@ -189,6 +189,6 @@
   "index_sha256": {
     "index.html": "c48f84f2fcc4f2b708038504477cf0ae1dd14aa5414f4676caf328dcb2af3dda",
     "lemma-index.html": "e42e99901ad11578a2a62c17ad725a62b5f75a6808af32cb06413f52cdb11c21",
-    "results.html": "28d9dedac2a40433ed75dff93cf733e63861cd4ef5ba0efe1e69c0bd6e2dd752"
+    "results.html": "f40e18df3b0d726299f77d5669dbbd5656ccc422b4d8bb7746cd1f3f0b3bfbfd"
   }
 }

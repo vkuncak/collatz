@@ -1,1 +1,1 @@
-import CollatzAnalysis.Visits
+import CollatzAnalysis.Greedy

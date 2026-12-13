@@ -169,3 +169,9 @@ Write $\beta=1-1/\log_2 3$. For two jumps the error ratio is at
 most a constant times $y^\beta$. From three onwards, for every
 fixed depth $j$, it can reach at least $c_j y^\beta(\log y)^\beta$
 at arbitrarily large targets $y$. Its upper exponent stays $\beta$.
+
+To see the precise difference between the two optimizations open
+[the Mathlib definitions](../lean-mathlib/CollatzAnalysis/Greedy.lean).
+`best j` minimizes over the starts of whole paths. `greedy j`
+iterates `best 1`. The lower bounds use the former only through
+the fact that one explicitly constructed rival is eligible.

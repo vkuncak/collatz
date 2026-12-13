@@ -155,3 +155,22 @@ proves the two lengths of competing shortest paths, their greedy
 minimality and the explicit growing families. See the
 [forward](../../lean/peak_returns_verification.txt) and
 [inverse](../../lean/shortest_fork_verification.txt) axiom checks.
+
+### Logarithmic comparisons checked separately
+
+[Scale.lean](../../lean-mathlib/CollatzAnalysis/Scale.lean) proves
+`gain_landings` in the equivalent additive form
+$$
+ \kappa\log p+(\kappa-1)\log\log p\le \log L^{h+2}(p)+C_h
+$$
+at arbitrarily large section points.
+[Greedy.lean](../../lean-mathlib/CollatzAnalysis/Greedy.lean)
+defines the two minima (`best` and `greedy`), identifies the latter
+on the exhibited paths, and proves `pair_lower` and `greedy_log_gain`
+as inequalities on the difference of their logarithms.
+Changing $\log\log p$ to $\log\log y$ in this proof only needs a
+crude unconditional power bound from the quadratic growth of a
+single piece. Both lower bounds are independent of the Subspace
+Theorem. The corresponding upper exponent `greedy_upper` takes
+`SubspaceAtTwo` as an explicit parameter. See [the types and
+axioms](../../lean-mathlib/verification.txt).

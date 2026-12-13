@@ -36,8 +36,10 @@ and identifies the worst-case exponent of the greedy error.
 Subspace Theorem and checks the arithmetic induction. The [finite piece connection](lean-mathlib/CollatzAnalysis/Columns.lean)
 landed at `6ff2c3f`. [Visits.lean](lean-mathlib/CollatzAnalysis/Visits.lean)
 takes the proof through to actual powers on the shortcut and landing
-maps under the single external hypothesis. The next
-target is a growing number of arrivals with controlled source size.
+maps under the single external hypothesis. The [all-shortest construction](research_directions/word-growth-2026-12-13/SHORTEST.md)
+is at `3350671`, followed by [Mathlib checks](lean-mathlib/CollatzAnalysis/Greedy.lean)
+of the upper and lower exponents with the true inverse minima.
+A key target is a growing number of arrivals with controlled source size.
 
 ## 13 December 2026 · Realizing the count and size together
 

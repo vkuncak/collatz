@@ -28,3 +28,17 @@ import CollatzAnalysis
 #print axioms CollatzAnalysis.fixed_landings
 #check CollatzAnalysis.many_visits
 #print axioms CollatzAnalysis.many_visits
+#check CollatzAnalysis.scale_bound
+#print axioms CollatzAnalysis.scale_bound
+#check CollatzAnalysis.log_gain
+#print axioms CollatzAnalysis.log_gain
+#check CollatzAnalysis.gain_landings
+#print axioms CollatzAnalysis.gain_landings
+#check CollatzAnalysis.greedy_exact
+#print axioms CollatzAnalysis.greedy_exact
+#check CollatzAnalysis.greedy_upper
+#print axioms CollatzAnalysis.greedy_upper
+#check CollatzAnalysis.pair_lower
+#print axioms CollatzAnalysis.pair_lower
+#check CollatzAnalysis.greedy_log_gain
+#print axioms CollatzAnalysis.greedy_log_gain

@@ -86,3 +86,56 @@ CollatzAnalysis.many_visits (st : CollatzAnalysis.SubspaceAtTwo) (J : ℕ) {ε :
     ∀ (x : ℕ),
       N ≤ x → ∀ (t : ℕ), ↑x ^ (CollatzAnalysis.kappa + ε) < ↑(Collatz.walk t x) → J < Collatz.VisitPieces.arrivals t x
 'CollatzAnalysis.many_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.scale_bound {r n x : ℕ} (hx : Collatz.InS x) (gain : 3 ^ (6 * n + r) ≤ 2 ^ r * (2304 * (x + 7))) :
+  CollatzAnalysis.kappa * CollatzAnalysis.lg (Collatz.peak n) + (CollatzAnalysis.kappa - 1) * ↑r ≤
+    CollatzAnalysis.lg x + 23
+'CollatzAnalysis.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.log_gain {r D n x : ℕ} (hx : Collatz.InS x) (gain : 3 ^ (6 * n + r) ≤ 2 ^ r * (2304 * (x + 7)))
+  (size : n < 2 ^ (r + D + 1)) :
+  CollatzAnalysis.kappa * CollatzAnalysis.lg (Collatz.peak n) +
+      (CollatzAnalysis.kappa - 1) * CollatzAnalysis.ll (Collatz.peak n) ≤
+    CollatzAnalysis.lg x + (↑D + 27)
+'CollatzAnalysis.log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.gain_landings (h : ℕ) :
+  ∃ C,
+    ∀ (N : ℕ),
+      ∃ p,
+        N ≤ p ∧
+          Collatz.InS p ∧
+            Collatz.InS (Collatz.orbit Collatz.landing (h + 2) p) ∧
+              CollatzAnalysis.kappa * CollatzAnalysis.lg p + (CollatzAnalysis.kappa - 1) * CollatzAnalysis.ll p ≤
+                CollatzAnalysis.lg (Collatz.orbit Collatz.landing (h + 2) p) + C
+'CollatzAnalysis.gain_landings' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.greedy_exact {x j : ℕ} (h : Collatz.CleanReturn.Greedy x j) :
+  CollatzAnalysis.greedy j (Collatz.orbit Collatz.landing j x) = x
+'CollatzAnalysis.greedy_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.greedy_upper (st : CollatzAnalysis.SubspaceAtTwo) (h : ℕ) {ε : ℝ} (ep : 0 < ε) :
+  ∃ N,
+    ∀ (y : ℕ),
+      N ≤ y →
+        Collatz.InS y →
+          CollatzAnalysis.lg (CollatzAnalysis.greedy (h + 1) y) - CollatzAnalysis.lg (CollatzAnalysis.best (h + 1) y) ≤
+            (CollatzAnalysis.beta + ε) * CollatzAnalysis.lg y
+'CollatzAnalysis.greedy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.pair_lower :
+  ∃ C,
+    ∀ (N : ℕ),
+      ∃ y,
+        N ≤ y ∧
+          Collatz.InS y ∧
+            Collatz.ShortestFork.Short (CollatzAnalysis.greedy 2 y) 2 ∧
+              CollatzAnalysis.beta * CollatzAnalysis.lg y ≤
+                CollatzAnalysis.lg (CollatzAnalysis.greedy 2 y) - CollatzAnalysis.lg (CollatzAnalysis.best 2 y) + C
+'CollatzAnalysis.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalysis.greedy_log_gain (h : ℕ) :
+  ∃ C,
+    ∀ (N : ℕ),
+      ∃ y,
+        N ≤ y ∧
+          Collatz.InS y ∧
+            Collatz.ShortestFork.Short (CollatzAnalysis.greedy (h + 3) y) (h + 3) ∧
+              CollatzAnalysis.beta * (CollatzAnalysis.lg y + CollatzAnalysis.ll y) ≤
+                CollatzAnalysis.lg (CollatzAnalysis.greedy (h + 3) y) -
+                    CollatzAnalysis.lg (CollatzAnalysis.best (h + 3) y) +
+                  C
+'CollatzAnalysis.greedy_log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]

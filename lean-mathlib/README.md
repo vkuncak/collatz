@@ -34,6 +34,14 @@ on the actual shortcut and landing maps under that single hypothesis.
 `fixed_landings` applies to the iterated first return and `many_visits`
 rules out every fixed visit budget for a fixed extra exponent.
 
+[Scale.lean](CollatzAnalysis/Scale.lean) takes real logarithms of
+the explicit lower bounds at a prescribed second landing.
+[Greedy.lean](CollatzAnalysis/Greedy.lean) defines the minimum for
+a fixed number of returns and its greedy analogue, and proves the
+upper exponent and both kinds of lower bound from
+[the shortest-path examples](../research_directions/word-growth-2026-12-13/SHORTEST.md).
+Only the upper exponent uses `SubspaceAtTwo`.
+
 Read [the statements and axiom checks](verification.txt) together.
 A parameter of a theorem appears in its type, outside the list reported
 by `#print axioms`. The checks do not supply that parameter.

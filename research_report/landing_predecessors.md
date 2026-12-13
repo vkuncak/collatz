@@ -167,3 +167,9 @@ be chosen at will. [Lean](../lean/Collatz/ShortestFork.lean)
 checks the simultaneous path and size requirements. The upper
 exponent remains the same and the upper order beyond depth two
 is open.
+
+[Greedy.lean](../lean-mathlib/CollatzAnalysis/Greedy.lean) now
+checks the ratio bounds in logarithmic form using actual minima
+over the section. The upper exponent uses `SubspaceAtTwo`.
+The two lower bounds and the change of logarithmic scale between
+start and target are unconditional.

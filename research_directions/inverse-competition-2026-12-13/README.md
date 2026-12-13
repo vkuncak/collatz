@@ -116,3 +116,42 @@ induction principle itself is elementary. We make no claim of priority.
 From `lean/` use `lake build Collatz.StripOne Collatz.Deficit`.
 These incremental builds use the existing project and Lean 4.37.0-rc1.
 No absolute interval was recomputed. The universal criterion remains open.
+
+## Second checkpoint — strictness and a limit of the method
+
+**At every depth the test eliminates a whole progression by a positive
+collision.** For any $k\ge0$ put $a=k+2$ and take positive $t,s$
+with $s$ even and $3^a t+2^a-1=4^a s$. Such pairs exist arbitrarily
+far out by binary lifting, and adding $(2\cdot4^a,2\cdot3^a)$ gives
+another. Set $n=2^k t$, $m=2^k s$. Both attain maximal growth for
+$k$ records, with $m<n$. At that depth the physical values are
+$2^a(2^a s-1)$ and $3^a s-1$. The first reaches the second by
+$0^a1^a$ without setting a higher record. The next odd step is
+common. Since $2^{k+1}\mid m$, it is a least source at depth
+$k+1$. In particular
+
+$$
+ d(K_k\setminus K_{k+1})\ge 2^{-3k-5}.
+$$
+
+[PositiveCompetition.lean](../../lean/Collatz/PositiveCompetition.lean)
+proves the progression as `competition_progression`. The density
+corollary uses the existing existence theorem.
+
+* [Pointwise constraints](ONE.md) give a ternary test at every
+  position after an even input, verified as `K.valuation_gate` in
+  [ValuationGate.lean](../../lean/Collatz/ValuationGate.lean).
+* [Competing paths](COMPETITION.md) give the unrestricted
+  equal-balance criterion for an infinite candidate and exact
+  limits on how much common prefix can be kept.
+* [Every growth word](LEAST_GROWTH.md) attains the minimum on
+  each consecutive record segment. Any distinct competing source
+  is at least $4/3$ times as large. The proof adapts the inverse
+  discrepancy comparison of [rStation paper 1](https://rstation.ai/problems/collatz/papers/1/v3).
+  In particular the test cannot by itself force low complexity
+  through the bit length of a changing source.
+
+The next issue is the role of arbitrary contractions. Keeping a
+minimum for every **subinterval** is stronger than keeping the same
+source at every depth. Do not transfer a necessary condition from
+one problem to the other without proof.

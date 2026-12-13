@@ -18,6 +18,7 @@ import render_textbook as reader
 import results_index
 import literature
 import statement_index
+import source_index
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
@@ -116,7 +117,7 @@ def write_lemma_index(progress: dict, references: reader.ReferenceIndex, output:
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Lemma index · {reader.BOOK_TITLE}</title>
 <style>{reader.embedded_katex_css()}</style><style>{css}</style></head>
-<body><nav aria-label="Book navigation"><a href="index.html">{reader.BOOK_TITLE} contents</a> · <a href="results.html">Results by question</a> · <a href="statements.html">Statement register</a></nav>
+<body><nav aria-label="Book navigation"><a href="index.html">{reader.BOOK_TITLE} contents</a> · <a href="results.html">Results by question</a> · <a href="statements.html">Statement register</a> · <a href="sources.html">All declarations and files</a></nav>
 <main><h1>Lemma index</h1><p>Browse theorems by chapter. Documentation appears alongside the Lean statements when available. Select a Lean name to open the checked declaration.</p>
 <div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
 <label>Chapter <select id="lemma-chapter">{"".join(options)}</select></label></div>
@@ -183,10 +184,12 @@ def render(dest: Path) -> None:
     print(f"{related['topics']} literature topics, {related['bibliography_entries']} references")
     register = statement_index.write(BOOK, refs, dest / statement_index.PAGE)
     print(f"{register['guide']} guide entries, {register['report']} report entries")
-    report = {"results": results, "register": register, "related_work": related, "scope": "Source and rendering checks only. Compile the Lean modules separately.",
+    sources = source_index.write(BOOK, modules, refs, dest / source_index.PAGE)
+    print(f"{sum(sources.values())} declaration and source lookups")
+    report = {"results": results, "register": register, "sources": sources, "related_work": related, "scope": "Source and rendering checks only. Compile the Lean modules separately.",
               "modules": len(modules), "public_declarations": len(names), "chapters": summary,
               "index_sha256": {n: hashlib.sha256((dest / n).read_bytes()).hexdigest()
-                               for n in ("index.html", reader.LEMMA_INDEX_PAGE, results_index.PAGE, literature.PAGE, statement_index.PAGE)}}
+                               for n in ("index.html", reader.LEMMA_INDEX_PAGE, results_index.PAGE, literature.PAGE, statement_index.PAGE, source_index.PAGE)}}
     (dest / "chapters.render-report.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
 
 

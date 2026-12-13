@@ -148,6 +148,24 @@ Opening a row reveals the statement and its proof links in one click.
   imported from the literature. The number of rows counts repeated
   formulations as separate entries.
 
+## Finding a source
+
+[Find a source](sources.html) searches all public names in the core,
+[optional Mathlib](../../lean-mathlib/README.md) and historical Lean projects.
+Names in the core open in their chapters. For the two other collections
+the offline reader shows the declaration, including its proof or body,
+and links to the enclosing file. For historical declarations it checks
+each input file's SHA-256 and the total public count in its original
+verification receipt. Those files were compiled against a separate
+set-theoretic development. The receipts record their original scope.
+
+This lookup also covers Markdown files under `research_directions`,
+`collatz_ordinal` and `historical`, the guide and report supplements,
+and the report's TeX inputs in reading order. Source files include old
+plans and finite experiments as well as proofs. The complete lookup
+tables are part of the HTML edition. The printed register links to the
+corresponding sources on GitHub.
+
 ## Rebuild and check
 
 Run from `lean/`. The renderer uses the pinned dependencies in the repository.

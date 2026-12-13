@@ -30,6 +30,16 @@
     },
     "expressions": 5272
   },
+  "sources": {
+    "core": 1790,
+    "mathlib": 323,
+    "earlier": 464,
+    "research": 513,
+    "original": 137,
+    "history": 49,
+    "supplements": 4,
+    "report": 192
+  },
   "related_work": {
     "topics": 10,
     "bibliography_entries": 136,
@@ -220,9 +230,10 @@
   ],
   "index_sha256": {
     "index.html": "4fd1747a9b90edd672ac9a7d9ae8024467047c71ec56bd210952bd4709890d4c",
-    "lemma-index.html": "d9c61b35c27a5611b5541feb97d4cbe2092486d22ef70c1f0270dc4f7948c97b",
+    "lemma-index.html": "8bccede23ee04fe1699323929b5c136aeb56fa45d89232af19bcd3c7f19da3e2",
     "results.html": "21d2141dc33e640444c614ff6c261542b4b3d4e923f31421efbf8953fe09d7c1",
     "related-work.html": "fd944c8d866886b352001d7b760123a05bd0bad303a7f3c89e757dd592d6f205",
-    "statements.html": "f274ce890036544453c5c0b5d86b972d3cc18da9397a1201ae0d78516eec9c98"
+    "statements.html": "c481a7ad0e7d1f8dd68231c0b20d56fe3b9db4154fbf3f8beea94af2eb11384a",
+    "sources.html": "b9101a625b22629504152c441c7a97fbabe5cc789eed101872f0abf6e9018c42"
   }
 }

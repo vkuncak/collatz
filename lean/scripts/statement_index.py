@@ -9,6 +9,7 @@ import re
 
 import guide_statements
 import report_statements
+import source_index
 import render_textbook as reader
 
 PAGE = "statements.html"
@@ -73,18 +74,22 @@ def formal_links(root, refs, proof):
     kind = next((k for k in LABELS if k in proof), "written")
     links = []
     for identifier in proof.get(kind, "").split():
+        attrs = ""
         if kind == "history":
             module, name = identifier.split(".")
-            path = "collatz_ordinal/formal_cycle" + module + ".lean"
+            cycle, filename = module.split("/")
+            folder = "formal" if cycle == "1" else "formal_cycle" + cycle
+            path = "collatz_ordinal/" + folder + "/" + filename + ".lean"
             lines = (root / path).read_text().splitlines()
             num, = [i for i, line in enumerate(lines, 1) if re.match(r"^theorem " + re.escape(name) + r"\b", line)]
-            url = BLOB + path + "#L" + str(num)
+            attrs = f' data-print-source="{BLOB}{path}#L{num}"'
+            url = source_index.PAGE + "#" + source_index.declaration_id("CollatzOrdinal." + name)
         else:
             name = identifier
             url = refs.name_href("Collatz." + name, PAGE)
             if not url:
                 raise reader.RenderError(f"Unknown Lean reference {name}")
-        links.append(f'<a href="{escape(url)}">{escape(name)}</a>')
+        links.append(f'<a href="{escape(url)}"{attrs}>{escape(name)}</a>')
     note = ""
     if links:
         prompt = {"lean": "Lean", "partial": "Lean covers part", "history": "Historical source"}[kind]

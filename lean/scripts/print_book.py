@@ -238,6 +238,8 @@ class Edition:
                 raise ValueError("Duplicate print anchor " + key)
             ids.add(key)
         for node in root.xpath(".//a[@href]"):
+            if node.get("data-print-source"):
+                node.set("href", node.attrib.pop("data-print-source"))
             link = urlsplit(node.get("href"))
             if link.path == "../../complex-explorer/index.html":
                 node.set("href", self.repo + "complex-explorer/index.html")

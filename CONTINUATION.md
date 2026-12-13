@@ -1,5 +1,19 @@
 # Research continuation checkpoint
 
+## 13 December 2026 · Two climbs on the shortcut clock
+
+[PR #60](https://github.com/vkuncak/collatz/pull/60) continues from
+`004cf2b` with [a prescribed second climb](research_directions/landing-weights-2026-12-13/PEAKS.md)
+and [the Lean results](lean/README.md#two-long-climbs).
+The greedy choice is optimal here because the first landing
+attains the sharp height bound and the second predecessor wins
+its affine comparison. Further growth can be prescribed for
+arbitrary finite lengths with changing starts. Keep the original
+time scale and distinguish immediate growth from staying above
+the initial value. For the three-return problem below, investigate
+whether near equality at the first landing suffices to control
+the next two predecessors.
+
 ## 13 December 2026 · Exact two-return optimization
 
 [Guide example](guide/landing_predecessors.md) · [Report supplement](research_report/landing_predecessors.md) · [Checkpoints](research_directions/BRANCHES.md)

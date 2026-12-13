@@ -79,6 +79,18 @@ When testing a hypothetical cycle, the cheapest predecessor may
 start outside it. The test can exclude the least failing input
 in a basin without excluding a point of the cycle itself.
 
+## How fast can an actual trajectory grow?
+
+Each odd shortcut step multiplies the shifted value $x+1$ by
+$3/2$. This is the fastest possible growth. Starting at
+$3\cdot2^{172}-1$, the orbit rises for 172 steps. Three steps
+later it begins nine more increases and reaches a peak over
+14 times the first. The [general construction](../research_directions/landing-weights-2026-12-13/PEAKS.md)
+prescribes any length of the second climb within the extremal
+first-landing family. For a second climb of length at least
+three, both greedy predecessors are optimal. This gives a useful
+case to compare with the preceding example.
+
 ## What to carry forward
 
 The [report supplement](../research_report/landing_predecessors.md)

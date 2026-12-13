@@ -34,6 +34,12 @@ constant. Strong divisibility then identifies the possible return
 times in geometrically growing intervals. Run
 `python3 -B two.py 29787490175` here.
 
+**Long climbs in actual shortcut time.** The [two-climb family](PEAKS.md)
+achieves the largest possible first landing at its input size, and
+the length of the next climb can be prescribed. For lengths at
+least three, this also gives an exact family of minimum sources
+over two returns.
+
 ## The shifted interval
 
 If $a<b$ are consecutive visits to $S$ and $y=x_b$, then

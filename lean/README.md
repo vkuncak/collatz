@@ -4,6 +4,21 @@
 
 This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22). The proof below gives an explicit terminating search and a first-return map. No assumption that all positive inputs converge is used.
 
+## Two long climbs
+
+[PeakTail](Collatz/PeakTail.lean) proves the shifted exponential
+upper bound, the exact rising-prefix test, the residue lift after
+an extremal landing, and the existence and size of a second climb.
+[Seven axiom checks](peak_tail_verification.txt) use standard axioms.
+[The two-return optimality proof](../research_directions/landing-weights-2026-12-13/PEAKS.md)
+uses the written minimum theorem and the sharp first-landing bound.
+
+```sh
+lake build Collatz.PeakTail
+lake env lean CheckPeakTail.lean
+python3 -B ../research_directions/landing-weights-2026-12-13/check_peaks.py
+```
+
 ## Two first returns
 
 [UnequalClocks](Collatz/UnequalClocks.lean) proves a divisibility

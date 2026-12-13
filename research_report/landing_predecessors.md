@@ -56,6 +56,20 @@ also admits paths terminating at 1.
    with only a bounded number of possible scaled corrections
    in each. The candidates are checked by actual forward steps.
 
+## Supplementary growth result
+
+In [the two-climb family](../research_directions/landing-weights-2026-12-13/PEAKS.md),
+$x=3\cdot2^{6a-2}-1$ attains the sharp first-landing bound.
+At date $6a+1$ the value $(729^a-1)/8$ runs through every
+residue modulo $2^r$ as $a$ varies over any interval of $2^r$
+positive integers. This permits a second climb of any specified
+length. If it lasts at least three steps, $M(L^2(x))=L(x)$
+and $M_2(L^2(x))=x$. The two peaks can have unbounded ratio
+while $T^t(x)+1\le(3/2)^t(x+1)$ always holds.
+[Seven further Lean checks](../lean/README.md#two-long-climbs)
+cover the bound and the construction. The inverse comparison
+is a written proof.
+
 ## Relation to earlier work
 
 The section comes from [Monks, Monks, Monks and Monks, Theorem 6.4](https://arxiv.org/pdf/1204.3904v2#page=22).

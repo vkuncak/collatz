@@ -1,10 +1,11 @@
 # Collatz in Lean
 
-[Download the offline reader](Collatz-in-Lean.zip?raw=true) and unzip it.
-Open **index.html** in a browser. If you have a checkout, open
-[the contents](index.html) locally. GitHub's file viewer displays the HTML
-source. Keep the HTML files together for navigation between chapters.
-Reading requires neither a Lean installation nor network access.
+Open [index.html](index.html) locally in your browser. GitHub's file
+viewer displays the HTML source. Keep the HTML files together for
+navigation between chapters. Reading requires neither Lean nor a network
+connection. To share a copy, run `python3 -I -S scripts/render_chapters.py --zip`
+from `lean/`. The optional archive at `.lake/Collatz-in-Lean.zip` contains
+only the HTML files and stays out of version control.
 
 ## How to read it
 
@@ -28,8 +29,11 @@ definitions and theorems. The conjecture is open.
 | [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
 | [11](Chapter11.html) | What controls the number of marked visits? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean) |
 
-Try the exercise in each chapter before expanding **Solution**. Open
-**Formal statements and proofs** to inspect the code. **Complete Lean
+Try the exercise in each chapter before expanding **Solution**. Click
+a Lean name once to see its documentation, statement and proof together.
+Nearby names remain available and wrap across the width of the page.
+**Open all Lean** reveals the whole chapter. **Fold all** closes code,
+proofs and source files. **Complete Lean
 source** contains the original module, including imports and comments.
 Press `/` inside a chapter to search both layers, or use the
 [lemma index](lemma-index.html) to look up a theorem across the book.
@@ -48,8 +52,8 @@ python3 -I -S scripts/check_reader.py
 The build renders all chapters before replacing any published pages. It
 checks module coverage, duplicate public names, Markdown math accounting
 and the visible statement and folded solution of each listed exercise.
-`--check` renders in a temporary directory and compares the pages, report
-and uncompressed archive entries. `check_reader.py` checks local links and
+`--check` renders in a temporary directory and compares the pages and report.
+`check_reader.py` rejects nested disclosures and checks local links and
 each embedded source byte for byte. The [summary](chapters.render-report.json)
 counts declarations recognized by the source parser. It does not certify Lean proofs.
 
@@ -83,7 +87,7 @@ projects under `collatz_ordinal/` remain separate.
    Add the number to `expected_exercises` in the corresponding
    [chapter manifest](chapter01.json). Include a new module exactly once.
 4. Build changed Lean modules, regenerate the book, run both checks, and
-   commit the comments, manifests, pages, archive and summary together.
+   commit the comments, manifests, pages and summary together.
 
 The [chapter renderer](../scripts/render_textbook.py), [book driver](../scripts/render_chapters.py)
 and bundled assets come from [vkuncak/jech-formal at d1e620e](https://github.com/vkuncak/jech-formal/tree/d1e620e5f5ba43c73579f1689542a2fde6886944/scripts).

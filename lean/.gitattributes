@@ -1,5 +1,4 @@
 # Source review belongs in the Lean comments, manifests and generators.
 book/*.html linguist-generated=true -whitespace
-book/*.zip linguist-generated=true binary
 book/chapters.render-report.json linguist-generated=true
 scripts/textbook_assets/** linguist-vendored=true -whitespace

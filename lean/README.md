@@ -8,8 +8,8 @@ This is a formal proof of the hitting conclusion in [Monks, Monks, Monks and Mon
 
 [Collatz in Lean](book/README.md) starts from the two maps, derives the
 modular return test and sharp growth bound, and develops certified search
-before the research chapters. [Download the offline reader](book/Collatz-in-Lean.zip?raw=true),
-unzip it and open `index.html`. The prose lives in the Lean files.
+before the research chapters. Open `book/index.html` locally and click any
+Lean name for its statement and proof. The prose lives in the Lean files.
 
 The new [trace](Collatz/Trace.lean), [growth](Collatz/GrowthLab.lean)
 and [search](Collatz/SearchLab.lean) lessons share the namespace

@@ -7,7 +7,7 @@ and finite experiments keep their separate scopes.
 
 ## Read or run
 
-* **[Collatz in Lean](lean/book/README.md)** · [Download the offline textbook](lean/book/Collatz-in-Lean.zip?raw=true). Unzip and open `index.html`. Eleven chapters connect worked examples and exercises to searchable Lean proofs.
+* **[Collatz in Lean](lean/book/README.md)**. Open `lean/book/index.html` locally. Eleven chapters connect worked examples and exercises to searchable Lean proofs.
 * [Current research log](research_directions/optimal-prefixes-2026-12-13/README.md) · [Literature comparison](research_directions/optimal-prefixes-2026-12-13/RELATED.md) · [Formal scope](lean/README.md#optimal-prefixes) · [PR #60](https://github.com/vkuncak/collatz/pull/60). See also [inverse competition](research_directions/inverse-competition-2026-12-13/README.md) and [shifted runs](research_directions/shifted-runs-2026-12-12/README.md).
 * [Research guide](guide/README.md) · [Markdown](guide/collatz_research_guide.md) · [197-page PDF](guide/collatz_research_guide.pdf). Chapter 3 links to the [nine related-work notes](research_directions/related-work-notes-2026-12-12/README.md). Start at §3.12 for the density comparison, §§4.18–4.27 for sparse landings and induction, §§6.13–6.18 for modified maps, counting and first-passage times, and §9.2 for the next problem.
 * [One class of landing indices](research_directions/odd-landing-2026-12-12/README.md) · [Lean inverse](lean/Collatz/ClassImage.lean) · [Executable maps](lean/Collatz/SingleClass.lean). Convergence on $83\bmod128$ suffices. Restricting to targets of nondecreasing steps gives [111 progressions](research_directions/odd-landing-2026-12-12/TIGHTER.md). The stopping condition remains $20\bmod27$ or 1.

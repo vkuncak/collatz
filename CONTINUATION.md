@@ -6,7 +6,7 @@
 research branch from `096df5d`. At `0407ebd` and `1d7fb81` the active
 library gained three teaching modules and prose throughout. The
 [reader scripts](lean/scripts/render_chapters.py) at `9375a6c` adapt the Jech
-exporter. The [book](lean/book/README.md) and [portable ZIP](lean/book/Collatz-in-Lean.zip?raw=true)
+exporter. The [book](lean/book/README.md) and [portable ZIP](https://github.com/vkuncak/collatz/blob/22bb8ad024d5c87d47b3de9ac1d72b23b90f480e/lean/book/Collatz-in-Lean.zip)
 are published at `22bb8ad`. All 124 library modules built with Lean
 4.37.0-rc1. [The 19 lesson statements](lean/lessons_verification.txt)
 use only standard axioms. The original 121 modules have unchanged Lean

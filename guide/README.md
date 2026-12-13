@@ -1,6 +1,6 @@
 # Collatz research guide
 
-[Collatz in Lean](../lean/book/README.md) · [Offline reader](../lean/book/Collatz-in-Lean.zip?raw=true). Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–11 connect the research to its Lean statements.
+[Collatz in Lean](../lean/book/README.md) is an offline HTML textbook. Chapters 1–4 cover the maps, modular returns, sharp growth and certified search. Chapters 5–11 connect the research to its Lean statements.
 
 [Read the guide](collatz_research_guide.md) · [Open the PDF](collatz_research_guide.pdf) · [Read the research report](../research_report/README.md) · [Run the Lean project](../lean/README.md) · [Resume the research](../CONTINUATION.md)
 

@@ -38,6 +38,7 @@ definitions and theorems. The conjecture is open.
 | [9](Chapter09.html) | When can a shorter history replace a longer one? | [Optimum](../Collatz/Optimum.lean) |
 | [10](Chapter10.html) | On which steps would a rank have to decrease? | [ExcursionReturn](../Collatz/ExcursionReturn.lean), [WindowRank](../Collatz/WindowRank.lean) |
 | [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
+| [12](Chapter12.html) | How much can a smaller start catch up in a given number of extra steps? | [RiseLaw](../Collatz/RiseLaw.lean), [ReturnChain](../Collatz/ReturnChain.lean), [ReturnRatio](../Collatz/ReturnRatio.lean) |
 
 ### Reading path for growth and competing starts
 
@@ -47,7 +48,7 @@ ask how a word of rises and falls produces a high endpoint.
 [§§9.1–6](Chapter09.html#module-collatz-optimum-2564902fb8)
 ask when two paths can reach the same state at the same balance.
 
-The two questions meet at the end of Chapter 11. Here is a direct
+The two questions meet in Chapters 11 and 12. Here is a direct
 route from the construction to the comparisons. The last column
 opens the statements and their Lean proofs.
 
@@ -62,6 +63,9 @@ opens the statements and their Lean proofs.
 | [11.41](Chapter11.html#module-collatz-fivesources-6d2d7f9e93) | Which of the nearby starts is itself a visit? | [Delay](results.html#r-prefix-delay) · [Sources in the section](results.html#r-section-five) |
 | [11.42–43](Chapter11.html#module-collatz-arrivalscreen-8dc80f6c92) | Can a rival match the visit count as well? | [Ten extra steps](results.html#r-ten-steps) |
 | [11.44](Chapter11.html#module-collatz-equalreturns-78304f12c5) | What does the gap mean for two returns of $F$? | [Sharp family](results.html#r-return-match) |
+| [12.1–4](Chapter12.html) | What is the smallest delay for a smaller start if the balances can differ? | [Fourteen steps](results.html#r-extra-rises) |
+| [12.5–6](Chapter12.html#module-collatz-returnfactor-5b682f0704) | How can the same construction work at any return after the first? | [Prescribed visits](results.html#r-chained) |
+| [12.7](Chapter12.html#module-collatz-returnratio-c84d6f2c2d) | How much of a head start can the rival erase? | [Exact threshold](results.html#r-landing-ratio) |
 
 Try the exercise in each chapter before expanding **Solution**. Click
 a Lean name once to see its documentation, statement and proof together.

@@ -148,6 +148,15 @@ $1$ in any order. We obtain the [first two sources at fixed time](results.html#r
 and the [first two with a bound on rises](results.html#r-odd-front).
 Changing the clock changes the second source.
 
+In [Chapter 12](results.html#r-landing-ratio) we prescribe the number
+of visits to $20\bmod27$ instead. The two paths may use different
+numbers of steps and rises. For every return after the first, the
+same strict bound $(3/2)^d/243$ on the ratio of shifted starts is
+sharp when the smaller start takes $d$ extra steps and the larger
+one has two rises before each fall. The witness uses Lee's repeated
+block followed by a final rise. The bounds in the other direction
+apply to all words with the stated spacing.
+
 **[NoLean] A counting comparison.** For a fixed number of odd-map
 steps, [Alhawarat and Schimmelpfennig](cite:alhawaratSchimmelpfennig2026costs)
 give an interval for the exponential rate of the density of distinct

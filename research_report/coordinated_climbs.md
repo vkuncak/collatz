@@ -535,3 +535,68 @@ $(14629+31104m,61649+131072m)$ for all $m\ge0$.
 [Lean prefix test](../lean/Collatz/ArrivalScreen.lean) ·
 [Sharp theorem](../lean/Collatz/TenSteps.lean) ·
 [Indices](../lean/Collatz/EqualReturns.lean).
+
+## A sharp comparison without equal balance
+
+Let $S=20+27\mathbb N$, $T$ the one-division shortcut, $L$ the
+first return to $S$ or 1 and $\tau_j$ the accumulated shortcut
+time of $j$ jumps. Given $x,y\in S$, compare words of lengths
+$t,u$ with $T^t(x)=T^u(y)$ and equal numbers of visits to $S$
+at positive times up to and including the endpoint. Require at
+least two rises before the first fall and between consecutive
+falls from $x$. The other word is arbitrary.
+
+**Theorem.** At $r\ge3$ extra rises from $y$,
+$$
+ u\ge t+r+5,\qquad 3^r(y+1)\ge2^r(32x+35).
+$$
+Equality in either is equivalent to equality in both. For the
+given spacing and starts, a match with $r$ extra rises at
+$u=t+r+5$ occurs exactly when the size equation holds and the
+word from $x$ begins with $110$ and contains $01$ after that
+block. If $y<x$, necessarily $r\ge9$. In particular $u-t\ge14$.
+
+**Proof.** Remove the first $u-t$ steps of the rival. If the
+remaining suffix is short of $s$ rises, dominance and visit
+equality give $s\ge1$. With $f=u-t-r$ extra falls the prefix
+contains $f-s$ falls. It must reach at least $3^s x\ge141$.
+All its shifted inputs are at least 28, yielding
+$(56/29)^f x\le(3/2)^r(y+1)$. This proves strictness for
+$f\ge6$. For $f\le5$ keep only the final eight prefix steps,
+padding on the left by halvings if needed. At least $s+3$ rises
+occur there. Thus the last eight input bits determine the
+endpoint modulo $27\cdot3^s$, enough to recover the displacement
+of the suffix. Only two cases survive the earlier exclusions.
+Both rule out padding. One adds a visit that cannot be removed,
+the other yields $f=5$ and the claimed equation. The reverse
+construction takes $r$ rises then $01010$ to $9x+10$ and uses
+the two-deficit comparison. The
+[full proof](../research_directions/unequal-returns-2026-12-13/README.md)
+also excludes $r<3$ at smaller starts.
+
+**Exact threshold.** Let $j\ge2$, $R\ge1$ rational and $d\ge0$.
+For every cutoff $N$ there exist $x,y$ as above, $y>N$,
+$t=\tau_j(x)$, $u=\tau_j(y)=t+d$ and $L^j(x)=L^j(y)\in S$
+with $(x+1)/(y+1)>R$ if and only if
+$$
+                   (3/2)^d>243R .
+$$
+Necessity follows by $r\le d-5$. For sufficiency take $t=3j+1$,
+$r=d-5$ and solve $2^rw\equiv21\bmod27$,
+$3^rw\equiv-125\bmod 2^{t+5}$ with arbitrarily large $w$.
+Then $y+1=2^rw$, $32x+35=3^rw$. The reference word $(110)^j1$
+makes exactly $j$ visits and matches by the converse above.
+At $R=1$ the threshold is $d=14$. For the index map use the
+ratio $(9i+7)/(9k+7)$ and a positive common image.
+
+[Lee](https://zenodo.org/records/24912676/files/CSFS_P1_v1.0.pdf)
+and [Leen](https://zenodo.org/records/23268751/files/collatz-synchronization-rates.pdf)
+supply relevant repeated-word and synchronization comparisons.
+Here the section visit count is fixed while both shortcut duration
+and rise count may vary. This constrains competing sources. It does
+not increase the known exponent of forward growth.
+
+[Fixed surplus](../lean/Collatz/RiseLaw.lean) ·
+[Arbitrary returns](../lean/Collatz/ReturnChain.lean) ·
+[Threshold in both coordinates](../lean/Collatz/ReturnRatio.lean) ·
+[Lean checks](../lean/return_ratio_verification.txt).

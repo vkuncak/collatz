@@ -1,5 +1,20 @@
 # Consolidated branch map
 
+## 13 December 2026 · Unequal balances and prescribed returns
+
+The user merged [#66](https://github.com/vkuncak/collatz/pull/66)
+through `f8ca63e6271a90cd55d7622829c4ef66a12fdf07`. The lead verified that
+the merge at `58da77a4990c4541b2f88830bcf2feb8dfe712c7` has the same tree.
+The [Pages deployment](https://github.com/vkuncak/collatz/actions/runs/49164459136)
+succeeded and all 19 live files matched the site build. The lead owns
+`research/unequal-returns-2026-12-13` from that exact main commit,
+including the research, guide, report, Lean modules and reader. No
+other heads were imported. The matched-returns branch is inactive.
+
+The [new results](unequal-returns-2026-12-13/README.md) concern the
+sharp ratio of input sizes when only the visit count and endpoint
+agree. The pair can already have met earlier.
+
 ## 13 December 2026 · Matching section arrivals
 
 The user merged [#64](https://github.com/vkuncak/collatz/pull/64)

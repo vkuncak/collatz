@@ -62,5 +62,8 @@
   {"ids":"N42","partial":"MinimumRules.size MinimumRules.feasible MinimumRules.coverage_short MinimumRules.exists_short_source","detail":"The table, coverage and construction are in Lean. The minimality comparisons and sharpness examples use the written proof and exact checker.","related":"minimum"},
   {"ids":"N43","partial":"Arrivals.unchanged_iff FloorRank.miss_iff","detail":"The links prove the criteria for unchanged counts and missed decreases. The reduction to primitive recursive time also uses the tuple argument.","open":"Can such a bound be proved for one choice of the three functions, including the possibility of repeated states?"},
   {"ids":"N44","related":"floor"},
-  {"ids":"N45","related":"shift-exit"}
+  {"ids":"N45","related":"shift-exit"},
+  {"ids":"N55","lean":"Spread.landing_ratio_iff Spread.index_ratio_iff","related":"landing-ratio"},
+  {"ids":"N56","lean":"Spread.smaller_gap Spread.surplus_gap Spread.five_iff","related":"extra-rises"},
+  {"ids":"N57","lean":"Spread.return_factor Spread.repeat_block Spread.chained","related":"chained"}
 ]

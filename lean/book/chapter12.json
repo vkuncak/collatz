@@ -1,0 +1,38 @@
+{
+  "chapter": 12,
+  "title": "When a smaller start takes longer",
+  "subtitle": "Compare two paths with the same endpoint and number of visits. How many extra rises and falls must a smaller start use?",
+  "modules": [
+    {
+      "path": "Collatz/Surplus.lean",
+      "title": "A smaller start with the same two returns"
+    },
+    {
+      "path": "Collatz/LastEight.lean",
+      "title": "Eight steps suffice for any rise surplus"
+    },
+    {
+      "path": "Collatz/RiseLaw.lean",
+      "title": "A sharp comparison without equal balance"
+    },
+    {
+      "path": "Collatz/FiveFalls.lean",
+      "title": "Reconstructing a rival from one equation"
+    },
+    {
+      "path": "Collatz/ReturnFactor.lean",
+      "title": "Solving the two congruences"
+    },
+    {
+      "path": "Collatz/ReturnChain.lean",
+      "title": "Keeping the same threshold at later returns"
+    },
+    {
+      "path": "Collatz/ReturnRatio.lean",
+      "title": "The exact price of a head start"
+    }
+  ],
+  "expected_exercises": [
+    "12.1"
+  ]
+}

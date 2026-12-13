@@ -605,3 +605,49 @@ four-step construction fails. Its extra visit cannot disappear.
 [Proof and infinite family](../research_directions/return-rivals-2026-12-13/README.md) ·
 [Sharp bound](../lean/Collatz/TenSteps.lean) ·
 [Return indices](../lean/Collatz/EqualReturns.lean).
+
+## How much can a smaller start catch up?
+
+Drop the condition that the two paths have the same balance.
+A smaller start can now catch up. Here are two actual paths, with
+a bar at the first visit to $S=20+27\mathbb N$ after the start.
+$$
+\begin{array}{rcl}
+43598459&\xrightarrow{1101\mid101}&82768952,\\
+36291071&\xrightarrow{1^9 01\mid0101001100}&82768952.
+\end{array}
+$$
+The lower start needs fourteen more shortcut steps. Is this typical,
+or can we save a few? Under the same spacing condition on the
+larger start, **fourteen is the minimum**. There must be at least
+nine more rises and five more falls.
+
+We can even price a head start of any size. Fix any return number
+$j\ge2$, say the hundredth. The two starts $x>y$ are in $S$ and must
+have the same $j$-th landing in $S$. Require two rises before the first
+fall and between falls on the path from $x$. The path from $y$ is
+unrestricted. If $y$ takes $d$ extra steps, how large can
+$(x+1)/(y+1)$ be? The answer is a strict bound
+$$
+               \frac{x+1}{y+1}<\frac{(3/2)^d}{243}.
+$$
+For $d\ge14$ we can get arbitrarily close, even if we insist on
+arbitrarily large starts. To beat a factor of 100 we need exactly
+25 extra steps. On indices $i,k$ substitute $(9i+7)/(9k+7)$
+and require a positive common index.
+
+The factor 243 has a simple origin. With $r$ extra rises, compare
+the two paths **backwards** from their shared endpoint. The comparison
+forces $32x+35\le(3/2)^r(y+1)$. Since at least five extra steps must
+be falls, $r\le d-5$. Combining gives $32(3/2)^5=243$.
+
+For sharpness, take the word $(110)^j1$. Each block multiplies
+$x+5$ by $9/8$, so $2^{3j+1}\mid x+5$ supplies all the bits we need.
+An additional congruence places the second start in $S$. The same
+construction works for every $j\ge2$ because the two paths can
+continue together after meeting. This makes a prescribed return
+different from a prescribed **first** meeting.
+
+[Proof and construction](../research_directions/unequal-returns-2026-12-13/README.md) ·
+[Chapter 12](../lean/book/Chapter12.html) ·
+[Exact threshold in Lean](../lean/Collatz/ReturnRatio.lean).

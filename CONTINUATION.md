@@ -29,6 +29,37 @@ history, including the archived branch heads for the consolidation.
 All three passed at those revisions. Later Lean edits and report
 editions change the recorded hashes. Preserve the original manifests.
 
+## 13 December 2026 · Unequal balances and prescribed returns
+
+The user merged [#66](https://github.com/vkuncak/collatz/pull/66)
+through `f8ca63e6271a90cd55d7622829c4ef66a12fdf07`. The lead verified that
+the merge at `58da77a4990c4541b2f88830bcf2feb8dfe712c7` has the same tree.
+The [Pages deployment](https://github.com/vkuncak/collatz/actions/runs/49164459136)
+succeeded and all 19 live files matched the site build. The lead owns
+`research/unequal-returns-2026-12-13` from that exact main commit,
+including the research, guide, report, Lean modules and reader. No
+other heads were imported. The matched-returns branch is inactive.
+
+[Theorem and proof](research_directions/unequal-returns-2026-12-13/README.md)
+· [Guide](guide/coordinated_climbs.md#how-much-can-a-smaller-start-catch-up)
+· [Report](research_report/coordinated_climbs.md#a-sharp-comparison-without-equal-balance)
+· [Chapter 12](lean/book/Chapter12.html).
+
+At any prescribed $j\ge2$, the same $j$-th landing in the section
+is possible from arbitrarily large $x>y$ with $(x+1)/(y+1)>R\ge1$
+and $d$ extra shortcut steps from $y$ exactly if $(3/2)^d>243R$.
+The reference from $x$ must have two rises before every fall.
+The [50 checks](lean/return_ratio_verification.txt) include the
+two clocks and index coordinates. Replay from `lean/` with
+`lake build Collatz.ReturnRatio` and `lake env lean CheckReturnRatio.lean`.
+
+**Open question** What if the meeting has to be the first one?
+Do not infer that paths sharing their $j$-th return were disjoint
+earlier. Inspect the one-jump case and the point of first agreement
+in the construction. For the growth problem track the size of $w$
+in $3^rw\equiv-125\bmod 2^{3j+6}$. Counting increasingly many
+shared jumps alone gives no gain in the exponent.
+
 ## 13 December 2026 · Matching section arrivals
 
 The user merged [#64](https://github.com/vkuncak/collatz/pull/64)

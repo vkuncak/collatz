@@ -129,6 +129,22 @@ Use `lake build Collatz.EqualReturns` and `lake env lean CheckTenSteps.lean`.
 [All 26 checks](ten_steps_verification.txt) use only standard axioms.
 The three finite prefix tables use kernel reduction.
 
+## Unequal balances
+
+In [Chapter 12](book/Chapter12.html) two paths agree on their endpoint
+and number of visits. [Surplus](Collatz/Surplus.lean) bounds the cost of
+extra falls. [LastEight](Collatz/LastEight.lean) reduces an unbounded
+rise surplus to one kernel-checked table of $256\cdot5$ cases.
+[RiseLaw](Collatz/RiseLaw.lean) and [FiveFalls](Collatz/FiveFalls.lean)
+give the sharp bounds and converse. [ReturnFactor](Collatz/ReturnFactor.lean)
+and [ReturnChain](Collatz/ReturnChain.lean) give infinite families.
+
+[ReturnRatio](Collatz/ReturnRatio.lean) proves `Spread.landing_ratio_iff`
+and `Spread.index_ratio_iff` for every return after the first. See the
+[full statements](../research_directions/unequal-returns-2026-12-13/README.md).
+Run `lake build Collatz.ReturnRatio`, then `lake env lean CheckReturnRatio.lean`.
+The [50 checks](return_ratio_verification.txt) use at most the standard axioms.
+
 ## Growth at fixed time
 
 [FixedTime](Collatz/FixedTime.lean) defines $M(k,t)$ in Chapter 1

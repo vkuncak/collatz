@@ -20,6 +20,9 @@ LABELS = {"lean": "Lean", "history": "Historical Lean", "partial": "[NoLean] · 
 
 def expand(spec, guide):
     """Expand report sections (3,5-7,A-C) or guide identifiers (S1-S5,F1)."""
+    # A chapter can consist entirely of new research notes.
+    if not spec:
+        return
     for part in spec.split(","):
         first, dash, last = part.partition("-")
         if not dash:

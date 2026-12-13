@@ -31,6 +31,7 @@ namespace Collatz.CleanReturn
 
 open Coordinated WordGrowth Spacing
 
+/-- Add $r+1$ initial rises and finish with a fall and a rise around the chosen word. -/
 def script (r : Nat) (w : List Bool) :=
   List.replicate (r+1) true ++ (w ++ [false,true])
 
@@ -91,6 +92,8 @@ theorem from_script {x r : Nat} (p : InS x) (h : matchesWord x (script r [])) :
   have len : gap x=(script r []).length := by omega
   exact ⟨len,p,by rwa [c.2],by rw [len,falls,count]; omega⟩
 
+/-- Exactly $n$ first returns in $t$ shortcut steps, with each departure the least
+one-fall predecessor of its landing. -/
 def Chain (x t n : Nat) : Prop :=
   InS x ∧ landingTime x n=t ∧ InS (orbit landing n x) ∧ Greedy x n
 

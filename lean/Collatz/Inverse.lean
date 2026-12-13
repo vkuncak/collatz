@@ -31,13 +31,19 @@ remains decides the range. Zero denotes no positive predecessor.
 
 namespace Collatz.Record
 
+/-- Replace each factor of 3 in the argument by a factor of 4, leaving the
+remaining part unchanged. -/
 def swap (t : Nat) : Nat :=
   if 0 < t ∧ t%3 = 0 then 4*swap (t/3) else t
 termination_by t
 decreasing_by omega
 
+/-- The least positive source of target index $m$ on the record clock. Zero
+signals that the positive target has no such source. -/
 def first (m : Nat) : Nat := if swap (2*m-1)%3 = 2 then (swap (2*m-1)+1)/3 else 0
 
+/-- A candidate source $n$ and image $m$ are related by exchanging $s$ fours for
+threes in the displayed equations. -/
 def Edge (n m : Nat) : Prop :=
   ∃ s u : Nat, 3*n = 4^s*u+1 ∧ u%2 = 1 ∧ 2*m = 3^s*u+1
 

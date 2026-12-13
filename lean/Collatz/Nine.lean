@@ -46,11 +46,13 @@ order). All other words contract, uniformly in their length.
 
 namespace Collatz.Nine
 
+/-- The state is 1 or lies in the residue class $8\bmod9$. -/
 def Stops (x : Nat) : Prop := x = 1 ∨ x%9 = 8
 
 instance (x : Nat) : Decidable (Stops x) :=
   inferInstanceAs (Decidable (x = 1 ∨ x%9 = 8))
 
+/-- The earliest strictly positive time at which we reach 1 or the class $8\bmod9$. -/
 def First (v t : Nat) : Prop :=
   0 < t ∧ Stops (walk t v) ∧ ∀ i, 0 < i → i < t → ¬ Stops (walk i v)
 
@@ -85,6 +87,7 @@ theorem rank_drop {x : Nat} (hx : 0 < x) (h : ¬ Stops x) :
   unfold Stops T at *
   split <;> repeat' first | split | omega
 
+/-- Skip intermediate states until the shortcut reaches 1 or the residue class $8\bmod9$. -/
 def rule : Acceleration T where
   guard x := 0 < x ∧ ¬ Stops x
   test x := inferInstanceAs (Decidable (0 < x ∧ ¬ Stops x))
@@ -267,8 +270,10 @@ The terminal point 1 has index zero. All other points on the section have
 the form `9*n-1` with positive `n`.
 -/
 
+/-- Decode a positive index $n$ as $9n-1$. Index zero represents the terminal state 1. -/
 def point (n : Nat) : Nat := if n=0 then 1 else 9*n-1
 
+/-- Take the first positive visit to 1 or $8\bmod9$ and return its index. -/
 def step (n : Nat) : Nat := index (landing (point n))
 
 theorem point_pos (n : Nat) : 0 < point n := by unfold point; split <;> omega

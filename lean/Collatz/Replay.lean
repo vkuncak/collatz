@@ -19,12 +19,17 @@ set and has the same two shifted valuations as every earlier one.
 namespace Collatz.Replay
 open Shifted
 
+/-- A retained index whose shift by 45 has exactly seven factors of two and one factor of three. -/
 def Good (k : Nat) : Prop :=
   Selected.H k ∧ (k+45)%256 = 128 ∧ (k+45)%9 = 6
 
+/-- A false bit prescribes growth by a factor strictly between 2 and 3. A true bit
+prescribes a factor strictly between 7 and 8. -/
 def Factor (b : Bool) (k j : Nat) : Prop :=
   if b then 7*k < j ∧ j < 8*k else 2*k < j ∧ j < 3*k
 
+/-- Read the requested growth intervals in order, checking `Replay.Good` at every
+vertex, including the last. -/
 def Plays (f : Nat → Nat) : List Bool → Nat → Prop
   | [], k => Good k
   | b::bs, k => Good k ∧ Factor b k (f k) ∧ Plays f bs (f k)

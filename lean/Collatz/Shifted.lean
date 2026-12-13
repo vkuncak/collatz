@@ -17,7 +17,9 @@ the shifted index by 9/8 and consumes exactly three factors of two.
 
 namespace Collatz.Shifted
 
+/-- The first of two index families with common image $9q-1$ for positive $q$. -/
 def A (q : Nat) := 8*q - 1
+/-- The larger representative with image $9q-1$. Its shift by 45 is $1536q$. -/
 def B (q : Nat) := 1536*q - 45
 
 theorem gap_A {q : Nat} (p : 0 < q) : gap (point (A q)) = 3 :=

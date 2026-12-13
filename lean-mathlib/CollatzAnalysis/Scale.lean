@@ -16,6 +16,7 @@ namespace CollatzAnalysis
 
 open Collatz Collatz.PeakTail Collatz.ShortestFork
 
+/-- The base-two logarithm of the base-two logarithm. -/
 noncomputable def ll (x : ℕ) : ℝ := Real.logb 2 (lg x)
 
 theorem inS_large {x : ℕ} (hx : InS x) : 20 ≤ x := by unfold InS at hx; omega

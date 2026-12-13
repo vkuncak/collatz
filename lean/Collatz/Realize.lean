@@ -105,6 +105,7 @@ This lets us prescribe every bit after the first five, even if we
 require $m$ to exceed a given threshold.
 -/
 
+/-- Put two rises, a fall and two more rises in front of the chosen suffix. -/
 def withFall (w : List Bool) := [true,true,false,true,true] ++ w
 
 theorem prescribe {d : Nat} (hd : d%8 = 5) (w : List Bool) (C : Nat) :
@@ -198,6 +199,7 @@ rises. Each additional block adds two rises, one fall and seventeen
 rises. Thus successive falls are separated by nineteen rises.
 -/
 
+/-- Begin with fifteen rises, then add $k$ twenty-step blocks each with one fall. -/
 def tailBlocks : Nat → List Bool
   | 0 => List.replicate 15 true
   | k+1 => tailBlocks k ++ withFall (List.replicate 15 true)

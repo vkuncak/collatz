@@ -21,6 +21,7 @@ starting value and the number of arrows, in that order.
 
 namespace Collatz.Lesson
 
+/-- The list from $x$ through the value after $t$ shortcut steps, including both ends. -/
 def trajectory (x : Nat) : Nat → List Nat
   | 0 => [x]
   | t+1 => x :: trajectory (T x) t

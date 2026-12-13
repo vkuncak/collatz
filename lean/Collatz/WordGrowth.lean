@@ -19,6 +19,7 @@ We can count falls recursively, without storing a list of parities.
 
 namespace Collatz.WordGrowth
 
+/-- The number of even inputs in the first $t$ shortcut steps from $x$. -/
 def falls (t x : Nat) := t - oddCount t x
 
 theorem split_count (t x : Nat) : oddCount t x + falls t x = t := by
@@ -141,8 +142,11 @@ imply descent. In particular, a fall and two rises have net weight
 zero and increase a positive input by a factor greater than $9/8$.
 -/
 
+/-- Count one for each odd step and subtract two for each even step. This can be negative. -/
 def weight (t x : Nat) : Int := (t : Int) - 3 * (falls t x : Int)
 
+/-- The weight of the path minus the starting bit length $k$. A positive score
+measures how far this path has gone beyond the one-climb benchmark. -/
 def score (k t x : Nat) : Int := weight t x - k
 
 theorem weight_add (s t x : Nat) :

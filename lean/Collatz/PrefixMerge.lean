@@ -47,6 +47,8 @@ def seed (fuel k a b : Nat) : Bool :=
   (3^a*b%4 == 1) ||
     tree fuel (k-(a+2)) r d (walk (a+2) r) (3^oddCount (a+2) r)
 
+/-- Check the binary tree of possible starts, giving each unresolved tail a finite
+allowance of extra steps. -/
 def sieve (fuel k : Nat) : Bool :=
   (List.range (k-1)).all fun i =>
     seed fuel k (i+2) 1 && seed fuel k (i+2) 3

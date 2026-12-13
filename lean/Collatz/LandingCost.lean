@@ -27,8 +27,10 @@ namespace Collatz.LandingCost
 open FirstHeights
 open WordGrowth (falls split_count)
 
+/-- The number of falls in this first-return segment, including falls on the final approach. -/
 def count (x : Nat) := falls (gap x) x
 
+/-- One for an even input and zero for an odd input. -/
 def fall (x : Nat) := 1 - x%2
 
 theorem counts (x : Nat) :
@@ -72,16 +74,21 @@ A fall that breaks this pattern costs strictly more. It multiplies
 the adjusted quantity by less than $1/2$.
 -/
 
+/-- Test membership of a residue in the six classes used to track possible
+equality in the fall bound. -/
 def alignedCode : Nat → Bool
   | 1 | 2 | 10 | 17 | 20 | 26 => true
   | _ => false
 
+/-- The current value has one of the selected residues modulo 27. -/
 def Aligned (x : Nat) : Prop := alignedCode (x%27) = true
 
 instance (x : Nat) : Decidable (Aligned x) := by unfold Aligned; infer_instance
 
+/-- The shifted input $x+1$ multiplied by the factor for its residue level. -/
 def potential (x : Nat) := factor x * (x+1)
 
+/-- Use the endpoint multiplier on $x+1$ when closing the estimate. -/
 def finalPotential (x : Nat) := terminal x * (x+1)
 
 /-- The only possible way to hit the small section point 20 is

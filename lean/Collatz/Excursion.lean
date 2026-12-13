@@ -49,6 +49,8 @@ through its floor binary logarithm. We count visits with multiplicity.
 
 namespace Collatz.Excursion
 
+/-- Mark $x>32$ when more than three fifths of the inputs are odd in every
+nonempty prefix through $\lfloor\log_2 x\rfloor$. -/
 def Exceptional (x : Nat) : Prop :=
   32 < x ∧ ¬ ∃ j < x.log2+1, 0 < j ∧ 5 * oddCount j x ≤ 3 * j
 
@@ -56,10 +58,14 @@ instance (x : Nat) : Decidable (Exceptional x) := by
   unfold Exceptional
   infer_instance
 
+/-- Count marked inputs among the next $t$ steps, including the start and
+excluding the final output. -/
 def visits : Nat → Nat → Nat
   | 0, _ => 0
   | t+1, x => (if Exceptional x then 1 else 0) + visits t (T x)
 
+/-- The integer $\lfloor 32\log_2 x\rfloor$ for positive $x$. It bounds a stretch
+without marks above the base. -/
 def budget (x : Nat) : Nat := (x^32).log2
 
 theorem visits_add (s t x : Nat) :

@@ -18,6 +18,8 @@ The adjacent-run lemma handles unbounded forward clocks.
 
 namespace Collatz
 
+/-- A smaller positive section value reaches a point on the trajectory from $x$.
+The two arrival times may differ. -/
 def HasSmallerMeeting (x : Nat) : Prop :=
   ∃ y z, 0 < y ∧ y < x ∧ InS y ∧ Reaches T x z ∧ Reaches T y z
 

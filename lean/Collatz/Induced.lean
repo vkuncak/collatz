@@ -37,7 +37,9 @@ theorem image_iff {m s u : Nat} (he : 2*m = 3^s*u + 1) (hu : u%3 ≠ 0) :
     exact (least (by omega) e).1
   · exact fun h => ⟨_, (first_spec h).realize⟩
 
+/-- Replace $n$ by the least source with the same record image. Use zero at termination. -/
 def core (n : Nat) := first (step n)
+/-- Advance the record map once, then replace the result by its canonical representative. -/
 def induced (n : Nat) := core (step n)
 
 theorem core_zero : core 0 = 0 := by rw [core,step_zero,first_zero]

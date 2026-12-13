@@ -20,15 +20,19 @@ namespace Collatz.Spacing
 
 open Coordinated WordGrowth
 
+/-- Each fall in this word is followed by at least $q$ rises before the end or the next fall. -/
 inductive Blocks (q : Nat) : List Bool → Prop
   | nil : Blocks q []
   | up {w} : Blocks q w → Blocks q (true :: w)
   | down {w} : Blocks q w → Blocks q (false :: (List.replicate q true ++ w))
 
+/-- In every interval ending at a fall or at the cutoff, the number of steps pays
+at least $q+1$ per earlier fall in the interval. -/
 def Paid (q t x : Nat) : Prop :=
   ∀ i j : Nat, i ≤ j → j ≤ t → (j = t ∨ walk j x % 2 = 0) →
     i+(q+1)*falls j x ≤ j+(q+1)*falls i x
 
+/-- Each input about to fall and the last state are strictly higher than every earlier state. -/
 def Records (t x : Nat) : Prop :=
   ∀ i j : Nat, i < j → j ≤ t → (j = t ∨ walk j x % 2 = 0) →
     walk i x < walk j x

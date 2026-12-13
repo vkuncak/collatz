@@ -25,6 +25,8 @@ namespace Collatz.WordCost
 
 open Coordinated DigitCost
 
+/-- The least cost of splitting the shifted correction of a word into at most
+$d+1$ terms. Zero costs nothing. -/
 def price (d : Nat) (w : List Bool) := least d (correction w)
 
 /-- Join two bounds on subwords. Both factors in the composition
@@ -132,16 +134,20 @@ theorem decimal (h : Nat) : 3^h ≤ 2^((317*h+199)/200) := by
   rw [← Nat.pow_mul,← Nat.pow_mul] at le
   exact Nat.le_trans le (Nat.pow_le_pow_right (by decide) (by omega))
 
+/-- A middle word together with the number of rises to place before and after it. -/
 structure Block where
   before : Nat
   middle : List Bool
   after : Nat
 
+/-- Restore the leading and trailing rises around the middle word. -/
 def Block.word (b : Block) :=
   List.replicate b.before true ++ b.middle ++ List.replicate b.after true
 
+/-- Assemble the complete parity word by concatenating the expanded blocks. -/
 def flatten (v : List Block) := (v.map Block.word).flatten
 
+/-- Count only the rises inside the middle words of the blocks. -/
 def kept (v : List Block) := (v.map (fun b => rises b.middle)).sum
 
 theorem block_count (b : Block) :

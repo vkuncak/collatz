@@ -42,10 +42,16 @@ On a return between section points the reserves cancel.
 
 namespace Collatz.LandingBalance
 
+/-- Count factors of 3 in $4x+1$ beyond the first two. This is positive precisely
+at a section value. -/
 def weight (x : Nat) := threes (4*x+1) - 2
 
+/-- The part of the ternary valuation carried across the boundary of a segment. It
+equals one on the section. -/
 def reserve (x : Nat) := threes (x+1) + (threes (2*x+1) - 1)
 
+/-- An adjustment to the odd-minus-even count, zero on odd inputs. Positive losses
+reduce the balance supported by the arrivals. -/
 def loss (x : Nat) :=
   if x%2 = 0 then
     if x%3 = 1 then threes (T x+1) + (2 - threes (2*x+1))

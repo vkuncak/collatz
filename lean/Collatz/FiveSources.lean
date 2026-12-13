@@ -236,11 +236,15 @@ has been followed by a rise. These are the only meetings
 with $u\le t+4$ **or** $y\le 16x/9$.
 -/
 
+/-- The candidate starts and times for meeting the reference within four extra
+steps at equal balance. -/
 def Menu (x t y u : Nat) : Prop :=
   (u=t ∧ y=x) ∨
   (u=t+2 ∧ (3*y+2=4*x ∨ (3*y=4*x+1 ∧ early t x))) ∨
   (u=t+4 ∧ (9*y+14=16*x ∨ 9*y+5=16*x))
 
+/-- At every prefix the five formulas classify all equal-balance meetings within
+either the time allowance or the source bound. -/
 def FirstFive (x t : Nat) : Prop :=
   ∀ i, i≤t → ∀ y u, (u≤i+4 ∨ 9*y≤16*x) →
     (Meets x i y u ↔ Menu x i y u)

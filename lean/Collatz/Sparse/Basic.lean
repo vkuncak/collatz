@@ -16,8 +16,12 @@ between two scores as the score of the intervening segment.
 -/
 namespace Collatz.Sparse
 
+/-- Add 117 at each odd input and subtract 200 at each even one to approximate
+logarithmic growth. -/
 def score (x t : Nat) : Int := 317 * (oddCount t x : Int) - 200 * (t : Int)
 
+/-- Time $t$ is a visit to the six classes with score at least as high as every
+earlier such visit. Ties count. -/
 def Record (x t : Nat) : Prop :=
   InSix (walk t x) ∧ ∀ i, i ≤ t → InSix (walk i x) → score x i ≤ score x t
 

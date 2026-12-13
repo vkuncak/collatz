@@ -17,12 +17,15 @@ namespace CollatzAnalysis
 
 open Finset
 
+/-- Multiplying $R$ by $a$ modulo $Q$ puts the result strictly between $2D$ and $4D$. -/
 def window (Q D R a : ℕ) : Prop := 2*D < a*R%Q ∧ a*R%Q < 4*D
 
 instance (Q D R a : ℕ) : Decidable (window Q D R a) := by unfold window; infer_instance
 
+/-- Adjust the multiplier by the part of the translation divisible by $D$. -/
 def moved (Q D a b : ℕ) : ℕ := (a+D*(b/D))%Q
 
+/-- Replace the multiplier coordinate with the adjusted one while retaining the translation. -/
 def translateSeed (Q D a b : ℕ) : Seed := (moved Q D a b/2,b)
 
 theorem moved_odd {D Q a : ℕ} (even : 2 ∣ D) (div : D ∣ Q)
@@ -75,6 +78,7 @@ theorem translate_inj {D Q a b c d : ℕ} (even : 2 ∣ D) (div : D ∣ Q)
     omega
   exact ⟨(Nat.ModEq.add_right_cancel' _ same).eq_of_lt_of_lt la lc,rfl⟩
 
+/-- The parameters whose window contains fewer than the required share of the roots in $S$. -/
 def misses (Q D B : ℕ) (S I : Finset ℕ) (a : ℕ → ℕ) :=
   I.filter fun m => 2*B*hits (window Q D) S (a m) < S.card
 

@@ -24,6 +24,7 @@ def term (t x i : Nat) : Nat :=
     2^i * 3^(oddCount (t-(i+1)) (walk (i+1) x))
   else 0
 
+/-- Sum the contributions of even inputs to the shifted affine numerator for this actual segment. -/
 def C (t x : Nat) := ((List.range t).map (term t x)).sum
 
 private theorem tail (t x : Nat) (l : List Nat) :

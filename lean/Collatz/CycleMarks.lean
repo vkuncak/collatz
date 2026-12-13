@@ -51,6 +51,8 @@ namespace Collatz.FloorRank
 
 open Excursion TupleBound
 
+/-- A positive lap of length $p$ from $x>32$, with $x$ a minimum. The lap need not
+have least period. -/
 structure MinCycle (x p : Nat) : Prop where
   big : 32 < x
   pos : 0 < p

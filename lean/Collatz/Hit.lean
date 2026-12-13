@@ -20,6 +20,7 @@ The section theorem used here is due to Monks, Monks, Monks and Monks
 
 namespace Collatz
 
+/-- The search has reached 1 or a number congruent to 20 modulo 27. -/
 def Stop (x : Nat) : Prop := x = 1 ∨ InS x
 
 instance (x : Nat) : Decidable (Stop x) :=
@@ -31,8 +32,11 @@ def search : Nat → Nat → Nat
   | 0, _ => 0
   | fuel+1, x => if Stop x then 0 else search fuel (T x) + 1
 
+/-- How many steps until the first stop, counting the start itself as time zero.
+The rank bounds the search. -/
 def hitTime (x : Nat) : Nat := search (rank x) x
 
+/-- The path from $x$ stops at time $t$ within the search bound and has no earlier stop. -/
 def FirstHit (x t : Nat) : Prop :=
   t ≤ rank x ∧ Stop (walk t x) ∧ ∀ j, j < t → ¬ Stop (walk j x)
 

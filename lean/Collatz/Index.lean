@@ -43,6 +43,7 @@ successors, so this identification commutes with every iterate.
 -/
 namespace Collatz
 
+/-- The actual value $27k+20$ at section index $k$. For example, index 1 denotes 47. -/
 def point (k : Nat) : Nat := 27*k + 20
 
 theorem point_mem (k : Nat) : InS (point k) := by unfold point InS; omega

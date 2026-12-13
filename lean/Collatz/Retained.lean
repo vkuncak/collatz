@@ -289,7 +289,10 @@ def rule : Deletion where
   mono := by intro k j le; omega
   replace_index := replace_index
 
+/-- Skip decreases from indices $4\bmod8$ or replace them by a retained index with
+the same image. -/
 def normalize := rule.normalize
+/-- Apply $F$ once, then remove indices congruent to 4 modulo 8. -/
 def retainedStep := rule.retainedStep
 
 theorem normalize_fixed {k : Nat} (h : k%8 ≠ 4) : normalize k = k :=
@@ -393,7 +396,9 @@ def rule : Deletion where
     · exact .inl lt
     · exact .inr ⟨j,fun m => hj m.1,le,eq⟩
 
+/-- Remove positive multiples of four by following a decrease or replacing the source. -/
 def normalize := rule.normalize
+/-- Apply $F$ and move to a retained index or zero, omitting positive multiples of four. -/
 def retainedStep := rule.retainedStep
 
 private theorem keep (k : Nat) : ¬ rule.omitted k ↔ k = 0 ∨ k%4 ≠ 0 := by

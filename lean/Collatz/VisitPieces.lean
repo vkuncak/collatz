@@ -20,8 +20,10 @@ charge both climbs to the same initial supply of bits.
 
 namespace Collatz.VisitPieces
 
+/-- One if this step ends in the section and zero otherwise. -/
 def arriving (x : Nat) := if (T x)%27 = 20 then 1 else 0
 
+/-- Count outputs in the section during $t$ steps from $x$. The initial state is excluded. -/
 def arrivals : Nat → Nat → Nat
   | 0, _ => 0
   | t+1, x => arriving x + arrivals t (T x)
@@ -73,11 +75,15 @@ residues. A grade pays for extra rises. A second weight bounds the
 additive term in the equation for a whole ordinary stretch.
 -/
 
+/-- Classify a step from its two residues as an arrival, departure from 26, move
+within 26, or another step. -/
 def code (a b : Nat) :=
   if b = 20 then 1 else if a = 26 then (if b = 26 then 3 else 2) else 4
 
+/-- The type of the actual shortcut step out of $x$, read modulo 27. -/
 def kind (x : Nat) := code (x%27) (T x%27)
 
+/-- A small integer assigned to each residue to control excess rises away from 26. -/
 def levelOf (r : Nat) : Nat :=
   match r with
   | 26 => 0
@@ -85,14 +91,17 @@ def levelOf (r : Nat) : Nat :=
   | 2 | 5 | 11 | 14 | 20 | 23 => 2
   | _ => 3
 
+/-- The level of $x$ modulo 27. Differences of levels cancel between successive steps. -/
 def grade (x : Nat) := levelOf (x%27)
 
+/-- The weight associated to a level for bounding the additive term in a piece of the path. -/
 def weightOf : Nat → Nat
   | 0 => 343
   | 1 => 196
   | 2 => 112
   | _ => 64
 
+/-- The weight of the actual state. Its largest possible value is 343. -/
 def pot (x : Nat) := weightOf (grade x)
 
 theorem ranges (x : Nat) : 1 ≤ kind x ∧ kind x ≤ 4 ∧ grade x ≤ 3 ∧ pot x ≤ 343 := by
@@ -139,12 +148,14 @@ $C\le343\cdot 2^p$, even for arbitrarily many switches of parity.
 The two singleton types satisfy this bound directly.
 -/
 
+/-- A segment summarized by its length, number of odd inputs, shifted correction and type. -/
 structure Piece where
   len : Nat
   odds : Nat
   corr : Nat
   tag : Nat
 
+/-- The equations and inequalities a piece must satisfy to certify a transition from $x$ to $y$. -/
 structure Link (x y : Nat) (a : Piece) : Prop where
   positive : 0 < a.len
   count : a.odds ≤ a.len
@@ -192,6 +203,7 @@ theorem Link.correction {x y : Nat} {a : Piece} (h : Link x y a) :
     rw [l]
     exact Nat.le_trans k (by decide)
 
+/-- Summarize the single shortcut step from $x$ as a piece. -/
 def one (x : Nat) : Piece := ⟨1,x%2,1-x%2,kind x⟩
 
 theorem one_link (x : Nat) : Link x (T x) (one x) := by
@@ -209,6 +221,8 @@ theorem one_link (x : Nat) : Link x (T x) (one x) := by
   · intro _
     omega
 
+/-- Prepend the step from $x$ to an existing piece, updating its length, odd count
+and correction. -/
 def extend (x : Nat) (a : Piece) : Piece :=
   ⟨a.len+1,a.odds+x%2,3^a.odds*(1-x%2)+2*a.corr,kind x⟩
 
@@ -261,19 +275,25 @@ $26\to26$. The latter distinguishes long runs of rises from other
 ways of producing an odd input.
 -/
 
+/-- A sequence of certified links in which each endpoint is the start of the next link. -/
 inductive Chain : Nat → Nat → List Piece → Prop
   | nil (x : Nat) : Chain x x []
   | cons {x y z : Nat} {a : Piece} {w : List Piece} :
       Link x y a → Chain y z w → Chain x z (a::w)
 
+/-- Total shortcut time in a list of pieces. -/
 def duration (w : List Piece) := (w.map Piece.len).sum
 
+/-- Total number of odd inputs across the list of pieces. -/
 def rises (w : List Piece) := (w.map Piece.odds).sum
 
+/-- Count the length of this piece only if it stays in residue 26. -/
 def charged (a : Piece) := if a.tag = 3 then a.len else 0
 
+/-- Total time in pieces tagged as climbs within residue 26. -/
 def climbs (w : List Piece) := (w.map charged).sum
 
+/-- Count actual shortcut steps going from residue 26 back to 26. -/
 def selfSteps : Nat → Nat → Nat
   | 0, _ => 0
   | t+1,x => (if kind x = 3 then 1 else 0) + selfSteps t (T x)
@@ -358,11 +378,13 @@ steps. We will use the actual count in the divisibility argument.
 
 open WordGrowth (falls split_count score)
 
+/-- Flag the three residues from which some choice of parity gives an arrival in one step. -/
 def readyCode (r : Nat) : Nat :=
   match r with
   | 4 | 13 | 22 => 1
   | _ => 0
 
+/-- The flag for the current state. It records an opportunity to enter the section. -/
 def ready (x : Nat) := readyCode (x%27)
 
 private theorem count_table : ∀ i : Fin 54,

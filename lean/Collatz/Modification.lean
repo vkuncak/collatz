@@ -106,6 +106,7 @@ theorem Change.odd {x : Nat} (h : Change x) : x % 2 = 1 := log_budget.odd h
 def stepWith (b : Nat → Nat) (x : Nat) : Nat :=
   if ChangeAt b x then (x+1)/2 else T x
 
+/-- The modified shortcut using the floor binary logarithm of the input as its lookahead budget. -/
 def step (x : Nat) : Nat := stepWith Nat.log2 x
 
 variable {b : Nat → Nat}

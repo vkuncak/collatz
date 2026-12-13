@@ -45,12 +45,15 @@ Even the interval with bound 0 contains one candidate.
 
 namespace Collatz.Lesson
 
+/-- Search $0$ through $b$, including both ends. Return the first number passing
+the test, or `none`. -/
 def first? (P : Nat → Bool) : Nat → Option Nat
   | 0 => if P 0 then some 0 else none
   | b+1 => match first? P b with
     | some i => some i
     | none => if P (b+1) then some (b+1) else none
 
+/-- The test succeeds at $i$ within the budget $b$ and fails at every smaller index. -/
 def LeastThrough (P : Nat → Bool) (b i : Nat) : Prop :=
   i ≤ b ∧ P i = true ∧ ∀ j, j < i → P j = false
 
@@ -128,9 +131,11 @@ For 7 the least time is seven. For the inverse problem the least
 index is one, because $F(0)=0$ and $F(1)=6$.
 -/
 
+/-- The earliest time up to $b$ at which the shortcut trajectory is strictly below its own start. -/
 def dropTime? (x b : Nat) : Option Nat :=
   first? (fun i => decide (walk i x < x)) b
 
+/-- The least index $k$ through $b$ whose next index is $j$, if such a $k$ exists. -/
 def source? (j b : Nat) : Option Nat :=
   first? (fun k => decide (indexStep k = j)) b
 

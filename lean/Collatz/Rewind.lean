@@ -28,6 +28,8 @@ namespace Collatz.Padded
 
 open WordGrowth ShiftBridge Record
 
+/-- Both paths end at the same value with the same number of rises minus falls.
+Their durations may differ. -/
 def Meets (x t y u : Nat) : Prop :=
   walk u y = walk t x ∧ excess u y = excess t x
 
@@ -47,6 +49,7 @@ theorem Meets.diff {x t y u : Nat} (m : Meets x t y u) :
   have := split_count u y
   omega
 
+/-- Signed subtraction of two natural numbers, retaining negative answers. -/
 def difference (a b : Nat) : Int := (a : Int)-b
 
 theorem rewind (y p U : Nat) :
@@ -172,6 +175,8 @@ at least $h+1$ rises. Its first contribution alone would be at
 least $3^{h+1}$. This proves minimality whenever $C<3^{h+1}$.
 -/
 
+/-- Among paths of length $\ell$ with the same shifted correction, the one
+starting at $a$ uses as few falls as possible. -/
 def Minimal (l a : Nat) : Prop :=
   ∀ z : Nat, C l z = C l a → falls l a ≤ falls l z
 

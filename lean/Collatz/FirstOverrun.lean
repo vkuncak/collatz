@@ -17,9 +17,11 @@ must have bounded duration only for the simultaneous deadline claim.
 
 namespace Collatz.Gap
 
+/-- The extra allowance at $x$, using the local time estimate $F$ and the lookahead $D$. -/
 def charge (F D : Nat → Nat) (x : Nat) : Nat :=
   F (x * 2^(D x + D x)) + D x + 2
 
+/-- The initial allowance $c$ plus the charges for every positive start up to the given index. -/
 def total (F D : Nat → Nat) (c : Nat) : Nat → Nat
   | 0 => c
   | n+1 => total F D c n + charge F D (n+1)

@@ -139,6 +139,8 @@ of all the later points. We will prove this is also the least
 alternative source, even allowing arrivals later than ours.
 -/
 
+/-- Read a block of length three if the third input falls, otherwise one step. On
+a nonempty spaced path these are the words 110 and 1. -/
 def block (t x : Nat) := if 3≤t ∧ walk 2 x%2=0 then 3 else 1
 
 theorem Spaced.next {t x : Nat} (s : Spaced t x) (pos : 0<t) :

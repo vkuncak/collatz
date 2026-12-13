@@ -15,6 +15,7 @@ valuation of j+45 as fuel. The exponent of 3 is not needed.
 
 namespace Collatz.Shifted
 
+/-- The shifted index is divisible by $12288=1536\cdot 8$, allowing another compressed step. -/
 def active (j : Nat) := (j+45)%12288 = 0
 instance (j : Nat) : Decidable (active j) := by unfold active; infer_instance
 
@@ -25,6 +26,8 @@ theorem active_iff (j : Nat) : active j ↔ ∃ q, 0 < q ∧ j = B (8*q) := by
   · rintro ⟨q,h,rfl⟩
     omega
 
+/-- Skip the guarded stretch of the single-class map using the decreasing power of
+two in the shifted index. -/
 def compress : Acceleration SingleClass.R where
   guard := active
   test := fun _ => inferInstance
@@ -36,6 +39,7 @@ def compress : Acceleration SingleClass.R where
     have := drop p
     omega
 
+/-- Skip the same guarded stretch when retaining only the smaller set $H$. -/
 def compressH : Acceleration Selected.direct.retainedStep where
   guard := active
   test := fun _ => inferInstance

@@ -20,8 +20,10 @@ namespace CollatzAnalysis
 
 open Collatz Collatz.VisitPieces
 
+/-- The base-two logarithm of a natural number, interpreted as a real number. -/
 noncomputable def lg (x : ℕ) : ℝ := Real.logb 2 x
 
+/-- The growth exponent $\log_2 3$ of a single long climb. -/
 noncomputable def kappa := lg 3
 
 theorem lg_two : lg 2 = 1 := by
@@ -95,6 +97,7 @@ theorem absorb {X Z A t h v d r ε : ℝ}
     (show 0 ≤ ε*X+5*(1+9*d) by linarith)
   linarith only [g,s,slack,endpoint,ex0,d0,mul_le_mul_of_nonneg_right hi d0]
 
+/-- A bound scaling with the maximum number $4J+4$ of pieces allowed by $J$ arrivals. -/
 noncomputable def allowance (J : ℕ) : ℝ := 1 + 9 * (↑(4*J+4 : ℕ) : ℝ)
 
 theorem allowance_pos (J : ℕ) : 0 < allowance J := by unfold allowance; positivity

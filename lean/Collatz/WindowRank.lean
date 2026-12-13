@@ -103,6 +103,8 @@ structure Profile where
   withMarkers : List Nat → Nat
   rewrite : List Nat → Nat
 
+/-- A summary of a binary string by its length, boundary digits and short
+substring counts under three conventions. -/
 def profile (x : Nat) : Profile :=
   let w := digits x
   ⟨w.length,w.take 6,w.drop (w.length-6),

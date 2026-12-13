@@ -15,8 +15,10 @@ because that arm then remains in the cycle of one and two.
 
 namespace Collatz.Gap
 
+/-- No visit to 1 from $x$ through time $t$, counting the starting position. -/
 def Late (x t : Nat) := ∀ i, i ≤ t → walk i x ≠ 1
 
+/-- At least one visit to 1 from $x$ by time $t$, possibly at time zero. -/
 def Done (x t : Nat) := ∃ i, i ≤ t ∧ walk i x = 1
 
 theorem late_iff (x t : Nat) : Late x t ↔ ¬ Done x t := by

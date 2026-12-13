@@ -12,6 +12,8 @@ cycles outside the orbit of 1.
 -/
 namespace Collatz.Capped
 
+/-- The hypothesis that every positive periodic point of the shortcut lies in the
+loop through 1 and 2. -/
 def NoCycles : Prop :=
   ∀ x t : Nat, 0 < x → 0 < t → walk t x = x → x ≤ 2
 

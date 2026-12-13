@@ -20,6 +20,8 @@ of the exponent. Every higher bit can then be chosen freely.
 
 namespace Collatz.WordGrowth
 
+/-- Some $k$-bit start near the top of its band has just one even input through
+$k+s$ steps. Larger $g$ requires a closer start. -/
 def Near (g s k : Nat) : Prop :=
   ∃ x, bits k x ∧ 2^k < x+1+2^(k-g) ∧ falls (k+s) x = 1
 
@@ -202,6 +204,8 @@ theorem near_lower {g s k : Nat} (hg : g ≤ k) (hk : 0 < k) (near : Near g s k)
   exact Nat.le_trans (Nat.mul_le_mul_left _ scale)
     (Nat.le_trans h (Nat.mul_le_mul_left _ ((maximum hk _).2 _ sz)))
 
+/-- The maximum at every time from $k+1$ through $k+s$ lies between the displayed
+bounds. The lower estimate loses a fraction $2^{-g}$ from the leading term. -/
 def Close (g s k : Nat) : Prop :=
   ∀ v, 0 < v → v ≤ s →
     (2^g-1)*3^(k+v-1) ≤ 2^(g+v)*M k (k+v) ∧

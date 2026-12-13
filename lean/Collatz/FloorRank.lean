@@ -22,8 +22,10 @@ namespace Collatz.FloorRank
 
 open Excursion TupleBound
 
+/-- A larger input has at least as much time to find a strict drop. -/
 def Mono (D : Nat → Nat) := ∀ {x y}, x ≤ y → D x ≤ D y
 
+/-- The start lies above 32 and every value through its deadline is at least the start itself. -/
 def Hard (D : Nat → Nat) (x : Nat) : Prop :=
   32 < x ∧ ¬ ∃ j < D x + 1, walk j x < x
 
@@ -31,6 +33,8 @@ instance (D : Nat → Nat) (x : Nat) : Decidable (Hard D x) := by
   unfold Hard
   infer_instance
 
+/-- Stop the scan at a value at most 32 or at one surviving its own deadline
+without a strict drop. -/
 def Stop (D : Nat → Nat) (x : Nat) := x ≤ 32 ∨ Hard D x
 
 instance (D : Nat → Nat) (x : Nat) : Decidable (Stop D x) := by
@@ -63,9 +67,12 @@ def scan (D : Nat → Nat) : Nat → Nat → Nat
   | 0, _ => 0
   | n+1, x => if Stop D x then 0 else scan D n (T x) + 1
 
+/-- The time of the first stop found within the bound $xD(x)$. It can be zero. -/
 def clock (D : Nat → Nat) (x : Nat) := scan D (x * D x) x
+/-- The value at the stopping time of the bounded scan. -/
 def target (D : Nat → Nat) (x : Nat) := walk (clock D x) x
 
+/-- The scan's stopping test succeeds at $t$ and at no earlier time. -/
 structure First (D : Nat → Nat) (x t : Nat) : Prop where
   found : Stop D (walk t x)
   before : ∀ i, i < t → ¬ Stop D (walk i x)
@@ -139,6 +146,7 @@ theorem target_le (mon : Mono D) (x : Nat) : target D x ≤ x := by
   · rw [target,show clock D x = 0 by omega]
     exact Nat.le_refl x
 
+/-- Each deadline is at least the floor of the input's binary logarithm. -/
 def Long (D : Nat → Nat) := ∀ x, x.log2 ≤ D x
 
 theorem marked (long : Long D) (hard : Hard D x) : Exceptional x := by
@@ -153,6 +161,8 @@ theorem marked (long : Long D) (hard : Hard D x) : Exceptional x := by
 /-- The endpoint projected from just after a hard state. -/
 def next (D : Nat → Nat) (x : Nat) := target D (T x)
 
+/-- Compare the value found by the scan first and the time to reach it second. A
+smaller time breaks a tie. -/
 def rank (D : Nat → Nat) (x : Nat) : Tuple 2 := (target D x,clock D x,())
 
 theorem shift (mon : Mono D) {s : Nat}

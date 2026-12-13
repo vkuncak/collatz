@@ -13,6 +13,7 @@ The function `sparseStep` computes the next adaptive visit or zero.
 -/
 namespace Collatz.Sparse
 
+/-- The index $k$ passes the ternary filter at the depth chosen from its own size. -/
 def Adaptive (k : Nat) : Prop := Ad (depth k) k
 
 instance (k : Nat) : Decidable (Adaptive k) := by unfold Adaptive; infer_instance

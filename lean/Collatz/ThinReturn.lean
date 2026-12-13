@@ -15,15 +15,21 @@ A bounded cycle could stay below its assigned band forever.
 namespace Collatz.Thin
 open Gap
 
+/-- The lower endpoint of the band reserved for this input. Successive bands are
+separated using $G$. -/
 def band (G : Nat → Nat) : Nat → Nat
   | 0 => 33
   | n+1 => 2*band G n + 1 + G (2*band G n)
 
+/-- How many subsequent values must exceed a selected point in this band. The
+length accounts for the requested function $L$. -/
 def width (L : Nat → Nat) (B : Nat) := 2*B + L (2*B)
 
+/-- Search from $x$ for a suitable low point in its assigned band, returning zero on failure. -/
 def selectAt (G L : Nat → Nat) (x : Nat) : Nat :=
   pick x (band G x) (width L (band G x))
 
+/-- Some positive start smaller than $y$ selects $y$. This gives a bounded membership test. -/
 def Chosen (G L : Nat → Nat) (y : Nat) : Prop :=
   0 < y ∧ ∃ x < y, 0 < x ∧ selectAt G L x = y
 

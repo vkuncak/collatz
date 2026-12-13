@@ -20,6 +20,8 @@ length. We check first returns without assuming minimality.
 
 namespace Collatz.MinimumRules
 
+/-- A row records an initial parity word, the last bit and a residue test on the
+stripped target parameter $P$. -/
 structure Rule where
   word : List Nat
   b : Nat
@@ -35,14 +37,19 @@ def affine : List Nat → Nat × Nat × Nat
     let (a,c,q) := affine tail
     if bit = 1 then (3*a,a+2*c,2*q) else (a,2*c,2*q)
 
+/-- The multiplier taking $P$ to the shifted value at the end of the initial word. -/
 def Rule.factor (r : Rule) := 3^(3-r.b)
 
+/-- Solve the affine equation backwards to obtain the section source on the
+matching parameter class. -/
 def Rule.source (r : Rule) (P : Nat) : Nat :=
   let (a,c,q) := affine r.word
   (q*(r.factor*P-1)-c)/a
 
+/-- The starting value of the progression of sources for this row. -/
 def Rule.x0 (r : Rule) := r.source r.residue
 
+/-- The amount added to the source when $P$ advances by one full period of this row's congruence. -/
 def Rule.stride (r : Rule) : Nat :=
   let (a,_,q) := affine r.word
   q * (r.factor * 3^r.depth) / a

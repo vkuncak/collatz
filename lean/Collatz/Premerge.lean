@@ -17,17 +17,23 @@ up to time L. Its last value there is −1, whose actual bit is odd.
 
 namespace Collatz.Premerge
 
+/-- Apply the shortcut to an integer of either sign. The odd numerator is always even. -/
 def signedStep (z : Int) : Int := if z%2 = 0 then z/2 else (3*z+1)/2
 
+/-- Take exactly the indicated number of steps on the signed auxiliary orbit. -/
 def signedWalk : Nat → Int → Int
   | 0, z => z
   | i+1, z => signedStep (signedWalk i z)
 
+/-- The signed difference $3B-A$. Immediately before two branches meet, with $A$
+even and $B$ odd, this is $-1$. -/
 def defect (a b : Nat) : Int := 3*(b : Int) - a
 
+/-- The positive trajectories from $A$ and $B$ take the same branches for their first $t$ steps. -/
 def Common (t A B : Nat) : Prop :=
   ∀ i, i < t → walk i A % 2 = walk i B % 2
 
+/-- The signed orbit from $q$ agrees in its first $t$ parities with the positive orbit from $B$. -/
 def Matches (t : Nat) (q : Int) (B : Nat) : Prop :=
   ∀ i, i < t → signedWalk i q % 2 = (walk i B : Int) % 2
 

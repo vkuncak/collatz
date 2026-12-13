@@ -160,7 +160,9 @@ The lower bound on the starting size ensures that the starts
 themselves grow.
 -/
 
+/-- The explicit starting integer used to test fourteen consecutive blocks. -/
 def seed := 394071981061160176502396635572488461072534024194876561084989397864441855
+/-- The position of the single even input in each block of twenty, counting from zero. -/
 def offsets := [11,7,10,16,12,4,12,10,6,16,6,6,14,12]
 
 theorem replay : follows seed offsets = true := by decide +kernel
@@ -359,19 +361,25 @@ In the twenty-step construction, $s=19j+i$ for offset $i$ in block
 $j$. Earlier choices of the fall positions have disappeared.
 -/
 
+/-- Starting at $x$, the successive inputs have the prescribed parities. True
+means odd and false means even. -/
 def matchesWord : Nat → List Bool → Prop
   | _, [] => True
   | x, b :: w => x % 2 = b.toNat ∧ matchesWord (T x) w
 
+/-- Count the odd inputs in a parity word, independently of its starting integer. -/
 def rises : List Bool → Nat
   | [] => 0
   | b :: w => b.toNat + rises w
 
+/-- The additive term in the numerator when we follow $x+1$. Only even steps
+introduce a new term. -/
 def correction : List Bool → Nat
   | [] => 0
   | true :: w => 2 * correction w
   | false :: w => 2 * correction w + 3 ^ rises w
 
+/-- Divide this integer by $2^{|w|}$ to obtain the endpoint plus one for a matching word $w$. -/
 def numerator (x : Nat) (w : List Bool) : Nat :=
   3 ^ rises w * (x+1) + correction w
 
@@ -455,6 +463,7 @@ This time the proof computes the numerator from the word and tests
 divisibility. It never needs to step through the trajectory.
 -/
 
+/-- Fourteen blocks, each of length twenty, with a single fall at its listed offset. -/
 def exampleWord : List Bool :=
   offsets.flatMap fun i => (List.range 20).map fun j => j != i
 

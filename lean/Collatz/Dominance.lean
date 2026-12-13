@@ -66,6 +66,8 @@ the fall preceding them then restores 9. All three inequalities
 are strict. They are sharp in the limit along repetitions of 011.
 -/
 
+/-- Three upper estimates for the shifted correction. Stronger initial parity
+conditions give smaller constants. -/
 structure Budget (t x : Nat) : Prop where
   nine : C t x < 9*3^oddCount t x
   six : (0<t → x%2=1) → C t x < 6*3^oddCount t x
@@ -130,6 +132,7 @@ theorem same_ceiling {x t y : Nat} (ok : Safe t x) (beginning : Head t x)
   rw [Nat.mul_add (3^_),Nat.mul_one] at a b
   omega
 
+/-- At the fixed time and endpoint, no different start can have the same odd count as $x$. -/
 def Unique (t x : Nat) : Prop :=
   ∀ y, walk t y=walk t x → oddCount t x=oddCount t y → y=x
 
@@ -299,6 +302,8 @@ already agree at the first step. The previous argument is what
 rules out every other source below 22.
 -/
 
+/-- The first fall, if present, comes after at least two rises. Consecutive falls
+have at least two rises between them. -/
 def Spaced (t x : Nat) : Prop :=
   ∀ i, i<t → walk i x%2=0 → 2≤i ∧
     ∀ j, i<j → j<t → walk j x%2=0 → i+3≤j

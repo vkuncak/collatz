@@ -44,6 +44,7 @@ end Collatz.ClassImage
 
 namespace Collatz.OddSource
 
+/-- Choose the replacement for an even omitted index from its image alone. -/
 def direct : Deletion.Direct rule where
   pick _ f := ClassImage.representative f
   valid := by
@@ -95,6 +96,7 @@ end Collatz.OddSource
 
 namespace Collatz.SingleClass
 
+/-- Keep zero and exactly the positive indices congruent to 83 modulo 128. -/
 def rule : Deletion where
   omitted k := k%128 ≠ 83 ∧ 0 < k
   test := fun _ => inferInstance
@@ -108,6 +110,7 @@ def rule : Deletion where
     · exact .inl lt
     exact .inr ⟨j,fun g => g.1 o,b,t⟩
 
+/-- For a nondecreasing step from an omitted index, recover its replacement from the target. -/
 def direct : Deletion.Direct rule where
   pick _ f := ClassImage.representative f
   valid := by
@@ -116,7 +119,11 @@ def direct : Deletion.Direct rule where
     obtain ⟨a,_,b⟩ := OddSource.choose_spec h.2 ge
     exact ⟨fun g => g.1 a,b⟩
 
+/-- Follow skipped decreases until the index is retained or has a replacement in
+the single class. -/
 abbrev normalize := direct.normalize
+/-- The induced map on zero and the indices congruent to 83 modulo 128. Take one
+$F$ step and normalize. -/
 abbrev R := direct.retainedStep
 
 theorem bound (k : Nat) : normalize k ≤ 192*k+147 :=
@@ -160,12 +167,16 @@ theorem sufficient : (∀ j, j%128 = 83 → Reaches indexStep j 0) ↔ CollatzCo
 
 /-! ## Renumbering the remaining inputs, keeping the terminal value zero -/
 
+/-- Enumerate the retained indices in order, starting with $0,83,211,339,\ldots$. -/
 def decode : Nat → Nat
   | 0 => 0
   | m+1 => 128*m+83
 
+/-- The position of a retained index in that enumeration, with zero in position zero. -/
 def encode (j : Nat) := if j = 0 then 0 else j/128+1
 
+/-- The map $R$ in consecutive integer coordinates. Decode a position, take one
+retained step, then encode again. -/
 def G (m : Nat) := encode (R (decode m))
 
 theorem decode_encode {j : Nat} (h : j = 0 ∨ j%128 = 83) : decode (encode j) = j := by
@@ -238,6 +249,8 @@ def Target (f : Nat) : Prop :=
 
 instance (f : Nat) : Decidable (Target f) := by unfold Target; infer_instance
 
+/-- Keep an index $j$ in the single class if its image has a positive preimage no
+greater than that image. -/
 def H (j : Nat) := j%128 = 83 ∧ Target (indexStep j)
 
 instance (j : Nat) : Decidable (H j) := by unfold H; infer_instance
@@ -250,6 +263,7 @@ theorem pick {k : Nat} (p : 0 < k) (ge : k ≤ indexStep k) :
   rw [c]
   exact ⟨⟨k,by omega⟩,p,rfl⟩
 
+/-- Keep zero and only the indices passing the extra image test $H$. -/
 def rule : Deletion where
   omitted k := 0 < k ∧ ¬ H k
   test := fun _ => inferInstance
@@ -264,6 +278,7 @@ def rule : Deletion where
     obtain ⟨a,b,c⟩ := pick h.1 (by omega)
     exact .inr ⟨_,fun g => g.2 a,b,c⟩
 
+/-- Reconstruct the retained replacement from the image of a nondecreasing step. -/
 def direct : Deletion.Direct rule where
   pick _ f := ClassImage.representative f
   valid := by

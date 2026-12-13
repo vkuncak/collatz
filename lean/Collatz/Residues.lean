@@ -66,6 +66,7 @@ Residue 728 instead uses the number of remaining odd steps.
 -/
 namespace Collatz
 
+/-- The section value $x$ belongs to one of the six selected classes modulo $729=27^2$. -/
 def InSix (x : Nat) : Prop :=
   x % 729 = 182 ∨ x % 729 = 263 ∨ x % 729 = 425 ∨
   x % 729 = 506 ∨ x % 729 = 668 ∨ x % 729 = 722

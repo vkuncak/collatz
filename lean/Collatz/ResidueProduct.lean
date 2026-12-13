@@ -16,8 +16,10 @@ the intermediate parity balances or on the terminal letter is imposed.
 
 namespace Collatz.ResidueProduct
 
+/-- A list of parities in execution order. A true entry denotes an odd input. -/
 abbrev Word := List Bool
 
+/-- The number of odd inputs, which determines the power of three in the affine numerator. -/
 def ones (w : Word) : Nat := w.count true
 
 /-- Each true letter at zero-based position p contributes 2^p times

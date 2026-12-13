@@ -20,8 +20,10 @@ namespace Collatz.Thin
 
 open Gap TupleBound Excursion
 
+/-- The value after $i$ applications of the marked jump from $x$. -/
 def atJump (x i : Nat) := iterate jump x i
 
+/-- Add the shortcut search allowances of the first $i$ marked jumps. -/
 def cost (x : Nat) : Nat → Nat
   | 0 => 0
   | i+1 => cost x i + (1 + budget (T (atJump x i)))
@@ -42,10 +44,13 @@ theorem arrive (x i : Nat) (pre : ∀ j, j < i → Exceptional (atJump x j)) :
     rw [show walk (t+s) x = walk s (walk t x) from orbit_add T _ _ _, e]
     exact eq
 
+/-- For as long as all successive values remain marked, each jump strictly lowers
+the tuple in lexicographic order. -/
 def Along {k : Nat} (label : Nat → Tuple k) (x : Nat) : Prop :=
   ∀ i, (∀ j, j ≤ i+1 → Exceptional (atJump x j)) →
     Lex (label (atJump x (i+1))) (label (atJump x i))
 
+/-- A time allowance for the ranked jumps plus 100 steps to finish once the base is reached. -/
 def allowance {k : Nat} (label : Nat → Tuple k) (x : Nat) : Nat :=
   cost x (TupleBound.deadline jump label x) + 100
 

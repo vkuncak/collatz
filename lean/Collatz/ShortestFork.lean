@@ -61,6 +61,7 @@ theorem align {q h : Nat} (hi : 243 ∣ 4*q+1)
   rw [e,Nat.mul_zero,Nat.mul_zero] at eq
   omega
 
+/-- The first $j$ landings form a greedy path and each takes exactly three shortcut steps. -/
 def Short (x j : Nat) : Prop :=
   InS x ∧ Greedy x j ∧ ∀ i, i < j → gap (orbit landing i x) = 3
 

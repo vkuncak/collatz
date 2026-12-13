@@ -33,6 +33,8 @@ with dimension as an input.
 
 namespace Collatz.TupleBound
 
+/-- A list of exactly $k$ natural numbers represented by nested pairs, compared
+from the first coordinate. -/
 def Tuple : Nat → Type
   | 0 => Unit
   | k+1 => Nat × Tuple k
@@ -42,6 +44,7 @@ def Lex : {k : Nat} → Tuple k → Tuple k → Prop
   | 0, _, _ => False
   | k+1, y, x => y.1 < x.1 ∨ (y.1 = x.1 ∧ Lex (k := k) y.2 x.2)
 
+/-- Apply the function $g$ repeatedly, starting at $s$. Zero iterations return $s$. -/
 def iterate (g : Nat → Nat) (s : Nat) : Nat → Nat
   | 0 => s
   | n+1 => g (iterate g s n)

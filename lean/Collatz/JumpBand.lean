@@ -21,10 +21,13 @@ namespace Collatz.JumpBand
 
 open Excursion
 
+/-- One of six residues modulo 2048 allowed at the start of a protected low jump. -/
 def Six (r : Nat) : Prop := r ∈ [191,303,927,935,1095,2031]
 
 instance (r : Nat) : Decidable (Six r) := by unfold Six; infer_instance
 
+/-- Three exceptional pairs of jump length and starting residue that are handled
+before the eleven-step case. -/
 def Short (t r : Nat) : Prop :=
   (t = 1 ∧ r = 1) ∨ (t = 3 ∧ r = 3) ∨ (t = 6 ∧ r = 7)
 

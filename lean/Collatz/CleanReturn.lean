@@ -24,9 +24,11 @@ namespace Collatz.CleanReturn
 open LandingBalance
 open WordGrowth (falls split_count falls_add shifted_lower behind)
 
+/-- A first return between two section values with precisely one even input. -/
 def Single (x : Nat) : Prop :=
   InS x ∧ InS (landing x) ∧ falls (gap x) x = 1
 
+/-- The section value $x$ is the smallest section start whose next landing is $y$. -/
 def Least (x y : Nat) : Prop :=
   InS x ∧ InS y ∧ landing x = y ∧
     ∀ z, InS z → landing z = y → x ≤ z

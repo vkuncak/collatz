@@ -47,6 +47,8 @@ searches later.
 
 namespace Collatz.WordGrowth
 
+/-- The positive integer $x$ has exactly $k$ binary digits. For $k=3$ the
+possibilities are 4 through 7. -/
 def bits (k x : Nat) : Prop := 2^(k-1) ≤ x ∧ x < 2^k
 
 private def scan (f : Nat → Nat) (a : Nat) : Nat → Nat

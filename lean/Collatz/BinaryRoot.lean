@@ -21,6 +21,8 @@ $d$ if the quotient is already even, and add the new bit otherwise.
 
 namespace Collatz.WordGrowth
 
+/-- Solve $Ad+B=0$ modulo a power of two, one low bit at a time. An odd $A$ makes
+each choice unique. -/
 def binaryRoot (A B : Nat) : Nat → Nat
   | 0 => 0
   | j+1 =>
@@ -96,9 +98,13 @@ there are any rivals with one fall.
 theorem odd_three_pow (a : Nat) : 3^a%2 = 1 := by
   rw [Nat.pow_mod,show 3%2=1 from rfl,Nat.one_pow]
 
+/-- The possible start for a single even input after $a$ rises. We still have to
+check the bit length. -/
 def candidate (k u a : Nat) :=
   2^a * binaryRoot (3^a) 1 (k-a+u+1) - 1
 
+/-- All $k$-bit starts having exactly one even input in $k+1+u$ steps, found by
+trying its position. -/
 def singleStarts (k u : Nat) : List Nat :=
   ((List.range (k+1)).map (candidate k u)).filter
     (fun x => decide (2^(k-1) ≤ x ∧ x < 2^k))

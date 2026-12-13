@@ -21,6 +21,7 @@ the number of shortcut steps in that landing also grows.
 -/
 namespace Collatz
 
+/-- A start with an extreme one-return climb. Its binary form is 10 followed by $6n+4$ ones. -/
 def peak (n : Nat) : Nat := 3 * 2^(6*n+4) - 1
 
 private theorem peak_add (n : Nat) : peak n + 1 = 3 * 2^(6*n+4) := by

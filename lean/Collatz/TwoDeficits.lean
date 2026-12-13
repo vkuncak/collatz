@@ -28,6 +28,8 @@ namespace Collatz.Spread
 
 open State
 
+/-- A finite list of rival states ruled out at every path length by checking both
+possible next blocks. -/
 def excluded : List State :=
   (List.range 11).map (fun i => ⟨1,i+2⟩) ++ [⟨2,3⟩] ++
   (List.range 33).map (fun i => ⟨2,i+6⟩) ++
@@ -75,6 +77,8 @@ $A$ blocks preserve the state. This says exactly that the
 word contains a fall before its last letter.
 -/
 
+/-- Starting from the proposed rival actually realizes this state for the
+specified time and reference start. -/
 def Possible (s : State) (t x : Nat) := s.Fits t x (s.start x)
 
 theorem take_iff {t x : Nat} (p : Spaced t x) (pos : 0<t) {s q : State}
@@ -112,6 +116,7 @@ theorem one_zero {t x : Nat} (p : Spaced t x) : Possible ⟨1,0⟩ t x ↔ 0<t :
     rcases cases with e|e <;> rw [e] <;> decide
   exact (take_iff p pos h).mpr (zero_ok _ _)
 
+/-- A fall occurs strictly before the last step of the reference path. -/
 def early (t x : Nat) := 0 < WordGrowth.falls (t-1) x
 
 theorem block_one {t x : Nat} (p : Spaced t x) :

@@ -47,10 +47,13 @@ interval undecided.
 def omitted (x : Nat) : Bool :=
   (x%3 == 2) || (x%9 == 4)
 
+/-- Test whether the current value $y$, or one of its next few iterates, is below
+the original $x$. -/
 def tail (x : Nat) : Nat → Nat → Bool
   | 0, y => Nat.blt y x
   | t+1, y => Nat.blt y x || tail x t (fast y)
 
+/-- Update the numerator of the slope by a factor of 3 on an odd branch and 1 on an even branch. -/
 def slope (y s : Nat) : Nat := (1+2*(y%2))*s
 
 /-- Split only while the whole progression has no descent certificate.

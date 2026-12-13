@@ -16,6 +16,8 @@ for termination. The proofs do not assume Collatz.
 
 namespace Collatz
 
+/-- The index $k$ leaves remainder $6,9,15,18,24$ or $26$ modulo 27. Its section
+value is $27k+20$. -/
 def GoodIndex (k : Nat) : Prop :=
   k % 27 = 6 ∨ k % 27 = 9 ∨ k % 27 = 15 ∨
   k % 27 = 18 ∨ k % 27 = 24 ∨ k % 27 = 26

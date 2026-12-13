@@ -37,14 +37,19 @@ theorem twos_ge {x d : Nat} (hp : 0 < x) : d ≤ twos x ↔ 2^d ∣ x := by
         exact (h (Nat.dvd_iff_mod_eq_zero.mp (Nat.dvd_trans
           (Nat.dvd_mul_right 2 (2^d)) dv))).elim
 
+/-- For positive $x$, the largest divisor of $x$ whose only prime factors are 2 and 3. -/
 def smooth (x : Nat) := 2^twos x * 3^threes x
 
+/-- Remove every factor of 2 and 3 from a positive input. -/
 def rest (x : Nat) := x / smooth x
 
+/-- The least nonnegative integer $b$ with $u\le2^b$. In particular, 1 costs no bits. -/
 def bitCost (u : Nat) := if u ≤ 1 then 0 else (u-1).log2+1
 
+/-- The bit cost of the cofactor left after removing the powers of 2 and 3. -/
 def single (x : Nat) := bitCost (rest x)
 
+/-- Record the two valuations, remaining cofactor and bit cost of an input as one term. -/
 def strip (x : Nat) : Column := ⟨twos x,threes x,rest x,single x⟩
 
 theorem stripped {x : Nat} (p : 0 < x) :
@@ -90,6 +95,8 @@ words it allows **at most $d+1$ terms**. The fallback is the
 single term $x$. There is no need to split below one.
 -/
 
+/-- Take the minimum of the initial bound and the values at positive indices up to
+the given cutoff. -/
 def scan (base : Nat) (f : Nat → Nat) : Nat → Nat
   | 0 => base
   | n+1 => min (scan base f n) (f (n+1))
@@ -115,6 +122,8 @@ theorem scan_spec (base : Nat) (f : Nat → Nat) (n : Nat) :
         exact .inr ⟨i,lo,by omega,eq⟩
       exact .inr ⟨n+1,by omega,Nat.le_refl _,Nat.min_eq_right (by omega)⟩
 
+/-- The minimum total cofactor cost for expressing a positive $x$ as a sum of at
+most $d+1$ positive terms. -/
 def least : Nat → Nat → Nat
   | 0, x => single x
   | d+1, x => scan (single x) (fun i => single i + least d (x-i)) (x-1)

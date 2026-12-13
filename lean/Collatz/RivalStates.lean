@@ -27,6 +27,7 @@ namespace Collatz.Spread
 
 open WordGrowth ShiftBridge
 
+/-- The rival's deficit $r$ in the number of rises, and its offset $a$ in $y+2^r=3^r(x+1)+a$. -/
 structure State where
   r : Nat
   a : Nat
@@ -34,11 +35,15 @@ deriving DecidableEq, Repr
 
 namespace State
 
+/-- The offset lies within the arithmetic bound for this deficit. It must vanish
+when the deficit vanishes. -/
 def Valid (s : State) : Prop :=
   s.a+1<4*3^s.r+2^s.r ∧ (s.r=0 → s.a=0)
 
 instance (s : State) : Decidable s.Valid := by unfold Valid; infer_instance
 
+/-- The paths actually meet at time $t$ and the two integers in this state
+describe their counts and starts correctly. -/
 def Fits (s : State) (t x y : Nat) : Prop :=
   walk t y=walk t x ∧ oddCount t x=oddCount t y+s.r ∧
   y+2^s.r=3^s.r*(x+1)+s.a
@@ -85,6 +90,7 @@ the formula for the new discrepancy. This is why a single sample
 is enough at every transition.
 -/
 
+/-- The candidate rival reconstructed from the reference start and the current state. -/
 def start (s : State) (x : Nat) := 3^s.r*(x+1)+s.a-2^s.r
 
 theorem start_eq (s : State) (x : Nat) :
@@ -93,6 +99,8 @@ theorem start_eq (s : State) (x : Nat) :
   have b := Nat.le_mul_of_pos_right (3^s.r) (by omega : 0<x+1)
   exact Nat.sub_add_cancel (by omega)
 
+/-- Read a reference block of length 1 or 3 and update the two integers. An
+impossible update can return `none`. -/
 def take (s : State) (j : Nat) : Option State :=
   let z := s.start j
   let b := s.r + oddCount j z
@@ -213,10 +221,13 @@ Every block shortens it, so reaching the end while still in the
 list is impossible. Cycles among the listed states are harmless.
 -/
 
+/-- The attempted update either fails or stays in the proposed list of impossible states. -/
 def stays (bad : List State) : Option State → Bool
   | none => true
   | some q => decide (q ∈ bad)
 
+/-- All listed deficits are positive and neither allowed block can lead out of the
+list via a successful update. -/
 def closed (bad : List State) : Bool :=
   bad.all (fun s => decide (0<s.r) && stays bad (s.take 1) && stays bad (s.take 3))
 

@@ -71,6 +71,7 @@ def ofPick : Deletion where
     obtain ⟨kept,eq⟩ := valid h (Nat.le_of_not_lt lt)
     exact .inr ⟨pick k (indexStep k),kept,(envelope_spec (fun i => pick i (indexStep i)) k).2,eq⟩
 
+/-- Use a prescribed valid replacement depending on the omitted index and its image. -/
 def Direct.ofPick : Direct (ofPick omitted zero pick valid) := ⟨pick,valid⟩
 
 end
@@ -92,6 +93,7 @@ private theorem section_valid {k : Nat} (h : omitted k) (ge : k ≤ indexStep k)
 def ofSection : Deletion :=
   ofPick omitted zero (fun _ y => inv y) (section_valid omitted zero inv hit)
 
+/-- Use a chosen right inverse on eligible targets to obtain a direct replacement. -/
 def Direct.ofSection : Direct (ofSection omitted zero inv hit) :=
   ⟨fun _ y => inv y, section_valid omitted zero inv hit⟩
 
@@ -110,6 +112,7 @@ def normalize {d : Deletion} (c : Direct d) (k : Nat) : Nat :=
   else k
 termination_by k
 
+/-- Advance one index step, then normalize using the chosen replacements. -/
 def retainedStep (k : Nat) : Nat := c.normalize (indexStep k)
 
 theorem normalize_fixed {k : Nat} (h : ¬ d.omitted k) : c.normalize k = k := by

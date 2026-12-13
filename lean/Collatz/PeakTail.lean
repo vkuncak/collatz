@@ -89,6 +89,7 @@ $91\to137\to206$, then a fall to 103. The theorem chooses a new
 starting point for each requested length.
 -/
 
+/-- The state one shortcut step after the first landing from `peak n`. -/
 def after (n : Nat) := T (landing (peak n))
 
 theorem after_peak (n : Nat) :

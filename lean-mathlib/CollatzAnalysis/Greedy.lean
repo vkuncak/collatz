@@ -14,8 +14,11 @@ namespace CollatzAnalysis
 
 open Collatz Collatz.CleanReturn Collatz.ShortestFork Collatz.VisitPieces
 
+/-- For a section target $y$, take the infimum of the starts in the section that
+reach $y$ in exactly $j$ landings. -/
 noncomputable def best (j y : ℕ) : ℕ := sInf {x | InS x ∧ orbit landing j x = y}
 
+/-- Starting from the target, choose a least one-step predecessor at each of $j$ stages. -/
 noncomputable def greedy (j y : ℕ) : ℕ := orbit (best 1) j y
 
 theorem predecessor {y : ℕ} (hy : InS y) (j : ℕ) :
@@ -86,6 +89,7 @@ theorem short_bounds {x j : ℕ} (s : Short x j) :
   push_cast at a
   exact ⟨last,ge,by linarith⟩
 
+/-- The exponent $1-1/\log_2 3$ governing how much more the greedy start can cost. -/
 noncomputable def beta : ℝ := 1 - 1/kappa
 
 theorem kappa_pos : 0 < kappa := by linarith [kappa_bounds.1]

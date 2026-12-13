@@ -33,6 +33,8 @@ instance (k x : Nat) : Decidable (periodicChange k x) := by
 def periodicUp (k x : Nat) : Nat :=
   if periodicChange k x then 0 else x%2
 
+/-- At positions selected by the length-$k$ prefix test round half the input up.
+Elsewhere use the shortcut. -/
 def periodicStep (k x : Nat) : Nat :=
   if periodicChange k x then (x+1)/2 else T x
 
@@ -40,6 +42,7 @@ def periodicStep (k x : Nat) : Nat :=
 def periodicEdge (k x y : Nat) : Prop :=
   ∃ z : Nat, z%2^k = x ∧ periodicStep k z % 2^k = y
 
+/-- Every successive pair follows the specified edge relation at depth $k$. -/
 def periodicPath (k : Nat) (p : Nat → Nat) : Prop :=
   ∀ i, periodicEdge k (p i) (p (i+1))
 

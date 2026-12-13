@@ -23,6 +23,7 @@ namespace Collatz.PowerGap
 
 open Extremal
 
+/-- A lower bound on the relative gap above $3^K$ to any larger power $2^P$ for $K\ge2$. -/
 def Separation : Prop :=
   ∀ P K : Nat, 2 ≤ K → 3^K < 2^P → 3^K < 2^K*(2^P-3^K)
 

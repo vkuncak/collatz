@@ -18,6 +18,8 @@ namespace CollatzAnalysis
 
 open Finset
 
+/-- The contribution with $i$ choices of 1 and $L-i$ choices of $a$ in the
+binomial expansion of $(1+a)^L$. -/
 def binomialMass (a L i : ℕ) := a^(L-i)*L.choose i
 
 theorem adjacent {i L : ℕ} (a : ℕ) (lt : i < L) :

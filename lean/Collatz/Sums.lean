@@ -27,14 +27,18 @@ would let every number get cost zero simply by using binary digits.
 
 namespace CollatzAnalysis
 
+/-- A positive summand written as powers of two and three times a cofactor, with a
+declared cost in bits. -/
 structure Column where
   two : Nat
   three : Nat
   core : Nat
   cost : Nat
 
+/-- The integer represented by this term, including both prime powers. -/
 def Column.val (a : Column) : Nat := 2^a.two * 3^a.three * a.core
 
+/-- The cofactor is positive and at most two to the declared cost. -/
 def Column.valid (a : Column) : Prop := 0 < a.core ∧ a.core ≤ 2^a.cost
 
 /-!
@@ -52,19 +56,26 @@ in $u$ contribute to its cost. All other terms have the ordinary
 form. This distinction is needed in the arithmetic theorem.
 -/
 
+/-- A leading multiple of a power of three followed by a list of additional terms,
+each with its own bit allowance. -/
 structure Expansion where
   u : Nat
   h : Nat
   bits : Nat
   terms : List Column
 
+/-- Add the leading term and the values of all the additional terms. -/
 def Expansion.val (e : Expansion) : Nat := e.u*3^e.h + (e.terms.map Column.val).sum
 
+/-- The leading coefficient and every cofactor are positive and fit their declared
+bit allowances. -/
 def Expansion.valid (e : Expansion) : Prop :=
   0 < e.u ∧ e.u ≤ 2^e.bits ∧ ∀ a ∈ e.terms, a.valid
 
+/-- Add all the bit allowances, charging nothing for the displayed powers of two and three. -/
 def Expansion.cost (e : Expansion) : Nat := e.bits + (e.terms.map Column.cost).sum
 
+/-- Form one plus the sum of these terms by using 1 as the leading term. -/
 def Expansion.shift (w : List Column) : Expansion := ⟨1,0,0,w⟩
 
 theorem Expansion.shift_val (w : List Column) :
@@ -78,6 +89,7 @@ theorem Expansion.shift_cost (w : List Column) :
 theorem Expansion.shift_valid {w : List Column} (h : ∀ a ∈ w, a.valid) :
     (shift w).valid := ⟨Nat.zero_lt_one,Nat.le_refl 1,h⟩
 
+/-- Increase the exponents of two and three without changing the cofactor or its cost. -/
 def Column.bump (p q : Nat) (a : Column) : Column :=
   {a with two:=p+a.two, three:=q+a.three}
 

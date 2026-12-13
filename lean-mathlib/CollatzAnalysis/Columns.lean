@@ -14,6 +14,7 @@ Only the correction itself needs a binary length bound.
 namespace CollatzAnalysis
 open Collatz Collatz.VisitPieces
 
+/-- Multiply a term by $2^p$ by increasing its binary exponent. -/
 def advance (p : ℕ) (a : Column) : Column :=
   { a with two := p+a.two }
 
@@ -21,14 +22,17 @@ theorem advance_val (p : ℕ) (a : Column) :
     (advance p a).val = 2^p * a.val := by
   simp only [advance,Column.val,pow_add,mul_assoc]
 
+/-- Turn the nonzero corrections of the consecutive path pieces into separate positive summands. -/
 def columns : List Piece → List Column
   | [] => []
   | a::w =>
     let tail := (columns w).map (advance a.len)
     if a.corr = 0 then tail else ⟨0,rises w,a.corr,a.len+9⟩::tail
 
+/-- Sum all the shifted correction terms after accounting for their places in the path. -/
 def offset (w : List Piece) := ((columns w).map Column.val).sum
 
+/-- The combined bit allowance for the positive correction terms. -/
 def cost (w : List Piece) := ((columns w).map Column.cost).sum
 
 theorem column_count (w : List Piece) : (columns w).length ≤ w.length := by
@@ -142,6 +146,8 @@ theorem piece_growth {x y : ℕ} {a : Piece} (h : Link x y a) :
       _ = 2^a.len * (8*(x+1) + 343) := by ring
       _ ≤ _ := Nat.mul_le_mul_left _ (by nlinarith)
 
+/-- A sufficient endpoint size for comparing the leading term with the
+corrections, iterated over a bounded number of pieces. -/
 def cutoff : ℕ → ℕ → ℕ
   | 0, K => K
   | d+1, K => cutoff d (400*(343*(K+1))^2)

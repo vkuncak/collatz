@@ -17,6 +17,8 @@ every later date. The slack L and the source limit B stay fixed.
 
 namespace Collatz.Arrivals
 
+/-- The visitor $m$ reaches the position of the reference path from $n$ at date
+$t$, using at most $t+L$ steps of its own. -/
 def Joined (n L t m : Nat) := ∃ j < t+L+1, walk j m = walk t n
 
 instance (n L t m : Nat) : Decidable (Joined n L t m) := by
@@ -32,6 +34,8 @@ theorem persists (le : i ≤ j) (a : Joined n L i m) : Joined n L j m := by
   rw [show walk (s+d) m = walk d (walk s m) from orbit_add T _ _ _,
       show walk (i+d) n = walk d (walk i n) from orbit_add T _ _ _,e]
 
+/-- Count the positive visitors up to the chosen bound that have yet to join by
+date $t$ with slack $L$. -/
 def missing (n L t : Nat) : Nat → Nat
   | 0 => 0
   | b+1 => missing n L t b + if Joined n L t (b+1) then 0 else 1

@@ -23,6 +23,8 @@ namespace Collatz.Spread
 
 open WordGrowth
 
+/-- In every pair of equally long final segments the reference from $x$ has at
+least as many rises as its rival from $y$. -/
 def Ahead (t x y : Nat) : Prop :=
   ∀ i, i≤t → oddCount (t-i) (walk i y) ≤ oddCount (t-i) (walk i x)
 

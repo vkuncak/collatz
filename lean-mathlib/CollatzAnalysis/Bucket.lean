@@ -18,16 +18,22 @@ namespace CollatzAnalysis
 
 open Finset
 
+/-- The pair of integers specifying the odd multiplier and translation of a residue calculation. -/
 abbrev Seed := ℕ × ℕ
 
+/-- The finite set of choices of an odd multiplier below the even modulus $Q$,
+together with a shift modulo $Q$. -/
 def seeds (Q : ℕ) := range (Q/2) ×ˢ range Q
 
+/-- Multiply $R$ by the chosen odd number, add the translation, then reduce modulo $Q$. -/
 def hashed (Q R : ℕ) (s : Seed) := ((2*s.1+1)*R + s.2) % Q
 
+/-- The chosen interval from $3D$ inclusive to $4D$ exclusive. -/
 def inBin (D z : ℕ) : Prop := 3*D ≤ z ∧ z < 4*D
 
 instance (D z : ℕ) : Decidable (inBin D z) := by unfold inBin; infer_instance
 
+/-- The residue obtained from $R$ with this seed falls in the chosen interval. -/
 def event (Q D R : ℕ) (s : Seed) : Prop := inBin D (hashed Q R s)
 
 instance (Q D R : ℕ) (s : Seed) : Decidable (event Q D R s) := by unfold event; infer_instance

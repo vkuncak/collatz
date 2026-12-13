@@ -30,6 +30,7 @@ namespace Collatz.Extremal
 
 open LandingCost
 
+/-- An admissible length of the long climb for $d+1$ falls. Vary $n$ to enumerate them. -/
 def length (d n : Nat) := 2*3^d*(3*n+2)
 
 theorem four_step (d : Nat) :
@@ -105,6 +106,7 @@ lemma shows why even this direction of the classification recovers
 the **same** progression of lengths.
 -/
 
+/-- The start has the explicit power-of-two representation for equality with $d+1$ falls. -/
 def Family (x d : Nat) : Prop :=
   ∃ n w, x = 2+9*4^d*w ∧ 2^length d n = 1+3^(d+1)*w ∧ w%3=2
 

@@ -27,6 +27,8 @@ def scale : Nat → Nat
   | 26 => 8
   | _ => 0
 
+/-- Multiply the shifted value $n+1$ by the factor for its residue modulo 27. This
+controls the path before residue 26. -/
 def mass (n : Nat) := scale (n%27) * (n+1)
 
 private def slope (i : Nat) := if i%2 = 0 then 27 else 81
@@ -119,6 +121,8 @@ private theorem lifted {v : Nat} (r : v%27 = 26) :
   simp only [← Nat.mul_assoc] at h₄ h₈ h₁₆ h₃₂ h₆₄
   exact h₆₄.trans (h₃₂.trans (h₁₆.trans (h₈.trans (h₄.trans h₂))))
 
+/-- For $v\equiv53\pmod{81}$ this source takes one odd step to $64v$, then halves
+six times to $v$. -/
 def short (v : Nat) := (128*v-1)/3
 
 theorem short_spec {v : Nat} (h : v%81 = 53) :
@@ -231,6 +235,8 @@ private theorem after_spec {x v : Nat} (big : 27 ≤ x) (start : Safe x v)
   rw [must, show scale 26 = 8 from rfl] at b
   exact last must ge (by omega) (by omega)
 
+/-- Replace an even section value with a nondecreasing return by an odd section
+source with the same landing. -/
 def source (x : Nat) := after (x/2)
 
 theorem source_spec {x : Nat} (s : InS x) (even : x%2 = 0) (ge : x ≤ landing x) :
@@ -288,6 +294,8 @@ private theorem fromOdd_spec {x a : Nat} (s : x%27 = 20) (eq : 2*a = 3*x+1)
       obtain ⟨m,p,c,t'⟩ := after_spec (by omega) start ge
       exact ⟨m,p,by omega,t'⟩
 
+/-- The same replacement for either initial parity. Its guarantee applies when the
+section value does not decrease at the landing. -/
 def universal (x : Nat) := if x%2 = 0 then source x else fromOdd (T x)
 
 theorem universal_spec {x : Nat} (s : InS x) (ge : x ≤ landing x) :
@@ -302,6 +310,8 @@ theorem universal_spec {x : Nat} (s : InS x) (ge : x ≤ landing x) :
   · have eq : 2*T x = 3*x+1 := by unfold T; split <;> omega
     exact fromOdd_spec s eq ge
 
+/-- For positive $k$ with $F(k)\ge k$, this index is $83$ modulo 128 and has the
+same image under $F$. -/
 def choose (k : Nat) := universal (point k) / 27
 
 theorem choose_spec {k : Nat} (p : 0 < k) (ge : k ≤ indexStep k) :
@@ -324,6 +334,8 @@ theorem single_class {k : Nat} (p : 0 < k) :
   · exact .inl lt
   exact .inr ⟨choose k,choose_spec p (by omega)⟩
 
+/-- The replacement index with the sharper size bound $144k+115$ for positive even
+$k$ and $F(k)\ge k$. -/
 def pick (k : Nat) := source (point k) / 27
 
 theorem pick_spec {k : Nat} (e : k%2 = 0) (p : 0 < k) (ge : k ≤ indexStep k) :
@@ -346,6 +358,7 @@ theorem replace_index {k : Nat} (e : k%2 = 0) (p : 0 < k) :
   · exact .inl lt
   exact .inr ⟨pick k,pick_spec e p (by omega)⟩
 
+/-- Omit positive even indices. If the next index is no smaller, use the bounded odd replacement. -/
 def rule : Deletion where
   omitted k := k%2 = 0 ∧ 0 < k
   test := fun _ => inferInstance

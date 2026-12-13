@@ -19,6 +19,7 @@ source height. The visitor can afford at most one extra step.
 
 namespace Collatz.LandingBalance
 
+/-- Count all even inputs from the starting value up to, but excluding, its landing. -/
 def evens (x : Nat) := gap x - oddCount (gap x) x
 
 theorem short_visitor {x M : Nat} (start : InS x) (hit : InS (landing x))

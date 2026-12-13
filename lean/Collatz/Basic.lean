@@ -86,14 +86,20 @@ def orbit (f : Nat → Nat) : Nat → Nat → Nat
   | 0, x => x
   | t+1, x => orbit f t (f x)
 
+/-- The value after exactly $t$ shortcut steps from $x$. For example, `walk 2 7` is 17. -/
 abbrev walk := orbit T
 
+/-- Some finite number of applications of $f$ takes $x$ to $y$. Zero steps are allowed. -/
 def Reaches (f : Nat → Nat) (x y : Nat) : Prop := ∃ t, orbit f t x = y
 
+/-- Every positive start eventually visits 1 under the chosen map. The time may
+depend on the start. -/
 def Conjecture (f : Nat → Nat) : Prop := ∀ x, 0 < x → Reaches f x 1
 
+/-- Every positive start reaches 1 under the ordinary rule, where $3x+1$ is one step and halving its result takes another. -/
 def CollatzConjecture : Prop := Conjecture ordinary
 
+/-- Every positive start reaches 1 with the forced division included in each odd step. -/
 def ShortcutConjecture : Prop := Conjecture T
 
 /-!
@@ -112,9 +118,12 @@ membership. The next chapter explains why it is useful.
 def Periodic (f : Nat → Nat) (x : Nat) : Prop :=
   ∃ p, 0 < p ∧ orbit f p x = x
 
+/-- A positive point returning to itself under the shortcut, outside the loop through 1 and 2. -/
 def NontrivialCycle (x : Nat) : Prop :=
   0 < x ∧ Periodic T x ∧ x ≠ 1 ∧ x ≠ 2
 
+/-- A positive point returning to itself under the ordinary rule, outside the loop
+through 1, 4 and 2. -/
 def NontrivialOrdinaryCycle (x : Nat) : Prop :=
   0 < x ∧ Periodic ordinary x ∧ x ≠ 1 ∧ x ≠ 2 ∧ x ≠ 4
 

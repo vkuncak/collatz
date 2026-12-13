@@ -24,6 +24,8 @@ instance decLex {k : Nat} (x y : Tuple k) : Decidable (Lex x y) := by
     have dec := ih x.2 y.2
     infer_instance
 
+/-- Count the transitions on which a tuple fails to become strictly smaller.
+Equality counts as a miss. -/
 def misses {k : Nat} (a : Nat → Tuple k) : Nat → Nat
   | 0 => 0
   | i+1 => misses a i + if Lex (a (i+1)) (a i) then 0 else 1
@@ -57,6 +59,7 @@ unless we have reached the base. -/
 def blocksUntil {k : Nat} (label : Nat → Tuple k) (x r : Nat) : Nat :=
   iterate (stop k (fun i => label (atJump x i))) 0 r
 
+/-- Every marked prefix from $x$ has at most $r$ failures of strict decrease. -/
 def Within {k : Nat} (label : Nat → Tuple k) (x r : Nat) : Prop :=
   ∀ t, (∀ j, j ≤ t → Exceptional (atJump x j)) →
     misses (fun i => label (atJump x i)) t ≤ r

@@ -15,6 +15,8 @@ No sign assumption is made on the initial discrepancy.
 
 namespace Collatz.Record
 
+/-- An inverse path of signed discrepancies, with the odd and even inverse steps
+counted separately. -/
 inductive Shadow : Nat → Nat → Int → Int → Prop where
   | refl (v : Int) : Shadow 0 0 v v
   | odd {i j v w z} (h : Shadow i j v w) (e : 3*z = 2*w) : Shadow (i+1) j v z

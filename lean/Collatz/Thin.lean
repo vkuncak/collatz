@@ -76,8 +76,11 @@ theorem search_spec (x B l t : Nat) :
         · exact none i (by omega)
       · exact .inr ⟨g,i,by omega,e⟩
 
+/-- A finite search budget for a low point in the band $(B,2B]$ followed by $\ell$ higher values. -/
 def cap (B l : Nat) : Nat := 2*B * 2^l + 1
 
+/-- Return the last suitable value found within the search budget from $x$, or
+zero if the search fails. -/
 def pick (x B l : Nat) : Nat := search x B l (cap B l)
 
 theorem pick_good {x B l : Nat} (nz : pick x B l ≠ 0) :

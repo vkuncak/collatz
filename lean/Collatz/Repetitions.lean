@@ -15,6 +15,8 @@ On this branch a step multiplies that quantity by B/A.
 -/
 namespace Collatz
 
+/-- Multiply the absolute change at $k$ under the affine branch $Am+a\mapsto Bm+b$
+by $A$ to clear denominators. -/
 def branchDefect (A B a b k : Nat) : Nat :=
   ((B : Int) * (k - (a : Int)) - (A : Int) * (k - (b : Int))).natAbs
 

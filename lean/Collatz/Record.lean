@@ -50,6 +50,8 @@ private def pairs (x : Nat) := 7 * (x.log2 + 1)
 /-- Search for the first record or 1, allowing time zero at 1. -/
 def gap (x : Nat) : Nat := seek (2*pairs x + 1) 0 x 0
 
+/-- The state when the odd count first exceeds the even count by one, or when the
+path stops at 1. -/
 def landing (x : Nat) := walk (gap x) x
 
 private theorem seek_spec (x fuel i : Nat) :

@@ -30,8 +30,10 @@ namespace Collatz.SharedPrefix
 
 open Coordinated WordGrowth
 
+/-- The $P$-step common prefix for $P>0$, consisting of a fall followed by $P-1$ rises. -/
 def lead (P : Nat) := false :: List.replicate (P-1) true
 
+/-- The residue of the shifted start $x+1$ modulo $2^{|w|}$ required to realize the word $w$. -/
 def root (w : List Bool) := binaryRoot (3^rises w) (correction w) w.length
 
 theorem root_size (w : List Bool) :
@@ -198,6 +200,7 @@ theorem order (j m : Nat) (eq : 3^m % 2^(j+3)=1) : 2^(j+1) ∣ m := by
     rw [Nat.mod_eq_of_lt (by omega)] at eq
     omega
 
+/-- The inverse multiplier $3^{-m}$ modulo $2^H$ in the range where the stated period applies. -/
 def slope (H m : Nat) :=
   let period := 2^(H-2)
   3^(period - m%period)%2^H

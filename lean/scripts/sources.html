@@ -33,7 +33,10 @@ pre{padding:.8rem 1rem;margin:0;background:#192d29;color:#f1f6f3;white-space:pre
 label{min-width:0;flex:1 1 16rem}
 input,select,button{font:400 .9rem/1.35 var(--sans);background:white;border:1px solid #7d9e89;border-radius:.23rem;padding:.44rem .53rem;color:inherit}
 button{cursor:pointer}select,input{width:100%;height:2.23rem;margin-top:.24rem}
-output{flex:1 1 100%}
+output,#using{flex:1 1 100%}
+#using{font:400 .88rem/1.55 var(--sans);padding:.2rem 0 .5rem;border-bottom:1px solid var(--line)}
+#using a{font-weight:600}
+#tools{scroll-margin-block-start:1rem}
 section{scroll-margin-top:1rem}
 details{scroll-margin-top:1.5rem}
 @media(min-width:800px){a.entry,summary{padding:.52rem .8rem}.entry span{display:inline;margin-left:1em}}
@@ -49,7 +52,8 @@ or the <a href="statements.html">statement register</a>.</p>
 <p>Core names open at their definitions in the book. For the other libraries,
 select a name to read its source here. Follow the file link for imports, local
 notation, section variables and private lemmas. Repository documents and
-verification records open on GitHub.</p>
+verification records open on GitHub. In a declaration, <strong>Used by</strong>
+finds the other declarations that refer to it directly.</p>
 <p><strong>How to read the older work.</strong> The 11 historical Lean projects use a universe
 <code>V</code> with <code>[ConLeche.SetTheory V]</code> and the assumptions of their
 pinned Jech development. Their natural numbers are finite ordinals inside this
@@ -58,6 +62,7 @@ from the current Lean 4.37 build. Historical plans, experiments and reviews reta
 their original scope.</p>
 </header>
 <div class="tools" id="tools" hidden>
+<div id="using" hidden></div>
 <label>Search names, titles and paths<input type="search" id="find" placeholder="terminal_fibre, call height, offset…" autocomplete="off"></label>
 <label>Collection<select id="kind"><option value="">All collections</option><!-- options --></select></label>
 <button id="reset" type="button">Reset</button>
@@ -70,13 +75,17 @@ their original scope.</p>
 (() => {
  const get=id=>document.getElementById(id);
  const query=get("find"),kind=get("kind");
+ const using=get("using");
+ let current=null;
  const normalize=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
  const groups=Array.from(document.querySelectorAll("main>section"),s=>{
    const label=s.querySelector("h2").textContent;
    const items=Array.from(s.querySelectorAll(".entry"),el=>{
      const lines=el.querySelector("summary") || el;
      const words=normalize([label,lines.textContent].join(" "));
-     return {el,words};
+     const references=lines.querySelector("code[data-refs]");
+     const dependencies=references ? new Set(references.dataset.refs.split(" ")) : null;
+     return {el,words,dependencies};
    });
    return {s,items};
  });
@@ -86,8 +95,8 @@ their original scope.</p>
    for(const {s,items} of groups){
      let visible=0;
      const include=!kind.value || kind.value===s.dataset.kind;
-     for(const {el,words:keys} of items){
-       el.hidden=!(include && words.every(w=>keys.includes(w)));
+     for(const {el,words:keys,dependencies} of items){
+       el.hidden=!(include && (!current || dependencies?.has(current)) && words.every(w=>keys.includes(w)));
        if(!el.hidden)visible++;
      }
      s.hidden=!visible;
@@ -97,9 +106,27 @@ their original scope.</p>
    get("count").textContent=total+(total===1?" match":" matches");
  }
  function route(){
-   const id=decodeURIComponent(location.hash.slice(1));
+   let id;
+   try { id=decodeURIComponent(location.hash.slice(1)); } catch { return; }
    const dest=get(id);
-   if(!dest || !dest.matches("section,details"))return;
+   current=null;
+   using.hidden=true;
+   if(dest?.matches("code[data-refs]")){
+     current=id.slice(5);
+     const record=dest.closest(".entry");
+     const original=record.matches("a")?record:record.querySelector("a");
+     const target=original.cloneNode(false);
+     target.removeAttribute("class");
+     target.textContent=dest.textContent;
+     using.replaceChildren("Direct uses of ",target,
+       ". Each declaration counts once. Includes field and constructor uses of the defining type.");
+     using.hidden=false;
+     query.value=kind.value="";
+     update();
+     get("tools").scrollIntoView();
+     return;
+   }
+   if(!dest?.matches("section,details")){update();return;}
    query.value="";
    kind.value=dest.closest("section").dataset.kind;
    update();
@@ -108,14 +135,21 @@ their original scope.</p>
  }
  query.addEventListener("input",update);
  kind.addEventListener("change",update);
- get("reset").addEventListener("click",()=>{query.value=kind.value="";update();query.focus()});
+ get("reset").addEventListener("click",()=>{
+   if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+   current=null;
+   using.hidden=true;
+   query.value=kind.value="";
+   update();
+   query.focus();
+ });
  document.addEventListener("click",ev=>{
    const a=ev.target.closest('a[href^="#"]');
    if(a && a.hash===location.hash)route();
  });
  get("tools").hidden=false;
  addEventListener("hashchange",route);
- update();route();
+ route();
 })();
 </script>
 </body></html>

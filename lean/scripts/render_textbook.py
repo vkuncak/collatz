@@ -1202,6 +1202,8 @@ class BookRenderer:
                             f'<span class="decl-name">{html.escape(name)}</span></summary>'
                             f'<div id="{html.escape(code_id)}" class="lean-body">'
                             f'<a class="decl-permalink" href="#{anchor_attribute}">{html.escape(decl.qualified_name)}</a>')
+                if self.references.library:
+                    body.append(self.references.library.used_by(decl.anchor, self.page))
                 metadata = "\n\n".join(comment_body(module.source, token) for token in decl.docs)
                 if metadata:
                     note_html, _, _, note_stats = render_markdown(metadata, decl.anchor, collect=False,

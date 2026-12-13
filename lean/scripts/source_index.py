@@ -66,8 +66,13 @@ def optional_library(root, files, historical, library):
                 raise reader.RenderError(f"Check the declaration boundary of {name}")
             link = f'<a href="{github(relative)}#L{line}">File and context</a>'
             identifier = escape(declaration_id(name))
+            label = (f'<code>{escape(name)}</code>' if historical
+                     else library.source_label(declaration_id(name), name))
+            users = library.used_by(declaration_id(name), PAGE)
+            if users:
+                receipt += " · " + users
             text = (f'<details class="entry" id="{identifier}"><summary>'
-                    f'<code>{escape(name)}</code> <span>{escape(caption)}</span></summary>'
+                    f'{label} <span>{escape(caption)}</span></summary>'
                     f'<p class="locator"><a href="#{identifier}">Permalink</a> · {link}{receipt}</p>'
                     f'<pre><code>{body}</code></pre></details>')
             entries.append((name, text))
@@ -77,18 +82,17 @@ def optional_library(root, files, historical, library):
     return [v for _, v in sorted(entries)]
 
 
-def core(modules, refs):
+def core(modules, refs, *, private=False):
     entries = []
     for module in modules:
         for decl in module.declarations:
-            if decl.is_private:
+            if decl.is_private != private:
                 continue
-            target = refs.declaration_href(decl.anchor, PAGE)
-            if not target:
-                raise reader.RenderError(f"Unknown public declaration {decl.qualified_name}")
+            target = refs.library.nodes[decl.anchor][2].href(PAGE)
             caption = Path(module.path).stem + " · " + decl.kind
             name = decl.qualified_name
-            entries.append((name, f'<a class="entry" href="{escape(target)}"><code>{escape(name)}</code>'
+            label = refs.library.source_label(decl.anchor, name)
+            entries.append((name, f'<a class="entry" href="{escape(target)}">{label}'
                                   f' <span>{escape(caption)}</span></a>'))
     return [v for _, v in sorted(entries)]
 
@@ -127,6 +131,7 @@ def write(book, modules, refs, output):
     collections = [("core", "Lean in the chapters", core(modules, refs)),
                    ("mathlib", "Lean with Mathlib",
                     optional_library(root, (root / "lean-mathlib/CollatzAnalysis").rglob("*.lean"), False, refs.library)),
+                   ("private", "Private helpers in the chapters", core(modules, refs, private=True)),
                    ("earlier", "Historical Lean",
                     optional_library(root, (root / OLD).glob("formal*/Collatz*.lean"), True, refs.library))]
     for key, folder, title in (("research", "research_directions", "Research directions"),

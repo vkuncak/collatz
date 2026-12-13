@@ -25,6 +25,9 @@ class Page(HTMLParser):
         self.references = Counter()
         self.previews = {}
         self.code_links = 0
+        self.owner = None
+        self.edges = set()
+        self.lookup = set()
         self.code_key = None
         self.in_code = False
         self.blocks = {}
@@ -63,6 +66,9 @@ class Page(HTMLParser):
                         != ("open" in labels)):
                     raise ValueError(f"Check the statement and proof label at {key}")
             self.statements = len(entries)
+        self.counts = {unquote(target): int(count)
+                       for target, count in re.findall(r'<a class="used-by" href="[^"]*#uses-([^"]+)">'
+                                                       r'Used by (\d+) declarations?</a>', raw)}
         self.feed(raw)
         self.close()
         if self.previews.keys() != self.references.keys():
@@ -78,6 +84,7 @@ class Page(HTMLParser):
             if self.in_disclosure:
                 raise ValueError(f"{self.name}: nested disclosure {attr}")
             self.in_disclosure = True
+            self.owner = attr.get("id")
         if tag == "article" and self.name == "results.html":
             self.article = attr["id"]
             self.result_lemmas[self.article] = set()
@@ -86,6 +93,9 @@ class Page(HTMLParser):
             if anchor in self.ids:
                 raise ValueError(f"{self.name}: duplicate anchor {anchor}")
             self.ids.add(anchor)
+        if "data-refs" in attr:
+            key = attr["id"].removeprefix("uses-")
+            self.lookup.update((key, ref) for ref in attr["data-refs"].split())
         if "data-lemma" in attr:
             self.references[attr["data-lemma"]] += 1
         if tag == "a" and attr.get("class") == "code-ref":
@@ -102,6 +112,8 @@ class Page(HTMLParser):
             if not link.scheme:
                 anchor = unquote(link.fragment)
                 self.links.add((link.path or self.name, anchor))
+                if attr.get("class") == "code-ref" and self.name != "results.html":
+                    self.edges.add((self.owner, anchor))
                 if anchor.startswith(("decl-Collatz.", "lookup-CollatzAnalysis.", "lookup-CollatzOrdinal.")):
                     if "data-lemma" not in attr:
                         raise ValueError(f"{self.name}: no preview of {anchor}")
@@ -121,6 +133,7 @@ class Page(HTMLParser):
             self.article = None
         if tag == "details":
             self.in_disclosure = False
+            self.owner = None
         if tag == "script":
             self.reading_data = self.reading_previews = False
         if tag == "code" and self.in_code:
@@ -156,6 +169,12 @@ def main():
                 continue
             if dest not in pages or (anchor and anchor not in pages[dest].ids):
                 raise ValueError(f"{page.name}: broken link {dest}#{anchor}")
+    edges = {edge for p in pages.values() for edge in p.edges}
+    if edges != pages["sources.html"].lookup:
+        raise ValueError("Direct uses disagree with the linked code")
+    counts = Counter(dest for _, dest in edges)
+    if counts != {target: n for p in pages.values() for target, n in p.counts.items()}:
+        raise ValueError("Check the counts in the Used by links")
     report = json.loads((ROOT / "book/chapters.render-report.json").read_text())
     if report["previews"] != {
             p.name: {"elements": sum(p.references.values()), "distinct": len(p.references)}

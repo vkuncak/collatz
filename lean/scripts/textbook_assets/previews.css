@@ -19,4 +19,6 @@
 a.code-ref,.code-pane a.code-ref{color:inherit;text-decoration:underline dotted #5e9582;text-underline-offset:.2em;text-decoration-thickness:1px}
 a.code-ref:hover,a.code-ref:focus-visible,.code-pane a.code-ref:hover,.code-pane a.code-ref:focus-visible{color:#153c2d;background:#d7ebdf;text-decoration:underline;text-decoration-style:solid;outline-offset:2px}
 @media(hover:none){a.code-ref,.code-pane a.code-ref{text-decoration-line:underline}}
+.used-by{font:500 .77rem/1.45 system-ui,sans-serif;white-space:normal}
+.analysis-code>.used-by,.lean-body>.used-by{display:inline-block;max-width:100%;padding:.2rem .85rem .4rem}
 @media print{#lemma-preview{display:none!important}}

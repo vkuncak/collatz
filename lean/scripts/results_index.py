@@ -29,9 +29,10 @@ def analysis_panel(root: Path, name: str, anchor: str, library) -> str:
         raise reader.RenderError(f"Missing or ambiguous Mathlib declaration {name} for {anchor}")
     decl = found[0]
     code = library.code('lookup-' + decl.qualified_name, PAGE)
+    users = library.used_by('lookup-' + decl.qualified_name, PAGE)
     return (f'<details class="analysis-code" id="math-{anchor}-{escape(name)}">'
             f'<summary data-analysis="{escape(decl.qualified_name)}"><code>{escape(theorem)}</code></summary>'
-            f'<p class="scope">{escape(path)}</p><pre><code>{code}</code></pre></details>')
+            f'<p class="scope">{escape(path)}</p>{users}<pre><code>{code}</code></pre></details>')
 
 
 def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, output: Path) -> dict:

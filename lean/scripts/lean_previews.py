@@ -1,6 +1,7 @@
 """Share source-accurate links and hover help across the offline reader."""
 from __future__ import annotations
 
+from collections import defaultdict
 from functools import lru_cache
 from html import escape, unescape
 from pathlib import Path
@@ -33,6 +34,7 @@ class Library:
                     self.save(module, d, uses.anchor(module, d), SOURCE_PAGE)
         self.links = uses.read(modules + self.extra)
         self.counts = {}
+        self.users = defaultdict(set)
         for owner, spans in self.links.items():
             module, declaration, _ = self.nodes[owner]
             bound = declaration.end - declaration.start
@@ -40,6 +42,7 @@ class Library:
             for a, b, target in spans:
                 if target not in self.nodes or not prev <= a < b <= bound:
                     raise reader.RenderError(f"Bad reference in {module.path} at {a}")
+                self.users[target].add(owner)
                 prev = b
 
     def save(self, module, decl, anchor, page):
@@ -49,6 +52,21 @@ class Library:
 
     def spans(self, owner, page):
         return [(a, b, self.nodes[key][2].href(page)) for a, b, key in self.links.get(owner, [])]
+
+    def used_by(self, key, page):
+        count = len(self.users.get(key, ()))
+        if not count:
+            return ""
+        href = reader.ReferenceTarget(SOURCE_PAGE, "uses-" + key).href(page)
+        suffix = "declaration" if count == 1 else "declarations"
+        return (f'<a class="used-by" href="{escape(href)}">'
+                f'Used by {count} {suffix}</a>')
+
+    def source_label(self, key, name):
+        targets = {target for _, _, target in self.links.get(key, ())}
+        uses = " ".join(sorted(targets))
+        return (f'<code id="uses-{escape(key)}" data-refs="{escape(uses)}">'
+                f'{escape(name)}</code>')
 
     def code(self, key, page):
         """Link offsets before escaping, so the browser still displays the original text."""

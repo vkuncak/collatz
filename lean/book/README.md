@@ -157,12 +157,21 @@ Opening a row reveals the statement and its proof links in one click.
 
 [Find a source](sources.html) searches all public names in the core,
 [optional Mathlib](../../lean-mathlib/README.md) and historical Lean projects.
-Names in the core open in their chapters. For the two other collections
+Private core helpers have a separate group. Names in the core open
+in their chapters. For the two other collections
 the offline reader shows the declaration, including its proof or body,
 and links to the enclosing file. For historical declarations it checks
 each input file's SHA-256 and the total public count in its original
 verification receipt. Those files were compiled against a separate
 set-theoretic development. The receipts record their original scope.
+
+Follow **Used by** from an open declaration to see its direct uses in
+the current chapters and displayed Mathlib declarations. For example,
+search the [users of landing](sources.html#uses-decl-Collatz.landing)
+for `indexStep`. Each result is one declaration, regardless of the
+number of occurrences. This is a list of references in source code.
+It does not include all dependencies introduced during elaboration.
+**Reset** returns to the full index.
 
 This lookup also covers Markdown files under `research_directions`,
 `collatz_ordinal` and `historical`, the guide and report supplements,

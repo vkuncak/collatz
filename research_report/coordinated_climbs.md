@@ -53,6 +53,46 @@ For the converse, vary only the last $\lfloor3n/20\rfloor$ blocks.
 At a fixed $m$ all resulting candidates agree in enough parity digits
 to identify the start uniquely. Hence they require different exponents.
 
+## Existence with the count and the size simultaneously
+
+**Theorem (Lean, `exists_gain`).** For each $n\ge1$ and $C\ge0$ there
+are $C\le m<C+2^{20n-4}$ and $2^{m+17n-1}\le x<2^{m+17n}$ with $m$
+initial odd inputs followed by $n$ twenty-step blocks, each with
+its only fall at offset 2. For $k=m+17n$ Lean proves
+
+$$
+ 2^k8^n T^{k+3n}(x)\ \ge\ 3^k9^n x.
+$$
+
+The conversion to $T^{k+3n}(x)>x^\kappa(9/8)^n$ uses
+$(3/2)^k>x^{\kappa-1}$. Hence this gives an infinite family without
+the averaged result, leaving the bit length free to vary.
+
+[Proof in Lean](../lean/Collatz/Realize.lean) · [Axiom checks](../lean/realize_verification.txt).
+Set $d=2^{17n-3}+5$ and $x=2^m4d-1$. After the initial climb require
+odd, odd, even, odd, odd followed by an arbitrary list $w$ of length
+$20n-5$. Write $h$ for its odd count and $C(w)$ for its shifted
+correction. By `word_iff` the condition is exactly
+
+$$
+ 2^{20n-2}\mid 3^h(81d\,3^m+9)+8C(w).
+$$
+
+This holds modulo 8 for any odd $m$, since $d\equiv5\bmod 8$.
+For $j\ge0$, adding $2^{j+1}$ to $m$ changes the right side by
+an odd multiple of $2^{j+3}$. This follows by successive squaring
+from $3^2=1+8$ and the odd coefficient of $3^m$. Choose between
+the two exponents at each successive bit. Starting with the odd
+member of $[C,C+2)$ leaves the final choice inside the stated
+interval. The chosen blocks give $h=19n-4$.
+
+This combines the classical parity correspondence and the same
+power lifting as in the [two-climb construction](../research_directions/landing-weights-2026-12-13/PEAKS.md).
+The window here is longer asymptotically than the written Fourier
+bound above. It works with the extra constraint that the shifted
+factor $(x+1)/2^m$ is fixed in advance. The estimate does not show
+that any hit occurs by $100n$ for arbitrarily large $n$.
+
 ## Formal and experimental scope
 
 [Coordinated.lean](../lean/Collatz/Coordinated.lean) proves an integer

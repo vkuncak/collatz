@@ -107,6 +107,14 @@ needs at least $16^{\lfloor3n/20\rfloor}$ exponents, even if they can be
 chosen arbitrarily. It is necessary to exploit the choice of word in
 a linear window.
 
+[The elementary existence theorem](../../lean/Collatz/Realize.lean)
+now combines the count and the exact bit length without a Fourier
+estimate. For every $n>0$ choose $x=2^m(2^{17n-1}+20)-1$. Every
+interval of $2^{20n-4}$ consecutive initial lengths contains an $m$
+realizing the prescribed word when it begins with two rises, a fall
+and two rises. See [the proof and scope](../../research_report/coordinated_climbs.md#existence-with-the-count-and-the-size-simultaneously)
+and [six axiom checks](../../lean/realize_verification.txt).
+
 [The eighteen Lean checks](../../lean/coordinated_verification.txt) cover the
 integer inequalities, block validation, preliminary odd run, 14-block
 witness, conditional implication, wide blocks, linear stride and

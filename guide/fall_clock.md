@@ -686,3 +686,36 @@ Try substituting $1/s$ on both sides. You get equality.
 The [proof](../research_report/fall_clock.md#how-many-states-reach-very-high-levels)
 uses induction on the inverse depth before taking limits.
 The ceiling leaves room for a few enormous records.
+
+## Two ways of seeing the same far tail
+
+For each threshold $s$ we can now ask two questions.
+
+* How many distinct values per start lie above that height
+  in the growing-window experiment? This is $E(s)$.
+* How often does a ternary residue admit **some** path of
+  multiplier above $s$? Use roots modulo $3^t$ for paths of
+  at most $t$ steps. The limiting fraction is $P(s)$.
+
+There is one $K\in[0,1]$ with
+$$
+                 sE(s)\longrightarrow K,\qquad
+                 s^2P(s)\longrightarrow K.
+$$
+The order is important. First take the limits defining
+$E$ and $P$ at fixed $s$, then let $s$ grow.
+
+Here is the idea of the [proof](../research_report/fall_clock.md#two-tails-with-one-coefficient).
+Plot $sE(s)$ against $\log s$. The inverse branches now move
+by fixed distances to the right and left. Their weighted
+comparison controls the average on intervals of each of these
+lengths. Integer combinations give arbitrarily **short**
+intervals because the two distances have irrational ratio.
+That pins down the limiting value. To see why the second
+limit follows, increase $s$ by a little. Only roots above
+the original threshold can lose excess, and each one that
+remains above the new threshold loses the full increase.
+
+**Open question** Is $K$ positive? The [joint theorem](../lean-mathlib/CollatzAnalysis/MultiplierTail.lean)
+allows zero. It also leaves open what happens to an individual
+maximum when the threshold grows with the starting cutoff.

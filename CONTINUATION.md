@@ -73,7 +73,7 @@ The [three cases](research_report/fall_clock.md#reading-cycles-and-escape-from-t
 are now formal. In a bounded band the latest times eventually
 follow an actual lap with maximal steps per fall. An escaping
 band has multipliers tending to infinity. The
-[106 Mathlib results](lean-mathlib/clock_verification.txt)
+[148 Mathlib results](lean-mathlib/clock_verification.txt)
 include a uniform log correction and a test of eventual repetition by
 a single low multiplier. These use no external computation.
 
@@ -138,8 +138,16 @@ satisfies $3/2<C\le2$. At heights of $sN$ and above there are asymptotically
 at most $1/s$ distinct states per start for each fixed rational
 $s>0$. See [the height bound](research_report/fall_clock.md#how-many-states-reach-very-high-levels).
 
-Next study the far tail of the limiting height distribution
-and what changes on the compressed clocks. Distinguish
+[Two scaled tails](research_report/fall_clock.md#two-tails-with-one-coefficient)
+have a common limiting coefficient $K$ in $[0,1]$, with the
+starting-size limit taken first. The proof uses a general
+two-shift criterion. The fixed-time profile need not model
+the maximum when the threshold grows with the cutoff.
+
+Next bound the overlap of large inverse multipliers, first
+at identical length and rise count, then across depths.
+Compare the fixed-count entropy study with the positive
+prefix tests. Also investigate the compressed clocks. Distinguish
 a fixed shortcut budget with marked states from a fixed
 number of actual jumps. Keep these questions separate from
 counting the full infinite union.

@@ -9,6 +9,11 @@ import CollatzAnalysis.VolumeLimit
 import CollatzAnalysis.HeightSample
 import CollatzAnalysis.ProfileAverage
 import CollatzAnalysis.ProfileExcess
+import CollatzAnalysis.ShiftExtrema
+import CollatzAnalysis.ShiftSizes
+import CollatzAnalysis.ShiftIntegral
+import CollatzAnalysis.HighTail
+import CollatzAnalysis.MultiplierTail
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -116,3 +121,45 @@ import CollatzAnalysis.ProfileExcess
 #print axioms CollatzAnalysis.Visits.E_step
 #print axioms CollatzAnalysis.Visits.height_difference
 #print axioms CollatzAnalysis.Visits.constant_bound
+#print axioms CollatzAnalysis.Shifts.shift_top
+#print axioms CollatzAnalysis.Shifts.shift_bot
+#print axioms CollatzAnalysis.Shifts.Balanced.next
+#print axioms CollatzAnalysis.Shifts.balanced_jump
+#print axioms CollatzAnalysis.Shifts.jump_negative
+#print axioms CollatzAnalysis.Shifts.travel
+#print axioms CollatzAnalysis.Shifts.match_slopes
+#print axioms CollatzAnalysis.Shifts.extreme_value
+#print axioms CollatzAnalysis.Shifts.jump_limit
+#print axioms CollatzAnalysis.Shifts.reverse_limit
+#print axioms CollatzAnalysis.Shifts.Length.zero
+#print axioms CollatzAnalysis.Shifts.Length.add
+#print axioms CollatzAnalysis.Shifts.Length.neg
+#print axioms CollatzAnalysis.Shifts.Length.sub
+#print axioms CollatzAnalysis.Shifts.Length.multiple
+#print axioms CollatzAnalysis.Shifts.short_length
+#print axioms CollatzAnalysis.Shifts.area_diff
+#print axioms CollatzAnalysis.Shifts.area_slope
+#print axioms CollatzAnalysis.Shifts.drift_mono
+#print axioms CollatzAnalysis.Shifts.drift_limit
+#print axioms CollatzAnalysis.Shifts.window_bounds
+#print axioms CollatzAnalysis.Shifts.recover
+#print axioms CollatzAnalysis.Shifts.two_shifts
+#print axioms CollatzAnalysis.Visits.E_anti
+#print axioms CollatzAnalysis.Visits.E_change
+#print axioms CollatzAnalysis.Visits.scaled_cont
+#print axioms CollatzAnalysis.Visits.scaled_bound
+#print axioms CollatzAnalysis.Visits.scaled_growth
+#print axioms CollatzAnalysis.Visits.scaled_step
+#print axioms CollatzAnalysis.Visits.log_separate
+#print axioms CollatzAnalysis.Visits.log_gap
+#print axioms CollatzAnalysis.Visits.high_tail
+#print axioms CollatzAnalysis.Visits.chance_bounds
+#print axioms CollatzAnalysis.Visits.chance_limit
+#print axioms CollatzAnalysis.Visits.chance_step
+#print axioms CollatzAnalysis.Visits.chance_bound
+#print axioms CollatzAnalysis.Visits.P_bound
+#print axioms CollatzAnalysis.Visits.excess_secant
+#print axioms CollatzAnalysis.Visits.secant
+#print axioms CollatzAnalysis.Visits.dilation
+#print axioms CollatzAnalysis.Visits.multiplier_limit
+#print axioms CollatzAnalysis.Visits.two_tails

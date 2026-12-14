@@ -42,13 +42,21 @@ branch averages. [ProfileExcess](CollatzAnalysis/ProfileExcess.lean)
 gives $3/2<C\le2$ and a reciprocal upper bound on the limiting number
 of very high states per start.
 
+[ShiftExtrema](CollatzAnalysis/ShiftExtrema.lean), [ShiftSizes](CollatzAnalysis/ShiftSizes.lean)
+and [ShiftIntegral](CollatzAnalysis/ShiftIntegral.lean) are a separate
+two-shift convergence criterion. [HighTail](CollatzAnalysis/HighTail.lean)
+applies it and [MultiplierTail](CollatzAnalysis/MultiplierTail.lean)
+shows that the scaled fraction of inverse roots has the same
+limit. Positivity of that limit remains open.
+
 ```sh
 lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
-lake build CollatzAnalysis.ProfileExcess
+lake build CollatzAnalysis.MultiplierTail
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 lake env leanchecker -v CollatzAnalysis.VolumeTail CollatzAnalysis.VolumeLimit CollatzAnalysis.HeightSample
 lake env leanchecker -v CollatzAnalysis.ProfileAverage CollatzAnalysis.ProfileExcess
+lake env leanchecker -v CollatzAnalysis.ShiftExtrema CollatzAnalysis.ShiftSizes CollatzAnalysis.ShiftIntegral CollatzAnalysis.HighTail CollatzAnalysis.MultiplierTail
 ```
 
 ### Optional native check for the uniform counter

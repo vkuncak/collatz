@@ -259,6 +259,14 @@ gives [a common limit for growing deadlines](results.html#r-volume-limit).
 These are deterministic counts. We do not sample different
 branches independently.
 
+The **order of the limits** also separates the
+[scaled height tails](results.html#r-two-tails) from the
+maximum excursion predictions in [§4.3](cite:arxiv0910.1944).
+We first pass to large starting intervals and growing time
+windows at a **fixed** multiple of the initial cutoff. We
+then send that multiple to infinity. A maximum excursion
+record could depend on one start in the whole interval.
+
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and
 $1$ in any order. We obtain the [first two sources at fixed time](results.html#r-spaced-dominance)

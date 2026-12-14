@@ -1365,7 +1365,122 @@ checks both marginal identities and the strict lower bound.
 checks the recursion, bound and passage to the limiting height
 distribution.
 
-**Open question** Does $sE(s)$ have a limit as $s$ grows?
-If it does, is that limit positive? Bounding a fraction of
-the visited states never bounds a lone record without a
-uniform estimate at a height depending on $N$.
+## Two tails with one coefficient
+
+Here are two ways to ask about very high states. In addition
+to $E(s)$, take
+$$
+ P_t^>(s)=\frac{\#\{0\le y<3^t:U_t(y)>s\}}{3^t},\qquad
+ P(s)=\lim_{t\to\infty}P_t^>(s).
+$$
+The superscript distinguishes the fraction from the integer
+profile $P_t(y)$. Each test uses an inverse path of length
+**at most** $t$. This is a fraction of roots. It is also the
+proportion of the 3-adic integers on which some finite path
+has multiplier above $s$, by continuity from below.
+
+**Theorem.** There is a single $K\in[0,1]$ such that
+$$
+     \lim_{s\to\infty}s E(s)=K,\qquad
+     \lim_{s\to\infty}s^2 P(s)=K .
+$$
+The first function measures the limiting number of distinct
+destinations per start above a given relative height. The
+second concerns the occurrence of large multipliers. First
+take the limits defining the functions at a fixed threshold,
+then send the threshold to infinity. There is no assertion
+of uniformity at thresholds depending on $N$.
+
+### A general two-shift criterion
+
+Suppose $0\le g\le1$ is continuous on the line,
+$g(x+d)\le e^d g(x)$ for $d\ge0$, and
+$$
+  (1+r)g(x)\le g(x+a)+r g(x-b)\quad (x\ge0),
+$$
+where $a,b,r>0$, $a/b$ is irrational and $a-rb\ne0$.
+Then $g$ has a limit at positive infinity.
+
+**Proof.** Write $F(x)=\int_0^xg(u)\,du$, and
+$$
+ A(x)=F(x+a)-F(x),\qquad B(x)=F(x-b)-F(x),\qquad
+ J(x)=A(x)+r B(x).
+$$
+Integrating the inequality from $x$ to $y$, $0\le x<y$,
+gives $J(x)\le J(y)$. The lengths of the two intervals
+are fixed. Hence $J$ is bounded and tends to a limit $L$.
+
+Subtract $J(x)$ from $J(x+a)$ to get
+$$
+ A(x+a)+rA(x-b)-(1+r)A(x)\longrightarrow 0 .
+$$
+On a sequence $x_i\to\infty$ with $A(x_i)$ tending to
+$M=\limsup A$, both shifted values must tend to $M$.
+Otherwise one would have to exceed $M$ by a fixed amount
+along a subsequence. The same reasoning works for $\liminf$.
+The corresponding limit of $B$ is $D=(L-M)/r$.
+
+This propagates along any fixed finite number of the shifts.
+Take $m$ steps of size $a$ and $n$ of size $-b$ and telescope.
+The increment of $F$ tends to $mM+nD$. As $F$ is 1-Lipschitz,
+$$
+                  |mM+nD|\le |ma-nb| .
+$$
+Choose $n=\lfloor ma/b\rfloor$, divide by $m$ and let $m$
+grow. Thus $bM+aD=0$, whence $M=aL/(a-rb)$ for **both**
+extremes. Put $c=L/(a-rb)$. Increments over lengths $a$
+and $b$ now tend to $ac$ and $bc$.
+
+Every fixed integer combination $d$ of the two lengths
+therefore gives $F(x+d)-F(x)\to dc$. There are arbitrarily
+small positive such lengths, by placing the distinct remainders
+of multiples of $a$ modulo $b$ into short bins.
+For each one the one-sided growth hypothesis gives
+$$
+ e^{-d}\frac{F(x+d)-F(x)}d \le g(x)\le
+ e^{d}\frac{F(x)-F(x-d)}d .
+$$
+Take $x\to\infty$ and then $d\downarrow0$ along these lengths.
+This proves the criterion. See
+[ShiftExtrema](../lean-mathlib/CollatzAnalysis/ShiftExtrema.lean),
+[ShiftSizes](../lean-mathlib/CollatzAnalysis/ShiftSizes.lean)
+and [ShiftIntegral](../lean-mathlib/CollatzAnalysis/ShiftIntegral.lean)
+for a proof in Mathlib.
+
+### Apply the criterion to the excess
+
+Let $g(x)=e^x E(e^x)$. Every $E_t$ is decreasing and
+1-Lipschitz in the threshold, so the limit is too.
+This gives continuity and the one-sided growth hypothesis.
+The reciprocal estimate gives $0\le g\le1$. The predecessor
+inequality gives
+$$
+   4g(x)\le g(x+\log 2)+3g(x-\log(3/2))\quad (x\ge0).
+$$
+For $a=\log2$, $b=\log(3/2)$ and $r=3$, we have
+$a-rb=\log(16/27)<0$. The ratio is irrational by unique
+factorization. Hence the first limit exists. See
+[HighTail](../lean-mathlib/CollatzAnalysis/HighTail.lean).
+
+### Recover the fraction of roots by differences
+
+For $s\ge1$ the two predecessor tests give
+$P_{t+1}^>(s)\le P_t^>(2s)+P_t^>(2s/3)/3$.
+Induction gives $P_t^>(s)\le1/s^2$ for $s>0$, using
+the trivial bound below one. The maximum over more paths
+ensures the fractions increase with depth. For $0<x<y$,
+the difference of two excesses lies between two rectangle
+areas, first on each root and then in the limit,
+$$
+ (y-x)P(y)\le E(x)-E(y)\le(y-x)P(x).
+$$
+Apply this at $s,qs$ for $q>1$ and $qs,s$ for $0<q<1$.
+It gives $\liminf s^2P(s)\ge K/q$ for each $q>1$
+and $\limsup s^2P(s)\le K/q$ for each $q<1$ with $q>0$.
+Let $q$ tend to one. This avoids differentiating a
+distribution with possible atoms. See
+[MultiplierTail](../lean-mathlib/CollatzAnalysis/MultiplierTail.lean).
+
+**Open question** Is $K>0$? This requires controlling the
+overlap of good inverse paths. The convergence proof works
+with the one-sided bound, which discards that information.

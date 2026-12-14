@@ -829,10 +829,22 @@ Its `square_total` and `cube_profile` give the limits from
 definitions. The joint normal fluctuations still have a
 [written proof](../research_report/power_limit.md#the-clock-and-the-height-together).
 
+[CalibratedSlope](CollatzAnalysis/CalibratedSlope.lean)
+proves `first_slope` and `tail_by_discovery`.
+[ColumnIntercept](CollatzAnalysis/ColumnIntercept.lean)
+gives `total_intercept` with the model error in `intercept_rate`.
+[RejectionDate](CollatzAnalysis/RejectionDate.lean) identifies
+twice the constant as a first moment in `rejection_moment`.
+The general sequence bound in
+[DiscountTail](CollatzAnalysis/DiscountTail.lean) supplies the
+lower powers in [BelowOne](CollatzAnalysis/BelowOne.lean),
+especially `total_tail`.
+
 ```sh
-lake build CollatzAnalysis.ProfileIdentity
+lake build CollatzAnalysis.RejectionDate CollatzAnalysis.BelowOne
 lake env leanchecker -v CollatzAnalysis.WideLayer CollatzAnalysis.BackwardSum CollatzAnalysis.WholeComparison
 lake env leanchecker -v CollatzAnalysis.GrowingTotal CollatzAnalysis.PowerPrimitive CollatzAnalysis.ProfileIdentity
+lake env leanchecker -v CollatzAnalysis.CalibratedSlope CollatzAnalysis.ColumnIntercept CollatzAnalysis.RejectionDate CollatzAnalysis.DiscountTail CollatzAnalysis.BelowOne
 ```
 
 ## Counting small cycle values

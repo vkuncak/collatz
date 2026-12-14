@@ -85,3 +85,52 @@ So the last column's share approaches **one fifth**, even
 with just one period of starts. The growing-depth comparison
 justifies that last step. Simply taking more and more rows
 at a fixed depth would leave it open.
+
+## A second term for the sum of the heights
+
+At power one every late column has nearly the same weight
+after we divide by $N^2$. Its limiting contribution $J_1$ is
+the slope $\gamma K$ from [the high tail](fall_clock.md).
+The early columns contribute more. Their total excess over
+that rate approaches a finite positive constant $B$.
+Thus the sum divided by $N^2$ is $(n+1)J_1+B+o(1)$.
+The $+1$ counts the initial column.
+
+How can we estimate $B$ before knowing $J_1$? Read the
+[small examples](../lean/Collatz/ThreeSums.lean) from the inverse
+profile. Let $A(n)$ be half the average of $U_n^2$. Subtract
+$n+1$ copies of the **last** increment, which is at least
+as large as every future one. The result is a lower bound.
+
+| Steps | Model total $A(n)$ | Last increment | Lower bound for $B$ |
+| ---: | ---: | ---: | ---: |
+| 0 | $1/2$ | $1/2$ | $0$ |
+| 1 | $17/24$ | $5/24$ | $7/24$ |
+| 2 | $83/96$ | $5/32$ | $19/48$ |
+| 3 | $287/288$ | $19/144$ | $15/32$ |
+
+These bounds [increase all the way to $B$](../research_report/discovery_sums.md#the-intercept-counts-finite-rejection-dates).
+There is a waiting-time explanation. Choose a uniform mark once.
+With rise probability $3/4$, shade the interval below the square
+of the current earlier ratio $b_i$. When the mark is first
+covered, record the step. A loss of the word shades everything,
+but a smaller change can already cover the mark. Give a mark
+that is never reached a score of zero. Averaging over all
+marks and words gives $2B$.
+
+## Which power changes what?
+
+Write $\eta_s=(1+3^s)/2^{s+1}$. Measure the total in units
+of $N^{s+1}$, using at least a fixed fraction of a period.
+
+| Power | Size of the normalized total | Role of the last columns |
+| --- | --- | --- |
+| $s>1$ | Grows like $L_s\eta_s^n$ | The last one has share tending to $1-1/\eta_s$. |
+| $s=1$ | Grows like $(n+1)J_1+B$ | Late columns contribute about $J_1$ each. |
+| $s_*<s<1$ | Tends to a positive constant | The omitted tail is asymptotic to $\eta_s^n\eta_s J_s/(1-\eta_s)$. |
+| $0<s\le s_*$ | Tends to a positive constant | The difference from the limit is $o(\eta_s^n)$. |
+
+Here $s_*\approx0.4881$. The [tail estimate](../research_report/discovery_sums.md#below-one-the-omitted-tail-changes-at-the-winning-threshold)
+uses just a geometric series after the comparison with actual
+tables. These limits leave room for an exceptional trajectory,
+so the next question follows a fixed start as the depth grows.

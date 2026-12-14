@@ -36,7 +36,7 @@ The [whole-table comparison](research_report/discovery_sums.md)
 now proves the target from [the closing review](#next-investigation).
 See the [worked example](guide/discovery_sums.md) and
 [Lean inventory](lean-mathlib/README.md#adding-all-the-columns).
-The current receipts cover 1,100 core and 1,878 Mathlib queries.
+The current receipts cover 1,102 core and 1,922 Mathlib queries.
 
 [The finite identity](research_report/discovery_sums.md#an-exact-identity-at-every-depth)
 connects the first appearances in Chapter 22 to the profile
@@ -44,11 +44,21 @@ in Chapter 13. Chapter 14's limit for squares and cubes and
 the last column's share of one fifth now have Lean proofs.
 The joint limit involving normal fluctuations is still written.
 
-**Next goal.** At one, compare $J_1$ with the previously known slope
-$\gamma K$ and ask whether there is a limiting intercept.
-Keep the statements for one trajectory and for averages
-separate. Return to records and boundedness after identifying
-which quantities can see the exceptional boundary rows.
+[At one](research_report/discovery_sums.md#at-one-there-is-a-common-intercept)
+we now have $J_1=\gamma K$ and a positive limiting intercept.
+It equals half the first moment of the finite rejection dates
+from a nested interval experiment. [Below one](guide/discovery_sums.md#which-power-changes-what)
+the signed error reveals the smaller threshold at $s_*$.
+These are results about whole tables.
+
+**Next goal.** Follow one fixed integer $x$ at all depths.
+The [top row](research_report/first_winners.md) test uses a
+growing number of periods. Can the earlier ratio stabilize
+for a single trajectory, allowing a **fixed** number?
+Use [simple high paths](lean/Collatz/ArcBudget.lean) to bound
+the possible earlier sources. Once two escaping paths meet
+their time offset cannot change. Test the quantifiers on
+first arrivals and on boundedness separately.
 No repeated refinement of a constant is in progress.
 
 ## 14 December 2026 · Closing review of PR #72

@@ -62,7 +62,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [19](Chapter19.html) | Can one start always have the best multiplier? | [PathOrder](../Collatz/PathOrder.lean), [BestSource](../Collatz/BestSource.lean), [BestProfile](../Collatz/BestProfile.lean), [WordTest](../Collatz/WordTest.lean), [FreeTest](../Collatz/FreeTest.lean), [WordChoice](../Collatz/WordChoice.lean), [WinnerWord](../Collatz/WinnerWord.lean), [WinningColumn](../Collatz/WinningColumn.lean), [NewRival](../Collatz/NewRival.lean), [PairOffset](../Collatz/PairOffset.lean), [WinningMass](../Collatz/WinningMass.lean) |
 | [20](Chapter20.html) | What happens at the threshold? | [WinningRows](../Collatz/WinningRows.lean), [WaitingRows](../Collatz/WaitingRows.lean), [PowerRows](../Collatz/PowerRows.lean) |
 | [21](Chapter21.html) | When does a winning path discover its height? | [FirstWinner](../Collatz/FirstWinner.lean), [CopyGap](../Collatz/CopyGap.lean), [RisingFloor](../Collatz/RisingFloor.lean), [MarginCode](../Collatz/MarginCode.lean), [PartialPeriod](../Collatz/PartialPeriod.lean), [OnlyVisit](../Collatz/OnlyVisit.lean), [CornerRule](../Collatz/CornerRule.lean) |
-| [22](Chapter22.html) | How much comes from the last column? | [DueCopies](../Collatz/DueCopies.lean), [FirstSquares](../Collatz/FirstSquares.lean), [WholeLayers](../Collatz/WholeLayers.lean), [ProfileSums](../Collatz/ProfileSums.lean) |
+| [22](Chapter22.html) | How much comes from the last column? | [DueCopies](../Collatz/DueCopies.lean), [FirstSquares](../Collatz/FirstSquares.lean), [WholeLayers](../Collatz/WholeLayers.lean), [ProfileSums](../Collatz/ProfileSums.lean), [ThreeSums](../Collatz/ThreeSums.lean) |
 
 ### Reading path for cycle bounds
 
@@ -171,7 +171,9 @@ study the [winning comparison](results.html#r-first-wins).
 A [threshold for survival](results.html#r-critical-constant)
 reappears in the [power of new heights](results.html#r-discovery-mean).
 [Chapter 22](Chapter22.html) gives a worked example and the
-limit. For a **single** maximum, see how the same approximation
+limit. See also the [common intercept](results.html#r-sum-intercept)
+at one and the [omitted tail](results.html#r-omitted-tail)
+below one. For a **single** maximum, see how the same approximation
 [misses the peak from 27](results.html#r-lost-peak). For a
 **single** trajectory, [boundedness](results.html#r-prefix-bounded)
 requires a statement for every fixed positive start.

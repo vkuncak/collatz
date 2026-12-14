@@ -226,6 +226,11 @@ import CollatzAnalysis.WholeComparison
 import CollatzAnalysis.GrowingTotal
 import CollatzAnalysis.PowerPrimitive
 import CollatzAnalysis.ProfileIdentity
+import CollatzAnalysis.CalibratedSlope
+import CollatzAnalysis.ColumnIntercept
+import CollatzAnalysis.DiscountTail
+import CollatzAnalysis.BelowOne
+import CollatzAnalysis.RejectionDate
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2105,3 +2110,47 @@ import CollatzAnalysis.ProfileIdentity
 #print axioms CollatzAnalysis.Survival.votes_power
 #print axioms CollatzAnalysis.Survival.square_total
 #print axioms CollatzAnalysis.Survival.cube_profile
+#print axioms CollatzAnalysis.Survival.factor_one
+#print axioms CollatzAnalysis.Survival.profile_one
+#print axioms CollatzAnalysis.Survival.weight_series
+#print axioms CollatzAnalysis.Survival.added_mean
+#print axioms CollatzAnalysis.Survival.first_slope
+#print axioms CollatzAnalysis.Survival.tail_by_discovery
+#print axioms CollatzAnalysis.Survival.weight_start
+#print axioms CollatzAnalysis.Survival.weight_next
+#print axioms CollatzAnalysis.Survival.finite_one_one
+#print axioms CollatzAnalysis.Survival.geometric_gaps
+#print axioms CollatzAnalysis.Survival.gap_remainder
+#print axioms CollatzAnalysis.Survival.gap_limit
+#print axioms CollatzAnalysis.Survival.first_gaps
+#print axioms CollatzAnalysis.Survival.gap_series
+#print axioms CollatzAnalysis.Survival.intercept_lower
+#print axioms CollatzAnalysis.Survival.model_intercept
+#print axioms CollatzAnalysis.Survival.intercept_rate
+#print axioms CollatzAnalysis.Survival.total_intercept
+#print axioms CollatzAnalysis.Survival.difference_limit
+#print axioms CollatzAnalysis.Survival.discount_sum
+#print axioms CollatzAnalysis.Survival.discount_bounds
+#print axioms CollatzAnalysis.Survival.discount_limit
+#print axioms CollatzAnalysis.Survival.finite_nonneg
+#print axioms CollatzAnalysis.Survival.columns_summable
+#print axioms CollatzAnalysis.Survival.columns_start
+#print axioms CollatzAnalysis.Survival.columns_positive
+#print axioms CollatzAnalysis.Survival.below_bounds
+#print axioms CollatzAnalysis.Survival.series_below
+#print axioms CollatzAnalysis.Survival.total_tail
+#print axioms CollatzAnalysis.Survival.total_below
+#print axioms CollatzAnalysis.Survival.tail_positive
+#print axioms CollatzAnalysis.Survival.tail_zero
+#print axioms CollatzAnalysis.Survival.below_eventually
+#print axioms CollatzAnalysis.Survival.reject_nonneg
+#print axioms CollatzAnalysis.Survival.reject_total
+#print axioms CollatzAnalysis.Survival.reject_probability
+#print axioms CollatzAnalysis.Survival.reject_mean
+#print axioms CollatzAnalysis.Survival.last_gap_vanish
+#print axioms CollatzAnalysis.Survival.lower_tendsto
+#print axioms CollatzAnalysis.Survival.rejection_moment
+#print axioms CollatzAnalysis.Survival.lower_increasing
+#print axioms CollatzAnalysis.Survival.lower_bound
+#print axioms CollatzAnalysis.Survival.retained_area
+#print axioms CollatzAnalysis.Survival.reject_interval

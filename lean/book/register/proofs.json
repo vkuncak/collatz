@@ -323,5 +323,10 @@
   {"ids":"N318","related":"wide-layer","lean":"CollatzAnalysis.Survival.single_grid CollatzAnalysis.Survival.copies_error CollatzAnalysis.Survival.wide_layer CollatzAnalysis.Survival.wide_constant"},
   {"ids":"N319","related":"backward-sum","lean":"CollatzAnalysis.Survival.fromEnd_total CollatzAnalysis.Survival.backward_sum CollatzAnalysis.Survival.weighted_backward"},
   {"ids":"N320","related":"profile-series","lean":"Multiplier.two_profile_steps CollatzAnalysis.Survival.profile_estimate CollatzAnalysis.Survival.fixed_series CollatzAnalysis.Survival.profile_series"},
-  {"ids":"N321","related":"profile-powers"}
+  {"ids":"N321","related":"profile-powers"},
+  {"ids":"N322","related":"slope-identity","lean":"CollatzAnalysis.Survival.weight_series CollatzAnalysis.Survival.added_mean CollatzAnalysis.Survival.first_slope CollatzAnalysis.Survival.tail_by_discovery"},
+  {"ids":"N323","related":"sum-intercept","lean":"Multiplier.small_moments Multiplier.two_step_lower CollatzAnalysis.Survival.intercept_lower CollatzAnalysis.Survival.intercept_rate CollatzAnalysis.Survival.total_intercept CollatzAnalysis.Survival.difference_limit"},
+  {"ids":"N324","related":"rejection-date","lean":"CollatzAnalysis.Survival.reject_interval CollatzAnalysis.Survival.reject_probability CollatzAnalysis.Survival.reject_mean CollatzAnalysis.Survival.rejection_moment CollatzAnalysis.Survival.lower_increasing CollatzAnalysis.Survival.lower_tendsto"},
+  {"ids":"N325","related":"omitted-tail","lean":"CollatzAnalysis.Survival.columns_positive CollatzAnalysis.Survival.below_bounds CollatzAnalysis.Survival.total_below CollatzAnalysis.Survival.total_tail CollatzAnalysis.Survival.below_eventually CollatzAnalysis.Survival.tail_zero"},
+  {"ids":"N326","related":"discount-bounds","lean":"CollatzAnalysis.Survival.discount_bounds CollatzAnalysis.Survival.discount_limit"}
 ]

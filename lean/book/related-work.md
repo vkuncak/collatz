@@ -376,7 +376,13 @@ the scale itself starts growing above one. The
 same total by inverse residues or by first appearances.
 It yields [the share of the final column](results.html#r-power-limit)
 in the actual table for every fixed power above one, even
-with a fixed fraction of a binary period.
+with a fixed fraction of a binary period. The same argument
+gives a [constant term at power one](results.html#r-sum-intercept)
+and a [signed tail below one](results.html#r-omitted-tail).
+The calculation of the [waiting-time moment](results.html#r-rejection-date)
+uses elementary summation by parts. The identification of
+that moment with a correction for sums of distinct heights
+depends on controlling repeated visits in the table.
 
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)

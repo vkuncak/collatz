@@ -56,7 +56,7 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [Weight first seen at one time](discovery_mean.md) For every positive real $s$ and $N\ge c2^n$ the sum of the $s$th powers of new heights at step $n$ has a limit on the scale $N^{s+1}((1+3^s)/2^{s+1})^n$. Its positivity threshold is about $0.4881$. Chapter 22 and Lean cover the limit, the threshold and a decreasing approximation to its constant.
 
-[Adding the discovery layers](discovery_sums.md) A single sequence of finite integral means describes the whole power sum to within a vanishing error on the last column's scale, even when that scale shrinks. Counting by residues gives exactly the same finite sequence.
+[Adding the discovery layers](discovery_sums.md) A single sequence of finite integral means describes the whole power sum to within a vanishing error on the last column's scale, even when that scale shrinks. Counting by residues gives exactly the same finite sequence. [At power one](discovery_sums.md#a-second-term-for-the-sum-of-the-heights) the constant term is half a first moment. Below one the omitted tail detects the smaller threshold.
 
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The [Lean proof](discovery_sums.md#why-do-cubes-answer-a-question-about-squares) covers the power limit and the distribution of time left. The joint law involving normal fluctuations remains [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 

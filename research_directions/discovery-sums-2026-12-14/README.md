@@ -58,3 +58,29 @@ This gives more than the priority expansion when we ask about
 the second term at and below one. Work on that next. The
 distribution of heights alone leaves the exact source of a
 record undetermined.
+
+## 3. The common intercept and the first omitted term
+
+[Checkpoint 2](https://github.com/vkuncak/collatz/commit/32bb2eee4cb6f41c9d00cfa0dc671522c2d414b0)
+passed [the Pages check](https://github.com/vkuncak/collatz/actions/runs/49404864413).
+With [the common intercept](../../research_report/discovery_sums.md#at-one-there-is-a-common-intercept),
+the first power now has an absolute asymptotic after normalizing
+by $N^2$. Its slope equals the old high-tail coefficient times
+the speed. The second term has a waiting-time interpretation.
+For smaller powers a geometric squeeze gives the signed
+correction. It is positive for $s_*<s<1$ and zero at and below
+the lower threshold. See [the four cases](../../guide/discovery_sums.md#which-power-changes-what).
+Both projects build and the new proofs passed kernel replay.
+A temporary test module reused an existing name and caused
+an import cycle in the scratch build. The independent lemma
+is now in [DiscountTail](../../lean-mathlib/CollatzAnalysis/DiscountTail.lean).
+The earlier GeometricTail module is unchanged.
+
+**Reassessment.** The three summation targets have been met.
+Improving a numerical estimate for $B$ would leave the main
+gap untouched. Return to one actual start. Investigate a
+fixed period count for the top-copy test, using the high-path
+correction estimate and the rigidity of offsets on an escaping
+path. The next checkpoint should either prove this reduction
+or explain the obstruction. The question of nontrivial cycles
+remains separate.

@@ -2135,6 +2135,10 @@ Use $w_i=Q_i/2$ and the [second moment](#the-second-moment-of-the-best-multiplie
 See [ConcaveLaw](../lean-mathlib/CollatzAnalysis/ConcaveLaw.lean).
 The monotonicity refers to the model. The actual sum added to a
 fixed finite table need not decrease at each step.
+[The subsequent identity](discovery_sums.md#at-one-there-is-a-common-intercept)
+gives $d_i=a_1(i+1)$ and an exponentially accurate constant
+term for the model. For $N\ge c2^t$ it transfers the same
+constant term to actual tables with a vanishing error.
 
 ### A distribution for one column
 

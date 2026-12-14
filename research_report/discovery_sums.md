@@ -162,3 +162,122 @@ and `cube_profile`. The [earlier proof](power_limit.md) assigns
 each height to a preferred word. We get the constant directly
 from the true discovery times. The joint normal fluctuation
 statement there still relies on a written argument.
+
+## At one there is a common intercept
+
+Give each distinct height its own value as weight. Let
+$Q_n$ be the average of $U_n(y)^2$ over the $3^n$ classes.
+Recall the [high tail](fall_clock.md#from-the-sum-to-the-next-column)
+constant $K=\lim_{u\to\infty}uE(u)$, where
+$E(u)=\sup_n\operatorname{avg}(U_n-u)_+$.
+Put $\gamma=(3/4)\log 3-\log2$.
+
+**Theorem (Lean).** The first discovery mean and the high
+tail coefficient satisfy
+$$
+ a_1(i+1)=(Q_{i+1}-Q_i)/2,\qquad J_1=\gamma K.
+$$
+Indeed $\eta_1=1$, so the finite identity telescopes, and
+the earlier [slope theorem](../lean-mathlib/CollatzAnalysis/ConcaveLaw.lean)
+identifies the limit. Conversely we can recover $K$ as
+$J_1/\gamma$. This gives decreasing finite approximations
+to $K$ with exponentially small error. See
+[CalibratedSlope](../lean-mathlib/CollatzAnalysis/CalibratedSlope.lean),
+`added_mean`, `first_slope` and `tail_by_discovery`. The
+last theorem uses the proved existence of the high tail.
+
+**Theorem (Lean).** For fixed $c>0$ and $N\ge c2^n$ eventually,
+$$
+ \frac{W_1(N,n)}{N^2}=(n+1)J_1+B+o(1),\qquad
+ B=\sum_{i=0}^\infty(a_1(i)-J_1)\ge\frac7{24}.
+$$
+The same $B$ works for every such sequence of cutoffs.
+In particular the difference of two totals, each divided by
+the square of its own start count, tends to zero. Comparing
+the two **slopes** alone would allow an unbounded difference.
+The intercept relative to $nJ_1$ is $J_1+B$.
+
+**Proof.** The [rate for integral averages](discovery_mean.md#two-errors-with-different-origins)
+gives $0\le a_1(i)-J_1\le C r^i$ with $0<r<1$. For any
+sequence with those gap bounds, the remainder after $n+1$
+terms is between zero and $C r^{n+1}/(1-r)$. Thus
+$$
+ 0\le B-\big(Q_n/2-(n+1)J_1\big)\le C r^{n+1}/(1-r).
+$$
+The first gap alone is at least $1/2-5/24$ since
+$a_1(1)=5/24$. Apply the whole-table comparison at one.
+The exponential estimate here concerns the **model**. The
+error for the actual table also involves mixing.
+See [ColumnIntercept](../lean-mathlib/CollatzAnalysis/ColumnIntercept.lean),
+`gap_remainder`, `intercept_rate`, `intercept_lower`,
+`total_intercept` and `difference_limit`.
+
+## The intercept counts finite rejection dates
+
+Use independent bits with rise probability $3/4$. With one
+uniform mark $u$ in $[0,1]$, reject at the first date $i$
+with $u<b_i^2$. The earlier ratio $b_i$ only increases.
+This is different from waiting for the word itself to lose,
+which corresponds to reaching $b_i=1$.
+
+**Theorem (Lean, interval lengths and series).** The probability
+assigned to date $i+1$ is
+$$
+ d_{i+1}=\mathbb E[b_{i+1}^2-b_i^2]=2(a_1(i)-a_1(i+1)).
+$$
+Then
+$$
+ \sum_{j\ge1}d_j=1-2J_1,\qquad
+ \sum_{j\ge1}j d_j=2B .
+$$
+This first moment omits infinite dates. It has no division
+by the probability of finite rejection. The formulas can be
+read entirely in terms of finite words and interval lengths.
+
+**Proof.** Sum the differences to get the first formula. For
+the second, finite summation by parts gives increasing lower
+estimates for $B$ which need no knowledge of $J_1$,
+$$
+ B_n=Q_n/2-(n+1)a_1(n)=\frac12\sum_{j=1}^n j d_j \uparrow B.
+$$
+Indeed $(n+1)(a_1(n)-J_1)\to0$ by the geometric bound.
+See [RejectionDate](../lean-mathlib/CollatzAnalysis/RejectionDate.lean),
+`reject_interval`, `reject_probability`, `reject_mean`,
+`rejection_moment`, `lower_increasing` and `lower_tendsto`.
+The general use of tail probabilities and summation by parts
+is elementary. The content here is the identification with
+a constant term for **distinct integer heights**.
+
+## Below one the omitted tail changes at the winning threshold
+
+**Theorem (Lean).** For $0<s<1$ the constant
+$$
+ C_s^\infty=\sum_{i\ge0}\eta_s^i a_s(i)
+$$
+is finite and at least $1/(1+s)$. For $N\ge c2^n$
+eventually with fixed $c>0$,
+$$
+ \frac{C_s^\infty-W_s(N,n)/N^{s+1}}{\eta_s^n}
+     \longrightarrow \frac{\eta_s J_s}{1-\eta_s}.
+$$
+For $s_*<s<1$ the normalized sum eventually lies strictly
+below its limit. At $0<s\le s_*$ we obtain an error
+$o(\eta_s^n)$ and do not prescribe its sign. Here
+$s_*=\log_3(1/(\log_2 3-1))$ is about $0.4881$.
+
+**Proof.** For any nonnegative sequence $a_i\downarrow L$
+and $0<r<1$, squeeze the omitted terms,
+$$
+ \frac{rL}{1-r}\le r^{-n}\sum_{i>n}r^i a_i
+ \le\frac{r a_{n+1}}{1-r}.
+$$
+Apply this with $r=\eta_s$ then use the whole-table comparison.
+See [DiscountTail](../lean-mathlib/CollatzAnalysis/DiscountTail.lean),
+`discount_bounds` and `discount_limit`, and
+[BelowOne](../lean-mathlib/CollatzAnalysis/BelowOne.lean),
+`total_below`, `total_tail`, `below_eventually` and `tail_zero`.
+
+**Open question** What is the leading correction at $s=s_*$
+for $N=2^n$? The [critical survival law](critical_words.md)
+does not specify either the earlier ratio conditional on
+winning or its dependence on the actual starting fraction.

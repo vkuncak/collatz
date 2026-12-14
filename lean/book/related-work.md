@@ -461,6 +461,15 @@ heights still equals $\log 10-(9/10)\log 9$. The proof uses
 [squares](results.html#r-peak-mass) and a [bound on multiplicity](results.html#r-peak-tags)
 on a retained set of words. It does not assume the entropy theorem.
 
+The [high band at a single deadline](results.html#r-many-wide)
+uses a different consequence of the parity count
+([Terras](cite:terras1976), [Everett](cite:everett1977)).
+Above $3^{t-d}$ at time $t$ in the $(t+1)$-bit band, at most
+$d$ inputs were even. Reserving room for two long climbs
+then gives a [proportion approaching one](results.html#r-growing-share)
+with unique, isolated heights for certain growing parameters.
+This regime has far fewer falls than the entropy example above.
+
 ## What can a cycle word tell us? {#cycles}
 
 [Böhm and Sontacchi, Propositions 4–5](cite:bohm1978) write down the

@@ -20,6 +20,8 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [A peak near two maxima](wide_peaks.md) computes a $k$-bit start that beats all its neighbors within $2^m$ by more than a factor of three, at both times $k-1$ and $k$, whenever $k\ge15m+122$. Its heights are within factors of 6 and 18 of the fixed-time maxima. The comparison factor and radius can also grow together.
 
+[How many high starts stand alone?](many_peaks.md) considers $(t+1)$-bit starts at exactly $t$ steps. Among those reaching $3^{t-j}$ for $t\ge16^j$, all but a fraction at most $15j/2^j$ have a unique height and beat every neighbor to distance $2^{2^j}$ by more than a factor of $3^j$.
+
 [One fifth in the last column](power_limit.md) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).

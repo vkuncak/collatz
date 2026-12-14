@@ -54,12 +54,28 @@ handles all continuations within a fall budget, and
 All three modules passed kernel replay. The core receipt now
 covers 554 queries.
 
-**Next question.** At time $t$ in the $(t+1)$-bit band, the
-threshold $3^{t-d}$ detects at most $d$ falls when $d<t$.
-Count the parity words with enough room for two climbs.
-Can most high starts have isolated, distinct heights even
-in growing windows? This concerns a higher scale than the
-entropy theorem. The earlier
+### Almost every high start
+
+The [two-time result](https://github.com/vkuncak/collatz/commit/b9e4ef4f9bd0a7df94bf7e413e4f959a4bd44841)
+led to the [finite proportion bound](research_report/many_peaks.md).
+At time $t$ in the $(t+1)$-bit band the threshold $3^{t-d}$
+detects at most $d$ falls for $d<t$. Insert two long runs
+into shorter parity words. This gives a lower bound on the
+number of high starts with unique heights and a full window
+of smaller neighbors. The exceptional proportion tends to
+zero even for some growing fall budgets, factors and radii.
+[Core injection](lean/Collatz/PadClimbs.lean) and
+[Mathlib proofs](lean-mathlib/README.md#the-share-of-high-starts)
+passed replay. The cumulative receipts cover 573 core and
+1,147 Mathlib queries.
+
+**Next question.** At a fixed fall count, can the exact number
+of different heights and their multiplicities be recovered?
+Use cumulative fall counts before each rise as the digits.
+For equal rise and fall counts, equality of endpoint residues
+asks for a bounded integer carry. Look for a proof that long
+constant blocks of digits have a repeatable effect. Keep
+the question about the lower entropy band separate. The earlier
 question about late competitors in the distinct sum is still open.
 No successive refinement of one constant is in progress.
 

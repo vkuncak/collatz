@@ -46,6 +46,10 @@
     {
       "path": "Collatz/WidePeaks.lean",
       "title": "An isolated peak at two consecutive deadlines"
+    },
+    {
+      "path": "Collatz/PadClimbs.lean",
+      "title": "Counting high starts with two long climbs"
     }
   ],
   "expected_exercises": [

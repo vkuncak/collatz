@@ -206,5 +206,10 @@
   {"ids":"N201","related":"two-runs","lean":"Neighbors.rival_falls"},
   {"ids":"N202","related":"peak-gap","lean":"Neighbors.towers Neighbors.one_count_one_height"},
   {"ids":"N203","related":"peak-source","lean":"Neighbors.peakStart_spec Neighbors.twoRuns.margins Neighbors.near_239"},
-  {"ids":"N204","related":"peak-edge","lean":"Neighbors.top_pair"}
+  {"ids":"N204","related":"peak-edge","lean":"Neighbors.top_pair"},
+  {"ids":"N205","related":"wide-share","lean":"CollatzAnalysis.Peaks.share_bounds CollatzAnalysis.Peaks.share_tends_one"},
+  {"ids":"N206","related":"high-band-size","lean":"Neighbors.upper_band_iff CollatzAnalysis.Peaks.layer_size CollatzAnalysis.Peaks.high_count"},
+  {"ids":"N207","related":"many-wide","lean":"Neighbors.pad_inj Neighbors.peak_height_inj CollatzAnalysis.Peaks.padded_count"},
+  {"ids":"N208","related":"wide-share","lean":"CollatzAnalysis.Peaks.relative_delete"},
+  {"ids":"N209","related":"growing-share","lean":"CollatzAnalysis.Peaks.growing_share CollatzAnalysis.Peaks.growing_limit"}
 ]

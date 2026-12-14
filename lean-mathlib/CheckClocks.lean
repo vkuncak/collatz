@@ -129,6 +129,9 @@ import CollatzAnalysis.PeakBand
 import CollatzAnalysis.DistinctPeaks
 import CollatzAnalysis.PeakRate
 import CollatzAnalysis.PeakTest
+import CollatzAnalysis.HighBand
+import CollatzAnalysis.PeakShare
+import CollatzAnalysis.GrowingShare
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1254,3 +1257,26 @@ import CollatzAnalysis.PeakTest
 #print axioms CollatzAnalysis.Pairs.list_bounds
 #print axioms CollatzAnalysis.Pairs.list_rate
 #print axioms CollatzAnalysis.Pairs.list_squares
+#print axioms CollatzAnalysis.Peaks.mem_high
+#print axioms CollatzAnalysis.Peaks.high_by_budget
+#print axioms CollatzAnalysis.Peaks.mem_point
+#print axioms CollatzAnalysis.Peaks.high_inj
+#print axioms CollatzAnalysis.Peaks.height_count
+#print axioms CollatzAnalysis.Peaks.at_most_rows
+#print axioms CollatzAnalysis.Peaks.layer
+#print axioms CollatzAnalysis.Peaks.layer_size
+#print axioms CollatzAnalysis.Peaks.high_count
+#print axioms CollatzAnalysis.Peaks.padded_count
+#print axioms CollatzAnalysis.Peaks.sum_le_one
+#print axioms CollatzAnalysis.Peaks.high_upper
+#print axioms CollatzAnalysis.Peaks.delete_cost
+#print axioms CollatzAnalysis.Peaks.relative_delete
+#print axioms CollatzAnalysis.Peaks.compare_counts
+#print axioms CollatzAnalysis.Peaks.finite_share
+#print axioms CollatzAnalysis.Peaks.rows_pos
+#print axioms CollatzAnalysis.Peaks.share_bounds
+#print axioms CollatzAnalysis.Peaks.share_tends_one
+#print axioms CollatzAnalysis.Peaks.reserve_power
+#print axioms CollatzAnalysis.Peaks.growing_error
+#print axioms CollatzAnalysis.Peaks.growing_share
+#print axioms CollatzAnalysis.Peaks.growing_limit

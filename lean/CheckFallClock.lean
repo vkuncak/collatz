@@ -67,6 +67,7 @@ import Collatz.PeakValues
 import Collatz.FewFalls
 import Collatz.TwoLongRuns
 import Collatz.WidePeaks
+import Collatz.PadClimbs
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -621,4 +622,23 @@ import Collatz.WidePeaks
 #print axioms Collatz.Neighbors.enough_time
 #print axioms Collatz.Neighbors.growing_peak
 #print axioms Collatz.Neighbors.top_pair
+#print axioms Collatz.Neighbors.pad_example
+#print axioms Collatz.Neighbors.after_stats
+#print axioms Collatz.Neighbors.pad_stats
+#print axioms Collatz.Neighbors.after_inj
+#print axioms Collatz.Neighbors.pad_inj
+#print axioms Collatz.Neighbors.after_shape
+#print axioms Collatz.Neighbors.pad_shape
+#print axioms Collatz.Neighbors.upper_start_size
+#print axioms Collatz.Neighbors.upper_path
+#print axioms Collatz.Neighbors.upper_start_inj
+#print axioms Collatz.Neighbors.upper_falls
+#print axioms Collatz.Neighbors.prefix_falls
+#print axioms Collatz.Neighbors.prefix_runs
+#print axioms Collatz.Neighbors.padded_runs
+#print axioms Collatz.Neighbors.prominent_of_runs
+#print axioms Collatz.Neighbors.stretch_length
+#print axioms Collatz.Neighbors.short_word_peak
+#print axioms Collatz.Neighbors.peak_height_inj
+#print axioms Collatz.Neighbors.in_upper_band
 #print axioms Collatz.Modification.count_by_weight

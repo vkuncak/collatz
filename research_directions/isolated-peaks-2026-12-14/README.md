@@ -76,3 +76,32 @@ The next step is to count how many parity words already have
 the required room for both climbs. A bound for distinct heights
 will need the uniqueness statement as well as the local comparison.
 No effort to optimize the constants in the length bound is underway.
+
+## Prominent starts among all high starts
+
+[Guide](../../guide/many_peaks.md) · [Proof](../../research_report/many_peaks.md) ·
+[Word insertion](../../lean/Collatz/PadClimbs.lean) ·
+[Mathlib](../../lean-mathlib/README.md#the-share-of-high-starts)
+
+Take all $(t+1)$-bit starts at shortcut time $t$. The high
+starts reach at least $3^{t-d}$. The comparison factor is
+$3^g$ and the radius is $2^m$. The [small samples](many.txt)
+are finite calculations [NoLean]. Reproduce them here with
+
+```sh
+python3 -I -S many.py | diff -u many.txt -
+```
+
+The four counts are high starts, distinct heights, heights
+with a unique witness in the band and those unique heights
+whose witnesses also pass the whole window test. The script
+checks the binomial formula, threshold equivalence and
+inequalities. The small inputs illustrate the definitions.
+The uniform estimates are useful on much larger intervals.
+
+**Reassessment.** We now have a proportion tending to one,
+including when the number of falls is allowed to grow.
+Improving its numerical constant would still leave the exact
+number of coincidences undetermined. Investigate this count
+using the affine equations and cumulative fall counts before
+successive rises.

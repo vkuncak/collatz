@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [1,124 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,147 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -427,6 +427,24 @@ logarithmic rate for fixed radius and comparison factor.
 ```sh
 lake build CollatzAnalysis.PeakTest
 lake env leanchecker -v CollatzAnalysis.RiseWindow CollatzAnalysis.PeakInterior CollatzAnalysis.PeakWords CollatzAnalysis.PeakTags CollatzAnalysis.PeakBand CollatzAnalysis.DistinctPeaks CollatzAnalysis.PeakRate CollatzAnalysis.PeakTest
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## The share of high starts
+
+[HighBand](CollatzAnalysis/HighBand.lean) counts all starts in the
+$(t+1)$-bit band above a threshold after $t$ steps and lower bounds
+the number of distinct isolated values with unique witnesses.
+The [injection](../lean/Collatz/PadClimbs.lean) is in the core project.
+[PeakShare](CollatzAnalysis/PeakShare.lean) compares the counts by
+deleting positions in a subset and proves the limit when the
+explicit error tends to zero. [GrowingShare](CollatzAnalysis/GrowingShare.lean)
+gives one choice increasing the fall budget, comparison factor and
+radius together. See the [statement and proof](../research_report/many_peaks.md).
+
+```sh
+lake build CollatzAnalysis.GrowingShare
+lake env leanchecker -v CollatzAnalysis.HighBand CollatzAnalysis.PeakShare CollatzAnalysis.GrowingShare
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

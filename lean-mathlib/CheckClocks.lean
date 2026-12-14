@@ -223,6 +223,9 @@ import CollatzAnalysis.DiscoveryMean
 import CollatzAnalysis.WideLayer
 import CollatzAnalysis.BackwardSum
 import CollatzAnalysis.WholeComparison
+import CollatzAnalysis.GrowingTotal
+import CollatzAnalysis.PowerPrimitive
+import CollatzAnalysis.ProfileIdentity
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -2078,3 +2081,27 @@ import CollatzAnalysis.WholeComparison
 #print axioms CollatzAnalysis.Survival.span_shift
 #print axioms CollatzAnalysis.Survival.previous_layer
 #print axioms CollatzAnalysis.Survival.table_comparison
+#print axioms CollatzAnalysis.Survival.criticalPower_lt_one
+#print axioms CollatzAnalysis.Survival.discount_unit
+#print axioms CollatzAnalysis.Survival.whole_positive
+#print axioms CollatzAnalysis.Survival.series_above
+#print axioms CollatzAnalysis.Survival.total_above
+#print axioms CollatzAnalysis.Survival.last_fraction
+#print axioms CollatzAnalysis.Survival.past_total
+#print axioms CollatzAnalysis.Survival.through_fraction
+#print axioms CollatzAnalysis.Survival.last_fifth
+#print axioms CollatzAnalysis.Survival.power_test
+#print axioms CollatzAnalysis.Survival.scale_root
+#print axioms CollatzAnalysis.Survival.line_nonneg
+#print axioms CollatzAnalysis.Survival.line_scale
+#print axioms CollatzAnalysis.Survival.profile_estimate
+#print axioms CollatzAnalysis.Survival.fixed_profile
+#print axioms CollatzAnalysis.Survival.fixed_column
+#print axioms CollatzAnalysis.Survival.fixed_series
+#print axioms CollatzAnalysis.Survival.profile_series
+#print axioms CollatzAnalysis.Survival.profile_above
+#print axioms CollatzAnalysis.Survival.scale_period
+#print axioms CollatzAnalysis.Survival.profile_period
+#print axioms CollatzAnalysis.Survival.votes_power
+#print axioms CollatzAnalysis.Survival.square_total
+#print axioms CollatzAnalysis.Survival.cube_profile

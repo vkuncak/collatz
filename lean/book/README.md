@@ -62,7 +62,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [19](Chapter19.html) | Can one start always have the best multiplier? | [PathOrder](../Collatz/PathOrder.lean), [BestSource](../Collatz/BestSource.lean), [BestProfile](../Collatz/BestProfile.lean), [WordTest](../Collatz/WordTest.lean), [FreeTest](../Collatz/FreeTest.lean), [WordChoice](../Collatz/WordChoice.lean), [WinnerWord](../Collatz/WinnerWord.lean), [WinningColumn](../Collatz/WinningColumn.lean), [NewRival](../Collatz/NewRival.lean), [PairOffset](../Collatz/PairOffset.lean), [WinningMass](../Collatz/WinningMass.lean) |
 | [20](Chapter20.html) | What happens at the threshold? | [WinningRows](../Collatz/WinningRows.lean), [WaitingRows](../Collatz/WaitingRows.lean), [PowerRows](../Collatz/PowerRows.lean) |
 | [21](Chapter21.html) | When does a winning path discover its height? | [FirstWinner](../Collatz/FirstWinner.lean), [CopyGap](../Collatz/CopyGap.lean), [RisingFloor](../Collatz/RisingFloor.lean), [MarginCode](../Collatz/MarginCode.lean), [PartialPeriod](../Collatz/PartialPeriod.lean), [OnlyVisit](../Collatz/OnlyVisit.lean), [CornerRule](../Collatz/CornerRule.lean) |
-| [22](Chapter22.html) | How much comes from the last column? | [DueCopies](../Collatz/DueCopies.lean), [FirstSquares](../Collatz/FirstSquares.lean), [WholeLayers](../Collatz/WholeLayers.lean) |
+| [22](Chapter22.html) | How much comes from the last column? | [DueCopies](../Collatz/DueCopies.lean), [FirstSquares](../Collatz/FirstSquares.lean), [WholeLayers](../Collatz/WholeLayers.lean), [ProfileSums](../Collatz/ProfileSums.lean) |
 
 ### Reading path for cycle bounds
 
@@ -157,6 +157,8 @@ compare the first and last columns. [The sum of squares](results.html#r-square-s
 has particularly simple bounds. The [exact limiting share of the last column](results.html#r-power-limit)
 uses a [comparison of competing words](results.html#r-preferred-word)
 and [the distribution of their sources](results.html#r-biased-source).
+[Chapter 22](Chapter22.html) gives the formal route from
+[discoveries](results.html#r-discovery-mean) to [the exact profile identity](results.html#r-profile-series).
 
 ### Reading path from records to discoveries
 

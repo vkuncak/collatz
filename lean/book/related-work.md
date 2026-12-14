@@ -371,7 +371,12 @@ rise odds $3^s$ exactly. Compare the multiplier models of
 of mixing by [Tao](cite:tao2022). Our finite average weights
 each height once at its first date across a table. The positive
 limit for that layer starts above $s_*\approx0.4881$, while
-the scale itself starts growing above one.
+the scale itself starts growing above one. The
+[finite identity](results.html#r-profile-series) counts the
+same total by inverse residues or by first appearances.
+It yields [the share of the final column](results.html#r-power-limit)
+in the actual table for every fixed power above one, even
+with a fixed fraction of a binary period.
 
 [Gao's question](cite:gao1993) and the
 [formalized density theorem of Said Duran](cite:said2026gao)

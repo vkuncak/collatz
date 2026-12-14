@@ -819,9 +819,20 @@ gives the reusable `weighted_backward` lemma.
 applies it in `CollatzAnalysis.Survival.table_comparison` for
 every fixed positive exponent.
 
+[GrowingTotal](CollatzAnalysis/GrowingTotal.lean) proves
+`total_above`, `through_fraction` and `last_fifth`.
+[PowerPrimitive](CollatzAnalysis/PowerPrimitive.lean)
+estimates sums at fixed depth. [ProfileIdentity](CollatzAnalysis/ProfileIdentity.lean)
+uses that estimate to prove `profile_series` at every depth.
+Its `square_total` and `cube_profile` give the limits from
+[Chapter 14](../lean/Collatz/PowerLimit.lean) for the core
+definitions. The joint normal fluctuations still have a
+[written proof](../research_report/power_limit.md#the-clock-and-the-height-together).
+
 ```sh
-lake build CollatzAnalysis.WholeComparison
+lake build CollatzAnalysis.ProfileIdentity
 lake env leanchecker -v CollatzAnalysis.WideLayer CollatzAnalysis.BackwardSum CollatzAnalysis.WholeComparison
+lake env leanchecker -v CollatzAnalysis.GrowingTotal CollatzAnalysis.PowerPrimitive CollatzAnalysis.ProfileIdentity
 ```
 
 ## Counting small cycle values

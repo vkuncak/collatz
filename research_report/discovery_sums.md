@@ -95,3 +95,70 @@ The comparison to multiplier models and mixing in
 applies here. The contribution of this step is the error
 estimate for partial periods on the shrinking scale, using
 a classical sequence theorem.
+
+## An exact identity at every depth
+
+Let $U_n(y)$ be the largest multiplier of any inverse word
+of length at most $n$ at $y$, including the empty word.
+It depends only on $y\bmod 3^n$. It ignores the additive shift.
+
+**Theorem (Lean).** For all $s>0$ and every $n\ge0$,
+$$
+  A_s(n)=\frac1{3^n}\sum_{y=0}^{3^n-1}\frac{U_n(y)^{s+1}}{1+s}.
+$$
+This compares two **finite** expressions. In particular the
+increment of the right side from $n-1$ to $n$ is exactly
+$\eta_s^n a_s(n)$. We can recover all the means from the
+inverse profiles, or all these moments from the means.
+
+**Proof.** Hold $n$ fixed. As $N\to\infty$, the estimate at
+every span shows that $W_s(N,n)/N^{s+1}\to A_s(n)$, since
+there are just $n+1$ summands. Independently, integrate
+$x^s$ up to $N U_n(y)$ in each residue. The general
+[table comparison](../lean-mathlib/CollatzAnalysis/TableEstimate.lean)
+bounds the absolute error after normalization by
+$$
+ \frac{5}{N}\sum_{|w|\le n}(\lambda_w+\tau_w)^s,
+$$
+where $T^{|w|}(x)=\lambda_w x+\tau_w$ on the word. Indeed
+$0\le N\lambda_w+\tau_w\le N(\lambda_w+\tau_w)$ for $N\ge1$.
+Both limits are for the **same** sum, proving the identity.
+The fixed-depth bound alone says little when $n$ grows.
+Use the [earlier comparison](#one-sequence-for-every-cutoff)
+for that step. See [PowerPrimitive](../lean-mathlib/CollatzAnalysis/PowerPrimitive.lean)
+and [ProfileIdentity](../lean-mathlib/CollatzAnalysis/ProfileIdentity.lean),
+`fixed_profile`, `fixed_series` and `profile_series`.
+
+## Above one the last column has a positive share
+
+**Theorem (Lean).** For $s>1$, $c>0$ fixed and any $N\ge c2^n$
+eventually,
+$$
+ \frac{W_s(N,n)}{N^{s+1}\eta_s^n}\to
+ L_s=\frac{J_s}{1-\eta_s^{-1}}>0,\qquad
+ \frac{W_s(N,n-j)}{W_s(N,n)}\to\eta_s^{-j}
+$$
+for fixed $j\ge0$. The fraction first seen at $n$ tends to
+$1-\eta_s^{-1}$. For $s=2$ this is **one fifth**.
+
+Read $A_s(n)/\eta_s^n$ backwards. Each fixed $j$ gives
+$\eta_s^{-j}a_s(n-j)\to\eta_s^{-j}J_s$. Bound the remaining
+terms by the corresponding geometric tail. The comparison
+transfers the limit to the whole table. The earlier table
+has the same $N$, with at least $2^j c$ periods, giving the
+second assertion. Subtract the ratio for $j=1$ from one.
+See [GrowingTotal](../lean-mathlib/CollatzAnalysis/GrowingTotal.lean),
+`total_above`, `through_fraction`, `last_fraction` and `last_fifth`.
+
+For one full period and $s=2$, the exact profile identity
+gives a second route to the same number,
+$$
+ \frac{W_2(2^n,n)}{10^n}\to L_2,\qquad
+ \frac{\sum_{y<3^n}(2^n U_n(y))^3}{3\cdot3^n\cdot10^n}\to L_2.
+$$
+[Lean](../lean-mathlib/CollatzAnalysis/ProfileIdentity.lean)
+uses the book's integer definitions directly in `square_total`
+and `cube_profile`. The [earlier proof](power_limit.md) assigns
+each height to a preferred word. We get the constant directly
+from the true discovery times. The joint normal fluctuation
+statement there still relies on a written argument.

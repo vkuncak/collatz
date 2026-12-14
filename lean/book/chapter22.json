@@ -14,10 +14,15 @@
     {
       "path": "Collatz/WholeLayers.lean",
       "title": "Adding all the columns in reverse time"
+    },
+    {
+      "path": "Collatz/ProfileSums.lean",
+      "title": "The same total read by height or by time"
     }
   ],
   "expected_exercises": [
     "22.1",
-    "22.2"
+    "22.2",
+    "22.3"
   ]
 }

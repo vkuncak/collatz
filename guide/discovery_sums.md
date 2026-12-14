@@ -58,3 +58,30 @@ $\eta_s$ passes through one. The smaller threshold near
 $0.4881$ determines whether the normalized contribution of
 one column has a positive limit. Neither comparison describes
 where one particular starting value will be at every late time.
+
+## Why do cubes answer a question about squares?
+
+Imagine many more rows, keeping the number $n$ of steps fixed.
+Divide all heights by the number of rows. The heights in one
+residue class modulo $3^n$ become a fine grid from zero up to
+the best inverse multiplier $U_n$. To sum their squares we
+integrate $x^2$ over that interval. This gives $U_n^3/3$.
+Average over the classes. Counting the same heights in order
+of discovery gives the sum of the column estimates.
+
+Since we took two limits of the **same** quantity, the two
+answers agree [exactly](../research_report/discovery_sums.md#an-exact-identity-at-every-depth).
+Exercise 22.3 in [the book](../lean/Collatz/ProfileSums.lean)
+recovers the second column mean by subtracting two such
+averages. With only four starts and two steps, however, our
+two estimates of the final limit are $103/100$ and $1545/2700$.
+The finite table can be quite far from its grid approximation.
+
+For squares each later column has a factor $5/4$ in its
+scale. Count back from the last column. In the limit its
+predecessors contribute $4/5,(4/5)^2,\ldots$ times as much.
+Including the last column itself gives $1/(1-4/5)=5$.
+So the last column's share approaches **one fifth**, even
+with just one period of starts. The growing-depth comparison
+justifies that last step. Simply taking more and more rows
+at a fixed depth would leave it open.

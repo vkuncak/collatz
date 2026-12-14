@@ -1096,4 +1096,5 @@
 'Collatz.Multiplier.three_intervals' does not depend on any axioms
 'Collatz.Multiplier.all_layers' depends on axioms: [propext]
 'Collatz.Multiplier.compare_squares' does not depend on any axioms
+'Collatz.Multiplier.two_profile_steps' does not depend on any axioms
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -26,7 +26,7 @@ theorem squares_and_cubes :
   decide +kernel
 
 /-!
-## The two limits agree [NoLean]
+## The two limits agree
 
 Take $2^t$ starts and $t$ steps. Compare the following.
 
@@ -38,7 +38,12 @@ At $t=2$ the first answer is $103/100$, the second
 $1545/2700$. The [limit theorem](results.html#r-power-limit)
 says the difference tends to zero. Both ratios tend to the
 same strictly positive constant $L_2$. We know an expression
-for this constant without having a simple numerical value.
+for this constant, $L_2=5J_2$, in terms of the limiting
+contribution $J_2$ of discoveries in the last column.
+The Lean theorems `CollatzAnalysis.Survival.square_total` and
+`CollatzAnalysis.Survival.cube_profile` refer directly to
+these integer sums. [Chapter 22](Chapter22.html) explains
+the exact identity behind the two limits.
 
 Why the cube? Think of including all heights from zero to
 a ceiling $A$. The integral of $y^2$ is $A^3/3$. Chapter 13
@@ -97,24 +102,31 @@ The competitors impose a lower cutoff on the heights that
 can be assigned to a word. Relative to its slope, that cutoff
 increases with the length of the prefix. We can approximate
 the final cutoff using a fixed long prefix and apply uniformity
-to what remains. The [written proof](results.html#r-power-limit)
-controls the error in this order of limits.
+to what remains. That is the argument using the priority rule.
+The formal proof [counts first appearances directly](results.html#r-discovery-mean)
+and then [adds the columns](results.html#r-whole-comparison).
 
-## Back to first appearances [NoLean]
+## Back to first appearances
 
 The counting representative may have reached an entry late.
 To recover the true discovery times, keep **the same starts**
 and compare two whole tables. Removing the last column
 reduces the limiting scale of the sum of squares by a factor
-$4/5$. Indeed the general formula for $N\ge2^t$ is
+$4/5$. Indeed the formula for $N\ge c2^t$ with any fixed $c>0$ is
 $$
  W_2(N,t)\sim L_2 N^3(5/4)^t.
 $$
 The entries that disappear when we remove that column
 carry the remaining **one fifth**. Removing $d$ columns
 leaves a fraction tending to $(4/5)^d$ for each fixed $d$.
+See `CollatzAnalysis.Survival.through_fraction` and
+`CollatzAnalysis.Survival.last_fifth`.
+
+## The height of the selected entry [NoLean]
+
 The [joint law](results.html#r-power-location) also locates
-the heights that carry the weight.
+the heights that carry the weight. Its assertion about
+normal fluctuations has a written proof.
 
 **Open question** Does this law still hold when the number
 of starts is exponentially smaller than $2^t$, for instance

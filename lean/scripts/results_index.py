@@ -71,8 +71,10 @@ def write(book: Path, chapters: list[dict], references: reader.ReferenceIndex, o
             if not node or node[1].is_private or node[1].kind in {"theorem", "lemma"}:
                 raise reader.RenderError(f"Expected a unique public definition {name} in {anchor}")
             definitions.add(name)
+            # Keep a long declaration name together after a namespace break on narrow screens.
+            label = escape(name).replace(".", ".<wbr>")
             links.append(f'<a class="definition" href="{escape(node[2].href(PAGE))}">'
-                         f'{escape(name)}</a>')
+                         f'{label}</a>')
         for name in names + row.get("subsumes", []):
             if name not in entries:
                 raise reader.RenderError(f"Unknown Lean lemma {name} in {anchor}")

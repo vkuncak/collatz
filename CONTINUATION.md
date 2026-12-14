@@ -29,17 +29,22 @@ Mathlib modules exceeded the local resource budget. Sequential
 kernel replay with Lean's `replayFromImports` covered the full
 list. Both clock receipts matched.
 
-Use the branch `research/discovery-sums-2026-12-14`
-from that merge. [The new log](research_directions/discovery-sums-2026-12-14/README.md)
+[PR #73](https://github.com/vkuncak/collatz/pull/73) uses the branch
+`research/discovery-sums-2026-12-14` from that merge. [The new log](research_directions/discovery-sums-2026-12-14/README.md)
 follows the [three research questions](#three-different-questions).
 The [whole-table comparison](research_report/discovery_sums.md)
 now proves the target from [the closing review](#next-investigation).
 See the [worked example](guide/discovery_sums.md) and
 [Lean inventory](lean-mathlib/README.md#adding-all-the-columns).
-The current receipts cover 1,099 core and 1,854 Mathlib queries.
+The current receipts cover 1,100 core and 1,878 Mathlib queries.
 
-**Next goal.** Sum the finite means in each of the three
-regimes. At one, compare $J_1$ with the previously known slope
+[The finite identity](research_report/discovery_sums.md#an-exact-identity-at-every-depth)
+connects the first appearances in Chapter 22 to the profile
+in Chapter 13. Chapter 14's limit for squares and cubes and
+the last column's share of one fifth now have Lean proofs.
+The joint limit involving normal fluctuations is still written.
+
+**Next goal.** At one, compare $J_1$ with the previously known slope
 $\gamma K$ and ask whether there is a limiting intercept.
 Keep the statements for one trajectory and for averages
 separate. Return to records and boundedness after identifying

@@ -107,8 +107,10 @@ to a [general limit criterion](results.html#r-two-shifts).
 [Counting disjoint classes](results.html#r-positive-tail) proves
 that the coefficient is positive. See [the time scale](results.html#r-depth-rate)
 and [the transition](results.html#r-depth-normal) for a growing height.
-The [closing lesson](Chapter13.html#module-collatz-heighttable-d8daacccf7)
-explains the two powers of height using just two steps.
+The [worked example](Chapter13.html#module-collatz-heighttable-d8daacccf7)
+explains the two powers of height using just two steps. [An integer family](results.html#r-table-center)
+shows how [the finite comparison](results.html#r-table-error)
+transfers the profile to an actual table.
 
 ### Returning to competing starts
 

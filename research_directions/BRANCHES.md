@@ -10,6 +10,8 @@ ancestry and tree equality with the published head
 Only `research/height-front-2026-12-14` is active for research.
 It starts at this merge. No other heads were imported.
 
+[PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
+`46b4dee6b1a0abf49f2bfedbd5370f3dec7dce1c`.
 The lead owns the [notes](height-front-2026-12-14/README.md),
 Lean proofs, guide, report and book. See [the continuation record](../CONTINUATION.md)
 for the current questions.

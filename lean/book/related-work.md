@@ -277,7 +277,10 @@ accelerated trajectories sampled by density. Our [transition
 curve](results.html#r-depth-normal) concerns the time needed to
 see high **distinct destinations** or large multipliers at
 inverse roots. Its normal law comes from iterating an inequality
-that compares two deadlines on the same roots.
+that compares two deadlines on the same roots. [A separate counting argument](results.html#r-table-error)
+transfers the profile to all the actual rows below $2^t$ run
+through column $t$. It uses the known parity parametrization
+and takes special care to count each destination once.
 
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and

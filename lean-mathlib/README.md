@@ -67,6 +67,7 @@ uses an external classical limit. See the next section.
 lake build CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 lake build CollatzAnalysis.DepthRate
 lake build CollatzAnalysis.BinomialExpansion CollatzAnalysis.Transition
+lake build CollatzAnalysis.FiniteLimits
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 lake env leanchecker -v CollatzAnalysis.SimpleResidue CollatzAnalysis.PeakLoss CollatzAnalysis.Accurate CollatzAnalysis.ScoreRanges CollatzAnalysis.AllBands CollatzAnalysis.Active
 lake env leanchecker -v CollatzAnalysis.VolumeTail CollatzAnalysis.VolumeLimit CollatzAnalysis.HeightSample
@@ -84,12 +85,32 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [262 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [332 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
 lake build CollatzAnalysis.BinomialExpansion CollatzAnalysis.Transition
 lake env leanchecker -v CollatzAnalysis.BinomialBounds CollatzAnalysis.BinomialExpansion CollatzAnalysis.SplitWindow CollatzAnalysis.Transition
+```
+
+### Estimates for the actual table
+
+For the sum of an increasing test function on the set of
+destinations see [ProgressionSum](CollatzAnalysis/ProgressionSum.lean),
+[RootEnvelope](CollatzAnalysis/RootEnvelope.lean),
+[WordBudget](CollatzAnalysis/WordBudget.lean) and
+[TableEstimate](CollatzAnalysis/TableEstimate.lean). The resulting
+error bound for the sum of heights applies at every deadline.
+[BinomialPeak](CollatzAnalysis/BinomialPeak.lean) and
+[HighWords](CollatzAnalysis/HighWords.lean) bound the scaled
+count error uniformly in the threshold. [FiniteLimits](CollatzAnalysis/FiniteLimits.lean)
+transfers the three limiting regimes. At the center only
+the ordinary binomial midpoint is needed as input.
+
+```sh
+lake build CollatzAnalysis.FiniteLimits
+lake env leanchecker -v CollatzAnalysis.ProgressionSum CollatzAnalysis.RootEnvelope CollatzAnalysis.WordBudget CollatzAnalysis.TableEstimate
+lake env leanchecker -v CollatzAnalysis.BinomialPeak CollatzAnalysis.HighWords CollatzAnalysis.FiniteLimits
 ```
 
 ### Optional native check for the uniform counter

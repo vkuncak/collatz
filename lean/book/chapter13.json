@@ -54,6 +54,10 @@
     {
       "path": "Collatz/HeightTable.lean",
       "title": "Two ways to measure the high tail"
+    },
+    {
+      "path": "Collatz/RootPath.lean",
+      "title": "Where one word can land"
     }
   ],
   "expected_exercises": [

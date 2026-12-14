@@ -23,6 +23,13 @@ import CollatzAnalysis.BinomialBounds
 import CollatzAnalysis.SplitWindow
 import CollatzAnalysis.Transition
 import CollatzAnalysis.BinomialExpansion
+import CollatzAnalysis.ProgressionSum
+import CollatzAnalysis.RootEnvelope
+import CollatzAnalysis.WordBudget
+import CollatzAnalysis.TableEstimate
+import CollatzAnalysis.BinomialPeak
+import CollatzAnalysis.HighWords
+import CollatzAnalysis.FiniteLimits
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -286,3 +293,73 @@ import CollatzAnalysis.BinomialExpansion
 #print axioms CollatzAnalysis.Visits.bin_sum
 #print axioms CollatzAnalysis.Visits.mass_nonneg
 #print axioms CollatzAnalysis.Visits.mass_sum
+#print axioms CollatzAnalysis.Table.Test.increasing
+#print axioms CollatzAnalysis.Table.test_height
+#print axioms CollatzAnalysis.Table.test_high
+#print axioms CollatzAnalysis.Table.gap_lt
+#print axioms CollatzAnalysis.Table.gap_step
+#print axioms CollatzAnalysis.Table.Test.at_integer
+#print axioms CollatzAnalysis.Table.grid_floor
+#print axioms CollatzAnalysis.Table.Test.at_cutoff
+#print axioms CollatzAnalysis.Table.Test.change
+#print axioms CollatzAnalysis.Table.cap_nonneg
+#print axioms CollatzAnalysis.Table.le_cap
+#print axioms CollatzAnalysis.Table.lt_cap
+#print axioms CollatzAnalysis.Table.cap_same
+#print axioms CollatzAnalysis.Table.cap_insert
+#print axioms CollatzAnalysis.Table.total_step
+#print axioms CollatzAnalysis.Table.model_step
+#print axioms CollatzAnalysis.Table.Test.approx
+#print axioms CollatzAnalysis.Table.cap_mono
+#print axioms CollatzAnalysis.Table.Test.moved
+#print axioms CollatzAnalysis.Table.average_sum
+#print axioms CollatzAnalysis.Table.Test.correction
+#print axioms CollatzAnalysis.Table.Test.compare
+#print axioms CollatzAnalysis.Table.mem_words
+#print axioms CollatzAnalysis.Table.mem_upto
+#print axioms CollatzAnalysis.Table.ones_bound
+#print axioms CollatzAnalysis.Table.sum_upto
+#print axioms CollatzAnalysis.Table.split_words
+#print axioms CollatzAnalysis.Table.by_mass
+#print axioms CollatzAnalysis.Table.gain_sum
+#print axioms CollatzAnalysis.Table.shift_sum
+#print axioms CollatzAnalysis.Table.shift_small
+#print axioms CollatzAnalysis.Table.lineEnd_data
+#print axioms CollatzAnalysis.Table.lineEnd_sum
+#print axioms CollatzAnalysis.Table.lineEnd_le
+#print axioms CollatzAnalysis.Table.lineEnd_iff
+#print axioms CollatzAnalysis.Table.mem_table
+#print axioms CollatzAnalysis.Table.total_table
+#print axioms CollatzAnalysis.Table.straight_cap
+#print axioms CollatzAnalysis.Table.Test.table
+#print axioms CollatzAnalysis.Table.count_error
+#print axioms CollatzAnalysis.Table.height_error
+#print axioms CollatzAnalysis.Visits.mass_rise
+#print axioms CollatzAnalysis.Visits.mass_fall
+#print axioms CollatzAnalysis.Visits.adjacent
+#print axioms CollatzAnalysis.Visits.four_mode
+#print axioms CollatzAnalysis.Visits.four_next
+#print axioms CollatzAnalysis.Visits.four_decay
+#print axioms CollatzAnalysis.Visits.four_bound
+#print axioms CollatzAnalysis.Visits.mass_after
+#print axioms CollatzAnalysis.Visits.mass_bound
+#print axioms CollatzAnalysis.Table.spend_nonneg
+#print axioms CollatzAnalysis.Table.spend_sum
+#print axioms CollatzAnalysis.Table.spend_at
+#print axioms CollatzAnalysis.Table.pay_word
+#print axioms CollatzAnalysis.Table.one_column
+#print axioms CollatzAnalysis.Table.half_series
+#print axioms CollatzAnalysis.Table.all_columns
+#print axioms CollatzAnalysis.Table.finite_count
+#print axioms CollatzAnalysis.Table.dyadic
+#print axioms CollatzAnalysis.Table.poly_small
+#print axioms CollatzAnalysis.Table.Fits.extra
+#print axioms CollatzAnalysis.Table.Fits.error
+#print axioms CollatzAnalysis.Table.Fits.transfer
+#print axioms CollatzAnalysis.Table.Fits.above
+#print axioms CollatzAnalysis.Table.Fits.below
+#print axioms CollatzAnalysis.Table.Fits.transition
+#print axioms CollatzAnalysis.Table.dyadic_center
+#print axioms CollatzAnalysis.Table.central_exp
+#print axioms CollatzAnalysis.Table.central_eq
+#print axioms CollatzAnalysis.Table.central_limit

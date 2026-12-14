@@ -1821,6 +1821,145 @@ At $u=z\sqrt v$, de Moivre–Laplace supplies $q=1-\Phi(z)$.
 Only that last identification is external. The midpoint
 needs only the single case $u=0$, $q=1/2$.
 
-**Open question** How closely do these profile averages
-describe the actual table at time $t$ if the initial interval
-has only $2^t$ entries?
+## High values in an actual table
+
+Let $V_{N,t}$ contain every $T^i(x)$ for $0\le x<N$, $0\le i\le t$,
+once each. Retain zero. Put
+$
+ H(N,t,s)=\#\{y\in V_{N,t}: y\ge Ns\}.
+$
+**Theorem.** For every positive integer $N$, every $t\ge0$ and
+every real $s\ge0$,
+$
+ \left|sH(N,t,s)/N-sE_t(s)\right|
+ \le 120\,\frac{2^t}{N\sqrt{t+1}}+5\,\frac{t2^t}{N^2}.
+$
+See [finite_count](../lean-mathlib/CollatzAnalysis/HighWords.lean).
+The bound is uniform in $s$ and uses no divisibility or
+probability hypothesis. In particular if $t\to\infty$ and
+$2^t/(N\sqrt{t+1})\to0$, the right hand side tends to zero.
+The second term is five times the square of this ratio
+times $t(t+1)/2^t$.
+
+Take $s=\exp(x_t)$ with $x_t\to\infty$. The limit of $sH/N$
+is $K$ if $(\gamma t-x_t)/\sqrt{t+1}\to+\infty$, zero if
+it tends to $-\infty$ and $K(1-\Phi(z))$ if
+$x_t=\gamma t+z\sqrt{vt}+o(\sqrt t)$. The [transfer](../lean-mathlib/CollatzAnalysis/FiniteLimits.lean)
+checks all three cases. Only the last uses an external binomial
+limit.
+
+### One estimate for counts and sums
+
+Fix a nonnegative nondecreasing observable $f$ on $[0,\infty)$
+and $F$ with $F(0)=0$ such that
+$
+ (b-a)f(a)\le F(b)-F(a)\le(b-a)f(b)\qquad(0\le a\le b).
+$
+Use $f=1_{[sN,\infty)}$, $F(x)=(x-sN)_+$ for the count and
+$f(x)=x$, $F(x)=x^2/2$ for the sum. Every word $w$ of length
+$i\le t$ with $h$ rises has
+$
+ q_w=3^h,\qquad \lambda_w=q_w/2^i,\qquad
+ \delta_w=C(w)/2^i,\quad B_w=N\lambda_w+\delta_w.
+$
+Then
+$
+ \left|\sum_{y\in V_{N,t}} f(y)
+ -\operatorname{avg}_{y\bmod 3^t} F(NU_t(y))\right|
+ \le 5\sum_{|w|\le t} f(B_w).
+$
+
+**Proof.** The endpoint equation $2^i y=q_w x+C(w)$ forces
+one residue $r_w$ modulo $q_w$. Every nonnegative $y$ in that
+class has a nonnegative source. Strip off last steps, using
+the even predecessor $2y$ or the odd predecessor $2\lfloor y/3\rfloor+1$
+when $y\equiv2\bmod3$. The divisibility test from Chapter 3
+checks every prescribed parity. At $r_w$ this gives a source
+less than $2^i$ and $\delta_w<q_w$. The source is below $N$
+exactly for $y<B_w$. See [RootPath](../lean/Collatz/RootPath.lean).
+
+For a single progression $r\bmod q$ the sum of $f$ below $b$
+differs from $F(b)/q$ by at most $2f(b)$. Indeed at an integer
+cutoff $m$ let $A$ be $q$ times the sum and $d$ the distance to
+the next sample at or after $m$. Induction with the two rectangle
+inequalities gives
+$
+ F(m)-(q-d)f(m)\le A\le F(m)+df(m).
+$
+When we advance the cutoff by one, $d$ decreases by one except
+that a sample adds $q$. For a real cutoff use $m=\lfloor b\rfloor$
+and allow one more sample. See [ProgressionSum](../lean-mathlib/CollatzAnalysis/ProgressionSum.lean).
+
+Insert words by increasing $h$. Earlier classes are constant in
+membership on the class being inserted. On it the old maximum
+cutoff $a$ changes to $\max(a,B_w)$. A nonempty change contributes
+one interval with error at most $4f(B_w)$ by subtracting two
+prefix estimates. Its contribution to the model is the same
+change in $F$ divided by $q_w$, since the class has that weight
+in a full ternary period. Finally replace all $B_w$ by $N\lambda_w$.
+At each $y$ charge the decrease in $F$ to one maximizing word.
+It is at most $q_w f(B_w)$ there and the word has weight $1/q_w$.
+This costs at most one more $f(B_w)$ per word. The straight
+cutoff is $NU_t(y)$ by the profile witness. See
+[RootEnvelope](../lean-mathlib/CollatzAnalysis/RootEnvelope.lean)
+and [TableEstimate](../lean-mathlib/CollatzAnalysis/TableEstimate.lean).
+
+At length $i$, $\sum_w\lambda_w=2^i$ and
+$\sum_w\delta_w=(i/4)2^i$. To see the latter, prefix a word by
+a fall or a rise. The two translations are $\delta_w$ and
+$\delta_w+\lambda_w/2$. [WordBudget](../lean-mathlib/CollatzAnalysis/WordBudget.lean)
+proves both identities. For $Q_t=\operatorname{avg}U_t^2$ we get
+$
+ \left|\sum_{y\in V_{N,t}}y-N^2 Q_t/2\right|
+ \le 5(N+t/4)2^{t+1}.
+$
+
+### Why a square root is saved
+
+At length $i$ put weight $\lambda_w/2^i$ on each word. Its rise
+count has masses $p_i(h)=\binom ih 3^h/4^i$. We use
+$p_i(h)\le2/\sqrt{i+1}$. At $i=4m$ a mode is $3m$. The ratio
+of successive four-step peaks is
+$
+ \frac{9(4m+1)(4m+2)(4m+3)}
+ {64(3m+1)(3m+2)(m+1)}.
+$
+Its square times $m+2$ is at most $m+1$ by expansion. This proves
+the bound for $4m$ through $4m+3$ since each new entry is an
+average of two older entries. See [BinomialPeak](../lean-mathlib/CollatzAnalysis/BinomialPeak.lean).
+
+For $B_w\ge sN$ and $\lambda_w<s/2$ we have $s\le2\delta_w/N$.
+For $\lambda_w\ge s/2$, $s/\lambda_w$ is at most two and
+drops by a factor three per additional rise. The sum of these
+ratios over such **rise counts** is at most three. Thus
+$
+ s\sum_{|w|=i}1_{\{B_w\ge sN\}}
+ \le 6\cdot2^i/\sqrt{i+1}+i2^i/(2N).
+$
+Lean writes the geometric terms as consecutive differences of
+$\min(3,3s2^i/(2\cdot3^h))$. Sum over $i$ and use
+$\sum_{i=0}^t2^i/\sqrt{i+1}\le4\cdot2^t/\sqrt{t+1}$ by
+induction. The general comparison proves the announced bound.
+
+### Sixteen starts become a family
+
+At $t=4n$, $N=16^n$ the central threshold is exactly
+$Ne^{\gamma t}=27^n$. Put $H_n=H(16^n,4n,(27/16)^n)$.
+The theorem at $z=0$ gives
+$
+                  (27/256)^n H_n\longrightarrow K/2 .
+$
+Only the binomial midpoint is used by [central_limit](../lean-mathlib/CollatzAnalysis/FiniteLimits.lean).
+[Small tables and independent checks](../research_directions/height-front-2026-12-14/README.md)
+illustrate the scale.
+
+The fixed-length parity parametrization used here is classical.
+See [Terras](../lean/book/related-work.md#lit-parity) and the
+[earlier comparison with the inverse literature](#comparison-with-the-inverse-tree-literature).
+The statistic is a union across **all** columns with multiplicity
+one. The uniform rounding estimate lets the threshold grow along
+with time in an actual table. It does not determine the greatest
+record or its time.
+
+**Open question** Can the central transition be proved when
+$t/\log_2 N$ tends to a fixed number larger than one?

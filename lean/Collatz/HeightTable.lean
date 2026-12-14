@@ -154,13 +154,11 @@ At the center we need only $q=1/2$.
 It is this ordinary binomial probability that Lean
 takes as an explicit input (`CollatzAnalysis.Visits.BinomialLimit`).
 
-These statements concern the profile at each deadline. To
-read it as a forward count, take a large starting interval
-first. The [maximum at one time](results.html#r-fixed-time)
-can depend on just one exceptional row.
-
-**Open question** If we run the first $2^t$ starts for $t$
-steps, do we see the same transition in the actual counts?
+We first defined these statistics using the profile at
+each deadline. The next lesson [transfers the result](results.html#r-table-error)
+to an actual table with just $2^t$ starts. As always, the
+[maximum at one time](results.html#r-fixed-time) can depend
+on a single exceptional row.
 -/
 
 end Collatz.FirstRows

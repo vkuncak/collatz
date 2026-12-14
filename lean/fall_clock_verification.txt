@@ -419,4 +419,19 @@
 'Collatz.ResidueProduct.Root.profile_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.FirstRows.eight_starts' does not depend on any axioms
 'Collatz.FirstRows.two_columns' does not depend on any axioms
+'Collatz.ResidueProduct.Line.root' depends on axioms: [propext]
+'Collatz.ResidueProduct.line_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.line_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.Root.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.Line.orbit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.count_rises' depends on axioms: [propext]
+'Collatz.ResidueProduct.shifted_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.Line.matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.Line.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.first_and_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.correction_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.path_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.seen_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.profile_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.ResidueProduct.sixteen' does not depend on any axioms
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

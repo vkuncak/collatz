@@ -109,5 +109,8 @@
   {"ids":"N103","partial":"WordShape.peak_from_start WordShape.peak_from_end","related":"peak-loss","detail":"The integer bounds are checked. The two limits are written arguments."},
   {"ids":"N104","partial":"BandRecord.survivors_lower BandRecord.survivors_upper FirstRows.width_bound","related":"above-band","detail":"Lean checks the finite comparison. The report applies the strict ballot estimate outside Lean."},
   {"ids":"N106","lean":"FirstRows.Chart.compute FirstRows.mass_twelve FirstRows.count_twelve","related":"profile-twelve"},
-  {"ids":"N107","related":"depth-normal","partial":"CollatzAnalysis.Visits.bin_sum CollatzAnalysis.Visits.profile_transition CollatzAnalysis.Visits.midpoint","detail":"The transfer is formal. The binomial upper-tail limit is a hypothesis."}
+  {"ids":"N107","related":"depth-normal","partial":"CollatzAnalysis.Visits.bin_sum CollatzAnalysis.Visits.profile_transition CollatzAnalysis.Visits.midpoint","detail":"The transfer is formal. The binomial upper-tail limit is a hypothesis."},
+  {"ids":"N108","lean":"CollatzAnalysis.Table.finite_count CollatzAnalysis.Table.Fits.error","related":"table-error"},
+  {"ids":"N109","lean":"CollatzAnalysis.Table.Test.table CollatzAnalysis.Table.height_error","related":"table-sum"},
+  {"ids":"N110","partial":"ResidueProduct.sixteen CollatzAnalysis.Table.central_limit","detail":"The proof takes the classical binomial midpoint as a hypothesis.","related":"table-center"}
 ]

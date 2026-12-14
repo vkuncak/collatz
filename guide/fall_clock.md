@@ -810,5 +810,71 @@ center the premise asks only for $q=1/2$. The [finite comparison](../lean-mathli
 uses no limit theorem. It accounts for the fact that different
 inverse paths can reach the same root.
 
-**Open question** What changes if we allow only $2^t$ starts
-for $t$ steps, so the time and size grow together?
+## A high count with no rounding of the question
+
+Start every row below $16^n$. Give it $4n$ steps. Count
+each **different** value at least $27^n$ in the entire table
+once. Call that count $H_n$ (`Table.central`).
+
+For $n=1$, only the last row contributes. On it we see
+$15,23,35,53,80$. Circle 35, 53 and 80. The [first five
+examples](../research_directions/height-front-2026-12-14/central.txt) are
+
+| $n$ | Starts | Steps | Threshold | $H_n$ | $H_n(27/256)^n$ |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 16 | 4 | 27 | 3 | 0.31641 |
+| 2 | 256 | 8 | 729 | 26 | 0.28922 |
+| 3 | 4,096 | 12 | 19,683 | 229 | 0.26866 |
+| 4 | 65,536 | 16 | 531,441 | 2,151 | 0.26616 |
+| 5 | 1,048,576 | 20 | 14,348,907 | 20,360 | 0.26570 |
+
+**Theorem.** $H_n(27/256)^n\to K/2$. The
+[Lean proof](../lean-mathlib/CollatzAnalysis/FiniteLimits.lean)
+takes the ordinary binomial midpoint as an explicit input.
+The small table illustrates the normalization. It gives no
+error bar for $K$.
+
+Why 27? On the log scale, the threshold at the center
+is $N\exp(\gamma t)$. Put $N=2^t$ and $t=4n$.
+The powers of two cancel, giving exactly $27^n$.
+This grows like $N^{1.18872\ldots}$. The exponent concerns
+a distribution of many distinct values. A single long
+climb already gives a larger exponent for the maximum.
+
+## Why the profile works for an actual table
+
+Compare all $2^t$ starts and all $3^t$ destination residues.
+Trying to round one count in each of the $3^t$ classes
+would give an error larger than the starting set.
+
+Instead add parity words one by one, starting with words
+having the fewest rises. A word with $h$ rises allows one
+class modulo $3^h$ (`ResidueProduct.Root`). Earlier classes
+either cover the entire class or miss it. The word can
+therefore add just one interval of a progression, extending
+the old cutoff if it helps.
+
+At each length, far fewer words can reach a very high level.
+Under the weights $\lambda/2^i$ for a word of length $i$
+and multiplier $\lambda$, the number of rises has a binomial
+distribution. The [largest mass](../lean-mathlib/CollatzAnalysis/BinomialPeak.lean)
+is at most $2/\sqrt{i+1}$. This saves the factor we need.
+
+In fact, for any $N>0$ and $s\ge0$, let $H$ be the number
+of distinct values at least $sN$ through step $t$. Then
+$
+ \left|sH/N-sE_t(s)\right|
+ \le \frac{120\cdot2^t}{N\sqrt{t+1}}+\frac{5t\,2^t}{N^2}.
+$
+[The proof](../research_report/fall_clock.md#high-values-in-an-actual-table)
+works at all heights at once. All the profile limits for
+the scaled count carry over if $2^t/(N\sqrt{t+1})\to0$.
+For $N=2^k$ we can even take $t=k+\lfloor c\log_2 k\rfloor$
+for any fixed $0<c<1/2$.
+
+The same comparison can charge $y$ for each value $y$.
+The resulting [sum of heights](../research_report/fall_clock.md#one-estimate-for-counts-and-sums)
+is governed by $Q_t$, the profile average of $U_t^2$.
+
+**Open question** How far can this estimate of the central
+count be extended past the binary precision of the starts?

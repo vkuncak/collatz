@@ -40,6 +40,7 @@ import Collatz.TernaryProfile
 import Collatz.WordCredit
 import Collatz.WordRoot
 import Collatz.HeightTable
+import Collatz.RootPath
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -462,4 +463,19 @@ import Collatz.HeightTable
 #print axioms Collatz.ResidueProduct.Root.profile_le
 #print axioms Collatz.FirstRows.eight_starts
 #print axioms Collatz.FirstRows.two_columns
+#print axioms Collatz.ResidueProduct.Line.root
+#print axioms Collatz.ResidueProduct.line_false
+#print axioms Collatz.ResidueProduct.line_true
+#print axioms Collatz.ResidueProduct.Root.line
+#print axioms Collatz.ResidueProduct.Line.orbit_eq
+#print axioms Collatz.ResidueProduct.count_rises
+#print axioms Collatz.ResidueProduct.shifted_numerator
+#print axioms Collatz.ResidueProduct.Line.matches
+#print axioms Collatz.ResidueProduct.Line.periods
+#print axioms Collatz.ResidueProduct.first_and_all
+#print axioms Collatz.ResidueProduct.correction_lt
+#print axioms Collatz.ResidueProduct.path_word
+#print axioms Collatz.ResidueProduct.seen_word
+#print axioms Collatz.ResidueProduct.profile_witness
+#print axioms Collatz.ResidueProduct.sixteen
 #print axioms Collatz.Modification.count_by_weight

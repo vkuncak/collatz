@@ -38,8 +38,24 @@ constant refinements is in progress.
 now has a Lean proof. The two profile statistics have the
 same transition under the classical binomial limit as an
 explicit hypothesis. See [the four modules and commands](lean-mathlib/README.md#the-transition-at-a-growing-height)
-and [262 checked statements](lean-mathlib/clock_verification.txt)
+and [332 checked statements](lean-mathlib/clock_verification.txt)
 including the preceding development.
+
+[PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
+`46b4dee6b1a0abf49f2bfedbd5370f3dec7dce1c` and passed the
+[Pages check](https://github.com/vkuncak/collatz/actions/runs/49264183342).
+All 21 files deployed from #69 matched the reviewed sources.
+
+[The finite comparison](research_report/fall_clock.md#high-values-in-an-actual-table)
+now answers Chapter 13's question for $N=2^t$ and more generally
+when $2^t=o(N\sqrt{t+1})$. [RootPath](lean/Collatz/RootPath.lean)
+and the seven new [Mathlib modules](lean-mathlib/README.md#estimates-for-the-actual-table)
+passed kernel replay. The [core checks](lean/fall_clock_verification.txt)
+now cover 437 statements. At the center the count above or at
+$27^n$ from $16^n$ starts through $4n$ steps grows as
+$(K/2)(256/27)^n$. Prove the remaining binomial midpoint input
+directly. For the mean height, use the quadratic estimates on
+the normalized tail to identify the slope of $Q_t$.
 
 ## 14 December 2026 · Height and iteration depth
 

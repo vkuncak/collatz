@@ -4,6 +4,8 @@ Understanding the behavior of the iterates and their bounds is a research goal i
 
 [First arrivals](fall_clock.md#first-arrivals-above-a-band) and the [inverse-tree limit law](fall_clock.md#a-limit-law-for-the-union-of-growing-columns) give two different ways to let time grow. At a fixed cutoff new states per step eventually count escaping tails. With $N,h\to\infty$ and $h^{20}/N\to0$, distinct states per start have a common computable limit. [The positive tail coefficient](fall_clock.md#why-the-common-coefficient-is-positive) determines two power laws. For the corresponding finite-depth profiles, [explicit error bounds](fall_clock.md#the-time-needed-to-see-a-high-state) locate the transition in time and [a written argument](fall_clock.md#the-normal-transition-between-the-two-regimes-nolean) gives its Gaussian shape. [The conditional transfer](fall_clock.md#what-lean-needs-from-the-binomial-law) is proved in Lean with the binomial limit as an explicit premise.
 
+[An integer family](fall_clock.md#sixteen-starts-become-a-family) counts the different values at least $27^n$ reached in at most $4n$ steps from starts below $16^n$. The estimate for actual tables is uniform in the height threshold.
+
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).
 
 [How many small values must a short cycle contain?](short_values.md) Below 332,185,122,221 steps, a cycle with minimum at least $2^{71}$ needs at least 176,343,254 different odd inputs below $2^{75}$. The proof counts values by shifting the start of a cyclic word.

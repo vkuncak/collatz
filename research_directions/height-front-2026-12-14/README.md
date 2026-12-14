@@ -28,11 +28,33 @@ limit is established mathematics. The reduction to it for overlapping
 Collatz paths is the part being checked here. For scope and literature
 see [the report](../../research_report/fall_clock.md#which-normal-distribution-is-this).
 
+## The finite answer
+
+[The error bound](../../research_report/fall_clock.md#high-values-in-an-actual-table)
+is uniform in the height, even when the initial interval is
+shorter than a binary period. [RootPath](../../lean/Collatz/RootPath.lean)
+proves the endpoint formula from the permitted residue.
+[FiniteLimits](../../lean-mathlib/CollatzAnalysis/FiniteLimits.lean)
+covers the case $N=2^t$. See [the Lean inventory](../../lean-mathlib/README.md#estimates-for-the-actual-table)
+for the intervening proofs and replay commands.
+
+For the [worked examples](central.txt) run
+
+```sh
+python3 -I -S central.py | diff -u central.txt -
+```
+
+The [script](central.py) compares direct iteration with
+insertion of the affine progression for each word, including
+ties and empty samples, for 1,941 choices of cutoff,
+threshold and deadline. It then uses direct iteration alone
+for the five central tables. The examples test conventions.
+They do not establish the limit or estimate its error.
+
 ## Questions to separate
 
-- How well does the profile predict the actual count with $N=2^t$?
-  Rounding once for each residue modulo $3^t$ can lose more than
-  the whole sample. Try rounding only for words that reach the level.
+- Can the same law hold when the deadline exceeds the bit length
+  by a fixed fraction?
 - The number of distinct values is of order $N$ in this range.
   What is their sum? Compare typical heights sampled uniformly
   and with probability proportional to height.

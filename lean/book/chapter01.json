@@ -14,6 +14,10 @@
     {
       "path": "Collatz/FixedTime.lean",
       "title": "The fixed-time maximum M(k,t)"
+    },
+    {
+      "path": "Collatz/StepCounts.lean",
+      "title": "How to translate a period between the two maps"
     }
   ],
   "expected_exercises": [

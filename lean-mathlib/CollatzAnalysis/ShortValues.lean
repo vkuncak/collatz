@@ -96,26 +96,37 @@ do not have this additional coverage.
 def Coverage (k B : ℕ) : Prop :=
   ∃ A : Finset ℕ, #A ≤ B ∧ ∀ y, 2^71≤y → y<2^(71+k) → y%2=1 → y ∉ A → Reaches T y 1
 
+/-- Pass from a verified interval to a lap based at its minimum,
+preserving both counts. -/
+theorem at_start {x P M : ℕ} (big : 32<M) (verified : LapPeriod.Below M)
+    (cycle : NontrivialCycle x) (pos : 0<P) (loop : walk P x=x) :
+    ∃ y, MinCycle y P ∧ M≤y ∧ oddCount P y=oddCount P x := by
+  obtain ⟨t,least⟩ := LapPeriod.minimum x
+  obtain ⟨back,odd,_⟩ := Anchor.rotate loop t
+  have floor : M≤walk t x := by
+    apply Nat.le_of_not_gt
+    intro low
+    exact cycle.avoids_one (Reaches.trans ⟨t,rfl⟩ (verified _ (walk_pos cycle.1 t) low))
+  have c : MinCycle (walk t x) P := ⟨big.trans_le floor,pos,back,fun i _ => least i⟩
+  exact ⟨_,c,floor,odd⟩
+
+theorem exceptions {x P M H : ℕ} {A : Finset ℕ} (c : MinCycle x P) (floor : M≤x)
+    (test : ∀ y, M≤y → y<H → y%2=1 → y ∉ A → Reaches T y 1) :
+    values H P x ⊆ A := by
+  intro y hy
+  obtain ⟨large,small,r,never⟩ := witness c hy
+  by_contra other
+  exact never (test y (floor.trans large) small r other)
+
 theorem sparse {x P k B : ℕ} (verified : LapPeriod.Below (2^71))
     (covered : Coverage k B) (cert : ok k B) (cycle : NontrivialCycle x)
     (pos : 0<P) (loop : walk P x=x) :
     332185122221≤P ∧ 209585477303≤oddCount P x := by
-  obtain ⟨t,least⟩ := LapPeriod.minimum x
-  obtain ⟨back,odd,_⟩ := Anchor.rotate loop t
-  have floor : 2^71≤walk t x := by
-    apply Nat.le_of_not_gt
-    intro low
-    exact cycle.avoids_one (Reaches.trans ⟨t,rfl⟩ (verified _ (walk_pos cycle.1 t) low))
-  have c : MinCycle (walk t x) P := ⟨by omega,pos,back,fun i _ => least i⟩
+  obtain ⟨y,c,floor,odd⟩ := at_start (by decide) verified cycle pos loop
   by_contra! bad
-  have short : P<332185122221 ∨ oddCount P (walk t x)<209585477303 := by omega
-  have lo := count c floor short cert
+  have lo := count c floor (by omega) cert
   obtain ⟨A,size,test⟩ := covered
-  have sub : values (2^(71+k)) P (walk t x) ⊆ A := by
-    intro y hy
-    obtain ⟨large,small,r,never⟩ := witness c hy
-    by_contra other
-    exact never (test y (floor.trans large) small r other)
+  have sub := exceptions c floor test
   have h := (card_le_card sub).trans size
   omega
 

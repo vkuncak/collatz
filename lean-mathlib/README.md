@@ -19,13 +19,21 @@ and [GridHits](CollatzAnalysis/GridHits.lean) for the first ratio,
 [ShortValues](CollatzAnalysis/ShortValues.lean) for the three
 possible pairs, and the [proof map](../research_directions/landing-period-2026-12-13/FREQUENCY.md).
 These estimates use no native check. `Grid.sparse75` explicitly
-assumes further interval coverage.
+assumes further interval coverage. [GridWeight](CollatzAnalysis/GridWeight.lean)
+gives a stronger criterion for gaps in several bands. [LocalLength](CollatzAnalysis/LocalLength.lean)
+proves the unconditional bounds of 14,187 shortcut and 23,138 ordinary
+steps using the existing kernel proof through $2^{22}$. The first
+build of that interval proof can take longer than the estimates.
 
 ```sh
-lake build CollatzAnalysis.ShortValues
+lake build CollatzAnalysis.GridWeight
+lake build CollatzAnalysis.LocalLength
 lake env lean CheckGrid.lean | diff -u grid_verification.txt -
+lake env lean CheckWeight.lean | diff -u weight_verification.txt -
+lake env lean CheckLocalLength.lean | diff -u local_length_verification.txt -
 lake env leanchecker -v CollatzAnalysis.GridSum CollatzAnalysis.GridCase CollatzAnalysis.LiftEstimate CollatzAnalysis.GridHits
 lake env leanchecker -v CollatzAnalysis.GridScale CollatzAnalysis.GridValues CollatzAnalysis.ShortValues
+lake env leanchecker -v CollatzAnalysis.GridWeight CollatzAnalysis.LocalLength
 ```
 
 ## Bounds without an external interval

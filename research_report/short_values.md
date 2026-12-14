@@ -23,6 +23,16 @@ for every nontrivial cycle. The second coverage premise remains
 open. [Bařina](https://doi.org/10.1007/s11227-025-07337-0) supplies
 the first one.
 
+A [stronger transfer](../lean-mathlib/CollatzAnalysis/GridWeight.lean)
+allows unresolved odd starts of total weight at most 2,645,148,804.
+Charge 15, 7, 3 and 1 in the four successive bands starting
+at $2^{71},2^{72},2^{73},2^{74}$ and ending just below the next
+power of two. This allows up to 2,645,148,804 exceptions when
+they all lie in the last band. The [weighted inequality](../research_directions/landing-period-2026-12-13/FREQUENCY.md#a-separate-weight-for-each-band)
+counts each different value once. Under the additional coverage
+assumptions the corresponding [ordinary period](../lean-mathlib/CollatzAnalysis/LocalLength.lean)
+would be at least 541,770,599,524.
+
 ## Method and relation to previous estimates
 
 Take $P=dp$, $O=dq$, $\gcd(p,q)=1$. Suppose

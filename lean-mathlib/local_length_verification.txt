@@ -1,0 +1,8 @@
+'CollatzAnalysis.Grid.Local.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Grid.Local.mediant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Grid.Local.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Grid.Local.at_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Grid.Local.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Grid.Local.ordinary_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Grid.Local.ordinary_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAnalysis.Grid.Local.ordinary_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]

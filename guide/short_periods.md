@@ -14,6 +14,27 @@ also use [one short native check](../lean/Collatz/SmallTrees.lean).
 Both statements use the project's own interval proof. Neither
 requires a bound on how long a jump takes.
 
+## What if we count individual steps?
+
+The same verified interval gives the following bounds with
+[just the standard Lean axioms](../lean-mathlib/local_length_verification.txt).
+
+| Map or event | Minimum count on a nontrivial cycle |
+|---|---:|
+| Visits to $20\bmod27$ | 17 |
+| Odd inputs to the shortcut | 8,951 |
+| Shortcut steps | 14,187 |
+| Ordinary steps | 23,138 |
+
+Only the first row counts jumps. In the last row we add one
+forced halving for each odd input. To convert an ordinary
+cycle back, begin the lap at an odd number, where no step
+can be half finished. The [proof for individual steps](../research_directions/landing-period-2026-12-13/LENGTH.md)
+combines the [suffix comparison](inverse_word.md) and the
+[balanced-word bound](short_values.md). Neither another orbit
+search nor an external interval is needed. Much larger
+bounds follow using published computations.
+
 ## Why count small values?
 
 Imagine recording a value on each return, just before or earlier

@@ -10,6 +10,10 @@ stays independent of Mathlib.
 
 ## Counting small cycle values
 
+[StepCounts](Collatz/StepCounts.lean) translates exact lengths
+between ordinary and shortcut paths. It includes a rotation to
+an odd input for cycles starting halfway through a shortcut.
+
 [GridCut](Collatz/GridCut.lean) proves the upper-bound direction
 of the Halbeisen–Hungerbühler comparison for integer cycles.
 [LiftCut](Collatz/LiftCut.lean) shifts the cut to count small
@@ -17,7 +21,9 @@ odd inputs and gives their residue restrictions. See the
 [guide](../guide/short_values.md) and the [companion estimates](../lean-mathlib/README.md#counting-small-cycle-values).
 
 ```sh
-lake build Collatz.GridCut Collatz.LiftCut
+lake build Collatz.StepCounts Collatz.GridCut Collatz.LiftCut
+lake env lean CheckStepCounts.lean | diff -u step_counts_verification.txt -
+lake env leanchecker -v Collatz.StepCounts
 lake env lean CheckGridCut.lean | diff -u grid_cut_verification.txt -
 lake env lean CheckLiftCut.lean | diff -u lift_cut_verification.txt -
 lake env leanchecker -v Collatz.GridCut Collatz.LiftCut

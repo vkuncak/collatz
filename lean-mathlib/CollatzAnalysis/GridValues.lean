@@ -52,30 +52,43 @@ theorem spaced {p q d x i j : ℕ} (lap : walk (p*d) x=x) (o : oddCount (p*d) x=
       _ = _ := by ring
   exact Nat.le_of_dvd (by unfold r; omega : 0<r) dvd
 
-theorem card_values {p q d x : ℕ} (lap : walk (p*d) x=x) (o : oddCount (p*d) x=q*d)
-    (cop : p.Coprime q) (hp : 0<p) (hd : 0<d) (H : ℕ) :
-    smallOdd H (p*d) x ≤ d * #(values H (p*d) x) := by
+theorem weighted_values {p q d x : ℕ} (lap : walk (p*d) x=x) (o : oddCount (p*d) x=q*d)
+    (cop : p.Coprime q) (hp : 0<p) (hd : 0<d) (H : ℕ) (g : ℕ → ℕ) :
+    (∑ i ∈ times H (p*d) x, g (walk i x)) ≤ d * ∑ y ∈ values H (p*d) x, g y := by
+  let U := times H (p*d) x
+  let V := values H (p*d) x
+  let f (i : ℕ) := (i/p,walk i x)
   have same {i j : ℕ} (lt : i<j) (eq : i/p=j/p) (hit : walk i x=walk j x) : False := by
     have a := spaced lap o cop hd lt hit
-    have b := Nat.mod_add_div i p
+    have u := Nat.mod_add_div i p
     have e := Nat.mod_add_div j p
-    rw [eq] at b
-    have f := Nat.mod_lt j hp
+    rw [eq] at u
+    have v := Nat.mod_lt j hp
     omega
-  rw [← card_times]
-  conv_rhs => lhs; rw [← card_range d]
-  rw [← card_product]
-  apply card_le_card_of_injOn (fun i => (i/p,walk i x))
-  · intro i hi
-    refine mem_product.mpr ⟨mem_range.mpr ?_,mem_image.mpr ⟨i,hi,rfl⟩⟩
-    rw [Nat.div_lt_iff_lt_mul hp,mul_comm]
-    exact mem_range.mp (mem_filter.mp hi).1
-  · intro i _ j _ h
+  have inj : Set.InjOn f ↑U := by
+    intro i _ j _ h
     obtain ⟨eq,hit⟩ := Prod.mk.inj h
     rcases lt_trichotomy i j with lt|e|gt
     · exact (same lt eq hit).elim
     · exact e
     · exact (same gt eq.symm hit.symm).elim
+  have sub : U.image f ⊆ range d ×ˢ V := by
+    intro z hz
+    obtain ⟨i,hi,rfl⟩ := mem_image.mp hz
+    refine mem_product.mpr ⟨mem_range.mpr ?_,mem_image.mpr ⟨i,hi,rfl⟩⟩
+    change i/p<d
+    rw [Nat.div_lt_iff_lt_mul hp,mul_comm]
+    exact mem_range.mp (mem_filter.mp hi).1
+  calc
+    (∑ i ∈ U, g (walk i x)) = ∑ z ∈ U.image f, g z.2 := (sum_image (f:=fun z => g z.2) inj).symm
+    _ ≤ ∑ z ∈ range d ×ˢ V, g z.2 :=
+        sum_le_sum_of_subset_of_nonneg sub (fun _ _ _ => Nat.zero_le _)
+    _ = _ := by rw [sum_product]; simp [V]
+
+theorem card_values {p q d x : ℕ} (lap : walk (p*d) x=x) (o : oddCount (p*d) x=q*d)
+    (cop : p.Coprime q) (hp : 0<p) (hd : 0<d) (H : ℕ) :
+    smallOdd H (p*d) x ≤ d * #(values H (p*d) x) := by
+  simpa [card_times] using weighted_values lap o cop hp hd H (fun _ => 1)
 
 /-- Integer comparison for the number of different odd inputs
 below a threshold. The lower bound on $\log 2$ is rounded

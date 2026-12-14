@@ -100,5 +100,8 @@
   {"ids":"N89","lean":"LiftCut.rotate LiftCut.position CollatzAnalysis.Grid.charge CollatzAnalysis.Grid.billed CollatzAnalysis.Grid.distribution CollatzAnalysis.Grid.card_values","related":"lifted-distribution"},
   {"ids":"N90","lean":"LiftCut.low LiftCut.seven CollatzAnalysis.Grid.First.cap CollatzAnalysis.Grid.First.thresholds CollatzAnalysis.Grid.First.distinct_values CollatzAnalysis.Grid.First.first_level","related":"first-low"},
   {"ids":"N91","lean":"CollatzAnalysis.Grid.different CollatzAnalysis.Grid.count CollatzAnalysis.Grid.profile CollatzAnalysis.Grid.witness","related":"short-values"},
-  {"ids":"N92","lean":"CollatzAnalysis.Grid.sparse CollatzAnalysis.Grid.sparse75","related":"short-values"}
+  {"ids":"N92","lean":"CollatzAnalysis.Grid.sparse CollatzAnalysis.Grid.sparse75","related":"short-values"},
+  {"ids":"N93","lean":"CollatzAnalysis.Grid.Local.between CollatzAnalysis.Grid.Local.mediant CollatzAnalysis.Grid.Local.exclude CollatzAnalysis.Grid.Local.length","related":"step-counts"},
+  {"ids":"N94","lean":"StepCounts.expand StepCounts.contract StepCounts.compress StepCounts.transfer CollatzAnalysis.Grid.Local.ordinary_length","related":"step-counts"},
+  {"ids":"N95","lean":"CollatzAnalysis.Grid.weighted_values CollatzAnalysis.Grid.bands CollatzAnalysis.Grid.of_sparse CollatzAnalysis.Grid.weighted CollatzAnalysis.Grid.Local.ordinary_weighted","related":"weighted-coverage"}
 ]

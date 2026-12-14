@@ -203,11 +203,49 @@ small values force a contradiction at the second ratio without
 an enlarged verification? The estimate on $W$ keeps the cost
 of each extra term but forgets its position in the permutation.
 
+## A separate weight for each band
+
+The proof of the multiplicity bound works with any nonnegative
+integer weight on the inputs. In particular [`Grid.value_mass`](../../lean-mathlib/CollatzAnalysis/GridWeight.lean)
+gives
+$$
+ \sum_{y\in V(H)}(2^{b(y)}-1) \ \ge\
+        \frac{3H}{D+d}-\frac{q}{2\log2}-\frac12
+$$
+when the shifts vanish at and above $H$ and lift every smaller
+value to at least $H$. Each distinct value appears only once
+in this sum.
+
+Take $H=2^{75}$ and use the least number of doublings at each
+value. For each of the three pairs, the right side is larger
+than 2,645,148,804. With $n_i$ counting the different odd
+inputs in $[2^i,2^{i+1})$, the conclusion is
+$$
+             15 n_{71}+7 n_{72}+3 n_{73}+n_{74}
+             \ge 2645148805 .
+$$
+Indeed $2^4-1=15$, $2^3-1=7$, $2^2-1=3$ and $2^1-1=1$.
+Equivalently $8|V(2^{72})|+4|V(2^{73})|+2|V(2^{74})|+
+|V(2^{75})|$ has this lower bound. The coefficients express
+how much extra the shifted numerator could receive. These are
+necessary conditions on a cycle, with no assumption about
+which values occur in which band.
+
+This proves a stronger coverage criterion. The exceptional set
+can contain any mixture of the four bands with total weight
+at most 2,645,148,804. For example if all exceptions are in
+the highest band, each costs just one. If only the number of
+exceptions is known, charging 15 to each recovers the first
+criterion. See [`Grid.weighted` and `Grid.of_sparse`](../../lean-mathlib/CollatzAnalysis/GridWeight.lean)
+and the [axiom report](../../lean-mathlib/weight_verification.txt).
+The [ordinary period implication](LENGTH.md#why-adding-the-two-counts-is-valid)
+follows by counting forced halvings.
+
 ## Reproduction
 
 See the [core instructions](../../lean/README.md#counting-small-cycle-values)
 and [Mathlib instructions](../../lean-mathlib/README.md#counting-small-cycle-values).
-The two core modules and seven Mathlib modules use standard
+The two core modules and eight Mathlib modules use standard
 Lean axioms. The finite comparisons use kernel reduction.
 There is no additional native or external computational premise
 in the distribution bound or the three numerical counts.

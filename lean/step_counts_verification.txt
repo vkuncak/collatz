@@ -1,0 +1,5 @@
+'Collatz.StepCounts.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.StepCounts.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.StepCounts.findOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.StepCounts.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.StepCounts.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

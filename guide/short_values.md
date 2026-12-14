@@ -71,5 +71,25 @@ The main use of the count is to tell us what a hypothetical
 cycle must look like. A separate [period bound](cycle_bound.md)
 counts visits to $20\bmod27$.
 
+## Why the location of a gap matters
+
+An input between $2^{74}$ and $2^{75}$ needs one doubling to
+reach the threshold. One between $2^{71}$ and $2^{72}$ needs
+four. So we can [count the unresolved starts by band](../research_directions/landing-period-2026-12-13/FREQUENCY.md#a-separate-weight-for-each-band).
+
+| Unresolved odd start | Cost |
+|---|---:|
+| $2^{71}\le y<2^{72}$ | 15 |
+| $2^{72}\le y<2^{73}$ | 7 |
+| $2^{73}\le y<2^{74}$ | 3 |
+| $2^{74}\le y<2^{75}$ | 1 |
+
+Any combination with total cost at most 2,645,148,804 would
+suffice under the same assumption below $2^{71}$. This
+[stronger implication](../lean-mathlib/CollatzAnalysis/GridWeight.lean)
+takes account of how much each small odd input can contribute.
+For [a result on length using just the local verification](short_periods.md#what-if-we-count-individual-steps),
+the corresponding ordinary period bound is 23,138.
+
 **Open question** Can the locations of the many small inputs,
 together with their allowed predecessors, force a contradiction?

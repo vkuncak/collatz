@@ -31,11 +31,14 @@ import CollatzAnalysis.ShortValues
 #print axioms CollatzAnalysis.Grid.distribution
 #print axioms CollatzAnalysis.Grid.card_times
 #print axioms CollatzAnalysis.Grid.spaced
+#print axioms CollatzAnalysis.Grid.weighted_values
 #print axioms CollatzAnalysis.Grid.card_values
 #print axioms CollatzAnalysis.Grid.different
 #print axioms CollatzAnalysis.Grid.Second.gap
 #print axioms CollatzAnalysis.Grid.count
 #print axioms CollatzAnalysis.Grid.profile
 #print axioms CollatzAnalysis.Grid.witness
+#print axioms CollatzAnalysis.Grid.at_start
+#print axioms CollatzAnalysis.Grid.exceptions
 #print axioms CollatzAnalysis.Grid.sparse
 #print axioms CollatzAnalysis.Grid.sparse75

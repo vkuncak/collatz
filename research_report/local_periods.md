@@ -3,6 +3,16 @@
 [Guide](../guide/short_periods.md) · [Proof and reproduction](../research_directions/landing-period-2026-12-13/LOCAL.md)
 · [Larger intervals](cycle_bound.md)
 
+For the shortcut $T$ itself we obtain $P\ge14187$ and $O\ge8951$
+odd inputs, hence at least 23,138 ordinary steps. These bounds
+in [`Grid.Local.length` and `ordinary_length`](../lean-mathlib/CollatzAnalysis/LocalLength.lean)
+reuse the interval through $2^{22}$. A violation would force
+$1054/665<P/O<12079/7621$ and then $(P,O)=(13133,8286)$.
+The [balanced-word bound](short_values.md) limits that minimum
+to less than 4,001,000, a contradiction. See the
+[details](../research_directions/landing-period-2026-12-13/LENGTH.md),
+[conversion](../lean/Collatz/StepCounts.lean) and [axiom checks](../lean-mathlib/local_length_verification.txt).
+
 The formalization now yields lower bounds on nontrivial periods
 of the landing and index maps without taking Bařina's external
 interval as an assumption. It uses the existing

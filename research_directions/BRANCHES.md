@@ -110,6 +110,18 @@ pairs. `Grid.sparse75` would turn additional coverage into a
 larger period lower bound. It does not supply that coverage.
 The next question is whether using the position of each extra
 term can restrict the pair with 137,528,045,312 odd inputs.
+See [f8137ce](https://github.com/vkuncak/collatz/commit/f8137cecfa89e89d186a2cab018e105a9ba7146f)
+and [Pages](https://github.com/vkuncak/collatz/actions/runs/49192513702).
+
+[Local lengths](landing-period-2026-12-13/LENGTH.md)
+give $P\ge14187$, $O\ge8951$ and at least 23,138 ordinary
+steps using the existing kernel verification through $2^{22}$.
+[Different weights by band](landing-period-2026-12-13/FREQUENCY.md#a-separate-weight-for-each-band)
+give a stronger transfer at the still open larger interval.
+The [lengths](../lean-mathlib/local_length_verification.txt) and
+[weights](../lean-mathlib/weight_verification.txt) use standard
+axioms. Do not report the much larger period bound from
+`Grid.weighted` as unconditional.
 
 **Open question** Can trimming preserve the starting section?
 

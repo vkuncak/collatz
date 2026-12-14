@@ -1,7 +1,7 @@
 {
   "chapter": 14,
   "title": "How many values lie near the maximum?",
-  "subtitle": "Find the top three values on one row. See when a few final columns suffice and how two equally large groups carry very different sums.",
+  "subtitle": "Find the top three values on one row. Compare the mean of high values with the time left when they first appear.",
   "modules": [
     {
       "path": "Collatz/OnePeriod.lean",
@@ -26,10 +26,15 @@
     {
       "path": "Collatz/HeightFactors.lean",
       "title": "Raising the cutoff"
+    },
+    {
+      "path": "Collatz/TimeAndHeight.lean",
+      "title": "Height and the time left"
     }
   ],
   "expected_exercises": [
     "14.1",
-    "14.2"
+    "14.2",
+    "14.3"
   ]
 }

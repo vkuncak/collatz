@@ -344,6 +344,15 @@ correction after clipping. It bounds [the error in the occupation
 time calculation](results.html#r-walk-ramp) uniformly. The table
 itself counts each distinct value just once.
 
+The elementary Toeplitz averaging lemma explains one step
+of the [height and time comparison](results.html#r-time-height).
+Here the weights are tail probabilities of the independent
+walk. The work specific to this table is to [control the
+errors in both sums](results.html#r-shared-occupation) on
+the scale of the transition. A distributional limit alone
+would leave the [mean time](results.html#r-mean-left)
+unaccounted for.
+
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and
 $1$ in any order. We obtain the [first two sources at fixed time](results.html#r-spaced-dominance)

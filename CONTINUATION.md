@@ -38,7 +38,7 @@ constant refinements is in progress.
 now has a Lean proof. The two profile statistics have the
 same transition under the classical binomial limit as an
 explicit hypothesis. See [the four modules and commands](lean-mathlib/README.md#the-transition-at-a-growing-height)
-and [724 checked statements](lean-mathlib/clock_verification.txt)
+and [787 checked statements](lean-mathlib/clock_verification.txt)
 including the preceding development.
 
 [PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
@@ -51,7 +51,7 @@ now answers Chapter 13's question for $N=2^t$ and more generally
 when $2^t=o(N\sqrt{t+1})$. [RootPath](lean/Collatz/RootPath.lean)
 and the seven new [Mathlib modules](lean-mathlib/README.md#estimates-for-the-actual-table)
 passed kernel replay. The [core checks](lean/fall_clock_verification.txt)
-now cover 468 statements. At the center the count above or at
+now cover 471 statements. At the center the count above or at
 $27^n$ from $16^n$ starts through $4n$ steps grows as
 $(K/2)(256/27)^n$. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49267767844)
 passed at `0d0a8dc791ec42abe4c69a50b3c9897dbb831fe1`.
@@ -166,6 +166,24 @@ of a high entry. The two quantities may agree to leading order
 after scaling by the cutoff and the drift. This tests a direct
 relation between height and time. Then try weighting by the
 square. No succession of constant improvements is in progress.
+
+[The prediction cost](https://github.com/vkuncak/collatz/commit/30fcda04c895d807d1d3f688c5eb12dc49a586c4)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49289845322).
+[Height and the time left](research_report/fall_clock.md#height-and-the-time-left)
+now gives the ratio of two means on the same high list for every
+cutoff with $X/N\to\infty$ up through any fixed number of
+square-root widths above the center on the log scale. The mean
+time left at the center is also determined. All three results
+and [the contrasting example](lean/Collatz/TimeAndHeight.lean)
+of the top three entries have Lean proofs.
+
+**Priority reassessment.** Squaring the entries asks which
+parts of the table support an entirely different average.
+Try to prove bounds for the actual table over a single binary
+period by counting disjoint slots, with all words giving an
+upper bound. Compare first appearances with all occurrences.
+The normal limit away from the center is a separate verification
+question. No constant refinement sequence is in progress.
 
 ## 14 December 2026 · Height and iteration depth
 

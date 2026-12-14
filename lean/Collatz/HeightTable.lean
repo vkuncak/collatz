@@ -56,10 +56,10 @@ theorem two_columns :
 
 Fix a depth $t$. Average over the residues $y\bmod 3^t$,
 each with the same weight. For $s>0$ write
-$
+$$
  E_t(s)=\operatorname{avg}_y\max(U_t(y)-s,0),\qquad
  P_t^>(s)=\Pr_y[U_t(y)>s].
-$
+$$
 Here the probability is just a fraction of a finite list.
 The first expression counts different high states per start
 in the large-interval limit. When $N$ is suitably divisible,
@@ -71,20 +71,20 @@ line from $s$ to $s+\delta$. The fraction $P_t^>(s)$ tells
 us how many bars can lose some length above the line.
 Each bar still sticking out at $s+\delta$ has lost the full
 $\delta$. Thus
-$
+$$
  \delta P_t^>(s+\delta)\le E_t(s)-E_t(s+\delta)
        \le \delta P_t^>(s).
-$
+$$
 This reasoning works even at a tie. In the example $U_2=3/2$
 occurs twice.
 
 Let $E$ and $P$ be the limits as the deadline tends to
 infinity, with $s$ fixed. There is **one positive number**
 $K$ with
-$
+$$
  \lim_{s\to\infty}sE(s)=\lim_{s\to\infty}s^2P(s)=K,
  \qquad 1/4000\le K\le1.
-$
+$$
 So doubling an already high threshold roughly halves the
 number of different values above it **per start** and
 quarters the fraction of inverse roots. In the two limits,
@@ -115,9 +115,9 @@ On the graph of $sE_t(s)$ against $x$, one more step
 compares the values at $x+\log 2$ and $x-\log(3/2)$
 with weights $1/4$ and $3/4$. The same weights apply to
 $s^2P_t^>(s)$. Their weighted shift is $-\gamma$ with
-$
+$$
  \gamma=\tfrac34\log 3-\log2\approx0.1308.
-$
+$$
 Consequently a useful first estimate for the time needed
 at a very large threshold is $\log(s)/\gamma$. For instance
 the line crosses a thousand times the cutoff at about 53
@@ -130,6 +130,29 @@ They tend to zero when the same quotient tends to
 $-\infty$. The [finite bounds](results.html#r-depth-rate)
 come from a quadratic whose weighted average after a shift
 we can compute exactly.
+
+## All heights at once
+
+The comparison by translations also gives a [uniform
+calculation](results.html#r-all-heights). Let $p_t(x)$ be
+the probability of reaching score at least $x$ after $t$
+tosses of the coin described below. For **every** positive
+factor $s$, multiply the eventual profile statistic by
+$p_t(\log s)$. This estimates the corresponding statistic
+through step $t$.
+
+For instance, count each distinct value at least $sN$ once.
+Multiply the count by $s/N$. For $2^t=o(N\sqrt{t+1})$, the
+difference from
+$$
+                 s E(s)\,p_t(\log s)
+$$
+tends to zero **uniformly in $s$** (`CollatzAnalysis.Table.Fits.all_heights`).
+Here $E(s)$ is the limiting count per start with the
+starting interval growing first. Using $s E(s)$ keeps
+the dependence on small fixed $s$. The estimate controls
+absolute error after scaling. If the predicted quantity is
+very small it may tell us little about relative error.
 
 ## At the dividing line
 

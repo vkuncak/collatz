@@ -21,6 +21,13 @@ will prove this pattern for **every** $t\ge2$. Then lower
 the threshold to $3^h$. The interesting question becomes
 how often many paths merge into one high value.
 
+One last comparison brings the first discovery time back
+into the picture. Add the heights of the high entries.
+Then add the number of steps left at their first appearances.
+We will find a [conversion between the two sums](results.html#r-time-height)
+and use the [last three values](results.html#r-top-clock)
+to see where that conversion breaks down.
+
 These counts describe rare large excursions in a specified
 amount of time. No claim about their eventual return to one
 is needed.

@@ -465,4 +465,7 @@
 'Collatz.FirstRows.cheaper_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.FirstRows.cheaper_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.FirstRows.price_example' does not depend on any axioms
+'Collatz.FirstRows.eight_steps_left' does not depend on any axioms
+'Collatz.FirstRows.top_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.top_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

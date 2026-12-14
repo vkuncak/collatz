@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [724 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [787 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -290,6 +290,27 @@ requires a normal approximation.
 lake exe cache get Mathlib.Analysis.SpecialFunctions.Stirling
 lake build CollatzAnalysis.StirlingCenter
 lake env leanchecker -v CollatzAnalysis.NarrowBand CollatzAnalysis.GapCharge CollatzAnalysis.CutVotes CollatzAnalysis.EndpointPrice CollatzAnalysis.CenterRamp CollatzAnalysis.CenterValues CollatzAnalysis.InteriorPrice CollatzAnalysis.FactorialRatio CollatzAnalysis.StirlingCenter
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Height and the time left
+
+[BlurWidth](CollatzAnalysis/BlurWidth.lean) gives one estimate for
+all real cutoffs. [RealBand](CollatzAnalysis/RealBand.lean) adds
+the errors across deadlines. [HeightGap](CollatzAnalysis/HeightGap.lean)
+and [UnusedSteps](CollatzAnalysis/UnusedSteps.lean) compare the
+total height and the total time left when each entry first appeared
+with the same walk probabilities. [TailRatios](CollatzAnalysis/TailRatios.lean)
+takes the ratio and [MeanAge](CollatzAnalysis/MeanAge.lean) computes
+the central mean. [BeyondCenter](CollatzAnalysis/BeyondCenter.lean)
+proves `Table.Fits.window_time_height` for every fixed offset in
+square-root units, without a normal approximation.
+[TopAges](CollatzAnalysis/TopAges.lean) gives a different limit at
+the top three entries.
+
+```sh
+lake build CollatzAnalysis.TopAges
+lake env leanchecker -v CollatzAnalysis.BlurWidth CollatzAnalysis.RealBand CollatzAnalysis.HeightGap CollatzAnalysis.UnusedSteps CollatzAnalysis.TailRatios CollatzAnalysis.MeanAge CollatzAnalysis.BeyondCenter CollatzAnalysis.TopAges
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

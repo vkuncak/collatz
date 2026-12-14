@@ -1273,3 +1273,46 @@ in our two-list example. Even without evaluating the constant
 in Stirling's formula we can divide that early mean by
 $432^n n\binom{4n}{3n}(27/256)^n$. The limit is
 $\tfrac32\log3$ ([Lean](../lean-mathlib/CollatzAnalysis/CenterValues.lean)).
+
+## How many steps are left?
+
+Keep the same high list. For each entry $y$ record its
+**first** column $j(y)$ anywhere in the table. At deadline
+$t$ there were $t-j(y)$ steps left when we first saw it.
+This measures how early we found the entry. It says nothing
+about its own stopping time.
+
+With 16 starts, through four steps, take $X=21$.
+The entries $23,26,35,53,80$ first appear in columns
+$1,2,2,3,4$. They contribute a total of $3+2+2+1+0=8$
+unused steps. You can recover this total $A$ by adding
+the high counts through columns $0,1,2,3$, giving $0+1+3+4$.
+Each entry appears in just as many of those lists as it
+has steps left. Compare this with the sum $Y=217$ of the
+five entries. The ratio is $Y/(XA)=217/(21\cdot 8)$.
+
+**Theorem.** Take $N=2^t$ starts, or more generally
+$2^t=o(N\sqrt{t+1})$. For any $X$ with $X/N\to\infty$
+and $X\le Ne^{\gamma t}$ we have
+
+$$
+  \frac{Y}{XA}\longrightarrow \gamma=\tfrac34\log 3-\log 2 .
+$$
+
+In words, the average height in units of $X$ is asymptotic
+to $\gamma$ times the average number of steps left.
+The theorem even allows $X\le Ne^{\gamma t+z\sqrt{t+1}}$
+for any fixed real $z$. Both totals are approximated by
+[the same sum of walk probabilities](../research_report/fall_clock.md#two-sums-of-one-walk-probability)
+with different factors. The [Lean proof](../lean-mathlib/CollatzAnalysis/BeyondCenter.lean)
+compares these factors. At the central cutoff $X=Ne^{\gamma t}$
+the average unused time divided by $\sqrt{t+1}$ tends to
+$\sqrt{2v/\pi}/\gamma$.
+
+There are two cautions when trying this out. With $2^{16}$
+starts and $t=16$ the [central example](../research_directions/height-front-2026-12-14/ages.txt)
+still gives about $0.428$, well above the limit near $0.131$.
+And at the much higher cutoff $X=3^{t-1}$ with $N=2^t$,
+only the [three largest entries](#the-four-largest-entries)
+qualify for $t\ge2$. They have just three steps left between
+them. In that case the ratio tends to $19/9$.

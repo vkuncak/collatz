@@ -149,5 +149,14 @@
   {"ids":"N144","lean":"CollatzAnalysis.Table.window_step CollatzAnalysis.Table.window_sum CollatzAnalysis.Table.window_bound CollatzAnalysis.Table.narrow_band","related":"narrow-band"},
   {"ids":"N145","lean":"CollatzAnalysis.Table.combined_bounds CollatzAnalysis.Table.combined_far CollatzAnalysis.Table.small_combined CollatzAnalysis.Table.fixed_vote CollatzAnalysis.Table.cost_columns","related":"endpoint-price"},
   {"ids":"N146","lean":"CollatzAnalysis.Table.center_ramp CollatzAnalysis.Table.stirling_identity CollatzAnalysis.Table.peak_value CollatzAnalysis.Table.scale_value","related":"center-height"},
-  {"ids":"N147","lean":"CollatzAnalysis.Table.Fits.center_mean CollatzAnalysis.Table.early_exact CollatzAnalysis.Table.Fits.center_height CollatzAnalysis.Table.early_height","related":"center-height"}
+  {"ids":"N147","lean":"CollatzAnalysis.Table.Fits.center_mean CollatzAnalysis.Table.early_exact CollatzAnalysis.Table.Fits.center_height CollatzAnalysis.Table.early_height","related":"center-height"},
+  {"ids":"N148","lean":"CollatzAnalysis.Visits.bin_padding CollatzAnalysis.Visits.bin_blur CollatzAnalysis.Visits.Front.uniform CollatzAnalysis.Table.all_profiles CollatzAnalysis.Table.Fits.all_heights","related":"all-heights"},
+  {"ids":"N149","lean":"CollatzAnalysis.Table.time_gap CollatzAnalysis.Table.real_band CollatzAnalysis.Table.profile_sum CollatzAnalysis.Table.highGap_sum","related":"narrow-band"},
+  {"ids":"N150","lean":"CollatzAnalysis.Table.unused_eq CollatzAnalysis.Table.unused_sum CollatzAnalysis.Table.timeStock_eq","related":"time-height"},
+  {"ids":"N151","lean":"CollatzAnalysis.Table.Fits.time_sum CollatzAnalysis.Table.Fits.weighted","related":"shared-occupation"},
+  {"ids":"N152","lean":"CollatzAnalysis.Table.row_average CollatzAnalysis.Table.weighted_ratio","related":"shared-occupation"},
+  {"ids":"N153","lean":"CollatzAnalysis.Table.two_walks CollatzAnalysis.Table.small_shift CollatzAnalysis.Table.TailFloor.enlarge CollatzAnalysis.Table.tail_floor CollatzAnalysis.Table.enough_window","related":"time-height"},
+  {"ids":"N154","lean":"CollatzAnalysis.Table.Fits.height_time CollatzAnalysis.Table.Fits.time_height CollatzAnalysis.Table.Fits.window_time_height","related":"time-height"},
+  {"ids":"N155","lean":"CollatzAnalysis.Table.center_occupation CollatzAnalysis.Table.Fits.mean_time","related":"mean-left"},
+  {"ids":"N156","lean":"CollatzAnalysis.Table.top_ages CollatzAnalysis.Table.top_time_height CollatzAnalysis.Table.unequal_speed","related":"top-clock"}
 ]

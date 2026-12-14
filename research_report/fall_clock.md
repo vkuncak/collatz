@@ -3076,6 +3076,177 @@ The elementary charge for every doubling gives an independent
 lower bound and locates the range of heights contributing to
 this average.
 
-**Open question** Does averaging the unused steps at first
-appearance over these high entries give the same constant
-after rescaling by the drift?
+The mean time left gives the same constant after rescaling by
+the drift, as follows from the more general identity below.
+
+## Height and the time left
+
+In the shortcut table through column $t$ from $0,\ldots,N-1$,
+keep each distinct $y\ge X$ once. Let $J(y)$ be the first
+column in which it is present. Set
+$Y=\sum y$ and $A=\sum (t-J(y))$ over this high list.
+
+**Theorem.** Suppose $2^t=o(N\sqrt{t+1})$ and $X/N\to\infty$.
+For any fixed real $z$, allow any sequence of real cutoffs
+satisfying $X\le N\exp(\gamma t+z\sqrt{t+1})$ eventually.
+Then
+
+$$
+ \frac{Y}{X A}\longrightarrow\gamma=\tfrac34\log3-\log2 .
+$$
+
+In particular $N=2^t$ works. Both means in this comparison
+use a uniform choice from the *same* list. Each entry is
+counted once. This statement about means supplies neither
+a pointwise estimate nor a delay bound for a trajectory.
+The proof uses two different sums of binomial probabilities.
+It needs no normal approximation. See [the Lean statement](../lean-mathlib/CollatzAnalysis/BeyondCenter.lean)
+and [the worked example](../lean/Collatz/TimeAndHeight.lean).
+
+### A uniform estimate for every real cutoff
+
+Set $x=\log(X/N)$, $s=e^x$ and $p_i(x)=\Pr(S_i\ge x)$.
+Use the two pairs of finite and limiting profiles
+$(f_t,g)=(sE_t(s),sE(s))$ and $(s^2P_t^>(s),s^2P(s))$,
+viewed as functions of $x$. Both satisfy
+
+$$
+ \sup_{x\in\mathbb R}|f_t(x)-g(x)p_t(x)|\longrightarrow0 .
+$$
+
+Thus for $H_i$ the number of distinct entries at least $X$
+by time $i$, the [finite table estimate](#high-values-in-an-actual-table)
+gives $XH_t/N^2=sE(s)p_t(x)+o(1)$ uniformly in $s>0$
+under the same growth condition on $N$. Fixed small $s$ require
+the actual $sE(s)$. The constant $K$ suffices when $s\to\infty$.
+None of the statements asserts small *relative* error far
+ahead of the center.
+
+**Proof.** Write $t=n+m$ with $m=\lfloor(t+1)^{3/4}\rfloor$
+for large $t$, $w(i)=\sqrt{i+1}$, $d=\sqrt{w(m)w(t)}$
+and $a=\gamma m/3$. Conditional on the first $n$ steps,
+Chebyshev for the last $m$ and the [single mass estimate](#a-direct-proof-at-the-center)
+sandwich $p_t(x)$ between $p_n(x-\gamma m+d)-vm/d^2$ and
+$p_n(x-\gamma m-d)+vm/d^2$. The two bounding probabilities
+differ by at most $(2d/\log3+1)2/w(n)$. All three errors
+tend to zero. Denote the latter bound plus $vm/d^2$ by $B_t$.
+
+For $x\le\gamma t-a$, use the two variance bounds for
+$g-f_t$ and $1-p_t$. Their maximum is at most
+$W(t,a)=(4v+32)(t+1)/a^2$. For $x\ge\gamma t-a$,
+choose $c$ so that for every $y\ge c$ one has
+$g(y)\le B$ and $B-g(y)\le\epsilon$, with $0\le B\le2$.
+This is possible since $g$ tends to $K$. Eventually $c\le a$,
+$x-\gamma n\ge2a$ and $x-c-\gamma n\ge a$.
+Apply the [two comparisons](#what-lean-needs-from-the-binomial-law)
+for $f_t-f_n$ and $g-f_t$ (`Front.first` and `Front.last`).
+The error terms $f_n(x)$ and $p_n(x-c)$ each cost at most
+$W(t,a)$. Altogether
+
+$$
+ |f_t(x)-g(x)p_t(x)|\le\epsilon+2B_t+2W(t,a)+W(m,d).
+$$
+
+All terms after $\epsilon$ tend to zero. This proves the
+uniform statement. See [BlurWidth](../lean-mathlib/CollatzAnalysis/BlurWidth.lean)
+and [RealBand](../lean-mathlib/CollatzAnalysis/RealBand.lean).
+
+### Two sums of one walk probability
+
+The identity $A=\sum_{i<t}H_i$ follows by counting each
+$y$ at all earlier deadlines $J(y),\ldots,t-1$. The table,
+starting interval and height are fixed within this sum.
+Set $O_t(x)=\sum_{i<t}p_i(x)$. Uniformly along sequences
+of heights $x\ge0$,
+
+$$
+ \begin{aligned}
+  XA/N^2 &= g(x)O_t(x)+o(w(t)),\qquad g(x)=sE(s),\\
+  Y/N^2 &= \sum_{i<t} d_i p_i(x)+o(w(t)),
+           \qquad d_i=(Q_{i+1}-Q_i)/2\to\gamma K.
+ \end{aligned}
+$$
+
+Use [the summation lemma](#summing-small-errors-near-a-moving-center),
+now centered at $\lfloor x/\gamma\rfloor$. The time to score
+comparison uses
+$\gamma^2|i-\lfloor x/\gamma\rfloor|^2
+\le2(x-\gamma i)^2+2\gamma^2$.
+For the first sum, the new uniform bound at time $i$ supplies
+$r_i\to0$. The variance estimates on either side of the
+threshold give
+$(x-\gamma i)^2 |f_i(x)-g(x)p_i(x)|\le(4v+32)(i+1)$.
+The finite count errors sum to at most $4R(N,t)=o(w(t))$
+by geometric summation. [UnusedSteps](../lean-mathlib/CollatzAnalysis/UnusedSteps.lean)
+also proves that the number of earlier deadlines containing
+an entry from layer $j$ is $t-j$.
+
+For the second sum, use the [weight of each new high layer](#a-distribution-for-one-column).
+The error relative to $d_i p_i(x)$ is uniformly small as
+$i$ grows. To bound the same error times $(x-\gamma i)^2$,
+use the low part when $x<\gamma i$ and the high part when
+$x\ge\gamma i$. The low probability is $1-p_i(x)$, and the
+high probability has upper bound $p_i(x-\log(3/2))$. This
+costs at most $(2v+2\log^2(3/2))d_0(i+1)$. Telescope
+the model weights through $t$ and use the finite estimate
+for a whole table. See [HeightGap](../lean-mathlib/CollatzAnalysis/HeightGap.lean).
+
+### Why the common time sum is large enough
+
+For every fixed $z$, $p_t(\gamma t+z w(t))$ is bounded
+away from zero eventually. The midpoint limit and the
+single-mass estimate first give a lower bound $1/4$ at
+$z=(\log3)/16$. Split $t$ into two nearly equal parts $n,m$.
+Then $w(n)+w(m)\ge(4/3)w(t)$. If the bound at $z\ge0$
+is $b$, two successes give bound $b^2$ at $(4/3)z$. Iterate
+a fixed number of times and use monotonicity. This argument
+concerns independent steps of the comparison walk only.
+
+Apply that lower bound with $z+1$. Clearing $x+w(t)$
+contributes at least $w(t)$ to the final positive part.
+Hence the [bounded correction](#an-error-bounded-independently-of-the-cutoff)
+gives $O_t(x)\ge c_z w(t)$ eventually with $c_z>0$.
+Divide both sums by $O_t(x)$. The first tends to $K$.
+In the second the weights $p_i(x)$ are nonnegative, bounded
+by one and have diverging sum, so the weighted mean of $d_i$
+tends to $\gamma K$. Indeed every fixed initial segment
+has vanishing weight and the remaining terms can all be
+made as close to the limit as desired. This elementary form
+of the Toeplitz lemma is `Table.row_average` in
+[TailRatios](../lean-mathlib/CollatzAnalysis/TailRatios.lean).
+Since $K>0$ the required ratio follows. The more general
+Lean statement `Fits.height_time` needs just the lower bound
+on $O_t(x)$ and $x\to\infty$ in addition to the starting
+interval condition.
+
+### A mean time with no distribution hypothesis
+
+At $X=Ne^{\gamma t}$ the average of $t-J(y)$ over the
+distinct high entries satisfies
+
+$$
+ \frac{A}{H_t\sqrt{t+1}}\to\frac{\sqrt{2v/\pi}}{\gamma}.
+$$
+
+Use either the [central high mean](#the-interior-constant-and-the-boundary-mean)
+and the ratio just proved, or the occupation sum at the
+center and $XH_t/N^2\to K/2$. [MeanAge](../lean-mathlib/CollatzAnalysis/MeanAge.lean)
+takes the second route. Merely knowing [the limiting distribution](#identification-of-the-distribution-nolean)
+would not ensure convergence of the mean. The proof controls
+the summed tails directly.
+
+### A different answer at the top
+
+For $N=2^t,t\ge2$ take $X=3^{t-1}$. This still has
+$X/N\to\infty$. With $r=3^{t-2}$ the [top three](#the-last-three-entries-of-one-row)
+are $4r-1,6r-1,9r-1$. They leave two, one and zero steps.
+Thus $Y/(XA)=(19r-3)/(9r)\to19/9>\gamma$.
+[TopAges](../lean-mathlib/CollatzAnalysis/TopAges.lean)
+checks the limit. See [the independent calculation](../research_directions/height-front-2026-12-14/ages.txt)
+for small cases. This gives a counterexample to dropping
+the upper restriction altogether.
+
+**Open question** How far above $\gamma t$ can the log
+cutoff grow in excess of every fixed multiple of $\sqrt t$
+while keeping the height to time ratio equal to the drift
+in the limit?

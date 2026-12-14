@@ -10,6 +10,8 @@ Understanding the behavior of the iterates and their bounds is a research goal i
 
 At the center, [the median time of first appearance](fall_clock.md#every-fixed-percentile-needs-a-square-root-of-time) lies a square-root number of columns before the deadline. In a longer table [two groups of high values](fall_clock.md#equal-counts-with-unequal-sums) have asymptotically equal counts and the same limiting proportions at fixed multiples of the cutoff. Only the later group keeps a positive share of the high sum. In units of the threshold [the two means](fall_clock.md#how-far-the-means-separate) grow as a square root and linearly. The [mean at the central height](fall_clock.md#the-interior-constant-and-the-boundary-mean) comes from the cost of classifying every value as small.
 
+[Height and the time left](fall_clock.md#height-and-the-time-left) compares the sum of distinct values above a cutoff with their total time left at first appearance. Their ratio in units of the cutoff tends to $\tfrac34\log 3-\log 2$ over a range including the central height. At the top three entries the limit changes to $19/9$.
+
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).
 
 [How many small values must a short cycle contain?](short_values.md) Below 332,185,122,221 steps, a cycle with minimum at least $2^{71}$ needs at least 176,343,254 different odd inputs below $2^{75}$. The proof counts values by shifting the start of a cyclic word.

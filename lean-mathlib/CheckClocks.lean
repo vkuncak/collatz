@@ -77,6 +77,14 @@ import CollatzAnalysis.CenterValues
 import CollatzAnalysis.InteriorPrice
 import CollatzAnalysis.FactorialRatio
 import CollatzAnalysis.StirlingCenter
+import CollatzAnalysis.BlurWidth
+import CollatzAnalysis.RealBand
+import CollatzAnalysis.HeightGap
+import CollatzAnalysis.UnusedSteps
+import CollatzAnalysis.TailRatios
+import CollatzAnalysis.MeanAge
+import CollatzAnalysis.BeyondCenter
+import CollatzAnalysis.TopAges
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -802,3 +810,66 @@ import CollatzAnalysis.StirlingCenter
 #print axioms CollatzAnalysis.Table.Fits.center_height
 #print axioms CollatzAnalysis.Table.early_height
 #print axioms CollatzAnalysis.Table.Fits.prediction
+#print axioms CollatzAnalysis.Visits.bin_append
+#print axioms CollatzAnalysis.Visits.bin_padding
+#print axioms CollatzAnalysis.Visits.bin_blur
+#print axioms CollatzAnalysis.Visits.outside_nn
+#print axioms CollatzAnalysis.Visits.outside_bound
+#print axioms CollatzAnalysis.Visits.outside_short
+#print axioms CollatzAnalysis.Visits.blur_nn
+#print axioms CollatzAnalysis.Visits.Front.cold
+#print axioms CollatzAnalysis.Visits.Front.hot
+#print axioms CollatzAnalysis.Visits.Front.compare
+#print axioms CollatzAnalysis.Visits.blur_zero
+#print axioms CollatzAnalysis.Visits.strip_large
+#print axioms CollatzAnalysis.Visits.strip_top
+#print axioms CollatzAnalysis.Visits.Front.uniform
+#print axioms CollatzAnalysis.Table.time_gap
+#print axioms CollatzAnalysis.Table.real_band
+#print axioms CollatzAnalysis.Table.gap_cap
+#print axioms CollatzAnalysis.Table.gap_far
+#print axioms CollatzAnalysis.Table.widest_bound
+#print axioms CollatzAnalysis.Table.profile_sum
+#print axioms CollatzAnalysis.Table.all_profiles
+#print axioms CollatzAnalysis.Table.Fits.all_heights
+#print axioms CollatzAnalysis.Table.highGap_near
+#print axioms CollatzAnalysis.Table.highGap_cap
+#print axioms CollatzAnalysis.Table.highGap_side
+#print axioms CollatzAnalysis.Table.lowGap_side
+#print axioms CollatzAnalysis.Table.highGap_far
+#print axioms CollatzAnalysis.Table.highGap_sum
+#print axioms CollatzAnalysis.Table.highGap_identity
+#print axioms CollatzAnalysis.Table.weight_approx
+#print axioms CollatzAnalysis.Table.Fits.weighted
+#print axioms CollatzAnalysis.Table.unused_eq
+#print axioms CollatzAnalysis.Table.unused_sum
+#print axioms CollatzAnalysis.Table.timeStock_eq
+#print axioms CollatzAnalysis.Table.occupation_pos
+#print axioms CollatzAnalysis.Table.count_bill
+#print axioms CollatzAnalysis.Table.time_approx
+#print axioms CollatzAnalysis.Table.Fits.time_sum
+#print axioms CollatzAnalysis.Table.row_average
+#print axioms CollatzAnalysis.Table.center_occupation
+#print axioms CollatzAnalysis.Table.enough_below
+#print axioms CollatzAnalysis.Table.EnoughTime.top
+#print axioms CollatzAnalysis.Table.EnoughTime.small
+#print axioms CollatzAnalysis.Table.weighted_ratio
+#print axioms CollatzAnalysis.Table.Fits.upper_ratio
+#print axioms CollatzAnalysis.Table.Fits.unused_ratio
+#print axioms CollatzAnalysis.Table.Fits.height_time
+#print axioms CollatzAnalysis.Table.Fits.through_center
+#print axioms CollatzAnalysis.Table.both_sums
+#print axioms CollatzAnalysis.Table.Fits.time_height
+#print axioms CollatzAnalysis.Table.Fits.mean_time
+#print axioms CollatzAnalysis.Table.two_walks
+#print axioms CollatzAnalysis.Table.small_shift
+#print axioms CollatzAnalysis.Table.half_widths
+#print axioms CollatzAnalysis.Table.TailFloor.enlarge
+#print axioms CollatzAnalysis.Table.tail_floor
+#print axioms CollatzAnalysis.Table.extra_width
+#print axioms CollatzAnalysis.Table.enough_window
+#print axioms CollatzAnalysis.Table.Fits.window_time_height
+#print axioms CollatzAnalysis.Table.top_set
+#print axioms CollatzAnalysis.Table.top_ages
+#print axioms CollatzAnalysis.Table.top_time_height
+#print axioms CollatzAnalysis.Table.unequal_speed

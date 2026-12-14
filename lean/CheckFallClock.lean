@@ -51,6 +51,7 @@ import Collatz.BoundaryTime
 import Collatz.HighSplit
 import Collatz.HeightFactors
 import Collatz.BestCut
+import Collatz.TimeAndHeight
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -519,4 +520,7 @@ import Collatz.BestCut
 #print axioms Collatz.FirstRows.cheaper_loss
 #print axioms Collatz.FirstRows.cheaper_total
 #print axioms Collatz.FirstRows.price_example
+#print axioms Collatz.FirstRows.eight_steps_left
+#print axioms Collatz.FirstRows.top_times
+#print axioms Collatz.FirstRows.top_layers
 #print axioms Collatz.Modification.count_by_weight

@@ -46,7 +46,7 @@ For a different view, [Chapter 13](Chapter13.html) counts each number once acros
 | [11](Chapter11.html) | How do visits constrain cycles, high climbs and competing starts? | [LandingBalance](../Collatz/LandingBalance.lean), [LandingVisitor](../Collatz/LandingVisitor.lean), [CleanReturn](../Collatz/CleanReturn.lean), [GreedyGap](../Collatz/GreedyGap.lean) |
 | [12](Chapter12.html) | How much can a smaller start catch up in a given number of extra steps? | [RiseLaw](../Collatz/RiseLaw.lean), [ReturnChain](../Collatz/ReturnChain.lean), [ReturnRatio](../Collatz/ReturnRatio.lean) |
 | [13](Chapter13.html) | How many high values appear, and when? | [FirstRows](../Collatz/FirstRows.lean), [InverseProfile](../Collatz/InverseProfile.lean), [HeightTable](../Collatz/HeightTable.lean), [BestCut](../Collatz/BestCut.lean) |
-| [14](Chapter14.html) | How many values lie near the maximum? | [OnePeriod](../Collatz/OnePeriod.lean), [ThreeHigh](../Collatz/ThreeHigh.lean), [HighWindow](../Collatz/HighWindow.lean), [BoundaryTime](../Collatz/BoundaryTime.lean), [HighSplit](../Collatz/HighSplit.lean), [HeightFactors](../Collatz/HeightFactors.lean) |
+| [14](Chapter14.html) | How many values lie near the maximum? | [OnePeriod](../Collatz/OnePeriod.lean), [ThreeHigh](../Collatz/ThreeHigh.lean), [HighWindow](../Collatz/HighWindow.lean), [BoundaryTime](../Collatz/BoundaryTime.lean), [HighSplit](../Collatz/HighSplit.lean), [HeightFactors](../Collatz/HeightFactors.lean), [TimeAndHeight](../Collatz/TimeAndHeight.lean) |
 
 ### Reading path for cycle bounds
 
@@ -133,6 +133,9 @@ At the center compare the [square root in the count](results.html#r-center-facto
 with the [square root in the discovery time](results.html#r-center-time).
 [Two high groups](results.html#r-high-halves) share the same limiting
 proportions at fixed heights while contributing very different sums.
+Compare [the mean height with the time left](results.html#r-time-height)
+on a single high list, then [change the cutoff](results.html#r-top-clock)
+to leave just three entries.
 
 ### Returning to competing starts
 

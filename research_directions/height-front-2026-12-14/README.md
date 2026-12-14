@@ -144,6 +144,23 @@ An exact [endpoint calculation](../../lean-mathlib/CollatzAnalysis/WalkRamp.lean
 estimates occupation times for the comparison walk, with
 a uniform additive error after multiplication by the drift.
 
+## Height and time on the same list
+
+[The ratio of two sums](../../research_report/fall_clock.md#height-and-the-time-left)
+compares height in units of the cutoff with the time left at
+first discovery. For [the examples](ages.txt) run
+
+```sh
+python3 -B -S ages.py | diff -u ages.txt -
+```
+
+[The check](ages.py) records first appearances along the rows
+and separately accumulates sets by column. It compares total
+time with the sum of the earlier counts. The two central tables
+at $t=12,16$ give a sense of how slowly the ratio can approach
+its limit. The top three entries give an independent check
+where the whole ratio can be written down exactly.
+
 ## Questions to separate
 
 - Can the same law hold when the deadline exceeds the bit length

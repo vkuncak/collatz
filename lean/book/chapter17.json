@@ -22,10 +22,19 @@
     {
       "path": "Collatz/MissingValues.lean",
       "title": "Which six values disappear?"
+    },
+    {
+      "path": "Collatz/ForcedEnd.lean",
+      "title": "How the last four steps can force a rise"
+    },
+    {
+      "path": "Collatz/FirstLoss.lean",
+      "title": "Three missing positive heights in the first block"
     }
   ],
   "expected_exercises": [
     "17.1",
-    "17.2"
+    "17.2",
+    "17.3"
   ]
 }

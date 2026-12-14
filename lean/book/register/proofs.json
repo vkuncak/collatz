@@ -250,5 +250,8 @@
   {"ids":"N245","related":"six-values","lean":"Fibers.missing_is_lost Fibers.missing_iff"},
   {"ids":"N246","related":"four-top","lean":"CollatzAnalysis.Collisions.four_at_top"},
   {"ids":"N247","related":"odd-copy","lean":"Fibers.odd_representative"},
-  {"ids":"N248","related":"zero-digit","lean":"Fibers.hidden_iff Fibers.special_hidden"}
+  {"ids":"N248","related":"zero-digit","lean":"Fibers.hidden_iff Fibers.special_hidden"},
+  {"ids":"N249","related":"three-exceptions","lean":"Fibers.initial_missing_iff CollatzAnalysis.Collisions.three_exceptions CollatzAnalysis.Collisions.four_initial"},
+  {"ids":"N250","related":"force-four","lean":"Fibers.four_falls_or_rise Fibers.fourth_residue"},
+  {"ids":"N251","related":"odd-run-back","lean":"Fibers.three_back Fibers.fourth_residue Fibers.three_path"}
 ]

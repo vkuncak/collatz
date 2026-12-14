@@ -159,6 +159,7 @@ import CollatzAnalysis.HighValues
 import CollatzAnalysis.HighShortfall
 import CollatzAnalysis.HighLossRatio
 import CollatzAnalysis.SixExceptions
+import CollatzAnalysis.FirstExceptions
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -1517,3 +1518,8 @@ import CollatzAnalysis.SixExceptions
 #print axioms CollatzAnalysis.Collisions.in_one
 #print axioms CollatzAnalysis.Collisions.lost_at_top
 #print axioms CollatzAnalysis.Collisions.four_at_top
+#print axioms CollatzAnalysis.Collisions.first_losses
+#print axioms CollatzAnalysis.Collisions.initial_size
+#print axioms CollatzAnalysis.Collisions.three_exceptions
+#print axioms CollatzAnalysis.Collisions.removed_initial
+#print axioms CollatzAnalysis.Collisions.four_initial

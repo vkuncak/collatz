@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [1,357 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [1,362 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -573,6 +573,18 @@ the maximum.
 ```sh
 lake build CollatzAnalysis.SixExceptions
 lake env leanchecker -v CollatzAnalysis.SixExceptions
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Three positive exceptions
+
+[FirstExceptions](CollatzAnalysis/FirstExceptions.lean)
+counts the heights given by the [formula for the first block](../lean/Collatz/FirstLoss.lean),
+both with and without the zero start.
+
+```sh
+lake build CollatzAnalysis.FirstExceptions
+lake env leanchecker -v CollatzAnalysis.FirstExceptions
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

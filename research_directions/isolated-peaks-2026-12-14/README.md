@@ -264,3 +264,18 @@ The remaining shortfall beyond one comes from repeated
 heights among first-rise words themselves. First determine
 what changes in block zero, where different layers can
 overlap. Then study repeated heights with an odd witness.
+
+## 16. The first block and the role of parity
+
+[Three positive heights](../../research_report/three_exceptions.md)
+remain uncovered when the starts are restricted to odd
+numbers below $2^t$ for $t\ge5$. The [same check](odd_only.py)
+now includes the initial block. Its [table](odd_only.txt)
+lists all the positive exceptions at each tested time.
+
+**Reassessment.** A backward argument distinguished heights
+that were missing within one rise count from those missing
+in the whole block. Now remove the restriction on the block
+and prescribe a target and a number of rises. An odd source
+at an exact time is a stricter requirement than a source at
+some earlier time. Can we describe the missing times exactly?

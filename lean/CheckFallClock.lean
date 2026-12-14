@@ -81,6 +81,8 @@ import Collatz.ZeroDigit
 import Collatz.HiddenDigits
 import Collatz.BlockSources
 import Collatz.MissingValues
+import Collatz.ForcedEnd
+import Collatz.FirstLoss
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -802,4 +804,33 @@ import Collatz.MissingValues
 #print axioms Collatz.Fibers.missing_is_lost
 #print axioms Collatz.Fibers.missing_row
 #print axioms Collatz.Fibers.missing_iff
+#print axioms Collatz.Fibers.last_input
+#print axioms Collatz.Fibers.falls_end
+#print axioms Collatz.Fibers.after_odd
+#print axioms Collatz.Fibers.rise_mod
+#print axioms Collatz.Fibers.prev_fall
+#print axioms Collatz.Fibers.times_two_mod
+#print axioms Collatz.Fibers.from_five
+#print axioms Collatz.Fibers.from_one
+#print axioms Collatz.Fibers.four_falls_or_rise
+#print axioms Collatz.Fibers.fourth_residue
+#print axioms Collatz.Fibers.peel_rise
+#print axioms Collatz.Fibers.only_rise
+#print axioms Collatz.Fibers.one_back
+#print axioms Collatz.Fibers.three_back
+#print axioms Collatz.Fibers.enough_rises
+#print axioms Collatz.Fibers.cannot_one
+#print axioms Collatz.Fibers.cannot_three
+#print axioms Collatz.Fibers.initial_candidate
+#print axioms Collatz.Fibers.initial_hit
+#print axioms Collatz.Fibers.half_step
+#print axioms Collatz.Fibers.one_missing
+#print axioms Collatz.Fibers.two_missing
+#print axioms Collatz.Fibers.three_path
+#print axioms Collatz.Fibers.three_missing
+#print axioms Collatz.Fibers.four_missing
+#print axioms Collatz.Fibers.low_witness
+#print axioms Collatz.Fibers.initial_choice
+#print axioms Collatz.Fibers.initial_missing_iff
+#print axioms Collatz.Fibers.missing_decreases
 #print axioms Collatz.Modification.count_by_weight

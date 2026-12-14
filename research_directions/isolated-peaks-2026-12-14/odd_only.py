@@ -28,16 +28,26 @@ def loss(j, t, d):
     return j*power+(power-1)//(1 if d % 2 else 2)
 
 
+def first_predictions(t):
+    if t < 5:
+        return {1: {0}, 2: {0, 2}, 3: {0, 1, 8}, 4: {0, 4, 26}}[t]
+    third = 3 if t % 2 else 4
+    return {0, loss(0, t, 1), loss(0, t, 2), loss(0, t, third)}
+
+
 def main():
     print("t | number of heights | from odd starts | missing in block 1")
     checks = 0
+    initial = []
     for t in range(1, 17):
         for j in (0, 1, 2, 3, 17, 10**30):
             layers, odd = columns(j, t)
             checks += 1
             values = set().union(*layers)
             if j == 0:
-                continue  # equal heights from different layers can coincide here
+                assert values-odd == first_predictions(t)
+                initial.append((t, sorted(values-odd-{0})))
+                continue
             assert sum(map(len, layers)) == len(values)
             for d, layer in enumerate(layers):
                 expected = {loss(j, t, d)} if 0 < d and (d <= 4 or t-d <= 1) else set()
@@ -48,7 +58,10 @@ def main():
                     top = {y for y in values if y >= 3**(t-d)}
                     assert len(top-odd) == min(d, 4)
                 print(t, len(values), len(odd), sorted(values-odd), sep=" | ")
-    print("Checked", checks, "blocks, including block zero for the replacement rule.")
+    print("Missing positive heights in block zero")
+    for t, lost in initial:
+        print(t, lost, sep=" | ")
+    print("Checked", checks, "blocks, including collisions between layers in block zero.")
 
 
 if __name__ == "__main__":

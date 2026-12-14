@@ -152,10 +152,21 @@ zero. Four core modules and one Mathlib module passed
 replay with 721 and 1,357 axiom queries respectively
 in the cumulative receipts.
 
-**Next questions.** In block zero the number of rises
-can change while preserving a height. Determine which
-exceptions survive. Then return to the loss formula with
-a growing fall budget. When $d\ge5$ and $h\ge2$, count
+After the [six exceptions](https://github.com/vkuncak/collatz/commit/ff53b4fa70a03fbcd91bdf5e99432e640713fe99)
+and the [Pages check](https://github.com/vkuncak/collatz/actions/runs/49348870601),
+[the initial block](research_report/three_exceptions.md)
+loses exactly three positive values from time five on.
+An odd start reaching $-1\bmod9$ after at least four
+steps either ended in a rise or had four final falls.
+The two core modules and one Mathlib module passed replay.
+The cumulative receipts cover 750 and 1,362 queries.
+
+**Next questions.** Interpret the digit rule as a theorem
+about the exact possible lengths of an inverse path with
+a prescribed number of rises. Compare with minimum costs
+for odd-map paths, keeping any additional condition on
+the source modulo three explicit. Then return to the loss
+formula with a growing fall budget. When $d\ge5$ and $h\ge2$, count
 collisions just among odd starts. Try pairing prefixes
 $10100\,1^s01$ and $1100\,1^{s+1}00$.
 Keep the question about

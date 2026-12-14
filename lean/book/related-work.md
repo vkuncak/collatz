@@ -529,6 +529,14 @@ orbits must visit particular sets. Our partners need not
 be smaller and a visit to either one by the other trajectory
 is unnecessary.
 
+Below $2^t$, [only three positive heights](results.html#r-three-exceptions)
+disappear from step five on. A [test on the last four steps](results.html#r-force-four)
+decides which missing heights with one rise count can be
+supplied by paths with more rises. This is one reason for
+distinguishing the fixed number of odd steps used in the
+[odd image density](statements.html#guide-D22) from a fixed
+number of shortcut steps.
+
 ## What can a cycle word tell us? {#cycles}
 
 [Böhm and Sontacchi, Propositions 4–5](cite:bohm1978) write down the

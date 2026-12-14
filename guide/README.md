@@ -32,6 +32,8 @@ At the center, [the median time of first appearance](fall_clock.md#how-late-is-h
 
 [Six missing heights](six_exceptions.md) gives an exact answer when we discard half the starts. Deleting every even start from $[j2^t,(j+1)2^t)$ removes just $\min(t,6)$ distinct heights after $t$ shortcut steps, for all $t,j\ge1$. The formula identifies each one.
 
+[Three exceptions below a power of two](three_exceptions.md) settles the initial block. Restricting $1\le x<2^t$ to odd starts loses exactly three different heights from step five onward. Two are the same formulas at every time. The third depends on the parity of $t$.
+
 [One fifth in the last column](fall_clock.md#one-fifth-in-the-last-column) gives the exact limit for the share of the squares first seen at the last step. The full proof is written [NoLean]. Lean verifies the [uniform distribution of the least starts](../research_report/biased_sources.md) even for biased parity words with an arbitrarily long prescribed prefix.
 
 A [search by deadline](fall_clock.md#can-we-discard-almost-all-starts-before-following-the-long-part) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#a-calculation-with-64-bit-starts).

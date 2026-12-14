@@ -454,4 +454,9 @@
 'Collatz.ResidueProduct.top_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.ResidueProduct.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Collatz.ResidueProduct.Line.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.high_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.earlier_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.top_by_time' does not depend on any axioms
+'Collatz.FirstRows.later_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FirstRows.high_split' does not depend on any axioms
 'Collatz.Modification.count_by_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

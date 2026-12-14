@@ -116,6 +116,24 @@ at the second threshold, “earliest” the first column to reach it,
 and “new at t” counts high entries that are missing at all earlier
 times. Even for $d=2$ the actual counts fluctuate.
 
+## At the boundary
+
+The central count is larger by [a square-root factor](../../lean-mathlib/CollatzAnalysis/CenterCount.lean)
+than a direct binomial comparison would suggest. Each fixed
+percentile of [first appearances](../../lean-mathlib/CollatzAnalysis/DiscoveryPercentile.lean)
+also lies a square-root number of columns from the end.
+The [general clock lemma](../../lean-mathlib/CollatzAnalysis/Reindex.lean)
+allows reversal and repetition in the observation times.
+
+In a table twice as long as the central time, [the high values
+found in the first and second halves](../../research_report/fall_clock.md#equal-counts-with-unequal-sums)
+have equal limiting fractions at every fixed multiple of the
+cutoff. Their shares of the high sum tend to zero and one.
+The extra lines of [the discovery experiment](discoveries.txt)
+compare those groups for $n=1,2$. These small examples have
+changed substantially by the second observation and still lie
+far from their limits.
+
 ## Questions to separate
 
 - Can the same law hold when the deadline exceeds the bit length

@@ -56,6 +56,14 @@ import CollatzAnalysis.HighCover
 import CollatzAnalysis.ModeCover
 import CollatzAnalysis.ColumnBound
 import CollatzAnalysis.NearMaximum
+import CollatzAnalysis.CenterCount
+import CollatzAnalysis.Reindex
+import CollatzAnalysis.EarlierTable
+import CollatzAnalysis.CenterTime
+import CollatzAnalysis.DiscoveryPercentile
+import CollatzAnalysis.CenterExample
+import CollatzAnalysis.HighFraction
+import CollatzAnalysis.EarlySum
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -635,3 +643,61 @@ import CollatzAnalysis.NearMaximum
 #print axioms CollatzAnalysis.Near.steep_for
 #print axioms CollatzAnalysis.Near.uniform_count
 #print axioms CollatzAnalysis.Near.uniform_time
+#print axioms CollatzAnalysis.Near.four_lower
+#print axioms CollatzAnalysis.Near.four_floor
+#print axioms CollatzAnalysis.Near.peak_floor
+#print axioms CollatzAnalysis.Near.peak_steps
+#print axioms CollatzAnalysis.Near.peak_tends
+#print axioms CollatzAnalysis.Near.previous
+#print axioms CollatzAnalysis.Near.peak_eq
+#print axioms CollatzAnalysis.Near.center_high
+#print axioms CollatzAnalysis.Near.center_factor
+#print axioms CollatzAnalysis.Near.center_unbounded
+#print axioms CollatzAnalysis.along_clock
+#print axioms CollatzAnalysis.moving_profile
+#print axioms CollatzAnalysis.Table.words_per_width
+#print axioms CollatzAnalysis.Table.shorter
+#print axioms CollatzAnalysis.Table.Fits.earlier
+#print axioms CollatzAnalysis.Table.Fits.at_time
+#print axioms CollatzAnalysis.Table.Fits.too_soon
+#print axioms CollatzAnalysis.Table.gap_width
+#print axioms CollatzAnalysis.Table.gap_clock
+#print axioms CollatzAnalysis.Table.gap_shift
+#print axioms CollatzAnalysis.Table.gap_large
+#print axioms CollatzAnalysis.Table.observed_eq
+#print axioms CollatzAnalysis.Table.Fits.observed_limit
+#print axioms CollatzAnalysis.Table.Fits.negligible_lag
+#print axioms CollatzAnalysis.Table.Fits.large_lag
+#print axioms CollatzAnalysis.Table.Fits.before_cut
+#print axioms CollatzAnalysis.Table.Fits.after_cut
+#print axioms CollatzAnalysis.Table.first_fraction
+#print axioms CollatzAnalysis.Table.Fits.percentile
+#print axioms CollatzAnalysis.Table.median_discovery
+#print axioms CollatzAnalysis.Table.integer_count
+#print axioms CollatzAnalysis.Table.integer_ratio
+#print axioms CollatzAnalysis.Table.quartic_top
+#print axioms CollatzAnalysis.Table.quartic_width
+#print axioms CollatzAnalysis.Table.last_linear
+#print axioms CollatzAnalysis.Table.last_cubic
+#print axioms CollatzAnalysis.Table.over_one
+#print axioms CollatzAnalysis.Table.over_count
+#print axioms CollatzAnalysis.Table.over_scale
+#print axioms CollatzAnalysis.Table.half_shift
+#print axioms CollatzAnalysis.Table.over_all
+#print axioms CollatzAnalysis.Table.over_at
+#print axioms CollatzAnalysis.Table.over_ratio
+#print axioms CollatzAnalysis.Table.over_ratio_at
+#print axioms CollatzAnalysis.Table.early_count
+#print axioms CollatzAnalysis.Table.over_subset
+#print axioms CollatzAnalysis.Table.later_count
+#print axioms CollatzAnalysis.Table.early_set
+#print axioms CollatzAnalysis.Table.early_bound
+#print axioms CollatzAnalysis.Table.early_sum
+#print axioms CollatzAnalysis.Table.high_partition
+#print axioms CollatzAnalysis.Table.large_sum
+#print axioms CollatzAnalysis.Table.later_sum
+#print axioms CollatzAnalysis.Table.base_many
+#print axioms CollatzAnalysis.Table.per_group
+#print axioms CollatzAnalysis.Table.same_tails
+#print axioms CollatzAnalysis.Table.equal_counts
+#print axioms CollatzAnalysis.Table.unequal_sums

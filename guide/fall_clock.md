@@ -1124,11 +1124,78 @@ of final columns, depending only on $p$. The same holds
 with any prescribed fraction below one. Both results have
 [Lean proofs](../lean-mathlib/CollatzAnalysis/NearMaximum.lean).
 
-### What happens at three quarters? [NoLean]
+### What happens at three quarters?
 
 [The central example](#a-high-count-with-no-rounding-of-the-question)
 answers this. At $t=4n,h=3n$ there are more entries than
 the binomial comparison predicts by a factor of order
-$\sqrt n$. See [the calculation](../research_report/fall_clock.md#how-the-two-regions-meet-nolean).
+$\sqrt n$. A [recurrence](../research_report/fall_clock.md#how-the-two-regions-meet)
+and the [Lean proof](../lean-mathlib/CollatzAnalysis/CenterCount.lean)
+give a positive limit after dividing by the extra square root.
 The constant above cannot stay bounded as $p$ decreases to
 three quarters.
+
+## How late is half the high list?
+
+Return to $16^n$ starts, $4n$ steps and the cutoff $27^n$.
+Mark the column where half the high list has appeared. This
+mark is about a square root of the deadline from the end, up
+to constant factors. So is the mark for **any** fixed percentage
+between 0 and 100. The [percentile proof](../lean-mathlib/CollatzAnalysis/DiscoveryPercentile.lean)
+uses just two comparisons.
+
+* Remove far fewer than $\sqrt n$ final columns. Almost the
+  entire high list was already there.
+* Remove far more than $\sqrt n$ final columns. A vanishing
+  fraction was already there.
+
+Keep the initial population and the cutoff unchanged as you
+remove columns. A [version with integer exponents](../lean-mathlib/CollatzAnalysis/CenterExample.lean)
+uses $16^{k^4}$ starts, cutoff $27^{k^4}$ and deadline $4k^4$.
+Try removing $k$ and $k^3$ columns. In both cases the fraction
+of **time** removed tends to zero.
+
+[The clock transfer](../research_report/fall_clock.md#stopping-earlier-without-changing-the-starting-set)
+also works for observation times that repeat or temporarily
+decrease. A [reusable sequence lemma](../lean-mathlib/CollatzAnalysis/Reindex.lean)
+lets the time and the threshold vary together.
+
+### Distribution of the time left [NoLean]
+
+At the central cutoff $Ne^{\gamma t}$ the fraction of high
+entries that have already appeared $a\sqrt t$ steps before
+the end tends to $2(1-\Phi(\gamma a/\sqrt v))$ for $a\ge0$.
+See [the argument](../research_report/fall_clock.md#identification-of-the-distribution-nolean).
+It uses the ordinary binomial central limit theorem. The
+two comparisons and the percentile result above are unconditional.
+
+## Same proportions, very different sums
+
+Take $256^n$ starts and stop at step $8n$. First remove
+everything below $X=432^n$. As [we saw earlier](#almost-all-the-values-carry-half-the-sum),
+the remaining high list carries half of the entire sum in
+the limit. Split this list again according to **when** each
+value appears for the first time.
+
+| Group | Time of first appearance | Share by count | Share of the high sum |
+|---|---|---:|---:|
+| Early | By $4n$ | $1/2$ | $0$ |
+| Late | After $4n$ | $1/2$ | $1$ |
+
+These are limits. In the [smaller examples](../research_directions/height-front-2026-12-14/discoveries.txt)
+the early group has more members and its share of the high
+sum is far from zero.
+
+The groups agree on more than just their size. Choose any
+fixed $b\ge1$. **In either group**, the fraction at least
+$bX$ tends to $1/b$. Thus each group has about half its members
+above twice the height, and about a quarter above four times.
+How can their sums be so different?
+
+The conclusion only holds for each fixed factor. No fixed
+factor suffices to capture the contributions at larger and
+larger heights. To see why the sums split as shown, recall
+the rule that predicts the height test from time. Every
+early high value is charged as an error. The sum of those
+errors is negligible. See the [proof](../research_report/fall_clock.md#equal-counts-with-unequal-sums)
+and [the Lean statements](../lean-mathlib/CollatzAnalysis/EarlySum.lean).

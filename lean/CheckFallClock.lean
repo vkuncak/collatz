@@ -47,6 +47,8 @@ import Collatz.FourGroups
 import Collatz.OnePeriod
 import Collatz.ThreeHigh
 import Collatz.HighWindow
+import Collatz.BoundaryTime
+import Collatz.HighSplit
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -504,4 +506,9 @@ import Collatz.HighWindow
 #print axioms Collatz.ResidueProduct.top_three
 #print axioms Collatz.ResidueProduct.fourth
 #print axioms Collatz.ResidueProduct.Line.window
+#print axioms Collatz.FirstRows.high_member
+#print axioms Collatz.FirstRows.earlier_subset
+#print axioms Collatz.FirstRows.top_by_time
+#print axioms Collatz.FirstRows.later_member
+#print axioms Collatz.FirstRows.high_split
 #print axioms Collatz.Modification.count_by_weight

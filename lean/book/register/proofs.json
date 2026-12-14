@@ -132,5 +132,12 @@
   {"ids":"N127","lean":"ResidueProduct.endpoint_unique CollatzAnalysis.Near.ballot CollatzAnalysis.Near.inside CollatzAnalysis.Near.separate CollatzAnalysis.Near.ballot_lower","related":"band-count"},
   {"ids":"N128","lean":"CollatzAnalysis.Near.Mode.complete CollatzAnalysis.Near.one_column CollatzAnalysis.Near.high_count CollatzAnalysis.Near.uniform_count","related":"high-count"},
   {"ids":"N129","lean":"CollatzAnalysis.Near.early_fraction CollatzAnalysis.Near.late CollatzAnalysis.Near.uniform_time","related":"last-columns"},
-  {"ids":"N130","partial":"CollatzAnalysis.Visits.central_unconditional","detail":"The comparison uses Stirling’s formula outside Lean.","related":"high-count"}
+  {"ids":"N130","lean":"CollatzAnalysis.Near.peak_tends CollatzAnalysis.Near.peak_eq CollatzAnalysis.Near.center_factor CollatzAnalysis.Near.center_unbounded","related":"center-factor"},
+  {"ids":"N131","lean":"CollatzAnalysis.along_clock CollatzAnalysis.moving_profile","related":"earlier-clock"},
+  {"ids":"N132","lean":"CollatzAnalysis.Table.shorter CollatzAnalysis.Table.Fits.at_time CollatzAnalysis.Table.Fits.observed_limit","related":"earlier-clock"},
+  {"ids":"N133","lean":"CollatzAnalysis.Table.Fits.negligible_lag CollatzAnalysis.Table.Fits.large_lag CollatzAnalysis.Table.last_linear CollatzAnalysis.Table.last_cubic","related":"center-time"},
+  {"ids":"N134","lean":"CollatzAnalysis.Table.Fits.before_cut CollatzAnalysis.Table.Fits.after_cut CollatzAnalysis.Table.Fits.percentile CollatzAnalysis.Table.median_discovery","related":"center-time"},
+  {"ids":"N135","partial":"CollatzAnalysis.Table.Fits.observed_limit","detail":"The transfer to any supplied binomial tail is proved. The usual central limit theorem identifies that input.","related":"center-law"},
+  {"ids":"N136","lean":"CollatzAnalysis.Table.over_ratio_at CollatzAnalysis.Table.early_count CollatzAnalysis.Table.later_count CollatzAnalysis.Table.equal_counts CollatzAnalysis.Table.same_tails","related":"high-halves"},
+  {"ids":"N137","lean":"CollatzAnalysis.Table.early_bound CollatzAnalysis.Table.early_sum CollatzAnalysis.Table.later_sum CollatzAnalysis.Table.unequal_sums","related":"high-halves"}
 ]

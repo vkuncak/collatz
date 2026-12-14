@@ -38,7 +38,7 @@ constant refinements is in progress.
 now has a Lean proof. The two profile statistics have the
 same transition under the classical binomial limit as an
 explicit hypothesis. See [the four modules and commands](lean-mathlib/README.md#the-transition-at-a-growing-height)
-and [578 checked statements](lean-mathlib/clock_verification.txt)
+and [636 checked statements](lean-mathlib/clock_verification.txt)
 including the preceding development.
 
 [PR #70](https://github.com/vkuncak/collatz/pull/70) opened at
@@ -51,7 +51,7 @@ now answers Chapter 13's question for $N=2^t$ and more generally
 when $2^t=o(N\sqrt{t+1})$. [RootPath](lean/Collatz/RootPath.lean)
 and the seven new [Mathlib modules](lean-mathlib/README.md#estimates-for-the-actual-table)
 passed kernel replay. The [core checks](lean/fall_clock_verification.txt)
-now cover 457 statements. At the center the count above or at
+now cover 462 statements. At the center the count above or at
 $27^n$ from $16^n$ starts through $4n$ steps grows as
 $(K/2)(256/27)^n$. The [Pages check](https://github.com/vkuncak/collatz/actions/runs/49267767844)
 passed at `0d0a8dc791ec42abe4c69a50b3c9897dbb831fe1`.
@@ -110,6 +110,23 @@ contrast in Lean using the already checked mass recurrence.
 Then ask how these different scales affect the sum of squares
 of the actual distinct values. No sequence of improvements to
 a constant is in progress.
+
+[The high count](https://github.com/vkuncak/collatz/commit/1367fef405c74189e6bb97144459a861503f51c6)
+passed [Pages](https://github.com/vkuncak/collatz/actions/runs/49281175548).
+The [center](research_report/fall_clock.md#how-the-two-regions-meet)
+has both square roots. There are order $\sqrt n$ more values
+relative to the binomial comparison, and [each fixed percentile](research_report/fall_clock.md#every-fixed-percentile-needs-a-square-root-of-time)
+lies order $\sqrt n$ columns from the deadline. [The clock lemma](lean-mathlib/CollatzAnalysis/Reindex.lean)
+works with repetitions and reversals. [Early and late](research_report/fall_clock.md#equal-counts-with-unequal-sums)
+values at least $432^n$ have the same limiting tail at every
+fixed factor but completely different shares of the sum.
+
+**Priority reassessment.** The outstanding point in this comparison
+is how the early sum escapes all fixed multiples of the height.
+Test the order of the group means. Compare actual counts, sums
+and higher powers without forgetting that the last column of
+a single period can depend on the first representative. No time
+has been spent on successive constant refinements.
 
 ## 14 December 2026 · Height and iteration depth
 

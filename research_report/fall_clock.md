@@ -2606,17 +2606,34 @@ deadline. See [NearMaximum](../lean-mathlib/CollatzAnalysis/NearMaximum.lean),
 The theorem in Lean defines the earlier set as empty when
 $D>m$. All estimates are unconditional.
 
-### How the two regions meet [NoLean]
+### How the two regions meet
 
 The restriction $p>3/4$ matters. Take $b=1$, $t=4n$,
 $h=3n$. The [center theorem](#sixteen-starts-become-a-family)
 gives $H\sim (K/2)(256/27)^n$. In contrast
 $\binom{4n-1}{3n}=\tfrac14\binom{4n}{3n}$
-has order $(256/27)^n/\sqrt n$ by Stirling's formula.
-The extra factor of order $\sqrt n$ in the count rules out
-the same uniform binomial bound at $3/4$. Both the center
-law and the upper-region bounds have Lean proofs. This
-asymptotic comparison uses Stirling outside Lean.
+is smaller than $H$ by a factor asymptotic to a positive
+constant times $\sqrt{n+1}$. In particular the uniform binomial
+upper bound fails at $p=3/4$.
+
+**Proof without Stirling.** Put
+$a_n=\binom{4n}{3n}(27/256)^n$. The [mass recurrence](../lean-mathlib/CollatzAnalysis/BinomialPeak.lean)
+has ratio
+$
+ R_n=\frac{9(4n+1)(4n+2)(4n+3)}
+              {64(3n+1)(3n+2)(n+1)} .
+$
+Clearing denominators and expanding verifies
+$(6n+1)/(6n+7)\le R_n^2\le(n+1)/(n+2)$.
+Thus $a_n^2(6n+1)\ge1$ by induction, while
+$a_n\sqrt{n+1}$ is nonincreasing. Call its strictly
+positive limit $L$. Consequently
+$
+ \frac{H}{\sqrt{n+1}\binom{4n-1}{3n}}\longrightarrow 2K/L .
+$
+[CenterCount](../lean-mathlib/CollatzAnalysis/CenterCount.lean)
+proves existence of the positive limit and divergence of the
+unadjusted ratio.
 
 The [earlier entropy argument](../research_directions/inverse-competition-2026-12-13/ENTROPY.md)
 and [ballot construction](../research_directions/inverse-competition-2026-12-13/LOWER.md)
@@ -2632,3 +2649,166 @@ no priority claim for the ballot or binomial methods.
 **Open question** For $b=1$, $h=\lceil pm\rceil$ and
 $3/4<p<1$, does $H/\binom mh$ converge? The cover and the
 disjoint subfamily do not determine a leading constant.
+
+## The discovery time at the central height
+
+Choose $N=N(t)$ positive with $2^t=o(N\sqrt{t+1})$. Set
+$X=N\exp(\gamma t)$, $\gamma=\tfrac34\log3-\log2$.
+Write $H(i;X)$ for the number of distinct entries at least
+$X$ through column $i$ of this **same** population. Define
+
+$$
+ R(t,i)=H(i;X)/H(t;X),\qquad 0\le i\le t.
+$$
+
+The denominator is positive for all sufficiently large $t$
+by the midpoint limit. The fraction $R(t,i)$ counts how many
+of the high values have already appeared. The time of first
+appearance counts equally for every distinct high value.
+
+### A sequence lemma for changing clocks
+
+Suppose a conclusion $f(n,x_n)\to k$ holds for **all** side
+data sequences with $g(n,x_n)\to l$, and one such reference
+sequence exists. Here $k,l$ can be arbitrary filters.
+For any integer clock $t_j\to\infty$ and data $y_j$ with
+$g(t_j,y_j)\to l$, one has $f(t_j,y_j)\to k$. The times can
+repeat or decrease.
+
+**Proof.** For a set in $k$, choose one failing witness in
+each fiber of the clock containing a failure. Elsewhere use
+the reference choice. For each set in $l$, all witnesses
+at sufficiently large clock times have sufficiently large
+indices, because the finitely many early indices have bounded
+clock times. The resulting data therefore still satisfy the
+premise. Its conclusion rules out failures for all sufficiently
+large clock times. See
+[`along_clock`](../lean-mathlib/CollatzAnalysis/Reindex.lean).
+
+### Stopping earlier without changing the starting set
+
+Write $w(t)=\sqrt{t+1}$. The comparison error between the
+scaled count and the inverse profile at **every** $i\le t$
+is bounded by the [same error at the deadline](#high-values-in-an-actual-table)
+because $2^i/w(i)$ and $i2^i$ are nondecreasing.
+Use the sequence lemma with
+$g(i,x)=(x-\gamma i)/w(i)$ and the profile at $x$ as $f$.
+The reference sequence for offset $z$ is $\gamma i+zw(i)$.
+
+Let $(t-i)/w(t)\to a$ finite. Then $i\to\infty$,
+$w(i)/w(t)\to1$ and $(\gamma t-\gamma i)/w(i)\to\gamma a$.
+**Given** the classical binomial upper-tail limit $q$ at
+offset $\gamma a$, the scaled count at $i$ tends to $Kq$.
+At $t$ the limit is $K/2$. Cancelling the identical scale
+factors gives $R(t,i)\to2q$. See
+[EarlierTable](../lean-mathlib/CollatzAnalysis/EarlierTable.lean)
+and [CenterTime](../lean-mathlib/CollatzAnalysis/CenterTime.lean).
+
+### Two unconditional clock limits
+
+* If $t-i=o(w(t))$, then $R(t,i)\to1$ by the **proved**
+  binomial midpoint.
+* If $(t-i)/w(t)\to\infty$, then $R(t,i)\to0$. The gap
+  $\gamma(t-i)$ dominates $w(i)$, so the earlier scaled
+  count tends to zero by the quadratic estimate. The earlier
+  time can even stay bounded.
+
+A version without real-valued cutoffs takes $16^{n^4}$
+starts, $4n^4$ steps and threshold $27^{n^4}$. A fraction
+tending to one of the high entries first appear **after**
+$4n^4-n^3$ and **by** $4n^4-n$.
+[CenterExample](../lean-mathlib/CollatzAnalysis/CenterExample.lean)
+uses $n^2\le w(4n^4)\le3n^2$ for $n\ge1$.
+
+### Every fixed percentile needs a square root of time
+
+For $0<q<1$ take the first $j$ with $R(t,j)\ge q$. There are
+$c,C>0$ such that for all sufficiently large $t$,
+$$
+ c\,w(t)\le t-j\le C\,w(t).
+$$
+
+**Proof.** If no upper constant works, for each $n$ choose
+$t\ge n$, $i\le t$ with $R(t,i)\ge q$ and $(t-i)/w(t)>n+1$.
+This contradicts the second limit. Similarly a sequence of
+indices with $R(t,i)<q$ and $(t-i)/w(t)\le1/w(n)$
+contradicts the first limit. Hence $R(t,i)\ge q$ throughout
+some last interval of width $c' w(t)$ for all large $t$.
+This proves existence and gives the lower bound on the
+distance to the end, allowing one step of rounding.
+See [DiscoveryPercentile](../lean-mathlib/CollatzAnalysis/DiscoveryPercentile.lean).
+Compare the [bounded final interval](#most-large-entries-are-new-near-the-end)
+strictly above three quarters.
+
+### Identification of the distribution [NoLean]
+
+Under uniform sampling of the different high values let $J$
+be the first appearance time. The [conditional calculation](#stopping-earlier-without-changing-the-starting-set)
+and the ordinary central limit theorem give
+$$
+ \Pr\{(t-J)/w(t)\ge a\}\longrightarrow
+ 2(1-\Phi(\gamma a/\sqrt v))\quad(a\ge0),
+ \qquad v=3(\log3)^2/16 .
+$$
+Use $i=\lfloor t-aw(t)\rfloor$. This is the distribution
+of $\sqrt v\,|Z|/\gamma$ for a standard normal $Z$.
+The binomial theorem at a general nonzero offset remains an
+explicit external input. The two clock limits and the
+orders of all fixed percentiles above need no such input.
+
+## Equal counts with unequal sums
+
+Take $N=256^n$, $X=432^n$, $t=8n$. Keep each different
+entry at least $X$ once. Write $A$ for the values seen through
+time $4n$ and $B$ for the rest. See
+[the exact lists at a smaller cutoff](../lean/Collatz/HighSplit.lean)
+and [two larger examples](../research_directions/height-front-2026-12-14/discoveries.txt).
+
+### The same conditional height law
+
+**Theorem.** Both groups have asymptotically half the count.
+In either group the fraction reaching $bX$ tends to $1/b$
+for every fixed $b\ge1$.
+
+**Proof.** For each $b>0$ count distinct entries above or
+at $bX$ once. Multiply by $(27/4096)^n$. Through step $8n$
+this tends to $K/b$ and through step $4n$ to $K/(2b)$.
+Indeed $\log(bX/N)=4n\gamma+\log b$. The shift $\log b$
+is constant so the earlier table is still at the center,
+whereas the full table is far past it. The multiplicative
+normalization for the profile is $b(27/4096)^n$.
+Subtract the two counts, then divide the count in each group
+by the corresponding count at $b=1$.
+[HighFraction](../lean-mathlib/CollatzAnalysis/HighFraction.lean)
+also gives the transfer for observation times $i\le8n$
+tending to infinity with $\gamma(4n-i)/w(i)\to z$.
+The count reaching $bX$ by $i$, divided by $|A|+|B|$,
+tends to $q/b$ given the binomial limit $q$ at $z$.
+
+### The late group carries almost the entire high sum
+
+The early group's share of the sum over $A\cup B$ tends
+to **zero** and the late group's share to **one**. Thus the
+late group alone carries half the sum of the whole table in
+the limit.
+
+**Proof.** The early group consists of entries seen through
+$4n$ that fail the fixed height test $y<X$. These are part
+of the [error for the time prediction](#a-finite-bound-for-the-fixed-test).
+That error divided by the entire sum tends to zero. The sum
+of the high list divided by the entire sum tends to $1/2$.
+Divide to conclude. [EarlySum](../lean-mathlib/CollatzAnalysis/EarlySum.lean)
+checks `equal_counts`, `same_tails` and `unequal_sums`.
+
+For every fixed factor both groups have the same limiting
+tail. A tail proportional to $1/b$ has divergent first
+moment. The proportions at fixed factors leave room for
+very different contributions from factors that grow with
+the table. This is also why the different sampling conventions
+in [the comparison with the literature](#which-normal-distribution-is-this)
+matter here. The normal laws of [Kontorovich and Lagarias,
+§§3,5](https://arxiv.org/abs/0910.1944) concern a model or
+trajectories sampled at their inputs.
+
+**Open question** How quickly do the two group means separate
+when measured in units of the height threshold?

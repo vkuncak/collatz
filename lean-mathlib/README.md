@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [578 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [636 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -213,6 +213,35 @@ They require no unproved hypotheses.
 ```sh
 lake build CollatzAnalysis.NearMaximum
 lake env leanchecker -v CollatzAnalysis.Ballot CollatzAnalysis.HighCover CollatzAnalysis.ModeCover CollatzAnalysis.ColumnBound CollatzAnalysis.NearMaximum
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+### The central count and its discovery times
+
+[CenterCount](CollatzAnalysis/CenterCount.lean) proves the extra
+square-root factor without Stirling’s formula. [Reindex](CollatzAnalysis/Reindex.lean)
+proves a sequence lemma for arbitrary observation clocks.
+[EarlierTable](CollatzAnalysis/EarlierTable.lean) makes the finite
+comparison uniform over those clocks. [CenterTime](CollatzAnalysis/CenterTime.lean)
+proves the unconditional limits for removing short and long final
+time intervals and a conditional limit for the intervening scale.
+[DiscoveryPercentile](CollatzAnalysis/DiscoveryPercentile.lean)
+bounds every fixed percentile unconditionally.
+[CenterExample](CollatzAnalysis/CenterExample.lean) gives two
+integer deadlines with the same height test.
+
+[HighFraction](CollatzAnalysis/HighFraction.lean) changes the
+height by any fixed factor. [EarlySum](CollatzAnalysis/EarlySum.lean)
+uses this comparison to put the same limiting height proportions
+in two groups that have very different weights. See `Table.equal_counts`,
+`Table.same_tails` and `Table.unequal_sums`. The ordinary binomial
+limit at nonzero offsets only enters `Table.Fits.observed_limit`
+and `Table.over_ratio_at` through their explicit hypotheses.
+
+```sh
+lake build CollatzAnalysis.CenterCount CollatzAnalysis.DiscoveryPercentile CollatzAnalysis.CenterExample CollatzAnalysis.EarlySum
+lake env leanchecker -v CollatzAnalysis.CenterCount CollatzAnalysis.Reindex CollatzAnalysis.EarlierTable CollatzAnalysis.CenterTime CollatzAnalysis.DiscoveryPercentile CollatzAnalysis.CenterExample
+lake env leanchecker -v CollatzAnalysis.HighFraction CollatzAnalysis.EarlySum
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

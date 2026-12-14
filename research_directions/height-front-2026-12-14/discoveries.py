@@ -37,6 +37,14 @@ def inspect(n):
     assert seen == forward(N, end)
     assert split == sum(y for y in seen if y < cut)
     print(f"through step {end}, {N} starts, cut {cut}, total {sum(seen)}")
+    high = {y for y in seen if y >= cut}
+    high_early = {y for y in forward(N, end//2) if y >= cut}
+    high_late = high - high_early
+    assert sum(high_early) == first - both
+    assert sum(high_late) == sum(seen) - split - sum(high_early)
+    for when, group in (("early", high_early), ("late", high_late)):
+        print(when, "high count", len(group), "at least twice", sum(y >= 2*cut for y in group),
+              "sum", sum(group))
     assert sum(groups) == sum(seen)
     assert groups[0] + groups[1] == split
     assert groups[0] + groups[2] == kept

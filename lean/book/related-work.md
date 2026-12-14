@@ -321,6 +321,17 @@ and the vanishing penalty fraction for a fixed time cut are
 proved directly. Identifying [the leading prediction error](results.html#r-prediction-size)
 for an interior fixed cut uses the normal limit.
 
+In [Chapter 14](results.html#r-center-time), sampling by
+**count** among values above the central height puts the
+first appearance a square-root number of steps from the
+end. The [identification of the limit](results.html#r-center-law)
+uses the classical binomial limit at nonzero offsets.
+The [early and late groups](results.html#r-high-halves)
+give a direct comparison with sampling by weight. Their
+conditional height distributions agree at every fixed
+multiple of the threshold in the limit. Their shares of
+the high sum tend to zero and one.
+
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and
 $1$ in any order. We obtain the [first two sources at fixed time](results.html#r-spaced-dominance)

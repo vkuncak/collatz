@@ -158,5 +158,13 @@
   {"ids":"N153","lean":"CollatzAnalysis.Table.two_walks CollatzAnalysis.Table.small_shift CollatzAnalysis.Table.TailFloor.enlarge CollatzAnalysis.Table.tail_floor CollatzAnalysis.Table.enough_window","related":"time-height"},
   {"ids":"N154","lean":"CollatzAnalysis.Table.Fits.height_time CollatzAnalysis.Table.Fits.time_height CollatzAnalysis.Table.Fits.window_time_height","related":"time-height"},
   {"ids":"N155","lean":"CollatzAnalysis.Table.center_occupation CollatzAnalysis.Table.Fits.mean_time","related":"mean-left"},
-  {"ids":"N156","lean":"CollatzAnalysis.Table.top_ages CollatzAnalysis.Table.top_time_height CollatzAnalysis.Table.unequal_speed","related":"top-clock"}
+  {"ids":"N156","lean":"CollatzAnalysis.Table.top_ages CollatzAnalysis.Table.top_time_height CollatzAnalysis.Table.unequal_speed","related":"top-clock"},
+  {"ids":"N157","lean":"CollatzAnalysis.Powers.complete CollatzAnalysis.Powers.first_columns CollatzAnalysis.Powers.last_columns CollatzAnalysis.Powers.three_clocks","related":"three-clocks"},
+  {"ids":"N158","lean":"CollatzAnalysis.Powers.below CollatzAnalysis.Powers.above CollatzAnalysis.Powers.pack_upper CollatzAnalysis.Powers.add_column CollatzAnalysis.Powers.left_out CollatzAnalysis.Powers.periods_upper","related":"power-clock"},
+  {"ids":"N159","lean":"CollatzAnalysis.Powers.initial CollatzAnalysis.Powers.raise_power CollatzAnalysis.Powers.light_tail CollatzAnalysis.Powers.light_clock","related":"power-clock"},
+  {"ids":"N160","lean":"CollatzAnalysis.Powers.all_words CollatzAnalysis.Powers.keep_credit CollatzAnalysis.Powers.keep_lower CollatzAnalysis.Powers.safe_share","related":"power-words"},
+  {"ids":"N161","lean":"CollatzAnalysis.Powers.picked CollatzAnalysis.Powers.ordered CollatzAnalysis.Powers.distinct CollatzAnalysis.Powers.picked_lower CollatzAnalysis.Powers.whole_lower","related":"power-words"},
+  {"ids":"N162","lean":"CollatzAnalysis.Powers.lower CollatzAnalysis.Powers.heavy_upper CollatzAnalysis.Powers.heavy CollatzAnalysis.Powers.heavy_clock","related":"power-clock"},
+  {"ids":"N163","lean":"CollatzAnalysis.Powers.square_factor CollatzAnalysis.Powers.square_sum","related":"square-sum"},
+  {"ids":"N164","lean":"CollatzAnalysis.Powers.one_period_height CollatzAnalysis.Powers.bias_mem CollatzAnalysis.Powers.few CollatzAnalysis.Powers.sparse","related":"few-powers"}
 ]

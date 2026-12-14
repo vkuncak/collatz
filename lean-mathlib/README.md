@@ -85,7 +85,7 @@ computes the exact coefficients. [SplitWindow](CollatzAnalysis/SplitWindow.lean)
 checks the scales in the proof. [Transition](CollatzAnalysis/Transition.lean)
 takes the ordinary binomial upper-tail limit at the specified
 offset as an explicit hypothesis (`Visits.BinomialLimit`).
-The same transfer covers both statistics. The [787 axiom queries](clock_verification.txt)
+The same transfer covers both statistics. The [846 axiom queries](clock_verification.txt)
 include these modules.
 
 ```sh
@@ -311,6 +311,27 @@ the top three entries.
 ```sh
 lake build CollatzAnalysis.TopAges
 lake env leanchecker -v CollatzAnalysis.BlurWidth CollatzAnalysis.RealBand CollatzAnalysis.HeightGap CollatzAnalysis.UnusedSteps CollatzAnalysis.TailRatios CollatzAnalysis.MeanAge CollatzAnalysis.BeyondCenter CollatzAnalysis.TopAges
+lake env lean CheckClocks.lean | diff -u clock_verification.txt -
+```
+
+## Which columns matter?
+
+[PowerFactor](CollatzAnalysis/PowerFactor.lean) compares the
+moment of the slope with one. [PowerWords](CollatzAnalysis/PowerWords.lean)
+and [PowerSlots](CollatzAnalysis/PowerSlots.lean) keep a fixed
+weight of words with disjoint endpoints. [PowerTables](CollatzAnalysis/PowerTables.lean)
+and [PowerBounds](CollatzAnalysis/PowerBounds.lean) handle
+partial periods. [PowerClocks](CollatzAnalysis/PowerClocks.lean)
+bounds the two tails geometrically. [ThreeClocks](CollatzAnalysis/ThreeClocks.lean)
+proves `Powers.three_clocks` and the bounds for squares.
+[PowerPeak](CollatzAnalysis/PowerPeak.lean) shows that few
+entries have vanishing weight. These statements use all
+starts below $N$ and one copy of each value through step $t$.
+
+```sh
+lake exe cache get Mathlib.Analysis.Convex.SpecificFunctions.Pow
+lake build CollatzAnalysis.PowerPeak
+lake env leanchecker -v CollatzAnalysis.PowerFactor CollatzAnalysis.PowerWords CollatzAnalysis.PowerSlots CollatzAnalysis.PowerTables CollatzAnalysis.PowerBounds CollatzAnalysis.PowerClocks CollatzAnalysis.ThreeClocks CollatzAnalysis.PowerPeak
 lake env lean CheckClocks.lean | diff -u clock_verification.txt -
 ```
 

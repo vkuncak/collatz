@@ -12,6 +12,8 @@ At the center, [the median time of first appearance](fall_clock.md#every-fixed-p
 
 [Height and the time left](fall_clock.md#height-and-the-time-left) compares the sum of distinct values above a cutoff with their total time left at first appearance. Their ratio in units of the cutoff tends to $\tfrac34\log 3-\log 2$ over a range including the central height. At the top three entries the limit changes to $19/9$.
 
+[Which columns matter?](fall_clock.md#three-laws-for-the-same-discovery-time) By halfway we eventually see almost all the distinct entries, half their sum and a vanishing share of their squares. The proof covers every real power $p\ge0$ and counts each value once, even when paths merge.
+
 A [search by deadline](fall_clock.md#a-list-for-all-later-records) keeps a sparse list for every later record. It leads to [the exact 64-bit maximum through step 73](fall_clock.md#the-64-bit-example).
 
 [How many small values must a short cycle contain?](short_values.md) Below 332,185,122,221 steps, a cycle with minimum at least $2^{71}$ needs at least 176,343,254 different odd inputs below $2^{75}$. The proof counts values by shifting the start of a cyclic word.

@@ -15,6 +15,39 @@ across all findings, reassess the research priorities, and record the
 comparison and decision here. If a handoff interrupts such a sequence,
 pass on the accumulated time. See [the project instructions](AGENTS.md#research-goals-and-the-two-hour-rule).
 
+## 14 December 2026 · Which columns matter?
+
+The user merged [#70](https://github.com/vkuncak/collatz/pull/70)
+at `b19c8409f41b87383ae81c9eac0959190d7f3d10`. The lead verified ancestry and tree
+equality with `21b63c8f35847be11d01bd8dd8670abf0c7c18ab`. That head passed
+[Pages](https://github.com/vkuncak/collatz/actions/runs/49294315791).
+All 22 files from the [deployment](https://github.com/vkuncak/collatz/actions/runs/49295498083)
+matched the reviewed sources, including the preceding PDF.
+The single active research branch `research/power-clocks-2026-12-14`
+starts from the merge of #70. No other heads were imported.
+The lead owns [the investigation](research_directions/power-clocks-2026-12-14/README.md),
+proofs, guide, report and book. [The discovery law](research_report/fall_clock.md#three-laws-for-the-same-discovery-time)
+now covers all nonnegative real powers of the entries. With
+$N\ge2^t$ and a time cut well inside the table, weighting below
+power one puts almost everything on the initial side, weighting
+above one puts almost everything on the final side and at one
+the limiting share is the time fraction. This uses first
+discoveries. A small set of extremes cannot account for the
+total in the large power regime, even if we are allowed to pick
+it after seeing the table. See [the worked example](lean/Collatz/PowerSample.lean),
+[the eight Mathlib modules](lean-mathlib/README.md#which-columns-matter)
+and [the checks on 275 cases](research_directions/power-clocks-2026-12-14/powers.txt).
+
+**Priority reassessment.** The geometric estimates give the
+scale of the power sums and their time distribution. Determine
+where in height those same contributions come from. Varying
+the power slightly should give an exponential estimate on both
+sides of a predicted log height. Compare the number of entries
+needed to carry a fixed share of each total with the sizes of
+the high lists already counted. Keep the existence of a limiting
+normalized square sum separate. No constant refinement sequence
+is active.
+
 ## 14 December 2026 · How many high values appear by a deadline?
 
 The user merged [#69](https://github.com/vkuncak/collatz/pull/69)
@@ -22,8 +55,8 @@ at `3ab35dea67da280c0ed7629c95f80444d49ea7bd`. The lead verified
 ancestry and tree equality with the published head
 `997bf6d5aafd8aca9e758e2e417e01659409fd33`.
 [Pages deployed the 13-chapter edition](https://github.com/vkuncak/collatz/actions/runs/49263522908).
-Only `research/height-front-2026-12-14` is active for research.
-It starts at this merge. No other heads were imported.
+The #70 research branch `research/height-front-2026-12-14`
+started at this merge and is now inactive. No other heads were imported.
 
 The [new investigation](research_directions/height-front-2026-12-14/README.md)
 asks whether the transition for the inverse search survives

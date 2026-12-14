@@ -353,6 +353,18 @@ the scale of the transition. A distributional limit alone
 would leave the [mean time](results.html#r-mean-left)
 unaccounted for.
 
+For the fair multiplicative walk discussed by
+[Kontorovich and Lagarias](cite:arxiv0910.1944), averaging
+the $p$-th powers of the two slopes gives
+$(1+3^p)/2^{p+1}$. The same factor appears in a full
+binary period by the parity correspondence. Those
+calculations count words. To prove [three discovery laws](results.html#r-three-clocks)
+for **distinct values** we also need a lower bound after
+all repetitions are removed. A [weighted version of the
+credit test](results.html#r-power-words) supplies it for
+large powers. At power one the inverse profile gives
+the uniform law.
+
 [Lee, Theorem 7.1](cite:zen24912676) compares prefixes of $110110\ldots$
 with paths using at most as many rises. We can mix blocks $110$ and
 $1$ in any order. We obtain the [first two sources at fixed time](results.html#r-spaced-dominance)

@@ -1316,3 +1316,59 @@ And at the much higher cutoff $X=3^{t-1}$ with $N=2^t$,
 only the [three largest entries](#the-four-largest-entries)
 qualify for $t\ge2$. They have just three steps left between
 them. In that case the ratio tends to $19/9$.
+
+## Which columns matter?
+
+How many of the eventual entries have we seen halfway through
+a table? That depends on how we weight them. Start every row
+below $N=2^t$ and keep one copy of each value $y$, assigning
+it to the first column where it appeared. Take $t$ even.
+The [calculation](../research_directions/power-clocks-2026-12-14/powers.txt)
+gives the following percentages of the **whole** table's
+weight discovered by step $t/2$.
+
+| Columns through | By count | By sum | By sum of squares |
+| ---: | ---: | ---: | ---: |
+| 4 | 91.3% | 64.4% | 32.1% |
+| 12 | 94.4% | 68.7% | 16.7% |
+| 20 | 96.0% | 68.6% | 8.9% |
+| Limit | 100% | 50% | 0% |
+
+The middle column of percentages shows why numerical
+extrapolation can be misleading. In this range it hardly
+moves towards its limit.
+
+**Theorem.** Give each entry weight $y^p$ for some fixed
+real $p\ge0$, counting zero once at $p=0$. Stop at a fixed
+fraction $0<a<1$ of the deadline. The share of weight
+already seen tends to **one** for $p<1$, **$a$** for $p=1$,
+and **zero** for $p>1$. The [Lean theorem](../lean-mathlib/CollatzAnalysis/ThreeClocks.lean)
+allows any $N\ge2^t$ and even a moving time cut.
+
+In the first and last cases we know much more. For example,
+given $p>1$, some fixed number of last columns will suffice
+to see 99% of the weight **for the first time**. For $p<1$
+a fixed number of initial columns will do. See the [finite
+bounds](../research_report/fall_clock.md#three-laws-for-the-same-discovery-time).
+
+### Where ten comes from
+
+For $2^t$ starts, add the squares of all the distinct values
+seen by step $t$. The sum lies between $10^t/50$ and
+$5\cdot10^t$ for $t\ge1$. Why ten? With $h$ rises in a
+word, the squared multiplier has a factor $9^h$. Choose
+a fall or a rise at each step and the total factor for all
+words is $(1+9)^t$.
+
+To keep a lower bound, take the preceding column. Retain
+words which never spend more points than they have earned,
+earning one per rise and spending two per fall. At this
+weight at least **one fifth** of the words' total weight
+survives. Each retained word supplies a different integer
+between $3^h$ inclusive and $2\cdot3^h$ exclusive. This
+[separation](../research_report/fall_clock.md#why-the-final-columns-matter-for-large-powers)
+is the part an argument counting with repetitions would miss.
+
+Even the largest entry $3^t-1$ contributes less than
+$50(9/10)^t$ of the sum of squares. The concentration in the
+last columns needs many different large values.

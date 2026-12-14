@@ -52,6 +52,7 @@ import Collatz.HighSplit
 import Collatz.HeightFactors
 import Collatz.BestCut
 import Collatz.TimeAndHeight
+import Collatz.PowerSample
 
 #print axioms Collatz.WordGrowth.band_spec
 #print axioms Collatz.WordGrowth.maximum
@@ -523,4 +524,5 @@ import Collatz.TimeAndHeight
 #print axioms Collatz.FirstRows.eight_steps_left
 #print axioms Collatz.FirstRows.top_times
 #print axioms Collatz.FirstRows.top_layers
+#print axioms Collatz.FirstRows.three_votes
 #print axioms Collatz.Modification.count_by_weight

@@ -85,6 +85,14 @@ import CollatzAnalysis.TailRatios
 import CollatzAnalysis.MeanAge
 import CollatzAnalysis.BeyondCenter
 import CollatzAnalysis.TopAges
+import CollatzAnalysis.PowerFactor
+import CollatzAnalysis.PowerWords
+import CollatzAnalysis.PowerSlots
+import CollatzAnalysis.PowerTables
+import CollatzAnalysis.PowerBounds
+import CollatzAnalysis.PowerClocks
+import CollatzAnalysis.ThreeClocks
+import CollatzAnalysis.PowerPeak
 
 #print axioms CollatzAnalysis.Clock.reciprocal_sum
 #print axioms CollatzAnalysis.Clock.log_bound
@@ -873,3 +881,62 @@ import CollatzAnalysis.TopAges
 #print axioms CollatzAnalysis.Table.top_ages
 #print axioms CollatzAnalysis.Table.top_time_height
 #print axioms CollatzAnalysis.Table.unequal_speed
+#print axioms CollatzAnalysis.Powers.positive
+#print axioms CollatzAnalysis.Powers.below
+#print axioms CollatzAnalysis.Powers.above
+#print axioms CollatzAnalysis.Powers.square_factor
+#print axioms CollatzAnalysis.Powers.all_words
+#print axioms CollatzAnalysis.Powers.keep_step
+#print axioms CollatzAnalysis.Powers.keep_credit
+#print axioms CollatzAnalysis.Powers.keep_lower
+#print axioms CollatzAnalysis.Powers.safe_share
+#print axioms CollatzAnalysis.Powers.mass_mono
+#print axioms CollatzAnalysis.Powers.total_mono
+#print axioms CollatzAnalysis.Powers.scale_mul
+#print axioms CollatzAnalysis.Powers.scale_step
+#print axioms CollatzAnalysis.Powers.powered
+#print axioms CollatzAnalysis.Powers.pack_mem
+#print axioms CollatzAnalysis.Powers.pack_upper
+#print axioms CollatzAnalysis.Powers.picked
+#print axioms CollatzAnalysis.Powers.ordered
+#print axioms CollatzAnalysis.Powers.distinct
+#print axioms CollatzAnalysis.Powers.picked_lower
+#print axioms CollatzAnalysis.Powers.mass_union
+#print axioms CollatzAnalysis.Powers.add_column
+#print axioms CollatzAnalysis.Powers.scale_mono
+#print axioms CollatzAnalysis.Powers.column_bound
+#print axioms CollatzAnalysis.Powers.left_out
+#print axioms CollatzAnalysis.Powers.at_start
+#print axioms CollatzAnalysis.Powers.scale_two
+#print axioms CollatzAnalysis.Powers.upper
+#print axioms CollatzAnalysis.Powers.whole_lower
+#print axioms CollatzAnalysis.Powers.lower
+#print axioms CollatzAnalysis.Powers.scale_pos
+#print axioms CollatzAnalysis.Powers.scale_nn
+#print axioms CollatzAnalysis.Powers.mass_nn
+#print axioms CollatzAnalysis.Powers.start_here
+#print axioms CollatzAnalysis.Powers.initial
+#print axioms CollatzAnalysis.Powers.included
+#print axioms CollatzAnalysis.Powers.gap
+#print axioms CollatzAnalysis.Powers.raise_power
+#print axioms CollatzAnalysis.Powers.small_geometric
+#print axioms CollatzAnalysis.Powers.large_geometric
+#print axioms CollatzAnalysis.Powers.light_tail
+#print axioms CollatzAnalysis.Powers.heavy_upper
+#print axioms CollatzAnalysis.Powers.total_pos
+#print axioms CollatzAnalysis.Powers.light_clock
+#print axioms CollatzAnalysis.Powers.small_pos
+#print axioms CollatzAnalysis.Powers.large_pos
+#print axioms CollatzAnalysis.Powers.heavy
+#print axioms CollatzAnalysis.Powers.heavy_clock
+#print axioms CollatzAnalysis.Powers.periods_upper
+#print axioms CollatzAnalysis.Powers.square_sum
+#print axioms CollatzAnalysis.Powers.complete
+#print axioms CollatzAnalysis.Powers.full_size
+#print axioms CollatzAnalysis.Powers.first_columns
+#print axioms CollatzAnalysis.Powers.last_columns
+#print axioms CollatzAnalysis.Powers.three_clocks
+#print axioms CollatzAnalysis.Powers.one_period_height
+#print axioms CollatzAnalysis.Powers.bias_mem
+#print axioms CollatzAnalysis.Powers.few
+#print axioms CollatzAnalysis.Powers.sparse
